@@ -10,6 +10,7 @@ import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/detektei/titelbild.dart';
+import 'package:mordakte/einsatz/einsatz.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -31,6 +32,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.runAsync(AktenKatalog.laden);
     await t.runAsync(Geschichte.laden);
+    await t.runAsync(Einsaetze.kennungen);
     await t.pumpWidget(const SizedBox.shrink());
     await t.pumpWidget(
       MordakteApp(

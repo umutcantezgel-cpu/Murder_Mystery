@@ -5,9 +5,13 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/befragen.dart';
+import 'package:mordakte/handgriffe/befragen_spiel.dart';
 import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
 import 'package:mordakte/handgriffe/handgriff.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/bildschirme/karte.dart';
+import 'package:mordakte/party/bildschirme/npc_karte.dart';
 import 'package:mordakte/party/bildschirme/zug_tafel.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/handarbeit.dart';
@@ -54,7 +58,14 @@ const _knoepfe = <String, Object?>{
   },
 };
 
-Future<void> _zeige(WidgetTester t, PartySitzung s) async {
+/// Tippt eine Antwort an, auch wenn sie erst ins Bild gerollt werden muss.
+Future<void> _tippe(WidgetTester t, String text) async {
+  await t.ensureVisible(find.text(text));
+  await t.pump();
+  await t.tap(find.text(text));
+}
+
+Future<void> _zeige(WidgetTester t, PartySitzung s, {bool karte = false}) async {
   t.view.physicalSize = const Size(390, 844);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -64,7 +75,7 @@ Future<void> _zeige(WidgetTester t, PartySitzung s) async {
     localizationsDelegates: L.localizationsDelegates,
     supportedLocales: L.supportedLocales,
     home: Scaffold(
-      body: SingleChildScrollView(
+      body: karte ? KartenBildschirm(sitzung: s) : SingleChildScrollView(
         child: ListenableBuilder(
           listenable: s,
           builder: (_, _) => switch (s.zug!.phase) {
@@ -99,11 +110,40 @@ void main() {
   for (final akte in akten) {
     test('$akte: Szenen passen zu Suchen, Fakten und Zeichnungen', () {
       final d = _mitHand(akte), erm = d.karte.ermittlung, h = d.handarbeit!;
-      final suchen = {for (final e in erm.entscheidungen) if (istSuche(e)) for (final o in e.optionen) o.id: o};
-      expect(suchen.keys, containsAll(h.stellen));
+      final suchen = {for (final e in erm.entscheidungen) for (final o in e.optionen) if (!o.ziel.containsKey('person')) o.id: o};
+      final personen = {for (final e in erm.entscheidungen) for (final o in e.optionen) if (o.ziel['person'] case final String p) o.id: p};
+      final gespraeche = {for (final s in h.stellen) if (h.roh(s).first['handgriff'] == 'befragen') s};
+      // Jede Person, zu der man gehen kann, lässt sich auch selbst fragen.
+      expect(gespraeche, personen.keys.toSet());
+      for (final stelle in gespraeche) {
+        final s = h.roh(stelle).single;
+        expect(s['person'], personen[stelle], reason: stelle);
+        expect(LookDef.fromJson(renderLook(d.kanon.figur(personen[stelle]!)!)), isNotNull, reason: '$stelle: Die Person ist zu sehen');
+        expect(s.text('titel'), isNotEmpty);
+        expect(s.text('auftrag').length, inInclusiveRange(8, 62), reason: '$stelle: zwei Zeilen auf dem Handy');
+        final spiel = Befragung(s);
+        expect(spiel.schluss, isNotEmpty, reason: stelle);
+        expect(spiel.schritte.length, inInclusiveRange(2, 3), reason: stelle);
+        for (final schritt in spiel.schritte) {
+          switch (schritt) {
+            case Tontreffen(:final antworten):
+              expect([for (final a in antworten) a.gut]..sort(), [0, 1, 2], reason: stelle);
+            case Gesichtlesen(:final saetze, :final antwort):
+              expect(saetze.length, inInclusiveRange(3, 4), reason: stelle);
+              expect(saetze.where((s) => s.falsch).length, 1, reason: stelle);
+              expect(saetze.every((s) => !s.falsch || s.verrat != s.miene), isTrue, reason: '$stelle: die Miene ändert sich nicht');
+              expect(antwort, isNotEmpty, reason: stelle);
+            case Schweigen(:final sekunden, :final bruch, :final dann):
+              expect(sekunden, inInclusiveRange(4, 9), reason: stelle);
+              expect([bruch, dann], everyElement(isNotEmpty), reason: stelle);
+          }
+        }
+      }
+      expect(suchen.keys, containsAll(h.stellen.where((s) => !gespraeche.contains(s))));
       // Alles, was auf der Karte liegt und nicht an einer Person steckt, geht von Hand.
-      expect(h.stellen.length, greaterThanOrEqualTo(suchen.length - 2));
-      for (final stelle in h.stellen) {
+      final reineSuchen = {for (final e in erm.entscheidungen) if (istSuche(e)) for (final o in e.optionen) if (suchen.containsKey(o.id)) o.id};
+      expect(h.stellen.where(reineSuchen.contains).length, greaterThanOrEqualTo(reineSuchen.length - 2));
+      for (final stelle in h.stellen.where((s) => !gespraeche.contains(s))) {
         for (final s in h.roh(stelle)) {
           expect(HandgriffArt.von(s['handgriff']), isNotNull, reason: stelle);
           expect(s.text('titel'), isNotEmpty);
@@ -174,6 +214,88 @@ void main() {
       expect(s.zug!.wurf!.stufe, stufe);
       await t.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('Selbst fragen auf der Karte: jeder Ton getroffen spart Nachtminuten, ein Stolperer nicht', (t) async {
+    for (final daneben in [false, true]) {
+      final s = neueSitzung(rollen: 7, daten: _mitHand('schlosskeller'));
+      spieleBis(s, PartyPhase.entscheidungen);
+      s.schlageVor('e1_1_joanna');
+      s.bestaetigen();
+      expect(s.gespraechsszene, isNull, reason: 'Erst hingehen, dann fragen');
+      s.aktionFertig(s.zug!.aktion);
+      final minuten = s.restMinuten, funde = s.letzterFund!.funde;
+      await _zeige(t, s, karte: true);
+      expect(find.byType(FundKarte), findsNothing);
+      final spiel = t.state<BefragenState>(find.byType(Befragen)).spiel;
+      await _tippe(t, (spiel.jetzt! as Tontreffen).antworten.firstWhere((a) => a.gut == (daneben ? 0 : 2)).text);
+      await warte(t);
+      await t.tap(find.byKey(const Key('befragen-weiter')));
+      // Drei Sätze lang nur zuhören, dann den falschen antippen.
+      await warte(t, 180);
+      await _tippe(t, (spiel.jetzt! as Gesichtlesen).saetze.firstWhere((s) => s.falsch).text);
+      await warte(t);
+      await t.tap(find.byKey(const Key('befragen-weiter')));
+      await warte(t);
+      expect(find.textContaining('Nachtminuten'), daneben ? findsNothing : findsOneWidget);
+      expect(s.gespraechsszene, isNotNull);
+      await t.tap(find.byKey(const Key('befragen-zuhoeren')));
+      await warte(t);
+      expect(s.restMinuten - minuten, daneben ? 0 : const ZugParameter().gespraechGewinn);
+      expect(find.byType(FundKarte), findsOneWidget);
+      expect(s.letzterFund!.funde, funde);
+      expect(t.takeException(), isNull);
+
+      // Der gespeicherte Abend fragt nicht noch einmal.
+      final r = PartySitzung.fortsetzen(s.daten, jsonDecode(jsonEncode(s.abendstand)) as Map<String, Object?>);
+      expect(r.gespraechsszene, isNull);
+      expect(r.restMinuten, s.restMinuten);
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('Selbst fragen: wer nicht mag, überspringt; ohne Szenen kommt die Aussage sofort', (t) async {
+    final s = neueSitzung(rollen: 7, daten: _mitHand('schlosskeller'));
+    spieleBis(s, PartyPhase.entscheidungen);
+    s.schlageVor('e1_1_joanna');
+    s.bestaetigen();
+    s.aktionFertig(s.zug!.aktion);
+    final minuten = s.restMinuten;
+    await _zeige(t, s, karte: true);
+    await t.tap(find.byKey(const Key('befragen-ueberspringen')));
+    await warte(t);
+    expect(s.restMinuten, minuten);
+    expect(find.byType(FundKarte), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+
+    final ohne = neueSitzung(rollen: 7);
+    spieleBis(ohne, PartyPhase.entscheidungen);
+    ohne.schlageVor('e1_1_joanna');
+    ohne.bestaetigen();
+    ohne.aktionFertig(ohne.zug!.aktion);
+    expect(ohne.gespraechsszene, isNull);
+  });
+
+  testWidgets('Eine Person bei einer Suche: fragen statt würfeln', (t) async {
+    final s = neueSitzung(rollen: 7, daten: _mitHand('schlosskeller'));
+    spieleBis(s, PartyPhase.entscheidungen, runde: 2);
+    while (s.laufendeEntscheidung!.id != 'e2_3') {
+      s.schlageVor(s.laufendeEntscheidung!.richtig[s.spiel.pfad]!);
+      s.bestaetigen();
+      spieleZug(s);
+    }
+    s.schlageVor('e2_3_olli');
+    s.bestaetigen();
+    s.aktionFertig(s.zug!.aktion);
+    expect(s.selbstFragen, isTrue);
+    await _zeige(t, s);
+    expect(find.textContaining('Triffst du den Ton'), findsOneWidget);
+    s.vonHand(Stufe.erfolg);
+    await warte(t);
+    expect(s.gespraechsszene, isNull);
+    expect(s.selbstGefragt(s.wuerfe.last), isTrue);
+    expect(find.text('Selbst gefragt, jeden Ton getroffen'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
   });
 
   testWidgets('Wer zurückgeht, kann weiter würfeln', (t) async {

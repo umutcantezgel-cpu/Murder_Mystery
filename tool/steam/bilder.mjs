@@ -1,79 +1,119 @@
 // Setzt alle Bilder der Steam-Seite zusammen: Capsules, Bibliothek und Seitenhintergrund.
-// Vorher: flutter test tool/steam/tatortfotos.dart
+// Vorher: flutter test tool/steam/figuren.dart
 // Aufruf: node tool/steam/bilder.mjs [name …]   Ergebnis: steam/bilder/
 // Steam-Regel: Auf Capsules steht nur der Name des Spiels, auf dem Hero-Bild gar kein Text.
+//
+// Das Motiv: je Akte ein schräger Filmstreifen mit ihrer Farbe, ihrem Raum und einem Gesicht.
+// In der Mitte liegt Brandts halber Schattenriss, ein roter Faden läuft durch alle Fälle.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { starteBrowser } from '../e2e/browser.mjs';
-import * as zeichen from '../store/zeichen.mjs';
 
 const repo = path.resolve(import.meta.dirname, '../..');
 const ziel = path.join(repo, 'steam/bilder');
-const b64 = async (datei) => (await fs.readFile(path.join(repo, datei))).toString('base64');
-const schrift = await b64('assets/fonts/PlayfairDisplay-Variabel.ttf');
-const lupe = `data:image/svg+xml;base64,${Buffer.from(zeichen.motiv()).toString('base64')}`;
-const { farben } = zeichen;
+const daten = async (datei, art) => `data:${art};base64,${(await fs.readFile(path.join(repo, datei))).toString('base64')}`;
+const schrift = await daten('assets/fonts/Plakat.ttf', 'font/ttf');
 
-const fotos = {};
-for (const datei of await fs.readdir(path.join(repo, 'build/steam'))) {
-  if (datei.endsWith('.png')) fotos[datei.slice(0, -4)] = `data:image/png;base64,${await b64(`build/steam/${datei}`)}`;
+/// Farben aus `AkteStil` (lib/stil/thema.dart): Grund, Nacht, Licht.
+const akten = {
+  schlosskeller: ['#5A2A17', '#180B07', '#F0702A'],
+  gewoelbe: ['#12474B', '#061416', '#1FA9A1'],
+  ravensmoor: ['#5C142B', '#17060D', '#D8264C'],
+  nachtexpress: ['#1A3278', '#080E1F', '#4E7BF0'],
+  blue_palm: ['#651A8C', '#150624', '#EE3A93'],
+  sendeschluss: ['#35566B', '#0A1117', '#8CCBEA'],
+  abendfrieden: ['#1D5A36', '#07150C', '#8FCB4E'],
+  siegel: ['#7A4719', '#1A0F06', '#F5A63C'],
+};
+const figur = {};
+const raum = {};
+for (const id of [...Object.keys(akten), 'haelfte']) {
+  figur[id] = await daten(`build/steam/${id}.png`, 'image/png');
+  raum[id] = await daten(`assets/kulissen/${id}_1.webp`, 'image/webp');
 }
-/// Personen in der Reihenfolge, in der sie auf die Wand kommen: Farben und Akten gemischt.
-const leute = [
-  'ravensmoor_witwe', 'ravensmoor_butler', 'ravensmoor_aerztin', 'ravensmoor_neffe', 'blue_palm_viv', 'nachtexpress_conductor',
-  'blue_palm_toby', 'nachtexpress_countess', 'ravensmoor_gaertner', 'blue_palm_marcy', 'nachtexpress_student', 'ravensmoor_zofe',
-  'blue_palm_gus', 'nachtexpress_singer', 'ravensmoor_anwalt', 'blue_palm_dottie', 'nachtexpress_watchmaker', 'blue_palm_dale', 'nachtexpress_secretary', 'ravensmoor_koechin',
-];
-const orte = ['ravensmoor', 'nachtexpress', 'gewoelbe', 'blue_palm', 'schlosskeller'];
 
-/// Der Schriftzug wie auf der Detektei: Playfair, gesperrt, Messing.
-const schriftzug = (px) => `<div class="zug" style="font-size:${px}px;letter-spacing:${px * 0.13}px;margin-right:${-px * 0.13}px">MORDAKTE</div>`;
+/// MORDAKTE wie im Spiel: weiße Plakatschrift, davor der rote Schrägstrich.
+const schriftzug = (px) => `<div class="zug" style="font-size:${px}px"><i></i>MORDAKTE</div>`;
 
-/// Pinnwand unter einer Lampe. [haengt] sind Abzüge [name, x, y, breite, grad] in Pixeln (Mitte),
-/// [faeden] verbinden sie nach Nummer; eine Nummer -1 meint die Lupe.
-function wand({ w, h, haengt, faeden = [], lupenOrt, licht, dunkel = '' }) {
-  const ort = (i) => (i < 0 ? [lupenOrt.x, lupenOrt.y] : [haengt[i][1], haengt[i][2] - (haengt[i][5] ?? haengt[i][3]) * 0.46]);
-  const abzug = ([name, x, y, b, grad]) => {
-    const szene = orte.includes(name);
-    const hoehe = szene ? b * 0.78 : b * 1.06;
-    return `<div class="abzug${szene ? ' szene' : ''}" style="left:${x - b / 2}px;top:${y - hoehe / 2}px;width:${b}px;height:${hoehe}px;transform:rotate(${grad}deg);--p:${b * 0.045}px">
-      <img src="${fotos[name]}"></div>`;
-  };
-  const nadel = ([, x, y, b, , hoehe]) => `<i class="nadel" style="left:${x}px;top:${y - (hoehe ?? b) * 0.46}px;width:${Math.max(8, b * 0.075)}px"></i>`;
-  const linien = faeden.map(([a, b]) => {
-    const [x1, y1] = ort(a);
-    const [x2, y2] = ort(b);
-    const haengen = Math.hypot(x2 - x1, y2 - y1) * 0.05;
-    return `M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + haengen} ${x2} ${y2}`;
-  }).join(' ');
-  const dick = Math.max(1.6, h * 0.0042);
+/// Der rote Faden durch [nadeln] (von links nach rechts) und aus dem Bild hinaus.
+function fadenBild(w, h, nadeln) {
+  if (!nadeln.length) return '';
+  const punkte = [[-60, nadeln[0][1] - h * 0.03], ...nadeln, [w + 60, nadeln.at(-1)[1] - h * 0.05]];
+  let d = `M${punkte[0]}`;
+  for (let i = 1; i < punkte.length; i++) {
+    const [[x1, y1], [x2, y2]] = [punkte[i - 1], punkte[i]];
+    d += ` Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + Math.hypot(x2 - x1, y2 - y1) * 0.09} ${x2} ${y2}`;
+  }
+  const dick = Math.max(1.8, h * 0.0062);
+  return `<svg class="ebene" width="${w}" height="${h}"><path d="${d}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="${dick}" transform="translate(${dick * 0.5} ${dick * 1.6})"/>
+    <path d="${d}" fill="none" stroke="#E0142F" stroke-width="${dick}" stroke-linecap="round"/>
+    ${nadeln.map(([a, b]) => `<circle cx="${a + dick * 0.4}" cy="${b + dick * 1.2}" r="${dick * 2.1}" fill="#000" fill-opacity=".5"/><circle cx="${a}" cy="${b}" r="${dick * 2}" fill="#E0142F"/><circle cx="${a - dick * 0.6}" cy="${b - dick * 0.6}" r="${dick * 0.6}" fill="#fff" fill-opacity=".85"/>`).join('')}</svg>`;
+}
+
+/// Schräge Streifen über die ganze Fläche: je Akte in [reihe] ein gleich breiter, dazu `haelfte`
+/// mit dem Schattenriss, so breit, dass Blatt und Umriss hineinpassen. [kopf] ist die Höhe der
+/// Büsten, [oben] ihr Abstand vom Rand, [blatt] die Höhe des Blatts, [neigung] der Versatz der
+/// Kanten von oben nach unten.
+function streifen({ w, h, reihe, neigung = h * 0.16, kopf, oben = 0, blatt = 0, blattOben = 0, faden = true, dazu = '' }) {
+  const spalt = Math.max(3, h * 0.009);
+  const bb = (blatt * 1500) / 1600;
+  const auge = oben + kopf * 0.4;
+  // Die Streifen sind auf Höhe der Augen gleichmäßig verteilt.
+  const schub = neigung * (1 - auge / h);
+  const breite = (w - bb * 0.8) / reihe.filter((id) => id !== 'haelfte').length;
+  let x = 0;
+  const teile = [];
+  const nadeln = [];
+  let oberhalb = '';
+  reihe.forEach((id, nr) => {
+    const b = id === 'haelfte' ? bb * 0.8 : breite;
+    const l = nr === 0 ? -2 * neigung : x - schub + spalt / 2;
+    const r = nr === reihe.length - 1 ? w + neigung : x + b - schub - spalt / 2;
+    const form = `polygon(${l + neigung}px 0, ${r + neigung}px 0, ${r}px ${h}px, ${l}px ${h}px)`;
+    const mx = x + b / 2;
+    if (id === 'haelfte') {
+      teile.push(`<div class="streifen" style="clip-path:${form};background:#0C0C0F"><img class="raum" src="${raum.haelfte}" style="opacity:.6"></div>`);
+      oberhalb = `<img class="blatt" src="${figur.haelfte}" style="left:${x - bb * 0.045}px;top:${blattOben}px;width:${bb}px">`;
+      nadeln.push([x - bb * 0.045 + bb * 0.408, blattOben + blatt * 0.5]);
+    } else {
+      const [grund, nacht, licht] = akten[id];
+      nadeln.push([mx, oben + kopf * 0.76 + Math.sin(mx * 0.021) * h * 0.022]);
+      teile.push(`<div class="streifen" style="clip-path:${form};background:${nacht}">
+        <img class="raum" src="${raum[id]}">
+        <div class="ebene" style="background:linear-gradient(180deg,${grund}D9,${grund}66 45%,${nacht})"></div>
+        <div class="ebene" style="background:radial-gradient(ellipse ${kopf * 0.62}px ${kopf * 0.6}px at ${mx}px ${auge}px,${licht}CC,${licht}00)"></div>
+        <img class="kopf" src="${figur[id]}" style="left:${mx - kopf / 2}px;top:${oben}px;width:${kopf}px;filter:drop-shadow(0 0 ${kopf * 0.03}px ${nacht})"></div>`);
+    }
+    x += b;
+  });
+  return `<div class="wand" style="width:${w}px;height:${h}px">${teile.join('')}${oberhalb}${faden ? fadenBild(w, h, nadeln) : ''}${dazu}</div>`;
+}
+
+/// Hochformat wie ein Filmplakat: hinten groß der Schattenriss, davor die Leute im Licht ihrer
+/// Akte. [leute] sind [akte, x der Mitte, oben, Höhe], die hinteren zuerst.
+function plakat({ w, h, blatt, blattOben, leute, dazu = '' }) {
+  const bb = (blatt * 1500) / 1600;
+  const links = w * 0.5 - bb * 0.44;
   return `<div class="wand" style="width:${w}px;height:${h}px">
-    <svg class="kork" width="${w}" height="${h}"><filter id="k" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0.09  0 0 0 0 0.05  0 0 0 0 0.03  1.5 1.1 0 0 -1.12"/></filter>
-      <rect width="100%" height="100%" filter="url(#k)"/></svg>
-    ${haengt.map(abzug).join('')}
-    <svg class="faden" width="${w}" height="${h}"><path d="${linien}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="${dick}" transform="translate(${dick * 0.8} ${dick * 1.8})"/>
-      <path d="${linien}" fill="none" stroke="#B3202E" stroke-width="${dick}" stroke-linecap="round"/></svg>
-    ${haengt.map(nadel).join('')}
-    <div class="ebene" style="background:radial-gradient(ellipse ${licht.rx}px ${licht.ry}px at ${licht.x}px ${licht.y}px, rgba(255,214,150,0) 0%, rgba(30,20,28,.36) 48%, rgba(13,12,17,.93) 100%)"></div>
-    <div class="ebene" style="mix-blend-mode:soft-light;background:radial-gradient(ellipse ${licht.rx * 0.7}px ${licht.ry * 0.7}px at ${licht.x}px ${licht.y}px, rgba(255,205,125,.95), rgba(255,205,125,0) 75%)"></div>
-    ${dunkel}
-    ${lupenOrt ? `<img class="lupe" src="${lupe}" style="left:${lupenOrt.x - lupenOrt.g * 0.417}px;top:${lupenOrt.y - lupenOrt.g * 0.408}px;width:${lupenOrt.g}px">` : ''}
-  </div>`;
+    <img class="raum" src="${raum.haelfte}" style="opacity:.75;height:72%">
+    ${leute.map(([id, x, y, g]) => `<div class="ebene" style="background:radial-gradient(ellipse ${g * 0.75}px ${g * 0.8}px at ${x}px ${y + g * 0.45}px,${akten[id][2]}88,${akten[id][2]}00)"></div>`).join('')}
+    <img class="blatt" src="${figur.haelfte}" style="left:${links}px;top:${blattOben}px;width:${bb}px">
+    ${fadenBild(w, h, [[links + bb * 0.408, blattOben + blatt * 0.5]])}
+    ${leute.map(([id, x, y, g, dunkel]) => `<img class="kopf" src="${figur[id]}" style="left:${x - g / 2}px;top:${y}px;width:${g}px;filter:${dunkel ? 'brightness(.72) ' : ''}drop-shadow(0 0 ${g * 0.05}px rgba(0,0,0,.85))">`).join('')}
+    ${dazu}</div>`;
 }
 
-const css = `@font-face{font-family:Playfair;src:url(data:font/ttf;base64,${schrift});font-weight:400 900}
+const css = `@font-face{font-family:Plakat;src:url(${schrift});font-weight:100 900}
   html,body{margin:0;overflow:hidden;background:transparent}
-  .wand{position:relative;overflow:hidden;background:linear-gradient(160deg,#8a5f3c,#6d4629 55%,#5a3820)}
-  .kork,.faden,.ebene,.titel{position:absolute;inset:0}
-  .abzug{position:absolute;box-sizing:border-box;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
-  .abzug img{display:block;width:100%;height:100%;object-fit:contain}
-  .abzug.szene{background:#efe7d6;padding:var(--p) var(--p) calc(var(--p)*2.2);box-shadow:inset 0 0 calc(var(--p)*2) rgba(120,90,50,.35)}
-  .abzug.szene img{object-fit:cover}
-  .nadel{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 30%,#ff9a92,#c22433 45%,#6d0f19);box-shadow:2px 5px 5px rgba(0,0,0,.55)}
-  .lupe{position:absolute;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
-  .titel{display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .zug{font-family:Playfair;font-weight:800;line-height:1.1;white-space:nowrap;background:linear-gradient(180deg,#FBE7B4,${farben.messingHell} 35%,${farben.messingMitte} 78%,#A87A28);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 .05em .03em rgba(0,0,0,.85)) drop-shadow(0 0 .35em rgba(0,0,0,.75))}`;
+  .wand{position:relative;overflow:hidden;background:#08080A}
+  .ebene,.streifen,.titel{position:absolute;inset:0}
+  .raum{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .kopf,.blatt{position:absolute;display:block}
+  .kopf{-webkit-mask-image:linear-gradient(#000 74%,transparent 99%)}
+  .blatt{filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+  .titel{display:flex;align-items:center;justify-content:center}
+  .zug{display:flex;align-items:center;font-family:Plakat;font-weight:800;line-height:1;letter-spacing:.012em;color:#fff;white-space:nowrap;text-shadow:0 .03em .12em rgba(0,0,0,.75)}
+  .zug i{display:block;width:.17em;height:.74em;margin-right:.17em;background:#E0142F;transform:skewX(-14deg);box-shadow:0 .03em .12em rgba(0,0,0,.5)}`;
 
 const browser = await starteBrowser();
 const nur = process.argv.slice(2);
@@ -90,83 +130,35 @@ async function foto(name, w, h, html, { durchsichtig = false, dichte = 1, jpg = 
   await seite.close();
   console.log(name, `${w} × ${h}`);
 }
+/// Schwarzer Boden, auf dem der Name steht.
+const boden = (von, bis, staerke = 0.96) => `<div class="ebene" style="background:linear-gradient(180deg,rgba(8,8,10,0) ${von}%,rgba(8,8,10,${staerke}) ${bis}%)"></div>`;
+const mitName = (html, px, oben) => `<div style="position:relative">${html}<div class="titel" style="top:${oben}px;bottom:auto;height:${px}px">${schriftzug(px)}</div></div>`;
 
-/// Reihen von Abzügen über eine Fläche, leicht verrückt, damit nichts nach Raster aussieht.
-function reihen(w, h, { spalten, zeilen, b, namen, vonX = 0, vonY = 0 }) {
-  const liste = [];
-  let nr = 0;
-  for (let z = 0; z < zeilen; z++) {
-    for (let s = 0; s < spalten; s++) {
-      const zufall = (k) => ((Math.sin((nr + 1) * 12.9898 * k) * 43758.5453) % 1 + 1) % 1 - 0.5;
-      const x = vonX + ((s + 0.5 + (z % 2 ? 0.28 : -0.1)) * w) / spalten + zufall(1) * b * 0.16;
-      const y = vonY + ((z + 0.5) * h) / zeilen + zufall(2) * b * 0.14;
-      const name = namen[nr % namen.length];
-      const breite = orte.includes(name) ? b * 1.32 : b;
-      liste.push([name, x, y, breite, zufall(3) * 13, orte.includes(name) ? breite * 0.78 : undefined]);
-      nr++;
-    }
-  }
-  return liste;
-}
-const gemischt = leute.flatMap((l, i) => (i % 4 === 2 ? [l, orte[((i - 2) / 4) % 5]] : [l]));
-const boden = (von, bis, staerke = 0.95) => `<div class="ebene" style="background:linear-gradient(180deg,rgba(13,12,17,0) ${von}%,rgba(13,12,17,${staerke}) ${bis}%)"></div>`;
-
-// Header (Kopf der Shopseite) 920 × 430
+const alle = ['schlosskeller', 'ravensmoor', 'nachtexpress', 'haelfte', 'blue_palm', 'abendfrieden', 'siegel'];
+const breit = ['gewoelbe', 'schlosskeller', 'ravensmoor', 'nachtexpress', 'haelfte', 'blue_palm', 'abendfrieden', 'sendeschluss', 'siegel'];
+// Kopf der Shopseite und der Bibliothek, 920 × 430
 {
-  const w = 920, h = 430;
-  const haengt = reihen(w, h, { spalten: 6, zeilen: 2, b: 168, namen: gemischt, vonY: -34 });
-  const html = wand({ w, h, haengt, faeden: [[0, -1], [-1, 3], [3, 5], [-1, 8], [8, 10]], lupenOrt: { x: 452, y: 150, g: 330 }, licht: { x: 455, y: 150, rx: 560, ry: 340 }, dunkel: boden(42, 82) });
-  await foto('header_920x430', w, h, `${html}<div class="titel" style="top:248px">${schriftzug(112)}</div>`);
+  const bild = streifen({ w: 920, h: 430, reihe: alle, kopf: 272, oben: 24, blatt: 318, blattOben: 6, dazu: boden(50, 80) });
+  for (const name of ['header_920x430', 'library_header_920x430']) await foto(name, 920, 430, mitName(bild, 132, 288));
 }
-// Kleine Capsule 462 × 174: nur Lupe und Name, sonst liest es in Listen niemand.
-{
-  const w = 462, h = 174;
-  const haengt = reihen(w, h, { spalten: 5, zeilen: 1, b: 128, namen: ['ravensmoor_butler', 'ravensmoor_witwe', 'ravensmoor_neffe', 'blue_palm_viv', 'nachtexpress_conductor'], vonY: -30 });
-  const html = wand({ w, h, haengt, faeden: [], licht: { x: 230, y: 40, rx: 330, ry: 150 }, dunkel: boden(28, 72, 0.97) });
-  await foto('small_capsule_462x174', w, h, `${html}<div class="titel" style="top:76px">${schriftzug(65)}</div>`);
-}
+// Kleine Capsule 462 × 174: wenige Streifen und ein großer Name, sonst liest es in Listen niemand.
+await foto('small_capsule_462x174', 462, 174, mitName(streifen({ w: 462, h: 174, reihe: ['ravensmoor', 'nachtexpress', 'blue_palm', 'siegel'], kopf: 158, oben: -14, faden: false, dazu: boden(24, 62) }), 92, 80));
 // Haupt-Capsule 1232 × 706
-{
-  const w = 1232, h = 706;
-  const haengt = reihen(w, h, { spalten: 6, zeilen: 3, b: 218, namen: gemischt, vonY: -56 });
-  const html = wand({ w, h, haengt, faeden: [[1, -1], [-1, 4], [4, 11], [-1, 6], [-1, 9]], lupenOrt: { x: 606, y: 262, g: 560 }, licht: { x: 606, y: 262, rx: 760, ry: 560 }, dunkel: boden(48, 84) });
-  await foto('main_capsule_1232x706', w, h, `${html}<div class="titel" style="top:470px">${schriftzug(150)}</div>`);
-}
+await foto('main_capsule_1232x706', 1232, 706, mitName(streifen({ w: 1232, h: 706, reihe: alle, kopf: 392, oben: 76, blatt: 500, blattOben: 18, dazu: boden(52, 80) }), 188, 492));
 // Hochformat 748 × 896 und Bibliothek 600 × 900
-for (const [name, w, h, px] of [['vertical_capsule_748x896', 748, 896, 91], ['library_capsule_600x900', 600, 900, 73]]) {
-  const haengt = reihen(w, h, { spalten: 4, zeilen: 4, b: w * 0.285, namen: gemischt, vonY: -h * 0.04, vonX: -w * 0.02 });
-  const html = wand({ w, h, haengt, faeden: [[0, -1], [-1, 3], [3, 7], [-1, 9], [-1, 11]], lupenOrt: { x: w * 0.485, y: h * 0.41, g: w * 0.86 }, licht: { x: w * 0.48, y: h * 0.4, rx: w * 0.86, ry: h * 0.6 }, dunkel: boden(56, 86) });
-  await foto(name, w, h, `${html}<div class="titel" style="top:${h * 0.72}px">${schriftzug(px)}</div>`);
+for (const [name, w, h, px] of [['vertical_capsule_748x896', 748, 896, 146], ['library_capsule_600x900', 600, 900, 117]]) {
+  const g = w * 0.46;
+  const unten = h * 0.45;
+  const leute = [['gewoelbe', w * 0.1, unten - g * 0.12, g * 0.92, true], ['siegel', w * 0.9, unten - g * 0.12, g * 0.92, true], ['ravensmoor', w * 0.3, unten, g], ['blue_palm', w * 0.71, unten, g], ['nachtexpress', w * 0.5, unten + g * 0.14, g * 1.05]];
+  await foto(name, w, h, mitName(plakat({ w, h, blatt: h * 0.62, blattOben: h * 0.015, leute, dazu: boden(66, 84) }), px, h * 0.815));
 }
 // Hero der Bibliothek 3840 × 1240 (ohne Text; Wichtiges in der Mitte)
-{
-  const w = 1920, h = 620;
-  const haengt = reihen(w, h, { spalten: 10, zeilen: 3, b: 200, namen: gemischt, vonY: -10 });
-  const html = wand({ w, h, haengt, faeden: [[2, -1], [-1, 7], [7, 18], [2, 11], [-1, 13], [-1, 26], [18, 26]], lupenOrt: { x: 940, y: 296, g: 520 }, licht: { x: 940, y: 296, rx: 1060, ry: 520 }, dunkel: '' });
-  await foto('library_hero_3840x1240', 2 * w, 2 * h, html, { dichte: 2 });
-}
-await foto('library_header_920x430', 920, 430, (() => {
-  const haengt = reihen(920, 430, { spalten: 6, zeilen: 2, b: 168, namen: gemischt, vonY: -34 });
-  return `${wand({ w: 920, h: 430, haengt, faeden: [[0, -1], [-1, 3], [3, 5], [-1, 8], [8, 10]], lupenOrt: { x: 452, y: 150, g: 330 }, licht: { x: 455, y: 150, rx: 560, ry: 340 }, dunkel: boden(42, 82) })}<div class="titel" style="top:248px">${schriftzug(112)}</div>`;
-})());
+await foto('library_hero_3840x1240', 3840, 1240, streifen({ w: 1920, h: 620, reihe: breit, kopf: 500, oben: 96, blatt: 590, blattOben: 16, dazu: boden(74, 108, 0.8) }), { dichte: 2 });
 // Schriftzug für die Bibliothek, durchsichtig, 1280 × 720
-await foto('library_logo_1280x720', 1280, 720, `<div style="position:relative;width:1280px;height:720px"><img class="lupe" src="${lupe}" style="width:560px;left:368px;top:-38px"><div class="titel" style="top:430px">${schriftzug(164)}</div></div>`, { durchsichtig: true });
+await foto('library_logo_1280x720', 1280, 720, `<div style="position:relative;width:1280px;height:720px"><div class="titel">${schriftzug(270)}</div></div>`, { durchsichtig: true });
 // Hintergrund der Shopseite 1438 × 810: ruhig, damit der Text darauf lesbar bleibt
-{
-  const w = 1438, h = 810;
-  const haengt = reihen(w, h, { spalten: 7, zeilen: 4, b: 205, namen: gemischt });
-  await foto('seitenhintergrund_1438x810', w, h, wand({ w, h, haengt, faeden: [], licht: { x: 719, y: -80, rx: 1000, ry: 900 }, dunkel: `<div class="ebene" style="background:rgba(20,17,26,.72)"></div>` }), { jpg: true });
-}
+await foto('seitenhintergrund_1438x810', 1438, 810, streifen({ w: 1438, h: 810, reihe: breit, kopf: 400, oben: 60, blatt: 460, blattOben: 20, faden: false, dazu: `<div class="ebene" style="background:rgba(8,8,10,.74)"></div>${boden(20, 78)}` }), { jpg: true });
 // Ankündigungen und Events: Titelbild 800 × 450 (Steam setzt den Namen selbst daneben) und Kopf 1920 × 622
-{
-  const w = 800, h = 450;
-  const haengt = reihen(w, h, { spalten: 5, zeilen: 2, b: 178, namen: gemischt, vonY: 6 });
-  await foto('ereignis_titelbild_800x450', w, h, wand({ w, h, haengt, faeden: [[0, -1], [-1, 3], [-1, 6], [6, 8]], lupenOrt: { x: 400, y: 214, g: 400 }, licht: { x: 400, y: 214, rx: 560, ry: 370 } }));
-}
-{
-  const w = 1920, h = 622;
-  const haengt = reihen(w, h, { spalten: 10, zeilen: 3, b: 200, namen: gemischt, vonY: -10 });
-  const html = wand({ w, h, haengt, faeden: [[2, -1], [-1, 7], [7, 18], [-1, 13], [-1, 26]], lupenOrt: { x: 940, y: 210, g: 430 }, licht: { x: 940, y: 220, rx: 1060, ry: 480 }, dunkel: boden(48, 88) });
-  await foto('ereignis_kopf_1920x622', w, h, `${html}<div class="titel" style="top:388px">${schriftzug(140)}</div>`);
-}
+await foto('ereignis_titelbild_800x450', 800, 450, streifen({ w: 800, h: 450, reihe: ['ravensmoor', 'nachtexpress', 'haelfte', 'blue_palm', 'siegel'], kopf: 350, oben: 84, blatt: 420, blattOben: 14, dazu: boden(74, 110, 0.8) }));
+await foto('ereignis_kopf_1920x622', 1920, 622, mitName(streifen({ w: 1920, h: 622, reihe: breit, kopf: 420, oben: 24, blatt: 470, blattOben: 8, dazu: boden(50, 82) }), 170, 430));
 await browser.close();

@@ -1713,7 +1713,13 @@
   "start_spielen": "Play",
   "start_ansehen": "View case",
   "start_akte_nummer": "Case {n}",
-  "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
+  "@start_akte_nummer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "start_eigener_abend": "Plan your own evening",
   "handgriff_hand": "Hand",
   "handgriff_lupe": "Magnifier",
@@ -1762,14 +1768,6 @@
   "handgriff_tipp_figur": "{name} belongs here at this time.",
   "handgriff_tipp_weg": "{name} wasn't here at this time.",
   "handgriff_stand": "{n} of {m}",
-  "@start_akte_nummer": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "start_eigener_abend": "Plan your own evening",
   "stimmen_titel": "Voices",
   "stimmen_hinweis": "When you open a case or a chapter, the app downloads its voices. If one is missing, your device's own voice reads instead.",
   "stimmen_von_selbst": "Download voices automatically",
@@ -1998,7 +1996,8 @@
   "handgriff_scheibe": "Cipher disc",
   "handgriff_tipp_scheibe": "The first word begins with {buchstabe}.",
   "handgriff_tipp_scheibe_da": "Now you can read it.",
-  "einsatz_plakat": "Sneak through the houses at night",
+  "einsatz_plakat": "Everyone is asleep. Almost everyone.",
+  "einsatz_umfang": "{anzahl, plural, =1{One night} other{{anzahl} nights}} of sneaking, solo",
   "einsatz_titel": "Night jobs",
   "einsatz_einleitung": "Some things you only learn while everyone is asleep. In alone, out unseen.",
   "einsatz_nacht": "Night {nummer}",
@@ -2328,28 +2327,112 @@
   "gemeinsam_tut_liest": "is listening",
   "gemeinsam_weghoeren": "Stop listening",
   "gemeinsam_weiter_kapitel": "Continue: {titel}",
+  "befragen_knopf": "Ask yourself",
+  "befragen_folge": "Strike the right note for a success, otherwise it is a partial success.",
+  "befragen_folge_gruendlich": "You ask thoroughly: one wrong note is free.",
+  "befragen_vertrauen": "Trust",
+  "befragen_gesicht": "Listen and watch the face. With one sentence it does not match.",
+  "befragen_gesicht_wahl": "At which sentence did the face say something else?",
+  "befragen_nochmal": "Once more",
+  "befragen_daneben": "Nothing there. A suspicion like that costs trust.",
+  "befragen_schweigen": "Say nothing now. Hold the button and bear the silence.",
+  "befragen_halten": "Hold and stay silent",
+  "befragen_haelt": "Do not let go …",
+  "befragen_weiter": "Continue",
+  "befragen_zuhoeren": "Listen",
+  "befragen_gut": "Asked in person, every note struck",
+  "befragen_halb": "Asked in person, with a stumble",
+  "befragen_protokoll": "asked in person",
+  "befragen_ueberspringen": "Skip",
+  "befragen_gewinn": "You found the right tone every time. That saves {min} night minutes.",
   "handgriff_schritte_hilfe": "He starts here: {raum}. Listen, then tap the rooms he walks through.",
-  "@handgriff_schritte_hilfe": {"description": "Schritte in der Nacht: Hilfe am Anfang", "placeholders": {"raum": {"type": "String"}}},
+  "@handgriff_schritte_hilfe": {
+    "description": "Schritte in der Nacht: Hilfe am Anfang",
+    "placeholders": {
+      "raum": {
+        "type": "String"
+      }
+    }
+  },
   "handgriff_schritte_hoeren": "Listen",
-  "@handgriff_schritte_hoeren": {"description": "Schritte in der Nacht: Knopf, spielt den Gang ab"},
+  "@handgriff_schritte_hoeren": {
+    "description": "Schritte in der Nacht: Knopf, spielt den Gang ab"
+  },
   "handgriff_schritte_halt": "Stop",
-  "@handgriff_schritte_halt": {"description": "Schritte in der Nacht: Knopf, hält an"},
+  "@handgriff_schritte_halt": {
+    "description": "Schritte in der Nacht: Knopf, hält an"
+  },
   "handgriff_schritte_spur": "My trail",
-  "@handgriff_schritte_spur": {"description": "Schritte in der Nacht: Knopf, spielt den selbst gezeichneten Weg ab"},
+  "@handgriff_schritte_spur": {
+    "description": "Schritte in der Nacht: Knopf, spielt den selbst gezeichneten Weg ab"
+  },
   "handgriff_schritte_mitschrift": "Transcript",
-  "@handgriff_schritte_mitschrift": {"description": "Schritte in der Nacht: Knopf, zeigt Böden und Türen als Bild und Text"},
+  "@handgriff_schritte_mitschrift": {
+    "description": "Schritte in der Nacht: Knopf, zeigt Böden und Türen als Bild und Text"
+  },
   "handgriff_schritte_vergleich": "That was the route",
-  "@handgriff_schritte_vergleich": {"description": "Schritte in der Nacht: Knopf, wenn der Weg vollständig ist"},
+  "@handgriff_schritte_vergleich": {
+    "description": "Schritte in der Nacht: Knopf, wenn der Weg vollständig ist"
+  },
   "handgriff_schritte_kein_weg": "There's no door from here to there.",
-  "@handgriff_schritte_kein_weg": {"description": "Schritte in der Nacht: falscher Raum angetippt"},
+  "@handgriff_schritte_kein_weg": {
+    "description": "Schritte in der Nacht: falscher Raum angetippt"
+  },
   "handgriff_schritte_falsch": "Right up to here: {raum}. After that it sounded different.",
-  "@handgriff_schritte_falsch": {"description": "Schritte in der Nacht: Der Weg stimmt nur bis zu diesem Raum", "placeholders": {"raum": {"type": "String"}}},
+  "@handgriff_schritte_falsch": {
+    "description": "Schritte in der Nacht: Der Weg stimmt nur bis zu diesem Raum",
+    "placeholders": {
+      "raum": {
+        "type": "String"
+      }
+    }
+  },
   "handgriff_schritte_tipp": "The next room was: {raum}.",
-  "@handgriff_schritte_tipp": {"description": "Schritte in der Nacht: Tipp", "placeholders": {"raum": {"type": "String"}}},
+  "@handgriff_schritte_tipp": {
+    "description": "Schritte in der Nacht: Tipp",
+    "placeholders": {
+      "raum": {
+        "type": "String"
+      }
+    }
+  },
   "handgriff_schritte_boden": "{boden, select, holz{wood} stein{stone} teppich{carpet} kies{gravel} gras{grass} schnee{snow} other{sand}}",
-  "@handgriff_schritte_boden": {"description": "Schritte in der Nacht: Name des Bodens", "placeholders": {"boden": {"type": "String"}}},
+  "@handgriff_schritte_boden": {
+    "description": "Schritte in der Nacht: Name des Bodens",
+    "placeholders": {
+      "boden": {
+        "type": "String"
+      }
+    }
+  },
   "handgriff_schritte_zeile": "{n, plural, =1{1 step} other{{n} steps}} on {boden}, {seite, select, links{left} rechts{right} other{centre}}, {nah, select, nah{near} other{far}}",
-  "@handgriff_schritte_zeile": {"description": "Schritte in der Nacht: ein Raum in der Mitschrift, n sind Schritte", "placeholders": {"n": {"type": "int"}, "boden": {"type": "String"}, "seite": {"type": "String"}, "nah": {"type": "String"}}},
+  "@handgriff_schritte_zeile": {
+    "description": "Schritte in der Nacht: ein Raum in der Mitschrift, n sind Schritte",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "boden": {
+        "type": "String"
+      },
+      "seite": {
+        "type": "String"
+      },
+      "nah": {
+        "type": "String"
+      }
+    }
+  },
   "handgriff_schritte_durch": "{art, select, tuer{door} glas{glass door} gitter{iron gate} vorhang{curtain} treppe{{stufen} stairs} schwelle{creaking board} other{no sound}}",
-  "@handgriff_schritte_durch": {"description": "Schritte in der Nacht: was man beim Weitergehen hört", "placeholders": {"art": {"type": "String"}, "stufen": {"type": "int"}}}
+  "@handgriff_schritte_durch": {
+    "description": "Schritte in der Nacht: was man beim Weitergehen hört",
+    "placeholders": {
+      "art": {
+        "type": "String"
+      },
+      "stufen": {
+        "type": "int"
+      }
+    }
+  }
 }

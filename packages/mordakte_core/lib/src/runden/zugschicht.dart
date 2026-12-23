@@ -11,6 +11,9 @@ class ZugParameter {
   final int umweg;
   final int gruendlich;
   final int erfolgGewinn;
+
+  /// Nachtminuten, die eine Befragung spart, wenn der Tisch selbst gefragt und jeden Ton getroffen hat.
+  final int gespraechGewinn;
   final int abstecher;
   final int abstecherPechZeit;
   /// Höchstens eingelöste Seifenblasen-Marken je Partie (K-07).
@@ -44,6 +47,7 @@ class ZugParameter {
     this.umweg = 3,
     this.gruendlich = 2,
     this.erfolgGewinn = 7,
+    this.gespraechGewinn = 3,
     this.abstecher = 7,
     this.abstecherPechZeit = 3,
     this.markenMax = 3,
@@ -255,6 +259,12 @@ class Zugschicht {
     if (minuten < 0) throw ArgumentError('nur dazu');
     rest += minuten;
     ereignisse.add('karte:zeit+$minuten');
+  }
+
+  /// Eine Befragung, in der der Tisch jeden Ton getroffen hat: Sie ging schneller. Ändert weder Wahl noch Fund.
+  void gutGefragt(String id) {
+    rest += p.gespraechGewinn;
+    ereignisse.add('$id:gefragt+${p.gespraechGewinn}');
   }
 
   /// Marken-Karte: eine Seifenblasen-Marke in den Bestand. Einlösen bleibt an

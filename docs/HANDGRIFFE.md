@@ -172,6 +172,39 @@ sich die offene Aufgabe darauf ein, sobald hier niemand zieht. Ansehen: `flutter
 | `zahlenschloss` | Rädchen drehen, dann den Bügel drücken | `loesung`, 2 bis 6 Zeichen. `zeichen`: was auf jedem Rädchen steht, sonst die Ziffern. `grund`, `grundfarbe`: die Kiste, sonst `dielen` |
 | `scheibe` | zwei Pappscheiben drehen, bis der Satz lesbar wird | `klartext` in Großbuchstaben ohne Umlaute, bis etwa 50 Zeichen. `schluessel`: um wie viele Buchstaben, 1 bis 25. `grund`, `grundfarbe` |
 
+## `befragen`: „Selbst fragen“ im Krimiabend
+
+Ein kurzes Gespräch unter vier Augen, zwei oder drei Schritte lang. Die Person steht
+groß im Bild und lebt, ihr Gesicht gehört zum Rätsel. Die Szene steht wie die Suchen in
+`content/handgriffe/<akte>.json`, der Schlüssel ist die Wahl, bei der man zu der Person geht.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `person` | Kennung aus dem Kanon, dieselbe wie im Ziel der Wahl |
+| `titel`, `auftrag` | wie oben; `auftrag` steht am Würfel, wo es einen gibt |
+| `schritte` | 2 oder 3, siehe unten |
+| `satz` | womit sie am Ende zu erzählen anfängt. Die Aussage selbst steht erst auf der Karte danach |
+
+| `art` | Was man tut | Felder |
+| --- | --- | --- |
+| `ton` | den richtigen Ton treffen | `text`, `miene`, drei `antworten`: `text`, `gut` (2 trifft, 1 geht so, 0 verstimmt), `antwort` (was sie dann sagt), `miene` |
+| `gesicht` | zuhören und merken, bei welchem Satz das Gesicht nicht passt | drei oder vier `saetze`: `text`, `miene`; genau einer mit `verrat`, der Miene, die kurz durchrutscht. `antwort`: was sie sagt, wenn man sie ertappt |
+| `schweigen` | den Knopf halten und nichts sagen, während sie es einem schwer macht | `text`, `miene`, `sekunden` (4 bis 9), `zeilen` (was sie dazwischenwirft), `antwort` (wenn man doch redet), `satz` (wenn man durchhält) |
+
+Mienen: `ruhig`, `freundlich`, `traurig`, `misstrauisch`, `erschrocken`, `aergerlich`.
+Ein Gespräch verrät nie mehr als die Karte danach und nie etwas, das vom Täter abhängt:
+Es klingt in jedem Pfad gleich.
+
+Im Abend kommt das Gespräch, sobald die Figur bei der Person steht, vor deren Aussage.
+Wer jeden Ton trifft, spart 3 Nachtminuten (`ZugParameter.gespraechGewinn`). Wer stolpert
+oder überspringt, verliert nichts, und die Aussage ist immer dieselbe. Steht die Person in einer
+Entscheidung mit Suchen zur Wahl, wird dort gewürfelt; dann ersetzt das Gespräch den Wurf wie bei
+„Selbst nachsehen“. Online-Abende laufen ohne.
+
+`test/party_widgets/selbst_suchen_test.dart` prüft, dass jede Person ein Gespräch hat. Ansehen:
+`AKTE=<akte> flutter test tool/bild/befragen_bogen_test.dart` (`NUR`, `GERAET=hoch|quer|pc`), auf der
+Karte `AKTE=<akte> WAHL=<wahl> flutter test tool/bild/karte_bogen_test.dart`.
+
 # Szenen zum Hören
 
 Alle drei gehen auch ohne Ton: Was man hört, ist zugleich zu sehen. Die Stimmen
@@ -313,7 +346,7 @@ eine Akte oder eine Stelle, bleibt es dort beim Würfeln.
 {"stellen": {"e2_1_ascheneimer": [ {"handgriff": "nahaufnahme", …}, … ]}}
 ```
 
-Der Schlüssel ist die Kennung der Wahl (nur Suchen, keine Befragungen). Mehrere
+Der Schlüssel ist die Kennung der Wahl (für Personen gibt es `befragen`, siehe unten). Mehrere
 Szenen laufen nacheinander, zwei reichen. Ohne Tipp gilt es als Erfolg, mit Tipp
 als Teilerfolg; wer gründlich sucht, hat einen Tipp frei. Pech gibt es von Hand nicht.
 

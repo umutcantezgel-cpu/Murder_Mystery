@@ -13,6 +13,7 @@ import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
+import 'package:mordakte/einsatz/einsatz.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/haelfte_bild.dart';
@@ -76,6 +77,7 @@ void main() {
     await tester.runAsync(() async {
       await AktenKatalog.laden();
       await Geschichte.laden();
+      await Einsaetze.kennungen();
       await tester.pumpWidget(MordakteApp(app: state, initialLocation: ort));
     });
     await warten(tester, find.byType(Filmplakat));
@@ -152,11 +154,35 @@ void main() {
     mitten.dispose();
   });
 
+  testWidgets('Der zweite Film sind die Nachteinsätze: „Hineinschleichen“ führt in die nächste offene Nacht', (tester) async {
+    DetekteiSeite.zuletzt = 'nacht';
+    handy(tester, 390, 1);
+    final naechte = (await tester.runAsync(Einsaetze.kennungen))!;
+    String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
+    final state = await starte(tester);
+    expect([for (final p in tester.widgetList<Filmplakat>(find.byType(Filmplakat))) p.akte].take(2), ['haelfte', 'nacht']);
+    expect(find.text('24 Nächte zum Schleichen, allein'), findsOneWidget);
+    await tester.tap(find.text('Hineinschleichen'));
+    await warten(tester);
+    expect(pfad(), Routes.einsatzVon(naechte[0]));
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+
+    DetekteiSeite.zuletzt = 'nacht';
+    final mitten = await starte(tester, vorher: (m) => m.bucheEinsatz(naechte.first, sterne: 3, sekunden: 100, gesehen: false));
+    expect(find.text('2 von 72 Sternen'), findsOneWidget);
+    await tester.tap(find.text('Hineinschleichen'));
+    await warten(tester);
+    expect(pfad(), Routes.einsatzVon(naechte[1]));
+    await tester.pumpWidget(const SizedBox.shrink());
+    mitten.dispose();
+  });
+
   testWidgets('Jedes Plakat stellt seine Akte groß ins Bild, ein zweiter Tipp öffnet sie', (tester) async {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
     for (final (i, titel) in akten.indexed.skip(1)) {
-      await tester.tap(find.byType(Filmplakat).at(i + 1));
+      await tester.tap(find.byType(Filmplakat).at(i + 2));
       await warten(tester);
       final held = find.byWidgetPredicate((w) => w is MAktentitel && w.titel == titel && w.groesse > 50);
       expect(held, findsOneWidget, reason: titel);
