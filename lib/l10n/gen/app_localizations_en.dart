@@ -7438,6 +7438,15 @@ class LEn extends L {
   String get ermittlung_womit => 'What do you show?';
 
   @override
+  String get ermittlung_hand_zeigen => 'Show this';
+
+  @override
+  String get ermittlung_hand_los => 'Let go';
+
+  @override
+  String get ermittlung_hand_gezeigt => 'Already shown';
+
+  @override
   String get ermittlung_alles => 'Everything';
 
   @override
@@ -7514,6 +7523,9 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ermittlung_so_entschieden => 'What you decided';
 
   @override
   String ermittlung_geschafft(String titel) {
@@ -8033,6 +8045,9 @@ class LEn extends L {
 
   @override
   String get ermittlung_leerer_platz => 'Drop a note here';
+
+  @override
+  String get ermittlung_karten => 'Cards';
 
   @override
   String get ermittlung_liste => 'List';

@@ -12583,6 +12583,24 @@ abstract class L {
   /// **'Was legst du vor?'**
   String get ermittlung_womit;
 
+  /// Knopf: legt der Person die vorderste Karte aus der Hand vor. Dasselbe geschieht, wenn man die Karte nach oben zieht.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlegen'**
+  String get ermittlung_hand_zeigen;
+
+  /// Steht auf dem Tisch, solange man eine Karte über die Person hält: Finger loslassen, dann ist sie vorgelegt.
+  ///
+  /// In de, this message translates to:
+  /// **'Loslassen'**
+  String get ermittlung_hand_los;
+
+  /// Über einer Karte, die diese Person schon gesehen hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon gezeigt'**
+  String get ermittlung_hand_gezeigt;
+
   /// No description provided for @ermittlung_alles.
   ///
   /// In de, this message translates to:
@@ -12696,6 +12714,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}'**
   String ermittlung_bericht_falsch(int n);
+
+  /// Am Ende eines Kapitels; darunter stehen die Antworten, die man gewählt hat.
+  ///
+  /// In de, this message translates to:
+  /// **'So hast du entschieden'**
+  String get ermittlung_so_entschieden;
 
   /// No description provided for @ermittlung_geschafft.
   ///
@@ -13554,6 +13578,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Notiz hierher'**
   String get ermittlung_leerer_platz;
+
+  /// No description provided for @ermittlung_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'Karten'**
+  String get ermittlung_karten;
 
   /// No description provided for @ermittlung_liste.
   ///
