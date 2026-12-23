@@ -224,20 +224,24 @@ String _punkte(List<String> zeilen) => [for (final z in zeilen) '– $z'].join('
 
 /// Karten der Übersicht: zwei je Zeile, alle gleich groß.
 const _kartenAbstand = 12.0;
-const _kartenHoehe = 124.0;
+
+/// Neun Karten (acht Rollen und der Detektiv) kommen flacher und dichter auf ein
+/// Blatt, sonst stünde die letzte allein auf dem zweiten.
+({double hoehe, double abstand}) _kartenMass(int anzahl) => anzahl == 9 ? (hoehe: 113.0, abstand: 7.0) : (hoehe: 124.0, abstand: _kartenAbstand);
 const _farbStreifen = 7.0;
 const _kartenRand = 9.0;
+double _randOben(double hoehe) => hoehe < 124 ? 6 : _kartenRand;
 double get _kartenBreite => (DruckStil.breite - _kartenAbstand) / 2;
 double get _innenBreite => _kartenBreite - _farbStreifen - 2 * _kartenRand - 1.6;
-const _innenHoehe = _kartenHoehe - 2 * _kartenRand - 1.6;
 
 /// Alle wählbaren Figuren als gleich große Karten ([uebersichtFiguren]): mit [rollen]
 /// nur die Figuren bei dieser Personenzahl und der Satz „Bei n Personen sind diese
 /// Figuren dabei“, ohne alle mit dem Hinweis, dass es auf die Zahl ankommt.
 void charakteruebersicht(pw.Document doc, SteckbriefKontext k, {int? rollen}) {
   final ids = uebersichtFiguren(k, rollen: rollen);
-  final g = _kartenGroesse(k);
-  final karten = [for (final id in ids) _karte(k, steckbriefFigur(k, id, uebersicht: true), g)];
+  final (:hoehe, :abstand) = _kartenMass(ids.length);
+  final g = _kartenGroesse(k, hoehe);
+  final karten = [for (final id in ids) _karte(k, steckbriefFigur(k, id, uebersicht: true), g, hoehe)];
   doc.addPage(pw.MultiPage(
     pageFormat: DruckStil.format,
     margin: DruckStil.rand,
@@ -253,13 +257,13 @@ void charakteruebersicht(pw.Document doc, SteckbriefKontext k, {int? rollen}) {
       pw.SizedBox(height: 14),
       for (var i = 0; i < karten.length; i += 2)
         pw.Padding(
-          padding: const pw.EdgeInsets.only(bottom: _kartenAbstand),
+          padding: pw.EdgeInsets.only(bottom: abstand),
           child: pw.Row(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
               karten[i],
               pw.SizedBox(width: _kartenAbstand),
-              if (i + 1 < karten.length) karten[i + 1] else pw.SizedBox(width: _kartenBreite, height: _kartenHoehe),
+              if (i + 1 < karten.length) karten[i + 1] else pw.SizedBox(width: _kartenBreite, height: hoehe),
             ],
           ),
         ),
@@ -267,25 +271,26 @@ void charakteruebersicht(pw.Document doc, SteckbriefKontext k, {int? rollen}) {
   ));
 }
 
-final _kartenGroessen = Expando<double>();
+final _kartenGroessen = Expando<Map<double, double>>();
 
 /// Eine Schriftgröße für alle Karten der Akte: die kleinste, bei der jede Karte passt.
-double _kartenGroesse(SteckbriefKontext k) => _kartenGroessen[k] ??= [
+double _kartenGroesse(SteckbriefKontext k, double hoehe) => (_kartenGroessen[k] ??= {})[hoehe] ??= [
       for (final id in uebersichtFiguren(k))
-        k.stil.passendeGroesse((g) => _karteInhalt(k, steckbriefFigur(k, id, uebersicht: true), g), _innenBreite, _innenHoehe,
+        k.stil.passendeGroesse((g) => _karteInhalt(k, steckbriefFigur(k, id, uebersicht: true), g), _innenBreite,
+            hoehe - 2 * _randOben(hoehe) - 1.6,
             start: 10.5, wo: 'Übersicht $id'),
     ].reduce(min);
 
-pw.Widget _karte(SteckbriefKontext k, SteckbriefFigur f, double g) => pw.Container(
+pw.Widget _karte(SteckbriefKontext k, SteckbriefFigur f, double g, double hoehe) => pw.Container(
       width: _kartenBreite,
-      height: _kartenHoehe,
+      height: hoehe,
       decoration: pw.BoxDecoration(border: pw.Border.all(color: DruckStil.linie, width: 0.8)),
       child: pw.Row(
         crossAxisAlignment: pw.CrossAxisAlignment.stretch,
         children: [
           pw.Container(width: _farbStreifen, color: PdfColor.fromHex(f.farbe)),
           pw.Padding(
-            padding: const pw.EdgeInsets.all(_kartenRand),
+            padding: pw.EdgeInsets.symmetric(horizontal: _kartenRand, vertical: _randOben(hoehe)),
             child: pw.SizedBox(width: _innenBreite, child: _karteInhalt(k, f, g)),
           ),
         ],
