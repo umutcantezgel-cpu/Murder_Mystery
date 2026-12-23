@@ -11,6 +11,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | --- | --- | --- |
 | Geräusche | `*.ogg` | `packages/mordakte_klang/lib/src/musik/geraeusche.dart` |
 | Atmosphären | `musik/atmo_*.ogg` | `…/musik/atmosphaeren.dart` |
+| Stimmengewirr | `musik/atmo_fest.ogg`, `musik/atmo_tafel.ogg` | gemischt mit `werkstatt/gaeste.py` aus eigenen Kapitelstimmen (siehe Stimmen) und Geräuschen von oben |
 | Klänge mit Ort auf der Karte | `musik/quelle_*.ogg` | `…/musik/quellen.dart` |
 | Laute aus der Ferne | `musik/fern_*.ogg` | `…/musik/ferne.dart` |
 | Geräusche in vorgelesenen Szenen | `musik/szene_*.ogg` | `…/musik/szenen.dart` |
@@ -128,6 +129,13 @@ zum Suchen und Umsehen und in der Plattenkiste die Zugabe der B-Seite: Auf
 Zehenspitzen, Wendeltreppe, Neun kalte Zimmer, Von Wagen zu Wagen, Eismaschine,
 Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“ (`stuecke/spur.dart`).
 
+Am PC und im Browser wechselt sich noch ein viertes Stück ab,
+`musik_<akte>_nacht` im Ordner `nacht/`: Kerzenreste, Schnee auf den Zinnen, Der
+Morgen nach dem Sturm, Alle schlafen, „Vier Uhr zehn“, Testbild, Nach zehn, Unter
+dem Sand. Zur Detektei gehören `detektei_abend` (Licht im zweiten Stock) und
+`detektei_spur` (Siebenunddreißig Stufen); in beiden steckt das Pausenzeichen der
+Tannenhöhe, C A F E (`stuecke/nacht.dart`).
+
 Musik der großen Geschichte (`stuecke/geschichte.dart`): `geschichte` (Die
 andere Hälfte), `verhoer` (Setzen Sie sich), `kontor` (Wir schneiden nur),
 `nachtradio` (Nachtradio), `raetsel` (Kopf über Papier), `archiv` (Fünf
@@ -136,7 +144,8 @@ Dienstbücher), `gestaendnis` (Das ganze Blatt).
 Verhöre und Rätsel der Kapitel (`stuecke/kapitel.dart`, alle d-Moll, die Verhöre
 mit zweiter Spur): `verhoer_schloss` (Unter vier Augen), `verhoer_nacht` (Fünf
 Fragen), `verhoer_garten` (Und wo waren Sie?), `verhoer_siegel` (Im Schatten des
-Zelts), `raetsel_2` (Zettel mit Löchern), `raetsel_3` (Drei Bleistifte).
+Zelts), `verhoer_treppe` (Zwei Stufen Abstand, nur PC und Web), `raetsel_2`
+(Zettel mit Löchern), `raetsel_3` (Drei Bleistifte).
 Finale: `live` (Live auf der Tannenhöhe), `ohne_schnitt` (Ohne Schnitt).
 
 Die acht Folgen des Nachtradios (`assets/klang/stimme/nachtradio_<nr>/`) sind aus

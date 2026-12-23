@@ -29,6 +29,7 @@ import '../stil/tokens.dart';
 import '../geschichte/geschichte_seite.dart';
 import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
+import '../ermittlung/gemeinsam/lobby.dart';
 import '../ermittlung/seite.dart';
 import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
@@ -91,6 +92,10 @@ abstract final class Routes {
 
   /// Die große Geschichte: Übersicht, eine Folge des Nachtradios, eine Zustellung.
   static const geschichte = '/geschichte';
+
+  /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
+  static const gemeinsam = '/gemeinsam';
+  static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';
@@ -244,6 +249,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: '/geschichte/post/:id',
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, ZustellungSeite(id: s.pathParameters['id'] ?? ''))),
+    ),
+    GoRoute(
+      path: Routes.gemeinsam,
+      pageBuilder: (c, s) {
+        final raum = s.uri.queryParameters['raum'];
+        return _fade(c, s, _zurueckNach(Routes.geschichte, GemeinsamSeite(key: ValueKey(raum), raum: raum)));
+      },
     ),
     GoRoute(
       path: Routes.ermittlung,

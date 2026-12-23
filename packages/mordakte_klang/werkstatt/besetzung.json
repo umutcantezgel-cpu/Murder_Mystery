@@ -111,6 +111,8 @@
   "geschichte_02": {"nachtradio": ["vera", -1, "nah"], "burgwart": ["michael", -2.5, "telefon"]},
   "ravensmoor": {"edmund": ["paul", 1, "alt"], "konstabler": ["paul", 3.5]},
   "ravensmoor_07": {"butler@v_gestaendnis": ["charles", 0, "leise"], "butler@e_wahl": ["charles", 0, "leise"]},
+  "ravensmoor_09": {"bodkin": ["michael", -2.5, "langsam"], "nib": ["michael", 2.5, "nah"], "butler@e_ganz": ["charles", 0, "leise"], "butler@e_lesen": ["charles", 0, "leise"]},
+  "geschichte_04": {"nachtradio": ["vera", -1, "nah"], "hedda": ["anna", -1.5, "geklebt"], "fahrer": ["michael", 2]},
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "siegel": {"miss_wren": ["estelle", -2]},
   "nachtexpress": {"miss_wren": ["estelle", -3, "alt"]},

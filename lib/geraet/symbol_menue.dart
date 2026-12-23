@@ -1,13 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 
 import '../abend/abend_speicher.dart';
 import '../app/router.dart';
+import '../geschichte/geschichte.dart';
 import '../l10n/lookup.dart';
+import '../meta/meta_store.dart';
 import 'schnellstart.dart';
 
-/// Hält das Menü am App-Symbol passend: Liegt ein Abend bereit, steht „Abend fortsetzen“ mit seinem Titel ganz oben.
+/// Hält das Menü am App-Symbol passend: Liegt ein Abend bereit, steht „Abend fortsetzen“ mit seinem Titel ganz oben,
+/// bei der langen Geschichte das nächste Kapitel.
 /// Sitzt einmal um die ganze App und zeichnet selbst nichts.
 class SymbolMenue extends StatefulWidget {
   const SymbolMenue({super.key, required this.child});
@@ -20,23 +24,28 @@ class SymbolMenue extends StatefulWidget {
 
 class _SymbolMenueState extends State<SymbolMenue> {
   late L _l;
+  Future<Geschichte>? _geschichte;
+  late final MetaStore _meta = context.read<MetaStore>();
 
   @override
   void initState() {
     super.initState();
     AbendSpeicher.abgelegt.addListener(_schreiben);
+    _meta.addListener(_schreiben);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _l = L.of(context);
+    _geschichte = null;
     _schreiben(); // Auch nach einem Wechsel der Sprache.
   }
 
   @override
   void dispose() {
     AbendSpeicher.abgelegt.removeListener(_schreiben);
+    _meta.removeListener(_schreiben);
     super.dispose();
   }
 
@@ -49,10 +58,14 @@ class _SymbolMenueState extends State<SymbolMenue> {
       return;
     }
     final titel = (await AbendSpeicher.lesen())?['titel'] as String?;
+    if (!Schnellstart.gibtEs) return;
+    final geschichte = await (_geschichte ??= Geschichte.laden());
     if (!mounted) return;
     Schnellstart.instanz.setzen([
       if (AbendSpeicher.abgelegt.value == true) Sprung(SprungBild.weiter, _l.abend_fortsetzen, Routes.weiter, dazu: titel),
+      Sprung(SprungBild.geschichte, geschichte.titel, Routes.geschichte, dazu: geschichte.naechstes(_meta)?.titel),
       Sprung(SprungBild.mitspielen, _l.sprung_mitspielen, Routes.beitreten, dazu: _l.sprung_mitspielen_dazu),
+      Sprung(SprungBild.tag, _l.tagesfall_titel, Routes.tagesfall),
       Sprung(SprungBild.abend, _l.detektei_neuer_abend, Routes.abendNeu),
     ]);
   }

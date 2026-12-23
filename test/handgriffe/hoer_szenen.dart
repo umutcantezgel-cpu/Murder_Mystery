@@ -51,3 +51,77 @@ const stimmprobeSzene = <String, Object?>{
     {'id': 'bruno', 'name': 'Bruno', 'text': 'Das Telefon im Flur geht doch seit Wochen nicht.', 'warum': 'Bruno ist viel tiefer. Seine Linien stehen dichter.'},
   ],
 };
+
+/// Ein altes Funkgerät: zwei Stimmen, ein Morsezeichen, ein Sender, der nur ablenkt.
+const funkSzene = <String, Object?>{
+  'handgriff': 'funk',
+  'id': 'funkspruch',
+  'titel': 'Das Funkgerät im Bootshaus',
+  'auftrag': 'Drei Schiffe funken heute Nacht. Eines davon lügt.',
+  'ende': 'Kein Nebel, kein Leuchtturm. Die Möwe lag die ganze Nacht im Hafen.',
+  'von': 3,
+  'bis': 8,
+  'sender': [
+    {'bei': 22, 'wer': 'a', 'name': 'Kutter Hanna', 'text': 'Hier Hanna. Wir liegen vor der Sandbank und sehen nichts. Nebel bis unter die Reling.'},
+    {'bei': 47, 'wer': 'b', 'name': 'Landfunk', 'text': 'Und nun die Preise für Kartoffeln und Rüben.', 'pflicht': false},
+    {'bei': 64, 'wandert': 2.5, 'wer': 'c', 'name': 'Yacht Möwe', 'text': 'Hier Möwe. Klare Sicht. Wir sehen den Leuchtturm und fahren weiter nach Norden.'},
+    {'bei': 86, 'name': 'Leuchtturm', 'morse': 'LICHT AUS'},
+  ],
+  'frage': 'Wer sagt nicht die Wahrheit?',
+  'antworten': [
+    {'text': 'Der Kutter Hanna', 'warum': 'Nebel meldet auch der Leuchtturm: Er hat das Licht gelöscht.'},
+    {'text': 'Die Yacht Möwe', 'richtig': true},
+    {'text': 'Der Leuchtturm', 'warum': 'Ein Leuchtturm hat keinen Grund, sein eigenes Licht zu leugnen.'},
+  ],
+};
+
+/// Ein Streit hinter der Wand. Drei Sätze davon zählen.
+const wandSzene = <String, Object?>{
+  'handgriff': 'wand',
+  'id': 'streit',
+  'titel': 'Zimmer sieben',
+  'auftrag': 'Nebenan streiten zwei. Finde heraus, worum es geht.',
+  'ende': 'Um Geld ging es nie. Es ging um einen Brief, der nicht ankommen sollte.',
+  'gespraech': [
+    {'wer': 'a', 'name': 'Frau', 'text': 'Du hast gesagt, er ist verbrannt.', 'wichtig': true, 'wo': [0.2, 0.4], 'bis': [0.35, 0.5]},
+    {'wer': 'b', 'name': 'Mann', 'text': 'Leiser. Die Wände hier sind aus Papier.', 'wo': [0.75, 0.6]},
+    {'wer': 'a', 'name': 'Frau', 'text': 'Der Brief liegt im Klavier. Ich habe ihn selbst gesehen.', 'wichtig': true, 'bis': [0.6, 0.35]},
+    {'wer': 'b', 'name': 'Mann', 'text': 'Dann hol ihn. Heute noch, bevor sie spielt.', 'wichtig': true, 'laut': 0.6, 'bis': [0.85, 0.3]},
+  ],
+  'frage': 'Wo ist der Brief?',
+  'antworten': [
+    {'text': 'Verbrannt', 'warum': 'Das hat er behauptet. Sie weiß es besser.'},
+    {'text': 'Im Klavier', 'richtig': true},
+    {'text': 'Bei ihm in der Tasche', 'warum': 'Dann müsste niemand ihn holen.'},
+  ],
+};
+
+/// Ein Tonband voller Beweise, und auf dem Tisch liegt, womit sie gemacht sind.
+const geraeuscheSzene = <String, Object?>{
+  'handgriff': 'geraeusche',
+  'id': 'hoerspiel',
+  'titel': 'Der Tisch des Geräuschemachers',
+  'auftrag': 'Womit ist das Band gemacht?',
+  'ende': 'Kein Gewitter, keine Kutsche. Nur ein Tisch und zwei geschickte Hände.',
+  'band': [
+    {'klang': 'donner2', 'text': 'Es donnert'},
+    {'klang': 'szene_regen', 'text': 'Regen am Fenster'},
+    {'klang': 'szene_hufe', 'text': 'Eine Kutsche fährt vor'},
+    {'klang': 'szene_schneeschritte', 'text': 'Schritte im Schnee'},
+    {'klang': 'fern_bahn1', 'text': 'Ganz hinten fährt eine Bahn', 'echt': true},
+  ],
+  'dinge': [
+    {'id': 'nuss', 'was': 'kokosnuss', 'name': 'Zwei halbe Kokosnüsse', 'klang': 'szene_hufe'},
+    {'id': 'blech', 'was': 'donnerblech', 'name': 'Ein Blech', 'klang': 'donner2'},
+    {'id': 'sieb', 'was': 'erbsensieb', 'name': 'Sieb mit Erbsen', 'klang': 'szene_regen'},
+    {'id': 'beutel', 'was': 'staerkebeutel', 'name': 'Beutel mit Stärke', 'klang': 'szene_schneeschritte'},
+    {'id': 'handschuh', 'was': 'handschuh', 'name': 'Lederhandschuhe', 'klang': 'szene_fluegel', 'warum': 'Handschuhe klatschen wie Flügel. Hier flattert aber nichts.'},
+    {'id': 'wind', 'was': 'windmaschine', 'name': 'Trommel mit Kurbel', 'klang': 'szene_wind'},
+  ],
+  'frage': 'Was beweist das Band?',
+  'antworten': [
+    {'text': 'In der Nacht gab es ein Gewitter.', 'warum': 'Der Donner kommt aus einem Blech.'},
+    {'text': 'Es wurde dort aufgenommen, wo man die Bahn hört.', 'richtig': true},
+    {'text': 'Jemand kam mit der Kutsche.', 'warum': 'Die Kutsche waren zwei Kokosnüsse.'},
+  ],
+};

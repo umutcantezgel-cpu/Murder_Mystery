@@ -51,6 +51,12 @@ abstract interface class SzenenErweiterung {
   bool get exakteFiguren;
 }
 
+/// Optional: Aussehen der anderen Detektive auf der Karte (gemeinsam ermitteln).
+abstract interface class SzenenMitspieler {
+  /// `null` heißt: Vorgabe aus Mantel und Hut.
+  LookDef? aussehenVon(String detektiv);
+}
+
 /// Optional: Die Kamera zeigt statt des Detektivs das ganze Bild, etwa das
 /// Schloss bei der Ankunft. Der Detektiv bleibt klein im Vordergrund.
 abstract interface class SzenenWeitblick {

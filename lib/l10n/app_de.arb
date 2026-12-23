@@ -6730,7 +6730,7 @@
       }
     }
   },
-  "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.",
+  "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht.",
   "ermittlung_hilfe": "Hilfe",
   "ermittlung_mehr_hilfe": "Noch eine Hilfe",
   "ermittlung_nachhaken": "Nachhaken",
@@ -6808,12 +6808,6 @@
   },
   "ermittlung_zur_uebersicht": "Zur Akte",
   "ermittlung_naechstes": "Nächstes Kapitel",
-  "ermittlung_noch_nicht": "So geht es noch nicht auf.",
-  "ermittlung_pruefen": "Prüfen",
-  "ermittlung_reihe_anleitung": "Tippe eine Zeile an, dann die Stelle, an die sie gehört.",
-  "ermittlung_zuordnen_anleitung": "Tippe eine Zeile an und wähle darunter das passende Kärtchen.",
-  "ermittlung_zurueckdrehen": "Zurückdrehen",
-  "ermittlung_weiterdrehen": "Weiterdrehen",
   "ermittlung_fehler": "Dieses Kapitel lässt sich gerade nicht öffnen.",
   "ermittlung_vorlegen": "Was zeigst du {name}?",
   "@ermittlung_vorlegen": {
@@ -7008,6 +7002,330 @@
     "description": "Zustellung: Kopf des Antwortbriefs",
     "placeholders": {
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_funk_hilfe": "Dreh am Knopf. Schließt sich das grüne Auge, ist da jemand.",
+  "@handgriff_funk_hilfe": {
+    "description": "Funkgerät: erste Hilfe"
+  },
+  "handgriff_funk_steht": "Das steht jetzt im Buch.",
+  "@handgriff_funk_steht": {
+    "description": "Funkgerät: eine Meldung ist vollständig mitgeschrieben"
+  },
+  "handgriff_funk_andere": "Der gehört nicht dazu. Such weiter.",
+  "@handgriff_funk_andere": {
+    "description": "Funkgerät: ein Sender, der nur ablenkt"
+  },
+  "handgriff_funk_morse": "Morsezeichen. Schreib sie mit.",
+  "@handgriff_funk_morse": {
+    "description": "Funkgerät: ein Sender morst"
+  },
+  "handgriff_funk_mitschreiben": "Mitschreiben",
+  "@handgriff_funk_mitschreiben": {
+    "description": "Funkgerät: Knopf, öffnet die Morsetafel"
+  },
+  "handgriff_funk_tafel": "Der Streifen zeigt den Buchstaben. Such ihn auf der Tafel.",
+  "@handgriff_funk_tafel": {
+    "description": "Funkgerät: Hilfe zur Morsetafel"
+  },
+  "handgriff_funk_tipp": "Dort, wo es leuchtet, sendet jemand.",
+  "@handgriff_funk_tipp": {
+    "description": "Funkgerät: Tipp auf der Skala"
+  },
+  "handgriff_funk_tipp_tafel": "Einer von diesen ist es.",
+  "@handgriff_funk_tipp_tafel": {
+    "description": "Funkgerät: Tipp auf der Morsetafel"
+  },
+  "handgriff_funk_fertig": "Buch auswerten",
+  "@handgriff_funk_fertig": {
+    "description": "Funkgerät: Knopf, stellt die Schlussfrage"
+  },
+  "handgriff_glas_hilfe": "Zieh das Glas über die Wand und folge der Stimme. Was leise wird, verstehst du nicht.",
+  "@handgriff_glas_hilfe": {
+    "description": "An der Wand lauschen: Hilfe"
+  },
+  "handgriff_glas_beginn": "Lauschen",
+  "@handgriff_glas_beginn": {
+    "description": "An der Wand lauschen: Knopf"
+  },
+  "handgriff_glas_wieder": "Weiter lauschen",
+  "@handgriff_glas_wieder": {
+    "description": "An der Wand lauschen: Knopf nach einer Runde mit Lücken"
+  },
+  "handgriff_glas_luecke": "Da fehlt noch etwas Wichtiges. Sie fangen gleich wieder davon an.",
+  "@handgriff_glas_luecke": {
+    "description": "An der Wand lauschen: nach einer Runde mit Lücken"
+  },
+  "handgriff_glas_tipp": "Eine Runde lang siehst du, wo die Stimme ist.",
+  "@handgriff_glas_tipp": {
+    "description": "An der Wand lauschen: Tipp"
+  },
+  "handgriff_glas_leise": "Jetzt wird geflüstert. Du musst ganz nah heran.",
+  "@handgriff_glas_leise": {
+    "description": "An der Wand lauschen: ein leiser Satz beginnt"
+  },
+  "handgriff_geraeusch_hilfe": "Tipp auf eine Stelle im Band, dann probier die Sachen auf dem Tisch.",
+  "@handgriff_geraeusch_hilfe": {
+    "description": "Geräusche entlarven: Hilfe"
+  },
+  "handgriff_geraeusch_legen": "Hinlegen",
+  "@handgriff_geraeusch_legen": {
+    "description": "Geräusche entlarven: Knopf, legt den Gegenstand an die Bandstelle"
+  },
+  "handgriff_geraeusch_vergleich": "Alles vergleichen",
+  "@handgriff_geraeusch_vergleich": {
+    "description": "Geräusche entlarven: Knopf"
+  },
+  "handgriff_geraeusch_echt": "Das ist echt",
+  "@handgriff_geraeusch_echt": {
+    "description": "Geräusche entlarven: Kärtchen für ein Geräusch, das niemand gemacht hat"
+  },
+  "handgriff_geraeusch_falsch": "{n, plural, =1{Eine Stelle klingt anders.} other{{n} Stellen klingen anders.}}",
+  "@handgriff_geraeusch_falsch": {
+    "description": "Geräusche entlarven: so viele Stellen passen nicht",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_geraeusch_tipp": "Eine Stelle ist jetzt richtig belegt.",
+  "@handgriff_geraeusch_tipp": {
+    "description": "Geräusche entlarven: Tipp"
+  },
+  "handgriff_geraeusch_band": "Band",
+  "@handgriff_geraeusch_band": {
+    "description": "Geräusche entlarven: Beschriftung der oberen Welle"
+  },
+  "handgriff_geraeusch_tisch": "Tisch",
+  "@handgriff_geraeusch_tisch": {
+    "description": "Geräusche entlarven: Beschriftung der unteren Welle"
+  },
+  "ermittlung_blick": "Der Blick weicht kurz aus.",
+  "ermittlung_widerlegt": "Widerlegt",
+  "gemeinsam_titel": "Gemeinsam ermitteln",
+  "gemeinsam_text": "Spielt die Geschichte zu zweit, zu dritt oder zu viert, jeder am eigenen Gerät. Was einer findet, wissen alle.",
+  "gemeinsam_oeffnen": "Runde eröffnen",
+  "gemeinsam_wieder_oeffnen": "Eure Runde wieder öffnen",
+  "gemeinsam_beitreten": "Mit Code beitreten",
+  "gemeinsam_code": "Euer Rundencode",
+  "gemeinsam_code_hinweis": "Gib ihn den anderen weiter. Er bleibt gleich, auch beim nächsten Mal.",
+  "gemeinsam_moechte_rein": "{name} möchte mitermitteln.",
+  "@gemeinsam_moechte_rein": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_reinlassen": "Hereinlassen",
+  "gemeinsam_abweisen": "Nicht jetzt",
+  "gemeinsam_klopft": "Du klopfst an …",
+  "gemeinsam_klopft_text": "Noch macht niemand auf. Ist die Runde geöffnet und der Code richtig?",
+  "gemeinsam_wartet": "Gleich geht die Tür auf",
+  "gemeinsam_wartet_text": "Wer die Runde eröffnet hat, muss dich noch hereinlassen.",
+  "gemeinsam_abgelehnt": "Diesmal bleibt die Tür zu. Frag noch einmal nach, ob du dabei sein kannst.",
+  "gemeinsam_voll": "Die Runde ist voll. Mehr als vier Leute passen nicht in ein Kapitel.",
+  "gemeinsam_warte_kapitel": "{name} schlägt gleich ein Kapitel auf.",
+  "@gemeinsam_warte_kapitel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_kapitel": "Welches Kapitel?",
+  "gemeinsam_aufschlagen": "Kapitel aufschlagen",
+  "gemeinsam_wieder": "Ihr macht dort weiter, wo ihr aufgehört habt.",
+  "gemeinsam_allein": "Noch bist du allein. Fang ruhig an, die anderen kommen einfach dazu.",
+  "gemeinsam_verlassen": "Runde verlassen",
+  "gemeinsam_runde": "Eure Runde",
+  "gemeinsam_du": "Du",
+  "gemeinsam_weg": "gerade nicht da",
+  "gemeinsam_tut_verhoer": "verhört {person}",
+  "@gemeinsam_tut_verhoer": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_tut_gespraech": "spricht mit {person}",
+  "@gemeinsam_tut_gespraech": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_tut_raetsel": "knobelt an etwas",
+  "gemeinsam_tut_bericht": "schreibt am Bericht",
+  "gemeinsam_tut_notizbuch": "liest im Notizbuch",
+  "gemeinsam_tut_wahl": "überlegt",
+  "gemeinsam_hingehen": "Hingehen",
+  "gemeinsam_dazukommen": "Dazukommen",
+  "gemeinsam_mitlesen": "Nachlesen",
+  "gemeinsam_mitlesen_titel": "Was du verpasst hast",
+  "gemeinsam_mitlesen_alles": "Alles nachlesen",
+  "gemeinsam_mitlesen_leer": "Nichts verpasst. Was die anderen erleben, während du woanders bist, steht später hier.",
+  "gemeinsam_fragt": "{name}: {text}",
+  "@gemeinsam_fragt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_zeigt": "{name} zeigt: {text}",
+  "@gemeinsam_zeigt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_hakt_nach": "{name} hakt nach",
+  "@gemeinsam_hakt_nach": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_widerspricht": "{name} widerspricht",
+  "@gemeinsam_widerspricht": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_zuruf_schau": "Schau mal hier!",
+  "gemeinsam_zuruf_komm": "Komm zu mir!",
+  "gemeinsam_zuruf_gefunden": "Ich hab was!",
+  "gemeinsam_zuruf_luegt": "Da lügt jemand.",
+  "gemeinsam_zuruf_warte": "Warte kurz.",
+  "gemeinsam_zuruf_gut": "Gut gemacht!",
+  "gemeinsam_rufen": "Den anderen etwas zurufen",
+  "gemeinsam_zeigen_hinweis": "Drück lange auf den Boden, um den anderen eine Stelle zu zeigen.",
+  "gemeinsam_wahl": "Entscheidet zusammen",
+  "gemeinsam_fehlt": "Es fehlt noch: {namen}",
+  "@gemeinsam_fehlt": {
+    "placeholders": {
+      "namen": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_uneinig": "Ihr seid euch nicht einig. Redet darüber, oder lasst die Würfel entscheiden.",
+  "gemeinsam_wuerfeln": "Würfeln",
+  "gemeinsam_ohne": "Nicht länger warten",
+  "gemeinsam_wurf": "Die höchste Zahl entscheidet.",
+  "gemeinsam_entschieden": "Eure Entscheidung: {text}",
+  "@gemeinsam_entschieden": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_geloest": "{name} hat es gelöst.",
+  "@gemeinsam_geloest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_da": "{name} ist dabei.",
+  "@gemeinsam_da": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_gegangen": "{name} ist gerade weg.",
+  "@gemeinsam_gegangen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_getrennt": "Keine Verbindung. Du kannst weiterspielen, später gleicht sich alles ab.",
+  "gemeinsam_naechstes": "{name} schlägt das nächste Kapitel auf.",
+  "@gemeinsam_naechstes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_einladung": "Ermittelst du mit mir in Mordakte? {link}\nRundencode: {code}",
+  "@gemeinsam_einladung": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_neu_fakt": "{name} hat gefunden: {text}",
+  "@gemeinsam_neu_fakt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "gemeinsam_neu_mehr": "{name} hat {zahl} Dinge gefunden",
+  "@gemeinsam_neu_mehr": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "ermittlung_fehlt_noch": "Das passt zusammen, aber etwas fehlt noch.",
+  "@ermittlung_fehlt_noch": {},
+  "ermittlung_ziehen": "Zieh eine Notiz auf eine andere, wenn beide zusammen etwas Neues ergeben.",
+  "@ermittlung_ziehen": {},
+  "ermittlung_dazu": "Zum Verbinden nehmen",
+  "@ermittlung_dazu": {},
+  "ermittlung_faden": "Was gehört zusammen?",
+  "@ermittlung_faden": {},
+  "ermittlung_leerer_platz": "Notiz hierher",
+  "@ermittlung_leerer_platz": {},
+  "gemeinsam_tut_liest": "hört gerade zu",
+  "@gemeinsam_tut_liest": {
+    "description": "Gemeinsam ermitteln"
+  },
+  "gemeinsam_weghoeren": "Nicht zuhören",
+  "@gemeinsam_weghoeren": {
+    "description": "Gemeinsam ermitteln"
+  },
+  "gemeinsam_weiter_kapitel": "Weiterspielen: {titel}",
+  "@gemeinsam_weiter_kapitel": {
+    "description": "Gemeinsam ermitteln",
+    "placeholders": {
+      "titel": {
         "type": "String"
       }
     }

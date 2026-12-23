@@ -54,7 +54,7 @@ void main() {
 
     await warten();
     expect(find.byType(DetekteiSeite), findsOneWidget);
-    expect([for (final e in menues.last) (e! as Map)['id']], ['mitspielen', 'abend']);
+    expect([for (final e in menues.last) (e! as Map)['id']], ['geschichte', 'mitspielen', 'tag', 'abend']);
     final ablage = await SharedPreferences.getInstance();
     await ablage.setString(AbendSpeicher.schluessel, jsonEncode({'format': PartySitzung.abendstandFormate.first, 'titel': 'Ravensmoor'}));
     AbendSpeicher.abgelegt.value = true;

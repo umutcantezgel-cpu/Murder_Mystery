@@ -34,6 +34,26 @@ class Klangquellen {
     'party_brunnen': 'quelle_brunnen',
   };
 
+  /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
+  /// der Karte steht. Es klingt aus ihrer Mitte.
+  static const raeume = {'generatorzelt': 'quelle_generator', 'funkzelt': 'quelle_funk'};
+
+  /// Räume, die anders klingen als das Haus um sie herum: Unter der Erde
+  /// verstummt das Lager, in der Regie brummen die Röhren. Raum der Karte →
+  /// Atmosphäre.
+  static const raumklang = {
+    'grabkammer': 'atmo_grab',
+    'vorkammer': 'atmo_grab',
+    'regie': 'atmo_regie',
+    'tonkabine': 'atmo_regie',
+    'innenhof': 'atmo_wind',
+    'gangway': 'atmo_wind',
+    'platform': 'atmo_wind',
+    'cellar': 'atmo_keller',
+    'speisekammer': 'atmo_keller',
+    'kamin_gewoelbe': 'atmo_keller',
+  };
+
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
   static const reichweite = 7.5;
 
@@ -48,6 +68,11 @@ class Klangquellen {
   TileGrid? _karte;
   List<(String, double, double)> _orte = const [];
 
+  /// Raum, in dem die Figur steht, und seit wie vielen Rechnungen. Wer nur in
+  /// der Tür steht, hört noch den alten.
+  String? _raum;
+  int _treu = 0;
+
   /// Einmal je Bild mit dem Ort der eigenen Figur; rechnet fünfmal je Sekunde.
   void hoere(TileGrid? karte, double x, double y, double dt) {
     _seit += dt;
@@ -56,14 +81,24 @@ class Klangquellen {
     if (!identical(karte, _karte)) {
       _karte = karte;
       _orte = orte(karte);
+      _raum = null;
+      _treu = 0;
     }
-    Klang.instanz.ortsklaenge(anStelle(karte, _orte, x, y), draussen: karte.roomAtPos(x, y)?.outdoor ?? true);
+    final raum = karte.roomAtPos(x, y);
+    if (raum != null) {
+      _treu = raum.id == _raum ? _treu + 1 : 0;
+      _raum = raum.id;
+      if (_treu == 2) Klang.instanz.raumAtmosphaere(raumklang[_raum]);
+    }
+    Klang.instanz.ortsklaenge(anStelle(karte, _orte, x, y), draussen: raum?.outdoor ?? true);
   }
 
-  /// Alle klingenden Dinge von [karte] mit ihrer Mitte.
+  /// Alle klingenden Dinge und Räume von [karte] mit ihrer Mitte.
   static List<(String, double, double)> orte(TileGrid karte) => [
         for (final p in karte.map.props)
           if (dinge[p.type] case final name?) (name, p.x + 0.5, p.y + 0.5),
+        for (final r in karte.map.rooms)
+          if (raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
       ];
 
   /// Je Schleife die lauteste Quelle an der Stelle ([x], [y]). Gleiche Dinge

@@ -27,7 +27,7 @@ Future<void> main(List<String> args) async {
     final roh = File('${ziel.path}/$name.wav')..writeAsBytesSync(wavStereo16(b));
     stdout.writeln('  $name: ${(b.n / musikRate).toStringAsFixed(2)} s, ${b.lautheit().toStringAsFixed(1)} LUFS, Spitze ${b.spitze.toStringAsFixed(2)}');
     if (wav != null) return;
-    final r = await Process.run('ffmpeg', ['-v', 'error', '-y', '-i', roh.path, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', if (mono) ...['-ac', '1'], '-c:a', 'libvorbis', '-q:a', '$q', '${ziel.path}/$name.ogg']);
+    final r = await Process.run('ffmpeg', ['-v', 'error', '-y', '-i', roh.path, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', if (mono) ...['-ac', '1'], '-c:a', 'libvorbis', '-q:a', '$q', '${ziel.path}/../${musikDatei(name)}']);
     roh.deleteSync();
     if (r.exitCode != 0) {
       stderr.writeln(r.stderr);

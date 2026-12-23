@@ -30,11 +30,15 @@ Future<void> main() async {
   final spieler = _Spieler();
   await spieler.oeffnen();
   await app.main();
+  spieler.lies(sprache.value);
   unawaited(spieler.spielen());
 }
 
 class _Spieler {
-  final _l = lookupL(const Locale(String.fromEnvironment('SPRACHE', defaultValue: 'de')));
+  /// Die Texte in der Sprache, in der die App auf diesem Gerät startet.
+  late final L _l;
+  void lies(String kuerzel) => _l = lookupL(Locale(kuerzel));
+
   final _ui = <String, String>{};
   final _antworten = <String>{};
   final _bericht = <String>[];

@@ -57,7 +57,7 @@ import UIKit
 
 private func eintrag(_ angaben: [String: String]) -> UIApplicationShortcutItem? {
   guard let titel = angaben["titel"], let adresse = angaben["adresse"] else { return nil }
-  let bilder = ["weiter": "play.fill", "tag": "calendar", "mitspielen": "person.2.fill"]
+  let bilder = ["weiter": "play.fill", "geschichte": "book.fill", "tag": "calendar", "mitspielen": "person.2.fill"]
   return UIApplicationShortcutItem(
     type: adresse,
     localizedTitle: titel,
