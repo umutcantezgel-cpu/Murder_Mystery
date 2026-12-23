@@ -320,18 +320,18 @@ $ handgriff: "nahaufnahme"
 $ grund: "stein"
 $ licht: "dunkel"
 +ding was=kerze x=80 y=22 gross=1.1 dreh=80
-+ding was=stein x=14 y=24 gross=0.8
++ding was=kiesel x=14 y=24 gross=0.8
 +fund flecken was=wachs x=30 y=36 gross=0.9 sicht=lampe
 # Wachsspritzer
 = Splashes of wax
 Eine ganze Reihe, wie von einem Pinsel geschleudert. Jemand hat den Kerzenständer geschwungen, als die Kerzen gerade erst aus waren.
 = A whole row, as if flicked from a brush. Somebody swung the candlestick when the candles had only just gone out.
-+fund absatz was=sohle x=56 y=58 gross=1.2 sicht=lampe
++fund absatz was=absatzabdruck x=56 y=58 gross=1.2 sicht=lampe
 # Der Abdruck eines Absatzes
 = The print of a heel
 Stollenprofil, tief und klar. Das Wachs war noch flüssig, als jemand hineintrat. Auf diesem Stein dauert das nur Sekunden.
 = A studded sole, deep and clear. The wax was still liquid when somebody trod in it. On this stone that only lasts for seconds.
-+fund luecke was=erde x=66 y=66 gross=0.4 sicht=lupe
++fund luecke was=kratzer x=66 y=66 gross=0.4 sicht=lupe
 # Eine Lücke im Profil
 = A gap in the tread
 Am äußeren Rand fehlt ein Stollen. Das Wachs ist dort ganz glatt.

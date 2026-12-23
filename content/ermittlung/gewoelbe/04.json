@@ -1227,13 +1227,13 @@
     "grund": "schreibtisch",
     "dinge": [
      {
-      "was": "mappe",
+      "was": "notizbuch",
       "x": 50,
       "y": 50,
       "gross": 3.4
      },
      {
-      "was": "stift",
+      "was": "bleistift",
       "x": 88,
       "y": 70,
       "gross": 0.9,
@@ -1292,13 +1292,13 @@
     "belag": "staub",
     "dinge": [
      {
-      "was": "stein",
+      "was": "kiesel",
       "x": 20,
       "y": 30,
       "gross": 1.2
      },
      {
-      "was": "stein",
+      "was": "kiesel",
       "x": 78,
       "y": 66,
       "gross": 1.4,

@@ -131,6 +131,10 @@ def wert(v):
     return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if '.' in v else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
+# Alles, was eine Szene zeigen kann: die Liste steht in der Anleitung.
+DINGE = set(re.findall(r'`(\w+)`', re.search(r'^`was` ist eins von: (.*)$', (WURZEL / 'docs/HANDGRIFFE.md').read_text(), re.M)[1]))
+
+
 def handgriff(d, b, felder):
     """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
     listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze'}
@@ -171,6 +175,8 @@ def handgriff(d, b, felder):
             e['worte'] = w[0]
         if 'gibt' in t.werte:
             funde[t.id] = liste(t.werte['gibt'])
+        if 'was' in e and e['was'] not in DINGE:
+            raise Fehler(f'Zeile {t.nr}: „{e["was"]}“ kann man nicht zeichnen, siehe docs/HANDGRIFFE.md')
         szene.setdefault(listen[t.typ], []).append(e)
     if 'momente' in szene:
         szene['id'] = b.id

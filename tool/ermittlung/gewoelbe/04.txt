@@ -180,8 +180,8 @@ Was steht da so klein mit Bleistift?
 = What is that tiny pencil writing?
 $ handgriff: "nahaufnahme"
 $ grund: "schreibtisch"
-+ding was=mappe x=50 y=50 gross=3.4
-+ding was=stift x=88 y=70 gross=0.9 dreh=30
++ding was=notizbuch x=50 y=50 gross=3.4
++ding was=bleistift x=88 y=70 gross=0.9 dreh=30
 +fund juni was=zettel x=32 y=36 gross=0.6 sicht=lupe
 # Ein Montag im Juni
 = A Monday in June
@@ -210,8 +210,8 @@ $ handgriff: "nahaufnahme"
 $ grund: "stein"
 $ licht: "dunkel"
 $ belag: "staub"
-+ding was=stein x=20 y=30 gross=1.2
-+ding was=stein x=78 y=66 gross=1.4 dreh=40
++ding was=kiesel x=20 y=30 gross=1.2
++ding was=kiesel x=78 y=66 gross=1.4 dreh=40
 +fund loeffel was=loeffel x=30 y=66 gross=0.8 sicht=lampe
 # Ein Teelöffel
 = A teaspoon

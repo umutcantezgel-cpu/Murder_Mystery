@@ -1077,7 +1077,7 @@
       "dreh": 80
      },
      {
-      "was": "stein",
+      "was": "kiesel",
       "x": 14,
       "y": 24,
       "gross": 0.8
@@ -1095,7 +1095,7 @@
       "text": "Eine ganze Reihe, wie von einem Pinsel geschleudert. Jemand hat den Kerzenständer geschwungen, als die Kerzen gerade erst aus waren."
      },
      {
-      "was": "sohle",
+      "was": "absatzabdruck",
       "x": 56,
       "y": 58,
       "gross": 1.2,
@@ -1105,7 +1105,7 @@
       "text": "Stollenprofil, tief und klar. Das Wachs war noch flüssig, als jemand hineintrat. Auf diesem Stein dauert das nur Sekunden."
      },
      {
-      "was": "erde",
+      "was": "kratzer",
       "x": 66,
       "y": 66,
       "gross": 0.4,

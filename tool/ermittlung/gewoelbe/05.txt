@@ -218,17 +218,17 @@ Such die Lücke. Hoffentlich findest du keine.
 $ handgriff: "nahaufnahme"
 $ grund: "stein"
 $ belag: "asche"
-+fund links was=sohle x=30 y=48 gross=1.6 sicht=pinsel
++fund links was=absatzabdruck x=30 y=48 gross=1.6 sicht=pinsel
 # Der linke Absatz
 = The left heel
 Alle Stollen da. Dazwischen klebt ein Rest Eis und ein Stück Konfetti.
 = All studs present. A bit of ice and a piece of confetti are stuck in between.
-+fund rechts was=sohle x=68 y=48 gross=1.6 dreh=8 sicht=pinsel
++fund rechts was=absatzabdruck x=68 y=48 gross=1.6 dreh=8 sicht=pinsel
 # Der rechte Absatz
 = The right heel
 Auch alle da. Außen ein wenig abgelaufen. Jonas geht viel. Seit Juni besonders.
 = All there, too. Slightly worn on the outside. Jonas walks a lot. Since June especially.
-+fund wachs was=konfetti x=48 y=78 gross=0.6 sicht=lupe
++fund wachs was=pulver x=48 y=78 gross=0.6 sicht=lupe
 # Kein Wachs
 = No wax
 Du suchst in jeder Rille. Ruß, Eis, Konfetti. Kein einziger heller Krümel.
