@@ -835,8 +835,8 @@ Sie hat drei Kugelschreiber im Haar und an jedem Finger Tinte.
 +thema zettel2 wenn=af_belege
 # Hier steht, die Wahlzettel wurden neu gedruckt.
 = It says here the ballot papers were reprinted.
-swantje: Ja, gestern Abend noch. Halm hat mir einen Zettel hingelegt, was darauf soll. Ich habe getippt.
-= Yes, as late as last night. Halm left me a note with what to put on them. I typed them.
+swantje: Ja, gestern Abend noch. Den Zettel, was darauf soll, hat Halm mir schon vor drei Wochen hingelegt. Ich habe getippt.
+= Yes, as late as last night. Halm left me a note with what to put on them three weeks ago. I typed them.
 Sie fängt an zu lächeln und hört schnell wieder damit auf.
 = She starts to smile and quickly stops again.
 swantje: Mehr darf ich nicht sagen. Es ist eine Überraschung. Ich platze fast.

@@ -36,7 +36,8 @@
   "siegel_03",
   "abendfrieden_01",
   "abendfrieden_02",
-  "abendfrieden_03"
+  "abendfrieden_03",
+  "abendfrieden_04"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -547,7 +548,21 @@
   "af_topfboden": "abendfrieden_03",
   "af_hilde_wahr": "abendfrieden_03",
   "af_frei_hh": "abendfrieden_03",
-  "af_halm_brav": "abendfrieden_03"
+  "af_halm_brav": "abendfrieden_03",
+  "af_becken": "abendfrieden_04",
+  "af_wasserheft": "abendfrieden_04",
+  "af_nein": "abendfrieden_04",
+  "af_zweites_blatt": "abendfrieden_04",
+  "af_e_springt": "abendfrieden_04",
+  "af_blattlaus": "abendfrieden_04",
+  "af_vorsitz_jutta": "abendfrieden_04",
+  "af_jutta_frei": "abendfrieden_04",
+  "af_schrank_socken": "abendfrieden_04",
+  "af_rechnung": "abendfrieden_04",
+  "af_wohnt": "abendfrieden_04",
+  "af_vier_voelker": "abendfrieden_04",
+  "af_tarek_schweigt": "abendfrieden_04",
+  "af_ruediger_nah": "abendfrieden_04"
  },
  "orte": [
   "detektei",
