@@ -23,6 +23,20 @@ Steam gibt drei Fristen vor. Sie laufen teils nebeneinander, darum zuerst das Ko
 
 Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, „Onboarding“ (Stand 22. Dezember 2026).
 
+## Termine 2027, die passen
+
+Stand 23. Dezember 2026, Quelle: Steamworks, „Upcoming Steam Events“. Vor der Anmeldung dort noch einmal nachsehen.
+
+| Aktion | Zeit | Was dafür nötig ist |
+|---|---|---|
+| [Couch Co-Op Fest](https://partner.steamgames.com/doc/marketing/upcoming_events/themed_sales/couch_coop_2027) | 8. bis 15. Februar | In Steamworks „Co-Op → Local“ gesetzt und angemeldet. Auch Spiele, die erst „Demnächst“ sind, dürfen mitmachen. |
+| [Next Fest](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest) | 14. bis 21. Juni | Nur für Spiele, die noch nicht erschienen sind, mit spielbarer Demo. Jedes Spiel darf ein einziges Mal. Die Ausgabe im Februar fällt aus. |
+
+**Empfehlung:** auf das Couch Co-Op Fest zielen. „Ein Gerät reihum“ ist gemeinsames Spiel an einem Rechner. Steam verlangt, dass
+die Leute dabei zusammenarbeiten, und sagt nichts über Spiele, bei denen man das Gerät weitergibt. Darum vorher über „Need
+Help?“ in Steamworks fragen, ob Mordakte zählt. Wegen der Fristen oben müsste das Konto spätestens Anfang Januar stehen. Wer
+„Co-Op → Local“ setzt, bekommt Remote Play Together automatisch dazu: danach von Hand ausschalten (Grund siehe „Funktionen“).
+
 ## Shopseite einrichten
 
 - **Name:** Mordakte · **Entwickler und Publisher:** wie im Vertrag · **Preis:** kostenlos (keine Käufe, keine Werbung)
@@ -35,8 +49,8 @@ Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, �
 - **Tags:** Detektivspiel, Mystery, Ermittlung, Krimi, Partyspiel, Koop, Online-Koop, Einzelspieler, Lokaler Mehrspieler,
   Social Deduction, Geschichte, Textlastig, Entscheidungen mit Konsequenzen, Point & Click, Isometrisch, Noir,
   Atmosphärisch, Rätsel, Gelegenheitsspiel, Würfel
-- **Funktionen:** Einzelspieler, Online-Koop, Steam Cloud. „Geteilter Bildschirm“ nicht ankreuzen: Bei Remote Play
-  Together sähen alle die geheimen Rollen.
+- **Funktionen:** Einzelspieler, Online-Koop, Koop an einem Gerät („Local“), Steam Cloud. Remote Play Together danach
+  ausschalten: Dort sähen alle die geheimen Rollen.
 - **Controller:** volle Unterstützung (Xbox). Vor dem Ankreuzen einmal mit einem echten Controller durchspielen.
 
 | Bild in Steamworks | Datei in `bilder/` |

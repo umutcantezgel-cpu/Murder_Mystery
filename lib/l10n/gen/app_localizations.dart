@@ -2868,7 +2868,7 @@ abstract class L {
   /// No description provided for @ach_alle_enden.
   ///
   /// In de, this message translates to:
-  /// **'Vier Wahrheiten'**
+  /// **'Jedes Ende einmal'**
   String get ach_alle_enden;
 
   /// No description provided for @ach_alle_enden_desc.

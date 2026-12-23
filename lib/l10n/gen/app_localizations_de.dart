@@ -1623,7 +1623,7 @@ class LDe extends L {
   String get ach_lang_desc => 'Spiele einen langen Abend bis zum Schluss.';
 
   @override
-  String get ach_alle_enden => 'Vier Wahrheiten';
+  String get ach_alle_enden => 'Jedes Ende einmal';
 
   @override
   String get ach_alle_enden_desc => 'Erreiche in einer Akte alle vier Enden.';
