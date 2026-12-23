@@ -71,9 +71,12 @@ const Map<String, int> fernNamen = {
 };
 
 /// Geräusche für vorgelesene Szenen, je Datei `musik/<name>.ogg`.
-const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm'};
+const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck'};
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
 /// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
+
+/// Alle Stücke mit zweiter Spur: die der Akten und das Verhör der Geschichte.
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer'};

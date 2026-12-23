@@ -561,7 +561,8 @@ class Klang {
     AudioSource? quelle;
     try {
       final s = SoLoud.instance;
-      quelle = await s.loadAsset(datei, mode: LoadMode.disk);
+      final ort = Aufnahmen.instanz.ort?.call(datei);
+      quelle = ort == null ? await s.loadAsset(datei, mode: LoadMode.disk) : await s.loadFile(ort, mode: LoadMode.disk);
       if (nummer != _aufnahmeNummer) return false;
       final ende = quelle.allInstancesFinished.first;
       final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
@@ -607,6 +608,10 @@ class Klang {
   Timer? _szene, _szeneHalt;
   bool _szeneDunkel = false;
 
+  /// Der Abend macht Pause: Der Erzähler bleibt still, auch wenn er gerade nur
+  /// für ein Geräusch innehält.
+  bool angehalten = false;
+
   /// Lässt zur laufenden Aufnahme [h] ihre Geräusche fallen: „Dann klopft
   /// jemand am Gewächshaus“, und es klopft. Es zählt die Stelle in der
   /// Aufnahme, nicht die Uhr; steht sie still, warten auch die Geräusche.
@@ -617,7 +622,7 @@ class Klang {
     }
     var n = 0;
     _szene = Timer.periodic(const Duration(milliseconds: 40), (uhr) {
-      if (_verborgen || _szeneHalt != null) return;
+      if (_verborgen || angehalten || _szeneHalt != null) return;
       _versuche((s) {
         final e = folge[n];
         if (s.getPosition(h).inMilliseconds < e.ms) return;
@@ -627,7 +632,7 @@ class Klang {
         s.setPause(h, true);
         _szeneHalt = Timer(Duration(milliseconds: e.halt), () {
           _szeneHalt = null;
-          if (_aufnahmeGriff == h && !_verborgen) _versuche((s) => s.setPause(h, false));
+          if (_aufnahmeGriff == h && !_verborgen && !angehalten) _versuche((s) => s.setPause(h, false));
         });
       });
     });

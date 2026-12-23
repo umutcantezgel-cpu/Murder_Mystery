@@ -3,6 +3,7 @@ import 'stuecke/abendfrieden.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
+import 'stuecke/geschichte.dart';
 import 'stuecke/gewoelbe.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
@@ -33,6 +34,14 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss_ruhig': sendeschlussRuhig,
   'abendfrieden_ruhig': abendfriedenRuhig,
   'siegel_ruhig': siegelRuhig,
+  // Die große Geschichte
+  'geschichte': geschichte,
+  'verhoer': verhoer,
+  'kontor': kontor,
+  'nachtradio': nachtradio,
+  'raetsel': raetsel,
+  'archiv': archiv,
+  'gestaendnis': gestaendnis,
   'anklage': anklage,
   'finale': finale,
   'aufloesung': aufloesungHell,
@@ -47,6 +56,12 @@ final Map<String, Partitur Function()> stichKatalog = {
   'stich_enthuellung': stichEnthuellung,
   'stich_anklage': stichAnklage,
   'stich_karte': stichKarte,
+  'stich_riss': stichRiss,
+  'stich_haelfte': stichHaelfte,
+  'stich_treffer': stichTreffer,
+  'stich_kapitel': stichKapitel,
+  'stich_radio': () => nachtradioRuf(0),
+  for (var i = 1; i <= 8; i++) 'stich_radio$i': () => nachtradioRuf(i),
   'ende_meister': endeMeister,
   'ende_teilerfolg': endeTeilerfolg,
   'ende_justizirrtum': endeJustizirrtum,
