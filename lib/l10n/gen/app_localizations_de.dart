@@ -3494,7 +3494,7 @@ class LDe extends L {
 
   @override
   String get platten_hinweis =>
-      'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.';
+      'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.';
 
   @override
   String get platten_leer => 'Noch verschlossen';

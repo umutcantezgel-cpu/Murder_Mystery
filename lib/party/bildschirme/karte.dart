@@ -765,7 +765,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 const SizedBox(height: 10),
                 for (final g in s.soloNotizen) Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: BotSprechblase(sitzung: s, gespraech: g),
+                  child: BotSprechblase(sitzung: s, gespraech: g, vonSelbst: false),
                 ),
               ],
               for (final f in s.funde.entries) ...[
