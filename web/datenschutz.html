@@ -7,15 +7,19 @@
 <link rel="icon" href="favicon.png">
 <!-- Erzeugt von tool/store/rechtstexte.py aus store/recht, nicht von Hand ändern. -->
 <style>
-body { margin: 0; background: #0D0C11; color: #2A211B; font: 17px/1.6 Georgia, "Times New Roman", serif; }
-main { max-width: 44rem; margin: 2rem auto; padding: 1.5rem clamp(1.1rem, 5vw, 3rem) 2.5rem; background: #F2EBDD; }
-header, footer { max-width: 44rem; margin: 1.5rem auto; padding: 0 1.1rem; color: #B9AEA0; font-size: 15px; }
+@font-face { font-family: Plakat; src: url("assets/assets/fonts/Plakat.ttf"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Alegreya; src: url("assets/assets/fonts/Alegreya.ttf"); font-weight: 400 700; font-display: swap; }
+body { margin: 0; background: #140806; color: #E6D9CC; font: 18px/1.6 Alegreya, Georgia, serif; }
+main { max-width: 44rem; margin: 2rem auto; padding: 0 1.1rem 2.5rem; }
+header, footer { max-width: 44rem; margin: 1.5rem auto; padding: 0 1.1rem; color: #B9A698; font-size: 16px; }
 header a { text-decoration: none; }
-header strong { color: #F3D58C; letter-spacing: .16em; font-size: 20px; }
-header a, footer a { color: #F6C77E; margin-right: 1.2em; }
-h1 { font-size: 1.9rem; line-height: 1.2; }
-h2 { font-size: 1.2rem; margin-top: 2rem; color: #8E1F29; }
-main a { color: #233F7A; }
+header strong { font: 800 30px Plakat, "Arial Narrow", sans-serif; color: #FFF; }
+header strong::before { content: ""; display: inline-block; width: 8px; height: 19px; margin-right: 8px; background: #D94A12; transform: skewX(-14deg); }
+a { color: #FFB36B; }
+footer a { margin-right: 1.2em; }
+h1, h2 { font-family: Plakat, "Arial Narrow", sans-serif; font-weight: 800; line-height: 1.05; text-transform: uppercase; color: #FFF; overflow-wrap: break-word; }
+h1 { font-size: 3rem; }
+h2 { font-size: 1.7rem; margin-top: 2.2rem; }
 li { margin: .35rem 0; }
 </style>
 </head>
