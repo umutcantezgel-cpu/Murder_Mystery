@@ -27,7 +27,14 @@ import 'package:mordakte/karten/widgets/karten_ansicht.dart';
 import 'package:mordakte/karten/widgets/karten_schau.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
+import 'package:mordakte/abend/online/online_teile.dart' show CodeKacheln;
+import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
+import 'package:mordakte/geraet/umzug_bild.dart';
+import 'package:mordakte/geraet/umzug_seite.dart';
+import 'package:mordakte/recht/recht_seite.dart';
 import 'package:mordakte/ui/screens/profile_screen.dart';
+import 'package:mordakte_netz/io.dart' show PhoenixAttrappe;
+import 'package:mordakte_netz/mordakte_netz.dart' show RelayParameter;
 import 'package:mordakte_core/runden.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -244,6 +251,35 @@ void main() {
         }
         await t.pump(const Duration(milliseconds: 600));
       }
+
+      // „Spielstand übertragen“ gegen ein Relais auf diesem Rechner.
+      if (will('umzug')) {
+        HttpOverrides.global = null;
+        final attrappe = (await t.runAsync(PhoenixAttrappe.starten))!;
+        final relay = RelayParameter(url: attrappe.url, schluessel: attrappe.schluessel);
+        Future<void> tippe(String text) async {
+          await t.ensureVisible(find.text(text));
+          await t.runAsync(() => t.tap(find.text(text)));
+          await t.pump();
+        }
+
+        await bild('umzug', (_) => UmzugSeite(relay: relay));
+        await bild('umzug-code', (_) => UmzugSeite(relay: relay), vorher: () async {
+          await tippe('Code zeigen');
+          await warteAuf(find.byType(CodeKacheln));
+        });
+        await bild('umzug-tippen', (_) => UmzugSeite(key: UniqueKey(), relay: relay), vorher: () async {
+          await tippe('Code eingeben');
+          await t.enterText(find.byKey(const ValueKey('umzug-code')), 'k7r');
+          await t.pump(const Duration(milliseconds: 400));
+        });
+        Widget geraete(double anteil) => Builder(builder: (context) => Scaffold(body: UmzugBild(alt: detektivAussehen(meta), neu: detektivAussehen(meta), anteil: anteil, unterwegs: true)));
+        await bild('umzug-bild', (_) => geraete(0.55));
+        await t.pumpWidget(const SizedBox());
+        await t.runAsync(attrappe.schliessen);
+        await t.pump(const Duration(seconds: 30));
+      }
+      await bild('recht', (_) => const RechtSeite());
 
       final karte = find.byType(KartenBlick);
       await bild('sammlung', (_) => const SammlungSeite(), vorher: () => warteAuf(karte));

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler, RaumCode;
 import 'package:provider/provider.dart';
@@ -34,7 +34,7 @@ class BeitretenSeite extends StatefulWidget {
 class _BeitretenSeiteState extends State<BeitretenSeite> {
   late final OnlineHalter _halter = context.read<OnlineHalter>();
   late final TextEditingController _code = TextEditingController(
-    text: _schoen(widget.raum ?? ''),
+    text: raumCodeSchoen(widget.raum ?? ''),
   );
   late final TextEditingController _name = TextEditingController(
     text: context.read<MetaStore>().name ?? '',
@@ -117,7 +117,7 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
             children: [
               ExcludeSemantics(child: Text(l.online_code_feld, style: marke)),
               const SizedBox(height: MMass.s8),
-              _CodeFeld(controller: _code, enabled: !_laeuft, semantik: l.online_code_feld, onVoll: () => _name.text.trim().isEmpty ? _nameFokus.requestFocus() : FocusScope.of(context).unfocus()),
+              CodeFeld(feldKey: const ValueKey('beitreten-code'), controller: _code, enabled: !_laeuft, semantik: l.online_code_feld, onVoll: () => _name.text.trim().isEmpty ? _nameFokus.requestFocus() : FocusScope.of(context).unfocus()),
               const SizedBox(height: MMass.s24),
               ExcludeSemantics(child: Text(l.online_name_feld, style: marke)),
               const SizedBox(height: MMass.s8),
@@ -176,105 +176,4 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
 
   static UnderlineInputBorder _linie(Color farbe, double breite) =>
       UnderlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: farbe, width: breite));
-}
-
-/// Der Raumcode als sechs große Kacheln, dazwischen der Trennstrich. Darüber liegt ein
-/// gewöhnliches Textfeld ohne eigene Schrift: Tippen, Einfügen und Bildschirmleser gehen wie überall.
-class _CodeFeld extends StatefulWidget {
-  const _CodeFeld({required this.controller, required this.enabled, required this.semantik, required this.onVoll});
-
-  final TextEditingController controller;
-  final bool enabled;
-  final String semantik;
-
-  /// Das sechste Zeichen ist getippt.
-  final VoidCallback onVoll;
-
-  @override
-  State<_CodeFeld> createState() => _CodeFeldState();
-}
-
-class _CodeFeldState extends State<_CodeFeld> {
-  final _fokus = FocusNode();
-
-  @override
-  void dispose() {
-    _fokus.dispose();
-    super.dispose();
-  }
-
-  void _getippt(String text) {
-    if (text.length < 7) return;
-    HapticFeedback.lightImpact();
-    widget.onVoll();
-  }
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) {
-          return SizedBox(
-            height: CodeKacheln.hoeheBei(box.maxWidth),
-            child: Stack(
-              children: [
-                ListenableBuilder(
-                  listenable: Listenable.merge([widget.controller, _fokus]),
-                  builder: (context, _) {
-                    final zeichen = widget.controller.text.replaceAll('-', '');
-                    return CodeKacheln(zeichen: zeichen, dran: _fokus.hasFocus ? zeichen.length.clamp(0, 5) : null);
-                  },
-                ),
-                Positioned.fill(
-                  child: Semantics(
-                    label: widget.semantik,
-                    child: TextField(
-                      key: const ValueKey('beitreten-code'),
-                      controller: widget.controller,
-                      focusNode: _fokus,
-                      enabled: widget.enabled,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                      showCursor: false,
-                      expands: true,
-                      maxLines: null,
-                      keyboardType: TextInputType.visiblePassword,
-                      textCapitalization: TextCapitalization.characters,
-                      textInputAction: TextInputAction.next,
-                      onChanged: _getippt,
-                      inputFormatters: const [_RaumCodeFormat()],
-                      style: const TextStyle(color: Colors.transparent, fontSize: 1),
-                      decoration: const InputDecoration(border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none, disabledBorder: InputBorder.none, filled: false),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      );
-}
-
-/// Raumcode so, wie er angezeigt wird (`ABC-DEF`); alles Ungültige fällt weg.
-String _schoen(String eingabe) {
-  final roh = eingabe.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
-  final gekuerzt = roh.length > 6 ? roh.substring(0, 6) : roh;
-  return gekuerzt.length > 3
-      ? '${gekuerzt.substring(0, 3)}-${gekuerzt.substring(3)}'
-      : gekuerzt;
-}
-
-/// Beim Tippen: Großbuchstaben, Trennstrich nach drei Zeichen, höchstens sechs Zeichen.
-class _RaumCodeFormat extends TextInputFormatter {
-  const _RaumCodeFormat();
-
-  @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue alt,
-    TextEditingValue neu,
-  ) {
-    final text = _schoen(neu.text);
-    return TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
-  }
 }

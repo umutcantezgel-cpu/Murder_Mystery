@@ -484,7 +484,6 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   /// das Notizbuch mit den bereits öffentlichen Sprechblasen.
   Future<void> _karteDialog(KartenDef k) => showDialog<void>(
         context: context,
-        barrierColor: Colors.black.withValues(alpha: 0.6),
         builder: (c) {
           final spielbar = _sofortSpielbar(k);
           final sofort = k.art == KartenArt.zeit || k.art == KartenArt.marke || k.art == KartenArt.erinnerung;
@@ -675,7 +674,6 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   /// Etiketten; darunter die offenen Abstecher.
   Future<void> _liste(Entscheidung e) => showDialog<void>(
         context: context,
-        barrierColor: Colors.black.withValues(alpha: 0.6),
         builder: (c) {
           final optionen = s.optionen(e.id);
           // Bei großer Schrift entfällt die Nummernspalte: Die Etiketten bekommen

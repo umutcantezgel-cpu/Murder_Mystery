@@ -16,7 +16,6 @@ import '../sitzung.dart';
 /// wird immer von Hand: Der Bogen sagt nie, wer übrig bleibt.
 Future<void> zeigeErmittlungsbogen(BuildContext context, PartySitzung s) => showDialog<void>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
       builder: (c) => MKarteiFenster(
         titel: s.ui('ui.druck.bogen.ermittlung'),
         inhalt: ListenableBuilder(

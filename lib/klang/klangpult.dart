@@ -9,7 +9,6 @@ import '../abend/online/gast_uhr.dart' show gastUhrTexte;
 import '../l10n/lookup.dart';
 import '../party/runden_uhr.dart';
 import '../party/stimme.dart';
-import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
 import 'aufnahmen.dart';
 import 'klang.dart';

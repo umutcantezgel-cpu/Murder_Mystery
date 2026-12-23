@@ -221,6 +221,8 @@ void main() {
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text(l.online_verlassen_titel), findsOneWidget);
     expect(find.text(l.online_verlassen_ja), findsOneWidget);
+    await tester.ensureVisible(find.text(l.online_verlassen_nein));
+    await tester.pump();
     await tester.tap(find.text(l.online_verlassen_nein));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
@@ -253,6 +255,8 @@ void main() {
     expect(tester.takeException(), isNull, reason: 'Das Menü passt auch mit doppelter Schrift');
     expect(find.byType(MKarteikartenDialog), findsOneWidget);
     expect(find.byType(PlatzZeile), findsNWidgets(3));
+    await tester.ensureVisible(find.text(l.online_beenden));
+    await tester.pump();
     await tester.tap(find.text(l.online_beenden));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
@@ -260,6 +264,8 @@ void main() {
     expect(find.byType(MKarteikartenDialog), findsNWidgets(2), reason: 'Die Rückfrage liegt als zweite Karteikarte darüber');
     expect(find.byType(AlertDialog), findsNothing);
     expect(find.text(l.online_beenden_titel), findsOneWidget);
+    await tester.ensureVisible(find.text(l.online_beenden_nein));
+    await tester.pump();
     await tester.tap(find.text(l.online_beenden_nein));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));

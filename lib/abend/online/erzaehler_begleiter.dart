@@ -498,7 +498,6 @@ class ErzaehlerBegleiter extends ChangeNotifier implements ErzaehlerBegleitung {
     if ((!offen && !oeffnet) || (_raum?.erzaehlerWeg ?? false)) unawaited(oeffnen());
     return showDialog<void>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
       builder: (_) => BegleiterKarte(begleiter: this),
     );
   }

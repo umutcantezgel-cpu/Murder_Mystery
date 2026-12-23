@@ -599,7 +599,6 @@ class MomentListe extends StatelessWidget {
     final name = s.spielerName(rolle);
     final ja = await showDialog<bool>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
       builder: (c) => MKarteiFenster(
         titel: l.moment_weitergeben(name),
         inhalt: Center(child: MFotoabzug(look: s.figurAussehen(rolle), groesse: 72, neigung: -0.04, akzent: s.figurFarbe(rolle))),

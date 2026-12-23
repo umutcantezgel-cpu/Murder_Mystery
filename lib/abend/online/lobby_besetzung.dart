@@ -284,7 +284,6 @@ Future<void> zeigeLobbyWahl(BuildContext context, {required LobbyStand stand, re
   final l = L.of(context);
   return showDialog<void>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (c) {
       void senden(Map<String, Object?> nachricht) {
         Navigator.of(c).pop();

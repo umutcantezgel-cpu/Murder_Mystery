@@ -773,7 +773,7 @@ class MetaStore extends ChangeNotifier {
     _lastDay = _dailyDone = null;
     _loadout = const Loadout();
     _loadoutChosen = _kartenAngelegt = false;
-    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste]) {
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle]) {
       m.clear();
     }
     _storySolved.clear();
@@ -781,6 +781,8 @@ class MetaStore extends ChangeNotifier {
     _achievements.clear();
     _deck.clear();
     _abende.clear();
+    _hinweise.clear();
+    _hinweiseAn = true;
     _read();
     notifyListeners();
   }

@@ -13,9 +13,7 @@ import 'solo_gespraeche.dart';
 /// Antworten aus den Befragungen, den Funden je Entscheidung und dem Würfelprotokoll.
 Future<void> zeigeNotizbuch(BuildContext context, PartySitzung s) => showDialog<void>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
       builder: (c) => MKarteiFenster(
-        art: PapierArt.notiz,
         titel: s.ui('ui.karte.notizbuch'),
         inhalt: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

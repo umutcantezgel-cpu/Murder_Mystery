@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_tafel.dart';
-import 'blatt.dart';
+import 'karteikarte.dart';
 import 'material.dart';
 import 'zeichen.dart';
 
@@ -319,69 +319,22 @@ class _WuerfelMaler extends CustomPainter {
   bool shouldRepaint(covariant _WuerfelMaler alt) => alt.augen != augen;
 }
 
-/// Karteikarte als rollbarer Dialog: Schreibmaschinenzeile, Titel in Playfair,
-/// darunter rollender Inhalt und Knöpfe. Anders als `MKarteikartenDialog`
-/// darf der Inhalt lang sein (Listen, Notizbuch) und der Titel umbrechen.
+/// Dialog mit langem Inhalt (Listen, Notizbuch), mit einer Zeile über dem Titel.
 class MKarteiFenster extends StatelessWidget {
-  const MKarteiFenster({
-    super.key,
-    required this.titel,
-    required this.inhalt,
-    this.marke,
-    this.aktionen = const [],
-    this.art = PapierArt.karteikarte,
-  });
+  const MKarteiFenster({super.key, required this.titel, required this.inhalt, this.marke, this.aktionen = const [], this.hoechstBreite = 560});
 
   final String titel;
   final Widget inhalt;
 
-  /// Schreibmaschinenzeile über dem Titel (Formularkopf).
+  /// Zeile über dem Titel.
   final String? marke;
   final List<Widget> aktionen;
-
-  /// Karteikarte oder Notizblock.
-  final PapierArt art;
+  final double hoechstBreite;
 
   @override
-  Widget build(BuildContext context) {
-    final breite = MediaQuery.sizeOf(context).width;
-    return Semantics(
-      scopesRoute: true,
-      namesRoute: true,
-      explicitChildNodes: true,
-      label: titel,
-      child: Dialog(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        insetPadding: EdgeInsets.symmetric(horizontal: breite < 400 ? 12 : 40, vertical: 24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: MBlatt(
-            art: art,
-            padding: EdgeInsets.fromLTRB(breite < 400 ? 18 : 26, 22, breite < 400 ? 18 : 26, 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (marke != null) ...[
-                  Text(marke!, style: MSchrift.von(context).marke),
-                  const SizedBox(height: 4),
-                ],
-                MGanzwortText(titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 30)),
-                const SizedBox(height: 12),
-                Flexible(child: SingleChildScrollView(child: inhalt)),
-                if (aktionen.isNotEmpty) ...[
-                  const SizedBox(height: 14),
-                  Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 8, children: aktionen),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => MDialogTafel(titel: titel, marke: marke, aktionen: aktionen, hoechstBreite: hoechstBreite, child: inhalt);
 }
+
 /// Ermittlungswand: dunkle Fläche mit feinem Raster, auf der Fotos und Zettel hängen.
 class MKorkbrett extends StatelessWidget {
   const MKorkbrett({super.key, required this.child, this.padding = const EdgeInsets.fromLTRB(12, 20, 12, 14)});

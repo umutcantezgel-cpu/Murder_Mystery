@@ -11,8 +11,10 @@ import '../ui/widgets/meters.dart' show RankBadge;
 import 'schreibtisch.dart';
 
 /// Aussehen des eigenen Detektivs: das Gesicht aus dem Profil mit Mantel und Hut der Ausrüstung.
-LookDef detektivAussehen(MetaStore meta, {String? hut, Gesicht? gesicht}) {
-  final lo = meta.loadout;
+LookDef detektivAussehen(MetaStore meta, {String? hut, Gesicht? gesicht}) => ausruestungAussehen(meta.loadout, hut: hut, gesicht: gesicht);
+
+/// Dasselbe aus einer Ausrüstung allein, z. B. aus einem übertragenen Spielstand.
+LookDef ausruestungAussehen(Loadout lo, {String? hut, Gesicht? gesicht}) {
   return (gesicht ?? lo.gesicht).look(mantel: detectiveCoats[lo.coat.clamp(0, detectiveCoats.length - 1)], hut: hut ?? lo.hat);
 }
 
