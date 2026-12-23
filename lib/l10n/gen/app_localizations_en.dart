@@ -8508,4 +8508,30 @@ class LEn extends L {
     });
     return '$_temp0';
   }
+
+  @override
+  String get handgriff_tisch_hilfe =>
+      'Drag everyone to a chair. Or tap the person first, then the chair.';
+
+  @override
+  String handgriff_tisch_platz(String name, int nummer) {
+    return '$name, chair $nummer';
+  }
+
+  @override
+  String handgriff_tisch_stuhl(int nummer) {
+    return 'Chair $nummer';
+  }
+
+  @override
+  String handgriff_tisch_tipp(String name) {
+    return '$name is in the right seat now.';
+  }
+
+  @override
+  String get handgriff_wenden_hilfe => 'Tap a card to pick it up.';
+
+  @override
+  String get handgriff_wenden_tipp =>
+      'Cards have two sides. Swipe sideways to turn it over.';
 }

@@ -1,0 +1,1520 @@
+{
+ "settingId": "haus",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 40,
+  "hoehe": 21
+ },
+ "rooms": [
+  {
+   "id": "petersen",
+   "name": "Herrn Petersens Wohnung",
+   "anzeigename": "Herrn Petersens Wohnung",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 8,
+    "l": 7
+   },
+   "boden": "carpet",
+   "features": [
+    "Sessel am Fenster",
+    "ein Gedeck",
+    "Regal mit Reiseführern"
+   ],
+   "beschreibung": "Ein Sessel, ein Teller, eine Tasse, ein Fenster. Alles ist einmal da, und alles steht gerade."
+  },
+  {
+   "id": "buero",
+   "name": "Büro der Detektei",
+   "anzeigename": "Büro der Detektei",
+   "widthMeters": 13,
+   "rechteck": {
+    "x": 10,
+    "y": 1,
+    "b": 13,
+    "l": 7
+   },
+   "boden": "parquet",
+   "features": [
+    "die lange Tafel",
+    "Kachelofen",
+    "Christbaum"
+   ],
+   "beschreibung": "Beide Schreibtische sind an die Wand gerückt. Dazwischen steht eine lange Tafel mit einem weißen Tuch und sehr viel Platz."
+  },
+  {
+   "id": "kueche",
+   "name": "Teeküche",
+   "anzeigename": "Teeküche",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 24,
+    "y": 1,
+    "b": 6,
+    "l": 7
+   },
+   "boden": "tiles",
+   "features": [
+    "Herd mit dem großen Topf",
+    "Tassen",
+    "Klappe zum Büro"
+   ],
+   "beschreibung": "Gelbe Fliesen, zwanzig Tassen und ein Topf, in dem man ein Kind baden könnte. Es riecht nach Lorbeer."
+  },
+  {
+   "id": "yilmaz",
+   "name": "Wohnung von Frau Doktor Yilmaz",
+   "anzeigename": "Wohnung von Frau Doktor Yilmaz",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 31,
+    "y": 1,
+    "b": 8,
+    "l": 7
+   },
+   "boden": "parquet",
+   "features": [
+    "Bücher",
+    "Akkordeon",
+    "gepackte Tasche"
+   ],
+   "beschreibung": "Bücher in Stapeln, ein Skelett mit Schal und ein Akkordeon, das jeden vorwurfsvoll ansieht."
+  },
+  {
+   "id": "treppenhaus",
+   "name": "Treppenhaus",
+   "anzeigename": "Treppenhaus",
+   "widthMeters": 38,
+   "rechteck": {
+    "x": 1,
+    "y": 9,
+    "b": 38,
+    "l": 3
+   },
+   "boden": "checker",
+   "features": [
+    "Briefkästen",
+    "Büste",
+    "Fahrstuhl",
+    "Fußmatten"
+   ],
+   "beschreibung": "Schachbrettfliesen, neun Briefkästen und vor jeder Tür eine Fußmatte. Von oben und unten kommt Licht."
+  },
+  {
+   "id": "sommerfeld",
+   "name": "Frau Sommerfelds Wohnung",
+   "anzeigename": "Frau Sommerfelds Wohnung",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 1,
+    "y": 13,
+    "b": 9,
+    "l": 7
+   },
+   "boden": "carpet",
+   "features": [
+    "Klavier",
+    "Metronom",
+    "Notenschrank"
+   ],
+   "beschreibung": "Ein Klavier und rundherum das Nötigste. Auf dem Klavier stehen die Gesichter von vierzig Jahren Schülern."
+  },
+  {
+   "id": "milo",
+   "name": "Bei Milo",
+   "anzeigename": "Bei Milo",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 11,
+    "y": 13,
+    "b": 8,
+    "l": 7
+   },
+   "boden": "planks",
+   "features": [
+    "Radio",
+    "Dachfenster",
+    "Küchentisch"
+   ],
+   "beschreibung": "Ganz oben unter der Schräge. Ein Tisch für zwei, ein Radio für einen und überall Zeichnungen."
+  },
+  {
+   "id": "kubin",
+   "name": "Herrn Kubins Reich",
+   "anzeigename": "Herrn Kubins Reich",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 20,
+    "y": 13,
+    "b": 8,
+    "l": 7
+   },
+   "boden": "stone",
+   "features": [
+    "Heizkessel",
+    "Werkbank",
+    "Schlüsselbrett"
+   ],
+   "beschreibung": "Erdgeschoss, hinten. Hier wohnt Herr Kubin, und daneben wohnt der Heizkessel. Sie teilen sich die Wärme."
+  },
+  {
+   "id": "hof",
+   "name": "Hof",
+   "anzeigename": "Hof",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 29,
+    "y": 13,
+    "b": 10,
+    "l": 7
+   },
+   "boden": "snow",
+   "features": [
+    "Kastanie",
+    "Laterne",
+    "Hoftor"
+   ],
+   "beschreibung": "Seit dem Nachmittag schneit es. Die Kastanie trägt einen weißen Mantel und ihr blaues Samtband."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "tuer_petersen",
+   "name": "Tür von Herrn Petersen",
+   "von": "petersen",
+   "nach": "treppenhaus",
+   "kacheln": [
+    [
+     5,
+     8
+    ]
+   ],
+   "art": "weiße Tür mit kleinem Schild",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_buero",
+   "name": "Eingangstür der Detektei",
+   "von": "buero",
+   "nach": "treppenhaus",
+   "kacheln": [
+    [
+     16,
+     8
+    ]
+   ],
+   "art": "schwere Tür mit Messingschild",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_kueche",
+   "name": "Küchentür",
+   "von": "buero",
+   "nach": "kueche",
+   "kacheln": [
+    [
+     23,
+     4
+    ]
+   ],
+   "art": "weiße Holztür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_yilmaz",
+   "name": "Tür von Frau Doktor Yilmaz",
+   "von": "yilmaz",
+   "nach": "treppenhaus",
+   "kacheln": [
+    [
+     34,
+     8
+    ]
+   ],
+   "art": "weiße Tür mit Klingel für Notfälle",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_sommerfeld",
+   "name": "Treppe in den zweiten Stock",
+   "von": "treppenhaus",
+   "nach": "sommerfeld",
+   "kacheln": [
+    [
+     5,
+     12
+    ]
+   ],
+   "art": "Tür mit einem Notenschlüssel",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_milo",
+   "name": "Treppe in den dritten Stock",
+   "von": "treppenhaus",
+   "nach": "milo",
+   "kacheln": [
+    [
+     14,
+     12
+    ]
+   ],
+   "art": "Tür mit einer Zeichnung",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_kubin",
+   "name": "Treppe ins Erdgeschoss",
+   "von": "treppenhaus",
+   "nach": "kubin",
+   "kacheln": [
+    [
+     23,
+     12
+    ]
+   ],
+   "art": "graue Tür mit fünf Schildern",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_hof",
+   "name": "Haustür zum Hof",
+   "von": "treppenhaus",
+   "nach": "hof",
+   "kacheln": [
+    [
+     33,
+     12
+    ]
+   ],
+   "art": "schwere Haustür",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "fenstersessel",
+   "name": "Sessel am Fenster",
+   "typ": "armchair",
+   "x": 1,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_tisch",
+   "name": "Kleiner Tisch mit einem Gedeck",
+   "typ": "desk",
+   "x": 4,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_stuhl",
+   "name": "Der einzige Stuhl",
+   "typ": "chair",
+   "x": 4,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "reiseregal",
+   "name": "Regal mit Reiseführern",
+   "typ": "bookshelf",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_herd",
+   "name": "Herd mit Blechen voller Gebäck",
+   "typ": "stove",
+   "x": 8,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_anrichte",
+   "name": "Anrichte mit Dosen",
+   "typ": "cabinet",
+   "x": 8,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_bett",
+   "name": "Schmales Bett",
+   "typ": "bed",
+   "x": 1,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_lampe",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_garderobe",
+   "name": "Garderobe mit einem Mantel",
+   "typ": "wardrobe",
+   "x": 8,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "petersen_farn",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 3,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "kachelofen",
+   "name": "Kachelofen",
+   "typ": "stove",
+   "x": 10,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "aktenschrank",
+   "name": "Aktenschrank",
+   "typ": "cabinet",
+   "x": 12,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "vales_schrank",
+   "name": "Vales Schrank",
+   "typ": "wardrobe",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "radio",
+   "name": "Kommode mit dem Radio",
+   "typ": "cabinet",
+   "x": 15,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "christbaum",
+   "name": "Christbaum",
+   "typ": "tree",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "standuhr",
+   "name": "Standuhr",
+   "typ": "clock",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "marlies_schreibtisch",
+   "name": "Marlies’ Schreibtisch",
+   "typ": "desk",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "dein_schreibtisch",
+   "name": "Dein Schreibtisch",
+   "typ": "desk",
+   "x": 10,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sofa_buero",
+   "name": "Grünes Sofa",
+   "typ": "sofa",
+   "x": 11,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "gummibaum",
+   "name": "Gummibaum",
+   "typ": "plant",
+   "x": 10,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_13",
+   "name": "Lange Tafel mit weißem Tuch",
+   "typ": "table",
+   "x": 13,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_14",
+   "name": "Lange Tafel mit weißem Tuch",
+   "typ": "table",
+   "x": 14,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_15",
+   "name": "Lange Tafel mit weißem Tuch",
+   "typ": "table",
+   "x": 15,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_16",
+   "name": "Lange Tafel mit weißem Tuch",
+   "typ": "table",
+   "x": 16,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_17",
+   "name": "Lange Tafel mit weißem Tuch",
+   "typ": "table",
+   "x": 17,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_18",
+   "name": "Lange Tafel mit weißem Tuch",
+   "typ": "table",
+   "x": 18,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_19",
+   "name": "Lange Tafel mit weißem Tuch",
+   "typ": "table",
+   "x": 19,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_13_3",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 13,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_13_5",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 13,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_15_3",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 15,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_15_5",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 15,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_17_3",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 17,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_17_5",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 17,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_19_3",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 19,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "tafelstuhl_19_5",
+   "name": "Stuhl an der Tafel",
+   "typ": "chair",
+   "x": 19,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "telefon",
+   "name": "Tisch mit dem Telefon",
+   "typ": "desk",
+   "x": 20,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "bueroleuchte",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 22,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "herd",
+   "name": "Herd mit dem Suppentopf",
+   "typ": "stove",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "spuele",
+   "name": "Spüle",
+   "typ": "sink",
+   "x": 26,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "tassenbord",
+   "name": "Bord mit zwanzig Tassen",
+   "typ": "cabinet",
+   "x": 27,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kuehlschrank",
+   "name": "Kühlschrank mit lauter Zetteln",
+   "typ": "fridge",
+   "x": 29,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kuechentisch",
+   "name": "Küchentisch",
+   "typ": "table",
+   "x": 27,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_1",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 26,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_2",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 28,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenlampe",
+   "name": "Kleine Lampe",
+   "typ": "lamp",
+   "x": 24,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "yilmaz_regal",
+   "name": "Bücherwand",
+   "typ": "bookshelf",
+   "x": 31,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "yilmaz_regal_2",
+   "name": "Noch mehr Bücher",
+   "typ": "bookshelf",
+   "x": 32,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "yilmaz_schreibtisch",
+   "name": "Schreibtisch mit Rezeptblock",
+   "typ": "desk",
+   "x": 34,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "yilmaz_stuhl",
+   "name": "Bürostuhl",
+   "typ": "chair",
+   "x": 34,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "skelett",
+   "name": "Skelett mit einem Schal",
+   "typ": "statue",
+   "x": 37,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "akkordeon",
+   "name": "Kiste mit dem Akkordeon",
+   "typ": "crate",
+   "x": 38,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "yilmaz_sofa",
+   "name": "Sofa unter Büchern",
+   "typ": "sofa",
+   "x": 37,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "yilmaz_lampe",
+   "name": "Leselampe",
+   "typ": "lamp",
+   "x": 38,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "arzttasche",
+   "name": "Koffer, fertig gepackt",
+   "typ": "luggage",
+   "x": 32,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "yilmaz_bett",
+   "name": "Bett, ungemacht",
+   "typ": "bed",
+   "x": 31,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "briefkaesten",
+   "name": "Neun Briefkästen aus Messing",
+   "typ": "cabinet",
+   "x": 12,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "bueste",
+   "name": "Büste von Vale mit Hut",
+   "typ": "statue",
+   "x": 19,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "fahrstuhl",
+   "name": "Fahrstuhl",
+   "typ": "wardrobe",
+   "x": 27,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "aushang",
+   "name": "Schwarzes Brett",
+   "typ": "cabinet",
+   "x": 22,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "treppenlampe_1",
+   "name": "Wandlampe",
+   "typ": "lamp",
+   "x": 8,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "treppenlampe_2",
+   "name": "Wandlampe",
+   "typ": "lamp",
+   "x": 31,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "schirmstaender",
+   "name": "Eimer mit Schirmen",
+   "typ": "crate",
+   "x": 38,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "treppenfarn",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 1,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "klavier",
+   "name": "Klavier",
+   "typ": "piano",
+   "x": 3,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "klavierhocker",
+   "name": "Klavierhocker",
+   "typ": "chair",
+   "x": 3,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "notenschrank",
+   "name": "Notenschrank",
+   "typ": "cabinet",
+   "x": 7,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "sommerfeld_sofa",
+   "name": "Sofa mit Häkeldecke",
+   "typ": "sofa",
+   "x": 8,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "teetischchen",
+   "name": "Rundes Tischchen",
+   "typ": "table",
+   "x": 7,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "sommerfeld_sessel",
+   "name": "Hoher Sessel",
+   "typ": "armchair",
+   "x": 1,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "sommerfeld_lampe",
+   "name": "Lampe mit Fransen",
+   "typ": "lamp",
+   "x": 1,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "sommerfeld_uhr",
+   "name": "Standuhr",
+   "typ": "clock",
+   "x": 9,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "sommerfeld_palme",
+   "name": "Zimmerpflanze",
+   "typ": "plant",
+   "x": 9,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "sommerfeld_bett",
+   "name": "Bett",
+   "typ": "bed",
+   "x": 2,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "milo_radio",
+   "name": "Kommode mit dem Radio",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "milo_tisch",
+   "name": "Küchentisch für zwei",
+   "typ": "desk",
+   "x": 15,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "milo_stuhl",
+   "name": "Milos Stuhl",
+   "typ": "chair",
+   "x": 15,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "milo_stuhl_2",
+   "name": "Stuhl der Mutter",
+   "typ": "chair",
+   "x": 16,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "milo_herd",
+   "name": "Herd",
+   "typ": "stove",
+   "x": 18,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "milo_spuele",
+   "name": "Spüle",
+   "typ": "sink",
+   "x": 17,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "milo_bett",
+   "name": "Milos Bett",
+   "typ": "bed",
+   "x": 11,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "milo_pinnwand",
+   "name": "Pinnwand mit Zeichnungen",
+   "typ": "cabinet",
+   "x": 12,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "milo_schrank",
+   "name": "Schrank",
+   "typ": "wardrobe",
+   "x": 18,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "milo_lampe",
+   "name": "Leuchtglobus",
+   "typ": "lamp",
+   "x": 14,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "heizkessel",
+   "name": "Heizkessel",
+   "typ": "stove",
+   "x": 27,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank",
+   "name": "Werkbank",
+   "typ": "table",
+   "x": 20,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "werkzeugkiste",
+   "name": "Kiste mit Werkzeug",
+   "typ": "crate",
+   "x": 20,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kubin_bett",
+   "name": "Bett, glatt wie ein Brett",
+   "typ": "bed",
+   "x": 27,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselbrett",
+   "name": "Schrank mit Schlüsseln",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "kubin_tisch",
+   "name": "Tisch",
+   "typ": "table",
+   "x": 24,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "kubin_stuhl",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "sicherungen",
+   "name": "Sicherungskasten",
+   "typ": "cabinet",
+   "x": 21,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "kubin_lampe",
+   "name": "Kellerlampe",
+   "typ": "lamp",
+   "x": 20,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "kastanie",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 31,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "hoflaterne",
+   "name": "Laterne",
+   "typ": "party_laterne",
+   "x": 36,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "hoftonnen",
+   "name": "Mülltonne",
+   "typ": "barrel",
+   "x": 38,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hoftonnen_2",
+   "name": "Mülltonne",
+   "typ": "barrel",
+   "x": 37,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank",
+   "name": "Bank",
+   "typ": "party_bank",
+   "x": 29,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hofbusch",
+   "name": "Verschneiter Buchsbaum",
+   "typ": "bush",
+   "x": 38,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "hofbusch_2",
+   "name": "Verschneiter Buchsbaum",
+   "typ": "bush",
+   "x": 29,
+   "y": 19,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_fenster_petersen",
+   "raum": "petersen",
+   "x": 2.5,
+   "y": 3.5,
+   "name": "am Fenster"
+  },
+  {
+   "id": "petersen_mitte",
+   "raum": "petersen",
+   "x": 5.5,
+   "y": 5.5,
+   "name": "bei Herrn Petersen"
+  },
+  {
+   "id": "an_petersens_herd",
+   "raum": "petersen",
+   "x": 7.5,
+   "y": 2.5,
+   "name": "am Herd"
+  },
+  {
+   "id": "an_petersens_tuer",
+   "raum": "petersen",
+   "x": 5.5,
+   "y": 7.5,
+   "name": "hinter der Tür"
+  },
+  {
+   "id": "am_kachelofen",
+   "raum": "buero",
+   "x": 11.5,
+   "y": 2.5,
+   "name": "am Kachelofen"
+  },
+  {
+   "id": "am_radio",
+   "raum": "buero",
+   "x": 15.5,
+   "y": 2.5,
+   "name": "am Radio"
+  },
+  {
+   "id": "am_christbaum",
+   "raum": "buero",
+   "x": 18.5,
+   "y": 2.5,
+   "name": "am Christbaum"
+  },
+  {
+   "id": "am_kopfende",
+   "raum": "buero",
+   "x": 21.5,
+   "y": 4.5,
+   "name": "am Kopfende der Tafel"
+  },
+  {
+   "id": "am_anderen_ende",
+   "raum": "buero",
+   "x": 12.5,
+   "y": 4.5,
+   "name": "am anderen Ende der Tafel"
+  },
+  {
+   "id": "vor_der_tafel",
+   "raum": "buero",
+   "x": 16.5,
+   "y": 6.5,
+   "name": "vor der Tafel"
+  },
+  {
+   "id": "hinter_der_tafel",
+   "raum": "buero",
+   "x": 16.5,
+   "y": 2.5,
+   "name": "hinter der Tafel"
+  },
+  {
+   "id": "an_marlies_tisch",
+   "raum": "buero",
+   "x": 21.5,
+   "y": 2.5,
+   "name": "an Marlies’ Schreibtisch"
+  },
+  {
+   "id": "an_deinem_tisch",
+   "raum": "buero",
+   "x": 11.5,
+   "y": 4.5,
+   "name": "an deinem Schreibtisch"
+  },
+  {
+   "id": "am_telefon",
+   "raum": "buero",
+   "x": 20.5,
+   "y": 6.5,
+   "name": "am Telefon"
+  },
+  {
+   "id": "am_sofa",
+   "raum": "buero",
+   "x": 12.5,
+   "y": 6.5,
+   "name": "am Sofa"
+  },
+  {
+   "id": "am_herd",
+   "raum": "kueche",
+   "x": 25.5,
+   "y": 2.5,
+   "name": "am Herd"
+  },
+  {
+   "id": "an_den_tassen",
+   "raum": "kueche",
+   "x": 27.5,
+   "y": 2.5,
+   "name": "an den Tassen"
+  },
+  {
+   "id": "am_kuechentisch",
+   "raum": "kueche",
+   "x": 27.5,
+   "y": 4.5,
+   "name": "am Küchentisch"
+  },
+  {
+   "id": "am_kuehlschrank",
+   "raum": "kueche",
+   "x": 29.5,
+   "y": 2.5,
+   "name": "am Kühlschrank"
+  },
+  {
+   "id": "kuechenmitte",
+   "raum": "kueche",
+   "x": 25.5,
+   "y": 4.5,
+   "name": "in der Küche"
+  },
+  {
+   "id": "an_yilmaz_tisch",
+   "raum": "yilmaz",
+   "x": 35.5,
+   "y": 3.5,
+   "name": "am Schreibtisch"
+  },
+  {
+   "id": "am_akkordeon",
+   "raum": "yilmaz",
+   "x": 37.5,
+   "y": 3.5,
+   "name": "am Akkordeon"
+  },
+  {
+   "id": "an_der_buecherwand",
+   "raum": "yilmaz",
+   "x": 32.5,
+   "y": 2.5,
+   "name": "an der Bücherwand"
+  },
+  {
+   "id": "yilmaz_mitte",
+   "raum": "yilmaz",
+   "x": 34.5,
+   "y": 5.5,
+   "name": "bei Frau Doktor Yilmaz"
+  },
+  {
+   "id": "an_yilmaz_tuer",
+   "raum": "yilmaz",
+   "x": 34.5,
+   "y": 7.5,
+   "name": "hinter der Tür"
+  },
+  {
+   "id": "matte_petersen",
+   "raum": "treppenhaus",
+   "x": 5.5,
+   "y": 9.5,
+   "name": "vor Herrn Petersens Tür"
+  },
+  {
+   "id": "matte_detektei",
+   "raum": "treppenhaus",
+   "x": 16.5,
+   "y": 9.5,
+   "name": "vor der Detektei"
+  },
+  {
+   "id": "matte_yilmaz",
+   "raum": "treppenhaus",
+   "x": 34.5,
+   "y": 9.5,
+   "name": "vor der Tür von Frau Doktor Yilmaz"
+  },
+  {
+   "id": "matte_sommerfeld",
+   "raum": "treppenhaus",
+   "x": 5.5,
+   "y": 11.5,
+   "name": "an der Treppe zu Frau Sommerfeld"
+  },
+  {
+   "id": "matte_milo",
+   "raum": "treppenhaus",
+   "x": 14.5,
+   "y": 11.5,
+   "name": "an der Treppe zu Milo"
+  },
+  {
+   "id": "matte_kubin",
+   "raum": "treppenhaus",
+   "x": 23.5,
+   "y": 11.5,
+   "name": "an der Treppe zu Herrn Kubin"
+  },
+  {
+   "id": "an_der_haustuer",
+   "raum": "treppenhaus",
+   "x": 33.5,
+   "y": 11.5,
+   "name": "an der Haustür"
+  },
+  {
+   "id": "an_den_briefkaesten",
+   "raum": "treppenhaus",
+   "x": 12.5,
+   "y": 10.5,
+   "name": "an den Briefkästen"
+  },
+  {
+   "id": "an_der_bueste",
+   "raum": "treppenhaus",
+   "x": 19.5,
+   "y": 10.5,
+   "name": "vor der Büste"
+  },
+  {
+   "id": "am_fahrstuhl",
+   "raum": "treppenhaus",
+   "x": 27.5,
+   "y": 10.5,
+   "name": "am Fahrstuhl"
+  },
+  {
+   "id": "am_aushang",
+   "raum": "treppenhaus",
+   "x": 22.5,
+   "y": 10.5,
+   "name": "am Schwarzen Brett"
+  },
+  {
+   "id": "am_klavier",
+   "raum": "sommerfeld",
+   "x": 4.5,
+   "y": 15.5,
+   "name": "am Klavier"
+  },
+  {
+   "id": "am_notenschrank",
+   "raum": "sommerfeld",
+   "x": 7.5,
+   "y": 14.5,
+   "name": "am Notenschrank"
+  },
+  {
+   "id": "sommerfeld_mitte",
+   "raum": "sommerfeld",
+   "x": 5.5,
+   "y": 17.5,
+   "name": "bei Frau Sommerfeld"
+  },
+  {
+   "id": "am_milo_radio",
+   "raum": "milo",
+   "x": 12.5,
+   "y": 14.5,
+   "name": "am Radio"
+  },
+  {
+   "id": "am_milo_tisch",
+   "raum": "milo",
+   "x": 14.5,
+   "y": 15.5,
+   "name": "am Küchentisch"
+  },
+  {
+   "id": "am_dachfenster",
+   "raum": "milo",
+   "x": 16.5,
+   "y": 18.5,
+   "name": "am Dachfenster"
+  },
+  {
+   "id": "milo_mitte",
+   "raum": "milo",
+   "x": 14.5,
+   "y": 17.5,
+   "name": "bei Milo"
+  },
+  {
+   "id": "am_heizkessel",
+   "raum": "kubin",
+   "x": 26.5,
+   "y": 14.5,
+   "name": "am Heizkessel"
+  },
+  {
+   "id": "an_der_werkbank",
+   "raum": "kubin",
+   "x": 21.5,
+   "y": 14.5,
+   "name": "an der Werkbank"
+  },
+  {
+   "id": "an_den_sicherungen",
+   "raum": "kubin",
+   "x": 22.5,
+   "y": 14.5,
+   "name": "am Sicherungskasten"
+  },
+  {
+   "id": "kubin_mitte",
+   "raum": "kubin",
+   "x": 24.5,
+   "y": 15.5,
+   "name": "bei Herrn Kubin"
+  },
+  {
+   "id": "unter_der_kastanie",
+   "raum": "hof",
+   "x": 32.5,
+   "y": 16.5,
+   "name": "unter der Kastanie"
+  },
+  {
+   "id": "an_der_laterne",
+   "raum": "hof",
+   "x": 35.5,
+   "y": 15.5,
+   "name": "an der Laterne"
+  },
+  {
+   "id": "am_hoftor",
+   "raum": "hof",
+   "x": 36.5,
+   "y": 18.5,
+   "name": "am Hoftor"
+  },
+  {
+   "id": "hof_mitte",
+   "raum": "hof",
+   "x": 34.5,
+   "y": 16.5,
+   "name": "mitten im Hof"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_haus",
+   "art": "elektrisch",
+   "name": "Lampen im ganzen Haus",
+   "raeume": [
+    "petersen",
+    "buero",
+    "kueche",
+    "yilmaz",
+    "treppenhaus",
+    "sommerfeld",
+    "milo",
+    "kubin",
+    "hof"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "petersen",
+    "treppenhaus"
+   ],
+   [
+    "buero",
+    "treppenhaus"
+   ],
+   [
+    "buero",
+    "kueche"
+   ],
+   [
+    "yilmaz",
+    "treppenhaus"
+   ],
+   [
+    "treppenhaus",
+    "sommerfeld"
+   ],
+   [
+    "treppenhaus",
+    "milo"
+   ],
+   [
+    "treppenhaus",
+    "kubin"
+   ],
+   [
+    "treppenhaus",
+    "hof"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

@@ -7771,5 +7771,47 @@
         "type": "int"
       }
     }
+  },
+  "handgriff_tisch_hilfe": "Zieh jeden auf einen Stuhl. Oder tippe erst die Person an, dann den Stuhl.",
+  "@handgriff_tisch_hilfe": {
+    "description": "Sitzordnung: wie man Leute setzt"
+  },
+  "handgriff_tisch_platz": "{name}, Stuhl {nummer}",
+  "@handgriff_tisch_platz": {
+    "description": "Sitzordnung: Vorlesetext für jemanden, der sitzt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "nummer": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_tisch_stuhl": "Stuhl {nummer}",
+  "@handgriff_tisch_stuhl": {
+    "description": "Sitzordnung: Vorlesetext für einen Stuhl",
+    "placeholders": {
+      "nummer": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_tisch_tipp": "{name} sitzt jetzt richtig.",
+  "@handgriff_tisch_tipp": {
+    "description": "Sitzordnung: Tipp hat jemanden gesetzt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_wenden_hilfe": "Tippe eine Karte an und nimm sie in die Hand.",
+  "@handgriff_wenden_hilfe": {
+    "description": "Karten: erste Anleitung"
+  },
+  "handgriff_wenden_tipp": "Karten haben zwei Seiten. Wisch zur Seite, dann dreht sie sich.",
+  "@handgriff_wenden_tipp": {
+    "description": "Karten: Tipp zum Umdrehen"
   }
 }

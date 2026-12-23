@@ -78,7 +78,13 @@ enum HandgriffArt {
   zahlenschloss,
 
   /// Eine Geheimschrift mit zwei Pappscheiben lesen.
-  scheibe;
+  scheibe,
+
+  /// Leute so an einen Tisch setzen, dass jeder Wunsch erfüllt ist.
+  tischordnung,
+
+  /// Karten in die Hand nehmen, und darauf kommen, dass sie zwei Seiten haben.
+  wenden;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

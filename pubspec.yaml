@@ -211,6 +211,7 @@ flutter:
     - content/ermittlung/orte/gefaengnis_kairo/
     - content/ermittlung/orte/museum/
     - content/ermittlung/orte/bahnhof/
+    - content/ermittlung/orte/haus/
     - content/ermittlung/orte/theater/
     - content/ermittlung/orte/paris/
     - content/ermittlung/orte/tauwetter/

@@ -745,6 +745,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           szene: szene,
           daten: _daten,
           wer: switch (szene['person']) { final String p => _sprecher(p), _ => null },
+          leute: (id) => id == 'du' ? _ich : _sprecher(id),
           stand: _stand.raetselStand(r),
           onStand: (w) => _stand.merkeRaetsel(r, w),
           onZurueck: zu,

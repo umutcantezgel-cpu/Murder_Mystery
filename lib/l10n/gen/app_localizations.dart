@@ -14303,6 +14303,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{art, select, tuer{Tür} glas{Glastür} gitter{Gitter} vorhang{Vorhang} treppe{{stufen} Stufen} schwelle{Diele knarrt} other{kein Laut}}'**
   String handgriff_schritte_durch(String art, int stufen);
+
+  /// Sitzordnung: wie man Leute setzt
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jeden auf einen Stuhl. Oder tippe erst die Person an, dann den Stuhl.'**
+  String get handgriff_tisch_hilfe;
+
+  /// Sitzordnung: Vorlesetext für jemanden, der sitzt
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, Stuhl {nummer}'**
+  String handgriff_tisch_platz(String name, int nummer);
+
+  /// Sitzordnung: Vorlesetext für einen Stuhl
+  ///
+  /// In de, this message translates to:
+  /// **'Stuhl {nummer}'**
+  String handgriff_tisch_stuhl(int nummer);
+
+  /// Sitzordnung: Tipp hat jemanden gesetzt
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sitzt jetzt richtig.'**
+  String handgriff_tisch_tipp(String name);
+
+  /// Karten: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Karte an und nimm sie in die Hand.'**
+  String get handgriff_wenden_hilfe;
+
+  /// Karten: Tipp zum Umdrehen
+  ///
+  /// In de, this message translates to:
+  /// **'Karten haben zwei Seiten. Wisch zur Seite, dann dreht sie sich.'**
+  String get handgriff_wenden_tipp;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

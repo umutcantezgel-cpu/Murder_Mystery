@@ -1,0 +1,261 @@
+{
+ "settingId": "haus",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "buero",
+  "ermittlungsOrt": "vor_der_tafel",
+  "coordinates": {
+   "x": 16.5,
+   "y": 6.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Leiterin der Detektei",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "am_kopfende",
+   "motiveAndConflict": "War Ansagerin beim Fernsehen, dann sechzig Jahre lang hier. Liest noch immer alles vom Zettel ab.",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "petersen",
+   "name": "Herr Petersen",
+   "vollerName": "Hinrich Petersen",
+   "age": 71,
+   "geschlecht": "m",
+   "roleTitle": "Erster Stock links",
+   "isPotentialKiller": false,
+   "colorCode": "#6D6A5E",
+   "farbname": "Steingrau",
+   "ermittlungsOrt": "am_fenster_petersen",
+   "motiveAndConflict": "Grüßt seit sechs Wochen wieder zurück. Er übt noch.",
+   "look": {
+    "haut": "#efcdb2",
+    "haar": "#a9a39a",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "sommerfeld",
+   "name": "Frau Sommerfeld",
+   "vollerName": "Adele Sommerfeld",
+   "age": 78,
+   "geschlecht": "w",
+   "roleTitle": "Klavierlehrerin aus dem zweiten Stock",
+   "isPotentialKiller": false,
+   "colorCode": "#4A5F8A",
+   "farbname": "Tintenblau",
+   "ermittlungsOrt": "am_klavier",
+   "motiveAndConflict": "Hat immer kalte Hände und spielt trotzdem jeden Abend.",
+   "look": {
+    "haut": "#f1d3bd",
+    "haar": "#d8d4cc",
+    "kopf": "bun",
+    "statur": "slim",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "kubin",
+   "name": "Herr Kubin",
+   "vollerName": "Alfons Kubin",
+   "age": 66,
+   "geschlecht": "m",
+   "roleTitle": "Hausmeister",
+   "isPotentialKiller": false,
+   "colorCode": "#5A6470",
+   "farbname": "Blaugrau",
+   "ermittlungsOrt": "am_heizkessel",
+   "motiveAndConflict": "Hält das Haus zusammen, notfalls mit Klebeband. Er redet am liebsten mit dem Heizkessel.",
+   "look": {
+    "haut": "#e6bf9d",
+    "haar": "#8d8a86",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Zwölf Jahre alt, dritter Stock",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "am_milo_radio",
+   "motiveAndConflict": "Hört alles und malt alles. Fünf Nächte in der Woche ist er allein.",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5b3a22",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "brenner",
+   "name": "Frau Brenner",
+   "vollerName": "Katja Brenner",
+   "age": 38,
+   "geschlecht": "w",
+   "roleTitle": "Milos Mutter, Nachtschwester",
+   "isPotentialKiller": false,
+   "colorCode": "#3F7D5A",
+   "farbname": "Tannengrün",
+   "ermittlungsOrt": "am_milo_tisch",
+   "motiveAndConflict": "Arbeitet nachts im Krankenhaus und schläft tagsüber, wenn man sie lässt. Heute hat sie das grüne Kleid herausgelegt.",
+   "look": {
+    "haut": "#eec6a4",
+    "haar": "#7a4a28",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "yilmaz",
+   "name": "Frau Doktor Yilmaz",
+   "vollerName": "Selin Yilmaz",
+   "age": 49,
+   "geschlecht": "w",
+   "roleTitle": "Ärztin, erster Stock rechts",
+   "isPotentialKiller": false,
+   "colorCode": "#A33A4A",
+   "farbname": "Kirschrot",
+   "ermittlungsOrt": "an_yilmaz_tisch",
+   "motiveAndConflict": "Sagt alles in einem Satz und malt den Gesunden ein lachendes Gesicht dazu.",
+   "look": {
+    "haut": "#d9a77f",
+    "haar": "#2b211d",
+    "kopf": "bun",
+    "statur": "tall",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "aussprache": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Papier und Schnitt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_sofa"
+  },
+  {
+   "id": "can",
+   "name": "Can",
+   "aussprache": "Dschan",
+   "age": 25,
+   "geschlecht": "m",
+   "colorCode": "#F5C400",
+   "farbname": "Signalgelb",
+   "look": {
+    "haut": "#d9a983",
+    "haar": "#191412",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Nimmt alles auf",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_radio"
+  },
+  {
+   "id": "merle",
+   "name": "Merle",
+   "vollerName": "Merle Hartwig",
+   "aussprache": "MER-le HART-wich",
+   "age": 28,
+   "geschlecht": "w",
+   "colorCode": "#1F5A3A",
+   "farbname": "Tannengrün",
+   "look": {
+    "haut": "#efd0b4",
+    "haar": "#8a6a45",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Alte Akten",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_kachelofen"
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Zusteller",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_christbaum"
+  }
+ ]
+}
