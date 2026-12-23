@@ -1,0 +1,202 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import '../namen.dart';
+import '../zufall.dart';
+import 'grund.dart';
+import 'pult.dart';
+
+/// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
+/// Ruck“, und es gibt einen. Wann sie fallen, steht in
+/// `assets/klang/stimme/einsaetze.json` (werkstatt/einsaetze.py).
+Bus szenenKlang(String name) {
+  final (klang, pegel) = _katalog[name]!;
+  return klang(KlangZufall(8100 + 41 * szenenNamen.toList().indexOf(name)))
+    ..obertoene()
+    ..pegele(pegel, decke: 0.85);
+}
+
+/// Erzeuger und Lautheit (LUFS über 400 ms).
+final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
+  'szene_flackern': (_flackern, -23),
+  'szene_quietschen': (_quietschen, -23),
+  'szene_ruck': (_ruck, -17),
+  'szene_poltern': (_poltern, -19),
+  'szene_steintuer': (_steintuer, -20),
+  'szene_funk': (_funk, -23),
+  'szene_sandsturm': (_sandsturm, -20),
+};
+
+int _n(double s) => (s * musikRate).round();
+
+Bus _raum(Float64List p, {required Raum raum, double hall = 0.3, double nach = 1.0}) {
+  final hoch = Filter.hoch(38);
+  for (var i = 0; i < p.length; i++) {
+    p[i] = hoch.schritt(p[i]);
+  }
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.001, aus: 0.03);
+  final b = Bus(p.length + _n(nach), ring: false)..mische(q, 0);
+  b.addiere(raum.hall(b), hall);
+  b.blende(ein: 0.001, aus: nach * 0.7);
+  return b;
+}
+
+void _stoss(Float64List p, KlangZufall z, double ab, double a, double tau, Filter f) {
+  final i0 = _n(ab), n = math.min(p.length - i0, _n(tau * 7));
+  for (var i = 0; i < n; i++) {
+    p[i0 + i] += f.schritt(z.rauschen()) * a * math.min(1, i / 16) * math.exp(-i / (tau * musikRate));
+  }
+}
+
+void _moden(Float64List p, KlangZufall z, double ab, double a, List<(double, double, double)> koerper) {
+  for (final (f, g, t60) in koerper) {
+    mode(p, f * (0.98 + 0.04 * z.naechste()), a * g, t60, ab: _n(ab), phase: 0.4 * z.naechste());
+  }
+}
+
+/// Der Strom setzt aus und kommt wieder: Lampen brummen, knistern, stottern.
+Bus _flackern(KlangZufall z) {
+  const an = [(0.02, 0.10), (0.19, 0.06), (0.33, 0.22), (0.62, 0.05), (0.71, 0.09), (0.94, 0.04), (1.05, 0.62)];
+  final p = Float64List(_n(1.9));
+  final knister = Filter.band(4200, q: 0.8);
+  for (final (ab, dauer) in an) {
+    final i0 = _n(ab), n = _n(dauer);
+    var ph = 0.0;
+    for (var i = 0; i < n && i0 + i < p.length; i++) {
+      final s = i / musikRate;
+      ph += zweiPi * 100 / musikRate;
+      final h = weich(s / 0.004) * weich((dauer - s) / 0.02) * (0.7 + 0.5 * math.exp(-s / 0.05));
+      // Netzbrummen mit vielen Obertönen, wie eine alte Röhre.
+      var x = 0.0;
+      for (final (k, a) in const [(1, 0.5), (2, 0.55), (3, 0.3), (5, 0.24), (7, 0.18), (11, 0.1), (17, 0.06)]) {
+        x += a * math.sin(k * ph + 0.7 * k);
+      }
+      p[i0 + i] += 0.30 * h * x + 0.10 * h * knister.schritt(z.rauschen()) * (z.naechste() < 0.02 ? 6 : 1);
+    }
+    _stoss(p, z, ab, 0.5, 0.002, Filter.band(2600, q: 0.7));
+    _moden(p, z, ab, 0.16, const [(1450, 1, 0.03), (3300, 0.7, 0.02)]);
+  }
+  return _raum(p, raum: Raum.neu(0.4, vor: 0.006, dumpf: 0.5, samen: 931), hall: 0.18, nach: 0.4);
+}
+
+/// Die Eisentür in der Angel: ein Quietschen, das sich hochschraubt wie eine Katze.
+Bus _quietschen(KlangZufall z) {
+  const dauer = 1.75;
+  final p = Float64List(_n(dauer + 0.05));
+  final f1 = Filter.band(1350, q: 3.5), f2 = Filter.band(2700, q: 4), f3 = Filter.band(4300, q: 3);
+  final zittern = Wanderer(z, 13);
+  var ph = 0.0, ruck = 0.0;
+  for (var i = 0; i < _n(dauer); i++) {
+    final u = i / _n(dauer);
+    // Miau: hinauf, halten, hinunter.
+    final f = 560 + 520 * weich(u / 0.35) - 330 * weich((u - 0.62) / 0.38) + 26 * zittern.schritt();
+    ph += f / musikRate;
+    ruck += (28 + 42 * u) / musikRate;
+    final saege = 2 * (ph - ph.floorToDouble()) - 1;
+    final haften = 0.45 + 0.55 * math.pow(1 - (ruck - ruck.floorToDouble()), 2);
+    final h = weich(u / 0.08) * weich((1 - u) / 0.22) * (0.65 + 0.35 * math.sin(math.pi * u));
+    final x = saege * haften + 0.05 * z.rauschen();
+    p[i] = h * (0.22 * x + 0.8 * f1.schritt(x) + 0.5 * f2.schritt(x) + 0.25 * f3.schritt(x));
+  }
+  return _raum(p, raum: Raum.gewoelbe(), hall: 0.45, nach: 1.8);
+}
+
+/// Der Zug bleibt mit einem Ruck stehen: Puffer schlagen aufeinander, Wagen
+/// für Wagen, und im Speisewagen klirren die Gläser.
+Bus _ruck(KlangZufall z) {
+  final p = Float64List(_n(2.6));
+  var a = 1.0;
+  for (final ab in const [0.01, 0.17, 0.31, 0.46]) {
+    _stoss(p, z, ab, 0.9 * a, 0.018, Filter.tief(500));
+    _moden(p, z, ab, 0.55 * a, const [(46, 1, 0.35), (73, 0.8, 0.26), (118, 0.5, 0.18), (236, 0.25, 0.12)]);
+    _moden(p, z, ab + 0.004, 0.16 * a, const [(523, 1, 0.30), (871, 0.8, 0.24), (1390, 0.6, 0.18), (2240, 0.4, 0.12)]);
+    a *= 0.55;
+  }
+  for (var t = 0.10; t < 1.7; t += 0.02 + 0.09 * z.naechste()) {
+    final g = math.exp(-t / 0.55) * (0.3 + 0.7 * z.naechste());
+    final f = 2600 + 2900 * z.naechste();
+    mode(p, f, 0.10 * g, 0.09 + 0.12 * z.naechste(), ab: _n(t));
+    mode(p, f * 1.62, 0.05 * g, 0.06, ab: _n(t));
+  }
+  return _raum(p, raum: Raum.neu(0.7, vor: 0.008, dumpf: 0.6, samen: 932), hall: 0.25, nach: 0.8);
+}
+
+/// Hinter der Wand fällt etwas Schweres zu Boden, dann noch etwas Kleines.
+Bus _poltern(KlangZufall z) {
+  final p = Float64List(_n(1.5));
+  for (final (ab, a) in const [(0.01, 1.0), (0.21, 0.45), (0.29, 0.3), (0.62, 0.16)]) {
+    _stoss(p, z, ab, 0.8 * a, 0.022, Filter.tief(260));
+    _moden(p, z, ab, 0.7 * a, const [(54, 1, 0.24), (88, 0.9, 0.17), (143, 0.5, 0.11), (270, 0.2, 0.06)]);
+  }
+  final wand = Filter.tief(620);
+  for (var i = 0; i < p.length; i++) {
+    p[i] = wand.schritt(p[i]);
+  }
+  return _raum(p, raum: Raum.neu(0.6, vor: 0.012, dumpf: 0.8, samen: 933), hall: 0.35, nach: 0.7);
+}
+
+/// Alle stemmen sich gegen die Steintür: Stein mahlt auf Stein, dann steht sie.
+Bus _steintuer(KlangZufall z) {
+  const dauer = 2.6;
+  final p = Float64List(_n(dauer + 0.7));
+  final r = RosaRauschen(z), tief = Filter.tief(130), mahl = Filter.band(420, q: 0.7), koernig = Filter.band(1500, q: 0.6);
+  final kraft = Wanderer(z, 3.2), rauh = Wanderer(z, 45);
+  var ruck = 0.0;
+  for (var i = 0; i < _n(dauer); i++) {
+    final u = i / _n(dauer), w = r.schritt();
+    // Haften und Gleiten: anfangs in Rucken, dann rutscht sie.
+    ruck += (9 + 17 * u + 3 * kraft.schritt()) / musikRate;
+    final zahn = ruck - ruck.floorToDouble(), haft = math.exp(-zahn * (3.2 - 2.2 * u));
+    final h = weich(u / 0.10) * weich((1 - u) / 0.07) * (0.75 + 0.35 * kraft.schritt());
+    p[i] = h * haft * (1.5 * tief.schritt(w) + 1.1 * mahl.schritt(w) + 0.35 * koernig.schritt(w) * (0.6 + 0.8 * rauh.schritt().abs()));
+  }
+  _stoss(p, z, dauer - 0.06, 0.9, 0.03, Filter.tief(300));
+  _moden(p, z, dauer - 0.06, 0.6, const [(43, 1, 0.5), (69, 0.8, 0.36), (107, 0.4, 0.22)]);
+  for (var t = dauer; t < dauer + 0.55; t += 0.01 + 0.05 * z.naechste()) {
+    mode(p, 1500 + 3000 * z.naechste(), 0.05 * z.naechste(), 0.012, ab: _n(t));
+  }
+  return _raum(p, raum: Raum.gewoelbe(), hall: 0.35, nach: 2.0);
+}
+
+/// Das Funkgerät im Zelt: Rauschen bricht auf, ein Pfeifen sucht die Frequenz.
+Bus _funk(KlangZufall z) {
+  const dauer = 2.3;
+  final p = Float64List(_n(dauer));
+  final hoch = Filter.hoch(420), tief = Filter.tief(2700, q: 1.1), schwund = Wanderer(z, 4), drift = Wanderer(z, 2.2);
+  var ph = 0.0;
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, u = s / dauer;
+    final f = 1500 - 900 * weich((u - 0.12) / 0.35) + 420 * weich((u - 0.55) / 0.3) + 60 * drift.schritt();
+    ph += zweiPi * f / musikRate;
+    final pfeif = 0.22 * weich((u - 0.10) / 0.08) * weich((0.86 - u) / 0.2) * math.sin(ph);
+    var x = 0.34 * z.rauschen() * (0.65 + 0.5 * schwund.schritt()) + pfeif;
+    if (z.naechste() < 0.0011) x += 2.6 * z.rauschen();
+    x = tief.schritt(hoch.schritt(x));
+    // Der kleine Lautsprecher übersteuert.
+    p[i] = math.atan(2.4 * x) * weich(s / 0.006) * (s > dauer - 0.16 ? 0.25 + 0.75 * weich((dauer - 0.10 - s) / 0.05) : 1) * weich((dauer - s) / 0.01);
+  }
+  _stoss(p, z, 0.0, 0.6, 0.003, Filter.band(1700, q: 0.7));
+  _stoss(p, z, dauer - 0.05, 0.5, 0.003, Filter.band(1700, q: 0.7));
+  return _raum(p, raum: Raum.neu(0.25, vor: 0.003, dumpf: 0.7, samen: 934), hall: 0.12, nach: 0.25);
+}
+
+/// Der Sandsturm fällt über das Lager: eine Wand aus Wind, Sand prasselt auf
+/// die Zeltbahn, und die Bahn schlägt.
+Bus _sandsturm(KlangZufall z) {
+  const dauer = 5.6;
+  final p = Float64List(_n(dauer));
+  double wucht(double t) => weich(t / 1.5) * weich((dauer - t) / 2.6);
+  final r = RosaRauschen(z), tief = Filter.tief(240), heul = Filter.band(520, q: 2.2), heul2 = Filter.band(760, q: 2.8), sand = Filter.band(4300, q: 0.6);
+  final boe = Wanderer(z, 1.4), boe2 = Wanderer(z, 0.9), prassel = Wanderer(z, 60);
+  for (var i = 0; i < p.length; i++) {
+    final h = wucht(i / musikRate), w = r.schritt();
+    p[i] = h * (1.0 * tief.schritt(w) + 1.5 * heul.schritt(w) * (0.55 + 0.45 * boe.schritt()) + 1.1 * heul2.schritt(w) * (0.5 + 0.5 * boe2.schritt()) + 0.17 * h * sand.schritt(z.rauschen()) * (0.6 + 0.9 * prassel.schritt().abs()));
+  }
+  for (var t = 0.7; t < dauer - 1.2; t += 0.09 + 0.12 * z.naechste()) {
+    final a = wucht(t) * (0.3 + 0.7 * z.naechste());
+    _stoss(p, z, t, 0.5 * a, 0.016, Filter.band(190, q: 0.7));
+    _stoss(p, z, t + 0.004, 0.16 * a, 0.007, Filter.band(1100, q: 0.7));
+  }
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.006, dumpf: 0.8, samen: 935), hall: 0.15, nach: 0.5);
+}

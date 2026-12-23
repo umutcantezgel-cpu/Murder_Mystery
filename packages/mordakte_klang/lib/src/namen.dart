@@ -70,6 +70,9 @@ const Map<String, int> fernNamen = {
   'eis': 2,
 };
 
+/// Geräusche für vorgelesene Szenen, je Datei `musik/<name>.ogg`.
+const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm'};
+
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
 /// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
