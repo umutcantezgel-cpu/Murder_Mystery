@@ -119,6 +119,7 @@ flutter:
     - content/ermittlung/orte/gefaengnis/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/schlosskeller/
+    - content/ermittlung/siegel/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/
