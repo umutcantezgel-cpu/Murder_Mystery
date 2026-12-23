@@ -53,9 +53,9 @@ EINRICHTUNG = [
     # Ausschnittbüro
     ding('tresen', 'Tresen', 'counter', 3, 2), ding('tresen_b', 'Tresen mit Klingel', 'counter', 4, 2),
     ding('schubladen_a', 'Schubladen A bis H', 'cabinet', 1, 1), ding('schubladen_b', 'Schubladen I bis P', 'cabinet', 2, 1),
-    ding('schubladen_c', 'Schubladen Q bis Z', 'cabinet', 6, 1), ding('hutablage', 'Hutablage', 'jackenstaender', 8, 1),
+    ding('schubladen_c', 'Schubladen Q bis Z', 'cabinet', 6, 1), ding('hutablage', 'Hutablage', 'jackenstaender', 8, 1, darstellung='wardrobe'),
     ding('sessel_wirtin', 'Sessel am Fenster', 'armchair', 7, 3), ding('teetischchen', 'Teetischchen', 'table', 7, 4), ding('sessel_gast', 'Sessel für Gäste', 'armchair', 7, 5),
-    ding('schaufenster_bureau', 'Schaufenster mit schwarzen Bildern', 'vitrine', 2, 5), ding('stehlampe_bureau', 'Stehlampe', 'lamp', 1, 4),
+    ding('schaufenster_bureau', 'Schaukasten mit schwarzen Bildern', 'cabinet', 2, 5), ding('stehlampe_bureau', 'Stehlampe', 'lamp', 1, 4),
     # Schneidezimmer
     *[ding(f'schneidetisch_{i}', 'Langer Schneidetisch', 'table', x, 3) for i, x in enumerate(range(12, 17), 1)],
     ding('hocker_1', 'Hocker', 'chair', 12, 2), ding('hocker_2', 'Hocker', 'chair', 14, 2), ding('hocker_3', 'Hocker', 'chair', 16, 2), ding('hocker_4', 'Hocker', 'chair', 13, 4), ding('hocker_5', 'Hocker', 'chair', 15, 4),
@@ -64,24 +64,24 @@ EINRICHTUNG = [
     # Archiv
     ding('kaesten_a', 'Kästen bis 1899', 'bookshelf', 20, 1), ding('kaesten_b', 'Kästen bis 1910', 'bookshelf', 22, 1), ding('kaesten_c', 'Kästen bis 1920', 'bookshelf', 24, 1),
     ding('kaesten_d', 'Kästen bis 1931', 'bookshelf', 26, 1), ding('kaesten_leer', 'Kästen ohne Jahr', 'bookshelf', 28, 1),
-    ding('archivschreibtisch', 'Schreibtisch mit Reiseschreibmaschine', 'desk', 23, 3), ding('archivhocker', 'Stuhl', 'chair', 23, 4), ding('archivofen', 'Ofen', 'stove', 28, 5),
+    ding('archivschreibtisch', 'Schreibtisch mit Reiseschreibmaschine', 'desk', 23, 3), ding('archivhocker', 'Stuhl', 'chair', 23, 4), ding('archivofen', 'Ofen', 'fireplace', 28, 5),
     ding('koffer_greta', 'Überseekoffer ohne Schild', 'party_truhe', 27, 3), ding('archivkiste', 'Kiste mit leeren Umschlägen', 'crate', 20, 5), ding('archivlampe', 'Lampe', 'lamp', 22, 5),
     # Passage
-    ding('fenster_puppen', 'Schaufenster mit Puppen', 'vitrine', 9, 7), ding('fenster_huete', 'Schaufenster mit Hüten', 'vitrine', 12, 7), ding('fenster_schirme', 'Schaufenster mit Schirmen', 'vitrine', 15, 7),
-    ding('passagenuhr', 'Uhr der Passage', 'clock', 18, 7), ding('spiegelwand', 'Der große Spiegel', 'vitrine', 28, 8), ding('passagenbank', 'Bank unter dem Glasdach', 'party_bank', 11, 9), ding('palme_a', 'Zimmerpalme', 'plant', 1, 7), ding('palme_b', 'Zimmerpalme', 'plant', 16, 9),
+    ding('fenster_puppen', 'Schaukasten mit Puppen', 'cabinet', 9, 7), ding('fenster_huete', 'Schaukasten mit Hüten', 'cabinet', 12, 7), ding('fenster_schirme', 'Schaukasten mit Schirmen', 'cabinet', 15, 7),
+    ding('passagenuhr', 'Uhr der Passage', 'clock', 18, 7), ding('spiegelwand', 'Der große Standspiegel', 'cabinet', 28, 8), ding('passagenbank', 'Bank unter dem Glasdach', 'party_bank', 11, 9), ding('palme_a', 'Zimmerpalme', 'plant', 1, 7), ding('palme_b', 'Zimmerpalme', 'plant', 16, 9),
     ding('passagenlaterne_a', 'Gaslaterne', 'party_laterne', 3, 9), ding('passagenlaterne_b', 'Gaslaterne', 'party_laterne', 23, 9),
     # Gefängnis
-    ding('pult_paris', 'Pult', 'desk', 3, 12), ding('schluessel_paris', 'Schlüsselbrett', 'cabinet', 1, 11), ding('uhr_paris', 'Wanduhr', 'clock', 5, 11), ding('bank_paris', 'Wartebank', 'party_bank', 1, 14), ding('ofen_paris', 'Kleiner Ofen', 'stove', 1, 12),
+    ding('pult_paris', 'Pult', 'desk', 3, 12), ding('schluessel_paris', 'Schlüsselbrett', 'cabinet', 1, 11), ding('uhr_paris', 'Wanduhr', 'clock', 5, 11), ding('bank_paris', 'Wartebank', 'party_bank', 1, 14), ding('ofen_paris', 'Kleiner Ofen', 'fireplace', 1, 12),
     ding('besuchstisch', 'Tisch', 'table', 10, 13), ding('stuhl_ruth', 'Stuhl', 'chair', 10, 12), ding('stuhl_gast', 'Stuhl', 'chair', 10, 14), ding('harmonium', 'Altes Harmonium', 'piano', 8, 15), ding('besuchslampe', 'Lampe', 'lamp', 13, 11), ding('strickkorb', 'Korb mit Strickzeug', 'crate', 7, 11),
     ding('pritsche_neun', 'Pritsche', 'bed', 18, 11), ding('schuessel_neun', 'Waschschüssel', 'sink', 15, 11), ding('hocker_neun', 'Hocker', 'chair', 17, 15),
     # Torbogen
     ding('bogenlaterne', 'Laterne', 'lamp', 21, 12),
     # Café
-    ding('theke_a', 'Theke', 'counter', 23, 11), ding('theke_b', 'Theke mit Kuchen', 'counter', 24, 11), ding('garderobe_cafe', 'Garderobe', 'jackenstaender', 28, 11),
-    ding('cafetisch_a', 'Runder Tisch', 'table', 27, 13), ding('cafestuhl_a', 'Stuhl', 'chair', 28, 13), ding('cafestuhl_b', 'Stuhl', 'chair', 27, 14), ding('cafetisch_b', 'Tisch am Fenster', 'table', 23, 14), ding('cafestuhl_c', 'Stuhl', 'chair', 23, 13), ding('cafeofen', 'Kohleofen', 'stove', 28, 15),
+    ding('theke_a', 'Theke', 'counter', 23, 11), ding('theke_b', 'Theke mit Kuchen', 'counter', 24, 11), ding('garderobe_cafe', 'Garderobe', 'jackenstaender', 28, 11, darstellung='wardrobe'),
+    ding('cafetisch_a', 'Runder Tisch', 'table', 27, 13), ding('cafestuhl_a', 'Stuhl', 'chair', 28, 13), ding('cafestuhl_b', 'Stuhl', 'chair', 27, 14), ding('cafetisch_b', 'Tisch am Fenster', 'table', 23, 14), ding('cafestuhl_c', 'Stuhl', 'chair', 23, 13), ding('cafeofen', 'Kohleofen', 'fireplace', 28, 15),
     # Straße
     ding('laterne_a', 'Straßenlaterne', 'party_laterne', 6, 17), ding('laterne_b', 'Straßenlaterne', 'party_laterne', 15, 17), ding('laterne_c', 'Straßenlaterne', 'party_laterne', 28, 17),
-    ding('bank_strasse', 'Bank im Schnee', 'party_bank', 10, 17), ding('zeitungsstand', 'Zeitungsstand', 'counter', 18, 17), ding('taxi', 'Eingeschneites Taxi', 'car', 13, 20),
+    ding('bank_strasse', 'Bank im Schnee', 'party_bank', 10, 17), ding('zeitungsstand', 'Stapel Zeitungen', 'crate', 18, 17), ding('denkmal', 'Verschneites Denkmal', 'statue', 13, 20),
     ding('baum_a', 'Verschneite Platane', 'tree', 1, 20), ding('baum_b', 'Verschneite Platane', 'tree', 20, 20), ding('busch_a', 'Verschneiter Busch', 'bush', 8, 20), ding('busch_b', 'Verschneiter Busch', 'bush', 28, 20),
 ]
 

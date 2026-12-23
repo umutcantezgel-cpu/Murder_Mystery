@@ -410,7 +410,8 @@
    "typ": "jackenstaender",
    "x": 8,
    "y": 1,
-   "blockiert": true
+   "blockiert": true,
+   "darstellung": "wardrobe"
   },
   {
    "id": "sessel_wirtin",
@@ -438,8 +439,8 @@
   },
   {
    "id": "schaufenster_bureau",
-   "name": "Schaufenster mit schwarzen Bildern",
-   "typ": "vitrine",
+   "name": "Schaukasten mit schwarzen Bildern",
+   "typ": "cabinet",
    "x": 2,
    "y": 5,
    "blockiert": true
@@ -639,7 +640,7 @@
   {
    "id": "archivofen",
    "name": "Ofen",
-   "typ": "stove",
+   "typ": "fireplace",
    "x": 28,
    "y": 5,
    "blockiert": true
@@ -670,24 +671,24 @@
   },
   {
    "id": "fenster_puppen",
-   "name": "Schaufenster mit Puppen",
-   "typ": "vitrine",
+   "name": "Schaukasten mit Puppen",
+   "typ": "cabinet",
    "x": 9,
    "y": 7,
    "blockiert": true
   },
   {
    "id": "fenster_huete",
-   "name": "Schaufenster mit Hüten",
-   "typ": "vitrine",
+   "name": "Schaukasten mit Hüten",
+   "typ": "cabinet",
    "x": 12,
    "y": 7,
    "blockiert": true
   },
   {
    "id": "fenster_schirme",
-   "name": "Schaufenster mit Schirmen",
-   "typ": "vitrine",
+   "name": "Schaukasten mit Schirmen",
+   "typ": "cabinet",
    "x": 15,
    "y": 7,
    "blockiert": true
@@ -702,8 +703,8 @@
   },
   {
    "id": "spiegelwand",
-   "name": "Der große Spiegel",
-   "typ": "vitrine",
+   "name": "Der große Standspiegel",
+   "typ": "cabinet",
    "x": 28,
    "y": 8,
    "blockiert": true
@@ -783,7 +784,7 @@
   {
    "id": "ofen_paris",
    "name": "Kleiner Ofen",
-   "typ": "stove",
+   "typ": "fireplace",
    "x": 1,
    "y": 12,
    "blockiert": true
@@ -890,7 +891,8 @@
    "typ": "jackenstaender",
    "x": 28,
    "y": 11,
-   "blockiert": true
+   "blockiert": true,
+   "darstellung": "wardrobe"
   },
   {
    "id": "cafetisch_a",
@@ -935,7 +937,7 @@
   {
    "id": "cafeofen",
    "name": "Kohleofen",
-   "typ": "stove",
+   "typ": "fireplace",
    "x": 28,
    "y": 15,
    "blockiert": true
@@ -974,16 +976,16 @@
   },
   {
    "id": "zeitungsstand",
-   "name": "Zeitungsstand",
-   "typ": "counter",
+   "name": "Stapel Zeitungen",
+   "typ": "crate",
    "x": 18,
    "y": 17,
    "blockiert": true
   },
   {
-   "id": "taxi",
-   "name": "Eingeschneites Taxi",
-   "typ": "car",
+   "id": "denkmal",
+   "name": "Verschneites Denkmal",
+   "typ": "statue",
    "x": 13,
    "y": 20,
    "blockiert": true

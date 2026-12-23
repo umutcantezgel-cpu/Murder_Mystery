@@ -1576,8 +1576,8 @@ Teetischchen
 = Little tea table
 Sessel für Gäste
 = Armchair for visitors
-Schaufenster mit schwarzen Bildern
-= Shop window with black pictures
+Schaukasten mit schwarzen Bildern
+= Display case with black pictures
 Langer Schneidetisch
 = Long cutting table
 Brett mit Scheren
@@ -1602,16 +1602,16 @@ Schreibtisch mit Reiseschreibmaschine
 = Steamer trunk without a label
 Kiste mit leeren Umschlägen
 = Crate of empty envelopes
-Schaufenster mit Puppen
-= Shop window with dolls
-Schaufenster mit Hüten
-= Shop window with hats
-Schaufenster mit Schirmen
-= Shop window with umbrellas
+Schaukasten mit Puppen
+= Display case with dolls
+Schaukasten mit Hüten
+= Display case with hats
+Schaukasten mit Schirmen
+= Display case with umbrellas
 Uhr der Passage
 = The arcade clock
-Der große Spiegel
-= The big mirror
+Der große Standspiegel
+= The big standing mirror
 Bank unter dem Glasdach
 = Bench under the glass roof
 Zimmerpalme
@@ -1636,8 +1636,8 @@ Straßenlaterne
 = Street lamp
 Bank im Schnee
 = Bench in the snow
-Eingeschneites Taxi
-= Snowed-in taxi
+Verschneites Denkmal
+= Snowy monument
 Verschneite Platane
 = Snowy plane tree
 Verschneiter Busch
@@ -1696,5 +1696,7 @@ am Zeitungsstand
 = at the newspaper stand
 vor dem Café
 = outside the café
+Stapel Zeitungen
+= Stack of newspapers
 Lampen und Laternen
 = Lamps and lanterns

@@ -578,7 +578,7 @@
   {
    "person": "conductor",
    "gruss": [
-    "Huber sitzt auf der Bank, die Mütze auf den Knien. Er sieht einem Taxi beim Einschneien zu.",
+    "Huber sitzt auf der Bank, die Mütze auf den Knien. Er sieht einem Denkmal beim Einschneien zu.",
     {
      "wer": "conductor",
      "text": "Ich habe Urlaub. Seit Montag. Ich weiß nicht, wie das geht."
@@ -2341,7 +2341,7 @@
     "Wenn sie dich zu früh bemerkt, kehrt sie um. Bleib hinter ihr, bis sie von selbst stehen bleibt."
    ],
    "hilfen": [
-    "Der Zeitungsstand, das Taxi und die Platanen sind breit genug für einen Mantel.",
+    "Der Zeitungsstand, das Denkmal und die Platanen sind breit genug für einen Mantel.",
     "Sie dreht sich zweimal um. Einmal am Zeitungsstand, einmal an der Bank."
    ],
    "geloest": [
@@ -2535,9 +2535,9 @@
  ],
  "dinge": [
   {
-   "id": "taxi",
+   "id": "denkmal",
    "zeilen": [
-    "Eingeschneit bis zu den Fenstern. Auf dem Dach steht das Frühstück des Fahrers. Es ist auch eingeschneit."
+    "Ein General, eingeschneit bis zum Bart. Auf seinem Hut liegt das Frühstück einer Taube. Es ist auch eingeschneit."
    ]
   },
   {

@@ -91,9 +91,9 @@ Du hast zwei Menschen etwas versprochen. Der eine wartet seit Montag. Die andere
 
 // ---------------------------------------------------------------- Rue de la Lune
 
-@ding taxi
-Eingeschneit bis zu den Fenstern. Auf dem Dach steht das Frühstück des Fahrers. Es ist auch eingeschneit.
-= Snowed in up to the windows. The driver's breakfast is standing on the roof. It has been snowed in, too.
+@ding denkmal
+Ein General, eingeschneit bis zum Bart. Auf seinem Hut liegt das Frühstück einer Taube. Es ist auch eingeschneit.
+= A general, snowed in up to his beard. On his hat lies a pigeon's breakfast. It has been snowed in, too.
 @ding zeitungsstand
 „Bankhaus Adler geschlossen“, in vier Sprachen. Darunter steht, viel kleiner: „Toter zeigt sich selbst an.“
 = “Adler Bank Closed”, in four languages. Below it, in much smaller print: “Dead Man Reports Himself.”
@@ -102,8 +102,8 @@ Jemand hat dem Baum einen Schal umgebunden. Er ist rot und sieht aus, als hätte
 = Somebody has tied a scarf round the tree. It is red and looks as if it was knitted by somebody walking.
 
 @gespraech conductor wenn=!ereignis:e_abend
-Huber sitzt auf der Bank, die Mütze auf den Knien. Er sieht einem Taxi beim Einschneien zu.
-= Huber is sitting on the bench with his cap on his knees. He is watching a taxi being snowed in.
+Huber sitzt auf der Bank, die Mütze auf den Knien. Er sieht einem Denkmal beim Einschneien zu.
+= Huber is sitting on the bench with his cap on his knees. He is watching a monument being snowed in.
 conductor: Ich habe Urlaub. Seit Montag. Ich weiß nicht, wie das geht.
 = I am on holiday. Since Monday. I don't know how it's done.
 ich: Ich auch nicht.
@@ -1331,8 +1331,8 @@ Das stimmt auch. Sie geht zurück unter das Glasdach und sieht sich Hüte an, di
 +verloren
 Der Schnee ist überall gleich. Aber dann siehst du sie wieder: kleine Spuren, eine wie die andere. Sie fangen am Torbogen an.
 = The snow looks the same everywhere. But then you see them again: little footprints, each like the last. They begin at the archway.
-? Der Zeitungsstand, das Taxi und die Platanen sind breit genug für einen Mantel.
-= The newspaper stand, the taxi and the plane trees are wide enough for a coat.
+? Der Zeitungsstand, das Denkmal und die Platanen sind breit genug für einen Mantel.
+= The newspaper stand, the monument and the plane trees are wide enough for a coat.
 ? Sie dreht sich zweimal um. Einmal am Zeitungsstand, einmal an der Bank.
 = She turns round twice. Once at the newspaper stand, once at the bench.
 ! Sie steht vor dem Gefängnistor. Zum fünften Mal. Ihre Hand ist schon oben.
