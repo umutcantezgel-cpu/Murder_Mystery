@@ -2,6 +2,7 @@
 // Vorher: source tool/flutter_env.sh, dazu ffmpeg im Pfad.
 // Aufruf: node tool/steam/trailer/bauen.mjs [szene …]   Ohne Namen: alle neu. `schnitt` als Name: nur schneiden.
 // Ergebnis: build/trailer/mordakte_trailer.mp4
+// Englisch: SPRACHE=en davor, Ergebnis build/trailer/en/mordakte_trailer_en.mp4.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -9,7 +10,9 @@ import { promisify } from 'node:util';
 
 const lauf = promisify(execFile);
 const repo = path.resolve(import.meta.dirname, '../../..');
-const ziel = path.join(repo, 'build/trailer');
+const sprache = process.env.SPRACHE ?? 'de';
+const anhang = sprache === 'de' ? '' : `_${sprache}`;
+const ziel = path.join(repo, 'build/trailer', sprache === 'de' ? '' : sprache);
 const klang = path.join(repo, 'assets/klang');
 const blende = 0.3;
 const ueberhang = 12 / 30;
@@ -26,7 +29,7 @@ await Promise.all([0, 1, 2].map(async (k) => {
   const teil = offen.filter((_, i) => i % 3 === k);
   if (!teil.length) return;
   await warte(k * 12);
-  await lauf('flutter', ['test', 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SZENE: teil.join(','), ZIEL: ziel }, maxBuffer: 1 << 26 });
+  await lauf('flutter', ['test', `--dart-define=SPRACHE=${sprache}`, 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SZENE: teil.join(','), ZIEL: ziel }, maxBuffer: 1 << 26 });
   console.log(teil.join(' '));
 }));
 
@@ -45,7 +48,7 @@ const ende = beginn.schluss;
 // Partitur: packages/mordakte_klang/lib/src/musik/stuecke/trailer.dart, Stimme: packages/mordakte_klang/werkstatt/film.py.
 const eigen = path.join(import.meta.dirname, 'ton');
 const gibtEs = async (datei) => (await fs.stat(datei).catch(() => null)) != null;
-const [musik, stimme] = await Promise.all(['musik.ogg', 'stimme.ogg'].map(async (d) => ((await gibtEs(path.join(eigen, d))) ? path.join(eigen, d) : null)));
+const [musik, stimme] = await Promise.all(['musik.ogg', `stimme${anhang}.ogg`].map(async (d) => ((await gibtEs(path.join(eigen, d))) ? path.join(eigen, d) : null)));
 const ersatzmusik = [
   ['musik/musik_ravensmoor', 0, 0.95, 8, ende + 0.3, 0.6, 0.5],
   ['musik/musik_ravensmoor_spannung', beginn.wuerfel, 0.9, 8 + beginn.wuerfel, ende + 0.3 - beginn.wuerfel, 5, 0.5],
@@ -108,7 +111,7 @@ if (stimme && musik) {
 }
 filter.push(`${mischung.join('')}amix=inputs=${mischung.length}:normalize=0,${musik ? 'alimiter=limit=0.84:level=0' : 'loudnorm=I=-15:TP=-1.5:LRA=11'},aresample=48000,atrim=0:${gesamt},afade=t=out:st=${gesamt - 1}:d=1[ton]`);
 
-const film = path.join(ziel, 'mordakte_trailer.mp4');
+const film = path.join(ziel, `mordakte_trailer${anhang}.mp4`);
 await lauf('ffmpeg', [
   ...['-y', '-loglevel', 'error', ...ein, '-filter_complex', filter.join(';'), '-map', '[bild]', '-map', '[ton]', '-t', String(gesamt)],
   ...['-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'high', '-b:v', '10M', '-maxrate', '16M', '-bufsize', '20M', '-r', '30'],
