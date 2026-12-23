@@ -87,6 +87,14 @@ Der Burgwart macht sich selbst Vorwürfe. Er hatte versprochen, nicht zu fragen,
 „Lieber Herr Lüddecke“, fängt er an. Merle wollte ihm alles erklären. Er hört mitten im Satz auf: „Dann las ich, was Sie …“
 = “Dear Mr. Lüddecke,” it begins. Merle wanted to explain everything to him. It breaks off mid-sentence: “Then I read what you …”
 
+// ------------------------------------------------------------- Türen
+@ding torhaus_tuer zu=g_nie
+! Zu. Aber du bist ihm heute Nacht näher als sonst. Irgendwo in dieser Burg liegt der Schlüssel, und jemand weiß, wo.
+= Shut. But tonight you are closer than before. The key is somewhere in this castle, and somebody knows where.
+@ding burgtor zu=g_nie
+! Zu. Draußen knackt ein Ast. Ein Fuchs vielleicht.
+= Shut. A branch cracks outside. A fox, perhaps.
+
 // ------------------------------------------------------------- Möbel
 @ding regal_links
 Tomasz’ Torte steht unter einer Glocke aus Salatschüssel und Klebeband. Daran hängt ein Zettel: „Ich zähle die Zinnen.“

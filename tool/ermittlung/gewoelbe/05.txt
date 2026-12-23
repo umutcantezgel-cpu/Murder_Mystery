@@ -73,6 +73,14 @@ Jonas hat Lukas um dreitausend Euro gebeten. Lukas hat selbst nichts, er wird ba
 Er steht zum Trocknen am Feuer. Am Absatz fehlt außen ein Stollen. In der Rille daneben klebt etwas Helles, hart und glatt. Es riecht nach Honig.
 = It is standing by the fire to dry. On the outside of the heel one stud is missing. Something pale is stuck in the groove next to it, hard and smooth. It smells of honey.
 
+// ------------------------------------------------------------- Türen
+@ding torhaus_tuer zu=g_nie
+! Immer noch zu. Du hast trotzdem noch einmal gedrückt. Man drückt immer noch einmal.
+= Still shut. You tried it once more anyway. One always tries once more.
+@ding burgtor zu=g_nie
+! Zu. Der Frost hat das Schloss mit weißen Farnen bemalt.
+= Shut. The frost has painted white ferns on the lock.
+
 // ------------------------------------------------------------- Stellen
 @stelle bild5 ort=8.5/11.5
 # Das Gruppenbild

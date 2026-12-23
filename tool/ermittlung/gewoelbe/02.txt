@@ -118,6 +118,14 @@ Das Tor ist zu, der Reif ist unberührt, der Balken sitzt. Niemand kam herein, n
 Wer den Taler im Dunkeln zurückbringt, will ihn nicht behalten. Wer den Taler brachte, stand aber auch im Raum, als der Schlag fiel. Beides ist dieselbe Person.
 = Somebody who brings the thaler back in the dark doesn’t want to keep it. But whoever brought the thaler was also in the room when the blow fell. Both are the same person.
 
+// ------------------------------------------------------------- Türen
+@ding torhaus_tuer zu=g_nie
+! Abgeschlossen. Der Schlüssel hängt am Bund. Und der Bund ist nicht mehr da, wo er hingehört.
+= Locked. The key is on the ring. And the ring is no longer where it belongs.
+@ding burgtor zu=g_nie
+! Zu. Der Schlüssel dafür ist so groß wie ein Löffel, und er ist verschwunden.
+= Shut. The key for it is as big as a spoon, and it has disappeared.
+
 // ------------------------------------------------------------- Stellen
 @stelle kamin2 ort=2.5/17.5 wenn=!ereignis:qualm
 # Der Kamin

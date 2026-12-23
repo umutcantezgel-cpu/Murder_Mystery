@@ -1496,6 +1496,15 @@
    ]
   },
   {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Davor ist der Schnee ganz festgetreten, auf einem einzigen Fleck."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
    "id": "vitrine",
    "zeilen": [
     "Nur der Samt, mit einer runden Delle in der Mitte. An einer Ecke wirft er eine Falte. Das passt gar nicht zum Burgwart, der sonst alles glatt streicht."

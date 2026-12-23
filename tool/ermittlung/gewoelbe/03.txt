@@ -94,6 +94,14 @@ Vier vor zwölf ging Rojda allein mit Handylicht durch die Turmtür. Kamil hat e
 „Die andere hab ich längst erledigt. Die war ganz klein. Nur ein Stück Papier.“ Dann fing sie wieder an zu weinen, wegen des Hebels.
 = “I did the other one ages ago. It was only tiny. Just a piece of paper.” Then she started crying again, about the lever.
 
+// ------------------------------------------------------------- Türen
+@ding torhaus_tuer zu=g_nie
+! Zu. Durch die Scheibe siehst du das grüne Telefon. Es sieht zurück.
+= Shut. Through the window you can see the green telephone. It looks back at you.
+@ding burgtor zu=g_nie
+! Zu. Dahinter liegt der ganze Wald und wartet.
+= Shut. Behind it lies the whole forest, waiting.
+
 // ------------------------------------------------------------- Stellen
 @stelle liste3 ort=11.5/15.5
 # Paulinas Klemmbrett

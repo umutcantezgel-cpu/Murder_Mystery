@@ -1267,6 +1267,26 @@
    ]
   }
  ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Abgeschlossen. Der Schlüssel hängt am Bund. Und der Bund ist nicht mehr da, wo er hingehört."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Der Schlüssel dafür ist so groß wie ein Löffel, und er ist verschwunden."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
  "ereignisse": [
   {
    "id": "qualm",

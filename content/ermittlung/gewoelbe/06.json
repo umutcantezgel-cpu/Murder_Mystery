@@ -1602,6 +1602,24 @@
  ],
  "dinge": [
   {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Zu. Aber du bist ihm heute Nacht näher als sonst. Irgendwo in dieser Burg liegt der Schlüssel, und jemand weiß, wo."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Draußen knackt ein Ast. Ein Fuchs vielleicht."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
    "id": "regal_links",
    "zeilen": [
     "Tomasz’ Torte steht unter einer Glocke aus Salatschüssel und Klebeband. Daran hängt ein Zettel: „Ich zähle die Zinnen.“"

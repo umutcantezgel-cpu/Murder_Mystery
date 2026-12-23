@@ -87,6 +87,9 @@ Der Fuchs hat Merles linken Handschuh gefunden und ihn quer über den Hof getrag
 @ding torhaus_tuer zu=ereignis:an_der_tuer
 ! Abgeschlossen, und zwar von innen. Unter der Tür liegt ein dünner Streifen Kerzenlicht.
 = Locked, and from the inside at that. There is a thin strip of candlelight under the door.
+@ding burgtor zu=g_nie
+! Zu. Davor ist der Schnee ganz festgetreten, auf einem einzigen Fleck.
+= Shut. In front of it the snow has been trodden down hard, in one single spot.
 @ding vitrine
 Nur der Samt, mit einer runden Delle in der Mitte. An einer Ecke wirft er eine Falte. Das passt gar nicht zum Burgwart, der sonst alles glatt streicht.
 = Just the velvet, with a round dent in the middle. It is creased at one corner. That isn’t like the warden at all, who usually smooths everything down.

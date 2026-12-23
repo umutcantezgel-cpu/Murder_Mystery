@@ -1431,6 +1431,26 @@
    ]
   }
  ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Zu. An der Klinke hängt ein Eiszapfen. Hier war seit Stunden niemand."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Jonas hat dagegengetreten. Man sieht den Abdruck. Dem Tor geht es gut."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
  "ereignisse": [
   {
    "id": "was_sagen",

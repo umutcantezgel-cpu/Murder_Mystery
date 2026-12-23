@@ -1416,6 +1416,17 @@
    ]
   }
  ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Der Burgwart hat die Hand darauf. „Meine Stube“, sagt er. „Da sieht’s aus. Erst wenn ich aufgeräumt hab. Also nie.“"
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
  "ereignisse": [
   {
    "id": "krach",

@@ -107,6 +107,11 @@ Der Taler ist weg. Der Burgwart sagt: „Bis zwölf liegt er in meiner Kaffeedos
 In fünf Farben. Leider hat Tomasz eine Schüssel Linsensuppe daraufgestellt, und nun sind Grün und Blau dasselbe.
 = In five colours. Unfortunately Tomasz put a bowl of lentil soup on it, and now green and blue are the same.
 
+// ------------------------------------------------------------- Türen
+@ding torhaus_tuer zu=g_nie
+! Der Burgwart hat die Hand darauf. „Meine Stube“, sagt er. „Da sieht’s aus. Erst wenn ich aufgeräumt hab. Also nie.“
+= The warden puts his hand on it. “My room,” he says. “It’s a mess in there. Not until I’ve tidied up. So never.”
+
 // ------------------------------------------------------------- Stellen
 @stelle tor1 ort=11.5/6.5
 # Das Burgtor

@@ -1694,6 +1694,26 @@
    ]
   }
  ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Zu. Durch die Scheibe siehst du das grüne Telefon. Es sieht zurück."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Dahinter liegt der ganze Wald und wartet."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
  "ereignisse": [
   {
    "id": "wecken3",

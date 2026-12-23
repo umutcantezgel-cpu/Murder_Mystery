@@ -89,6 +89,14 @@ Kurz vor dem Schrei, im Dunkeln, an der Säule neben der Turmtür. Eine eiskalte
 Sie lag hinter der Säule und gehört Annika und Tomasz. Du hast nichts gesehen. Du hast wirklich gar nichts gesehen, und du freust dich sehr.
 = It was behind the pillar and belongs to Annika and Tomasz. You saw nothing. You saw nothing at all, and you are very happy.
 
+// ------------------------------------------------------------- Türen
+@ding torhaus_tuer zu=g_nie
+! Zu. An der Klinke hängt ein Eiszapfen. Hier war seit Stunden niemand.
+= Shut. There is an icicle on the handle. Nobody has been here for hours.
+@ding burgtor zu=g_nie
+! Zu. Jonas hat dagegengetreten. Man sieht den Abdruck. Dem Tor geht es gut.
+= Shut. Jonas has kicked it. You can see the print. The gate is fine.
+
 // ------------------------------------------------------------- Stellen
 @stelle konto4 ort=11.5/15.5
 # Paulinas Kassenbuch

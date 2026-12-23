@@ -1398,6 +1398,26 @@
    ]
   }
  ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Immer noch zu. Du hast trotzdem noch einmal gedrückt. Man drückt immer noch einmal."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Der Frost hat das Schloss mit weißen Farnen bemalt."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
  "ereignisse": [
   {
    "id": "das_wort",
