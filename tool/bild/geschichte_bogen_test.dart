@@ -399,6 +399,7 @@ void main() {
       await t.runAsync(() async {
         for (final k in v.kapitel.takeWhile((k) => k != 'ravensmoor_05')) {
           meta.schliesseErmittlung(k, sterne: 1 + k.codeUnits.last % 3, minuten: 48);
+          if (k.codeUnits.last % 3 == 2) meta.setzeGeschichte(siegelTat(k));
         }
       });
       for (final a in [Abzeichen.verhoer, Abzeichen.hilfe, Abzeichen.schleichen]) {
