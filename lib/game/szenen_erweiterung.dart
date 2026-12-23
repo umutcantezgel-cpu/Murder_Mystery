@@ -84,6 +84,23 @@ class SzenenGlanzPunkt {
 
 enum SzenenPose { gehen, suchen, befragen }
 
+/// Optional: was gerade zur Wahl steht und wie die letzte Wahl ausging, nur zum
+/// Zeigen. Der Renderer steckt über jede Person und jeden Ort der laufenden
+/// Entscheidung ein Zeichen und feiert den Fund, sobald seine Karte gelesen ist.
+/// Über Täter, richtige Wahl oder Würfel sagt beides nichts.
+abstract interface class SzenenWahl {
+  /// Kennung im Renderer (Figur oder Hotspot) → Art der Handlung; leer, wenn
+  /// gerade nichts zu wählen ist.
+  Map<String, ZielArt> get wahl;
+
+  /// Ausgang der letzten Handlung, `null` ohne einen.
+  SzenenAusgang? get ausgang;
+}
+
+/// Ausgang einer Handlung am [ort] (Kachelkoordinaten): ein Fund oder, bei
+/// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang.
+typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
+
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum
 /// Gehen, etwa ein Gast, dessen Weg der Gastgeber plant. Ohne sie plant der
 /// Renderer den Weg selbst wie bisher.

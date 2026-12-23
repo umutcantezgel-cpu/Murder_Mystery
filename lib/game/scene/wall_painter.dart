@@ -17,6 +17,23 @@ const double kDoorTop = 1.22;
 /// Bauweise einer Wandseite, abgeleitet aus Akte und Raum ([wandStil]).
 enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas, waggon, balg, putz }
 
+/// Material der Mauerkrone, also der Oberseite einer Wand ([kronenArt]).
+enum KronenArt { ziegel, stein, zelt, dach, blech, glas }
+
+/// Woraus die Oberseite der Wand [w] unter der Kulisse [kulisse] besteht. Eine
+/// Wand behält ihr Material über ihre ganze Länge, darum zählt vor allem das Haus.
+KronenArt kronenArt(WallInfo w, String kulisse) {
+  if (w.glas) return KronenArt.glas;
+  final stein = w.southStil == WandStil.stein || w.eastStil == WandStil.stein;
+  return switch (kulisse) {
+    'burg' || 'schloss' || 'hoehe' || 'keller' => KronenArt.stein,
+    'wueste' => stein ? KronenArt.stein : KronenArt.zelt,
+    'motel' => KronenArt.dach,
+    'gleis' => KronenArt.blech,
+    _ => w.hofmauer ? KronenArt.stein : KronenArt.ziegel,
+  };
+}
+
 /// Schmuck an einer Wandseite. Nur Darstellung, nie ein Hinweis.
 enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr, schild, geweih, leuchter, schlitz, kranz, relief, efeu, ballons }
 
@@ -89,6 +106,10 @@ class WallInfo {
   final int zinnen;
   static const zinneNord = 1, zinneWest = 2, zinneSued = 4, zinneOst = 8;
 
+  /// Wo die Wand weitergeht: Summe aus 1 (Norden), 2 (Westen), 4 (Süden) und
+  /// 8 (Osten). Danach richten sich die Platten der Mauerkrone.
+  final int nachbarn;
+
   const WallInfo({
     required this.x,
     required this.y,
@@ -110,7 +131,14 @@ class WallInfo {
     this.hofmauer = false,
     this.girlande = false,
     this.zinnen = 0,
+    this.nachbarn = 10,
   });
+
+  /// Die Wand läuft entlang x; an Ecken zählt diese Richtung.
+  bool get laengsX => nachbarn & 10 == 10 || nachbarn & 5 != 5 && nachbarn & 10 != 0;
+
+  /// Ecke, Abzweig oder freies Ende: Dort liegt eine eigene Platte.
+  bool get ecke => nachbarn != 5 && nachbarn != 10;
 
   WallInfo niedrig() => WallInfo(
         x: x,
@@ -128,6 +156,7 @@ class WallInfo {
         fuge: fuge,
         gelaender: gelaender,
         hofmauer: hofmauer,
+        nachbarn: nachbarn,
       );
 
   /// Versatz des Musters entlang der Wand (0 bis 3): Nachbarn passen aneinander.
@@ -139,10 +168,14 @@ class WallInfo {
         tall ? 'h' : 'n',
         if (gelaender != 0) 'g$gelaender',
         if (fuge) 'j',
-        if (hofmauer && !tall) 'm',
+        if (hofmauer) 'm',
+        // Bestimmt das Material der Krone, auch wenn die Seite verdeckt ist.
+        if (southStil == WandStil.stein || eastStil == WandStil.stein) 'st',
+        if (glas) 'gl',
         if (girlande) 'l',
         if (zinnen != 0) 'z$zinnen',
         if (schnee) 'w${(x * 3 + y * 5) % 4}',
+        ecke ? 'e$nachbarn' : laengsX ? 'x${x % 4}' : 'y${y % 4}',
         if (window) 'f${southFloor ? 1 : 0}${eastFloor ? 1 : 0}',
         if (south) 's$southLauf${southStil.name}${southDekor.name}${southKante ? 'k' : ''}',
         if (east) 'o$eastLauf${eastStil.name}${eastDekor.name}${eastKante ? 'k' : ''}',
@@ -191,7 +224,10 @@ typedef _FaceAt = Offset Function(double u, double z);
 class WallPainter {
   final ScenePalette pal;
 
-  WallPainter(this.pal, {this.wetter = 'none', this.schnee = false});
+  WallPainter(this.pal, {this.wetter = 'none', this.schnee = false, this.kulisse = ''});
+
+  /// Umgebung des Hauses, bestimmt das Material der Mauerkronen.
+  final String kulisse;
 
   final String wetter;
 
@@ -260,7 +296,11 @@ class WallPainter {
     final u = Iso.toScreen(x + 1 + e, y + 1 + e, h), l = Iso.toScreen(x - e, y + 1 + e, h);
     c.drawPath(Path()..addPolygon([o, r, u, l], true), Paint()..color = w.tall ? pal.schnitt : shade(pal.schnitt, 0.05));
     if (w.hofmauer && !w.tall) return _abdeckung(c, w, x, y, h);
-    if (w.fuge) ZugMaler.fugenkrone(c, x, y, h);
+    if (w.fuge) {
+      ZugMaler.fugenkrone(c, x, y, h);
+    } else {
+      _kronenbelag(c, w, x, y, h);
+    }
     final kante = Paint()
       ..color = withAlpha(pal.schnittKante, w.tall ? 0.95 : 0.7)
       ..strokeWidth = w.tall ? 1.5 : 1.1;
@@ -278,6 +318,136 @@ class WallPainter {
     if (!w.tall && w.window) {
       final g = [Iso.toScreen(x + 0.2, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.58, h), Iso.toScreen(x + 0.2, y + 0.58, h)];
       c.drawPath(Path()..addPolygon(g, true), Paint()..color = withAlpha(mix(pal.glass, _white, 0.3), 0.8));
+    }
+  }
+
+  /// Belag der Mauerkrone nach [kronenArt]: gedämpft, damit die Räume daneben
+  /// leuchten. Fugen liegen auf den Kachelgrenzen, so läuft das Muster durch.
+  void _kronenbelag(Canvas c, WallInfo w, double x, double y, double h) {
+    final laengs = w.laengsX;
+    final nr = w.ecke ? 5 : (laengs ? w.x : w.y) % 4;
+    // t läuft entlang der Wand, q quer dazu (1 liegt vorn).
+    Offset p(double t, double q) => laengs ? Iso.toScreen(x + t, y + q, h) : Iso.toScreen(x + q, y + t, h);
+    final grund = w.tall ? pal.schnitt : shade(pal.schnitt, 0.05);
+    void feld(double t0, double q0, double t1, double q1, Color f) =>
+        c.drawPath(Path()..addPolygon([p(t0, q0), p(t1, q0), p(t1, q1), p(t0, q1)], true), Paint()..color = f);
+    void linie(double t0, double q0, double t1, double q1, Color f, double b) => c.drawLine(
+          p(t0, q0),
+          p(t1, q1),
+          Paint()
+            ..color = f
+            ..strokeWidth = b,
+        );
+    final dunkel = withAlpha(shade(grund, -0.55), 0.85);
+    switch (kronenArt(w, kulisse)) {
+      case KronenArt.stein:
+        final stein = mix(grund, _kuehl(mix(pal.wand, const Color(0xFF8D8378), 0.55)), 0.13);
+        // Lange Deckplatten; ruhiger als der Steinboden daneben.
+        final fugen = nr == 3 ? const [0.0, 0.46, 1.0] : const [0.0, 1.0];
+        for (var i = 0; i + 1 < fugen.length; i++) {
+          final a = fugen[i], b = fugen[i + 1], ton = shade(stein, (_streu(i + nr * 3, 21) - 0.5) * 0.26);
+          feld(a, 0, b, 1, ton);
+          // Abgelaufene Fläche und helle Kante nach vorn.
+          feld(a + 0.05, 0.16, b - 0.04, 0.82, withAlpha(shade(ton, 0.2), 0.45));
+          linie(a + 0.02, 0.9, b - 0.02, 0.9, withAlpha(shade(ton, 0.6), 0.55), 0.9);
+          linie(a, 0, a, 1, dunkel, 1.2);
+          for (var k = 0; k < 5; k++) {
+            final t = a + 0.08 + (b - a - 0.16) * _streu(k + i * 5, nr + 31), q = 0.12 + 0.76 * _streu(k + i * 5, nr + 32);
+            c.drawOval(Rect.fromCenter(center: p(t, q), width: 2.0 + 2.6 * _streu(k, 33), height: 1.1), Paint()..color = withAlpha(k.isEven ? shade(ton, -0.4) : shade(ton, 0.35), 0.45));
+          }
+        }
+        // Schatten an der hinteren Kante hebt die Mauer vom Boden ab.
+        feld(0, 0, 1, 0.09, withAlpha(shade(grund, -0.6), 0.7));
+      case KronenArt.ziegel:
+        // Schnitt durch die Mauer: Putz außen, zwei Reihen Ziegel dazwischen.
+        final putz = mix(grund, pal.wand, 0.5), ziegel = mix(grund, const Color(0xFF9A5B46), 0.36);
+        feld(0, 0, 1, 1, shade(grund, -0.25));
+        for (final (q0, q1, versatz) in const [(0.13, 0.485, 0.0), (0.515, 0.87, 0.25)]) {
+          for (var i = -1; i < 2; i++) {
+            final a = i * 0.5 + versatz, b = a + 0.5;
+            if (b <= 0 || a >= 1) continue;
+            // Der Stein über der Kachelgrenze hat auf beiden Seiten denselben Ton.
+            final wer = versatz == 0 ? nr * 2 + i : (nr * 2 + i + 8) % 8 + 20;
+            feld(a <= 0 ? 0 : a + 0.022, q0, b >= 1 ? (versatz == 0 ? 0.978 : 1) : b - 0.022, q1, shade(ziegel, (_streu(wer, 51) - 0.5) * 0.3));
+          }
+        }
+        feld(0, 0, 1, 0.1, putz);
+        feld(0, 0.9, 1, 1, putz);
+        if (w.ecke) {
+          // An der Ecke läuft der Putz ringsum, wo die Wand endet.
+          for (final (bit, quer, ende) in const [(1, false, 0.0), (4, false, 0.9), (2, true, 0.0), (8, true, 0.9)]) {
+            if (w.nachbarn & bit != 0) continue;
+            (quer == laengs) ? feld(ende, 0, ende + 0.1, 1, putz) : feld(0, ende, 1, ende + 0.1, putz);
+          }
+        }
+        linie(0, 0.1, 1, 0.1, dunkel, 0.8);
+        linie(0, 0.9, 1, 0.9, dunkel, 0.8);
+      case KronenArt.zelt:
+        // Zeltbahn über einer Stange: Falten, Naht und Ösen mit Schnur.
+        final tuch = mix(grund, const Color(0xFFC2A878), 0.3);
+        feld(0, 0, 1, 0.5, shade(tuch, -0.16));
+        feld(0, 0.5, 1, 1, shade(tuch, 0.1));
+        // Von der Stange fällt das Tuch zu beiden Seiten ab.
+        for (final (q, hell) in const [(0.0, -0.35), (1.0, 0.24)]) {
+          c.drawPath(
+            Path()..addPolygon([p(0, 0.5), p(1, 0.5), p(1, q), p(0, q)], true),
+            Paint()..shader = Gradient.linear(p(0.5, 0.5), p(0.5 + (0.5 - q) * 0.6, q), [withAlpha(shade(tuch, hell), 0), withAlpha(shade(tuch, hell), 0.6)]),
+          );
+        }
+        linie(0, 0.5, 1, 0.5, withAlpha(shade(tuch, -0.5), 0.8), 2.6);
+        linie(0, 0.47, 1, 0.47, withAlpha(shade(tuch, 0.5), 0.6), 0.9);
+        linie(0, 0.02, 0, 0.98, withAlpha(shade(tuch, -0.45), 0.7), 0.9);
+        linie(0.03, 0.02, 0.03, 0.98, withAlpha(shade(tuch, 0.4), 0.4), 0.7);
+        for (var i = 0; i < 4; i++) {
+          final m = p((i + 0.5) / 4, 0.84);
+          c.drawOval(Rect.fromCenter(center: m, width: 2.6, height: 1.6), Paint()..color = withAlpha(shade(pal.schnittKante, 0.2), 0.75));
+          c.drawOval(Rect.fromCenter(center: m, width: 1.2, height: 0.8), Paint()..color = shade(grund, -0.5));
+        }
+      case KronenArt.dach:
+        // Flachdach mit Kies und einer Abdeckung aus Blech.
+        final blech = mix(grund, pal.wand, 0.34);
+        for (var i = 0; i < 26; i++) {
+          final m = p(_streu(i, nr + 71), 0.2 + 0.6 * _streu(i, nr + 72));
+          c.drawOval(Rect.fromCenter(center: m, width: 1.8, height: 1.1), Paint()..color = withAlpha(shade(grund, i % 3 == 0 ? 0.45 : i % 3 == 1 ? 0.2 : -0.4), 0.55));
+        }
+        feld(0, 0, 1, 0.15, blech);
+        feld(0, 0.85, 1, 1, shade(blech, 0.1));
+        if (w.ecke) {
+          for (final (bit, quer, ende) in const [(1, false, 0.0), (4, false, 0.85), (2, true, 0.0), (8, true, 0.85)]) {
+            if (w.nachbarn & bit != 0) continue;
+            (quer == laengs) ? feld(ende, 0, ende + 0.15, 1, blech) : feld(0, ende, 1, ende + 0.15, blech);
+          }
+        }
+        linie(0, 0.155, 1, 0.155, dunkel, 0.9);
+        linie(0, 0.845, 1, 0.845, dunkel, 0.9);
+        for (final (q0, q1) in const [(0.0, 0.15), (0.85, 1.0)]) {
+          linie(0, q0, 0, q1, dunkel, 0.9);
+          linie(0.03, q0, 0.03, q1, withAlpha(shade(blech, 0.5), 0.5), 0.7);
+        }
+      case KronenArt.blech:
+        // Dachblech mit Falzen und Nieten.
+        final blech = mix(grund, const Color(0xFF6C7078), 0.2);
+        feld(0, 0, 1, 1, blech);
+        feld(0, 0.3, 1, 0.62, withAlpha(shade(blech, 0.3), 0.45));
+        for (final t in const [0.0, 0.5]) {
+          linie(t, 0, t, 1, dunkel, 1.3);
+          linie(t + 0.025, 0.02, t + 0.025, 0.98, withAlpha(shade(blech, 0.5), 0.5), 0.7);
+        }
+        for (var i = 0; i < 8; i++) {
+          for (final q in const [0.12, 0.86]) {
+            final m = p((i + 0.5) / 8, q);
+            c.drawCircle(m, 0.8, Paint()..color = shade(grund, -0.4));
+            c.drawCircle(m.translate(-0.2, -0.25), 0.5, Paint()..color = withAlpha(shade(blech, 0.6), 0.8));
+          }
+        }
+      case KronenArt.glas:
+        // Weißer Holm mit einer Nut.
+        final holm = mix(grund, const Color(0xFFDDE3DC), 0.42);
+        feld(0, 0, 1, 1, shade(holm, -0.12));
+        feld(0, 0.16, 1, 0.84, holm);
+        linie(0, 0.5, 1, 0.5, withAlpha(shade(holm, -0.5), 0.7), 1.4);
+        linie(0, 0, 0, 1, withAlpha(shade(holm, -0.5), 0.6), 0.9);
+        linie(0, 0.18, 1, 0.18, withAlpha(shade(holm, 0.5), 0.6), 0.8);
     }
   }
 
@@ -1772,7 +1942,7 @@ class WallPainter {
       final fx = d.x.toDouble(), fy = d.y.toDouble();
       _seite(c, Iso.toScreen(fx, fy + 1), const Offset(Iso.halfW, Iso.halfH), kWallTall, 0, d.stil, WandDekor.keins, d.x % 4, fenster: false, hoch: true, ab: kDoorTop, girlande: d.girlande && d.alongX);
       _seite(c, Iso.toScreen(fx + 1, fy + 1), const Offset(Iso.halfW, -Iso.halfH), kWallTall, 0.24, d.stil, WandDekor.keins, (3 - d.y % 4) % 4, fenster: false, hoch: true, ab: kDoorTop, girlande: d.girlande && !d.alongX);
-      final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil, fuge: d.fuge);
+      final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil, fuge: d.fuge, nachbarn: d.alongX ? 10 : 5);
       _krone(c, sturz, fx, fy, kWallTall);
       if (d.schnee) _schneehaube(c, sturz, fx, fy, kWallTall);
       if (d.zinnen != 0) _zinnenkranz(c, d.x, d.y, kWallTall, d.zinnen, 0.42);
