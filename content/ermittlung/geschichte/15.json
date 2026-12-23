@@ -1,0 +1,4505 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_15",
+ "akte": "brueckenstrasse",
+ "nr": 15,
+ "titel": "Was der Schnee zugedeckt hat",
+ "untertitel": "Es taut in der Brückenstraße. Unter dem Schnee liegen elf Briefe, und niemand will sie öffnen.",
+ "minuten": 85,
+ "start": "strassenmitte_bruecke",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "f_vierte13",
+  "b1_streifen"
+ ],
+ "nimmt": [
+  "f_frieda14"
+ ],
+ "ende": [
+  "ereignis:schluss15"
+ ],
+ "vorspann": [
+  "Um zwanzig vor sieben klingelt das Telefon. Es ist Walter, und er flüstert. „Komm in die Brückenstraße“, sagt er. „Und zieh Stiefel an. Hier taut die Post auf.“",
+  "Heute ist Frühlingsanfang. Man hört es, bevor man es sieht. Es tropft aus jeder Dachrinne, und jede hat einen anderen Takt.",
+  "Die Brückenstraße ist kurz und schmal. Vor langer Zeit war hier einmal eine Detektei. Ihr Schild hängt noch an Nummer fünf, weil es nie jemand abgeschraubt hat: „Bitte klopfen. Bitte laut.“",
+  "Drei Monate lang lag hier Schnee, so hoch wie ein Stuhl. Jetzt geht er. Und er gibt zurück, was man ihm anvertraut hat."
+ ],
+ "abspann": [
+  "Am Montag steht auf dem Klingelbrett von Nummer fünf ein neuer Zettel. „Heute: Nummer eins, Tietjen. Morgen: Nummer eins, oben, nach drei Uhr.“ So geht es weiter bis elf, und dann wieder von vorn.",
+  "Das alte Schild hat jemand geputzt. „Bitte klopfen“, steht jetzt noch darauf. Das andere hat Frau Zumbusch überklebt. Sie hört auf einmal ganz gut.",
+  "Rieke Immel trägt weiter aus. Bei Briefen mit Fenster klingelt sie zweimal. Dann wartet sie, bis jemand zu Ende gelesen hat.",
+  "Und eine Postkarte ist angekommen, auf der nichts steht. Das war die einzige an diesem Tag, bei der niemand gefragt hat, von wem."
+ ],
+ "neue": [
+  {
+   "id": "rieke",
+   "name": "Rieke Immel",
+   "titel": "Trägt die Brückenstraße aus",
+   "look": {
+    "coat": "#d9a92c",
+    "skin": "#f0c8a6",
+    "hair": "#7a3f22",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "dombrowsky",
+   "name": "Herr Dombrowsky",
+   "titel": "Leitet die Poststelle, seit vier Monaten",
+   "look": {
+    "coat": "#3e4c59",
+    "skin": "#d9a27c",
+    "hair": "#2b2320",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "tietjen",
+   "name": "Herr Tietjen",
+   "titel": "Repariert Fahrräder und wirft nichts weg",
+   "look": {
+    "coat": "#3f6b5a",
+    "skin": "#e8bf9c",
+    "hair": "#4a3626",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "jette",
+   "name": "Jette",
+   "titel": "Zwölf. Hat den besseren Schlitten",
+   "look": {
+    "coat": "#c2572b",
+    "skin": "#efc8a8",
+    "hair": "#4a3626",
+    "hat": "none",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "noack",
+   "name": "Herr Noack",
+   "titel": "Misst jeden Morgen den Schnee",
+   "look": {
+    "coat": "#5b6f8a",
+    "skin": "#ecc6a6",
+    "hair": "#d8d6d0",
+    "hat": "cap",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "grabowski",
+   "name": "Herr Grabowski",
+   "titel": "War Richter. Der Dackel heißt Paragraf",
+   "look": {
+    "coat": "#4a4038",
+    "skin": "#e6bd9b",
+    "hair": "#e6e2da",
+    "hat": "beret",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "mandel",
+   "name": "Frau Mandel",
+   "titel": "Neun Sorten Kuchen, eine Meinung",
+   "look": {
+    "coat": "#e8d9c0",
+    "skin": "#f0c9a8",
+    "hair": "#a35a2a",
+    "hat": "bun",
+    "build": "broad",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "konstantin",
+   "name": "Konstantin Zumbusch",
+   "titel": "Auktionator und Neffe",
+   "look": {
+    "coat": "#5a2338",
+    "skin": "#eac6a8",
+    "hair": "#6f6a63",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "zumbusch",
+   "name": "Frau Zumbusch",
+   "titel": "Vierundachtzig. Ihr gehört die Straße",
+   "look": {
+    "coat": "#6d7f5a",
+    "skin": "#ecd0bb",
+    "hair": "#f0eee8",
+    "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "brenner",
+   "name": "Frau Brenner",
+   "titel": "Milos Mutter, kommt vom Dienst",
+   "look": {
+    "coat": "#8a4b57",
+    "skin": "#efcdb4",
+    "hair": "#5b3a22",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "walter": "vor_der_werkstatt",
+  "milo": "am_kleinen_bach",
+  "jette": "am_alten_rad",
+  "tietjen": "an_der_radbank",
+  "fatma": "an_den_trocknern",
+  "noack": "vor_nummer_neun",
+  "grabowski": "vor_nummer_sieben",
+  "mandel": "hinter_der_kuchentheke",
+  "marlies": "am_kuchenfenster",
+  "enzo": "am_runden_tisch",
+  "konstantin": "am_ecktisch",
+  "dombrowsky": "hinter_dem_postschalter",
+  "rieke": "in_der_zelle"
+ },
+ "fakten": [
+  {
+   "id": "f_elf15",
+   "titel": "„Alle elf“",
+   "text": "Rieke Immel, die Briefträgerin, sagt, sie habe elf Briefe verloren. Gefunden waren da erst drei. Woher weiß sie, wie viele es sind?",
+   "art": "aussage"
+  },
+  {
+   "id": "f_post15",
+   "titel": "Ein halber Brief für Familie Brehm",
+   "text": "Buch vierundsiebzig, fünfundzwanzig Jahre alt. Drei Spalten, die vierte fehlt.",
+   "art": "schrift",
+   "zeilen": [
+    "Was: sechs Zeilen, darin eine Wohnung",
+    "Wem: Familie Brehm, Brückenstraße neun, dritter Stock",
+    "Wo: Tannenhöhe, Regal acht"
+   ]
+  },
+  {
+   "id": "f_pfoten15",
+   "titel": "Pfoten auf dem Fensterbrett",
+   "text": "Vor Nummer sieben lag auch eine Tüte, oben auf dem Brett. Jemand mit vier kurzen Beinen hat sie geholt, als der Schnee hoch genug war.",
+   "art": "ding"
+  },
+  {
+   "id": "f_beutel15",
+   "titel": "Ein Brief in einer Brötchentüte",
+   "text": "Jeder Brief steckt in einer gewachsten Tüte, zugemacht mit einem Gummiband. Auf der Tüte steht: „Konditorei Mandel. Guten Morgen!“",
+   "art": "ding"
+  },
+  {
+   "id": "f_fenster15",
+   "titel": "Dasselbe Wort in jedem Fenster",
+   "text": "Zehn Briefe an zehn Türen, alle in Fensterumschlägen, alle am neunzehnten Dezember gestempelt. Absender: A. Zumbusch, Nummer fünf. Ihr gehört die ganze Straße.",
+   "art": "schrift",
+   "zeilen": [
+    "Im Fenster: Name und Tür",
+    "Darunter: Kündigung"
+   ]
+  },
+  {
+   "id": "f_trocken15",
+   "titel": "„Sind sie trocken geblieben?“",
+   "text": "Das fragt niemand, der etwas verloren hat. Das fragt jemand, der etwas hingelegt hat.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_elf_tueten15",
+   "titel": "Elf Tüten und kein Brötchen",
+   "text": "Am Montag vor Weihnachten kaufte Rieke Immel bei Frau Mandel elf leere Tüten. Das war, bevor sie elf Briefe verlor.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_spuren15",
+   "titel": "Spuren im ersten Schnee",
+   "text": "Montag, einundzwanzigster Dezember, sechs Uhr früh: Kleine Stiefel gingen von Tür zu Tür und blieben vor jeder stehen. Geklingelt hat niemand. So steht es in Herrn Noacks Heft.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_dackel15",
+   "titel": "Der Dackel hat ihn abgegeben",
+   "text": "Am sechsten Januar holte Paragraf den elften Brief vom Fensterbrett und trug ihn zu Nummer fünf. Dort bekommt er immer Leberwurst.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_konst_vorher15",
+   "titel": "„Es hat niemand geantwortet“",
+   "text": "Konstantin Zumbusch sagt, mehr sei dazu nicht zu sagen. Es klingt wie ein ganzer Satz. Es sind nur die Ränder zu glatt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_absicht15",
+   "titel": "Hingelegt, nicht verloren",
+   "text": "Jeder Brief lag an der richtigen Tür, trocken verpackt und genau dort, wo er bis zum Frühling sicher war. Das kann nur jemand, der jede Tür kennt.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_wann15",
+   "titel": "„Alles zugestellt“",
+   "text": "Die Briefe wurden am Montag vor Weihnachten hingelegt. An dem Tag hatte nur Rieke Immel hier Dienst.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_wand15",
+   "titel": "„Ein Nein hätte ich verstanden“",
+   "text": "Frau Zumbusch hat elf Briefe geschrieben und den ganzen Winter auf eine Antwort gewartet. Um sechs unterschreibt sie den Vertrag für die Versteigerung.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_frage15",
+   "titel": "Was unter dem Fenster steht",
+   "text": "Frau Zumbusch hat ein altes Formular aufgebraucht. Das Fenster zeigt nur die gedruckte Zeile. Was sie mit der Feder dazugeschrieben hat, liegt einen Fingerbreit tiefer.",
+   "art": "schrift",
+   "zeilen": [
+    "Gedruckt: Kündigung",
+    "Mit der Feder: … kommt nicht in Frage. Nur das Papier war noch gut."
+   ]
+  },
+  {
+   "id": "f_brief15",
+   "titel": "Der ganze Brief",
+   "text": "Elfmal derselbe Brief, mit der Feder geschrieben, auf alten Formularen. Bis heute um sechs muss jemand Ja sagen.",
+   "art": "schrift",
+   "zeilen": [
+    "Kündigung kommt nicht in Frage. Nur das Papier war noch gut.",
+    "Jedem soll die Tür gehören, hinter der er wohnt.",
+    "Es kostet eine Tasse Kaffee, alle elf Tage, reihum.",
+    "Wenn niemand kommt, dann verstehe ich das auch."
+   ]
+  },
+  {
+   "id": "f_maedchen15",
+   "titel": "Das Mädchen auf der dritten Stufe",
+   "text": "Familie Brehm wohnte in Nummer neun, bis vor fünfundzwanzig Jahren. Die Tochter trug allen die Post hinauf. Durch das Milchglas sagte sie Frau Zumbusch jeden Tag Guten Morgen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_elfter15",
+   "titel": "Der elfte Brief",
+   "text": "Er steckt in Konstantin Zumbuschs Mappe, aufgeschnitten und gelesen. Seit dem sechsten Januar weiß er, was darin steht. Und dass ihn sonst niemand bekommen hat.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_konst15",
+   "titel": "Konstantin Zumbusch hat geschwiegen",
+   "text": "Er wusste seit Januar, dass die Briefe nicht angekommen waren. Er wollte seine Tante ans Meer holen. Gefragt hat er sie nicht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_runde15",
+   "titel": "Die zweite Stufe",
+   "text": "Rieke Immel geht in Nummer neun die Treppe hinauf und lässt die zweite Stufe aus. Das tut nur jemand, der dort einmal gewohnt hat und nachts nicht gehört werden wollte.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_rahmen15",
+   "titel": "„Rieke, acht Jahre. Trägt die Post.“",
+   "text": "So steht es am Türrahmen von Nummer neun, in Herrn Noacks Schrift. Daneben ein übermaltes Klingelschild: Brehm.",
+   "art": "ding"
+  },
+  {
+   "id": "f_brehm15",
+   "titel": "Rieke Immel hieß einmal Rieke Brehm",
+   "text": "Der halbe Brief in Walters Tasche gehört ihr. Walter hätte nur über die Straße gehen müssen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_damals15",
+   "titel": "Zweimal geklingelt",
+   "text": "Mit acht Jahren nahm Rieke dem Briefträger einen Brief aus der Hand und trug ihn selbst zu ihren Eltern hinauf. Im Fenster stand: Kündigung. Seitdem liest sie nur noch Fenster.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_oben15",
+   "titel": "Riekes obere Hälfte",
+   "text": "Fünfundzwanzig Jahre alt. Unten glatt abgeschnitten. Sie trägt sie immer bei sich.",
+   "art": "schrift",
+   "zeilen": [
+    "Gedruckt: Kündigung",
+    "Ihre Wohnung im dritten Stock müssen Sie zum ersten April verlassen.",
+    "Das Dach darüber trägt keinen Winter mehr …"
+   ]
+  },
+  {
+   "id": "f_unten15",
+   "titel": "Die untere Hälfte",
+   "text": "Mit der Feder geschrieben, oben glatt abgeschnitten.",
+   "art": "schrift",
+   "zeilen": [
+    "… und ich will nicht, dass Ihnen etwas geschieht.",
+    "Ziehen Sie zu mir, in Nummer fünf. Vier Zimmer, und ich brauche nur eines.",
+    "Ihre Tochter sagt mir jeden Tag Guten Morgen. Sonst sagt es niemand.",
+    "Das möchte ich nicht verlieren. A. Zumbusch"
+   ]
+  },
+  {
+   "id": "f_ganz15",
+   "titel": "Der ganze Brief an Familie Brehm",
+   "text": "Fünfundzwanzig Jahre alt, in der Mitte durchgeschnitten. Frau Zumbusch wollte niemanden loswerden. Sie wollte, dass jemand einzieht.",
+   "art": "schrift",
+   "zeilen": [
+    "Ihre Wohnung im dritten Stock müssen Sie zum ersten April verlassen. Das Dach darüber trägt keinen Winter mehr, und ich will nicht, dass Ihnen etwas geschieht.",
+    "Ziehen Sie zu mir, in Nummer fünf. Ihre Tochter sagt mir jeden Tag Guten Morgen. Sonst sagt es niemand."
+   ]
+  },
+  {
+   "id": "f_streifen15",
+   "titel": "Der Streifen aus Buch vierundsiebzig",
+   "text": "Er lag in der zweiten Schublade, unter den alten Formularen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Adele Zumbusch, Brückenstraße fünf",
+    "Welche Zeile macht ihr Angst: die mit „Guten Morgen“",
+    "Sie sagt: Man bettelt nicht bei seinen Mietern."
+   ]
+  },
+  {
+   "id": "f_warum15",
+   "titel": "Man bettelt nicht",
+   "text": "Adele Zumbusch hat die Zeile wegschneiden lassen, in der sie um Gesellschaft bat. Sie hat sich geschämt. Damit wurde aus einer Einladung eine Kündigung.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_karte15",
+   "titel": "Eine Karte, auf der nichts steht",
+   "text": "Eine Ansichtskarte aus Hamburg an „Brenner“, ohne ein einziges Wort. Herr Dombrowsky sagt, so eine kommt jedes Jahr im November.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Vorn: ein Hafen",
+    "Hinten: nichts"
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "stiefel15",
+   "ort": "haufen_werkstatt",
+   "titel": "Zwei Gummistiefel im Schnee",
+   "text": [
+    "Sie gehören der Nachtschwester Lutz, die über der Werkstatt wohnt. Ein Schild steckt daneben: „Bitte erst nach drei klingeln. Danke. Gute Nacht.“"
+   ],
+   "wenn": [
+    "f_elf15"
+   ],
+   "handgriffe": [
+    {
+     "id": "greifen15",
+     "text": "In den linken Stiefel greifen",
+     "zeilen": [
+      "Eine Papiertüte, mit einem Gummiband verschlossen. Darin ein Brief mit Fenster. Im Fenster stehen ein Name und darunter ein einziges Wort."
+     ],
+     "gibt": [
+      "m_l_stiefel15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klub15",
+   "ort": "klub_schaukasten",
+   "titel": "Der Schaukasten vom Schachklub",
+   "text": [
+    "Im Kasten steht der Stand einer Partie. Sie läuft seit Oktober. Darunter hängt ein Zettel: „Weiß denkt nach. Bitte nicht klopfen.“"
+   ],
+   "wenn": [
+    "f_elf15"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinter15",
+     "text": "Hinter den Kasten greifen",
+     "zeilen": [
+      "Die gleiche Tüte, das gleiche Gummiband. Sie steckte genau dort, wo man sie sieht, wenn man nach der letzten Partie das Licht ausmacht."
+     ],
+     "gibt": [
+      "m_l_klub15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "topf15",
+   "ort": "blumenkasten_kinder",
+   "titel": "Die Blumentöpfe der Pfützenkinder",
+   "text": [
+    "Der Kindergarten hat zwanzig Töpfe bemalt. Es sind zwanzig Sonnen, und eine davon schaut böse."
+   ],
+   "wenn": [
+    "f_elf15"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben15",
+     "text": "Den obersten Topf hochheben",
+     "zeilen": [
+      "Da ist Nummer drei. Ganz oben, wo kein Kind hinkommt. Alles, was tiefer liegt, wird in diesem Haus zu einem Schiff gefaltet."
+     ],
+     "gibt": [
+      "m_l_topf15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sims15",
+   "ort": "haufen_sieben",
+   "titel": "Das Fensterbrett von Nummer sieben",
+   "text": [
+    "Der Schneehaufen reicht noch bis an das Brett. Dort liegt keine Tüte. Aber es klebt ein Gummiband fest, und daneben ist etwas eingefroren."
+   ],
+   "wenn": [
+    "f_elf15"
+   ],
+   "handgriffe": [
+    {
+     "id": "pfoten15",
+     "text": "Die Spuren im Eis ansehen",
+     "zeilen": [
+      "Vier kleine Pfoten führen den Haufen hinauf. Oben drehen sie sich zweimal um sich selbst. Dann führen sie wieder hinunter, sehr viel eiliger."
+     ],
+     "gibt": [
+      "f_pfoten15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haufen15",
+   "ort": "haufen_konditorei",
+   "titel": "Der Haufen vor der Konditorei",
+   "text": [
+    "Hier hat jemand den ganzen Winter über den Eingang freigeschoben. Alles liegt auf einem Haufen, ein Vierteljahr, hübsch übereinander."
+   ],
+   "wenn": [
+    "f_elf15"
+   ],
+   "handgriffe": [
+    {
+     "id": "graben15",
+     "text": "Mit den Händen graben",
+     "zeilen": [],
+     "raetsel": "r_haufen15"
+    }
+   ]
+  },
+  {
+   "id": "schlitten15",
+   "ort": "strassenmitte_bruecke",
+   "titel": "Zehn Briefe auf einem Schlitten",
+   "text": [
+    "Milo und Jette haben sie in zwei Reihen gelegt. An jedem klebt ein Zettel: wo er lag."
+   ],
+   "wenn": [
+    "f_trocken15",
+    "!f_absicht15"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen15",
+     "text": "Überlegen, warum jeder genau dort lag",
+     "zeilen": [],
+     "raetsel": "r_plaetze15"
+    }
+   ]
+  },
+  {
+   "id": "plan15",
+   "ort": "dienstplan",
+   "titel": "Der Dienstplan",
+   "text": [
+    "Der ganze Winter auf einem Blatt, mit dem Lineal gezogen. Jemand hat neben die Schneetage kleine Sterne gemalt. Jemand anders hat sie ausradiert."
+   ],
+   "wenn": [
+    "f_trocken15",
+    "!f_wann15"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen15",
+     "text": "Nachsehen, wer an welchem Tag hier war",
+     "zeilen": [],
+     "wenn": [
+      "f_beutel15"
+     ],
+     "raetsel": "r_dienst15"
+    }
+   ]
+  },
+  {
+   "id": "wand15",
+   "ort": "an_der_salonwand",
+   "titel": "Die Wand zu Nummer fünf",
+   "text": [
+    "Hier steht ein Stuhl, und auf dem Stuhl steht ein Glas. In einem Waschsalon hat man viel Zeit. Hier hat schon öfter jemand gesessen."
+   ],
+   "wenn": [
+    "ereignis:hinein15",
+    "!f_wand15"
+   ],
+   "handgriffe": [
+    {
+     "id": "horchen15",
+     "text": "Das Glas an die Wand halten",
+     "zeilen": [],
+     "raetsel": "r_wand15"
+    }
+   ]
+  },
+  {
+   "id": "loeschblatt15",
+   "ort": "am_falttisch",
+   "titel": "Ein rosa Löschblatt",
+   "text": [
+    "Sechs Flecken aus Tinte. Du hältst es gegen die Scheibe vom Trockner. Auf einmal laufen die Buchstaben in die richtige Richtung."
+   ],
+   "wenn": [
+    "m_loesch15",
+    "!f_frage15"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen15",
+     "text": "Die Zeilen in die richtige Reihenfolge bringen",
+     "zeilen": [],
+     "raetsel": "r_loesch15"
+    }
+   ]
+  },
+  {
+   "id": "mappe15",
+   "ort": "kuchentisch_3",
+   "titel": "Eine sehr dicke Mappe",
+   "text": [
+    "Sie liegt zwischen Kuchenteller und Hammer. Herr Zumbusch sieht aus dem Fenster zu Nummer fünf. Als Lesezeichen steckt etwas darin, das nicht aus Leder ist."
+   ],
+   "wenn": [
+    "ereignis:klopfen15",
+    "!f_elfter15"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesezeichen15",
+     "text": "Das Lesezeichen ansehen",
+     "zeilen": [],
+     "braucht": "f_dackel15",
+     "raetsel": "r_mappe15",
+     "fehlt": "Es ist gewachstes Papier. Du kennst dieses Papier. Aber wie kommt es hierher? Vor Nummer sieben waren Pfoten im Eis."
+    }
+   ]
+  },
+  {
+   "id": "nach15",
+   "ort": "vor_der_post",
+   "titel": "Rieke Immel geht los",
+   "text": [
+    "Sie hat keine Post dabei. Trotzdem geht sie, als hätte sie es eilig."
+   ],
+   "wenn": [
+    "ereignis:geht15",
+    "!raetsel:l_rieke15"
+   ],
+   "handgriffe": [
+    {
+     "id": "folgen15",
+     "text": "Ihr leise nachgehen",
+     "zeilen": [],
+     "raetsel": "l_rieke15"
+    }
+   ]
+  },
+  {
+   "id": "rahmen15",
+   "ort": "tuerrahmen",
+   "titel": "Der alte Türrahmen",
+   "text": [
+    "Hier hat fünfundzwanzig Jahre lang niemand gestrichen. Unter dem Staub sind kleine Kerben im Holz."
+   ],
+   "wenn": [
+    "ereignis:neun15|m_rahmen15",
+    "!f_rahmen15"
+   ],
+   "handgriffe": [
+    {
+     "id": "wischen15",
+     "text": "Den Staub wegwischen",
+     "zeilen": [],
+     "raetsel": "r_rahmen15"
+    }
+   ]
+  },
+  {
+   "id": "stufe15",
+   "ort": "an_den_kaesten_neun",
+   "titel": "Die dritte Stufe",
+   "text": [
+    "Die Mitte ist ein wenig ausgetreten. Es passt genau ein Kind hinein."
+   ],
+   "wenn": [
+    "f_brehm15",
+    "!raetsel:r_rieke15"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen15",
+     "text": "Dich danebensetzen",
+     "zeilen": [],
+     "raetsel": "r_rieke15"
+    }
+   ]
+  },
+  {
+   "id": "bank15",
+   "ort": "bank_fuenf",
+   "titel": "Ein Plan auf der Rückseite vom Fahrplan",
+   "text": [
+    "Milo hat elf Türen gemalt. Jette hat dazugeschrieben, wer dahinter wohnt. „Einfach klopfen geht nicht“, sagt sie. „Die denken alle, es ist was Schlimmes.“"
+   ],
+   "wenn": [
+    "ereignis:annahme15",
+    "!raetsel:r_elf15"
+   ],
+   "handgriffe": [
+    {
+     "id": "plan_elf15",
+     "text": "Überlegen, wer wobei herauskommt",
+     "zeilen": [],
+     "raetsel": "r_elf15"
+    }
+   ]
+  },
+  {
+   "id": "glas15",
+   "ort": "vor_nummer_fuenf",
+   "titel": "Das Milchglas",
+   "text": [
+    "„Bitte klopfen. Bitte laut.“ Rieke hebt die Hand und lässt sie wieder sinken. „Ich weiß nicht, was“, sagt sie."
+   ],
+   "wenn": [
+    "ereignis:elf15",
+    "!ereignis:tuer15"
+   ],
+   "handgriffe": [
+    {
+     "id": "leise15",
+     "text": "Ihr etwas ins Ohr sagen",
+     "zeilen": [],
+     "raetsel": "r_glas15"
+    }
+   ]
+  },
+  {
+   "id": "sekretaer15",
+   "ort": "sekretaer_z",
+   "titel": "Der Sekretär",
+   "text": [
+    "Auf der Platte liegt eine Schreibfeder. Daneben liegt ein hoher Stapel Papier, das noch gut ist."
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!raetsel:r_schub15"
+   ],
+   "handgriffe": [
+    {
+     "id": "schublade15",
+     "text": "Die zweite Schublade öffnen",
+     "zeilen": [],
+     "raetsel": "r_schub15"
+    }
+   ]
+  },
+  {
+   "id": "fach15",
+   "ort": "unzustellbar",
+   "titel": "Das Regal mit dem Unzustellbaren",
+   "text": [
+    "Briefe an den Osterhasen. Briefe an Leute, die umgezogen sind. Ein Päckchen, auf dem nur „Mama“ steht. Ein Fach hat ein eigenes Schild: „Nichts drauf“."
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen15",
+     "text": "Die Karte herausnehmen",
+     "zeilen": [
+      "Vorn ein Hafen am Morgen, mit Kränen und Möwen. Hinten eine Anschrift, mit Kugelschreiber: „Brenner“, und eine Straße, die im Regen verlaufen ist. Sonst nichts. Kein Gruß und kein Name. Du kennst die Straße. Dein Büro ist dort."
+     ],
+     "gibt": [
+      "f_karte15"
+     ],
+     "wenn": [
+      "m_karte15"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hält einen Brief in beiden Händen, so wie man einen Vogel hält, der gegen eine Scheibe geflogen ist.",
+    {
+     "wer": "walter",
+     "text": "Lag im Korb von dem alten Rad da. Unter dem Schnee! Gestempelt am neunzehnten Dezember. Vom Briefkasten bis hierher sind es vierzig Schritte. Er hat drei Monate gebraucht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_rieke_w15",
+     "frage": "Wer trägt hier die Post aus?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Rieke. Rieke Immel. Das war mal mein Bezirk, und ich hab sie angelernt. Ein Jahr lang ist sie neben mir hergelaufen. Danach bin ich neben ihr hergelaufen. Die verliert nichts. Die hat mal einen Knopf zugestellt."
+      },
+      {
+       "wer": "walter",
+       "text": "Und jetzt sitzt sie drüben in der Poststelle und sagt, sie war’s. Sie hat sie verloren. Alle elf."
+      },
+      {
+       "wer": "ich",
+       "text": "Wie viele habt ihr denn schon gefunden?"
+      },
+      "Walter sieht den Brief an. Dann sieht er dich an.",
+      {
+       "wer": "walter",
+       "text": "Drei."
+      }
+     ],
+     "gibt": [
+      "f_elf15"
+     ]
+    },
+    {
+     "id": "walter_post_w15",
+     "frage": "Und was hast du da in der Tasche?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Deswegen bin ich eigentlich hier. Buch vierundsiebzig, elfter Eintrag. Familie Brehm, Brückenstraße neun, dritter Stock. Und am Rand wieder die kleinen Löcher."
+      },
+      {
+       "wer": "walter",
+       "text": "Aber da oben wohnt keine Familie Brehm. Da wohnen die Petrovics, mit drei Kindern und einer Trompete. Verzogen, sagen sie. Schon lange. Und keiner weiß, wohin."
+      }
+     ],
+     "gibt": [
+      "f_post15"
+     ]
+    },
+    {
+     "id": "walter_ernst15",
+     "frage": "Du glaubst ihr nicht.",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Man kann einen verlieren. Den bläst der Wind weg, und du rennst hinterher. Aber elf? Da muss man sich schon anstrengen."
+      }
+     ],
+     "wenn": [
+      "f_elf15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Hinten nachsehen. Steht da ein Absender drauf?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:zehn15"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo steht mitten im kleinen Bach und trägt zwei verschiedene Gummistiefel. Neben ihm schwimmt ein Papierschiff vorbei. Es hat es eilig."
+   ],
+   "themen": [
+    {
+     "id": "milo_fund_m15",
+     "frage": "Du hast den ersten gefunden?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Im Fahrradkorb. Jette und ich wollten nur gucken, ob das Rad noch lebt. Und dann waren da noch welche. Einer bei den Zwillingen im Milchkasten, einer im Vogelhaus von Herrn Noack. Im Vogelhaus!"
+      },
+      {
+       "wer": "milo",
+       "text": "Alle waren in so einer Tüte. Als hätte jemand sie eingepackt, für unterwegs. Nur bei den Zwillingen war ein Loch drin. Der ist ganz nass. Den hat jetzt Fatma."
+      }
+     ]
+    },
+    {
+     "id": "milo_jette_m15",
+     "frage": "Wer ist Jette?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Die wohnt hier. Sie hat einen Schlitten mit Bremse. Selbst gebaut. Ich glaub, wir sind jetzt Freunde. Wir haben nicht darüber geredet."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Das schwimmt nicht. Hab ich schon versucht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:zehn15"
+   ]
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    "Jette ist so groß wie Milo und hat Öl an der Nase. Sie sagt nicht Hallo. Sie zeigt auf den Schnee.",
+    {
+     "wer": "jette",
+     "text": "Wo es zuerst taut, haben wir schon. Die anderen liegen noch drunter. Bei den Stiefeln, beim Schachklub, bei den Pfützenkindern und vor der Konditorei. Da ist überall so eine Beule."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jette_rad_j15",
+     "frage": "Wem gehört das alte Rad?",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Papa sagt, das wird noch abgeholt. Das sagt er seit Oktober. Er wirft nie was weg, was noch jemand holen könnte."
+      }
+     ]
+    },
+    {
+     "id": "jette_sims_j15",
+     "frage": "Fehlt noch eine Beule?",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Bei Grabowskis Fenster war mal eine. Im Januar. Dann war sie weg."
+      }
+     ],
+     "gibt": [
+      "m_sims15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Nö."
+    }
+   ],
+   "wenn": [
+    "!ereignis:zehn15"
+   ]
+  },
+  {
+   "person": "dombrowsky",
+   "gruss": [
+    "Herr Dombrowsky hat ein Formular vor sich liegen. Er hat es mit dem Lineal ausgerichtet.",
+    {
+     "wer": "dombrowsky",
+     "text": "Guten Morgen. Handelt es sich um eine Einlieferung, eine Abholung oder eine Beschwerde?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "dombrowsky_form15",
+     "frage": "Was wird das für ein Formular?",
+     "zeilen": [
+      {
+       "wer": "dombrowsky",
+       "text": "Verspätung. Ich muss einen Grund ankreuzen. Verlust, Witterung oder Sonstiges. Frau Immel hat „Verlust“ gesagt. Verlust ist schlimm, aber es passt in das Kästchen."
+      },
+      {
+       "wer": "dombrowsky",
+       "text": "Bis heute Abend um sechs muss es hinaus. Dann kommt der Wagen. Er kommt immer."
+      }
+     ],
+     "gibt": [
+      "m_form15"
+     ]
+    },
+    {
+     "id": "dombrowsky_gut15",
+     "frage": "Ist sie eine gute Briefträgerin?",
+     "zeilen": [
+      {
+       "wer": "dombrowsky",
+       "text": "Neun Jahre, keine Beschwerde. Das ist verdächtig. Bei mir haben sich in vier Monaten schon drei Leute beschwert. Einer davon war ich."
+      }
+     ]
+    },
+    {
+     "id": "dombrowsky_zelle15",
+     "frage": "Warum sitzt sie in einer Zelle?",
+     "zeilen": [
+      {
+       "wer": "dombrowsky",
+       "text": "Sie sitzt im Lager. Dass es einmal eine Zelle war, dafür kann ich nichts. Die Tür ist offen. Sie geht nur nicht hinaus."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_fenster15"
+     ],
+     "zeilen": [
+      {
+       "wer": "dombrowsky",
+       "text": "Zehn. Dann ist es kein Verlust mehr, sondern nur noch ein Zehntel eines Verlustes. Nein. Ein Elftel. Dafür gibt es kein Kästchen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dombrowsky",
+     "text": "Dafür bräuchte ich ein anderes Formular."
+    }
+   ],
+   "wenn": [
+    "!ereignis:gestanden15"
+   ]
+  },
+  {
+   "person": "rieke",
+   "gruss": [
+    "Rieke Immel sitzt auf der alten Pritsche, sehr gerade, die leere Tasche auf den Knien. Sie trägt Uniform. Nur das Schild mit dem Namen hat sie abgemacht.",
+    {
+     "wer": "rieke",
+     "text": "Ich hab sie verloren. Alle elf. Schreiben Sie das ruhig auf. Verloren, mit V."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rieke_wo15",
+     "frage": "Wo haben Sie sie verloren?",
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Unterwegs."
+      },
+      {
+       "wer": "ich",
+       "text": "Alle auf einmal?"
+      },
+      {
+       "wer": "rieke",
+       "text": "Nacheinander. Von Nummer eins bis Nummer elf. Also, bis zur elften Tür. Es gibt ja keine Nummer elf."
+      },
+      "Sie merkt selbst, wie das klingt. Sie dreht das Gummiband an ihrem Handgelenk."
+     ]
+    },
+    {
+     "id": "rieke_trocken15",
+     "frage": "Zehn haben wir gefunden.",
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Sind sie trocken geblieben?"
+      },
+      {
+       "wer": "ich",
+       "text": "Bis auf einen."
+      },
+      "Es tut ihr richtig weh. Dann merkt sie, was sie gefragt hat, und sieht auf ihre Schuhe.",
+      {
+       "wer": "rieke",
+       "text": "Ich frage nur. Es wäre ja schade um das Papier."
+      }
+     ],
+     "gibt": [
+      "f_trocken15"
+     ]
+    },
+    {
+     "id": "rieke_walter_r15",
+     "frage": "Walter sagt, Sie verlieren nie etwas.",
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Walter ist ein guter Mensch. Der sieht jedem ins Gesicht. Ich habe das nie gekonnt. Ich sehe immer zuerst in das Fenster."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_post15"
+     ],
+     "zeilen": [
+      "Sie nimmt den halben Brief. Sie liest die Anschrift, nur die Anschrift. Dann gibt sie ihn dir zurück, mit beiden Händen.",
+      {
+       "wer": "rieke",
+       "text": "Die wohnen da nicht mehr."
+      }
+     ],
+     "gibt": [
+      "m_brehm_blick15"
+     ]
+    },
+    {
+     "fakt": [
+      "f_beutel15"
+     ],
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Die Tüten hat jeder. Die gibt es bei Frau Mandel zu jedem Brötchen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rieke",
+     "text": "Verloren. Mehr kann ich dazu nicht sagen."
+    }
+   ],
+   "wenn": [
+    "!f_wann15"
+   ]
+  },
+  {
+   "person": "mandel",
+   "gruss": [
+    "Frau Mandel schneidet Kuchen in Stücke, die alle ein bisschen zu groß sind. Ihr Brief liegt neben der Kasse, mit der Rückseite nach oben."
+   ],
+   "themen": [
+    {
+     "id": "mandel_tueten15",
+     "frage": "Sind das Ihre Tüten?",
+     "zeilen": [
+      {
+       "wer": "mandel",
+       "text": "Freilich. Mit Wachs, damit die Butter nicht wandert. Frau Immel holt jeden Morgen zwei Brötchen, für den Weg. Nur einmal nicht. Das war am Montag vor Weihnachten."
+      },
+      {
+       "wer": "mandel",
+       "text": "Da wollte sie elf Tüten und kein Brötchen. Ich hab gefragt: „Keinen Hunger?“ Und sie hat gesagt: „Doch.“"
+      }
+     ],
+     "gibt": [
+      "f_elf_tueten15"
+     ],
+     "wenn": [
+      "f_beutel15"
+     ]
+    },
+    {
+     "id": "mandel_auf_m15",
+     "frage": "Sie haben Ihren Brief noch nicht aufgemacht.",
+     "zeilen": [
+      {
+       "wer": "mandel",
+       "text": "Mach ich auch nicht. Meine Mutter hat hier gebacken und deren Mutter auch. Solang der zu ist, ist heute ein ganz normaler Samstag."
+      }
+     ],
+     "gibt": [
+      "m_zu_m15"
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    },
+    {
+     "id": "mandel_zumbusch_m15",
+     "frage": "Wie ist Frau Zumbusch denn so?",
+     "zeilen": [
+      {
+       "wer": "mandel",
+       "text": "Jeden Tag um vier ein Stück Bienenstich. Im Stehen. Ich hab gesagt: „Setzen Sie sich doch.“ Sie hat gesagt: „Ich will niemandem den Platz wegnehmen.“ Es war nie einer da."
+      },
+      {
+       "wer": "mandel",
+       "text": "Seit Neujahr kommt sie nicht mehr. Und wer grüßt, den sieht sie nicht. Jetzt weiß ich ja, warum."
+      }
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_frage15"
+     ],
+     "zeilen": [
+      "Sie liest es zweimal. Dann wischt sie das Kuchenmesser ab, sehr gründlich.",
+      {
+       "wer": "mandel",
+       "text": "Kommt nicht in Frage? Wer schreibt denn so was? Gehen Sie mal einen Schritt zurück. Ich mach den jetzt auf."
+      }
+     ],
+     "gibt": [
+      "m_oeffnet15"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "mandel",
+     "text": "Essen Sie erst mal was. Auf leeren Magen versteht man nur die Hälfte."
+    }
+   ],
+   "wenn": [
+    "!ereignis:brief15"
+   ]
+  },
+  {
+   "person": "tietjen",
+   "gruss": [
+    "Herr Tietjen zieht eine Speiche fest. Er redet mit dem Rad und nur nebenbei mit dir."
+   ],
+   "themen": [
+    {
+     "id": "tietjen_brief_t15",
+     "frage": "Was machen Sie mit dem Brief?",
+     "zeilen": [
+      {
+       "wer": "tietjen",
+       "text": "Der liegt da drüben. In der Kiste für Sachen, die noch abgeholt werden. Solange er zu ist, wohne ich hier."
+      }
+     ],
+     "gibt": [
+      "m_zu_t15"
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    },
+    {
+     "id": "tietjen_zumbusch_t15",
+     "frage": "Kommt Frau Zumbusch manchmal zu Ihnen?",
+     "zeilen": [
+      {
+       "wer": "tietjen",
+       "text": "Jeden Dienstag. Sie wollte Luft für ihr Rad. Ich hab ihr die Pumpe gegeben. Sie hat sie eine Weile gehalten, dann hat sie sie zurückgegeben. Sie hat gar kein Rad."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie sie gefragt, warum?"
+      },
+      {
+       "wer": "tietjen",
+       "text": "Nee. Ich wollte sie nicht in Verlegenheit bringen. Seit Neujahr kommt sie nicht mehr."
+      }
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    },
+    {
+     "id": "tietjen_klingel_t15",
+     "frage": "Welche Klingel ist die beste?",
+     "zeilen": [
+      {
+       "wer": "tietjen",
+       "text": "Die, die hakt. Wenn irgendwo eine Klingel hakt, muss ich hin. Ich kann nichts dafür. Da lass ich alles liegen."
+      }
+     ],
+     "gibt": [
+      "m_haken15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tietjen",
+     "text": "Läuft noch. Muss man nichts machen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:brief15"
+   ]
+  },
+  {
+   "person": "noack",
+   "gruss": [
+    "Herr Noack hält einen Zollstock in den Rinnstein. Er schreibt etwas auf und unterstreicht es.",
+    {
+     "wer": "noack",
+     "text": "Zwei Finger noch. Gestern waren es drei. Es geht zu Ende. Ich sage das ganz ohne Gefühl."
+    }
+   ],
+   "themen": [
+    {
+     "id": "noack_heft15",
+     "frage": "Sie haben jeden Tag gemessen?",
+     "zeilen": [
+      {
+       "wer": "noack",
+       "text": "Jeden Morgen, seit dem ersten Dezember. Der lange Schnee begann am einundzwanzigsten, um zwölf Minuten nach vier. Um sechs standen Spuren darin."
+      },
+      {
+       "wer": "noack",
+       "text": "Kleine Stiefel, von Tür zu Tür. Vor jeder standen beide Füße nebeneinander, eine ganze Weile. Und keine einzige Spur ging bis zur Klingel. Das hat mich gewundert. Ich habe es notiert."
+      }
+     ],
+     "gibt": [
+      "f_spuren15"
+     ]
+    },
+    {
+     "id": "noack_brief_n15",
+     "frage": "Wollen Sie wissen, was in Ihrem Brief steht?",
+     "zeilen": [
+      {
+       "wer": "noack",
+       "text": "Ich messe erst einmal, wie dick er ist. Das reicht mir für heute."
+      }
+     ],
+     "gibt": [
+      "m_zu_n15"
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    },
+    {
+     "id": "noack_zumbusch_n15",
+     "frage": "Reden Sie manchmal mit Frau Zumbusch?",
+     "zeilen": [
+      {
+       "wer": "noack",
+       "text": "Sie hat jeden Morgen gefragt: „Wie hoch?“ Und ich habe gesagt: „Vierzig.“ Oder was es eben war. Seit Neujahr fragt sie nicht mehr. Ich habe es trotzdem gesagt. In Richtung Fenster."
+      }
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    },
+    {
+     "id": "noack_wieder_n15",
+     "frage": "Und wenn es jetzt noch einmal schneit?",
+     "zeilen": [
+      "Er sieht sofort nach oben. Er hat den Zollstock schon in der Hand, bevor du blinzeln kannst."
+     ],
+     "gibt": [
+      "m_wieder15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "noack",
+     "text": "Das kann ich nicht messen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:brief15"
+   ]
+  },
+  {
+   "person": "grabowski",
+   "gruss": [
+    "Herr Grabowski steht sehr aufrecht vor seinem Fenster. Neben ihm sitzt ein Dackel und sieht aus wie ein Zeuge der Verteidigung.",
+    {
+     "wer": "grabowski",
+     "text": "Das ist Paragraf. Er beißt nicht. Er legt Widerspruch ein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "grabowski_fehlt_g15",
+     "frage": "Bei Ihnen fehlt der Brief.",
+     "zeilen": [
+      {
+       "wer": "grabowski",
+       "text": "Dann ist er mir nicht zugegangen. Rechtlich gesehen wohne ich hier also bis auf Weiteres. Ich bin der Einzige in dieser Straße, dem es gut geht."
+      }
+     ],
+     "wenn": [
+      "ereignis:zehn15"
+     ]
+    },
+    {
+     "id": "grabowski_zumbusch_g15",
+     "frage": "Dann mag Frau Zumbusch den Hund?",
+     "zeilen": [
+      {
+       "wer": "grabowski",
+       "text": "Sie redet mit ihm. Mit mir redet sie nicht. Ich habe ihn schon öfter gefragt, worüber."
+      }
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    },
+    {
+     "id": "grabowski_bellt_g15",
+     "frage": "Wie bekommt man Sie eigentlich aus dem Haus?",
+     "zeilen": [
+      {
+       "wer": "grabowski",
+       "text": "Mich gar nicht. Aber wenn Paragraf dreimal bellt, ist das ein Antrag. Dem muss ich nachgehen."
+      }
+     ],
+     "gibt": [
+      "m_bellt15"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_pfoten15"
+     ],
+     "zeilen": [
+      "Er sieht zu dem Dackel hinunter. Der Dackel sieht sehr interessiert in eine andere Richtung.",
+      {
+       "wer": "grabowski",
+       "text": "Am Dreikönigstag war er eine halbe Stunde fort. Er kam zurück und roch nach Leberwurst. Leberwurst bekommt er nur an einer einzigen Tür. An Nummer fünf."
+      },
+      {
+       "wer": "grabowski",
+       "text": "Er nimmt nie etwas, ohne dafür etwas hinzubringen. So habe ich ihn erzogen."
+      }
+     ],
+     "gibt": [
+      "f_dackel15"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "grabowski",
+     "text": "Als Beweis nicht zugelassen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:brief15"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies hat drei Listen vor sich liegen. Über der längsten steht „Hamburg: brauchen wir nicht“.",
+    {
+     "wer": "marlies",
+     "text": "Noch vierzehn Tage. Ich bin ganz ruhig. Ich habe heute erst zweimal umgepackt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_fenster_m15",
+     "frage": "Was halten Sie von einem Fensterumschlag?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Unhöflich. Man sieht das Erste und das Letzte nicht, sondern nur das, was gerade vor dem Loch liegt. So habe ich zwanzig Jahre lang das Programm angesagt."
+      },
+      {
+       "wer": "marlies",
+       "text": "Schütteln Sie einmal einen. Dann rutscht der Brief. Dann steht da etwas anderes."
+      }
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    },
+    {
+     "id": "marlies_fluss15",
+     "frage": "Und Enzo?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Er lernt den Fahrplan auswendig. Er sagt, einmal im Leben möchte er pünktlich sein. Fünfundsechzig Jahre sind genug Verspätung."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Das kommt auf Liste zwei. „Vielleicht.“"
+    }
+   ],
+   "wenn": [
+    "!ereignis:brief15"
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo flüstert Abfahrtszeiten vor sich hin. Er macht dabei die Augen zu, wie andere Leute bei Musik."
+   ],
+   "themen": [
+    {
+     "id": "enzo_zug_e15",
+     "frage": "Wann fahrt ihr?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Am dritten April, Gleis zwei. Der Frühzug. Der stand schon einmal mit offenen Türen da. Sie ist nicht eingestiegen, und ich hab nichts gesagt. Diesmal steig ich zuerst ein und halt ihr die Tür auf."
+      }
+     ]
+    },
+    {
+     "id": "enzo_licht_e15",
+     "frage": "Kann man durch einen Umschlag hindurchleuchten?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Kann man. Darf man nicht. Aber wenn einer nass wird, dann leuchtet er von allein."
+      }
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Schön. Aber zu dunkel."
+    }
+   ],
+   "wenn": [
+    "!ereignis:brief15"
+   ]
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    "In der Ecke sitzt ein Herr mit einem sehr guten Mantel und einer sehr dicken Mappe. Er hat ein Stück Kuchen vor sich und einen kleinen Holzhammer daneben.",
+    {
+     "wer": "konstantin",
+     "text": "Guten Tag, zum Ersten. Setzen Sie sich, zum Zweiten. Nein? Auch gut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstantin_beruf_k15",
+     "frage": "Sie sind Auktionator?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Bilder, Möbel, Häuser. Heute ausnahmsweise eine Straße. Meine Tante unterschreibt um sechs. Dann kommt die Brückenstraße in den Sommerkatalog. Seite vier, mit Foto."
+      }
+     ]
+    },
+    {
+     "id": "konstantin_briefe_k15",
+     "frage": "Wissen Sie etwas über die Briefe?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Meine Tante hat elf Briefe geschrieben. Es hat niemand geantwortet. Mehr ist dazu nicht zu sagen."
+      },
+      "Er sagt das sehr sauber. Es klingt wie ein Satz, den man vorher geputzt hat."
+     ],
+     "gibt": [
+      "f_konst_vorher15"
+     ],
+     "wenn": [
+      "f_fenster15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstantin",
+     "text": "Dafür gibt es kein Gebot."
+    }
+   ],
+   "wenn": [
+    "!ereignis:hinein15"
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma hat einen Trockner auf „kalt“ gestellt und hört ihm zu wie einem Patienten."
+   ],
+   "themen": [
+    {
+     "id": "fatma_nass_f15",
+     "frage": "Bekommst du den nassen Brief wieder hin?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Papier will nur in Ruhe trocknen. Wie wir alle. Gib mir eine Stunde."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Erst die Hände abtrocknen!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:zehn15"
+   ]
+  },
+  {
+   "person": "rieke",
+   "gruss": [
+    "Rieke Immel hat das Gummiband abgenommen. Sie legt es auf den kleinen Tisch, als wäre es das letzte Beweisstück."
+   ],
+   "themen": [
+    {
+     "id": "rieke_trocken_zwei15",
+     "frage": "Ich glaube nicht, dass Sie etwas verloren haben.",
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Dann glauben Sie eben etwas anderes. Ich habe es so angegeben."
+      }
+     ]
+    },
+    {
+     "id": "rieke_montag15",
+     "frage": "„Alles zugestellt.“ Am Montag vor Weihnachten.",
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Das habe ich geschrieben, ja. Das stimmt ja auch."
+      }
+     ],
+     "gibt": [
+      "m_gestanden15"
+     ],
+     "wenn": [
+      "f_absicht15"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_elf_tueten15"
+     ],
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Ich hatte Hunger. Das stimmt. Den ganzen Tag. Ich habe nur nichts hinunterbekommen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_spuren15"
+     ],
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Beide Füße nebeneinander. Ja. Vor jeder Tür. Ich habe jedes Mal gedacht: Jetzt klingelst du."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rieke",
+     "text": "Das ändert nichts mehr."
+    }
+   ],
+   "wenn": [
+    "f_wann15",
+    "!ereignis:gestanden15"
+   ],
+   "id": "rieke#2"
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma hat den nassen Brief zwischen zwei rosa Löschblätter gelegt und drei Wörterbücher daraufgestellt. Sie sieht zufrieden aus."
+   ],
+   "themen": [
+    {
+     "id": "fatma_loesch15",
+     "frage": "Ist er noch zu retten?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Trocken wie ein Keks. Und zu! Ich mach doch keine fremde Post auf. Aber guck mal, das Löschblatt. Die Tinte ist einmal quer durch den Umschlag gewandert."
+      },
+      {
+       "wer": "fatma",
+       "text": "Nur steht jetzt alles verkehrt herum. Und die Zeilen sind verrutscht, weil ich zweimal gepresst hab. Es liegt auf dem langen Tisch."
+      }
+     ],
+     "gibt": [
+      "m_loesch15"
+     ]
+    },
+    {
+     "id": "fatma_papier_f15",
+     "frage": "Fällt dir an dem Papier etwas auf?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das ist uralt. Ein gedrucktes Formular, von der Hausverwaltung. Sieht man an der Linie oben. Und darunter hat jemand mit Tinte weitergeschrieben. Mit einer richtigen Feder!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_post15"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Den Schnitt kenn ich. Ein Schnitt, fünfundzwanzig Jahre alt, nicht gezittert. Und rechts fehlt der Streifen. Das ist langsam wie alte Bekannte treffen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Leg es ruhig dazu. Aber nicht auf die Wörterbücher!"
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn15",
+    "!ereignis:brief15"
+   ],
+   "id": "fatma#2"
+  },
+  {
+   "person": "mandel",
+   "gruss": [
+    "Frau Mandel hat den Brief an die Kasse gelehnt, wo andere Leute ein Foto hinstellen.",
+    {
+     "wer": "mandel",
+     "text": "Im Stehen hat sie den Bienenstich gegessen. Zwölf Jahre lang. Und ich hab gedacht, sie hat es eilig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "mandel_aufstehen_m15",
+     "frage": "Kommen Sie nachher noch einmal mit hinüber?",
+     "zeilen": [
+      {
+       "wer": "mandel",
+       "text": "Sofort. Ich vergess es nur, wenn ich backe. Sagen Sie einfach, der Ofen piept. Dann bin ich da, bevor ich nachdenke."
+      }
+     ],
+     "gibt": [
+      "m_ofen15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "mandel",
+     "text": "Später. Ich back ihr jetzt erst mal einen ganzen."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief15",
+    "!ereignis:elf15"
+   ],
+   "id": "mandel#2"
+  },
+  {
+   "person": "tietjen",
+   "gruss": [
+    {
+     "wer": "tietjen",
+     "text": "Sie wollte gar keine Luft. Ich hätte ihr einen Stuhl hinstellen sollen. Das war alles. Einen Stuhl."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tietjen_stuhl_t15",
+     "frage": "Dafür ist es noch nicht zu spät.",
+     "zeilen": [
+      {
+       "wer": "tietjen",
+       "text": "Ich hab gerade einen repariert. Der wackelt nicht mehr. Der wartet."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tietjen",
+     "text": "Kann man nichts machen. Das andere schon."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief15",
+    "!ereignis:elf15"
+   ],
+   "id": "tietjen#2"
+  },
+  {
+   "person": "noack",
+   "gruss": [
+    {
+     "wer": "noack",
+     "text": "Jeden Morgen hat sie „Wie hoch?“ gefragt, und ich habe ihr immer nur die Zahl gesagt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "noack_brehm_n15",
+     "frage": "Kannten Sie eine Familie Brehm, dritter Stock?",
+     "zeilen": [
+      {
+       "wer": "noack",
+       "text": "Über mir, ja. Vater, Mutter und ein kleines Mädchen mit zwei Zöpfen. Vor fünfundzwanzig Jahren sind sie ausgezogen. Von einem Tag auf den anderen, im März. Es war sehr nass."
+      },
+      {
+       "wer": "noack",
+       "text": "Das Kind stand jeden Morgen unten auf der dritten Stufe und wartete auf die Post. Es hat sie allen hinaufgetragen. Und Frau Zumbusch hat es jedes Mal Guten Morgen gesagt. Durch das Milchglas."
+      }
+     ],
+     "gibt": [
+      "f_maedchen15"
+     ],
+     "wenn": [
+      "f_brief15"
+     ]
+    },
+    {
+     "id": "noack_rahmen_n15",
+     "frage": "Wie hieß das Mädchen?",
+     "zeilen": [
+      {
+       "wer": "noack",
+       "text": "Ich habe mir nur die Größe gemerkt. Es steht am Türrahmen im Treppenhaus. Ich habe sie jedes Jahr gemessen, auf ihren Wunsch."
+      }
+     ],
+     "gibt": [
+      "m_rahmen15"
+     ],
+     "wenn": [
+      "f_maedchen15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "noack",
+     "text": "Notiert."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief15",
+    "!ereignis:elf15"
+   ],
+   "id": "noack#2"
+  },
+  {
+   "person": "grabowski",
+   "gruss": [
+    {
+     "wer": "grabowski",
+     "text": "Ich habe vierzig Jahre lang Urteile verkündet. Immer ganz. Und dann lese ich ein Wort in einem Fenster und lege Berufung ein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "grabowski_neffe_g15",
+     "frage": "Wer macht in Nummer fünf die Tür auf, wenn Ihr Hund kommt?",
+     "zeilen": [
+      {
+       "wer": "grabowski",
+       "text": "Seit Weihnachten der Neffe. Paragraf mag ihn nicht. Er sagt, der Mann gebe die Wurst nicht gern her."
+      }
+     ],
+     "wenn": [
+      "f_dackel15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "grabowski",
+     "text": "Zur Kenntnis genommen. Vom Hund auch."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief15",
+    "!ereignis:elf15"
+   ],
+   "id": "grabowski#2"
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    {
+     "wer": "jette",
+     "text": "Zumbuschs Klingel geht gar nicht. Seit Jahren. Papa hat’s ihr dreimal angeboten. Sie hat gesagt: „Wer etwas will, der klopft.“"
+    }
+   ],
+   "themen": [
+    {
+     "id": "jette_milo_j15",
+     "frage": "Bekommt Milo auch so einen Schlitten?",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Nächsten Winter. Dieser ist ja aus. Er darf vorne sitzen."
+      }
+     ]
+    },
+    {
+     "id": "jette_klub_j15",
+     "frage": "Wie kriegt man den Schachklub vor die Tür?",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Sagen, dass jemand den Turm verschoben hat. Dann kommen beide. Und streiten."
+      }
+     ],
+     "gibt": [
+      "m_turm15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Nö. Wirklich nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn15",
+    "!ereignis:elf15"
+   ],
+   "id": "jette#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich hab gedacht, Kündigung ist, wenn man rausfliegt. Aber wenn man weiterliest, ist es manchmal das Gegenteil."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_lutz_m15",
+     "frage": "Weißt du, wie man die Nachtschwester weckt?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Gar nicht vor drei! Danach mit frischem Brot. Einfach vor die Tür halten. Meine Mama macht das auch so. Also, sie wird so wach."
+      }
+     ],
+     "gibt": [
+      "m_lutz15"
+     ]
+    },
+    {
+     "id": "milo_allein15",
+     "frage": "Du hast heute noch gar nichts gegessen.",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Mama kommt um sechs und holt mich ab. Sie sagt, ich soll nicht so tun, als wär ich hier zu Hause. Aber es ist halt nett hier."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Kann man das falten?"
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn15",
+    "!ereignis:elf15"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Elf Leute haben sie gegrüßt und sich gewundert, dass sie nicht antwortet. Und sie saß da und hat sich gewundert, dass niemand antwortet. So ein Winter ist lang."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_tuer_m15",
+     "frage": "Was würden Sie durch eine geschlossene Tür sagen?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nichts, was man erklären muss. Etwas, das sie kennt. Durch eine Tür versteht man keine Sätze. Man versteht nur, wer da steht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Liste drei. „Auf keinen Fall ohne.“"
+    }
+   ],
+   "wenn": [
+    "ereignis:brief15",
+    "!ereignis:elf15"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    {
+     "wer": "enzo",
+     "text": "Bei uns im Studio gab es ein Lämpchen, das hieß „Bitte warten“. Die hat den ganzen Winter so eins im Fenster gehabt. Keiner hat es gesehen. Es war ja aus."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Das Licht ist nicht das Problem."
+    }
+   ],
+   "wenn": [
+    "ereignis:brief15",
+    "!ereignis:elf15"
+   ],
+   "id": "enzo#2"
+  },
+  {
+   "person": "dombrowsky",
+   "gruss": [
+    {
+     "wer": "dombrowsky",
+     "text": "„Hingelegt.“ Dafür gibt es kein Kästchen. Ich habe nachgesehen. Auch auf der Rückseite."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dombrowsky_rieke_d15",
+     "frage": "Was passiert jetzt mit Frau Immel?",
+     "zeilen": [
+      {
+       "wer": "dombrowsky",
+       "text": "Bei Verlust: eine Ermahnung. Bei Absicht: die Tasche. Ich hätte gern etwas dazwischen. Ich bin erst vier Monate hier, aber sie hat mir gezeigt, wo der gute Tacker ist."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_brief15"
+     ],
+     "zeilen": [
+      "Er liest ihn ganz, bis zum letzten Punkt. Das macht er bei allem. Es ist seine schönste Eigenschaft.",
+      {
+       "wer": "dombrowsky",
+       "text": "Dann hätte sie ja gar nicht … Hat ihr das schon jemand gesagt?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dombrowsky",
+     "text": "Ich lege es ab. Unter „Sonstiges“."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestanden15",
+    "!ereignis:elf15"
+   ],
+   "id": "dombrowsky#2"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    "Konstantin Zumbusch rückt den kleinen Hammer gerade. Dann rückt er ihn wieder schief."
+   ],
+   "themen": [
+    {
+     "id": "konstantin_brief_k15",
+     "frage": "Wussten Sie, was in den Briefen steht?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Ich wusste, dass sie geschrieben hat. Ich wusste, dass keiner kam. Beides ist aktenkundig."
+      }
+     ],
+     "gibt": [
+      "m_konst_wusste15"
+     ],
+     "wenn": [
+      "ereignis:brief15"
+     ]
+    },
+    {
+     "id": "konstantin_aufschliessen15",
+     "frage": "Sie haben einen Schlüssel. Sagen Sie es ihr.",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Sie hat die Kette vorgelegt. Und mir glaubt sie nicht. Ich bin der, der ihr gesagt hat, dass keiner kommt."
+      }
+     ],
+     "wenn": [
+      "ereignis:klopfen15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstantin",
+     "text": "Kein Gebot. Weiter."
+    }
+   ],
+   "wenn": [
+    "ereignis:zurueck15",
+    "!verhoer:v_konst15"
+   ],
+   "id": "konstantin#2"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    {
+     "wer": "konstantin",
+     "text": "Um sechs muss ich mit dem Vertrag vor der Tür stehen. Ich habe es ihr versprochen. Ich weiß nur nicht mehr, was ich dann sage."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstantin_sagen_k15",
+     "frage": "Sagen Sie ihr, was Sie weggelassen haben.",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Das habe ich nicht gelernt. Ich kann nur laut. Ich brauche jemanden, der leise anfängt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstantin",
+     "text": "Vielleicht. Zum Ersten."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_konst15",
+    "!ereignis:tuer15"
+   ],
+   "id": "konstantin#3"
+  },
+  {
+   "person": "rieke",
+   "gruss": [
+    {
+     "wer": "rieke",
+     "text": "Es tropft gar nicht mehr so laut. Dann ist wohl alles heraus."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rieke_leid15",
+     "frage": "Tut es Ihnen leid?",
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Nein. Doch. Fragen Sie mich etwas Leichteres."
+      }
+     ],
+     "wenn": [
+      "!ereignis:brief15"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_brief15"
+     ],
+     "zeilen": [
+      "Sie will den Brief nicht nehmen. Dann sieht sie, dass er aus dem Umschlag heraus ist, ohne Fenster davor."
+     ],
+     "gibt": [
+      "m_liest15"
+     ]
+    },
+    {
+     "fakt": [
+      "f_frage15"
+     ],
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Das ist ein Löschblatt. Da kann alles Mögliche stehen."
+      }
+     ],
+     "wenn": [
+      "!ereignis:brief15"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "rieke",
+     "text": "Bitte nicht. Ich lese heute nichts mehr."
+    }
+   ],
+   "wenn": [
+    "ereignis:gestanden15",
+    "!ereignis:geht15"
+   ],
+   "id": "rieke#3"
+  },
+  {
+   "person": "rieke",
+   "gruss": [
+    "Sie sitzt auf der dritten Stufe. Sie rückt ein Stück, ohne aufzusehen."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rieke",
+     "text": "Später. Setzen Sie sich lieber."
+    }
+   ],
+   "wenn": [
+    "ereignis:neun15",
+    "!raetsel:r_rieke15"
+   ],
+   "id": "rieke#4"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hat die Tasche zwischen den Füßen und sieht sie an, als hätte sie ihm etwas getan."
+   ],
+   "themen": [
+    {
+     "id": "walter_rieke_zwei15",
+     "frage": "Bist du ihr böse?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ich hab ihr alles beigebracht. Wie man die Tasche trägt. Wie man mit Dackeln redet. Bloß das nicht. Ich hab gedacht, das weiß man."
+      }
+     ],
+     "wenn": [
+      "ereignis:gestanden15"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_brief15"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Kommt nicht in Frage. Ach, du meine Güte. Und ich hab gesagt, mir wär lieber, sie wären weg."
+      }
+     ],
+     "wenn": [
+      "!f_brehm15"
+     ]
+    },
+    {
+     "fakt": [
+      "f_brehm15"
+     ],
+     "zeilen": [
+      "Er sagt erst einmal gar nichts. Er zählt etwas an den Fingern ab, und es sind Jahre.",
+      {
+       "wer": "walter",
+       "text": "Die Kleine mit den Zöpfen."
+      }
+     ],
+     "gibt": [
+      "m_walter_weiss15"
+     ],
+     "wenn": [
+      "raetsel:r_rieke15"
+     ]
+    },
+    {
+     "fakt": [
+      "f_brehm15"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Brehm? Unsere Rieke? Dann geh erst zu ihr. So was sagt man nicht über den Kopf von einem weg."
+      }
+     ],
+     "wenn": [
+      "!raetsel:r_rieke15"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Das ist nicht meine Tour. Heute ist gar nichts meine Tour."
+    }
+   ],
+   "wenn": [
+    "ereignis:zehn15",
+    "!ereignis:annahme15"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "zumbusch",
+   "gruss": [
+    "Frau Zumbusch sitzt in dem Sessel mit der Mulde. In dem anderen, der wie neu ist, sitzt Rieke. Sie sitzt sehr vorsichtig."
+   ],
+   "themen": [
+    {
+     "id": "zumbusch_schild_z15",
+     "frage": "Warum hängt draußen noch das alte Schild?",
+     "zeilen": [
+      {
+       "wer": "zumbusch",
+       "text": "„Bitte laut.“ Das hat die Detektei hängen lassen. Ich habe gedacht, dann versucht es vielleicht einmal jemand."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_streifen15"
+     ],
+     "zeilen": [
+      "Sie nimmt ihn nicht. Sie nickt nur, wie man jemandem zunickt, den man lange nicht gegrüßt hat.",
+      {
+       "wer": "zumbusch",
+       "text": "Meine Schwester lag im Haus am Hang. Im Nebenzimmer schlief eine Dame nicht. Ich hatte den Brief in der Tasche und habe ihn ihr vorgelesen. Bis zu dem Guten Morgen. Da war meine Stimme weg."
+      },
+      {
+       "wer": "zumbusch",
+       "text": "Sie hat gefragt: „Möchten Sie die untere Hälfte behalten?“ Und ich habe gesagt: „Man bettelt nicht bei seinen Mietern.“"
+      },
+      {
+       "wer": "rieke",
+       "text": "Wir wären gekommen."
+      },
+      {
+       "wer": "zumbusch",
+       "text": "Das weiß ich jetzt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und im Dezember haben Sie es noch einmal versucht."
+      },
+      {
+       "wer": "zumbusch",
+       "text": "Diesmal ganz. Ich habe nichts weggelassen. Und dann war es drei Monate still. Da habe ich gedacht: Siehst du, Adele. Beim ersten Mal hattest du recht."
+      },
+      "Frau Mandel legt ihr ein Stück Bienenstich auf den Teller. Im Sitzen."
+     ],
+     "gibt": [
+      "f_warum15"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zumbusch",
+     "text": "Zeigen Sie mir das alle elf Tage. Ich habe jetzt Termine."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ]
+  },
+  {
+   "person": "rieke",
+   "gruss": [
+    "Rieke Immel hat das rote Band um den Finger gewickelt. Sie hat ihr Namensschild wieder angesteckt."
+   ],
+   "themen": [
+    {
+     "id": "rieke_karte_r15",
+     "frage": "Geht es Ihnen besser?",
+     "zeilen": [
+      {
+       "wer": "rieke",
+       "text": "Ja. Aber eins muss ich noch loswerden. In Zelle vier liegt eine Karte. Seit November. Die Hausnummer ist verlaufen, und einen Absender gibt es nicht. Ich habe sie nicht hingebracht, weil ich nicht wusste, ob sie gut ist."
+      },
+      {
+       "wer": "rieke",
+       "text": "Es steht nämlich nichts darauf. Gar nichts. Und ich habe diesmal beide Seiten gelesen."
+      }
+     ],
+     "gibt": [
+      "m_karte15"
+     ],
+     "wenn": [
+      "f_warum15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rieke",
+     "text": "Morgen. Morgen lese ich wieder alles."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ],
+   "id": "rieke#5"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter steht im Flur, dicht an der Garderobe. Er ist noch nicht ganz sicher, ob er hereingebeten wurde.",
+    {
+     "wer": "walter",
+     "text": "Vierzig Jahre hab ich an dieses Glas geklopft. Ich hab gar nicht gewusst, dass es von innen genauso aussieht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_rieke_drei15",
+     "frage": "Und Rieke?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Die kriegt wieder ihre Tasche. Und montags geh ich mit. Nicht zum Aufpassen. Zum Klingeln."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Heute nehm ich alles an."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ],
+   "id": "walter#3"
+  },
+  {
+   "person": "mandel",
+   "gruss": [
+    {
+     "wer": "mandel",
+     "text": "Essen Sie. Der ist für zwölf, und wir sind siebenundzwanzig."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "mandel",
+     "text": "Erst der Kuchen."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ],
+   "id": "mandel#3"
+  },
+  {
+   "person": "konstantin",
+   "gruss": [
+    {
+     "wer": "konstantin",
+     "text": "Sie hat mir eine Tasse gegeben. Ich soll sie selbst abwaschen. Ich glaube, das ist ein gutes Zeichen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstantin_katalog15",
+     "frage": "Und Seite vier in Ihrem Katalog?",
+     "zeilen": [
+      {
+       "wer": "konstantin",
+       "text": "Bleibt leer. Ich schreibe darunter: „Nicht zu verkaufen.“ So etwas hatten wir noch nie. Es wird großes Interesse geben."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstantin",
+     "text": "Zugeschlagen."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ],
+   "id": "konstantin#4"
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    "Jette und Milo haben aus dem Vertrag ein Schiff gefaltet. Es ist sehr lang und hat acht Unterschriftszeilen.",
+    {
+     "wer": "jette",
+     "text": "Milo sagt, das muss einen Namen haben. Sonst geht es unter."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Nö."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ],
+   "id": "jette#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Es ist seetüchtig! Es war mal ein Vertrag, die halten ja auch was aus."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_name_m15",
+     "frage": "Wie soll es heißen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "„Frieda“. Weil das in der Mütze stand. Mama sagt, das ist ein Schiff. Glaubt sie."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Zu schwer. Dann kentert sie."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "dombrowsky",
+   "gruss": [
+    "Herr Dombrowsky steht vor der Poststelle und sieht dem Wagen nach. Zum ersten Mal hat er die Jacke offen."
+   ],
+   "themen": [
+    {
+     "id": "dombrowsky_karte_d15",
+     "frage": "In Zelle vier liegt eine Karte ohne Text.",
+     "zeilen": [
+      {
+       "wer": "dombrowsky",
+       "text": "Jeden November eine. Es steht so im Übergabebuch, seit zwölf Jahren. „Hafen, ohne Text, zugestellt.“ Nur diesmal hat es geregnet."
+      }
+     ],
+     "wenn": [
+      "m_karte15"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dombrowsky",
+     "text": "Ich habe jetzt Feierabend. Das passt genau in das Kästchen."
+    }
+   ],
+   "wenn": [
+    "ereignis:stube15",
+    "!ereignis:schluss15"
+   ],
+   "id": "dombrowsky#3"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_konst15",
+   "person": "konstantin",
+   "titel": "Zum Ersten, zum Zweiten",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "konstantin",
+       "text": "Sie haben drei Fragen. Wer bietet?"
+      }
+     ],
+     "hilfe": "Was geschah am Dreikönigstag?",
+     "behauptungen": [
+      {
+       "text": "Am sechsten Januar war es ganz ruhig. Es kam niemand.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Kein Mensch. Das kann ich beschwören."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "konstantin",
+         "text": "Ein Dackel. Gut. Ich habe „kein Mensch“ gesagt. Er kam mit einer Tüte im Maul und wollte Wurst."
+        }
+       ],
+       "bricht": [
+        "f_dackel15"
+       ]
+      },
+      {
+       "text": "Ich besuche meine Tante jeden Mittwoch.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Seit Weihnachten. Vorher war ich viel unterwegs."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe ihr kein einziges falsches Wort gesagt.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Nicht eines. Darauf lege ich Wert."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "konstantin",
+       "text": "Der Hund hat etwas abgegeben. Zum Zweiten?"
+      }
+     ],
+     "hilfe": "Was war in der Tüte?",
+     "behauptungen": [
+      {
+       "text": "Ich habe nur weitergesagt, was ich gesehen habe.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Elf Briefe hinaus, null herein. Eine einfache Rechnung."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich hielt es für Reklame und habe es weggeworfen.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Man bekommt so viel Papier. Man kann nicht alles aufheben."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "konstantin",
+         "text": "Als Lesezeichen. Ja. Ich konnte es nicht wegwerfen. Es ist ihre Schrift."
+        }
+       ],
+       "bricht": [
+        "f_elfter15"
+       ]
+      },
+      {
+       "text": "Nach den anderen zehn hat mich niemand gefragt.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Ich hätte sonst geantwortet. Vermutlich."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "konstantin",
+       "text": "Ich habe ihn gelesen. Zum Dritten. Und jetzt?"
+      }
+     ],
+     "hilfe": "Warum hat er nichts gesagt?",
+     "behauptungen": [
+      {
+       "text": "Sie verschenkt eine ganze Straße für ein paar Tassen Kaffee.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Und wovon soll sie leben? Von Kaffee?"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den ganzen Winter hat keiner von denen bei ihr geklopft.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Nicht einer. Sagen Sie mir, dass das nicht stimmt."
+        },
+        "Das kannst du nicht."
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Meine Tante wollte ihre Ruhe. Und die hat sie jetzt.",
+       "mehr": [
+        {
+         "wer": "konstantin",
+         "text": "Sie sagt nichts mehr. Also ist sie zufrieden."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "konstantin",
+         "text": "„Ich kann sie nicht empfehlen“? Das hat sie gesagt? Zu wem? … Zu mir. Heute. Ich stand daneben."
+        }
+       ],
+       "bricht": [
+        "f_wand15"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_elfter15",
+    "f_dackel15",
+    "f_wand15"
+   ],
+   "gibt": [
+    "f_konst15"
+   ],
+   "falsch": [
+    {
+     "wer": "konstantin",
+     "text": "Das ist kein Gebot."
+    },
+    {
+     "wer": "konstantin",
+     "text": "Gehört. Aber nicht zugeschlagen."
+    }
+   ],
+   "abbruch": [
+    {
+     "wer": "konstantin",
+     "text": "Ich muss den Katalog fertig machen. Kommen Sie mit etwas Besserem wieder."
+    }
+   ],
+   "ende": [
+    "Er legt den kleinen Hammer in die Mappe und klappt sie zu.",
+    {
+     "wer": "konstantin",
+     "text": "Ich dachte: Denen will sie ihre Häuser schenken? Die merken nicht einmal, dass sie nicht mehr grüßt. Ich habe ein Zimmer für sie gefunden, am Meer. Mit Balkon. Ich wollte, dass sie es gut hat."
+    },
+    {
+     "wer": "ich",
+     "text": "Haben Sie sie gefragt, ob sie ans Meer will?"
+    },
+    "Er macht den Mund auf und wieder zu. Man merkt, dass er sonst schneller ist.",
+    {
+     "wer": "konstantin",
+     "text": "Ich habe sie gefragt, ob sie unterschreibt."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_haufen15",
+   "art": "handgriff",
+   "titel": "Ein Vierteljahr Schnee",
+   "text": [],
+   "hilfen": [
+    "Der Pinsel hilft. Unter dem Schnee liegt noch mehr Schnee."
+   ],
+   "geloest": [
+    "Man kann den Winter lesen wie eine Seite. Man muss nur unten anfangen."
+   ],
+   "gibt": [
+    "f_beutel15",
+    "m_l_haufen15"
+   ],
+   "szene": {
+    "titel": "Ein Vierteljahr Schnee",
+    "auftrag": "Wisch den Schnee weg und merk dir, was wo liegt.",
+    "handgriff": "nahaufnahme",
+    "grund": "schnee",
+    "belag": "schnee",
+    "funde": [
+     {
+      "was": "pulver",
+      "farbe": "b99a6b",
+      "x": 22,
+      "y": 16,
+      "gross": 1.3,
+      "id": "sand",
+      "name": "Ganz oben: Sand",
+      "text": "Vom Streuwagen. Der fuhr am Donnerstag zum letzten Mal."
+     },
+     {
+      "was": "papiere",
+      "x": 70,
+      "y": 26,
+      "gross": 0.8,
+      "sicht": "pinsel",
+      "id": "konfetti",
+      "name": "Darunter: Konfetti",
+      "text": "Bunt und ganz durchgeweicht. Das ist von Fasching, aus dem Februar."
+     },
+     {
+      "was": "kerze",
+      "farbe": "f4f1e8",
+      "x": 34,
+      "y": 44,
+      "gross": 0.8,
+      "sicht": "pinsel",
+      "id": "kreide",
+      "name": "Tiefer: ein Stück Kreide",
+      "text": "Damit schreiben die Sternsinger ihren Segen an die Türen. Das ist am sechsten Januar."
+     },
+     {
+      "was": "pailletten",
+      "x": 72,
+      "y": 56,
+      "gross": 0.9,
+      "sicht": "pinsel",
+      "id": "gold",
+      "name": "Noch tiefer: Gold",
+      "text": "Goldene Luftschlangen, von Silvester."
+     },
+     {
+      "was": "umschlag",
+      "x": 40,
+      "y": 72,
+      "gross": 1.3,
+      "dreh": -6,
+      "sicht": "pinsel",
+      "id": "tuete",
+      "name": "Eine Papiertüte mit Gummiband",
+      "text": "Innen ist sie mit Wachs beschichtet. Der Brief darin ist so trocken wie am ersten Tag."
+     },
+     {
+      "was": "zweig",
+      "x": 70,
+      "y": 84,
+      "gross": 0.9,
+      "sicht": "pinsel",
+      "id": "nadeln",
+      "name": "Ganz unten: Tannennadeln",
+      "text": "Mit einem Rest roter Schleife. Der Adventskranz der Konditorei. Er flog am vierten Advent hinaus."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_plaetze15",
+   "art": "zuordnen",
+   "titel": "Fünf seltsame Plätze",
+   "text": [
+    "Warum lag dieser Brief gerade hier?"
+   ],
+   "hilfen": [
+    "Jette kennt ihren Vater. Und das Schild bei den Stiefeln kann jeder lesen.",
+    "Einer dieser Plätze ist hoch, wegen vier kurzer Beine. Ein anderer ist hoch, wegen vieler kleiner Hände."
+   ],
+   "geloest": [
+    "Kein Wind der Welt kennt diese Straße so gut. Die Briefe sind nicht verloren gegangen. Jemand hat sie hingelegt, jeden einzelnen, mit sehr viel Sorgfalt."
+   ],
+   "gibt": [
+    "f_absicht15"
+   ],
+   "links": [
+    "Für Herrn Tietjen: im Korb vom alten Rad",
+    "Für Nachtschwester Lutz: im linken Stiefel",
+    "Für Herrn Grabowski: oben auf dem Fensterbrett",
+    "Für die Pfützenkinder: unter dem obersten Topf",
+    "Für den Schachklub: hinter dem Schaukasten"
+   ],
+   "rechts": [
+    "Er wirft nie etwas weg, das noch jemand holen könnte.",
+    "Dort darf man vor drei Uhr nicht klingeln.",
+    "Weiter unten wäre der Dackel zuerst da.",
+    "Was in Reichweite liegt, wird dort ein Schiff.",
+    "Dort kommt man erst vorbei, wenn die Partie zu Ende ist."
+   ]
+  },
+  {
+   "id": "r_dienst15",
+   "art": "auswahl",
+   "titel": "Zwischen Tannennadeln und Gold",
+   "text": [
+    "Die Tüte lag über dem Adventskranz und unter den Luftschlangen. Welcher Eintrag passt?"
+   ],
+   "hilfen": [
+    "Der vierte Advent war ein Sonntag. Vorher kann die Tüte nicht dort gelegen haben.",
+    "Bis Neujahr kam niemand mehr durch. Es bleibt nur ein einziger Tag."
+   ],
+   "geloest": [
+    "Montag, der einundzwanzigste Dezember. „Alles zugestellt“, steht da, in ihrer Schrift. Sie hat nicht gelogen. Sie hat nur nicht dazugeschrieben, wohin."
+   ],
+   "gibt": [
+    "f_wann15"
+   ],
+   "loesung": [
+    1
+   ],
+   "optionen": [
+    "Samstag, neunzehnter Dezember: Immel. Alles zugestellt.",
+    "Montag, einundzwanzigster Dezember: Immel. Alles zugestellt.",
+    "Bis Neujahr: Straße gesperrt wegen Schnee. Keine Zustellung.",
+    "Zweite Januarwoche: Vertretung Dombrowsky. Zwei Beschwerden."
+   ]
+  },
+  {
+   "id": "r_wand15",
+   "art": "handgriff",
+   "titel": "Zwei Stimmen hinter der Tapete",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Auf eine Kündigung wartet man keine Antwort. Etwas an diesem Wort im Fenster stimmt nicht."
+   ],
+   "gibt": [
+    "f_wand15"
+   ],
+   "szene": {
+    "titel": "Zwei Stimmen hinter der Tapete",
+    "auftrag": "Folge ihnen mit dem Glas.",
+    "handgriff": "wand",
+    "farbe": "7f8f86",
+    "holz": "4a3c30",
+    "gespraech": [
+     {
+      "wo": [
+       0.25,
+       0.5
+      ],
+      "bis": [
+       0.35,
+       0.45
+      ],
+      "name": "Neffe",
+      "text": "Es hat sich keiner gemeldet, Tante. Zum Dritten.",
+      "wer": "konstantin"
+     },
+     {
+      "wichtig": true,
+      "wo": [
+       0.7,
+       0.6
+      ],
+      "bis": [
+       0.7,
+       0.55
+      ],
+      "name": "Alte Dame",
+      "text": "Elf Briefe, Konstantin. Und nicht eine einzige Antwort.",
+      "wer": "zumbusch"
+     },
+     {
+      "wo": [
+       0.4,
+       0.45
+      ],
+      "bis": [
+       0.55,
+       0.5
+      ],
+      "name": "Neffe",
+      "text": "Das ist doch auch eine.",
+      "wer": "konstantin"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.7,
+      "wo": [
+       0.7,
+       0.55
+      ],
+      "bis": [
+       0.8,
+       0.4
+      ],
+      "name": "Alte Dame",
+      "text": "Ein Nein hätte ich verstanden. Nein ist wenigstens ein Wort.",
+      "wer": "zumbusch"
+     },
+     {
+      "wo": [
+       0.5,
+       0.5
+      ],
+      "bis": [
+       0.3,
+       0.6
+      ],
+      "name": "Neffe",
+      "text": "Um sechs bringe ich dir den Vertrag. Dann hast du Ruhe.",
+      "wer": "konstantin"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.6,
+      "wo": [
+       0.8,
+       0.4
+      ],
+      "bis": [
+       0.6,
+       0.45
+      ],
+      "name": "Alte Dame",
+      "text": "Ruhe habe ich seit Neujahr. Ich kann sie nicht empfehlen.",
+      "wer": "zumbusch"
+     }
+    ],
+    "frage": "Worauf hat Frau Zumbusch den ganzen Winter gewartet?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Darauf, dass ihr jemand antwortet."
+     },
+     {
+      "text": "Darauf, dass endlich alle ausziehen.",
+      "warum": "Dann wäre sie jetzt froh. So klingt niemand, der sich freut."
+     },
+     {
+      "text": "Darauf, dass der Schnee schmilzt.",
+      "warum": "Sie hat gar nicht hinausgesehen. Die Vorhänge sind zu."
+     }
+    ],
+    "id": "r_wand15",
+    "kapitel": "geschichte_15"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_loesch15",
+   "art": "reihe",
+   "titel": "Was die Tinte erzählt",
+   "text": [
+    "Das Gedruckte steht oben. Was kommt danach?"
+   ],
+   "hilfen": [
+    "Das erste Wort kennst du aus jedem Fenster.",
+    "Mit Klopfen hört in dieser Straße alles auf. Es steht ja auch auf dem Schild."
+   ],
+   "geloest": [
+    "„Kündigung kommt nicht in Frage. Nur das Papier war noch gut.“ Du liest es zweimal, und beim zweiten Mal musst du dich setzen. Den ganzen Winter lang lagen hier elf gute Nachrichten unter dem Schnee."
+   ],
+   "gibt": [
+    "f_frage15"
+   ],
+   "teile": [
+    "Kündigung",
+    "kommt nicht in Frage.",
+    "Nur das Papier",
+    "war noch gut.",
+    "Bitte klopfen Sie.",
+    "Bitte laut."
+   ]
+  },
+  {
+   "id": "r_mappe15",
+   "art": "handgriff",
+   "titel": "Seite vier, mit Foto",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Er hat den Brief gelesen, am Dreikönigstag. Und danach hat er gesagt: „Es hat niemand geantwortet.“ Jedes Wort daran ist wahr."
+   ],
+   "gibt": [
+    "f_elfter15"
+   ],
+   "szene": {
+    "titel": "Seite vier, mit Foto",
+    "auftrag": "Schieb beiseite, was darüberliegt.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "8d8472",
+    "funde": [
+     {
+      "was": "umschlag",
+      "x": 54,
+      "y": 52,
+      "gross": 1.5,
+      "dreh": 4,
+      "sicht": "offen",
+      "id": "tuete",
+      "name": "Eine Tüte mit Zahnabdrücken",
+      "text": "„Konditorei Mandel. Guten Morgen!“ Vier kleine Löcher, in zwei Reihen. So trägt nur ein Dackel die Post aus."
+     },
+     {
+      "was": "halbblatt",
+      "x": 24,
+      "y": 68,
+      "gross": 1.1,
+      "dreh": -8,
+      "sicht": "offen",
+      "id": "brief",
+      "name": "Darin: der Brief an Herrn Grabowski",
+      "text": "Er ist aufgeschnitten, sehr sauber, mit einem Brieföffner. Jemand hat neben „Jedem soll die Tür gehören“ ein Fragezeichen gemacht. Und darunter noch eines, kleiner."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "zeitung",
+      "x": 52,
+      "y": 52,
+      "gross": 0.85,
+      "dreh": 5,
+      "lose": true,
+      "ueber": "tuete",
+      "text": "Der Entwurf für den Sommerkatalog. „Straße, komplett, elf Türen. Zustand: bewohnt.“"
+     },
+     {
+      "was": "foto",
+      "x": 78,
+      "y": 28,
+      "gross": 0.9,
+      "dreh": 8,
+      "text": "Er selbst als Kind, zwischen seiner Mutter und Tante Adele. Auf der Rückseite steht: „Zimmer am Meer, mit Balkon. Tante fragen.“ Nur „Zimmer“ ist abgehakt."
+     },
+     {
+      "was": "kruemel",
+      "x": 80,
+      "y": 76,
+      "text": "Bienenstich. Er schmeckt ihm also doch."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_rieke15",
+   "titel": "Eine Runde ohne Post",
+   "text": [
+    "Bleib hinter ihr. Sie soll zu Ende gehen dürfen."
+   ],
+   "hilfen": [
+    "Sie bleibt vor jeder Tür stehen. Bleib dann auch stehen.",
+    "Laternen, Schneehaufen und die Bank geben Deckung."
+   ],
+   "geloest": [
+    "Vor jeder Tür stellt sie beide Füße nebeneinander. Sie sagt etwas, sehr leise. Du glaubst, es ist „Entschuldigung“. Dann geht sie in Nummer neun hinein und lässt die zweite Stufe aus, ohne hinzusehen."
+   ],
+   "gibt": [
+    "f_runde15"
+   ],
+   "gang": {
+    "art": "folgen",
+    "wer": "rieke",
+    "start": "am_postwagen",
+    "schwer": "leicht",
+    "ich": "vor_der_post",
+    "weg": [
+     {
+      "ort": "vor_der_werkstatt",
+      "pause": 2
+     },
+     {
+      "ort": "vor_dem_waschsalon",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "vor_nummer_fuenf",
+      "pause": 3
+     },
+     {
+      "ort": "vor_nummer_sieben",
+      "pause": 2,
+      "umdrehen": true
+     },
+     "vor_nummer_neun"
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "rieke",
+     "text": "Ich gehe nur. Bitte. Ein Mal noch, und dann können Sie alles fragen."
+    }
+   ],
+   "verloren": [
+    "Sie ist schnell. Neun Jahre lang jeden Tag dieselbe Straße, da kennt man jede Pfütze. Du wartest, bis sie wieder am Postwagen steht."
+   ]
+  },
+  {
+   "id": "r_rahmen15",
+   "art": "handgriff",
+   "titel": "So groß war einmal jemand",
+   "text": [],
+   "hilfen": [
+    "Mit dem Pinsel wird aus Staub wieder Schrift."
+   ],
+   "geloest": [
+    "Acht Jahre alt, und dann hört das Messen auf."
+   ],
+   "gibt": [
+    "f_rahmen15"
+   ],
+   "szene": {
+    "titel": "So groß war einmal jemand",
+    "auftrag": "Wisch von unten nach oben.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "belag": "staub",
+    "funde": [
+     {
+      "was": "kratzer",
+      "x": 46,
+      "y": 84,
+      "gross": 0.9,
+      "sicht": "pinsel",
+      "id": "vier",
+      "name": "Eine Kerbe, ganz unten",
+      "text": "„R., vier Jahre. Hat sich auf die Zehen gestellt.“ Die Schrift ist die von Herrn Noack."
+     },
+     {
+      "was": "kratzer",
+      "x": 52,
+      "y": 58,
+      "gross": 0.9,
+      "sicht": "pinsel",
+      "id": "sechs",
+      "name": "Eine Handbreit höher",
+      "text": "„R., sechs Jahre. Liest.“ Unterstrichen, zweimal."
+     },
+     {
+      "was": "kratzer",
+      "x": 48,
+      "y": 34,
+      "gross": 0.9,
+      "sicht": "pinsel",
+      "id": "acht",
+      "name": "Die letzte Kerbe",
+      "text": "„Rieke, acht Jahre. Trägt die Post.“ Darüber ist nur noch glattes Holz."
+     },
+     {
+      "was": "ladenschild",
+      "x": 76,
+      "y": 20,
+      "gross": 0.8,
+      "sicht": "pinsel",
+      "id": "schild",
+      "name": "Ein übermaltes Klingelschild",
+      "text": "Man kann es mit dem Daumen noch lesen: Brehm, dritter Stock."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "spinnwebe",
+      "x": 20,
+      "y": 14,
+      "text": "Hier wohnt auch jemand. Schon lange und ganz ohne Klingel."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rieke15",
+   "art": "handgriff",
+   "titel": "Auf der dritten Stufe",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_damals15",
+    "f_oben15"
+   ],
+   "szene": {
+    "titel": "Auf der dritten Stufe",
+    "auftrag": "Frag sie so, dass sie selbst erzählen kann.",
+    "handgriff": "befragen",
+    "person": "rieke",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "ruhig",
+      "text": "Ich habe nur die Runde zu Ende gemacht. Man lässt eine Runde nicht halb liegen.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "erschrocken",
+        "text": "„Warum die dritte Stufe?“",
+        "antwort": "„Die erste ist kalt, und die zweite knarrt“, sagt sie sofort. Dann hört sie, was sie gesagt hat."
+       },
+       {
+        "gut": 1,
+        "miene": "traurig",
+        "text": "„Sie müssen müde sein.“",
+        "antwort": "„Müde bin ich seit Dezember“, sagt sie. „Aber heute merke ich es.“"
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Warum haben Sie uns nicht gesagt, wer Sie sind?“",
+        "antwort": "„Sie haben gefragt, wo ich sie verloren habe“, sagt sie. „Nach etwas anderem hat keiner gefragt.“"
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Ich war acht. Ich konnte schon alles lesen."
+       },
+       {
+        "miene": "freundlich",
+        "text": "Herr Noack hat gesagt, ich werde einmal einen Meter siebzig."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "An den Brief von damals erinnere ich mich kaum."
+       },
+       {
+        "miene": "freundlich",
+        "text": "In der neuen Wohnung gab es einen Aufzug. Da braucht einen keiner auf der Treppe."
+       }
+      ],
+      "antwort": "„Jedes Wort“, sagt sie. „Ich kann jedes Wort. Es waren ja nicht viele.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 8,
+      "text": "Es hat zweimal geklingelt. Zweimal heißt, es ist etwas Schönes. Ich bin hinuntergerannt …",
+      "zeilen": [
+       "Ist Ihnen auch kalt?",
+       "Die Briefkästen müsste einmal jemand ölen.",
+       "Ich halte Sie bestimmt auf."
+      ],
+      "antwort": "„Ja“, sagt sie höflich. Und dann erzählt sie dir etwas über Briefkästen. Du wartest lieber noch einmal.",
+      "satz": "… und dann habe ich in das Fenster gesehen. Und ich habe ihn selbst hinaufgetragen."
+     }
+    ],
+    "satz": "Sie macht ihre leere Tasche auf. Sie ist gar nicht leer. Im Seitenfach steckt ein halbes Blatt, in einer gewachsten Tüte."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_elf15",
+   "art": "zuordnen",
+   "titel": "Elf Türen in zwanzig Minuten",
+   "text": [
+    "Was bringt wen auf die Straße?"
+   ],
+   "hilfen": [
+    "Der eine misst, der andere repariert, der Dritte geht jedem Antrag nach.",
+    "Wer nachts arbeitet, wacht von einem Geruch am liebsten auf."
+   ],
+   "geloest": [
+    "Milo klingelt, Jette ruft, Paragraf bellt dreimal. Walter und Rieke nehmen die geraden Nummern. Im dritten Stock fängt eine Trompete an, und zwei Türen weiter kommt eine Klavierlehrerin herausgelaufen, weil der Ton zu tief ist."
+   ],
+   "links": [
+    "Frau Mandel",
+    "Herr Tietjen",
+    "Herr Noack",
+    "Herr Grabowski",
+    "Nachtschwester Lutz",
+    "Der Schachklub"
+   ],
+   "rechts": [
+    "„Ihr Ofen piept!“",
+    "Eine Fahrradklingel, die hakt",
+    "„Es schneit wieder!“",
+    "Dreimal Bellen",
+    "Frisches Brot, vor die Tür gehalten",
+    "„Jemand hat den Turm verschoben!“"
+   ]
+  },
+  {
+   "id": "r_glas15",
+   "art": "auswahl",
+   "titel": "Durch eine geschlossene Tür",
+   "text": [
+    "Was soll Rieke sagen?"
+   ],
+   "hilfen": [
+    "Durch eine Tür versteht man keine Sätze. Man versteht nur, wer da steht."
+   ],
+   "geloest": [
+    "„Es ist gleich sechs Uhr abends“, flüstert Rieke. „Ich weiß“, sagst du."
+   ],
+   "gibt": [
+    "m_gesagt15"
+   ],
+   "loesung": [
+    2
+   ],
+   "optionen": [
+    "„Bitte unterschreiben Sie nicht!“",
+    "„Wir sagen alle Ja!“",
+    "„Guten Morgen, Frau Zumbusch.“",
+    "„Es war alles ein Irrtum. Ich kann es erklären.“"
+   ]
+  },
+  {
+   "id": "r_schub15",
+   "art": "handgriff",
+   "titel": "Die zweite Schublade",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Der dritte Streifen. Er kam vor vielen Jahren mit der Post, ohne Absender. Wer ihn bekommt, erkennt ihn sofort, denn es steht der eigene Name darauf."
+   ],
+   "szene": {
+    "titel": "Die zweite Schublade",
+    "auftrag": "Such nach etwas Schmalem mit Zähnen.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "a08c6c",
+    "rahmen": "schublade",
+    "funde": [
+     {
+      "was": "hutschleife",
+      "farbe": "b3423a",
+      "x": 26,
+      "y": 34,
+      "gross": 0.9,
+      "dreh": -10,
+      "sicht": "offen",
+      "id": "band",
+      "name": "Ein rotes Zopfband",
+      "text": "Daran hängt ein Zettel: „Dritte Stufe, Nummer neun. Im April gefunden.“ Es ist sauber aufgewickelt."
+     },
+     {
+      "was": "zettel",
+      "x": 60,
+      "y": 60,
+      "gross": 1.1,
+      "dreh": 6,
+      "sicht": "offen",
+      "id": "streifen",
+      "name": "Ein schmaler Streifen",
+      "text": "An einer Seite hat er kleine Zähne. Er lag ganz unten, unter allem, was noch gut ist."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "papiere",
+      "x": 60,
+      "y": 58,
+      "gross": 1.6,
+      "lose": true,
+      "ueber": "streifen",
+      "text": "Alte Formulare. „Kündigung.“ „Mieterhöhung.“ „Sonstiges.“ Von „Sonstiges“ sind nur noch zwei da."
+     },
+     {
+      "was": "fuellfeder",
+      "x": 82,
+      "y": 26,
+      "gross": 0.9,
+      "text": "Schreibt nicht mehr. Ist aber noch gut."
+     },
+     {
+      "was": "schachtel",
+      "x": 24,
+      "y": 76,
+      "gross": 0.9,
+      "text": "Hundepastillen, Geschmack Leberwurst."
+     }
+    ]
+   },
+   "funde": {
+    "streifen": [
+     "f_streifen15"
+    ]
+   }
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_rahmen15",
+    "f_post15"
+   ],
+   "zeilen": [
+    "Familie Brehm ist verzogen, vor fünfundzwanzig Jahren. Eine davon ist zurückgekommen. Sie heißt jetzt Immel, und sie trägt wieder die Post."
+   ],
+   "gibt": [
+    "f_brehm15"
+   ]
+  },
+  {
+   "aus": [
+    "f_oben15",
+    "f_unten15"
+   ],
+   "zeilen": [
+    "Die obere Hälfte war eine Kündigung. Der ganze Brief war eine Einladung. Dazwischen liegt ein sehr gerader Schnitt."
+   ],
+   "gibt": [
+    "f_ganz15"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_walter15",
+   "text": "Walter hat dich geweckt. Frag ihn, was hier passiert ist und was er in der Tasche hat.",
+   "hilfen": [
+    "Er steht vor der Fahrradwerkstatt."
+   ],
+   "fertig": [
+    "f_elf15",
+    "f_post15"
+   ]
+  },
+  {
+   "id": "z_finden15",
+   "text": "Elf Briefe soll es geben. Such weiter: bei den Stiefeln, beim Schachklub, beim Kindergarten und vor der Konditorei.",
+   "hilfen": [
+    "Die Schneehaufen liegen vor der Werkstatt, vor Nummer sieben und vor der Konditorei.",
+    "Der Schachklub hat einen Schaukasten. Vor dem Kindergarten steht ein Kasten mit Blumentöpfen."
+   ],
+   "wenn": [
+    "f_elf15"
+   ],
+   "fertig": [
+    "ereignis:zehn15"
+   ]
+  },
+  {
+   "id": "z_rieke15",
+   "text": "Rieke Immel sagt, sie hat die Briefe verloren. Sprich mit ihr.",
+   "hilfen": [
+    "Sie sitzt in der Poststelle, in Zelle vier. Man geht durch den Sortierraum."
+   ],
+   "wenn": [
+    "ereignis:zehn15"
+   ],
+   "fertig": [
+    "f_trocken15"
+   ]
+  },
+  {
+   "id": "z_neffe15",
+   "text": "In der Konditorei sitzt der Neffe von Frau Zumbusch. Frag ihn, was er über die Briefe weiß.",
+   "hilfen": [
+    "Konstantin Zumbusch sitzt am Tisch in der Ecke, neben sich einen kleinen Hammer."
+   ],
+   "wenn": [
+    "f_fenster15"
+   ],
+   "fertig": [
+    "f_konst_vorher15"
+   ]
+  },
+  {
+   "id": "z_absicht15",
+   "text": "Hat Rieke die Briefe wirklich verloren? Sieh dir an, wo sie lagen und wann.",
+   "hilfen": [
+    "Die Briefe liegen auf dem Schlitten, mitten auf der Straße. Überleg, warum jeder genau dort lag.",
+    "Vor der Konditorei lag die Tüte zwischen Tannennadeln und Gold. Der Dienstplan hängt in der Poststelle."
+   ],
+   "wenn": [
+    "f_trocken15"
+   ],
+   "fertig": [
+    "f_absicht15",
+    "f_wann15"
+   ]
+  },
+  {
+   "id": "z_gestehen15",
+   "text": "Rieke hat die Briefe hingelegt. Sag ihr, dass du es weißt.",
+   "hilfen": [
+    "Sie sitzt noch in Zelle vier. Frag sie nach dem Montag vor Weihnachten."
+   ],
+   "wenn": [
+    "f_absicht15",
+    "f_wann15"
+   ],
+   "fertig": [
+    "ereignis:gestanden15"
+   ]
+  },
+  {
+   "id": "z_wand15",
+   "text": "Frau Zumbusch öffnet nicht. Aber gerade ist ihr Neffe hineingegangen. Der Waschsalon hat dieselbe Wand.",
+   "hilfen": [
+    "Stell dich im Waschsalon an die Wand zu Nummer fünf."
+   ],
+   "wenn": [
+    "ereignis:hinein15"
+   ],
+   "fertig": [
+    "f_wand15"
+   ]
+  },
+  {
+   "id": "z_loesch15",
+   "text": "Was steht wirklich in den Briefen? Öffnen darf sie nur, wem sie gehören. Aber einer ist nass geworden.",
+   "hilfen": [
+    "Fatma trocknet ihn im Waschsalon."
+   ],
+   "wenn": [
+    "f_wand15"
+   ],
+   "fertig": [
+    "f_frage15"
+   ]
+  },
+  {
+   "id": "z_oeffnen15",
+   "text": "Jemand muss seinen Brief ganz lesen. Such dir jemanden, der sich traut.",
+   "hilfen": [
+    "Zeig Frau Mandel in der Konditorei, was auf dem Löschblatt steht."
+   ],
+   "wenn": [
+    "f_frage15"
+   ],
+   "fertig": [
+    "ereignis:brief15"
+   ]
+  },
+  {
+   "id": "z_elfter15",
+   "text": "Elf Briefe, zehn davon sind da. Wer hat den elften?",
+   "hilfen": [
+    "Vor Nummer sieben sind Pfoten im Eis. Zeig sie Herrn Grabowski.",
+    "An Nummer fünf macht seit Weihnachten der Neffe auf. Sieh dir seine Mappe an.",
+    "Er sitzt am Tisch in der Ecke der Konditorei."
+   ],
+   "wenn": [
+    "ereignis:klopfen15"
+   ],
+   "fertig": [
+    "f_konst15"
+   ]
+  },
+  {
+   "id": "z_weiss15",
+   "text": "Rieke weiß noch nicht, was in den Briefen steht. Bring ihr einen.",
+   "hilfen": [
+    "Sie sitzt in Zelle vier. Zeig ihr den ganzen Brief.",
+    "Wenn sie losgeht, geh ihr leise nach."
+   ],
+   "wenn": [
+    "ereignis:klopfen15"
+   ],
+   "fertig": [
+    "f_runde15"
+   ]
+  },
+  {
+   "id": "z_rahmen15",
+   "text": "Warum gerade dieses Haus? Sieh dich im Treppenhaus von Nummer neun um.",
+   "hilfen": [
+    "Am alten Türrahmen hat früher jemand ein Kind gemessen.",
+    "Herr Noack wohnt seit Ewigkeiten hier. Frag ihn nach Familie Brehm."
+   ],
+   "wenn": [
+    "ereignis:neun15"
+   ],
+   "fertig": [
+    "f_brehm15"
+   ]
+  },
+  {
+   "id": "z_fragen15",
+   "text": "Setz dich zu Rieke auf die Treppe. Frag sie nach damals.",
+   "hilfen": [
+    "Neben ihr auf der dritten Stufe ist noch Platz."
+   ],
+   "wenn": [
+    "f_brehm15"
+   ],
+   "fertig": [
+    "raetsel:r_rieke15"
+   ]
+  },
+  {
+   "id": "z_walter_neun15",
+   "text": "Walter hat etwas für Familie Brehm. Sag ihm, wo sie ist.",
+   "hilfen": [
+    "Er sitzt auf der Wartebank in der Poststelle. Zeig ihm, was am Türrahmen steht."
+   ],
+   "wenn": [
+    "raetsel:r_rieke15"
+   ],
+   "fertig": [
+    "ereignis:annahme15"
+   ]
+  },
+  {
+   "id": "z_elf_leute15",
+   "text": "Bald ist es sechs. Alle elf müssen vor Nummer fünf stehen. Hol sie heraus.",
+   "hilfen": [
+    "Auf der Bank vor Nummer fünf sitzen Milo und Jette und haben einen Plan.",
+    "In dieser Straße hat jeder etwas, bei dem er sofort kommt."
+   ],
+   "wenn": [
+    "ereignis:annahme15"
+   ],
+   "fertig": [
+    "ereignis:elf15"
+   ]
+  },
+  {
+   "id": "z_sagen15",
+   "text": "Rieke soll es versuchen. Aber was sagt man durch eine geschlossene Tür?",
+   "hilfen": [
+    "Es muss etwas sein, das Frau Zumbusch wiedererkennt.",
+    "Herr Noack hat erzählt, was das Mädchen von der dritten Stufe jeden Tag gesagt hat."
+   ],
+   "wenn": [
+    "ereignis:elf15"
+   ],
+   "fertig": [
+    "ereignis:tuer15"
+   ]
+  },
+  {
+   "id": "z_streifen15",
+   "text": "Von wem ist der Schnitt? Sieh in den Sekretär von Frau Zumbusch.",
+   "hilfen": [
+    "Er steht in ihrer Stube. Die zweite Schublade."
+   ],
+   "wenn": [
+    "ereignis:stube15"
+   ],
+   "fertig": [
+    "f_streifen15"
+   ]
+  },
+  {
+   "id": "z_warum15",
+   "text": "Zeig Frau Zumbusch den Streifen. Dann muss sie nicht selbst anfangen.",
+   "hilfen": [
+    "Sie sitzt in ihrer Stube, in dem Sessel mit der Mulde."
+   ],
+   "wenn": [
+    "f_streifen15"
+   ],
+   "fertig": [
+    "f_warum15"
+   ]
+  },
+  {
+   "id": "z_karte15",
+   "text": "In Zelle vier liegt eine Karte, auf der nichts steht. Sieh sie dir an.",
+   "hilfen": [
+    "Am Regal mit dem Unzustellbaren, in der Poststelle hinter dem Sortierraum."
+   ],
+   "wenn": [
+    "m_karte15"
+   ],
+   "fertig": [
+    "f_karte15"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "milchglas_tuer",
+   "fehlt": [
+    "Hinter dem Milchglas brennt Licht. Du klopfst. Du klopfst laut. Das Licht geht aus."
+   ],
+   "zu": [
+    "ereignis:tuer15"
+   ]
+  },
+  {
+   "id": "klingelkiste",
+   "zeilen": [
+    "Du probierst drei Klingeln aus. Die eine klingt nach Sommerferien, die andere nach Mathematik. Bei der dritten schaut Herr Tietjen kurz auf und lächelt."
+   ]
+  },
+  {
+   "id": "sockenkorb",
+   "zeilen": [
+    "Dreiundvierzig einzelne Socken. An jeder steckt ein Zettel mit einem Datum. Jemand hier gibt die Hoffnung nicht auf."
+   ]
+  },
+  {
+   "id": "altes_fernsehen",
+   "zeilen": [
+    "Auf dem Fernsehgerät steht ein Schild: „Bitte nicht reparieren. Es weiß schon alles.“"
+   ]
+  },
+  {
+   "id": "postwaage",
+   "zeilen": [
+    "Du stellst dich darauf. Herr Dombrowsky hebt den Kopf. „Nur Pakete“, sagt er. „Und bitte frankiert.“"
+   ]
+  },
+  {
+   "id": "hoftonne",
+   "zeilen": [
+    "Die Regentonne ist randvoll. Obenauf schwimmt ein Papierschiff mit einer Zahnstocherflagge."
+   ]
+  },
+  {
+   "id": "postschluessel",
+   "zeilen": [
+    "Hinter jedem Schlüssel hängt noch die alte Zellennummer. Zelle neun ist jetzt die Kaffeeküche."
+   ]
+  },
+  {
+   "id": "radschrank",
+   "zeilen": [
+    "Jedes Werkzeug liegt in einem Bett aus altem Schlauch. Ganz hinten schläft ein einzelnes Stützrad."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "zehn15",
+   "zeilen": [
+    "Milo und Jette kommen mit einem Schlitten, auf dem kein Schnee mehr liegt. Auf dem Schlitten liegen sechs Briefe. Du legst deine vier dazu.",
+    {
+     "wer": "milo",
+     "text": "Zehn. Einer fehlt."
+    },
+    {
+     "wer": "jette",
+     "text": "Der von Grabowski."
+    },
+    "Es sind lauter gleiche Umschläge, mit einem Fenster darin. Hinter jedem Fenster steht ein Name aus dieser Straße. Und darunter, bei allen zehn, steht dasselbe Wort.",
+    {
+     "wer": "milo",
+     "text": "Kündigung."
+    },
+    "Eine Weile hört man nur die Dachrinnen.",
+    {
+     "wer": "walter",
+     "text": "Zehn Kündigungen. Da ist mir ja lieber, sie wären weg."
+    }
+   ],
+   "wenn": [
+    "m_l_stiefel15",
+    "m_l_klub15",
+    "m_l_topf15",
+    "m_l_haufen15"
+   ],
+   "gibt": [
+    "f_fenster15"
+   ],
+   "titel": "Zehn",
+   "personen": {
+    "milo": [
+     20.5,
+     10.5
+    ],
+    "jette": "am_kleinen_bach",
+    "walter": "vor_der_post"
+   }
+  },
+  {
+   "id": "gestanden15",
+   "zeilen": [
+    {
+     "wer": "rieke",
+     "text": "Ich verliere nichts. Ich hab in neun Jahren nicht einmal einen Prospekt verloren. Ich habe sie zugestellt. An jede Tür. Der Schnee lag nur dazwischen."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie haben nicht geklingelt."
+    },
+    {
+     "wer": "rieke",
+     "text": "Man darf keine Briefe behalten. Das wäre Diebstahl. Man muss sie hinbringen. Aber wann jemand sie findet, das steht nirgends."
+    },
+    {
+     "wer": "rieke",
+     "text": "Im Nachtradio haben sie gesagt, es bleibt weiß bis in den März. Da hab ich gedacht: Dann haben sie wenigstens noch den Winter."
+    },
+    "In der Tür steht Walter. Er hat die Mütze in der Hand.",
+    {
+     "wer": "walter",
+     "text": "Wer was liegen lässt, weil er weiß, was drinsteht, der ist bald auch so einer mit Schere."
+    },
+    {
+     "wer": "rieke",
+     "text": "Ich habe nichts abgeschnitten."
+    },
+    {
+     "wer": "walter",
+     "text": "Nein. Zugedeckt."
+    },
+    "Er sagt es nicht böse. Er sagt es, als wäre ihm kalt. Dann geht er wieder hinaus und macht die Tür sehr leise zu.",
+    {
+     "wer": "ich",
+     "text": "Wissen Sie denn, was drinsteht?"
+    },
+    {
+     "wer": "rieke",
+     "text": "Ich weiß, was im Fenster steht. Mehr lese ich nie. Mehr braucht man auch nicht, wenn es dieses Wort ist."
+    }
+   ],
+   "wenn": [
+    "m_gestanden15"
+   ],
+   "titel": "Zugestellt",
+   "personen": {
+    "walter": "auf_der_postbank"
+   }
+  },
+  {
+   "id": "hinein15",
+   "zeilen": [
+    "Draußen geht Konstantin Zumbusch über die Straße, die Mappe unter dem Arm. Er klopft nicht an Nummer fünf. Er hat einen Schlüssel.",
+    "Alle Dachrinnen tropfen, und alle Fenster sind zu. Hinter jedem liegt ein Brief, den niemand aufmacht."
+   ],
+   "wenn": [
+    "ereignis:gestanden15",
+    "f_konst_vorher15"
+   ],
+   "titel": "Ein Schlüssel",
+   "personen": {
+    "konstantin": null
+   }
+  },
+  {
+   "id": "zurueck15",
+   "zeilen": [
+    "Nebenan fällt die Tür ins Schloss. Konstantin Zumbusch geht zurück in die Konditorei. Er sieht auf die Uhr, wie man auf ein Thermometer sieht."
+   ],
+   "wenn": [
+    "f_wand15"
+   ],
+   "titel": "Wieder auf der Straße",
+   "personen": {
+    "konstantin": "am_ecktisch"
+   }
+  },
+  {
+   "id": "brief15",
+   "zeilen": [
+    "Das Kuchenmesser geht durch den Umschlag wie durch Baiser. Frau Mandel liest laut. Beim dritten Satz kommt Herr Tietjen herein, beim fünften die anderen.",
+    {
+     "wer": "mandel",
+     "text": "„Kündigung kommt nicht in Frage. Nur das Papier war noch gut.“"
+    },
+    {
+     "wer": "mandel",
+     "text": "„Ich bin vierundachtzig, und mein Neffe sagt, ich soll die Straße ordnen. Also ordne ich. Jedem soll die Tür gehören, hinter der er wohnt.“"
+    },
+    {
+     "wer": "mandel",
+     "text": "„Es kostet eine Tasse Kaffee, alle elf Tage, reihum. Kommen Sie bis Frühlingsanfang, sechs Uhr, und sagen Sie Ja. Wenn niemand kommt, dann verstehe ich das auch.“"
+    },
+    "Sie lässt das Blatt sinken. Es ist so still, dass man den Bienenstich hört.",
+    {
+     "wer": "noack",
+     "text": "Heute ist Frühlingsanfang."
+    },
+    {
+     "wer": "jette",
+     "text": "Papa. Sie hat gedacht, wir wollen nicht."
+    },
+    "Herr Tietjen nimmt die Mütze ab. Er denkt an eine Luftpumpe, das sieht man."
+   ],
+   "wenn": [
+    "m_oeffnet15"
+   ],
+   "gibt": [
+    "f_brief15"
+   ],
+   "titel": "Einmal ganz",
+   "zu": "vor_der_kuchentheke",
+   "personen": {
+    "tietjen": "konditoreimitte",
+    "jette": "vor_nummer_sieben",
+    "noack": "vor_der_konditorei",
+    "grabowski": "am_kindergarten",
+    "milo": "am_kuchenhaufen"
+   }
+  },
+  {
+   "id": "klopfen15",
+   "zeilen": [
+    "Sie laufen alle gleichzeitig los. Vor dem Milchglas wird es eng. Herr Noack klopft, Frau Mandel klopft, Herr Tietjen klopft mit einem Schraubenschlüssel.",
+    "Innen geht das Licht aus.",
+    {
+     "wer": "grabowski",
+     "text": "Das ist eine Antwort. Wenn auch keine schöne."
+    },
+    {
+     "wer": "milo",
+     "text": "Sie denkt, wir sind wütend. Ich würde auch nicht aufmachen, wenn alle gleichzeitig klopfen."
+    },
+    "Es ist halb drei. Die Dachrinnen tropfen, als würden sie mitzählen."
+   ],
+   "wenn": [
+    "ereignis:brief15"
+   ],
+   "titel": "Bitte laut",
+   "zu": "vor_nummer_fuenf",
+   "personen": {
+    "tietjen": "am_montagestaender",
+    "noack": [
+     36.5,
+     10.5
+    ],
+    "grabowski": "am_haufen_sieben",
+    "jette": "am_kleinen_bach",
+    "milo": "am_kuchenhaufen"
+   }
+  },
+  {
+   "id": "geht15",
+   "zeilen": [
+    "Rieke Immel liest den Brief so, wie man eine Treppe im Dunkeln hinuntergeht. Bei „kommt nicht in Frage“ bleibt sie stehen.",
+    "Sie legt den Daumen unter das erste Wort, genau dort, wo das Fenster aufhört. Sie nimmt den Daumen weg. Sie legt ihn wieder hin.",
+    {
+     "wer": "rieke",
+     "text": "Einen Fingerbreit. Ich habe elf Leuten den ganzen Winter weggenommen, wegen einem Fingerbreit."
+    },
+    "Sie steht auf und hängt sich die leere Tasche um. Zum ersten Mal heute geht sie durch die offene Tür.",
+    {
+     "wer": "rieke",
+     "text": "Ich muss noch eine Runde gehen."
+    }
+   ],
+   "wenn": [
+    "m_liest15"
+   ],
+   "titel": "Einen Fingerbreit",
+   "personen": {
+    "rieke": "am_postwagen"
+   }
+  },
+  {
+   "id": "neun15",
+   "zeilen": [
+    "Die Haustür fällt langsam zu. Durch den Spalt siehst du sie auf der dritten Stufe sitzen, die Tasche auf den Knien."
+   ],
+   "wenn": [
+    "raetsel:l_rieke15"
+   ],
+   "titel": "Nummer neun",
+   "personen": {
+    "rieke": "treppe_mitte_neun"
+   }
+  },
+  {
+   "id": "annahme15",
+   "zeilen": [
+    "Vor Nummer neun setzt Walter die Mütze auf. Dann klingelt er. Einmal. Und noch einmal.",
+    {
+     "wer": "walter",
+     "text": "Familie Brehm?"
+    },
+    "Drinnen knarrt die zweite Stufe.",
+    {
+     "wer": "rieke",
+     "text": "Ja."
+    },
+    {
+     "wer": "walter",
+     "text": "Ich bringe Ihnen den Rest."
+    },
+    "Sie nimmt den halben Brief, aber sie sieht ihn nicht an. Sie sieht Walter ins Gesicht. Es fällt ihr schwer. Sie tut es trotzdem.",
+    {
+     "wer": "walter",
+     "text": "Das war ich. Damals. So ein netter Umschlag, dachte ich, und klingel zweimal. Du hast ihn mir aus der Hand genommen. „Danke, Herr Briefträger.“ Und ich bin weitergegangen. Ich hatte noch die halbe Straße."
+    },
+    {
+     "wer": "rieke",
+     "text": "Ich weiß. Ich habe Sie am ersten Tag wiedererkannt. An der Klingel."
+    },
+    {
+     "wer": "walter",
+     "text": "Neun Jahre! Warum hast du nichts gesagt?"
+    },
+    {
+     "wer": "rieke",
+     "text": "Sie waren so stolz, dass ich schon jeden Hund kannte."
+    },
+    "Walter lacht, und mittendrin hört es auf, Lachen zu sein. Rieke liest. Sie liest über das Fenster hinaus, bis ganz nach unten."
+   ],
+   "wenn": [
+    "m_walter_weiss15"
+   ],
+   "gibt": [
+    "f_unten15"
+   ],
+   "titel": "Zweimal",
+   "zu": "vor_nummer_neun"
+  },
+  {
+   "id": "elf15",
+   "zeilen": [
+    "Sie stehen alle auf der Straße, zum ersten Mal seit Dezember. Der Schachklub hat das Brett mitgebracht. Eine Nachtschwester kaut Brot und trägt nur einen Stiefel. Zwanzig Pfützenkinder halten sich an einem Seil.",
+    "Das Milchglas ist dunkel. Um sechs kommt der Vertrag.",
+    {
+     "wer": "tietjen",
+     "text": "Und wer klopft?"
+    },
+    "Niemand will. Alle haben heute schon einmal geklopft.",
+    {
+     "wer": "grabowski",
+     "text": "Man müsste etwas sagen, das sie nicht für einen Vorwurf hält."
+    },
+    "Rieke Immel steht ganz hinten, den Brief in der Hand, den ganzen."
+   ],
+   "wenn": [
+    "raetsel:r_elf15"
+   ],
+   "titel": "Zehn vor sechs",
+   "zeit": "abend",
+   "zu": "am_kleinen_bach",
+   "personen": {
+    "rieke": "vor_nummer_fuenf",
+    "walter": [
+     22.5,
+     9.5
+    ],
+    "mandel": [
+     24.5,
+     9.5
+    ],
+    "tietjen": [
+     20.5,
+     10.5
+    ],
+    "noack": [
+     25.5,
+     10.5
+    ],
+    "grabowski": [
+     27.5,
+     9.5
+    ],
+    "jette": [
+     18.5,
+     9.5
+    ],
+    "milo": [
+     17.5,
+     10.5
+    ],
+    "fatma": [
+     22.5,
+     11.5
+    ],
+    "marlies": [
+     19.5,
+     11.5
+    ],
+    "enzo": [
+     17.5,
+     11.5
+    ],
+    "konstantin": [
+     26.5,
+     11.5
+    ],
+    "dombrowsky": [
+     15.5,
+     10.5
+    ]
+   }
+  },
+  {
+   "id": "tuer15",
+   "zeilen": [
+    "Rieke stellt beide Füße nebeneinander, genau vor das Glas.",
+    {
+     "wer": "rieke",
+     "text": "Guten Morgen, Frau Zumbusch."
+    },
+    "Nichts. Sogar die Dachrinnen warten. Dann geht drinnen das Licht an.",
+    {
+     "wer": "zumbusch",
+     "text": "Lauter."
+    },
+    {
+     "wer": "rieke",
+     "text": "Guten Morgen, Frau Zumbusch!"
+    },
+    "Eine Kette rasselt. Die Tür geht auf, gerade so breit wie ein Gesicht.",
+    {
+     "wer": "zumbusch",
+     "text": "Du hast die Zöpfe abgeschnitten."
+    },
+    {
+     "wer": "rieke",
+     "text": "Ja."
+    },
+    {
+     "wer": "zumbusch",
+     "text": "Guten Morgen, Kind. Du kommst spät heute."
+    },
+    "Dann sieht sie, wer dahintersteht. Sie sieht sie alle der Reihe nach an, und jeder hält einen Brief in der Hand.",
+    {
+     "wer": "mandel",
+     "text": "Ja."
+    },
+    {
+     "wer": "tietjen",
+     "text": "Ja. Und ich hab einen Stuhl."
+    },
+    {
+     "wer": "noack",
+     "text": "Ja. Null Zentimeter."
+    },
+    {
+     "wer": "grabowski",
+     "text": "Ja. Ohne Einschränkung."
+    },
+    {
+     "wer": "jette",
+     "text": "Jo."
+    },
+    "Es dauert eine Weile, bis elf Leute Ja gesagt haben. Am längsten braucht der Schachklub, weil Schwarz erst Weiß fragen muss.",
+    {
+     "wer": "zumbusch",
+     "text": "Ihr habt drei Monate gebraucht."
+    },
+    {
+     "wer": "walter",
+     "text": "Die Post war langsam."
+    }
+   ],
+   "wenn": [
+    "m_gesagt15"
+   ],
+   "titel": "Guten Morgen",
+   "personen": {
+    "zumbusch": [
+     23.5,
+     8.5
+    ],
+    "rieke": [
+     24.5,
+     8.5
+    ]
+   }
+  },
+  {
+   "id": "wahl15",
+   "zeilen": [
+    "Frau Zumbusch hält einen der Umschläge gegen das Licht. Das Papier ist wellig, und auf der Tüte steht „Guten Morgen!“.",
+    {
+     "wer": "zumbusch",
+     "text": "Im Schnee? Wer legt denn meine Briefe in den Schnee?"
+    },
+    "Auf einmal sehen alle in den kleinen Bach. Nur Rieke sieht dich an."
+   ],
+   "wenn": [
+    "ereignis:tuer15"
+   ],
+   "titel": "Wer war das?",
+   "wahl": {
+    "frage": "Was sagst du?",
+    "optionen": [
+     {
+      "id": "selbst",
+      "text": "Nichts. Rieke kann das selbst sagen.",
+      "zeilen": [
+       "Du siehst sie nur an und nickst. Sie holt Luft.",
+       {
+        "wer": "rieke",
+        "text": "Ich. Ich habe das Wort im Fenster gesehen und nicht weitergelesen. Ich wollte, dass keiner im Winter gehen muss."
+       },
+       {
+        "wer": "zumbusch",
+        "text": "Und ich wollte ein altes Formular aufbrauchen. Da haben wir ja beide schön gespart."
+       }
+      ],
+      "gibt": [
+       "g_zb_rieke_selbst"
+      ]
+     },
+     {
+      "id": "winter",
+      "text": "„Der Winter.“",
+      "zeilen": [
+       {
+        "wer": "zumbusch",
+        "text": "Der Winter nimmt keine Brötchentüten."
+       },
+       "Sie sieht Rieke an, sehr lange. Dann faltet sie die Tüte zusammen und steckt sie in ihre Schürze.",
+       {
+        "wer": "zumbusch",
+        "text": "Gut. Dann war es der Winter. Sagt ihm, er hat sehr ordentlich gearbeitet."
+       }
+      ],
+      "gibt": [
+       "g_zb_rieke_winter"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sechs15",
+   "zeilen": [
+    "Die Kirchturmuhr schlägt. Konstantin Zumbusch steht am Rand, den Vertrag unter dem Arm. Er kommt nicht näher.",
+    {
+     "wer": "konstantin",
+     "text": "Tante Adele. Ich habe dir seit Januar etwas nicht gesagt."
+    },
+    "Er sagt es ohne Hammer. Er braucht vier Sätze, und keiner davon ist glatt.",
+    {
+     "wer": "zumbusch",
+     "text": "Du hättest mich fragen können."
+    },
+    {
+     "wer": "konstantin",
+     "text": "Willst du ans Meer?"
+    },
+    {
+     "wer": "zumbusch",
+     "text": "Um Himmels willen. Ich vertrage keinen Fisch. Aber alle elf Tage ist bei mir ein Loch im Plan, da fängt es wieder von vorn an. Da könntest du kommen."
+    },
+    "Er sieht den Vertrag an. Jette nimmt ihn ihm aus der Hand und fängt an zu falten."
+   ],
+   "wenn": [
+    "ereignis:wahl15"
+   ],
+   "titel": "Sechs Uhr"
+  },
+  {
+   "id": "formular_selbst15",
+   "zeilen": [
+    "Herr Dombrowsky hält sein Formular auf einer Mülltonne fest. Der Wagen wartet mit laufendem Motor.",
+    {
+     "wer": "dombrowsky",
+     "text": "Grund der Verspätung. Ich nehme „Sonstiges“. Und in die Zeile schreibe ich … Wie schreibt man „Fürsorge“?"
+    },
+    {
+     "wer": "walter",
+     "text": "Mit einer Ermahnung dran. Die geb ich ihr selbst. Montags um sieben, bei mir auf der Runde. Grundkurs Klingeln."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs15",
+    "g_zb_rieke_selbst"
+   ],
+   "titel": "Das Kästchen"
+  },
+  {
+   "id": "formular_winter15",
+   "zeilen": [
+    "Herr Dombrowsky hält sein Formular auf einer Mülltonne fest. Der Wagen wartet mit laufendem Motor.",
+    {
+     "wer": "dombrowsky",
+     "text": "Grund der Verspätung: Witterung. Das ist nicht falsch. Es lag wirklich sehr viel Schnee."
+    },
+    "Rieke Immel nimmt ihm den Stift aus der Hand und schreibt etwas darunter. Er liest es, bis zum letzten Punkt.",
+    {
+     "wer": "dombrowsky",
+     "text": "„Ich wollte nicht, dass jemand gehen muss. Rieke Immel, geborene Brehm.“ Das passt nicht in das Kästchen. Ich lasse es trotzdem stehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechs15",
+    "g_zb_rieke_winter"
+   ],
+   "titel": "Das Kästchen"
+  },
+  {
+   "id": "stube15",
+   "zeilen": [
+    "In Nummer fünf brennt jetzt überall Licht. Frau Mandel trägt einen ganzen Kuchen herein und setzt sich als Erste hin.",
+    "Rieke Immel hält ihre beiden Hälften aneinander. An der rechten Seite sind kleine Löcher.",
+    {
+     "wer": "rieke",
+     "text": "Geschrieben haben Sie ihn. Das weiß ich jetzt. Aber von wem ist der Schnitt?"
+    },
+    "Es wird still in der Stube. Frau Zumbusch sieht den Sekretär an und dann wieder weg.",
+    {
+     "wer": "zumbusch",
+     "text": "Zweite Schublade. Holen Sie ihn. Ich habe da seit Jahren nicht mehr hineingesehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:formular_selbst15|ereignis:formular_winter15"
+   ],
+   "titel": "Zwölf Tassen",
+   "zu": "im_flur_fuenf",
+   "personen": {
+    "zumbusch": "am_alten_sessel",
+    "rieke": "am_neuen_sessel",
+    "mandel": [
+     30.5,
+     3.5
+    ],
+    "konstantin": "am_stubenfenster",
+    "tietjen": "im_flur_fuenf",
+    "noack": [
+     22.5,
+     3.5
+    ],
+    "grabowski": [
+     24.5,
+     5.5
+    ],
+    "jette": "am_kleinen_bach",
+    "milo": [
+     20.5,
+     10.5
+    ],
+    "walter": "hinter_dem_milchglas",
+    "fatma": [
+     28.5,
+     5.5
+    ],
+    "marlies": "bank_fuenf",
+    "enzo": [
+     22.5,
+     9.5
+    ],
+    "dombrowsky": "vor_der_post"
+   }
+  },
+  {
+   "id": "schluss15",
+   "zeilen": [
+    "Es ist dunkel geworden. Der kleine Bach glitzert unter den Laternen. Aus Nummer fünf hört man sehr viele Tassen und eine Trompete, die sich Mühe gibt.",
+    "Frau Brenner kommt die Straße herunter, den Kragen hochgeschlagen. Milo kniet am Bach und lässt das Schiff los.",
+    {
+     "wer": "milo",
+     "text": "Mama! Guck! Das ist die „Frieda“!"
+    },
+    "Sie bleibt stehen. Das Papierschiff fährt an ihren Schuhen vorbei, ziemlich schnell, in Richtung Fluss.",
+    "Walter nimmt die Mütze ab. Er hält ihr die Karte hin, mit beiden Händen.",
+    {
+     "wer": "walter",
+     "text": "Frau Brenner? Die lag in Zelle vier. Die Hausnummer war weg."
+    },
+    "Sie sieht den Hafen an. Sie dreht die Karte nicht um. Sie steckt sie in die Manteltasche und lässt die Hand darin.",
+    {
+     "wer": "brenner",
+     "text": "Danke, Walter."
+    },
+    {
+     "wer": "milo",
+     "text": "Was ist das?"
+    },
+    {
+     "wer": "brenner",
+     "text": "Eine Karte."
+    },
+    "Sie gehen nach Hause, sie in der Mitte und er auf dem Bordstein. Walter sieht ihnen nach, bis man nur noch die Gummistiefel hört.",
+    {
+     "wer": "walter",
+     "text": "Vierzig Jahre. Jeder fragt mich, von wem. Jeder. Immer als Erstes."
+    },
+    {
+     "wer": "ich",
+     "text": "Und sie hat nicht gefragt."
+    },
+    {
+     "wer": "walter",
+     "text": "Nein."
+    },
+    "Aus der letzten Dachrinne fällt ein Tropfen. Dann ist es Frühling."
+   ],
+   "wenn": [
+    "f_karte15"
+   ],
+   "titel": "Von wem?",
+   "zeit": "nacht",
+   "zu": "vor_nummer_fuenf",
+   "personen": {
+    "brenner": "am_schachklub",
+    "walter": [
+     22.5,
+     9.5
+    ]
+   }
+  }
+ ]
+}

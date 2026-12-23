@@ -1,0 +1,2073 @@
+// Zweites Buch, dritter Monat. Der erste Frühlingstag in der Brückenstraße. Elf Briefe tauen auf, und auf jedem steht im Fenster dasselbe Wort.
+@kapitel minuten=85 start=strassenmitte_bruecke zeit=tag trocken akte=brueckenstrasse ende=ereignis:schluss15 braucht=f_vierte13,b1_streifen nimmt=f_frieda14
+# Was der Schnee zugedeckt hat
+= What the snow covered up
+* Es taut in der Brückenstraße. Unter dem Schnee liegen elf Briefe, und niemand will sie öffnen.
+= It is thawing in Bridge Street. Under the snow lie eleven letters, and nobody wants to open them.
+
+@vorspann
+Um zwanzig vor sieben klingelt das Telefon. Es ist Walter, und er flüstert. „Komm in die Brückenstraße“, sagt er. „Und zieh Stiefel an. Hier taut die Post auf.“
+= At twenty to seven the telephone rings. It is Walter, and he is whispering. “Come to Bridge Street,” he says. “And put your boots on. The post is thawing out down here.”
+Heute ist Frühlingsanfang. Man hört es, bevor man es sieht. Es tropft aus jeder Dachrinne, und jede hat einen anderen Takt.
+= Today is the first day of spring. You hear it before you see it. Every gutter is dripping, and each one keeps its own time.
+Die Brückenstraße ist kurz und schmal. Vor langer Zeit war hier einmal eine Detektei. Ihr Schild hängt noch an Nummer fünf, weil es nie jemand abgeschraubt hat: „Bitte klopfen. Bitte laut.“
+= Bridge Street is short and narrow. Long ago there was a detective agency here. Its sign still hangs on number five, because nobody ever took it down: “Please knock. Please knock loudly.”
+Drei Monate lang lag hier Schnee, so hoch wie ein Stuhl. Jetzt geht er. Und er gibt zurück, was man ihm anvertraut hat.
+= For three months the snow lay here as high as a chair. Now it is going. And it is giving back what it was trusted with.
+
+@abspann
+Am Montag steht auf dem Klingelbrett von Nummer fünf ein neuer Zettel. „Heute: Nummer eins, Tietjen. Morgen: Nummer eins, oben, nach drei Uhr.“ So geht es weiter bis elf, und dann wieder von vorn.
+= On Monday there is a new note on the bell board of number five. “Today: number one, Tietjen. Tomorrow: number one, upstairs, after three o’clock.” It goes on like that up to eleven, and then starts all over again.
+Das alte Schild hat jemand geputzt. „Bitte klopfen“, steht jetzt noch darauf. Das andere hat Frau Zumbusch überklebt. Sie hört auf einmal ganz gut.
+= Somebody has polished the old sign. “Please knock,” is all it says now. Mrs. Zumbusch has pasted over the rest. All of a sudden she hears quite well.
+Rieke Immel trägt weiter aus. Bei Briefen mit Fenster klingelt sie zweimal. Dann wartet sie, bis jemand zu Ende gelesen hat.
+= Rieke Immel is still delivering. When a letter has a window, she rings twice. Then she waits until somebody has read to the end.
+Und eine Postkarte ist angekommen, auf der nichts steht. Das war die einzige an diesem Tag, bei der niemand gefragt hat, von wem.
+= And a postcard has arrived with nothing written on it. It was the only thing delivered that day about which nobody asked who it was from.
+
+// ------------------------------------------------------------- Personen
+@neu rieke coat=#d9a92c skin=#f0c8a6 hair=#7a3f22 hat=none build=slim outfit=suit gender=w
+# Rieke Immel
+= Rieke Immel
+* Trägt die Brückenstraße aus
+= Delivers to Bridge Street
+@neu dombrowsky coat=#3e4c59 skin=#d9a27c hair=#2b2320 hat=none build=slim outfit=suit gender=m
+# Herr Dombrowsky
+= Mr. Dombrowsky
+* Leitet die Poststelle, seit vier Monaten
+= Has run the post office for four months
+@neu tietjen coat=#3f6b5a skin=#e8bf9c hair=#4a3626 hat=cap build=broad outfit=suit gender=m
+# Herr Tietjen
+= Mr. Tietjen
+* Repariert Fahrräder und wirft nichts weg
+= Repairs bicycles and throws nothing away
+@neu jette coat=#c2572b skin=#efc8a8 hair=#4a3626 hat=none build=small outfit=suit gender=w
+# Jette
+= Jette
+* Zwölf. Hat den besseren Schlitten
+= Twelve. Owns the better sledge
+@neu noack coat=#5b6f8a skin=#ecc6a6 hair=#d8d6d0 hat=cap build=slim outfit=suit gender=m
+# Herr Noack
+= Mr. Noack
+* Misst jeden Morgen den Schnee
+= Measures the snow every morning
+@neu grabowski coat=#4a4038 skin=#e6bd9b hair=#e6e2da hat=beret build=tall outfit=suit gender=m
+# Herr Grabowski
+= Mr. Grabowski
+* War Richter. Der Dackel heißt Paragraf
+= Used to be a judge. The dachshund is called Paragraph
+@neu mandel coat=#e8d9c0 skin=#f0c9a8 hair=#a35a2a hat=bun build=broad outfit=dress gender=w
+# Frau Mandel
+= Mrs. Mandel
+* Neun Sorten Kuchen, eine Meinung
+= Nine kinds of cake, one opinion
+@neu konstantin coat=#5a2338 skin=#eac6a8 hair=#6f6a63 hat=none build=tall outfit=suit gender=m
+# Konstantin Zumbusch
+= Konstantin Zumbusch
+* Auktionator und Neffe
+= Auctioneer and nephew
+@neu zumbusch coat=#6d7f5a skin=#ecd0bb hair=#f0eee8 hat=bun build=small outfit=dress gender=w
+# Frau Zumbusch
+= Mrs. Zumbusch
+* Vierundachtzig. Ihr gehört die Straße
+= Eighty-four. She owns the street
+@neu brenner coat=#8a4b57 skin=#efcdb4 hair=#5b3a22 hat=none build=slim outfit=dress gender=w
+# Frau Brenner
+= Mrs. Brenner
+* Milos Mutter, kommt vom Dienst
+= Milo’s mother, on her way home from work
+
+@personen walter=vor_der_werkstatt milo=am_kleinen_bach jette=am_alten_rad tietjen=an_der_radbank fatma=an_den_trocknern noack=vor_nummer_neun grabowski=vor_nummer_sieben mandel=hinter_der_kuchentheke marlies=am_kuchenfenster enzo=am_runden_tisch konstantin=am_ecktisch dombrowsky=hinter_dem_postschalter rieke=in_der_zelle
+
+// ------------------------------------------------------------- Türen und Möbel
+@ding milchglas_tuer zu=ereignis:tuer15
+! Hinter dem Milchglas brennt Licht. Du klopfst. Du klopfst laut. Das Licht geht aus.
+= There is a light on behind the frosted glass. You knock. You knock loudly. The light goes out.
+@ding klingelkiste
+Du probierst drei Klingeln aus. Die eine klingt nach Sommerferien, die andere nach Mathematik. Bei der dritten schaut Herr Tietjen kurz auf und lächelt.
+= You try out three bells. One sounds like the summer holidays, the next like maths. At the third Mr. Tietjen looks up for a moment and smiles.
+@ding sockenkorb
+Dreiundvierzig einzelne Socken. An jeder steckt ein Zettel mit einem Datum. Jemand hier gibt die Hoffnung nicht auf.
+= Forty-three single socks. Each has a note with a date pinned to it. Somebody here isn’t giving up hope.
+@ding altes_fernsehen
+Auf dem Fernsehgerät steht ein Schild: „Bitte nicht reparieren. Es weiß schon alles.“
+= There is a sign on top of the television set: “Please do not repair. It knows everything already.”
+@ding postwaage
+Du stellst dich darauf. Herr Dombrowsky hebt den Kopf. „Nur Pakete“, sagt er. „Und bitte frankiert.“
+= You step onto it. Mr. Dombrowsky raises his head. “Parcels only,” he says. “And stamped, please.”
+@ding hoftonne
+Die Regentonne ist randvoll. Obenauf schwimmt ein Papierschiff mit einer Zahnstocherflagge.
+= The rain barrel is full to the brim. A paper boat is floating on top, flying a toothpick flag.
+@ding postschluessel
+Hinter jedem Schlüssel hängt noch die alte Zellennummer. Zelle neun ist jetzt die Kaffeeküche.
+= Behind every key the old cell number is still hanging. Cell nine is now the coffee kitchen.
+@ding radschrank
+Jedes Werkzeug liegt in einem Bett aus altem Schlauch. Ganz hinten schläft ein einzelnes Stützrad.
+= Every tool lies in a bed made of old inner tube. Right at the back a single stabiliser wheel is asleep.
+
+// ============================================================= Erster Akt: Elf Briefe
+@ziel z_walter15 fertig=f_elf15,f_post15
+# Walter hat dich geweckt. Frag ihn, was hier passiert ist und was er in der Tasche hat.
+= Walter got you out of bed. Ask him what has happened here and what he has in his bag.
+? Er steht vor der Fahrradwerkstatt.
+= He is standing outside the bicycle workshop.
+@gespraech walter wenn=!ereignis:zehn15
+Walter hält einen Brief in beiden Händen, so wie man einen Vogel hält, der gegen eine Scheibe geflogen ist.
+= Walter is holding a letter in both hands, the way you hold a bird that has flown into a window.
+walter: Lag im Korb von dem alten Rad da. Unter dem Schnee! Gestempelt am neunzehnten Dezember. Vom Briefkasten bis hierher sind es vierzig Schritte. Er hat drei Monate gebraucht.
+= It was in the basket of that old bike. Under the snow! Postmarked the nineteenth of December. From the letter box to here is forty steps. It took three months.
++thema rieke_w15 gibt=f_elf15
+# Wer trägt hier die Post aus?
+= Who delivers the post here?
+walter: Rieke. Rieke Immel. Das war mal mein Bezirk, und ich hab sie angelernt. Ein Jahr lang ist sie neben mir hergelaufen. Danach bin ich neben ihr hergelaufen. Die verliert nichts. Die hat mal einen Knopf zugestellt.
+= Rieke. Rieke Immel. This used to be my round, and I trained her. For a year she walked along beside me. After that I walked along beside her. She doesn’t lose things. She once delivered a button.
+walter: Und jetzt sitzt sie drüben in der Poststelle und sagt, sie war’s. Sie hat sie verloren. Alle elf.
+= And now she’s sitting over there in the post office and saying it was her. She lost them. All eleven.
+ich: Wie viele habt ihr denn schon gefunden?
+= How many have you found so far?
+Walter sieht den Brief an. Dann sieht er dich an.
+= Walter looks at the letter. Then he looks at you.
+walter: Drei.
+= Three.
++thema post_w15 gibt=f_post15
+# Und was hast du da in der Tasche?
+= And what have you got in that bag?
+walter: Deswegen bin ich eigentlich hier. Buch vierundsiebzig, elfter Eintrag. Familie Brehm, Brückenstraße neun, dritter Stock. Und am Rand wieder die kleinen Löcher.
+= That’s why I’m really here. Book seventy-four, eleventh entry. The Brehm family, nine Bridge Street, third floor. And those little holes along the edge again.
+walter: Aber da oben wohnt keine Familie Brehm. Da wohnen die Petrovics, mit drei Kindern und einer Trompete. Verzogen, sagen sie. Schon lange. Und keiner weiß, wohin.
+= But there isn’t any Brehm family up there. It’s the Petrovics, with three children and a trumpet. Moved away, they say. Long ago. And nobody knows where to.
++thema ernst15 wenn=f_elf15
+# Du glaubst ihr nicht.
+= You don’t believe her.
+walter: Man kann einen verlieren. Den bläst der Wind weg, und du rennst hinterher. Aber elf? Da muss man sich schon anstrengen.
+= You can lose one. The wind takes it, and you run after it. But eleven? For that you’d have to make an effort.
++nichts
+walter: Hinten nachsehen. Steht da ein Absender drauf?
+= Look at the back. Is there a sender on it?
+@fakt f_elf15 aussage
+# „Alle elf“
+= “All eleven”
+Rieke Immel, die Briefträgerin, sagt, sie habe elf Briefe verloren. Gefunden waren da erst drei. Woher weiß sie, wie viele es sind?
+= Rieke Immel, the postwoman, says she lost eleven letters. At that point only three had been found. How does she know how many there are?
+@fakt f_post15 schrift
+# Ein halber Brief für Familie Brehm
+= Half a letter for the Brehm family
+Buch vierundsiebzig, fünfundzwanzig Jahre alt. Drei Spalten, die vierte fehlt.
+= Book seventy-four, twenty-five years old. Three columns, the fourth is missing.
+- Was: sechs Zeilen, darin eine Wohnung
+= What: six lines, with a flat in them
+- Wem: Familie Brehm, Brückenstraße neun, dritter Stock
+= Whose: the Brehm family, nine Bridge Street, third floor
+- Wo: Tannenhöhe, Regal acht
+= Where: Fir Hill, shelf eight
+
+@gespraech milo wenn=!ereignis:zehn15
+Milo steht mitten im kleinen Bach und trägt zwei verschiedene Gummistiefel. Neben ihm schwimmt ein Papierschiff vorbei. Es hat es eilig.
+= Milo is standing in the middle of the little stream in two different rubber boots. A paper boat sails past him. It is in a hurry.
++thema fund_m15
+# Du hast den ersten gefunden?
+= You found the first one?
+milo: Im Fahrradkorb. Jette und ich wollten nur gucken, ob das Rad noch lebt. Und dann waren da noch welche. Einer bei den Zwillingen im Milchkasten, einer im Vogelhaus von Herrn Noack. Im Vogelhaus!
+= In the bike basket. Jette and I only wanted to see whether the bike was still alive. And then there were more. One in the twins’ milk box, one in Mr. Noack’s bird house. In the bird house!
+milo: Alle waren in so einer Tüte. Als hätte jemand sie eingepackt, für unterwegs. Nur bei den Zwillingen war ein Loch drin. Der ist ganz nass. Den hat jetzt Fatma.
+= They were all in a sort of bag. As if somebody had wrapped them up for the journey. Only the twins’ one had a hole in it. That one’s soaking wet. Fatma’s got it now.
++thema jette_m15
+# Wer ist Jette?
+= Who is Jette?
+milo: Die wohnt hier. Sie hat einen Schlitten mit Bremse. Selbst gebaut. Ich glaub, wir sind jetzt Freunde. Wir haben nicht darüber geredet.
+= She lives here. She’s got a sledge with a brake. She built it herself. I think we’re friends now. We haven’t talked about it.
++nichts
+milo: Das schwimmt nicht. Hab ich schon versucht.
+= That doesn’t float. I’ve already tried.
+@gespraech jette wenn=!ereignis:zehn15
+Jette ist so groß wie Milo und hat Öl an der Nase. Sie sagt nicht Hallo. Sie zeigt auf den Schnee.
+= Jette is as tall as Milo and has oil on her nose. She doesn’t say hello. She points at the snow.
+jette: Wo es zuerst taut, haben wir schon. Die anderen liegen noch drunter. Bei den Stiefeln, beim Schachklub, bei den Pfützenkindern und vor der Konditorei. Da ist überall so eine Beule.
+= Where it thaws first, we’ve done already. The rest are still underneath. By the boots, at the chess club, at the Puddle Kids’ and outside the cake shop. There’s a sort of bump in all those places.
++thema rad_j15
+# Wem gehört das alte Rad?
+= Who does the old bike belong to?
+jette: Papa sagt, das wird noch abgeholt. Das sagt er seit Oktober. Er wirft nie was weg, was noch jemand holen könnte.
+= Dad says somebody’s going to collect it. He’s been saying that since October. He never throws away anything somebody might still come for.
++thema sims_j15 gibt=m_sims15
+# Fehlt noch eine Beule?
+= Is any bump missing?
+jette: Bei Grabowskis Fenster war mal eine. Im Januar. Dann war sie weg.
+= There used to be one at Grabowski’s window. In January. Then it was gone.
++nichts
+jette: Nö.
+= Nope.
+
+@ziel z_finden15 wenn=f_elf15 fertig=ereignis:zehn15
+# Elf Briefe soll es geben. Such weiter: bei den Stiefeln, beim Schachklub, beim Kindergarten und vor der Konditorei.
+= There are supposed to be eleven letters. Keep looking: by the boots, at the chess club, at the nursery school and outside the cake shop.
+? Die Schneehaufen liegen vor der Werkstatt, vor Nummer sieben und vor der Konditorei.
+= The heaps of snow are outside the workshop, outside number seven and outside the cake shop.
+? Der Schachklub hat einen Schaukasten. Vor dem Kindergarten steht ein Kasten mit Blumentöpfen.
+= The chess club has a display case. Outside the nursery school there is a box of flowerpots.
+@stelle stiefel15 ort=haufen_werkstatt wenn=f_elf15
+# Zwei Gummistiefel im Schnee
+= Two rubber boots in the snow
+Sie gehören der Nachtschwester Lutz, die über der Werkstatt wohnt. Ein Schild steckt daneben: „Bitte erst nach drei klingeln. Danke. Gute Nacht.“
+= They belong to Nurse Lutz, who works nights and lives above the workshop. There is a sign stuck beside them: “Please don’t ring before three. Thank you. Good night.”
++griff greifen15 gibt=m_l_stiefel15
+# In den linken Stiefel greifen
+= Reach into the left boot
+Eine Papiertüte, mit einem Gummiband verschlossen. Darin ein Brief mit Fenster. Im Fenster stehen ein Name und darunter ein einziges Wort.
+= A paper bag, closed with a rubber band. Inside it a letter with a window. In the window there is a name, and below it one single word.
+@stelle klub15 ort=klub_schaukasten wenn=f_elf15
+# Der Schaukasten vom Schachklub
+= The chess club’s display case
+Im Kasten steht der Stand einer Partie. Sie läuft seit Oktober. Darunter hängt ein Zettel: „Weiß denkt nach. Bitte nicht klopfen.“
+= The case shows the position in a game. It has been going on since October. Below it is a note: “White is thinking. Please do not knock.”
++griff hinter15 gibt=m_l_klub15
+# Hinter den Kasten greifen
+= Reach behind the case
+Die gleiche Tüte, das gleiche Gummiband. Sie steckte genau dort, wo man sie sieht, wenn man nach der letzten Partie das Licht ausmacht.
+= The same sort of bag, the same sort of rubber band. It was tucked exactly where you would see it when you switch off the light after the last game.
+@stelle topf15 ort=blumenkasten_kinder wenn=f_elf15
+# Die Blumentöpfe der Pfützenkinder
+= The Puddle Kids’ flowerpots
+Der Kindergarten hat zwanzig Töpfe bemalt. Es sind zwanzig Sonnen, und eine davon schaut böse.
+= The nursery school has painted twenty pots. They are twenty suns, and one of them looks cross.
++griff heben15 gibt=m_l_topf15
+# Den obersten Topf hochheben
+= Lift the top pot
+Da ist Nummer drei. Ganz oben, wo kein Kind hinkommt. Alles, was tiefer liegt, wird in diesem Haus zu einem Schiff gefaltet.
+= There is number three. Right at the top, where no child can reach. In this place anything lower down gets folded into a boat.
+@stelle sims15 ort=haufen_sieben wenn=f_elf15
+# Das Fensterbrett von Nummer sieben
+= The window ledge of number seven
+Der Schneehaufen reicht noch bis an das Brett. Dort liegt keine Tüte. Aber es klebt ein Gummiband fest, und daneben ist etwas eingefroren.
+= The heap of snow still reaches up to the ledge. There is no bag on it. But a rubber band is stuck there, and next to it something is frozen in.
++griff pfoten15 gibt=f_pfoten15
+# Die Spuren im Eis ansehen
+= Look at the tracks in the ice
+Vier kleine Pfoten führen den Haufen hinauf. Oben drehen sie sich zweimal um sich selbst. Dann führen sie wieder hinunter, sehr viel eiliger.
+= Four small paws lead up the heap. At the top they turn round twice on the spot. Then they lead down again in much more of a hurry.
+@fakt f_pfoten15 ding
+# Pfoten auf dem Fensterbrett
+= Paws on the window ledge
+Vor Nummer sieben lag auch eine Tüte, oben auf dem Brett. Jemand mit vier kurzen Beinen hat sie geholt, als der Schnee hoch genug war.
+= There was a bag outside number seven too, up on the ledge. Somebody with four short legs fetched it, once the snow was high enough.
+@stelle haufen15 ort=haufen_konditorei wenn=f_elf15
+# Der Haufen vor der Konditorei
+= The heap outside the cake shop
+Hier hat jemand den ganzen Winter über den Eingang freigeschoben. Alles liegt auf einem Haufen, ein Vierteljahr, hübsch übereinander.
+= Somebody has been clearing the entrance here all winter long. It is all in one heap, three months of it, neatly piled up.
++griff graben15 raetsel=r_haufen15
+# Mit den Händen graben
+= Dig with your hands
+@raetsel r_haufen15 art=handgriff gibt=f_beutel15,m_l_haufen15
+# Ein Vierteljahr Schnee
+= Three months of snow
+Wisch den Schnee weg und merk dir, was wo liegt.
+= Brush away the snow and note what lies where.
+$ handgriff: "nahaufnahme"
+$ grund: "schnee"
+$ belag: "schnee"
++fund sand was=pulver farbe=b99a6b x=22 y=16 gross=1.3
+# Ganz oben: Sand
+= Right at the top: sand
+Vom Streuwagen. Der fuhr am Donnerstag zum letzten Mal.
+= From the gritting lorry. It came round for the last time on Thursday.
++fund konfetti was=papiere x=70 y=26 gross=0.8 sicht=pinsel
+# Darunter: Konfetti
+= Below it: confetti
+Bunt und ganz durchgeweicht. Das ist von Fasching, aus dem Februar.
+= Colourful and soaked through. That is from carnival, back in February.
++fund kreide was=kerze farbe=f4f1e8 x=34 y=44 gross=0.8 sicht=pinsel
+# Tiefer: ein Stück Kreide
+= Deeper: a piece of chalk
+Damit schreiben die Sternsinger ihren Segen an die Türen. Das ist am sechsten Januar.
+= The carol singers use it to chalk their blessing on the doors. That is on the sixth of January.
++fund gold was=pailletten x=72 y=56 gross=0.9 sicht=pinsel
+# Noch tiefer: Gold
+= Deeper still: gold
+Goldene Luftschlangen, von Silvester.
+= Gold paper streamers, from New Year’s Eve.
++fund tuete was=umschlag x=40 y=72 gross=1.3 dreh=-6 sicht=pinsel
+# Eine Papiertüte mit Gummiband
+= A paper bag with a rubber band
+Innen ist sie mit Wachs beschichtet. Der Brief darin ist so trocken wie am ersten Tag.
+= It is waxed on the inside. The letter in it is as dry as on the first day.
++fund nadeln was=zweig x=70 y=84 gross=0.9 sicht=pinsel
+# Ganz unten: Tannennadeln
+= Right at the bottom: fir needles
+Mit einem Rest roter Schleife. Der Adventskranz der Konditorei. Er flog am vierten Advent hinaus.
+= With a scrap of red ribbon. The cake shop’s Advent wreath. It was thrown out on the fourth Sunday in Advent.
+? Der Pinsel hilft. Unter dem Schnee liegt noch mehr Schnee.
+= The brush helps. Under the snow there is more snow.
+! Man kann den Winter lesen wie eine Seite. Man muss nur unten anfangen.
+= You can read a winter like a page. You just have to start at the bottom.
+@fakt f_beutel15 ding
+# Ein Brief in einer Brötchentüte
+= A letter in a bread roll bag
+Jeder Brief steckt in einer gewachsten Tüte, zugemacht mit einem Gummiband. Auf der Tüte steht: „Konditorei Mandel. Guten Morgen!“
+= Every letter is in a waxed bag, closed with a rubber band. On the bag it says: “Mandel’s Cake Shop. Good morning!”
+
+@ereignis zehn15 wenn=m_l_stiefel15,m_l_klub15,m_l_topf15,m_l_haufen15 gibt=f_fenster15
+# Zehn
+= Ten
+Milo und Jette kommen mit einem Schlitten, auf dem kein Schnee mehr liegt. Auf dem Schlitten liegen sechs Briefe. Du legst deine vier dazu.
+= Milo and Jette arrive with a sledge that no longer has any snow under it. On the sledge are six letters. You add your four.
+milo: Zehn. Einer fehlt.
+= Ten. There’s one missing.
+jette: Der von Grabowski.
+= Grabowski’s.
+Es sind lauter gleiche Umschläge, mit einem Fenster darin. Hinter jedem Fenster steht ein Name aus dieser Straße. Und darunter, bei allen zehn, steht dasselbe Wort.
+= They are all the same kind of envelope, with a window in it. Behind every window is a name from this street. And below it, on all ten, is the same word.
+milo: Kündigung.
+= Notice to quit.
+Eine Weile hört man nur die Dachrinnen.
+= For a while all you can hear is the gutters.
+walter: Zehn Kündigungen. Da ist mir ja lieber, sie wären weg.
+= Ten notices to quit. I’d almost rather they were gone.
++personen milo=20.5/10.5 jette=am_kleinen_bach walter=vor_der_post
+@fakt f_fenster15 schrift
+# Dasselbe Wort in jedem Fenster
+= The same word in every window
+Zehn Briefe an zehn Türen, alle in Fensterumschlägen, alle am neunzehnten Dezember gestempelt. Absender: A. Zumbusch, Nummer fünf. Ihr gehört die ganze Straße.
+= Ten letters to ten doors, all in window envelopes, all postmarked the nineteenth of December. Sender: A. Zumbusch, number five. She owns the whole street.
+- Im Fenster: Name und Tür
+= In the window: name and door
+- Darunter: Kündigung
+= Below that: Notice to quit
+
+// ------------------------------------------------------------- Die Poststelle
+@ziel z_rieke15 wenn=ereignis:zehn15 fertig=f_trocken15
+# Rieke Immel sagt, sie hat die Briefe verloren. Sprich mit ihr.
+= Rieke Immel says she lost the letters. Talk to her.
+? Sie sitzt in der Poststelle, in Zelle vier. Man geht durch den Sortierraum.
+= She is in the post office, in cell four. You go through the sorting room.
+@gespraech dombrowsky wenn=!ereignis:gestanden15
+Herr Dombrowsky hat ein Formular vor sich liegen. Er hat es mit dem Lineal ausgerichtet.
+= Mr. Dombrowsky has a form in front of him. He has lined it up with a ruler.
+dombrowsky: Guten Morgen. Handelt es sich um eine Einlieferung, eine Abholung oder eine Beschwerde?
+= Good morning. Is this a drop-off, a collection or a complaint?
++thema form15 gibt=m_form15
+# Was wird das für ein Formular?
+= What sort of form is that?
+dombrowsky: Verspätung. Ich muss einen Grund ankreuzen. Verlust, Witterung oder Sonstiges. Frau Immel hat „Verlust“ gesagt. Verlust ist schlimm, aber es passt in das Kästchen.
+= Delay. I have to tick a reason. Loss, weather or other. Mrs. Immel said “loss”. Loss is bad, but it fits in the box.
+dombrowsky: Bis heute Abend um sechs muss es hinaus. Dann kommt der Wagen. Er kommt immer.
+= It has to go out by six this evening. That’s when the van comes. It always comes.
++thema gut15
+# Ist sie eine gute Briefträgerin?
+= Is she a good postwoman?
+dombrowsky: Neun Jahre, keine Beschwerde. Das ist verdächtig. Bei mir haben sich in vier Monaten schon drei Leute beschwert. Einer davon war ich.
+= Nine years, no complaints. That’s suspicious. In four months three people have already complained about me. One of them was me.
++thema zelle15
+# Warum sitzt sie in einer Zelle?
+= Why is she sitting in a cell?
+dombrowsky: Sie sitzt im Lager. Dass es einmal eine Zelle war, dafür kann ich nichts. Die Tür ist offen. Sie geht nur nicht hinaus.
+= She’s sitting in the storeroom. It’s not my fault that it used to be a cell. The door is open. She just isn’t going out.
++zeige f_fenster15
+dombrowsky: Zehn. Dann ist es kein Verlust mehr, sondern nur noch ein Zehntel eines Verlustes. Nein. Ein Elftel. Dafür gibt es kein Kästchen.
+= Ten. Then it’s no longer a loss, only a tenth of a loss. No. An eleventh. There’s no box for that.
++nichts
+dombrowsky: Dafür bräuchte ich ein anderes Formular.
+= I’d need a different form for that.
+
+@gespraech rieke wenn=!f_wann15
+Rieke Immel sitzt auf der alten Pritsche, sehr gerade, die leere Tasche auf den Knien. Sie trägt Uniform. Nur das Schild mit dem Namen hat sie abgemacht.
+= Rieke Immel is sitting on the old plank bed, very straight, with the empty bag on her knees. She is in uniform. Only the badge with her name on it she has taken off.
+rieke: Ich hab sie verloren. Alle elf. Schreiben Sie das ruhig auf. Verloren, mit V.
+= I lost them. All eleven. Go on, write it down. Lost, with an L.
++thema wo15
+# Wo haben Sie sie verloren?
+= Where did you lose them?
+rieke: Unterwegs.
+= On the way.
+ich: Alle auf einmal?
+= All at once?
+rieke: Nacheinander. Von Nummer eins bis Nummer elf. Also, bis zur elften Tür. Es gibt ja keine Nummer elf.
+= One after another. From number one to number eleven. I mean, up to the eleventh door. There isn’t a number eleven.
+Sie merkt selbst, wie das klingt. Sie dreht das Gummiband an ihrem Handgelenk.
+= She notices herself how that sounds. She twists the rubber band round her wrist.
++thema trocken15 gibt=f_trocken15
+# Zehn haben wir gefunden.
+= We have found ten.
+rieke: Sind sie trocken geblieben?
+= Did they stay dry?
+ich: Bis auf einen.
+= All but one.
+Es tut ihr richtig weh. Dann merkt sie, was sie gefragt hat, und sieht auf ihre Schuhe.
+= That really hurts her. Then she notices what she has asked and looks at her shoes.
+rieke: Ich frage nur. Es wäre ja schade um das Papier.
+= I’m only asking. It would be a pity about the paper.
++thema walter_r15
+# Walter sagt, Sie verlieren nie etwas.
+= Walter says you never lose anything.
+rieke: Walter ist ein guter Mensch. Der sieht jedem ins Gesicht. Ich habe das nie gekonnt. Ich sehe immer zuerst in das Fenster.
+= Walter’s a good man. He looks everybody in the face. I never could. I always look at the window first.
++zeige f_post15 gibt=m_brehm_blick15
+Sie nimmt den halben Brief. Sie liest die Anschrift, nur die Anschrift. Dann gibt sie ihn dir zurück, mit beiden Händen.
+= She takes the half letter. She reads the address, only the address. Then she gives it back to you with both hands.
+rieke: Die wohnen da nicht mehr.
+= They don’t live there any more.
++zeige f_beutel15
+rieke: Die Tüten hat jeder. Die gibt es bei Frau Mandel zu jedem Brötchen.
+= Everybody’s got those bags. You get one at Mrs. Mandel’s with every roll.
++nichts
+rieke: Verloren. Mehr kann ich dazu nicht sagen.
+= Lost. That’s all I can say about it.
+@fakt f_trocken15 aussage
+# „Sind sie trocken geblieben?“
+= “Did they stay dry?”
+Das fragt niemand, der etwas verloren hat. Das fragt jemand, der etwas hingelegt hat.
+= Nobody who has lost something asks that. Somebody who has put something down asks that.
+
+// ------------------------------------------------------------- Die Leute aus der Straße
+@gespraech mandel wenn=!ereignis:brief15
+Frau Mandel schneidet Kuchen in Stücke, die alle ein bisschen zu groß sind. Ihr Brief liegt neben der Kasse, mit der Rückseite nach oben.
+= Mrs. Mandel is cutting cake into slices that are all a little too big. Her letter is lying by the till, face down.
++thema tueten15 wenn=f_beutel15 gibt=f_elf_tueten15
+# Sind das Ihre Tüten?
+= Are these your bags?
+mandel: Freilich. Mit Wachs, damit die Butter nicht wandert. Frau Immel holt jeden Morgen zwei Brötchen, für den Weg. Nur einmal nicht. Das war am Montag vor Weihnachten.
+= Of course they are. Waxed, so the butter stays put. Mrs. Immel gets two rolls every morning, for her round. Except once. That was the Monday before Christmas.
+mandel: Da wollte sie elf Tüten und kein Brötchen. Ich hab gefragt: „Keinen Hunger?“ Und sie hat gesagt: „Doch.“
+= That day she wanted eleven bags and no rolls. I asked, “Not hungry?” And she said, “I am.”
++thema auf_m15 wenn=f_fenster15 gibt=m_zu_m15
+# Sie haben Ihren Brief noch nicht aufgemacht.
+= You haven’t opened your letter yet.
+mandel: Mach ich auch nicht. Meine Mutter hat hier gebacken und deren Mutter auch. Solang der zu ist, ist heute ein ganz normaler Samstag.
+= And I’m not going to. My mother baked here, and so did hers. As long as that’s shut, today is a perfectly normal Saturday.
++thema zumbusch_m15 wenn=f_fenster15
+# Wie ist Frau Zumbusch denn so?
+= What is Mrs. Zumbusch like?
+mandel: Jeden Tag um vier ein Stück Bienenstich. Im Stehen. Ich hab gesagt: „Setzen Sie sich doch.“ Sie hat gesagt: „Ich will niemandem den Platz wegnehmen.“ Es war nie einer da.
+= A slice of honey almond cake, every day at four. Standing up. I said, “Do sit down.” She said, “I don’t want to take anybody’s seat.” There was never anybody here.
+mandel: Seit Neujahr kommt sie nicht mehr. Und wer grüßt, den sieht sie nicht. Jetzt weiß ich ja, warum.
+= She hasn’t come since New Year. And if you say hello, she doesn’t see you. Well, now I know why.
++zeige f_frage15 gibt=m_oeffnet15
+Sie liest es zweimal. Dann wischt sie das Kuchenmesser ab, sehr gründlich.
+= She reads it twice. Then she wipes the cake knife, very thoroughly.
+mandel: Kommt nicht in Frage? Wer schreibt denn so was? Gehen Sie mal einen Schritt zurück. Ich mach den jetzt auf.
+= Out of the question? Who writes a thing like that? Take a step back. I’m opening this now.
++nichts
+mandel: Essen Sie erst mal was. Auf leeren Magen versteht man nur die Hälfte.
+= Eat something first. On an empty stomach you only understand half of it.
+@fakt f_elf_tueten15 aussage
+# Elf Tüten und kein Brötchen
+= Eleven bags and no rolls
+Am Montag vor Weihnachten kaufte Rieke Immel bei Frau Mandel elf leere Tüten. Das war, bevor sie elf Briefe verlor.
+= On the Monday before Christmas Rieke Immel bought eleven empty bags from Mrs. Mandel. That was before she lost eleven letters.
+
+@gespraech tietjen wenn=!ereignis:brief15
+Herr Tietjen zieht eine Speiche fest. Er redet mit dem Rad und nur nebenbei mit dir.
+= Mr. Tietjen is tightening a spoke. He is talking to the wheel, and to you only in passing.
++thema brief_t15 wenn=f_fenster15 gibt=m_zu_t15
+# Was machen Sie mit dem Brief?
+= What will you do about the letter?
+tietjen: Der liegt da drüben. In der Kiste für Sachen, die noch abgeholt werden. Solange er zu ist, wohne ich hier.
+= It’s over there. In the box for things that somebody will still come for. As long as it’s closed, I live here.
++thema zumbusch_t15 wenn=f_fenster15
+# Kommt Frau Zumbusch manchmal zu Ihnen?
+= Does Mrs. Zumbusch ever come to see you?
+tietjen: Jeden Dienstag. Sie wollte Luft für ihr Rad. Ich hab ihr die Pumpe gegeben. Sie hat sie eine Weile gehalten, dann hat sie sie zurückgegeben. Sie hat gar kein Rad.
+= Every Tuesday. She wanted air for her bicycle. I gave her the pump. She held it for a while, and then she gave it back. She hasn’t got a bicycle.
+ich: Haben Sie sie gefragt, warum?
+= Did you ask her why?
+tietjen: Nee. Ich wollte sie nicht in Verlegenheit bringen. Seit Neujahr kommt sie nicht mehr.
+= No. I didn’t want to embarrass her. She hasn’t come since New Year.
++thema klingel_t15 gibt=m_haken15
+# Welche Klingel ist die beste?
+= Which bell is the best?
+tietjen: Die, die hakt. Wenn irgendwo eine Klingel hakt, muss ich hin. Ich kann nichts dafür. Da lass ich alles liegen.
+= The one that sticks. If a bell sticks anywhere, I have to go. I can’t help it. I drop everything.
++nichts
+tietjen: Läuft noch. Muss man nichts machen.
+= Still runs. Nothing needs doing.
+
+@gespraech noack wenn=!ereignis:brief15
+Herr Noack hält einen Zollstock in den Rinnstein. Er schreibt etwas auf und unterstreicht es.
+= Mr. Noack is holding a folding rule in the gutter. He writes something down and underlines it.
+noack: Zwei Finger noch. Gestern waren es drei. Es geht zu Ende. Ich sage das ganz ohne Gefühl.
+= Two fingers left. Yesterday it was three. It’s coming to an end. I say that entirely without emotion.
++thema heft15 gibt=f_spuren15
+# Sie haben jeden Tag gemessen?
+= You measured it every day?
+noack: Jeden Morgen, seit dem ersten Dezember. Der lange Schnee begann am einundzwanzigsten, um zwölf Minuten nach vier. Um sechs standen Spuren darin.
+= Every morning, since the first of December. The long snow began on the twenty-first, at twelve minutes past four. At six there were tracks in it.
+noack: Kleine Stiefel, von Tür zu Tür. Vor jeder standen beide Füße nebeneinander, eine ganze Weile. Und keine einzige Spur ging bis zur Klingel. Das hat mich gewundert. Ich habe es notiert.
+= Small boots, from door to door. Outside each one both feet had stood side by side, for quite a while. And not one track went as far as the bell. That surprised me. I made a note of it.
++thema brief_n15 wenn=f_fenster15 gibt=m_zu_n15
+# Wollen Sie wissen, was in Ihrem Brief steht?
+= Don’t you want to know what’s in your letter?
+noack: Ich messe erst einmal, wie dick er ist. Das reicht mir für heute.
+= First of all I’m measuring how thick it is. That will do me for today.
++thema zumbusch_n15 wenn=f_fenster15
+# Reden Sie manchmal mit Frau Zumbusch?
+= Do you ever talk to Mrs. Zumbusch?
+noack: Sie hat jeden Morgen gefragt: „Wie hoch?“ Und ich habe gesagt: „Vierzig.“ Oder was es eben war. Seit Neujahr fragt sie nicht mehr. Ich habe es trotzdem gesagt. In Richtung Fenster.
+= Every morning she used to ask, “How high?” And I said, “Forty.” Or whatever it was. Since New Year she has stopped asking. I said it anyway. In the direction of her window.
++thema wieder_n15 gibt=m_wieder15
+# Und wenn es jetzt noch einmal schneit?
+= And what if it snows again now?
+Er sieht sofort nach oben. Er hat den Zollstock schon in der Hand, bevor du blinzeln kannst.
+= He looks up at once. He has the rule in his hand before you can blink.
++nichts
+noack: Das kann ich nicht messen.
+= I can’t measure that.
+@fakt f_spuren15 aussage
+# Spuren im ersten Schnee
+= Tracks in the first snow
+Montag, einundzwanzigster Dezember, sechs Uhr früh: Kleine Stiefel gingen von Tür zu Tür und blieben vor jeder stehen. Geklingelt hat niemand. So steht es in Herrn Noacks Heft.
+= Monday, the twenty-first of December, six in the morning: small boots went from door to door and stopped outside each one. Nobody rang. That is what it says in Mr. Noack’s notebook.
+
+@gespraech grabowski wenn=!ereignis:brief15
+Herr Grabowski steht sehr aufrecht vor seinem Fenster. Neben ihm sitzt ein Dackel und sieht aus wie ein Zeuge der Verteidigung.
+= Mr. Grabowski is standing very upright outside his window. Next to him sits a dachshund who looks like a witness for the defence.
+grabowski: Das ist Paragraf. Er beißt nicht. Er legt Widerspruch ein.
+= This is Paragraph. He doesn’t bite. He lodges an objection.
++thema fehlt_g15 wenn=ereignis:zehn15
+# Bei Ihnen fehlt der Brief.
+= Your letter is missing.
+grabowski: Dann ist er mir nicht zugegangen. Rechtlich gesehen wohne ich hier also bis auf Weiteres. Ich bin der Einzige in dieser Straße, dem es gut geht.
+= Then I have not received it. So legally speaking I live here until further notice. I’m the only person in this street who is doing well.
++zeige f_pfoten15 gibt=f_dackel15
+Er sieht zu dem Dackel hinunter. Der Dackel sieht sehr interessiert in eine andere Richtung.
+= He looks down at the dachshund. The dachshund is looking with great interest in another direction.
+grabowski: Am Dreikönigstag war er eine halbe Stunde fort. Er kam zurück und roch nach Leberwurst. Leberwurst bekommt er nur an einer einzigen Tür. An Nummer fünf.
+= On the sixth of January he was gone for half an hour. He came back smelling of liver sausage. There is only one door where he gets liver sausage. Number five.
+grabowski: Er nimmt nie etwas, ohne dafür etwas hinzubringen. So habe ich ihn erzogen.
+= He never takes anything without bringing something in return. That’s how I brought him up.
++thema zumbusch_g15 wenn=f_fenster15
+# Dann mag Frau Zumbusch den Hund?
+= So Mrs. Zumbusch likes the dog?
+grabowski: Sie redet mit ihm. Mit mir redet sie nicht. Ich habe ihn schon öfter gefragt, worüber.
+= She talks to him. She doesn’t talk to me. I have often asked him what about.
++thema bellt_g15 gibt=m_bellt15
+# Wie bekommt man Sie eigentlich aus dem Haus?
+= How does anybody get you out of the house?
+grabowski: Mich gar nicht. Aber wenn Paragraf dreimal bellt, ist das ein Antrag. Dem muss ich nachgehen.
+= Me? Nobody does. But if Paragraph barks three times, that is a motion. I am obliged to look into it.
++nichts
+grabowski: Als Beweis nicht zugelassen.
+= Not admitted as evidence.
+@fakt f_dackel15 aussage
+# Der Dackel hat ihn abgegeben
+= The dachshund handed it in
+Am sechsten Januar holte Paragraf den elften Brief vom Fensterbrett und trug ihn zu Nummer fünf. Dort bekommt er immer Leberwurst.
+= On the sixth of January Paragraph fetched the eleventh letter from the window ledge and carried it to number five. He always gets liver sausage there.
+
+@gespraech marlies wenn=!ereignis:brief15
+Marlies hat drei Listen vor sich liegen. Über der längsten steht „Hamburg: brauchen wir nicht“.
+= Marlies has three lists in front of her. The longest is headed “Hamburg: things we won’t need”.
+marlies: Noch vierzehn Tage. Ich bin ganz ruhig. Ich habe heute erst zweimal umgepackt.
+= Another fortnight. I am perfectly calm. I have only repacked twice today.
++thema fenster_m15 wenn=f_fenster15
+# Was halten Sie von einem Fensterumschlag?
+= What do you think of an envelope with a window?
+marlies: Unhöflich. Man sieht das Erste und das Letzte nicht, sondern nur das, was gerade vor dem Loch liegt. So habe ich zwanzig Jahre lang das Programm angesagt.
+= Rude. You see neither the beginning nor the end, only whatever happens to be lying behind the hole. That is how I announced programmes for twenty years.
+marlies: Schütteln Sie einmal einen. Dann rutscht der Brief. Dann steht da etwas anderes.
+= Give one a shake some time. The letter slips. And then it says something else.
++thema fluss15
+# Und Enzo?
+= And Enzo?
+marlies: Er lernt den Fahrplan auswendig. Er sagt, einmal im Leben möchte er pünktlich sein. Fünfundsechzig Jahre sind genug Verspätung.
+= He is learning the timetable by heart. He says that once in his life he would like to be on time. Sixty-five years is quite enough of a delay.
++nichts
+marlies: Das kommt auf Liste zwei. „Vielleicht.“
+= That goes on list two. “Perhaps.”
+@gespraech enzo wenn=!ereignis:brief15
+Enzo flüstert Abfahrtszeiten vor sich hin. Er macht dabei die Augen zu, wie andere Leute bei Musik.
+= Enzo is whispering departure times to himself. He closes his eyes to do it, the way other people do with music.
++thema zug_e15
+# Wann fahrt ihr?
+= When are you leaving?
+enzo: Am dritten April, Gleis zwei. Der Frühzug. Der stand schon einmal mit offenen Türen da. Sie ist nicht eingestiegen, und ich hab nichts gesagt. Diesmal steig ich zuerst ein und halt ihr die Tür auf.
+= The third of April, platform two. The early train. It stood there once before with its doors open. She didn’t get on, and I didn’t say anything. This time I’ll get on first and hold the door for her.
++thema licht_e15 wenn=f_fenster15
+# Kann man durch einen Umschlag hindurchleuchten?
+= Can you shine a light through an envelope?
+enzo: Kann man. Darf man nicht. Aber wenn einer nass wird, dann leuchtet er von allein.
+= You can. You’re not allowed to. But if one gets wet, it does the shining for you.
++nichts
+enzo: Schön. Aber zu dunkel.
+= Nice. But too dark.
+
+@ziel z_neffe15 wenn=f_fenster15 fertig=f_konst_vorher15
+# In der Konditorei sitzt der Neffe von Frau Zumbusch. Frag ihn, was er über die Briefe weiß.
+= Mrs. Zumbusch’s nephew is sitting in the cake shop. Ask him what he knows about the letters.
+? Konstantin Zumbusch sitzt am Tisch in der Ecke, neben sich einen kleinen Hammer.
+= Konstantin Zumbusch is at the corner table with a little hammer beside him.
+@gespraech konstantin wenn=!ereignis:hinein15
+In der Ecke sitzt ein Herr mit einem sehr guten Mantel und einer sehr dicken Mappe. Er hat ein Stück Kuchen vor sich und einen kleinen Holzhammer daneben.
+= In the corner sits a gentleman with a very good coat and a very thick folder. He has a slice of cake in front of him and a small wooden hammer beside it.
+konstantin: Guten Tag, zum Ersten. Setzen Sie sich, zum Zweiten. Nein? Auch gut.
+= Good day, going once. Do sit down, going twice. No? Just as well.
++thema beruf_k15
+# Sie sind Auktionator?
+= You are an auctioneer?
+konstantin: Bilder, Möbel, Häuser. Heute ausnahmsweise eine Straße. Meine Tante unterschreibt um sechs. Dann kommt die Brückenstraße in den Sommerkatalog. Seite vier, mit Foto.
+= Pictures, furniture, houses. Today, for once, a street. My aunt is signing at six. Then Bridge Street goes into the summer catalogue. Page four, with a photograph.
++thema briefe_k15 wenn=f_fenster15 gibt=f_konst_vorher15
+# Wissen Sie etwas über die Briefe?
+= Do you know anything about the letters?
+konstantin: Meine Tante hat elf Briefe geschrieben. Es hat niemand geantwortet. Mehr ist dazu nicht zu sagen.
+= My aunt wrote eleven letters. Nobody replied. There is nothing more to be said about it.
+Er sagt das sehr sauber. Es klingt wie ein Satz, den man vorher geputzt hat.
+= He says that very neatly. It sounds like a sentence that has been polished beforehand.
++nichts
+konstantin: Dafür gibt es kein Gebot.
+= No bids for that.
+@fakt f_konst_vorher15 aussage
+# „Es hat niemand geantwortet“
+= “Nobody replied”
+Konstantin Zumbusch sagt, mehr sei dazu nicht zu sagen. Es klingt wie ein ganzer Satz. Es sind nur die Ränder zu glatt.
+= Konstantin Zumbusch says there is nothing more to be said about it. It sounds like a whole sentence. Only the edges are too smooth.
+
+@gespraech fatma wenn=!ereignis:zehn15
+Fatma hat einen Trockner auf „kalt“ gestellt und hört ihm zu wie einem Patienten.
+= Fatma has set a dryer to “cold” and is listening to it like a patient.
++thema nass_f15
+# Bekommst du den nassen Brief wieder hin?
+= Can you save the wet letter?
+fatma: Papier will nur in Ruhe trocknen. Wie wir alle. Gib mir eine Stunde.
+= Paper just wants to dry in peace. Like all of us. Give me an hour.
++nichts
+fatma: Erst die Hände abtrocknen!
+= Dry your hands first!
+
+// ------------------------------------------------------------- Nicht verloren
+@ziel z_absicht15 wenn=f_trocken15 fertig=f_absicht15,f_wann15
+# Hat Rieke die Briefe wirklich verloren? Sieh dir an, wo sie lagen und wann.
+= Did Rieke really lose the letters? Look at where they were lying, and since when.
+? Die Briefe liegen auf dem Schlitten, mitten auf der Straße. Überleg, warum jeder genau dort lag.
+= The letters are on the sledge, in the middle of the street. Think about why each one was lying exactly where it was.
+? Vor der Konditorei lag die Tüte zwischen Tannennadeln und Gold. Der Dienstplan hängt in der Poststelle.
+= Outside the cake shop the bag was lying between fir needles and gold. The duty roster is hanging in the post office.
+@stelle schlitten15 ort=strassenmitte_bruecke wenn=f_trocken15,!f_absicht15
+# Zehn Briefe auf einem Schlitten
+= Ten letters on a sledge
+Milo und Jette haben sie in zwei Reihen gelegt. An jedem klebt ein Zettel: wo er lag.
+= Milo and Jette have put them in two rows. Each has a note stuck to it: where it was lying.
++griff ordnen15 raetsel=r_plaetze15
+# Überlegen, warum jeder genau dort lag
+= Work out why each one was lying exactly there
+@raetsel r_plaetze15 art=zuordnen gibt=f_absicht15
+# Fünf seltsame Plätze
+= Five odd places
+Warum lag dieser Brief gerade hier?
+= Why was this letter lying here of all places?
++links
+Für Herrn Tietjen: im Korb vom alten Rad
+= For Mr. Tietjen: in the basket of the old bike
+Für Nachtschwester Lutz: im linken Stiefel
+= For Nurse Lutz: in the left boot
+Für Herrn Grabowski: oben auf dem Fensterbrett
+= For Mr. Grabowski: up on the window ledge
+Für die Pfützenkinder: unter dem obersten Topf
+= For the Puddle Kids: under the top pot
+Für den Schachklub: hinter dem Schaukasten
+= For the chess club: behind the display case
++rechts
+Er wirft nie etwas weg, das noch jemand holen könnte.
+= He never throws away anything somebody might still come for.
+Dort darf man vor drei Uhr nicht klingeln.
+= You mustn’t ring there before three.
+Weiter unten wäre der Dackel zuerst da.
+= Any lower and the dachshund would get there first.
+Was in Reichweite liegt, wird dort ein Schiff.
+= Anything within reach becomes a boat there.
+Dort kommt man erst vorbei, wenn die Partie zu Ende ist.
+= Nobody goes past there until the game is over.
+? Jette kennt ihren Vater. Und das Schild bei den Stiefeln kann jeder lesen.
+= Jette knows her father. And anybody can read the sign by the boots.
+? Einer dieser Plätze ist hoch, wegen vier kurzer Beine. Ein anderer ist hoch, wegen vieler kleiner Hände.
+= One of these places is high up because of four short legs. Another is high up because of a lot of small hands.
+! Kein Wind der Welt kennt diese Straße so gut. Die Briefe sind nicht verloren gegangen. Jemand hat sie hingelegt, jeden einzelnen, mit sehr viel Sorgfalt.
+= No wind in the world knows this street so well. The letters weren’t lost. Somebody put them there, every single one, with a great deal of care.
+@fakt f_absicht15 gedanke
+# Hingelegt, nicht verloren
+= Put there, not lost
+Jeder Brief lag an der richtigen Tür, trocken verpackt und genau dort, wo er bis zum Frühling sicher war. Das kann nur jemand, der jede Tür kennt.
+= Every letter was at the right door, wrapped up dry and exactly where it would be safe until spring. Only somebody who knows every door could do that.
+
+@stelle plan15 ort=dienstplan wenn=f_trocken15,!f_wann15
+# Der Dienstplan
+= The duty roster
+Der ganze Winter auf einem Blatt, mit dem Lineal gezogen. Jemand hat neben die Schneetage kleine Sterne gemalt. Jemand anders hat sie ausradiert.
+= The whole winter on one sheet, ruled by hand. Somebody has drawn little stars next to the snowy days. Somebody else has rubbed them out.
++griff suchen15 wenn=f_beutel15 raetsel=r_dienst15
+# Nachsehen, wer an welchem Tag hier war
+= See who was here on which day
+@raetsel r_dienst15 art=auswahl gibt=f_wann15
+# Zwischen Tannennadeln und Gold
+= Between fir needles and gold
+Die Tüte lag über dem Adventskranz und unter den Luftschlangen. Welcher Eintrag passt?
+= The bag was lying above the Advent wreath and below the streamers. Which entry fits?
+$ loesung: [2]
++optionen
+Samstag, neunzehnter Dezember: Immel. Alles zugestellt.
+= Saturday, nineteenth of December: Immel. Everything delivered.
+Montag, einundzwanzigster Dezember: Immel. Alles zugestellt.
+= Monday, twenty-first of December: Immel. Everything delivered.
+Bis Neujahr: Straße gesperrt wegen Schnee. Keine Zustellung.
+= Until New Year: street closed because of snow. No deliveries.
+Zweite Januarwoche: Vertretung Dombrowsky. Zwei Beschwerden.
+= Second week of January: Dombrowsky standing in. Two complaints.
+? Der vierte Advent war ein Sonntag. Vorher kann die Tüte nicht dort gelegen haben.
+= The fourth Sunday in Advent comes first. The bag can’t have been there before that.
+? Bis Neujahr kam niemand mehr durch. Es bleibt nur ein einziger Tag.
+= After that nobody got through until New Year. That leaves one single day.
+! Montag, der einundzwanzigste Dezember. „Alles zugestellt“, steht da, in ihrer Schrift. Sie hat nicht gelogen. Sie hat nur nicht dazugeschrieben, wohin.
+= Monday, the twenty-first of December. “Everything delivered,” it says, in her handwriting. She wasn’t lying. She just didn’t add where to.
+@fakt f_wann15 schrift
+# „Alles zugestellt“
+= “Everything delivered”
+Die Briefe wurden am Montag vor Weihnachten hingelegt. An dem Tag hatte nur Rieke Immel hier Dienst.
+= The letters were put there on the Monday before Christmas. That day only Rieke Immel was on duty here.
+
+@ziel z_gestehen15 wenn=f_absicht15,f_wann15 fertig=ereignis:gestanden15
+# Rieke hat die Briefe hingelegt. Sag ihr, dass du es weißt.
+= Rieke put the letters there. Tell her that you know.
+? Sie sitzt noch in Zelle vier. Frag sie nach dem Montag vor Weihnachten.
+= She is still sitting in cell four. Ask her about the Monday before Christmas.
+@gespraech rieke wenn=f_wann15,!ereignis:gestanden15
+Rieke Immel hat das Gummiband abgenommen. Sie legt es auf den kleinen Tisch, als wäre es das letzte Beweisstück.
+= Rieke Immel has taken off the rubber band. She puts it on the little table as if it were the last piece of evidence.
++thema trocken_zwei15
+# Ich glaube nicht, dass Sie etwas verloren haben.
+= I don’t believe you lost anything.
+rieke: Dann glauben Sie eben etwas anderes. Ich habe es so angegeben.
+= Then believe something else. That’s what I put in my statement.
++thema montag15 wenn=f_absicht15 gibt=m_gestanden15
+# „Alles zugestellt.“ Am Montag vor Weihnachten.
+= “Everything delivered.” On the Monday before Christmas.
+rieke: Das habe ich geschrieben, ja. Das stimmt ja auch.
+= That’s what I wrote, yes. And it’s true.
++zeige f_elf_tueten15
+rieke: Ich hatte Hunger. Das stimmt. Den ganzen Tag. Ich habe nur nichts hinunterbekommen.
+= I was hungry. That’s true. All day long. I just couldn’t get anything down.
++zeige f_spuren15
+rieke: Beide Füße nebeneinander. Ja. Vor jeder Tür. Ich habe jedes Mal gedacht: Jetzt klingelst du.
+= Both feet side by side. Yes. Outside every door. Every time I thought: now you’re going to ring.
++nichts
+rieke: Das ändert nichts mehr.
+= That doesn’t change anything now.
+
+@ereignis gestanden15 wenn=m_gestanden15
+# Zugestellt
+= Delivered
+rieke: Ich verliere nichts. Ich hab in neun Jahren nicht einmal einen Prospekt verloren. Ich habe sie zugestellt. An jede Tür. Der Schnee lag nur dazwischen.
+= I don’t lose things. In nine years I haven’t lost so much as a leaflet. I delivered them. To every door. The snow just happened to be in between.
+ich: Sie haben nicht geklingelt.
+= You didn’t ring.
+rieke: Man darf keine Briefe behalten. Das wäre Diebstahl. Man muss sie hinbringen. Aber wann jemand sie findet, das steht nirgends.
+= You’re not allowed to keep letters. That would be theft. You have to take them where they belong. But when somebody finds them, it doesn’t say that anywhere.
+rieke: Im Nachtradio haben sie gesagt, es bleibt weiß bis in den März. Da hab ich gedacht: Dann haben sie wenigstens noch den Winter.
+= On Night Radio they said it would stay white well into March. So I thought: then at least they’ll have the winter.
+In der Tür steht Walter. Er hat die Mütze in der Hand.
+= Walter is standing in the doorway. He has his cap in his hand.
+walter: Wer was liegen lässt, weil er weiß, was drinsteht, der ist bald auch so einer mit Schere.
+= If you leave things lying because you know what’s in them, you’ll soon be another of those people with scissors.
+rieke: Ich habe nichts abgeschnitten.
+= I haven’t cut anything off.
+walter: Nein. Zugedeckt.
+= No. Covered up.
+Er sagt es nicht böse. Er sagt es, als wäre ihm kalt. Dann geht er wieder hinaus und macht die Tür sehr leise zu.
+= He doesn’t say it angrily. He says it as if he were cold. Then he goes out again and closes the door very quietly.
+ich: Wissen Sie denn, was drinsteht?
+= But do you know what’s in them?
+rieke: Ich weiß, was im Fenster steht. Mehr lese ich nie. Mehr braucht man auch nicht, wenn es dieses Wort ist.
+= I know what’s in the window. I never read more than that. And you don’t need more than that when it’s that word.
++personen walter=auf_der_postbank
+
+// ============================================================= Zweiter Akt: Ein Wort im Fenster
+@ereignis hinein15 wenn=ereignis:gestanden15,f_konst_vorher15
+# Ein Schlüssel
+= A key
+Draußen geht Konstantin Zumbusch über die Straße, die Mappe unter dem Arm. Er klopft nicht an Nummer fünf. Er hat einen Schlüssel.
+= Outside, Konstantin Zumbusch is crossing the street with the folder under his arm. He doesn’t knock at number five. He has a key.
+Alle Dachrinnen tropfen, und alle Fenster sind zu. Hinter jedem liegt ein Brief, den niemand aufmacht.
+= All the gutters are dripping, and all the windows are shut. Behind each of them lies a letter that nobody is opening.
++personen konstantin=-
+
+@ziel z_wand15 wenn=ereignis:hinein15 fertig=f_wand15
+# Frau Zumbusch öffnet nicht. Aber gerade ist ihr Neffe hineingegangen. Der Waschsalon hat dieselbe Wand.
+= Mrs. Zumbusch isn’t opening her door. But her nephew has just gone in. The launderette shares a wall with her.
+? Stell dich im Waschsalon an die Wand zu Nummer fünf.
+= In the launderette, stand by the wall to number five.
+@stelle wand15 ort=an_der_salonwand wenn=ereignis:hinein15,!f_wand15
+# Die Wand zu Nummer fünf
+= The wall to number five
+Hier steht ein Stuhl, und auf dem Stuhl steht ein Glas. In einem Waschsalon hat man viel Zeit. Hier hat schon öfter jemand gesessen.
+= There is a chair here, and on the chair stands a glass. In a launderette you have plenty of time. Somebody has sat here before, and more than once.
++griff horchen15 raetsel=r_wand15
+# Das Glas an die Wand halten
+= Hold the glass to the wall
+@raetsel r_wand15 art=handgriff gibt=f_wand15
+# Zwei Stimmen hinter der Tapete
+= Two voices behind the wallpaper
+Folge ihnen mit dem Glas.
+= Follow them with the glass.
+$ handgriff: "wand"
+$ farbe: "7f8f86"
+$ holz: "4a3c30"
++rede konstantin wo=0.25/0.5 bis=0.35/0.45
+# Neffe
+= Nephew
+Es hat sich keiner gemeldet, Tante. Zum Dritten.
+= Nobody has got in touch, Aunt. Going, going, gone.
++rede zumbusch wichtig=ja wo=0.7/0.6 bis=0.7/0.55
+# Alte Dame
+= Old lady
+Elf Briefe, Konstantin. Und nicht eine einzige Antwort.
+= Eleven letters, Konstantin. And not one single answer.
++rede konstantin wo=0.4/0.45 bis=0.55/0.5
+# Neffe
+= Nephew
+Das ist doch auch eine.
+= Well, that’s an answer too.
++rede zumbusch wichtig=ja laut=0.7 wo=0.7/0.55 bis=0.8/0.4
+# Alte Dame
+= Old lady
+Ein Nein hätte ich verstanden. Nein ist wenigstens ein Wort.
+= A no I would have understood. No is at least a word.
++rede konstantin wo=0.5/0.5 bis=0.3/0.6
+# Neffe
+= Nephew
+Um sechs bringe ich dir den Vertrag. Dann hast du Ruhe.
+= At six I’ll bring you the contract. Then you’ll have some peace.
++rede zumbusch wichtig=ja laut=0.6 wo=0.8/0.4 bis=0.6/0.45
+# Alte Dame
+= Old lady
+Ruhe habe ich seit Neujahr. Ich kann sie nicht empfehlen.
+= I’ve had peace since New Year. I can’t recommend it.
++frage
+Worauf hat Frau Zumbusch den ganzen Winter gewartet?
+= What has Mrs. Zumbusch been waiting for all winter?
++antwort richtig=ja
+Darauf, dass ihr jemand antwortet.
+= For somebody to answer her.
++antwort
+Darauf, dass endlich alle ausziehen.
+= For everybody to move out at last.
+! Dann wäre sie jetzt froh. So klingt niemand, der sich freut.
+= Then she would be glad now. That’s not what somebody who is pleased sounds like.
++antwort
+Darauf, dass der Schnee schmilzt.
+= For the snow to melt.
+! Sie hat gar nicht hinausgesehen. Die Vorhänge sind zu.
+= She hasn’t even looked out. The curtains are drawn.
+! Auf eine Kündigung wartet man keine Antwort. Etwas an diesem Wort im Fenster stimmt nicht.
+= Nobody waits for an answer to a notice to quit. There is something wrong with that word in the window.
+@fakt f_wand15 aussage
+# „Ein Nein hätte ich verstanden“
+= “A no I would have understood”
+Frau Zumbusch hat elf Briefe geschrieben und den ganzen Winter auf eine Antwort gewartet. Um sechs unterschreibt sie den Vertrag für die Versteigerung.
+= Mrs. Zumbusch wrote eleven letters and waited all winter for an answer. At six she is going to sign the contract for the auction.
+@ereignis zurueck15 wenn=f_wand15
+# Wieder auf der Straße
+= Out in the street again
+Nebenan fällt die Tür ins Schloss. Konstantin Zumbusch geht zurück in die Konditorei. Er sieht auf die Uhr, wie man auf ein Thermometer sieht.
+= Next door the door clicks shut. Konstantin Zumbusch goes back to the cake shop. He looks at his watch the way you look at a thermometer.
++personen konstantin=am_ecktisch
+
+@ziel z_loesch15 wenn=f_wand15 fertig=f_frage15
+# Was steht wirklich in den Briefen? Öffnen darf sie nur, wem sie gehören. Aber einer ist nass geworden.
+= What do the letters really say? Only the people they belong to may open them. But one of them got wet.
+? Fatma trocknet ihn im Waschsalon.
+= Fatma is drying it in the launderette.
+@gespraech fatma wenn=ereignis:zehn15,!ereignis:brief15
+Fatma hat den nassen Brief zwischen zwei rosa Löschblätter gelegt und drei Wörterbücher daraufgestellt. Sie sieht zufrieden aus.
+= Fatma has put the wet letter between two sheets of pink blotting paper and stood three dictionaries on top. She looks pleased.
++thema loesch15 gibt=m_loesch15
+# Ist er noch zu retten?
+= Can it still be saved?
+fatma: Trocken wie ein Keks. Und zu! Ich mach doch keine fremde Post auf. Aber guck mal, das Löschblatt. Die Tinte ist einmal quer durch den Umschlag gewandert.
+= Dry as a biscuit. And shut! I don’t open other people’s post. But look at the blotting paper. The ink has gone for a walk, right through the envelope.
+fatma: Nur steht jetzt alles verkehrt herum. Und die Zeilen sind verrutscht, weil ich zweimal gepresst hab. Es liegt auf dem langen Tisch.
+= Only now it’s all back to front. And the lines have slipped, because I pressed it twice. It’s on the long table.
++thema papier_f15
+# Fällt dir an dem Papier etwas auf?
+= Do you notice anything about the paper?
+fatma: Das ist uralt. Ein gedrucktes Formular, von der Hausverwaltung. Sieht man an der Linie oben. Und darunter hat jemand mit Tinte weitergeschrieben. Mit einer richtigen Feder!
+= It’s ancient. A printed form from the property management. You can tell by the line at the top. And underneath somebody carried on in ink. With a proper nib!
++zeige f_post15
+fatma: Den Schnitt kenn ich. Ein Schnitt, fünfundzwanzig Jahre alt, nicht gezittert. Und rechts fehlt der Streifen. Das ist langsam wie alte Bekannte treffen.
+= I know that cut. One cut, twenty-five years old, no trembling. And the strip on the right is missing. It’s starting to feel like running into old friends.
++nichts
+fatma: Leg es ruhig dazu. Aber nicht auf die Wörterbücher!
+= Put it down here if you like. But not on the dictionaries!
+@stelle loeschblatt15 ort=am_falttisch wenn=m_loesch15,!f_frage15
+# Ein rosa Löschblatt
+= A sheet of pink blotting paper
+Sechs Flecken aus Tinte. Du hältst es gegen die Scheibe vom Trockner. Auf einmal laufen die Buchstaben in die richtige Richtung.
+= Six blots of ink. You hold it up against the window of the dryer. All at once the letters are running the right way.
++griff lesen15 raetsel=r_loesch15
+# Die Zeilen in die richtige Reihenfolge bringen
+= Put the lines in the right order
+@raetsel r_loesch15 art=reihe gibt=f_frage15
+# Was die Tinte erzählt
+= What the ink has to say
+Das Gedruckte steht oben. Was kommt danach?
+= The printed line is at the top. What comes next?
++teile
+Kündigung
+= Notice to quit
+kommt nicht in Frage.
+= is out of the question.
+Nur das Papier
+= It was only the paper
+war noch gut.
+= that was too good to waste.
+Bitte klopfen Sie.
+= Please knock.
+Bitte laut.
+= Please knock loudly.
+? Das erste Wort kennst du aus jedem Fenster.
+= You know the first line from every window.
+? Mit Klopfen hört in dieser Straße alles auf. Es steht ja auch auf dem Schild.
+= In this street everything ends with knocking. It says so on the sign, after all.
+! „Kündigung kommt nicht in Frage. Nur das Papier war noch gut.“ Du liest es zweimal, und beim zweiten Mal musst du dich setzen. Den ganzen Winter lang lagen hier elf gute Nachrichten unter dem Schnee.
+= “Notice to quit is out of the question. It was only the paper that was too good to waste.” You read it twice, and the second time you have to sit down. All winter long eleven pieces of good news were lying here under the snow.
+@fakt f_frage15 schrift
+# Was unter dem Fenster steht
+= What it says below the window
+Frau Zumbusch hat ein altes Formular aufgebraucht. Das Fenster zeigt nur die gedruckte Zeile. Was sie mit der Feder dazugeschrieben hat, liegt einen Fingerbreit tiefer.
+= Mrs. Zumbusch was using up an old form. The window only shows the printed line. What she added with her pen lies a finger’s breadth further down.
+- Gedruckt: Kündigung
+= Printed: Notice to quit
+- Mit der Feder: … kommt nicht in Frage. Nur das Papier war noch gut.
+= In ink: … is out of the question. It was only the paper that was too good to waste.
+
+@ziel z_oeffnen15 wenn=f_frage15 fertig=ereignis:brief15
+# Jemand muss seinen Brief ganz lesen. Such dir jemanden, der sich traut.
+= Somebody has to read their letter to the end. Find somebody who dares.
+? Zeig Frau Mandel in der Konditorei, was auf dem Löschblatt steht.
+= In the cake shop, show Mrs. Mandel what is on the blotting paper.
+@ereignis brief15 wenn=m_oeffnet15 gibt=f_brief15 zu=vor_der_kuchentheke
+# Einmal ganz
+= All of it, for once
+Das Kuchenmesser geht durch den Umschlag wie durch Baiser. Frau Mandel liest laut. Beim dritten Satz kommt Herr Tietjen herein, beim fünften die anderen.
+= The cake knife goes through the envelope as if it were meringue. Mrs. Mandel reads aloud. At the third sentence Mr. Tietjen comes in, at the fifth all the others.
+mandel: „Kündigung kommt nicht in Frage. Nur das Papier war noch gut.“
+= “Notice to quit is out of the question. It was only the paper that was too good to waste.”
+mandel: „Ich bin vierundachtzig, und mein Neffe sagt, ich soll die Straße ordnen. Also ordne ich. Jedem soll die Tür gehören, hinter der er wohnt.“
+= “I am eighty-four, and my nephew says I should put the street in order. So I am putting it in order. Everybody shall own the door they live behind.”
+mandel: „Es kostet eine Tasse Kaffee, alle elf Tage, reihum. Kommen Sie bis Frühlingsanfang, sechs Uhr, und sagen Sie Ja. Wenn niemand kommt, dann verstehe ich das auch.“
+= “It costs a cup of coffee, every eleven days, taking turns. Come by six o’clock on the first day of spring and say yes. If nobody comes, I’ll understand that too.”
+Sie lässt das Blatt sinken. Es ist so still, dass man den Bienenstich hört.
+= She lowers the page. It is so quiet that you can hear the honey almond cake.
+noack: Heute ist Frühlingsanfang.
+= Today is the first day of spring.
+jette: Papa. Sie hat gedacht, wir wollen nicht.
+= Dad. She thought we didn’t want to.
+Herr Tietjen nimmt die Mütze ab. Er denkt an eine Luftpumpe, das sieht man.
+= Mr. Tietjen takes off his cap. He is thinking of a bicycle pump, you can tell.
++personen tietjen=konditoreimitte jette=vor_nummer_sieben noack=vor_der_konditorei grabowski=am_kindergarten milo=am_kuchenhaufen
+@fakt f_brief15 schrift
+# Der ganze Brief
+= The whole letter
+Elfmal derselbe Brief, mit der Feder geschrieben, auf alten Formularen. Bis heute um sechs muss jemand Ja sagen.
+= The same letter eleven times, written in ink on old forms. Somebody has to say yes by six o’clock today.
+- Kündigung kommt nicht in Frage. Nur das Papier war noch gut.
+= Notice to quit is out of the question. It was only the paper that was too good to waste.
+- Jedem soll die Tür gehören, hinter der er wohnt.
+= Everybody shall own the door they live behind.
+- Es kostet eine Tasse Kaffee, alle elf Tage, reihum.
+= It costs a cup of coffee, every eleven days, taking turns.
+- Wenn niemand kommt, dann verstehe ich das auch.
+= If nobody comes, I’ll understand that too.
+
+@ereignis klopfen15 wenn=ereignis:brief15 zu=vor_nummer_fuenf
+# Bitte laut
+= Loudly, please
+Sie laufen alle gleichzeitig los. Vor dem Milchglas wird es eng. Herr Noack klopft, Frau Mandel klopft, Herr Tietjen klopft mit einem Schraubenschlüssel.
+= They all start running at once. It gets crowded in front of the frosted glass. Mr. Noack knocks, Mrs. Mandel knocks, Mr. Tietjen knocks with a spanner.
+Innen geht das Licht aus.
+= Inside, the light goes out.
+grabowski: Das ist eine Antwort. Wenn auch keine schöne.
+= That is an answer. Though not a nice one.
+milo: Sie denkt, wir sind wütend. Ich würde auch nicht aufmachen, wenn alle gleichzeitig klopfen.
+= She thinks we’re angry. I wouldn’t open up either if everybody knocked at once.
+Es ist halb drei. Die Dachrinnen tropfen, als würden sie mitzählen.
+= It is half past two. The gutters are dripping as if they were counting along.
++personen tietjen=am_montagestaender noack=36.5/10.5 grabowski=am_haufen_sieben jette=am_kleinen_bach milo=am_kuchenhaufen
+
+// ------------------------------------------------------------- Nach dem Brief
+@gespraech mandel wenn=ereignis:brief15,!ereignis:elf15
+Frau Mandel hat den Brief an die Kasse gelehnt, wo andere Leute ein Foto hinstellen.
+= Mrs. Mandel has propped the letter against the till, where other people put a photograph.
+mandel: Im Stehen hat sie den Bienenstich gegessen. Zwölf Jahre lang. Und ich hab gedacht, sie hat es eilig.
+= She ate her cake standing up. For twelve years. And I thought she was in a hurry.
++thema aufstehen_m15 gibt=m_ofen15
+# Kommen Sie nachher noch einmal mit hinüber?
+= Will you come across again later?
+mandel: Sofort. Ich vergess es nur, wenn ich backe. Sagen Sie einfach, der Ofen piept. Dann bin ich da, bevor ich nachdenke.
+= At once. Only I forget when I’m baking. Just say the oven’s beeping. Then I’ll be there before I’ve thought about it.
++nichts
+mandel: Später. Ich back ihr jetzt erst mal einen ganzen.
+= Later. First I’m going to bake her a whole one.
+@gespraech tietjen wenn=ereignis:brief15,!ereignis:elf15
+tietjen: Sie wollte gar keine Luft. Ich hätte ihr einen Stuhl hinstellen sollen. Das war alles. Einen Stuhl.
+= She didn’t want air at all. I should have put a chair out for her. That’s all it was. A chair.
++thema stuhl_t15
+# Dafür ist es noch nicht zu spät.
+= It isn’t too late for that.
+tietjen: Ich hab gerade einen repariert. Der wackelt nicht mehr. Der wartet.
+= I’ve just mended one. It doesn’t wobble any more. It’s waiting.
++nichts
+tietjen: Kann man nichts machen. Das andere schon.
+= Nothing to be done about that. But about the other thing there is.
+@gespraech noack wenn=ereignis:brief15,!ereignis:elf15
+noack: Jeden Morgen hat sie „Wie hoch?“ gefragt, und ich habe ihr immer nur die Zahl gesagt.
+= Every morning she asked “How high?”, and all I ever told her was the number.
++thema brehm_n15 wenn=f_brief15 gibt=f_maedchen15
+# Kannten Sie eine Familie Brehm, dritter Stock?
+= Did you know a family called Brehm, third floor?
+noack: Über mir, ja. Vater, Mutter und ein kleines Mädchen mit zwei Zöpfen. Vor fünfundzwanzig Jahren sind sie ausgezogen. Von einem Tag auf den anderen, im März. Es war sehr nass.
+= Above me, yes. Father, mother and a little girl with two plaits. They moved out twenty-five years ago. From one day to the next, in March. It was very wet.
+noack: Das Kind stand jeden Morgen unten auf der dritten Stufe und wartete auf die Post. Es hat sie allen hinaufgetragen. Und Frau Zumbusch hat es jedes Mal Guten Morgen gesagt. Durch das Milchglas.
+= Every morning the child stood on the third step down there and waited for the post. She carried it up to everybody. And every time she said good morning to Mrs. Zumbusch. Through the frosted glass.
++thema rahmen_n15 wenn=f_maedchen15 gibt=m_rahmen15
+# Wie hieß das Mädchen?
+= What was the girl’s name?
+noack: Ich habe mir nur die Größe gemerkt. Es steht am Türrahmen im Treppenhaus. Ich habe sie jedes Jahr gemessen, auf ihren Wunsch.
+= I only remember her height. It’s on the door frame in the stairwell. I measured her every year, at her request.
++nichts
+noack: Notiert.
+= Noted.
+@fakt f_maedchen15 aussage
+# Das Mädchen auf der dritten Stufe
+= The girl on the third step
+Familie Brehm wohnte in Nummer neun, bis vor fünfundzwanzig Jahren. Die Tochter trug allen die Post hinauf. Durch das Milchglas sagte sie Frau Zumbusch jeden Tag Guten Morgen.
+= The Brehm family lived at number nine until twenty-five years ago. The daughter carried everybody’s post upstairs. Every day she said good morning to Mrs. Zumbusch through the frosted glass.
+@gespraech grabowski wenn=ereignis:brief15,!ereignis:elf15
+grabowski: Ich habe vierzig Jahre lang Urteile verkündet. Immer ganz. Und dann lese ich ein Wort in einem Fenster und lege Berufung ein.
+= I pronounced judgements for forty years. Always in full. And then I read one word in a window and lodge an appeal.
++thema neffe_g15 wenn=f_dackel15
+# Wer macht in Nummer fünf die Tür auf, wenn Ihr Hund kommt?
+= Who opens the door at number five when your dog comes?
+grabowski: Seit Weihnachten der Neffe. Paragraf mag ihn nicht. Er sagt, der Mann gebe die Wurst nicht gern her.
+= Since Christmas, the nephew. Paragraph doesn’t like him. He says the man isn’t happy to part with the sausage.
++nichts
+grabowski: Zur Kenntnis genommen. Vom Hund auch.
+= Duly noted. By the dog as well.
+@gespraech jette wenn=ereignis:zehn15,!ereignis:elf15
+jette: Zumbuschs Klingel geht gar nicht. Seit Jahren. Papa hat’s ihr dreimal angeboten. Sie hat gesagt: „Wer etwas will, der klopft.“
+= Zumbusch’s bell doesn’t even work. Hasn’t for years. Dad offered her three times. She said, “If you want something, you knock.”
++thema milo_j15
+# Bekommt Milo auch so einen Schlitten?
+= Is Milo getting a sledge like that too?
+jette: Nächsten Winter. Dieser ist ja aus. Er darf vorne sitzen.
+= Next winter. This one’s over. He can sit in front.
++thema klub_j15 gibt=m_turm15
+# Wie kriegt man den Schachklub vor die Tür?
+= How do you get the chess club out of the door?
+jette: Sagen, dass jemand den Turm verschoben hat. Dann kommen beide. Und streiten.
+= Say somebody’s moved the rook. Then they both come. And argue.
++nichts
+jette: Nö. Wirklich nicht.
+= Nope. Really not.
+@gespraech milo wenn=ereignis:zehn15,!ereignis:elf15
+milo: Ich hab gedacht, Kündigung ist, wenn man rausfliegt. Aber wenn man weiterliest, ist es manchmal das Gegenteil.
+= I thought notice to quit is when you get thrown out. But if you keep reading, sometimes it’s the opposite.
++thema lutz_m15 gibt=m_lutz15
+# Weißt du, wie man die Nachtschwester weckt?
+= Do you know how to wake the night nurse?
+milo: Gar nicht vor drei! Danach mit frischem Brot. Einfach vor die Tür halten. Meine Mama macht das auch so. Also, sie wird so wach.
+= Not at all before three! After that, with fresh bread. Just hold it outside the door. It’s how my mum does it. I mean, it’s how she wakes up.
++thema allein15
+# Du hast heute noch gar nichts gegessen.
+= You haven’t eaten a thing today.
+milo: Mama kommt um sechs und holt mich ab. Sie sagt, ich soll nicht so tun, als wär ich hier zu Hause. Aber es ist halt nett hier.
+= Mum’s picking me up at six. She says I shouldn’t act as if I lived here. But it’s just nice here.
++nichts
+milo: Kann man das falten?
+= Can you fold that?
+@gespraech marlies wenn=ereignis:brief15,!ereignis:elf15
+marlies: Elf Leute haben sie gegrüßt und sich gewundert, dass sie nicht antwortet. Und sie saß da und hat sich gewundert, dass niemand antwortet. So ein Winter ist lang.
+= Eleven people said hello to her and wondered why she didn’t answer. And she sat there and wondered why nobody answered. A winter like that is long.
++thema tuer_m15
+# Was würden Sie durch eine geschlossene Tür sagen?
+= What would you say through a closed door?
+marlies: Nichts, was man erklären muss. Etwas, das sie kennt. Durch eine Tür versteht man keine Sätze. Man versteht nur, wer da steht.
+= Nothing that needs explaining. Something she knows. You can’t make out sentences through a door. You can only make out who is standing there.
++nichts
+marlies: Liste drei. „Auf keinen Fall ohne.“
+= List three. “On no account without.”
+@gespraech enzo wenn=ereignis:brief15,!ereignis:elf15
+enzo: Bei uns im Studio gab es ein Lämpchen, das hieß „Bitte warten“. Die hat den ganzen Winter so eins im Fenster gehabt. Keiner hat es gesehen. Es war ja aus.
+= In our studio there was a little lamp that said “Please wait”. She had one of those in her window all winter. Nobody saw it. Well, it was off.
++nichts
+enzo: Das Licht ist nicht das Problem.
+= The light isn’t the problem.
+@gespraech dombrowsky wenn=ereignis:gestanden15,!ereignis:elf15
+dombrowsky: „Hingelegt.“ Dafür gibt es kein Kästchen. Ich habe nachgesehen. Auch auf der Rückseite.
+= “Put there.” There’s no box for that. I’ve looked. On the back as well.
++thema rieke_d15
+# Was passiert jetzt mit Frau Immel?
+= What’s going to happen to Mrs. Immel?
+dombrowsky: Bei Verlust: eine Ermahnung. Bei Absicht: die Tasche. Ich hätte gern etwas dazwischen. Ich bin erst vier Monate hier, aber sie hat mir gezeigt, wo der gute Tacker ist.
+= For loss: a warning. For intent: her bag. I would like something in between. I’ve only been here four months, but she showed me where the good stapler is.
++zeige f_brief15
+Er liest ihn ganz, bis zum letzten Punkt. Das macht er bei allem. Es ist seine schönste Eigenschaft.
+= He reads it all, right down to the last full stop. He does that with everything. It is his nicest quality.
+dombrowsky: Dann hätte sie ja gar nicht … Hat ihr das schon jemand gesagt?
+= But then she wouldn’t have needed … Has anybody told her yet?
++nichts
+dombrowsky: Ich lege es ab. Unter „Sonstiges“.
+= I’ll file it. Under “Other”.
+
+// ------------------------------------------------------------- Der elfte Brief
+@ziel z_elfter15 wenn=ereignis:klopfen15 fertig=f_konst15
+# Elf Briefe, zehn davon sind da. Wer hat den elften?
+= Eleven letters, and ten of them are here. Who has the eleventh?
+? Vor Nummer sieben sind Pfoten im Eis. Zeig sie Herrn Grabowski.
+= Outside number seven there are paws in the ice. Show them to Mr. Grabowski.
+? An Nummer fünf macht seit Weihnachten der Neffe auf. Sieh dir seine Mappe an.
+= Since Christmas it is the nephew who opens the door at number five. Take a look at his folder.
+? Er sitzt am Tisch in der Ecke der Konditorei.
+= He is sitting at the corner table in the cake shop.
+@gespraech konstantin wenn=ereignis:zurueck15,!verhoer:v_konst15
+Konstantin Zumbusch rückt den kleinen Hammer gerade. Dann rückt er ihn wieder schief.
+= Konstantin Zumbusch straightens the little hammer. Then he makes it crooked again.
++thema brief_k15 wenn=ereignis:brief15 gibt=m_konst_wusste15
+# Wussten Sie, was in den Briefen steht?
+= Did you know what was in the letters?
+konstantin: Ich wusste, dass sie geschrieben hat. Ich wusste, dass keiner kam. Beides ist aktenkundig.
+= I knew that she had written. I knew that nobody came. Both are a matter of record.
++thema aufschliessen15 wenn=ereignis:klopfen15
+# Sie haben einen Schlüssel. Sagen Sie es ihr.
+= You have a key. Go and tell her.
+konstantin: Sie hat die Kette vorgelegt. Und mir glaubt sie nicht. Ich bin der, der ihr gesagt hat, dass keiner kommt.
+= She has put the chain on. And she won’t believe me. I’m the one who told her that nobody was coming.
++nichts
+konstantin: Kein Gebot. Weiter.
+= No bids. Moving on.
+@stelle mappe15 ort=kuchentisch_3 wenn=ereignis:klopfen15,!f_elfter15
+# Eine sehr dicke Mappe
+= A very thick folder
+Sie liegt zwischen Kuchenteller und Hammer. Herr Zumbusch sieht aus dem Fenster zu Nummer fünf. Als Lesezeichen steckt etwas darin, das nicht aus Leder ist.
+= It is lying between the cake plate and the hammer. Mr. Zumbusch is looking out of the window at number five. Something is sticking out of it as a bookmark, and it isn’t leather.
++griff lesezeichen15 braucht=f_dackel15 raetsel=r_mappe15
+# Das Lesezeichen ansehen
+= Look at the bookmark
+! Es ist gewachstes Papier. Du kennst dieses Papier. Aber wie kommt es hierher? Vor Nummer sieben waren Pfoten im Eis.
+= It is waxed paper. You know that paper. But how did it get here? There were paws in the ice outside number seven.
+@raetsel r_mappe15 art=handgriff gibt=f_elfter15
+# Seite vier, mit Foto
+= Page four, with a photograph
+Schieb beiseite, was darüberliegt.
+= Push aside whatever is lying on top.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "8d8472"
++fund tuete was=umschlag x=54 y=52 gross=1.5 dreh=4 sicht=offen
+# Eine Tüte mit Zahnabdrücken
+= A bag with tooth marks
+„Konditorei Mandel. Guten Morgen!“ Vier kleine Löcher, in zwei Reihen. So trägt nur ein Dackel die Post aus.
+= “Mandel’s Cake Shop. Good morning!” Four little holes in two rows. Only a dachshund delivers post like that.
++fund brief was=halbblatt x=24 y=68 gross=1.1 dreh=-8 sicht=offen
+# Darin: der Brief an Herrn Grabowski
+= Inside: the letter to Mr. Grabowski
+Er ist aufgeschnitten, sehr sauber, mit einem Brieföffner. Jemand hat neben „Jedem soll die Tür gehören“ ein Fragezeichen gemacht. Und darunter noch eines, kleiner.
+= It has been slit open, very neatly, with a paper knife. Next to “Everybody shall own the door they live behind” somebody has put a question mark. And below it another one, smaller.
++ding was=zeitung x=52 y=52 gross=0.85 dreh=5 lose=ja ueber=tuete
+Der Entwurf für den Sommerkatalog. „Straße, komplett, elf Türen. Zustand: bewohnt.“
+= The draft for the summer catalogue. “Street, complete, eleven doors. Condition: lived in.”
++ding was=foto x=78 y=28 gross=0.9 dreh=8
+Er selbst als Kind, zwischen seiner Mutter und Tante Adele. Auf der Rückseite steht: „Zimmer am Meer, mit Balkon. Tante fragen.“ Nur „Zimmer“ ist abgehakt.
+= Himself as a child, between his mother and Aunt Adele. On the back it says: “Room by the sea, with balcony. Ask Aunt.” Only “room” has been ticked off.
++ding was=kruemel x=80 y=76
+Bienenstich. Er schmeckt ihm also doch.
+= Honey almond cake. So he does like it.
+! Er hat den Brief gelesen, am Dreikönigstag. Und danach hat er gesagt: „Es hat niemand geantwortet.“ Jedes Wort daran ist wahr.
+= He read the letter, on the sixth of January. And after that he said, “Nobody replied.” Every word of that is true.
+@fakt f_elfter15 schrift
+# Der elfte Brief
+= The eleventh letter
+Er steckt in Konstantin Zumbuschs Mappe, aufgeschnitten und gelesen. Seit dem sechsten Januar weiß er, was darin steht. Und dass ihn sonst niemand bekommen hat.
+= It is in Konstantin Zumbusch’s folder, slit open and read. He has known since the sixth of January what it says. And that nobody else had received theirs.
+
+@verhoer v_konst15 person=konstantin wenn=f_elfter15,f_dackel15,f_wand15 gibt=f_konst15 geduld=5
+# Zum Ersten, zum Zweiten
+= Going once, going twice
++runde
+? Was geschah am Dreikönigstag?
+= What happened on the sixth of January?
+konstantin: Sie haben drei Fragen. Wer bietet?
+= You have three questions. Who’ll open the bidding?
+++satz bricht=f_dackel15
+# Am sechsten Januar war es ganz ruhig. Es kam niemand.
+= The sixth of January was perfectly quiet. Nobody came.
+> konstantin: Kein Mensch. Das kann ich beschwören.
+= Not a soul. I can swear to that.
+! konstantin: Ein Dackel. Gut. Ich habe „kein Mensch“ gesagt. Er kam mit einer Tüte im Maul und wollte Wurst.
+= A dachshund. Very well. I did say “not a soul”. He came with a bag in his mouth and wanted sausage.
+++satz
+# Ich besuche meine Tante jeden Mittwoch.
+= I visit my aunt every Wednesday.
+> konstantin: Seit Weihnachten. Vorher war ich viel unterwegs.
+= Since Christmas. Before that I travelled a great deal.
+++satz
+# Ich habe ihr kein einziges falsches Wort gesagt.
+= I haven’t told her a single untrue word.
+> konstantin: Nicht eines. Darauf lege ich Wert.
+= Not one. I set great store by that.
++runde
+? Was war in der Tüte?
+= What was in the bag?
+konstantin: Der Hund hat etwas abgegeben. Zum Zweiten?
+= The dog handed something in. Going twice?
+++satz
+# Ich habe nur weitergesagt, was ich gesehen habe.
+= I only passed on what I had seen.
+> konstantin: Elf Briefe hinaus, null herein. Eine einfache Rechnung.
+= Eleven letters out, none in. A simple sum.
+++satz bricht=f_elfter15
+# Ich hielt es für Reklame und habe es weggeworfen.
+= I took it for an advertisement and threw it away.
+> konstantin: Man bekommt so viel Papier. Man kann nicht alles aufheben.
+= One gets so much paper. One can’t keep it all.
+! konstantin: Als Lesezeichen. Ja. Ich konnte es nicht wegwerfen. Es ist ihre Schrift.
+= As a bookmark. Yes. I couldn’t throw it away. It’s her handwriting.
+++satz
+# Nach den anderen zehn hat mich niemand gefragt.
+= Nobody asked me about the other ten.
+> konstantin: Ich hätte sonst geantwortet. Vermutlich.
+= I would have answered. Presumably.
++runde
+? Warum hat er nichts gesagt?
+= Why didn’t he say anything?
+konstantin: Ich habe ihn gelesen. Zum Dritten. Und jetzt?
+= I read it. Going three times. And now?
+++satz
+# Sie verschenkt eine ganze Straße für ein paar Tassen Kaffee.
+= She is giving away a whole street for a few cups of coffee.
+> konstantin: Und wovon soll sie leben? Von Kaffee?
+= And what is she supposed to live on? Coffee?
+++satz
+# Den ganzen Winter hat keiner von denen bei ihr geklopft.
+= All winter long not one of them knocked at her door.
+> konstantin: Nicht einer. Sagen Sie mir, dass das nicht stimmt.
+= Not one. Tell me that isn’t true.
+Das kannst du nicht.
+= You can’t.
+++satz bricht=f_wand15
+# Meine Tante wollte ihre Ruhe. Und die hat sie jetzt.
+= My aunt wanted some peace. And now she has it.
+> konstantin: Sie sagt nichts mehr. Also ist sie zufrieden.
+= She doesn’t say anything any more. So she is content.
+! konstantin: „Ich kann sie nicht empfehlen“? Das hat sie gesagt? Zu wem? … Zu mir. Heute. Ich stand daneben.
+= “I can’t recommend it”? She said that? Who to? … To me. Today. I was standing right there.
++falsch
+konstantin: Das ist kein Gebot.
+= That is not a bid.
+konstantin: Gehört. Aber nicht zugeschlagen.
+= Heard. But not sold.
++abbruch
+konstantin: Ich muss den Katalog fertig machen. Kommen Sie mit etwas Besserem wieder.
+= I have to finish the catalogue. Come back with something better.
++ende
+Er legt den kleinen Hammer in die Mappe und klappt sie zu.
+= He puts the little hammer in the folder and closes it.
+konstantin: Ich dachte: Denen will sie ihre Häuser schenken? Die merken nicht einmal, dass sie nicht mehr grüßt. Ich habe ein Zimmer für sie gefunden, am Meer. Mit Balkon. Ich wollte, dass sie es gut hat.
+= I thought: those are the people she wants to give her houses to? They don’t even notice that she has stopped saying hello. I found a room for her by the sea. With a balcony. I wanted her to be well looked after.
+ich: Haben Sie sie gefragt, ob sie ans Meer will?
+= Did you ask her whether she wants to live by the sea?
+Er macht den Mund auf und wieder zu. Man merkt, dass er sonst schneller ist.
+= He opens his mouth and closes it again. You can tell he is usually quicker than this.
+konstantin: Ich habe sie gefragt, ob sie unterschreibt.
+= I asked her whether she would sign.
+@fakt f_konst15 aussage
+# Konstantin Zumbusch hat geschwiegen
+= Konstantin Zumbusch kept quiet
+Er wusste seit Januar, dass die Briefe nicht angekommen waren. Er wollte seine Tante ans Meer holen. Gefragt hat er sie nicht.
+= He had known since January that the letters hadn’t arrived. He wanted to take his aunt to the sea. He didn’t ask her.
+
+@gespraech konstantin wenn=verhoer:v_konst15,!ereignis:tuer15
+konstantin: Um sechs muss ich mit dem Vertrag vor der Tür stehen. Ich habe es ihr versprochen. Ich weiß nur nicht mehr, was ich dann sage.
+= At six I have to be at her door with the contract. I promised her. Only I no longer know what I’ll say then.
++thema sagen_k15
+# Sagen Sie ihr, was Sie weggelassen haben.
+= Tell her what you left out.
+konstantin: Das habe ich nicht gelernt. Ich kann nur laut. Ich brauche jemanden, der leise anfängt.
+= I never learned how to do that. I can only do loud. I need somebody to start off quietly.
++nichts
+konstantin: Vielleicht. Zum Ersten.
+= Perhaps. Going once.
+
+// ------------------------------------------------------------- Riekes Runde
+@ziel z_weiss15 wenn=ereignis:klopfen15 fertig=f_runde15
+# Rieke weiß noch nicht, was in den Briefen steht. Bring ihr einen.
+= Rieke doesn’t yet know what the letters say. Take one to her.
+? Sie sitzt in Zelle vier. Zeig ihr den ganzen Brief.
+= She is in cell four. Show her the whole letter.
+? Wenn sie losgeht, geh ihr leise nach.
+= When she sets off, follow her quietly.
+@gespraech rieke wenn=ereignis:gestanden15,!ereignis:geht15
+rieke: Es tropft gar nicht mehr so laut. Dann ist wohl alles heraus.
+= It isn’t dripping so loudly any more. I suppose that means it’s all come out.
++thema leid15 wenn=!ereignis:brief15
+# Tut es Ihnen leid?
+= Are you sorry?
+rieke: Nein. Doch. Fragen Sie mich etwas Leichteres.
+= No. Yes. Ask me something easier.
++zeige f_brief15 gibt=m_liest15
+Sie will den Brief nicht nehmen. Dann sieht sie, dass er aus dem Umschlag heraus ist, ohne Fenster davor.
+= She doesn’t want to take the letter. Then she sees that it is out of its envelope, with no window in front of it.
++zeige f_frage15 wenn=!ereignis:brief15
+rieke: Das ist ein Löschblatt. Da kann alles Mögliche stehen.
+= That’s blotting paper. It could say anything.
++nichts
+rieke: Bitte nicht. Ich lese heute nichts mehr.
+= Please don’t. I’m not reading anything else today.
+@ereignis geht15 wenn=m_liest15
+# Einen Fingerbreit
+= A finger’s breadth
+Rieke Immel liest den Brief so, wie man eine Treppe im Dunkeln hinuntergeht. Bei „kommt nicht in Frage“ bleibt sie stehen.
+= Rieke Immel reads the letter the way you go down a staircase in the dark. At “is out of the question” she stops.
+Sie legt den Daumen unter das erste Wort, genau dort, wo das Fenster aufhört. Sie nimmt den Daumen weg. Sie legt ihn wieder hin.
+= She puts her thumb under the first line, exactly where the window ends. She takes the thumb away. She puts it back again.
+rieke: Einen Fingerbreit. Ich habe elf Leuten den ganzen Winter weggenommen, wegen einem Fingerbreit.
+= A finger’s breadth. I took the whole winter away from eleven people because of a finger’s breadth.
+Sie steht auf und hängt sich die leere Tasche um. Zum ersten Mal heute geht sie durch die offene Tür.
+= She stands up and slings the empty bag over her shoulder. For the first time today she walks through the open door.
+rieke: Ich muss noch eine Runde gehen.
+= I have one more round to do.
++personen rieke=am_postwagen
+@stelle nach15 ort=vor_der_post wenn=ereignis:geht15,!raetsel:l_rieke15
+# Rieke Immel geht los
+= Rieke Immel sets off
+Sie hat keine Post dabei. Trotzdem geht sie, als hätte sie es eilig.
+= She has no post with her. All the same she is walking as if she were in a hurry.
++griff folgen15 raetsel=l_rieke15
+# Ihr leise nachgehen
+= Follow her quietly
+@raetsel l_rieke15 art=schleichen gibt=f_runde15
+# Eine Runde ohne Post
+= A round without any post
+Bleib hinter ihr. Sie soll zu Ende gehen dürfen.
+= Stay behind her. She should be allowed to finish.
+$ art: "folgen"
+$ wer: "rieke"
+$ start: "am_postwagen"
+$ schwer: "leicht"
+$ ich: "vor_der_post"
+$ weg: [{"ort": "vor_der_werkstatt", "pause": 2}, {"ort": "vor_dem_waschsalon", "pause": 2, "umdrehen": true}, {"ort": "vor_nummer_fuenf", "pause": 3}, {"ort": "vor_nummer_sieben", "pause": 2, "umdrehen": true}, "vor_nummer_neun"]
++entdeckt
+rieke: Ich gehe nur. Bitte. Ein Mal noch, und dann können Sie alles fragen.
+= I’m only walking. Please. One more time, and then you can ask me anything.
++verloren
+Sie ist schnell. Neun Jahre lang jeden Tag dieselbe Straße, da kennt man jede Pfütze. Du wartest, bis sie wieder am Postwagen steht.
+= She is fast. The same street every day for nine years, and you know every puddle. You wait until she is standing by the post van again.
+? Sie bleibt vor jeder Tür stehen. Bleib dann auch stehen.
+= She stops at every door. When she does, you stop too.
+? Laternen, Schneehaufen und die Bank geben Deckung.
+= Street lamps, heaps of snow and the bench give you cover.
+! Vor jeder Tür stellt sie beide Füße nebeneinander. Sie sagt etwas, sehr leise. Du glaubst, es ist „Entschuldigung“. Dann geht sie in Nummer neun hinein und lässt die zweite Stufe aus, ohne hinzusehen.
+= Outside every door she puts both feet side by side. She says something, very quietly. You think it is “sorry”. Then she goes into number nine and skips the second step without looking.
+@fakt f_runde15 gedanke
+# Die zweite Stufe
+= The second step
+Rieke Immel geht in Nummer neun die Treppe hinauf und lässt die zweite Stufe aus. Das tut nur jemand, der dort einmal gewohnt hat und nachts nicht gehört werden wollte.
+= At number nine Rieke Immel goes up the stairs and skips the second step. Only somebody who once lived there and didn’t want to be heard at night does that.
+@ereignis neun15 wenn=raetsel:l_rieke15
+# Nummer neun
+= Number nine
+Die Haustür fällt langsam zu. Durch den Spalt siehst du sie auf der dritten Stufe sitzen, die Tasche auf den Knien.
+= The front door is slowly closing. Through the gap you see her sitting on the third step with the bag on her knees.
++personen rieke=treppe_mitte_neun
+
+@ziel z_rahmen15 wenn=ereignis:neun15 fertig=f_brehm15
+# Warum gerade dieses Haus? Sieh dich im Treppenhaus von Nummer neun um.
+= Why this house of all houses? Have a look round the stairwell of number nine.
+? Am alten Türrahmen hat früher jemand ein Kind gemessen.
+= Somebody used to measure a child against the old door frame.
+? Herr Noack wohnt seit Ewigkeiten hier. Frag ihn nach Familie Brehm.
+= Mr. Noack has lived here for ages. Ask him about the Brehm family.
+@stelle rahmen15 ort=tuerrahmen wenn=ereignis:neun15|m_rahmen15,!f_rahmen15
+# Der alte Türrahmen
+= The old door frame
+Hier hat fünfundzwanzig Jahre lang niemand gestrichen. Unter dem Staub sind kleine Kerben im Holz.
+= Nobody has painted here for twenty-five years. Under the dust there are little notches in the wood.
++griff wischen15 raetsel=r_rahmen15
+# Den Staub wegwischen
+= Wipe away the dust
+@raetsel r_rahmen15 art=handgriff gibt=f_rahmen15
+# So groß war einmal jemand
+= Somebody was once this tall
+Wisch von unten nach oben.
+= Wipe from the bottom up.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ belag: "staub"
++fund vier was=kratzer x=46 y=84 gross=0.9 sicht=pinsel
+# Eine Kerbe, ganz unten
+= A notch, right at the bottom
+„R., vier Jahre. Hat sich auf die Zehen gestellt.“ Die Schrift ist die von Herrn Noack.
+= “R., four years old. Stood on tiptoe.” The handwriting is Mr. Noack’s.
++fund sechs was=kratzer x=52 y=58 gross=0.9 sicht=pinsel
+# Eine Handbreit höher
+= A hand’s breadth higher
+„R., sechs Jahre. Liest.“ Unterstrichen, zweimal.
+= “R., six years old. Can read.” Underlined, twice.
++fund acht was=kratzer x=48 y=34 gross=0.9 sicht=pinsel
+# Die letzte Kerbe
+= The last notch
+„Rieke, acht Jahre. Trägt die Post.“ Darüber ist nur noch glattes Holz.
+= “Rieke, eight years old. Carries the post.” Above that there is nothing but smooth wood.
++fund schild was=ladenschild x=76 y=20 gross=0.8 sicht=pinsel
+# Ein übermaltes Klingelschild
+= A bell sign, painted over
+Man kann es mit dem Daumen noch lesen: Brehm, dritter Stock.
+= You can still read it with your thumb: Brehm, third floor.
++ding was=spinnwebe x=20 y=14
+Hier wohnt auch jemand. Schon lange und ganz ohne Klingel.
+= Somebody lives here too. Has done for a long time, and without a bell.
+? Mit dem Pinsel wird aus Staub wieder Schrift.
+= With the brush, dust turns back into writing.
+! Acht Jahre alt, und dann hört das Messen auf.
+= Eight years old, and then the measuring stops.
+@fakt f_rahmen15 ding
+# „Rieke, acht Jahre. Trägt die Post.“
+= “Rieke, eight years old. Carries the post.”
+So steht es am Türrahmen von Nummer neun, in Herrn Noacks Schrift. Daneben ein übermaltes Klingelschild: Brehm.
+= That is what it says on the door frame of number nine, in Mr. Noack’s handwriting. Beside it is a bell sign, painted over: Brehm.
+@schluss f_rahmen15,f_post15 gibt=f_brehm15
+Familie Brehm ist verzogen, vor fünfundzwanzig Jahren. Eine davon ist zurückgekommen. Sie heißt jetzt Immel, und sie trägt wieder die Post.
+= The Brehm family moved away twenty-five years ago. One of them has come back. Her name is Immel now, and she is carrying the post again.
+@fakt f_brehm15 gedanke
+# Rieke Immel hieß einmal Rieke Brehm
+= Rieke Immel was once Rieke Brehm
+Der halbe Brief in Walters Tasche gehört ihr. Walter hätte nur über die Straße gehen müssen.
+= The half letter in Walter’s bag belongs to her. All Walter had to do was cross the street.
+
+@ziel z_fragen15 wenn=f_brehm15 fertig=raetsel:r_rieke15
+# Setz dich zu Rieke auf die Treppe. Frag sie nach damals.
+= Sit down with Rieke on the stairs. Ask her about back then.
+? Neben ihr auf der dritten Stufe ist noch Platz.
+= There is room beside her on the third step.
+@gespraech rieke wenn=ereignis:neun15,!raetsel:r_rieke15
+Sie sitzt auf der dritten Stufe. Sie rückt ein Stück, ohne aufzusehen.
+= She is sitting on the third step. She moves over a little without looking up.
++nichts
+rieke: Später. Setzen Sie sich lieber.
+= Later. Why don’t you sit down.
+@stelle stufe15 ort=an_den_kaesten_neun wenn=f_brehm15,!raetsel:r_rieke15
+# Die dritte Stufe
+= The third step
+Die Mitte ist ein wenig ausgetreten. Es passt genau ein Kind hinein.
+= It is a little worn in the middle. Exactly one child fits into the hollow.
++griff setzen15 raetsel=r_rieke15
+# Dich danebensetzen
+= Sit down beside her
+@raetsel r_rieke15 art=handgriff gibt=f_damals15,f_oben15
+# Auf der dritten Stufe
+= On the third step
+Frag sie so, dass sie selbst erzählen kann.
+= Ask in a way that lets her tell it herself.
+$ handgriff: "befragen"
+$ person: "rieke"
++ton miene=ruhig
+Ich habe nur die Runde zu Ende gemacht. Man lässt eine Runde nicht halb liegen.
+= I was only finishing my round. You don’t leave a round half done.
+++antwort gut=2 miene=erschrocken
+# „Warum die dritte Stufe?“
+= “Why the third step?”
+„Die erste ist kalt, und die zweite knarrt“, sagt sie sofort. Dann hört sie, was sie gesagt hat.
+= “The first is cold and the second creaks,” she says at once. Then she hears what she has said.
+++antwort gut=1 miene=traurig
+# „Sie müssen müde sein.“
+= “You must be tired.”
+„Müde bin ich seit Dezember“, sagt sie. „Aber heute merke ich es.“
+= “I’ve been tired since December,” she says. “But today I’m noticing it.”
+++antwort gut=0 miene=aergerlich
+# „Warum haben Sie uns nicht gesagt, wer Sie sind?“
+= “Why didn’t you tell us who you are?”
+„Sie haben gefragt, wo ich sie verloren habe“, sagt sie. „Nach etwas anderem hat keiner gefragt.“
+= “You asked where I lost them,” she says. “Nobody asked about anything else.”
++gesicht
+++satz miene=ruhig
+Ich war acht. Ich konnte schon alles lesen.
+= I was eight. I could already read everything.
+++satz miene=freundlich
+Herr Noack hat gesagt, ich werde einmal einen Meter siebzig.
+= Mr. Noack said I’d be five foot seven one day.
+++satz miene=ruhig verrat=traurig
+An den Brief von damals erinnere ich mich kaum.
+= I hardly remember that letter from back then.
+++satz miene=freundlich
+In der neuen Wohnung gab es einen Aufzug. Da braucht einen keiner auf der Treppe.
+= The new flat had a lift. Nobody needs you on the stairs there.
+! „Jedes Wort“, sagt sie. „Ich kann jedes Wort. Es waren ja nicht viele.“
+= “Every word,” she says. “I know every word. There weren’t many of them.”
++schweigen miene=traurig sekunden=8
+Es hat zweimal geklingelt. Zweimal heißt, es ist etwas Schönes. Ich bin hinuntergerannt …
+= The bell rang twice. Twice means it’s something nice. I ran down …
+- Ist Ihnen auch kalt?
+= Are you cold as well?
+- Die Briefkästen müsste einmal jemand ölen.
+= Somebody ought to oil those letter boxes.
+- Ich halte Sie bestimmt auf.
+= I’m sure I’m keeping you.
+! „Ja“, sagt sie höflich. Und dann erzählt sie dir etwas über Briefkästen. Du wartest lieber noch einmal.
+= “Yes,” she says politely. And then she tells you something about letter boxes. You had better wait once more.
+> … und dann habe ich in das Fenster gesehen. Und ich habe ihn selbst hinaufgetragen.
+= … and then I looked at the window. And I carried it upstairs myself.
++ende
+Sie macht ihre leere Tasche auf. Sie ist gar nicht leer. Im Seitenfach steckt ein halbes Blatt, in einer gewachsten Tüte.
+= She opens her empty bag. It isn’t empty at all. In the side pocket is half a page, in a waxed bag.
+@fakt f_damals15 aussage
+# Zweimal geklingelt
+= Two rings
+Mit acht Jahren nahm Rieke dem Briefträger einen Brief aus der Hand und trug ihn selbst zu ihren Eltern hinauf. Im Fenster stand: Kündigung. Seitdem liest sie nur noch Fenster.
+= When she was eight, Rieke took a letter from the postman’s hand and carried it up to her parents herself. The window said: Notice to quit. Since then she only reads windows.
+@fakt f_oben15 schrift
+# Riekes obere Hälfte
+= Rieke’s top half
+Fünfundzwanzig Jahre alt. Unten glatt abgeschnitten. Sie trägt sie immer bei sich.
+= Twenty-five years old. Cut off smoothly at the bottom. She always carries it with her.
+- Gedruckt: Kündigung
+= Printed: Notice to quit
+- Ihre Wohnung im dritten Stock müssen Sie zum ersten April verlassen.
+= You must leave your flat on the third floor by the first of April.
+- Das Dach darüber trägt keinen Winter mehr …
+= The roof above it won’t stand another winter …
+
+// ============================================================= Dritter Akt: Guten Morgen
+@ziel z_walter_neun15 wenn=raetsel:r_rieke15 fertig=ereignis:annahme15
+# Walter hat etwas für Familie Brehm. Sag ihm, wo sie ist.
+= Walter has something for the Brehm family. Tell him where they are.
+? Er sitzt auf der Wartebank in der Poststelle. Zeig ihm, was am Türrahmen steht.
+= He is sitting on the bench in the post office. Show him what it says on the door frame.
+@gespraech walter wenn=ereignis:zehn15,!ereignis:annahme15
+Walter hat die Tasche zwischen den Füßen und sieht sie an, als hätte sie ihm etwas getan.
+= Walter has his bag between his feet and is looking at it as if it had done something to him.
++thema rieke_zwei15 wenn=ereignis:gestanden15
+# Bist du ihr böse?
+= Are you angry with her?
+walter: Ich hab ihr alles beigebracht. Wie man die Tasche trägt. Wie man mit Dackeln redet. Bloß das nicht. Ich hab gedacht, das weiß man.
+= I taught her everything. How to carry the bag. How to talk to dachshunds. Just not that. I thought that was something you knew.
++zeige f_brief15 wenn=!f_brehm15
+walter: Kommt nicht in Frage. Ach, du meine Güte. Und ich hab gesagt, mir wär lieber, sie wären weg.
+= Out of the question. Oh, my goodness. And I said I’d rather they were gone.
++zeige f_brehm15 wenn=raetsel:r_rieke15 gibt=m_walter_weiss15
+Er sagt erst einmal gar nichts. Er zählt etwas an den Fingern ab, und es sind Jahre.
+= At first he says nothing at all. He is counting something on his fingers, and it is years.
+walter: Die Kleine mit den Zöpfen.
+= The little one with the plaits.
++zeige f_brehm15 wenn=!raetsel:r_rieke15
+walter: Brehm? Unsere Rieke? Dann geh erst zu ihr. So was sagt man nicht über den Kopf von einem weg.
+= Brehm? Our Rieke? Then go to her first. You don’t discuss that sort of thing over somebody’s head.
++nichts
+walter: Das ist nicht meine Tour. Heute ist gar nichts meine Tour.
+= That’s not my round. Nothing’s my round today.
+
+@ereignis annahme15 wenn=m_walter_weiss15 gibt=f_unten15 zu=vor_nummer_neun
+# Zweimal
+= Twice
+Vor Nummer neun setzt Walter die Mütze auf. Dann klingelt er. Einmal. Und noch einmal.
+= Outside number nine Walter puts on his cap. Then he rings the bell. Once. And once again.
+walter: Familie Brehm?
+= The Brehm family?
+Drinnen knarrt die zweite Stufe.
+= Inside, the second step creaks.
+rieke: Ja.
+= Yes.
+walter: Ich bringe Ihnen den Rest.
+= I’ve brought you the rest.
+Sie nimmt den halben Brief, aber sie sieht ihn nicht an. Sie sieht Walter ins Gesicht. Es fällt ihr schwer. Sie tut es trotzdem.
+= She takes the half letter, but she doesn’t look at it. She looks Walter in the face. It is hard for her. She does it all the same.
+walter: Das war ich. Damals. So ein netter Umschlag, dachte ich, und klingel zweimal. Du hast ihn mir aus der Hand genommen. „Danke, Herr Briefträger.“ Und ich bin weitergegangen. Ich hatte noch die halbe Straße.
+= That was me. Back then. Such a nice envelope, I thought, and I rang twice. You took it out of my hand. “Thank you, Mr. Postman.” And I walked on. I still had half the street to do.
+rieke: Ich weiß. Ich habe Sie am ersten Tag wiedererkannt. An der Klingel.
+= I know. I recognised you on the very first day. By the way you ring.
+walter: Neun Jahre! Warum hast du nichts gesagt?
+= Nine years! Why didn’t you say anything?
+rieke: Sie waren so stolz, dass ich schon jeden Hund kannte.
+= You were so proud that I already knew every dog.
+Walter lacht, und mittendrin hört es auf, Lachen zu sein. Rieke liest. Sie liest über das Fenster hinaus, bis ganz nach unten.
+= Walter laughs, and halfway through it stops being a laugh. Rieke reads. She reads past the window, all the way down.
+@fakt f_unten15 schrift
+# Die untere Hälfte
+= The bottom half
+Mit der Feder geschrieben, oben glatt abgeschnitten.
+= Written in ink, cut off smoothly at the top.
+- … und ich will nicht, dass Ihnen etwas geschieht.
+= … and I don’t want anything to happen to you.
+- Ziehen Sie zu mir, in Nummer fünf. Vier Zimmer, und ich brauche nur eines.
+= Move in with me, at number five. Four rooms, and I only need one.
+- Ihre Tochter sagt mir jeden Tag Guten Morgen. Sonst sagt es niemand.
+= Your daughter says good morning to me every day. Nobody else does.
+- Das möchte ich nicht verlieren. A. Zumbusch
+= I wouldn’t want to lose that. A. Zumbusch
+@schluss f_oben15,f_unten15 gibt=f_ganz15
+Die obere Hälfte war eine Kündigung. Der ganze Brief war eine Einladung. Dazwischen liegt ein sehr gerader Schnitt.
+= The top half was a notice to quit. The whole letter was an invitation. Between the two lies a very straight cut.
+@fakt f_ganz15 schrift
+# Der ganze Brief an Familie Brehm
+= The whole letter to the Brehm family
+Fünfundzwanzig Jahre alt, in der Mitte durchgeschnitten. Frau Zumbusch wollte niemanden loswerden. Sie wollte, dass jemand einzieht.
+= Twenty-five years old, cut through the middle. Mrs. Zumbusch didn’t want to get rid of anybody. She wanted somebody to move in.
+- Ihre Wohnung im dritten Stock müssen Sie zum ersten April verlassen. Das Dach darüber trägt keinen Winter mehr, und ich will nicht, dass Ihnen etwas geschieht.
+= You must leave your flat on the third floor by the first of April. The roof above it won’t stand another winter, and I don’t want anything to happen to you.
+- Ziehen Sie zu mir, in Nummer fünf. Ihre Tochter sagt mir jeden Tag Guten Morgen. Sonst sagt es niemand.
+= Move in with me, at number five. Your daughter says good morning to me every day. Nobody else does.
+
+@ziel z_elf_leute15 wenn=ereignis:annahme15 fertig=ereignis:elf15
+# Bald ist es sechs. Alle elf müssen vor Nummer fünf stehen. Hol sie heraus.
+= It will soon be six. All eleven have to be standing outside number five. Get them out of their houses.
+? Auf der Bank vor Nummer fünf sitzen Milo und Jette und haben einen Plan.
+= Milo and Jette are sitting on the bench outside number five, and they have a plan.
+? In dieser Straße hat jeder etwas, bei dem er sofort kommt.
+= Everybody in this street has one thing that makes them come at once.
+@stelle bank15 ort=bank_fuenf wenn=ereignis:annahme15,!raetsel:r_elf15
+# Ein Plan auf der Rückseite vom Fahrplan
+= A plan on the back of a timetable
+Milo hat elf Türen gemalt. Jette hat dazugeschrieben, wer dahinter wohnt. „Einfach klopfen geht nicht“, sagt sie. „Die denken alle, es ist was Schlimmes.“
+= Milo has drawn eleven doors. Jette has written down who lives behind them. “Just knocking won’t work,” she says. “They all think it’s something bad.”
++griff plan_elf15 raetsel=r_elf15
+# Überlegen, wer wobei herauskommt
+= Work out what brings each of them out
+@raetsel r_elf15 art=zuordnen
+# Elf Türen in zwanzig Minuten
+= Eleven doors in twenty minutes
+Was bringt wen auf die Straße?
+= What brings whom out into the street?
++links
+Frau Mandel
+= Mrs. Mandel
+Herr Tietjen
+= Mr. Tietjen
+Herr Noack
+= Mr. Noack
+Herr Grabowski
+= Mr. Grabowski
+Nachtschwester Lutz
+= Nurse Lutz
+Der Schachklub
+= The chess club
++rechts
+„Ihr Ofen piept!“
+= “Your oven’s beeping!”
+Eine Fahrradklingel, die hakt
+= A bicycle bell that sticks
+„Es schneit wieder!“
+= “It’s snowing again!”
+Dreimal Bellen
+= Three barks
+Frisches Brot, vor die Tür gehalten
+= Fresh bread, held outside the door
+„Jemand hat den Turm verschoben!“
+= “Somebody’s moved the rook!”
+? Der eine misst, der andere repariert, der Dritte geht jedem Antrag nach.
+= One measures, another repairs, a third looks into every motion.
+? Wer nachts arbeitet, wacht von einem Geruch am liebsten auf.
+= People who work nights like best to be woken by a smell.
+! Milo klingelt, Jette ruft, Paragraf bellt dreimal. Walter und Rieke nehmen die geraden Nummern. Im dritten Stock fängt eine Trompete an, und zwei Türen weiter kommt eine Klavierlehrerin herausgelaufen, weil der Ton zu tief ist.
+= Milo rings, Jette shouts, Paragraph barks three times. Walter and Rieke take the even numbers. On the third floor a trumpet starts up, and two doors down a piano teacher comes running out because the note is flat.
+
+@ereignis elf15 wenn=raetsel:r_elf15 zeit=abend zu=am_kleinen_bach
+# Zehn vor sechs
+= Ten to six
+Sie stehen alle auf der Straße, zum ersten Mal seit Dezember. Der Schachklub hat das Brett mitgebracht. Eine Nachtschwester kaut Brot und trägt nur einen Stiefel. Zwanzig Pfützenkinder halten sich an einem Seil.
+= They are all out in the street for the first time since December. The chess club has brought its board. A night nurse is chewing bread and wearing only one boot. Twenty Puddle Kids are holding on to a rope.
+Das Milchglas ist dunkel. Um sechs kommt der Vertrag.
+= The frosted glass is dark. At six the contract is coming.
+tietjen: Und wer klopft?
+= And who’s going to knock?
+Niemand will. Alle haben heute schon einmal geklopft.
+= Nobody wants to. They have all knocked once today already.
+grabowski: Man müsste etwas sagen, das sie nicht für einen Vorwurf hält.
+= One would have to say something that she won’t take for a reproach.
+Rieke Immel steht ganz hinten, den Brief in der Hand, den ganzen.
+= Rieke Immel is standing right at the back, with the letter in her hand, the whole letter.
++personen rieke=vor_nummer_fuenf walter=22.5/9.5 mandel=24.5/9.5 tietjen=20.5/10.5 noack=25.5/10.5 grabowski=27.5/9.5 jette=18.5/9.5 milo=17.5/10.5 fatma=22.5/11.5 marlies=19.5/11.5 enzo=17.5/11.5 konstantin=26.5/11.5 dombrowsky=15.5/10.5
+
+@ziel z_sagen15 wenn=ereignis:elf15 fertig=ereignis:tuer15
+# Rieke soll es versuchen. Aber was sagt man durch eine geschlossene Tür?
+= Rieke should try. But what do you say through a closed door?
+? Es muss etwas sein, das Frau Zumbusch wiedererkennt.
+= It has to be something Mrs. Zumbusch will recognise.
+? Herr Noack hat erzählt, was das Mädchen von der dritten Stufe jeden Tag gesagt hat.
+= Mr. Noack told you what the girl from the third step used to say every day.
+@stelle glas15 ort=vor_nummer_fuenf wenn=ereignis:elf15,!ereignis:tuer15
+# Das Milchglas
+= The frosted glass
+„Bitte klopfen. Bitte laut.“ Rieke hebt die Hand und lässt sie wieder sinken. „Ich weiß nicht, was“, sagt sie.
+= “Please knock. Please knock loudly.” Rieke raises her hand and lets it drop again. “I don’t know what to say,” she says.
++griff leise15 raetsel=r_glas15
+# Ihr etwas ins Ohr sagen
+= Whisper something in her ear
+@raetsel r_glas15 art=auswahl gibt=m_gesagt15
+# Durch eine geschlossene Tür
+= Through a closed door
+Was soll Rieke sagen?
+= What should Rieke say?
+$ loesung: [3]
++optionen
+„Bitte unterschreiben Sie nicht!“
+= “Please don’t sign!”
+„Wir sagen alle Ja!“
+= “We’re all saying yes!”
+„Guten Morgen, Frau Zumbusch.“
+= “Good morning, Mrs. Zumbusch.”
+„Es war alles ein Irrtum. Ich kann es erklären.“
+= “It was all a mistake. I can explain.”
+? Durch eine Tür versteht man keine Sätze. Man versteht nur, wer da steht.
+= You can’t make out sentences through a door. You can only make out who is standing there.
+! „Es ist gleich sechs Uhr abends“, flüstert Rieke. „Ich weiß“, sagst du.
+= “It’s nearly six in the evening,” Rieke whispers. “I know,” you say.
+
+@ereignis tuer15 wenn=m_gesagt15
+# Guten Morgen
+= Good morning
+Rieke stellt beide Füße nebeneinander, genau vor das Glas.
+= Rieke puts both feet side by side, right in front of the glass.
+rieke: Guten Morgen, Frau Zumbusch.
+= Good morning, Mrs. Zumbusch.
+Nichts. Sogar die Dachrinnen warten. Dann geht drinnen das Licht an.
+= Nothing. Even the gutters are waiting. Then a light goes on inside.
+zumbusch: Lauter.
+= Louder.
+rieke: Guten Morgen, Frau Zumbusch!
+= Good morning, Mrs. Zumbusch!
+Eine Kette rasselt. Die Tür geht auf, gerade so breit wie ein Gesicht.
+= A chain rattles. The door opens, just as wide as a face.
+zumbusch: Du hast die Zöpfe abgeschnitten.
+= You’ve cut off your plaits.
+rieke: Ja.
+= Yes.
+zumbusch: Guten Morgen, Kind. Du kommst spät heute.
+= Good morning, child. You’re late today.
+Dann sieht sie, wer dahintersteht. Sie sieht sie alle der Reihe nach an, und jeder hält einen Brief in der Hand.
+= Then she sees who is standing behind her. She looks at them all, one after another, and each of them is holding a letter.
+mandel: Ja.
+= Yes.
+tietjen: Ja. Und ich hab einen Stuhl.
+= Yes. And I’ve got a chair.
+noack: Ja. Null Zentimeter.
+= Yes. Nought centimetres.
+grabowski: Ja. Ohne Einschränkung.
+= Yes. Without reservation.
+jette: Jo.
+= Yep.
+Es dauert eine Weile, bis elf Leute Ja gesagt haben. Am längsten braucht der Schachklub, weil Schwarz erst Weiß fragen muss.
+= It takes a while for eleven parties to say yes. The chess club takes longest, because Black has to ask White first.
+zumbusch: Ihr habt drei Monate gebraucht.
+= It took you three months.
+walter: Die Post war langsam.
+= The post was slow.
++personen zumbusch=23.5/8.5 rieke=24.5/8.5
+
+@ereignis wahl15 wenn=ereignis:tuer15
+# Wer war das?
+= Who did that?
+Frau Zumbusch hält einen der Umschläge gegen das Licht. Das Papier ist wellig, und auf der Tüte steht „Guten Morgen!“.
+= Mrs. Zumbusch holds one of the envelopes up to the light. The paper is wavy, and on the bag it says “Good morning!”
+zumbusch: Im Schnee? Wer legt denn meine Briefe in den Schnee?
+= In the snow? Who puts my letters in the snow?
+Auf einmal sehen alle in den kleinen Bach. Nur Rieke sieht dich an.
+= All at once everybody is looking into the little stream. Only Rieke is looking at you.
++wahl
+# Was sagst du?
+= What do you say?
+++option selbst gibt=g_zb_rieke_selbst
+# Nichts. Rieke kann das selbst sagen.
+= Nothing. Rieke can say it herself.
+Du siehst sie nur an und nickst. Sie holt Luft.
+= You just look at her and nod. She takes a breath.
+rieke: Ich. Ich habe das Wort im Fenster gesehen und nicht weitergelesen. Ich wollte, dass keiner im Winter gehen muss.
+= I did. I saw the word in the window and didn’t read on. I didn’t want anybody to have to leave in winter.
+zumbusch: Und ich wollte ein altes Formular aufbrauchen. Da haben wir ja beide schön gespart.
+= And I wanted to use up an old form. So we both did a fine job of saving.
+++option winter gibt=g_zb_rieke_winter
+# „Der Winter.“
+= “The winter did.”
+zumbusch: Der Winter nimmt keine Brötchentüten.
+= The winter doesn’t use bread roll bags.
+Sie sieht Rieke an, sehr lange. Dann faltet sie die Tüte zusammen und steckt sie in ihre Schürze.
+= She looks at Rieke for a very long time. Then she folds up the bag and puts it in her apron.
+zumbusch: Gut. Dann war es der Winter. Sagt ihm, er hat sehr ordentlich gearbeitet.
+= Very well. Then it was the winter. Tell him he did a very tidy job.
+
+@ereignis sechs15 wenn=ereignis:wahl15
+# Sechs Uhr
+= Six o’clock
+Die Kirchturmuhr schlägt. Konstantin Zumbusch steht am Rand, den Vertrag unter dem Arm. Er kommt nicht näher.
+= The church clock strikes. Konstantin Zumbusch is standing at the edge with the contract under his arm. He doesn’t come any closer.
+konstantin: Tante Adele. Ich habe dir seit Januar etwas nicht gesagt.
+= Aunt Adele. There’s something I haven’t told you since January.
+Er sagt es ohne Hammer. Er braucht vier Sätze, und keiner davon ist glatt.
+= He says it without the hammer. It takes him four sentences, and none of them is smooth.
+zumbusch: Du hättest mich fragen können.
+= You could have asked me.
+konstantin: Willst du ans Meer?
+= Do you want to live by the sea?
+zumbusch: Um Himmels willen. Ich vertrage keinen Fisch. Aber alle elf Tage ist bei mir ein Loch im Plan, da fängt es wieder von vorn an. Da könntest du kommen.
+= Good heavens, no. Fish doesn’t agree with me. But after every eleven days there’s a gap in the plan before it starts again. You could come then.
+Er sieht den Vertrag an. Jette nimmt ihn ihm aus der Hand und fängt an zu falten.
+= He looks at the contract. Jette takes it out of his hand and begins to fold.
+
+@ereignis formular_selbst15 wenn=ereignis:sechs15,g_zb_rieke_selbst
+# Das Kästchen
+= The box
+Herr Dombrowsky hält sein Formular auf einer Mülltonne fest. Der Wagen wartet mit laufendem Motor.
+= Mr. Dombrowsky is holding his form down on a dustbin. The van is waiting with its engine running.
+dombrowsky: Grund der Verspätung. Ich nehme „Sonstiges“. Und in die Zeile schreibe ich … Wie schreibt man „Fürsorge“?
+= Reason for delay. I’ll go for “other”. And on the line I’ll write … How do you spell “care”?
+walter: Mit einer Ermahnung dran. Die geb ich ihr selbst. Montags um sieben, bei mir auf der Runde. Grundkurs Klingeln.
+= With a warning attached. I’ll give it to her myself. Mondays at seven, on my round. Bell-ringing for beginners.
+@ereignis formular_winter15 wenn=ereignis:sechs15,g_zb_rieke_winter
+# Das Kästchen
+= The box
+Herr Dombrowsky hält sein Formular auf einer Mülltonne fest. Der Wagen wartet mit laufendem Motor.
+= Mr. Dombrowsky is holding his form down on a dustbin. The van is waiting with its engine running.
+dombrowsky: Grund der Verspätung: Witterung. Das ist nicht falsch. Es lag wirklich sehr viel Schnee.
+= Reason for delay: weather. That isn’t wrong. There really was a great deal of snow.
+Rieke Immel nimmt ihm den Stift aus der Hand und schreibt etwas darunter. Er liest es, bis zum letzten Punkt.
+= Rieke Immel takes the pen out of his hand and writes something underneath. He reads it, right down to the last full stop.
+dombrowsky: „Ich wollte nicht, dass jemand gehen muss. Rieke Immel, geborene Brehm.“ Das passt nicht in das Kästchen. Ich lasse es trotzdem stehen.
+= “I didn’t want anybody to have to leave. Rieke Immel, née Brehm.” That doesn’t fit in the box. I’ll let it stand all the same.
+
+@ereignis stube15 wenn=ereignis:formular_selbst15|ereignis:formular_winter15 zu=im_flur_fuenf
+# Zwölf Tassen
+= Twelve cups
+In Nummer fünf brennt jetzt überall Licht. Frau Mandel trägt einen ganzen Kuchen herein und setzt sich als Erste hin.
+= The lights are on all over number five now. Mrs. Mandel carries in a whole cake and is the first to sit down.
+Rieke Immel hält ihre beiden Hälften aneinander. An der rechten Seite sind kleine Löcher.
+= Rieke Immel is holding her two halves together. Along the right-hand side there are little holes.
+rieke: Geschrieben haben Sie ihn. Das weiß ich jetzt. Aber von wem ist der Schnitt?
+= You wrote it. I know that now. But who is the cut from?
+Es wird still in der Stube. Frau Zumbusch sieht den Sekretär an und dann wieder weg.
+= It goes quiet in the room. Mrs. Zumbusch looks at the bureau and then away again.
+zumbusch: Zweite Schublade. Holen Sie ihn. Ich habe da seit Jahren nicht mehr hineingesehen.
+= Second drawer. You fetch it. I haven’t looked in there for years.
++personen zumbusch=am_alten_sessel rieke=am_neuen_sessel mandel=30.5/3.5 konstantin=am_stubenfenster tietjen=im_flur_fuenf noack=22.5/3.5 grabowski=24.5/5.5 jette=am_kleinen_bach milo=20.5/10.5 walter=hinter_dem_milchglas fatma=28.5/5.5 marlies=bank_fuenf enzo=22.5/9.5 dombrowsky=vor_der_post
+
+@ziel z_streifen15 wenn=ereignis:stube15 fertig=f_streifen15
+# Von wem ist der Schnitt? Sieh in den Sekretär von Frau Zumbusch.
+= Who is the cut from? Look in Mrs. Zumbusch’s bureau.
+? Er steht in ihrer Stube. Die zweite Schublade.
+= It is in her sitting room. The second drawer.
+@stelle sekretaer15 ort=sekretaer_z wenn=ereignis:stube15,!raetsel:r_schub15
+# Der Sekretär
+= The bureau
+Auf der Platte liegt eine Schreibfeder. Daneben liegt ein hoher Stapel Papier, das noch gut ist.
+= On top lies a pen with a steel nib. Beside it is a tall stack of paper that is still good.
++griff schublade15 raetsel=r_schub15
+# Die zweite Schublade öffnen
+= Open the second drawer
+@raetsel r_schub15 art=handgriff
+# Die zweite Schublade
+= The second drawer
+Such nach etwas Schmalem mit Zähnen.
+= Look for something narrow with teeth.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "a08c6c"
+$ rahmen: "schublade"
++fund band was=hutschleife farbe=b3423a x=26 y=34 gross=0.9 dreh=-10 sicht=offen
+# Ein rotes Zopfband
+= A red hair ribbon
+Daran hängt ein Zettel: „Dritte Stufe, Nummer neun. Im April gefunden.“ Es ist sauber aufgewickelt.
+= A note is attached to it: “Third step, number nine. Found in April.” It is neatly wound up.
++fund streifen was=zettel x=60 y=60 gross=1.1 dreh=6 sicht=offen gibt=f_streifen15
+# Ein schmaler Streifen
+= A narrow strip
+An einer Seite hat er kleine Zähne. Er lag ganz unten, unter allem, was noch gut ist.
+= It has little teeth down one side. It was right at the bottom, under everything that is still good.
++ding was=papiere x=60 y=58 gross=1.6 lose=ja ueber=streifen
+Alte Formulare. „Kündigung.“ „Mieterhöhung.“ „Sonstiges.“ Von „Sonstiges“ sind nur noch zwei da.
+= Old forms. “Notice to quit.” “Rent increase.” “Other.” There are only two left of “Other”.
++ding was=fuellfeder x=82 y=26 gross=0.9
+Schreibt nicht mehr. Ist aber noch gut.
+= Doesn’t write any more. But it’s still good.
++ding was=schachtel x=24 y=76 gross=0.9
+Hundepastillen, Geschmack Leberwurst.
+= Dog treats, liver sausage flavour.
+! Der dritte Streifen. Er kam vor vielen Jahren mit der Post, ohne Absender. Wer ihn bekommt, erkennt ihn sofort, denn es steht der eigene Name darauf.
+= The third strip. It came by post many years ago, with no sender. Whoever gets one recognises it at once, because their own name is on it.
+@fakt f_streifen15 schrift bleibt
+# Der Streifen aus Buch vierundsiebzig
+= The strip from book seventy-four
+Er lag in der zweiten Schublade, unter den alten Formularen.
+= It was lying in the second drawer, under the old forms.
+- Von wem: Adele Zumbusch, Brückenstraße fünf
+= Who from: Adele Zumbusch, five Bridge Street
+- Welche Zeile macht ihr Angst: die mit „Guten Morgen“
+= Which line frightens her: the one with “good morning”
+- Sie sagt: Man bettelt nicht bei seinen Mietern.
+= She says: You don’t beg from your tenants.
+
+@ziel z_warum15 wenn=f_streifen15 fertig=f_warum15
+# Zeig Frau Zumbusch den Streifen. Dann muss sie nicht selbst anfangen.
+= Show Mrs. Zumbusch the strip. Then she won’t have to be the one to begin.
+? Sie sitzt in ihrer Stube, in dem Sessel mit der Mulde.
+= She is in her sitting room, in the armchair with the hollow.
+@gespraech zumbusch wenn=ereignis:stube15,!ereignis:schluss15
+Frau Zumbusch sitzt in dem Sessel mit der Mulde. In dem anderen, der wie neu ist, sitzt Rieke. Sie sitzt sehr vorsichtig.
+= Mrs. Zumbusch is sitting in the armchair with the hollow. In the other one, the one that looks like new, sits Rieke. She is sitting very carefully.
++thema schild_z15
+# Warum hängt draußen noch das alte Schild?
+= Why is the old sign still up outside?
+zumbusch: „Bitte laut.“ Das hat die Detektei hängen lassen. Ich habe gedacht, dann versucht es vielleicht einmal jemand.
+= “Knock loudly.” The detectives left it behind. I thought: then perhaps somebody will try it one day.
++zeige f_streifen15 gibt=f_warum15
+Sie nimmt ihn nicht. Sie nickt nur, wie man jemandem zunickt, den man lange nicht gegrüßt hat.
+= She doesn’t take it. She only nods, the way you nod to somebody you haven’t greeted for a long time.
+zumbusch: Meine Schwester lag im Haus am Hang. Im Nebenzimmer schlief eine Dame nicht. Ich hatte den Brief in der Tasche und habe ihn ihr vorgelesen. Bis zu dem Guten Morgen. Da war meine Stimme weg.
+= My sister was in Hillside House. In the next room there was a lady who wasn’t asleep. I had the letter in my bag and read it to her. As far as the good morning. Then my voice was gone.
+zumbusch: Sie hat gefragt: „Möchten Sie die untere Hälfte behalten?“ Und ich habe gesagt: „Man bettelt nicht bei seinen Mietern.“
+= She asked, “Would you like to keep the bottom half?” And I said, “You don’t beg from your tenants.”
+rieke: Wir wären gekommen.
+= We would have come.
+zumbusch: Das weiß ich jetzt.
+= I know that now.
+ich: Und im Dezember haben Sie es noch einmal versucht.
+= And in December you tried again.
+zumbusch: Diesmal ganz. Ich habe nichts weggelassen. Und dann war es drei Monate still. Da habe ich gedacht: Siehst du, Adele. Beim ersten Mal hattest du recht.
+= In full, this time. I didn’t leave anything out. And then it was quiet for three months. So I thought: you see, Adele. You were right the first time.
+Frau Mandel legt ihr ein Stück Bienenstich auf den Teller. Im Sitzen.
+= Mrs. Mandel puts a slice of honey almond cake on her plate. Sitting down.
++nichts
+zumbusch: Zeigen Sie mir das alle elf Tage. Ich habe jetzt Termine.
+= Show me that some other day. I have appointments now.
+@fakt f_warum15 aussage
+# Man bettelt nicht
+= You don’t beg
+Adele Zumbusch hat die Zeile wegschneiden lassen, in der sie um Gesellschaft bat. Sie hat sich geschämt. Damit wurde aus einer Einladung eine Kündigung.
+= Adele Zumbusch had the line cut in which she asked for company. She was ashamed. And so an invitation turned into a notice to quit.
+@gespraech rieke wenn=ereignis:stube15,!ereignis:schluss15
+Rieke Immel hat das rote Band um den Finger gewickelt. Sie hat ihr Namensschild wieder angesteckt.
+= Rieke Immel has wound the red ribbon round her finger. She has pinned her name badge back on.
++thema karte_r15 wenn=f_warum15 gibt=m_karte15
+# Geht es Ihnen besser?
+= Are you feeling better?
+rieke: Ja. Aber eins muss ich noch loswerden. In Zelle vier liegt eine Karte. Seit November. Die Hausnummer ist verlaufen, und einen Absender gibt es nicht. Ich habe sie nicht hingebracht, weil ich nicht wusste, ob sie gut ist.
+= Yes. But there’s one more thing I have to get off my chest. There’s a card in cell four. It’s been there since November. The house number has run, and there’s no sender. I didn’t deliver it because I didn’t know if it was a good one.
+rieke: Es steht nämlich nichts darauf. Gar nichts. Und ich habe diesmal beide Seiten gelesen.
+= You see, there’s nothing written on it. Nothing at all. And this time I did read both sides.
++nichts
+rieke: Morgen. Morgen lese ich wieder alles.
+= Tomorrow. Tomorrow I’ll read everything again.
+
+@ziel z_karte15 wenn=m_karte15 fertig=f_karte15
+# In Zelle vier liegt eine Karte, auf der nichts steht. Sieh sie dir an.
+= In cell four there is a card with nothing written on it. Take a look.
+? Am Regal mit dem Unzustellbaren, in der Poststelle hinter dem Sortierraum.
+= On the shelf of undeliverables, in the post office behind the sorting room.
+@stelle fach15 ort=unzustellbar
+# Das Regal mit dem Unzustellbaren
+= The shelf of undeliverables
+Briefe an den Osterhasen. Briefe an Leute, die umgezogen sind. Ein Päckchen, auf dem nur „Mama“ steht. Ein Fach hat ein eigenes Schild: „Nichts drauf“.
+= Letters to the Easter Bunny. Letters to people who have moved. A small parcel that just says “Mum”. One compartment has its own label: “Nothing on it”.
++griff nehmen15 wenn=m_karte15 gibt=f_karte15
+# Die Karte herausnehmen
+= Take out the card
+Vorn ein Hafen am Morgen, mit Kränen und Möwen. Hinten eine Anschrift, mit Kugelschreiber: „Brenner“, und eine Straße, die im Regen verlaufen ist. Sonst nichts. Kein Gruß und kein Name. Du kennst die Straße. Dein Büro ist dort.
+= On the front a harbour in the morning, with cranes and gulls. On the back an address in ballpoint: “Brenner”, and a street that has run in the rain. Nothing else. No greeting and no name. You know the street. You have your office there.
+@fakt f_karte15 schrift bleibt
+# Eine Karte, auf der nichts steht
+= A card with nothing written on it
+Eine Ansichtskarte aus Hamburg an „Brenner“, ohne ein einziges Wort. Herr Dombrowsky sagt, so eine kommt jedes Jahr im November.
+= A picture postcard from Hamburg to “Brenner”, without a single word. Mr. Dombrowsky says one like it comes every year in November.
+- Vorn: ein Hafen
+= Front: a harbour
+- Hinten: nichts
+= Back: nothing
+
+@gespraech walter wenn=ereignis:stube15,!ereignis:schluss15
+Walter steht im Flur, dicht an der Garderobe. Er ist noch nicht ganz sicher, ob er hereingebeten wurde.
+= Walter is standing in the hall, close to the coat rack. He isn’t quite sure yet whether he has been asked in.
+walter: Vierzig Jahre hab ich an dieses Glas geklopft. Ich hab gar nicht gewusst, dass es von innen genauso aussieht.
+= Forty years I knocked on this glass. I never knew it looked just the same from the inside.
++thema rieke_drei15
+# Und Rieke?
+= And Rieke?
+walter: Die kriegt wieder ihre Tasche. Und montags geh ich mit. Nicht zum Aufpassen. Zum Klingeln.
+= She gets her bag back. And on Mondays I’ll go along. Not to keep an eye on her. For the ringing.
++nichts
+walter: Heute nehm ich alles an.
+= Today I’ll accept anything.
+@gespraech mandel wenn=ereignis:stube15,!ereignis:schluss15
+mandel: Essen Sie. Der ist für zwölf, und wir sind siebenundzwanzig.
+= Eat. It’s for twelve, and there are twenty-seven of us.
++nichts
+mandel: Erst der Kuchen.
+= Cake first.
+@gespraech konstantin wenn=ereignis:stube15,!ereignis:schluss15
+konstantin: Sie hat mir eine Tasse gegeben. Ich soll sie selbst abwaschen. Ich glaube, das ist ein gutes Zeichen.
+= She has given me a cup. I’m to wash it up myself. I think that’s a good sign.
++thema katalog15
+# Und Seite vier in Ihrem Katalog?
+= And page four in your catalogue?
+konstantin: Bleibt leer. Ich schreibe darunter: „Nicht zu verkaufen.“ So etwas hatten wir noch nie. Es wird großes Interesse geben.
+= Stays empty. I’ll put underneath: “Not for sale.” We’ve never had one of those. There will be a great deal of interest.
++nichts
+konstantin: Zugeschlagen.
+= Sold.
+@gespraech jette wenn=ereignis:stube15,!ereignis:schluss15
+Jette und Milo haben aus dem Vertrag ein Schiff gefaltet. Es ist sehr lang und hat acht Unterschriftszeilen.
+= Jette and Milo have folded the contract into a boat. It is very long and has eight lines for signatures.
+jette: Milo sagt, das muss einen Namen haben. Sonst geht es unter.
+= Milo says it has to have a name. Otherwise it’ll sink.
++nichts
+jette: Nö.
+= Nope.
+@gespraech milo wenn=ereignis:stube15,!ereignis:schluss15
+milo: Es ist seetüchtig! Es war mal ein Vertrag, die halten ja auch was aus.
+= It’s seaworthy! It used to be a contract, and those are built to last.
++thema name_m15
+# Wie soll es heißen?
+= What are you going to call it?
+milo: „Frieda“. Weil das in der Mütze stand. Mama sagt, das ist ein Schiff. Glaubt sie.
+= “Frieda”. Because that’s what it said in the cap. Mum says it’s a ship. She thinks.
++nichts
+milo: Zu schwer. Dann kentert sie.
+= Too heavy. She’d capsize.
+@gespraech dombrowsky wenn=ereignis:stube15,!ereignis:schluss15
+Herr Dombrowsky steht vor der Poststelle und sieht dem Wagen nach. Zum ersten Mal hat er die Jacke offen.
+= Mr. Dombrowsky is standing outside the post office watching the van drive off. For the first time his jacket is unbuttoned.
++thema karte_d15 wenn=m_karte15
+# In Zelle vier liegt eine Karte ohne Text.
+= There is a card in cell four with no message on it.
+dombrowsky: Jeden November eine. Es steht so im Übergabebuch, seit zwölf Jahren. „Hafen, ohne Text, zugestellt.“ Nur diesmal hat es geregnet.
+= One every November. It says so in the handover book, for twelve years now. “Harbour, no message, delivered.” Only this time it rained.
++nichts
+dombrowsky: Ich habe jetzt Feierabend. Das passt genau in das Kästchen.
+= I’m off duty now. That fits in the box exactly.
+
+@ereignis schluss15 wenn=f_karte15 zeit=nacht zu=vor_nummer_fuenf
+# Von wem?
+= Who from?
+Es ist dunkel geworden. Der kleine Bach glitzert unter den Laternen. Aus Nummer fünf hört man sehr viele Tassen und eine Trompete, die sich Mühe gibt.
+= It has grown dark. The little stream glitters under the street lamps. From number five you can hear a great many cups and a trumpet doing its best.
+Frau Brenner kommt die Straße herunter, den Kragen hochgeschlagen. Milo kniet am Bach und lässt das Schiff los.
+= Mrs. Brenner comes down the street with her collar turned up. Milo is kneeling by the stream, letting go of the boat.
+milo: Mama! Guck! Das ist die „Frieda“!
+= Mum! Look! It’s the “Frieda”!
+Sie bleibt stehen. Das Papierschiff fährt an ihren Schuhen vorbei, ziemlich schnell, in Richtung Fluss.
+= She stops. The paper boat sails past her shoes, quite fast, in the direction of the river.
+Walter nimmt die Mütze ab. Er hält ihr die Karte hin, mit beiden Händen.
+= Walter takes off his cap. He holds the card out to her with both hands.
+walter: Frau Brenner? Die lag in Zelle vier. Die Hausnummer war weg.
+= Mrs. Brenner? This was in cell four. The house number had gone.
+Sie sieht den Hafen an. Sie dreht die Karte nicht um. Sie steckt sie in die Manteltasche und lässt die Hand darin.
+= She looks at the harbour. She doesn’t turn the card over. She puts it in her coat pocket and leaves her hand in there.
+brenner: Danke, Walter.
+= Thank you, Walter.
+milo: Was ist das?
+= What is that?
+brenner: Eine Karte.
+= A card.
+Sie gehen nach Hause, sie in der Mitte und er auf dem Bordstein. Walter sieht ihnen nach, bis man nur noch die Gummistiefel hört.
+= They walk home, she on the pavement and he balancing on the kerb. Walter watches them go until all you can hear is the rubber boots.
+walter: Vierzig Jahre. Jeder fragt mich, von wem. Jeder. Immer als Erstes.
+= Forty years. Everybody asks me who it’s from. Everybody. It’s always the first thing.
+ich: Und sie hat nicht gefragt.
+= And she didn’t ask.
+walter: Nein.
+= No.
+Aus der letzten Dachrinne fällt ein Tropfen. Dann ist es Frühling.
+= A single drop falls from the last gutter. Then it is spring.
++personen brenner=am_schachklub walter=22.5/9.5

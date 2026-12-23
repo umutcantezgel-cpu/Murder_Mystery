@@ -4594,3 +4594,295 @@ Hat Ferien
 = On holiday
 Lampen am ganzen Hafen
 = Lamps all over the harbour
+
+@ort brueckenstrasse
+Eine schmale Straße am ersten Frühlingstag. Es taut.
+= A narrow street on the first day of spring. It is thawing.
+Der Winter ist noch da, aber er geht. Aus jeder Dachrinne tropft es, und in der Mitte läuft ein kleiner Bach.
+= Winter is still here, but it is leaving. Every gutter is dripping, and a little stream is running down the middle.
+Ein Sekretär, ein Ofen und zwei Sessel. In dem einen ist eine Mulde. Der andere sieht aus wie neu.
+= A bureau, a stove and two armchairs. One of them has a hollow in it. The other looks like new.
+Eine kahle Kastanie, eine Regentonne und eine Bank, auf der man bei den ersten Sonnenstrahlen Kuchen isst.
+= A bare chestnut tree, a water butt and a bench where people eat cake in the first rays of sun.
+Elf Räder hängen von der Decke wie Fledermäuse. In einer Kiste liegen vierzig Klingeln, und jede hat einen anderen Ton.
+= Eleven bicycles hang from the ceiling like bats. In a box lie forty bells, and each of them has a different ring.
+Früher ein Gefängnistor, heute die Post. Die Klappe in der Tür gibt es noch. Man reicht jetzt Pakete hindurch.
+= Once a prison gate, now the post office. The hatch in the door is still there. These days parcels are passed through it.
+Hier liegt, was niemand annehmen konnte. „Unzustellbar“, steht über dem Regal. An der Wand hat früher jemand Tage gezählt.
+= This is where things end up that nobody could accept. “Undeliverable”, it says above the shelf. Somebody once counted days on the wall.
+Hinter dem Milchglas war früher eine Detektei. Das Schild ist geblieben: „Bitte klopfen. Bitte laut.“
+= Behind the frosted glass there was once a detective agency. The sign is still there: “Please knock. Please knock loudly.”
+Neun Sorten Kuchen und ein Fernsehgerät, das nicht mehr angeht. Niemand bringt es übers Herz, es wegzuräumen.
+= Nine kinds of cake and a television set that no longer works. Nobody has the heart to clear it away.
+Schachbrettfliesen, sechs Briefkästen und ein Türrahmen, den seit fünfundzwanzig Jahren niemand gestrichen hat.
+= Chequered tiles, six letter boxes and a door frame that nobody has painted for twenty-five years.
+Vier Maschinen, zwei Trockner und eine Leine, an der nur einzelne Socken hängen. Hier wartet man, bis etwas fertig ist.
+= Four machines, two dryers and a line with nothing but odd socks on it. This is where you wait for something to finish.
+Zwei lange Tische und für jede Straße ein Fach. Das Fach der Brückenstraße ist als einziges ausgewischt.
+= Two long tables and a compartment for every street. The one for Bridge Street is the only one that has been wiped clean.
+Alter Türrahmen
+= Old door frame
+Altes Fernsehgerät
+= Old television set
+Bank für Wartende
+= Bench for people waiting
+Bank in der Sonne
+= Bench in the sun
+Bank vor Nummer fünf
+= Bench outside number five
+Bord mit dreißig Tassen
+= Shelf with thirty cups
+Briefkästen von Nummer neun
+= Letter boxes of number nine
+Buchsbaum im Kübel
+= Box tree in a tub
+Bügelbrett
+= Ironing board
+Durchgang ohne Tür
+= Doorway without a door
+Fahrrad auf dem Montageständer
+= Bicycle on the repair stand
+Fahrrad mit Korb, eingeschneit
+= Bicycle with a basket, snowed in
+Fahrrad ohne Sattel
+= Bicycle without a saddle
+Fahrrad, frisch geputzt
+= Bicycle, freshly cleaned
+Fahrradwerkstatt
+= Bicycle workshop
+Flur von Nummer fünf
+= Hall of number five
+Haustür Nummer neun
+= Front door of number nine
+Hintertür der Konditorei
+= Back door of the cake shop
+Hoftür der Post
+= Yard door of the post office
+Kahle Kastanie
+= Bare chestnut tree
+Kasten mit Blumentöpfen
+= Box of flowerpots
+Kieskiste
+= Grit bin
+Kiste mit vierzig Klingeln
+= Box of forty bells
+Kleine Tür im alten Gefängnistor
+= Small door in the old prison gate
+Kleiner Tisch
+= Small table
+Konditorei Mandel
+= Mandel’s Cake Shop
+Korb mit Stiefeln
+= Basket of boots
+Lampen in der ganzen Straße
+= Lamps all along the street
+Langer Tisch zum Falten
+= Long folding table
+Leere Obstkisten
+= Empty fruit crates
+Lieferwagen der Post
+= Post van
+Läufer
+= Runner
+Palme
+= Palm
+Palme, sehr gepflegt
+= Palm, very well cared for
+Postlampe
+= Post office lamp
+Poststelle
+= Post office
+Regal mit Adressbüchern
+= Shelf of address books
+Regal mit Fächern für jede Straße
+= Shelves with a compartment for every street
+Regal mit Schläuchen
+= Shelf of inner tubes
+Regal mit Torten
+= Shelf of cakes
+Regal mit Unzustellbarem
+= Shelf of undeliverables
+Salonlampe
+= Launderette lamp
+Schalter mit Stempeln
+= Counter with rubber stamps
+Schaukasten vom Schachklub
+= Chess club display case
+Schneehaufen im Schatten
+= Heap of snow in the shade
+Schneehaufen vor Nummer sieben
+= Heap of snow outside number seven
+Schneehaufen vor dem Waschsalon
+= Heap of snow outside the launderette
+Schneehaufen vor der Konditorei
+= Heap of snow outside the cake shop
+Schneehaufen vor der Werkstatt
+= Heap of snow outside the workshop
+Schrank mit Uniformen
+= Wardrobe of uniforms
+Schrank mit den Schlüsseln
+= Key cabinet
+Sekretär mit vielen Schubladen
+= Bureau with a great many drawers
+Sessel mit einer Mulde
+= Armchair with a hollow
+Sessel wie neu
+= Armchair like new
+Sortierlampe
+= Sorting lamp
+Sortierraum
+= Sorting room
+Sortiertisch
+= Sorting table
+Stube von Frau Zumbusch
+= Mrs. Zumbusch’s sitting room
+Stubentür
+= Sitting-room door
+Stuhl an der Wand
+= Chair by the wall
+Säcke mit Päckchen
+= Sacks of parcels
+Theke mit Bienenstich
+= Counter with honey almond cake
+Tisch in der Ecke
+= Corner table
+Tisch mit zwei Tassen
+= Table with two cups
+Treppenhaus Nummer neun
+= Stairwell of number nine
+Treppenlampe
+= Stairwell lamp
+Trockner eins
+= Dryer one
+Trockner zwei
+= Dryer two
+Tür zum Sortierraum
+= Door to the sorting room
+Tür zum Waschsalon
+= Door to the launderette
+Waschmaschine drei
+= Washing machine three
+Waschmaschine eins
+= Washing machine one
+Waschmaschine vier
+= Washing machine four
+Waschmaschine zwei
+= Washing machine two
+Waschsalon
+= Launderette
+Werkbank mit Ölkännchen
+= Workbench with an oil can
+Zellenlampe
+= Cell lamp
+am Fahrradständer
+= at the bicycle rack
+am Fenster vom Schachklub
+= at the chess club window
+am Fenster zur Straße
+= at the window onto the street
+am Postwagen
+= by the post van
+am Regal mit dem Unzustellbaren
+= at the shelf of undeliverables
+am Schneehaufen vor Nummer sieben
+= by the heap of snow outside number seven
+am Schneehaufen vor der Konditorei
+= by the heap of snow outside the cake shop
+am Sekretär
+= at the bureau
+am Sessel mit der Mulde
+= by the armchair with the hollow
+am Sessel, der wie neu ist
+= by the armchair that looks like new
+am Tisch in der Ecke
+= at the corner table
+am alten Türrahmen
+= at the old door frame
+am eingeschneiten Fahrrad
+= by the snowed-in bicycle
+am kleinen Bach in der Straßenmitte
+= by the little stream in the middle of the street
+am langen Tisch zum Falten
+= at the long folding table
+an den Fächern der Straßen
+= at the street compartments
+an den Sortiertischen
+= at the sorting tables
+an den Trocknern
+= at the dryers
+an der Bank in der Sonne
+= by the bench in the sun
+an der Kiste mit den Klingeln
+= at the box of bells
+an der Leine mit den Socken
+= by the line of socks
+an der Regentonne
+= by the water butt
+an der Wand zu Nummer fünf
+= by the wall to number five
+auf den Schachbrettfliesen
+= on the chequered tiles
+hinter dem Milchglas
+= behind the frosted glass
+hinter dem Schalter
+= behind the counter
+mitten in Zelle vier
+= in the middle of cell four
+mitten in der Konditorei
+= in the middle of the cake shop
+mitten in der Werkstatt
+= in the middle of the workshop
+vor Nummer fünf
+= outside number five
+vor Nummer neun
+= outside number nine
+vor Nummer sieben
+= outside number seven
+vor dem Kindergarten
+= outside the nursery school
+vor dem Waschsalon
+= outside the launderette
+vor der Poststelle
+= outside the post office
+vor der Theke
+= in front of the counter
+vor der Werkstatt
+= outside the workshop
+Stellt zu
+= Delivers
+Hat Wochenende
+= Off for the weekend
+Trocknet, was nass geworden ist
+= Dries whatever has got wet
+Packt seit Januar
+= Has been packing since January
+Liest Fahrpläne
+= Reads timetables
+Räder unter der Decke
+= Bicycles under the ceiling
+Kiste mit Klingeln
+= Box of bells
+Waschmaschinen
+= Washing machines
+Leine mit einzelnen Socken
+= Line of odd socks
+Sekretär
+= Bureau
+zwei Sessel
+= two armchairs
+alter Türrahmen
+= old door frame
+Treppe nach oben
+= stairs going up
+Schneehaufen
+= Heaps of snow
+elf Klingeln
+= eleven bells
+Schalter
+= Counter
+Sortiertische
+= Sorting tables
+Plan der Straßen
+= Street plan
+altes Fernsehgerät
+= old television set

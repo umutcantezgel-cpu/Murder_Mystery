@@ -170,14 +170,14 @@ Buch neunundsiebzig, vierter Eintrag. Drei Spalten, die vierte fehlt.
 walter: Er spricht doch immer mit, was er tut. „Der Intendant tritt auf.“ So jemanden müsste man doch hören.
 = He always says what he’s doing out loud. “The Director enters.” You’d think you’d be able to hear somebody like that.
 +thema karte14 gibt=f_karte14
-# Haben Sie etwas Besonderes gesehen?
+# Hast du etwas Besonderes gesehen?
 = Have you noticed anything unusual?
 walter: Draußen im Schaukasten hing eine Karte. Schöne Schrift, mit Schwung. „Heute um zehn nehme ich die Maske ab. Dann wissen Sie, wer ich bin. Der Mond.“
 = There was a card in the display case outside. Beautiful handwriting, with a flourish. “At ten tonight I shall take off my mask. Then you will know who I am. The Moon.”
 walter: Um sieben hing sie da. Um acht hing nur noch die Nadel.
 = At seven it was there. By eight there was only the pin.
 +thema mond_w14 wenn=f_karte14 gibt=f_sicht_walter14
-# Haben Sie den Mond schon getroffen?
+# Hast du den Mond schon getroffen?
 = Have you met the Moon yet?
 walter: Um neun, am Kuchen. Er hat sich vor mir verbeugt. Er war so gebogen wie ein C, der Bauch nach links. Ein sehr höflicher Mond. Er hat nur keinen Mund.
 = At nine, by the cakes. He bowed to me. He was curved like a C, with his belly to the left. A very polite moon. He just hasn’t got a mouth.
@@ -233,12 +233,12 @@ Enzo hat sich eine Glühbirne auf den Kopf gebunden. Sie leuchtet nicht. Das, sa
 enzo: Um neun Musik, um zehn die Rede, um zwölf die Masken. Drei Zeilen. So einen kurzen Ablauf hatten wir noch nie. Da steht nichts von Licht und nichts von Schnee.
 = Music at nine, the speech at ten, the masks at twelve. Three lines. We’ve never had such a short running order. There’s nothing in it about lights and nothing about snow.
 +thema mond_e14 wenn=f_karte14 gibt=f_sicht_enzo14
-# Haben Sie den Mond gesehen?
+# Hast du den Mond gesehen?
 = Have you seen the Moon?
 enzo: Um Viertel nach neun, da unten im Saal. Er ging durch den Mittelgang und hat die Sitze gezählt, mit dem Finger. Den Bauch hatte er rechts, wie ein D. Wer zählt denn bei einem Ball die Sitze?
 = At a quarter past nine, down there in the auditorium. He was walking up the centre aisle, counting the seats with his finger. He had his belly on the right, like a D. Who counts the seats at a ball?
 +nichts
-enzo: Halten Sie es ins Licht. Nein. Auch dann nicht.
+enzo: Halt es mal ins Licht. Nein. Auch dann nicht.
 = Hold it up to the light. No. Not even then.
 @fakt f_plan14 schrift
 # Der Ablauf des Abends
@@ -1208,12 +1208,12 @@ enzo: Von mir kam das nicht. Der Mond kam heraus, und oben am Seil hat sich jema
 enzo: Er hat „Nein“ gerufen. Aber nicht so, wie man „Nein“ ruft, wenn etwas schiefgeht. So, wie man es ruft, wenn jemand wieder da ist, den man gerade weggeräumt hat.
 = He shouted “No”. But not the way you shout it when something goes wrong. The way you shout it when somebody is back whom you’ve only just put away.
 +thema leopold14 wenn=f_quitt14
-# Kannten Sie Leopold Quitt?
+# Kanntest du Leopold Quitt?
 = Did you know Leopold Quitt?
 enzo: Den habe ich nur als Bären gehört, abends, mit den Enkeln vom Nachbarn. Ich habe immer gesagt: Der Bär hat Heimweh. Man hört es beim Buchstaben O.
 = I’ve only ever heard him as a bear, in the evenings, with my neighbour’s grandchildren. I always said: that bear is homesick. You can hear it in the letter O.
 +thema hamburg14
-# Freuen Sie sich auf April?
+# Freust du dich auf April?
 = Are you looking forward to April?
 enzo: Marlies packt seit Januar. Sie hat eine Liste, was wir in Hamburg nicht brauchen. Sie nimmt es mit, falls sie sich irrt.
 = Marlies has been packing since January. She has a list of what we won’t need in Hamburg. She’s taking it all along in case she’s wrong.

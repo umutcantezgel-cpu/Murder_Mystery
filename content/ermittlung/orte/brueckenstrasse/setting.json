@@ -1,0 +1,26 @@
+{
+ "settingId": "brueckenstrasse",
+ "schauplatz": "Brückenstraße",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0b1013",
+   "floor": "#6f7474",
+   "floorAlt": "#626868",
+   "wall": "#41525a",
+   "wallTop": "#6c808a",
+   "trim": "#d0c6a8",
+   "accent": "#e8b04a",
+   "light": "#fff0cc",
+   "danger": "#b3263a",
+   "text": "#f3efe2",
+   "fog": "#1b252d"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.86,
+  "nachtLicht": 0.14,
+  "ratsraum": "konditorei_mandel",
+  "vorlage": "content/scenarios/nachtexpress.json"
+ }
+}

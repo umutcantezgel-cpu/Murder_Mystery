@@ -726,13 +726,13 @@
     "Walter trägt seine alte Dienstmütze. Er hat sie gebügelt. Man sieht es an der Stirn.",
     {
      "wer": "walter",
-     "text": "Guten Morgen. Vier Stück für heute. Mehr trau ich mir nicht zu. Ich war dreißig Jahre Briefträger, aber so etwas habe ich noch nie ausgetragen."
+     "text": "Guten Morgen. Vier Stück für heute. Mehr trau ich mir nicht zu. Ich war vierzig Jahre Briefträger, aber so etwas habe ich noch nie ausgetragen."
     }
    ],
    "themen": [
     {
      "id": "walter_aufgeregt13",
-     "frage": "Sind Sie aufgeregt?",
+     "frage": "Bist du aufgeregt?",
      "zeilen": [
       {
        "wer": "walter",
@@ -779,7 +779,7 @@
     },
     {
      "wer": "walter",
-     "text": "Fragen Sie Marlies. Ich trage nur."
+     "text": "Frag Marlies. Ich trage nur."
     }
    ],
    "wenn": [
@@ -791,13 +791,13 @@
    "gruss": [
     {
      "wer": "walter",
-     "text": "Klingeln Sie. Ich habe früher immer geklingelt. Heute habe ich vergessen, wie es geht."
+     "text": "Klingel du. Ich habe früher immer geklingelt. Heute habe ich vergessen, wie es geht."
     }
    ],
    "themen": [
     {
      "id": "walter_klopfen13",
-     "frage": "Sie könnten auch klopfen.",
+     "frage": "Du könntest auch klopfen.",
      "zeilen": [
       {
        "wer": "walter",
@@ -3593,7 +3593,7 @@
      "wer": "petersen",
      "text": "Ich kann das nicht annehmen. Entschuldigen Sie. Nicht, solange ich nicht weiß, bei wem ich mich entschuldigen muss."
     },
-    "Walter nimmt den Brief. Dreißig Jahre Dienst, und ihm ist noch nie einer zurückgegeben worden, der richtig adressiert war."
+    "Walter nimmt den Brief. Vierzig Jahre Dienst, und ihm ist noch nie einer zurückgegeben worden, der richtig adressiert war."
    ],
    "wenn": [
     "raetsel:r_brief13"

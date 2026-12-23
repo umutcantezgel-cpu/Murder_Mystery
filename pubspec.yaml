@@ -236,6 +236,7 @@ flutter:
     - content/ermittlung/orte/haus/
     - content/ermittlung/orte/theater/
     - content/ermittlung/orte/paris/
+    - content/ermittlung/orte/brueckenstrasse/
     - content/ermittlung/orte/tauwetter/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/abendfrieden/

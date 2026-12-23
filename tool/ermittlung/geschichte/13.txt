@@ -80,10 +80,10 @@ Jedes Werkzeug hat seinen Umriss aufgemalt. Nur ein Umriss ist leer, ein langer.
 @gespraech walter wenn=!raetsel:r_vier13
 Walter trägt seine alte Dienstmütze. Er hat sie gebügelt. Man sieht es an der Stirn.
 = Walter is wearing his old postman’s cap. He has ironed it. You can tell from the crease across the front.
-walter: Guten Morgen. Vier Stück für heute. Mehr trau ich mir nicht zu. Ich war dreißig Jahre Briefträger, aber so etwas habe ich noch nie ausgetragen.
-= Good morning. Four of them today. I don’t trust myself with more. I was a postman for thirty years, but I’ve never delivered anything like this.
+walter: Guten Morgen. Vier Stück für heute. Mehr trau ich mir nicht zu. Ich war vierzig Jahre Briefträger, aber so etwas habe ich noch nie ausgetragen.
+= Good morning. Four of them today. I don’t trust myself with more. I was a postman for forty years, but I’ve never delivered anything like this.
 +thema aufgeregt13
-# Sind Sie aufgeregt?
+# Bist du aufgeregt?
 = Are you nervous?
 walter: Früher war die Post einen Tag alt. Oder zwei. Der Jüngste hier ist neun Jahre alt. Da steht man anders vor der Tür.
 = The post used to be a day old. Or two. The youngest of these is nine. You stand differently on a doorstep.
@@ -102,7 +102,7 @@ walter: Ja. Seitdem lese ich alles von hinten. Sogar den Fahrplan.
 +nichts
 walter: Damit gehe ich lieber nicht auf die Straße. Es ist windig.
 = I’d rather not take that out into the street. It’s windy.
-walter: Fragen Sie Marlies. Ich trage nur.
+walter: Frag Marlies. Ich trage nur.
 = Ask Marlies. I only carry.
 
 @stelle umschlaege13 ort=vor_der_tafel wenn=!raetsel:r_vier13
@@ -169,10 +169,10 @@ marlies: Nein. Das ist ja das Schlimme daran.
 ? Seine Tür ist im Treppenhaus ganz links. Walter steht schon davor und traut sich nicht. Sprich mit ihm.
 = His door is on the far left of the stairwell. Walter is already standing there and doesn’t dare. Talk to him.
 @gespraech walter wenn=ereignis:geht13,!m_offen13
-walter: Klingeln Sie. Ich habe früher immer geklingelt. Heute habe ich vergessen, wie es geht.
+walter: Klingel du. Ich habe früher immer geklingelt. Heute habe ich vergessen, wie es geht.
 = You ring. I always used to do the ringing. Today I’ve forgotten how.
 +thema klopfen13
-# Sie könnten auch klopfen.
+# Du könntest auch klopfen.
 = You could always knock.
 walter: Klopfen tut man bei Leuten, die man kennt. Oder bei der Heizung.
 = You knock for people you know. Or for the radiator.
@@ -318,8 +318,8 @@ Er schiebt beide Hälften in den Umschlag zurück und hält ihn Walter hin.
 = He slides both halves back into the envelope and holds it out to Walter.
 petersen: Ich kann das nicht annehmen. Entschuldigen Sie. Nicht, solange ich nicht weiß, bei wem ich mich entschuldigen muss.
 = I can’t accept it. I’m sorry. Not until I know who I have to apologise to.
-Walter nimmt den Brief. Dreißig Jahre Dienst, und ihm ist noch nie einer zurückgegeben worden, der richtig adressiert war.
-= Walter takes the letter. Thirty years in the job, and nobody has ever handed him back one that was correctly addressed.
+Walter nimmt den Brief. Vierzig Jahre Dienst, und ihm ist noch nie einer zurückgegeben worden, der richtig adressiert war.
+= Walter takes the letter. Forty years in the job, and nobody has ever handed him back one that was correctly addressed.
 +personen walter=vor_der_tafel
 
 @gespraech petersen wenn=ereignis:vonwem13,!ereignis:kuchen13

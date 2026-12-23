@@ -956,7 +956,7 @@
    "themen": [
     {
      "id": "walter_karte14",
-     "frage": "Haben Sie etwas Besonderes gesehen?",
+     "frage": "Hast du etwas Besonderes gesehen?",
      "zeilen": [
       {
        "wer": "walter",
@@ -973,7 +973,7 @@
     },
     {
      "id": "walter_mond_w14",
-     "frage": "Haben Sie den Mond schon getroffen?",
+     "frage": "Hast du den Mond schon getroffen?",
      "zeilen": [
       {
        "wer": "walter",
@@ -1083,7 +1083,7 @@
     },
     {
      "id": "enzo_mond_e14",
-     "frage": "Haben Sie den Mond gesehen?",
+     "frage": "Hast du den Mond gesehen?",
      "zeilen": [
       {
        "wer": "enzo",
@@ -1102,7 +1102,7 @@
    "nichts": [
     {
      "wer": "enzo",
-     "text": "Halten Sie es ins Licht. Nein. Auch dann nicht."
+     "text": "Halt es mal ins Licht. Nein. Auch dann nicht."
     }
    ],
    "wenn": [
@@ -2044,7 +2044,7 @@
     },
     {
      "id": "enzo_leopold14",
-     "frage": "Kannten Sie Leopold Quitt?",
+     "frage": "Kanntest du Leopold Quitt?",
      "zeilen": [
       {
        "wer": "enzo",
@@ -2057,7 +2057,7 @@
     },
     {
      "id": "enzo_hamburg14",
-     "frage": "Freuen Sie sich auf April?",
+     "frage": "Freust du dich auf April?",
      "zeilen": [
       {
        "wer": "enzo",
