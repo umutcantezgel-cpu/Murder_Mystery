@@ -79,7 +79,8 @@ class _Karte {
 
   double get neigung => ((fakt.id.hashCode % 11) - 5) * 0.0042;
   Rect get feld => ort & groesse;
-  Offset get nadel => ort + Offset(groesse.width / 2 + ((fakt.id.length * 5) % 9) - 4, 7);
+  /// Zettel hängen oben, Gedanken unten: So läuft kein Faden über den Text.
+  Offset get nadel => ort + Offset(groesse.width / 2 + ((fakt.id.length * 5) % 9) - 4, fakt.art == FaktArt.gedanke ? groesse.height - 7 : 7);
 }
 
 class _Gruppe {
@@ -277,6 +278,9 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
       ..translateByDouble(-x, -y, 0, 1);
   }
 
+  /// Wo die Nadel einer Karte auf dem Bildschirm sitzt.
+  Offset nadel(String id) => (context.findRenderObject()! as RenderBox).localToGlobal(MatrixUtils.transformPoint(_blick.value, _karten[id]!.nadel));
+
   /// Fährt eine Karte in die freie Mitte.
   void zeige(String id) {
     final k = _karten[id];
@@ -421,13 +425,14 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
+                      Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: _Faeden(this, f.signal, _bewegt, vorn: false)))),
                       for (final g in _gruppen) ..._kopf(context, g),
                       for (final g in _gruppen)
                         for (final k in g.karten) _haengende(k, faden),
                       Positioned.fill(
                         child: IgnorePointer(
                           child: RepaintBoundary(
-                            child: CustomPaint(painter: _Faeden(this, f.signal, _bewegt)),
+                            child: CustomPaint(painter: _Faeden(this, f.signal, _bewegt, vorn: true)),
                           ),
                         ),
                       ),
@@ -588,6 +593,7 @@ class _Foto extends StatelessWidget {
                     gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(farbe, const Color(0xFF15120F), 0.55)!, const Color(0xFF15120F)]),
                   ),
                   child: ClipRect(
+                    clipBehavior: Clip.antiAlias,
                     child: OverflowBox(
                       maxWidth: 156,
                       maxHeight: 156,
@@ -691,7 +697,7 @@ class _KartenBildState extends State<_KartenBild> {
         // Die Nadel: groß genug für einen Daumen, zieht sofort.
         Positioned(
           left: k.nadel.dx - k.ort.dx - 30,
-          top: -16,
+          top: k.nadel.dy - k.ort.dy - 23,
           width: 60,
           height: 48,
           child: MouseRegion(
@@ -720,7 +726,7 @@ class _KartenBildState extends State<_KartenBild> {
     }
     return switch (x.art) {
       FaktArt.gedanke => Padding(
-        padding: const EdgeInsets.fromLTRB(12, 18, 24, 10),
+        padding: const EdgeInsets.fromLTRB(13, 10, 23, 18),
         child: Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil.copyWith(color: MFarben.von(context).signalAuf)),
       ),
       FaktArt.aussage => Stack(
@@ -765,6 +771,7 @@ class _KartenBildState extends State<_KartenBild> {
               height: 96,
               width: double.infinity,
               child: ClipRect(
+                clipBehavior: Clip.antiAlias,
                 child: ColoredBox(
                   color: const Color(0xFF1B1612),
                   child: switch (fundbild(x.id)) {
@@ -808,20 +815,33 @@ class _Spurenschild extends CustomPainter {
   bool shouldRepaint(_Spurenschild alt) => alt.nummer != nummer;
 }
 
-/// Wollfäden und Nadeln über allen Karten.
+/// Wollfäden und Nadeln. Ein Faden läuft hinter den Karten entlang und liegt nur auf den beiden, die er verbindet; was
+/// sich bewegt oder zur aufgeschlagenen Karte gehört, liegt ganz vorn.
 class _Faeden extends CustomPainter {
-  _Faeden(this.w, this.farbe, Listenable takt) : super(repaint: takt);
+  _Faeden(this.w, this.farbe, Listenable takt, {required this.vorn}) : super(repaint: takt);
   final FallwandState w;
   final Color farbe;
+  final bool vorn;
 
   @override
   void paint(Canvas canvas, Size size) {
     final karten = w._karten;
     Offset? nadel(String id) => karten[id]?.nadel;
+    void spanne(_Karte a, _Karte b, double? zittern, {bool lose = false}) {
+      final ganz = lose || zittern != null || a.fakt.id == w.widget.offen || b.fakt.id == w.widget.offen;
+      if (ganz && !vorn) return;
+      if (ganz || !vorn) return _faden(canvas, a.nadel, b.nadel, zittern: zittern, lose: lose);
+      canvas
+        ..save()
+        ..clipPath(Path()..addRect(a.feld.inflate(3))..addRect(b.feld.inflate(3)));
+      _faden(canvas, a.nadel, b.nadel);
+      canvas.restore();
+    }
+
     void kette(Iterable<String> ids, double? zittern, {bool lose = false}) {
-      final p = [for (final id in ids) ?nadel(id)]..sort((a, b) => a.dx.compareTo(b.dx));
-      for (var i = 1; i < p.length; i++) {
-        _faden(canvas, p[i - 1], p[i], zittern: zittern, lose: lose);
+      final k = [for (final id in ids) ?karten[id]]..sort((a, b) => a.nadel.dx.compareTo(b.nadel.dx));
+      for (var i = 1; i < k.length; i++) {
+        spanne(k[i - 1], k[i], zittern, lose: lose);
       }
     }
 
@@ -834,10 +854,11 @@ class _Faeden extends CustomPainter {
         kette(s.aus, t);
       } else {
         for (final id in s.aus) {
-          if (nadel(id) case final a?) _faden(canvas, a, nadel(ziele.first)!, zittern: t);
+          if (karten[id] case final a?) spanne(a, karten[ziele.first]!, t);
         }
       }
     }
+    if (!vorn) return;
     if (w.widget.merk.lose.length > 1) kette(w.widget.merk.lose, w._zittern['lose'], lose: true);
     for (final f in w._fallend) {
       final t = f.t;
@@ -845,7 +866,7 @@ class _Faeden extends CustomPainter {
     }
     if (w._von case final v?) _faden(canvas, nadel(v)!, w._ueber == null ? w._ende : nadel(w._ueber!)!);
     for (final k in karten.values) {
-      _stecke(canvas, k.nadel, k.fakt.id == w._von || k.fakt.id == w._ueber || k.fakt.id == w.widget.faden);
+      _stecke(canvas, k.nadel, k.fakt.art == FaktArt.gedanke ? _papier : farbe, k.fakt.id == w._von || k.fakt.id == w._ueber || k.fakt.id == w.widget.faden);
     }
   }
 
@@ -867,7 +888,7 @@ class _Faeden extends CustomPainter {
       ..drawPath(weg.shift(const Offset(-0.5, -0.8)), stift..strokeWidth = 1.7..color = Color.lerp(farbe, Colors.white, 0.28)!.withValues(alpha: (lose ? 0.6 : 0.95) * sichtbar));
   }
 
-  void _stecke(Canvas c, Offset p, bool an) {
+  void _stecke(Canvas c, Offset p, Color farbe, bool an) {
     final r = an ? 8.5 : 6.5;
     c
       ..drawCircle(p + const Offset(3, 5), r, Paint()..color = const Color(0x66000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2))

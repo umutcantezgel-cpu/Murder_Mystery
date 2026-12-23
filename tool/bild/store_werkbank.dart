@@ -15,6 +15,7 @@ import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
 import 'package:mordakte/ermittlung/bausteine.dart';
+import 'package:mordakte/ermittlung/fenster.dart' show NotizbuchFenster;
 import 'package:mordakte/ermittlung/gemeinsam/ablage.dart';
 import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
@@ -22,6 +23,7 @@ import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
+import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
@@ -41,6 +43,7 @@ import 'package:mordakte_netz/mordakte_netz.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../test/ermittlung/kapitel_test.dart' show spiele;
 import '../../test/schriften.dart';
 
 class StoreKapitel {
@@ -181,6 +184,30 @@ class Werkbank {
       ),
     );
     return los;
+  }
+
+  /// Die Fallwand eines Kapitels, kurz bevor der Faden von [von] nach [bis] einrastet. [ohne] lässt weg, was zu viel verrät.
+  Future<void> wand(String id, String von, String bis, {double blick = 0.8, Set<String> ohne = const {}}) async {
+    final k = await kapitel(id);
+    final ganz = k.stand();
+    spiele(ganz);
+    final offen = k.kapitel.schluesse.firstWhere((x) => x.aus.containsAll({von, bis}));
+    final s = k.stand()..uebernimm([for (final f in ganz.notizbuch) if (!offen.gibt.contains(f.id) && !ohne.contains(f.id)) f.id]);
+    for (final x in k.kapitel.schluesse) {
+      if (!x.gibt.any(offen.gibt.contains)) s.verbinde(x.aus);
+    }
+    for (final f in s.notizbuch) {
+      s.gelesen(f.id);
+    }
+    await fenster(k, (_) => NotizbuchFenster(stand: s, sprecher: k.sprecher, merk: WandMerk()..blick = (Matrix4.identity()..scaleByDouble(blick, blick, blick, 1)), onZu: () {}, onErtrag: (_) {}));
+    await warte(4);
+    final wand = t.state<FallwandState>(find.byType(Fallwand));
+    wand.zeige(von);
+    await laufe(const Duration(milliseconds: 700));
+    final finger = await t.startGesture(wand.nadel(von));
+    await finger.moveTo(wand.nadel(bis) + const Offset(30, 40));
+    await finger.moveTo(wand.nadel(bis) + const Offset(6, 10));
+    await laufe(const Duration(milliseconds: 600));
   }
 
   Future<void> raetsel(String id, RaetselArt art) async {

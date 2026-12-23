@@ -192,11 +192,11 @@ class _Spieler {
     }
   }
 
+  /// Kacheln mit Personen, deren Schlüssel mit [praefix] beginnt.
+  Finder _kachel(String praefix, bool Function(PersonenKachel k) wenn) => find.byWidgetPredicate((w) => w is PersonenKachel && w.key.toString().contains("'$praefix") && wenn(w));
+
   /// Schaut immer wieder, was gerade zu tun ist, und nimmt den ersten passenden Schritt, bis der Abend vorbei ist.
   Future<void> _abend() async {
-    final verdaechtige = [
-      for (final f in (jsonDecode(await inhalte(rootBundle).loadString('$_akte/figuren.json')) as Map)['figuren'] as List) (f as Map)['name'] as String,
-    ];
     const nurEinmal = {'name', 'pause', 'pause-oeffnen', 'detektei', 'rollen', 'einleitung', 'zur-ermittlung', 'folgen', 'zur-gruppenwahl', 'wurf', 'karte-frage', 'naechste-runde', 'zur-anklage', 'anklage-sicher', 'weiter'};
     final erkundenAnfang = _l.karten_erkunden('').trimRight();
     var gewaehlt = false;
@@ -225,7 +225,7 @@ class _Spieler {
       ('pause-oeffnen', () => pausiert || _knopf(_l.party_zug_werfen).evaluate().isEmpty ? _nichts : _pauseKnopf(), () async => pausiert = true),
       ('befragung', () => _kennung('befragung-frage-', '-0'), null),
       ('befragung-antwort', () => find.byType(VerhoerSzene).evaluate().isEmpty ? _nichts : _knopf(_text('ui.allgemein.zurueck')), null),
-      ('befragung-wahl', () => find.byWidgetPredicate((w) => w is PersonenKachel && !w.erledigt), null),
+      ('befragung-wahl', () => _kachel('wahl-', (k) => !k.erledigt), null),
       ('folgen', () => _knopf(_l.einfluss_folgen_weiter), null),
       ('wuerfel', () => _knopf(_l.party_zug_werfen), null),
       ('wurf', () => _knopf(_l.party_zug_auftakt_weiter), null),
@@ -244,7 +244,7 @@ class _Spieler {
       ('vortreten', () => _knopf(_l.anklage_vortreten), null),
       ('anklage', () => _knopf(_text('ui.anklage.anklagen')), null),
       ('weiter', () => _knopf(_text('ui.allgemein.weiter')), null),
-      ('verdaechtige', () => find.text(_text('ui.anklage.hinweis')).evaluate().isEmpty ? _nichts : find.byWidgetPredicate((w) => w is PersonenKachel && w.name == verdaechtige.first && !w.gewaehlt), null),
+      ('verdaechtige', () => find.text(_text('ui.anklage.hinweis')).evaluate().isEmpty ? _nichts : _kachel('anklage-', (k) => !k.gewaehlt), null),
     ];
     var ruhe = Stopwatch()..start();
     while (!fertig || find.byType(MKnopf).evaluate().isEmpty) {

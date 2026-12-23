@@ -33,7 +33,7 @@ const motive = [
   { id: 'karte', akte: 'siegel', de: ['Geh durch|den Tatort', '{akten} Schauplätze, jeder Raum zum Durchsuchen'], en: ['Walk the|crime scene', '{akten} locations, every room yours to search'] },
   { id: 'geschichte', akte: 'gewoelbe', de: ['Eine große|Geschichte', '{kapitel} Kapitel, über {stunden} Stunden Ermittlung'], en: ['One long|story', '{kapitel} chapters, over {stunden} hours of detective work'] },
   { id: 'rollen', akte: 'schlosskeller', de: ['Einer von|euch war es', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it', 'A murder mystery night for 4 to 20'] },
-  { id: 'widerlegt', akte: 'schlosskeller', de: ['Zerleg|die Lüge', 'Das richtige Beweisstück im richtigen Moment'], en: ['Break|the lie', 'The right evidence at the right moment'] },
+  { id: 'wand', akte: 'nachtexpress', de: ['Häng alles|an die Wand', 'Zieh Fäden zwischen allem, was zusammengehört'], en: ['Build your|case wall', 'Pull threads between clues that belong together'] },
   { id: 'gemeinsam', akte: 'nachtexpress', de: ['Ermittelt|zusammen', 'Zu zweit bis zu viert, jeder am eigenen Gerät'], en: ['Solve it|together', 'Two to four players, each on their own device'] },
   { id: 'scheibe', akte: 'abendfrieden', de: ['Knack|den Code', 'Schlösser, Geheimschriften, Rätsel zum Anfassen'], en: ['Crack|the code', 'Locks, ciphers and puzzles you can touch'] },
   { id: 'start', akte: 'blue_palm', de: ['{Akten} Akten.|Jede lösbar', 'Such dir einen Fall aus'], en: ['{Akten} cases.|All solvable', 'Pick your next case'] },

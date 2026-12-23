@@ -73,10 +73,7 @@ void main() {
       await w.t.tap(w.gelogen, warnIfMissed: false);
       await w.laufe(dauer * 0.5);
     });
-    motiv('widerlegt', (w) async {
-      (await w.widerlegt('schlosskeller_03')).value = true;
-      await w.laufe(const Duration(milliseconds: 1500));
-    });
+    motiv('wand', (w) => w.wand('nachtexpress_02', 'f_bett', 'f_gedeckt', blick: geraet == 'handy' ? 0.86 : 1, ohne: const {'ne_leuchter', 'f_laterne', 'f_gong', 'f_gewicht', 'f_passt_nicht', 'f_mappe', 'f_strom'}));
     motiv('scheibe', (w) => w.raetsel('ravensmoor_04', RaetselArt.scheibe));
     // Die Grabung, das Herrenhaus und die Burg.
     motiv('karte', (w) => w.karte('siegel_01', zoom: zoom));
