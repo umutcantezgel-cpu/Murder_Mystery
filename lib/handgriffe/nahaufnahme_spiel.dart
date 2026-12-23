@@ -1,0 +1,406 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+
+import 'bild/fundstuecke.dart';
+import 'bild/stift.dart' show MaterialZufall;
+import 'handgriff.dart';
+
+/// Womit man eine Stelle absucht.
+enum Suchwerkzeug { hand, lupe, lampe, uv, pinsel }
+
+/// Wodurch eine Spur sichtbar wird (Feld `sicht`).
+enum Sicht {
+  /// Liegt offen da oder unter etwas, das man wegschieben kann.
+  offen,
+
+  /// Winzig: nur unter der Lupe zu erkennen.
+  lupe,
+
+  /// Vertiefung: nur im schrägen Licht der Lampe zu sehen.
+  lampe,
+
+  /// Weggewischt: leuchtet nur unter UV-Licht.
+  uv,
+
+  /// Unter Staub, Sand, Asche oder Schnee.
+  pinsel;
+
+  Suchwerkzeug get werkzeug => switch (this) {
+    offen => Suchwerkzeug.hand,
+    lupe => Suchwerkzeug.lupe,
+    lampe => Suchwerkzeug.lampe,
+    uv => Suchwerkzeug.uv,
+    pinsel => Suchwerkzeug.pinsel,
+  };
+}
+
+/// Ein Ding in der Szene: Spur, Beiwerk oder Decke. Ort und Größe in Einheiten.
+class SuchDing {
+  SuchDing({
+    required this.was,
+    required this.x,
+    required this.y,
+    required this.dreh,
+    required this.gross,
+    required this.samen,
+    this.farbe,
+    this.id,
+    this.name = '',
+    this.text = '',
+    this.sicht = Sicht.offen,
+    this.noetig = true,
+    this.lose = false,
+    this.ueber,
+  });
+
+  final String was;
+
+  /// Ort in Hundertsteln der freien Fläche.
+  final double x, y;
+  final double gross;
+  final int samen;
+  final Color? farbe;
+
+  /// Kennung eines Fundes, sonst null.
+  final String? id;
+  final String name, text;
+  final Sicht sicht;
+  final bool noetig;
+
+  /// Lässt sich mit der Hand wegschieben.
+  final bool lose;
+
+  /// Kennung des Fundes, auf dem dieses Ding liegt.
+  final String? ueber;
+
+  double dreh;
+
+  /// Ort auf der Fläche in Einheiten, sobald sie vermessen ist.
+  Offset ort = Offset.zero;
+  bool gefunden = false;
+
+  /// War die Vertiefung schon einmal im Streiflicht zu erkennen?
+  bool gesehen = false;
+
+  /// So viel vom Staub darüber ist weg (0 bis 1).
+  double frei = 0;
+
+  bool get istFund => id != null;
+  Fundstueck get bild => fundstuecke[was] ?? fundstuecke['knopf']!;
+  double get halbeBreite => bild.breite * gross / 2;
+  double get halbeHoehe => bild.hoehe * gross / 2;
+
+  /// Liegt [p] (Einheiten) auf dem Ding? [rand] macht kleine Dinge greifbar.
+  bool trifft(Offset p, {double rand = 0}) {
+    final d = p - ort, c = math.cos(-dreh), s = math.sin(-dreh);
+    final u = (d.dx * c - d.dy * s).abs(), v = (d.dx * s + d.dy * c).abs();
+    return u <= math.max(halbeBreite, rand) && v <= math.max(halbeHoehe, rand);
+  }
+}
+
+/// Was ein Antippen ergeben hat.
+enum Tippfolge { nichts, bemerkung, fund }
+
+/// Regeln und Zustand der Nahaufnahme, ohne Bild. Alle Orte in Einheiten.
+class NahaufnahmeSpiel extends ChangeNotifier {
+  NahaufnahmeSpiel(this.szene) {
+    final samen = szene.ganz('samen', _saat(szene.text('titel') + szene.text('grund')));
+    final z = MaterialZufall(samen);
+    Color? farbe(Map<String, Object?> j) {
+      final t = j.text('farbe');
+      return t.length == 6 ? Color(0xFF000000 | int.parse(t, radix: 16)) : null;
+    }
+
+    SuchDing ding(Map<String, Object?> j, int i, {required bool fund}) => SuchDing(
+      was: j.text('was', 'knopf'),
+      x: j.zahl('x', 50),
+      y: j.zahl('y', 50),
+      dreh: (j.containsKey('dreh') ? j.zahl('dreh') : z.zwischen(-24, 24)) * math.pi / 180,
+      gross: j.zahl('gross', 1),
+      samen: samen + i * 17,
+      farbe: farbe(j),
+      id: fund ? j.text('id') : null,
+      name: j.text('name'),
+      text: j.text('text'),
+      sicht: Sicht.values.asNameMap()[j.text('sicht')] ?? Sicht.offen,
+      noetig: j.ja('noetig', true),
+      lose: !fund && j.ja('lose'),
+      ueber: j['ueber'] as String?,
+    );
+
+    for (final (i, j) in szene.liste('funde').indexed) {
+      funde.add(ding(j, i + 1, fund: true));
+    }
+    for (final (i, j) in szene.liste('dinge').indexed) {
+      final d = ding(j, i + 101, fund: false);
+      (d.lose ? decken : beiwerk).add(d);
+    }
+    // Streugut: Kleinkram, der die Fläche belebt und nie auf einer Spur liegt.
+    final arten = szene.worte('streu');
+    if (arten.isNotEmpty) {
+      for (var i = 0; i < szene.ganz('menge', 8); i++) {
+        for (var versuch = 0; versuch < 12; versuch++) {
+          final x = z.zwischen(3, 97), y = z.zwischen(3, 97);
+          if ([...funde, ...beiwerk].any((f) => (f.x - x).abs() < 11 && (f.y - y).abs() < 9)) continue;
+          beiwerk.add(SuchDing(was: arten[(z.naechste() * arten.length).floor()], x: x, y: y, dreh: z.zwischen(0, math.pi * 2), gross: z.zwischen(0.7, 1.05), samen: samen + 301 + i));
+          break;
+        }
+      }
+    }
+    werkzeuge = [
+      for (final w in Suchwerkzeug.values)
+        if (w == Suchwerkzeug.hand ||
+            szene.worte('werkzeuge').contains(w.name) ||
+            (w == Suchwerkzeug.lampe && dunkel) ||
+            (w == Suchwerkzeug.pinsel && belag != null) ||
+            funde.any((f) => f.sicht.werkzeug == w))
+          w,
+    ];
+    if (dunkel) werkzeug = Suchwerkzeug.lampe;
+  }
+
+  static int _saat(String t) {
+    var h = 17;
+    for (final c in t.codeUnits) {
+      h = (h * 31 + c) & 0x3fffffff;
+    }
+    return h;
+  }
+
+  final Map<String, Object?> szene;
+  final List<SuchDing> funde = [], beiwerk = [], decken = [];
+  late final List<Suchwerkzeug> werkzeuge;
+
+  /// `licht`: `hell` oder `dunkel`. Im Dunkeln sieht man nur, was die Lampe trifft.
+  bool get dunkel => szene.text('licht') == 'dunkel';
+
+  /// Was über den Pinselspuren liegt: `staub`, `sand`, `asche`, `schnee`, `erde`.
+  String? get belag => szene['belag'] as String? ?? (funde.any((f) => f.sicht == Sicht.pinsel) ? 'staub' : null);
+
+  Suchwerkzeug werkzeug = Suchwerkzeug.hand;
+
+  /// Fläche in Einheiten und der Teil, in dem Dinge liegen.
+  Size flaeche = const Size(60, 100);
+  Rect frei = const Rect.fromLTWH(3, 12, 54, 74);
+  bool _vermessen = false;
+
+  /// Zeiger (Finger, Maus, Tasten) und wo die Lampe liegt.
+  Offset zeiger = const Offset(30, 50), lampe = const Offset(30, 50);
+
+  SuchDing? gegriffen;
+  Offset _griff = Offset.zero;
+
+  /// Striche des Pinsels.
+  final List<List<Offset>> striche = [];
+  static const pinselRadius = 4.6, lupenRadius = 12.0, lichtRadius = 21.0;
+
+  int tipps = 0, fehlgriffe = 0;
+  SuchDing? tippZiel;
+
+  /// Legt alle Dinge auf die Fläche. Bei neuer Größe ziehen sie mit.
+  void vermesse(Size f, Rect r) {
+    if (_vermessen && f == flaeche && r == frei) return;
+    final alt = frei;
+    final erst = !_vermessen;
+    flaeche = f;
+    frei = r;
+    _vermessen = true;
+    Offset neu(double x, double y) => Offset(r.left + r.width * x / 100, r.top + r.height * y / 100);
+    Offset zieh(Offset o) => Offset(r.left + (o.dx - alt.left) / alt.width * r.width, r.top + (o.dy - alt.top) / alt.height * r.height);
+    for (final d in [...funde, ...beiwerk]) {
+      d.ort = _innen(neu(d.x, d.y), d, r);
+    }
+    for (final d in decken) {
+      if (!erst) {
+        d.ort = zieh(d.ort);
+        continue;
+      }
+      final ziel = d.ueber == null ? null : _fund(d.ueber!);
+      d.ort = ziel == null ? neu(d.x, d.y) : ziel.ort + Offset((d.samen % 5 - 2) * 0.3, (d.samen % 7 - 3) * 0.3);
+    }
+    if (erst) {
+      zeiger = r.center;
+      lampe = Offset(r.left + r.width * 0.32, r.top + r.height * 0.3);
+    } else {
+      zeiger = zieh(zeiger);
+      lampe = zieh(lampe);
+      for (final s in striche) {
+        for (var i = 0; i < s.length; i++) {
+          s[i] = zieh(s[i]);
+        }
+      }
+    }
+  }
+
+  static Offset _innen(Offset o, SuchDing d, Rect r) {
+    final b = math.min(d.halbeBreite * 0.6, r.width / 2), h = math.min(d.halbeHoehe * 0.6, r.height / 2);
+    return Offset(o.dx.clamp(r.left + b, r.right - b), o.dy.clamp(r.top + h, r.bottom - h));
+  }
+
+  SuchDing? _fund(String id) {
+    for (final f in funde) {
+      if (f.id == id) return f;
+    }
+    return null;
+  }
+
+  /// Liegt etwas Loses auf dem Fund?
+  bool verdeckt(SuchDing f) => decken.any((d) => d.trifft(f.ort));
+
+  /// Kann man [f] gerade erkennen, mit dem Werkzeug an [zeiger]?
+  bool sichtbar(SuchDing f) {
+    if (verdeckt(f)) return false;
+    final z = (zeiger - f.ort).distance;
+    return switch (f.sicht) {
+      Sicht.offen => !dunkel || (lampe - f.ort).distance < lichtRadius * 0.85 || (werkzeug == Suchwerkzeug.uv && z < lichtRadius * 0.7),
+      Sicht.lupe => werkzeug == Suchwerkzeug.lupe && z < lupenRadius * 0.62,
+      Sicht.lampe => (dunkel || werkzeug == Suchwerkzeug.lampe) && f.gesehen && streiflicht(f) > 0.1,
+      Sicht.uv => werkzeug == Suchwerkzeug.uv && z < lichtRadius * 0.8,
+      Sicht.pinsel => f.frei > 0.55,
+    };
+  }
+
+  /// Wie deutlich eine Vertiefung hervortritt: am besten schräg von der Seite.
+  double streiflicht(SuchDing f) {
+    final d = (lampe - f.ort).distance;
+    if (d > lichtRadius * 1.25) return 0;
+    return ((d - 2.5) / 6).clamp(0.2, 1.0) * ((lichtRadius * 1.25 - d) / 7).clamp(0.0, 1.0);
+  }
+
+  void waehle(Suchwerkzeug w) {
+    gegriffen = null;
+    werkzeug = w;
+    notifyListeners();
+  }
+
+  void bewege(Offset p) {
+    zeiger = p;
+    if (werkzeug == Suchwerkzeug.lampe) {
+      lampe = p;
+      for (final f in funde) {
+        if (f.sicht == Sicht.lampe && streiflicht(f) > 0.6 && !verdeckt(f)) f.gesehen = true;
+      }
+    }
+    final g = gegriffen;
+    if (g != null) {
+      final neu = p + _griff;
+      g.dreh += ((neu.dx - g.ort.dx) * 0.004).clamp(-0.03, 0.03);
+      g.ort = Offset(neu.dx.clamp(0.0, flaeche.width), neu.dy.clamp(0.0, flaeche.height));
+    }
+    notifyListeners();
+  }
+
+  /// Finger oder Maustaste unten. Wahr, wenn etwas gegriffen wurde.
+  bool druecke(Offset p, {double rand = 2.4}) {
+    bewege(p);
+    if (werkzeug == Suchwerkzeug.hand) {
+      for (final d in decken.reversed) {
+        if (!d.trifft(p, rand: rand)) continue;
+        gegriffen = d;
+        _griff = d.ort - p;
+        decken
+          ..remove(d)
+          ..add(d);
+        notifyListeners();
+        return true;
+      }
+    }
+    if (werkzeug == Suchwerkzeug.pinsel) {
+      striche.add([p]);
+      _wische(p);
+    }
+    return false;
+  }
+
+  /// Mit dem Pinsel über [p].
+  void wische(Offset p) {
+    bewege(p);
+    if (striche.isEmpty) return;
+    final s = striche.last;
+    final schritte = math.max(1, ((s.last - p).distance / (pinselRadius * 0.5)).ceil());
+    final von = s.last;
+    for (var i = 1; i <= schritte; i++) {
+      _wische(Offset.lerp(von, p, i / schritte)!);
+    }
+    s.add(p);
+    notifyListeners();
+  }
+
+  final Map<SuchDing, Set<int>> _zellen = {};
+
+  void _wische(Offset p) {
+    const n = 5;
+    for (final f in funde) {
+      if (f.sicht != Sicht.pinsel || f.frei >= 1) continue;
+      final b = math.max(f.halbeBreite, 1.6), h = math.max(f.halbeHoehe, 1.6);
+      if ((p - f.ort).distance > pinselRadius + b + h) continue;
+      final zellen = _zellen.putIfAbsent(f, () => {});
+      for (var i = 0; i < n * n; i++) {
+        final o = f.ort + Offset(((i % n) / (n - 1) * 2 - 1) * b * 0.8, ((i ~/ n) / (n - 1) * 2 - 1) * h * 0.8);
+        if ((o - p).distance < pinselRadius * 0.92) zellen.add(i);
+      }
+      f.frei = zellen.length / (n * n);
+    }
+  }
+
+  void lasse() {
+    gegriffen = null;
+    notifyListeners();
+  }
+
+  /// Antippen an [p]: hebt einen sichtbaren Fund auf oder gibt eine Bemerkung.
+  ({Tippfolge folge, SuchDing? ding}) tippe(Offset p, {double rand = 2.6}) {
+    bewege(p);
+    SuchDing? best;
+    var nah = double.infinity;
+    for (final f in funde) {
+      if (f.gefunden || !sichtbar(f)) continue;
+      final d = (f.ort - p).distance;
+      final reicht = werkzeug == Suchwerkzeug.lupe ? d < lupenRadius * 0.62 : f.trifft(p, rand: rand);
+      if (reicht && d < nah) {
+        best = f;
+        nah = d;
+      }
+    }
+    if (best != null) return (folge: Tippfolge.fund, ding: best);
+    for (final d in [...decken.reversed, ...beiwerk.reversed]) {
+      if (d.text.isNotEmpty && d.trifft(p, rand: 1.2)) return (folge: Tippfolge.bemerkung, ding: d);
+    }
+    fehlgriffe++;
+    return (folge: Tippfolge.nichts, ding: null);
+  }
+
+  void sichere(SuchDing f) {
+    f.gefunden = true;
+    if (tippZiel == f) tippZiel = null;
+    notifyListeners();
+  }
+
+  /// Zeigt auf eine noch nicht gefundene Spur, zuerst auf eine nötige.
+  SuchDing? tipp() {
+    final offen = [...funde.where((f) => !f.gefunden && f.noetig), ...funde.where((f) => !f.gefunden && !f.noetig)];
+    if (offen.isEmpty) return null;
+    if (tippZiel != offen.first) tipps++;
+    tippZiel = offen.first;
+    notifyListeners();
+    return tippZiel;
+  }
+
+  int get anzahl => funde.length;
+  int get geschafft => funde.where((f) => f.gefunden).length;
+
+  /// Alles Nötige ist gefunden (oder so viel, wie `genug` verlangt).
+  bool get genug {
+    final g = szene['genug'];
+    return g is num ? geschafft >= g : funde.every((f) => f.gefunden || !f.noetig);
+  }
+
+  bool get alles => funde.every((f) => f.gefunden);
+
+  HandgriffErgebnis get ergebnis => HandgriffErgebnis(
+    geschafft: genug,
+    guete: !genug ? 0 : (3 - tipps).clamp(1, 3),
+    gefunden: {for (final f in funde) if (f.gefunden) f.id!},
+  );
+}

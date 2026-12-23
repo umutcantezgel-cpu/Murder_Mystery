@@ -6448,4 +6448,81 @@ class LDe extends L {
 
   @override
   String get titel_womit => 'Womit?';
+
+  @override
+  String get handgriff_hand => 'Hand';
+
+  @override
+  String get handgriff_lupe => 'Lupe';
+
+  @override
+  String get handgriff_lampe => 'Lampe';
+
+  @override
+  String get handgriff_uv => 'UV-Licht';
+
+  @override
+  String get handgriff_pinsel => 'Pinsel';
+
+  @override
+  String get handgriff_tipp => 'Tipp';
+
+  @override
+  String get handgriff_zurueck => 'Zurück';
+
+  @override
+  String get handgriff_sichern => 'Sichern';
+
+  @override
+  String get handgriff_weiter => 'Weiter';
+
+  @override
+  String get handgriff_genug => 'Fertig';
+
+  @override
+  String get handgriff_alles => 'Alles gesichert';
+
+  @override
+  String get handgriff_geschafft => 'Geschafft';
+
+  @override
+  String get handgriff_tipp_offen => 'Sieh hier genauer hin.';
+
+  @override
+  String get handgriff_tipp_unter => 'Hier liegt etwas darunter.';
+
+  @override
+  String get handgriff_tipp_lupe => 'Das ist winzig. Nimm die Lupe.';
+
+  @override
+  String get handgriff_tipp_lampe => 'Halte die Lampe schräg daneben.';
+
+  @override
+  String get handgriff_tipp_uv =>
+      'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.';
+
+  @override
+  String get handgriff_tipp_pinsel => 'Wisch hier vorsichtig frei.';
+
+  @override
+  String get handgriff_brief_hilfe =>
+      'Zieh die Stücke zusammen. Antippen dreht sie.';
+
+  @override
+  String get handgriff_brief_lesen =>
+      'Welche Stelle verrät etwas? Tippe sie an.';
+
+  @override
+  String get handgriff_brief_nichts => 'Daran ist nichts Auffälliges.';
+
+  @override
+  String get handgriff_tipp_lege => 'Dieses Stück gehört hierher.';
+
+  @override
+  String get handgriff_tipp_lies => 'Lies diese Stelle noch einmal.';
+
+  @override
+  String handgriff_stand(int n, int m) {
+    return '$n von $m';
+  }
 }

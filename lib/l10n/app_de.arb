@@ -5631,5 +5631,109 @@
   },
   "titel_wer": "Wer?",
   "titel_warum": "Warum?",
-  "titel_womit": "Womit?"
+  "titel_womit": "Womit?",
+  "handgriff_hand": "Hand",
+  "@handgriff_hand": {
+    "description": "Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt"
+  },
+  "handgriff_lupe": "Lupe",
+  "@handgriff_lupe": {
+    "description": "Nahaufnahme: Werkzeug"
+  },
+  "handgriff_lampe": "Lampe",
+  "@handgriff_lampe": {
+    "description": "Nahaufnahme: Werkzeug, eine Taschenlampe"
+  },
+  "handgriff_uv": "UV-Licht",
+  "@handgriff_uv": {
+    "description": "Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht"
+  },
+  "handgriff_pinsel": "Pinsel",
+  "@handgriff_pinsel": {
+    "description": "Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt"
+  },
+  "handgriff_tipp": "Tipp",
+  "@handgriff_tipp": {
+    "description": "Handgriff: Knopf für eine kleine Hilfe"
+  },
+  "handgriff_zurueck": "Zurück",
+  "@handgriff_zurueck": {
+    "description": "Handgriff: Szene verlassen, ohne sie zu lösen"
+  },
+  "handgriff_sichern": "Sichern",
+  "@handgriff_sichern": {
+    "description": "Handgriff: gefundene Spur einpacken"
+  },
+  "handgriff_weiter": "Weiter",
+  "@handgriff_weiter": {
+    "description": "Handgriff: Szene ist geschafft"
+  },
+  "handgriff_genug": "Fertig",
+  "@handgriff_genug": {
+    "description": "Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen"
+  },
+  "handgriff_alles": "Alles gesichert",
+  "@handgriff_alles": {
+    "description": "Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind"
+  },
+  "handgriff_geschafft": "Geschafft",
+  "@handgriff_geschafft": {
+    "description": "Handgriff: Überschrift am Ende"
+  },
+  "handgriff_tipp_offen": "Sieh hier genauer hin.",
+  "@handgriff_tipp_offen": {
+    "description": "Tipp der Nahaufnahme: Die Spur liegt offen da"
+  },
+  "handgriff_tipp_unter": "Hier liegt etwas darunter.",
+  "@handgriff_tipp_unter": {
+    "description": "Tipp der Nahaufnahme: Etwas verdeckt die Spur"
+  },
+  "handgriff_tipp_lupe": "Das ist winzig. Nimm die Lupe.",
+  "@handgriff_tipp_lupe": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_tipp_lampe": "Halte die Lampe schräg daneben.",
+  "@handgriff_tipp_lampe": {
+    "description": "Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht"
+  },
+  "handgriff_tipp_uv": "Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.",
+  "@handgriff_tipp_uv": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_tipp_pinsel": "Wisch hier vorsichtig frei.",
+  "@handgriff_tipp_pinsel": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_brief_hilfe": "Zieh die Stücke zusammen. Antippen dreht sie.",
+  "@handgriff_brief_hilfe": {
+    "description": "Hilfe beim zerrissenen Brief, am Anfang"
+  },
+  "handgriff_brief_lesen": "Welche Stelle verrät etwas? Tippe sie an.",
+  "@handgriff_brief_lesen": {
+    "description": "Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden"
+  },
+  "handgriff_brief_nichts": "Daran ist nichts Auffälliges.",
+  "@handgriff_brief_nichts": {
+    "description": "Antwort auf eine falsche Stelle im Brief"
+  },
+  "handgriff_tipp_lege": "Dieses Stück gehört hierher.",
+  "@handgriff_tipp_lege": {
+    "description": "Tipp beim zerrissenen Brief: ein Stück wird angelegt"
+  },
+  "handgriff_tipp_lies": "Lies diese Stelle noch einmal.",
+  "@handgriff_tipp_lies": {
+    "description": "Tipp beim Lesen des Briefs"
+  },
+  "handgriff_stand": "{n} von {m}",
+  "@handgriff_stand": {
+    "description": "Handgriff: so viele Spuren sind gefunden",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  }
 }

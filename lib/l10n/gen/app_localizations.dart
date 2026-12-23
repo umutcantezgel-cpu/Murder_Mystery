@@ -10872,6 +10872,150 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Womit?'**
   String get titel_womit;
+
+  /// Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt
+  ///
+  /// In de, this message translates to:
+  /// **'Hand'**
+  String get handgriff_hand;
+
+  /// Nahaufnahme: Werkzeug
+  ///
+  /// In de, this message translates to:
+  /// **'Lupe'**
+  String get handgriff_lupe;
+
+  /// Nahaufnahme: Werkzeug, eine Taschenlampe
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe'**
+  String get handgriff_lampe;
+
+  /// Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht
+  ///
+  /// In de, this message translates to:
+  /// **'UV-Licht'**
+  String get handgriff_uv;
+
+  /// Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt
+  ///
+  /// In de, this message translates to:
+  /// **'Pinsel'**
+  String get handgriff_pinsel;
+
+  /// Handgriff: Knopf für eine kleine Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp'**
+  String get handgriff_tipp;
+
+  /// Handgriff: Szene verlassen, ohne sie zu lösen
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get handgriff_zurueck;
+
+  /// Handgriff: gefundene Spur einpacken
+  ///
+  /// In de, this message translates to:
+  /// **'Sichern'**
+  String get handgriff_sichern;
+
+  /// Handgriff: Szene ist geschafft
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get handgriff_weiter;
+
+  /// Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get handgriff_genug;
+
+  /// Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Alles gesichert'**
+  String get handgriff_alles;
+
+  /// Handgriff: Überschrift am Ende
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft'**
+  String get handgriff_geschafft;
+
+  /// Tipp der Nahaufnahme: Die Spur liegt offen da
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh hier genauer hin.'**
+  String get handgriff_tipp_offen;
+
+  /// Tipp der Nahaufnahme: Etwas verdeckt die Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Hier liegt etwas darunter.'**
+  String get handgriff_tipp_unter;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist winzig. Nimm die Lupe.'**
+  String get handgriff_tipp_lupe;
+
+  /// Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Lampe schräg daneben.'**
+  String get handgriff_tipp_lampe;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.'**
+  String get handgriff_tipp_uv;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch hier vorsichtig frei.'**
+  String get handgriff_tipp_pinsel;
+
+  /// Hilfe beim zerrissenen Brief, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Stücke zusammen. Antippen dreht sie.'**
+  String get handgriff_brief_hilfe;
+
+  /// Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Stelle verrät etwas? Tippe sie an.'**
+  String get handgriff_brief_lesen;
+
+  /// Antwort auf eine falsche Stelle im Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Daran ist nichts Auffälliges.'**
+  String get handgriff_brief_nichts;
+
+  /// Tipp beim zerrissenen Brief: ein Stück wird angelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört hierher.'**
+  String get handgriff_tipp_lege;
+
+  /// Tipp beim Lesen des Briefs
+  ///
+  /// In de, this message translates to:
+  /// **'Lies diese Stelle noch einmal.'**
+  String get handgriff_tipp_lies;
+
+  /// Handgriff: so viele Spuren sind gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m}'**
+  String handgriff_stand(int n, int m);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

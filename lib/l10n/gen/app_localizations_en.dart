@@ -6422,4 +6422,81 @@ class LEn extends L {
 
   @override
   String get titel_womit => 'With what?';
+
+  @override
+  String get handgriff_hand => 'Hand';
+
+  @override
+  String get handgriff_lupe => 'Lens';
+
+  @override
+  String get handgriff_lampe => 'Torch';
+
+  @override
+  String get handgriff_uv => 'UV light';
+
+  @override
+  String get handgriff_pinsel => 'Brush';
+
+  @override
+  String get handgriff_tipp => 'Hint';
+
+  @override
+  String get handgriff_zurueck => 'Back';
+
+  @override
+  String get handgriff_sichern => 'Collect';
+
+  @override
+  String get handgriff_weiter => 'Continue';
+
+  @override
+  String get handgriff_genug => 'Done';
+
+  @override
+  String get handgriff_alles => 'Everything collected';
+
+  @override
+  String get handgriff_geschafft => 'Done';
+
+  @override
+  String get handgriff_tipp_offen => 'Take a closer look here.';
+
+  @override
+  String get handgriff_tipp_unter => 'Something is lying underneath.';
+
+  @override
+  String get handgriff_tipp_lupe => 'It is tiny. Use the lens.';
+
+  @override
+  String get handgriff_tipp_lampe => 'Hold the torch low beside it.';
+
+  @override
+  String get handgriff_tipp_uv =>
+      'You cannot see anything here with the naked eye. Use the UV light.';
+
+  @override
+  String get handgriff_tipp_pinsel => 'Brush this spot clean, gently.';
+
+  @override
+  String get handgriff_brief_hilfe =>
+      'Drag the pieces together. Tap to turn one.';
+
+  @override
+  String get handgriff_brief_lesen =>
+      'Which passage gives something away? Tap it.';
+
+  @override
+  String get handgriff_brief_nichts => 'Nothing unusual about that.';
+
+  @override
+  String get handgriff_tipp_lege => 'This piece belongs here.';
+
+  @override
+  String get handgriff_tipp_lies => 'Read this passage again.';
+
+  @override
+  String handgriff_stand(int n, int m) {
+    return '$n of $m';
+  }
 }
