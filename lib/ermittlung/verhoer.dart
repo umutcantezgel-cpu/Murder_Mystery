@@ -7,7 +7,7 @@ import '../klang/geschichte.dart' show Kapitelton;
 import '../klang/kapitelstimme.dart';
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
-import '../party/gespraechsbuehne.dart' show Bauchbinde, Gespraechsbuehne;
+import '../party/gespraechsbuehne.dart' show Bauchbinde;
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import '../ui/widgets/portrait.dart';
@@ -15,6 +15,7 @@ import 'bausteine.dart';
 import 'beweishand.dart';
 import 'fenster.dart';
 import 'kapitel.dart';
+import 'lampe.dart';
 import 'stand.dart';
 import 'wand.dart' show Herkunft, herkunftVon;
 
@@ -48,7 +49,7 @@ PortraitStimmung verhoerStimmung(ErmittlungsStand stand, Verhoer v) {
   return PortraitStimmung.misstrauisch;
 }
 
-class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStateMixin {
+class _VerhoerFensterState extends State<VerhoerFenster> with SingleTickerProviderStateMixin {
   int? _satz, _klingt;
   int _zucken = 0;
   final _bemerkt = <int>{};
@@ -84,7 +85,6 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
 
   // --- Die Karte in der Hand ---------------------------------------------------------
 
-  late final _lampe = AnimationController(vsync: this, duration: const Duration(milliseconds: 5600));
   late final _flug = AnimationController(vsync: this)..addListener(_fliege);
   late final Map<String, Herkunft> _herkunft = herkunftVon(widget.stand.kapitel);
   final _blick = ValueNotifier<Offset?>(null);
@@ -175,16 +175,9 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    MBewegung.ruhig(context) ? _lampe.stop() : _lampe.repeat();
-  }
-
-  @override
   void dispose() {
     _regung?.cancel();
     _schluss?.cancel();
-    _lampe.dispose();
     _flug.dispose();
     _blick.dispose();
     _ort.dispose();
@@ -230,7 +223,7 @@ class _VerhoerFensterState extends State<VerhoerFenster> with TickerProviderStat
                   child: LebendesPortrait(look: look, size: figur, stimmung: verhoerStimmung(widget.stand, v), spricht: _klingt != null, zucken: _zucken, schaut: _blick, kante: farbe, accent: farbe),
                 ),
               ),
-              IgnorePointer(child: RepaintBoundary(child: CustomPaint(painter: _Lampe(_lampe, x: x, gesicht: _gesicht.dy, weite: figur, breit: breit, oben: rand.top, dunkel: Color.lerp(f.grund, Colors.black, 0.45)!, unruhig: st.geduld * 3 <= v.geduld)))),
+              Verhoerlampe(x: x, gesicht: _gesicht.dy, weite: figur, unruhig: st.geduld * 3 <= v.geduld),
               Positioned(
                 left: breit ? 56 : MMass.s20,
                 top: rand.top + (breit ? MMass.s32 : MMass.s16),
@@ -533,69 +526,6 @@ class Satzstreifen extends StatelessWidget {
   }
 }
 
-/// Die Lampe über dem Tisch: Sie pendelt ein wenig, um das Gesicht herum ist es dunkel. Reißt der
-/// Geduldsfaden bald, flackert sie.
-class _Lampe extends CustomPainter {
-  _Lampe(this.t, {required this.x, required this.gesicht, required this.weite, required this.breit, required this.oben, required this.dunkel, required this.unruhig}) : super(repaint: t);
-  final Animation<double> t;
-  final double x, gesicht, weite, oben;
-  final bool breit, unruhig;
-  final Color dunkel;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final winkel = math.sin(t.value * 2 * math.pi) * 0.034;
-    final zittern = unruhig && math.sin(t.value * 97) + math.sin(t.value * 251) > 1.25 ? 0.45 : 1.0;
-    const warm = Color(0xFFFFE2A8);
-    final b = breit ? 168.0 : 96.0, hut = b * 0.4, tief = oben + (breit ? 44.0 : 6.0);
-    // Ringsum fällt das Licht ab; der helle Fleck wandert mit der Lampe.
-    final mitte = Offset(x - math.sin(winkel) * gesicht, gesicht);
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = RadialGradient(colors: [dunkel.withValues(alpha: 0.1 + 0.3 * (1 - zittern)), dunkel.withValues(alpha: 0.3), dunkel.withValues(alpha: 0.86)], stops: const [0, 0.5, 1]).createShader(Rect.fromCircle(center: mitte, radius: weite * (breit ? 0.95 : 0.8))),
-    );
-    canvas
-      ..save()
-      ..translate(x, 0)
-      ..rotate(winkel);
-    final lang = gesicht + weite * 0.62;
-    for (var i = 0; i < 4; i++) {
-      final fuss = weite * (0.3 + 0.075 * i);
-      canvas.drawPath(
-        Path()
-          ..moveTo(-b * 0.4, tief + hut)
-          ..lineTo(b * 0.4, tief + hut)
-          ..lineTo(fuss, lang)
-          ..lineTo(-fuss, lang)
-          ..close(),
-        Paint()
-          ..blendMode = BlendMode.plus
-          ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [warm.withValues(alpha: 0.13 * zittern), warm.withValues(alpha: 0.035 * zittern), warm.withValues(alpha: 0)], stops: const [0, 0.6, 1]).createShader(Rect.fromLTRB(-fuss, tief + hut, fuss, lang)),
-      );
-    }
-    canvas.drawLine(const Offset(0, -60), Offset(0, tief), Paint()..color = const Color(0xFF16110E)..strokeWidth = 3);
-    final birne = Offset(0, tief + hut);
-    canvas
-      ..drawOval(Rect.fromCenter(center: birne, width: b * 1.5, height: b * 0.7), Paint()..shader = RadialGradient(colors: [warm.withValues(alpha: 0.6 * zittern), warm.withValues(alpha: 0)]).createShader(Rect.fromCenter(center: birne, width: b * 1.5, height: b * 0.7)))
-      ..drawOval(Rect.fromCenter(center: birne, width: b * 0.34, height: b * 0.24), Paint()..color = Color.lerp(const Color(0xFF6B5532), Colors.white, zittern)!);
-    final schirm = Path()
-      ..moveTo(-b * 0.12, tief)
-      ..lineTo(b * 0.12, tief)
-      ..quadraticBezierTo(b * 0.2, tief + hut * 0.55, b * 0.5, tief + hut)
-      ..lineTo(-b * 0.5, tief + hut)
-      ..quadraticBezierTo(-b * 0.2, tief + hut * 0.55, -b * 0.12, tief)
-      ..close();
-    canvas
-      ..drawPath(schirm, Paint()..shader = const LinearGradient(colors: [Color(0xFF17231F), Color(0xFF3E5A50), Color(0xFF1B2925)], stops: [0, 0.35, 1]).createShader(Rect.fromLTRB(-b / 2, tief, b / 2, tief + hut)))
-      ..drawLine(Offset(-b * 0.5, tief + hut), Offset(b * 0.5, tief + hut), Paint()..color = warm.withValues(alpha: 0.75 * zittern)..strokeWidth = 2.4)
-      ..restore();
-  }
-
-  @override
-  bool shouldRepaint(_Lampe alt) => alt.x != x || alt.gesicht != gesicht || alt.weite != weite || alt.unruhig != unruhig || alt.dunkel != dunkel;
-}
-
 /// Der Augenblick, in dem ein Satz platzt: Er steht groß da, wird durchgestrichen, der Beleg
 /// schlägt darunter auf und die Person erschrickt.
 class WiderlegtMoment extends StatefulWidget {
@@ -710,8 +640,26 @@ class _WiderlegtMomentState extends State<WiderlegtMoment> with SingleTickerProv
           child: Transform.translate(
             offset: Offset(nach, nach * 0.4),
             child: MFilmszene(
+              bild: const Verhoerlampe.dahinter(),
               onTippen: _weiter,
-              figuren: Gespraechsbuehne(sprecher: widget.sprecher.look, farbe: f.signal, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch),
+              figuren: ExcludeSemantics(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    // Wer verhört wird, bleibt sitzen, wo die Lampe hängt.
+                    final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
+                    return Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Positioned(
+                          left: box.maxWidth * (breit ? Verhoerlampe.mitteBreit : 0.5) - gross / 2,
+                          bottom: 0,
+                          child: LebendesPortrait(look: widget.sprecher.look, size: gross, stimmung: strich > 0.4 ? PortraitStimmung.erschrocken : PortraitStimmung.misstrauisch, kante: f.signal, accent: f.signal),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
               text: texte,
               aktionen: [MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _weiter)],
             ),

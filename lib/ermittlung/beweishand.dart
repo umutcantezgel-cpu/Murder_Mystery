@@ -91,6 +91,8 @@ class _BeweishandState extends State<Beweishand> {
           builder: (context, box) => Listener(
             onPointerSignal: _rad,
             child: ListView.builder(
+              // Nach einer Antwort liegt die Hand noch da, wo man geblättert hat.
+              key: const PageStorageKey('beweishand'),
               controller: _roll,
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,

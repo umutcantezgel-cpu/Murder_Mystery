@@ -40,6 +40,7 @@ import 'kapitel.dart';
 import 'kapitelende.dart';
 import 'karte.dart';
 import 'laden.dart';
+import 'lampe.dart';
 import 'rueckblick.dart';
 import 'stand.dart';
 import 'verhoer.dart';
@@ -140,7 +141,7 @@ class _LadenState extends State<_Laden> {
 }
 
 /// Was gerade zu lesen ist und was danach geschieht.
-typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor});
+typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe});
 
 /// Eine Szene, die jemand anderes gerade erlebt, zum Mithören.
 typedef _Mitgehoert = ({Mitspieler von, GelesenSzene szene, String titel, List<Fakt> neu});
@@ -357,14 +358,14 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
   }
 
-  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor}) {
+  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor, bool lampe = false}) {
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
       danach?.call();
       return _weiter();
     }
     setState(() {
       _szenenNr++;
-      _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg, davor: davor);
+      _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg, davor: davor, lampe: lampe);
     });
     _halte();
   }
@@ -497,7 +498,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_k.abspann.isEmpty) return ende();
     setState(() {
       _szenenNr++;
-      _szene = (titel: null, marke: null, zeilen: _k.abspann, neu: const [], danach: ende, von: null, weg: null, davor: null);
+      _szene = (titel: null, marke: null, zeilen: _k.abspann, neu: const [], danach: ende, von: null, weg: null, davor: null, lampe: false);
     });
     _halte();
   }
@@ -874,6 +875,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         if (e.fertig) _person(v.person);
         _zeige(
           e.ertrag,
+          lampe: true,
           danach: () {
             if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
           },
@@ -905,7 +907,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         leute: _sprecher,
         stimme: _stimme,
         onZu: () => _person(v.person),
-        onNachhaken: (i) => _zeige(_stand.nachhaken(v, i)),
+        onNachhaken: (i) => _zeige(_stand.nachhaken(v, i), lampe: true),
         onWidersprechen: (i) => _waehleFakt(satz(i), (f) => belege(i, f), wer: v.person, stimmung: verhoerStimmung(_stand, v)),
         onBeleg: belege,
       ),
@@ -913,7 +915,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _auftakt(v, fenster);
   }
 
-  void _auftakt(Verhoer v, VoidCallback fenster) => _zeige((zeilen: v.runden[_stand.verhoerStand(v).runde].auftakt, neu: const []), titel: v.titel, danach: fenster);
+  void _auftakt(Verhoer v, VoidCallback fenster) => _zeige((zeilen: v.runden[_stand.verhoerStand(v).runde].auftakt, neu: const []), titel: v.titel, lampe: true, danach: fenster);
 
   void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
 
@@ -1053,6 +1055,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           if (_fenster case final w? when szene == null) w(),
           if (_titelbild) _titelseite(context),
           if (szene != null) ...[
+            if (szene.lampe) ...[ColoredBox(color: Color.lerp(MFarben.von(context).grund, Colors.black, 0.3)!.withValues(alpha: 0.72)), const Verhoerlampe.dahinter()],
             Lesung(
               key: ValueKey('szene-$_szenenNr'),
               titel: szene.titel,
