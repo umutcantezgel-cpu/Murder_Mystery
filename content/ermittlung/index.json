@@ -39,7 +39,8 @@
   "abendfrieden_03",
   "abendfrieden_04",
   "abendfrieden_05",
-  "abendfrieden_06"
+  "abendfrieden_06",
+  "abendfrieden_07"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -586,7 +587,16 @@
   "af_sieben_wahr": "abendfrieden_06",
   "af_liegen_lassen": "abendfrieden_06",
   "af_weg": "abendfrieden_06",
-  "af_kasimir_da": "abendfrieden_06"
+  "af_kasimir_da": "abendfrieden_06",
+  "af_fingerhut": "abendfrieden_07",
+  "af_wortlaut": "abendfrieden_07",
+  "af_komma": "abendfrieden_07",
+  "af_saege_ab": "abendfrieden_07",
+  "af_gestanden": "abendfrieden_07",
+  "blatt_abendfrieden_halb": "abendfrieden_07",
+  "af_heft": "abendfrieden_07",
+  "af_letzte_seite": "abendfrieden_07",
+  "af_dreizehn": "abendfrieden_07"
  },
  "orte": [
   "detektei",
