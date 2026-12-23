@@ -2790,5 +2790,9 @@
   "altstadt_fall_naechster": "The next step comes after {n} solved cases.",
   "altstadt_fall_akten": "Solved cases",
   "altstadt_fall_sterne": "{n} of 3 stars",
-  "altstadt_jetzt": "out and about now"
+  "altstadt_jetzt": "out and about now",
+  "altstadt_plakat_titel": "Old town stroll",
+  "altstadt_plakat": "No job. Just the town and everyone who lives in it.",
+  "altstadt_plakat_marke": "No clock, always a new little case",
+  "altstadt_plakat_stand": "{n, plural, =1{1 favour done} other{{n} favours done}}"
 }

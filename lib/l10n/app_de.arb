@@ -8539,5 +8539,13 @@
   "altstadt_fall_sterne": "{n} von 3 Sternen",
   "@altstadt_fall_sterne": {"description": "Vorlesetext", "placeholders": {"n": {"type": "int"}}},
   "altstadt_jetzt": "jetzt unterwegs",
-  "@altstadt_jetzt": {"description": "Die Person ist gerade in der Stadt"}
+  "@altstadt_jetzt": {"description": "Die Person ist gerade in der Stadt"},
+  "altstadt_plakat_titel": "Freie Altstadt",
+  "@altstadt_plakat_titel": {"description": "Titel auf dem Filmplakat der freien Altstadt, höchstens 16 Zeichen."},
+  "altstadt_plakat": "Kein Auftrag. Nur die Stadt und alle, die darin wohnen.",
+  "@altstadt_plakat": {"description": "Der eine Satz unter dem Titel auf der Startseite."},
+  "altstadt_plakat_marke": "Ohne Zeitdruck, immer neue kleine Fälle",
+  "@altstadt_plakat_marke": {"description": "Kleine Angabe über dem Titel auf der Startseite."},
+  "altstadt_plakat_stand": "{n, plural, =1{1 Gefallen getan} other{{n} Gefallen getan}}",
+  "@altstadt_plakat_stand": {"description": "Bisheriges auf der Startseite.", "placeholders": {"n": {"type": "int"}}}
 }

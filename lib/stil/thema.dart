@@ -193,6 +193,17 @@ class AkteStil {
     sigel: 'BS',
   );
 
+  /// Freie Altstadt: ein heller Nachmittag, blauer Himmel über roten Dächern.
+  static const altstadt = AkteStil(
+    id: 'altstadt',
+    akzent: Color(0xFFF2C14E),
+    akzentHell: Color(0xFFFFE09A),
+    hintergrund: Color(0xFF2F7391),
+    nacht: Color(0xFF0B1A22),
+    signal: Color(0xFFC64A2B),
+    sigel: 'FA',
+  );
+
   /// Nachteinsätze: Mondblau, und irgendwo brennt noch Licht.
   static const nachteinsatz = AkteStil(
     id: 'nacht',
@@ -314,6 +325,7 @@ class AkteStil {
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,
         'strasse' => strasse,
+        'altstadt' => altstadt,
         _ => kerzenmessing,
       };
 

@@ -78,6 +78,8 @@ class MAktentitel extends StatelessWidget {
     'The Other Half': 'THE OTHER\nHALF',
     'Nachteinsätze': 'NACHT\nEINSÄTZE',
     'Night jobs': 'NIGHT\nJOBS',
+    'Freie Altstadt': 'FREIE\nALTSTADT',
+    'Old town stroll': 'OLD TOWN\nSTROLL',
   };
 
   @override

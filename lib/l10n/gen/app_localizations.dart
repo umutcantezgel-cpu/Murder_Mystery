@@ -15670,6 +15670,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'jetzt unterwegs'**
   String get altstadt_jetzt;
+
+  /// Titel auf dem Filmplakat der freien Altstadt, höchstens 16 Zeichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Freie Altstadt'**
+  String get altstadt_plakat_titel;
+
+  /// Der eine Satz unter dem Titel auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Auftrag. Nur die Stadt und alle, die darin wohnen.'**
+  String get altstadt_plakat;
+
+  /// Kleine Angabe über dem Titel auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Zeitdruck, immer neue kleine Fälle'**
+  String get altstadt_plakat_marke;
+
+  /// Bisheriges auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Gefallen getan} other{{n} Gefallen getan}}'**
+  String altstadt_plakat_stand(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -9338,4 +9338,25 @@ class LEn extends L {
 
   @override
   String get altstadt_jetzt => 'out and about now';
+
+  @override
+  String get altstadt_plakat_titel => 'Old town stroll';
+
+  @override
+  String get altstadt_plakat =>
+      'No job. Just the town and everyone who lives in it.';
+
+  @override
+  String get altstadt_plakat_marke => 'No clock, always a new little case';
+
+  @override
+  String altstadt_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n favours done',
+      one: '1 favour done',
+    );
+    return '$_temp0';
+  }
 }

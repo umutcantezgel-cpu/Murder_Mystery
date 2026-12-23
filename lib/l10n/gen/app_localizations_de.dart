@@ -9379,4 +9379,25 @@ class LDe extends L {
 
   @override
   String get altstadt_jetzt => 'jetzt unterwegs';
+
+  @override
+  String get altstadt_plakat_titel => 'Freie Altstadt';
+
+  @override
+  String get altstadt_plakat =>
+      'Kein Auftrag. Nur die Stadt und alle, die darin wohnen.';
+
+  @override
+  String get altstadt_plakat_marke => 'Ohne Zeitdruck, immer neue kleine Fälle';
+
+  @override
+  String altstadt_plakat_stand(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Gefallen getan',
+      one: '1 Gefallen getan',
+    );
+    return '$_temp0';
+  }
 }
