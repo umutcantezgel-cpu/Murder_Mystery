@@ -15,6 +15,7 @@ import '../../detektei/akten.dart';
 import '../../detektei/dienstausweis.dart';
 import '../../detektei/name_dialog.dart';
 import '../../detektei/schreibtisch.dart' show GanzeWorte;
+import '../../detektei/urkunde.dart';
 import '../../klang/klang.dart';
 import '../../klang/plattenkiste.dart';
 import '../../l10n/lookup.dart';
@@ -52,21 +53,26 @@ class ProfileScreen extends StatelessWidget {
           MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.start)),
         ],
         // Ein Ausweis bleibt eine Karte, auch auf breiten Bildschirmen.
-        linkeSpalte: Align(
-          alignment: Alignment.centerLeft,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
-            child: Transform.rotate(
-              angle: -0.006,
-              child: Dienstausweis(meta: meta, gross: !breit, onName: () => showNameDialog(context)),
+        linkeSpalte: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 500),
+                child: Transform.rotate(
+                  angle: -0.006,
+                  child: Dienstausweis(meta: meta, gross: !breit, onName: () => showNameDialog(context)),
+                ),
+              ),
             ),
-          ),
+            if (breit) ...[const SizedBox(height: MMass.s24), _Dienstakte(meta: meta)],
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Dienstakte(meta: meta),
-            const SizedBox(height: MMass.s32),
+            if (!breit) ...[_Dienstakte(meta: meta), const SizedBox(height: MMass.s32)],
             // Auf dem PC stehen Ton und Bildschirm weit oben: Einstellungen sucht man, bevor man spielt.
             if (breit) ...[
               const Row(
@@ -270,7 +276,7 @@ class _Bildschirm extends StatelessWidget {
   }
 }
 
-/// Die Dienstakte: Fälle, Lösungen, Serien als Formular mit großen Ziffern.
+/// Die Dienstakte: Abende, Lösungen, Akten, Enden und Karten als Formular mit großen Ziffern.
 class _Dienstakte extends StatelessWidget {
   const _Dienstakte({required this.meta});
 
@@ -280,12 +286,12 @@ class _Dienstakte extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final items = [
-      (l.stat_cases, meta.stat('cases'), Icons.folder_rounded),
+      (l.stat_abende, meta.stat('cases'), Icons.nightlight_round),
       (l.stat_solved, meta.stat('solved'), Icons.task_alt_rounded),
       (l.stat_perfect, meta.stat('perfect'), Icons.verified_rounded),
-      (l.stat_revives, meta.stat('revives'), Icons.favorite_rounded),
-      (l.stat_combos, meta.stat('combos'), Icons.hub_rounded),
-      (l.stat_best_streak, meta.bestStreak, Icons.local_fire_department_rounded),
+      (l.stat_akten, meta.gespielteAkten, Icons.folder_rounded),
+      (l.stat_enden, meta.erreichteEnden, Icons.alt_route_rounded),
+      (l.stat_karten, meta.besitz.length, Icons.style_rounded),
     ];
     return MBlatt(
       klammer: true,
@@ -413,7 +419,7 @@ class _ClassRow extends StatelessWidget {
                 opacity: locked ? 0.55 : 1,
                 child: LayoutBuilder(
                   builder: (context, box) {
-                    final medaille = _Medaille(icon: locked ? Icons.lock_rounded : GameIcons.cls(cls.id), matt: locked);
+                    final medaille = Medaille(icon: locked ? Icons.lock_rounded : GameIcons.cls(cls.id), matt: locked);
                     final kopf = Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -430,7 +436,7 @@ class _ClassRow extends StatelessWidget {
                     // Bei großer Schrift auf schmalem Handy wird die Spalte neben der
                     // Medaille zu eng: Dann steht die Medaille oben und Name und Text
                     // darunter in voller Breite.
-                    if (_Medaille.schmal(context, box.maxWidth)) {
+                    if (Medaille.schmal(context, box.maxWidth)) {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -473,33 +479,6 @@ class _ClassRow extends StatelessWidget {
 }
 
 /// Runde Messingmedaille mit Symbol; [matt] für Gesperrtes und noch nicht Errungenes.
-class _Medaille extends StatelessWidget {
-  const _Medaille({required this.icon, this.matt = false});
-
-  final IconData icon;
-  final bool matt;
-  static const groesse = 40.0;
-
-  /// Ist neben der Medaille in [breite] zu wenig Platz für den Text (große Schrift,
-  /// schmales Handy)? Dann steht sie über dem Text.
-  static bool schmal(BuildContext context, double breite) => breite - groesse - MMass.s12 < 120 * MediaQuery.textScalerOf(context).scale(1);
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: groesse,
-        height: groesse,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: matt
-              ? null
-              : const RadialGradient(center: Alignment(-0.35, -0.4), colors: [MRoh.messingHell, MRoh.messingMitte, MRoh.messingDunkel], stops: [0, 0.55, 1]),
-          border: matt ? Border.all(color: MRoh.tinte.withValues(alpha: 0.45), width: 1.4) : null,
-          boxShadow: matt ? null : const [BoxShadow(color: Color(0x66000000), blurRadius: 3, offset: Offset(0, 2))],
-        ),
-        child: Icon(icon, size: groesse * 0.5, color: matt ? MRoh.tinteLeise : const Color(0xFF3A2808)),
-      );
-}
-
 /// Die Garderobe: Hüte als Fotoabzüge des eigenen Detektivs, Mäntel als
 /// angeheftete Stoffmuster. Gesperrtes ist verblasst und nennt den Rang.
 class _Garderobe extends StatelessWidget {
@@ -670,33 +649,40 @@ class _Erfolge extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MBlattKopf(zeile: l.collection_achievements, unter: l.collection_achievements_count(done.length, achievementIds.length)),
-          for (var i = 0; i < achievementIds.length; i++) ...[
-            if (i > 0) Container(height: 1, margin: const EdgeInsets.symmetric(vertical: MMass.s8), color: MRoh.tinte.withValues(alpha: 0.12)),
-            LayoutBuilder(
-              builder: (context, box) {
-                final errungen = done.contains(achievementIds[i]);
-                final medaille = _Medaille(icon: errungen ? GameIcons.achievement(achievementIds[i]) : Icons.lock_rounded, matt: !errungen);
-                final text = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    GanzeWorte(
-                      l.achievementName(achievementIds[i]),
-                      style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17, height: 1.3, color: errungen ? MRoh.tinte : MRoh.tinteLeise),
-                    ),
-                    GanzeWorte(l.achievementDesc(achievementIds[i]), style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.4, color: MRoh.tinteLeise)),
-                  ],
-                );
-                if (_Medaille.schmal(context, box.maxWidth)) {
-                  return Column(
+          MBlattKopf(
+            zeile: l.collection_achievements,
+            unter: l.collection_achievements_count(abendErfolge.where(done.contains).length, abendErfolge.length),
+          ),
+          LayoutBuilder(
+            builder: (context, box) {
+              // Auf breitem Papier zwei Spalten, sonst eine lange Liste.
+              final spalten = box.maxWidth >= 620 * MediaQuery.textScalerOf(context).scale(1) ? 2 : 1;
+              final jeSpalte = (abendErfolge.length / spalten).ceil();
+              Widget spalte(List<String> ids) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [Align(alignment: Alignment.centerLeft, child: medaille), const SizedBox(height: MMass.s8), text],
+                    children: [
+                      for (final (i, id) in ids.indexed) ...[
+                        if (i > 0) const Urkundenlinie(),
+                        Urkundenzeile(
+                          icon: GameIcons.achievement(id),
+                          titel: l.achievementName(id),
+                          text: l.achievementDesc(id),
+                          verliehen: done.contains(id),
+                        ),
+                      ],
+                    ],
                   );
-                }
-                return Row(children: [medaille, const SizedBox(width: MMass.s12), Expanded(child: text)]);
-              },
-            ),
-          ],
+              if (spalten == 1) return spalte(abendErfolge);
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: spalte(abendErfolge.sublist(0, jeSpalte))),
+                  const SizedBox(width: MMass.s32),
+                  Expanded(child: spalte(abendErfolge.sublist(jeSpalte))),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );

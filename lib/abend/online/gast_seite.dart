@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mordakte_core/mordakte_core.dart' show Enden;
+import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Enden;
 import 'package:mordakte_core/runden.dart' show AbendErgebnis, EinflussErfahrung, Sitz;
 import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 import 'package:provider/provider.dart';
@@ -11,6 +11,7 @@ import '../../app/router.dart';
 import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
+import '../../meta/progression.dart' show AbendUmstand;
 import '../../party/bildschirme/detektiv_karte.dart' show zeigeDetektivKarte;
 import '../../party/einfluss_sicht.dart' show AufloesungSicht;
 import '../../stil/mappe/online_bausteine.dart' show mOnlineStempelGruen;
@@ -158,6 +159,7 @@ class _GastSeiteState extends State<GastSeite> {
       ergebnis: ergebnis,
       punkte: jZahl(a['punkte']),
       endeName: regel.name,
+      umstand: AbendUmstand(online: true, lang: Abendfassung.lesen(v['fassung']).istLang),
     ));
     context.go(Routes.abendBelohnung);
   }

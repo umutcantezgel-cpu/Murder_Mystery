@@ -967,6 +967,26 @@
   "stat_revives": "Rettungen",
   "stat_combos": "Kombinationen",
   "stat_best_streak": "Beste Serie",
+  "stat_abende": "Abende",
+  "stat_akten": "Akten",
+  "stat_enden": "Enden",
+  "stat_karten": "Karten",
+  "ach_geloest3": "Drei Treffer",
+  "ach_geloest3_desc": "Überführe an drei Abenden die richtige Person.",
+  "ach_justizirrtum": "Auch Kommissare irren",
+  "ach_justizirrtum_desc": "Klage die falsche Person an.",
+  "ach_abstecher": "Umwege lohnen sich",
+  "ach_abstecher_desc": "Bring von einem Abstecher etwas mit.",
+  "ach_solo": "Einzelgänger",
+  "ach_solo_desc": "Schließe einen Abend ganz allein ab.",
+  "ach_lang": "Lange Nacht",
+  "ach_lang_desc": "Spiele einen langen Abend bis zum Schluss.",
+  "ach_alle_enden": "Vier Wahrheiten",
+  "ach_alle_enden_desc": "Erreiche in einer Akte alle vier Enden.",
+  "ach_karten25": "Dickes Sammelalbum",
+  "ach_karten25_desc": "Sammle 25 verschiedene Karten.",
+  "ach_abende10": "Stammkundschaft",
+  "ach_abende10_desc": "Schließe zehn Abende ab.",
   "ach_first_case": "Erste Akte",
   "ach_first_case_desc": "Schließe deinen ersten Fall ab.",
   "ach_perfect": "Lückenlos",
@@ -978,7 +998,7 @@
   "ach_secret": "Das Geheimnis",
   "ach_secret_desc": "Entdecke ein geheimes Ende.",
   "ach_all_scenarios": "Alle Akten geschlossen",
-  "ach_all_scenarios_desc": "Löse jedes Szenario mindestens einmal.",
+  "ach_all_scenarios_desc": "Löse jede Akte mindestens einmal.",
   "ach_streak5": "Stammgast im Präsidium",
   "ach_streak5_desc": "Ermittle fünf Tage in Folge.",
   "ach_ghost_helper": "Stimme aus dem Jenseits",
@@ -1598,6 +1618,15 @@
   "@abend_belohnung_rang_semantik": {
     "placeholders": {
       "rang": {
+        "type": "String"
+      }
+    }
+  },
+  "abend_belohnung_erfolge": "Neue Erfolge",
+  "abend_belohnung_garderobe": "Neu im Profil: {sachen}",
+  "@abend_belohnung_garderobe": {
+    "placeholders": {
+      "sachen": {
         "type": "String"
       }
     }

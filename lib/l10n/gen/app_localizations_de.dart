@@ -1580,6 +1580,67 @@ class LDe extends L {
   String get stat_best_streak => 'Beste Serie';
 
   @override
+  String get stat_abende => 'Abende';
+
+  @override
+  String get stat_akten => 'Akten';
+
+  @override
+  String get stat_enden => 'Enden';
+
+  @override
+  String get stat_karten => 'Karten';
+
+  @override
+  String get ach_geloest3 => 'Drei Treffer';
+
+  @override
+  String get ach_geloest3_desc =>
+      'Überführe an drei Abenden die richtige Person.';
+
+  @override
+  String get ach_justizirrtum => 'Auch Kommissare irren';
+
+  @override
+  String get ach_justizirrtum_desc => 'Klage die falsche Person an.';
+
+  @override
+  String get ach_abstecher => 'Umwege lohnen sich';
+
+  @override
+  String get ach_abstecher_desc => 'Bring von einem Abstecher etwas mit.';
+
+  @override
+  String get ach_solo => 'Einzelgänger';
+
+  @override
+  String get ach_solo_desc => 'Schließe einen Abend ganz allein ab.';
+
+  @override
+  String get ach_lang => 'Lange Nacht';
+
+  @override
+  String get ach_lang_desc => 'Spiele einen langen Abend bis zum Schluss.';
+
+  @override
+  String get ach_alle_enden => 'Vier Wahrheiten';
+
+  @override
+  String get ach_alle_enden_desc => 'Erreiche in einer Akte alle vier Enden.';
+
+  @override
+  String get ach_karten25 => 'Dickes Sammelalbum';
+
+  @override
+  String get ach_karten25_desc => 'Sammle 25 verschiedene Karten.';
+
+  @override
+  String get ach_abende10 => 'Stammkundschaft';
+
+  @override
+  String get ach_abende10_desc => 'Schließe zehn Abende ab.';
+
+  @override
   String get ach_first_case => 'Erste Akte';
 
   @override
@@ -1613,7 +1674,7 @@ class LDe extends L {
   String get ach_all_scenarios => 'Alle Akten geschlossen';
 
   @override
-  String get ach_all_scenarios_desc => 'Löse jedes Szenario mindestens einmal.';
+  String get ach_all_scenarios_desc => 'Löse jede Akte mindestens einmal.';
 
   @override
   String get ach_streak5 => 'Stammgast im Präsidium';
@@ -2608,6 +2669,14 @@ class LDe extends L {
   @override
   String abend_belohnung_rang_semantik(String rang) {
     return 'Neuer Rang: $rang';
+  }
+
+  @override
+  String get abend_belohnung_erfolge => 'Neue Erfolge';
+
+  @override
+  String abend_belohnung_garderobe(String sachen) {
+    return 'Neu im Profil: $sachen';
   }
 
   @override

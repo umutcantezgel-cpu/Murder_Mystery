@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../meta/progression.dart' show AbendUmstand;
 import '../party/bildschirme/detektiv_karte.dart';
 import '../party/party_seite.dart';
 import '../party/sitzung.dart';
@@ -96,6 +97,7 @@ class _AbendSeiteState extends State<AbendSeite> {
       ergebnis: s.abendErgebnis(rolle: s.detektivAmGeraet ? 'klasse:$klasse' : null),
       punkte: s.spiel.punkte,
       endeName: s.ende.name,
+      umstand: AbendUmstand(solo: s.solo, online: s is GastgeberSitzung, lang: s.lang),
     ));
     context.go(Routes.abendBelohnung);
   }

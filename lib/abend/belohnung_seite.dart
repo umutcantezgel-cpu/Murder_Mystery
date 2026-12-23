@@ -7,6 +7,8 @@ import 'package:mordakte_core/runden.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../detektei/akten.dart';
+import '../detektei/urkunde.dart';
 import '../karten/katalog_laden.dart';
 import '../karten/widgets/karten_ansicht.dart';
 import '../klang/klang.dart';
@@ -15,6 +17,7 @@ import '../meta/meta_store.dart';
 import '../meta/progression.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
+import '../ui/icons.dart';
 import '../ui/widgets/meters.dart' show RankBadge;
 import 'abend_halter.dart';
 import 'abend_speicher.dart';
@@ -61,7 +64,15 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
     try {
       final katalog = await kartenBereit(_meta);
       final figuren = await ladeAlleKartenFiguren(katalog);
-      final b = _meta.verbucheAbend(abendId: a.abendId, ergebnis: a.ergebnis, katalog: katalog, punkte: a.punkte);
+      final akten = await AktenKatalog.laden();
+      final b = _meta.verbucheAbend(
+        abendId: a.abendId,
+        ergebnis: a.ergebnis,
+        katalog: katalog,
+        punkte: a.punkte,
+        umstand: a.umstand,
+        alleAkten: {for (final akte in akten) akte.id},
+      );
       // Gebucht: Der abgelegte Abend hat seinen Zweck erfüllt.
       unawaited(AbendSpeicher.loeschen());
       if (!mounted) return;
@@ -182,8 +193,38 @@ class _BelohnungSeiteState extends State<BelohnungSeite> {
               setState(() => _aufgedeckt.addAll([for (var i = 0; i < defs.length; i++) i]));
             },
           ),
+        if (b.erfolge.isNotEmpty) ...[const SizedBox(height: MMass.s32), _NeueErfolge(erfolge: b.erfolge)],
         if (erfahrung) ...[const SizedBox(height: MMass.s32), _Erfahrung(belohnung: b)],
       ],
+    );
+  }
+}
+
+/// Die Erfolge des Abends als Urkunde, wie sie danach im Profil hängen.
+class _NeueErfolge extends StatelessWidget {
+  const _NeueErfolge({required this.erfolge});
+
+  final List<String> erfolge;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return MBlatt(
+      klebestreifen: true,
+      neigung: 0.003,
+      samen: 97,
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+      child: Column(
+        key: const ValueKey('belohnung-erfolge'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MBlattKopf(zeile: l.abend_belohnung_erfolge),
+          for (final (i, id) in erfolge.indexed) ...[
+            if (i > 0) const Urkundenlinie(),
+            Urkundenzeile(icon: GameIcons.achievement(id), titel: l.achievementName(id), text: l.achievementDesc(id)),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -559,6 +600,20 @@ class _ErfahrungState extends State<_Erfahrung> with SingleTickerProviderStateMi
                 ),
               ),
             ),
+            if (b.freigeschaltet.isNotEmpty) ...[
+              const SizedBox(height: MMass.s16),
+              Text(
+                l.abend_belohnung_garderobe([
+                  for (final u in b.freigeschaltet)
+                    switch (u.kind) {
+                      'class' => l.className(u.id),
+                      'hat' => l.hatName(u.id),
+                      _ => l.coat_name((int.tryParse(u.id) ?? 0) + 1),
+                    },
+                ].join(', ')),
+                style: MPapierSchrift.telegramm.copyWith(fontSize: 14, height: 1.4),
+              ),
+            ],
           ],
         ],
       ),
