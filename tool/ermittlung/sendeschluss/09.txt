@@ -26,12 +26,14 @@ Zuerst Vera. Du hast es ihr versprochen.
 = Ask at the gatehouse. Mrs Oschmann is on duty there.
 ? In der Hausordnung steht alles. Man muss sie nur ganz lesen.
 = It's all in the house rules. You only have to read the whole of them.
-@ziel z_dunkel wenn=raetsel:r_ordnung fertig=griff:lampe9.aus,griff:vorhang9.zu
+@ziel z_dunkel wenn=raetsel:r_ordnung fertig=m_lampe9,griff:vorhang9.zu
 # Mach das Besuchszimmer dunkel.
 = Make the visiting room dark.
-? Die Lampe und der Vorhang. Beides steht in der Ordnung.
-= The lamp and the curtain. Both are covered by the rules.
-@ziel z_lesen wenn=griff:lampe9.aus,griff:vorhang9.zu fertig=ereignis:e_lesen
+? Geh im Besuchszimmer zu der hellen Lampe und mach sie aus.
+= Go over to the bright lamp in the visiting room and turn it off.
+? Dann noch der Vorhang. Beides steht in der Ordnung.
+= Then the curtain as well. Both are covered by the rules.
+@ziel z_lesen wenn=m_lampe9,griff:vorhang9.zu fertig=ereignis:e_lesen
 # Das ganze Blatt.
 = The whole page.
 ? Vera sitzt schon am Tisch. Sprich sie an.
@@ -39,6 +41,8 @@ Zuerst Vera. Du hast es ihr versprochen.
 @ziel z_bild wenn=ereignis:e_lesen fertig=riss_sendeschluss
 # In dem Umschlag war noch ein kleines Bild aus schwarzem Papier. Wo ist es?
 = There was also a little picture in that envelope, cut from black paper. Where is it?
+? Frag Vera danach, solange du noch bei ihr sitzt.
+= Ask Vera about it while you are still sitting with her.
 ? Vera hat es Thea gegeben. Thea steht vor dem Tor.
 = Vera gave it to Thea. Thea is standing outside the gate.
 @ziel z_detektei wenn=ereignis:e_lesen fertig=sd_raender
@@ -141,16 +145,11 @@ Dreiunddreißig: Bei Zugluft sind die Vorhänge zu schließen.
 ! Es ist Tag, und es zieht. Du kannst dich auf beides berufen.
 = It is daytime, and there is a draught. You can cite both of them.
 
-@stelle lampe9 ort=lampe_haft wenn=raetsel:r_ordnung
-# Die sehr helle Lampe
-= The very bright lamp
-Sie summt. Unter ihr sieht jeder aus, als hätte er etwas getan.
-= It is humming. Underneath it everybody looks as if they had done something.
-+griff aus
-# Ausmachen
-= Turn it off
-Paragraf siebzehn. Es knackt, und dann ist es nur noch grau.
-= Paragraph seventeen. There is a click, and then it is merely grey.
+@ding lampe_haft zu=raetsel:r_ordnung gibt=m_lampe9
+Paragraf siebzehn. Die Lampe hört auf zu summen. Unter ihr sah jeder aus, als hätte er etwas getan.
+= Paragraph seventeen. The lamp stops humming. Underneath it everybody looked as if they had done something.
+! „Bei uns ist immer an“, ruft Frau Oschmann durch die Wand. „Es sei denn, es steht in der Hausordnung.“
+= “In here it's always on,” Mrs Oschmann calls through the wall. “Unless it says otherwise in the house rules.”
 @stelle vorhang9 ort=vorhang_haft wenn=raetsel:r_ordnung
 # Der Vorhang
 = The curtain
@@ -203,7 +202,7 @@ vera: Donnerstags lese ich den anderen vor. Mit der kleinen Stimme. Es wird dann
 +nichts
 vera: Später. Erst das andere.
 = Later. The other thing first.
-@ereignis e_dunkel9 wenn=griff:lampe9.aus,griff:vorhang9.zu zeit=nacht
+@ereignis e_dunkel9 wenn=m_lampe9,griff:vorhang9.zu zeit=nacht
 # Es ist angerichtet
 = Lights Down
 Frau Oschmann bringt sie herein und stellt ihr den Stuhl zurecht. „Eine halbe Stunde“, sagt sie. Dann geht sie hinaus und macht die Tür nicht ganz zu.
@@ -263,12 +262,12 @@ vera: Das ist das Schönste, was mir je einer geschrieben hat. Und das habe ich 
 = That is the loveliest thing anybody has ever written for me. And that is what I did with it.
 Vor der Tür putzt sich jemand sehr leise die Nase. Es klingt nach Dienstgrün.
 = Outside the door somebody is blowing their nose very quietly. It sounds as if it were in uniform.
-@ereignis e_flur wenn=ereignis:e_still zeit=tag
+@ereignis e_flur wenn=thema:vera_bild9 zeit=tag
 # Eine halbe Stunde
 = Half an Hour
 Frau Oschmann klopft an den Türrahmen. „Die halbe Stunde ist um“, sagt sie. „Aber meine Uhr geht nach.“ Hinter ihr ist der Flur so hell, dass du blinzeln musst.
 = Mrs Oschmann knocks on the door frame. “Your half hour is up,” she says. “But my watch is slow.” Behind her the corridor is so bright that you have to blink.
-@gespraech vera wenn=ereignis:e_flur
+@gespraech vera wenn=ereignis:e_still
 vera: Machen Sie kein Licht, wenn Sie gehen. Ich bleibe noch ein wenig. Es ist gute Dunkelheit.
 = Don't turn on the light when you go. I'll stay a little longer. It is good darkness.
 +thema bild9

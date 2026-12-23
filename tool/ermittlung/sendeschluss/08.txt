@@ -104,7 +104,7 @@ $ handgriff: "nahaufnahme"
 $ grund: "leinen"
 $ streu: ["kruemel"]
 $ menge: 8
-+fund ganz was=blatt x=24 y=50 gross=1.6 sicht=offen
++fund ganz was=seidenpapier x=24 y=50 gross=1.1 farbe=f3ead2 sicht=offen
 # Ein leeres Blatt von Quasts Stapel
 = A blank sheet from Quast's stack
 Oben links hat er schon „Hm“ darauf geschrieben. Sonst ist es ganz.

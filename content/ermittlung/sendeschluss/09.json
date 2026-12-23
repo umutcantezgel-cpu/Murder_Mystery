@@ -135,26 +135,6 @@
    ]
   },
   {
-   "id": "lampe9",
-   "ort": "lampe_haft",
-   "titel": "Die sehr helle Lampe",
-   "text": [
-    "Sie summt. Unter ihr sieht jeder aus, als hätte er etwas getan."
-   ],
-   "wenn": [
-    "raetsel:r_ordnung"
-   ],
-   "handgriffe": [
-    {
-     "id": "aus",
-     "text": "Ausmachen",
-     "zeilen": [
-      "Paragraf siebzehn. Es knackt, und dann ist es nur noch grau."
-     ]
-    }
-   ]
-  },
-  {
    "id": "vorhang9",
    "ort": "vorhang_haft",
    "titel": "Der Vorhang",
@@ -647,7 +627,7 @@
     }
    ],
    "wenn": [
-    "ereignis:e_flur"
+    "ereignis:e_still"
    ],
    "id": "vera#3"
   },
@@ -1757,13 +1737,14 @@
    "id": "z_dunkel",
    "text": "Mach das Besuchszimmer dunkel.",
    "hilfen": [
-    "Die Lampe und der Vorhang. Beides steht in der Ordnung."
+    "Geh im Besuchszimmer zu der hellen Lampe und mach sie aus.",
+    "Dann noch der Vorhang. Beides steht in der Ordnung."
    ],
    "wenn": [
     "raetsel:r_ordnung"
    ],
    "fertig": [
-    "griff:lampe9.aus",
+    "m_lampe9",
     "griff:vorhang9.zu"
    ]
   },
@@ -1774,7 +1755,7 @@
     "Vera sitzt schon am Tisch. Sprich sie an."
    ],
    "wenn": [
-    "griff:lampe9.aus",
+    "m_lampe9",
     "griff:vorhang9.zu"
    ],
    "fertig": [
@@ -1785,6 +1766,7 @@
    "id": "z_bild",
    "text": "In dem Umschlag war noch ein kleines Bild aus schwarzem Papier. Wo ist es?",
    "hilfen": [
+    "Frag Vera danach, solange du noch bei ihr sitzt.",
     "Vera hat es Thea gegeben. Thea steht vor dem Tor."
    ],
    "wenn": [
@@ -1868,6 +1850,21 @@
  ],
  "dinge": [
   {
+   "id": "lampe_haft",
+   "zeilen": [
+    "Paragraf siebzehn. Die Lampe hört auf zu summen. Unter ihr sah jeder aus, als hätte er etwas getan."
+   ],
+   "fehlt": [
+    "„Bei uns ist immer an“, ruft Frau Oschmann durch die Wand. „Es sei denn, es steht in der Hausordnung.“"
+   ],
+   "zu": [
+    "raetsel:r_ordnung"
+   ],
+   "gibt": [
+    "m_lampe9"
+   ]
+  },
+  {
    "id": "fernseher_tau",
    "zeilen": [
     "Das Testbild. Drei Leute sitzen davor und sehen es sich an. „Es wird immer besser“, sagt einer."
@@ -1911,7 +1908,7 @@
     "Frau Oschmann bringt sie herein und stellt ihr den Stuhl zurecht. „Eine halbe Stunde“, sagt sie. Dann geht sie hinaus und macht die Tür nicht ganz zu."
    ],
    "wenn": [
-    "griff:lampe9.aus",
+    "m_lampe9",
     "griff:vorhang9.zu"
    ],
    "titel": "Es ist angerichtet",
@@ -1998,7 +1995,7 @@
     "Frau Oschmann klopft an den Türrahmen. „Die halbe Stunde ist um“, sagt sie. „Aber meine Uhr geht nach.“ Hinter ihr ist der Flur so hell, dass du blinzeln musst."
    ],
    "wenn": [
-    "ereignis:e_still"
+    "thema:vera_bild9"
    ],
    "titel": "Eine halbe Stunde",
    "zeit": "tag"

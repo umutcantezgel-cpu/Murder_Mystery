@@ -1,0 +1,667 @@
+// Zustellungen nach Blue Palm: fünf halbe Blätter, die mit Wasser, Ferien und Sommer zu tun haben. Dabei ist es Dezember.
+
+@post flaschenpost nach=blue_palm
+# Wenn du das findest
+= If you find this
+* Achter Karton, einmal nass, wieder getrocknet
+= Eighth box, wet once, dried again
+Linierte Seite, zu einer Rolle gewöhnt. Hinten steht: „Aufgabe sechsundsechzig. Aus dem Fluss gefischt, halbiert, den Anfang wieder hineingeworfen. Der Rest gehört euch.“
+= A lined page that is used to being a roll. On the back it says: “Challenge sixty-six. Fished it out of the river, halved it, threw the beginning back in. The rest is yours.”
+Tamme riecht daran. „Fluss“, sagt er. „Oben, wo die Schafe sind.“ Niemand fragt, woher er das weiß.
+= Tamme sniffs it. “River,” he says. “Upstream, where the sheep are.” Nobody asks how he knows.
+- in der dritten Klasse. Schreib trotzdem zurück!
+= in Year Three. Write back anyway!
+- Ich habe eine Zahnlücke und einen Fluss. Nele aus dem Brückenhaus
+= I have a missing tooth and a river. Nele from the bridge house
++spur
+# Schleusenbuch
+= Lock-keeper’s log
+* Oskar Ohm, untere Schleuse
+= Oskar Ohm, lower lock
+- Mai: Flasche im Rechen. Ein Kinderzettel. Er hört mitten im Satz auf.
+= May: bottle in the rake. A child’s note. It stops in the middle of a sentence.
+- Seitdem jeden Abend mit Lampe und Boot flussaufwärts. Nichts gefunden. Zum Glück nichts gefunden.
+= Upstream every evening since then with a lamp and a boat. Found nothing. Thank goodness, found nothing.
+- Dezember: Eis am Rand. Fahre trotzdem.
+= December: ice along the banks. Going out anyway.
++spur
+# Der Fluss in fünf Sätzen
+= The river in five sentences
+* Aus einem Heimatbuch für Kinder
+= From a local history book for children
+„Oben am Brückenhaus ist er noch schmal. Dann trinken die Schafe daraus. Hinter der Schafswiese dreht er das Mühlrad.“
+= “Up at the bridge house it is still narrow. Then the sheep drink from it. Beyond the sheep meadow it turns the mill wheel.”
+„Im Stadtpark füttern ihn die Leute mit Brot, weil sie die Enten meinen. An der unteren Schleuse muss er warten, wie alle.“
+= “In the town park people feed it bread, though they mean the ducks. At the lower lock it has to wait its turn, like everybody else.”
++spur
+# Neles Forschungsheft
+= Nele’s research notebook
+* Dritte Klasse, letzte Reihe
+= Year Three, back row
+- Mai: Flasche geworfen. Sie schwimmt gut.
+= May: threw the bottle. It floats well.
+- Juni: noch keine Antwort. Vielleicht ist der Fluss langsam.
+= June: no answer yet. Perhaps the river is slow.
+- Oktober: Zahn ist da. Jetzt stimmt der Brief nicht mehr.
+= October: the tooth has come through. Now the letter isn’t true any more.
++spur
+# Aushang an allen Brücken
+= A notice on every bridge
+* Schon vom Regen verwaschen
+= Washed out by the rain
+„Kind gesucht. Es kann schreiben und hat grüne Tinte. Bitte melden, egal wann. O. Ohm, untere Schleuse. Ich schlafe sowieso nicht.“
+= “Looking for a child. It can write and has green ink. Please get in touch, any time at all. O. Ohm, lower lock. I’m not sleeping anyway.”
++raetsel flusslauf art=reihe
+# Die Reise der Flasche
+= The bottle’s journey
+Von ganz oben bis ganz unten. Wo kam sie überall vorbei?
+= From the very top to the very bottom. What did it float past?
+++teile
+Brückenhaus
+= Bridge house
+Schafswiese
+= Sheep meadow
+Mühle
+= Mill
+Stadtpark
+= Town park
+Untere Schleuse
+= Lower lock
+? Oben ist der Fluss schmal.
+= At the top the river is narrow.
+? Hinter der Schafswiese dreht sich ein Rad.
+= Beyond the sheep meadow a wheel is turning.
+! Tamme nickt. „Bei den Schafen hat jemand sie herausgeholt. Da geht der Weg bis ans Wasser. Ich hab da schon Kisten geladen.“
+= Tamme nods. “Somebody took it out where the sheep are. The path goes right down to the water there. I’ve loaded boxes there.”
++raetsel rechen art=handgriff
+# Im Rechen der Schleuse
+= In the rake at the lock
+Alles, was der Fluss nicht behalten will, bleibt hier hängen.
+= Everything the river doesn’t want to keep gets caught here.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ grundfarbe: "56655c"
+++ding was=zweig x=18 y=26 gross=1.5 dreh=20
+Ein Ast mit Bissspuren. Der Biber lässt grüßen.
+= A branch with tooth marks. Greetings from the beaver.
+++ding was=laub x=78 y=74 gross=1.3 lose=ja ueber=stein_klasse
+Nasses Laub vom letzten Herbst.
+= Wet leaves from last autumn.
+++fund flasche_nele was=flaeschchen x=48 y=44 gross=1.5 dreh=-24 farbe=7aa68a
+# Eine kleine grüne Flasche
+= A small green bottle
+Um den Hals hängt ein Faden mit einem Schild: „Bitte nicht wegwerfen. Bitte aufmachen.“
+= There’s a thread round its neck with a label: “Please don’t throw away. Please open.”
+++fund stein_klasse was=kiesel x=78 y=74 gross=1.1 farbe=d9b24a
+# Ein bemalter Stein
+= A painted stone
+Gelb, mit einer grünen Drei darauf. Er lag mit in der Flasche, damit sie aufrecht schwimmt.
+= Yellow, with a green three on it. It was in the bottle to make it float upright.
+++fund zahn_dose was=blechdose x=26 y=70 gross=0.9
+# Eine winzige Blechdose
+= A tiny tin
+„Zahn. Für den Fluss, zum Tauschen.“ Der Fluss hat bisher nichts geboten.
+= “Tooth. For the river, to swap.” So far the river hasn’t made an offer.
+! Herr Ohm hat alles gefunden und nichts davon verstanden. Er hat ja nur nach dem Schlimmsten gesucht.
+= Mr. Ohm found everything and understood none of it. After all, he was only looking for the worst.
++schritt loesung=3
+# Wo war Nele die ganze Zeit?
+= Where was Nele all this time?
+- Auf dem Fluss
+= On the river
+- Bei den Schafen
+= With the sheep
+- In der Schule
+= At school
+? Lies die untere Hälfte noch einmal.
+= Read the bottom half again.
+! „Wenn du das findest, bin ich schon“. Er hat den Satz jede Nacht anders zu Ende gedacht. Auf die dritte Klasse kam er nicht.
+= “If you find this, I’ll already be”. Every night he finished that sentence differently. He never thought of Year Three.
++ganz
+- Hallo! Wenn du das findest, bin ich schon
+= Hello! If you find this, I’ll already be
+- in der dritten Klasse. Schreib trotzdem zurück!
+= in Year Three. Write back anyway!
+- Ich habe eine Zahnlücke und einen Fluss. Nele aus dem Brückenhaus
+= I have a missing tooth and a river. Nele from the bridge house
++antwort
+# Nele und Herr Ohm
+= Nele and Mr. Ohm
+Liebe Detektei, Herr Ohm kam mit dem Boot. Er hat mich angesehen und dann ganz lange seine Mütze ausgewrungen, dabei war sie trocken.
+= Dear agency, Mr. Ohm came by boat. He looked at me and then spent ages wringing out his cap, even though it was dry.
+Er hat alle meine Fragen beantwortet. Der Fluss ist nicht langsam. Er muss nur an der Schleuse warten. Das wusste ich nicht, jetzt steht es in meinem Heft.
+= He answered all my questions. The river isn’t slow. It just has to wait at the lock. I didn’t know that, and now it’s in my notebook.
+Im Frühling darf ich das Tor aufmachen. Er schläft wieder, sagt er. Ich habe ihm den Zahn geschenkt. Er hat ihn nicht getauscht. Er will ihn behalten.
+= In spring I’m allowed to open the gate. He says he’s sleeping again. I gave him the tooth. He didn’t swap it for anything. He wants to keep it.
+
+@post pension nach=blue_palm
+# Eintrag im Gästebuch
+= An entry in the visitors’ book
+* Achter Karton, eine halbe Seite mit Goldrand
+= Eighth box, half a page with a gilt edge
+Feste Schrift, zwei Ausrufezeichen, eine gepresste Kamille. Hinten steht: „Aufgabe zweiundachtzig. War mein letzter Urlaubstag. Es hat geregnet, da kommt man auf Ideen.“
+= A firm hand, two exclamation marks, one pressed camomile flower. On the back it says: “Challenge eighty-two. It was the last day of my holiday. It rained, and that gives you ideas.”
+Fatma war schon einmal dort. „Das Frühstück“, sagt sie nur und schließt kurz die Augen.
+= Fatma has stayed there once. “The breakfast,” is all she says, and closes her eyes for a moment.
+- wollen wir woanders schlafen!
+= will we sleep anywhere else!
+- Bis Mai! Wieder das Zimmer mit der Amsel. Die Winters
+= See you in May! The room with the blackbird again, please. The Winters
++spur
+# Ein Schild im Fenster
+= A sign in the window
+* Pension Sommer, am See
+= Sommer guest house, by the lake
+„Zu verkaufen. Vier Zimmer, ein Steg, eine Wirtin, die es nicht mehr kann. Nur das Haus steht zum Verkauf.“
+= “For sale. Four rooms, one jetty, one landlady who has lost her touch. Only the house is for sale.”
++spur
+# Hedwig Sommers Merkheft
+= Hedwig Sommer’s notebook
+* Aus der Küche, neben dem Eierkocher
+= From the kitchen, next to the egg boiler
+- Seit September steht es im Gästebuch. „Nie wieder“. Ohne Namen, abgerissen.
+= It’s been in the visitors’ book since September. “Never again”. No name, torn off.
+- War es das Bett? Neue Matratzen gekauft.
+= Was it the bed? Bought new mattresses.
+- War es das Frühstück? Kann seitdem kein Ei mehr ansehen.
+= Was it the breakfast? Haven’t been able to look at an egg since.
+- War ich es?
+= Was it me?
++spur
+# Zimmerliste, letzte Septemberwoche
+= Room list, last week of September
+* Hängt am Schlüsselbrett
+= Hanging by the key rack
+„Vier Zimmer, vier Parteien, alle zufrieden. Dachte ich.“
+= “Four rooms, four parties, all of them happy. So I thought.”
+- Zimmer eins: zum Hof. Zimmer zwei: zur Straße. Zimmer drei: zum See. Zimmer vier: zum Garten, mit Amsel.
+= Room one: facing the yard. Room two: facing the street. Room three: facing the lake. Room four: facing the garden, with a blackbird.
++spur
+# Eine Postkarte ohne Antwort
+= A postcard without an answer
+* Kam im Oktober, liegt unter dem Eierkocher
+= Arrived in October, lies under the egg boiler
+„Liebe Frau Sommer, haben Sie unseren Eintrag gesehen? Wir haben die ganze Heimfahrt gelacht. Zu Hause sang keiner vor dem Fenster. Ihre Winters.“
+= “Dear Mrs. Sommer, did you see what we wrote? We laughed all the way home. At home there was nobody singing outside the window. Yours, the Winters.”
++raetsel zimmerliste art=gitter
+# Wer schlief wo?
+= Who slept where?
+Vier Zimmer, vier Parteien. In welchem Zimmer waren die Winters?
+= Four rooms, four parties. Which room were the Winters in?
+++links
+Zimmer eins, zum Hof
+= Room one, facing the yard
+Zimmer zwei, zur Straße
+= Room two, facing the street
+Zimmer drei, zum See
+= Room three, facing the lake
+Zimmer vier, zum Garten
+= Room four, facing the garden
+++rechts
+Die Winters
+= The Winters
+Frau Doktor Pohl
+= Doctor Pohl
+Familie Kraut mit drei Kindern
+= The Kraut family with three children
+Herr Taube, Handelsreisender
+= Mr. Taube, travelling salesman
+++hinweise
+Herr Taube will immer sein Auto auf der Straße sehen.
+= Mr. Taube always wants to be able to see his car in the street.
+Familie Kraut hat vom Fenster aus geangelt.
+= The Kraut family went fishing from their window.
+Frau Doktor Pohl kann Vögel morgens um fünf nicht leiden.
+= Doctor Pohl can’t stand birds at five in the morning.
+? Angeln geht nur mit Wasser unter dem Fenster.
+= You can only fish if there’s water under the window.
+? Wo wohnt die Amsel?
+= Where does the blackbird live?
+! Zimmer vier. Das Ehepaar Winter hat jeden Morgen um fünf mitgepfiffen. Frau Doktor Pohl hat das im Hof gehört und trotzdem fünf Sterne vergeben.
+= Room four. The Winters whistled along at five every morning. Doctor Pohl could hear it in the yard and still gave five stars.
++raetsel zimmer_vier art=handgriff
+# Zimmer vier, seit September leer
+= Room four, empty since September
+Frau Sommer hat sich nicht hineingetraut. Was haben die Gäste dagelassen?
+= Mrs. Sommer hasn’t dared go in. What did her guests leave behind?
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ rahmen: "schublade"
+++ding was=kissen x=62 y=46 gross=1.8 lose=ja ueber=hausschuhe
+Ein kleines Kissen, von zu Hause mitgebracht. Jemand hat hier lange am Fenster gesessen.
+= A small cushion, brought from home. Somebody spent a long time sitting at the window here.
+++ding was=feder x=20 y=30 gross=1.1 dreh=40
+Eine schwarze Feder. Die Amsel hat auch etwas dagelassen.
+= A black feather. The blackbird left something, too.
+++fund hausschuhe was=socken x=62 y=50 gross=1.2 farbe=a5423a
+# Zwei Paar Wollsocken
+= Two pairs of woolly socks
+Daran hängt ein Zettel: „Lassen wir hier. Lohnt sich nicht, die immer hin und her zu fahren.“
+= There’s a note on them: “We’re leaving these here. It isn’t worth carrying them back and forth.”
+++fund fruehstueck_zettel was=zettel x=24 y=70 gross=1.4 dreh=-7
+# Eine Bestellung
+= An order
+„Für den ersten Mai: zwei Eier, weich. Niemand auf der Welt kann das so wie Sie.“
+= “For the first of May: two eggs, soft-boiled. Nobody in the world does them like you.”
+++fund bleistift_amsel was=zettel x=84 y=22 gross=0.8 sicht=lupe
+# Drei Takte Noten, winzig
+= Three bars of music, tiny
+Jemand hat das Lied der Amsel aufgeschrieben. Darunter steht: „Zweite Stimme: wir.“
+= Somebody has written down the blackbird’s song. Below it says: “Second voice: us.”
+! Wer seine Socken dalässt, kommt wieder. Das weiß jeder. Man muss nur die Schublade aufmachen.
+= People who leave their socks behind are coming back. Everybody knows that. You just have to open the drawer.
++ganz
+- Liebe Frau Sommer, nie wieder
+= Dear Mrs. Sommer, never again
+- wollen wir woanders schlafen!
+= will we sleep anywhere else!
+- Bis Mai! Wieder das Zimmer mit der Amsel. Die Winters
+= See you in May! The room with the blackbird again, please. The Winters
++antwort
+# Hedwig Sommer, Pension am See
+= Hedwig Sommer, guest house by the lake
+Liebe Detektei, ich habe das Schild aus dem Fenster genommen und Ihrem Herrn Tamme als Schneeschieber mitgegeben. Er sagt, es liegt gut in der Hand.
+= Dear agency, I took the sign out of the window and gave it to your Mr. Tamme as a snow shovel. He says it’s nice to hold.
+Dann habe ich zwei Eier gekocht. Weich. Nur zur Übung. Sie sind wunderbar geworden, ich habe beide gegessen und geweint. Dafür braucht man fast kein Salz.
+= Then I boiled two eggs. Soft. Just for practice. They turned out beautifully, I ate them both and cried. You hardly need any salt that way.
+Zimmer vier ist für Mai gebucht. Für die Amsel auch. Sie hat heute früh probiert, mitten im Dezember. Den ersten Ton hat sie schon.
+= Room four is booked for May. So is the blackbird. She had a go this morning, in the middle of December. She’s already got the first note.
+
+@post eiswagen nach=blue_palm
+# Die Melodie muss aufhören
+= The tune has to stop
+* Achter Karton, klebte an einem Waffelpapier
+= Eighth box, was stuck to a wafer wrapper
+Himbeerflecken, eine ordentliche Handschrift, ein Kinderfinger in Schokolade. Hinten steht: „Aufgabe zweiundsiebzig. Klemmte am Scheibenwischer vom Eiswagen. Ich mag das Gedudel nämlich wirklich nicht.“
+= Raspberry stains, neat handwriting, one small chocolate finger mark. On the back it says: “Challenge seventy-two. Was under the ice cream van’s windscreen wiper. The thing is, I really don’t like that tootling.”
+Can hört auf zu kauen. „Der kam im Sommer immer bei uns vorbei“, sagt er. „Und dann auf einmal nicht mehr.“
+= Can stops chewing. “He always came past our place in summer,” he says. “And then suddenly he didn’t.”
+- und zwar zwischen eins und zwei, da schläft mein Sohn.
+= between one and two, because that’s when my son is asleep.
+- Danach bitte doppelt so laut. Er wartet den ganzen Tag darauf. S. Haddad
+= After that, twice as loud, please. He waits for it all day. S. Haddad
++spur
+# Fahrtenbuch
+= Driver’s log
+* Benno Frost, Eis seit sechsundzwanzig Jahren
+= Benno Frost, ice cream for twenty-six years
+- Bis zum zehnten Juli: mit Musik. Jeden Tag ausverkauft.
+= Until the tenth of July: with music. Sold out every day.
+- Ab dem elften Juli: ohne Musik. Man will es so.
+= From the eleventh of July: without music. That’s what people want.
+- August: Heute fünf Straßen gefahren. Niemand hat mich bemerkt. Zitrone selbst gegessen.
+= August: drove down five streets today. Nobody noticed me. Ate the lemon myself.
++spur
+# Beobachtungen aus dem dritten Stock
+= Observations from the third floor
+* Frau Haddad an ihre Schwester
+= Ms. Haddad to her sister
+„Elias steht jeden Tag um zwei am Fenster, mit seinen Münzen. Es kommt keine Musik. Ich glaube, der Eismann ist in den Ferien. Aber wer macht denn im August Ferien vom Eis?“
+= “Every day at two Elias stands at the window with his coins. There’s no music. I think the ice cream man is on holiday. But who takes a holiday from ice cream in August?”
++spur
+# Polizeiwache, Abteilung Seltsames
+= Police station, department of odd things
+* Ein Anruf, notiert
+= A phone call, noted down
+„Bürger meldet weißen Wagen, der nachmittags sehr langsam und völlig lautlos durch die Siedlung rollt. Bürger findet das unheimlich. Kollege fuhr hin. Kollege kam mit Erdbeereis zurück.“
+= “Citizen reports a white van rolling through the estate every afternoon, very slowly and in complete silence. Citizen finds it eerie. Officer went to look. Officer came back with a strawberry ice.”
++spur
+# Kreidetafel im Eiswagen
+= The blackboard in the ice cream van
+* Innen an der Tür
+= On the inside of the door
+- „Heute: Vanille, Schoko, Himbeer.“
+= “Today: vanilla, chocolate, raspberry.”
+- Darunter, sehr klein: „Alle Vögel sind schon da. Nur ich nicht.“
+= Below it, very small: “All the birds have come again. All except me.”
++schritt loesung=2
+# Warum bemerkt ihn niemand mehr?
+= Why does nobody notice him any more?
+- Weil Winter ist
+= Because it’s winter
+- Weil er seit Juli ohne Musik fährt
+= Because he’s been driving without music since July
+- Weil sein Wagen weiß ist
+= Because his van is white
+? Was hat sich am elften Juli geändert?
+= What changed on the eleventh of July?
+! Ein Eiswagen ohne Musik ist nur ein sehr langsames Auto.
+= An ice cream van without music is just a very slow car.
++raetsel eismusik art=handgriff
+# Das Spielwerk vom Dach
+= The chimes from the roof
+Herr Kubin hat es ausgebaut und geölt. Weißt du noch, wie es ging?
+= Mr. Kubin has taken it down and oiled it. Do you remember how it went?
+$ handgriff: "klavier"
+$ instrument: "spieluhr"
+$ melodie: ["C5","E5","G5","C6","A5","C6","A5","G5:2","F5","G5","E5","C5","D5:2","C5:2"]
+$ teile: [4, 8, 14]
+$ tempo: 116
+$ schwer: "leicht"
+++ende
+Unten auf der Straße geht ein Fenster auf. Dann noch eins. Es sind drei Grad unter null, und jemand ruft: „Eis?“
+= Down in the street a window opens. Then another. It’s three degrees below zero, and somebody calls out: “Ice cream?”
+! Alle Vögel sind schon da. Man hört es drei Straßen weit. Das ist auch der Sinn der Sache.
+= The song about the birds coming back in spring. You can hear it three streets away. That’s the whole point.
++raetsel bordstein art=handgriff
+# Der Bordstein vor dem Haus
+= The kerb outside the building
+Hier hat den ganzen Sommer jemand gewartet. Woran sieht man das?
+= Somebody waited here all summer. How can you tell?
+$ handgriff: "nahaufnahme"
+$ grund: "asphalt"
+++ding was=kiesel x=16 y=74 gross=0.8
+Ein Kiesel. Er war einmal das Tor.
+= A pebble. It used to be the goal.
+++ding was=muenze x=38 y=42 gross=0.8
+++ding was=muenze x=50 y=38 gross=1.25
+++fund muenzen was=muenze x=44 y=40 gross=1.0
+# Drei Münzen, der Größe nach
+= Three coins, in order of size
+Sie stecken in einer Ritze. „Für Himbeer“ hat jemand mit Kreide daneben geschrieben.
+= They’re tucked into a crack. Somebody has written “for raspberry” next to them in chalk.
+++fund kreidewagen was=stiftstummel x=68 y=60 gross=1.4 farbe=f0ead8
+# Ein Stück Kreide
+= A piece of chalk
+Daneben ist ein Eiswagen auf den Boden gemalt, mit Noten über dem Dach. Vor der Klappe steht ein sehr kleiner Mensch.
+= Next to it an ice cream van has been drawn on the ground, with musical notes above its roof. A very small person is standing at the hatch.
+++fund stiel was=loeffel x=26 y=26 gross=0.8 dreh=35 sicht=lupe
+# Ein Eislöffel mit Kerben
+= An ice cream spoon with notches
+Achtundvierzig Kerben. Eine für jeden Tag ohne Musik.
+= Forty-eight notches. One for every day without music.
+! Es war gar kein Nachbar, der sich beschwert. Es war der beste Kunde der ganzen Straße.
+= It wasn’t a neighbour complaining at all. It was the best customer in the whole street.
++ganz
+- Lieber Eismann, Ihre Melodie muss aufhören,
+= Dear ice cream man, your tune has to stop
+- und zwar zwischen eins und zwei, da schläft mein Sohn.
+= between one and two, because that’s when my son is asleep.
+- Danach bitte doppelt so laut. Er wartet den ganzen Tag darauf. S. Haddad
+= After that, twice as loud, please. He waits for it all day. S. Haddad
++antwort
+# Benno Frost, wieder mit Musik
+= Benno Frost, with music again
+Liebe Detektei, ich bin gestern gefahren. Am zwanzigsten Dezember. Mit Schal, Schneeketten und voller Lautstärke, Punkt zwei.
+= Dear agency, I went out yesterday. On the twentieth of December. With a scarf, snow chains and at full volume, at two o’clock on the dot.
+Er stand schon am Bordstein. Er hat mir drei Münzen gegeben, sie waren festgefroren. Ich habe Himbeer gemacht, mit heißen Kirschen, wegen der Finger.
+= He was already standing at the kerb. He gave me three coins, they were frozen together. I made him raspberry with hot cherries, because of his fingers.
+Dann kam die ganze Straße in Hausschuhen. Ich bin ausverkauft. Es ist minus drei. So etwas hatte ich in sechsundzwanzig Jahren nicht.
+= Then the whole street came out in slippers. I’m sold out. It’s minus three. In twenty-six years I’ve never seen anything like it.
+
+@post witz nach=blue_palm
+# Kommt ein Mann zum Arzt
+= A man goes to the doctor
+* Achter Karton, untere Hälfte einer Ansichtskarte
+= Eighth box, bottom half of a picture postcard
+Vorne sieht man die Füße einer Palme. Hinten steht: „Aufgabe sechsundsiebzig. War an meinen Zimmernachbarn im Lindenhof. Einen Witz ohne Ende hält keiner lange aus. Mal sehen.“
+= The front shows the feet of a palm tree. On the back it says: “Challenge seventy-six. Was addressed to the man next door at the Lindenhof home. Nobody can stand a joke without an ending for long. Let’s see.”
+Marlies liest den Satz vor. Herr Kubin lächelt mit einem Mundwinkel. Walter überlegt. „Den versteh ich nicht“, sagt er.
+= Marlies reads the sentence out. Mr. Kubin smiles with one corner of his mouth. Walter thinks. “I don’t get it,” he says.
+- „Kein Wunder. Sie haben ja schon alles ausgetragen.“
+= “No wonder. You’ve already delivered everything.”
+- Ruf an, wenn du gelacht hast. Edgar
+= Ring me when you’ve laughed. Edgar
++spur
+# Die Regel
+= The rule
+* Aus einem Brief von Edgar an seine Tochter
+= From a letter from Edgar to his daughter
+„Gustav und ich schicken uns seit der Schulzeit jede Woche einen Witz. Wer lacht, ruft an. Geredet wird dann nicht viel. Man hört nur, dass der andere noch lacht.“
+= “Gustav and I have been sending each other a joke a week since our school days. If you laugh, you ring. We don’t talk much then. You just hear that the other one is still laughing.”
+„Seit August ruft er nicht mehr an. Ich glaube, er findet mich nicht mehr komisch.“
+= “He hasn’t rung since August. I don’t think he finds me funny any more.”
++spur
+# Aus dem Heft der Nachtschwester
+= From the night nurse’s book
+* Seniorenheim Lindenhof, Zimmer elf, im August
+= Lindenhof retirement home, room eleven, in August
+- Montag: Herr Gustav Lahm ist wach. Er sagt, er braucht ein Ende.
+= Monday: Mr. Gustav Lahm is awake. He says he needs an ending.
+- Dienstag: Herr Lahm weckt das ganze Stockwerk mit einer Pointe. Sie war nicht gut.
+= Tuesday: Mr. Lahm woke the whole floor with a punchline. It wasn’t good.
+- Mittwoch: Der Heimleiter überlegt jetzt auch mit.
+= Wednesday: The head of the home is working on it now, too.
++spur
+# Gustavs Liste
+= Gustav’s list
+* Die ersten vierzig Versuche, alle durchgestrichen
+= The first forty attempts, all crossed out
+- Versuch drei: „Dann essen Sie doch etwas.“
+= Attempt three: “Then have something to eat.”
+- Versuch siebzehn: „Der Nächste, bitte.“
+= Attempt seventeen: “Next, please.”
+- Versuch vierzig: „Mir geht es genauso.“ Daneben steht: „Das ist nicht lustig. Das ist wahr.“
+= Attempt forty: “So do I.” Next to it he has written: “That’s not funny. That’s true.”
++spur
+# Drei Anfänge ohne Ende
+= Three beginnings without an ending
+* Aus Gustavs Schublade
+= From Gustav’s drawer
+Auf einer der Karten fehlt die untere Hälfte. Bei den anderen beiden hat Gustav das Ende selbst abgedeckt, zum Üben.
+= One of the cards has its bottom half missing. On the other two Gustav has covered up the ending himself, for practice.
+- „Kommt ein Bäcker zum Arzt: Ich habe solche Ringe unter den Augen. Da sagt der Arzt:“
+= “A baker goes to the doctor: I’ve got such rings under my eyes. And the doctor says:”
+- „Kommt ein Briefträger zum Arzt: Ich fühle mich so leer. Da sagt der Arzt:“
+= “A postman goes to the doctor: I feel so empty. And the doctor says:”
+- „Kommt ein Uhrmacher zum Arzt: Bei mir tickt es. Da sagt der Arzt:“
+= “A watchmaker goes to the doctor: I can hear ticking. And the doctor says:”
++schritt loesung=2
+# Zu welchem Anfang gehört unser Ende?
+= Which beginning does our ending belong to?
+- Zum Bäcker
+= The baker
+- Zum Briefträger
+= The postman
+- Zum Uhrmacher
+= The watchmaker
+? Wer trägt den ganzen Tag etwas aus?
+= Who delivers things all day long?
+! Alle sehen Walter an. Walter sieht auf die Karte. „Ach so“, sagt er. „Nein. Doch nicht.“
+= Everybody looks at Walter. Walter looks at the card. “Oh, I see,” he says. “No. No, I don’t.”
++raetsel hasenwitz art=reihe
+# Edgars bester Witz
+= Edgar’s best joke
+Damit Walter es übt. Ein Witz ist nur komisch, wenn man ihn in der richtigen Reihenfolge erzählt.
+= So that Walter can practise. A joke is only funny if you tell it in the right order.
+++teile
+Ein Hase fragt in der Bäckerei nach hundert Brötchen.
+= A rabbit asks for a hundred rolls at the baker’s.
+Der Bäcker hat leider nur zwölf.
+= Unfortunately the baker only has twelve.
+Er steht die ganze Nacht in der Backstube.
+= He spends the whole night baking.
+Am Morgen ruft er: „Heute habe ich hundert!“
+= In the morning he calls out: “Today I’ve got a hundred!”
+„Schön“, sagt der Hase. „Dann nehme ich zwei.“
+= “Lovely,” says the rabbit. “Then I’ll have two.”
+? Das Komische kommt immer zuletzt.
+= The funny bit always comes last.
+? Erst hat er zu wenige, dann backt er.
+= First he hasn’t got enough, then he bakes.
+! Merle lacht so, dass sie ihren Tee abstellen muss. „Zwei“, sagt Walter nachdenklich. „Der Hase hatte wohl keinen Hunger.“
+= Merle laughs so much that she has to put down her tea. “Two,” says Walter thoughtfully. “I suppose the rabbit wasn’t hungry.”
++raetsel nachttisch art=handgriff
+# Gustavs Nachttisch
+= Gustav’s bedside table
+Er hat seit dem Sommer nicht gelacht. Und trotzdem alles vorbereitet.
+= He hasn’t laughed since the summer. And yet he has got everything ready.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+++ding was=brille x=24 y=30 gross=1.1
+Seine Brille. Sie ist beschlagen vom vielen Nachdenken.
+= His glasses. They’ve steamed up from all that thinking.
+++ding was=papiere x=56 y=56 gross=1.6 lose=ja ueber=muenzen_telefon
+Versuche einundvierzig bis dreihundertneun. Es wird nicht besser.
+= Attempts forty-one to three hundred and nine. They aren’t getting any better.
+++fund muenzen_telefon was=muenze x=56 y=58 gross=1.0
+# Ein Türmchen aus Münzen
+= A little tower of coins
+Ein Zettel klemmt darunter: „Für das Telefon. Sobald ich lache.“
+= There’s a note tucked underneath: “For the telephone. As soon as I laugh.”
+++fund karten_stapel was=buendel x=80 y=30 gross=1.2 dreh=8
+# Ein dickes Bündel Karten
+= A thick bundle of cards
+Jede Woche eine, seit zweiundfünfzig Jahren. Auf jeder steht hinten ein Haken und das Wort „Gelacht“.
+= One a week for fifty-two years. Each of them has a tick on the back and the word “Laughed”.
+++fund karte_ohne was=halbblatt x=30 y=72 gross=1.1 sicht=lupe
+# Die obere Hälfte
+= The top half
+Kein Haken. Nur ganz klein: „Tut mir leid, Edgar.“
+= No tick. Just, in tiny letters: “I’m sorry, Edgar.”
+! Er glaubt, er habe das Lachen verlernt. Dabei hat ihm nur jemand den Witz abgeschnitten.
+= He thinks he has forgotten how to laugh. And all that happened was that somebody cut off the joke.
++ganz
+- Kommt ein Briefträger zum Arzt: „Ich fühle mich so leer.“ Da sagt der Arzt:
+= A postman goes to the doctor: “I feel so empty.” And the doctor says:
+- „Kein Wunder. Sie haben ja schon alles ausgetragen.“
+= “No wonder. You’ve already delivered everything.”
+- Ruf an, wenn du gelacht hast. Edgar
+= Ring me when you’ve laughed. Edgar
++antwort
+# Gustav Lahm, Zimmer elf
+= Gustav Lahm, room eleven
+Liebe Detektei, Ihr Briefträger hat sich neben mein Bett gestellt und mir das Ende vorgelesen, sehr ernst, wie eine Rechnung. Ich habe gelacht, bis die Nachtschwester kam. Dann lachte die auch.
+= Dear agency, your postman stood beside my bed and read me the ending, very seriously, as if it were a bill. I laughed until the night nurse came. Then she laughed, too.
+Er hat sich höflich verabschiedet. Zehn Minuten später hörte ich unten auf dem Parkplatz jemanden losprusten. Es ging gar nicht mehr weg.
+= He said a polite goodbye. Ten minutes later I heard somebody burst out laughing down in the car park. It went on and on.
+Ich habe Edgar angerufen. Wir haben nichts gesagt. Man hörte ja alles. Morgen kommt er zu Besuch. Er bringt einen Witz mit, einen ganzen.
+= I rang Edgar. We didn’t say anything. You could hear all there was to hear. He’s coming to visit tomorrow. He’s bringing a joke, a whole one.
+
+@post blumen nach=blue_palm
+# Bitte nicht gießen
+= Please don’t water
+* Achter Karton, mit einem trockenen Blatt darin
+= Eighth box, with a dry leaf inside
+Ein Zettel, wie man ihn an eine Tür klebt. Hinten steht: „Aufgabe fünfundsiebzig. Hing im vierten Stock, als alle in Urlaub waren. Pflanzen sagen ja nichts.“
+= The kind of note you stick on a door. On the back it says: “Challenge seventy-five. Was hanging on the fourth floor when everybody was on holiday. Plants never say anything, after all.”
+Marlies sieht zum Fensterbrett, wo ihr einziger Kaktus steht. Dann steht sie auf und holt ein Glas Wasser.
+= Marlies looks over at the windowsill, where her only cactus lives. Then she gets up and fetches a glass of water.
+- mit kaltem Wasser! Sie mögen es lauwarm.
+= with cold water! They like it lukewarm.
+- Und sagen Sie dem Kaktus bitte Guten Morgen, sonst wird er komisch. Theo Farn
+= And please say good morning to the cactus, or he gets funny. Theo Farn
++spur
+# Aus dem Tagebuch von gegenüber
+= From the diary across the landing
+* Roswitha Kern, vierter Stock rechts
+= Roswitha Kern, fourth floor right
+- Erster Tag: Er vertraut mir den Schlüssel an. Aber ich soll nicht gießen. Gut. Er wird es wissen.
+= Day one: he’s trusting me with his key. But I’m not supposed to water them. Fine. He must know what he’s doing.
+- Fünfter Tag: Die Palme lässt die Arme hängen. Ich habe ihr zugeredet.
+= Day five: the palm’s arms are drooping. I had a word with her.
+- Achter Tag: Ein Eiswürfel ist kein Wasser. Ich habe nachgesehen. Im Lexikon steht Eis.
+= Day eight: an ice cube is not water. I looked it up. The dictionary says ice.
++spur
+# Bewohner der Fensterbank
+= Residents of the windowsill
+* Schildchen in den Töpfen, Theo Farns Schrift
+= Labels in the pots, in Theo Farn’s handwriting
+- Palme Ingrid: möchte jeden Tag gedreht werden, sonst sieht sie nur die Mülltonnen.
+= Ingrid the palm: likes to be turned every day, or all she can see is the bins.
+- Farn Junior: möchte Nebel. Einmal pusten genügt nicht.
+= Junior the fern: likes mist. Blowing on him once is not enough.
+- Kaktus Gottfried: möchte gegrüßt werden. Mehr nicht. Er ist sehr bescheiden.
+= Gottfried the cactus: likes to be greeted. That’s all. He is very modest.
+- Orchidee Frau Doktor: möchte in Ruhe gelassen werden.
+= The orchid, Madam Doctor: likes to be left alone.
++spur
+# Ansichtskarte aus dem Süden
+= A postcard from the south
+* An Frau Kern, zehnter Urlaubstag
+= To Mrs. Kern, day ten of the holiday
+„Liebe Frau Kern, ich schlafe wunderbar, weil ich weiß, dass Sie sich kümmern. Ihr Theo Farn.“ Auf dem Rand ist ein Wasserfleck. Es könnte auch etwas anderes sein.
+= “Dear Mrs. Kern, I’m sleeping beautifully because I know you’re looking after everything. Yours, Theo Farn.” There’s a water stain on the edge. It could also be something else.
++spur
+# Zettel im Hausflur
+= A note in the hallway
+* Vom Nachbarn unter Theo Farn
+= From the neighbour below Theo Farn
+„Bei mir tropft es seit Tagen durch die Decke. Immer nachts um drei, immer nur ein Glas voll. Wer badet da?“
+= “There’s been water dripping through my ceiling for days. Always at three in the morning, always just one glassful. Who’s having a bath up there?”
++raetsel fensterbank art=zuordnen
+# Wer möchte was?
+= Who would like what?
+Vier Töpfe, vier Wünsche. Theo Farn hat jeden einzeln kennengelernt.
+= Four pots, four wishes. Theo Farn has got to know each of them personally.
+++links
+Palme Ingrid
+= Ingrid the palm
+Farn Junior
+= Junior the fern
+Kaktus Gottfried
+= Gottfried the cactus
+Orchidee Frau Doktor
+= The orchid, Madam Doctor
+++rechts
+Eine bessere Aussicht
+= A better view
+Feinen Nebel
+= A fine mist
+Einen Guten Morgen
+= A good morning
+Ihre Ruhe
+= Some peace and quiet
+? Wer sieht sonst nur Mülltonnen?
+= Who can otherwise see nothing but bins?
+! Und alle vier hätten gern lauwarmes Wasser. Das stand nur leider auf der anderen Hälfte.
+= And all four would like lukewarm water. Only that was on the other half, unfortunately.
++raetsel nachts_um_drei art=handgriff
+# Theo Farns Fensterbank
+= Theo Farn’s windowsill
+Frau Kern sagt, sie habe nicht gegossen. Kein einziges Mal. Sieh genau hin.
+= Mrs. Kern says she didn’t water anything. Not once. Take a close look.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+++ding was=blumentopf x=24 y=36 gross=1.6 farbe=b5653a
+Ingrid. Sie sieht zum Park. Jemand hat sie gedreht.
+= Ingrid. She’s looking at the park. Somebody has turned her.
+++ding was=blumentopf x=76 y=36 gross=1.4 farbe=8a7a5a
+Gottfried. Er wirkt gegrüßt.
+= Gottfried. He looks as if he has been greeted.
+++fund wasserrand was=tassenrand x=44 y=62 gross=1.5 farbe=dcebf2
+# Ein nasser Ring
+= A wet ring
+Hier stand ein Glas. Es ist jede Nacht umgefallen. Ganz von allein, sagt Frau Kern, und zwar immer in Richtung Palme.
+= A glass stood here. It fell over every night. All by itself, says Mrs. Kern, and always in the direction of the palm.
+++fund eisloeffel was=loeffel x=62 y=74 gross=1.1 dreh=-20
+# Ein Löffel für Eiswürfel
+= A spoon for ice cubes
+Eiswürfel sind kein Wasser. Noch nicht.
+= Ice cubes aren’t water. Not yet.
+++fund entschuldigung was=zettel x=88 y=70 gross=0.8 sicht=lupe
+# Ein Zettel, unter den Topf geschoben
+= A note pushed under the pot
+„Lieber Herr Farn, ich konnte nicht zusehen. Bitte verzeihen Sie mir. R. Kern“
+= “Dear Mr. Farn, I couldn’t just stand by and watch. Please forgive me. R. Kern”
+! Sie hat sich an jedes Wort gehalten. Und trotzdem ist kein einziges Blatt vertrocknet.
+= She obeyed every word. And yet not a single leaf has dried up.
++schritt loesung=1
+# Was muss Frau Kern dringend erfahren?
+= What does Mrs. Kern urgently need to know?
+- Dass sie alles richtig gemacht hat, nur zu kalt
+= That she did everything right, just a bit too cold
+- Dass sie den Schlüssel zurückgeben soll
+= That she should give back the key
+- Dass die Pflanzen aus Plastik sind
+= That the plants are made of plastic
+? Worauf kommt es ihm an? Lies unsere Hälfte.
+= What does he care about? Read our half.
+! Sie glaubt seit dem Sommer, sie habe sein Vertrauen gebrochen. Dabei hat sie es Glas für Glas verdient.
+= Since the summer she has believed that she broke his trust. In fact she has earned it, glass by glass.
++ganz
+- Liebe Frau Kern, gießen Sie meine Blumen bitte nicht
+= Dear Mrs. Kern, please don’t water my plants
+- mit kaltem Wasser! Sie mögen es lauwarm.
+= with cold water! They like it lukewarm.
+- Und sagen Sie dem Kaktus bitte Guten Morgen, sonst wird er komisch. Theo Farn
+= And please say good morning to the cactus, or he gets funny. Theo Farn
++antwort
+# Theo Farn und Roswitha Kern, vierter Stock
+= Theo Farn and Roswitha Kern, fourth floor
+Liebe Detektei, im August kam ich nach Hause und alles blühte. Nur Frau Kern ging mir seitdem aus dem Weg. Ich dachte, ich hätte etwas Falsches geschrieben.
+= Dear agency, I came home in August and everything was in bloom. But Mrs. Kern has been avoiding me ever since. I thought I must have written something wrong.
+Dann kam Ihr Briefträger, und sie hat gestanden. Neunzehn Gläser, vierzig Eiswürfel. Seitdem gießen wir zusammen, lauwarm, um acht. Gottfried hat noch nie so viele Leute auf einmal gesehen.
+= Then your postman came, and she confessed. Nineteen glasses, forty ice cubes. We’ve been doing the watering together ever since, lukewarm, at eight. Gottfried has never seen so many people at once.
+Im nächsten Sommer fährt Frau Kern mit in den Süden. Wer dann gießt? Der Herr von unten. Er sagt, er sei das Tropfen jetzt gewohnt.
+= Next summer Mrs. Kern is coming south with me. Who’ll do the watering? The gentleman downstairs. He says he’s used to the dripping by now.

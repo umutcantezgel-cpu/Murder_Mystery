@@ -1719,10 +1719,10 @@
       "text": "Unten rechts auf jeder Seite, immer an derselben Stelle. Tinte von einem Farbband."
      },
      {
-      "was": "blatt",
+      "was": "brief",
       "x": 34,
       "y": 60,
-      "gross": 1.4,
+      "gross": 0.9,
       "dreh": -5,
       "sicht": "offen",
       "id": "liste",
