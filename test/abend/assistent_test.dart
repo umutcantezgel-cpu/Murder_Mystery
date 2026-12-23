@@ -424,19 +424,22 @@ void main() {
       state.dispose();
     });
 
-    testWidgets('Eine Akte ohne Druckmappe bietet „Zum Drucken“ nicht an', (tester) async {
+    testWidgets('Auch eine Akte ohne Kammerspiel führt „Zum Drucken“ zu ihrer Druckmappe, ohne vom Kammerspiel zu reden', (tester) async {
       final state = await oeffnen(tester);
       await tippen(tester, 'Spuk im Gewölbe');
       await tippen(tester, 'Weiter');
       await tippen(tester, 'Ein Gerät reihum');
       await tippen(tester, 'Weiter');
       final werte = tester.widget<EinrichtungsAbschnitte>(find.byType(EinrichtungsAbschnitte)).werte;
-      expect(werte.druckbar, isFalse);
-      expect(find.byType(SpielartAbschnitt), findsNothing);
+      expect(werte.druckbar, isTrue);
+      await spielart(tester, werte.sitzung.ui('ui.einrichtung.spiel_druck'));
+      expect(werte.druck, isTrue);
+      expect(find.text(_de.abend_druck_papier_hinweis), findsOneWidget);
+      expect(find.text(_de.abend_druck_mappe_hinweis), findsNothing);
       await tester.tap(find.text('Weiter'));
       await warten(tester, bis: find.text('Bereit?'));
-      expect(find.text(_de.abend_start), findsOneWidget);
-      expect(find.text(_de.abend_zur_druckmappe), findsNothing);
+      expect(find.text(_de.abend_zur_druckmappe), findsOneWidget);
+      expect(find.text(_de.abend_start), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       state.dispose();

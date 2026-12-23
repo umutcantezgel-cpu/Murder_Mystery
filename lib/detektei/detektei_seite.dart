@@ -10,6 +10,7 @@ import '../app/router.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../party/kammer_laden.dart' show hatKammerspiel;
 import '../stil/stil.dart';
 import 'akte_bausteine.dart';
 import 'akten.dart';
@@ -171,7 +172,8 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
                 nummer: i,
                 onTap: () => context.go(Routes.akteVon(akten[i].id)),
                 // Der Weg zur Druckmappe bei ihrer Mappe, ohne den Umweg über die Akte.
-                unten: akten[i].druckbar && akten[i] != obenLinks
+                // Nur beim Kammerspiel; die übrigen Akten haben den Knopf auf ihrer eigenen Seite.
+                unten: akten[i].druckbar && hatKammerspiel(akten[i].id) && akten[i] != obenLinks
                     ? Align(
                         alignment: Alignment.centerLeft,
                         child: MKnopf(

@@ -51,7 +51,7 @@ ebenfalls dorthin, ohne einen Abend einzurichten). In der
 Druckmappe unter **Personen am Tisch** die Zahl und unter **Wer ermittelt?** Detektiv oder Detektivin wählen, unten
 **Druckmappe vorbereiten** tippen. Dann gibt es **Alles in einer Datei**, je Teil einen Knopf und unter **Rollenhefte
 einzeln senden** je Rolle **Senden an …**; eine Erzählerakte gibt es dort nicht. Eine Datei entsteht beim ersten Tipp;
-danach je Gerät:
+danach je Gerät (in jeder Akte gleich):
 
 - **Android-App:** zweiter Tipp. **Herunterladen** öffnet den Speichern-Dialog des Systems: Ort wählen (meist
   „Downloads“), speichern. **Teilen** öffnet wie bisher das Teilen-Menü des Telefons.
@@ -135,15 +135,18 @@ je Täter einen Umschlag, und ein neuer Abend mit Zufalls-Code bringt meistens j
 | **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 | **Das rote Siegel** · Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor. | Abenteuer | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 
-Einstimmung, Steckbriefe und Detektivklassen gibt es in jeder Akte,
+Einstimmung, Steckbriefe, Detektivklassen und eine Druckmappe gibt es in jeder Akte,
 Erzählerakte und „Dein Moment“ nur im Schlosskeller (Fähigkeiten `einstimmung`, `erzaehlerakte`, `einfluss` in
 `content/party/akten.json`). Texte und Runden von Gewölbe, Ravensmoor, Nachtexpress und Blue Palm
 sind sonst bitgleich wie vorher; das prüft `einfluss_gating_test` gegen einen Schnappschuss von vor dem Finale. Die Reihenfolge steht in
-`content/party/akten.json`. Die Druckfassung des Schlosskellers, das Kammerspiel (Fähigkeit `druckspiel`), beschreibt
+`content/party/akten.json`. Die Druckmappe (Fähigkeit `druckspiel`) enthält im Schlosskeller das Kammerspiel, in den
+anderen Akten den Abend der App auf Papier mit wählbarem Fall (`lib/detektei/druckspiel_mappe.dart`, Satz unter
+`packages/mordakte_core/lib/src/party/druck/`, Probe: `test/party/druck_alle_akten_test.dart`). Das Kammerspiel beschreibt
 [docs/partykrimi/ANLEITUNG.md](docs/partykrimi/ANLEITUNG.md). Ihr Inhalt liegt mit eigenem Schema unter
 `content/kammerspiel/schlosskeller/` (`SCHEMA.md`); nur der Druck liest ihn. Per Befehl im Ordner
 `packages/mordakte_core`: `dart run bin/party_druck.dart --personen 10` (6 bis 20, `--probe` für 6, 10 und 20
-Personen); das alte Druckspiel bis zur Abnahme mit `--druckspiel-alt`.
+Personen); die Mappen der anderen Akten mit `--druckspiel-alt --fall <id> --n <Rollen>`, im Schlosskeller bleibt das
+alte Druckspiel damit bis zur Abnahme erreichbar.
 
 ## Entwickeln
 

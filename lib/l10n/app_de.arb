@@ -1251,10 +1251,6 @@
       }
     }
   },
-  "detektei_druck_keine": "Zu dieser Akte gibt es keine Druckmappe.",
-  "@detektei_druck_keine": {
-    "description": "Druckmappe einer Akte ohne Kammerspiel (nur über eine eingetippte Adresse erreichbar)"
-  },
   "abend_schritt": "Schritt {n} von {gesamt}",
   "@abend_schritt": {
     "placeholders": {
@@ -4963,5 +4959,63 @@
     "description": "Schalter: schlichte, gut lesbare Schrift statt Schreibmaschine und Handschrift."
   },
   "klare_schrift_an": "Klare Schrift ist an",
-  "klare_schrift_aus": "Klare Schrift ist aus"
+  "klare_schrift_aus": "Klare Schrift ist aus",
+  "ermittler_er": "{titel} (er)",
+  "@ermittler_er": {
+    "description": "Nur in Sprachen mit einem Wort für beide, etwa „Inspector (he)“.",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittler_sie": "{titel} (sie)",
+  "@ermittler_sie": {
+    "description": "Gegenstück zu ermittler_er.",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "druckspiel_hinweis": "So geht’s:\n1. Personen und Ermittler einstellen.\n2. „Alles in einer Datei“ antippen.\n3. Einseitig ausdrucken, ohne mitzulesen.\nDas Spielleitungsheft führt durch den Abend.",
+  "@druckspiel_hinweis": {
+    "description": "Anleitung auf dem Deckel der Druckmappe einer Akte mit freiem Fall. „Alles in einer Datei“ ist der Knopf darunter."
+  },
+  "druckspiel_personen": "{rollen} Rollen, {detektiv} und Spielleitung",
+  "@druckspiel_personen": {
+    "description": "Unter der Personenzahl. detektiv: wie die Akte die Person nennt, die ermittelt, etwa Kommissar.",
+    "placeholders": {
+      "rollen": {
+        "type": "String"
+      },
+      "detektiv": {
+        "type": "String"
+      }
+    }
+  },
+  "druckspiel_fall": "Der Fall",
+  "@druckspiel_fall": {
+    "description": "Überschrift über Fall-Code und „Neuen Fall ziehen“."
+  },
+  "druckspiel_fall_hinweis": "Fall-Code {code}. Er bestimmt, wer es war, und bleibt gemerkt. So passt ein nachgedrucktes Heft zu den anderen.",
+  "@druckspiel_fall_hinweis": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "druckspiel_fall_neu": "Neuen Fall ziehen",
+  "@druckspiel_fall_neu": {
+    "description": "Knopf: andere Lösung für den nächsten Abend, alle Hefte müssen dann neu gedruckt werden."
+  },
+  "abend_druck_papier_hinweis": "Diesen Abend spielt ihr ganz auf Papier, die App begleitet ihn nicht. Personen und Detektiv stellst du in der Druckmappe ein, dort entstehen die PDFs.",
+  "@abend_druck_papier_hinweis": {
+    "description": "Wie abend_druck_mappe_hinweis, für Akten ohne Kammerspiel"
+  },
+  "druck_spielleitungsheft_hinweis": "Für die Person, die vorliest: alle Texte zum Vorlesen und der Ablauf am Tisch. Die Lösung steht nicht darin.",
+  "@druck_spielleitungsheft_hinweis": {
+    "description": "Hinweis über dem Spielleitungsheft eines Abends am Bildschirm, in Akten ohne Befragungen."
+  }
 }

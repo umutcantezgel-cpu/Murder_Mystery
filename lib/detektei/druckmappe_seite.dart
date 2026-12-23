@@ -15,6 +15,7 @@ import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
 import 'akte_bausteine.dart';
 import 'akten.dart';
+import 'druckspiel_mappe.dart';
 import 'schreibtisch.dart' show GanzeWorte;
 
 /// Druckmappe einer Akte (Route `/akte/:id/druck`): das Kammerspiel zum
@@ -26,7 +27,8 @@ import 'schreibtisch.dart' show GanzeWorte;
 /// (E16): Sie verriete dem Erzähler, der die Lösung nicht kennt, die Geheimnisse;
 /// sie bleibt am Erzählerplatz eines Abends am Bildschirm. Es entsteht kein
 /// Abend. Erreichbar über „PDFs zum Ausdrucken“ auf der Akte, ganz oben in der
-/// Detektei und dort unter ihrer Mappe; eine Akte ohne Kammerspiel hat keine.
+/// Detektei und dort unter ihrer Mappe. Eine Akte ohne Kammerspiel zeigt hier
+/// ihr Druckspiel mit freiem Fall ([DruckspielMappe]).
 ///
 /// Inhalt und Schriften kommen aus dem Bündel ([kammerGrundlageLaden]), ohne
 /// `dart:io`: Die Druckmappe läuft auch im Browser. Die Gästeliste der Akte
@@ -62,7 +64,7 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
   /// Der Kontext der aktuellen Einstellungen; ändern sie sich, entsteht er neu.
   KammerKontext? _kontext;
 
-  /// Nur Akten mit Kammerspiel haben eine Druckmappe.
+  /// Kammerspiel oder Druckspiel ([DruckspielMappe])?
   late final bool _mitKammerspiel = hatKammerspiel(widget.akteId);
 
   /// Titel und Platz der Akte für die Mappe; ohne Kampagne bleibt die Mappe schlicht.
@@ -158,11 +160,7 @@ class _DruckmappeSeiteState extends State<DruckmappeSeite> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!_mitKammerspiel)
-                  MBlatt(
-                    art: PapierArt.notiz,
-                    neigung: -0.006,
-                    child: Text(l.detektei_druck_keine, style: MPapierSchrift.text),
-                  )
+                  DruckspielMappe(akteId: widget.akteId)
                 else if (_fehler)
                   MBlatt(
                     art: PapierArt.notiz,
@@ -438,7 +436,7 @@ class _Deckel extends StatelessWidget {
                 ],
                 Semantics(header: true, child: GanzeWorte(l.detektei_druck_titel, style: MPapierSchrift.titel)),
                 const SizedBox(height: MMass.s12),
-                GanzeWorte(l.detektei_druck_hinweis, style: MPapierSchrift.text),
+                GanzeWorte(hatKammerspiel(akteId) ? l.detektei_druck_hinweis : l.druckspiel_hinweis, style: MPapierSchrift.text),
               ],
             );
             if (!drucker) return text;

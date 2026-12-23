@@ -13,6 +13,7 @@ import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../party/datei_knopf.dart';
+import '../party/ermittler_wahl.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
 import 'akte_bausteine.dart';
@@ -272,7 +273,7 @@ class _SteckbriefSeiteState extends State<SteckbriefSeite> {
           GanzeWorte(ui('ui.einrichtung.detektiv'), style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise)),
           const SizedBox(height: MMass.s4),
           MAnkreuzWahl<String>(
-            optionen: [('m', ui('ui.einrichtung.detektiv_m')), ('w', ui('ui.einrichtung.detektiv_w'))],
+            optionen: ermittlerWahl(ui),
             gewaehlt: _detektiv,
             onWahl: (wert) => setState(() => _detektiv = wert),
           ),

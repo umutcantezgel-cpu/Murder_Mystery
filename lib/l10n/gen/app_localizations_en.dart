@@ -2081,9 +2081,6 @@ class LEn extends L {
   }
 
   @override
-  String get detektei_druck_keine => 'There is no print folder for this case.';
-
-  @override
   String abend_schritt(int n, int gesamt) {
     return 'Step $n of $gesamt';
   }
@@ -5593,4 +5590,42 @@ class LEn extends L {
 
   @override
   String get klare_schrift_aus => 'Clear font is off';
+
+  @override
+  String ermittler_er(String titel) {
+    return '$titel (he)';
+  }
+
+  @override
+  String ermittler_sie(String titel) {
+    return '$titel (she)';
+  }
+
+  @override
+  String get druckspiel_hinweis =>
+      'How it works:\n1. Set the number of people and the detective.\n2. Tap “Everything in one file”.\n3. Print single-sided without reading along.\nThe host booklet guides you through the evening.';
+
+  @override
+  String druckspiel_personen(String rollen, String detektiv) {
+    return '$rollen roles, $detektiv and host';
+  }
+
+  @override
+  String get druckspiel_fall => 'The case';
+
+  @override
+  String druckspiel_fall_hinweis(String code) {
+    return 'Case code $code. It decides who did it and is remembered, so a booklet you reprint later still matches the others.';
+  }
+
+  @override
+  String get druckspiel_fall_neu => 'Draw a new case';
+
+  @override
+  String get abend_druck_papier_hinweis =>
+      'You play this evening entirely on paper; the app doesn\'t accompany it. Set the number of people and the detective in the print folder, where the PDFs are made.';
+
+  @override
+  String get druck_spielleitungsheft_hinweis =>
+      'For the person reading aloud: every text to read out and how the table is run. The solution isn\'t in it.';
 }

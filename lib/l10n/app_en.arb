@@ -573,7 +573,6 @@
   "detektei_druck_detektiv": "Who investigates?",
   "detektei_druck_detektiv_m": "Detective (he)",
   "detektei_druck_detektiv_w": "Detective (she)",
-  "detektei_druck_keine": "There is no print folder for this case.",
   "abend_schritt": "Step {n} of {gesamt}",
   "abend_schritt_akte": "Case file",
   "abend_schritt_spielweise": "Way of playing",
@@ -1584,5 +1583,14 @@
   "pult_zeitansage": "Announce the time left",
   "klare_schrift": "Clear font",
   "klare_schrift_an": "Clear font is on",
-  "klare_schrift_aus": "Clear font is off"
+  "klare_schrift_aus": "Clear font is off",
+  "druck_spielleitungsheft_hinweis": "For the person reading aloud: every text to read out and how the table is run. The solution isn't in it.",
+  "druckspiel_hinweis": "How it works:\n1. Set the number of people and the detective.\n2. Tap “Everything in one file”.\n3. Print single-sided without reading along.\nThe host booklet guides you through the evening.",
+  "druckspiel_personen": "{rollen} roles, {detektiv} and host",
+  "druckspiel_fall": "The case",
+  "druckspiel_fall_hinweis": "Case code {code}. It decides who did it and is remembered, so a booklet you reprint later still matches the others.",
+  "druckspiel_fall_neu": "Draw a new case",
+  "abend_druck_papier_hinweis": "You play this evening entirely on paper; the app doesn't accompany it. Set the number of people and the detective in the print folder, where the PDFs are made.",
+  "ermittler_er": "{titel} (he)",
+  "ermittler_sie": "{titel} (she)"
 }

@@ -2094,9 +2094,6 @@ class LDe extends L {
   }
 
   @override
-  String get detektei_druck_keine => 'Zu dieser Akte gibt es keine Druckmappe.';
-
-  @override
   String abend_schritt(int n, int gesamt) {
     return 'Schritt $n von $gesamt';
   }
@@ -5607,4 +5604,42 @@ class LDe extends L {
 
   @override
   String get klare_schrift_aus => 'Klare Schrift ist aus';
+
+  @override
+  String ermittler_er(String titel) {
+    return '$titel (er)';
+  }
+
+  @override
+  String ermittler_sie(String titel) {
+    return '$titel (sie)';
+  }
+
+  @override
+  String get druckspiel_hinweis =>
+      'So geht’s:\n1. Personen und Ermittler einstellen.\n2. „Alles in einer Datei“ antippen.\n3. Einseitig ausdrucken, ohne mitzulesen.\nDas Spielleitungsheft führt durch den Abend.';
+
+  @override
+  String druckspiel_personen(String rollen, String detektiv) {
+    return '$rollen Rollen, $detektiv und Spielleitung';
+  }
+
+  @override
+  String get druckspiel_fall => 'Der Fall';
+
+  @override
+  String druckspiel_fall_hinweis(String code) {
+    return 'Fall-Code $code. Er bestimmt, wer es war, und bleibt gemerkt. So passt ein nachgedrucktes Heft zu den anderen.';
+  }
+
+  @override
+  String get druckspiel_fall_neu => 'Neuen Fall ziehen';
+
+  @override
+  String get abend_druck_papier_hinweis =>
+      'Diesen Abend spielt ihr ganz auf Papier, die App begleitet ihn nicht. Personen und Detektiv stellst du in der Druckmappe ein, dort entstehen die PDFs.';
+
+  @override
+  String get druck_spielleitungsheft_hinweis =>
+      'Für die Person, die vorliest: alle Texte zum Vorlesen und der Ablauf am Tisch. Die Lösung steht nicht darin.';
 }
