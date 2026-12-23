@@ -22,6 +22,11 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'bandtaste': (_bandtaste, -20),
   'bandstopp': (_bandstopp, -20.5),
   'spule': (_spule, -25),
+  for (final m in tastenMitte) ...{
+    'taste_klavier_$m': ((v) => _taste(barklavier, m, 1.9), -21),
+    'taste_spieluhr_$m': ((v) => _taste(spieluhr, m, 1.7), -23),
+  },
+  'taste_stumm': (_tasteStumm, -23),
 };
 
 /// Weiche Haare streichen über Papier oder Holz: ein Hauch, kein Schaben.
@@ -282,4 +287,23 @@ Bus _spule(int v) {
     p[i] = h * (band.schritt(r) * 0.3 * (0.75 + 0.25 * math.sin(um)) + luft.schritt(r) * 0.22 + 0.05 * math.sin(ph) + 0.03 * math.sin(2 * ph + 0.6) + 0.015 * math.sin(3 * ph));
   }
   return _raum(p, raum: _kammer, hall: 0.1, nach: 0.1, ziel: 0.45);
+}
+
+/// Eine Taste, einmal angeschlagen und gehalten. Zwischen den Aufnahmen
+/// verstimmt die App um höchstens drei Halbtöne.
+Bus _taste(Instrument art, int midi, double dauer) {
+  final p = art(440 * math.pow(2, (midi - 69) / 12).toDouble(), dauer, 0.72, KlangZufall(6000 + midi));
+  final b = Bus(_n(dauer + 0.5), ring: false)..mische(p, 0);
+  b.addiere(Raum.zimmer().hall(b), 0.14);
+  return _fertig(b, 0.7, aus: 0.35);
+}
+
+/// Eine Taste, unter der etwas klemmt: Holz auf Filz, kein Ton.
+Bus _tasteStumm(int v) {
+  final z = KlangZufall(6100 + v);
+  final p = Float64List(_n(0.4));
+  _stoss(p, z, 0.002, 0.7, 0.005, [Filter.tief(900)]);
+  _koerper(p, z, 0.002, 0.5, const [(118, 1, 0.08), (262, 0.6, 0.05), (540, 0.25, 0.03)]);
+  _stoss(p, z, 0.052, 0.25, 0.008, [Filter.band(1700, q: 0.8)]);
+  return _raum(p, raum: _kammer, hall: 0.12, nach: 0.2, ziel: 0.7);
 }

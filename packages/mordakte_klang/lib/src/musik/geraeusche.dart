@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../namen.dart' show tastenMitte;
 import '../zufall.dart';
 import 'atmosphaeren.dart' show donnerGrollen;
 import 'grund.dart';

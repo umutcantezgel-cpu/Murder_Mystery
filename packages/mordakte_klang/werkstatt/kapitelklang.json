@@ -29,6 +29,28 @@
   {"de": "Klick.", "en": "Click.", "klang": "szene_klick", "laut": 0.9, "halt": 500},
   {"de": "schwarzes Papier mit deinem Gesicht", "en": "black paper with your face on it", "klang": "donner", "laut": 0.5, "halt": 1300}
  ],
+ "ravensmoor_02": [
+  {"de": "Die Treppe knarrt auf der siebten Stufe und auf der vierten.", "en": "The stairs creak on the seventh step and on the fourth.", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "und eine Diele knarrt.", "en": "and a floorboard creaks.", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "Die Schere in seiner Westentasche klickt.", "en": "The scissors in his waistcoat pocket give a click.", "klang": "szene_schere", "laut": 0.3, "halt": 700},
+  {"de": "Und sehr, sehr gut.", "en": "And very, very well.", "klang": "szene_gesang", "laut": 0.6, "halt": 6500}
+ ],
+ "ravensmoor_03": [
+  {"de": "mitten im Moor ein Fenster aufgemacht.", "en": "opened a window in the middle of the moor.", "klang": "szene_gesang_hoch", "laut": 0.6, "halt": 6300},
+  {"de": "bis oben eine Tür klappt.", "en": "until a door bangs upstairs.", "klang": "fern_tuer", "laut": 0.9, "halt": 900},
+  {"de": "klappt Doktor Marsh ihren Chemiekasten zu.", "en": "Doctor Marsh snaps her chemistry case shut.", "klang": "stiftsitz", "laut": 0.9, "halt": 600}
+ ],
+ "ravensmoor_04": [
+  {"de": "Eine Diele knarrt unter deinem Fuß.", "en": "A floorboard creaks beneath your foot.", "klang": "fern_knarz", "laut": 1, "halt": 800},
+  {"de": "Der Deckel springt auf.", "en": "The lid springs open.", "klang": "stiftsitz", "laut": 0.8, "halt": 500},
+  {"de": "klingt es wie leiser Applaus.", "en": "it sounds like quiet applause.", "klang": "szene_klimpern", "laut": 0.5, "halt": 900},
+  {"de": "läutet im Speisesaal eine Glocke.", "en": "a bell rings in the dining room.", "klang": "szene_tischglocke", "laut": 0.6, "halt": 1500}
+ ],
+ "ravensmoor_05": [
+  {"de": "Du läutest die Tischglocke.", "en": "You ring the dinner bell.", "klang": "szene_tischglocke", "laut": 0.8, "halt": 1700},
+  {"de": "klopft mit dem Löffel an die Tasse.", "en": "taps her cup with her spoon.", "klang": "szene_glas", "laut": 0.6, "halt": 1000},
+  {"de": "Eine Weile hörst du nur Papier.", "en": "For a while you hear nothing but paper.", "klang": "blatt", "laut": 0.8, "halt": 900}
+ ],
  "schlosskeller_01": [
   {"de": "Das Licht geht einen Moment lang aus", "en": "The light goes out for a moment", "klang": "licht", "laut": 0.7, "halt": 700},
   {"de": "zündet drei rote Kerzen an", "en": "lights three red candles", "klang": "streichholz", "laut": 0.7, "halt": 1200},

@@ -138,6 +138,9 @@ def kapitelzeilen(k):
         for h in x.get('handgriffe', ()):
             yield from zeilen('griff', h.get('zeilen'))
     for r in k.get('raetsel', ()):
+        # Belauschte Gespräche: jeder Satz einzeln, dazu die Szene, wenn man erwischt wird.
+        yield from zeilen('gang', (r.get('gang') or {}).get('saetze'))
+        yield from zeilen('gang', r.get('entdeckt'))
         yield from zeilen('raetsel', r.get('geloest'))
     for x in k.get('schluesse', ()):
         yield from zeilen('schluss', x.get('zeilen'))

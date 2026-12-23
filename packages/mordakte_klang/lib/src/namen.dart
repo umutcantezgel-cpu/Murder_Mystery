@@ -55,10 +55,27 @@ const Map<String, int> geraeuschNamen = {
   'bandtaste': 2,
   'bandstopp': 2,
   'spule': 1,
+  // Klaviertasten und Spieluhr, je alle sechs Halbtöne (MIDI-Nummer)
+  'taste_klavier_57': 1,
+  'taste_klavier_63': 1,
+  'taste_klavier_69': 1,
+  'taste_klavier_75': 1,
+  'taste_klavier_81': 1,
+  'taste_klavier_87': 1,
+  'taste_spieluhr_57': 1,
+  'taste_spieluhr_63': 1,
+  'taste_spieluhr_69': 1,
+  'taste_spieluhr_75': 1,
+  'taste_spieluhr_81': 1,
+  'taste_spieluhr_87': 1,
+  'taste_stumm': 1,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,
 };
+
+/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`).
+const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
 
 /// Dateinamen (ohne Endung) aller Fassungen von [name].
 List<String> geraeuschDateien(String name) {
@@ -91,7 +108,7 @@ const Map<String, int> fernNamen = {
 };
 
 /// Geräusche für vorgelesene Szenen, je Datei `musik/<name>.ogg`.
-const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren'};
+const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren', 'szene_gesang', 'szene_gesang_hoch', 'szene_tischglocke'};
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
