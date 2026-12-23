@@ -45,6 +45,7 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
           final markiert = _markiert;
           final hinweis = angeklagt == null ? s.ui('ui.anklage.hinweis') : s.ui('ui.anklage.angeklagt', {'name': s.figurName(angeklagt)});
           final personen = s.kernverdaechtige;
+          final gross = MediaQuery.textScalerOf(context).scale(10) > 15;
           return PartyRahmen(
             marke: s.ui('ui.anklage.marke'),
             titel: s.ui('ui.anklage.titel'),
@@ -74,13 +75,18 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
                     ),
                   ),
                 const SizedBox(height: 8),
-                Text(hinweis, style: context.schrift.leise),
-                // Vor dem Festlegen noch einmal nachlesen, was gefunden und gesagt wurde.
-                if (angeklagt == null && s.detektivAmGeraet)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: MKnopf(text: s.ui('ui.karte.notizbuch'), art: MKnopfArt.leise, icon: Icons.menu_book_rounded, onPressed: () => zeigeNotizbuch(context, s)),
-                  ),
+                // Mit großer Schrift steht der Knopf unter dem Satz.
+                Flex(
+                  direction: gross ? Axis.vertical : Axis.horizontal,
+                  crossAxisAlignment: gross ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                  mainAxisSize: gross ? MainAxisSize.min : MainAxisSize.max,
+                  children: [
+                    Flexible(flex: gross ? 0 : 1, fit: gross ? FlexFit.loose : FlexFit.tight, child: Text(hinweis, style: context.schrift.leise)),
+                    // Vor dem Festlegen noch einmal nachlesen, was gefunden und gesagt wurde.
+                    if (angeklagt == null && s.detektivAmGeraet)
+                      MKnopf(text: s.ui('ui.karte.notizbuch'), art: MKnopfArt.leise, icon: Icons.menu_book_rounded, onPressed: () => zeigeNotizbuch(context, s)),
+                  ],
+                ),
                 const SizedBox(height: 10),
                 MKorkbrett(
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
@@ -88,7 +94,6 @@ class _AnklageBildschirmState extends State<AnklageBildschirm> {
                     builder: (context, box) {
                       // Zwei Karten nebeneinander, auf breiten Bildschirmen vier; bei
                       // großer Schrift eine je Zeile, damit Namen nicht zerbrechen.
-                      final gross = MediaQuery.textScalerOf(context).scale(10) > 15;
                       final spalten = box.maxWidth >= 640 && !gross ? 4 : (box.maxWidth >= 260 && !gross ? 2 : 1);
                       const abstand = 14.0;
                       final breite = (box.maxWidth - abstand * (spalten - 1)) / spalten;

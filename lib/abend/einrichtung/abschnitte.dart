@@ -1034,7 +1034,7 @@ class HinweisAbschnitt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context);
+    final l = _texte(context);
     final stand = context.watch<MetaStore?>();
     if (stand == null) return const SizedBox.shrink();
     return EinrichtungsTafel(
