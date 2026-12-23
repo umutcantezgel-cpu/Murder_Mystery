@@ -20,7 +20,7 @@ const ansichten = [
   ['02-gespraech', abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), 24000, []],
   ['03-anklage-nachtexpress', abend('nachtexpress', 'anklage'), 11000, []],
   ['04-karte-blue-palm', abend('blue_palm', 'entscheidungen'), 26000, karte],
-  ['05-detektei', '', 11000, []],
+  ['05-detektei', '', 20000, []],
   ['06-akte-sendeschluss', '?screen=akte&akte=sendeschluss', 9000, []],
   ['07-karte-nachtexpress', abend('nachtexpress', 'entscheidungen'), 22000, karte],
   ['08-streifzug-schlosskeller', '?party=schlosskeller&pfad=ahmet&n=6&bis=gespraeche&fassung=lang&salz=steam#/party', 14000, ['Enter', 800, 'Enter', 4000, 'l', 800, 'Enter', 26000]],
