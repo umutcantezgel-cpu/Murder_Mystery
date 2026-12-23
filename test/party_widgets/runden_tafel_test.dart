@@ -7,13 +7,14 @@ import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/party/skript.dart';
 import 'package:mordakte/party/karte_session.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/stil/widgets/m_knopf.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
 import 'hilfe.dart';
 
-Future<void> zeige(WidgetTester t, PartySitzung s, double breite, double schrift, {bool ruhig = true, bool bildschirmleser = false}) async {
-  t.view.physicalSize = Size(breite, 844);
+Future<void> zeige(WidgetTester t, PartySitzung s, double breite, double schrift, {bool ruhig = true, bool bildschirmleser = false, double hoehe = 844}) async {
+  t.view.physicalSize = Size(breite, hoehe);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.resetPhysicalSize);
   addTearDown(t.view.resetDevicePixelRatio);
@@ -122,6 +123,27 @@ void main() {
       expect(find.textContaining(wort), findsNothing, reason: 'Würfeltafel ohne „$wort“');
     }
     expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Tischruf auf kleinem Handy: „Nochmal“ und „Umweg“ stehen ohne Rollen im Bild', (t) async {
+    // Zuletzt in der Datei: Die Prüfungen davor messen mit der breiteren Testschrift.
+    await t.runAsync(echteSchriften);
+    final s = neueSitzung(rollen: 4, wuerfel: const FesterWuerfel.pech());
+    spieleBis(s, PartyPhase.entscheidungen, runde: 2);
+    s.schlageVor(s.laufendeEntscheidung!.optionen.first.id);
+    s.bestaetigen();
+    s.aktionFertig(s.zug!.aktion);
+    // 375 × 667 (iPhone SE) ohne Statusleiste und Leiste des Abends.
+    const hoehe = 591.0;
+    await zeige(t, s, 375, 1, hoehe: hoehe);
+    await t.ensureVisible(find.text(s.ui('ui.zug.werfen')));
+    await t.tap(find.text(s.ui('ui.zug.werfen')));
+    await t.pump();
+    for (final knopf in ['ui.zug.nochmal', 'ui.zug.umweg_knopf']) {
+      final r = t.getRect(find.widgetWithText(MKnopf, s.ui(knopf)));
+      expect(r.bottom, lessThanOrEqualTo(hoehe - 16), reason: knopf);
+    }
     await t.pumpWidget(const SizedBox());
   });
 }
