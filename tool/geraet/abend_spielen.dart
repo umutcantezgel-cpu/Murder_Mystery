@@ -17,11 +17,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/befragen.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/main.dart' as app;
 import 'package:mordakte/party/bildschirme/befragung.dart';
 import 'package:mordakte/party/datei_knopf.dart';
+import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
 import 'package:mordakte/party/personenkachel.dart';
 import 'package:mordakte/stil/stil.dart';
 
@@ -192,6 +194,18 @@ class _Spieler {
     }
   }
 
+  /// Hält den Finger auf dem Knopf, bis die Person von selbst weiterredet.
+  Future<void> _schweigen() async {
+    final knopf = find.byKey(const Key('befragen-halten')).hitTestable();
+    if (knopf.evaluate().isEmpty) return;
+    final finger = await _hand.startGesture(_hand.getCenter(knopf.first));
+    for (var i = 0; i < 60 && find.byKey(const Key('befragen-halten')).evaluate().isNotEmpty; i++) {
+      await _warten(250);
+    }
+    await finger.up();
+    await _warten(400);
+  }
+
   /// Kacheln mit Personen, deren Schlüssel mit [praefix] beginnt.
   Finder _kachel(String praefix, bool Function(PersonenKachel k) wenn) => find.byWidgetPredicate((w) => w is PersonenKachel && w.key.toString().contains("'$praefix") && wenn(w));
 
@@ -225,6 +239,11 @@ class _Spieler {
       ('pause-oeffnen', () => pausiert || _knopf(_l.party_zug_werfen).evaluate().isEmpty ? _nichts : _pauseKnopf(), () async => pausiert = true),
       ('befragung', () => _kennung('befragung-frage-', '-0'), null),
       ('befragung-antwort', () => find.byType(VerhoerSzene).evaluate().isEmpty ? _nichts : _knopf(_text('ui.allgemein.zurueck')), null),
+      // Im Gespräch: antworten, eine Lüge im Gesicht lesen, schweigen.
+      ('gespraech-zuhoeren', () => find.byKey(const Key('befragen-zuhoeren')), null),
+      ('gespraech-weiter', () => find.byKey(const Key('befragen-weiter')), null),
+      ('gespraech-schweigen', () => find.byKey(const Key('befragen-halten')), _schweigen),
+      ('gespraech-antwort', () => find.descendant(of: find.byType(Befragen), matching: find.byType(Antwortbalken)).hitTestable(), null),
       ('befragung-wahl', () => _kachel('wahl-', (k) => !k.erledigt), null),
       ('folgen', () => _knopf(_l.einfluss_folgen_weiter), null),
       ('wuerfel', () => _knopf(_l.party_zug_werfen), null),

@@ -273,7 +273,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
     final breit = MRahmen.doppelseite(context);
     final rand = MediaQuery.paddingOf(context);
     final offen = _offen == null ? null : stand.fakt(_offen!);
-    final kopf = rand.top + (breit ? 104.0 : 72.0);
+    final kopf = rand.top + (breit ? 112.0 : 84.0);
     final hoehe = MediaQuery.sizeOf(context).height;
     final hinweis = _faden != null ? l.ermittlung_faden_wohin : _meldung;
     return MFokusFang(
@@ -310,10 +310,21 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
           Positioned(
             left: breit ? 40 : MMass.s16,
             right: breit ? 90 : 64,
-            top: rand.top + (breit ? 26 : 12),
+            top: rand.top + (breit ? 18 : 10),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Flexible(child: Semantics(header: true, child: MGanzeWorte(l.fallwand, stil: s.titel.copyWith(fontSize: breit ? 52 : 32, height: 1.05)))),
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Die Hilfen der Kapitel sprechen vom Notizbuch.
+                      Text(l.ermittlung_notizbuch, style: s.knopf.copyWith(fontSize: breit ? 20 : 15, height: 1.1, color: f.akzentHell)),
+                      Semantics(header: true, child: MGanzeWorte(l.fallwand, stil: s.titel.copyWith(fontSize: breit ? 52 : 32, height: 1.05))),
+                    ],
+                  ),
+                ),
                 SizedBox(width: breit ? MMass.s20 : MMass.s8),
                 _wechsel(l, m),
               ],
