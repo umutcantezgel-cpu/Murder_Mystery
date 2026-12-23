@@ -1,0 +1,4927 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_12",
+ "akte": "silvester",
+ "nr": 12,
+ "titel": "Die andere Hälfte",
+ "untertitel": "Neujahr, neun Sekunden davor. Niemand weiß, was jetzt kommt. Das ist neu.",
+ "minuten": 120,
+ "start": "am_langen_tisch",
+ "zeit": "nacht",
+ "braucht": [
+  "a11_gefragt",
+  "a11_schere",
+  "a11_da",
+  "a11_protokoll",
+  "a11_hedda",
+  "a11_sechs",
+  "a9_buecher",
+  "a9_hundert",
+  "a10_zeugen",
+  "af_zeile_frei",
+  "af_urkunde"
+ ],
+ "ende": [
+  "ereignis:klingel12"
+ ],
+ "vorspann": [
+  "Es gibt einen Augenblick, in dem ein Jahr noch da ist und das nächste schon in der Tür steht. Die meisten Leute sehen dabei auf die Uhr. Auf der Tannenhöhe sehen sie einander an.",
+  "Über der Studiotür leuchtet das rote Licht. Alle Mikrofone im Haus sind offen. Unten im Tal zählt eine Stadt mit, und niemand hat das Ende vorher aufgenommen.",
+  "Zehn Stühle stehen um einen langen Tisch. Auf keinem liegt mehr ein halbes Blatt. In der Mitte steht eine kleine Glocke, und du sitzt am nächsten."
+ ],
+ "abspann": [
+  "Es ist der erste Januar, kurz nach neun am Morgen. In der Detektei riecht es nach Kaffee und nach nassen Wollsocken. Auf der Fußmatte liegt eine Zeitung, und niemand hat etwas herausgeschnitten.",
+  "Vales Schrank steht offen. Es ist noch Platz darin für ein weiteres Dienstbuch. Auf der letzten Seite des alten steht in deiner Schrift: „Der Fall ist gelöst.“ Danach kommt nichts mehr.",
+  "Du siehst trotzdem hinten nach. Dort hat jemand mit himmelblauer Tinte ein Wort hingeschrieben und den Punkt sehr fest gesetzt. „Ganz.“"
+ ],
+ "neue": [
+  {
+   "id": "rojda",
+   "name": "Rojda",
+   "titel": "Hört jedes Geräusch, nur nicht auf zu fragen",
+   "look": {
+    "coat": "#5A5F66",
+    "hair": "#2a1a14",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "gast11",
+   "name": "Eine Frau mit roter Mütze",
+   "titel": "Klappstuhl vierzehn",
+   "look": {
+    "coat": "#6d4a52",
+    "hair": "#7a6a5c",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "gast12",
+   "name": "Ein Mann in einem grünen Mantel",
+   "titel": "Klappstuhl einundsechzig",
+   "look": {
+    "coat": "#4a5a4c",
+    "hair": "#8d8a84",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "wache12",
+   "name": "Eine Stimme am Telefon",
+   "titel": "Nachtdienst, seit zehn Uhr",
+   "look": {
+    "coat": "#2f3e52",
+    "hair": "#6b5b4a",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "jutta",
+   "name": "Jutta",
+   "titel": "Leitung Seidel, neun Cent die Minute",
+   "look": {
+    "coat": "#7a5c74",
+    "hair": "#a9826a",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  }
+ ],
+ "personen": {
+  "marcy": [
+   3.5,
+   10.5
+  ],
+  "hedda": "am_tischende",
+  "milo": [
+   2.5,
+   10.5
+  ],
+  "schneider": "hinter_stuhl_zwei",
+  "fatma": "hinter_stuhl_drei",
+  "burgwart": "hinter_stuhl_vier",
+  "merle": "hinter_stuhl_fuenf",
+  "frank": "hinter_stuhl_sechs",
+  "swantje": "hinter_stuhl_sieben",
+  "enzo": "hinter_stuhl_acht",
+  "petersen": "an_den_schwarzen_bildern",
+  "marlies": [
+   4.5,
+   9.5
+  ],
+  "can": "an_der_tonbandmaschine",
+  "habicht": "am_klavier_studio",
+  "sommerfeld": [
+   3.5,
+   8.5
+  ],
+  "walter": "studiotuer",
+  "rosi": "in_reihe_eins",
+  "brenner": "am_kuchen_foyer",
+  "kubin": "an_der_foyeruhr",
+  "nothnagel": "am_foyerpult",
+  "yilmaz": "hinten_links",
+  "wachsmuth": "am_empfang_foyer",
+  "wenk": "an_den_frachtscheinen"
+ },
+ "fakten": [
+  {
+   "id": "a12_null",
+   "titel": "Null",
+   "text": "Um Mitternacht waren alle Mikrofone im Haus offen, und keine Uhr ging nach. Marcy Ellison hat das neue Jahr zum ersten Mal selbst erlebt und nicht vorher aufgenommen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a12_ich",
+   "titel": "Warum ich das mache",
+   "text": "Mich hat heute Nacht jemand gefragt, warum ich das mache, und dann gewartet, bis ich es wusste. So fühlt sich das also an, auf der anderen Seite.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a12_elsbeth",
+   "titel": "Elsbeths Brief",
+   "text": "Er lag neun Jahre in Walters Tasche. „Hör nicht auf damit, Walter. Irgendwo sitzt immer eine am Fenster und wartet.“ Walters eigener Brief war die Frage dazu, und keiner von beiden hat es gewusst.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_seite12",
+   "titel": "Ein Umschlag mit einem Kranich",
+   "text": "„Seite zwei“, geschrieben von Mr Crane. Miss Wren hat ihn bekommen und nie geöffnet. Greta hat ihn in Marlies’ Schrank gelegt. Das Siegel ist heil.",
+   "art": "ding"
+  },
+  {
+   "id": "a12_seite_zwei",
+   "titel": "Seite zwei",
+   "text": "Die Urkunde des Kontors hatte zwei Seiten. „Und wir bewahren alles auf, bis jemand fragt. Wer fragt, bekommt es ganz. Hat einer laut gefragt, so ist das Kontor geschlossen, und alles geht zurück.“ Keine Leitung hat danach gefragt.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "a12_rojda",
+   "titel": "Der ganze Satz",
+   "text": "„Warum hast du mich nicht einfach gefragt?“ „Weil Sie ja gesagt hätten.“ Rojda ist mit dem Schneepflug gekommen, um es zu Ende zu sagen. Sie ist noch wütend. Sie ist trotzdem geblieben.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a12_namen",
+   "titel": "Sechs Namen",
+   "text": "Marcy hat live die Namen der sechs Toten gelesen und zu jedem die Zeile, die gefehlt hat. „Man darf niemandem eine Hälfte hinlegen und so tun, als wäre es eine Prüfung.“ Jutta hat die Schuld auf zwei Spalten gebucht.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_ofen12",
+   "titel": "Nicht verbrennen",
+   "text": "Swantje hat es vorgeschlagen, damit es keinem mehr wehtut. Walter hat nur zwei Wörter gesagt: „Fremde Post?“",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "a12_ende_post",
+   "titel": "Es geht nach Hause",
+   "text": "Das Archiv wird zugestellt, Blatt für Blatt, mit Heddas Büchern. Die Detektei und Walter bringen jedem seine andere Hälfte. Niemand muss vorher wissen, dass ihm etwas fehlt. Man klingelt. Und man bleibt auf einen Kaffee.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a12_ende_haus",
+   "titel": "Das offene Haus",
+   "text": "Die Tannenhöhe hat wieder eine offene Tür. Wer wissen will, was ihm fehlt, fährt mit Enzos Gondel herauf und fragt. Am Lesetisch stehen zwei Stühle, damit niemand allein liest. Wer nicht heraufkommen kann, dem bringt es die Detektei.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a12_ende_radio",
+   "titel": "Erst fragen",
+   "text": "Marcy und Rojda senden jeden Donnerstag live. Sie nennen Namen aus Heddas Büchern und fragen, ob jemand seine andere Hälfte haben möchte. Dann sind sie still. Wer Ja sagt, dem bringt sie die Detektei. Wer Nein sagt, hat auch geantwortet.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a12_loecher",
+   "titel": "Winzige Löcher",
+   "text": "Heddas Bücher haben drei Spalten: Was, Wem, Wo. Am rechten Rand jeder Seite sitzt eine Reihe winziger Löcher. Fatma hat sie gefunden. Es war spät, und wir haben Hedda nicht gefragt.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "a12_hundert",
+   "titel": "Die erste Zeile von Buch hundert",
+   "text": "Was: Nichts. Wem: Niemandem. Wo: Nirgends. Hedda hat es am ersten Januar geschrieben, um viertel vor sechs. „Leer, aber ausgefüllt.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a12_scheren",
+   "titel": "Fünf stumpfe Scheren",
+   "text": "Crane, Wren, Falk, Seidel, Ellison. Alle fünf liegen hinter Glas, und keine schneidet mehr. Auf dem letzten Schild steht: „Hat zuletzt nur noch aufgemacht.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a12_bank",
+   "titel": "Das Zimmer nebenan",
+   "text": "„Wie haben Sie geschlafen, Hedda?“ „Gar nicht. Ich hatte Besuch.“ Marcy zieht in das Haus am Hang, in das Zimmer neben Hedda. Montags macht sie ihre Aussage, donnerstags sendet sie.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a12_bericht",
+   "titel": "Der Fall ist gelöst",
+   "text": "Sechs Zeilen für hundertdreißig Jahre. Der Fall ist gelöst. Ganz.",
+   "art": "schrift",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "glocke12",
+   "ort": "tafel_5",
+   "titel": "Die Glocke ohne Taschentuch",
+   "text": [
+    "„Neun!“, ruft das Foyer. „Acht!“, ruft die Stadt. Station drei ist schon bei sechs. Das ist ein Versehen, aber es klingt zuversichtlich."
+   ],
+   "wenn": [
+    "!ereignis:null12"
+   ],
+   "handgriffe": [
+    {
+     "id": "frueh12",
+     "text": "Gleich läuten",
+     "zeilen": [
+      "Es macht „ping“, hell und sehr deutlich. Hundert Leute halten inne. „Zu früh, junger Mensch“, sagt Hedda, ohne den Kopf zu heben. Irgendwo in der Stadt lacht jemand so laut, dass man es durch die Wand hört. Dann zählen alle weiter, jetzt erst recht."
+     ]
+    },
+    {
+     "id": "null_l12",
+     "text": "Bis null warten",
+     "zeilen": [
+      "Drei. Zwei. Marcy sieht nicht auf die Uhr. Sie sieht den Leuten zu, die auf die Uhr sehen. Eins."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kiste12",
+   "ort": "feuerwerk",
+   "titel": "Fünfzig Wunderkerzen, hundert Leute",
+   "text": [
+    "Die Schachtel ist klein und knistert. „Erst fragen, dann anzünden“, steht darauf, in Merles Schrift. Um dich herum stehen lauter Leute, die sich jeden Tag sehen und nichts voneinander wissen."
+   ],
+   "wenn": [
+    "thema:merle_trocken12",
+    "!raetsel:r_paare12"
+   ],
+   "handgriffe": [
+    {
+     "id": "verteilen12",
+     "text": "Immer zwei zusammenbringen",
+     "zeilen": [],
+     "raetsel": "r_paare12"
+    }
+   ]
+  },
+  {
+   "id": "brief12",
+   "ort": "stationsbank",
+   "titel": "„Für Walter. Nach Feierabend öffnen.“",
+   "text": [
+    "Du setzt die Schere an der schmalen Kante an. Sie ist sehr scharf und sehr leise. Zum ersten Mal in ihrem Leben schneidet sie etwas auf statt ab. „Lies du“, sagt Walter. „Ich hör zu.“"
+   ],
+   "wenn": [
+    "ereignis:schere12",
+    "!raetsel:r_elsbeth12"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen12",
+     "text": "Den Brief lesen",
+     "zeilen": [],
+     "raetsel": "r_elsbeth12"
+    }
+   ]
+  },
+  {
+   "id": "schrank12",
+   "ort": "schrank_drei",
+   "titel": "Das Tablett",
+   "text": [
+    "Marlies hält sich an ihrem alten Mantel fest. „Sehen Sie nach“, sagt sie. „Hinten auch.“"
+   ],
+   "wenn": [
+    "ereignis:auf12",
+    "!raetsel:r_schrank12"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen12",
+     "text": "Nachsehen, auch hinten",
+     "zeilen": [],
+     "raetsel": "r_schrank12"
+    }
+   ]
+  },
+  {
+   "id": "seite12",
+   "ort": "schrank_drei",
+   "titel": "Der älteste Umschlag im Haus",
+   "text": [
+    "Hundert Jahre lang hat ihn jede Leitung gekannt oder nicht gekannt, und keine hat ihn geöffnet. Du fährst mit der Schere unter das Siegel. Der Kranich bleibt heil."
+   ],
+   "wenn": [
+    "ereignis:siegel12",
+    "!raetsel:r_seite12"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen_s12",
+     "text": "Lesen",
+     "zeilen": [],
+     "raetsel": "r_seite12"
+    }
+   ]
+  },
+  {
+   "id": "hebel12",
+   "ort": "hebelbank_seilbahn",
+   "titel": "Drei Hebel",
+   "text": [
+    "„Herr Kubin hat das Eis vom Seil geklopft“, sagt Enzo. „Einzeln. Er hat dabei mit ihm geredet.“ Er rückt zur Seite. „Mach du mal. Ich hab heute genug Leute heraufgeholt.“"
+   ],
+   "wenn": [
+    "ereignis:sturm12",
+    "!ereignis:rojda_da12"
+   ],
+   "handgriffe": [
+    {
+     "id": "auf12",
+     "text": "„Auf“ ziehen",
+     "zeilen": [
+      "Die Rolle dreht sich, als hätte sie nie etwas anderes gewollt. Hundertzwölf Sekunden. Man kann dabei zusehen, wie ein kleines Licht größer wird."
+     ]
+    },
+    {
+     "id": "ab_12",
+     "text": "„Ab“ ziehen",
+     "zeilen": [
+      "„Sie ist schon unten“, sagt Enzo. „Weiter runter geht’s nur mit einer Schaufel.“"
+     ]
+    },
+    {
+     "id": "denken12",
+     "text": "„Nachdenken“ ziehen",
+     "zeilen": [
+      "Alle drei denkt ihr kurz nach: Enzo, die Seilbahn und du. Dann ruft es aus dem Hörer: „Hallo? Mir ist kalt!“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "karten12",
+   "ort": "mikrofonpult",
+   "titel": "Sechs leere Karten",
+   "text": [
+    "Sechs Namen hat Marcy schon geschrieben, mit der Hand, sehr gerade. Darunter ist jeweils Platz für eine Zeile. Der Bleistift liegt auf deiner Seite."
+   ],
+   "wenn": [
+    "ereignis:ganz12",
+    "!raetsel:r_namen12"
+   ],
+   "handgriffe": [
+    {
+     "id": "schreiben12",
+     "text": "Unter jeden Namen die andere Hälfte schreiben",
+     "zeilen": [],
+     "raetsel": "r_namen12"
+    }
+   ]
+  },
+  {
+   "id": "kreide12",
+   "ort": "lesetisch_archiv",
+   "titel": "Kreide auf dem Fußboden",
+   "text": [
+    "Die Zahlen reichen vom Lesetisch bis zum Überseekoffer. Unten hat Frau Nothnagel einen Strich gezogen. Darunter ist noch Platz."
+   ],
+   "wenn": [
+    "ereignis:rechnung12",
+    "!raetsel:r_rechnung12"
+   ],
+   "handgriffe": [
+    {
+     "id": "rechnen12",
+     "text": "Weiterrechnen",
+     "zeilen": [],
+     "raetsel": "r_rechnung12"
+    }
+   ]
+  },
+  {
+   "id": "tasche12",
+   "ort": "deckentruhe",
+   "titel": "Walters Posttasche",
+   "text": [
+    "Braunes Leder, vierzig Jahre Regen. Sie steht offen auf der Truhe und sieht aus, als warte sie auf etwas."
+   ],
+   "wenn": [
+    "ereignis:buch12",
+    "!griff:tasche12.post12",
+    "!griff:empfang12.haus12",
+    "!griff:mikro12.radio12"
+   ],
+   "handgriffe": [
+    {
+     "id": "post12",
+     "text": "„Wir bringen es ihnen.“ Das Buch in die Tasche legen",
+     "zeilen": [
+      "Es passt genau hinein. Walter macht die Schnalle zu, und man hört im ganzen Haus, dass sie zu ist."
+     ],
+     "gibt": [
+      "g_ende_post"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empfang12",
+   "ort": "empfang_foyer",
+   "titel": "Der Empfang",
+   "text": [
+    "Herrn Wachsmuths Gästebuch liegt aufgeschlagen da. Hundert Namen, hundert Uhrzeiten, und in der letzten Spalte jedes Mal ein Grund."
+   ],
+   "wenn": [
+    "ereignis:buch12",
+    "!griff:tasche12.post12",
+    "!griff:empfang12.haus12",
+    "!griff:mikro12.radio12"
+   ],
+   "handgriffe": [
+    {
+     "id": "haus12",
+     "text": "„Wer will, kommt herauf.“ Das Buch danebenlegen",
+     "zeilen": [
+      "Du legst es hin. Merle rückt es noch einen Fingerbreit gerade. Dann schließt sie die Haustür auf. Es hatte bisher niemand bemerkt, dass sie zu war."
+     ],
+     "gibt": [
+      "g_ende_haus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mikro12",
+   "ort": "mikrofonpult",
+   "titel": "Neben dem Mikrofon",
+   "text": [
+    "Da, wo jahrelang das Körbchen mit den Schnipseln stand, ist ein heller Fleck. Er hat ungefähr die Größe von einem Buch."
+   ],
+   "wenn": [
+    "ereignis:buch12",
+    "!griff:tasche12.post12",
+    "!griff:empfang12.haus12",
+    "!griff:mikro12.radio12"
+   ],
+   "handgriffe": [
+    {
+     "id": "radio12",
+     "text": "„Erst fragen.“ Das Buch auf den Fleck legen",
+     "zeilen": [
+      "Du legst es hin. Rojda schiebt einen zweiten Stuhl in die Kabine. Es ist eng. Es hat hier noch nie jemand für zwei geplant."
+     ],
+     "gibt": [
+      "g_ende_radio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buecher12",
+   "ort": "insel_3",
+   "titel": "Heddas Bücher",
+   "text": [
+    "Neunundneunzig Stück auf einem Wäschewagen, davor kniet Fatma. Sie liest nicht. Sie fühlt."
+   ],
+   "wenn": [
+    "ereignis:tonnen12"
+   ],
+   "handgriffe": [
+    {
+     "id": "rand12",
+     "text": "Mit dem Daumen über den Rand fahren",
+     "zeilen": [
+      "„Hier“, sagt Fatma. „Am rechten Rand. Auf jeder Seite.“ Es sind winzige Löcher, in einer geraden Reihe, als hätte da einmal noch etwas gehangen. Ihr seht euch an. „Morgen“, sagt sie. „Oder übermorgen. Heute bin ich glücklich.“"
+     ],
+     "gibt": [
+      "a12_loecher"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buch100_12",
+   "ort": "tafel_1",
+   "titel": "Buch hundert",
+   "text": [
+    "Es liegt vor Hedda auf dem Tisch, noch immer in Folie. Sie hat die Hände daraufgelegt, wie auf ein Tier, das schläft. „Es ist seit gestern dran“, sagt sie. „Ich bekomme es nicht auf. Hundert Jahre, und dann scheitert man an der Folie.“"
+   ],
+   "wenn": [
+    "ereignis:danach12",
+    "!griff:buch100_12.auf100_12"
+   ],
+   "handgriffe": [
+    {
+     "id": "auf100_12",
+     "text": "Die Folie mit der Schere aufschneiden",
+     "zeilen": [
+      "Es ist der dritte Schnitt in dieser Nacht, und wieder geht dabei etwas auf. Hedda schlägt die erste Seite auf und schreibt drei Wörter, in jede Spalte eins. Was: „Nichts.“ Wem: „Niemandem.“ Wo: „Nirgends.“ Sie pustet über die Tinte. „So habe ich mir das immer vorgestellt“, sagt sie. „Leer, aber ausgefüllt.“"
+     ],
+     "gibt": [
+      "a12_hundert"
+     ]
+    },
+    {
+     "id": "zu100_12",
+     "text": "Es ihr überlassen",
+     "zeilen": [
+      "Hedda zupft an der Folie. Die Folie gewinnt. „Sie haben eine Schere in der Tasche, junger Mensch“, sagt sie. „Ich höre sie.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stein12",
+   "ort": "werkbank_heizung",
+   "titel": "Der Schleifstein",
+   "text": [
+    "Er hat ein Pedal wie eine Nähmaschine. Der Burgwart hat ihn schon nass gemacht. „Schärfen kann ich“, sagt er. „Stumpf machen hab ich noch nie. Man muss es einfach falsch herum machen, glaub ich.“"
+   ],
+   "wenn": [
+    "griff:buch100_12.auf100_12",
+    "!griff:stein12.stumpf12"
+   ],
+   "handgriffe": [
+    {
+     "id": "stumpf12",
+     "text": "Die Schere quer an den Stein halten",
+     "zeilen": [
+      "Funken fliegen, und es kreischt so, dass im Foyer zwei Leute „Herein!“ rufen. Dann fährt der Burgwart mit dem Daumen über die Schneide. „Butter“, sagt er. „Geht. Brot, geht nicht.“ Du probierst es an einem leeren Blatt. Es knickt nur."
+     ],
+     "gibt": [
+      "m_stumpf12"
+     ]
+    },
+    {
+     "id": "ofen_12",
+     "text": "Sie in den Ofen werfen",
+     "zeilen": [
+      "Der Burgwart sieht erst dich an und dann den Ofen. „Der ist kalt“, sagt er. „Und er hat nichts getan.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scherenbrett12",
+   "ort": "scherenbrett",
+   "titel": "Der fünfte Platz",
+   "text": [
+    "Vier Scheren liegen auf Samt, jede mit einem Schild. Crane, Wren, Falk, Seidel. Der fünfte Platz ist leer. Man sieht im Samt, dass er schon lange vorgesehen war. Marcy steht daneben und hat die Hände auf dem Rücken."
+   ],
+   "wenn": [
+    "griff:stein12.stumpf12",
+    "!griff:scherenbrett12.samt12"
+   ],
+   "handgriffe": [
+    {
+     "id": "samt12",
+     "text": "Die Schere auf den Samt legen",
+     "zeilen": [
+      "Sie passt genau in den Abdruck. Marcy rückt das Schild gerade. Dann schreibt sie noch etwas darunter, mit dem Bleistift, sehr klein. „Hat zuletzt nur noch aufgemacht.“ Sie dreht den Schlüssel in der Vitrine um und gibt ihn dir. „Ich frage auch nicht danach“, sagt sie. „Nicht höflich und nicht anders.“"
+     ],
+     "gibt": [
+      "a12_scheren"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urkunde12",
+   "ort": "lesetisch_archiv",
+   "titel": "Die sechste Zeile",
+   "text": [
+    "Beide Seiten der Urkunde liegen nebeneinander unter der Lampe. Fünf Namen, fünf Tinten. Darunter ein Strich, und darüber nichts. Milo sitzt davor und kaut auf einem Bleistift. „Wenn da einer unterschreibt, geht alles wieder los“, sagt er. „Oder?“"
+   ],
+   "wenn": [
+    "ereignis:danach12",
+    "!ereignis:zeile12"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen12",
+     "text": "Den Bleistift nehmen",
+     "zeilen": [
+      "Er gibt ihn dir. Die Spitze ist nass, aber sie schreibt."
+     ],
+     "gibt": [
+      "m_zeile12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank12",
+   "ort": "laterne_glastuer",
+   "titel": "Zwei auf einer Bank",
+   "text": [
+    "Sie sitzen mit dem Rücken zum Haus. Hedda hat eine Decke um, und die Hälfte davon hat Marcy. Der Tee wird kalt. Aber manche Sätze kommen nur, wenn keiner danebensteht."
+   ],
+   "wenn": [
+    "ereignis:daemmer12",
+    "!raetsel:l_bank12",
+    "!griff:bank12.stoeren12"
+   ],
+   "handgriffe": [
+    {
+     "id": "leise12",
+     "text": "Leise näher gehen und noch nichts sagen",
+     "zeilen": [],
+     "raetsel": "l_bank12"
+    },
+    {
+     "id": "stoeren12",
+     "text": "„Darf ich stören?“",
+     "zeilen": [
+      "„Ja“, sagt Hedda. „Aber langsam.“ Marcy rückt ein Stück. „Ich habe sie gerade gefragt, wie sie geschlafen hat“, sagt sie. „Gar nicht“, sagt Hedda. „Ich hatte Besuch. Und der Besuch bleibt.“ Sie trinken den Tee, und du bekommst auch ein Stück Decke."
+     ],
+     "gibt": [
+      "a12_bank"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sechs12",
+   "ort": "vermittlung_sechs",
+   "titel": "„Frei. Für jemanden, der fragt.“",
+   "text": [
+    "Das sechste Lämpchen leuchtet. Es ist heller als die anderen. Es wurde ja nie benutzt."
+   ],
+   "wenn": [
+    "ereignis:licht12",
+    "!ereignis:klingel12"
+   ],
+   "handgriffe": [
+    {
+     "id": "abheben12",
+     "text": "Abheben",
+     "zeilen": [
+      "Der Hörer ist kalt. Du sagst deinen Namen und dann das Einzige, was man sagen muss. „Ich höre zu.“"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle kniet im Schnee vor der offenen Kiste. Neben ihr liegen elf aufgeweichte Raketen in einer Reihe, nach Größe sortiert."
+   ],
+   "themen": [
+    {
+     "id": "merle_trocken12",
+     "frage": "Ist noch etwas trocken?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Eine Schachtel. Wunderkerzen. Fünfzig Stück, ich hab zweimal gezählt. Wir sind aber hundert."
+      },
+      {
+       "wer": "milo",
+       "text": "Dann halten eben immer zwei eine."
+      },
+      {
+       "wer": "merle",
+       "text": "Und solange sie brennt, darf einer fragen. Etwas, was er den anderen noch nie gefragt hat."
+      },
+      "Sie sieht über die Terrasse. Da stehen sie alle und sehen sehr aufmerksam in den Himmel. Keiner traut sich, den anderen anzusprechen.",
+      {
+       "wer": "merle",
+       "text": "Von allein machen die das nie. Wir müssen sie zusammenstellen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Frag mich was Leichteres. Nein. Frag mich was Schwereres!"
+    },
+    {
+     "wer": "merle",
+     "text": "Warte. Ich datiere gerade eine Rakete."
+    }
+   ],
+   "wenn": [
+    "ereignis:kisten12",
+    "!raetsel:r_paare12"
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma malt mit dem ausgebrannten Draht einen Kreis in den Schnee. Er wird ziemlich rund."
+   ],
+   "themen": [
+    {
+     "id": "fatma_nie12",
+     "frage": "Was wolltest du werden, als du klein warst?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Schlagzeug."
+      },
+      {
+       "wer": "ich",
+       "text": "Schlagzeugerin?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Nein. Das Schlagzeug. Da hauen alle drauf, und es wird Musik draus. Ich fand das fair."
+      },
+      "Sie sieht zu Herrn Schneider hinüber.",
+      {
+       "wer": "fatma",
+       "text": "Weißt du, was das Verrückteste ist? Ich hab einen Menschen niedergeschlagen. Und heute hat er mich gefragt, ob mir kalt ist."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Dafür brauch ich noch eine Wunderkerze."
+    },
+    {
+     "wer": "fatma",
+     "text": "Morgen! Heute bin ich nur glücklich."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    "Herr Schneider steht auf einer Stelle, von der er vorher den Schnee gekehrt hat. Es ist ein sauberes Quadrat."
+   ],
+   "themen": [
+    {
+     "id": "schneider_nie12",
+     "frage": "Was machen Sie eigentlich, wenn alles sauber ist?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Das kommt nicht vor."
+      },
+      "Du wartest. Du kannst das inzwischen.",
+      {
+       "wer": "schneider",
+       "text": "Einmal. Im März, an einem Dienstag. Da habe ich mich auf die Bank gesetzt und mir die Rüstung angesehen. Fast eine Stunde."
+      },
+      "Er zupft einen Faden von seinem Ärmel, den es nicht gibt.",
+      {
+       "wer": "schneider",
+       "text": "Sie ist sehr schön. Ich hatte das vergessen. Man putzt und putzt, und irgendwann sieht man nur noch den Staub. Seitdem lasse ich dienstags eine Ecke liegen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Stehen Sie nicht im Zug!"
+    },
+    {
+     "wer": "schneider",
+     "text": "Das steht in der Hausordnung. Irgendwo."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "burgwart",
+   "gruss": [
+    "Der Burgwart sieht in die Sterne, als kontrolliere er, ob alle da sind."
+   ],
+   "themen": [
+    {
+     "id": "burgwart_nie12",
+     "frage": "Warum verrätst du hier keinem deinen Namen?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Hm. Wer deinen Namen weiß, der ruft dich. Und dann musst du kommen."
+      },
+      "Er denkt sehr lange nach. Irgendwo da unten schlägt es Viertel nach.",
+      {
+       "wer": "burgwart",
+       "text": "Eckehard."
+      },
+      "Er wartet, ob etwas Schlimmes geschieht.",
+      {
+       "wer": "nothnagel",
+       "text": "Guten Abend, Eckehard!"
+      },
+      {
+       "wer": "burgwart",
+       "text": "Siehst du. Geht schon los."
+      },
+      "Er sagt es sehr zufrieden."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Hm."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Auch hm. Aber anders."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle sammelt die ausgebrannten Drähte ein. Sie nummeriert sie."
+   ],
+   "themen": [
+    {
+     "id": "merle_nie12",
+     "frage": "Was machst du mit etwas, das du nicht datieren kannst?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Liegen lassen. Und jedes Jahr einmal hingehen und fragen, ob es jetzt will."
+      },
+      "Sie wird ein bisschen rot.",
+      {
+       "wer": "merle",
+       "text": "Ich hab daheim einen Stein. Seit der dritten Klasse. Er will nicht. Ich find das eigentlich ganz toll von ihm."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Vierunddreißig. Nicht reden! Fünfunddreißig."
+    },
+    {
+     "wer": "merle",
+     "text": "Kommt auf die Liste. Die ist lang. Das ist gut so."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ],
+   "id": "merle#2"
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank steht am Rand der Terrasse und hält das Geländer fest. Es hält auch ihn ein bisschen."
+   ],
+   "themen": [
+    {
+     "id": "frank_nie12",
+     "frage": "Haben Sie die Kassette schon gehört?",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Nee. Sie hat sie mir eben gegeben. In die Hand, wie versprochen."
+      },
+      "Er klopft auf seine Brusttasche.",
+      {
+       "wer": "frank",
+       "text": "Da ist Luckys Stimme drauf. Ein ganzer Satz von ihm. Es gibt auf der Welt genau einen. Den hör ich nicht im Stehen. Zu Hause steht ein Stuhl auf der Veranda. Da setz ich mich hin, wenn’s warm wird, und dann lass ich ihn ausreden."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Fragen Sie mich, wenn’s hell ist. Im Dunkeln red ich zu viel."
+    },
+    {
+     "wer": "frank",
+     "text": "Die Tür? Die ist offen. Hab ich schon nachgesehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    "Swantje schreibt im Stehen. Ihre Finger sind rot vor Kälte, und der Stift ist fast leer."
+   ],
+   "themen": [
+    {
+     "id": "swantje_nie12",
+     "frage": "Was schreibst du nie auf?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Das ist jetzt gemein. Alles schreib ich auf! Jeden Zwerg!"
+      },
+      "Der Stift bleibt stehen.",
+      {
+       "wer": "swantje",
+       "text": "Dass ich in der Anlage noch nie jemanden zum Essen eingeladen hab. Ich weiß von allen, was es bei ihnen gibt. Und dann ess ich allein vor dem Rechner. Kommentar folgt nicht."
+      },
+      "Sie streicht etwas durch und schreibt etwas anderes hin. Es ist eine Uhrzeit.",
+      {
+       "wer": "swantje",
+       "text": "Samstag um sechs. Ich kann nur Nudeln."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Moment, ich hab gerade einen Satz am Laufen."
+    },
+    {
+     "wer": "swantje",
+     "text": "Dazu gibt es demnächst eine ganze Folge!"
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo und Herr Wenk stehen Schulter an Schulter und erklären sich gegenseitig Dinge, die nach oben gehen."
+   ],
+   "themen": [
+    {
+     "id": "enzo_nie12",
+     "frage": "Hast du Angst im Dunkeln?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Das hab ich dich mal gefragt. Also nicht dich. Die Detektei, vor fünfundsechzig Jahren. Mich hat das nie einer gefragt."
+      },
+      "Er sieht auf die ausgebrannte Wunderkerze in seiner Hand.",
+      {
+       "wer": "enzo",
+       "text": "Furchtbar. Schon als bambino. Was glaubst du, warum einer Beleuchter wird?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Später, ragazzi. Wir sind gerade bei den Dichtungen."
+    },
+    {
+     "wer": "enzo",
+     "text": "Guck doch mal nach oben. Wer hat das alles eingestöpselt?"
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Herr Petersen hält fünf Karten in der Hand. Er hält sie so, dass jeder sie sehen kann."
+   ],
+   "themen": [
+    {
+     "id": "petersen_nie12",
+     "frage": "Wie heißen Sie eigentlich mit Vornamen?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Ach. Das ist jetzt schade. Den habe ich so lange nicht gebraucht."
+      },
+      "Er denkt nach. Dann lächelt er, als hätte er einen Mantel gefunden, der noch passt.",
+      {
+       "wer": "petersen",
+       "text": "Jonte. Meine Mutter fand, das klingt nach einem, der gern Besuch hat."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Verzeihung. Ich bin gerade dran. Glaube ich. Bin ich dran?"
+    },
+    {
+     "wer": "gast11",
+     "text": "Sie sind seit zwei Minuten dran."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    "Herr Kubin und Frau Doktor Yilmaz haben je ein Ohr am Mast. Sie nicken gleichzeitig."
+   ],
+   "themen": [
+    {
+     "id": "kubin_nie12",
+     "frage": "Was sagt der Kessel eigentlich, wenn er klopft?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Geht Sie nichts an."
+      },
+      "Er schraubt seinen besten Schraubenzieher auf. Es ist ein Kugelschreiber. Er schraubt ihn wieder zu.",
+      {
+       "wer": "kubin",
+       "text": "„Bist du noch da.“ Mehr sagt der nicht. Und ich sag: Ja."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Kaputt ist hier nichts."
+    },
+    {
+     "wer": "kubin",
+     "text": "Pst. Der Mast redet."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    "Can bekommt von Rosi Sacht das Zehnfingersystem erklärt. Er hat dabei noch Handschuhe an."
+   ],
+   "themen": [
+    {
+     "id": "can_nie12",
+     "frage": "Bist du mir noch böse, dass du auf der Wartebank warst?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "War ich nie! Gut, elf Minuten. Und dann noch mal kurz im November."
+      },
+      "Er zieht die Handschuhe aus.",
+      {
+       "wer": "can",
+       "text": "Ich hab die Hälfte von Herrn Schneiders Nachricht hingelegt, für eine Aufgabe. Ich hab nie gefragt, wofür. Ich glaub, ich war einfach mal bei irgendwas dabei. Jetzt bin ich auch bei was dabei. Aber jetzt weiß ich, wobei."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "A, S, D, F. Nicht lachen!"
+    },
+    {
+     "wer": "can",
+     "text": "Frau Sacht sagt, die Daumen sind nur für die Lücken da. Für die Lücken!"
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "rosi",
+   "gruss": [
+    "Rosi Sacht tippt auf einem Mäuerchen im Schnee. Man sieht sogar das Komma."
+   ],
+   "themen": [
+    {
+     "id": "rosi_nie12",
+     "frage": "Was haben Sie als Erstes geschrieben, nachdem Sie hier hinausmussten?",
+     "zeilen": [
+      {
+       "wer": "rosi",
+       "text": "Eine Bewerbung. Und noch eine. Einundvierzig. Mit dem halben Zeugnis dabei. Dann hab ich eine Speisekarte getippt, und die haben mich genommen. Ich hab dreißig Jahre Speisekarten geschrieben."
+      },
+      "Sie macht einen Punkt in den Schnee.",
+      {
+       "wer": "rosi",
+       "text": "Es waren gute Speisekarten. Ich bin nicht unglücklich. Aber gewusst hätte ich es gern."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rosi",
+     "text": "Zwei Stück Zucker, wenn Sie schon fragen."
+    },
+    {
+     "wer": "rosi",
+     "text": "Moment, junger Mann. Der kleine Finger auch!"
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat rote Ohren und die Taschen voller Drähte. Es ist die späteste Uhrzeit, zu der er je draußen war."
+   ],
+   "themen": [
+    {
+     "id": "milo_nie12",
+     "frage": "Was schreibst du heute in dein Heft?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ich weiß noch nicht. Sonst schreib ich immer die Sachen auf, die keiner beantwortet. Aber heute hat jeder was gesagt."
+      },
+      "Er klappt das Heft auf und zeigt dir die letzte Seite. Sie ist leer.",
+      {
+       "wer": "milo",
+       "text": "Ich glaub, ich brauch ein neues. Eins für Antworten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich bin überhaupt nicht müde."
+    },
+    {
+     "wer": "milo",
+     "text": "Nur meine Augen. Die sind müde. Ich nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "sommerfeld",
+   "gruss": [
+    "Frau Sommerfeld hat ihre Handschuhe Herrn Habicht gegeben. Er hat sie auch angezogen."
+   ],
+   "themen": [
+    {
+     "id": "sommerfeld_nie12",
+     "frage": "Merken Sie wirklich nicht, wenn etwas verstimmt ist?",
+     "zeilen": [
+      {
+       "wer": "sommerfeld",
+       "text": "Selbstverständlich merke ich das. Ich habe es nur nie gesagt. Die Kinder üben doch so brav."
+      },
+      {
+       "wer": "habicht",
+       "text": "Fünfzig Jahre habe ich nicht gespielt, weil ich Angst hatte, es könnte jemand merken, dass ich es nicht kann."
+      },
+      {
+       "wer": "sommerfeld",
+       "text": "Und?"
+      },
+      {
+       "wer": "habicht",
+       "text": "Sie hat mir eben angeboten, es zu überhören."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sommerfeld",
+     "text": "Dienstag um vier. Er bringt die Stimmgabel mit und ich die Geduld."
+    },
+    {
+     "wer": "sommerfeld",
+     "text": "Pst. Das da unten war ein C."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "yilmaz",
+   "gruss": [],
+   "themen": [
+    {
+     "id": "yilmaz_nie12",
+     "frage": "Wer hört eigentlich Sie ab?",
+     "zeilen": [
+      {
+       "wer": "yilmaz",
+       "text": "Niemand. Ärzte sind schlechte Patienten. Wir sagen immer: Das ist nur eine Erkältung."
+      },
+      {
+       "wer": "kubin",
+       "text": "Der Kessel sagt das auch."
+      },
+      "Frau Doktor Yilmaz sieht ihn an. Dann hält sie ihm ihr Hörrohr hin.",
+      {
+       "wer": "kubin",
+       "text": "Läuft rund. Bisschen wenig Schlaf drauf."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yilmaz",
+     "text": "Nehmen Sie davon zwei, und fragen Sie morgen noch einmal."
+    },
+    {
+     "wer": "yilmaz",
+     "text": "Tief einatmen. Nein, nicht Sie. Der Mast."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "nothnagel",
+   "gruss": [
+    "Frau Nothnagel misst mit dem Zirkel die Entfernung zwischen zwei Sternen. Sie schreibt sie auf."
+   ],
+   "themen": [
+    {
+     "id": "nothnagel_nie12",
+     "frage": "Was wollten Sie immer einmal nachmessen?",
+     "zeilen": [
+      {
+       "wer": "nothnagel",
+       "text": "Wie weit es von mir bis zu meiner Schwester ist. Achthundert Meter Luftlinie. Ich habe es heute vom Mast aus nachgeprüft. Sie wohnt in der Lindenstraße, dritter Stock."
+      },
+      "Sie klappt das Notizbuch zu.",
+      {
+       "wer": "nothnagel",
+       "text": "Auf der Karte war es immer weiter."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nothnagel",
+     "text": "Drei Grad nach links, bitte. Sie stehen im Großen Wagen."
+    },
+    {
+     "wer": "nothnagel",
+     "text": "Das ist nicht maßstabsgerecht."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "brenner",
+   "gruss": [
+    "Frau Brenner geht von einem zum anderen und zählt ohne ein Wort Mützen."
+   ],
+   "themen": [
+    {
+     "id": "brenner_nie12",
+     "frage": "Wann haben Sie zuletzt Silvester gefeiert?",
+     "zeilen": [
+      {
+       "wer": "brenner",
+       "text": "Vor zehn Jahren. Da war Milo noch nicht da. Seitdem hatte ich Dienst. Es ist eine gute Nacht dafür, wissen Sie. Da wollen alle woanders sein."
+      },
+      "Sie bleibt stehen. Zum ersten Mal an diesem Abend.",
+      {
+       "wer": "brenner",
+       "text": "Er hat mich vorhin gefragt, ob ich tanzen kann. Er wusste es nicht. Ich hab überlegt, ob ich es noch weiß."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "brenner",
+     "text": "Sechsundneunzig, siebenundneunzig. Wo ist Ihre Mütze?"
+    },
+    {
+     "wer": "brenner",
+     "text": "Fragen Sie mich beim Abwasch. Da rede ich am besten."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies steht hinter der Glastür neben Heddas Stuhl. Sie hat keinen einzigen Zettel in der Hand und weiß nicht, wohin mit den Fingern."
+   ],
+   "themen": [
+    {
+     "id": "marlies_nie12",
+     "frage": "Warum haben Sie mir damals geschrieben?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Wegen Ihres letzten Satzes. „Der Fall ist gelöst. Etwas fehlt.“ Das hatten vor Ihnen nur Vale, Brandt und Lenz geschrieben. Und Sie wussten nichts von ihnen."
+      },
+      "Sie rückt ihre Perlenkette gerade.",
+      {
+       "wer": "marlies",
+       "text": "Marcy Ellison hat Sie ausgesucht, weil Sie geschwiegen haben. Ich habe Sie ausgesucht, weil Sie es aufgeschrieben haben. Es war derselbe Nachmittag."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Ich weiß nicht, was ich dazu sagen soll. Ist das nicht wunderbar? Ich weiß es wirklich nicht!"
+    },
+    {
+     "wer": "marlies",
+     "text": "Später. Ich höre Hedda gerade dabei zu, wie sie nichts sagt."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    "Hedda sitzt hinter der Glastür. Sie hat die Augen zu. Vor ihr liegt die ganze Terrasse voller Stimmen."
+   ],
+   "themen": [
+    {
+     "id": "hedda_nie12",
+     "frage": "Was hören Sie?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Siebenundneunzig Antworten. Drei Leute denken noch."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was wünschen Sie sich? Zum Hundertsten?"
+      },
+      "Es knackt nirgends. Sie hat das ganz sicher nicht erwartet.",
+      {
+       "wer": "hedda",
+       "text": "Dass morgen früh jemand hereinkommt und fragt, wie ich geschlafen habe. Und dann noch dableibt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Sie stehen mir vor dem Tenor, junger Mensch."
+    },
+    {
+     "wer": "hedda",
+     "text": "Leise. Gerade traut sich einer."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy steht unter dem Mast. Alle paar Minuten kommt jemand zu ihr, fragt sie etwas und geht wieder. Sie sieht aus wie jemand, der zum ersten Mal Post bekommt."
+   ],
+   "themen": [
+    {
+     "id": "marcy_nie12",
+     "frage": "Was hat man Sie bis jetzt gefragt?",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Ob mir kalt ist. Ob ich noch Kakao will. Ob das mein echter Bleistift ist."
+      },
+      "Sie zählt an den Fingern ab.",
+      {
+       "wer": "marcy",
+       "text": "Und ein Herr wollte wissen, wie ich nachts schlafen konnte. Er hat es nicht böse gemeint. Doch. Er hat es böse gemeint."
+      },
+      {
+       "wer": "ich",
+       "text": "Was haben Sie gesagt?"
+      },
+      {
+       "wer": "marcy",
+       "text": "Gar nicht. Darum das Radio."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Das weiß ich nicht. Entschuldigung, ich sage das heute so gern."
+    },
+    {
+     "wer": "marcy",
+     "text": "Fragen Sie mich bitte noch einmal. Ich habe die Frage gemocht."
+    }
+   ],
+   "wenn": [
+    "ereignis:aus12",
+    "!ereignis:muede12"
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter sitzt auf der Bank in der Bergstation. Die Posttasche liegt neben ihm, leer. Auf seinen Knien liegt ein Umschlag, der nach Lavendel duftet."
+   ],
+   "themen": [
+    {
+     "id": "walter_mitternacht12",
+     "frage": "Es ist nach Mitternacht.",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Weiß ich. Ich hab gesagt, um Mitternacht. Und jetzt ist es das, und meine Finger machen nicht mit."
+      },
+      {
+       "wer": "walter",
+       "text": "Neun Jahre hab ich den durch die ganze Stadt getragen. Jeden Tag. Solange er zu ist, kommt noch was von ihr."
+      }
+     ]
+    },
+    {
+     "id": "walter_hilfe12",
+     "frage": "Soll ich mich dazusetzen?",
+     "zeilen": [
+      "Er rückt ein Stück. Es ist eine kurze Bank.",
+      {
+       "wer": "walter",
+       "text": "Da steht: Nach Feierabend. Ich hab nie einen gemacht. Ich bin am letzten Tag nach Hause gekommen, und sie hat geschlafen. Da hab ich gedacht: Dann trag ich eben weiter aus."
+      },
+      {
+       "wer": "ich",
+       "text": "Und jetzt?"
+      },
+      "Walter sieht auf die Tasche. Sie liegt sehr flach da.",
+      {
+       "wer": "walter",
+       "text": "Heute ist sie leer."
+      }
+     ],
+     "gibt": [
+      "m_walter12"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Man fragt den Briefträger nicht, was drinsteht. Man fragt, ob er einen Kaffee will."
+    },
+    {
+     "wer": "walter",
+     "text": "Lass mich mal kurz gucken, wie er aussieht."
+    }
+   ],
+   "wenn": [
+    "ereignis:null12",
+    "!ereignis:offen12"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies steht vor der Schranktür und hat den Schlüssel schon im Schloss. Sie dreht ihn nicht."
+   ],
+   "themen": [
+    {
+     "id": "marlies_angst12",
+     "frage": "Wovor haben Sie Angst?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Dass er leer ist. Und dass er nicht leer ist."
+      }
+     ]
+    },
+    {
+     "id": "marlies_schluessel12",
+     "frage": "Der Schlüssel lag damals auf dem Brunnenrand.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Den habe ich dort hingelegt. Sie sollten Marlies nicht trauen. Das Foto war die halbe Wahrheit. Der Schrank wäre die andere Hälfte gewesen. Das habe ich niemandem gesagt."
+      },
+      {
+       "wer": "marlies",
+       "text": "Und Sie haben nicht hineingesehen? In all den Jahren?"
+      },
+      {
+       "wer": "marcy",
+       "text": "Nein. An der Tür steht Ihr Name."
+      },
+      "Es ist kurz sehr still im Schreibzimmer.",
+      {
+       "wer": "rosi",
+       "text": "Sie haben einundvierzig Tonnen fremde Briefe zerschnitten. Und an einen Schrank sind Sie nicht gegangen?"
+      },
+      {
+       "wer": "marcy",
+       "text": "Ich weiß. Ich höre es selbst."
+      }
+     ]
+    },
+    {
+     "id": "marlies_zusammen12",
+     "frage": "Zusammen?",
+     "zeilen": [
+      "Marlies nickt. Ihr legt beide zwei Finger an den Schlüssel. Er lässt sich so leicht drehen, als hätte er nur darauf gewartet, dass es jemand nicht allein tut."
+     ],
+     "gibt": [
+      "m_schrank12"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Reden Sie weiter. Es ist egal, was. Es hilft den Knien."
+    },
+    {
+     "wer": "marlies",
+     "text": "Rosi, sitzt mein Haar?"
+    },
+    {
+     "wer": "rosi",
+     "text": "Seit neunzehnhundertsechzig."
+    }
+   ],
+   "wenn": [
+    "ereignis:drei12",
+    "!ereignis:auf12"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy nimmt den Kopfhörer von einem Ohr. Auf der Maschine dreht sich eine neue Spule. „Heute“, steht darauf, und diesmal stimmt es."
+   ],
+   "themen": [
+    {
+     "id": "marcy_band12",
+     "frage": "Woher kommt das Band?",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Can hat alles mitgeschnitten. Für Rojda, hat er gesagt. Damit nichts verloren geht."
+      },
+      "Sie streicht mit dem Finger über den Rand der Spule. So streichelt man einen Hund, der einem nicht gehört."
+     ]
+    },
+    {
+     "id": "marcy_stelle12",
+     "frage": "Welche Stelle ist das?",
+     "zeilen": [
+      "Sie gibt dir eine Hörmuschel. „Warum hast du mich nicht einfach“, sagt Rojda. Dann ein Atemzug. „Ach, egal. Ist schon gut.“",
+      {
+       "wer": "marcy",
+       "text": "Sie hat mitten im Satz aufgegeben. Morgen hört sie das und schämt sich. Es sind nur vier Sekunden."
+      }
+     ],
+     "gibt": [
+      "m_bitte12"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Ich kann das Band nicht anhalten. Ich meine, ich kann. Ich tue es nur nicht."
+    },
+    {
+     "wer": "marcy",
+     "text": "Man hört, dass sie den Kopf geschüttelt hat. Hören Sie? Da."
+    }
+   ],
+   "wenn": [
+    "ereignis:muede12",
+    "!ereignis:bitte12"
+   ],
+   "id": "marcy#2"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter steht vor den ersten Regalen und liest nur die Adressen."
+   ],
+   "themen": [
+    {
+     "id": "walter_post12",
+     "frage": "Würdest du alles austragen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ja. Sofort. Und ich sag dir, warum. Alle reden vom Fragen. Aber wer nicht weiß, dass was fehlt, der fragt auch nicht. Der sitzt am Fenster und denkt, da war nichts."
+      },
+      "Er stellt ein Telegramm wieder hinein, genau dahin, wo es war.",
+      {
+       "wer": "walter",
+       "text": "Denen muss einer klingeln."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Lindenstraße, Lindenstraße, Bahnhofsplatz. Die Hälfte davon ist auf meiner Runde."
+    },
+    {
+     "wer": "walter",
+     "text": "Ich hab Feierabend. Aber Adressen lesen darf ich ja."
+    }
+   ],
+   "wenn": [
+    "ereignis:tonnen12",
+    "!ereignis:buch12"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle sitzt auf der obersten Sprosse der Trittleiter. Sie hat Staub in den Augenbrauen und strahlt."
+   ],
+   "themen": [
+    {
+     "id": "merle_haus12",
+     "frage": "Was würdest du damit machen?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Dalassen. Und aufmachen! Die Tür, die Fenster, alles. Wer will, kommt herauf und fragt. Dann suchen wir es zusammen. Und wenn er’s liest, ist jemand dabei."
+      },
+      "Sie wird leiser.",
+      {
+       "wer": "merle",
+       "text": "Ich war mit meiner Hälfte allein, in einem Gewölbe. Das wünsch ich keinem."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Hier steht alles nach dem Wort, das fehlt. Unter N wie „nicht“ sind es elf Meter."
+    },
+    {
+     "wer": "merle",
+     "text": "Pst. Ich bin gerade in Heddas Zeit."
+    }
+   ],
+   "wenn": [
+    "ereignis:tonnen12",
+    "!ereignis:buch12"
+   ],
+   "id": "merle#3"
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    "Rojda hält ihr Mikrofon in ein Regal. Sie nimmt auf, wie es klingt, wenn einundvierzig Tonnen nichts sagen."
+   ],
+   "themen": [
+    {
+     "id": "rojda_radio12",
+     "frage": "Und was ist mit dem Radio?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Erst fragen! Jeden Donnerstag. „Wir haben etwas, das gehört Ihnen. Wollen Sie es haben?“ Und dann still sein. Und wenn einer Nein sagt, dann ist das auch eine Antwort."
+      },
+      {
+       "wer": "ich",
+       "text": "Das dauert ewig."
+      },
+      {
+       "wer": "rojda",
+       "text": "Ja. Fragen dauert. Das hat hier seit hundertdreißig Jahren keiner eingeplant."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Hörst du das? Papier knistert auch, wenn keiner es anfasst. Das glaubt mir morgen niemand."
+    },
+    {
+     "wer": "rojda",
+     "text": "Red ruhig weiter. Ich stell nur gerade ein, wie laut Stille ist."
+    }
+   ],
+   "wenn": [
+    "ereignis:tonnen12",
+    "!ereignis:buch12"
+   ]
+  },
+  {
+   "person": "gast12",
+   "gruss": [
+    "Der Mann im grünen Mantel hält Abstand zu den Regalen. Er sieht sie an wie einen Hund, der einmal gebissen hat."
+   ],
+   "themen": [
+    {
+     "id": "gast12_ganz12",
+     "frage": "Sie haben Ihre andere Hälfte schon?",
+     "zeilen": [
+      {
+       "wer": "gast12",
+       "text": "Seit Dezember. Herr Linde hat sie gebracht. „Du fehlst mir“, stand auf meinem Blatt. Elf Jahre habe ich das mit mir herumgetragen. Ich habe das zweite Bett bezogen, jeden Samstag."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wie geht es weiter?"
+      },
+      {
+       "wer": "gast12",
+       "text": "„Jeden Tag ein bisschen weniger. Ich schreibe dir das, damit du nicht wartest.“"
+      },
+      "Er sieht auf seine Schuhe. Du sagst nichts. Es gibt dazu nichts zu sagen.",
+      {
+       "wer": "gast12",
+       "text": "Zwei Tage habe ich mit keinem geredet. Dann habe ich das Bett auseinandergebaut. Jetzt steht da ein Tisch. Es ist ein guter Tisch."
+      }
+     ]
+    },
+    {
+     "id": "gast12_lieber12",
+     "frage": "Hätten Sie es lieber nicht gewusst?",
+     "zeilen": [
+      {
+       "wer": "gast12",
+       "text": "Doch, doch. Es ist besser so. Aber ich hätte mich gern vorher hingesetzt."
+      }
+     ],
+     "wenn": [
+      "thema:gast12_ganz12"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gast12",
+     "text": "Entschuldigung. Ich überlege gerade, wie viele davon wohl so sind wie meines."
+    },
+    {
+     "wer": "gast12",
+     "text": "Es sind auch schöne dabei. Das hat mir eine Dame mit einer roten Mütze gesagt."
+    }
+   ],
+   "wenn": [
+    "ereignis:tonnen12",
+    "!ereignis:buch12"
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Fatma hat Puderzucker auf dem Ärmel und Goldstaub auf der Nase. Sie sieht aus wie immer, nur ausgeruht. Dabei hat sie nicht geschlafen."
+   ],
+   "themen": [
+    {
+     "id": "fatma_abschied12",
+     "frage": "Kommst du am Montag ins Büro?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Um acht. Du kommst um neun. Dazwischen stell ich deine Sachen wieder da hin, wo sie hingehören."
+      },
+      "Sie überlegt kurz.",
+      {
+       "wer": "fatma",
+       "text": "Weißt du noch, die Schatulle? Damit hat das angefangen. Ein halber Satz auf einem Bildschirm. „Die Studentin fasst mir die nicht an.“ Vorhin hab ich ihn gefragt, ob ich sie noch einmal zeichnen darf."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "fatma",
+       "text": "„Ohne Handschuhe“, hat er gesagt. Und dann ganz schnell etwas über die Heizkosten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Da, die Bäckerei hat Licht. Die sind heute spät dran."
+    },
+    {
+     "wer": "fatma",
+     "text": "Komm gut nach Hause. Und stell die Schuhe nicht wieder in den Flur."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "fatma#2"
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    "Herr Schneider steht in der Sonne und lässt es sich gefallen."
+   ],
+   "themen": [
+    {
+     "id": "schneider_abschied12",
+     "frage": "Und, wie war es?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Zu laut. Zu kalt. Der Kuchen war trocken."
+      },
+      "Er sieht auf seine Schuhe.",
+      {
+       "wer": "schneider",
+       "text": "Nächstes Jahr sollte man früher anfangen. Um sieben. Ich würde Stühle mitbringen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Sie stehen mir in der Sonne. Bleiben Sie. Es blendet sonst."
+    },
+    {
+     "wer": "schneider",
+     "text": "Das Treppenhaus macht sich heute nicht von allein. Aber es kann warten."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "schneider#2"
+  },
+  {
+   "person": "burgwart",
+   "gruss": [
+    "Der Burgwart hält die Hand über die Augen und sieht hinüber zur Burg. Sie ist sehr klein von hier. Er winkt ihr trotzdem."
+   ],
+   "themen": [
+    {
+     "id": "burgwart_abschied12",
+     "frage": "Hast du dich vom Ofen verabschiedet?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Hab ich. Er hat nichts gesagt. Ich auch nicht. Es war sehr schön."
+      },
+      "Er räuspert sich.",
+      {
+       "wer": "burgwart",
+       "text": "Weißt du, ich hab die ganze Nacht mit Leuten geredet. Mit richtigen. Die antworten ja! Das ist anstrengend. Ich glaub, ich mach das wieder."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Um zehn muss ich die Zugbrücke runterlassen. Falls einer kommt."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Von hier sieht man, dass das Dach mal wieder dran wäre."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "burgwart#2"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle hat Schnee in den Haaren, Staub auf dem Pullover und einen Bleistift hinter jedem Ohr."
+   ],
+   "themen": [
+    {
+     "id": "merle_abschied12",
+     "frage": "Bist du nicht müde?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Doch! Total! Ich seh schon alles doppelt. Aber stell dir mal vor, wie viel da drin ist. Und wie viele Leute noch leben, denen das gehört!"
+      },
+      "Sie wird auf einmal ruhig.",
+      {
+       "wer": "merle",
+       "text": "Ich hab mal gedacht, Geschichte ist das, was vorbei ist. Stimmt gar nicht. Die Hälfte liegt noch rum."
+      }
+     ]
+    },
+    {
+     "id": "merle_archiv12",
+     "frage": "Wann machst du auf?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Morgen! Nein, morgen ist zu. Übermorgen! Enzo malt schon ein Schild für die Gondel. „Bitte einzeln einsteigen und zu zweit lesen.“"
+      }
+     ],
+     "wenn": [
+      "g_ende_haus"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Mein Schreibtisch wackelt immer noch links. Ich leg was drunter. Aber nichts Beschriebenes!"
+    },
+    {
+     "wer": "merle",
+     "text": "Guck mal, der Schnee hat Kanten. Das hab ich noch nie gesehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "merle#4"
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank hält sein Gesicht in die Sonne. Die Hand liegt auf der Brusttasche."
+   ],
+   "themen": [
+    {
+     "id": "frank_abschied12",
+     "frage": "Jetzt ist es hell. Ich sollte Sie etwas fragen.",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Stimmt. Und jetzt weiß ich’s nicht mehr."
+      },
+      "Er lacht leise.",
+      {
+       "wer": "frank",
+       "text": "Doch. Ob ich noch wütend bin auf sie. Nein. Ich war vierzig Jahre wütend, da hab ich noch gar nicht gewusst, auf wen. Jetzt weiß ich’s, und da steht eine Frau mit nassen Schuhen. So geht das immer aus, Partner. Wenn man lang genug hinsieht, hat jeder nasse Schuhe."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Die Umschläge im Handschuhfach lass ich zu. Man muss auch mal wissen, was drinsteht, ohne nachzusehen."
+    },
+    {
+     "wer": "frank",
+     "text": "Schöne Stadt. Von hier oben sieht man gar nicht, dass sie Ohren hat."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "frank#2"
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    "Swantjes Stift ist in der Nacht leer geworden. Sie hat sich keinen neuen geben lassen."
+   ],
+   "themen": [
+    {
+     "id": "swantje_abschied12",
+     "frage": "Was machst du am Sonntag?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Jutta besuchen. Man darf eine Stunde. Ich bring Kuchen mit und schreib nicht mit."
+      },
+      "Sie schluckt.",
+      {
+       "wer": "swantje",
+       "text": "Sie hat gesagt, ich soll den Kassenbon aufheben. Ich glaub, das heißt, sie freut sich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Samstag, sechs Uhr, Nudeln. Es kommen elf. Ich hab vier Teller."
+    },
+    {
+     "wer": "swantje",
+     "text": "Siehst du die Zwerge da unten? Nein. Aber ich weiß, dass sie da stehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "swantje#2"
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    "Herr Petersen sieht die Sonne an, als hätte sie ihm die Hand gegeben."
+   ],
+   "themen": [
+    {
+     "id": "petersen_abschied12",
+     "frage": "Guten Morgen, Jonte.",
+     "zeilen": [
+      "Er bleibt ganz still stehen.",
+      {
+       "wer": "petersen",
+       "text": "Sagen Sie das bitte noch einmal. Nein. Lieber morgen. Dann habe ich etwas vor."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Ich habe heute Nacht gegen Herrn Wachsmuth verloren. Er hat mir eine Quittung gegeben."
+    },
+    {
+     "wer": "petersen",
+     "text": "Hier stehe ich gut. Da steht man nicht allein, auch wenn man allein steht."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "petersen#2"
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo hat die Mütze gerade gerückt und die Gondel gefegt. Auf dem Sitz liegt ein Kissen."
+   ],
+   "themen": [
+    {
+     "id": "enzo_abschied12",
+     "frage": "Bringst du sie alle hinunter?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Alle hundert! Immer einen nach dem anderen, und die Damen von Station drei zu zweit, die haben sich angefreundet. Hundertzwölf Sekunden, jedes Mal. Mittags bin ich fertig."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Dann fährt noch eine. Ganz langsam."
+      },
+      "Er sieht zu Marlies hinüber. Marlies sieht sehr genau auf den Fahrplan."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Vorsicht an der Kante, ragazzi. Es ist glatt, und ihr seid müde."
+    },
+    {
+     "wer": "enzo",
+     "text": "Schau, Licht! Von selbst! Und keiner hat’s angeschlossen."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "enzo#2"
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies steht vor dem Fahrplan der Seilbahn. Es gibt nur zwei Richtungen. Sie liest trotzdem beide."
+   ],
+   "themen": [
+    {
+     "id": "marlies_abschied12",
+     "frage": "Sie sehen müde aus, Marlies.",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich bin seit fünfundsechzig Jahren müde. Heute merke ich es nur."
+      },
+      "Sie zieht die Handschuhe an, einen nach dem anderen.",
+      {
+       "wer": "marlies",
+       "text": "In Vales Schrank stehen drei Dienstbücher, die alle mit demselben Satz aufhören. „Etwas fehlt.“ Ihres stelle ich daneben. Ich bin gespannt, womit es aufhört."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Um neun ist das Büro besetzt. Von wem, ist mir heute gleich."
+    },
+    {
+     "wer": "marlies",
+     "text": "Vergessen Sie Ihren Schal nicht. Er hängt an der Kamera."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "marlies#3"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hat die Mütze auf und die Tasche um. Er sieht aus wie jemand, der gleich losmuss und es sich noch einmal gemütlich macht."
+   ],
+   "themen": [
+    {
+     "id": "walter_abschied12",
+     "frage": "Du hast doch Feierabend.",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Hatte ich. Es war schön. Es war genau das, was ich mir vorgestellt hab."
+      },
+      "Er rückt den Riemen zurecht.",
+      {
+       "wer": "walter",
+       "text": "Jetzt ist sieben durch. Jetzt ist wieder heute."
+      }
+     ]
+    },
+    {
+     "id": "walter_runde12",
+     "frage": "Wo fangen wir an?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Unten. Man fängt immer unten an und arbeitet sich hoch. Und du nimmst die ungeraden Nummern. Die haben die netteren Hunde."
+      }
+     ],
+     "wenn": [
+      "g_ende_post"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Hör mal. Kein Umschlag in der Tasche. Klingt ganz anders beim Gehen."
+    },
+    {
+     "wer": "walter",
+     "text": "Bis Montag. Ich klingel zweimal, dann weißt du, dass ich es bin."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "walter#3"
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    "Rojda hat die Augen zu und das Mikrofon in der Luft. Es ist auf die Sonne gerichtet."
+   ],
+   "themen": [
+    {
+     "id": "rojda_abschied12",
+     "frage": "Bist du noch sauer auf sie?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Ja. Bis ungefähr Donnerstag. Donnerstag senden wir, da hab ich keine Zeit dafür."
+      },
+      "Sie hört noch einen Augenblick hin.",
+      {
+       "wer": "rojda",
+       "text": "Sie hat mich vorhin was gefragt. Ob ich am Donnerstag Kekse mitbringe oder sie. Das war die erste Frage, bei der sie die Antwort nicht schon wusste. Sie war ganz rot."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Man hört die wirklich. Ganz tief. Wie ein Klavier, auf dem keiner spielt."
+    },
+    {
+     "wer": "rojda",
+     "text": "Der Schneepflug wartet unten auf mich. Er hat gesagt, er will wissen, wie’s ausgegangen ist."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "rojda#2"
+  },
+  {
+   "person": "can",
+   "gruss": [
+    "Can trägt eine Spule unter dem Arm wie andere Leute ein Brot."
+   ],
+   "themen": [
+    {
+     "id": "can_abschied12",
+     "frage": "Was steht auf dem Etikett?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "„Heute.“ Neun Stunden, ungeschnitten. Man hört mich niesen, zweimal. Einmal ist mitten in Marcys schönstem Satz."
+      },
+      {
+       "wer": "ich",
+       "text": "Und?"
+      },
+      {
+       "wer": "can",
+       "text": "Ich hab sie gefragt, ob ich’s rausnehmen soll. Sie hat gesagt, untersteh dich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Ich schlaf jetzt bis Mittwoch. Weck mich, wenn was ist. Nein. Weck mich so."
+    },
+    {
+     "wer": "can",
+     "text": "Hast du mal gehört, wie Schnee klingt, wenn er schmilzt? Kommt gleich."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "can#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat Heddas zweite Decke um und die Glocke in der Hand. Er ist zum ersten Mal in seinem Leben die ganze Nacht aufgeblieben. Fast."
+   ],
+   "themen": [
+    {
+     "id": "milo_abschied12",
+     "frage": "Und, hast du heute alles gefragt?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Nee. Mir fällt immer noch was ein. Warum ist Schnee leise? Warum kriegen alte Leute kalte Hände? Warum hat das vorher keiner gemacht?"
+      },
+      {
+       "wer": "ich",
+       "text": "Was gemacht?"
+      },
+      {
+       "wer": "milo",
+       "text": "Na, gefragt."
+      },
+      "Du hast darauf keine Antwort. Er nickt, als wäre das in Ordnung."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich darf die Glocke behalten. Frau Hedda sagt, aber nur bis zum nächsten Mal."
+    },
+    {
+     "wer": "milo",
+     "text": "Ich bin überhaupt nicht müde. Ich mach nur kurz die Augen zu, damit sie nicht frieren."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Bei Tageslicht ist Marcy Ellison eine Frau mit müden Augen und einem Bleistift im Haar. Man würde ihr im Zug gern gegenübersitzen."
+   ],
+   "themen": [
+    {
+     "id": "marcy_abschied12",
+     "frage": "Haben Sie Angst vor Montag?",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Ja."
+      },
+      "Sie wartet, ob noch etwas kommt. Es kommt nichts.",
+      {
+       "wer": "marcy",
+       "text": "Das war schon der ganze Satz."
+      }
+     ]
+    },
+    {
+     "id": "marcy_warum12",
+     "frage": "Was haben Sie am meisten vermisst?",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Dass jemand fragt, wie es mir geht. Vierzig Jahre lang haben mir jede Nacht Tausende zugehört. Ich habe jedes Mal „Gute Nacht“ gesagt. Es hat nie einer geantwortet. Wie auch. Es ist ein Radio."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wie geht es Ihnen?"
+      },
+      "Sie denkt richtig darüber nach.",
+      {
+       "wer": "marcy",
+       "text": "Kalte Füße. Hunger. Und sehr gut."
+      }
+     ],
+     "wenn": [
+      "thema:marcy_abschied12"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Schreiben Sie bitte alles auf. Auch das, was ich lieber nicht gesagt hätte."
+    },
+    {
+     "wer": "marcy",
+     "text": "Ich frage Sie auch noch etwas. Irgendwann. Ich sammle noch."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "marcy#3"
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    "Hedda sitzt in der Sonne und hat die Augen zu. Sie lächelt in Richtung Tenor."
+   ],
+   "themen": [
+    {
+     "id": "hedda_abschied12",
+     "frage": "Was hören Sie jetzt?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Dass keiner gehen will. Sie reden alle vom Gehen, und keiner bewegt die Füße. Das ist das schönste Geräusch, das es gibt. Dafür gibt es kein Band."
+      },
+      "Sie macht ein Auge auf.",
+      {
+       "wer": "hedda",
+       "text": "Schreiben Sie Ihren Bericht, junger Mensch. Und lassen Sie nichts weg. Ich merke das."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Hundert ist gar nicht so alt. Es ist nur sehr oft Mittwoch gewesen."
+    },
+    {
+     "wer": "hedda",
+     "text": "Der Schnee tropft. In a-Moll. Man gewöhnt sich."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "id": "hedda#2"
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_paare12",
+   "art": "zuordnen",
+   "titel": "Wer hält mit wem?",
+   "text": [
+    "Such zu jedem jemanden, der die richtige Frage schon hat und sich nur nicht traut."
+   ],
+   "hilfen": [
+    "Beide haben jahrelang etwas hinaufgeschickt und nie erfahren, ob es ankommt.",
+    "Ein Arzt und ein Hausmeister haben denselben Beruf. Es kommt nur darauf an, was klopft."
+   ],
+   "geloest": [
+    "Merle verteilt die Wunderkerzen, immer eine für zwei. „Und wenn man nichts zu fragen weiß?“, fragt Herr Petersen. „Das war schon eine“, sagt Merle."
+   ],
+   "links": [
+    "Herr Wenk hat dreißig Jahre lang Post durch ein Rohr nach oben geschickt",
+    "Frau Nothnagel kann alles messen, nur kein Alter",
+    "Herr Habicht stimmt seit fünfzig Jahren Klaviere und spielt nie",
+    "Die Frau mit der roten Mütze hat neun Jahre keine Karten angefasst",
+    "Frau Doktor Yilmaz horcht den ganzen Tag, ob es irgendwo klopft",
+    "Rosi Sacht tippt mit zehn Fingern und ohne hinzusehen"
+   ],
+   "rechts": [
+    "Enzo. Er hat dreißig Jahre lang Kisten nach oben geschickt",
+    "Der Burgwart. Bei ihm ist alles fünfhundert Jahre alt",
+    "Frau Sommerfeld. Sie spielt jeden Tag und hört nie, was verstimmt ist",
+    "Herr Petersen. Er hat seit heute ein Kartenspiel in der Tasche und fragt jeden",
+    "Herr Kubin. Er macht dasselbe mit Heizkesseln",
+    "Can. Er tippt mit zwei Daumen und ohne nachzudenken"
+   ]
+  },
+  {
+   "id": "r_elsbeth12",
+   "art": "handgriff",
+   "titel": "Zwei Seiten, beidseitig",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a12_elsbeth"
+   ],
+   "szene": {
+    "titel": "Zwei Seiten, beidseitig",
+    "auftrag": "Lies langsam. Dreh jede Seite um.",
+    "handgriff": "wenden",
+    "grund": "leinen",
+    "karten": [
+     {
+      "farbe": "f6efdf",
+      "tinte": "3a4a6a",
+      "hand": 1,
+      "name": "Seite eins",
+      "vorn": "Lieber Walter,\nwenn du das liest,\nhast du Feierabend.\nIch hab auf die Uhr gesehen.\nDu kommst zu spät.",
+      "hinten": "Das ist gut. Dann haben sie\ndir einen Kuchen gebacken.\nHast du eine Rede gehalten?\nDu hast doch immer gesagt,\ndu kannst das nicht.",
+      "dazu": "„Aus Versehen“, sagt Walter. „Eine lange.“"
+     },
+     {
+      "farbe": "f6efdf",
+      "tinte": "3a4a6a",
+      "hand": 1,
+      "name": "Seite zwei",
+      "vorn": "Hundertzwölf Mal hast du\nbei mir geklingelt.\nIch hab immer gewusst,\nwas drinsteht.\nDu redest beim Schreiben mit.",
+      "hinten": "Ich hab mich trotzdem gefreut.\nHör nicht auf damit, Walter.\nIrgendwo sitzt immer eine\nam Fenster und wartet.\nDas Essen steht im Ofen. E.\nEr faltet die Blätter wieder zusammen, genau auf den alten Knick. „Ich hab ihr geschrieben: Ab morgen klingle ich nicht mehr“, sagt er. „Und sie schreibt: Hör nicht auf damit. Wir haben uns geantwortet. Wir haben’s bloß beide nicht gewusst.“",
+      "dazu": "Walter hat sehr lange nichts gesagt."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schrank12",
+   "art": "handgriff",
+   "titel": "In Schrank drei",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_seite12"
+   ],
+   "szene": {
+    "titel": "In Schrank drei",
+    "auftrag": "Such alles ab, was auf dem Tablett liegt.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "rahmen": "kiste",
+    "dinge": [
+     {
+      "was": "tasse",
+      "x": 20,
+      "y": 22,
+      "gross": 1.1,
+      "text": "Marlies’ alte Tasse. Am Rand ist noch ein Hauch Lippenstift. Es ist derselbe Ton wie heute."
+     },
+     {
+      "was": "foto",
+      "x": 78,
+      "y": 24,
+      "gross": 1.1,
+      "dreh": 6,
+      "text": "Ein Foto von Enzo auf einer Leiter. Er sieht nicht in die Kamera. Er sieht zu jemandem daneben."
+     },
+     {
+      "was": "bleistift",
+      "x": 60,
+      "y": 82,
+      "gross": 0.9,
+      "dreh": 24,
+      "text": "Ein Bleistift mit himmelblauem Lack. Angespitzt bis auf das letzte Drittel."
+     },
+     {
+      "was": "zettel",
+      "x": 48,
+      "y": 54,
+      "gross": 1.5,
+      "dreh": -6,
+      "lose": true,
+      "ueber": "kuvert12",
+      "text": "Ein Speiseplan der Kantine, letzter Januar neunzehnhunderteinundsechzig. Mittwoch gab es Linsen."
+     }
+    ],
+    "funde": [
+     {
+      "was": "umschlag",
+      "x": 48,
+      "y": 54,
+      "gross": 1.2,
+      "dreh": -3,
+      "id": "kuvert12",
+      "name": "Ein dicker Umschlag, noch versiegelt",
+      "text": "Das Papier ist viel älter als der Schrank. Das Siegel zeigt einen Kranich. „Seite zwei“, steht darauf, in einer Schrift aus einem anderen Jahrhundert."
+     },
+     {
+      "was": "karte",
+      "x": 22,
+      "y": 70,
+      "gross": 1.1,
+      "dreh": -8,
+      "id": "gretas_zettel12",
+      "name": "Eine Karte, getippt",
+      "text": "„Für Marlies. Sie hätte gefragt. G. F.“"
+     },
+     {
+      "was": "papiere",
+      "x": 80,
+      "y": 68,
+      "gross": 1.0,
+      "sicht": "lupe",
+      "id": "rand12",
+      "name": "Fünf winzige Zeilen",
+      "text": "Auf der Rückseite vom Umschlag, mit Bleistift, sehr klein: „Mir hat er gesagt: Es geht noch weiter. Ich habe nicht gefragt, wo. T. W.“"
+     }
+    ],
+    "ende": "Auf dem Tablett ist jetzt nichts mehr, was nicht umgedreht wurde."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_seite12",
+   "art": "handgriff",
+   "titel": "Die andere Hälfte der Urkunde",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a12_seite_zwei"
+   ],
+   "szene": {
+    "titel": "Die andere Hälfte der Urkunde",
+    "auftrag": "Drei Blätter. Dreh jedes um.",
+    "handgriff": "wenden",
+    "grund": "schreibtisch",
+    "karten": [
+     {
+      "farbe": "efe3c6",
+      "tinte": "2a2018",
+      "hand": 1,
+      "name": "An Miss Wren",
+      "vorn": "Sehr geehrte Miss Wren,\nSie haben Seite eins.\nEs gibt eine zweite.\nWenn Sie danach fragen,\nschicke ich sie sofort.",
+      "hinten": "Sie haben nicht gefragt.\nIch habe jeden Tag\nin den Kasten gesehen,\nneunzehn Jahre lang.\nA. Crane",
+      "dazu": "Hedda liest mit den Lippen mit. Bei „neunzehn“ hört sie auf."
+     },
+     {
+      "farbe": "efe3c6",
+      "tinte": "2a2018",
+      "hand": 1,
+      "name": "Seite zwei",
+      "vorn": "Und wir bewahren alles auf,\nbis jemand fragt.\nWer fragt,\nbekommt es ganz.",
+      "hinten": "Hat einer laut gefragt,\nso ist das Kontor geschlossen,\nund alles geht zurück.\nGegeben zu London, im Herbst",
+      "dazu": "Niemand sagt etwas. Im Studio tropft ein Kabel."
+     },
+     {
+      "farbe": "f3f3ec",
+      "tinte": "2f2f33",
+      "hand": -1,
+      "name": "Von Greta, dreißig Jahre später",
+      "vorn": "Ich habe den Umschlag\nin Miss Wrens Koffer gefunden.\nIch habe ihn gegen\ndas Licht gehalten.",
+      "hinten": "Dann wusste ich es,\nund habe weitergemacht.\nDreißig Jahre.\nBitte fragen Sie jemanden,\nwarum ich das getan habe.\nDie Schere liegt neben dem Umschlag. Sie hat ihn nicht einmal angekratzt.",
+      "dazu": "„Mich kann man es fragen“, sagt Hedda leise. „Weil es sonst umsonst gewesen wäre.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_namen12",
+   "art": "zuordnen",
+   "titel": "Sechs Namen",
+   "text": [
+    "Was stand auf der Hälfte, die niemand gelesen hat?"
+   ],
+   "hilfen": [
+    "Morgenroth war Professor und hat ein Buch geschrieben. Quast schrieb fürs Fernsehen.",
+    "Halm war Vorsitzender. Lucky hat über einen Polizisten geredet."
+   ],
+   "geloest": [
+    "Marcy liest jede Karte noch einmal, mit dem Finger. „Es waren lauter freundliche Sätze“, sagt sie. „Das habe ich gewusst. Jedes Mal. Das ist das Schlimmste, was ich über mich weiß.“"
+   ],
+   "links": [
+    "Edmund Ravensmoor",
+    "Albrecht Morgenroth",
+    "Viktor Lindqvist",
+    "Leopold Quast",
+    "Ray Delgado, den alle Lucky nannten",
+    "Siegfried Halm"
+   ],
+   "rechts": [
+    "Es war gelogen, er ist mein Sohn. Morgen gehört ihm alles.",
+    "Ein Name muss vom Titelblatt. Und zwar meiner.",
+    "Der Vertrag ist vernichtet. Sie ist frei.",
+    "Sie schreit nicht. Sie schweigt, und das ist lauter.",
+    "Seine Umschläge liegen noch zu im Handschuhfach. Der Mann ist sauber.",
+    "Nicht wieder Kasse. Vorsitz. Sie kann es besser."
+   ]
+  },
+  {
+   "id": "r_rechnung12",
+   "art": "schloss",
+   "titel": "Tonnen durch Menschen",
+   "text": [
+    "Vierhundert halbe Blätter wiegen ein Kilo. Tausend Kilo sind eine Tonne. Hier liegen einundvierzig Tonnen. In der Stadt wohnen zweiundachtzigtausend Menschen. Wenn jeder jeden Tag ein Blatt nach Hause bringt, wie viele Tage dauert es?"
+   ],
+   "hilfen": [
+    "Eine Tonne sind vierhunderttausend halbe Blätter. Nimm das einundvierzigmal.",
+    "Es sind gut sechzehn Millionen Blätter. Teil sie durch alle, die in der Stadt wohnen. Es geht glatt auf."
+   ],
+   "geloest": [
+    "„Zweihundert Tage“, sagt Frau Nothnagel. Sie zählt sie an den Regalbrettern ab. „Dann ist es der neunzehnte Juli. Nachmittags, gegen vier.“ Herr Wachsmuth trägt es sofort in ein Formular ein."
+   ],
+   "loesung": "200"
+  },
+  {
+   "id": "l_bank12",
+   "titel": "Der Rest von „Danach“",
+   "text": [
+    "Hedda hört den Schnee fallen. Sie wird dich also hören. Bleib trotzdem in Deckung, bis sie fertig geredet haben."
+   ],
+   "hilfen": [
+    "Die Kiste mit dem Feuerwerk, das Fernrohr und die Tanne geben Deckung."
+   ],
+   "geloest": [
+    "„Und jetzt kommen Sie her mit dem Tee“, sagt Hedda, ohne sich umzudrehen. „Sie haben zwei Tassen. Die linke ist voller.“ Du bekommst auch ein Stück Decke."
+   ],
+   "gibt": [
+    "a12_bank"
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "an_der_mastbank",
+    "leute": [
+     "hedda",
+     "marcy"
+    ],
+    "schwer": "leicht",
+    "ich": "vor_der_glastuer",
+    "saetze": [
+     {
+      "wer": "marcy",
+      "text": "Wie haben Sie geschlafen, Hedda?"
+     },
+     {
+      "wer": "hedda",
+      "text": "Gar nicht. Ich hatte Besuch."
+     },
+     {
+      "wer": "marcy",
+      "text": "Darf der noch ein bisschen bleiben?"
+     },
+     {
+      "wer": "hedda",
+      "text": "Das Zimmer neben mir ist frei. Es zieht, und man hört jeden Tenor."
+     },
+     {
+      "wer": "marcy",
+      "text": "Montags bin ich aber bei der Polizei."
+     },
+     {
+      "wer": "hedda",
+      "text": "Dann bist du mittags zurück. Und wenn nicht, komme ich und frage nach dir."
+     },
+     {
+      "wer": "marcy",
+      "text": "Haben Sie es je bereut? Dass Sie mich genommen haben?"
+     },
+     {
+      "wer": "hedda",
+      "text": "Jeden Mittwoch. Und jede Nacht habe ich das Radio angemacht."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "hedda",
+     "text": "Der Schnee knirscht, junger Mensch. Unter einem Reh klingt er anders."
+    },
+    "Marcy lacht. Du hast sie noch nie lachen hören. Es ist ein bisschen eingerostet."
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_null12",
+   "text": "Neun Sekunden. In der Mitte vom langen Tisch steht eine Glocke.",
+   "hilfen": [
+    "Jemand muss sie läuten. Alle sehen dich an."
+   ],
+   "fertig": [
+    "ereignis:null12"
+   ]
+  },
+  {
+   "id": "z_funken12",
+   "text": "Merle hat auf der Terrasse etwas Trockenes gefunden. Geh hinaus.",
+   "hilfen": [
+    "Durch das Foyer und dann durch die Glastür.",
+    "Sie steht an der Kiste mit dem Feuerwerk."
+   ],
+   "wenn": [
+    "ereignis:hundert12"
+   ],
+   "fertig": [
+    "raetsel:r_paare12"
+   ]
+  },
+  {
+   "id": "z_nie12",
+   "text": "Frag Fatma, Herrn Schneider und den Burgwart etwas, was du sie nie gefragt hast.",
+   "hilfen": [
+    "Alle drei stehen auf der Terrasse. Alle anderen haben auch Zeit."
+   ],
+   "wenn": [
+    "ereignis:aus12"
+   ],
+   "fertig": [
+    "thema:fatma_nie12",
+    "thema:schneider_nie12",
+    "thema:burgwart_nie12"
+   ]
+  },
+  {
+   "id": "z_walter12",
+   "text": "Walter fehlt. Er wollte um Mitternacht etwas aufmachen.",
+   "hilfen": [
+    "Er ist dahin gegangen, wo Sachen ankommen: in die Bergstation.",
+    "Er sitzt auf der Bank und schafft es nicht allein."
+   ],
+   "wenn": [
+    "ereignis:fehlt12"
+   ],
+   "fertig": [
+    "raetsel:r_elsbeth12"
+   ]
+  },
+  {
+   "id": "z_offen12",
+   "text": "Mach Walters Brief auf. Ganz vorsichtig.",
+   "hilfen": [
+    "Er sitzt auf der Bank in der Bergstation."
+   ],
+   "wenn": [
+    "ereignis:schere12"
+   ],
+   "fertig": [
+    "raetsel:r_elsbeth12"
+   ]
+  },
+  {
+   "id": "z_schrank12",
+   "text": "Marlies steht im Schreibzimmer vor Schrank drei. Geh zu ihr.",
+   "hilfen": [
+    "Vom Studio führt eine Tür ins Schreibzimmer.",
+    "Hilf ihr beim Aufschließen. Danach sieh dir an, was darin liegt."
+   ],
+   "wenn": [
+    "ereignis:drei12"
+   ],
+   "fertig": [
+    "raetsel:r_schrank12"
+   ]
+  },
+  {
+   "id": "z_seite12",
+   "text": "Mach Mr Cranes Umschlag auf.",
+   "hilfen": [
+    "Er liegt vor Schrank drei auf dem Tablett.",
+    "Die Schere darf noch einmal etwas aufmachen."
+   ],
+   "wenn": [
+    "ereignis:siegel12"
+   ],
+   "fertig": [
+    "raetsel:r_seite12"
+   ]
+  },
+  {
+   "id": "z_bitte12",
+   "text": "Marcy sitzt allein in der Regie und hört etwas ab.",
+   "hilfen": [
+    "Geh zu ihr und frag, was sie da hört."
+   ],
+   "wenn": [
+    "ereignis:muede12"
+   ],
+   "fertig": [
+    "ereignis:bitte12"
+   ]
+  },
+  {
+   "id": "z_rojda12",
+   "text": "Unten an der Seilbahn steht Rojda. Hol sie herauf.",
+   "hilfen": [
+    "Der Hebel ist in der Bergstation, bei Enzo."
+   ],
+   "wenn": [
+    "ereignis:sturm12"
+   ],
+   "fertig": [
+    "ereignis:rojda_da12"
+   ]
+  },
+  {
+   "id": "z_namen12",
+   "text": "Hilf Marcy, die Namen aufzuschreiben. Mit dem, was gefehlt hat.",
+   "hilfen": [
+    "In der Kabine liegen sechs leere Karten auf dem Tisch mit dem Mikrofon."
+   ],
+   "wenn": [
+    "ereignis:ganz12"
+   ],
+   "fertig": [
+    "ereignis:namen12"
+   ]
+  },
+  {
+   "id": "z_rat12",
+   "text": "Wie bringt man einundvierzig Tonnen zurück? Frag herum.",
+   "hilfen": [
+    "Walter, Merle und Rojda haben jeder einen Vorschlag.",
+    "Im Archiv steht ein Mann in einem grünen Mantel. Er hat seine zweite Hälfte schon."
+   ],
+   "wenn": [
+    "ereignis:tonnen12"
+   ],
+   "fertig": [
+    "thema:walter_post12",
+    "thema:merle_haus12",
+    "thema:rojda_radio12",
+    "thema:gast12_ganz12"
+   ]
+  },
+  {
+   "id": "z_rechnung12",
+   "text": "Rechne nach, ob eine ganze Stadt es schaffen kann.",
+   "hilfen": [
+    "Frau Nothnagels Rechnung steht im Archiv auf dem Boden, neben dem Lesetisch."
+   ],
+   "wenn": [
+    "ereignis:rechnung12"
+   ],
+   "fertig": [
+    "raetsel:r_rechnung12"
+   ]
+  },
+  {
+   "id": "z_ende12",
+   "text": "Entscheide. Leg Heddas Buch dahin, wo es weitergehen soll.",
+   "hilfen": [
+    "In Walters Tasche in der Bergstation: Die Detektei bringt alles nach Hause.",
+    "An den Empfang im Foyer: Das Haus wird geöffnet, und wer will, kommt herauf und fragt.",
+    "Neben das Mikrofon in der Kabine: Marcy und Rojda fragen jeden Donnerstag erst, ob jemand seine Hälfte haben will."
+   ],
+   "wenn": [
+    "ereignis:buch12"
+   ],
+   "fertig": [
+    "griff:tasche12.post12|griff:empfang12.haus12|griff:mikro12.radio12"
+   ]
+  },
+  {
+   "id": "z_drei12",
+   "text": "Milos Liste: Buch hundert, die Schere und die leere Zeile.",
+   "hilfen": [
+    "Hedda sitzt mit Buch hundert am langen Tisch in Studio eins.",
+    "Im Heizungsraum steht eine Werkbank mit einem Schleifstein. Danach gehört die Schere in die Vitrine im Archiv.",
+    "Die Urkunde liegt auf dem Lesetisch im Archiv. Milo passt darauf auf."
+   ],
+   "wenn": [
+    "ereignis:danach12"
+   ],
+   "fertig": [
+    "griff:buch100_12.auf100_12",
+    "griff:scherenbrett12.samt12",
+    "ereignis:zeile12"
+   ]
+  },
+  {
+   "id": "z_bank12",
+   "text": "Bring Hedda und Marcy den Tee. Sie sind draußen am Mast.",
+   "hilfen": [
+    "Durch die Glastür auf die Terrasse. Die Laterne neben der Tür ist ein guter Platz, um kurz stehen zu bleiben."
+   ],
+   "wenn": [
+    "ereignis:daemmer12"
+   ],
+   "fertig": [
+    "raetsel:l_bank12|griff:bank12.stoeren12"
+   ]
+  },
+  {
+   "id": "z_bericht12",
+   "text": "Schreib die letzte Seite in dein Dienstbuch. Und verabschiede dich, von wem du willst.",
+   "hilfen": [
+    "Der Bericht steht im Notizbuch. Du brauchst nichts mehr zu suchen, nur noch zu erinnern."
+   ],
+   "wenn": [
+    "ereignis:morgen12"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_sechs12",
+   "text": "In der Regie klingelt die sechste Leitung.",
+   "hilfen": [
+    "Durch das Foyer, durch Studio eins und durch die schmale Tür. Die Vermittlung steht rechts."
+   ],
+   "wenn": [
+    "ereignis:licht12"
+   ],
+   "fertig": [
+    "ereignis:klingel12"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "monitor_studio",
+   "zeilen": [
+    "Auf dem Bildschirm steht der lange Tisch. Neun Stühle, neun Papierhüte. Einer der Hüte bewegt sich. Darunter schläft jemand."
+   ]
+  },
+  {
+   "id": "monitor_aus",
+   "zeilen": [
+    "Der dunkle Bildschirm. Dein Spiegelbild sieht müde aus. Es sieht aber auch aus, als hätte es das Schlimmste hinter sich."
+   ]
+  },
+  {
+   "id": "baender_regie",
+   "zeilen": [
+    "In der leeren Reihe steht jetzt eine Spule. „Heute“, steht darauf. Die Tinte ist noch nicht trocken."
+   ]
+  },
+  {
+   "id": "uhr_regie",
+   "zeilen": [
+    "Sie geht richtig. Man muss sich erst daran gewöhnen."
+   ]
+  },
+  {
+   "id": "stuhl_leitungen",
+   "zeilen": [
+    "Die beiden Telefonbücher liegen noch da. Auf dem oberen steht mit Kinderschrift: „Angerufen: fast alle.“"
+   ]
+  },
+  {
+   "id": "kommode_kabine",
+   "zeilen": [
+    "Das kleine Radio läuft. Es spielt gerade, wie hundert Leute schlafen."
+   ]
+  },
+  {
+   "id": "tassentisch",
+   "zeilen": [
+    "Zwei Tassen. Beide leer. Das gab es an diesem Tisch noch nie."
+   ]
+  },
+  {
+   "id": "marcys_stuhl",
+   "zeilen": [
+    "Das Kissen ist noch warm. Darauf liegt eine rote Mütze mit einem Zettel: „Leihgabe. Klappstuhl vierzehn.“"
+   ]
+  },
+  {
+   "id": "briefkorb",
+   "zeilen": [
+    "Der Korb ist übergelaufen. Obenauf liegt eine Postkarte mit einem einzigen Wort. „Danke?“ Das Fragezeichen ist sehr klein."
+   ]
+  },
+  {
+   "id": "regal_briefe",
+   "zeilen": [
+    "Merles Zettel stecken jetzt an acht Stellen. „Abgeholt!“ Beim achten hat sie das Ausrufezeichen doppelt unterstrichen."
+   ]
+  },
+  {
+   "id": "regal_ausreden",
+   "zeilen": [
+    "„Entschuldige, ich konnte nicht kommen.“ Die andere Hälfte liegt daneben. „Ich wollte.“"
+   ]
+  },
+  {
+   "id": "regal_testamente",
+   "zeilen": [
+    "Das Wurstbrot ist weg. Die Gans sieht zur Seite."
+   ]
+  },
+  {
+   "id": "regal_rezepte",
+   "zeilen": [
+    "Fatma hat an einem halben Rezept hinten etwas ergänzt. „Backen. Zweihundert Grad. Man hätte es sich denken können.“"
+   ]
+  },
+  {
+   "id": "regal_leer",
+   "zeilen": [
+    "Die Gans ist aufgewacht. Auf dem Brett liegt jetzt ein Ei. Niemand weiß, wen man da fragt."
+   ]
+  },
+  {
+   "id": "insel_1",
+   "zeilen": [
+    "In Cranes Mappe steckt der Bleistift nicht mehr. Milo hat ihn. Er schreibt sehr gut."
+   ]
+  },
+  {
+   "id": "insel_2",
+   "zeilen": [
+    "Der Lavendel hat jetzt einen Zettel: „R. K. hat gefragt.“ Mehr steht nicht da. Mehr muss auch nicht."
+   ]
+  },
+  {
+   "id": "ueberseekoffer_greta",
+   "zeilen": [
+    "Der Koffer ist zu. Oben drauf liegt eine schwarze Mütze zum Trocknen."
+   ]
+  },
+  {
+   "id": "kalter_ofen",
+   "zeilen": [
+    "Vor dem Ofen steht eine Tasse. Der Burgwart wollte nicht unhöflich sein."
+   ]
+  },
+  {
+   "id": "stromaggregat",
+   "zeilen": [
+    "Es brummt immer noch. Es ist der Einzige im Haus, der heute Nacht keine Frage gestellt bekommen hat."
+   ]
+  },
+  {
+   "id": "kohlenkiste",
+   "zeilen": [
+    "Darin schlafen zwei Kinder aus der Lindenstraße, Kopf an Fuß. Jemand hat ihnen „Studio zwei“ an die Kiste geschrieben."
+   ]
+  },
+  {
+   "id": "tafel_9",
+   "zeilen": [
+    "Der Teller ist leer. Zwei Gabeln liegen darauf. Jemand hat das letzte Stück Kuchen geteilt."
+   ]
+  },
+  {
+   "id": "stuhl_eins",
+   "zeilen": [
+    "Das rosa Kissen hat jetzt einen Abdruck. Er ist sehr klein und sehr gerade."
+   ]
+  },
+  {
+   "id": "stuhl_neun",
+   "zeilen": [
+    "Papierhut Nummer neun hängt an der Lehne. Jemand hat hineingeschrieben: „Ab jetzt für den, der zu spät kommt.“"
+   ]
+  },
+  {
+   "id": "kamin_pappe",
+   "zeilen": [
+    "Drei Leute schlafen vor dem Pappkamin. Einer hat die Füße hineingestellt."
+   ]
+  },
+  {
+   "id": "ohrensessel_dover",
+   "zeilen": [
+    "Jetzt hat sich doch jemand getraut. Der Sitz hat eine Kuhle, und darin liegt Herrn Schneiders Mütze. Er behauptet, er habe die Federn geprüft."
+   ]
+  },
+  {
+   "id": "kamera_1",
+   "zeilen": [
+    "An der Kamera hängt ein Schal. Er kommt dir bekannt vor. Es ist deiner."
+   ]
+  },
+  {
+   "id": "geraeuschetisch",
+   "zeilen": [
+    "Das Donnerblech schläft. Bitte nicht anfassen. Du fasst es nicht an. Es donnert trotzdem ganz leise."
+   ]
+  },
+  {
+   "id": "pinnwand_studio",
+   "zeilen": [
+    "Unter den schwarzen Bildern hängt ein neues. Es zeigt nur Leute von hinten, die in den Himmel sehen. „Alle“, steht darunter."
+   ]
+  },
+  {
+   "id": "klavier",
+   "zeilen": [
+    "Die Handschuhe von Frau Sommerfeld liegen auf den Tasten. Es sieht aus, als spielten sie weiter."
+   ]
+  },
+  {
+   "id": "schrank_eins",
+   "zeilen": [
+    "Schreibpapier, sauber gestapelt. Auf dem obersten Blatt steht nichts. Das ist inzwischen eine gute Nachricht."
+   ]
+  },
+  {
+   "id": "sofa_neun",
+   "zeilen": [
+    "Vier Leute und eine Gans hätten Platz. Es schlafen fünf darauf."
+   ]
+  },
+  {
+   "id": "standspiegel_neun",
+   "zeilen": [
+    "Jemand hat mit Lippenstift etwas auf den Spiegel geschrieben: „Du siehst gut aus.“ Man muss schon davorstehen, damit es stimmt."
+   ]
+  },
+  {
+   "id": "tassen_neun",
+   "zeilen": [
+    "Neun Tassen am Bord. Heute Nacht wurden alle neun benutzt, zum ersten Mal seit dem Sendeschluss."
+   ]
+  },
+  {
+   "id": "seilrad",
+   "zeilen": [
+    "Das Eis ist ab. Herr Kubin hat es in einem Eimer gesammelt und beschriftet."
+   ]
+  },
+  {
+   "id": "frachtscheine",
+   "zeilen": [
+    "Ein neuer Schein hängt hinter dem Glas. „Eine Person, sehr aufgeregt, mit Kopfhörern.“ Gewicht: „Leichter als vorher.“"
+   ]
+  },
+  {
+   "id": "frachtwaage",
+   "zeilen": [
+    "Jemand hat ein halbes Blatt auf die Waage gelegt. Sie zeigt null. Darunter hängt ein Zettel: „Das täuscht.“"
+   ]
+  },
+  {
+   "id": "kuchen_foyer",
+   "zeilen": [
+    "Krümel. Und genau in der Mitte ein letztes ganzes Stück. Alle sind sehr höflich darum herumgegangen."
+   ]
+  },
+  {
+   "id": "vitrine_foyer",
+   "zeilen": [
+    "Zwischen den alten Eintrittskarten liegt eine neue. „Sitz: überall. Reihe: egal.“"
+   ]
+  },
+  {
+   "id": "mantelstange",
+   "zeilen": [
+    "Hundert Bügel, elf Mäntel. Die anderen liegen auf Leuten."
+   ]
+  },
+  {
+   "id": "gummibaum_foyer",
+   "zeilen": [
+    "Er trägt drei Papierschlangen und einen Schlips. Er hat offenbar am längsten durchgehalten."
+   ]
+  },
+  {
+   "id": "fernseher_foyer",
+   "zeilen": [
+    "Auf dem Bildschirm steht das alte Testbild. Zwei von Station drei sehen seit einer Stunde zu. „Gleich passiert was“, sagt der eine."
+   ]
+  },
+  {
+   "id": "feuerwerk",
+   "zeilen": [
+    "Neun nasse Kisten und eine leere Schachtel. „Reicht für alle“, hat jemand auf die Schachtel geschrieben. Es hat gestimmt."
+   ]
+  },
+  {
+   "id": "wegweiser_mast",
+   "zeilen": [
+    "„Nach Hause“, steht darauf. Seit heute zeigt er in zwei Richtungen."
+   ]
+  },
+  {
+   "id": "kamera_1_muenzfernrohr",
+   "zeilen": [
+    "Drei Fenster in der Lindenstraße, hell erleuchtet. In einem steht jemand und sieht mit einem Fernglas zurück."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "null12",
+   "zeilen": [
+    "Du läutest. Im selben Augenblick schlägt unten die Domglocke, und die Foyeruhr schlägt, und in vierzig Kilometern Umkreis schlägt alles, was schlagen kann. Zum ersten Mal ist kein Haus zu spät.",
+    "Draußen hört es auf zu schneien. Es war offenbar nur noch höflich.",
+    {
+     "wer": "kubin",
+     "text": "Auf die Sekunde."
+    },
+    "Dann sagt er lange nichts. Es ist die schönste Rede, die er je gehalten hat.",
+    "Alle fallen allen um den Hals. Herr Schneider gibt dreien die Hand und bringt es danach nicht mehr fertig, damit aufzuhören. Fatma hebt ihn ein Stück hoch.",
+    "Nur Marcy sitzt noch auf dem grünen Stuhl und hält sich an der Tasse fest.",
+    {
+     "wer": "marcy",
+     "text": "Es ist der erste Januar. Ich habe das sonst immer am Mittwoch gesagt."
+    },
+    {
+     "wer": "milo",
+     "text": "Und wie ist es in echt?"
+    },
+    {
+     "wer": "marcy",
+     "text": "Lauter."
+    }
+   ],
+   "wenn": [
+    "griff:glocke12.null_l12"
+   ],
+   "gibt": [
+    "a12_null"
+   ],
+   "titel": "Null",
+   "wetter": false,
+   "zu": "am_langen_tisch"
+  },
+  {
+   "id": "hundert12",
+   "zeilen": [
+    "Am Kopf des Tisches sitzt Hedda sehr gerade und horcht. Sie horcht in sich hinein, wie man in ein Haus horcht, in dem man gerade das Licht ausgemacht hat.",
+    {
+     "wer": "milo",
+     "text": "Frau Hedda? Sind Sie jetzt hundert?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Ich glaube, ja. Es knackt nirgends neu."
+    },
+    {
+     "wer": "marlies",
+     "text": "Hedda."
+    },
+    {
+     "wer": "hedda",
+     "text": "Pst. Sonst backt wieder jemand."
+    },
+    "Die Studiotür geht auf. Da steht Frau Brenner mit einem Kuchen, und auf dem Kuchen brennt eine einzige Kerze.",
+    {
+     "wer": "brenner",
+     "text": "Hundert haben nicht daraufgepasst. Da haben wir abgestimmt und eine genommen. Die erste."
+    },
+    "Station drei singt. Sie singt drei verschiedene Geburtstagslieder gleichzeitig, und bei „hoch“ treffen sie sich.",
+    "Hedda hört bis zum Schluss zu. Dann beugt sie sich vor und pustet. Es dauert ein wenig. Niemand hilft ihr.",
+    {
+     "wer": "hedda",
+     "text": "Der dritte Tenor war zu spät. Es hat mir gefallen."
+    }
+   ],
+   "wenn": [
+    "ereignis:null12"
+   ],
+   "titel": "Hundert",
+   "personen": {
+    "brenner": [
+     2.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "id": "kisten12",
+   "zeilen": [
+    {
+     "wer": "marcy",
+     "text": "Ihr Nachteulen, ich lasse jetzt alles an und gehe kurz vor die Tür. Dreht euch zu dem um, der neben euch steht. Fragt ihn etwas. Und dann seid bitte still, bis er fertig ist."
+    },
+    "Sie überlegt.",
+    {
+     "wer": "marcy",
+     "text": "Ich mache das auch zum ersten Mal."
+    }
+   ],
+   "wenn": [
+    "ereignis:hundert12"
+   ],
+   "titel": "Alle hinaus",
+   "personen": {
+    "merle": "am_feuerwerk",
+    "milo": [
+     35.5,
+     14.5
+    ],
+    "marcy": [
+     35.5,
+     11.5
+    ],
+    "wenk": [
+     33.5,
+     15.5
+    ],
+    "enzo": [
+     34.5,
+     15.5
+    ],
+    "nothnagel": [
+     36.5,
+     11.5
+    ],
+    "burgwart": [
+     37.5,
+     11.5
+    ],
+    "habicht": [
+     33.5,
+     18.5
+    ],
+    "sommerfeld": [
+     34.5,
+     18.5
+    ],
+    "gast11": [
+     36.5,
+     19.5
+    ],
+    "petersen": [
+     37.5,
+     19.5
+    ],
+    "yilmaz": [
+     34.5,
+     20.5
+    ],
+    "kubin": [
+     35.5,
+     20.5
+    ],
+    "rosi": [
+     37.5,
+     16.5
+    ],
+    "can": [
+     35.5,
+     16.5
+    ],
+    "fatma": [
+     33.5,
+     11.5
+    ],
+    "schneider": [
+     33.5,
+     16.5
+    ],
+    "frank": [
+     38.5,
+     14.5
+    ],
+    "swantje": [
+     38.5,
+     17.5
+    ],
+    "hedda": [
+     30.5,
+     20.5
+    ],
+    "marlies": [
+     29.5,
+     20.5
+    ],
+    "walter": "an_der_stationsbank"
+   }
+  },
+  {
+   "id": "funken12",
+   "zeilen": [
+    "Merle reißt ein einziges Streichholz an. Von da an geht das Licht von Hand zu Hand, einmal rund um die Terrasse.",
+    "Erst ist es sehr still. Dann fragt jemand etwas. Dann noch jemand. Es klingt wie Regen, der sich nicht sicher ist, und dann ist er es.",
+    {
+     "wer": "wenk",
+     "text": "Sagen Sie mal. Ist da oben eigentlich je einer rangegangen?"
+    },
+    {
+     "wer": "enzo",
+     "text": "Nie! Vierzig Jahre! Bei dir?"
+    },
+    {
+     "wer": "wenk",
+     "text": "Auch nicht!"
+    },
+    "Sie sehen sich an wie zwei Leute, die am selben Tag geboren sind.",
+    {
+     "wer": "nothnagel",
+     "text": "Wie alt sind Sie eigentlich?"
+    },
+    {
+     "wer": "burgwart",
+     "text": "Hm. Ich oder die Burg?"
+    },
+    "Frau Nothnagel klappt den Zirkel zu. „Das ist die beste Rückfrage seit Jahren“, sagt sie.",
+    {
+     "wer": "petersen",
+     "text": "Spielen Sie Karten? Sie müssen nicht. Ich habe nur welche dabei."
+    },
+    {
+     "wer": "gast11",
+     "text": "Ich mogle."
+    },
+    {
+     "wer": "petersen",
+     "text": "Oh. Ich merke so etwas immer erst im Bett."
+    },
+    "Die Frau mit der roten Mütze sieht ihn eine ganze Wunderkerze lang an.",
+    "Eine ist noch übrig. Merle hält sie dir hin.",
+    {
+     "wer": "merle",
+     "text": "Neunundvierzig Paare. Und du. Du hast allen einen Partner gesucht und dich vergessen. Wieder!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_paare12"
+   ],
+   "titel": "Fünfzig kleine Sterne",
+   "wahl": {
+    "frage": "Mit wem hältst du deine?",
+    "optionen": [
+     {
+      "id": "milo12",
+      "text": "Mit Milo.",
+      "zeilen": [
+       "Er hat die ganze Zeit neben dir gestanden und so getan, als interessiere ihn der Mast. Er greift ganz unten an den Draht, damit du auch Platz hast."
+      ],
+      "gibt": [
+       "g_funke_milo"
+      ]
+     },
+     {
+      "id": "fatma12",
+      "text": "Mit Fatma.",
+      "zeilen": [
+       "Sie kommt quer über die Terrasse, noch bevor du etwas gesagt hast. „Ich hab schon gedacht, du fragst den Mast“, sagt sie."
+      ],
+      "gibt": [
+       "g_funke_fatma"
+      ]
+     },
+     {
+      "id": "marcy12",
+      "text": "Mit Marcy.",
+      "zeilen": [
+       "Sie steht unter dem Mast, einen Schritt neben allen anderen. Als du ihr den Draht hinhältst, sieht sie erst hinter sich. Dort ist niemand. Du meinst wirklich sie."
+      ],
+      "gibt": [
+       "g_funke_marcy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gefragt12",
+   "zeilen": [
+    "Es zischt, und dann brennt er, euer kleiner Stern. Du holst Luft. Seit zehn Wochen fragst du Leute. Du kannst das inzwischen im Schlaf.",
+    "Aber die andere Hand am Draht ist schneller.",
+    "„Warum machst du das eigentlich?“",
+    "Du machst den Mund auf und wieder zu. Hundert Leute hast du gefragt, in acht Akten, in sechs Städten, in drei Jahrhunderten. Es hat dich nie jemand zurückgefragt. Du hast es nicht einmal gemerkt.",
+    "Die Wunderkerze ist noch halb da."
+   ],
+   "wenn": [
+    "wahl:funken12=milo12|wahl:funken12=fatma12|wahl:funken12=marcy12"
+   ],
+   "titel": "Und du?",
+   "wahl": {
+    "frage": "Was antwortest du?",
+    "optionen": [
+     {
+      "id": "neugier12",
+      "text": "„Weil ich es nicht aushalte, wenn etwas fehlt.“",
+      "zeilen": [
+       "Es ist heraus, bevor du es geprüft hast. Es stimmt. Du denkst an ein Puzzle aus deiner Kindheit, dem ein Stück Himmel fehlte. Du hast es damals selbst ausgeschnitten, aus der Zeitung. Es hat nicht gepasst. Du hast es trotzdem behalten."
+      ],
+      "gibt": [
+       "g_ich_neugier"
+      ]
+     },
+     {
+      "id": "jemand12",
+      "text": "„Weil es sonst keiner macht.“",
+      "zeilen": [
+       "„Das ist die Vorderseite“, sagt die Stimme neben dir. Du drehst den Satz um. Hinten steht: Weil einmal jemand mich hätte fragen sollen, und es war keiner da. Das hast du noch nie laut gesagt. Du sagst es jetzt."
+      ],
+      "gibt": [
+       "g_ich_jemand"
+      ]
+     },
+     {
+      "id": "allein12",
+      "text": "„Weil ich dann nicht allein am Tisch sitze.“",
+      "zeilen": [
+       "Du hast es als Witz gemeint. Unterwegs ist es etwas anderes geworden. Durch die Glastür sieht man den langen Tisch mit zehn Stühlen und jemanden, der gerade einen elften holt."
+      ],
+      "gibt": [
+       "g_ich_allein"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "aus12",
+   "zeilen": [
+    "Die Hand am Draht lässt nicht los, auch als nichts mehr brennt.",
+    "Niemand sagt „ach so“. Niemand sagt „interessant“. Es ist einfach eine Weile still, die gute Sorte.",
+    "Unten im Tal gehen überall kleine Lichter an, auf Balkonen, an Fenstern, auf der Brücke. Es sind immer zwei Schatten dabei."
+   ],
+   "wenn": [
+    "wahl:gefragt12=neugier12|wahl:gefragt12=jemand12|wahl:gefragt12=allein12"
+   ],
+   "gibt": [
+    "a12_ich"
+   ],
+   "titel": "Bis zum Draht"
+  },
+  {
+   "id": "fehlt12",
+   "zeilen": [
+    {
+     "wer": "brenner",
+     "text": "Achtundneunzig. Und Marcy ist neunundneunzig. Es fehlt eine Mütze."
+    },
+    "Merle sieht in die Schachtel. Ganz unten liegt noch eine Wunderkerze. Sie hat sich also doch verzählt. Oder jemand hat seine nicht abgeholt.",
+    {
+     "wer": "fatma",
+     "text": "Wo ist eigentlich Walter?"
+    }
+   ],
+   "wenn": [
+    "thema:fatma_nie12",
+    "thema:schneider_nie12",
+    "thema:burgwart_nie12"
+   ],
+   "titel": "Achtundneunzig"
+  },
+  {
+   "id": "schere12",
+   "zeilen": [
+    "Er dreht den Umschlag um. Er ist sehr sorgfältig zugeklebt, bis in die Ecken. Mit dem Finger würde man ihn zerreißen.",
+    "In deiner Manteltasche liegt etwas Kleines, Kaltes mit einem Vogelkopf.",
+    {
+     "wer": "ich",
+     "text": "Hedda hat gesagt: nie wieder."
+    },
+    {
+     "wer": "hedda",
+     "text": "Schneiden."
+    },
+    "Sie steht in der Tür zum Foyer. Niemand hat sie kommen hören. Sie ist hundert, und sie kann es noch.",
+    {
+     "wer": "hedda",
+     "text": "Ich habe Schneiden gemeint. Das da ist Aufmachen. Es ist dieselbe Bewegung. Aber hinterher ist mehr da und nicht weniger."
+    }
+   ],
+   "wenn": [
+    "m_walter12"
+   ],
+   "titel": "Auf und nicht ab",
+   "personen": {
+    "hedda": "stationsmitte"
+   }
+  },
+  {
+   "id": "offen12",
+   "zeilen": [
+    "Er zieht etwas aus der Jacke. Es ist sein alter Datumsstempel. Er steht noch immer auf seinem letzten Tag.",
+    "Walter legt den Daumen an das Rädchen. Es klemmt. Dann macht es klack, klack, klack, neun Jahre lang.",
+    {
+     "wer": "walter",
+     "text": "Erster Januar."
+    },
+    "Er haucht darauf und drückt den Stempel auf seinen eigenen Handrücken.",
+    {
+     "wer": "walter",
+     "text": "So. Und jetzt hab ich Feierabend."
+    },
+    {
+     "wer": "hedda",
+     "text": "Bis wann?"
+    },
+    {
+     "wer": "walter",
+     "text": "Bis morgen früh um sieben."
+    },
+    {
+     "wer": "fatma",
+     "text": "Du hast deine Wunderkerze nicht abgeholt."
+    },
+    "Sie steht in der Tür und hält sie ihm hin. Sie hat selbst keine mehr. Es ist also eine für zwei."
+   ],
+   "wenn": [
+    "raetsel:r_elsbeth12"
+   ],
+   "titel": "Der Stempel",
+   "personen": {
+    "fatma": [
+     8.5,
+     18.5
+    ]
+   }
+  },
+  {
+   "id": "drei12",
+   "zeilen": [
+    "Marlies kommt durch das Foyer. Sie geht schneller, als man mit einundneunzig geht. In der Hand hält sie einen kleinen Schlüssel aus Messing.",
+    {
+     "wer": "marlies",
+     "text": "Da war noch etwas. Ich habe es den ganzen Abend vor mir hergeschoben. Man darf auch einmal Angst vor einem Möbelstück haben."
+    },
+    "Auf dem Schlüssel steht eine Drei. Im November hat er ein Fach unter ihrer Schreibmaschine geöffnet. Alle dachten, damit wäre er fertig.",
+    {
+     "wer": "marlies",
+     "text": "Jede von uns hatte eine Maschine und einen Schrank. Dieselbe Nummer, derselbe Schlüssel. Meiner war auf einmal fort, in der Woche, in der ich gegangen bin."
+    },
+    {
+     "wer": "hedda",
+     "text": "Schrank drei ist seit fünfundsechzig Jahren zu."
+    },
+    {
+     "wer": "marlies",
+     "text": "Weißt du, was darin ist?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Nein. Ich habe manchmal dagegengeklopft. Es klang nach Mantel."
+    }
+   ],
+   "wenn": [
+    "ereignis:offen12"
+   ],
+   "titel": "Noch eine Sache",
+   "personen": {
+    "marlies": [
+     23.5,
+     9.5
+    ],
+    "rosi": "an_maschine_sechs",
+    "hedda": [
+     18.5,
+     9.5
+    ],
+    "marcy": "an_schrank_eins",
+    "milo": "an_maschine_drei"
+   }
+  },
+  {
+   "id": "auf12",
+   "zeilen": [
+    "Die Tür geht auf. Es riecht nach Farbband, nach Puder und nach einem Winter, in dem alle jung waren.",
+    {
+     "wer": "marlies",
+     "text": "Mein Mantel!"
+    },
+    "Er ist hellblau und sehr schmal. Er hängt da, als wäre jemand nur kurz zum Mittagessen gegangen.",
+    {
+     "wer": "hedda",
+     "text": "Sag ich doch."
+    },
+    "Darunter steht ein Tablett aus der Kantine. Darauf liegt, was Marlies nicht dort hingelegt hat."
+   ],
+   "wenn": [
+    "m_schrank12"
+   ],
+   "titel": "Fünfundsechzig Jahre Luft"
+  },
+  {
+   "id": "siegel12",
+   "zeilen": [
+    "Alle stehen um das Tablett herum, und keiner fasst es an.",
+    {
+     "wer": "merle",
+     "text": "Das ist das Siegel von Ravensmoor. Der Anwalt. Der sechste Stuhl!"
+    },
+    {
+     "wer": "milo",
+     "text": "Mr Crane."
+    },
+    {
+     "wer": "fatma",
+     "text": "Seite zwei wovon?"
+    },
+    "Dann sehen alle zum langen Tisch hinüber. Dort liegt die Urkunde, neun Stücke Kante an Kante. „Wir lügen nie. Wir schneiden nur.“ Fünf Unterschriften und eine leere Zeile.",
+    "Hedda ist blass geworden. Man sieht es, obwohl sie immer blass ist.",
+    {
+     "wer": "hedda",
+     "text": "Es gab eine Seite zwei?"
+    },
+    {
+     "wer": "marcy",
+     "text": "Sie haben mir nur eine gegeben."
+    },
+    {
+     "wer": "hedda",
+     "text": "Ich habe nur eine bekommen."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_schrank12"
+   ],
+   "titel": "Seite zwei",
+   "personen": {
+    "merle": [
+     20.5,
+     9.5
+    ],
+    "fatma": [
+     20.5,
+     11.5
+    ],
+    "frank": [
+     18.5,
+     12.5
+    ],
+    "wachsmuth": [
+     21.5,
+     14.5
+    ]
+   }
+  },
+  {
+   "id": "halb12",
+   "zeilen": [
+    "Marcy hat sich auf den Boden gesetzt, mitten ins Schreibzimmer, mit dem Rücken an Schrank eins.",
+    {
+     "wer": "marcy",
+     "text": "Wir haben es selbst getan."
+    },
+    "Sie sagt es sehr langsam. Man sieht zu, wie es ankommt.",
+    {
+     "wer": "marcy",
+     "text": "Seit über hundertdreißig Jahren legen wir Leuten ein halbes Blatt hin und warten, ob einer fragt. Und wir hatten selbst nur ein halbes. Und wir haben nicht gefragt."
+    },
+    "Erst ist es ganz still. Dann fängt Hedda an zu lachen. Es ist ein kleines, trockenes Lachen, und es knackt darin. Marlies lacht mit. Dann Rosi.",
+    "Frank lacht nicht.",
+    {
+     "wer": "frank",
+     "text": "Macht’s das besser?"
+    },
+    "Es hört so schnell auf, wie es angefangen hat.",
+    {
+     "wer": "hedda",
+     "text": "Nein. Es macht es nicht besser. Es macht es nur so überflüssig."
+    },
+    {
+     "wer": "milo",
+     "text": "Darf ich was sagen? Da steht: Hat einer laut gefragt, ist es zu. Dann ist es doch schon zu!"
+    },
+    "Herr Wachsmuth steht in der Tür und blättert im Sendeprotokoll.",
+    {
+     "wer": "wachsmuth",
+     "text": "Zwanzig vor zwölf. Hier: Es wurde laut gefragt. Zeugen: hundert."
+    },
+    "Marcy sieht auf die Uhr. Dann sieht sie dich an.",
+    {
+     "wer": "marcy",
+     "text": "Dann bin ich seit über einer Stunde ohne Arbeit."
+    },
+    "Sie wartet, ob es wehtut. Es dauert ein wenig.",
+    {
+     "wer": "marcy",
+     "text": "Darf ich aufstehen?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Das hast du mich noch nie gefragt."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_seite12"
+   ],
+   "titel": "Ein halbes Blatt",
+   "zu": [
+    21.5,
+    12.5
+   ],
+   "personen": {
+    "marcy": "am_regiepult",
+    "can": "an_der_tonbandmaschine",
+    "milo": "ganz_hinten",
+    "marlies": "in_reihe_eins"
+   }
+  },
+  {
+   "id": "muede12",
+   "zeilen": [
+    "Im Foyer schlafen die Ersten. Sie schlafen auf Klappstühlen, auf Mänteln, auf Schultern, die sie gestern noch nicht kannten. Frau Brenner geht herum und deckt alle zu, auch die, die noch wach sind.",
+    "Das rote Licht über der Studiotür brennt noch. Man hört im ganzen Land, wie hundert Leute atmen. Es haben erstaunlich wenige abgeschaltet.",
+    "Durch die offene Tür siehst du in die Regie. Marcy sitzt allein am Pult. Sie hat Kopfhörer auf, und sie spult immer wieder dieselbe Stelle zurück."
+   ],
+   "wenn": [
+    "ereignis:halb12"
+   ],
+   "titel": "Halb zwei"
+  },
+  {
+   "id": "bitte12",
+   "zeilen": [
+    "Marcy legt den Kopfhörer hin. Dann dreht sie sich mit dem Stuhl zu dir um und streckt die Hand aus. Es ist eine ganz ruhige Hand.",
+    {
+     "wer": "marcy",
+     "text": "Würden Sie mir bitte noch einmal die Schere geben? Nur ganz kurz. Es ist für Rojda."
+    },
+    "Es ist die höflichste Bitte, die du je gehört hast. Es ist auch eine freundliche. Es würde nie jemand merken.",
+    "In deiner Manteltasche liegt ein Blatt, und auf der Rückseite steht: „Auch mir nicht, wenn ich bitte.“"
+   ],
+   "wenn": [
+    "m_bitte12"
+   ],
+   "titel": "Sehr höflich",
+   "wahl": {
+    "frage": "Was sagst du?",
+    "optionen": [
+     {
+      "id": "nein12",
+      "text": "„Nein.“",
+      "zeilen": [
+       "Ihre Hand bleibt noch einen Augenblick in der Luft. Dann macht sie sie zu und legt sie in den Schoß. „Danke“, sagt sie. Ihre Stimme ist ein wenig rau. „Ich wollte wissen, ob es hält.“"
+      ],
+      "gibt": [
+       "g_schere_nein"
+      ]
+     },
+     {
+      "id": "fuer_wen12",
+      "text": "„Für wen wäre der Schnitt?“",
+      "zeilen": [
+       "„Für Rojda“, sagt sie sofort. Du wartest. Das Band dreht sich. „Für mich“, sagt sie nach einer Weile. „Es ist immer für einen selbst. Man sagt nur jedes Mal einen anderen Namen dazu.“ Sie zieht die Hand zurück."
+      ],
+      "gibt": [
+       "g_schere_warum"
+      ]
+     },
+     {
+      "id": "frag_sie12",
+      "text": "„Fragen Sie Rojda doch, ob sie das will.“",
+      "zeilen": [
+       "Marcy sieht das Telefon an, als hätte es eben erst jemand erfunden. „Daran habe ich nicht gedacht“, sagt sie. „In vierzig Jahren. Kein einziges Mal.“ Ihre Hand liegt auf einmal nicht mehr da, sondern am Hörer."
+      ],
+      "gibt": [
+       "g_schere_rojda"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sturm12",
+   "zeilen": [
+    "In der Bergstation läutet es. Zweimal. Dann noch zweimal. Dann hört es gar nicht mehr auf.",
+    {
+     "wer": "enzo",
+     "text": "Ja, ja, ja! Wer klingelt denn um zwei Uhr nachts Sturm?"
+    },
+    "Aus dem Hörer an der Hebelbank kommt eine sehr wache Stimme. Sie ist so laut, dass man sie bis in die Regie hört.",
+    {
+     "wer": "rojda",
+     "text": "Hier ist Rojda! Ich steh unten! Ich hab’s jetzt zu Ende gedacht!"
+    }
+   ],
+   "wenn": [
+    "wahl:bitte12=nein12|wahl:bitte12=fuer_wen12|wahl:bitte12=frag_sie12"
+   ],
+   "titel": "Zweimal, und dann noch oft",
+   "personen": {
+    "enzo": "an_der_hebelbank",
+    "walter": "an_den_frachtscheinen",
+    "fatma": "in_reihe_zwei_foyer",
+    "hedda": "an_den_leitungen"
+   }
+  },
+  {
+   "id": "rojda_da12",
+   "zeilen": [
+    "Die Gondel rumst an die Rampe. Heraus springt eine junge Frau mit Schnee auf den Kopfhörern. Sie redet schon.",
+    {
+     "wer": "rojda",
+     "text": "Ich hab den Sender auf Dauerbetrieb gestellt. Dann hab ich einen Schneepflug angehalten. Der Fahrer hört uns jede Nacht. Er hat gesagt, wenn ich den Satz nicht zu Ende bringe, fährt er mich persönlich wieder zurück."
+    },
+    "Sie sieht sich um.",
+    {
+     "wer": "rojda",
+     "text": "Wo ist sie?"
+    },
+    "Marcy steht in der Tür zum Foyer. Bis hierher war es eine Stimme. Jetzt ist es ein ganzer Mensch."
+   ],
+   "wenn": [
+    "griff:hebel12.auf12"
+   ],
+   "titel": "Vierzig Minuten Schneepflug",
+   "zu": "an_der_gondel",
+   "personen": {
+    "rojda": [
+     6.5,
+     18.5
+    ],
+    "marcy": [
+     9.5,
+     18.5
+    ]
+   }
+  },
+  {
+   "id": "satz12",
+   "zeilen": [
+    "Rojda macht drei Schritte und bleibt stehen. Auf einmal ist es nicht mehr so leicht wie im Schneepflug.",
+    "Marcy hilft ihr nicht. Sie sagt nicht „schon gut“. Sie wartet, und man sieht, wie schwer ihr das fällt.",
+    {
+     "wer": "rojda",
+     "text": "Warum hast du mich nicht einfach gefragt?"
+    },
+    "Es ist heraus. Der ganze Satz. Er ist gar nicht so lang.",
+    {
+     "wer": "marcy",
+     "text": "Weil Sie ja gesagt hätten."
+    },
+    {
+     "wer": "rojda",
+     "text": "Klar hätt ich ja gesagt!"
+    },
+    {
+     "wer": "marcy",
+     "text": "Und dann hätten Sie gewusst, was auf dem Zettel steht. Und hätten ihn trotzdem hingelegt, für mich. Dann wären Sie wie ich geworden. Sie haben so ein gutes Ohr. Ich wollte nicht, dass Sie lernen wegzuhören."
+    },
+    "Rojda wischt sich mit dem Handschuh über die Nase.",
+    {
+     "wer": "rojda",
+     "text": "Das ist der dümmste nette Satz, den ich je gehört hab. Jemand hat geweint wegen dem Zettel. Merle hat gedacht, die Polizei kommt. Der Burgwart hätte sterben können!"
+    },
+    {
+     "wer": "marcy",
+     "text": "Ja."
+    },
+    {
+     "wer": "rojda",
+     "text": "Ich bin sauer."
+    },
+    {
+     "wer": "marcy",
+     "text": "Ja."
+    },
+    {
+     "wer": "rojda",
+     "text": "Und du sagst jetzt nicht, dass es dir leidtut, damit ich aufhör."
+    },
+    "Marcy macht den Mund wieder zu. Genau das hatte sie vor.",
+    "Es dauert ungefähr so lange, wie eine Wunderkerze brennt.",
+    {
+     "wer": "rojda",
+     "text": "So. Jetzt kannst du."
+    },
+    {
+     "wer": "marcy",
+     "text": "Es tut mir leid, Rojda. Nicht, weil Sie sauer sind. Weil es stimmt."
+    },
+    {
+     "wer": "rojda",
+     "text": "Und siez mich nicht dauernd! Das macht einen ja wahnsinnig!"
+    },
+    {
+     "wer": "marcy",
+     "text": "Darf ich …"
+    },
+    {
+     "wer": "rojda",
+     "text": "Ja!"
+    },
+    {
+     "wer": "marcy",
+     "text": "Danke, dass du gekommen bist."
+    }
+   ],
+   "wenn": [
+    "ereignis:rojda_da12"
+   ],
+   "gibt": [
+    "a12_rojda"
+   ],
+   "titel": "Warum hast du mich nicht einfach"
+  },
+  {
+   "id": "ganz12",
+   "zeilen": [
+    "Aus der Tasche ihrer Strickjacke zieht Marcy eine Karte. Darauf steht „Ganz“, durchgestrichen. Sie nimmt den Bleistift und schreibt es noch einmal daneben.",
+    {
+     "wer": "rojda",
+     "text": "Du sammelst das?"
+    },
+    {
+     "wer": "marcy",
+     "text": "Seit gestern."
+    },
+    "Dann wird sie ernst. Es ist kein Radioernst. Es ist der andere.",
+    {
+     "wer": "marcy",
+     "text": "Es fehlen noch welche. Ich habe heute acht Geschichten erzählt. Und in keiner habe ich gesagt, wer gestorben ist. Es ist niemandem aufgefallen. Mir schon."
+    },
+    "Sie sieht dich an.",
+    {
+     "wer": "marcy",
+     "text": "Würden Sie mir helfen? Ich möchte nichts weglassen. Ich traue mir damit noch nicht allein."
+    }
+   ],
+   "wenn": [
+    "ereignis:satz12"
+   ],
+   "titel": "Die siebte Karte",
+   "personen": {
+    "marcy": "hinter_dem_mikrofon",
+    "rojda": "an_den_baendern",
+    "can": "am_foyerpult",
+    "swantje": "am_glas_innen"
+   }
+  },
+  {
+   "id": "namen12",
+   "zeilen": [
+    "Das rote Licht brennt. Marcy zieht das Mikrofon heran. Sie räuspert sich nicht.",
+    {
+     "wer": "marcy",
+     "text": "Hier ist noch einmal Marcy Ellison. Ich habe etwas vergessen. Nein. Ich habe es weggelassen."
+    },
+    "Sie liest die Namen. Sie liest sie ohne Musik und ohne Pause dazwischen, in der man hätte schlucken können. Nach jedem Namen liest sie die Zeile, die gefehlt hat.",
+    {
+     "wer": "marcy",
+     "text": "Edmund Ravensmoor. Albrecht Morgenroth. Viktor Lindqvist. Leopold Quast. Ray Delgado."
+    },
+    "Bei der letzten Karte hält sie an.",
+    {
+     "wer": "marcy",
+     "text": "Siegfried Halm. Das war im August. Das war ich."
+    },
+    {
+     "wer": "marcy",
+     "text": "Die Hand war eine andere. Das halbe Blatt war von mir. Ich habe immer gesagt: Schuld haben die, die nicht fragen. Das stimmt nicht. Man darf niemandem eine Hälfte hinlegen und so tun, als wäre es eine Prüfung."
+    },
+    "Im Glas spiegelt sich Swantje. Sie steht neben dir und hält ihren leeren Stift mit beiden Händen fest.",
+    {
+     "wer": "swantje",
+     "text": "Ich hab das Blatt hingelegt. Für ein Rätsel. Ich hab gedacht, es ist ein Rätsel!"
+    },
+    {
+     "wer": "marcy",
+     "text": "Ich weiß. Das ist auch meins. Bitte geben Sie es mir zurück."
+    },
+    "An der Vermittlung leuchtet das Lämpchen von Leitung Seidel. Es ist zwanzig nach zwei, und Jutta schläft nicht.",
+    {
+     "wer": "jutta",
+     "text": "Ich habe eine Frage. Wenn ich im August bei Ihnen angerufen hätte. Hätten Sie es mir gesagt?"
+    },
+    {
+     "wer": "marcy",
+     "text": "Ja. Sofort."
+    },
+    {
+     "wer": "jutta",
+     "text": "Dann hätte ich fragen müssen."
+    },
+    {
+     "wer": "marcy",
+     "text": "Nein. Ich hätte es nicht hinlegen dürfen."
+    },
+    "Man hört, wie Jutta etwas aufschreibt. Es dauert. Sie macht zwei Spalten.",
+    {
+     "wer": "jutta",
+     "text": "Beides. Ich buche es auf beide."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_namen12"
+   ],
+   "gibt": [
+    "a12_namen"
+   ],
+   "titel": "Zwanzig nach zwei",
+   "zu": "am_glas_innen"
+  },
+  {
+   "id": "sechste12",
+   "zeilen": [
+    "Marcy kommt aus der Kabine. Sie geht an dir vorbei zur Vermittlung. Fünf Leitungen haben Schilder, die sechste nicht. „Frei. Für jemanden, der fragt.“",
+    {
+     "wer": "marcy",
+     "text": "Die war für Sie. Ich glaube, ich brauche sie zuerst."
+    },
+    "Sie wählt selbst. Es sind drei Ziffern.",
+    {
+     "wer": "wache12",
+     "text": "Polizei, Nachtdienst."
+    },
+    {
+     "wer": "marcy",
+     "text": "Guten Abend. Mein Name ist Marcy Ellison. Ich möchte eine Aussage machen."
+    },
+    "Am anderen Ende wird ein Radio leiser gedreht.",
+    {
+     "wer": "wache12",
+     "text": "Ich weiß, wer Sie sind. Wir hören seit elf zu, die ganze Wache. Der Kollege hat geweint. Schreiben Sie das nicht auf."
+    },
+    {
+     "wer": "marcy",
+     "text": "Soll ich gleich kommen?"
+    },
+    {
+     "wer": "wache12",
+     "text": "Die Straße ist zu. Und es ist Neujahr. Kommen Sie am Montag um neun. Eine ganze Aussage, haben Sie gesagt?"
+    },
+    {
+     "wer": "marcy",
+     "text": "Ja. Eine ganze."
+    },
+    {
+     "wer": "wache12",
+     "text": "Dann bringen Sie sich ein Brot mit. Das dauert."
+    },
+    "Marcy legt auf. Sie sieht aus wie jemand, der gerade einen Zahnarzttermin bekommen hat und zum ersten Mal froh darüber ist.",
+    {
+     "wer": "marcy",
+     "text": "Montag. Ich habe noch nie einen Montag gehabt, der für mich war."
+    }
+   ],
+   "wenn": [
+    "ereignis:namen12"
+   ],
+   "titel": "Die sechste Leitung",
+   "personen": {
+    "marcy": [
+     22.5,
+     5.5
+    ],
+    "hedda": [
+     27.5,
+     5.5
+    ],
+    "walter": [
+     20.5,
+     2.5
+    ],
+    "merle": [
+     22.5,
+     2.5
+    ],
+    "rojda": [
+     21.5,
+     4.5
+    ],
+    "gast12": "an_den_buendeln",
+    "swantje": [
+     29.5,
+     2.5
+    ],
+    "fatma": [
+     25.5,
+     2.5
+    ],
+    "burgwart": [
+     29.5,
+     5.5
+    ],
+    "nothnagel": [
+     24.5,
+     5.5
+    ],
+    "wachsmuth": [
+     23.5,
+     2.5
+    ],
+    "schneider": [
+     18.5,
+     2.5
+    ],
+    "petersen": [
+     18.5,
+     5.5
+    ],
+    "can": "am_regiepult",
+    "milo": "in_reihe_eins",
+    "marlies": "ganz_hinten",
+    "frank": "am_kuchen_foyer",
+    "rosi": "hinten_links",
+    "enzo": "an_der_gondel",
+    "wenk": "an_den_frachtscheinen"
+   }
+  },
+  {
+   "id": "tonnen12",
+   "zeilen": [
+    "Um drei Uhr früh stehen sie alle im Archiv, die noch stehen können. Zwischen den Regalen sieht jeder klein aus, sogar der Burgwart.",
+    {
+     "wer": "merle",
+     "text": "Da steht es. „Und alles geht zurück.“ Alles! Das sind einundvierzig Tonnen!"
+    },
+    {
+     "wer": "swantje",
+     "text": "Und wenn wir’s einfach verbrennen? Dann tut es keinem mehr weh."
+    },
+    "Sie sieht dabei niemanden an. Im Nebenraum steht ein großer kalter Ofen. Einen Augenblick lang ist er sehr still.",
+    {
+     "wer": "walter",
+     "text": "Fremde Post?"
+    },
+    "Mehr sagt er nicht. Swantje wird rot und nimmt es zurück, mit beiden Händen, wie etwas Heißes.",
+    {
+     "wer": "hedda",
+     "text": "Hundert Jahre lang hat immer nur eine entschieden, wer was erfährt. Ich möchte nicht, dass es heute Nacht schon wieder nur einer tut."
+    },
+    "Sie dreht sich zu dir.",
+    {
+     "wer": "hedda",
+     "text": "Fragen Sie erst. Dann entscheiden Sie."
+    }
+   ],
+   "wenn": [
+    "ereignis:sechste12"
+   ],
+   "gibt": [
+    "f_ofen12"
+   ],
+   "titel": "„… und alles geht zurück“",
+   "zu": "archivmitte"
+  },
+  {
+   "id": "rechnung12",
+   "zeilen": [
+    {
+     "wer": "schneider",
+     "text": "Und wie lange soll das dauern, wenn ich fragen darf? Bis ich zweihundert bin?"
+    },
+    "Frau Nothnagel hat schon die Schuhe ausgezogen und rechnet mit Kreide auf dem Fußboden. Herr Wachsmuth hält ihr die Lampe.",
+    {
+     "wer": "nothnagel",
+     "text": "Ein Mensch allein, ein Blatt am Tag? Vierundvierzigtausend Jahre. Ohne Urlaub."
+    },
+    "Es wird sehr still.",
+    {
+     "wer": "petersen",
+     "text": "Und wenn es nicht einer allein macht?"
+    }
+   ],
+   "wenn": [
+    "thema:walter_post12",
+    "thema:merle_haus12",
+    "thema:rojda_radio12",
+    "thema:gast12_ganz12"
+   ],
+   "titel": "Ist das überhaupt zu schaffen?"
+  },
+  {
+   "id": "buch12",
+   "zeilen": [
+    "Hedda nimmt ein Buch vom Wäschewagen. Es ist das erste, in dem etwas steht. Sie hält es dir hin, mit beiden Händen, weil es schwer ist und weil man das so macht.",
+    {
+     "wer": "hedda",
+     "text": "Was. Wem. Wo. Es fängt mit Rosi an, und Rosi ist schon erledigt. Legen Sie es dahin, wo es weitergehen soll."
+    },
+    {
+     "wer": "walter",
+     "text": "Meine Tasche steht in der Bergstation. Sie ist leer."
+    },
+    {
+     "wer": "merle",
+     "text": "Am Empfang im Foyer liegt schon ein Gästebuch. Da passt noch eins daneben."
+    },
+    {
+     "wer": "rojda",
+     "text": "Und neben dem Mikro ist auch noch Platz."
+    },
+    "Sie sagen es alle drei, und keiner drängelt. Es sind drei gute Plätze. Es gibt keinen falschen."
+   ],
+   "wenn": [
+    "raetsel:r_rechnung12"
+   ],
+   "titel": "Buch vierunddreißig"
+  },
+  {
+   "id": "ende_post12",
+   "zeilen": [
+    "Walter hebt die Tasche an und stellt sie wieder hin.",
+    {
+     "wer": "walter",
+     "text": "Eins nach dem anderen. Und nicht von mir allein."
+    },
+    "Er sieht ins Foyer. Dort wachen die Ersten auf. Er räuspert sich, und dann ruft er, wie er es seit seinem letzten Arbeitstag nicht getan hat.",
+    {
+     "wer": "walter",
+     "text": "Post!"
+    },
+    "Es entsteht eine Schlange. Sie geht durch das Foyer und durch das Schreibzimmer bis an die Regale. Merle reicht heraus, Hedda sagt an, wem, und Walter stempelt. „Erster Januar“, hundertmal.",
+    "Jeder nimmt eines mit ins Tal. Mehr nicht. Eines kann man tragen.",
+    {
+     "wer": "wenk",
+     "text": "Bei meinem steht: Gartenweg vier. Da wohn ich ja gegenüber! Den grüße ich seit zwanzig Jahren."
+    },
+    {
+     "wer": "walter",
+     "text": "Dann klingelst du heute mal."
+    },
+    {
+     "wer": "gast12",
+     "text": "Und wenn es so eines ist wie meines?"
+    },
+    {
+     "wer": "walter",
+     "text": "Dann gehst du nicht gleich wieder. Dann bleibst du und trinkst einen Kaffee mit. Das gehört zum Zustellen dazu. Das haben die bei der Post nur vergessen."
+    }
+   ],
+   "wenn": [
+    "griff:tasche12.post12"
+   ],
+   "gibt": [
+    "a12_ende_post"
+   ],
+   "titel": "Alles unterwegs"
+  },
+  {
+   "id": "ende_haus12",
+   "zeilen": [
+    "Die Haustür steht auf. Schnee weht herein und legt sich auf die Fußmatte wie der erste Besuch.",
+    {
+     "wer": "schneider",
+     "text": "Moment! Da muss ein Schild hin. „Füße abtreten.“ Und Öffnungszeiten. Und jemand muss hier abstauben, einundvierzig Tonnen!"
+    },
+    "Er hört sich selbst zu.",
+    {
+     "wer": "schneider",
+     "text": "Dienstags könnte ich."
+    },
+    "Enzo holt die Leiter. Fatma schreibt etwas auf ein Brett, das über die Tür soll. Sie braucht dafür kein Lineal.",
+    "Darauf steht: „Fragen kostet nichts.“",
+    {
+     "wer": "merle",
+     "text": "Darf ich im Archiv bei A anfangen? Ich mach auch nur bis B!"
+    },
+    "Der Burgwart trägt die Trittleiter zurück ins Archiv. Dann stellt er einen zweiten Stuhl an den Lesetisch.",
+    {
+     "wer": "burgwart",
+     "text": "Damit einer dabeisitzt."
+    },
+    "Der Mann im grünen Mantel sieht den Stuhl lange an.",
+    {
+     "wer": "gast12",
+     "text": "Donnerstags könnte ich."
+    }
+   ],
+   "wenn": [
+    "griff:empfang12.haus12"
+   ],
+   "gibt": [
+    "a12_ende_haus"
+   ],
+   "titel": "Offen"
+  },
+  {
+   "id": "ende_radio12",
+   "zeilen": [
+    "Es ist kurz nach vier. Can schiebt den Regler für das zweite Mikrofon hoch. Marcy schlägt Buch vierunddreißig auf, dritte Zeile.",
+    {
+     "wer": "marcy",
+     "text": "Hier ist das Nachtradio. Wir haben etwas gefunden, das gehört Frau Ilse Kranz, früher Mühlgasse drei. Frau Kranz, falls Sie zuhören: Möchten Sie es haben?"
+    },
+    "Dann sagt sie nichts mehr. Rojda will etwas sagen und setzt sich auf ihre Hände.",
+    "Eine Minute. Die Stadt schläft, oder sie tut nur so. Milo hat sich im Schlaf aufgesetzt.",
+    "An der Vermittlung geht ein Lämpchen an.",
+    "„Hier ist Kranz“, sagt eine sehr alte Stimme. „Ist es etwas Schlimmes?“",
+    "Marcy sieht auf das Blatt. Früher hätte sie jetzt etwas Nettes gesagt.",
+    {
+     "wer": "marcy",
+     "text": "Das weiß ich nicht. Es ist von Ihrem Bruder."
+    },
+    "Man hört, wie jemand einen Stuhl heranzieht.",
+    "„Ich sitze“, sagt Frau Kranz.",
+    "Hinter der Scheibe nickt ein Mann in einem grünen Mantel."
+   ],
+   "wenn": [
+    "griff:mikro12.radio12"
+   ],
+   "gibt": [
+    "a12_ende_radio"
+   ],
+   "titel": "Erst fragen"
+  },
+  {
+   "id": "danach12",
+   "zeilen": [
+    "Um halb sechs ist es im ganzen Haus so leise, dass man die Uhren nachgehen hört.",
+    "Frau Brenner nimmt die dritte Kanne vom Tisch. Marcy hat sie gestern Nachmittag gefüllt, als noch niemand da war. Sie wusste nicht, ob es ein Danach geben würde. Sie hat trotzdem die größte Kanne genommen.",
+    {
+     "wer": "brenner",
+     "text": "Der ist noch warm. Wie macht sie das?"
+    },
+    "Du bekommst eine Tasse. Es ist sehr guter Tee, und zum ersten Mal macht dich das nicht misstrauisch.",
+    "Am Pult mit dem Mikrofon steht Milo in einer Wolldecke. Er hat eine Liste geschrieben. Es stehen drei Sachen darauf.",
+    {
+     "wer": "milo",
+     "text": "Das muss noch fertig werden, bevor es hell wird. Sonst zählt es nicht. Buch hundert. Die Schere. Und die Zeile, die leer ist."
+    }
+   ],
+   "wenn": [
+    "ereignis:ende_post12|ereignis:ende_haus12|ereignis:ende_radio12"
+   ],
+   "titel": "„Danach“",
+   "personen": {
+    "milo": [
+     27.5,
+     5.5
+    ],
+    "hedda": "am_tischende",
+    "marlies": [
+     2.5,
+     12.5
+    ],
+    "burgwart": "am_ofen",
+    "marcy": "an_den_scheren",
+    "walter": "ganz_hinten",
+    "brenner": "am_kuchen_foyer",
+    "merle": [
+     19.5,
+     22.5
+    ],
+    "fatma": "in_reihe_eins",
+    "schneider": "in_reihe_zwei_foyer",
+    "frank": "vor_dem_gummibaum",
+    "swantje": "im_gang",
+    "nothnagel": "an_den_stapeln",
+    "wachsmuth": "am_empfang_foyer",
+    "petersen": "an_den_schwarzen_bildern",
+    "rojda": "an_den_baendern",
+    "can": "an_der_tonbandmaschine",
+    "gast12": "foyermitte_oben"
+   }
+  },
+  {
+   "id": "zeile12",
+   "zeilen": [
+    {
+     "wer": "milo",
+     "text": "Die Dame hat gesagt, die Zeile ist für dich frei."
+    },
+    "Über hundertdreißig Jahre lang hat hier jemand unterschrieben, der etwas gesehen und geschwiegen hat."
+   ],
+   "wenn": [
+    "griff:urkunde12.ansehen12"
+   ],
+   "titel": "Fünf Namen und ein Strich",
+   "wahl": {
+    "frage": "Was machst du mit der sechsten Zeile?",
+    "optionen": [
+     {
+      "id": "leer12",
+      "text": "Sie bleibt leer",
+      "zeilen": [
+       "Du legst den Bleistift hin. Milo sieht die leere Zeile lange an. „Das ist gut“, sagt er. „Dann kann man da immer nachsehen, dass nichts steht.“ Er deckt die Urkunde mit einem Taschentuch zu, damit sie schlafen kann."
+      ],
+      "gibt": [
+       "g_zeile_leer"
+      ]
+     },
+     {
+      "id": "zeichen12",
+      "text": "Milo soll etwas hineinschreiben",
+      "zeilen": [
+       "Du gibst ihm den Bleistift zurück. Er überlegt nicht. Er malt ein Fragezeichen auf den Strich, groß, mit einem sehr runden Punkt. „Das ist kein Name“, sagt er. „Das darf jeder.“ Es sieht aus, als wäre die Zeile genau dafür freigehalten worden."
+      ],
+      "gibt": [
+       "g_zeile_frage"
+      ]
+     },
+     {
+      "id": "alle12",
+      "text": "Alle unterschreiben, aber hinten",
+      "zeilen": [
+       "Du drehst die Urkunde um. Die Rückseite ist leer, hundertdreißig Jahre lang hat da niemand nachgesehen. Milo rennt los. Sie kommen auf Socken, einer nach dem anderen, und unterschreiben. Es dauert eine halbe Stunde. Darüber schreibt Milo: „Wir haben es gesehen und haben gefragt.“"
+      ],
+      "gibt": [
+       "g_zeile_alle"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "daemmer12",
+   "zeilen": [
+    "Milos Liste hat jetzt drei Häkchen. Er faltet sie zusammen und schläft im Sitzen ein, mitten in einem Satz über Haferflocken.",
+    "Das Fenster im Heizungsraum ist nicht mehr schwarz. Es ist nur noch sehr dunkelblau.",
+    "Die Glastür zur Terrasse steht einen Spalt offen. Auf dem Boden davor sind frische Spuren. Eine kommt von Bergstiefeln, eine von flachen Schuhen. Sie gehen nebeneinander hinaus.",
+    {
+     "wer": "brenner",
+     "text": "Bringen Sie ihnen die? Es ist der Rest von „Danach“."
+    },
+    "Sie drückt dir zwei Tassen in die Hände."
+   ],
+   "wenn": [
+    "griff:buch100_12.auf100_12",
+    "griff:scherenbrett12.samt12",
+    "ereignis:zeile12"
+   ],
+   "titel": "Zwei Tassen",
+   "personen": {
+    "hedda": [
+     36.5,
+     14.5
+    ],
+    "marcy": [
+     35.5,
+     14.5
+    ],
+    "marlies": [
+     16.5,
+     18.5
+    ]
+   }
+  },
+  {
+   "id": "morgen12",
+   "zeilen": [
+    "Sie kommen einzeln heraus. In Decken, in fremden Mänteln, Station drei in Hausschuhen. Keiner hat sie geweckt.",
+    "Milo reibt sich die Augen.",
+    {
+     "wer": "milo",
+     "text": "Geht die von allein auf?"
+    },
+    {
+     "wer": "petersen",
+     "text": "Meistens."
+    },
+    "Sie geht auf. Erst wird der Schnee rosa, dann die Tannen, dann Herr Schneider. Unten in der Stadt gehen die Lichter aus, eins nach dem anderen. Es sieht aus, als würden sich viele Leute leise verabschieden.",
+    "Das rote Licht am Mast brennt noch.",
+    {
+     "wer": "can",
+     "text": "Soll ich jetzt abschalten?"
+    },
+    "Marcy macht den Mund auf. Dann macht sie ihn wieder zu. Sie geht zum Mikrofon an der Glastür.",
+    {
+     "wer": "marcy",
+     "text": "Guten Morgen, ihr Nachteulen. Hier ist die Tannenhöhe. Sollen wir abschalten?"
+    },
+    "Es dauert keine Minute. Unten in der Lindenstraße geht in einem Fenster das Licht wieder an. Dann in zweien. Dann überall.",
+    {
+     "wer": "marcy",
+     "text": "Gut. Dann lassen wir es an."
+    }
+   ],
+   "wenn": [
+    "raetsel:l_bank12|griff:bank12.stoeren12"
+   ],
+   "titel": "Zwanzig nach acht",
+   "zeit": "tag",
+   "personen": {
+    "milo": [
+     34.5,
+     16.5
+    ],
+    "merle": [
+     33.5,
+     11.5
+    ],
+    "burgwart": [
+     34.5,
+     11.5
+    ],
+    "fatma": [
+     35.5,
+     11.5
+    ],
+    "schneider": [
+     33.5,
+     18.5
+    ],
+    "frank": [
+     38.5,
+     14.5
+    ],
+    "swantje": [
+     37.5,
+     18.5
+    ],
+    "petersen": [
+     35.5,
+     21.5
+    ],
+    "marlies": "stationsmitte",
+    "enzo": "an_der_gondel",
+    "walter": "an_den_frachtscheinen",
+    "rojda": [
+     33.5,
+     15.5
+    ],
+    "can": [
+     37.5,
+     11.5
+    ],
+    "rosi": [
+     36.5,
+     19.5
+    ],
+    "kubin": "an_der_hebelbank",
+    "brenner": "am_kuchen_foyer",
+    "yilmaz": [
+     34.5,
+     20.5
+    ],
+    "nothnagel": [
+     36.5,
+     11.5
+    ],
+    "habicht": [
+     37.5,
+     16.5
+    ],
+    "sommerfeld": [
+     38.5,
+     16.5
+    ],
+    "wachsmuth": "am_empfang_foyer",
+    "wenk": "in_reihe_zwei_foyer",
+    "gast12": "an_der_stationsbank",
+    "gast11": [
+     11.5,
+     21.5
+    ]
+   }
+  },
+  {
+   "id": "licht12",
+   "zeilen": [
+    "Du setzt den Punkt. Du hast noch nie so lange an einem Punkt geschrieben. Dann drehst du das Buch um und siehst hinten nach. Da ist noch Platz.",
+    "Du klappst das Dienstbuch zu. Die erste Gondel ist schon unterwegs. Frau Brenner sammelt Tassen ein, und irgendwo sucht jemand seinen linken Schuh.",
+    "In der Regie klingelt ein Telefon.",
+    "Es ist keiner da, der drangeht. Can ist draußen, Marcy ist draußen, Rojda auch.",
+    "Es klingelt noch einmal. Hedda hebt den Kopf.",
+    {
+     "wer": "hedda",
+     "text": "Das kenne ich nicht. Das ist eine Leitung, die noch nie geklingelt hat."
+    },
+    "Sie sehen alle dich an."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Ein Lämpchen"
+  },
+  {
+   "id": "klingel12",
+   "zeilen": [
+    "Es rauscht. Dann atmet jemand ein. Es ist eine Stimme, die du noch nie gehört hast.",
+    "„Guten Morgen“, sagt die Stimme. „Entschuldigen Sie, dass ich so früh störe. Ich habe Sie die ganze Nacht gehört.“",
+    "Eine Pause. Du wartest. Du kannst das inzwischen.",
+    "„Ich hätte da eine Frage.“"
+   ],
+   "wenn": [
+    "griff:sechs12.abheben12"
+   ],
+   "titel": "Guten Morgen"
+  }
+ ],
+ "bericht": {
+  "titel": "Letzte Seite",
+  "saetze": [
+   "Acht Mal lag irgendwo {blatt}, und jemand hat danach gehandelt.",
+   "Hingelegt hat es {wer}.",
+   "Auch das Kontor kannte von seiner eigenen Urkunde nur {urkunde}.",
+   "Geschlossen ist es seit gestern Abend, weil {warum}.",
+   "Die Schuld steht {schuld}.",
+   "Und wer jetzt etwas wissen will, der {jetzt}."
+  ],
+  "hilfen": [
+   "Es hat keiner einen ganzen Brief gefunden. Es waren auch keine leeren Blätter.",
+   "Crane, Wren, Falk, Seidel, Ellison.",
+   "Lies noch einmal, was auf der zweiten Seite der Urkunde steht.",
+   "Jutta hat heute Nacht gebucht. Sie bucht genau."
+  ],
+  "luecken": {
+   "blatt": {
+    "liste": "blaetter",
+    "wort": 1
+   },
+   "wer": {
+    "liste": "leute",
+    "wort": 0
+   },
+   "urkunde": {
+    "liste": "urkunden",
+    "wort": 2
+   },
+   "warum": {
+    "liste": "gruende",
+    "wort": 1
+   },
+   "schuld": {
+    "liste": "spalten",
+    "wort": 2
+   },
+   "jetzt": {
+    "liste": "enden",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "blaetter": [
+    {
+     "text": "ein ganzer Brief"
+    },
+    {
+     "text": "ein halbes Blatt Papier"
+    },
+    {
+     "text": "ein leeres Blatt"
+    }
+   ],
+   "leute": [
+    {
+     "text": "eine Reihe von fünf Leuten, nacheinander"
+    },
+    {
+     "text": "Marcy Ellison ganz allein"
+    },
+    {
+     "text": "niemand, es war immer ein Versehen"
+    }
+   ],
+   "urkunden": [
+    {
+     "text": "den Umschlag"
+    },
+    {
+     "text": "das Siegel"
+    },
+    {
+     "text": "die erste Seite"
+    }
+   ],
+   "gruende": [
+    {
+     "text": "Mitternacht war"
+    },
+    {
+     "text": "jemand laut gefragt hat"
+    },
+    {
+     "text": "die Schere stumpf ist"
+    }
+   ],
+   "spalten": [
+    {
+     "text": "bei denen, die nicht gefragt haben"
+    },
+    {
+     "text": "überhaupt nirgends"
+    },
+    {
+     "text": "in zwei Spalten"
+    }
+   ],
+   "enden": [
+    {
+     "text": "kann einfach fragen"
+    },
+    {
+     "text": "muss eben warten"
+    },
+    {
+     "text": "hat Pech gehabt"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:morgen12"
+  ],
+  "gibt": [
+   "a12_bericht"
+  ]
+ }
+}

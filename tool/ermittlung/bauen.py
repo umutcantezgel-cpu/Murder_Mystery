@@ -512,7 +512,7 @@ def lies(d, id_):
             e['zu'] = platz(b.werte['zu'])
         for t in b.kinder:
             if t.typ == 'personen':
-                e['personen'] = {n: platz(o) for n, o in t.werte.items()}
+                e['personen'] = e.get('personen', {}) | {n: platz(o) for n, o in t.werte.items()}
             elif t.typ == 'wahl':
                 e['wahl'] = {'frage': titel(t), 'optionen': [o.nimm({'id': o.id, 'text': titel(o), 'zeilen': o.zeilen()}, 'gibt') for o in t.kinder]}
             else:
