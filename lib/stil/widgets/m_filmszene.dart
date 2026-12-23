@@ -132,7 +132,11 @@ class MFilmszene extends StatelessWidget {
         ),
       ],
     );
-    return durchsichtig ? flaeche : MHintergrund(szene: true, child: flaeche);
+    if (!durchsichtig) return MHintergrund(szene: true, child: flaeche);
+    // In einer rollenden Umgebung nimmt sie die Höhe des Fensters.
+    return LayoutBuilder(
+      builder: (context, box) => box.hasBoundedHeight ? flaeche : SizedBox(height: MediaQuery.sizeOf(context).height, child: flaeche),
+    );
   }
 
   Widget? _kopf(BuildContext context, bool breit) {
@@ -142,7 +146,7 @@ class MFilmszene extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (breit) ...[const MSignalstrich(), const SizedBox(height: 10)],
-        if (marke case final m?) Text(m, style: s.marke),
+        if (marke case final m?) ...[Text(m, style: s.marke), if (titel != null) const SizedBox(height: MMass.s8)],
         if (titel case final t?) MGanzeWorte(t, stil: s.titel.copyWith(fontSize: breit ? 52 : 34, shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 14)]), minimum: 22),
       ],
     );

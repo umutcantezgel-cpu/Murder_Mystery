@@ -31,13 +31,16 @@ enum AufloesungsUrteil {
 
 /// Ein Urteil als schräger Balken: grün für „Gelöst“ und „Entlastet“, sonst im Signalrot der Seite.
 class Urteilsbalken extends StatelessWidget {
-  const Urteilsbalken({super.key, required this.text, required this.gut, this.groesse = 20});
+  const Urteilsbalken({super.key, required this.text, required this.gut, this.groesse = 20, this.farbe, this.auf});
 
-  Urteilsbalken.zu(AufloesungsUrteil urteil, {super.key, this.groesse = 20}) : text = rundenTexte[urteil.text]!, gut = urteil.gut;
+  Urteilsbalken.zu(AufloesungsUrteil urteil, {super.key, this.groesse = 20}) : text = rundenTexte[urteil.text]!, gut = urteil.gut, farbe = null, auf = null;
 
   final String text;
   final bool gut;
   final double groesse;
+
+  /// Eigene Fläche und Schrift, wo es mehr als zwei Urteile gibt (Würfe).
+  final Color? farbe, auf;
 
   static const gruen = Color(0xFF23874A);
 
@@ -51,10 +54,10 @@ class Urteilsbalken extends StatelessWidget {
       // Der Balken schiebt sich von links herein.
       builder: (context, t, kind) => ClipRect(clipper: _Aufzug(t), child: kind),
       child: DecoratedBox(
-        decoration: ShapeDecoration(color: gut ? gruen : f.signal, shape: MSchraege(schraege: groesse * 0.55)),
+        decoration: ShapeDecoration(color: farbe ?? (gut ? gruen : f.signal), shape: MSchraege(schraege: groesse * 0.55)),
         child: Padding(
           padding: EdgeInsets.fromLTRB(groesse * 0.7, groesse * 0.18, groesse * 1.25, groesse * 0.24),
-          child: Text(text, maxLines: 1, softWrap: false, style: MRohSchrift.knopf.copyWith(fontSize: groesse, letterSpacing: groesse * 0.05, color: gut ? Colors.white : f.signalAuf)),
+          child: Text(text, maxLines: 1, softWrap: false, style: MRohSchrift.knopf.copyWith(fontSize: groesse, letterSpacing: groesse * 0.05, color: auf ?? (gut ? Colors.white : f.signalAuf))),
         ),
       ),
     );
