@@ -2746,6 +2746,10 @@ class LDe extends L {
       'Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.';
 
   @override
+  String get online_qr_hinweis_web =>
+      'Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.';
+
+  @override
   String get online_tisch_titel => 'Am Tisch';
 
   @override
@@ -5071,4 +5075,19 @@ class LDe extends L {
   String sprache_fehlt(String akten) {
     return 'Noch auf Deutsch: $akten';
   }
+
+  @override
+  String get schreibmaschine_tippen => 'Tippen';
+
+  @override
+  String get schreibmaschine_leer => 'Leerzeichen';
+
+  @override
+  String get schreibmaschine_loeschen => 'Löschen';
+
+  @override
+  String get schreibmaschine_umschalten => 'Umschalten';
+
+  @override
+  String get schreibmaschine_fertig => 'Fertig';
 }

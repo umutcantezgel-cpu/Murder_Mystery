@@ -1442,5 +1442,11 @@
   "recht_lizenzen": "Licences",
   "online_einladung_teilen": "Share invitation",
   "online_einladung_betreff": "Invitation to a murder mystery evening",
-  "online_einladung_text": "Come to our murder mystery evening! Open the link and you're in. There is nothing to install.\n{link}\nRoom code: {code}"
+  "online_einladung_text": "Come to our murder mystery evening! Open the link and you're in. There is nothing to install.\n{link}\nRoom code: {code}",
+  "online_qr_hinweis_web": "Scan with a phone camera. You can join right in the browser, nothing to install.",
+  "schreibmaschine_tippen": "Type",
+  "schreibmaschine_leer": "Space",
+  "schreibmaschine_loeschen": "Delete",
+  "schreibmaschine_umschalten": "Shift",
+  "schreibmaschine_fertig": "Done"
 }

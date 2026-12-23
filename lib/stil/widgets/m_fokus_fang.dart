@@ -62,6 +62,12 @@ abstract final class MFokus {
   /// Gehören die Tasten gerade der Szene?
   static bool inSzene(FocusNode k) => _szenen[k] ?? false;
 
+  /// Ist das ein freier Hauptknopf?
+  static bool istHaupt(FocusNode k) => switch (_art(k)) {
+        RahmenKnopf(hauptaktion: true, :final gesperrt) => !gesperrt,
+        _ => false,
+      };
+
   /// Liegt der Fokus auf einem Knopf, der gerade nichts tut?
   static bool gesperrt(FocusNode k) => switch (_art(k)) {
         RahmenKnopf(:final gesperrt) => gesperrt,

@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../app/router.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
+import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'gast_dienst.dart';
 import 'online_fehler.dart';
@@ -78,13 +79,40 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
     }
   }
 
+  Widget _codeFeld(L l, TextStyle stil) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(l.online_code_feld, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
+          const SizedBox(height: 6),
+          Semantics(
+            label: l.online_code_feld,
+            child: TextField(
+              key: const ValueKey('beitreten-code'),
+              controller: _code,
+              enabled: !_laeuft,
+              autocorrect: false,
+              enableSuggestions: false,
+              textCapitalization: TextCapitalization.characters,
+              textInputAction: TextInputAction.next,
+              inputFormatters: const [_RaumCodeFormat()],
+              style: stil,
+              cursorColor: MRoh.tinte,
+              decoration: _telegrammFeld(l.online_code_platzhalter, stil),
+            ),
+          ),
+        ],
+      );
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final f = MFarben.von(context);
     // So groß, dass der ganze Code auch bei 320 px und doppelter Schrift ins Feld passt.
-    final codeStil = MPapierSchrift.maschine.copyWith(fontSize: 22, height: 1.25, letterSpacing: 4);
-    final nameStil = MPapierSchrift.telegramm.copyWith(fontSize: 20, height: 1.3);
+    // Auf der Doppelseite ist das Telegramm so groß wie der Raumcode auf dem Bildschirm gegenüber.
+    final breit = MRahmen.doppelseite(context);
+    final codeStil = MPapierSchrift.maschine.copyWith(fontSize: breit ? 52 : 22, height: 1.25, letterSpacing: breit ? 12 : 4);
+    final nameStil = MPapierSchrift.telegramm.copyWith(fontSize: breit ? 32 : 20, height: 1.3);
     final fehler = _fehler;
     return Scaffold(
       backgroundColor: f.grund,
@@ -115,7 +143,7 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
                 klebestreifen: true,
                 neigung: -0.005,
                 samen: 21,
-                padding: const EdgeInsets.fromLTRB(22, 26, 22, 24),
+                padding: breit ? const EdgeInsets.fromLTRB(44, 44, 44, 44) : const EdgeInsets.fromLTRB(22, 26, 22, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   mainAxisSize: MainAxisSize.min,
@@ -125,24 +153,17 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
                     const SizedBox(height: 2),
                     Container(height: 0.8, color: MRoh.tinte.withValues(alpha: 0.55)),
                     const SizedBox(height: MMass.s16),
-                    Text(l.online_code_feld, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-                    const SizedBox(height: 6),
-                    Semantics(
-                      label: l.online_code_feld,
-                      child: TextField(
-                        key: const ValueKey('beitreten-code'),
-                        controller: _code,
-                        enabled: !_laeuft,
-                        autocorrect: false,
-                        enableSuggestions: false,
-                        textCapitalization: TextCapitalization.characters,
-                        textInputAction: TextInputAction.next,
-                        inputFormatters: const [_RaumCodeFormat()],
-                        style: codeStil,
-                        cursorColor: MRoh.tinte,
-                        decoration: _telegrammFeld(l.online_code_platzhalter, codeStil),
-                      ),
-                    ),
+                    if (breit)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(child: _codeFeld(l, codeStil)),
+                          const SizedBox(width: 96),
+                          const Padding(padding: EdgeInsets.fromLTRB(0, MMass.s8, MMass.s8, 0), child: MOnlineBriefmarke()),
+                        ],
+                      )
+                    else
+                      _codeFeld(l, codeStil),
                     const SizedBox(height: MMass.s24),
                     Text(l.online_name_feld, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
                     const SizedBox(height: 6),

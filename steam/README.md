@@ -29,8 +29,8 @@ Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, �
 - **Texte:** `texte/kurzbeschreibung.de.txt`, `texte/beschreibung.de.txt`, dieselben für Englisch (`.en.txt`)
   In der Beschreibung stehen vier Schleifen aus dem Spiel. Erst die GIFs aus `bilder/beschreibung/` im Editor der Seite
   hochladen, dann den Text einfügen. Neu aufnehmen: `node tool/steam/trailer/schleifen.mjs`.
-- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Nur
-  der Erzähler spricht, die Figuren nicht.
+- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Der Erzähler spricht,
+  die Figuren aber nur im Solo-Spiel und in den Gesprächen auf der Karte. Steam meint damit vollständig vertonte Spiele.
 - **Genres:** Adventure, Gelegenheitsspiel
 - **Tags:** Detektivspiel, Mystery, Ermittlung, Krimi, Partyspiel, Koop, Online-Koop, Einzelspieler, Lokaler Mehrspieler,
   Social Deduction, Geschichte, Textlastig, Entscheidungen mit Konsequenzen, Point & Click, Isometrisch, Noir,
@@ -89,6 +89,10 @@ Einmalig in GitHub (Settings → Environments → `steam`):
 | Secret | `STEAM_BENUTZER` | Name des Build-Kontos |
 | Secret | `STEAM_CONFIG_VDF` | `base64 -w0 config.vdf` nach einer Anmeldung mit SteamCMD und Steam Guard |
 
+**Webfassung gehört dazu:** Der QR-Code der Lobby führt Gäste am Handy zur Webfassung (Adresse in
+`store/recht/betreiber.json`), sie spielen ohne Installation mit. Web und Steam-Build müssen vom selben Stand sein, sonst
+lehnt das Spiel den Beitritt ab.
+
 Danach: Actions → „PC-Builds (Steam)“ → Run workflow → „Fertige Builds zu Steam hochladen“ ankreuzen.
 
 **macOS** braucht für Steam eine Signatur und Notarisierung von Apple (Apple Developer Program, 99 $ im Jahr). Bis
@@ -109,7 +113,8 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 
 - Das Spiel erkennt den Controller selbst und zeigt A, B, X und Y statt der Tasten. In Steam Input die Vorlage
   „Gamepad“ lassen, keine eigene Belegung nötig.
-- In einem Textfeld öffnet sich die Bildschirmtastatur von Steam.
+- Namen und Raumcode tippt man mit A in einem Textfeld auf der Schreibmaschine des Spiels (`lib/app/schreibmaschine.dart`).
+  Sie braucht weder Steam noch dessen Bildschirmtastatur. X löscht, Y macht ein Leerzeichen, Start schickt ab.
 - 1280 × 800 ist das Entwurfsmaß des breiten Layouts.
 - Nach dem ersten Upload auf einem Deck prüfen und in Steamworks die Prüfung für „Deck Verified“ anfordern.
 
@@ -119,6 +124,7 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 - [ ] Mit einem echten Controller gespielt, wenn möglich auch auf dem Steam Deck
 - [ ] Online-Abend zwischen zwei Rechnern. Der kostenlose Supabase-Dienst pausiert nach etwa einer Woche ohne Nutzung;
       für den Start auf einen Bezahltarif wechseln
+- [ ] Webfassung vom selben Stand veröffentlicht, QR-Code der Lobby mit einem Handy probiert
 - [ ] `texte/` und `inhaltsumfrage.md` gelesen und bestätigt
 - [ ] Soundtrack: kostenlos beilegen, verkaufen oder weglassen entschieden
 - [ ] Bilder, Screenshots und Trailer hochgeladen, Shopseite seit zwei Wochen öffentlich

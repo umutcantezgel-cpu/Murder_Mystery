@@ -2731,6 +2731,10 @@ class LEn extends L {
       'Scan it, or tap “Join” in the agency and enter the code.';
 
   @override
+  String get online_qr_hinweis_web =>
+      'Scan with a phone camera. You can join right in the browser, nothing to install.';
+
+  @override
   String get online_tisch_titel => 'At the table';
 
   @override
@@ -5058,4 +5062,19 @@ class LEn extends L {
   String sprache_fehlt(String akten) {
     return 'Still in German: $akten';
   }
+
+  @override
+  String get schreibmaschine_tippen => 'Type';
+
+  @override
+  String get schreibmaschine_leer => 'Space';
+
+  @override
+  String get schreibmaschine_loeschen => 'Delete';
+
+  @override
+  String get schreibmaschine_umschalten => 'Shift';
+
+  @override
+  String get schreibmaschine_fertig => 'Done';
 }
