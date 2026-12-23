@@ -115,6 +115,7 @@ flutter:
     - content/ermittlung/geschichte/
     - content/ermittlung/gewoelbe/
     - content/ermittlung/orte/detektei/
+    - content/ermittlung/orte/gefaengnis/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/schlosskeller/
     - content/party/zusatz/schlosskeller/

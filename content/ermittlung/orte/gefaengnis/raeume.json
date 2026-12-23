@@ -1,0 +1,1102 @@
+{
+ "settingId": "gefaengnis",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 29,
+  "hoehe": 23
+ },
+ "rooms": [
+  {
+   "id": "zelle_elf",
+   "name": "Zelle elf",
+   "anzeigename": "Zelle elf",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pritsche",
+    "Tisch mit Tintenflecken",
+    "vergittertes Fenster"
+   ],
+   "beschreibung": "Eine Pritsche, ein Tisch, ein Fenster so groß wie ein Tablett. An der Wand übt jemand Unterschriften."
+  },
+  {
+   "id": "zelle_23",
+   "name": "Zelle dreiundzwanzig",
+   "anzeigename": "Zelle dreiundzwanzig",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 7,
+    "y": 1,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pritsche",
+    "Tisch",
+    "Waschschüssel"
+   ],
+   "beschreibung": "Die Decke auf der Pritsche hat keine einzige Falte. Der Blechnapf glänzt wie Silber."
+  },
+  {
+   "id": "zelle_24",
+   "name": "Zelle vierundzwanzig",
+   "anzeigename": "Zelle vierundzwanzig",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 13,
+    "y": 1,
+    "b": 4,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pritsche",
+    "Eimer"
+   ],
+   "beschreibung": "Leer. Nur ein Spinnennetz, und das ist sehr ordentlich."
+  },
+  {
+   "id": "waschkueche",
+   "name": "Waschküche",
+   "anzeigename": "Waschküche",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 18,
+    "y": 1,
+    "b": 10,
+    "l": 5
+   },
+   "boden": "tiles",
+   "features": [
+    "zwei Bottiche",
+    "Mangel",
+    "Wäscheleinen"
+   ],
+   "beschreibung": "Zwei Bottiche, ein Ofen und zwölf Leinen voller grauer Hemden, alle mit Nummer."
+  },
+  {
+   "id": "gang",
+   "name": "Zellengang",
+   "anzeigename": "Zellengang",
+   "widthMeters": 27,
+   "rechteck": {
+    "x": 1,
+    "y": 7,
+    "b": 27,
+    "l": 3
+   },
+   "boden": "stone",
+   "features": [
+    "Eisentüren",
+    "Laternen",
+    "Hausordnung an der Wand"
+   ],
+   "beschreibung": "Ein langer Gang aus Stein. Jeder Schritt kommt zweimal zurück."
+  },
+  {
+   "id": "amtsstube",
+   "name": "Amtsstube",
+   "anzeigename": "Amtsstube",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 11,
+    "b": 8,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Schreibtisch",
+    "Regal mit Vorschriften",
+    "Ofen"
+   ],
+   "beschreibung": "Ein Schreibtisch, an dem jeder Stift seinen Platz hat. An der Wand stehen elf Bände Vorschriften."
+  },
+  {
+   "id": "pforte",
+   "name": "Pforte",
+   "anzeigename": "Pforte",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 10,
+    "y": 11,
+    "b": 7,
+    "l": 5
+   },
+   "boden": "stone",
+   "features": [
+    "Pult",
+    "Wartebank",
+    "Standuhr"
+   ],
+   "beschreibung": "Hinter dem Pult hängen vierundzwanzig Schlüssel. Davor steht eine Bank, auf der man Geduld lernt."
+  },
+  {
+   "id": "besuch",
+   "name": "Besuchszimmer",
+   "anzeigename": "Besuchszimmer",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 18,
+    "y": 11,
+    "b": 10,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "langer Tisch",
+    "zwei Stühle",
+    "Hocker für die Aufsicht"
+   ],
+   "beschreibung": "Ein langer Tisch mit einer Leiste in der Mitte. Darüber darf keine Hand."
+  },
+  {
+   "id": "kammer",
+   "name": "Kleiderkammer",
+   "anzeigename": "Kleiderkammer",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 17,
+    "b": 8,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Regale mit Pappschachteln",
+    "Tisch",
+    "Waage"
+   ],
+   "beschreibung": "Regale voller Schachteln. In jeder liegt, was jemand am letzten freien Tag in den Taschen hatte."
+  },
+  {
+   "id": "vorplatz",
+   "name": "Vorplatz",
+   "anzeigename": "Vorplatz",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 10,
+    "y": 17,
+    "b": 7,
+    "l": 5
+   },
+   "boden": "gravel",
+   "features": [
+    "Tor",
+    "Laterne",
+    "Bank"
+   ],
+   "beschreibung": "Ein eisernes Tor, eine Laterne und eine Bank, die keiner freiwillig benutzt."
+  },
+  {
+   "id": "hof",
+   "name": "Gefängnishof",
+   "anzeigename": "Gefängnishof",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 18,
+    "y": 17,
+    "b": 10,
+    "l": 5
+   },
+   "boden": "gravel",
+   "features": [
+    "Rundweg",
+    "Pfütze",
+    "ein einzelner Busch"
+   ],
+   "beschreibung": "Ein Rundweg im Kies, von vielen Schuhen ausgetreten. In der Mitte wächst ein einziger Busch."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "tuer_elf",
+   "name": "Zellentür elf",
+   "von": "zelle_elf",
+   "nach": "gang",
+   "kacheln": [
+    [
+     3,
+     6
+    ]
+   ],
+   "art": "schwere Eisentür mit Griff",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_23",
+   "name": "Zellentür dreiundzwanzig",
+   "von": "zelle_23",
+   "nach": "gang",
+   "kacheln": [
+    [
+     9,
+     6
+    ]
+   ],
+   "art": "schwere Eisentür mit Griff",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_24",
+   "name": "Zellentür vierundzwanzig",
+   "von": "zelle_24",
+   "nach": "gang",
+   "kacheln": [
+    [
+     15,
+     6
+    ]
+   ],
+   "art": "schwere Eisentür mit Griff",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_wasch",
+   "name": "Tür zur Waschküche",
+   "von": "waschkueche",
+   "nach": "gang",
+   "kacheln": [
+    [
+     22,
+     6
+    ]
+   ],
+   "art": "breite Holztür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_gitter",
+   "name": "Gittertür",
+   "von": "pforte",
+   "nach": "gang",
+   "kacheln": [
+    [
+     13,
+     10
+    ]
+   ],
+   "art": "schwere Eisentür mit Griff",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_besuch",
+   "name": "Tür zum Besuchszimmer",
+   "von": "gang",
+   "nach": "besuch",
+   "kacheln": [
+    [
+     22,
+     10
+    ]
+   ],
+   "art": "Eichentür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_amt",
+   "name": "Tür zur Amtsstube",
+   "von": "amtsstube",
+   "nach": "pforte",
+   "kacheln": [
+    [
+     9,
+     13
+    ]
+   ],
+   "art": "Tür mit Milchglas",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tuer_kammer",
+   "name": "Tür zur Kleiderkammer",
+   "von": "amtsstube",
+   "nach": "kammer",
+   "kacheln": [
+    [
+     4,
+     16
+    ]
+   ],
+   "art": "Holztür mit Sicherheitsschloss",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_tor",
+   "name": "Kleine Tür im großen Tor",
+   "von": "pforte",
+   "nach": "vorplatz",
+   "kacheln": [
+    [
+     13,
+     16
+    ]
+   ],
+   "art": "schweres Portal mit Eisenbeschlag",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tuer_hof",
+   "name": "Hoftür",
+   "von": "besuch",
+   "nach": "hof",
+   "kacheln": [
+    [
+     25,
+     16
+    ]
+   ],
+   "art": "Stahltür mit Riegel",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "pritsche_elf",
+   "name": "Pritsche",
+   "typ": "bed",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_elf",
+   "name": "Tisch mit Tintenflecken",
+   "typ": "table",
+   "x": 4,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_elf",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 4,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_elf",
+   "name": "Eimer",
+   "typ": "barrel",
+   "x": 1,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "pritsche_23",
+   "name": "Pritsche mit glatter Decke",
+   "typ": "bed",
+   "x": 7,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "tisch_23",
+   "name": "Tisch",
+   "typ": "table",
+   "x": 10,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_23",
+   "name": "Hocker",
+   "typ": "chair",
+   "x": 10,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "schuessel_23",
+   "name": "Waschschüssel",
+   "typ": "sink",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "pritsche_24",
+   "name": "Leere Pritsche",
+   "typ": "bed",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_24",
+   "name": "Eimer",
+   "typ": "barrel",
+   "x": 16,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "bottich_a",
+   "name": "Waschbottich",
+   "typ": "bathtub",
+   "x": 19,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "bottich_b",
+   "name": "Spülbottich",
+   "typ": "bathtub",
+   "x": 22,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "waschofen",
+   "name": "Ofen",
+   "typ": "stove",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "mangel",
+   "name": "Wäschemangel",
+   "typ": "counter",
+   "x": 26,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "waeschekiste",
+   "name": "Kiste mit Hemden",
+   "typ": "crate",
+   "x": 18,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "waeschekorb",
+   "name": "Korb mit Handtüchern",
+   "typ": "crate",
+   "x": 27,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "gangbank",
+   "name": "Bank im Gang",
+   "typ": "seat",
+   "x": 18,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "hausordnung",
+   "name": "Hausordnung",
+   "typ": "bookshelf",
+   "x": 12,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "ganglaterne_a",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 6,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "ganglaterne_b",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 19,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "gangkiste",
+   "name": "Kiste mit Blechnäpfen",
+   "typ": "crate",
+   "x": 1,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "amtstisch",
+   "name": "Schreibtisch",
+   "typ": "desk",
+   "x": 4,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "amtsstuhl",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 4,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "vorschriften",
+   "name": "Elf Bände Vorschriften",
+   "typ": "bookshelf",
+   "x": 2,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "amtsschrank",
+   "name": "Aktenschrank",
+   "typ": "cabinet",
+   "x": 6,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "amtsofen",
+   "name": "Kanonenofen",
+   "typ": "stove",
+   "x": 1,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "poststelle",
+   "name": "Tisch für die Post",
+   "typ": "table",
+   "x": 7,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "pult",
+   "name": "Pult der Pforte",
+   "typ": "counter",
+   "x": 12,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "schluesselbrett",
+   "name": "Schlüsselbrett",
+   "typ": "cabinet",
+   "x": 10,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "pfortenuhr",
+   "name": "Standuhr",
+   "typ": "clock",
+   "x": 16,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "wartebank",
+   "name": "Wartebank",
+   "typ": "seat",
+   "x": 16,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "schirmstaender",
+   "name": "Schirmständer",
+   "typ": "barrel",
+   "x": 10,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "besuchstisch_a",
+   "name": "Langer Tisch",
+   "typ": "table",
+   "x": 22,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "besuchstisch_b",
+   "name": "Langer Tisch",
+   "typ": "table",
+   "x": 23,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_innen",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_aussen",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "hocker_aufsicht",
+   "name": "Hocker der Aufsicht",
+   "typ": "chair",
+   "x": 26,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "besuchsuhr",
+   "name": "Wanduhr",
+   "typ": "clock",
+   "x": 18,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "besuchsofen",
+   "name": "Kalter Ofen",
+   "typ": "stove",
+   "x": 27,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "regal_a",
+   "name": "Regal eins bis zwölf",
+   "typ": "bookshelf",
+   "x": 1,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "regal_b",
+   "name": "Regal dreizehn bis vierundzwanzig",
+   "typ": "bookshelf",
+   "x": 6,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "kammertisch",
+   "name": "Tisch mit der Waage",
+   "typ": "table",
+   "x": 3,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "kammertruhe",
+   "name": "Truhe",
+   "typ": "crate",
+   "x": 8,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "kleiderstange",
+   "name": "Kleiderstange",
+   "typ": "wardrobe",
+   "x": 1,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "tor",
+   "name": "Eisernes Tor",
+   "typ": "party_tor",
+   "x": 13,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "torlaterne",
+   "name": "Laterne am Tor",
+   "typ": "party_laterne",
+   "x": 10,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "torbank",
+   "name": "Bank vor dem Tor",
+   "typ": "party_bank",
+   "x": 15,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "torbusch",
+   "name": "Buchsbaum",
+   "typ": "bush",
+   "x": 16,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hofbusch",
+   "name": "Der einzige Busch",
+   "typ": "bush",
+   "x": 22,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "hofpfuetze",
+   "name": "Pfütze",
+   "typ": "puddle",
+   "x": 20,
+   "y": 20,
+   "blockiert": false
+  },
+  {
+   "id": "hoflaterne",
+   "name": "Laterne im Hof",
+   "typ": "party_laterne",
+   "x": 27,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank",
+   "name": "Bank im Hof",
+   "typ": "party_bank",
+   "x": 18,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "holzkiste",
+   "name": "Kiste mit Besen",
+   "typ": "crate",
+   "x": 27,
+   "y": 21,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_pult",
+   "raum": "pforte",
+   "x": 12.5,
+   "y": 13.5,
+   "name": "am Pult der Pforte"
+  },
+  {
+   "id": "hinter_dem_pult",
+   "raum": "pforte",
+   "x": 11.5,
+   "y": 11.5,
+   "name": "hinter dem Pult"
+  },
+  {
+   "id": "an_der_wartebank",
+   "raum": "pforte",
+   "x": 15.5,
+   "y": 13.5,
+   "name": "an der Wartebank"
+  },
+  {
+   "id": "am_schluesselbrett",
+   "raum": "pforte",
+   "x": 10.5,
+   "y": 12.5,
+   "name": "am Schlüsselbrett"
+  },
+  {
+   "id": "am_tor",
+   "raum": "vorplatz",
+   "x": 13.5,
+   "y": 19.5,
+   "name": "am Tor"
+  },
+  {
+   "id": "an_der_torbank",
+   "raum": "vorplatz",
+   "x": 14.5,
+   "y": 20.5,
+   "name": "an der Bank vor dem Tor"
+  },
+  {
+   "id": "an_der_torlaterne",
+   "raum": "vorplatz",
+   "x": 11.5,
+   "y": 18.5,
+   "name": "an der Laterne"
+  },
+  {
+   "id": "am_amtstisch",
+   "raum": "amtsstube",
+   "x": 4.5,
+   "y": 14.5,
+   "name": "am Schreibtisch"
+  },
+  {
+   "id": "hinter_dem_amtstisch",
+   "raum": "amtsstube",
+   "x": 5.5,
+   "y": 12.5,
+   "name": "hinter dem Schreibtisch"
+  },
+  {
+   "id": "an_den_vorschriften",
+   "raum": "amtsstube",
+   "x": 2.5,
+   "y": 12.5,
+   "name": "vor den Vorschriften"
+  },
+  {
+   "id": "an_der_poststelle",
+   "raum": "amtsstube",
+   "x": 7.5,
+   "y": 14.5,
+   "name": "am Tisch für die Post"
+  },
+  {
+   "id": "am_kammertisch",
+   "raum": "kammer",
+   "x": 4.5,
+   "y": 20.5,
+   "name": "am Tisch mit der Waage"
+  },
+  {
+   "id": "am_regal",
+   "raum": "kammer",
+   "x": 6.5,
+   "y": 18.5,
+   "name": "vor dem Regal"
+  },
+  {
+   "id": "am_regal_vorn",
+   "raum": "kammer",
+   "x": 2.5,
+   "y": 18.5,
+   "name": "vor dem vorderen Regal"
+  },
+  {
+   "id": "im_gang_links",
+   "raum": "gang",
+   "x": 4.5,
+   "y": 8.5,
+   "name": "im Gang"
+  },
+  {
+   "id": "vor_23",
+   "raum": "gang",
+   "x": 9.5,
+   "y": 7.5,
+   "name": "vor Zelle dreiundzwanzig"
+  },
+  {
+   "id": "an_der_hausordnung",
+   "raum": "gang",
+   "x": 12.5,
+   "y": 8.5,
+   "name": "vor der Hausordnung"
+  },
+  {
+   "id": "im_gang_rechts",
+   "raum": "gang",
+   "x": 24.5,
+   "y": 8.5,
+   "name": "am Ende des Gangs"
+  },
+  {
+   "id": "an_der_gangbank",
+   "raum": "gang",
+   "x": 18.5,
+   "y": 8.5,
+   "name": "an der Bank im Gang"
+  },
+  {
+   "id": "in_elf",
+   "raum": "zelle_elf",
+   "x": 3.5,
+   "y": 3.5,
+   "name": "in Zelle elf"
+  },
+  {
+   "id": "am_tisch_elf",
+   "raum": "zelle_elf",
+   "x": 3.5,
+   "y": 2.5,
+   "name": "am Tisch in Zelle elf"
+  },
+  {
+   "id": "in_23",
+   "raum": "zelle_23",
+   "x": 8.5,
+   "y": 4.5,
+   "name": "in Zelle dreiundzwanzig"
+  },
+  {
+   "id": "am_tisch_23",
+   "raum": "zelle_23",
+   "x": 9.5,
+   "y": 2.5,
+   "name": "am Tisch in Zelle dreiundzwanzig"
+  },
+  {
+   "id": "in_24",
+   "raum": "zelle_24",
+   "x": 14.5,
+   "y": 4.5,
+   "name": "in Zelle vierundzwanzig"
+  },
+  {
+   "id": "an_den_bottichen",
+   "raum": "waschkueche",
+   "x": 21.5,
+   "y": 3.5,
+   "name": "an den Bottichen"
+  },
+  {
+   "id": "an_der_mangel",
+   "raum": "waschkueche",
+   "x": 25.5,
+   "y": 4.5,
+   "name": "an der Mangel"
+  },
+  {
+   "id": "besuch_innen",
+   "raum": "besuch",
+   "x": 21.5,
+   "y": 12.5,
+   "name": "auf der einen Seite des Tisches"
+  },
+  {
+   "id": "besuch_aussen",
+   "raum": "besuch",
+   "x": 21.5,
+   "y": 14.5,
+   "name": "auf der anderen Seite des Tisches"
+  },
+  {
+   "id": "an_der_aufsicht",
+   "raum": "besuch",
+   "x": 25.5,
+   "y": 12.5,
+   "name": "auf dem Hocker der Aufsicht"
+  },
+  {
+   "id": "an_der_besuchstuer",
+   "raum": "besuch",
+   "x": 22.5,
+   "y": 11.5,
+   "name": "an der Tür zum Besuchszimmer"
+  },
+  {
+   "id": "am_hofbusch",
+   "raum": "hof",
+   "x": 22.5,
+   "y": 20.5,
+   "name": "am einzigen Busch"
+  },
+  {
+   "id": "im_hof",
+   "raum": "hof",
+   "x": 25.5,
+   "y": 18.5,
+   "name": "im Hof"
+  },
+  {
+   "id": "an_der_hofbank",
+   "raum": "hof",
+   "x": 19.5,
+   "y": 21.5,
+   "name": "an der Bank im Hof"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_gefaengnis",
+   "art": "elektrisch",
+   "name": "Laternen im ganzen Haus",
+   "raeume": [
+    "zelle_elf",
+    "zelle_23",
+    "zelle_24",
+    "waschkueche",
+    "gang",
+    "amtsstube",
+    "pforte",
+    "besuch",
+    "kammer",
+    "vorplatz",
+    "hof"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "zelle_elf",
+    "gang"
+   ],
+   [
+    "zelle_23",
+    "gang"
+   ],
+   [
+    "zelle_24",
+    "gang"
+   ],
+   [
+    "waschkueche",
+    "gang"
+   ],
+   [
+    "pforte",
+    "gang"
+   ],
+   [
+    "gang",
+    "besuch"
+   ],
+   [
+    "amtsstube",
+    "pforte"
+   ],
+   [
+    "amtsstube",
+    "kammer"
+   ],
+   [
+    "pforte",
+    "vorplatz"
+   ],
+   [
+    "besuch",
+    "hof"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

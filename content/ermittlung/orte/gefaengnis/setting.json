@@ -1,0 +1,26 @@
+{
+ "settingId": "gefaengnis",
+ "schauplatz": "Das Stadtgefängnis",
+ "datum": "Freitag, 13. November 1891",
+ "darstellung": {
+  "palette": {
+   "background": "#0b0d10",
+   "floor": "#56585c",
+   "floorAlt": "#4a4c50",
+   "wall": "#33373d",
+   "wallTop": "#565d66",
+   "trim": "#8d8674",
+   "accent": "#d8a24a",
+   "light": "#ffe0a8",
+   "danger": "#b3263a",
+   "text": "#f1ece2",
+   "fog": "#1a1e24"
+  },
+  "wetter": "fog",
+  "blitze": false,
+  "tagLicht": 0.72,
+  "nachtLicht": 0.1,
+  "ratsraum": "besuch",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

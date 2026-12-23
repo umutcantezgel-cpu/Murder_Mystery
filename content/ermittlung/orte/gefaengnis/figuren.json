@@ -1,0 +1,81 @@
+{
+ "settingId": "gefaengnis",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Kommissar / Die Kommissarin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#D8C27A",
+  "farbname": "Strohgelb",
+  "startRoom": "pforte",
+  "ermittlungsOrt": "am_pult",
+  "coordinates": {
+   "x": 12.5,
+   "y": 13.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, müde Schultern, Hände voller Erde",
+   "baseOutfit": "Kurzärmeliges Hemd, helle Leinenhose, nagelneue Gummistiefel",
+   "accessories": [
+    "Strohhut mit breiter Krempe",
+    "Notizblock mit Blumensamen-Werbung",
+    "Preisschild am linken Stiefel"
+   ],
+   "interactiveTool": "Taschenlampe",
+   "idleAnimation": "Nimmt den Strohhut ab, wischt sich die Stirn und schreibt eine Zeile auf"
+  },
+  "tatnacht": "Du hast seit heute früh Parzelle dreizehn, nach elf Jahren auf der Warteliste. In der Ruheprobe sitzt du auf deinem Klappstuhl neben dem Messgerät. Du atmest so leise, wie du kannst.",
+  "auftrag": "Um zwanzig vor elf ruft deine Dienststelle an. Deine Chefin sagt: „Du wolltest doch Ruhe im Grünen. Dann such mir in aller Ruhe den Täter, bevor der Sonntag anfängt.“",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#dcae8b",
+   "haar": "#3b2a1e",
+   "kopf": "fedora",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "bodkin",
+   "name": "Mr Bodkin",
+   "vollerName": "Horace Bodkin",
+   "age": 58,
+   "geschlecht": "m",
+   "roleTitle": "Der Oberaufseher",
+   "colorCode": "#3A4A63",
+   "farbname": "Dienstblau",
+   "ermittlungsOrt": "am_pult",
+   "look": {
+    "haut": "#e2b596",
+    "haar": "#8f8a82",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "isPotentialKiller": false
+  },
+  {
+   "id": "nib",
+   "name": "Mr Nib",
+   "vollerName": "Percival Nib",
+   "age": 67,
+   "geschlecht": "m",
+   "roleTitle": "Gast in Zelle elf",
+   "colorCode": "#8A7F6A",
+   "farbname": "Sandgrau",
+   "ermittlungsOrt": "in_elf",
+   "look": {
+    "haut": "#ecd0ba",
+    "haar": "#e6e2d8",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit",
+    "glatze": true
+   },
+   "isPotentialKiller": false
+  }
+ ]
+}

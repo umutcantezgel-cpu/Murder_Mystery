@@ -1,0 +1,2600 @@
+{
+ "format": "ermittlung/1",
+ "id": "ravensmoor_09",
+ "akte": "gefaengnis",
+ "nr": 9,
+ "titel": "Die andere Hälfte",
+ "untertitel": "Ein Brief ist ganz geblieben. Nun muss er nur noch an einer Schere vorbei.",
+ "minuten": 60,
+ "start": "am_tor",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "rm_brief_zu",
+  "blatt_ravensmoor_halb",
+  "rm_testament",
+  "rm_scharte",
+  "rm_gestaendnis",
+  "rm_crane_jahr",
+  "rm_gerade_kanten"
+ ],
+ "nimmt": [
+  "rm_koffer",
+  "rm_karte",
+  "rm_wir",
+  "rm_chronik",
+  "rm_zweimal",
+  "f_eier",
+  "rm_donnerstag",
+  "rm_scherenschnitt"
+ ],
+ "ende": [
+  "ereignis:e_abfahrt"
+ ],
+ "vorspann": [
+  "Freitag, acht Uhr. Silas rudert. Er hat den ganzen Weg über nichts gesagt, und du hast ihm aufmerksam zugehört.",
+  "Dann kommt eine Mauer aus dem Nebel. Sie ist grau, hoch und sehr sauber gefegt.",
+  "In deiner Manteltasche liegt ein gefaltetes Blatt. „Für Ambrose. Er soll es zuerst lesen.“ Du hast in der Nacht dreimal nachgesehen, ob es noch da ist.",
+  "Auf der Bank vor dem Tor sitzt schon jemand. Sie hat einen kleinen Koffer auf den Knien und sieht aus, als wäre sie gar nicht da."
+ ],
+ "abspann": [
+  "Drei Wochen später hängt in einer Seitenstraße ein neues Messingschild. „Vale. Detektei.“ Es ist sehr gerade aufgehängt. Ein Mann in Zelle dreiundzwanzig hat aufgeschrieben, wie man das macht.",
+  "Drinnen stehen zwei Schreibtische. An einem sitzt niemand.",
+  "Im Schrank liegt eine Mappe mit rotem Siegel. Darin stecken ein Brief, ein Foto und ein Stück schwarzes Papier mit einem vorsichtigen Kinn.",
+  "„We leave out is no.“ Kein was? Du hast alle Zeit der Welt, darüber nachzudenken. Jemand anderes wird es auch müssen."
+ ],
+ "neue": [
+  {
+   "id": "butler",
+   "name": "Pell",
+   "titel": "Zelle dreiundzwanzig",
+   "look": {
+    "coat": "#7c7f83",
+    "skin": "#d9b08c",
+    "hair": "#9c9c9c",
+    "hat": "none",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "gaertner",
+   "name": "Silas",
+   "titel": "Der Gärtner, heute mit Kahn",
+   "look": {
+    "coat": "#4B5A2E",
+    "skin": "#c99a74",
+    "hair": "#d8d8d0",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "zofe",
+   "name": "Tilly",
+   "titel": "Reisefertig",
+   "look": {
+    "coat": "#9BB0C4",
+    "skin": "#f2d6c0",
+    "hair": "#b5651d",
+    "hat": "bun",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "neffe",
+   "name": "Julian",
+   "titel": "Der Neffe, mit einem Korb",
+   "look": {
+    "coat": "#7A2E3A",
+    "skin": "#e6bfa3",
+    "hair": "#2e1d12",
+    "hat": "top",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "konstabler",
+   "name": "Konstabler Pim",
+   "titel": "Seit drei Wochen Polizist",
+   "look": {
+    "coat": "#2f3b52",
+    "hair": "#b07a45",
+    "hat": "cap",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "gaertner": "an_der_torlaterne",
+  "zofe": "an_der_torbank",
+  "bodkin": "hinter_dem_pult",
+  "neffe": "an_der_wartebank",
+  "konstabler": "im_gang_links",
+  "nib": "in_elf",
+  "butler": "in_23"
+ },
+ "fakten": [
+  {
+   "id": "rm_foto",
+   "titel": "Das ganze Haus vor dem Portal",
+   "text": "Ein Foto der Dienerschaft vom letzten Mai. Beim langen Stillstehen haben sich alle bewegt und sind verwischt. Nur Tilly ist gestochen scharf.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_aushang",
+   "titel": "Kurze Hausordnung",
+   "text": "Sie hängt an der Pforte, damit jeder gleich weiß, was nicht geht.",
+   "art": "schrift",
+   "zeilen": [
+    "Regel eins: Der Gefangene ist pünktlich. Er hat ja Zeit.",
+    "Regel sieben: Besuch ist am ersten Sonntag im Monat, von zwei bis drei.",
+    "Regel acht: Gepäck wird jederzeit angenommen. Der Gefangene ist dabei und benennt jedes Stück.",
+    "Regel elf: Gesungen wird leise und nur Fröhliches.",
+    "Regel zwölf: Briefe werden geöffnet und geprüft."
+   ],
+   "pruefung": {
+    "frage": "Welche Regel bringt dich noch heute zu Pell?",
+    "loesung": [
+     2
+    ],
+    "text": "Jederzeit steht da. Und der Gefangene ist dabei. Du bist also kein Besuch. Du bist nur jemand, der einen Koffer hat.",
+    "gibt": [
+     "m_regel_acht"
+    ]
+   }
+  },
+  {
+   "id": "rm_freitag",
+   "titel": "Pells Plan für Freitag",
+   "text": "In die Wand geritzt, aber sehr gerade.",
+   "art": "schrift",
+   "amRand": true,
+   "zeilen": [
+    "Sechs Uhr: Boden.",
+    "Sieben Uhr: Boden, noch einmal. Er ist uneben.",
+    "Acht Uhr: Hemden der anderen.",
+    "Halb sieben am Abend: Vielleicht Silas."
+   ]
+  },
+  {
+   "id": "rm_loch",
+   "titel": "Ein Brief mit einem Loch",
+   "text": "Mr Nib glaubt, seine Tochter hat zwei Zeilen herausgeschnitten, weil sie böse auf ihn ist. Die Schere war aber rund und klein.",
+   "art": "aussage"
+  },
+  {
+   "id": "rm_vertrag",
+   "titel": "Ein Stück von einem Vertrag",
+   "text": "Mr Nib sagt: Der Streifen wurde in Wellen aus einem Bogen geschnitten. Jeder Partner bekommt ein Stück. Die Tinte ist keine Woche alt, und das Papier trägt eine halbe Krone.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_band_vier",
+   "titel": "Band vier: Papier",
+   "text": "Die Seite ist fettig vom vielen Aufschlagen. Am Rand stehen Bleistiftpunkte.",
+   "art": "schrift",
+   "zeilen": [
+    "Ein Brief ist ein Papier, das dem Gefangenen übergeben wird.",
+    "Wer einen Brief übergeben will, legt ihn zuerst dem Oberaufseher vor.",
+    "Was zum Weinen führt, wird entfernt, denn Weinen stört die Nachtruhe.",
+    "Vorlesen ist erwünscht. Es dient der Bildung."
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile hält die Schere auf?",
+    "loesung": [
+     3
+    ],
+    "text": "Ein Brief ist nur ein Brief, wenn man ihn übergibt. Wer vorliest, übergibt nichts. Er redet bloß.",
+    "gibt": [
+     "rm_vorlesen"
+    ]
+   }
+  },
+  {
+   "id": "rm_vorlesen",
+   "titel": "Vorlesen ist keine Post",
+   "text": "In Band vier steht: Vorlesen ist erwünscht. Davon, dass man vorher etwas herausschneiden muss, steht dort nichts.",
+   "art": "gedanke"
+  },
+  {
+   "id": "rm_schachtel",
+   "titel": "Mr Bodkins Schachtel",
+   "text": "Er wirft nichts fort. Zweiundzwanzig Jahre lang hat er jeden herausgeschnittenen Satz aufgehoben. Abends liest er sie sich vor, damit sie jemand gehört hat.",
+   "art": "aussage"
+  },
+  {
+   "id": "rm_ada",
+   "titel": "Zwei Zeilen von Ada",
+   "text": "Sie lagen in Mr Bodkins Schachtel. Sie gehören in ein Loch in einem Brief in Zelle elf.",
+   "art": "schrift",
+   "zeilen": [
+    "Die Kleine ist da. Sie heißt Percy, nach dir.",
+    "Ich bin nicht mehr böse."
+   ]
+  },
+  {
+   "id": "blatt_ravensmoor_ganz",
+   "titel": "Das ganze Blatt",
+   "text": "Lord Edmunds zweiter Brief, ohne einen einzigen Schnitt. Pell hat ihn gehört.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Dreißig Jahre lang habe ich gesagt:",
+    "Pell ist nicht mein Sohn.",
+    "Es war gelogen. Morgen gehört ihm alles."
+   ]
+  },
+  {
+   "id": "rm_ps",
+   "titel": "Die Rückseite",
+   "text": "Fast hätte sie niemand gelesen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Das Testament steckt im Keller hinter dem Pflaumenmus.",
+    "Komm um halb sieben zum Frühstück. Zwei Tassen.",
+    "Ich kann jetzt Eier. E."
+   ]
+  },
+  {
+   "id": "riss_ravensmoor",
+   "titel": "Lord Edmund in schwarzem Papier",
+   "text": "Von Mr Crane geschnitten. Am Kinn sitzt die Scharte seiner Schere. Hinten klebt ein Streifen Papier mit fünf Wörtern.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "… we leave out is no …"
+   ]
+  },
+  {
+   "id": "rm_vorher",
+   "titel": "Eine Quittung im Voraus",
+   "text": "Mr Crane schnitt Lord Edmunds Gesicht aus und klebte den Streifen dahinter, noch bevor etwas geschehen war. Er wusste, dass jemand gehen würde. Er wusste nur nicht, wer und wie.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "rm_firma",
+   "titel": "Ein Vertrag mit wem?",
+   "text": "Mr Crane hat in dieser Woche etwas gegründet. Der Vertrag wurde in Wellen zerschnitten. Du hast eins von mehreren Stücken.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "buch_vale",
+   "titel": "Vales Dienstbuch",
+   "text": "Die letzten zwei Seiten. Auf der einen steht ein Plan, auf der anderen fast nichts.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zimmer mieten. Zwei Schreibtische. Einer bleibt frei, falls ich rechtzeitig frage.",
+    "Erste Regel des Hauses: Wir lesen beide Seiten.",
+    "Der Fall ist gelöst. Etwas fehlt."
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "aushang",
+   "ort": [
+    14.5,
+    11.5
+   ],
+   "titel": "Der Aushang",
+   "text": [
+    "Neben der Standuhr hängt eine Tafel. Jemand hat die Buchstaben mit dem Lineal unterstrichen und dann noch das Lineal nachgezogen."
+   ],
+   "gibt": [
+    "rm_aushang"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "koffer9",
+   "ort": "pult",
+   "titel": "Pells Koffer",
+   "text": [
+    "Der Koffer liegt offen auf dem Pult. Mr Bodkin hat Band zwei der Vorschriften danebengelegt und eine Lupe."
+   ],
+   "wenn": [
+    "m_gepaeck"
+   ],
+   "handgriffe": [
+    {
+     "id": "pruefen",
+     "text": "Die Kontrolle über dich ergehen lassen",
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Ein Zinnsoldat zu Besuch. Zweiundzwanzig Jahre bin ich hier, und das ist mir neu."
+      },
+      "Er schreibt es ein, unter „Besucher“, mit Dienstgrad. Dann nimmt er den großen Schlüssel vom Brett."
+     ],
+     "gibt": [
+      "m_koffer_ok"
+     ],
+     "raetsel": "r_koffer9"
+    }
+   ]
+  },
+  {
+   "id": "zelle23",
+   "ort": "pritsche_23",
+   "titel": "Zelle dreiundzwanzig",
+   "text": [
+    "Pell war eine einzige Nacht hier. Die Decke hat Kanten wie ein Tablett. Der Blechnapf glänzt. An der Wand hängt ein Plan für Freitag, mit einem Nagel in den Putz geritzt."
+   ],
+   "wenn": [
+    "m_koffer_ok"
+   ],
+   "handgriffe": [
+    {
+     "id": "plan",
+     "text": "Den Plan lesen",
+     "zeilen": [
+      "Die letzte Zeile ist noch leer. Er hat sie trotzdem schon mit dem Lineal unterstrichen. Du fragst dich, woher er hier ein Lineal hat."
+     ],
+     "gibt": [
+      "rm_freitag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "waesche",
+   "ort": "an_der_mangel",
+   "titel": "Zwölf Leinen voller Hemden",
+   "text": [
+    "Auf elf Leinen hängen die Hemden kreuz und quer. Auf der zwölften hängen sie nach Größe, die Kragen alle nach Osten.",
+    "Zwei Gefangene stehen davor und staunen. „Das hat der Neue gemacht“, flüstert der eine. „In einer halben Stunde. Und dabei gesummt.“",
+    "„Regel elf“, sagt der andere. „War es denn etwas Fröhliches?“ Der erste denkt nach. „Es wollte mal eins werden.“"
+   ],
+   "wenn": [
+    "m_koffer_ok"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "vorschriften9",
+   "ort": "vorschriften",
+   "titel": "Elf Bände Vorschriften",
+   "text": [
+    "Band eins: Türen. Band zwei: Dinge. Band drei: Suppe. Band vier: Papier. Band vier ist der einzige, dessen Rücken geknickt ist."
+   ],
+   "gibt": [
+    "rm_band_vier"
+   ],
+   "wenn": [
+    "ereignis:e_schere"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "amtstuer",
+   "ort": "tuer_amt",
+   "titel": "Die Tür mit dem Milchglas",
+   "text": [
+    "Sie steht einen Spalt offen. Dahinter raschelt es. Dann hörst du eine Stimme, die du kaum wiedererkennst, so leise ist sie."
+   ],
+   "wenn": [
+    "ereignis:e_postdienst",
+    "!rm_schachtel"
+   ],
+   "handgriffe": [
+    {
+     "id": "horchen",
+     "text": "Horchen",
+     "zeilen": [
+      "Er putzt sich die Nase, zweimal. Dann schließt er die Schachtel, stellt sie in den Schrank und ist wieder der Oberaufseher."
+     ],
+     "gibt": [
+      "rm_schachtel"
+     ],
+     "raetsel": "l_post"
+    }
+   ]
+  },
+  {
+   "id": "schachtel",
+   "ort": "amtsschrank",
+   "titel": "Die Schachtel im Schrank",
+   "text": [
+    "Eine Hutschachtel, bis obenhin voll mit schmalen Streifen. Manche sind schon gelb. Auf dem Deckel steht: „Zu schade.“"
+   ],
+   "wenn": [
+    "rm_schachtel",
+    "!ereignis:e_schachtel"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "Mr Nibs Zeilen suchen",
+     "zeilen": [
+      "Du legst alles andere so zurück, wie es lag. Du hast das Gefühl, durch zweihundert Schlüssellöcher gesehen zu haben."
+     ],
+     "gibt": [
+      "rm_ada"
+     ],
+     "raetsel": "r_ada"
+    }
+   ]
+  },
+  {
+   "id": "kammertuer",
+   "ort": "tuer_kammer",
+   "titel": "Die Tür zur Kleiderkammer",
+   "text": [
+    "Ein Schild hängt daran: „Schlüssel beim Oberaufseher.“ Darunter steht in kleinerer Schrift: „Der Schlüssel liegt seit Dienstag in der Kammer. Bodkin.“"
+   ],
+   "wenn": [
+    "thema:butler_mitgenommen"
+   ],
+   "handgriffe": [
+    {
+     "id": "oeffnen",
+     "text": "Das Schloss öffnen",
+     "zeilen": [
+      "Mr Bodkin steht hinter dir. Er studiert Band eins, Türen, und zwar verkehrt herum. „Ich habe nichts gesehen“, sagt er. „Das trage ich ein.“"
+     ],
+     "gibt": [
+      "m_kammer"
+     ],
+     "braucht": "m_draht",
+     "raetsel": "r_kammer",
+     "fehlt": "Mit bloßen Fingern geht es nicht. Du bräuchtest jemanden, der sich mit Schlössern auskennt. In einem Gefängnis sollte sich so jemand finden."
+    }
+   ]
+  },
+  {
+   "id": "regal23",
+   "ort": "regal_b",
+   "titel": "Schachtel dreiundzwanzig",
+   "text": [
+    "Das Regal ist grau vor Staub. Nur eine Schachtel ist sauber. Sie hat sich offenbar geschämt.",
+    "Auf dem Zettel steht: „Eine Uhr. Ein Medaillon. Ein Taschentuch, gebügelt. Schwarzes Papier, wertlos.“"
+   ],
+   "wenn": [
+    "m_kammer"
+   ],
+   "handgriffe": [
+    {
+     "id": "papier",
+     "text": "Das wertlose Papier ansehen",
+     "zeilen": [
+      "Du hältst Lord Edmund gegen das Licht. Er sieht zur Seite, wie jemand, der gleich etwas sagen will."
+     ],
+     "gibt": [
+      "riss_ravensmoor"
+     ],
+     "raetsel": "r_riss"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "gaertner",
+   "gruss": [
+    "Silas steht unter der Laterne. Unter seiner Jacke ragt ein Stiel hervor. Es ist die letzte Rose des Jahres, und sie ist ein wenig zerdrückt.",
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gaertner_rose",
+     "frage": "Ist die für Pell?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Sie war übrig."
+      },
+      "Er hat bestimmt eine Stunde gesucht, bis eine übrig war."
+     ]
+    },
+    {
+     "id": "gaertner_warten",
+     "frage": "Kommen Sie nicht mit hinein?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Erst Sie. Sie haben was zu sagen. Ich hab nur was zu schweigen. Das hat Zeit."
+      }
+     ]
+    },
+    {
+     "id": "gaertner_foto",
+     "frage": "Was haben Sie da unter dem Arm?",
+     "zeilen": [
+      "Es ist ein Rahmen, in eine Pferdedecke gewickelt. Er wickelt ihn aus, als wäre er ein Pflänzchen.",
+      {
+       "wer": "gaertner",
+       "text": "Hing in der Küche. Mrs Hobbs sagt, er soll wissen, dass er fehlt. Zeigen Sie es ihm. Ich kann so was nicht."
+      }
+     ],
+     "gibt": [
+      "rm_foto"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_brief_zu"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Gut, dass Sie ihn haben. Nicht verlieren."
+      },
+      "Das waren sieben Wörter. Für Silas ist das eine Rede."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_foto"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Ich hab auch gewackelt. Eine Biene."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    },
+    "Er sieht auf die Mauer. Man merkt, dass er überlegt, was daran hochwachsen könnte."
+   ],
+   "wenn": [
+    "!ereignis:e_hinaus"
+   ]
+  },
+  {
+   "person": "zofe",
+   "gruss": [
+    "Tilly rückt ihren Koffer ein Stück zur Seite, damit du dich setzen kannst.",
+    {
+     "wer": "zofe",
+     "text": "Guten Morgen. Hier zieht es. An der linken Seite weniger."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofe_wohin",
+     "frage": "Wohin fahren Sie?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Nach London."
+      },
+      "Mehr sagt sie nicht. Du hast ja auch nicht mehr gefragt."
+     ]
+    },
+    {
+     "id": "zofe_wann",
+     "frage": "Wann fährt Ihr Zug?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Um zwölf. Die Kutsche kommt um elf. Ich wollte vorher noch die Schlüssel abgeben."
+      },
+      "Sie hält den Bund von Ravensmoor im Schoß. Der kleine Schlüssel, der klemmt, ist mit einem blauen Faden markiert."
+     ]
+    },
+    {
+     "id": "zofe_drin",
+     "frage": "Wollen Sie Pell besuchen?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Ich möchte, dass er sie bekommt. Ich möchte nicht, dass er mich ansieht."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum nicht?"
+      },
+      {
+       "wer": "zofe",
+       "text": "Er hat mir immer alles gesagt, was ich wissen muss. Ich ihm nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_karte"
+     ],
+     "zeilen": [
+      "Sie legt die Hand auf die Schürzentasche. Nur ganz kurz, so wie man nachsieht, ob ein Vogel noch da ist.",
+      {
+       "wer": "zofe",
+       "text": "Man wird ja sehen dürfen, wie es dort aussieht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_foto"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Der Fotograf hat gesagt, wir sollen eine halbe Minute nicht atmen. Die anderen haben gedacht, er macht Spaß."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zofe",
+     "text": "Dazu haben Sie mich nichts gefragt."
+    },
+    "Sie sieht dich dabei nicht an. Sie sieht auf ihre Schuhe."
+   ],
+   "wenn": [
+    "!ereignis:e_hinaus"
+   ]
+  },
+  {
+   "person": "bodkin",
+   "gruss": [
+    "Hinter dem Pult steht ein breiter Mann in Dienstblau. Vor ihm liegen sechs Bleistifte, der Länge nach geordnet.",
+    {
+     "wer": "bodkin",
+     "text": "Bodkin. Oberaufseher. Heute ist Freitag."
+    },
+    {
+     "wer": "ich",
+     "text": "Guten Morgen. Ich möchte zu Ambrose Pell."
+    },
+    {
+     "wer": "bodkin",
+     "text": "Heute ist immer noch Freitag."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bodkin_besuch",
+     "frage": "Können Sie keine Ausnahme machen?",
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Ich habe in zweiundzwanzig Jahren eine einzige Ausnahme gemacht. Es ging um eine Katze. Sie wohnt jetzt hier."
+      }
+     ]
+    },
+    {
+     "id": "bodkin_stifte",
+     "frage": "Schöne Bleistifte.",
+     "zeilen": [
+      "Zum ersten Mal sieht er dich an, als wärst du ein Mensch und kein Freitag.",
+      {
+       "wer": "bodkin",
+       "text": "Ich hatte sie nach Farbe. Der Neue in dreiundzwanzig hat sie gestern Abend nach Länge gelegt. Ich war erst empört. Dann habe ich darüber geschlafen. Länge ist besser."
+      }
+     ]
+    },
+    {
+     "id": "bodkin_koffer",
+     "frage": "Ich bin gar kein Besuch. Ich bringe Gepäck.",
+     "zeilen": [
+      "Er sieht auf den Aushang. Er kennt ihn auswendig. Er sieht trotzdem nach.",
+      {
+       "wer": "bodkin",
+       "text": "Regel acht. Jederzeit. Der Gefangene ist dabei."
+      },
+      "Er schweigt so lange, dass die Standuhr dreimal schlagen könnte. Dann klopft er zweimal auf das Pult.",
+      {
+       "wer": "bodkin",
+       "text": "Stellen Sie ihn hierhin. Es wird aber alles geprüft. Auch die Socken."
+      }
+     ],
+     "gibt": [
+      "m_gepaeck"
+     ],
+     "wenn": [
+      "m_regel_acht"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_brief_zu"
+     ],
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Post. Die wird geprüft. Eins nach dem anderen."
+      },
+      "Du steckst den Brief schnell wieder ein."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "bodkin",
+     "text": "Dafür gibt es ein Formular. Wir haben es nur nicht da."
+    },
+    {
+     "wer": "bodkin",
+     "text": "Das steht nicht am Aushang. Also gibt es das nicht."
+    }
+   ],
+   "wenn": [
+    "!m_koffer_ok"
+   ]
+  },
+  {
+   "person": "neffe",
+   "gruss": [
+    "Julian sitzt auf der Wartebank, mit einem Korb auf den Knien. Seine Schuhe sind geputzt. Eine Socke leider auch.",
+    {
+     "wer": "neffe",
+     "text": "Ich bin seit sieben hier. Ich bin mit Doktor Marshs Wagen gekommen. Ich gehe gleich hinein. Seit sieben gehe ich gleich hinein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "neffe_korb",
+     "frage": "Was ist in dem Korb?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Eier. Ich hab elf gekocht. Eins ist gelungen. Ich weiß nur nicht mehr, welches."
+      }
+     ]
+    },
+    {
+     "id": "neffe_angst",
+     "frage": "Wovor haben Sie Angst?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Ich bin mit ihm aufgewachsen. Er hat mir die Schleifen gebunden. Und jetzt weiß ich nicht, was man sagt. Er hat Onkel Edmund … Und er ist mein Vetter. Es passt nicht in denselben Kopf."
+      },
+      {
+       "wer": "ich",
+       "text": "Das muss es auch nicht. Nicht an einem Freitag."
+      }
+     ]
+    },
+    {
+     "id": "neffe_erbe",
+     "frage": "Was wird jetzt aus Ravensmoor?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Es gehört ihm. So steht es da. Ich passe nur auf. Heute früh habe ich angefangen, die Kladden zu lesen. Wussten Sie, dass wir dreiundvierzig Löffel haben?"
+      },
+      "Es klingt, als hätte er gerade vom Meer erzählt."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_testament"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Mr Crane hat angeboten, es auszulegen. Tante Constance hat ihm angeboten, ihn hinauszubegleiten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_foto"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Der Fleck da bin ich. Ich hatte Schluckauf."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "neffe",
+     "text": "Ich gehe gleich hinein."
+    },
+    {
+     "wer": "neffe",
+     "text": "Möchten Sie ein Ei? Es ist entweder hart oder noch ein Geheimnis."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vetter9"
+   ]
+  },
+  {
+   "person": "butler",
+   "gruss": [
+    "Er steht gerade, die Hände an der Naht. Die Fingerspitzen der linken sind noch ein wenig blau.",
+    {
+     "wer": "butler",
+     "text": "Ich werde gut behandelt. Der Boden ist uneben. Dafür kann niemand etwas."
+    }
+   ],
+   "themen": [
+    {
+     "id": "butler_nacht",
+     "frage": "Haben Sie geschlafen?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Nicht übermäßig. Gegen drei habe ich die Schlüssel des Aufsehers geordnet. Er schlief. Ich wollte nicht stören."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie hatten die Schlüssel in der Hand? Alle?"
+      },
+      {
+       "wer": "butler",
+       "text": "Vierundzwanzig. Der für das Tor war rostig. Ich habe ihn geölt und zurückgehängt."
+      }
+     ]
+    },
+    {
+     "id": "butler_brief9",
+     "frage": "Wissen Sie, von wem der Brief ist?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Sie haben Ihre Hand auf der Tasche, seit Sie hier sind. So hält man nur Dinge, die nicht für einen selbst sind."
+      },
+      "Er rückt den Stuhl zurecht, auf dem er nicht sitzt.",
+      {
+       "wer": "butler",
+       "text": "Ich kann warten. Ich möchte nur, dass Sie wissen, dass ich warte."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_foto"
+     ],
+     "zeilen": [
+      "Er sieht es lange an. Er sagt die Namen, einen nach dem anderen, auch die der verwischten.",
+      {
+       "wer": "butler",
+       "text": "Mrs Hobbs hat gelacht. Darum hat sie zwei Köpfe. Nur Miss Wren hat stillgehalten. Sie hält immer still."
+      },
+      "Dann schiebt er das Bild über die Leiste zurück, mit zwei Fingern.",
+      {
+       "wer": "butler",
+       "text": "Behalten Sie es bitte. Ich habe sie alle im Kopf. Und dort staubt nichts ein."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Das kenne ich. Bitte legen Sie es wieder weg."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "butler",
+     "text": "Verzeihung. Ich höre Ihnen zu. Ich denke nur gerade an Ihre Tasche."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schere",
+    "!ereignis:e_ganz"
+   ]
+  },
+  {
+   "person": "konstabler",
+   "gruss": [
+    "Konstabler Pim hütet die Pforte. Er trägt neue Socken. Sie kommen dir bekannt vor.",
+    {
+     "wer": "konstabler",
+     "text": "Von Pell. Er hat gesagt, er hat elf Paar und nur zwei Füße."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konstabler_bodkin",
+     "frage": "Wie ist Mr Bodkin so?",
+     "zeilen": [
+      {
+       "wer": "konstabler",
+       "text": "Streng. Aber gestern Abend hat er in der Amtsstube geredet, ganz lange, und da war keiner drin außer ihm."
+      }
+     ]
+    },
+    {
+     "id": "konstabler_socken",
+     "frage": "Haben Sie Ihren Bericht fertig?",
+     "zeilen": [
+      {
+       "wer": "konstabler",
+       "text": "Fast. Ich hab geschrieben: „Der Gefangene war sehr nett.“ Darf man das?"
+      },
+      {
+       "wer": "ich",
+       "text": "Wenn es stimmt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstabler",
+     "text": "Ich bin nur vertretungsweise hier."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schere",
+    "!ereignis:e_schachtel"
+   ]
+  },
+  {
+   "person": "nib",
+   "gruss": [
+    "Die Tür zu Zelle elf steht offen. Sie klemmt seit neun Jahren. Der alte Herr darin hat versprochen, trotzdem zu bleiben.",
+    {
+     "wer": "nib",
+     "text": "Percival Nib. Urkunden, Zeugnisse, Stammbäume. Alles selbst gemacht. Es war schöner als die echten, nur leider nicht echt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nib_papier",
+     "frage": "Sie kennen sich mit Papier aus?",
+     "zeilen": [
+      {
+       "wer": "nib",
+       "text": "Ich habe drei Herzögen den Großvater geschrieben. Papier ist wie ein Mensch. Halten Sie es gegen das Licht, und es sagt Ihnen, wo es herkommt."
+      }
+     ]
+    },
+    {
+     "id": "nib_post",
+     "frage": "Bekommen Sie manchmal Post?",
+     "zeilen": [
+      "Er zieht einen Brief unter dem Kissen hervor. Er ist so oft gefaltet, dass er fast von allein aufgeht. In der Mitte ist ein Loch, sauber geschnitten, zwei Zeilen hoch.",
+      {
+       "wer": "nib",
+       "text": "Von meiner Tochter Ada. Seit elf Jahren der erste. „Lieber Vater, das Dach ist dicht, der Winter kann kommen.“ Dann das Loch. Dann „Ada“."
+      },
+      {
+       "wer": "nib",
+       "text": "Sie muss sehr böse auf mich sein. So böse, dass sie es hingeschrieben und dann wieder herausgeschnitten hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Das glauben Sie?"
+      },
+      {
+       "wer": "nib",
+       "text": "Was sonst? Wer schneidet denn in fremden Briefen herum?"
+      }
+     ],
+     "gibt": [
+      "rm_loch"
+     ]
+    },
+    {
+     "id": "nib_schloss",
+     "frage": "Könnten Sie ein altes Schloss öffnen?",
+     "zeilen": [
+      {
+       "wer": "nib",
+       "text": "Ich? Ich bin Fälscher, kein Einbrecher. Das sind zwei ganz verschiedene Berufe."
+      },
+      "Er sieht zur Tür. Dann zieht er einen gebogenen Draht aus seiner Matratze.",
+      {
+       "wer": "nib",
+       "text": "Vom Hörensagen weiß ich: Man hebt immer nur den Stift, der klemmt. Und man hat Geduld. Mein Bettnachbar hatte keine. Darum war er hier."
+      }
+     ],
+     "gibt": [
+      "m_draht"
+     ],
+     "wenn": [
+      "stelle:kammertuer"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_ada"
+     ],
+     "zeilen": [
+      "Du legst ihm die zwei Zeilen in die Hand. Er liest sie. Er liest sie noch einmal. Dann legt er sie in das Loch in seinem Brief, und sie passen auf das Haar genau.",
+      {
+       "wer": "nib",
+       "text": "Percy. So hat meine Mutter mich genannt. Sie hat dem Kind meinen richtigen Namen gegeben. Den einzigen, den ich nicht gefälscht habe."
+      },
+      "Er sucht nach einem Taschentuch. Du gibst ihm deins. Regel zwölf, denkst du. Es führt wirklich zum Weinen. Es sieht nur ganz anders aus, als Mr Bodkin glaubt."
+     ],
+     "gibt": [
+      "m_nib_froh"
+     ]
+    },
+    {
+     "fakt": [
+      "rm_brief_zu"
+     ],
+     "zeilen": [
+      {
+       "wer": "nib",
+       "text": "Ein echtes Blatt, eine echte Hand und nicht ein einziger Schnitt. Dass ich das hier noch einmal sehe!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "nib",
+       "text": "Fünf Wörter, alle echt. Und zusammen eine Fälschung. Das ist die feinste Arbeit, die es gibt. Da kommt unsereins nicht mit."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "riss_ravensmoor"
+     ],
+     "zeilen": [
+      "Er sieht das Gesicht nur kurz an. Dann dreht er das schwarze Papier um, und seine Brille rutscht vor Freude.",
+      {
+       "wer": "nib",
+       "text": "Oh, ist das schön. Sehen Sie die Kante hier unten? Die ist nicht gerade. Die ist gewellt. So schneidet man Verträge."
+      },
+      {
+       "wer": "nib",
+       "text": "Man schreibt alles auf einen einzigen Bogen. Dann schneidet man ihn in Wellen auseinander. Jeder bekommt ein Stück. Nur wenn alle Stücke zusammenliegen, gilt es. Und nur dann kann man es lesen."
+      },
+      "Er hält es gegen das kleine Fenster. In dem Streifen schimmert eine halbe Krone.",
+      {
+       "wer": "nib",
+       "text": "Teures Papier. Und die Tinte ist noch schwarz wie ein Rabe. Die ist keine Woche alt. Irgendwo hat gerade jemand eine Firma gegründet."
+      }
+     ],
+     "gibt": [
+      "rm_vertrag"
+     ]
+    },
+    {
+     "fakt": [
+      "rm_crane_jahr"
+     ],
+     "zeilen": [
+      {
+       "wer": "nib",
+       "text": "Dieselbe Hand. Sehen Sie das kleine s? Es steht da wie ein Vogel auf einem Bein. Wer hat das geschrieben?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ein Anwalt. Er sagt, er schneidet nur."
+      },
+      {
+       "wer": "nib",
+       "text": "Dann passen Sie auf Ihre Papiere auf."
+      }
+     ],
+     "gibt": [
+      "m_schrift"
+     ],
+     "wenn": [
+      "rm_vertrag"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nib",
+     "text": "Das ist leider echt. Dafür bin ich nicht zuständig."
+    },
+    {
+     "wer": "nib",
+     "text": "Hübsch. Aber ohne Wasserzeichen erkenne ich nicht einmal meine eigene Tante."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schere"
+   ]
+  },
+  {
+   "person": "bodkin",
+   "gruss": [
+    "Mr Bodkin prüft mit dem Daumen, ob die Schere scharf ist. Sie ist es nicht. Er schneidet eben gründlich."
+   ],
+   "themen": [
+    {
+     "id": "bodkin_warum9",
+     "frage": "Warum schneiden Sie in Briefen?",
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Weil es sonst keiner tut."
+      },
+      "Das ist keine Antwort. Er merkt es selbst und sieht zum Fenster."
+     ]
+    },
+    {
+     "id": "bodkin_crane9",
+     "frage": "War ein Mr Crane hier?",
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Gestern um sieben. Er wollte wissen, ob wir hier Briefe prüfen. Ich habe Ja gesagt. Er sagte: „Das ist sehr beruhigend.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_brief_zu"
+     ],
+     "zeilen": [
+      "Er hält dir die offene Hand hin. In der anderen wartet die Schere."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_loch"
+     ],
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Kein Kommentar zu Löchern."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "bodkin",
+     "text": "Regel zwölf."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schere",
+    "!ereignis:e_bereit"
+   ],
+   "id": "bodkin#2"
+  },
+  {
+   "person": "butler",
+   "gruss": [
+    "Pell hat sich gesetzt. Du hast ihn noch nie sitzen sehen, ohne dass er vorher gefragt hat.",
+    {
+     "wer": "butler",
+     "text": "Und auf der Rückseite? Ich lese immer beide Seiten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "butler_rueckseite",
+     "frage": "Die Rückseite vorlesen",
+     "zeilen": [
+      "„Falls ich es wieder nicht sage: Das Testament steckt im Keller hinter dem Pflaumenmus. Komm um halb sieben zum Frühstück. Zwei Tassen. Ich kann jetzt Eier. E.“",
+      {
+       "wer": "butler",
+       "text": "Er hat mir am Mittwoch gesagt: morgen zwei Tassen. Ich habe es in den Plan geschrieben. Ich dachte, er erwartet jemanden."
+      },
+      {
+       "wer": "ich",
+       "text": "Ja. Sie."
+      },
+      "Es dauert einen Augenblick. Dann legt er die Hand vor den Mund, die linke, die blaue."
+     ],
+     "gibt": [
+      "rm_ps"
+     ]
+    },
+    {
+     "id": "butler_morgen",
+     "frage": "Er wollte es am nächsten Tag allen sagen.",
+     "zeilen": [
+      {
+       "wer": "ich",
+       "text": "Beim Dinner sagte er zu mir: „Morgen möchte ich Ihnen jemanden vorstellen. Sie kennen ihn schon. Und keiner weiß, wer er ist.“"
+      },
+      {
+       "wer": "butler",
+       "text": "Dann hätte ich nur bis zum Morgen warten müssen."
+      },
+      "Du könntest jetzt etwas Freundliches sagen. Es wäre leicht. Es müsste nur etwas fehlen.",
+      {
+       "wer": "ich",
+       "text": "Ja."
+      },
+      {
+       "wer": "butler",
+       "text": "Danke. Alle anderen werden Nein sagen."
+      }
+     ],
+     "wenn": [
+      "thema:butler_rueckseite"
+     ]
+    },
+    {
+     "id": "butler_neun",
+     "frage": "Lady Constance lässt Ihnen etwas ausrichten. Es waren neun.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Neun?"
+      },
+      {
+       "wer": "ich",
+       "text": "So oft hat er gelacht. Sie haben einmal nicht gehört. Da ging es um Sie."
+      },
+      "Er zählt an den Fingern nach. Beim neunten hält er inne und behält ihn in der Hand."
+     ],
+     "wenn": [
+      "rm_zweimal",
+      "thema:butler_rueckseite"
+     ]
+    },
+    {
+     "id": "butler_hobbs",
+     "frage": "Mrs Hobbs sagt, sie weiß jetzt, warum.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Warum was?"
+      },
+      {
+       "wer": "ich",
+       "text": "Warum er sie gefragt hat, wie man Eier kocht. Für zwei."
+      },
+      {
+       "wer": "butler",
+       "text": "Er kam herunter? In die Küche? Selbst?"
+      },
+      "Man merkt, dass ihn das beinahe noch mehr umwirft als der Brief."
+     ],
+     "wenn": [
+      "thema:butler_rueckseite"
+     ]
+    },
+    {
+     "id": "butler_wer",
+     "frage": "Wissen Sie, wer den Brief zerschnitten hat?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Mr Crane war am Nachmittag mit den Briefen allein. Ich habe ihm Tee gebracht. Er sagte: „Ich räume nur auf.“ Ich war dankbar."
+      },
+      "Er sieht auf seine Hände.",
+      {
+       "wer": "butler",
+       "text": "Er hat Papier geschnitten. Das andere war ich. Bitte schreiben Sie es so auf. In dieser Reihenfolge, aber beides."
+      }
+     ],
+     "wenn": [
+      "thema:butler_rueckseite"
+     ]
+    },
+    {
+     "id": "butler_wort",
+     "frage": "Ich habe mein Wort gehalten. Aber alle wissen es jetzt.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Von wem?"
+      },
+      {
+       "wer": "ich",
+       "text": "Von ihm. Es stand im Testament. „Meinem Sohn.“ Lady Constance hat es laut vorgelesen, bis unters Dach."
+      },
+      {
+       "wer": "butler",
+       "text": "Vor Mrs Hobbs?"
+      },
+      {
+       "wer": "ich",
+       "text": "Vor allen."
+      },
+      "Er richtet seinen Kragen, als kämen sie gleich herein."
+     ],
+     "wenn": [
+      "g_rm_pell_versprochen",
+      "thema:butler_rueckseite"
+     ]
+    },
+    {
+     "id": "butler_ohren",
+     "frage": "Julian sagt, Sie haben seine Ohren.",
+     "zeilen": [
+      "Pell fasst sich ans Ohr, ganz vorsichtig, wie an etwas Geliehenes.",
+      {
+       "wer": "butler",
+       "text": "Ich habe sie immer für unpraktisch gehalten. Ich werde das noch einmal überdenken."
+      }
+     ],
+     "wenn": [
+      "g_rm_pell_offen",
+      "thema:butler_rueckseite"
+     ]
+    },
+    {
+     "id": "butler_mitgenommen",
+     "frage": "Sie wollten mir noch etwas sagen.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Ich habe am Mittwoch beim Abräumen etwas eingesteckt, das mir nicht gehört. Es lag unter der Serviette Seiner Lordschaft."
+      },
+      {
+       "wer": "butler",
+       "text": "Mr Crane hatte den ganzen Abend Gesichter ausgeschnitten, zum Zeitvertreib. Dieses war besonders gut getroffen. Ich besitze sonst kein Bild von ihm, auf dem er alt ist."
+      },
+      {
+       "wer": "butler",
+       "text": "Es liegt jetzt in der Kleiderkammer, in Schachtel dreiundzwanzig. Es stört mich, dass es niemand eingetragen hat."
+      }
+     ],
+     "wenn": [
+      "thema:butler_rueckseite"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_testament"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Ein Haus. Ich wüsste gar nicht, wo ich zuerst anfangen sollte, nicht zu putzen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      "Er nimmt den Streifen aus deinem Dienstbuch und legt ihn auf den Brief, genau über die mittlere Zeile. Er deckt sie vollkommen zu.",
+      {
+       "wer": "butler",
+       "text": "Derselbe Satz. Er braucht nur Nachbarn."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "riss_ravensmoor"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Das ist er. Sehen Sie das Kinn? So hielt er es, wenn er jemanden loben wollte und es dann doch nicht tat."
+      },
+      {
+       "wer": "butler",
+       "text": "Nehmen Sie es mit, wenn es etwas nützt. Ich habe jetzt den Brief."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "butler",
+     "text": "Verzeihung. Ich habe gerade etwas nachgelesen. Im Kopf."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ganz"
+   ],
+   "id": "butler#2"
+  },
+  {
+   "person": "neffe",
+   "gruss": [
+    {
+     "wer": "neffe",
+     "text": "Es war das siebte. Das gute Ei. Wir haben es geteilt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "neffe",
+     "text": "Nächsten Freitag mache ich zwölf."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vetter9"
+   ],
+   "id": "neffe#2"
+  },
+  {
+   "person": "konstabler",
+   "gruss": [
+    {
+     "wer": "konstabler",
+     "text": "Mr Bodkin hat mir das Du angeboten. Dann hat er es zurückgenommen. Aber freundlich."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konstabler",
+     "text": "Kommt das in den Bericht? Bitte sagen Sie Ja."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schachtel"
+   ],
+   "id": "konstabler#2"
+  },
+  {
+   "person": "bodkin",
+   "gruss": [
+    {
+     "wer": "bodkin",
+     "text": "Heute ist Freitag. Es ist ein ungewöhnlich langer Freitag."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bodkin_silas",
+     "frage": "Darf Silas zu Pell?",
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Regel sieben sagt Sonntag. Aber dieser Herr hat gar nichts gesagt. Wer nichts sagt, macht keinen Besuch. Er sitzt nur."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_brief_zu"
+     ],
+     "zeilen": [
+      {
+       "wer": "bodkin",
+       "text": "Den behält er. Ungeschnitten. Ich habe es eingetragen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "bodkin",
+     "text": "Dafür muss ich erst einen neuen Band anlegen. Band zwölf. Ausnahmen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schachtel"
+   ],
+   "id": "bodkin#3"
+  },
+  {
+   "person": "zofe",
+   "gruss": [
+    "Tilly ist aufgestanden. Sie hält dir den Schlüsselbund hin, mit beiden Händen.",
+    {
+     "wer": "zofe",
+     "text": "Geben Sie sie ihm bitte. Sagen Sie, der kleine klemmt immer noch. Er weiß dann schon."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofe_selbst",
+     "frage": "Warum geben Sie sie ihm nicht selbst?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Er ist der Einzige, der je gesagt hat, dass ich etwas kann. Ich habe gesehen, wie Mr Crane geschnitten hat. Und dann habe ich Blumen in eine Vase gestellt."
+      }
+     ]
+    },
+    {
+     "id": "zofe_gesagt",
+     "frage": "Warum haben Sie an dem Abend nichts gesagt?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Es hat mich keiner gefragt."
+      },
+      "Sie hört, wie es klingt. Sie sagt es gleich noch einmal, leiser, als wollte sie prüfen, ob es beim zweiten Mal besser wird."
+     ],
+     "wenn": [
+      "thema:zofe_selbst"
+     ]
+    },
+    {
+     "id": "zofe_crane9",
+     "frage": "Gehen Sie zu Mr Crane?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Er sagt, er braucht jemanden, der hinsieht und den Mund hält. Bisher war das immer ein Fehler. Jetzt soll es ein Beruf sein."
+      }
+     ]
+    },
+    {
+     "id": "zofe_handel",
+     "frage": "Was hat Mr Crane über mich gesagt?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Dass man mit Ihnen reden kann. Er hat gesagt, im Keller waren Sie sich einig."
+      },
+      "Es stimmt. Du hättest nie gedacht, dass ein Lob so kalt sein kann."
+     ],
+     "wenn": [
+      "g_rm_crane_handel"
+     ]
+    },
+    {
+     "id": "zofe_offen9",
+     "frage": "Was hat Mr Crane über mich gesagt?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Dass Sie zu viel fragen. Er hat Ihren Namen in ein kleines Buch geschrieben. Und dann unterstrichen."
+      }
+     ],
+     "wenn": [
+      "g_rm_crane_offen"
+     ]
+    },
+    {
+     "id": "zofe_bleiben",
+     "frage": "Sie hätten auch für mich arbeiten können.",
+     "zeilen": [
+      "Sie sieht dich an, richtig, zum ersten Mal an diesem Morgen. Ihre Augen sind sehr hell.",
+      {
+       "wer": "zofe",
+       "text": "Sie haben mich nicht gefragt."
+      },
+      "Es ist kein Vorwurf. Es ist nur wahr. Das ist das Schlimme daran."
+     ],
+     "wenn": [
+      "thema:zofe_crane9"
+     ]
+    },
+    {
+     "id": "zofe_fahrt",
+     "frage": "Dann gute Reise, Miss Wren.",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Achten Sie auf Ihre rechte Tasche. Der Knopf ist lose."
+      },
+      "Du siehst hinunter. Er hängt an einem einzigen Faden. Niemand sonst hätte es bemerkt."
+     ],
+     "gibt": [
+      "m_abfahrt"
+     ],
+     "wenn": [
+      "thema:zofe_bleiben|thema:zofe_gesagt"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_foto"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Behalten Sie es. Dann wissen Sie wenigstens, wie ich aussehe."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "riss_ravensmoor"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Von mir hat er auch eins gemacht. Er hat gesagt, ich hätte eine ruhige Linie."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zofe",
+     "text": "Ist das eine Frage?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_hinaus"
+   ],
+   "id": "zofe#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_bodkin",
+   "person": "bodkin",
+   "titel": "Von Papier zu Papier",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Mr Bodkin legt die runde Schere vor sich hin, genau parallel zur Tischkante."
+     ],
+     "hilfe": "Band vier. Die letzte Zeile.",
+     "behauptungen": [
+      {
+       "text": "Ohne Vorschrift fällt ein Haus wie dieses auseinander.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Es fängt mit einem Knopf an. Dann fehlt ein Löffel. Dann singen sie Trauriges."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Von diesem Brief hört Pell nur, was ich durchlasse.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Erst ich, dann die Schere, dann er. In dieser Reihenfolge."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Band vier. Ein Brief ist nur dann ein Brief, wenn man ihn übergibt. Ich übergebe nichts. Ich lese vor. Es dient der Bildung."
+        },
+        "Er schlägt nach. Seine Lippen bewegen sich. Er blättert um, falls auf der Rückseite noch etwas steht.",
+        {
+         "wer": "bodkin",
+         "text": "Das ist niemandem je aufgefallen."
+        }
+       ],
+       "bricht": [
+        "rm_vorlesen"
+       ]
+      },
+      {
+       "text": "Der Gefangene in dreiundzwanzig ist der ordentlichste, den ich je hatte.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Darum möchte ich nicht, dass er weint. Er würde hinterher alles aufwischen wollen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "bodkin",
+       "text": "Ich schneide nur heraus, was wehtut. Das ist ein Dienst."
+      }
+     ],
+     "hilfe": "Wer hat sich beschwert? Niemand. Aber warum nicht?",
+     "behauptungen": [
+      {
+       "text": "Wer weint, schläft schlecht.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Ich weiß es. Ich höre sie nachts. Ich habe ein Zimmer neben dem Gang."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In zweiundzwanzig Jahren hat sich kein Einziger beschwert.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Kein Einziger. Ich hätte es eingetragen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Weil keiner weiß, dass Sie es sind. Mr Nib glaubt, seine Tochter hat das Loch geschnitten. Er hält sie seit einem halben Jahr für böse."
+        },
+        {
+         "wer": "bodkin",
+         "text": "Aber sie ist doch gar nicht böse! Sie schreibt doch …"
+        },
+        "Er hört auf zu sprechen. Man sieht, wie der Satz in ihm ankommt."
+       ],
+       "bricht": [
+        "rm_loch",
+        "rm_ada"
+       ]
+      },
+      {
+       "text": "Ich lese jeden Brief zweimal.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Einmal für die Vorschrift. Einmal, weil sie meistens schön sind."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "bodkin",
+       "text": "Ich wollte, dass es ihnen gut geht. Das müssen Sie mir glauben."
+      }
+     ],
+     "hilfe": "Er wirft nichts fort.",
+     "behauptungen": [
+      {
+       "text": "Ich habe es immer gut gemeint.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Das steht in keinem Band. Aber es ist so."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Was ich herausschneide, ist weg.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Weg ist weg. Was keiner weiß, tut keinem weh."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Es liegt in einer Hutschachtel. Sie lesen es sich abends vor. Wenn es weg wäre, müssten Sie das nicht."
+        },
+        {
+         "wer": "bodkin",
+         "text": "Irgendjemand muss es doch gehört haben."
+        }
+       ],
+       "bricht": [
+        "rm_schachtel"
+       ]
+      },
+      {
+       "text": "Mein eigener Vater hat mir nie geschrieben.",
+       "mehr": [
+        {
+         "wer": "bodkin",
+         "text": "Oder es hat ihn jemand geprüft. Das habe ich mich auch schon gefragt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "rm_vorlesen",
+    "rm_loch",
+    "rm_schachtel"
+   ],
+   "falsch": [
+    {
+     "wer": "bodkin",
+     "text": "Das ist unerheblich. Es ist aber ordentlich vorgetragen."
+    },
+    {
+     "wer": "bodkin",
+     "text": "In welchem Band soll das stehen?"
+    }
+   ],
+   "abbruch": [
+    "Mr Bodkin bittet um eine Pause und spitzt einen Bleistift. Jetzt passt er nicht mehr in die Reihe. Er seufzt, sortiert alle sechs neu, und ihr fangt noch einmal an."
+   ],
+   "ende": [
+    "Er nimmt die runde Schere und legt sie in die Schublade. Dann schließt er die Schublade ab. Den Schlüssel gibt er dir.",
+    {
+     "wer": "bodkin",
+     "text": "Lesen Sie vor. Zur Bildung. Ich bin dabei, das muss ich. Aber ich werde aus dem Fenster sehen."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_koffer9",
+   "art": "zuordnen",
+   "titel": "Vier Fälle für Band zwei",
+   "text": [
+    "Zu jedem Stück hat Mr Bodkin Bedenken. Finde für jedes die Stelle, an der die Vorschrift ein Loch hat."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Elf Paar Socken. Erlaubt sind zehn.",
+    "Ein Zinnsoldat. Spielzeug ist verboten.",
+    "Ein polierter Apfel. Speisen gibt es nur aus der Küche.",
+    "Ein Putztuch. Geputzt wird nur mit Tüchern des Hauses."
+   ],
+   "rechts": [
+    "Ein Paar trägt er. Das gehört dann zu den Füßen.",
+    "Angehörige des Heeres dürfen jederzeit herein.",
+    "Eine Ärztin hat ihn verordnet, einen am Tag.",
+    "Taschentücher sind frei. Über ihre Größe steht nichts da."
+   ]
+  },
+  {
+   "id": "l_post",
+   "titel": "Postdienst",
+   "text": [
+    "Mr Bodkin sitzt allein am Schreibtisch. Schleich dich hinein und bleib hinter etwas Großem."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "belauschen",
+    "ort": "hinter_dem_amtstisch",
+    "leute": [
+     "bodkin"
+    ],
+    "schwer": "leicht",
+    "ich": "am_pult",
+    "saetze": [
+     {
+      "wer": "bodkin",
+      "text": "„Lieber Tom. Der Kuh geht es gut.“ Das bleibt."
+     },
+     {
+      "wer": "bodkin",
+      "text": "„Sie steht jeden Abend am Zaun und sieht den Weg hinunter, ob du kommst.“ Nein. Das kommt heraus."
+     },
+     {
+      "wer": "bodkin",
+      "text": "Zu den anderen mit dir. „Ich warte. Frag nicht, wie lange. Ich warte.“ Das war im Mai."
+     },
+     {
+      "wer": "bodkin",
+      "text": "„Die Kleine ist da.“ Ach, die Kleine. Die muss jetzt bald laufen."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "bodkin",
+     "text": "Hier ist Postdienst! Haben Sie Post? Nein? Dann haben Sie hier auch nichts zu suchen."
+    },
+    "Er schiebt dich zur Tür hinaus. Er war rot im Gesicht. Zorn war es nicht."
+   ]
+  },
+  {
+   "id": "r_ada",
+   "art": "handgriff",
+   "titel": "Zwei Zeilen von Ada",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwei Zeilen von Ada",
+    "auftrag": "Beim Herausschneiden sind sie zerfallen. Leg sie zusammen.",
+    "handgriff": "brief",
+    "teile": 8,
+    "rand": "geschnitten",
+    "format": "streifen",
+    "fremd": 3,
+    "text": "Die Kleine ist da. Sie heißt Percy, nach dir.\nIch bin nicht mehr böse."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kammer",
+   "art": "handgriff",
+   "titel": "Vom Hörensagen",
+   "text": [],
+   "hilfen": [
+    "Drück langsam und lass los, sobald es klickt."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Vom Hörensagen",
+    "auftrag": "Heb immer nur den Stift, der klemmt.",
+    "handgriff": "dietrich",
+    "stifte": 5,
+    "schloss": "eisen",
+    "id": "r_kammer"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_riss",
+   "art": "handgriff",
+   "titel": "Schwarzes Papier, wertlos",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Schwarzes Papier, wertlos",
+    "auftrag": "Sieh dir die Vorderseite und die Rückseite genau an.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "taschentuch",
+      "x": 20,
+      "y": 74,
+      "gross": 1.2,
+      "dreh": -10
+     },
+     {
+      "was": "uhr",
+      "x": 84,
+      "y": 76,
+      "gross": 0.8,
+      "dreh": 14
+     }
+    ],
+    "funde": [
+     {
+      "was": "schattenriss",
+      "x": 48,
+      "y": 36,
+      "gross": 2.0,
+      "dreh": -3,
+      "sicht": "offen",
+      "id": "profil",
+      "name": "Ein Gesicht",
+      "text": "Die Nase, die Brauen, das vorsichtige Kinn. Es ist Lord Edmund. Auf dem Papier wirkt er freundlicher als in seinen Briefen."
+     },
+     {
+      "was": "kratzer",
+      "x": 56,
+      "y": 52,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "kinn",
+      "name": "Ein winziger Hopser",
+      "text": "Unter dem Kinn hüpft der Schnitt. Diese Scharte kennst du. Sie gehört zu einem Hosenknopf und einer Schere."
+     },
+     {
+      "was": "zettel",
+      "x": 78,
+      "y": 34,
+      "gross": 1.0,
+      "dreh": 6,
+      "sicht": "lampe",
+      "id": "rueckseite",
+      "name": "Auf der Rückseite klebt etwas",
+      "text": "Ein Streifen Papier, fünf Wörter in schwarzer Tinte: „we leave out is no“. Was wir weglassen, ist kein. Dann hört es auf."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "riss_ravensmoor",
+    "rm_scharte"
+   ],
+   "zeilen": [
+    "Das Papier lag schon beim Dinner unter der Serviette. Da lebte Lord Edmund noch. Eine Quittung schreibt man, wenn etwas geliefert ist. Diese hier war vorher fertig."
+   ],
+   "gibt": [
+    "rm_vorher"
+   ]
+  },
+  {
+   "aus": [
+    "rm_vertrag",
+    "rm_crane_jahr"
+   ],
+   "zeilen": [
+    "Dieselbe schöne Schrift wie auf der Jahresrechnung. Mr Crane hat den Vertrag geschrieben und zerschnitten. Aber einen Vertrag schließt man nicht mit sich allein."
+   ],
+   "gibt": [
+    "rm_firma"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_hinein",
+   "text": "Heute ist kein Besuchstag. Finde einen Weg hinein.",
+   "hilfen": [
+    "An der Pforte hängt ein Aushang. Mr Bodkin hält sich an jedes Wort davon.",
+    "Du bist kein Besuch. Du bringst einen Koffer."
+   ],
+   "fertig": [
+    "m_gepaeck"
+   ]
+  },
+  {
+   "id": "z_koffer",
+   "text": "Bring Pells Koffer durch die Kontrolle.",
+   "hilfen": [
+    "Er steht auf dem Pult. Für jedes Stück gibt es eine Vorschrift und in jeder Vorschrift eine Lücke."
+   ],
+   "wenn": [
+    "m_gepaeck"
+   ],
+   "fertig": [
+    "m_koffer_ok"
+   ]
+  },
+  {
+   "id": "z_brief9",
+   "text": "Mr Bodkin will den Brief beschneiden. Finde eine Regel, die ihn daran hindert.",
+   "hilfen": [
+    "Der Aushang ist nur die Kurzfassung. Die Vorschriften stehen in der Amtsstube, in elf Bänden.",
+    "In Band vier geht es um Papier. Lies genau, was dort nicht steht."
+   ],
+   "wenn": [
+    "ereignis:e_schere"
+   ],
+   "fertig": [
+    "rm_vorlesen"
+   ]
+  },
+  {
+   "id": "z_loch",
+   "text": "Was macht Mr Bodkin mit all den Stücken, die er herausschneidet?",
+   "hilfen": [
+    "Mr Nib in Zelle elf bekommt Briefe mit Löchern.",
+    "Wenn du beides gelesen hast, geht Mr Bodkin in die Amtsstube und macht den Postdienst. Horch einmal, was er dabei tut."
+   ],
+   "wenn": [
+    "ereignis:e_schere"
+   ],
+   "fertig": [
+    "rm_loch",
+    "rm_schachtel"
+   ]
+  },
+  {
+   "id": "z_bodkin",
+   "text": "Sprich mit Mr Bodkin, von Papier zu Papier.",
+   "hilfen": [
+    "Er hat für alles eine Vorschrift. Du jetzt auch."
+   ],
+   "wenn": [
+    "rm_vorlesen",
+    "rm_loch",
+    "rm_schachtel"
+   ],
+   "fertig": [
+    "verhoer:v_bodkin"
+   ]
+  },
+  {
+   "id": "z_lesen",
+   "text": "Bring Pell den Brief.",
+   "hilfen": [
+    "Er sitzt im Besuchszimmer und wartet. Darin hat er Übung."
+   ],
+   "wenn": [
+    "verhoer:v_bodkin"
+   ],
+   "fertig": [
+    "blatt_ravensmoor_ganz"
+   ]
+  },
+  {
+   "id": "z_kammer",
+   "text": "Pell hat etwas eingesteckt, das ihm nicht gehört. Sieh nach, was es ist.",
+   "hilfen": [
+    "Was ein Gefangener bei sich hatte, liegt in der Kleiderkammer, hinter der Amtsstube.",
+    "Der Schlüssel fehlt. Mr Nib kennt sich mit Schlössern aus. Er sagt, vom Hörensagen."
+   ],
+   "wenn": [
+    "thema:butler_mitgenommen"
+   ],
+   "fertig": [
+    "riss_ravensmoor"
+   ]
+  },
+  {
+   "id": "z_papier",
+   "text": "Woher stammt der Streifen auf der Rückseite?",
+   "hilfen": [
+    "Du kennst jetzt einen Mann, der jedes Papier beim Vornamen nennt.",
+    "Zeig Mr Nib den Schattenriss. Und vergiss nicht, was du ihm noch schuldig bist."
+   ],
+   "wenn": [
+    "riss_ravensmoor"
+   ],
+   "fertig": [
+    "rm_vertrag"
+   ]
+  },
+  {
+   "id": "z_bericht9",
+   "text": "Schreib auf, was fehlt.",
+   "hilfen": [
+    "Das Dienstbuch wartet oben auf dem Bild. Es sind noch zwei Seiten frei."
+   ],
+   "wenn": [
+    "rm_vertrag",
+    "rm_vorher",
+    "ereignis:e_schachtel"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_tilly9",
+   "text": "Vor dem Tor wartet noch jemand.",
+   "hilfen": [
+    "Tilly sitzt auf der Bank. Um elf fährt die Kutsche zum Zug nach London."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "fertig": [
+    "m_abfahrt"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "tuer_gitter",
+   "zeilen": [
+    "Die Gittertür schwingt auf. Kein Quietschen. Jemand hat sie heute Nacht geölt."
+   ],
+   "fehlt": [
+    "Verschlossen. Dahinter liegt ein langer Gang. Eine Katze sitzt auf der anderen Seite und sieht dich an, als hättest du einen Termin verpasst."
+   ],
+   "zu": [
+    "m_koffer_ok"
+   ]
+  },
+  {
+   "id": "tuer_kammer",
+   "zeilen": [
+    "Dahinter riecht es nach Mottenkugeln und nach letzten freien Tagen."
+   ],
+   "fehlt": [
+    "Abgeschlossen."
+   ],
+   "zu": [
+    "m_kammer"
+   ]
+  },
+  {
+   "id": "schluesselbrett",
+   "zeilen": [
+    "Vierundzwanzig Schlüssel, nach Größe. Unter jedem klebt ein neuer kleiner Zettel in sehr sauberer Schrift. Beim letzten steht: „Bitte nicht am Bart anfassen.“"
+   ]
+  },
+  {
+   "id": "pfortenuhr",
+   "zeilen": [
+    "Im Uhrenkasten liegt eine Katze und schläft auf dem Pendel. Darum geht die Uhr hier etwas langsamer. Es beschwert sich keiner."
+   ]
+  },
+  {
+   "id": "amtsofen",
+   "zeilen": [
+    "Im Ofen brennt nichts. Auf der Klappe steht: „Kein Papier!“ Zweimal unterstrichen."
+   ]
+  },
+  {
+   "id": "kleiderstange",
+   "zeilen": [
+    "Zwei Dutzend Mäntel, die auf ihre Leute warten. Einer hat eine neue Naht. Der Faden ist noch ganz weiß."
+   ]
+  },
+  {
+   "id": "wartebank",
+   "zeilen": [
+    "In das Holz ist etwas geritzt: „Hier saß Ada. Drei Sonntage.“ Darunter ein Datum aus dem Sommer."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_schere",
+   "zeilen": [
+    "Das Besuchszimmer hat einen langen Tisch mit einer Leiste in der Mitte. Darüber darf keine Hand. Es riecht nach kaltem Ofen.",
+    "Pell steht schon da. Man hat ihm graue Sachen gegeben. Er hat sie über Nacht gebügelt, du weißt nicht, womit.",
+    {
+     "wer": "butler",
+     "text": "Guten Morgen. Verzeihen Sie den Ofen. Ich habe hier noch keinen Einfluss."
+    },
+    "Er benennt jedes Stück im Koffer, wie es die Regel verlangt. Bei den Hemden geht es gut. Beim Apfel wird er leiser. Beim Zinnsoldaten hört er auf.",
+    {
+     "wer": "ich",
+     "text": "Ich habe noch etwas für Sie. Einen Brief."
+    },
+    "Ein Stuhl knarrt. Mr Bodkin ist aufgestanden. In der Hand hält er eine kleine, runde Schere, wie man sie Kindern gibt.",
+    {
+     "wer": "bodkin",
+     "text": "Regel zwölf. Briefe werden geprüft. Was wehtut, kommt heraus."
+    },
+    "Du siehst die Schere an. Dann steckst du den Brief zurück in die Tasche und knöpfst sie zu.",
+    {
+     "wer": "ich",
+     "text": "Dieser Brief ist schon einmal beschnitten worden."
+    },
+    "Pell sagt nichts. Aber er sieht auf deine Tasche, so wie er dreißig Jahre lang auf eine Tür gesehen hat."
+   ],
+   "wenn": [
+    "m_koffer_ok"
+   ],
+   "titel": "Regel zwölf",
+   "zu": "besuch_aussen",
+   "personen": {
+    "butler": "besuch_innen",
+    "bodkin": "an_der_aufsicht",
+    "konstabler": "am_pult"
+   }
+  },
+  {
+   "id": "e_postdienst",
+   "zeilen": [
+    "Die Uhr an der Pforte schlägt. Mr Bodkin steht auf, zieht die Uniform gerade und geht durch den Gang, ohne nach links oder rechts zu sehen.",
+    {
+     "wer": "konstabler",
+     "text": "Postdienst. Da darf ihn keiner stören. Da hab ich gestern das Reden gehört."
+    }
+   ],
+   "wenn": [
+    "rm_loch",
+    "rm_vorlesen"
+   ],
+   "titel": "Zehn Uhr",
+   "personen": {
+    "bodkin": "hinter_dem_amtstisch"
+   }
+  },
+  {
+   "id": "e_bereit",
+   "zeilen": [
+    "Pell steht noch genauso da wie vorhin. Nur den Stuhl hat er für dich vom Tisch gezogen, so weit seine Seite es erlaubt."
+   ],
+   "wenn": [
+    "verhoer:v_bodkin"
+   ],
+   "zu": "besuch_aussen",
+   "personen": {
+    "bodkin": "an_der_aufsicht"
+   }
+  },
+  {
+   "id": "e_lesen",
+   "zeilen": [
+    "Du holst das Blatt heraus. „Für Ambrose“ steht darauf. Den Namen hat er seit Jahren nur von Silas gehört.",
+    "Er streckt die Hand aus, bis zur Leiste. Dann zieht er sie zurück.",
+    {
+     "wer": "butler",
+     "text": "Ich würde es falsch betonen. Ich kenne von ihm nur den einen Satz. Bitte. Könnte es mir jemand vorlesen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_bereit"
+   ],
+   "titel": "Der Brief",
+   "wahl": {
+    "frage": "Wer liest?",
+    "optionen": [
+     {
+      "id": "selbst",
+      "text": "Ich lese es Ihnen vor.",
+      "zeilen": [
+       "Du faltest das Blatt auf. Deine Stimme ist nicht ganz sicher. Pell tut so, als hätte er es nicht gemerkt. Er ist ein sehr guter Butler."
+      ],
+      "gibt": [
+       "g_mitleid_ravensmoor"
+      ]
+     },
+     {
+      "id": "bodkin",
+      "text": "Mr Bodkin, würden Sie vorlesen? Diesmal alles.",
+      "zeilen": [
+       "Mr Bodkin dreht sich vom Fenster um. Er setzt die Brille auf. Zweiundzwanzig Jahre lang hat er Briefe gelesen, und noch nie hat jemand dabei zugehört.",
+       "Er liest langsam und sehr deutlich, wie eine Vorschrift, an die er glaubt."
+      ],
+      "gibt": [
+       "g_rm_bodkin_liest"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_ganz",
+   "zeilen": [
+    "„Dreißig Jahre lang habe ich gesagt:“",
+    "Pell nickt. Er weiß, was jetzt kommt. Er stellt sich ein wenig gerader hin.",
+    "„Pell ist nicht mein Sohn.“",
+    "Niemand atmet. Auch der Ofen nicht.",
+    "„Es war gelogen. Morgen gehört ihm alles.“",
+    "In der Waschküche tropft ein Hemd. Man hört jeden einzelnen Tropfen.",
+    {
+     "wer": "butler",
+     "text": "Ist das ein Irrtum?"
+    },
+    "Lord Edmund hat es vorausgesehen. Er hat es sogar in sein Testament geschrieben.",
+    {
+     "wer": "ich",
+     "text": "Nein."
+    },
+    {
+     "wer": "butler",
+     "text": "Darf ich um einen Augenblick bitten?"
+    },
+    "Er beugt sich vor und streicht die Tischdecke glatt. Von der Mitte nach außen, mit der flachen Hand, so wie man es richtig macht. Einmal. Zweimal. Es gibt gar keine Tischdecke.",
+    "Mr Bodkin sieht aus dem Fenster. Es liegt so hoch, dass man nur Nebel sieht. Er sieht trotzdem sehr genau hin."
+   ],
+   "wenn": [
+    "wahl:e_lesen=selbst|wahl:e_lesen=bodkin"
+   ],
+   "gibt": [
+    "blatt_ravensmoor_ganz"
+   ],
+   "titel": "Das ganze Blatt"
+  },
+  {
+   "id": "e_vetter9",
+   "zeilen": [
+    "Die Tür zum Besuchszimmer öffnet sich einen Spalt. Zuerst kommt ein Korb herein. Dann, lange nichts. Dann Julian.",
+    {
+     "wer": "neffe",
+     "text": "Ich hab Eier gemacht. Eins davon ist gut. Ich dachte, wir suchen es zusammen."
+    },
+    "Pell sieht auf Julians Schuhe. Er sieht die Socke. Er steht auf, geht um den Tisch herum, über jede Leiste und jede Regel hinweg, und kniet sich hin.",
+    {
+     "wer": "butler",
+     "text": "Man nimmt weniger Schuhcreme, Mr Julian. Und erst zum Schluss die Schleife."
+    },
+    "Mr Bodkin räuspert sich. Dann findet er etwas sehr Interessantes an der Decke."
+   ],
+   "wenn": [
+    "thema:butler_mitgenommen"
+   ],
+   "titel": "Jemand geht hinein",
+   "personen": {
+    "neffe": "besuch_innen",
+    "butler": [
+     20.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "id": "e_schachtel",
+   "zeilen": [
+    "Mr Bodkin stellt die Hutschachtel auf das Pult. Er hat den Deckel abgenommen. Zum ersten Mal seit zweiundzwanzig Jahren, bei Tag und vor Leuten.",
+    {
+     "wer": "bodkin",
+     "text": "Zweihundertsechs Sätze. Ich habe nachgezählt. Was macht man mit so etwas? Dafür habe ich keinen Band."
+    },
+    "Du denkst an Mr Crane, der nie etwas fortwirft. Bei ihm heißt es abgelegt. Bei Mr Bodkin heißt es zu schade. Von außen sehen beide Schachteln gleich aus."
+   ],
+   "wenn": [
+    "rm_vertrag",
+    "rm_vorher"
+   ],
+   "titel": "Zu schade",
+   "wahl": {
+    "frage": "Was rätst du ihm?",
+    "optionen": [
+     {
+      "id": "zustellen",
+      "text": "Bringen Sie jeden Satz dorthin, wo er hingehört.",
+      "zeilen": [
+       {
+        "wer": "bodkin",
+        "text": "Einzeln? Manche sind längst fort. Einer ist jetzt in Kanada."
+       },
+       {
+        "wer": "ich",
+        "text": "Dann brauchen Sie Briefmarken."
+       },
+       "Er schreibt es auf. „Zweihundertsechs Briefmarken.“ Er sieht aus wie jemand, der zum ersten Mal ein Hobby hat."
+      ],
+      "gibt": [
+       "g_rm_schnipsel_zugestellt"
+      ]
+     },
+     {
+      "id": "ofen",
+      "text": "In den Ofen damit. Fragen Sie die Leute, was in den nächsten Briefen steht.",
+      "zeilen": [
+       "Er hebt eine Handvoll Streifen hoch. Er liest jeden noch einmal, bevor er ihn hineinlegt. Es dauert lange. Es wird sehr warm.",
+       {
+        "wer": "bodkin",
+        "text": "Und ab heute bleibt alles drin. Auch die Kuh."
+       }
+      ],
+      "gibt": [
+       "g_rm_schnipsel_ofen"
+      ]
+     },
+     {
+      "id": "vorlesen",
+      "text": "Lesen Sie sie vor. Heute Abend, im Gang, für alle.",
+      "zeilen": [
+       {
+        "wer": "bodkin",
+        "text": "Alle zweihundertsechs? Laut?"
+       },
+       {
+        "wer": "ich",
+        "text": "Vorlesen ist erwünscht. Es dient der Bildung. Jeder wird seinen Satz erkennen."
+       },
+       "Er übt schon, ganz leise. Bei der Kuh versagt ihm die Stimme."
+      ],
+      "gibt": [
+       "g_rm_schnipsel_vorgelesen"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "bodkin": "am_pult",
+    "konstabler": "im_gang_rechts"
+   }
+  },
+  {
+   "id": "e_hinaus",
+   "zeilen": [
+    "Der Nebel hebt sich. Im Hof sitzen zwei Männer auf einer Bank, mit einer Rose dazwischen. Sie sagen kein Wort. Es sieht nach einem sehr guten Gespräch aus.",
+    "Die Bank vor dem Tor ist noch besetzt. Von der Straße her hört man Hufe."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Kurz vor elf",
+   "zu": "am_tor",
+   "personen": {
+    "gaertner": [
+     18.5,
+     20.5
+    ],
+    "butler": "an_der_hofbank",
+    "zofe": "an_der_torbank",
+    "neffe": "an_der_wartebank"
+   }
+  },
+  {
+   "id": "e_abfahrt",
+   "zeilen": [
+    "Die Kutsche hält. Tilly steigt ein, den Koffer auf den Knien. Am Fenster hält sie so still, dass sie aussieht wie ein Bild von sich selbst.",
+    "Du hebst die Hand. Sie hebt ihre auch. Dann nimmt die Straße sie mit.",
+    "Du hättest sie fragen können. Es waren zwei Tage Zeit dafür. Du schreibst es ins Dienstbuch, weil man auch das nicht weglassen darf."
+   ],
+   "wenn": [
+    "m_abfahrt"
+   ],
+   "gibt": [
+    "buch_vale"
+   ],
+   "titel": "Elf Uhr"
+  }
+ ],
+ "bericht": {
+  "titel": "Dein Dienstbuch, neunter Eintrag",
+  "saetze": [
+   "Dreißig Jahre lang hat Lord Edmund {gelogen}, und in seinem letzten Brief nahm er es zurück.",
+   "Pell bekam davon nur {teil}. Den Rest hat Mr Crane abgelegt.",
+   "Der Schattenriss lag schon beim Dinner da, also {wann}.",
+   "Hinten klebt ein Stück von {was}, in Wellen geschnitten.",
+   "Wer es lesen will, braucht {alle}."
+  ],
+  "hilfen": [
+   "Er hat in seinem Brief selbst gesagt, was es war.",
+   "Mr Nib hat dir erklärt, wozu die Wellen gut sind."
+  ],
+  "luecken": {
+   "gelogen": {
+    "liste": "verben",
+    "wort": 1
+   },
+   "teil": {
+    "liste": "teile",
+    "wort": 0
+   },
+   "alle": {
+    "liste": "teile",
+    "wort": 2
+   },
+   "wann": {
+    "liste": "zeiten",
+    "wort": 0
+   },
+   "was": {
+    "liste": "sachen",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "verben": [
+    {
+     "text": "etwas vergessen, das wichtig war"
+    },
+    {
+     "text": "etwas behauptet, das nicht stimmte"
+    },
+    {
+     "text": "etwas gesucht, das es nicht gab"
+    }
+   ],
+   "teile": [
+    {
+     "text": "die mittlere Zeile"
+    },
+    {
+     "text": "eine gute Brille"
+    },
+    {
+     "text": "alle Stücke"
+    }
+   ],
+   "zeiten": [
+    {
+     "text": "vor der Tat"
+    },
+    {
+     "text": "nach der Tat"
+    }
+   ],
+   "sachen": [
+    {
+     "text": "einem Fahrplan"
+    },
+    {
+     "text": "einem Vertrag"
+    },
+    {
+     "text": "einem Kochbuch"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_schachtel"
+  ]
+ }
+}
