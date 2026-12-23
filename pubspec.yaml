@@ -73,6 +73,7 @@ flutter:
     - content/geschichte/
     - content/ermittlung/
     - content/ermittlung/geschichte/
+    - content/ermittlung/gewoelbe/
     - content/ermittlung/orte/detektei/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/schlosskeller/

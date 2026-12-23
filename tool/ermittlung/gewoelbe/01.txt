@@ -1,0 +1,783 @@
+@kapitel minuten=40 start=am_burgtor zeit=abend trocken ende=ereignis:ultimatum
+# Ein Taler geht herum
+= A Thaler Goes Round
+* Dein Geburtstag, deine Freunde und ein Mann, der Namen nicht verschenkt.
+= Your birthday, your friends and a man who doesn’t give names away.
+
+@vorspann
+Samstag, kurz nach halb sechs. Über dem Oberharz steht ein Himmel wie aus blauem Glas. Unten im Tal liegt der Eisnebel, und das Städtchen Silberhau ist darin versunken wie ein Löffel in Milch.
+= Saturday, just after half past five. Above the Harz mountains the sky is like blue glass. Down in the valley lies the freezing fog, and the little town of Silberhau has sunk into it like a spoon into milk.
+Heute wirst du ein Jahr älter. Wirklich. Vorige Woche warst du nur der Witz auf einer fremden Feier. Diesmal sind es deine eigenen Freunde, und sie haben eine Burg gemietet.
+= Today you turn a year older. Really. Last week you were only the joke at somebody else’s party. This time they are your own friends, and they have rented a castle.
+Fatma hat dir eine Lupe geschenkt. Marlies hat dir einen Zettel mitgegeben. Darauf steht: „Heute nicht arbeiten.“ Sie hat es zweimal unterstrichen.
+= Fatma has given you a magnifying glass. Marlies gave you a note to take along. It says: “No work today.” She has underlined it twice.
+Oben am Tor steht ein Mann mit Augenbrauen wie zwei kleine Besen. Er hebt die Hand und sagt zwei Worte. „Glück auf.“
+= Up at the gate stands a man with eyebrows like two little brooms. He raises his hand and says two words. “Glück auf.” It is what miners say. It means: come back up in one piece.
+
+@abspann
+Der Burgwart geht zum Kellerhals. Oben an der Treppe hängt sein Nagelbrett. Du siehst, wie er am Bleistift leckt und etwas aufschreibt.
+= The warden goes to the cellar steps. His nail board hangs at the top of the stairs. You see him lick his pencil and write something down.
+Es passt nicht auf einen Zettel. Es passt nie auf einen Zettel.
+= It doesn’t fit on one slip. It never fits on one slip.
+Unten in der Speisekammer steht eine alte Kaffeedose offen im Regal. Bis Mitternacht ist es noch eine Stunde und ein bisschen.
+= Down in the pantry an old coffee tin stands open on the shelf. It is a little over an hour until midnight.
+Heute nicht arbeiten, hat Marlies geschrieben. Du steckst ihren Zettel tief in die Manteltasche, damit er nichts davon mitbekommt.
+= No work today, wrote Marlies. You push her note deep into your coat pocket so that it won’t notice.
+
+@personen burgwart=am_burgtor merle=am_brunnen jonas=9.5/6.5 zofia=5.5/7.5 henrik=12.5/8.5 rojda=an_der_hoftuer berfin=an_der_dritten_zinne
+
+// ------------------------------------------------------------- Fakten
+@fakt gw_stollen ding bleibt
+# Ein abgebrochener Stollen
+= A broken stud
+Merle ist auf dem vereisten Burgweg ausgerutscht. Am linken Stiefel fehlt seitdem hinten ein Stollen. Sie sagt, sie laufe jetzt wie ein Klavier mit einem kurzen Bein.
+= Merle slipped on the icy castle path. Since then a stud has been missing from the heel of her left boot. She says she now walks like a piano with one short leg.
+@fakt gw_gleiche_stiefel aussage bleibt
+# Zweimal derselbe Stiefel
+= The same boot twice
+Jonas und Merle tragen dasselbe Modell, beide aus dem Sonderangebot. Seine sind heil. Beide behaupten, zuerst da gewesen zu sein.
+= Jonas and Merle are wearing the same model, both from the same sale. His are intact. Both claim to have got there first.
+@fakt gw_eichentuer ding bleibt
+# Die Eichentür
+= The oak door
+Die Tür vom Gewölbe zur Speisekammer. Adnan hat sie mit dem Wagen und dem Punschkessel gerammt. Eine Füllung ist gesplittert, ein Scharnier gebrochen.
+= The door from the vault to the pantry. Adnan rammed it with the trolley and the punch urn. One panel is splintered, one hinge is broken.
+@fakt gw_tuerzettel schrift bleibt
+# Die Rechnung für die Tür
+= The bill for the door
+Dicker Bleistift, kleine Zettel. Es sind zwei, denn auf einen passt es nie.
+= Thick pencil, small slips. There are two of them, because it never fits on one.
+- Die Tür ist dreihundert Jahre alt. Dreitausendachthundert Euro, bis Mitternacht, sonst bleibt das Tor
+= The door is three hundred years old. Three thousand eight hundred euros, by midnight, or the gate stays
+- offen und ihr friert alle. Oder du reparierst sie. Das wär mir lieber.
+= open and you all freeze. Or you mend it. I’d prefer that.
+@fakt gw_nagelbrett ding bleibt
+# Das Nagelbrett am Kellerhals
+= The nail board by the cellar steps
+Ein Brett mit einem langen Nagel. Alles, was der Burgwart sich merken will, spießt er dort auf. Wer nur den obersten Zettel liest, kennt immer nur den Anfang.
+= A board with one long nail. The warden spikes everything he wants to remember on it. Anyone who reads only the top slip only ever knows the beginning.
+@fakt gw_namen aussage bleibt
+# Der Burgwart und die Namen
+= The warden and names
+Er nennt jeden, wie er will: Radio, Kabel, Zeitplan, Lehrerin. Einen richtigen Namen bekommt man bei ihm erst, wenn er einem traut. „Einen Namen geb ich nicht jedem.“
+= He calls people whatever he likes: Radio, Cables, Schedule, Teacher. He only uses your real name once he trusts you. “I don’t give a name to just anybody.”
+@fakt gw_taler ding bleibt
+# Der Silberhauer Ausbeutetaler
+= The Silberhau mining thaler
+Aus dem ersten Silber der Grube, geprägt für die Bergleute. Ein Geleucht, zwei Hämmer und am Rand eine winzige Kerbe. Es gibt nur diesen einen.
+= Made from the first silver of the mine, minted for the miners. A miner’s lamp, two hammers and a tiny nick on the rim. There is only this one.
+@fakt gw_gruen aussage bleibt
+# Etwas Grünes
+= Something green
+Ohne Brille sieht der Burgwart von Gesichtern nur die Farbe darunter. Als es an der Rüstung krachte, sah er etwas Grünes mit dem Taler. Grün trägt Jonas. Grün trägt auch Merle.
+= Without his glasses all the warden sees of people is the colour below the face. When there was that crash by the armour, he saw something green with the thaler. Jonas is wearing green. So is Merle.
+@fakt gw_kunibert ding bleibt
+# Kuniberts rechter Handschuh
+= Kunibert’s right gauntlet
+Seit Jonas gegen die Rüstung geprallt ist, zeigt der rechte Panzerhandschuh nach vorn. Es sieht aus, als wollte Kunibert jemandem etwas geben.
+= Ever since Jonas crashed into the armour, the right gauntlet has pointed forwards. It looks as if Kunibert wanted to hand somebody something.
+@fakt gw_welche_miete aussage bleibt
+# „Welche Miete?“
+= “What rent?”
+Jonas rief in seiner Rede: „Die Miete ist bezahlt!“ Der Burgwart fragte laut zurück: „Welche Miete?“ Alle hielten es für einen Scherz. Jonas lachte als Letzter und am kürzesten.
+= In his speech Jonas shouted: “The rent is paid!” The warden called back: “What rent?” Everybody took it for a joke. Jonas was the last to laugh, and the quickest to stop.
+@fakt gw_merle_dunkel aussage bleibt
+# Merle und die Dunkelheit
+= Merle and the dark
+Als Kind blieb sie in einer Geisterbahn stecken. Seitdem hat sie im Dunkeln immer eine Lampe dabei. Heute liegt die Lampe im Auto, und die Batterien sind fast leer.
+= As a child she got stuck in a ghost train. Ever since, she has always had a torch with her in the dark. Today the torch is in the car, and the batteries are nearly flat.
+@fakt gw_rojda_aufgabe aussage bleibt amRand
+# Rojda hat noch etwas vor
+= Rojda has something else to do
+„Ich hab heute noch eine Aufgabe“, sagte sie und grinste. Welche, wollte sie nicht verraten. Vielleicht sammelt sie nur wieder Geräusche.
+= “I’ve still got a challenge to do today,” she said with a grin. She wouldn’t say what it was. Perhaps she is only collecting sounds again.
+@fakt gw_einziger_weg gedanke bleibt
+# Ein Weg weniger
+= One way less
+Die Eichentür ist jetzt von innen verkeilt. In die Speisekammer kommt man nur noch durch den Turm und die Eisentür. Und die quietscht wie eine Katze im Keller.
+= The oak door is now wedged shut from the inside. The only way into the pantry is through the tower and the iron door. And that squeaks like a cat in a cellar.
+@fakt gw_ultimatum aussage bleibt
+# Bis Mitternacht
+= By midnight
+Der Taler ist weg. Der Burgwart sagt: „Bis zwölf liegt er in meiner Kaffeedose. Dann frag ich nicht, wer. Liegt er nicht drin, ruf ich die Polizei.“
+= The thaler is gone. The warden says: “By twelve it’s back in my coffee tin. Then I won’t ask who. If it isn’t, I call the police.”
+@fakt f_sitzplan schrift
+# Jonas’ Sitzplan
+= Jonas’s seating plan
+In fünf Farben. Leider hat Tomasz eine Schüssel Linsensuppe daraufgestellt, und nun sind Grün und Blau dasselbe.
+= In five colours. Unfortunately Tomasz put a bowl of lentil soup on it, and now green and blue are the same.
+
+// ------------------------------------------------------------- Stellen
+@stelle tor1 ort=11.5/6.5
+# Das Burgtor
+= The castle gate
+Eiche und Eisen, höher als ein Bus. Das Schloss ist so alt, dass man den Schlüssel mit beiden Händen dreht. „Von innen geht es auch nur damit“, sagt der Burgwart. Er klingt stolz.
+= Oak and iron, taller than a bus. The lock is so old that you turn the key with both hands. “It won’t open from the inside without it, either,” says the warden. He sounds proud.
+
+@stelle brunnen1 ort=8.5/8.5
+# Der Brunnen
+= The well
+Über dem Brunnen hängt eine alte Grubenlampe. Der Burgwart nennt sie Geleucht. Er zündet sie jeden Abend an, für die, die noch unterwegs sind.
+= An old miner’s lamp hangs above the well. The warden lights it every evening, for those who are still on their way.
++griff muenze1
+# Eine Münze hineinwerfen
+= Throw in a coin
+Du zählst bis fünf, dann macht es leise Plitsch. „Das waren zwanzig Cent“, sagt Selin hinter dir. „Verzinst wären das bald einundzwanzig.“
+= You count to five, then there is a faint plop. “That was twenty cents,” says Selin behind you. “With interest it would soon be twenty-one.”
+
+@stelle weg1 ort=9.5/8.5 wenn=thema:merle_fuss
+# Die Stelle auf dem Eis
+= The spot on the ice
+Eine lange Rutschspur, ein Handabdruck und ein Loch in der Form eines Rucksacks. Mittendrin steckt ein kleines schwarzes Stück Gummi.
+= A long skid mark, a handprint and a hole in the shape of a rucksack. In the middle of it is a small black piece of rubber.
++griff stollen1 gibt=gw_stollen
+# Das Gummistück aufheben
+= Pick up the piece of rubber
+Ein Stollen, sauber abgebrochen. Du gibst ihn Merle. Sie steckt ihn zu ihren historischen Funden.
+= A stud, snapped off cleanly. You give it to Merle. She puts it with her historical finds.
+
+@stelle tuer1 ort=vor_eichentuer wenn=ereignis:krach gibt=gw_eichentuer
+# Die Eichentür zur Speisekammer
+= The oak door to the pantry
+Ein Loch so groß wie eine Suppenschüssel, ein Scharnier in zwei Teilen. Der Punschkessel steht daneben und sieht aus, als täte es ihm leid.
+= A hole the size of a soup bowl, a hinge in two pieces. The punch urn is standing next to it, looking sorry.
++griff zettel1 gibt=gw_tuerzettel
+# Die Zettel am Türrahmen lesen
+= Read the slips on the door frame
+Zwei kleine Zettel, übereinander. Adnan hat nur den ersten gelesen. Er sitzt seitdem auf dem Kessel und rechnet.
+= Two small slips, one on top of the other. Adnan has only read the first. He has been sitting on the urn ever since, doing sums.
+
+@stelle nagel1 ort=am_kellerhals gibt=gw_nagelbrett wenn=ereignis:krach
+# Das Nagelbrett
+= The nail board
+Ein Brett, ein Nagel, ein Stapel Zettel wie ein sehr dünnes Butterbrot. Der oberste flattert im Wind.
+= A board, a nail, a stack of slips like a very thin sandwich. The top one is fluttering in the wind.
++griff blaettern1
+# Ein wenig darin blättern
+= Leaf through it a little
+„Dem Dach sag ich morgen“, steht auf dem ersten. Auf dem nächsten: „dass es dicht zu sein hat.“ Dann: „Honig bezahlen“. Dann: „leider.“
+= “Tomorrow I’ll tell the roof”, says the first. The next one: “that it’s got to be watertight.” Then: “Pay for the honey”. Then: “unfortunately.”
+
+@stelle tafel1 ort=an_der_festtafel wenn=ereignis:krach gibt=f_sitzplan
+# Die Festtafel
+= The banquet table
+Zwanzig Plätze, zwanzig Servietten, davon eine gefaltet wie ein Traktor. In der Mitte liegt der Sitzplan. Darauf steht die Suppe.
+= Twenty seats, twenty napkins, one of them folded into a tractor. The seating plan is in the middle. The soup is standing on it.
++griff setzen1 raetsel=r_sitz
+# Die Tischkarten richtig verteilen
+= Put the place cards where they belong
+Kaum stehen die Karten, setzen sich alle woandershin. Jonas schließt kurz die Augen.
+= No sooner are the cards in place than everybody sits down somewhere else. Jonas closes his eyes for a moment.
+
+@stelle fotowand1 ort=an_der_fotowand wenn=ereignis:krach
+# Die Fotowand
+= The photo wall
+Azad hat Bilder von euch allen aufgehängt. Auf dem ältesten bist du neunzehn und trägst eine Frisur, für die es heute keinen Namen mehr gibt.
+= Azad has put up pictures of all of you. In the oldest one you are nineteen and sporting a hairstyle that no longer has a name.
+
+@stelle kamin1 ort=am_kamin wenn=ereignis:krach
+# Der große Kamin
+= The great fireplace
+Jonas hat Mitternacht am lodernden Kamin versprochen. Im Moment lodert gar nichts. Das Holz ist so nass, dass man es auswringen könnte.
+= Jonas has promised midnight by a blazing fire. At the moment nothing is blazing. The wood is so wet you could wring it out.
+
+@stelle vitrine1 ort=an_der_vitrine wenn=ereignis:fuehrung
+# Die Schauvitrine
+= The display case
+Dunkelblauer Samt, eine kleine Lampe und in der Mitte ein runder Abdruck. Der Taler ist gerade auf Rundreise.
+= Dark blue velvet, a small lamp and a round imprint in the middle. The thaler is out on its tour.
++griff schild1
+# Das Schildchen lesen
+= Read the little label
+„Silberhauer Ausbeutetaler. Eine Leihgabe des Berges.“ Das hat bestimmt keine Stiftung geschrieben.
+= “Silberhau mining thaler. On loan from the mountain.” No foundation ever wrote that.
+
+@stelle taler1 ort=19.5/10.5 wenn=ereignis:fuehrung
+# Der Taler in deiner Hand
+= The thaler in your hand
+Er ist schwerer, als er aussieht, und ganz warm von all den Händen vor dir. „Schau ruhig hin“, sagt der Burgwart. „Das ist er gewohnt.“
+= It is heavier than it looks, and quite warm from all the hands before yours. “Have a good look,” says the warden. “It’s used to that.”
++griff ansehen1 raetsel=r_taler gibt=gw_taler
+# Den Taler unter die Lupe nehmen
+= Put the thaler under the magnifying glass
+Fatmas Geschenk, zum ersten Mal benutzt. Dann gibst du den Taler weiter. Die nächste Hand gehört Merle.
+= Fatma’s present, used for the first time. Then you pass the thaler on. The next hand belongs to Merle.
+
+@stelle treppe1 ort=18.5/11.5 wenn=ereignis:fuehrung
+# Die Wendeltreppe
+= The spiral staircase
+Jede Stufe hat eine andere Höhe. Merle sagt, das sei Absicht. Der Burgwart sagt, das sei der Maurer gewesen.
+= Every step is a different height. Merle says that was on purpose. The warden says that was the bricklayer.
++griff zaehlen1 raetsel=r_stufen
+# Merles Stufenrätsel lösen
+= Solve Merle’s riddle of the steps
+merle: Richtig! Das hat noch niemand auf Anhieb geschafft. Außer mir, aber ich habe es ja erfunden.
+= Correct! Nobody’s ever got that first time. Except me, but then I made it up.
+
+@stelle kunibert1 ort=an_kunibert wenn=ereignis:rumms gibt=gw_kunibert
+# Kunibert nach dem Zusammenstoß
+= Kunibert after the collision
+Der rechte Handschuh steht schief nach vorn. Das Visier hängt auf Halbmast. Der Burgwart klopft ihm auf die Schulter und fragt, ob alles dran ist.
+= The right gauntlet is sticking out at an angle. The visor is at half mast. The warden pats him on the shoulder and asks whether everything is still attached.
++griff visier1
+# Das Visier zuklappen
+= Close the visor
+Es klappert wie ein Topfdeckel. Man hört es bis ins Gewölbe. Das ist gut zu wissen.
+= It clatters like a saucepan lid. You can hear it all the way down in the vault. That is good to know.
+
+@stelle dose1 ort=an_der_dose wenn=ereignis:rumms
+# Eine Kaffeedose im Regal
+= A coffee tin on the shelf
+Blech, rot und golden, mit einer Dame, die sehr zufrieden an einer Tasse riecht. Darin liegen Knöpfe, ein Bleistiftstummel und ein Foto von einem jungen Mann mit Grubenhelm. Er hat schon damals diese Augenbrauen.
+= Tin, red and gold, with a lady sniffing contentedly at a cup. Inside are buttons, a stub of pencil and a photo of a young man in a miner’s helmet. He already had those eyebrows back then.
+
+@stelle balken1 ort=16.5/19.5 wenn=ereignis:rumms gibt=gw_einziger_weg
+# Der Balken
+= The beam
+Der Burgwart hat die kaputte Tür von innen verkeilt. Der Balken ist so dick wie Kamil. „Da geht heute keiner mehr durch“, hat er gesagt. „Auch kein Wagen.“
+= The warden has wedged the broken door from the inside. The beam is as thick as Kamil. “Nobody’s going through there tonight,” he said. “Not even a trolley.”
+
+@stelle torte1 ort=an_der_torte wenn=ereignis:rumms
+# Die Geburtstagstorte
+= The birthday cake
+Drei Stockwerke mit Zinnen aus Marzipan. Ganz oben steht eine kleine Rüstung aus Zucker. Sie sieht erschrocken aus.
+= Three storeys with marzipan battlements. At the very top stands a small suit of armour made of sugar. It looks startled.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_sitz art=gitter
+# Wer sitzt wo?
+= Who sits where?
+Vier Plätze an deinem Ende der Tafel. Die Farben sind verlaufen, aber Jonas erinnert sich an seine Regeln.
+= Four seats at your end of the table. The colours have run, but Jonas remembers his rules.
++links
+Links neben dir
+= On your left
+Rechts neben dir
+= On your right
+Gegenüber, nah am Punsch
+= Opposite, close to the punch
+Gegenüber, nah an der Tür
+= Opposite, close to the door
++rechts
+Merle
+= Merle
+Rojda
+= Rojda
+Tomasz
+= Tomasz
+Diyar
+= Diyar
++hinweise
+Tomasz muss schnell in die Speisekammer, wegen der Torte.
+= Tomasz has to be able to get to the pantry quickly, because of the cake.
+Rojda will auf keinen Fall neben dem Kessel sitzen, der blubbert in ihre Aufnahmen.
+= Rojda refuses to sit near the urn, it bubbles into her recordings.
+Merle sitzt rechts von dir, damit sie dir ins gute Ohr erzählen kann.
+= Merle sits on your right so that she can talk into your good ear.
+? Wer muss schnell durch die Tür? Setz diese Person zuerst.
+= Who needs to get through the door quickly? Seat that person first.
+? Merle rechts, Tomasz an der Tür. Bleiben Rojda und Diyar, und einer davon mag den Kessel nicht.
+= Merle on the right, Tomasz by the door. That leaves Rojda and Diyar, and one of them doesn’t like the urn.
+? Links Rojda, rechts Merle, am Punsch Diyar, an der Tür Tomasz.
+= Rojda on the left, Merle on the right, Diyar by the punch, Tomasz by the door.
+! Jonas strahlt. „Endlich jemand, der einen Plan lesen kann, auf dem Suppe steht.“
+= Jonas beams. “At last, somebody who can read a plan with soup on it.”
+
+@raetsel r_taler art=handgriff
+# Der Ausbeutetaler
+= The mining thaler
+Sieh ihn dir genau an, von vorn und am Rand.
+= Take a close look, at the front and along the rim.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "22304f"
++ding was=muenze x=50 y=48 gross=3.2
++ding was=handschuh x=12 y=82 gross=0.9
++fund geleucht was=lampe x=50 y=40 gross=0.5 sicht=lupe
+# Ein Geleucht
+= A miner’s lamp
+Winzig, aber mit Flamme. Man sieht sogar, dass sie flackert.
+= Tiny, but with a flame. You can even see that it is flickering.
++fund kerbe was=schraube x=68 y=62 gross=0.4 sicht=lupe
+# Eine Kerbe am Rand
+= A nick on the rim
+Hier hat jemand vor sehr langer Zeit geprüft, ob das Silber echt ist. Mit den Zähnen.
+= Somebody checked here, a very long time ago, whether the silver was real. With their teeth.
++fund schrift was=zettel x=36 y=62 gross=0.4 sicht=lupe
+# Ein Spruch am Rand
+= A saying along the rim
+„Was du trägst, trägt auch dich.“ Merle schreibt es sofort in ihr Heft.
+= “What you carry carries you.” Merle writes it down in her notebook at once.
++ende
+Ein Stück Berg, das durch viele Hände gegangen ist. Und immer wieder zurück.
+= A piece of the mountain that has passed through many hands. And always found its way back.
+
+@raetsel r_stufen art=schloss
+# Merles Stufenrätsel
+= Merle’s riddle of the steps
+„Vom Turm-Fuß bis zum Absatz sind es dreizehn Stufen“, sagt Merle. „Vom Absatz zur Hofebene zwei weniger. Und bis zum Wehrgang noch einmal so viele wie beides zusammen. Wie viele Stufen hat der ganze Turm?“
+= “From the foot of the tower to the landing there are thirteen steps,” says Merle. “From the landing to courtyard level there are two fewer. And up to the battlements as many again as both together. How many steps does the whole tower have?”
+$ loesung: "48"
+? Rechne von unten nach oben. Das erste Stück hat dreizehn.
+= Work from the bottom to the top. The first stretch has thirteen.
+? Dreizehn und elf sind vierundzwanzig. Und dann noch einmal so viele.
+= Thirteen and eleven make twenty-four. And then as many again.
+? Achtundvierzig.
+= Forty-eight.
+! Der Burgwart brummt. „Siebenundvierzig. Eine hat der Frost geholt.“ Dann zwinkert er. „Aber gerechnet war’s richtig.“
+= The warden grunts. “Forty-seven. The frost took one.” Then he winks. “But you got the sum right.”
+
+// ------------------------------------------------------------- Gespräche
+@gespraech burgwart
+burgwart: Glück auf. Du bist der Geburtstag, das seh ich an der Schleife. Ich bin der Burgwart. Reicht.
+= Glück auf. You’re the birthday, I can tell by the ribbon. I’m the warden. That’ll do.
+Es ist tatsächlich eine Schleife an deinem Mantel. Du ahnst, wer das war.
+= There really is a ribbon on your coat. You have an idea who did that.
++thema burg1 gibt=m_begruesst
+# Wohnen Sie hier ganz allein?
+= Do you live here all by yourself?
+burgwart: Du. Hier oben sagen wir du. Und allein ist man auf einer Burg nie. Da ist der Wind. Da ist Kunibert. Und die Dohlen reden auch gern.
+= Call me by my first name. We don’t do formal up here. And you’re never alone in a castle. There’s the wind. There’s Kunibert. And the jackdaws like a chat, too.
+burgwart: Früher war ich unter Tage. Dreiundzwanzig Jahre. Dann war das Silber alle, und ich wollte lieber nach oben. Höher ging nicht.
+= I used to be down the mine. Twenty-three years. Then the silver ran out and I thought I’d rather go up. This was as high as it got.
++thema regeln1
+# Gibt es Regeln?
+= Are there any rules?
+burgwart: Drei. Um elf ist das Tor zu. Auf den Wehrgang geht nachts keiner. Und wer etwas ausleiht, der bringt es zurück.
+= Three. The gate’s shut at eleven. Nobody goes on the battlements at night. And if you borrow something, you bring it back.
+burgwart: Mehr braucht ein Haus nicht. Mehr braucht eigentlich auch ein Mensch nicht.
+= A house doesn’t need more than that. Come to think of it, nor does a person.
++thema namen1 wenn=ereignis:krach gibt=gw_namen
+# Warum nennst du Rojda „Radio“ und Adnan „Kabel“?
+= Why do you call Rojda “Radio” and Adnan “Cables”?
+burgwart: Unter Tage hat jeder erst mal keinen Namen. Da heißt du Neuer oder Stiefel oder Du da. Den Namen kriegst du, wenn man weiß, dass du bleibst, wenn es knirscht.
+= Down the mine you don’t have a name at first. You’re New Boy or Boots or You There. You get your name once they know you’ll stay when it starts to creak.
+burgwart: Einen Namen geb ich nicht jedem. Geburtstag.
+= I don’t give a name to just anybody. Birthday.
++thema tuer1 wenn=gw_tuerzettel
+# Willst du wirklich dreitausendachthundert Euro von Adnan?
+= Do you really want three thousand eight hundred euros from Adnan?
+burgwart: Steht doch da, was ich will. Auf dem zweiten.
+= It says what I want, doesn’t it. On the second one.
+ich: Er hat nur den ersten gelesen.
+= He only read the first one.
+burgwart: Dann soll er noch ein bisschen schwitzen. Das macht warm, und der Kamin geht ja nicht.
+= Then let him sweat a bit. It’ll keep him warm, seeing as the fire won’t light.
++thema zettel1 wenn=gw_nagelbrett
+# Warum schreibst du alles auf so kleine Zettel?
+= Why do you write everything on such small slips?
+burgwart: Weil die Stiftung mir tausend Stück davon geschenkt hat. Falsch gedruckt. Man wirft doch kein Papier weg.
+= Because the foundation gave me a thousand of them. Misprints. You don’t throw paper away.
+burgwart: Der Wind holt sich manchmal den obersten. Dann steht da nur noch der Schluss, und ich rätsel den halben Tag, was ich gemeint hab.
+= Sometimes the wind takes the top one. Then there’s only the end left, and I spend half the day wondering what I meant.
++zeige gw_taler wenn=ereignis:rumms
+burgwart: Der ist wieder in der Vitrine. Hoff ich doch. Irgendwer hatte ihn grad noch. Etwas Grünes.
+= It’s back in the case. I should hope so. Somebody had it just now. Something green.
++thema gruenes1 wenn=ereignis:rumms gibt=gw_gruen
+# Du hast deine Brille auf der Stirn.
+= Your glasses are on your forehead.
+burgwart: Da gehört sie hin. Ohne die seh ich von Leuten nur die Farbe. Das reicht meistens. Vorhin zum Beispiel, wie der Zeitplan gegen Kunibert gelaufen ist, da hatte was Grünes meinen Taler.
+= That’s where they belong. Without them all I can see of people is the colour. That’s usually enough. Just now, for instance, when Schedule ran into Kunibert, something green had my thaler.
+ich: Jonas trägt Grün. Merle aber auch.
+= Jonas is wearing green. But so is Merle.
+burgwart: Na, siehst du. Doppelt gut aufgehoben.
+= There you are, then. Twice as safe.
++nichts
+burgwart: Steck das weg, Geburtstag. Heute wird gefeiert.
+= Put that away, Birthday. Tonight’s a party.
+burgwart: Das ist älter als du. Mehr weiß ich nicht.
+= It’s older than you. That’s all I know.
+
+@gespraech merle
+merle: Herzlichen Glückwunsch! Und nicht erschrecken, ich hinke nur äußerlich.
+= Happy birthday! And don’t be alarmed, the limp is only external.
++thema fuss
+# Was ist mit deinem Fuß?
+= What’s wrong with your foot?
+merle: Mit dem Fuß nichts. Mit dem Burgweg alles! Wusstest du, dass solche Wege früher mit Absicht so steil waren? Damit Angreifer ausrutschen. Es funktioniert noch.
+= Nothing’s wrong with my foot. It’s the castle path! Did you know they made these paths steep on purpose? So that attackers would slip. It still works.
+merle: Hinten fehlt jetzt ein Stollen. Links. Schau. Ich laufe wie ein Klavier mit einem kurzen Bein.
+= There’s a stud missing at the back now. On the left. Look. I walk like a piano with one short leg.
++thema schule1
+# Wie läuft es in der Schule?
+= How’s it going at school?
+merle: Noch acht Monate, dann bin ich Beamtin auf Probe. Wenn nichts dazwischenkommt. Es darf eben nichts dazwischenkommen. Kein Punkt, kein Eintrag, kein gar nichts.
+= Eight more months and I’ll be a civil servant on probation. If nothing goes wrong. The thing is, nothing is allowed to go wrong. Not a point, not an entry, not anything.
+Sie lacht dabei. Aber sie streicht sich zweimal über die Jackentasche, als säße dort ein kleines Tier.
+= She laughs as she says it. But twice she smooths her cardigan pocket as if a small animal were sitting in it.
++thema dunkel1 wenn=ereignis:krach gibt=gw_merle_dunkel
+# Hast du deine Lampe dabei?
+= Have you got your torch with you?
+merle: Im Auto. Und die Batterien sind fast leer. Kein Problem, hier sind ja überall Kerzen. Solange keiner das Licht ausmacht, bin ich ein sehr mutiger Mensch.
+= In the car. And the batteries are nearly flat. No problem, there are candles everywhere. As long as nobody turns the lights off, I’m a very brave person.
++thema burgwart1 wenn=ereignis:fuehrung
+# Du magst den Burgwart.
+= You like the warden.
+merle: Er weiß Sachen, die in keinem Buch stehen! Er hat mir vorhin gezeigt, wo die Bergleute ihre Namen in die Wand geritzt haben. Er nennt mich Lehrerin. Ich bin es noch gar nicht. Aber bei ihm klingt es, als wäre es schon wahr.
+= He knows things that aren’t in any book! Earlier he showed me where the miners scratched their names into the wall. He calls me Teacher. I’m not one yet. But when he says it, it sounds as if it were already true.
++zeige gw_taler wenn=ereignis:rumms
+merle: Den habe ich doch weitergegeben. Oder? Es ging alles so schnell. Jonas hat geschrien, und dann haben alle gelacht.
+= I passed that on, didn’t I? It all happened so fast. Jonas screamed, and then everybody laughed.
++nichts
+merle: Fun Fact dazu: Ich habe keinen. Das ist selten.
+= Fun fact about that: I haven’t got one. That’s rare.
+merle: Schreib dir das auf. Man vergisst sonst die Hälfte.
+= Write it down. Otherwise you forget half of it.
+
+@gespraech jonas
+jonas: Leute, Leute, Leute! Das Geburtstagskind ist da! Vier Minuten zu früh, aber das buche ich unter Vorfreude.
+= People, people, people! The birthday person is here! Four minutes early, but I’ll put that down to anticipation.
++thema plan1
+# Wie sieht der Abend aus?
+= What’s the plan for tonight?
+jonas: Drei Punkte. Neunzehn Uhr Essen. Viertel nach neun Führung mit Taler. Mitternacht lodernder Kamin, Torte, Tränen. Ich habe auch eine Uhrzeit für Spontanes.
+= Three points. Seven o’clock, dinner. Quarter past nine, tour with thaler. Midnight, blazing fire, cake, tears. I’ve scheduled a time for spontaneity as well.
++thema stiefel1 wenn=thema:merle_fuss gibt=gw_gleiche_stiefel
+# Sind das nicht Merles Stiefel?
+= Aren’t those Merle’s boots?
+jonas: Das sind meine! Sonderangebot, letztes Paar. Dachte ich. Und dann kommt sie mit denselben. Aber meine haben noch alle Stollen. Ich plane eben, wo ich hintrete.
+= They’re mine! On sale, last pair. Or so I thought. And then she turns up in the same ones. But mine still have all their studs. I plan where I step, you see.
++thema miete1 wenn=ereignis:rede
+# Was war das eben mit der Miete?
+= What was that just now about the rent?
+jonas: Nichts! Ein Missverständnis. Verwaltung, Stiftung, da weiß die linke Hand nicht, was die rechte … Hast du schon Punsch?
+= Nothing! A misunderstanding. Admin, foundation, the left hand doesn’t know what the right … Have you had some punch?
+Er redet mit beiden Händen. Sonst tut er das auch. Aber sonst schaut er einen dabei an.
+= He is talking with both hands. He always does. But normally he looks at you while he does it.
++zeige gw_kunibert
+jonas: Das war kein Schrei. Das war eine Ansage. Eine sehr hohe Ansage.
+= That wasn’t a scream. That was an announcement. A very high-pitched announcement.
++nichts
+jonas: Steht das auf der Liste? Nein? Dann nach dem Essen.
+= Is that on the list? No? After dinner, then.
+
+@gespraech rojda
+rojda: Psst. Nicht reden. Hörst du das? Der Wind in den Schießscharten. Das ist ein Es. Ein ganz trauriges, schönes Es.
+= Shh. Don’t talk. Can you hear that? The wind in the arrow slits. That’s an E flat. A really sad, beautiful E flat.
+Sie hält dir das Mikrofon hin. „Und jetzt sag: Ich bin alt.“
+= She holds the microphone out to you. “And now say: I’m old.”
++thema radio1
+# Wie läuft es beim Radio?
+= How are things at the radio station?
+rojda: Ich schneide Staumeldungen. Aber nachts, wenn alle weg sind, sitzt Marcy Ellison im Studio nebenan. Die Marcy Ellison! Neulich hat sie mir Tee gebracht und gesagt, ich hätte ein gutes Ohr. Ich habe drei Tage nicht geschlafen.
+= I edit traffic reports. But at night, when everybody’s gone, Marcy Ellison is in the studio next door. The Marcy Ellison! The other day she brought me tea and told me I had a good ear. I didn’t sleep for three days.
+ich: Ich habe sie am Dienstag kennengelernt.
+= I met her on Tuesday.
+rojda: Und das sagst du mir jetzt? Zwischen zwei Windböen?
+= And you’re telling me this now? Between two gusts of wind?
++thema aufgabe1 wenn=ereignis:rumms gibt=gw_rojda_aufgabe
+# Du schaust dauernd auf die Uhr.
+= You keep looking at your watch.
+rojda: Ich hab heute noch eine Aufgabe. Zwei sogar. Eine für dich und eine … Nein. Nichts. Ich sag nichts. Freu dich einfach.
+= I’ve still got a challenge to do today. Two, actually. One for you and one … No. Nothing. I’m not saying anything. Just look forward to it.
++nichts
+rojda: Das macht kein Geräusch. Frag mich, wenn es eins macht.
+= That doesn’t make a sound. Ask me when it does.
+
+@gespraech adnan
+adnan: Glückwunsch. Ich würde dir die Hand geben, aber die zittert noch.
+= Happy birthday. I’d shake your hand, but mine’s still trembling.
++thema wagen1
+# Was ist passiert?
+= What happened?
+adnan: Der Wagen hat gesagt: Links. Der Boden hat gesagt: Rechts. Und der Kessel hat gar nichts gesagt, der ist einfach geradeaus. Dreitausendachthundert Euro. Bis Mitternacht. Sonst bleibt das Tor …
+= The trolley said: Left. The floor said: Right. And the urn didn’t say anything, it just went straight ahead. Three thousand eight hundred euros. By midnight. Or the gate stays …
+adnan: Ja, was eigentlich? Zu, denke ich. Er hat es nicht zu Ende geschrieben.
+= Stays what, actually? Shut, I suppose. He didn’t finish writing it.
++zeige gw_tuerzettel gibt=m_adnan_ruhig
+Du hebst den ersten Zettel an. Adnan liest den zweiten. Dann liest er beide noch einmal, und beim dritten Mal fängt er an zu lachen.
+= You lift the first slip. Adnan reads the second. Then he reads both of them again, and the third time he starts to laugh.
+adnan: Oder du reparierst sie. Das wär mir lieber. Der Alte! Und ich rechne hier seit einer Stunde aus, was mein Transporter wert ist.
+= Or you mend it. I’d prefer that. The old rascal! And I’ve been sitting here for an hour working out what my van’s worth.
++thema keller1 wenn=ereignis:rede
+# Was kostet so ein Keller eigentlich?
+= What does a cellar like this cost, actually?
+adnan: Den? Gar … Frag Jonas. Jonas hat das mit dem Geld gemacht.
+= This one? Noth … Ask Jonas. Jonas handled the money side.
++nichts
+adnan: Hält das? Locker.
+= Will it hold? No problem.
+
+@gespraech lejla
+lejla: Du wirst heute biologisch gesehen gar nicht älter, oder? Deine Haut ist höchstens vier Wochen alt. Merk dir das für schlechte Tage.
+= Biologically speaking you’re not getting any older today, are you? Your skin is four weeks old at most. Remember that on bad days.
++thema taler1 wenn=ereignis:rumms
+# Hast du den Taler zurückgelegt?
+= Did you put the thaler back?
+lejla: Ich? Ich hab ihn fotografiert, sechsmal, und dann weitergegeben. Danach hatte ihn das Geburtstagskind, also du. Und nach dir Merle, oder?
+= Me? I photographed it, six times, and then passed it on. After that the birthday person had it, that’s you. And after you, Merle, right?
++nichts
+lejla: Lebt es? Dann zeig es mir später. Dann hat es sich beruhigt.
+= Is it alive? Then show me later. It’ll have calmed down by then.
+
+@gespraech tomasz
+tomasz: Fünf, vier, drei … Entschuldige. Ich zähle nur. Die Torte steht in der Speisekammer, und jetzt fehlt da eine Tür. Mach den Mund auf. Mehr Zimt?
+= Five, four, three … Sorry. I’m just counting. The cake’s in the pantry, and now there’s a door missing. Open wide. More cinnamon?
++thema torte1
+# Bist du wegen der Torte so nervös?
+= Are you this nervous because of the cake?
+tomasz: Wegen der Torte. Natürlich. Weswegen denn sonst?
+= Because of the cake. Of course. What else would it be?
+Er sieht dabei kurz zu Annika hinüber. Sie zeichnet. Sie wird rot, ohne aufzublicken.
+= He glances over at Annika. She is drawing. She blushes without looking up.
++nichts
+tomasz: Kann man das essen? Dann später. Dann ehrlich.
+= Can you eat it? Later, then. And be honest.
+
+@gespraech annika
+annika: Halt still. Ich hab dich gleich. Dein Geburtstag ist übrigens orange. Mit einem Rand aus Dunkelblau.
+= Hold still. I’ve almost got you. Your birthday’s orange, by the way. With a dark blue edge.
++nichts
+annika: Das ist eher grau. Zeig es mir bei Kerzenlicht.
+= That’s more of a grey. Show me by candlelight.
+
+@gespraech paulina
+paulina: Alles Gute. Ich habe dir ein Buch geschenkt. Die Quittung liegt bei. Nicht wegen des Umtauschs. Es ist einfach eine sehr schöne Quittung.
+= Many happy returns. I’ve given you a book. The receipt’s inside. Not so you can exchange it. It’s just a very beautiful receipt.
++thema geld1 wenn=ereignis:rede
+# Was hast du für heute bezahlt?
+= What did you pay for tonight?
+paulina: Fünfundfünfzig Euro. An Jonas. Ohne Beleg.
+= Fifty-five euros. To Jonas. No receipt.
+Ihre linke Augenbraue geht nach oben und bleibt dort.
+= Her left eyebrow goes up and stays there.
++nichts
+paulina: Hast du das schriftlich?
+= Have you got that in writing?
+
+@gespraech emre
+emre: Applaus für das Geburtstagskind! Danke, danke. Ich mache heute den Ton. Es hallt dreifach. Wenn du flüsterst, klingt es wie ein Chor mit Geheimnissen.
+= A round of applause for the birthday person! Thank you, thank you. I’m on sound tonight. It echoes three times. If you whisper, it sounds like a choir with secrets.
++nichts
+emre: Das ist nicht mein Einsatz.
+= That’s not my cue.
+
+@gespraech diyar
+diyar: Auf einer Skala von eins bis zehn: Wie alt fühlst du dich? Alles unter acht ist ausgezeichnet.
+= On a scale from one to ten: how old do you feel? Anything under eight is excellent.
++thema ruestung1 wenn=ereignis:fuehrung
+# Warum bleibst du so weit hinten?
+= Why are you staying so far back?
+diyar: Nur so. Einer muss ja sehen, ob alle nachkommen. Steht der die ganze Zeit da? Der mit dem Helm?
+= No reason. Somebody has to see that everyone keeps up. Does he stand there all the time? The one with the helmet?
++nichts
+diyar: Tut es weh? Nein? Dann hat es Zeit.
+= Does it hurt? No? Then it can wait.
+
+@gespraech kamil
+kamil: Na ja. Alles Gute. Die Tür. Das tut mir richtig weh. Dreihundert Jahre. Und dann ein Suppentopf.
+= Well, yeah. Happy birthday. That door. It really hurts me. Three hundred years. And then a soup pot.
++thema tuer1b wenn=gw_eichentuer
+# Kann man sie retten?
+= Can it be saved?
+kamil: Hm. Ja. Mit zwei Leuten, einem Wochenende und Geduld. Sag ihm das. Ich sag nichts. Aber sag ihm das.
+= Hm. Yes. With two people, a weekend and patience. Tell him that. I’m not saying anything. But tell him that.
++nichts
+kamil: Hm.
+= Hm.
+
+@gespraech henrik
+henrik: Glückwunsch. Hier oben summt im Winter nichts. Aber ich habe etwas für dich, das im Frühling summt. Mehr darf ich nicht sagen.
+= Happy birthday. Nothing hums up here in winter. But I’ve got something for you that will hum in spring. I’m not allowed to say more.
++nichts
+henrik: Drohnenarbeit. Lass gut sein.
+= That’s work for drones. Let it be.
+
+@gespraech zofia
+zofia: Im Schnee waren vorhin Fuchsspuren. Direkt bis ans Tor. Die wissen genau, wo gefeiert wird. Und falls der Burgwart fragt: Es heißt Rangerin.
+= There were fox tracks in the snow earlier. Right up to the gate. They know exactly where the party is. And if the warden asks: It’s ranger.
++nichts
+zofia: Das ist nicht von hier. So etwas lässt nur ein Mensch liegen.
+= That’s not from here. Only humans leave things like that lying around.
+
+@gespraech berfin
+berfin: Schau hoch! Der da ist vierhundert Lichtjahre weg. Das Licht ist losgeflogen, als hier unten gerade das erste Silber kam. Und jetzt landet es auf deiner Nase. Alles Gute.
+= Look up! That one’s four hundred light years away. The light set off when they were just bringing up the first silver down here. And now it’s landing on your nose. Happy birthday.
++nichts
+berfin: Zu nah. Ich sehe erst ab einer Million Kilometer richtig scharf.
+= Too close. I can only really focus from a million kilometres upwards.
+
+@gespraech selin
+selin: Alles Gute. Mein Geschenk ist ein Sparbuch. Es ist etwas drauf. Nicht viel. Aber in zwanzig Jahren wirst du an mich denken.
+= Many happy returns. My present’s a savings book. There’s something in it. Not much. But in twenty years’ time you’ll think of me.
++thema jonas1 wenn=ereignis:rede
+# Du siehst Jonas so streng an.
+= You’re giving Jonas a very stern look.
+selin: Tue ich das? Er weiß, warum. Und mehr sage ich an deinem Geburtstag nicht.
+= Am I? He knows why. And that’s all I’m saying on your birthday.
++nichts
+selin: Rechnet sich das? Nein.
+= Does it pay? No.
+
+@gespraech dino
+dino: Hör mal. Toktoktok. Bruchstein, Kalkmörtel, ein Meter achtzig dick. Diese Wand hat dich gerade gegrüßt.
+= Listen. Knock-knock-knock. Rubble stone, lime mortar, one metre eighty thick. That wall just said hello to you.
++nichts
+dino: Trägt nichts. Kann weg.
+= Not load-bearing. Can go.
+
+@gespraech derya
+derya: Ich habe dich heute Morgen noch schnell versichert. Gegen Sturz, Schnee und schlechte Laune. Gern geschehen.
+= I quickly took out insurance for you this morning. Against falls, snow and bad moods. You’re welcome.
++nichts
+derya: Das ist leider nicht mitversichert.
+= I’m afraid that isn’t covered.
+
+@gespraech amar
+amar: Zentrale Berglage, viel Charakter, Heizung ausbaufähig. Ich habe gefragt, was sie kostet. Er hat mich Stadtkind genannt.
+= Central hilltop location, lots of character, heating could be improved. I asked what it would cost. He called me City Kid.
++nichts
+amar: Gutes Objekt. Falscher Zeitpunkt.
+= Nice property. Bad timing.
+
+@gespraech elif
+elif: Rechtlich gesehen bist du seit Mitternacht ein Jahr älter. Einspruch ist zwecklos, ich habe es geprüft.
+= Legally speaking you’ve been a year older since midnight. There’s no point objecting, I checked.
++nichts
+elif: Irrelevant. Aber hübsch.
+= Irrelevant. But pretty.
+
+@gespraech azad
+azad: Einmal lächeln. Nein, so, wie du wirklich guckst. Genau. Furchtbar. Wunderbar.
+= Give me a smile. No, the way you really look. Exactly. Awful. Wonderful.
++thema burgwart1b wenn=ereignis:fuehrung
+# Hast du ein Bild vom Burgwart?
+= Have you got a picture of the warden?
+azad: Er lässt mich nicht. „Ich bin kein Museumsstück.“ Dabei hat er so ein tolles Profil. Das hat neulich sogar eine Frau vom Radio gesagt, meint er. Und dann hat er den ganzen Tag schlechte Laune gehabt.
+= He won’t let me. “I’m not a museum piece.” But he has such a great profile. A lady from the radio said so the other day, too, he says. And then he was in a bad mood all day.
++nichts
+azad: Kein gutes Motiv. Zu wenig Licht.
+= Not a good subject. Not enough light.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_ankommen fertig=m_begruesst,gw_stollen
+# Komm erst einmal an.
+= Settle in first.
+? Begrüß den Burgwart am Tor.
+= Say hello to the warden at the gate.
+? Merle hinkt. Frag sie am Brunnen und such auf dem Eis, was ihr fehlt.
+= Merle is limping. Ask her at the well and look on the ice for what she is missing.
+@ziel z_adnan1 wenn=ereignis:krach fertig=m_adnan_ruhig,raetsel:r_sitz
+# Rette das Abendessen.
+= Save dinner.
+? Sieh dir unten die Eichentür an. Am Rahmen hängen zwei Zettel.
+= Take a look at the oak door downstairs. There are two slips on the frame.
+? Zeig Adnan am Punschkessel beide Zettel.
+= Show both slips to Adnan by the punch urn.
+? Auf dem Sitzplan steht Suppe. Verteile die Tischkarten an der Festtafel neu.
+= There is soup on the seating plan. Rearrange the place cards at the banquet table.
+@ziel z_fuehrung wenn=ereignis:fuehrung fertig=gw_taler,raetsel:r_stufen
+# Mach bei der Führung mit.
+= Join in the tour.
+? Der Burgwart steht bei der Rüstung im Turm. Dort geht der Taler herum.
+= The warden is standing by the armour in the tower. That’s where the thaler is being passed round.
+? Merle hat ein Rätsel über die Treppe.
+= Merle has a riddle about the staircase.
+@ziel z_danach wenn=ereignis:rumms fertig=gw_kunibert,gw_gruen,gw_einziger_weg
+# Sieh nach, ob alles heil ist.
+= Check that everything is still in one piece.
+? Was ist mit der Rüstung passiert? Und was hat der Burgwart gesehen?
+= What has happened to the armour? And what did the warden see?
+? Der Burgwart hat die Eichentür verkeilt. Sieh dir den Balken in der Speisekammer an.
+= The warden has wedged the oak door. Look at the beam in the pantry.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis krach wenn=m_begruesst,gw_stollen zu=an_der_festtafel
+# Ein Geräusch aus dem Keller
+= A noise from the cellar
+Es klingt, als hätte jemand eine Glocke in einen Kleiderschrank geworfen. Dann ist es still. Dann sagt eine Stimme ein sehr kurzes Wort.
+= It sounds as if somebody had thrown a bell into a wardrobe. Then it is quiet. Then a voice says one very short word.
+Der Burgwart nimmt langsam die Brille von der Stirn, setzt sie auf und nimmt sie wieder ab. „Das“, sagt er, „war meine Tür.“
+= The warden slowly takes his glasses from his forehead, puts them on and takes them off again. “That,” he says, “was my door.”
+Ihr geht alle nach unten. Fladenbrot, Zimt, zwanzig Stühle. Und ein Loch in dreihundert Jahre alter Eiche.
+= You all go downstairs. Flatbread, cinnamon, twenty chairs. And a hole in three-hundred-year-old oak.
++personen burgwart=am_kellerhals merle=platz_merle jonas=am_kamin zofia=platz_zofia henrik=platz_henrik rojda=platz_rojda berfin=platz_berfin adnan=am_punschkessel lejla=platz_lejla tomasz=vor_eichentuer annika=platz_annika paulina=platz_paulina emre=platz_emre diyar=platz_diyar kamil=13.5/19.5 selin=platz_selin dino=platz_dino derya=platz_derya amar=platz_amar elif=platz_elif azad=an_der_fotowand
+
+@ereignis rede wenn=m_adnan_ruhig,raetsel:r_sitz gibt=gw_welche_miete
+# Die Rede
+= The speech
+Halb neun. Alle sind satt, alle sind laut. Jonas steigt auf einen Stuhl und nimmt das Mikrofon. Die Box hallt dreifach, und so hält er die Rede eigentlich zu dritt.
+= Half past eight. Everyone is full, everyone is loud. Jonas climbs onto a chair and takes the microphone. The speaker echoes three times, so in effect there are three of him giving the speech.
+jonas: Leute, Leute, Leute! Wir haben ein Geburtstagskind! Wir haben eine Burg! Und das Beste: Die Miete ist bezahlt!
+= People, people, people! We’ve got a birthday person! We’ve got a castle! And best of all: the rent is paid!
+Alle klatschen. Auf der Treppe steht der Burgwart mit einem Arm voll Holz.
+= Everybody claps. On the stairs stands the warden with an armful of wood.
+burgwart: Welche Miete?
+= What rent?
+Gelächter, dreifach. Jonas lacht mit. Er hört nur schneller auf als alle anderen und steigt sehr vorsichtig vom Stuhl.
+= Laughter, three times over. Jonas joins in. But he stops sooner than everyone else, and he climbs down from the chair very carefully.
+Merle schenkt dir Punsch nach. Rojda nimmt das Lachen auf. Es wird das letzte unbeschwerte an diesem Abend sein, aber das weiß das Mikrofon noch nicht.
+= Merle tops up your punch. Rojda records the laughter. It will be the last carefree laugh of the evening, but the microphone doesn’t know that yet.
+
+@ereignis fuehrung wenn=ereignis:rede zu=20.5/10.5
+# Viertel nach neun: die Führung
+= A quarter past nine: the tour
+burgwart: Mir nach. Keiner bleibt zurück, keiner klopft an Wände. Du auch nicht, Zollstock.
+= Follow me. Nobody stays behind, nobody knocks on walls. That goes for you, too, Ruler.
+Dino nimmt die Hand von der Wand. Durch die Turmtür geht es die Wendeltreppe hinauf. Auf dem ersten Absatz steht jemand und rührt sich nicht.
+= Dino takes his hand off the wall. You go through the tower door and up the spiral staircase. On the first landing somebody is standing perfectly still.
+burgwart: Das ist Kunibert. Der beißt nicht. Aber wer ihm die Hand schüttelt, der schraubt sie hinterher auch wieder an.
+= This is Kunibert. He doesn’t bite. But if you shake his hand, you’ll be the one screwing it back on.
+Dann zieht er ein Tuch aus der Strickweste und wickelt es auf. Es wird ganz still.
+= Then he takes a cloth from his cardigan and unwraps it. It goes very quiet.
+burgwart: Und das hier ist der Taler. Den gibt es nur einmal. Der geht jetzt durch eure Hände, und dann kommt er zu mir zurück. Er ist noch jedes Mal zurückgekommen.
+= And this is the thaler. There’s only one. It’s going to go through your hands now, and then it comes back to me. It’s come back every single time.
++personen burgwart=19.5/11.5 merle=18.5/10.5 lejla=20.5/11.5 jonas=18.5/12.5 rojda=21.5/10.5 diyar=20.5/13.5 azad=19.5/13.5 adnan=am_kamin tomasz=an_der_torte
+
+@ereignis rumms wenn=gw_taler,raetsel:r_stufen zu=an_kunibert
+# Der Schrei
+= The scream
+Jonas ist eine Runde vorausgegangen, um den Zeitplan zu retten. Jetzt kommt er die dunkle Treppe wieder herunter, rückwärts, weil er noch redet.
+= Jonas has gone ahead to rescue the schedule. Now he is coming back down the dark stairs, backwards, because he is still talking.
+Er stößt gegen etwas. Er dreht sich um. Er sieht in ein Gesicht aus Eisen.
+= He bumps into something. He turns round. He is looking into a face made of iron.
+Den Ton, der dann kommt, wird Rojda sich später als Klingelton einrichten. Jonas kracht gegen Kunibert, das Visier klappert, das Licht wackelt, jemand kreischt, jemand lacht, und dann lachen alle.
+= The sound that follows is one Rojda will later use as her ringtone. Jonas crashes into Kunibert, the visor clatters, the light wobbles, somebody shrieks, somebody laughs, and then everybody laughs.
+burgwart: Der beißt nicht! Der ist seit neunzehnhundertelf tot!
+= He doesn’t bite! He’s been dead since nineteen eleven!
+Es dauert Minuten, bis ihr euch beruhigt habt. Dann geht ihr weiter, zum Wehrgang, zur Vitrine, zurück zum Punsch. Niemand denkt mehr an den Taler. Das fällt dir erst später auf.
+= It takes you minutes to calm down. Then you move on, to the battlements, to the display case, back to the punch. Nobody is thinking about the thaler any more. You only notice that later.
++personen burgwart=am_kamin merle=platz_merle lejla=platz_lejla jonas=platz_jonas rojda=platz_rojda diyar=platz_diyar azad=platz_azad adnan=platz_adnan tomasz=platz_tomasz kamil=platz_kamil
+
+@ereignis ultimatum wenn=gw_kunibert,gw_gruen,gw_einziger_weg zu=an_der_festtafel gibt=gw_ultimatum
+# Viertel vor elf
+= A quarter to eleven
+Der Burgwart kommt die Treppe herunter. Er geht langsamer als sonst. In der Hand hält er das Tuch. Es ist leer.
+= The warden comes down the stairs. He is walking more slowly than usual. He is holding the cloth. It is empty.
+Er sagt nichts. Er wartet, bis es alle gemerkt haben. Emre dreht die Musik aus, ganz von selbst.
+= He says nothing. He waits until everyone has noticed. Emre turns off the music without being asked.
+burgwart: Der Taler liegt nicht in der Vitrine. Er ist durch eure Hände gegangen, und bei mir ist er nicht angekommen.
+= The thaler isn’t in the case. It went through your hands, and it never got back to me.
+burgwart: Ich mach das so. In der Speisekammer steht meine Kaffeedose. Bis zwölf liegt er da drin. Dann frag ich nicht, wer. Dann ist gut.
+= Here’s what I’ll do. There’s my coffee tin in the pantry. By twelve it’s in there. Then I won’t ask who. Then that’s that.
+burgwart: Liegt er nicht drin, geh ich ins Torhaus und ruf die Polizei. Da hab ich dann keine Wahl. Er gehört ja nicht mir. Er gehört dem Berg.
+= If it isn’t in there, I’ll go to the gatehouse and call the police. I’d have no choice. It isn’t mine, you see. It belongs to the mountain.
+merle: Ich hab ihn doch zurückgegeben!
+= But I gave it back!
+Sie ruft es sehr laut. Dann merkt sie, dass niemand sie gefragt hat. Der Burgwart sieht sie an, lange, mit der Brille auf der Stirn.
+= She shouts it very loudly. Then she realises that nobody asked her. The warden looks at her for a long time, his glasses on his forehead.
+burgwart: Ist gut, Lehrerin.
+= It’s all right, Teacher.
+Zwanzig Leute schauen auf ihre Teller. Es ist dein Geburtstag, und jemand an diesem Tisch hat Angst.
+= Twenty people are looking at their plates. It is your birthday, and somebody at this table is afraid.
++wahl
+# Alle sehen dich an. Es ist schließlich dein Fest. Was sagst du?
+= Everybody looks at you. It is your party, after all. What do you say?
+++option versprechen gibt=g_gewoelbe_versprochen
+# „Er liegt um zwölf in der Dose. Dafür stehe ich ein.“
+= “It’ll be in the tin by twelve. I’ll vouch for that.”
+burgwart: Du kennst ihn doch gar nicht. Den, der ihn hat.
+= You don’t even know them. The one who’s got it.
+ich: Ich kenne alle hier.
+= I know everybody here.
+Er nickt langsam. Neben dir atmet jemand aus, so leise, dass nur Rojdas Mikrofon es gehört haben kann.
+= He nods slowly. Next to you somebody breathes out, so quietly that only Rojda’s microphone can have heard it.
+++option schauen gibt=g_gewoelbe_geschaut
+# Gar nichts sagen und einmal langsam in die Runde sehen.
+= Say nothing at all and look slowly round the table once.
+Du sagst nichts. Du siehst nur hin.
+= You say nothing. You just look.
+Jonas zählt Servietten. Rojda sieht auf die Uhr. Adnan starrt auf seine Hände. Merle hält ihre Jackentasche zu, als könnte etwas herausfallen.
+= Jonas is counting napkins. Rojda is looking at her watch. Adnan is staring at his hands. Merle is holding her pocket shut as if something might fall out.
+Dann steht sie auf und sagt, sie müsse kurz an die Luft. Du schreibst nichts auf. Heute nicht arbeiten.
+= Then she gets up and says she needs a breath of air. You don’t write anything down. No work today.
