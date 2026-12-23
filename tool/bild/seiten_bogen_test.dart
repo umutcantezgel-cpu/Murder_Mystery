@@ -1,0 +1,130 @@
+// Bildwerkstatt: Beitreten, Lobby, die Seite eines Gastes durch den Abend, Profil und Sammlung auf Handy, Tablet und PC.
+// Keine Behauptungen; nur zum Ansehen. Aufruf:
+//   flutter test tool/bild/seiten_bogen_test.dart  →  build/bild/seiten/<gerät>_<seite>.png
+//   NUR=lobby,profil GERAET=handy flutter test …     nur diese Seiten, nur dieses Gerät
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/abend/abend_halter.dart';
+import 'package:mordakte/abend/online/beitreten_seite.dart';
+import 'package:mordakte/abend/online/gast_seite.dart';
+import 'package:mordakte/abend/online/online_halter.dart';
+import 'package:mordakte/detektei/akten.dart';
+import 'package:mordakte/detektei/sammlung_seite.dart';
+import 'package:mordakte/karten/deck_seite.dart';
+import 'package:mordakte/karten/katalog_laden.dart';
+import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stil/stil.dart' show RollFlaeche;
+import 'package:mordakte/ui/screens/profile_screen.dart';
+import 'package:mordakte_core/runden.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../test/abend/online_hilfe.dart';
+import '../../test/party_widgets/hilfe.dart' show akteDaten;
+import '../../test/schriften.dart';
+
+const _geraete = {'handy': Size(390, 844), 'tablet': Size(820, 1180), 'pc': Size(1600, 900)};
+
+void main() {
+  final nur = Platform.environment['NUR']?.split(',');
+  final geraet = Platform.environment['GERAET']?.split(',');
+  bool will(String name) => nur == null || nur.any(name.startsWith);
+
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    await ladeSchriften();
+    final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
+  });
+
+  for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
+    if (geraet != null && !geraet.contains(name)) continue;
+    testWidgets(name, (t) async {
+      final rahmen = GlobalKey();
+      final meta = MetaStore.memory()..name = 'Ben';
+      meta.debugSetXp(2300);
+      await t.runAsync(() async {
+        await AktenKatalog.laden();
+        await kartenBereit(meta);
+      });
+      final online = OnlineHalter(), abend = AbendHalter();
+
+      Future<void> bild(String seite, WidgetBuilder bauer, {double rollen = 0, Future<void> Function()? vorher}) async {
+        if (!will(seite)) return;
+        await zeigeImThema(
+          t,
+          bauer,
+          groesse: groesse,
+          huelle: (kind) => RepaintBoundary(
+            key: rahmen,
+            child: MultiProvider(
+              providers: [
+                ChangeNotifierProvider<MetaStore>.value(value: meta),
+                ChangeNotifierProvider<OnlineHalter>.value(value: online),
+                ChangeNotifierProvider<AbendHalter>.value(value: abend),
+              ],
+              child: kind,
+            ),
+          ),
+        );
+        for (var i = 0; i < 6; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await t.pump(const Duration(milliseconds: 250));
+        }
+        await vorher?.call();
+        if (rollen > 0) {
+          await t.drag(find.byType(RollFlaeche).last, Offset(0, -rollen), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 400));
+        }
+        await t.runAsync(() async {
+          final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+          final png = await b.toByteData(format: ui.ImageByteFormat.png);
+          File('build/bild/seiten/${name}_$seite.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(png!.buffer.asUint8List());
+          b.dispose();
+        });
+        final fehler = t.takeException();
+        if (fehler != null) debugPrint('$name $seite: $fehler');
+      }
+
+      Future<void> gast(String seite, AbendRaum raum, {double rollen = 0, String id = 'g1'}) async {
+        if (!will(seite)) return;
+        final g = LiveGast(raum, spielerId: id);
+        online.uebernehmeGast(g);
+        await bild(seite, (_) => const GastSeite(), rollen: rollen);
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 1));
+      }
+
+      await bild('beitreten', (_) => const BeitretenSeite(raum: 'abcdef'));
+      await gast('lobby', lobbyRaum(langerName: false));
+      await gast('lobby-unten', lobbyRaum(langerName: false), rollen: 700);
+      final raum = sitzRaum(einfluss: akteDaten('schlosskeller').einfluss);
+      await gast('rolle', raum);
+      for (final phase in ['intro', 'gespraeche', 'entscheidungen', 'resuemee', 'anklage', 'finale', 'aufloesung', 'ende']) {
+        spieleBisSitz(raum, phase, detektiv: 'gastgeber', leiter: 'gastgeber', ersteEntscheidung: phase == 'entscheidungen');
+        await gast(phase, raum);
+      }
+      await gast('ende-unten', raum, rollen: 800);
+      // Der Gast auf dem Detektiv-Sitz und der Gast, der vorliest.
+      final d = sitzRaum(detektiv: 'g1', erzaehler: 'gastgeber', einfluss: akteDaten('schlosskeller').einfluss);
+      for (final phase in ['rollen', 'gespraeche', 'entscheidungen', 'resuemee', 'anklage']) {
+        if (phase != 'rollen') spieleBisSitz(d, phase, detektiv: 'g1', leiter: 'gastgeber', ersteEntscheidung: phase == 'entscheidungen');
+        await gast('d-$phase', d);
+      }
+      await bild('profil', (_) => const ProfileScreen());
+      await bild('profil-unten', (_) => const ProfileScreen(), rollen: 1100);
+      await bild('sammlung', (_) => const SammlungSeite());
+      await bild('sammlung-unten', (_) => const SammlungSeite(), rollen: 900);
+      await bild('deck', (_) => const DeckSeite());
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 2));
+    });
+  }
+}

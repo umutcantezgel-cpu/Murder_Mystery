@@ -644,7 +644,7 @@ class _Notizbuch extends StatelessWidget {
       // „Dein Moment“: ausgepackte Fakten zählen wie ein Fund (§3.6).
       ?ausgepackt,
       for (final n in npc) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: MGanzeWorte(n, stil: MPapierSchrift.kursiv, minimum: 10)),
-    ], art: PapierArt.notiz);
+    ]);
   }
 }
 
@@ -674,9 +674,9 @@ class _Wahl extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
                 padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
                 decoration: BoxDecoration(
-                  color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.06) : Colors.transparent,
+                  color: gewaehlt ? MRoh.akzent.withValues(alpha: 0.16) : Colors.transparent,
                   borderRadius: BorderRadius.circular(3),
-                  border: Border.all(color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.8) : MRoh.tinte.withValues(alpha: 0.3), width: gewaehlt ? 1.8 : 1),
+                  border: Border.all(color: gewaehlt ? MRoh.akzent : MRoh.linieStark, width: gewaehlt ? 1.8 : 1),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -684,7 +684,7 @@ class _Wahl extends StatelessWidget {
                     MOnlineStimmkreis(angekreuzt: gewaehlt),
                     const SizedBox(width: 12),
                     if (look case final bild?) ...[
-                      MFotoabzug(look: bild, groesse: 44, neigung: -0.04),
+                      OnlineKopf(look: bild, groesse: 44),
                       const SizedBox(width: 12),
                     ],
                     Expanded(
@@ -707,24 +707,16 @@ class _Wahl extends StatelessWidget {
 }
 
 /// Ein Blatt mit Formularkopf in Stempelrot.
-Widget _blatt(String titel, List<Widget> kinder, {bool hervorgehoben = false, PapierArt art = PapierArt.karteikarte}) => Padding(
+Widget _blatt(String titel, List<Widget> kinder, {bool hervorgehoben = false}) => Padding(
       padding: const EdgeInsets.only(bottom: MMass.s16),
       child: MBlatt(
-        art: art,
         hervorgehoben: hervorgehoben,
-        kopfLinie: art == PapierArt.karteikarte ? 7 : null,
-        linien: art != PapierArt.karteikarte,
-        neigung: titel.length.isEven ? -0.003 : 0.003,
-        samen: titel.length + 11,
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(titel.toUpperCase(), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-            const SizedBox(height: 4),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-            const SizedBox(height: MMass.s12),
+            OnlineRegisterKopf(titel.toUpperCase()),
             ...kinder,
           ],
         ),
@@ -742,8 +734,8 @@ Widget _punkt(String text) => Padding(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 10, right: 10),
-            child: Container(width: 6, height: 6, decoration: BoxDecoration(color: MRoh.stempelRot.withValues(alpha: 0.8), shape: BoxShape.circle)),
+            padding: const EdgeInsets.only(top: 9, right: 10),
+            child: const MSignalstrich(breite: 11, hoehe: 7),
           ),
           // Lange Wörter der Funde („Mehrfachsteckdose“) passen schmal erst kleiner.
           Expanded(child: MGanzeWorte(text, stil: MPapierSchrift.text, minimum: 10)),

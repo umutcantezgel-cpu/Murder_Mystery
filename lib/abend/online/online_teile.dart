@@ -8,15 +8,14 @@ import '../../l10n/lookup.dart';
 import '../../party/daten.dart';
 import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart';
 import 'ansicht.dart';
 
-/// Gemeinsame Teile der Online-Bildschirme in der Ermittlungsmappe: Karteikarte
-/// eines Platzes am Tisch, Wartezettel mit Taschenuhr, Hinweiskarte und der
-/// Kopf eines Registers auf dem Schreibtisch.
+/// Gemeinsame Teile der Online-Bildschirme: Zeile eines Platzes am Tisch, Köpfe,
+/// Zeile zum Warten, Hinweis und Überschrift eines Abschnitts.
 
-/// Warnfarbe als Tinte auf Papier (getrennt, pausiert); hell genug ist sie nur
-/// auf dem Schreibtisch.
-const onlineWarnTinte = Color(0xFF9A5B12);
+/// Getrennt oder pausiert.
+const onlineWarnTinte = MRoh.warnung;
 
 final _aussehen = Expando<Map<String, LookDef?>>();
 
@@ -74,12 +73,10 @@ SzenenUmgebung onlineUmgebung(BuildContext context) {
   return SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund);
 }
 
-/// Stempel für einen erledigten Zustand („Bereit“, „Gelesen“, „Abgestimmt“).
-Widget onlineStempel(String text, {Color farbe = mOnlineStempelGruen}) =>
-    MStempel(text: text, farbe: farbe, groesse: 13, winkel: -0.1, aufschlagen: true);
+/// Etikett für einen erledigten Zustand („Bereit“, „Gelesen“, „Abgestimmt“).
+Widget onlineStempel(String text, {Color farbe = MRoh.erfolg}) => MChip(text, icon: Icons.check_rounded, farbe: farbe);
 
-/// Kopf eines Registers: Schreibmaschinenzeile über einer Messinglinie. Auf
-/// dem Schreibtisch hell, auf Papier in Tinte.
+/// Überschrift eines Abschnitts über einer auslaufenden Linie im Licht der Akte.
 class OnlineRegisterKopf extends StatelessWidget {
   const OnlineRegisterKopf(this.titel, {super.key});
 
@@ -97,58 +94,85 @@ class OnlineRegisterKopf extends StatelessWidget {
         children: [
           Text(titel, style: s.zwischentitel.copyWith(color: f.akzentHell)),
           const SizedBox(height: 6),
-          Container(
-            height: 1.2,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [MRoh.messingMitte.withValues(alpha: 0.85), MRoh.messingMitte.withValues(alpha: 0)]),
-            ),
-          ),
+          Container(height: 2, decoration: BoxDecoration(gradient: LinearGradient(colors: [f.akzent.withValues(alpha: 0.7), f.akzent.withValues(alpha: 0)]))),
         ],
       ),
     );
   }
 }
 
-/// Karteikarte eines Platzes am Tisch: Fotoabzug der Figur (oder ein
-/// Schattenriss, solange die Rolle unbekannt ist), Name in Playfair, darunter
-/// die Figur, rechts der Zustand als Stempel oder Etikett. Die Farbe der Figur
-/// läuft als Registerstreifen am linken Rand.
+/// Kopf einer Figur für Listen: das Bild mit schräger Kante, darunter ein Strich in ihrer Farbe.
+/// Ohne [look] weiß noch niemand, wer hier sitzt.
+class OnlineKopf extends StatelessWidget {
+  const OnlineKopf({super.key, required this.look, this.groesse = 56, this.farbe, this.blass = false, this.icon = Icons.person_rounded});
+
+  final LookDef? look;
+  final double groesse;
+  final Color? farbe;
+
+  /// Gerade nicht dabei (getrennt).
+  final bool blass;
+
+  /// Steht statt eines Gesichts da.
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final form = MSchraege(schraege: groesse * 0.14);
+    return ExcludeSemantics(
+      child: Opacity(
+        opacity: blass ? 0.45 : 1,
+        child: SizedBox(
+          width: groesse,
+          height: groesse,
+          child: ClipPath(
+            clipper: ShapeBorderClipper(shape: form),
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: farbe ?? f.linieStark, width: 4))),
+              child: look == null
+                  ? ColoredBox(color: f.flaecheHoch, child: Icon(icon, size: groesse * 0.56, color: f.papierLeise.withValues(alpha: 0.75)))
+                  : Portrait(look: look!, size: groesse, accent: farbe ?? f.akzent),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Zeile eines Platzes am Tisch: Kopf der Figur (solange sie unbekannt ist, ein leerer Platz), Name,
+/// darunter die Figur, rechts der Zustand. Sie steht ohne Kasten auf dem Raum.
 class OnlinePlatzKarte extends StatelessWidget {
-  const OnlinePlatzKarte({super.key, required this.name, this.notiz, this.unter, this.look, this.farbe, this.zustand, this.nr = 0});
+  const OnlinePlatzKarte({super.key, required this.name, this.notiz, this.unter, this.look, this.farbe, this.zustand, this.blass = false, this.icon = Icons.person_rounded, this.nr = 0});
 
   final String name;
 
-  /// Randnotiz hinter dem Namen in Füllertinte (z. B. „(Du)“); der Text bleibt
-  /// „Name · Notiz“ wie zuvor.
+  /// Hinter dem Namen, im Licht der Akte (z. B. „(Du)“); der Text bleibt „Name · Notiz“.
   final String? notiz;
   final String? unter;
   final LookDef? look;
   final Color? farbe;
   final Widget? zustand;
+  final bool blass;
+  final IconData icon;
 
-  /// Platz in der Liste: wechselnde Neigung und Papiermuster.
+  /// Platz in der Liste; vor dem ersten steht keine Trennlinie.
   final int nr;
 
   @override
   Widget build(BuildContext context) {
-    final bild = look != null
-        ? MFotoabzug(look: look!, groesse: 52, neigung: nr.isEven ? -0.05 : 0.04, akzent: farbe)
-        : MOnlineSilhouette(groesse: 52, neigung: nr.isEven ? -0.05 : 0.04, samen: nr + 1);
+    final f = MFarben.von(context);
     final unterzeile = unter;
     final rand = notiz;
-    final namensStil = MPapierSchrift.ueberschrift.copyWith(fontSize: 20);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: MBlatt(
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        randFarbe: farbe,
-        neigung: nr.isEven ? -0.003 : 0.003,
-        samen: nr + 3,
-        padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+    final namensStil = MPapierSchrift.ueberschrift.copyWith(fontSize: 21);
+    return DecoratedBox(
+      decoration: BoxDecoration(border: nr == 0 ? null : Border(top: BorderSide(color: f.linie))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 9),
         child: MOnlineBildZeile(
-          bild: bild,
+          bild: OnlineKopf(look: look, farbe: farbe, blass: blass, icon: icon),
           text: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -161,7 +185,7 @@ class OnlinePlatzKarte extends StatelessWidget {
                     children: [
                       TextSpan(text: name),
                       const TextSpan(text: ' · '),
-                      TextSpan(text: rand, style: MPapierSchrift.hand.copyWith(fontSize: 22, height: 1)),
+                      TextSpan(text: rand, style: TextStyle(color: f.akzentHell)),
                     ],
                   ),
                   maxLines: 4,
@@ -178,8 +202,7 @@ class OnlinePlatzKarte extends StatelessWidget {
   }
 }
 
-/// Reihe von Bots: Fotoabzüge (oder Schattenrisse) mit Stempel, nebeneinander
-/// und umbrechend.
+/// Reihe von Bots: Köpfe mit Namen und dem Vermerk [stempel], nebeneinander und umbrechend.
 class OnlineBotReihe extends StatelessWidget {
   const OnlineBotReihe({super.key, required this.bots, required this.stempel});
 
@@ -189,38 +212,33 @@ class OnlineBotReihe extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
-        spacing: 14,
-        runSpacing: 16,
+        spacing: 10,
+        runSpacing: 12,
         children: [
-          for (var i = 0; i < bots.length; i++)
-            if (bots[i].look case final look?)
-              // Der Stempel sitzt schräg über der unteren Ecke, das Gesicht bleibt frei.
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  MFotoabzug(
-                    look: look,
-                    groesse: 60,
-                    beschriftung: bots[i].name,
-                    akzent: bots[i].farbe,
-                    neigung: i.isEven ? -0.04 : 0.035,
-                    semantik: [?bots[i].name, stempel].join(', '),
-                  ),
-                  Positioned(
-                    right: -12,
-                    bottom: 22,
-                    child: ExcludeSemantics(child: MStempel(text: stempel, groesse: 12, winkel: -0.22, aufschlagen: true)),
-                  ),
-                ],
-              )
-            else
-              MOnlineSilhouette(groesse: 44, stempel: stempel, samen: i + 4, neigung: i.isEven ? -0.04 : 0.035),
+          for (final b in bots)
+            Semantics(
+              image: true,
+              label: [?b.name, stempel].join(', '),
+              excludeSemantics: true,
+              child: SizedBox(
+                width: b.name == null ? 44 : 68,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    OnlineKopf(look: b.look, groesse: b.name == null ? 44 : 60, farbe: b.farbe, icon: Icons.smart_toy_outlined),
+                    const SizedBox(height: 4),
+                    if (b.name case final n?) MGanzeWorte(n, textAlign: TextAlign.center, stil: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.2), minimum: 9),
+                    MGanzeWorte(stempel, textAlign: TextAlign.center, stil: MPapierSchrift.leise.copyWith(fontSize: 13), minimum: 8),
+                  ],
+                ),
+              ),
+            ),
         ],
       );
 }
 
-/// Getippter Wartezettel mit Taschenuhr: „Gleich geht es weiter …“.
-/// Mit [stempel] liegt darunter ein grüner Stempel (z. B. „Abgestimmt“).
+/// Eine Zeile zum Warten mit laufendem Kreis: „Gleich geht es weiter …“.
+/// Mit [stempel] steht darunter ein grünes Etikett (z. B. „Abgestimmt“).
 class OnlineWarteNotiz extends StatelessWidget {
   const OnlineWarteNotiz({
     super.key,
@@ -230,7 +248,6 @@ class OnlineWarteNotiz extends StatelessWidget {
     this.stempel,
     this.gross = false,
     this.uhr = true,
-    this.samen = 11,
   });
 
   final String text;
@@ -238,38 +255,35 @@ class OnlineWarteNotiz extends StatelessWidget {
   /// Schlüssel des Textes (Tests und Bildschirmleser finden ihn so).
   final Key? textKey;
 
-  /// Formularkopf über dem Text (Schreibmaschine, stempelrot).
+  /// Überschrift über dem Text.
   final String? titel;
   final String? stempel;
 
-  /// Text in Playfair statt in Schreibmaschine (Zustand statt Hinweis).
+  /// Groß gesetzt: ein Zustand, kein Hinweis.
   final bool gross;
 
-  /// Taschenuhr neben dem Text (aus, wenn nichts mehr zu warten ist).
+  /// Laufender Kreis neben dem Text (aus, wenn nichts mehr zu warten ist).
   final bool uhr;
-  final int samen;
 
   @override
   Widget build(BuildContext context) {
-    final stil = gross ? MPapierSchrift.ueberschrift.copyWith(fontSize: 20) : MPapierSchrift.maschine.copyWith(fontSize: 17, height: 1.5);
+    final f = MFarben.von(context);
+    final stil = gross ? MPapierSchrift.ueberschrift.copyWith(fontSize: 24) : MPapierSchrift.text;
     final kopf = titel;
     final marke = stempel;
-    return MBlatt(
-      art: PapierArt.notiz,
-      neigung: samen.isEven ? 0.004 : -0.004,
-      samen: samen,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: MMass.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (kopf != null) ...[
-            Text(kopf, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
+            Text(kopf, style: MPapierSchrift.zwischentitel.copyWith(color: f.akzentHell)),
             const SizedBox(height: 10),
           ],
           Row(
             children: [
-              if (uhr) ...[const MOnlineTaschenuhr(groesse: 40), const SizedBox(width: 14)],
+              if (uhr) ...[const MOnlineTaschenuhr(groesse: 34), const SizedBox(width: 14)],
               // Schmal und mit großer Schrift wird der Text kleiner, statt ein Wort zu teilen.
               Expanded(
                 child: LayoutBuilder(
@@ -281,18 +295,14 @@ class OnlineWarteNotiz extends StatelessWidget {
               ),
             ],
           ),
-          if (marke != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Align(alignment: Alignment.centerRight, child: MStempel(text: marke, farbe: mOnlineStempelGruen, groesse: 15, aufschlagen: true)),
-            ),
+          if (marke != null) Padding(padding: const EdgeInsets.only(top: 12), child: Align(alignment: Alignment.centerLeft, child: onlineStempel(marke))),
         ],
       ),
     );
   }
 }
 
-/// Hinweis als Karteikarte: Symbol in Stempelfarbe, Satz in Tinte, darunter
+/// Hinweis als Tafel: Symbol und Lichtkante in seiner Farbe, der Satz, darunter
 /// optional ein Knopf (Fehler, Verbindungszustand, Rückkehr).
 class OnlineHinweisKarte extends StatelessWidget {
   const OnlineHinweisKarte({
@@ -301,25 +311,18 @@ class OnlineHinweisKarte extends StatelessWidget {
     required this.text,
     this.farbe = MRoh.stempelRot,
     this.aktion,
-    this.art = PapierArt.karteikarte,
-    this.neigung = -0.004,
   });
 
   final IconData icon;
   final String text;
   final Color farbe;
   final Widget? aktion;
-  final PapierArt art;
-  final double neigung;
 
   @override
   Widget build(BuildContext context) {
     final knopf = aktion;
     return MBlatt(
-      art: art,
-      kopfLinie: 7,
-      linien: false,
-      neigung: neigung,
+      randFarbe: farbe,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

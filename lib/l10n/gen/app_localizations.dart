@@ -5263,6 +5263,12 @@ abstract class L {
   /// **'Bereit'**
   String get online_bereit;
 
+  /// Lobby: wie viele Gäste „Bereit“ getippt haben.
+  ///
+  /// In de, this message translates to:
+  /// **'{bereit} von {alle} bereit'**
+  String online_bereit_stand(int bereit, int alle);
+
   /// No description provided for @online_nicht_bereit.
   ///
   /// In de, this message translates to:
@@ -5784,6 +5790,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Besetzung'**
   String get online_dossier_besetzung;
+
+  /// No description provided for @online_dossier_aufdecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufdecken'**
+  String get online_dossier_aufdecken;
+
+  /// No description provided for @online_dossier_zudecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder zudecken'**
+  String get online_dossier_zudecken;
 
   /// No description provided for @online_dossier_stempel.
   ///

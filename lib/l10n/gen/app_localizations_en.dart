@@ -3053,6 +3053,11 @@ class LEn extends L {
   String get online_bereit => 'Ready';
 
   @override
+  String online_bereit_stand(int bereit, int alle) {
+    return '$bereit of $alle ready';
+  }
+
+  @override
   String get online_nicht_bereit => 'Not ready';
 
   @override
@@ -3359,6 +3364,12 @@ class LEn extends L {
 
   @override
   String get online_dossier_besetzung => 'Cast';
+
+  @override
+  String get online_dossier_aufdecken => 'Reveal';
+
+  @override
+  String get online_dossier_zudecken => 'Cover again';
 
   @override
   String get online_dossier_stempel => 'Secret';

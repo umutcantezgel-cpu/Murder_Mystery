@@ -1875,6 +1875,14 @@
   "online_tisch_leer": "Noch ist niemand beigetreten.",
   "online_spielleitung": "Gastgeber",
   "online_bereit": "Bereit",
+  "online_bereit_stand": "{bereit} von {alle} bereit",
+  "@online_bereit_stand": {
+    "description": "Lobby: wie viele Gäste „Bereit“ getippt haben.",
+    "placeholders": {
+      "bereit": {"type": "int"},
+      "alle": {"type": "int"}
+    }
+  },
   "online_nicht_bereit": "Nicht bereit",
   "online_getrennt": "Getrennt",
   "online_verbunden": "Verbunden",
@@ -2041,6 +2049,8 @@
   "online_dossier_tarnung": "Meine Tarngeschichte",
   "online_dossier_tatwissen": "Was wirklich geschah",
   "online_dossier_besetzung": "Besetzung",
+  "online_dossier_aufdecken": "Aufdecken",
+  "online_dossier_zudecken": "Wieder zudecken",
   "online_dossier_stempel": "Geheim",
   "online_gelesen_knopf": "Gelesen",
   "online_gelesen_warten": "Du hast deine Rolle gelesen. Es geht weiter, sobald alle gelesen haben.",

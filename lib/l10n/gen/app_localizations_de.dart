@@ -3070,6 +3070,11 @@ class LDe extends L {
   String get online_bereit => 'Bereit';
 
   @override
+  String online_bereit_stand(int bereit, int alle) {
+    return '$bereit von $alle bereit';
+  }
+
+  @override
   String get online_nicht_bereit => 'Nicht bereit';
 
   @override
@@ -3380,6 +3385,12 @@ class LDe extends L {
 
   @override
   String get online_dossier_besetzung => 'Besetzung';
+
+  @override
+  String get online_dossier_aufdecken => 'Aufdecken';
+
+  @override
+  String get online_dossier_zudecken => 'Wieder zudecken';
 
   @override
   String get online_dossier_stempel => 'Geheim';

@@ -297,7 +297,6 @@ class DetektivWegBand extends StatelessWidget {
         container: true,
         child: OnlineHinweisKarte(
           key: const ValueKey('detektiv-weg'),
-          art: PapierArt.telegramm,
           icon: Icons.person_search_outlined,
           text: l.online_detektiv_weg(name),
           farbe: onlineWarnTinte,

@@ -57,7 +57,7 @@ Widget Function(Widget) anbieter() {
       );
 }
 
-int botStempel(WidgetTester tester, String text) => tester.widgetList<MStempel>(find.byType(MStempel)).where((s) => s.text == text).length;
+int etiketten(WidgetTester tester, String text) => tester.widgetList<MChip>(find.byType(MChip)).where((s) => s.text == text).length;
 
 void main() {
   final l = LDe();
@@ -85,12 +85,12 @@ void main() {
   });
 
   testWidgets('Gastansicht: Detektiv schon in der Lobby, eigener Platz mit Randnotiz, Akte erst nach dem Finale zugestempelt', (tester) async {
-    // Lobby: Der Gastgeber sitzt auf dem Detektiv-Sitz; sein Platz zeigt dessen Abzug, die Gäste
-    // (noch ohne Figur) Schattenrisse. Darunter liegt die Wahl des eigenen Wunschs (M3).
+    // Lobby: Der Gastgeber sitzt auf dem Detektiv-Sitz; sein Platz zeigt dessen Bild, die Gäste
+    // (noch ohne Figur) ein leeres. Darunter liegt die Wahl des eigenen Wunschs (M3).
     await zeigeImThema(tester, (c) => gastSeite(c, ansichten['lobby']!));
     final tisch = find.byType(LobbyTisch);
-    expect(find.descendant(of: tisch, matching: find.byType(MFotoabzug)), findsOneWidget, reason: 'Nur der Detektiv hat vor dem Start ein Bild');
-    expect(find.descendant(of: tisch, matching: find.byType(MOnlineSilhouette)), findsNWidgets(2));
+    final koepfe = tester.widgetList<OnlineKopf>(find.descendant(of: tisch, matching: find.byType(OnlineKopf)));
+    expect([for (final k in koepfe) k.look != null], [true, false, false], reason: 'Nur der Detektiv hat vor dem Start ein Bild');
     expect(find.byKey(const ValueKey('wunsch')), findsOneWidget);
     expect(find.text('Ben · (${l.common_you})'), findsOneWidget, reason: 'Der eigene Platz bleibt „Name · (Du)“');
 
@@ -103,11 +103,11 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Dossier: Täter und Unschuldige mit gleichen Köpfen, Stempeln und Mappen in gleicher Folge', (tester) async {
+  testWidgets('Dossier: Täter und Unschuldige mit gleichen Köpfen, Etiketten und Tafeln in gleicher Folge', (tester) async {
     final koepfe = [l.online_dossier_wer, l.online_dossier_ziel, l.online_dossier_weiss, l.online_dossier_verbirgt, l.online_dossier_besetzung];
     final (:taeter, :unschuldig) = dossierAnsichten();
 
-    Future<({List<String> koepfe, List<String> stempel, int mappen, int fotos})> gestalt(Map<String, Object?> v) async {
+    Future<({List<String> koepfe, List<String> etiketten, int tafeln, int bilder})> gestalt(Map<String, Object?> v) async {
       await zeigeImThema(
         tester,
         (c) => Scaffold(
@@ -122,23 +122,21 @@ void main() {
         ..sort((a, b) => tester.getTopLeft(find.text(a)).dy.compareTo(tester.getTopLeft(find.text(b)).dy));
       return (
         koepfe: gefunden,
-        stempel: [for (final s in tester.widgetList<MStempel>(find.byType(MStempel))) s.text],
-        mappen: find.byType(MAktenmappe).evaluate().length,
-        fotos: find.byType(MFotoabzug).evaluate().length,
+        etiketten: [for (final s in tester.widgetList<MChip>(find.byType(MChip))) s.text],
+        tafeln: find.byType(MBlatt).evaluate().length,
+        bilder: find.byType(OnlineKopf).evaluate().length,
       );
     }
 
     final a = await gestalt(unschuldig);
     expect(a.koepfe, koepfe, reason: 'Das Dossier hat alle Köpfe in fester Folge');
-    expect(a.stempel, [l.online_dossier_stempel]);
-    expect(a.mappen, 1);
-    expect(a.fotos, 1);
+    expect(a.etiketten, [l.online_dossier_stempel]);
 
     final b = await gestalt(taeter);
     expect(b.koepfe, a.koepfe, reason: 'Täterin oder Täter: dieselben Köpfe in derselben Folge');
-    expect(b.stempel, a.stempel, reason: 'Dieselben Stempel');
-    expect(b.mappen, a.mappen);
-    expect(b.fotos, a.fotos);
+    expect(b.etiketten, a.etiketten, reason: 'Dieselben Etiketten');
+    expect(b.tafeln, a.tafeln);
+    expect(b.bilder, a.bilder);
     // Tarnung und Tatwissen stehen ohne eigenen Kopf unter „Was ich verberge“.
     final verbirgt = tester.getTopLeft(find.text(l.online_dossier_verbirgt)).dy;
     final besetzung = tester.getTopLeft(find.text(l.online_dossier_besetzung)).dy;
@@ -152,7 +150,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('Gastgeber: Lobby, Beitritt, Rollen und Gruppenwahl ohne Überlauf; Bots mit Stempel', (tester) async {
+  testWidgets('Gastgeber: Lobby, Beitritt, Rollen und Gruppenwahl ohne Überlauf; Bots sind als solche beschriftet', (tester) async {
     final semantik = tester.ensureSemantics();
     final raum = testRaum();
     starte(raum);
@@ -171,8 +169,8 @@ void main() {
       expect(find.bySemanticsLabel(l.online_code_semantik('ABC-DEF')), findsOneWidget);
       expect(find.text(l.online_rollen_anzahl(7)), findsOneWidget);
       expect(find.byTooltip(l.online_rollen_weniger), findsOneWidget);
-      // Vier Rollen bleiben ohne Gast: vier gestempelte Schattenrisse.
-      expect(botStempel(tester, l.online_bot_stempel), 4, reason: 'Bots bei $grund');
+      // Vier Rollen bleiben ohne Gast: vier Bots.
+      expect(find.text(l.online_bot_stempel), findsNWidgets(4), reason: 'Bots bei $grund');
 
       await zeigeImThema(tester, (c) => const BeitretenSeite(raum: 'abcdef'), groesse: groesse, schrift: schrift, huelle: anbieter());
       expect(tester.takeException(), isNull, reason: 'Beitritt bei $grund');
@@ -181,14 +179,14 @@ void main() {
       await zeigeImThema(tester, (c) => Scaffold(body: GastgeberRollenWarten(sitzung: rollen)), groesse: groesse, schrift: schrift);
       expect(tester.takeException(), isNull, reason: 'Rollen bei $grund');
       expect(find.text(l.online_rollen_warten(1, 2)), findsOneWidget);
-      expect(botStempel(tester, l.online_rollen_gelesen), 1, reason: 'Ben hat gelesen: ein Stempel');
+      expect(etiketten(tester, l.online_rollen_gelesen), 1, reason: 'Ben hat gelesen: ein Etikett');
       expect(find.byType(OnlinePlatzKarte), findsNWidgets(2));
-      expect(botStempel(tester, l.online_bot_stempel), 2, reason: 'Zwei Rollen spielen Bots');
+      expect(find.text(l.online_bot_stempel), findsNWidgets(2), reason: 'Zwei Rollen spielen Bots');
 
       await zeigeImThema(tester, (c) => Scaffold(body: GastgeberGruppenwahl(sitzung: wahl)), groesse: groesse, schrift: schrift);
       expect(tester.takeException(), isNull, reason: 'Gruppenwahl bei $grund');
       expect(find.text(l.online_wahl_fortschritt(1, 2)), findsOneWidget);
-      expect(botStempel(tester, l.online_wahl_abgegeben_kurz), 1);
+      expect(etiketten(tester, l.online_wahl_abgegeben_kurz), 1);
     }
     await tester.pumpWidget(const SizedBox.shrink());
     rollen.dispose();

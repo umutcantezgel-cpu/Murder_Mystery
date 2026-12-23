@@ -7,12 +7,13 @@ import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler, RaumCode;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../detektei/dienstausweis.dart' show detektivAussehen;
 import '../../geraet/in_der_app.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
-import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'gast_dienst.dart';
+import 'nacht_seite.dart';
 import 'online_fehler.dart';
 import 'online_halter.dart';
 import 'online_teile.dart';
@@ -38,6 +39,7 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
   late final TextEditingController _name = TextEditingController(
     text: context.read<MetaStore>().name ?? '',
   );
+  final _nameFokus = FocusNode();
   bool _laeuft = false;
   String? _fehler;
 
@@ -45,6 +47,7 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
   void dispose() {
     _code.dispose();
     _name.dispose();
+    _nameFokus.dispose();
     super.dispose();
   }
 
@@ -80,157 +83,215 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
     }
   }
 
-  Widget _codeFeld(L l, TextStyle stil) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(l.online_code_feld, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-          const SizedBox(height: 6),
-          Semantics(
-            label: l.online_code_feld,
-            child: TextField(
-              key: const ValueKey('beitreten-code'),
-              controller: _code,
-              enabled: !_laeuft,
-              autocorrect: false,
-              enableSuggestions: false,
-              textCapitalization: TextCapitalization.characters,
-              textInputAction: TextInputAction.next,
-              inputFormatters: const [_RaumCodeFormat()],
-              style: stil,
-              cursorColor: MRoh.tinte,
-              decoration: _telegrammFeld(l.online_code_platzhalter, stil),
-            ),
-          ),
-        ],
-      );
-
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final f = MFarben.von(context);
-    // So groß, dass der ganze Code auch bei 320 px und doppelter Schrift ins Feld passt.
-    // Auf der Doppelseite ist das Telegramm so groß wie der Raumcode auf dem Bildschirm gegenüber.
-    final breit = MRahmen.doppelseite(context);
-    final codeStil = MPapierSchrift.maschine.copyWith(fontSize: breit ? 52 : 22, height: 1.25, letterSpacing: breit ? 12 : 4);
-    final nameStil = MPapierSchrift.telegramm.copyWith(fontSize: breit ? 32 : 20, height: 1.3);
     final fehler = _fehler;
-    return Scaffold(
-      backgroundColor: f.grund,
-      body: MRahmen(
-        marke: l.online_beitreten_marke,
-        titel: l.online_beitreten_titel,
-        untertitel: l.online_beitreten_untertitel,
-        aktionen: [
-          MKnopf(
-            text: l.common_back,
-            art: MKnopfArt.zweit,
-            onPressed: _laeuft ? null : () => context.go(Routes.start),
-          ),
-          MKnopf(
-            text: l.online_beitreten_los,
-            icon: Icons.login_rounded,
-            onPressed: _laeuft ? null : _beitreten,
-          ),
-        ],
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Das Formular als Telegramm: Raumcode und Name werden eingetippt.
-            Padding(
-              padding: const EdgeInsets.only(top: MMass.s12),
-              child: MBlatt(
-                art: PapierArt.telegramm,
-                klebestreifen: true,
-                neigung: -0.005,
-                samen: 21,
-                padding: breit ? const EdgeInsets.fromLTRB(44, 44, 44, 44) : const EdgeInsets.fromLTRB(22, 26, 22, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Doppelte Kopflinie eines Telegrammformulars.
-                    Container(height: 2.4, color: MRoh.tinte.withValues(alpha: 0.7)),
-                    const SizedBox(height: 2),
-                    Container(height: 0.8, color: MRoh.tinte.withValues(alpha: 0.55)),
-                    const SizedBox(height: MMass.s16),
-                    if (breit)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Expanded(child: _codeFeld(l, codeStil)),
-                          const SizedBox(width: 96),
-                          const Padding(padding: EdgeInsets.fromLTRB(0, MMass.s8, MMass.s8, 0), child: MOnlineBriefmarke()),
-                        ],
-                      )
-                    else
-                      _codeFeld(l, codeStil),
-                    const SizedBox(height: MMass.s24),
-                    Text(l.online_name_feld, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-                    const SizedBox(height: 6),
-                    Semantics(
-                      label: l.online_name_feld,
-                      child: TextField(
-                        key: const ValueKey('beitreten-name'),
-                        controller: _name,
-                        enabled: !_laeuft,
-                        maxLength: 40,
-                        maxLengthEnforcement: MaxLengthEnforcement.enforced,
-                        textCapitalization: TextCapitalization.words,
-                        textInputAction: TextInputAction.done,
-                        onSubmitted: (_) => _beitreten(),
-                        style: nameStil,
-                        cursorColor: MRoh.tinte,
-                        decoration: _telegrammFeld(l.online_name_platzhalter, nameStil).copyWith(counterText: ''),
-                      ),
-                    ),
-                    const SizedBox(height: MMass.s24),
-                    Container(height: 0.8, color: MRoh.tinte.withValues(alpha: 0.55)),
-                    const SizedBox(height: 2),
-                    Container(height: 2.4, color: MRoh.tinte.withValues(alpha: 0.7)),
-                  ],
-                ),
-              ),
+    final marke = MPapierSchrift.marke.copyWith(color: f.akzentHell);
+    // Solange niemand die Akte kennt, steht der eigene Detektiv in einem stillen Raum.
+    return MKulisse(
+      bild: 4,
+      offen: 0.6,
+      child: Scaffold(
+        backgroundColor: f.grund,
+        body: NachtSeite(
+          figur: Buesten([detektivAussehen(context.watch<MetaStore>())], tiefe: true),
+          marke: l.online_beitreten_marke,
+          titel: l.online_beitreten_titel,
+          untertitel: l.online_beitreten_untertitel,
+          aktionen: [
+            MKnopf(
+              text: l.common_back,
+              art: MKnopfArt.zweit,
+              onPressed: _laeuft ? null : () => context.go(Routes.start),
             ),
-            const SizedBox(height: MMass.s24),
-            InDerAppOeffnen(route: widget.raum == null ? Routes.beitreten : Routes.beitretenMit(widget.raum!)),
-            if (_laeuft)
-              OnlineWarteNotiz(
-                text: l.online_beitreten_laeuft,
-                textKey: const ValueKey('beitreten-laeuft'),
-              ),
-            if (fehler != null)
+            MKnopf(
+              text: l.online_beitreten_los,
+              icon: Icons.login_rounded,
+              onPressed: _laeuft ? null : _beitreten,
+            ),
+          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ExcludeSemantics(child: Text(l.online_code_feld, style: marke)),
+              const SizedBox(height: MMass.s8),
+              _CodeFeld(controller: _code, enabled: !_laeuft, semantik: l.online_code_feld, onVoll: () => _name.text.trim().isEmpty ? _nameFokus.requestFocus() : FocusScope.of(context).unfocus()),
+              const SizedBox(height: MMass.s24),
+              ExcludeSemantics(child: Text(l.online_name_feld, style: marke)),
+              const SizedBox(height: MMass.s8),
               Semantics(
-                liveRegion: true,
-                child: OnlineHinweisKarte(
-                  key: const ValueKey('beitreten-fehler'),
-                  icon: Icons.error_outline,
-                  text: fehler,
+                label: l.online_name_feld,
+                child: TextField(
+                  key: const ValueKey('beitreten-name'),
+                  controller: _name,
+                  focusNode: _nameFokus,
+                  enabled: !_laeuft,
+                  maxLength: 40,
+                  maxLengthEnforcement: MaxLengthEnforcement.enforced,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => _beitreten(),
+                  style: _nameStil(f.papier),
+                  cursorColor: f.akzent,
+                  decoration: InputDecoration(
+                    counterText: '',
+                    hintText: l.online_name_platzhalter,
+                    hintStyle: _nameStil(f.papierLeise.withValues(alpha: 0.6)),
+                    filled: true,
+                    fillColor: f.flaeche.withValues(alpha: 0.8),
+                    contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+                    border: _linie(f.linieStark, 2),
+                    enabledBorder: _linie(f.linieStark, 2),
+                    disabledBorder: _linie(f.linie, 2),
+                    focusedBorder: _linie(f.akzent, 3),
+                  ),
                 ),
               ),
-          ],
+              const SizedBox(height: MMass.s24),
+              InDerAppOeffnen(route: widget.raum == null ? Routes.beitreten : Routes.beitretenMit(widget.raum!)),
+              if (_laeuft)
+                OnlineWarteNotiz(
+                  text: l.online_beitreten_laeuft,
+                  textKey: const ValueKey('beitreten-laeuft'),
+                ),
+              if (fehler != null)
+                Semantics(
+                  liveRegion: true,
+                  child: OnlineHinweisKarte(
+                    key: const ValueKey('beitreten-fehler'),
+                    icon: Icons.error_outline,
+                    text: fehler,
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  static TextStyle _nameStil(Color farbe) => MPapierSchrift.text.copyWith(fontSize: 24, height: 1.3, color: farbe);
+
+  static UnderlineInputBorder _linie(Color farbe, double breite) =>
+      UnderlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: farbe, width: breite));
 }
 
-/// Eingabezeile auf dem Telegrammformular: getippte Schrift auf einer
-/// Tintenlinie, der Platzhalter blass in derselben Schrift.
-InputDecoration _telegrammFeld(String platzhalter, TextStyle stil) {
-  UnderlineInputBorder linie(Color farbe, double breite) => UnderlineInputBorder(borderSide: BorderSide(color: farbe, width: breite));
-  return InputDecoration(
-    hintText: platzhalter,
-    hintStyle: stil.copyWith(color: MRoh.tinteLeise.withValues(alpha: 0.55)),
-    isDense: true,
-    filled: true,
-    fillColor: MRoh.tinte.withValues(alpha: 0.04),
-    contentPadding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
-    border: linie(MRoh.tinte.withValues(alpha: 0.5), 1.2),
-    enabledBorder: linie(MRoh.tinte.withValues(alpha: 0.5), 1.2),
-    disabledBorder: linie(MRoh.tinte.withValues(alpha: 0.25), 1),
-    focusedBorder: linie(MRoh.tinteBlau, 2),
-  );
+/// Der Raumcode als sechs große Kacheln, dazwischen der Trennstrich. Darüber liegt ein
+/// gewöhnliches Textfeld ohne eigene Schrift: Tippen, Einfügen und Bildschirmleser gehen wie überall.
+class _CodeFeld extends StatefulWidget {
+  const _CodeFeld({required this.controller, required this.enabled, required this.semantik, required this.onVoll});
+
+  final TextEditingController controller;
+  final bool enabled;
+  final String semantik;
+
+  /// Das sechste Zeichen ist getippt.
+  final VoidCallback onVoll;
+
+  @override
+  State<_CodeFeld> createState() => _CodeFeldState();
+}
+
+class _CodeFeldState extends State<_CodeFeld> {
+  final _fokus = FocusNode();
+
+  @override
+  void dispose() {
+    _fokus.dispose();
+    super.dispose();
+  }
+
+  void _getippt(String text) {
+    if (text.length < 7) return;
+    HapticFeedback.lightImpact();
+    widget.onVoll();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          const luecke = 6.0, strich = 22.0;
+          final breite = ((box.maxWidth - luecke * 4 - strich) / 6).clamp(30.0, 84.0);
+          final hoehe = breite * 1.28;
+          return SizedBox(
+            height: hoehe,
+            child: Stack(
+              children: [
+                ListenableBuilder(
+                  listenable: Listenable.merge([widget.controller, _fokus]),
+                  builder: (context, _) {
+                    final zeichen = widget.controller.text.replaceAll('-', '');
+                    return ExcludeSemantics(
+                      child: Row(
+                        children: [
+                          for (var i = 0; i < 6; i++) ...[
+                            if (i == 3) SizedBox(width: strich, child: Center(child: Container(width: 10, height: 3, color: MFarben.von(context).papierLeise))) else if (i > 0) const SizedBox(width: luecke),
+                            _Kachel(breite: breite, hoehe: hoehe, zeichen: i < zeichen.length ? zeichen[i] : '', dran: _fokus.hasFocus && i == zeichen.length.clamp(0, 5)),
+                          ],
+                        ],
+                      ),
+                    );
+                  },
+                ),
+                Positioned.fill(
+                  child: Semantics(
+                    label: widget.semantik,
+                    child: TextField(
+                      key: const ValueKey('beitreten-code'),
+                      controller: widget.controller,
+                      focusNode: _fokus,
+                      enabled: widget.enabled,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      showCursor: false,
+                      expands: true,
+                      maxLines: null,
+                      keyboardType: TextInputType.visiblePassword,
+                      textCapitalization: TextCapitalization.characters,
+                      textInputAction: TextInputAction.next,
+                      onChanged: _getippt,
+                      inputFormatters: const [_RaumCodeFormat()],
+                      style: const TextStyle(color: Colors.transparent, fontSize: 1),
+                      decoration: const InputDecoration(border: InputBorder.none, enabledBorder: InputBorder.none, focusedBorder: InputBorder.none, disabledBorder: InputBorder.none, filled: false),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+}
+
+class _Kachel extends StatelessWidget {
+  const _Kachel({required this.breite, required this.hoehe, required this.zeichen, required this.dran});
+
+  final double breite, hoehe;
+  final String zeichen;
+
+  /// Hier landet das nächste Zeichen.
+  final bool dran;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final voll = zeichen.isNotEmpty;
+    return AnimatedContainer(
+      duration: MBewegung.schnell(context),
+      width: breite,
+      height: hoehe,
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(
+        color: voll ? f.akzent : f.flaeche.withValues(alpha: 0.85),
+        shape: MSchraege(schraege: breite * 0.14, side: BorderSide(color: dran ? f.akzentHell : (voll ? f.akzent : f.linieStark), width: dran ? 3 : 1.4)),
+      ),
+      child: MediaQuery.withNoTextScaling(
+        child: Text(zeichen, style: MRohSchrift.titel.copyWith(fontSize: breite * 0.82, height: 1, color: f.akzentAuf)),
+      ),
+    );
+  }
 }
 
 /// Raumcode so, wie er angezeigt wird (`ABC-DEF`); alles Ungültige fällt weg.

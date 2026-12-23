@@ -386,7 +386,6 @@ class _GetrenntHinweis extends StatelessWidget {
         container: true,
         child: OnlineHinweisKarte(
           key: const ValueKey('online-getrennt'),
-          art: PapierArt.telegramm,
           icon: Icons.wifi_off_rounded,
           text: L.of(context).online_lobby_getrennt,
           farbe: onlineWarnTinte,
