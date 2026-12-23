@@ -85,6 +85,59 @@ final Map<String, Fundstueck> _papier = {
     s.linie(Path()..addRect(bild), const Color(0x44FFFFFF), 0.1);
     s.strich(const Offset(-4.4, -3.4), const Offset(-1.6, -3.4), const Color(0x33FFFFFF), 0.6);
   }, deckt: true),
+  // Der Herzbube: zweimal derselbe junge Mann mit Federmütze, einmal richtig herum, einmal auf dem Kopf.
+  'herzbube': Fundstueck(6, 8.6, (s) {
+    s.papier(eckPfad(Offset.zero, 6, 8.6, 0.5), _weiss, h: 0.25, fasern: 12);
+    const rot = Color(0xFFB3202C), blau = Color(0xFF2B4570), gold = Color(0xFFD9A441), haut = Color(0xFFF1CFA8), tinte = Color(0xFF2A2024);
+    void herz(Offset m, double g) => s.c.drawPath(
+      Path()
+        ..moveTo(m.dx, m.dy + g)
+        ..cubicTo(m.dx - g * 1.7, m.dy - g * 0.2, m.dx - g * 0.8, m.dy - g * 1.3, m.dx, m.dy - g * 0.4)
+        ..cubicTo(m.dx + g * 0.8, m.dy - g * 1.3, m.dx + g * 1.7, m.dy - g * 0.2, m.dx, m.dy + g),
+      Paint()..color = rot,
+    );
+    final feld = Rect.fromCenter(center: Offset.zero, width: 4.1, height: 6.9);
+    void haelfte() {
+      s.c
+        ..save()
+        ..clipRect(Rect.fromLTRB(feld.left, feld.top, feld.right, 0));
+      // Wams mit Kragen und zwei Streifen, die an der Mitte in die andere Hälfte übergehen.
+      s.c.drawPath(Path()..moveTo(-2.05, 0.1)..lineTo(-1.75, -0.95)..quadraticBezierTo(0, -1.75, 1.75, -0.95)..lineTo(2.05, 0.1)..close(), Paint()..color = rot);
+      s.c.drawPath(Path()..addPolygon(const [Offset(-0.55, -1.4), Offset(0.55, -1.4), Offset(0.95, 0.1), Offset(-0.95, 0.1)], true), Paint()..color = blau);
+      for (final x in const [-0.42, 0.42]) {
+        s.strich(Offset(x * 0.8, -1.3), Offset(x * 1.5, 0.1), gold, 0.16);
+      }
+      s.c.drawPath(Path()..addPolygon(const [Offset(-1.05, -1.32), Offset(0, -0.8), Offset(1.05, -1.32), Offset(0.6, -1.66), Offset(-0.6, -1.66)], true), Paint()..color = gold);
+      // Haar, Gesicht, Mütze, Feder.
+      s.c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-0.95, -2.85, 0.95, -1.45), const Radius.circular(0.4)), Paint()..color = const Color(0xFF8A5A24));
+      s.c.drawOval(const Rect.fromLTRB(-0.66, -2.8, 0.66, -1.25), Paint()..color = haut);
+      for (final x in const [-0.26, 0.26]) {
+        s.c.drawCircle(Offset(x, -2.12), 0.075, Paint()..color = tinte);
+      }
+      s.strich(const Offset(0.02, -2.05), const Offset(-0.06, -1.8), const Color(0xFFB98A60), 0.07);
+      s.strich(const Offset(-0.2, -1.58), const Offset(0.2, -1.6), rot, 0.1);
+      s.c.drawPath(Path()..moveTo(-1.1, -2.6)..quadraticBezierTo(-0.9, -3.35, 0.1, -3.3)..quadraticBezierTo(1.0, -3.25, 1.1, -2.6)..close(), Paint()..color = blau);
+      s.strich(const Offset(-1.12, -2.58), const Offset(1.12, -2.58), gold, 0.2);
+      s.c.drawPath(Path()..moveTo(0.75, -2.7)..quadraticBezierTo(1.9, -3.1, 1.75, -1.9)..quadraticBezierTo(1.4, -2.5, 0.75, -2.7)..close(), Paint()..color = rot);
+      s.c.restore();
+    }
+
+    haelfte();
+    s.c
+      ..save()
+      ..rotate(math.pi);
+    haelfte();
+    s.c.restore();
+    s.linie(Path()..addRect(feld), tinte.withValues(alpha: 0.7), 0.07);
+    herz(const Offset(-1.45, -2.85), 0.4);
+    herz(const Offset(-2.5, -3.6), 0.3);
+    s.c
+      ..save()
+      ..rotate(math.pi);
+    herz(const Offset(-1.45, -2.85), 0.4);
+    herz(const Offset(-2.5, -3.6), 0.3);
+    s.c.restore();
+  }),
   // Spielkarte: Farbe und Zahl der Zeichen wechseln von Karte zu Karte.
   'karte': Fundstueck(6, 8.6, (s) {
     s.papier(eckPfad(Offset.zero, 6, 8.6, 0.5), _weiss, h: 0.25, fasern: 12);

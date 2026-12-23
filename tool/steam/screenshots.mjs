@@ -45,11 +45,11 @@ const ansichten = [
   // Die Pinnwand der Ermittlung nach der ersten Runde: Ihre Funde verraten noch niemanden.
   ['16-pinnwand', abend('siegel', 'resuemee'), 11000, ['PageDown', 800, 'PageDown', 1500]],
   ['17-kapitel', '#/ermittlung/ravensmoor/01', 24000, [], ravensmoor1([13.6, 11.4])],
-  ['18-gespraech-kapitel', '#/ermittlung/ravensmoor/01', 26000, ['e', 15000], ravensmoor1([3.6, 11.6])],
-  // Verhör: ansprechen, zur Rede stellen, zwei Sätze Auftakt.
-  ['19-verhoer', '#/ermittlung/ravensmoor/01', 26000, ['e', 15000, [1552, 734], 9000, [1700, 1000], 9000, [1700, 1000], 9000], ravensmoor1([3.6, 11.6], ['gruss:neffe', 'f_julian_kassette', 'f_julian_stadt', 'f_wagen'])],
+  ['18-gespraech-kapitel', '#/ermittlung/ravensmoor/01', 26000, ['e', 4000, [400, 540], 9000], ravensmoor1([3.6, 11.6], ['gruss:neffe'])],
+  // Verhör: ansprechen, zur Rede stellen, zwei Sätze Auftakt, dann liegen die Beweiskarten auf dem Tisch.
+  ['19-verhoer', '#/ermittlung/ravensmoor/01', 26000, ['e', 4000, [482, 992], 7000, [1643, 1010], 5000, [1643, 1010], 9000], ravensmoor1([3.6, 11.6], ['gruss:neffe', 'f_julian_kassette', 'f_julian_stadt', 'f_wagen'])],
   ['20-geschichte', '#/geschichte?teil=schlosskeller', 9000, [], { ermittlungen: { fertig: { geschichte_01: [3, 52], schlosskeller_01: [3, 48], schlosskeller_02: [2, 55] }, merker: [], mitgenommen: [] } }],
-  ['21-nachteinsatz', '#/einsatz/ravensmoor_1', 9000, ['Enter', 2500, 'Enter', 20000]],
+  ['21-nachteinsatz', '#/einsatz/ravensmoor_1', 9000, [[337, 939], 20000]],
   // Die Fallwand mitten im Kapitel: viele Zettel, aber noch kein Schluss, wer es war.
   ['22-fallwand', '#/ermittlung/ravensmoor/01', 26000, ['n', 12000], ravensmoor1([13.6, 11.4], ['f_kopfweh', 'f_tilly_nachmittag', 'rm_loeschblatt', 'f_soldaten', 'f_sockel', 'f_rosenjahr', 'f_wagen', 'f_senftoepfe', 'f_noten', 'rm_schere', 'f_crane_mappe', 'f_buch', 'f_sitzordnung'])],
 ];

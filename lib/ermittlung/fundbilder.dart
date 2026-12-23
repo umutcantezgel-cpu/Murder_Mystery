@@ -87,7 +87,7 @@ const _kennungen = {
   'f_bett': 'lampe',
   'f_laterne': 'lampe',
   'f_gong': 'glocke',
-  'f_herzbube': 'karte',
+  'f_herzbube': 'herzbube',
   'f_patience': 'karte',
   'f_soldaten': 'schachfigur',
   'f_soldat_fehlt': 'schachfigur',
