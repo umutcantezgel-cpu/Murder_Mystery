@@ -30,9 +30,9 @@ Der Fall ist gelöst. Etwas fehlt. Und jetzt hat es ein Datum.
 = Fatma
 * Papier, Schnitt und Schrift. Seit einer Woche in der Detektei
 = Paper, cuts and handwriting. With the agency for one week
-@neu quast coat=#3d5245 hair=#b9b4aa hat=cap build=broad outfit=suit gender=m
-# Herbert Quast
-= Herbert Quast
+@neu moser coat=#3d5245 hair=#b9b4aa hat=cap build=broad outfit=suit gender=m
+# Herbert Moser
+= Herbert Moser
 * Polizeihauptmeister, der einzige im ganzen Tal
 = Police sergeant, the only one in the whole valley
 
@@ -47,16 +47,16 @@ Nach „Polizei“ machte der Burgwart eine Pause, weil er den zweiten Zettel su
 = Self-defence by mistake
 Elif sagt: Wer im Dunkeln gepackt wird, darf sich wehren. Und wer sich dabei irrt, der irrt sich eben. Dafür braucht man aber die ganze Geschichte. Auch den Teil mit „Hab ich dich“.
 = Elif says: Anyone who gets grabbed in the dark is allowed to defend herself. And if she’s mistaken, then she’s mistaken. But for that you need the whole story. Including the bit with “Got you”.
-@fakt gw_quast_liest gedanke
+@fakt gw_moser_liest gedanke
 # Es passiert schon wieder
 = It is happening again
-Herbert Quast hat den obersten Zettel vom Tisch genommen. Nur den obersten. „Ich rufe die Polizei“, liest er. „Na, da bin ich.“
-= Herbert Quast has taken the top slip from the table. Only the top one. “I ought to call the police,” he reads. “Well, here I am.”
-@fakt gw_quast_ganz aussage bleibt
+Herbert Moser hat den obersten Zettel vom Tisch genommen. Nur den obersten. „Ich rufe die Polizei“, liest er. „Na, da bin ich.“
+= Herbert Moser has taken the top slip from the table. Only the top one. “I ought to call the police,” he reads. “Well, here I am.”
+@fakt gw_moser_ganz aussage bleibt
 # Es wurde gefrühstückt
 = Breakfast was had
-Der Burgwart will keine Anzeige. Quast hat alles aufgeschrieben, den ganzen Satz, auf ein großes Blatt. Eine Akte gibt es nicht. Wenn jemand fragt, sagt er die Wahrheit: „Es wurde gefrühstückt.“
-= The warden doesn’t want to press charges. Quast has written it all down, the whole sentence, on a big sheet of paper. There is no file. If anybody asks he will tell the truth: “Breakfast was had.”
+Der Burgwart will keine Anzeige. Moser hat alles aufgeschrieben, den ganzen Satz, auf ein großes Blatt. Eine Akte gibt es nicht. Wenn jemand fragt, sagt er die Wahrheit: „Es wurde gefrühstückt.“
+= The warden doesn’t want to press charges. Moser has written it all down, the whole sentence, on a big sheet of paper. There is no file. If anybody asks he will tell the truth: “Breakfast was had.”
 @fakt gw_dame aussage bleibt
 # Eine Dame mit Handschuhen
 = A lady wearing gloves
@@ -122,7 +122,7 @@ Obenauf liegt eine Aufnahmeliste von Rojda. Alle Titel sind durchgestrichen bis 
 Merle hat ihn gefunden. Sie hat zweimal gefragt, ob er wirklich für sie ist. Darauf liegt ein Schwan aus Papier. Sie hat das Brötchen vorsichtig danebengelegt, damit er Platz hat.
 = Merle has found it. She asked twice whether it was really for her. There is a paper swan on it. She has carefully put her roll next to it so that it has room.
 
-@stelle dose9 ort=an_der_dose wenn=gw_quast_ganz
+@stelle dose9 ort=an_der_dose wenn=gw_moser_ganz
 # Die Kaffeedose
 = The coffee tin
 Der Taler liegt darin, als hätte er mit alldem nichts zu tun. Ein Geleucht, zwei Hämmer, am Rand die winzige Kerbe.
@@ -245,8 +245,8 @@ kamil: Drei. Gut. Dann fehlt nichts mehr.
 @raetsel r_sachverhalt9 art=reihe
 # Der ganze Sachverhalt
 = The full facts of the matter
-Quasts Formular hat ein Kästchen, in das genau ein halber Satz passt. Fatma schiebt ihm ein großes Blatt hin. In welcher Reihenfolge diktierst du?
-= There is a box on Quast’s form that fits exactly half a sentence. Fatma pushes a big sheet of paper across to him. In what order do you dictate?
+Mosers Formular hat ein Kästchen, in das genau ein halber Satz passt. Fatma schiebt ihm ein großes Blatt hin. In welcher Reihenfolge diktierst du?
+= There is a box on Moser’s form that fits exactly half a sentence. Fatma pushes a big sheet of paper across to him. In what order do you dictate?
 +teile
 Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.
 = During the great laugh the thaler accidentally disappeared into a cardigan.
@@ -266,8 +266,8 @@ Heute früh um sieben hat er ihr den ganzen Satz vorgelesen.
 = The half sentence came at twelve past eleven, the thaler came back at two minutes to twelve.
 ? Gelächter, Versprechen, halber Satz, Taler zurück, Griff im Dunkeln, ganzer Satz.
 = Laugh, promise, half sentence, thaler back, hand in the dark, whole sentence.
-! Quast liest es noch einmal durch. Dann setzt er einen Punkt. Man hört ihn bis zum Kamin.
-= Quast reads it through once more. Then he puts a full stop. You can hear it all the way to the fireplace.
+! Moser liest es noch einmal durch. Dann setzt er einen Punkt. Man hört ihn bis zum Kamin.
+= Moser reads it through once more. Then he puts a full stop. You can hear it all the way to the fireplace.
 
 @raetsel r_saetze9 art=zuordnen
 # Sätze ohne Ende
@@ -340,7 +340,7 @@ burgwart: Später. Erst die Lehrerin.
 @gespraech burgwart wenn=ereignis:vorlesen9
 burgwart: Tut’s noch weh, fragt mich jeder. Ja. Aber anders.
 = Does it still hurt, everybody asks. Yes. But differently.
-+thema dame9 wenn=gw_quast_ganz gibt=gw_dame
++thema dame9 wenn=gw_moser_ganz gibt=gw_dame
 # Die kleinen Zettel. War vorher jemand hier und hat sich dafür interessiert?
 = The small slips. Was anybody here before that, taking an interest?
 burgwart: Im Juni. Eine Dame. Fein angezogen, und Handschuhe, bei der Hitze! Ich hab noch gesagt: Hier ist nix dreckig. Da hat sie gelacht.
@@ -430,7 +430,7 @@ merle: Das ist jünger als neunzehnhundert. Da bin ich nicht zuständig.
 @gespraech lejla
 lejla: Sie hat Socken an, die ihr fünf Nummern zu groß sind. Sie zieht sie nie wieder aus, glaube ich.
 = She’s wearing socks that are five sizes too big. I don’t think she’ll ever take them off again.
-+thema acht9 wenn=!ereignis:quast9
++thema acht9 wenn=!ereignis:moser9
 # Um acht wird das Band abgehört.
 = At eight they’ll listen to the tape.
 lejla: Ich habe schon überlegt, hinzulaufen und es aufzuessen.
@@ -449,7 +449,7 @@ elif: Jemand packt dich im Dunkeln. Du weißt nicht, wer. Du wehrst dich. Das he
 = Somebody grabs you in the dark. You don’t know who. You defend yourself. That’s called self-defence. And what if it was really a nice old man who was pleased? Then you made a mistake. You’re allowed to make mistakes. Second semester, I didn’t understand it back then. I do now.
 elif: Aber es geht nur ganz. Wenn du ihnen nur die Hälfte gibst, wenn du sagst: Frau schlägt Mann mit Kerzenständer, dann ist es vorbei. Dann ist sogar alles daran wahr. Und trotzdem falsch.
 = But it only works whole. If you only give them half, if you say: Woman hits man with candlestick, then it’s over. Then every word of it’s true. And it’s still wrong.
-+thema eis9 wenn=gw_quast_ganz
++thema eis9 wenn=gw_moser_ganz
 # Du schuldest mir ein Eis.
 = You owe me an ice cream.
 elif: In der Truhe liegt eines. Es gehört Kunibert. Ich verhandle noch.
@@ -458,21 +458,21 @@ elif: In der Truhe liegt eines. Es gehört Kunibert. Ich verhandle noch.
 elif: Unerheblich. Aber charmant.
 = Irrelevant. But charming.
 
-@gespraech quast wenn=ereignis:quast9
+@gespraech moser wenn=ereignis:moser9
 Er hat die Mütze abgenommen und weiß nicht, wohin damit. Er hat Schnee auf den Schuhen und ein Diktiergerät in der Brusttasche.
 = He has taken off his cap and doesn’t know where to put it. There is snow on his shoes and a dictating machine in his breast pocket.
-quast: Ich bin eigentlich erst um acht im Dienst. Aber ich konnt nicht schlafen. Das kommt in meinem Alter vor. Und da hab ich halt das Band abgehört.
+moser: Ich bin eigentlich erst um acht im Dienst. Aber ich konnt nicht schlafen. Das kommt in meinem Alter vor. Und da hab ich halt das Band abgehört.
 = I’m not really on duty until eight. But I couldn’t sleep. That happens at my age. So I listened to the tape.
 +thema band9
 # Was haben Sie gehört?
 = What did you hear?
-quast: Eine junge Frau. Sie hat sich fünfmal entschuldigt und mir einen schönen Sonntag gewünscht. Zweiunddreißig Jahre mach ich das. Einen schönen Sonntag hat mir noch keiner gewünscht.
+moser: Eine junge Frau. Sie hat sich fünfmal entschuldigt und mir einen schönen Sonntag gewünscht. Zweiunddreißig Jahre mach ich das. Einen schönen Sonntag hat mir noch keiner gewünscht.
 = A young woman. She apologised five times and wished me a nice Sunday. I’ve been doing this for thirty-two years. Nobody’s ever wished me a nice Sunday.
-+zeige gw_plakat wenn=gw_quast_ganz
-quast: Tannenhöhe? Das steht doch leer. Seit ich ein Bub war. Wer macht denn da oben Licht?
++zeige gw_plakat wenn=gw_moser_ganz
+moser: Tannenhöhe? Das steht doch leer. Seit ich ein Bub war. Wer macht denn da oben Licht?
 = Fir Hill? But that’s been empty. Since I was a boy. Who’s turning on lights up there?
 +nichts
-quast: Das gehört zu einem anderen Vorgang.
+moser: Das gehört zu einem anderen Vorgang.
 = That belongs to a different matter.
 
 @gespraech fatma
@@ -681,44 +681,44 @@ azad: Kein Film mehr. Ich gucke jetzt einfach nur so.
 = No film left. Now I’m just looking for the sake of it.
 
 // ------------------------------------------------------------- Verhör
-@verhoer v_quast9 person=quast wenn=ereignis:quast9,gw_notwehr gibt=m_quast_hoert geduld=5
-# Herbert Quast nimmt es auf
-= Herbert Quast takes it down
+@verhoer v_moser9 person=moser wenn=ereignis:moser9,gw_notwehr gibt=m_moser_hoert geduld=5
+# Herbert Moser nimmt es auf
+= Herbert Moser takes it down
 +runde
-? Quast weiß nur, was auf dem Band war. Was glaubt er falsch über den Taler?
-= Quast only knows what was on the tape. What is he wrong about when it comes to the thaler?
-quast: Also. Ich frag, und ihr sagt mir, wenn was nicht stimmt. So hab ich’s am liebsten.
+? Moser weiß nur, was auf dem Band war. Was glaubt er falsch über den Taler?
+= Moser only knows what was on the tape. What is he wrong about when it comes to the thaler?
+moser: Also. Ich frag, und ihr sagt mir, wenn was nicht stimmt. So hab ich’s am liebsten.
 = Right. I’ll ask, and you tell me if something’s wrong. That’s how I like it best.
 ++satz
 # Auf dem Band sagt eine Frau, dass sie jemanden verletzt hat.
 = On the tape a woman says that she has hurt somebody.
-> quast: Und dass er um drei ein Fladenbrot gegessen hat. Das hab ich mir unterstrichen.
+> moser: Und dass er um drei ein Fladenbrot gegessen hat. Das hab ich mir unterstrichen.
 = And that he ate some flatbread at three. I’ve underlined that.
 ++satz bricht=gw_taler_dose
 # Es fehlt ein wertvoller Taler. Das wird dann wohl ein Raub gewesen sein.
 = A valuable thaler is missing. So I suppose it must have been a robbery.
-> quast: Das hat mir heut früh der Milchmann erzählt. Frag mich nicht, woher der das hat.
+> moser: Das hat mir heut früh der Milchmann erzählt. Frag mich nicht, woher der das hat.
 = The milkman told me that this morning. Don’t ask me where he got it from.
 ! ich: Er liegt in einer Kaffeedose, zehn Meter von hier. Seit gestern Abend, zwei vor zwölf.
 = It’s in a coffee tin, ten metres from here. Has been since two minutes to twelve last night.
-! quast: In einer Kaffeedose. Das schreib ich nicht auf. Das glaubt mir in der Kreisstadt keiner.
+! moser: In einer Kaffeedose. Das schreib ich nicht auf. Das glaubt mir in der Kreisstadt keiner.
 = In a coffee tin. I’m not writing that down. Nobody in the county town would believe me.
 ++satz
 # Ich kenne den Alten seit der ersten Klasse.
 = I’ve known the old man since our first year at school.
-> quast: Er hat mich beim Lesen abschreiben lassen. Ich weiß nicht, wie das geht, aber es ging.
+> moser: Er hat mich beim Lesen abschreiben lassen. Ich weiß nicht, wie das geht, aber es ging.
 = He let me copy off him in reading. I don’t know how that works, but it did.
 +runde
 ? Er lässt etwas aus. Wer hat zuerst zugepackt?
 = He is leaving something out. Who grabbed hold first?
 ? Elif hat dir erklärt, warum man den Anfang mitsagen muss.
 = Elif explained to you why you have to tell the beginning, too.
-quast: Dann zum Schlag. Das ist kein Kinderspiel, so ein Kerzenständer.
+moser: Dann zum Schlag. Das ist kein Kinderspiel, so ein Kerzenständer.
 = Then the blow. That’s no laughing matter, a candlestick like that.
 ++satz bricht=gw_hergang,gw_notwehr
 # Die Frau schlägt den Mann. Mehr muss ich gar nicht wissen.
 = The woman hits the man. That’s all I need to know.
-> quast: So passt es genau ins Kästchen.
+> moser: So passt es genau ins Kästchen.
 = It fits the box exactly.
 ! elif: Einspruch! Er hat sie vorher gepackt. Im Stockdunkeln, durch ein Laken. Sie hat sich gewehrt. Und sie hat sich geirrt. Beides ist erlaubt.
 = Objection! He grabbed her first. In the pitch dark, through a sheet. She defended herself. And she was mistaken. You’re allowed to be both.
@@ -732,15 +732,15 @@ quast: Dann zum Schlag. Das ist kein Kinderspiel, so ein Kerzenständer.
 ++satz
 # Ich muss aufschreiben, was ich höre.
 = I have to write down what I hear.
-> quast: Alles. Das ist ja das Schwierige.
+> moser: Alles. Das ist ja das Schwierige.
 = Everything. That’s the difficult bit.
 +runde
 ? Er hat den obersten Zettel vom Tisch genommen. Er macht denselben Fehler wie Merle.
 = He has taken the top slip from the table. He is making the same mistake as Merle.
 ? Leg den zweiten Zettel darunter.
 = Put the second slip below it.
-Quast nimmt etwas vom Tisch. Einen kleinen Zettel, dicker Bleistift. Merle hält die Luft an.
-= Quast picks up something from the table. A small slip, thick pencil. Merle holds her breath.
+Moser nimmt etwas vom Tisch. Einen kleinen Zettel, dicker Bleistift. Merle hält die Luft an.
+= Moser picks up something from the table. A small slip, thick pencil. Merle holds her breath.
 ++satz
 # Das ist deine Schrift, Eckehard. Das kenn ich noch von der Tafel.
 = That’s your handwriting, Eckehard. I know it from the blackboard.
@@ -749,29 +749,29 @@ Quast nimmt etwas vom Tisch. Einen kleinen Zettel, dicker Bleistift. Merle hält
 ++satz bricht=blatt_gewoelbe_ganz,gw_vorgelesen
 # „Ich rufe die Polizei.“ Da steht’s doch. Du wolltest sie anzeigen.
 = “I ought to call the police.” It says so right here. You wanted to report her.
-> quast: Schwarz auf weiß. Da kann ich nicht aus.
+> moser: Schwarz auf weiß. Da kann ich nicht aus.
 = In black and white. There’s no way round that.
 ! ich: Lesen Sie weiter. Da hängt noch einer dahinter.
 = Read on. There’s another one behind it.
-! Quast liest. Er liest langsam, mit dem Finger. Als er fertig ist, nimmt er die Brille ab und putzt sie, obwohl sie sauber ist.
-= Quast reads. He reads slowly, following with his finger. When he has finished he takes off his glasses and polishes them, although they are clean.
+! Moser liest. Er liest langsam, mit dem Finger. Als er fertig ist, nimmt er die Brille ab und putzt sie, obwohl sie sauber ist.
+= Moser reads. He reads slowly, following with his finger. When he has finished he takes off his glasses and polishes them, although they are clean.
 ++satz
 # Wenn einer keine Anzeige will, dann muss er’s mir sagen.
 = If somebody doesn’t want to press charges, he has to tell me.
 > burgwart: Ich will keine. Ich will Kartoffeln.
 = I don’t. I want potatoes.
 +falsch
-quast: Das mag sein. Aber danach hab ich nicht gefragt.
+moser: Das mag sein. Aber danach hab ich nicht gefragt.
 = That may be. But that isn’t what I asked.
-quast: Schön. Und was hat das jetzt damit zu tun?
+moser: Schön. Und was hat das jetzt damit zu tun?
 = Very nice. And what’s that got to do with it?
 +abbruch
-quast: Jetzt bin ich ganz durcheinander. Gebt mir einen Kaffee, und dann noch mal von vorn.
+moser: Jetzt bin ich ganz durcheinander. Gebt mir einen Kaffee, und dann noch mal von vorn.
 = Now I’m all confused. Give me a coffee, and then once more from the beginning.
 +ende
-Quast legt den Stift auf sein Formular. Unter „Sachverhalt“ ist ein Kästchen, so lang wie ein Finger. Er hat hineingeschrieben: „Frau schlägt Mann mit“. Dann war es voll.
-= Quast puts his pen down on his form. Under “Facts of the matter” there is a box as long as a finger. In it he has written: “Woman hits man with”. Then it was full.
-quast: Das passt da nicht rein. Das hat da noch nie reingepasst.
+Moser legt den Stift auf sein Formular. Unter „Sachverhalt“ ist ein Kästchen, so lang wie ein Finger. Er hat hineingeschrieben: „Frau schlägt Mann mit“. Dann war es voll.
+= Moser puts his pen down on his form. Under “Facts of the matter” there is a box as long as a finger. In it he has written: “Woman hits man with”. Then it was full.
+moser: Das passt da nicht rein. Das hat da noch nie reingepasst.
 = It doesn’t fit in there. It never has.
 
 // ------------------------------------------------------------- Ziele
@@ -787,14 +787,14 @@ quast: Das passt da nicht rein. Das hat da noch nie reingepasst.
 = At eight they will listen to the tape. You need somebody who knows about the law.
 ? Elif hat heute Nacht nicht geschlafen.
 = Elif didn’t sleep last night.
-@ziel z_quast9 wenn=ereignis:quast9 fertig=m_quast_hoert,gw_quast_ganz
-# Herbert Quast kennt nur die Hälfte. Gib ihm den Rest.
-= Herbert Quast only knows half. Give him the rest.
+@ziel z_moser9 wenn=ereignis:moser9 fertig=m_moser_hoert,gw_moser_ganz
+# Herbert Moser kennt nur die Hälfte. Gib ihm den Rest.
+= Herbert Moser only knows half. Give him the rest.
 ? Antworte ihm und widersprich, wo er sich irrt.
 = Answer him and contradict him where he is wrong.
 ? Danach braucht er ein größeres Blatt. Es liegt auf der Festtafel.
 = After that he needs a bigger sheet. It is on the banquet table.
-@ziel z_dame9 wenn=gw_quast_ganz fertig=gw_dame,gw_besucherbuch,gw_schluessel_nichts
+@ziel z_dame9 wenn=gw_moser_ganz fertig=gw_dame,gw_besucherbuch,gw_schluessel_nichts
 # Wer war im Juni auf der Burg?
 = Who came to the castle in June?
 ? Frag den Burgwart, wer sich für seine Zettel interessiert hat.
@@ -803,7 +803,7 @@ quast: Das passt da nicht rein. Das hat da noch nie reingepasst.
 = Visitors sign their names. The book is in the gatehouse.
 ? Frag auch nach dem Schlüssel, der zu nichts gehört.
 = Ask about the key that belongs to nothing, too.
-@ziel z_tisch9 wenn=gw_quast_ganz fertig=gw_saetze,m_taler_zurueck
+@ziel z_tisch9 wenn=gw_moser_ganz fertig=gw_saetze,m_taler_zurueck
 # Frühstück. Und noch ein paar offene Sätze.
 = Breakfast. And a few unfinished sentences.
 ? Berfin hat an der Festtafel eine neue Regel aufgestellt.
@@ -883,41 +883,41 @@ Und dann wird es hell. Zum ersten Mal seit zwei vor zwölf. Alle sehen furchtbar
 = And then it gets light. For the first time since two minutes to twelve. Everybody looks dreadful. It is wonderful.
 +personen merle=4.5/17.5 lejla=5.5/17.5 adnan=am_punschkessel azad=an_der_fotowand
 
-@ereignis quast9 wenn=ereignis:danach9,gw_notwehr gibt=gw_quast_liest zu=an_der_festtafel
+@ereignis moser9 wenn=ereignis:danach9,gw_notwehr gibt=gw_moser_liest zu=an_der_festtafel
 # Fünf nach halb acht
 = Twenty-five to eight
 Es klopft am Kellerhals. Nicht laut. Eher so, wie man bei Verwandten klopft.
 = There is a knock at the cellar door. Not a loud one. More the way you knock when you visit relatives.
 Ein großer Mann mit grüner Jacke kommt die Treppe herunter und zieht den Kopf ein. An der letzten Stufe stößt er sich trotzdem.
 = A big man in a green jacket comes down the stairs, ducking his head. He bumps it on the last step anyway.
-quast: Morgen, Eckehard. Bei mir auf dem Band ist eine, die sagt, sie hätt dich umgehauen.
+moser: Morgen, Eckehard. Bei mir auf dem Band ist eine, die sagt, sie hätt dich umgehauen.
 = Morning, Eckehard. I’ve got somebody on my tape who says she knocked you out.
 Es wird so still, dass man die Eier hört.
 = It goes so quiet that you can hear the eggs.
-Quast legt seine Mütze auf den Tisch. Dabei fällt sein Blick auf einen kleinen Zettel. Es ist der obere. Nur der obere. Er zieht die Brauen hoch.
-= Quast puts his cap on the table. As he does so his eye falls on a small slip of paper. It is the top one. Only the top one. He raises his eyebrows.
-+personen quast=10.5/17.5 elif=9.5/17.5
+Moser legt seine Mütze auf den Tisch. Dabei fällt sein Blick auf einen kleinen Zettel. Es ist der obere. Nur der obere. Er zieht die Brauen hoch.
+= Moser puts his cap on the table. As he does so his eye falls on a small slip of paper. It is the top one. Only the top one. He raises his eyebrows.
++personen moser=10.5/17.5 elif=9.5/17.5
 
-@stelle blatt9 ort=11.5/17.5 wenn=m_quast_hoert,!gw_quast_ganz
+@stelle blatt9 ort=11.5/17.5 wenn=m_moser_hoert,!gw_moser_ganz
 # Ein großes Blatt Papier
 = A big sheet of paper
 Fatma hat es aus ihrer Mappe genommen. Es ist so groß wie ein Fensterflügel. „Damit es diesmal passt“, sagt sie.
 = Fatma has taken it out of her portfolio. It is as big as a window. “So that it fits this time,” she says.
-+griff diktieren9 raetsel=r_sachverhalt9 gibt=gw_quast_ganz
-# Quast den ganzen Satz diktieren
-= Dictate the whole sentence to Quast
-quast: So. Und wo ist jetzt die Straftat?
++griff diktieren9 raetsel=r_sachverhalt9 gibt=gw_moser_ganz
+# Moser den ganzen Satz diktieren
+= Dictate the whole sentence to Moser
+moser: So. Und wo ist jetzt die Straftat?
 = Right. And where’s the crime?
 Er sucht mit dem Finger, von oben bis unten. Er findet keine.
 = He looks for it with his finger, from top to bottom. He doesn’t find one.
 merle: Und wenn jemand fragt, ob gegen mich etwas vorliegt? Vom Seminar?
 = And if somebody asks whether there’s anything against me? From the teacher training college?
-quast: Dann sag ich die Wahrheit. Die ganze. Es wurde gefrühstückt.
+moser: Dann sag ich die Wahrheit. Die ganze. Es wurde gefrühstückt.
 = Then I’ll tell the truth. All of it. Breakfast was had.
 Lejla weint in ein Geschirrtuch. Kamil gibt ihr noch eins.
 = Lejla is crying into a tea towel. Kamil hands her another one.
 
-@stelle tafel9 ort=9.5/16.5 wenn=gw_quast_ganz
+@stelle tafel9 ort=9.5/16.5 wenn=gw_moser_ganz
 # Die Frühstückstafel
 = The breakfast table
 Zwanzig Leute, ein Burgwart, ein Polizist, eine Detektivin mit Tee. Und vor jedem Brötchen liegt ein leerer Zettel. „Neue Regel“, sagt Berfin.
@@ -928,7 +928,7 @@ Zwanzig Leute, ein Burgwart, ein Polizist, eine Detektivin mit Tee. Und vor jede
 Danach sind die anderen dran. Tomasz und Annika sagen ihren Satz gemeinsam. Alle tun überrascht. Dino fällt vor lauter Überraschung vom Stuhl, das war ein bisschen viel.
 = Then it is everyone else’s turn. Tomasz and Annika say their sentence together. Everybody acts surprised. Dino falls off his chair with surprise, which is overdoing it a bit.
 
-@ereignis telefon9 wenn=gw_only_cut,gw_quast_ganz,m_taler_zurueck gibt=gw_merle_dabei
+@ereignis telefon9 wenn=gw_only_cut,gw_moser_ganz,m_taler_zurueck gibt=gw_merle_dabei
 # Das grüne Telefon klingelt
 = The green telephone rings
 Man hört es bis in den Hof. Der Burgwart geht hin. Dann ruft er: „Für die Merle! Eine Dame! Sie liest was vor!“
@@ -949,9 +949,9 @@ Klick. Merle sieht den Hörer an. Dann sieht sie auf ihren linken Stiefel. „Da
 = Midnight, slightly delayed
 Jonas sieht auf die Uhr und streicht etwas durch. „Null Uhr: Torte“, sagt er. „Acht Stunden und vierzig Minuten Verspätung. Damit kann ich leben.“
 = Jonas looks at his watch and crosses something out. “Midnight: cake,” he says. “Eight hours and forty minutes late. I can live with that.”
-Emre macht die Musik an, ganz leise. Alle singen. Der Burgwart singt die zweite Stimme. Quast kennt den Text nicht und singt trotzdem.
-= Emre turns on the music, very quietly. Everybody sings. The warden sings the harmony. Quast doesn’t know the words and sings anyway.
-+personen merle=11.5/16.5 burgwart=13.5/17.5 fatma=10.5/16.5 tomasz=13.5/16.5 quast=10.5/18.5 rojda=14.5/17.5 lejla=11.5/18.5
+Emre macht die Musik an, ganz leise. Alle singen. Der Burgwart singt die zweite Stimme. Moser kennt den Text nicht und singt trotzdem.
+= Emre turns on the music, very quietly. Everybody sings. The warden sings the harmony. Moser doesn’t know the words and sings anyway.
++personen merle=11.5/16.5 burgwart=13.5/17.5 fatma=10.5/16.5 tomasz=13.5/16.5 moser=10.5/18.5 rojda=14.5/17.5 lejla=11.5/18.5
 +wahl
 # Alle Kerzen brennen. Was wünschst du dir?
 = All the candles are burning. What do you wish for?

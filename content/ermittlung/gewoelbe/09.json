@@ -64,8 +64,8 @@
    }
   },
   {
-   "id": "quast",
-   "name": "Herbert Quast",
+   "id": "moser",
+   "name": "Herbert Moser",
    "titel": "Polizeihauptmeister, der einzige im ganzen Tal",
    "look": {
     "coat": "#3d5245",
@@ -147,15 +147,15 @@
    "bleibt": true
   },
   {
-   "id": "gw_quast_liest",
+   "id": "gw_moser_liest",
    "titel": "Es passiert schon wieder",
-   "text": "Herbert Quast hat den obersten Zettel vom Tisch genommen. Nur den obersten. „Ich rufe die Polizei“, liest er. „Na, da bin ich.“",
+   "text": "Herbert Moser hat den obersten Zettel vom Tisch genommen. Nur den obersten. „Ich rufe die Polizei“, liest er. „Na, da bin ich.“",
    "art": "gedanke"
   },
   {
-   "id": "gw_quast_ganz",
+   "id": "gw_moser_ganz",
    "titel": "Es wurde gefrühstückt",
-   "text": "Der Burgwart will keine Anzeige. Quast hat alles aufgeschrieben, den ganzen Satz, auf ein großes Blatt. Eine Akte gibt es nicht. Wenn jemand fragt, sagt er die Wahrheit: „Es wurde gefrühstückt.“",
+   "text": "Der Burgwart will keine Anzeige. Moser hat alles aufgeschrieben, den ganzen Satz, auf ein großes Blatt. Eine Akte gibt es nicht. Wenn jemand fragt, sagt er die Wahrheit: „Es wurde gefrühstückt.“",
    "art": "aussage",
    "bleibt": true
   },
@@ -239,7 +239,7 @@
     "Der Taler liegt darin, als hätte er mit alldem nichts zu tun. Ein Geleucht, zwei Hämmer, am Rand die winzige Kerbe."
    ],
    "wenn": [
-    "gw_quast_ganz"
+    "gw_moser_ganz"
    ],
    "handgriffe": [
     {
@@ -373,16 +373,16 @@
     "Fatma hat es aus ihrer Mappe genommen. Es ist so groß wie ein Fensterflügel. „Damit es diesmal passt“, sagt sie."
    ],
    "wenn": [
-    "m_quast_hoert",
-    "!gw_quast_ganz"
+    "m_moser_hoert",
+    "!gw_moser_ganz"
    ],
    "handgriffe": [
     {
      "id": "diktieren9",
-     "text": "Quast den ganzen Satz diktieren",
+     "text": "Moser den ganzen Satz diktieren",
      "zeilen": [
       {
-       "wer": "quast",
+       "wer": "moser",
        "text": "So. Und wo ist jetzt die Straftat?"
       },
       "Er sucht mit dem Finger, von oben bis unten. Er findet keine.",
@@ -391,13 +391,13 @@
        "text": "Und wenn jemand fragt, ob gegen mich etwas vorliegt? Vom Seminar?"
       },
       {
-       "wer": "quast",
+       "wer": "moser",
        "text": "Dann sag ich die Wahrheit. Die ganze. Es wurde gefrühstückt."
       },
       "Lejla weint in ein Geschirrtuch. Kamil gibt ihr noch eins."
      ],
      "gibt": [
-      "gw_quast_ganz"
+      "gw_moser_ganz"
      ],
      "raetsel": "r_sachverhalt9"
     }
@@ -414,7 +414,7 @@
     "Zwanzig Leute, ein Burgwart, ein Polizist, eine Detektivin mit Tee. Und vor jedem Brötchen liegt ein leerer Zettel. „Neue Regel“, sagt Berfin."
    ],
    "wenn": [
-    "gw_quast_ganz"
+    "gw_moser_ganz"
    ],
    "handgriffe": [
     {
@@ -524,7 +524,7 @@
       "gw_dame"
      ],
      "wenn": [
-      "gw_quast_ganz"
+      "gw_moser_ganz"
      ]
     },
     {
@@ -724,7 +724,7 @@
       }
      ],
      "wenn": [
-      "!ereignis:quast9"
+      "!ereignis:moser9"
      ]
     }
    ],
@@ -772,7 +772,7 @@
       }
      ],
      "wenn": [
-      "gw_quast_ganz"
+      "gw_moser_ganz"
      ]
     }
    ],
@@ -785,21 +785,21 @@
    ]
   },
   {
-   "person": "quast",
+   "person": "moser",
    "gruss": [
     "Er hat die Mütze abgenommen und weiß nicht, wohin damit. Er hat Schnee auf den Schuhen und ein Diktiergerät in der Brusttasche.",
     {
-     "wer": "quast",
+     "wer": "moser",
      "text": "Ich bin eigentlich erst um acht im Dienst. Aber ich konnt nicht schlafen. Das kommt in meinem Alter vor. Und da hab ich halt das Band abgehört."
     }
    ],
    "themen": [
     {
-     "id": "quast_band9",
+     "id": "moser_band9",
      "frage": "Was haben Sie gehört?",
      "zeilen": [
       {
-       "wer": "quast",
+       "wer": "moser",
        "text": "Eine junge Frau. Sie hat sich fünfmal entschuldigt und mir einen schönen Sonntag gewünscht. Zweiunddreißig Jahre mach ich das. Einen schönen Sonntag hat mir noch keiner gewünscht."
       }
      ]
@@ -812,18 +812,18 @@
      ],
      "zeilen": [
       {
-       "wer": "quast",
+       "wer": "moser",
        "text": "Tannenhöhe? Das steht doch leer. Seit ich ein Bub war. Wer macht denn da oben Licht?"
       }
      ],
      "wenn": [
-      "gw_quast_ganz"
+      "gw_moser_ganz"
      ]
     }
    ],
    "nichts": [
     {
-     "wer": "quast",
+     "wer": "moser",
      "text": "Das gehört zu einem anderen Vorgang."
     }
    ]
@@ -1304,25 +1304,25 @@
  ],
  "verhoere": [
   {
-   "id": "v_quast9",
-   "person": "quast",
-   "titel": "Herbert Quast nimmt es auf",
+   "id": "v_moser9",
+   "person": "moser",
+   "titel": "Herbert Moser nimmt es auf",
    "geduld": 5,
    "runden": [
     {
      "auftakt": [
       {
-       "wer": "quast",
+       "wer": "moser",
        "text": "Also. Ich frag, und ihr sagt mir, wenn was nicht stimmt. So hab ich’s am liebsten."
       }
      ],
-     "hilfe": "Quast weiß nur, was auf dem Band war. Was glaubt er falsch über den Taler?",
+     "hilfe": "Moser weiß nur, was auf dem Band war. Was glaubt er falsch über den Taler?",
      "behauptungen": [
       {
        "text": "Auf dem Band sagt eine Frau, dass sie jemanden verletzt hat.",
        "mehr": [
         {
-         "wer": "quast",
+         "wer": "moser",
          "text": "Und dass er um drei ein Fladenbrot gegessen hat. Das hab ich mir unterstrichen."
         }
        ],
@@ -1332,7 +1332,7 @@
        "text": "Es fehlt ein wertvoller Taler. Das wird dann wohl ein Raub gewesen sein.",
        "mehr": [
         {
-         "wer": "quast",
+         "wer": "moser",
          "text": "Das hat mir heut früh der Milchmann erzählt. Frag mich nicht, woher der das hat."
         }
        ],
@@ -1342,7 +1342,7 @@
          "text": "Er liegt in einer Kaffeedose, zehn Meter von hier. Seit gestern Abend, zwei vor zwölf."
         },
         {
-         "wer": "quast",
+         "wer": "moser",
          "text": "In einer Kaffeedose. Das schreib ich nicht auf. Das glaubt mir in der Kreisstadt keiner."
         }
        ],
@@ -1354,7 +1354,7 @@
        "text": "Ich kenne den Alten seit der ersten Klasse.",
        "mehr": [
         {
-         "wer": "quast",
+         "wer": "moser",
          "text": "Er hat mich beim Lesen abschreiben lassen. Ich weiß nicht, wie das geht, aber es ging."
         }
        ],
@@ -1365,7 +1365,7 @@
     {
      "auftakt": [
       {
-       "wer": "quast",
+       "wer": "moser",
        "text": "Dann zum Schlag. Das ist kein Kinderspiel, so ein Kerzenständer."
       }
      ],
@@ -1375,7 +1375,7 @@
        "text": "Die Frau schlägt den Mann. Mehr muss ich gar nicht wissen.",
        "mehr": [
         {
-         "wer": "quast",
+         "wer": "moser",
          "text": "So passt es genau ins Kästchen."
         }
        ],
@@ -1408,7 +1408,7 @@
        "text": "Ich muss aufschreiben, was ich höre.",
        "mehr": [
         {
-         "wer": "quast",
+         "wer": "moser",
          "text": "Alles. Das ist ja das Schwierige."
         }
        ],
@@ -1418,7 +1418,7 @@
     },
     {
      "auftakt": [
-      "Quast nimmt etwas vom Tisch. Einen kleinen Zettel, dicker Bleistift. Merle hält die Luft an."
+      "Moser nimmt etwas vom Tisch. Einen kleinen Zettel, dicker Bleistift. Merle hält die Luft an."
      ],
      "hilfe": "Er hat den obersten Zettel vom Tisch genommen. Er macht denselben Fehler wie Merle.",
      "behauptungen": [
@@ -1436,7 +1436,7 @@
        "text": "„Ich rufe die Polizei.“ Da steht’s doch. Du wolltest sie anzeigen.",
        "mehr": [
         {
-         "wer": "quast",
+         "wer": "moser",
          "text": "Schwarz auf weiß. Da kann ich nicht aus."
         }
        ],
@@ -1445,7 +1445,7 @@
          "wer": "ich",
          "text": "Lesen Sie weiter. Da hängt noch einer dahinter."
         },
-        "Quast liest. Er liest langsam, mit dem Finger. Als er fertig ist, nimmt er die Brille ab und putzt sie, obwohl sie sauber ist."
+        "Moser liest. Er liest langsam, mit dem Finger. Als er fertig ist, nimmt er die Brille ab und putzt sie, obwohl sie sauber ist."
        ],
        "bricht": [
         "blatt_gewoelbe_ganz",
@@ -1466,32 +1466,32 @@
     }
    ],
    "wenn": [
-    "ereignis:quast9",
+    "ereignis:moser9",
     "gw_notwehr"
    ],
    "gibt": [
-    "m_quast_hoert"
+    "m_moser_hoert"
    ],
    "falsch": [
     {
-     "wer": "quast",
+     "wer": "moser",
      "text": "Das mag sein. Aber danach hab ich nicht gefragt."
     },
     {
-     "wer": "quast",
+     "wer": "moser",
      "text": "Schön. Und was hat das jetzt damit zu tun?"
     }
    ],
    "abbruch": [
     {
-     "wer": "quast",
+     "wer": "moser",
      "text": "Jetzt bin ich ganz durcheinander. Gebt mir einen Kaffee, und dann noch mal von vorn."
     }
    ],
    "ende": [
-    "Quast legt den Stift auf sein Formular. Unter „Sachverhalt“ ist ein Kästchen, so lang wie ein Finger. Er hat hineingeschrieben: „Frau schlägt Mann mit“. Dann war es voll.",
+    "Moser legt den Stift auf sein Formular. Unter „Sachverhalt“ ist ein Kästchen, so lang wie ein Finger. Er hat hineingeschrieben: „Frau schlägt Mann mit“. Dann war es voll.",
     {
-     "wer": "quast",
+     "wer": "moser",
      "text": "Das passt da nicht rein. Das hat da noch nie reingepasst."
     }
    ]
@@ -1613,7 +1613,7 @@
    "art": "reihe",
    "titel": "Der ganze Sachverhalt",
    "text": [
-    "Quasts Formular hat ein Kästchen, in das genau ein halber Satz passt. Fatma schiebt ihm ein großes Blatt hin. In welcher Reihenfolge diktierst du?"
+    "Mosers Formular hat ein Kästchen, in das genau ein halber Satz passt. Fatma schiebt ihm ein großes Blatt hin. In welcher Reihenfolge diktierst du?"
    ],
    "hilfen": [],
    "geloest": [],
@@ -1680,18 +1680,18 @@
    ]
   },
   {
-   "id": "z_quast9",
-   "text": "Herbert Quast kennt nur die Hälfte. Gib ihm den Rest.",
+   "id": "z_moser9",
+   "text": "Herbert Moser kennt nur die Hälfte. Gib ihm den Rest.",
    "hilfen": [
     "Antworte ihm und widersprich, wo er sich irrt.",
     "Danach braucht er ein größeres Blatt. Es liegt auf der Festtafel."
    ],
    "wenn": [
-    "ereignis:quast9"
+    "ereignis:moser9"
    ],
    "fertig": [
-    "m_quast_hoert",
-    "gw_quast_ganz"
+    "m_moser_hoert",
+    "gw_moser_ganz"
    ]
   },
   {
@@ -1703,7 +1703,7 @@
     "Frag auch nach dem Schlüssel, der zu nichts gehört."
    ],
    "wenn": [
-    "gw_quast_ganz"
+    "gw_moser_ganz"
    ],
    "fertig": [
     "gw_dame",
@@ -1719,7 +1719,7 @@
     "Der Taler liegt noch in der Kaffeedose in der Speisekammer. Er wohnt aber in der Vitrine auf der Hofebene."
    ],
    "wenn": [
-    "gw_quast_ganz"
+    "gw_moser_ganz"
    ],
    "fertig": [
     "gw_saetze",
@@ -1903,28 +1903,28 @@
    }
   },
   {
-   "id": "quast9",
+   "id": "moser9",
    "zeilen": [
     "Es klopft am Kellerhals. Nicht laut. Eher so, wie man bei Verwandten klopft.",
     "Ein großer Mann mit grüner Jacke kommt die Treppe herunter und zieht den Kopf ein. An der letzten Stufe stößt er sich trotzdem.",
     {
-     "wer": "quast",
+     "wer": "moser",
      "text": "Morgen, Eckehard. Bei mir auf dem Band ist eine, die sagt, sie hätt dich umgehauen."
     },
     "Es wird so still, dass man die Eier hört.",
-    "Quast legt seine Mütze auf den Tisch. Dabei fällt sein Blick auf einen kleinen Zettel. Es ist der obere. Nur der obere. Er zieht die Brauen hoch."
+    "Moser legt seine Mütze auf den Tisch. Dabei fällt sein Blick auf einen kleinen Zettel. Es ist der obere. Nur der obere. Er zieht die Brauen hoch."
    ],
    "wenn": [
     "ereignis:danach9",
     "gw_notwehr"
    ],
    "gibt": [
-    "gw_quast_liest"
+    "gw_moser_liest"
    ],
    "titel": "Fünf nach halb acht",
    "zu": "an_der_festtafel",
    "personen": {
-    "quast": [
+    "moser": [
      10.5,
      17.5
     ],
@@ -1949,7 +1949,7 @@
    ],
    "wenn": [
     "gw_only_cut",
-    "gw_quast_ganz",
+    "gw_moser_ganz",
     "m_taler_zurueck"
    ],
    "gibt": [
@@ -1961,7 +1961,7 @@
    "id": "torte9",
    "zeilen": [
     "Jonas sieht auf die Uhr und streicht etwas durch. „Null Uhr: Torte“, sagt er. „Acht Stunden und vierzig Minuten Verspätung. Damit kann ich leben.“",
-    "Emre macht die Musik an, ganz leise. Alle singen. Der Burgwart singt die zweite Stimme. Quast kennt den Text nicht und singt trotzdem."
+    "Emre macht die Musik an, ganz leise. Alle singen. Der Burgwart singt die zweite Stimme. Moser kennt den Text nicht und singt trotzdem."
    ],
    "wenn": [
     "m_torte_getragen",
@@ -1989,7 +1989,7 @@
      13.5,
      16.5
     ],
-    "quast": [
+    "moser": [
      10.5,
      18.5
     ],
