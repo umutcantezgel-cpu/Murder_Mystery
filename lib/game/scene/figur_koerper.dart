@@ -287,6 +287,10 @@ extension _Koerper on FigurRig {
         // Die Lupe hoch neben den Hut, die andere Hand in die Hüfte.
         if (seite == gestenSeite) return Offset(p.profil ? p.vorX * 9.5 : seite * 12.5, p.kopfY + 1.5 + math.sin(p.tz * 7) * 1.2);
         return p.profil ? Offset(-p.vorX * 1.5, p.hueftY - 1.5) : Offset(seite * p.schulterBreite * 0.95, p.hueftY - 2.5);
+      case Taetigkeit.hurra:
+        // Beide Arme hoch, die Hände winken neben dem Kopf.
+        final winken = math.sin(p.tz * 9 + seite * 1.3);
+        return Offset(p.profil ? p.vorX * (6 + seite * 2) : seite * (p.schulterBreite + 5.5 + winken * 1.4), p.kopfY - 5.5 + winken.abs() * 1.2);
       case Taetigkeit.uhr:
         // Handgelenk vor die Brust, der Blick geht hinunter.
         return seite == halte ? Offset(seite * 1.6 + vor, brust) : null;

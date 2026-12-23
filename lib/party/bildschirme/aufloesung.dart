@@ -9,6 +9,7 @@ import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../aufloesungsblatt.dart';
 import '../erzaehler_ausgabe.dart';
+import '../gruppenfoto.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 import '../teilen.dart';
@@ -182,6 +183,8 @@ class AufloesungBildschirm extends StatelessWidget {
             MGanzwortText(ende.name, style: context.schrift.titel),
             const SizedBox(height: MMass.s20),
           ],
+          Gruppenfoto.sitzung(s),
+          const SizedBox(height: MMass.s20),
           Padding(padding: const EdgeInsets.only(top: 6, bottom: 14), child: mappe),
         ],
       ),
