@@ -34,6 +34,7 @@ class GameView extends StatefulWidget {
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
     this.fokus,
+    this.onWahl,
   });
 
   final GameSession session;
@@ -47,6 +48,10 @@ class GameView extends StatefulWidget {
 
   /// Hintergrund außerhalb der Karte statt reinem Schwarz.
   final SzenenUmgebung? umgebung;
+
+  /// Ohne [steuerung]: Ein Ziel der laufenden Wahl ist angetippt (Kennung der
+  /// Figur oder des Orts). Wischen rollt weiterhin die Seite.
+  final void Function(String id)? onWahl;
 
   /// Joystick, Aktionsknopf und Eingabe; `false` für reine Ansichten
   /// (Rückblende im Partymodus).
@@ -242,6 +247,13 @@ class _GameViewState extends State<GameView> {
                 ),
               ),
             ),
+            if (!widget.steuerung && widget.onWahl != null)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapUp: (d) {
+                  if (_game.wahlBei(d.localPosition) case final id?) widget.onWahl!(id);
+                },
+              ),
             if (widget.steuerung) Listener(
               behavior: HitTestBehavior.opaque,
               onPointerDown: (e) => _onDown(e, size),

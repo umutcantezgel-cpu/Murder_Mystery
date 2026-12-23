@@ -157,6 +157,9 @@ class KartenAktion {
   double _gelaufen = 0, _pose = 0;
   int _punkt = 0;
   bool get geht => _punkt < weg.length;
+
+  /// Was vom Weg noch vor dem Detektiv liegt.
+  Iterable<(double, double)> get restWeg => weg.skip(_punkt);
   bool get fertig => !geht && _pose >= _posenDauer;
   double get posenFortschritt => (_pose / _posenDauer).clamp(0, 1);
   double get dauer => _laufDauer + _posenDauer;

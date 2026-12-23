@@ -63,7 +63,7 @@ class _ActionButtonState extends State<ActionButton> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: (target?.label.length ?? 0) > 12 ? 10 : 11.5,
+                          fontSize: (target?.label.length ?? 0) > 9 ? 10 : 11.5,
                           height: 1.05,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.2,

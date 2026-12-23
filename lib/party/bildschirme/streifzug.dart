@@ -360,6 +360,7 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       detektivName: a.detektivName,
       detektivGeschlecht: a.detektivGeschlecht,
       onMarke: _marke,
+      onZeichen: gehe,
       ansprechen: streifzugTexte(context).streifzug_ansprechen,
     )..bewegungReduziert = MediaQuery.disableAnimationsOf(context);
     _karte = k;
@@ -639,13 +640,35 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     if (_fehler != null) return Center(child: Text(s.ui('ui.allgemein.fehler'), style: context.schrift.leise));
     final k = _karteFuer(context);
     if (k == null) return const Center(child: SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3)));
-    return GameView(
+    k.zeichenAus = _offen != null;
+    final karte = GameView(
       key: const ValueKey('streifzug-karte'),
       session: k,
       fokus: _szene,
       steuerung: _offen == null && _modus == StreifzugModus.streifzug,
       kameraPassend: true,
       umgebung: SzenenUmgebung(mitte: Color.lerp(MFarben.von(context).nachtOben, MFarben.von(context).schein, 0.1)!, rand: MFarben.von(context).grund),
+    );
+    // „Unterwegs“ liegt auf der Karte, damit darunter nichts verrutscht.
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        karte,
+        if (_unterwegs != null)
+          Positioned(
+            left: 10,
+            top: 10,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(color: const Color(0xC7151019), borderRadius: BorderRadius.circular(MMass.r10)),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  child: Text(l.streifzug_unterwegs, key: const ValueKey('streifzug-hinweis'), style: context.schrift.leise),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 
@@ -778,7 +801,6 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
         onTap: () => _oeffne(streifzugStart),
       ));
     }
-    if (_unterwegs != null) hinweise.insert(0, l.streifzug_unterwegs);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,

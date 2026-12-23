@@ -48,6 +48,7 @@ void main() {
       addTearDown(t.view.reset);
       final daten = klassenDaten(fall);
       final s = PartySitzung(daten, wuerfel: const FesterWuerfel.neutral());
+      s.kartenAnlegen(abstecher: abstecherVon(fall));
       s.einrichten(rollen: 6, detektiv: 'w', code: FallCode.fuerPfad(daten.kanon.pfade.first, daten.kanon.pfade).code);
       spieleBis(s, PartyPhase.entscheidungen, runde: runde);
       final rahmen = GlobalKey();
@@ -92,7 +93,9 @@ void main() {
       await lauf(0.5);
       await bild('1vorschlag');
       s.bestaetigen();
-      await lauf(2);
+      await lauf(0.8);
+      await bild('2weg');
+      await lauf(1.2);
       await bild('2aktion');
       await t.pumpWidget(const SizedBox());
       s.dispose();

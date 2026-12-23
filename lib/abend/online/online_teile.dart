@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef, renderLook;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
 import '../../game/detektiv_look.dart';
+import '../../game/szenen_erweiterung.dart' show SzenenUmgebung;
 import '../../l10n/lookup.dart';
 import '../../party/daten.dart';
 import '../../stil/mappe/online_bausteine.dart';
@@ -65,6 +66,12 @@ String detektivBezeichnung(L l, PartyDaten? daten) {
     }
   }
   return l.abend_platz_detektiv;
+}
+
+/// Hintergrund außerhalb der Karte in den Farben der Akte, wie am Tisch.
+SzenenUmgebung onlineUmgebung(BuildContext context) {
+  final f = MFarben.von(context);
+  return SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund);
 }
 
 /// Stempel für einen erledigten Zustand („Bereit“, „Gelesen“, „Abgestimmt“).
