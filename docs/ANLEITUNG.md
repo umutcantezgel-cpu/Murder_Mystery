@@ -704,8 +704,8 @@ Der Abend setzt sich fort. Lass den Bildschirm des Gastgebers während des Abend
 **„Keine Antwort vom Gastgeber. Versuche es noch einmal.“** Die Verbindung hakt kurz. Tippe noch einmal.
 
 **Ein Abend am Tisch ist weg.** Solo- und Reihum-Abende liegen nach jedem Schritt auf dem Gerät. Nach dem Neuladen
-oder Schließen steht in der Detektei **Abend fortsetzen**. Ist der Stand weg, bringt euch der Fall-Code zum selben
-Fall zurück. Ein Stand aus der App-Version vor „Dein Moment“ läuft ohne diese Züge weiter.
+geht es von selbst weiter. Nach dem Schließen steht in der Detektei **Abend fortsetzen**, ebenso im Menü, das ein langer
+Druck auf das App-Symbol öffnet. Ist der Stand weg, bringt euch der Fall-Code zum selben Fall zurück. Ein Stand aus der App-Version vor „Dein Moment“ läuft ohne diese Züge weiter.
 
 **Android will die APK nicht installieren.** Erlaube die Installation aus dieser Quelle. Ersetzt sie eine ältere,
 debug-signierte APK, deinstalliere die alte einmal.

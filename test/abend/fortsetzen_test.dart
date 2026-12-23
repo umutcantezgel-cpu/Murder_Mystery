@@ -1,6 +1,6 @@
 // M8 „Abend fortsetzen“: Ein Solo- oder Reihum-Abend liegt nach jedem Schritt auf
-// dem Gerät. Nach dem Neuladen zeigt die Detektei „Abend fortsetzen“ mit Akte
-// und Runde, und der Abend geht genau dort weiter. Abbrechen oder Verwerfen
+// dem Gerät. Nach dem Neuladen geht er ohne Umweg genau dort weiter; wer über
+// die Detektei kommt, findet dort „Abend fortsetzen“ mit Akte und Runde. Abbrechen oder Verwerfen
 // löscht den Stand. (Das Abspielen selbst prüft test/party_widgets/abendstand_test.dart.)
 import 'dart:convert';
 
@@ -111,11 +111,9 @@ void main() {
     // Neuladen: Der Speicher bleibt, alles andere beginnt von vorn.
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
-    // Das Neuladen auf /abend landet in der Detektei, dort liegt der Abend bereit.
+    // Das Neuladen auf /abend führt ohne Umweg über die Detektei zurück an den Tisch.
     state = await _oeffnen(tester, Routes.abend, ablage: {AbendSpeicher.schluessel: roh});
-    expect(find.byType(DetekteiSeite), findsOneWidget);
-    expect(find.text('Abend fortsetzen'), findsOneWidget);
-    await _tippen(tester, 'Abend fortsetzen', bis: find.byType(AbendSeite));
+    await _warten(tester, bis: find.byType(AbendSeite));
     final weiter = _halter(tester).sitzung;
     expect(weiter, isNotNull, reason: 'Der Abend ist wieder da');
     expect(weiter!.phase, phase);
@@ -143,7 +141,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
     state = await _oeffnen(tester, Routes.abend, ablage: {AbendSpeicher.schluessel: roh});
-    await _tippen(tester, 'Abend fortsetzen', bis: find.byType(AbendSeite));
+    await _warten(tester, bis: find.byType(AbendSeite));
     final weiter = _halter(tester).sitzung!;
     expect([weiter.fassung, weiter.weltSamen, weiter.phase], [Abendfassung.lang, samen, s.phase]);
     expect(tester.takeException(), isNull);

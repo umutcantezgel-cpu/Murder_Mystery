@@ -18,6 +18,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parents[2]
 STIMMEN = 'assets/klang/stimme/'
 HANDYS = {'android', 'ios'}
+ARTEN = {'.ogg', '.band'}  # .band: alle Zeilen eines Kapitels in einer Datei
 
 
 def ordner(pubspec):
@@ -29,7 +30,7 @@ def ordner(pubspec):
 def liste(wurzel=WURZEL):
     ergebnis = {}
     for name in ordner((wurzel / 'pubspec.yaml').read_text('utf-8')):
-        dateien = sorted((wurzel / STIMMEN / name).glob('*.ogg'))
+        dateien = sorted(d for d in (wurzel / STIMMEN / name).glob('*') if d.suffix in ARTEN)
         if not dateien:
             sys.exit(f'{STIMMEN}{name}/ steht in pubspec.yaml, enthält aber keine Aufnahme.')
         ergebnis[name] = {d.name: [d.stat().st_size, zlib.crc32(d.read_bytes())] for d in dateien}

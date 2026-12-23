@@ -3303,6 +3303,30 @@ abstract class L {
   /// **'Lizenzen'**
   String get recht_lizenzen;
 
+  /// Beitreten im Browser am Handy: Knopf, der denselben Raum in der installierten App öffnet
+  ///
+  /// In de, this message translates to:
+  /// **'In der App öffnen'**
+  String get app_oeffnen;
+
+  /// Beitreten im Browser am Handy: Frage über dem Knopf „In der App öffnen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte ist schon auf diesem Gerät?'**
+  String get app_oeffnen_frage;
+
+  /// Menü am App-Symbol: einem Online-Abend beitreten, höchstens 12 Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mitspielen'**
+  String get sprung_mitspielen;
+
+  /// Menü am App-Symbol: Zeile unter „Mitspielen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Raumcode beitreten'**
+  String get sprung_mitspielen_dazu;
+
   /// Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin
   ///
   /// In de, this message translates to:

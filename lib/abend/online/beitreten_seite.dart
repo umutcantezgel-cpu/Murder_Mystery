@@ -7,6 +7,7 @@ import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler, RaumCode;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../geraet/in_der_app.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../stil/stil.dart';
@@ -171,6 +172,7 @@ class _BeitretenSeiteState extends State<BeitretenSeite> {
               ),
             ),
             const SizedBox(height: MMass.s24),
+            InDerAppOeffnen(route: widget.raum == null ? Routes.beitreten : Routes.beitretenMit(widget.raum!)),
             if (_laeuft)
               OnlineWarteNotiz(
                 text: l.online_beitreten_laeuft,

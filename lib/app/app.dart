@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../geraet/symbol_menue.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../abend/abend_halter.dart';
 import '../abend/online/online_halter.dart';
@@ -61,6 +62,9 @@ class _MordakteAppState extends State<MordakteApp> {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
+        // Beendet das Handy die App im Hintergrund, öffnet sie danach wieder dieselbe Seite.
+        restorationScopeId: 'mordakte',
+        builder: (_, seite) => SymbolMenue(child: seite!),
         routerConfig: _router,
       ),
     );

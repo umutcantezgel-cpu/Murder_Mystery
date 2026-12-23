@@ -14,6 +14,8 @@ import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
 import '../detektei/sammlung_seite.dart';
 import '../detektei/steckbrief_seite.dart';
+import '../geraet/schnellstart.dart';
+import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
 import '../party/ebenen_vorschau.dart';
@@ -67,6 +69,9 @@ abstract final class Routes {
 
   /// Der laufende Abend (Schlosskeller-Runden).
   static const abend = '/abend';
+
+  /// Setzt den abgelegten Abend ohne Umweg fort; ohne einen führt sie zum Start.
+  static const weiter = '/weiter';
 
   /// Lobby des Gastgebers eines Online-Abends („Jeder am eigenen Gerät“): Raumcode,
   /// QR-Code, Gäste, Rollen. Ohne geöffneten Raum führt sie in die Detektei zurück.
@@ -142,10 +147,11 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
   initialLocation: initialLocation,
   refreshListenable: app,
   redirect: (context, state) {
+    if (AppAdresse.ziel(state.uri) case final ziel?) return ziel;
     final loc = state.matchedLocation;
     if ((loc == Routes.lobby || loc == Routes.game) && app.session == null) return Routes.start;
-    // Ohne laufenden Abend gibt es keine Abendseite (z. B. nach dem Neuladen).
-    if (loc == Routes.abend && abend != null && !abend.laeuft) return Routes.start;
+    // Neu geladen oder vom Handy im Hintergrund beendet: Der abgelegte Abend geht weiter, ohne einen zum Start.
+    if (loc == Routes.abend && abend != null && !abend.laeuft) return Routes.weiter;
     // Die Belohnung gibt es nur direkt nach einem beendeten Abend.
     if (loc == Routes.abendBelohnung && abend != null && abend.abschluss == null) return Routes.start;
     // Lobby und Gastseite gibt es nur mit einer bestehenden Online-Verbindung.
@@ -185,6 +191,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       // Solo und reihum fragt das Verlassen nach (auch die Browser-Zurück-Taste); die Belohnung ist ausgenommen.
       onExit: (c, s) => abend == null ? true : abendVerlassen(c, abend),
     ),
+    GoRoute(path: Routes.weiter, pageBuilder: (c, s) => _fade(c, s, const WeiterSeite())),
     GoRoute(path: Routes.abendLobby, pageBuilder: (c, s) => _fade(c, s, const GastgeberLobbySeite())),
     GoRoute(
       path: Routes.beitreten,

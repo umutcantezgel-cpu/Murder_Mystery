@@ -29,6 +29,9 @@ import UIKit
         UIApplication.shared.isIdleTimerDisabled = an
       case "laut":
         try? AVAudioSession.sharedInstance().setCategory(an ? .playback : .soloAmbient)
+      case "spruenge":
+        // Das Menü am App-Symbol (lib/geraet/schnellstart.dart); die Wahl nimmt SceneDelegate.swift entgegen.
+        UIApplication.shared.shortcutItems = (call.arguments as? [[String: String]] ?? []).compactMap(eintrag)
       case "lagerplatz":
         do {
           var ordner = try FileManager.default
@@ -50,6 +53,17 @@ import UIKit
     FlutterEventChannel(name: "mordakte/neigung", binaryMessenger: engineBridge.applicationRegistrar.messenger())
       .setStreamHandler(Neigungssensor())
   }
+}
+
+private func eintrag(_ angaben: [String: String]) -> UIApplicationShortcutItem? {
+  guard let titel = angaben["titel"], let adresse = angaben["adresse"] else { return nil }
+  let bilder = ["weiter": "play.fill", "tag": "calendar", "mitspielen": "person.2.fill"]
+  return UIApplicationShortcutItem(
+    type: adresse,
+    localizedTitle: titel,
+    localizedSubtitle: angaben["dazu"],
+    icon: UIApplicationShortcutIcon(systemImageName: bilder[angaben["id"] ?? ""] ?? "magnifyingglass")
+  )
 }
 
 /// Wie das Gerät gehalten wird (lib/geraet/neigung.dart): Schwerkraft in g, bezogen auf den Bildschirm, wie er gerade

@@ -3,12 +3,16 @@ package de.codayweb.mordakte
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ShortcutInfo
+import android.content.pm.ShortcutManager
 import android.database.Cursor
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.graphics.drawable.Icon
 import android.net.Uri
+import android.os.Build
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.view.Surface
@@ -57,10 +61,36 @@ class MainActivity : FlutterActivity() {
                 }
                 // Ordner für nachgeladene Stimmen, nicht in der Sicherung (`lib/geraet/lagerplatz_io.dart`).
                 "lagerplatz" -> result.success(File(noBackupFilesDir, "stimmen").path)
+                // Das Menü am App-Symbol (`lib/geraet/schnellstart.dart`).
+                "spruenge" -> {
+                    spruenge(call.arguments<List<Map<String, String>>>().orEmpty())
+                    result.success(null)
+                }
                 else -> result.notImplemented()
             }
         }
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL_NEIGUNG).setStreamHandler(Neigungssensor())
+    }
+
+    // Jeder Eintrag öffnet seine Adresse in dieser Activity; Flutter reicht sie als Route weiter.
+    private fun spruenge(liste: List<Map<String, String>>) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N_MR1) return
+        val menue = getSystemService(ShortcutManager::class.java) ?: return
+        menue.dynamicShortcuts = liste.mapIndexed { rang, s ->
+            val bild = when (s["id"]) {
+                "weiter" -> R.drawable.sprung_weiter
+                "tag" -> R.drawable.sprung_tag
+                "mitspielen" -> R.drawable.sprung_mitspielen
+                else -> R.drawable.sprung_abend
+            }
+            ShortcutInfo.Builder(this, s.getValue("id"))
+                .setShortLabel(s.getValue("titel"))
+                .setLongLabel(listOfNotNull(s["titel"], s["dazu"]).joinToString(": "))
+                .setIcon(Icon.createWithResource(this, bild))
+                .setIntent(Intent(Intent.ACTION_VIEW, Uri.parse(s.getValue("adresse")), this, MainActivity::class.java))
+                .setRank(rang)
+                .build()
+        }
     }
 
     private fun speichern(call: MethodCall, result: MethodChannel.Result) {
