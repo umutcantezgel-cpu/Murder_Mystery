@@ -118,9 +118,9 @@ class _TagesfallStimmeState extends State<TagesfallStimme> {
       alignment: Alignment.centerLeft,
       child: TextButton.icon(
         onPressed: _druecken,
-        style: TextButton.styleFrom(foregroundColor: MRoh.stempelRot, padding: const EdgeInsets.symmetric(horizontal: MMass.s8), minimumSize: const Size(48, 48)),
+        style: TextButton.styleFrom(foregroundColor: MFarben.von(context).akzentHell, padding: const EdgeInsets.symmetric(horizontal: MMass.s8), minimumSize: const Size(48, 48)),
         icon: Icon(_spricht ? Icons.stop_rounded : Icons.volume_up_rounded),
-        label: Text(_spricht ? l.aussage_halt : l.vorleser_titel, style: MPapierSchrift.maschine.copyWith(color: MRoh.stempelRot)),
+        label: Text(_spricht ? l.aussage_halt : l.vorleser_titel, style: MSchrift.von(context).marke),
       ),
     );
   }

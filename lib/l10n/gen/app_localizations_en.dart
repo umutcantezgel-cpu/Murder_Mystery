@@ -6757,4 +6757,7 @@ class LEn extends L {
   String notizbuch_nichts(String name) {
     return 'Nothing about $name here yet.';
   }
+
+  @override
+  String get tagesfall_markieren => 'Tap a sentence to highlight it.';
 }

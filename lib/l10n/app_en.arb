@@ -1904,5 +1904,6 @@
   "notizbuch_funde": "Finds",
   "notizbuch_wuerfe": "Rolls",
   "notizbuch_filter": "Tap a face to read only what that person says or what concerns them.",
-  "notizbuch_nichts": "Nothing about {name} here yet."
+  "notizbuch_nichts": "Nothing about {name} here yet.",
+  "tagesfall_markieren": "Tap a sentence to highlight it."
 }

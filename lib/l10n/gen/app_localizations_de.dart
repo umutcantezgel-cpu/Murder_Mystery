@@ -6783,4 +6783,8 @@ class LDe extends L {
   String notizbuch_nichts(String name) {
     return 'Zu $name steht hier noch nichts.';
   }
+
+  @override
+  String get tagesfall_markieren =>
+      'Tippe auf einen Satz, um ihn anzustreichen.';
 }

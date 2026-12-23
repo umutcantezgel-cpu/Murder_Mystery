@@ -11478,6 +11478,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Zu {name} steht hier noch nichts.'**
   String notizbuch_nichts(String name);
+
+  /// Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf einen Satz, um ihn anzustreichen.'**
+  String get tagesfall_markieren;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

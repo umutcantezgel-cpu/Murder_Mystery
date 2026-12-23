@@ -6263,5 +6263,9 @@
         "type": "String"
       }
     }
+  },
+  "tagesfall_markieren": "Tippe auf einen Satz, um ihn anzustreichen.",
+  "@tagesfall_markieren": {
+    "description": "Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen."
   }
 }

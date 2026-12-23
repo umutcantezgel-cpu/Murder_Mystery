@@ -27,6 +27,9 @@ import 'package:mordakte/karten/widgets/karten_ansicht.dart';
 import 'package:mordakte/karten/widgets/karten_schau.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte/tagesfall/tagesfall.dart';
+import 'package:mordakte/tagesfall/tagesfall_seite.dart';
+import 'package:mordakte/tagesfall/tagesfall_zettel.dart';
 import 'package:mordakte/abend/online/online_teile.dart' show CodeKacheln;
 import 'package:mordakte/abend/pause.dart' show PauseBild;
 import 'package:mordakte/detektei/dienstausweis.dart' show detektivAussehen;
@@ -307,6 +310,44 @@ void main() {
         ),
       )));
 
+      if (will('tagesfall')) {
+        Tagesfall.jetzt = () => DateTime(2027, 1, 10);
+        Future<void> waehle(int i) async {
+          final z = find.byKey(ValueKey('zeuge-$i'));
+          await t.ensureVisible(z);
+          await t.pump();
+          await t.tap(z);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 600));
+        }
+
+        final alle = (await t.runAsync(Tagesfall.laden))!;
+        final heute = Tagesfall.fuer(alle, Tagesfall.heute);
+        void woche() {
+          for (final (i, e) in [2, 1, 0, 2].indexed) {
+            meta.setzeTagesfall(Tagesfall.kennung(Tagesfall.vor(i + 1)), Tagesfall.fuer(alle, Tagesfall.vor(i + 1)).id, e);
+          }
+        }
+
+        woche();
+        await bild('tagesfall-zettel', (_) => const Scaffold(body: Center(child: SizedBox(width: 390, child: SingleChildScrollView(child: TagesfallZettel())))));
+        await bild('tagesfall', (_) => TagesfallSeite(key: UniqueKey()));
+        await bild('tagesfall-wahl', (_) => TagesfallSeite(key: UniqueKey()), vorher: () => waehle((heute.loesung + 1) % 3));
+        await bild('tagesfall-hinweis', (_) => TagesfallSeite(key: UniqueKey()), vorher: () async {
+          final falsch = (heute.loesung + 1) % 3;
+          await waehle(falsch);
+          await t.tap(find.text('${heute.personen[falsch].name} beschuldigen'));
+          await t.pump();
+          await waehle(heute.loesung);
+        });
+        await t.pumpWidget(const SizedBox());
+        meta.setzeTagesfall(Tagesfall.kennung(Tagesfall.heute), heute.id, 1);
+        await bild('tagesfall-geloest', (_) => TagesfallSeite(key: UniqueKey()), vorher: () async {
+          await t.ensureVisible(find.byKey(const ValueKey('tagesfall-aufloesung')));
+          await t.pump();
+        });
+        await t.pumpWidget(const SizedBox());
+      }
       if (will('notizbuch') || will('bogen')) {
         final s = neueSitzung(rollen: 6, solo: true);
         spieleBis(s, PartyPhase.anklage);
