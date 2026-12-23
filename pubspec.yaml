@@ -67,6 +67,7 @@ flutter:
     - content/party/basis-ui/texte/
     - content/karten/
     - assets/recht/
+    - content/tagesfall/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/

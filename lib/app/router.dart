@@ -23,6 +23,7 @@ import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
 import '../party/skript.dart';
 import '../stil/tokens.dart';
+import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
 import '../ui/screens/collection_screen.dart';
 import '../ui/screens/game_screen.dart';
@@ -65,6 +66,10 @@ abstract final class Routes {
   static String steckbriefeVon(String id) => '/akte/$id/steckbriefe';
   static const ideen = '/akte/:id/ideen';
   static String ideenVon(String id) => '/akte/$id/ideen';
+
+  /// Fall des Tages; mit `?tag=2027-01-31` ein verpasster Tag.
+  static const tagesfall = '/tagesfall';
+  static String tagesfallVon(String tag) => '/tagesfall?tag=$tag';
 
   /// Einladungskarte zu einer Akte.
   static const einladung = '/akte/:id/einladung';
@@ -194,6 +199,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), GastgeberSeite(akteId: id))));
+      },
+    ),
+    GoRoute(
+      path: Routes.tagesfall,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'];
+        return _fade(c, s, _zurueckNach(Routes.detektei, TagesfallSeite(key: ValueKey(tag), tag: tag)));
       },
     ),
     GoRoute(

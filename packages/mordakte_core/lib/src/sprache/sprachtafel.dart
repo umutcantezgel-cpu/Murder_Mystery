@@ -47,6 +47,9 @@ class Sprachtafel {
   /// Name der Tafel mit den Texten aller Akten.
   static const gemeinsam = 'gemeinsam';
 
+  /// Name der Tafel mit den kurzen Fällen aus `content/tagesfall/`.
+  static const tagesfall = 'tagesfall';
+
   /// Neben dem übersetzten `name` eines Möbels steht hier sein deutscher Name:
   /// Aus ihm liest die Szene, wie das Möbel aussieht.
   static const urname = 'name@de';
@@ -97,6 +100,7 @@ class Sprachtafel {
   /// `null` für Dateien ohne übersetzbaren Text.
   static String? akteVon(String pfad) {
     if (pfad == 'content/party/akten.json' || pfad.startsWith('content/party/basis-ui/')) return gemeinsam;
+    if (pfad.startsWith('content/tagesfall/')) return tagesfall;
     if (_kammer.firstMatch(pfad) case final k?) return kammer(k.group(1)!);
     final m = _akte.firstMatch(pfad);
     final id = m?.group(1) ?? m?.group(2);
