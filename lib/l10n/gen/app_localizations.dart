@@ -12685,6 +12685,24 @@ abstract class L {
   /// **'Am Rand gefunden: {da} von {alle}'**
   String ermittlung_am_rand(int da, int alle);
 
+  /// No description provided for @ermittlung_plan.
+  ///
+  /// In de, this message translates to:
+  /// **'Grundriss'**
+  String get ermittlung_plan;
+
+  /// No description provided for @ermittlung_plan_hier.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist hier'**
+  String get ermittlung_plan_hier;
+
+  /// No description provided for @ermittlung_plan_geh.
+  ///
+  /// In de, this message translates to:
+  /// **'Hingehen'**
+  String get ermittlung_plan_geh;
+
   /// No description provided for @ermittlung_wohin.
   ///
   /// In de, this message translates to:

@@ -102,6 +102,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     return z == null ? null : daten.kanon.graph.raumAn(z.$1, z.$2)?.id;
   }
 
+  /// Wo man steht, in Kacheln: für den Grundriss.
+  Offset get wo => Offset(detektivX, detektivY);
+
   String? get raumHier => daten.kanon.graph.raumAn(detektivX, detektivY)?.id;
 
   /// Kommt man hinein? Nicht, solange alle Türen dorthin verschlossen sind.

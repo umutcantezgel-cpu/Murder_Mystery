@@ -7501,6 +7501,15 @@ class LEn extends L {
   }
 
   @override
+  String get ermittlung_plan => 'Floor plan';
+
+  @override
+  String get ermittlung_plan_hier => 'You are here';
+
+  @override
+  String get ermittlung_plan_geh => 'Go there';
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override

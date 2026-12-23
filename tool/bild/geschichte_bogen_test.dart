@@ -233,10 +233,34 @@ void main() {
       await bild('bericht', vor('ravensmoor_01', (_) => BerichtFenster(stand: stand('ravensmoor_01'), onRichtig: () {}, onZu: () {})));
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
       await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, onWeiter: () {}, onZurueck: () {})));
-      await bild('orte', vor('siegel_03', (_) => OrteFenster(onZu: () {}, onGeh: (_) {}, raeume: [
-            for (final (i, r) in kapitel['siegel_03']!.daten.kanon.graph.raeume.values.indexed)
-              (id: r.id, name: r.anzeigename, hier: i == 0, leute: [if (i.isEven) for (final g in siegel.gespraeche.skip(i ~/ 2).take(1)) sprecher('siegel_03', g.person)!], wege: const [], offen: i % 3 == 1),
-          ])));
+      for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
+        final graph = kapitel[id]!.daten.kanon.graph;
+        final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();
+        final orte = graph.orte.values.where((o) => graph.raeume[o.raum] != null).toList();
+        final leute = [for (final (i, w) in wer.take(7).indexed) (wer: w, raum: orte[(i * 5) % orte.length].raum, ort: Offset(orte[(i * 5) % orte.length].x, orte[(i * 5) % orte.length].y))];
+        final hier = orte.first;
+        await bild('orte_$n', vor(id, (_) => OrteFenster(onZu: () {}, onGeh: (_) {},
+              plan: (
+                graph: graph,
+                ich: (look: wer.last.look, ort: Offset(hier.x, hier.y)),
+                leute: [for (final p in leute) (wer: p.wer, ort: p.ort)],
+                freunde: const [],
+              ),
+              raeume: [
+                for (final (i, r) in graph.raeume.values.indexed)
+                  if (i % 5 != 4 || r.id == hier.raum)
+                    (id: r.id, name: r.anzeigename, hier: r.id == hier.raum, leute: [for (final p in leute) if (p.raum == r.id) p.wer], wege: [for (final p in leute) if (p.raum == r.id) (name: p.wer.name, los: () {})], offen: i % 3 == 1),
+              ],
+            )), vorher: n != 1 ? null : () async {
+          final ziel = graph.raeume.values.where((r) => r.id != hier.raum && leute.any((p) => p.raum == r.id)).first;
+          await t.tap(find.byKey(ValueKey('plan-${ziel.id}')), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 600));
+          await t.tap(find.byKey(const ValueKey('plan-geh')), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 380));
+        });
+      }
       for (final id in kapitel.keys) {
         for (final r in kapitel[id]!.kapitel.raetselVon.values) {
           if (r.art == RaetselArt.handgriff || r.art == RaetselArt.schleichen) continue;

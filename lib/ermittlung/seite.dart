@@ -880,10 +880,14 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final hier = _karte.raumHier;
     final leute = <String, List<Sprecher>>{};
     final offen = <String>{};
+    final orte = <({Sprecher wer, Offset ort})>[];
     _stand.personen.forEach((p, o) {
       final r = _karte.raumVon(o);
       if (r == null) return;
-      if (_sprecher(p) case final wer? when !_k.tot.contains(p)) (leute[r] ??= []).add(wer);
+      if (_sprecher(p) case final wer? when !_k.tot.contains(p)) {
+        (leute[r] ??= []).add(wer);
+        if (_karte.platz(o) case (final x, final y)?) orte.add((wer: wer, ort: Offset(x, y)));
+      }
       if (_stand.hatNeues(p)) offen.add(r);
     });
     // Wer nicht auf die Karte tippen kann, erreicht hier alles; sonst führt ein
@@ -916,6 +920,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         _karte.geheIn(r);
         _zu();
       },
+      plan: (
+        graph: _daten.kanon.graph,
+        ich: (look: _karte.detektivAussehen ?? const LookDef(), ort: _karte.wo),
+        leute: orte,
+        freunde: [
+          for (final m in _runde?.anwesend ?? const <Mitspieler>[])
+            if (m.wo case (final x, final y, _)?) (name: m.name, look: m.look, farbe: rundenFarbe(m.farbe), ort: Offset(x, y)),
+        ],
+      ),
       raeume: [
         // Der Raum, in dem man steht, kommt zuerst.
         for (final r in [..._daten.kanon.graph.raeume.values.where((r) => r.id == hier), ..._daten.kanon.graph.raeume.values.where((r) => r.id != hier)])

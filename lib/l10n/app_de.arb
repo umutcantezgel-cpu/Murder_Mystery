@@ -6910,6 +6910,9 @@
       }
     }
   },
+  "ermittlung_plan": "Grundriss",
+  "ermittlung_plan_hier": "Du bist hier",
+  "ermittlung_plan_geh": "Hingehen",
   "ermittlung_wohin": "Wohin?",
   "ermittlung_entscheidung": "Deine Entscheidung",
   "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",

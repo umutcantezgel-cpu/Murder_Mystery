@@ -11,6 +11,7 @@ import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
 import 'kapitel.dart';
+import 'plan.dart';
 import 'stand.dart';
 import 'vorlegen.dart';
 import 'wand.dart';
@@ -807,17 +808,36 @@ class ZieleFenster extends StatelessWidget {
   }
 }
 
-/// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt.
-class OrteFenster extends StatelessWidget {
-  const OrteFenster({super.key, required this.raeume, required this.onGeh, required this.onZu});
-  final List<({String id, String name, bool hier, List<Sprecher> leute, List<({String name, VoidCallback los})> wege, bool offen})> raeume;
+/// Räume der Karte zum schnellen Wechseln: wer dort ist und ob es noch etwas gibt. Mit [plan] liegt
+/// der Grundriss auf dem Tisch, und die Liste ist der zweite Weg.
+class OrteFenster extends StatefulWidget {
+  const OrteFenster({super.key, required this.raeume, required this.onGeh, required this.onZu, this.plan});
+  final List<OrtEintrag> raeume;
   final void Function(String raum) onGeh;
   final VoidCallback onZu;
+  final PlanDaten? plan;
+
+  @override
+  State<OrteFenster> createState() => _OrteFensterState();
+}
+
+class _OrteFensterState extends State<OrteFenster> {
+  /// Gilt, bis man die App schließt.
+  static bool _liste = false;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    Widget raum(({String id, String name, bool hier, List<Sprecher> leute, List<({String name, VoidCallback los})> wege, bool offen}) r) => Column(
+    final OrteFenster(:raeume, :onGeh, :onZu, :plan) = widget;
+    final mitPlan = plan != null && !MediaQuery.accessibleNavigationOf(context) && MediaQuery.textScalerOf(context).scale(10) <= 15 && MediaQuery.sizeOf(context).height >= 520;
+    final wechsel = !mitPlan ? null : MKnopf(
+      text: _liste ? l.ermittlung_plan : l.ermittlung_liste,
+      art: MKnopfArt.leise,
+      icon: _liste ? Icons.map_outlined : Icons.format_list_bulleted_rounded,
+      onPressed: () => setState(() => _liste = !_liste),
+    );
+    if (mitPlan && !_liste) return PlanFenster(raeume: raeume, daten: plan, onGeh: onGeh, onZu: onZu, wechsel: wechsel);
+    Widget raum(OrtEintrag r) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -847,7 +867,7 @@ class OrteFenster extends StatelessWidget {
           ],
         );
     final breit = MRahmen.doppelseite(context) && raeume.length > 5;
-    return ErmittlungsFenster(titel: l.ermittlung_wohin, onZu: onZu, breite: breit ? 1000 : 620, kinder: [
+    return ErmittlungsFenster(titel: l.ermittlung_wohin, onZu: onZu, oben: wechsel == null ? null : Align(alignment: Alignment.centerLeft, child: wechsel), breite: breit ? 1000 : 620, kinder: [
       if (!breit)
         for (final r in raeume) raum(r)
       else

@@ -7531,6 +7531,15 @@ class LDe extends L {
   }
 
   @override
+  String get ermittlung_plan => 'Grundriss';
+
+  @override
+  String get ermittlung_plan_hier => 'Du bist hier';
+
+  @override
+  String get ermittlung_plan_geh => 'Hingehen';
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override
