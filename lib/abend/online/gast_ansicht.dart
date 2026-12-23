@@ -270,7 +270,7 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
     case 'resuemee':
       return _abschnitt(c, rundenMarke, l.online_phase_resuemee, [if (c.ermittelt) GastResuemeeBogen(kontext: c), ?gastEinflussWirkungen(c), ?_funde(c)]);
     case 'anklage' when c.ermittelt:
-      return _abschnitt(c, marke, l.online_phase_anklage, [GastAnklage(kontext: c), ?_funde(c)]);
+      return _abschnitt(c, marke, l.online_phase_anklage, [GastAnklage(kontext: c), ?_funde(c, eigenesNotizbuch: true)]);
     case 'anklage':
       return _abschnitt(c, marke, l.online_phase_anklage, [if (c.dossier != null) gastHinweis(Ersthinweis.gastAnklage), ..._anklage(c)]);
     case 'finale':
@@ -902,9 +902,10 @@ Widget? _notizbuch(GastKontext c) {
 
 /// Alle Funde zum Mitgrübeln: am breiten Bildschirm die Pinnwand mit den
 /// Verdächtigen, sonst das Notizbuch.
-Widget? _funde(GastKontext c) {
+/// Liegt das [eigenesNotizbuch] schon auf der Seite, kommt nur die Pinnwand dazu.
+Widget? _funde(GastKontext c, {bool eigenesNotizbuch = false}) {
   final daten = c.daten;
-  if (daten == null) return _notizbuch(c);
+  if (daten == null) return eigenesNotizbuch ? null : _notizbuch(c);
   final inhalt = PinnwandInhalt(
     daten: daten,
     look: (p) => c.aussehen(p)!,
@@ -912,8 +913,8 @@ Widget? _funde(GastKontext c) {
     funde: {for (final f in jMap(c.v['notizbuch']).entries) f.key: jTexte(f.value)},
     gewaehlt: {for (final g in jMap(c.v['gewaehlt']).entries) g.key: jText(g.value)},
   );
-  if (!Pinnwand.zeigt(c.context, inhalt)) return _notizbuch(c);
-  final ausgepackt = gastAusgepackt(c);
+  if (!Pinnwand.zeigt(c.context, inhalt)) return eigenesNotizbuch ? null : _notizbuch(c);
+  final ausgepackt = eigenesNotizbuch ? null : gastAusgepackt(c);
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     mainAxisSize: MainAxisSize.min,

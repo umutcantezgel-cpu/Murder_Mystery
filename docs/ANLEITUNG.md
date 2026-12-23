@@ -86,10 +86,20 @@ ganz oben (Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPh
 teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
 gibt sie in jeder Akte.
 
+**Fall des Tages** heißt der Zettel auf dem Schreibtisch, unter **Neuer Abend**. Dahinter liegt ein kurzer Fall für
+eine Person und zwei Minuten: Lies die drei Aussagen und beschuldige, wer lügt. Beim ersten Irrtum gibt es einen
+Hinweis und einen zweiten Versuch. Mit **Fall weitergeben** schickst du den Fall ohne Lösung an andere. Unter **Die
+letzten Tage** holst du bis zu sechs verpasste Fälle nach.
+
 **Ideen für euren Abend** heißt ein Zettel auf der Seite jeder Akte. Dahinter stehen Vorschläge für Essen, Deko,
 Kleidung, Licht und Klang, eine schnelle Fassung für alle mit wenig Zeit und ein Zeitplan ab zwei Wochen vorher. Was
 erledigt ist, hakst du ab; die App merkt es sich je Akte auf diesem Gerät. Unten gibt es alles als PDF. Der Zettel
 verrät nichts über den Fall.
+
+Mit **Einladung schreiben** machst du eine Einladungskarte im Stil der Akte, vom Telegramm bis zur Fahrkarte. Trag
+Zeit, Ort und Kleidung ein, dann verschickst du sie mit **Karte als Bild** oder **Als Nachricht teilen**. Am Rechner
+heißt der zweite Knopf **Als Text kopieren**. Lässt du Zeit und Ort leer, bleiben auf der Karte Linien zum Ausfüllen
+von Hand.
 
 **Prüfen (optional):** Lade `SHA256SUMS.txt` in denselben Ordner und führe `sha256sum -c SHA256SUMS.txt` aus.
 
@@ -177,7 +187,8 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
      Abend mit 15 Minuten und 12 Rollen, ohne Einstimmung ca. 100 Minuten, mit Einstimmung ca. 110.
    - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus, bei „Solo mit Bots“ anfangs an.
      Mit *Stimme probieren* hörst du sie kurz und stellst die Lautstärke ein, bevor es losgeht. In den Runden sagt
-     sie an, wenn noch fünf Minuten bleiben, wenn die letzte läuft und wenn die Zeit um ist.
+     sie an, wenn noch fünf Minuten bleiben, wenn die letzte läuft und wenn die Zeit um ist. Erzählt sie von
+     Donner, Telefon oder einer zufallenden Tür, hört ihr das Geräusch an dieser Stelle.
      Solo sprechen auch die Verdächtigen ihre Aussagen, im Schlosskeller ihre Antworten auf deine Fragen, und in
      den Gesprächen auf der Karte wechseln sich Erzähler und Figur ab. Fehlt zu einem Text die Aufnahme, liest die deutsche Stimme des Geräts. Gibt es
      auch die nicht, bleibt der Text auf dem Bildschirm.

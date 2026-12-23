@@ -85,7 +85,8 @@ class FigurRig {
     if (!ghost && a.gewand.zier.contains(Zier.stola)) _stola(c, p);
     _kopf(c, p);
     // Beim Schluck liegt die Tasse vor dem Gesicht: den Arm noch einmal darüber.
-    if (p.schluck > 0.35 && p.grad > 0.4) {
+    // Die Lupe im Jubel hält er neben den Hut.
+    if ((p.schluck > 0.35 || p.taetigkeit == Taetigkeit.jubel) && p.grad > 0.4) {
       final gestenSeite = p.profil ? p.nahSeite : (p.seite >= 0 ? 1.0 : -1.0);
       _arm(c, p, gestenSeite, hinten: false);
     }
@@ -198,7 +199,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel }
 
 /// Frisuren des Rigs (aus dem Aussehen abgeleitet).
 enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
@@ -263,7 +264,9 @@ class _Pose {
         ? (0.75 + 0.25 * math.sin(tz * 15)) * this.grad
         : (math.sin(tz * 11.3) * 0.6 + math.sin(tz * 6.7 + 1) * 0.5).clamp(0.0, 1.0) * (math.sin(tz * 1.9 + 0.6) > -0.75 ? redet : 0.0);
     // Am höchsten, wenn die Beine aneinander vorbeigehen, am tiefsten im weiten Schritt.
-    wippen = math.cos(walk).abs() * 1.5 * move + math.sin(tz * 15).abs() * 0.55 * lachen;
+    wippen = math.cos(walk).abs() * 1.5 * move +
+        math.sin(tz * 15).abs() * 0.55 * lachen +
+        (taetigkeit == Taetigkeit.jubel ? math.sin(tz * 7).abs() * 1.5 * this.grad : 0);
     wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
     final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;

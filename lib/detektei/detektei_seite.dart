@@ -12,6 +12,7 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/kammer_laden.dart' show hatKammerspiel;
 import '../stil/stil.dart';
+import '../tagesfall/tagesfall_zettel.dart';
 import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'dienstausweis.dart';
@@ -97,6 +98,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         MKnopf(text: l.detektei_beitreten, art: MKnopfArt.zweit, breit: true, onPressed: () => context.go(Routes.beitreten)),
         const SizedBox(height: MMass.s8),
         Text(l.detektei_beitreten_hinweis, style: t.leise.copyWith(fontSize: 13)),
+        const TagesfallZettel(),
       ],
     );
     final kopf = <Widget>[

@@ -20,15 +20,16 @@ class FerneLaute {
     'atmo_regen': ['laden', 'knarz'],
     'atmo_salon': ['knarz', 'schritte', 'tuer'],
     'atmo_zug': ['pfiff', 'weiche', 'knarz'],
-    'atmo_neon': ['auto', 'hund'],
-    'atmo_studio': ['heizung', 'schritte', 'tuer'],
-    'atmo_garten': ['windspiel', 'hund'],
+    // Der Hurrikan dreht auf die Küste zu, die Dünung ist schon da.
+    'atmo_neon': ['auto', 'hund', 'brandung', 'palme'],
+    'atmo_studio': ['heizung', 'schritte', 'tuer', 'seil', 'eis'],
+    'atmo_garten': ['windspiel', 'hund', 'gueterzug'],
     'atmo_wueste': ['kamel'],
     'atmo_morgen': ['hund'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.
-  static const vonDraussen = {'kauz', 'hund', 'auto', 'bahn', 'windspiel', 'kamel', 'laden'};
+  static const vonDraussen = {'kauz', 'hund', 'auto', 'bahn', 'windspiel', 'kamel', 'laden', 'gueterzug', 'brandung', 'palme', 'seil', 'eis'};
 
   /// Bis zum nächsten Laut: eine halbe bis anderthalb Minuten.
   Duration pause() => Duration(milliseconds: 32000 + _zufall.nextInt(58000));

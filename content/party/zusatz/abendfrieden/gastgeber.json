@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Aushang",
+  "text": "Der Kleingartenverein lädt zum Sommerfest. Es gibt Lampions, Kartoffelsalat und zehn Minuten angeordnete Stille. Die Hecken darf man bewundern, aber nicht berühren. Gute Laune ist laut Satzung Pflicht.",
+  "satz": "Bitte pünktlich. Es wird aufgeschrieben."
+ }
 }

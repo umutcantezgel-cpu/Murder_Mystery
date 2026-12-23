@@ -157,7 +157,7 @@ class StaticScene {
   /// (0 lässt sie als Pictures, etwa für den Druck).
   factory StaticScene.build(ScenarioDef s, {double resolution = 1.6, double bogenAufloesung = 2.0}) {
     final pal = ScenePalette.fromTheme(s.theme);
-    final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather, schnee: s.theme.verschneit), PropPainter(pal, weather: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop));
+    final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop), PropPainter(pal, weather: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop));
     scene._build(resolution);
     if (bogenAufloesung > 0) scene._backeBoegen(bogenAufloesung);
     return scene;
@@ -178,6 +178,13 @@ class StaticScene {
   bool _isDoor(int x, int y) {
     final c = map.charAt(x, y);
     return c == TileChar.door || c == TileChar.lockedDoor;
+  }
+
+  /// Himmelsrichtungen, in denen die Wand bei ([x], [y]) weitergeht, siehe
+  /// [WallInfo.nachbarn].
+  int _mauerzug(int x, int y) {
+    bool da(int a, int b) => _isWall(a, b) || _isDoor(a, b);
+    return (da(x, y - 1) ? 1 : 0) + (da(x - 1, y) ? 2 : 0) + (da(x, y + 1) ? 4 : 0) + (da(x + 1, y) ? 8 : 0);
   }
 
   void _build(double resolution) {
@@ -223,6 +230,7 @@ class StaticScene {
             hofmauer: _hofmauer(x, y),
             girlande: tall && _festlich(x, y),
             zinnen: _zinnen(x, y, tall: tall),
+            nachbarn: _mauerzug(x, y),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,

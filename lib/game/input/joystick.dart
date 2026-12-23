@@ -90,21 +90,40 @@ class JoystickPainter extends CustomPainter {
       }
       return;
     }
+    // Aktiv: ein Kompass aus Messing, der Knauf folgt dem Daumen.
     final o = joy.origin;
-    canvas.drawCircle(o, JoystickState.radius + 6, Paint()..color = const Color(0x33000000));
-    canvas.drawCircle(o, JoystickState.radius, Paint()
-      ..color = const Color(0x55FFFFFF)
+    const r = JoystickState.radius;
+    canvas.drawCircle(o, r + 6, Paint()..color = const Color(0x4D0E0A12));
+    canvas.drawCircle(o, r, Paint()
+      ..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xCCFFEDB8), Color(0xB3D9A441), Color(0x998A5A1C)])
+          .createShader(Rect.fromCircle(center: o, radius: r))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2);
+      ..strokeWidth = 2.2);
+    final richtung = joy.vector;
+    for (var i = 0; i < 8; i++) {
+      final a = i * math.pi / 4;
+      final d = Offset(math.cos(a), math.sin(a));
+      // Der Strich in Laufrichtung leuchtet auf.
+      final nah = richtung == Offset.zero ? 0.0 : math.max(0.0, (d.dx * richtung.dx + d.dy * richtung.dy) / richtung.distance);
+      final hell = math.pow(nah, 8).toDouble();
+      canvas.drawLine(o + d * (r - (i.isEven ? 11 : 8)), o + d * (r - 4), Paint()
+        ..color = Color.lerp(const Color(0x66FFEDB8), const Color(0xFFFFF4D6), hell)!
+        ..strokeWidth = (i.isEven ? 2.2 : 1.4) + hell
+        ..strokeCap = StrokeCap.round);
+    }
     final k = o + joy.knob;
-    canvas.drawCircle(k, 26, Paint()..color = const Color(0x66000000));
+    canvas.drawCircle(k.translate(0, 2.5), 25, Paint()..color = const Color(0x80000000));
     canvas.drawCircle(k, 24, Paint()
-      ..shader = RadialGradient(colors: [Color.lerp(accent, const Color(0xFFFFFFFF), 0.35)!.withValues(alpha: 0.85), accent.withValues(alpha: 0.6)])
-          .createShader(Rect.fromCircle(center: k.translate(-6, -6), radius: 30)));
-    canvas.drawCircle(k, 24, Paint()
-      ..color = const Color(0x88FFFFFF)
+      ..shader = RadialGradient(center: const Alignment(-0.35, -0.45), radius: 1.1, colors: [const Color(0xFFFFE9AE), Color.lerp(const Color(0xFFD9A441), accent, 0.25)!, const Color(0xFF7A4E17)], stops: const [0, 0.5, 1])
+          .createShader(Rect.fromCircle(center: k, radius: 24)));
+    canvas.drawCircle(k, 17, Paint()
+      ..color = const Color(0x4D5A3910)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5);
+      ..strokeWidth = 1.6);
+    canvas.drawCircle(k, 23.2, Paint()
+      ..color = const Color(0xCC2A1A0A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4);
   }
 
   @override

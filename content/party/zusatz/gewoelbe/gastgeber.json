@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Geburtstagskarte",
+  "text": "Gefeiert wird auf einer Burg im Harz, im Gewölbe unter dem Turm. Der Kamin brennt, der Kessel blubbert, und der Weg nach oben ist glatt. Falls das Licht ausgeht, bleib einfach ruhig sitzen.",
+  "satz": "Gute Nerven sind Geschenk genug."
+ }
 }

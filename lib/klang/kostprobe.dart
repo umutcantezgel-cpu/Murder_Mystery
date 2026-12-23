@@ -17,7 +17,7 @@ import 'regie.dart';
 const Map<String, List<String>> kostproben = {
   'schlosskeller': ['intro.start', '0.6', 'tuer', 'intro.ausfall', '1', 'gespraech.enes.damir_erstes.a', 'gespraech.enes.damir_erstes.vertraut', '0.6', 'gespraech.meryem.hana_erstes.vertraut'],
   'gewoelbe': ['intro.start', '1', 'gespraech.dino.dino_erstes.a', 'gespraech.zofia.zofia_erstes.vertraut'],
-  'ravensmoor': ['donner', 'intro.start', '0.8', 'donner', '1', 'gespraech.gaertner.silas_erstes.a', '0.4', 'gespraech.zofe.tilly_erstes.a', 'gespraech.zofe.tilly_erstes.vertraut', '0.5', 'gespraech.anwalt.crane_erstes.vertraut'],
+  'ravensmoor': ['donner', 'intro.start', '1', 'gespraech.gaertner.silas_erstes.a', '0.4', 'gespraech.zofe.tilly_erstes.a', 'gespraech.zofe.tilly_erstes.vertraut', '0.5', 'gespraech.anwalt.crane_erstes.vertraut'],
   'nachtexpress': ['intro.start', '1', 'gespraech.conductor.huber_erstes.a', 'gespraech.conductor.huber_erstes.vertraut'],
   'blue_palm': ['donner', 'intro.start', '1', 'telefon', '1.2', 'gespraech.toby.toby_erstes.a', 'gespraech.toby.toby_erstes.vertraut', '0.5', 'gespraech.gus.gus_erstes.a'],
   'sendeschluss': ['intro.start', '0.5', 'intro.leiche', '1', 'klopfen', '0.5', 'gespraech.poldi.poldi_erstes.a', 'gespraech.hedda.hedda_erstes.a', 'gespraech.hedda.hedda_erstes.vertraut'],

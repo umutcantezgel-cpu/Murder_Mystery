@@ -245,7 +245,11 @@ extension _Kopf on FigurRig {
     // Mund.
     final mb = (a.weiblich ? 1.75 : 2.0) * (0.5 + 0.5 * f);
     final ruhig = p.befragen ? 0.9 : const [0.55, 0.3, 0.1][ernst];
-    final laecheln = p.taetigkeit == Taetigkeit.zuhoeren ? ruhig + (0.9 - ruhig) * p.grad : ruhig;
+    final laecheln = switch (p.taetigkeit) {
+      Taetigkeit.zuhoeren => ruhig + (0.9 - ruhig) * p.grad,
+      Taetigkeit.jubel => ruhig + (1.3 - ruhig) * p.grad,
+      _ => ruhig,
+    };
     if (p.mundAuf > 0.12) {
       _offenerMund(c, p, mx, my, mb);
     } else if (a.weiblich) {

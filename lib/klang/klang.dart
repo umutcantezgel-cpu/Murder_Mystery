@@ -566,9 +566,11 @@ class Klang {
       final ende = quelle.allInstancesFinished.first;
       final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
       s.setProtectVoice(h, true);
+      _szeneBeginnen(h, Aufnahmen.instanz.einsaetze(datei));
       await ende;
       if (nummer != _aufnahmeNummer) return false;
       _aufnahmeGriff = null;
+      _szeneEnden();
       return true;
     } catch (e) {
       debugPrint('Aufnahme $datei fehlt: $e');
@@ -594,9 +596,74 @@ class Klang {
   /// Bricht die laufende Aufnahme ab, weich in einem Atemzug.
   void aufnahmeStopp() {
     _aufnahmeNummer++;
+    _szeneEnden();
     final h = _aufnahmeGriff;
     _aufnahmeGriff = null;
     if (h != null) _ausblenden(h, const Duration(milliseconds: 160));
+  }
+
+  // --- Geräusche in vorgelesenen Szenen --------------------------------------------------------
+
+  Timer? _szene, _szeneHalt;
+  bool _szeneDunkel = false;
+
+  /// Lässt zur laufenden Aufnahme [h] ihre Geräusche fallen: „Dann klopft
+  /// jemand am Gewächshaus“, und es klopft. Es zählt die Stelle in der
+  /// Aufnahme, nicht die Uhr; steht sie still, warten auch die Geräusche.
+  void _szeneBeginnen(SoundHandle h, List<Einsatz> folge) {
+    if (folge.isEmpty || effekte <= 0) return;
+    for (final e in folge) {
+      if (_szenenDatei(e.klang) case final datei?) unawaited(_hole(datei));
+    }
+    var n = 0;
+    _szene = Timer.periodic(const Duration(milliseconds: 40), (uhr) {
+      if (_verborgen || _szeneHalt != null) return;
+      _versuche((s) {
+        final e = folge[n];
+        if (s.getPosition(h).inMilliseconds < e.ms) return;
+        if (++n == folge.length) uhr.cancel();
+        _einsatz(e);
+        if (e.halt == 0) return;
+        s.setPause(h, true);
+        _szeneHalt = Timer(Duration(milliseconds: e.halt), () {
+          _szeneHalt = null;
+          if (_aufnahmeGriff == h && !_verborgen) _versuche((s) => s.setPause(h, false));
+        });
+      });
+    });
+  }
+
+  void _szeneEnden() {
+    _szene?.cancel();
+    _szeneHalt?.cancel();
+    _szene = _szeneHalt = null;
+    if (_szeneDunkel) musikWeichen(1, const Duration(milliseconds: 2500));
+    _szeneDunkel = false;
+  }
+
+  /// Datei unter `musik/`, wenn [klang] nicht zu den Geräuschen der App gehört.
+  String? _szenenDatei(String klang) => klang.startsWith('fern_') ? '${klang}1' : (klang.startsWith('szene_') ? klang : null);
+
+  void _einsatz(Einsatz e) {
+    if (protokoll) debugPrint('KLANG einsatz=${e.klang}');
+    // Das Licht geht aus: Die Musik verstummt fast, bis der Text zu Ende ist.
+    if (e.klang == 'dunkel') {
+      _szeneDunkel = true;
+      return musikWeichen(0.12, const Duration(milliseconds: 150));
+    }
+    fuehle(e.klang);
+    if (_szenenDatei(e.klang) case final datei?) {
+      final pegel = e.laut * effekte * (e.klang.startsWith('fern_') ? 2.2 : 1);
+      unawaited(_hole(datei).then((q) {
+        if (q != null && an.value) _versuche((s) => s.play(q, volume: pegel));
+      }));
+      return;
+    }
+    final fassungen = _geraeusche[e.klang];
+    if (fassungen == null || fassungen.isEmpty) return;
+    for (var i = 0; i < e.mal; i++) {
+      Timer(Duration(milliseconds: 430 * i), () => _versuche((s) => s.play(fassungen[i % fassungen.length], volume: (e.laut * effekte).clamp(0.0, 1.0))));
+    }
   }
 
   // --- Einsätze --------------------------------------------------------------------------------

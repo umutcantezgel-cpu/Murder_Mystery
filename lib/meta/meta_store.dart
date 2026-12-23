@@ -214,6 +214,8 @@ class MetaStore extends ChangeNotifier {
 
   // Zeitplan vor dem Abend je Akte (lib/detektei/gastgeber_seite.dart): erledigte Schritte.
   final Map<String, Set<String>> _vorbereitet = {};
+  final Map<String, Map<String, String>> _einladungen = {};
+  final Map<String, ({String fall, int ergebnis})> _tagesfaelle = {};
 
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
@@ -278,6 +280,26 @@ class MetaStore extends ChangeNotifier {
 
   /// Erledigte Schritte im Zeitplan der Akte [akte].
   Set<String> vorbereitet(String akte) => Set.unmodifiable(_vorbereitet[akte] ?? const <String>{});
+
+  /// Wie der Fall des Tages [tag] (`2027-01-31`) ausging: 2 sofort gelöst, 1 mit Hinweis, 0 entwischt.
+  ({String fall, int ergebnis})? tagesfall(String tag) => _tagesfaelle[tag];
+
+  /// Tage in Folge mit gelöstem Fall des Tages, bis [heute]. Ist der heutige noch offen, zählt sie bis gestern.
+  int tagesserie(DateTime heute) {
+    bool geloest(int vor) => (_tagesfaelle[_tagKennung(heute, vor)]?.ergebnis ?? 0) > 0;
+    final ab = _tagesfaelle.containsKey(_tagKennung(heute, 0)) ? 0 : 1;
+    var n = 0;
+    while (geloest(ab + n)) {
+      n++;
+    }
+    return n;
+  }
+
+  static String _tagKennung(DateTime heute, int vor) =>
+      DateTime.utc(heute.year, heute.month, heute.day).subtract(Duration(days: vor)).toIso8601String().substring(0, 10);
+
+  /// Was auf der Einladungskarte der Akte [akte] steht (`wann`, `wo`, `kleidung`, `dazu`).
+  Map<String, String> einladung(String akte) => Map.unmodifiable(_einladungen[akte] ?? const <String, String>{});
 
   /// Zeigt der nächste Abend Hinweise für Neulinge? Am Anfang ja, nach dem ersten gebuchten Abend nicht mehr.
   bool get hinweiseAn => _hinweiseAn;
@@ -346,6 +368,20 @@ class MetaStore extends ChangeNotifier {
     if (_druckCodes[akte] == code) return;
     _druckCodes[akte] = code;
     _put('druckcodes', jsonEncode(_druckCodes));
+  }
+
+  /// Hält fest, wie der Fall [fall] des Tages [tag] ausging. Der erste Versuch zählt.
+  void setzeTagesfall(String tag, String fall, int ergebnis) {
+    if (_tagesfaelle.containsKey(tag)) return;
+    _tagesfaelle[tag] = (fall: fall, ergebnis: ergebnis);
+    _put('tagesfaelle', jsonEncode({for (final e in _tagesfaelle.entries) e.key: [e.value.fall, e.value.ergebnis]}));
+    notifyListeners();
+  }
+
+  /// Merkt sich die Felder der Einladungskarte, ohne zu melden: Nur ihre Seite zeigt sie.
+  void setzeEinladung(String akte, Map<String, String> felder) {
+    _einladungen[akte] = {...felder};
+    _put('einladungen', jsonEncode(_einladungen));
   }
 
   /// Hakt einen Schritt im Zeitplan der Akte [akte] ab oder nimmt den Haken weg.
@@ -656,6 +692,8 @@ class MetaStore extends ChangeNotifier {
     _leseHinweise();
     _leseDruckCodes();
     _leseVorbereitung();
+    _leseEinladungen();
+    _leseTagesfaelle();
     try {
       final n = _get('name');
       _name = (n == null || n.isEmpty) ? null : n;
@@ -796,6 +834,31 @@ class MetaStore extends ChangeNotifier {
       _druckCodes.addAll((jsonDecode(raw) as Map).cast<String, String>());
     } catch (e) {
       debugPrint('Meta: Druckmappen nicht lesbar ($e)');
+    }
+  }
+
+  void _leseTagesfaelle() {
+    try {
+      final raw = _get('tagesfaelle');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        final [fall as String, ergebnis as int] = e.value as List;
+        _tagesfaelle[e.key as String] = (fall: fall, ergebnis: ergebnis);
+      }
+    } catch (e) {
+      debugPrint('Meta: Tagesfälle nicht lesbar ($e)');
+    }
+  }
+
+  void _leseEinladungen() {
+    try {
+      final raw = _get('einladungen');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        _einladungen[e.key as String] = (e.value as Map).cast<String, String>();
+      }
+    } catch (e) {
+      debugPrint('Meta: Einladungen nicht lesbar ($e)');
     }
   }
 

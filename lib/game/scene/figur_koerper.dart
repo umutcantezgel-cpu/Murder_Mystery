@@ -237,7 +237,7 @@ extension _Koerper on FigurRig {
     // Falten in der Armbeuge.
     c.drawLine(ell.translate(-dick * 0.3, 0.5), ell.translate(dick * 0.2, -0.4), _linie(withAlpha(shade(stoff, -0.5), 0.5), 0.55));
     _zierArm(c, p, seite, ell, hand, dick);
-    if (p.suchen && seite == gestenSeite && !hinten) _lupe(c, handPunkt, p);
+    if ((p.suchen || p.taetigkeit == Taetigkeit.jubel && p.grad > 0.4) && seite == gestenSeite && !hinten) _lupe(c, handPunkt, p);
     if (g.last case final last? when seite == -gestenSeite && (ziel == null || p.grad < 0.15)) _last(c, p, last, handPunkt);
     if (ziel != null && p.grad > 0.4) _requisit(c, p, seite, gestenSeite, handPunkt, hand - unterarmRichtung * 1.4);
   }
@@ -283,6 +283,10 @@ extension _Koerper on FigurRig {
       case Taetigkeit.lachen:
         // Eine Hand geht an den Bauch.
         return seite == gestenSeite ? Offset(seite * 0.6 + vor * 0.8, brust + 5.0) : null;
+      case Taetigkeit.jubel:
+        // Die Lupe hoch neben den Hut, die andere Hand in die Hüfte.
+        if (seite == gestenSeite) return Offset(p.profil ? p.vorX * 9.5 : seite * 12.5, p.kopfY + 1.5 + math.sin(p.tz * 7) * 1.2);
+        return p.profil ? Offset(-p.vorX * 1.5, p.hueftY - 1.5) : Offset(seite * p.schulterBreite * 0.95, p.hueftY - 2.5);
       case Taetigkeit.uhr:
         // Handgelenk vor die Brust, der Blick geht hinunter.
         return seite == halte ? Offset(seite * 1.6 + vor, brust) : null;

@@ -39,7 +39,7 @@ void main() {
         for (final f in [...(figuren['figuren'] as List).cast<Map>(), figuren['opfer'] as Map])
           for (final wort in (f['name'] as String).split(' ')) if (wort.length > 3 && wort != 'Herr' && wort != 'Frau') wort,
       ];
-      for (final (ort, text) in [('einleitung', z.einleitung), for (final e in z.teile.entries) for (final p in e.value) (e.key, '${p.name}. ${p.text}')]) {
+      for (final (ort, text) in [('einleitung', z.einleitung), for (final e in z.teile.entries) for (final p in e.value) (e.key, '${p.name}. ${p.text}'), ('einladung', '${z.einladung!.text} ${z.einladung!.schluss}')]) {
         for (final b in pruefer.pruefe(TextQuelle(ort: '$akte $ort', text: text, vorlesen: false))) {
           befunde.add('$akte $ort: ${b.regel} „${b.auszug}“');
         }

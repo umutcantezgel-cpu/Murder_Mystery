@@ -6262,7 +6262,7 @@ abstract class L {
   /// Untertitel für Geräusche, kurz, ohne Punkt
   ///
   /// In de, this message translates to:
-  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} other{}}'**
+  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} other{}}'**
   String klangtext(String name);
 
   /// Einrichtung: Abschnitt Erzähltiefe
@@ -9948,6 +9948,264 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Alles als Blatt zum Ausdrucken'**
   String get gastgeber_drucken;
+
+  /// Seite einer Akte: Überschrift und Dateiname der Einladungskarte
+  ///
+  /// In de, this message translates to:
+  /// **'Einladungskarte'**
+  String get gastkarte_titel;
+
+  /// Einladungskarte: Erklärung über den Feldern
+  ///
+  /// In de, this message translates to:
+  /// **'Trag ein, wann und wo ihr euch trefft. Die Karte füllt sich gleich mit und verrät nichts über den Fall.'**
+  String get gastkarte_hinweis;
+
+  /// Einladungskarte: Feld und Zeile für Tag und Uhrzeit
+  ///
+  /// In de, this message translates to:
+  /// **'Wann'**
+  String get gastkarte_wann;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Wann“
+  ///
+  /// In de, this message translates to:
+  /// **'Samstag, 19 Uhr'**
+  String get gastkarte_wann_beispiel;
+
+  /// Einladungskarte: Feld und Zeile für den Ort
+  ///
+  /// In de, this message translates to:
+  /// **'Wo'**
+  String get gastkarte_wo;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Wo“
+  ///
+  /// In de, this message translates to:
+  /// **'Bei mir im Wohnzimmer'**
+  String get gastkarte_wo_beispiel;
+
+  /// Einladungskarte: Feld und Zeile für die Kleidung
+  ///
+  /// In de, this message translates to:
+  /// **'Kleidung'**
+  String get gastkarte_kleidung;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Kleidung“
+  ///
+  /// In de, this message translates to:
+  /// **'Komm, wie du magst'**
+  String get gastkarte_kleidung_beispiel;
+
+  /// Einladungskarte: freies Feld für einen eigenen Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Noch etwas'**
+  String get gastkarte_dazu;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Noch etwas“
+  ///
+  /// In de, this message translates to:
+  /// **'Bring Hunger mit!'**
+  String get gastkarte_dazu_beispiel;
+
+  /// Einladungskarte: Fußzeile und Schluss der Nachricht, erklärt den Gästen den Abend
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Krimi-Abend mit Mordakte: Wir lösen zusammen einen Fall. Jeder spielt eine Rolle, Vorwissen brauchst du nicht.'**
+  String get gastkarte_worum;
+
+  /// Einladungskarte: Knopf, der die Karte als Bild erzeugt
+  ///
+  /// In de, this message translates to:
+  /// **'Karte als Bild'**
+  String get gastkarte_bild;
+
+  /// Einladungskarte: Knopf, der die Einladung als Text über das Teilen des Systems verschickt
+  ///
+  /// In de, this message translates to:
+  /// **'Als Nachricht teilen'**
+  String get gastkarte_nachricht;
+
+  /// Einladungskarte am Rechner: Knopf, der die Einladung in die Zwischenablage legt
+  ///
+  /// In de, this message translates to:
+  /// **'Als Text kopieren'**
+  String get gastkarte_kopieren;
+
+  /// Meldung nach „Als Text kopieren“
+  ///
+  /// In de, this message translates to:
+  /// **'Die Einladung liegt in der Zwischenablage.'**
+  String get gastkarte_kopiert;
+
+  /// Bildschirmleser: Name der Vorschau, danach folgt der Text der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschau der Einladungskarte'**
+  String get gastkarte_vorschau;
+
+  /// Knopf auf der Akte-Seite und im Zeitplan, führt zur Einladungskarte
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung schreiben'**
+  String get gastkarte_schreiben;
+
+  /// Betreff der geteilten Einladung
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung: {titel}'**
+  String gastkarte_betreff(String titel);
+
+  /// Überschrift: ein kurzer Fall für jeden Tag
+  ///
+  /// In de, this message translates to:
+  /// **'Fall des Tages'**
+  String get tagesfall_titel;
+
+  /// Zettel auf dem Schreibtisch: was der Fall des Tages ist
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Minuten, drei Aussagen, eine Lüge.'**
+  String get tagesfall_zettel;
+
+  /// Knopf auf dem Schreibtisch, führt zum heutigen Fall
+  ///
+  /// In de, this message translates to:
+  /// **'Fall lösen'**
+  String get tagesfall_loesen;
+
+  /// Knopf auf dem Schreibtisch, wenn der heutige Fall schon gespielt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal ansehen'**
+  String get tagesfall_ansehen;
+
+  /// Fall des Tages: Erklärung unter der Frage
+  ///
+  /// In de, this message translates to:
+  /// **'Lies genau und tippe auf eine Person. Du hast zwei Versuche.'**
+  String get tagesfall_anleitung;
+
+  /// Fall des Tages: ausgegrauter Knopf, solange niemand gewählt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle eine Person'**
+  String get tagesfall_waehlen;
+
+  /// Stempel auf der Person, die man zu Unrecht beschuldigt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Ehrlich'**
+  String get tagesfall_ehrlich;
+
+  /// Stempel auf der gesuchten Person nach der Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'Überführt'**
+  String get tagesfall_ueberfuehrt;
+
+  /// Ergebnis: im ersten Versuch gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Sofort durchschaut!'**
+  String get tagesfall_sofort;
+
+  /// Ergebnis: im zweiten Versuch gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Hinweis gelöst.'**
+  String get tagesfall_mit_hinweis;
+
+  /// Ergebnis: zwei Mal falsch
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal entwischt.'**
+  String get tagesfall_entwischt;
+
+  /// Fall des Tages: nach der Auflösung
+  ///
+  /// In de, this message translates to:
+  /// **'Um Mitternacht kommt der nächste Fall.'**
+  String get tagesfall_morgen;
+
+  /// Überschrift über den Fällen der letzten Tage
+  ///
+  /// In de, this message translates to:
+  /// **'Die letzten Tage'**
+  String get tagesfall_rueckblick;
+
+  /// Fall eines früheren Tages, der noch nicht gespielt ist
+  ///
+  /// In de, this message translates to:
+  /// **'noch offen'**
+  String get tagesfall_offen;
+
+  /// Knopf: den Fall ohne Lösung als Nachricht teilen
+  ///
+  /// In de, this message translates to:
+  /// **'Fall weitergeben'**
+  String get tagesfall_teilen;
+
+  /// Knopf am Rechner: den Fall ohne Lösung in die Zwischenablage legen
+  ///
+  /// In de, this message translates to:
+  /// **'Fall als Text kopieren'**
+  String get tagesfall_kopieren;
+
+  /// Meldung nach dem Kopieren
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall liegt in der Zwischenablage, ohne die Lösung.'**
+  String get tagesfall_kopiert;
+
+  /// Schluss der geteilten Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe es sofort durchschaut. Und du?'**
+  String get tagesfall_teilen_sofort;
+
+  /// Schluss der geteilten Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe einen Hinweis gebraucht. Und du?'**
+  String get tagesfall_teilen_hinweis;
+
+  /// Schluss der geteilten Nachricht
+  ///
+  /// In de, this message translates to:
+  /// **'Mir ist die Person entwischt. Kommst du drauf?'**
+  String get tagesfall_teilen_entwischt;
+
+  /// Fall des Tages: Fehler beim Laden
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall lässt sich gerade nicht öffnen.'**
+  String get tagesfall_fehler;
+
+  /// Aussage einer befragten Person in Anführungszeichen
+  ///
+  /// In de, this message translates to:
+  /// **'„{text}“'**
+  String tagesfall_zitat(String text);
+
+  /// Fall des Tages: nach dem ersten falschen Verdacht, danach folgt der Hinweis
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sagt die Wahrheit.'**
+  String tagesfall_irrtum(String name);
+
+  /// Fall des Tages: Knopf mit dem Namen der gewählten Person
+  ///
+  /// In de, this message translates to:
+  /// **'{name} beschuldigen'**
+  String tagesfall_anklagen(String name);
+
+  /// Fall des Tages: Serie gelöster Tage
+  ///
+  /// In de, this message translates to:
+  /// **'{tage, plural, one{1 Tag} other{{tage} Tage}} in Folge gelöst'**
+  String tagesfall_serie(int tage);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

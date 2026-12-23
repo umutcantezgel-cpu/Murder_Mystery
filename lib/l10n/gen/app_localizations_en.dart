@@ -3619,6 +3619,11 @@ class LEn extends L {
       'fern_weiche': 'The train rumbles over a set of points',
       'fern_windspiel': 'Wind chimes ring',
       'fern_kamel': 'A camel complains',
+      'fern_gueterzug': 'A freight train rolls along the embankment',
+      'fern_brandung': 'A wave breaks on the beach',
+      'fern_palme': 'A gust rattles the palm trees',
+      'fern_seil': 'The guy wires on the mast are singing',
+      'fern_eis': 'Ice falls from the mast',
       'other': '',
     });
     return '$_temp0';
@@ -5819,4 +5824,154 @@ class LEn extends L {
 
   @override
   String get gastgeber_drucken => 'Everything as a sheet to print';
+
+  @override
+  String get gastkarte_titel => 'Invitation card';
+
+  @override
+  String get gastkarte_hinweis =>
+      'Fill in when and where you\'re meeting. The card updates as you type and gives nothing away about the case.';
+
+  @override
+  String get gastkarte_wann => 'When';
+
+  @override
+  String get gastkarte_wann_beispiel => 'Saturday, 7 pm';
+
+  @override
+  String get gastkarte_wo => 'Where';
+
+  @override
+  String get gastkarte_wo_beispiel => 'My living room';
+
+  @override
+  String get gastkarte_kleidung => 'Dress code';
+
+  @override
+  String get gastkarte_kleidung_beispiel => 'Come as you are';
+
+  @override
+  String get gastkarte_dazu => 'Anything else';
+
+  @override
+  String get gastkarte_dazu_beispiel => 'Come hungry!';
+
+  @override
+  String get gastkarte_worum =>
+      'A murder mystery evening with Mordakte: we solve a case together. Everyone plays a role, no experience needed.';
+
+  @override
+  String get gastkarte_bild => 'Card as a picture';
+
+  @override
+  String get gastkarte_nachricht => 'Share as a message';
+
+  @override
+  String get gastkarte_kopieren => 'Copy as text';
+
+  @override
+  String get gastkarte_kopiert => 'The invitation is on your clipboard.';
+
+  @override
+  String get gastkarte_vorschau => 'Preview of the invitation card';
+
+  @override
+  String get gastkarte_schreiben => 'Write an invitation';
+
+  @override
+  String gastkarte_betreff(String titel) {
+    return 'Invitation: $titel';
+  }
+
+  @override
+  String get tagesfall_titel => 'Case of the day';
+
+  @override
+  String get tagesfall_zettel => 'Two minutes, three statements, one lie.';
+
+  @override
+  String get tagesfall_loesen => 'Solve the case';
+
+  @override
+  String get tagesfall_ansehen => 'Look at it again';
+
+  @override
+  String get tagesfall_anleitung =>
+      'Read closely and tap a person. You have two tries.';
+
+  @override
+  String get tagesfall_waehlen => 'Choose a person';
+
+  @override
+  String get tagesfall_ehrlich => 'Honest';
+
+  @override
+  String get tagesfall_ueberfuehrt => 'Caught';
+
+  @override
+  String get tagesfall_sofort => 'Saw right through it!';
+
+  @override
+  String get tagesfall_mit_hinweis => 'Solved with a hint.';
+
+  @override
+  String get tagesfall_entwischt => 'Got away this time.';
+
+  @override
+  String get tagesfall_morgen => 'The next case arrives at midnight.';
+
+  @override
+  String get tagesfall_rueckblick => 'The last few days';
+
+  @override
+  String get tagesfall_offen => 'still open';
+
+  @override
+  String get tagesfall_teilen => 'Pass the case on';
+
+  @override
+  String get tagesfall_kopieren => 'Copy the case as text';
+
+  @override
+  String get tagesfall_kopiert =>
+      'The case is on your clipboard, without the solution.';
+
+  @override
+  String get tagesfall_teilen_sofort => 'I saw right through it. Can you?';
+
+  @override
+  String get tagesfall_teilen_hinweis => 'I needed a hint. Do you?';
+
+  @override
+  String get tagesfall_teilen_entwischt =>
+      'The culprit got away from me. Can you do better?';
+
+  @override
+  String get tagesfall_fehler => 'The case can\'t be opened right now.';
+
+  @override
+  String tagesfall_zitat(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String tagesfall_irrtum(String name) {
+    return '$name is telling the truth.';
+  }
+
+  @override
+  String tagesfall_anklagen(String name) {
+    return 'Accuse $name';
+  }
+
+  @override
+  String tagesfall_serie(int tage) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tage,
+      locale: localeName,
+      other: '$tage days',
+      one: '1 day',
+    );
+    return 'Solved $_temp0 in a row';
+  }
 }

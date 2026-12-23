@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../l10n/lookup.dart';
+import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
 import 'aufnahmen.dart';
 import 'klang.dart';
@@ -56,7 +56,8 @@ class _TonprobeKnopfState extends State<TonprobeKnopf> {
         builder: (context, an, _) {
           final datei = Aufnahmen.instanz.ansage('tonprobe');
           if (!an || datei == null) return const SizedBox.shrink();
-          final l = L.of(context);
+          // In der Sprache der Stimme, wie bei den Geräuschen als Text.
+          final l = lookupL(Locale(Aufnahmen.instanz.sprache));
           return Padding(
             padding: const EdgeInsets.only(top: MMass.s8),
             child: Align(
