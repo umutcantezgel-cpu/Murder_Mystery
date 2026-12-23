@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../ui/pfade.dart';
 import 'bild/stift.dart' show MaterialZufall;
 
 /// Wo zwei Schnipsel aneinander liegen.
@@ -46,8 +47,8 @@ class Zerlegung {
     final weg = (quer ? const Offset(-1, 0) : const Offset(0, -1)) * halb * 2;
     final seite = Path()..addPolygon([...k, k.last + weg, k.first + weg], true);
     kanten.add([for (final q in k) if (p.contains(q)) q]);
-    _teile(Path.combine(PathOperation.intersect, p, seite), erste);
-    _teile(Path.combine(PathOperation.difference, p, seite), n - erste);
+    _teile(verschneide(PathOperation.intersect, p, seite), erste);
+    _teile(verschneide(PathOperation.difference, p, seite), n - erste);
   }
 
   /// Eine Kante von [a] nach [e]: gerissen und fransig oder sanft geschnitten.

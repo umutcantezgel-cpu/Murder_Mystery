@@ -9,6 +9,7 @@ import '../../app/theme.dart';
 import '../../game/scene/figur_rig.dart';
 import '../../game/scene/figure_painter.dart' show FigureLook, aussehenAus;
 import '../../game/scene/palette.dart' show luminance, mix, shade;
+import '../pfade.dart';
 
 part 'portrait_fein.dart';
 part 'portrait_haar.dart';

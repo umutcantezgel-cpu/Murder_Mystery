@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../ui/pfade.dart';
 import 'iso_pen.dart';
 import 'kulisse_altstadt.dart';
 import 'palette.dart';
@@ -1071,7 +1072,7 @@ class FloorPainter {
     const gold = Color(0xFFC9A24C), hell = Color(0xFFE6D5AE);
     final innen = r.deflate(0.52);
     c.drawPath(
-      Path.combine(PathOperation.difference, Path()..addRect(r.deflate(0.26)), Path()..addRect(innen)),
+      verschneide(PathOperation.difference, Path()..addRect(r.deflate(0.26)), Path()..addRect(innen)),
       Paint()..color = shade(col, -0.34),
     );
     c.drawRect(innen, Paint()

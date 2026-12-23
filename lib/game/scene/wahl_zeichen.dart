@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../../ui/pfade.dart';
 import '../iso_math.dart';
 import '../szenen_erweiterung.dart' show Handlungsbild;
 import 'palette.dart';
@@ -139,7 +140,7 @@ abstract final class WahlZeichen {
         ..quadraticBezierTo(m.dx - 1.2, m.dy + r + 1.6, m.dx, m.dy + 16)
         ..quadraticBezierTo(m.dx + 1.2, m.dy + r + 1.6, m.dx + 5, m.dy + r * 0.8)
         ..close();
-      form = Path.combine(PathOperation.union, form, zipfel);
+      form = verschneide(PathOperation.union, form, zipfel);
     }
     c.drawPath(form.shift(const Offset(0, 1.2)), Paint()..color = const Color(0x66000000)..style = PaintingStyle.stroke..strokeWidth = 3);
     c.drawPath(form, Paint()..shader = Gradient.linear(m.translate(0, -r), m.translate(0, r), const [_tinteOben, _tinteUnten]));
@@ -194,7 +195,7 @@ abstract final class WahlZeichen {
           ..lineTo(-3.8, 5.6)
           ..lineTo(0.6, 2)
           ..close();
-        c.drawPath(Path.combine(PathOperation.union, blase, zipfel), Paint()..color = farbe);
+        c.drawPath(verschneide(PathOperation.union, blase, zipfel), Paint()..color = farbe);
         final punkt = Paint()..color = _tinteUnten;
         for (final x in const [-2.9, 0.0, 2.9]) {
           c.drawCircle(Offset(x, -1.1), 1.05, punkt);
