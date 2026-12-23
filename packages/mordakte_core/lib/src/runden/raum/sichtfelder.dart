@@ -32,6 +32,8 @@ const raumOeffentlicheSchluessel = <String>{
   'einfluss',
   // Der Tisch zieht die Schlüsse selbst: Das Resümee nennt niemanden (Wert `true`, sonst fehlt der Schlüssel).
   'kombinieren',
+  // Zettel unter dem Tisch (`raum/zettel_modul.dart`): nur ihre Zahl und die Zwischenrufe; wer wem was schrieb, erst ab der Auflösung.
+  'zettel',
 };
 
 /// Schlüssel, die erst ab dem Finale dazukommen dürfen: die Auflösung und der

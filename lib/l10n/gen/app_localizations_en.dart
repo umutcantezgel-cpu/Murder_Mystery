@@ -1969,6 +1969,220 @@ class LEn extends L {
   String get recht_lizenzen => 'Licences';
 
   @override
+  String get app_oeffnen => 'Open in the app';
+
+  @override
+  String get app_oeffnen_frage => 'Already have Mordakte on this device?';
+
+  @override
+  String get sprung_mitspielen => 'Join';
+
+  @override
+  String get sprung_mitspielen_dazu => 'Join with a room code';
+
+  @override
+  String get umzug_titel => 'Transfer progress';
+
+  @override
+  String get umzug_senden_titel => 'Take it from this device';
+
+  @override
+  String get umzug_senden_hinweis =>
+      'Your profile, cards, cases and an evening in progress move to another phone, tablet or PC. Everything stays here as it is.';
+
+  @override
+  String get umzug_senden_knopf => 'Show code';
+
+  @override
+  String get umzug_holen_titel => 'Bring it to this device';
+
+  @override
+  String get umzug_holen_hinweis =>
+      'The other device shows a code. Type it in here.';
+
+  @override
+  String get umzug_holen_knopf => 'Enter code';
+
+  @override
+  String get umzug_vorher_titel => 'Previous progress';
+
+  @override
+  String get umzug_vorher_knopf => 'Bring back';
+
+  @override
+  String umzug_info(String name, String rang, int abende) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: '$abende evenings',
+      one: '1 evening',
+      zero: 'no evenings yet',
+    );
+    return '$name, $rang, $_temp0';
+  }
+
+  @override
+  String get umzug_ohne_name => 'No name';
+
+  @override
+  String get umzug_verbinde => 'Connecting';
+
+  @override
+  String get umzug_code_zeigen =>
+      'Open Mordakte on the other device. In the profile, tap “Transfer progress” and then “Enter code”.';
+
+  @override
+  String get umzug_code_wartet =>
+      'This page waits until the other device gets in touch.';
+
+  @override
+  String get umzug_zahl_frage => 'Does the other device show the same number?';
+
+  @override
+  String get umzug_zahl_hinweis =>
+      'A different number means this is someone else\'s device. Do not send anything.';
+
+  @override
+  String get umzug_zahl_stimmt => 'Yes, send';
+
+  @override
+  String get umzug_zahl_falsch => 'Different number';
+
+  @override
+  String get umzug_sendet => 'Sending your progress';
+
+  @override
+  String get umzug_gesendet_titel => 'Arrived';
+
+  @override
+  String get umzug_gesendet =>
+      'Your progress is now on both devices. Tap “Use it” on the other one. From then on, each device keeps its own count.';
+
+  @override
+  String get umzug_code_eingeben => 'Which code does the other device show?';
+
+  @override
+  String get umzug_code_los => 'Connect';
+
+  @override
+  String get umzug_zahl_zeigen =>
+      'Compare this number with the other device and tap “Yes, send” there.';
+
+  @override
+  String get umzug_holt => 'Your progress is arriving';
+
+  @override
+  String get umzug_angekommen => 'This progress has arrived';
+
+  @override
+  String umzug_ersetzt(String stand) {
+    return 'It replaces the progress on this device: $stand. You can bring it back on this page.';
+  }
+
+  @override
+  String get umzug_uebernehmen => 'Use it';
+
+  @override
+  String get umzug_uebernommen_titel => 'Done';
+
+  @override
+  String get umzug_uebernommen =>
+      'This device now continues with the transferred progress.';
+
+  @override
+  String get umzug_fertig => 'Close';
+
+  @override
+  String get umzug_kein_netz =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get umzug_niemand =>
+      'No device is waiting under this code. Check the code and keep the page open on the other device.';
+
+  @override
+  String get umzug_code_falsch =>
+      'This code does not exist. It has six characters.';
+
+  @override
+  String get umzug_abgebrochen =>
+      'The other device has stopped responding. Try again with a new code.';
+
+  @override
+  String get umzug_unlesbar =>
+      'This progress comes from a newer version. Update the app on this device.';
+
+  @override
+  String get stimmen_titel => 'Story voices';
+
+  @override
+  String get stimmen_hinweis =>
+      'When you open a chapter, the app downloads its voices and those of the next one. If one is missing, your device\'s own voice reads instead.';
+
+  @override
+  String get stimmen_von_selbst => 'Download voices automatically';
+
+  @override
+  String stimmen_stand(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return '$daString of $gesamtString MB downloaded';
+  }
+
+  @override
+  String stimmen_laeuft(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return 'Downloading voices: $daString of $gesamtString MB';
+  }
+
+  @override
+  String get stimmen_fehlen =>
+      'The voices for this chapter are not on your device yet.';
+
+  @override
+  String get stimmen_kein_netz =>
+      'No connection right now. The app will try again shortly.';
+
+  @override
+  String get stimmen_kein_platz =>
+      'There is no space left on your device for the voices.';
+
+  @override
+  String get stimmen_laden => 'Download';
+
+  @override
+  String get stimmen_alle_laden => 'Download all';
+
+  @override
+  String get stimmen_anhalten => 'Pause';
+
+  @override
+  String get stimmen_loeschen => 'Delete from device';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Join an evening with a room code or QR code.';
 
@@ -5977,15 +6191,6 @@ class LEn extends L {
 
   @override
   String get titel_taste => 'Press any key';
-
-  @override
-  String get titel_wer => 'Who?';
-
-  @override
-  String get titel_warum => 'Why?';
-
-  @override
-  String get titel_womit => 'How?';
 
   @override
   String detektei_akte_stand(int abende, int punkte) {

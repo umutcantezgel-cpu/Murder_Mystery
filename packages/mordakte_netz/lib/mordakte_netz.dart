@@ -15,4 +15,5 @@ export 'src/relay_gast.dart';
 export 'src/relay_host.dart';
 export 'src/relay_standard.dart';
 export 'src/umschlag.dart';
+export 'src/umzug.dart';
 export 'src/verbindung.dart';

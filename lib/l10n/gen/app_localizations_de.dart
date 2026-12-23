@@ -1982,6 +1982,220 @@ class LDe extends L {
   String get recht_lizenzen => 'Lizenzen';
 
   @override
+  String get app_oeffnen => 'In der App öffnen';
+
+  @override
+  String get app_oeffnen_frage => 'Mordakte ist schon auf diesem Gerät?';
+
+  @override
+  String get sprung_mitspielen => 'Mitspielen';
+
+  @override
+  String get sprung_mitspielen_dazu => 'Mit Raumcode beitreten';
+
+  @override
+  String get umzug_titel => 'Spielstand übertragen';
+
+  @override
+  String get umzug_senden_titel => 'Von diesem Gerät mitnehmen';
+
+  @override
+  String get umzug_senden_hinweis =>
+      'Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.';
+
+  @override
+  String get umzug_senden_knopf => 'Code zeigen';
+
+  @override
+  String get umzug_holen_titel => 'Auf dieses Gerät holen';
+
+  @override
+  String get umzug_holen_hinweis =>
+      'Das andere Gerät zeigt einen Code. Tippe ihn hier ein.';
+
+  @override
+  String get umzug_holen_knopf => 'Code eingeben';
+
+  @override
+  String get umzug_vorher_titel => 'Vorheriger Spielstand';
+
+  @override
+  String get umzug_vorher_knopf => 'Zurückholen';
+
+  @override
+  String umzug_info(String name, String rang, int abende) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: '$abende Abende',
+      one: '1 Abend',
+      zero: 'noch kein Abend',
+    );
+    return '$name, $rang, $_temp0';
+  }
+
+  @override
+  String get umzug_ohne_name => 'Ohne Namen';
+
+  @override
+  String get umzug_verbinde => 'Verbindung wird aufgebaut';
+
+  @override
+  String get umzug_code_zeigen =>
+      'Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.';
+
+  @override
+  String get umzug_code_wartet =>
+      'Diese Seite wartet, bis sich das andere Gerät meldet.';
+
+  @override
+  String get umzug_zahl_frage => 'Zeigt das andere Gerät dieselbe Zahl?';
+
+  @override
+  String get umzug_zahl_hinweis =>
+      'Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.';
+
+  @override
+  String get umzug_zahl_stimmt => 'Ja, senden';
+
+  @override
+  String get umzug_zahl_falsch => 'Andere Zahl';
+
+  @override
+  String get umzug_sendet => 'Der Spielstand wird gesendet';
+
+  @override
+  String get umzug_gesendet_titel => 'Angekommen';
+
+  @override
+  String get umzug_gesendet =>
+      'Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.';
+
+  @override
+  String get umzug_code_eingeben => 'Welchen Code zeigt das andere Gerät?';
+
+  @override
+  String get umzug_code_los => 'Verbinden';
+
+  @override
+  String get umzug_zahl_zeigen =>
+      'Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.';
+
+  @override
+  String get umzug_holt => 'Der Spielstand kommt an';
+
+  @override
+  String get umzug_angekommen => 'Dieser Spielstand ist da';
+
+  @override
+  String umzug_ersetzt(String stand) {
+    return 'Er ersetzt den Spielstand auf diesem Gerät: $stand. Du kannst ihn auf dieser Seite wieder zurückholen.';
+  }
+
+  @override
+  String get umzug_uebernehmen => 'Übernehmen';
+
+  @override
+  String get umzug_uebernommen_titel => 'Übernommen';
+
+  @override
+  String get umzug_uebernommen =>
+      'Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.';
+
+  @override
+  String get umzug_fertig => 'Fertig';
+
+  @override
+  String get umzug_kein_netz =>
+      'Keine Verbindung. Prüfe das Internet und versuche es noch einmal.';
+
+  @override
+  String get umzug_niemand =>
+      'Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.';
+
+  @override
+  String get umzug_code_falsch =>
+      'Diesen Code gibt es nicht. Er hat sechs Zeichen.';
+
+  @override
+  String get umzug_abgebrochen =>
+      'Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.';
+
+  @override
+  String get umzug_unlesbar =>
+      'Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.';
+
+  @override
+  String get stimmen_titel => 'Stimmen der Geschichte';
+
+  @override
+  String get stimmen_hinweis =>
+      'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.';
+
+  @override
+  String get stimmen_von_selbst => 'Stimmen von selbst laden';
+
+  @override
+  String stimmen_stand(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return '$daString von $gesamtString MB geladen';
+  }
+
+  @override
+  String stimmen_laeuft(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return 'Stimmen werden geladen: $daString von $gesamtString MB';
+  }
+
+  @override
+  String get stimmen_fehlen =>
+      'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.';
+
+  @override
+  String get stimmen_kein_netz =>
+      'Gerade kein Netz. Die App versucht es gleich wieder.';
+
+  @override
+  String get stimmen_kein_platz =>
+      'Auf dem Gerät ist kein Platz mehr für die Stimmen.';
+
+  @override
+  String get stimmen_laden => 'Laden';
+
+  @override
+  String get stimmen_alle_laden => 'Alle laden';
+
+  @override
+  String get stimmen_anhalten => 'Anhalten';
+
+  @override
+  String get stimmen_loeschen => 'Vom Gerät löschen';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Mit Raumcode oder QR-Code einem Abend beitreten.';
 
@@ -6001,15 +6215,6 @@ class LDe extends L {
 
   @override
   String get titel_taste => 'Drück eine Taste';
-
-  @override
-  String get titel_wer => 'Wer?';
-
-  @override
-  String get titel_warum => 'Warum?';
-
-  @override
-  String get titel_womit => 'Womit?';
 
   @override
   String detektei_akte_stand(int abende, int punkte) {

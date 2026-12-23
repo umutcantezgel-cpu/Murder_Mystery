@@ -70,8 +70,33 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
 - **Bildschirm bleibt an,** solange ein Abend offen ist, und geht in der Detektei wieder normal aus.
 - **Anruf oder andere App mitten im Vorlesen:** Danach geht der Abend an derselben Stelle weiter, der Ton auch.
 - **Druckfassung teilen (iPhone):** Oben im Teilen-Fenster steht der Name der Datei, nicht nur „PDF“ und die Größe.
-- **QR-Code:** Ein zweites Handy scannt ihn mit der normalen Kamera und landet im Raum.
+- **Spielstand übertragen** (Profil): vom Handy auf ein zweites Gerät oder den PC und zurück.
+- **Neues Handy (Android):** Mit eingeschalteter Google-Sicherung und Displaysperre ist der Spielstand nach dem
+  Neuinstallieren wieder da. Die Sicherung läuft meist nachts, zum Ausprobieren `adb shell bmgr backupnow de.codayweb.mordakte`.
+- **Stimmen eines Kapitels:** Beim ersten Öffnen laden sie, danach klingen sie auch im Flugmodus.
+- **QR-Code:** Ein zweites Handy scannt ihn mit der normalen Kamera und landet im Raum. Ist die App dort installiert, führt
+  „In der App öffnen“ mit demselben Raumcode hinein.
+- **App-Symbol lange drücken:** Mitspielen, Neuer Abend und, wenn einer bereitliegt, Abend fortsetzen.
+- **App im Hintergrund vergessen:** Räumt das Handy sie weg, öffnet sie danach wieder dieselbe Seite.
+- **Handy kippen:** Räume und Figuren wandern leicht gegeneinander, ohne zu ruckeln.
 - **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
+
+## Stimmen, die Handys nachladen
+Ab 200 MB fragen beide Läden bei mobilen Daten nach. Die Stimmen der langen Geschichte bleiben deshalb aus der Handy-App
+heraus: Beim Öffnen eines Kapitels holt sie die App von der Web-Fassung (`lib/geraet/stimmlager.dart`).
+- **Neues Kapitel:** seine Ordner in `pubspec.yaml` mit `platforms: [web, windows, linux, macos]` eintragen, dann
+  `python3 tool/stimmen/liste.py`. Nach jeder neuen Aufnahme wieder, ein Test erinnert daran.
+- **Reihenfolge beim Veröffentlichen:** zuerst die Web-Fassung mit denselben Stimmen, dann die App. Fehlt eine Aufnahme im
+  Netz oder ist sie dort eine andere, liest die Stimme des Geräts.
+- **Verkehr:** Jedes Handy lädt jedes Kapitel einmal. Ob der Tarif des Web-Hosters dafür reicht, vor dem Launch nachrechnen.
+
+## Einladungen direkt in der App öffnen
+Der QR-Code führt in den Browser, dort steht „In der App öffnen“ (`mordakte://app/beitreten?raum=…`). Damit das Handy ohne
+Umweg die App nimmt, muss die Web-Adresse die App kennen. Das geht erst mit den Signaturen beider Läden:
+- Android: `/.well-known/assetlinks.json` mit dem SHA-256 aus der Play Console (App-Signatur) und im Manifest ein
+  `intent-filter` mit `android:autoVerify="true"` für die Web-Adresse
+- iPhone: `/.well-known/apple-app-site-association` mit der Team-ID und die Berechtigung „Associated Domains“
+Die App versteht die Web-Adresse schon (`AppAdresse` in `lib/geraet/schnellstart.dart`).
 
 ## Selbst bauen
 - Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)

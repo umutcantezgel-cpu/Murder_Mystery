@@ -1,9 +1,9 @@
 # Privacy
 
-Last updated: 22. Dezember 2026
+Last updated: 23 December 2026
 
 ## In short
-Mordakte has no accounts, no ads, no purchases, no analytics and no crash reporting. What you enter in the app stays on your device. Messages only travel over the internet when you play an evening online, with everyone on their own device. They are end-to-end encrypted and we cannot read their content.
+Mordakte has no accounts, no ads, no purchases, no analytics and no crash reporting. What you enter in the app stays on your device. Data only travels over the internet when you play an evening online, with everyone on their own device, or when you move your progress to another device. It is end-to-end encrypted and we cannot read it. On phones and tablets, the app also downloads voice recordings for long stories from our website.
 
 ## Who is responsible
 [to be added before release]
@@ -16,7 +16,7 @@ Email: [to be added before release]
 - Guest lists you create for character sheets.
 - An evening in progress, so that it can continue after a restart: the case, settings, player names and the steps so far. It is deleted when the evening ends, is cancelled or is discarded.
 
-This data is kept in the app's storage, or in the page's local storage in a browser. The app does not send it to us. You delete it by uninstalling the app or by clearing the website data in your browser. On Android we exclude it from cloud backups; it can move directly to a new device when you switch. If you back up your iPhone or iPad with iCloud or a computer, it is part of your own backup.
+This data is kept in the app's storage, or in the page's local storage in a browser. The app does not send it to us. You delete it by uninstalling the app or by clearing the website data in your browser. If you have turned on backups by Google (Android) or Apple (iCloud) on your device, it is part of your own backup. On Android this only applies if your device encrypts the backup itself, for example with your screen lock. We have no access to these backups.
 
 ## Online evenings
 When everyone plays on their own device, the devices exchange messages through a relay service.
@@ -26,13 +26,22 @@ When everyone plays on their own device, the devices exchange messages through a
 - **Service:** Supabase, servers in Frankfurt, Germany (region eu-central-1). Supabase processes the data on our behalf. The service deletes technical logs after the periods set by its plan.
 - **Legal basis:** Art. 6(1)(b) GDPR, because an online evening is not possible without this connection.
 
+If you move your progress to another device with a code (“Transfer progress” in your profile), it travels through the same service and is end-to-end encrypted as well. The service does not store your progress.
+
 The host stores an online evening in progress on their own device so that it can continue after a lost connection. Guests' devices remember which room they are in.
+
+## Voices downloaded later
+Long stories have more voice recordings than fit into the app for phones and tablets. When you open a chapter, the app downloads its recordings and those of the next chapter from our website and keeps them on your device.
+
+- **What is transferred:** the website's hosting provider ([to be added before release]) processes your device's IP address, the time and the name of the file in order to deliver it. Your name, your moves and your progress are not sent.
+- **Legal basis:** Art. 6(1)(b) GDPR, because the recordings are part of the game.
+- **Turning it off and deleting:** in your profile, under “Story voices”, you can turn downloads off and delete the recordings. Your device's own voice then reads aloud.
 
 ## Sharing and printing
 When you share a result or a file, the app opens your operating system's share menu. You decide what goes where; the app itself sends nothing. If you save an image to your photos, iOS asks for permission first. The app does not read your photo library.
 
 ## Web version
-When you open the web version, the website's hosting provider ([to be added before release]) processes your IP address and the usual browser details in order to deliver the files. The legal basis is Art. 6(1)(f) GDPR, our interest in a secure and available website. The page sets no cookies and loads no fonts, scripts or images from third parties. The narrator voice only uses voices installed on your device.
+When you open the web version, the website's hosting provider ([to be added before release]) processes your IP address and the usual browser details in order to deliver the files. The legal basis is Art. 6(1)(f) GDPR, our interest in a secure and available website. The page sets no cookies and loads no fonts, scripts or images from third parties. When reading aloud, the page plays its own recordings or uses a voice installed on your device.
 
 ## App stores
 If you download the app from a store, the store's operator processes data under its own terms, for example for your customer account. We have no influence on that. The stores only show us aggregated figures.

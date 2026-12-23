@@ -3493,6 +3493,318 @@ abstract class L {
   /// **'Lizenzen'**
   String get recht_lizenzen;
 
+  /// Beitreten im Browser am Handy: Knopf, der denselben Raum in der installierten App öffnet
+  ///
+  /// In de, this message translates to:
+  /// **'In der App öffnen'**
+  String get app_oeffnen;
+
+  /// Beitreten im Browser am Handy: Frage über dem Knopf „In der App öffnen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte ist schon auf diesem Gerät?'**
+  String get app_oeffnen_frage;
+
+  /// Menü am App-Symbol: einem Online-Abend beitreten, höchstens 12 Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mitspielen'**
+  String get sprung_mitspielen;
+
+  /// Menü am App-Symbol: Zeile unter „Mitspielen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Raumcode beitreten'**
+  String get sprung_mitspielen_dazu;
+
+  /// Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin
+  ///
+  /// In de, this message translates to:
+  /// **'Spielstand übertragen'**
+  String get umzug_titel;
+
+  /// No description provided for @umzug_senden_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Von diesem Gerät mitnehmen'**
+  String get umzug_senden_titel;
+
+  /// No description provided for @umzug_senden_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.'**
+  String get umzug_senden_hinweis;
+
+  /// No description provided for @umzug_senden_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Code zeigen'**
+  String get umzug_senden_knopf;
+
+  /// No description provided for @umzug_holen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dieses Gerät holen'**
+  String get umzug_holen_titel;
+
+  /// No description provided for @umzug_holen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Gerät zeigt einen Code. Tippe ihn hier ein.'**
+  String get umzug_holen_hinweis;
+
+  /// No description provided for @umzug_holen_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Code eingeben'**
+  String get umzug_holen_knopf;
+
+  /// No description provided for @umzug_vorher_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriger Spielstand'**
+  String get umzug_vorher_titel;
+
+  /// No description provided for @umzug_vorher_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückholen'**
+  String get umzug_vorher_knopf;
+
+  /// Kurzfassung eines Spielstands
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {rang}, {abende, plural, =0{noch kein Abend} =1{1 Abend} other{{abende} Abende}}'**
+  String umzug_info(String name, String rang, int abende);
+
+  /// No description provided for @umzug_ohne_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Namen'**
+  String get umzug_ohne_name;
+
+  /// No description provided for @umzug_verbinde.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbindung wird aufgebaut'**
+  String get umzug_verbinde;
+
+  /// No description provided for @umzug_code_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.'**
+  String get umzug_code_zeigen;
+
+  /// No description provided for @umzug_code_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Seite wartet, bis sich das andere Gerät meldet.'**
+  String get umzug_code_wartet;
+
+  /// No description provided for @umzug_zahl_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigt das andere Gerät dieselbe Zahl?'**
+  String get umzug_zahl_frage;
+
+  /// No description provided for @umzug_zahl_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.'**
+  String get umzug_zahl_hinweis;
+
+  /// No description provided for @umzug_zahl_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, senden'**
+  String get umzug_zahl_stimmt;
+
+  /// No description provided for @umzug_zahl_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Zahl'**
+  String get umzug_zahl_falsch;
+
+  /// No description provided for @umzug_sendet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand wird gesendet'**
+  String get umzug_sendet;
+
+  /// No description provided for @umzug_gesendet_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Angekommen'**
+  String get umzug_gesendet_titel;
+
+  /// No description provided for @umzug_gesendet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.'**
+  String get umzug_gesendet;
+
+  /// No description provided for @umzug_code_eingeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Welchen Code zeigt das andere Gerät?'**
+  String get umzug_code_eingeben;
+
+  /// No description provided for @umzug_code_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get umzug_code_los;
+
+  /// No description provided for @umzug_zahl_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.'**
+  String get umzug_zahl_zeigen;
+
+  /// No description provided for @umzug_holt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand kommt an'**
+  String get umzug_holt;
+
+  /// No description provided for @umzug_angekommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Spielstand ist da'**
+  String get umzug_angekommen;
+
+  /// Warnung vor dem Übernehmen; stand ist umzug_info
+  ///
+  /// In de, this message translates to:
+  /// **'Er ersetzt den Spielstand auf diesem Gerät: {stand}. Du kannst ihn auf dieser Seite wieder zurückholen.'**
+  String umzug_ersetzt(String stand);
+
+  /// No description provided for @umzug_uebernehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Übernehmen'**
+  String get umzug_uebernehmen;
+
+  /// No description provided for @umzug_uebernommen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Übernommen'**
+  String get umzug_uebernommen_titel;
+
+  /// No description provided for @umzug_uebernommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.'**
+  String get umzug_uebernommen;
+
+  /// No description provided for @umzug_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get umzug_fertig;
+
+  /// No description provided for @umzug_kein_netz.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung. Prüfe das Internet und versuche es noch einmal.'**
+  String get umzug_kein_netz;
+
+  /// No description provided for @umzug_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.'**
+  String get umzug_niemand;
+
+  /// No description provided for @umzug_code_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Code gibt es nicht. Er hat sechs Zeichen.'**
+  String get umzug_code_falsch;
+
+  /// No description provided for @umzug_abgebrochen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.'**
+  String get umzug_abgebrochen;
+
+  /// No description provided for @umzug_unlesbar.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.'**
+  String get umzug_unlesbar;
+
+  /// Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen der Geschichte'**
+  String get stimmen_titel;
+
+  /// No description provided for @stimmen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.'**
+  String get stimmen_hinweis;
+
+  /// Schalter in der Karte „Stimmen der Geschichte“
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen von selbst laden'**
+  String get stimmen_von_selbst;
+
+  /// Wie viel von den Stimmen auf dem Gerät liegt
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {gesamt} MB geladen'**
+  String stimmen_stand(double da, double gesamt);
+
+  /// Zeile beim Öffnen eines Kapitels, solange seine Stimmen laden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen werden geladen: {da} von {gesamt} MB'**
+  String stimmen_laeuft(double da, double gesamt);
+
+  /// No description provided for @stimmen_fehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.'**
+  String get stimmen_fehlen;
+
+  /// No description provided for @stimmen_kein_netz.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade kein Netz. Die App versucht es gleich wieder.'**
+  String get stimmen_kein_netz;
+
+  /// No description provided for @stimmen_kein_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Gerät ist kein Platz mehr für die Stimmen.'**
+  String get stimmen_kein_platz;
+
+  /// No description provided for @stimmen_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Laden'**
+  String get stimmen_laden;
+
+  /// No description provided for @stimmen_alle_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle laden'**
+  String get stimmen_alle_laden;
+
+  /// No description provided for @stimmen_anhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get stimmen_anhalten;
+
+  /// No description provided for @stimmen_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Gerät löschen'**
+  String get stimmen_loeschen;
+
   /// No description provided for @detektei_beitreten_hinweis.
   ///
   /// In de, this message translates to:
@@ -10212,24 +10524,6 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Drück eine Taste'**
   String get titel_taste;
-
-  /// No description provided for @titel_wer.
-  ///
-  /// In de, this message translates to:
-  /// **'Wer?'**
-  String get titel_wer;
-
-  /// No description provided for @titel_warum.
-  ///
-  /// In de, this message translates to:
-  /// **'Warum?'**
-  String get titel_warum;
-
-  /// No description provided for @titel_womit.
-  ///
-  /// In de, this message translates to:
-  /// **'Womit?'**
-  String get titel_womit;
 
   /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
   ///
