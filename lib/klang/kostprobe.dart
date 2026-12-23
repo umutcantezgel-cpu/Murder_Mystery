@@ -7,6 +7,7 @@ import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'aufnahmen.dart';
 import 'klang.dart';
+import 'klang_knopf.dart';
 import 'regie.dart';
 
 /// Je Akte ein kurzes Hörspiel aus dem, was ohnehin in der App liegt: ein
@@ -116,16 +117,10 @@ class _KostprobeKnopfState extends State<KostprobeKnopf> {
           final l = L.of(context);
           return Padding(
             padding: const EdgeInsets.only(top: MMass.s12),
-            child: TextButton.icon(
+            child: KlangKnopf(
+              bild: _laeuft ? Icons.stop_rounded : Icons.headphones_rounded,
+              text: _laeuft ? l.aussage_halt : l.kostprobe_hoeren,
               onPressed: _laeuft ? _halt : () => unawaited(_spiele()),
-              style: TextButton.styleFrom(
-                foregroundColor: MRoh.stempelRot,
-                padding: const EdgeInsets.symmetric(horizontal: MMass.s12),
-                minimumSize: const Size(48, 48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4), side: const BorderSide(color: MRoh.stempelRot, width: 1.4)),
-              ),
-              icon: Icon(_laeuft ? Icons.stop_rounded : Icons.headphones_rounded),
-              label: Text(_laeuft ? l.aussage_halt : l.kostprobe_hoeren, style: MPapierSchrift.maschine.copyWith(color: MRoh.stempelRot)),
             ),
           );
         },

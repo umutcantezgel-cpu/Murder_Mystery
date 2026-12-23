@@ -6387,6 +6387,12 @@ abstract class L {
   /// **'Kostprobe anhören'**
   String get kostprobe_hoeren;
 
+  /// Knopf beim Einrichten eines Abends: der Erzähler spricht zwei Sätze, damit die Lautstärke passt
+  ///
+  /// In de, this message translates to:
+  /// **'Stimme probieren'**
+  String get tonprobe_hoeren;
+
   /// Seite einer Akte: Knopf, der den Zettel mit der gesprochenen Einladung aufklappt
   ///
   /// In de, this message translates to:

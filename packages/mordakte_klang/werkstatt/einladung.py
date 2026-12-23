@@ -7,7 +7,9 @@ dem Abend verschickt. Texte, Stimmen und Geräusche stehen in einladungen.json.
     python einladung.py mischen <arbeit> [--sprache=en]
 
 Das Ergebnis liegt in assets/klang/einladung/ (Deutsch) und …/en/ als MP3,
-denn jedes Telefon und jeder Messenger spielt es ab.
+denn jedes Telefon und jeder Messenger spielt es ab. Mit dabei ist die
+Tonprobe für „Stimme probieren“ (assets/klang/stimme/tonprobe_<sprache>.ogg),
+nur Stimme, denn die Musik spielt die App selbst.
 """
 import json
 import sys
@@ -18,12 +20,13 @@ import stimme
 from hoerspiel import KLANG, mische
 
 TEXTE = json.loads((Path(__file__).parent / 'einladungen.json').read_text())
-AKTEN = [a for a in TEXTE if a != 'schluss']
+AKTEN = [a for a in TEXTE if a not in ('schluss', 'tonprobe')]
 
 
 def texte(arbeit):
     arbeit.mkdir(parents=True, exist_ok=True)
     alle = {a: {'einladung': f"{TEXTE[a][stimme.KURZ]}\n\n{TEXTE['schluss'][stimme.KURZ]}"} for a in AKTEN}
+    alle['tonprobe'] = {'tonprobe': TEXTE['tonprobe'][stimme.KURZ]}
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
     print(len(stimme.liste(arbeit)), 'Abschnitte')
 
@@ -34,6 +37,9 @@ def mischen(arbeit):
     fertig = stimme.stand(arbeit)
     with tempfile.TemporaryDirectory() as t:
         for akte, x in stimme.lade(arbeit).items():
+            if akte == 'tonprobe':
+                stimme.aufnahme(arbeit, fertig, stimme.teile(akte, 'tonprobe', x['tonprobe']), KLANG / f'stimme/tonprobe_{stimme.KURZ}.ogg')
+                continue
             rede = Path(t) / f'{akte}.ogg'
             if stimme.aufnahme(arbeit, fertig, stimme.teile(akte, 'einladung', x['einladung']), rede) is None:
                 print('ohne Aufnahme:', akte)

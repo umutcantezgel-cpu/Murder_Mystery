@@ -8,6 +8,7 @@ import '../party/datei_knopf.dart';
 import '../stil/stil.dart';
 import 'aufnahmen.dart';
 import 'klang.dart';
+import 'klang_knopf.dart';
 import 'regie.dart';
 
 /// Die gesprochene Einladung zu einer Akte: eine halbe Minute mit Stimme,
@@ -85,23 +86,16 @@ class _EinladungKnopfState extends State<EinladungKnopf> {
   Widget build(BuildContext context) {
     if (!_da.contains(EinladungKnopf.pfad(widget.akte))) return const SizedBox.shrink();
     final l = L.of(context);
-    Widget knopf(IconData bild, String text, VoidCallback tun, {bool rahmen = true}) => TextButton.icon(
-          onPressed: tun,
-          style: TextButton.styleFrom(
-            foregroundColor: MRoh.stempelRot,
-            padding: const EdgeInsets.symmetric(horizontal: MMass.s12),
-            minimumSize: const Size(48, 48),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4), side: rahmen ? const BorderSide(color: MRoh.stempelRot, width: 1.4) : BorderSide.none),
-          ),
-          icon: Icon(bild),
-          label: Text(text, style: MPapierSchrift.maschine.copyWith(color: MRoh.stempelRot)),
-        );
     return Padding(
       padding: const EdgeInsets.only(top: MMass.s8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          knopf(_offen ? Icons.drafts_outlined : Icons.mail_outline_rounded, l.einladung_titel, () => setState(() => _offen = !_offen)),
+          KlangKnopf(
+            bild: _offen ? Icons.drafts_outlined : Icons.mail_outline_rounded,
+            text: l.einladung_titel,
+            onPressed: () => setState(() => _offen = !_offen),
+          ),
           if (_offen) ...[
             const SizedBox(height: MMass.s8),
             Text(l.einladung_text, style: MPapierSchrift.text),
@@ -109,7 +103,12 @@ class _EinladungKnopfState extends State<EinladungKnopf> {
             ValueListenableBuilder(
               valueListenable: Klang.instanz.an,
               builder: (context, an, _) => an
-                  ? knopf(_laeuft ? Icons.stop_rounded : Icons.play_arrow_rounded, _laeuft ? l.aussage_halt : l.einladung_hoeren, () => unawaited(_hoeren()), rahmen: false)
+                  ? KlangKnopf(
+                      bild: _laeuft ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                      text: _laeuft ? l.aussage_halt : l.einladung_hoeren,
+                      onPressed: () => unawaited(_hoeren()),
+                      rahmen: false,
+                    )
                   : const SizedBox.shrink(),
             ),
             DateiKnopf(text: l.einladung_senden, datei: l.einladung_name, icon: Icons.send_rounded, typ: 'audio/mpeg', bauen: _datei),

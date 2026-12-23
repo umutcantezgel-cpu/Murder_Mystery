@@ -4,6 +4,7 @@
 // „Zum Drucken“ (E17) richtet keinen Abend ein: Der Startknopf „Zur Druckmappe“ öffnet
 // die Druckmappe der Akte.
 import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/druckmappe_seite.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/karten/widgets/deck_zeile.dart';
+import 'package:mordakte/klang/tonprobe.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/daten.dart';
@@ -212,6 +214,28 @@ void main() {
     await tippen(tester, 'Weiter');
     expect(find.byKey(const ValueKey('feste-loesung')), findsOneWidget, reason: 'Der Hinweis zur festen Lösung');
     expect(find.text('Code eingeben'), findsNothing, reason: 'Ohne Fall-Code keine Eingabe');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
+  testWidgets('„Stimme probieren“ steht unter dem Schalter, solange die Erzählerstimme an ist', (tester) async {
+    final state = await oeffnen(tester);
+    await tippen(tester, 'Weiter');
+    await tippen(tester, 'Ein Gerät reihum');
+    await tippen(tester, 'Weiter');
+    final werte = tester.widget<EinrichtungsAbschnitte>(find.byType(EinrichtungsAbschnitte)).werte..setzeStimme(false);
+    await warten(tester);
+    expect(find.byType(TonprobeKnopf), findsNothing);
+    werte.setzeStimme(true);
+    await warten(tester);
+    await tester.ensureVisible(find.text(_de.tonprobe_hoeren));
+    // Ohne Tonausgabe (Test) endet die Probe sofort, der Knopf bleibt.
+    await tippen(tester, _de.tonprobe_hoeren);
+    expect(find.text(_de.tonprobe_hoeren), findsOneWidget);
+    for (final sprache in TonprobeKnopf.sprachen) {
+      expect(File(TonprobeKnopf.pfad(sprache)).existsSync(), isTrue, reason: sprache);
+    }
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();

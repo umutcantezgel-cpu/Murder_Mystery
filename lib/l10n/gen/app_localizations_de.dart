@@ -3723,6 +3723,9 @@ class LDe extends L {
   String get kostprobe_hoeren => 'Kostprobe anhören';
 
   @override
+  String get tonprobe_hoeren => 'Stimme probieren';
+
+  @override
   String get einladung_titel => 'Gäste einladen';
 
   @override

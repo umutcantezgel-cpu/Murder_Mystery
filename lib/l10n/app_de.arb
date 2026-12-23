@@ -2543,6 +2543,10 @@
   "@kostprobe_hoeren": {
     "description": "Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends"
   },
+  "tonprobe_hoeren": "Stimme probieren",
+  "@tonprobe_hoeren": {
+    "description": "Knopf beim Einrichten eines Abends: der Erzähler spricht zwei Sätze, damit die Lautstärke passt"
+  },
   "einladung_titel": "Gäste einladen",
   "@einladung_titel": {
     "description": "Seite einer Akte: Knopf, der den Zettel mit der gesprochenen Einladung aufklappt"

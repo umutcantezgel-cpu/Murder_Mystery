@@ -17,6 +17,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
 | Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |
+| Tonprobe beim Einrichten | `stimme/tonprobe_*.ogg` | Text in `werkstatt/einladungen.json`, gesprochen vom Erzähler, geschrieben mit `werkstatt/einladung.py` |
 
 ## Wie sie entstehen
 

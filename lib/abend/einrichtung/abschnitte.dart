@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart' as kern show abendMinutenCa;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
 import '../../klang/aufnahmen.dart';
+import '../../klang/tonprobe.dart';
 import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/gaesteliste.dart';
@@ -1034,6 +1035,7 @@ class StimmeAbschnitt extends _Abschnitt {
             ),
           ),
         ),
+        if (werte.stimme) const TonprobeKnopf(),
       ],
     );
   }
