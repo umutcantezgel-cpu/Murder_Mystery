@@ -203,6 +203,7 @@ Map<String, String> renderLook(Map<String, Object?> f) {
   final look = (f['look'] as Map?)?.cast<String, Object?>() ?? const {};
   final optik = (f['visualSpecs'] as Map?)?.cast<String, Object?>() ?? const {};
   final kleidung = optik['outfit'] ?? optik['baseOutfit'];
+  final merkmale = [optik['distinguishingFeature'], optik['silhouette'], ...?(optik['accessories'] as List?)].whereType<String>().join('. ');
   return {
     'coat': f['colorCode'] as String,
     'skin': look['haut'] as String? ?? '#d9b08c',
@@ -216,5 +217,6 @@ Map<String, String> renderLook(Map<String, Object?> f) {
     if (look['kopftuchFarbe'] != null) 'headColor': look['kopftuchFarbe'] as String,
     if (f['geschlecht'] is String) 'gender': f['geschlecht'] as String,
     if (kleidung is String) 'clothing': kleidung,
+    if (merkmale.isNotEmpty) 'feature': merkmale,
   };
 }

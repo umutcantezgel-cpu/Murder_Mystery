@@ -55,7 +55,7 @@ extension _PortraetHaar on PortraitPainter {
 
   /// Hinter Hals und Schultern.
   void _haarHinten(Canvas c, FigurAussehen a, _Masse m) {
-    if (_verdeckt(a) || a.hut == 'bun') return;
+    if (_verdeckt(a) || a.hochgesteckt) return;
     final b = m.b, o = m.oben;
     final f = _haarTon(a);
     final dunkel = Paint()..shader = ui.Gradient.linear(Offset(50 - b, 40), Offset(50 + b, 84), [shade(f, -0.22), shade(f, -0.52)]);
@@ -92,7 +92,7 @@ extension _PortraetHaar on PortraitPainter {
   void _haarVorn(Canvas c, FigurAussehen a, _Masse m) {
     if (_verdeckt(a)) return;
     final b = m.b, o = m.oben;
-    if (a.hut == 'bun') {
+    if (a.hochgesteckt) {
       _hochgesteckt(c, a, m);
       return;
     }
@@ -259,18 +259,20 @@ extension _PortraetHaar on PortraitPainter {
   void _hochgesteckt(Canvas c, FigurAussehen a, _Masse m) {
     final b = m.b, o = m.oben;
     final f = _haarTon(a);
-    // Dutt mit umlaufenden Strähnen.
+    // Dutt mit umlaufenden Strähnen; unter Haube und Haartuch fehlt er.
     final mi = Offset(50 - m.dreh * 1.6, o - 8.2);
-    final dutt = Path()..addOval(Rect.fromCenter(center: mi, width: 15.5, height: 12.5));
-    c.drawPath(dutt, _stift(shade(f, -0.62).withValues(alpha: 0.8), 0.9));
-    c.drawPath(dutt, _haarFarbe(a, dutt.getBounds()));
-    c.save();
-    c.clipPath(dutt);
-    for (var i = 0; i < 9; i++) {
-      final r = Rect.fromCenter(center: mi.translate(math.sin(i * 1.3) * 0.9, i * 0.35), width: 14.6 - i * 1.5, height: 11.6 - i * 1.15);
-      c.drawArc(r, 2.4 + i * 0.35, 3.4, false, _stift((i.isEven ? shade(f, 0.42) : shade(f, -0.5)).withValues(alpha: 0.42), 0.5));
+    if (a.hut == 'bun') {
+      final dutt = Path()..addOval(Rect.fromCenter(center: mi, width: 15.5, height: 12.5));
+      c.drawPath(dutt, _stift(shade(f, -0.62).withValues(alpha: 0.8), 0.9));
+      c.drawPath(dutt, _haarFarbe(a, dutt.getBounds()));
+      c.save();
+      c.clipPath(dutt);
+      for (var i = 0; i < 9; i++) {
+        final r = Rect.fromCenter(center: mi.translate(math.sin(i * 1.3) * 0.9, i * 0.35), width: 14.6 - i * 1.5, height: 11.6 - i * 1.15);
+        c.drawArc(r, 2.4 + i * 0.35, 3.4, false, _stift((i.isEven ? shade(f, 0.42) : shade(f, -0.5)).withValues(alpha: 0.42), 0.5));
+      }
+      c.restore();
     }
-    c.restore();
     final form = Path()
       ..moveTo(50 - b - 0.6, m.augenY + 2)
       ..cubicTo(50 - b * 1.18, o + 7, 50 - b * 0.82, o - 4.0, 50, o - 4.0)
@@ -467,6 +469,144 @@ extension _PortraetHaar on PortraitPainter {
           tuch(Rect.fromLTRB(50 - b, o, 50 + b, o + 6), shade(a.akzent, -0.42)),
         );
         fuelle(krempe);
+      case 'strohhut' || 'tropenhut':
+        final stroh = a.hut == 'strohhut';
+        final f = stroh ? const Color(0xFFDDBB74) : const Color(0xFFE0D0AA);
+        final weit = stroh ? 1.92 : 1.6;
+        final krempe = Path()
+          ..moveTo(50 - b * weit, o + 6.4)
+          ..cubicTo(50 - b * 1.1, o + 0.4, 50 + b * 1.1, o + 0.4, 50 + b * weit, o + 6.4)
+          ..cubicTo(50 + b * 1.3, o + 11.6, 50 + b * 0.5, o + 13.0, 50, o + 13.0)
+          ..cubicTo(50 - b * 0.5, o + 13.0, 50 - b * 1.3, o + 11.6, 50 - b * weit, o + 6.4)
+          ..close();
+        final hoch = stroh ? 10.5 : 14.5;
+        final krone = Path()
+          ..moveTo(50 - b * 1.05, o + 6.8)
+          ..cubicTo(50 - b * 1.12, o - hoch * 0.7, 50 - b * 0.7, o - hoch, 50, o - hoch)
+          ..cubicTo(50 + b * 0.7, o - hoch, 50 + b * 1.12, o - hoch * 0.7, 50 + b * 1.05, o + 6.8)
+          ..quadraticBezierTo(50, o + 10, 50 - b * 1.05, o + 6.8)
+          ..close();
+        fuelle(krempe, shade(f, -0.06));
+        c.save();
+        c.clipPath(krempe);
+        for (var i = 1; i < (stroh ? 6 : 3); i++) {
+          final r = Rect.fromCenter(center: Offset(50, o + 6.6), width: b * weit * 2 - i * 5.2, height: 13 - i * 1.5);
+          c.drawOval(r, _stift(const Color(0xFF8A6428).withValues(alpha: 0.42), 0.6));
+        }
+        c.restore();
+        fuelle(krone, f);
+        c.save();
+        c.clipPath(krone);
+        if (stroh) {
+          for (var i = 0; i < 6; i++) {
+            c.drawPath(
+              Path()
+                ..moveTo(50 - b * 1.2, o + 3.0 - i * 2.8)
+                ..quadraticBezierTo(50, o + 6.2 - i * 2.8, 50 + b * 1.2, o + 3.0 - i * 2.8),
+              _stift(const Color(0xFF8A6428).withValues(alpha: 0.4), 0.6),
+            );
+          }
+        } else {
+          for (final d in const [-0.6, 0.0, 0.6]) {
+            c.drawPath(
+              Path()
+                ..moveTo(50, o - hoch)
+                ..quadraticBezierTo(50 + d * b * 1.2, o - 8, 50 + d * b * 1.1, o + 9),
+              _stift(const Color(0xFF7A6638).withValues(alpha: 0.45), 0.6),
+            );
+          }
+        }
+        _fleck(c, Offset(50 - b * 0.5, o - hoch * 0.5), 4.6, 4.6, PortraitPainter._weiss, 0.24);
+        final band = Path()
+          ..moveTo(50 - b * 1.1, o + 1.6)
+          ..quadraticBezierTo(50, o + 4.8, 50 + b * 1.1, o + 1.6)
+          ..lineTo(50 + b * 1.1, o + 6.8)
+          ..quadraticBezierTo(50, o + 10, 50 - b * 1.1, o + 6.8)
+          ..close();
+        c.drawPath(band, tuch(band.getBounds(), stroh ? (a.weiblich ? a.mantel : const Color(0xFF6A3A2A)) : const Color(0xFFB08E54)));
+        c.restore();
+        if (!stroh) c.drawOval(Rect.fromCenter(center: Offset(50, o - hoch), width: 4, height: 2), tuch(Rect.fromCenter(center: Offset(50, o - hoch), width: 4, height: 2), const Color(0xFFB08E54)));
+      case 'haube':
+        const weiss = Color(0xFFF0EBE1);
+        final haube = Path()
+          ..moveTo(50 - b * 1.08, o + 10)
+          ..cubicTo(50 - b * 1.36, o - 6, 50 - b * 0.8, o - 10.4, 50, o - 10.4)
+          ..cubicTo(50 + b * 0.8, o - 10.4, 50 + b * 1.36, o - 6, 50 + b * 1.08, o + 10)
+          ..quadraticBezierTo(50, o + 1.0, 50 - b * 1.08, o + 10)
+          ..close();
+        fuelle(haube, weiss);
+        c.save();
+        c.clipPath(haube);
+        for (var i = -4; i <= 4; i++) {
+          c.drawPath(
+            Path()
+              ..moveTo(50 + i * b * 0.25, o + 9)
+              ..quadraticBezierTo(50 + i * b * 0.26, o, 50 + i * b * 0.14, o - 7),
+            _stift(const Color(0xFF8E8478).withValues(alpha: 0.45), 0.7),
+          );
+        }
+        c.restore();
+        // Rüschen am Rand, von außen nach innen.
+        for (final i in const [-6, 6, -5, 5, -4, 4, -3, 3, -2, 2, -1, 1, 0]) {
+          final t = i / 6;
+          final q = Offset(50 + t * b * 1.12, o + 4.4 + 6.4 * t * t);
+          c.drawCircle(q, 3.0, _stift(const Color(0xFF6E665C).withValues(alpha: 0.6), 0.6));
+          c.drawCircle(q, 3.0, tuch(Rect.fromCircle(center: q, radius: 3.4), shade(weiss, -0.05 - 0.12 * (t + 1) / 2)));
+        }
+      case 'haartuch':
+        final f = mix(const Color(0xFFE2D3B2), a.mantel, 0.12);
+        final tuchForm = Path()
+          ..moveTo(50 - b * 1.14, m.augenY - 5)
+          ..cubicTo(50 - b * 1.34, o - 3, 50 - b * 0.8, o - 8.6, 50, o - 8.6)
+          ..cubicTo(50 + b * 0.8, o - 8.6, 50 + b * 1.34, o - 3, 50 + b * 1.14, m.augenY - 5)
+          ..cubicTo(50 + b * 0.8, o + 7.4, 50 + b * 0.3, o + 4.8, m.mitte, o + 4.8)
+          ..cubicTo(50 - b * 0.3, o + 4.8, 50 - b * 0.8, o + 7.4, 50 - b * 1.14, m.augenY - 5)
+          ..close();
+        fuelle(tuchForm, f);
+        c.save();
+        c.clipPath(tuchForm);
+        for (var i = 0; i < 5; i++) {
+          c.drawPath(
+            Path()
+              ..moveTo(50 - b * 1.3, o + 12 - i * 3.6)
+              ..quadraticBezierTo(50, o + 0.6 - i * 3.0, 50 + b * 1.3, o + 13 - i * 3.6),
+            _stift(shade(f, -0.5).withValues(alpha: 0.34), 0.9),
+          );
+        }
+        c.restore();
+        // Knoten über der Stirn mit zwei Zipfeln.
+        final q = Offset(m.mitte + m.dreh * 4, o - 0.6);
+        for (final s in const [-1.0, 1.0]) {
+          final zipfel = Path()
+            ..moveTo(q.dx, q.dy)
+            ..quadraticBezierTo(q.dx + s * 5, q.dy - 8.6, q.dx + s * 11.4, q.dy - 7.4)
+            ..quadraticBezierTo(q.dx + s * 10, q.dy - 1.4, q.dx + s * 1.4, q.dy + 2.4)
+            ..close();
+          fuelle(zipfel, shade(f, s < 0 ? 0.08 : -0.12));
+        }
+        final knoten = Path()..addOval(Rect.fromCenter(center: q, width: 6.4, height: 5.6));
+        fuelle(knoten, shade(f, -0.06));
+      case 'cap' when a.gewand.robe:
+        const f = Color(0xFFEDE3CC);
+        final kappe = Path()
+          ..moveTo(50 - b * 1.04, o + 8.6)
+          ..quadraticBezierTo(50 - b * 1.08, o - 6, 50 - b * 0.84, o - 7.6)
+          ..quadraticBezierTo(50, o - 11, 50 + b * 0.84, o - 7.6)
+          ..quadraticBezierTo(50 + b * 1.08, o - 6, 50 + b * 1.04, o + 8.6)
+          ..quadraticBezierTo(50, o + 5, 50 - b * 1.04, o + 8.6)
+          ..close();
+        fuelle(kappe, f);
+        c.save();
+        c.clipPath(kappe);
+        for (final (dy, breite) in const [(4.6, 2.6), (-0.4, 0.8)]) {
+          c.drawPath(
+            Path()
+              ..moveTo(50 - b * 1.2, o + dy + 1.6)
+              ..quadraticBezierTo(50, o + dy - 1.6, 50 + b * 1.2, o + dy + 1.6),
+            _stift(a.mantel, breite),
+          );
+        }
+        c.restore();
       case 'cap' when a.gewand.strickmuetze:
         final muetze = Path()
           ..moveTo(50 - b * 1.1, o + 9.5)

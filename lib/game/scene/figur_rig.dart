@@ -3,11 +3,14 @@ import 'dart:ui';
 
 import 'gewand.dart';
 import 'palette.dart';
+import 'zier.dart';
 
 export 'gewand.dart';
+export 'zier.dart';
 
 part 'figur_koerper.dart';
 part 'figur_kopf.dart';
+part 'figur_zier.dart';
 
 /// Figuren 3.0: eine per Code gezeichnete, gegliederte Figur (2,5D-Ausschnitt).
 ///
@@ -79,6 +82,7 @@ class FigurRig {
       _arm(c, p, -1, hinten: false);
       _arm(c, p, 1, hinten: false);
     }
+    if (!ghost && a.gewand.zier.contains(Zier.stola)) _stola(c, p);
     _kopf(c, p);
     // Beim Schluck liegt die Tasse vor dem Gesicht: den Arm noch einmal darüber.
     if (p.schluck > 0.35 && p.grad > 0.4) {
@@ -98,25 +102,29 @@ class FigurAussehen {
     required this.haut,
     required this.haar,
     required this.hutFarbe,
-    required this.hut,
+    required String hut,
     required this.statur,
     required this.kleid,
     bool? weiblich,
     String? kleidung,
+    String? merkmal,
   })  : weiblich = weiblich ?? kleid,
+        hut = Merkmale.kopf(hut, kleidung, merkmal),
+        merkmale = Merkmale.lies(kleidung, merkmal),
         variante = fnv32('${mantel.toARGB32()}|${haut.toARGB32()}|${haar.toARGB32()}|$hut|$statur|$kleid|${weiblich ?? kleid}') {
     final v = variante;
     final hell = haar.computeLuminance();
     grau = hell > 0.38 && (haar.r - haar.b).abs() < 0.12;
-    frisur = switch (hut) {
-      'bun' => Frisur.kurz,
+    frisur = switch (this.hut) {
+      'bun' || 'haube' || 'haartuch' => Frisur.kurz,
+      _ when merkmale.frisur != null => Frisur.values.byName(merkmale.frisur!),
       _ when kleid || this.weiblich => const [Frisur.lang, Frisur.zopf, Frisur.lang, Frisur.locken, Frisur.seitenscheitel][v % 5],
       _ when grau && v % 3 == 0 => Frisur.glatze,
       _ => const [Frisur.kurz, Frisur.seitenscheitel, Frisur.zurueck, Frisur.locken, Frisur.kurz, Frisur.seitenscheitel][v % 6],
     };
-    brille = (v >> 3) % 5 == 0;
-    bart = kleid || this.weiblich ? 0 : const [0, 0, 1, 0, 2, 0, 0][(v >> 5) % 7];
-    schal = (v >> 7) % 6 == 0;
+    brille = merkmale.brille ?? (v >> 3) % 5 == 0;
+    bart = merkmale.bart != null && !this.weiblich ? merkmale.bart! : kleid || this.weiblich ? 0 : const [0, 0, 1, 0, 2, 0, 0][(v >> 5) % 7];
+    schal = merkmale.schal ?? (v >> 7) % 6 == 0;
     final dunklerMantel = shade(mantel, -0.5);
     hose = kleid ? shade(haut, -0.42) : mix(dunklerMantel, const Color(0xFF1C1A20), 0.55);
     hemd = const [Color(0xFFEDE6D6), Color(0xFFE2E7EC), Color(0xFFF2E9D8), Color(0xFFDCD3C4)][(v >> 9) % 4];
@@ -132,8 +140,9 @@ class FigurAussehen {
       schuh: schuh,
       kleid: kleid,
       weiblich: this.weiblich,
-      hut: hut,
+      hut: this.hut,
       variante: v,
+      merkmale: merkmale,
     );
   }
 
@@ -145,8 +154,14 @@ class FigurAussehen {
   final String statur;
   final bool kleid;
 
+  /// Was der Kanon an Erkennungszeichen nennt.
+  final Merkmale merkmale;
+
   /// Weibliche Figur: kein Bart, Frisuren wie beim Kleid.
   final bool weiblich;
+
+  /// Das Haar ist hochgesteckt (Dutt, Haube, umgebundenes Tuch).
+  bool get hochgesteckt => hut == 'bun' || hut == 'haube' || hut == 'haartuch';
 
   /// Fester Hash des Aussehens (Quelle aller abgeleiteten Merkmale), auf
   /// allen Plattformen gleich (Web wie nativ).

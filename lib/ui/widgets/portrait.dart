@@ -12,6 +12,7 @@ import '../../game/scene/palette.dart' show luminance, mix, shade;
 part 'portrait_haar.dart';
 part 'portrait_kleidung.dart';
 part 'portrait_kopf.dart';
+part 'portrait_zier.dart';
 
 /// Code-gezeichnete Büste einer Figur (Verdächtige, Detektive).
 class Portrait extends StatelessWidget {
@@ -121,7 +122,7 @@ class PortraitPainter extends CustomPainter {
 
   FigurAussehen get _a {
     final l = FigureLook.fromLook(look);
-    return _cache[Object.hash(l.coat, l.skin, l.hair, l.hatColor, l.hat, l.build, l.dress, l.weiblich, l.kleidung)] ??= aussehenAus(l);
+    return _cache[Object.hash(l.coat, l.skin, l.hair, l.hatColor, l.hat, l.build, l.dress, l.weiblich, l.kleidung, l.merkmal)] ??= aussehenAus(l);
   }
 
   @override
@@ -134,18 +135,21 @@ class PortraitPainter extends CustomPainter {
     canvas.scale(size.width / 100);
     // Statur im Bild: Kleine stehen tiefer, Große höher; Hüte brauchen Luft.
     final (faktor, tiefer) = switch (a.statur) { 'small' => (0.95, 4.0), 'tall' => (1.05, -0.5), 'broad' => (1.06, 0.0), _ => (1.06, 0.0) };
-    final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' => (0.95, 3.0), 'bun' => (0.98, 1.5), _ => (1.0, 0.0) };
+    final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' || 'strohhut' || 'tropenhut' => (0.95, 3.0), 'bun' => (0.98, 1.5), _ => (1.0, 0.0) };
     // Als kleine Marke rückt die Kamera näher ans Gesicht.
     final nah = size.width < 64 ? 1.16 : 1.0;
     canvas.translate(50, 48 + tiefer + ht + (nah > 1 ? 2.5 : 0));
     canvas.scale(faktor * hf * nah);
     canvas.translate(-50, -50);
     _haarHinten(canvas, a, m);
+    _zierHinten(canvas, a, m);
     _kleidung(canvas, a, m);
+    _zierBrust(canvas, a, m);
     _kopf(canvas, a, m);
     _haarVorn(canvas, a, m);
     _kopfbedeckung(canvas, a, m);
     if (a.brille) _brille(canvas, a, m);
+    _zierKopf(canvas, a, m);
     canvas.restore();
   }
 
@@ -202,6 +206,7 @@ class PortraitPainter extends CustomPainter {
       old.look.headColor != look.headColor ||
       old.look.gender != look.gender ||
       old.look.clothing != look.clothing ||
+      old.look.feature != look.feature ||
       old.background != background ||
       old.accent != accent;
 }
