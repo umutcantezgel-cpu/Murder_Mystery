@@ -89,6 +89,10 @@ Einmalig in GitHub (Settings → Environments → `steam`):
 | Secret | `STEAM_BENUTZER` | Name des Build-Kontos |
 | Secret | `STEAM_CONFIG_VDF` | `base64 -w0 config.vdf` nach einer Anmeldung mit SteamCMD und Steam Guard |
 
+**Webfassung gehört dazu:** Der QR-Code der Lobby führt Gäste am Handy zur Webfassung (Adresse in
+`store/recht/betreiber.json`), sie spielen ohne Installation mit. Web und Steam-Build müssen vom selben Stand sein, sonst
+lehnt das Spiel den Beitritt ab.
+
 Danach: Actions → „PC-Builds (Steam)“ → Run workflow → „Fertige Builds zu Steam hochladen“ ankreuzen.
 
 **macOS** braucht für Steam eine Signatur und Notarisierung von Apple (Apple Developer Program, 99 $ im Jahr). Bis
@@ -119,6 +123,7 @@ Root Override: Original `WinAppDataRoaming`, System Linux, neuer Root `LinuxXdgD
 - [ ] Mit einem echten Controller gespielt, wenn möglich auch auf dem Steam Deck
 - [ ] Online-Abend zwischen zwei Rechnern. Der kostenlose Supabase-Dienst pausiert nach etwa einer Woche ohne Nutzung;
       für den Start auf einen Bezahltarif wechseln
+- [ ] Webfassung vom selben Stand veröffentlicht, QR-Code der Lobby mit einem Handy probiert
 - [ ] `texte/` und `inhaltsumfrage.md` gelesen und bestätigt
 - [ ] Soundtrack: kostenlos beilegen, verkaufen oder weglassen entschieden
 - [ ] Bilder, Screenshots und Trailer hochgeladen, Shopseite seit zwei Wochen öffentlich

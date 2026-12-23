@@ -40,6 +40,16 @@ class GastSeiteninhalt {
   final List<Widget> aktionen;
 }
 
+/// Ein Teil der Gastseite, der am breiten Bildschirm in die linke Spalte wandert (die Runde am Tisch).
+class GastRand extends StatelessWidget {
+  const GastRand({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
+}
+
 /// Lesezugriff auf Ansicht, Akte und Texte für die Bausteine unten.
 class GastKontext {
   GastKontext({required this.context, required this.dienst, required this.befehl, required this.belohnung});
@@ -398,14 +408,16 @@ Widget _punkt(String text) => Padding(
 /// Fotoabzug der Figur (Schattenriss, solange die Rolle unbekannt ist).
 Widget _tisch(GastKontext c, {bool mitFiguren = true}) {
   final spieler = c.spieler;
-  return Padding(
-    padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s16),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        OnlineRegisterKopf(c.l.online_tisch_titel.toUpperCase()),
-        for (var i = 0; i < spieler.length; i++) _platz(c, spieler[i], i, mitFiguren: mitFiguren),
-      ],
+  return GastRand(
+    child: Padding(
+      padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          OnlineRegisterKopf(c.l.online_tisch_titel.toUpperCase()),
+          for (var i = 0; i < spieler.length; i++) _platz(c, spieler[i], i, mitFiguren: mitFiguren),
+        ],
+      ),
     ),
   );
 }

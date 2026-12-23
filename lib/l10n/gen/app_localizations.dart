@@ -4665,6 +4665,12 @@ abstract class L {
   /// **'Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.'**
   String get online_qr_hinweis;
 
+  /// No description provided for @online_qr_hinweis_web.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.'**
+  String get online_qr_hinweis_web;
+
   /// No description provided for @online_tisch_titel.
   ///
   /// In de, this message translates to:

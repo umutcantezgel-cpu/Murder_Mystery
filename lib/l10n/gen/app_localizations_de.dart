@@ -2699,6 +2699,10 @@ class LDe extends L {
       'Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.';
 
   @override
+  String get online_qr_hinweis_web =>
+      'Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.';
+
+  @override
   String get online_tisch_titel => 'Am Tisch';
 
   @override

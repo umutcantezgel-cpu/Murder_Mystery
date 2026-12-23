@@ -198,6 +198,7 @@ class _GastSeiteState extends State<GastSeite> {
               belohnung: d.daten == null || d.ansicht['aufloesung'] is! Map ? null : _belohnung,
             );
             final inhalt = baueGastSeite(kontext);
+            final rand = MRahmen.doppelseite(context) ? inhalt.kinder.whereType<GastRand>().toList() : const <GastRand>[];
             return Scaffold(
               backgroundColor: MFarben.von(context).grund,
               body: MRahmen(
@@ -206,10 +207,11 @@ class _GastSeiteState extends State<GastSeite> {
                 untertitel: inhalt.untertitel,
                 kopf: d.status == VerbindungsStatus.verbunden ? null : _StatusBand(dienst: d, onDetektei: _zurDetektei),
                 aktionen: inhalt.aktionen,
+                linkeSpalte: rand.isEmpty ? null : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rand),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    ...inhalt.kinder,
+                    for (final k in inhalt.kinder) if (!rand.contains(k)) k,
                     GastFuss(kontext: kontext, onVerlassen: _verlassen),
                   ],
                 ),

@@ -1648,6 +1648,7 @@
   "online_kopiert": "Kopiert",
   "online_qr_semantik": "QR-Code zum Beitreten",
   "online_qr_hinweis": "Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.",
+  "online_qr_hinweis_web": "Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.",
   "online_tisch_titel": "Am Tisch",
   "online_tisch_leer": "Noch ist niemand beigetreten.",
   "online_spielleitung": "Gastgeber",
