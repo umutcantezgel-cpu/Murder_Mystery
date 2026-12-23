@@ -31,7 +31,7 @@ GaesteListe gaestelisteFuer(BuildContext context, String akte) => context.read<M
 /// darf. Rein lesend; Änderungen gehen als Nachrichten `sitz`, `besetzung`,
 /// `zuteilen` und `wunsch` an den Raum.
 class LobbyStand {
-  LobbyStand({required this.spieler, required this.rollen, required this.daten, required this.ichId, int? vorgabe})
+  LobbyStand({required this.spieler, required this.rollen, required this.daten, required this.ichId, this.detektivGeschlecht, int? vorgabe})
       : vorgabe = vorgabe ?? standardVorgabe;
 
   /// Aus der Ansicht `zustandFuer` (Lobby) dieses Geräts [ichId]; [vorgabe] ist
@@ -41,6 +41,7 @@ class LobbyStand {
         rollen: ansicht['rollen'] is int ? ansicht['rollen'] as int : null,
         daten: daten,
         ichId: ichId,
+        detektivGeschlecht: ansicht['detektivGeschlecht'] is String ? ansicht['detektivGeschlecht'] as String : null,
         vorgabe: vorgabe,
       );
 
@@ -50,6 +51,9 @@ class LobbyStand {
   final int? rollen;
   final PartyDaten daten;
   final String ichId;
+
+  /// Detektivin (`w`) oder Detektiv, wie der Raum es zeigt.
+  final String? detektivGeschlecht;
 
   /// Rollenzahl, wenn noch niemand eine festgelegt hat: die der Gästeliste,
   /// sonst [standardVorgabe].
@@ -187,7 +191,7 @@ String figurName(PartyDaten daten, String id) {
 /// Aussehen eines Platzes: die Figur des Detektivs auf dem Detektiv-Sitz, sonst
 /// die zugeteilte Figur; Erzähler und Zufall bleiben Schattenriss.
 LookDef? lobbyAussehen(LobbyStand stand, SpielerInfo s) => switch (s.sitz) {
-      Sitz.detektiv => onlineAussehen(stand.daten, onlineDetektivId(stand.daten)),
+      Sitz.detektiv => onlineAussehen(stand.daten, onlineDetektivId(stand.daten), detektiv: stand.detektivGeschlecht),
       Sitz.erzaehler => null,
       _ => onlineAussehen(stand.daten, s.figur),
     };
