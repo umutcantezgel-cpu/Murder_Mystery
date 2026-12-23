@@ -2250,9 +2250,19 @@ class MordakteGame extends Game with KeyboardEvents {
       final frei = _freierBereich();
       final r = balkenGrad.clamp(0.0, 1.0);
       final h = frei.height * 0.085 * (1 - (1 - r) * (1 - r));
-      final balken = Paint()..color = withAlpha(const Color(0xFF050407), 0.94 * r);
-      canvas.drawRect(Rect.fromLTRB(0, 0, size.x, frei.top + h), balken);
-      canvas.drawRect(Rect.fromLTRB(0, frei.bottom - h, size.x, size.y), balken);
+      const dunkel = Color(0xFF050407);
+      if (size.x < size.y) {
+        // Im Hochformat stehen Überschrift und Text dort: Die Balken laufen weich aus.
+        final oben = frei.top + 2.2 * h, unten = frei.bottom - 2.2 * h;
+        Paint verlauf(double von, double nach) => Paint()
+          ..shader = Gradient.linear(Offset(0, von), Offset(0, nach), [withAlpha(dunkel, 0.94 * r), withAlpha(dunkel, 0.7 * r), withAlpha(dunkel, 0)], const [0, 0.45, 1]);
+        canvas.drawRect(Rect.fromLTRB(0, 0, size.x, oben), verlauf(0, oben));
+        canvas.drawRect(Rect.fromLTRB(0, unten, size.x, size.y), verlauf(size.y, unten));
+      } else {
+        final balken = Paint()..color = withAlpha(dunkel, 0.94 * r);
+        canvas.drawRect(Rect.fromLTRB(0, 0, size.x, frei.top + h), balken);
+        canvas.drawRect(Rect.fromLTRB(0, frei.bottom - h, size.x, size.y), balken);
+      }
     }
 
     // 10) Ebenenwechsel (M7a): aus dem Dunkel der Akte aufblenden.
