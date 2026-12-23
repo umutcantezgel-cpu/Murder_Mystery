@@ -57,6 +57,7 @@
   "sendeschluss_04",
   "sendeschluss_05",
   "sendeschluss_06",
+  "sendeschluss_07",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -692,6 +693,17 @@
    "untertitel": {
     "de": "Zwei Dinge sind bewiesen und können nicht beide wahr sein. Siebzehnmal wurde die dunkle Minute geprobt. Lenz setzt eine achtzehnte Probe an und ändert nur eine Kleinigkeit.",
     "en": "Two things have been proved and can't both be true. The dark minute was rehearsed seventeen times. Lenz calls an eighteenth rehearsal and changes just one small thing."
+   },
+   "minuten": 45
+  },
+  "sendeschluss_07": {
+   "titel": {
+    "de": "Sendeschluss",
+    "en": "Sign-Off"
+   },
+   "untertitel": {
+    "de": "Lenz stellt zwei Tassen hin und sagt nichts. In fünfundzwanzig Minuten geht im ganzen Land das Bild aus. Bis dahin soll jemand die Wahrheit gesagt haben, und jemand soll den Mut haben, sie vorzulesen.",
+    "en": "Lenz puts down two cups and says nothing. In twenty-five minutes the picture will go off all over the country. By then somebody should have told the truth, and somebody should have the courage to read it out."
    },
    "minuten": 45
   },
@@ -1462,6 +1474,9 @@
   "sd_gestand": "sendeschluss_06",
   "sd_minute": "sendeschluss_06",
   "sd_vera": "sendeschluss_06",
+  "sd_streifen": "sendeschluss_07",
+  "sd_gestaendnis": "sendeschluss_07",
+  "blatt_sendeschluss_halb": "sendeschluss_07",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
