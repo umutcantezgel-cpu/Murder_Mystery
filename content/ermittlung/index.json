@@ -37,7 +37,8 @@
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
-  "abendfrieden_04"
+  "abendfrieden_04",
+  "abendfrieden_05"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -562,7 +563,19 @@
   "af_wohnt": "abendfrieden_04",
   "af_vier_voelker": "abendfrieden_04",
   "af_tarek_schweigt": "abendfrieden_04",
-  "af_ruediger_nah": "abendfrieden_04"
+  "af_ruediger_nah": "abendfrieden_04",
+  "af_fuenf_alibis": "abendfrieden_05",
+  "af_inventar": "abendfrieden_05",
+  "af_nicht_kasimir": "abendfrieden_05",
+  "af_schild": "abendfrieden_05",
+  "af_heinz_lebt": "abendfrieden_05",
+  "af_anderer_halm": "abendfrieden_05",
+  "af_falsch_gestanden": "abendfrieden_05",
+  "af_band": "abendfrieden_05",
+  "af_sieben": "abendfrieden_05",
+  "af_jutta_sicher": "abendfrieden_05",
+  "af_rueckseite": "abendfrieden_05",
+  "af_quittungen": "abendfrieden_05"
  },
  "orte": [
   "detektei",

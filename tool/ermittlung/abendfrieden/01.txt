@@ -437,8 +437,8 @@ Harald, Heidi, Helga, Horst. Ilse und Inge. Karin hat eine Stütze, Kurt lehnt s
 @stelle kasimir1 ort=zwergenplatz wenn=ereignis:e_streicht
 # Kasimir
 = Kasimir
-Ein Gartenzwerg mit Laterne, so hoch wie ein Kind im Kindergarten. Er lächelt, als hätte er etwas versprochen und würde es auch halten.
-= A garden gnome with a lantern, as tall as a nursery-school child. He is smiling as if he had promised something and meant to keep it.
+Ein Gartenzwerg mit Laterne, etwa so hoch wie ein Gummistiefel und viel schwerer. Er lächelt, als hätte er etwas versprochen und würde es auch halten.
+= A garden gnome with a lantern, about as tall as a wellington boot and much heavier. He is smiling as if he had promised something and meant to keep it.
 +griff muetze1 gibt=af_muetze
 # Die rote Mütze berühren
 = Touch the red cap

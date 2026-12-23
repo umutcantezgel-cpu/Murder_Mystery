@@ -599,7 +599,7 @@
    "ort": "zwergenplatz",
    "titel": "Kasimir",
    "text": [
-    "Ein Gartenzwerg mit Laterne, so hoch wie ein Kind im Kindergarten. Er lächelt, als hätte er etwas versprochen und würde es auch halten."
+    "Ein Gartenzwerg mit Laterne, etwa so hoch wie ein Gummistiefel und viel schwerer. Er lächelt, als hätte er etwas versprochen und würde es auch halten."
    ],
    "wenn": [
     "ereignis:e_streicht"
