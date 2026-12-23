@@ -5,8 +5,8 @@
 = In this rain
 * Vierter Karton, vom Rand eines Stadtanzeigers
 = Fourth box, from the margin of a local paper
-Bleistift, sehr klein, sehr schief. Hinten steht: „Aufgabe fünfundachtzig. Steckte in einer Zeitung, die nicht für mich war.“
-= Pencil, very small, very crooked. On the back it says: “Challenge eighty-five. Was tucked into a newspaper that wasn’t meant for me.”
+Bleistift, sehr klein, sehr schief. Hinten steht: „Aufgabe vierundachtzig. Steckte in einer Zeitung, die nicht für mich war.“
+= Pencil, very small, very crooked. On the back it says: “Challenge eighty-four. Was tucked into a newspaper that wasn’t meant for me.”
 Walter hält das Papier gegen das Licht. Es ist gewellt. „Das ist nass geworden“, sagt er. „Und danach auf einer Heizung getrocknet. Das kenne ich. Ich bin Briefträger.“
 = Walter holds the paper up to the light. It is wavy. “This got wet,” he says. “And then it was dried on a radiator. I know the look. I’m a postman.”
 - sehen in diesem Regen. Nehmen Sie bitte den Schirm.
@@ -197,7 +197,7 @@ Vier Frauen stehen auf der Liste für die Weihnachtsfeier. Die Leiterin fragt je
 * Anmeldung, mit Bleistift ausgefüllt
 = Booking form, filled in with pencil
 „Weihnachten für Alleinreisende. Busfahrt ins Allgäu mit Blockflötenkonzert.“ Eine Person, Einzelzimmer.
-= “Christmas for single travellers. Coach trip to the Allgäu with recorder concert.” One person, single room.
+= “Christmas for single travellers. Coach trip to the Alps with recorder concert.” One person, single room.
 - Abfahrt: vierundzwanzigster Dezember, neun Uhr
 = Departure: the twenty-fourth of December, nine o’clock
 - Bis Freitag kostenlos zu ändern
@@ -329,7 +329,7 @@ Oben steht: „Wegen des Briefes aus der Schule.“ Die Eltern backen nachts Bro
 Bela hat einen Bahnsteig gemalt. Darauf stehen Koffer, ein Vater, eine Mutter und ein Kind. Das Kind hält eine Leine. Am Ende der Leine ist nichts.
 = Bela painted a railway platform. On it are suitcases, a father, a mother and a child. The child is holding a lead. There is nothing at the end of the lead.
 Auf der Rückseite steht: „Krümel hat Angst vor lauten Zügen. Man muss leise sein, sonst hört man ihn nicht, wenn er bellt.“
-= On the back it says: “Krümel is afraid of loud trains. You have to be quiet or you won’t hear him when he barks.”
+= On the back it says: “Crumb is afraid of loud trains. You have to be quiet or you won’t hear him when he barks.”
 +spur
 # Fundbüro der Bahn
 = Railway lost property office
@@ -349,7 +349,7 @@ Auf der Rückseite steht: „Krümel hat Angst vor lauten Zügen. Man muss leise
 * Klebt innen an der Scheibe, von außen kaum zu lesen
 = Stuck to the inside of the window, hardly legible from the street
 „Hund entlaufen. Er heißt Krümel. Er ist gut in Mathe.“ Darunter steht keine Telefonnummer. Bela hat vergessen, dass man eine braucht.
-= “Dog lost. His name is Krümel. He is good at maths.” There is no telephone number underneath. Bela forgot that you need one.
+= “Dog lost. His name is Crumb. He is good at maths.” There is no telephone number underneath. Bela forgot that you need one.
 +schritt loesung=1
 # Seit wann ist Bela still?
 = Since when has Bela been quiet?
@@ -378,7 +378,7 @@ Auf der Rückseite steht: „Krümel hat Angst vor lauten Zügen. Man muss leise
 = He is listening. He has been listening since summer, and everyone takes it for good behaviour or bad.
 +schritt loesung=2
 # Wo ist Krümel?
-= Where is Krümel?
+= Where is Crumb?
 - Noch auf dem Bahnsteig
 = Still on the platform
 - Beim Stationsvorsteher
@@ -417,7 +417,7 @@ Auf der Rückseite steht: „Krümel hat Angst vor lauten Zügen. Man muss leise
 Liebe Detektei, am Montag ging die Tür auf. Da stand Walter mit einer Leine. Diesmal war etwas dran.
 = Dear detectives, on Monday the door opened. There stood Walter with a lead. This time there was something on it.
 Bela hat eine Minute lang nichts gesagt. Dann hat er gefragt: „Was ist sieben mal sieben?“ Krümel hat neunundvierzigmal gebellt. Wir haben alle mitgezählt. Es hat gedauert.
-= Bela said nothing for a minute. Then he asked: “What is seven times seven?” Krümel barked forty-nine times. We all counted along. It took a while.
+= Bela said nothing for a minute. Then he asked: “What is seven times seven?” Crumb barked forty-nine times. We all counted along. It took a while.
 Der Unterricht ist jetzt wieder sehr gestört. Mit freundlichen Grüßen, auch von K. Roth.
 = Lessons are now very disrupted again. Yours sincerely, also from K. Roth.
 
@@ -599,7 +599,7 @@ Die Figuren stehen mitten im Spiel. An der Wand hängen vierzig Postkarten in ei
 = Anyone who no longer wants to play says so honestly and in one sentence.
 +spur
 # Klingelschilder in der Rosenstraße
-= Doorbells in Rosenstraße
+= Doorbells in Rose Street
 * Abgeschrieben von Walter, im Gehen
 = Copied down by Walter as he walked
 - Nummer sieben: K. Blum, dritter Stock
@@ -620,7 +620,7 @@ Die Figuren stehen mitten im Spiel. An der Wand hängen vierzig Postkarten in ei
 - Ein Schachtisch. Durfte nicht gekippt werden. Durfte nicht geschüttelt werden. Der Kunde ist vorausgegangen und hat die Figuren einzeln getragen.
 = One chess table. Not to be tilted. Not to be shaken. The customer walked ahead and carried the pieces one by one.
 - Ziel: Rosenstraße. Der Kunde wollte einen Balkon, von dem man die Sieben sehen kann.
-= Destination: Rosenstraße. The customer wanted a balcony with a view of number seven.
+= Destination: Rose Street. The customer wanted a balcony with a view of number seven.
 +spur
 # Der Mann am Bahnhof von Hainstedt
 = The man at Hainstedt station
@@ -660,9 +660,9 @@ Die Figuren stehen mitten im Spiel. An der Wand hängen vierzig Postkarten in ei
 - In Hainstedt, genau in der Mitte
 = In Hainstedt, exactly halfway
 - In der Rosenstraße sieben
-= At seven Rosenstraße
+= At seven Rose Street
 - In der Rosenstraße neun
-= At nine Rosenstraße
+= At nine Rose Street
 ? Walter hat die Klingeln abgeschrieben. Eine war gestern noch leer.
 = Walter copied down the doorbells. One was still empty yesterday.
 ! Zwei Türen weiter. Er ist sogar umgezogen, obwohl er dachte, Kasimir sei ihm böse.
