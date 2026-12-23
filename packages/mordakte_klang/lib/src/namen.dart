@@ -18,6 +18,8 @@ const Map<String, int> geraeuschNamen = {
   'schritt_schnee': 5,
   'schritt_holz': 5,
   'schritt_sand': 5,
+  'schritt_gras': 5,
+  'schritt_teppich': 5,
   'tuer': 3,
   'klopfen': 2,
   'donner': 3,
