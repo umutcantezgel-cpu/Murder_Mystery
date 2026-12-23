@@ -6,7 +6,8 @@
 //
 // Bilder macht der Rechner daneben (`tool/ci/geraet_bilder.sh`), weil nur er auch Statusleiste, Tastatur und
 // Teilen-Fenster sieht. Dafür öffnet die App Port 8777: `GET /bild` antwortet mit dem Namen des nächsten Bildes,
-// sobald die Ansicht steht. Die nächste Anfrage heißt, dass das Bild gemacht ist und es weitergeht. Am Ende
+// sobald die Ansicht steht. Die nächste Anfrage heißt, dass das Bild gemacht ist und es weitergeht. Dauert es bis
+// zum nächsten Bild länger, kommt zwischendurch `WARTE`, damit der Rechner sieht, dass die App noch lebt. Am Ende
 // kommt `ENDE gut` oder `ENDE fehler`, unter `/bericht` steht der Verlauf.
 import 'dart:async';
 import 'dart:convert';
@@ -43,6 +44,7 @@ class _Spieler {
   late final _bilderDerReihe = StreamIterator(_bilder.stream);
   late final LiveWidgetController _hand = LiveWidgetController(WidgetsBinding.instance);
   Completer<void>? _fotoFertig;
+  Future<bool>? _naechstesBild;
   var _bildNr = 0;
   var _fehler = 0;
 
@@ -53,10 +55,7 @@ class _Spieler {
     unawaited(() async {
       await for (final anfrage in server) {
         if (anfrage.uri.path == '/bild') {
-          _fotoFertig?.complete();
-          _fotoFertig = null;
-          await _bilderDerReihe.moveNext();
-          anfrage.response.write(_bilderDerReihe.current);
+          anfrage.response.write(await _naechste());
         } else {
           anfrage.response.headers.contentType = ContentType('text', 'plain', charset: 'utf-8');
           anfrage.response.write(_bericht.join('\n'));
@@ -64,6 +63,20 @@ class _Spieler {
         await anfrage.response.close();
       }
     }());
+  }
+
+  /// Der Name des nächsten Bildes, oder `WARTE`, wenn noch keins ansteht.
+  Future<String> _naechste() async {
+    var warten = _naechstesBild;
+    if (warten == null) {
+      // Das vorige Bild ist gemacht. Nach einem `WARTE` stand noch keins an, dann ist auch keins fertig.
+      _fotoFertig?.complete();
+      _fotoFertig = null;
+      warten = _naechstesBild = _bilderDerReihe.moveNext();
+    }
+    if (!await warten.timeout(const Duration(seconds: 20), onTimeout: () => false)) return 'WARTE';
+    _naechstesBild = null;
+    return _bilderDerReihe.current;
   }
 
   void _notiz(String text) {
