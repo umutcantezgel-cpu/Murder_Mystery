@@ -4514,5 +4514,12 @@
   "teilen_rechner_oeffnen": "Bild öffnen",
   "fehler_blatt": "Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.",
   "protokoll_text": "Klappt etwas nicht? Das Fehlerprotokoll hilft bei der Suche. Es bleibt auf diesem Rechner, bis du es jemandem schickst.",
-  "protokoll_zeigen": "Protokoll zeigen"
+  "protokoll_zeigen": "Protokoll zeigen",
+  "titel_taste": "Drück eine Taste",
+  "@titel_taste": {
+    "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
+  },
+  "titel_wer": "Wer?",
+  "titel_warum": "Warum?",
+  "titel_womit": "Womit?"
 }

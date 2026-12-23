@@ -8960,6 +8960,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Protokoll zeigen'**
   String get protokoll_zeigen;
+
+  /// Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter
+  ///
+  /// In de, this message translates to:
+  /// **'Drück eine Taste'**
+  String get titel_taste;
+
+  /// No description provided for @titel_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer?'**
+  String get titel_wer;
+
+  /// No description provided for @titel_warum.
+  ///
+  /// In de, this message translates to:
+  /// **'Warum?'**
+  String get titel_warum;
+
+  /// No description provided for @titel_womit.
+  ///
+  /// In de, this message translates to:
+  /// **'Womit?'**
+  String get titel_womit;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

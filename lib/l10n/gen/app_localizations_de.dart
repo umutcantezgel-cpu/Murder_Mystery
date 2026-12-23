@@ -5185,4 +5185,16 @@ class LDe extends L {
 
   @override
   String get protokoll_zeigen => 'Protokoll zeigen';
+
+  @override
+  String get titel_taste => 'Drück eine Taste';
+
+  @override
+  String get titel_wer => 'Wer?';
+
+  @override
+  String get titel_warum => 'Warum?';
+
+  @override
+  String get titel_womit => 'Womit?';
 }

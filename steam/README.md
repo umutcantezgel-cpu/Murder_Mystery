@@ -113,7 +113,8 @@ Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album
 Vorher nicht umstellen: Die Shopseite darf nur versprechen, was im Build steckt.
 
 1. Texte aus `texte/acht-akten/` über die in `texte/` kopieren und den Ordner löschen. Sie nennen acht Akten, die
-   versiegelten Umschläge und im Englischen nicht mehr „in German only“.
+   versiegelten Umschläge, den Fall des Tages und im Englischen nicht mehr „in German only“. Fehlt eins davon im Build,
+   die Zeile streichen.
 2. In Steamworks Englisch ankreuzen (Oberfläche und Untertitel).
 3. Screenshots je Sprache: `flutter build web --release --no-web-resources-cdn`, dann `node tool/steam/screenshots.mjs`.
    Für Englisch beim Bauen `--dart-define=SPRACHE=en` dazu und `SPRACHE=en node tool/steam/screenshots.mjs`.

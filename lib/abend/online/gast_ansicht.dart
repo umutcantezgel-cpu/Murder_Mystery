@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Enden, EndeRegel, LookDef;
+import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Einstimmung, Enden, EndeRegel, LookDef;
 import 'package:mordakte_core/runden.dart' show KartenArt, Sitz, Stufe;
 import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 
@@ -9,6 +9,7 @@ import '../../netz/relay_einstellung.dart';
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
 import '../../party/aufloesungsblatt.dart';
 import '../../party/daten.dart';
+import '../../party/einstimmungsbilder.dart';
 import '../../party/pinnwand.dart';
 import '../../party/rueckblende_ansicht.dart';
 import '../../party/rueckblendebilder.dart';
@@ -245,7 +246,8 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
     case 'intro' when gastMitDiashow(c):
       return _abschnitt(c, rundenMarke, l.online_phase_intro, [GastDiashow(kontext: c)], mitErzaehlertext: false);
     case 'intro':
-      return _abschnitt(c, rundenMarke, l.online_phase_intro, []);
+      final bild = _auftaktBild(c);
+      return _abschnitt(c, rundenMarke, l.online_phase_intro, [?bild], vorleserKarte: bild == null);
     // Langer Abend (M7b): Der Gast-Detektiv geht auf Streifzug (gast_streifzug.dart).
     case 'gespraeche' || 'entscheidungen' when c.ermittelt && c.fassung.istLang && c.v['streifzug'] is Map:
       return _abschnitt(c, rundenMarke, phase == 'gespraeche' ? l.online_phase_gespraeche : l.online_phase_entscheidungen, [?gastMomentAufruf(c), gastDetektivStreifzug(c)]);
@@ -574,6 +576,25 @@ GastSeiteninhalt _abschnitt(GastKontext c, String marke, String titel, List<Widg
       _tisch(c),
     ],
     aktionen: [...aktionen, if (weiter) ...gastWeiter(c)],
+  );
+}
+
+/// Während die Einleitung anderswo vorgelesen wird, liegt am PC das Bild des
+/// Abends auf dem Tisch, darauf die Karte, wer liest. Am Handy steht nur die Karte (`null`).
+Widget? _auftaktBild(GastKontext c) {
+  final daten = c.daten;
+  final kapitel = daten?.einstimmung?.teile.lastOrNull;
+  if (kapitel == null || !MRahmen.doppelseite(c.context) || c.erzaehlerTexte.isNotEmpty || c.v['erzaehlerLiest'] != true) return null;
+  return Padding(
+    padding: const EdgeInsets.only(bottom: MMass.s16),
+    child: EinstimmungsSeite(
+      key: const ValueKey('gast-auftakt-bild'),
+      daten: daten,
+      kennung: Einstimmung.teilKennung(kapitel),
+      detektiv: c.detektivGeschlecht,
+      textHoehe: 330,
+      blatt: VorleserKarte(name: c.leiterName, texte: jZahl(c.v['bausteinZahl'])),
+    ),
   );
 }
 

@@ -34,6 +34,7 @@ Every case can be solved. Your finds hang on a corkboard, with red threads leadi
 [h2]For every evening[/h2]
 [list]
 [*]Pick up an interrupted evening exactly where you left off
+[*]A short case every day: three statements, and one of them cannot be true
 [*]Trading cards, detective classes and ranks as rewards
 [*]A narrator leads you through the evening, the suspects speak in solo play, and every case has its own music
 [*]Suspense without gory scenes

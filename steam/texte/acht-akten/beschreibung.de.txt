@@ -34,6 +34,7 @@ Jeder Fall ist lösbar. Eure Funde hängen an einer Pinnwand, und rote Fäden f�
 [h2]Für jeden Abend[/h2]
 [list]
 [*]Ein unterbrochener Abend geht später genau dort weiter
+[*]Jeden Tag ein kurzer Fall: drei Aussagen, und eine davon kann nicht stimmen
 [*]Sammelkarten, Detektivklassen und Ränge als Belohnung
 [*]Ein Erzähler führt durch den Abend, im Solo-Spiel sprechen auch die Verdächtigen, und jede Akte hat ihre eigene Musik
 [*]Spannung ohne blutige Szenen
