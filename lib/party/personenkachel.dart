@@ -158,10 +158,14 @@ class _PersonenKachelState extends State<PersonenKachel> {
         ],
       ),
     );
+    // Name und Rolle liegen in einer Rollfläche und kämen sonst nicht mit in den Namen des Knopfes.
     return Semantics(
       container: true,
       button: w.onTap != null,
       selected: w.gewaehlt ? true : null,
+      label: [w.name, ?w.dazu, ?w.marke, if (w.erledigt) ?w.erledigtText].where((t) => t.isNotEmpty).join(', ').replaceAll('\n', ', '),
+      onTap: w.onTap,
+      excludeSemantics: true,
       child: w.onTap == null
           ? kachel
           : Material(

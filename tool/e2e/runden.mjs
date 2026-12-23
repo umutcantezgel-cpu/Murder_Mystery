@@ -61,17 +61,20 @@ try {
     assert.equal(await button('Weiter zur Gruppenwahl').count(), 0);
     assert.equal(await button('Aus einer Liste wählen').count(), 0);
     await photo('laufweg', 'Figur geht zum gewählten Ziel');
-    stage = `${width} px · Gesprächspose`;
-    await page.getByText('Das Gespräch führen', { exact: true }).waitFor({ timeout: 20000 });
-    await page.waitForTimeout(120);
-    await photo('pose', 'Gespräch am Ziel');
+    stage = `${width} px · Selbst geführtes Gespräch`;
+    // „Selbst fragen“: Joanna sagt etwas, darunter stehen die eigenen Sätze. Einer wird gesagt, den Rest überspringt die Probe.
+    await button('Überspringen').waitFor({ timeout: 25000 });
+    await photo('gespraech', 'Gespräch am Ziel, selbst geführt');
+    await button('Zeig mir lieber die Bilder von heute.').click();
+    await page.waitForTimeout(900);
+    await button('Überspringen').click();
     stage = `${width} px · Befragungsfund ohne Wurf`;
     await button('Verstanden').waitFor({ timeout: 15000 });
     assert.equal(await button('Würfeln').count(), 0);
     await button('Verstanden').click();
     await button('Aus einer Liste wählen').waitFor();
     assert.equal(errors.length, 0, 'Konsolen- oder Netzwerkfehler');
-    console.log(`RUNDEN OK · ${width} px · Chancen · echter Wurf · Listenwahl · echter Laufweg · Gesprächspose · würfelfreier Fund`);
+    console.log(`RUNDEN OK · ${width} px · Chancen · echter Wurf · Listenwahl · echter Laufweg · selbst geführtes Gespräch · würfelfreier Fund`);
     await page.close();
   }
   const sheet = await browser.newPage({ locale: 'de-DE', viewport: { width: 1220, height: 960 }, deviceScaleFactor: 1 });

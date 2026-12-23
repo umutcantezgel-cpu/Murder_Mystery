@@ -1,27 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte/stil/stil.dart';
 
-/// Sprache des Trailers, dieselbe Angabe wie im Spiel: `--dart-define=SPRACHE=en`.
-const sprache = String.fromEnvironment('SPRACHE', defaultValue: 'de');
-
 /// Eine Zeile des Trailers, die über dem Spiel steht: (von, bis) in Sekunden der Szene.
+/// Was hinter | steht, liegt auf dem schrägen Balken in der Farbe der Akte.
 class Zeile {
-  const Zeile(this.de, this.en, {this.von = 0.4, this.bis = 99, this.rechts = false});
+  const Zeile(this.de, this.en, {this.von = 0.4, this.bis = 99, this.oben = false});
 
   final String de;
 
   /// So, wie der englische Sprecher sie sagt.
   final String en;
-  String get text => sprache == 'en' ? en : de;
 
   final double von;
   final double bis;
 
-  /// Weiter rechts, wenn links unten etwas zu lesen ist.
-  final bool rechts;
+  /// Oben, wenn unten etwas zu lesen ist.
+  final bool oben;
 }
 
-/// Wohin die Kamera zur Sekunde [t] schaut: Punkt des Bildes und Vergrößerung.
+/// Wohin die Kamera zur Sekunde [t] schaut: Punkt des Bildes (1920 × 1080) und Vergrößerung.
 /// Das Spiel zeichnet dabei neu, darum bleibt auch nah alles scharf.
 class Blick {
   const Blick(this.t, this.x, this.y, this.nah);
@@ -41,22 +38,23 @@ class Blick {
     }
     final w = a == b || b.t <= jetzt ? 1.0 : Curves.easeInOutSine.transform(((jetzt - a.t) / (b.t - a.t)).clamp(0.0, 1.0));
     double misch(double u, double v) => u + (v - u) * w;
-    final n = misch(a.nah, b.nah);
+    final n = misch(a.nah, b.nah), mass = s.width / 1920;
     // Nie über den Rand hinaus.
-    final dx = (s.width / 2 - misch(a.x, b.x) * n).clamp(s.width * (1 - n), 0.0);
-    final dy = (s.height / 2 - misch(a.y, b.y) * n).clamp(s.height * (1 - n), 0.0);
+    final dx = (s.width / 2 - misch(a.x, b.x) * mass * n).clamp(s.width * (1 - n), 0.0);
+    final dy = (s.height / 2 - misch(a.y, b.y) * mass * n).clamp(s.height * (1 - n), 0.0);
     return Matrix4.identity()
       ..translateByDouble(dx, dy, 0, 1)
       ..scaleByDouble(n, n, 1, 1);
   }
 }
 
-/// Legt die Zeilen unten über das Spiel. Die Zeit kommt von der Aufnahme, nicht von einer Uhr.
+/// Legt die Zeilen über das Spiel. Die Zeit kommt von der Aufnahme, nicht von einer Uhr.
 class Einblendung extends StatelessWidget {
-  const Einblendung({super.key, required this.zeit, required this.zeilen, this.fahrt = const [], required this.child});
+  const Einblendung({super.key, required this.zeit, required this.zeilen, required this.sprache, required this.akte, this.fahrt = const [], required this.child});
 
   final ValueNotifier<double> zeit;
   final List<Zeile> zeilen;
+  final String sprache, akte;
   final List<Blick> fahrt;
   final Widget child;
 
@@ -64,135 +62,216 @@ class Einblendung extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Directionality(
-        textDirection: TextDirection.ltr,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (fahrt.isEmpty)
-              child
-            else
-              ClipRect(
-                child: LayoutBuilder(
-                  builder: (context, c) => ValueListenableBuilder<double>(
-                    valueListenable: zeit,
-                    builder: (context, jetzt, kind) => Transform(transform: Blick.bei(fahrt, jetzt, c.biggest), child: kind),
-                    child: child,
-                  ),
-                ),
+    textDirection: TextDirection.ltr,
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        if (fahrt.isEmpty)
+          child
+        else
+          ClipRect(
+            child: LayoutBuilder(
+              builder: (context, c) => ValueListenableBuilder<double>(
+                valueListenable: zeit,
+                builder: (context, jetzt, kind) => Transform(transform: Blick.bei(fahrt, jetzt, c.biggest), child: kind),
+                child: child,
               ),
-            if (zeilen.isNotEmpty)
-              IgnorePointer(
+            ),
+          ),
+        if (zeilen.isNotEmpty)
+          IgnorePointer(
+            child: FittedBox(
+              fit: BoxFit.fill,
+              child: SizedBox(
+                width: 1920,
+                height: 1080,
                 child: ValueListenableBuilder<double>(
                   valueListenable: zeit,
                   builder: (context, jetzt, _) => Stack(
                     fit: StackFit.expand,
                     children: [
                       for (final z in zeilen)
-                        if (jetzt >= z.von && jetzt < z.bis) _zeile(z, _weich((jetzt - z.von) / 0.5), _weich((z.bis - jetzt) / 0.3)),
+                        if (jetzt >= z.von && jetzt < z.bis) _zeile(z, jetzt - z.von, _weich((z.bis - jetzt) / 0.25)),
                     ],
                   ),
                 ),
               ),
-          ],
-        ),
-      );
-
-  Widget _zeile(Zeile z, double auf, double ab) => Opacity(
-        opacity: auf * ab,
-        child: Align(
-          alignment: Alignment.bottomRight,
-          child: Container(
-            width: z.rechts ? 1360 : double.infinity,
-            height: 330,
-            alignment: const Alignment(0, 0.5),
-            decoration: BoxDecoration(
-              gradient: z.rechts
-                  ? const RadialGradient(center: Alignment(0, 0.7), radius: 2, colors: [Color(0xF20D0A10), Color(0x000D0A10)], stops: [0.1, 1], transform: _Flach())
-                  : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x000D0A10), Color(0xCC0D0A10), Color(0xF20D0A10)], stops: [0, 0.5, 1]),
             ),
-            child: Transform.translate(
-              offset: Offset(0, 22 * (1 - auf)),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+          ),
+      ],
+    ),
+  );
+
+  Widget _zeile(Zeile z, double seit, double ab) {
+    final f = AkteStil.fuer(akte);
+    final [vorn, ...hinten] = (sprache == 'en' ? z.en : z.de).split('|');
+    // Erst schießt das Wort herein, dann zieht sich der Balken auf.
+    final auf = _weich(seit / 0.35), zug = _weich((seit - 0.14) / 0.35);
+    TextStyle schrift(Color c, {bool schatten = false}) => TextStyle(
+      fontFamily: 'Plakat',
+      fontSize: 118,
+      height: 1.02,
+      fontWeight: FontWeight.w800,
+      fontVariations: const [FontVariation('wght', 850)],
+      color: c,
+      decoration: TextDecoration.none,
+      shadows: schatten ? const [Shadow(blurRadius: 26, color: Color(0xE6000000)), Shadow(blurRadius: 6, color: Color(0x99000000))] : null,
+    );
+    return Opacity(
+      opacity: (auf * ab).clamp(0.0, 1.0),
+      child: Stack(
+        children: [
+          Align(
+            alignment: z.oben ? Alignment.topCenter : Alignment.bottomCenter,
+            child: Container(
+              height: 460,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: z.oben ? Alignment.bottomCenter : Alignment.topCenter,
+                  end: z.oben ? Alignment.topCenter : Alignment.bottomCenter,
+                  colors: [f.nacht.withValues(alpha: 0), f.nacht.withValues(alpha: 0.82), f.nacht],
+                  stops: const [0, 0.55, 1],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 110 - 90 * (1 - auf),
+            top: z.oben ? 78 : null,
+            bottom: z.oben ? null : 84,
+            // Lange Zeilen werden kleiner, statt am Rand abzureißen.
+            width: 1700,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.bottomLeft,
+              child: Row(
                 children: [
-                  Text(
-                    z.text,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'Plakat', fontSize: 66, height: 1.15, fontWeight: FontWeight.w700, color: Color(0xFFF6EEDC), decoration: TextDecoration.none, shadows: [Shadow(blurRadius: 18, color: Color(0xCC000000))]),
-                  ),
-                  const SizedBox(height: 18),
-                  Container(width: 240 * auf, height: 4, color: MRoh.akzent),
+                  if (vorn.trim().isNotEmpty) Text(vorn.trim().toUpperCase(), style: schrift(const Color(0xFFF6EEDC), schatten: true)),
+                  if (hinten.isNotEmpty) ...[
+                    if (vorn.trim().isNotEmpty) const SizedBox(width: 30),
+                    ClipRect(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: zug,
+                        heightFactor: 1,
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(34, 10, 46, 6),
+                          decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 24, links: true)),
+                          child: Text(hinten.first.trim().toUpperCase(), style: schrift(f.signalAuf)),
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
-        ),
-      );
-}
-
-/// Zieht einen runden Verlauf in die Breite des Feldes.
-class _Flach extends GradientTransform {
-  const _Flach();
-
-  @override
-  Matrix4 transform(Rect r, {TextDirection? textDirection}) {
-    final m = Offset(r.center.dx, r.top + r.height * 0.85);
-    return Matrix4.identity()
-      ..translateByDouble(m.dx, m.dy, 0, 1)
-      ..scaleByDouble(1, 0.42, 1, 1)
-      ..translateByDouble(-m.dx, -m.dy, 0, 1);
+        ],
+      ),
+    );
   }
 }
 
-/// Letztes Bild: das Titelbild der Steam-Bibliothek, langsam näher, darunter der Name.
+/// Letztes Bild: das Titelbild der Steam-Bibliothek, langsam näher, davor der Name.
 class Schlussbild extends StatelessWidget {
-  const Schlussbild({super.key, required this.zeit, required this.held});
+  const Schlussbild({super.key, required this.zeit, required this.held, required this.sprache});
 
   final ValueNotifier<double> zeit;
   final ImageProvider held;
+  final String sprache;
 
   @override
-  Widget build(BuildContext context) => Directionality(
-        textDirection: TextDirection.ltr,
-        child: ColoredBox(
-          color: const Color(0xFF0D0A10),
-          child: ValueListenableBuilder<double>(
-            valueListenable: zeit,
-            builder: (context, t, _) {
-              final auf = Curves.easeOut.transform((t / 0.8).clamp(0.0, 1.0));
-              final zug = Curves.easeOutCubic.transform(((t - 0.5) / 0.9).clamp(0.0, 1.0));
-              final unter = Curves.easeOut.transform(((t - 1.5) / 0.8).clamp(0.0, 1.0));
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  Opacity(opacity: auf, child: Transform.scale(scale: 1 + t * 0.012, child: Image(image: held, fit: BoxFit.cover, filterQuality: FilterQuality.high))),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x330D0A10), Color(0x4D0D0A10), Color(0xF20D0A10)], stops: [0, 0.42, 0.78])),
-                  ),
-                  Align(
-                    alignment: const Alignment(0, 0.56),
-                    child: Opacity(
-                      opacity: zug,
+  Widget build(BuildContext context) {
+    final f = AkteStil.fuer('ravensmoor');
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: ColoredBox(
+        color: f.nacht,
+        child: FittedBox(
+          child: SizedBox(
+            width: 1920,
+            height: 1080,
+            child: ValueListenableBuilder<double>(
+              valueListenable: zeit,
+              builder: (context, t, _) {
+                final auf = Curves.easeOut.transform((t / 0.6).clamp(0.0, 1.0));
+                final zug = Curves.easeOutCubic.transform(((t - 0.35) / 0.5).clamp(0.0, 1.0));
+                final unter = Curves.easeOutCubic.transform(((t - 1.5) / 0.5).clamp(0.0, 1.0));
+                return Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Opacity(
+                      opacity: auf,
                       child: Transform.scale(
-                        scale: 1.06 - 0.06 * zug,
-                        child: ShaderMask(
-                          shaderCallback: (r) => const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [MRoh.akzentHell, MRoh.akzent, Color(0xFFB87416)]).createShader(r),
-                          child: const Text('MORDAKTE', style: TextStyle(fontFamily: 'Plakat', fontSize: 190, height: 1, letterSpacing: 24, fontWeight: FontWeight.w800, color: Colors.white, decoration: TextDecoration.none)),
+                        scale: 1 + t * 0.01,
+                        child: Image(image: held, fit: BoxFit.cover, filterQuality: FilterQuality.high),
+                      ),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [f.nacht.withValues(alpha: 0), f.nacht.withValues(alpha: 0.25), f.nacht.withValues(alpha: 0.96)],
+                          stops: const [0, 0.45, 0.86],
                         ),
                       ),
                     ),
-                  ),
-                  Align(
-                    alignment: const Alignment(0, 0.8),
-                    child: Opacity(
-                      opacity: unter,
-                      child: const Text(sprache == 'en' ? 'The crime evening for 1 to 20 people' : 'Der Krimi-Abend für 1 bis 20 Leute', style: TextStyle(fontFamily: 'Plakat', fontSize: 52, fontWeight: FontWeight.w600, color: Color(0xFFF6EEDC), decoration: TextDecoration.none)),
+                    Align(
+                      alignment: const Alignment(0, 0.52),
+                      child: Opacity(
+                        opacity: zug,
+                        child: Transform.scale(
+                          scale: 1.14 - 0.14 * zug,
+                          child: const Text(
+                            'MORDAKTE',
+                            style: TextStyle(
+                              fontFamily: 'Plakat',
+                              fontSize: 270,
+                              height: 1,
+                              letterSpacing: 6,
+                              fontVariations: [FontVariation('wght', 850)],
+                              color: Color(0xFFF6EEDC),
+                              decoration: TextDecoration.none,
+                              shadows: [Shadow(blurRadius: 40, color: Color(0xCC000000))],
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              );
-            },
+                    Align(
+                      alignment: const Alignment(0, 0.82),
+                      child: ClipRect(
+                        child: Align(
+                          widthFactor: unter,
+                          heightFactor: 1,
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(38, 12, 46, 9),
+                            decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 18, links: true)),
+                            child: Text(
+                              sprache == 'en' ? 'THE CRIME EVENING FOR 1 TO 20 PEOPLE' : 'DER KRIMI-ABEND FÜR 1 BIS 20 LEUTE',
+                              maxLines: 1,
+                              softWrap: false,
+                              style: TextStyle(
+                                fontFamily: 'Plakat',
+                                fontSize: 60,
+                                height: 1.05,
+                                fontVariations: const [FontVariation('wght', 750)],
+                                color: f.signalAuf,
+                                decoration: TextDecoration.none,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
-      );
+      ),
+    );
+  }
 }
