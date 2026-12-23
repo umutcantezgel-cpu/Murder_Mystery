@@ -124,9 +124,42 @@ class FloorPainter {
       default:
         _planks(c, g, base, alt, rng);
     }
+    if (g.outdoor && g.style == 'stone') {
+      for (final p in props.values) {
+        if (p.gestalt == 'brunnen_geleucht' && g.tiles.contains(Pt(p.x, p.y))) _pflasterkreis(c, Offset(p.x + 0.5, p.y + 0.5), base, alt, rng);
+      }
+    }
     if (wetter == 'snow' && g.outdoor && g.style != 'snow') _raureif(c, g, isWall, rng);
     _ambientOcclusion(c, g, isWall, props);
     c.restore();
+  }
+
+  /// Rund um den Brunnen liegen kleine Pflastersteine in Kreisen, außen
+  /// schließt ein Band aus langen Steinen ab.
+  void _pflasterkreis(Canvas c, Offset m, Color base, Color alt, Rng rng) {
+    const aussen = 2.75, reihe = 0.23;
+    c.drawCircle(m, aussen, Paint()..color = shade(alt, -0.45));
+    final p = Paint();
+    for (var r = 0.35; r < aussen - 0.02; r += reihe) {
+      final rand = r + reihe * 1.5 > aussen;
+      final n = (2 * math.pi * r / (rand ? 0.46 : 0.25)).round();
+      final versatz = rng.nextDouble();
+      for (var i = 0; i < n; i++) {
+        final w0 = (i + versatz) / n * 2 * math.pi, w1 = w0 + 2 * math.pi / n - 0.035 / r;
+        final r0 = r + 0.012, r1 = r + reihe - 0.018;
+        final stein = Path()
+          ..arcTo(Rect.fromCircle(center: m, radius: r1), w0, w1 - w0, true)
+          ..arcTo(Rect.fromCircle(center: m, radius: r0), w1, w0 - w1, false)
+          ..close();
+        final f = mix(base, alt, rng.nextDouble() * 0.8);
+        c.drawPath(stein, p..color = shade(f, (rand ? 0.16 : 0.04) + (rng.nextDouble() - 0.5) * 0.2));
+        // Licht von oben links auf der Kante jedes Steins.
+        if (rng.chance(0.55)) {
+          final a = Offset(math.cos(w0), math.sin(w0)) * r1, b = Offset(math.cos(w1), math.sin(w1)) * r1;
+          c.drawLine(m + a, m + b, Paint()..color = withAlpha(math.sin(w0) + math.cos(w0) < 0 ? _white : _black, 0.16)..strokeWidth = 0.018);
+        }
+      }
+    }
   }
 
   /// Raureif auf Pflaster und Dielen: weiße Schleier, Schnee an den Mauern und
