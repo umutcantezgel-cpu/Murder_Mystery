@@ -5,7 +5,6 @@ import '../../l10n/lookup.dart';
 import '../../party/bildschirme/detektiv_karte.dart';
 import '../../party/erzaehlerakte_ansicht.dart';
 import '../../party/party_stil.dart';
-import '../../party/tischumschlaege.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
 import 'gastgeber_sitzung.dart';
@@ -13,9 +12,8 @@ import 'online_teile.dart';
 
 /// Rollenphase auf dem Gastgebergerät: Jede Person liest ihre Rolle auf dem
 /// eigenen Gerät; hier steht nur, wer schon fertig ist. Statt der Geräteübergabe
-/// des Spiels an einem Gerät (`RollenBildschirm`), im selben Rahmen: ein
-/// Wartezettel, das Gästeregister mit den Fotoabzügen der Figuren und darunter
-/// die Bots mit ihrem Stempel.
+/// des Spiels an einem Gerät (`RollenBildschirm`), im selben Rahmen: der Stand
+/// und alle Gäste als ihre Figuren; wer fertig ist, steht im Licht. Darunter die Bots.
 class GastgeberRollenWarten extends StatelessWidget {
   const GastgeberRollenWarten({super.key, required this.sitzung});
 
@@ -63,20 +61,10 @@ class GastgeberRollenWarten extends StatelessWidget {
                   const SizedBox(height: MMass.s16),
                 ],
                 if (!breit) ...[stand, const SizedBox(height: MMass.s24)],
-                MSpalten(
-                  mindestens: 4,
+                PlatzReihe(
                   kinder: [
-                    for (var i = 0; i < menschen.length; i++)
-                      _GastZeile(
-                        nr: i,
-                        name: menschen[i].name,
-                        rolle: menschen[i].rolle!,
-                        sitzung: s,
-                        fertig: s.gelesen.contains(menschen[i].rolle),
-                        online: menschen[i].online,
-                        fertigText: l.online_rollen_gelesen,
-                        offenText: l.online_rollen_liest,
-                      ),
+                    for (final g in menschen)
+                      _platz(l, s, g, fertig: s.gelesen.contains(g.rolle), fertigText: l.online_rollen_gelesen, offenText: l.online_rollen_liest),
                   ],
                 ),
                 _Bots(sitzung: s),
@@ -126,46 +114,13 @@ class GastgeberGruppenwahl extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!breit) ...[stand, const SizedBox(height: MMass.s24)],
-                if (breit)
-                  // Am PC liegt je Person ein Umschlag auf dem Tisch; die Bots haben schon gewählt.
-                  Tischumschlaege(
-                    siegel: AkteStil.fuer(s.daten.fall).sigel,
-                    umschlaege: [
-                      for (final g in menschen)
-                        _umschlag(
-                          l,
-                          s,
-                          rolle: g.rolle!,
-                          name: g.name,
-                          zu: s.gestimmt.contains(g.rolle),
-                          vermerk: s.gestimmt.contains(g.rolle)
-                              ? l.online_wahl_abgegeben_kurz
-                              : g.online
-                                  ? l.online_wahl_waehlt
-                                  : l.online_getrennt,
-                        ),
-                      for (final r in _botRollen(s)) _umschlag(l, s, rolle: r, name: s.figurName(r), zu: true, vermerk: l.online_bot_stempel),
-                    ],
-                  )
-                else ...[
-                  MSpalten(
-                    mindestens: 4,
-                    kinder: [
-                      for (var i = 0; i < menschen.length; i++)
-                        _GastZeile(
-                          nr: i,
-                          name: menschen[i].name,
-                          rolle: menschen[i].rolle!,
-                          sitzung: s,
-                          fertig: s.gestimmt.contains(menschen[i].rolle),
-                          online: menschen[i].online,
-                          fertigText: l.online_wahl_abgegeben_kurz,
-                          offenText: l.online_wahl_waehlt,
-                        ),
-                    ],
-                  ),
-                  _Bots(sitzung: s),
-                ],
+                PlatzReihe(
+                  kinder: [
+                    for (final g in menschen)
+                      _platz(l, s, g, fertig: s.gestimmt.contains(g.rolle), fertigText: l.online_wahl_abgegeben_kurz, offenText: l.online_wahl_waehlt),
+                  ],
+                ),
+                _Bots(sitzung: s),
               ],
             ),
           );
@@ -173,8 +128,19 @@ class GastgeberGruppenwahl extends StatelessWidget {
       );
 }
 
-Tischumschlag _umschlag(L l, GastgeberSitzung s, {required String rolle, required String name, required bool zu, required String vermerk}) =>
-    Tischumschlag(rolle: rolle, name: name, look: s.figurAussehen(rolle), farbe: s.figurFarbe(rolle), zu: zu, zustand: vermerk, vermerk: vermerk);
+/// Ein Gast mit seiner Figur. Unter dem Namen der Figur steht nur, wie weit er ist, nie was er gewählt hat.
+Widget _platz(L l, GastgeberSitzung s, SpielerInfo g, {required bool fertig, required String fertigText, required String offenText}) {
+  final figur = s.figurName(g.rolle!);
+  return PlatzKachel(
+    key: ValueKey('platz-${g.id}'),
+    name: g.name,
+    unter: figur != g.name ? figur : null,
+    look: s.figurAussehen(g.rolle!),
+    farbe: s.figurFarbe(g.rolle!),
+    zustand: fertig ? PlatzZustand.fertig : (g.online ? PlatzZustand.offen : PlatzZustand.getrennt),
+    zustandText: fertig ? fertigText : (g.online ? offenText : l.online_getrennt),
+  );
+}
 
 /// Rollen ohne Gast.
 List<String> _botRollen(GastgeberSitzung s) {
@@ -182,50 +148,7 @@ List<String> _botRollen(GastgeberSitzung s) {
   return [for (final r in s.besetzt) if (!menschen.contains(r)) r];
 }
 
-/// Ein Gast als Karteikarte: Fotoabzug der Figur, Name, Figur und Zustand
-/// (Stempel, wenn fertig; sonst „noch dabei“ oder „getrennt“).
-class _GastZeile extends StatelessWidget {
-  const _GastZeile({
-    required this.nr,
-    required this.name,
-    required this.rolle,
-    required this.sitzung,
-    required this.fertig,
-    required this.online,
-    required this.fertigText,
-    required this.offenText,
-  });
-
-  final int nr;
-  final String name;
-  final String rolle;
-  final GastgeberSitzung sitzung;
-  final bool fertig;
-  final bool online;
-  final String fertigText;
-  final String offenText;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final figur = sitzung.figurName(rolle);
-    final Widget marke = fertig
-        ? onlineStempel(fertigText)
-        : online
-            ? MChip(offenText, icon: Icons.hourglass_empty_rounded, farbe: MRoh.tinteLeise)
-            : MChip(l.online_getrennt, icon: Icons.wifi_off_rounded, farbe: onlineWarnTinte);
-    return OnlinePlatzKarte(
-      nr: nr,
-      name: name,
-      unter: figur != name ? figur : null,
-      look: sitzung.figurAussehen(rolle),
-      farbe: sitzung.figurFarbe(rolle),
-      zustand: marke,
-    );
-  }
-}
-
-/// Die Rollen ohne Gast: Fotoabzüge mit dem Stempel „Bot“.
+/// Die Rollen ohne Gast: ihre Köpfe mit dem Vermerk „Bot“.
 class _Bots extends StatelessWidget {
   const _Bots({required this.sitzung});
 
@@ -237,7 +160,7 @@ class _Bots extends StatelessWidget {
     final bots = _botRollen(s);
     if (bots.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: MMass.s12),
+      padding: const EdgeInsets.only(top: MMass.s24),
       child: OnlineBotReihe(
         stempel: L.of(context).online_bot_stempel,
         bots: [for (final r in bots) (look: s.figurAussehen(r), name: s.figurName(r), farbe: s.figurFarbe(r))],

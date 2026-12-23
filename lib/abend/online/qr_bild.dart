@@ -1,7 +1,6 @@
 import 'package:barcode/barcode.dart';
 import 'package:flutter/material.dart';
 
-import '../../stil/stil.dart';
 
 /// QR-Code als Zeichnung: Module in tiefschwarzer Drucktinte auf weißem Grund
 /// mit Ruhezone, wie auf eine Platzkarte gedruckt (ein QR-Code braucht hellen
@@ -84,7 +83,7 @@ class _QrMaler extends CustomPainter {
     final inner = size.width - 2 * rand;
     // Ohne Kantenglättung und auf ganze Pixel gerundet: keine hellen Nähte zwischen Modulen.
     final tinte = Paint()
-      ..color = Color.lerp(MRoh.tinte, Colors.black, 0.6)!
+      ..color = const Color(0xFF111111)
       ..isAntiAlias = false;
     for (final m in module) {
       final l = (rand + m.left * inner).floorToDouble();

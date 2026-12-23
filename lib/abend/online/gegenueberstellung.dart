@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../../stil/stil.dart';
 import '../../ui/widgets/portrait.dart';
+import 'online_teile.dart' show plakatLicht;
 
 /// Eine verdächtige Person in der [Gegenueberstellung].
 typedef Verdaechtig = ({String id, String name, String titel, LookDef? look, Color farbe});
@@ -62,9 +63,7 @@ class _Feld extends StatelessWidget {
     final f = MFarben.von(context);
     final s = MSchrift.von(context);
     final p = person;
-    // Dunkle und graue Figurenfarben bekommen Licht, sonst stünde jemand vor schwarzer Wand.
-    final ton = HSLColor.fromColor(HSLColor.fromColor(p.farbe).saturation < 0.18 ? Color.lerp(p.farbe, f.akzent, 0.3)! : p.farbe);
-    final licht = ton.withLightness(ton.lightness.clamp(0.3, 0.48)).toColor();
+    final licht = plakatLicht(p.farbe, f.akzent);
     final dauer = MBewegung.normal(context);
     return Semantics(
       button: true,

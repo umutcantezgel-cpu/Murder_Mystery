@@ -552,7 +552,7 @@ class BegleiterKarte extends StatelessWidget {
                   children: [
                     Text(l.begleiter_anleitung(name), style: MPapierSchrift.text),
                     const SizedBox(height: MMass.s12),
-                    OnlineCodeTafel(key: const ValueKey('begleiter-code'), code: code, link: beitrittsLink(code), sigel: AkteStil.fuer(b.sitzung.daten.fall).sigel),
+                    OnlineCodeTafel(key: const ValueKey('begleiter-code'), code: code, link: beitrittsLink(code)),
                     const SizedBox(height: MMass.s12),
                     Text(l.begleiter_hinweis, style: MPapierSchrift.leise),
                   ],

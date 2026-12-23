@@ -187,6 +187,12 @@ String figurName(PartyDaten daten, String id) {
   return n is String ? n : id;
 }
 
+/// Farbe einer Figur der Akte, sonst `null`.
+Color? figurFarbe(PartyDaten daten, String? id) {
+  final code = id == null ? null : daten.kanon.figur(id)?['colorCode'];
+  return code is String && RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(code) ? Color(0xFF000000 | int.parse(code.substring(1), radix: 16)) : null;
+}
+
 /// Aussehen eines Platzes: die Figur des Detektivs auf dem Detektiv-Sitz, sonst
 /// die zugeteilte Figur; Erzähler und Zufall bleiben Schattenriss.
 LookDef? lobbyAussehen(LobbyStand stand, SpielerInfo s) => switch (s.sitz) {
@@ -214,23 +220,21 @@ class LobbyTisch extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         OnlineRegisterKopf('${l.online_tisch_titel} (${spieler.length})'),
-        // Steht der PC am Fernseher, sollen alle Gäste ohne Rollen im Bild sein.
-        MSpalten(mindestens: 4, kinder: [for (var i = 0; i < spieler.length; i++) LobbyPlatz(stand: stand, spieler: spieler[i], nr: i, befehl: befehl)]),
-        const SizedBox(height: MMass.s4),
+        PlatzReihe(kinder: [for (final s in spieler) LobbyPlatz(key: ValueKey(s.id), stand: stand, spieler: s, befehl: befehl)]),
+        const SizedBox(height: MMass.s12),
         ?fuss,
       ],
     );
   }
 }
 
-/// Ein Platz der Lobby: Kopf (Detektiv, zugeteilte Figur, sonst leer), Name, darunter Sitz oder Figur und Wunsch, rechts der
-/// Zustand. Darf dieses Gerät zuteilen, ist die Karte eine Tippfläche.
+/// Ein Platz der Lobby: die Figur groß (Detektiv, zugeteilte Figur, sonst ein Würfel), darunter Name, Sitz oder
+/// Figur, Wunsch und Zustand. Darf dieses Gerät zuteilen, ist die Kachel eine Tippfläche.
 class LobbyPlatz extends StatelessWidget {
-  const LobbyPlatz({super.key, required this.stand, required this.spieler, required this.nr, required this.befehl});
+  const LobbyPlatz({super.key, required this.stand, required this.spieler, required this.befehl});
 
   final LobbyStand stand;
   final SpielerInfo spieler;
-  final int nr;
   final LobbyBefehl befehl;
 
   /// Darf dieses Gerät hier etwas ändern? Sitze nur der Gastgeber (wenn es für
@@ -244,22 +248,21 @@ class LobbyPlatz extends StatelessWidget {
     final l = L.of(context);
     final s = spieler;
     // Der Gastgeber startet den Abend; „bereit“ gibt es für ihn nicht (seine Zeile sagt „Gastgeber“).
-    final Widget? zustand = !s.online
-        ? MChip(l.online_getrennt, icon: Icons.wifi_off_rounded, farbe: onlineWarnTinte)
+    final (PlatzZustand? zustand, String text) = !s.online
+        ? (PlatzZustand.getrennt, l.online_getrennt)
         : s.istGastgeber
-            ? null
+            ? (null, '')
             : s.bereit
-            ? onlineStempel(l.online_bereit)
-            : MChip(l.online_nicht_bereit, icon: Icons.hourglass_empty_rounded, farbe: MFarben.von(context).papierLeise);
-    final karte = OnlinePlatzKarte(
-      name: s.name,
-      notiz: s.id == stand.ichId ? '(${l.common_you})' : null,
+                ? (PlatzZustand.fertig, l.online_bereit)
+                : (PlatzZustand.offen, l.online_nicht_bereit);
+    final karte = PlatzKachel(
+      name: s.id == stand.ichId ? '${s.name} · (${l.common_you})' : s.name,
       unter: lobbyUnterzeile(l, stand, s),
       look: lobbyAussehen(stand, s),
+      farbe: figurFarbe(stand.daten, s.figur),
       zustand: zustand,
-      blass: !s.online,
-      icon: s.sitz == Sitz.erzaehler ? Icons.menu_book_rounded : Icons.person_rounded,
-      nr: nr,
+      zustandText: text,
+      icon: s.sitz == Sitz.erzaehler ? Icons.menu_book_rounded : Icons.casino_rounded,
     );
     if (!_antippbar) return KeyedSubtree(key: ValueKey('lobby-platz-${s.id}'), child: karte);
     return Semantics(
@@ -448,10 +451,8 @@ class _FigurKachel extends StatelessWidget {
   }
 }
 
-/// Zahl der Rollen: mindestens so viele wie Geräte ohne
-/// Sitz, höchstens die Besetzung der Akte. Freie Rollen übernehmen Bots; je Bot
-/// steht ein Zeichen da. Ohne [onAendern] nur zum
-/// Lesen (Gäste ohne Sitz).
+/// Zahl der Rollen und wer dann mitspielt: mindestens so viele wie Geräte ohne Sitz, höchstens die
+/// Besetzung der Akte. Freie Rollen übernehmen Bots. Ohne [onAendern] nur zum Lesen (Gäste ohne Sitz).
 class LobbyRollenTafel extends StatelessWidget {
   const LobbyRollenTafel({super.key, required this.stand, this.onAendern});
 
@@ -461,66 +462,89 @@ class LobbyRollenTafel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
+    final f = MFarben.von(context);
     final anzahl = stand.anzahl, min = stand.min, max = stand.max;
     final aendern = onAendern;
     final bots = (anzahl - stand.ohneSitz.length).clamp(0, anzahl).toInt();
-    final gesperrt = MRoh.tinte.withValues(alpha: 0.28);
-    return MBlatt(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(l.online_rollen_titel, style: MPapierSchrift.zwischentitel.copyWith(color: MFarben.von(context).akzentHell)),
+    Widget knopf(IconData icon, String text, bool frei, int neu) => IconButton(
+          tooltip: text,
+          onPressed: frei ? () => aendern!(neu) : null,
+          iconSize: 30,
+          icon: Icon(icon),
+          color: f.akzent,
+          disabledColor: f.papier.withValues(alpha: 0.2),
+        );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(container: true, child: Text(l.online_rollen_anzahl(anzahl), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 30))),
+        Text(l.online_rollen_bots(bots), style: MPapierSchrift.leise),
+        if (aendern != null)
+          Row(
+            children: [
+              knopf(Icons.remove_circle_outline, l.online_rollen_weniger, anzahl > min, anzahl - 1),
+              Expanded(
+                child: min >= max
+                    ? const SizedBox.shrink()
+                    : Slider(
+                        value: anzahl.toDouble(),
+                        min: min.toDouble(),
+                        max: max.toDouble(),
+                        divisions: max - min,
+                        activeColor: f.akzent,
+                        inactiveColor: f.papier.withValues(alpha: 0.18),
+                        thumbColor: f.akzentHell,
+                        semanticFormatterCallback: (v) => l.online_rollen_anzahl(v.round()),
+                        onChanged: (v) => aendern(v.round()),
+                      ),
+              ),
+              knopf(Icons.add_circle_outline, l.online_rollen_mehr, anzahl < max, anzahl + 1),
+            ],
+          )
+        else
           const SizedBox(height: MMass.s12),
-          Semantics(container: true, child: Text(l.online_rollen_anzahl(anzahl), textAlign: TextAlign.center, style: MPapierSchrift.titel)),
-          if (aendern != null)
-            Row(
-              children: [
-                IconButton(
-                  tooltip: l.online_rollen_weniger,
-                  onPressed: anzahl > min ? () => aendern(anzahl - 1) : null,
-                  icon: const Icon(Icons.remove_circle_outline),
-                  color: MRoh.tinte,
-                  disabledColor: gesperrt,
-                ),
-                Expanded(
-                  child: min >= max
-                      ? const SizedBox.shrink()
-                      : Slider(
-                          value: anzahl.toDouble(),
-                          min: min.toDouble(),
-                          max: max.toDouble(),
-                          divisions: max - min,
-                          activeColor: MFarben.von(context).akzent,
-                          inactiveColor: MRoh.tinte.withValues(alpha: 0.18),
-                          thumbColor: MFarben.von(context).akzentHell,
-                          semanticFormatterCallback: (v) => l.online_rollen_anzahl(v.round()),
-                          onChanged: (v) => aendern(v.round()),
-                        ),
-                ),
-                IconButton(
-                  tooltip: l.online_rollen_mehr,
-                  onPressed: anzahl < max ? () => aendern(anzahl + 1) : null,
-                  icon: const Icon(Icons.add_circle_outline),
-                  color: MRoh.tinte,
-                  disabledColor: gesperrt,
-                ),
-              ],
-            ),
-          const SizedBox(height: MMass.s4),
-          Text(l.online_rollen_bots(bots), style: MPapierSchrift.text),
-          if (bots > 0) ...[
-            const SizedBox(height: MMass.s16),
-            OnlineBotReihe(bots: [for (var i = 0; i < bots; i++) (look: null, name: null, farbe: null)], stempel: l.online_bot_stempel),
-          ],
-          if (aendern != null) ...[
-            const SizedBox(height: MMass.s16),
-            Text(l.online_rollen_hinweis, style: MPapierSchrift.leise),
-          ],
+        _Mitspielende(stand: stand),
+        if (aendern != null) ...[
+          const SizedBox(height: MMass.s8),
+          Text(l.online_rollen_hinweis, style: MPapierSchrift.leise),
         ],
-      ),
+      ],
     );
+  }
+}
+
+/// Die Köpfe der besetzten Figuren; wer schon jemandem gehört, trägt dessen Namen im Licht der Akte.
+class _Mitspielende extends StatelessWidget {
+  const _Mitspielende({required this.stand});
+
+  final LobbyStand stand;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    Widget kopf(String figur) {
+      final gast = stand.inhaberVon(figur);
+      final name = figurName(stand.daten, figur);
+      return Semantics(
+        label: gast == null ? name : '$name, ${gast.name}',
+        excludeSemantics: true,
+        child: SizedBox(
+          width: 62,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              OnlineKopf(look: onlineAussehen(stand.daten, figur), groesse: 58, farbe: gast == null ? null : f.akzent),
+              const SizedBox(height: 4),
+              MGanzeWorte(name, textAlign: TextAlign.center, stil: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.15), minimum: 7),
+              if (gast != null) Text(gast.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: MPapierSchrift.leise.copyWith(fontSize: 13, color: f.akzentHell)),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Wrap(spacing: 8, runSpacing: 10, children: [for (final r in stand.besetzt) kopf(r)]);
   }
 }
 

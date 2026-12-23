@@ -14,7 +14,11 @@ import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/belohnung_seite.dart';
 import 'package:mordakte/abend/online/beitreten_seite.dart';
 import 'package:mordakte/abend/online/gast_seite.dart';
+import 'package:mordakte/abend/online/gastgeber_lobby.dart';
+import 'package:mordakte/abend/online/gastgeber_sitzung.dart';
+import 'package:mordakte/abend/online/gastgeber_wartet.dart';
 import 'package:mordakte/abend/online/online_halter.dart';
+import 'package:mordakte/abend/online/qr_bild.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/sammlung_seite.dart';
 import 'package:mordakte/karten/deck_seite.dart';
@@ -22,7 +26,7 @@ import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/karten/widgets/karten_ansicht.dart';
 import 'package:mordakte/karten/widgets/karten_schau.dart';
 import 'package:mordakte/meta/meta_store.dart';
-import 'package:mordakte/stil/stil.dart' show RollFlaeche;
+import 'package:mordakte/stil/stil.dart' show AkteThema, RollFlaeche;
 import 'package:mordakte/ui/screens/profile_screen.dart';
 import 'package:mordakte_core/runden.dart';
 import 'package:provider/provider.dart';
@@ -124,6 +128,32 @@ void main() {
       }
 
       await bild('beitreten', (_) => const BeitretenSeite(raum: 'abcdef'));
+      // Der Gastgeber: Lobby, Warten auf die Rollen, Gruppenwahl.
+      final offen = lobbyRaum(langerName: false)
+        ..nachricht('gastgeber', {'typ': 'besetzung', 'rollen': 7})
+        ..nachricht('gastgeber', {'typ': 'zuteilen', 'spieler': 'g2', 'rolle': 'fatma'})
+        ..nachricht('g2', {'typ': 'bereit', 'wert': true});
+      online.uebernehmeDienst(TestLobbyDienst(offen));
+      await bild('g-lobby', (_) => const GastgeberLobbySeite());
+      await bild('g-lobby-unten', (_) => const GastgeberLobbySeite(), rollen: 620);
+      await bild('g-lobby-qr', (_) => const GastgeberLobbySeite(), vorher: () async {
+        await t.ensureVisible(find.byType(QrBild));
+        await t.tap(find.byType(QrBild));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 500));
+      });
+      if (find.byKey(const ValueKey('qr-gross')).evaluate().isNotEmpty) {
+        await t.tap(find.byKey(const ValueKey('qr-gross')));
+        await t.pump(const Duration(seconds: 1));
+      }
+      final wartet = sitzRaum()..nachricht('g1', {'typ': 'rollenGelesen'});
+      final rollen = GastgeberSitzung(TestAbendDienst(wartet));
+      await bild('g-rollen', (_) => AkteThema(akte: 'schlosskeller', child: Scaffold(body: GastgeberRollenWarten(sitzung: rollen))));
+      final waehlt = sitzRaum();
+      spieleBisSitz(waehlt, 'gruppenwahl', detektiv: 'gastgeber', leiter: 'gastgeber');
+      waehlt.nachricht('g1', {'typ': 'stimme', 'kooperativ': true});
+      final wahl = GastgeberSitzung(TestAbendDienst(waehlt));
+      await bild('g-wahl', (_) => AkteThema(akte: 'schlosskeller', child: Scaffold(body: GastgeberGruppenwahl(sitzung: wahl))));
       await gast('lobby', lobbyRaum(langerName: false));
       await gast('lobby-unten', lobbyRaum(langerName: false), rollen: 700);
       final raum = sitzRaum(einfluss: akteDaten('schlosskeller').einfluss);
