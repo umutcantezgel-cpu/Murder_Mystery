@@ -13,6 +13,7 @@ import '../../party/einstimmungsbilder.dart';
 import '../../party/pinnwand.dart';
 import '../../party/rueckblende_ansicht.dart';
 import '../../party/rueckblendebilder.dart';
+import '../../party/schon_gesagt.dart';
 import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
@@ -863,7 +864,7 @@ class _BotBlase extends StatelessWidget {
           const SizedBox(height: MMass.s12),
           Text(jText(g['text']), style: MPapierSchrift.kursiv),
           for (final p in preis)
-            if (jText(p['text']).isNotEmpty)
+            if (!schonGesagt(jText(g['text']), jText(p['text'])))
               Padding(
                 padding: const EdgeInsets.only(top: MMass.s8),
                 child: Text('${l.online_preisgabe}: ${jText(p['text'])}', style: MPapierSchrift.hand.copyWith(fontSize: 22)),
