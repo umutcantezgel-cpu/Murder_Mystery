@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../../stil/schonung.dart';
 import '../iso_math.dart';
 import '../szenen_erweiterung.dart' show Handlungsbild;
+import 'lighting.dart' show LightingRenderer;
 import 'palette.dart';
 
 export '../szenen_erweiterung.dart' show Handlungsbild;
@@ -50,6 +52,38 @@ abstract final class WahlZeichen {
     return p..close();
   }
 
+  /// Im Browser ([Schonung]) entsteht jedes Zeichen einmal und wird dann gestempelt. Dort
+  /// rechnet der Prozessor sonst jede geschwungene Form in jedem Bild neu aus.
+  static final Map<Object, Image> _stempel = {};
+  static const _stempelRes = 5.0;
+
+  static void _stempeln(Canvas c, Object schluessel, Rect feld, double deckung, void Function(Canvas c) malen) {
+    final bild = Schonung.an ? _stempel[schluessel] ?? LightingRenderer.rastern(feld, _stempelRes, malen) : null;
+    if (bild == null) {
+      if (deckung < 0.99) c.saveLayer(feld, Paint()..color = Color.fromRGBO(0, 0, 0, deckung));
+      malen(c);
+      if (deckung < 0.99) c.restore();
+      return;
+    }
+    _stempel[schluessel] = bild;
+    c.drawImageRect(
+      bild,
+      Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+      feld,
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = Color.fromRGBO(0, 0, 0, deckung),
+    );
+  }
+
+  static const _ansteckerFeld = Rect.fromLTRB(-14, -30, 14, 4);
+
+  static void _anstecker(Canvas c, Handlungsbild bild, double deckung) => _stempeln(c, ('anstecker', bild), _ansteckerFeld, deckung, (c) {
+    const mitte = Offset(0, -16);
+    _scheibe(c, mitte, 10, spitz: true);
+    handlungsbild(c, mitte, bild, _goldHell);
+  });
+
   // --- Anstecker ---------------------------------------------------------------
 
   /// Anstecker mit der Spitze bei [spitze]. [massstab] hält ihn auch weit
@@ -64,10 +98,7 @@ abstract final class WahlZeichen {
     const mitte = Offset(0, -16);
     // Im Dunst eines fernen Raums steht das Zeichen blass und ohne Schein.
     if (deckung < 0.99) {
-      c.saveLayer(const Rect.fromLTRB(-14, -30, 14, 4), Paint()..color = Color.fromRGBO(0, 0, 0, deckung));
-      _scheibe(c, mitte, 10, spitz: true);
-      handlungsbild(c, mitte, bild, _goldHell);
-      c.restore();
+      _anstecker(c, bild, deckung);
       c.restore();
       return;
     }
@@ -79,8 +110,7 @@ abstract final class WahlZeichen {
         ..blendMode = BlendMode.plus
         ..shader = Gradient.radial(mitte, schein, [withAlpha(_gold, 0.34 + 0.16 * puls), withAlpha(_gold, 0)], const [0.35, 1]),
     );
-    _scheibe(c, mitte, 10, spitz: true);
-    handlungsbild(c, mitte, bild, _goldHell);
+    _anstecker(c, bild, 1);
     // Alle paar Sekunden läuft ein Glitzern über den Rand.
     final g = ruhig ? 1.0 : (t * 0.36 + same * 0.17) % 1.0;
     if (g < 0.2) {
@@ -103,10 +133,18 @@ abstract final class WahlZeichen {
     c.translate(spitze.dx, spitze.dy + heben);
     c.scale(massstab * _federn(auftritt));
     c.translate(0, -16);
-    final hell = withAlpha(_kuehl, 0.95 * deckung);
-    c.drawCircle(Offset.zero, 7.6, Paint()..color = withAlpha(_tinteUnten, 0.78 * deckung));
-    c.drawCircle(Offset.zero, 7.6, Paint()..color = withAlpha(_kuehl, 0.7 * deckung)..style = PaintingStyle.stroke..strokeWidth = 1.1);
-    handlungsbild(c, Offset.zero, bild, hell, groesse: 0.78);
+    void malen(Canvas c, double deckung) {
+      final hell = withAlpha(_kuehl, 0.95 * deckung);
+      c.drawCircle(Offset.zero, 7.6, Paint()..color = withAlpha(_tinteUnten, 0.78 * deckung));
+      c.drawCircle(Offset.zero, 7.6, Paint()..color = withAlpha(_kuehl, 0.7 * deckung)..style = PaintingStyle.stroke..strokeWidth = 1.1);
+      handlungsbild(c, Offset.zero, bild, hell, groesse: 0.78);
+    }
+
+    if (Schonung.an) {
+      _stempeln(c, ('merkzeichen', bild), Rect.fromCircle(center: Offset.zero, radius: 9), deckung, (c) => malen(c, 1));
+    } else {
+      malen(c, deckung);
+    }
     c.restore();
   }
 
@@ -126,8 +164,13 @@ abstract final class WahlZeichen {
     c.drawPath(pfeil, Paint()..color = const Color(0xB30E0A12)..style = PaintingStyle.stroke..strokeWidth = 3..strokeJoin = StrokeJoin.round);
     c.drawPath(pfeil, Paint()..color = _gold);
     c.restore();
-    _scheibe(c, m, 12);
-    handlungsbild(c, m, bild, _goldHell, groesse: 1.1);
+    c.save();
+    c.translate(m.dx, m.dy);
+    _stempeln(c, ('wegweiser', bild), Rect.fromCircle(center: Offset.zero, radius: 15), 1, (c) {
+      _scheibe(c, Offset.zero, 12);
+      handlungsbild(c, Offset.zero, bild, _goldHell, groesse: 1.1);
+    });
+    c.restore();
   }
 
   /// Dunkle Scheibe mit goldenem Rand, auf Wunsch mit Spitze nach unten.

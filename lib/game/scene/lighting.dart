@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 
 import 'package:mordakte_core/mordakte_core.dart';
 
@@ -58,6 +58,9 @@ class FensterLicht {
   const FensterLicht(this.x, this.y, {required this.sued, this.farbe, this.art = WandLicht.fenster});
 }
 
+/// Alles Licht eines Ausschnitts, das sich nicht bewegt (siehe [LightingRenderer.renderRuhig]).
+typedef FestesLicht = ({List<SceneLight> lights, List<RoomDef> litRooms, List<GlowLight> glows, List<FensterLicht> fenster, Color fensterFarbe});
+
 /// Farbiges Licht: Eine Lichtkarte (eine saveLayer pro Frame) sammelt das
 /// Umgebungslicht und alle Lampen in ihren Farben und wird mit der Szene
 /// multipliziert. Schatten sind dadurch kühl, Lampenlicht ist warm, und die
@@ -90,7 +93,86 @@ class LightingRenderer {
   Rect _karteFeld = Rect.zero;
   static const _karteTakt = 0.05;
 
+  /// Im Browser: alles Licht, das steht, als ein Bild.
+  Image? _ruhe;
+  Rect _ruheFeld = Rect.zero;
+  List<Object?> _ruheFuer = const [];
+
+
+  /// Wie [render] bei Nacht, für den Browser: Laternen, Fenster und helle Räume liegen als ein
+  /// Bild von [feld] (größer als [view]) bereit, je Bild kommt nur das Licht dazu, das sich bewegt ([lights]).
+  /// Die Lampen flackern dort nur noch in ihrem Hof ([glows]), nicht im ganzen Raum.
+  ///
+  /// [festes] liefert neues Festes samt dem Zustand, für den es gilt; `null` heißt unverändert.
+  void renderRuhig(
+    Canvas c,
+    Rect view, {
+    required LightMode mode,
+    required double darkness,
+    required List<SceneLight> lights,
+    required List<GlowLight> glows,
+    required List<RoomDef> raeume,
+    required Rect feld,
+    required FestesLicht? Function() festes,
+    double flash = 0,
+    void Function(Canvas c)? aussen,
+  }) {
+    final grund = umgebungslicht(mode, darkness);
+    if (festes() case final f?) {
+      final fuer = [
+        mode, darkness, aussen != null, feld, //
+        for (final r in f.litRooms) r.id,
+        for (final l in f.lights) ...[l.x, l.y, l.radius, l.farbe],
+        for (final g in f.glows) ...[g.x, g.y, g.grundRadius, g.color],
+        for (final w in f.fenster) ...[w.x, w.y, w.farbe],
+      ];
+      if (_ruhe == null || !listEquals(fuer, _ruheFuer)) {
+        _ruhe?.dispose();
+        _ruheFuer = fuer;
+        _ruheFeld = feld;
+        _ruhe = rastern(
+          feld,
+          _karteRes,
+          (b) => _lichtkarte(b, feld, mode: mode, grund: grund, lights: f.lights, litRooms: f.litRooms, glows: f.glows, raeume: raeume, fenster: f.fenster, fensterFarbe: f.fensterFarbe, aussen: aussen),
+        );
+      }
+    }
+    c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
+    if (_ruhe case final b?) {
+      final ziel = Rect.fromLTWH(_ruheFeld.left, _ruheFeld.top, b.width / _karteRes, b.height / _karteRes);
+      if (!(ziel.contains(view.topLeft) && ziel.contains(view.bottomRight))) c.drawRect(view, Paint()..color = aussen == null ? grund : const Color(0xFFFFFFFF));
+      c.drawImageRect(
+        b,
+        Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()),
+        ziel,
+        Paint()
+          ..blendMode = BlendMode.src
+          ..isAntiAlias = false
+          ..filterQuality = FilterQuality.low,
+      );
+    } else {
+      c.drawRect(view, Paint()..color = grund);
+    }
+    if (flash > 0.01) {
+      c.drawRect(
+        view,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..color = withAlpha(const Color(0xFFE6EEFF), flash * 0.75),
+      );
+    }
+    final p = Paint()..blendMode = BlendMode.plus;
+    for (final l in lights) {
+      if (l.cone != null) _kegel(c, l, p);
+      _schein(c, l.x, l.y, 0.7, l.radius, l.farbe, 0.92 * l.strength, _raumVon(raeume, l.x, l.y), p);
+    }
+    c.restore();
+    _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+  }
+
   void dispose() {
+    _ruhe?.dispose();
+    _ruhe = null;
     _karte?.dispose();
     _karte = null;
     for (final s in _scheine.values) {
@@ -131,6 +213,12 @@ class LightingRenderer {
     return Color.from(alpha: 1, red: (ton.r * k).clamp(0.0, 1.0), green: (ton.g * k).clamp(0.0, 1.0), blue: (ton.b * k).clamp(0.0, 1.0));
   }
 
+  /// Was am Tag steht: der Schleier über allem und die Bahnen der Fenster.
+  void tageslicht(Canvas c, Rect view, {required double schleier, required List<FensterLicht> fenster, required Color fensterFarbe}) {
+    if (schleier > 0.005) c.drawRect(view, Paint()..color = withAlpha(mix(pal.fog, const Color(0xFF0A1020), 0.3), schleier));
+    _fensterBahnen(c, fenster, fensterFarbe, 0.2);
+  }
+
   void render(
     Canvas c,
     Rect view, {
@@ -148,10 +236,7 @@ class LightingRenderer {
     void Function(Canvas c)? aussen,
   }) {
     if (mode == LightMode.day) {
-      if (dayTint > 0.005) {
-        c.drawRect(view, Paint()..color = withAlpha(mix(pal.fog, const Color(0xFF0A1020), 0.3), dayTint));
-      }
-      _fensterBahnen(c, fenster, fensterFarbe, 0.2);
+      tageslicht(c, view, schleier: dayTint, fenster: fenster, fensterFarbe: fensterFarbe);
       _glows(c, glows, 0.35);
       return;
     }

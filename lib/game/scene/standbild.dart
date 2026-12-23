@@ -12,8 +12,15 @@ import 'static_scene.dart';
 /// aus den Stücken ([zeichne]). Innerhalb von [lebendig] zeichnet das Spiel
 /// die ganze Szene wie gewohnt, nach Tiefe sortiert. Das Ergebnis ist deshalb
 /// dasselbe, als würde jedes Bild vollständig gezeichnet.
+///
+/// Im Browser ([fertig]) sind die Stücke fertig beleuchtet und decken den ganzen Ausschnitt.
+/// Bewegte Stellen liegen dort als wenige Rechtecke darüber ([felder]): Ein Zuschnitt auf
+/// viele Zellen kostet im Browser mehr als alles, was er spart.
 class Standbild {
-  Standbild(this.scene, double aufloesung) : _pixel = math.max(64, (kante * aufloesung).round());
+  Standbild(this.scene, double aufloesung, {this.fertig = false}) : _pixel = math.max(64, (kante * aufloesung).round());
+
+  /// Für den Browser, siehe oben.
+  final bool fertig;
 
   /// Seite eines Bildstücks und einer Rasterzelle in Welt-Bildpunkten.
   static const kante = 256.0, zelle = 16.0;
@@ -29,6 +36,8 @@ class Standbild {
   Uint8List _raster = Uint8List(0);
   int _x0 = 0, _y0 = 0, _w = 0, _h = 0, _belegt = 0;
   int _bild = 0;
+  Rect _sicht = Rect.zero;
+  final List<Rect> _felder = [];
 
   /// Neu gemalte Stücke seit dem Bau (Tests, Messung).
   int gemalt = 0;
@@ -36,6 +45,8 @@ class Standbild {
   /// Beginnt ein Bild: [sicht] ist der sichtbare Ausschnitt der Welt.
   void beginne(Rect sicht) {
     _bild++;
+    _sicht = sicht;
+    _felder.clear();
     _x0 = (sicht.left / zelle).floor();
     _y0 = (sicht.top / zelle).floor();
     _w = (sicht.right / zelle).ceil() - _x0;
@@ -50,13 +61,73 @@ class Standbild {
   }
 
   /// Meldet eine Stelle, an der sich in diesem Bild etwas bewegt.
-  void bewegt(Rect r) => _zellen(r, (i) {
-    if (_raster[i] == 0) {
-      _raster[i] = 1;
-      _belegt++;
+  void bewegt(Rect r) {
+    if (fertig) {
+      if (r.overlaps(_sicht)) _felder.add(r.intersect(_sicht));
+      return;
     }
-    return false;
-  });
+    _zellen(r, (i) {
+      if (_raster[i] == 0) {
+        _raster[i] = 1;
+        _belegt++;
+      }
+      return false;
+    });
+  }
+
+  /// So viel Fläche darf ein Rechteck mehr füllen, um ein zweites zu sparen.
+  static const _zuschlag = 72.0 * 72.0;
+
+  /// Die bewegten Stellen als wenige Rechtecke. Regt sich fast überall etwas, ist es eines.
+  List<Rect> felder() {
+    double flaeche(Rect r) => r.width * r.height;
+    final f = <Rect>[];
+    for (var r in _felder) {
+      // Wächst das neue Rechteck beim Zusammenlegen, passt vielleicht auch wieder ein früheres dazu.
+      for (var i = 0; i < f.length;) {
+        final beide = f[i].expandToInclude(r);
+        if (flaeche(beide) > flaeche(f[i]) + flaeche(r) + _zuschlag) {
+          i++;
+          continue;
+        }
+        r = beide;
+        f.removeAt(i);
+        i = 0;
+      }
+      f.add(r);
+    }
+    return f.fold(0.0, (s, r) => s + flaeche(r)) > flaeche(_sicht) * _grenze ? [_sicht] : f;
+  }
+
+  /// Wirft alle Stücke weg, etwa weil das Licht wechselt.
+  void verwerfen() {
+    for (final s in _stuecke.values) {
+      s.loesche();
+    }
+  }
+
+  /// Zeichnet unter die bewegte Stelle [feld] den Grund ohne Möbel aus fertigen Bildern:
+  /// Gelände, Böden und Schatten liegen sonst vier- bis fünffach übereinander. `false`, wenn
+  /// noch einer fehlt; je Bild entsteht höchstens einer mit [malen].
+  bool zeichneGrund(Canvas c, Rect feld, void Function(Canvas c, Rect feld) malen) {
+    final q = Rect.fromLTWH(0, 0, _pixel.toDouble(), _pixel.toDouble());
+    final stuecke = [for (final s in _sichtbar) if (s.feld.overlaps(feld)) s];
+    for (final s in stuecke) {
+      if (s.grund != null) continue;
+      if (_grundBild == _bild) return false;
+      _grundBild = _bild;
+      s.grund = _alsBild(s.feld, (c) => malen(c, s.feld));
+      if (s.grund == null) return false;
+    }
+    // Ein Stück ohne Bild steht nicht in [_sichtbar]: Dann bliebe ein Loch.
+    if (stuecke.fold(0.0, (f, s) { final r = s.feld.intersect(feld); return f + r.width * r.height; }) < feld.width * feld.height - 1) return false;
+    for (final s in stuecke) {
+      c.drawImageRect(s.grund!, q, s.feld, _deckend);
+    }
+    return true;
+  }
+
+  int _grundBild = -1;
 
   /// Liegt [r] an einer bewegten Stelle?
   bool beruehrt(Rect r) => _zellen(r, (i) => _raster[i] != 0);
@@ -77,12 +148,20 @@ class Standbild {
   ///
   /// [stand] nennt den Zustand eines Objekts (abgesenkt, Tür offen) oder `null`,
   /// solange er sich ändert. Was vom Stück abweicht, gilt als bewegt.
+  ///
+  /// Im Browser ([fertig]) wartet ein Stück, bis eine Änderung eine Weile steht ([jetzt] in
+  /// Sekunden): Jedes Malen holt dort das Bild einmal von der Grafikkarte zurück. Fehlt noch
+  /// alles, entstehen die Stücke auf einmal, das ist schneller als ein paar lange Bilder.
   void abgleichen({
     required int? Function(StaticDrawable d) stand,
     required void Function(Canvas c, Rect feld, List<StaticDrawable> dinge) malen,
     int hoechstens = 2,
+    double jetzt = 0,
   }) {
     var frei = hoechstens;
+    final uhr = Stopwatch()..start();
+    final anfang = fertig && !_stuecke.values.any((s) => s.bild != null);
+    bool darf() => fertig ? uhr.elapsedMilliseconds < (anfang ? 250 : 8) : frei > 0;
     final sx0 = (_x0 * zelle / kante).floor(), sx1 = ((_x0 + _w) * zelle / kante).ceil();
     final sy0 = (_y0 * zelle / kante).floor(), sy1 = ((_y0 + _h) * zelle / kante).ceil();
     for (var y = sy0; y < sy1; y++) {
@@ -105,8 +184,11 @@ class Standbild {
             neu = true;
           }
         }
-        if (neu && ruhig && frei > 0) {
+        if (!neu || !ruhig) {
+          s.anders = null;
+        } else if (darf() && (!fertig || s.bild == null || jetzt - (s.anders ??= jetzt) > 0.35)) {
           frei--;
+          s.anders = null;
           _malen(s, stand, malen);
         }
         if (s.bild == null) {
@@ -116,7 +198,7 @@ class Standbild {
         _sichtbar.add(s);
         for (var i = 0; i < s.dinge.length; i++) {
           final d = s.dinge[i];
-          if (d.alpha < 0.99 || stand(d) != s.gemalt[i]) bewegt(d.feld.intersect(s.feld));
+          if ((!fertig && d.alpha < 0.99) || stand(d) != s.gemalt[i]) bewegt(d.feld.intersect(s.feld));
         }
       }
     }
@@ -124,22 +206,29 @@ class Standbild {
   }
 
   void _malen(_Stueck s, int? Function(StaticDrawable) stand, void Function(Canvas, Rect, List<StaticDrawable>) malen) {
+    final neu = _alsBild(s.feld, (c) => malen(c, s.feld, s.dinge));
+    // Ohne Bildstück bleibt die Stelle bewegt und wird direkt gezeichnet.
+    if (neu == null) return;
+    s.bild?.dispose();
+    s.bild = neu;
+    for (var i = 0; i < s.dinge.length; i++) {
+      s.gemalt[i] = stand(s.dinge[i]) ?? -1;
+    }
+    gemalt++;
+  }
+
+  Image? _alsBild(Rect feld, void Function(Canvas c) malen) {
     final rec = PictureRecorder();
-    final c = Canvas(rec)
-      ..scale(_pixel / kante)
-      ..translate(-s.feld.left, -s.feld.top);
-    malen(c, s.feld, s.dinge);
+    malen(
+      Canvas(rec)
+        ..scale(_pixel / kante)
+        ..translate(-feld.left, -feld.top),
+    );
     final pic = rec.endRecording();
     try {
-      final alt = s.bild;
-      s.bild = pic.toImageSync(_pixel, _pixel);
-      alt?.dispose();
-      for (var i = 0; i < s.dinge.length; i++) {
-        s.gemalt[i] = stand(s.dinge[i]) ?? -1;
-      }
-      gemalt++;
+      return pic.toImageSync(_pixel, _pixel);
     } catch (_) {
-      // Ohne Bildstück bleibt die Stelle bewegt und wird direkt gezeichnet.
+      return null;
     } finally {
       pic.dispose();
     }
@@ -147,14 +236,13 @@ class Standbild {
 
   /// Behält neben den sichtbaren nur wenige Stücke im Speicher.
   void _aufraeumen() {
-    var ueber = _stuecke.values.where((s) => s.bild != null).length - _sichtbar.length - 6;
+    var ueber = _stuecke.values.where((s) => s.bild != null).length - _sichtbar.length - (fertig ? 14 : 6);
     if (ueber <= 0) return;
     final alte = _stuecke.values.where((s) => s.bild != null && s.zuletzt != _bild).toList()
       ..sort((a, b) => a.zuletzt.compareTo(b.zuletzt));
     for (final s in alte) {
       if (ueber-- <= 0) break;
-      s.bild!.dispose();
-      s.bild = null;
+      s.loesche();
     }
   }
 
@@ -187,21 +275,25 @@ class Standbild {
     ..filterQuality = FilterQuality.medium
     ..isAntiAlias = false;
 
+  /// Fertige Stücke decken: Mischen und Verkleinerungsstufen sind nicht nötig.
+  static final _deckend = Paint()
+    ..filterQuality = FilterQuality.low
+    ..blendMode = BlendMode.src
+    ..isAntiAlias = false;
+
   /// Zeichnet die ruhigen Stellen aus den Bildstücken.
   void zeichne(Canvas c) {
     c.save();
-    if (_belegt > 0) c.clipPath(_flaeche(0), doAntiAlias: false);
+    if (_belegt > 0 && !fertig) c.clipPath(_flaeche(0), doAntiAlias: false);
     final q = Rect.fromLTWH(0, 0, _pixel.toDouble(), _pixel.toDouble());
     for (final s in _sichtbar) {
-      c.drawImageRect(s.bild!, q, s.feld, _paint);
+      c.drawImageRect(s.bild!, q, s.feld, fertig ? _deckend : _paint);
     }
     c.restore();
   }
 
   void dispose() {
-    for (final s in _stuecke.values) {
-      s.bild?.dispose();
-    }
+    verwerfen();
     _stuecke.clear();
     _sichtbar.clear();
   }
@@ -217,4 +309,16 @@ class _Stueck {
   final List<int> gemalt;
   Image? bild;
   int zuletzt = 0;
+
+  /// Der Grund ohne Möbel (nur im Browser, siehe [Standbild.zeichneGrund]).
+  Image? grund;
+
+  /// Seit wann das Stück nicht mehr stimmt (nur im Browser).
+  double? anders;
+
+  void loesche() {
+    bild?.dispose();
+    grund?.dispose();
+    bild = grund = null;
+  }
 }

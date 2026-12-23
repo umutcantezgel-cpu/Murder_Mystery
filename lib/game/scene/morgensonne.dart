@@ -4,7 +4,9 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../stil/schonung.dart';
 import '../iso_math.dart';
+import 'lighting.dart' show LightingRenderer;
 import 'palette.dart';
 import 'schatten.dart';
 import 'static_scene.dart';
@@ -102,8 +104,58 @@ class Morgensonne {
     return p;
   }
 
+  /// Bildpunkte je Welt-Bildpunkt, sodass ein Bild höchstens eine Million Punkte hat.
+  static double _res(Rect feld, double hoechstens) => math.min(hoechstens, math.sqrt(1e6 / math.max(1, feld.width * feld.height)));
+
+  static void _legen(Canvas c, (Image, Rect, double) b, BlendMode art) => c.drawImageRect(
+    b.$1,
+    Rect.fromLTWH(0, 0, b.$1.width.toDouble(), b.$1.height.toDouble()),
+    Rect.fromLTWH(b.$2.left, b.$2.top, b.$1.width / b.$3, b.$1.height / b.$3),
+    Paint()
+      ..blendMode = art
+      ..filterQuality = FilterQuality.low
+      ..isAntiAlias = false,
+  );
+
+  final List<Image> _bilder = [];
+
+  (Image, Rect, double)? _alsBild(Rect feld, double aufloesung, void Function(Canvas c) malen) {
+    final res = _res(feld, aufloesung), bild = LightingRenderer.rastern(feld, res, malen);
+    if (bild == null) return null;
+    _bilder.add(bild);
+    return (bild, feld, res);
+  }
+
+  /// Im Browser liegen Schatten und Sonnenfläche als Bild bereit: Den Weichzeichner und die
+  /// vielen Ecken des Zuschnitts in jedem Bild neu zu rechnen, kostete dort ein Drittel der Zeit.
+  late final (Image, Rect, double)? _bodenBild = () {
+    final r = _schatten.getBounds();
+    final feld = Rect.fromPoints(Iso.toScreen(r.left, r.bottom), Iso.toScreen(r.right, r.top))
+        .expandToInclude(Rect.fromPoints(Iso.toScreen(r.left, r.top), Iso.toScreen(r.right, r.bottom)))
+        .inflate(6);
+    // Der Schatten ist ohnehin weich.
+    return _alsBild(feld, 0.6, _maleBoden);
+  }();
+  late final (Image, Rect, double)? _freiBild = () {
+    final feld = _hausFeld;
+    return _alsBild(feld, 1, (c) => c.drawPath(_frei, Paint()..color = _dodge));
+  }();
+
+  void dispose() {
+    for (final b in _bilder) {
+      b.dispose();
+    }
+  }
+
   /// Schatten auf dem Boden, unter allen Dingen (Welt-Bildkoordinaten).
   void boden(Canvas c) {
+    if (Schonung.an) {
+      if (_bodenBild case final b?) return _legen(c, b, BlendMode.multiply);
+    }
+    _maleBoden(c);
+  }
+
+  void _maleBoden(Canvas c) {
     c.save();
     Iso.applyGround(c);
     c.clipPath(_innen);
@@ -117,6 +169,19 @@ class Morgensonne {
     c.restore();
   }
 
+  /// Umriss der Innenräume, gefüllt von [_frei].
+  final Path _haus = Path();
+  late final Rect _hausFeld = () {
+    _frei;
+    return _haus.getBounds().inflate(4);
+  }();
+
+  Color get _dodge => _truebe
+      ? const Color(0xFF2E3033)
+      : _stadt
+      ? const Color(0xFF453C2B)
+      : const Color(0xFF685D47);
+
   /// Alles außer den Innenräumen samt ihren hinteren Wänden, in Welt-
   /// Bildkoordinaten: Drinnen kommt die Sonne nicht an.
   late final Path _frei = () {
@@ -125,7 +190,7 @@ class Morgensonne {
       ..addRect(scene.worldBounds.inflate(4000));
     // Abgesenkte Wände verdecken nichts: Dahinter liegt wieder Sonne.
     final flach = {for (final d in scene.drawables) if (d.kind == StaticKind.wall && (d.lowPicture != null || d.height < 1)) Pt(d.x, d.y)};
-    final innen = Path();
+    final innen = _haus;
     for (final r in scene.map.rooms) {
       if (r.outdoor) continue;
       final x0 = r.x.toDouble(), y0 = r.y.toDouble(), x1 = x0 + r.w, y1 = y0 + r.h;
@@ -146,17 +211,32 @@ class Morgensonne {
   /// Belichtung im Freien: hebt die dunklen Farben der Karte an, die Lichter
   /// wärmer.
   void belichten(Canvas c, Rect view) {
+    if (Schonung.an) {
+      if (_freiBild case final b?) {
+        final innen = Rect.fromLTWH(b.$2.left, b.$2.top, b.$1.width / b.$3, b.$1.height / b.$3);
+        if (innen.overlaps(view)) _legen(c, b, BlendMode.colorDodge);
+        final p = Paint()
+          ..blendMode = BlendMode.colorDodge
+          ..isAntiAlias = false
+          ..color = _dodge;
+        for (final r in [
+          Rect.fromLTRB(view.left, view.top, view.right, math.min(view.bottom, innen.top)),
+          Rect.fromLTRB(view.left, math.max(view.top, innen.bottom), view.right, view.bottom),
+          Rect.fromLTRB(view.left, math.max(view.top, innen.top), math.min(view.right, innen.left), math.min(view.bottom, innen.bottom)),
+          Rect.fromLTRB(math.max(view.left, innen.right), math.max(view.top, innen.top), view.right, math.min(view.bottom, innen.bottom)),
+        ]) {
+          if (r.width > 0 && r.height > 0) c.drawRect(r, p);
+        }
+        return;
+      }
+    }
     c.save();
     c.clipPath(_frei);
     c.drawRect(
       view,
       Paint()
         ..blendMode = BlendMode.colorDodge
-        ..color = _truebe
-            ? const Color(0xFF2E3033)
-            : _stadt
-            ? const Color(0xFF453C2B)
-            : const Color(0xFF685D47),
+        ..color = _dodge,
     );
     c.restore();
   }
