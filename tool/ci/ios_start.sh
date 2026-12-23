@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Spielt im Simulator einen Abend (tool/geraet/abend_spielen.dart), auf dem iPhone ganz, auf dem iPad bis zur Karte,
 # und legt nach jedem Schritt ein Bild ab.
-#   tool/ci/ios_start.sh <Runner.app> <zielordner>
+#   GERAETE="iPhone iPad" tool/ci/ios_start.sh <Runner.app> <zielordner>
+# Das Gerät „klein“ ist ein iPhone SE: wenig Bildpunkte, gut für langsame Rechner.
 set -euo pipefail
 app="$1"
 ziel="$2"
@@ -23,10 +24,14 @@ sys.exit("Kein Simulator für " + wunsch)' "$1"
 }
 
 gut=1
-for art in "iPhone" "iPad"; do
-  gefunden="$(geraet "$art")"
-  echo "$gefunden"
-  id="${gefunden%% *}"
+for art in ${GERAETE:-iPhone iPad}; do
+  if [ "$art" = klein ]; then
+    id="$(xcrun simctl create klein com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation)"
+  else
+    gefunden="$(geraet "$art")"
+    echo "$gefunden"
+    id="${gefunden%% *}"
+  fi
   xcrun simctl boot "$id"
   xcrun simctl bootstatus "$id" -b
   xcrun simctl install "$id" "$app"
