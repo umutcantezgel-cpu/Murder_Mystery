@@ -7,7 +7,7 @@ import '../iso_math.dart';
 import 'becken.dart';
 import 'floor_painter.dart';
 import 'kulisse.dart';
-import 'lighting.dart' show FensterLicht;
+import 'lighting.dart' show FensterLicht, WandLicht;
 import 'palette.dart';
 import 'party_props.dart';
 import 'prop_painter.dart';
@@ -116,6 +116,9 @@ class StaticScene {
   /// Fenster, die in einen Innenraum schauen (Licht von draußen).
   final List<FensterLicht> fensterLichter = [];
 
+  /// Wandlampen und Lichterketten; sie brennen, solange Strom da ist.
+  final List<FensterLicht> wandLichter = [];
+
   /// Wände mit einem Fenster zum Innenraum: Dahinter sieht man das Wetter.
   final List<StaticDrawable> wetterFenster = [];
 
@@ -181,7 +184,6 @@ class StaticScene {
       w * Iso.halfW + 64,
       (w + h) * Iso.halfH + 64,
     );
-    _buildFloors(resolution);
     kulisse = Kulisse.baue(scenario, pal, propPainter);
     // Wände. Hohe Wände, die einen Raum zusätzlich nach Süden/Osten begrenzen,
     // bekommen eine niedrige Variante (Cutaway, solange der Spieler dort ist).
@@ -215,6 +217,7 @@ class StaticScene {
             fuge: _zug?.fuge(x, y) ?? false,
             gelaender: gelaenderAt(x, y),
             hofmauer: _hofmauer(x, y),
+            girlande: tall && _festlich(x, y),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
@@ -236,6 +239,14 @@ class StaticScene {
             }
           }
           drawables.add(d);
+          for (final sued in [if (info.south && info.southFloor) true, if (info.east && info.eastFloor) false]) {
+            if (!tall || info.hasWindowFace) continue;
+            final lx = sued ? x + 0.5 : x + 1.0, ly = sued ? y + 1.0 : y + 0.5;
+            if (const {WandDekor.wandlampe, WandDekor.leuchter}.contains(sued ? info.southDekor : info.eastDekor)) {
+              wandLichter.add(FensterLicht(lx, ly, sued: sued, farbe: _lampenlicht, art: WandLicht.lampe));
+            }
+            if (info.girlande && (sued ? x : y).isEven) wandLichter.add(FensterLicht(lx, ly, sued: sued, farbe: _lampenlicht, art: WandLicht.kette));
+          }
           if (info.fensterInnen) wetterFenster.add(d);
           if (info.hasWindowFace) {
             // Zum Innenraum fällt Licht von draußen, nach draußen Lampenlicht.
@@ -249,7 +260,7 @@ class StaticScene {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false);
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y));
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -273,6 +284,8 @@ class StaticScene {
         }
       }
     }
+    // Erst jetzt die Böden: In nassen Plätzen spiegeln sich die Wände.
+    _buildFloors(resolution);
     // Props
     for (final p in map.props) {
       if (decorTypes.contains(p.type)) {
@@ -489,6 +502,19 @@ class StaticScene {
     return false;
   }
 
+  late final Color _lampenlicht = mix(pal.light, const Color(0xFFFFB870), 0.55);
+
+  /// Festsäle im Keller und in der Burg: Räume mit gedeckten Tafeln.
+  late final Set<String> _festsaele = {
+    if (scenario.theme.backdrop == 'keller' || scenario.theme.backdrop == 'burg')
+      for (final r in map.rooms)
+        if (!r.outdoor && map.props.where((p) => (p.type == 'party_tafel' || p.type == 'party_buffet') && map.roomAt(p.x, p.y)?.id == r.id).length >= 3) r.id,
+  };
+
+  /// Schaut die Wand bei ([x], [y]) in einen Festsaal? Dort hängen Wimpel und
+  /// eine Lichterkette.
+  bool _festlich(int x, int y) => _festsaele.isNotEmpty && [map.roomAt(x, y + 1), map.roomAt(x + 1, y)].any((r) => r != null && _festsaele.contains(r.id));
+
   /// Wandkachel, die nur an Höfe und Plätze grenzt, nicht an ein Zimmer.
   bool _hofmauer(int x, int y) {
     var hof = false;
@@ -605,7 +631,7 @@ class StaticScene {
       WandStil.stein when raum.floor != 'stone' => const [WandDekor.bild, WandDekor.geweih, WandDekor.leuchter, WandDekor.regal][wahl],
       WandStil.stein when scenario.theme.backdrop == 'wueste' => const [WandDekor.relief, WandDekor.relief, WandDekor.nische, WandDekor.relief][wahl],
       WandStil.stein when scenario.theme.backdrop == 'garten' => const [WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schlitz][wahl],
-      WandStil.stein => const [WandDekor.wandteppich, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.schlitz, WandDekor.wandteppich, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
+      WandStil.stein => const [WandDekor.wandteppich, WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.leuchter, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
       WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
@@ -769,6 +795,7 @@ class StaticScene {
       if (maxDim > 4096) res *= 4096 / maxDim;
       c.scale(res);
       c.translate(-bounds.left, -bounds.top);
+      c.save();
       Iso.applyGround(c);
       painter.paintGroup(c, g, props: propMap, isWall: _isWall);
       painter.trittsteine(c, _gartenwege(g));
@@ -783,6 +810,8 @@ class StaticScene {
           painter.paintDecor(c, p, Rng(p.x * 31 + p.y * 977 + 5));
         }
       }
+      c.restore();
+      _spiegelungen(c, g, tileSet);
       final pic = rec.endRecording();
       Image? img;
       try {
@@ -804,6 +833,55 @@ class StaticScene {
         floors.add(FloorTile(bounds, null, rec2.endRecording(), g.room));
       }
     }
+  }
+
+  /// Nasser Boden im Regen: Hauswände, Fenster und Leuchtendes spiegeln sich.
+  /// Alles liegt im gebackenen Bodenbild und kostet im Spiel nichts.
+  void _spiegelungen(Canvas c, FloorGroup g, Set<Pt> kacheln) {
+    final wetter = scenario.theme.weather;
+    if (!g.outdoor || (wetter != 'rain' && wetter != 'neon') || !const {'asphalt', 'stone', 'tiles'}.contains(g.style)) return;
+    final flaeche = Path();
+    for (final t in kacheln) {
+      if (becken.any((b) => b.feld.contains(Offset(t.x + 0.5, t.y + 0.5)))) continue;
+      final x = t.x.toDouble(), y = t.y.toDouble();
+      flaeche.addPolygon([Iso.toScreen(x, y), Iso.toScreen(x + 1, y), Iso.toScreen(x + 1, y + 1), Iso.toScreen(x, y + 1)], true);
+    }
+    c.save();
+    c.clipPath(flaeche);
+    for (final d in drawables) {
+      final tuer = d.door;
+      if (tuer != null && tuer.tall && kacheln.contains(tuer.alongX ? Pt(d.x, d.y + 1) : Pt(d.x + 1, d.y))) wallPainter.spiegelbildTuer(c, tuer);
+      final wand = d.wall;
+      if (wand == null || !wand.tall) continue;
+      if (wand.south && kacheln.contains(Pt(d.x, d.y + 1))) wallPainter.spiegelbild(c, wand, sued: true);
+      if (wand.east && kacheln.contains(Pt(d.x + 1, d.y))) wallPainter.spiegelbild(c, wand, sued: false);
+    }
+    // Lampen und Schilder ziehen einen langen Schimmer unter ihrem Fuß.
+    final rng = Rng(g.key.hashCode & 0x7fffffff);
+    final p = Paint()..blendMode = BlendMode.plus;
+    for (final ding in map.props) {
+      final licht = kacheln.contains(Pt(ding.x, ding.y)) ? propPainter.light(ding) : null;
+      if (licht == null || licht.z < 0.3) continue;
+      final m = Iso.toScreen(ding.x + 0.5, ding.y + 0.5, -licht.z * 1.15);
+      for (final (breit, kraft) in const [(30.0, 0.32), (12.0, 0.5)]) {
+        c.save();
+        c.translate(m.dx, m.dy);
+        c.scale(1, 40 * licht.z.clamp(0.6, 1.6) * 1.5 / breit);
+        p.shader = Gradient.radial(Offset.zero, breit, [withAlpha(licht.color, kraft), withAlpha(licht.color, kraft * 0.35), withAlpha(licht.color, 0)], const [0, 0.45, 1]);
+        c.drawCircle(Offset.zero, breit, p);
+        c.restore();
+      }
+    }
+    // Rauer Belag zerreißt das Spiegelbild in kurze, waagerechte Stücke.
+    final bruch = Paint();
+    for (final t in kacheln) {
+      for (var i = 0; i < 9; i++) {
+        final o = Iso.toScreen(t.x + rng.nextDouble(), t.y + rng.nextDouble());
+        bruch.color = withAlpha(i.isEven ? shade(pal.background, 0.05) : const Color(0xFFB9C6E8), i.isEven ? 0.2 : 0.07);
+        c.drawOval(Rect.fromCenter(center: o, width: 7 + rng.nextDouble() * 16, height: 0.8 + rng.nextDouble() * 0.9), bruch);
+      }
+    }
+    c.restore();
   }
 
   /// Verschlossene Türen öffnen/schließen (Pictures neu aufnehmen).

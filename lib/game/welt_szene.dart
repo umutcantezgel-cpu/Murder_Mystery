@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -380,14 +381,27 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
         for (final (x, y) in daten.karte.dekoKerzen) SzenenLichtpunkt(x, y, z: 0.9, radius: 1.5, farbe: _warm, flackern: bewegungReduziert ? 0 : 0.45),
       ];
 
-  /// Licht der Ermittlung: Deko-Kerzen und die Lichtquellen, die nach der Tat
-  /// noch brennen.
+  /// Gedämpftes Raumlicht in den Räumen, deren Lampen laut Raumplan später in
+  /// der Nacht (wieder) brennen: warm in der Mitte, dämmrig in den Ecken.
+  late final List<SzenenLichtpunkt> _raumlicht = () {
+    final g = daten.kanon.graph;
+    final nachts = Uhrzeit.parse('03:00');
+    return [
+      for (final id in {for (final l in g.lichtquellen.values) if (l.traeger == null && l.brennt(nachts)) ...l.raeume})
+        if (g.raeume[id] case final r?)
+          SzenenLichtpunkt(r.x + r.b / 2, r.y + r.l / 2, z: 2.2, radius: math.max(3, math.max(r.b, r.l) * 0.66), farbe: const Color(0xFF4B3925)),
+    ];
+  }();
+
+  /// Licht der Ermittlung: Raumlicht, Deko-Kerzen und die Lichtquellen, die
+  /// nach der Tat noch brennen.
   @override
   SzenenLicht? get licht {
     final g = daten.kanon.graph;
     return SzenenLicht(
       dunkel: 0.58,
       punkte: [
+        ..._raumlicht,
         ...dekoKerzen,
         for (final id in daten.karte.ermittlungsLichter)
           if (g.lichtquellen[id] case final l?)

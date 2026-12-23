@@ -191,6 +191,7 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
         ),
       // Rückblick: Nur der Ort der Erinnerung ist hell, ringsum verblasst sie.
       DiaStimmung.rueckblick => SzenenLicht(
+          wandlampen: false,
           dunkel: 0.52,
           taschenlampe: false,
           punkte: [
@@ -200,6 +201,7 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
           ],
         ),
       DiaStimmung.stromausfall => SzenenLicht(
+          wandlampen: false,
           dunkel: 0.8,
           taschenlampe: false,
           punkte: [
@@ -208,6 +210,7 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
           ],
         ),
       DiaStimmung.notlicht => SzenenLicht(
+          wandlampen: false,
           dunkel: notlichtDunkel,
           taschenlampe: false,
           punkte: [

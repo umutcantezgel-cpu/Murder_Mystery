@@ -365,6 +365,7 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     final strom = b.helleRaeume.contains('thekensaal');
     return SzenenLicht(
       dunkel: strom ? 0.66 : 0.85,
+      wandlampen: strom,
       taschenlampe: false,
       helleRaeume: const {},
       punkte: [

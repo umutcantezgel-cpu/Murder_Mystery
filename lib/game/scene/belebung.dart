@@ -96,6 +96,15 @@ class Belebung {
     c.drawCircle(m, 38, _hof);
   }
 
+  /// Kleiner Hof um eine brennende Wandlampe.
+  void lampenHof(Canvas c, Rect cull, FensterLicht f) {
+    final m = Iso.toScreen(f.x, f.y, 1.08);
+    if (!cull.inflate(20).contains(m)) return;
+    final farbe = f.farbe ?? const Color(0xFFFFC98A);
+    _hof.shader = Gradient.radial(m, 22, [withAlpha(farbe, 0.42), withAlpha(farbe, 0.14), withAlpha(farbe, 0)], const [0, 0.42, 1]);
+    c.drawCircle(m, 22, _hof);
+  }
+
   final Paint _hof = Paint()..blendMode = BlendMode.plus;
 
   /// Staub, der durch die Lichtbahn eines Fensters sinkt.
