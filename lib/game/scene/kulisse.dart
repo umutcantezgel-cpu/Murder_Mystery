@@ -8,6 +8,7 @@ import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'kulisse_alpen.dart';
 import 'kulisse_burg.dart';
+import 'kulisse_fels.dart';
 import 'kulisse_hoehe.dart';
 import 'kulisse_meer.dart';
 import 'kulisse_moor.dart';
@@ -120,13 +121,16 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'keller' => 7, 'hoehe' => 13, 'motel' || 'moor' || 'gleis' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'motel' || 'moor' || 'gleis' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 1.6, 'hoehe' => 5, 'motel' || 'moor' || 'gleis' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'motel' || 'moor' || 'gleis' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
+
+  /// Fels und Grundmauern um den Burgkeller.
+  late final Burgfels? fels = art == 'keller' ? Burgfels(w, h, pal) : null;
 
   /// Strand und Meer um das Motel.
   late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
@@ -274,7 +278,7 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
@@ -327,9 +331,16 @@ class _Plan {
   // --- Akten ---------------------------------------------------------------
 
   void _keller(Rng rng) {
+    zeichen.add(fels!.male);
+    // Durch zwei Lichtschächte fällt Mondlicht auf den Fels hinter den Sälen.
+    lichter
+      ..add(GlowLight(w * 0.16, -2.6, 2.0, 7.5, const Color(0xFF7F9CD0), 0.42))
+      ..add(GlowLight(w * 0.76, -2.6, 2.0, 7.5, const Color(0xFF7F9CD0), 0.42))
+      ..add(GlowLight(fels!.zisterne.$1.dx, fels!.zisterne.$1.dy, 0.2, 3.4, const Color(0xFF6FB6C4), 0.7));
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
-      if (d >= 2 && rng.chance(0.09)) setze('fels', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.6, rand: 1);
+      if (fels!.belegt(t.x + 0.5, t.y + 0.5) || setze('felsblock', t.x, t.y, rng)) continue;
+      if (d >= 2 && rng.chance(0.12)) setze('fels', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.9, rand: 1);
     }
   }
 
@@ -1107,6 +1118,8 @@ class _Plan {
         malePalme(pen, pal, rng);
       case 'fels':
         _fels(pen, rng);
+      case 'felsblock':
+        fels!.block(c, d.x, d.y, abstand[Pt(d.x, d.y)]!);
       case 'dornbusch':
         _dornbusch(pen, rng);
       case 'duene':
