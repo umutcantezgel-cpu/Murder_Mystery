@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 
 import '../klang/klang.dart';
 import '../l10n/gen/app_localizations.dart';
-import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import 'bild/fundstuecke.dart';
 import 'bild/stift.dart';
@@ -180,7 +179,7 @@ class _ZerrissenerBriefState extends HandgriffZustand<ZerrissenerBrief> {
       onTipp: _spiel.fertig ? null : _tipp,
       onTaste: verarbeiteTaste,
       meldung: meldung ?? (_begonnen || _gelegt ? null : l.handgriff_brief_hilfe),
-      fertig: _spiel.fertig ? MKnopf(key: const Key('brief-fertig'), text: l.handgriff_weiter, onPressed: _fertig) : null,
+      fertig: _spiel.fertig ? HandgriffFertig(l.handgriff_weiter, _fertig, schluessel: const Key('brief-fertig')) : null,
       auflage: stelle != null
           ? HandgriffAuflage(
               key: ValueKey(stelle.id),

@@ -194,7 +194,7 @@ class _NahaufnahmeState extends HandgriffZustand<Nahaufnahme> {
                   onTap: () => setState(() => _spiel.waehle(w)),
                 ),
             ],
-      fertig: _spiel.genug && !_spiel.alles ? MKnopf(key: const Key('nahaufnahme-fertig'), text: l.handgriff_genug, onPressed: () => widget.onFertig(_spiel.ergebnis)) : null,
+      fertig: _spiel.genug && !_spiel.alles ? HandgriffFertig(l.handgriff_genug, () => widget.onFertig(_spiel.ergebnis), schluessel: const Key('nahaufnahme-fertig')) : null,
       auflage: fund != null
           ? HandgriffAuflage(
               key: ValueKey(fund.id),

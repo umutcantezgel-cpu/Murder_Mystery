@@ -97,3 +97,52 @@ const haelfteSzene = <String, Object?>{
     {'was': 'siegel', 'x': 18, 'y': 84, 'gross': 0.8},
   ],
 };
+
+/// Ein Glas mit einem klaren und einem verwischten Abdruck, fünf Karten in der Kartei.
+const glasSzene = <String, Object?>{
+  'handgriff': 'abdruck',
+  'titel': 'Das zweite Glas',
+  'auftrag': 'Ein Glas zu viel auf dem Tisch. Wer hat daraus getrunken?',
+  'ende': 'Das zweite Glas gehört also dem Gärtner. Er sagte, er sei nie im Haus gewesen.',
+  'ding': 'trinkglas',
+  'grund': 'samt',
+  'abdruecke': [
+    {'id': 'daumen', 'x': 36, 'y': 46, 'dreh': -18, 'person': 'gaertner', 'name': 'Daumen, linke Seite', 'text': 'Der Abdruck passt in jedem Punkt.'},
+    {'id': 'rutscher', 'x': 66, 'y': 62, 'dreh': 24, 'person': 'koechin', 'verwischt': true},
+  ],
+  'kartei': [
+    {'id': 'koechin', 'name': 'Martha Kern', 'text': 'Köchin'},
+    {'id': 'neffe', 'name': 'Emil Vogt', 'text': 'Neffe'},
+    {'id': 'gaertner', 'name': 'Anton Raab', 'text': 'Gärtner'},
+    {'id': 'aerztin', 'name': 'Dr. Lore Hahn', 'text': 'Ärztin'},
+    {'id': 'pfarrer', 'name': 'Josef Lind', 'text': 'Pfarrer'},
+  ],
+};
+
+/// Drei Augenblicke in der Halle und im Salon von Ravensmoor.
+const hallenSzene = <String, Object?>{
+  'handgriff': 'tathergang',
+  'id': 'halle_geklaert',
+  'titel': 'Zehn Minuten in der Halle',
+  'auftrag': 'Stell nach, wer wann wo stand.',
+  'ende': 'Tilly war um zehn vor neun allein an der Standuhr. Sie hat gesehen, wer aus dem Salon kam.',
+  'figuren': ['butler', 'zofe', 'witwe'],
+  'tuer': 'vor_dem_portal',
+  'plaetze': [
+    {'id': 'garderobe', 'ort': 'an_der_garderobe', 'name': 'Garderobe'},
+    {'id': 'uhr', 'ort': 'an_der_standuhr', 'name': 'Standuhr'},
+    {'id': 'treppe', 'ort': 'am_treppenaufgang', 'name': 'Treppe'},
+    {'id': 'kamin', 'ort': 'am_salonkamin', 'name': 'Kamin'},
+    {'id': 'karten', 'ort': 'am_kartentisch', 'name': 'Kartentisch'},
+  ],
+  'aussagen': [
+    'Pell: „Um zwanzig vor neun nahm ich Lady Constance an der Garderobe den Mantel ab.“',
+    'Lady Constance: „Danach saß ich am Kamin, bis der Gong schlug.“',
+    'Tilly: „Die Standuhr habe ich aufgezogen, als Pell schon oben an der Treppe war.“',
+  ],
+  'momente': [
+    {'zeit': '20:40', 'text': 'Der letzte Gast kommt an.', 'loesung': {'butler': 'garderobe', 'witwe': 'garderobe', 'zofe': '-'}, 'einwaende': {'zofe': 'Tilly half da noch in der Küche. Mrs Hobbs hat es bestätigt.'}},
+    {'zeit': '20:45', 'text': 'Im Salon wird Tee gereicht.', 'loesung': {'butler': 'treppe', 'witwe': 'kamin', 'zofe': 'uhr'}},
+    {'zeit': '20:50', 'text': 'Der Gong schlägt.', 'loesung': {'witwe': 'kamin', 'zofe': 'uhr', 'butler': '-'}},
+  ],
+};

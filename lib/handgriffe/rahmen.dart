@@ -22,9 +22,20 @@ class HandgriffWerkzeug {
   final VoidCallback onTap;
 }
 
+/// Der goldene Knopf rechts unten, sobald man aufhören oder sich festlegen darf.
+class HandgriffFertig {
+  const HandgriffFertig(this.text, this.onTap, {required this.schluessel});
+
+  final String text;
+  final VoidCallback onTap;
+  final Key schluessel;
+}
+
 /// Der Rahmen aller Handgriffe: die Szene füllt den ganzen Bildschirm, oben
 /// stehen Titel und Auftrag, unten die Werkzeuge. Escape geht zurück, die
-/// Ziffern wählen ein Werkzeug, T gibt einen Tipp.
+/// Ziffern wählen ein Werkzeug, Bild auf und ab das vorige und nächste, T gibt
+/// einen Tipp, F drückt den goldenen Knopf. Am Controller sind das B, LB und RB,
+/// Y und X (er sendet dafür N und L).
 class HandgriffRahmen extends StatefulWidget {
   const HandgriffRahmen({
     super.key,
@@ -39,6 +50,8 @@ class HandgriffRahmen extends StatefulWidget {
     this.meldung,
     this.auflage,
     this.onTaste,
+    this.onBlaettern,
+    this.leiste,
   });
 
   final String titel, auftrag;
@@ -52,8 +65,13 @@ class HandgriffRahmen extends StatefulWidget {
   final List<HandgriffWerkzeug> werkzeuge;
   final VoidCallback? onTipp;
 
-  /// Knopf rechts unten, sobald man aufhören darf.
-  final Widget? fertig;
+  final HandgriffFertig? fertig;
+
+  /// Eigene Zeile der Szene zwischen Meldung und Werkzeugen.
+  final Widget? leiste;
+
+  /// Bild auf (-1) und Bild ab (1), wenn es etwas anderes tut als Werkzeuge wechseln.
+  final ValueChanged<int>? onBlaettern;
 
   /// Kurzer Satz über den Werkzeugen (Tipp, Bemerkung).
   final String? meldung;
@@ -94,8 +112,22 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
       widget.onZurueck();
       return KeyEventResult.handled;
     }
-    if (e.logicalKey == LogicalKeyboardKey.keyT && widget.onTipp != null) {
-      widget.onTipp!();
+    if (e.logicalKey == LogicalKeyboardKey.keyT || e.logicalKey == LogicalKeyboardKey.keyN) {
+      widget.onTipp?.call();
+      return KeyEventResult.handled;
+    }
+    if (e.logicalKey == LogicalKeyboardKey.keyF || e.logicalKey == LogicalKeyboardKey.keyL) {
+      widget.fertig?.onTap();
+      return KeyEventResult.handled;
+    }
+    final seite = e.logicalKey == LogicalKeyboardKey.pageUp ? -1 : (e.logicalKey == LogicalKeyboardKey.pageDown ? 1 : 0);
+    if (seite != 0) {
+      final w = widget.werkzeuge, i = w.indexWhere((x) => x.gewaehlt);
+      if (widget.onBlaettern != null) {
+        widget.onBlaettern!(seite);
+      } else if (w.isNotEmpty) {
+        w[(i + seite) % w.length].onTap();
+      }
       return KeyEventResult.handled;
     }
     final n = e.logicalKey.keyId - LogicalKeyboardKey.digit1.keyId;
@@ -182,6 +214,7 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                           ),
                   ),
                   const SizedBox(height: MMass.s8),
+                  ?widget.leiste,
                   Padding(
                     padding: const EdgeInsets.fromLTRB(MMass.s8, 0, MMass.s8, MMass.s12),
                     child: Row(
@@ -194,7 +227,11 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                         ),
                         if (widget.onTipp != null)
                           _Werkzeug(HandgriffWerkzeug(l.handgriff_tipp, Icons.lightbulb_outline_rounded, gewaehlt: false, onTap: widget.onTipp!), key: const Key('handgriff-tipp')),
-                        if (widget.fertig != null) Padding(padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4), child: widget.fertig!),
+                        if (widget.fertig case final f?)
+                          Padding(
+                            padding: const EdgeInsets.only(left: MMass.s8, right: MMass.s4),
+                            child: MKnopf(key: f.schluessel, text: f.text, onPressed: widget.auflage == null ? f.onTap : null),
+                          ),
                       ],
                     ),
                   ),
@@ -249,12 +286,15 @@ class _Werkzeug extends StatelessWidget {
 
 /// Eine Karte über der Szene: ein Bild im Lichtkegel, Überschrift, Text, Knopf.
 class HandgriffAuflage extends StatefulWidget {
-  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.bild, this.bildHoehe = 220});
+  const HandgriffAuflage({super.key, required this.titel, required this.knopf, required this.onKnopf, this.text = '', this.bild, this.bildHoehe = 220, this.zettel = const []});
 
   final String titel, text, knopf;
   final VoidCallback onKnopf;
   final Widget? bild;
   final double bildHoehe;
+
+  /// Einzelne Sätze untereinander, etwa Zeugenaussagen.
+  final List<String> zettel;
 
   @override
   State<HandgriffAuflage> createState() => _HandgriffAuflageState();
@@ -288,6 +328,20 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
         const SizedBox(height: MMass.s16),
         Text(widget.titel, textAlign: TextAlign.center, style: schrift.titel),
         if (widget.text.isNotEmpty) ...[const SizedBox(height: MMass.s12), Text(widget.text, textAlign: TextAlign.center, style: schrift.text)],
+        for (final z in widget.zettel)
+          Padding(
+            padding: const EdgeInsets.only(top: MMass.s16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 9, right: MMass.s12),
+                  child: SizedBox(width: 14, height: 2.5, child: ColoredBox(color: MFarben.von(context).akzent)),
+                ),
+                Expanded(child: Text(z, style: schrift.text)),
+              ],
+            ),
+          ),
         const SizedBox(height: MMass.s24),
         MKnopf(key: const Key('handgriff-knopf'), text: widget.knopf, onPressed: widget.onKnopf, gross: true),
       ],

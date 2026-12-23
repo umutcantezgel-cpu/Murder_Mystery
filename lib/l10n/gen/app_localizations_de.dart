@@ -6534,6 +6534,90 @@ class LDe extends L {
   String get handgriff_tipp_lies => 'Lies diese Stelle noch einmal.';
 
   @override
+  String get handgriff_abdruck_hilfe =>
+      'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.';
+
+  @override
+  String get handgriff_abdruck_verwischt =>
+      'Verwischt. Damit lässt sich nichts anfangen.';
+
+  @override
+  String get handgriff_abdruck_vergleichen =>
+      'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.';
+
+  @override
+  String get handgriff_abdruck_falsch =>
+      'Die Rillen laufen anders. Das ist ein anderer Finger.';
+
+  @override
+  String get handgriff_abdruck_doch => 'Sieh genauer hin. Eine Karte passt.';
+
+  @override
+  String get handgriff_abdruck_passt => 'Passt';
+
+  @override
+  String get handgriff_abdruck_keiner => 'Keine passt';
+
+  @override
+  String get handgriff_abdruck_fremd => 'Nicht in der Kartei';
+
+  @override
+  String get handgriff_abdruck_tatort => 'Vom Tatort';
+
+  @override
+  String get handgriff_vorige => 'Vorige';
+
+  @override
+  String get handgriff_naechste => 'Nächste';
+
+  @override
+  String get handgriff_tipp_staub => 'Stäube hier.';
+
+  @override
+  String get handgriff_tipp_abziehen => 'Dieser ist klar genug. Tippe ihn an.';
+
+  @override
+  String get handgriff_tipp_karte => 'Diese Karte scheidet aus.';
+
+  @override
+  String get handgriff_tat_hilfe =>
+      'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.';
+
+  @override
+  String get handgriff_tat_aussagen => 'Aussagen';
+
+  @override
+  String get handgriff_tat_los => 'Abspielen';
+
+  @override
+  String handgriff_tat_woanders(String zeit, String name) {
+    return '$zeit: $name war woanders.';
+  }
+
+  @override
+  String handgriff_tat_fehlt(String zeit, String name) {
+    return '$zeit: $name fehlt noch.';
+  }
+
+  @override
+  String handgriff_tat_nichthier(String zeit, String name) {
+    return '$zeit: $name war gar nicht hier.';
+  }
+
+  @override
+  String get handgriff_tat_stimmt => 'So war es';
+
+  @override
+  String handgriff_tipp_figur(String name) {
+    return '$name gehört um diese Zeit hierher.';
+  }
+
+  @override
+  String handgriff_tipp_weg(String name) {
+    return '$name war um diese Zeit nicht hier.';
+  }
+
+  @override
   String handgriff_stand(int n, int m) {
     return '$n von $m';
   }

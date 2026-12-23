@@ -1472,7 +1472,7 @@ class MordakteGame extends Game with KeyboardEvents {
     // Detektiv. Eigene Eingabe, ruhige Bewegung oder feste Kamera brechen ab.
     if (_introOffen && _hasPos) {
       _introOffen = false;
-      if (_ext != null && festeKamera == null && !ruhig && _introGespielt.add(_scenarioId ?? '')) {
+      if (_ext != null && festeKamera == null && !ruhig && sitzung is! SzenenBuehne && _introGespielt.add(_scenarioId ?? '')) {
         _intro = 0;
         _introZeit = 0;
         _introUhr
@@ -3325,7 +3325,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (d.hidden && !isMe) continue;
       final tr = _tracks['d:${d.id}'];
       if (!isMe && tr == null) continue;
-      if (isMe && _ext?.kamera != null && _foto == null) continue;
+      if (isMe && (_ext?.kamera != null || session is SzenenBuehne) && _foto == null) continue;
       final x = isMe ? _px : tr!.x, y = isMe ? _py : tr!.y;
       final o = Iso.toScreen(x, y);
       if (!cull.contains(o)) continue;
