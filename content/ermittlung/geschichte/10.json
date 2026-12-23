@@ -76,7 +76,7 @@
   {
    "id": "a10_schleife",
    "titel": "Fünf Sekunden Band",
-   "text": "Durch diese Schleife lief sonst jede Sendung, damit Zeit zum Schneiden blieb. Heute hängt sie ausgehängt am Haken. Marcy hat es selbst getan. Heute Abend ist nichts dazwischen.",
+   "text": "Durch diese Schleife lief sonst jede Sendung, damit Zeit zum Schneiden blieb. Heute liegt sie ausgehängt auf der Maschine. Marcy hat es selbst getan. Heute Abend ist nichts dazwischen.",
    "art": "ding",
    "bleibt": true,
    "zeilen": [
@@ -208,7 +208,7 @@
   {
    "id": "f_b_hedda",
    "titel": "Heddas Blatt",
-   "text": "Sie hat es nicht gelesen. Ihre Brille liegt im Haus am Hang auf dem Nachttisch. Gefragt hat sie niemand. Du hast hingesehen und nichts gesagt.",
+   "text": "Sie hat es nicht gelesen. Sie trägt zwei Brillen, aber die zum Lesen liegt im Haus am Hang auf dem Nachttisch. Gefragt hat sie niemand. Auch du nicht.",
    "art": "schrift",
    "zeilen": [
     "Oben: Nicht, bevor die anderen einander vorgelesen haben. M. E.",
@@ -973,7 +973,7 @@
    "ort": "am_foyerpult",
    "titel": "Das Rednerpult",
    "text": [
-    "Darauf liegen zwei Listen. Die von Frau Nothnagel ist eine Zeichnung mit kleinen Kreisen. Die von Herrn Wachsmuth ist ein Text. „Rechnen Sie bitte“, sagt er. „Einer von uns muss sich irren. Ich wäre gern dran.“"
+    "Darauf liegt die Gästeliste in ihrer Mappe. Frau Nothnagel hat ein Zahlenschloss daran gehängt und ihre eigene Zahl eingestellt. „Wer richtig zählt, bekommt es auf“, sagt sie. „So macht man das in der Vermessung.“ Herr Wachsmuth reicht dir seinen Zettel. „Einer von uns muss sich irren“, sagt er. „Ich wäre gern dran.“"
    ],
    "wenn": [
     "ereignis:uhren10",
@@ -982,7 +982,7 @@
    "handgriffe": [
     {
      "id": "rechnen10",
-     "text": "Die Liste zusammenrechnen",
+     "text": "Nachrechnen und das Schloss öffnen",
      "zeilen": [],
      "raetsel": "r_zahl10"
     }
@@ -1109,7 +1109,7 @@
       "Du wartest. Sie hört, dass du wartest.",
       {
        "wer": "hedda",
-       "text": "Meine Brille liegt auf dem Nachttisch. Im Haus am Hang. Acht Leute saßen am Tisch, und alle haben ihr Blatt angesehen. Nicht einer hat gefragt, warum ich meins nicht ansehe."
+       "text": "Eine Brille habe ich auf der Nase, die ist für die Ferne. Eine hängt an der Kette, die ist für Knöpfe. Und die zum Lesen liegt auf dem Nachttisch. Da haben alle gedacht: Zwei Brillen, die wird schon etwas sehen."
       },
       {
        "wer": "ich",
@@ -1161,7 +1161,7 @@
      "zeilen": [
       {
        "wer": "hedda",
-       "text": "Seit zwanzig Minuten. Sie steht einen Schritt hinter dem Mikrofon und hält die Luft an, wenn ich hinsehe. Das ist sehr lieb von ihr. Ich sehe ja gar nichts."
+       "text": "Seit zwanzig Minuten. Sie steht einen Schritt hinter dem Mikrofon und hält die Luft an, wenn ich hinsehe. Das ist sehr lieb von ihr. Als ob es darauf ankäme."
       },
       {
        "wer": "ich",
@@ -2191,7 +2191,7 @@
     },
     {
      "id": "brenner_brille10",
-     "frage": "Hedda hat ihre Brille zu Hause vergessen.",
+     "frage": "Hedda hat ihre Lesebrille zu Hause vergessen.",
      "zeilen": [
       "Frau Brenner lässt beinahe den Teller fallen.",
       {
@@ -3251,10 +3251,10 @@
     "grund": "metall",
     "dinge": [
      {
-      "was": "tasse",
+      "was": "tassenrand",
       "x": 84,
       "y": 22,
-      "gross": 0.9,
+      "gross": 1.0,
       "text": "Ein Kaffeering auf dem Gehäuse. Darunter ist noch einer, viel älter. Den hat Hedda gemacht."
      },
      {
@@ -3278,14 +3278,14 @@
       "text": "Ein Stück Tonband, an den Enden zusammengeklebt. Du ziehst es zwischen den Händen auseinander. Genau so weit läuft das Band in fünf Sekunden."
      },
      {
-      "was": "nadel",
+      "was": "schraube",
       "x": 26,
       "y": 30,
-      "gross": 1.0,
+      "gross": 0.9,
       "sicht": "lupe",
       "id": "haken10",
-      "name": "Der Haken",
-      "text": "Vorn ist er blank gerieben, hinten matt. Hier hing diese Schleife fast nie. Sie lief ja immer mit."
+      "name": "Eine lange Schraube",
+      "text": "Hier hängt die Schleife, wenn sie Pause hat. Das Gewinde ist matt vor Staub. Sie hatte also so gut wie nie Pause."
      },
      {
       "was": "zettel",
@@ -3428,7 +3428,8 @@
       "id": "fatma"
      },
      {
-      "id": "burgwart"
+      "id": "burgwart",
+      "name": "Der Burgwart"
      },
      {
       "id": "merle"
@@ -3747,7 +3748,7 @@
       "was": "handschuh",
       "klang": "szene_beifall",
       "id": "handschuhe",
-      "name": "Zwei graue Handschuhe"
+      "name": "Zwei alte Handschuhe"
      },
      {
       "was": "topfdeckel",
@@ -4139,7 +4140,7 @@
   {
    "id": "r_zahl10",
    "art": "schloss",
-   "titel": "Herrn Wachsmuths Liste",
+   "titel": "Herrn Wachsmuths Zettel",
    "text": [
     "Acht am langen Tisch. Siebenundzwanzig von Station drei. Dazu Herr Habicht, Frau Nothnagel, Herr Wenk und ich. Herr Petersen, Frau Sommerfeld, Frau Doktor Yilmaz, Herr Kubin, Milo und seine Mutter. Vier Damen aus dem Schreibzimmer, mit ihnen Rosi und Hannelore. Elf aus Theater, Museum und Burg. Drei vom Bahnhof, die Gans zählt nicht. Marlies Engel, Walter und Can. Dreißig, denen Walter etwas gebracht hat. Und der junge Mann mit der Jacke."
    ],
@@ -4148,7 +4149,7 @@
     "Danach elf, drei, drei, dreißig und einer."
    ],
    "geloest": [
-    "Neunundneunzig. Du rechnest es noch einmal nach, und es bleibt dabei."
+    "Neunundneunzig. Es klickt. Frau Nothnagel sieht Herrn Wachsmuth an, wie man jemanden ansieht, den man mag und der sich leider irrt."
    ],
    "loesung": "99"
   }
@@ -4351,7 +4352,7 @@
    "id": "z_zahl10",
    "text": "Zähl nach, ob es hundert sind.",
    "hilfen": [
-    "Frau Nothnagel und Herr Wachsmuth streiten sich am Rednerpult im Foyer.",
+    "Frau Nothnagel und Herr Wachsmuth streiten sich, sehr höflich, am Rednerpult im Foyer.",
     "Zähl alle zusammen, die auf der Liste stehen. Nur Menschen!"
    ],
    "wenn": [
@@ -5218,7 +5219,7 @@
     "Alle sehen zu Hedda. Sie hat den Kopfhörer um den Hals. Sie legt die Hand flach auf ihr Blatt, als könnte sie es so lesen.",
     {
      "wer": "hedda",
-     "text": "Das kann ich Ihnen nicht vorlesen. Ich sehe nichts. Es hat vorhin nur niemand gefragt."
+     "text": "Das kann ich Ihnen nicht vorlesen. Es ist die falsche Brille. Alle beide. Es hat vorhin nur niemand gefragt."
     },
     "Es ist kein Vorwurf. Darum tut es allen weh.",
     {
@@ -5240,7 +5241,7 @@
      "wer": "schneider",
      "text": "„Sie hat jede Nacht zugehört. Jede einzelne. M. E.“"
     },
-    "Hedda macht den Mund auf. Du siehst, dass der Satz da ist. Er liegt ihr auf der Zunge, seit vierzig Jahren. Dann sieht sie auf die Uhr, die sie nicht lesen kann.",
+    "Hedda macht den Mund auf. Du siehst, dass der Satz da ist. Er liegt ihr auf der Zunge, seit vierzig Jahren. Dann hebt sie den Kopf und hört auf die große Uhr.",
     {
      "wer": "hedda",
      "text": "Um elf. Ich will, dass sie es live bekommt."

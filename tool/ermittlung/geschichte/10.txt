@@ -105,8 +105,8 @@ Am Empfang liegt eine Liste mit hundert Zeilen. Nur die erste ist ausgefüllt, m
 @fakt a10_schleife ding bleibt
 # Fünf Sekunden Band
 = Five seconds of tape
-Durch diese Schleife lief sonst jede Sendung, damit Zeit zum Schneiden blieb. Heute hängt sie ausgehängt am Haken. Marcy hat es selbst getan. Heute Abend ist nichts dazwischen.
-= Every programme used to run through this loop, to leave time for cutting. Today it is hanging on its hook, unthreaded. Marcy did it herself. Tonight there is nothing in between.
+Durch diese Schleife lief sonst jede Sendung, damit Zeit zum Schneiden blieb. Heute liegt sie ausgehängt auf der Maschine. Marcy hat es selbst getan. Heute Abend ist nichts dazwischen.
+= Every programme used to run through this loop, to leave time for cutting. Today it is lying on top of the machine, unthreaded. Marcy did it herself. Tonight there is nothing in between.
 - Heute nicht. M. E.
 = Not today. M. E.
 @fakt a10_leitungen ding bleibt
@@ -294,7 +294,7 @@ Such, was sonst zwischen dem Mikrofon und der Stadt liegt.
 = Look for whatever usually lies between the microphone and the town.
 $ handgriff: "nahaufnahme"
 $ grund: "metall"
-+ding was=tasse x=84 y=22 gross=0.9
++ding was=tassenrand x=84 y=22 gross=1.0
 Ein Kaffeering auf dem Gehäuse. Darunter ist noch einer, viel älter. Den hat Hedda gemacht.
 = A coffee ring on the casing. Below it there is another one, much older. That was Hedda’s.
 +ding was=bleistift x=14 y=78 gross=0.9 dreh=20
@@ -305,11 +305,11 @@ Ein Bleistift, an beiden Enden gespitzt. Für alle Fälle.
 = A loop of tape
 Ein Stück Tonband, an den Enden zusammengeklebt. Du ziehst es zwischen den Händen auseinander. Genau so weit läuft das Band in fünf Sekunden.
 = A length of tape, stuck together at the ends. You pull it out between your hands. That is exactly how far the tape runs in five seconds.
-+fund haken10 was=nadel x=26 y=30 gross=1.0 sicht=lupe
-# Der Haken
-= The hook
-Vorn ist er blank gerieben, hinten matt. Hier hing diese Schleife fast nie. Sie lief ja immer mit.
-= It has been rubbed shiny at the front and is dull at the back. This loop hardly ever hung here. It was always running.
++fund haken10 was=schraube x=26 y=30 gross=0.9 sicht=lupe
+# Eine lange Schraube
+= A long screw
+Hier hängt die Schleife, wenn sie Pause hat. Das Gewinde ist matt vor Staub. Sie hatte also so gut wie nie Pause.
+= This is where the loop hangs when it has a break. The thread is dull with dust. So it has hardly ever had one.
 +fund zettel10 was=zettel x=72 y=66 gross=1.1 dreh=-6 sicht=lampe
 # Zwei Wörter
 = Two words
@@ -534,8 +534,8 @@ hedda: Nein.
 = No.
 Du wartest. Sie hört, dass du wartest.
 = You wait. She can hear you waiting.
-hedda: Meine Brille liegt auf dem Nachttisch. Im Haus am Hang. Acht Leute saßen am Tisch, und alle haben ihr Blatt angesehen. Nicht einer hat gefragt, warum ich meins nicht ansehe.
-= My glasses are on my bedside table. At Hillside House. There were eight of us at that table, and everybody was looking at their own sheet. Not one of them asked why I wasn’t looking at mine.
+hedda: Eine Brille habe ich auf der Nase, die ist für die Ferne. Eine hängt an der Kette, die ist für Knöpfe. Und die zum Lesen liegt auf dem Nachttisch. Da haben alle gedacht: Zwei Brillen, die wird schon etwas sehen.
+= I’ve got one pair on my nose, that’s for distance. I’ve got one on the chain, that’s for buttons. And the pair for reading is on my bedside table. So everybody thought: two pairs of glasses, she’ll be able to see something.
 ich: Soll ich es Ihnen vorlesen?
 = Shall I read it to you?
 Sie dreht den Kopf zum Glas. Dahinter ist es dunkel.
@@ -555,8 +555,8 @@ hedda: Schritte. Vom Schreibzimmer bis hierher, mit einem Umweg. Setzen Sie sich
 +thema atem10 wenn=raetsel:r_schritte10
 # Ist sie jetzt hinter dem Glas?
 = Is she behind the glass now?
-hedda: Seit zwanzig Minuten. Sie steht einen Schritt hinter dem Mikrofon und hält die Luft an, wenn ich hinsehe. Das ist sehr lieb von ihr. Ich sehe ja gar nichts.
-= For the last twenty minutes. She’s standing one step behind the microphone and holding her breath whenever I look that way. It’s very sweet of her. I can’t see a thing, you know.
+hedda: Seit zwanzig Minuten. Sie steht einen Schritt hinter dem Mikrofon und hält die Luft an, wenn ich hinsehe. Das ist sehr lieb von ihr. Als ob es darauf ankäme.
+= For the last twenty minutes. She’s standing one step behind the microphone and holding her breath whenever I look that way. It’s very sweet of her. As if that made any difference.
 ich: Wollen Sie nicht mit ihr reden?
 = Don’t you want to talk to her?
 hedda: Um elf. Sie hat gesagt, um elf muss sie antworten. Dann muss ich es auch.
@@ -1221,8 +1221,8 @@ brenner: Ja. Ich mache heute alles freiwillig. Das ist viel anstrengender.
 brenner: Ja. Er hat gesagt: „Darf ich es dir morgen sagen?“ Früher hätte er gesagt: Nichts. Das ist doch ein Fortschritt.
 = Yes. He said: “Can I tell you tomorrow?” He used to say: nothing. I call that progress.
 +thema brille10 wenn=f_b_hedda
-# Hedda hat ihre Brille zu Hause vergessen.
-= Hedda has left her glasses at home.
+# Hedda hat ihre Lesebrille zu Hause vergessen.
+= Hedda has left her reading glasses at home.
 Frau Brenner lässt beinahe den Teller fallen.
 = Mrs. Brenner almost drops the plate.
 brenner: Ich habe sie gefragt, ob sie warm ist. Ich habe sie gefragt, ob sie sitzt. Und das habe ich nicht gefragt!
@@ -1309,81 +1309,81 @@ Hedda, Herr Schneider, Fatma, der Burgwart, Merle, Frank, Swantje, Enzo. Jeder v
 Es lag am neunten Platz. Oben steht das Ende von etwas, unten der Anfang von etwas. Dazwischen ist weißes Papier.
 = It was lying at the ninth place. At the top is the end of something, at the bottom the beginning of something. In between is white paper.
 - Oben: Er hat einfach das Licht angelassen. Marlies
-= - Top: He simply left the light on. Marlies
+= Top: He simply left the light on. Marlies
 - Unten: Den neunten Stuhl nehmen Sie bitte nicht.
-= - Bottom: Please do not take the ninth chair.
+= Bottom: Please do not take the ninth chair.
 @fakt f_b_fatma schrift
 # Fatmas Blatt
 = Fatma’s sheet
 Sie hat nur die untere Zeile gelesen. Da steht ja ihr Name.
 = She only read the bottom line. That is where her name is, after all.
 - Oben: Man muss nur die zweite Nachricht abwarten.
-= - Top: You just have to wait for the second message.
+= Top: You just have to wait for the second message.
 - Unten: Fatma kann ich leider nicht empfehlen.
-= - Bottom: I am sorry to say that I cannot recommend Fatma.
+= Bottom: I am sorry to say that I cannot recommend Fatma.
 @fakt f_b_merle schrift
 # Merles Blatt
 = Merle’s sheet
 Sie hat es sofort datiert, gemessen und in eine Hülle gesteckt. Geholfen hat es nicht.
 = She dated it, measured it and put it in a sleeve straight away. It didn’t help.
 - Oben: Seit November bringt er ihnen unsere Namen bei.
-= - Top: Since November he has been teaching them our names.
+= Top: Since November he has been teaching them our names.
 - Unten: Seit Merle hier war, ist auf der Burg nichts mehr, wie es war.
-= - Bottom: Since Merle was here, nothing at the castle is the way it used to be.
+= Bottom: Since Merle was here, nothing at the castle is the way it used to be.
 @fakt f_b_burgwart schrift
 # Das Blatt vom Burgwart
 = The warden’s sheet
 Er hat es zu einem winzigen Viereck gefaltet. So klein faltet man etwas, was man nicht noch einmal lesen will.
 = He folded it into a tiny square. That is how small you fold something you don’t want to read again.
 - Oben: Sonst nimmt sie mir noch jemand weg. M. Engel
-= - Top: Somebody would only take her away from me. M. Engel
+= Top: Somebody would only take her away from me. M. Engel
 - Unten: Unser Burgwart redet lieber mit seinen Rüstungen als mit uns.
-= - Bottom: Our warden would rather talk to his suits of armour than to us.
+= Bottom: Our warden would rather talk to his suits of armour than to us.
 @fakt f_b_schneider schrift
 # Das Blatt von Herrn Schneider
 = Mr. Schneider’s sheet
 Er hat es sehr gerade zusammengelegt. Den Rand hat er beinahe durchgerissen.
 = He folded it very straight. He very nearly tore the edge right through.
 - Oben: Sie hat jede Nacht zugehört. Jede einzelne. M. E.
-= - Top: She has listened every night. Every single one. M. E.
+= Top: She has listened every night. Every single one. M. E.
 - Unten: Wenn Herr Schneider schreibt, möchte man nie wieder hingehen.
-= - Bottom: When Mr. Schneider writes to you, you never want to go there again.
+= Bottom: When Mr. Schneider writes to you, you never want to go there again.
 @fakt f_b_frank schrift
 # Franks Blatt
 = Frank’s sheet
 Er kann den unteren Satz auswendig. Er konnte ihn schon vorher.
 = He knows the bottom sentence by heart. He knew it before.
 - Oben: Die Eichentür geht wieder auf. Und samstags lacht jemand im Hof.
-= - Top: The oak door opens again. And on Saturdays somebody laughs in the courtyard.
+= Top: The oak door opens again. And on Saturdays somebody laughs in the courtyard.
 - Unten: Frank hat einmal im Leben nicht nachgefragt.
-= - Bottom: Once in his life Frank didn’t ask.
+= Bottom: Once in his life Frank didn’t ask.
 @fakt f_b_swantje schrift
 # Swantjes Blatt
 = Swantje’s sheet
 Sie hat es abgeschrieben, auf einen großen Zettel, und den Zettel dann nicht zu den anderen gelegt.
 = She copied it out on to a large slip and then didn’t put that slip with the others.
 - Oben: Seitdem fragt er mich jeden Abend, wie es mir geht. Viv
-= - Top: Since then he has asked me every evening how I am. Viv
+= Top: Since then he has asked me every evening how I am. Viv
 - Unten: Wegen Swantje sitze ich hier.
-= - Bottom: It is because of Swantje that I am in here.
+= Bottom: It is because of Swantje that I am in here.
 @fakt f_b_enzo schrift
 # Enzos Blatt
 = Enzo’s sheet
 Es steckt in seiner Mütze. Da trägt er sonst nur Fahrscheine.
 = It is tucked inside his cap. Normally he only keeps tickets in there.
 - Oben: Und wegen Swantje lache ich hier, jeden Donnerstag, wenn die Zeitung kommt. Jutta
-= - Top: And it is because of Swantje that I laugh in here, every Thursday, when the paper comes. Jutta
+= Top: And it is because of Swantje that I laugh in here, every Thursday, when the paper comes. Jutta
 - Unten: Enzo hat mich nie gefragt, ob ich bleiben will.
-= - Bottom: Enzo never asked me whether I wanted to stay.
+= Bottom: Enzo never asked me whether I wanted to stay.
 @fakt f_b_hedda schrift
 # Heddas Blatt
 = Hedda’s sheet
-Sie hat es nicht gelesen. Ihre Brille liegt im Haus am Hang auf dem Nachttisch. Gefragt hat sie niemand. Du hast hingesehen und nichts gesagt.
-= She hasn’t read it. Her glasses are on the bedside table at Hillside House. Nobody asked her. You looked, and said nothing.
+Sie hat es nicht gelesen. Sie trägt zwei Brillen, aber die zum Lesen liegt im Haus am Hang auf dem Nachttisch. Gefragt hat sie niemand. Auch du nicht.
+= She hasn’t read it. She is wearing two pairs of glasses, but the pair for reading is on the bedside table at Hillside House. Nobody asked her. Neither did you.
 - Oben: Nicht, bevor die anderen einander vorgelesen haben. M. E.
-= - Top: Not until the others have read to each other. M. E.
+= Top: Not until the others have read to each other. M. E.
 - Unten: Hedda hat mir nie gesagt, dass ich es gut mache.
-= - Bottom: Hedda never once told me that I was doing well.
+= Bottom: Hedda never once told me that I was doing well.
 @fakt f_marlies_schrift10 aussage
 # Marlies hat das geschrieben
 = Marlies wrote that
@@ -1424,6 +1424,8 @@ $ rechts: 0
 +gast schneider
 +gast fatma
 +gast burgwart
+# Der Burgwart
+= The warden
 +gast merle
 +gast frank
 +gast swantje
@@ -1938,11 +1940,11 @@ Hedda hat Marcys Schritte gehört, als sie ankam. Vom Schreibzimmer ins Archiv, 
 Der Frachtschein steckte in Rohr zwei. Achtundfünfzig Kilo stehen jeden Montag an der großen Waage. Es ist kein Gewicht für eine Kiste.
 = The freight note was stuck in tube two. Fifty-eight kilos is what it says by the big scales every Monday. It isn’t the weight of a crate.
 - Eine Kiste, hinunter. Zwanzig vor zwölf.
-= - One crate, going down. Twenty to twelve.
+= One crate, going down. Twenty to twelve.
 - Achtundfünfzig Kilo. Bitte nicht wiegen.
-= - Fifty-eight kilos. Please do not weigh.
+= Fifty-eight kilos. Please do not weigh.
 - M. E.
-= - M. E.
+= M. E.
 @fakt f_plan10 gedanke
 # Der Ausgang
 = The way out
@@ -2014,8 +2016,8 @@ Hundert Leute beim Kuchen
 Jemand putzt sich die Nase
 = Somebody blowing their nose
 +ding handschuhe was=handschuh klang=szene_beifall
-# Zwei graue Handschuhe
-= Two grey gloves
+# Zwei alte Handschuhe
+= Two old gloves
 +ding deckel was=topfdeckel klang=turmglocke
 # Ein Topfdeckel und ein Löffel
 = A saucepan lid and a spoon
@@ -2343,14 +2345,14 @@ Alle Uhren im Haus gingen fünf Sekunden nach, damit die Sendung zur Schleife pa
 Acht am Tisch, der Rest im Studio und im Foyer. Neunundneunzig hat Frau Nothnagel gezählt. Sie hat sich nicht verzählt. Es fehlte nur jemand, der sich selbst vergessen hatte.
 = Eight at the table, the rest in the studio and the foyer. Mrs. Nothnagel counted ninety-nine. She didn’t miscount. It was just that somebody had forgotten to include themselves.
 - Hundert: Sie auch.
-= - A hundred: you, too.
+= A hundred: you, too.
 @fakt a10_rueckseite schrift bleibt
 # Auf der Rückseite
 = On the back
 Der Frachtschein ist zugestellt. Um zehn vor elf lag er wieder auf der großen Waage, mit der Schrift nach unten. Auf der Rückseite stand Marcys erste Frage, auf die sie die Antwort nicht kennt.
 = The freight note has been delivered. At ten to eleven it was lying on the big scales again, face down. On the back was Marcy’s first question to which she doesn’t know the answer.
 - Haben Sie Angst?
-= - Are you afraid?
+= Are you afraid?
 
 @ziel z_kreis10 wenn=ereignis:schatten10 fertig=ereignis:kreis10
 # Bring die Blätter zusammen. Und die Leute.
@@ -2495,8 +2497,8 @@ ich: „Den neunten Stuhl nehmen Sie bitte nicht.“
 = “Please do not take the ninth chair.”
 Alle sehen zu Hedda. Sie hat den Kopfhörer um den Hals. Sie legt die Hand flach auf ihr Blatt, als könnte sie es so lesen.
 = Everybody looks at Hedda. She has the headphones around her neck. She places her hand flat on her sheet, as if she could read it like that.
-hedda: Das kann ich Ihnen nicht vorlesen. Ich sehe nichts. Es hat vorhin nur niemand gefragt.
-= I can’t read that to you. I can’t see it. It’s just that nobody asked, earlier on.
+hedda: Das kann ich Ihnen nicht vorlesen. Es ist die falsche Brille. Alle beide. Es hat vorhin nur niemand gefragt.
+= I can’t read that to you. It’s the wrong pair of glasses. Both of them. It’s just that nobody asked, earlier on.
 Es ist kein Vorwurf. Darum tut es allen weh.
 = It isn’t a reproach. That is why it hurts everybody.
 fatma: Hedda. Sollen wir es dir vorlesen?
@@ -2513,8 +2515,8 @@ Herr Schneider setzt die Brille auf. Er liest es langsam vor, wie man eine Hauso
 = Mr. Schneider puts on his glasses. He reads it out slowly, the way you read out a set of house rules that you like for the first time.
 schneider: „Sie hat jede Nacht zugehört. Jede einzelne. M. E.“
 = “She has listened every night. Every single one. M. E.”
-Hedda macht den Mund auf. Du siehst, dass der Satz da ist. Er liegt ihr auf der Zunge, seit vierzig Jahren. Dann sieht sie auf die Uhr, die sie nicht lesen kann.
-= Hedda opens her mouth. You can see that the sentence is there. It has been on the tip of her tongue for forty years. Then she looks at the clock, which she can’t read.
+Hedda macht den Mund auf. Du siehst, dass der Satz da ist. Er liegt ihr auf der Zunge, seit vierzig Jahren. Dann hebt sie den Kopf und hört auf die große Uhr.
+= Hedda opens her mouth. You can see that the sentence is there. It has been on the tip of her tongue for forty years. Then she raises her head and listens to the big clock.
 hedda: Um elf. Ich will, dass sie es live bekommt.
 = At eleven. I want her to have it live.
 Die neun Blätter liegen jetzt Kante an Kante. Wer am Tisch entlanggeht, kann lesen und lesen und kommt nie an ein Ende. Du stehst hinter dem neunten Stuhl. Alle sehen dich an, dann ihn. Du schüttelst den Kopf. Noch nicht.
@@ -2741,23 +2743,23 @@ Aus der Bergstation läutet es noch einmal. Zwei Minuten später steht ein junge
 @ziel z_zahl10 wenn=ereignis:uhren10 fertig=ereignis:hundert10
 # Zähl nach, ob es hundert sind.
 = Check whether there are a hundred.
-? Frau Nothnagel und Herr Wachsmuth streiten sich am Rednerpult im Foyer.
-= Mrs. Nothnagel and Mr. Wachsmuth are arguing at the lectern in the foyer.
+? Frau Nothnagel und Herr Wachsmuth streiten sich, sehr höflich, am Rednerpult im Foyer.
+= Mrs. Nothnagel and Mr. Wachsmuth are arguing, very politely, at the lectern in the foyer.
 ? Zähl alle zusammen, die auf der Liste stehen. Nur Menschen!
 = Add up everybody on the list. People only!
 
 @stelle pult10 ort=am_foyerpult wenn=ereignis:uhren10,!raetsel:r_zahl10
 # Das Rednerpult
 = The lectern
-Darauf liegen zwei Listen. Die von Frau Nothnagel ist eine Zeichnung mit kleinen Kreisen. Die von Herrn Wachsmuth ist ein Text. „Rechnen Sie bitte“, sagt er. „Einer von uns muss sich irren. Ich wäre gern dran.“
-= There are two lists on it. Mrs. Nothnagel’s is a drawing with little circles. Mr. Wachsmuth’s is a text. “Please do the sum,” he says. “One of us must be wrong. I should like it to be my turn.”
+Darauf liegt die Gästeliste in ihrer Mappe. Frau Nothnagel hat ein Zahlenschloss daran gehängt und ihre eigene Zahl eingestellt. „Wer richtig zählt, bekommt es auf“, sagt sie. „So macht man das in der Vermessung.“ Herr Wachsmuth reicht dir seinen Zettel. „Einer von uns muss sich irren“, sagt er. „Ich wäre gern dran.“
+= The guest list is lying on it in its folder. Mrs. Nothnagel has hung a combination lock on it and set it to her own number. “Anybody who counts correctly can open it,” she says. “That’s how we do things in surveying.” Mr. Wachsmuth hands you his slip of paper. “One of us must be wrong,” he says. “I should like it to be my turn.”
 +griff rechnen10 raetsel=r_zahl10
-# Die Liste zusammenrechnen
-= Add up the list
+# Nachrechnen und das Schloss öffnen
+= Do the sum and open the lock
 
 @raetsel r_zahl10 art=schloss
-# Herrn Wachsmuths Liste
-= Mr. Wachsmuth’s list
+# Herrn Wachsmuths Zettel
+= Mr. Wachsmuth’s slip of paper
 Acht am langen Tisch. Siebenundzwanzig von Station drei. Dazu Herr Habicht, Frau Nothnagel, Herr Wenk und ich. Herr Petersen, Frau Sommerfeld, Frau Doktor Yilmaz, Herr Kubin, Milo und seine Mutter. Vier Damen aus dem Schreibzimmer, mit ihnen Rosi und Hannelore. Elf aus Theater, Museum und Burg. Drei vom Bahnhof, die Gans zählt nicht. Marlies Engel, Walter und Can. Dreißig, denen Walter etwas gebracht hat. Und der junge Mann mit der Jacke.
 = Eight at the long table. Twenty-seven from ward three. Then Mr. Habicht, Mrs. Nothnagel, Mr. Wenk and myself. Mr. Petersen, Mrs. Sommerfeld, Dr. Yilmaz, Mr. Kubin, Milo and his mother. Four ladies from the typing room, and with them Rosi and Hannelore. Eleven from the theatre, the museum and the castle. Three from the station, not counting the goose. Marlies Engel, Walter and Can. Thirty people Walter once delivered something to. And the young man with the jacket.
 $ loesung: "99"
@@ -2765,8 +2767,8 @@ $ loesung: "99"
 = Go line by line: eight, thirty-one, six, six.
 ? Danach elf, drei, drei, dreißig und einer.
 = After that eleven, three, three, thirty and one.
-! Neunundneunzig. Du rechnest es noch einmal nach, und es bleibt dabei.
-= Ninety-nine. You add it up once more, and it stays the same.
+! Neunundneunzig. Es klickt. Frau Nothnagel sieht Herrn Wachsmuth an, wie man jemanden ansieht, den man mag und der sich leider irrt.
+= Ninety-nine. It clicks. Mrs. Nothnagel looks at Mr. Wachsmuth the way you look at somebody you like who is unfortunately mistaken.
 
 @ereignis hundert10 wenn=raetsel:r_zahl10 gibt=a10_zeugen zu=foyermitte_oben
 # Einer fehlt
