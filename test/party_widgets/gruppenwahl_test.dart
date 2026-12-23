@@ -134,7 +134,7 @@ void main() {
   });
 
   testWidgets('nach der Wahl: zugedeckt, Person bei „Schon gewählt“, nächste Person ist dran', (t) async {
-    final s = await _aufbau(t);
+    final s = await _aufbau(t, groesse: _hoch);
     await _stimme(t, s, 'ahmet', a: true);
     expect(s.verdeckt, isNull);
     expect(find.text(s.ui('ui.verdeckt.neutral')), findsOneWidget);
@@ -144,7 +144,7 @@ void main() {
   });
 
   testWidgets('Zudecken ohne Wahl zählt nicht als Stimme', (t) async {
-    final s = await _aufbau(t);
+    final s = await _aufbau(t, groesse: _hoch);
     await _zeigeHer(t, s, 'ahmet');
     await _tippe(t, find.text(s.ui('ui.verdeckt.schliessen')));
     expect(s.verdeckt, isNull);

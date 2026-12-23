@@ -37,7 +37,7 @@ bool erzaehltextOffen(PartySitzung s) => s.istVorleser && (!s.erzaehlerAmPult ||
 /// die Stimme liest ab ihm weiter und meldet jeden Baustein über
 /// [onBaustein], damit Bild und Text zusammen weiterschalten.
 class ErzaehlerFeld extends StatefulWidget {
-  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfUnten = false, this.nebeneinander = false});
+  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfImBlatt, this.kopfUnten = false, this.nebeneinander = false});
 
   final PartySitzung sitzung;
 
@@ -70,6 +70,9 @@ class ErzaehlerFeld extends StatefulWidget {
   /// Steht über der Tafel eines Bausteins, etwa wen er betrifft. Bleibt sichtbar,
   /// auch wenn der Text zugedeckt ist oder jemand anderes vorliest.
   final Widget? Function(String kennung)? vorher;
+
+  /// Ersetzt [vorher], wenn die Tafeln in Spalten liegen: derselbe Kopf, aber mit auf dem Blatt des Bausteins.
+  final Widget? Function(String kennung)? kopfImBlatt;
 
   @override
   State<ErzaehlerFeld> createState() => _ErzaehlerFeldState();
@@ -278,7 +281,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
             spalten: spalten,
             ab: 0,
             abstand: MMass.s12,
-            kinder: [for (var i = 1; i < kennungen.length; i++) _mitVorher(i, kennungen[i])],
+            kinder: [for (var i = 1; i < kennungen.length; i++) _mitVorher(i, kennungen[i], inSpalten: true)],
           ),
         ] else
           for (var i = 0; i < kennungen.length; i++)
@@ -293,11 +296,14 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     );
   }
 
-  Widget _mitVorher(int i, String k) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [?widget.vorher?.call(k), _tafel(i, k), const SizedBox(height: 12)],
-      );
+  Widget _mitVorher(int i, String k, {bool inSpalten = false}) {
+    final kopf = inSpalten ? widget.kopfImBlatt?.call(k) : null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [if (kopf == null) ?widget.vorher?.call(k), _tafel(i, k, kopf: kopf), const SizedBox(height: 12)],
+    );
+  }
 
   /// Kopfzeile: der Messingschalter für die Stimme, dazu je nach Gerät Knopf oder Hinweis.
   Widget _kopf() {
@@ -329,7 +335,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   /// Schreibtisch gestapelt. Rückblicke der Lacher tragen oben eine rote Marke.
   bool get _schmal => MediaQuery.sizeOf(context).width < 380 && MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
-  Widget _tafel(int i, String k) {
+  Widget _tafel(int i, String k, {Widget? kopf}) {
     final rueckblick = k.startsWith('intro.lacher.');
     return FadeTransition(
       // Gestaffelt: die ersten vier Blätter starten nacheinander, alle sind nach 400 ms da.
@@ -345,6 +351,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (kopf != null) ...[kopf, const SizedBox(height: 14)],
             if (rueckblick) ...[
               Text(s.ui('ui.erzaehler.rueckblick').toUpperCase(), style: MPapierSchrift.marke),
               const SizedBox(height: 8),
