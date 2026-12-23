@@ -39,6 +39,7 @@ import 'kapitel.dart';
 import 'kapitelende.dart';
 import 'karte.dart';
 import 'laden.dart';
+import 'rueckblick.dart';
 import 'stand.dart';
 import 'verhoer.dart';
 import 'wand.dart';
@@ -138,7 +139,7 @@ class _LadenState extends State<_Laden> {
 }
 
 /// Was gerade zu lesen ist und was danach geschieht.
-typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach, Mitspieler? von, VoidCallback? weg});
+typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor});
 
 /// Eine Szene, die jemand anderes gerade erlebt, zum Mithören.
 typedef _Mitgehoert = ({Mitspieler von, GelesenSzene szene, String titel, List<Fakt> neu});
@@ -238,7 +239,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (neu) Kapitelton.kapitel();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _ersteStimme;
-      if (!neu && mounted) _weiter();
+      if (!neu && mounted && !_rueckblick(danach: _zu)) _weiter();
     });
   }
 
@@ -251,7 +252,32 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     await _ersteStimme;
     if (!mounted || !_titelbild) return;
     setState(() => _titelbild = false);
-    _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    void vorspann() => _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
+    final lief = _rueckblick(danach: () {
+      _schliesse();
+      vorspann();
+    });
+    if (!lief) vorspann();
+  }
+
+  /// „Was bisher geschah“. Von selbst nur, wenn man allein spielt und lange weg war; ohne
+  /// genug zu erzählen gar nicht.
+  bool _rueckblick({required VoidCallback danach, bool vonSelbst = true}) {
+    if (vonSelbst) {
+      final zeit = _stand.weiss('m_vorspann') ? (_gespeichert?['zeit'] as num?)?.toInt() : _meta.ermittlungZuletzt?.millisecondsSinceEpoch;
+      if (_runde != null || zeit == null || DateTime.now().millisecondsSinceEpoch - zeit < rueckblickNach.inMilliseconds) return false;
+    }
+    final bilder = rueckblickAus(_stand.notizbuch, kapitel: _k, sprecher: _sprecher);
+    if (bilder.length < 3) return false;
+    _oeffne(() => RueckblickFenster(
+          titel: _k.titel,
+          bilder: bilder,
+          kulisse: _LadenState._stil(_k),
+          ziel: _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull?.text,
+          ich: _ich,
+          onFertig: danach,
+        ));
+    return true;
   }
 
   bool _holt = false;
@@ -315,7 +341,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _sichere() {
     if (_fertig) return;
     final r = _runde;
-    if (r == null) return _meta.merkeErmittlung(_platz, _stand.alsJson());
+    if (r == null) return _meta.merkeErmittlung(_platz, {..._stand.alsJson(), 'zeit': DateTime.now().millisecondsSinceEpoch});
     if (r.abgleichStand case final a? when r.verbundenMit(_stand)) _meta.merkeErmittlung(_platz, {..._stand.alsJson(), 'runde': {...a, 'lauf': _lauf!.lauf}});
   }
 
@@ -330,14 +356,14 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
   }
 
-  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg}) {
+  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg, Zeile? davor}) {
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
       danach?.call();
       return _weiter();
     }
     setState(() {
       _szenenNr++;
-      _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg);
+      _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg, davor: davor);
     });
     _halte();
   }
@@ -470,7 +496,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_k.abspann.isEmpty) return ende();
     setState(() {
       _szenenNr++;
-      _szene = (titel: null, marke: null, zeilen: _k.abspann, neu: const [], danach: ende, von: null, weg: null);
+      _szene = (titel: null, marke: null, zeilen: _k.abspann, neu: const [], danach: ende, von: null, weg: null, davor: null);
     });
     _halte();
   }
@@ -795,7 +821,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void fenster() => _oeffne(
       klang: Kapitelszene.gespraech,
       tut: 'gespraech:$p',
-      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t)), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
+      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
     );
     if (_stand.gegruesst(p)) return fenster();
     _zeige(_stand.gruesse(p), danach: fenster);
@@ -887,7 +913,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
 
   final _wandMerk = WandMerk();
-  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu));
+  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
@@ -1024,6 +1050,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               marke: szene.marke,
               zeilen: szene.zeilen,
               neu: szene.neu,
+              davor: szene.davor,
               stimme: _stimme,
               kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id),
               sprecher: _sprecher,

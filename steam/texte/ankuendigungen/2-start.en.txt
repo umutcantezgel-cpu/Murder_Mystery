@@ -1,13 +1,13 @@
 Title: Mordakte is out now
-Subtitle: Eight cases, free, for one detective or many
-Summary: The agency is open. Pick a case and find out who did it before morning.
+Subtitle: Eight cases, 78 chapters, one big story. Free
+Summary: The agency is open. Find the other half of a torn case file, alone, with up to four people or with the whole group.
 
-The agency is open. There are eight cases on the desk: a castle cellar, a manor house in a thunderstorm, a train nobody can leave, a motel ahead of a hurricane, a television studio, an allotment garden, a tomb in the desert and a vault.
+The agency is open. Half a case file lies in the cabinet, and the other half is hidden in eight cases: a castle cellar, a manor house in a thunderstorm, a train nobody can leave, a motel ahead of a hurricane, a television studio, an allotment garden, a tomb in the desert and a vault.
 
 [h2]Where to start[/h2]
 [list]
-[*][b]New here?[/b] “Your first case” on the home screen takes you to the castle cellar and shows you everything along the way.
-[*][b]Straight in with friends?[/b] Start a “New evening”, choose how many you are and show the QR code.
+[*][b]New here?[/b] Press “Begin the story”. Your first day at the agency shows you everything along the way.
+[*][b]Straight in with friends?[/b] Pick a case, press “Plan your own evening” and show the QR code.
 [*][b]Solved a case?[/b] Who did it changes from evening to evening.
 [/list]
 

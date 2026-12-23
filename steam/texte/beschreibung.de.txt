@@ -1,8 +1,23 @@
-Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, eine Person ist es gewesen, und die Detektivin oder der Detektiv muss es bis zum Morgen herausfinden.
+Der Fall ist gelöst, aber etwas fehlt. In der Detektei steht ein verschlossener Schrank, und darin liegt die Hälfte einer Akte. Wer die andere Hälfte sucht, muss durch acht Fälle hindurch.
 
 [img]{STEAM_APP_IMAGE}/extras/tatort.gif[/img]
 
-[h2]Sechs Akten[/h2]
+[h2]Eine große Geschichte[/h2]
+„Die andere Hälfte“ erzählt in 78 Kapiteln von einem Fall, den jemand zerrissen hat. Du gehst selbst durch Herrenhäuser, Züge und Fernsehstudios, sprichst mit Leuten, die dir nicht alles sagen, und nimmst mit, was sie übersehen haben. Was du in einem Kapitel findest oder entscheidest, bleibt bei dir und zählt später wieder. Allein oder mit bis zu vier Leuten.
+
+[h2]Finde die Lüge[/h2]
+[img]{STEAM_APP_IMAGE}/extras/gespraech.gif[/img]
+Hör zu, sieh ins Gesicht und hak nach. Ein Satz stimmt nicht. Leg den richtigen Beweis auf den Tisch, und das Gespräch kippt.
+
+[h2]Such mit eigenen Händen[/h2]
+[img]{STEAM_APP_IMAGE}/extras/haende.gif[/img]
+Pinsle Sand von einer Scherbe, öffne Schlösser, setz zerrissene Briefe zusammen und hör ein altes Tonband ab. Nachts schleichst du an Wachen vorbei, am Tag folgst du jemandem durch die Altstadt, ohne gesehen zu werden.
+
+[h2]Zieh die Fäden zusammen[/h2]
+[img]{STEAM_APP_IMAGE}/extras/fallwand.gif[/img]
+Alles, was du weißt, hängt an deiner Fallwand. Verbinde zwei Funde, die zusammengehören, und es kommt etwas Neues heraus.
+
+[h2]Acht Akten[/h2]
 [img]{STEAM_APP_IMAGE}/extras/akten.gif[/img]
 [list]
 [*][b]Spuk im Schlosskeller[/b]: ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel
@@ -10,31 +25,28 @@ Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, eine Person i
 [*][b]Ravensmoor[/b]: ein Gewitter, ein Herrenhaus, ein Toter, der zu viele Geheimnisse kannte
 [*][b]Nachtexpress 1931[/b]: ein Toter im Schlafwagen, ein Zug, den niemand verlassen kann
 [*][b]Blue Palm Motel[/b]: Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7
-[*][b]Sendeschluss 1961[/b]: das ganze Land sah den Toten im Fernsehen, und keiner merkte, dass er echt war
+[*][b]Sendeschluss 1961[/b]: Das ganze Land sah den Toten im Fernsehen, und keiner merkte, dass er echt war
+[*][b]Mord im Abendfrieden[/b]: zehn Minuten Ruheprobe im Kleingarten, und der Vorsitzende läutet die Glocke nie wieder
+[*][b]Das rote Siegel[/b]: ein Grab, das niemand geöffnet hat, und der Professor sitzt darin
 [/list]
 
-[h2]Ermitteln wie im Film[/h2]
-[img]{STEAM_APP_IMAGE}/extras/gespraech.gif[/img]
-Jeder Fall liegt als Akte auf deinem Schreibtisch, mit Dossiers, Protokollen, Fundstücken, Stempeln und Siegeln. Du gehst durch den Schauplatz, befragst Verdächtige, durchsuchst Räume und würfelst, ob die Suche gelingt. Zeugen sprichst du freundlich an, drängend oder mit einem Bluff. Was du ihnen sagst, entscheidet, was am Ende aus ihnen wird.
-
-[h2]So spielt ihr[/h2]
+[h2]Ein Krimiabend für 1 bis 20 Leute[/h2]
+[img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
+Jede Akte gibt es auch als Abend für die ganze Runde. Ihr spielt die Gäste, eine Person ist es gewesen, und bis zum Morgen muss es heraus. In den meisten Akten wechselt der Täter von Abend zu Abend, und die Spuren bleiben fair.
 [list]
-[*][b]Solo:[/b] Du ermittelst allein, Bots übernehmen die Gäste.
+[*][b]Allein:[/b] Du ermittelst, Bots übernehmen die Gäste.
 [*][b]Ein Gerät reihum:[/b] Jede Person liest ihre Rolle verdeckt und gibt weiter.
 [*][b]Jeder am eigenen Gerät:[/b] Der PC steht am Fernseher, die anderen scannen den QR-Code und spielen am Handy im Browser mit. Nur eine Person braucht das Spiel. Wer weiter weg wohnt, tritt mit dem Raumcode bei.
-[*][b]Auf Papier:[/b] Für den Schlosskeller druckst du ein ganzes Krimi-Spiel mit Rollenheften für 6 bis 20 Personen.
+[*][b]Auf Papier:[/b] Jede Akte lässt sich ausdrucken und ganz ohne Bildschirm am Tisch spielen, ab 6 Personen. Für den Schlosskeller gibt es dazu ein Kammerspiel mit Rollenheften für bis zu 20.
 [/list]
-
-[h2]Fair bis zum Schluss[/h2]
-[img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
-Jeder Fall ist lösbar. In den meisten Akten wechselt der Täter mit dem Fall-Code, und die Spuren bleiben fair. Am Ende klagst du an, und die Auflösung zeigt, wer es war und warum. Mit dem Fall-Code spielen Freunde denselben Fall, ohne dass jemand den Täter erfährt.
 
 [h2]Für jeden Abend[/h2]
 [list]
-[*]Ein unterbrochener Abend geht später genau dort weiter
+[*]Du kannst jederzeit aufhören und später genau dort weiterspielen
+[*]Jeden Tag ein kurzer Fall: drei Aussagen, und eine davon kann nicht stimmen
 [*]Sammelkarten, Detektivklassen und Ränge als Belohnung
-[*]Ein Erzähler führt durch den Abend, im Solo-Spiel sprechen auch die Verdächtigen, und jede Akte hat ihre eigene Musik
+[*]Ein Erzähler führt durch den Abend, und jede Akte hat ihre eigene Musik
 [*]Spannung ohne blutige Szenen
 [*]Spielbar mit Maus, Tastatur oder Controller
-[*]Keine Werbung, keine Käufe, kein Konto. Solo und reihum auch ohne Internet
+[*]Keine Werbung, keine Käufe, kein Konto. Die Geschichte, Solo und reihum auch ohne Internet
 [/list]

@@ -7514,6 +7514,18 @@ class LEn extends L {
   String get ermittlung_plan_geh => 'Go there';
 
   @override
+  String get ermittlung_rueck => 'Previously';
+
+  @override
+  String get ermittlung_rueck_jetzt => 'And now';
+
+  @override
+  String get ermittlung_rueck_weiter => 'Back to the case';
+
+  @override
+  String get ermittlung_rueck_ueberspringen => 'Skip';
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override
