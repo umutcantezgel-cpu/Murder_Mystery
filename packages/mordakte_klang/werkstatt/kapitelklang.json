@@ -7,6 +7,15 @@
   {"de": "Es klickt", "en": "It clicks", "klang": "szene_klick", "laut": 0.9, "halt": 500},
   {"de": "schwingen beide Flügel auf", "en": "both wings swing open", "klang": "szene_quietschen", "laut": 0.7, "halt": 900}
  ],
+ "geschichte_02": [
+  {"de": "Dann läutet es noch einmal.", "en": null, "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "Die Tür geht auf. Can", "en": null, "klang": "tuer", "laut": 0.6, "halt": 900},
+  {"de": "Es klopft. Einmal, sehr leise.", "en": null, "klang": "klopfen", "laut": 0.4, "halt": 900},
+  {"de": "als es wieder zweimal läutet.", "en": null, "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "Es läutet elfmal.", "en": null, "klang": "telefon", "laut": 0.4, "halt": 1700},
+  {"de": "Er legt auf.", "en": null, "klang": "szene_klick", "laut": 0.7, "halt": 600},
+  {"de": "läutet es bei dir.", "en": null, "klang": "telefon", "laut": 0.6, "halt": 1700}
+ ],
  "ravensmoor_01": [
   {"de": "Ein Gong schlägt", "en": "A gong sounds", "klang": "szene_gong", "laut": 0.8, "halt": 2300},
   {"de": "knarrt eine Diele", "en": "A floorboard creaks", "klang": "fern_knarz", "laut": 0.9, "halt": 900},
@@ -19,5 +28,64 @@
   {"de": "Die vierte Stufe knarrt", "en": "The fourth step creaks", "klang": "fern_knarz", "laut": 0.8, "halt": 700},
   {"de": "Klick.", "en": "Click.", "klang": "szene_klick", "laut": 0.9, "halt": 500},
   {"de": "schwarzes Papier mit deinem Gesicht", "en": "black paper with your face on it", "klang": "donner", "laut": 0.5, "halt": 1300}
+ ],
+ "schlosskeller_01": [
+  {"de": "Das Licht geht einen Moment lang aus", "en": "The light goes out for a moment", "klang": "licht", "laut": 0.7, "halt": 700},
+  {"de": "zündet drei rote Kerzen an", "en": "lights three red candles", "klang": "streichholz", "laut": 0.7, "halt": 1200},
+  {"de": "von der jemand die Nadel nimmt", "en": "lifted the needle off", "klang": "nadel", "laut": 0.6, "halt": 800},
+  {"de": "geht jetzt ein leiser Wind", "en": "gentle wind now moves", "klang": "szene_wind", "laut": 0.5, "halt": 1300},
+  {"de": "Dann ein Knall.", "en": "Then a bang.", "klang": "knall", "laut": 0.8, "halt": 1400},
+  {"de": "Dann scheppert etwas über Stein", "en": "Then something clatters across stone", "klang": "scheppern", "laut": 0.9, "halt": 2200},
+  {"de": "Du klopfst gegen den Brustpanzer", "en": "You knock on the breastplate", "klang": "klopfen", "laut": 0.6, "halt": 700},
+  {"de": "raschelt es leise", "en": "a faint rustle", "klang": "blatt", "laut": 0.6, "halt": 700},
+  {"de": "Es klemmt", "en": "It is stuck", "klang": "szene_quietschen", "laut": 0.4, "halt": 700},
+  {"de": "quietscht in drei Tonlagen", "en": "squeaks in three pitches", "klang": "szene_quietschen", "laut": 0.8, "halt": 1000},
+  {"de": "Kalte Luft fegt durch", "en": "Cold air sweeps through", "klang": "szene_wind", "laut": 0.7, "halt": 1400}
+ ],
+ "schlosskeller_02": [
+  {"de": "Klick.", "en": "Click.", "klang": "licht", "laut": 0.8, "halt": 600},
+  {"de": "Die Bank sinkt", "en": "sinks to the floor", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "pfeift durch das Schlüsselloch", "en": "whistles through the keyhole", "klang": "szene_wind", "laut": 0.6, "halt": 1300},
+  {"de": "hustet hinter dir die Ritterrüstung", "en": "the suit of armour coughs", "klang": "szene_klimpern", "laut": 0.6, "halt": 900},
+  {"de": "Eine echte.", "en": "A real one.", "klang": "fern_kauz", "laut": 1, "halt": 1700},
+  {"de": "dann klimpert es davon", "en": "then it jingles away", "klang": "szene_klimpern", "laut": 0.5, "halt": 900}
+ ],
+ "schlosskeller_03": [
+  {"de": "Licht aus.", "en": "Lights out.", "klang": "licht", "laut": 0.8, "halt": 600},
+  {"de": "Die Bank knarrt", "en": "The bench creaks", "klang": "fern_knarz", "laut": 0.9, "halt": 900},
+  {"de": "Klick.", "en": "Click.", "klang": "szene_klick", "laut": 0.9, "halt": 600},
+  {"de": "Das Schloss springt auf", "en": "The lock springs open", "klang": "szene_klick", "laut": 0.9, "halt": 600},
+  {"de": "Es zieht.", "en": "There is a draught.", "klang": "szene_wind", "laut": 0.5, "halt": 1200},
+  {"de": "Es klemmt noch", "en": "It is still stuck", "klang": "szene_quietschen", "laut": 0.4, "halt": 700}
+ ],
+ "schlosskeller_04": [
+  {"de": "Neunzehn Löffel klappern", "en": "Nineteen spoons are clattering", "klang": "szene_klimpern", "laut": 0.6, "halt": 1100}
+ ],
+ "schlosskeller_05": [
+  {"de": "Er hebt die lose Scheibe an", "en": "He lifts the loose pane", "klang": "szene_glas", "laut": 0.35, "halt": 700},
+  {"de": "Pawel läutet mit einem Löffel an ein Glas.", "en": "Pawel taps a glass with a spoon.", "klang": "szene_glas", "laut": 0.9, "halt": 1000},
+  {"de": "eine Glasglocke darübergestellt", "en": "put a glass dome over it", "klang": "szene_glas", "laut": 0.4, "halt": 700}
+ ],
+ "schlosskeller_06": [
+  {"de": "Stühle rücken.", "en": "Chairs scrape.", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "einen winzigen Ton von sich.", "en": "they make a tiny sound.", "klang": "szene_klimpern", "laut": 0.35, "halt": 800},
+  {"de": "zieht ein kalter Hauch durch den Kaminsaal.", "en": "drifts through the fireplace hall from the tower passage.", "klang": "szene_wind", "laut": 0.6, "halt": 1300},
+  {"de": "Der dritte passt.", "en": "The third one fits.", "klang": "szene_klick", "laut": 0.9, "halt": 600},
+  {"de": "Das Tor geht eine Handbreit auf", "en": "The gate opens by a hand’s breadth", "klang": "szene_quietschen", "laut": 0.5, "halt": 900}
+ ],
+ "schlosskeller_07": [
+  {"de": "Man hört einen Bleistift.", "en": "You can hear a pencil.", "klang": "feder", "laut": 0.9, "halt": 1000}
+ ],
+ "schlosskeller_08": [
+  {"de": "Draußen knirscht der Streuwagen vorbei.", "en": "Outside, the gritting lorry crunches past.", "klang": "fern_auto", "laut": 1, "halt": 1800},
+  {"de": "Es klopft.", "en": "There is a knock.", "klang": "klopfen", "laut": 0.6, "halt": 1000},
+  {"de": "Das Außentor schwingt auf.", "en": "The outer gate swings open.", "klang": "szene_quietschen", "laut": 0.6, "halt": 1100},
+  {"de": "Es klickt, es knarrt", "en": "It clicks, it creaks", "klang": "szene_klick", "laut": 0.9, "halt": 700},
+  {"de": "Es rauscht nur, hier unten.", "en": "Down here it only hisses.", "klang": "szene_funk", "laut": 0.35, "halt": 1300},
+  {"de": "Neunzehn Handys klingeln, brummen und singen durcheinander.", "en": "Nineteen phones ring, buzz and sing all at once.", "klang": "szene_klingel", "laut": 0.5, "halt": 1500}
+ ],
+ "schlosskeller_09": [
+  {"de": "Dein Handy klingelt.", "en": "Your phone rings.", "klang": "telefon", "laut": 0.4, "halt": 1700},
+  {"de": "wie von einer Schere.", "en": "like scissors.", "klang": "szene_schere", "laut": 0.3, "halt": 1000}
  ]
 }

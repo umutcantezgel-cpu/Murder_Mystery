@@ -62,7 +62,7 @@ class Augenblick {
 /// Musik, Spannung und Atmosphäre zu einer Lage.
 @immutable
 class Klangbild {
-  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel = const []});
+  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel = const [], this.reihum = false});
 
   final String? musik;
   final bool zweispurig;
@@ -76,6 +76,10 @@ class Klangbild {
   /// (einspurig), dann wieder von vorn. So klingt eine Stunde nicht nach zwei
   /// Minuten.
   final List<String> wechsel;
+
+  /// Auch bei jedem neuen Anfang kommt das nächste Stück dran, nicht erst nach
+  /// einer Pause.
+  final bool reihum;
 }
 
 /// Akten mit eigener Musik: Atmosphäre des Abends und Halbtöne von D bis zum
@@ -426,6 +430,7 @@ class Musikregie {
     // Titelmusik, Anklage, Finale und Auflösung stehen in D.
     k.tonart = akteKlang[b.musik?.replaceFirst(RegExp(r'_(ruhig|spur)$'), '')]?.halbtoene ?? 0;
     k.grundAtmosphaere(b.atmosphaere);
+    if (b.reihum) _reihe[b.musik] = (_reihe[b.musik] ?? -1) + 1;
     final stueck = _stueck(b);
     k.musikSpielen(stueck, zweispurig: stueck == b.musik && b.zweispurig, pegel: b.pegel, spannung: b.spannung);
     if (b.pausen && k.bereit) _pausenplan(true);

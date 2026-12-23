@@ -145,9 +145,9 @@ def kapitelzeilen(k):
 
 
 def besetzt(kapitel, akte, wer):
-    """Stimme einer Person im Kapitel: erst die Reihe des Kapitels, dann die Akte, auf deren Karte es spielt, dann das Team von heute."""
+    """Stimme einer Person im Kapitel: erst das Kapitel selbst, dann seine Reihe, dann die Akte, auf deren Karte es spielt, dann das Team von heute."""
     reihe = kapitel.rsplit('_', 1)[0]
-    for liste in (BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG['kapitel']['*']):
+    for liste in (BESETZUNG['kapitel'].get(kapitel, {}), BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG['kapitel']['*']):
         if wer in liste:
             return liste[wer]
     return None
@@ -161,7 +161,8 @@ def klangstellen(plan, text):
     """Teilt [text] hinter jedem Satz, in dem etwas zu hören ist: (Stück, Geräusch oder None)."""
     schnitte = []
     for g in plan:
-        if (a := text.find(g[KURZ])) >= 0:
+        # `en` ist leer, solange die Übersetzung noch fehlt.
+        if g[KURZ] and (a := text.find(g[KURZ])) >= 0:
             ende = re.search(r'[.!?…]+[“”"]?(?=\s|$)', text[a + len(g[KURZ]) - 1:])
             schnitte.append((a + len(g[KURZ]) - 1 + ende.end() if ende else len(text), g))
     von = 0
@@ -401,7 +402,8 @@ def sprechen(arbeit, teil='0/1'):
     i, n = map(int, teil.split('/'))
     # Vier Prozesse mit je einem Faden schaffen mehr als zwei mit je zweien.
     torch.set_num_threads(1)
-    modell = TTSModel.load_model(language=SPRACHE)
+    # Mit acht Bit rechnet das Sprachmodell anderthalbmal so schnell, der Klang misst sich gleich.
+    modell = TTSModel.load_model(language=SPRACHE, quantize=True)
     stimmen = functools.cache(modell.get_state_for_audio_prompt)
     fertig = stand(arbeit)
     (arbeit / 'roh').mkdir(exist_ok=True)
@@ -532,14 +534,24 @@ def pruefen(arbeit, teil='0/1', grenze=0.94):
     print(teil, 'gut', sum(e['gut'] for e in fertig.values()), 'von', len(alle))
 
 
+HERKUNFT = {
+    'funk': 'highpass=f=260,lowpass=f=3700,equalizer=f=1500:t=q:w=0.8:g=4,acompressor=threshold=-26dB:ratio=5:attack=4:release=90:makeup=3,asoftclip=type=tanh',
+    'telefon': 'highpass=f=330,lowpass=f=3300,equalizer=f=1900:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=4:attack=4:release=90:makeup=2,asoftclip=type=tanh',
+    'band': 'highpass=f=150,lowpass=f=5600,equalizer=f=900:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,asoftclip=type=tanh',
+    'sender': 'highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=4800:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=140:makeup=2',
+    'nah': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=5200:t=q:w=1:g=1.5',
+}
+
+
 def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
-    ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. `(Halbtöne, 'funk')`
-    kommt aus dem Radio, `(Halbtöne, 'alt')` spricht langsamer und mit einem
-    leichten Zittern."""
+    ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
+    woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
+    Tonband), 'sender' (dicht am Mikrofon im Studio), 'nah' (steht leise direkt
+    neben einem). 'alt' spricht langsamer und mit einem leichten Zittern."""
     import numpy as np
 
-    halbtoene, art = halbtoene if isinstance(halbtoene, tuple) else (halbtoene, None)
+    halbtoene, *art = halbtoene if isinstance(halbtoene, tuple) else (halbtoene,)
 
     laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
     x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
@@ -552,15 +564,17 @@ def klangbild(x, halbtoene=None):
     else:
         # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
         kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
-        if art == 'funk':
-            kette = 'highpass=f=260,lowpass=f=3700,equalizer=f=1500:t=q:w=0.8:g=4,acompressor=threshold=-26dB:ratio=5:attack=4:release=90:makeup=3,asoftclip=type=tanh'
-        if halbtoene or art == 'alt':
-            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if art == "alt" else 1}:formant=shifted,' + kette
-        if art == 'alt':
-            # Vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.
+        kette = next((HERKUNFT[a] for a in art if a in HERKUNFT), kette)
+        if halbtoene or 'alt' in art:
+            kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if "alt" in art else 1}:formant=shifted,' + kette
+        # Beides vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.
+        if 'band' in art:
+            kette = 'vibrato=f=0.8:d=0.04,' + kette
+        if 'alt' in art:
             kette = 'vibrato=f=5.2:d=0.05,tremolo=f=5.2:d=0.08,' + kette
     roh = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
-    return gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
+    fertig = gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
+    return fertig * 0.8 if 'nah' in art else fertig
 
 
 def gleichlaut(x):

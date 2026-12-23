@@ -106,8 +106,9 @@
    "nachtradio": ["vera", -1, "funk"], "marcy": ["vera", -1], "marlies": ["fantine", -3, "alt"], "fatma": ["eponine", 0], "merle": ["anna", 0], "jutta": ["jane", -1.5],
    "walter": ["paul", -2.5], "can": ["george", 2.5], "schneider": ["paul", -3], "rojda": ["eve", 0], "burgwart": ["michael", -2.5], "swantje": ["azelma", 0],
    "frank": ["charles", -1.5, "alt"], "enzo": ["george", -1.5, "alt"], "hedda": ["anna", -3, "alt"], "crane": ["michael", 0], "greta": ["mary", 0], "clara": ["anna", 0], "ruby": ["azelma", 0],
-   "kubin": ["charles", -0.5], "sommerfeld": ["mary", -1], "milo": ["azelma", 1.5]
+   "kubin": ["charles", -0.5], "sommerfeld": ["mary", -1], "milo": ["azelma", 1.5], "ebert": ["mary", -2], "petersen": ["george", -1]
   },
+  "geschichte_02": {"nachtradio": ["vera", -1, "nah"], "burgwart": ["michael", -2.5, "telefon"]},
   "ravensmoor": {"edmund": ["paul", 1, "alt"]},
   "siegel": {"miss_wren": ["estelle", -2]},
   "nachtexpress": {"miss_wren": ["estelle", -3, "alt"]},

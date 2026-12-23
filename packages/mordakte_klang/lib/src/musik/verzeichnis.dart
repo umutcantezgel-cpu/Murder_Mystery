@@ -4,6 +4,7 @@ import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
 import 'stuecke/geschichte.dart';
+import 'stuecke/kapitel.dart';
 import 'stuecke/gewoelbe.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
@@ -11,6 +12,7 @@ import 'stuecke/ruhig.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
+import 'stuecke/silvester.dart';
 import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
 import 'stuecke/trailer.dart';
@@ -47,9 +49,17 @@ final Map<String, Partitur Function()> musikKatalog = {
   // Die große Geschichte
   'geschichte': geschichte,
   'verhoer': verhoer,
+  'verhoer_schloss': verhoerSchloss,
+  'verhoer_nacht': verhoerNacht,
+  'verhoer_garten': verhoerGarten,
+  'verhoer_siegel': verhoerSiegel,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,
+  'raetsel_2': raetselZwei,
+  'raetsel_3': raetselDrei,
+  'live': live,
+  'ohne_schnitt': ohneSchnitt,
   'archiv': archiv,
   'gestaendnis': gestaendnis,
   'anklage': anklage,
