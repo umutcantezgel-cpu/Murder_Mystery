@@ -58,7 +58,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
                 if (g != null) ...[
                   Text(s.ui('ui.solo.fortschritt', {'nr': '${_nummer + 1}', 'gesamt': '${liste.length}'}), style: context.schrift.marke),
                   const SizedBox(height: 14),
-                  _Stapel(tiefe: (liste.length - _nummer - 1).clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g, vonSelbst: true)),
+                  _Stapel(tiefe: (liste.length - _nummer - 1).clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g)),
                 ] else
                   MBlatt(
                     art: PapierArt.notiz,
@@ -111,11 +111,12 @@ class _Stapel extends StatelessWidget {
 /// mit wem sie spricht, das Thema als getipptes Formularfeld und die Aussage
 /// in Kursive auf dem Blatt.
 class BotSprechblase extends StatelessWidget {
-  const BotSprechblase({super.key, required this.sitzung, required this.gespraech, this.vonSelbst = false});
+  const BotSprechblase({super.key, required this.sitzung, required this.gespraech, this.vonSelbst = true});
   final PartySitzung sitzung;
   final BotGespraech gespraech;
 
-  /// Die Figur spricht, sobald ihr Protokoll obenauf liegt (nicht im Notizbuch).
+  /// Die Figur spricht, sobald ihr Protokoll auf dem Tisch liegt; im Notizbuch
+  /// erst auf Wunsch.
   final bool vonSelbst;
 
   @override
