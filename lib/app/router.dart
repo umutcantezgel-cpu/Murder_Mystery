@@ -12,6 +12,7 @@ import '../abend/online/online_halter.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
+import '../detektei/einladung_seite.dart';
 import '../detektei/gastgeber_seite.dart';
 import '../detektei/sammlung_seite.dart';
 import '../detektei/steckbrief_seite.dart';
@@ -64,6 +65,10 @@ abstract final class Routes {
   static String steckbriefeVon(String id) => '/akte/$id/steckbriefe';
   static const ideen = '/akte/:id/ideen';
   static String ideenVon(String id) => '/akte/$id/ideen';
+
+  /// Einladungskarte zu einer Akte.
+  static const einladung = '/akte/:id/einladung';
+  static String einladungVon(String id) => '/akte/$id/einladung';
 
   /// Assistent für einen neuen Abend; `?akte=<id>` wählt die Akte vor.
   static const abendNeu = '/abend/neu';
@@ -189,6 +194,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), GastgeberSeite(akteId: id))));
+      },
+    ),
+    GoRoute(
+      path: Routes.einladung,
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, AktenMusik(akte: id, child: EinladungSeite(akteId: id)));
       },
     ),
     GoRoute(

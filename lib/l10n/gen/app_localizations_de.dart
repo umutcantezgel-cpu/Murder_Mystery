@@ -5828,4 +5828,62 @@ class LDe extends L {
 
   @override
   String get gastgeber_drucken => 'Alles als Blatt zum Ausdrucken';
+
+  @override
+  String get gastkarte_titel => 'Einladungskarte';
+
+  @override
+  String get gastkarte_hinweis =>
+      'Trag ein, wann und wo ihr euch trefft. Die Karte füllt sich gleich mit und verrät nichts über den Fall.';
+
+  @override
+  String get gastkarte_wann => 'Wann';
+
+  @override
+  String get gastkarte_wann_beispiel => 'Samstag, 19 Uhr';
+
+  @override
+  String get gastkarte_wo => 'Wo';
+
+  @override
+  String get gastkarte_wo_beispiel => 'Bei mir im Wohnzimmer';
+
+  @override
+  String get gastkarte_kleidung => 'Kleidung';
+
+  @override
+  String get gastkarte_kleidung_beispiel => 'Komm, wie du magst';
+
+  @override
+  String get gastkarte_dazu => 'Noch etwas';
+
+  @override
+  String get gastkarte_dazu_beispiel => 'Bring Hunger mit!';
+
+  @override
+  String get gastkarte_worum =>
+      'Ein Krimi-Abend mit Mordakte: Wir lösen zusammen einen Fall. Jeder spielt eine Rolle, Vorwissen brauchst du nicht.';
+
+  @override
+  String get gastkarte_bild => 'Karte als Bild';
+
+  @override
+  String get gastkarte_nachricht => 'Als Nachricht teilen';
+
+  @override
+  String get gastkarte_kopieren => 'Als Text kopieren';
+
+  @override
+  String get gastkarte_kopiert => 'Die Einladung liegt in der Zwischenablage.';
+
+  @override
+  String get gastkarte_vorschau => 'Vorschau der Einladungskarte';
+
+  @override
+  String get gastkarte_schreiben => 'Einladung schreiben';
+
+  @override
+  String gastkarte_betreff(String titel) {
+    return 'Einladung: $titel';
+  }
 }

@@ -214,6 +214,7 @@ class MetaStore extends ChangeNotifier {
 
   // Zeitplan vor dem Abend je Akte (lib/detektei/gastgeber_seite.dart): erledigte Schritte.
   final Map<String, Set<String>> _vorbereitet = {};
+  final Map<String, Map<String, String>> _einladungen = {};
 
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
@@ -278,6 +279,9 @@ class MetaStore extends ChangeNotifier {
 
   /// Erledigte Schritte im Zeitplan der Akte [akte].
   Set<String> vorbereitet(String akte) => Set.unmodifiable(_vorbereitet[akte] ?? const <String>{});
+
+  /// Was auf der Einladungskarte der Akte [akte] steht (`wann`, `wo`, `kleidung`, `dazu`).
+  Map<String, String> einladung(String akte) => Map.unmodifiable(_einladungen[akte] ?? const <String, String>{});
 
   /// Zeigt der nächste Abend Hinweise für Neulinge? Am Anfang ja, nach dem ersten gebuchten Abend nicht mehr.
   bool get hinweiseAn => _hinweiseAn;
@@ -346,6 +350,12 @@ class MetaStore extends ChangeNotifier {
     if (_druckCodes[akte] == code) return;
     _druckCodes[akte] = code;
     _put('druckcodes', jsonEncode(_druckCodes));
+  }
+
+  /// Merkt sich die Felder der Einladungskarte, ohne zu melden: Nur ihre Seite zeigt sie.
+  void setzeEinladung(String akte, Map<String, String> felder) {
+    _einladungen[akte] = {...felder};
+    _put('einladungen', jsonEncode(_einladungen));
   }
 
   /// Hakt einen Schritt im Zeitplan der Akte [akte] ab oder nimmt den Haken weg.
@@ -656,6 +666,7 @@ class MetaStore extends ChangeNotifier {
     _leseHinweise();
     _leseDruckCodes();
     _leseVorbereitung();
+    _leseEinladungen();
     try {
       final n = _get('name');
       _name = (n == null || n.isEmpty) ? null : n;
@@ -796,6 +807,18 @@ class MetaStore extends ChangeNotifier {
       _druckCodes.addAll((jsonDecode(raw) as Map).cast<String, String>());
     } catch (e) {
       debugPrint('Meta: Druckmappen nicht lesbar ($e)');
+    }
+  }
+
+  void _leseEinladungen() {
+    try {
+      final raw = _get('einladungen');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        _einladungen[e.key as String] = (e.value as Map).cast<String, String>();
+      }
+    } catch (e) {
+      debugPrint('Meta: Einladungen nicht lesbar ($e)');
     }
   }
 

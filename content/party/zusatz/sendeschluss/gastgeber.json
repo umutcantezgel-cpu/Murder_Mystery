@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Zuschauerkarte",
+  "text": "Ein Platz im Fernsehstudio, ganz nah an den Kameras. Gezeigt wird ein Krimi, live, und das ganze Land sieht zu. Bitte nicht husten, nicht niesen und nicht durchs Bild laufen. Auch dann nicht, wenn jemand sehr überzeugend stirbt.",
+  "satz": "Ruhe bitte, wir senden!"
+ }
 }

@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Telegramm",
+  "text": "Grab gefunden. Tür noch zu. Bevor wir sie öffnen, wird gefeiert. Zelt, Kissen und Abendessen sind vorhanden. Bring gute Schuhe mit und rühr nichts an.",
+  "satz": "Komm schnell! Die Kamele warten nicht gern."
+ }
 }

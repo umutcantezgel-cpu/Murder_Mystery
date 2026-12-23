@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Dinnerkarte",
+  "text": "Der Herr des Hauses bittet zu Tisch. Es gibt mehrere Gänge, ein Kaminfeuer und eine Ankündigung, auf die sich nicht alle freuen. Das Wetter verspricht nichts Gutes.",
+  "satz": "Komm, solange die Brücke noch steht."
+ }
 }

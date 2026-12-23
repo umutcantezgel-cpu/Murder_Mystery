@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Einladung",
+  "text": "Der große Gewölbekeller unter dem Schlossturm gehört eine ganze Nacht lang uns. Es gibt ein langes Buffet, alte Geschichten und sehr dicke Mauern. Um Mitternacht soll es dort spuken, aber das sagt man über jeden Keller.",
+  "satz": "Zieh dich warm an!"
+ }
 }
