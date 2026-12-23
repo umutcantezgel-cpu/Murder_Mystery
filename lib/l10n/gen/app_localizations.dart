@@ -8870,6 +8870,24 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fertig'**
   String get schreibmaschine_fertig;
+
+  /// Schalter: schlichte, gut lesbare Schrift statt Schreibmaschine und Handschrift.
+  ///
+  /// In de, this message translates to:
+  /// **'Klare Schrift'**
+  String get klare_schrift;
+
+  /// No description provided for @klare_schrift_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Klare Schrift ist an'**
+  String get klare_schrift_an;
+
+  /// No description provided for @klare_schrift_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Klare Schrift ist aus'**
+  String get klare_schrift_aus;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

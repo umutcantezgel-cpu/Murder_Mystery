@@ -60,7 +60,7 @@ Shop filtern können). Ankreuzen, was wirklich stimmt:
 |---|---|---|
 | Save Anytime | ja | Jeder Schritt wird gespeichert, „Pause → Später weiterspielen“ geht überall. Online liegt der Stand beim Gastgeber. |
 | Custom Volume Controls | ja | Musik, Erzähler, Geräusche und Atmosphäre einzeln, im Profil und in der Pause |
-| Adjustable Text Size | ja | „Größe der Schrift und Karten“ von 85 bis 130 Prozent |
+| Adjustable Text Size | ja | „Größe der Schrift und Karten“ von 85 bis 130 Prozent, dazu „Klare Schrift“ statt Schreibmaschine und Handschrift |
 | Camera Comfort | ja | „Weniger Bewegung“ kürzt Blenden und Fahrten und schaltet das Flackern ab. Wackelnde Kamera gibt es nicht. |
 | Keyboard Only, Mouse Only | ja | Beides trägt durch einen ganzen Abend |
 | Touch Only | ja | Dieselbe Bedienung wie am Handy; einmal am Steam Deck nachsehen |

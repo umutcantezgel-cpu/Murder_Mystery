@@ -57,7 +57,7 @@ Future<void> main() async {
   runApp(MordakteApp(app: app, initialLocation: initial));
 }
 
-/// Die OFL-Lizenzen der neuen Schriften und die Quelle der Erzählerstimme
+/// Die Lizenzen der Schriften und die Quelle der Erzählerstimme
 /// erscheinen in der Lizenzübersicht der App.
 void _schriftLizenzen() {
   const schriften = {
@@ -65,6 +65,8 @@ void _schriftLizenzen() {
     'Lora': 'OFL-Lora.txt',
     'Courier Prime': 'OFL-CourierPrime.txt',
     'Caveat': 'OFL-Caveat.txt',
+    'Inter': 'OFL-Inter.txt',
+    'Special Elite': 'Apache-SpecialElite.txt',
   };
   LicenseRegistry.addLicense(() async* {
     for (final e in schriften.entries) {

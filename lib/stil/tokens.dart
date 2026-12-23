@@ -19,6 +19,10 @@ abstract final class MRoh {
   static const linieStark = Color(0x66F1E4CC);
   static const papier = Color(0xFFF1EDE4);
   static const papierLeise = Color(0xFFB9AEA0);
+
+  /// Leiser Text auf dunklem Grund und auf Papier mit „Klare Schrift“.
+  static const papierLeiseKlar = Color(0xFFDDD4C7);
+  static const tinteLeiseKlar = Color(0xFF46392D);
   static const tinte = Color(0xFF2A211B);
 
   /// Kerzenmessing: der Grundakzent des Spiels.
@@ -93,11 +97,11 @@ abstract final class MRohSchrift {
   /// Titelschrift (Playfair Display).
   static const anzeige = MSchriftFamilie.titel;
 
-  /// Lesetext (Lora).
-  static const lesen = MSchriftFamilie.lesen;
+  /// Lesetext (Lora, mit „Klare Schrift“ Inter).
+  static String get lesen => MSchriftFamilie.lesen;
 
-  /// Schreibmaschine (Special Elite).
-  static const maschine = MSchriftFamilie.maschine;
+  /// Schreibmaschine (Special Elite, mit „Klare Schrift“ Inter).
+  static String get maschine => MSchriftFamilie.maschine;
 
   /// Bedientext (Inter).
   static const text = MSchriftFamilie.ui;
@@ -118,15 +122,15 @@ abstract final class MRohSchrift {
     fontVariations: [FontVariation('wght', 700)],
     color: MRoh.papier,
   );
-  static const fliesstext = TextStyle(
-    fontFamily: lesen,
+  static const _fliesstext = TextStyle(
+    fontFamily: MSchriftFamilie.lesenLora,
     fontSize: 17,
     height: 1.55,
     fontWeight: FontWeight.w400,
     fontVariations: [FontVariation('wght', 400)],
     color: MRoh.papier,
   );
-  static const leise = TextStyle(fontFamily: text, fontSize: 14, height: 1.45, color: MRoh.papierLeise);
+  static const _leise = TextStyle(fontFamily: text, fontSize: 14, height: 1.45, color: MRoh.papierLeise);
   static const marke = TextStyle(
     fontFamily: text,
     fontSize: 12,
@@ -137,8 +141,8 @@ abstract final class MRohSchrift {
   );
 
   /// Erzählertext: groß und ruhig lesbar, auch für Vorlesende.
-  static const erzaehler = TextStyle(
-    fontFamily: lesen,
+  static const _erzaehler = TextStyle(
+    fontFamily: MSchriftFamilie.lesenLora,
     fontSize: 20,
     height: 1.6,
     fontWeight: FontWeight.w400,
@@ -158,11 +162,11 @@ abstract final class MRohSchrift {
   );
 
   /// Abschnitts- und Formularköpfe in Schreibmaschine („Was ich weiß“).
-  static const zwischentitel = TextStyle(fontFamily: maschine, fontSize: 15, height: 1.33, letterSpacing: 0.6, color: MRoh.papier);
+  static const _zwischentitel = TextStyle(fontFamily: MSchriftFamilie.maschineElite, fontSize: 15, height: 1.33, letterSpacing: 0.6, color: MRoh.papier);
 
   /// Aussagen und Zitate (echte Kursive).
-  static const kursiv = TextStyle(
-    fontFamily: lesen,
+  static const _kursiv = TextStyle(
+    fontFamily: MSchriftFamilie.lesenLora,
     fontSize: 17,
     height: 1.55,
     fontStyle: FontStyle.italic,
@@ -172,14 +176,14 @@ abstract final class MRohSchrift {
   );
 
   /// Etiketten, Aktenzeichen, Einträge.
-  static const schreibmaschine = TextStyle(fontFamily: maschine, fontSize: 15, height: 1.45, letterSpacing: 0.2, color: MRoh.papier);
+  static const _schreibmaschine = TextStyle(fontFamily: MSchriftFamilie.maschineElite, fontSize: 15, height: 1.45, letterSpacing: 0.2, color: MRoh.papier);
 
-  /// Telegramm und „Klare Schrift“.
-  static const telegramm = TextStyle(fontFamily: MSchriftFamilie.telegramm, fontSize: 15, height: 1.45, letterSpacing: 0.4, color: MRoh.papier);
+  /// Telegramm.
+  static const _telegramm = TextStyle(fontFamily: MSchriftFamilie.telegrammCourier, fontSize: 15, height: 1.45, letterSpacing: 0.4, color: MRoh.papier);
 
   /// Randnotiz des Detektivs (Füller).
-  static const handschrift = TextStyle(
-    fontFamily: MSchriftFamilie.hand,
+  static const _handschrift = TextStyle(
+    fontFamily: MSchriftFamilie.handCaveat,
     fontSize: 21,
     height: 1.24,
     fontWeight: FontWeight.w600,
@@ -196,24 +200,39 @@ abstract final class MRohSchrift {
     fontVariations: [FontVariation('wght', 700)],
     letterSpacing: 0.4,
   );
+
+  // Die Rollen, die „Klare Schrift“ ändert: gleiche Größe, andere Familie.
+  static TextStyle get fliesstext => MKlareSchrift.an ? _klar(_fliesstext) : _fliesstext;
+  static TextStyle get erzaehler => MKlareSchrift.an ? _klar(_erzaehler) : _erzaehler;
+  static TextStyle get kursiv => MKlareSchrift.an ? _klar(_kursiv) : _kursiv;
+  static TextStyle get zwischentitel => MKlareSchrift.an ? _klar(_zwischentitel, FontWeight.w600) : _zwischentitel;
+  static TextStyle get schreibmaschine => MKlareSchrift.an ? _klar(_schreibmaschine) : _schreibmaschine;
+  static TextStyle get telegramm => MKlareSchrift.an ? _klar(_telegramm) : _telegramm;
+  static TextStyle get handschrift => MKlareSchrift.an ? _klar(_handschrift).copyWith(fontFamily: MSchriftFamilie.handKlar) : _handschrift;
+  static TextStyle get leise => MKlareSchrift.an ? _leise.copyWith(color: MRoh.papierLeiseKlar) : _leise;
+
+  static TextStyle _klar(TextStyle s, [FontWeight gewicht = FontWeight.w400]) =>
+      s.copyWith(fontFamily: text, fontWeight: gewicht, fontStyle: FontStyle.normal, letterSpacing: 0, fontVariations: const []);
 }
 
 /// Die Schriftrollen in Tinte für Inhalte auf Papier, als Konstanten. Bildschirme
 /// setzen sie in [MBlatt], [MAktenmappe] und Karteikarten, wo der äußere `context`
 /// noch über dem Papier liegt.
 abstract final class MPapierSchrift {
-  static final titel = MRohSchrift.titel.copyWith(color: MRoh.tinte);
-  static final ueberschrift = MRohSchrift.ueberschrift.copyWith(color: MRoh.tinte);
-  static final text = MRohSchrift.fliesstext.copyWith(color: MRoh.tinte);
-  static final leise = MRohSchrift.leise.copyWith(color: MRoh.tinteLeise);
-  static final marke = MRohSchrift.marke.copyWith(color: MRoh.stempelRot);
-  static final erzaehler = MRohSchrift.erzaehler.copyWith(color: MRoh.tinte);
-  static final aufmacher = MRohSchrift.aufmacher.copyWith(color: MRoh.tinte);
-  static final zwischentitel = MRohSchrift.zwischentitel.copyWith(color: MRoh.tinteLeise);
-  static final kursiv = MRohSchrift.kursiv.copyWith(color: MRoh.tinte);
-  static final maschine = MRohSchrift.schreibmaschine.copyWith(color: MRoh.tinte);
-  static final telegramm = MRohSchrift.telegramm.copyWith(color: MRoh.tinte);
-  static final hand = MRohSchrift.handschrift;
+  static Color get _leise => MKlareSchrift.an ? MRoh.tinteLeiseKlar : MRoh.tinteLeise;
+
+  static TextStyle get titel => MRohSchrift.titel.copyWith(color: MRoh.tinte);
+  static TextStyle get ueberschrift => MRohSchrift.ueberschrift.copyWith(color: MRoh.tinte);
+  static TextStyle get text => MRohSchrift.fliesstext.copyWith(color: MRoh.tinte);
+  static TextStyle get leise => MRohSchrift.leise.copyWith(color: _leise);
+  static TextStyle get marke => MRohSchrift.marke.copyWith(color: MRoh.stempelRot);
+  static TextStyle get erzaehler => MRohSchrift.erzaehler.copyWith(color: MRoh.tinte);
+  static TextStyle get aufmacher => MRohSchrift.aufmacher.copyWith(color: MRoh.tinte);
+  static TextStyle get zwischentitel => MRohSchrift.zwischentitel.copyWith(color: _leise);
+  static TextStyle get kursiv => MRohSchrift.kursiv.copyWith(color: MRoh.tinte);
+  static TextStyle get maschine => MRohSchrift.schreibmaschine.copyWith(color: MRoh.tinte);
+  static TextStyle get telegramm => MRohSchrift.telegramm.copyWith(color: MRoh.tinte);
+  static TextStyle get hand => MRohSchrift.handschrift;
 }
 
 /// Farben des Spiels als ThemeExtension. Eine Akte überschreibt nur Akzent und
@@ -413,29 +432,29 @@ class MFarben extends ThemeExtension<MFarben> {
 @immutable
 class MSchrift extends ThemeExtension<MSchrift> {
   const MSchrift({
-    this.titel = MRohSchrift.titel,
-    this.ueberschrift = MRohSchrift.ueberschrift,
-    this.text = MRohSchrift.fliesstext,
-    this.leise = MRohSchrift.leise,
-    this.marke = MRohSchrift.marke,
-    this.erzaehler = MRohSchrift.erzaehler,
-    this.aufmacher = MRohSchrift.aufmacher,
-    this.zwischentitel = MRohSchrift.zwischentitel,
-    this.kursiv = MRohSchrift.kursiv,
-    this.maschine = MRohSchrift.schreibmaschine,
-    this.telegramm = MRohSchrift.telegramm,
-    this.hand = MRohSchrift.handschrift,
-    this.knopf = MRohSchrift.knopf,
+    required this.titel,
+    required this.ueberschrift,
+    required this.text,
+    required this.leise,
+    required this.marke,
+    required this.erzaehler,
+    required this.aufmacher,
+    required this.zwischentitel,
+    required this.kursiv,
+    required this.maschine,
+    required this.telegramm,
+    required this.hand,
+    required this.knopf,
   });
 
-  static const standard = MSchrift();
+  static MSchrift get standard => MSchrift.fuer(MFarben.mordakte);
 
   /// Schriften mit den Farben von [f] (eine Akte färbt Titel und Marke um).
   factory MSchrift.fuer(MFarben f) => MSchrift(
         titel: MRohSchrift.titel.copyWith(color: f.akzentHell),
         ueberschrift: MRohSchrift.ueberschrift.copyWith(color: f.papier),
         text: MRohSchrift.fliesstext.copyWith(color: f.papier),
-        leise: MRohSchrift.leise.copyWith(color: f.papierLeise),
+        leise: MRohSchrift.leise.copyWith(color: _leise(f)),
         marke: MRohSchrift.marke.copyWith(color: f.akzent),
         erzaehler: MRohSchrift.erzaehler.copyWith(color: f.papier),
         aufmacher: MRohSchrift.aufmacher.copyWith(color: f.papier),
@@ -446,6 +465,12 @@ class MSchrift extends ThemeExtension<MSchrift> {
         hand: MRohSchrift.handschrift.copyWith(color: f.papier == MRoh.tinte ? MRoh.tinteBlau : MRoh.akzentHell),
         knopf: MRohSchrift.knopf,
       );
+
+  static Color _leise(MFarben f) => switch (f.papierLeise) {
+        final c when !MKlareSchrift.an => c,
+        MRoh.tinteLeise => MRoh.tinteLeiseKlar,
+        _ => MRoh.papierLeiseKlar,
+      };
 
   /// Titel: Playfair Display 30, fett.
   final TextStyle titel;

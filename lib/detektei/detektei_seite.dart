@@ -407,12 +407,10 @@ class _Eintrag extends StatelessWidget {
                 const Icon(Icons.arrow_forward_rounded, color: MRoh.tinteLeise, size: 20),
               ],
             ),
-            const SizedBox(height: MMass.s16),
-            Text(hinweis, style: MPapierSchrift.text.copyWith(fontSize: 15, height: 1.45)),
-            for (final z in zusatz) ...[
-              const SizedBox(height: MMass.s4),
-              Text(z, style: MPapierSchrift.hand.copyWith(fontSize: 20)),
-            ],
+            const SizedBox(height: 14),
+            // Zeilen im Abstand der Linien auf der Karteikarte (26).
+            Text(hinweis, style: MPapierSchrift.text.copyWith(fontSize: 15, height: 26 / 15)),
+            for (final z in zusatz) Text(z, style: MPapierSchrift.hand.copyWith(fontSize: 20, height: 26 / 20)),
           ],
         ),
       ),

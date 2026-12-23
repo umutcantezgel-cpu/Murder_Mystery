@@ -28,7 +28,7 @@ class _SteckbriefeTeilState extends State<SteckbriefeTeil> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(GewoelbeTexte.steckbriefeHinweis, style: Keller.leise),
+        Text(GewoelbeTexte.steckbriefeHinweis, style: Keller.leise),
         const SizedBox(height: 8),
         BesetzungsLeiste(rollen: widget.rollen, onBesetzung: widget.onBesetzung),
         Align(

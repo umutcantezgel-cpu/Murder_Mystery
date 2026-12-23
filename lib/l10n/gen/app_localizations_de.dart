@@ -5134,4 +5134,13 @@ class LDe extends L {
 
   @override
   String get schreibmaschine_fertig => 'Fertig';
+
+  @override
+  String get klare_schrift => 'Klare Schrift';
+
+  @override
+  String get klare_schrift_an => 'Klare Schrift ist an';
+
+  @override
+  String get klare_schrift_aus => 'Klare Schrift ist aus';
 }

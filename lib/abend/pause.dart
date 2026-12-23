@@ -84,7 +84,7 @@ class _PauseKarte extends StatelessWidget {
                 Expanded(child: BildschirmEinstellungen()),
               ],
             )
-          : const TonEinstellungen(),
+          : const HandyEinstellungen(),
       linien: false,
       aktionen: breit ? knoepfe : knoepfe.reversed.toList(),
     );

@@ -31,12 +31,12 @@ abstract final class Keller {
 
   static const titel = MRohSchrift.titel;
   static const ueberschrift = MRohSchrift.ueberschrift;
-  static const text = MRohSchrift.fliesstext;
-  static const leise = MRohSchrift.leise;
+  static TextStyle get text => MRohSchrift.fliesstext;
+  static TextStyle get leise => MRohSchrift.leise;
   static const marke = MRohSchrift.marke;
 
   /// Erzählertext: groß und ruhig lesbar, auch für Vorlesende.
-  static const erzaehler = MRohSchrift.erzaehler;
+  static TextStyle get erzaehler => MRohSchrift.erzaehler;
 
   /// Maximale Inhaltsbreite auf großen Bildschirmen.
   static const breite = MMass.breite;

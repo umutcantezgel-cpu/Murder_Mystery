@@ -90,7 +90,7 @@ class MFormkopf extends StatelessWidget {
   final String text;
   final TextAlign textAlign;
 
-  static final _stil = MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, letterSpacing: 1.1);
+  static TextStyle get _stil => MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, letterSpacing: 1.1);
 
   @override
   Widget build(BuildContext context) => MWortfest(text, style: _stil, textAlign: textAlign);

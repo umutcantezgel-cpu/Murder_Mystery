@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:krimidinner_kanon/krimidinner_kanon.dart' show Abschnitt, Eintrag, EintragArt, GewoelbeTexte;
 
 import '../party/party_stil.dart';
+import '../stil/schriften.dart';
 import 'gewoelbe_stil.dart';
 
 /// Ein Renderer für alle Ansichtsmodelle des Gewölbes: Tafel auf dem Kellergrund
@@ -162,7 +163,7 @@ class EintraegeAnsicht extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(e.text, style: _text.copyWith(fontStyle: FontStyle.italic, color: _akzent)),
+                  child: Text(e.text, style: _text.copyWith(fontStyle: MKlareSchrift.kursive, color: _akzent)),
                 ),
               ],
             ),

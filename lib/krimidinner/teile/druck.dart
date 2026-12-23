@@ -97,7 +97,7 @@ class _DruckTeilState extends State<DruckTeil> {
           children: [
             const Text(GewoelbeTexte.druckSteckbriefe, style: Keller.ueberschrift),
             const SizedBox(height: 6),
-            const Text(GewoelbeTexte.druckSteckbriefeHinweis, style: Keller.leise),
+            Text(GewoelbeTexte.druckSteckbriefeHinweis, style: Keller.leise),
             const SizedBox(height: 12),
             Align(
               alignment: Alignment.centerLeft,
@@ -158,7 +158,7 @@ class _DruckTeilState extends State<DruckTeil> {
               ],
             ),
             const SizedBox(height: 8),
-            const Text(GewoelbeTexte.druckMappenWarnung, style: Keller.text),
+            Text(GewoelbeTexte.druckMappenWarnung, style: Keller.text),
             const SizedBox(height: 14),
             Wrap(
               spacing: 8,

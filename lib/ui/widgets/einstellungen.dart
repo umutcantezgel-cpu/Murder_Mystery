@@ -71,6 +71,40 @@ class TonEinstellungen extends StatelessWidget {
   }
 }
 
+/// Alles, was am Handy einzustellen ist: Ton und „Klare Schrift“.
+class HandyEinstellungen extends StatelessWidget {
+  const HandyEinstellungen({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [TonEinstellungen(), SizedBox(height: MMass.s8), KlareSchriftSchalter()],
+      );
+}
+
+/// „Klare Schrift“ als Zeile auf Papier. Steht am Rechner in [BildschirmEinstellungen], am Handy unter dem Ton.
+class KlareSchriftSchalter extends StatelessWidget {
+  const KlareSchriftSchalter({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return ValueListenableBuilder(
+      valueListenable: MKlareSchrift.schalter,
+      builder: (context, an, _) => MSchalterZeile(
+        key: const ValueKey('klare-schrift'),
+        text: l.klare_schrift,
+        wert: an,
+        onChanged: (w) => unawaited(Rechner.instanz.setzeKlareSchrift(w)),
+        semantik: an ? l.klare_schrift_an : l.klare_schrift_aus,
+        symbolAn: Icons.title_rounded,
+        symbolAus: Icons.draw_rounded,
+      ),
+    );
+  }
+}
+
 /// Bildschirm auf Papier: Vollbild (nur am Rechner), weniger Bewegung, Größe der Oberfläche und die Tasten.
 class BildschirmEinstellungen extends StatelessWidget {
   const BildschirmEinstellungen({super.key});
@@ -117,6 +151,7 @@ class BildschirmEinstellungen extends StatelessWidget {
               symbolAn: Icons.self_improvement_rounded,
               symbolAus: Icons.directions_run_rounded,
             ),
+            const KlareSchriftSchalter(),
             const SizedBox(height: MMass.s8),
             Text(l.rechner_groesse, style: MPapierSchrift.text),
             Semantics(

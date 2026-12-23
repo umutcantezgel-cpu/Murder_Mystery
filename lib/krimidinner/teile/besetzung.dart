@@ -72,7 +72,7 @@ class BesetzungTeil extends StatelessWidget {
                   style: Keller.text.copyWith(fontWeight: FontWeight.w700, color: Keller.kerzeHell),
                 ),
                 const SizedBox(height: 4),
-                const Text(GewoelbeTexte.reihenfolge, style: Keller.leise),
+                Text(GewoelbeTexte.reihenfolge, style: Keller.leise),
               ],
             ),
           ),

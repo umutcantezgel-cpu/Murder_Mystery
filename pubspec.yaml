@@ -104,6 +104,9 @@ flutter:
     - family: Caveat
       fonts:
         - asset: assets/fonts/Caveat-Variabel.ttf
+    - family: KlarHand
+      fonts:
+        - asset: assets/fonts/KlarHand-Regular.ttf
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Regular.ttf

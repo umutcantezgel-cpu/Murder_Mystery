@@ -4474,5 +4474,11 @@
   "schreibmaschine_leer": "Leerzeichen",
   "schreibmaschine_loeschen": "Löschen",
   "schreibmaschine_umschalten": "Umschalten",
-  "schreibmaschine_fertig": "Fertig"
+  "schreibmaschine_fertig": "Fertig",
+  "klare_schrift": "Klare Schrift",
+  "@klare_schrift": {
+    "description": "Schalter: schlichte, gut lesbare Schrift statt Schreibmaschine und Handschrift."
+  },
+  "klare_schrift_an": "Klare Schrift ist an",
+  "klare_schrift_aus": "Klare Schrift ist aus"
 }

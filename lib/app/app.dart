@@ -7,6 +7,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../abend/abend_halter.dart';
 import '../abend/online/online_halter.dart';
 import '../meta/meta_store.dart';
+import '../stil/schriften.dart';
 import '../stil/thema.dart';
 import 'anzeige_skala.dart';
 import 'app_state.dart';
@@ -27,10 +28,19 @@ class _MordakteAppState extends State<MordakteApp> {
   final _abend = AbendHalter();
   final _online = OnlineHalter();
   late final GoRouter _router = buildRouter(widget.app, initialLocation: widget.initialLocation, abend: _abend, online: _online);
-  final _theme = buildMordakteTheme();
+  late ThemeData _theme = buildMordakteTheme();
+
+  @override
+  void initState() {
+    super.initState();
+    MKlareSchrift.schalter.addListener(_schriftGewechselt);
+  }
+
+  void _schriftGewechselt() => setState(() => _theme = buildMordakteTheme());
 
   @override
   void dispose() {
+    MKlareSchrift.schalter.removeListener(_schriftGewechselt);
     _router.dispose();
     _abend.dispose();
     _online.dispose();
