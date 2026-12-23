@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import '../iso_math.dart';
 import '../schleichen.dart';
+import 'markers.dart' show TextCache;
 import 'palette.dart';
 
 /// Was man beim Lauschen und Folgen sehen muss: die Blickfelder am Boden, wie
@@ -182,6 +183,59 @@ abstract final class SchleichZeichen {
       c.rotate(wackel);
       _scheibe(c, Offset.zero, 10, _ruhig);
       _frage(c, Offset.zero, _hell);
+    }
+    c.restore();
+  }
+
+  /// Was jemand sagt, auf einem Zettel über dem Zeichen am Kopf ([o]).
+  /// [gehoert]: Man sieht ihn nicht, man hört ihn nur durch die Wand. Der
+  /// Zettel bleibt in [platz], auch wenn der Kopf am Bildrand ist.
+  static void satz(Canvas c, Offset o, String satz, TextCache text, {double massstab = 1, bool gehoert = false, Rect? platz}) {
+    final zeilen = [''];
+    for (final wort in satz.split(' ')) {
+      if (zeilen.last.isNotEmpty && zeilen.last.length + wort.length > 27) zeilen.add('');
+      zeilen.last += zeilen.last.isEmpty ? wort : ' $wort';
+    }
+    final teile = [for (final z in zeilen) text.get(z, 12, gehoert ? _hell : _tinte, weight: FontWeight.w600)];
+    final breite = teile.fold(0.0, (b, p) => math.max(b, p.width)) + 18, hoehe = teile.fold(0.0, (h, p) => h + p.height) + 12;
+    var wo = Rect.fromLTWH(-breite / 2, -32 - hoehe, breite, hoehe);
+    final unverrueckt = wo;
+    if (platz != null) {
+      final p = Rect.fromLTRB((platz.left - o.dx) / massstab, (platz.top - o.dy) / massstab, (platz.right - o.dx) / massstab, (platz.bottom - o.dy) / massstab);
+      // Nur an den Rand schieben, wer noch im Bild steht.
+      if (!p.inflate(40).contains(Offset.zero)) return;
+      wo = wo.translate(math.max(0, p.left - wo.left) + math.min(0, p.right - wo.right), math.max(0, p.top - wo.top));
+    }
+    c.save();
+    c.translate(o.dx, o.dy);
+    c.scale(massstab);
+    final r = RRect.fromRectAndRadius(wo, const Radius.circular(3));
+    if (gehoert) {
+      c.drawRRect(r, Paint()..color = withAlpha(_tinte, 0.72));
+      c.drawRRect(r, Paint()
+        ..color = withAlpha(_stimme, 0.7)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2);
+    } else {
+      final papier = Paint()..color = _hell;
+      c.drawRRect(r.shift(const Offset(0, 2)), Paint()..color = withAlpha(_tinte, 0.45));
+      c.drawRRect(r, papier);
+      if (wo.top == unverrueckt.top) {
+        final x = 0.0.clamp(r.left + 9, r.right - 9);
+        c.drawPath(
+          Path()
+            ..moveTo(x - 6, r.bottom - 0.5)
+            ..lineTo(x + 6, r.bottom - 0.5)
+            ..lineTo(x, r.bottom + 7)
+            ..close(),
+          papier,
+        );
+      }
+    }
+    var y = r.top + 6;
+    for (final p in teile) {
+      p.paint(c, Offset(wo.center.dx - p.width / 2, y));
+      y += p.height;
     }
     c.restore();
   }

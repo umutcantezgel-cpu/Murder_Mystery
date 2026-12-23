@@ -65,6 +65,13 @@ class Kapitelstimme extends ChangeNotifier {
   /// Ist diese Zeile eingesprochen?
   bool hat(String? wer, String text) => _zeilen.containsKey(_summe(wer, text));
 
+  /// Die Aufnahme dieser Zeile, für Stimmen, die nicht der Reihe nach reden
+  /// ([Klang.ruf]).
+  Uint8List? daten(String? wer, String text) => switch (_zeilen[_summe(wer, text)]) {
+        (final stelle, final laenge, _, _) => Uint8List.sublistView(_band, _ab + stelle, _ab + stelle + laenge),
+        null => null,
+      };
+
   /// Klingt gerade diese Zeile? Für die Lautwellen am Bild der Person.
   bool klingt(String? wer, String text) => _spricht != null && _spricht == _summe(wer, text);
 

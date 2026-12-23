@@ -31,6 +31,19 @@ const Map<String, List<(int, Druck)>> fuehlbar = {
   'stich_riss': [(160, Druck.leicht), (950, Druck.mittel)],
   'stich_haelfte': [(0, Druck.leicht), (1430, Druck.leicht), (2860, Druck.mittel)],
   'stich_kapitel': [(0, Druck.leicht)],
+  'stich_wahl': [(0, Druck.leicht), (750, Druck.leicht)],
+  'stich_daneben': [(0, Druck.leicht), (330, Druck.mittel)],
+  'stich_abbruch': [(0, Druck.leicht), (430, Druck.leicht), (860, Druck.schwer)],
+  'stich_bericht': [(2730, Druck.schwer)],
+  'stich_zeit': [(0, Druck.leicht), (1670, Druck.leicht)],
+  'stich_entdeckt': [(0, Druck.mittel), (200, Druck.schwer)],
+  'stich_entkommen': [(0, Druck.leicht)],
+  'stich_gefasst': [(0, Druck.mittel), (415, Druck.mittel), (830, Druck.schwer)],
+  'stich_hinaus': [(0, Druck.leicht), (2140, Druck.mittel)],
+  'aufhorchen': [(0, Druck.leicht), (120, Druck.leicht)],
+  'stich_sterne1': [(300, Druck.mittel)],
+  'stich_sterne2': [(300, Druck.leicht), (625, Druck.mittel)],
+  'stich_sterne3': [(300, Druck.leicht), (625, Druck.leicht), (950, Druck.schwer)],
 };
 
 /// Lässt das Telefon zum Klang [name] tippen. Ob es das darf, regelt das Gerät

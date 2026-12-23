@@ -11,6 +11,8 @@ import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
 import '../klang/klang.dart';
+import '../klang/quellen.dart';
+import '../klang/wachrufe.dart';
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
@@ -44,6 +46,8 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
     }
     _aus.addAll(_grundAus);
     _beginne();
+    unawaited(rufe.laden());
+    Klangquellen.instanz.lebendes = rufe.schlaefer;
     _timer = Timer.periodic(const Duration(milliseconds: 200), (_) => zeigeWelt());
   }
 
@@ -68,6 +72,9 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
 
   /// Ändert sich mit allem, was die Seite anzeigt.
   final ValueNotifier<int> anzeige = ValueNotifier(0);
+
+  /// Was die Wächter sagen, und wie sie schnarchen.
+  late final Wachrufe rufe = Wachrufe(einsatz.akte);
 
   late final Timer _timer;
   late final ScenarioDef _welt;
@@ -171,15 +178,18 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
       },
       nachsicht: einsatz.nachsicht,
       onEntdeckt: () {
-        Klang.instanz.spiele('pech', laut: 0.6, tonhoehe: 1.2);
+        Einsatzton.entdeckt();
         _melde();
       },
-      onEntkommen: _melde,
+      onEntkommen: () {
+        Einsatzton.entkommen();
+        _melde();
+      },
       onErledigt: _inOrdnung,
-      onGehoert: (_) => Klang.instanz.spiele('blatt', laut: 0.4, tonhoehe: 1.25),
-      onSchritt: (w, nah) => Klang.instanz.spiele(_schrittklang(w.x, w.y), laut: 0.16 + 0.5 * nah * nah, tonhoehe: 0.86, spuerbar: false),
+      onGehoert: (_) => Einsatzton.aufhorchen(),
+      onSchritt: (w, nah) => Klang.instanz.spiele(_schrittklang(w.x, w.y), laut: 0.16 + 0.5 * nah * nah, tonhoehe: 0.86, lage: _seite(w.x, w.y), spuerbar: false),
       onEnde: (e) => e == SchleichEnde.gelungen ? _geschafft() : _gefasst(),
-    )..onMuenze = (x, y) => Klang.instanz.spiele('nadel', laut: 0.8, tonhoehe: 1.5);
+    )..onMuenze = (x, y) => Klang.instanz.spiele('muenze', laut: 0.9, lage: _seite(x, y));
     _setzeSperren();
     final (x, y) = platz(einsatz.start) ?? (detektivX, detektivY);
     stelleDetektiv(x, y);
@@ -187,9 +197,14 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
     zeigeFall();
   }
 
+  /// Auf welcher Seite man etwas hört.
+  double _seite(double x, double y) => (((x - detektivX) - (y - detektivY)) / 9).clamp(-0.8, 0.8);
+
   void _gefasst() {
     erwischt++;
     _still = true;
+    Einsatzton.gefasst();
+    rufe.gefasst();
     _melde();
     // Einen Augenblick stehen beide da, dann geht es weiter.
     Timer(const Duration(milliseconds: 1400), () {
@@ -204,12 +219,15 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
     _vorher += wache.zeit;
     _alarmeVorher += wache.alarme;
     _still = false;
+    rufe.neu();
     _beginne();
     _melde();
   }
 
   void _geschafft() {
     _still = true;
+    rufe.still();
+    Einsatzton.hinaus();
     onEnde?.call(ergebnis);
   }
 
@@ -225,6 +243,7 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
   void halte(bool still) {
     if (_still == still) return;
     _still = still;
+    if (still) rufe.still();
     _melde();
   }
 
@@ -641,6 +660,9 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
   @override
   void szenenSchritt(double sekunden) {
     if (_still || entsorgt || wache.ende != null) return;
+    rufe.schritt(sekunden, detektivX, detektivY, [
+      for (final w in wache.waechter) (id: w.id, x: w.x, y: w.y, lage: Wachlage.values.byName(w.tun.name), frei: raster.lineOfSight(w.x, w.y, detektivX, detektivY)),
+    ]);
     for (final MapEntry(key: id, value: rest) in {..._gestellt}.entries) {
       if (rest > sekunden) {
         _gestellt[id] = rest - sekunden;
@@ -668,8 +690,13 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
   }
 
   @override
+  String? satzVon(String id) => rufe.textVon(id);
+
+  @override
   Future<void> dispose() async {
     _timer.cancel();
+    Klangquellen.instanz.lebendes = null;
+    rufe.dispose();
     wache.dispose();
     await super.dispose();
     anzeige.dispose();

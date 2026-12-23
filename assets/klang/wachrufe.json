@@ -1,0 +1,2394 @@
+{
+ "schlosskeller": {
+  "w_wirt": {
+   "runde": [
+    {
+     "de": "Betriebsgeheimnis. Steht groß drauf. Auf dem Zettel, den keiner liest.",
+     "en": "Trade secret. It says so in big letters. On the note nobody reads."
+    },
+    {
+     "de": "Vierzig Stühle. Gestern waren es noch einundvierzig.",
+     "en": "Forty chairs. There were forty-one yesterday."
+    },
+    {
+     "de": "Wer bestellt denn im Winter Erdbeerkuchen?",
+     "en": "Who orders strawberry cake in winter?"
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Hm? Ist da noch ein Gast?",
+     "en": "Hm? Is there still a guest in here?"
+    },
+    {
+     "de": "Das war nicht der Kühlschrank.",
+     "en": "That wasn't the fridge."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Wir haben geschlossen! Hallo?",
+     "en": "We're closed! Hello?"
+    },
+    {
+     "de": "Wenn das wieder die Katze ist!",
+     "en": "If that's the cat again!"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nichts. Der alte Kasten arbeitet eben.",
+     "en": "Nothing. The old place is just creaking."
+    },
+    {
+     "de": "Ich brauche Urlaub.",
+     "en": "I need a holiday."
+    }
+   ],
+   "halt": [
+    {
+     "de": "He! Stehen bleiben! Die Küche ist zu!",
+     "en": "Hey! Stop right there! The kitchen's closed!"
+    },
+    {
+     "de": "Hände weg von der Vitrine!",
+     "en": "Hands off that cabinet!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Und bezahlt hat auch keiner.",
+     "en": "Gone. And nobody paid, either."
+    },
+    {
+     "de": "So schnell läuft hier sonst nur das Personal.",
+     "en": "Only my staff ever run that fast. At closing time."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Hab ich dich. Reservieren kann man auch tagsüber.",
+     "en": "Got you. You can book a table by day, you know."
+    }
+   ]
+  },
+  "w_wirt2": {
+   "wie": "w_wirt",
+   "runde": [
+    {
+     "de": "Zweiundneunzig. Und sie weiß immer noch, wo mein guter Topf steht.",
+     "en": "Ninety-two. And she still knows where I keep the good pot."
+    },
+    {
+     "de": "Heute schaue ich vielleicht einfach nicht in die Küche.",
+     "en": "Maybe tonight I just won't look in the kitchen."
+    },
+    {
+     "de": "Es riecht nach Kirschen. Ich rieche gar nichts.",
+     "en": "It smells of cherries. I can't smell a thing."
+    }
+   ]
+  },
+  "w_putz": {
+   "schlaf": [
+    {
+     "de": "Fünf Minuten. Nur fünf Minuten.",
+     "en": "Five minutes. Just five minutes."
+    },
+    {
+     "de": "Nicht mit Schuhen. Nicht mit Schuhen.",
+     "en": "Not with your shoes on. Not with your shoes on."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Wer hat hier Mehl verstreut? Das war frisch gewischt!",
+     "en": "Who's spilled flour here? I'd only just mopped!"
+    },
+    {
+     "de": "Eimer, Lappen. Eimer, Lappen.",
+     "en": "Bucket, cloth. Bucket, cloth."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Da ist doch jemand über meinen Boden gelaufen.",
+     "en": "Somebody just walked across my floor."
+    },
+    {
+     "de": "Moment. Kopfhörer ab.",
+     "en": "Hang on. Headphones off."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich finde jeden Fußabdruck. Jeden!",
+     "en": "I find every footprint. Every single one!"
+    },
+    {
+     "de": "Ich komme jetzt da rüber. Mit dem Mopp.",
+     "en": "I'm coming over there. With the mop."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Keiner da. Und trotzdem ein Fleck.",
+     "en": "Nobody. And still there's a stain."
+    },
+    {
+     "de": "Dann eben weiter.",
+     "en": "On we go, then."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Hier ist nass!",
+     "en": "Stop! The floor's wet!"
+    },
+    {
+     "de": "Schuhe aus und stehen bleiben!",
+     "en": "Shoes off and stay where you are!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Aber die Abdrücke habe ich.",
+     "en": "Gone. But I've got the footprints."
+    },
+    {
+     "de": "Und wer wischt das jetzt? Ich natürlich.",
+     "en": "And who mops that up now? Me, of course."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So. Und jetzt wischst du mit.",
+     "en": "Right. And now you're helping me mop."
+    }
+   ]
+  },
+  "w_makler": {
+   "schlaf": [
+    {
+     "de": "Gut geschnitten. Sehr gut geschnitten.",
+     "en": "Good layout. Very good layout."
+    },
+    {
+     "de": "Zimmer mit Aussicht. Auf noch ein Zimmer.",
+     "en": "Room with a view. Of another room."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Viele Ecken. Ecken kosten extra.",
+     "en": "Lots of corners. Corners cost extra."
+    },
+    {
+     "de": "Zwei Meter zehn. Mit Gespenst zwei Meter zwanzig.",
+     "en": "Seven foot one. With ghost, seven foot four."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Hallo? Die Besichtigung ist erst morgen.",
+     "en": "Hello? The viewing isn't until tomorrow."
+    },
+    {
+     "de": "Das klang nach Mietminderung.",
+     "en": "That sounded like a rent reduction."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich schreibe Sie auf! Ich habe ein Klemmbrett!",
+     "en": "I'm writing you down! I've got a clipboard!"
+    },
+    {
+     "de": "Wo ist denn hier das Licht?",
+     "en": "Where on earth is the light switch?"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Also ruhige Lage.",
+     "en": "No one. Quiet location, then."
+    },
+    {
+     "de": "Notiz: Haus knarrt. Gemütlich.",
+     "en": "Note: house creaks. Cosy."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Das ist Privatbesitz! Bald!",
+     "en": "Stop! This is private property! Soon!"
+    },
+    {
+     "de": "Bleiben Sie stehen, ich messe nur kurz!",
+     "en": "Stand still, I only want to measure you!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Und ich habe nicht einmal den Namen.",
+     "en": "Gone. And I didn't even get a name."
+    },
+    {
+     "de": "Sehr lebhafte Gegend.",
+     "en": "Very lively neighbourhood."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Sie stehen jetzt in meiner Liste. Ganz oben.",
+     "en": "You're on my list now. Right at the top."
+    }
+   ]
+  }
+ },
+ "gewoelbe": {
+  "w_kastellan": {
+   "runde": [
+    {
+     "de": "Sechshundert Jahre, und immer zieht es an derselben Stelle.",
+     "en": "Six hundred years, and there's always a draught in the same spot."
+    },
+    {
+     "de": "Turm zu, Tor zu, Käsebrot. Nein. Erst das Tor.",
+     "en": "Tower locked, gate locked, sandwich. No. Gate first."
+    },
+    {
+     "de": "Früher hatte man hier Ritter. Heute hat man mich.",
+     "en": "They used to have knights here. Now they have me."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Nanu? Es ist doch noch gar nicht elf.",
+     "en": "What's that? It isn't even eleven yet."
+    },
+    {
+     "de": "Horch. Das war keiner von uns.",
+     "en": "Hark. That was none of ours."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Wer da? Ich habe die Schlüssel, du nicht!",
+     "en": "Who goes there? I've got the keys, you haven't!"
+    },
+    {
+     "de": "Na, dann schauen wir mal, wer da spukt.",
+     "en": "Well, let's see who's doing the haunting."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nichts. Die Burg räuspert sich nur.",
+     "en": "Nothing. It's only the castle clearing its throat."
+    },
+    {
+     "de": "Alles in Ordnung, alte Dame. Schlaf weiter.",
+     "en": "All's well, old girl. Back to sleep."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Im Namen der Burgordnung!",
+     "en": "Halt! In the name of the castle rules!"
+    },
+    {
+     "de": "Stehen bleiben! Ich bin nicht mehr der Jüngste!",
+     "en": "Stand still! I'm not as young as I was!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Durch die Wand, würde ich sagen.",
+     "en": "Gone. Straight through the wall, I'd say."
+    },
+    {
+     "de": "Puh. Einmal um den Hof reicht mir.",
+     "en": "Phew. Once round the courtyard is enough for me."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Erwischt. Führungen sind von zehn bis vier.",
+     "en": "Caught you. Tours are from ten till four."
+    }
+   ]
+  },
+  "w_kastellan2": {
+   "wie": "w_kastellan",
+   "runde": [
+    {
+     "de": "Eine geschälte Möhre. Für mich. Das hatte ich noch nie.",
+     "en": "A peeled carrot. For me. I've never had that before."
+    },
+    {
+     "de": "Leo sagt, es klingt besser mit Echo. Der Junge hat recht.",
+     "en": "Leo says it sounds better with an echo. The boy's right."
+    },
+    {
+     "de": "Huuuh. Mit drei U. So muss das.",
+     "en": "Whooo. With three O's. That's how it's done."
+    }
+   ]
+  },
+  "w_student": {
+   "schlaf": [
+    {
+     "de": "Nur noch das eine Kapitel.",
+     "en": "Just this one chapter."
+    },
+    {
+     "de": "Vierzehnhundertelf. Nein. Vierzehnhundertzwölf.",
+     "en": "Fourteen eleven. No. Fourteen twelve."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Acht Euro die Stunde. Und Gespenster sind nicht inbegriffen.",
+     "en": "Eight euros an hour. Ghosts not included."
+    },
+    {
+     "de": "Ich glaube nicht an Geister. Ich glaube nicht an Geister.",
+     "en": "I don't believe in ghosts. I don't believe in ghosts."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Oh nein. Nein, nein, nein.",
+     "en": "Oh no. No, no, no."
+    },
+    {
+     "de": "Hallo? Bitte sag, dass du ein Mensch bist.",
+     "en": "Hello? Please say you're a person."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich komme jetzt! Ganz langsam! Damit du weggehen kannst!",
+     "en": "I'm coming! Very slowly! So you can leave!"
+    },
+    {
+     "de": "Es ist nur der Wind. Mit Schuhen.",
+     "en": "It's only the wind. In shoes."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Siehst du. Nichts. Ganz ruhig atmen.",
+     "en": "See? Nothing. Just breathe."
+    },
+    {
+     "de": "Das kommt nicht in den Bericht.",
+     "en": "That's not going in the report."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Ha! Ein Mensch! Halt!",
+     "en": "Ha! A human! Stop!"
+    },
+    {
+     "de": "Stehen bleiben! Bitte!",
+     "en": "Stop! Please!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Gott sei Dank.",
+     "en": "Gone. Thank goodness."
+    },
+    {
+     "de": "Ich studiere Geschichte. Ich muss nicht rennen können.",
+     "en": "I study history. Nobody said I'd have to run."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Ich hab dich. Glaube ich. Was macht man denn jetzt?",
+     "en": "I've got you. I think. What happens now?"
+    }
+   ]
+  },
+  "w_fuehrerin": {
+   "runde": [
+    {
+     "de": "Und hier sehen Sie, meine Damen und Herren, eine sehr dunkle Treppe.",
+     "en": "And here, ladies and gentlemen, you see a very dark staircase."
+    },
+    {
+     "de": "Bitte nicht anfassen. Auch ich nicht.",
+     "en": "Please don't touch. That includes me."
+    },
+    {
+     "de": "Morgen zwei Schulklassen. Ich brauche mehr Ketten.",
+     "en": "Two school parties tomorrow. I need more chains."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Entschuldigung? Die Gruppe ist längst weg.",
+     "en": "Excuse me? The group left hours ago."
+    },
+    {
+     "de": "Das stand nicht in meinem Text.",
+     "en": "That wasn't in my script."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Bitte hier entlang, wer auch immer Sie sind!",
+     "en": "This way please, whoever you are!"
+    },
+    {
+     "de": "Ich zähle jetzt durch. Einer ist zu viel.",
+     "en": "I'm doing a head count. There's one too many."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Schade. Das wäre eine schöne Geschichte geworden.",
+     "en": "Pity. That would have made a lovely story."
+    },
+    {
+     "de": "Niemand. Dann weiter im Rundgang.",
+     "en": "No one. On with the tour, then."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Bitte bei der Gruppe bleiben!",
+     "en": "Stop! Please stay with the group!"
+    },
+    {
+     "de": "Dahinten ist keine Führung!",
+     "en": "The tour doesn't go that way!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Und nicht einmal eine Bewertung dagelassen.",
+     "en": "Gone. And didn't even leave a review."
+    },
+    {
+     "de": "Der kennt sich hier aber gut aus.",
+     "en": "Knows their way around, that one."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So, und hier endet unser Rundgang.",
+     "en": "And this is where our tour ends."
+    }
+   ]
+  },
+  "w_dame": {
+   "runde": [
+    {
+     "de": "Punkt sieben: Geländer. Zu niedrig für Lebende.",
+     "en": "Item seven: banister. Too low for the living."
+    },
+    {
+     "de": "Ein Geist ist kein Notausgang. Das schreibe ich auf.",
+     "en": "A ghost is not an emergency exit. I'm writing that down."
+    },
+    {
+     "de": "Pünktlich ist er ja. Das muss man ihm lassen.",
+     "en": "It is punctual. One must give it that."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Notiere: Geräusch. Herkunft unklar.",
+     "en": "Note: noise. Source unclear."
+    },
+    {
+     "de": "Ist das genehmigt?",
+     "en": "Has that been approved?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich möchte Ihren Ausweis sehen. Auch als Geist.",
+     "en": "I'd like to see some identification. Even if you're a ghost."
+    },
+    {
+     "de": "Kommen Sie heraus, es dauert nur eine Unterschrift.",
+     "en": "Come out, it only takes one signature."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Kein Befund.",
+     "en": "No findings."
+    },
+    {
+     "de": "Ich hätte schwören können. Aber schwören ist ein anderes Formular.",
+     "en": "I could have sworn. But swearing is a different form."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Das ist ein Fluchtweg! Aber nicht für Sie!",
+     "en": "Stop! That is an escape route! But not for you!"
+    },
+    {
+     "de": "Sie haben keine Nummer gezogen!",
+     "en": "You haven't taken a number!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Verschwunden. Dafür habe ich keine Spalte.",
+     "en": "Vanished. I haven't got a column for that."
+    },
+    {
+     "de": "Eindeutig mehr als ein Geist.",
+     "en": "Definitely more than one ghost."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Name, Anschrift, Todesjahr.",
+     "en": "Name, address, year of death."
+    }
+   ]
+  }
+ },
+ "ravensmoor": {
+  "w_diener": {
+   "runde": [
+    {
+     "de": "Ein Uhr: nichts. Zwei Uhr: nichts. Drei Uhr: Igel.",
+     "en": "One o'clock: nothing. Two o'clock: nothing. Three o'clock: hedgehog."
+    },
+    {
+     "de": "Die Standuhr geht zwei Minuten vor. Sie hat es eben eilig.",
+     "en": "The grandfather clock is two minutes fast. Always in a hurry, that one."
+    },
+    {
+     "de": "Man müsste einmal bei Tag hier entlanggehen.",
+     "en": "One ought to walk this way by daylight some time."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Verzeihung? War da jemand?",
+     "en": "I beg your pardon? Is someone there?"
+    },
+    {
+     "de": "Das Parkett. Das verrät jeden.",
+     "en": "The parquet. It gives everyone away."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich sehe höflich nach, wenn es recht ist.",
+     "en": "I shall take a polite look, if I may."
+    },
+    {
+     "de": "Wer auch immer Sie sind, es ist sehr spät.",
+     "en": "Whoever you are, it is very late."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Zwei Uhr: niemand. Schade.",
+     "en": "Two o'clock: nobody. Pity."
+    },
+    {
+     "de": "Wohl nur der Igel.",
+     "en": "Only the hedgehog, I expect."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt, bitte!",
+     "en": "Stop, please!"
+    },
+    {
+     "de": "Stehen bleiben! Sie verderben den Läufer!",
+     "en": "Stand still! You'll ruin the runner!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Fort. Und so leise.",
+     "en": "Gone. And so quietly."
+    },
+    {
+     "de": "Das muss ich wohl ins Wachbuch schreiben.",
+     "en": "I suppose that will have to go in the log."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Verzeihen Sie. Aber jetzt habe ich Sie doch.",
+     "en": "Forgive me. But I do have you now."
+    }
+   ]
+  },
+  "w_traum": {
+   "wie": "w_diener",
+   "runde": [
+    {
+     "de": "Eine Blüte im Wachbuch. Auf Seite drei. Wer legt denn so etwas?",
+     "en": "A blossom in the log. On page three. Who would do such a thing?"
+    },
+    {
+     "de": "Sonntag um vier. Falls mich jemand fragt. Es fragt ja niemand.",
+     "en": "Sunday at four. In case anyone asks. Nobody ever asks."
+    },
+    {
+     "de": "Vielleicht den guten Kragen. Nur für den Fall.",
+     "en": "Perhaps the good collar. Just in case."
+    }
+   ]
+  },
+  "w_knecht": {
+   "schlaf": [
+    {
+     "de": "Brav, Bella. Brav.",
+     "en": "Good girl, Bella. Good girl."
+    },
+    {
+     "de": "Nicht noch mehr Heu.",
+     "en": "No more hay."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Pferde sind mir lieber. Die lügen nicht.",
+     "en": "I like horses better. They don't tell lies."
+    },
+    {
+     "de": "Kalt ist es hier drin. Im Stall ist es wärmer.",
+     "en": "It's cold in here. The stable's warmer."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Ho. Wer ist da?",
+     "en": "Whoa. Who's there?"
+    },
+    {
+     "de": "Das war kein Pferd.",
+     "en": "That was no horse."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Komm raus. Ich hab auch einen Apfel.",
+     "en": "Come on out. I've got an apple."
+    },
+    {
+     "de": "Ich hab schon ganz andere eingefangen.",
+     "en": "I've caught bigger ones than you."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nur die Mäuse.",
+     "en": "Only the mice."
+    },
+    {
+     "de": "Na dann. Zurück zur Bank.",
+     "en": "Well then. Back to my bench."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Ho! Brrr! Steh!",
+     "en": "Whoa! Whoa there! Stand!"
+    },
+    {
+     "de": "Stehen bleiben, sag ich!",
+     "en": "Stand still, I said!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Durchgegangen. Wie der Braune damals.",
+     "en": "Bolted. Like the brown one that time."
+    },
+    {
+     "de": "Schnell auf den Beinen. Das wär ein Pferd geworden.",
+     "en": "Quick on its feet. Would have made a good horse."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So. Ganz ruhig. Hab dich.",
+     "en": "There now. Easy. Got you."
+    }
+   ]
+  },
+  "w_haus": {
+   "runde": [
+    {
+     "de": "Zwölf Umschläge gestern. Zwölf Umschläge heute. Und doch stimmt etwas nicht.",
+     "en": "Twelve envelopes yesterday. Twelve envelopes today. And still something is wrong."
+    },
+    {
+     "de": "Staub. In meinem Haus. Um diese Uhrzeit.",
+     "en": "Dust. In my house. At this hour."
+    },
+    {
+     "de": "Das Silber ist vollzählig. Der Schlaf nicht.",
+     "en": "The silver is all accounted for. My sleep is not."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer schleicht da? Ich höre Wollsocken.",
+     "en": "Who is creeping about? I can hear woollen socks."
+    },
+    {
+     "de": "Das war die vierte Diele von links.",
+     "en": "That was the fourth floorboard from the left."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich zähle bis drei. Dann komme ich.",
+     "en": "I shall count to three. Then I am coming."
+    },
+    {
+     "de": "In diesem Haus wird nachts geschlafen!",
+     "en": "In this house one sleeps at night!"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nichts. Ich merke es mir trotzdem.",
+     "en": "Nothing. I shall remember it all the same."
+    },
+    {
+     "de": "Morgen wird dieser Teppich geklopft.",
+     "en": "That carpet gets beaten tomorrow."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Und die Füße abgetreten!",
+     "en": "Halt! And wipe your feet!"
+    },
+    {
+     "de": "Stehen bleiben! Auf der Stelle!",
+     "en": "Stand still! This instant!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Fort. Aber ich vergesse keine Schritte.",
+     "en": "Gone. But I never forget a footstep."
+    },
+    {
+     "de": "Unerhört. Einfach unerhört.",
+     "en": "Outrageous. Simply outrageous."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Gute Nacht. Dort ist die Tür.",
+     "en": "Good night. There is the door."
+    }
+   ]
+  },
+  "w_knecht2": {
+   "wie": "w_knecht",
+   "runde": [
+    {
+     "de": "Kutscher soll ich sein. Mitten in der Nacht. Im Haus.",
+     "en": "Coachman, they said. In the middle of the night. Indoors."
+    },
+    {
+     "de": "Bei Vollmond gehen die Pferde besser als ich.",
+     "en": "At full moon the horses walk better than I do."
+    }
+   ]
+  }
+ },
+ "nachtexpress": {
+  "w_schaffner": {
+   "runde": [
+    {
+     "de": "Fahrplanmäßig stehen wir seit gestern in Venedig.",
+     "en": "According to the timetable we have been in Venice since yesterday."
+    },
+    {
+     "de": "Fahrkarte, Schlafwagen, Schnee. Fahrkarte, Schlafwagen, Schnee.",
+     "en": "Ticket, sleeping car, snow. Ticket, sleeping car, snow."
+    },
+    {
+     "de": "Ein Zug, der steht, ist auch nur ein sehr langes Haus.",
+     "en": "A train that stands still is just a very long house."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Die Fahrkarte, bitte? Hallo?",
+     "en": "Ticket, please? Hello?"
+    },
+    {
+     "de": "Das war kein Schnee.",
+     "en": "That wasn't snow."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Beschwerden erst ab acht Uhr früh!",
+     "en": "Complaints from eight in the morning only!"
+    },
+    {
+     "de": "Bitte zurück in Ihr Abteil, wer immer Sie sind.",
+     "en": "Back to your compartment please, whoever you are."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Und ohne Fahrkarte.",
+     "en": "Nobody. And without a ticket."
+    },
+    {
+     "de": "Weiter. Wir haben zwar Zeit, aber keine zu verlieren.",
+     "en": "Onwards. We have plenty of time, but none to lose."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Nicht im Gang rennen!",
+     "en": "Stop! No running in the corridor!"
+    },
+    {
+     "de": "Stehen bleiben! Der Zug tut es ja auch!",
+     "en": "Stand still! The train is managing it!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Ausgestiegen. Während der Fahrt. Na ja, während des Stehens.",
+     "en": "Got off. While the train was moving. Well. While it wasn't."
+    },
+    {
+     "de": "Das gibt einen Eintrag ins Fahrtenbuch.",
+     "en": "That goes in the logbook."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Endstation. Alles aussteigen, bitte.",
+     "en": "End of the line. All change, please."
+    }
+   ]
+  },
+  "w_post": {
+   "schlaf": [
+    {
+     "de": "Empfänger verzogen. Empfänger verzogen.",
+     "en": "Moved away. Return to sender."
+    },
+    {
+     "de": "Bitte noch ein Stempelkissen.",
+     "en": "One more ink pad, please."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Ein Brief will ankommen. Ein Paket will umarmt werden.",
+     "en": "A letter wants to arrive. A parcel wants to be hugged."
+    },
+    {
+     "de": "Achtundsechzig Briefe, und keiner ist für mich.",
+     "en": "Sixty-eight letters, and not one for me."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Der Schalter ist geschlossen.",
+     "en": "The counter is closed."
+    },
+    {
+     "de": "Hat da eben ein Päckchen geraschelt?",
+     "en": "Did a parcel just rustle?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Bitte hinten anstellen!",
+     "en": "Please join the back of the queue!"
+    },
+    {
+     "de": "Ich komme. Ich muss nur meine Brille finden. Ach, da ist sie ja.",
+     "en": "I'm coming. I just have to find my glasses. Oh, there they are."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Unzustellbar.",
+     "en": "Undeliverable."
+    },
+    {
+     "de": "Nur die Post. Die lebt eben auch.",
+     "en": "Only the mail. It has a life of its own."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Sie sind nicht frankiert!",
+     "en": "Stop! You haven't been stamped!"
+    },
+    {
+     "de": "Das Betreten des Postwagens ist verboten!",
+     "en": "No entry to the mail car!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Per Eilboten verschwunden.",
+     "en": "Vanished by express delivery."
+    },
+    {
+     "de": "Ohne Absender. Wie unhöflich.",
+     "en": "No return address. How rude."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So. Zurück an den Absender.",
+     "en": "There. Return to sender."
+    }
+   ]
+  },
+  "w_kellner": {
+   "schlaf": [
+    {
+     "de": "Die Suppe kommt sofort. Die Suppe kommt sofort.",
+     "en": "The soup is on its way. The soup is on its way."
+    },
+    {
+     "de": "Nein, mein Herr, das ist die Deckenlampe.",
+     "en": "No, sir, that is the ceiling lamp."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Zwölf Gabeln, zwölf Messer, elf Löffel. Immer dieser Löffel.",
+     "en": "Twelve forks, twelve knives, eleven spoons. Always that spoon."
+    },
+    {
+     "de": "Wenn der Zug steht, schwappt wenigstens nichts.",
+     "en": "When the train stands still, at least nothing spills."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Sie wünschen?",
+     "en": "You wish to order?"
+    },
+    {
+     "de": "Hat da jemand geläutet?",
+     "en": "Did somebody ring?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich bin sofort bei Ihnen!",
+     "en": "I'll be with you in a moment!"
+    },
+    {
+     "de": "Der Speisewagen öffnet erst um sieben.",
+     "en": "The dining car doesn't open till seven."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Kein Gast. Kein Trinkgeld.",
+     "en": "No guest. No tip."
+    },
+    {
+     "de": "Dann eben nicht.",
+     "en": "Suit yourself."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Sie haben noch nicht bezahlt!",
+     "en": "Stop! You haven't paid yet!"
+    },
+    {
+     "de": "Mein Herr! Meine Dame! Stehen bleiben!",
+     "en": "Sir! Madam! Stand still!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg, ohne den Nachtisch.",
+     "en": "Gone, without dessert."
+    },
+    {
+     "de": "Gäste, die rennen, geben nie Trinkgeld.",
+     "en": "Guests who run never tip."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Darf ich Sie zur Tür begleiten?",
+     "en": "May I see you to the door?"
+    }
+   ]
+  },
+  "w_zoll": {
+   "runde": [
+    {
+     "de": "Vierzig Schuhe. Alle rechts. Das ist kein Gepäck, das ist ein Rätsel.",
+     "en": "Forty shoes. All right feet. That's not luggage, that's a riddle."
+    },
+    {
+     "de": "Nichts zu verzollen, sagen sie. Das sagen sie immer.",
+     "en": "Nothing to declare, they say. That's what they always say."
+    },
+    {
+     "de": "Siegel heil. Schrank zu. Zopf sitzt.",
+     "en": "Seal intact. Cupboard locked. Braid straight."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Zollkontrolle! Wer ist da?",
+     "en": "Customs! Who's there?"
+    },
+    {
+     "de": "Das Geräusch hatte keine Papiere.",
+     "en": "That noise had no papers."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Öffnen Sie bitte alles, was Sie dabeihaben!",
+     "en": "Please open everything you have with you!"
+    },
+    {
+     "de": "Ich finde alles. Ich habe einmal einen Käse in einer Trompete gefunden.",
+     "en": "I find everything. I once found a cheese in a trumpet."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Freigegeben.",
+     "en": "Cleared."
+    },
+    {
+     "de": "Nichts zu beanstanden. Leider.",
+     "en": "Nothing to object to. Unfortunately."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Zoll!",
+     "en": "Halt! Customs!"
+    },
+    {
+     "de": "Sie führen sich gerade selbst aus!",
+     "en": "You're smuggling yourself out!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Über die Grenze. In diesem Fall: über den Gang.",
+     "en": "Across the border. In this case, the corridor."
+    },
+    {
+     "de": "Das war eindeutig Schmuggel.",
+     "en": "That was clearly smuggling."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Haben Sie etwas zu verzollen? Außer sich selbst?",
+     "en": "Anything to declare? Apart from yourself?"
+    }
+   ]
+  },
+  "w_zoll2": {
+   "wie": "w_zoll",
+   "runde": [
+    {
+     "de": "Linke wohlauf. Stop. Freue mich. Stop. Was für ein Telegramm.",
+     "en": "Left ones well. Stop. Looking forward. Stop. What a telegram."
+    },
+    {
+     "de": "Zwei Brüder, ein Paar Schuhe. Das ist beinahe schon keine Ware mehr.",
+     "en": "Two brothers, one pair of shoes. That's hardly even goods any more."
+    },
+    {
+     "de": "Ich bin streng. Ich bin sehr streng. Ich habe nur etwas im Auge.",
+     "en": "I am strict. I am very strict. I've just got something in my eye."
+    }
+   ]
+  }
+ },
+ "blue_palm": {
+  "w_portier": {
+   "runde": [
+    {
+     "de": "Zimmer drei zu warm, Zimmer fünf zu kalt, und ich mittendrin.",
+     "en": "Room three's too hot, room five's too cold, and I'm in the middle."
+    },
+    {
+     "de": "Eis ist alle. Eis ist immer alle.",
+     "en": "We're out of ice. We're always out of ice."
+    },
+    {
+     "de": "Ruhige Nacht. Zu ruhig für Miami.",
+     "en": "Quiet night. Too quiet for Miami."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Hallo? Einchecken ist vorne!",
+     "en": "Hello? Check-in's up front!"
+    },
+    {
+     "de": "Das war nicht die Eismaschine.",
+     "en": "That wasn't the ice machine."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Falls Sie Handtücher suchen, die sind gezählt!",
+     "en": "If you're after towels, they've been counted!"
+    },
+    {
+     "de": "Ich komme, Moment, ich komme ja schon.",
+     "en": "Coming, hold on, I'm coming."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nur eine Palme. Palmen dürfen das.",
+     "en": "Just a palm tree. Palm trees are allowed."
+    },
+    {
+     "de": "Na gut. Zurück zum Ventilator.",
+     "en": "All right. Back to the fan."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Hey! Nicht am Pool rennen!",
+     "en": "Hey! No running by the pool!"
+    },
+    {
+     "de": "Stehen bleiben! Sie haben meinen Kugelschreiber!",
+     "en": "Hold it! You've got my pen!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Ohne auszuchecken.",
+     "en": "Gone. Without checking out."
+    },
+    {
+     "de": "Mann, ist das warm heute Nacht.",
+     "en": "Man, it's hot tonight."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Check-out war um elf, Freund.",
+     "en": "Checkout was at eleven, my friend."
+    }
+   ]
+  },
+  "w_agent": {
+   "schlaf": [
+    {
+     "de": "Mein Lied. Alles mein Lied.",
+     "en": "My song. It's all my song."
+    },
+    {
+     "de": "Ruf mich an. Ruf meinen Anwalt an.",
+     "en": "Call me. Call my lawyer."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Baby, das wird ein Hit. Sage ich mir jeden Morgen.",
+     "en": "Baby, it's gonna be a hit. I tell myself that every morning."
+    },
+    {
+     "de": "Nachts ist die Sonnenbrille unpraktisch. Aber was tut man nicht alles.",
+     "en": "Sunglasses aren't practical at night. The things one does."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer ist da? Autogramme erst nach zwölf!",
+     "en": "Who's there? No autographs before noon!"
+    },
+    {
+     "de": "Hast du das gehört? Ich auch nicht. Oder doch?",
+     "en": "Did you hear that? Me neither. Or did I?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich kenne wichtige Leute! Sehr wichtige!",
+     "en": "I know important people! Very important!"
+    },
+    {
+     "de": "Au. Wer stellt denn da einen Liegestuhl hin?",
+     "en": "Ow. Who puts a deckchair there?"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Keiner. Nicht einmal ein Fan.",
+     "en": "Nobody. Not even a fan."
+    },
+    {
+     "de": "Gut so. Künstler brauchen Ruhe.",
+     "en": "Good. Artists need their peace."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Das ist geistiges Eigentum!",
+     "en": "Stop! That's intellectual property!"
+    },
+    {
+     "de": "Stehen bleiben, ich sehe dich! Ungefähr!",
+     "en": "Freeze, I can see you! Roughly!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Wahrscheinlich die Konkurrenz.",
+     "en": "Gone. The competition, probably."
+    },
+    {
+     "de": "Ich renne nicht. Ich habe Slipper an.",
+     "en": "I don't run. I'm wearing loafers."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Dich lasse ich in keinem Song vorkommen.",
+     "en": "You are not going in any of my songs."
+    }
+   ]
+  },
+  "w_wache": {
+   "runde": [
+    {
+     "de": "Tür zu, Pool nass, Kaugummi alle.",
+     "en": "Doors shut, pool wet, gum all gone."
+    },
+    {
+     "de": "Drei Wochen Nachtschicht, und mein einziger Freund ist ein Pelikan.",
+     "en": "Three weeks of night shift, and my only friend is a pelican."
+    },
+    {
+     "de": "Sechs Lampen. Fünf brennen. Die sechste mag mich nicht.",
+     "en": "Six lamps. Five work. The sixth one doesn't like me."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Hey. Wer ist da?",
+     "en": "Hey. Who's there?"
+    },
+    {
+     "de": "Also das war kein Pelikan.",
+     "en": "Okay, that was no pelican."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich leuchte jetzt überall hin. Überall!",
+     "en": "I'm gonna shine this everywhere. Everywhere!"
+    },
+    {
+     "de": "Komm raus, es ist viel zu heiß für so was.",
+     "en": "Come on out, it's way too hot for this."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Sauber.",
+     "en": "Clear."
+    },
+    {
+     "de": "Nichts. Mein Leben in einem Wort.",
+     "en": "Nothing. The story of my life."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Stehen bleiben! Sicherheitsdienst!",
+     "en": "Freeze! Security!"
+    },
+    {
+     "de": "Halt! Ich war Zweite im Hundertmeterlauf!",
+     "en": "Stop! I came second in the hundred metres!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Okay. Der war Erster.",
+     "en": "Okay. That one came first."
+    },
+    {
+     "de": "Verloren. Und mein Kaugummi auch.",
+     "en": "Lost him. And my gum."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Feierabend, Schätzchen.",
+     "en": "Party's over, honey."
+    }
+   ]
+  },
+  "w_koch": {
+   "schlaf": [
+    {
+     "de": "Zweimal Spiegelei. Kein Problem. Zweimal Spiegelei.",
+     "en": "Two eggs, sunny side up. No problem. Two eggs."
+    },
+    {
+     "de": "Wer hat den Ketchup?",
+     "en": "Who's got the ketchup?"
+    }
+   ],
+   "runde": [
+    {
+     "de": "Kaffee von gestern. Schmeckt wie Kaffee von vorgestern.",
+     "en": "Yesterday's coffee. Tastes like the day before's."
+    },
+    {
+     "de": "Um fünf mache ich das Radio an. Dann geht es mir gut.",
+     "en": "At five I turn the radio on. Then I'm all right."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Küche ist zu!",
+     "en": "Kitchen's closed!"
+    },
+    {
+     "de": "Hat da jemand Hunger?",
+     "en": "Somebody hungry?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Finger weg vom Kuchen, der ist abgezählt!",
+     "en": "Hands off the pie, I've counted the slices!"
+    },
+    {
+     "de": "Ich habe eine Pfanne, und ich weiß, wie man sie hält.",
+     "en": "I've got a pan, and I know how to hold it."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Dann eben kein Omelett.",
+     "en": "No omelette, then."
+    },
+    {
+     "de": "Muss der Toaster gewesen sein.",
+     "en": "Must've been the toaster."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Erst Hände waschen!",
+     "en": "Hold it! Wash your hands first!"
+    },
+    {
+     "de": "Hey! Bleib stehen, sonst gibt es keine Pommes!",
+     "en": "Hey! Stop, or no fries for you!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Schneller als meine Bedienung.",
+     "en": "Faster than my waiters."
+    },
+    {
+     "de": "Mit leerem Magen rennen. Ungesund.",
+     "en": "Running on an empty stomach. Not healthy."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Bestellung fertig.",
+     "en": "Order up."
+    }
+   ]
+  }
+ },
+ "sendeschluss": {
+  "w_pfoertner": {
+   "runde": [
+    {
+     "de": "Zweiundzwanzig Uhr zehn: Flur leer. Zweiundzwanzig Uhr elf: immer noch leer.",
+     "en": "Ten past ten: corridor empty. Eleven minutes past: still empty."
+    },
+    {
+     "de": "Seit die Bilder laufen können, läuft hier jeder herum.",
+     "en": "Ever since they got pictures moving, everyone's been moving about."
+    },
+    {
+     "de": "Ausweis, Mantel, Hut. In dieser Reihenfolge.",
+     "en": "Pass, coat, hat. In that order."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Den Ausweis, bitte!",
+     "en": "Your pass, please!"
+    },
+    {
+     "de": "Da war doch was. Zweiundzwanzig Uhr zwölf: da war was.",
+     "en": "There was something. Twelve past ten: there was something."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich trage Sie ein, ob Sie wollen oder nicht!",
+     "en": "I'm signing you in whether you like it or not!"
+    },
+    {
+     "de": "Kommen Sie heraus, das Haus schließt!",
+     "en": "Come out of there, the building is closing!"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nichts. Auch das wird aufgeschrieben.",
+     "en": "Nothing. That gets written down as well."
+    },
+    {
+     "de": "Ein Schatten. Schatten haben keinen Ausweis.",
+     "en": "A shadow. Shadows don't carry passes."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Nicht eingetragen!",
+     "en": "Halt! You're not signed in!"
+    },
+    {
+     "de": "Stehen bleiben! Wie schreibt man Sie?",
+     "en": "Stop! How do you spell your name?"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Ohne Unterschrift.",
+     "en": "Gone. Without signing out."
+    },
+    {
+     "de": "Verdächtige Beine. Mehr habe ich nicht gesehen.",
+     "en": "Suspicious legs. That's all I saw."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Bitte hier unterschreiben. Und dann hinaus.",
+     "en": "Sign here, please. And then out."
+    }
+   ]
+  },
+  "w_technik": {
+   "schlaf": [
+    {
+     "de": "Rot auf Rot. Blau auf Blau.",
+     "en": "Red to red. Blue to blue."
+    },
+    {
+     "de": "Nicht den Stecker. Bitte nicht den Stecker.",
+     "en": "Not the plug. Please, not the plug."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Alles brummt auf fünfzig Hertz. Ich auch.",
+     "en": "Everything hums at fifty hertz. So do I."
+    },
+    {
+     "de": "Wenn man nachts leise pfeift, pfeift das Studio zurück.",
+     "en": "If you whistle softly at night, the studio whistles back."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wackelkontakt?",
+     "en": "Loose connection?"
+    },
+    {
+     "de": "Das war kein Gerät. Geräte klingen ehrlicher.",
+     "en": "That was no machine. Machines sound more honest."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Wer am Lichtpult war, sagt es besser gleich.",
+     "en": "Whoever touched the lighting desk had better own up now."
+    },
+    {
+     "de": "Ich folge einfach dem Kabel.",
+     "en": "I'll just follow the cable."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Kein Fehler gefunden.",
+     "en": "No fault found."
+    },
+    {
+     "de": "Dann war es eben die Röhre.",
+     "en": "Must have been the valve, then."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Nicht über die Kabel!",
+     "en": "Stop! Not over the cables!"
+    },
+    {
+     "de": "Stehen bleiben! Da ist Strom drauf!",
+     "en": "Freeze! That's live!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Verbindung unterbrochen.",
+     "en": "Connection lost."
+    },
+    {
+     "de": "Schneller als der Strom, na so was.",
+     "en": "Quicker than the current. Well, well."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Und jetzt drehe ich dir den Saft ab.",
+     "en": "And now I'm switching you off."
+    }
+   ]
+  },
+  "w_technik2": {
+   "wie": "w_technik",
+   "runde": [
+    {
+     "de": "Dieses Lachen. Elf Sekunden. Das geht mir nicht aus dem Kopf.",
+     "en": "That laugh. Eleven seconds. I can't get it out of my head."
+    },
+    {
+     "de": "Ich habe nichts gesehen. Ich sehe heute überhaupt sehr schlecht.",
+     "en": "I didn't see anything. My eyes are terribly bad tonight."
+    },
+    {
+     "de": "Mittwochs um vier. Ich habe immer ganz vorne gesessen.",
+     "en": "Wednesdays at four. I always sat right at the front."
+    }
+   ]
+  },
+  "w_koechin": {
+   "schlaf": [
+    {
+     "de": "Noch eine Kelle. Noch eine Kelle.",
+     "en": "One more ladle. One more ladle."
+    },
+    {
+     "de": "Die Kartoffeln laufen weg.",
+     "en": "The potatoes are running away."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Morgen gibt es Eintopf. Gestern gab es auch Eintopf.",
+     "en": "It's stew tomorrow. It was stew yesterday, too."
+    },
+    {
+     "de": "Die vom Fernsehen essen alles, wenn es nur heiß ist.",
+     "en": "Television people eat anything, as long as it's hot."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer ist an meinen Töpfen?",
+     "en": "Who's at my pots?"
+    },
+    {
+     "de": "Um diese Zeit gibt es nur noch Zwieback!",
+     "en": "It's nothing but rusks at this hour!"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich habe eine Kelle, und ich bin müde.",
+     "en": "I have a ladle, and I am tired."
+    },
+    {
+     "de": "Na, komm schon her, du dünner Hering.",
+     "en": "Come here then, you skinny herring."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Keiner. Schade um den Zwieback.",
+     "en": "Nobody. What a waste of a rusk."
+    },
+    {
+     "de": "Muss der Dampf gewesen sein.",
+     "en": "Must have been the steam."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Teller zurückbringen!",
+     "en": "Stop! Bring back that plate!"
+    },
+    {
+     "de": "Hiergeblieben! Du hast ja nichts gegessen!",
+     "en": "Stay right here! You haven't eaten a thing!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Und so mager.",
+     "en": "Gone. And so thin."
+    },
+    {
+     "de": "Die jungen Leute haben keine Zeit mehr zum Kauen.",
+     "en": "Young people have no time to chew any more."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Erst wird gegessen, dann wird gegangen.",
+     "en": "First you eat, then you leave."
+    }
+   ]
+  },
+  "w_loescher": {
+   "schlaf": [
+    {
+     "de": "Gelöscht. Gelöscht. Behalten? Nein. Gelöscht.",
+     "en": "Wiped. Wiped. Keep? No. Wiped."
+    },
+    {
+     "de": "Ein Häkchen. Noch ein Häkchen.",
+     "en": "One tick. And another tick."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Rolle neun, Rolle zehn, Rolle elf. Und dann kommt die Dreizehn.",
+     "en": "Reel nine, reel ten, reel eleven. And then comes thirteen."
+    },
+    {
+     "de": "Wer soll sich das alles merken? Eben. Darum wird gelöscht.",
+     "en": "Who could remember all this? Exactly. That's why it's wiped."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Das steht nicht auf meiner Liste.",
+     "en": "That is not on my list."
+    },
+    {
+     "de": "Ist da etwas, das noch gelöscht werden muss?",
+     "en": "Is there something there that still needs wiping?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich gehe jetzt der Reihe nach vor.",
+     "en": "I shall now proceed in order."
+    },
+    {
+     "de": "Melden Sie sich, sonst sind Sie überzählig!",
+     "en": "Report to me, or you'll be surplus!"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Durchgestrichen.",
+     "en": "Crossed out."
+    },
+    {
+     "de": "Nicht vorhanden. Das mag ich am liebsten.",
+     "en": "Not present. My favourite kind."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Welche Nummer sind Sie?",
+     "en": "Halt! What number are you?"
+    },
+    {
+     "de": "Stehen bleiben, Sie bringen die Reihenfolge durcheinander!",
+     "en": "Stop, you're upsetting the order!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Verschwunden. Dabei habe ich gar nichts gelöscht.",
+     "en": "Vanished. And I didn't wipe a thing."
+    },
+    {
+     "de": "Eine Lücke in der Liste. Entsetzlich.",
+     "en": "A gap in the list. Dreadful."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Häkchen.",
+     "en": "Tick."
+    }
+   ]
+  }
+ },
+ "abendfrieden": {
+  "w_wart": {
+   "runde": [
+    {
+     "de": "Paragraf neun: Nachts ist Nacht.",
+     "en": "Paragraph nine: night is night."
+    },
+    {
+     "de": "Hecke, eins zwanzig. Hecke, eins zwanzig. Hecke, eins einundzwanzig. Aha.",
+     "en": "Hedge, four foot. Hedge, four foot. Hedge, four foot and half an inch. Aha."
+    },
+    {
+     "de": "Ein Gartenzwerg ohne Mütze. Das ist nicht verboten. Aber schön ist es nicht.",
+     "en": "A garden gnome without a hat. It isn't forbidden. But it isn't nice."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer da? Vereinsmitglied oder Igel?",
+     "en": "Who's there? Club member or hedgehog?"
+    },
+    {
+     "de": "Das war kein Igel. Igel melden sich ab.",
+     "en": "That was no hedgehog. Hedgehogs sign out."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich habe eine Trillerpfeife, und ich benutze sie auch!",
+     "en": "I have a whistle, and I'm not afraid to use it!"
+    },
+    {
+     "de": "Nach zweiundzwanzig Uhr ist jeder Busch verdächtig.",
+     "en": "After ten o'clock, every bush is a suspect."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nichts. Aber ich behalte die Rhabarberblätter im Auge.",
+     "en": "Nothing. But I'm keeping an eye on that rhubarb."
+    },
+    {
+     "de": "Keine Beanstandung.",
+     "en": "No objections."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Paragraf neun!",
+     "en": "Halt! Paragraph nine!"
+    },
+    {
+     "de": "Runter vom Rasen!",
+     "en": "Get off the lawn!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Quer durch die Radieschen. Das wird teuer.",
+     "en": "Straight through the radishes. That'll cost you."
+    },
+    {
+     "de": "Das kommt in den Schaukasten.",
+     "en": "That's going on the noticeboard."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So. Und jetzt lesen wir zusammen Paragraf neun.",
+     "en": "Right. And now we'll read paragraph nine together."
+    }
+   ]
+  },
+  "w_igel": {
+   "runde": [
+    {
+     "de": "Siebzehn. Achtzehn. Nein, dich hatte ich schon.",
+     "en": "Seventeen. Eighteen. No, I've had you already."
+    },
+    {
+     "de": "Na, ihr Kleinen. Wer schmatzt denn da so?",
+     "en": "Hello, little ones. Who's munching so loudly?"
+    },
+    {
+     "de": "Igel sind die besseren Nachbarn. Die grillen nicht.",
+     "en": "Hedgehogs make better neighbours. No barbecues."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Neunzehn? Bist du das?",
+     "en": "Nineteen? Is that you?"
+    },
+    {
+     "de": "Pst. Da raschelt etwas mit sehr großen Füßen.",
+     "en": "Shh. Something's rustling. With very big feet."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Keine Angst, ich will dich nur zählen.",
+     "en": "Don't be afraid, I only want to count you."
+    },
+    {
+     "de": "Komm, komm, komm. Ich habe auch Katzenfutter.",
+     "en": "Come, come, come. I've got cat food."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Schon weg. Dann schreibe ich einen halben auf.",
+     "en": "Gone already. I'll put it down as a half."
+    },
+    {
+     "de": "Du kommst schon wieder.",
+     "en": "You'll be back."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Du bist aber kein Igel!",
+     "en": "Stop! You're not a hedgehog!"
+    },
+    {
+     "de": "Vorsicht, wo du hintrittst! Da schläft die Vierzehn!",
+     "en": "Watch your feet! Number fourteen's asleep there!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Zu schnell für einen Igel. Zu laut für einen Fuchs.",
+     "en": "Too fast for a hedgehog. Too loud for a fox."
+    },
+    {
+     "de": "Jetzt habt ihr euch erschreckt, ihr Armen.",
+     "en": "Now you've had a fright, poor things."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Dich zähle ich extra.",
+     "en": "You get a list of your own."
+    }
+   ]
+  },
+  "w_jung": {
+   "schlaf": [
+    {
+     "de": "Noch ein Level.",
+     "en": "One more level."
+    },
+    {
+     "de": "Papa, das war der Wind.",
+     "en": "Dad, it was the wind."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Andere haben Ferien. Ich habe Hecken.",
+     "en": "Other kids get holidays. I get hedges."
+    },
+    {
+     "de": "Wenn ich groß bin, ziehe ich in ein Hochhaus.",
+     "en": "When I grow up I'm moving to a tower block."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Hä? Papa?",
+     "en": "Huh? Dad?"
+    },
+    {
+     "de": "Alter. Was war das?",
+     "en": "Dude. What was that?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich hab eine Taschenlampe! Also am Handy!",
+     "en": "I've got a torch! On my phone, anyway!"
+    },
+    {
+     "de": "Wenn du ein Marder bist, geh bitte weg.",
+     "en": "If you're a marten, please go away."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nix. War ja klar.",
+     "en": "Nothing. Figures."
+    },
+    {
+     "de": "Akku bei vier Prozent. Super.",
+     "en": "Battery at four per cent. Great."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Ey! Stopp!",
+     "en": "Oi! Stop!"
+    },
+    {
+     "de": "Papa! Da ist einer! Papa!",
+     "en": "Dad! There's someone here! Dad!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Krass, war der schnell.",
+     "en": "Wow, that was fast."
+    },
+    {
+     "de": "Das erzähle ich Papa nicht.",
+     "en": "I'm not telling Dad about this."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Hab dich! Boah, wirklich?",
+     "en": "Got you! Wait, seriously?"
+    }
+   ]
+  },
+  "w_giesser": {
+   "runde": [
+    {
+     "de": "Nur ein Schluck. Sagt es keinem.",
+     "en": "Just a sip. Don't tell anyone."
+    },
+    {
+     "de": "Trocken bis zur Wurzel. Und keiner merkt es.",
+     "en": "Dry right down to the root. And nobody notices."
+    },
+    {
+     "de": "Ich kann ja sowieso nicht schlafen.",
+     "en": "I can't sleep anyway."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Was? Ich gehe hier nur spazieren!",
+     "en": "What? I'm only out for a walk!"
+    },
+    {
+     "de": "Ist da wer? Die Kanne gehört mir nicht.",
+     "en": "Is somebody there? It's not my watering can."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Wer spioniert denn da?",
+     "en": "Who's spying over there?"
+    },
+    {
+     "de": "Ich sehe schlecht ohne Brille, aber ich sehe dich.",
+     "en": "I can't see much without my glasses, but I can see you."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Keiner. Gut. Sehr gut.",
+     "en": "Nobody. Good. Very good."
+    },
+    {
+     "de": "Dann noch die Rosen.",
+     "en": "Just the roses, then."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Du hast mich nicht gesehen!",
+     "en": "Stop! You didn't see me!"
+    },
+    {
+     "de": "Bleib stehen! Nicht mit den Pantoffeln, nicht mit den Pantoffeln!",
+     "en": "Stop! Not in my slippers, not in my slippers!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Weg. Hoffentlich erzählt der nichts.",
+     "en": "Gone. I hope they won't tell."
+    },
+    {
+     "de": "Mein Bademantel ist nass. Na wunderbar.",
+     "en": "My dressing gown's wet. Wonderful."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Kein Wort. Zu niemandem.",
+     "en": "Not a word. To anyone."
+    }
+   ]
+  },
+  "w_giesser2": {
+   "wie": "w_giesser",
+   "runde": [
+    {
+     "de": "Danke, steht da. Danke. Für ein bisschen Wasser.",
+     "en": "Thank you, it says. Thank you. For a drop of water."
+    },
+    {
+     "de": "Kurt geht es gut. Na also, kleiner Mann.",
+     "en": "Kurt is doing well. There you go, little fellow."
+    },
+    {
+     "de": "Ich muss mir morgen eine Fliege umbinden. Irgendwo habe ich eine.",
+     "en": "I ought to wear a bow tie tomorrow. I have one somewhere."
+    }
+   ]
+  }
+ },
+ "siegel": {
+  "w_waechter": {
+   "runde": [
+    {
+     "de": "So viele Sterne. Und alle an ihrem Platz. Anders als die Schaufeln.",
+     "en": "So many stars. And all where they belong. Unlike the shovels."
+    },
+    {
+     "de": "Dreitausend Jahre lag es da. Und jetzt soll es über Nacht weglaufen?",
+     "en": "It lay there for three thousand years. And now it's going to run off overnight?"
+    },
+    {
+     "de": "Der Sand erzählt alles weiter. Man muss nur warten.",
+     "en": "The sand tells everything in the end. You only have to wait."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer geht da durch den Sand?",
+     "en": "Who walks there in the sand?"
+    },
+    {
+     "de": "Das war kein Kamel. Kamele schimpfen.",
+     "en": "That was no camel. Camels complain."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Zeig dich, mein Freund. Es gibt auch Tee.",
+     "en": "Show yourself, my friend. There is tea."
+    },
+    {
+     "de": "Deine Spuren sind schon hier. Wo bist du?",
+     "en": "Your footprints are here already. Where are you?"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Der Wind. Er hat keine Manieren.",
+     "en": "The wind. It has no manners."
+    },
+    {
+     "de": "Also gut. Wieder nur ich und die Sterne.",
+     "en": "Very well. Only me and the stars again."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Bleib stehen!",
+     "en": "Halt! Stand where you are!"
+    },
+    {
+     "de": "He! Nicht durch die Grabung!",
+     "en": "Hey! Not through the dig!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Fort wie Wasser im Sand.",
+     "en": "Gone like water into sand."
+    },
+    {
+     "de": "Laufen kann er. Morgen soll er graben.",
+     "en": "He can run. Tomorrow he can dig."
+    }
+   ],
+   "hab": [
+    {
+     "de": "So. Jetzt trinken wir Tee, und du erklärst mir alles.",
+     "en": "So. Now we drink tea, and you explain."
+    }
+   ]
+  },
+  "w_waechter2": {
+   "wie": "w_waechter",
+   "runde": [
+    {
+     "de": "Karim hat sie gefunden. Beim Wasserholen. Unser Karim!",
+     "en": "Karim found it. Fetching water. Our Karim!"
+    },
+    {
+     "de": "Etwas Blaues mit Ohren. Meine Tochter will jetzt auch graben.",
+     "en": "Something blue with ears. Now my daughter wants to dig as well."
+    },
+    {
+     "de": "Heute Nacht schaue ich lieber in den Himmel als auf den Sand.",
+     "en": "Tonight I'd rather watch the sky than the sand."
+    }
+   ]
+  },
+  "w_prof": {
+   "schlaf": [
+    {
+     "de": "Vorsicht, dreitausend Jahre. Vorsicht.",
+     "en": "Careful, three thousand years. Careful."
+    },
+    {
+     "de": "Wer hat meine Brille ausgegraben?",
+     "en": "Who has dug up my glasses?"
+    }
+   ],
+   "runde": [
+    {
+     "de": "Es war gerade noch hier. Alles war gerade noch hier.",
+     "en": "It was here a moment ago. Everything was here a moment ago."
+    },
+    {
+     "de": "Tee. Ich hatte irgendwo Tee.",
+     "en": "Tea. I had tea somewhere."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Ja? Herein? Ach, es ist ja ein Zelt.",
+     "en": "Yes? Come in? Oh, of course, it's a tent."
+    },
+    {
+     "de": "Haben Sie meine Brille gesehen? Wer spricht da eigentlich?",
+     "en": "Have you seen my glasses? Who's speaking, by the way?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Bitte nichts anfassen, ich weiß sonst nicht mehr, wo nichts ist!",
+     "en": "Please touch nothing, or I shan't know where nothing is!"
+    },
+    {
+     "de": "Ist da jemand? Oder bin ich das?",
+     "en": "Is somebody there? Or is it me?"
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Niemand. Wie im Grab. Nun ja.",
+     "en": "Nobody. Quiet as a tomb. Well, naturally."
+    },
+    {
+     "de": "Wo wollte ich jetzt eigentlich hin?",
+     "en": "Now where was I actually going?"
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Das ist wissenschaftlich!",
+     "en": "Stop! That's scientific!"
+    },
+    {
+     "de": "Stehen bleiben! Sie treten auf die achtzehnte Dynastie!",
+     "en": "Stand still! You're treading on the Eighteenth Dynasty!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Erstaunlich. Vermutlich ein Geist. Ich notiere das. Womit?",
+     "en": "Astonishing. Presumably a ghost. I'll note that down. With what?"
+    },
+    {
+     "de": "Fort. Genau wie meine Brille.",
+     "en": "Gone. Just like my glasses."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Ha! Ein Fund! Ach nein. Ein Mensch.",
+     "en": "Ha! A find! Oh no. A person."
+    }
+   ]
+  },
+  "w_koch": {
+   "schlaf": [
+    {
+     "de": "Nicht umrühren. Nicht umrühren.",
+     "en": "Don't stir it. Don't stir it."
+    },
+    {
+     "de": "Noch zwanzig Fladen.",
+     "en": "Twenty more flatbreads."
+    }
+   ],
+   "runde": [
+    {
+     "de": "Linsen am Montag. Linsen am Dienstag. Am Mittwoch: Überraschung. Linsen.",
+     "en": "Lentils on Monday. Lentils on Tuesday. On Wednesday: surprise. Lentils."
+    },
+    {
+     "de": "Überall Sand. Man gewöhnt sich an den Geschmack.",
+     "en": "Sand everywhere. You get used to the taste."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Wer ist an den Datteln?",
+     "en": "Who's at the dates?"
+    },
+    {
+     "de": "Ich höre einen leeren Magen.",
+     "en": "I hear an empty stomach."
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich weiß genau, wie viele Zwiebeln ich habe!",
+     "en": "I know exactly how many onions I have!"
+    },
+    {
+     "de": "Komm heraus, dann bekommst du einen Löffel.",
+     "en": "Come out and you'll get a spoonful."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Nur eine Maus. Auch die mag keine Linsen.",
+     "en": "Only a mouse. Even the mouse doesn't like lentils."
+    },
+    {
+     "de": "Dann bleibt mehr für morgen.",
+     "en": "More for tomorrow, then."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Meine Zwiebeln!",
+     "en": "Stop! My onions!"
+    },
+    {
+     "de": "Stehen bleiben, du Datteldieb!",
+     "en": "Stand still, you date thief!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Der läuft, als hätte er meine Suppe probiert.",
+     "en": "Runs like someone who's tried my soup."
+    },
+    {
+     "de": "Wenn er Hunger hat, kommt er wieder.",
+     "en": "If he's hungry, he'll be back."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Du schälst jetzt Zwiebeln. Bis Sonnenaufgang.",
+     "en": "Now you peel onions. Until sunrise."
+    }
+   ]
+  },
+  "w_reporterin": {
+   "runde": [
+    {
+     "de": "Gefunden von einem Europäer mit Hut. Welcher Hut? Hier haben alle einen Hut.",
+     "en": "Found by a European in a hat. Which hat? Everyone here has a hat."
+    },
+    {
+     "de": "Erster Satz: Die Wüste schweigt. Nein. Durchgestrichen.",
+     "en": "First sentence: the desert is silent. No. Crossed out."
+    },
+    {
+     "de": "Eine gute Geschichte steht nie auf der ersten Seite.",
+     "en": "A good story is never on the front page."
+    }
+   ],
+   "horcht": [
+    {
+     "de": "Oh. Das klingt nach Schlagzeile.",
+     "en": "Oh. That sounds like a headline."
+    },
+    {
+     "de": "Hallo? Ein kurzes Wort für die Presse?",
+     "en": "Hello? A quick word for the press?"
+    }
+   ],
+   "sucht": [
+    {
+     "de": "Ich nenne auch keine Namen. Versprochen.",
+     "en": "I won't name any names. I promise."
+    },
+    {
+     "de": "Wer nachts herumläuft, hat etwas zu erzählen.",
+     "en": "Anyone up at this hour has a story to tell."
+    }
+   ],
+   "nichts": [
+    {
+     "de": "Kein Kommentar, also.",
+     "en": "No comment, then."
+    },
+    {
+     "de": "Schade. Seite sieben, ganz unten.",
+     "en": "Pity. Page seven, right at the bottom."
+    }
+   ],
+   "halt": [
+    {
+     "de": "Halt! Nur drei Fragen!",
+     "en": "Wait! Just three questions!"
+    },
+    {
+     "de": "Bleiben Sie stehen, ich schreibe im Laufen so schlecht!",
+     "en": "Do stop, I can't write while I'm running!"
+    }
+   ],
+   "weg": [
+    {
+     "de": "Quelle entwischt.",
+     "en": "The source got away."
+    },
+    {
+     "de": "Morgen steht es trotzdem in der Zeitung.",
+     "en": "It'll be in the paper all the same."
+    }
+   ],
+   "hab": [
+    {
+     "de": "Erwischt. Und jetzt von Anfang an, bitte.",
+     "en": "Caught you. Now, from the beginning, please."
+    }
+   ]
+  }
+ }
+}

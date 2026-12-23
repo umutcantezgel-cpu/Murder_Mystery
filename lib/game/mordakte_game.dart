@@ -2110,6 +2110,12 @@ class MordakteGame extends Game with KeyboardEvents {
   // ---------------------------------------------------------------------------
   // Render
 
+  /// Was zwischen den Leisten der Oberfläche zu sehen ist, in den Maßen der Szene.
+  Rect get _freiesBild {
+    Offset zurueck(double x, double y) => (Offset(x, y) - Offset(size.x / 2, size.y * _camY)) / _zoom + _cam;
+    return Rect.fromPoints(zurueck(sichtRand.links + 8, sichtRand.oben + 4), zurueck(size.x - sichtRand.rechts - 8, size.y - 8));
+  }
+
   Offset _toView(Offset worldScreen) => (worldScreen - _cam) * _zoom + Offset(size.x / 2, size.y * _camY);
 
   @override
@@ -2203,8 +2209,10 @@ class MordakteGame extends Game with KeyboardEvents {
       SchleichZeichen.boden(canvas, s, _time, sicht: _nebelSicht, ruhig: _ruhigeZeichen);
       for (final f in s.figuren) {
         final tr = _tracks['n:${f.id}'];
-        if (tr == null || _nebelSicht(tr.x, tr.y) < 0.4) continue;
-        SchleichZeichen.kopf(canvas, Iso.toScreen(tr.x, tr.y).translate(0, -68), s, f, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
+        if (tr == null) continue;
+        final kopf = Iso.toScreen(tr.x, tr.y).translate(0, -68), zuSehen = _nebelSicht(tr.x, tr.y) >= 0.4;
+        if (zuSehen) SchleichZeichen.kopf(canvas, kopf, s, f, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
+        if ((session as SzenenSchleichen).satzVon(f.id) case final satz?) SchleichZeichen.satz(canvas, kopf, satz, _text, massstab: _zeichenMass, gehoert: !zuSehen, platz: _freiesBild);
       }
       if (_hasPos) SchleichZeichen.ich(canvas, Iso.toScreen(_px, _py).translate(0, -66 + 6 * _geduckt), s, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
     }
@@ -2669,9 +2677,11 @@ class MordakteGame extends Game with KeyboardEvents {
     _geduckt += ((s?.leise == true ? 1 : 0) - _geduckt) * math.min(1, dt * 7);
     if (s == null || !_hasPos || _fuehrung?.eingabeGesperrt == true || s.ende != null) return;
     s.schritt(dt, _px, _py);
-    final unruhig = s.figuren.any((f) => f.unruhe > 0);
+    final unruhig = s is! Nachtwache && s.figuren.any((f) => f.unruhe > 0);
     if (unruhig && !_unruhig) Klang.instanz.spiele('blatt', laut: 0.35, tonhoehe: 1.3);
     _unruhig = unruhig;
+    // Die Nachtwache hat dafür eigene Einsätze (`Einsatzton`).
+    if (s is Nachtwache) return;
     if (s.ende == SchleichEnde.gelungen) Klang.instanz.spiele('erfolg', laut: 0.7);
     if (s.ende == SchleichEnde.entdeckt || s.ende == SchleichEnde.verloren) Klang.instanz.spiele('pech', laut: 0.7);
   }

@@ -6,6 +6,7 @@
     python stimme.py pruefen  <arbeit> [i/n]       zurückschreiben lassen und mit dem Text vergleichen
     python stimme.py packen   <repo> <arbeit>      zusammensetzen, pegeln, nach assets/klang/stimme (nur Neues, mit --neu alles)
     python stimme.py kapitel  <repo> <arbeit> [kennung…]   statt `texte`: die Zeilen der Ermittlungskapitel (content/ermittlung)
+    python stimme.py wachen   <repo> <arbeit> [haus…]      ebenso: was die Wachen der Nachteinsätze sagen
     python stimme.py baender  <repo> <arbeit>      statt `packen`: je Kapitel ein Band nach assets/klang/stimme/<kapitel>
 
 `sprechen` und `pruefen` wechseln sich ab, bis `pruefen` nichts mehr verwirft:
@@ -221,8 +222,8 @@ def kapitel(repo, arbeit, *nur):
         if nur and k['id'] not in nur:
             continue
         tafel = json.loads((repo / f'content/sprachen/{KURZ}/ermittlung_{f.parent.name}.json').read_text())['texte'] if KURZ != 'de' else {}
-        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör oder Ereignis anders.
-        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse') for x in k.get(art, ()) if x['id'] == name.split('@')[1]
+        # `butler@v_gestaendnis` besetzt eine Person nur in diesem Verhör, Ereignis, Gespräch, Rätsel oder an dieser Stelle anders.
+        besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse', 'stellen', 'gespraeche', 'raetsel') for x in k.get(art, ()) if x.get('id') == name.split('@')[1]
                      for _, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0]}
         t = {}
         for wo, wer, text, partner, davor in mit_umfeld(k):
@@ -250,6 +251,25 @@ def kapitel(repo, arbeit, *nur):
     print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
 
 
+def wachen(repo, arbeit, *nur):
+    """Die Wachen der Nachteinsätze (assets/klang/wachrufe.json), je Haus ein Band `wachen_<haus>` wie bei den Kapiteln.
+    Vor sich hin brummt man leiser als man ruft. `wie` heißt: dieselbe Person wie jene, nur in einer anderen Nacht."""
+    alle = {}
+    for haus, leute in json.loads((repo / 'assets/klang/wachrufe.json').read_text()).items():
+        if nur and haus not in nur:
+            continue
+        t = alle[f'kapitel/wachen_{haus}'] = {}
+        for wer, arten in leute.items():
+            wer = arten.get('wie', wer)
+            for art, saetze in arten.items():
+                for satz in saetze if art != 'wie' else ():
+                    rolle = [*BESETZUNG['wachen'][haus][wer], 'brummt' if art in ('runde', 'schlaf', 'nichts') else 'ruft']
+                    t['|'.join([art, wer, str(len(t)), json.dumps(rolle)])] = satz[KURZ]
+    arbeit.mkdir(parents=True, exist_ok=True)
+    (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
+    print({a.split('/')[1]: len(t) for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
+
+
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
@@ -261,12 +281,13 @@ AUSSPRACHE = {
     'Lounge': 'Laundsch', 'Hotellounge': 'Hotellaundsch', 'Jukebox': 'Dschuhkbox',
     # Ravensmoor, Nachtexpress, Sendeschluss, Das rote Siegel.
     'Crane': 'Krejn', 'Patience': 'Passiangs', 'Aires': 'Eires', 'Ruby': 'Ruhbi', 'Rubys': 'Ruhbis', 'Lindqvist': 'Lindkwist', 'Lindqvists': 'Lindkwists',
+    'Curie': 'Küri', 'Mademoiselle': 'Madmoasell', 'Claudine': 'Klodine', 'Jazz': 'Dschäss', 'Doc': 'Dock',
     'Szabó': 'Sabo', 'Lafleur': 'Laflör', 'Chicago': 'Schikago', 'Vera': 'Wera', 'Veras': 'Weras', 'Voss': 'Foss', 'Ashcombe': 'Äschkomm', 'Harriet': 'Härriet',
 }
 # Dasselbe für englische Texte: deutsche und türkische Namen in englischer Lautung.
 AUSSPRACHE_EN = {
     'Cem': 'Jem', 'Zeynep': 'Zaynep', 'Rojda': 'Rozhda', 'Lejla': 'Layla', 'Rüdiger': 'Roodiger', 'Brändli': 'Brendly', 'Jutta': 'Yutta', 'Swantje': 'Svantya', 'Wojtek': 'Voytek',
-    'Pawel': 'Pavel', 'Tomasz': 'Tomash', 'Harz': 'Harts', 'Merle': 'Merla', 'Szabó': 'Sabbo', 'Olli': 'Olly', 'Glück': 'Glook', 'Doktor': 'Doctor', 'Siegfried': 'Seegfreed', 'Kaan': 'Kahn',
+    'Pawel': 'Pavel', 'Tomasz': 'Tomash', 'Harz': 'Harts', 'Merle': 'Merla', 'Szabó': 'Sabbo', 'Olli': 'Olly', 'Glück': 'Glook', 'Doktor': 'Doctor', 'Siegfried': 'Seegfreed', 'Kaan': 'Kahn', 'Nachtweih': 'Nahktvye', 'Winterfeld': 'Vinterfeld',
 }
 
 EINER = 'null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split()
@@ -617,6 +638,9 @@ HERKUNFT = {
     'sender': 'highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=4800:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=140:makeup=2',
     'nah': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=5200:t=q:w=1:g=1.5',
     'wand': 'highpass=f=130,lowpass=f=1250:p=1,lowpass=f=2100,equalizer=f=430:t=q:w=1.1:g=4,aecho=0.8:0.7:19|31|47:0.24|0.17|0.1',
+    # Eine Wache nachts im Haus: Die Rufe werfen die Wände zurück, das Brummen bleibt bei ihr.
+    'ruft': 'highpass=f=110,equalizer=f=2300:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3:attack=4:release=90:makeup=2,aecho=0.85:0.75:29|47|83|131:0.2|0.15|0.1|0.06',
+    'brummt': 'highpass=f=80,highshelf=f=3000:g=-4,aecho=0.9:0.6:23|41|67:0.14|0.1|0.06',
     'leise': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=3,highshelf=f=2600:g=-5',
 }
 
@@ -625,7 +649,7 @@ def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
-    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'nah' (steht leise direkt
+    Tonband), 'wand' (nebenan, mit einem Glas belauscht), 'sender' (dicht am Mikrofon im Studio), 'ruft' und 'brummt' (eine Wache nachts im Haus), 'nah' (steht leise direkt
     neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern. 'geklebt' ist ein
     Satz aus Stücken: zu langsam, und niemand holt Luft; 'teppich' ist das Stück aus dem kleineren Zimmer."""
     import numpy as np
@@ -794,7 +818,7 @@ def hoehen(repo):
     def hz(rollen):
         return ', '.join(f"'{wer}': {round(STIMMLAGE[r[0]] * 2 ** (r[1] / 12))}" for wer, r in sorted(rollen.items()) if '@' not in wer and isinstance(r[0], str) and r[0] in STIMMLAGE)
 
-    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall')}
+    kapitel, akten = BESETZUNG['kapitel'], {a: r for a, r in BESETZUNG.items() if a not in ('kapitel', 'tagesfall', 'wachen')}
     zeilen = [f"  '{a}': {{{hz({**akten.get(a, {}), **kapitel.get(a, {})})}}}," for a in [*akten, *(k for k in kapitel if k not in akten)]]
     (repo / 'lib/klang/stimmlage.dart').write_text('''// Erzeugt mit `werkstatt/stimme.py hoehen <repo>` aus der Besetzung. Nicht von Hand ändern.
 
@@ -813,4 +837,4 @@ if __name__ == '__main__':
     if rest and rest[-1].startswith('--sprache='):
         KURZ = rest.pop().split('=')[1]
         STIMME, SPRACHE = SPRACHEN[KURZ]
-    {f.__name__: f for f in (texte, kapitel, sprechen, pruefen, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])
+    {f.__name__: f for f in (texte, kapitel, wachen, sprechen, pruefen, packen, baender, hoehen)}[befehl](*[Path(r) if '/' in r and not re.fullmatch(r'\d+/\d+', r) else r for r in rest])

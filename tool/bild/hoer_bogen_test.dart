@@ -144,6 +144,36 @@ void main() {
     await bild(t, 'geraeusche_5_frage');
   });
 
+  szene('schritte', (t) async {
+    await zeige(t, schritteSzene);
+    await ruhe(t);
+    await bild(t, 'schritte_1');
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await ruhe(t, 90);
+    await bild(t, 'schritte_2_hoeren');
+    await ruhe(t, 420);
+    await bild(t, 'schritte_3_gehoert');
+    Future<void> geh(LogicalKeyboardKey k) async {
+      await t.sendKeyEvent(k);
+      await ruhe(t, 2);
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await ruhe(t, 12);
+    }
+
+    await geh(LogicalKeyboardKey.arrowLeft);
+    await geh(LogicalKeyboardKey.arrowLeft);
+    await t.tap(find.text('Mitschrift'));
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await ruhe(t, 40);
+    await bild(t, 'schritte_4_mitschrift');
+    for (var i = 0; i < 6; i++) {
+      if (find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty) await t.tap(find.byKey(const Key('handgriff-tipp')));
+      await ruhe(t, 4);
+    }
+    await ruhe(t, 20);
+    await bild(t, 'schritte_5_frage');
+  });
+
   szene('tonband', (t) async {
     await zeige(t, tonbandSzene);
     await ruhe(t);

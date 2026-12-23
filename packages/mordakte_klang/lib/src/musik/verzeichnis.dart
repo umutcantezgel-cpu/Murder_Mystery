@@ -6,9 +6,11 @@ import 'stuecke/finale.dart';
 import 'stuecke/geschichte.dart';
 import 'stuecke/kapitel.dart';
 import 'stuecke/gewoelbe.dart';
+import 'stuecke/museum.dart';
 import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
+import 'stuecke/schleichen.dart';
 import 'stuecke/ruhig.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
@@ -66,6 +68,8 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_garten': verhoerGarten,
   'verhoer_siegel': verhoerSiegel,
   'verhoer_treppe': verhoerTreppe,
+  'verhoer_museum': verhoerMuseum,
+  'museum': museum,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,
@@ -79,6 +83,11 @@ final Map<String, Partitur Function()> musikKatalog = {
   'finale': finale,
   'aufloesung': aufloesungHell,
   'aufloesung_dunkel': aufloesungDunkel,
+  // Die Nachteinsätze
+  'schleichen': schleichen,
+  'schleichen_haus': schleichenHaus,
+  'schleichen_sand': schleichenSand,
+  'schleichen_neon': schleichenNeon,
 };
 
 /// Kurze Einsätze ohne Schleife (Dateiname ohne Endung → Partitur).
@@ -93,6 +102,16 @@ final Map<String, Partitur Function()> stichKatalog = {
   'stich_haelfte': stichHaelfte,
   'stich_treffer': stichTreffer,
   'stich_kapitel': stichKapitel,
+  'stich_wahl': stichWahl,
+  'stich_daneben': stichDaneben,
+  'stich_abbruch': stichAbbruch,
+  'stich_bericht': stichBericht,
+  'stich_zeit': stichZeit,
+  'stich_entdeckt': stichEntdeckt,
+  'stich_entkommen': stichEntkommen,
+  'stich_gefasst': stichGefasst,
+  'stich_hinaus': stichHinaus,
+  for (var i = 0; i <= 3; i++) 'stich_sterne$i': () => stichSterne(i),
   'stich_radio': () => nachtradioRuf(0),
   for (var i = 1; i <= 8; i++) 'stich_radio$i': () => nachtradioRuf(i),
   'ende_meister': endeMeister,

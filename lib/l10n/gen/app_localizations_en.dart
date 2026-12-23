@@ -3857,6 +3857,16 @@ class LEn extends L {
       'fern_palme': 'A gust rattles the palm trees',
       'fern_seil': 'The guy wires on the mast are singing',
       'fern_eis': 'Ice falls from the mast',
+      'regung_stuhl': 'A chair creaks',
+      'regung_stoff': 'A sleeve is smoothed down',
+      'regung_finger': 'Fingers drum on the table',
+      'regung_ring': 'A ring taps the edge of the table',
+      'regung_fuss': 'A shoe scrapes under the table',
+      'regung_uhr': 'A pocket watch ticks',
+      'regung_geschirr': 'Crockery rattles',
+      'regung_seide': 'Silk rustles',
+      'regung_taste': 'A typewriter key clacks',
+      'regung_glas': 'A glass is nudged aside',
       'other': '',
     });
     return '$_temp0';
@@ -8095,5 +8105,89 @@ class LEn extends L {
   @override
   String befragen_gewinn(int min) {
     return 'You found the right tone every time. That saves $min night minutes.';
+  }
+
+  @override
+  String handgriff_schritte_hilfe(String raum) {
+    return 'He starts here: $raum. Listen, then tap the rooms he walks through.';
+  }
+
+  @override
+  String get handgriff_schritte_hoeren => 'Listen';
+
+  @override
+  String get handgriff_schritte_halt => 'Stop';
+
+  @override
+  String get handgriff_schritte_spur => 'My trail';
+
+  @override
+  String get handgriff_schritte_mitschrift => 'Transcript';
+
+  @override
+  String get handgriff_schritte_vergleich => 'That was the route';
+
+  @override
+  String get handgriff_schritte_kein_weg =>
+      'There\'s no door from here to there.';
+
+  @override
+  String handgriff_schritte_falsch(String raum) {
+    return 'Right up to here: $raum. After that it sounded different.';
+  }
+
+  @override
+  String handgriff_schritte_tipp(String raum) {
+    return 'The next room was: $raum.';
+  }
+
+  @override
+  String handgriff_schritte_boden(String boden) {
+    String _temp0 = intl.Intl.selectLogic(boden, {
+      'holz': 'wood',
+      'stein': 'stone',
+      'teppich': 'carpet',
+      'kies': 'gravel',
+      'gras': 'grass',
+      'schnee': 'snow',
+      'other': 'sand',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String handgriff_schritte_zeile(
+    int n,
+    String boden,
+    String seite,
+    String nah,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n steps',
+      one: '1 step',
+    );
+    String _temp1 = intl.Intl.selectLogic(seite, {
+      'links': 'left',
+      'rechts': 'right',
+      'other': 'centre',
+    });
+    String _temp2 = intl.Intl.selectLogic(nah, {'nah': 'near', 'other': 'far'});
+    return '$_temp0 on $boden, $_temp1, $_temp2';
+  }
+
+  @override
+  String handgriff_schritte_durch(String art, int stufen) {
+    String _temp0 = intl.Intl.selectLogic(art, {
+      'tuer': 'door',
+      'glas': 'glass door',
+      'gitter': 'iron gate',
+      'vorhang': 'curtain',
+      'treppe': '$stufen stairs',
+      'schwelle': 'creaking board',
+      'other': 'no sound',
+    });
+    return '$_temp0';
   }
 }

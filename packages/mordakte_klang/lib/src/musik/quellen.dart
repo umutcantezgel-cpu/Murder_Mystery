@@ -6,6 +6,8 @@ import 'atmosphaeren.dart' show RingKurve;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
+import 'rubylied.dart';
+import 'szenen.dart' show grammophonSeite;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
 /// Schleifen in Mono, ohne Raum und ohne Hintergrund, denn Nähe und Richtung
@@ -13,6 +15,12 @@ import 'pult.dart';
 final Map<String, Bus Function()> klangQuellen = {
   'quelle_kamin': quelleKamin,
   'quelle_standuhr': quelleStanduhr,
+  'quelle_uhren': quelleUhren,
+  'quelle_nachtradio': quelleNachtradio,
+  'quelle_klavier': () => _rubysKlavier(tempo: 132, hell: true, hart: 0.62, pegel: -24),
+  'quelle_klaviertief': () => _rubysKlavier(tempo: 60, hell: false, hart: 0.46, pegel: -27),
+  'quelle_klavierdunkel': () => _rubysKlavier(tempo: 60, hell: false, hart: 0.8, pegel: -21),
+  'quelle_taschenuhren': quelleTaschenuhren,
   'quelle_fernseher': quelleFernseher,
   'quelle_neon': quelleNeon,
   'quelle_kuehlung': quelleKuehlung,
@@ -27,6 +35,16 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_rauschen': quelleRauschen,
   'quelle_pfeifton': quellePfeifton,
   'quelle_glas': quelleGlas,
+  'quelle_grammophon': quelleGrammophon,
+  'quelle_jukebox': quelleJukebox,
+  'quelle_waschmaschine': quelleWaschmaschine,
+  'quelle_trockner': quelleTrockner,
+  'quelle_bienen': quelleBienen,
+  'quelle_regentonne': quelleRegentonne,
+  'quelle_kurbel': quelleKurbel,
+  'quelle_puls': quellePuls,
+  'quelle_schnarchen': () => quelleSchnarchen(58, 1),
+  'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -111,6 +129,88 @@ Bus quelleStanduhr() {
     b.mische(q, _n(s + um));
   }
   return b..pegele(-29, decke: 0.8);
+}
+
+/// Das Klavier im Salonwagen. Es spielt immer dasselbe Lied, siehe
+/// [rubyspiel]: am ersten Abend wild und hell, nach der Tat tief und langsam,
+/// und als sie die Nacht noch einmal spielen, so laut, dass es keiner überhört.
+Bus _rubysKlavier({required double tempo, required bool hell, required double hart, required double pegel}) {
+  final b = Bus(_n(rubyTakte * 4 * 60 / tempo));
+  rubyspiel(b, KlangZufall(5181), hell: hell, tempo: tempo, hart: hart);
+  for (var i = 0; i < b.n; i++) {
+    b.l[i] = b.r[i] = 0.5 * (b.l[i] + b.r[i]);
+  }
+  return b..pegele(pegel, decke: 0.8);
+}
+
+/// Achtundvierzig Taschenuhren in einem Postsack. Jede tickt fünfmal in der
+/// Sekunde, keine wie die andere. Von weitem klingt es wie Regen, von nahem
+/// wie ein Uhrmacher, der etwas verschweigt.
+Bus quelleTaschenuhren() {
+  const dauer = 8.0;
+  final n = _n(dauer), z = KlangZufall(5183), b = Bus(n);
+  for (var u = 0; u < 48; u++) {
+    final f = 1500 * math.pow(2.3, z.naechste()).toDouble(), ab = z.naechste() / 2.5, g = 0.5 * (0.35 + 0.65 * z.naechste()), hinkt = 0.012 * z.naechste();
+    final tick = uhrtick(f, 0.08, 0.7, z), tack = uhrtick(f * 0.88, 0.08, 0.6, z);
+    for (var i = 0; i < 40; i++) {
+      b.mische(i.isEven ? tick : tack, _n(ab + i / 5 + (i.isOdd ? hinkt : 0)), g: g);
+    }
+  }
+  // Der Sack und der schwarze Kasten schlucken den Glanz.
+  b.filtere([() => Filter.tief(4200), () => Filter.glocke(620, 5, q: 1.1)]);
+  return b..pegele(-27, decke: 0.8);
+}
+
+/// Der Saal der vierzig Uhren: erst hört man eine, dann alle und nach einer
+/// Weile keine mehr. Standuhren gehen im Sekundentakt, Wanduhren doppelt so
+/// schnell, Taschenuhren fünfmal, und jede sitzt ein wenig anders im Takt.
+Bus quelleUhren() {
+  const dauer = 20.0;
+  final n = _n(dauer), z = KlangZufall(5115), b = Bus(n);
+  // (wie viele, Schläge je Sekunde, tiefste und höchste Stimme, Lautstärke)
+  for (final (zahl, takt, tief, hoch, laut) in const [(7, 1.0, 250.0, 420.0, 0.8), (5, 0.8, 200.0, 300.0, 0.7), (12, 2.0, 480.0, 900.0, 0.24), (8, 2.5, 700.0, 1200.0, 0.14), (8, 5.0, 1300.0, 2100.0, 0.05)]) {
+    for (var u = 0; u < zahl; u++) {
+      final f = tief * math.pow(hoch / tief, z.naechste()).toDouble(), ab = z.naechste(), hinkt = 0.05 * z.naechste() / takt, g = laut * (0.45 + 0.55 * z.naechste());
+      final schlaege = (dauer * takt).round();
+      final tick = uhrtick(f, 0.3, 0.7, z), tack = uhrtick(f * 0.84, 0.3, 0.6, z);
+      for (var i = 0; i < schlaege; i++) {
+        b.mische(i.isEven ? tick : tack, _n((ab + i) / takt + (i.isOdd ? hinkt : 0)), g: g);
+      }
+    }
+  }
+  return b..pegele(-29, decke: 0.8);
+}
+
+/// Das Radio in der Wächterstube, sehr leise gestellt: Marcys Walzer aus einem
+/// kleinen Lautsprecher, dazwischen das Rauschen der Nacht.
+Bus quelleNachtradio() {
+  const dauer = 24.0;
+  final n = _n(dauer), z = KlangZufall(5117), b = Bus(n);
+  // Sechzehn Takte zu anderthalb Sekunden, d-Moll.
+  const bass = [146.8, 116.5, 98.0, 110.0], akkord = [(220.0, 293.7, 349.2), (233.1, 293.7, 349.2), (233.1, 293.7, 392.0), (220.0, 277.2, 392.0)];
+  const lied = [
+    (0, 587.3, 1.0), (1, 698.5, 0.5), (2, 880.0, 1.2), (4, 932.3, 0.5), (5, 784.0, 0.6), (6, 659.3, 1.4), (9, 587.3, 1.4),
+    (12, 587.3, 0.5), (13, 698.5, 0.5), (14, 1108.7, 1.0), (16, 880.0, 0.9), (18, 784.0, 0.5), (19, 659.3, 0.5), (21, 587.3, 1.6),
+    (24, 880.0, 0.9), (26, 784.0, 0.5), (27, 698.5, 0.9), (29, 587.3, 0.5), (30, 932.3, 0.9), (32, 880.0, 0.5), (33, 784.0, 0.9), (35, 587.3, 0.5),
+    (36, 1108.7, 0.9), (38, 932.3, 0.5), (39, 784.0, 0.5), (40, 659.3, 0.5), (42, 587.3, 2.2),
+  ];
+  for (var t = 0; t < 16; t++) {
+    final a = t % 4, um = t * 1.5;
+    b.mische(kontrabass(bass[a], 0.5, 0.5, z), _n(um), g: 0.5);
+    for (final s in const [0.5, 1.0]) {
+      final (x, y, w) = akkord[a];
+      for (final f in [x, y, w]) {
+        b.mische(epiano(f, 0.3, 0.34, z), _n(um + s), g: 0.2);
+      }
+    }
+  }
+  for (final (s, f, d) in lied) {
+    b.mische(vibraphon(f, d, 0.5, z), _n(s * 0.5), g: 0.42);
+  }
+  // Durch zehn Zentimeter Pappe.
+  b.filtere([() => Filter.hoch(330), () => Filter.hoch(260), () => Filter.tief(3100), () => Filter.glocke(1250, 5, q: 1.1)]);
+  _bett(b, z, [() => Filter.hoch(900), () => Filter.tief(3600)], (i) => 0.035 + 0.02 * math.sin(zweiPi * 3 * i / n));
+  return b..pegele(-30, decke: 0.8);
 }
 
 /// Der Fernseher läuft für sich: Eine Stimme erzählt, was niemand versteht,
@@ -450,4 +550,286 @@ Bus quelleGlas() {
   _bett(b, z, [() => Filter.band(1480, q: 3.6)], (i) => 0.22 * (0.7 + 0.3 * atem.bei(i)));
   _bett(b, z, [() => Filter.tief(140)], (i) => 0.5);
   return b..pegele(-30, decke: 0.8);
+}
+
+/// Das Grammophon im Zeichenzelt: „Der Mond zieht seine Runde“, drei Strophen.
+/// Dann ist die Seite zu Ende, jemand kurbelt, und es fängt wieder an. Wer
+/// darauf achtet, hört die Pause.
+Bus quelleGrammophon() {
+  const dauer = 44.0;
+  final n = _n(dauer), b = Bus(n), seite = grammophonSeite(KlangZufall(5231), dauer);
+  for (var i = 0; i < n; i++) {
+    b.l[i] = b.r[i] = 0.5 * (seite.l[i] + seite.r[i]);
+  }
+  return b..pegele(-26, decke: 0.8);
+}
+
+/// Die Jukebox am Blue Palm: eine langsame Ballade in A, Gitarre und Chor, wie
+/// sie schon aus der Mode war, als der Kasten aufgestellt wurde. Danach legt
+/// der Arm die Platte zurück, der Kasten brummt vor sich hin, und bei der
+/// nächsten Stromschwankung holt er dieselbe Platte noch einmal.
+Bus quelleJukebox() {
+  const achtel = 0.34, takte = 8, lied = 12 * takte * achtel, dauer = lied + 17.4;
+  final n = _n(dauer), z = KlangZufall(5237), b = Bus(n), band = Bus(n);
+  const bass = [45, 42, 38, 40, 45, 49, 38, 40];
+  const griffe = [[57, 61, 64], [57, 61, 66], [57, 62, 66], [56, 59, 64], [57, 61, 64], [56, 61, 65], [57, 62, 66], [56, 62, 64]];
+  const ab0 = 1.6;
+  for (var t = 0; t < takte; t++) {
+    final ab = ab0 + 12 * t * achtel;
+    // Klavier in Triolen, der Bass auf eins und drei, der Besen auf zwei und vier.
+    for (var k = 0; k < 12; k++) {
+      for (final m in griffe[t]) {
+        band.mische(barklavier(frequenz(m + 12), achtel * 0.8, k % 3 == 0 ? 0.55 : 0.4, z), _n(ab + k * achtel + 0.006 * z.naechste()), g: 0.20);
+      }
+    }
+    for (final (k, um) in const [(0, 0), (5, 0), (6, 7), (11, 0)]) {
+      band.mische(kontrabass(frequenz(bass[t] + um - (bass[t] + um > 47 ? 12 : 0)), achtel * (k == 0 || k == 6 ? 3.4 : 0.9), 0.75, z), _n(ab + k * achtel), g: 0.8);
+    }
+    for (final k in const [3, 9]) {
+      band.mische(randschlag(0, 0.2, 0.5, z), _n(ab + k * achtel), g: 0.5);
+      band.mische(besenTipp(0, 0.3, 0.6, z), _n(ab + k * achtel), g: 0.5);
+    }
+    for (final m in griffe[t]) {
+      band.mische((t % 4 == 3 ? chorAh : chorUh)(frequenz(m + 12), achtel * 11.4, 0.55, z), _n(ab), g: 0.16);
+    }
+  }
+  // Die Gitarre erzählt, was der Sänger verschweigt.
+  const melodie = [
+    (0, 3, 76), (3, 3, 73), (6, 5, 69), (11, 1, 71), //
+    (12, 3, 73), (15, 3, 69), (18, 6, 66), //
+    (24, 3, 69), (27, 3, 74), (30, 4, 78), (34, 2, 76), //
+    (36, 9, 71), (45, 3, 68), //
+    (48, 3, 76), (51, 3, 73), (54, 5, 81), (59, 1, 80), //
+    (60, 6, 77), (66, 3, 73), (69, 3, 76), //
+    (72, 3, 74), (75, 3, 78), (78, 6, 74), //
+    (84, 3, 71), (87, 3, 74), (90, 5, 73),
+  ];
+  for (final (k, lang, m) in melodie) {
+    band.mische(twanggitarre(frequenz(m - 12), lang * achtel * 1.05, 0.7, z), _n(ab0 + k * achtel + 0.01 * z.naechste()), g: 0.62);
+  }
+  band.mische(vibraphon(frequenz(69), 3, 0.5, z), _n(ab0 + 95 * achtel), g: 0.4);
+  // Ein Lautsprecher in einem Schrank aus Chrom und Pressholz.
+  band
+    ..filtere([() => Filter.hoch(110), () => Filter.tief(4200), () => Filter.glocke(190, 4, q: 1.1), () => Filter.glocke(1500, 2.5, q: 0.8)])
+    ..saettige(1.6);
+  for (var i = 0; i < n; i++) {
+    b.l[i] = b.r[i] = 0.5 * (band.l[i] + band.r[i]);
+  }
+  // Knistern, solange die Nadel aufliegt; Röhren und Trafo brummen immer.
+  final knister = Filter.band(2600, q: 0.8);
+  for (var i = 0; i < n; i++) {
+    final t = i / musikRate, auf = weich((t - 0.9) / 0.05) * weich((ab0 + lied + 1.6 - t) / 0.05);
+    final x = knister.schritt(z.naechste() < 0.0004 ? 1.5 * z.rauschen() : 0.05 * z.rauschen()) * 0.05 * auf + 0.006 * math.sin(zweiPi * 60 * t) + 0.009 * math.sin(zweiPi * 120 * t) + 0.004 * math.sin(zweiPi * 240 * t);
+    b.l[i] += x;
+    b.r[i] += x;
+  }
+  // Die Mechanik: Arm hoch, Platte zurück ins Magazin, Schlitten, Platte auf den Teller.
+  for (final (t, a, f) in const [(lied + 3.3, 0.5, 620.0), (lied + 3.9, 0.8, 340.0), (lied + 5.6, 0.7, 410.0), (dauer - 2.6, 0.7, 190.0), (dauer - 1.1, 0.9, 300.0), (0.35, 0.6, 520.0), (0.88, 0.5, 900.0)]) {
+    b.mische(_knack(z, 0.20 * a, f: f, t60: 0.05, stoss: 60), _n(t));
+    b.mische(_knack(z, 0.09 * a, f: f * 3.7, t60: 0.02), _n(t + 0.03));
+  }
+  final schlitten = Float64List(_n(1.3)), f = Filter.band(900, q: 2);
+  final s = Schwinger(0);
+  for (var i = 0; i < schlitten.length; i++) {
+    final u = i / schlitten.length;
+    schlitten[i] = 0.045 * f.schritt(s.saege(74 + 14 * math.sin(math.pi * u)) + 0.3 * z.rauschen()) * weich(u / 0.1) * weich((1 - u) / 0.1);
+  }
+  b.mische(Probe.mono(schlitten), _n(lied + 4.1));
+  b.mische(Probe.mono(schlitten), _n(dauer - 2.5));
+  return b..pegele(-26, decke: 0.8);
+}
+
+/// Die Waschmaschine wäscht: Die Trommel dreht hin, hält, dreht zurück, und
+/// nasse Laken fallen von oben ins Wasser.
+Bus quelleWaschmaschine() {
+  const dauer = 21.0;
+  final n = _n(dauer), z = KlangZufall(5243), b = Bus(n);
+  // Drei Drehungen je Schleife, dazwischen steht sie.
+  double dreht(double t) {
+    final u = t % 7.0;
+    return weich(u / 0.5) * weich((5.4 - u) / 0.4);
+  }
+
+  final motor = Schwinger(0), kasten = Filter.band(150, q: 1.4), blech = Filter.band(480, q: 1.2);
+  for (var i = 0; i < n; i++) {
+    final t = i / musikRate, h = dreht(t), x = h > 0 ? motor.saege(48 * (0.4 + 0.6 * h)) : 0.0;
+    final y = h * (0.35 * kasten.schritt(x) + 0.12 * blech.schritt(x));
+    b.l[i] += y;
+    b.r[i] += y;
+  }
+  _bett(b, z, [() => Filter.band(650, q: 0.6)], (i) => 0.16 * dreht(i / musikRate) * (0.7 + 0.3 * math.sin(zweiPi * 0.9 * i / musikRate)));
+  for (var runde = 0; runde < 3; runde++) {
+    for (var k = 0; k < 5; k++) {
+      final t = 7.0 * runde + 0.7 + 0.95 * k, p = Float64List(_n(0.4)), f = Filter.band(300, q: 0.7), g = Filter.band(1300, q: 0.6);
+      for (var i = 0; i < p.length; i++) {
+        final s = i / musikRate, w = z.rauschen();
+        p[i] = 0.9 * f.schritt(w) * math.exp(-s / 0.05) + 0.35 * g.schritt(w) * weich(s / 0.03) * math.exp(-s / 0.09);
+      }
+      b.mische(Probe.mono(p), _n(t), g: 0.5 * (0.7 + 0.3 * z.naechste()));
+      for (var j = 0; j < 5; j++) {
+        b.mische(_blase(z, 300 + 500 * z.naechste(), 0.10 * z.naechste(), 0.014), _n(t + 0.1 + 0.35 * z.naechste()));
+      }
+    }
+    b.mische(_knack(z, 0.22, f: 780, t60: 0.02), _n(7.0 * runde + 5.6));
+  }
+  return b..pegele(-28, decke: 0.8);
+}
+
+/// Der Trockner: ein warmes Rauschen, die Trommel rumpelt, und bei jeder
+/// Runde schlägt ein Knopf gegen das Blech. Irgendjemand vermisst ihn.
+Bus quelleTrockner() {
+  const dauer = 18.0, runden = 15;
+  final n = _n(dauer), z = KlangZufall(5249), b = Bus(n);
+  for (var i = 0; i < n; i++) {
+    final t = i / musikRate, um = 0.75 + 0.25 * math.sin(zweiPi * runden / dauer * t);
+    final x = um * (0.05 * math.sin(zweiPi * 60 * t) + 0.06 * math.sin(zweiPi * 120 * t) + 0.025 * math.sin(zweiPi * 180 * t));
+    b.l[i] += x;
+    b.r[i] += x;
+  }
+  _bett(b, z, [() => Filter.band(520, q: 0.5), () => Filter.tief(1800)], (i) => 0.28 * (0.8 + 0.2 * math.sin(zweiPi * runden / dauer * i / musikRate)));
+  for (var k = 0; k < runden; k++) {
+    final t = k * dauer / runden;
+    // Die Wäsche fällt, weich und schwer.
+    final p = Float64List(_n(0.3)), f = Filter.band(170, q: 0.8);
+    for (var i = 0; i < p.length; i++) {
+      p[i] = f.schritt(z.rauschen()) * weich(i / 300) * math.exp(-i / (0.055 * musikRate));
+    }
+    b.mische(Probe.mono(p), _n(t + 0.12), g: 0.75 * (0.7 + 0.3 * z.naechste()));
+    // Und der Knopf.
+    final ab = t + 0.46 + 0.05 * z.naechste();
+    b.mische(_knack(z, 0.30, f: 2350, t60: 0.035, stoss: 8), _n(ab));
+    b.mische(_knack(z, 0.16, f: 3100, t60: 0.03, stoss: 8), _n(ab + 0.09 + 0.03 * z.naechste()));
+    if (z.naechste() < 0.6) b.mische(_knack(z, 0.08, f: 2700, t60: 0.03, stoss: 8), _n(ab + 0.2));
+  }
+  return b..pegele(-28, decke: 0.8);
+}
+
+/// Ein Bienenkasten: Hunderte Flügel im Holz, ein tiefes, freundliches Summen.
+/// Ab und zu kommt eine heim, und eine andere fliegt los.
+Bus quelleBienen() {
+  const dauer = 19.0;
+  final n = _n(dauer), z = KlangZufall(5261), b = Bus(n);
+  // Das Volk: viele Stimmen dicht beieinander, jede mit ganzen Schwingungen je Schleife.
+  for (var k = 0; k < 16; k++) {
+    final f = ((215 + 40 * z.naechste()) * dauer).round() / dauer, atem = RingKurve(z, n, 7 + k % 5), a = 0.05 * (0.5 + 0.5 * z.naechste()), start = zweiPi * z.naechste();
+    for (var i = 0; i < n; i++) {
+      final w = zweiPi * f * i / musikRate + start, x = a * (0.35 + 0.65 * atem.bei(i)) * (math.sin(w) + 0.5 * math.sin(2 * w) + 0.28 * math.sin(3 * w) + 0.12 * math.sin(5 * w));
+      b.l[i] += x;
+      b.r[i] += x;
+    }
+  }
+  b.filtere([() => Filter.glocke(240, 4, q: 1), () => Filter.tief(1500)]);
+  _bett(b, z, [() => Filter.band(2400, q: 0.6)], (i) => 0.02);
+  // Einzelne: Der Ton steigt, wenn sie auf uns zukommen, und bricht am Flugloch ab.
+  for (final (ab, lang, heim) in const [(1.8, 1.5, true), (5.4, 1.1, false), (8.9, 1.9, true), (13.1, 1.3, true), (16.2, 1.6, false)]) {
+    final p = Float64List(_n(lang)), s = Schwinger(z.naechste()), w = Wanderer(z, 8), hell = Filter.band(1100, q: 0.8);
+    for (var i = 0; i < p.length; i++) {
+      final u = i / p.length, nah = heim ? u : 1 - u, h = math.pow(nah, 1.8) * weich((heim ? 1 - u : u) / 0.05);
+      final x = s.saege(228 * (1 + 0.05 * w.schritt() + 0.06 * nah));
+      p[i] = (0.3 * x + hell.schritt(x)) * h;
+    }
+    b.mische(Probe.mono(p), _n(ab), g: 0.10);
+  }
+  return b..pegele(-31, decke: 0.8);
+}
+
+/// Die Regentonne unter der Rinne: ein dünner Faden Wasser und dicke Tropfen,
+/// die im vollen Fass nachklingen.
+Bus quelleRegentonne() {
+  const dauer = 17.0;
+  final n = _n(dauer), z = KlangZufall(5273), b = Bus(n);
+  final faden = RingKurve(z, n, 11);
+  _bett(b, z, [() => Filter.band(1900, q: 0.6)], (i) => 0.07 * (0.3 + 0.7 * faden.bei(i)));
+  for (var t = 0.0; t < dauer - 0.1; t += 0.035 + 0.06 * z.naechste()) {
+    b.mische(_blase(z, 520 + 620 * z.naechste(), 0.10 * faden.bei(_n(t)) * (0.3 + 0.7 * z.naechste()), 0.010), _n(t));
+  }
+  for (var t = 0.3; t < dauer - 0.6; t += 0.55 + 0.75 * z.naechste()) {
+    final f = 230 + 90 * z.naechste(), a = 0.5 + 0.5 * z.naechste();
+    b.mische(_blase(z, f, 0.42 * a, 0.045), _n(t));
+    b.mische(_blase(z, f * 2.6, 0.14 * a, 0.016), _n(t + 0.004));
+    // Die Tonne antwortet.
+    final p = Float64List(_n(0.5));
+    mode(p, 118, 0.12 * a, 0.3);
+    mode(p, 187, 0.07 * a, 0.22);
+    final q = Probe.mono(p);
+    kanten(q, ein: 0.006, aus: 0.05);
+    b.mische(q, _n(t + 0.01));
+  }
+  return b..pegele(-29, decke: 0.8);
+}
+
+/// Konrad an der Handkurbel: Das Getriebe jault im Takt der Arme. Es darf
+/// nicht aufhören, sonst wird es drüben dunkel.
+Bus quelleKurbel() {
+  const dauer = 16.0, runden = 28;
+  final n = _n(dauer), z = KlangZufall(5281), b = Bus(n);
+  final kasten = Filter.band(240, q: 1.3), surr = Filter.band(760, q: 2.2), muede = RingKurve(z, n, 6);
+  final p = Float64List(n);
+  for (var i = 0; i < n; i++) {
+    // Der Arm drückt und zieht; die Zahl der Runden je Schleife ist ganz.
+    final arm = runden * i / n, phase = arm + 0.035 * math.sin(zweiPi * arm);
+    final x = 2 * ((phase * 38) % 1) - 1, y = 2 * ((phase * 152) % 1) - 1;
+    p[i] = (0.55 * kasten.schritt(x) + 0.28 * surr.schritt(x + 0.5 * y)) * (0.75 + 0.25 * math.sin(zweiPi * arm)) * (0.8 + 0.3 * muede.bei(i));
+  }
+  // Die Filter sind am Ende eingeschwungen, am Anfang nicht: kurz überblenden.
+  final naht = _n(0.05);
+  for (var i = 0; i < naht; i++) {
+    p[i] *= weich(i / naht);
+    p[n - 1 - i] *= weich(i / naht);
+  }
+  b.mische(Probe.mono(p), 0, g: 0.5);
+  for (var k = 0; k < runden; k++) {
+    b.mische(_knack(z, 0.13, f: 940, t60: 0.02, stoss: 24), _n(k * dauer / runden));
+    b.mische(_knack(z, 0.10, f: 330, t60: 0.03, stoss: 24), _n((k + 0.5) * dauer / runden));
+  }
+  // Atem: Es ist keine leichte Arbeit.
+  for (var k = 0; k < 9; k++) {
+    final t = 0.4 + 1.75 * k, q = Float64List(_n(0.55)), f = Filter.band(k.isEven ? 1500 : 900, q: 0.8);
+    for (var i = 0; i < q.length; i++) {
+      q[i] = f.schritt(z.rauschen()) * math.pow(math.sin(math.pi * i / q.length), 2);
+    }
+    if (t < dauer - 0.7) b.mische(Probe.mono(q), _n(t), g: 0.07);
+  }
+  return b..pegele(-28, decke: 0.8);
+}
+
+/// Das eigene Herz, wenn es im Verhör eng wird. Zwölf Schläge, keiner ganz wie
+/// der andere; schneller wird es über die Abspielgeschwindigkeit.
+Bus quellePuls() {
+  const schlaege = 12, takt = 0.86;
+  final z = KlangZufall(5391), b = Bus(_n(schlaege * takt));
+  for (var k = 0; k < schlaege; k++) {
+    final a = 0.86 + 0.14 * math.sin(zweiPi * k / 4 + 0.7) * (0.6 + 0.4 * z.naechste());
+    b.mische(herzschlag(440, 0.9, a, z), _n(k * takt + 0.012 * z.rauschen().abs()));
+  }
+  return b
+    ..filtere([() => Filter.tief(260)])
+    ..pegele(-27, decke: 0.8);
+}
+
+/// Jemand schläft auf seinem Posten: drei Atemzüge, keiner gleich. [f] ist die
+/// Lage des Gaumens, [rau] geht vom leisen Pusten (0) bis zum Sägewerk (1).
+/// Solange das zu hören ist, wacht niemand auf.
+Bus quelleSchnarchen(double f, double rau) {
+  const zug = 3.7;
+  final z = KlangZufall(5400 + f.round()), b = Bus(_n(3 * zug)), p = Float64List(b.n);
+  final s1 = Schwinger(0), gaumen = Filter.band(330 + f, q: 1.1), nase = Filter.band(1250 + 3 * f, q: 0.9), aus = Filter.band(720 + 4 * f, q: 0.7), wand = Wanderer(z, 9);
+  for (var k = 0; k < 3; k++) {
+    final ab = k * zug + 0.12 * z.naechste(), stark = const [1.0, 0.8, 1.12][k], ein = 1.15 + 0.2 * z.naechste();
+    for (var i = 0; i < _n(ein); i++) {
+      final u = i / _n(ein), x = s1.saege(f * (1 + 0.22 * u + 0.12 * rau * wand.schritt()));
+      final h = stark * math.pow(math.sin(math.pi * math.pow(u, 0.8)), 1.3);
+      p[(_n(ab) + i) % p.length] += h * (rau * gaumen.schritt(x) + (0.16 + 0.3 * (1 - rau)) * nase.schritt(z.rauschen() * (0.55 + 0.45 * rau * x)));
+    }
+    // Aus geht es mit einem Pusten durch die Lippen, die dabei flattern.
+    final start = ab + ein + 0.32, lang = 0.85 + 0.2 * z.naechste();
+    for (var i = 0; i < _n(lang); i++) {
+      final u = i / _n(lang), flattern = 1 - 0.45 * rau * (0.5 + 0.5 * math.sin(zweiPi * (21 - 6 * u) * i / musikRate));
+      p[(_n(start) + i) % p.length] += 0.3 * stark * aus.schritt(z.rauschen()) * weich(u / 0.12) * math.pow(1 - u, 1.4) * flattern;
+    }
+  }
+  return b
+    ..mische(Probe.mono(p), 0)
+    ..filtere([() => Filter.hoch(48), () => Filter.tief(rau > 0.5 ? 3200 : 5200)])
+    ..pegele(rau > 0.5 ? -26 : -31, decke: 0.8);
 }
