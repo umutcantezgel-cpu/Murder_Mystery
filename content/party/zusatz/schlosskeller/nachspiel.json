@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "schlosskeller",
+  "wahrheiten": [
+    {
+      "pfad": "ahmet",
+      "art": "aushang",
+      "datum": "Aushang am Schlosstor, im Dezember",
+      "titel": "Der Adventsmarkt findet statt",
+      "zeilen": [
+        "Ich sage es nur einmal. Der Adventsmarkt ist an allen vier Samstagen geöffnet. Das Programm hat Ahmet gestaltet, und zwar umsonst. Es ist bunt. Mir ist es zu bunt. Den Leuten gefällt es.",
+        "Zwanzig Leute haben ihr Geld zurückbekommen, jeder hundertfünfzig Euro. Aylin hat jeden Beleg geprüft. Beim letzten hat sie gelächelt. Wegen der Rechnung für das Buffet hat Ahmet mit Marek gesprochen. Er arbeitet sie jetzt ab, am Waffelstand. Es dauert noch ungefähr dreihundert Waffeln.",
+        "Meine Beule ist weg. Wer mich danach fragt, bekommt eine Schaufel in die Hand. Am ersten Samstag hat Ahmet mich vor allen Leuten um Entschuldigung gebeten, mit Mikrofon. Das wäre nicht nötig gewesen. Die Waffel danach war in Ordnung."
+      ],
+      "satz": "Schneider, Schlossverwalter. Parken nur auf den markierten Plätzen. Das gilt auch für Lieferwagen, Marek."
+    },
+    {
+      "pfad": "fatma",
+      "art": "aushang",
+      "datum": "Neues Schild an der Schauvitrine",
+      "titel": "Bitte fragen Sie. Wir haben Stifte.",
+      "zeilen": [
+        "Münzschatulle, Messing, mehrere hundert Jahre alt. Sie war kurz verreist. Am Montag nach der Feier stand sie wieder hier, poliert und mit einem Brief. Den Brief haben wir auch ausgestellt. Er ist jünger, aber er hat uns besser gefallen.",
+        "Die Zeichnungen an der Wand sind von Fatma. Sie hat jede Verzierung einzeln abgezeichnet, an sechs Nachmittagen, auf einem Klappstuhl. Herr Schneider brachte ihr Tee und stellte ihn sehr laut ab. Mit den Bildern hat sie ihre Abschlussprüfung bestanden. Emine saß bei der Prüfung in der ersten Reihe und klatschte zu früh.",
+        "Wer selbst zeichnen möchte, fragt bitte an der Kasse. Es gibt Papier, Stifte und den Klappstuhl. Die Scheibe ist neu und geht jetzt auf, wenn man höflich ist."
+      ],
+      "satz": "Die Schlossstiftung. Der kleine Wachsfleck auf dem Deckel bleibt. Er gehört jetzt dazu."
+    },
+    {
+      "pfad": "olli",
+      "art": "rechnung",
+      "datum": "Rechnung Nummer eins, Schlossverwaltung",
+      "titel": "Betrifft: Bogentür",
+      "zeilen": [
+        "Beschlag, geschmiedet: vorhanden, wurde gefunden. Kalk und Farbe: aus dem Schuppen. Arbeitszeit: vier Samstage. Kaffee: elf Tassen. Gerechnet wird nach Samstagen und nicht nach Euro. Die zweitausend habe ich nur gesagt, weil ich wütend war.",
+        "Olli hat die Bogentür selbst wieder hergerichtet. Am ersten Samstag hat er sie schlimmer gemacht. Am zweiten Samstag hat Wojtek nachgemessen, und ab da ging es. Gelernt hat Olli: Kalken, Schleifen und dass Möbelwachs keine Reparatur ist. Das hat er dreimal laut gesagt.",
+        "Offener Betrag: null Euro. Die Schramme sieht man noch, wenn man weiß, wo sie ist. Ich weiß, wo sie ist. Er auch. Das genügt."
+      ],
+      "satz": "Schneider. Nächsten Samstag streichen wir das Hoftor. Er hat gefragt, nicht ich."
+    },
+    {
+      "pfad": "can",
+      "art": "aushang",
+      "datum": "Neu im Schloss: jeden Freitag um sechs",
+      "titel": "Geisterführung für Kinder ab sechs",
+      "zeilen": [
+        "Unser Gespenst heißt Can. Es leuchtet grünlich und stolpert manchmal über sein Laken. Es erzählt die Geschichte des Schlosses, und ungefähr die Hälfte davon stimmt. Festhalten an der Kapuze ist verboten. Das steht so im Vertrag.",
+        "Zeynep steht wieder Schmiere, diesmal mit einer Liste und einer Pfeife. Die Führung endet an der Ritterrüstung. Im Helm liegt für jedes Kind ein Schokoladenschlüssel. Die Idee ist von Can. Er fand, dort müsse endlich etwas Nettes drin sein.",
+        "Im Gang gibt es noch ein zweites Gespenst. Es ist groß, brummt und sagt: „Nicht rennen!“ Die Kinder lieben es. Herr Schneider weiß angeblich nicht, wer das ist. Sein Laken hängt freitags im Heizungskeller zum Trocknen."
+      ],
+      "satz": "Ausgebucht bis März. Wer „Buh!“ rufen kann, darf sich trotzdem melden."
+    }
+  ]
+}

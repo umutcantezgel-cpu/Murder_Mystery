@@ -18,7 +18,7 @@
         "erzaehlerakte",
         "einfluss"
       ],
-      "inhalt": "6e4cc628c9392194"
+      "inhalt": "98656e6569d2aec8"
     },
     {
       "id": "gewoelbe",
@@ -27,7 +27,7 @@
       "ton": "spuk",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
-      "inhalt": "c0e075f55d3948a2"
+      "inhalt": "3878445e7aa298f7"
     },
     {
       "id": "ravensmoor",
@@ -36,7 +36,7 @@
       "ton": "noir",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
-      "inhalt": "ec2fc21da996c66f"
+      "inhalt": "a6ab482a1de496df"
     },
     {
       "id": "nachtexpress",
@@ -45,7 +45,7 @@
       "ton": "noir",
       "freiAb": 0,
       "vorlage": "content/scenarios/nachtexpress.json",
-      "inhalt": "6607b1e767abd9d5"
+      "inhalt": "f5d7d78780ac60ce"
     },
     {
       "id": "blue_palm",
@@ -54,7 +54,7 @@
       "ton": "noir",
       "freiAb": 0,
       "vorlage": "content/scenarios/blue_palm.json",
-      "inhalt": "ac959d31f7ebb964"
+      "inhalt": "c777d2d08aec33f8"
     },
     {
       "id": "sendeschluss",
@@ -69,7 +69,7 @@
         "diashow",
         "einstimmung"
       ],
-      "inhalt": "4b2b367ae54088a9"
+      "inhalt": "6d11bf7aa0ca6d0b"
     },
     {
       "id": "abendfrieden",
@@ -84,7 +84,7 @@
         "diashow",
         "einstimmung"
       ],
-      "inhalt": "dc650f11774c9d35"
+      "inhalt": "bbc3a14d467ddb9b"
     },
     {
       "id": "siegel",
@@ -99,7 +99,7 @@
         "diashow",
         "einstimmung"
       ],
-      "inhalt": "36794e6ae8fc8a56"
+      "inhalt": "29aa5954d787260d"
     }
   ]
 }

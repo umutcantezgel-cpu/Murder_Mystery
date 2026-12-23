@@ -8682,6 +8682,96 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Noch auf Deutsch: {akten}'**
   String sprache_fehlt(String akten);
+
+  /// Seite einer Akte: Kopf über den Umschlägen, einer je möglichem Täter
+  ///
+  /// In de, this message translates to:
+  /// **'{n, select, 4{Vier Wahrheiten} other{{n} Wahrheiten}}'**
+  String wahrheit_titel(String n);
+
+  /// Seite einer Akte mit nur einem Täter: Kopf über dem Umschlag
+  ///
+  /// In de, this message translates to:
+  /// **'Wie es weiterging'**
+  String get wahrheit_titel_eine;
+
+  /// Noch keine Wahrheit gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.'**
+  String wahrheit_hinweis_start(String n);
+
+  /// Einige, aber nicht alle Wahrheiten gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Am nächsten Abend ist es meistens jemand anderes. Sicher ist das nie.'**
+  String get wahrheit_hinweis_weiter;
+
+  /// Alle Wahrheiten gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.'**
+  String get wahrheit_hinweis_alle;
+
+  /// Akte mit nur einem Täter, noch nicht gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.'**
+  String get wahrheit_hinweis_eine;
+
+  /// Akte mit nur einem Täter, gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.'**
+  String get wahrheit_hinweis_eine_offen;
+
+  /// Gelöste Wahrheiten einer Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{geloest} von {n} gelöst'**
+  String wahrheit_stand(int geloest, int n);
+
+  /// Umschlag, der noch zu ist
+  ///
+  /// In de, this message translates to:
+  /// **'Versiegelt'**
+  String get wahrheit_versiegelt;
+
+  /// Umschlag eines Täters, der schon einmal dran war, aber nicht richtig angeklagt wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Entwischt'**
+  String get wahrheit_entwischt;
+
+  /// Unter einem offenen Umschlag: Nachspiel lesen
+  ///
+  /// In de, this message translates to:
+  /// **'Lesen'**
+  String get wahrheit_lesen;
+
+  /// Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt
+  ///
+  /// In de, this message translates to:
+  /// **'Weglegen'**
+  String get wahrheit_weglegen;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Offener Umschlag: {name}'**
+  String wahrheit_umschlag_offen(String name);
+
+  /// Belohnungsseite: Kopf über dem Nachspiel
+  ///
+  /// In de, this message translates to:
+  /// **'Nachspiel'**
+  String get nachspiel_marke;
+
+  /// Belohnungsseite nach einer falschen Anklage: Aufschrift auf dem Umschlag
+  ///
+  /// In de, this message translates to:
+  /// **'Bleibt zu, bis die Anklage stimmt'**
+  String get nachspiel_zu;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

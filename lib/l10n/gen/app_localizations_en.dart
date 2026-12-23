@@ -5015,4 +5015,69 @@ class LEn extends L {
   String sprache_fehlt(String akten) {
     return 'Still in German: $akten';
   }
+
+  @override
+  String wahrheit_titel(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'Four Truths',
+      'other': '$n Truths',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get wahrheit_titel_eine => 'What Happened Next';
+
+  @override
+  String wahrheit_hinweis_start(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'four people',
+      'other': '$n people',
+    });
+    return 'In this case it could have been any of $_temp0. Who did it changes from evening to evening. There is an envelope here for each of them, with the epilogue inside. It opens as soon as you accuse the right person.';
+  }
+
+  @override
+  String get wahrheit_hinweis_weiter =>
+      'Next time it will usually be somebody else. But you can never be sure.';
+
+  @override
+  String get wahrheit_hinweis_alle =>
+      'All the envelopes are open. Nobody knows more about this case than you do.';
+
+  @override
+  String get wahrheit_hinweis_eine =>
+      'This envelope tells you what happened next. It opens as soon as you accuse the right person.';
+
+  @override
+  String get wahrheit_hinweis_eine_offen =>
+      'The envelope is open. Tap it to put the letter on the table.';
+
+  @override
+  String wahrheit_stand(int geloest, int n) {
+    return '$geloest of $n solved';
+  }
+
+  @override
+  String get wahrheit_versiegelt => 'Sealed';
+
+  @override
+  String get wahrheit_entwischt => 'Got away';
+
+  @override
+  String get wahrheit_lesen => 'Read';
+
+  @override
+  String get wahrheit_weglegen => 'Put away';
+
+  @override
+  String wahrheit_umschlag_offen(String name) {
+    return 'Open envelope: $name';
+  }
+
+  @override
+  String get nachspiel_marke => 'Epilogue';
+
+  @override
+  String get nachspiel_zu => 'Stays shut until you accuse the right person';
 }

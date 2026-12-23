@@ -5029,4 +5029,69 @@ class LDe extends L {
   String sprache_fehlt(String akten) {
     return 'Noch auf Deutsch: $akten';
   }
+
+  @override
+  String wahrheit_titel(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'Vier Wahrheiten',
+      'other': '$n Wahrheiten',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get wahrheit_titel_eine => 'Wie es weiterging';
+
+  @override
+  String wahrheit_hinweis_start(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'vier Leute',
+      'other': '$n Leute',
+    });
+    return 'In dieser Akte könnten es $_temp0 gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.';
+  }
+
+  @override
+  String get wahrheit_hinweis_weiter =>
+      'Am nächsten Abend ist es meistens jemand anderes. Sicher ist das nie.';
+
+  @override
+  String get wahrheit_hinweis_alle =>
+      'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.';
+
+  @override
+  String get wahrheit_hinweis_eine =>
+      'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.';
+
+  @override
+  String get wahrheit_hinweis_eine_offen =>
+      'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.';
+
+  @override
+  String wahrheit_stand(int geloest, int n) {
+    return '$geloest von $n gelöst';
+  }
+
+  @override
+  String get wahrheit_versiegelt => 'Versiegelt';
+
+  @override
+  String get wahrheit_entwischt => 'Entwischt';
+
+  @override
+  String get wahrheit_lesen => 'Lesen';
+
+  @override
+  String get wahrheit_weglegen => 'Weglegen';
+
+  @override
+  String wahrheit_umschlag_offen(String name) {
+    return 'Offener Umschlag: $name';
+  }
+
+  @override
+  String get nachspiel_marke => 'Nachspiel';
+
+  @override
+  String get nachspiel_zu => 'Bleibt zu, bis die Anklage stimmt';
 }

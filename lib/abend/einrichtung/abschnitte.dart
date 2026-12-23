@@ -118,6 +118,13 @@ class EinrichtungsWerte extends ChangeNotifier {
   /// Der eingegebene Fall-Code oder `null` für Zufall (immer `null` bei fester Lösung).
   String? get codeEingabe => !festeLoesung && codeWahl == CodeWahl.eingabe ? code.text : null;
 
+  /// Zieht den Fall-Code für „Zufall“ (der Assistent bevorzugt hier Täter, die dieses Gerät noch
+  /// nicht hatte, [neuerFallCode]); ohne ihn würfelt die Sitzung frei.
+  String Function()? zufallscode;
+
+  /// Der Fall-Code des Abends: die Eingabe, sonst ein Zug von [zufallscode]. Jeder Aufruf zieht neu.
+  String? get fallCode => codeEingabe ?? zufallscode?.call();
+
   /// Wird gedruckt? Nur reihum und nur, wenn die Akte eine Druckfassung hat.
   bool get druck => !_solo && druckbar && spielart == Spielart.druck;
 
@@ -278,7 +285,7 @@ class EinrichtungsWerte extends ChangeNotifier {
     s.einrichten(
       rollen: rollen,
       detektiv: detektiv,
-      code: codeEingabe,
+      code: fallCode,
       druck: !_solo && (druckErzwingen || druck),
       solo: _solo,
       rundendauerMinuten: minuten,

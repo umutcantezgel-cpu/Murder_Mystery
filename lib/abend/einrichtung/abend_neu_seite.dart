@@ -21,6 +21,7 @@ import '../../stil/mappe/assistent_formular.dart';
 import '../../stil/stil.dart';
 import '../abend_halter.dart';
 import '../abend_speicher.dart';
+import '../nachspiel.dart';
 import '../online/gastgeber_dienst.dart';
 import '../online/online_halter.dart';
 import '../rollen_uebersicht.dart';
@@ -145,7 +146,10 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
       // Eine Druckfassung gibt es nur für Akten mit Druckmappe.
       final druckbar = _akten?.where((a) => a.id == id).firstOrNull?.druckbar ?? false;
       // Die Gästeliste der Akte (Steckbrief-Seite, M5) füllt Personenzahl und Namen vor.
-      final werte = EinrichtungsWerte(s, druckbar: druckbar, gaeste: context.read<MetaStore>().gaesteliste(id))..solo = _weise == Spielweise.solo;
+      final meta = context.read<MetaStore>();
+      final werte = EinrichtungsWerte(s, druckbar: druckbar, gaeste: meta.gaesteliste(id))
+        ..solo = _weise == Spielweise.solo
+        ..zufallscode = () => neuerFallCode(meta.akten[id] ?? const AkteStand(), s.kanon.pfade);
       // Der Fußbereich hängt vom Fall-Code ab: bei jeder Eingabe neu zeichnen.
       werte.addListener(_werteGeaendert);
       setState(() => _geladen = _Geladen(id, s, werte, r[1] as List<AbstecherOrt>));
@@ -300,7 +304,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
         ablage: const AblagePrefs(),
         abstecher: g.abstecher,
         katalog: katalog,
-        fallCodeEingabe: g.werte.codeEingabe,
+        fallCodeEingabe: g.werte.fallCode,
         detektivName: g.werte.detektivName.text.trim(),
         sitz: g.werte.mitErzaehler ? g.werte.platz : Sitz.detektiv,
         minuten: g.werte.minuten,

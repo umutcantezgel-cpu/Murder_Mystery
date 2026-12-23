@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "abendfrieden",
+  "wahrheiten": [
+    {
+      "pfad": "gisela",
+      "art": "zeitung",
+      "datum": "Die Blattlaus, Herbstausgabe",
+      "titel": "Der Birnbaum bleibt",
+      "zeilen": [
+        "Liebe Gartenfreunde! Der Mann vom Amt war da und hat Alfreds Birnbaum gemessen. Er stieg auf die Leiter, sah lange auf das Maßband und stieg wieder hinunter. In seinem Formular steht jetzt: „Genau richtig.“ Wir haben ihn zu Suppe eingeladen. Er kam noch dreimal wieder, um nachzumessen.",
+        "Die Birnen haben wir zusammen geerntet. Weil Gisela nicht da ist, hat Hilde das Kompott gekocht. Es ist etwas fest geworden. Man kann es schneiden. Trotzdem steht vor jedem Tor ein Glas, so wie jedes Jahr, und auch vor dem von Halm.",
+        "Ein Glas ging mit der Post an Gisela. Sie schrieb zurück: „Weniger Zucker, mehr Geduld.“ Das hängt jetzt gerahmt in der Küche. Walter gießt ihre Rosen. Sie seien in diesem Jahr besonders pflegeleicht, sagt er. Mehr sagt er dazu nicht."
+      ],
+      "satz": "Die Redaktion bleibt geheim. Swantje bestreitet alles."
+    },
+    {
+      "pfad": "jutta",
+      "art": "protokoll",
+      "datum": "Mitgliederversammlung im September",
+      "titel": "Protokoll der Wahl",
+      "zeilen": [
+        "Punkt eins: Wahl des Vorsitzes. Die Wahlzettel hatte Siegfried Halm noch selbst gedruckt. Es stand nur ein Name darauf: Jutta Pfennig. Rüdiger fragte, ob man jemanden wählen dürfe, der im Gefängnis sitzt. In der Satzung steht nichts dagegen. Halm hatte an alles gedacht, nur daran nicht.",
+        "Punkt zwei: Jutta wurde einstimmig gewählt. Es gab langen Beifall und danach eine sehr lange Pause. Per Brief teilt sie mit, dass sie die Wahl nicht annimmt. Sie schreibt: „Er hätte es mir nur sagen müssen. Ich hätte nur fragen müssen.“ Der Stuhl bleibt bis zum Frühling leer.",
+        "Punkt drei: Kasse. Jutta hat die Bücher in ihrer Zelle noch einmal geprüft. Es fehlen zwei Cent. Sie hat sie beigelegt."
+      ],
+      "satz": "Punkt vier: Das Schwimmbecken unter der blauen Plane ist ab sofort für alle geöffnet. Protokoll: Swantje Federsen."
+    },
+    {
+      "pfad": "ruediger",
+      "art": "postkarte",
+      "datum": "Postkarte aus dem Stadtpark, im Oktober",
+      "titel": "Neues von Heinz",
+      "zeilen": [
+        "Lieber Rüdiger! Heinz geht es gut. Er wohnt im hinteren Teich, gleich neben der Trauerweide. Am Anfang haben wir ihn gar nicht erkannt. Er hat zwei Kilo zugenommen. Halm muss sehr viel Brot gebracht haben.",
+        "Jetzt bringe ich es ihm, jeden Sonntag um zehn. Ich habe Heinz auch erzählt, was passiert ist. Er hat den Mund auf- und wieder zugemacht. Ich finde, das trifft es ganz gut.",
+        "Im Verein haben wir abgestimmt. Du darfst in deiner Laube wohnen, wenn du zurückkommst, auch im Winter. Hannes baut dir eine Dusche ein. Den Teich habe ich ausgegraben und abgedichtet. Er ist noch leer. Das ist deine Aufgabe und nicht meine."
+      ],
+      "satz": "Dein Tarek. Auf dem Bild ist der Teich. Der helle Fleck links ist Heinz. Oder ein Blatt."
+    },
+    {
+      "pfad": "hannes",
+      "art": "rezept",
+      "datum": "Zettel am Imbiss „Zum grünen Heft“",
+      "titel": "Suppe nach Hannes",
+      "zeilen": [
+        "Für zwölf Personen, auch wenn nur drei kommen. Zwiebeln langsam anbraten, viel langsamer als gedacht. Kurkuma dazu. Danach sind die Finger drei Tage lang gelb. Das gehört so.",
+        "Rühren. Nicht weggehen, auch nicht kurz, auch nicht wegen Thymian. Wer weggeht, dem brennt etwas an, und das bekommt man nie wieder aus dem Topf. Hannes hat diesen Satz zweimal unterstrichen. Er kocht jetzt für dreihundert Leute und geht nie vom Herd weg.",
+        "Den Imbiss hat Halm bezahlt, die Miete für ein ganzes Jahr. Hilde und Jutta machen ihn jeden Samstag auf. Am Eingang hängt der Brief, alle drei Seiten. „Es ist die beste Suppe der Stadt“, steht darin. Die Leute lesen das, und dann stellen sie sich an."
+      ],
+      "satz": "Der Teller am Fenster ist reserviert. Dort sitzt niemand. Er wird trotzdem jeden Samstag gefüllt."
+    }
+  ]
+}

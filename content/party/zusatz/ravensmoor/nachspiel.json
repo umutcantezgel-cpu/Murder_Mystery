@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "ravensmoor",
+  "wahrheiten": [
+    {
+      "pfad": "witwe",
+      "art": "brief",
+      "datum": "Ravensmoor, am 6. Dezember 1891",
+      "titel": "Ein Brief von Tilly",
+      "zeilen": [
+        "Liebe Detektei! Sie haben gefragt, wie es uns geht. Das Haus ist still, seit Lady Constance fort ist. Ich lüfte jeden Morgen ihr Zimmer, und trotzdem riecht es dort nach Veilchen.",
+        "Mr Crane hat hinter den Vorräten im Keller ein Testament gefunden. Ravensmoor gehört jetzt Pell. Er hat das Blatt dreimal gelesen und danach das Silber geputzt. Dann hat er uns gefragt, ob wir bleiben möchten. Gefragt! Mrs Hobbs musste sich setzen.",
+        "Gestern kam ein Paket aus dem Gefängnis. Darin lag ein Notenblatt. Die Lady singt dort wieder, jeden Sonntag, unter ihrem alten Künstlernamen. Der Beifall sei besser als in London, schreibt sie. Es könne ja niemand vor dem Ende gehen."
+      ],
+      "satz": "Ihre Tilly. Die Standuhr geht übrigens wieder richtig. Ihr war nur ein Ring im Weg."
+    },
+    {
+      "pfad": "butler",
+      "art": "zeitung",
+      "datum": "Moorland-Bote, 14. November 1891",
+      "titel": "Der Erbe von Ravensmoor sitzt hinter Gittern",
+      "zeilen": [
+        "Im Keller von Ravensmoor hat der Anwalt Mr Crane den wahren letzten Willen von Lord Edmund gefunden. Er lag hinter den Vorräten, zwischen Pflaumenmus und sauren Gurken. Das ganze Haus sollte an den Butler Pell gehen. Lord Edmund nennt ihn darin zum ersten Mal seinen Sohn.",
+        "Pell hätte nur bis zum Morgen warten müssen. Als man ihm das Blatt im Gefängnis vorlas, bat er um einen Augenblick. Dann strich er die Tischdecke glatt. Es gab dort gar keine Tischdecke.",
+        "Nun wird auf Ravensmoor ein neuer Butler gesucht. Bisher hat sich niemand beworben. Der Gärtner Silas bringt jeden Monat Rosen ins Gefängnis. Die beiden sitzen eine Stunde lang zusammen und sagen kein Wort. Das hätten sie immer so gemacht, sagt Silas."
+      ],
+      "satz": "Die Rosen stehen in einem polierten Becher."
+    },
+    {
+      "pfad": "aerztin",
+      "art": "brief",
+      "datum": "Aus dem Dorf am Moor, am 2. Dezember 1891",
+      "titel": "Wir wussten es",
+      "zeilen": [
+        "Man erzählt uns, Doktor Marsh habe nie ein Diplom gehabt. Es habe ihrem Bruder gehört. Dazu möchten wir etwas sagen, denn uns hat niemand gefragt.",
+        "Wir wussten es. Der Bruder war einmal hier zu Besuch, und er konnte kein Pflaster gerade kleben. Seine Schwester konnte es. Einundvierzig Kinder hat sie auf die Welt geholt, bei jedem Wetter. Lord Edmund hätte sein Geheimnis am Morgen verkündet, und das ganze Dorf hätte mit den Schultern gezuckt.",
+        "Das ist das Traurige daran. Sie hat für ein Geheimnis getötet, das keines mehr war. Ihr Chemiekasten steht jetzt in der Schule. Die Gebrauchsanweisung ist sehr streng, und alle halten sich daran."
+      ],
+      "satz": "Unterschrieben haben hundertzwölf Leute. Die ganz Kleinen mit dem Daumen."
+    },
+    {
+      "pfad": "neffe",
+      "art": "brief",
+      "datum": "Aus dem Gefängnis, im Januar 1892",
+      "titel": "Patience",
+      "zeilen": [
+        "Man hat mir Karten erlaubt. Ich lege jeden Abend Patience, und sie ist noch kein einziges Mal aufgegangen. Der Wärter sagt, es fehle der Herzkönig. Ich finde das passend.",
+        "Crane war hier. Im Keller lag ein Testament, und Pell bekommt alles. Pell! Er ist mein Vetter, und ich habe mein Leben lang nach ihm geklingelt. Er hat meine Schulden bezahlt. Auf der Quittung steht kein einziges böses Wort. Ich habe zweimal nachgesehen.",
+        "Onkel Edmunds goldene Uhr hat er auch zurückgeholt. Er bewahrt sie auf, bis ich wieder herauskomme. Sie gehe ein wenig nach, schreibt er. Das macht nichts. Ich habe es nicht eilig."
+      ],
+      "satz": "Julian Ravensmoor. Es war kein Spiel. Das schreibe ich freiwillig."
+    }
+  ]
+}
