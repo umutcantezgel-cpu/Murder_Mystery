@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart' show FocusNode, KeyEventResult;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../klang/klang.dart';
+import '../party/karten_aktion.dart';
 import '../session/game_session.dart';
 import 'iso_math.dart';
 import 'scene/belebung.dart';
@@ -406,6 +407,20 @@ class MordakteGame extends Game with KeyboardEvents {
     final bild = worldToScreen;
     (String, Offset)? best;
     var bestD = double.infinity;
+    // Wegweiser und Anstecker der Wahl gelten immer, auch in fernen Räumen.
+    for (final z in _wegweiser) {
+      if ((local - z.mitte).distance < 24) return (z.id, z.ort);
+    }
+    if (_scene case final scene?) {
+      for (final w in _wahlOrte(scene)) {
+        final d = (local - _ansteckerMitte(w.spitze)).distance;
+        if (d < 24 && d < bestD) {
+          bestD = d;
+          best = (w.id, w.ort);
+        }
+      }
+      if (best != null) return best;
+    }
     final ext = _ext;
     for (final n in _world?.npcs ?? const <NpcView>[]) {
       if (!n.alive || (ext != null && ext.npcAktion(n.id) == null)) continue;
@@ -463,7 +478,9 @@ class MordakteGame extends Game with KeyboardEvents {
           if (nah && d > Tuning.interactRange * 0.85) continue;
           // Ungern auf einer Person stehen bleiben.
           final belegt = leute.any((l) => dist(mx, my, l.dx, l.dy) < 0.6);
-          kandidaten.add((p, d + dist(mx, my, _px, _py) * 0.05 + (belegt ? 4 : 0)));
+          // Neben einer Person stehen, nicht vor ihr.
+          final davor = nah ? KartenAktion.imWeg(mx - w.dx, my - w.dy) : 0.0;
+          kandidaten.add((p, d + dist(mx, my, _px, _py) * 0.05 + davor + (belegt ? 4 : 0)));
         }
       }
       kandidaten.sort((a, b) => a.$2.compareTo(b.$2));
@@ -2367,32 +2384,53 @@ class MordakteGame extends Game with KeyboardEvents {
 
   bool get _ruhigeZeichen => _fuehrung?.bewegungReduziert == true;
 
+  /// Alles, was zur Wahl steht: Weltpunkt und Spitze des Ansteckers (Szene).
+  Iterable<({String id, ZielArt art, Offset ort, Offset spitze, bool figur})> _wahlOrte(StaticScene scene) sync* {
+    for (final e in (_wahlSzene?.wahl ?? const <String, ZielArt>{}).entries) {
+      if (_tracks['n:${e.key}'] case final tr?) {
+        yield (id: e.key, art: e.value, ort: Offset(tr.x, tr.y), spitze: Iso.toScreen(tr.x, tr.y).translate(0, -67), figur: true);
+      } else if (scene.scenario.hotspotById[e.key] case final h?) {
+        final prop = scene.propAt[Pt(h.x, h.y)]?.prop;
+        final x = h.x + 0.5, y = h.y + 0.5;
+        yield (id: e.key, art: e.value, ort: Offset(x, y), spitze: Iso.toScreen(x, y, prop == null ? 0.2 : PropPainter.topZ(prop) + 0.12), figur: false);
+      }
+    }
+  }
+
+  /// Auch in der Übersicht mindestens 9 Pixel Halbmesser, nah nie riesig.
+  double get _ansteckerMass => ((_zoom * 10).clamp(9.0, 14.0)) / (_zoom * 10);
+
+  /// Mitte eines Ansteckers auf dem Bildschirm.
+  Offset _ansteckerMitte(Offset spitze) => _toView(spitze).translate(0, -16 * _ansteckerMass * _zoom);
+
+  /// Wegweiser am Bildrand aus dem letzten Bild (zum Antippen).
+  final List<({String id, Offset ort, Offset mitte})> _wegweiser = [];
+
+  /// Wegweiser am Bildrand (Tests).
+  @visibleForTesting
+  List<({String id, Offset ort, Offset mitte})> get wegweiser => List.unmodifiable(_wegweiser);
+
   /// Anstecker über allem, was zur Wahl steht, und der Auftritt des Fundes.
   /// Sie liegen über der Dunkelheit und verdecken das nahe Ziel nicht: Dort
   /// steht schon sein Name.
   void _zeichneWahl(Canvas c, StaticScene scene, Rect cull) {
-    final wahl = _wahlSzene?.wahl ?? const <String, ZielArt>{};
-    // Auch in der Übersicht mindestens 9 Pixel Halbmesser, nah nie riesig.
-    final massstab = ((_zoom * 10).clamp(9.0, 14.0)) / (_zoom * 10);
     final nah = target.value?.id;
-    for (final e in wahl.entries) {
-      if (e.key == nah) continue;
-      final auftritt = ((_time - (_wahlSeit[e.key] ?? _time)) / 0.4).clamp(0.0, 1.0);
-      final Offset spitze;
-      if (_tracks['n:${e.key}'] case final tr?) {
-        if (_nebelSicht(tr.x, tr.y) < 0.5) continue;
-        spitze = Iso.toScreen(tr.x, tr.y).translate(0, -67);
-      } else if (scene.scenario.hotspotById[e.key] case final h?) {
-        if (_nebelSicht(h.x + 0.5, h.y + 0.5) < 0.5) continue;
-        // Steht der Detektiv schon da, verdeckt ihn das Zeichen nicht.
-        if (_hasPos && dist(_px, _py, h.x + 0.5, h.y + 0.5) < 1.1) continue;
-        final prop = scene.propAt[Pt(h.x, h.y)]?.prop;
-        spitze = Iso.toScreen(h.x + 0.5, h.y + 0.5, prop == null ? 0.2 : PropPainter.topZ(prop) + 0.12);
-      } else {
-        continue;
-      }
-      if (!cull.inflate(20).contains(spitze)) continue;
-      WahlZeichen.anstecker(c, spitze, _bildFuer(e.value), _time, e.key.hashCode % 13, massstab: massstab, auftritt: _ruhigeZeichen ? 1 : auftritt, ruhig: _ruhigeZeichen);
+    for (final w in _wahlOrte(scene)) {
+      if (w.id == nah || !cull.inflate(20).contains(w.spitze)) continue;
+      // Steht der Detektiv schon da, verdeckt ihn das Zeichen nicht.
+      if (!w.figur && _hasPos && dist(_px, _py, w.ort.dx, w.ort.dy) < 1.1) continue;
+      final auftritt = ((_time - (_wahlSeit[w.id] ?? _time)) / 0.4).clamp(0.0, 1.0);
+      WahlZeichen.anstecker(
+        c,
+        w.spitze,
+        _bildFuer(w.art),
+        _time,
+        w.id.hashCode % 13,
+        massstab: _ansteckerMass,
+        auftritt: _ruhigeZeichen ? 1 : auftritt,
+        deckung: 0.6 + 0.4 * _nebelSicht(w.ort.dx, w.ort.dy),
+        ruhig: _ruhigeZeichen,
+      );
     }
     final a = _ausgang;
     if (a == null || _nebelSicht(a.ort.dx, a.ort.dy) < 0.5) return;
@@ -2402,6 +2440,33 @@ class MordakteGame extends Game with KeyboardEvents {
       WahlZeichen.fund(c, a.person ? o.translate(0, -50) : o, _ausgangT, person: a.person, ruhig: _ruhigeZeichen);
     } else {
       WahlZeichen.spuk(c, Iso.toScreen(a.ort.dx, a.ort.dy, 0.5), _ausgangT, ruhig: _ruhigeZeichen);
+    }
+  }
+
+  /// Was zur Wahl steht, aber nicht im freien Bildteil liegt, bekommt einen
+  /// Wegweiser am Rand.
+  void _zeichneWegweiser(Canvas c, StaticScene scene) {
+    _wegweiser.clear();
+    if (_fuehrung?.eingabeGesperrt == true || !_hasPos || _ext?.kamera != null || _intro >= 0) return;
+    final frei = _freierBereich();
+    // Unten bleibt Platz für Joystick und Aktionsknopf.
+    final rand = Rect.fromLTRB(frei.left + 20, frei.top + 22, frei.right - 20, frei.bottom - 74);
+    if (rand.width < 80 || rand.height < 60) return;
+    final mitte = rand.center;
+    for (final w in _wahlOrte(scene)) {
+      final p = _ansteckerMitte(w.spitze);
+      if (frei.contains(p) || w.id == target.value?.id) continue;
+      final d = p - mitte;
+      final k = math.min(rand.width / 2 / math.max(d.dx.abs(), 1e-3), rand.height / 2 / math.max(d.dy.abs(), 1e-3));
+      var o = mitte + d * math.min(1, k);
+      // Liegen zwei übereinander, rückt der zweite am Rand entlang.
+      for (var i = 0; i < 4 && _wegweiser.any((z) => (z.mitte - o).distance < 30); i++) {
+        o = (o.dx - rand.left).abs() < 1 || (o.dx - rand.right).abs() < 1
+            ? Offset(o.dx, o.dy + (o.dy > mitte.dy ? -31 : 31))
+            : Offset(o.dx + (o.dx > mitte.dx ? -31 : 31), o.dy);
+      }
+      WahlZeichen.wegweiser(c, o, (p - o).direction, _bildFuer(w.art), _time + w.id.hashCode % 5, ruhig: _ruhigeZeichen);
+      _wegweiser.add((id: w.id, ort: w.ort, mitte: o));
     }
   }
 
@@ -2773,7 +2838,7 @@ class MordakteGame extends Game with KeyboardEvents {
     // Wer zur Wahl steht, steht in einem goldenen Kreis.
     for (final id in _wahlSzene?.wahl.keys ?? const <String>[]) {
       final tr = _tracks['n:$id'];
-      if (tr == null || !cull.contains(Iso.toScreen(tr.x, tr.y))) continue;
+      if (tr == null || !cull.contains(Iso.toScreen(tr.x, tr.y)) || _nebelSicht(tr.x, tr.y) < 0.5) continue;
       WahlZeichen.standkreis(c, tr.x, tr.y, _time, id.hashCode % 13, ruhig: _ruhigeZeichen);
     }
     // Opfer
@@ -3594,6 +3659,7 @@ class MordakteGame extends Game with KeyboardEvents {
         dt: _lastDt,
       );
     }
+    _zeichneWegweiser(c, scene);
     // Zielbeschriftung
     if (tg != null && targetAnchor != null) m.targetLabel(c, targetAnchor, tg.name, 1, bild: _zielBild(tg));
   }

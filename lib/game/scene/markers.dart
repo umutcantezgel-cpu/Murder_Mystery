@@ -27,6 +27,7 @@ class TextCache {
       text: TextSpan(
         text: text,
         style: TextStyle(
+          fontFamily: 'Inter',
           fontSize: size,
           color: color,
           fontWeight: weight,

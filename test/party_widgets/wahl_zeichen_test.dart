@@ -1,9 +1,14 @@
 // Zeichen der laufenden Wahl auf der Karte: Personen und Orte der Entscheidung
 // tragen einen Anstecker, ein gelesener Fund und Pech melden je genau einen
 // Ausgang, und nichts davon hängt vom Täter-Pfad ab.
+import 'dart:ui' show Canvas, PictureRecorder, Rect;
+
+import 'package:flame/game.dart' show Vector2;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/game/scene/wahl_zeichen.dart';
 import 'package:mordakte/party/karte_session.dart';
+import 'package:mordakte/party/karten_aktion.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
@@ -78,5 +83,41 @@ void main() {
       expect((nachher[i] - vorher[i]).distance, lessThan(1e-9));
     }
     expect(WahlZeichen.spurPunkte(const Offset(1, 1), const []), isEmpty);
+  });
+
+  test('Was nicht im Bild ist, bekommt einen Wegweiser, und Antippen führt hin', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final s = PartySitzung(akteDaten('ravensmoor'), wuerfel: const FesterWuerfel.neutral());
+    s.einrichten(rollen: 6, detektiv: 'w', code: FallCode.fuerPfad(s.kanon.pfade.first, s.kanon.pfade).code);
+    spieleBis(s, PartyPhase.entscheidungen, runde: 3);
+    final k = PartyKartenSession(s);
+    addTearDown(k.dispose);
+    // Ein kleines Hochformat: Vom Salon aus liegen Ziele außerhalb.
+    final game = MordakteGame(session: k)..onGameResize(Vector2(320, 480));
+    addTearDown(game.dispose);
+    for (var i = 0; i < 3; i++) {
+      game.update(1 / 60);
+    }
+    game.stick = const Offset(0.001, 0.06);
+    game.update(1 / 60);
+    game.stick = Offset.zero;
+    final bild = PictureRecorder();
+    game.render(Canvas(bild));
+    bild.endRecording().dispose();
+    expect(game.wegweiser, isNotEmpty);
+    for (final w in game.wegweiser) {
+      expect(k.wahl.keys, contains(w.id));
+      expect(const Rect.fromLTWH(0, 0, 320, 480).contains(w.mitte), isTrue);
+    }
+    final ziel = game.wegweiser.first;
+    expect(game.tippen(ziel.mitte), isTrue);
+    final ende = game.tippWeg!.last;
+    expect((ende - ziel.ort).distance, lessThan(Tuning.interactRange), reason: 'Der Weg endet in Reichweite des Ziels');
+  });
+
+  test('Der Detektiv steht neben dem Ziel, nicht davor', () {
+    expect(KartenAktion.imWeg(1, 1), greaterThan(KartenAktion.imWeg(1, 0)));
+    expect(KartenAktion.imWeg(-1, -1), greaterThan(KartenAktion.imWeg(1, -1)));
+    expect(KartenAktion.imWeg(0, 1), 0);
   });
 }

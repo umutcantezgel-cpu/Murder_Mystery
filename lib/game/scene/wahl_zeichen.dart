@@ -53,14 +53,23 @@ abstract final class WahlZeichen {
 
   /// Anstecker mit der Spitze bei [spitze]. [massstab] hält ihn auch weit
   /// herausgezoomt lesbar, [auftritt] (0..1) lässt ihn aufspringen.
-  static void anstecker(Canvas c, Offset spitze, Handlungsbild bild, double t, int same, {double massstab = 1, double auftritt = 1, bool ruhig = false}) {
-    if (auftritt <= 0) return;
+  static void anstecker(Canvas c, Offset spitze, Handlungsbild bild, double t, int same, {double massstab = 1, double auftritt = 1, double deckung = 1, bool ruhig = false}) {
+    if (auftritt <= 0 || deckung <= 0.02) return;
     final heben = ruhig ? 0.0 : math.sin(t * 2.1 + same) * 1.6;
     final puls = ruhig ? 0.5 : 0.5 + 0.5 * math.sin(t * 2.6 + same * 0.8);
     c.save();
     c.translate(spitze.dx, spitze.dy + heben);
     c.scale(massstab * _federn(auftritt));
     const mitte = Offset(0, -16);
+    // Im Dunst eines fernen Raums steht das Zeichen blass und ohne Schein.
+    if (deckung < 0.99) {
+      c.saveLayer(const Rect.fromLTRB(-14, -30, 14, 4), Paint()..color = Color.fromRGBO(0, 0, 0, deckung));
+      _scheibe(c, mitte, 10, spitz: true);
+      handlungsbild(c, mitte, bild, _goldHell);
+      c.restore();
+      c.restore();
+      return;
+    }
     final schein = 19.0 + 3 * puls;
     c.drawCircle(
       mitte,
@@ -82,6 +91,26 @@ abstract final class WahlZeichen {
       c.restore();
     }
     c.restore();
+  }
+
+  /// Wegweiser am Bildrand (Bildschirmpixel): Das Ziel liegt außerhalb des
+  /// Bildes in Richtung [winkel].
+  static void wegweiser(Canvas c, Offset m, double winkel, Handlungsbild bild, double t, {bool ruhig = false}) {
+    final stoss = ruhig ? 0.0 : (0.5 + 0.5 * math.sin(t * 3.4)) * 2.4;
+    c.save();
+    c.translate(m.dx, m.dy);
+    c.rotate(winkel);
+    final pfeil = Path()
+      ..moveTo(15 + stoss, -6)
+      ..lineTo(22.5 + stoss, 0)
+      ..lineTo(15 + stoss, 6)
+      ..quadraticBezierTo(17 + stoss, 0, 15 + stoss, -6)
+      ..close();
+    c.drawPath(pfeil, Paint()..color = const Color(0xB30E0A12)..style = PaintingStyle.stroke..strokeWidth = 3..strokeJoin = StrokeJoin.round);
+    c.drawPath(pfeil, Paint()..color = _gold);
+    c.restore();
+    _scheibe(c, m, 12);
+    handlungsbild(c, m, bild, _goldHell, groesse: 1.1);
   }
 
   /// Dunkle Scheibe mit goldenem Rand, auf Wunsch mit Spitze nach unten.
@@ -106,6 +135,32 @@ abstract final class WahlZeichen {
         ..strokeJoin = StrokeJoin.round,
     );
     c.drawArc(Rect.fromCircle(center: m, radius: r - 2.4), 3.5, 1.1, false, Paint()..color = const Color(0x40FFFFFF)..style = PaintingStyle.stroke..strokeWidth = 1.1..strokeCap = StrokeCap.round);
+  }
+
+  /// Großer Knopf im Stil der Anstecker; ohne [akzent] ruht er (graues Glas).
+  static void knopf(Canvas c, Offset m, double r, {Color? akzent}) {
+    final kreis = Rect.fromCircle(center: m, radius: r);
+    c.drawCircle(m.translate(0, 2.5), r, Paint()..color = const Color(0x70000000));
+    if (akzent == null) {
+      c.drawCircle(m, r, Paint()..color = const Color(0xB3161219));
+      c.drawCircle(m, r - 1, Paint()..color = const Color(0x40FFFFFF)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+      return;
+    }
+    c.drawCircle(
+      m,
+      r,
+      Paint()..shader = Gradient.radial(m.translate(-r * 0.25, -r * 0.4), r * 1.35, [mix(_tinteOben, akzent, 0.3), _tinteUnten]),
+    );
+    c.drawCircle(
+      m,
+      r - 1.5,
+      Paint()
+        ..shader = Gradient.linear(kreis.topLeft, kreis.bottomRight, const [_goldHell, _gold, _goldTief], const [0, 0.45, 1])
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3,
+    );
+    c.drawCircle(m, r - 5.5, Paint()..color = withAlpha(_gold, 0.28)..style = PaintingStyle.stroke..strokeWidth = 1);
+    c.drawArc(Rect.fromCircle(center: m, radius: r - 8.5), 3.55, 1.0, false, Paint()..color = const Color(0x4DFFFFFF)..style = PaintingStyle.stroke..strokeWidth = 2..strokeCap = StrokeCap.round);
   }
 
   /// Sprechblase oder Lupe um [m], rund 11 Pixel groß.
