@@ -214,8 +214,21 @@ class _Wand extends StatelessWidget {
                     if (akteGeloest(staende[a.id]))
                       Positioned(
                         right: -6,
-                        bottom: breite * 0.24,
-                        child: MStempel(text: l.verdict_stamp_solid, farbe: const Color(0xFF2F6B37), groesse: breite * 0.085, winkel: -0.18),
+                        bottom: breite * 0.2,
+                        child: Transform.rotate(
+                          angle: -0.12,
+                          // Ein Etikett: Auf dem dunklen Foto wäre der Stempel nicht zu lesen.
+                          child: DecoratedBox(
+                            decoration: const BoxDecoration(
+                              color: MRoh.papier,
+                              boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 4, offset: Offset(1, 3))],
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(5),
+                              child: AkteStempel(stand: staende[a.id], groesse: breite * 0.075, winkel: 0),
+                            ),
+                          ),
+                        ),
                       ),
                   ],
                 ),

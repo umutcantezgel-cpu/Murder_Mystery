@@ -8961,6 +8961,12 @@ abstract class L {
   /// **'Protokoll zeigen'**
   String get protokoll_zeigen;
 
+  /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
+  String detektei_akte_stand(int abende, int punkte);
+
   /// Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter
   ///
   /// In de, this message translates to:

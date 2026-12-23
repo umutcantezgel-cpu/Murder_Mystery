@@ -5187,6 +5187,17 @@ class LDe extends L {
   String get protokoll_zeigen => 'Protokoll zeigen';
 
   @override
+  String detektei_akte_stand(int abende, int punkte) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: 'am besten $punkte von 9',
+      one: '$punkte von 9 Punkten',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get titel_taste => 'Drück eine Taste';
 
   @override

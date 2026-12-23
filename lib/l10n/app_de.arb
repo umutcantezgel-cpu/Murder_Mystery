@@ -4515,6 +4515,18 @@
   "fehler_blatt": "Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.",
   "protokoll_text": "Klappt etwas nicht? Das Fehlerprotokoll hilft bei der Suche. Es bleibt auf diesem Rechner, bis du es jemandem schickst.",
   "protokoll_zeigen": "Protokoll zeigen",
+  "detektei_akte_stand": "{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}",
+  "@detektei_akte_stand": {
+    "description": "Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte",
+    "placeholders": {
+      "abende": {
+        "type": "int"
+      },
+      "punkte": {
+        "type": "int"
+      }
+    }
+  },
   "titel_taste": "Drück eine Taste",
   "@titel_taste": {
     "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
