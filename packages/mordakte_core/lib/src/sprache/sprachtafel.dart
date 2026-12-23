@@ -45,6 +45,10 @@ class Sprachtafel {
   /// Name der Tafel mit den Texten aller Akten.
   static const gemeinsam = 'gemeinsam';
 
+  /// Neben dem übersetzten `name` eines Möbels steht hier sein deutscher Name:
+  /// Aus ihm liest die Szene, wie das Möbel aussieht.
+  static const urname = 'name@de';
+
   final Map<String, String> texte;
   const Sprachtafel(this.texte);
 
@@ -61,7 +65,10 @@ class Sprachtafel {
 
   Object? _wert(Object? wert, String feld, Set<String> felder) => switch (wert) {
         final String s => felder.contains(feld) ? texte[s] ?? s : s,
-        final Map<Object?, Object?> m => <String, Object?>{for (final e in m.entries) e.key as String: _wert(e.value, e.key as String, felder)},
+        final Map<Object?, Object?> m => <String, Object?>{
+            for (final e in m.entries) e.key as String: _wert(e.value, e.key as String, felder),
+            if (m['typ'] is String && m['name'] is String && felder.contains('name')) urname: m['name'],
+          },
         final List<Object?> l => <Object?>[for (final w in l) _wert(w, feld, felder)],
         _ => wert,
       };

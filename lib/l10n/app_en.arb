@@ -539,6 +539,8 @@
   "detektei_personen": "{min} to {max} people",
   "detektei_ton_spuk": "Spooky",
   "detektei_ton_noir": "Noir",
+  "detektei_ton_humor": "Comedy",
+  "detektei_ton_abenteuer": "Adventure",
   "detektei_sammlung": "Collection",
   "detektei_sammlung_hinweis": "The character cards",
   "detektei_profil": "Profile",

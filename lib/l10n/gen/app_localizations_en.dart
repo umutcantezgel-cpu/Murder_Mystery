@@ -1892,6 +1892,12 @@ class LEn extends L {
   String get detektei_ton_noir => 'Noir';
 
   @override
+  String get detektei_ton_humor => 'Comedy';
+
+  @override
+  String get detektei_ton_abenteuer => 'Adventure';
+
+  @override
   String get detektei_sammlung => 'Collection';
 
   @override

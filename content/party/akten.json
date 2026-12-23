@@ -75,7 +75,7 @@
       "id": "abendfrieden",
       "titel": "Mord im Abendfrieden",
       "untertitel": "Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran.",
-      "ton": "Humor",
+      "ton": "humor",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
@@ -90,7 +90,7 @@
       "id": "siegel",
       "titel": "Das rote Siegel",
       "untertitel": "Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor.",
-      "ton": "Abenteuer",
+      "ton": "abenteuer",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [

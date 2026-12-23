@@ -1904,6 +1904,12 @@ class LDe extends L {
   String get detektei_ton_noir => 'Noir';
 
   @override
+  String get detektei_ton_humor => 'Humor';
+
+  @override
+  String get detektei_ton_abenteuer => 'Abenteuer';
+
+  @override
   String get detektei_sammlung => 'Sammlung';
 
   @override

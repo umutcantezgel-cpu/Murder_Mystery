@@ -3337,6 +3337,18 @@ abstract class L {
   /// **'Noir'**
   String get detektei_ton_noir;
 
+  /// No description provided for @detektei_ton_humor.
+  ///
+  /// In de, this message translates to:
+  /// **'Humor'**
+  String get detektei_ton_humor;
+
+  /// No description provided for @detektei_ton_abenteuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Abenteuer'**
+  String get detektei_ton_abenteuer;
+
   /// No description provided for @detektei_sammlung.
   ///
   /// In de, this message translates to:

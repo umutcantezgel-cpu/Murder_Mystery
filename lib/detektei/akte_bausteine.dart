@@ -13,6 +13,8 @@ import 'schreibtisch.dart' show GanzeWorte;
 String akteTonText(L l, String ton) => switch (ton) {
       'spuk' => l.detektei_ton_spuk,
       'noir' => l.detektei_ton_noir,
+      'humor' => l.detektei_ton_humor,
+      'abenteuer' => l.detektei_ton_abenteuer,
       _ => ton,
     };
 
