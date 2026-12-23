@@ -76,24 +76,24 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
   j['items'] = <Object>[];
   final vorlageVerdaechtige = [for (final s in (vorlage['suspects'] as List)) s as Map<String, dynamic>];
   final figuren = _kartenFiguren(kanon);
+  final plaetze = _vorlagenPlaetze(figuren, vorlage);
   final suspects = <Map<String, dynamic>>[];
   for (var i = 0; i < figuren.length; i++) {
     final f = figuren[i];
     final ort = g.orte[f['ermittlungsOrt'] as String]!;
-    // Die ersten Plätze übernehmen Kennungen der Vorlage, damit deren Querverweise gültig bleiben.
-    final idVorlage = i < vorlageVerdaechtige.length ? vorlageVerdaechtige[i]['id'] as String : null;
+    final ausVorlage = plaetze[i] == null ? null : vorlageVerdaechtige[plaetze[i]!];
     suspects.add({
-      'id': idVorlage ?? f['id'],
+      'id': ausVorlage?['id'] ?? f['id'],
       'name': {'de': f['name']},
       'role': {'de': f['roleTitle']},
       'bio': {'de': f['motiveAndConflict'] ?? ''},
       'look': renderLook(f),
       'x': ort.x.floor(),
       'y': ort.y.floor(),
-      'traits': idVorlage != null ? vorlageVerdaechtige[i]['traits'] : <String, String>{},
+      'traits': ausVorlage?['traits'] ?? <String, String>{},
       'candidate': f['isPotentialKiller'] == true,
-      'motives': idVorlage != null ? vorlageVerdaechtige[i]['motives'] : <String>[],
-      'weapons': idVorlage != null ? (vorlageVerdaechtige[i]['weapons'] ?? <String>[]) : <String>[],
+      'motives': ausVorlage?['motives'] ?? <String>[],
+      'weapons': ausVorlage?['weapons'] ?? <String>[],
       'witness': true,
       'lines': <String, Object>{},
     });
@@ -175,12 +175,26 @@ List<Map<String, Object?>> _kartenFiguren(Kanon kanon) => [
       ...kanon.figuren,
     ];
 
-/// Renderer-Kennung je Kanon-Person (Opfer und Rollen). Die ersten Plätze
-/// tragen Kennungen der Vorlage (siehe [partySzenarioJson]).
+/// Welchen Verdächtigen der Vorlage jede Figur vertritt (`null`: keinen).
+/// Alle Kennungen der Vorlage bleiben vergeben, damit deren Querverweise
+/// gültig sind. Heißt eine Figur wie jemand aus der Vorlage, behält sie ihren
+/// Platz; sonst trügen zwei Figuren dieselbe Kennung und stünden auf der Karte
+/// an derselben Stelle. Die übrigen Plätze gehen der Reihe nach an die ersten
+/// Figuren.
+List<int?> _vorlagenPlaetze(List<Map<String, Object?>> figuren, Map<String, dynamic> vorlage) {
+  final v = [for (final s in (vorlage['suspects'] as List)) (s as Map)['id'] as String];
+  final eigen = [for (final f in figuren) v.indexOf(f['id'] as String)];
+  final frei = [for (var i = 0; i < v.length; i++) if (!eigen.contains(i)) i].iterator;
+  return [for (final e in eigen) e >= 0 ? e : frei.moveNext() ? frei.current : null];
+}
+
+/// Renderer-Kennung je Kanon-Person (Opfer und Rollen), eindeutig; einige
+/// tragen Kennungen der Vorlage (siehe [_vorlagenPlaetze]).
 Map<String, String> partyNpcKennungen(Kanon kanon, Map<String, dynamic> vorlage) {
   final v = [for (final s in (vorlage['suspects'] as List)) (s as Map)['id'] as String];
   final figuren = _kartenFiguren(kanon);
-  return {for (var i = 0; i < figuren.length; i++) figuren[i]['id'] as String: i < v.length ? v[i] : figuren[i]['id'] as String};
+  final plaetze = _vorlagenPlaetze(figuren, vorlage);
+  return {for (final (i, f) in figuren.indexed) f['id'] as String: plaetze[i] == null ? f['id'] as String : v[plaetze[i]!]};
 }
 
 /// Renderer-Aussehen einer Figur aus den Kanon-Feldern (`look`), mit

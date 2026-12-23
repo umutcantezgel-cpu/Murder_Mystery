@@ -1154,7 +1154,8 @@ class MordakteGame extends Game with KeyboardEvents {
       _walk += dist(_px, _py, me.x, me.y) * 7.5;
       _px = _sentX = me.x;
       _py = _sentY = me.y;
-      _pf = _sentF = me.facing;
+      _sentF = me.facing;
+      _pf = _lerpAngle(_pf, me.facing, math.min(1.0, dt * 14));
       _moveAmt = me.moving && _fuehrung?.bewegungReduziert != true ? 1 : 0;
       _following = false;
       _farTimer = _idleT = _followT = 0;
@@ -2410,20 +2411,27 @@ class MordakteGame extends Game with KeyboardEvents {
     Taetigkeit.verschraenkt,
   ];
 
-  /// Tätigkeit, Einblendung (0..1) und Zeit seit Beginn. Wer gerade befragt
-  /// wird oder wem der Detektiv nahe kommt, hält inne und schaut auf.
-  (Taetigkeit, double, double) _npcTaetigkeit(String id, double x, double y, double move) {
-    if (move > 0.1) return (Taetigkeit.keine, 0, 0);
+  /// Tätigkeit, Einblendung (0..1), Zeit seit Beginn und wie sehr die Figur
+  /// gerade redet (0..1). Wer befragt wird, antwortet; wem der Detektiv nahe
+  /// kommt, der hält inne und schaut auf.
+  (Taetigkeit, double, double, double) _npcTaetigkeit(String id, double x, double y, double move) {
+    if (move > 0.1) return (Taetigkeit.keine, 0, 0, 0);
     final gespraech = session is SzenenGespraech ? (session as SzenenGespraech).gespraechsGeste : null;
     if (gespraech != null && gespraech.npc == id) return _gespraechsTaetigkeit(id, gespraech.geste);
     final ziel = _fuehrung?.handlungsZiel;
-    if (ziel != null && (ziel.dx - x).abs() + (ziel.dy - y).abs() < 1.2) return (Taetigkeit.keine, 0, 0);
+    if (ziel != null && (ziel.dx - x).abs() + (ziel.dy - y).abs() < 1.2) {
+      if (_fuehrung?.figurenPose != SzenenPose.befragen) return (Taetigkeit.keine, 0, 0, 0);
+      // Frage und Antwort wechseln sich ab.
+      final k = _time % 3.4;
+      final grad = k < 0.8 ? 0.0 : math.min(1.0, math.min(k - 0.8, 3.4 - k) / 0.35);
+      return (Taetigkeit.reden, grad, _time, grad);
+    }
     var nah = 1.0;
     if (_hasPos) {
       final d = math.sqrt((x - _px) * (x - _px) + (y - _py) * (y - _py));
       nah = ((d - 1.6) / 0.8).clamp(0.0, 1.0);
     }
-    if (_gruppen.plausch(id, _time) case (final tat, final grad, final tz)) return (tat, grad * nah, tz);
+    if (_gruppen.plausch(id, _time) case (final tat, final grad, final tz)) return (tat, grad * nah, tz, 0);
     final s = fnv32(id);
     final lang = 8.0 + s % 5;
     final t = _time + (s % 17);
@@ -2431,24 +2439,38 @@ class MordakteGame extends Game with KeyboardEvents {
     final tat = _taetigkeiten[fnv32('$id:$k') % _taetigkeiten.length];
     final tz = t - k * lang;
     final rein = math.min(1.0, math.min(tz, lang - tz) / 0.7);
-    return (tat, rein * rein * (3 - 2 * rein) * nah, tz);
+    return (tat, rein * rein * (3 - 2 * rein) * nah, tz, 0);
   }
 
   /// Seit wann (Spielzeit) eine Figur ihre aktuelle Gesprächsgeste zeigt.
   final Map<String, (SzenenGeste, double)> _gesteSeit = {};
 
+  /// Zeile, an der die befragte Figur gerade spricht, und seit wann.
+  (String, double) _zeileSeit = ('', 0);
+
   /// Geste der aktuellen Gesprächszeile, ab ihrem Wechsel sanft eingeblendet.
-  (Taetigkeit, double, double) _gespraechsTaetigkeit(String id, SzenenGeste geste) {
+  /// Solange sie spricht, bewegt sich der Mund, wer nichts verbirgt, redet mit
+  /// den Händen.
+  (Taetigkeit, double, double, double) _gespraechsTaetigkeit(String id, SzenenGeste geste) {
+    final rede = (session as SzenenGespraech).gespraechsRede;
+    var spricht = 0.0;
+    if (rede != null) {
+      final zeile = '$id:${rede.zeile}';
+      if (_zeileSeit.$1 != zeile) _zeileSeit = (zeile, _time);
+      final t = _time - _zeileSeit.$2;
+      spricht = math.min(t / 0.25, (rede.dauer - t) / 0.4).clamp(0.0, 1.0);
+      if (geste == SzenenGeste.zuhoeren && spricht > 0) return (Taetigkeit.reden, spricht, t, spricht);
+    }
     final alt = _gesteSeit[id];
     if (alt == null || alt.$1 != geste) _gesteSeit[id] = (geste, _time);
     final tz = _time - _gesteSeit[id]!.$2;
     final tat = switch (geste) {
       SzenenGeste.abwehr => Taetigkeit.verschraenkt,
       SzenenGeste.nachdenken => Taetigkeit.umsehen,
-      SzenenGeste.zuhoeren => Taetigkeit.keine,
+      SzenenGeste.zuhoeren => Taetigkeit.zuhoeren,
     };
     final rein = math.min(1.0, tz / 0.45);
-    return (tat, rein * rein * (3 - 2 * rein), tz);
+    return (tat, rein * rein * (3 - 2 * rein), tz, spricht);
   }
 
   /// Sichtbarkeit je Raum (0 schwarz … 1 sichtbar) mit radialem Aufblenden.
@@ -2923,7 +2945,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (_nebelSicht(tr.x, tr.y) < 0.02) continue;
       final look = sus != null ? FigureLook.fromLook(sus.look) : FigureLook.fromLook(const LookDef());
       final ruhe = _ext?.ruheAnimation == true && tr.move < 0.3 ? _time * (1.1 + (n.id.hashCode % 7) * 0.08) + n.id.hashCode % 13 : 0.0;
-      final (tat, grad, tz) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
+      final (tat, grad, tz, rede) = ruhe == 0 ? (Taetigkeit.keine, 0.0, 0.0, 0.0) : _npcTaetigkeit(n.id, tr.x, tr.y, tr.move);
       final blick = tat == Taetigkeit.umsehen ? tr.facing + math.sin(tz * 0.6) * 0.7 * grad : tr.facing;
       _merkeSchatten(scene, 'n:${n.id}', tr.x, tr.y, look, blick);
       items.add((
@@ -2931,7 +2953,7 @@ class MordakteGame extends Game with KeyboardEvents {
         rang: 2,
         feld: figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0),
         malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _fig.standing(c, o, look,
-            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz)),
+            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede)),
       ));
     }
     // Detektive

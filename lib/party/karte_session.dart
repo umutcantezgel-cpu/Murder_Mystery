@@ -115,6 +115,14 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
     return (npc: npc, geste: geste);
   }
 
+  /// Ruhiges Sprechtempo, aber nie länger, als man auf die Antwort wartet.
+  @override
+  ({int zeile, double dauer})? get gespraechsRede {
+    final verlauf = sitzung.gespraech?.verlauf;
+    if (verlauf == null || verlauf.isEmpty) return null;
+    return (zeile: verlauf.length, dauer: (verlauf.last.figur.length * 0.045).clamp(1.2, 6.0));
+  }
+
   @override
   SzenenPose? get figurenPose {
     if (sitzung.gespraech != null) return SzenenPose.befragen;
@@ -247,7 +255,14 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
       (sitzung.karte.ziele[sitzung.zug?.option]?.person == figur || sitzung.gespraech?.gespraech.figur == figur);
 
   @override
-  void vorDemZeigen() => _synchronisiereAktion();
+  void vorDemZeigen() {
+    _synchronisiereAktion();
+    // Im Gespräch sieht der Detektiv die Person an.
+    final ort = _aktion == null ? _gespraechsOrt : null;
+    if (ort != null && (ort.dx - detektivX).abs() + (ort.dy - detektivY).abs() > 0.01) {
+      detektivBlick = math.atan2(ort.dy - detektivY, ort.dx - detektivX);
+    }
+  }
 
   /// Rückblende: die Personen der Tatmatrix zur Uhr des Zeitraffers, sonst
   /// alle an ihren Ermittlungsorten.

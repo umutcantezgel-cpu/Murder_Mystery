@@ -136,6 +136,10 @@ abstract interface class SzenenKlasse {
 abstract interface class SzenenGespraech {
   /// Renderer-Kennung der Figur und Geste der aktuellen Zeile, sonst `null`.
   ({String npc, SzenenGeste geste})? get gespraechsGeste;
+
+  /// Nummer der aktuellen Zeile und wie viele Sekunden die Figur daran
+  /// spricht; `null` ohne Gespräch. Mit jeder neuen Zeile redet sie wieder.
+  ({int zeile, double dauer})? get gespraechsRede;
 }
 
 enum SzenenGeste { zuhoeren, abwehr, nachdenken }

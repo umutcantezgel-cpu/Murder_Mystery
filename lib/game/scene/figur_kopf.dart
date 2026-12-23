@@ -215,7 +215,7 @@ extension _Kopf on FigurRig {
         }
       }
       // Brauen: kräftig, außen schmaler; beim Befragen gehoben.
-      final hoch = p.befragen ? 0.7 : p.taetigkeit == Taetigkeit.reden ? p.grad * (0.35 + 0.35 * math.sin(p.tz * 2.1)) : p.lachen * 0.6;
+      final hoch = p.befragen ? 0.7 : p.redet * (0.35 + 0.35 * math.sin(p.tz * 2.1)) + p.lachen * 0.6;
       final innen = ex >= mitte ? -1.0 : 1.0;
       final by = augenY - (a.weiblich ? 2.95 : 2.6) - hoch;
       c.drawPath(
