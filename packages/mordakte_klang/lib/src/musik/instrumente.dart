@@ -560,6 +560,21 @@ Probe akkordeon(double f0, double dauer, double v, KlangZufall z) {
   return p;
 }
 
+/// Harmonium: schmale, näselnde Zungen, die sich Zeit lassen, und ein Balg,
+/// dem man das Treten anhört.
+Probe harmonium(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List(((dauer + 0.45) * musikRate).ceil());
+  final o = Schwinger(z.naechste()), o2 = Schwinger(z.naechste());
+  final tp = Filter.tief(1000 + 500 * v + 1.6 * f0, q: 0.7), nase = Filter.glocke(1150, 4, q: 1.2), balg = Wanderer(z, 1.6);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, h = weich(s / 0.16) * (s > dauer ? math.exp(-(s - dauer) / 0.09) : 1) * (0.88 + 0.12 * balg.schritt());
+    p[i] = 0.16 * (0.4 + 0.6 * v) * h * nase.schritt(tp.schritt(o.puls(f0, 0.28) + 0.55 * o2.puls(f0 * 1.0028, 0.4)));
+  }
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.003, aus: 0.03);
+  return q;
+}
+
 // --- Einstimmige Linien (gebunden) --------------------------------------------------
 
 /// Ein Ton einer Linie: Beginn und Dauer in Sekunden, Frequenz, Anschlag.
@@ -858,6 +873,40 @@ Probe schere(double f0, double dauer, double v, KlangZufall z) {
   }
   kanten(p, ein: 0.002, aus: 0.03);
   return p;
+}
+
+/// Taste einer Reiseschreibmaschine: Hebel, Type auf Papier, Walze.
+Probe schreibtaste(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List((0.16 * musikRate).round());
+  final typ = Filter.band(3300, q: 0.8), walze = Filter.tief(900);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, x = z.rauschen();
+    p[i] = v * (0.5 * typ.schritt(x) * math.exp(-s / 0.004) + 0.9 * walze.schritt(x) * math.exp(-s / 0.009));
+  }
+  for (final (f, a, t60) in const [(640.0, 0.3, 0.03), (1870.0, 0.22, 0.022), (4100.0, 0.1, 0.014)]) {
+    mode(p, f * (0.97 + 0.06 * z.naechste()), a * v, t60);
+  }
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.0004, aus: 0.02);
+  return q;
+}
+
+/// Die Glocke am Zeilenende und der Wagen, der zurückfährt.
+Probe zeilenende(double f0, double dauer, double v, KlangZufall z) {
+  final p = Float64List((1.1 * musikRate).round());
+  mode(p, 2480, 0.34 * v, 0.7);
+  mode(p, 6120, 0.12 * v, 0.25);
+  final wagen = Filter.band(1500, q: 0.9), ab = (0.34 * musikRate).round(), n = (0.3 * musikRate).round();
+  for (var i = 0; i < n; i++) {
+    final u = i / n;
+    p[ab + i] += 0.24 * v * wagen.schritt(z.rauschen()) * weich(u / 0.3) * (0.6 + 0.4 * math.sin(zweiPi * 64 * i / musikRate));
+  }
+  for (final (f, a, t60) in const [(210.0, 0.4, 0.07), (930.0, 0.2, 0.04)]) {
+    mode(p, f, a * v, t60, ab: ab + n);
+  }
+  final q = Probe.mono(p);
+  kanten(q, ein: 0.0006, aus: 0.05);
+  return q;
 }
 
 /// Weiche große Trommel.

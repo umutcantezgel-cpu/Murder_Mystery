@@ -3885,6 +3885,7 @@ class LDe extends L {
       'regung_geschirr': 'Geschirr klappert',
       'regung_seide': 'Seide raschelt',
       'regung_taste': 'Eine Schreibmaschine klackt',
+      'regung_schere': 'Eine kleine Schere klappt zu',
       'regung_glas': 'Ein Glas wird verschoben',
       'other': '',
     });

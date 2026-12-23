@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/klang/geschichte.dart';
 import 'package:mordakte/klang/klangtext.dart';
 import 'package:mordakte/klang/quellen.dart';
@@ -11,6 +13,12 @@ import 'package:mordakte_core/mordakte_core.dart' show TileGrid;
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei;
 
 import '../party_widgets/hilfe.dart';
+
+/// Liest die Inhalte aus dem Ordner statt aus dem Bündel.
+class _Dateien extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async => ByteData.sublistView(File(key).readAsBytesSync());
+}
 
 void main() {
   test('Zu jeder Szene eines Kapitels gibt es Musik und Atmosphäre, in jeder Akte und ohne', () {
@@ -88,6 +96,10 @@ void main() {
     // Das Museum hat eigene Musik und ein eigenes Verhör. Handys (so zählt der Test) nehmen die der Detektei.
     final m = kapitelKlang('museum', Kapitelszene.erkunden, kapitel: 'geschichte_05');
     expect((m.musik, m.atmosphaere, m.ortGilt), ('detektei', 'atmo_museum', true));
+    // Paris gehört zum Nachtexpress. Um sechs hört es auf zu schneien.
+    Klangbild paris(Set<String> weiss) => kapitelKlang('paris', Kapitelszene.erkunden, kapitel: 'nachtexpress_09', tag: true, wende: wendeOrt('nachtexpress_09', weiss.contains));
+    expect((paris({}).musik, paris({}).atmosphaere), ('nachtexpress', 'atmo_paris'));
+    expect(paris({'ereignis:e_abend'}).atmosphaere, 'atmo_parisabend');
   });
 
   test('Jede Figur verrät sich mit ihrem eigenen Geräusch, und das Herz schlägt erst, wenn es eng wird', () {
@@ -101,6 +113,36 @@ void main() {
     expect(regungVon('jemand'), regungVon('jemand'));
     expect(pulsBei(0.3), isNull);
     expect(pulsBei(1)!.tonhoehe, greaterThan(pulsBei(0.5)!.tonhoehe));
+  });
+
+  test('Auf dem Rechner hat Paris eigene Musik, und jedes Verhör am Ende der Reise auch', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final p = kapitelKlang('paris', Kapitelszene.erkunden, kapitel: 'nachtexpress_09', tag: true);
+    expect((p.musik, p.zweispurig), ('paris', false));
+    for (final MapEntry(key: kapitel, value: musik) in kapitelVerhoer.entries) {
+      final v = kapitelKlang(kapitel.split('_').first, Kapitelszene.verhoer, kapitel: kapitel);
+      expect((v.musik, v.zweispurig), (musik, true));
+      for (final spur in [musik, '${musik}_spannung']) {
+        expect(File('assets/klang/nacht/musik_$spur.ogg').existsSync(), isTrue, reason: spur);
+      }
+    }
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  test('In der Passage hört man Greta hinten tippen, bis man laut vorliest', () async {
+    final b = _Dateien(), v = await Ermittlungen.verzeichnis(b);
+    final karte = TileGrid((await v.lade('nachtexpress_09', mitgenommen: const {}, bundle: b)).daten.szenario.map);
+    double tippt(double x, double y, [Set<String> weiss = const {}]) =>
+        Klangquellen.anStelle(karte, Klangquellen.orte(karte, geraeteStand('nachtexpress_09', weiss.contains)), x, y)['quelle_tippen']?.laut ?? 0;
+    // Mitten in der Passage leise, vor den Kästen laut, gegenüber im Café gar nicht.
+    expect(tippt(20.5, 8.5), inExclusiveRange(0.05, 0.6));
+    expect(tippt(24.5, 3.5), greaterThan(0.7));
+    expect(tippt(24.5, 8.5), greaterThan(tippt(12.5, 8.5)));
+    expect(tippt(6.5, 18.5), lessThan(0.03));
+    expect(tippt(24.5, 3.5, {'ereignis:e_tuer'}), 0);
+    // Jeder Raum der Karte klingt nach sich, die Straße nach dem Ort des Kapitels.
+    expect(karte.map.rooms.map((r) => r.id).toSet().difference(Klangquellen.raumklang.keys.toSet()), {'strasse_paris'});
   });
 
   test('Im dunklen Zug hört man nur Rubys Klavier, und zwar überall', () {

@@ -157,6 +157,12 @@ Museum am Markt, nur PC und Web (`stuecke/museum.dart`): `museum` (Guten Abend,
 Stopfpilz, F-Dur), `verhoer_museum` (Mit Zitrone. Allein., g-Moll, mit zweiter Spur).
 Rubys Lied „Frag mich nicht“ im Nachtexpress ist ebenfalls neu komponiert
 (`rubylied.dart`); das Klavier spielt es als `quelle_klavier*` und `szene_klavier*`.
+Das Ende des Nachtexpress, nur PC und Web (`stuecke/reise.dart`): `paris` (Dreißig
+Schritte Schnee, F-Dur, nach Rubys Lied) und drei Verhöre mit zweiter Spur,
+`verhoer_ruby` (Sechzehn Schritte, d-Moll), `verhoer_greta` (Soll ich das abtippen?,
+a-Moll), `verhoer_wren` (Drei Fragen, d-Moll). Was Ruth und die anderen auf der
+Straße singen (`szene_zweitestrophe`, `szene_strophefern`, `szene_strassenchor`), ist
+eine gerechnete Singstimme ohne Worte, keine Aufnahme (`szenen_reise.dart`).
 Dazu die Einsätze `stich_entdeckt`, `stich_entkommen`, `stich_gefasst`, `stich_hinaus`.
 Was die Wachen sagen, steht in `assets/klang/wachrufe.json` und ist für das Spiel
 geschrieben; gesprochen wird es wie die Kapitel, Besetzung unter `wachen` in

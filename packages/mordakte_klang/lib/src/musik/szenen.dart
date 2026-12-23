@@ -4,9 +4,11 @@ import 'dart:typed_data';
 import '../namen.dart';
 import '../zufall.dart';
 import 'grund.dart';
-import 'instrumente.dart' show LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, kontrabass, linie, spieluhr, streicher;
+import 'instrumente.dart' show LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
 import 'pult.dart';
 import 'rubylied.dart';
+
+part 'szenen_reise.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -120,6 +122,20 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_schneewehe': (_schneewehe, -20),
   'szene_schnarchkunst': (_schnarchkunst, -22),
   'szene_schnarchlied': (_schnarchlied, -22),
+  'szene_uhrensechs': (_uhrensechs, -24),
+  'szene_fraese': (_fraese, -18),
+  'szene_anfahrt': (_anfahrt, -19),
+  'szene_bergpfiff': (_bergpfiff, -21),
+  'szene_vorbei': (_vorbei, -22),
+  'szene_einfahrt': (_einfahrt, -19),
+  'szene_ladentuer': (_ladentuer, -24),
+  'szene_heizrohr': (_heizrohr, -24),
+  'szene_schriftkratzen': (_schriftkratzen, -26),
+  'szene_harmonium': (_harmonium, -23),
+  'szene_zweitestrophe': (_zweitestrophe, -20),
+  'szene_strophefern': (_strophefern, -23),
+  'szene_strassenchor': (_strassenchor, -20),
+  'szene_klatschen': (_klatschen, -21),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -501,7 +517,8 @@ const _vokale = {
 
 /// Jemand singt im Nebenraum, ohne Worte: Noten als (Midi, Schläge, Vokal).
 /// Eine einzelne Stimme mit Schleifern zwischen den Tönen und einem Vibrato,
-/// das erst auf langen Tönen aufgeht. Tür und Halle nehmen den Rest.
+/// das erst auf langen Tönen aufgeht. Tür und Halle nehmen den Rest. Ein leerer
+/// Vokal ist eine Pause.
 /// [tuer] ist die Grenze, ab der Wände die Höhen schlucken.
 Bus _singt(KlangZufall z, List<(int, double, String)> noten, double schlag, {double tuer = 2100}) =>
     _raum(_stimme(z, noten, schlag, tuer: tuer), raum: Raum.neu(2.6, vor: 0.03, dumpf: 0.62, samen: 946), hall: 0.85, nach: 2.2);
@@ -523,12 +540,12 @@ Float64List _stimme(KlangZufall z, List<(int, double, String)> noten, double sch
       final vib = 0.42 * weich((s - 0.28) / 0.5) * math.sin(zweiPi * 5.4 * (ab + s) + 0.6 * wand.schritt());
       final f0 = 440 * math.pow(2, (hoehe + vib + 0.05 * wand.schritt() - 69) / 12);
       // Ein weiches L trennt die Töne; der letzte verklingt.
-      final ziel = letzte && s > dauer - 0.25 ? 0.0 : (s < 0.05 && nr > 0 ? 0.35 : 0.8 + 0.2 * math.sin(math.pi * math.min(1, s / dauer)));
+      final ziel = vokal.isEmpty || (letzte && s > dauer - 0.25) ? 0.0 : (s < 0.05 && nr > 0 ? 0.35 : 0.8 + 0.2 * math.sin(math.pi * math.min(1, s / dauer)));
       laut += (ziel - laut) * (1 - math.exp(-1 / ((letzte && s > dauer - 0.25 ? 0.14 : 0.03) * musikRate)));
       if (i % 32 == 0) {
         final zug = 1 - math.exp(-32 / (0.05 * musikRate));
         for (var k = 0; k < 4; k++) {
-          final (f, a) = _vokale[vokal]![k];
+          final (f, a) = (_vokale[vokal] ?? _vokale['m'])![k];
           form[k][0] += ((k == 0 ? math.max(f, f0 * 1.02) : f) - form[k][0]) * zug;
           form[k][1] += (a - form[k][1]) * zug;
           fil[k].stimme(Filter.band(form[k][0], q: 6.0 + 2 * k));
@@ -784,12 +801,14 @@ Bus _motor(KlangZufall z) {
 }
 
 /// Jemand pfeift die Melodie vom Nachtradio, gut gelaunt und nicht ganz genau.
-Bus _pfeifen(KlangZufall z) {
-  const weise = [(74, 0.5), (77, 0.5), (85, 1.0), (81, 1.0), (82, 0.5), (79, 0.5), (76, 1.0), (74, 2.2)];
-  const schlag = 0.46;
+Bus _pfeifen(KlangZufall z) =>
+    _raum(_gepfiffen(z, const [(74, 0.5), (77, 0.5), (85, 1.0), (81, 1.0), (82, 0.5), (79, 0.5), (76, 1.0), (74, 2.2)], 0.46), raum: Raum.neu(1.4, vor: 0.035, dumpf: 0.55, samen: 968), hall: 0.4, nach: 1.2);
+
+/// Jemand pfeift [weise], eine Oktave höher als notiert: (Midi, Schläge).
+Float64List _gepfiffen(KlangZufall z, List<(int, double)> weise, double schlag) {
   final p = Float64List(_n(schlag * weise.fold(0.0, (a, t) => a + t.$2) + 0.2));
   final hauch = Filter.band(1700, q: 3), wand = Wanderer(z, 5);
-  var ab = 0.05, ph = 0.0, hoch = 85.6;
+  var ab = 0.05, ph = 0.0, hoch = weise.first.$1 + 11.6;
   for (final (ton, laenge) in weise) {
     final n = _n(laenge * schlag), i0 = _n(ab), ziel = ton + 12 + 0.14 * z.rauschen(), lang = laenge * schlag;
     for (var i = 0; i < n && i0 + i < p.length; i++) {
@@ -805,7 +824,7 @@ Bus _pfeifen(KlangZufall z) {
     }
     ab += lang;
   }
-  return _raum(p, raum: Raum.neu(1.4, vor: 0.035, dumpf: 0.55, samen: 968), hall: 0.4, nach: 1.2);
+  return p;
 }
 
 /// Ein Regenschirm springt auf: Der Schieber rastet ein, der Stoff schlägt an.

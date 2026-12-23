@@ -39,6 +39,7 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'regung_geschirr': (_regungGeschirr, -26),
   'regung_seide': (_regungSeide, -28),
   'regung_taste': (_regungTaste, -28),
+  'regung_schere': (_regungSchere, -29),
   'muenze': (_muenzeBoden, -24),
   'aufhorchen': (_aufhorchen, -21),
   'stock': (_stock, -26),
@@ -493,6 +494,26 @@ Bus _regungTaste(int v) {
   _koerper(p, z, 0.01, 0.07, const [(620, 1, 0.02), (1500, 0.6, 0.012)]);
   anschlag(v == 1 ? 0.17 : 0.24, 1);
   if (v == 2) anschlag(0.37, 0.55);
+  return _raum(p, raum: _kammer, hall: 0.13, nach: 0.16, ziel: 0.5);
+}
+
+/// Eine sehr kleine Schere in einer Handtasche klappt auf und wieder zu. In
+/// der zweiten Fassung schneidet sie dabei etwas ab, das niemand vermisst.
+Bus _regungSchere(int v) {
+  final z = KlangZufall(7611 + v);
+  final p = Float64List(_n(0.8));
+  void klinge(double ab, double dauer, double a) {
+    final f = Filter.band(5200, q: 1.3), i0 = _n(ab), n = _n(dauer);
+    for (var i = 0; i < n; i++) {
+      final u = i / n;
+      p[i0 + i] += a * f.schritt(z.rauschen()) * math.pow(u, 1.5) * (0.7 + 0.3 * math.sin(2 * math.pi * 190 * i / musikRate));
+    }
+    _stoss(p, z, ab + dauer, 0.4 * a, 0.0012, [Filter.band(4200, q: 0.8)]);
+    _koerper(p, z, ab + dauer, 0.3 * a, const [(2890, 1, 0.06), (4730, 0.8, 0.05), (7100, 0.4, 0.03), (980, 0.3, 0.02)]);
+  }
+
+  klinge(0.05, 0.16, 0.3);
+  klinge(0.36, v == 1 ? 0.1 : 0.22, 0.5);
   return _raum(p, raum: _kammer, hall: 0.13, nach: 0.16, ziel: 0.5);
 }
 

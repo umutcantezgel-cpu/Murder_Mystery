@@ -78,11 +78,18 @@ String _verhoer(String? akte) => switch (akte) {
 
 /// Verhöre mit eigener Musik, auf Handys mit der ihrer Akte: Marcy Ellison steht
 /// im Treppenhaus, und ihre Sendung steht mit da. Herr Nachtweih kann nicht
-/// lügen, und vierzig Uhren hören zu.
-const Map<String, String> kapitelVerhoer = {'geschichte_04': 'verhoer_treppe', 'geschichte_05': 'verhoer_museum'};
+/// lügen, und vierzig Uhren hören zu. Am Ende des Nachtexpress reden drei
+/// Frauen: Ruby im Keller ihres Klaviers, Greta an der Maschine, Miss Wren.
+const Map<String, String> kapitelVerhoer = {
+  'geschichte_04': 'verhoer_treppe',
+  'geschichte_05': 'verhoer_museum',
+  'nachtexpress_07': 'verhoer_ruby',
+  'nachtexpress_08': 'verhoer_greta',
+  'nachtexpress_09': 'verhoer_wren',
+};
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -113,6 +120,7 @@ const Map<String, String> kapitelOrt = {
   'abendfrieden_06': 'atmo_gartennacht',
   // Noch fährt er. Danach steht er im Schnee, siehe [kapitelGrund].
   'nachtexpress_01': 'atmo_zug',
+  'nachtexpress_08': 'atmo_zug',
 };
 
 /// Was sich mitten im Kapitel ändert: Hat der Spieler das Merkmal erreicht,
@@ -125,6 +133,11 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'nachtexpress_01': [('ereignis:e_schnee', 'atmo_schneezug')],
   // Zehn Minuten Dunkelheit, zum zweiten Mal.
   'nachtexpress_06': [('ereignis:e_ruck', 'atmo_zugdunkel'), ('ereignis:e_licht', null)],
+  // Er rollt wieder, und einen Tag später steht er unter einem Glasdach.
+  'nachtexpress_07': [('ereignis:e_rollt', 'atmo_zug')],
+  'nachtexpress_08': [('ereignis:e_paris', 'atmo_bahnsteig')],
+  // Um sechs gehen die Laternen an, und es schneit nicht mehr.
+  'nachtexpress_09': [('ereignis:e_abend', 'atmo_parisabend')],
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
@@ -180,6 +193,16 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     ('ereignis:e_ruck', {'salon': 'quelle_klavierdunkel'}),
     ('ereignis:e_licht', {'salon': null}),
   ],
+  // Fünf Geständnisse. Greta tippt sie ab, bis Ruby aufwacht.
+  'nachtexpress_07': [
+    (null, {'dining': 'quelle_tippen'}),
+    ('ereignis:e_sechs', {'dining': null}),
+  ],
+  // Hinten im Archiv schreibt jemand, bis man laut vorliest, was fehlt.
+  'nachtexpress_09': [
+    (null, {'archiv_paris': 'quelle_tippen'}),
+    ('ereignis:e_tuer', {'archiv_paris': null}),
+  ],
 };
 
 /// Was nach allem, was [weiss] kennt, in [kapitel] anders läuft.
@@ -203,6 +226,7 @@ const Map<String, String> schauplatz = {
   'gefaengnis_kairo': 'atmo_kairo',
   'garten_winter': 'atmo_schnee',
   'museum': 'atmo_museum',
+  'paris': 'atmo_paris',
 };
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
@@ -226,7 +250,9 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
         ? Klangbild(musik: hier ?? 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['detektei_abend', hier ?? 'detektei_spur', if (hier != null) 'detektei_spur'])
-        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
+        : hier != null
+            ? Klangbild(musik: hier, pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', hier])
+            : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
@@ -313,9 +339,11 @@ const Map<String, String> regungen = {
   'swantje': 'regung_finger', 'walter': 'regung_stuhl', 'hilde': 'regung_stoff', 'ruediger': 'regung_fuss', 'jutta': 'regung_glas',
   // Nachtexpress
   'watchmaker': 'regung_uhr', 'waiter': 'regung_geschirr', 'countess': 'regung_seide', 'secretary': 'regung_taste', 'conductor': 'regung_fuss', 'doctor': 'regung_finger', 'singer': 'regung_ring', 'student': 'regung_stuhl', 'nagl': 'regung_stoff',
+  // Die Gegenseite
+  'wren': 'regung_schere',
 };
 
-// Uhr, Geschirr, Seide und Schreibmaschine gehören fest zu ihrer Figur.
+// Uhr, Geschirr, Seide, Schreibmaschine und Schere gehören fest zu ihrer Figur.
 const _regungen = ['regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas'];
 
 /// Das Geräusch, mit dem sich [person] verrät, immer dasselbe.

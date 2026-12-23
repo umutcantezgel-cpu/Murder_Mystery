@@ -21,6 +21,7 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_klaviertief': () => _rubysKlavier(tempo: 60, hell: false, hart: 0.46, pegel: -27),
   'quelle_klavierdunkel': () => _rubysKlavier(tempo: 60, hell: false, hart: 0.8, pegel: -21),
   'quelle_taschenuhren': quelleTaschenuhren,
+  'quelle_tippen': quelleTippen,
   'quelle_fernseher': quelleFernseher,
   'quelle_neon': quelleNeon,
   'quelle_kuehlung': quelleKuehlung,
@@ -159,6 +160,28 @@ Bus quelleTaschenuhren() {
   // Der Sack und der schwarze Kasten schlucken den Glanz.
   b.filtere([() => Filter.tief(4200), () => Filter.glocke(620, 5, q: 1.1)]);
   return b..pegele(-27, decke: 0.8);
+}
+
+/// Jemand tippt ab, mit zehn Fingern, sehr gleichmäßig, Zeile für Zeile. Nur
+/// einmal hört die Maschine mitten in der Zeile auf und überlegt.
+Bus quelleTippen() {
+  final z = KlangZufall(5197), b = Bus(_n(24));
+  var t = 0.2;
+  for (final (zeile, anschlaege) in const [38, 41, 17, 39, 36].indexed) {
+    for (var k = 0; k < anschlaege; k++) {
+      // Die Leertaste klingt hohler als die anderen.
+      final leer = k % 6 == 5;
+      b.mische(schreibtaste(0, 0.1, leer ? 0.5 : 0.62 + 0.1 * z.naechste(), z), _n(t + 0.004 * z.rauschen()), g: 0.8);
+      t += 0.105;
+    }
+    if (zeile == 2) {
+      t += 1.5;
+      continue;
+    }
+    b.mische(zeilenende(0, 1, 0.5, z), _n(t + 0.02), g: 0.8);
+    t += 0.86;
+  }
+  return b..pegele(-26, decke: 0.8);
 }
 
 /// Der Saal der vierzig Uhren: erst hört man eine, dann alle und nach einer

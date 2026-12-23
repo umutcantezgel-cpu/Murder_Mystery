@@ -95,14 +95,25 @@ class Klangquellen {
     'kamin_gewoelbe': 'atmo_keller',
     'depot': 'atmo_depot',
     'lieferhof': 'atmo_schnee',
+    // Paris: der Gang mit dem Glasdach, was dahinter liegt, und gegenüber das Gefängnis.
+    'passage': 'atmo_passage',
+    'torbogen': 'atmo_passage',
+    'cafe': 'atmo_cafe',
+    'bureau': 'atmo_depot',
+    'schneidezimmer': 'atmo_depot',
+    'archiv_paris': 'atmo_depot',
+    'pforte_paris': 'atmo_gefaengnis',
+    'besuch_paris': 'atmo_gefaengnis',
+    'zelle_neun': 'atmo_gefaengnis',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
   static const reichweite = 7.5;
 
   /// Schleifen, die man im ganzen Haus hört, und wie weit. Ruby spielt im
-  /// dunklen Zug so laut, dass es bis in den Gepäckwagen kommt.
-  static const weit = {'quelle_klavierdunkel': 40.0};
+  /// dunklen Zug so laut, dass es bis in den Gepäckwagen kommt. Wer in der
+  /// Passage steht, hört hinten jemanden tippen und kann dem Geräusch nachgehen.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0};
 
   /// Was hinter einer Wand noch ankommt.
   static const hinterWand = 0.28;
