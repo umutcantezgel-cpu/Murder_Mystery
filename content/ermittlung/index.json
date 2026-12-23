@@ -79,7 +79,8 @@
   "abendfrieden_06",
   "abendfrieden_07",
   "abendfrieden_08",
-  "abendfrieden_09"
+  "abendfrieden_09",
+  "geschichte_09"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -961,6 +962,17 @@
     "en": "Information on request only. Today you are requesting it."
    },
    "minuten": 50
+  },
+  "geschichte_09": {
+   "titel": {
+    "de": "Ist schon Donnerstag?",
+    "en": "Is It Thursday Yet?"
+   },
+   "untertitel": {
+    "de": "Mittwoch, der dreißigste Dezember, kurz nach zehn. Im Haus am Hang ist eine alte Dame verschwunden, und alle geben sich große Mühe, erstaunt zu sein.",
+    "en": "Wednesday, the thirtieth of December, just after ten. At Hillside House an old lady has disappeared, and everybody is trying very hard to look surprised."
+   },
+   "minuten": 130
   }
  },
  "bleibende": {
@@ -1864,7 +1876,23 @@
   "af_urkunde": "abendfrieden_09",
   "af_gemeint": "abendfrieden_09",
   "blatt_abendfrieden_ganz": "abendfrieden_09",
-  "af_frage_plan": "abendfrieden_09"
+  "af_frage_plan": "abendfrieden_09",
+  "a9_me": "geschichte_09",
+  "a9_leitung": "geschichte_09",
+  "a9_frage": "geschichte_09",
+  "a9_fernrohr": "geschichte_09",
+  "a9_buecher": "geschichte_09",
+  "a9_zwei_cent": "geschichte_09",
+  "a9_schere_im_umschlag": "geschichte_09",
+  "a9_antwort": "geschichte_09",
+  "a9_vierzig": "geschichte_09",
+  "a9_zeugnis_ganz": "geschichte_09",
+  "a9_rechnung": "geschichte_09",
+  "a9_rosi": "geschichte_09",
+  "a9_hedda_kommt": "geschichte_09",
+  "a9_station_kommt": "geschichte_09",
+  "a9_hundert": "geschichte_09",
+  "a9_muenzen": "geschichte_09"
  },
  "orte": [
   "bahnhof",
