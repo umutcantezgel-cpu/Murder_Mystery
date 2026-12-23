@@ -125,7 +125,11 @@ class Merkmale {
                       : null,
       hat(r'rotstift') ? const Color(0xFFC23A32) : hat(r'kuli|kugelschreiber') ? const Color(0xFF2E5FA8) : hat(r'schraubenzieher') ? const Color(0xFFE05A2A) : const Color(0xFFE0B23C),
       hat(r'kopfhörer[^,.;]* um den hals'),
-      hat(r'(?<!sonnen|schutz)brille(?! an einer kette)|kneifer') ? true : null,
+      hat(r'ohne brille')
+          ? false
+          : hat(r'(?<!sonnen|schutz)brille(?! an einer kette)|kneifer')
+              ? true
+              : null,
       hat(r'glatt rasiert')
           ? 0
           : hat(r'schnurrbart')

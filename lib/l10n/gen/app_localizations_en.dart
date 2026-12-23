@@ -6453,4 +6453,90 @@ class LEn extends L {
   @override
   String get online_fehler_zu_schnell =>
       'One moment, you can call out again shortly.';
+
+  @override
+  String get profil_reiter_detektiv => 'Detective';
+
+  @override
+  String get profil_reiter_musik => 'Music';
+
+  @override
+  String get profil_reiter_einstellungen => 'Settings';
+
+  @override
+  String get profil_medaillen => 'Medals';
+
+  @override
+  String get profil_fach_kleidung => 'Clothes';
+
+  @override
+  String get profil_fach_gesicht => 'Face';
+
+  @override
+  String get profil_fach_haare => 'Hair';
+
+  @override
+  String get profil_wuerfeln => 'Roll a random look';
+
+  @override
+  String get profil_schal => 'Scarf';
+
+  @override
+  String get profil_zuege => 'Features';
+
+  @override
+  String get profil_zuege_markant => 'Angular';
+
+  @override
+  String get profil_zuege_weich => 'Soft';
+
+  @override
+  String get profil_haut => 'Skin tone';
+
+  @override
+  String get profil_bart => 'Beard';
+
+  @override
+  String get profil_bart_ohne => 'None';
+
+  @override
+  String get profil_bart_schnurrbart => 'Moustache';
+
+  @override
+  String get profil_bart_vollbart => 'Full beard';
+
+  @override
+  String get profil_brille => 'Glasses';
+
+  @override
+  String get profil_frisur => 'Hairstyle';
+
+  @override
+  String get profil_haarfarbe => 'Hair colour';
+
+  @override
+  String get profil_frisur_kurz => 'Short';
+
+  @override
+  String get profil_frisur_seitenscheitel => 'Parting';
+
+  @override
+  String get profil_frisur_zurueck => 'Slicked';
+
+  @override
+  String get profil_frisur_locken => 'Curls';
+
+  @override
+  String get profil_frisur_lang => 'Long';
+
+  @override
+  String get profil_frisur_zopf => 'Ponytail';
+
+  @override
+  String get profil_frisur_glatze => 'Bald';
+
+  @override
+  String profil_ton(int n) {
+    return 'Shade $n';
+  }
 }

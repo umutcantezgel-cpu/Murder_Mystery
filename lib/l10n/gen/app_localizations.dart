@@ -10920,6 +10920,174 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Einen Moment, gleich darfst du wieder rufen.'**
   String get online_fehler_zu_schnell;
+
+  /// Reiter im Profil: Kleidung und Klasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Detektiv'**
+  String get profil_reiter_detektiv;
+
+  /// Reiter im Profil: die Plattenkiste.
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get profil_reiter_musik;
+
+  /// Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstellungen'**
+  String get profil_reiter_einstellungen;
+
+  /// Überschrift über den Erfolgen im Profil.
+  ///
+  /// In de, this message translates to:
+  /// **'Medaillen'**
+  String get profil_medaillen;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleidung'**
+  String get profil_fach_kleidung;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesicht'**
+  String get profil_fach_gesicht;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Haare'**
+  String get profil_fach_haare;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussehen auswürfeln'**
+  String get profil_wuerfeln;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Schal'**
+  String get profil_schal;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Züge'**
+  String get profil_zuege;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Markant'**
+  String get profil_zuege_markant;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Weich'**
+  String get profil_zuege_weich;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Hautton'**
+  String get profil_haut;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Bart'**
+  String get profil_bart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne'**
+  String get profil_bart_ohne;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnurrbart'**
+  String get profil_bart_schnurrbart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbart'**
+  String get profil_bart_vollbart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Brille'**
+  String get profil_brille;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Frisur'**
+  String get profil_frisur;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Haarfarbe'**
+  String get profil_haarfarbe;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz'**
+  String get profil_frisur_kurz;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheitel'**
+  String get profil_frisur_seitenscheitel;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Gekämmt'**
+  String get profil_frisur_zurueck;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Locken'**
+  String get profil_frisur_locken;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Lang'**
+  String get profil_frisur_lang;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Zopf'**
+  String get profil_frisur_zopf;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Glatze'**
+  String get profil_frisur_glatze;
+
+  /// Farbfeld für Haut oder Haar, nur für Vorleseprogramme.
+  ///
+  /// In de, this message translates to:
+  /// **'Ton {n}'**
+  String profil_ton(int n);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

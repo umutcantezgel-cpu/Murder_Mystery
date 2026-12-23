@@ -6478,4 +6478,90 @@ class LDe extends L {
   @override
   String get online_fehler_zu_schnell =>
       'Einen Moment, gleich darfst du wieder rufen.';
+
+  @override
+  String get profil_reiter_detektiv => 'Detektiv';
+
+  @override
+  String get profil_reiter_musik => 'Musik';
+
+  @override
+  String get profil_reiter_einstellungen => 'Einstellungen';
+
+  @override
+  String get profil_medaillen => 'Medaillen';
+
+  @override
+  String get profil_fach_kleidung => 'Kleidung';
+
+  @override
+  String get profil_fach_gesicht => 'Gesicht';
+
+  @override
+  String get profil_fach_haare => 'Haare';
+
+  @override
+  String get profil_wuerfeln => 'Aussehen auswürfeln';
+
+  @override
+  String get profil_schal => 'Schal';
+
+  @override
+  String get profil_zuege => 'Züge';
+
+  @override
+  String get profil_zuege_markant => 'Markant';
+
+  @override
+  String get profil_zuege_weich => 'Weich';
+
+  @override
+  String get profil_haut => 'Hautton';
+
+  @override
+  String get profil_bart => 'Bart';
+
+  @override
+  String get profil_bart_ohne => 'Ohne';
+
+  @override
+  String get profil_bart_schnurrbart => 'Schnurrbart';
+
+  @override
+  String get profil_bart_vollbart => 'Vollbart';
+
+  @override
+  String get profil_brille => 'Brille';
+
+  @override
+  String get profil_frisur => 'Frisur';
+
+  @override
+  String get profil_haarfarbe => 'Haarfarbe';
+
+  @override
+  String get profil_frisur_kurz => 'Kurz';
+
+  @override
+  String get profil_frisur_seitenscheitel => 'Scheitel';
+
+  @override
+  String get profil_frisur_zurueck => 'Gekämmt';
+
+  @override
+  String get profil_frisur_locken => 'Locken';
+
+  @override
+  String get profil_frisur_lang => 'Lang';
+
+  @override
+  String get profil_frisur_zopf => 'Zopf';
+
+  @override
+  String get profil_frisur_glatze => 'Glatze';
+
+  @override
+  String profil_ton(int n) {
+    return 'Ton $n';
+  }
 }

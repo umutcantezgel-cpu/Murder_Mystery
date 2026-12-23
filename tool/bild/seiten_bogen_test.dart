@@ -157,7 +157,27 @@ void main() {
         await t.pump(const Duration(milliseconds: 500));
       });
       await bild('profil', (_) => const ProfileScreen());
-      await bild('profil-unten', (_) => const ProfileScreen(), rollen: 1100);
+      await bild('profil-unten', (_) => const ProfileScreen(), rollen: 600);
+      for (final (seite, fach) in [('profil-gesicht', 1), ('profil-haare', 2), ('profil-klasse', 3)]) {
+        meta.loadout = meta.loadout.mit(hat: 'none', coat: fach, gesicht: Gesicht(weich: fach == 2, haut: fach * 2, haar: fach * 2, frisur: 'locken', bart: 1, brille: fach == 1));
+        await bild(seite, (_) => const ProfileScreen(), vorher: () async {
+          await t.ensureVisible(find.byKey(ValueKey('fach-$fach')));
+          await t.pump();
+          await t.tap(find.byKey(ValueKey('fach-$fach')));
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 500));
+        });
+      }
+      for (final (seite, reiter) in [('profil-erfolge', 'Erfolge'), ('profil-musik', 'Musik'), ('profil-wahl', 'Einstellungen')]) {
+        await bild(seite, (_) => const ProfileScreen(), vorher: () async {
+          final r = find.descendant(of: find.byKey(const ValueKey('profil-reiter')), matching: find.text(reiter));
+          await t.ensureVisible(r);
+          await t.pump();
+          await t.tap(r);
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 500));
+        });
+      }
       await bild('sammlung', (_) => const SammlungSeite());
       await bild('sammlung-unten', (_) => const SammlungSeite(), rollen: 900);
       await bild('deck', (_) => const DeckSeite());

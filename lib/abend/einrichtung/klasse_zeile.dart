@@ -113,7 +113,7 @@ class KlasseZeile extends StatelessWidget {
   static void _waehle(MetaStore meta, String id) {
     final lo = meta.loadout;
     if (lo.cls == id || !meta.classUnlocked(id)) return;
-    meta.loadout = Loadout(cls: id, coat: lo.coat, hat: lo.hat);
+    meta.loadout = lo.mit(cls: id);
   }
 }
 

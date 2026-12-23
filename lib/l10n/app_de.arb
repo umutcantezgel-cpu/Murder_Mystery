@@ -5889,5 +5889,122 @@
   "online_fehler_zu_schnell": "Einen Moment, gleich darfst du wieder rufen.",
   "@online_fehler_zu_schnell": {
     "description": "Meldung bei zu schnellen Zwischenrufen."
+  },
+  "profil_reiter_detektiv": "Detektiv",
+  "@profil_reiter_detektiv": {
+    "description": "Reiter im Profil: Kleidung und Klasse."
+  },
+  "profil_reiter_musik": "Musik",
+  "@profil_reiter_musik": {
+    "description": "Reiter im Profil: die Plattenkiste."
+  },
+  "profil_reiter_einstellungen": "Einstellungen",
+  "@profil_reiter_einstellungen": {
+    "description": "Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand."
+  },
+  "profil_medaillen": "Medaillen",
+  "@profil_medaillen": {
+    "description": "Überschrift über den Erfolgen im Profil."
+  },
+  "profil_fach_kleidung": "Kleidung",
+  "@profil_fach_kleidung": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_gesicht": "Gesicht",
+  "@profil_fach_gesicht": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_haare": "Haare",
+  "@profil_fach_haare": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_wuerfeln": "Aussehen auswürfeln",
+  "@profil_wuerfeln": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_schal": "Schal",
+  "@profil_schal": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege": "Züge",
+  "@profil_zuege": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_markant": "Markant",
+  "@profil_zuege_markant": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_weich": "Weich",
+  "@profil_zuege_weich": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haut": "Hautton",
+  "@profil_haut": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart": "Bart",
+  "@profil_bart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_ohne": "Ohne",
+  "@profil_bart_ohne": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_schnurrbart": "Schnurrbart",
+  "@profil_bart_schnurrbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_vollbart": "Vollbart",
+  "@profil_bart_vollbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_brille": "Brille",
+  "@profil_brille": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur": "Frisur",
+  "@profil_frisur": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haarfarbe": "Haarfarbe",
+  "@profil_haarfarbe": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_kurz": "Kurz",
+  "@profil_frisur_kurz": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_seitenscheitel": "Scheitel",
+  "@profil_frisur_seitenscheitel": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zurueck": "Gekämmt",
+  "@profil_frisur_zurueck": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_locken": "Locken",
+  "@profil_frisur_locken": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_lang": "Lang",
+  "@profil_frisur_lang": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zopf": "Zopf",
+  "@profil_frisur_zopf": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_glatze": "Glatze",
+  "@profil_frisur_glatze": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_ton": "Ton {n}",
+  "@profil_ton": {
+    "description": "Farbfeld für Haut oder Haar, nur für Vorleseprogramme.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }
