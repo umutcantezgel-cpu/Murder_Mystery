@@ -62,4 +62,36 @@ void main() {
     await t.pumpWidget(const SizedBox());
     expect(stimme.gesagt.last, 'still');
   });
+
+  testWidgets('Im Abend liest ein Blatt von selbst, und der Knopf stellt die Erzählerstimme um', (t) async {
+    final stimme = _Stimme();
+    Stimme.testStimme = () => stimme;
+    addTearDown(() => Stimme.testStimme = null);
+    addTearDown(() => Aufnahmen.instanz.verzeichnis = const {});
+    Aufnahmen.instanz.verzeichnis = {
+      'schlosskeller': {'rundgang.v_park': Aufnahmen.pruefsumme('Ein Park.')},
+    };
+    final an = <bool>[];
+    Widget blatt(bool gleich) => MaterialApp(
+          localizationsDelegates: L.localizationsDelegates,
+          supportedLocales: L.supportedLocales,
+          home: Scaffold(body: BlattStimme(key: ValueKey(gleich), akte: 'schlosskeller', kennung: 'rundgang.v_park', text: 'Ein Park.', gleich: gleich, onSchalten: an.add)),
+        );
+
+    await t.pumpWidget(blatt(false));
+    await t.pump();
+    expect(stimme.gesagt, isEmpty);
+
+    await t.pumpWidget(blatt(true));
+    await t.pump();
+    expect(stimme.gesagt, ['schlosskeller/rundgang.v_park: Ein Park.']);
+    await t.tap(find.text('Anhalten'));
+    await t.pump();
+    expect(stimme.gesagt.last, 'still');
+    expect(an, [false]);
+    await t.tap(find.text('Vorlesen'));
+    await t.pump();
+    expect(an, [false, true]);
+    await t.pumpWidget(const SizedBox());
+  });
 }

@@ -51,6 +51,10 @@ SCHREIBT = {
     'siegel': {'konrad': 'pip', 'idris': 'yusuf', 'adelheid': 'adelheid'},
 }
 
+# Aus „Dein Moment“ liest der Erzähler nur diese Texte. Der Rest steht auf Karten oder verdeckt auf einem Gerät.
+EINFLUSS = (r'einfluss\.(wieder|fluestern\.still|(folgen\.start|auspacken|ablenken|ereignis|morgen|tischbonus)\.\w+|(leiste|epilog)\.[\w.]+'
+            r'|geruecht\.\w+|preis\.(stern|spuernase|schlossgeist|treue_seele))')
+
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
 AUSSPRACHE = {
     'Can': 'Dschan', 'Cans': 'Dschans', 'Zeynep': 'Sejnep', 'Zeyneps': 'Sejneps', 'Rojda': 'Roschda', 'Rojdas': 'Roschdas',
@@ -188,10 +192,27 @@ def texte(repo, arbeit):
         nach = repo / f'content/party/zusatz/{index.parent.name}/nachspiel.json'
         for w in json.loads(nach.read_text())['wahrheiten'] if nach.exists() else ():
             t[f"nachspiel_{w['pfad']}"] = [w['titel'], *w['zeilen'], w['satz']]
+        # Geflüsterte Hinweise nach der Gruppenwahl.
+        bonus = index.parent / 'bonus.json'
+        for h in json.loads(bonus.read_text())['hinweise'] if bonus.exists() else ():
+            t[f"hinweis.{h['id']}"] = h['text']
+        # „Dein Moment“: was der Erzähler davon liest (`einflussFolgen` und `einflussAufloesung` in mordakte_core). `@figur` wird mit jedem Namen gesprochen.
+        moment = index / 'einfluss.json'
+        namen = {f['id']: f['name'] for f in json.loads((index.parent / 'figuren.json').read_text())['figuren']} if moment.exists() else {}
+        for e in json.loads(moment.read_text())['eintraege'] if moment.exists() else ():
+            if re.fullmatch(EINFLUSS, e['id']):
+                t |= {f"{e['id']}@{f}": e['text'] for f in namen} if '@figur' in e['text'] else {e['id']: e['text']}
+        # Vorspiel und Morgen des langen Abends, je Station ein Text, am Ende einer je Ausgang.
+        gang = repo / f'content/welt/{index.parent.name}/vorspiel_morgen.json'
+        for teil in json.loads(gang.read_text()).values() if gang.exists() else ():
+            for o in teil['stationen'] if isinstance(teil, dict) else ():
+                t |= {f"rundgang.{o['id']}": o['text']['vorlesen']} if 'text' in o else {f"rundgang.{o['id']}.{n}": x['vorlesen'] for n, x in o['jeEnde'].items()}
         if KURZ != 'de':
             tafel = repo / f'content/sprachen/{KURZ}/{index.parent.name}.json'
             neu = json.loads(tafel.read_text())['texte'] if tafel.exists() else {}
             t = {k: [neu[z] for z in x] if isinstance(x, list) else neu[x] for k, x in t.items() if all(z in neu for z in (x if isinstance(x, list) else [x]))}
+            namen = {f: neu.get(n, n) for f, n in namen.items()}
+        t = {k: x.replace('@figur', namen[k.split('@')[1]]) if '@' in k else x for k, x in t.items()}
         for k, x in t.items():
             if k.startswith('nachspiel_') and x[0][-1] not in '.!?…':
                 x[0] += '.'
@@ -354,7 +375,7 @@ def packen(repo, arbeit):
         akte = fall if KURZ == 'de' else f'{KURZ}/{fall}'
         ordner = ziel / akte
         ordner.mkdir(parents=True, exist_ok=True)
-        datei = {k: ordner / f'{k.replace(".", "-")}.ogg' for k in t}
+        datei = {k: ordner / f'{re.sub("[.@]", "-", k)}.ogg' for k in t}
         gepackt = {k: s for k, s in alle.get(akte, {}).items() if '--neu' not in sys.argv and k in t and s == pruefsumme(t[k]) and datei[k].exists()}
         offen = [k for k in t if k not in gepackt]
         with ThreadPoolExecutor(4) as werkbank:

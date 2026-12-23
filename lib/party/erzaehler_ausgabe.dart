@@ -175,6 +175,8 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
       final text = s.text(k);
       if (!_gilt(lauf)) return;
       if (!wortgleich(s, k, text)) continue;
+      // Ohne Aufnahme und Gerätestimme bleibt dieser Text beim Bildschirm, der nächste kommt trotzdem.
+      if (widget.nur == null && !_stimme.kann(s.daten.fall, k, text)) continue;
       _spricht = true;
       _liest = i;
       // Der erste Baustein eines Laufs steht schon da; gemeldet wird erst der nächste

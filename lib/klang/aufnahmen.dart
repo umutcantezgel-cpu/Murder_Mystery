@@ -41,14 +41,16 @@ class Aufnahmen {
   /// Ist diese Akte eingesprochen?
   bool gibtEs(String akte) => _verzeichnis[_platz(akte)]?.isNotEmpty ?? false;
 
+  String _pfad(String akte, String kennung) => '$_ordner/${_platz(akte)}/${kennung.replaceAll(RegExp('[.@]'), '-')}.ogg';
+
   /// Datei zum Baustein [kennung], wenn die Aufnahme zum [text] passt.
   String? datei(String akte, String kennung, String text) =>
-      _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? '$_ordner/${_platz(akte)}/${kennung.replaceAll('.', '-')}.ogg' : null;
+      _verzeichnis[_platz(akte)]?[kennung] == pruefsumme(text) ? _pfad(akte, kennung) : null;
 
   /// Aufnahme des Bausteins [kennung], gleich zu welchem Wortlaut. Nur für
   /// Stellen, die keinen Text dazu zeigen (Kostprobe).
   String? vorhanden(String akte, String kennung) =>
-      _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? '$_ordner/${_platz(akte)}/${kennung.replaceAll('.', '-')}.ogg' : null;
+      _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? _pfad(akte, kennung) : null;
 
   /// Prüfsumme eines Textes. Bleibt unter 2^53 und rechnet damit auch im
   /// Browser genau; dieselbe Rechnung steht in der Werkstatt.
