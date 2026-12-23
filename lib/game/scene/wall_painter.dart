@@ -1733,20 +1733,19 @@ class WallPainter {
   void _tuerblatt(Canvas c, _FaceAt at, double h, double u0, double u1, Color wood, DoorInfo d) {
     if (d.zinnen == 0 && d.stil != WandStil.stein) return _doorPanels(c, at, h, u0, u1, wood);
     final b = u1 - u0;
-    for (var i = 0; i < 5; i++) {
-      final a = u0 + b * i / 5, e = u0 + b * (i + 1) / 5;
-      final f = shade(wood, const [-0.12, 0.04, -0.05, 0.08, -0.1][i]);
-      c.drawPath(Path()..addPolygon([at(a, 0.01), at(e, 0.01), at(e, h), at(a, h)], true), Paint()..color = f);
-      if (i > 0) c.drawLine(at(a, 0.02), at(a, h), Paint()..color = withAlpha(shade(wood, -0.7), 0.8)..strokeWidth = 0.9);
-    }
-    const eisen = Color(0xFF2B2D33);
+    void bohle(int von, int bis, double k) =>
+        c.drawPath(Path()..addPolygon([at(u0 + b * von / 5, 0.01), at(u0 + b * bis / 5, 0.01), at(u0 + b * bis / 5, h), at(u0 + b * von / 5, h)], true), Paint()..color = shade(wood, k));
+    bohle(0, 5, -0.08);
+    bohle(1, 2, 0.05);
+    bohle(3, 4, 0.08);
+    c.drawPoints(PointMode.lines, [for (var i = 1; i < 5; i++) for (final z in [0.02, h]) at(u0 + b * i / 5, z)], Paint()..color = withAlpha(shade(wood, -0.7), 0.8)..strokeWidth = 0.9);
+    final baender = Path(), naegel = <Offset>[];
     for (final z in [h * 0.2, h * 0.52, h * 0.84]) {
-      c.drawPath(Path()..addPolygon([at(u0, z - 0.035), at(u0 + b * 0.94, z - 0.02), at(u0 + b * 0.94, z + 0.02), at(u0, z + 0.035)], true), Paint()..color = eisen);
-      c.drawLine(at(u0, z + 0.033), at(u0 + b * 0.94, z + 0.018), Paint()..color = const Color(0x557F8794)..strokeWidth = 0.7);
-      for (var i = 0; i < 5; i++) {
-        c.drawCircle(at(u0 + b * (i + 0.5) / 5, z), 0.8, Paint()..color = const Color(0xFF858C98));
-      }
+      baender.addPolygon([at(u0, z - 0.035), at(u0 + b * 0.94, z - 0.02), at(u0 + b * 0.94, z + 0.02), at(u0, z + 0.035)], true);
+      naegel.addAll([for (var i = 0; i < 5; i++) at(u0 + b * (i + 0.5) / 5, z)]);
     }
+    c.drawPath(baender, Paint()..color = const Color(0xFF2B2D33));
+    c.drawPoints(PointMode.points, naegel, Paint()..color = const Color(0xFF858C98)..strokeWidth = 1.6..strokeCap = StrokeCap.round);
   }
 
   void _doorPanels(Canvas c, _FaceAt at, double h, double u0, double u1, Color wood) {
