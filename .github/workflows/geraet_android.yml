@@ -60,19 +60,38 @@ jobs:
         with:
           path: .werkzeug/flutter
           key: flutter-3.47.6-android-${{ runner.os }}-${{ runner.arch }}
-      - name: Release-Fassung für den Emulator bauen
+      - name: Fassungen für den Emulator bauen
         run: |
           source tool/flutter_env.sh
           flutter pub get
-          args=(--release --target-platform android-x64 -t tool/geraet/abend_spielen.dart)
+          mkdir -p apk
+          # Der Emulator zeichnet ohne Grafikkarte und stürzt dabei mit Impeller ab. Eine Fassung lässt deshalb die App
+          # selbst auf dem Prozessor zeichnen (nur im Profilbau erlaubt), die andere nimmt Skia über OpenGL.
+          zeichnen() {
+            python3 - "$@" <<'PY'
+          import re, sys
+          datei = 'android/app/src/main/AndroidManifest.xml'
+          text = open(datei, encoding='utf-8').read()
+          text = re.sub(r'<meta-data android:name="io\.flutter\.embedding\.android\.\w+" android:value="\w+" />', '', text)
+          neu = ''.join(f'<meta-data android:name="io.flutter.embedding.android.{n}" android:value="{w}" />'
+                        for n, w in (a.split('=') for a in sys.argv[1:]))
+          open(datei, 'w', encoding='utf-8').write(text.replace('</application>', neu + '</application>'))
+          PY
+          }
+          args=(--target-platform android-x64 -t tool/geraet/abend_spielen.dart)
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
-          flutter build apk "${args[@]}"
+          zeichnen EnableImpeller=false
+          flutter build apk --release "${args[@]}"
+          cp build/app/outputs/flutter-"apk/${{ matrix.name }}.apk" apk/skia.apk
+          zeichnen EnableImpeller=false EnableSoftwareRendering=true
+          flutter build apk --profile "${args[@]}"
+          cp build/app/outputs/flutter-apk/app-profile.apk apk/prozessor.apk
       - uses: actions/upload-artifact@v4
         with:
           name: spieler-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: apk
           retention-days: 3
 
   spielen:
@@ -84,9 +103,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: fassung-33, api: 34, fassung: '10696886'}
-          - {name: fassung-34, api: 34, fassung: '12038310'}
-          - {name: fassung-36, api: 34, fassung: '14214601'}
+          - {name: prozessor}
+          - {name: skia}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -96,9 +114,6 @@ jobs:
           name: spieler-apk
           path: apk
       - name: Emulator starten
-        env:
-          API: ${{ matrix.api }}
-          FASSUNG: ${{ matrix.fassung }}
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
@@ -107,19 +122,15 @@ jobs:
           # Sonst legt avdmanager das Gerät woanders ab, als der Emulator es sucht.
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           mkdir -p "$ANDROID_AVD_HOME" build/geraetestart
-          abbild="system-images;android-$API;google_apis;x86_64"
+          abbild="system-images;android-35;google_apis;x86_64"
           sdkmanager --install emulator platform-tools "$abbild" </dev/null >/dev/null
           avdmanager create avd --name handy --package "$abbild" --device pixel_6 </dev/null
-          # Die Software-Grafik von Emulator 37 stürzt mitten im Spiel ab (SIGSEGV oder SIGILL im Emulator, nicht in der App).
-          curl -fsSL -o emulator.zip "https://dl.google.com/android/repository/emulator-linux_x64-$FASSUNG.zip"
-          sudo rm -rf "$ANDROID_HOME/emulator"
-          unzip -q emulator.zip -d "$ANDROID_HOME"
           nohup bash -c '"$ANDROID_HOME/emulator/emulator" -avd handy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096; echo "Emulator beendet mit $?"' \
             >build/geraetestart/emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >>"$GITHUB_PATH"
       - name: Abend spielen und Bilder machen
         timeout-minutes: 25
-        run: bash tool/ci/android_start.sh apk/app-release.apk build/geraetestart
+        run: bash tool/ci/android_start.sh "apk/${{ matrix.name }}.apk" build/geraetestart
       - name: Bilder sichern
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
