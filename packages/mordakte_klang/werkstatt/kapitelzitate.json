@@ -178,5 +178,8 @@
  "nachtexpress_03": [{"de": "Nicht sagen", "wer": "lindqvist"}, {"de": "Mach schnell, Dessert", "wer": "waiter"}],
  "nachtexpress_04": [{"de": "Es war nicht der Lehrling", "wer": "lindqvist"}],
  "nachtexpress_05": [{"de": "Es hat schon Fürsten", "wer": "countess"}, {"de": "Kommen Sie. Mein Herz", "wer": "countess"}, {"de": "Wo ist Herr Lindqvist?", "wer": "nagl"}, {"de": "Alle meine Briefe kamen zurück. Ich dachte", "wer": "countess"}],
- "nachtexpress_06": [{"de": "Muss ich die Brötchen", "wer": "waiter"}]
+ "nachtexpress_06": [{"de": "Muss ich die Brötchen", "wer": "waiter"}],
+ "nachtexpress_07": [{"de": "Einer muss es ja wissen", "wer": "singer"}, {"de": "Grüß Gott", "wer": "gendarm"}, {"de": "Man hat uns einen Toten", "wer": "gendarm"}, {"de": "Name?", "wer": "gendarm"}, {"de": "Und damit Sie es mir auch glauben", "wer": "lindqvist"}, {"de": "Pfeifen dürfen Sie", "wer": "conductor"}],
+ "nachtexpress_08": [{"de": "Sie ist unterwegs. So wie er", "wer": "watchmaker"}, {"de": "Gnädige Frau, Ihr Hund", "wer": "lindqvist"}, {"de": "Achtundvierzig Uhren. Zu verzollen", "wer": "lindqvist"}, {"de": "Ein Zimmer mit zwei Betten", "wer": "lindqvist"}, {"de": "Ich habe gesagt, ich trage", "wer": "nagl"}, {"de": "Die ist nicht für uns", "wer": "staatsanwalt"}, {"de": "Kennen Sie eine Greta", "wer": "staatsanwalt"}, {"de": "Für Miss Kowalski", "wer": "secretary"}],
+ "nachtexpress_09": [{"de": "Sie sind ihr nachgelaufen", "wer": "wren"}, {"de": "Eine Quittung ist", "wer": "wren"}, {"de": "Es soll nur stimmen", "wer": "wren"}, {"de": "Eine haben Sie noch", "wer": "wren"}, {"de": "Mittwoch", "wer": "odile"}, {"de": "Für Sie habe ich nichts", "wer": "lindqvist"}, {"de": "Das war ein sehr gerader", "wer": "wren"}, {"de": "Und nennt mich einer", "wer": "singer"}]
 }

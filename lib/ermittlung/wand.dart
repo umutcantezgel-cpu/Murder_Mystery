@@ -4,7 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-import '../klang/klang.dart';
+import '../klang/wandton.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
@@ -158,6 +158,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    Wandton.still();
     _uhr.dispose();
     _fahrt.dispose();
     _auftritt.dispose();
@@ -228,6 +229,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
       if (start == null) _blick.value = _an(Offset.zero, s);
       final neu = [for (final id in _frisch) ?_karten[id]];
       if (neu.isEmpty) return;
+      Wandton.haengt(neu.length);
       neu.sort((a, b) => (b.fakt.art == FaktArt.gedanke ? 1 : 0) - (a.fakt.art == FaktArt.gedanke ? 1 : 0));
       zeige(neu.first.fakt.id);
       _auftritt.forward(from: 0);
@@ -277,6 +279,9 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
     if (feld.left < 0 || feld.top < widget.oben || feld.right > _fenster.width - widget.rechts || feld.bottom > _fenster.height - widget.unten) zeige(id);
   }
 
+  /// Auf welcher Seite eine Karte klingt, -1 bis 1.
+  double _lage(String id) => (MatrixUtils.transformPoint(_blick.value, _karten[id]!.nadel).dx / _fenster.width * 2 - 1).clamp(-1.0, 1.0) * 0.7;
+
   // --- Fäden -----------------------------------------------------------------------
 
   static String _schluessel(Schluss s) => (s.aus.toList()..sort()).join('+');
@@ -300,6 +305,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
         _blick.value = _an(ecke, s);
       }
       _greife();
+      Wandton.gezogen((_ende - _karten[_von]!.nadel).distance * _skala / _fenster.width);
     }
     for (final id in [..._zittern.keys]) {
       final t = _zittern[id]! + dt;
@@ -324,12 +330,15 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
       if (d < nah) (naechste, nah) = (k.fakt.id, d);
     }
     if (naechste == _ueber) return;
-    if (naechste != null) Haptics.selection();
+    if (naechste != null) {
+      Haptics.selection();
+      Wandton.ueber(_karten[naechste]!.nummer, lage: _lage(naechste));
+    }
     setState(() => _ueber = naechste);
   }
 
   Drag _ziehe(String id, Offset global) {
-    Klang.instanz.spiele('nadel');
+    Wandton.beginnt(_karten[id]!.nummer, lage: _lage(id));
     setState(() {
       _von = id;
       _ueber = null;
@@ -351,6 +360,7 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
   }
 
   void _reisst(String von, Offset ende) {
+    Wandton.reisst(lage: _lage(von));
     if (MBewegung.ruhig(context)) return;
     _fallend.add((a: _karten[von]!.nadel, b: ende, t: 0));
     _los();
@@ -368,6 +378,10 @@ class FallwandState extends State<Fallwand> with TickerProviderStateMixin {
       return _reisst(von, _karten[bis]!.nadel);
     }
     Haptics.medium();
+    final alle = stand.kapitel.schluesse;
+    passt == null
+        ? Wandton.offen(lage: _lage(bis))
+        : Wandton.haelt(alle.where(stand.verbunden).length, alle.length, von: _lage(von), bis: _lage(bis));
     setState(() => widget.merk.lose = passt == null ? fakten : {});
     if (passt == null) _zittern['lose'] = 0;
     _los();

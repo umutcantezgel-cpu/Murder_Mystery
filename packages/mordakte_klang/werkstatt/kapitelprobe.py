@@ -18,7 +18,7 @@ RATE = 44100
 
 def lies(repo, name, kanaele=2):
     """Ein Klang aus assets/klang, gleich in welchem Ordner und in welcher Fassung."""
-    for d in (f'musik/{name}', name, f'{name}1', f'musik/{name}1'):
+    for d in (f'musik/{name}', f'nacht/{name}', name, f'{name}1', f'musik/{name}1'):
         p = repo / f'assets/klang/{d}.ogg'
         if p.exists():
             return dekodiere(['-i', str(p)], kanaele)
