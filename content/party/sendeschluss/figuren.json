@@ -1,0 +1,581 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Kanon der Figuren von Sendeschluss 1961. Koordinaten in Metern auf dem Raster aus raeume.json; sie zeigen den Platz während der Ermittlungsrunden.",
+  "lookHinweis": "Haut- und Haarfarben sind über alle Figuren gestreut. kopf: Renderer-Kopfbedeckung (none, bun, cap, bowler, beret, cloche, fedora, detektivhut); statur und schnitt wie im Renderer (slim/normal/broad/tall/small, suit/dress).",
+  "detektiv": {
+    "id": "detective",
+    "title": "Der Kommissar / Die Kommissarin",
+    "selectableGenders": [
+      "m",
+      "w"
+    ],
+    "colorCode": "#C2AD86",
+    "farbname": "Trenchcoat-Beige",
+    "startRoom": "studio",
+    "ermittlungsOrt": "am_beraterstuhl",
+    "coordinates": {
+      "x": 3.5,
+      "y": 11.5
+    },
+    "visualSpecs": {
+      "silhouette": "Mittelgroß, ruhige Haltung, Hände in den Manteltaschen",
+      "baseOutfit": "Beiger Trenchcoat über einem grauen Anzug, Schuhe mit Gummisohlen",
+      "accessories": [
+        "Hut mit schmaler Krempe",
+        "Notizbuch mit Gummiband",
+        "Bleistift aus der Requisite"
+      ],
+      "interactiveTool": "Taschenlampe",
+      "idleAnimation": "Klappt das Notizbuch auf, liest eine Zeile und schüttelt den Kopf"
+    },
+    "tatnacht": "Du bist seit sechs Folgen der Fachberater dieser Serie. In der Dunkelminute sitzt du auf deinem Klappstuhl neben Kamera 1. Du siehst nichts, und du hörst einen Schrei, der im Drehbuch steht.",
+    "auftrag": "Um zwanzig nach neun ruft die Polizei an, deine eigene Dienststelle. Dein Chef sagt: „Du bist doch schon da. Finde heraus, wer das war. Und zwar vor Sendeschluss.“",
+    "nieVerdaechtig": true,
+    "look": {
+      "haut": "#dcae8b",
+      "haar": "#3b2a1e",
+      "kopf": "fedora",
+      "statur": "normal",
+      "schnitt": "suit"
+    }
+  },
+  "opfer": {
+    "id": "quast",
+    "name": "Leopold Quast",
+    "age": 57,
+    "geschlecht": "m",
+    "roleTitle": "Autor von „Nebel über Dover“",
+    "isNpc": true,
+    "colorCode": "#5A5F7D",
+    "farbname": "Nebelblau",
+    "startRoom": "kulisse",
+    "ermittlungsOrt": "beim_toten",
+    "coordinates": {
+      "x": 18.5,
+      "y": 13.5
+    },
+    "status": "Tot. Er liegt auf dem Sofa der Kulisse unter einem Samttuch. Bis zum Abbruch der Sendung saß er im Ohrensessel, und das ganze Land sah ihm dabei zu.",
+    "visualSpecs": {
+      "silhouette": "Rund, weiche Schultern, zerzauster grauer Haarkranz",
+      "outfit": "Nebelblauer Hausmantel von Lord Ashcombe, darunter das eigene Hemd mit Tintenfleck",
+      "distinguishingFeature": "Tintenfleck am rechten Mittelfinger und eine leere Innentasche",
+      "idleAnimation": "Liegt still unter dem Samttuch"
+    },
+    "motiveAndConflict": "Quast schrieb den größten Krimi des Landes und verriet niemandem das Ende. Den letzten Umschlag trug er versiegelt bei sich. Er sagte vor allen: „Heute bekommt jeder, was ihm zusteht.“ Vier Leute hörten darin eine Drohung.",
+    "warmeSeite": "Er schrieb jedem im Haus zum Geburtstag einen kleinen Krimi. Der Beschenkte war darin immer der Held.",
+    "erinnerung": "Am Nachmittag schrieb er das letzte Blatt noch einmal ganz neu. Danach pfiff er im Flur, und das tat er sonst nie.",
+    "look": {
+      "haut": "#ecc9ad",
+      "haar": "#a9a9ad",
+      "kopf": "none",
+      "statur": "broad",
+      "schnitt": "suit"
+    }
+  },
+  "figuren": [
+    {
+      "id": "thea",
+      "name": "Thea",
+      "vollerName": "Thea Winkel",
+      "aussprache": "TE-a",
+      "age": 44,
+      "geschlecht": "w",
+      "herkunft": "berlinisch",
+      "tier": 1,
+      "besetzungsplatz": 1,
+      "minPlayers": 1,
+      "roleTitle": "Die Maskenbildnerin",
+      "isPotentialKiller": true,
+      "colorCode": "#ECE7DB",
+      "farbname": "Kittelweiß",
+      "startRoom": "maske",
+      "ermittlungsOrt": "am_schminktisch",
+      "coordinates": {
+        "x": 23.5,
+        "y": 9.5
+      },
+      "visualSpecs": {
+        "silhouette": "Kräftig, aufgekrempelte Ärmel, ein Kissen voller Nadeln am Handgelenk",
+        "outfit": "Kittelweißer Arbeitsmantel über einem dunklen Kleid, bequeme Schuhe",
+        "distinguishingFeature": "Gebogene Perückennadeln am Kragen und Puder an den Fingern",
+        "idleAnimation": "Dreht einen Pinsel zwischen den Fingern und mustert jedes Gesicht"
+      },
+      "motiveAndConflict": "Thea schrieb Quast ein Jahr lang Briefe, die sonst niemand kennen sollte. Er antwortete nie. Dafür sprach Lady Evelyn ihre Sätze jeden Mittwoch im Fernsehen, Wort für Wort.",
+      "blackoutAlibi": "Behauptet, in der Dunkelminute in der Maske gewesen zu sein.",
+      "roleSecret": "Am Nachmittag hat sie Kostüme des Hauses gegen Geld an einen Faschingsverein verliehen.",
+      "persoenlichesZiel": "Niemand soll erfahren, dass die Kostüme verliehen sind.",
+      "nebendelikt": {
+        "id": "nd_kostueme",
+        "text": "Verleiht die Kostüme des Hauses gegen Geld an einen Faschingsverein."
+      },
+      "loyalitaet": {
+        "zu": "vera",
+        "grund": "Vera hat ihr als Einzige im Haus je einen Blumenstrauß geschenkt."
+      },
+      "luegen": [
+        {
+          "id": "luege_thea_fundus",
+          "behauptung": "Im Fundus fehlt kein einziger Knopf.",
+          "wahrheit": "Sieben Kostüme sind an einen Faschingsverein verliehen, gegen Geld im Umschlag.",
+          "duWahrheit": "Sieben Kostüme hast du an einen Faschingsverein verliehen, gegen Geld im Umschlag."
+        },
+        {
+          "id": "luege_thea_briefe",
+          "behauptung": "Mit Quast habe ich nur über Puder gesprochen.",
+          "wahrheit": "Sie hat ihm ein Jahr lang Briefe geschrieben. Er machte daraus Sätze für seine Serie.",
+          "duWahrheit": "Du hast ihm ein Jahr lang Briefe geschrieben. Er machte daraus Sätze für seine Serie."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie pudert in der Maske Marlies für die Ansage. In der Dunkelminute wird ihr Bildschirm schwarz, und sie pudert einfach weiter. Nach dem Abbruch räumt sie auf, weil Aufräumen gegen Angst hilft."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Sendung holt sie den Brieföffner aus dem Autorenzimmer und legt ihn statt des Theaterdolchs auf das Tischchen. In der Dunkelminute geht sie durch die Kulissentür zum Ohrensessel. Niemand sieht etwas, und der Schrei der Serie übertönt den Rest. Sie nimmt den Umschlag aus Quasts Innentasche. Eine Perückennadel bleibt im Polster zurück. Den Umschlag versteckt sie unter einer Perücke in der Maske.",
+        "smokingGun": "In der Rückenlehne des Ohrensessels steckt eine gebogene Perückennadel aus Theas Kragen.",
+        "zusatzindiz": "In einer Manteltasche im Fundus steckt ein Brief von Thea an Quast, mit einer angestrichenen Zeile."
+      },
+      "look": {
+        "haut": "#f0cfb6",
+        "haar": "#7b4a2b",
+        "kopf": "bun",
+        "statur": "normal",
+        "schnitt": "dress"
+      },
+      "alltag": "Kennt jedes Gesicht im Haus ohne Puder und verrät nie, wer die Augenringe hat."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "vollerName": "Bruno Kessel",
+      "aussprache": "BRU-no",
+      "age": 36,
+      "geschlecht": "m",
+      "herkunft": "sächsisch",
+      "tier": 1,
+      "besetzungsplatz": 2,
+      "minPlayers": 2,
+      "roleTitle": "Der Kameramann",
+      "isPotentialKiller": true,
+      "colorCode": "#8A6536",
+      "farbname": "Kamelbraun",
+      "startRoom": "studio",
+      "ermittlungsOrt": "an_kamera_2",
+      "coordinates": {
+        "x": 11.5,
+        "y": 10.5
+      },
+      "visualSpecs": {
+        "silhouette": "Groß, hager, eine Schulter tiefer als die andere",
+        "outfit": "Kamelbraune Strickjacke mit Lederflicken, Hose mit vielen Taschen",
+        "distinguishingFeature": "Streifen weißes Klebeband am linken Ärmel, jeder mit Zahlen beschriftet",
+        "idleAnimation": "Kneift ein Auge zu und misst mit dem Daumen den Abstand"
+      },
+      "motiveAndConflict": "Brunos Bruder Karl saß unschuldig in Haft. Bruno erzählte es Quast eines Nachts in der Kantine. Seitdem gibt es in der Serie einen Verdächtigen mit Karls Gesicht und Karls Geschichte.",
+      "blackoutAlibi": "Behauptet, in der Dunkelminute hinter Kamera 2 gesessen zu haben.",
+      "roleSecret": "In seinem Kamerakoffer liegt die kleine Filmkamera des Hauses, mit der er sonntags Hochzeiten filmt.",
+      "persoenlichesZiel": "Niemand soll in den Kamerakoffer schauen.",
+      "nebendelikt": {
+        "id": "nd_hochzeit",
+        "text": "Filmt sonntags gegen Geld Hochzeiten mit der Kamera des Hauses."
+      },
+      "loyalitaet": {
+        "zu": "enzo",
+        "grund": "Enzo hat ihm noch nie eine Frage gestellt, die er nicht beantworten wollte."
+      },
+      "luegen": [
+        {
+          "id": "luege_bruno_koffer",
+          "behauptung": "In meinem Koffer sind nur Objektive.",
+          "wahrheit": "Darin liegt die kleine Filmkamera des Hauses, mit der er sonntags Hochzeiten filmt.",
+          "duWahrheit": "Darin liegt die kleine Filmkamera des Hauses, mit der du sonntags Hochzeiten filmst."
+        },
+        {
+          "id": "luege_bruno_bruder",
+          "behauptung": "Geschwister habe ich keine.",
+          "wahrheit": "Sein Bruder Karl saß unschuldig in Haft. Quast hat daraus eine Figur der Serie gemacht.",
+          "duWahrheit": "Dein Bruder Karl saß unschuldig in Haft. Quast hat daraus eine Figur der Serie gemacht."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er sitzt hinter Kamera 2 und wartet auf das Licht. Nur wenn Thea die Tat begeht, ist sein Hocker leer: Dann holt er im Dunkeln eine leere Filmrolle für den nächsten Sonntag aus dem Filmarchiv."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Sendung holt er den Brieföffner aus dem Autorenzimmer und tauscht ihn gegen den Theaterdolch. In der Dunkelminute kennt er den Weg zum Ohrensessel blind, denn er hat ihn seit sechs Folgen im Sucher. Er nimmt den Umschlag aus Quasts Innentasche. Ein Streifen Klebeband von seinem Ärmel bleibt an der Lehne hängen. Den Umschlag versteckt er im Filmarchiv, in der Dose mit dem Testbild.",
+        "smokingGun": "An der Armlehne des Ohrensessels klebt ein Streifen weißes Klebeband mit Zahlen in Brunos Handschrift.",
+        "zusatzindiz": "Unter der Filmrolle im Kamerakoffer liegt ein Foto von Brunos Bruder, beschriftet von Quast."
+      },
+      "look": {
+        "haut": "#e2b893",
+        "haar": "#5a4630",
+        "kopf": "cap",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Redet wenig und sieht viel. Nach Feierabend schaut er sich fremde Hochzeiten an und freut sich mit."
+    },
+    {
+      "id": "vera",
+      "name": "Vera",
+      "vollerName": "Vera Sandow",
+      "aussprache": "WE-ra",
+      "age": 39,
+      "geschlecht": "w",
+      "herkunft": "norddeutsch",
+      "tier": 1,
+      "besetzungsplatz": 3,
+      "minPlayers": 3,
+      "roleTitle": "Die Hauptdarstellerin",
+      "isPotentialKiller": true,
+      "colorCode": "#9B1C3C",
+      "farbname": "Rubinrot",
+      "startRoom": "kulisse",
+      "ermittlungsOrt": "am_papierfarn",
+      "coordinates": {
+        "x": 16.5,
+        "y": 13.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schlank, sehr aufrecht, immer mit dem Gesicht zur Kamera",
+        "outfit": "Rubinrotes Abendkleid von Lady Evelyn, darüber eine weiße Stola mit Fransen",
+        "distinguishingFeature": "Weiße Stola und ein Lächeln, das auf Zuruf kommt",
+        "idleAnimation": "Hebt das Kinn ins Licht und prüft, ob eine Kamera läuft"
+      },
+      "motiveAndConflict": "Veras Schrei ist der berühmteste des Landes. Ihre Stimme trägt ihn seit Jahren nicht mehr. Quast wusste es, und er wollte heute eine Änderung am Schrei. Mehr sagte er nicht.",
+      "blackoutAlibi": "Behauptet, alle hätten in der Dunkelminute ihren Schrei gehört.",
+      "roleSecret": "Ihr berühmter Schrei kommt seit Jahren vom Tonband.",
+      "persoenlichesZiel": "Niemand soll erfahren, dass der Schrei vom Band kommt.",
+      "nebendelikt": {
+        "id": "nd_schrei",
+        "text": "Lässt ihren berühmten Schrei seit Jahren vom Tonband einspielen."
+      },
+      "loyalitaet": {
+        "zu": "poldi",
+        "grund": "Poldi hat ihr Geheimnis nie weitererzählt, nicht einmal als Witz."
+      },
+      "luegen": [
+        {
+          "id": "luege_vera_schrei",
+          "behauptung": "Alle haben meinen Schrei gehört. Den schreit mir niemand nach.",
+          "wahrheit": "Ihr Schrei kommt seit Jahren vom Tonband. Ihre Stimme trägt ihn nicht mehr.",
+          "duWahrheit": "Dein Schrei kommt seit Jahren vom Tonband. Deine Stimme trägt ihn nicht mehr."
+        },
+        {
+          "id": "luege_vera_streit",
+          "behauptung": "Quast und ich haben uns nie gestritten.",
+          "wahrheit": "Am Nachmittag hat sie ihn angefleht, am Schrei nichts zu ändern. Er lächelte nur.",
+          "duWahrheit": "Am Nachmittag hast du ihn angefleht, am Schrei nichts zu ändern. Er lächelte nur."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Kurz vor der Dunkelminute geht sie aus dem Bild. Sie steht im Dunkeln neben dem Geräuschetisch und bewegt nur die Lippen, während der Schrei vom Band läuft. Nach dem Abbruch bleibt sie in der Kulisse sitzen."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Sendung holt sie den Brieföffner aus dem Autorenzimmer und tauscht ihn gegen den Theaterdolch. In der Dunkelminute geht sie nicht zum Geräuschetisch, sondern zurück zum Ohrensessel. Ihr eigener Schrei vom Band gibt ihr das beste Alibi des Landes. Sie nimmt den Umschlag aus Quasts Innentasche, und das Siegel bricht an einer Ecke. Den Umschlag versteckt sie im falschen Tresor hinter dem Ölbild.",
+        "smokingGun": "In den Fransen ihrer Stola hängt ein Krümel roter Siegellack vom Umschlag mit dem letzten Blatt.",
+        "zusatzindiz": "In der Tonbandschachtel liegt ein Zettel von Quast: Der Schrei soll heute ohne Band kommen."
+      },
+      "look": {
+        "haut": "#f3d8c6",
+        "haar": "#d9b46a",
+        "kopf": "none",
+        "statur": "slim",
+        "schnitt": "dress"
+      },
+      "alltag": "Bekommt jede Woche einen Waschkorb voller Post und beantwortet jeden Brief selbst, mit der Hand."
+    },
+    {
+      "id": "voss",
+      "name": "Voss",
+      "vollerName": "Henning Voss",
+      "aussprache": "FOSS",
+      "age": 48,
+      "geschlecht": "m",
+      "herkunft": "westfälisch",
+      "tier": 1,
+      "besetzungsplatz": 4,
+      "minPlayers": 4,
+      "roleTitle": "Der Regisseur",
+      "isPotentialKiller": true,
+      "colorCode": "#2E343D",
+      "farbname": "Anthrazit",
+      "startRoom": "regie",
+      "ermittlungsOrt": "am_regiepult",
+      "coordinates": {
+        "x": 4.5,
+        "y": 4.5
+      },
+      "visualSpecs": {
+        "silhouette": "Kantig, gerade, ein Mann wie ein Lineal",
+        "outfit": "Anthrazitfarbener Anzug, schmale Krawatte, Stoppuhr an einer Schnur",
+        "distinguishingFeature": "Angekauter Rotstift hinter dem Ohr und eine Stoppuhr um den Hals",
+        "idleAnimation": "Schaut auf die Stoppuhr, zählt leise und kaut auf dem Rotstift"
+      },
+      "motiveAndConflict": "Die Folgen drei, vier und fünf hat in Wahrheit Voss geschrieben. Quast fiel nichts mehr ein. Im Abspann stand trotzdem jedes Mal nur ein Name, und es war nicht der von Voss.",
+      "blackoutAlibi": "Behauptet, in der Dunkelminute am Regiepult die Sekunden gezählt zu haben.",
+      "roleSecret": "Vor der Sendung hat er einer Zeitung für Geld den Mörder der Serie verraten. Den Namen hat er geraten.",
+      "persoenlichesZiel": "Niemand soll von dem Geschäft mit der Zeitung erfahren.",
+      "nebendelikt": {
+        "id": "nd_presse",
+        "text": "Hat einer Zeitung für Geld den Mörder der Serie verraten und den Namen nur geraten."
+      },
+      "loyalitaet": {
+        "zu": "hedda",
+        "grund": "Hedda ist die Einzige, die ihm je offen widersprochen hat. Das achtet er."
+      },
+      "luegen": [
+        {
+          "id": "luege_voss_presse",
+          "behauptung": "Mit der Presse rede ich nicht.",
+          "wahrheit": "Er hat einer Zeitung für Geld den Mörder der Serie verraten. Den Namen hat er geraten.",
+          "duWahrheit": "Du hast einer Zeitung für Geld den Mörder der Serie verraten. Den Namen hast du geraten."
+        },
+        {
+          "id": "luege_voss_buch",
+          "behauptung": "Quast hat jede Zeile selbst geschrieben.",
+          "wahrheit": "Die Folgen drei, vier und fünf hat Voss geschrieben. Quast ließ seinen Namen weg.",
+          "duWahrheit": "Die Folgen drei, vier und fünf hast du geschrieben. Quast ließ deinen Namen weg."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er sitzt am Regiepult und zählt über die Kopfhörer von eins bis sechzig. Bei vierzig muss er husten und ärgert sich darüber. Dann gibt er das Zeichen für das Licht."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Sendung holt er den Brieföffner aus dem Autorenzimmer und tauscht ihn gegen den Theaterdolch. In der Dunkelminute zählt er bis zehn, legt den Kopfhörer ab und geht durch das dunkle Studio zum Ohrensessel. Er nimmt den Umschlag aus Quasts Innentasche. Der Rotstift bricht und bleibt im Polster zurück. Den Umschlag versteckt er im Filmarchiv, zwischen den alten Drehbüchern.",
+        "smokingGun": "Zwischen Polster und Lehne des Ohrensessels steckt ein abgebrochener, angekauter Rotstift von Voss.",
+        "zusatzindiz": "Hinten im Regiebuch klebt ein Entwurf für den Abspann. Der Name Voss ist durchgestrichen."
+      },
+      "look": {
+        "haut": "#e9c5a9",
+        "haar": "#6f6a66",
+        "kopf": "none",
+        "statur": "normal",
+        "schnitt": "suit"
+      },
+      "alltag": "Lebt nach der Stoppuhr. Sein Frühstücksei kocht genau vier Minuten und fünfzig Sekunden."
+    },
+    {
+      "id": "marlies",
+      "name": "Marlies",
+      "vollerName": "Marlies Engel",
+      "aussprache": "MAR-lies",
+      "age": 27,
+      "geschlecht": "w",
+      "herkunft": "rheinisch",
+      "tier": 2,
+      "besetzungsplatz": 5,
+      "minPlayers": 5,
+      "roleTitle": "Die Ansagerin",
+      "isPotentialKiller": false,
+      "colorCode": "#8EC3DC",
+      "farbname": "Himmelblau",
+      "startRoom": "maske",
+      "ermittlungsOrt": "am_frisierstuhl",
+      "coordinates": {
+        "x": 25.5,
+        "y": 12.5
+      },
+      "visualSpecs": {
+        "silhouette": "Zierlich, gerade Schultern, Hände immer gefaltet",
+        "outfit": "Himmelblaues Kostüm mit weißem Kragen, Perlenkette",
+        "distinguishingFeature": "Eine Stimme wie ein frisch gebügeltes Tischtuch",
+        "idleAnimation": "Faltet die Hände und lächelt genau drei Sekunden lang"
+      },
+      "motiveAndConflict": "Marlies sagt seit zwei Jahren das Programm an. Sie bewunderte Quast und fürchtete seine Tippfehler. Vor der Sendung hörte sie im Flur, wie er telefonierte.",
+      "blackoutAlibi": "Saß in der Maske und wartete auf ihren Auftritt nach der Sendung.",
+      "roleSecret": "Sie liest jede Ansage von einem Zettel ab. Am Nachmittag sah sie, wie jemand Kostüme aus dem Haus trug.",
+      "persoenlichesZiel": "Das Land soll weiter glauben, dass sie jede Ansage auswendig kann.",
+      "nebendelikt": {
+        "id": "nd_zettel",
+        "text": "Liest jede Ansage heimlich von einem Zettel unter dem Tisch ab."
+      },
+      "loyalitaet": {
+        "zu": "thea",
+        "grund": "Thea hat ihr vor der ersten Sendung die Hand gehalten, bis das Rotlicht anging."
+      },
+      "luegen": [
+        {
+          "id": "luege_marlies_auswendig",
+          "behauptung": "Ich spreche jede Ansage frei, ohne Zettel.",
+          "wahrheit": "Unter ihrem Tisch klebt jeden Abend ein Zettel mit dem ganzen Text.",
+          "duWahrheit": "Unter deinem Tisch klebt jeden Abend ein Zettel mit dem ganzen Text."
+        }
+      ],
+      "look": {
+        "haut": "#f2d2bd",
+        "haar": "#c9853f",
+        "kopf": "none",
+        "statur": "small",
+        "schnitt": "dress"
+      },
+      "alltag": "Übt vor dem Badezimmerspiegel und sagt ihrer Mutter jeden Sonntag das Mittagessen an."
+    },
+    {
+      "id": "enzo",
+      "name": "Enzo",
+      "vollerName": "Enzo Rinaldi",
+      "aussprache": "EN-zo",
+      "age": 24,
+      "geschlecht": "m",
+      "herkunft": "italienisch",
+      "tier": 2,
+      "besetzungsplatz": 6,
+      "minPlayers": 6,
+      "roleTitle": "Der Beleuchter",
+      "isPotentialKiller": false,
+      "colorCode": "#2F6DA3",
+      "farbname": "Arbeitsblau",
+      "startRoom": "studio",
+      "ermittlungsOrt": "am_lichtpult",
+      "coordinates": {
+        "x": 9.5,
+        "y": 9.5
+      },
+      "visualSpecs": {
+        "silhouette": "Drahtig, schnell, ständig auf Zehenspitzen",
+        "outfit": "Arbeitsblauer Overall, Werkzeuggürtel, Halstuch",
+        "distinguishingFeature": "Dicke Lederhandschuhe im Gürtel und ein Lied auf den Lippen",
+        "idleAnimation": "Summt, tippt an einen Schalter und schaut nach oben"
+      },
+      "motiveAndConflict": "Enzo kam vor zwei Jahren aus Verona. Er löscht und entzündet jeden Mittwoch einen ganzen Salon. Quast ließ ihn die Dunkelminute siebzehnmal proben und lobte ihn kein einziges Mal.",
+      "blackoutAlibi": "Stand am Lichtpult und wartete auf das Zeichen für das Licht.",
+      "roleSecret": "Sonntags leuchtet er Hochzeiten aus, mit den Scheinwerfern des Hauses.",
+      "persoenlichesZiel": "Niemand soll merken, dass am Sonntag Scheinwerfer fehlen.",
+      "nebendelikt": {
+        "id": "nd_sonntag",
+        "text": "Leiht sich sonntags heimlich die Scheinwerfer des Hauses aus."
+      },
+      "loyalitaet": {
+        "zu": "bruno",
+        "grund": "Bruno hat ihm Deutsch beigebracht, mit Filmtiteln."
+      },
+      "luegen": [
+        {
+          "id": "luege_enzo_sonntag",
+          "behauptung": "Sonntags schlafe ich bis Mittag.",
+          "wahrheit": "Sonntags leuchtet er Hochzeiten aus, und die Lampen gehören dem Haus.",
+          "duWahrheit": "Sonntags leuchtest du Hochzeiten aus, und die Lampen gehören dem Haus."
+        }
+      ],
+      "look": {
+        "haut": "#cf9a6c",
+        "haar": "#1f1a17",
+        "kopf": "none",
+        "statur": "slim",
+        "schnitt": "suit"
+      },
+      "alltag": "Schickt jeden Monat Geld nach Verona und ein Foto von sich neben dem größten Scheinwerfer."
+    },
+    {
+      "id": "poldi",
+      "name": "Poldi",
+      "vollerName": "Leopold „Poldi“ Navratil",
+      "aussprache": "POL-di",
+      "age": 61,
+      "geschlecht": "m",
+      "herkunft": "österreichisch",
+      "tier": 3,
+      "besetzungsplatz": 7,
+      "minPlayers": 7,
+      "roleTitle": "Der Geräuschemacher",
+      "isPotentialKiller": false,
+      "colorCode": "#3E7352",
+      "farbname": "Tannengrün",
+      "startRoom": "studio",
+      "ermittlungsOrt": "am_geraeuschetisch",
+      "coordinates": {
+        "x": 5.5,
+        "y": 14.5
+      },
+      "visualSpecs": {
+        "silhouette": "Rundlich, kurze Beine, flinke Hände",
+        "outfit": "Tannengrüne Strickweste, Fliege, zwei verschiedene Schuhe",
+        "distinguishingFeature": "Zwei verschiedene Schuhe, einer für den Herrn und einer für die Dame",
+        "idleAnimation": "Öffnet eine kleine Tür ohne Zimmer und schließt sie wieder"
+      },
+      "motiveAndConflict": "Poldi macht seit dreißig Jahren Geräusche, erst für das Radio, jetzt für das Fernsehen. Er kennt Veras Geheimnis und hat ihr sein Wort gegeben. Quast und er tauften sich gegenseitig „die zwei Leopolde“.",
+      "blackoutAlibi": "Machte am Geräuschetisch Schritte, Wind und eine Tür.",
+      "roleSecret": "Er spielt Veras Schrei vom Tonband ein und hat versprochen, darüber zu schweigen.",
+      "persoenlichesZiel": "Veras Geheimnis soll ein Geheimnis bleiben.",
+      "nebendelikt": {
+        "id": "nd_teller",
+        "text": "Hat für ein einziges Geräusch zwölf Teller der Kantine zerbrochen und es auf die Hauskatze geschoben."
+      },
+      "loyalitaet": {
+        "zu": "vera",
+        "grund": "Er hat ihr sein Wort gegeben, und ein Wort aus Wien gilt."
+      },
+      "luegen": [
+        {
+          "id": "luege_poldi_teller",
+          "behauptung": "Die Teller in der Kantine hat die Hauskatze zerbrochen.",
+          "wahrheit": "Er hat zwölf Teller für ein einziges Geräusch gebraucht. Die Katze war nicht einmal im Haus.",
+          "duWahrheit": "Du hast zwölf Teller für ein einziges Geräusch gebraucht. Die Katze war nicht einmal im Haus."
+        }
+      ],
+      "look": {
+        "haut": "#eac3a6",
+        "haar": "#dcdcdc",
+        "kopf": "beret",
+        "statur": "small",
+        "schnitt": "suit"
+      },
+      "alltag": "Sammelt Türklinken. Er behauptet, jede klinge nach einem anderen Bundesland."
+    },
+    {
+      "id": "hedda",
+      "name": "Hedda",
+      "vollerName": "Hedda Seidel",
+      "aussprache": "HED-da",
+      "age": 34,
+      "geschlecht": "w",
+      "herkunft": "hessisch",
+      "tier": 3,
+      "besetzungsplatz": 8,
+      "minPlayers": 8,
+      "roleTitle": "Die Tonmeisterin",
+      "isPotentialKiller": false,
+      "colorCode": "#D09A2C",
+      "farbname": "Senfgelb",
+      "startRoom": "tonkabine",
+      "ermittlungsOrt": "am_mischpult",
+      "coordinates": {
+        "x": 9.5,
+        "y": 4.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schmal, still, den Kopf immer leicht schräg",
+        "outfit": "Senfgelber Rollkragenpullover, weite Hose, Kopfhörer um den Hals",
+        "distinguishingFeature": "Große Kopfhörer und ein Blick, der durch Wände hört",
+        "idleAnimation": "Schiebt einen Regler, lauscht und schiebt ihn zurück"
+      },
+      "motiveAndConflict": "Hedda ist die erste Frau am Mischpult des Hauses. Voss hat sie geholt, gegen den Willen von allen. Sie hört, was andere überhören, und manchmal auch, was sie nichts angeht.",
+      "blackoutAlibi": "Saß in der Tonkabine und hörte alle Leitungen mit.",
+      "roleSecret": "Sie lässt in den Pausen die Mikrofone offen. So hörte sie Voss mit einer Zeitung telefonieren.",
+      "persoenlichesZiel": "Niemand soll erfahren, dass sie in den Pausen mithört.",
+      "nebendelikt": {
+        "id": "nd_mikrofon",
+        "text": "Lässt in den Pausen heimlich die Mikrofone offen und hört zu."
+      },
+      "loyalitaet": {
+        "zu": "voss",
+        "grund": "Voss hat sie ans Mischpult geholt, als alle anderen lachten."
+      },
+      "luegen": [
+        {
+          "id": "luege_hedda_mikrofon",
+          "behauptung": "In den Pausen sind bei mir alle Mikrofone zu.",
+          "wahrheit": "Sie lässt die Mikrofone offen und hört die Gespräche der anderen mit.",
+          "duWahrheit": "Du lässt die Mikrofone offen und hörst die Gespräche der anderen mit."
+        }
+      ],
+      "look": {
+        "haut": "#e8c0a0",
+        "haar": "#2a201b",
+        "kopf": "none",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Nimmt auf ihrem Dach Regen auf und kann am Klang sagen, ob es Dienstag ist."
+    }
+  ]
+}

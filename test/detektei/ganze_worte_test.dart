@@ -8,10 +8,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
-import 'package:mordakte/abend/einrichtung/abschnitte.dart' show EinrichtungsTafel;
 import 'package:mordakte/abend/online/lobby_besetzung.dart' show LobbyStand, zeigeLobbyWahl;
 import 'package:mordakte/abend/rollen_uebersicht.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/detektei/druck_teile.dart';
+import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/schreibtisch.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
@@ -21,6 +22,7 @@ import 'package:mordakte/party/datei_teilen.dart';
 import 'package:mordakte/party/druck_speichern_stub.dart' as app;
 import 'package:mordakte/party/druck_tafel.dart';
 import 'package:mordakte/party/kammer_tafel.dart';
+import 'package:mordakte/stil/mappe/assistent_formular.dart' show MAnkreuzWahl;
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/party_druck.dart' show kammerTeil;
 import 'package:mordakte_core/runden.dart' show Sitz;
@@ -29,6 +31,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../abend/online_hilfe.dart';
 import '../party_widgets/hilfe.dart' show partyDaten;
+
+import '../schriften.dart';
 
 /// Prüft jeden Absatz unter [bereich]: Jedes Wort steht in einer einzigen Zeile.
 void keinWortGeteilt(WidgetTester tester, Finder bereich) {
@@ -71,23 +75,8 @@ Future<void> warteBis(WidgetTester tester, Finder finder, {bool lang = false}) a
 }
 
 void main() {
-  setUpAll(() async {
-    // Die echten Schriften der App, damit Textbreiten wie auf dem Gerät gemessen werden.
-    final elite = FontLoader('SpecialElite')..addFont(rootBundle.load('assets/fonts/SpecialElite-Regular.ttf'));
-    final inter = FontLoader('Inter')
-      ..addFont(rootBundle.load('assets/fonts/Inter-Regular.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Inter-SemiBold.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Inter-Bold.ttf'));
-    final playfair = FontLoader('Playfair')..addFont(rootBundle.load('assets/fonts/PlayfairDisplay-Variabel.ttf'));
-    final lora = FontLoader('Lora')
-      ..addFont(rootBundle.load('assets/fonts/Lora-Variabel.ttf'))
-      ..addFont(rootBundle.load('assets/fonts/Lora-Kursiv-Variabel.ttf'));
-    final courier = FontLoader('CourierPrime')..addFont(rootBundle.load('assets/fonts/CourierPrime-Regular.ttf'));
-    final caveat = FontLoader('Caveat')..addFont(rootBundle.load('assets/fonts/Caveat-Variabel.ttf'));
-    for (final l in [elite, inter, playfair, lora, courier, caveat]) {
-      await l.load();
-    }
-  });
+  // Die echten Schriften der App, damit Textbreiten wie auf dem Gerät gemessen werden.
+  setUpAll(ladeSchriften);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   /// Öffnet [ort] auf einem Handy (320 px, doppelte Schrift) und wartet, bis [bereit] da ist.
@@ -144,7 +133,7 @@ void main() {
   });
 
   testWidgets('Detektei: 320 px, doppelte Schrift, kein Wort geteilt (auch „Sammlung“ auf der Karteikarte)', (tester) async {
-    final state = await oeffnen(tester, Routes.start, bereit: find.text('Blue Palm Motel'));
+    final state = await oeffnen(tester, Routes.start, bereit: find.text('Dein erster Fall'));
     expect(find.text('Sammlung'), findsOneWidget);
     keinWortGeteilt(tester, find.byType(RollFlaeche));
     await schliessen(tester, state);
@@ -159,34 +148,22 @@ void main() {
     });
   }
 
-  testWidgets('Druckmappe: 320 px, doppelte Schrift, der Deckel teilt kein Wort', (tester) async {
-    // Bereit, wenn Deckel und Einstellungen stehen (Katalog und Kammerspiel aus dem Bündel).
+  testWidgets('Druckmappe: 320 px, doppelte Schrift, Titel, Schritte und Einstellungen teilen kein Wort', (tester) async {
+    // Bereit, wenn Titel und Einstellungen stehen (Katalog und Kammerspiel aus dem Bündel).
     final state = await oeffnen(tester, Routes.druckmappeVon('schlosskeller'), bereit: find.text('Druckmappe vorbereiten'));
-    expect(find.text('Spuk im Schlosskeller'), findsOneWidget);
+    expect(find.textContaining('Spuk im Schlosskeller'), findsOneWidget);
     expect(find.text('Druckmappe'), findsWidgets);
-    keinWortGeteilt(tester, find.byType(MAktenmappe));
-    // Die Anleitung in Schritten: Jeder Schritt beginnt eine eigene Zeile.
-    final hinweis = tester.renderObject<RenderParagraph>(find.textContaining('So geht'));
-    final text = hinweis.text.toPlainText();
-    var oben = -1.0;
-    for (final anfang in ['So geht', '1. ', '2. ', '3. ']) {
-      final i = text.indexOf(anfang);
-      expect(i, greaterThanOrEqualTo(0), reason: anfang);
-      final box = hinweis.getBoxesForSelection(TextSelection(baseOffset: i, extentOffset: i + 1)).first;
-      expect(box.left, lessThan(1), reason: '„$anfang“ steht am Zeilenanfang');
-      expect(box.top, greaterThan(oben), reason: '„$anfang“ steht unter dem Schritt davor');
-      oben = box.top;
-    }
-    // Die Druckmappe bietet keine Erzählerakte an (E16); der Deckel nennt sie nicht.
-    expect(text, isNot(contains('Erzählerakte')));
+    // Jeder Schritt der Anleitung steht unter dem davor, und keiner nennt eine Erzählerakte (E16).
+    expect(tester.widget<DruckSchritte>(find.byType(DruckSchritte)).text, isNot(contains('Erzählerakte')));
+    keinWortGeteilt(tester, find.byType(DruckSchritte));
+    final nummern = [for (final n in ['1', '2', '3']) tester.getRect(find.descendant(of: find.byType(DruckSchritte), matching: find.text(n)))];
+    expect(nummern[0].bottom, lessThan(nummern[1].top));
+    expect(nummern[1].bottom, lessThan(nummern[2].top));
     // Schritt 2 nennt den Knopf in der Fußleiste: auch er bleibt ganz.
     keinWortGeteilt(tester, find.ancestor(of: find.text('Druckmappe vorbereiten'), matching: find.byType(MKnopf)));
     // Die Einstellungen des Kammerspiels darunter: Personen mit der Zeile, was die Zahl bedeutet, und wer ermittelt.
-    for (final kopf in [_de.detektei_druck_personen, _de.detektei_druck_detektiv]) {
-      final tafel = find.ancestor(of: find.text(kopf.toUpperCase(), skipOffstage: false), matching: find.byType(EinrichtungsTafel));
-      expect(tafel, findsOneWidget, reason: kopf);
-      keinWortGeteilt(tester, tafel);
-    }
+    keinWortGeteilt(tester, find.byType(TischRegler));
+    keinWortGeteilt(tester, find.byType(MAnkreuzWahl<String>));
     expect(find.text(_de.detektei_druck_personen_rollen('8'), skipOffstage: false), findsOneWidget);
     await schliessen(tester, state);
   });
@@ -221,7 +198,7 @@ void main() {
     await schliessen(tester, state);
   });
 
-  testWidgets('Steckbriefe in der Android-App: 320 px, doppelte Schrift, „Charakterübersicht“ steht als Zeile über „Herunterladen“ und „Teilen“', (tester) async {
+  testWidgets('Steckbriefe in der Android-App: 320 px, doppelte Schrift, kein Wort geteilt', (tester) async {
     androidNachspielen();
     await tester.runAsync(() async {
       await PartyDaten.laden(rootBundle, fall: 'schlosskeller');
@@ -231,10 +208,6 @@ void main() {
     await tester.ensureVisible(find.text('Charakterübersicht'));
     await tester.tap(find.text('Charakterübersicht'));
     await warteBis(tester, find.bySemanticsLabel(_de.druck_datei_laden('Charakterübersicht')), lang: true);
-    // Der Name als Zeile, auf den Knöpfen nur der Weg; der Bildschirmleser hört beides zusammen.
-    expect(find.text('Charakterübersicht'), findsOneWidget);
-    expect(find.text(_de.druck_datei_laden_kurz), findsOneWidget);
-    expect(find.text(_de.druck_datei_teilen_kurz), findsOneWidget);
     expect(find.bySemanticsLabel(_de.druck_datei_teilen('Charakterübersicht')), findsOneWidget);
     keinWortGeteilt(tester, find.byType(RollFlaeche));
     await schliessen(tester, state);
@@ -243,17 +216,31 @@ void main() {
   testWidgets('Profil: 320 px, doppelte Schrift, kein Wort geteilt (Klassen, Hüte, Erfolge)', (tester) async {
     // Mit Erfahrung, damit die Hüte ihre Namen tragen (gesperrte nennen den Rang).
     final state = await oeffnen(tester, Routes.profile, xp: 1450);
-    for (final text in ['Forensikerin', 'Melone', 'Meisterkombinierer']) {
+    Future<void> pruefe(String text, [Key? fach]) async {
+      if (fach != null) {
+        await tester.ensureVisible(find.byKey(fach));
+        await tester.tap(find.byKey(fach));
+        await tester.pump(const Duration(milliseconds: 600));
+      }
       expect(find.text(text, skipOffstage: false), findsWidgets, reason: text);
+      keinWortGeteilt(tester, find.byType(RollFlaeche));
     }
-    keinWortGeteilt(tester, find.byType(RollFlaeche));
+
+    await pruefe('Melone');
+    for (final (i, text) in ['Zopf', 'Forensikerin'].indexed) {
+      await pruefe(text, ValueKey('fach-${i + 2}'));
+    }
+    await tester.ensureVisible(find.text('Erfolge'));
+    await tester.tap(find.text('Erfolge'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await pruefe('Stammkundschaft');
     await schliessen(tester, state);
   });
 
-  testWidgets('Assistent: die Aktenmappen teilen bei 320 px und doppelter Schrift kein Wort', (tester) async {
-    // Der Assistent zeigt die Akten als eigene Aktenmappen (Lane Assistent).
-    final state = await oeffnen(tester, Routes.abendNeu, bereit: find.byType(MAktenmappe));
-    keinWortGeteilt(tester, find.byType(MAktenmappe));
+  testWidgets('Assistent: die Plakate teilen bei 320 px und doppelter Schrift kein Wort', (tester) async {
+    // Der Assistent zeigt die Akten als Plakate.
+    final state = await oeffnen(tester, Routes.abendNeu, bereit: find.byType(Filmplakat));
+    keinWortGeteilt(tester, find.byType(Filmplakat));
     await schliessen(tester, state);
   });
 
@@ -356,15 +343,5 @@ void main() {
     keinWortGeteilt(tester, find.byType(Dialog));
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets('Akte-Knopf der Kampagne: derselbe Name für den Bildschirmleser wie vor der Mappe, ohne Reiter', (tester) async {
-    final semantik = tester.ensureSemantics();
-    final state = await oeffnen(tester, Routes.start, bereit: find.text('Blue Palm Motel'), breite: 390, schrift: 1);
-    expect(find.text('Akte Nr. 01'), findsOneWidget, reason: 'Der Reiter ist sichtbar');
-    expect(find.bySemanticsLabel('Spuk im Schlosskeller\nDas Buffet hinter dicken Mauern\nSpuk\n4 bis 20 Personen'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp('Akte Nr')), findsNothing);
-    await schliessen(tester, state);
-    semantik.dispose();
   });
 }

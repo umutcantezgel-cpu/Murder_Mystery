@@ -24,7 +24,7 @@ List<Map<String, Object?>> _liste(Object? wert) => [for (final v in wert as List
 
 /// Gastgerät mit fester Ansicht und Akte; alles andere ist nicht nötig.
 class TestGast implements GastDienst {
-  TestGast(this.ansicht, {this.spielerId = 'g1', this.status = VerbindungsStatus.verbunden}) : daten = partyDaten;
+  TestGast(this.ansicht, {this.spielerId = 'g1', this.status = VerbindungsStatus.verbunden, PartyDaten? daten}) : daten = daten ?? partyDaten;
 
   /// Abendzeit des Gastgebers (Rundenuhr, M4); Tests stellen sie selbst.
   int Function() abendzeit = LokaleVerbindung.wanduhr;
@@ -187,6 +187,8 @@ void schritt(SchlosskellerRaum raum, Ermittlung erm, String pfad, {void Function
 /// lang und [erkundung] läuft der Streifzug (M7b), mit [rundgang] dazu Vorspiel
 /// und Morgen. Mit [einstimmung] beginnt die Einleitung mit Vorgeschichte und
 /// Vorstellung (A-063). Mit [einfluss] spielt der Raum „Dein Moment“ (Finale §3).
+/// Mit [kombinieren] zieht der Tisch die Schlüsse selbst, mit [zettel] stecken
+/// sich die Plätze Zettel zu und rufen dazwischen.
 ///
 /// Mit [ohneFigur] sitzen 23 Geräte am Tisch und spielen alle zwanzig Rollen;
 /// das letzte Gerät, Greta (`g22`), bleibt ohne Figur (Assistenz).
@@ -202,6 +204,8 @@ SchlosskellerRaum sitzRaum({
   VorspielMorgen? rundgang,
   Einstimmung? einstimmung,
   EinflussRegeln? einfluss,
+  bool kombinieren = false,
+  bool zettel = false,
 }) {
   final d = daten ?? akteDaten('schlosskeller');
   final raum = SchlosskellerRaum(
@@ -219,6 +223,8 @@ SchlosskellerRaum sitzRaum({
     rundgang: rundgang,
     einstimmung: einstimmung,
     einfluss: einfluss,
+    kombinieren: kombinieren,
+    zettel: zettel,
   );
   final plaetze = [
     ('gastgeber', 'Anna'), ('g1', 'Ben'), ('g2', 'Cleo'), ('g3', 'Dora'),
@@ -550,8 +556,8 @@ Future<void> zeigeImThema(
 }
 
 /// Die Gastseite für [ansicht] wie in `GastSeite`: Rahmen mit Kopf, Inhalt und Aktionen.
-Widget gastSeite(BuildContext context, Map<String, Object?> ansicht, {String spieler = 'g1'}) {
-  final inhalt = baueGastSeite(GastKontext(context: context, dienst: TestGast(ansicht, spielerId: spieler), befehl: (_) async {}, belohnung: () {}));
+Widget gastSeite(BuildContext context, Map<String, Object?> ansicht, {String spieler = 'g1', PartyDaten? daten}) {
+  final inhalt = baueGastSeite(GastKontext(context: context, dienst: TestGast(ansicht, spielerId: spieler, daten: daten), befehl: (_) async {}, belohnung: () {}));
   return Scaffold(
     body: MRahmen(
       marke: inhalt.marke,

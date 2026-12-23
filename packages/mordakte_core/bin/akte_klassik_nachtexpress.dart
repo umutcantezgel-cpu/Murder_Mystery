@@ -483,6 +483,8 @@ class _Konverter {
       'brandschutz': settingOverlay['brandschutz'],
       'lacher': settingOverlay['lacher'],
       'ton': settingOverlay['ton'],
+      'vorgeschichte': settingOverlay['vorgeschichte'],
+      'vorstellung': settingOverlay['vorstellung'],
       'darstellung': {
         'palette': theme['palette'],
         'wetter': theme['weather'],

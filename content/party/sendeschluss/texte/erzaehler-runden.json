@@ -1,0 +1,123 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Runden: runde.N.start, bonus.rahmen, resuemee.gruppe.N, resuemee.rest.*, resuemee.lage.N.*, anklage.start.",
+  "eintraege": [
+    {
+      "id": "runde.1.start",
+      "text": "Es ist Viertel vor zehn. Im Studio knacken die Scheinwerfer, während sie abkühlen. Die erste Runde heißt: Die Dunkelminute. Sechzig Sekunden lang hat niemand etwas gesehen. Aber jemand hat etwas gehört, etwas gespürt oder jemanden vermisst."
+    },
+    {
+      "id": "runde.2.start",
+      "text": "Es ist halb elf. In den Wohnzimmern wird jetzt gestritten, wer der Mörder ist. Die zweite Runde heißt: Die Geheimnisse hinter der Kulisse. Fast jeder in diesem Haus verbirgt etwas. Mit dem Mord hat das meiste nichts zu tun. Trennt das eine vom anderen."
+    },
+    {
+      "id": "runde.3.start",
+      "text": "Es ist Viertel nach elf. Um Mitternacht ist Sendeschluss, dann wird jeder Bildschirm schwarz. Die letzte Runde heißt: Das letzte Blatt. Jetzt zählt nur noch, wer am Ohrensessel war und wo der Umschlag steckt. Ruhe bitte. Wir drehen."
+    },
+    {
+      "id": "bonus.rahmen",
+      "text": "Aus der Runde wird dir zugeflüstert …"
+    },
+    {
+      "id": "resuemee.gruppe.1",
+      "text": "Die Runde hat dir etwas zugeflüstert. Ob es stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.gruppe.2",
+      "text": "Wieder hat dir die Runde etwas zugeflüstert. Prüfe selbst, ob es stimmt."
+    },
+    {
+      "id": "resuemee.gruppe.3",
+      "text": "Ein letztes Mal hat dir die Runde etwas zugeflüstert. Ob es stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.rest.alle",
+      "text": "Alle vier sind noch verdächtig. Das Ensemble ist vollzählig."
+    },
+    {
+      "id": "resuemee.rest.eins",
+      "text": "Das Bild wird scharf. Jetzt liegt es an dir."
+    },
+    {
+      "id": "resuemee.rest.vera_voss_bruno",
+      "text": "Vera, Voss und Bruno sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.vera_voss_thea",
+      "text": "Vera, Voss und Thea sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.vera_bruno_thea",
+      "text": "Vera, Bruno und Thea sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.voss_bruno_thea",
+      "text": "Voss, Bruno und Thea sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.vera_voss",
+      "text": "Vera und Voss sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.vera_bruno",
+      "text": "Vera und Bruno sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.vera_thea",
+      "text": "Vera und Thea sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.voss_bruno",
+      "text": "Voss und Bruno sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.voss_thea",
+      "text": "Voss und Thea sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.bruno_thea",
+      "text": "Bruno und Thea sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.lage.1.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Frag weiter nach."
+    },
+    {
+      "id": "resuemee.lage.1.spur",
+      "text": "Es gibt erste Spuren. Schau sie dir genau an."
+    },
+    {
+      "id": "resuemee.lage.1.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Behalte ihn gut im Kopf."
+    },
+    {
+      "id": "resuemee.lage.2.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Bleib dran."
+    },
+    {
+      "id": "resuemee.lage.2.spur",
+      "text": "Es gibt erste Spuren. Schau genau hin."
+    },
+    {
+      "id": "resuemee.lage.2.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt wird es spannend."
+    },
+    {
+      "id": "resuemee.lage.3.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Und der Sendeschluss rückt näher."
+    },
+    {
+      "id": "resuemee.lage.3.spur",
+      "text": "Es gibt erste Spuren. Die Zeit wird knapp."
+    },
+    {
+      "id": "resuemee.lage.3.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt zählt jede Antwort."
+    },
+    {
+      "id": "anklage.start",
+      "text": "Es ist fünf vor zwölf. Kamera eins steht bereit, und das Rotlicht wartet. Du stehst in der Kulisse, dort, wo sonst der Inspektor der Serie steht. Vor dir stehen die vier Verdächtigen. Klag eine Person an und sag laut, warum. Einen zweiten Versuch gibt es nicht. Das hier ist live."
+    }
+  ]
+}

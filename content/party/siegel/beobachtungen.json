@@ -1,0 +1,710 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Beobachtungen der Zeugen. Jede gehört zur Zeitleiste des Abends (beleg). Kanal: pflichtgespraech = darf am Tisch erzählt werden (nur pfadneutral, Regel P-1); verborgen = steht im Dossier unter „Was ich verberge“ und erreicht den Kommissar nur über eine Entscheidung oder den Bonus-Hinweis; erzaehler = kommt über den Erzähler. Ein Trenner unterscheidet den Pfad einer Kernperson; jede hat genau einen Zeugen. Im Pfad adelheid fehlt Idris im Sturm aus einem harmlosen Grund: Kamelhaare und Spucke verraten, wo er wirklich war.",
+  "beobachtungen": [
+    {
+      "id": "b_detektiv_sturm",
+      "wer": "detective",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "erzaehler",
+      "text": "Du weißt: Um halb zehn kam der Sandsturm, und zwanzig Minuten lang musste jeder in seinem Zelt bleiben. Danach war der Professor verschwunden.",
+      "beleg": {
+        "zeitleiste": [
+          "z_sturm",
+          "z_suche"
+        ]
+      }
+    },
+    {
+      "id": "b_pip_schach_vorher",
+      "wer": "pip",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sturm ging Idris in sein Teezelt und stellte das Schachbrett auf. Pip saß im Zelt daneben, nur eine Zeltwand weiter.",
+      "duText": "Kurz vor dem Sturm ging Idris in sein Teezelt und stellte das Schachbrett auf. Du hast im Zelt daneben gesessen, nur eine Zeltwand weiter.",
+      "beleg": {
+        "zeitleiste": [
+          "z_schach"
+        ]
+      }
+    },
+    {
+      "id": "b_pip_staub",
+      "wer": "pip",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "An Idris’ Schachfiguren klebt feiner roter Staub. Im ganzen Tal ist der Sand gelb, nur im Grab ist er rot.",
+      "duText": "An Idris’ Schachfiguren hast du feinen roten Staub bemerkt. Im ganzen Tal ist der Sand gelb, nur im Grab ist er rot.",
+      "beleg": {
+        "gegenstand": [
+          "teekiste_idris"
+        ]
+      }
+    },
+    {
+      "id": "b_pip_sturm_frueh",
+      "wer": "pip",
+      "pfade": [
+        "clara",
+        "konrad"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm sah er Idris’ Schatten an der Zeltwand. Idris spielte Schach gegen sich selbst und schüttelte nach jedem Zug den Kopf.",
+      "duText": "Im Sturm hast du Idris’ Schatten an der Zeltwand gesehen. Idris spielte Schach gegen sich selbst und schüttelte nach jedem Zug den Kopf.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "idris",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "idris"
+      ],
+      "trenner": "idris",
+      "grundVerborgen": "Idris hat ihm am ersten Tag Wasser gebracht. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_pip_sturm_spaet",
+      "wer": "pip",
+      "pfade": [
+        "idris"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm war an Idris’ Zeltwand kein Schatten. Er kam kurz vor dem Ende zurück. An seinem Schal fehlte eine der blauen Quasten.",
+      "duText": "Im Sturm hast du an Idris’ Zeltwand keinen Schatten gesehen. Er kam kurz vor dem Ende zurück. An seinem Schal fehlte eine der blauen Quasten.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "idris",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "idris"
+      ],
+      "trenner": "idris",
+      "grundVerborgen": "Idris hat ihm am ersten Tag Wasser gebracht. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_pip_sturm_kamel",
+      "wer": "pip",
+      "pfade": [
+        "adelheid"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm war an Idris’ Zeltwand kein Schatten. Er kam kurz vor dem Ende zurück. Seine Weste war voller Kamelhaare, und jemand hatte ihn angespuckt.",
+      "duText": "Im Sturm hast du an Idris’ Zeltwand keinen Schatten gesehen. Er kam kurz vor dem Ende zurück. Seine Weste war voller Kamelhaare, und jemand hatte ihn angespuckt.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "idris",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "idris"
+      ],
+      "trenner": "idris",
+      "grundVerborgen": "Idris hat ihm am ersten Tag Wasser gebracht. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_pip_schach",
+      "wer": "pip",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Idris kennt das Grab seit einem Jahr und spielt dort mit Pip Schach, weil es so schön kühl ist. Dafür klopft Idris nie an den Krug mit der Nummer vier.",
+      "duText": "Idris kennt das Grab seit einem Jahr und spielt dort mit dir Schach, weil es so schön kühl ist. Dafür klopft Idris nie an den Krug mit der Nummer vier.",
+      "beleg": {
+        "gegenstand": [
+          "teekiste_idris"
+        ]
+      },
+      "belastet": [
+        "idris"
+      ],
+      "widerlegt": [
+        "luege_idris_grab",
+        "luege_pip_krug"
+      ],
+      "grundVerborgen": "Sonst klopft doch noch jemand an den Krug."
+    },
+    {
+      "id": "b_harriet_platte",
+      "wer": "harriet",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sturm legte Clara in ihrem Zelt eine Schallplatte auf. Harriet saß genau gegenüber an der Schreibmaschine.",
+      "duText": "Kurz vor dem Sturm legte Clara in ihrem Zelt eine Schallplatte auf. Du hast genau gegenüber an der Schreibmaschine gesessen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_platte"
+        ]
+      }
+    },
+    {
+      "id": "b_harriet_hefte",
+      "wer": "harriet",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Clara lässt niemanden in ihre Übersetzung schauen. Als Harriet es am Nachmittag versuchte, setzte sich Clara auf die Hefte.",
+      "duText": "Clara lässt niemanden in ihre Übersetzung schauen, auch dich nicht. Als du es am Nachmittag versucht hast, setzte sie sich auf die Hefte.",
+      "beleg": {
+        "zeitleiste": [
+          "z_hefte"
+        ]
+      }
+    },
+    {
+      "id": "b_harriet_danach",
+      "wer": "harriet",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Sturm räumte Clara ihre Kartenröhren um. Ihr Zelt verließ sie erst, als alle nach dem Professor suchten.",
+      "duText": "Nach dem Sturm hast du Clara ihre Kartenröhren umräumen sehen. Ihr Zelt verließ sie erst, als alle nach dem Professor suchten.",
+      "beleg": {
+        "zeitleiste": [
+          "z_retten"
+        ]
+      }
+    },
+    {
+      "id": "b_harriet_sturm_frueh",
+      "wer": "harriet",
+      "pfade": [
+        "konrad",
+        "idris",
+        "adelheid"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm spielte Claras Grammophon ohne Pause. Alle drei Minuten drehte Clara die Platte um und sang ein Stück mit.",
+      "duText": "Im Sturm hast du Claras Grammophon ohne Pause spielen gehört. Alle drei Minuten drehte Clara die Platte um und sang ein Stück mit.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "clara",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "clara"
+      ],
+      "trenner": "clara",
+      "grundVerborgen": "Clara hat ihr das Zelt gegenüber freigehalten. Über den Sturm sagt sie nur, dass Musik lief."
+    },
+    {
+      "id": "b_harriet_sturm_spaet",
+      "wer": "harriet",
+      "pfade": [
+        "clara"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm blieb Claras Schallplatte hängen. Eine Viertelstunde lang sang das Grammophon nur ein einziges Wort: „Mond“. Niemand stieß es an.",
+      "duText": "Im Sturm hast du gehört, wie Claras Schallplatte hängen blieb. Eine Viertelstunde lang sang das Grammophon nur ein einziges Wort: „Mond“. Niemand stieß es an.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "clara",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "clara"
+      ],
+      "trenner": "clara",
+      "grundVerborgen": "Clara hat ihr das Zelt gegenüber freigehalten. Über den Sturm sagt sie nur, dass Musik lief."
+    },
+    {
+      "id": "b_harriet_fluch",
+      "wer": "harriet",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Der Fluch an der Wand ist erfunden. Clara hat es ihr an einem heißen Nachmittag erzählt, und Harriet hat ihn trotzdem nach London geschickt.",
+      "duText": "Der Fluch an der Wand ist erfunden. Clara hat es dir an einem heißen Nachmittag erzählt, und du hast ihn trotzdem nach London geschickt.",
+      "beleg": {
+        "gegenstand": [
+          "hefte_clara"
+        ]
+      },
+      "belastet": [
+        "clara"
+      ],
+      "widerlegt": [
+        "luege_clara_fluch"
+      ],
+      "grundVerborgen": "Dann müsste auch sie etwas zugeben."
+    },
+    {
+      "id": "b_yusuf_kurbel",
+      "wer": "yusuf",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sturm fiel der Motor aus. Konrad setzte sich nebenan an die Handkurbel, damit das Funkgerät Strom hat.",
+      "duText": "Kurz vor dem Sturm fiel der Motor aus. Konrad setzte sich bei dir nebenan an die Handkurbel, damit das Funkgerät Strom hat.",
+      "beleg": {
+        "zeitleiste": [
+          "z_kurbel"
+        ]
+      }
+    },
+    {
+      "id": "b_yusuf_klingel",
+      "wer": "yusuf",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Das Feldtelefon aus dem Grab klingelte ein einziges Mal, sechs Minuten nach Beginn des Sturms. Am anderen Ende war niemand.",
+      "duText": "Das Feldtelefon aus dem Grab hast du ein einziges Mal klingeln gehört, sechs Minuten nach Beginn des Sturms. Am anderen Ende war niemand.",
+      "beleg": {
+        "zeitleiste": [
+          "z_klingel"
+        ]
+      }
+    },
+    {
+      "id": "b_yusuf_kasten",
+      "wer": "yusuf",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Im Generatorzelt steht ein grauer Kasten unter einem Tuch. Konrad sagt, darin seien Ersatzteile. Ersatzteile brummen aber nicht.",
+      "duText": "Im Generatorzelt hast du einen grauen Kasten unter einem Tuch gesehen. Konrad sagt, darin seien Ersatzteile. Ersatzteile brummen aber nicht.",
+      "beleg": {
+        "gegenstand": [
+          "grauer_kasten"
+        ]
+      }
+    },
+    {
+      "id": "b_yusuf_danach",
+      "wer": "yusuf",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Sturm trugen Konrad und Idris Kisten ins Magazin. Beide blieben länger, als zwei Kisten brauchen.",
+      "duText": "Nach dem Sturm hast du Konrad und Idris Kisten ins Magazin tragen sehen. Beide blieben länger, als zwei Kisten brauchen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_retten"
+        ]
+      }
+    },
+    {
+      "id": "b_yusuf_sturm_frueh",
+      "wer": "yusuf",
+      "pfade": [
+        "clara",
+        "idris",
+        "adelheid"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm brannte seine Funklampe die ganze Zeit. Strom kommt nur, wenn Konrad kurbelt, also hat er zwanzig Minuten lang gekurbelt.",
+      "duText": "Im Sturm hast du deine Funklampe die ganze Zeit brennen sehen. Strom kommt nur, wenn Konrad kurbelt, also hat er zwanzig Minuten lang gekurbelt.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "konrad",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "konrad"
+      ],
+      "trenner": "konrad",
+      "grundVerborgen": "Konrad ist sein Freund. Er will erst sicher sein."
+    },
+    {
+      "id": "b_yusuf_sturm_spaet",
+      "wer": "yusuf",
+      "pfade": [
+        "konrad"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm ging seine Funklampe nach zwei Minuten aus. Erst kurz vor dem Ende brannte sie wieder. Danach hatte Konrad Sand in den Haaren.",
+      "duText": "Im Sturm hast du deine Funklampe nach zwei Minuten ausgehen sehen. Erst kurz vor dem Ende brannte sie wieder. Danach hatte Konrad Sand in den Haaren.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "konrad",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "konrad"
+      ],
+      "trenner": "konrad",
+      "grundVerborgen": "Konrad ist sein Freund. Er will erst sicher sein."
+    },
+    {
+      "id": "b_yusuf_eis",
+      "wer": "yusuf",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "In Konrads grauem Kasten ist eine Eismaschine. Jeden Dienstag bringt er Yusuf eine Schale Dattel-Eis, und dann hören sie zusammen Tanzmusik aus Kairo.",
+      "duText": "In Konrads grauem Kasten ist eine Eismaschine. Jeden Dienstag bringt er dir eine Schale Dattel-Eis, und dann hört ihr zusammen Tanzmusik aus Kairo.",
+      "beleg": {
+        "gegenstand": [
+          "grauer_kasten"
+        ]
+      },
+      "belastet": [
+        "konrad"
+      ],
+      "widerlegt": [
+        "luege_konrad_kasten",
+        "luege_yusuf_musik"
+      ],
+      "grundVerborgen": "Dann müsste er auch die Tanzmusik erklären."
+    },
+    {
+      "id": "b_nadia_seil",
+      "wer": "nadia",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor dem Sturm spannte sie ein Seil zu Adelheids Zelt. Einmal in der Minute sollte Adelheid ziehen. Das hieß: Mir geht es gut.",
+      "duText": "Kurz vor dem Sturm hast du ein Seil zu Adelheids Zelt gespannt. Einmal in der Minute sollte Adelheid ziehen. Das hieß: Mir geht es gut.",
+      "beleg": {
+        "zeitleiste": [
+          "z_seil"
+        ]
+      }
+    },
+    {
+      "id": "b_nadia_koffer",
+      "wer": "nadia",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Adelheid hat vierzehn Koffer dabei. Einer davon klappert beim Tragen, und aus einem anderen raschelt es wie aus einem Papierkorb.",
+      "duText": "Adelheids vierzehn Koffer hast du bei der Ankunft gezählt. Einer davon klappert beim Tragen, und aus einem anderen raschelt es wie aus einem Papierkorb.",
+      "beleg": {
+        "gegenstand": [
+          "koffer_adelheid"
+        ]
+      }
+    },
+    {
+      "id": "b_nadia_danach",
+      "wer": "nadia",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Nach dem Sturm band Adelheid ihre Hutschachtel zu, mit drei Knoten. Dabei hat ein Kamel den Hut schon vor dem Essen gefressen.",
+      "duText": "Nach dem Sturm hast du Adelheid ihre Hutschachtel zubinden sehen, mit drei Knoten. Dabei hat ein Kamel den Hut schon vor dem Essen gefressen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_hut",
+          "z_retten"
+        ]
+      }
+    },
+    {
+      "id": "b_nadia_sturm_ruhig",
+      "wer": "nadia",
+      "pfade": [
+        "clara",
+        "konrad",
+        "idris"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm zog Adelheid jede Minute einmal am Seil, genau zwanzigmal. Nadia hat mitgezählt und jedes Mal einen Strich gemacht.",
+      "duText": "Im Sturm hast du gespürt, wie Adelheid jede Minute einmal am Seil zog, genau zwanzigmal. Du hast mitgezählt und jedes Mal einen Strich gemacht.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "adelheid",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "21:30:00",
+            "bis": "21:50:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "adelheid"
+      ],
+      "trenner": "adelheid",
+      "grundVerborgen": "Adelheid hat ihr einen Mantelknopf angenäht und keine Fragen gestellt. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_nadia_sturm_allein",
+      "wer": "nadia",
+      "pfade": [
+        "adelheid"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm zog Adelheid nur dreimal am Seil. Dann hing es schlaff, bis kurz vor dem Ende. Auf Nadias Zettel sind drei Striche und viel Platz.",
+      "duText": "Im Sturm hast du Adelheid nur dreimal am Seil ziehen gespürt. Dann hing es schlaff, bis kurz vor dem Ende. Auf deinem Zettel sind drei Striche und viel Platz.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "adelheid",
+            "von": "21:34:00",
+            "bis": "21:40:00"
+          }
+        ]
+      },
+      "belastet": [
+        "adelheid"
+      ],
+      "trenner": "adelheid",
+      "grundVerborgen": "Adelheid hat ihr einen Mantelknopf angenäht und keine Fragen gestellt. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_nadia_funk",
+      "wer": "nadia",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Vor dem Essen hörte sie den Professor am Funkgerät. Er sagte: „Die Schuld liegt allein bei mir.“",
+      "duText": "Vor dem Essen hast du den Professor am Funkgerät gehört. Er sagte: „Die Schuld liegt allein bei mir.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_funk"
+        ]
+      },
+      "grundVerborgen": "Eine Inspektorin lauscht nicht. Sie bleibt nur manchmal stehen."
+    },
+    {
+      "id": "b_nadia_pass",
+      "wer": "nadia",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "In Adelheids Reisepass steht ein anderer Name: Adele Kuntze, Knopfladen, Wuppertal. Nadia hat ihn gestempelt und nichts gesagt.",
+      "duText": "In Adelheids Reisepass hast du einen anderen Namen gelesen: Adele Kuntze, Knopfladen, Wuppertal. Du hast ihn gestempelt und nichts gesagt.",
+      "beleg": {
+        "zeitleiste": [
+          "z_pass"
+        ]
+      },
+      "belastet": [
+        "adelheid"
+      ],
+      "widerlegt": [
+        "luege_adelheid_koffer"
+      ],
+      "grundVerborgen": "Adelheid hat ihr einen Mantelknopf angenäht und keine Fragen gestellt. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_adelheid_hammer",
+      "wer": "adelheid",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Um Viertel nach acht lag der Silberhammer noch auf seinem Samtkissen. Das Kissen lag offen auf der langen Tafel, und jeder kam daran vorbei.",
+      "duText": "Um Viertel nach acht hast du den Silberhammer noch auf seinem Samtkissen gesehen. Das Kissen lag offen auf der langen Tafel, und jeder kam daran vorbei.",
+      "beleg": {
+        "zeitleiste": [
+          "z_hammer"
+        ]
+      }
+    },
+    {
+      "id": "b_idris_rot",
+      "wer": "idris",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Am Nachmittag rührte der Professor in der Vorkammer einen Eimer rote Siegelmasse an. Er sagte, die sei für die Kisten. Am Abend war sie noch weich.",
+      "duText": "Am Nachmittag hast du gesehen, wie der Professor in der Vorkammer einen Eimer rote Siegelmasse anrührte. Er sagte, die sei für die Kisten. Am Abend war sie noch weich.",
+      "beleg": {
+        "zeitleiste": [
+          "z_masse"
+        ]
+      }
+    },
+    {
+      "id": "b_clara_licht",
+      "wer": "clara",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Fünf nach zehn sah sie Licht unter der versiegelten Tür. Das rote Siegel war heil. Dahinter saß der Professor, und niemand konnte es erklären.",
+      "duText": "Fünf nach zehn hast du Licht unter der versiegelten Tür gesehen. Das rote Siegel war heil. Dahinter saß der Professor, und niemand konnte es erklären.",
+      "beleg": {
+        "zeitleiste": [
+          "z_fund"
+        ]
+      }
+    },
+    {
+      "id": "b_konrad_rede",
+      "wer": "konrad",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Beim Essen hielt der Professor seine rote Teedose hoch. Er sagte: „Morgen lese ich vor, was in dieser Dose liegt. Dann wissen alle, wer hier stiehlt.“",
+      "duText": "Beim Essen hielt der Professor seine rote Teedose hoch, genau vor deinem Teller. Er sagte: „Morgen lese ich vor, was in dieser Dose liegt. Dann wissen alle, wer hier stiehlt.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_rede"
+        ]
+      }
+    },
+    {
+      "id": "b_clara_musik",
+      "wer": "clara",
+      "pfade": [
+        "konrad",
+        "idris",
+        "adelheid"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm saß sie neben dem Grammophon und drehte alle drei Minuten die Platte um. Dabei überlegte sie, ob drei Zwiebeln nicht zu viel sind.",
+      "duText": "Im Sturm hast du neben dem Grammophon gesessen und alle drei Minuten die Platte umgedreht. Dabei hast du überlegt, ob drei Zwiebeln nicht zu viel sind.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "clara",
+          "ort": "am_grammophon",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Wer nach den Zwiebeln fragt, fragt auch nach dem Fluch."
+    },
+    {
+      "id": "b_konrad_drehen",
+      "wer": "konrad",
+      "pfade": [
+        "clara",
+        "idris",
+        "adelheid"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm saß er an der Handkurbel und drehte, zwanzig Minuten ohne Pause. Er dachte die ganze Zeit an Vanille.",
+      "duText": "Im Sturm hast du an der Handkurbel gesessen und gedreht, zwanzig Minuten ohne Pause. Du hast die ganze Zeit an Vanille gedacht.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "konrad",
+          "ort": "an_der_kurbel",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, wofür er so viel Strom braucht."
+    },
+    {
+      "id": "b_adelheid_sofa",
+      "wer": "adelheid",
+      "pfade": [
+        "clara",
+        "konrad",
+        "idris"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm saß sie auf ihrem Sofa und zog jede Minute am Seil. Dazwischen aß sie Pfirsiche aus der Dose, mit den Fingern.",
+      "duText": "Im Sturm hast du auf deinem Sofa gesessen und jede Minute am Seil gezogen. Dazwischen hast du Pfirsiche aus der Dose gegessen, mit den Fingern.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "adelheid",
+          "ort": "am_teetisch",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Eine Baronin isst nicht mit den Fingern."
+    },
+    {
+      "id": "b_idris_partie",
+      "wer": "idris",
+      "pfade": [
+        "clara",
+        "konrad"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm spielte er Schach gegen sich selbst. Er hat verloren, und er ärgert sich noch immer darüber.",
+      "duText": "Im Sturm hast du Schach gegen dich selbst gespielt. Du hast verloren und ärgerst dich noch immer darüber.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "idris",
+          "ort": "am_schachbrett",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "grundVerborgen": "Wer nach dem Schachbrett fragt, findet auch den roten Staub."
+    },
+    {
+      "id": "b_idris_kamel",
+      "wer": "idris",
+      "pfade": [
+        "adelheid"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "Im Sturm lief er hinaus und hielt das neugeborene Kamel fest, damit es nicht in die Wüste rennt. Zum Dank hat es ihn angespuckt.",
+      "duText": "Im Sturm bist du hinausgelaufen und hast das neugeborene Kamel festgehalten, damit es nicht in die Wüste rennt. Zum Dank hat es dich angespuckt.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "idris",
+          "ort": "bei_den_kamelen",
+          "von": "21:30:00",
+          "bis": "21:50:00"
+        }
+      },
+      "eigenwissen": true,
+      "entlastet": [
+        "idris"
+      ],
+      "grundVerborgen": "Er hat die Sturmregel selbst aufgestellt und als Erster gebrochen. Lieber sieht er verdächtig aus."
+    }
+  ]
+}

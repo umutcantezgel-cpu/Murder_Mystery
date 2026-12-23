@@ -1,0 +1,119 @@
+/// Geräusche der App: Name und Zahl der Fassungen. Die Dateien heißen
+/// `assets/klang/<name>.ogg`, bei mehreren Fassungen `<name>1.ogg`,
+/// `<name>2.ogg` … Beim Abspielen wechselt die App zwischen den Fassungen,
+/// damit Wiederholungen nicht mechanisch klingen.
+const Map<String, int> geraeuschNamen = {
+  // Bedienung
+  'knopf': 3,
+  'blatt': 4,
+  'karte': 3,
+  'stempel': 3,
+  'tippen': 6,
+  'glocke': 1,
+  'siegel': 2,
+  'feder': 3,
+  // Welt
+  'schritt_stein': 5,
+  'schritt_kies': 5,
+  'schritt_schnee': 5,
+  'schritt_holz': 5,
+  'schritt_sand': 5,
+  'schritt_gras': 5,
+  'schritt_teppich': 5,
+  'tuer': 3,
+  'klopfen': 2,
+  'donner': 3,
+  'knall': 1,
+  'scheppern': 1,
+  'licht': 1,
+  'wuerfel': 4,
+  'streichholz': 1,
+  'telefon': 1,
+  'foto': 1,
+  'dia': 3,
+  'nadel': 2,
+  'turmglocke': 1,
+  'ticken': 2,
+  'wecker': 1,
+  // Mit eigenen Händen
+  'pinsel': 4,
+  'folie': 2,
+  'rasten': 3,
+  'stift': 4,
+  'stiftsitz': 3,
+  'stiftfall': 2,
+  'schlossauf': 1,
+  'rad': 5,
+  'radfall': 2,
+  'tresorauf': 1,
+  'ruettel': 2,
+  'riegel': 2,
+  'schalter': 3,
+  'schublade': 3,
+  'figur': 3,
+  // Das Tonbandgerät
+  'bandtaste': 2,
+  'bandstopp': 2,
+  'spule': 1,
+  // Klaviertasten und Spieluhr, je alle sechs Halbtöne (MIDI-Nummer)
+  'taste_klavier_57': 1,
+  'taste_klavier_63': 1,
+  'taste_klavier_69': 1,
+  'taste_klavier_75': 1,
+  'taste_klavier_81': 1,
+  'taste_klavier_87': 1,
+  'taste_spieluhr_57': 1,
+  'taste_spieluhr_63': 1,
+  'taste_spieluhr_69': 1,
+  'taste_spieluhr_75': 1,
+  'taste_spieluhr_81': 1,
+  'taste_spieluhr_87': 1,
+  'taste_stumm': 1,
+  // Würfelproben (musikalisch, in D)
+  'erfolg': 1,
+  'pech': 1,
+};
+
+/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`).
+const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
+
+/// Dateinamen (ohne Endung) aller Fassungen von [name].
+List<String> geraeuschDateien(String name) {
+  final n = geraeuschNamen[name] ?? 0;
+  return n == 1 ? [name] : [for (var i = 1; i <= n; i++) '$name$i'];
+}
+
+/// Laute aus der Ferne und die Zahl ihrer Fassungen, je Datei
+/// `musik/fern_<name><fassung>.ogg`.
+const Map<String, int> fernNamen = {
+  'kauz': 2,
+  'hund': 2,
+  'knarz': 3,
+  'schritte': 2,
+  'tuer': 2,
+  'kette': 1,
+  'laden': 2,
+  'heizung': 2,
+  'auto': 2,
+  'bahn': 1,
+  'pfiff': 2,
+  'weiche': 2,
+  'windspiel': 2,
+  'kamel': 2,
+  'gueterzug': 2,
+  'brandung': 2,
+  'palme': 2,
+  'seil': 2,
+  'eis': 2,
+};
+
+/// Geräusche für vorgelesene Szenen, je Datei `musik/<name>.ogg`.
+const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren', 'szene_gesang', 'szene_gesang_hoch', 'szene_tischglocke', 'szene_lerche', 'szene_geist', 'szene_handy', 'szene_piep', 'szene_kuechenlied', 'szene_tropfen'};
+
+/// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
+/// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
+/// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
+const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
+
+/// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'live', 'ohne_schnitt'};

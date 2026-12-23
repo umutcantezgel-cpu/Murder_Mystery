@@ -1,0 +1,228 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Gemeinsame Zeitleiste vom Nachmittag bis nach dem Sturm. Sie ist in allen Pfaden gleich; was im Sturm je Pfad anders ist, steht in den Beobachtungen mit pfade.",
+  "eintraege": [
+    {
+      "id": "z_masse",
+      "zeit": "15:30",
+      "ort": "am_werkzeugkorb",
+      "wer": [
+        "morgenroth",
+        "idris"
+      ],
+      "text": "Der Professor rührt in der Vorkammer einen Eimer rote Siegelmasse an. Idris bringt ihm Wasser und sieht dabei zu.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_pass",
+      "zeit": "16:30",
+      "ort": "am_amtstisch",
+      "wer": [
+        "adelheid",
+        "nadia"
+      ],
+      "text": "Nadia stempelt die Reisepässe der Gäste. In Adelheids Pass liest sie die erste Seite zweimal.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_hefte",
+      "zeit": "17:00",
+      "ort": "an_claras_heften",
+      "wer": [
+        "clara",
+        "harriet"
+      ],
+      "text": "Harriet will in Claras Hefte schauen. Clara klappt sie zu und setzt sich darauf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_schluessel",
+      "zeit": "17:40",
+      "ort": "an_der_kurbel",
+      "wer": [
+        "konrad"
+      ],
+      "text": "Konrad sucht seinen Schraubenschlüssel und rührt damit seinen Tee um.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_funk",
+      "zeit": "18:10",
+      "ort": "am_funkgeraet",
+      "wer": [
+        "morgenroth",
+        "nadia"
+      ],
+      "text": "Der Professor spricht über Funk mit Kairo. Nadia hört im Vorbeigehen einen Satz: „Die Schuld liegt allein bei mir.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_zepter",
+      "zeit": "18:40",
+      "ort": "an_den_scherben",
+      "wer": [
+        "pip"
+      ],
+      "text": "Pip gräbt ein königliches Zepter aus. Es ist ein Kochlöffel.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_hut",
+      "zeit": "19:10",
+      "ort": "bei_den_kamelen",
+      "wer": [
+        "adelheid"
+      ],
+      "text": "Das Kamel Herr Doktor frisst Adelheids Sonnenhut.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_rede",
+      "zeit": "19:30",
+      "ort": "an_der_langen_tafel",
+      "wer": [
+        "alle"
+      ],
+      "text": "Beim Essen hält der Professor seine rote Teedose hoch. Er sagt: „Morgen brechen wir das Siegel. Und dann lese ich vor, was in dieser Dose liegt. Dann wissen alle, wer hier stiehlt.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_hammer",
+      "zeit": "20:15",
+      "ort": "am_samtkissen",
+      "wer": [
+        "adelheid"
+      ],
+      "text": "Adelheid geht an der langen Tafel vorbei. Der Silberhammer für die Öffnung liegt noch auf seinem Samtkissen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_draht",
+      "zeit": "21:00",
+      "ort": "am_drahttor",
+      "wer": [
+        "morgenroth",
+        "yusuf"
+      ],
+      "text": "Der Professor hängt den Draht mit den Blechdosen ein, wie jeden Abend. Yusuf schreibt die Uhrzeit ins Funkbuch.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_schach",
+      "zeit": "21:22",
+      "ort": "am_schachbrett",
+      "wer": [
+        "idris",
+        "pip"
+      ],
+      "text": "Der Sturm ist gemeldet. Idris geht in sein Teezelt und stellt das Schachbrett auf. Pip sitzt im Zelt daneben.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_platte",
+      "zeit": "21:24",
+      "ort": "am_grammophon",
+      "wer": [
+        "clara",
+        "harriet"
+      ],
+      "text": "Clara legt in ihrem Zelt eine Schallplatte auf. Harriet sitzt im Zelt gegenüber an der Schreibmaschine.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_kurbel",
+      "zeit": "21:25",
+      "ort": "an_der_kurbel",
+      "wer": [
+        "konrad",
+        "yusuf"
+      ],
+      "text": "Der Motor fällt aus. Konrad setzt sich an die Handkurbel, damit das Funkgerät nebenan Strom hat.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_seil",
+      "zeit": "21:26",
+      "ort": "am_teetisch",
+      "wer": [
+        "adelheid",
+        "nadia"
+      ],
+      "text": "Nadia spannt ein Seil von ihrem Zelt zu Adelheids Zelt. Einmal in der Minute ziehen heißt: Mir geht es gut.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_sturm",
+      "zeit": "21:30",
+      "ort": "auf_dem_lagerplatz",
+      "wer": [
+        "alle"
+      ],
+      "text": "Der Sandsturm ist da. Jetzt gilt die Sturmregel: Jeder bleibt in seinem Zelt. Der Professor sitzt allein in der Vorkammer, denn im Fels ist es windstill.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_klingel",
+      "zeit": "21:36",
+      "ort": "am_funkgeraet",
+      "wer": [
+        "yusuf"
+      ],
+      "text": "Das Feldtelefon aus dem Grab klingelt ein einziges Mal. Am anderen Ende ist niemand.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_stille",
+      "zeit": "21:50",
+      "ort": "auf_dem_lagerplatz",
+      "wer": [
+        "alle"
+      ],
+      "text": "Der Sturm hört auf, so plötzlich, wie er kam. Zwanzig Minuten hat er gedauert.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_retten",
+      "zeit": "21:52",
+      "ort": "im_magazin_mitte",
+      "wer": [
+        "konrad",
+        "idris",
+        "clara",
+        "adelheid"
+      ],
+      "text": "Alle retten etwas vor dem Sand. Konrad und Idris tragen Kisten ins Magazin. Clara räumt ihre Kartenröhren um, Adelheid bindet eine Hutschachtel zu.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_suche",
+      "zeit": "22:00",
+      "ort": "vor_dem_grab",
+      "wer": [
+        "alle"
+      ],
+      "text": "Der Professor kommt nicht aus dem Grab. Sein Stuhl in der Vorkammer ist leer, und alle fangen an zu suchen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_fund",
+      "zeit": "22:05",
+      "ort": "am_siegel",
+      "wer": [
+        "clara"
+      ],
+      "text": "Clara sieht Licht unter der versiegelten Tür. Das rote Siegel ist heil. Sie stemmen die Tür auf, und dahinter sitzt der Professor. Er ist tot, und seine Teedose ist weg.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_anruf",
+      "zeit": "22:35",
+      "ort": "am_funkgeraet",
+      "wer": [
+        "alle"
+      ],
+      "text": "Kairo meldet sich über Funk. Die Piste ist verweht, und vor Sonnenaufgang kommt niemand durch.",
+      "pfade": "alle"
+    }
+  ]
+}

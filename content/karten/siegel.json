@@ -1,0 +1,403 @@
+{
+  "hinweis": "Sammelkarten der Akte „Das rote Siegel“: je Rolle zwei Karten (eine gewöhnliche, eine seltene), die vier Pfad-Personen zusätzlich eine Täterkarte, dazu die legendäre Meisterkarte. Motive und Namen stammen aus Aussehen, Beruf und Alltag der Figuren, nie aus einem Beweisstück oder einem Geheimnis. Die Wirkung kommt allein aus dem geschlossenen Katalog (Komfort, nie Wissen). Abstecher-Karten gehören nur Rollen, die auf keinem Pfad die Täterrolle haben.",
+  "akte": "siegel",
+  "karten": [
+    {
+      "id": "siegel:clara:bleistift",
+      "akte": "siegel",
+      "figur": "clara",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Claras Bleistift",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "angekauter bleistift mit kleinem mond",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:clara:zeichenkittel",
+      "akte": "siegel",
+      "figur": "clara",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Claras Zeichenkittel",
+      "text": "Ein heller Zeichenkittel, nur fürs Aussehen.",
+      "motiv": "heller kittel an einem zeltmast",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:clara:ertappt",
+      "akte": "siegel",
+      "figur": "clara",
+      "seltenheit": "selten",
+      "art": "nochmal",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Ertappt: Clara",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "siegel:konrad:wecker",
+      "akte": "siegel",
+      "figur": "konrad",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Konrads Wecker",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "wecker mit rückwärts laufenden zeigern",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:konrad:schutzbrille",
+      "akte": "siegel",
+      "figur": "konrad",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Konrads Schutzbrille",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "runde schutzbrille mit lederband",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:konrad:ertappt",
+      "akte": "siegel",
+      "figur": "konrad",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Ertappt: Konrad",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "siegel:idris:teeglas",
+      "akte": "siegel",
+      "figur": "idris",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Idris’ Teeglas",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "dampfendes teeglas auf messingtablett",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:idris:schal",
+      "akte": "siegel",
+      "figur": "idris",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Idris’ Schal",
+      "text": "Ein indigoblauer Schal, nur fürs Aussehen.",
+      "motiv": "indigoblauer schal im wind",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:idris:ertappt",
+      "akte": "siegel",
+      "figur": "idris",
+      "seltenheit": "selten",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Idris",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "siegel:adelheid:faecher",
+      "akte": "siegel",
+      "figur": "adelheid",
+      "seltenheit": "gewoehnlich",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Adelheids Fächer",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "fächer mit gemaltem schloss",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:adelheid:spitzenhandschuhe",
+      "akte": "siegel",
+      "figur": "adelheid",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Adelheids Spitzenhandschuhe",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "spitzenhandschuhe auf einem sofakissen",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:adelheid:ertappt",
+      "akte": "siegel",
+      "figur": "adelheid",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Adelheid",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "siegel:nadia:stempel",
+      "akte": "siegel",
+      "figur": "nadia",
+      "seltenheit": "gewoehnlich",
+      "art": "nochmal",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Nadias Stempel",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "großer stempel an einer kette",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:nadia:dattelteller",
+      "akte": "siegel",
+      "figur": "nadia",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Nadias Dattelteller",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "teller mit datteln und kleinem schild",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "tafel_lagerplatz"
+        }
+      ]
+    },
+    {
+      "id": "siegel:nadia:staubtuch",
+      "akte": "siegel",
+      "figur": "nadia",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Nadias Staubtuch",
+      "text": "Ein smaragdgrünes Staubtuch, nur fürs Aussehen.",
+      "motiv": "smaragdgrünes tuch im wind",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "waescheleine_zeltgasse"
+        }
+      ]
+    },
+    {
+      "id": "siegel:pip:pinsel",
+      "akte": "siegel",
+      "figur": "pip",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Pips Pinsel",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "kleiner pinsel mit einem sandkorn",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:pip:murmel",
+      "akte": "siegel",
+      "figur": "pip",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Pips Murmel",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "glasmurmel in einer offenen hand",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "schuttwagen_lagerweg"
+        }
+      ]
+    },
+    {
+      "id": "siegel:harriet:kamera",
+      "akte": "siegel",
+      "figur": "harriet",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Harriets Kamera",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "alte kamera am lederriemen",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:harriet:postkarte",
+      "akte": "siegel",
+      "figur": "harriet",
+      "seltenheit": "selten",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Harriets Postkarte",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "postkarte mit einer pyramide im regen",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "wegweiser_lagerweg"
+        }
+      ]
+    },
+    {
+      "id": "siegel:harriet:karikatur",
+      "akte": "siegel",
+      "figur": "harriet",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Harriets Karikatur",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "gezeichnete frau mit riesigem bleistift",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "zeichentisch_zeichenzelt"
+        }
+      ]
+    },
+    {
+      "id": "siegel:yusuf:kopfhoerer",
+      "akte": "siegel",
+      "figur": "yusuf",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Yusufs Kopfhörer",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "kopfhörer um einen kaktus gelegt",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "siegel:yusuf:schuhe",
+      "akte": "siegel",
+      "figur": "yusuf",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Yusufs blanke Schuhe",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "blanke schuhe mit gespiegeltem mond",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "brunnen_brunnenhof"
+        }
+      ]
+    },
+    {
+      "id": "siegel:morgenroth:brille",
+      "akte": "siegel",
+      "figur": "morgenroth",
+      "seltenheit": "legendaer",
+      "art": "zeit",
+      "ladungen": 2,
+      "wert": 5,
+      "titel": "Morgenroths zweite Brille",
+      "text": "+5 Nachtminuten in dieser Runde.",
+      "motiv": "zwei brillen auf einem staubigen hut",
+      "quellen": [
+        {
+          "art": "meister"
+        }
+      ]
+    }
+  ]
+}

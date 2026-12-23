@@ -1,0 +1,141 @@
+name: Abend auf Android
+
+# Spielt im Android-Emulator einen ganzen Abend und sichert Bilder davon. So fällt auf, wenn
+# die App zwar baut, aber auf einem Gerät nicht hochkommt oder unterwegs hängen bleibt. Ersetzt keine Probe auf
+# einem echten Handy.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/project-thread-rb3tgt']
+    paths:
+      - 'android/**'
+      - 'pubspec.lock'
+      - 'tool/geraet/**'
+      - 'tool/ci/geraet_bilder.sh'
+      - 'tool/ci/android_start.sh'
+      - '.github/workflows/geraet_android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geraet-android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MORDAKTE_SERVER: ${{ vars.MORDAKTE_SERVER }}
+  MORDAKTE_RELAY_URL: ${{ vars.MORDAKTE_RELAY_URL }}
+  MORDAKTE_RELAY_KEY: ${{ vars.MORDAKTE_RELAY_KEY }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  bauen:
+    name: App bauen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Offene Pull Requests dazunehmen
+        run: bash tool/ci/dazunehmen.sh 47 48 49
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Pub-Cache wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/pubspec.lock', '!.werkzeug/**') }}
+          restore-keys: |
+            pub-${{ runner.os }}-${{ runner.arch }}-
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-3.47.6-android-${{ runner.os }}-${{ runner.arch }}
+      - name: Fassungen für den Emulator bauen
+        run: |
+          source tool/flutter_env.sh
+          flutter pub get
+          mkdir -p apk
+          # Der Emulator zeichnet ohne Grafikkarte und stürzt mit Impeller nach wenigen Schritten ab, in den Fassungen
+          # 33 bis 37. Die App selbst läuft weiter. Darum zeichnet hier eine Fassung auf dem Prozessor (nur im
+          # Profilbau erlaubt), die andere mit Skia über OpenGL. Die Fassung für den Store behält Impeller.
+          zeichnen() {
+            python3 - "$@" <<'PY'
+          import re, sys
+          datei = 'android/app/src/main/AndroidManifest.xml'
+          text = open(datei, encoding='utf-8').read()
+          text = re.sub(r'<meta-data android:name="io\.flutter\.embedding\.android\.\w+" android:value="\w+" />', '', text)
+          neu = ''.join(f'<meta-data android:name="io.flutter.embedding.android.{n}" android:value="{w}" />'
+                        for n, w in (a.split('=') for a in sys.argv[1:]))
+          open(datei, 'w', encoding='utf-8').write(text.replace('</application>', neu + '</application>'))
+          PY
+          }
+          args=(--target-platform android-x64 -t tool/geraet/abend_spielen.dart)
+          while IFS= read -r zeile; do
+            if [ -n "$zeile" ]; then args+=("$zeile"); fi
+          done < <(bash tool/ci/dart_defines.sh)
+          zeichnen EnableImpeller=false
+          flutter build apk --release "${args[@]}"
+          cp build/app/outputs/flutter-apk/app-release.apk apk/skia.apk
+          zeichnen EnableImpeller=false EnableSoftwareRendering=true
+          flutter build apk --profile "${args[@]}"
+          cp build/app/outputs/flutter-apk/app-profile.apk apk/prozessor.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spieler-apk
+          path: apk
+          retention-days: 3
+
+  spielen:
+    name: Emulator ${{ matrix.name }}
+    needs: bauen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: prozessor}
+          - {name: skia}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: spieler-apk
+          path: apk
+      - name: Emulator starten
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          # Sonst legt avdmanager das Gerät woanders ab, als der Emulator es sucht.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME" build/geraetestart
+          abbild="system-images;android-35;google_apis;x86_64"
+          sdkmanager --install emulator platform-tools "$abbild" </dev/null >/dev/null
+          avdmanager create avd --name handy --package "$abbild" --device pixel_6 </dev/null
+          nohup bash -c '"$ANDROID_HOME/emulator/emulator" -avd handy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096; echo "Emulator beendet mit $?"' \
+            >build/geraetestart/emulator.txt 2>&1 &
+          echo "$ANDROID_HOME/platform-tools" >>"$GITHUB_PATH"
+      - name: Abend spielen und Bilder machen
+        timeout-minutes: 25
+        run: bash tool/ci/android_start.sh "apk/${{ matrix.name }}.apk" build/geraetestart
+      - name: Bilder sichern
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ matrix.name }}
+          path: build/geraetestart
+          retention-days: 14

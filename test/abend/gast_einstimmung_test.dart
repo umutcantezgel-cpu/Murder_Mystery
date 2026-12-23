@@ -70,11 +70,8 @@ void main() {
     expect([aus.meta.containsKey('einstimmung'), aus.raum.einstimmung], [false, null], reason: 'Ohne Einstimmung bleibt die Meta bytegleich');
     await aus.schliessen();
     final gewoelbe = await PartyDaten.laden(rootBundle, fall: 'gewoelbe');
-    expect([gewoelbe.einstimmung, gewoelbe.erzaehlerakte, gewoelbe.steckbriefe], [null, null, null]);
-    await expectLater(
-      GastgeberDienst.neu(daten: gewoelbe, akteId: 'gewoelbe', name: 'Anna', detektiv: 'w', ablage: SpeicherAblage(), einstimmung: true, relay: _ohneRelais),
-      throwsArgumentError,
-    );
+    expect([gewoelbe.einstimmung, gewoelbe.steckbriefe], everyElement(isNotNull), reason: 'Auch die Altakten haben eine Einstimmung');
+    expect(gewoelbe.erzaehlerakte, isNull, reason: 'Die Erzählerakte gibt es nur im Schlosskeller');
   });
 
   testWidgets('Gäste: Kapitel und Karte für alle, den Text nur der Vorleser; die Knöpfe hat nur, wer leitet', (t) async {

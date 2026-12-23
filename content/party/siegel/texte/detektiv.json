@@ -1,0 +1,55 @@
+{
+  "settingId": "siegel",
+  "bereich": "detektiv",
+  "hinweis": "Detektiv-Bogen (m und w) und Ermittlungsbogen.",
+  "eintraege": [
+    {
+      "id": "detektiv.m.wer",
+      "text": "Du bist Kommissar, und du hast eigentlich Urlaub, zum ersten Mal seit neun Jahren. Du trägst einen Tropenhut, ein Leinenhemd und Stiefel, die viel zu neu sind. Hinter deinem Ohr steckt ein kleiner Pinsel. Im Prospekt stand „Buddeln unter Sternen“. Von Sieben stand dort nichts."
+    },
+    {
+      "id": "detektiv.w.wer",
+      "text": "Du bist Kommissarin, und du hast eigentlich Urlaub, zum ersten Mal seit neun Jahren. Du trägst einen Tropenhut, ein Leinenhemd und Stiefel, die viel zu neu sind. Hinter deinem Ohr steckt ein kleiner Pinsel. Im Prospekt stand „Buddeln unter Sternen“. Von Sieben stand dort nichts."
+    },
+    {
+      "id": "detektiv.m.auftrag",
+      "text": "Die Polizei in Kairo sagt am Funkgerät: „Vor Sonnenaufgang kommt niemand durch. Sie sind doch vom Fach. Dann graben Sie eben den Täter aus.“ Du ermittelst in drei Runden und triffst dafür neun Entscheidungen. Am Ende erhebst du eine Anklage."
+    },
+    {
+      "id": "detektiv.w.auftrag",
+      "text": "Die Polizei in Kairo sagt am Funkgerät: „Vor Sonnenaufgang kommt niemand durch. Sie sind doch vom Fach. Dann graben Sie eben den Täter aus.“ Du ermittelst in drei Runden und triffst dafür neun Entscheidungen. Am Ende erhebst du eine Anklage."
+    },
+    {
+      "id": "detektiv.regeln.entscheidungen",
+      "text": "Jede Entscheidung hat mehrere Möglichkeiten, und du wählst genau eine davon. Du kannst einen Ort betreten, einen Gegenstand untersuchen oder eine Person befragen."
+    },
+    {
+      "id": "detektiv.regeln.punkte",
+      "text": "Jede gute Entscheidung bringt dir einen Punkt. Wie viele Punkte du hast, siehst du erst am Ende."
+    },
+    {
+      "id": "detektiv.regeln.hinweise",
+      "text": "In jeder Runde kommt aus der Gruppe ein Zettel unter der Zeltwand hindurch. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "detektiv.regeln.anklage",
+      "text": "Am Ende klagst du eine von vier Personen an: Clara, Konrad, Idris oder Adelheid. Deine Anklage und deine Punkte bestimmen zusammen, wie der Abend ausgeht."
+    },
+    {
+      "id": "ermittlungsbogen.einleitung",
+      "text": "Auf diesem Bogen führst du die Liste der Verdächtigen. Hier schreibst du mit, wer ausscheidet und wer übrig bleibt. Diesen Bogen siehst nur du."
+    },
+    {
+      "id": "ermittlungsbogen.entlastet",
+      "text": "Wer im Sturm nachweislich in seinem Zelt war und zusätzlich eine bewiesene Heimlichtuerei hat, scheidet aus. Beides muss zusammenkommen. Der Sturm sind die zwanzig Minuten ab halb zehn, in denen niemand sein Zelt verlassen durfte."
+    },
+    {
+      "id": "ermittlungsbogen.ueberfuehrt",
+      "text": "Ein Schlüsselbeweis überführt eine Person, wenn man auch die rote Teedose an ihrem Versteck findet. Alle anderen scheiden aus."
+    },
+    {
+      "id": "ermittlungsbogen.restverdaechtige",
+      "text": "Schreib die vier Namen auf: Clara, Konrad, Idris und Adelheid. Streich jeden Namen durch, der ausscheidet. Wer übrig bleibt, ist noch verdächtig."
+    }
+  ]
+}

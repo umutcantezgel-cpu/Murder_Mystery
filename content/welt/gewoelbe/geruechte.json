@@ -1,0 +1,427 @@
+{
+  "format": "geruechte/1",
+  "akte": "gewoelbe",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde eine Zeile, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "adnan",
+      "runde": 1,
+      "zeilen": [
+        "Kalte Finger sind schlecht für kleine Schrauben."
+      ]
+    },
+    {
+      "figur": "adnan",
+      "runde": 2,
+      "zeilen": [
+        "Mein Transporter mag keine Berge."
+      ]
+    },
+    {
+      "figur": "adnan",
+      "runde": 3,
+      "zeilen": [
+        "Morgen schlafe ich bis zum zweiten Frühstück."
+      ]
+    },
+    {
+      "figur": "rojda",
+      "runde": 1,
+      "zeilen": [
+        "Nebel schluckt immer zuerst die hohen Töne."
+      ]
+    },
+    {
+      "figur": "rojda",
+      "runde": 2,
+      "zeilen": [
+        "Mein Kühlschrank brummt meistens in Moll."
+      ]
+    },
+    {
+      "figur": "rojda",
+      "runde": 3,
+      "zeilen": [
+        "Morgen möchte ich nur Vögel hören."
+      ]
+    },
+    {
+      "figur": "merle",
+      "runde": 1,
+      "zeilen": [
+        "Früher gab es hier noch keine Kartoffeln."
+      ]
+    },
+    {
+      "figur": "merle",
+      "runde": 2,
+      "zeilen": [
+        "Meine Klasse schreibt am Montag einen Test."
+      ]
+    },
+    {
+      "figur": "merle",
+      "runde": 3,
+      "zeilen": [
+        "Alte Bücher riechen nach Vanille."
+      ]
+    },
+    {
+      "figur": "jonas",
+      "runde": 1,
+      "zeilen": [
+        "Wir liegen ungefähr im Zeitplan."
+      ]
+    },
+    {
+      "figur": "jonas",
+      "runde": 2,
+      "zeilen": [
+        "Im Flachland parkt man viel leichter."
+      ]
+    },
+    {
+      "figur": "jonas",
+      "runde": 3,
+      "zeilen": [
+        "Nächstes Jahr machen wir ein Picknick."
+      ]
+    },
+    {
+      "figur": "paulina",
+      "runde": 1,
+      "zeilen": [
+        "Kleingedrucktes lese ich immer zuerst."
+      ]
+    },
+    {
+      "figur": "paulina",
+      "runde": 2,
+      "zeilen": [
+        "Meine Katze heißt Umsatzsteuer."
+      ]
+    },
+    {
+      "figur": "paulina",
+      "runde": 3,
+      "zeilen": [
+        "Lange Spaziergänge kann man leider nicht absetzen."
+      ]
+    },
+    {
+      "figur": "diyar",
+      "runde": 1,
+      "zeilen": [
+        "Wer friert, sollte mit den Zehen wackeln."
+      ]
+    },
+    {
+      "figur": "diyar",
+      "runde": 2,
+      "zeilen": [
+        "Eine Wärmflasche hilft gegen fast alles."
+      ]
+    },
+    {
+      "figur": "diyar",
+      "runde": 3,
+      "zeilen": [
+        "Nach Feierabend esse ich gern Grießbrei."
+      ]
+    },
+    {
+      "figur": "emre",
+      "runde": 1,
+      "zeilen": [
+        "Vor jedem Auftritt brauche ich ein Butterbrot."
+      ]
+    },
+    {
+      "figur": "emre",
+      "runde": 2,
+      "zeilen": [
+        "Guter Applaus beginnt immer hinten links."
+      ]
+    },
+    {
+      "figur": "emre",
+      "runde": 3,
+      "zeilen": [
+        "Morgen mache ich eine sehr lange Pause."
+      ]
+    },
+    {
+      "figur": "lejla",
+      "runde": 1,
+      "zeilen": [
+        "Igel schlafen jetzt schon sehr tief."
+      ]
+    },
+    {
+      "figur": "lejla",
+      "runde": 2,
+      "zeilen": [
+        "Eulen drehen den Kopf sehr weit."
+      ]
+    },
+    {
+      "figur": "lejla",
+      "runde": 3,
+      "zeilen": [
+        "Pinguine wären von heute Abend begeistert."
+      ]
+    },
+    {
+      "figur": "tomasz",
+      "runde": 1,
+      "zeilen": [
+        "Hefeteig merkt, wenn man Angst hat."
+      ]
+    },
+    {
+      "figur": "tomasz",
+      "runde": 2,
+      "zeilen": [
+        "Petersilie gibt es nie zu viel."
+      ]
+    },
+    {
+      "figur": "tomasz",
+      "runde": 3,
+      "zeilen": [
+        "Morgen brate ich allen Eier."
+      ]
+    },
+    {
+      "figur": "annika",
+      "runde": 1,
+      "zeilen": [
+        "Nebel ist eigentlich ein sehr helles Lila."
+      ]
+    },
+    {
+      "figur": "annika",
+      "runde": 2,
+      "zeilen": [
+        "Schiefe Linien sind auch nur Linien."
+      ]
+    },
+    {
+      "figur": "annika",
+      "runde": 3,
+      "zeilen": [
+        "Morgen brauche ich sehr viel Himmelblau."
+      ]
+    },
+    {
+      "figur": "berfin",
+      "runde": 1,
+      "zeilen": [
+        "Im November steht der Orion besonders schön."
+      ]
+    },
+    {
+      "figur": "berfin",
+      "runde": 2,
+      "zeilen": [
+        "Auf dem Mars wäre es jetzt kälter."
+      ]
+    },
+    {
+      "figur": "berfin",
+      "runde": 3,
+      "zeilen": [
+        "Auf dem Mond wiegt man fast nichts."
+      ]
+    },
+    {
+      "figur": "dino",
+      "runde": 1,
+      "zeilen": [
+        "Guter Mörtel braucht viel Geduld."
+      ]
+    },
+    {
+      "figur": "dino",
+      "runde": 2,
+      "zeilen": [
+        "Ein gutes Dach erkennt man bei Regen."
+      ]
+    },
+    {
+      "figur": "dino",
+      "runde": 3,
+      "zeilen": [
+        "Mein Sofa hält neun Personen, rechnerisch."
+      ]
+    },
+    {
+      "figur": "selin",
+      "runde": 1,
+      "zeilen": [
+        "Zinsen schlafen nie, ich schon."
+      ]
+    },
+    {
+      "figur": "selin",
+      "runde": 2,
+      "zeilen": [
+        "Sparen beginnt beim zweiten Keks."
+      ]
+    },
+    {
+      "figur": "selin",
+      "runde": 3,
+      "zeilen": [
+        "Am Sonntag rechne ich grundsätzlich nichts."
+      ]
+    },
+    {
+      "figur": "kamil",
+      "runde": 1,
+      "zeilen": [
+        "Kiefer riecht gut, Buche schweigt."
+      ]
+    },
+    {
+      "figur": "kamil",
+      "runde": 2,
+      "zeilen": [
+        "Na ja, kalt ist es schon."
+      ]
+    },
+    {
+      "figur": "kamil",
+      "runde": 3,
+      "zeilen": [
+        "Am Sonntag hobele ich höchstens Käse."
+      ]
+    },
+    {
+      "figur": "derya",
+      "runde": 1,
+      "zeilen": [
+        "Bei Glatteis gehe ich wie ein Pinguin."
+      ]
+    },
+    {
+      "figur": "derya",
+      "runde": 2,
+      "zeilen": [
+        "Drei Paar Socken sind mein Minimum."
+      ]
+    },
+    {
+      "figur": "derya",
+      "runde": 3,
+      "zeilen": [
+        "Morgen bleibe ich einfach mal liegen."
+      ]
+    },
+    {
+      "figur": "amar",
+      "runde": 1,
+      "zeilen": [
+        "Ein Kachelofen verkürzt jeden Winter."
+      ]
+    },
+    {
+      "figur": "amar",
+      "runde": 2,
+      "zeilen": [
+        "Die Aussicht hier gehört in einen Prospekt."
+      ]
+    },
+    {
+      "figur": "amar",
+      "runde": 3,
+      "zeilen": [
+        "Mein Balkon hat Abendsonne und fast Meerblick."
+      ]
+    },
+    {
+      "figur": "henrik",
+      "runde": 1,
+      "zeilen": [
+        "Der Wald riecht nachts am besten."
+      ]
+    },
+    {
+      "figur": "henrik",
+      "runde": 2,
+      "zeilen": [
+        "Wildschweine haben oft bessere Laune als gedacht."
+      ]
+    },
+    {
+      "figur": "henrik",
+      "runde": 3,
+      "zeilen": [
+        "Bei Neuschnee sieht man jeden Hasen."
+      ]
+    },
+    {
+      "figur": "elif",
+      "runde": 1,
+      "zeilen": [
+        "Nebel darf ja leider überall parken."
+      ]
+    },
+    {
+      "figur": "elif",
+      "runde": 2,
+      "zeilen": [
+        "In Göttingen hat jeder ein Fahrrad."
+      ]
+    },
+    {
+      "figur": "elif",
+      "runde": 3,
+      "zeilen": [
+        "Ausschlafen gehört ins Gesetz, finde ich."
+      ]
+    },
+    {
+      "figur": "azad",
+      "runde": 1,
+      "zeilen": [
+        "Das beste Licht kommt immer unerwartet."
+      ]
+    },
+    {
+      "figur": "azad",
+      "runde": 2,
+      "zeilen": [
+        "Nebel macht jedes Gesicht freundlicher."
+      ]
+    },
+    {
+      "figur": "azad",
+      "runde": 3,
+      "zeilen": [
+        "Vor dem Frühstück sehe ich niemanden an."
+      ]
+    },
+    {
+      "figur": "zofia",
+      "runde": 1,
+      "zeilen": [
+        "Luchse sieht man leider fast nie."
+      ]
+    },
+    {
+      "figur": "zofia",
+      "runde": 2,
+      "zeilen": [
+        "Moos ist geduldiger als jeder Mensch."
+      ]
+    },
+    {
+      "figur": "zofia",
+      "runde": 3,
+      "zeilen": [
+        "Auf dem Brocken ist es jetzt windiger."
+      ]
+    }
+  ]
+}

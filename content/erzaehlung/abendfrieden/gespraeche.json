@@ -1,0 +1,1093 @@
+{
+  "format": "erzaehlung/1",
+  "akte": "abendfrieden",
+  "hinweis": "Randgespräche mit unbesetzten Zeugen. Sie geben nur preis, was die Figur in Pflichtgesprächen allen sagt (pfade: alle), und ihre öffentliche Behauptung. Nie Würfel, nie Zeit, nie Wertung (ERZAEHLREGELN.md). Erzähler und Epiloge duzen wie der Erzähler des Falls; die Zeugen siezen.",
+  "gespraeche": [
+    {
+      "id": "hilde_erstes",
+      "figur": "hilde",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Hilde kramt in ihrer Tasche und legt dir ein Bonbon in die Hand, bevor du etwas sagen kannst. „Himbeere. Erst lutschen, dann fragen.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Meine Oma hatte auch immer Bonbons dabei. Danke, Frau Morgenstern.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was haben Sie in der Ruheprobe gesehen?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie hören nur, was Sie hören wollen.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Sie strahlt und rückt die dicke Brille zurecht. „Einundachtzig Sommer, und fünfzig davon hier. Früher war an der Stelle vom Gewächshaus ein Kartoffelacker. Die Kartoffeln haben nie gestritten.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so lange hier ist, kennt jeden Schritt. Erzählen Sie mir von heute Abend.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schön. Und wo waren Sie heute um zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„In meinem Korbstuhl, wo denn sonst? In meinem Alter ist man bei einer Ruheprobe klar im Vorteil.“ Sie streicht die Kittelschürze glatt.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Aus einem Korbstuhl sieht man viel. Wer war bei Ihnen?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und Sie sind nicht zufällig eingeschlafen?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe vorhin etwas gefunden. Schauen Sie einmal durch Ihre gute Brille.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Wie bitte?“, fragt Hilde. Dann lächelt sie. „Ich habe Sie sehr gut verstanden, Kindchen. Ich wollte nur, dass Sie es noch einmal sagen müssen.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das habe ich verdient. Entschuldigung.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann haben Sie ja sicher auch die Antwort verstanden.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Hilde zeigt mit dem Kinn zum Kräutergarten. „Kurz vor zehn habe ich mich in den Korbstuhl gesetzt, gleich neben den Suppentopf. Hannes stellte sich an den Topf und fing an zu rühren. Linsen, mit viel Kurkuma.“",
+          "preisgabe": [
+            "beobachtung:b_hilde_suppe"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "hilde_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Ach, wissen Sie, ich bin eine alte Frau.“ Sie sagt es so, als wäre das eine Antwort.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Hilde nimmt dir das Bonbon wieder aus der Hand. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "hilde_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hilde_nachtrag",
+      "figur": "hilde",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "hilde_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Hilde klopft auf den Platz neben sich. „Da sind Sie ja, Kindchen. Mir ist beim Stricken etwas eingefallen.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann setze ich mich gern einen Moment.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Im Stehen, bitte. Ich habe es eilig.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Hannes’ Regal mit den Gläsern ist jeden Montag leer. Als ich ihn gefragt habe, hat er nur gelacht und mir einen Nachschlag gegeben. Er kocht für zwölf, aber Gurken isst er gar nicht gern.“",
+          "preisgabe": [
+            "beobachtung:b_hilde_regal"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "hilde_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Das Regal von Hannes. Montags leer, und keiner sagt, warum. So, nun laufen Sie.“",
+          "preisgabe": [
+            "beobachtung:b_hilde_regal"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "hilde_versoehnung",
+      "figur": "hilde",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "hilde_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Hilde strickt und zählt die Maschen laut. Sehr laut.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin frech zu Ihnen. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Sie können aufhören zu zählen.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie hält inne. „Zweiundvierzig. Und einmal Entschuldigung angenommen.“ Du bekommst ein neues Bonbon.",
+          "geste": "nicken",
+          "setzt": [
+            "hilde_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Dreiundvierzig“, sagt Hilde. „Vierundvierzig.“",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "tarek_erstes",
+      "figur": "tarek",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Tarek steht ganz still neben seinen Kästen und hebt langsam eine Hand. „Kommen Sie ruhig näher. Aber bitte so, als hätten Sie Honig an den Schuhen.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "So langsam bin ich heute den ganzen Tag noch nicht gegangen. Das tut gut.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie in der Ruheprobe?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Ihre Bienen könnten Sie gar nicht leiden.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er lacht, ohne ein Geräusch zu machen. „Abends spiele ich ihnen Geige vor. Bei Bach schlafen sie ein. Bei meinen eigenen Stücken fliegen sie weg.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann haben Sie ein gutes Ohr. Was haben Sie heute gehört?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Hübsch. Und wo standen Sie um zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Hier, bei den Kästen. Wenn alle Menschen still sind, hört man die Bienen endlich richtig.“ Er zieht das Netz an seinem Hut gerade.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das klingt schön. Waren Sie dabei allein?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Zehn Minuten nur Bienen? Mehr war da nicht?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Vielleicht wissen Sie, was es ist.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Sie haben mich in elf Jahren nur dreimal gestochen“, sagt Tarek sanft. „Und einmal war es meine Schuld.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann nehme ich das zurück. Auch bei den Bienen.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Lassen wir die Bienen. Reden wir über heute Abend.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Tarek nickt zu den beiden Weiden hinüber. „Kurz vor zehn legte sich Rüdiger in seine Hängematte. Ich saß gleich daneben. Er hat mir noch zugewinkt, mit einem Finger. Mehr winkt er nie.“",
+          "preisgabe": [
+            "beobachtung:b_tarek_matte"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "tarek_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Sie sollten jemanden fragen, der mehr redet.“ Er wendet sich wieder den Kästen zu, sehr langsam.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Tarek klappt das Netz vor sein Gesicht. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "tarek_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tarek_nachtrag",
+      "figur": "tarek",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "tarek_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Tarek winkt dich in den Schatten der Weiden. „Ich habe lange überlegt, ob ich es sagen soll. Etwa so lange wie eine Fuge.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Nehmen Sie sich die Zeit, die Sie brauchen.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann bitte gleich den Schluss.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„An Rüdigers Laube hängen seit zwei Jahren dicke Vorhänge. Früher stand die Tür immer offen, und man bekam dort eine Tasse Tee. Ich mochte den Tee nicht. Aber ich mochte die offene Tür.“",
+          "preisgabe": [
+            "beobachtung:b_tarek_vorhang"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "tarek_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Dicke Vorhänge an Rüdigers Laube, seit zwei Jahren. Vorher war die Tür offen.“",
+          "preisgabe": [
+            "beobachtung:b_tarek_vorhang"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "tarek_versoehnung",
+      "figur": "tarek",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "tarek_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Tarek stimmt seine Geige. Er stimmt sie so lange, bis du etwas sagst.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin zu hektisch. Verzeihen Sie.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Die Geige ist längst gestimmt.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er spielt einen einzigen, sehr freundlichen Ton. „Jetzt ist sie es“, sagt er.",
+          "geste": "nicken",
+          "setzt": [
+            "tarek_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Noch nicht“, sagt Tarek und dreht am Wirbel.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "walter_erstes",
+      "figur": "walter",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Walter richtet sich auf und klopft auf seine alte Posttasche. „Linde, Briefträger, im Ruhestand. Haben Sie etwas zuzustellen, oder holen Sie etwas ab?“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich hole nur ein paar Worte ab. Bei Ihnen sind sie bestimmt gut verpackt.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie in der Ruheprobe?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie hätten früher Postkarten gelesen.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er strafft die Schultern. „Vierzig Jahre, zwei Hunde, eine Gans. Und nie kam etwas zu spät. Die Gans war das Schlimmste.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so zuverlässig ist, bemerkt auch, was andere übersehen.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Beeindruckend. Und wo saßen Sie um zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Auf meinem Stuhl am Nebenweg. Gerader Rücken, Füße zusammen, Mund zu.“ Er macht es kurz vor.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dort kommt jeder vorbei. Wen haben Sie bemerkt?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Zehn Minuten auf einem Stuhl? Mehr haben Sie nicht zu melden?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Können Sie mir sagen, wem man das zustellen müsste?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "Walters Hals wird länger. „Postkarten liest man nicht. Man sieht sie höchstens sehr gründlich an.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Da haben Sie recht. Das war unhöflich von mir.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann sehen Sie mich jetzt gründlich an und antworten Sie.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Walter senkt die Stimme. „Kurz vor zehn setzte sich Gisela mit ihrem Strickzeug auf die Rosenbank. Ich saß auf der anderen Seite der Hecke, keine zwei Meter weg. Guten Abend haben wir uns noch gewünscht.“",
+          "preisgabe": [
+            "beobachtung:b_walter_bank"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "walter_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Annahme verweigert.“ Es klingt nicht böse, nur sehr amtlich.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "„Zurück an den Absender“, sagt Walter und verschränkt die Arme. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "walter_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "walter_nachtrag",
+      "figur": "walter",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "walter_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Walter hebt die Hand, als hielte er einen Brief. „Ich habe noch eine Sendung für Sie. Sie lag mir auf der Seele.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann nehme ich sie gern persönlich entgegen.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Legen Sie sie einfach ab.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Vor jedem Sommerfest lässt Gisela niemanden an die hinterste Rosenreihe. Nicht einmal mich, nicht einmal zum Gießen. Sonst gieße ich dort jeden Dienstag.“ Er sieht zu Boden. „Das ist alles, was ich sagen darf.“",
+          "preisgabe": [
+            "beobachtung:b_walter_rosen"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "walter_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Die hinterste Rosenreihe. Vor dem Fest darf keiner hin. Zugestellt.“",
+          "preisgabe": [
+            "beobachtung:b_walter_rosen"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "walter_versoehnung",
+      "figur": "walter",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "walter_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Walter sortiert Prospekte nach Postleitzahl und sieht nicht auf.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich habe mich im Ton vertan. Es tut mir leid, Herr Linde.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ich warte auf Antwort.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er stempelt mit der Faust auf einen Prospekt. „Eingegangen und angenommen.“",
+          "geste": "nicken",
+          "setzt": [
+            "walter_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Bitte ziehen Sie eine Nummer“, sagt Walter. Es gibt keine Nummern.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "swantje_erstes",
+      "figur": "swantje",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Swantje zieht einen Kugelschreiber aus dem Haar, und ein zweiter fällt herunter. „Uhrzeit, Anlass, Anwesende. Moment. So, jetzt dürfen Sie etwas sagen.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann schreiben Sie bitte: Der neue Mensch von Parzelle dreizehn bittet um Hilfe.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was haben Sie in der Ruheprobe getan?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Ihre Protokolle seien zum Einschlafen.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Sie schreibt es wirklich auf und macht einen kleinen Stern dahinter. „So höflich war hier seit Jahren keiner. Sonst steht da immer nur: Es wurde laut.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann steht bei heute Abend wohl etwas anderes. Was denn?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und was steht bei zehn Uhr?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Ich saß im Vereinsheim an meinem Schreibtisch und schrieb das Protokoll. Der Titel war: Ruheprobe, Verlauf ruhig.“ Sie verzieht den Mund.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Und wer saß noch dort?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schreiben macht Geräusche. Sie haben gar nichts bemerkt?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas für Ihre Akten gefunden. Was meinen Sie dazu?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Zum Einschlafen? Das ist Absicht“, sagt Swantje. „Die spannenden Stellen streiche ich.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Die würde ich wirklich gern lesen. Entschuldigen Sie die Frage.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann lesen Sie mir jetzt eine spannende Stelle vor.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Sie blättert eine Seite zurück. „Jutta saß hinter mir am Zähltisch und wollte Münzen rollen. Als es zehn wurde, lag noch das ganze Geld auf einem Haufen. Das steht hier, mit Uhrzeit.“",
+          "preisgabe": [
+            "beobachtung:b_swantje_kasse"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "swantje_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Kein Kommentar“, sagt Swantje. „Das sagt man doch so?“ Sie schreibt auch das auf.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Swantje klappt den Block zu und steckt den Stift ins Haar. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "swantje_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "swantje_nachtrag",
+      "figur": "swantje",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "swantje_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Swantje winkt mit einem gefalteten Zettel. „Nachtrag zum Protokoll. Ich habe ihn zweimal weggeworfen und zweimal wieder herausgeholt.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann ist er wichtig. Ich höre zu.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bitte nur das Wichtigste.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„In Juttas Garten liegt seit drei Wochen eine große blaue Plane. Sie sagt, darunter sei Rindenmulch. Ich habe nachgeschlagen. Rindenmulch macht keine Wellen, nirgends.“",
+          "preisgabe": [
+            "beobachtung:b_swantje_plane"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "swantje_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Blaue Plane bei Jutta, seit drei Wochen. Angeblich Rindenmulch. Mit Wellen. Ende des Nachtrags.“",
+          "preisgabe": [
+            "beobachtung:b_swantje_plane"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "swantje_versoehnung",
+      "figur": "swantje",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "swantje_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Swantje schreibt sehr eifrig. Auf dem Blatt steht nur immer wieder dein Name, mit Fragezeichen.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin unfreundlich. Bitte nehmen Sie das zu Protokoll.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was schreiben Sie da über mich?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie streicht das letzte Fragezeichen durch und malt eine Sonne daneben. „Geändert und genehmigt.“",
+          "geste": "nicken",
+          "setzt": [
+            "swantje_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Das erfahren Sie in der nächsten Sitzung“, sagt Swantje. „Sie dauert vier Stunden.“",
+          "geste": "abwehr"
+        }
+      }
+    }
+  ],
+  "epiloge": [
+    {
+      "id": "hilde_freund_richtig",
+      "figur": "hilde",
+      "flags": [
+        "hilde_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Oktober kommt ein Päckchen mit Wollsocken. Eine ist etwas länger. „Für den schnelleren Fuß“, steht dabei."
+    },
+    {
+      "id": "hilde_freund",
+      "figur": "hilde",
+      "flags": [
+        "hilde_freund"
+      ],
+      "text": "Seit dem Sommer liegt jeden Sonntag ein Bonbon auf deinem Gartentor. Immer Himbeere."
+    },
+    {
+      "id": "hilde_vertraut",
+      "figur": "hilde",
+      "flags": [
+        "hilde_vertraut"
+      ],
+      "text": "Zum Abschied zieht Hilde dir den Kragen gerade. „Mützenwetter“, sagt sie, mitten im August."
+    },
+    {
+      "id": "hilde_versoehnt",
+      "figur": "hilde",
+      "flags": [
+        "hilde_versoehnt"
+      ],
+      "text": "Hilde winkt dir vom Korbstuhl aus zu, mit beiden Nadeln."
+    },
+    {
+      "id": "hilde_verstimmt",
+      "figur": "hilde",
+      "flags": [
+        "hilde_verstimmt"
+      ],
+      "text": "Hilde grüßt dich am Morgen freundlich. Mit dem Namen deines Vorgängers."
+    },
+    {
+      "id": "tarek_freund_richtig",
+      "figur": "tarek",
+      "flags": [
+        "tarek_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Zum Winter schickt Tarek eine Aufnahme. Das Stück heißt „Ruheprobe“ und dauert zehn Minuten. Am Ende hört man eine Biene."
+    },
+    {
+      "id": "tarek_freund",
+      "figur": "tarek",
+      "flags": [
+        "tarek_freund"
+      ],
+      "text": "Auf deiner Parzelle blüht im nächsten Jahr Klee. Du hast keinen gesät. Die Bienen freuen sich."
+    },
+    {
+      "id": "tarek_vertraut",
+      "figur": "tarek",
+      "flags": [
+        "tarek_vertraut"
+      ],
+      "text": "Zum Abschied schenkt Tarek dir ein Glas Honig. „Von allen“, sagt er."
+    },
+    {
+      "id": "tarek_versoehnt",
+      "figur": "tarek",
+      "flags": [
+        "tarek_versoehnt"
+      ],
+      "text": "Tarek hält dir das Tor auf. Es dauert, aber es ist freundlich gemeint."
+    },
+    {
+      "id": "tarek_verstimmt",
+      "figur": "tarek",
+      "flags": [
+        "tarek_verstimmt"
+      ],
+      "text": "Auf dem Weg zum Tor begleitet dich eine einzelne Biene. Sie sieht aus, als hätte sie einen Auftrag."
+    },
+    {
+      "id": "walter_freund_richtig",
+      "figur": "walter",
+      "flags": [
+        "walter_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Jeden Morgen liegt eine Zeitung auf deiner Bank. Oben am Rand steht mit Bleistift: „Heute lohnt sich Seite drei.“"
+    },
+    {
+      "id": "walter_freund",
+      "figur": "walter",
+      "flags": [
+        "walter_freund"
+      ],
+      "text": "Zum Geburtstag bekommst du eine Postkarte aus der Nachbarparzelle. Sie ist richtig frankiert und kommt pünktlich."
+    },
+    {
+      "id": "walter_vertraut",
+      "figur": "walter",
+      "flags": [
+        "walter_vertraut"
+      ],
+      "text": "Walter bringt dich bis zum Tor und salutiert mit zwei Fingern. „Gute Zustellung.“"
+    },
+    {
+      "id": "walter_versoehnt",
+      "figur": "walter",
+      "flags": [
+        "walter_versoehnt"
+      ],
+      "text": "Walter leiht dir für den Heimweg einen Schirm. Er notiert sich das Datum."
+    },
+    {
+      "id": "walter_verstimmt",
+      "figur": "walter",
+      "flags": [
+        "walter_verstimmt"
+      ],
+      "text": "Am Montag liegt in deinem Briefkasten eine Karte: „Leider nicht angetroffen.“ Du warst den ganzen Tag da."
+    },
+    {
+      "id": "swantje_freund_richtig",
+      "figur": "swantje",
+      "flags": [
+        "swantje_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Swantje schickt dir das Protokoll dieser Nacht, diesmal ungekürzt. Die lustigen Stellen sind alle drin."
+    },
+    {
+      "id": "swantje_freund",
+      "figur": "swantje",
+      "flags": [
+        "swantje_freund"
+      ],
+      "text": "Im nächsten Protokoll kommst du vor. In einem Satz, mit einem kleinen Stern dahinter."
+    },
+    {
+      "id": "swantje_vertraut",
+      "figur": "swantje",
+      "flags": [
+        "swantje_vertraut"
+      ],
+      "text": "Zum Abschied schenkt Swantje dir einen Kugelschreiber. Er schreibt tintenblau."
+    },
+    {
+      "id": "swantje_versoehnt",
+      "figur": "swantje",
+      "flags": [
+        "swantje_versoehnt"
+      ],
+      "text": "Swantje trägt dich in die Liste der Mitglieder ein. Dein Name ist sogar richtig geschrieben."
+    },
+    {
+      "id": "swantje_verstimmt",
+      "figur": "swantje",
+      "flags": [
+        "swantje_verstimmt"
+      ],
+      "text": "Im Protokoll steht über dich nur ein Satz: „Es wurde ermittelt.“"
+    }
+  ]
+}

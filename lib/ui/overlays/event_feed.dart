@@ -141,7 +141,7 @@ void showEventToast(GameEvent e, GameCtx g, ToastController toasts) {
       } else if (kind == 'quick') {
         final danger = value == 'help' || value == 'danger';
         t(
-          l.toast_signal(g.nameOf(by), '„${l.quickText(value)}“'),
+          l.toast_signal(g.nameOf(by), l.common_zitat(l.quickText(value))),
           GameIcons.quick(value),
           danger ? Noir.bloodBright : Noir.paper,
           danger ? Haptic.medium : Haptic.selection,

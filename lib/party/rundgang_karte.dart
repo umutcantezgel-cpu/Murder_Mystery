@@ -1,3 +1,5 @@
+import 'dart:ui' show Rect;
+
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../game/szenen_erweiterung.dart';
@@ -21,7 +23,7 @@ import 'daten.dart';
 ///
 /// Der Rundgang ändert nichts am Abend: Die Karte kennt weder Partie noch
 /// Würfel, Nachtminuten oder Wertung (siehe [AbendKarte]).
-class RundgangKarte extends AbendKarte {
+class RundgangKarte extends AbendKarte implements SzenenWeitblick {
   RundgangKarte._(super.daten, super.welt, super.szenarien, this.rundgang, int station, {required super.lage, required super.ebene, required super.start, super.klasse, super.detektivName})
       : _station = station;
 
@@ -74,6 +76,11 @@ class RundgangKarte extends AbendKarte {
     wechsleLage(st.lage);
     return angekommen;
   }
+
+  /// Mitten auf dem Parkplatz schaut die Kamera auf das ganze Schloss: Ankunft
+  /// am Abend und Empfang am Morgen.
+  @override
+  Rect? get weitblick => aktuelleEbene == 'aussen' && _aktuell.ort == 'aussen_parkplatz_mitte' ? const Rect.fromLTRB(220, -250, 930, 650) : null;
 
   /// Figuren der laufenden Station auf [ebene] (nur die neuen Ebenen).
   @override

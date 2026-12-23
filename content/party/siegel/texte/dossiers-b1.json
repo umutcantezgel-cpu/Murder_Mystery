@@ -1,0 +1,146 @@
+{
+  "settingId": "siegel",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 1 bis 4.",
+  "eintraege": [
+    {
+      "rolle": "idris",
+      "wer": "Du bist Idris Mansur, Vorarbeiter von sechzig Leuten. Du trägst ein helles langes Gewand, eine Weste und einen indigoblauen Schal mit sieben Quasten. Du redest wenig und trinkst viel Tee. Wer Streit hat, kommt zu dir, und danach haben sie wenigstens Tee.",
+      "weiss": [
+        {
+          "text": "Du hast mit dem Professor den Sturm gerochen, bevor Yusuf ihn gemeldet hat. Die Sturmregel stammt von dir."
+        },
+        {
+          "ref": "beobachtung:b_idris_rot"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Dein Dorf liegt eine Stunde von hier. Fünfmal wurde im Tal schon gegraben, und fünfmal wurde alles fortgebracht. Du hast nie etwas dazu gesagt."
+        },
+        {
+          "ref": "beobachtung:b_idris_partie"
+        },
+        {
+          "ref": "beobachtung:b_idris_kamel"
+        },
+        {
+          "ref": "nebendelikt:nd_schach"
+        },
+        {
+          "ref": "luege:luege_idris_grab"
+        },
+        {
+          "ref": "luege:luege_idris_museum"
+        },
+        {
+          "text": "Du schweigst, weil sonst alle fragen, warum man ein Jahr lang gesucht hat, was du längst kanntest."
+        }
+      ],
+      "ziel": "Niemand soll in die Teekiste schauen.",
+      "besetzung": "Jede Person kann Idris spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "clara",
+      "wer": "Du bist Clara Winterfeld, Zeichnerin und Übersetzerin. Du trägst ein ockergelbes Kleid und darüber einen hellen Zeichenkittel, auf dem nie ein Fleck ist. Du liest eine Sprache, die seit zweitausend Jahren niemand spricht. In deiner eigenen hört dir oft keiner zu.",
+      "weiss": [
+        {
+          "text": "Du bist noch einmal ins Grab gegangen, als die anderen schon beim Brunnen suchten."
+        },
+        {
+          "ref": "beobachtung:b_clara_licht"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Drei Jahre lang hast du jede Wand gezeichnet und jede Zeile übersetzt. Aus deinen Heften wird im Herbst ein Buch. Darüber redest du nicht gern."
+        },
+        {
+          "ref": "beobachtung:b_clara_musik"
+        },
+        {
+          "ref": "nebendelikt:nd_brot"
+        },
+        {
+          "ref": "luege:luege_clara_fluch"
+        },
+        {
+          "ref": "luege:luege_clara_buch"
+        },
+        {
+          "text": "Du schweigst, weil die ganze Welt an deinen Fluch glaubt und niemand an Zwiebeln."
+        }
+      ],
+      "ziel": "Niemand soll deine Übersetzung lesen.",
+      "besetzung": "Jede Person kann Clara spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "konrad",
+      "wer": "Du bist Konrad Eisenmann, Ingenieur. Du trägst einen eisengrauen Overall, eine Schutzbrille und hinter jedem Ohr einen Bleistift. Deine Daumen sind schwarz vom Öl, und was du anfasst, sieht danach auch so aus. Du vertraust Schrauben mehr als Menschen, denn Schrauben kann man nachziehen.",
+      "weiss": [
+        {
+          "text": "Du hast nach dem Sturm als Erster nach dem Generator gesehen und dann nach den Kisten."
+        },
+        {
+          "ref": "beobachtung:b_konrad_rede"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Im Februar ist der Südschacht eingestürzt. Du hattest ihn gebaut. Verletzt wurde niemand, aber du hörst das Geräusch noch jede Nacht."
+        },
+        {
+          "ref": "beobachtung:b_konrad_drehen"
+        },
+        {
+          "ref": "nebendelikt:nd_eis"
+        },
+        {
+          "ref": "luege:luege_konrad_kasten"
+        },
+        {
+          "ref": "luege:luege_konrad_schacht"
+        },
+        {
+          "text": "Du schweigst, weil man dir nach dem Schacht nicht auch noch das Benzin vorhalten soll."
+        }
+      ],
+      "ziel": "Niemand soll unter das Tuch schauen.",
+      "besetzung": "Jede Person kann Konrad spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "adelheid",
+      "wer": "Du bist Adelheid von Stetten, und du bezahlst das alles hier. Du trägst ein granatrotes Reisekleid, einen Schleier gegen den Staub und eine Brosche voller roter Steine. Du sagst gern „bei uns auf dem Schloss“. Nachgefragt hat noch nie jemand, zum Glück.",
+      "weiss": [
+        {
+          "text": "Du bist nach dem Essen noch einmal um die lange Tafel gegangen. Eine Dame geht nach dem Essen ein paar Schritte."
+        },
+        {
+          "ref": "beobachtung:b_adelheid_hammer"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Neunmal hat der Professor dich um Geld gebeten, und neunmal hast du bezahlt. Jetzt ist fast nichts mehr da. Das sagst du niemandem."
+        },
+        {
+          "ref": "beobachtung:b_adelheid_sofa"
+        },
+        {
+          "ref": "nebendelikt:nd_titel"
+        },
+        {
+          "ref": "luege:luege_adelheid_koffer"
+        },
+        {
+          "ref": "luege:luege_adelheid_geld"
+        },
+        {
+          "text": "Du schweigst, weil man einer Baronin zuhört und einer Knopfverkäuferin nicht."
+        }
+      ],
+      "ziel": "Niemand soll deine Koffer öffnen.",
+      "besetzung": "Jede Person kann Adelheid spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung bruno.",
+  "eintraege": [
+    {
+      "rolle": "bruno",
+      "tarnung": "Du sagst: Du hast hinter Kamera 2 gesessen und in den Sucher geschaut. Es war dunkel, also hast du nichts gesehen. Mehr gibt es nicht zu erzählen. Bleib dabei wortkarg, das kennt man von dir.",
+      "tatwissen": [
+        {
+          "text": "Am Nachmittag findest du ein Foto deines Bruders Karl. Auf der Rückseite steht ein Satz von Quast."
+        },
+        {
+          "ref": "spur:spur_koffer_foto"
+        },
+        {
+          "text": "Vor der Sendung holst du den Brieföffner aus dem Autorenzimmer und legst ihn statt des Theaterdolchs auf das Tischchen."
+        },
+        {
+          "text": "In der Dunkelminute stehst du auf. Den Weg zum Ohrensessel kennst du blind. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst den Umschlag aus seiner Innentasche. Ein Streifen Klebeband von deinem Ärmel bleibt zurück."
+        },
+        {
+          "ref": "spur:spur_sessel_bruno"
+        },
+        {
+          "text": "Nach dem Abbruch suchst du im Filmarchiv einen Ersatzfilm. Den Umschlag versteckst du in der Dose mit dem Testbild."
+        },
+        {
+          "ref": "spur:spur_dose_blatt"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_bruno_koffer"
+        },
+        {
+          "ref": "luege:luege_bruno_bruder"
+        },
+        {
+          "ref": "nebendelikt:nd_hochzeit"
+        },
+        {
+          "text": "Kommt es heraus, muss Karl schon wieder den Namen Kessel erklären."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

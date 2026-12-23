@@ -1,0 +1,78 @@
+{
+ "format": "gastgeber/1",
+ "akte": "gewoelbe",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Eine Burg im Harz, Raureif vor der Tür und ein Kessel, der leise blubbert. Hier darf es richtig gemütlich werden.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Suppe aus dem großen Topf",
+     "text": "Kartoffelsuppe steht auf dem Herd und wartet, bis ihr Zeit habt. Dazu gibt es dicke Scheiben Brot."
+    },
+    {
+     "name": "Punsch aus Früchtetee",
+     "text": "Früchtetee, Traubensaft und Orangenschale werden zusammen heiß. Nehmt Becher, an denen man sich die Hände wärmen kann."
+    },
+    {
+     "name": "Bratäpfel",
+     "text": "Äpfel aushöhlen, mit Marmelade und Haferflocken füllen und in den Ofen schieben. Sie sind fertig, wenn das ganze Haus duftet."
+    },
+    {
+     "name": "Essbare Kohlen",
+     "text": "Rollt Schokokugeln in dunklem Kakao und türmt sie in eine Schale. So sieht Kohle aus, die schmeckt."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Das Burgtor",
+     "text": "Hängt eine graue Decke in die Tür. Wer sich darunter bückt, steht mitten in der Burg."
+    },
+    {
+     "name": "Wappen für alle",
+     "text": "Legt Papier und Stifte bereit. Jeder malt beim Ankommen sein eigenes Wappen und klebt es an die Wand."
+    },
+    {
+     "name": "Winter am Fenster",
+     "text": "Klebt Papiersterne an die Scheiben und dreht das Licht herunter. Draußen ist dann sofort Januar."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Warm und praktisch",
+     "text": "Hoodie, Weste, Mütze und dicke Socken passen zu einer Nacht auf der Burg. Taschenlampen sind auch Schmuck."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Feuer im Fernseher",
+     "text": "Ein gefilmtes Kaminfeuer macht Licht und Geräusch zugleich. Stellt es leise, damit ihr jedes Wort versteht."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Eine Decke für jeden",
+     "text": "Dass die Suppe aus der Dose kommt, merkt im schönsten Topf niemand. Mit einer Decke für jeden ist der Abend gerettet."
+    }
+   ]
+  }
+ ],
+ "einladung": {
+  "name": "Geburtstagskarte",
+  "text": "Gefeiert wird auf einer Burg im Harz, im Gewölbe unter dem Turm. Der Kamin brennt, der Kessel blubbert, und der Weg nach oben ist glatt. Falls das Licht ausgeht, bleib einfach ruhig sitzen.",
+  "satz": "Gute Nerven sind Geschenk genug."
+ }
+}

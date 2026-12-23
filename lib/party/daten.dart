@@ -5,6 +5,8 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show EinflussRegeln, EinflussZielQuelle;
 
 import '../detektei/akten.dart';
+import '../l10n/sprache.dart';
+import 'handarbeit.dart';
 
 /// Alles, was ein Partyabend aus dem Kanon braucht: Kanon, Textsammlung,
 /// Karte und das Renderer-Szenario. Wird einmal geladen und nie verändert.
@@ -66,8 +68,12 @@ class PartyDaten {
   /// Einstimmung sie für die Vorstellungskarten braucht; sonst `null`.
   final Steckbriefe? steckbriefe;
 
+  /// Stellen, die man selbst absuchen kann (`content/handgriffe/`); `null`, wenn
+  /// die Akte keine hat.
+  final Handarbeit? handarbeit;
+
   PartyDaten._(this.fall, this.kanon, this.texte, this.karte, this.szenario, this.npcKennung, this.erzaehlung, this.akte, this.geruechte, this.diashow,
-      this.vorspielMorgen, this.einfluss, {this.erzaehlerakte, this._erzaehlerakteKanon, this.steckbriefe})
+      this.vorspielMorgen, this.einfluss, {this.erzaehlerakte, this._erzaehlerakteKanon, this.steckbriefe, this.handarbeit})
       : kanonKennung = {for (final e in npcKennung.entries) e.value: e.key};
 
   /// Einstimmung der Akte (Vorgeschichte und Vorstellung, A-063), nur mit dem
@@ -102,6 +108,7 @@ class PartyDaten {
     Map<String, Object?>? erzaehlerakte,
     Map<String, Object?>? erzaehlerZiele,
     Map<String, Object?>? steckbriefe,
+    Map<String, Object?>? handarbeit,
   }) {
     final kanon = Kanon.lade(lies);
     final sammlung = Textsammlung.lade(lies);
@@ -127,6 +134,7 @@ class PartyDaten {
       erzaehlerakte: _erzaehlerakte(erzaehlerakte, regeln ?? (erzaehlerZiele == null ? null : EinflussRegeln.ausJson(erzaehlerZiele, karte.ermittlung)), kanon, texte) ?? akteKanon,
       erzaehlerakteKanon: akteKanon,
       steckbriefe: steckbriefe == null ? null : Steckbriefe.ausJson(steckbriefe),
+      handarbeit: handarbeit == null ? null : Handarbeit.ausJson(handarbeit),
     );
   }
 
@@ -139,8 +147,9 @@ class PartyDaten {
     return Erzaehlerakte.ausJson(json, kanon, ziele: EinflussZielQuelle(regeln, texte));
   }
 
-  /// Lädt alle Dateien einer Akte aus den Assets (`content/party/<fall>/`).
-  static Future<PartyDaten> laden(AssetBundle bundle, {String fall = 'schlosskeller'}) async {
+  /// Lädt alle Dateien einer Akte aus den Assets (`content/party/<fall>/`), in der Sprache der App.
+  static Future<PartyDaten> laden(AssetBundle buendel, {String fall = 'schlosskeller'}) async {
+    final bundle = inhalte(buendel);
     final eigen = await _ordner(bundle, 'content/party/$fall');
     // Andere Akten ergänzen ui-Texte aus der eingefrorenen Basis (A-061), nie aus dem Schlosskeller.
     final basis = fall == 'schlosskeller' ? null : await _ordner(bundle, 'content/party/basis-ui', nurTexte: true);
@@ -193,6 +202,11 @@ class PartyDaten {
     final einfluss = (akte?.hat('einfluss') ?? false)
         ? jsonDecode(await bundle.loadString('content/party/zusatz/$fall/einfluss.json')) as Map<String, Object?>
         : null;
+    // Stellen zum Selbstsuchen nur für Akten aus dem Verzeichnis.
+    final haende = jsonDecode(await bundle.loadString('content/handgriffe/index.json')) as Map<String, Object?>;
+    final handarbeit = (haende['akten'] as List).contains(fall)
+        ? jsonDecode(await bundle.loadString('content/handgriffe/$fall.json')) as Map<String, Object?>
+        : null;
     final erzaehlteil = await _erzaehlteil(bundle, fall, akte);
     return PartyDaten.aus(eigen.lies, vorlage,
         fall: fall,
@@ -205,7 +219,8 @@ class PartyDaten {
         vorspielMorgen: vorspielMorgen,
         einfluss: einfluss,
         erzaehlerakte: erzaehlteil.akte,
-        steckbriefe: erzaehlteil.steckbriefe);
+        steckbriefe: erzaehlteil.steckbriefe,
+        handarbeit: handarbeit);
   }
 
   /// Erzählteil der Akte (A-063): die Erzählerakte nur mit dem Zusatz

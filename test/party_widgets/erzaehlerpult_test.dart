@@ -29,7 +29,7 @@ void main() {
   test('Einrichten: Erzähler nie im Solo und nie in einer Akte ohne Erzähler-Sitz', () {
     expect(() => PartySitzung(partyDaten).einrichten(rollen: 4, detektiv: 'w', solo: true, erzaehlerName: 'Mia'), throwsArgumentError);
     expect(() => PartySitzung(akteDaten('gewoelbe')).einrichten(rollen: 4, detektiv: 'w', erzaehlerName: 'Mia'), throwsArgumentError);
-    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+    for (final fall in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
       expect(akteDaten(fall).mitErzaehlerSitz, isFalse, reason: '$fall bleibt wie bisher');
     }
     expect(partyDaten.mitErzaehlerSitz, isTrue);

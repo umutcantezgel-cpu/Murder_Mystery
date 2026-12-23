@@ -19,5 +19,15 @@
     "Auf den Fluren knarrt das alte Holz."
   ],
   "brandschutz": "Im Herrenhaus brennen Gaslampen und Kaminfeuer. Wer eine Kerze trägt, achtet auf die Vorhänge.",
-  "ton": "Dunkles Noir mit trockenem Humor: Gewitter, Gaslicht, knarrendes Holz und höfliche Lügen. Keine Einzelheiten der Tat; nur Spuren, Schatten und Geräusche."
+  "ton": "Dunkles Noir mit trockenem Humor: Gewitter, Gaslicht, knarrendes Holz und höfliche Lügen. Keine Einzelheiten der Tat; nur Spuren, Schatten und Geräusche.",
+  "vorgeschichte": [
+    "moor",
+    "haus",
+    "lord",
+    "tafel",
+    "tage",
+    "dorf",
+    "heute"
+  ],
+  "vorstellung": true
 }

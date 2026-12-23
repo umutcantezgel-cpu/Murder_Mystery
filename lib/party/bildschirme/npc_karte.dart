@@ -1,178 +1,155 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
+import 'package:mordakte_core/runden.dart' show Wurf;
 
-import '../../l10n/gen/app_localizations_de.dart';
-import '../../stil/mappe/abend2_bausteine.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
+import '../../stil/mappe/abend2_bausteine.dart' show MGanzwortText;
 import '../../stil/stil.dart';
+import '../gespraechsbuehne.dart';
+import '../party_stil.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show EinflussFundZusatz;
 import 'moment.dart' show EinflussDarstellung;
+import 'zug_tafel.dart' show NachDemWurf, Wuerfelbuehne, Wurfwort;
 
-final _de = LDe();
+L get _de => oberflaeche;
 
-/// Fundkarte nach einer Entscheidung (F4-BAUMEISTER-09, Master 7.7 und 7.10).
-/// Was die Handlung zeigt, steht wortgleich im Kanon. Bei einer Person zeigt
-/// die Karte Name, Farbe und Rolle und sagt, ob ein Gast die Rolle spielt.
-/// So erreicht das Wissen unbesetzter Rollen den Detektiv über die Karte.
+/// Der Fund nach einer Entscheidung (F4-BAUMEISTER-09, Master 7.7 und 7.10) als Filmszene über
+/// der Karte. Was die Handlung zeigt, steht wortgleich im Kanon. Eine Person steht groß im Bild,
+/// mit Name, Farbe und Rolle; dazu, ob ein Gast sie spielt. So erreicht das Wissen unbesetzter
+/// Rollen den Detektiv über die Karte. Bei einer Stelle bleibt der Ort selbst zu sehen.
 ///
-/// Gestaltet als Beweisanhänger: „Beweisstück Nr. …“ (die Nummer der
-/// Entscheidung, in allen Pfaden gleich), bei einer Person ihr Fotoabzug mit
-/// Büroklammer, die Funde getippt.
+/// Oben links die Nummer des Beweisstücks (die Nummer der Entscheidung, in allen Pfaden gleich).
+/// Kam der Fund durch einen [wurf], fallen zuerst die Würfel.
 class FundKarte extends StatelessWidget {
-  const FundKarte({super.key, required this.sitzung, required this.ziel, required this.funde, required this.onGelesen});
+  const FundKarte({super.key, required this.sitzung, required this.ziel, required this.funde, required this.onGelesen, this.wurf});
 
   final PartySitzung sitzung;
   final KartenZiel ziel;
   final List<Aufdeckung> funde;
   final VoidCallback onGelesen;
+  final Wurf? wurf;
 
   @override
   Widget build(BuildContext context) {
+    final s = sitzung;
     final person = ziel.person;
-    final e = sitzung.spiel.ermittlung.entscheidung(ziel.entscheidung);
+    final e = s.spiel.ermittlung.entscheidung(ziel.entscheidung);
     final nr = ((e.runde - 1) * 3 + e.nr).toString().padLeft(2, '0');
-    return MBeweisanhaenger(
-      kopf: _de.abend2_beweisstueck(nr),
-      neigung: -0.006,
-      samen: ziel.option.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0xffff),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          person == null
-              ? _OrtKopf(sitzung: sitzung, ziel: ziel)
-              : _PersonKopf(sitzung: sitzung, ziel: ziel, person: person),
-          if (funde.isNotEmpty) ...[
-            const SizedBox(height: 18),
-            Text(sitzung.ui('ui.karte.fund'), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-            const SizedBox(height: 4),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-            const SizedBox(height: 10),
-            for (final f in funde) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(f.text, style: MPapierSchrift.maschine)),
+    final raum = s.kanon.graph.raeume[ziel.raum]!.anzeigename;
+    final t = context.schrift;
+    return FundSzene(
+      marke: _de.abend2_beweisstueck(nr),
+      sitzung: s,
+      wurf: wurf,
+      onGelesen: onGelesen,
+      figur: person == null ? null : Gespraechsbuehne(sprecher: s.figurAussehen(person), farbe: s.figurFarbe(person)),
+      kopf: person == null
+          ? OrtZeile(name: ziel.name, unter: raum != ziel.name ? raum : null)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Bauchbinde(name: s.figurName(person), farbe: s.figurFarbe(person), dazu: s.figurTitel(person)),
+                if (ziel.art == ZielArt.gegenstand) ...[const SizedBox(height: MMass.s8), Text(ziel.name, style: t.ueberschrift)],
+                const SizedBox(height: MMass.s8),
+                Text(
+                  s.solo
+                      ? s.ui('ui.solo.gast')
+                      : s.besetzt.contains(person)
+                          ? s.ui('ui.npc.besetzt', {'name': s.spielerName(person)})
+                          : s.ui('ui.npc.unbesetzt'),
+                  style: t.leise,
+                ),
+              ],
+            ),
+      saetze: [for (final f in funde) f.text],
+      // „Dein Moment“ (Finale §3.4): Randnotizen, Ertappt, Lage der Befragung.
+      dazu: s.zug?.id == ziel.entscheidung && s.zug?.einfluss != null
+          ? EinflussFundZusatz(fund: s.zug!.einfluss!, ermittlung: s.spiel.ermittlung, darstellung: EinflussDarstellung.sitzung(s))
+          : null,
+    );
+  }
+}
+
+/// Gerüst eines Funds: wer oder wo, dann groß, was sich gezeigt hat.
+class FundSzene extends StatelessWidget {
+  const FundSzene({super.key, required this.sitzung, required this.marke, required this.kopf, required this.saetze, required this.onGelesen, this.figur, this.dazu, this.wurf});
+
+  final PartySitzung sitzung;
+  final String marke;
+
+  /// Name der Person oder des Orts.
+  final Widget kopf;
+  final List<String> saetze;
+  final VoidCallback onGelesen;
+
+  /// Wer im Bild steht; ohne sie ist der Ort das Bild und die Würfel fallen in seine Mitte.
+  final Widget? figur;
+  final Widget? dazu;
+  final Wurf? wurf;
+
+  @override
+  Widget build(BuildContext context) {
+    final breit = MRahmen.doppelseite(context);
+    final f = context.farben;
+    final laenge = saetze.fold(0, (n, t) => n + t.length);
+    // Ein kurzer Fund steht groß da, ein langer bleibt lesbar.
+    final gross = laenge < 180 ? (breit ? 27.0 : 20.0) : laenge < 420 ? (breit ? 23.0 : 18.0) : (breit ? 20.0 : 17.0);
+    final wuerfel = wurf == null ? null : Wuerfelbuehne(wurf: wurf, fund: sitzung.handfund, klein: figur != null);
+    return MFilmszene(
+      durchsichtig: true,
+      marke: marke,
+      textBreite: 940,
+      figuren: figur == null && wuerfel == null ? null : Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [?figur, ?wuerfel]),
+      aktionen: [MKnopf(text: sitzung.ui('ui.karte.gelesen'), onPressed: onGelesen)],
+      text: NachDemWurf(
+        wurf: wurf,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (wurf case final w?) ...[Wurfwort(sitzung: sitzung, wurf: w), const SizedBox(height: MMass.s16)],
+            kopf,
+            if (saetze.isNotEmpty) ...[
+              const SizedBox(height: MMass.s16),
+              Text(sitzung.ui('ui.karte.fund'), style: context.schrift.marke.copyWith(color: f.akzent)),
+              const SizedBox(height: MMass.s8),
+              for (final satz in saetze)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: MMass.s12),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(border: Border(left: BorderSide(color: f.signal, width: 5))),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: MMass.s16),
+                      child: Text(satz, style: context.schrift.erzaehler.copyWith(fontSize: gross, height: 1.36)),
+                    ),
+                  ),
+                ),
+            ],
+            if (dazu case final d?) ...[const SizedBox(height: MMass.s8), d],
           ],
-          // „Dein Moment“ (Finale §3.4): Randnotizen, Ertappt, Lage der Befragung.
-          if (sitzung.zug?.einfluss case final e? when sitzung.zug?.id == ziel.entscheidung) ...[
-            const SizedBox(height: 10),
-            EinflussFundZusatz(fund: e, ermittlung: sitzung.spiel.ermittlung, darstellung: EinflussDarstellung.sitzung(sitzung)),
-          ],
-          const SizedBox(height: 10),
-          Align(alignment: Alignment.centerRight, child: MKnopf(text: sitzung.ui('ui.karte.gelesen'), onPressed: onGelesen)),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Personenkopf: Fotoabzug mit Büroklammer, Name und Rolle. Trägt die Person
-/// einen Gegenstand, steht er darunter. Ob ein Gast die Rolle spielt, sagt ein Satz.
-class _PersonKopf extends StatelessWidget {
-  const _PersonKopf({required this.sitzung, required this.ziel, required this.person});
-
-  final PartySitzung sitzung;
-  final KartenZiel ziel;
-  final String person;
-
-  @override
-  Widget build(BuildContext context) {
-    final titel = sitzung.figurTitel(person);
-    final besetzt = sitzung.besetzt.contains(person);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        MBildZeile(
-          oben: true,
-          bild: Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: ExcludeSemantics(
-              child: MFotoabzug(
-                look: sitzung.figurAussehen(person),
-                groesse: 68,
-                neigung: -0.05,
-                klammer: true,
-                akzent: sitzung.figurFarbe(person),
-              ),
-            ),
-          ),
-          text: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              MGanzwortText(sitzung.figurName(person), style: MPapierSchrift.ueberschrift),
-              if (titel.isNotEmpty) Text(titel, style: MPapierSchrift.leise),
-              if (ziel.art == ZielArt.gegenstand) ...[
-                const SizedBox(height: 8),
-                Text(ziel.name, style: MPapierSchrift.maschine),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
-        Text(
-          sitzung.solo ? sitzung.ui('ui.solo.gast') :
-              besetzt ? sitzung.ui('ui.npc.besetzt', {'name': sitzung.spielerName(person)}) : sitzung.ui('ui.npc.unbesetzt'),
-          style: MPapierSchrift.kursiv.copyWith(fontSize: 15),
-        ),
-      ],
-    );
-  }
-}
-
-/// Ortskopf für Gegenstände und Räume: gestempeltes Symbol, Name der Stelle
-/// und der Raum. Bei einem Raum steht der Name schon oben, daher kommt er nicht
-/// noch einmal.
-class _OrtKopf extends StatelessWidget {
-  const _OrtKopf({required this.sitzung, required this.ziel});
-
-  final PartySitzung sitzung;
-  final KartenZiel ziel;
-
-  @override
-  Widget build(BuildContext context) {
-    final raum = sitzung.kanon.graph.raeume[ziel.raum]!.anzeigename;
-    return OrtZeile(
-      symbol: ziel.art == ZielArt.raum ? Icons.meeting_room : Icons.search,
-      name: ziel.name,
-      unter: raum != ziel.name ? raum : null,
-    );
-  }
-}
-
-/// Kopfzeile eines Orts auf Papier: das Symbol in einem gestempelten Kreis,
-/// daneben Name und Raum (auch für den Fund eines Abstechers).
+/// Name einer Stelle auf der Karte, darunter der Raum (auch für den Fund eines Abstechers).
 class OrtZeile extends StatelessWidget {
-  const OrtZeile({super.key, required this.symbol, required this.name, this.unter});
+  const OrtZeile({super.key, required this.name, this.unter});
 
-  final IconData symbol;
   final String name;
   final String? unter;
 
   @override
-  Widget build(BuildContext context) => MBildZeile(
-        abstand: 14,
-        bild: Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: MRoh.stempelRot.withValues(alpha: 0.75), width: 2.2),
-          ),
-          child: Center(
-            child: Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: MRoh.stempelRot.withValues(alpha: 0.5))),
-              child: Icon(symbol, size: 26, color: MRoh.stempelRot.withValues(alpha: 0.9)),
-            ),
-          ),
-        ),
-        text: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            MGanzwortText(name, style: MPapierSchrift.ueberschrift),
-            if (unter != null) Text(unter!, style: MPapierSchrift.leise),
-          ],
-        ),
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MGanzwortText(name, style: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 40 : 28)),
+          if (unter != null) Text(unter!, style: context.schrift.leise),
+        ],
       );
 }

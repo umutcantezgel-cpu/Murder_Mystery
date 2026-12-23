@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:mordakte_netz/mordakte_netz.dart';
 
+import 'web_adresse.dart';
+
 /// Das Relais dieser Seite. Standard ist das Relais des Netzpakets (Supabase,
 /// einstellbar mit `--dart-define=MORDAKTE_RELAY_URL=…`). Nur zum lokalen Prüfen
 /// im Browser: `?relay=ws://127.0.0.1:<port>` vor dem `#` der Adresse nimmt die
@@ -28,12 +30,13 @@ RelayParameter relayFuerSeite([Uri? seite]) {
   return url == null ? const RelayParameter() : RelayParameter(url: url);
 }
 
-/// Beitrittsadresse für den QR-Code im Web: diese Seite mit
+/// Beitrittsadresse für QR-Code und Einladung. Im Web diese Seite mit
 /// `#/beitreten?raum=<CODE>`; im Browser mit lokalem Relais bleibt `?relay=`
-/// erhalten, damit auch der Gast an dieselbe Attrappe kommt. Auf Handys und ohne
-/// Webadresse `null` (der QR-Code enthält dann nur den Code).
+/// erhalten, damit auch der Gast an dieselbe Attrappe kommt. In der App führt sie
+/// zur Web-Fassung ([webAdresse]): Gäste treten bei, ohne etwas zu installieren.
+/// Ohne Webadresse `null` (der QR-Code enthält dann nur den Code).
 String? beitrittsLink(String code, [Uri? seite]) {
-  if (!kIsWeb && seite == null) return null;
+  if (!kIsWeb && seite == null) return webAdresse.isEmpty ? null : '$webAdresse/#/beitreten?raum=$code';
   final Uri u;
   try {
     u = seite ?? Uri.base;

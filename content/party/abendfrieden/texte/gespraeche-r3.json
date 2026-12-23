@@ -1,0 +1,285 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 3, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_hannes_3_1",
+      "rolle": "hannes",
+      "runde": 3,
+      "nr": 1,
+      "partner": "tarek",
+      "thema": "Ganz freiwillig",
+      "ziel": "Ich will wissen, ob jemand nach meinem Imbiss gefragt hat.",
+      "preisgabe": [
+        "luege:luege_hannes_imbiss"
+      ],
+      "text": "Meinen Imbiss habe ich freiwillig zugemacht. Man soll aufhören, wenn es am besten schmeckt. Wer erzählt etwas anderes?"
+    },
+    {
+      "id": "g_hannes_3_2",
+      "rolle": "hannes",
+      "runde": 3,
+      "nr": 2,
+      "partner": "hilde",
+      "thema": "Ein Nachschlag",
+      "ziel": "Ich will wissen, was die andere Person dem Kommissar erzählt.",
+      "preisgabe": [],
+      "text": "Du hast den ganzen Abend neben mir gesessen. Möchtest du noch einen Teller? Und was hast du über mich erzählt?"
+    },
+    {
+      "id": "g_hannes_3_3",
+      "rolle": "hannes",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Vor dem Finale",
+      "ziel": "Ich will wissen, ob der Kommissar sich entschieden hat.",
+      "preisgabe": [],
+      "text": "Mit leerem Magen klagt man leicht den Falschen an. Essen Sie etwas. Wissen Sie es schon?"
+    },
+    {
+      "id": "g_jutta_3_1",
+      "rolle": "jutta",
+      "runde": 3,
+      "nr": 1,
+      "partner": "walter",
+      "thema": "Nie Vorsitzende",
+      "ziel": "Ich will wissen, wer über die Wahl redet.",
+      "preisgabe": [
+        "luege:luege_jutta_vorsitz"
+      ],
+      "text": "Vorsitzende wollte ich nie werden. Zu viele Hände schütteln, zu wenig rechnen. Wer behauptet etwas anderes?"
+    },
+    {
+      "id": "g_jutta_3_2",
+      "rolle": "jutta",
+      "runde": 3,
+      "nr": 2,
+      "partner": "tarek",
+      "thema": "Vier Minuten nach zehn",
+      "ziel": "Ich will wissen, wo die andere Person bei dem Zacken war.",
+      "preisgabe": [],
+      "text": "Der Zacken auf dem Papier war vier Minuten nach zehn. Rechnen wir einmal nach. Wo warst du da?"
+    },
+    {
+      "id": "g_jutta_3_3",
+      "rolle": "jutta",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Der letzte Strich",
+      "ziel": "Ich will wissen, wie viele noch verdächtig sind.",
+      "preisgabe": [],
+      "text": "Am Ende zieht man einen Strich und rechnet zusammen. Wie viele Namen stehen bei Ihnen noch über dem Strich?"
+    },
+    {
+      "id": "g_ruediger_3_1",
+      "rolle": "ruediger",
+      "runde": 3,
+      "nr": 1,
+      "partner": "swantje",
+      "thema": "Nur ein Loch mit Wasser",
+      "ziel": "Ich will wissen, warum man mich nach dem Teich fragt.",
+      "preisgabe": [
+        "luege:luege_ruediger_teich"
+      ],
+      "text": "Um den Teich ist es nicht schade. Es war nur ein Loch mit Wasser. Schreib das auf, dann muss ich es nicht noch einmal sagen."
+    },
+    {
+      "id": "g_ruediger_3_2",
+      "rolle": "ruediger",
+      "runde": 3,
+      "nr": 2,
+      "partner": "hannes",
+      "thema": "Kalter Ofen",
+      "ziel": "Ich will wissen, was die andere Person beim Gewitter gemacht hat.",
+      "preisgabe": [],
+      "text": "Beim Gewitter hat jeder etwas gerettet. Manche Stühle, manche Rosen. Was war dir am wichtigsten?"
+    },
+    {
+      "id": "g_ruediger_3_3",
+      "rolle": "ruediger",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ein Haken",
+      "ziel": "Ich will wissen, ob der Kommissar jemanden am Haken hat.",
+      "preisgabe": [],
+      "text": "Jede Geschichte hat einen Haken. Meine auch, ich trage sie am Hut. Wen haben Sie am Haken?"
+    },
+    {
+      "id": "g_gisela_3_1",
+      "rolle": "gisela",
+      "runde": 3,
+      "nr": 1,
+      "partner": "ruediger",
+      "thema": "Alfreds Baum",
+      "ziel": "Ich will wissen, was man über den Birnbaum erzählt.",
+      "preisgabe": [
+        "luege:luege_gisela_baum"
+      ],
+      "text": "Über meinen Birnbaum gab es nie Streit. Halm hat ihn nur gemessen, wie alles hier. Was hast du gehört?"
+    },
+    {
+      "id": "g_gisela_3_2",
+      "rolle": "gisela",
+      "runde": 3,
+      "nr": 2,
+      "partner": "swantje",
+      "thema": "Die richtige Zeile",
+      "ziel": "Ich will wissen, was am Ende im Protokoll steht.",
+      "preisgabe": [],
+      "text": "Du schreibst heute die wichtigste Seite, die der Verein je hatte. Wessen Name steht darauf?"
+    },
+    {
+      "id": "g_gisela_3_3",
+      "rolle": "gisela",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Weiße Handschuhe",
+      "ziel": "Ich will wissen, wohin der Kommissar schaut.",
+      "preisgabe": [],
+      "text": "Sie schauen mir seit einer Stunde auf die Hände. Ich trage diese Handschuhe immer. Gefallen sie Ihnen?"
+    },
+    {
+      "id": "g_hilde_3_1",
+      "rolle": "hilde",
+      "runde": 3,
+      "nr": 1,
+      "partner": "walter",
+      "thema": "Drei Knoten",
+      "ziel": "Ich will wissen, was die andere Person davon hält.",
+      "preisgabe": [
+        "beobachtung:b_hilde_danach"
+      ],
+      "text": "Als das Gewitter kam, deckte Hannes seinen Lehmofen ab. Drei Knoten hat er gemacht, dabei ist der Ofen seit Wochen kalt. Machst du drei Knoten in etwas Leeres?"
+    },
+    {
+      "id": "g_hilde_3_2",
+      "rolle": "hilde",
+      "runde": 3,
+      "nr": 2,
+      "partner": "ruediger",
+      "thema": "Etwas Warmes",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Du bist viel allein da hinten, mein Junge. Mir geht es auch so. Wollen wir morgen zusammen frühstücken?"
+    },
+    {
+      "id": "g_hilde_3_3",
+      "rolle": "hilde",
+      "runde": 3,
+      "nr": 3,
+      "partner": "jutta",
+      "thema": "Einundachtzig Sommer",
+      "ziel": "Ich will wissen, was aus dem Verein wird.",
+      "preisgabe": [],
+      "text": "Ich habe hier vier Vorsitzende erlebt. Keiner war so streng, und keiner war so allein. Wer soll es denn jetzt machen?"
+    },
+    {
+      "id": "g_tarek_3_1",
+      "rolle": "tarek",
+      "runde": 3,
+      "nr": 1,
+      "partner": "hilde",
+      "thema": "Eine Königin zu viel",
+      "ziel": "Ich will wissen, wem die andere Person vertraut.",
+      "preisgabe": [],
+      "text": "Ein Bienenvolk merkt sofort, wenn etwas nicht stimmt. Dann wird es ganz still. So wie wir gerade. Wem vertraust du noch?"
+    },
+    {
+      "id": "g_tarek_3_2",
+      "rolle": "tarek",
+      "runde": 3,
+      "nr": 2,
+      "partner": "gisela",
+      "thema": "Bienen lügen nicht",
+      "ziel": "Ich will prüfen, ob die andere Person die Wahrheit sagt.",
+      "preisgabe": [],
+      "text": "Meine Bienen fliegen jeden Tag zu deinen Rosen. Heute sind sie sofort umgekehrt. Weißt du, warum?"
+    },
+    {
+      "id": "g_tarek_3_3",
+      "rolle": "tarek",
+      "runde": 3,
+      "nr": 3,
+      "partner": "walter",
+      "thema": "Ein ruhiges Ende",
+      "ziel": "Ich will wissen, wen die andere Person im Verdacht hat.",
+      "preisgabe": [],
+      "text": "Gleich fällt ein Name, und danach ist hier nichts mehr wie vorher. Ich hoffe, jemand sagt ihn leise. Hast du schon einen im Kopf?"
+    },
+    {
+      "id": "g_walter_3_1",
+      "rolle": "walter",
+      "runde": 3,
+      "nr": 1,
+      "partner": "swantje",
+      "thema": "Rosen im Regen",
+      "ziel": "Ich will wissen, wo die anderen beim Gewitter waren.",
+      "preisgabe": [
+        "beobachtung:b_walter_danach"
+      ],
+      "text": "Als das Gewitter kam, deckte Gisela ihre Rosen ab. Danach stand sie unter dem Birnbaum, bis man uns rief. Hinausgegangen ist sie nicht. Und wo waren die anderen?"
+    },
+    {
+      "id": "g_walter_3_2",
+      "rolle": "walter",
+      "runde": 3,
+      "nr": 2,
+      "partner": "gisela",
+      "thema": "Mein Wort",
+      "ziel": "Ich will wissen, ob die andere Person mir noch vertraut.",
+      "preisgabe": [],
+      "text": "Vierzig Jahre lang habe ich nie einen Brief geöffnet, der nicht für mich war. Bei dir auch nicht. Aber jetzt ist einer tot. Soll ich weiter schweigen?"
+    },
+    {
+      "id": "g_walter_3_3",
+      "rolle": "walter",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Zugestellt",
+      "ziel": "Ich will wissen, ob der Kommissar noch Fragen hat.",
+      "preisgabe": [],
+      "text": "Eine Nachricht muss ankommen, sonst ist sie nur Papier. Ist bei Ihnen heute alles angekommen?"
+    },
+    {
+      "id": "g_swantje_3_1",
+      "rolle": "swantje",
+      "runde": 3,
+      "nr": 1,
+      "partner": "tarek",
+      "thema": "Vier Stühle",
+      "ziel": "Ich will wissen, wer beim Gewitter wo war.",
+      "preisgabe": [
+        "beobachtung:b_swantje_danach"
+      ],
+      "text": "Als das Gewitter kam, trugen Jutta und Rüdiger Stühle in den Geräteschuppen. Vier Stühle, und beide blieben länger, als man dafür braucht. Hast du sie herauskommen sehen?"
+    },
+    {
+      "id": "g_swantje_3_2",
+      "rolle": "swantje",
+      "runde": 3,
+      "nr": 2,
+      "partner": "hannes",
+      "thema": "Die Überschrift",
+      "ziel": "Ich will wissen, wie die andere Person den Abend nennen würde.",
+      "preisgabe": [],
+      "text": "Jedes Protokoll braucht eine Überschrift. Wie würdest du diesen Abend nennen? In höchstens vier Wörtern."
+    },
+    {
+      "id": "g_swantje_3_3",
+      "rolle": "swantje",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Letzte Seite",
+      "ziel": "Ich will wissen, ob der Kommissar das Protokoll lesen will.",
+      "preisgabe": [],
+      "text": "Ich habe jedes Wort dieses Abends mitgeschrieben, auch Ihre Pausen. Wollen Sie es lesen, bevor Sie jemanden anklagen?"
+    }
+  ]
+}

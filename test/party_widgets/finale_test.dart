@@ -7,6 +7,7 @@ import 'package:mordakte/party/bildschirme/anklage.dart';
 import 'package:mordakte/party/bildschirme/aufloesung.dart';
 import 'package:mordakte/party/bildschirme/finale.dart';
 import 'package:mordakte/party/sitzung.dart';
+import 'package:mordakte/stil/stil.dart' show MKnopf;
 
 import 'hilfe.dart';
 
@@ -27,6 +28,7 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await zurAnklage(t);
     expect(s.kernverdaechtige, hasLength(4));
     for (final p in s.kernverdaechtige) {
       expect(find.text(s.figurName(p)), findsOneWidget, reason: p);
@@ -37,21 +39,25 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
-    final weiter = t.widget<FilledButton>(find.widgetWithText(FilledButton, s.ui('ui.allgemein.weiter')));
-    expect(weiter.onPressed, isNull);
+    await zurAnklage(t);
+    expect(find.text(s.ui('ui.allgemein.weiter')), findsNothing);
+    expect(t.widget<MKnopf>(find.widgetWithText(MKnopf, s.ui('ui.anklage.anklagen'))).onPressed, isNull);
   });
 
   testWidgets('Antippen, Anklagen und Ja setzen die Anklage', (t) async {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await zurAnklage(t);
     final p = s.kernverdaechtige.first;
+    await t.ensureVisible(find.text(s.figurName(p)));
+    await t.pump();
     await t.tap(find.text(s.figurName(p)));
     await t.pump();
     await t.tap(find.text(s.ui('ui.anklage.anklagen')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     await t.tap(find.text(s.ui('ui.anklage.ja')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(s.angeklagt, p);
   });
 
@@ -59,27 +65,33 @@ void main() {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await zurAnklage(t);
+    await t.ensureVisible(find.text(s.figurName(s.kernverdaechtige.first)));
+    await t.pump();
     await t.tap(find.text(s.figurName(s.kernverdaechtige.first)));
     await t.pump();
     await t.tap(find.text(s.ui('ui.anklage.anklagen')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     await t.tap(find.text(s.ui('ui.anklage.nein')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(s.angeklagt, isNull);
   });
 
-  testWidgets('nach der Anklage ist der Knopf Anklagen gesperrt', (t) async {
+  testWidgets('nach der Anklage steht die Person allein im Bild, angeklagt wird nur einmal', (t) async {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.anklage);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await zurAnklage(t);
+    await t.ensureVisible(find.text(s.figurName(s.kernverdaechtige.first)));
+    await t.pump();
     await t.tap(find.text(s.figurName(s.kernverdaechtige.first)));
     await t.pump();
     await t.tap(find.text(s.ui('ui.anklage.anklagen')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     await t.tap(find.text(s.ui('ui.anklage.ja')));
-    await t.pumpAndSettle();
-    final anklagen = t.widget<FilledButton>(find.widgetWithText(FilledButton, s.ui('ui.anklage.anklagen')));
-    expect(anklagen.onPressed, isNull);
+    await ruhe(t);
+    expect(find.text(s.ui('ui.anklage.anklagen')), findsNothing);
+    expect(find.text(s.ui('ui.anklage.angeklagt', {'name': s.figurName(s.angeklagt!)})), findsOneWidget);
   });
 
   testWidgets('Weiter nach der Anklage führt ins Finale', (t) async {
@@ -87,6 +99,7 @@ void main() {
     spieleBis(s, PartyPhase.anklage);
     s.anklagen(s.kernverdaechtige.first);
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await zurAnklage(t);
     await t.tap(find.text(s.ui('ui.allgemein.weiter')));
     await t.pump();
     expect(s.phase, PartyPhase.finale);
@@ -106,6 +119,7 @@ void main() {
     final s = mitNamen();
     spieleBis(s, PartyPhase.aufloesung);
     await t.pumpWidget(rahmen(AufloesungBildschirm(sitzung: s)));
+    await alleAufloesen(t);
     for (final r in s.besetzt) {
       expect(find.text(s.spielerName(r)), findsOneWidget, reason: r);
     }
@@ -141,6 +155,7 @@ void main() {
       final s = neueSitzung(rollen: 7);
       spieleBis(s, PartyPhase.anklage);
       await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await zurAnklage(t);
       expect(t.takeException(), isNull, reason: 'Anklage bei $g');
       s.anklagen(s.kernverdaechtige.first);
       await t.pump();

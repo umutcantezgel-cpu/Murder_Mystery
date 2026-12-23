@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../scenario/gestalt.dart';
 import '../scenario/scenario_def.dart';
 import 'kanon/kanon.dart';
 import 'karte.dart';
@@ -75,24 +76,24 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
   j['items'] = <Object>[];
   final vorlageVerdaechtige = [for (final s in (vorlage['suspects'] as List)) s as Map<String, dynamic>];
   final figuren = _kartenFiguren(kanon);
+  final plaetze = _vorlagenPlaetze(figuren, vorlage);
   final suspects = <Map<String, dynamic>>[];
   for (var i = 0; i < figuren.length; i++) {
     final f = figuren[i];
     final ort = g.orte[f['ermittlungsOrt'] as String]!;
-    // Die ersten Plätze übernehmen Kennungen der Vorlage, damit deren Querverweise gültig bleiben.
-    final idVorlage = i < vorlageVerdaechtige.length ? vorlageVerdaechtige[i]['id'] as String : null;
+    final ausVorlage = plaetze[i] == null ? null : vorlageVerdaechtige[plaetze[i]!];
     suspects.add({
-      'id': idVorlage ?? f['id'],
+      'id': ausVorlage?['id'] ?? f['id'],
       'name': {'de': f['name']},
       'role': {'de': f['roleTitle']},
       'bio': {'de': f['motiveAndConflict'] ?? ''},
       'look': renderLook(f),
       'x': ort.x.floor(),
       'y': ort.y.floor(),
-      'traits': idVorlage != null ? vorlageVerdaechtige[i]['traits'] : <String, String>{},
+      'traits': ausVorlage?['traits'] ?? <String, String>{},
       'candidate': f['isPotentialKiller'] == true,
-      'motives': idVorlage != null ? vorlageVerdaechtige[i]['motives'] : <String>[],
-      'weapons': idVorlage != null ? (vorlageVerdaechtige[i]['weapons'] ?? <String>[]) : <String>[],
+      'motives': ausVorlage?['motives'] ?? <String>[],
+      'weapons': ausVorlage?['weapons'] ?? <String>[],
       'witness': true,
       'lines': <String, Object>{},
     });
@@ -105,14 +106,30 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
 /// dieselbe Begehbarkeit wie das Kanon-Raster, aber eigene Darstellungen ohne
 /// Flaschen; dazu der Ascheneimer und der umgestoßene Kerzenständer vor der
 /// Vorratstür als begehbares Dekor (Kanon: gegenstaende.json).
+///
+/// Was in seinem Namen mehr sagt als seine Art (Telefonzelle, Jukebox,
+/// Schrankkoffer), bekommt eine `gestalt` ([gestaltNach]).
 List<Map<String, Object?>> partyProps(Kanon kanon) {
   final g = kanon.graph;
   final anStelle = {for (final e in g.einrichtung.values) (e.x, e.y): e};
+  // Aneinandergestellte Tische sind eine gedeckte Tafel; Tische, deren Name
+  // schon sagt, was darauf liegt, bleiben für sich.
+  String? gestalt(String typ, int x, int y) {
+    final e = anStelle[(x, y)];
+    return e == null ? null : gestaltNach(typ: typ, id: e.id, name: e.urname);
+  }
+
+  final tische = {
+    for (final p in g.karte.props)
+      if (p.type == 'table' && gestalt('table', p.x, p.y) == null) (p.x, p.y),
+  };
+  bool inReihe(PropDef p) =>
+      tische.contains((p.x, p.y)) && [(1, 0), (-1, 0), (0, 1), (0, -1)].any((r) => tische.contains((p.x + r.$1, p.y + r.$2)));
   String typ(PropDef p) {
     final e = anStelle[(p.x, p.y)];
     final id = e?.id ?? '';
     if (id.startsWith('linkes_buffet') || id.startsWith('rechtes_buffet')) return 'party_buffet';
-    if (p.type == 'table') return 'party_tafel';
+    if (p.type == 'table' && (id.contains('tafel') || inReihe(p))) return 'party_tafel';
     return switch (id) {
       'teekocher' => 'party_teekocher',
       'kaffeemaschine' => 'party_kaffee',
@@ -126,13 +143,28 @@ List<Map<String, Object?>> partyProps(Kanon kanon) {
     };
   }
 
+  Map<String, Object?> ding(PropDef p) {
+    final art = typ(p);
+    return {'type': art, 'x': p.x, 'y': p.y, 'gestalt': ?gestalt(art, p.x, p.y)};
+  }
+
+  // Flaches Dekor, das der Raumplan begehbar lässt: Läufer und Pfützen. Viele
+  // Pfützen nebeneinander sind das Schwimmbecken.
+  final flach = [
+    for (final e in g.einrichtung.values)
+      if (!e.blockiert && (e.typ == 'rug' || e.typ == 'puddle')) e,
+  ];
+  final nass = {for (final e in flach) if (e.typ == 'puddle') (e.x, e.y)};
+  bool imBecken(int x, int y) => [(1, 0), (-1, 0), (0, 1), (0, -1)].where((r) => nass.contains((x + r.$1, y + r.$2))).length >= 2;
+
   // Den umgestoßenen Kerzenständer gibt es nur im Schlosskeller.
   final ks = kanon.gegenstaende.where((x) => x['id'] == 'kerzenstaender').firstOrNull;
   final ksOrt = ks == null ? null : (ks['lage'] as Map?)?['ort'] as String?;
   final liegt = ksOrt == null ? null : g.orte[ksOrt];
   final eimer = g.einrichtung['ascheneimer'];
   return [
-    for (final p in g.karte.props) {'type': typ(p), 'x': p.x, 'y': p.y},
+    for (final p in g.karte.props) ding(p),
+    for (final e in flach) {'type': e.typ == 'puddle' && imBecken(e.x, e.y) ? 'becken' : e.typ, 'x': e.x, 'y': e.y},
     if (eimer != null) {'type': 'party_ascheneimer', 'x': eimer.x, 'y': eimer.y},
     if (liegt != null) {'type': 'party_kerzenstaender', 'x': liegt.x.floor(), 'y': liegt.y.floor()},
   ];
@@ -143,18 +175,35 @@ List<Map<String, Object?>> _kartenFiguren(Kanon kanon) => [
       ...kanon.figuren,
     ];
 
-/// Renderer-Kennung je Kanon-Person (Opfer und Rollen). Die ersten Plätze
-/// tragen Kennungen der Vorlage (siehe [partySzenarioJson]).
+/// Welchen Verdächtigen der Vorlage jede Figur vertritt (`null`: keinen).
+/// Alle Kennungen der Vorlage bleiben vergeben, damit deren Querverweise
+/// gültig sind. Heißt eine Figur wie jemand aus der Vorlage, behält sie ihren
+/// Platz; sonst trügen zwei Figuren dieselbe Kennung und stünden auf der Karte
+/// an derselben Stelle. Die übrigen Plätze gehen der Reihe nach an die ersten
+/// Figuren.
+List<int?> _vorlagenPlaetze(List<Map<String, Object?>> figuren, Map<String, dynamic> vorlage) {
+  final v = [for (final s in (vorlage['suspects'] as List)) (s as Map)['id'] as String];
+  final eigen = [for (final f in figuren) v.indexOf(f['id'] as String)];
+  final frei = [for (var i = 0; i < v.length; i++) if (!eigen.contains(i)) i].iterator;
+  return [for (final e in eigen) e >= 0 ? e : frei.moveNext() ? frei.current : null];
+}
+
+/// Renderer-Kennung je Kanon-Person (Opfer und Rollen), eindeutig; einige
+/// tragen Kennungen der Vorlage (siehe [_vorlagenPlaetze]).
 Map<String, String> partyNpcKennungen(Kanon kanon, Map<String, dynamic> vorlage) {
   final v = [for (final s in (vorlage['suspects'] as List)) (s as Map)['id'] as String];
   final figuren = _kartenFiguren(kanon);
-  return {for (var i = 0; i < figuren.length; i++) figuren[i]['id'] as String: i < v.length ? v[i] : figuren[i]['id'] as String};
+  final plaetze = _vorlagenPlaetze(figuren, vorlage);
+  return {for (final (i, f) in figuren.indexed) f['id'] as String: plaetze[i] == null ? f['id'] as String : v[plaetze[i]!]};
 }
 
 /// Renderer-Aussehen einer Figur aus den Kanon-Feldern (`look`), mit
 /// Farbcode als Mantelfarbe.
 Map<String, String> renderLook(Map<String, Object?> f) {
   final look = (f['look'] as Map?)?.cast<String, Object?>() ?? const {};
+  final optik = (f['visualSpecs'] as Map?)?.cast<String, Object?>() ?? const {};
+  final kleidung = optik['outfit'] ?? optik['baseOutfit'];
+  final merkmale = [optik['distinguishingFeature'], optik['silhouette'], ...?(optik['accessories'] as List?)].whereType<String>().join('. ');
   return {
     'coat': f['colorCode'] as String,
     'skin': look['haut'] as String? ?? '#d9b08c',
@@ -167,5 +216,7 @@ Map<String, String> renderLook(Map<String, Object?> f) {
     'outfit': look['schnitt'] as String? ?? 'suit',
     if (look['kopftuchFarbe'] != null) 'headColor': look['kopftuchFarbe'] as String,
     if (f['geschlecht'] is String) 'gender': f['geschlecht'] as String,
+    if (kleidung is String) 'clothing': kleidung,
+    if (merkmale.isNotEmpty) 'feature': merkmale,
   };
 }

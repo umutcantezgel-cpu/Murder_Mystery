@@ -9,11 +9,14 @@ import 'package:test/test.dart';
 import 'einstimmung_hilfe.dart';
 import 'kanon_hilfe.dart';
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
+
+/// Akten neben dem Schlosskeller mit eigener Vorgeschichte und Vorstellung.
+const _mitEinstimmung = {'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 void main() {
   group('Kanon und Einstimmung.aus', () {
-    test('Nur der Schlosskeller hat eine Einstimmung; die anderen Akten bleiben ohne vorgeschichte.* und vorstellung.*', () {
+    test('Jede Akte hat eine Einstimmung; ein Setting ohne Vorgeschichte bleibt ohne vorgeschichte.* und vorstellung.*', () {
       for (final a in _akten) {
         final k = ladeKanon(a);
         final katalog = Erzaehler(k).katalog().where((x) => x.startsWith('vorgeschichte.') || x.startsWith('vorstellung.'));
@@ -21,8 +24,9 @@ void main() {
           expect([k.vorgeschichte, k.vorstellung], [fixtureTeile, true], reason: a);
           expect(katalog, Einstimmung.aus(k)!.katalog(), reason: a);
         } else {
-          expect([k.vorgeschichte, k.vorstellung, Einstimmung.aus(k)], [null, false, null], reason: a);
-          expect(katalog, isEmpty, reason: a);
+          expect(_mitEinstimmung, contains(a));
+          expect([k.vorgeschichte?.length, k.vorstellung], [7, true], reason: a);
+          expect(katalog, Einstimmung.aus(k)!.katalog(), reason: a);
         }
       }
       expect([ohneEinstimmungKanon.vorgeschichte, ohneEinstimmungKanon.vorstellung, Einstimmung.aus(ohneEinstimmungKanon)], [null, false, null]);

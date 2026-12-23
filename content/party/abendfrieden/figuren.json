@@ -1,0 +1,581 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Kanon der Figuren von Mord im Abendfrieden. Koordinaten in Metern auf dem Raster aus raeume.json; sie zeigen den Platz während der Ermittlungsrunden.",
+  "lookHinweis": "Haut- und Haarfarben sind über alle Figuren gestreut. kopf: Renderer-Kopfbedeckung (none, bun, cap, bowler, beret, cloche, fedora, detektivhut); statur und schnitt wie im Renderer (slim/normal/broad/tall/small, suit/dress).",
+  "detektiv": {
+    "id": "detective",
+    "title": "Der Kommissar / Die Kommissarin",
+    "selectableGenders": [
+      "m",
+      "w"
+    ],
+    "colorCode": "#D8C27A",
+    "farbname": "Strohgelb",
+    "startRoom": "festwiese",
+    "ermittlungsOrt": "am_klappstuhl",
+    "coordinates": {
+      "x": 11.5,
+      "y": 14.5
+    },
+    "visualSpecs": {
+      "silhouette": "Mittelgroß, müde Schultern, Hände voller Erde",
+      "baseOutfit": "Kurzärmeliges Hemd, helle Leinenhose, nagelneue Gummistiefel",
+      "accessories": [
+        "Strohhut mit breiter Krempe",
+        "Notizblock mit Blumensamen-Werbung",
+        "Preisschild am linken Stiefel"
+      ],
+      "interactiveTool": "Taschenlampe",
+      "idleAnimation": "Nimmt den Strohhut ab, wischt sich die Stirn und schreibt eine Zeile auf"
+    },
+    "tatnacht": "Du hast seit heute früh Parzelle dreizehn, nach elf Jahren auf der Warteliste. In der Ruheprobe sitzt du auf deinem Klappstuhl neben dem Messgerät. Du atmest so leise, wie du kannst.",
+    "auftrag": "Um zwanzig vor elf ruft deine Dienststelle an. Deine Chefin sagt: „Du wolltest doch Ruhe im Grünen. Dann such mir in aller Ruhe den Täter, bevor der Sonntag anfängt.“",
+    "nieVerdaechtig": true,
+    "look": {
+      "haut": "#dcae8b",
+      "haar": "#3b2a1e",
+      "kopf": "fedora",
+      "statur": "normal",
+      "schnitt": "suit"
+    }
+  },
+  "opfer": {
+    "id": "halm",
+    "name": "Siegfried Halm",
+    "age": 70,
+    "geschlecht": "m",
+    "roleTitle": "Vorsitzender des Vereins Abendfrieden",
+    "isNpc": true,
+    "colorCode": "#7C8A52",
+    "farbname": "Moosgrün",
+    "startRoom": "gewaechshaus",
+    "ermittlungsOrt": "bei_halm",
+    "coordinates": {
+      "x": 26.5,
+      "y": 14.5
+    },
+    "status": "Tot. Er sitzt in seinem Korbsessel im Gewächshaus, unter einer Decke mit Gänseblümchen. Neben ihm ist der Platz leer, auf dem sonst Kasimir steht.",
+    "visualSpecs": {
+      "silhouette": "Lang, dünn und sehr gerade, wie ein Bohnenstock",
+      "outfit": "Moosgrüne Weste mit Vereinsnadel, kurze Hose, Kniestrümpfe in Sandalen",
+      "distinguishingFeature": "Zollstock in der Brusttasche und rote Farbe am Zeigefinger",
+      "idleAnimation": "Sitzt still unter der Decke"
+    },
+    "motiveAndConflict": "Halm leitete den Verein seit zweiundzwanzig Jahren. Er maß Hecken, Bäume und Lautstärken und schrieb jeden Verstoß in sein grünes Heft. Beim Fest sagte er: „Morgen mache ich reinen Tisch. Kasimir weiß alles.“ Vier Leute hörten darin eine Drohung.",
+    "warmeSeite": "Er gab jeder Tomate einen Namen und wünschte ihnen abends einzeln eine gute Nacht.",
+    "erinnerung": "Am Nachmittag strich er Kasimirs Mütze neu. Er sagte: „Morgen soll er gut aussehen. Es wird sein großer Tag.“",
+    "look": {
+      "haut": "#ecc9ad",
+      "haar": "#c9c9c4",
+      "kopf": "none",
+      "statur": "tall",
+      "schnitt": "suit"
+    }
+  },
+  "figuren": [
+    {
+      "id": "hannes",
+      "name": "Hannes",
+      "vollerName": "Hannes Löffler",
+      "aussprache": "HAN-nes",
+      "age": 41,
+      "geschlecht": "m",
+      "herkunft": "hamburgisch",
+      "tier": 1,
+      "besetzungsplatz": 1,
+      "minPlayers": 1,
+      "roleTitle": "Der Koch",
+      "isPotentialKiller": true,
+      "colorCode": "#E2A21F",
+      "farbname": "Kurkumagelb",
+      "startRoom": "kraeutergarten",
+      "ermittlungsOrt": "am_suppentopf",
+      "coordinates": {
+        "x": 11.5,
+        "y": 25.5
+      },
+      "visualSpecs": {
+        "silhouette": "Breit, gemütlich, ein Geschirrtuch über der Schulter",
+        "outfit": "Kurkumagelbe Schürze über einem gestreiften Hemd, Holzschuhe",
+        "distinguishingFeature": "Gelbe Fingerspitzen von Kurkuma, die sich nie ganz abwaschen lassen",
+        "idleAnimation": "Rührt mit dem Löffel in der Luft und probiert etwas, das nicht da ist"
+      },
+      "motiveAndConflict": "Hannes hatte den beliebtesten Imbiss der Stadt. Dann kam ein Brief beim Ordnungsamt an, und zwei Wochen später war der Imbiss zu. Den Brief hatte Halm geschrieben.",
+      "blackoutAlibi": "Behauptet, in der Ruheprobe ununterbrochen in der Suppe gerührt zu haben.",
+      "roleSecret": "Er verkauft eingemachtes Gemüse aus dem Garten, obwohl der Verein jeden Handel verbietet.",
+      "persoenlichesZiel": "Niemand soll erfahren, dass er seine Gläser verkauft.",
+      "nebendelikt": {
+        "id": "nd_glaeser",
+        "text": "Verkauft eingemachtes Gemüse aus dem Garten, obwohl der Verein jeden Handel verbietet."
+      },
+      "loyalitaet": {
+        "zu": "gisela",
+        "grund": "Gisela hat in seiner schlimmsten Zeit jeden Tag bei ihm gegessen und immer voll bezahlt."
+      },
+      "luegen": [
+        {
+          "id": "luege_hannes_glaeser",
+          "behauptung": "Die Gläser im Regal esse ich alle selbst.",
+          "wahrheit": "Er verkauft sie an Leute aus der Stadt. Im Verein ist jeder Handel verboten.",
+          "duWahrheit": "Du verkaufst sie an Leute aus der Stadt. Im Verein ist jeder Handel verboten."
+        },
+        {
+          "id": "luege_hannes_imbiss",
+          "behauptung": "Meinen Imbiss habe ich freiwillig zugemacht.",
+          "wahrheit": "Das Ordnungsamt hat ihn geschlossen, zwei Wochen nach einem Brief von Halm.",
+          "duWahrheit": "Das Ordnungsamt hat ihn geschlossen, zwei Wochen nach einem Brief von Halm."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er steht am Suppentopf und rührt, weil Linsen sonst ansetzen. Er hat Angst, dass der Deckel klappert. Als das Gewitter kommt, deckt er nur seinen Lehmofen ab."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Ruheprobe nimmt er den Goldenen Spaten aus dem Pokalschrank, versteckt unter dem Geschirrtuch. In der Stille flüstert er, er hole nur schnell Thymian. Er geht durch die hintere Glastür zu Halm. Niemand hört mehr als einen einzigen dumpfen Ton. Er nimmt Kasimir mit, weil Kasimir alles weiß. Am Griff der Gießkanne bleiben gelbe Fingerspuren zurück. Den Zwerg versteckt er in seinem kalten Lehmofen.",
+        "smokingGun": "Am Griff der Gießkanne auf dem Pflanztisch sind gelbe Fingerabdrücke von Hannes, aus Kurkuma.",
+        "zusatzindiz": "Hinter den Einmachgläsern steckt die Abschrift eines Briefes von Halm an das Ordnungsamt, über den Imbiss von Hannes."
+      },
+      "look": {
+        "haut": "#eec7a8",
+        "haar": "#8a4f2a",
+        "kopf": "none",
+        "statur": "broad",
+        "schnitt": "suit"
+      },
+      "alltag": "Kocht jeden Tag für zwölf Leute, auch wenn nur drei kommen. Den Rest bekommt Hilde, und den Rest vom Rest bekommt Minka."
+    },
+    {
+      "id": "jutta",
+      "name": "Jutta",
+      "vollerName": "Jutta Pfennig",
+      "aussprache": "JUT-ta",
+      "age": 55,
+      "geschlecht": "w",
+      "herkunft": "schwäbisch",
+      "tier": 1,
+      "besetzungsplatz": 2,
+      "minPlayers": 2,
+      "roleTitle": "Die Kassenwartin",
+      "isPotentialKiller": true,
+      "colorCode": "#2F8C93",
+      "farbname": "Türkis",
+      "startRoom": "vereinsheim",
+      "ermittlungsOrt": "am_zaehltisch",
+      "coordinates": {
+        "x": 4.5,
+        "y": 5.5
+      },
+      "visualSpecs": {
+        "silhouette": "Klein, energisch, Ellenbogen immer am Tisch",
+        "outfit": "Türkise Bluse mit Muscheln, weiße Hose, Sonnenbrille im Haar",
+        "distinguishingFeature": "Ein roter Gummifingerhut auf dem Daumen, zum Geldzählen",
+        "idleAnimation": "Zählt mit dem Daumen unsichtbare Scheine und nickt bei jedem zehnten"
+      },
+      "motiveAndConflict": "Seit zwölf Jahren verspricht Halm ihr den Vorsitz. Jedes Jahr sagt er: „Nächstes Mal, Jutta.“ Und jedes Jahr steht am Wahltag wieder nur sein eigener Name auf dem Zettel.",
+      "blackoutAlibi": "Behauptet, in der Ruheprobe im Vereinsheim Münzen gerollt zu haben.",
+      "roleSecret": "Unter der blauen Plane in ihrem Garten ist ein Schwimmbecken voller Vereinswasser, mitten im Gießverbot.",
+      "persoenlichesZiel": "Niemand soll unter die blaue Plane schauen.",
+      "nebendelikt": {
+        "id": "nd_becken",
+        "text": "Hat mitten im Gießverbot ein Schwimmbecken mit Vereinswasser gefüllt."
+      },
+      "loyalitaet": {
+        "zu": "swantje",
+        "grund": "Swantje hat im Protokoll nie erwähnt, wie oft Jutta bei der Wahl geweint hat."
+      },
+      "luegen": [
+        {
+          "id": "luege_jutta_plane",
+          "behauptung": "Unter der Plane liegt nur Rindenmulch.",
+          "wahrheit": "Darunter ist ein Schwimmbecken voller Vereinswasser, mitten im Gießverbot.",
+          "duWahrheit": "Darunter ist ein Schwimmbecken voller Vereinswasser, mitten im Gießverbot."
+        },
+        {
+          "id": "luege_jutta_vorsitz",
+          "behauptung": "Vorsitzende wollte ich nie werden.",
+          "wahrheit": "Halm hat ihr das Amt zwölfmal versprochen. Zwölfmal trat er selbst wieder an.",
+          "duWahrheit": "Halm hat dir das Amt zwölfmal versprochen. Zwölfmal trat er selbst wieder an."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie sitzt am Zähltisch und rollt Münzen in Papier, zwölf Rollen lang. Bei der siebten fällt ihr eine Münze herunter, und sie schimpft ohne Ton. Beim Gewitter trägt sie Stühle in den Geräteschuppen."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Ruheprobe nimmt sie den Goldenen Spaten aus dem Pokalschrank, drei Schritte neben ihrem Zähltisch. In der Stille rollt sie zwei Münzrollen und schleicht dann hinter Swantjes Rücken hinaus. Sie geht durch die vordere Glastür zu Halm. Danach nimmt sie Kasimir mit, weil Kasimir alles weiß. Ihr Gummifingerhut bleibt in der nassen Blumenerde stecken. Den Zwerg versteckt sie im Geräteschuppen, in der Kiste mit den Belegen.",
+        "smokingGun": "In der Blumenerde auf dem Pflanztisch steckt ein roter Gummifingerhut, wie ihn nur Jutta zum Geldzählen trägt.",
+        "zusatzindiz": "Im Liegestuhl neben der Plane steckt der Wahlzettel für morgen. In Halms Schrift steht darauf: „Jutta: nein.“"
+      },
+      "look": {
+        "haut": "#f1cdb4",
+        "haar": "#b9562e",
+        "kopf": "bun",
+        "statur": "small",
+        "schnitt": "dress"
+      },
+      "alltag": "Findet jeden fehlenden Cent. Einmal suchte sie drei Nächte nach zwei Cent und lud danach alle zum Eis ein."
+    },
+    {
+      "id": "ruediger",
+      "name": "Rüdiger",
+      "vollerName": "Rüdiger Hecht",
+      "aussprache": "RÜ-di-ger",
+      "age": 61,
+      "geschlecht": "m",
+      "herkunft": "niederrheinisch",
+      "tier": 1,
+      "besetzungsplatz": 3,
+      "minPlayers": 3,
+      "roleTitle": "Der Angler",
+      "isPotentialKiller": true,
+      "colorCode": "#5B6B3A",
+      "farbname": "Olivgrün",
+      "startRoom": "teichgarten",
+      "ermittlungsOrt": "an_der_haengematte",
+      "coordinates": {
+        "x": 25.5,
+        "y": 25.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schwer, langsam, Daumen in den Hosenträgern",
+        "outfit": "Olivgrüne Anglerweste mit vielen Taschen, darunter ein Unterhemd",
+        "distinguishingFeature": "Ein Hut voller bunter Angelfliegen, jede selbst gebunden",
+        "idleAnimation": "Tippt an seinen Hut, zählt die Fliegen und schaut auf ein Beet, das einmal ein Teich war"
+      },
+      "motiveAndConflict": "Im Frühjahr ließ Halm Rüdigers Teich zuschütten, denn er war zu groß. Darin lebte Heinz, ein Karpfen, elf Jahre alt. Seitdem hat Rüdiger mit Halm kein Wort gesprochen, nur mit dem Beet.",
+      "blackoutAlibi": "Behauptet, in der Ruheprobe in der Hängematte gelegen zu haben.",
+      "roleSecret": "Er wohnt seit zwei Jahren in seiner Laube, auch im Winter. Das ist im Verein streng verboten.",
+      "persoenlichesZiel": "Niemand soll in die Laube schauen.",
+      "nebendelikt": {
+        "id": "nd_wohnen",
+        "text": "Wohnt das ganze Jahr in seiner Laube, obwohl das streng verboten ist."
+      },
+      "loyalitaet": {
+        "zu": "tarek",
+        "grund": "Tarek fragt nie, warum morgens schon Licht in der Laube ist."
+      },
+      "luegen": [
+        {
+          "id": "luege_ruediger_laube",
+          "behauptung": "In der Laube habe ich nur Werkzeug.",
+          "wahrheit": "Er wohnt seit zwei Jahren darin, Sommer wie Winter. Das ist streng verboten.",
+          "duWahrheit": "Du wohnst seit zwei Jahren darin, Sommer wie Winter. Das ist streng verboten."
+        },
+        {
+          "id": "luege_ruediger_teich",
+          "behauptung": "Um den Teich ist es nicht schade.",
+          "wahrheit": "Im Teich lebte Heinz, ein Karpfen. Er war elf Jahre lang Rüdigers bester Freund.",
+          "duWahrheit": "Im Teich lebte Heinz, ein Karpfen. Er war elf Jahre lang dein bester Freund."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er schläft in der Hängematte ein und schnarcht so leise, dass es wie Bienen klingt. Nur wenn Hannes die Tat begeht, ist die Hängematte leer: Dann duscht er heimlich im Waschhaus, weil in der Ruheprobe endlich niemand davorsteht."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Ruheprobe nimmt er den Goldenen Spaten aus dem offenen Pokalschrank. In der Stille steht er aus der Hängematte auf und geht durch die hintere Glastür zu Halm. Danach nimmt er Kasimir mit, weil Kasimir alles weiß. An einer Tomatenschnur bleibt eine bunte Angelfliege hängen. Den Zwerg stellt er im Geräteschuppen ins Regal, zwischen die zwölf eingezogenen Zwerge.",
+        "smokingGun": "An einer Tomatenschnur über dem Pflanztisch hängt eine bunte Angelfliege, selbst gebunden, von Rüdigers Hut.",
+        "zusatzindiz": "Im Kleiderschrank der Laube liegt eine Rechnung über vier Fuhren Erde. In Halms Schrift steht darunter: „Teich zu. Heinz ist weg.“"
+      },
+      "look": {
+        "haut": "#dfb08e",
+        "haar": "#8d8a80",
+        "kopf": "fedora",
+        "statur": "broad",
+        "schnitt": "suit"
+      },
+      "alltag": "Bindet Angelfliegen, obwohl er seit Jahren keinen Fisch mehr fängt. Er sagt, die Fische hätten auch einmal frei."
+    },
+    {
+      "id": "gisela",
+      "name": "Gisela",
+      "vollerName": "Gisela Dorn",
+      "aussprache": "GI-se-la",
+      "age": 68,
+      "geschlecht": "w",
+      "herkunft": "sächsisch",
+      "tier": 1,
+      "besetzungsplatz": 4,
+      "minPlayers": 4,
+      "roleTitle": "Die Rosenkönigin",
+      "isPotentialKiller": true,
+      "colorCode": "#C23B66",
+      "farbname": "Rosenrot",
+      "startRoom": "rosengarten",
+      "ermittlungsOrt": "auf_der_rosenbank",
+      "coordinates": {
+        "x": 4.5,
+        "y": 15.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schmal, aufrecht, das Kinn über jeder Hecke",
+        "outfit": "Rosenrotes Sommerkleid, Strohhut mit Band, weiße Gartenhandschuhe",
+        "distinguishingFeature": "Weiße Handschuhe, die auch nach einem Tag im Beet weiß sind",
+        "idleAnimation": "Zupft ein Blatt ab, das gar nicht welk war, und lächelt über den Zaun"
+      },
+      "motiveAndConflict": "In Giselas Garten steht ein Birnbaum. Ihr Mann Alfred hat ihn gepflanzt, eine Woche bevor er starb. Am Freitag maß Halm den Baum, zweimal, und schrieb etwas in sein grünes Heft.",
+      "blackoutAlibi": "Behauptet, in der Ruheprobe auf ihrer Rosenbank gestrickt zu haben.",
+      "roleSecret": "Ihre preisgekrönten Rosen kommen aus dem Gartencenter.",
+      "persoenlichesZiel": "Niemand soll die hinterste Rosenreihe aus der Nähe sehen.",
+      "nebendelikt": {
+        "id": "nd_rosen",
+        "text": "Kauft ihre preisgekrönten Rosen jedes Jahr heimlich im Gartencenter."
+      },
+      "loyalitaet": {
+        "zu": "walter",
+        "grund": "Walter hat ihr nach Alfreds Tod jeden Morgen die Zeitung auf die Bank gelegt."
+      },
+      "luegen": [
+        {
+          "id": "luege_gisela_rosen",
+          "behauptung": "Jede dieser Rosen habe ich selbst gezogen.",
+          "wahrheit": "Die Siegerrosen kommen aus dem Gartencenter. Walter holt sie jedes Jahr in der Nacht vor dem Fest.",
+          "duWahrheit": "Die Siegerrosen kommen aus dem Gartencenter. Walter holt sie dir jedes Jahr in der Nacht vor dem Fest."
+        },
+        {
+          "id": "luege_gisela_baum",
+          "behauptung": "Über meinen Birnbaum gab es nie Streit.",
+          "wahrheit": "Halm hat den Baum am Freitag gemessen. Danach hat sie die ganze Nacht nicht geschlafen.",
+          "duWahrheit": "Halm hat den Baum am Freitag gemessen. Danach hast du die ganze Nacht nicht geschlafen."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie sitzt auf ihrer Rosenbank und strickt, und die Nadeln klicken ohne Pause. Sie denkt dabei an ein vergessenes Preisschild. Beim Gewitter deckt sie ihre Rosen ab und bleibt dort."
+      },
+      "killerProfile": {
+        "crimeExecution": "Vor der Ruheprobe nimmt sie den Goldenen Spaten aus dem Pokalschrank. Niemand wundert sich, denn sie hat ihn neunmal gewonnen. In der Stille legt sie nach zwei Minuten das Strickzeug weg und geht über die leere Festwiese zu Halm. Danach nimmt sie Kasimir mit, weil Kasimir alles weiß. Seine frisch gestrichene Mütze färbt auf ihre Handschuhe ab. Den Zwerg vergräbt sie im großen Rosenkübel.",
+        "smokingGun": "In den Falten von Giselas weißen Handschuhen klebt frische rote Farbe von Kasimirs Mütze.",
+        "zusatzindiz": "Zwischen den Rosentöpfen liegt ein Zettel in Halms Schrift: „Birnbaum Dorn: zu hoch. Montag kommt die Säge.“"
+      },
+      "look": {
+        "haut": "#f3d8c6",
+        "haar": "#e6e2da",
+        "kopf": "cloche",
+        "statur": "slim",
+        "schnitt": "dress"
+      },
+      "alltag": "Kocht im Herbst aus jeder Birne ein Kompott und stellt jedem im Verein ein Glas vor das Tor, auch Halm."
+    },
+    {
+      "id": "hilde",
+      "name": "Hilde",
+      "vollerName": "Hildegard Morgenstern",
+      "aussprache": "HIL-de",
+      "age": 81,
+      "geschlecht": "w",
+      "herkunft": "ostpreußisch",
+      "tier": 2,
+      "besetzungsplatz": 5,
+      "minPlayers": 5,
+      "roleTitle": "Das älteste Mitglied",
+      "isPotentialKiller": false,
+      "colorCode": "#8E6BA8",
+      "farbname": "Fliederfarben",
+      "startRoom": "kraeutergarten",
+      "ermittlungsOrt": "am_korbstuhl",
+      "coordinates": {
+        "x": 12.5,
+        "y": 24.5
+      },
+      "visualSpecs": {
+        "silhouette": "Winzig, rund, versinkt in jedem Stuhl",
+        "outfit": "Fliederfarbene Kittelschürze, Wollsocken im August, Brille an einer Kette",
+        "distinguishingFeature": "Eine Brille so dick wie ein Marmeladenglas und eine Tasche voller Bonbons",
+        "idleAnimation": "Sucht ihre Brille, findet sie auf der Nase und bietet ein Bonbon an"
+      },
+      "motiveAndConflict": "Hilde war schon hier, als der Verein noch ein Kartoffelacker war. Sie kennt alle Geheimnisse und verwechselt nur die Namen. Vor dem Fest hörte sie Halm telefonieren.",
+      "blackoutAlibi": "Saß in der Ruheprobe im Korbstuhl neben dem Suppentopf.",
+      "roleSecret": "Sie füttert jeden Abend einen Waschbären. Am Nachmittag sah sie, wie jemand volle Gläser abholte.",
+      "persoenlichesZiel": "Minka soll weiter eine Katze sein.",
+      "nebendelikt": {
+        "id": "nd_minka",
+        "text": "Füttert jeden Abend einen Waschbären und behauptet, es sei eine Katze."
+      },
+      "loyalitaet": {
+        "zu": "hannes",
+        "grund": "Hannes kocht ihr jeden Tag etwas Warmes und sagt, er habe sich nur verrechnet."
+      },
+      "luegen": [
+        {
+          "id": "luege_hilde_minka",
+          "behauptung": "Minka ist eine ganz normale Katze.",
+          "wahrheit": "Minka ist ein Waschbär. Er frisst mit den Händen und kann den Kühlschrank öffnen.",
+          "duWahrheit": "Minka ist ein Waschbär. Er frisst mit den Händen und kann den Kühlschrank öffnen."
+        }
+      ],
+      "look": {
+        "haut": "#f2d2bd",
+        "haar": "#d9d6d0",
+        "kopf": "bun",
+        "statur": "small",
+        "schnitt": "dress"
+      },
+      "alltag": "Schläft jeden Tag von eins bis zwei im Korbstuhl. Wer sie weckt, bekommt trotzdem ein Bonbon."
+    },
+    {
+      "id": "tarek",
+      "name": "Tarek",
+      "vollerName": "Tarek Haddad",
+      "aussprache": "TA-rek",
+      "age": 23,
+      "geschlecht": "m",
+      "herkunft": "dortmundisch",
+      "tier": 2,
+      "besetzungsplatz": 6,
+      "minPlayers": 6,
+      "roleTitle": "Der Imker",
+      "isPotentialKiller": false,
+      "colorCode": "#D98E2B",
+      "farbname": "Honigfarben",
+      "startRoom": "teichgarten",
+      "ermittlungsOrt": "an_den_bienenkaesten",
+      "coordinates": {
+        "x": 27.5,
+        "y": 23.5
+      },
+      "visualSpecs": {
+        "silhouette": "Lang, vorsichtig, bewegt sich wie unter Wasser",
+        "outfit": "Honigfarbenes Leinenhemd, weiße Hose, Imkerhut mit Netz auf dem Rücken",
+        "distinguishingFeature": "Ein Imkerhut mit Netz und eine Stimme, die nie laut wird",
+        "idleAnimation": "Hebt langsam eine Hand, wartet, bis eine Biene weiterfliegt, und lächelt"
+      },
+      "motiveAndConflict": "Tarek studiert Musik und hat seine Bienen neben Rüdigers Garten. Er stimmt seine Geige nach ihrem Summen. Halm kaufte jedes Jahr zwölf Gläser Honig und beschwerte sich über das dreizehnte.",
+      "blackoutAlibi": "Saß in der Ruheprobe bei seinen Bienenkästen.",
+      "roleSecret": "Er hat vier Bienenvölker, erlaubt sind nur drei.",
+      "persoenlichesZiel": "Niemand soll die Bienenkästen zählen.",
+      "nebendelikt": {
+        "id": "nd_volk",
+        "text": "Hält vier Bienenvölker, erlaubt sind nur drei."
+      },
+      "loyalitaet": {
+        "zu": "ruediger",
+        "grund": "Rüdiger hat ihm die ersten Bienenkästen gebaut, aus seinem alten Angelsteg."
+      },
+      "luegen": [
+        {
+          "id": "luege_tarek_volk",
+          "behauptung": "Ich habe drei Bienenvölker, genau nach Vorschrift.",
+          "wahrheit": "Es sind vier. Das vierte wohnt in einem umgebauten Blumenkasten.",
+          "duWahrheit": "Es sind vier. Das vierte wohnt in einem umgebauten Blumenkasten."
+        }
+      ],
+      "look": {
+        "haut": "#c08a5e",
+        "haar": "#1f1a17",
+        "kopf": "none",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Spielt seinen Bienen jeden Abend ein Stück vor. Er schwört, dass sie bei Mozart fleißiger sind."
+    },
+    {
+      "id": "walter",
+      "name": "Walter",
+      "vollerName": "Walter Linde",
+      "aussprache": "WAL-ter",
+      "age": 74,
+      "geschlecht": "m",
+      "herkunft": "fränkisch",
+      "tier": 3,
+      "besetzungsplatz": 7,
+      "minPlayers": 7,
+      "roleTitle": "Der Nachbar mit der Hecke",
+      "isPotentialKiller": false,
+      "colorCode": "#3E7352",
+      "farbname": "Heckengrün",
+      "startRoom": "nebenweg",
+      "ermittlungsOrt": "an_walters_stuhl",
+      "coordinates": {
+        "x": 5.5,
+        "y": 19.5
+      },
+      "visualSpecs": {
+        "silhouette": "Stämmig, Hände auf dem Rücken, Blick über die Brille",
+        "outfit": "Heckengrünes Polohemd, Bundhose, alte Posttasche quer über der Brust",
+        "distinguishingFeature": "Eine alte Posttasche, aus der immer eine Zeitung schaut",
+        "idleAnimation": "Streicht über ein Hecken-Blatt und wischt es heimlich mit dem Taschentuch ab"
+      },
+      "motiveAndConflict": "Walter war vierzig Jahre lang Briefträger. Er liest keine fremde Post, aber er wiegt sie in der Hand. Er kennt Giselas Geheimnis und hat ihr versprochen, es mit ins Grab zu nehmen, sehr viel später.",
+      "blackoutAlibi": "Saß in der Ruheprobe auf dem Nebenweg, direkt hinter Giselas Hecke.",
+      "roleSecret": "Er holt Giselas Siegerrosen jedes Jahr nachts aus dem Gartencenter und hat versprochen, darüber zu schweigen.",
+      "persoenlichesZiel": "Giselas Geheimnis soll ein Geheimnis bleiben.",
+      "nebendelikt": {
+        "id": "nd_hecke",
+        "text": "Hat eine Hecke aus Plastik und nimmt trotzdem seit Jahren den Preis für die schönste Hecke an."
+      },
+      "loyalitaet": {
+        "zu": "gisela",
+        "grund": "Er hat ihr sein Wort gegeben, und ein Briefträger liefert, was er verspricht."
+      },
+      "luegen": [
+        {
+          "id": "luege_walter_hecke",
+          "behauptung": "Meine Hecke schneide ich jeden Samstag von Hand.",
+          "wahrheit": "Sie ist aus Plastik. Er staubt sie jeden Samstag ab.",
+          "duWahrheit": "Sie ist aus Plastik. Du staubst sie jeden Samstag ab."
+        }
+      ],
+      "look": {
+        "haut": "#eac3a6",
+        "haar": "#9d9a94",
+        "kopf": "beret",
+        "statur": "normal",
+        "schnitt": "suit"
+      },
+      "alltag": "Bringt jeden Morgen allen die Zeitung ans Tor, obwohl er seit neun Jahren in Rente ist."
+    },
+    {
+      "id": "swantje",
+      "name": "Swantje",
+      "vollerName": "Swantje Federsen",
+      "aussprache": "SWANT-je",
+      "age": 38,
+      "geschlecht": "w",
+      "herkunft": "friesisch",
+      "tier": 3,
+      "besetzungsplatz": 8,
+      "minPlayers": 8,
+      "roleTitle": "Die Schriftführerin",
+      "isPotentialKiller": false,
+      "colorCode": "#3F6FB0",
+      "farbname": "Tintenblau",
+      "startRoom": "vereinsheim",
+      "ermittlungsOrt": "am_schreibtisch_swantje",
+      "coordinates": {
+        "x": 8.5,
+        "y": 5.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schlaksig, übergeschlagene Beine, Stift immer bereit",
+        "outfit": "Tintenblaues Hemdblusenkleid, Turnschuhe, drei Kugelschreiber im Haar",
+        "distinguishingFeature": "Drei Kugelschreiber im Haar und ein Lächeln, das schon die Überschrift kennt",
+        "idleAnimation": "Schreibt einen Satz, liest ihn stumm und streicht ein einziges Wort"
+      },
+      "motiveAndConflict": "Swantje schreibt jedes Protokoll des Vereins, siebzig Seiten im Jahr. Die lustigen Stellen streicht Halm. Seltsam ist nur, dass sie kurz darauf in der „Blattlaus“ stehen.",
+      "blackoutAlibi": "Saß in der Ruheprobe im Vereinsheim am Fenster und schrieb Protokoll.",
+      "roleSecret": "Sie schreibt heimlich die „Blattlaus“. Darum weiß sie auch, was unter Juttas Plane ist.",
+      "persoenlichesZiel": "Niemand soll erfahren, wer die „Blattlaus“ schreibt.",
+      "nebendelikt": {
+        "id": "nd_blattlaus",
+        "text": "Schreibt heimlich die „Blattlaus“, das freche Klatschblatt der Anlage."
+      },
+      "loyalitaet": {
+        "zu": "jutta",
+        "grund": "Jutta hat ihr den Garten besorgt, sieben Jahre bevor sie an der Reihe war."
+      },
+      "luegen": [
+        {
+          "id": "luege_swantje_blattlaus",
+          "behauptung": "Wer die Blattlaus schreibt, weiß ich auch nicht.",
+          "wahrheit": "Sie schreibt jede Ausgabe selbst, nachts, auf der alten Vereinsmaschine.",
+          "duWahrheit": "Du schreibst jede Ausgabe selbst, nachts, auf der alten Vereinsmaschine."
+        }
+      ],
+      "look": {
+        "haut": "#f0cdb6",
+        "haar": "#d8b56a",
+        "kopf": "none",
+        "statur": "tall",
+        "schnitt": "dress"
+      },
+      "alltag": "Sammelt Sätze, die Leute nur einmal sagen. Ihr Lieblingssatz stammt von Halm: „Eine Hecke ist auch nur ein Mensch.“"
+    }
+  ]
+}

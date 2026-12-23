@@ -1,0 +1,14 @@
+{
+  "format": "welt/1",
+  "akte": "siegel",
+  "hinweis": "Über dem Tal hängt nach dem Sturm noch Staub; in den Zelten und im Fels ist die Luft klar.",
+  "aussen": [
+    "brunnenhof",
+    "lagerweg",
+    "lagerplatz",
+    "zeltgasse"
+  ],
+  "wetter": "dust",
+  "kulisse": "wueste",
+  "geruechte": "geruechte.json"
+}

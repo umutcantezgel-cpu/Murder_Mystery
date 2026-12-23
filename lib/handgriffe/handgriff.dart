@@ -1,0 +1,75 @@
+/// Handgriffe: Szenen, in denen man selbst Hand anlegt. Spuren suchen, einen
+/// zerrissenen Brief zusammenlegen, einen Abdruck sichern, den Tathergang
+/// nachstellen. Jede Szene wird aus einer JSON-Beschreibung gebaut und meldet
+/// ein [HandgriffErgebnis]. Sie kennt weder Akte noch Kapitel: Was ein Fund für
+/// den Fall bedeutet, entscheidet, wer sie aufruft.
+library;
+
+/// Was bei einem Handgriff herausgekommen ist.
+class HandgriffErgebnis {
+  const HandgriffErgebnis({required this.geschafft, required this.guete, this.gefunden = const {}});
+
+  final bool geschafft;
+
+  /// 3 ohne Hilfe, 2 mit einem Tipp oder kleinen Fehlern, 1 mit viel Hilfe, 0 nicht geschafft.
+  final int guete;
+
+  /// Kennungen dessen, was gefunden, gesichert oder erkannt wurde.
+  final Set<String> gefunden;
+
+  @override
+  String toString() => 'HandgriffErgebnis($geschafft, Güte $guete, $gefunden)';
+}
+
+/// Die Arten von Handgriffen, mit dem Wort, das im Feld `handgriff` steht.
+enum HandgriffArt {
+  /// Eine Stelle aus der Nähe absuchen: Lupe, Lampe, UV-Licht, Pinsel.
+  nahaufnahme,
+
+  /// Ein zerrissenes Schriftstück aus Schnipseln zusammenlegen.
+  brief,
+
+  /// Einen Fingerabdruck einstauben, abziehen und in der Kartei vergleichen.
+  abdruck,
+
+  /// Figuren und Gegenstände an ihre Plätze stellen und die Tat nachspielen.
+  tathergang,
+
+  /// Ein Schloss mit Spanner und Haken öffnen.
+  dietrich,
+
+  /// Einen Tresor nach Gehör öffnen.
+  tresor,
+
+  /// Ein Tonband abhören, den Schnitt finden, das fehlende Stück einsetzen.
+  tonband,
+
+  /// Eine Melodie auf dem Klavier nachspielen.
+  klavier,
+
+  /// Eine verstellte Stimme klar machen und erkennen, wem sie gehört.
+  stimmprobe;
+
+  static HandgriffArt? von(Object? wort) {
+    for (final a in values) {
+      if (a.name == wort) return a;
+    }
+    return null;
+  }
+}
+
+/// Liest Felder aus der Beschreibung einer Szene, nachsichtig bei Zahlen.
+extension SzenenFelder on Map<String, Object?> {
+  String text(String feld, [String sonst = '']) => this[feld] is String ? this[feld]! as String : sonst;
+  double zahl(String feld, [double sonst = 0]) => this[feld] is num ? (this[feld]! as num).toDouble() : sonst;
+  int ganz(String feld, [int sonst = 0]) => this[feld] is num ? (this[feld]! as num).round() : sonst;
+  bool ja(String feld, [bool sonst = false]) => this[feld] is bool ? this[feld]! as bool : sonst;
+  List<Map<String, Object?>> liste(String feld) => [
+    for (final e in (this[feld] as List?) ?? const [])
+      if (e is Map) e.cast<String, Object?>(),
+  ];
+  List<String> worte(String feld) => [
+    for (final e in (this[feld] as List?) ?? const [])
+      if (e is String) e,
+  ];
+}

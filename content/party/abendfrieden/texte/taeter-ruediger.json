@@ -1,0 +1,52 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung ruediger.",
+  "eintraege": [
+    {
+      "rolle": "ruediger",
+      "tarnung": "Du sagst: Du hast in der Hängematte gelegen und geschlafen. Wer schläft, weiß nichts, und mehr gibt es dazu nicht zu sagen. Bleib dabei langsam und gähne ruhig einmal.",
+      "tatwissen": [
+        {
+          "text": "Seit dem Frühling liegt unter deinen Socken eine Rechnung von Halm."
+        },
+        {
+          "ref": "spur:spur_schrank_rechnung"
+        },
+        {
+          "text": "Am Abend holst du den Goldenen Spaten aus dem Pokalschrank und trägst ihn unter der Weste."
+        },
+        {
+          "text": "In der Ruheprobe stehst du aus der Hängematte auf und gehst zu Halm ins Gewächshaus. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst Kasimir mit, weil Kasimir alles weiß. Dein Hut bleibt an einer Tomatenschnur hängen."
+        },
+        {
+          "ref": "spur:spur_tisch_ruediger"
+        },
+        {
+          "text": "Beim Gewitter trägst du Stühle in den Geräteschuppen. Dort stellst du Kasimir zwischen die anderen Zwerge."
+        },
+        {
+          "ref": "spur:spur_regal_dreizehn"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_ruediger_laube"
+        },
+        {
+          "ref": "luege:luege_ruediger_teich"
+        },
+        {
+          "ref": "nebendelikt:nd_wohnen"
+        },
+        {
+          "text": "Kommt es heraus, bekommst du endlich eine Adresse, nur nicht die, die du wolltest."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

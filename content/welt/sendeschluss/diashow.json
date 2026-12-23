@@ -1,0 +1,85 @@
+{
+  "format": "diashow/1",
+  "akte": "sendeschluss",
+  "hinweis": "Diashow zur Einleitung: je Abschnitt des Intros ein Bild aus der Spielgrafik, in der Reihenfolge von Erzaehler.intro. Reine Regie, kein Text. Im Bild stehen nur Figuren, die der Baustein nennt, der Lacher des Bildes, im Auftrag der Detektiv und sonst Gäste ohne Verdacht (R15).",
+  "dias": [
+    {
+      "baustein": "intro.start",
+      "kamera": {
+        "ort": "studio_mitte",
+        "zoom": 1,
+        "fahrt": "schwenk"
+      },
+      "figuren": [
+        "enzo",
+        "marlies",
+        "poldi",
+        "hedda"
+      ],
+      "stimmung": "feier"
+    },
+    {
+      "baustein": "intro.leiche",
+      "kamera": {
+        "ort": "am_ohrensessel",
+        "zoom": 1.4,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "quast"
+      ],
+      "liegt": [
+        "quast"
+      ],
+      "stimmung": "notlicht"
+    },
+    {
+      "baustein": "intro.lacher.lacher_kies",
+      "kamera": {
+        "ort": "am_geraeuschetisch",
+        "zoom": 1.4,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "poldi"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.lacher.lacher_rotstift",
+      "kamera": {
+        "ort": "am_regiepult",
+        "zoom": 1.4,
+        "fahrt": "zurueck"
+      },
+      "figuren": [
+        "voss"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.lacher.lacher_ansage",
+      "kamera": {
+        "ort": "studio_mitte",
+        "zoom": 1.4,
+        "fahrt": "schwenk"
+      },
+      "figuren": [
+        "marlies"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.auftrag",
+      "kamera": {
+        "ort": "am_beraterstuhl",
+        "zoom": 1.5,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "detective"
+      ],
+      "stimmung": "stromausfall"
+    }
+  ]
+}

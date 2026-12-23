@@ -19,11 +19,15 @@ class MStempel extends StatefulWidget {
     this.groesse = 18,
     this.winkel = -0.12,
     this.aufschlagen = false,
+    this.etikett = false,
     this.semantik,
   });
 
   final String text;
   final Color farbe;
+
+  /// Legt ein dunkles Feld unter den Stempel, damit er auch über hellen Bildern zu lesen ist.
+  final bool etikett;
 
   /// Schriftgröße des Stempeltexts.
   final double groesse;
@@ -73,14 +77,18 @@ class _MStempelState extends State<MStempel> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     final stil = TextStyle(
-      fontFamily: MRohSchrift.maschine,
-      fontSize: widget.groesse,
-      letterSpacing: widget.groesse * 0.14,
+      fontFamily: MRohSchrift.anzeige,
+      fontSize: widget.groesse * 1.25,
+      height: 1.1,
+      fontWeight: FontWeight.w800,
+      fontVariations: const [FontVariation('wght', 800)],
+      letterSpacing: widget.groesse * 0.1,
       color: widget.farbe,
     );
-    final tp = TextPainter(text: TextSpan(text: widget.text.toUpperCase(), style: stil), textDirection: TextDirection.ltr)..layout();
+    final tp = TextPainter(text: TextSpan(text: widget.text, style: stil), textDirection: TextDirection.ltr)..layout();
     final pad = EdgeInsets.symmetric(horizontal: widget.groesse * 0.65, vertical: widget.groesse * 0.3);
     final groesse = Size(tp.width + pad.horizontal + 8, tp.height + pad.vertical + 8);
+    final bild = SizedBox.fromSize(size: groesse, child: CustomPaint(painter: _StempelMaler(tp, widget.farbe)));
     return Semantics(
       label: widget.semantik ?? widget.text,
       excludeSemantics: true,
@@ -94,7 +102,15 @@ class _MStempelState extends State<MStempel> with SingleTickerProviderStateMixin
             child: Transform.rotate(angle: widget.winkel, child: Transform.scale(scale: skala, child: kind)),
           );
         },
-        child: SizedBox.fromSize(size: groesse, child: CustomPaint(painter: _StempelMaler(tp, widget.farbe))),
+        child: widget.etikett
+            ? DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: Color(0xF00B0C16),
+                  boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 8, offset: Offset(1, 3))],
+                ),
+                child: Padding(padding: EdgeInsets.all(widget.groesse * 0.26), child: bild),
+              )
+            : bild,
       ),
     );
   }

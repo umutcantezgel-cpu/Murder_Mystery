@@ -1,0 +1,78 @@
+{
+ "format": "gastgeber/1",
+ "akte": "sendeschluss",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Das ganze Land sitzt vor dem Fernseher, und ihr sitzt dahinter. Alles läuft live, und niemand darf niesen.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Käseigel",
+     "text": "Spießt Käse und Trauben auf und steckt sie in eine halbe Melone. Ohne Käseigel war das damals kein Fest."
+    },
+    {
+     "name": "Toast Hawaii",
+     "text": "Toast, Schinken, Ananas und Käse kommen übereinander und dann in den Ofen. Ohne Schinken schmeckt er genauso gut."
+    },
+    {
+     "name": "Salzstangen im Glas",
+     "text": "Wer keinen Fernseher hatte, brachte dem Nachbarn Salzstangen mit. Stellt mehrere Gläser hin, sie sind schnell leer."
+    },
+    {
+     "name": "Kalter Hund",
+     "text": "So heißt ein Kuchen aus Keksen und Schokolade, ganz ohne Backen. Macht ihn am Tag davor, dann ist er schön fest."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Achtung, Sendung",
+     "text": "Malt ein rotes Schild und hängt es an die Tür. Wer dann laut redet, holt neue Salzstangen."
+    },
+    {
+     "name": "Testbild",
+     "text": "Malt ein Testbild in Grautönen auf Pappe und stellt es vor euren Fernseher. Farbe gibt es noch nicht."
+    },
+    {
+     "name": "Herrenhaus aus Pappe",
+     "text": "Ein Fenster aus Pappe mit gemaltem Nebel macht aus der Wand eine Kulisse. Sie darf ruhig wackeln."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Schwarz, Weiß und Grau",
+     "text": "Zieht Grautöne an, dann seht ihr aus wie im Fernsehen. Ein einziger bunter Fleck pro Person ist erlaubt."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Schlager und Stille",
+     "text": "Beim Essen laufen alte Schlager. Vor jeder Runde zählt jemand leise von fünf herunter, dann seid ihr auf Sendung."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Ein Fernsehabend von damals",
+     "text": "Salzstangen, Käsewürfel und ein Schild an der Tür. Viel mehr brauchte ein großer Abend damals auch nicht."
+    }
+   ]
+  }
+ ],
+ "einladung": {
+  "name": "Zuschauerkarte",
+  "text": "Ein Platz im Fernsehstudio, ganz nah an den Kameras. Gezeigt wird ein Krimi, live, und das ganze Land sieht zu. Bitte nicht husten, nicht niesen und nicht durchs Bild laufen. Auch dann nicht, wenn jemand sehr überzeugend stirbt.",
+  "satz": "Ruhe bitte, wir senden!"
+ }
+}

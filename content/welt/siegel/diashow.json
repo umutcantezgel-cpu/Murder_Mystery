@@ -1,0 +1,85 @@
+{
+  "format": "diashow/1",
+  "akte": "siegel",
+  "hinweis": "Diashow zur Einleitung: je Abschnitt des Intros ein Bild aus der Spielgrafik, in der Reihenfolge von Erzaehler.intro. Reine Regie, kein Text. Im Bild stehen nur Figuren, die der Baustein nennt, der Lacher des Bildes, im Auftrag der Detektiv und sonst Gäste ohne Verdacht (R15).",
+  "dias": [
+    {
+      "baustein": "intro.start",
+      "kamera": {
+        "ort": "auf_dem_lagerplatz",
+        "zoom": 1,
+        "fahrt": "schwenk"
+      },
+      "figuren": [
+        "harriet",
+        "yusuf",
+        "pip",
+        "nadia"
+      ],
+      "stimmung": "feier"
+    },
+    {
+      "baustein": "intro.tuer",
+      "kamera": {
+        "ort": "bei_morgenroth",
+        "zoom": 1.4,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "morgenroth"
+      ],
+      "liegt": [
+        "morgenroth"
+      ],
+      "stimmung": "notlicht"
+    },
+    {
+      "baustein": "intro.lacher.lacher_schluessel",
+      "kamera": {
+        "ort": "an_der_kurbel",
+        "zoom": 1.4,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "konrad"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.lacher.lacher_zepter",
+      "kamera": {
+        "ort": "an_den_scherben",
+        "zoom": 1.4,
+        "fahrt": "zurueck"
+      },
+      "figuren": [
+        "pip"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.lacher.lacher_hut",
+      "kamera": {
+        "ort": "bei_den_kamelen",
+        "zoom": 1.3,
+        "fahrt": "schwenk"
+      },
+      "figuren": [
+        "adelheid"
+      ],
+      "stimmung": "rueckblick"
+    },
+    {
+      "baustein": "intro.auftrag",
+      "kamera": {
+        "ort": "am_sieb",
+        "zoom": 1.5,
+        "fahrt": "heran"
+      },
+      "figuren": [
+        "detective"
+      ],
+      "stimmung": "stromausfall"
+    }
+  ]
+}

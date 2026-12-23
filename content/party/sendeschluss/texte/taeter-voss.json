@@ -1,0 +1,52 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung voss.",
+  "eintraege": [
+    {
+      "rolle": "voss",
+      "tarnung": "Du sagst: Du hast am Regiepult gesessen und von eins bis sechzig gezählt, wie bei jeder Probe. Frag zurück, wer denn sonst das Licht bestellt haben soll. Bleib dabei knapp, genau und ein wenig ungeduldig.",
+      "tatwissen": [
+        {
+          "text": "Am Nachmittag findest du den Entwurf für den Abspann. Dein Name ist dick durchgestrichen."
+        },
+        {
+          "ref": "spur:spur_buch_abspann"
+        },
+        {
+          "text": "Vor der Sendung holst du den Brieföffner aus dem Autorenzimmer und legst ihn statt des Theaterdolchs auf das Tischchen."
+        },
+        {
+          "text": "In der Dunkelminute zählst du bis zehn und legst den Kopfhörer ab. Du gehst durch das dunkle Studio zum Ohrensessel. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst den Umschlag aus seiner Innentasche. Dabei bricht dein Rotstift."
+        },
+        {
+          "ref": "spur:spur_sessel_voss"
+        },
+        {
+          "text": "Nach dem Abbruch suchst du im Filmarchiv einen Ersatzfilm. Dort versteckst du den Umschlag zwischen den alten Drehbüchern."
+        },
+        {
+          "ref": "spur:spur_ordner_blatt"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_voss_presse"
+        },
+        {
+          "ref": "luege:luege_voss_buch"
+        },
+        {
+          "ref": "nebendelikt:nd_presse"
+        },
+        {
+          "text": "Kommt es heraus, steht dein Name endlich in jeder Zeitung, nur anders als gedacht."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

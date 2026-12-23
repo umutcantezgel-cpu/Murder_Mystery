@@ -53,6 +53,22 @@ void main() {
     }
   });
 
+  for (final (akte, trocken) in [('sendeschluss', false), ('abendfrieden', true), ('siegel', false)]) {
+    test('$akte: Schema und Prüfer ohne Befund, jeder Abschnitt des Intros hat sein Bild', () {
+      final k = ladeKanon(akte);
+      final roh = leseJson('$repoWurzel/content/welt/$akte/diashow.json');
+      final texte = Textsammlung.lade((p) => leseJson('$repoWurzel/content/party/$akte/$p'));
+      expect(schema.pruefe(roh), isEmpty);
+      final d = Diashow.ausJson(roh);
+      expect(d.trocken, trocken, reason: 'im Abendfrieden beginnt das Gewitter erst nach der Einleitung');
+      expect(pruefeDiashow(d, k, (id) => texte.bausteine[id]), isEmpty);
+      for (final n in [4, 8]) {
+        final s = Spiel(k)..einrichten(Einstellungen(rollen: n, detektiv: 'w', code: FallCode.fuerPfad(k.pfade.first, k.pfade)));
+        expect([for (final b in Erzaehler(k).intro(s)) d.nrFuer(b)], [for (var i = 0; i < d.dias.length; i++) i]);
+      }
+    });
+  }
+
   test('Akten ohne introTeile haben weniger Abschnitte, aber dieselbe Form', () {
     final g = ladeKanon('gewoelbe');
     final basen = [for (final a in Erzaehler(g).introAbschnitte) a.basis];

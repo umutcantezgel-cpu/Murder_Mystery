@@ -127,10 +127,17 @@ class Wurf {
 
   const Wurf(this.id, this.anlauf, this.a, this.b, this.mod, this.garantie, this.stufe);
 
+  /// Kein Wurf, sondern eigene Arbeit: Jemand am Tisch hat die Stelle selbst
+  /// durchsucht. Ohne Augen, das Ergebnis [stufe] steht schon fest.
+  const Wurf.vonHand(this.id, this.anlauf, this.stufe) : a = 0, b = 0, mod = 0, garantie = false;
+
+  /// Wurde selbst gesucht statt gewürfelt?
+  bool get vonHand => a == 0;
+
   int get summe => a + b + mod;
 
   /// Kanonische Protokollzeile (Determinismus WÜ-6).
-  String get zeile => '$id#$anlauf:$a+$b+$mod${garantie ? 'G' : ''}=${stufe.kurz}';
+  String get zeile => vonHand ? '$id#$anlauf:hand=${stufe.kurz}' : '$id#$anlauf:$a+$b+$mod${garantie ? 'G' : ''}=${stufe.kurz}';
 
   Map<String, Object> toJson() =>
       {'id': id, 'anlauf': anlauf, 'a': a, 'b': b, 'mod': mod, 'garantie': garantie, 'stufe': stufe.kurz};

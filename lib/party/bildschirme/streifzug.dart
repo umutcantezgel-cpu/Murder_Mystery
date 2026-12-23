@@ -3,29 +3,36 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:mordakte_core/mordakte_core.dart';
-import 'package:mordakte_core/runden.dart' show RundenUhr;
+import 'package:mordakte_core/runden.dart' show RundenUhr, UhrAktion;
 
 import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../klang/regie.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
+import '../../stil/fokus_rahmen.dart';
+import '../../stil/mappe/abend2_bausteine.dart' show MGanzwortText;
 import '../../stil/stil.dart';
-import '../erzaehler_ausgabe.dart';
+import '../erzaehler_szene.dart';
+import '../gespraechsbuehne.dart';
 import '../karten_quelle.dart';
+import '../karten_teile.dart';
 import '../klasse_wirkung.dart';
 import '../party_stil.dart';
+import '../personenkachel.dart';
 import '../runden_uhr.dart';
 import '../sitzung.dart';
 import '../stand/befragung_stand.dart';
 import '../streifzug_karte.dart';
 import '../streifzug_steuerung.dart';
+import '../szenen_tasten.dart';
 import 'befragung.dart';
 import 'einfluss_teile.dart';
 import 'karte.dart';
 import 'moment.dart';
 import 'spickzettel.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Texte des Streifzugs: die ARB der App, ohne Lokalisierung im Baum (Tests,
 /// Werkzeuge) die deutsche Fassung.
@@ -81,8 +88,15 @@ abstract class StreifzugAbend implements Listenable {
   bool get kannWeiter;
   void weiter();
 
-  /// Die Rundenuhr in voller Größe (Taschenuhr mit Knöpfen für den, der sie stellt).
+  /// Die Rundenuhr in voller Größe mit Knöpfen für den, der sie stellt; mit „Dein Moment“ steht die
+  /// Liste darunter.
   Widget uhr(BuildContext context);
+
+  /// Startet die Rundenuhr; `null`, wenn sie schon läuft oder jemand anders sie stellt.
+  VoidCallback? get uhrStarten;
+
+  /// Geht es nach dem Erzähler zuerst an die Uhr (dort liegt „Dein Moment“)?
+  bool get uhrNachStart;
 
   /// Die Rundenuhr zum Mitlesen (Restzeit), sonst `null`.
   RundenUhr? get rundenUhr;
@@ -96,8 +110,11 @@ abstract class StreifzugAbend implements Listenable {
   SzenenKlasse? klasse(BuildContext context);
   String get detektivName;
 
-  /// Inhalt der Karte „Rundenstart“ (Erzähltext, Uhr); `null`: keine.
-  Widget? rundenstart(BuildContext context);
+  /// Detektivin (`w`) oder Detektiv (`m`) an diesem Abend.
+  String? get detektivGeschlecht;
+
+  /// Der Erzähler zum Anfang der Runde als ganze Seite; [los] führt hinaus. `null`: keiner.
+  Widget? rundenstart(BuildContext context, VoidCallback los);
 }
 
 /// Der Streifzug am Tisch und beim Gastgeber: alles aus der [PartySitzung].
@@ -158,7 +175,19 @@ class SitzungsStreifzug implements StreifzugAbend {
   @override
   void weiter() => s.weiter();
   @override
-  Widget uhr(BuildContext context) => SitzungsUhr(sitzung: s, groesse: 240);
+  Widget uhr(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SitzungsUhr(sitzung: s),
+      // „Dein Moment“ in den Gesprächen: reihum die Liste, online der letzte Aufruf.
+      if (s.einfluss && s.phase == PartyPhase.gespraeche) ...[const SizedBox(height: MMass.s32), s.online ? MomentAufruf(sitzung: s) : MomentListe(sitzung: s)],
+    ],
+  );
+  @override
+  VoidCallback? get uhrStarten => s.uhrInPhase && s.uhrSteuerbar && !s.uhr.gestartet ? () => s.uhrAktion(UhrAktion.start) : null;
+  @override
+  bool get uhrNachStart => s.einfluss && s.phase == PartyPhase.gespraeche;
   @override
   RundenUhr? get rundenUhr => s.uhrInPhase ? s.uhr : null;
   @override
@@ -172,20 +201,21 @@ class SitzungsStreifzug implements StreifzugAbend {
   @override
   String get detektivName => s.personAmTisch((s.kanon.figurenJson['detektiv'] as Map)['id'] as String);
   @override
-  Widget? rundenstart(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SitzungsUhr(sitzung: s, groesse: 240),
-          const SizedBox(height: 20),
-          ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
-          // „Dein Moment“ in den Gesprächen: reihum die Liste, online der letzte Aufruf.
-          if (s.einfluss && s.phase == PartyPhase.gespraeche) ...[
-            const SizedBox(height: 20),
-            s.online ? MomentAufruf(sitzung: s) : MomentListe(sitzung: s),
-          ],
-        ],
-      );
+  String get detektivGeschlecht => s.einstellungen.detektiv;
+  @override
+  Widget? rundenstart(BuildContext context, VoidCallback los) {
+    if (!s.erzaehler.any(s.hatText)) return null;
+    final l = streifzugTexte(context);
+    return ErzaehlerSzene(
+      sitzung: s,
+      kennungen: s.erzaehler,
+      kulisse: 1 + s.runde,
+      figuren: (context, nr) => nr == 0 ? rundenTitel(context, s) : null,
+      onEnde: los,
+      danach: [PartyKnopf(key: const ValueKey('streifzug-los'), text: l.streifzug_los, icon: Icons.explore_rounded, onPressed: los)],
+      immer: [PartyKnopf(key: const ValueKey('streifzug-gleich'), text: l.streifzug_los, haupt: false, onPressed: los)],
+    );
+  }
 }
 
 /// Gespräche und Entscheidungen im langen Abend (M7b, Streifzug) am Tisch und
@@ -219,6 +249,9 @@ class _StreifzugBildschirmState extends State<StreifzugBildschirm> {
 /// Stimmung, ohne Zeit, Würfel oder Fall. Vor jeder Entscheidung führt „Zur
 /// Entscheidung“ den Detektiv zurück in den Keller, danach läuft die
 /// Entscheidung unverändert ([StreifzugAbend.entscheidungsAblauf]).
+///
+/// Die Karte füllt die ganze Seite; Treffen, Funde, Tisch und Uhr liegen als
+/// Szenen darüber.
 ///
 /// Reihum (ein Gerät, Menschen am Tisch) gehen Spickzettel verdeckt herum wie
 /// im kurzen Abend, und nach [streifzugDeckelReihum] freien Erkundungen in
@@ -265,6 +298,10 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
   String? _vorbereitet;
   String? _befragt;
 
+  /// Fokus der Szene und der Bereich der Karten daneben (Tastatur und Controller).
+  final _szene = FocusNode(debugLabel: 'MordakteScene');
+  final _papier = FocusNode(canRequestFocus: false, skipTraversal: true);
+
   /// Treffen, die schon gemeldet sind (je Befragung einmal).
   final Set<String> _gemeldet = {};
 
@@ -290,19 +327,22 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     if (w != null) {
       _welt = w;
     } else {
-      StreifzugWelt.laden(rootBundle, s.daten).then((w) {
-        if (!mounted) return;
-        setState(() => _welt = w);
-      }, onError: (Object e) {
-        if (mounted) setState(() => _fehler = e);
-      });
+      StreifzugWelt.laden(rootBundle, s.daten).then(
+        (w) {
+          if (!mounted) return;
+          setState(() => _welt = w);
+        },
+        onError: (Object e) {
+          if (mounted) setState(() => _fehler = e);
+        },
+      );
     }
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_offen == streifzugStart && a.rundenstart(context) == null) _offen = null;
+    if (_offen == streifzugStart && a.rundenstart(context, _los) == null) _offen = null;
     final k = _karte;
     if (k != null) k.bewegungReduziert = MediaQuery.disableAnimationsOf(context);
     _melden();
@@ -317,6 +357,8 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     a.removeListener(_abendGeaendert);
     a.steuerung.abmelden(this);
     unawaited(_karte?.dispose());
+    _szene.dispose();
+    _papier.dispose();
     super.dispose();
   }
 
@@ -344,7 +386,9 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       start: hier == null ? null : (hier.x, hier.y),
       klasse: a.klasse(context),
       detektivName: a.detektivName,
+      detektivGeschlecht: a.detektivGeschlecht,
       onMarke: _marke,
+      onZeichen: gehe,
       ansprechen: streifzugTexte(context).streifzug_ansprechen,
     )..bewegungReduziert = MediaQuery.disableAnimationsOf(context);
     _karte = k;
@@ -369,7 +413,10 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     final w = _welt;
     if (w == null || !a.erkundungFrei) return const [];
     final besucht = a.erkundet;
-    return [for (final o in w.erkundung.orte) if (!besucht.contains(o.id)) o];
+    return [
+      for (final o in w.erkundung.orte)
+        if (!besucht.contains(o.id)) o,
+    ];
   }
 
   void _markenSetzen() {
@@ -463,12 +510,14 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       _marke(m);
       return true;
     }
-    unawaited(k.geheZu(m).then((ok) {
-      if (!ok && mounted && _unterwegs == id) {
-        setState(() => _unterwegs = null);
-        _melden();
-      }
-    }));
+    unawaited(
+      k.geheZu(m).then((ok) {
+        if (!ok && mounted && _unterwegs == id) {
+          setState(() => _unterwegs = null);
+          _melden();
+        }
+      }),
+    );
     return true;
   }
 
@@ -481,6 +530,11 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       _vorbereitet = null;
     });
     _melden();
+    if (!FokusRahmen.sichtbar) return;
+    // Mit Tasten geht es in der Szene weiter, nicht auf dem Knopf, der zuletzt gewählt war.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _offen == null && _szene.context != null) _szene.requestFocus();
+    });
   }
 
   @override
@@ -519,6 +573,13 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
 
   // ---------------------------------------------------------------- Aufbau
 
+  /// Höhen von Kopf und Fuß am Handy; die Kamera legt den Ort in den freien Rest dazwischen.
+  double _kopfHoehe = 120;
+  double _fussHoehe = 260;
+
+  /// Breite der Spalte links am PC.
+  static const _dock = 440.0;
+
   @override
   Widget build(BuildContext context) {
     final l = streifzugTexte(context);
@@ -526,264 +587,612 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       // „Dein Moment“ (Finale §3): Die verdeckte Ansicht einer Person geht vor.
       if (s.momentAnsicht case final r?) return MomentBildschirm(sitzung: s, rolle: r);
       final v = s.verdeckt;
-      if (v != null) return _spickzettel(v);
+      if (v != null) return SpickzettelSeite(sitzung: s, rolle: v, runde: a.runde, befragungZuerst: _befragt != null, onZu: () => _zudecken(v));
       final vorbereitet = _vorbereitet;
       if (vorbereitet != null) return _zwischenstufe(vorbereitet);
     }
     if (a.phase == PartyPhase.entscheidungen && _modus == StreifzugModus.entscheidung) return a.entscheidungsAblauf(context);
-    final karte = _karteWidget(context, l);
-    final panel = _panel(context, l);
-    final aktionen = _aktionen(l);
-    if (!widget.vollbild) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _kopfzeile(l),
-          const SizedBox(height: 8),
-          if (_offen != streifzugStart) SizedBox(height: StreifzugAnsicht.eingebetteteHoehe, child: karte),
-          const SizedBox(height: 12),
-          panel,
-          if (aktionen.isNotEmpty) ...[const SizedBox(height: 12), Wrap(alignment: WrapAlignment.end, spacing: 12, runSpacing: 8, children: aktionen)],
-        ],
-      );
+    if (!widget.vollbild) return _eingebettet(context, l);
+    // Erst trägt der Erzähler die Runde vor; die Karte entsteht schon dahinter.
+    if (_offen == streifzugStart) {
+      _karteFuer(context);
+      if (a.rundenstart(context, _los) case final start?) return start;
     }
-    return PartyRahmen(
-      marke: s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}),
-      titel: l.streifzug_titel,
-      scroll: false,
-      aktionen: aktionen,
+    return _ganzeSeite(context, l);
+  }
+
+  /// Nach dem Erzähler: hinaus auf die Karte, mit „Dein Moment“ erst noch an die Uhr und die Liste.
+  void _los() => a.uhrNachStart ? _oeffne(streifzugUhr) : schliessen();
+
+  /// Das Schloss füllt die Seite. Links am PC (sonst oben und unten) steht auf dem Verlauf der
+  /// Akte, wohin es gehen kann; Treffen, Funde, Tisch und Uhr sind Szenen darüber.
+  Widget _ganzeSeite(BuildContext context, L l) {
+    final breit = MRahmen.doppelseite(context);
+    final rand = MediaQuery.paddingOf(context);
+    final offen = _modus == StreifzugModus.streifzug ? _offen : null;
+    final szene = offen == null ? null : _szeneZu(l, offen);
+    final aktionen = _aktionen(l);
+    return SzenenTasten(
+      szene: _szene,
+      frei: szene == null && _modus == StreifzugModus.streifzug,
+      liste: () => SzenenTasten.waehleIn(_papier),
       child: LayoutBuilder(
-        builder: (context, box) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        builder: (context, box) => Stack(
           children: [
-            _kopfzeile(l),
-            const SizedBox(height: 8),
-            if (_offen == streifzugStart)
-              Expanded(child: SingleChildScrollView(child: panel))
-            else ...[
-              Expanded(flex: _offen == null ? 5 : 2, child: ClipRRect(borderRadius: BorderRadius.circular(MMass.r10), child: karte)),
-              const SizedBox(height: 10),
-              if (_offen == null)
-                ConstrainedBox(constraints: BoxConstraints(maxHeight: box.maxHeight * 0.45), child: SingleChildScrollView(child: panel))
-              else
-                Expanded(flex: 3, child: SingleChildScrollView(child: panel)),
+            Positioned.fill(
+              child: _karteWidget(
+                context,
+                l,
+                rand: szene != null
+                    ? SzenenRand(oben: rand.top + (breit ? 90 : 48), unten: rand.bottom + box.maxHeight * 0.45)
+                    : breit
+                    ? SzenenRand(links: _dock + rand.left, oben: rand.top + 24, unten: rand.bottom + 40)
+                    : SzenenRand(oben: rand.top + _kopfHoehe, unten: rand.bottom + _fussHoehe),
+              ),
+            ),
+            if (szene == null && breit) ...[
+              Positioned(
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: _dock + rand.left + 220,
+                child: const KartenNacht(von: Alignment.centerLeft, bis: Alignment.centerRight),
+              ),
+              Positioned(
+                left: MMass.s32,
+                top: 0,
+                bottom: 0,
+                width: _dock - 12,
+                child: SafeArea(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: MMass.s32),
+                      _kopf(l, breit: true),
+                      const SizedBox(height: MMass.s16),
+                      Expanded(
+                        child: Focus(
+                          focusNode: _papier,
+                          child: _modus == StreifzugModus.rueckweg
+                              ? const SizedBox.expand()
+                              : RollFlaeche(
+                                  padding: const EdgeInsets.only(right: MMass.s16, bottom: MMass.s16),
+                                  child: _liste(l),
+                                ),
+                        ),
+                      ),
+                      for (final k in aktionen)
+                        Padding(
+                          padding: const EdgeInsets.only(top: MMass.s12, right: MMass.s16),
+                          child: k,
+                        ),
+                      const SizedBox(height: 28),
+                    ],
+                  ),
+                ),
+              ),
             ],
+            if (szene == null && !breit) ...[
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: rand.top + _kopfHoehe + 56,
+                child: const KartenNacht(von: Alignment.topCenter, bis: Alignment.bottomCenter),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: rand.bottom + _fussHoehe + 64,
+                child: const KartenNacht(von: Alignment.bottomCenter, bis: Alignment.topCenter),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                child: SafeArea(
+                  bottom: false,
+                  child: Misst(
+                    onSize: (g) {
+                      if (mounted && (g.height - _kopfHoehe).abs() > 0.5) setState(() => _kopfHoehe = g.height);
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
+                      child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: _kopf(l, breit: false)),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: SafeArea(
+                  top: false,
+                  child: Misst(
+                    onSize: (g) {
+                      if (mounted && (g.height - _fussHoehe).abs() > 0.5) setState(() => _fussHoehe = g.height);
+                    },
+                    child: ConstrainedBox(
+                      // Auch bei doppelter Schrift bleibt oben das Schloss zu sehen.
+                      constraints: BoxConstraints(maxHeight: box.maxHeight * 0.58),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_modus != StreifzugModus.rueckweg)
+                            Flexible(
+                              child: SingleChildScrollView(
+                                child: Focus(focusNode: _papier, child: _streifen(l)),
+                              ),
+                            ),
+                          if (aktionen.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(20, 10, 20, 14),
+                              child: MFussleiste(children: aktionen),
+                            )
+                          else
+                            const SizedBox(height: 14),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            ?szene,
           ],
         ),
       ),
     );
   }
 
-  /// Uhrzeit der Runde und die Restzeit der Rundenuhr.
-  Widget _kopfzeile(L l) => Row(
-        children: [
-          Expanded(child: Text(s.ui('ui.allgemein.uhrzeit', {'uhrzeit': a.uhrzeit}), style: context.schrift.leise)),
-          if (a.rundenUhr case final uhr?)
-            _UhrKurz(
-              key: const ValueKey('streifzug-uhr'),
-              uhr: uhr,
-              jetzt: a.jetzt,
-              text: l.streifzug_uhr_rest,
-              onTap: _offen == streifzugStart ? null : () => _oeffne(streifzugUhr),
+  /// In der Seite eines Gastes: die Karte als Bild über die Breite, darunter Kopf, Ziele oder was offen ist.
+  Widget _eingebettet(BuildContext context, L l) {
+    final offen = _modus == StreifzugModus.streifzug ? _offen : null;
+    final inhalt = offen == null ? null : _inhalt(l, offen);
+    final aktionen = _aktionen(l);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _kopf(l, breit: false),
+        const SizedBox(height: MMass.s12),
+        DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: context.farben.signal, width: 4)),
+          ),
+          child: SizedBox(
+            height: StreifzugAnsicht.eingebetteteHoehe,
+            child: ClipRect(child: _karteWidget(context, l)),
+          ),
+        ),
+        const SizedBox(height: MMass.s16),
+        if (inhalt != null) MFokusFang(key: ValueKey('fang-$offen'), onZurueck: schliessen, child: inhalt) else if (_modus != StreifzugModus.rueckweg) _streifen(l),
+        if (aktionen.isNotEmpty) ...[const SizedBox(height: 12), Wrap(alignment: WrapAlignment.end, spacing: 12, runSpacing: 8, children: aktionen)],
+      ],
+    );
+  }
+
+  /// Runde, Uhrzeit und Rundenuhr, darüber groß der Titel; darunter, was gerade geschieht.
+  Widget _kopf(L l, {required bool breit}) {
+    final t = context.schrift;
+    final stand = _modus == StreifzugModus.rueckweg
+        ? l.streifzug_rueckweg
+        : _unterwegs != null
+        ? l.streifzug_unterwegs
+        : a.phase == PartyPhase.gespraeche
+        ? (_offeneBefragungen.isEmpty && a.befragungen.isNotEmpty ? l.streifzug_befragungen_fertig : null)
+        : (_entscheidungOffen ? l.streifzug_entscheidung_wartet : null);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            const MSignalstrich(),
+            const SizedBox(width: MMass.s12),
+            Expanded(child: Text(s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}), style: t.marke)),
+          ],
+        ),
+        const SizedBox(height: MMass.s4),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: MGanzwortText(
+                l.streifzug_titel,
+                style: t.titel.copyWith(
+                  fontSize: breit ? 50 : 32,
+                  height: 1.02,
+                  shadows: const [Shadow(color: Color(0xB3000000), blurRadius: 12)],
+                ),
+              ),
             ),
-        ],
-      );
+            if (a.rundenUhr case final uhr?)
+              _UhrKurz(
+                key: const ValueKey('streifzug-uhr'),
+                uhr: uhr,
+                jetzt: a.jetzt,
+                text: l.streifzug_uhr_rest,
+                onStart: a.uhrStarten,
+                startText: l.streifzug_uhr_start,
+                onTap: () => _oeffne(streifzugUhr),
+              ),
+          ],
+        ),
+        const SizedBox(height: MMass.s4),
+        KartenStand(icon: Icons.schedule_rounded, text: s.ui('ui.allgemein.uhrzeit', {'uhrzeit': a.uhrzeit})),
+        if (stand != null)
+          Padding(
+            padding: const EdgeInsets.only(top: MMass.s8),
+            child: Text(
+              stand,
+              key: const ValueKey('streifzug-hinweis'),
+              style: t.text.copyWith(color: context.farben.akzentHell),
+            ),
+          ),
+      ],
+    );
+  }
 
   void _oeffne(String id) {
     setState(() => _offen = id);
     _melden();
   }
 
-  Widget _karteWidget(BuildContext context, L l) {
+  Widget _karteWidget(BuildContext context, L l, {SzenenRand rand = SzenenRand.keiner}) {
     if (_fehler != null) return Center(child: Text(s.ui('ui.allgemein.fehler'), style: context.schrift.leise));
     final k = _karteFuer(context);
     if (k == null) return const Center(child: SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 3)));
+    k.zeichenAus = _offen != null;
+    final f = MFarben.von(context);
     return GameView(
       key: const ValueKey('streifzug-karte'),
       session: k,
+      fokus: _szene,
       steuerung: _offen == null && _modus == StreifzugModus.streifzug,
       kameraPassend: true,
-      umgebung: SzenenUmgebung(mitte: Color.lerp(MFarben.von(context).nachtOben, MFarben.von(context).schein, 0.1)!, rand: MFarben.von(context).grund),
+      sichtRand: rand,
+      umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
     );
   }
 
   /// Knöpfe im Fuß: zur Entscheidung, Abkürzen auf dem Weg, Weiter.
   List<Widget> _aktionen(L l) => [
-        if (_modus == StreifzugModus.rueckweg)
-          PartyKnopf(key: const ValueKey('streifzug-abkuerzen'), text: l.streifzug_abkuerzen, haupt: false, onPressed: abkuerzen),
-        if (_modus == StreifzugModus.streifzug && _entscheidungOffen)
-          Semantics(
-            container: true,
-            identifier: 'streifzug-zur-entscheidung',
-            child: PartyKnopf(key: const ValueKey('streifzug-zur-entscheidung'), text: l.streifzug_zur_entscheidung, onPressed: zurEntscheidung),
-          ),
-        // Eingebettet (Gast) steht „Weiter“ auf der Seite selbst.
-        if (widget.vollbild && _modus == StreifzugModus.streifzug && !_entscheidungOffen)
-          PartyKnopf(
-            key: const ValueKey('streifzug-weiter'),
-            text: a.phase == PartyPhase.gespraeche ? s.ui('ui.runde.weiter') : s.ui('ui.allgemein.weiter'),
-            onPressed: a.kannWeiter ? a.weiter : null,
-          ),
-      ];
+    if (_modus == StreifzugModus.rueckweg) PartyKnopf(key: const ValueKey('streifzug-abkuerzen'), text: l.streifzug_abkuerzen, haupt: false, onPressed: abkuerzen),
+    if (_modus == StreifzugModus.streifzug && _entscheidungOffen)
+      PartyKnopf(key: const ValueKey('streifzug-zur-entscheidung'), text: l.streifzug_zur_entscheidung, onPressed: zurEntscheidung),
+    // Eingebettet (Gast) steht „Weiter“ auf der Seite selbst.
+    if (widget.vollbild && _modus == StreifzugModus.streifzug && !_entscheidungOffen)
+      PartyKnopf(
+        key: const ValueKey('streifzug-weiter'),
+        text: a.phase == PartyPhase.gespraeche ? s.ui('ui.runde.weiter') : s.ui('ui.allgemein.weiter'),
+        onPressed: a.kannWeiter ? a.weiter : null,
+      ),
+  ];
 
-  // ---------------------------------------------------------------- Karten
+  // ---------------------------------------------------------------- Ziele
 
-  Widget _panel(BuildContext context, L l) {
-    final offen = _offen;
-    if (_modus == StreifzugModus.rueckweg) return _hinweis(l.streifzug_rueckweg);
-    if (offen == null) return _leiste(l);
-    if (offen == streifzugStart) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          a.rundenstart(context) ?? const SizedBox.shrink(),
-          const SizedBox(height: 16),
-          Align(alignment: Alignment.centerRight, child: MKnopf(key: const ValueKey('streifzug-los'), text: l.streifzug_los, onPressed: schliessen)),
-        ],
-      );
-    }
-    if (offen == streifzugUhr) return _schliessbar(l, a.uhr(context));
-    if (offen == streifzugTisch) return _schliessbar(l, _tischKarte(l));
-    if (offen.startsWith(StreifzugMarke.treffPraefix)) return _befragung(l, offen.substring(StreifzugMarke.treffPraefix.length));
-    if (offen.startsWith(StreifzugMarke.erkundePraefix)) return _erkundung(l, offen.substring(StreifzugMarke.erkundePraefix.length));
-    return _leiste(l);
+  /// Wohin es gehen kann: erst die Treffen, dann die Orte zum Erkunden.
+  List<_Ziel> _treffen(L l) {
+    final w = _welt;
+    if (a.phase != PartyPhase.gespraeche) return const [];
+    final treff = w == null ? const <String, String>{} : a.treffpunkte(w.erkundung);
+    return [
+      for (final b in _offeneBefragungen)
+        () {
+          final ort = w?.erkundung.treffpunkt(treff[b.id] ?? '')?.anzeige ?? '';
+          return _Ziel(
+            kennung: '${StreifzugMarke.treffPraefix}${b.id}',
+            name: a.person(b.rolle),
+            unter: ort,
+            stand: b.gefragt ? l.streifzug_antwort_offen : (b.pflicht ? s.ui('ui.befragung.pflicht') : l.streifzug_frei),
+            sprich: l.streifzug_triff(a.person(b.rolle), ort),
+            look: s.figurAussehen(b.rolle),
+            farbe: s.figurFarbe(b.rolle),
+            onTap: () => gehe('${StreifzugMarke.treffPraefix}${b.id}'),
+          );
+        }(),
+    ];
   }
 
-  Widget _schliessbar(L l, Widget inhalt, {String? text}) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          inhalt,
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerRight,
-            child: MKnopf(key: const ValueKey('streifzug-schliessen'), text: text ?? l.streifzug_zur_karte, art: MKnopfArt.zweit, onPressed: schliessen),
-          ),
-        ],
-      );
-
-  Widget _hinweis(String text) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text(text, key: const ValueKey('streifzug-hinweis'), style: context.schrift.text),
-      );
-
-  /// Die Kartenleiste: Treffpunkte, Erkundungsorte, reihum der Tisch und der
-  /// Deckel; in den Entscheidungen der Hinweis auf die nächste Entscheidung.
-  Widget _leiste(L l) {
-    final w = _welt;
-    final karten = <Widget>[];
-    final hinweise = <String>[];
-    if (a.phase == PartyPhase.gespraeche) {
-      final treff = w == null ? const <String, String>{} : a.treffpunkte(w.erkundung);
-      final offen = _offeneBefragungen;
-      if (offen.isEmpty && a.befragungen.isNotEmpty) hinweise.add(l.streifzug_befragungen_fertig);
-      for (final b in offen) {
-        final t = w?.erkundung.treffpunkt(treff[b.id] ?? '');
-        karten.add(_Leistenkarte(
-          key: ValueKey('streifzug-${StreifzugMarke.treffPraefix}${b.id}'),
-          kennung: '${StreifzugMarke.treffPraefix}${b.id}',
-          titel: l.streifzug_triff(a.person(b.rolle), t?.anzeige ?? ''),
-          unter: b.gefragt ? l.streifzug_antwort_offen : (b.pflicht ? s.ui('ui.befragung.pflicht') : l.streifzug_frei),
-          icon: Icons.record_voice_over_rounded,
-          farbe: s.figurFarbe(b.rolle),
-          aktiv: _unterwegs == '${StreifzugMarke.treffPraefix}${b.id}',
-          onTap: () => gehe('${StreifzugMarke.treffPraefix}${b.id}'),
-        ));
-      }
-    } else if (_entscheidungOffen) {
-      hinweise.add(l.streifzug_entscheidung_wartet);
-    }
-    if (a.reihum && !a.erkundungFrei) {
-      karten.add(_DeckelKarte(titel: l.streifzug_deckel_titel, punkte: [l.streifzug_deckel_1, l.streifzug_deckel_2, l.streifzug_deckel_3]));
-    }
-    for (final o in _offeneErkundung) {
-      final m = _karte?.marke('${StreifzugMarke.erkundePraefix}${o.id}');
-      final raum = m == null ? null : w?.welt.ebenen[o.ebene]?.graph.raumAn(m.x, m.y)?.anzeigename;
-      karten.add(_Leistenkarte(
-        key: ValueKey('streifzug-${StreifzugMarke.erkundePraefix}${o.id}'),
+  List<_Ziel> _orte(L l) => [
+    for (final o in _offeneErkundung)
+      _Ziel(
         kennung: '${StreifzugMarke.erkundePraefix}${o.id}',
-        titel: l.streifzug_erkunde(o.titel),
-        unter: raum ?? '',
-        icon: Icons.travel_explore_rounded,
-        aktiv: _unterwegs == '${StreifzugMarke.erkundePraefix}${o.id}',
+        name: o.titel,
+        unter: _raum(o) ?? '',
+        sprich: l.streifzug_erkunde(o.titel),
+        icon: _ortZeichen[o.id] ?? Icons.travel_explore_rounded,
         onTap: () => gehe('${StreifzugMarke.erkundePraefix}${o.id}'),
-      ));
-    }
-    if (a.reihum && a.phase == PartyPhase.gespraeche) {
-      karten.add(_Leistenkarte(
-        key: const ValueKey('streifzug-tisch'),
-        kennung: streifzugTisch,
-        titel: l.streifzug_tisch,
-        unter: l.streifzug_tisch_unter,
-        icon: Icons.groups_rounded,
-        onTap: () => _oeffne(streifzugTisch),
-      ));
-    }
-    if (a.phase == PartyPhase.gespraeche && a.rundenstart(context) != null) {
-      karten.add(_Leistenkarte(
-        key: const ValueKey('streifzug-rundenstart'),
-        kennung: streifzugStart,
-        titel: l.streifzug_rundenstart,
-        unter: l.streifzug_rundenstart_unter,
-        icon: Icons.menu_book_rounded,
-        onTap: () => _oeffne(streifzugStart),
-      ));
-    }
-    if (_unterwegs != null) hinweise.insert(0, l.streifzug_unterwegs);
+      ),
+  ];
+
+  String? _raum(ErkundungsOrt o) {
+    final m = _karte?.marke('${StreifzugMarke.erkundePraefix}${o.id}');
+    final (x, y) = m != null ? (m.x, m.y) : (_welt == null ? null : erkundungsStelle(_welt!.welt, o)) ?? (-1.0, -1.0);
+    return _welt?.welt.ebenen[o.ebene]?.graph.raumAn(x, y)?.anzeigename;
+  }
+
+  /// Reihum der Tisch, dazu der Erzähler vom Anfang der Runde.
+  List<_Ziel> _weiteres(L l) => [
+    if (a.reihum && a.phase == PartyPhase.gespraeche)
+      _Ziel(kennung: streifzugTisch, name: l.streifzug_tisch, unter: l.streifzug_tisch_unter, icon: Icons.groups_rounded, onTap: () => _oeffne(streifzugTisch)),
+    if (a.phase == PartyPhase.gespraeche && a.rundenstart(context, _los) != null)
+      _Ziel(kennung: 'rundenstart', name: l.streifzug_rundenstart, unter: l.streifzug_rundenstart_unter, icon: Icons.auto_stories_rounded, onTap: () => _oeffne(streifzugStart)),
+  ];
+
+  bool get _deckel => a.reihum && !a.erkundungFrei;
+
+  /// PC: die Ziele untereinander, in Abschnitten.
+  Widget _liste(L l) {
+    Widget abschnitt(String? titel, List<Widget> zeilen) => zeilen.isEmpty
+        ? const SizedBox.shrink()
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (titel != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: MMass.s8),
+                  child: Text(titel, style: context.schrift.marke),
+                ),
+              for (final z in zeilen)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: MMass.s8),
+                  child: z,
+                ),
+              const SizedBox(height: MMass.s12),
+            ],
+          );
+    Widget zeile(_Ziel z) => Semantics(
+      container: true,
+      identifier: 'streifzug-${z.kennung}',
+      child: Wahlzeile(
+        key: ValueKey('streifzug-${z.kennung}'),
+        text: z.name,
+        unter: [z.unter, ?z.stand].where((t) => t.isNotEmpty).join('  ·  '),
+        sprich: z.sprich,
+        look: z.look,
+        farbe: z.farbe,
+        icon: z.icon,
+        aktiv: _unterwegs == z.kennung,
+        onTap: z.onTap,
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final h in hinweise) _hinweis(h),
+        if (Eingabe.tastatur)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              children: [
+                Expanded(child: Text(l.rechner_taste_liste, style: context.schrift.leise)),
+                const MTaste('L', pad: 'X', hell: true),
+              ],
+            ),
+          ),
+        abschnitt(l.streifzug_abschnitt_treffen, [for (final z in _treffen(l)) zeile(z)]),
+        if (_deckel)
+          Padding(
+            padding: const EdgeInsets.only(bottom: MMass.s24),
+            child: _DeckelHinweis(titel: l.streifzug_deckel_titel, punkte: [l.streifzug_deckel_1, l.streifzug_deckel_2, l.streifzug_deckel_3]),
+          ),
+        abschnitt(l.streifzug_abschnitt_orte, [for (final z in _orte(l)) zeile(z)]),
+        abschnitt(null, [for (final z in _weiteres(l)) zeile(z)]),
+      ],
+    );
+  }
+
+  /// Handy: dieselben Ziele als Bilder nebeneinander zum Wischen.
+  Widget _streifen(L l) {
+    const breite = 124.0;
+    Widget kachel(_Ziel z) => Semantics(
+      container: true,
+      identifier: 'streifzug-${z.kennung}',
+      label: z.sprich,
+      child: z.look == null
+          ? ZeichenKachel(key: ValueKey('streifzug-${z.kennung}'), name: z.name, unter: z.unter, icon: z.icon, breite: breite, gewaehlt: _unterwegs == z.kennung, onTap: z.onTap)
+          : PersonenKachel(
+              key: ValueKey('streifzug-${z.kennung}'),
+              look: z.look!,
+              farbe: z.farbe,
+              name: z.name,
+              dazu: z.unter,
+              marke: z.stand,
+              breite: breite,
+              verhaeltnis: 1.36,
+              gewaehlt: _unterwegs == z.kennung,
+              onTap: z.onTap,
+            ),
+    );
+    final ziele = [..._treffen(l), ..._orte(l), ..._weiteres(l)];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_deckel)
+          Padding(
+            padding: EdgeInsets.fromLTRB(widget.vollbild ? 20 : 0, 0, widget.vollbild ? 20 : 0, MMass.s12),
+            child: _DeckelHinweis(titel: l.streifzug_deckel_titel, punkte: [l.streifzug_deckel_1, l.streifzug_deckel_2, l.streifzug_deckel_3]),
+          ),
         SingleChildScrollView(
           key: const ValueKey('streifzug-leiste'),
           scrollDirection: Axis.horizontal,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final k in karten) Padding(padding: const EdgeInsets.only(right: 10), child: k)]),
+          padding: EdgeInsets.symmetric(horizontal: widget.vollbild ? 20 : 0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [for (final z in ziele) Padding(padding: const EdgeInsets.only(right: 10), child: kachel(z))],
+          ),
         ),
       ],
     );
   }
 
-  /// Befragung am Treffpunkt: die Impulskarte (worüber die Figur am Tisch
-  /// spricht) und dieselbe Befragungskarte wie im kurzen Abend.
-  Widget _befragung(L l, String id) {
-    final k = a.befragungen.where((b) => b.id == id).firstOrNull;
-    if (k == null) return _schliessbar(l, const SizedBox.shrink());
-    final paare = [for (final t in a.tisch) if (t.rolle == k.rolle || t.partner == k.rolle) t].take(3).toList();
-    return _schliessbar(
-      l,
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MBlatt(
-            key: const ValueKey('streifzug-impuls'),
-            art: PapierArt.notiz,
-            neigung: 0.004,
-            samen: 61 + a.runde,
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
+  // ---------------------------------------------------------------- Szenen
+
+  /// Was gerade offen ist, als Szene über dem Schloss; `null`, wenn es das nicht (mehr) gibt.
+  Widget? _szeneZu(L l, String offen) {
+    Widget? kind;
+    var dunkel = 0.18;
+    if (offen == streifzugUhr) {
+      kind = _seite(l, titel: l.streifzug_uhr_titel, child: a.uhr(context));
+    } else if (offen == streifzugTisch) {
+      kind = _seite(l, titel: s.ui('ui.befragung.tisch_titel'), hinweis: s.ui('ui.befragung.tisch_hinweis'), weit: true, child: _tisch());
+    } else if (offen.startsWith(StreifzugMarke.treffPraefix)) {
+      final k = _karteZu(offen);
+      if (k == null) return null;
+      dunkel = 0.45;
+      kind = VerhoerSzene(
+        key: ValueKey('treffen-${k.id}'),
+        sitzung: s,
+        karte: k,
+        marke: _treffpunktVon(k) ?? s.ui('ui.befragung.titel'),
+        ueberKarte: true,
+        onFrage: (f) => _frage(k, f),
+        aktionen: [_zurueck(l), ..._befragungsKnoepfe(k)],
+        dazu: _impuls(l, k),
+      );
+    } else if (offen.startsWith(StreifzugMarke.erkundePraefix)) {
+      final o = _welt?.erkundung.ort(offen.substring(StreifzugMarke.erkundePraefix.length));
+      if (o == null) return null;
+      dunkel = 0.08;
+      kind = MFilmszene(
+        key: ValueKey('streifzug-erkundung-${o.id}'),
+        durchsichtig: true,
+        marke: _raum(o),
+        aktionen: [_zurueck(l, text: l.streifzug_weiter_erkunden)],
+        text: _entdeckt(o),
+      );
+    }
+    return kind == null ? null : SzeneUeberKarte(key: ValueKey('fang-$offen'), onZurueck: schliessen, dunkel: dunkel, child: kind);
+  }
+
+  /// Dasselbe eingebettet in die Seite eines Gastes, ohne eigenes Bild.
+  Widget? _inhalt(L l, String offen) {
+    final kind = switch (offen) {
+      streifzugUhr => a.uhr(context),
+      streifzugTisch => _tisch(),
+      _ when offen.startsWith(StreifzugMarke.treffPraefix) => switch (_karteZu(offen)) {
+        final k? => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BefragungsKarte(sitzung: s, karte: k, onFrage: (f) => _frage(k, f), aktionen: _befragungsKnoepfe(k)),
+            const SizedBox(height: MMass.s16),
+            _impuls(l, k),
+          ],
+        ),
+        null => null,
+      },
+      _ when offen.startsWith(StreifzugMarke.erkundePraefix) => switch (_welt?.erkundung.ort(offen.substring(StreifzugMarke.erkundePraefix.length))) {
+        final o? => KeyedSubtree(key: ValueKey('streifzug-erkundung-${o.id}'), child: _entdeckt(o)),
+        null => null,
+      },
+      _ => null,
+    };
+    if (kind == null) return null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        kind,
+        const SizedBox(height: MMass.s16),
+        Align(
+          alignment: Alignment.centerRight,
+          child: _zurueck(l, text: offen.startsWith(StreifzugMarke.erkundePraefix) ? l.streifzug_weiter_erkunden : null),
+        ),
+      ],
+    );
+  }
+
+  /// Wo die Befragung stattfindet („am Brunnen“).
+  String? _treffpunktVon(BefragungKarte k) {
+    final e = _welt?.erkundung;
+    return e?.treffpunkt(a.treffpunkte(e)[k.id] ?? '')?.anzeige;
+  }
+
+  BefragungKarte? _karteZu(String offen) => a.befragungen.where((b) => b.id == offen.substring(StreifzugMarke.treffPraefix.length)).firstOrNull;
+
+  Widget _zurueck(L l, {String? text}) => PartyKnopf(key: const ValueKey('streifzug-schliessen'), text: text ?? l.streifzug_zur_karte, haupt: text != null, onPressed: schliessen);
+
+  /// Uhr und Tisch: eine ganze Seite, danach geht es zurück auf die Karte.
+  Widget _seite(L l, {required String titel, String? hinweis, bool weit = false, required Widget child}) => MKulisse(
+    bild: 1 + a.runde,
+    offen: 0.5,
+    child: PartyRahmen(marke: s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}), titel: titel, untertitel: hinweis, weit: weit, aktionen: [_zurueck(l)], child: child),
+  );
+
+  /// Worüber die Person gerade am Tisch spricht (nie Stichpunkte), je Gespräch eine Zeile.
+  Widget _impuls(L l, BefragungKarte k) {
+    final paare = [
+      for (final t in a.tisch)
+        if (t.rolle == k.rolle || t.partner == k.rolle) t,
+    ].take(3).toList();
+    final t = context.schrift;
+    return Column(
+      key: const ValueKey('streifzug-impuls'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(l.streifzug_impuls_titel, style: t.marke),
+        const SizedBox(height: MMass.s4),
+        if (paare.isEmpty) Text(l.streifzug_impuls_leer, style: t.leise),
+        for (final p in paare)
+          Text.rich(
+            key: ValueKey('impuls-${p.id}'),
+            TextSpan(
               children: [
-                Text(l.streifzug_impuls_titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-                const SizedBox(height: 8),
-                if (paare.isEmpty) Text(l.streifzug_impuls_leer, style: MPapierSchrift.leise),
-                for (final t in paare) TischZeile(sitzung: s, paarung: t),
+                TextSpan(
+                  text: '${s.ui('ui.runde.paarung', {'sprecher': s.spielerName(p.rolle), 'partner': s.personAmTisch(p.partner)})}  ',
+                  style: t.maschine.copyWith(fontSize: 15),
+                ),
+                TextSpan(text: p.thema, style: t.leise),
               ],
             ),
           ),
-          const SizedBox(height: 12),
-          BefragungsKarte(
-            sitzung: s,
-            karte: k,
-            onFrage: (f) => _frage(k, f),
-            aktionen: _befragungsKnoepfe(k),
+      ],
+    );
+  }
+
+  /// Was es an einem Ort zu sehen gibt: der Name groß, die Beobachtungen nacheinander.
+  Widget _entdeckt(ErkundungsOrt o) {
+    final breit = widget.vollbild && MRahmen.doppelseite(context);
+    final ruhig = MBewegung.ruhig(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MGanzwortText(o.titel, style: context.schrift.titel.copyWith(fontSize: breit ? 48 : 30, height: 1.05)),
+        const SizedBox(height: MMass.s16),
+        for (final (i, p) in a.erkundungsPunkte(o).indexed)
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: ruhig ? 1 : 0, end: 1),
+            duration: Duration(milliseconds: 700 + 650 * i),
+            curve: Interval(i == 0 ? 0 : 1 - 700 / (700 + 650 * i), 1, curve: Curves.easeOut),
+            builder: (context, wert, kind) => Opacity(
+              opacity: wert,
+              child: Transform.translate(offset: Offset(18 * (1 - wert), 0), child: kind),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: MMass.s12),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border(left: BorderSide(color: context.farben.signal, width: 5)),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: MMass.s16),
+                  child: Text(p, style: context.schrift.erzaehler.copyWith(fontSize: breit ? 25 : 19, height: 1.34)),
+                ),
+              ),
+            ),
           ),
-        ],
-      ),
+      ],
     );
   }
 
@@ -799,165 +1208,77 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
   }
 
   List<Widget> _befragungsKnoepfe(BefragungKarte k) => [
-        if (k.gefragt && k.mensch && !k.erledigt) ...[
-          if (a.reihum)
-            MKnopf(
-              text: s.ui('ui.befragung.antwort_zeigen'),
-              art: MKnopfArt.zweit,
-              onPressed: () => setState(() {
-                _vorbereitet = k.rolle;
-                _befragt = k.id;
-              }),
-            ),
-          Semantics(
-            container: true,
-            identifier: 'befragung-beantwortet-${k.id}',
-            child: MKnopf(text: s.ui('ui.befragung.beantwortet'), onPressed: () => a.befragungErledigt(k.id)),
-          ),
-        ],
-      ];
-
-  /// Die Karte eines Erkundungsorts (R17): Titel und Stichpunkte.
-  Widget _erkundung(L l, String id) {
-    final o = _welt?.erkundung.ort(id);
-    if (o == null) return _schliessbar(l, const SizedBox.shrink());
-    return _schliessbar(
-      l,
-      MBlatt(
-        key: ValueKey('streifzug-erkundung-${o.id}'),
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        neigung: -0.004,
-        samen: o.id.length + 11,
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            MGanzeWorte(o.titel, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
-            const SizedBox(height: 10),
-            for (final p in a.erkundungsPunkte(o)) spickPunkt(p),
-          ],
+    if (k.gefragt && k.mensch && !k.erledigt) ...[
+      if (a.reihum)
+        PartyKnopf(
+          text: s.ui('ui.befragung.antwort_zeigen'),
+          haupt: false,
+          onPressed: () => setState(() {
+            _vorbereitet = k.rolle;
+            _befragt = k.id;
+          }),
         ),
+      Semantics(
+        container: true,
+        identifier: 'befragung-beantwortet-${k.id}',
+        child: MKnopf(text: s.ui('ui.befragung.beantwortet'), onPressed: () => a.befragungErledigt(k.id)),
       ),
-      text: l.streifzug_weiter_erkunden,
-    );
-  }
+    ],
+  ];
 
   /// Reihum: wer am Tisch mit wem worüber spricht, und die Spickzettel je Person.
-  Widget _tischKarte(L l) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MBlatt(
-            art: PapierArt.karteikarte,
-            kopfLinie: 7,
-            linien: false,
-            neigung: 0.003,
-            samen: 23 + a.runde,
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(s.ui('ui.befragung.tisch_titel'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
-                const SizedBox(height: 8),
-                for (final t in a.tisch) TischZeile(sitzung: s, paarung: t),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(s.ui('ui.befragung.spickzettel'), style: context.schrift.marke),
-          const SizedBox(height: 8),
-          for (var i = 0; i < s.besetzt.length; i++) ...[_person(i, s.besetzt[i]), const SizedBox(height: 8)],
-        ],
-      );
-
-  /// Eine Person am Tisch: Tipp öffnet die Zwischenstufe zu ihrem Spickzettel.
-  Widget _person(int i, String rolle) => Semantics(
-        button: true,
-        child: MBlatt(
-          art: PapierArt.karteikarte,
-          kopfLinie: 7,
-          linien: false,
-          randFarbe: s.figurFarbe(rolle),
-          neigung: i.isEven ? -0.003 : 0.003,
-          samen: 70 + i,
-          padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+  Widget _tisch() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      MSpalten(
+        abstand: MMass.s12,
+        ab: 620,
+        kinder: [for (final t in a.tisch) TischZeile(sitzung: s, paarung: t)],
+      ),
+      const SizedBox(height: MMass.s24),
+      Abschnittstitel(s.ui('ui.befragung.spickzettel'), hinweis: s.ui('ui.befragung.spickzettel_hinweis')),
+      PersonenGitter(
+        anzahl: s.besetzt.length,
+        wunsch: 132,
+        hoechstens: 7,
+        bauen: (context, i, breite) => PersonenKachel(
+          key: ValueKey('spickzettel-${s.besetzt[i]}'),
+          look: s.figurAussehen(s.besetzt[i]),
+          farbe: s.figurFarbe(s.besetzt[i]),
+          name: s.spielerName(s.besetzt[i]),
+          breite: breite,
+          verhaeltnis: 1.12,
           onTap: () => setState(() {
-            _vorbereitet = rolle;
+            _vorbereitet = s.besetzt[i];
             _befragt = null;
           }),
-          child: Row(
-            children: [
-              MFotoabzug(look: s.figurAussehen(rolle), groesse: 40, neigung: i.isEven ? -0.05 : 0.04, akzent: s.figurFarbe(rolle)),
-              const SizedBox(width: 14),
-              Expanded(child: MGanzeWorte(s.spielerName(rolle), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18))),
-              const Icon(Icons.visibility_off_rounded, size: 20, color: MRoh.tinteLeise),
-            ],
-          ),
         ),
-      );
+      ),
+    ],
+  );
 
   // ---------------------------------------------------------------- Reihum verdeckt
 
   /// Zwischenstufe: Das Gerät geht an diese Person; erst ihr Knopf öffnet den Zettel.
   Widget _zwischenstufe(String rolle) {
     final name = s.spielerName(rolle);
-    return PartyRahmen(
-      marke: s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}),
-      titel: s.rundenName,
-      child: MBlatt(
-        art: PapierArt.telegramm,
-        padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
-        neigung: -0.006,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(child: MSiegel(kuerzel: AkteStil.fuer(s.daten.fall).sigel, farbe: context.farben.gefahr, groesse: 54)),
-            const SizedBox(height: 16),
-            Text(s.ui(_befragt != null ? 'ui.befragung.geraet' : 'ui.verdeckt.weitergeben', {'name': name}),
-                style: MPapierSchrift.ueberschrift, textAlign: TextAlign.center),
-            const SizedBox(height: 20),
-            PartyKnopf(
-              text: s.ui('ui.verdeckt.frage', {'name': name}),
-              onPressed: () {
-                setState(() => _vorbereitet = null);
-                s.zeigeVerdeckt(rolle);
-              },
-            ),
-            const SizedBox(height: 10),
-            PartyKnopf(
-              text: s.ui('ui.allgemein.zurueck'),
-              haupt: false,
-              onPressed: () => setState(() {
-                _vorbereitet = null;
-                _befragt = null;
-              }),
-            ),
-          ],
-        ),
-      ),
+    return GeraetAn(
+      sitzung: s,
+      rolle: rolle,
+      marke: '${s.ui('ui.allgemein.runde', {'nr': '${a.runde}'})}  ·  ${s.rundenName}',
+      text: s.ui(_befragt != null ? 'ui.befragung.geraet' : 'ui.verdeckt.weitergeben', {'name': name}),
+      zeigen: s.ui('ui.verdeckt.frage', {'name': name}),
+      onZeigen: () {
+        setState(() => _vorbereitet = null);
+        s.zeigeVerdeckt(rolle);
+      },
+      onZurueck: () => setState(() {
+        _vorbereitet = null;
+        _befragt = null;
+      }),
     );
   }
-
-  /// Der verdeckte Spickzettel der laufenden Runde; nach einer Frage steht die Befragung oben.
-  Widget _spickzettel(String rolle) => PartyRahmen(
-        marke: s.ui('ui.befragung.spickzettel'),
-        titel: s.figurName(rolle),
-        untertitel: s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}),
-        aktionen: [PartyKnopf(text: s.ui('ui.verdeckt.schliessen'), onPressed: () => _zudecken(rolle))],
-        child: MBlatt(
-          art: PapierArt.karteikarte,
-          kopfLinie: 7,
-          linien: false,
-          randFarbe: s.figurFarbe(rolle),
-          padding: const EdgeInsets.fromLTRB(18, 0, 18, 20),
-          child: SpickzettelInhalt(sitzung: s, rolle: rolle, runde: a.runde, befragungZuerst: _befragt != null),
-        ),
-      );
 
   /// Zudecken; kam der Blick von einer Befragung, ist sie damit beantwortet.
   void _zudecken(String rolle) {
@@ -968,96 +1289,93 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
   }
 }
 
-/// Eine Karte der Leiste (R17): Symbol, eine Zeile Titel, eine Zeile darunter.
-class _Leistenkarte extends StatelessWidget {
-  const _Leistenkarte({
-    super.key,
+/// Zeichen der Orte zum Erkunden; was hier fehlt, bekommt die Lupe über der Welt.
+const _ortZeichen = {
+  'ek_brunnen': Icons.water_drop_rounded,
+  'ek_einfahrtstor': Icons.door_sliding_rounded,
+  'ek_hofbank': Icons.weekend_rounded,
+  'ek_beet': Icons.local_florist_rounded,
+  'ek_gartenbank': Icons.weekend_rounded,
+  'ek_baum': Icons.park_rounded,
+  'ek_standuhr': Icons.watch_later_rounded,
+  'ek_buecherwand': Icons.auto_stories_rounded,
+  'ek_herd': Icons.soup_kitchen_rounded,
+  'ek_schreibtisch': Icons.history_edu_rounded,
+  'ek_turmtruhe': Icons.inventory_2_rounded,
+  'ek_ausblick': Icons.landscape_rounded,
+  'ek_wehrgang_ende': Icons.fort_rounded,
+  'ek_windfang': Icons.air_rounded,
+  'ek_gewoelbe': Icons.foundation_rounded,
+};
+
+/// Ein Ziel im Schloss: ein Treffen (mit Gesicht), ein Ort oder eine Seite (mit Zeichen).
+class _Ziel {
+  const _Ziel({
     required this.kennung,
-    required this.titel,
+    required this.name,
     required this.unter,
-    required this.icon,
-    required this.onTap,
+    this.stand,
+    this.sprich,
+    this.look,
     this.farbe,
-    this.aktiv = false,
+    this.icon = Icons.travel_explore_rounded,
+    required this.onTap,
   });
 
   final String kennung;
-  final String titel;
+  final String name;
   final String unter;
+
+  /// „Pflicht“, „Freie Wahl“, „Antwort steht noch aus“.
+  final String? stand;
+
+  /// Ganzer Satz für den Bildschirmleser.
+  final String? sprich;
+  final LookDef? look;
+  final Color? farbe;
   final IconData icon;
   final VoidCallback onTap;
-  final Color? farbe;
-  final bool aktiv;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-        container: true,
-        button: true,
-        identifier: 'streifzug-$kennung',
-        child: SizedBox(
-          width: 190,
-          child: MBlatt(
-            art: PapierArt.karteikarte,
-            kopfLinie: 7,
-            linien: false,
-            randFarbe: farbe,
-            hervorgehoben: aktiv,
-            neigung: kennung.length.isEven ? 0.004 : -0.004,
-            samen: kennung.length + 3,
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-            onTap: onTap,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 20, color: MRoh.tinteLeise),
-                const SizedBox(height: 4),
-                Text(titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 16)),
-                if (unter.isNotEmpty) Text(unter, style: MPapierSchrift.maschine.copyWith(fontSize: 13)),
-              ],
-            ),
-          ),
-        ),
-      );
 }
 
 /// Reihum nach dem Deckel: Die Zeit gehört dem Tisch (R17, drei Stichpunkte).
-class _DeckelKarte extends StatelessWidget {
-  const _DeckelKarte({required this.titel, required this.punkte});
+class _DeckelHinweis extends StatelessWidget {
+  const _DeckelHinweis({required this.titel, required this.punkte});
 
   final String titel;
   final List<String> punkte;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-        key: const ValueKey('streifzug-deckel'),
-        width: 230,
-        child: MBlatt(
-          art: PapierArt.notiz,
-          neigung: -0.004,
-          samen: 47,
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
-              const SizedBox(height: 6),
-              for (final p in punkte) spickPunkt(p),
-            ],
-          ),
-        ),
-      );
+  Widget build(BuildContext context) => DecoratedBox(
+    key: const ValueKey('streifzug-deckel'),
+    decoration: BoxDecoration(
+      border: Border(left: BorderSide(color: context.farben.signal, width: 5)),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.only(left: MMass.s16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(titel, style: context.schrift.ueberschrift.copyWith(fontSize: 21)),
+          const SizedBox(height: MMass.s4),
+          for (final p in punkte) Text(p, style: context.schrift.text),
+        ],
+      ),
+    ),
+  );
 }
 
-/// Die Restzeit der Rundenuhr in einer Zeile; ein Tipp zeigt die ganze Uhr.
+/// Die Restzeit der Rundenuhr in einer Zeile. Steht sie noch, startet ein Tipp sie; läuft sie,
+/// zeigt er die ganze Uhr.
 class _UhrKurz extends StatefulWidget {
-  const _UhrKurz({super.key, required this.uhr, required this.jetzt, required this.text, this.onTap});
+  const _UhrKurz({super.key, required this.uhr, required this.jetzt, required this.text, required this.startText, this.onStart, required this.onTap});
 
   final RundenUhr uhr;
   final int Function() jetzt;
   final String Function(String zeit) text;
-  final VoidCallback? onTap;
+  final String startText;
+  final VoidCallback? onStart;
+  final VoidCallback onTap;
 
   @override
   State<_UhrKurz> createState() => _UhrKurzState();
@@ -1090,6 +1408,7 @@ class _UhrKurzState extends State<_UhrKurz> {
       _takt = Timer.periodic(const Duration(seconds: 1), (_) {
         if (!mounted) return;
         setState(() {});
+        Musikregie.instanz.uhr(widget.uhr.rest(widget.jetzt()));
         if (widget.uhr.abgelaufen(widget.jetzt())) {
           _takt?.cancel();
           _takt = null;
@@ -1105,10 +1424,34 @@ class _UhrKurzState extends State<_UhrKurz> {
   Widget build(BuildContext context) {
     final rest = widget.uhr.rest(widget.jetzt()) ~/ 1000;
     final zeit = '${rest ~/ 60}:${(rest % 60).toString().padLeft(2, '0')}';
-    return TextButton.icon(
-      onPressed: widget.onTap,
-      icon: const Icon(Icons.timer_outlined, size: 18),
-      label: Text(widget.text(zeit)),
+    final f = context.farben;
+    final start = widget.onStart;
+    return Semantics(
+      button: true,
+      label: start == null ? widget.text(zeit) : widget.startText,
+      excludeSemantics: true,
+      child: Material(
+        color: start == null ? f.flaeche.withValues(alpha: 0.86) : f.signal,
+        shape: MSchraege(schraege: 11, side: BorderSide(color: start == null ? Colors.white.withValues(alpha: 0.28) : f.signal)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: start ?? widget.onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 6, 24, 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(start == null ? Icons.timer_outlined : Icons.play_arrow_rounded, size: 21, color: start == null ? f.akzent : f.signalAuf),
+                  const SizedBox(width: 6),
+                  Text(zeit, style: MRohSchrift.knopf.copyWith(fontSize: 21, color: start == null ? MRoh.papier : f.signalAuf)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

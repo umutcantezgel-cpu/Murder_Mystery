@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../game/szenen_erweiterung.dart';
+import '../l10n/sprache.dart';
 import 'abend_karte.dart';
 import 'daten.dart';
 
@@ -42,7 +43,8 @@ class StreifzugWelt {
 
   /// Die Erkundung der Akte [fall] (`content/welt/<fall>/welt.json`, Feld
   /// `erkundung`), `null` ohne sie.
-  static Future<Erkundung?> ladeErkundung(AssetBundle bundle, String fall) async {
+  static Future<Erkundung?> ladeErkundung(AssetBundle buendel, String fall) async {
+    final bundle = inhalte(buendel);
     final welt = jsonDecode(await bundle.loadString('content/welt/$fall/welt.json')) as Map<String, Object?>;
     final datei = welt['erkundung'];
     if (datei is! String) return null;
@@ -95,7 +97,9 @@ class StreifzugKarte extends AbendKarte {
     super.start,
     super.klasse,
     super.detektivName,
+    super.detektivGeschlecht,
     this.onMarke,
+    this.onZeichen,
     this.ansprechen = '',
   }) {
     onInteraktion = _interaktion;
@@ -103,6 +107,13 @@ class StreifzugKarte extends AbendKarte {
 
   /// Ankunft an einer Marke.
   void Function(StreifzugMarke marke)? onMarke;
+
+  /// Ein Zeichen in der Szene ist angetippt (Kennung der Marke); `true`, wenn
+  /// der Detektiv losgeht.
+  bool Function(String id)? onZeichen;
+
+  /// Solange eine Karte des Streifzugs offen ist, stehen keine Zeichen in der Szene.
+  bool zeichenAus = false;
 
   /// Beschriftung der Handlung an einer Figur am Treffpunkt.
   final String ansprechen;
@@ -169,10 +180,11 @@ class StreifzugKarte extends AbendKarte {
   }
 
   /// Ein Platz für die Figur neben dem Treffpunkt ([x], [y]) auf [ebene]:
-  /// eine Armlänge daneben auf freiem Boden, sonst die Stelle selbst.
+  /// eine Armlänge daneben auf freiem Boden, sonst die Stelle selbst. Zuerst
+  /// gelten die Plätze links und rechts im Bild, damit keiner den anderen verdeckt.
   (double, double) nebenOrt(String ebene, double x, double y) {
     final r = rasterVon(ebene);
-    for (final (dx, dy) in const [(0.9, 0.0), (-0.9, 0.0), (0.0, 0.9), (0.0, -0.9), (0.7, 0.7), (-0.7, 0.7), (0.7, -0.7), (-0.7, -0.7)]) {
+    for (final (dx, dy) in const [(0.7, -0.7), (-0.7, 0.7), (0.9, 0.0), (-0.9, 0.0), (0.0, 0.9), (0.0, -0.9), (0.7, 0.7), (-0.7, -0.7)]) {
       if (r.canStand(x + dx, y + dy, Tuning.playerRadius)) return (x + dx, y + dy);
     }
     return (x, y);
@@ -201,6 +213,51 @@ class StreifzugKarte extends AbendKarte {
 
   @override
   String? npcAktion(String npcId) => eingabeGesperrt || _treffMit(npcId) == null ? null : ansprechen;
+
+  @override
+  Map<String, ZielArt> get wahl => eingabeGesperrt || zeichenAus
+      ? const {}
+      : {
+          for (final m in _marken)
+            if (m.treffen && m.ebene == aktuelleEbene && m.figur != null)
+              ?daten.npcKennung[m.figur]: ZielArt.person,
+        };
+
+  /// Zeichen je Ebene und Marken; neu, sobald sich eines davon ändert.
+  (String, List<StreifzugMarke>, List<Wegzeichen>)? _zeichen;
+
+  /// Erkundungsorte dieser Ebene und die Treppe oder Tür zu Treffpunkten auf
+  /// anderen Ebenen. Unterwegs zeigt nur die Wegspur das Ziel.
+  @override
+  List<Wegzeichen> get wegzeichen {
+    if (eingabeGesperrt || zeichenAus) return const [];
+    if (_zeichen case final z? when z.$1 == aktuelleEbene && identical(z.$2, _marken)) return z.$3;
+    final liste = <Wegzeichen>[];
+    final uebergaenge = <PortalSeite>{};
+    for (final m in _marken) {
+      if (m.ebene == aktuelleEbene) {
+        if (!m.treffen) liste.add(Wegzeichen(m.id, m.x, m.y, Handlungsbild.umsehen, wichtig: false));
+      } else if (m.treffen) {
+        final p = uebergangNach(m.ebene, (m.x, m.y));
+        if (p == null || !uebergaenge.add(p)) continue;
+        final k = p.kacheln;
+        liste.add(Wegzeichen(
+          m.id,
+          k.fold(0.0, (s, q) => s + q.x) / k.length + 0.5,
+          k.fold(0.0, (s, q) => s + q.y) / k.length + 0.5,
+          Handlungsbild.treppe,
+        ));
+      }
+    }
+    _zeichen = (aktuelleEbene, _marken, liste);
+    return liste;
+  }
+
+  @override
+  bool wegzeichenGewaehlt(String id) => onZeichen?.call(id) ?? false;
+
+  @override
+  List<Offset> get laufWeg => restWeg;
 
   @override
   List<SzenenGlanzPunkt> get glanzpunkte => [

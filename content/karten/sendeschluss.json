@@ -1,0 +1,403 @@
+{
+  "hinweis": "Sammelkarten der Akte „Sendeschluss 1961“: je Rolle zwei Karten (eine gewöhnliche, eine seltene), die vier Pfad-Personen zusätzlich eine Täterkarte, dazu die legendäre Meisterkarte. Motive und Namen stammen aus Aussehen, Beruf und Alltag der Figuren, nie aus einem Beweisstück oder einem Geheimnis. Die Wirkung kommt allein aus dem geschlossenen Katalog (Komfort, nie Wissen). Abstecher-Karten gehören nur Rollen, die auf keinem Pfad die Täterrolle haben.",
+  "akte": "sendeschluss",
+  "karten": [
+    {
+      "id": "sendeschluss:vera:autogrammkarte",
+      "akte": "sendeschluss",
+      "figur": "vera",
+      "seltenheit": "gewoehnlich",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Veras Autogrammkarte",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "autogrammkarte mit schwung",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:vera:abendkleid",
+      "akte": "sendeschluss",
+      "figur": "vera",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Veras Abendkleid",
+      "text": "Ein rubinrotes Abendkleid, nur fürs Aussehen.",
+      "motiv": "rubinrotes abendkleid im lichtkegel",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:vera:ertappt",
+      "akte": "sendeschluss",
+      "figur": "vera",
+      "seltenheit": "selten",
+      "art": "nochmal",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Ertappt: Vera",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:voss:stoppuhr",
+      "akte": "sendeschluss",
+      "figur": "voss",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Die Stoppuhr von Voss",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "stoppuhr an einer dunklen schnur",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:voss:megafon",
+      "akte": "sendeschluss",
+      "figur": "voss",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Das Megafon von Voss",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "megafon aus blech mit tragegriff",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:voss:ertappt",
+      "akte": "sendeschluss",
+      "figur": "voss",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Ertappt: Voss",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:bruno:objektiv",
+      "akte": "sendeschluss",
+      "figur": "bruno",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Brunos Objektiv",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "kameraobjektiv mit blauem schimmer",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:bruno:strickjacke",
+      "akte": "sendeschluss",
+      "figur": "bruno",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Brunos Strickjacke",
+      "text": "Eine kamelbraune Strickjacke mit Lederflicken, nur fürs Aussehen.",
+      "motiv": "kamelbraune strickjacke mit lederflicken",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:bruno:ertappt",
+      "akte": "sendeschluss",
+      "figur": "bruno",
+      "seltenheit": "selten",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Bruno",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:thea:puderpinsel",
+      "akte": "sendeschluss",
+      "figur": "thea",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Theas Puderpinsel",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "weicher pinsel mit puderwolke",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:thea:schminkspiegel",
+      "akte": "sendeschluss",
+      "figur": "thea",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Theas Schminkspiegel",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "spiegel mit zwölf glühbirnen",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:thea:ertappt",
+      "akte": "sendeschluss",
+      "figur": "thea",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Thea",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:marlies:perlenkette",
+      "akte": "sendeschluss",
+      "figur": "marlies",
+      "seltenheit": "gewoehnlich",
+      "art": "nochmal",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Marlies’ Perlenkette",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "perlenkette auf himmelblauem samt",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:marlies:gaestebuch",
+      "akte": "sendeschluss",
+      "figur": "marlies",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Marlies’ Gästebuchseite",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "gästebuch mit bunten namen",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "gaestebuch_pforte"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:marlies:ballkleid",
+      "akte": "sendeschluss",
+      "figur": "marlies",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Marlies’ Ballkleid",
+      "text": "Ein Ballkleid mit tausend Rüschen, nur fürs Aussehen.",
+      "motiv": "ballkleid mit tausend rüschen",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "puppe_ballkleid"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:enzo:lederhandschuhe",
+      "akte": "sendeschluss",
+      "figur": "enzo",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Enzos Lederhandschuhe",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "dicke lederhandschuhe am gürtel",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:enzo:eislampe",
+      "akte": "sendeschluss",
+      "figur": "enzo",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Enzos Eislampe",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "eiszapfen leuchtet wie eine lampe",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "tanne_innenhof"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:poldi:kokosnuss",
+      "akte": "sendeschluss",
+      "figur": "poldi",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Poldis Kokosnuss",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "halbe kokosnuss für pferdehufe",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:poldi:kieselstein",
+      "akte": "sendeschluss",
+      "figur": "poldi",
+      "seltenheit": "selten",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Poldis Kieselstein",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "runder kieselstein mit gesicht",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "kiesel_kiste"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:poldi:schnittchen",
+      "akte": "sendeschluss",
+      "figur": "poldi",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Poldis Schnittchen",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "schnittchen mit gurkenfächer",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "schnittchen_kantine"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:hedda:kopfhoerer",
+      "akte": "sendeschluss",
+      "figur": "hedda",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Heddas Kopfhörer",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "große kopfhörer mit langem kabel",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:hedda:regenband",
+      "akte": "sendeschluss",
+      "figur": "hedda",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Heddas Wunschzettel",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "bunter zettel mit reißzwecke",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "aushang_flur"
+        }
+      ]
+    },
+    {
+      "id": "sendeschluss:quast:goldfeder",
+      "akte": "sendeschluss",
+      "figur": "quast",
+      "seltenheit": "legendaer",
+      "art": "zeit",
+      "ladungen": 2,
+      "wert": 5,
+      "titel": "Quasts Goldfeder",
+      "text": "+5 Nachtminuten in dieser Runde.",
+      "motiv": "goldene schreibfeder mit tintenglas",
+      "quellen": [
+        {
+          "art": "meister"
+        }
+      ]
+    }
+  ]
+}

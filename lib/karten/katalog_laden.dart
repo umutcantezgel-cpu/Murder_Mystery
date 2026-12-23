@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, renderLook;
 import 'package:mordakte_core/runden.dart';
 
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 
 /// Ordner der Kartendateien (`content/karten/<akte>.json`).
@@ -14,17 +15,19 @@ const kartenOrdner = 'content/karten/';
 /// mit eigenem Bündel ohne Manifest).
 const _bekannteDateien = ['content/karten/mordakte.json', 'content/karten/schlosskeller.json'];
 
-Future<KartenKatalog>? _katalogZwischen;
+/// Der gelesene Katalog je Sprache.
+final Map<String, Future<KartenKatalog>> _katalogZwischen = {};
 
 /// Lädt alle `content/karten/*.json` (ohne `*.schema.json`) in einen
 /// [KartenKatalog]. Die Dateien werden über das AssetManifest gefunden, damit
 /// eine neue Akte ohne Codeänderung erscheint. Das Standardbündel wird einmal
 /// gelesen; ein Fehler bleibt nicht im Zwischenspeicher.
 Future<KartenKatalog> ladeKartenKatalog([AssetBundle? bundle]) {
-  if (bundle != null) return _ladeKatalog(bundle);
-  final f = _katalogZwischen ??= _ladeKatalog(rootBundle);
+  if (bundle != null) return _ladeKatalog(inhalte(bundle));
+  final kuerzel = sprache.value;
+  final f = _katalogZwischen[kuerzel] ??= _ladeKatalog(inhalte(rootBundle));
   f.catchError((Object _) {
-    if (identical(_katalogZwischen, f)) _katalogZwischen = null;
+    if (identical(_katalogZwischen[kuerzel], f)) _katalogZwischen.remove(kuerzel);
     return KartenKatalog(const []);
   });
   return f;
@@ -41,7 +44,7 @@ Future<KartenKatalog> kartenBereit(MetaStore meta, [AssetBundle? bundle]) async 
 
 /// Verwirft den Zwischenspeicher (nur für Tests mit wechselndem Inhalt).
 @visibleForTesting
-void vergisKartenKatalog() => _katalogZwischen = null;
+void vergisKartenKatalog() => _katalogZwischen.clear();
 
 Future<KartenKatalog> _ladeKatalog(AssetBundle bundle) async {
   final pfade = await kartenDateien(bundle);
@@ -69,7 +72,7 @@ bool _istKartendatei(String p) => p.startsWith(kartenOrdner) && p.endsWith('.jso
 /// ohne Datei (oder bei Fehlern) keine Orte.
 Future<List<AbstecherOrt>> ladeAbstecher(String akte, [AssetBundle? bundle]) async {
   try {
-    final text = await (bundle ?? rootBundle).loadString('content/party/zusatz/$akte/abstecher.json');
+    final text = await inhalte(bundle ?? rootBundle).loadString('content/party/zusatz/$akte/abstecher.json');
     return AbstecherOrt.liste(jsonDecode(text) as Map<String, Object?>);
   } catch (_) {
     return const [];
@@ -95,7 +98,7 @@ class KartenFigur {
 /// Aussehen). Fehlt die Datei (z. B. bei `mordakte`), bleibt die Karte leer.
 Future<Map<String, KartenFigur>> ladeKartenFiguren(String akte, [AssetBundle? bundle]) async {
   try {
-    final text = await (bundle ?? rootBundle).loadString('content/party/$akte/figuren.json');
+    final text = await inhalte(bundle ?? rootBundle).loadString('content/party/$akte/figuren.json');
     return kartenFigurenAus(jsonDecode(text) as Map<String, Object?>);
   } catch (_) {
     return const {};

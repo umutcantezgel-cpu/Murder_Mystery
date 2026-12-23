@@ -1,0 +1,498 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Bonus-Hinweise je Pfad, Runde und Qualität (E-024, E-025). Alle erscheinen im selben Rahmen ohne Quelle; je Runde haben die Hinweise möglichst dieselbe Satzform. Vor der Auflösung wird weder die Qualität noch die Stimmenzahl gezeigt. Wahr: ein wahrer Baustein, der nie allein ausschließt (W-1). Neutral: wahre, pfadgleiche Sätze ohne neuen Wert. Falsch: ein Gerücht über einen Unschuldigen, widerlegt durch eine im Pfad richtige Entscheidung.",
+  "hinweise": [
+    {
+      "id": "h_gisela_1_wahr",
+      "pfad": "gisela",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe saß Gisela nicht die ganze Zeit auf ihrer Rosenbank.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "gisela"
+      },
+      "quelle": [
+        "beobachtung:b_walter_ruhe_spaet"
+      ]
+    },
+    {
+      "id": "h_gisela_1_neutral",
+      "pfad": "gisela",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um zehn Uhr abends begann die Ruheprobe, und alle sollten zehn Minuten lang still sein.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_ruhe"
+      ]
+    },
+    {
+      "id": "h_gisela_1_falsch",
+      "pfad": "gisela",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Ruheprobe saß Jutta nicht die ganze Zeit an ihrem Zähltisch.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "jutta"
+      },
+      "widerlegtDurch": [
+        "e1_3_swantje"
+      ]
+    },
+    {
+      "id": "h_gisela_2_wahr",
+      "pfad": "gisela",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Giselas preisgekrönte Rosen kommen aus dem Gartencenter.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "gisela"
+      },
+      "quelle": [
+        "beobachtung:b_walter_anhaenger"
+      ]
+    },
+    {
+      "id": "h_gisela_2_neutral",
+      "pfad": "gisela",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Mütze von Kasimir war am Abend noch feucht.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_ruediger_farbe"
+      ]
+    },
+    {
+      "id": "h_gisela_2_falsch",
+      "pfad": "gisela",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Rüdiger hat unter einer Plane ein Schwimmbecken voller Vereinswasser.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ruediger"
+      },
+      "widerlegtDurch": [
+        "e2_3_plane"
+      ]
+    },
+    {
+      "id": "h_gisela_3_wahr",
+      "pfad": "gisela",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe stand Hannes die ganze Zeit am Topf und rührte.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "hannes"
+      },
+      "quelle": [
+        "beobachtung:b_hilde_ruhe_ruhig"
+      ]
+    },
+    {
+      "id": "h_gisela_3_neutral",
+      "pfad": "gisela",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Beim Gewitter trugen Jutta und Rüdiger Stühle in den Geräteschuppen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_swantje_danach"
+      ]
+    },
+    {
+      "id": "h_gisela_3_falsch",
+      "pfad": "gisela",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Hannes hat Kasimir in seinem Lehmofen versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "hannes"
+      },
+      "widerlegtDurch": [
+        "e3_1_rosen"
+      ]
+    },
+    {
+      "id": "h_jutta_1_wahr",
+      "pfad": "jutta",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe saß Jutta nicht die ganze Zeit an ihrem Zähltisch.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "jutta"
+      },
+      "quelle": [
+        "beobachtung:b_swantje_ruhe_spaet"
+      ]
+    },
+    {
+      "id": "h_jutta_1_neutral",
+      "pfad": "jutta",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um zehn Uhr abends begann die Ruheprobe, und alle sollten zehn Minuten lang still sein.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_ruhe"
+      ]
+    },
+    {
+      "id": "h_jutta_1_falsch",
+      "pfad": "jutta",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Ruheprobe saß Gisela nicht die ganze Zeit auf ihrer Rosenbank.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "gisela"
+      },
+      "widerlegtDurch": [
+        "e1_2_walter"
+      ]
+    },
+    {
+      "id": "h_jutta_2_wahr",
+      "pfad": "jutta",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Jutta hat unter ihrer Plane ein Schwimmbecken voller Vereinswasser.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "jutta"
+      },
+      "quelle": [
+        "beobachtung:b_swantje_becken"
+      ]
+    },
+    {
+      "id": "h_jutta_2_neutral",
+      "pfad": "jutta",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Mütze von Kasimir war am Abend noch feucht.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_ruediger_farbe"
+      ]
+    },
+    {
+      "id": "h_jutta_2_falsch",
+      "pfad": "jutta",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Rüdiger hat unter einer Plane ein Schwimmbecken voller Vereinswasser.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ruediger"
+      },
+      "widerlegtDurch": [
+        "e2_3_plane"
+      ]
+    },
+    {
+      "id": "h_jutta_3_wahr",
+      "pfad": "jutta",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe stand Hannes die ganze Zeit am Topf und rührte.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "hannes"
+      },
+      "quelle": [
+        "beobachtung:b_hilde_ruhe_ruhig"
+      ]
+    },
+    {
+      "id": "h_jutta_3_neutral",
+      "pfad": "jutta",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Beim Gewitter trugen Jutta und Rüdiger Stühle in den Geräteschuppen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_swantje_danach"
+      ]
+    },
+    {
+      "id": "h_jutta_3_falsch",
+      "pfad": "jutta",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Hannes hat Kasimir in seinem Lehmofen versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "hannes"
+      },
+      "widerlegtDurch": [
+        "e3_1_schuppen"
+      ]
+    },
+    {
+      "id": "h_ruediger_1_wahr",
+      "pfad": "ruediger",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe lag Rüdiger nicht in seiner Hängematte.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ruediger"
+      },
+      "quelle": [
+        "beobachtung:b_tarek_ruhe_spaet"
+      ]
+    },
+    {
+      "id": "h_ruediger_1_neutral",
+      "pfad": "ruediger",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um zehn Uhr abends begann die Ruheprobe, und alle sollten zehn Minuten lang still sein.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_ruhe"
+      ]
+    },
+    {
+      "id": "h_ruediger_1_falsch",
+      "pfad": "ruediger",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Ruheprobe saß Gisela nicht die ganze Zeit auf ihrer Rosenbank.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "gisela"
+      },
+      "widerlegtDurch": [
+        "e1_2_walter"
+      ]
+    },
+    {
+      "id": "h_ruediger_2_wahr",
+      "pfad": "ruediger",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Rüdiger wohnt das ganze Jahr heimlich in seiner Laube.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "ruediger"
+      },
+      "quelle": [
+        "beobachtung:b_tarek_wohnen"
+      ]
+    },
+    {
+      "id": "h_ruediger_2_neutral",
+      "pfad": "ruediger",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Mütze von Kasimir war am Abend noch feucht.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_ruediger_farbe"
+      ]
+    },
+    {
+      "id": "h_ruediger_2_falsch",
+      "pfad": "ruediger",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Gisela hat unter einer Plane ein Schwimmbecken voller Vereinswasser.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "gisela"
+      },
+      "widerlegtDurch": [
+        "e2_3_plane"
+      ]
+    },
+    {
+      "id": "h_ruediger_3_wahr",
+      "pfad": "ruediger",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe stand Hannes die ganze Zeit am Topf und rührte.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "hannes"
+      },
+      "quelle": [
+        "beobachtung:b_hilde_ruhe_ruhig"
+      ]
+    },
+    {
+      "id": "h_ruediger_3_neutral",
+      "pfad": "ruediger",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Beim Gewitter trugen Jutta und Rüdiger Stühle in den Geräteschuppen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_swantje_danach"
+      ]
+    },
+    {
+      "id": "h_ruediger_3_falsch",
+      "pfad": "ruediger",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Hannes hat Kasimir in seinem Lehmofen versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "hannes"
+      },
+      "widerlegtDurch": [
+        "e3_1_schuppen"
+      ]
+    },
+    {
+      "id": "h_hannes_1_wahr",
+      "pfad": "hannes",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe stand Hannes nicht die ganze Zeit an seinem Suppentopf.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "hannes"
+      },
+      "quelle": [
+        "beobachtung:b_hilde_ruhe_allein"
+      ]
+    },
+    {
+      "id": "h_hannes_1_neutral",
+      "pfad": "hannes",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um zehn Uhr abends begann die Ruheprobe, und alle sollten zehn Minuten lang still sein.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_ruhe"
+      ]
+    },
+    {
+      "id": "h_hannes_1_falsch",
+      "pfad": "hannes",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Ruheprobe saß Jutta nicht die ganze Zeit an ihrem Zähltisch.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "jutta"
+      },
+      "widerlegtDurch": [
+        "e1_3_swantje"
+      ]
+    },
+    {
+      "id": "h_hannes_2_wahr",
+      "pfad": "hannes",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Hannes verkauft seine Einmachgläser heimlich an Leute aus der Stadt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "hannes"
+      },
+      "quelle": [
+        "beobachtung:b_hilde_kuehltasche"
+      ]
+    },
+    {
+      "id": "h_hannes_2_neutral",
+      "pfad": "hannes",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Mütze von Kasimir war am Abend noch feucht.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_ruediger_farbe"
+      ]
+    },
+    {
+      "id": "h_hannes_2_falsch",
+      "pfad": "hannes",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Gisela hat unter einer Plane ein Schwimmbecken voller Vereinswasser.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "gisela"
+      },
+      "widerlegtDurch": [
+        "e2_3_plane"
+      ]
+    },
+    {
+      "id": "h_hannes_3_wahr",
+      "pfad": "hannes",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Ruheprobe war Rüdiger nicht im Gewächshaus, sondern unter der Dusche.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "ruediger"
+      },
+      "quelle": [
+        "beobachtung:b_ruediger_dusche"
+      ]
+    },
+    {
+      "id": "h_hannes_3_neutral",
+      "pfad": "hannes",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Beim Gewitter trugen Jutta und Rüdiger Stühle in den Geräteschuppen.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_swantje_danach"
+      ]
+    },
+    {
+      "id": "h_hannes_3_falsch",
+      "pfad": "hannes",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Gisela hat Kasimir in ihrem großen Rosenkübel vergraben.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "gisela"
+      },
+      "widerlegtDurch": [
+        "e3_1_ofen"
+      ]
+    }
+  ]
+}

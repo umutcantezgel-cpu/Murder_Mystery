@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,8 +18,19 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="theme-color" content="#0D0F1D">
-  <meta name="description" content="Mordakte – kooperatives Murder-Mystery">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140806">
+  <!-- teilen: gesetzt von tool/store/webseite.mjs, denn Einladungen führen auf diese Seite -->
+  <meta name="description" content="Ein Krimi-Abend für 4 bis 20 Personen. Öffnen, Namen eintragen, mitspielen. Ohne Installation.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mordakte">
+  <meta property="og:title" content="Mordakte: Einer von euch war es">
+  <meta property="og:description" content="Ein Krimi-Abend für 4 bis 20 Personen. Öffnen, Namen eintragen, mitspielen. Ohne Installation.">
+  <meta property="og:image" content="https://jovial-paprenjak-25ca2e.netlify.app/bilder/vorschau-de.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /teilen -->
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -33,17 +44,52 @@
   <title>Mordakte</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body style="margin:0;background:#0D0F1D;">
-  <div id="mordakte-loading" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0D0F1D;color:#E8E0D0;font:600 14px/1.4 Georgia,serif;letter-spacing:4px;">
-    <div style="width:42px;height:42px;border:3px solid #3a3a52;border-top-color:#C9A227;border-radius:50%;animation:mspin 0.9s linear infinite;"></div>
-    <div>MORDAKTE</div>
+<body>
+  <style>
+    @font-face { font-family: Plakat; src: url(assets/assets/fonts/Plakat.ttf); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: Alegreya; src: url(assets/assets/fonts/Alegreya.ttf); font-display: swap; }
+    body { margin: 0; background: #140806; }
+    #laden { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 0 max(24px, 4vw) max(48px, 9vh); color: #E6D9CC; font: 20px/1.45 Alegreya, Georgia, serif;
+      background: radial-gradient(ellipse 70% 60% at 72% 30%, #4A1D0E, transparent), linear-gradient(180deg, #210E08, #140806); }
+    #laden strong { font: 800 clamp(64px, 13vw, 168px)/.95 Plakat, "Arial Narrow", Impact, sans-serif; color: #FFF; }
+    #laden strong::before { content: ""; display: inline-block; width: .16em; height: .62em; margin-right: .16em; background: #D94A12; transform: skewX(-14deg); }
+    #laden p { margin: 0; min-height: 3em; }
+    #laden a { color: #FFB36B; }
+    #balken { width: min(420px, 80vw); height: 8px; margin: 18px 0 18px; background: rgba(255, 179, 107, .18); clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+    #balken i { display: block; height: 100%; background: #D94A12; transform-origin: 0 0; transform: scaleX(0); transition: transform 7s cubic-bezier(.1, .7, .3, 1); }
+  </style>
+  <div id="laden" role="status">
+    <strong>MORDAKTE</strong>
+    <div id="balken"><i></i></div>
+    <p id="laden-text">Die Akten werden geholt.</p>
+    <noscript>Mordakte braucht JavaScript. Schalte es im Browser ein und lade die Seite neu.</noscript>
   </div>
-  <style>@keyframes mspin{to{transform:rotate(360deg)}}</style>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var el = document.getElementById('mordakte-loading');
-      if (el) el.remove();
-    });
+    (function () {
+      var laden = document.getElementById('laden'), text = document.getElementById('laden-text'), balken = laden.querySelector('i');
+      var raum = /[?&]raum=([A-Za-z0-9]{3})-?([A-Za-z0-9]{3})(?![A-Za-z0-9])/.exec(location.href);
+      if (raum) text.textContent = 'Raum ' + (raum[1] + '-' + raum[2]).toUpperCase() + ': Dein Platz am Tisch wird vorbereitet.';
+      // Die drei großen Dateien bestimmen, wie weit der Balken läuft.
+      var stand = 0.3;
+      function zeigen() { balken.style.transform = 'scaleX(' + Math.min(stand, 0.96) + ')'; }
+      requestAnimationFrame(function () { requestAnimationFrame(zeigen); });
+      if (window.PerformanceObserver) {
+        new PerformanceObserver(function (liste) {
+          liste.getEntries().forEach(function (e) {
+            if (/main\.dart\.(js|wasm)|canvaskit\.wasm|skwasm\.wasm|soloud_plugin\.wasm/.test(e.name)) stand += 0.24;
+          });
+          zeigen();
+        }).observe({ type: 'resource', buffered: true });
+      }
+      var langsam = setTimeout(function () {
+        text.innerHTML = 'Das dauert länger als sonst. Prüfe deine Verbindung oder <a href="">lade die Seite neu</a>.';
+        text.querySelector('a').onclick = function () { location.reload(); return false; };
+      }, 25000);
+      window.addEventListener('flutter-first-frame', function () {
+        clearTimeout(langsam);
+        laden.remove();
+      });
+    })();
   </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.

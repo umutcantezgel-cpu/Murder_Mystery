@@ -1,0 +1,199 @@
+// „Selbst nachsehen“: die Szenen in content/handgriffe/ passen zu den Akten, und
+// ein selbst abgesuchtes Versteck zählt wie ein Wurf.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/bild/fundstuecke.dart';
+import 'package:mordakte/handgriffe/handgriff.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/bildschirme/zug_tafel.dart';
+import 'package:mordakte/party/daten.dart';
+import 'package:mordakte/party/handarbeit.dart';
+import 'package:mordakte/party/sitzung.dart';
+import 'package:mordakte/stil/thema.dart';
+import 'package:mordakte_core/mordakte_core.dart';
+import 'package:mordakte_core/runden.dart';
+
+import '../handgriffe/probe.dart';
+import 'hilfe.dart';
+
+Map<String, Object?> _lies(String p) => jsonDecode(File(p).readAsStringSync()) as Map<String, Object?>;
+
+/// Die Akte mit ihren Szenen, wie [PartyDaten.laden] sie bringt.
+PartyDaten _mitHand(String fall, [Map<String, Object?>? szenen]) => PartyDaten.aus(
+  (p) => _lies('content/party/$fall/$p'),
+  _lies('content/scenarios/ravensmoor.json').cast<String, dynamic>(),
+  fall: fall,
+  basis: fall == 'schlosskeller' ? null : (p) => _lies('content/party/basis-ui/$p'),
+  handarbeit: szenen ?? _lies('content/handgriffe/$fall.json'),
+);
+
+/// Sitzung im Schlosskeller, in der gleich die erste Suche der zweiten Runde gewürfelt wird.
+PartySitzung _vorDemWurf(PartyDaten d, {bool gruendlich = false}) {
+  final s = neueSitzung(rollen: 7, daten: d);
+  spieleBis(s, PartyPhase.entscheidungen, runde: 2);
+  s.schlageVor(s.laufendeEntscheidung!.optionen.firstWhere((o) => o.id == 'e2_1_ascheneimer').id);
+  s.bestaetigen(gruendlich: gruendlich);
+  s.aktionFertig(s.zug!.aktion);
+  return s;
+}
+
+/// Zwei kleine Szenen: ein offener Knopf, dann einer unter einem Tuch.
+const _knoepfe = <String, Object?>{
+  'stellen': {
+    'e2_1_ascheneimer': [
+      {'handgriff': 'nahaufnahme', 'titel': 'Eins', 'auftrag': 'Schau hin.', 'grund': 'papier', 'funde': [
+        {'id': 'a', 'was': 'knopf', 'x': 50, 'y': 50, 'gross': 4, 'name': 'Ein Knopf', 'text': 'Er ist rund.'},
+      ]},
+      {'handgriff': 'nahaufnahme', 'titel': 'Zwei', 'auftrag': 'Schau hin.', 'grund': 'papier', 'funde': [
+        {'id': 'b', 'was': 'knopf', 'x': 30, 'y': 30, 'gross': 4, 'name': 'Noch ein Knopf', 'text': 'Er ist auch rund.'},
+      ]},
+    ],
+  },
+};
+
+Future<void> _zeige(WidgetTester t, PartySitzung s) async {
+  t.view.physicalSize = const Size(390, 844);
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(MaterialApp(
+    theme: buildMordakteTheme(),
+    locale: const Locale('de'),
+    localizationsDelegates: L.localizationsDelegates,
+    supportedLocales: L.supportedLocales,
+    home: Scaffold(
+      body: SingleChildScrollView(
+        child: ListenableBuilder(
+          listenable: s,
+          builder: (_, _) => switch (s.zug!.phase) {
+            RundenZugPhase.wurf => WuerfelTafel(sitzung: s),
+            _ => Wurfwort(sitzung: s, wurf: s.zug!.wurf!),
+          },
+        ),
+      ),
+    ),
+  ));
+  await t.pump();
+}
+
+Future<void> _oeffne(WidgetTester t) async {
+  await t.ensureVisible(find.byKey(const Key('selbst-suchen')));
+  await t.tap(find.byKey(const Key('selbst-suchen')));
+  await warte(t);
+}
+
+Future<void> _finde(WidgetTester t, double x, double y) async {
+  await t.tapAt(stelle(t, x, y));
+  await warte(t);
+  await t.tap(find.text('Sichern'));
+  await warte(t, 10);
+}
+
+void main() {
+  // Szenen dürfen vor ihrer Akte da sein; geprüft wird, was man spielen kann.
+  final spielbar = {for (final a in _lies('content/party/akten.json')['akten']! as List) (a as Map)['id']};
+  final akten = (_lies('content/handgriffe/index.json')['akten']! as List).cast<String>().where(spielbar.contains);
+
+  for (final akte in akten) {
+    test('$akte: Szenen passen zu Suchen, Fakten und Zeichnungen', () {
+      final d = _mitHand(akte), erm = d.karte.ermittlung, h = d.handarbeit!;
+      final suchen = {for (final e in erm.entscheidungen) if (istSuche(e)) for (final o in e.optionen) o.id: o};
+      expect(suchen.keys, containsAll(h.stellen));
+      // Alles, was auf der Karte liegt und nicht an einer Person steckt, geht von Hand.
+      expect(h.stellen.length, greaterThanOrEqualTo(suchen.length - 2));
+      for (final stelle in h.stellen) {
+        for (final s in h.roh(stelle)) {
+          expect(HandgriffArt.von(s['handgriff']), isNotNull, reason: stelle);
+          expect(s.text('titel'), isNotEmpty);
+          expect(s.text('auftrag').length, inInclusiveRange(8, 62), reason: '$stelle: zwei Zeilen auf dem Handy');
+          for (final j in [s, ...s.liste('funde'), ...s.liste('dinge')]) {
+            for (final f in [if (j['fakt'] case final String f) f, ...Handarbeit.ohne(j)]) {
+              expect(suchen[stelle]!.fakten, contains(f), reason: '$stelle: fremder Fakt');
+            }
+            if (j['was'] case final String was) expect(fundstuecke.keys, contains(was), reason: stelle);
+          }
+        }
+        for (final pfad in erm.pfade) {
+          final szenen = h.szenen(stelle, (f) => erm.gibtEs(f, pfad));
+          expect(szenen, isNotEmpty);
+          for (final s in szenen.where((s) => s['handgriff'] == 'nahaufnahme')) {
+            final funde = s.liste('funde'), ids = {for (final f in funde) f['id']};
+            expect(ids.length, funde.length);
+            expect(funde, isNotEmpty, reason: '$stelle in $pfad: nichts zu finden');
+            for (final (i, a) in funde.indexed) {
+              for (final b in funde.skip(i + 1)) {
+                expect((a.zahl('x') - b.zahl('x')).abs() > 7 || (a.zahl('y') - b.zahl('y')).abs() > 7, isTrue, reason: '$stelle in $pfad: ${a['id']} auf ${b['id']}');
+              }
+            }
+            for (final d in s.liste('dinge')) {
+              if (d['ueber'] case final u?) expect(ids, contains(u), reason: '$stelle in $pfad');
+            }
+          }
+        }
+      }
+    });
+  }
+
+  testWidgets('Zwei Szenen ohne Tipp: Erfolg, Fund und Nachtminuten wie beim Würfeln', (t) async {
+    final s = _vorDemWurf(_mitHand('schlosskeller', _knoepfe)), minuten = s.restMinuten;
+    await _zeige(t, s);
+    expect(find.textContaining('Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'), findsOneWidget);
+    await _oeffne(t);
+    expect(find.text('Eins'), findsOneWidget);
+    await _finde(t, 50, 50);
+    expect(find.text('Zwei'), findsOneWidget);
+    expect(s.zug!.phase, RundenZugPhase.wurf);
+    await _finde(t, 30, 30);
+    expect(s.zug!.phase, RundenZugPhase.fund);
+    expect(s.zug!.wurf!.vonHand, isTrue);
+    expect(s.zug!.wurf!.stufe, Stufe.erfolg);
+    expect(s.restMinuten - minuten, const ZugParameter().erfolgGewinn);
+    expect(s.zug!.funde, isNotEmpty);
+    expect(find.text('Selbst gefunden, ganz ohne Hilfe'), findsOneWidget);
+    expect(t.takeException(), isNull);
+
+    // Der gespeicherte Abend geht genau hier weiter.
+    final r = PartySitzung.fortsetzen(s.daten, jsonDecode(jsonEncode(s.abendstand)) as Map<String, Object?>);
+    expect(r.zug!.phase, RundenZugPhase.fund);
+    expect(r.wuerfe.last.zeile, 'e2_1#1:hand=E');
+    expect(r.zug!.funde.length, s.zug!.funde.length);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Mit Tipp ein Teilerfolg, gründlich ist ein Tipp frei', (t) async {
+    for (final (gruendlich, stufe) in [(false, Stufe.teilerfolg), (true, Stufe.erfolg)]) {
+      final s = _vorDemWurf(_mitHand('schlosskeller', _knoepfe), gruendlich: gruendlich);
+      await _zeige(t, s);
+      await _oeffne(t);
+      await t.tap(find.byKey(const Key('handgriff-tipp')));
+      await warte(t);
+      await _finde(t, 50, 50);
+      await _finde(t, 30, 30);
+      expect(s.zug!.wurf!.stufe, stufe);
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('Wer zurückgeht, kann weiter würfeln', (t) async {
+    final s = _vorDemWurf(_mitHand('schlosskeller', _knoepfe));
+    await _zeige(t, s);
+    await _oeffne(t);
+    await t.tap(find.byKey(const Key('handgriff-zurueck')));
+    await warte(t);
+    expect(s.zug!.phase, RundenZugPhase.wurf);
+    await t.ensureVisible(find.text('Würfeln'));
+    await t.tap(find.text('Würfeln'));
+    await warte(t);
+    expect(s.zug!.wurf!.vonHand, isFalse);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  test('Ohne Szenen, im Auftakt und online bleibt es beim Würfeln', () {
+    expect(_vorDemWurf(partyDaten).handszenen, isEmpty);
+    final s = neueSitzung(rollen: 7, daten: _mitHand('schlosskeller', _knoepfe));
+    spieleBis(s, PartyPhase.entscheidungen);
+    expect(s.handszenen, isEmpty);
+  });
+}

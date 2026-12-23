@@ -1,0 +1,60 @@
+{
+  "hinweis": "Abstecher der Akte „Sendeschluss 1961“: freiwillige Erkundungsorte. Reine Stimmung und Nebenfunde, auf allen Pfaden gleich; kein Satz berührt Beweise, Alibis, Geheimnisse oder Verdächtige. Ein Erfolg oder Teilerfolg bringt die Sammelkarte dieses Fundorts (content/karten/sendeschluss.json), Pech nur ein Missgeschick mit Glück im Unglück.",
+  "akte": "sendeschluss",
+  "abstecher": [
+    {
+      "id": "aushang_flur",
+      "ort": "am_schwarzen_brett",
+      "name": "Am Schwarzen Brett",
+      "erfolg": "Am Brett hängt ein Zettel: „Suche Mitfahrer nach Rügen, singe gern.“ Darunter haben elf Leute mit Nein unterschrieben.",
+      "teilerfolg": "Du findest eine Reißzwecke und die Ecke eines bunten Zettels. Auf der Ecke steht nur noch: „bitte nicht“.",
+      "pech": "Eine Reißzwecke fällt herunter und bleibt in deiner Sohle stecken. Jetzt klackst du bei jedem zweiten Schritt.",
+      "abRunde": 1
+    },
+    {
+      "id": "schnittchen_kantine",
+      "ort": "am_kuehlschrank",
+      "name": "Am Kühlschrank der Kantine",
+      "erfolg": "Im Kühlschrank steht ein Teller Schnittchen mit einem Fächer aus Gurke. Ein Schildchen sagt: „Für den, der als Erster Hunger zugibt.“",
+      "teilerfolg": "Du findest ein einzelnes Radieschen, geschnitzt wie eine Rose. Den Teller dazu hatte schon jemand.",
+      "pech": "Der Kühlschrank brummt dich an und geht nicht mehr zu. Du lehnst dich dagegen, bis er sich beruhigt.",
+      "abRunde": 1
+    },
+    {
+      "id": "puppe_ballkleid",
+      "ort": "an_der_puppe",
+      "name": "Die Schaufensterpuppe",
+      "erfolg": "Die Puppe trägt ein Ballkleid mit tausend Rüschen. An ihrem Handgelenk hängt ein Schild: „Bitte nicht auffordern, tanzt nicht.“",
+      "teilerfolg": "Du findest eine einzelne Rüsche auf dem Boden. Die Puppe schaut, als wüsste sie nichts davon.",
+      "pech": "Du entschuldigst dich höflich bei einer Dame und merkst dann, dass sie aus Gips ist. Sie nimmt es dir nicht übel.",
+      "abRunde": 2
+    },
+    {
+      "id": "gaestebuch_pforte",
+      "ort": "an_der_pforte",
+      "name": "Das Gästebuch",
+      "erfolg": "Im Gästebuch stehen Zauberer, Boxer und ein Papagei. Der Papagei hat mit dem Fuß unterschrieben.",
+      "teilerfolg": "Du blätterst und findest eine gepresste Eintrittskarte vom Zirkus. Die Seite daneben ist leer.",
+      "pech": "Der Füller am Gästebuch kleckst dir auf den Daumen. Nun hast du immerhin einen Abdruck hinterlassen.",
+      "abRunde": 2
+    },
+    {
+      "id": "tanne_innenhof",
+      "ort": "an_der_tanne",
+      "name": "Die Tanne im Eis",
+      "erfolg": "An der Tanne hängt ein Eiszapfen, und dahinter steckt noch eine kleine Lichterkette. Beides zusammen leuchtet wie eine Lampe aus Glas.",
+      "teilerfolg": "Zwischen den Zweigen glitzert etwas. Es ist ein vergessener Strohstern, ganz in Eis gepackt.",
+      "pech": "Ein Zweig schnellt zurück und schüttet dir Eis in den Kragen. Du bist jetzt hellwach.",
+      "abRunde": 3
+    },
+    {
+      "id": "kiesel_kiste",
+      "ort": "an_der_kieskiste",
+      "name": "Die Kiste voller Kies",
+      "erfolg": "Im Kies liegt ein runder Stein mit einem aufgemalten Gesicht. Er grinst, als hätte er schon viele Schritte erlebt.",
+      "teilerfolg": "Du findest einen winzigen Schuh aus Holz zwischen den Steinen. Vielleicht gehört er der Maus.",
+      "pech": "Du trittst in die Kiste, und es knirscht wie eine ganze Kompanie. Drei Leute drehen sich nach dir um.",
+      "abRunde": 3
+    }
+  ]
+}

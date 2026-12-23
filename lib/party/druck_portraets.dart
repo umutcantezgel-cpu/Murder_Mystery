@@ -4,7 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../game/detektiv_look.dart';
 import '../ui/widgets/portrait.dart';
+
+export '../game/detektiv_look.dart' show detektivLook;
 
 // Porträts für die Druckfassung (Erzählerakte, Druckpaket): je Figur der Akte
 // und für den Detektiv (`detektiv-w`, `detektiv-m`) ein Brustbild als PNG auf
@@ -18,17 +21,6 @@ import '../ui/widgets/portrait.dart';
 // vierfach gedrosselter CPU (mittleres Handy) 19,9 statt 27,5 bis 31,5 s. Die
 // JPEG-Umrechnung im Satz wächst mit der Fläche. Im PDF steht ein Porträt höchstens
 // 86 pt breit (1,2 Zoll); 240 px sind dort rund 200 dpi.
-
-/// Der Detektiv als Detektivin (`w`) oder Detektiv (`m`): Aussehen aus dem Kanon, dazu das
-/// Geschlecht für die Darstellung. `m` zeichnet genau die Figur des Spiels (das Spiel kennt
-/// nur diese eine Detektivfigur). Die Detektivin trägt dieselbe Kleidung, Hut und Brille;
-/// ihre Haarfarbe weicht nur im Blaukanal um eins ab ([detektivinHaar]), damit der Zeichner
-/// (Frisur aus dem Hash des Aussehens) lange Haare unter dem Hut zeigt: erkennbar eine Frau.
-LookDef detektivLook(Map<String, Object?> detektiv, String g) =>
-    LookDef.fromJson({...renderLook(detektiv), 'gender': g, if (g == 'w') 'hair': detektivinHaar});
-
-/// Haarfarbe der Detektivin im Druck (Kanon: `#4b3123`), siehe [detektivLook].
-const detektivinHaar = '#4b3122';
 
 /// Das Aussehen aller Porträts der Druckfassung: die Figuren der Akte in ihrer
 /// Reihenfolge, dann `detektiv-w` und `detektiv-m`. Das Opfer bekommt keins.
@@ -56,7 +48,7 @@ Future<Uint8List> portraetPng(LookDef look, {double groesse = 360}) async {
         stops: [0, 0.55, 1],
       ).createShader(r),
   );
-  PortraitPainter(look: look, background: false).paint(c, Size.square(groesse));
+  PortraitPainter(look: look, background: false, fein: false).paint(c, Size.square(groesse));
   final bild = await rec.endRecording().toImage(groesse.round(), groesse.round());
   try {
     final png = await bild.toByteData(format: ui.ImageByteFormat.png);

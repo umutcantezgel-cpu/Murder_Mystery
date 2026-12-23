@@ -1,0 +1,498 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Bonus-Hinweise je Pfad, Runde und Qualität (E-024, E-025). Alle erscheinen im selben Rahmen ohne Quelle; je Runde haben die Hinweise möglichst dieselbe Satzform. Vor der Auflösung wird weder die Qualität noch die Stimmenzahl gezeigt. Wahr: ein wahrer Baustein, der nie allein ausschließt (W-1). Neutral: wahre, pfadgleiche Sätze ohne neuen Wert. Falsch: ein Gerücht über einen Unschuldigen, widerlegt durch eine im Pfad richtige Entscheidung.",
+  "hinweise": [
+    {
+      "id": "h_vera_1_wahr",
+      "pfad": "vera",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute stand Vera nicht an ihrem Platz neben dem Geräuschetisch.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "vera"
+      },
+      "quelle": [
+        "beobachtung:b_poldi_dunkel_spaet"
+      ]
+    },
+    {
+      "id": "h_vera_1_neutral",
+      "pfad": "vera",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um neun Uhr abends gingen im Studio alle Scheinwerfer aus, genau nach Drehbuch.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_dunkel"
+      ]
+    },
+    {
+      "id": "h_vera_1_falsch",
+      "pfad": "vera",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Dunkelminute saß Voss nicht an seinem Platz am Regiepult.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "voss"
+      },
+      "widerlegtDurch": [
+        "e1_3_hedda"
+      ]
+    },
+    {
+      "id": "h_vera_2_wahr",
+      "pfad": "vera",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Veras berühmter Schrei kommt seit Jahren vom Tonband.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "vera"
+      },
+      "quelle": [
+        "beobachtung:b_poldi_band"
+      ]
+    },
+    {
+      "id": "h_vera_2_neutral",
+      "pfad": "vera",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Der Umschlag mit dem letzten Blatt war mit rotem Lack versiegelt.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_bruno_umschlag"
+      ]
+    },
+    {
+      "id": "h_vera_2_falsch",
+      "pfad": "vera",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Bruno hat einer Zeitung für Geld den Mörder der Serie verraten.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "bruno"
+      },
+      "widerlegtDurch": [
+        "e2_3_regiebuch"
+      ]
+    },
+    {
+      "id": "h_vera_3_wahr",
+      "pfad": "vera",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute blieb Thea in der Maske und puderte weiter.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "thea"
+      },
+      "quelle": [
+        "beobachtung:b_marlies_dunkel_ruhig"
+      ]
+    },
+    {
+      "id": "h_vera_3_neutral",
+      "pfad": "vera",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Abbruch suchten Voss und Bruno im Filmarchiv nach einem Ersatzfilm.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_hedda_ersatz"
+      ]
+    },
+    {
+      "id": "h_vera_3_falsch",
+      "pfad": "vera",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Thea hat das letzte Blatt in der Maske unter einer Perücke versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "thea"
+      },
+      "widerlegtDurch": [
+        "e3_1_kulisse"
+      ]
+    },
+    {
+      "id": "h_voss_1_wahr",
+      "pfad": "voss",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute saß Voss nicht an seinem Platz am Regiepult.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "voss"
+      },
+      "quelle": [
+        "beobachtung:b_hedda_dunkel_spaet"
+      ]
+    },
+    {
+      "id": "h_voss_1_neutral",
+      "pfad": "voss",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um neun Uhr abends gingen im Studio alle Scheinwerfer aus, genau nach Drehbuch.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_dunkel"
+      ]
+    },
+    {
+      "id": "h_voss_1_falsch",
+      "pfad": "voss",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Dunkelminute stand Vera nicht an ihrem Platz neben dem Geräuschetisch.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "vera"
+      },
+      "widerlegtDurch": [
+        "e1_2_poldi"
+      ]
+    },
+    {
+      "id": "h_voss_2_wahr",
+      "pfad": "voss",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Voss hat einer Zeitung für Geld den Mörder der Serie verraten.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "voss"
+      },
+      "quelle": [
+        "beobachtung:b_hedda_anruf"
+      ]
+    },
+    {
+      "id": "h_voss_2_neutral",
+      "pfad": "voss",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Der Umschlag mit dem letzten Blatt war mit rotem Lack versiegelt.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_bruno_umschlag"
+      ]
+    },
+    {
+      "id": "h_voss_2_falsch",
+      "pfad": "voss",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Bruno hat einer Zeitung für Geld den Mörder der Serie verraten.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "bruno"
+      },
+      "widerlegtDurch": [
+        "e2_3_regiebuch"
+      ]
+    },
+    {
+      "id": "h_voss_3_wahr",
+      "pfad": "voss",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute blieb Thea in der Maske und puderte weiter.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "thea"
+      },
+      "quelle": [
+        "beobachtung:b_marlies_dunkel_ruhig"
+      ]
+    },
+    {
+      "id": "h_voss_3_neutral",
+      "pfad": "voss",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Abbruch suchten Voss und Bruno im Filmarchiv nach einem Ersatzfilm.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_hedda_ersatz"
+      ]
+    },
+    {
+      "id": "h_voss_3_falsch",
+      "pfad": "voss",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Thea hat das letzte Blatt in der Maske unter einer Perücke versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "thea"
+      },
+      "widerlegtDurch": [
+        "e3_1_archiv"
+      ]
+    },
+    {
+      "id": "h_bruno_1_wahr",
+      "pfad": "bruno",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute saß Bruno nicht an seinem Platz hinter der Kamera.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "bruno"
+      },
+      "quelle": [
+        "beobachtung:b_enzo_dunkel_spaet"
+      ]
+    },
+    {
+      "id": "h_bruno_1_neutral",
+      "pfad": "bruno",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um neun Uhr abends gingen im Studio alle Scheinwerfer aus, genau nach Drehbuch.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_dunkel"
+      ]
+    },
+    {
+      "id": "h_bruno_1_falsch",
+      "pfad": "bruno",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Dunkelminute stand Vera nicht an ihrem Platz neben dem Geräuschetisch.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "vera"
+      },
+      "widerlegtDurch": [
+        "e1_2_poldi"
+      ]
+    },
+    {
+      "id": "h_bruno_2_wahr",
+      "pfad": "bruno",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Bruno filmt sonntags Hochzeiten mit der Kamera des Hauses.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "bruno"
+      },
+      "quelle": [
+        "beobachtung:b_enzo_hochzeit"
+      ]
+    },
+    {
+      "id": "h_bruno_2_neutral",
+      "pfad": "bruno",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Der Umschlag mit dem letzten Blatt war mit rotem Lack versiegelt.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_bruno_umschlag"
+      ]
+    },
+    {
+      "id": "h_bruno_2_falsch",
+      "pfad": "bruno",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Vera hat einer Zeitung für Geld den Mörder der Serie verraten.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "vera"
+      },
+      "widerlegtDurch": [
+        "e2_3_regiebuch"
+      ]
+    },
+    {
+      "id": "h_bruno_3_wahr",
+      "pfad": "bruno",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute blieb Thea in der Maske und puderte weiter.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "thea"
+      },
+      "quelle": [
+        "beobachtung:b_marlies_dunkel_ruhig"
+      ]
+    },
+    {
+      "id": "h_bruno_3_neutral",
+      "pfad": "bruno",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Abbruch suchten Voss und Bruno im Filmarchiv nach einem Ersatzfilm.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_hedda_ersatz"
+      ]
+    },
+    {
+      "id": "h_bruno_3_falsch",
+      "pfad": "bruno",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Thea hat das letzte Blatt in der Maske unter einer Perücke versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "thea"
+      },
+      "widerlegtDurch": [
+        "e3_1_archiv"
+      ]
+    },
+    {
+      "id": "h_thea_1_wahr",
+      "pfad": "thea",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute stand Thea nicht an ihrem Platz in der Maske.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "thea"
+      },
+      "quelle": [
+        "beobachtung:b_marlies_dunkel_allein"
+      ]
+    },
+    {
+      "id": "h_thea_1_neutral",
+      "pfad": "thea",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um neun Uhr abends gingen im Studio alle Scheinwerfer aus, genau nach Drehbuch.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_dunkel"
+      ]
+    },
+    {
+      "id": "h_thea_1_falsch",
+      "pfad": "thea",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "In der Dunkelminute saß Voss nicht an seinem Platz am Regiepult.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "voss"
+      },
+      "widerlegtDurch": [
+        "e1_3_hedda"
+      ]
+    },
+    {
+      "id": "h_thea_2_wahr",
+      "pfad": "thea",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Thea verleiht die Kostüme des Hauses gegen Geld.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "thea"
+      },
+      "quelle": [
+        "beobachtung:b_marlies_kisten"
+      ]
+    },
+    {
+      "id": "h_thea_2_neutral",
+      "pfad": "thea",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Der Umschlag mit dem letzten Blatt war mit rotem Lack versiegelt.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_bruno_umschlag"
+      ]
+    },
+    {
+      "id": "h_thea_2_falsch",
+      "pfad": "thea",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Vera hat einer Zeitung für Geld den Mörder der Serie verraten.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "vera"
+      },
+      "widerlegtDurch": [
+        "e2_3_regiebuch"
+      ]
+    },
+    {
+      "id": "h_thea_3_wahr",
+      "pfad": "thea",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "In der Dunkelminute war Bruno nicht in der Kulisse, sondern im Filmarchiv.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "bruno"
+      },
+      "quelle": [
+        "beobachtung:b_bruno_archiv"
+      ]
+    },
+    {
+      "id": "h_thea_3_neutral",
+      "pfad": "thea",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Abbruch suchten Voss und Bruno im Filmarchiv nach einem Ersatzfilm.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_hedda_ersatz"
+      ]
+    },
+    {
+      "id": "h_thea_3_falsch",
+      "pfad": "thea",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Vera hat das letzte Blatt in der Kulisse hinter dem Ölbild versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "vera"
+      },
+      "widerlegtDurch": [
+        "e3_1_maske"
+      ]
+    }
+  ]
+}

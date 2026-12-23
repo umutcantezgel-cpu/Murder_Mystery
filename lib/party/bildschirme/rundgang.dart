@@ -5,30 +5,31 @@ import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../game/game_view.dart';
-import '../../game/szenen_erweiterung.dart' show SzenenUmgebung;
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../abend_karte.dart';
 import '../daten.dart';
 import '../erzaehler_ausgabe.dart';
+import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
 import '../rundgang_karte.dart';
 import '../sitzung.dart';
 import 'erzaehlerpult.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Vorspiel (18:00, vor der Diashow der Einleitung) und Morgen (07:00, nach
 /// der Auflösung) im langen Abend (M7b, [PartySitzung.rundgang]): ein Rundgang
 /// über die Welt-Ebenen.
 ///
-/// - Oben die Karte ([RundgangKarte]): Der Detektiv geht zu jeder Station,
-///   Figuren der Station stehen dort; Tore und Licht folgen der Uhrzeit (am
-///   Morgen draußen Tageslicht). Wer will, tippt und geht selbst.
-/// - Darunter die Karte der Station nach R17 (Titel, höchstens drei
-///   Stichpunkte) für alle, dann der Vorlesetext nur für den Vorleser-Sitz
-///   ([RundgangVorlesen]); im Solo steht er unter der Karte.
+/// - Die Szene ([RundgangKarte]) füllt die Seite: Der Detektiv geht zu jeder
+///   Station, Figuren der Station stehen dort; Tore und Licht folgen der
+///   Uhrzeit (am Morgen draußen Tageslicht).
+/// - Darüber Titel und Vorlesetext wie Untertitel ([RundgangVorlesen]). Wer
+///   nicht vorliest, sieht stattdessen höchstens drei Stichpunkte (R17).
 /// - „Nächste Station“ und „Rundgang überspringen“ drückt, wer leitet
 ///   ([PartySitzung.rundgangSteuerbar]); nach der letzten Station geht es zur
 ///   Diashow bzw. zum Schlussbild.
@@ -131,12 +132,37 @@ class _RundgangBildschirmState extends State<RundgangBildschirm> {
     final steuerbar = s.rundgangSteuerbar;
     final teilName = teil == RundgangTeil.vorspiel ? _de.rundgang_vorspiel : _de.rundgang_morgen;
     final wer = s.vorleserName.trim().isEmpty ? _de.vorleser_erzaehler : s.vorleserName.trim();
+    final offen = s.istVorleser && (!s.erzaehlerAmPult || s.pultOffen);
     return PartyFussHinweis(
       text: steuerbar ? null : _de.rundgang_fuehrt(wer),
-      child: PartyRahmen(
-        marke: _de.rundgang_marke(teilName, '${station.zeit}'),
-        scroll: false,
+      child: PartySzene(
+        bild: _kartenBild(context),
+        marke: '${_de.rundgang_marke(teilName, '${station.zeit}')} · ${_de.rundgang_station('${nr + 1}', '$n')}',
+        titel: text.titel,
+        onTippen: steuerbar && !letzte ? s.rundgangWeiter : null,
+        text: MAbschnittswechsel(
+          child: Column(
+            key: ValueKey('rundgang-${teil.name}-$nr'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!offen) ...[RundgangPunkte(key: ValueKey('rundgang-karte-${teil.name}-$nr'), punkte: text.punkte), const SizedBox(height: MMass.s16)],
+              RundgangVorlesen(
+                key: ValueKey('rundgang-vorlesen-${teil.name}-$nr'),
+                sitzung: s,
+                text: text.vorlesen,
+                kennung: 'rundgang.${station.texte.firstWhere((t) => identical(t.$2, text)).$1.replaceAll('/', '.')}',
+              ),
+            ],
+          ),
+        ),
         aktionen: [
+          PartyKnopf(
+            key: const ValueKey('rundgang-weiter'),
+            text: letzte ? (teil == RundgangTeil.vorspiel ? _de.rundgang_zur_einleitung : _de.rundgang_zum_schluss) : _de.rundgang_weiter,
+            icon: Icons.arrow_forward_rounded,
+            onPressed: steuerbar ? s.rundgangWeiter : null,
+          ),
           if (!letzte)
             PartyKnopf(
               key: const ValueKey('rundgang-ueberspringen'),
@@ -145,118 +171,55 @@ class _RundgangBildschirmState extends State<RundgangBildschirm> {
               icon: Icons.fast_forward_rounded,
               onPressed: steuerbar ? s.rundgangUeberspringen : null,
             ),
-          PartyKnopf(
-            key: const ValueKey('rundgang-weiter'),
-            text: letzte ? (teil == RundgangTeil.vorspiel ? _de.rundgang_zur_einleitung : _de.rundgang_zum_schluss) : _de.rundgang_weiter,
-            icon: Icons.arrow_forward_rounded,
-            onPressed: steuerbar ? s.rundgangWeiter : null,
-          ),
         ],
-        child: LayoutBuilder(
-          builder: (context, box) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(height: (box.maxHeight * 0.48).clamp(160.0, 420.0), child: _kartenBild(context)),
-              const SizedBox(height: MMass.s12),
-              Expanded(
-                child: RollFlaeche(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      RundgangKarteBlatt(
-                        key: ValueKey('rundgang-karte-${teil.name}-$nr'),
-                        text: text,
-                        zaehler: _de.rundgang_station('${nr + 1}', '$n'),
-                      ),
-                      const SizedBox(height: MMass.s12),
-                      RundgangVorlesen(key: ValueKey('rundgang-vorlesen-${teil.name}-$nr'), sitzung: s, text: text.vorlesen),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
 
-  /// Die Szene als Fotoabzug; solange sie lädt (oder ohne Ebenen) eine ruhige Fläche.
+  /// Die Szene füllt die Seite; solange sie lädt (oder ohne Ebenen) eine ruhige Fläche.
   Widget _kartenBild(BuildContext context) {
     final f = MFarben.von(context);
     final k = _karte;
     return Semantics(
       label: _de.rundgang_karte_semantik,
       container: true,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(MMass.r10),
-        child: ColoredBox(
-          color: f.nachtOben,
-          child: k == null
-              ? Center(
-                  child: _ladeFehler
-                      ? Icon(Icons.map_outlined, color: f.linieStark, size: 40)
-                      : const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(color: Keller.kerze, strokeWidth: 3)),
-                )
-              : GameView(
+      child: ColoredBox(
+        color: f.nachtOben,
+        child: k == null
+            ? Center(
+                child: _ladeFehler
+                    ? Icon(Icons.map_outlined, color: f.linieStark, size: 40)
+                    : const SizedBox(width: 32, height: 32, child: CircularProgressIndicator(color: Keller.kerze, strokeWidth: 3)),
+              )
+            : LayoutBuilder(
+                builder: (context, box) => GameView(
                   key: const ValueKey('rundgang-szene'),
                   session: k,
                   steuerung: false,
                   kameraPassend: true,
+                  // Unten liest jemand vor.
+                  sichtRand: SzenenRand(oben: MRahmen.doppelseite(context) ? 90 : 80, unten: box.maxHeight * 0.42),
                   umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
                 ),
-        ),
+              ),
       ),
     );
   }
 }
 
-/// Die Karte einer Station nach R17: Titel und höchstens drei Stichpunkte auf
-/// einer Karteikarte, darüber der Zähler. Nie der Vorlesetext. Gleich am Tisch
-/// und auf der Gastseite.
-class RundgangKarteBlatt extends StatelessWidget {
-  const RundgangKarteBlatt({super.key, required this.text, this.zaehler});
+/// Die Stichpunkte einer Station (R17: höchstens drei, nie der Vorlesetext) für alle, die
+/// nicht vorlesen. Gleich am Tisch und auf der Gastseite.
+class RundgangPunkte extends StatelessWidget {
+  const RundgangPunkte({super.key, required this.punkte});
 
-  final RundgangText text;
-
-  /// „Station 2 von 6“, sonst nichts.
-  final String? zaehler;
+  final List<String> punkte;
 
   @override
-  Widget build(BuildContext context) => MBlatt(
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        neigung: -0.004,
-        samen: text.titel.codeUnits.fold(11, (a, b) => (a * 31 + b) & 0xffff),
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (zaehler case final z?) ...[
-              Text(z.toUpperCase(), style: MPapierSchrift.marke),
-              const SizedBox(height: MMass.s4),
-            ],
-            MGanzeWorte(text.titel, stil: MPapierSchrift.ueberschrift, minimum: 16),
-            const SizedBox(height: MMass.s8),
-            for (final p in text.punkte)
-              Padding(
-                padding: const EdgeInsets.only(bottom: MMass.s8),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10, right: 10),
-                      child: Container(width: 6, height: 6, decoration: BoxDecoration(color: MRoh.stempelRot.withValues(alpha: 0.8), shape: BoxShape.circle)),
-                    ),
-                    Expanded(child: Text(p, style: MPapierSchrift.text)),
-                  ],
-                ),
-              ),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [for (final p in punkte) Strichpunkt(p, stil: context.schrift.text.copyWith(fontSize: 18, height: 1.35))],
+  );
 }
 
 /// Der Vorlesetext einer Station, nur für den Vorleser-Sitz (wie
@@ -264,10 +227,13 @@ class RundgangKarteBlatt extends StatelessWidget {
 /// Erzähler am Tisch, liegt der Text zugedeckt im Pult. Im Solo und ohne
 /// Erzähler steht er offen unter der Karte; ab dem Finale lesen alle.
 class RundgangVorlesen extends StatelessWidget {
-  const RundgangVorlesen({super.key, required this.sitzung, required this.text});
+  const RundgangVorlesen({super.key, required this.sitzung, required this.text, required this.kennung});
 
   final PartySitzung sitzung;
   final String text;
+
+  /// Kennung der Aufnahme dazu.
+  final String kennung;
 
   @override
   Widget build(BuildContext context) {
@@ -281,8 +247,8 @@ class RundgangVorlesen extends StatelessWidget {
         hinweis: s.uebernahmeFrist
             ? _de.vorleser_frist(wer)
             : amHandy
-                ? _de.begleiter_handy_hinweis(wer)
-                : null,
+            ? _de.begleiter_handy_hinweis(wer)
+            : null,
       );
     }
     if (s.erzaehlerAmPult && !s.pultOffen) return ErzaehlerpultZu(sitzung: s, texte: 1);
@@ -290,18 +256,8 @@ class RundgangVorlesen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        MBlatt(
-          key: const ValueKey('rundgang-vorlesetext'),
-          klammer: true,
-          neigung: 0.004,
-          samen: text.length,
-          padding: const EdgeInsets.fromLTRB(22, 30, 22, 20),
-          child: MGanzeWorte(text, stil: MPapierSchrift.erzaehler, minimum: 14),
-        ),
-        if (s.erzaehlerAmPult && erzaehltextOffen(s)) ...[
-          const SizedBox(height: MMass.s12),
-          ErzaehlerpultZudecken(sitzung: s),
-        ],
+        Gesprochenes(key: const ValueKey('rundgang-vorlesetext'), sitzung: s, kennung: kennung, text: text),
+        if (s.erzaehlerAmPult && erzaehltextOffen(s)) ...[const SizedBox(height: MMass.s12), ErzaehlerpultZudecken(sitzung: s)],
       ],
     );
   }

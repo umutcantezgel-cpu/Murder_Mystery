@@ -1,28 +1,31 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
+import '../abend/nachspiel_blatt.dart';
 import '../app/router.dart';
+import '../klang/einladung.dart';
+import '../klang/kostprobe.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import 'akte_bausteine.dart';
 import 'akten.dart';
+import 'filmplakat.dart';
+import 'gastgeber_seite.dart' show GastgeberZettel;
 import 'schreibtisch.dart' show GanzeWorte;
 
-/// Enden, an denen die Anklage stimmte (`content/party/<akte>/fall.json`).
-const _geloesteEnden = {'ende_meister', 'ende_teilerfolg'};
-
-/// Seite einer Akte (Route `/akte/:id`): die ganze Fallakte.
+/// Seite einer Akte (Route `/akte/:id`): der Film mit Besetzung und Vorspann.
 ///
-/// - Deckblatt in der Aktenmappe: Aktenzeichen, Tatortfoto, Titel, Untertitel,
-///   Marken und der Stempel „Ungelöst“ (oder „Gelöst“, wenn auf diesem Gerät ein
-///   Abend der Akte mit richtiger Anklage endete).
-/// - „Die Lage“: Schauplatz, Anlass, Zeitpunkt, die Stimmung als Randnotizen.
-/// - „Personen“: das Opfer und die Besetzung als Fotoabzüge mit Name und Rolle.
+/// - Oben (am PC links) Schriftzug, Untertitel, Angaben und das bisherige Ergebnis.
+/// - „Personen“: das Opfer und die Besetzung wie im Vorspann.
+/// - „Die Lage“: Stimmung, Schauplatz, Anlass, Zeitpunkt.
+/// - „Vier Wahrheiten“: ein Ende je möglichem Täter, offen nur für gelöste ([WahrheitenBlatt]).
 ///
-/// Alles stammt aus öffentlichen Feldern ([AkteAuszug]); kein Blatt verrät,
+/// Alles andere stammt aus öffentlichen Feldern ([AkteAuszug]); kein Blatt verrät,
 /// wer als Täter in Frage kommt. Unten führt der Weg in den Assistenten, bei
 /// Akten mit Steckbriefen zu Steckbriefen und Übersicht (ein Tipp, M5), bei
 /// Akten mit Druckfassung auch zur Druckmappe („PDFs zum Ausdrucken“).
@@ -47,12 +50,7 @@ class _AkteSeiteState extends State<AkteSeite> {
       child: Builder(
         builder: (context) {
           final f = MFarben.von(context);
-          final zurueck = MKnopf(
-            text: l.common_back,
-            art: MKnopfArt.zweit,
-            icon: Icons.arrow_back_rounded,
-            onPressed: () => context.go(Routes.start),
-          );
+          final zurueck = MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.start));
           return Scaffold(
             backgroundColor: f.grund,
             body: FutureBuilder<List<AkteInfo>>(
@@ -62,8 +60,6 @@ class _AkteSeiteState extends State<AkteSeite> {
                   return MRahmen(
                     aktionen: [zurueck],
                     child: MBlatt(
-                      art: PapierArt.notiz,
-                      neigung: -0.006,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -84,63 +80,64 @@ class _AkteSeiteState extends State<AkteSeite> {
                 if (index < 0) {
                   return MRahmen(
                     aktionen: [zurueck],
-                    child: MBlatt(
-                      art: PapierArt.notiz,
-                      neigung: 0.005,
-                      child: Text(l.detektei_akte_unbekannt, style: MPapierSchrift.text),
-                    ),
+                    child: MBlatt(child: Text(l.detektei_akte_unbekannt, style: MPapierSchrift.text)),
                   );
                 }
                 final akte = liste[index];
-                return MRahmen(
-                  aktionen: [
-                    zurueck,
-                    if (akte.hat('steckbriefe'))
-                      MKnopf(
-                        text: l.detektei_akte_steckbriefe,
-                        art: MKnopfArt.zweit,
-                        icon: Icons.badge_outlined,
-                        onPressed: () => context.go(Routes.steckbriefeVon(akte.id)),
-                      ),
-                    if (akte.druckbar)
-                      MKnopf(
-                        text: l.detektei_druck_pdfs,
-                        art: MKnopfArt.zweit,
-                        icon: Icons.print_rounded,
-                        ganzeWorte: true,
-                        onPressed: () => context.go(Routes.druckmappeVon(akte.id)),
-                      ),
+                final breit = MRahmen.doppelseite(context);
+                final werkzeuge = [
+                  if (akte.hat('steckbriefe'))
+                    MKnopf(text: l.detektei_akte_steckbriefe, art: MKnopfArt.zweit, icon: Icons.badge_outlined, onPressed: () => context.go(Routes.steckbriefeVon(akte.id))),
+                  if (akte.druckbar)
                     MKnopf(
-                      text: l.detektei_akte_spielen,
-                      icon: Icons.play_arrow_rounded,
-                      onPressed: () => context.go(Routes.abendNeuMit(akte.id)),
+                      text: l.detektei_druck_pdfs,
+                      art: MKnopfArt.zweit,
+                      icon: Icons.print_rounded,
+                      ganzeWorte: true,
+                      onPressed: () => context.go(Routes.druckmappeVon(akte.id)),
                     ),
-                  ],
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: MMass.s8),
-                      _Deckblatt(akte: akte, index: index),
-                      FutureBuilder<AkteAuszug>(
-                        future: _auszug,
-                        builder: (context, snap) {
-                          final a = snap.data;
-                          if (a == null || a.leer) return const SizedBox.shrink();
-                          final lage = a.lage;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (lage != null) ...[const SizedBox(height: MMass.s32), _LageBlatt(akte: akte, lage: lage)],
-                              if (a.personen.isNotEmpty || a.opfer != null) ...[
-                                const SizedBox(height: MMass.s32),
-                                _PersonenBlatt(akte: akte, auszug: a),
-                              ],
-                            ],
-                          );
-                        },
-                      ),
-                      const SizedBox(height: MMass.s16),
+                ];
+                final vorher = breit && werkzeuge.isNotEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 36),
+                        child: _VorbereitenBlatt(akte: akte, knoepfe: werkzeuge),
+                      )
+                    : null;
+                return MKulisse(
+                  bild: breit ? 2 : 1,
+                  offen: breit ? 0.5 : 0.75,
+                  child: MRahmen(
+                    linkeSpalte: breit ? _Deckblatt(akte: akte, index: index) : null,
+                    aktionen: [
+                      zurueck,
+                      MKnopf(text: l.detektei_akte_spielen, icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.abendNeuMit(akte.id))),
                     ],
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Am Handy gleich unter dem Titel: Bei zwanzig Personen läge es sonst weit unten.
+                        if (!breit) ...[const SizedBox(height: MMass.s8), _Deckblatt(akte: akte, index: index), if (werkzeuge.isNotEmpty) _VorbereitenBlatt(akte: akte, knoepfe: werkzeuge, kopf: false)],
+                        FutureBuilder<AkteAuszug>(
+                          future: _auszug,
+                          builder: (context, snap) {
+                            final a = snap.data;
+                            if (a == null || a.leer) return vorher ?? const SizedBox.shrink();
+                            final lage = a.lage;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                if (a.personen.isNotEmpty || a.opfer != null) ...[SizedBox(height: breit ? MMass.s4 : MMass.s32), _PersonenBlatt(auszug: a)],
+                                if (lage != null) ...[const SizedBox(height: 44), _LageBlatt(lage: lage)],
+                                ?vorher,
+                                WahrheitenBlatt(akte: akte.id),
+                                GastgeberZettel(akte: akte.id),
+                              ],
+                            );
+                          },
+                        ),
+                        const SizedBox(height: MMass.s16),
+                      ],
+                    ),
                   ),
                 );
               },
@@ -152,7 +149,8 @@ class _AkteSeiteState extends State<AkteSeite> {
   }
 }
 
-/// Das Deckblatt der Akte in ihrer Mappe.
+/// Der Titel wie auf dem Plakat: Schriftzug, Untertitel, Angaben und das bisherige Ergebnis. Am Handy
+/// stehen die Leute der Akte darüber.
 class _Deckblatt extends StatelessWidget {
   const _Deckblatt({required this.akte, required this.index});
 
@@ -162,83 +160,131 @@ class _Deckblatt extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final stil = AkteStil.fuer(akte.id);
-    final nr = akteNummer(index);
+    final f = MFarben.von(context);
+    final breit = MRahmen.doppelseite(context);
     final stand = context.watch<MetaStore>().akten[akte.id];
-    final geloest = stand != null && stand.enden.any(_geloesteEnden.contains);
-    final stempel = MStempel(
-      text: geloest ? l.verdict_stamp_solid : l.verdict_stamp_unsolved,
-      farbe: geloest ? const Color(0xFF2F6B37) : MRoh.stempelRot,
-      groesse: 20,
-      winkel: -0.16,
-      aufschlagen: true,
-    );
-    final zeichen = Text('$nr/${akteSigel(akte)}', style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise, letterSpacing: 1.2));
-    final kopf = Column(
+    final geloest = akteGeloest(stand);
+    final worte = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(header: true, child: GanzeWorte(akte.titel, style: MPapierSchrift.titel)),
-        if (akte.untertitel.isNotEmpty) ...[
-          const SizedBox(height: MMass.s8),
-          GanzeWorte(akte.untertitel, style: MPapierSchrift.kursiv.copyWith(color: MRoh.tinteLeise)),
-        ],
-        const SizedBox(height: MMass.s16),
-        Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.25)),
-        const SizedBox(height: MMass.s16),
-        AkteMarken(akte: akte),
+        MGanzeWorte('${l.start_akte_nummer(akteNummer(index))}  ·  ${aktenAngaben(l, akte)}', stil: MPapierSchrift.marke.copyWith(color: f.akzentHell)),
+        const SizedBox(height: MMass.s8),
+        MAktentitel(akte: akte.id, titel: akte.titel, groesse: breit ? 76 : 66),
+        const SizedBox(height: MMass.s12),
+        MGanzeWorte(akte.untertitel, stil: MPapierSchrift.erzaehler),
+        const SizedBox(height: MMass.s12),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(geloest ? Icons.check_circle_rounded : Icons.help_outline_rounded, size: 20, color: f.akzentHell),
+            const SizedBox(width: 7),
+            Flexible(
+              child: Text(
+                [
+                  geloest ? l.verdict_stamp_solid : l.verdict_stamp_unsolved,
+                  if (stand != null && stand.gespielt > 0) l.detektei_akte_stand(stand.gespielt, stand.bestPunkte),
+                ].join(', '),
+                style: MPapierSchrift.leise.copyWith(color: f.akzentHell, fontSize: 17),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: MMass.s8),
+        KostprobeKnopf(akte: akte.id),
       ],
     );
+    if (breit) return worte;
     return LayoutBuilder(
-      builder: (context, aussen) => MAktenmappe(
-        reiter: l.case_file_no(nr),
-        farbe: stil.akzent,
-        siegel: akteSigel(akte),
-        // Höchstens zwei Blätter: weitere schöben sich auf breiten Mappen über den Reiter.
-        blaetter: mappenBlaetter(aussen.maxWidth),
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final breit = box.maxWidth >= 520;
-            final foto = Stack(
-              clipBehavior: Clip.none,
-              children: [
-                AkteTatortfoto(akte: akte, seitenverhaeltnis: 3 / 2, neigung: -0.014, klammer: true, breite: breit ? box.maxWidth * 0.48 : null),
-                Positioned(right: 4, bottom: -18, child: IgnorePointer(child: stempel)),
-              ],
-            );
-            if (breit) {
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(padding: const EdgeInsets.only(top: 14), child: foto),
-                  const SizedBox(width: MMass.s24),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [zeichen, const SizedBox(height: MMass.s12), kopf])),
-                ],
-              );
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                zeichen,
-                const SizedBox(height: MMass.s20),
-                foto,
-                const SizedBox(height: MMass.s32),
-                kopf,
-              ],
-            );
-          },
-        ),
-      ),
+      builder: (context, box) {
+        final figuren = math.min(box.maxWidth * 0.72, 380.0);
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: -box.maxWidth * 0.08,
+              right: -box.maxWidth * 0.08,
+              top: 0,
+              height: figuren,
+              child: Plakatfiguren(akte: akte.id),
+            ),
+            Positioned(
+              left: -40,
+              right: -40,
+              top: figuren * 0.5,
+              height: figuren * 0.55,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.9), f.grund.withValues(alpha: 0)],
+                    stops: const [0, 0.88, 1],
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: figuren * 0.8),
+              child: worte,
+            ),
+          ],
+        );
+      },
     );
   }
 }
 
-/// „Die Lage“: ein Formblatt mit Schauplatz, Anlass und Zeitpunkt; die Stimmung
-/// steht als Randnotiz in Füllertinte daneben (am Handy darunter).
-class _LageBlatt extends StatelessWidget {
-  const _LageBlatt({required this.akte, required this.lage});
+/// Was sich vor dem Abend tun lässt, auf der rechten Seite der Doppelseite.
+class _VorbereitenBlatt extends StatelessWidget {
+  const _VorbereitenBlatt({required this.akte, required this.knoepfe, this.kopf = true});
 
   final AkteInfo akte;
+  final bool kopf;
+  final List<Widget> knoepfe;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (kopf) _Kopf(L.of(context).detektei_akte_vorher) else const SizedBox(height: MMass.s16),
+      Wrap(
+        spacing: MMass.s12,
+        runSpacing: MMass.s8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          ...knoepfe,
+          EinladungKnopf(akte: akte.id, titel: akte.titel),
+        ],
+      ),
+    ],
+  );
+}
+
+/// Überschrift eines Abschnitts der Seite.
+class _Kopf extends StatelessWidget {
+  const _Kopf(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: MMass.s12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const MSignalstrich(),
+        const SizedBox(height: MMass.s8),
+        MGanzeWorte(text, stil: MPapierSchrift.titel.copyWith(fontSize: 34)),
+      ],
+    ),
+  );
+}
+
+/// „Die Lage“: die Stimmung groß, daneben Schauplatz, Anlass und Zeitpunkt (am Handy darunter).
+class _LageBlatt extends StatelessWidget {
+  const _LageBlatt({required this.lage});
+
   final AkteLage lage;
 
   @override
@@ -252,43 +298,40 @@ class _LageBlatt extends StatelessWidget {
         if (lage.datum.isNotEmpty) _Feld(name: l.detektei_akte_zeitpunkt, wert: lage.datum),
       ],
     );
-    final notizen = lage.atmosphaere.isEmpty ? null : _Randnotizen(zeilen: lage.atmosphaere);
-    return MBlatt(
-      klammer: true,
-      neigung: -0.005,
-      samen: akteSamen(akte.id) + 1,
-      // Oben Platz für die Büroklammer.
-      padding: const EdgeInsets.fromLTRB(22, 36, 22, 22),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final breit = box.maxWidth >= 520 && notizen != null;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              MBlattKopf(zeile: l.detektei_akte_lage),
-              if (breit)
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(flex: 3, child: felder),
-                    const SizedBox(width: MMass.s20),
-                    Expanded(flex: 2, child: Padding(padding: const EdgeInsets.only(top: 4), child: notizen)),
-                  ],
-                )
-              else ...[
-                felder,
-                if (notizen != null) ...[const SizedBox(height: MMass.s8), notizen],
+    final stimmung = lage.atmosphaere.isEmpty ? null : GanzeWorte(lage.atmosphaere.join(' '), style: MPapierSchrift.erzaehler);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Kopf(l.detektei_akte_lage),
+        LayoutBuilder(
+          builder: (context, box) {
+            if (stimmung == null) return felder;
+            if (box.maxWidth < 640) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  stimmung,
+                  const SizedBox(height: MMass.s16),
+                  felder,
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: stimmung),
+                const SizedBox(width: MMass.s32),
+                Expanded(child: felder),
               ],
-            ],
-          );
-        },
-      ),
+            );
+          },
+        ),
+      ],
     );
   }
 }
 
-/// Formularzeile wie [MFeld] (Feldname in Schreibmaschine, Wert in Lora), die
-/// auch bei großer Schrift kein Wort zerteilt.
+/// Feldname und Wert am Signalstrich; auch bei großer Schrift bleibt jedes Wort ganz.
 class _Feld extends StatelessWidget {
   const _Feld({required this.name, required this.wert});
 
@@ -296,190 +339,82 @@ class _Feld extends StatelessWidget {
   final String wert;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: MMass.s12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            GanzeWorte(name, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise)),
-            const SizedBox(height: 2),
-            GanzeWorte(wert, style: MPapierSchrift.text),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: MMass.s12),
+    padding: const EdgeInsets.only(left: 12),
+    decoration: BoxDecoration(
+      border: Border(left: BorderSide(color: MFarben.von(context).signal, width: 4)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GanzeWorte(name, style: MPapierSchrift.leise),
+        GanzeWorte(wert, style: MPapierSchrift.text),
+      ],
+    ),
+  );
 }
 
-/// Stimmungssätze als handschriftliche Notizen am roten Heftrand.
-class _Randnotizen extends StatelessWidget {
-  const _Randnotizen({required this.zeilen});
-
-  final List<String> zeilen;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: const BoxDecoration(border: Border(left: BorderSide(color: MRoh.linieRot, width: 1.4))),
-        child: Padding(
-          padding: const EdgeInsets.only(left: MMass.s12, top: 2, bottom: 2),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (var i = 0; i < zeilen.length; i++)
-                Padding(
-                  padding: EdgeInsets.only(top: i == 0 ? 0 : MMass.s8),
-                  child: Transform.rotate(
-                    angle: i.isEven ? -0.012 : 0.008,
-                    alignment: Alignment.centerLeft,
-                    child: GanzeWorte(zeilen[i], style: MPapierSchrift.hand.copyWith(fontSize: 20, height: 1.2)),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      );
-}
-
-/// „Personen“: oben das Opfer als verblasster Abzug, darunter die Besetzung als
-/// Fotoabzüge mit Name in Füller und Rolle in Schreibmaschine. Jede Figur sieht
-/// gleich aus; nur die Lage auf dem Blatt wechselt mit der Reihenfolge.
+/// „Personen“: die Besetzung wie im Vorspann, zuerst das Opfer. Jede Figur sieht gleich aus.
 class _PersonenBlatt extends StatelessWidget {
-  const _PersonenBlatt({required this.akte, required this.auszug});
+  const _PersonenBlatt({required this.auszug});
 
-  final AkteInfo akte;
   final AkteAuszug auszug;
-
-  static const _neigungen = [-0.03, 0.022, -0.012, 0.034, -0.024, 0.01];
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final opfer = auszug.opfer;
-    return MBlatt(
-      klebestreifen: true,
-      neigung: 0.004,
-      samen: akteSamen(akte.id) + 2,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          MBlattKopf(zeile: l.abend_start_personen),
-          if (opfer != null) ...[
-            MergeSemantics(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ExcludeSemantics(
-                    child: MFotoabzug(
-                      look: opfer.look ?? const LookDef(),
-                      groesse: 76,
-                      neigung: -0.045,
-                      klammer: true,
-                      gedaempft: true,
-                      akzent: opfer.farbe,
-                    ),
-                  ),
-                  const SizedBox(width: MMass.s20),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: MMass.s8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          GanzeWorte(l.intro_victim, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.stempelRot, letterSpacing: 1)),
-                          const SizedBox(height: 2),
-                          GanzeWorte(opfer.name, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
-                          if (opfer.titel.isNotEmpty) GanzeWorte(opfer.titel, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: MMass.s20),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.2)),
-            const SizedBox(height: MMass.s20),
-          ],
-          LayoutBuilder(
-            builder: (context, box) {
-              const abstand = MMass.s12;
-              final skala = MediaQuery.textScalerOf(context).scale(1);
-              final spalten = ((box.maxWidth + abstand) / (92 * skala.clamp(1.0, 3.0) + abstand)).floor().clamp(1, 6);
-              // Bei großer Schrift: eine Liste mit Foto links, damit Rollen nicht mitten im Wort brechen.
-              if (spalten < 2) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = 0; i < auszug.personen.length; i++)
-                      Padding(
-                        padding: EdgeInsets.only(top: i == 0 ? 0 : MMass.s16),
-                        child: _Person(person: auszug.personen[i], bild: 64, neigung: _neigungen[i % _neigungen.length], zeile: true),
-                      ),
-                  ],
-                );
-              }
-              final breite = (box.maxWidth - abstand * (spalten - 1)) / spalten;
-              final bild = (breite - 22).clamp(56.0, 96.0);
-              return Wrap(
-                spacing: abstand,
-                runSpacing: MMass.s20,
-                children: [
-                  for (var i = 0; i < auszug.personen.length; i++)
-                    SizedBox(
-                      width: breite,
-                      child: _Person(person: auszug.personen[i], bild: bild, neigung: _neigungen[i % _neigungen.length]),
-                    ),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Kopf(l.abend_start_personen),
+        LayoutBuilder(
+          builder: (context, box) {
+            const abstand = 14.0;
+            final skala = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0);
+            final wunsch = (box.maxWidth > 700 ? 168 : 146) * skala;
+            final spalten = ((box.maxWidth + abstand) / (wunsch + abstand)).round().clamp(1, 7);
+            final breite = ((box.maxWidth - abstand * (spalten - 1)) / spalten).floorToDouble();
+            return Wrap(
+              spacing: abstand,
+              runSpacing: MMass.s20,
+              children: [
+                if (opfer != null) _Person(person: opfer, breite: breite, opfer: l.intro_victim),
+                for (final p in auszug.personen) _Person(person: p, breite: breite),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }
 
+/// Eine Figur der Besetzung: großes Bild, Name, Rolle. [opfer] beschriftet das Opfer.
 class _Person extends StatelessWidget {
-  const _Person({required this.person, required this.bild, required this.neigung, this.zeile = false});
+  const _Person({required this.person, required this.breite, this.opfer});
 
   final KartenFigur person;
-  final double bild;
-  final double neigung;
-
-  /// Als Zeile (Foto links, Text rechts) statt als Kachel.
-  final bool zeile;
+  final double breite;
+  final String? opfer;
 
   @override
-  Widget build(BuildContext context) {
-    final foto = ExcludeSemantics(child: MFotoabzug(look: person.look ?? const LookDef(), groesse: bild, neigung: neigung, akzent: person.farbe));
-    final ausrichtung = zeile ? TextAlign.start : TextAlign.center;
-    final name = GanzeWorte(person.name, textAlign: ausrichtung, style: MPapierSchrift.hand.copyWith(fontSize: 20, height: 1.1));
-    final rolle = person.titel.isEmpty
-        ? null
-        : GanzeWorte(person.titel, textAlign: ausrichtung, style: MPapierSchrift.maschine.copyWith(fontSize: 12, height: 1.3, color: MRoh.tinteLeise));
-    if (zeile) {
-      // Foto und Name nebeneinander, die Rolle darunter in voller Breite.
-      return MergeSemantics(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [foto, const SizedBox(width: MMass.s16), Expanded(child: name)],
-            ),
-            if (rolle != null) ...[const SizedBox(height: MMass.s8), rolle],
-          ],
-        ),
-      );
-    }
-    return MergeSemantics(
+  Widget build(BuildContext context) => SizedBox(
+    width: breite,
+    child: MergeSemantics(
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          foto,
+          ExcludeSemantics(
+            child: MFotoabzug(look: person.look ?? const LookDef(), groesse: breite - 16, gedaempft: opfer != null, akzent: person.farbe),
+          ),
           const SizedBox(height: MMass.s8),
-          SizedBox(width: double.infinity, child: name),
-          if (rolle != null) SizedBox(width: double.infinity, child: rolle),
+          if (opfer != null) GanzeWorte(opfer!, style: MPapierSchrift.marke.copyWith(color: MRoh.stempelRot)),
+          GanzeWorte(person.name, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 24, height: 1.1)),
+          if (person.titel.isNotEmpty) GanzeWorte(person.titel, style: MPapierSchrift.leise),
         ],
       ),
-    );
-  }
+    ),
+  );
 }

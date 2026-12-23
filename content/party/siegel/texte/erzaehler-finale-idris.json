@@ -1,0 +1,27 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad idris: finale.idris.<ende> (4) und rueckblende.idris.",
+  "eintraege": [
+    {
+      "id": "finale.idris.ende_meister",
+      "text": "Du klagst Idris an, und es stimmt. Im roten Siegel klebt eine blaue Quaste. Im Krug Nummer sieben steckt die Teedose, gut verpackt in Stroh. Idris legt den König auf dem Schachbrett um. Morgen wollte er mein Dorf verkaufen, sagt er, mit einer Unterschrift. In der roten Teedose liegen drei Zettel. Auf dem ersten steht: „Der Dieb bin ich.“ Der Professor hatte dreiundzwanzig Funde verkauft, um seinen sechzig Arbeitern den Lohn zu zahlen. Morgen wollte er es allen vorlesen. Auf dem zweiten steht ein neuer Vertrag: „Alles bleibt hier. Das Dorf bekommt ein Museum. Der Leiter heißt Idris Mansur. Er weiß noch nichts davon und wird sicher ablehnen.“ Darunter ist nur noch eine Linie frei. Das hatte er morgen unterschreiben wollen. Idris faltet das Blatt so vorsichtig, als wäre es dreitausend Jahre alt. Der dritte Zettel ist für dich: „An unsere neue Grabungshilfe. Ihr Knopf vom Dienstag ist zweitausend Jahre alt. Ich wollte nur, dass Sie weitersieben.“"
+    },
+    {
+      "id": "finale.idris.ende_teilerfolg",
+      "text": "Du klagst Idris an, und es stimmt. Dein letzter Zug ist aber nicht zwingend. Idris gesteht trotzdem, denn er verliert lieber ehrlich. Er wollte meinem Dorf alles nehmen, sagt er. Die Teedose taucht erst auf, als jemand Blumen in den Krug Nummer sieben stellen will. Darin liegt ein Vertrag ohne Unterschrift. Nadia liest ihn, holt ihren Stempel und braucht dafür genau eine Minute. Das Museum steht bis heute."
+    },
+    {
+      "id": "finale.idris.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still wie in der Kammer. Jemand hebt die Hände und findet keine Worte. Am Morgen steigt eine Unschuldige oder ein Unschuldiger auf das Kamel nach Kairo. Idris führt das Kamel selbst bis zum Lagertor. Am Abend stellt er das Schachbrett auf, wie immer. Pip fragt, wo die blaue Quaste geblieben ist. Idris macht einen Zug und antwortet nicht. Er spielt an diesem Abend sehr schlecht."
+    },
+    {
+      "id": "finale.idris.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war der Fluch!“ Ein anderer ruft: „Es war bestimmt der Koch!“ Dabei gibt es hier gar keinen. Um Mitternacht gehen die Lampen aus. Die Akte bleibt offen. Idris kocht im Dunkeln Tee für alle, denn er braucht dafür kein Licht. Er bringt jedem ein Glas und verschüttet keinen Tropfen. Nur bei Pips Glas zittert ihm die Hand. Das hat Pip noch nie gesehen."
+    },
+    {
+      "id": "rueckblende.idris",
+      "text": "Am Mittag findet Idris einen Vertrag. Alle Funde gehen nach Berlin, und darunter steht: „Morgen unterschreibe ich.“ Was der Professor wirklich unterschreiben will, steht dort nicht. Nach dem Essen verschwindet der Silberhammer unter Idris’ Gewand. Um halb zehn kommt der Sturm. Idris braucht kein Licht, er kennt den Weg seit einem Jahr. Die Tür zur Kammer steht offen. Der Professor hat sie vorgestern heimlich aufgemacht, und dahinter war nichts, kein Gold und keine Königin. Seitdem macht er sie jeden Abend auf und wieder zu und weiß nicht, wie er es sagen soll. Um sechs nach halb zehn klingelt im Funkzelt das Feldtelefon, ein einziges Mal. Danach lehnt sich Idris gegen die Tür, bis sie zufällt, und verschließt sie mit roter Masse. Eine Quaste bleibt zurück. Auf dem Schachbrett steht noch immer dieselbe Partie."
+    }
+  ]
+}

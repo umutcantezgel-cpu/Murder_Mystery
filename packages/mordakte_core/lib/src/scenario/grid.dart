@@ -17,6 +17,7 @@ class TileGrid {
   late final List<bool> _blocked;
   late final List<bool> _sightBlocked;
   final Set<Pt> _openDoors = {};
+  final Set<Pt> _gesperrt = {};
 
   TileGrid(this.map)
       : width = map.width,
@@ -75,9 +76,21 @@ class TileGrid {
     }
   }
 
+  /// Türen, die eine Szene im Spiel abschließt, obwohl der Plan sie als
+  /// gewöhnliche Tür kennt. Sie sperren Weg und Sicht.
+  void setGesperrt(Iterable<Pt> tueren) {
+    final changed = {..._gesperrt, ...tueren};
+    _gesperrt
+      ..clear()
+      ..addAll(tueren);
+    for (final p in changed) {
+      if (inBounds(p.x, p.y)) _recompute(p.x, p.y);
+    }
+  }
+
   void _recompute(int x, int y) {
     final c = charAt(x, y);
-    final floorLike = c == TileChar.floor || c == TileChar.door || (c == TileChar.lockedDoor && _openDoors.contains(Pt(x, y)));
+    final floorLike = !_gesperrt.contains(Pt(x, y)) && (c == TileChar.floor || c == TileChar.door || (c == TileChar.lockedDoor && _openDoors.contains(Pt(x, y))));
     final prop = map.propAt[Pt(x, y)];
     _blocked[y * width + x] = !floorLike || (prop != null && prop.spec.blocks);
     _sightBlocked[y * width + x] = !floorLike;

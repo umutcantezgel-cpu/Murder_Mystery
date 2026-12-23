@@ -12,14 +12,21 @@ import '../abend/online/online_halter.dart';
 import '../detektei/akte_seite.dart';
 import '../detektei/detektei_seite.dart';
 import '../detektei/druckmappe_seite.dart';
+import '../detektei/einladung_seite.dart';
+import '../detektei/gastgeber_seite.dart';
 import '../detektei/sammlung_seite.dart';
 import '../detektei/steckbrief_seite.dart';
+import '../detektei/titelbild.dart';
+import '../geraet/schnellstart.dart';
+import '../geraet/weiter_seite.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
+import '../klang/regie.dart';
 import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
 import '../party/skript.dart';
 import '../stil/tokens.dart';
+import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
 import '../ui/screens/collection_screen.dart';
 import '../ui/screens/game_screen.dart';
@@ -43,6 +50,9 @@ abstract final class Routes {
   /// Einstieg der App ohne Parameter.
   static const start = detektei;
 
+  /// Titelbild, mit dem das Spiel am Rechner beginnt.
+  static const titel = '/titel';
+
   /// Rücksprung der klassischen Bildschirme: ebenfalls die Detektei.
   static const hub = detektei;
 
@@ -60,6 +70,16 @@ abstract final class Routes {
   /// Steckbriefe und Charakterübersicht einer Akte (M5), ohne Einrichtung und Fall-Code.
   static const steckbriefe = '/akte/:id/steckbriefe';
   static String steckbriefeVon(String id) => '/akte/$id/steckbriefe';
+  static const ideen = '/akte/:id/ideen';
+  static String ideenVon(String id) => '/akte/$id/ideen';
+
+  /// Fall des Tages; mit `?tag=2027-01-31` ein verpasster Tag.
+  static const tagesfall = '/tagesfall';
+  static String tagesfallVon(String tag) => '/tagesfall?tag=$tag';
+
+  /// Einladungskarte zu einer Akte.
+  static const einladung = '/akte/:id/einladung';
+  static String einladungVon(String id) => '/akte/$id/einladung';
 
   /// Assistent für einen neuen Abend; `?akte=<id>` wählt die Akte vor.
   static const abendNeu = '/abend/neu';
@@ -67,6 +87,9 @@ abstract final class Routes {
 
   /// Der laufende Abend (Schlosskeller-Runden).
   static const abend = '/abend';
+
+  /// Setzt den abgelegten Abend ohne Umweg fort; ohne einen führt sie zum Start.
+  static const weiter = '/weiter';
 
   /// Lobby des Gastgebers eines Online-Abends („Jeder am eigenen Gerät“): Raumcode,
   /// QR-Code, Gäste, Rollen. Ohne geöffneten Raum führt sie in die Detektei zurück.
@@ -141,11 +164,14 @@ Widget _zurueckNach(String ziel, Widget seite) => Builder(
 GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, AbendHalter? abend, OnlineHalter? online}) => GoRouter(
   initialLocation: initialLocation,
   refreshListenable: app,
+  // Unbekannte Adresse (alter Link, Tippfehler im Browser): zur Startseite statt auf die Fehlerseite des Routers.
+  onException: (context, state, router) => router.go(Routes.start),
   redirect: (context, state) {
+    if (AppAdresse.ziel(state.uri) case final ziel?) return ziel;
     final loc = state.matchedLocation;
     if ((loc == Routes.lobby || loc == Routes.game) && app.session == null) return Routes.start;
-    // Ohne laufenden Abend gibt es keine Abendseite (z. B. nach dem Neuladen).
-    if (loc == Routes.abend && abend != null && !abend.laeuft) return Routes.start;
+    // Neu geladen oder vom Handy im Hintergrund beendet: Der abgelegte Abend geht weiter, ohne einen zum Start.
+    if (loc == Routes.abend && abend != null && !abend.laeuft) return Routes.weiter;
     // Die Belohnung gibt es nur direkt nach einem beendeten Abend.
     if (loc == Routes.abendBelohnung && abend != null && abend.abschluss == null) return Routes.start;
     // Lobby und Gastseite gibt es nur mit einer bestehenden Online-Verbindung.
@@ -155,9 +181,13 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
   },
   routes: [
     GoRoute(path: Routes.detektei, pageBuilder: (c, s) => _fade(c, s, const DetekteiSeite())),
+    GoRoute(path: Routes.titel, pageBuilder: (c, s) => _fade(c, s, const TitelbildSeite())),
     GoRoute(
       path: Routes.akte,
-      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, AkteSeite(akteId: s.pathParameters['id'] ?? ''))),
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.start, AkteSeite(akteId: id))));
+      },
     ),
     GoRoute(
       path: Routes.druckmappe,
@@ -172,7 +202,28 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       path: Routes.steckbriefe,
       pageBuilder: (c, s) {
         final id = s.pathParameters['id'] ?? '';
-        return _fade(c, s, _zurueckNach(Routes.akteVon(id), SteckbriefSeite(akteId: id)));
+        return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), SteckbriefSeite(akteId: id))));
+      },
+    ),
+    GoRoute(
+      path: Routes.ideen,
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), GastgeberSeite(akteId: id))));
+      },
+    ),
+    GoRoute(
+      path: Routes.tagesfall,
+      pageBuilder: (c, s) {
+        final tag = s.uri.queryParameters['tag'];
+        return _fade(c, s, _zurueckNach(Routes.detektei, TagesfallSeite(key: ValueKey(tag), tag: tag)));
+      },
+    ),
+    GoRoute(
+      path: Routes.einladung,
+      pageBuilder: (c, s) {
+        final id = s.pathParameters['id'] ?? '';
+        return _fade(c, s, AktenMusik(akte: id, child: EinladungSeite(akteId: id)));
       },
     ),
     GoRoute(
@@ -185,6 +236,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       // Solo und reihum fragt das Verlassen nach (auch die Browser-Zurück-Taste); die Belohnung ist ausgenommen.
       onExit: (c, s) => abend == null ? true : abendVerlassen(c, abend),
     ),
+    GoRoute(path: Routes.weiter, pageBuilder: (c, s) => _fade(c, s, const WeiterSeite())),
     GoRoute(path: Routes.abendLobby, pageBuilder: (c, s) => _fade(c, s, const GastgeberLobbySeite())),
     GoRoute(
       path: Routes.beitreten,

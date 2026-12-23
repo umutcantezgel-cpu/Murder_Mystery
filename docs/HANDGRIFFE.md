@@ -1,0 +1,232 @@
+# Handgriffe
+
+Szenen, in denen man selbst Hand anlegt. Es gibt eine Tür für alle:
+
+```dart
+import 'package:mordakte/handgriffe/handgriff_szene.dart';
+
+HandgriffSzene(szene: szene, daten: daten, onFertig: (e) => …, onZurueck: () => …)
+```
+
+`daten` sind die `PartyDaten` der Akte, nur `tathergang` braucht sie.
+`szene` ist die JSON-Beschreibung, das Feld `handgriff` nennt die Art. `onFertig`
+bekommt ein `HandgriffErgebnis`: `geschafft`, `guete` (3 ohne Hilfe, 2 mit etwas
+Hilfe, 1 mit viel Hilfe) und `gefunden` (Kennungen). Wer abbricht, löst nur
+`onZurueck` aus. Zeitdruck gibt es nicht. Finger, Maus, Tasten und Controller
+gehen überall: Pfeile lenken den Zeiger, Enter oder A drückt (halten zieht),
+Ziffern, Bild auf und ab oder LB und RB wählen ein Werkzeug, T oder Y gibt einen
+Tipp, F oder X drückt den goldenen Knopf, Escape oder B geht zurück.
+
+`auftrag` und `frage` haben auf dem Handy zwei Zeilen, also höchstens etwa 60 Zeichen.
+
+Plätze `x` und `y` sind Hundertstel der freien Fläche, `gross` ist ein Faktor
+(1 ist die übliche Größe), `dreh` sind Grad, Farben sechsstellig ohne `#`.
+Übersetzt werden: `titel`, `auftrag`, `frage`, `ende`, `name`, `text`, `kopf`, `gruss`, `worte`,
+`aussagen`, `notizen` und die Texte in `einwaende`.
+
+Beispiele zum Abschreiben: `test/handgriffe/szenen.dart`. Ansehen:
+`flutter test tool/bild/handgriff_bogen_test.dart` (Bilder in `build/bild/`,
+`GERAET=pc` für quer).
+
+## `nahaufnahme`: eine Stelle absuchen
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende` | Überschrift, ein Satz, Text auf der letzten Karte (darf fehlen) |
+| `grund` | `schreibtisch`, `dielen`, `parkett`, `teppich`, `laeufer`, `erde`, `gras`, `stein`, `pflaster`, `fliesen`, `sand`, `schnee`, `asphalt`, `samt`, `leinen`, `metall`, `papier`, `kork`, `wasser` |
+| `grundfarbe` | andere Farbe für den Grund |
+| `rahmen` | `schublade`, `koffer`, `kiste`, `grube` |
+| `licht` | `dunkel`: man sieht nur im Kegel der Lampe |
+| `belag` | `staub`, `sand`, `asche`, `schnee`, `erde`: muss weggepinselt werden |
+| `funde` | was man findet, siehe unten |
+| `dinge` | was sonst da liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe`; `text` ist eine Bemerkung beim Antippen; `lose: true` lässt sich wegschieben; `ueber: <Kennung>` legt es auf einen Fund |
+| `streu`, `menge` | Kleinkram, der sich von selbst verteilt, nie auf einen Fund |
+| `genug` | so viele Funde reichen (sonst alle nötigen) |
+
+Ein Fund: `id`, `was`, `x`, `y`, `gross`, `dreh`, `farbe`, `name`, `text`,
+`noetig` (sonst ja) und `sicht`: `offen` (sonst), `lupe` (winzig), `lampe` (nur im
+Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeuge
+in der Leiste ergeben sich daraus.
+
+`was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`, `maske`, `buendel`, `tonkassette`, `stimmgabel`, `spinnwebe`, `schatulle`, `brot`, `eis`, `kohle`, `brandrest`, `leuchter`, `torte`, `sicherung`, `sicherung_durch`, `heissluftpistole`, `kuvert`, `siegelring`, `schnupftuch`, `zimtstange`, `scheit`, `splitter`, `topfdeckel`, `stecker`, `farbband`, `pelz`, `sack`, `muellsack`, `buegel`, `karton`, `filmdose`, `filmkamera`, `brautstrauss`, `stiftstummel`, `perueckennadel`, `klebeband`, `fliege`, `pailletten`, `theaterdolch`, `peruecke`, `holzkopf`, `anhaenger`, `kruemel`, `plan`, `eisflaeche`, `socken`, `drahtbaum`, `preisschild`, `einmachglas`, `gartenzwerg`, `wurzel`, `spaten`, `fingerhut`, `angelfliege`, `glocke`, `pflanzschild`, `tomate`, `blumentopf`, `rose`, `giesskanne`, `pokal`, `siegellack`, `siegelmasse`, `farbstrich`, `mondsiegel`, `teedose`, `kamelbild`, `ladenschild`, `stulle`, `schachfigur`, `stroh`, `glasstein`, `quaste`, `radiergummi`, `silberhammer`, `blechdose`, `kartenrolle`, `hutschleife`, `tonkrug`, `dattel`, `eisbecher`, `teeblaetter`, `seidenpapier`.
+
+## `abdruck`: Fingerabdruck sichern und zuordnen
+
+Ziehen stäubt ein, Antippen zieht einen klaren Abdruck ab. Danach liegt er neben
+den Karten der Kartei, beide Lupen zeigen dieselbe Stelle, und man legt sich fest.
+Jede Person hat ihr eigenes Rillenmuster, es folgt aus ihrer Kennung und ist im
+ganzen Spiel gleich. Dieselbe Kennung in zwei Szenen ist also derselbe Finger.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `frage`, `ende` | wie oben; `frage` steht beim Vergleich |
+| `ding` | `trinkglas`, `flasche` (Arznei), `tuerklinke`, `telefon`, `fenster`, `kassette`; auch jeder Gegenstand aus der Liste oben geht |
+| `farbe`, `grund`, `grundfarbe` | Farbe des Gegenstands, Untergrund |
+| `pulver` | `schwarz` oder `weiss`, sonst passend zum Gegenstand |
+| `abdruecke` | `id`, `x`, `y` in Hundertsteln des Gegenstands, `dreh`, `gross`, `person` (Kennung), `name` (steht auf der Folie, etwa „Daumen, linke Seite“), `text` (nach dem Treffer), `anteil` 0.4 bis 1 (wie viel zu sehen ist, sonst 0.75), `verwischt: true` (unbrauchbar), `noetig` |
+| `kartei` | `id`, `name`, `text` (etwa der Beruf). 3 bis 6 Karten sind gut |
+
+Steht `person` nicht in der Kartei, ist „Keine passt“ richtig. `gefunden` meldet die
+`id` jedes zugeordneten Abdrucks. Falsche Karten kosten Güte, sonst nichts.
+
+## `brief`: Zerrissenes zusammenlegen
+
+Schnipsel ziehen, Antippen dreht, Passendes rastet ein. Liegt das Blatt ganz,
+kann man darin noch Stellen suchen lassen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende` | wie oben; `ende` erscheint nach „Weiter“ |
+| `id` | Kennung, die das zusammengelegte Blatt meldet |
+| `text` | der ganze Text, `\n` für neue Zeilen; `kopf` und `gruss` stehen rechts |
+| `schrift` | `hand` (sonst), `maschine`, `telegramm`, `druck` |
+| `format` | `hoch` (sonst), `quer`, `quadrat`, `streifen` |
+| `teile` | 2 bis 24, sonst 9. Auf dem Handy sind 6 bis 12 angenehm |
+| `rand` | `gerissen` (sonst) oder `geschnitten` |
+| `drehen` | `false`: alle Stücke liegen schon richtig herum |
+| `fremd` | 0 bis 6 Schnipsel aus einem anderen Schriftstück |
+| `haelfte` | `links`, `rechts`, `oben`, `unten`: nur diese Hälfte ist da, sauber abgeschnitten |
+| `papier`, `tinte`, `fremdpapier` | Farben |
+| `zier` | Dinge auf dem Blatt: `was`, `x`, `y` in Hundertsteln des Blatts, `gross`, `dreh`, `farbe` |
+| `stellen` | verräterische Stellen: `id`, `worte` (genau so im `text`), `name`, `text`, `noetig` |
+| `frage` | Auftrag beim Lesen, sonst „Welche Stelle verrät etwas? Tippe sie an.“ |
+
+`worte` muss auch in der Übersetzung wörtlich im übersetzten `text` stehen. Eine
+Stelle, die nicht im Text oder auf der fehlenden Hälfte steht, fällt weg.
+
+## `tathergang`: nachstellen, wer wann wo war
+
+Der echte Raum der Akte ist die Bühne. Für jede Uhrzeit zieht man die Figuren an
+ihre Plätze (oder tippt erst die Figur, dann den Platz an). „Abspielen“ lässt sie
+gehen und hält an, sobald etwas nicht stimmen kann. Eine neue Uhrzeit beginnt
+dort, wo die letzte aufhörte. Den Bildausschnitt wählt das Spiel nach den Plätzen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben; `gefunden` meldet die `id` |
+| `figuren` | Kennungen aus dem Kanon, 2 bis 6 |
+| `plaetze` | `id`, `name` (kurz, ein bis zwei Wörter) und `ort` (Kennung eines Orts der Akte) oder `x`, `y` in Kacheln. 3 bis 7, möglichst in ein oder zwei benachbarten Räumen, mindestens drei Kacheln auseinander |
+| `tuer` | Ort, durch den Figuren kommen und gehen, wenn sie nicht im Bild sind |
+| `aussagen` | Sätze der Zeugen, jederzeit nachzulesen. Aus ihnen muss die Lösung folgen |
+| `momente` | 2 bis 5 Augenblicke, siehe unten |
+
+Ein Augenblick: `zeit` (etwa `20:40`), `text` (ein kurzer Satz), `loesung` je Figur:
+ein Platz, eine Liste erlaubter Plätze oder `-` für „nicht hier“. Wer dort fehlt,
+darf überall stehen. `einwaende` je Figur: der Satz, der beim Widerspruch erscheint
+(sonst „20:40: Tilly war woanders.“), er soll begründen und nicht die Lösung
+nennen. `haltung` je Figur: `liegt` oder `geduckt`.
+
+## `dietrich`: ein Schloss knacken
+
+Man sieht ins aufgeschnittene Schloss. Immer nur ein Stift klemmt; den hebt man
+langsam, bis es klickt, und lässt los. Lockere Stifte federn zurück. Zu weit
+gedrückt, fällt der zuletzt gesetzte wieder.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben; aus der `id` folgt, welcher Stift wann klemmt |
+| `stifte` | 3 bis 7, sonst 4 |
+| `schwer` | `leicht`, `mittel` (sonst) oder `schwer`: wie genau man treffen muss |
+| `schloss` | `messing` (sonst), `eisen`, `silber`; oder eine eigene `farbe` |
+| `grund`, `grundfarbe` | die Tür, sonst `dielen` |
+
+## `tresor`: ein Drehrad öffnen
+
+Nach Gehör: langsam drehen, abwechselnd rechts und links herum, bis der
+Papierstreifen laut ausschlägt, dann „Hier“. Zwei dumpfe Stellen täuschen. Oder
+mit `gehoer: false`: Man kennt die Folge aus dem Fall und stellt sie ein, geprüft
+wird erst nach der letzten Zahl.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben |
+| `folge` | die Zahlen (0 bis 99) oder Buchstaben, 2 bis 5 |
+| `buchstaben` | `true`: A bis Z auf dem Rad, etwa für ein Lösungswort. In der Übersetzung bleibt die Folge gleich, das Wort muss dort also auch aufgehen |
+| `marken` | Zahl der Striche, sonst 100 |
+| `gehoer` | `false`: kein Lauschen, die Folge steckt im Fall |
+| `notizen` | Sätze zum Nachlesen, etwa Hinweise auf die Folge |
+| `inhalt` | was drin liegt: `was`, `x`, `y`, `gross`, `dreh`, `farbe` wie bei `nahaufnahme` |
+| `farbe`, `innenfarbe` | Tür und Samt im Innern |
+
+# Szenen zum Hören
+
+Alle drei gehen auch ohne Ton: Was man hört, ist zugleich zu sehen. Die Stimmen
+kommen aus dem Band des Kapitels (`kapitel`, etwa `sendeschluss_03`), `wer` ist
+die Kennung der Person dort. Ohne Aufnahme laufen die Sätze im Lesetempo mit.
+Beispiele: `test/handgriffe/hoer_szenen.dart`, Bilder: `tool/bild/hoer_bogen_test.dart`.
+
+## `tonband`: den Schnitt finden und das fehlende Stück einsetzen
+
+Im Hintergrund der Aufnahme tickt eine Uhr. Wo jemand Band herausgeschnitten
+hat, stolpert sie. Ist die Stelle gefunden, liegen Schnipsel aus dem Papierkorb
+bereit. Nur im richtigen tickt die Uhr sauber weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `kapitel` | Band mit den Stimmen |
+| `saetze` | der Reihe nach: `wer`, `name`, `text`; `schnitt: true`, wenn dahinter etwas fehlt; `knackt: true` für ein harmloses Knacken, das täuscht; `pause` in Sekunden danach |
+| `schnipsel` | `wer`, `name`, `text`; `nach` ist die Nummer des Satzes, hinter den er gehört (ab 0). Ohne `nach` ist er falsch, `warum` sagt dann den Grund. Ohne Schnipsel genügt es, die Schnitte zu finden |
+| `farbe`, `grund`, `grundfarbe` | Gerät und Tisch |
+
+## `klavier`: eine Melodie nachspielen
+
+Es spielt vor, man spielt nach, und jede Runde wird es ein Stück länger. Eine
+stumme Taste kann etwas verbergen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `melodie` | Töne von A3 bis C7 als `D5`, `C#6`, `Bb5`; mit `:2` doppelt so lang |
+| `tempo` | Schläge je Minute, sonst 96 |
+| `teile` | Töne je Runde, etwa `[3, 5, 8]`; sonst von selbst |
+| `schwer` | `leicht` (sonst): alle Tasten leuchten beim Vorspielen; `mittel`: nur die erste neue; `schwer`: keine |
+| `stumm` | Tasten ohne Ton |
+| `versteck` | was unter der stummen Taste liegt: `id`, `was`, `name`, `text`, `farbe` |
+| `instrument` | `klavier` (sonst) oder `spieluhr` |
+
+## `stimmprobe`: eine verstellte Stimme erkennen
+
+Ein mitgeschnittener Anruf, die Stimme zu tief oder zu hoch, dazu Rauschen und
+Brummen. Drei Regler holen sie zurück. Danach vergleicht man sie mit denen, die
+in Frage kommen: Bei derselben Person laufen die Linien über die Naht weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `frage`, `ende`, `id`, `notizen` | wie oben; `frage` steht beim Vergleichen, sonst „Wer ist das am Telefon?“ |
+| `kapitel` | Band mit den Stimmen |
+| `anruf` | `wer` (die echte Person, sie spricht), `name` (was auf dem Zettel steht, etwa „Unbekannt“), `text` |
+| `tempo` | so schnell lief das Band: 0.6 bis 0.8 zu tief, 1.25 bis 1.5 zu hoch, sonst 0.72 |
+| `stoerung` | welche Regler es außer dem Tempo gibt: `["rauschen", "brummen"]`, sonst beide |
+| `personen` | 2 bis 5: `id` (Person des Kapitels), `name`, `text` (ein Satz von ihr), `warum` (warum sie es nicht ist) |
+| `keine` | `true`: „Keine davon“ steht zur Wahl. Kommt von selbst, wenn die Stimme nicht in der Reihe ist |
+| `loesung` | sonst `anruf.wer`; `-` heißt, keine davon stimmt |
+
+## „Selbst nachsehen“: Suchen im Krimiabend
+
+Statt zu würfeln, kann der Tisch eine Suche selbst machen. Die Szenen dafür stehen
+je Akte in `content/handgriffe/<akte>.json`, die Akte steht in `index.json`. Fehlt
+eine Akte oder eine Stelle, bleibt es dort beim Würfeln.
+
+```json
+{"stellen": {"e2_1_ascheneimer": [ {"handgriff": "nahaufnahme", …}, … ]}}
+```
+
+Der Schlüssel ist die Kennung der Wahl (nur Suchen, keine Befragungen). Mehrere
+Szenen laufen nacheinander, zwei reichen. Ohne Tipp gilt es als Erfolg, mit Tipp
+als Teilerfolg; wer gründlich sucht, hat einen Tipp frei. Pech gibt es von Hand nicht.
+
+Was gefunden wird, hängt vom Täter ab. Darum kennen `funde`, `dinge` und ganze
+Szenen zwei Felder mehr:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `fakt` | nur da, wenn dieser Fakt an diesem Abend stimmt |
+| `ohne` | nur da, wenn dieser Fakt (oder keiner aus der Liste) stimmt |
+
+Beide dürfen nur Fakten nennen, die genau diese Wahl aufdeckt: Die Szene zeigt nie
+mehr als die Fundkarte danach. In jedem Pfad braucht jede Szene mindestens einen
+Fund. `test/party_widgets/selbst_suchen_test.dart` prüft das alles. Ansehen:
+`AKTE=<akte> flutter test tool/bild/handarbeit_bogen_test.dart` (mit `NUR=e2_1` nur
+einen Teil, `GERAET=pc` für quer), je Szene einmal mit und einmal ohne das, was
+obenauf liegt.

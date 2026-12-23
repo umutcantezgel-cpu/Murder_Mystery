@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_ganze_worte.dart';
 import 'material.dart';
 import 'zeichen.dart';
 
-/// Ein Blatt Papier auf dem Schreibtisch: das Dokument der Ermittlungsmappe.
+/// Eine Tafel: dunkles Glas über der Kulisse, darauf helle Schrift. Mit [PapierArt.foto] oder
+/// [echt] ein richtiges Blatt Papier (Beweisstück, Abzug, Druck) mit Tinte und Zierde.
 ///
-/// Alles darunter liegt auf hellem Papier ([MFlaeche.papier]): [MFarben.von] und
-/// [MSchrift.von] liefern Tintenfarben, der Standardtext ist Lora in Tinte.
-/// Klammer, Klebestreifen, Reißnagel und Stempel sind Zierde und bleiben für den
-/// Bildschirmleser stumm (außer dem Stempeltext).
+/// Klammer, Klebestreifen, Reißnagel, Knick und Neigung gibt es nur auf echtem Papier; sie
+/// bleiben für den Bildschirmleser stumm.
 class MBlatt extends StatelessWidget {
   const MBlatt({
     super.key,
@@ -31,6 +31,7 @@ class MBlatt extends StatelessWidget {
     this.hervorgehoben = false,
     this.kopfLinie,
     this.linien = true,
+    this.echt = false,
   });
 
   final Widget child;
@@ -77,8 +78,74 @@ class MBlatt extends StatelessWidget {
   /// Blaue Linien auf Karteikarte und Notiz.
   final bool linien;
 
+  /// Echtes, helles Papier statt einer Tafel.
+  final bool echt;
+
+  bool get _papier => echt || art == PapierArt.foto;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => _papier ? _blatt(context) : _tafel(context);
+
+  /// Schrift und Symbole für den Untergrund darunter.
+  Widget _beschriftet(Widget kind) => Builder(
+        builder: (context) => DefaultTextStyle.merge(
+          style: MSchrift.von(context).text,
+          child: IconTheme.merge(data: IconThemeData(color: MFarben.von(context).papier), child: kind),
+        ),
+      );
+
+  Widget _antippbar(BuildContext context, Widget kind) => onTap == null
+      ? kind
+      : Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: MFarben.von(context).akzentSchwach,
+            hoverColor: Colors.white.withValues(alpha: 0.05),
+            focusColor: Colors.transparent,
+            child: kind,
+          ),
+        );
+
+  Widget _tafel(BuildContext context) {
+    final f = MFarben.von(context);
+    Widget inhalt = MFlaeche.dunkel(child: _beschriftet(child));
+    if (aktenzeichen != null) {
+      inhalt = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Align(alignment: Alignment.centerRight, child: Text(aktenzeichen!, style: MRohSchrift.leise.copyWith(fontSize: 14))),
+          const SizedBox(height: 6),
+          inhalt,
+        ],
+      );
+    }
+    final streifen = randFarbe ?? (art == PapierArt.notiz ? f.akzent.withValues(alpha: 0.8) : null);
+    inhalt = Padding(padding: padding.copyWith(left: padding.left + (streifen == null ? 0 : 4)), child: inhalt);
+    if (streifen != null) {
+      inhalt = Stack(children: [Positioned(left: 0, top: 0, bottom: 0, width: 5, child: ColoredBox(color: streifen)), inhalt]);
+    }
+    Widget tafel = MTafelGrund(
+      gewaehlt: hervorgehoben,
+      staerke: art == PapierArt.notiz ? 0.62 : 0.92,
+      ton: art == PapierArt.telegramm ? f.akzent : null,
+      rand: art == PapierArt.telegramm ? f.akzent.withValues(alpha: 0.4) : null,
+      child: ClipRRect(borderRadius: BorderRadius.circular(MMass.r6), child: inhalt),
+    );
+    tafel = _antippbar(context, tafel);
+    if (stempel == null) return tafel;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        tafel,
+        Positioned(top: 6, right: 8, child: MStempel(text: stempel!, farbe: stempelFarbe, groesse: 14)),
+      ],
+    );
+  }
+
+  Widget _blatt(BuildContext context) {
     final f = MFarben.von(context);
     final kopf = art == PapierArt.karteikarte ? (kopfLinie ?? 38.0) : 0.0;
     var innen = padding;
@@ -86,47 +153,26 @@ class MBlatt extends StatelessWidget {
     if (art == PapierArt.notiz && innen.left < 40) innen = innen.copyWith(left: 40);
     if (art == PapierArt.foto) innen = const EdgeInsets.fromLTRB(10, 10, 10, 34);
 
-    Widget inhalt = MFlaeche.papier(
-      child: Builder(
-        builder: (context) {
-          final s = MSchrift.von(context);
-          return DefaultTextStyle.merge(
-            style: s.text,
-            child: IconTheme.merge(data: IconThemeData(color: MFarben.von(context).papier), child: child),
-          );
-        },
-      ),
-    );
+    Widget inhalt = MFlaeche.papier(child: _beschriftet(child));
     if (aktenzeichen != null) {
       inhalt = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: Text(aktenzeichen!, style: MRohSchrift.schreibmaschine.copyWith(fontSize: 12, color: MRoh.tinteLeise)),
-          ),
+          Align(alignment: Alignment.centerRight, child: Text(aktenzeichen!, style: MDruckSchrift.maschine.copyWith(fontSize: 12, color: MDruck.tinteLeise))),
           const SizedBox(height: 6),
           inhalt,
         ],
       );
     }
-
-    final schatten = hervorgehoben
-        ? [BoxShadow(color: Colors.black.withValues(alpha: 0.55), blurRadius: 22, offset: const Offset(0, 10))]
-        : [
-            BoxShadow(color: Colors.black.withValues(alpha: 0.45), blurRadius: 14, offset: const Offset(0, 6)),
-            BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 2, offset: const Offset(0, 1)),
-          ];
-
     Widget blatt = DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(art == PapierArt.foto ? 2 : 3),
-        boxShadow: schatten,
+        borderRadius: BorderRadius.circular(2),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: hervorgehoben ? 24 : 14, offset: const Offset(0, 7))],
         border: hervorgehoben ? Border.all(color: f.akzent, width: 2) : null,
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(art == PapierArt.foto ? 2 : 3),
+        borderRadius: BorderRadius.circular(2),
         child: CustomPaint(
           painter: PapierMaler(art: art, samen: samen, knick: knick, kopf: kopf, zeilenAbstand: linien ? 26 : 100000),
           child: Stack(
@@ -138,13 +184,7 @@ class MBlatt extends StatelessWidget {
         ),
       ),
     );
-    if (onTap != null) {
-      blatt = Material(
-        type: MaterialType.transparency,
-        child: InkWell(onTap: onTap, splashFactory: NoSplash.splashFactory, highlightColor: f.akzentSchwach, child: blatt),
-      );
-    }
-    blatt = RepaintBoundary(child: blatt);
+    blatt = RepaintBoundary(child: _antippbar(context, blatt));
     if (klammer || klebestreifen || reissnagel || stempel != null) {
       blatt = Stack(
         clipBehavior: Clip.none,
@@ -153,7 +193,7 @@ class MBlatt extends StatelessWidget {
           if (klebestreifen) const Positioned(top: -10, left: 0, right: 0, child: Center(child: MKlebestreifen())),
           if (reissnagel) const Positioned(top: -6, left: 0, right: 0, child: Center(child: MReissnagel())),
           if (klammer) const Positioned(top: -14, left: 18, child: MBueroklammer()),
-          if (stempel != null) Positioned(top: 6, right: 8, child: MStempel(text: stempel!, farbe: stempelFarbe, groesse: 13)),
+          if (stempel != null) Positioned(top: 6, right: 8, child: MStempel(text: stempel!, farbe: MDruck.rot, groesse: 13)),
         ],
       );
     }
@@ -161,12 +201,11 @@ class MBlatt extends StatelessWidget {
   }
 }
 
-/// Kopf eines Blatts: Schreibmaschinenzeile (z. B. „Vernehmung“) über einer
-/// Linie, darunter optional ein Titel in Playfair.
+/// Kopf einer Tafel: Marke (z. B. „Vernehmung“), darunter optional ein Titel.
 class MBlattKopf extends StatelessWidget {
   const MBlattKopf({super.key, this.zeile, this.titel, this.unter});
 
-  /// Kleine Schreibmaschinenzeile (Formularkopf), in Originalschreibung.
+  /// Kleine Zeile über dem Titel, in Originalschreibung.
   final String? zeile;
   final String? titel;
   final String? unter;
@@ -180,10 +219,8 @@ class MBlattKopf extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (zeile != null) ...[
-          Text(zeile!, style: s.zwischentitel.copyWith(color: f.akzent)),
-          const SizedBox(height: 4),
-          Container(height: 1, color: f.linieStark),
-          const SizedBox(height: 10),
+          MGanzeWorte(zeile!, stil: s.zwischentitel.copyWith(color: f.akzent)),
+          const SizedBox(height: 6),
         ],
         if (titel != null) MGanzeWorte(titel!, stil: s.ueberschrift, minimum: 15),
         if (unter != null) ...[const SizedBox(height: 4), Text(unter!, style: s.leise)],
@@ -193,7 +230,7 @@ class MBlattKopf extends StatelessWidget {
   }
 }
 
-/// Formularzeile auf einem Blatt: Feldname in Schreibmaschine, Wert in Lora.
+/// Zeile aus Feldname und Wert.
 class MFeld extends StatelessWidget {
   const MFeld({super.key, required this.name, required this.wert, this.kursiv = false});
 
@@ -204,14 +241,13 @@ class MFeld extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = MSchrift.von(context);
-    final f = MFarben.von(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(name, style: s.maschine.copyWith(fontSize: 13, color: f.papierLeise)),
+          Text(name, style: s.leise.copyWith(fontSize: 15)),
           const SizedBox(height: 2),
           MGanzeWorte(wert, stil: kursiv ? s.kursiv : s.text),
         ],

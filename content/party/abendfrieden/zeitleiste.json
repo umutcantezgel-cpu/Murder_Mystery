@@ -1,0 +1,228 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Gemeinsame Zeitleiste vom Nachmittag bis zum Gewitter. Sie ist in allen Pfaden gleich; was in der Ruheprobe je Pfad anders ist, steht in den Beobachtungen mit pfade.",
+  "eintraege": [
+    {
+      "id": "z_farbe",
+      "zeit": "15:30",
+      "ort": "am_pflanztisch",
+      "wer": [
+        "halm",
+        "ruediger"
+      ],
+      "text": "Halm streicht die Mütze seines Gartenzwergs Kasimir frisch rot an. Rüdiger bringt ihm Tomatendünger und sieht dabei zu.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_glaeser",
+      "zeit": "16:30",
+      "ort": "am_vorratsregal",
+      "wer": [
+        "hannes",
+        "hilde"
+      ],
+      "text": "Eine Frau mit Kühltasche holt bei Hannes zwanzig volle Gläser ab. Hilde sieht es vom Korbstuhl aus. Hannes steckt einen Umschlag ein.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_rosen",
+      "zeit": "17:00",
+      "ort": "an_der_rosenreihe",
+      "wer": [
+        "gisela",
+        "walter"
+      ],
+      "text": "Gisela schickt Walter von der hintersten Rosenreihe weg. Er wollte nur gießen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_fingerhut",
+      "zeit": "17:40",
+      "ort": "am_zaehltisch",
+      "wer": [
+        "jutta"
+      ],
+      "text": "Jutta sucht ihren Gummifingerhut und findet ihn am eigenen Daumen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_telefon",
+      "zeit": "18:10",
+      "ort": "am_pflanztisch",
+      "wer": [
+        "halm",
+        "hilde"
+      ],
+      "text": "Halm telefoniert im Gewächshaus. Hilde hört im Vorbeigehen einen Satz: „Nein, das nehme ich auf mich.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_fussball",
+      "zeit": "18:40",
+      "ort": "im_heckengarten",
+      "wer": [
+        "walter"
+      ],
+      "text": "Ein Fußball bringt Walters Hecke zu Fall.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_rede",
+      "zeit": "19:00",
+      "ort": "auf_der_festwiese",
+      "wer": [
+        "alle"
+      ],
+      "text": "Halm hält seine Rede zum Sommerfest, mit Kasimir unter dem Arm. Er sagt: „Morgen mache ich reinen Tisch. Kasimir weiß alles.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_minka",
+      "zeit": "19:40",
+      "ort": "am_buffettisch",
+      "wer": [
+        "hilde"
+      ],
+      "text": "Ein Waschbär holt sich einen Maiskolben vom Buffet.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_pokal",
+      "zeit": "20:15",
+      "ort": "am_pokalschrank",
+      "wer": [
+        "hannes"
+      ],
+      "text": "Hannes holt Salatbesteck aus dem Vereinsheim. Der Goldene Spaten steht noch im Pokalschrank.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_tor",
+      "zeit": "21:30",
+      "ort": "am_vereinstor",
+      "wer": [
+        "halm",
+        "swantje"
+      ],
+      "text": "Halm schließt das Tor ab, wie jeden Abend. Swantje schreibt die Uhrzeit ins Protokoll.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_matte",
+      "zeit": "21:52",
+      "ort": "an_der_haengematte",
+      "wer": [
+        "ruediger",
+        "tarek"
+      ],
+      "text": "Rüdiger legt sich in seine Hängematte. Tarek setzt sich zu seinen Bienenkästen daneben.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_bank",
+      "zeit": "21:54",
+      "ort": "auf_der_rosenbank",
+      "wer": [
+        "gisela",
+        "walter"
+      ],
+      "text": "Gisela setzt sich mit ihrem Strickzeug auf die Rosenbank. Walter sitzt auf der anderen Seite der Hecke.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_kasse",
+      "zeit": "21:55",
+      "ort": "am_zaehltisch",
+      "wer": [
+        "jutta",
+        "swantje"
+      ],
+      "text": "Jutta leert im Vereinsheim die Festkasse auf den Tisch. Swantje sitzt am Fenster und schreibt.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_suppe",
+      "zeit": "21:56",
+      "ort": "am_suppentopf",
+      "wer": [
+        "hannes",
+        "hilde"
+      ],
+      "text": "Hannes stellt sich an den Suppentopf. Hilde setzt sich in den Korbstuhl daneben.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_ruhe",
+      "zeit": "22:00",
+      "ort": "am_messgeraet",
+      "wer": [
+        "alle"
+      ],
+      "text": "Die Ruheprobe beginnt. Zehn Minuten lang bleibt jeder auf seinem Platz und macht keinen Laut. Halm sitzt allein im Gewächshaus.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_zacken",
+      "zeit": "22:04",
+      "ort": "am_messgeraet",
+      "wer": [
+        "swantje"
+      ],
+      "text": "Das Messgerät auf der Festwiese zeichnet einen einzigen Zacken auf den Papierstreifen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_glocke",
+      "zeit": "22:10",
+      "ort": "am_pflanztisch",
+      "wer": [
+        "alle"
+      ],
+      "text": "Jetzt müsste Halm die Glocke läuten. Es bleibt still, und niemand traut sich, etwas zu sagen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_fund",
+      "zeit": "22:14",
+      "ort": "vor_dem_gewaechshaus",
+      "wer": [
+        "gisela"
+      ],
+      "text": "Gisela klopft am Gewächshaus und macht die Tür auf. Halm ist tot. Der Platz neben ihm ist leer, denn Kasimir ist weg.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_gewitter",
+      "zeit": "22:20",
+      "ort": "auf_der_festwiese",
+      "wer": [
+        "alle"
+      ],
+      "text": "Das Gewitter bricht los. In wenigen Minuten steht die Unterführung unter Wasser.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_retten",
+      "zeit": "22:25",
+      "ort": "im_schuppen_mitte",
+      "wer": [
+        "jutta",
+        "ruediger",
+        "gisela",
+        "hannes"
+      ],
+      "text": "Alle retten etwas vor dem Regen. Jutta und Rüdiger tragen Stühle in den Geräteschuppen. Gisela deckt ihre Rosen ab, Hannes seinen Lehmofen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_anruf",
+      "zeit": "22:35",
+      "ort": "am_schreibtisch_swantje",
+      "wer": [
+        "alle"
+      ],
+      "text": "Die Polizei ruft an. Durch die Unterführung kommt vor dem Morgen niemand.",
+      "pfade": "alle"
+    }
+  ]
+}

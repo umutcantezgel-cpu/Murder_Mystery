@@ -9,6 +9,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../game/game_view.dart';
 import '../game/mordakte_game.dart';
 import '../game/szenen_erweiterung.dart';
+import '../l10n/sprache.dart';
 import '../session/game_session.dart';
 import 'daten.dart';
 
@@ -35,8 +36,9 @@ class EbenenVorschau implements GameSession, SzenenErweiterung, SzenenEbenen {
   }
 
   /// Lädt Kanon, Vorlage, `welt.json` und die Langfassung aus den Assets.
-  static Future<EbenenVorschau> laden(AssetBundle bundle,
+  static Future<EbenenVorschau> laden(AssetBundle buendel,
       {String fall = 'schlosskeller', String ebene = kellerEbene, WeltLage? lage, (double, double)? at}) async {
+    final bundle = inhalte(buendel);
     final daten = await PartyDaten.laden(bundle, fall: fall);
     final weltJson = jsonDecode(await bundle.loadString('content/welt/$fall/welt.json')) as Map<String, Object?>;
     final lang = jsonDecode(await bundle.loadString('content/welt/$fall/${weltJson['langfassung']}')) as Map<String, Object?>;

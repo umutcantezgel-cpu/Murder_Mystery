@@ -1,0 +1,175 @@
+{
+  "format": "geruechte/1",
+  "akte": "blue_palm",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde eine Zeile, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "viv",
+      "runde": 1,
+      "zeilen": [
+        "Donner klingt wie sehr später Applaus."
+      ]
+    },
+    {
+      "figur": "viv",
+      "runde": 2,
+      "zeilen": [
+        "Mit Pommes ist alles halb so schlimm."
+      ]
+    },
+    {
+      "figur": "viv",
+      "runde": 3,
+      "zeilen": [
+        "Morgen schlafe ich bis zum Mittagessen."
+      ]
+    },
+    {
+      "figur": "dale",
+      "runde": 1,
+      "zeilen": [
+        "In Texas sind sogar die Pfützen größer."
+      ]
+    },
+    {
+      "figur": "dale",
+      "runde": 2,
+      "zeilen": [
+        "Mint steht wirklich jedem Menschen."
+      ]
+    },
+    {
+      "figur": "dale",
+      "runde": 3,
+      "zeilen": [
+        "Mein Bruder züchtet übrigens Gürteltiere."
+      ]
+    },
+    {
+      "figur": "sol",
+      "runde": 1,
+      "zeilen": [
+        "Kaffee hilft auch gegen schlechtes Wetter."
+      ]
+    },
+    {
+      "figur": "sol",
+      "runde": 2,
+      "zeilen": [
+        "In Havanna tanzt man bei solchem Regen."
+      ]
+    },
+    {
+      "figur": "sol",
+      "runde": 3,
+      "zeilen": [
+        "Morgen gibt es Pancakes für alle."
+      ]
+    },
+    {
+      "figur": "frank",
+      "runde": 1,
+      "zeilen": [
+        "Möwen wissen immer zuerst Bescheid."
+      ]
+    },
+    {
+      "figur": "frank",
+      "runde": 2,
+      "zeilen": [
+        "Große Städte sind mir viel zu laut."
+      ]
+    },
+    {
+      "figur": "frank",
+      "runde": 3,
+      "zeilen": [
+        "Irgendwann kaufe ich mir ein Ruderboot."
+      ]
+    },
+    {
+      "figur": "toby",
+      "runde": 1,
+      "zeilen": [
+        "Donner ist fast immer in Dur."
+      ]
+    },
+    {
+      "figur": "toby",
+      "runde": 2,
+      "zeilen": [
+        "Meine Mutter mag leider nur Walzer."
+      ]
+    },
+    {
+      "figur": "toby",
+      "runde": 3,
+      "zeilen": [
+        "Eidechsen haben überhaupt kein Taktgefühl."
+      ]
+    },
+    {
+      "figur": "marcy",
+      "runde": 1,
+      "zeilen": [
+        "Über das Wetter reden wirklich alle gern."
+      ]
+    },
+    {
+      "figur": "marcy",
+      "runde": 2,
+      "zeilen": [
+        "Erdbeeren aus Florida sind die besten."
+      ]
+    },
+    {
+      "figur": "marcy",
+      "runde": 3,
+      "zeilen": [
+        "Morgen frage ich nur noch Pelikane."
+      ]
+    },
+    {
+      "figur": "gus",
+      "runde": 1,
+      "zeilen": [
+        "In Griechenland regnet es viel höflicher."
+      ]
+    },
+    {
+      "figur": "gus",
+      "runde": 2,
+      "zeilen": [
+        "Feuchtes Holz singt, wenn man zuhört."
+      ]
+    },
+    {
+      "figur": "gus",
+      "runde": 3,
+      "zeilen": [
+        "Meine Mutter macht den besten Schafskäse."
+      ]
+    },
+    {
+      "figur": "dottie",
+      "runde": 1,
+      "zeilen": [
+        "Zitronenduft beruhigt wirklich jeden Menschen."
+      ]
+    },
+    {
+      "figur": "dottie",
+      "runde": 2,
+      "zeilen": [
+        "Sand findet man hier noch im Dezember."
+      ]
+    },
+    {
+      "figur": "dottie",
+      "runde": 3,
+      "zeilen": [
+        "Morgen scheint bestimmt wieder die Sonne."
+      ]
+    }
+  ]
+}

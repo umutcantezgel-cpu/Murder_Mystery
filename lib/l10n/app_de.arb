@@ -73,8 +73,11 @@
   "party_solo_fortschritt": "Gespräch {nr} von {gesamt}",
   "party_solo_gehoert": "Gehört – nächstes Gespräch",
   "party_solo_vorheriges": "Vorheriges Gespräch",
+  "party_solo_fortschritt_mehrere": "Gespräche {von} bis {bis} von {gesamt}",
+  "party_solo_gehoert_mehrere": "Gehört – nächste Gespräche",
+  "party_solo_vorherige": "Vorherige Gespräche",
   "party_solo_fertig": "Alle Aussagen gehört. Jetzt entscheidest du auf der Karte.",
-  "party_solo_gruppenwahl": "Die Bots haben verdeckt gewählt. Sie kooperieren mit 70 % Wahrscheinlichkeit. Nur die Täterrolle kann mit ihrer Wahl sabotieren; Stimmen und Hinweisqualität bleiben geheim.",
+  "party_solo_gruppenwahl": "Die Gäste haben heimlich entschieden, ob sie dir helfen. Nur wer es war, kann dir dabei schaden. Wer was gewählt hat, erfährst du nicht.",
   "party_solo_gast": "Diese Figur wird vom Spiel übernommen.",
   "party_solo_npc": "Gast ohne Stimmrolle",
   "party_solo_notizen": "Gehörte Gespräche",
@@ -781,6 +784,14 @@
   },
   "clue_unknown": "Ein unleserlicher Zettel.",
   "dialogue_topics": "Befragen",
+  "ziel_durchsuchen": "Durchsuchen",
+  "ziel_analysieren": "Analysieren",
+  "ziel_verstecken": "Verstecken",
+  "ziel_rauskommen": "Rauskommen",
+  "ziel_untersuchen": "Untersuchen",
+  "ziel_spur": "Spur untersuchen",
+  "ziel_aufheben": "Aufheben",
+  "ziel_wiederbeleben": "Wiederbeleben",
   "topic_alibi": "Wo waren Sie zur Tatzeit?",
   "topic_victim": "Was wissen Sie über das Opfer?",
   "topic_observation": "Ist Ihnen etwas aufgefallen?",
@@ -964,6 +975,26 @@
   "stat_revives": "Rettungen",
   "stat_combos": "Kombinationen",
   "stat_best_streak": "Beste Serie",
+  "stat_abende": "Abende",
+  "stat_akten": "Akten",
+  "stat_enden": "Enden",
+  "stat_karten": "Karten",
+  "ach_geloest3": "Drei Treffer",
+  "ach_geloest3_desc": "Überführe an drei Abenden die richtige Person.",
+  "ach_justizirrtum": "Auch Kommissare irren",
+  "ach_justizirrtum_desc": "Klage die falsche Person an.",
+  "ach_abstecher": "Umwege lohnen sich",
+  "ach_abstecher_desc": "Bring von einem Abstecher etwas mit.",
+  "ach_solo": "Einzelgänger",
+  "ach_solo_desc": "Schließe einen Abend ganz allein ab.",
+  "ach_lang": "Lange Nacht",
+  "ach_lang_desc": "Spiele einen langen Abend bis zum Schluss.",
+  "ach_alle_enden": "Jedes Ende einmal",
+  "ach_alle_enden_desc": "Erreiche in einer Akte alle vier Enden.",
+  "ach_karten25": "Dickes Sammelalbum",
+  "ach_karten25_desc": "Sammle 25 verschiedene Karten.",
+  "ach_abende10": "Stammkundschaft",
+  "ach_abende10_desc": "Schließe zehn Abende ab.",
   "ach_first_case": "Erste Akte",
   "ach_first_case_desc": "Schließe deinen ersten Fall ab.",
   "ach_perfect": "Lückenlos",
@@ -975,7 +1006,7 @@
   "ach_secret": "Das Geheimnis",
   "ach_secret_desc": "Entdecke ein geheimes Ende.",
   "ach_all_scenarios": "Alle Akten geschlossen",
-  "ach_all_scenarios_desc": "Löse jedes Szenario mindestens einmal.",
+  "ach_all_scenarios_desc": "Löse jede Akte mindestens einmal.",
   "ach_streak5": "Stammgast im Präsidium",
   "ach_streak5_desc": "Ermittle fünf Tage in Folge.",
   "ach_ghost_helper": "Stimme aus dem Jenseits",
@@ -1119,6 +1150,147 @@
   },
   "detektei_neuer_abend": "Neuer Abend",
   "detektei_beitreten": "Beitreten",
+  "recht_titel": "Datenschutz und Impressum",
+  "@recht_titel": {
+    "description": "Titel der Seite mit Datenschutz, Impressum und Lizenzen; auch der Knopf dorthin im Profil"
+  },
+  "recht_lizenzen": "Lizenzen",
+  "@recht_lizenzen": {
+    "description": "Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen"
+  },
+  "app_oeffnen": "In der App öffnen",
+  "@app_oeffnen": {
+    "description": "Beitreten im Browser am Handy: Knopf, der denselben Raum in der installierten App öffnet"
+  },
+  "app_oeffnen_frage": "Mordakte ist schon auf diesem Gerät?",
+  "@app_oeffnen_frage": {
+    "description": "Beitreten im Browser am Handy: Frage über dem Knopf „In der App öffnen“"
+  },
+  "sprung_mitspielen": "Mitspielen",
+  "@sprung_mitspielen": {
+    "description": "Menü am App-Symbol: einem Online-Abend beitreten, höchstens 12 Zeichen"
+  },
+  "sprung_mitspielen_dazu": "Mit Raumcode beitreten",
+  "@sprung_mitspielen_dazu": {
+    "description": "Menü am App-Symbol: Zeile unter „Mitspielen“"
+  },
+  "umzug_titel": "Spielstand übertragen",
+  "@umzug_titel": {
+    "description": "Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin"
+  },
+  "umzug_senden_titel": "Von diesem Gerät mitnehmen",
+  "umzug_senden_hinweis": "Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.",
+  "umzug_senden_knopf": "Code zeigen",
+  "umzug_holen_titel": "Auf dieses Gerät holen",
+  "umzug_holen_hinweis": "Das andere Gerät zeigt einen Code. Tippe ihn hier ein.",
+  "umzug_holen_knopf": "Code eingeben",
+  "umzug_vorher_titel": "Vorheriger Spielstand",
+  "umzug_vorher_knopf": "Zurückholen",
+  "umzug_info": "{name}, {rang}, {abende, plural, =0{noch kein Abend} =1{1 Abend} other{{abende} Abende}}",
+  "@umzug_info": {
+    "description": "Kurzfassung eines Spielstands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "rang": {
+        "type": "String"
+      },
+      "abende": {
+        "type": "int"
+      }
+    }
+  },
+  "umzug_ohne_name": "Ohne Namen",
+  "umzug_verbinde": "Verbindung wird aufgebaut",
+  "umzug_code_zeigen": "Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.",
+  "umzug_code_wartet": "Diese Seite wartet, bis sich das andere Gerät meldet.",
+  "umzug_zahl_frage": "Zeigt das andere Gerät dieselbe Zahl?",
+  "umzug_zahl_hinweis": "Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.",
+  "umzug_zahl_stimmt": "Ja, senden",
+  "umzug_zahl_falsch": "Andere Zahl",
+  "umzug_sendet": "Der Spielstand wird gesendet",
+  "umzug_gesendet_titel": "Angekommen",
+  "umzug_gesendet": "Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.",
+  "umzug_code_eingeben": "Welchen Code zeigt das andere Gerät?",
+  "umzug_code_los": "Verbinden",
+  "umzug_zahl_zeigen": "Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.",
+  "umzug_holt": "Der Spielstand kommt an",
+  "umzug_angekommen": "Dieser Spielstand ist da",
+  "umzug_ersetzt": "Er ersetzt den Spielstand auf diesem Gerät: {stand}. Du kannst ihn auf dieser Seite wieder zurückholen.",
+  "@umzug_ersetzt": {
+    "description": "Warnung vor dem Übernehmen; stand ist umzug_info",
+    "placeholders": {
+      "stand": {
+        "type": "String"
+      }
+    }
+  },
+  "umzug_uebernehmen": "Übernehmen",
+  "umzug_uebernommen_titel": "Übernommen",
+  "umzug_uebernommen": "Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.",
+  "umzug_fertig": "Fertig",
+  "umzug_kein_netz": "Keine Verbindung. Prüfe das Internet und versuche es noch einmal.",
+  "umzug_niemand": "Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.",
+  "umzug_code_falsch": "Diesen Code gibt es nicht. Er hat sechs Zeichen.",
+  "umzug_abgebrochen": "Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.",
+  "umzug_unlesbar": "Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.",
+  "stimmen_titel": "Stimmen der Geschichte",
+  "@stimmen_titel": {
+    "description": "Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden"
+  },
+  "stimmen_hinweis": "Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.",
+  "stimmen_von_selbst": "Stimmen von selbst laden",
+  "@stimmen_von_selbst": {
+    "description": "Schalter in der Karte „Stimmen der Geschichte“"
+  },
+  "stimmen_stand": "{da} von {gesamt} MB geladen",
+  "@stimmen_stand": {
+    "description": "Wie viel von den Stimmen auf dem Gerät liegt",
+    "placeholders": {
+      "da": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "gesamt": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "stimmen_laeuft": "Stimmen werden geladen: {da} von {gesamt} MB",
+  "@stimmen_laeuft": {
+    "description": "Zeile beim Öffnen eines Kapitels, solange seine Stimmen laden",
+    "placeholders": {
+      "da": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "gesamt": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "stimmen_fehlen": "Die Stimmen dazu sind noch nicht auf dem Gerät.",
+  "stimmen_kein_netz": "Gerade kein Netz. Die App versucht es gleich wieder.",
+  "stimmen_kein_platz": "Auf dem Gerät ist kein Platz mehr für die Stimmen.",
+  "stimmen_laden": "Laden",
+  "stimmen_alle_laden": "Alle laden",
+  "stimmen_anhalten": "Anhalten",
+  "stimmen_loeschen": "Vom Gerät löschen",
   "detektei_beitreten_hinweis": "Mit Raumcode oder QR-Code einem Abend beitreten.",
   "detektei_bald": "bald",
   "detektei_kampagne": "Kampagne",
@@ -1136,6 +1308,8 @@
   },
   "detektei_ton_spuk": "Spuk",
   "detektei_ton_noir": "Noir",
+  "detektei_ton_humor": "Humor",
+  "detektei_ton_abenteuer": "Abenteuer",
   "detektei_sammlung": "Sammlung",
   "detektei_sammlung_hinweis": "Die Karten der Figuren",
   "detektei_profil": "Profil",
@@ -1197,9 +1371,18 @@
   "@detektei_druck_detektiv_w": {
     "description": "Druckmappe (Kammerspiel), Einstellungen: Ankreuzfeld"
   },
-  "detektei_druck_keine": "Zu dieser Akte gibt es keine Druckmappe.",
-  "@detektei_druck_keine": {
-    "description": "Druckmappe einer Akte ohne Kammerspiel (nur über eine eingetippte Adresse erreichbar)"
+  "detektei_druck_inhalt": "Das liegt in der Mappe",
+  "@detektei_druck_inhalt": {
+    "description": "Überschrift über den kleinen Blättern, die am PC zeigen, was gedruckt wird"
+  },
+  "detektei_druck_hefte": "{anzahl, plural, one{1 Heft} other{{anzahl} Hefte}}",
+  "@detektei_druck_hefte": {
+    "description": "Zahl der Rollenhefte oder Zusatzhefte auf dem kleinen Blatt",
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
   },
   "abend_schritt": "Schritt {n} von {gesamt}",
   "@abend_schritt": {
@@ -1225,7 +1408,7 @@
   "abend_spielweise_reihum": "Ein Gerät reihum",
   "abend_spielweise_reihum_text": "Ein Gerät geht am Tisch von Hand zu Hand. Jede Person liest ihre Rolle verdeckt.",
   "abend_spielweise_eigene": "Jeder am eigenen Gerät",
-  "abend_spielweise_eigene_text": "Jede Person spielt mit ihrem eigenen Handy. Ihr verbindet euch über einen Raumcode.",
+  "abend_spielweise_eigene_text": "Jede Person spielt an ihrem eigenen Gerät. Ihr verbindet euch über einen Raumcode.",
   "abend_spielweise_eigene_bald": "Kommt bald: Online-Abende mit Raumcode.",
   "abend_einstellungen_titel": "Einstellungen für den Abend",
   "abend_laedt": "Die Akte wird vorbereitet …",
@@ -1239,6 +1422,22 @@
   "abend_start_personen": "Personen",
   "abend_start_dauer": "Rundendauer",
   "abend_start": "Abend beginnen",
+  "abend_pause": "Pause",
+  "@abend_pause": {
+    "description": "Knopf in der Leiste über dem Abend und Titel der Pausenkarte"
+  },
+  "abend_pause_text": "Der Abend ist gespeichert. Ihr könnt jederzeit aufhören und später genau hier weiterspielen.",
+  "@abend_pause_text": {
+    "description": "Pausenkarte, reihum an einem Gerät"
+  },
+  "abend_pause_text_solo": "Der Abend ist gespeichert. Du kannst jederzeit aufhören und später genau hier weiterspielen.",
+  "@abend_pause_text_solo": {
+    "description": "Pausenkarte, Solo-Abend"
+  },
+  "abend_pause_verlassen": "Später weiterspielen",
+  "@abend_pause_verlassen": {
+    "description": "Knopf der Pausenkarte: zurück zur Detektei, der Abend bleibt gespeichert"
+  },
   "abend_abbrechen": "Abend abbrechen",
   "abend_abbrechen_titel": "Abend abbrechen?",
   "abend_abbrechen_text": "Der Abend endet hier, es gibt keine Belohnung. Er lässt sich danach nicht fortsetzen.",
@@ -1599,6 +1798,15 @@
       }
     }
   },
+  "abend_belohnung_erfolge": "Neue Erfolge",
+  "abend_belohnung_garderobe": "Neu im Profil: {sachen}",
+  "@abend_belohnung_garderobe": {
+    "placeholders": {
+      "sachen": {
+        "type": "String"
+      }
+    }
+  },
   "abend_belohnung_bereits": "Dieser Abend ist schon verbucht.",
   "abend_belohnung_laedt": "Die Belohnung wird gezählt …",
   "abend_belohnung_fehler": "Die Belohnung konnte nicht verbucht werden.",
@@ -1623,13 +1831,13 @@
   "abend_belohnung_ansehen": "Belohnung ansehen",
   "online_einstellungen_hinweis": "Wie viele Rollen es gibt, legst du gleich in der Lobby fest. Freie Rollen übernehmen Bots.",
   "online_raum_oeffnen": "Raum öffnen",
-  "online_start_hinweis": "Beim Öffnen verbindet sich dein Gerät mit dem Relais. Danach treten die anderen mit dem Raumcode bei.",
+  "online_start_hinweis": "Beim Öffnen verbindet sich dein Gerät mit dem Spielserver. Danach treten die anderen mit dem Raumcode bei.",
   "online_oeffnen_fehler": "Der Raum konnte nicht angelegt werden.",
   "online_lobby_marke": "Jeder am eigenen Gerät",
   "online_lobby_titel": "Lobby",
   "online_lobby_untertitel": "Die anderen treten mit dem Raumcode bei. Sind alle bereit, startest du den Abend.",
   "online_lobby_verbinde": "Raum wird geöffnet …",
-  "online_lobby_fehler": "Das Relais ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.",
+  "online_lobby_fehler": "Der Spielserver ist gerade nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.",
   "online_abend_starten": "Abend starten",
   "online_code_titel": "Raumcode",
   "online_code_semantik": "Raumcode {code}",
@@ -1642,13 +1850,39 @@
   },
   "online_code_kopieren": "Code kopieren",
   "online_link_kopieren": "Link kopieren",
+  "online_einladung_teilen": "Einladung teilen",
+  "@online_einladung_teilen": {
+    "description": "Knopf neben dem Raumcode am Handy: öffnet das Teilen des Systems"
+  },
+  "online_einladung_betreff": "Einladung zum Krimi-Abend",
+  "online_einladung_text": "Komm zu unserem Krimi-Abend! Öffne den Link, dann bist du dabei. Du musst nichts installieren.\n{link}\nRaumcode: {code}",
+  "@online_einladung_text": {
+    "description": "Nachricht, die der Gastgeber verschickt",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "online_kopiert": "Kopiert",
   "online_qr_semantik": "QR-Code zum Beitreten",
   "online_qr_hinweis": "Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.",
+  "online_qr_hinweis_web": "Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.",
   "online_tisch_titel": "Am Tisch",
   "online_tisch_leer": "Noch ist niemand beigetreten.",
   "online_spielleitung": "Gastgeber",
   "online_bereit": "Bereit",
+  "online_bereit_stand": "{bereit} von {alle} bereit",
+  "@online_bereit_stand": {
+    "description": "Lobby: wie viele Gäste „Bereit“ getippt haben.",
+    "placeholders": {
+      "bereit": {"type": "int"},
+      "alle": {"type": "int"}
+    }
+  },
   "online_nicht_bereit": "Nicht bereit",
   "online_getrennt": "Getrennt",
   "online_verbunden": "Verbunden",
@@ -1749,8 +1983,8 @@
   "online_fehler_schon_gewaehlt": "Du hast schon gewählt.",
   "online_fehler_keine_antwort": "Keine Antwort vom Gastgeber. Versuche es noch einmal.",
   "online_fehler_allgemein": "Das hat nicht geklappt. Versuche es noch einmal.",
-  "online_fehler_code": "Der Raumcode ist nicht gültig. Er hat sechs Zeichen.",
-  "online_fehler_relay": "Das Relais ist nicht erreichbar. Prüfe deine Internetverbindung.",
+  "online_fehler_code": "Diesen Raumcode gibt es nicht. Er hat sechs Zeichen, nie ein B, G, I, O, Q, S oder Z und nur die Ziffern 3, 4, 7 und 9.",
+  "online_fehler_relay": "Der Spielserver ist gerade nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.",
   "online_fehler_kein_raum": "Es gibt keinen Raum mit diesem Code, oder der Gastgeber ist nicht online.",
   "online_fehler_zeit": "Keine Antwort in der Zeit. Versuche es noch einmal.",
   "online_fehler_voll": "Der Raum ist voll.",
@@ -1792,8 +2026,8 @@
   "online_status_pausiert": "Gastgeber getrennt – Abend pausiert",
   "online_status_geschlossen": "Der Abend wurde beendet.",
   "online_status_getrennt": "Keine Verbindung – prüfe dein Internet. Dein Platz bleibt reserviert.",
-  "online_lobby_getrennt": "Die Verbindung zum Relais ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.",
-  "online_leiste_getrennt": "Relais getrennt – Gäste erfahren gerade nichts",
+  "online_lobby_getrennt": "Die Verbindung zum Spielserver ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.",
+  "online_leiste_getrennt": "Verbindung weg: Gäste erfahren gerade nichts",
   "online_zur_detektei": "Zur Detektei",
   "online_gast_marke": "Raum {code}",
   "@online_gast_marke": {
@@ -1815,6 +2049,8 @@
   "online_dossier_tarnung": "Meine Tarngeschichte",
   "online_dossier_tatwissen": "Was wirklich geschah",
   "online_dossier_besetzung": "Besetzung",
+  "online_dossier_aufdecken": "Aufdecken",
+  "online_dossier_zudecken": "Wieder zudecken",
   "online_dossier_stempel": "Geheim",
   "online_gelesen_knopf": "Gelesen",
   "online_gelesen_warten": "Du hast deine Rolle gelesen. Es geht weiter, sobald alle gelesen haben.",
@@ -1982,6 +2218,18 @@
   "online_aufloesung_punkte": "Richtige Entscheidungen",
   "online_aufloesung_ende": "Ende",
   "online_aufloesung_code": "Fall-Code",
+  "online_musik_an": "Musik hier abspielen",
+  "@online_musik_an": {
+    "description": "Gast im Online-Abend: Knopf, der die Musik des Abends auch auf dem eigenen Gerät spielt"
+  },
+  "online_musik_aus": "Musik hier ausschalten",
+  "@online_musik_aus": {
+    "description": "Gast im Online-Abend: Knopf, der die Musik auf dem eigenen Gerät wieder ausschaltet"
+  },
+  "online_musik_hinweis": "Die Musik läuft jetzt auch hier. Sitzt ihr am selben Tisch, schaltet sie besser wieder aus.",
+  "@online_musik_hinweis": {
+    "description": "Gast im Online-Abend: Meldung nach dem Einschalten der Musik auf dem eigenen Gerät"
+  },
   "online_verlassen": "Abend verlassen",
   "online_verlassen_titel": "Abend verlassen?",
   "online_verlassen_text": "Du verlierst deinen Platz und deine Rolle in diesem Abend.",
@@ -2183,6 +2431,30 @@
   "@ton_titel": {
     "description": "Profil: Abschnitt mit Tonschalter und Lautstärkereglern"
   },
+  "ton_musik": "Musik",
+  "@ton_musik": {
+    "description": "Profil: Regler für die Musik"
+  },
+  "ton_stimme": "Erzähler",
+  "@ton_stimme": {
+    "description": "Regler im Profil: Lautstärke der Erzählerstimme"
+  },
+  "platten_titel": "Plattenkiste",
+  "@platten_titel": {
+    "description": "Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten"
+  },
+  "platten_hinweis": "Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.",
+  "@platten_hinweis": {
+    "description": "Profil: Hinweis unter der Überschrift Plattenkiste"
+  },
+  "platten_leer": "Noch verschlossen",
+  "@platten_leer": {
+    "description": "Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat"
+  },
+  "platten_laeuft": "liegt auf",
+  "@platten_laeuft": {
+    "description": "Profil: Zusatz für Vorleseprogramme bei der laufenden Platte"
+  },
   "ton_effekte": "Geräusche",
   "@ton_effekte": {
     "description": "Profil: Regler für Klänge (Knöpfe, Stempel, Würfel, Schritte)"
@@ -2190,6 +2462,19 @@
   "ton_atmosphaere": "Atmosphäre",
   "@ton_atmosphaere": {
     "description": "Profil: Regler für Regen, Wind und Zug im Hintergrund"
+  },
+  "ton_als_text": "Geräusche als Text zeigen",
+  "@ton_als_text": {
+    "description": "Profil: Schalter, der Geräusche wie Donner oder Turmuhr als Zeile einblendet, für alle, die nicht hören oder ohne Ton spielen"
+  },
+  "klangtext": "{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} other{}}",
+  "@klangtext": {
+    "description": "Untertitel für Geräusche, kurz, ohne Punkt",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "erzaehltiefe_titel": "Gespräche mit Zeugen",
   "@erzaehltiefe_titel": {
@@ -2481,6 +2766,14 @@
   "erzaehlerpult_zudecken": "Gelesen, zudecken",
   "@erzaehlerpult_zudecken": {
     "description": "Reihum: Pult schließen"
+  },
+  "aussage_hoeren": "Aussage anhören",
+  "@aussage_hoeren": {
+    "description": "Knopf am Vernehmungsprotokoll (Solo): Die Figur spricht ihre Aussage"
+  },
+  "aussage_halt": "Anhalten",
+  "@aussage_halt": {
+    "description": "Knopf am Vernehmungsprotokoll, während die Figur spricht"
   },
   "vorleser_titel": "Vorlesen",
   "@vorleser_titel": {
@@ -3048,7 +3341,7 @@
       }
     }
   },
-  "begleiter_fehler": "Dieses Gerät erreicht das Relais nicht. Lest am Pult weiter oder versucht es noch einmal.",
+  "begleiter_fehler": "Dieses Gerät erreicht den Spielserver nicht. Lest am Pult weiter oder versucht es noch einmal.",
   "@begleiter_fehler": {
     "description": "Erzähler-Begleiter: Raum ließ sich nicht öffnen"
   },
@@ -3178,6 +3471,10 @@
         "type": "String"
       }
     }
+  },
+  "detektei_akte_vorher": "Vor dem Abend",
+  "@detektei_akte_vorher": {
+    "description": "Kopf des Streifens mit Steckbriefen und PDFs auf der Fallakte, nur auf breiten Bildschirmen"
   },
   "detektei_akte_steckbriefe": "Steckbriefe & Übersicht",
   "@detektei_akte_steckbriefe": {
@@ -3382,6 +3679,30 @@
   "party_intro_naechstes": "Nächstes Bild",
   "@party_intro_naechstes": {
     "description": "Diashow der Einleitung: zum nächsten Bild"
+  },
+  "fallwand": "Fallwand",
+  "fallwand_titel": "Die Fallwand",
+  "fallwand_tipp": "Tipp auf eine Person, dann stehen nur die Funde über sie im Licht.",
+  "anklage_vortreten": "Die Verdächtigen ansehen",
+  "aufloesung_alle": "Alle auf einen Blick",
+  "wand_zurueck": "Zurück",
+  "runde_an_den_tisch": "An den Tisch",
+  "runde_erzaehler_nochmal": "Erzähler nochmal",
+  "pinnwand_hinweis": "Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.",
+  "@pinnwand_hinweis": {
+    "description": "Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen"
+  },
+  "aufloesung_entlastet": "Entlastet",
+  "@aufloesung_entlastet": {
+    "description": "Auflösung: Stempel auf dem Blatt einer verdächtigen Person, die es nicht war"
+  },
+  "aufloesung_ueberfuehrt": "Überführt",
+  "@aufloesung_ueberfuehrt": {
+    "description": "Auflösung: Stempel auf dem Blatt der schuldigen Person nach richtiger Anklage"
+  },
+  "aufloesung_uebersehen": "Übersehen",
+  "@aufloesung_uebersehen": {
+    "description": "Auflösung: Stempel auf dem Blatt der schuldigen Person nach falscher Anklage"
   },
   "party_intro_bild": "Bild {nr} von {anzahl}",
   "@party_intro_bild": {
@@ -4189,6 +4510,22 @@
   "@streifzug_rundenstart_unter": {
     "description": "Streifzug (M7b): Zeile unter „Rundenstart“"
   },
+  "streifzug_abschnitt_treffen": "Wen triffst du?",
+  "@streifzug_abschnitt_treffen": {
+    "description": "Überschrift über den Treffen der Runde im Streifzug."
+  },
+  "streifzug_abschnitt_orte": "Was siehst du dir an?",
+  "@streifzug_abschnitt_orte": {
+    "description": "Überschrift über den Orten zum Erkunden im Streifzug."
+  },
+  "streifzug_uhr_start": "Rundenuhr starten",
+  "@streifzug_uhr_start": {
+    "description": "Vorlesetext des Knopfs, der die Rundenuhr im Streifzug startet."
+  },
+  "streifzug_uhr_titel": "Rundenuhr",
+  "@streifzug_uhr_titel": {
+    "description": "Titel der Seite mit der großen Rundenuhr im Streifzug."
+  },
   "streifzug_impuls_titel": "Am Tisch jetzt",
   "@streifzug_impuls_titel": {
     "description": "Streifzug (M7b): Impulskarte bei einer Befragung: worüber die Figur am Tisch spricht"
@@ -4242,5 +4579,2013 @@
   "streifzug_zuschauer_titel": "Streifzug des Detektivs",
   "@streifzug_zuschauer_titel": {
     "description": "Streifzug (M7b): Erzähler: Überschrift der Zuschauerkarte im langen Abend"
+  },
+  "common_nummer": "Nr. {nr}",
+  "@common_nummer": {
+    "description": "Laufende Nummer auf Karten und Ausweisen",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      }
+    }
+  },
+  "common_zitat": "„{text}“",
+  "@common_zitat": {
+    "description": "Wörtliche Rede in den Anführungszeichen der Sprache",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "rechner_titel": "Bildschirm",
+  "@rechner_titel": {
+    "description": "Profil am Rechner: Abschnitt mit Vollbild und Größe"
+  },
+  "rechner_vollbild": "Vollbild",
+  "@rechner_vollbild": {
+    "description": "Schalter für das Vollbild (F11)"
+  },
+  "rechner_vollbild_an": "Vollbild ist an",
+  "@rechner_vollbild_an": {
+    "description": "Schalter Vollbild, Bildschirmleser"
+  },
+  "rechner_vollbild_aus": "Vollbild ist aus",
+  "@rechner_vollbild_aus": {
+    "description": "Schalter Vollbild, Bildschirmleser"
+  },
+  "rechner_ruhig": "Weniger Bewegung",
+  "@rechner_ruhig": {
+    "description": "Schalter: kurze Blenden, kein Flackern, keine Kamerafahrten"
+  },
+  "rechner_ruhig_an": "Weniger Bewegung ist an",
+  "@rechner_ruhig_an": {
+    "description": "Bildschirmleser, Schalter „Weniger Bewegung“ an"
+  },
+  "rechner_ruhig_aus": "Weniger Bewegung ist aus",
+  "@rechner_ruhig_aus": {
+    "description": "Bildschirmleser, Schalter „Weniger Bewegung“ aus"
+  },
+  "rechner_groesse": "Größe der Schrift und Karten",
+  "@rechner_groesse": {
+    "description": "Regler für die Größe der Oberfläche"
+  },
+  "rechner_beenden": "Spiel beenden",
+  "@rechner_beenden": {
+    "description": "Knopf am Rechner: das Programm schließen"
+  },
+  "rechner_beenden_titel": "Feierabend?",
+  "@rechner_beenden_titel": {
+    "description": "Rückfrage vor dem Beenden, Titel"
+  },
+  "rechner_beenden_text": "Dein Fortschritt ist gespeichert.",
+  "@rechner_beenden_text": {
+    "description": "Rückfrage vor dem Beenden, Text"
+  },
+  "rechner_beenden_nein": "Weiterspielen",
+  "@rechner_beenden_nein": {
+    "description": "Rückfrage vor dem Beenden, bleiben"
+  },
+  "rechner_tasten": "Tasten",
+  "@rechner_tasten": {
+    "description": "Profil am Rechner: Überschrift der Tastenliste"
+  },
+  "rechner_taste_waehlen": "auswählen",
+  "@rechner_taste_waehlen": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_druecken": "drücken",
+  "@rechner_taste_druecken": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_zurueck": "zurück",
+  "@rechner_taste_zurueck": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_pause": "Pause im Abend",
+  "@rechner_taste_pause": {
+    "description": "Wirkung der Pause-Taste und von Start am Controller"
+  },
+  "rechner_taste_laufen": "laufen",
+  "@rechner_taste_laufen": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_ansprechen": "ansprechen, durchsuchen",
+  "@rechner_taste_ansprechen": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_pfeile": "Pfeile",
+  "@rechner_taste_pfeile": {
+    "description": "Tastenliste: Beschriftung der Taste"
+  },
+  "rechner_taste_eingabe": "Eingabe",
+  "@rechner_taste_eingabe": {
+    "description": "Tastenliste: Beschriftung der Taste"
+  },
+  "rechner_taste_kreuz": "Kreuz",
+  "@rechner_taste_kreuz": {
+    "description": "Tastenliste mit Controller: Steuerkreuz"
+  },
+  "rechner_taste_stick": "Stick",
+  "@rechner_taste_stick": {
+    "description": "Tastenliste mit Controller: linker Stick"
+  },
+  "rechner_taste_liste": "Möglichkeiten auf der Karte",
+  "@rechner_taste_liste": {
+    "description": "Tastenliste"
+  },
+  "rechner_taste_notizbuch": "Notizbuch auf der Karte",
+  "@rechner_taste_notizbuch": {
+    "description": "Tastenliste"
+  },
+  "rechner_karte_hinweis": "Klick auf ein leuchtendes Ziel oder lauf mit W A S D hin und drück E. Das Mausrad holt die Szene näher.",
+  "@rechner_karte_hinweis": {
+    "description": "Karte am Rechner: Hinweis zur Steuerung, ersetzt den Hinweis zum Tippen"
+  },
+  "verlauf_titel": "Der Abend",
+  "@verlauf_titel": {
+    "description": "Linke Spalte am breiten Bildschirm: Verlauf des Abends"
+  },
+  "verlauf_rollen": "Rollen",
+  "@verlauf_rollen": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_auftakt": "Auftakt",
+  "@verlauf_auftakt": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_anklage": "Anklage",
+  "@verlauf_anklage": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_aufloesung": "Auflösung",
+  "@verlauf_aufloesung": {
+    "description": "Verlauf des Abends, Station"
+  },
+  "verlauf_runde": "Runde {nr}",
+  "@verlauf_runde": {
+    "description": "Verlauf des Abends, Station",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "sprache_titel": "Sprache",
+  "@sprache_titel": {
+    "description": "Profil: Abschnitt mit der Sprache des Spiels"
+  },
+  "sprache_fehlt": "Noch auf Deutsch: {akten}",
+  "@sprache_fehlt": {
+    "description": "Profil: Akten, die es in der gewählten Sprache noch nicht gibt",
+    "placeholders": {
+      "akten": {
+        "type": "String"
+      }
+    }
+  },
+  "schreibmaschine_tippen": "Tippen",
+  "schreibmaschine_leer": "Leerzeichen",
+  "schreibmaschine_loeschen": "Löschen",
+  "schreibmaschine_umschalten": "Umschalten",
+  "schreibmaschine_fertig": "Fertig",
+  "wahrheit_titel": "{n, select, 4{Vier Wahrheiten} other{{n} Wahrheiten}}",
+  "@wahrheit_titel": {
+    "description": "Seite einer Akte: Kopf über den Umschlägen, einer je möglichem Täter",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wahrheit_titel_eine": "Wie es weiterging",
+  "@wahrheit_titel_eine": {
+    "description": "Seite einer Akte mit nur einem Täter: Kopf über dem Umschlag"
+  },
+  "wahrheit_hinweis_start": "In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden gibt es hier ein eigenes Nachspiel. Es öffnet sich, sobald die Anklage stimmt.",
+  "@wahrheit_hinweis_start": {
+    "description": "Noch keine Wahrheit gelöst",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wahrheit_hinweis_weiter": "Am nächsten Abend ist es meistens jemand anderes. Sicher ist das nie.",
+  "@wahrheit_hinweis_weiter": {
+    "description": "Einige, aber nicht alle Wahrheiten gelöst"
+  },
+  "wahrheit_hinweis_alle": "Alle Nachspiele sind offen. Mehr weiß niemand über diese Akte.",
+  "@wahrheit_hinweis_alle": {
+    "description": "Alle Wahrheiten gelöst"
+  },
+  "wahrheit_hinweis_eine": "Hier steht, wie es danach weiterging. Das Nachspiel öffnet sich, sobald die Anklage stimmt.",
+  "@wahrheit_hinweis_eine": {
+    "description": "Akte mit nur einem Täter, noch nicht gelöst"
+  },
+  "wahrheit_hinweis_eine_offen": "Das Nachspiel ist offen. Tippe auf das Bild, um es zu lesen.",
+  "@wahrheit_hinweis_eine_offen": {
+    "description": "Akte mit nur einem Täter, gelöst"
+  },
+  "wahrheit_stand": "{geloest} von {n} gelöst",
+  "@wahrheit_stand": {
+    "description": "Gelöste Wahrheiten einer Akte",
+    "placeholders": {
+      "geloest": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wahrheit_versiegelt": "Versiegelt",
+  "@wahrheit_versiegelt": {
+    "description": "Umschlag, der noch zu ist"
+  },
+  "wahrheit_entwischt": "Entwischt",
+  "@wahrheit_entwischt": {
+    "description": "Umschlag eines Täters, der schon einmal dran war, aber nicht richtig angeklagt wurde"
+  },
+  "wahrheit_lesen": "Lesen",
+  "@wahrheit_lesen": {
+    "description": "Unter einem offenen Umschlag: Nachspiel lesen"
+  },
+  "wahrheit_weglegen": "Schließen",
+  "@wahrheit_weglegen": {
+    "description": "Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt"
+  },
+  "wahrheit_umschlag_offen": "Nachspiel: {name}",
+  "@wahrheit_umschlag_offen": {
+    "description": "Für Bildschirmleser",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nachspiel_marke": "Nachspiel",
+  "@nachspiel_marke": {
+    "description": "Belohnungsseite: Kopf über dem Nachspiel"
+  },
+  "nachspiel_zu": "Bleibt zu, bis die Anklage stimmt",
+  "@nachspiel_zu": {
+    "description": "Belohnungsseite nach einer falschen Anklage: Aufschrift auf dem Umschlag"
+  },
+  "tipp_verstanden": "Verstanden",
+  "tipp_zuhoeren_titel": "Erst einmal zuhören",
+  "tipp_zuhoeren": "Hier erzählt jeder seine Fassung der Nacht. Nicht alles davon stimmt. Später liest du jede Aussage im Notizbuch nach.",
+  "tipp_fragen_titel": "Du stellst die Fragen",
+  "tipp_fragen": "Tippe eine Frage an, dann steht die Antwort darunter. Nicht alles davon stimmt. Später liest du jede Antwort im Notizbuch nach.",
+  "tipp_gespraech_titel": "Jetzt redet ihr",
+  "tipp_gespraech": "Die Gespräche führt ihr selbst, am Tisch oder im Videochat. Wer mit wem spricht, steht weiter unten. Die Uhr ist nur eine Hilfe: Weiter geht es, wenn ihr so weit seid.",
+  "tipp_karte_titel": "Mehrere Spuren, eine Wahl",
+  "tipp_karte": "{solo, select, ja{Zu jeder Frage leuchten auf der Karte mehrere Spuren. Du kannst nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn du etwas tust.} other{Zu jeder Frage leuchten auf der Karte mehrere Spuren. Ihr könnt nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Nachtminuten sind Spielzeit. Sie laufen nur, wenn ihr etwas tut.}}",
+  "@tipp_karte": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_wuerfel_titel": "Keine Angst vor Pech",
+  "tipp_wuerfel": "{solo, select, ja{Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versuchst du es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.} other{Der Würfel entscheidet nur, wie viel Zeit ein Fund kostet. Nach Pech versucht ihr es noch einmal, spätestens der dritte Anlauf gelingt. Dazu gibt es eine Marke. Sie macht einen späteren Wurf besser.}}",
+  "@tipp_wuerfel": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_wahl_titel": "Helfen oder nicht?",
+  "tipp_wahl": "{solo, select, ja{Jede Person am Tisch wählt geheim, ob sie dir hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er dich vielleicht in die Irre.} other{Jede Person wählt geheim, ob sie bei der Suche hilft. Helfen genug, stimmt der nächste Hinweis. Sonst führt er euch vielleicht in die Irre.}}",
+  "@tipp_wahl": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_resuemee_titel": "Eine Runde ist geschafft",
+  "tipp_resuemee": "{solo, select, ja{Hier steht, wer nach deinen Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.} other{Hier steht, wer nach euren Funden noch verdächtig ist. Was jemand nur behauptet hat, zählt dabei nicht.}}",
+  "@tipp_resuemee": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_anklage_titel": "Kein Grund zur Eile",
+  "tipp_anklage": "{solo, select, ja{Eine dieser vier Personen war es. Schlag im Notizbuch nach, was du gefunden hast. Liegst du daneben, erfährst du am Ende trotzdem die ganze Wahrheit.} other{Eine dieser vier Personen war es. Schlagt im Notizbuch nach, was ihr gefunden habt. Liegt ihr daneben, erfahrt ihr am Ende trotzdem die ganze Wahrheit.}}",
+  "@tipp_anklage": {
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "tipp_schalter_titel": "Zum ersten Mal dabei?",
+  "tipp_schalter": "Hinweise für Neulinge",
+  "tipp_schalter_hinweis": "Kleine Zettel erklären, was zum ersten Mal vorkommt.",
+  "kostprobe_hoeren": "Kostprobe anhören",
+  "@kostprobe_hoeren": {
+    "description": "Knopf auf der Seite einer Akte: kurzes Hörspiel aus dem Anfang des Abends"
+  },
+  "tipp_gast_rolle_titel": "Das liest nur du",
+  "@tipp_gast_rolle_titel": {
+    "description": "Online-Gast, Rolle lesen: Titel des Hinweiszettels"
+  },
+  "tipp_gast_rolle": "Das ist deine Figur für heute Abend. Auswendig lernen musst du nichts. Was du verbirgst, behältst du für dich. Unter „Meine Rolle“ schlägst du später alles wieder nach.",
+  "@tipp_gast_rolle": {
+    "description": "Online-Gast, Rolle lesen. Für alle Rollen gleich, damit ein Blick über die Schulter nichts verrät"
+  },
+  "tipp_gast_vorlesen_titel": "Du liest vor",
+  "@tipp_gast_vorlesen_titel": {
+    "description": "Online-Gast, der den Abend führt: Titel des Hinweiszettels"
+  },
+  "tipp_gast_vorlesen": "Lies den Text laut und in Ruhe vor. Geht es weiter, tippst du unten auf den Knopf. Alle anderen Geräte blättern dann mit.",
+  "@tipp_gast_vorlesen": {
+    "description": "Online-Gast, der den Abend führt"
+  },
+  "tipp_gast_gespraech_titel": "Jetzt redet ihr",
+  "@tipp_gast_gespraech_titel": {
+    "description": "Online-Gast mit Rolle, Gespräche: Titel des Hinweiszettels"
+  },
+  "tipp_gast_gespraech": "Sprich die Leute auf deinen Karten an, am Tisch oder im Videochat. Sag in eigenen Worten, was auf der Karte steht. Niemand erwartet ein Theaterstück.",
+  "@tipp_gast_gespraech": {
+    "description": "Online-Gast mit Rolle, Gespräche"
+  },
+  "tipp_gast_fragen_titel": "Du stellst die Fragen",
+  "@tipp_gast_fragen_titel": {
+    "description": "Online-Gast, der ermittelt, Gespräche: Titel des Hinweiszettels"
+  },
+  "tipp_gast_fragen": "Tippe eine Frage an und stell sie laut, am Tisch oder im Videochat. Spielt die App eine Person, steht ihre Antwort gleich darunter. Nicht alles davon stimmt.",
+  "@tipp_gast_fragen": {
+    "description": "Online-Gast, der ermittelt, Gespräche"
+  },
+  "tipp_gast_ermittlung_titel": "Rede ruhig mit",
+  "@tipp_gast_ermittlung_titel": {
+    "description": "Online-Gast, der nicht ermittelt, Spurensuche: Titel des Hinweiszettels"
+  },
+  "tipp_gast_ermittlung": "Eine Person sucht die Spuren, und du siehst hier jeden Schritt. Sag laut, was du davon hältst. Manchmal würfelst du. Dann erscheint hier ein Knopf.",
+  "@tipp_gast_ermittlung": {
+    "description": "Online-Gast, der nicht ermittelt, Spurensuche"
+  },
+  "tipp_gast_karte_titel": "Mehrere Spuren, eine Wahl",
+  "@tipp_gast_karte_titel": {
+    "description": "Online-Gast, der ermittelt, Spurensuche: Titel des Hinweiszettels"
+  },
+  "tipp_gast_karte": "Zu jeder Frage gibt es mehrere Spuren. Du kannst nur einer davon folgen, und der Fall bleibt trotzdem lösbar. Frag ruhig die anderen, was sie meinen. Nachtminuten sind Spielzeit. Sie laufen nur, wenn du etwas tust.",
+  "@tipp_gast_karte": {
+    "description": "Online-Gast, der ermittelt, Spurensuche"
+  },
+  "tipp_gast_wahl_titel": "Helfen oder nicht?",
+  "@tipp_gast_wahl_titel": {
+    "description": "Online-Gast mit Rolle, Gruppenwahl: Titel des Hinweiszettels"
+  },
+  "tipp_gast_wahl": "Nur du siehst, was du wählst. Helfen genug, stimmt der nächste Hinweis. Sonst führt er die anderen vielleicht in die Irre. Entscheide so, wie es zu deiner Figur passt.",
+  "@tipp_gast_wahl": {
+    "description": "Online-Gast mit Rolle, Gruppenwahl"
+  },
+  "tipp_gast_anklage_titel": "Sag, wen du verdächtigst",
+  "@tipp_gast_anklage_titel": {
+    "description": "Online-Gast mit Rolle, Anklage: Titel des Hinweiszettels"
+  },
+  "tipp_gast_anklage": "Gleich fällt die Anklage. Sag laut, wer es deiner Meinung nach war. Hast du etwas zu verbergen, lenk ruhig von dir ab. Danach erfahrt ihr die ganze Wahrheit.",
+  "@tipp_gast_anklage": {
+    "description": "Online-Gast mit Rolle, Anklage. Für alle Rollen gleich"
+  },
+  "pult_titel": "Klangpult",
+  "@pult_titel": {
+    "description": "Überschrift der Seite mit Musik und Geräuschen zum Druckspiel"
+  },
+  "pult_oeffnen": "Klangpult öffnen",
+  "@pult_oeffnen": {
+    "description": "Knopf auf der Druckmappe: öffnet die Seite mit Musik, Erzähler und Geräuschen"
+  },
+  "pult_werbung": "Musik, Geräusche und auf Wunsch eine Erzählerstimme zu eurem Abend auf Papier.",
+  "@pult_werbung": {
+    "description": "Satz über dem Knopf auf der Druckmappe"
+  },
+  "pult_hinweis": "Stellt das Gerät laut gedreht auf den Tisch und tippt an, wo ihr gerade seid. Die Musik folgt. Was der Erzähler vorlesen soll, liest auf Wunsch die App.",
+  "@pult_hinweis": {
+    "description": "Anleitung oben auf dem Klangpult"
+  },
+  "pult_ankommen": "Ankommen und Aufbau",
+  "@pult_ankommen": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_ablauf": "So läuft der Abend",
+  "@pult_ablauf": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_vorgeschichte": "Vorgeschichte",
+  "@pult_vorgeschichte": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_vorstellung": "Vorstellungsrunde",
+  "@pult_vorstellung": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_tat": "Der Tat-Moment",
+  "@pult_tat": {
+    "description": "Schritt des Abends auf Papier: das Licht geht aus"
+  },
+  "pult_tat_hinweis": "Macht das Licht aus, bevor ihr das Hörspiel startet.",
+  "@pult_tat_hinweis": {
+    "description": "Hinweis unter dem Schritt Tat-Moment"
+  },
+  "pult_auftrag": "Auftrag und Lageplan",
+  "@pult_auftrag": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_pause": "Pause",
+  "@pult_pause": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_tipp": "Tipp-Runde",
+  "@pult_tipp": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_anklage": "Anklage",
+  "@pult_anklage": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_aufloesung": "Auflösung",
+  "@pult_aufloesung": {
+    "description": "Schritt des Abends auf Papier"
+  },
+  "pult_ausklang": "Ausklang",
+  "@pult_ausklang": {
+    "description": "Schritt des Abends auf Papier: ruhige Musik nach der Auflösung"
+  },
+  "pult_lesen_beginn": "Beginn vorlesen",
+  "@pult_lesen_beginn": {
+    "description": "Knopf: Erzähler liest den Anfang des Schritts"
+  },
+  "pult_lesen_schluss": "Schluss vorlesen",
+  "@pult_lesen_schluss": {
+    "description": "Knopf: Erzähler liest das Ende des Schritts"
+  },
+  "pult_lesen_hoerspiel": "Hörspiel starten",
+  "@pult_lesen_hoerspiel": {
+    "description": "Knopf: spielt den Tat-Moment mit Stimmen und Geräuschen"
+  },
+  "pult_lesen_lageplan": "Lageplan erklären",
+  "@pult_lesen_lageplan": {
+    "description": "Knopf: Erzähler erklärt den Lageplan"
+  },
+  "pult_lesen_marker": "Marker setzen lassen",
+  "@pult_lesen_marker": {
+    "description": "Knopf: Erzähler lässt alle ihre Marker setzen"
+  },
+  "pult_lesen_streifen": "Zeugenstreifen erklären",
+  "@pult_lesen_streifen": {
+    "description": "Knopf: Erzähler erklärt die Zeugenstreifen"
+  },
+  "pult_geraeusche": "Geräusche",
+  "@pult_geraeusche": {
+    "description": "Überschrift über den Geräuschknöpfen"
+  },
+  "pult_g_donner": "Donner",
+  "@pult_g_donner": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_klopfen": "Klopfen",
+  "@pult_g_klopfen": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_tuer": "Tür knarrt",
+  "@pult_g_tuer": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_schritte": "Schritte oben",
+  "@pult_g_schritte": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_kette": "Kette",
+  "@pult_g_kette": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_kauz": "Käuzchen",
+  "@pult_g_kauz": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_knall": "Knall",
+  "@pult_g_knall": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_scheppern": "Scheppern",
+  "@pult_g_scheppern": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_uhr": "Turmuhr",
+  "@pult_g_uhr": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_telefon": "Telefon",
+  "@pult_g_telefon": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_streichholz": "Streichholz",
+  "@pult_g_streichholz": {
+    "description": "Geräuschknopf"
+  },
+  "pult_g_fund": "Beweis!",
+  "@pult_g_fund": {
+    "description": "Geräuschknopf: kurzer musikalischer Einsatz bei einem Fund"
+  },
+  "pult_runde": "Runde {nr}",
+  "@pult_runde": {
+    "description": "Schritt des Abends auf Papier: Runde 1 bis 3",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      }
+    }
+  },
+  "einladung_titel": "Gäste einladen",
+  "@einladung_titel": {
+    "description": "Seite einer Akte: Knopf, der den Zettel mit der gesprochenen Einladung aufklappt"
+  },
+  "einladung_text": "Eine Hörnachricht für deine Gäste, eine halbe Minute lang. Wann und wo ihr euch trefft, schreibst du dazu.",
+  "@einladung_text": {
+    "description": "Erklärung unter „Gäste einladen“"
+  },
+  "einladung_hoeren": "Einladung anhören",
+  "@einladung_hoeren": {
+    "description": "Knopf: die gesprochene Einladung in der App anhören"
+  },
+  "einladung_senden": "Einladung verschicken",
+  "@einladung_senden": {
+    "description": "Knopf: die gesprochene Einladung als Datei teilen"
+  },
+  "einladung_name": "Einladung",
+  "@einladung_name": {
+    "description": "Name der Datei auf den Knöpfen „Herunterladen: …“ und „Teilen: …“"
+  },
+  "einladung_datei": "Einladung {titel}",
+  "@einladung_datei": {
+    "description": "Dateiname der gesprochenen Einladung, ohne Endung",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "tonprobe_hoeren": "Stimme probieren",
+  "@tonprobe_hoeren": {
+    "description": "Knopf beim Einrichten eines Abends: der Erzähler spricht zwei Sätze, damit die Lautstärke passt"
+  },
+  "pult_zeitansage": "Restzeit ansagen",
+  "@pult_zeitansage": {
+    "description": "Schalter unter der Rundenuhr: Der Erzähler sagt die letzten fünf Minuten, die letzte Minute und das Ende an"
+  },
+  "klare_schrift": "Klare Schrift",
+  "@klare_schrift": {
+    "description": "Schalter: schlichte, gut lesbare Schrift statt Schreibmaschine und Handschrift."
+  },
+  "klare_schrift_an": "Klare Schrift ist an",
+  "klare_schrift_aus": "Klare Schrift ist aus",
+  "ermittler_er": "{titel} (er)",
+  "@ermittler_er": {
+    "description": "Nur in Sprachen mit einem Wort für beide, etwa „Inspector (he)“.",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "ermittler_sie": "{titel} (sie)",
+  "@ermittler_sie": {
+    "description": "Gegenstück zu ermittler_er.",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "druckspiel_hinweis": "So geht’s:\n1. Personen und Ermittler einstellen.\n2. „Alles in einer Datei“ antippen.\n3. Einseitig ausdrucken, ohne mitzulesen.\nDas Spielleitungsheft führt durch den Abend.",
+  "@druckspiel_hinweis": {
+    "description": "Anleitung auf dem Deckel der Druckmappe einer Akte mit freiem Fall. „Alles in einer Datei“ ist der Knopf darunter."
+  },
+  "druckspiel_personen": "{rollen} Rollen, {detektiv} und Spielleitung",
+  "@druckspiel_personen": {
+    "description": "Unter der Personenzahl. detektiv: wie die Akte die Person nennt, die ermittelt, etwa Kommissar.",
+    "placeholders": {
+      "rollen": {
+        "type": "String"
+      },
+      "detektiv": {
+        "type": "String"
+      }
+    }
+  },
+  "druckspiel_fall": "Der Fall",
+  "@druckspiel_fall": {
+    "description": "Überschrift über Fall-Code und „Neuen Fall ziehen“."
+  },
+  "druckspiel_fall_hinweis": "Fall-Code {code}. Er bestimmt, wer es war, und bleibt gemerkt. So passt ein nachgedrucktes Heft zu den anderen.",
+  "@druckspiel_fall_hinweis": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "druckspiel_fall_neu": "Neuen Fall ziehen",
+  "@druckspiel_fall_neu": {
+    "description": "Knopf: andere Lösung für den nächsten Abend, alle Hefte müssen dann neu gedruckt werden."
+  },
+  "abend_druck_papier_hinweis": "Diesen Abend spielt ihr ganz auf Papier, die App begleitet ihn nicht. Personen und Detektiv stellst du in der Druckmappe ein, dort entstehen die PDFs.",
+  "@abend_druck_papier_hinweis": {
+    "description": "Wie abend_druck_mappe_hinweis, für Akten ohne Kammerspiel"
+  },
+  "druck_spielleitungsheft_hinweis": "Für die Person, die vorliest: alle Texte zum Vorlesen und der Ablauf am Tisch. Die Lösung steht nicht darin.",
+  "@druck_spielleitungsheft_hinweis": {
+    "description": "Hinweis über dem Spielleitungsheft eines Abends am Bildschirm, in Akten ohne Befragungen."
+  },
+  "teilen_rechner_titel": "Euer Abschlussbericht",
+  "teilen_rechner_bild": "Das Bild liegt im Ordner „{ordner}“.",
+  "@teilen_rechner_bild": {
+    "placeholders": {
+      "ordner": {
+        "type": "String"
+      }
+    }
+  },
+  "teilen_rechner_text": "Der Text dazu ist kopiert. Füge ihn einfach in eure Gruppe ein.",
+  "teilen_rechner_oeffnen": "Bild öffnen",
+  "fehler_blatt": "Hier ist etwas schiefgegangen. Geh zurück oder starte das Spiel neu. Ein laufender Abend bleibt gespeichert.",
+  "protokoll_text": "Klappt etwas nicht? Das Fehlerprotokoll hilft bei der Suche. Es bleibt auf diesem Rechner, bis du es jemandem schickst.",
+  "protokoll_zeigen": "Protokoll zeigen",
+  "kombinieren_titel": "Wer zieht die Schlüsse?",
+  "kombinieren_hilfe": "Das Resümee hilft",
+  "kombinieren_hilfe_hinweis": "Nach jeder Runde steht im Resümee, wer noch verdächtig ist.",
+  "kombinieren_selbst": "{solo, select, ja{Ich kombiniere selbst} other{Wir kombinieren selbst}}",
+  "@kombinieren_selbst": {
+    "description": "Einrichtung: zweite Wahl unter „Wer zieht die Schlüsse?“",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "kombinieren_selbst_hinweis": "{solo, select, ja{Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllst du selbst aus.} other{Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllt ihr selbst aus.}}",
+  "@kombinieren_selbst_hinweis": {
+    "description": "Unter der Wahl, wenn „kombinieren selbst“ angekreuzt ist",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "resuemee_selbst": "{solo, select, ja{Wer noch verdächtig ist, sagt dir diesmal niemand. Lies im Notizbuch nach und füll den Ermittlungsbogen aus.} other{Wer noch verdächtig ist, sagt euch diesmal niemand. Lest im Notizbuch nach und füllt den Ermittlungsbogen aus.}}",
+  "@resuemee_selbst": {
+    "description": "Resümee, wenn der Tisch selbst kombiniert, an der Stelle der Restverdächtigen",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_hinweis": "{solo, select, ja{Die Kreuze kommen aus deinen Funden. Tippe auf einen Namen, um ihn durchzustreichen.} other{Die Kreuze kommen aus euren Funden. Tippt auf einen Namen, um ihn durchzustreichen.}}",
+  "@bogen_hinweis": {
+    "description": "Ermittlungsbogen, Kreuze setzt die App",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_hinweis_selbst": "{solo, select, ja{Passt ein Fund zu einer Person, kreuzt du hier das Kästchen an. Tippe auf einen Namen, um ihn durchzustreichen.} other{Passt ein Fund zu einer Person, kreuzt ihr hier das Kästchen an. Tippt auf einen Namen, um ihn durchzustreichen.}}",
+  "@bogen_hinweis_selbst": {
+    "description": "Ermittlungsbogen, Kreuze setzt der Tisch",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_feld": "{name}, {art}",
+  "@bogen_feld": {
+    "description": "Bildschirmleser: ein Kästchen des Bogens, etwa „Idris, Alibi“",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "art": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_streichen": "{name} durchstreichen",
+  "@bogen_streichen": {
+    "description": "Bildschirmleser: Kopf einer Spalte",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_gestrichen": "{name}, durchgestrichen",
+  "@bogen_gestrichen": {
+    "description": "Bildschirmleser: Kopf einer durchgestrichenen Spalte",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gastgeber_titel": "Ideen für euren Abend",
+  "@gastgeber_titel": {
+    "description": "Seite und Zettel einer Akte: Überschrift der Ideen für Gastgebende"
+  },
+  "gastgeber_zettel": "Essen, Deko, Kleidung und Musik passend zu dieser Akte, dazu ein Zeitplan zum Abhaken.",
+  "@gastgeber_zettel": {
+    "description": "Zettel auf der Seite der Akte"
+  },
+  "gastgeber_ansehen": "Ideen ansehen",
+  "@gastgeber_ansehen": {
+    "description": "Knopf auf dem Zettel"
+  },
+  "gastgeber_essen": "Essen und Trinken",
+  "@gastgeber_essen": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_deko": "Deko",
+  "@gastgeber_deko": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_kleidung": "Kleidung",
+  "@gastgeber_kleidung": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_klang": "Licht und Klang",
+  "@gastgeber_klang": {
+    "description": "Abschnitt der Ideen"
+  },
+  "gastgeber_einfach": "Wenn es schnell gehen soll",
+  "@gastgeber_einfach": {
+    "description": "Abschnitt der Ideen: die einfachste Fassung"
+  },
+  "gastgeber_plan": "Zeitplan",
+  "@gastgeber_plan": {
+    "description": "Abschnitt mit den Schritten vor dem Abend"
+  },
+  "gastgeber_plan_hinweis": "Tippt an, was erledigt ist. Dieses Gerät merkt es sich.",
+  "@gastgeber_plan_hinweis": {
+    "description": "Hinweis über dem Zeitplan"
+  },
+  "gastgeber_plan_wochen": "Zwei Wochen vorher",
+  "@gastgeber_plan_wochen": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_plan_tag": "Am Tag davor",
+  "@gastgeber_plan_tag": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_plan_stunde": "Eine Stunde vorher",
+  "@gastgeber_plan_stunde": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_plan_start": "Wenn alle da sind",
+  "@gastgeber_plan_start": {
+    "description": "Zeitplan"
+  },
+  "gastgeber_schritt_einladen": "Gäste einladen und sagen, wann der Abend beginnt.",
+  "@gastgeber_schritt_einladen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_steckbriefe": "Steckbriefe verschicken, damit alle Zeit für ihr Kostüm haben.",
+  "@gastgeber_schritt_steckbriefe": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_fragen": "Nach Allergien und Essenswünschen fragen.",
+  "@gastgeber_schritt_fragen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_einkaufen": "Einkaufen und kochen, was über Nacht stehen darf.",
+  "@gastgeber_schritt_einkaufen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_geraete": "Handys und Tablets laden. Wer auf Papier spielt, druckt jetzt die Mappe aus.",
+  "@gastgeber_schritt_geraete": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_tisch": "Stühle so stellen, dass sich alle sehen.",
+  "@gastgeber_schritt_tisch": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_licht": "Licht dimmen, aber zum Lesen hell genug lassen.",
+  "@gastgeber_schritt_licht": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_strom": "Ladekabel, Stifte und Papier auf den Tisch legen.",
+  "@gastgeber_schritt_strom": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_essen": "Erst essen, dann ermitteln. Mit vollen Händen liest niemand seine Rolle.",
+  "@gastgeber_schritt_essen": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_schritt_pause": "Sagt gleich am Anfang, dass jeder um eine Pause bitten darf.",
+  "@gastgeber_schritt_pause": {
+    "description": "Zeitplan: Schritt"
+  },
+  "gastgeber_drucken": "Alles als Blatt zum Ausdrucken",
+  "@gastgeber_drucken": {
+    "description": "Knopf: Ideen und Zeitplan als PDF"
+  },
+  "gastkarte_titel": "Einladungskarte",
+  "@gastkarte_titel": {
+    "description": "Seite einer Akte: Überschrift und Dateiname der Einladungskarte"
+  },
+  "gastkarte_hinweis": "Trag ein, wann und wo ihr euch trefft. Die Karte füllt sich gleich mit und verrät nichts über den Fall.",
+  "@gastkarte_hinweis": {
+    "description": "Einladungskarte: Erklärung über den Feldern"
+  },
+  "gastkarte_wann": "Wann",
+  "@gastkarte_wann": {
+    "description": "Einladungskarte: Feld und Zeile für Tag und Uhrzeit"
+  },
+  "gastkarte_wann_beispiel": "Samstag, 19 Uhr",
+  "@gastkarte_wann_beispiel": {
+    "description": "Einladungskarte: Beispiel im leeren Feld „Wann“"
+  },
+  "gastkarte_wo": "Wo",
+  "@gastkarte_wo": {
+    "description": "Einladungskarte: Feld und Zeile für den Ort"
+  },
+  "gastkarte_wo_beispiel": "Bei mir im Wohnzimmer",
+  "@gastkarte_wo_beispiel": {
+    "description": "Einladungskarte: Beispiel im leeren Feld „Wo“"
+  },
+  "gastkarte_kleidung": "Kleidung",
+  "@gastkarte_kleidung": {
+    "description": "Einladungskarte: Feld und Zeile für die Kleidung"
+  },
+  "gastkarte_kleidung_beispiel": "Komm, wie du magst",
+  "@gastkarte_kleidung_beispiel": {
+    "description": "Einladungskarte: Beispiel im leeren Feld „Kleidung“"
+  },
+  "gastkarte_dazu": "Noch etwas",
+  "@gastkarte_dazu": {
+    "description": "Einladungskarte: freies Feld für einen eigenen Satz"
+  },
+  "gastkarte_dazu_beispiel": "Bring Hunger mit!",
+  "@gastkarte_dazu_beispiel": {
+    "description": "Einladungskarte: Beispiel im leeren Feld „Noch etwas“"
+  },
+  "gastkarte_worum": "Ein Krimi-Abend mit Mordakte: Wir lösen zusammen einen Fall. Jeder spielt eine Rolle, Vorwissen brauchst du nicht.",
+  "@gastkarte_worum": {
+    "description": "Einladungskarte: Fußzeile und Schluss der Nachricht, erklärt den Gästen den Abend"
+  },
+  "gastkarte_bild": "Karte als Bild",
+  "@gastkarte_bild": {
+    "description": "Einladungskarte: Knopf, der die Karte als Bild erzeugt"
+  },
+  "gastkarte_nachricht": "Als Nachricht teilen",
+  "@gastkarte_nachricht": {
+    "description": "Einladungskarte: Knopf, der die Einladung als Text über das Teilen des Systems verschickt"
+  },
+  "gastkarte_kopieren": "Als Text kopieren",
+  "@gastkarte_kopieren": {
+    "description": "Einladungskarte am Rechner: Knopf, der die Einladung in die Zwischenablage legt"
+  },
+  "gastkarte_kopiert": "Die Einladung liegt in der Zwischenablage.",
+  "@gastkarte_kopiert": {
+    "description": "Meldung nach „Als Text kopieren“"
+  },
+  "gastkarte_vorschau": "Vorschau der Einladungskarte",
+  "@gastkarte_vorschau": {
+    "description": "Bildschirmleser: Name der Vorschau, danach folgt der Text der Karte"
+  },
+  "gastkarte_schreiben": "Einladung schreiben",
+  "@gastkarte_schreiben": {
+    "description": "Knopf auf der Akte-Seite und im Zeitplan, führt zur Einladungskarte"
+  },
+  "gastkarte_betreff": "Einladung: {titel}",
+  "@gastkarte_betreff": {
+    "description": "Betreff der geteilten Einladung",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_titel": "Fall des Tages",
+  "@tagesfall_titel": {
+    "description": "Überschrift: ein kurzer Fall für jeden Tag"
+  },
+  "tagesfall_zettel": "Zwei Minuten, drei Aussagen, eine Lüge.",
+  "@tagesfall_zettel": {
+    "description": "Zettel auf dem Schreibtisch: was der Fall des Tages ist"
+  },
+  "tagesfall_loesen": "Fall lösen",
+  "@tagesfall_loesen": {
+    "description": "Knopf auf dem Schreibtisch, führt zum heutigen Fall"
+  },
+  "tagesfall_ansehen": "Noch einmal ansehen",
+  "@tagesfall_ansehen": {
+    "description": "Knopf auf dem Schreibtisch, wenn der heutige Fall schon gespielt ist"
+  },
+  "tagesfall_anleitung": "Lies genau und tippe auf eine Person. Du hast zwei Versuche.",
+  "@tagesfall_anleitung": {
+    "description": "Fall des Tages: Erklärung unter der Frage"
+  },
+  "tagesfall_waehlen": "Wähle eine Person",
+  "@tagesfall_waehlen": {
+    "description": "Fall des Tages: ausgegrauter Knopf, solange niemand gewählt ist"
+  },
+  "tagesfall_ehrlich": "Ehrlich",
+  "@tagesfall_ehrlich": {
+    "description": "Stempel auf der Person, die man zu Unrecht beschuldigt hat"
+  },
+  "tagesfall_ueberfuehrt": "Überführt",
+  "@tagesfall_ueberfuehrt": {
+    "description": "Stempel auf der gesuchten Person nach der Auflösung"
+  },
+  "tagesfall_sofort": "Sofort durchschaut!",
+  "@tagesfall_sofort": {
+    "description": "Ergebnis: im ersten Versuch gelöst"
+  },
+  "tagesfall_mit_hinweis": "Mit Hinweis gelöst.",
+  "@tagesfall_mit_hinweis": {
+    "description": "Ergebnis: im zweiten Versuch gelöst"
+  },
+  "tagesfall_entwischt": "Diesmal entwischt.",
+  "@tagesfall_entwischt": {
+    "description": "Ergebnis: zwei Mal falsch"
+  },
+  "tagesfall_morgen": "Um Mitternacht kommt der nächste Fall.",
+  "@tagesfall_morgen": {
+    "description": "Fall des Tages: nach der Auflösung"
+  },
+  "tagesfall_rueckblick": "Die letzten Tage",
+  "@tagesfall_rueckblick": {
+    "description": "Überschrift über den Fällen der letzten Tage"
+  },
+  "tagesfall_offen": "noch offen",
+  "@tagesfall_offen": {
+    "description": "Fall eines früheren Tages, der noch nicht gespielt ist"
+  },
+  "tagesfall_teilen": "Fall weitergeben",
+  "@tagesfall_teilen": {
+    "description": "Knopf: den Fall ohne Lösung als Nachricht teilen"
+  },
+  "tagesfall_kopieren": "Fall als Text kopieren",
+  "@tagesfall_kopieren": {
+    "description": "Knopf am Rechner: den Fall ohne Lösung in die Zwischenablage legen"
+  },
+  "tagesfall_kopiert": "Der Fall liegt in der Zwischenablage, ohne die Lösung.",
+  "@tagesfall_kopiert": {
+    "description": "Meldung nach dem Kopieren"
+  },
+  "tagesfall_teilen_sofort": "Ich habe es sofort durchschaut. Und du?",
+  "@tagesfall_teilen_sofort": {
+    "description": "Schluss der geteilten Nachricht"
+  },
+  "tagesfall_teilen_hinweis": "Ich habe einen Hinweis gebraucht. Und du?",
+  "@tagesfall_teilen_hinweis": {
+    "description": "Schluss der geteilten Nachricht"
+  },
+  "tagesfall_teilen_entwischt": "Mir ist die Person entwischt. Kommst du drauf?",
+  "@tagesfall_teilen_entwischt": {
+    "description": "Schluss der geteilten Nachricht"
+  },
+  "tagesfall_fehler": "Der Fall lässt sich gerade nicht öffnen.",
+  "@tagesfall_fehler": {
+    "description": "Fall des Tages: Fehler beim Laden"
+  },
+  "tagesfall_zitat": "„{text}“",
+  "@tagesfall_zitat": {
+    "description": "Aussage einer befragten Person in Anführungszeichen",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_irrtum": "{name} sagt die Wahrheit.",
+  "@tagesfall_irrtum": {
+    "description": "Fall des Tages: nach dem ersten falschen Verdacht, danach folgt der Hinweis",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_anklagen": "{name} beschuldigen",
+  "@tagesfall_anklagen": {
+    "description": "Fall des Tages: Knopf mit dem Namen der gewählten Person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_serie": "{tage, plural, one{1 Tag} other{{tage} Tage}} in Folge gelöst",
+  "@tagesfall_serie": {
+    "description": "Fall des Tages: Serie gelöster Tage",
+    "placeholders": {
+      "tage": {
+        "type": "int"
+      }
+    }
+  },
+  "titel_taste": "Drück eine Taste",
+  "@titel_taste": {
+    "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
+  },
+  "detektei_akte_stand": "{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}",
+  "@detektei_akte_stand": {
+    "description": "Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte",
+    "placeholders": {
+      "abende": {
+        "type": "int"
+      },
+      "punkte": {
+        "type": "int"
+      }
+    }
+  },
+  "solo_genug_gehoert": "Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.",
+  "solo_am_rande": "Am Rande gehört",
+  "solo_am_rande_hinweis": "{anzahl, plural, one{Ein Gespräch, in dem niemand etwas zur Nacht sagt.} other{{anzahl} Gespräche, in denen niemand etwas zur Nacht sagt.}} Hör hinein, wenn du die Leute besser kennenlernen möchtest.",
+  "@solo_am_rande_hinweis": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "solo_am_rande_wer": "{name} mit {partner}",
+  "@solo_am_rande_wer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "karte_hinweis_auf": "Anleitung einblenden",
+  "karte_hinweis_zu": "Anleitung ausblenden",
+  "solo_notiert": "Fürs Notizbuch",
+  "start_spielen": "Spielen",
+  "start_ansehen": "Akte ansehen",
+  "start_akte_nummer": "Akte {n}",
+  "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
+  "start_eigener_abend": "Eigenen Abend planen",
+  "handgriff_hand": "Hand",
+  "@handgriff_hand": {
+    "description": "Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt"
+  },
+  "handgriff_lupe": "Lupe",
+  "@handgriff_lupe": {
+    "description": "Nahaufnahme: Werkzeug"
+  },
+  "handgriff_lampe": "Lampe",
+  "@handgriff_lampe": {
+    "description": "Nahaufnahme: Werkzeug, eine Taschenlampe"
+  },
+  "handgriff_uv": "UV-Licht",
+  "@handgriff_uv": {
+    "description": "Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht"
+  },
+  "handgriff_pinsel": "Pinsel",
+  "@handgriff_pinsel": {
+    "description": "Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt"
+  },
+  "handgriff_tipp": "Tipp",
+  "@handgriff_tipp": {
+    "description": "Handgriff: Knopf für eine kleine Hilfe"
+  },
+  "handgriff_zurueck": "Zurück",
+  "@handgriff_zurueck": {
+    "description": "Handgriff: Szene verlassen, ohne sie zu lösen"
+  },
+  "handgriff_sichern": "Sichern",
+  "@handgriff_sichern": {
+    "description": "Handgriff: gefundene Spur einpacken"
+  },
+  "handgriff_weiter": "Weiter",
+  "@handgriff_weiter": {
+    "description": "Handgriff: Szene ist geschafft"
+  },
+  "handgriff_genug": "Fertig",
+  "@handgriff_genug": {
+    "description": "Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen"
+  },
+  "handgriff_alles": "Alles gesichert",
+  "@handgriff_alles": {
+    "description": "Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind"
+  },
+  "handgriff_geschafft": "Geschafft",
+  "@handgriff_geschafft": {
+    "description": "Handgriff: Überschrift am Ende"
+  },
+  "handgriff_tipp_offen": "Sieh hier genauer hin.",
+  "@handgriff_tipp_offen": {
+    "description": "Tipp der Nahaufnahme: Die Spur liegt offen da"
+  },
+  "handgriff_tipp_unter": "Hier liegt etwas darunter.",
+  "@handgriff_tipp_unter": {
+    "description": "Tipp der Nahaufnahme: Etwas verdeckt die Spur"
+  },
+  "handgriff_tipp_lupe": "Das ist winzig. Nimm die Lupe.",
+  "@handgriff_tipp_lupe": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_tipp_lampe": "Halte die Lampe schräg daneben.",
+  "@handgriff_tipp_lampe": {
+    "description": "Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht"
+  },
+  "handgriff_tipp_uv": "Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.",
+  "@handgriff_tipp_uv": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_tipp_pinsel": "Wisch hier vorsichtig frei.",
+  "@handgriff_tipp_pinsel": {
+    "description": "Tipp der Nahaufnahme"
+  },
+  "handgriff_brief_hilfe": "Zieh die Stücke zusammen. Antippen dreht sie.",
+  "@handgriff_brief_hilfe": {
+    "description": "Hilfe beim zerrissenen Brief, am Anfang"
+  },
+  "handgriff_brief_lesen": "Welche Stelle verrät etwas? Tippe sie an.",
+  "@handgriff_brief_lesen": {
+    "description": "Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden"
+  },
+  "handgriff_brief_nichts": "Daran ist nichts Auffälliges.",
+  "@handgriff_brief_nichts": {
+    "description": "Antwort auf eine falsche Stelle im Brief"
+  },
+  "handgriff_tipp_lege": "Dieses Stück gehört hierher.",
+  "@handgriff_tipp_lege": {
+    "description": "Tipp beim zerrissenen Brief: ein Stück wird angelegt"
+  },
+  "handgriff_tipp_lies": "Lies diese Stelle noch einmal.",
+  "@handgriff_tipp_lies": {
+    "description": "Tipp beim Lesen des Briefs"
+  },
+  "handgriff_abdruck_hilfe": "Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.",
+  "@handgriff_abdruck_hilfe": {
+    "description": "Hilfe beim Fingerabdruck, am Anfang"
+  },
+  "handgriff_abdruck_verwischt": "Verwischt. Damit lässt sich nichts anfangen.",
+  "@handgriff_abdruck_verwischt": {
+    "description": "Antippen eines unbrauchbaren Fingerabdrucks"
+  },
+  "handgriff_abdruck_vergleichen": "Wem gehört er? Beide Lupen zeigen dieselbe Stelle.",
+  "@handgriff_abdruck_vergleichen": {
+    "description": "Auftrag beim Vergleich mit der Kartei"
+  },
+  "handgriff_abdruck_falsch": "Die Rillen laufen anders. Das ist ein anderer Finger.",
+  "@handgriff_abdruck_falsch": {
+    "description": "Falsche Karte gewählt"
+  },
+  "handgriff_abdruck_doch": "Sieh genauer hin. Eine Karte passt.",
+  "@handgriff_abdruck_doch": {
+    "description": "Zu früh gesagt, dass keine Karte passt"
+  },
+  "handgriff_abdruck_passt": "Passt",
+  "@handgriff_abdruck_passt": {
+    "description": "Knopf: diese Karteikarte passt zum Abdruck"
+  },
+  "handgriff_abdruck_keiner": "Keine passt",
+  "@handgriff_abdruck_keiner": {
+    "description": "Knopf: keine Karteikarte passt zum Abdruck"
+  },
+  "handgriff_abdruck_fremd": "Nicht in der Kartei",
+  "@handgriff_abdruck_fremd": {
+    "description": "Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört"
+  },
+  "handgriff_abdruck_tatort": "Vom Tatort",
+  "@handgriff_abdruck_tatort": {
+    "description": "Beschriftung der Karte mit dem gefundenen Abdruck"
+  },
+  "handgriff_vorige": "Vorige",
+  "@handgriff_vorige": {
+    "description": "Knopf: vorige Karte"
+  },
+  "handgriff_naechste": "Nächste",
+  "@handgriff_naechste": {
+    "description": "Knopf: nächste Karte"
+  },
+  "handgriff_tipp_staub": "Stäube hier.",
+  "@handgriff_tipp_staub": {
+    "description": "Tipp beim Fingerabdruck: hier ist einer"
+  },
+  "handgriff_tipp_abziehen": "Dieser ist klar genug. Tippe ihn an.",
+  "@handgriff_tipp_abziehen": {
+    "description": "Tipp beim Fingerabdruck: diesen abziehen"
+  },
+  "handgriff_tipp_karte": "Diese Karte scheidet aus.",
+  "@handgriff_tipp_karte": {
+    "description": "Tipp beim Vergleich: eine falsche Karte wird durchgestrichen"
+  },
+  "handgriff_tat_hilfe": "Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.",
+  "@handgriff_tat_hilfe": {
+    "description": "Hilfe beim Tathergang, am Anfang"
+  },
+  "handgriff_tat_aussagen": "Aussagen",
+  "@handgriff_tat_aussagen": {
+    "description": "Knopf und Überschrift: was die Zeugen gesagt haben"
+  },
+  "handgriff_tat_los": "Abspielen",
+  "@handgriff_tat_los": {
+    "description": "Knopf: den Tathergang ablaufen lassen"
+  },
+  "handgriff_tat_woanders": "{zeit}: {name} war woanders.",
+  "@handgriff_tat_woanders": {
+    "description": "Einwand beim Abspielen, die Figur steht falsch",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_fehlt": "{zeit}: {name} fehlt noch.",
+  "@handgriff_tat_fehlt": {
+    "description": "Einwand beim Abspielen, die Figur ist nicht aufgestellt",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_nichthier": "{zeit}: {name} war gar nicht hier.",
+  "@handgriff_tat_nichthier": {
+    "description": "Einwand beim Abspielen, die Figur gehört nicht in den Raum",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_stimmt": "So war es",
+  "@handgriff_tat_stimmt": {
+    "description": "Überschrift, wenn der Tathergang stimmt"
+  },
+  "handgriff_tipp_figur": "{name} gehört um diese Zeit hierher.",
+  "@handgriff_tipp_figur": {
+    "description": "Tipp beim Tathergang: eine Figur wird richtig hingestellt",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tipp_weg": "{name} war um diese Zeit nicht hier.",
+  "@handgriff_tipp_weg": {
+    "description": "Tipp beim Tathergang: eine Figur wird weggenommen",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_stand": "{n} von {m}",
+  "@handgriff_stand": {
+    "description": "Handgriff: so viele Spuren sind gefunden",
+    "placeholders": {
+      "n": {"type": "int"},
+      "m": {"type": "int"}
+    }
+  },
+  "zettel_titel": "Unter dem Tisch",
+  "@zettel_titel": {
+    "description": "Fenster für heimliche Zettel und Zwischenrufe im Online-Abend."
+  },
+  "zettel_knopf": "Zettel und Zwischenrufe",
+  "@zettel_knopf": {
+    "description": "Beschriftung des Knopfes, der die Zettel öffnet."
+  },
+  "zettel_fuer_dich": "{zahl, plural, =1{Ein Zettel für dich} other{{zahl} Zettel für dich}}",
+  "@zettel_fuer_dich": {
+    "description": "Papierecke am Bildrand, wenn ungelesene Zettel da sind.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_unterwegs": "Unter dem Tisch wandert ein Zettel.",
+  "@zettel_unterwegs": {
+    "description": "Kurze Meldung für alle, wenn jemand jemandem heimlich etwas zusteckt."
+  },
+  "zettel_alle_offen": "Alle Zettel liegen offen",
+  "@zettel_alle_offen": {
+    "description": "Papierecke in der Auflösung: Jetzt sehen alle jeden Zettel."
+  },
+  "zettel_alle_titel": "Die Zettel des Abends",
+  "@zettel_alle_titel": {
+    "description": "Titel des Fensters in der Auflösung."
+  },
+  "zettel_alle_keine": "Heute Abend blieb alles über dem Tisch.",
+  "@zettel_alle_keine": {
+    "description": "In der Auflösung, wenn niemand einen Zettel geschrieben hat."
+  },
+  "zettel_post": "Für dich",
+  "@zettel_post": {
+    "description": "Überschrift über den erhaltenen Zetteln."
+  },
+  "zettel_auffalten": "Zettel auffalten",
+  "@zettel_auffalten": {
+    "description": "Ansage für Vorleseprogramme auf einem zugefalteten Zettel."
+  },
+  "zettel_schreiben": "Zettel zustecken",
+  "@zettel_schreiben": {
+    "description": "Überschrift über dem Schreiben eines Zettels."
+  },
+  "zettel_hinweis": "Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.",
+  "@zettel_hinweis": {
+    "description": "Regel unter der Überschrift."
+  },
+  "zettel_rest": "{zahl, plural, =0{Kein Zettel mehr in dieser Runde} =1{Noch ein Zettel in dieser Runde} other{Noch {zahl} Zettel in dieser Runde}}",
+  "@zettel_rest": {
+    "description": "Wie viele Zettel dieser Platz noch schreiben darf.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_an": "An wen?",
+  "@zettel_an": {
+    "description": "Auswahl des Empfängers."
+  },
+  "zettel_was": "Was steht darauf?",
+  "@zettel_was": {
+    "description": "Auswahl des Satzes."
+  },
+  "zettel_wer": "Wen meinst du?",
+  "@zettel_wer": {
+    "description": "Auswahl der Figur im Satz."
+  },
+  "zettel_wo": "Welcher Ort?",
+  "@zettel_wo": {
+    "description": "Auswahl des Raums im Satz."
+  },
+  "zettel_unterschreiben": "Mit deinem Namen unterschreiben",
+  "@zettel_unterschreiben": {
+    "description": "Schalter: Der Empfänger erfährt, von wem der Zettel ist."
+  },
+  "zettel_zustecken": "Zustecken",
+  "@zettel_zustecken": {
+    "description": "Knopf, der den Zettel abschickt."
+  },
+  "zettel_zugesteckt": "Zugesteckt.",
+  "@zettel_zugesteckt": {
+    "description": "Kurze Meldung nach dem Abschicken."
+  },
+  "zettel_ohne_namen": "Ohne Unterschrift",
+  "@zettel_ohne_namen": {
+    "description": "Unter einem Zettel, dessen Absender geheim ist."
+  },
+  "zettel_runde": "Runde {runde}",
+  "@zettel_runde": {
+    "description": "Wann ein Zettel zugesteckt wurde.",
+    "placeholders": {
+      "runde": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_von_an": "{von} an {an}",
+  "@zettel_von_an": {
+    "description": "Absender und Empfänger in der Auflösung.",
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "an": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_gelesen": "{name} hat deinen Zettel gelesen",
+  "@zettel_an_gelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_ungelesen": "{name} hat deinen Zettel noch nicht gelesen",
+  "@zettel_an_ungelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_weissWas": "Ich weiß, was du getan hast.",
+  "@zettel_satz_weissWas": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_luegst": "Du lügst.",
+  "@zettel_satz_luegst": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_schweige": "Ich sage nichts. Noch nicht.",
+  "@zettel_satz_schweige": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_angebot": "Ich habe einen Vorschlag für dich.",
+  "@zettel_satz_angebot": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_hilfe": "Hilf mir, dann helfe ich dir.",
+  "@zettel_satz_hilfe": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_zusammen": "Lass uns zusammenhalten.",
+  "@zettel_satz_zusammen": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_beobachtet": "Du wirst beobachtet.",
+  "@zettel_satz_beobachtet": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ablenken": "Lenk die anderen ab.",
+  "@zettel_satz_ablenken": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_verzeih": "Es tut mir leid.",
+  "@zettel_satz_verzeih": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_danke": "Danke. Das vergesse ich dir nicht.",
+  "@zettel_satz_danke": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ja": "Ja.",
+  "@zettel_satz_ja": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_nein": "Nein.",
+  "@zettel_satz_nein": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_traueNicht": "Trau {figur} nicht.",
+  "@zettel_satz_traueNicht": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_luegt": "{figur} lügt.",
+  "@zettel_satz_luegt": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_gesehen": "Ich habe {figur} gesehen.",
+  "@zettel_satz_gesehen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_fragNoch": "Frag {figur} noch einmal.",
+  "@zettel_satz_fragNoch": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_treffen": "Treffpunkt: {ort}.",
+  "@zettel_satz_treffen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_schauNach": "Schau noch einmal nach. Ort: {ort}.",
+  "@zettel_satz_schauNach": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_warDort": "{figur} war dort. Ort: {ort}.",
+  "@zettel_satz_warDort": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      },
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "ruf_titel": "Dazwischenrufen",
+  "@ruf_titel": {
+    "description": "Überschrift über den Zwischenrufen."
+  },
+  "ruf_oh": "Oho!",
+  "@ruf_oh": {
+    "description": "Zwischenruf."
+  },
+  "ruf_verdacht": "Verdächtig!",
+  "@ruf_verdacht": {
+    "description": "Zwischenruf."
+  },
+  "ruf_unsinn": "Unsinn!",
+  "@ruf_unsinn": {
+    "description": "Zwischenruf."
+  },
+  "ruf_bravo": "Bravo!",
+  "@ruf_bravo": {
+    "description": "Zwischenruf."
+  },
+  "ruf_ruhe": "Ruhe!",
+  "@ruf_ruhe": {
+    "description": "Zwischenruf."
+  },
+  "online_fehler_zettel_leer": "In dieser Runde hast du keinen Zettel mehr.",
+  "@online_fehler_zettel_leer": {
+    "description": "Meldung, wenn die Zettel der Runde verbraucht sind."
+  },
+  "online_fehler_zu_schnell": "Einen Moment, gleich darfst du wieder rufen.",
+  "@online_fehler_zu_schnell": {
+    "description": "Meldung bei zu schnellen Zwischenrufen."
+  },
+  "profil_reiter_detektiv": "Detektiv",
+  "@profil_reiter_detektiv": {
+    "description": "Reiter im Profil: Kleidung und Klasse."
+  },
+  "profil_reiter_musik": "Musik",
+  "@profil_reiter_musik": {
+    "description": "Reiter im Profil: die Plattenkiste."
+  },
+  "profil_reiter_einstellungen": "Einstellungen",
+  "@profil_reiter_einstellungen": {
+    "description": "Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand."
+  },
+  "profil_medaillen": "Medaillen",
+  "@profil_medaillen": {
+    "description": "Überschrift über den Erfolgen im Profil."
+  },
+  "profil_fach_kleidung": "Kleidung",
+  "@profil_fach_kleidung": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_gesicht": "Gesicht",
+  "@profil_fach_gesicht": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_haare": "Haare",
+  "@profil_fach_haare": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_wuerfeln": "Aussehen auswürfeln",
+  "@profil_wuerfeln": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_schal": "Schal",
+  "@profil_schal": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege": "Züge",
+  "@profil_zuege": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_markant": "Markant",
+  "@profil_zuege_markant": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_weich": "Weich",
+  "@profil_zuege_weich": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haut": "Hautton",
+  "@profil_haut": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart": "Bart",
+  "@profil_bart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_ohne": "Ohne",
+  "@profil_bart_ohne": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_schnurrbart": "Schnurrbart",
+  "@profil_bart_schnurrbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_vollbart": "Vollbart",
+  "@profil_bart_vollbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_brille": "Brille",
+  "@profil_brille": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur": "Frisur",
+  "@profil_frisur": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haarfarbe": "Haarfarbe",
+  "@profil_haarfarbe": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_kurz": "Kurz",
+  "@profil_frisur_kurz": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_seitenscheitel": "Scheitel",
+  "@profil_frisur_seitenscheitel": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zurueck": "Gekämmt",
+  "@profil_frisur_zurueck": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_locken": "Locken",
+  "@profil_frisur_locken": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_lang": "Lang",
+  "@profil_frisur_lang": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zopf": "Zopf",
+  "@profil_frisur_zopf": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_glatze": "Glatze",
+  "@profil_frisur_glatze": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_ton": "Ton {n}",
+  "@profil_ton": {
+    "description": "Farbfeld für Haut oder Haar, nur für Vorleseprogramme.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "karten_blatt_vorige": "Vorige Karte",
+  "karten_blatt_naechste": "Nächste Karte",
+  "handgriff_dietrich_hilfe": "Halte einen Stift gedrückt und schieb ihn langsam hoch.",
+  "@handgriff_dietrich_hilfe": {
+    "description": "Hilfe beim Schlossknacken, am Anfang"
+  },
+  "handgriff_dietrich_locker": "Der ist noch locker. Ein anderer Stift klemmt.",
+  "@handgriff_dietrich_locker": {
+    "description": "Schlossknacken: dieser Stift ist noch nicht dran"
+  },
+  "handgriff_dietrich_klick": "Klick. Jetzt loslassen.",
+  "@handgriff_dietrich_klick": {
+    "description": "Schlossknacken: der Stift ist hoch genug"
+  },
+  "handgriff_dietrich_zuweit": "Zu weit. Ein Stift ist wieder gefallen.",
+  "@handgriff_dietrich_zuweit": {
+    "description": "Schlossknacken: der Stift wurde zu hoch gedrückt"
+  },
+  "handgriff_tipp_stift": "Dieser Stift klemmt. Schieb ihn bis zur Linie.",
+  "@handgriff_tipp_stift": {
+    "description": "Tipp beim Schlossknacken"
+  },
+  "handgriff_tresor_hilfe": "Dreh langsam und achte auf den lauten Klick.",
+  "@handgriff_tresor_hilfe": {
+    "description": "Hilfe am Tresor beim Lauschen"
+  },
+  "handgriff_tresor_code": "Stell die Zahlen nacheinander ein.",
+  "@handgriff_tresor_code": {
+    "description": "Hilfe am Tresor, wenn man die Zahlen kennt"
+  },
+  "handgriff_tresor_rechts": "Nach rechts drehen",
+  "@handgriff_tresor_rechts": {
+    "description": "Drehrichtung am Tresorrad"
+  },
+  "handgriff_tresor_links": "Nach links drehen",
+  "@handgriff_tresor_links": {
+    "description": "Drehrichtung am Tresorrad"
+  },
+  "handgriff_tresor_nehmen": "Hier",
+  "@handgriff_tresor_nehmen": {
+    "description": "Knopf am Tresor: diese Zahl gilt"
+  },
+  "handgriff_tresor_sitzt": "Die Zahl sitzt. Jetzt andersherum.",
+  "@handgriff_tresor_sitzt": {
+    "description": "Tresor: eine Zahl ist gefunden"
+  },
+  "handgriff_tresor_nichts": "Hier klickt nichts. Such weiter.",
+  "@handgriff_tresor_nichts": {
+    "description": "Tresor: das war nicht die richtige Stelle"
+  },
+  "handgriff_tresor_falsch": "Der Griff sitzt fest. Noch einmal von vorn.",
+  "@handgriff_tresor_falsch": {
+    "description": "Tresor: die Zahlenfolge stimmt nicht"
+  },
+  "handgriff_tresor_schnell": "Zu schnell. So hörst du nichts.",
+  "@handgriff_tresor_schnell": {
+    "description": "Tresor: das Rad wird zu schnell gedreht"
+  },
+  "handgriff_notizen": "Notizen",
+  "@handgriff_notizen": {
+    "description": "Knopf und Überschrift: was man schon weiß"
+  },
+  "handgriff_tipp_zahl": "Lausch zwischen {von} und {bis}.",
+  "@handgriff_tipp_zahl": {
+    "description": "Tipp am Tresor beim Lauschen",
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "bis": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_tipp_code": "Die {nr}. Zahl ist {zahl}.",
+  "@handgriff_tipp_code": {
+    "description": "Tipp am Tresor, wenn man die Zahlen kennen kann",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      },
+      "zahl": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_lauschen_naeher": "Geh näher heran, aber bleib aus den gelben Blickfeldern.",
+  "@schleichen_lauschen_naeher": {
+    "description": "Belauschen: noch zu weit weg, man versteht nichts"
+  },
+  "schleichen_lauschen_weiter": "Du verstehst jedes Wort. Bleib, wo du bist.",
+  "@schleichen_lauschen_weiter": {
+    "description": "Belauschen: nah genug, bevor das erste Wort fällt"
+  },
+  "schleichen_gleich": "Gleich dreht sich jemand um!",
+  "@schleichen_gleich": {
+    "description": "Belauschen und Folgen: Warnung kurz vor einem Blick"
+  },
+  "schleichen_gesehen": "Weg aus dem Blickfeld, schnell!",
+  "@schleichen_gesehen": {
+    "description": "Belauschen und Folgen: Der Detektiv wird gerade gesehen"
+  },
+  "schleichen_folgen_weiter": "Bleib dran, aber nicht zu dicht.",
+  "@schleichen_folgen_weiter": {
+    "description": "Folgen: alles in Ordnung"
+  },
+  "schleichen_folgen_naeher": "Beeil dich, sonst ist {name} weg.",
+  "@schleichen_folgen_naeher": {
+    "description": "Folgen: Die Person ist weit voraus",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_folgen_kalt": "Du verlierst {name}. Folge den Fußspuren!",
+  "@schleichen_folgen_kalt": {
+    "description": "Folgen: Die Person ist fast außer Reichweite",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_belauscht": "Du hast alles gehört.",
+  "@schleichen_belauscht": {
+    "description": "Belauschen: Ende, gelungen"
+  },
+  "schleichen_gefolgt": "Du weißt jetzt, wohin {name} wollte.",
+  "@schleichen_gefolgt": {
+    "description": "Folgen: Ende, gelungen",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "schleichen_entdeckt": "Man hat dich bemerkt.",
+  "@schleichen_entdeckt": {
+    "description": "Belauschen und Folgen: Ende, entdeckt"
+  },
+  "schleichen_verloren": "{name} ist verschwunden.",
+  "@schleichen_verloren": {
+    "description": "Folgen: Ende, Spur verloren",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "selbst_knopf": "Selbst nachsehen",
+  "@selbst_knopf": {
+    "description": "Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab"
+  },
+  "selbst_folge": "Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.",
+  "@selbst_folge": {
+    "description": "Würfeltafel: unter dem Knopf „Selbst nachsehen“"
+  },
+  "selbst_folge_gruendlich": "Du suchst gründlich: Ein Tipp ist frei.",
+  "@selbst_folge_gruendlich": {
+    "description": "Würfeltafel: unter dem Knopf „Selbst nachsehen“, wenn gründlich gesucht wird"
+  },
+  "selbst_gefunden": "Selbst gefunden, ganz ohne Hilfe",
+  "@selbst_gefunden": {
+    "description": "Ergebnis nach dem Selbstsuchen: Erfolg"
+  },
+  "selbst_mit_hilfe": "Selbst gefunden, mit etwas Hilfe",
+  "@selbst_mit_hilfe": {
+    "description": "Ergebnis nach dem Selbstsuchen: Teilerfolg"
+  },
+  "selbst_protokoll": "selbst nachgesehen",
+  "@selbst_protokoll": {
+    "description": "Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)"
+  },
+  "handgriff_band_hilfe": "Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.",
+  "@handgriff_band_hilfe": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_band_schnitt": "Schnitt",
+  "@handgriff_band_schnitt": {
+    "description": "Handgriff Tonband: goldener Knopf, hier wurde geschnitten"
+  },
+  "handgriff_band_nichts": "Hier läuft die Uhr gleichmäßig. Such weiter.",
+  "@handgriff_band_nichts": {
+    "description": "Handgriff Tonband: an dieser Stelle ist kein Schnitt"
+  },
+  "handgriff_band_gefunden": "Ja. Hier hat jemand geschnitten.",
+  "@handgriff_band_gefunden": {
+    "description": "Handgriff Tonband: Schnitt gefunden"
+  },
+  "handgriff_band_schnipsel": "Welcher Schnipsel passt? Hör auf die Uhr.",
+  "@handgriff_band_schnipsel": {
+    "description": "Handgriff Tonband: zweite Aufgabe"
+  },
+  "handgriff_band_kleben": "Einkleben",
+  "@handgriff_band_kleben": {
+    "description": "Handgriff Tonband: goldener Knopf, Schnipsel festkleben"
+  },
+  "handgriff_band_falsch": "Die Uhr stolpert noch immer. Es ist ein anderer.",
+  "@handgriff_band_falsch": {
+    "description": "Handgriff Tonband: falscher Schnipsel"
+  },
+  "handgriff_band_langsam": "Langsam",
+  "@handgriff_band_langsam": {
+    "description": "Handgriff Tonband: halbes Tempo"
+  },
+  "handgriff_band_tipp": "Irgendwo in diesem hellen Stück.",
+  "@handgriff_band_tipp": {
+    "description": "Handgriff Tonband: Tipp zur Schnittstelle"
+  },
+  "handgriff_band_tipp_teil": "Hör dir diesen noch einmal an.",
+  "@handgriff_band_tipp_teil": {
+    "description": "Handgriff Tonband: Tipp zum richtigen Schnipsel"
+  },
+  "handgriff_band_ganz": "Und jetzt alles, ohne Lücke.",
+  "@handgriff_band_ganz": {
+    "description": "Handgriff Tonband: das vollständige Band läuft"
+  },
+  "handgriff_klavier_hilfe": "Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.",
+  "@handgriff_klavier_hilfe": {
+    "description": "Handgriff Klavier: erste Anleitung"
+  },
+  "handgriff_klavier_hoeren": "Anhören",
+  "@handgriff_klavier_hoeren": {
+    "description": "Handgriff Klavier: goldener Knopf, Melodie vorspielen"
+  },
+  "handgriff_klavier_nochmal": "Noch einmal",
+  "@handgriff_klavier_nochmal": {
+    "description": "Handgriff Klavier: goldener Knopf, Melodie wieder vorspielen"
+  },
+  "handgriff_klavier_du": "Jetzt du.",
+  "@handgriff_klavier_du": {
+    "description": "Handgriff Klavier: man ist an der Reihe"
+  },
+  "handgriff_klavier_falsch": "Knapp daneben. Hör noch einmal hin.",
+  "@handgriff_klavier_falsch": {
+    "description": "Handgriff Klavier: falscher Ton"
+  },
+  "handgriff_klavier_weiter": "Gut. Und weiter.",
+  "@handgriff_klavier_weiter": {
+    "description": "Handgriff Klavier: Runde geschafft"
+  },
+  "handgriff_klavier_tipp": "Diese Taste kommt als Nächste.",
+  "@handgriff_klavier_tipp": {
+    "description": "Handgriff Klavier: Tipp"
+  },
+  "handgriff_stimme_hilfe": "Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.",
+  "@handgriff_stimme_hilfe": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tempo": "Tempo",
+  "@handgriff_stimme_tempo": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_rauschen": "Rauschen",
+  "@handgriff_stimme_rauschen": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_brummen": "Brummen",
+  "@handgriff_stimme_brummen": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_klar": "Jetzt ist die Stimme klar.",
+  "@handgriff_stimme_klar": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_weiter": "Vergleichen",
+  "@handgriff_stimme_weiter": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_frage": "Wer ist das am Telefon?",
+  "@handgriff_stimme_frage": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_vergleich": "Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.",
+  "@handgriff_stimme_vergleich": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_anruf": "Anruf",
+  "@handgriff_stimme_anruf": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_keine": "Keine davon",
+  "@handgriff_stimme_keine": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_wahl": "Das ist die Stimme",
+  "@handgriff_stimme_wahl": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_falsch": "Nein. An der Naht passt nichts zusammen.",
+  "@handgriff_stimme_falsch": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tipp_tempo": "Dreh am Tempo bis zu dem goldenen Punkt.",
+  "@handgriff_stimme_tipp_tempo": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tipp_regler": "Dreh diesen Knopf bis zu dem goldenen Punkt.",
+  "@handgriff_stimme_tipp_regler": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "handgriff_stimme_tipp_weg": "Eine Stimme kannst du streichen.",
+  "@handgriff_stimme_tipp_weg": {
+    "description": "Handgriff Tonband: erste Anleitung"
+  },
+  "pult_reiter_ablauf": "Ablauf",
+  "@pult_reiter_ablauf": {
+    "description": "Klangpult: Reiter mit den Schritten des Abends"
+  },
+  "pult_naechster": "Nächster Schritt",
+  "@pult_naechster": {
+    "description": "Klangpult: Knopf, der zum nächsten Schritt des Abends springt"
+  },
+  "notizbuch_alle": "Alle",
+  "@notizbuch_alle": {
+    "description": "Notizbuch: Filter über alle Personen"
+  },
+  "notizbuch_aussagen": "Aussagen",
+  "@notizbuch_aussagen": {
+    "description": "Notizbuch: Reiter mit den Antworten und Aussagen"
+  },
+  "notizbuch_funde": "Funde",
+  "@notizbuch_funde": {
+    "description": "Notizbuch: Reiter mit den Funden"
+  },
+  "notizbuch_wuerfe": "Würfe",
+  "@notizbuch_wuerfe": {
+    "description": "Notizbuch: Reiter mit dem Würfelprotokoll"
+  },
+  "notizbuch_filter": "Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.",
+  "@notizbuch_filter": {
+    "description": "Notizbuch: Hinweis über den Gesichtern zum Filtern"
+  },
+  "notizbuch_nichts": "Zu {name} steht hier noch nichts.",
+  "@notizbuch_nichts": {
+    "description": "Notizbuch: Mit gewählter Person gibt es in diesem Teil keinen Eintrag",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tagesfall_markieren": "Tippe auf einen Satz, um ihn anzustreichen.",
+  "@tagesfall_markieren": {
+    "description": "Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen."
   }
 }

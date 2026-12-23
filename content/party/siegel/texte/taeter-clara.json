@@ -1,0 +1,52 @@
+{
+  "settingId": "siegel",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung clara.",
+  "eintraege": [
+    {
+      "rolle": "clara",
+      "tarnung": "Du sagst: Du hast im Sturm Schallplatten gehört, und wer will, darf gern mitsingen. Bleib dabei freundlich und ein wenig zerstreut. Wenn jemand zu lange fragt, zeichne ihn.",
+      "tatwissen": [
+        {
+          "text": "Am Morgen findest du zwischen deinen Heften einen Zettel des Professors an den Verlag."
+        },
+        {
+          "ref": "spur:spur_hefte_zettel"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den Silberhammer vom Samtkissen und legst ihn unter dein Zeichenbrett."
+        },
+        {
+          "text": "Im Sturm stellst du die Musik an und gehst zum Grab. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst die Teedose mit, schiebst die Tür zu und verschließt sie mit roter Masse aus dem Eimer."
+        },
+        {
+          "ref": "spur:spur_kittel_rot"
+        },
+        {
+          "text": "Die Dose steckst du nach dem Sturm in eine deiner Kartenröhren."
+        },
+        {
+          "ref": "spur:spur_roehre_dose"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_clara_fluch"
+        },
+        {
+          "ref": "luege:luege_clara_buch"
+        },
+        {
+          "ref": "nebendelikt:nd_brot"
+        },
+        {
+          "text": "Kommt es heraus, steht dein Name endlich in jeder Zeitung, nur an der falschen Stelle."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

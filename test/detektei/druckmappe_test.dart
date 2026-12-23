@@ -4,14 +4,15 @@
 // Personenzahl vor (an den Grenzen 6 und 20) und die Namen auf „Senden an …“. „Druckmappe
 // vorbereiten“ zeigt die KammerTafel für die eingestellten Werte, nie die alte
 // Druckfassung und nie die Erzählerakte. „Zurück“ führt dorthin, woher man kam. Eine
-// Akte ohne Kammerspiel hat keine Druckmappe. Inhalt und Schriften kommen aus dem
-// Bündel, wie im Browser.
+// Akte ohne Kammerspiel zeigt stattdessen ihr Druckspiel mit freiem Fall. Inhalt und
+// Schriften kommen aus dem Bündel, wie im Browser.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
 import 'package:mordakte/meta/meta_store.dart';
@@ -19,7 +20,6 @@ import 'package:mordakte/party/datei_knopf.dart';
 import 'package:mordakte/party/druck_tafel.dart';
 import 'package:mordakte/party/kammer_laden.dart';
 import 'package:mordakte/party/kammer_tafel.dart';
-import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/kammer_io.dart' show ladeKammerInhalt;
 import 'package:mordakte_core/party_druck.dart' show kammerTeile;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,13 +30,13 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   /// Öffnet [ort] auf einem Handy (390 px) und wartet, bis [bereit] da ist.
-  Future<AppState> oeffnen(WidgetTester t, String ort, {Finder? bereit, GaesteListe? gaeste}) async {
+  Future<AppState> oeffnen(WidgetTester t, String ort, {Finder? bereit, GaesteListe? gaeste, String akte = 'schlosskeller'}) async {
     t.view.physicalSize = const Size(390, 844);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
     final meta = MetaStore.memory()..name = 'Test';
-    if (gaeste != null) meta.setzeGaesteliste('schlosskeller', gaeste);
+    if (gaeste != null) meta.setzeGaesteliste(akte, gaeste);
     final state = AppState(meta: meta, scenarios: const {});
     await t.runAsync(() async {
       await AktenKatalog.laden();
@@ -53,6 +53,14 @@ void main() {
   }
 
   final vorbereiten = find.text(_de.detektei_druck_vorbereiten);
+
+  /// Jeder Schritt der Anleitung steht einmal da, die Nummer daneben.
+  void schritte(String anleitung) {
+    for (final z in anleitung.split('\n').where((z) => z.startsWith(RegExp(r'\d\. ')))) {
+      expect(find.text(z.substring(3)), findsOneWidget, reason: z);
+    }
+  }
+
 
   /// Die Tafel nach „Druckmappe vorbereiten“.
   KammerTafel tafel(WidgetTester t) => t.widget<KammerTafel>(find.byType(KammerTafel));
@@ -73,7 +81,7 @@ void main() {
 
   test('Ein Kammerspiel hat nur der Schlosskeller', () {
     expect(hatKammerspiel('schlosskeller'), isTrue);
-    for (final id in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', '']) {
+    for (final id in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel', '']) {
       expect(hatKammerspiel(id), isFalse, reason: id);
     }
   });
@@ -99,14 +107,14 @@ void main() {
     final state = await oeffnen(t, Routes.druckmappeVon('schlosskeller'), bereit: vorbereiten);
     expect(vorbereiten, findsOneWidget);
     expect(find.text(_de.detektei_druck_titel), findsOneWidget);
-    expect(find.text(_de.detektei_druck_personen.toUpperCase()), findsOneWidget);
+    expect(find.text(_de.detektei_druck_personen), findsOneWidget);
     expect(find.text(_de.detektei_druck_personen_anzahl('10')), findsOneWidget, reason: 'Vorgabe ohne Gästeliste');
     expect(find.text(_de.detektei_druck_personen_rollen('8')), findsOneWidget);
-    expect(find.text(_de.detektei_druck_detektiv.toUpperCase()), findsOneWidget);
+    expect(find.text(_de.detektei_druck_detektiv), findsOneWidget);
     expect(find.text(_de.detektei_druck_detektiv_m), findsOneWidget);
     expect(find.text(_de.detektei_druck_detektiv_w), findsOneWidget);
     // Was es im Kammerspiel nicht gibt (der Fall ist fest): Texte der Einrichtung eines Abends.
-    for (final weg in ['DER FALL', 'Zufall', 'Code eingeben', 'WIE LANGE DAUERT EINE RUNDE?', 'Kurzer Abend', 'Langer Abend']) {
+    for (final weg in ['Der Fall', 'Zufall', 'Code eingeben', 'Wie lange dauert eine Runde?', 'Kurzer Abend', 'Langer Abend']) {
       expect(find.text(weg), findsNothing, reason: weg);
     }
     expect(find.textContaining('Minuten'), findsNothing);
@@ -114,7 +122,7 @@ void main() {
     expect(find.textContaining('Moment'), findsNothing);
     expect(find.byType(TextField), findsNothing, reason: 'Keine Namensfelder und kein Code');
     // Der Deckel nennt die Schritte des neuen Ablaufs.
-    expect(find.text(_de.detektei_druck_hinweis), findsOneWidget);
+    schritte(_de.detektei_druck_hinweis);
     expect(_de.detektei_druck_hinweis, isNot(contains('Fall')));
     await schliessen(t, state);
   });
@@ -220,8 +228,8 @@ void main() {
   testWidgets('„Zurück“ führt in die Detektei oder auf die Akte, woher man kam', (t) async {
     var state = await oeffnen(t, Routes.druckmappeVon('schlosskeller', ausDetektei: true), bereit: vorbereiten);
     await t.tap(find.text(_de.common_back));
-    await warten(t, find.text(_de.detektei_neuer_abend));
-    expect(find.text(_de.detektei_neuer_abend), findsOneWidget);
+    await warten(t, find.byType(DetekteiSeite));
+    expect(find.byType(DetekteiSeite), findsOneWidget);
     expect(find.text(_de.detektei_akte_spielen), findsNothing);
     await schliessen(t, state);
 
@@ -236,15 +244,40 @@ void main() {
     await schliessen(t, state);
   });
 
-  testWidgets('Eine Akte ohne Kammerspiel hat keine Druckmappe', (t) async {
-    final state = await oeffnen(t, Routes.druckmappeVon('blue_palm'), bereit: find.text(_de.detektei_druck_keine));
-    expect(find.text(_de.detektei_druck_keine), findsOneWidget);
+  testWidgets('Eine Akte ohne Kammerspiel zeigt ihr Druckspiel: Rollen, Detektiv und ein Fall, der gemerkt bleibt', (t) async {
+    final gaeste = GaesteListe.ausJson({
+      'personen': 5,
+      'gaeste': [{'name': 'Ayla', 'figur': 'viv'}],
+    });
+    final state = await oeffnen(t, Routes.druckmappeVon('blue_palm'), bereit: find.byType(DruckTafel), gaeste: gaeste, akte: 'blue_palm');
+    DruckTafel tafel() => t.widget<DruckTafel>(find.byType(DruckTafel));
+    schritte(_de.druckspiel_hinweis);
     expect(vorbereiten, findsNothing);
     expect(find.byType(KammerTafel), findsNothing);
-    expect(find.byType(DruckTafel), findsNothing);
-    expect(find.byType(MAktenmappe), findsOneWidget, reason: 'Der Deckel bleibt');
+
+    // Die Gästeliste gibt die Rollenzahl vor.
+    expect(find.text(_de.detektei_druck_personen_anzahl('7')), findsOneWidget);
+    expect(tafel().sitzung.einstellungen.rollen, 5);
+    expect(tafel().druckspiel, isTrue);
+    expect(find.text(_de.druck_senden_an('Ayla')), findsOneWidget);
+
+    // Andere Einstellungen ändern den Fall nicht, sonst passten nachgedruckte Hefte nicht mehr.
+    final code = tafel().sitzung.fallCode.code;
+    expect(state.meta.druckCode('blue_palm'), code);
+    await tippe(t, find.byTooltip(_de.detektei_druck_personen_mehr));
+    expect(tafel().sitzung.einstellungen.rollen, 6);
+    await tippe(t, find.text('Inspektor'));
+    expect(tafel().sitzung.einstellungen.detektiv, 'm');
+    expect(tafel().sitzung.fallCode.code, code);
+    expect(find.text(_de.druckspiel_fall_hinweis(code)), findsOneWidget);
+
+    await tippe(t, find.text(_de.druckspiel_fall_neu));
+    final neu = tafel().sitzung.fallCode.code;
+    expect(neu, isNot(code));
+    expect(state.meta.druckCode('blue_palm'), neu);
     await schliessen(t, state);
   });
+
 }
 
 /// Rollt [f] in die Mitte (über die Fußleiste) und tippt darauf.

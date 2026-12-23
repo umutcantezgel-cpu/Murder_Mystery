@@ -170,9 +170,17 @@ class GastStreifzug implements StreifzugAbend {
 
   @override
   String get detektivName => c.nameVon(c.ichId);
+  @override
+  String? get detektivGeschlecht => c.detektivGeschlecht;
 
   @override
-  Widget? rundenstart(BuildContext context) => null;
+  Widget? rundenstart(BuildContext context, VoidCallback los) => null;
+
+  @override
+  VoidCallback? get uhrStarten => null;
+
+  @override
+  bool get uhrNachStart => false;
 }
 
 /// Statuskarte der übrigen Gäste im Streifzug (R17): Der Detektiv streift
@@ -199,10 +207,7 @@ Widget? gastStreifzugStatus(GastKontext c) {
     key: const ValueKey('gast-streifzug'),
     padding: const EdgeInsets.only(bottom: MMass.s16),
     child: MBlatt(
-      art: PapierArt.notiz,
       hervorgehoben: mich,
-      neigung: -0.004,
-      samen: 29 + c.runde,
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -213,7 +218,7 @@ Widget? gastStreifzugStatus(GastKontext c) {
           for (final (text, key) in punkte)
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
-              child: Text(text, key: key, style: mich && key != null ? MPapierSchrift.hand.copyWith(fontSize: 20) : MPapierSchrift.text),
+              child: Text(text, key: key, style: mich && key != null ? MPapierSchrift.kursiv.copyWith(fontSize: 21, color: MRoh.akzentHell) : MPapierSchrift.text),
             ),
         ],
       ),
@@ -226,9 +231,12 @@ Widget? gastStreifzugStatus(GastKontext c) {
 /// Treffpunkt oder sein Ermittlungsort im Keller), darunter ein Satz dazu. Sie
 /// nimmt keine Eingabe an und meldet nichts.
 class StreifzugZuschauer extends StatefulWidget {
-  const StreifzugZuschauer({super.key, required this.daten, required this.weg, required this.uhrzeit, required this.person, this.welt});
+  const StreifzugZuschauer({super.key, required this.daten, required this.weg, required this.uhrzeit, required this.person, this.detektivGeschlecht, this.welt});
 
   final PartyDaten daten;
+
+  /// Detektivin (`w`) oder Detektiv (`m`) an diesem Abend.
+  final String? detektivGeschlecht;
 
   /// Öffentliche Ansicht `streifzug` des Raums.
   final Map<String, Object?> weg;
@@ -283,6 +291,7 @@ class _StreifzugZuschauerState extends State<StreifzugZuschauer> {
     if (alt != null) WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(alt.dispose()));
     _stelle = schluessel;
     return _karte = AbendKarte(widget.daten, w.welt, w.szenarien,
+        detektivGeschlecht: widget.detektivGeschlecht,
         lage: WeltLage(lang: true, uhr: Uhrzeit.parse(widget.uhrzeit)), ebene: ebene, start: ebene == kellerEbene && punkt == null ? null : punkt)
       ..bewegungReduziert = MediaQuery.disableAnimationsOf(context);
   }
@@ -306,13 +315,12 @@ class _StreifzugZuschauerState extends State<StreifzugZuschauer> {
       mainAxisSize: MainAxisSize.min,
       children: [
         OnlineRegisterKopf(l.streifzug_zuschauer_titel.toUpperCase()),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(MMass.r10),
+        ClipRect(
           child: SizedBox(
-            height: 260,
+            height: 300,
             child: k == null
                 ? const Center(child: SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 3)))
-                : IgnorePointer(child: GameView(key: ValueKey('zuschauer-$_stelle'), session: k, steuerung: false, kameraPassend: true)),
+                : IgnorePointer(child: GameView(key: ValueKey('zuschauer-$_stelle'), session: k, steuerung: false, kameraPassend: true, umgebung: onlineUmgebung(context))),
           ),
         ),
         const SizedBox(height: MMass.s8),

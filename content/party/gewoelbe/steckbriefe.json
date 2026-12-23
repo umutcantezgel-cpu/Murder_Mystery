@@ -1,0 +1,216 @@
+{
+  "settingId": "spuk_im_gewoelbe",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Detektiv ein Kostümtipp, Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "adnan",
+      "kostuem": "Schwarze Jacke mit vielen Taschen, graue Mütze",
+      "auftritt": [
+        "Prüf alles, was wackelt",
+        "Sag „locker“, auch wenn es knifflig ist",
+        "Zieh Werkzeug aus jeder Tasche"
+      ],
+      "satz": "Gib mir zwei Minuten und einen Kabelbinder."
+    },
+    {
+      "figur": "rojda",
+      "kostuem": "Schwarzer Hoodie, Turnschuhe, große Kopfhörer",
+      "auftritt": [
+        "Halte lauschend die Hand ans Ohr",
+        "Mach Geräusche statt Worte",
+        "Bitte andere kurz um Ruhe"
+      ],
+      "satz": "Hört ihr, wie schön das klingt?"
+    },
+    {
+      "figur": "merle",
+      "kostuem": "Grüne Jacke, weiße Bluse, Haarspange, Notizheft",
+      "auftritt": [
+        "Erzähl ungefragt Fun Facts",
+        "Zeichne Kleinigkeiten in dein Heft",
+        "Zähl beim Gehen die Stufen"
+      ],
+      "satz": "Wusstet ihr eigentlich, dass Burgen Toiletten hatten?"
+    },
+    {
+      "figur": "jonas",
+      "kostuem": "Kariertes Hemd, Pullover, sehr große Armbanduhr",
+      "auftritt": [
+        "Zähl deine Punkte an den Fingern",
+        "Zeig oft auf deine Uhr",
+        "Ruf ständig alle zusammen"
+      ],
+      "satz": "Leute, wir liegen wunderbar im Zeitplan."
+    },
+    {
+      "figur": "paulina",
+      "kostuem": "Dunkelblauer Blazer, schmale Brille, Kugelschreiber",
+      "auftritt": [
+        "Heb bei Behauptungen eine Augenbraue",
+        "Lass dir alles unterschreiben",
+        "Rechne im Kopf mit"
+      ],
+      "satz": "Hast du das auch schriftlich?"
+    },
+    {
+      "figur": "diyar",
+      "kostuem": "Dunkelblaue Jacke, rotes Halstuch, bunte Pflaster",
+      "auftritt": [
+        "Frag, wie es allen geht",
+        "Sprich langsam und ruhig",
+        "Biete Pflaster für alles an"
+      ],
+      "satz": "Erst mal hinsetzen und atmen."
+    },
+    {
+      "figur": "emre",
+      "kostuem": "Braune Lederjacke mit vielen Ansteckern",
+      "auftritt": [
+        "Kündige deine Auftritte an",
+        "Summ, wenn du schmollst",
+        "Trommle leise mit den Fingern"
+      ],
+      "satz": "Und Vorhang, das war doch schon sehr schön."
+    },
+    {
+      "figur": "lejla",
+      "kostuem": "Blauer Pullover, tiefer Dutt, Marienkäfer-Ohrringe",
+      "auftritt": [
+        "Erklär Gefühle mit Biologie",
+        "Nick wie eine Lehrerin",
+        "Fotografiere Krümel und kleine Tiere"
+      ],
+      "satz": "Das ist normal, Pinguine machen das auch."
+    },
+    {
+      "figur": "tomasz",
+      "kostuem": "Dunkelblaue Kochschürze, Kochmütze, Geschirrtuch",
+      "auftritt": [
+        "Lass jeden etwas probieren",
+        "Zähl leise rückwärts",
+        "Rück ständig die Schürze gerade"
+      ],
+      "satz": "Fehlt da noch Salz, ganz ehrlich?"
+    },
+    {
+      "figur": "annika",
+      "kostuem": "Gelbe Latzhose, Bleistift am Ohr, Farbkleckse",
+      "auftritt": [
+        "Zeichne mit dem Finger auf Tische",
+        "Beschreib Geräusche als Farben",
+        "Rück schiefe Bilder gerade"
+      ],
+      "satz": "Dieses Quietschen war eindeutig orange."
+    },
+    {
+      "figur": "berfin",
+      "kostuem": "Blaue Daunenjacke mit Saturn, Stirnlampe",
+      "auftritt": [
+        "Schau beim Reden nach oben",
+        "Rechne Wege in Lichtjahre um",
+        "Staune über Kleinigkeiten"
+      ],
+      "satz": "Dieses Licht ist viel älter als wir."
+    },
+    {
+      "figur": "dino",
+      "kostuem": "Graue Weste, Hemd, Brille, Zollstock",
+      "auftritt": [
+        "Klopf an jede Wand",
+        "Miss etwas aus und nick zufrieden",
+        "Lob Mauern mehr als Menschen"
+      ],
+      "satz": "Das steht noch, wenn wir längst weg sind."
+    },
+    {
+      "figur": "selin",
+      "kostuem": "Dunkelblauer Hosenanzug, Pferdeschwanz, rote Brosche",
+      "auftritt": [
+        "Antworte trocken und knapp",
+        "Rechne anderen alles vor",
+        "Lächle erst beim zweiten Witz"
+      ],
+      "satz": "Das wären dann zwölf Raten, ohne Keks."
+    },
+    {
+      "figur": "kamil",
+      "kostuem": "Blaue Cordweste, Arbeitshose, flacher Bleistift",
+      "auftritt": [
+        "Beginn jeden Satz mit „Na ja“",
+        "Fühl mit dem Daumen über Kanten",
+        "Brumm zustimmend"
+      ],
+      "satz": "Na ja, kann man so machen."
+    },
+    {
+      "figur": "derya",
+      "kostuem": "Dunkelroter Blazer mit Einstecktuch",
+      "auftritt": [
+        "Falte dein Einstecktuch neu",
+        "Beruhige alle, auch die Ruhigen",
+        "Frag, was schlimmstenfalls passiert"
+      ],
+      "satz": "Keine Sorge, das ist abgedeckt."
+    },
+    {
+      "figur": "amar",
+      "kostuem": "Dunkles Sakko, glänzende Manschettenknöpfe, gekämmte Haare",
+      "auftritt": [
+        "Beschreib Räume mit großen Gesten",
+        "Nenn jeden Nachteil Potenzial",
+        "Begrüß alle wie gute Kunden"
+      ],
+      "satz": "Das ist nicht klein, das ist gemütlich."
+    },
+    {
+      "figur": "henrik",
+      "kostuem": "Rostrote Jacke, Lederhut mit Feder",
+      "auftritt": [
+        "Vergleich Menschen mit Bienen",
+        "Geh langsam und schau genau",
+        "Riech an allem, was aus Holz ist"
+      ],
+      "satz": "Im Wald wäre das längst geklärt."
+    },
+    {
+      "figur": "elif",
+      "kostuem": "Blaues Blusenkleid, runder Anstecker am Kragen",
+      "auftritt": [
+        "Ruf „Einspruch“, wenn dir danach ist",
+        "Lies Regeln laut vor",
+        "Verteidige jeden, der schweigt"
+      ],
+      "satz": "Rein rechtlich ist das mein Stuhl."
+    },
+    {
+      "figur": "azad",
+      "kostuem": "Schwarze Lederjacke, roter Kameragurt",
+      "auftritt": [
+        "Forme mit den Händen einen Bildrahmen",
+        "Kneif ein Auge zu",
+        "Schieb Leute ins schöne Licht"
+      ],
+      "satz": "Nicht bewegen, genau so bleiben!"
+    },
+    {
+      "figur": "zofia",
+      "kostuem": "Blaue Weste, Halstuch mit Füchsen, langer Zopf",
+      "auftritt": [
+        "Flüstere, wenn es spannend wird",
+        "Zwinkere nach jeder Gruselgeschichte",
+        "Tritt leise auf wie im Wald"
+      ],
+      "satz": "Keine Angst, das ist nur Physik."
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Heller Trenchcoat, karierter Hut, Seifenblasen",
+      "auftritt": [
+        "Puste beim Denken Seifenblasen",
+        "Hör mit schiefem Kopf zu",
+        "Lass dich von allen feiern"
+      ],
+      "satz": "Ihr hättet mir auch einfach Socken schenken können."
+    }
+  ]
+}

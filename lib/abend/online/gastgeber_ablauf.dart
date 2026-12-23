@@ -14,6 +14,7 @@ import '../../party/party_seite.dart';
 import '../../party/party_stil.dart' show PartyFussHinweis;
 import '../../party/sitzung.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/einstellungen.dart';
 import '../rollen_uebersicht.dart';
 import 'ansicht.dart';
 import 'erzaehler_ablauf.dart';
@@ -22,6 +23,7 @@ import 'gastgeber_wartet.dart';
 import 'online_fehler.dart';
 import 'online_halter.dart';
 import 'online_teile.dart';
+import 'zettel_ansicht.dart';
 
 /// Der Abend des Gastgebers: dieselben Bildschirme wie beim Spiel an einem Gerät
 /// ([PartyAblauf]); nur die Rollenphase und die Gruppenwahl zeigen den
@@ -100,10 +102,15 @@ class _GastgeberAblaufState extends State<GastgeberAblauf> {
                   child: MediaQuery.removePadding(
                     context: context,
                     removeTop: true,
-                    child: ListenableBuilder(
-                      listenable: s,
-                      builder: (context, ablauf) => PartyFussHinweis(text: _fuehrtWeiter(L.of(context)), child: ablauf!),
-                      child: PartyAblauf(sitzung: s, onEnde: widget.onEnde, ersatz: _ersatz),
+                    child: ZettelBereich(
+                      hoerer: s.dienst,
+                      lage: () => ZettelLage.gastgeber(s),
+                      mitKnopf: false,
+                      child: ListenableBuilder(
+                        listenable: s,
+                        builder: (context, ablauf) => PartyFussHinweis(text: _fuehrtWeiter(L.of(context)), child: ablauf!),
+                        child: PartyAblauf(sitzung: s, onEnde: widget.onEnde, ersatz: _ersatz),
+                      ),
                     ),
                   ),
                 ),
@@ -145,6 +152,7 @@ class _Leiste extends StatelessWidget {
             final da = gaeste.where((g) => g.online).length;
             // Ohne Relais ist der Stand der Gäste veraltet: nur die Trennung zeigen.
             final getrennt = !sitzung.dienst.geschlossen && !sitzung.dienst.verbunden;
+            final zettel = ZettelLage.gastgeber(sitzung);
             return Padding(
               padding: const EdgeInsets.only(left: MMass.s16, right: MMass.s4),
               child: Row(
@@ -160,9 +168,14 @@ class _Leiste extends StatelessWidget {
                       style: t.maschine.copyWith(fontSize: 13, color: getrennt ? f.warnung : f.papier),
                     ),
                   ),
+                  if (zettel.da)
+                    ZettelKnopf(
+                      lage: zettel,
+                      onTap: () => unawaited(zeigeZettel(context, hoerer: sitzung.dienst, lage: () => ZettelLage.gastgeber(sitzung))),
+                    ),
                   IconButton(
                     tooltip: l.online_menue,
-                    onPressed: () => _menue(context),
+                    onPressed: () => unawaited(zeigeGastgeberMenue(context, sitzung)),
                     icon: const Icon(Icons.more_vert_rounded),
                     color: MRoh.messingHell,
                     constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
@@ -175,22 +188,23 @@ class _Leiste extends StatelessWidget {
       ),
     );
   }
+}
 
-  Future<void> _menue(BuildContext context) async {
-    final beenden = await showDialog<bool>(
-      context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
-      builder: (c) => _Menue(sitzung: sitzung),
-    );
-    if (beenden != true || !context.mounted) return;
-    final online = context.read<OnlineHalter>();
-    final dienst = sitzung.dienst;
-    // Endgültig beenden: Die Gäste erfahren es, der abgelegte Stand wird gelöscht.
-    // Die Abendseite räumt die Sitzung danach selbst ab.
-    await dienst.schliessen();
-    online.vergissDienst(dienst);
-    if (context.mounted) context.go(Routes.start);
-  }
+/// Das Menü des Gastgebers: Raum, Gäste, Ton und „Abend beenden“. Öffnet sich über die Leiste,
+/// die Zurück-Taste, Escape und Start am Controller.
+Future<void> zeigeGastgeberMenue(BuildContext context, GastgeberSitzung sitzung) async {
+  final beenden = await showDialog<bool>(
+    context: context,
+    builder: (c) => _Menue(sitzung: sitzung),
+  );
+  if (beenden != true || !context.mounted) return;
+  final online = context.read<OnlineHalter>();
+  final dienst = sitzung.dienst;
+  // Endgültig beenden: Die Gäste erfahren es, der abgelegte Stand wird gelöscht.
+  // Die Abendseite räumt die Sitzung danach selbst ab.
+  await dienst.schliessen();
+  online.vergissDienst(dienst);
+  if (context.mounted) context.go(Routes.start);
 }
 
 /// Raum, Gäste und „Abend beenden“ als Karteikarte.
@@ -252,6 +266,8 @@ class _Menue extends StatelessWidget {
             Text(l.online_tisch_titel.toUpperCase(), style: MPapierSchrift.marke),
             const SizedBox(height: MMass.s8),
             for (final p in sitzung.dienst.spieler) PlatzZeile(spieler: p, detektivWort: detektivBezeichnung(l, sitzung.daten)),
+            const SizedBox(height: MMass.s16),
+            const TonEinstellungen(),
           ],
         ),
       ),
@@ -292,7 +308,6 @@ class DetektivWegBand extends StatelessWidget {
         container: true,
         child: OnlineHinweisKarte(
           key: const ValueKey('detektiv-weg'),
-          art: PapierArt.telegramm,
           icon: Icons.person_search_outlined,
           text: l.online_detektiv_weg(name),
           farbe: onlineWarnTinte,
@@ -318,7 +333,6 @@ Future<void> zeigeDetektivWahl(BuildContext context, GastgeberSitzung sitzung) a
   final weg = sitzung.dienst.nameVon(sitzung.detektivGeraet);
   final ziel = await showDialog<SpielerInfo>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (c) => MKarteikartenDialog(
       titel: l.online_detektiv_wer,
       inhalt: Column(

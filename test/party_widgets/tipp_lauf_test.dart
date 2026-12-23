@@ -16,7 +16,7 @@ import 'package:mordakte_core/runden.dart';
 
 import 'hilfe.dart';
 
-const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'];
+const _akten = ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
 
 /// Höchstens 15 Sekunden bei 60 Bildern je Sekunde.
 const _maxFrames = 15 * 60;

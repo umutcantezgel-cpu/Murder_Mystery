@@ -1,0 +1,27 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad ruediger: finale.ruediger.<ende> (4) und rueckblende.ruediger.",
+  "eintraege": [
+    {
+      "id": "finale.ruediger.ende_meister",
+      "text": "Du klagst Rüdiger an, und es stimmt. An der Tomatenschnur hängt seine Angelfliege. Im Geräteschuppen stehen dreizehn Zwerge statt zwölf. Rüdiger nimmt den Hut ab. Er hat Heinz zugeschüttet, sagt er, und mir eine Rechnung geschickt. Kasimirs Mütze lässt sich abschrauben. Darin steckt Halms grünes Heft, zweiundzwanzig Jahre voller Verstöße. Hinter jedem einzelnen steht: „Erledigt. Selbst bezahlt.“ Er hat nie jemanden gemeldet. Dann liest du eine Seite aus dem Frühling vor: „Teich Hecht undicht. Heinz war fast auf dem Trockenen. Heinz ist weg, und zwar im Stadtpark, hinterer Teich. Es geht ihm gut. Ich bringe ihm sonntags Brot. Rüdiger redet nicht mit mir. Morgen sage ich es ihm trotzdem.“ Rüdiger sagt nur ein Wort, und es ist ein Name. Die letzte Zeile im Heft ist für dich: „Parzelle dreizehn. Willkommen. Gießen nicht vergessen.“"
+    },
+    {
+      "id": "finale.ruediger.ende_teilerfolg",
+      "text": "Du klagst Rüdiger an, und es stimmt. Dein Beweis hängt aber nur an einem dünnen Faden. Rüdiger gesteht trotzdem, denn Lügen strengt ihn an. Er tat es für einen Karpfen. Kasimir taucht erst im Winter auf, als jemand die eingezogenen Zwerge zählt. In seiner Mütze steckt ein grünes Heft. Tarek liest es und fährt am selben Tag in den Stadtpark. Er nimmt altes Brot mit."
+    },
+    {
+      "id": "finale.ruediger.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Unter dem Vordach ist es so still wie bei der Ruheprobe. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen durch das Tor. Rüdiger bindet eine neue Angelfliege und steckt sie in die Lücke an seinem Hut. Im Herbst gräbt er den Teich wieder aus. Er sitzt jeden Abend davor. Es ist sehr schönes Wasser, und es ist niemand darin."
+    },
+    {
+      "id": "finale.ruediger.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Zehn Minuten Stille waren offenbar genug. Jemand ruft nach der Gartenordnung, ein anderer wirft sie in den Regen. Um Mitternacht beginnt der Sonntag. Die Akte bleibt offen. Rüdiger legt sich in die Hängematte, im strömenden Regen, und zieht den Hut ins Gesicht. An dem Hut fehlt etwas. Zählen will es heute niemand mehr."
+    },
+    {
+      "id": "rueckblende.ruediger",
+      "text": "Seit dem Frühling liegt eine Rechnung unter Rüdigers Socken. „Heinz ist weg“, steht darauf, mehr nicht. Am Abend holt er den Goldenen Spaten aus dem Pokalschrank und trägt ihn unter der Anglerweste. Um zehn beginnt die Ruheprobe. Rüdiger wartet, bis die Bienen lauter summen als seine Schritte. Dann steht er auf. Vier Minuten nach zehn zeichnet das Messgerät einen Zacken. Danach ist es wieder still. Beim Umdrehen bleibt sein Hut an einer Tomatenschnur hängen. Er nimmt Kasimir mit und legt ihn unter die Decke der Hängematte. Beim Gewitter trägt er ihn in den Geräteschuppen. Dort stehen schon zwölf andere."
+    }
+  ]
+}

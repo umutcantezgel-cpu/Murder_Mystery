@@ -1,0 +1,78 @@
+{
+ "format": "gastgeber/1",
+ "akte": "siegel",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Ein Lager in der Wüste, Sterne über den Zelten und eine Tür, die lange niemand geöffnet hat. Gegessen wird heute auf Kissen.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Fladenbrot und Cremes",
+     "text": "Hummus, Joghurt mit Minze und Auberginencreme stehen in kleinen Schalen. Gegessen wird mit der Hand, also legt Tücher bereit."
+    },
+    {
+     "name": "Koshari",
+     "text": "Reis, Linsen und Nudeln mit Tomatensoße und knusprigen Zwiebeln. In Ägypten gibt es das an vielen Ecken, und es macht alle satt."
+    },
+    {
+     "name": "Datteln und Orangen",
+     "text": "Füllt Datteln mit Frischkäse und legt Orangenscheiben mit etwas Zimt dazu. Mehr Nachtisch braucht die Wüste nicht."
+    },
+    {
+     "name": "Roter Blütentee",
+     "text": "Tee aus Hibiskusblüten trinkt man in Ägypten heiß und kalt. Seine Farbe passt zum Siegel."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Zelt im Wohnzimmer",
+     "text": "Spannt helle Laken über Stühle oder eine Wäscheleine. Darunter liegen Kissen und Teppiche, und das Lager steht."
+    },
+    {
+     "name": "Ein Siegel an der Tür",
+     "text": "Klebt ein großes rotes Siegel aus Papier auf die Zimmertür. Erst wenn alle da sind, brecht ihr es gemeinsam auf."
+    },
+    {
+     "name": "Zeichen an der Wand",
+     "text": "Jeder schreibt seinen Namen in selbst erfundenen Bildern. Auf Packpapier sieht das sehr alt aus."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Sand und Leinen",
+     "text": "Helle Hemden, Leinen, Stiefel und ein Hut mit breiter Krempe. Mit Notizbuch und Pinsel seid ihr eine Ausgrabung."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Wind, dann nichts",
+     "text": "Leiser Wind und danach völlige Stille wirken stärker als jede Musik. Wenn der Sturm kommt, dimmt ihr das Licht."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Alles fertig gekauft",
+     "text": "Fladenbrot, Hummus und Datteln gibt es im Laden. Ein Laken über dem Tisch, und ihr seid in der Wüste."
+    }
+   ]
+  }
+ ],
+ "einladung": {
+  "name": "Telegramm",
+  "text": "Grab gefunden. Tür noch zu. Bevor wir sie öffnen, wird gefeiert. Zelt, Kissen und Abendessen sind vorhanden. Bring gute Schuhe mit und rühr nichts an.",
+  "satz": "Komm schnell! Die Kamele warten nicht gern."
+ }
+}

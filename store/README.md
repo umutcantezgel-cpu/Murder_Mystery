@@ -1,22 +1,134 @@
-# Store-Paket
-
-Alles, was die Stores von Mordakte brauchen und sich aus dem Code ableiten lässt.
+# Store-Paket für Google Play und App Store
 
 | Ort | Inhalt |
 |---|---|
-| `metadata/android/de-DE/` | Play: Titel (≤ 30), Kurzbeschreibung (≤ 80), Beschreibung (≤ 4.000), Neuerungen (≤ 500) |
-| `metadata/ios/de-DE/` | App Store: Name (≤ 30), Untertitel (≤ 30), Werbetext (≤ 170), Beschreibung (≤ 4.000), Schlüsselwörter (≤ 100), Neuerungen |
-| `datenschutz.md` | Datenschutzhinweis für die Webseite (Angaben des Besitzers ergänzen) |
+| `metadata/android/<sprache>/` | Play: Titel (≤ 30), Kurzbeschreibung (≤ 80), Beschreibung (≤ 4.000), Neuerungen (≤ 500), Icon |
+| `metadata/ios/<sprache>/` | App Store: Name (≤ 30), Untertitel (≤ 30), Werbetext (≤ 170), Beschreibung (≤ 4.000), Schlüsselwörter (≤ 100) |
+| `metadata/ios/*.txt`, `review_information/` | Kategorien und Hinweise für die Prüfung bei Apple |
+| `recht/` | Datenschutz und Impressum (deutsch, englisch) und `betreiber.json` mit den Angaben dazu |
 | `datenangaben.md` | Antworten für „Datensicherheit“ (Play) und „App-Datenschutz“ (Apple) |
+| `altersfreigabe.md` | Antworten für die Fragebögen zur Altersfreigabe |
+| `testgruppe.md` | 14-tägiger Test für Google: Einladung, Aufgaben, Fragen, Antrag auf Veröffentlichung |
+| `fastlane/` | Hochladen: Entwurf im internen Test (Play), TestFlight, Texte und Bilder |
+| `schluessel_erzeugen.sh` | Erzeugt den Upload-Schlüssel für Play und legt ihn als Secrets ab |
 
-Die Ordner folgen dem Aufbau von fastlane (`supply`, `deliver`), damit ein späterer Schritt sie
-hochladen kann. `test/store/store_texte_test.dart` prüft Längen und Tonregeln und dass kein
-Täter genannt wird.
+Der Ablauf **Store-Pakete** (`.github/workflows/stores.yml`) baut das Play-Paket (AAB), das iOS-Archiv und alle
+Store-Bilder. Er läuft bei Änderungen an `android/`, `ios/` und `store/` und jederzeit von Hand (Actions →
+Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts“.
 
-## Noch offen (Besitzer)
-- Konten: Google Play Console, Apple Developer Program.
-- Signatur: Upload-Schlüssel für Play als Secrets der CI, Zertifikate und Profile für iOS.
-- Domain für Datenschutzhinweis und später Deep Links; `datenschutz.md` dort veröffentlichen.
-- Altersfreigabe (IARC, Apple-Fragebogen), Exportangabe Verschlüsselung.
-- Store-Bilder: erzeugt die Bildpipeline (`tool/e2e/kontaktbogen.mjs`), Auswahl durch den Besitzer.
-- Play: geschlossener Test mit 12 Personen über 14 Tage vor der Freigabe.
+Die Abläufe **Abend auf Android** und **Abend auf iPhone und iPad** spielen die App im Emulator und im Simulator einmal
+durch, vom Namen bis zur Druckmappe, und legen von jedem Schritt ein Bild unter „Artifacts“ ab. Das zeigt, ob sie auf
+einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handys. Der Spieler dazu steht in
+`tool/geraet/abend_spielen.dart`.
+
+## Bis zum Launch: was nur der Besitzer tun kann
+
+1. **Angaben eintragen.** `store/recht/betreiber.json` ausfüllen (Name, Anschrift, E-Mail, Anbieter der Webseite),
+   dann `python3 tool/store/rechtstexte.py` ausführen und alles einchecken. Damit stehen die Angaben auf den
+   Seiten `datenschutz.html`, `privacy.html`, `impressum.html`, `legal.html` und in der App (Profil →
+   Datenschutz und Impressum). Ohne sie lädt der Ablauf nichts hoch.
+2. **Web-Adresse.** Beide Stores verlangen eine öffentliche Adresse für den Datenschutz. Die Seiten gehören zum
+   Web-Build: `spiel.html` und `game.html` stellen das Spiel vor und enthalten die Hilfe, dazu kommen
+   `datenschutz.html` und `impressum.html`. Eine Netlify-Seite ist schon mit dem Repository verbunden, nach dem Zusammenführen liegen sie
+   dort. Eingetragen ist deshalb `https://jovial-paprenjak-25ca2e.netlify.app` als `webadresse` in
+   `store/recht/betreiber.json`. **Vor der ersten Veröffentlichung endgültig festlegen:** Die Adresse steckt in der App,
+   denn QR-Code und Einladung führen Gäste auf diese Seite. Ändert sie sich später, laufen Einladungen aus alten
+   App-Fassungen ins Leere. Der Name lässt sich bei Netlify unter Domain management ändern, eine eigene Domain geht auch.
+   Danach `webadresse` und den Anbieter als `webseite_hoster` eintragen (ohne Schrägstrich am Ende) und
+   `python3 tool/store/rechtstexte.py` und `node tool/store/webseite.mjs` ausführen.
+3. **Google Play.**
+   - Entwicklerkonto anlegen (einmalig 25 US-Dollar) und die Identität bestätigen.
+   - App anlegen: Name „Mordakte“, Standardsprache Deutsch, Spiel, kostenlos.
+   - `bash store/schluessel_erzeugen.sh` auf dem eigenen Rechner ausführen. Danach baut der Ablauf `mordakte.aab`.
+   - Das erste AAB von Hand in den internen Test laden, Google nimmt das erste Paket nicht über die Schnittstelle an.
+   - Fragebögen ausfüllen: `datenangaben.md`, `altersfreigabe.md`.
+   - Private Konten, die nach dem 13. November 2023 entstanden sind, brauchen vor der Freigabe einen geschlossenen
+     Test mit mindestens 12 Personen über 14 Tage am Stück. Damit früh anfangen, das ist der längste Schritt.
+     Einladung und Ablauf stehen in `testgruppe.md`.
+   - Für spätere Uploads aus dem Ablauf: Dienstkonto mit Zugriff auf die Play Console, sein JSON als Secret
+     `PLAY_SERVICE_ACCOUNT_JSON`.
+4. **App Store.**
+   - Apple Developer Program (99 US-Dollar im Jahr).
+   - App in App Store Connect anlegen: Bundle-ID `de.codayweb.mordakte`, Name „Mordakte: Krimi-Abend“, Sprache Deutsch.
+   - API-Schlüssel mit der Rolle **Admin** erzeugen (Users and Access → Integrations) und vier Secrets anlegen:
+     `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (der ganze Inhalt der `.p8`-Datei). Zertifikate
+     und Profile legt Apple beim Export selbst an.
+   - Fragebögen ausfüllen: `datenangaben.md`, `altersfreigabe.md`, Exportangabe zur Verschlüsselung, Händlerstatus
+     nach dem Digital Services Act.
+5. **Hochladen.** Actions → Store-Pakete → Run workflow, Haken bei **hochladen**. Play bekommt einen Entwurf im
+   internen Test, Apple einen TestFlight-Build. Nichts davon ist öffentlich.
+6. **Texte und Bilder.** Das Artefakt `store-bilder` in die Einträge laden, von Hand oder im Ordner `store/` mit
+   `bundle exec fastlane android eintrag` und `bundle exec fastlane ios eintrag` (Bilder vorher nach
+   `build/store-bilder/` entpacken).
+7. **Server für Online-Abende.** Das Supabase-Projekt muss laufen. Im Gratis-Tarif pausiert es nach etwa sieben Tagen
+   mit wenig Betrieb, dann findet kein Gerät mehr in einen Raum. Für den Launch braucht es einen bezahlten Tarif.
+
+## Auf dem ersten echten Handy ausprobieren
+Das sieht oder hört man im Emulator und im Simulator nicht:
+- **iPhone auf stumm:** Lesen Erzähler und Figuren am Tisch vor, hört man sie trotzdem. Allein bleibt das Spiel stumm.
+- **Eigene Musik läuft:** Ist der Ton im Profil aus, spielt sie beim Öffnen der App weiter.
+- **Bildschirm bleibt an,** solange ein Abend offen ist, und geht in der Detektei wieder normal aus.
+- **Anruf oder andere App mitten im Vorlesen:** Danach geht der Abend an derselben Stelle weiter, der Ton auch.
+- **Druckfassung teilen (iPhone):** Oben im Teilen-Fenster steht der Name der Datei, nicht nur „PDF“ und die Größe.
+- **Spielstand übertragen** (Profil): vom Handy auf ein zweites Gerät oder den PC und zurück.
+- **Neues Handy (Android):** Mit eingeschalteter Google-Sicherung und Displaysperre ist der Spielstand nach dem
+  Neuinstallieren wieder da. Die Sicherung läuft meist nachts, zum Ausprobieren `adb shell bmgr backupnow de.codayweb.mordakte`.
+- **Stimmen eines Kapitels:** Beim ersten Öffnen laden sie, danach klingen sie auch im Flugmodus.
+- **QR-Code:** Ein zweites Handy scannt ihn mit der normalen Kamera und landet im Raum. Ist die App dort installiert, führt
+  „In der App öffnen“ mit demselben Raumcode hinein.
+- **App-Symbol lange drücken:** Mitspielen, Neuer Abend und, wenn einer bereitliegt, Abend fortsetzen.
+- **App im Hintergrund vergessen:** Räumt das Handy sie weg, öffnet sie danach wieder dieselbe Seite.
+- **Handy kippen:** Räume und Figuren wandern leicht gegeneinander, ohne zu ruckeln.
+- **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
+
+## Stimmen, die Handys nachladen
+Ab 200 MB fragen beide Läden bei mobilen Daten nach. Die Stimmen der langen Geschichte bleiben deshalb aus der Handy-App
+heraus: Beim Öffnen eines Kapitels holt sie die App von der Web-Fassung (`lib/geraet/stimmlager.dart`).
+- **Neues Kapitel:** seine Ordner in `pubspec.yaml` mit `platforms: [web, windows, linux, macos]` eintragen, dann
+  `python3 tool/stimmen/liste.py`. Nach jeder neuen Aufnahme wieder, ein Test erinnert daran.
+- **Reihenfolge beim Veröffentlichen:** zuerst die Web-Fassung mit denselben Stimmen, dann die App. Fehlt eine Aufnahme im
+  Netz oder ist sie dort eine andere, liest die Stimme des Geräts.
+- **Verkehr:** Jedes Handy lädt jedes Kapitel einmal. Ob der Tarif des Web-Hosters dafür reicht, vor dem Launch nachrechnen.
+
+## Einladungen direkt in der App öffnen
+Der QR-Code führt in den Browser, dort steht „In der App öffnen“ (`mordakte://app/beitreten?raum=…`). Damit das Handy ohne
+Umweg die App nimmt, muss die Web-Adresse die App kennen. Das geht erst mit den Signaturen beider Läden:
+- Android: `/.well-known/assetlinks.json` mit dem SHA-256 aus der Play Console (App-Signatur) und im Manifest ein
+  `intent-filter` mit `android:autoVerify="true"` für die Web-Adresse
+- iPhone: `/.well-known/apple-app-site-association` mit der Team-ID und die Berechtigung „Associated Domains“
+Die App versteht die Web-Adresse schon (`AppAdresse` in `lib/geraet/schnellstart.dart`).
+
+## Selbst bauen
+- Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)
+- Screenshots und Funktionsgrafik: `flutter build web --release --no-web-resources-cdn`, dann `node tool/store/bilder.mjs`
+- Vorschauvideo (28 Sekunden, deutsch und englisch, hochkant für den App Store, quer für Play und die Webseite): derselbe
+  Web-Build, dann `node tool/store/film.mjs`. Szenen, Texte und Musik stehen oben in der Datei; `--probe` zeigt vorab, was
+  zu sehen ist. Hochkant-Filme in App Store Connect von Hand bei den Screenshots (iPhone 6,9 Zoll) hochladen, fastlane
+  kann das nicht. Play verlangt ein YouTube-Video: Quer-Film hochladen, öffentlich oder nicht gelistet, ohne Werbung und
+  ohne Altersbeschränkung, dann den Link als einzige Zeile in `metadata/android/<sprache>/video.txt` ablegen.
+- Webseite zum Spiel: Texte in `tool/store/webseite_texte.mjs`, dann `node tool/store/webseite.mjs`; mit `--bilder` nimmt es
+  auch die Bilder neu auf
+- Play-Paket: `bash tool/ci/build_aab.sh`, iOS-Archiv (nur auf dem Mac): `bash tool/ci/build_ios_store.sh`
+
+`test/store/store_texte_test.dart` prüft Längen, Tonregeln, die Zahl der Akten in den Beschreibungen, dass kein Täter
+genannt wird und dass die Rechtstexte zum Quelltext passen.
+
+## Sprachen
+Das Spiel gibt es auf Deutsch und Englisch, beide Läden bekommen beides. Bilder und Filme nehmen das Spiel in der
+jeweiligen Sprache auf. Die englischen Titel der Akten stehen in `content/sprachen/en/gemeinsam.json`, der Test in
+`test/store` vergleicht damit. Kommt eine Sprache dazu, an diesen Stellen ergänzen:
+- `ios/Runner/Info.plist`: Kürzel unter `CFBundleLocalizations`, sonst nennt der App Store die Sprache nicht
+- `metadata/android/<sprache>/` und `metadata/ios/<sprache>/`
+- `tool/store/webseite_texte.mjs`, `bilder.mjs`, `film.mjs`, danach neu aufnehmen
+
+## Angabe zu KI
+Steam verlangt sie (`steam/inhaltsumfrage.md`). Bei Google Play gilt die Regel zu KI-Inhalten für Apps, die während der
+Nutzung Inhalte erzeugen, das tut Mordakte nicht. Ein Pflichtfeld für vorab erzeugte Inhalte war im Dezember 2026 weder
+bei Google noch bei Apple zu finden. Dieselbe Aussage wie bei Steam steht darum auf der Webseite unter „Hilfe“ und in den
+Prüfhinweisen für Apple. Fragt ein Formular danach, denselben Text nehmen. Ändert sich eine Stelle, alle drei anpassen.
+
+## Anforderungen der Stores (Stand Dezember 2026)
+- Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.
+- Apple: Build mit dem iOS-26-SDK oder neuer; ab April 2027 mit dem iOS-27-SDK. Der Ablauf nimmt das neueste stabile Xcode
+  auf dem Runner und prüft das SDK.
+- Apple: Screenshots für iPhone 6,9 Zoll und iPad 13 Zoll genügen, kleinere Größen leitet der Store ab.

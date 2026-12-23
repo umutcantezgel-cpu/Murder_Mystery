@@ -1,0 +1,180 @@
+{
+  "format": "geruechte/1",
+  "akte": "sendeschluss",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde ein bis zwei Zeilen, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "thea",
+      "runde": 1,
+      "zeilen": [
+        "Bei Frost werden alle Nasen von allein rosig."
+      ]
+    },
+    {
+      "figur": "thea",
+      "runde": 2,
+      "zeilen": [
+        "Morgen schlafe ich endlich bis zum Mittag.",
+        "Nächste Woche gastiert ein Zirkus in der Stadt."
+      ]
+    },
+    {
+      "figur": "thea",
+      "runde": 3,
+      "zeilen": [
+        "Im Winter trinke ich nur noch Hagebuttentee."
+      ]
+    },
+    {
+      "figur": "bruno",
+      "runde": 1,
+      "zeilen": [
+        "Bei schönen Liedern muss ich immer schlucken."
+      ]
+    },
+    {
+      "figur": "bruno",
+      "runde": 2,
+      "zeilen": [
+        "Frischer Schnee macht alles schöner.",
+        "Im Frühling besuche ich die Störche."
+      ]
+    },
+    {
+      "figur": "bruno",
+      "runde": 3,
+      "zeilen": [
+        "Zu Fuß bin ich morgen schneller daheim."
+      ]
+    },
+    {
+      "figur": "vera",
+      "runde": 1,
+      "zeilen": [
+        "Meine Nachbarin fragt jeden Mittwoch nach Autogrammen."
+      ]
+    },
+    {
+      "figur": "vera",
+      "runde": 2,
+      "zeilen": [
+        "Ein Herr aus Kiel strickt mir Socken."
+      ]
+    },
+    {
+      "figur": "vera",
+      "runde": 3,
+      "zeilen": [
+        "Im Sommer fahre ich ganz allein ans Meer."
+      ]
+    },
+    {
+      "figur": "voss",
+      "runde": 1,
+      "zeilen": [
+        "Ein gutes Frühstücksei verlangt exakte Planung."
+      ]
+    },
+    {
+      "figur": "voss",
+      "runde": 2,
+      "zeilen": [
+        "Zu Hause habe ich elf Wecker.",
+        "Meine Frau kocht leider nach Gefühl."
+      ]
+    },
+    {
+      "figur": "voss",
+      "runde": 3,
+      "zeilen": [
+        "Bei Glatteis kommt der Bus nie pünktlich."
+      ]
+    },
+    {
+      "figur": "marlies",
+      "runde": 1,
+      "zeilen": [
+        "Meine Mutter winkt immer dem Fernseher zu."
+      ]
+    },
+    {
+      "figur": "marlies",
+      "runde": 2,
+      "zeilen": [
+        "Zungenbrecher übe ich am liebsten beim Zähneputzen."
+      ]
+    },
+    {
+      "figur": "marlies",
+      "runde": 3,
+      "zeilen": [
+        "Morgen sage ich höchstens noch Guten Appetit."
+      ]
+    },
+    {
+      "figur": "enzo",
+      "runde": 1,
+      "zeilen": [
+        "In Italien blühen bald die Mandelbäume."
+      ]
+    },
+    {
+      "figur": "enzo",
+      "runde": 2,
+      "zeilen": [
+        "Eis gibt es daheim nur im Becher.",
+        "Meine Oma findet den Kaffee hier zu dünn."
+      ]
+    },
+    {
+      "figur": "enzo",
+      "runde": 3,
+      "zeilen": [
+        "Im August liege ich endlich in der Sonne."
+      ]
+    },
+    {
+      "figur": "poldi",
+      "runde": 1,
+      "zeilen": [
+        "Zwei Kokosnüsse ergeben bei mir ein Pferd."
+      ]
+    },
+    {
+      "figur": "poldi",
+      "runde": 2,
+      "zeilen": [
+        "Eisregen macht man mit Erbsen und einem Blech."
+      ]
+    },
+    {
+      "figur": "poldi",
+      "runde": 3,
+      "zeilen": [
+        "Eine Türklinke aus Bremen klingt nach Nordsee."
+      ]
+    },
+    {
+      "figur": "hedda",
+      "runde": 1,
+      "zeilen": [
+        "Dieser Regen klingt eindeutig nach Mittwoch."
+      ]
+    },
+    {
+      "figur": "hedda",
+      "runde": 2,
+      "zeilen": [
+        "Auf meinem Dach rauscht es am schönsten.",
+        "Schnee hört man, wenn man lange genug wartet."
+      ]
+    },
+    {
+      "figur": "hedda",
+      "runde": 3,
+      "zeilen": [
+        "Morgen nehme ich zuerst die Straßenbahn auf."
+      ]
+    }
+  ]
+}

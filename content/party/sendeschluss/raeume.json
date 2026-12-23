@@ -1,0 +1,1372 @@
+{
+  "settingId": "sendeschluss",
+  "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden; Rechtecke als Bodenkacheln (x, y, b, l).",
+  "raster": {
+    "breite": 29,
+    "hoehe": 25
+  },
+  "rooms": [
+    {
+      "id": "regie",
+      "name": "Regie",
+      "anzeigename": "Regie",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 2,
+        "y": 2,
+        "b": 5,
+        "l": 5
+      },
+      "boden": "carpet",
+      "features": [
+        "Regiepult mit Stoppuhr",
+        "Zwei Bildschirme",
+        "Kopfhörer an langen Kabeln"
+      ],
+      "beschreibung": "Ein enges Zimmer voller Bildschirme. Hier sitzt Voss und zählt die Sekunden. Eine Tür führt direkt ins Studio."
+    },
+    {
+      "id": "tonkabine",
+      "name": "Tonkabine",
+      "anzeigename": "Tonkabine",
+      "widthMeters": 4,
+      "rechteck": {
+        "x": 8,
+        "y": 2,
+        "b": 4,
+        "l": 5
+      },
+      "boden": "carpet",
+      "features": [
+        "Mischpult",
+        "Tonbandmaschine",
+        "Eierkartons an den Wänden"
+      ],
+      "beschreibung": "Heddas Reich. Die Wände sind mit Eierkartons beklebt, und jedes Flüstern klingt hier nah."
+    },
+    {
+      "id": "filmarchiv",
+      "name": "Filmarchiv",
+      "anzeigename": "Filmarchiv",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 13,
+        "y": 2,
+        "b": 6,
+        "l": 5
+      },
+      "boden": "linoleum",
+      "features": [
+        "Regale voller Filmdosen",
+        "Ordner mit alten Drehbüchern",
+        "Schneidetisch"
+      ],
+      "beschreibung": "Regale bis unter die Decke. Auf allem liegt fingerdick grauer Staub, denn geputzt wird hier nie."
+    },
+    {
+      "id": "fundus",
+      "name": "Fundus",
+      "anzeigename": "Fundus",
+      "widthMeters": 7,
+      "rechteck": {
+        "x": 20,
+        "y": 2,
+        "b": 7,
+        "l": 5
+      },
+      "boden": "planks",
+      "features": [
+        "Kleiderstangen",
+        "Schaufensterpuppe im Ballkleid",
+        "Kisten mit Hüten"
+      ],
+      "beschreibung": "Hier hängen die Kostüme des Hauses, vom Ritter bis zum Briefträger. Zwischen den Mänteln riecht es nach Mottenkugeln."
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "anzeigename": "Studio",
+      "widthMeters": 12,
+      "rechteck": {
+        "x": 2,
+        "y": 8,
+        "b": 12,
+        "l": 7
+      },
+      "boden": "linoleum",
+      "features": [
+        "Zwei Kameras auf Rollen",
+        "Lichtpult",
+        "Geräuschetisch",
+        "Kabel auf dem Boden"
+      ],
+      "beschreibung": "Der größte Teil des Hauses: hohe Decke, viele Scheinwerfer, Kabel wie Schlangen. An einer Seite steht offen die Kulisse."
+    },
+    {
+      "id": "kulisse",
+      "name": "Kulisse",
+      "anzeigename": "Kulisse",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 15,
+        "y": 8,
+        "b": 6,
+        "l": 7
+      },
+      "boden": "parquet",
+      "features": [
+        "Ohrensessel",
+        "Kamin aus Pappe",
+        "Ölbild mit falschem Tresor",
+        "Sofa"
+      ],
+      "beschreibung": "Der Salon von Lord Ashcombe in Dover, gebaut aus Holz und Pappe. Drei Wände sind gemalt, die vierte fehlt. Dort schaut das ganze Land herein."
+    },
+    {
+      "id": "maske",
+      "name": "Maske",
+      "anzeigename": "Maske",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 22,
+        "y": 8,
+        "b": 5,
+        "l": 7
+      },
+      "boden": "tiles",
+      "features": [
+        "Schminktisch mit Glühbirnen",
+        "Frisierstuhl",
+        "Perücken auf Holzköpfen"
+      ],
+      "beschreibung": "Theas helle Welt aus Puder und Spiegeln. Eine schmale Tür führt von hier hinter die Kulisse."
+    },
+    {
+      "id": "flur",
+      "name": "Flur",
+      "anzeigename": "Flur",
+      "widthMeters": 25,
+      "rechteck": {
+        "x": 2,
+        "y": 16,
+        "b": 25,
+        "l": 2
+      },
+      "boden": "linoleum",
+      "features": [
+        "Schwarzes Brett",
+        "Wanduhr",
+        "Rotlicht über der Studiotür"
+      ],
+      "beschreibung": "Ein langer Flur mit grünem Boden. Solange das Rotlicht brennt, bleiben die Türen zum Studio und zur Maske zu."
+    },
+    {
+      "id": "autorenzimmer",
+      "name": "Autorenzimmer",
+      "anzeigename": "Autorenzimmer",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 2,
+        "y": 19,
+        "b": 6,
+        "l": 4
+      },
+      "boden": "planks",
+      "features": [
+        "Schreibtisch",
+        "Regal mit Krimis",
+        "Lederne Schreibunterlage"
+      ],
+      "beschreibung": "Hier schrieb Quast seine Folgen, immer mit der Hand und immer zu spät. Auf dem Schreibtisch fehlt der Brieföffner."
+    },
+    {
+      "id": "eingangshalle",
+      "name": "Eingangshalle",
+      "anzeigename": "Eingangshalle",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 9,
+        "y": 19,
+        "b": 5,
+        "l": 4
+      },
+      "boden": "stone",
+      "features": [
+        "Tisch des Pförtners",
+        "Gästebuch",
+        "Zwei Gummibäume"
+      ],
+      "beschreibung": "Glas, Stein und zwei Gummibäume. Der Pförtner ist um acht nach Hause gegangen, bevor die Straße zufror."
+    },
+    {
+      "id": "kantine",
+      "name": "Kantine",
+      "anzeigename": "Kantine",
+      "widthMeters": 5,
+      "rechteck": {
+        "x": 15,
+        "y": 19,
+        "b": 5,
+        "l": 4
+      },
+      "boden": "checker",
+      "features": [
+        "Herd",
+        "Kühlschrank",
+        "Tisch mit Schnittchen"
+      ],
+      "beschreibung": "Hier sollte nach der letzten Folge gefeiert werden. Die Schnittchen warten noch."
+    },
+    {
+      "id": "innenhof",
+      "name": "Innenhof",
+      "anzeigename": "Innenhof",
+      "widthMeters": 6,
+      "rechteck": {
+        "x": 21,
+        "y": 19,
+        "b": 6,
+        "l": 4
+      },
+      "boden": "asphalt",
+      "features": [
+        "Übertragungswagen",
+        "Eine einzelne Tanne",
+        "Glattes Eis"
+      ],
+      "beschreibung": "Ein kleiner Innenhof mit dem Übertragungswagen und einer Tanne. Der Eisregen hat alles mit Glas überzogen."
+    }
+  ],
+  "tueren": [
+    {
+      "id": "regie_tuer",
+      "name": "Tür zur Regie",
+      "von": "regie",
+      "nach": "studio",
+      "kacheln": [
+        [
+          4,
+          7
+        ]
+      ],
+      "art": "schmale Tür mit Glasfenster",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "ton_tuer",
+      "name": "Tür zur Tonkabine",
+      "von": "regie",
+      "nach": "tonkabine",
+      "kacheln": [
+        [
+          7,
+          4
+        ]
+      ],
+      "art": "gepolsterte Tür",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "archiv_tuer",
+      "name": "Tür zum Filmarchiv",
+      "von": "filmarchiv",
+      "nach": "studio",
+      "kacheln": [
+        [
+          13,
+          7
+        ]
+      ],
+      "art": "graue Metalltür",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "fundus_tuer",
+      "name": "Tür zum Fundus",
+      "von": "fundus",
+      "nach": "maske",
+      "kacheln": [
+        [
+          24,
+          7
+        ]
+      ],
+      "art": "Schiebetür aus Holz",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "vierte_wand",
+      "name": "Offene vierte Wand",
+      "von": "studio",
+      "nach": "kulisse",
+      "kacheln": [
+        [
+          14,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          14,
+          12
+        ]
+      ],
+      "art": "offene Seite der Kulisse",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "kulissentuer",
+      "name": "Kulissentür",
+      "von": "kulisse",
+      "nach": "maske",
+      "kacheln": [
+        [
+          21,
+          9
+        ]
+      ],
+      "art": "Tür aus Pappe mit gemalter Klinke",
+      "zustand": "angelehnt",
+      "quietscht": false
+    },
+    {
+      "id": "studio_tuer",
+      "name": "Studiotür",
+      "von": "studio",
+      "nach": "flur",
+      "kacheln": [
+        [
+          7,
+          15
+        ]
+      ],
+      "art": "schwere Tür unter dem Rotlicht",
+      "zustand": "zu, solange das Rotlicht brennt",
+      "quietscht": false
+    },
+    {
+      "id": "masken_tuer",
+      "name": "Tür zur Maske",
+      "von": "maske",
+      "nach": "flur",
+      "kacheln": [
+        [
+          24,
+          15
+        ]
+      ],
+      "art": "weiße Tür mit Schild",
+      "zustand": "zu, solange das Rotlicht brennt",
+      "quietscht": false
+    },
+    {
+      "id": "autoren_tuer",
+      "name": "Tür zum Autorenzimmer",
+      "von": "flur",
+      "nach": "autorenzimmer",
+      "kacheln": [
+        [
+          4,
+          18
+        ]
+      ],
+      "art": "Holztür mit Namensschild",
+      "zustand": "angelehnt",
+      "quietscht": true
+    },
+    {
+      "id": "hallen_tuer",
+      "name": "Tür zur Eingangshalle",
+      "von": "flur",
+      "nach": "eingangshalle",
+      "kacheln": [
+        [
+          11,
+          18
+        ]
+      ],
+      "art": "breite Glastür",
+      "zustand": "offen",
+      "quietscht": false
+    },
+    {
+      "id": "kantinen_tuer",
+      "name": "Tür zur Kantine",
+      "von": "flur",
+      "nach": "kantine",
+      "kacheln": [
+        [
+          17,
+          18
+        ]
+      ],
+      "art": "Schwingtür",
+      "zustand": "offen",
+      "quietscht": true
+    },
+    {
+      "id": "hof_tuer",
+      "name": "Hoftür",
+      "von": "flur",
+      "nach": "innenhof",
+      "kacheln": [
+        [
+          24,
+          18
+        ]
+      ],
+      "art": "Stahltür mit Riegel",
+      "zustand": "zu, nicht abgesperrt",
+      "quietscht": true
+    }
+  ],
+  "einrichtung": [
+    {
+      "id": "monitor_studio",
+      "name": "Bildschirm Studio",
+      "typ": "tv",
+      "x": 3,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "monitor_sendung",
+      "name": "Bildschirm Sendung",
+      "typ": "tv",
+      "x": 5,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "regielampe",
+      "name": "Lampe in der Regie",
+      "typ": "lamp",
+      "x": 2,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "regieschrank",
+      "name": "Schrank mit Kabeln",
+      "typ": "cabinet",
+      "x": 6,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "regiepult",
+      "name": "Regiepult",
+      "typ": "desk",
+      "x": 4,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "regiestuhl",
+      "name": "Drehstuhl",
+      "typ": "chair",
+      "x": 6,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "bandschrank",
+      "name": "Schrank mit Tonbändern",
+      "typ": "cabinet",
+      "x": 8,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "tonbandmaschine",
+      "name": "Tonbandmaschine",
+      "typ": "cabinet",
+      "x": 9,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "mischpult",
+      "name": "Mischpult",
+      "typ": "desk",
+      "x": 10,
+      "y": 3,
+      "blockiert": true
+    },
+    {
+      "id": "tonlampe",
+      "name": "Lampe in der Tonkabine",
+      "typ": "lamp",
+      "x": 11,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "tonkiste",
+      "name": "Kiste mit Mikrofonen",
+      "typ": "crate",
+      "x": 11,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "archivregal_1",
+      "name": "Regal mit Wochenschauen",
+      "typ": "bookshelf",
+      "x": 13,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "filmregal",
+      "name": "Regal mit Filmdosen",
+      "typ": "bookshelf",
+      "x": 14,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "archivregal_2",
+      "name": "Regal mit Tierfilmen",
+      "typ": "bookshelf",
+      "x": 15,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "drehbuchregal",
+      "name": "Regal mit Drehbüchern",
+      "typ": "bookshelf",
+      "x": 16,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "archivregal_3",
+      "name": "Regal mit Konzerten",
+      "typ": "bookshelf",
+      "x": 17,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "archivlampe",
+      "name": "Lampe im Filmarchiv",
+      "typ": "lamp",
+      "x": 18,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "schneidetisch",
+      "name": "Schneidetisch",
+      "typ": "desk",
+      "x": 18,
+      "y": 4,
+      "blockiert": true
+    },
+    {
+      "id": "archivkiste",
+      "name": "Kiste mit leeren Spulen",
+      "typ": "crate",
+      "x": 18,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "kostuemschrank_1",
+      "name": "Schrank mit Uniformen",
+      "typ": "wardrobe",
+      "x": 20,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "kostuemschrank_2",
+      "name": "Schrank mit Mänteln",
+      "typ": "wardrobe",
+      "x": 21,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "kleiderstange",
+      "name": "Kleiderstange mit leeren Bügeln",
+      "typ": "wardrobe",
+      "x": 22,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "kostuemschrank_3",
+      "name": "Schrank mit Ballkleidern",
+      "typ": "wardrobe",
+      "x": 23,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "kostuemschrank_4",
+      "name": "Schrank mit Ritterhemden",
+      "typ": "wardrobe",
+      "x": 24,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "kleiderpuppe",
+      "name": "Schaufensterpuppe",
+      "typ": "statue",
+      "x": 26,
+      "y": 2,
+      "blockiert": true
+    },
+    {
+      "id": "hutkiste",
+      "name": "Kiste mit Hüten",
+      "typ": "crate",
+      "x": 20,
+      "y": 5,
+      "blockiert": true
+    },
+    {
+      "id": "reisekoffer_fundus",
+      "name": "Reisekoffer aus Folge zwei",
+      "typ": "luggage",
+      "x": 20,
+      "y": 6,
+      "blockiert": true
+    },
+    {
+      "id": "scheinwerfer_1",
+      "name": "Scheinwerfer",
+      "typ": "lamp",
+      "x": 2,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "scheinwerfer_2",
+      "name": "Scheinwerfer",
+      "typ": "lamp",
+      "x": 6,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "lichtpult",
+      "name": "Lichtpult",
+      "typ": "desk",
+      "x": 9,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "scheinwerfer_3",
+      "name": "Scheinwerfer",
+      "typ": "lamp",
+      "x": 11,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "kamera_1",
+      "name": "Kamera 1",
+      "typ": "tv",
+      "x": 4,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "kamera_2",
+      "name": "Kamera 2",
+      "typ": "tv",
+      "x": 12,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "hocker_kamera_2",
+      "name": "Hocker hinter Kamera 2",
+      "typ": "bar_stool",
+      "x": 11,
+      "y": 9,
+      "blockiert": true
+    },
+    {
+      "id": "kamerakoffer",
+      "name": "Brunos Kamerakoffer",
+      "typ": "luggage",
+      "x": 10,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "beraterstuhl",
+      "name": "Stuhl des Fachberaters",
+      "typ": "chair",
+      "x": 2,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "geraeuschetisch",
+      "name": "Geräuschetisch",
+      "typ": "counter",
+      "x": 5,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "geraeuschetisch_2",
+      "name": "Geräuschetisch mit Türklinke",
+      "typ": "counter",
+      "x": 6,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "kieskiste",
+      "name": "Kieskiste",
+      "typ": "crate",
+      "x": 3,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "kabeltrommel",
+      "name": "Kabeltrommel",
+      "typ": "crate",
+      "x": 13,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "kulissenregal",
+      "name": "Gemaltes Bücherregal",
+      "typ": "bookshelf",
+      "x": 15,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "kulissenlampe",
+      "name": "Stehlampe der Kulisse",
+      "typ": "lamp",
+      "x": 16,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "kulissenkamin",
+      "name": "Kamin aus Pappe",
+      "typ": "fireplace",
+      "x": 17,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "oelbild",
+      "name": "Ölbild mit falschem Tresor",
+      "typ": "cabinet",
+      "x": 19,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "ohrensessel",
+      "name": "Ohrensessel",
+      "typ": "armchair",
+      "x": 17,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "sesseltischchen",
+      "name": "Tischchen neben dem Sessel",
+      "typ": "table",
+      "x": 18,
+      "y": 10,
+      "blockiert": true
+    },
+    {
+      "id": "kulissensofa_1",
+      "name": "Sofa der Kulisse",
+      "typ": "sofa",
+      "x": 18,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "kulissensofa_2",
+      "name": "Sofa der Kulisse",
+      "typ": "sofa",
+      "x": 19,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "kulissenpflanze",
+      "name": "Farn aus Papier",
+      "typ": "plant",
+      "x": 15,
+      "y": 14,
+      "blockiert": true
+    },
+    {
+      "id": "perueckenregal",
+      "name": "Regal mit Perückenköpfen",
+      "typ": "cabinet",
+      "x": 22,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "schminktisch",
+      "name": "Schminktisch",
+      "typ": "desk",
+      "x": 23,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "schminklampe",
+      "name": "Lampe am Spiegel",
+      "typ": "lamp",
+      "x": 26,
+      "y": 8,
+      "blockiert": true
+    },
+    {
+      "id": "frisierstuhl",
+      "name": "Frisierstuhl",
+      "typ": "armchair",
+      "x": 25,
+      "y": 11,
+      "blockiert": true
+    },
+    {
+      "id": "maskenbildschirm",
+      "name": "Bildschirm in der Maske",
+      "typ": "tv",
+      "x": 26,
+      "y": 13,
+      "blockiert": true
+    },
+    {
+      "id": "flurpflanze",
+      "name": "Gummibaum",
+      "typ": "plant",
+      "x": 2,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "schwarzes_brett",
+      "name": "Schwarzes Brett",
+      "typ": "cabinet",
+      "x": 5,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "wanduhr_flur",
+      "name": "Wanduhr",
+      "typ": "clock",
+      "x": 9,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "flurbank",
+      "name": "Bank im Flur",
+      "typ": "sofa",
+      "x": 14,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "rotlicht",
+      "name": "Rotlicht",
+      "typ": "neon_sign",
+      "x": 20,
+      "y": 16,
+      "blockiert": true
+    },
+    {
+      "id": "krimiregal",
+      "name": "Regal mit Krimis",
+      "typ": "bookshelf",
+      "x": 2,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "autorenlampe",
+      "name": "Lampe im Autorenzimmer",
+      "typ": "lamp",
+      "x": 7,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "schreibtisch_quast",
+      "name": "Quasts Schreibtisch",
+      "typ": "desk",
+      "x": 5,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "autorenstuhl",
+      "name": "Stuhl des Autors",
+      "typ": "chair",
+      "x": 7,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "papiere_quast",
+      "name": "Zerknülltes Papier",
+      "typ": "papers",
+      "x": 3,
+      "y": 22,
+      "blockiert": false
+    },
+    {
+      "id": "gummibaum_links",
+      "name": "Gummibaum",
+      "typ": "plant",
+      "x": 9,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "gummibaum_rechts",
+      "name": "Gummibaum",
+      "typ": "plant",
+      "x": 13,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "pfoertnertisch",
+      "name": "Tisch des Pförtners",
+      "typ": "desk",
+      "x": 12,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "hallensofa",
+      "name": "Sofa für Besucher",
+      "typ": "sofa",
+      "x": 9,
+      "y": 22,
+      "blockiert": true
+    },
+    {
+      "id": "kantinenherd",
+      "name": "Herd der Kantine",
+      "typ": "stove",
+      "x": 15,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "kuehlschrank",
+      "name": "Kühlschrank",
+      "typ": "fridge",
+      "x": 16,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "kantinentheke",
+      "name": "Ausgabe der Kantine",
+      "typ": "counter",
+      "x": 19,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "kantinentisch",
+      "name": "Tisch mit Schnittchen",
+      "typ": "table",
+      "x": 16,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "kantinenstuhl_1",
+      "name": "Stuhl",
+      "typ": "chair",
+      "x": 15,
+      "y": 21,
+      "blockiert": true
+    },
+    {
+      "id": "kantinenstuhl_2",
+      "name": "Stuhl",
+      "typ": "chair",
+      "x": 16,
+      "y": 22,
+      "blockiert": true
+    },
+    {
+      "id": "uebertragungswagen",
+      "name": "Übertragungswagen",
+      "typ": "car",
+      "x": 22,
+      "y": 20,
+      "blockiert": true
+    },
+    {
+      "id": "hoftanne",
+      "name": "Tanne",
+      "typ": "tree",
+      "x": 26,
+      "y": 19,
+      "blockiert": true
+    },
+    {
+      "id": "hofbusch",
+      "name": "Busch im Eis",
+      "typ": "bush",
+      "x": 21,
+      "y": 22,
+      "blockiert": true
+    }
+  ],
+  "orte": [
+    {
+      "id": "am_regiepult",
+      "raum": "regie",
+      "x": 4.5,
+      "y": 4.5,
+      "name": "am Regiepult"
+    },
+    {
+      "id": "am_monitor",
+      "raum": "regie",
+      "x": 3.5,
+      "y": 3.5,
+      "name": "vor den Bildschirmen der Regie"
+    },
+    {
+      "id": "am_mischpult",
+      "raum": "tonkabine",
+      "x": 9.5,
+      "y": 4.5,
+      "name": "am Mischpult"
+    },
+    {
+      "id": "im_archiv_mitte",
+      "raum": "filmarchiv",
+      "x": 15.5,
+      "y": 5.5,
+      "name": "zwischen den Regalen im Filmarchiv"
+    },
+    {
+      "id": "am_filmregal",
+      "raum": "filmarchiv",
+      "x": 14.5,
+      "y": 3.5,
+      "name": "am Regal mit den Filmdosen"
+    },
+    {
+      "id": "am_drehbuchregal",
+      "raum": "filmarchiv",
+      "x": 16.5,
+      "y": 3.5,
+      "name": "am Regal mit den Drehbüchern"
+    },
+    {
+      "id": "an_der_kleiderstange",
+      "raum": "fundus",
+      "x": 22.5,
+      "y": 3.5,
+      "name": "an der Kleiderstange im Fundus"
+    },
+    {
+      "id": "an_der_puppe",
+      "raum": "fundus",
+      "x": 26.5,
+      "y": 3.5,
+      "name": "an der Schaufensterpuppe"
+    },
+    {
+      "id": "im_fundus",
+      "raum": "fundus",
+      "x": 24.5,
+      "y": 5.5,
+      "name": "zwischen den Kostümen"
+    },
+    {
+      "id": "an_kamera_2",
+      "raum": "studio",
+      "x": 11.5,
+      "y": 10.5,
+      "name": "hinter Kamera 2"
+    },
+    {
+      "id": "am_lichtpult",
+      "raum": "studio",
+      "x": 9.5,
+      "y": 9.5,
+      "name": "am Lichtpult"
+    },
+    {
+      "id": "am_geraeuschetisch",
+      "raum": "studio",
+      "x": 5.5,
+      "y": 14.5,
+      "name": "am Geräuschetisch"
+    },
+    {
+      "id": "am_kamerakoffer",
+      "raum": "studio",
+      "x": 10.5,
+      "y": 13.5,
+      "name": "an Brunos Kamerakoffer"
+    },
+    {
+      "id": "am_beraterstuhl",
+      "raum": "studio",
+      "x": 3.5,
+      "y": 11.5,
+      "name": "am Stuhl des Fachberaters"
+    },
+    {
+      "id": "studio_mitte",
+      "raum": "studio",
+      "x": 8.5,
+      "y": 11.5,
+      "name": "in der Mitte des Studios"
+    },
+    {
+      "id": "an_der_kieskiste",
+      "raum": "studio",
+      "x": 2.5,
+      "y": 13.5,
+      "name": "an der Kieskiste"
+    },
+    {
+      "id": "am_ohrensessel",
+      "raum": "kulisse",
+      "x": 17.5,
+      "y": 11.5,
+      "name": "am Ohrensessel"
+    },
+    {
+      "id": "am_sesseltischchen",
+      "raum": "kulisse",
+      "x": 18.5,
+      "y": 11.5,
+      "name": "am Tischchen neben dem Sessel"
+    },
+    {
+      "id": "am_oelbild",
+      "raum": "kulisse",
+      "x": 19.5,
+      "y": 9.5,
+      "name": "vor dem Ölbild"
+    },
+    {
+      "id": "beim_toten",
+      "raum": "kulisse",
+      "x": 18.5,
+      "y": 13.5,
+      "name": "bei Quast"
+    },
+    {
+      "id": "am_papierfarn",
+      "raum": "kulisse",
+      "x": 16.5,
+      "y": 13.5,
+      "name": "neben dem Farn aus Papier"
+    },
+    {
+      "id": "am_schminktisch",
+      "raum": "maske",
+      "x": 23.5,
+      "y": 9.5,
+      "name": "am Schminktisch"
+    },
+    {
+      "id": "am_perueckenregal",
+      "raum": "maske",
+      "x": 22.5,
+      "y": 9.5,
+      "name": "vor den Perückenköpfen"
+    },
+    {
+      "id": "am_frisierstuhl",
+      "raum": "maske",
+      "x": 25.5,
+      "y": 12.5,
+      "name": "am Frisierstuhl"
+    },
+    {
+      "id": "am_schwarzen_brett",
+      "raum": "flur",
+      "x": 5.5,
+      "y": 17.5,
+      "name": "am Schwarzen Brett"
+    },
+    {
+      "id": "unter_dem_rotlicht",
+      "raum": "flur",
+      "x": 7.5,
+      "y": 16.5,
+      "name": "unter dem Rotlicht"
+    },
+    {
+      "id": "am_schreibtisch_quast",
+      "raum": "autorenzimmer",
+      "x": 5.5,
+      "y": 21.5,
+      "name": "an Quasts Schreibtisch"
+    },
+    {
+      "id": "an_der_pforte",
+      "raum": "eingangshalle",
+      "x": 11.5,
+      "y": 20.5,
+      "name": "am Tisch des Pförtners"
+    },
+    {
+      "id": "am_kuehlschrank",
+      "raum": "kantine",
+      "x": 16.5,
+      "y": 20.5,
+      "name": "am Kühlschrank der Kantine"
+    },
+    {
+      "id": "in_der_kantine",
+      "raum": "kantine",
+      "x": 18.5,
+      "y": 21.5,
+      "name": "in der Kantine"
+    },
+    {
+      "id": "am_uebertragungswagen",
+      "raum": "innenhof",
+      "x": 23.5,
+      "y": 20.5,
+      "name": "am Übertragungswagen"
+    },
+    {
+      "id": "an_der_tanne",
+      "raum": "innenhof",
+      "x": 25.5,
+      "y": 20.5,
+      "name": "an der Tanne im Innenhof"
+    }
+  ],
+  "lichtquellen": [
+    {
+      "id": "licht_haus",
+      "art": "elektrisch",
+      "name": "Arbeitslicht im ganzen Haus, seit dem Abbruch der Sendung",
+      "raeume": [
+        "regie",
+        "tonkabine",
+        "filmarchiv",
+        "fundus",
+        "studio",
+        "kulisse",
+        "maske",
+        "flur",
+        "autorenzimmer",
+        "eingangshalle",
+        "kantine"
+      ],
+      "an": [
+        [
+          "16:00",
+          "20:59:59"
+        ],
+        [
+          "21:01",
+          "23:59:59"
+        ],
+        [
+          "00:00",
+          "10:00"
+        ]
+      ]
+    }
+  ],
+  "luftzug": [],
+  "geraeusch": {
+    "regel": "Nachbarschaft der Zimmer für das Hören: Zimmer, die durch eine Tür verbunden sind, hören einander. Die Hörregeln stehen in wahrnehmung.json.",
+    "nachbarn": [
+      [
+        "autorenzimmer",
+        "flur"
+      ],
+      [
+        "eingangshalle",
+        "flur"
+      ],
+      [
+        "filmarchiv",
+        "studio"
+      ],
+      [
+        "flur",
+        "innenhof"
+      ],
+      [
+        "flur",
+        "kantine"
+      ],
+      [
+        "flur",
+        "maske"
+      ],
+      [
+        "flur",
+        "studio"
+      ],
+      [
+        "fundus",
+        "maske"
+      ],
+      [
+        "kulisse",
+        "maske"
+      ],
+      [
+        "kulisse",
+        "studio"
+      ],
+      [
+        "regie",
+        "studio"
+      ],
+      [
+        "regie",
+        "tonkabine"
+      ]
+    ],
+    "geschlossen": [
+      [
+        "flur",
+        "maske"
+      ],
+      [
+        "flur",
+        "studio"
+      ]
+    ]
+  }
+}

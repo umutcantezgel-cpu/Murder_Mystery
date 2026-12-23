@@ -15,27 +15,32 @@ import 'package:mordakte_core/runden.dart';
 
 Map<String, Object?> _json(String pfad) => jsonDecode(File(pfad).readAsStringSync()) as Map<String, Object?>;
 
-/// Eintrag der Akte [fall] aus `content/party/akten.json` (mit ihren Zusätzen).
-AkteInfo akteAusKatalog(String fall) {
+/// Eintrag der Akte [fall] aus `content/party/akten.json` (mit ihren Zusätzen
+/// außer [ohne]).
+AkteInfo akteAusKatalog(String fall, {Set<String> ohne = const {}}) {
   final e = (_json('content/party/akten.json')['akten'] as List).cast<Map<String, Object?>>().firstWhere((a) => a['id'] == fall);
   return AkteInfo(
     id: fall,
     titel: e['titel'] as String,
     untertitel: e['untertitel'] as String,
     ton: e['ton'] as String,
-    faehigkeiten: {for (final f in (e['faehigkeiten'] as List? ?? const [])) f as String},
+    faehigkeiten: {for (final f in (e['faehigkeiten'] as List? ?? const [])) if (!ohne.contains(f)) f as String},
   );
 }
 
 final _daten = <String, PartyDaten>{};
 
+/// Andere Umgebung zur Ansicht (Bildwerkstatt, `KULISSE=<name>`).
+String? probeKulisse;
+
 /// Einmal geladene Daten einer Akte wie in der App: Gespräche mit Wahl,
-/// Gerüchte und Zusätze aus akten.json.
-PartyDaten klassenDaten([String fall = 'schlosskeller']) => _daten[fall] ??= () {
+/// Gerüchte und Zusätze aus akten.json. Mit [ohneKlassen] fehlen der Zusatz
+/// `klassen` und die Gerüchte, wie bei einer Akte, die beides nicht mitbringt.
+PartyDaten klassenDaten([String fall = 'schlosskeller', bool ohneKlassen = false]) => _daten['$fall $ohneKlassen'] ??= () {
       final erzaehlung = File('content/erzaehlung/$fall/gespraeche.json');
       final welt = File('content/welt/$fall/welt.json');
       final weltJson = welt.existsSync() ? _json(welt.path) : null;
-      final geruechte = weltJson?['geruechte'] is String ? File('content/welt/$fall/${weltJson!['geruechte']}') : null;
+      final geruechte = !ohneKlassen && weltJson?['geruechte'] is String ? File('content/welt/$fall/${weltJson!['geruechte']}') : null;
       final setting = _json('content/party/$fall/setting.json');
       final vorlage = ((setting['darstellung'] as Map?)?['vorlage'] as String?) ?? 'content/scenarios/ravensmoor.json';
       return PartyDaten.aus(
@@ -43,9 +48,10 @@ PartyDaten klassenDaten([String fall = 'schlosskeller']) => _daten[fall] ??= () 
         _json(vorlage),
         fall: fall,
         basis: fall == 'schlosskeller' ? null : (p) => _json('content/party/basis-ui/$p'),
-        welt: weltJson,
+        welt: probeKulisse == null ? weltJson : {...?weltJson, 'kulisse': probeKulisse},
         erzaehlung: erzaehlung.existsSync() ? _json(erzaehlung.path) : null,
-        akte: akteAusKatalog(fall),
+        akte: akteAusKatalog(fall, ohne: {if (ohneKlassen) 'klassen'}),
+        handarbeit: File('content/handgriffe/$fall.json').existsSync() ? _json('content/handgriffe/$fall.json') : null,
         geruechte: geruechte == null ? null : _json(geruechte.path),
       );
     }();
@@ -67,8 +73,9 @@ PartySitzung klassenSitzung({
   String? salz,
   bool mitAbstecher = false,
   TischVorrat? vorrat,
+  bool ohneKlassen = false,
 }) {
-  final d = klassenDaten(fall);
+  final d = klassenDaten(fall, ohneKlassen);
   // Mit Salz würfelt der Abend gesalzen (SalzWuerfel), sonst neutral.
   final s = PartySitzung(d, wuerfel: wuerfel ?? (salz == null ? const FesterWuerfel.neutral() : null), salz: salz);
   if (mitAbstecher || vorrat != null) s.kartenAnlegen(vorrat: vorrat, abstecher: mitAbstecher ? abstecherVon(fall) : const []);

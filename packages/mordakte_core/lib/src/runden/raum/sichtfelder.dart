@@ -15,8 +15,12 @@ const raumOeffentlicheSchluessel = <String>{
   'erzaehlerLiest', 'bausteinZahl',
   // Rundenuhr und Diashow (M4): Zustand der Uhr ohne Takt (`raum/uhr_modul.dart`), Nummer des Bildes (`raum/dia_modul.dart`).
   'uhr', 'dia',
+  // `w` für eine Detektivin, sonst fehlt es: am Anfang gewählt, wird in der Einleitung vorgelesen.
+  'detektivGeschlecht',
   // Fassung (M7b): nur im langen Abend, Wert `lang`; nie Pfad, Salz oder Wertung.
   'fassung',
+  // Sprache der Texte des Gastgebers; nur, wenn es nicht Deutsch ist.
+  'sprache',
   // Streifzug (M7b, `raum/streifzug_modul.dart`): Stelle des Detektivs, erkundete Orte, laufendes Treffen; nur lang, rein kosmetisch.
   'streifzug',
   // Vorspiel und Morgen (M7b, `raum/rundgang_modul.dart`): Station und Karte nach R17, nie der Vorlesetext.
@@ -26,6 +30,10 @@ const raumOeffentlicheSchluessel = <String>{
   // Einfluss-Schicht „Dein Moment“ (Finale §3.12, `raum/einfluss_raum.dart`): wer schon gezogen hat (nie was),
   // Leisten, Ereignisse, Gerüchte als Bausteine, Tischwerte, Kennzeichen der Funde; nie Zählwerte oder Tipps.
   'einfluss',
+  // Der Tisch zieht die Schlüsse selbst: Das Resümee nennt niemanden (Wert `true`, sonst fehlt der Schlüssel).
+  'kombinieren',
+  // Zettel unter dem Tisch (`raum/zettel_modul.dart`): nur ihre Zahl und die Zwischenrufe; wer wem was schrieb, erst ab der Auflösung.
+  'zettel',
 };
 
 /// Schlüssel, die erst ab dem Finale dazukommen dürfen: die Auflösung und der

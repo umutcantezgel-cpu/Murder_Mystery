@@ -1,0 +1,555 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Gegenstände und Indizien. Lage = wo der Gegenstand während der Ermittlungsrunden ist; sie ist in allen Pfaden gleich (Regel K-1), außer beim versteckten Gartenzwerg Kasimir. Jede Spur nennt, in welchen Pfaden sie entsteht (entstehtWenn: immer oder pfade), was sie dort zeigt und was in den anderen Pfaden zu sehen ist (harmlos). Kasimir ist nie ein Kartenmarker; seine vier möglichen Verstecke gibt es in allen Pfaden als gleiche Untersuchungsziele.",
+  "nebendelikte": [
+    {
+      "id": "nd_rosen",
+      "person": "gisela",
+      "text": "Kauft ihre preisgekrönten Rosen jedes Jahr heimlich im Gartencenter.",
+      "duText": "Du kaufst deine preisgekrönten Rosen jedes Jahr heimlich im Gartencenter."
+    },
+    {
+      "id": "nd_becken",
+      "person": "jutta",
+      "text": "Hat mitten im Gießverbot ein Schwimmbecken mit Vereinswasser gefüllt.",
+      "duText": "Du hast mitten im Gießverbot ein Schwimmbecken mit Vereinswasser gefüllt."
+    },
+    {
+      "id": "nd_wohnen",
+      "person": "ruediger",
+      "text": "Wohnt das ganze Jahr in seiner Laube, obwohl das streng verboten ist.",
+      "duText": "Du wohnst das ganze Jahr in deiner Laube, obwohl das streng verboten ist."
+    },
+    {
+      "id": "nd_glaeser",
+      "person": "hannes",
+      "text": "Verkauft eingemachtes Gemüse aus dem Garten, obwohl der Verein jeden Handel verbietet.",
+      "duText": "Du verkaufst eingemachtes Gemüse aus dem Garten, obwohl der Verein jeden Handel verbietet."
+    },
+    {
+      "id": "nd_hecke",
+      "person": "walter",
+      "text": "Hat eine Hecke aus Plastik und nimmt trotzdem seit Jahren den Preis für die schönste Hecke an.",
+      "duText": "Du hast eine Hecke aus Plastik und nimmst trotzdem seit Jahren den Preis für die schönste Hecke an."
+    },
+    {
+      "id": "nd_blattlaus",
+      "person": "swantje",
+      "text": "Schreibt heimlich die „Blattlaus“, das freche Klatschblatt der Anlage.",
+      "duText": "Du schreibst heimlich die „Blattlaus“, das freche Klatschblatt der Anlage."
+    },
+    {
+      "id": "nd_volk",
+      "person": "tarek",
+      "text": "Hält vier Bienenvölker, erlaubt sind nur drei.",
+      "duText": "Du hältst vier Bienenvölker, erlaubt sind nur drei."
+    },
+    {
+      "id": "nd_minka",
+      "person": "hilde",
+      "text": "Füttert jeden Abend einen Waschbären und behauptet, es sei eine Katze.",
+      "duText": "Du fütterst jeden Abend einen Waschbären und behauptest, es sei eine Katze."
+    }
+  ],
+  "gegenstaende": [
+    {
+      "id": "pflanztisch",
+      "name": "Pflanztisch im Gewächshaus",
+      "beschreibung": "Ein langer Tisch mit Blumenerde, Gießkanne und Tomatenschnüren. Er steht direkt neben Halms Korbsessel.",
+      "lage": {
+        "einrichtung": "pflanztisch",
+        "ort": "am_pflanztisch",
+        "stelle": "in der Mitte des Gewächshauses"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_tisch_glocke",
+          "stelle": "unter dem Tisch",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Unter dem Tisch liegt Halms Glocke, mit einem Geschirrtuch umwickelt. Jemand wollte nicht, dass sie klingelt.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        },
+        {
+          "id": "spur_tisch_jutta",
+          "stelle": "Blumenerde",
+          "entstehtWenn": {
+            "pfade": [
+              "jutta"
+            ]
+          },
+          "zeigt": "In der nassen Blumenerde steckt ein roter Gummifingerhut zum Geldzählen. So etwas trägt hier nur Jutta.",
+          "harmlos": "In der nassen Blumenerde steckt nur ein Schildchen: „Tomate Horst“.",
+          "rolle": {
+            "jutta": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_tisch_hannes",
+          "stelle": "Griff der Gießkanne",
+          "entstehtWenn": {
+            "pfade": [
+              "hannes"
+            ]
+          },
+          "zeigt": "Am Griff der Gießkanne sind gelbe Fingerabdrücke. Es ist Kurkuma, und solche Finger hat hier nur Hannes.",
+          "harmlos": "Am Griff der Gießkanne klebt nur ein wenig Erde.",
+          "rolle": {
+            "hannes": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_tisch_ruediger",
+          "stelle": "Tomatenschnüre",
+          "entstehtWenn": {
+            "pfade": [
+              "ruediger"
+            ]
+          },
+          "zeigt": "An einer Tomatenschnur hängt eine bunte Angelfliege. Sie ist selbst gebunden, und an Rüdigers Hut fehlt genau so eine.",
+          "harmlos": "An den Tomatenschnüren hängen nur Tomaten, streng nach Größe geordnet.",
+          "rolle": {
+            "ruediger": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "handschuhe_gisela",
+      "name": "Giselas weiße Gartenhandschuhe",
+      "beschreibung": "Ein Paar weiße Handschuhe aus feinem Stoff. Gisela trägt sie den ganzen Abend.",
+      "lage": {
+        "traeger": "gisela",
+        "stelle": "an Giselas Händen"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_handschuh_farbe",
+          "stelle": "Falten zwischen den Fingern",
+          "entstehtWenn": {
+            "pfade": [
+              "gisela"
+            ]
+          },
+          "zeigt": "In den Falten zwischen den Fingern klebt frische rote Farbe. Sie passt genau zur Mütze von Kasimir.",
+          "harmlos": "In den Falten zwischen den Fingern klebt nur etwas Blütenstaub.",
+          "rolle": {
+            "gisela": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kleiderschrank_ruediger",
+      "name": "Kleiderschrank in der Laube",
+      "beschreibung": "Ein großer Schrank in einer sehr kleinen Laube.",
+      "lage": {
+        "einrichtung": "kleiderschrank",
+        "ort": "am_kleiderschrank",
+        "stelle": "in Rüdigers Laube"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_schrank_winter",
+          "stelle": "oberes Fach",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Im Schrank liegen drei Wintermäntel, zwölf Paar dicke Socken und ein Weihnachtsbaum aus Draht. Darauf angesprochen gibt Rüdiger zu: Er wohnt hier das ganze Jahr.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_wohnen",
+          "widerlegt": [
+            "luege_ruediger_laube"
+          ]
+        },
+        {
+          "id": "spur_schrank_rechnung",
+          "stelle": "unter den Socken",
+          "entstehtWenn": {
+            "pfade": [
+              "ruediger"
+            ]
+          },
+          "zeigt": "Unter den Socken liegt eine Rechnung über vier Fuhren Erde. In Halms Schrift steht darunter: „Teich zu. Heinz ist weg.“",
+          "harmlos": "Unter den Socken liegt ein Foto von einem sehr großen Karpfen.",
+          "rolle": {
+            "ruediger": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rosentoepfe",
+      "name": "Rosentöpfe in der hintersten Reihe",
+      "beschreibung": "Zwanzig Rosen in einer Reihe, eine schöner als die andere. Gisela stellt sich gern davor.",
+      "lage": {
+        "einrichtung": "rosenreihe",
+        "ort": "an_der_rosenreihe",
+        "stelle": "hinten im Rosengarten"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_toepfe_preis",
+          "stelle": "unter einem Topf",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Unter einem Topf klebt ein Preisschild vom Gartencenter: „Drei zum Preis von zwei“. Darauf angesprochen gibt Gisela zu: Die Siegerrosen sind gekauft.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_rosen",
+          "widerlegt": [
+            "luege_gisela_rosen"
+          ]
+        },
+        {
+          "id": "spur_toepfe_zettel",
+          "stelle": "zwischen den Töpfen",
+          "entstehtWenn": {
+            "pfade": [
+              "gisela"
+            ]
+          },
+          "zeigt": "Zwischen den Töpfen steckt ein Zettel in Halms Schrift: „Birnbaum Dorn: zu hoch. Montag kommt die Säge.“",
+          "harmlos": "Zwischen den Töpfen steckt ein Rezept für Birnenkompott.",
+          "rolle": {
+            "gisela": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blaue_plane",
+      "name": "Große blaue Plane",
+      "beschreibung": "Eine blaue Plane, größer als ein Auto. Sie bewegt sich, obwohl kein Wind geht.",
+      "lage": {
+        "einrichtung": "blaue_plane",
+        "ort": "an_der_plane",
+        "stelle": "mitten auf der Liegewiese"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_plane_becken",
+          "stelle": "unter der Plane",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Unter der Plane ist ein Schwimmbecken voller Vereinswasser, mit Beleuchtung. Darauf angesprochen gibt Jutta zu: Sie hat es mitten im Gießverbot gefüllt.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_becken",
+          "widerlegt": [
+            "luege_jutta_plane"
+          ]
+        },
+        {
+          "id": "spur_plane_wahlzettel",
+          "stelle": "Liegestuhl daneben",
+          "entstehtWenn": {
+            "pfade": [
+              "jutta"
+            ]
+          },
+          "zeigt": "Im Liegestuhl daneben steckt der Wahlzettel für morgen. In Halms Schrift steht am Rand: „Jutta: nein.“ Das Wort ist zweimal unterstrichen.",
+          "harmlos": "Im Liegestuhl daneben steckt ein Heft über Kreuzfahrten.",
+          "rolle": {
+            "jutta": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vorratsregal",
+      "name": "Regal mit Einmachgläsern",
+      "beschreibung": "Sechs Bretter voller Gurken, Bohnen und Chutney. Jedes Glas hat ein sauberes Etikett.",
+      "lage": {
+        "einrichtung": "vorratsregal",
+        "ort": "am_vorratsregal",
+        "stelle": "in Hannes’ Kräutergarten"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_regal_preise",
+          "stelle": "Etiketten",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf der Rückseite der Etiketten stehen Preise. Darauf angesprochen gibt Hannes zu: Er verkauft die Gläser an Leute aus der Stadt.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_glaeser",
+          "widerlegt": [
+            "luege_hannes_glaeser"
+          ]
+        },
+        {
+          "id": "spur_regal_brief",
+          "stelle": "hinter den Gläsern",
+          "entstehtWenn": {
+            "pfade": [
+              "hannes"
+            ]
+          },
+          "zeigt": "Hinter den Gläsern steckt die Abschrift eines Briefes von Halm an das Ordnungsamt. Die erste Zeile lautet: „Betrifft: Imbiss Löffler“. Der Rest ist nass geworden.",
+          "harmlos": "Hinter den Gläsern steckt eine Liste mit vergessenen Einkäufen.",
+          "rolle": {
+            "hannes": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rosenkuebel",
+      "name": "Großer Rosenkübel",
+      "beschreibung": "Ein Kübel, in dem ein ganzer Busch Platz hat. Die Erde ist frisch geharkt.",
+      "lage": {
+        "einrichtung": "rosenkuebel",
+        "ort": "am_rosenkuebel",
+        "stelle": "in der Ecke des Rosengartens"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_kuebel_zwerg",
+          "stelle": "Erde",
+          "entstehtWenn": {
+            "pfade": [
+              "gisela"
+            ]
+          },
+          "zeigt": "In der Erde des Rosenkübels steckt bis zur Mütze der Gartenzwerg Kasimir. Er lächelt trotzdem.",
+          "harmlos": "In der Erde des Rosenkübels steckt nur eine sehr dicke Wurzel.",
+          "rolle": {
+            "gisela": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belegkiste",
+      "name": "Kiste mit der Aufschrift „Belege“",
+      "beschreibung": "Eine Holzkiste voller Papier. Sie steht seit Jahren hier, und niemand macht sie freiwillig auf.",
+      "lage": {
+        "einrichtung": "belegkiste",
+        "ort": "an_der_belegkiste",
+        "stelle": "im Geräteschuppen"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_belege_zwerg",
+          "stelle": "unter dem Papier",
+          "entstehtWenn": {
+            "pfade": [
+              "jutta"
+            ]
+          },
+          "zeigt": "Unter den Belegen der letzten zehn Jahre liegt der Gartenzwerg Kasimir. Er ist in eine Steuererklärung gewickelt.",
+          "harmlos": "Unter den Belegen der letzten zehn Jahre liegen noch ältere Belege.",
+          "rolle": {
+            "jutta": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zwergenregal",
+      "name": "Regal mit eingezogenen Gartenzwergen",
+      "beschreibung": "Zwölf Gartenzwerge mit Schildern um den Hals. Auf jedem Schild steht, was er verbrochen hat.",
+      "lage": {
+        "einrichtung": "zwergenregal",
+        "ort": "am_zwergenregal",
+        "stelle": "im Geräteschuppen"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_regal_dreizehn",
+          "stelle": "mittleres Brett",
+          "entstehtWenn": {
+            "pfade": [
+              "ruediger"
+            ]
+          },
+          "zeigt": "Im Regal stehen dreizehn Zwerge statt zwölf. Der dreizehnte hat kein Schild und eine frisch gestrichene Mütze. Es ist Kasimir.",
+          "harmlos": "Im Regal stehen genau zwölf Zwerge. Einer hat ein Schild um: „Angelt ohne Erlaubnis“.",
+          "rolle": {
+            "ruediger": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lehmofen",
+      "name": "Lehmofen im Kräutergarten",
+      "beschreibung": "Ein runder Ofen aus Lehm, selbst gebaut und ein wenig schief. Seit dem Feuerverbot ist er kalt.",
+      "lage": {
+        "einrichtung": "lehmofen",
+        "ort": "am_lehmofen",
+        "stelle": "in Hannes’ Kräutergarten"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_ofen_zwerg",
+          "stelle": "Ofenklappe",
+          "entstehtWenn": {
+            "pfade": [
+              "hannes"
+            ]
+          },
+          "zeigt": "Hinter der zugebundenen Klappe sitzt der Gartenzwerg Kasimir im kalten Ofen. Auf seinem Bart ist etwas Mehl.",
+          "harmlos": "Hinter der zugebundenen Klappe liegen drei Brote. Hannes wollte sie vor dem Regen retten.",
+          "rolle": {
+            "hannes": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zwerg_kasimir",
+      "name": "Kasimir, der Gartenzwerg",
+      "beschreibung": "Halms liebster Gartenzwerg, mit Laterne und frisch gestrichener roter Mütze. Seit der Ruheprobe ist er verschwunden.",
+      "lage": {
+        "versteckt": true
+      },
+      "sichtbar": false,
+      "versteckJePfad": {
+        "gisela": {
+          "einrichtung": "rosenkuebel",
+          "ort": "am_rosenkuebel",
+          "stelle": "in der Erde des großen Rosenkübels"
+        },
+        "jutta": {
+          "einrichtung": "belegkiste",
+          "ort": "an_der_belegkiste",
+          "stelle": "in der Kiste mit den Belegen im Geräteschuppen"
+        },
+        "ruediger": {
+          "einrichtung": "zwergenregal",
+          "ort": "am_zwergenregal",
+          "stelle": "zwischen den zwölf Zwergen im Geräteschuppen"
+        },
+        "hannes": {
+          "einrichtung": "lehmofen",
+          "ort": "am_lehmofen",
+          "stelle": "im kalten Lehmofen im Kräutergarten"
+        }
+      }
+    },
+    {
+      "id": "goldener_spaten",
+      "name": "Goldener Spaten",
+      "beschreibung": "Der Wanderpokal für den schönsten Garten. Er ist schwerer, als er aussieht.",
+      "lage": {
+        "einrichtung": "spatenstaender",
+        "ort": "am_spatenstaender",
+        "stelle": "zwischen den Geräten im Gewächshaus"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_spaten_griff",
+          "stelle": "Griff",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Der Goldene Spaten ist sauber abgewischt und steht ordentlich zwischen den Harken. Er gehört aber in den Pokalschrank, und der ist nie abgeschlossen.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vereinstor",
+      "name": "Vereinstor",
+      "beschreibung": "Ein eisernes Tor mit einem dicken Schloss. Halm hat es um halb zehn selbst abgeschlossen.",
+      "lage": {
+        "einrichtung": "vereinstor",
+        "ort": "am_vereinstor",
+        "stelle": "am Torplatz"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_tor_netz",
+          "stelle": "Spalt zwischen den Torflügeln",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Zwischen den Torflügeln hängt ein großes Spinnennetz ohne einen einzigen Riss. Seit halb zehn ging hier niemand durch. Von draußen kam der Täter nicht.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strickbeutel_gisela",
+      "name": "Giselas Strickbeutel",
+      "beschreibung": "Ein Beutel aus rosa Stoff. Aus einer Ecke schaut ein halber Schal.",
+      "lage": {
+        "traeger": "gisela",
+        "stelle": "über Giselas Arm"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_strickbeutel",
+          "stelle": "Seitentasche",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In der Seitentasche steckt ein alter Zollstock mit dem Namen Alfred. Bei vier Metern ist mit Bleistift ein Kreuz gemacht, und daneben steht: „Halm lügt!“",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "gisela"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rezeptheft_hannes",
+      "name": "Hannes’ Rezeptheft",
+      "beschreibung": "Ein dickes Heft voller Flecken. Man kann daran riechen und wird satt.",
+      "lage": {
+        "traeger": "hannes",
+        "stelle": "in Hannes’ Schürzentasche"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_rezeptheft",
+          "stelle": "Umschlag innen",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Innen klebt ein Zettel in Halms Schrift: „Ordnung geht vor Suppe.“ Hannes hat den Satz dreimal durchgestrichen.",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "hannes"
+          ]
+        }
+      ]
+    }
+  ]
+}

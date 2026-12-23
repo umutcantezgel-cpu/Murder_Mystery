@@ -302,9 +302,14 @@
             "keller",
             "burg",
             "garten",
+            "moor",
             "gleis",
             "motel",
-            "schloss"
+            "schloss",
+            "wueste",
+            "kleingarten",
+            "tannenhoehe",
+            "altstadt"
           ]
         },
         "wetter": {

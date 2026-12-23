@@ -1,0 +1,39 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.haus",
+      "text": "Haus auf dem Hügel"
+    },
+    {
+      "id": "ui.einstimmung.titel.serie",
+      "text": "Nebel über Dover"
+    },
+    {
+      "id": "ui.einstimmung.titel.quast",
+      "text": "Der Mann mit Tinte"
+    },
+    {
+      "id": "ui.einstimmung.titel.truppe",
+      "text": "Vor und hinter Glas"
+    },
+    {
+      "id": "ui.einstimmung.titel.mittwoch",
+      "text": "Jeden Mittwoch live"
+    },
+    {
+      "id": "ui.einstimmung.titel.land",
+      "text": "Das Land rät mit"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Heute Abend"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

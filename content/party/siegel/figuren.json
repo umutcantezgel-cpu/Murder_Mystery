@@ -1,0 +1,581 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Kanon der Figuren von Das rote Siegel. Koordinaten in Metern auf dem Raster aus raeume.json; sie zeigen den Platz während der Ermittlungsrunden.",
+  "lookHinweis": "Haut- und Haarfarben sind über alle Figuren gestreut. kopf: Renderer-Kopfbedeckung (none, bun, cap, bowler, beret, cloche, fedora, detektivhut); statur und schnitt wie im Renderer (slim/normal/broad/tall/small, suit/dress).",
+  "detektiv": {
+    "id": "detective",
+    "title": "Der Kommissar / Die Kommissarin",
+    "selectableGenders": [
+      "m",
+      "w"
+    ],
+    "colorCode": "#E3C98F",
+    "farbname": "Sandfarben",
+    "startRoom": "lagerplatz",
+    "ermittlungsOrt": "am_sieb",
+    "coordinates": {
+      "x": 12.5,
+      "y": 14.5
+    },
+    "visualSpecs": {
+      "silhouette": "Mittelgroß, leicht gebeugt, Sand in jeder Falte",
+      "baseOutfit": "Helles Leinenhemd, Hose mit neun Taschen, viel zu neue Stiefel",
+      "accessories": [
+        "Tropenhut mit Kinnriemen",
+        "Notizbuch mit einem Knopf auf dem Deckel",
+        "Kleiner Pinsel hinter dem Ohr"
+      ],
+      "interactiveTool": "Taschenlampe",
+      "idleAnimation": "Kippt einen Stiefel aus, sieht dem Sand nach und schreibt eine Zeile auf"
+    },
+    "tatnacht": "Du hast Urlaub und hilfst seit sechs Tagen beim Graben. Dein Zelt ist beim ersten Windstoß davongeflogen. Den Sturm verbringst du unter der langen Tafel und hältst dich an einem Tischbein fest.",
+    "auftrag": "Um zwanzig vor elf knistert das Funkgerät. Die Polizei in Kairo sagt: „Vor Sonnenaufgang kommt niemand durch. Sie sind doch vom Fach. Dann graben Sie eben den Täter aus.“",
+    "nieVerdaechtig": true,
+    "look": {
+      "haut": "#dcae8b",
+      "haar": "#3b2a1e",
+      "kopf": "fedora",
+      "statur": "normal",
+      "schnitt": "suit"
+    }
+  },
+  "opfer": {
+    "id": "morgenroth",
+    "name": "Albrecht Morgenroth",
+    "age": 63,
+    "geschlecht": "m",
+    "roleTitle": "Professor und Leiter der Ausgrabung",
+    "isNpc": true,
+    "colorCode": "#9A6B3F",
+    "farbname": "Lehmbraun",
+    "startRoom": "grabkammer",
+    "ermittlungsOrt": "bei_morgenroth",
+    "coordinates": {
+      "x": 5.5,
+      "y": 3.5
+    },
+    "status": "Tot. Er sitzt auf der Steinbank in der versiegelten Kammer, neben seiner brennenden Lampe. Jemand hat ihm den Hut aufs Knie gelegt. Seine rote Teedose fehlt.",
+    "visualSpecs": {
+      "silhouette": "Groß, schmal, immer leicht nach vorn gebeugt",
+      "outfit": "Lehmbrauner Leinenanzug mit Weste, Fliege und staubigen Gamaschen",
+      "distinguishingFeature": "Zwei Brillen auf der Stirn und rote Siegelmasse am Ärmel",
+      "idleAnimation": "Sitzt still auf der Steinbank"
+    },
+    "motiveAndConflict": "Morgenroth suchte dreißig Jahre lang nach diesem Grab. Seit Wochen verschwanden Funde aus dem Magazin. Beim Essen hielt er seine rote Teedose hoch und sagte: „Morgen wissen alle, wer hier stiehlt.“ Vier Leute hatten schon vorher genug von ihm.",
+    "warmeSeite": "Er sagte zu jeder Scherbe „Guten Morgen“ und entschuldigte sich, wenn er eine fallen ließ.",
+    "erinnerung": "Am Nachmittag rührte er rote Siegelmasse an. Er sagte: „Morgen werde ich berühmt oder ausgelacht. Heute bin ich noch beides nicht. Schön ist das.“",
+    "look": {
+      "haut": "#ecc9ad",
+      "haar": "#d6d2c8",
+      "kopf": "none",
+      "statur": "tall",
+      "schnitt": "suit"
+    }
+  },
+  "figuren": [
+    {
+      "id": "idris",
+      "name": "Idris",
+      "vollerName": "Idris Mansur",
+      "aussprache": "I-DRIS",
+      "age": 50,
+      "geschlecht": "m",
+      "herkunft": "oberägyptisch",
+      "tier": 1,
+      "besetzungsplatz": 1,
+      "minPlayers": 1,
+      "roleTitle": "Der Vorarbeiter",
+      "isPotentialKiller": true,
+      "colorCode": "#2E5FA3",
+      "farbname": "Indigoblau",
+      "startRoom": "teezelt",
+      "ermittlungsOrt": "am_schachbrett",
+      "coordinates": {
+        "x": 25.5,
+        "y": 25.5
+      },
+      "visualSpecs": {
+        "silhouette": "Hochgewachsen, ruhig, die Hände auf dem Rücken",
+        "outfit": "Helles langes Gewand, staubige Weste, indigoblauer Schal mit Quasten",
+        "distinguishingFeature": "Ein indigoblauer Schal, an dessen Ende sieben Quasten hängen",
+        "idleAnimation": "Rückt eine unsichtbare Schachfigur vor, denkt nach und rückt sie zurück"
+      },
+      "motiveAndConflict": "Idris leitet hier sechzig Arbeiter und kennt jeden Stein. Er wünscht sich ein kleines Museum im Dorf. Dann fand er einen Vertrag: Alle Funde gehen nach Berlin, und das Dorf bekommt nichts.",
+      "blackoutAlibi": "Behauptet, im Sturm in seinem Teezelt Schach gespielt zu haben, gegen sich selbst.",
+      "roleSecret": "Er kennt das Grab seit einem Jahr. Verraten hat er es niemandem, weil man darin so schön kühl Schach spielen kann.",
+      "persoenlichesZiel": "Niemand soll in die Teekiste schauen.",
+      "nebendelikt": {
+        "id": "nd_schach",
+        "text": "Kennt das Grab seit einem Jahr und verriet es niemandem, weil man darin so schön kühl Schach spielen kann."
+      },
+      "loyalitaet": {
+        "zu": "pip",
+        "grund": "Pip hat Arabisch gelernt, nur um mit ihm über Springer und Türme zu streiten."
+      },
+      "luegen": [
+        {
+          "id": "luege_idris_grab",
+          "behauptung": "Von dem Grab wusste ich nichts, bis wir es gefunden haben.",
+          "wahrheit": "Er kennt es seit einem Jahr und spielt darin Schach. Heute ist er bei Partie zweihundertzwölf.",
+          "duWahrheit": "Du kennst es seit einem Jahr und spielst darin Schach. Heute bist du bei Partie zweihundertzwölf."
+        },
+        {
+          "id": "luege_idris_museum",
+          "behauptung": "Wohin die Funde kommen, ist mir gleich.",
+          "wahrheit": "Er wünscht sich seit Jahren ein Museum für sein Dorf. Die Vitrinen hat er schon gezeichnet.",
+          "duWahrheit": "Du wünschst dir seit Jahren ein Museum für dein Dorf. Die Vitrinen hast du schon gezeichnet."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er sitzt am Schachbrett und verliert gegen sich selbst. Nach dem Sturm trägt er Kisten ins Magazin. Nur wenn Adelheid die Tat begeht, ist sein Zelt leer: Dann steht er draußen im Sand und hält das neugeborene Kamel fest, damit es nicht wegläuft."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt er den Silberhammer vom Samtkissen und trägt ihn unter dem Gewand. Im Sturm geht er durch den Sand zum Grab. Er kennt den Weg blind. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach nimmt Idris die Teedose mit. Er schiebt die Tür zu und verschließt sie mit roter Siegelmasse aus dem Eimer. Eine blaue Quaste von seinem Schal bleibt darin kleben. Die Dose versteckt er im Magazin, in einem Krug.",
+        "smokingGun": "Im roten Siegel klebt eine indigoblaue Quaste. An Idris’ Schal fehlt genau so eine.",
+        "zusatzindiz": "In der Teekiste liegt ein Vertrag, nach dem alle Funde nach Berlin gehen. In der Schrift des Professors steht darunter: „Morgen unterschreibe ich.“"
+      },
+      "look": {
+        "haut": "#9a6a45",
+        "haar": "#2a221d",
+        "kopf": "cap",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Trinkt sieben Gläser Tee am Tag und hat noch nie eines verschüttet. Wer im Lager Streit hat, geht zu ihm."
+    },
+    {
+      "id": "clara",
+      "name": "Clara",
+      "vollerName": "Clara Winterfeld",
+      "aussprache": "KLA-ra",
+      "age": 34,
+      "geschlecht": "w",
+      "herkunft": "thüringisch",
+      "tier": 1,
+      "besetzungsplatz": 2,
+      "minPlayers": 2,
+      "roleTitle": "Die Zeichnerin",
+      "isPotentialKiller": true,
+      "colorCode": "#D9A441",
+      "farbname": "Ockergelb",
+      "startRoom": "zeichenzelt",
+      "ermittlungsOrt": "am_zeichentisch",
+      "coordinates": {
+        "x": 5.5,
+        "y": 13.5
+      },
+      "visualSpecs": {
+        "silhouette": "Schmal, schnell, immer ein Stift zwischen den Zähnen",
+        "outfit": "Ockergelbes Kleid, darüber ein heller Zeichenkittel mit weiten Ärmeln",
+        "distinguishingFeature": "Ein heller Zeichenkittel, auf den nie ein Tropfen Tinte fällt",
+        "idleAnimation": "Kneift ein Auge zu, misst die Luft mit dem Stift und nickt"
+      },
+      "motiveAndConflict": "Clara hat jede Wand gezeichnet und jede Zeile übersetzt, drei Jahre lang. Daraus wurde ein Buch. Dann fand sie einen Zettel des Professors an den Verlag: Auf dem Titelblatt soll ein Name gestrichen werden.",
+      "blackoutAlibi": "Behauptet, im Sturm in ihrem Zelt Schallplatten gehört zu haben.",
+      "roleSecret": "Den berühmten Fluch hat sie erfunden. An der Wand steht ein Rezept für Zwiebelbrot.",
+      "persoenlichesZiel": "Niemand soll ihre Übersetzung lesen.",
+      "nebendelikt": {
+        "id": "nd_brot",
+        "text": "Hat den berühmten Fluch erfunden. In Wahrheit steht an der Wand ein Rezept für Zwiebelbrot."
+      },
+      "loyalitaet": {
+        "zu": "harriet",
+        "grund": "Harriet hat ihren Namen in jeden Zeitungsbericht geschrieben, auch wenn London ihn wieder strich."
+      },
+      "luegen": [
+        {
+          "id": "luege_clara_fluch",
+          "behauptung": "An der Wand steht ein furchtbarer Fluch.",
+          "wahrheit": "An der Wand steht ein Rezept für Zwiebelbrot. Den Fluch hat sie an einem heißen Nachmittag erfunden.",
+          "duWahrheit": "An der Wand steht ein Rezept für Zwiebelbrot. Den Fluch hast du an einem heißen Nachmittag erfunden."
+        },
+        {
+          "id": "luege_clara_buch",
+          "behauptung": "Mein Name muss nicht auf dem Buch stehen.",
+          "wahrheit": "Sie hat drei Jahre daran gearbeitet. Seit sie den Zettel an den Verlag fand, schläft sie nicht mehr.",
+          "duWahrheit": "Du hast drei Jahre daran gearbeitet. Seit du den Zettel an den Verlag gefunden hast, schläfst du nicht mehr."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie sitzt neben ihrem Grammophon und dreht alle drei Minuten die Platte um. Sie überlegt dabei, ob drei Zwiebeln nicht zu viel sind. Nach dem Sturm räumt sie ihre Kartenröhren um und bleibt im Zelt, bis alle suchen."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt sie den Silberhammer vom Samtkissen und legt ihn unter ihr Zeichenbrett. Im Sturm stellt sie die Musik an und geht zum Grab, eine Hand immer am Seil der Laternen. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach nimmt Clara die Teedose mit. Sie schiebt die Tür zu und verschließt sie mit roter Siegelmasse aus dem Eimer. Dabei gerät etwas davon in die Falten ihrer weiten Ärmel. Die Dose versteckt sie in einer Kartenröhre.",
+        "smokingGun": "In den Ärmelfalten von Claras Zeichenkittel klebt rote Siegelmasse, noch weich.",
+        "zusatzindiz": "Zwischen Claras Heften steckt ein Zettel des Professors an den Verlag: „Titelblatt: Name streichen. Winterfeld sagt nichts dazu.“"
+      },
+      "look": {
+        "haut": "#f0cbb0",
+        "haar": "#5a3322",
+        "kopf": "bun",
+        "statur": "slim",
+        "schnitt": "dress"
+      },
+      "alltag": "Zeichnet auch das Lager, jeden Abend. Auf ihren Bildern lächeln sogar die Kamele."
+    },
+    {
+      "id": "konrad",
+      "name": "Konrad",
+      "vollerName": "Konrad Eisenmann",
+      "aussprache": "KON-rad",
+      "age": 45,
+      "geschlecht": "m",
+      "herkunft": "sächsisch",
+      "tier": 1,
+      "besetzungsplatz": 3,
+      "minPlayers": 3,
+      "roleTitle": "Der Ingenieur",
+      "isPotentialKiller": true,
+      "colorCode": "#5C6B73",
+      "farbname": "Eisengrau",
+      "startRoom": "generatorzelt",
+      "ermittlungsOrt": "an_der_kurbel",
+      "coordinates": {
+        "x": 14.5,
+        "y": 24.5
+      },
+      "visualSpecs": {
+        "silhouette": "Kräftig, kurz, ein Bleistift hinter jedem Ohr",
+        "outfit": "Eisengrauer Overall mit aufgekrempelten Ärmeln, Schutzbrille auf der Stirn",
+        "distinguishingFeature": "Ölige Daumen, die auf allem einen Abdruck hinterlassen",
+        "idleAnimation": "Klopft auf eine Kiste, lauscht und klopft noch einmal"
+      },
+      "motiveAndConflict": "Im Februar stürzte der Südschacht ein. Verletzt wurde niemand, aber seitdem baut Konrad keinen Schacht mehr ohne Zittern. Dann fand er den Bericht des Professors. Ganz unten steht sein Name, gleich hinter dem Wort „Schuld“.",
+      "blackoutAlibi": "Behauptet, im Sturm an der Handkurbel gesessen zu haben, damit das Funkgerät Strom hat.",
+      "roleSecret": "Unter dem Tuch im Generatorzelt läuft eine Eismaschine, mit dem knappen Benzin des Lagers.",
+      "persoenlichesZiel": "Niemand soll unter das Tuch schauen.",
+      "nebendelikt": {
+        "id": "nd_eis",
+        "text": "Betreibt mit dem knappen Benzin des Lagers heimlich eine Eismaschine."
+      },
+      "loyalitaet": {
+        "zu": "yusuf",
+        "grund": "Yusuf hat nach dem Einsturz die ganze Nacht mit ihm am Funkgerät gesessen und kein Wort darüber gesagt."
+      },
+      "luegen": [
+        {
+          "id": "luege_konrad_kasten",
+          "behauptung": "In dem grauen Kasten sind nur Ersatzteile.",
+          "wahrheit": "Es ist eine Eismaschine. Sie braucht jede Nacht zwei Liter Benzin und kann drei Sorten.",
+          "duWahrheit": "Es ist eine Eismaschine. Sie braucht jede Nacht zwei Liter Benzin und kann drei Sorten."
+        },
+        {
+          "id": "luege_konrad_schacht",
+          "behauptung": "Der Südschacht ist längst vergessen.",
+          "wahrheit": "Er träumt jede Nacht davon. Den Bericht des Professors hat er seit Montag in der Tasche.",
+          "duWahrheit": "Du träumst jede Nacht davon. Den Bericht des Professors hast du seit Montag in der Tasche."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Er dreht die Kurbel, zwanzig Minuten ohne Pause, und die Lampe nebenan brennt. Er denkt dabei an Vanille. Nach dem Sturm trägt er Kisten ins Magazin."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen steckt er den Silberhammer in die Werkzeugtasche, zwischen die anderen Hämmer. Im Sturm lässt er die Kurbel los und tastet sich zum Grab. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach nimmt Konrad die Teedose mit. Er schiebt die Tür zu und verschließt sie mit roter Siegelmasse aus dem Eimer. Sein öliger Daumen drückt sich darin ab. Die Dose versteckt er im Magazin, in der Kiste mit den Ersatzteilen.",
+        "smokingGun": "Im roten Siegel steckt ein Daumenabdruck, schwarz von Öl. Solche Daumen hat nur Konrad.",
+        "zusatzindiz": "Unter dem Tuch am grauen Kasten steckt der Bericht über den Südschacht. Unten steht: „Schuld: Eisenmann“, und dann ist das Papier abgerissen."
+      },
+      "look": {
+        "haut": "#eac0a0",
+        "haar": "#7a4a2a",
+        "kopf": "none",
+        "statur": "broad",
+        "schnitt": "suit"
+      },
+      "alltag": "Repariert alles, auch Dinge, die nicht kaputt sind. Den Wecker von Pip hat er so gut repariert, dass er jetzt rückwärts geht."
+    },
+    {
+      "id": "adelheid",
+      "name": "Adelheid",
+      "vollerName": "Adelheid von Stetten",
+      "aussprache": "A-del-heid",
+      "age": 58,
+      "geschlecht": "w",
+      "herkunft": "bergisch",
+      "tier": 1,
+      "besetzungsplatz": 4,
+      "minPlayers": 4,
+      "roleTitle": "Die Geldgeberin",
+      "isPotentialKiller": true,
+      "colorCode": "#A3324A",
+      "farbname": "Granatrot",
+      "startRoom": "salonzelt",
+      "ermittlungsOrt": "am_teetisch",
+      "coordinates": {
+        "x": 26.5,
+        "y": 14.5
+      },
+      "visualSpecs": {
+        "silhouette": "Stattlich, aufrecht, Kinn und Hut immer oben",
+        "outfit": "Granatrotes Reisekleid, langer Schleier gegen den Staub, Spitzenhandschuhe",
+        "distinguishingFeature": "Eine Brosche voller roter Glassteine, die sie Rubine nennt",
+        "idleAnimation": "Fächelt sich Luft zu, sieht zu den Kamelen und rückt die Brosche gerade"
+      },
+      "motiveAndConflict": "Adelheid bezahlt die ganze Ausgrabung, jeden Spaten und jede Zwiebel. Der Professor nannte sie „liebe Baronin“ und bat neunmal um „nur noch einmal“. Dann fand sie die Kopie eines Telegramms an seine Bank.",
+      "blackoutAlibi": "Behauptet, im Sturm auf ihrem Sofa gesessen und jede Minute am Seil gezogen zu haben.",
+      "roleSecret": "Sie ist keine Baronin. Ihr gehört ein Knopfladen in Wuppertal.",
+      "persoenlichesZiel": "Niemand soll ihre Koffer öffnen.",
+      "nebendelikt": {
+        "id": "nd_titel",
+        "text": "Ist keine Baronin. Ihr gehört ein Knopfladen in Wuppertal."
+      },
+      "loyalitaet": {
+        "zu": "clara",
+        "grund": "Clara hat sie gezeichnet, ohne Schmuck und ohne Schleier, und es ist ihr liebstes Bild."
+      },
+      "luegen": [
+        {
+          "id": "luege_adelheid_koffer",
+          "behauptung": "In meinen Koffern ist Garderobe, vierzehnmal.",
+          "wahrheit": "Darin sind Zeitungspapier und Knöpfe. Garderobe hat sie genau zweimal.",
+          "duWahrheit": "Darin sind Zeitungspapier und Knöpfe. Garderobe hast du genau zweimal."
+        },
+        {
+          "id": "luege_adelheid_geld",
+          "behauptung": "Geld spielt bei mir keine Rolle.",
+          "wahrheit": "Es sind ihre gesamten Ersparnisse. Der Laden gehört schon fast der Bank.",
+          "duWahrheit": "Es sind deine gesamten Ersparnisse. Der Laden gehört schon fast der Bank."
+        }
+      ],
+      "innocentProfile": {
+        "actualBehavior": "Sie sitzt auf ihrem Sofa und zieht jede Minute einmal am Seil. Dazwischen isst sie Pfirsiche aus der Dose. Nach dem Sturm bindet sie eine Hutschachtel zu, damit kein Sand hineinkommt."
+      },
+      "killerProfile": {
+        "crimeExecution": "Nach dem Essen nimmt sie den Silberhammer vom Samtkissen und lässt ihn in ihrem großen Beutel verschwinden. Im Sturm zieht sie dreimal am Seil. Dann bindet sie es an das Sofa und geht zum Grab, mit dem Schleier vor dem Gesicht. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach nimmt Adelheid die Teedose mit. Sie schiebt die Tür zu und verschließt sie mit roter Siegelmasse aus dem Eimer. Aus ihrer Brosche fällt ein Stein hinein. Die Dose versteckt sie in ihrer Hutschachtel.",
+        "smokingGun": "Im roten Siegel steckt ein roter Glasstein. In Adelheids Brosche ist genau dort eine Lücke.",
+        "zusatzindiz": "Im Deckel eines Koffers klebt die verwischte Kopie eines Telegramms: „Frau von Stetten … alles … Sie merkt nichts.“"
+      },
+      "look": {
+        "haut": "#f3d3c0",
+        "haar": "#b9b2a8",
+        "kopf": "cloche",
+        "statur": "broad",
+        "schnitt": "dress"
+      },
+      "alltag": "Näht nachts heimlich lose Knöpfe an, an jede Jacke im Lager. Alle glauben, das machen die Kamele."
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia",
+      "vollerName": "Nadia Fahmy",
+      "aussprache": "NA-dia",
+      "age": 36,
+      "geschlecht": "w",
+      "herkunft": "ägyptisch",
+      "tier": 2,
+      "besetzungsplatz": 5,
+      "minPlayers": 5,
+      "roleTitle": "Die Inspektorin",
+      "isPotentialKiller": false,
+      "colorCode": "#3F7F6A",
+      "farbname": "Smaragdgrün",
+      "startRoom": "amtszelt",
+      "ermittlungsOrt": "am_amtstisch",
+      "coordinates": {
+        "x": 21.5,
+        "y": 4.5
+      },
+      "visualSpecs": {
+        "silhouette": "Zierlich, sehr gerade, jeder Schritt wie ein Stempel",
+        "outfit": "Smaragdgrünes Kostüm, weiße Bluse, Staubtuch um das Haar",
+        "distinguishingFeature": "Ein großer Stempel, den sie wie eine Uhr an einer Kette trägt",
+        "idleAnimation": "Haucht den Stempel an, setzt ihn auf ein Blatt und liest dann die Rückseite"
+      },
+      "motiveAndConflict": "Nadia kommt von der Altertümerverwaltung in Kairo. Ohne ihre Unterschrift verlässt keine Scherbe das Tal. Sie zählt jeden Abend die Funde, und seit Wochen stimmt die Zahl nicht. Vor dem Essen hörte sie den Professor am Funkgerät.",
+      "blackoutAlibi": "Saß im Sturm in ihrem Amtszelt und hielt das Seil zu Adelheids Zelt.",
+      "roleSecret": "Sie schreibt Liebesromane auf die Rückseite der Fundlisten. Beim Stempeln las sie außerdem Adelheids Reisepass sehr genau.",
+      "persoenlichesZiel": "Niemand soll die Rückseiten ihrer Listen lesen.",
+      "nebendelikt": {
+        "id": "nd_roman",
+        "text": "Schreibt heimlich Liebesromane, und zwar auf die Rückseite der amtlichen Fundlisten."
+      },
+      "loyalitaet": {
+        "zu": "adelheid",
+        "grund": "Adelheid hat ihr den Mantelknopf angenäht und nicht gefragt, warum sie nachts so lange Licht hat."
+      },
+      "luegen": [
+        {
+          "id": "luege_nadia_listen",
+          "behauptung": "Meine Listen sind vollständig und sehr langweilig.",
+          "wahrheit": "Auf jeder Rückseite steht ein Kapitel. Zurzeit küsst ein Kapitän eine Archäologin.",
+          "duWahrheit": "Auf jeder Rückseite steht ein Kapitel. Zurzeit küsst ein Kapitän eine Archäologin."
+        }
+      ],
+      "look": {
+        "haut": "#c68f66",
+        "haar": "#1e1715",
+        "kopf": "bun",
+        "statur": "small",
+        "schnitt": "dress"
+      },
+      "alltag": "Bügelt mitten in der Wüste ihre Blusen. Niemand weiß, womit, und niemand traut sich zu fragen."
+    },
+    {
+      "id": "pip",
+      "name": "Pip",
+      "vollerName": "Philipp Sommer",
+      "aussprache": "PIP",
+      "age": 19,
+      "geschlecht": "m",
+      "herkunft": "hannöversch",
+      "tier": 2,
+      "besetzungsplatz": 6,
+      "minPlayers": 6,
+      "roleTitle": "Der Student",
+      "isPotentialKiller": false,
+      "colorCode": "#C96F3B",
+      "farbname": "Terrakotta",
+      "startRoom": "vorratszelt",
+      "ermittlungsOrt": "an_den_scherben",
+      "coordinates": {
+        "x": 20.5,
+        "y": 24.5
+      },
+      "visualSpecs": {
+        "silhouette": "Dünn, zu lange Arme, stolpert über jede Zeltschnur",
+        "outfit": "Terrakottafarbenes Hemd, kurze Hose, Sonnenbrand in Streifen",
+        "distinguishingFeature": "Ein Pflaster auf der Nase und Haferbrei an den Fingern",
+        "idleAnimation": "Hält zwei Scherben aneinander, strahlt und merkt, dass sie nicht passen"
+      },
+      "motiveAndConflict": "Pip studiert im zweiten Jahr und ist zum ersten Mal weit weg von zu Hause. Der Professor nannte ihn „meine Hoffnung“. Er wusste nichts von dem Krug mit der Nummer vier.",
+      "blackoutAlibi": "Saß im Sturm im Vorratszelt, gleich neben dem Teezelt.",
+      "roleSecret": "Er hat einen dreitausend Jahre alten Krug zerbrochen und mit Haferbrei geklebt. Außerdem kennt er Idris’ kühlsten Platz.",
+      "persoenlichesZiel": "Niemand soll an den Krug mit der Nummer vier klopfen.",
+      "nebendelikt": {
+        "id": "nd_krug",
+        "text": "Hat einen dreitausend Jahre alten Krug zerbrochen und ihn mit Haferbrei wieder zusammengeklebt."
+      },
+      "loyalitaet": {
+        "zu": "idris",
+        "grund": "Idris hat ihm am ersten Tag Wasser gebracht und ihm nie gesagt, dass man Kakteen nicht streichelt."
+      },
+      "luegen": [
+        {
+          "id": "luege_pip_krug",
+          "behauptung": "Mir ist hier noch nie etwas heruntergefallen.",
+          "wahrheit": "Ihm ist der Krug Nummer vier heruntergefallen. Er hält jetzt mit Haferbrei.",
+          "duWahrheit": "Dir ist der Krug Nummer vier heruntergefallen. Er hält jetzt mit Haferbrei."
+        }
+      ],
+      "look": {
+        "haut": "#f4c7a6",
+        "haar": "#d9a35c",
+        "kopf": "none",
+        "statur": "slim",
+        "schnitt": "suit"
+      },
+      "alltag": "Schreibt seiner Mutter jeden Tag eine Karte. Auf jeder steht: „Es ist gar nicht heiß.“"
+    },
+    {
+      "id": "yusuf",
+      "name": "Yusuf",
+      "vollerName": "Yusuf Nasser",
+      "aussprache": "YU-suf",
+      "age": 28,
+      "geschlecht": "m",
+      "herkunft": "alexandrinisch",
+      "tier": 3,
+      "besetzungsplatz": 7,
+      "minPlayers": 7,
+      "roleTitle": "Der Funker",
+      "isPotentialKiller": false,
+      "colorCode": "#6B4FA0",
+      "farbname": "Violett",
+      "startRoom": "funkzelt",
+      "ermittlungsOrt": "am_funkgeraet",
+      "coordinates": {
+        "x": 9.5,
+        "y": 24.5
+      },
+      "visualSpecs": {
+        "silhouette": "Lässig, lange Beine, ein Kopfhörer nur auf einem Ohr",
+        "outfit": "Violette Weste über weißem Hemd, Hosenträger, polierte Schuhe",
+        "distinguishingFeature": "Ein Kopfhörer um den Hals und Schuhe, die für Sand viel zu blank sind",
+        "idleAnimation": "Dreht an einem Knopf in der Luft und wippt mit dem Fuß im Takt"
+      },
+      "motiveAndConflict": "Yusuf ist die einzige Verbindung nach draußen. Er weiß, wer Nachrichten bekommt und wer auf welche wartet. Über Konrads grauen Kasten weiß er auch etwas, aber darüber funkt er nicht.",
+      "blackoutAlibi": "Saß im Sturm im Funkzelt und wartete auf Nachricht.",
+      "roleSecret": "Er hört nachts am Dienstfunk Tanzmusik aus Kairo. Und jeden Dienstag bekommt er etwas Kaltes in einer Schale.",
+      "persoenlichesZiel": "Niemand soll das Funkbuch der Nächte lesen.",
+      "nebendelikt": {
+        "id": "nd_musik",
+        "text": "Hört nachts am Dienstfunk heimlich Tanzmusik aus Kairo."
+      },
+      "loyalitaet": {
+        "zu": "konrad",
+        "grund": "Konrad hat ihm aus einem kaputten Schuttwagen einen Lautsprecher gebaut, den besten der Wüste."
+      },
+      "luegen": [
+        {
+          "id": "luege_yusuf_musik",
+          "behauptung": "Nachts ist im Funk nur Rauschen.",
+          "wahrheit": "Nachts spielt ein Hotel in Kairo Tanzmusik. Er kennt inzwischen jede Trompete.",
+          "duWahrheit": "Nachts spielt ein Hotel in Kairo Tanzmusik. Du kennst inzwischen jede Trompete."
+        }
+      ],
+      "look": {
+        "haut": "#b07a52",
+        "haar": "#16110f",
+        "kopf": "none",
+        "statur": "tall",
+        "schnitt": "suit"
+      },
+      "alltag": "Übt zwischen zwei Funksprüchen Tanzschritte. Seine Schuhe putzt er dreimal am Tag, und der Sand gewinnt trotzdem."
+    },
+    {
+      "id": "harriet",
+      "name": "Harriet",
+      "vollerName": "Harriet Pennington",
+      "aussprache": "HÄR-riet",
+      "age": 41,
+      "geschlecht": "w",
+      "herkunft": "britisch",
+      "tier": 3,
+      "besetzungsplatz": 8,
+      "minPlayers": 8,
+      "roleTitle": "Die Reporterin",
+      "isPotentialKiller": false,
+      "colorCode": "#4C8DAE",
+      "farbname": "Himmelblau",
+      "startRoom": "pressezelt",
+      "ermittlungsOrt": "an_der_schreibmaschine",
+      "coordinates": {
+        "x": 4.5,
+        "y": 24.5
+      },
+      "visualSpecs": {
+        "silhouette": "Drahtig, vorgebeugt, die Ohren immer zuerst im Raum",
+        "outfit": "Himmelblaue Bluse, Reithose, Tintenflecken bis zum Ellenbogen",
+        "distinguishingFeature": "Eine Kamera vor dem Bauch und ein Bleistift im Hutband",
+        "idleAnimation": "Tippt mit zwei Fingern auf dem eigenen Knie und liest leise mit"
+      },
+      "motiveAndConflict": "Harriet schreibt für eine große Zeitung in London. Ihr Artikel über den Fluch hat das Grab berühmt gemacht. Der Professor ließ sie bleiben, solange sie bis zur Öffnung schweigt.",
+      "blackoutAlibi": "Saß im Sturm im Pressezelt, genau gegenüber vom Zeichenzelt.",
+      "roleSecret": "Sie hat die Öffnung schon vor drei Tagen gemeldet, mit allen Einzelheiten. In London steht heute, es sei wunderbar gewesen.",
+      "persoenlichesZiel": "Niemand soll die Zeitung von heute lesen.",
+      "nebendelikt": {
+        "id": "nd_artikel",
+        "text": "Hat die große Öffnung schon vor drei Tagen nach London gemeldet, mit allen Einzelheiten."
+      },
+      "loyalitaet": {
+        "zu": "clara",
+        "grund": "Clara hat ihr das Zelt gegenüber freigehalten und nachts oft mit ihr Tee getrunken, wenn beide nicht schlafen konnten."
+      },
+      "luegen": [
+        {
+          "id": "luege_harriet_artikel",
+          "behauptung": "Über die Öffnung schreibe ich erst, wenn sie war.",
+          "wahrheit": "Der Artikel ist seit drei Tagen gedruckt. Die Königin darin trägt eine Krone aus Gold.",
+          "duWahrheit": "Der Artikel ist seit drei Tagen gedruckt. Die Königin darin trägt eine Krone aus Gold."
+        }
+      ],
+      "look": {
+        "haut": "#f1cbb4",
+        "haar": "#a8482a",
+        "kopf": "beret",
+        "statur": "slim",
+        "schnitt": "suit"
+      },
+      "alltag": "Schreibt jeden Satz dreimal: einmal wahr, einmal schön und einmal kurz. London druckt immer den vierten."
+    }
+  ]
+}

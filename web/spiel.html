@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mordakte: Einer von euch war es</title>
+<!-- Erzeugt von tool/store/webseite.mjs, nicht von Hand ändern. -->
+<meta name="description" content="Mordakte macht aus eurem Abend einen Krimi. Acht lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.">
+<meta name="theme-color" content="#140806">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mordakte: Einer von euch war es">
+<meta property="og:description" content="Mordakte macht aus eurem Abend einen Krimi. Acht lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.">
+<link rel="canonical" href="https://jovial-paprenjak-25ca2e.netlify.app/spiel.html">
+<link rel="alternate" hreflang="de" href="https://jovial-paprenjak-25ca2e.netlify.app/spiel.html">
+<link rel="alternate" hreflang="en" href="https://jovial-paprenjak-25ca2e.netlify.app/game.html">
+<meta property="og:url" content="https://jovial-paprenjak-25ca2e.netlify.app/spiel.html">
+<meta property="og:image" content="https://jovial-paprenjak-25ca2e.netlify.app/bilder/vorschau-de.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="stylesheet" href="spiel.css">
+</head>
+<body>
+<header class="held">
+  <nav>
+    <strong>MORDAKTE</strong>
+    <a href="game.html" lang="en" hreflang="en">English</a>
+  </nav>
+  <div class="held-text">
+    <h1>Einer von euch<br>war es.</h1>
+    <p>Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und bis zum Morgen muss die Wahrheit auf dem Tisch liegen.</p>
+    <a class="knopf" href="./">Im Browser spielen</a>
+    <p class="bald">Für Android, iPhone, iPad und Steam in Vorbereitung.</p>
+  </div>
+  <div class="held-bild">
+    <video width="540" height="1170" poster="bilder/spiel-de.webp" autoplay muted loop playsinline aria-label="Aufnahme aus dem Spiel: Ermitteln in vier Akten, eine Zeugin befragen, würfeln und anklagen">
+      <source src="bilder/spiel-de.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+    </video>
+    <button type="button" aria-label="Film anhalten" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
+  </div>
+</header>
+<main>
+  <section class="akten">
+    <h2>Acht Akten, jede lösbar</h2>
+    <p class="vorspann">Sieben der acht Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.</p>
+    <ul class="mappen">
+    <li class="mappe" style="--reiter: 4%">
+      <span class="reiter">Akte 1</span>
+      <div class="deckel">
+        <img src="bilder/akte-schlosskeller.webp" width="720" height="480" alt="Szene aus Spuk im Schlosskeller">
+        <h3>Spuk im Schlosskeller</h3>
+        <p>Ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 34%">
+      <span class="reiter">Akte 2</span>
+      <div class="deckel">
+        <img src="bilder/akte-gewoelbe.webp" width="720" height="480" alt="Szene aus Spuk im Gewölbe">
+        <h3>Spuk im Gewölbe</h3>
+        <p>Ein Geburtstag auf Burg Schartenfels, und im Keller geht jemand um.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 62%">
+      <span class="reiter">Akte 3</span>
+      <div class="deckel">
+        <img src="bilder/akte-ravensmoor.webp" width="720" height="480" alt="Szene aus Ravensmoor">
+        <h3>Ravensmoor</h3>
+        <p>Ein Gewitter, ein Herrenhaus, ein Toter mit zu vielen Geheimnissen.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 4%">
+      <span class="reiter">Akte 4</span>
+      <div class="deckel">
+        <img src="bilder/akte-nachtexpress.webp" width="720" height="480" alt="Szene aus Nachtexpress 1931" loading="lazy">
+        <h3>Nachtexpress 1931</h3>
+        <p>Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 34%">
+      <span class="reiter">Akte 5</span>
+      <div class="deckel">
+        <img src="bilder/akte-blue_palm.webp" width="720" height="480" alt="Szene aus Blue Palm Motel" loading="lazy">
+        <h3>Blue Palm Motel</h3>
+        <p>Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 62%">
+      <span class="reiter">Akte 6</span>
+      <div class="deckel">
+        <img src="bilder/akte-sendeschluss.webp" width="720" height="480" alt="Szene aus Sendeschluss 1961" loading="lazy">
+        <h3>Sendeschluss 1961</h3>
+        <p>Das ganze Land sah den Toten im Fernsehen. Keiner merkte, dass er echt war.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 4%">
+      <span class="reiter">Akte 7</span>
+      <div class="deckel">
+        <img src="bilder/akte-abendfrieden.webp" width="720" height="480" alt="Szene aus Mord im Abendfrieden" loading="lazy">
+        <h3>Mord im Abendfrieden</h3>
+        <p>Ein Sommerfest, zehn Minuten Stille, und einer bleibt für immer still.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 34%">
+      <span class="reiter">Akte 8</span>
+      <div class="deckel">
+        <img src="bilder/akte-siegel.webp" width="720" height="480" alt="Szene aus Das rote Siegel" loading="lazy">
+        <h3>Das rote Siegel</h3>
+        <p>Ägypten 1927. Ein Toter in einer Kammer, die seit dreitausend Jahren versiegelt ist.</p>
+      </div>
+    </li>
+    </ul>
+  </section>
+  <section class="ablauf">
+    <h2>Von der Dämmerung bis zum Morgen</h2>
+    <ol>
+    <li>
+      <img src="bilder/handy-rollen-de.webp" width="540" height="1105" alt="Verdeckte Rollenvergabe: Das Handy geht reihum" loading="lazy">
+      <div><p class="zeit">Am Abend</p><h3>Rollen verteilen</h3><p>Jede Person liest ihre Rolle verdeckt: wer sie ist, was sie weiß und was sie lieber für sich behält.</p></div>
+    </li>
+    <li>
+      <img src="bilder/handy-gespraech-de.webp" width="540" height="1105" alt="Gespräch mit einer Zeugin und zwei Antworten zur Auswahl" loading="lazy">
+      <div><p class="zeit">In der Nacht</p><h3>Fragen und suchen</h3><p>Durchsucht Räume, sichert Fundstücke und redet mit Zeugen: freundlich, drängend oder mit einem Bluff.</p></div>
+    </li>
+    <li>
+      <img src="bilder/handy-anklage-de.webp" width="540" height="1105" alt="Anklage: Fotos der Verdächtigen an der Pinnwand" loading="lazy">
+      <div><p class="zeit">Am Morgen</p><h3>Anklagen</h3><p>Eine Person, ein Name, eine Begründung. Danach zeigt die Auflösung, wer es war und warum.</p></div>
+    </li>
+    </ol>
+  </section>
+  <section class="weisen">
+    <h2>So viele, wie ihr seid</h2>
+    <dl>
+      <div><dt>Allein</dt><dd>Du ermittelst, Bots übernehmen die Gäste. Geht ohne Internet.</dd></div>
+      <div><dt>Mit einem Handy für alle</dt><dd>Das Gerät geht am Tisch von Hand zu Hand. Geht ohne Internet.</dd></div>
+      <div><dt>Jeder am eigenen Gerät</dt><dd>Eine Person lädt ein, die anderen scannen den QR-Code und spielen im Browser mit. Installieren muss niemand etwas.</dd></div>
+      <div><dt>Auf Papier</dt><dd>Für den Schlosskeller druckst du ein ganzes Krimi-Spiel mit Rollenheften für 6 bis 20 Personen.</dd></div>
+    </dl>
+  </section>
+  <section class="hilfe" id="hilfe">
+    <h2>Hilfe</h2>
+    <details><summary>Wie viele Personen brauchen wir?</summary><p>Je nach Akte 4 bis 20. Allein geht es immer, dann spielen Bots die Gäste.</p></details>
+    <details><summary>Wie trete ich einem Online-Abend bei?</summary><p>Der Gastgeber startet einen neuen Abend und wählt „Jeder am eigenen Gerät“. Du scannst seinen QR-Code mit der Kamera deines Handys und bist im Browser dabei. In der App tippst du auf der Startseite auf „Beitreten“ und gibst den Raumcode ein.</p></details>
+    <details><summary>Wir wurden unterbrochen. Ist der Abend weg?</summary><p>Nein. Öffne die App wieder, dann kannst du den laufenden Abend fortsetzen.</p></details>
+    <details><summary>Können Freunde denselben Fall spielen?</summary><p>Ja. Teile nach dem Abend dein Ergebnis mit dem Fall-Code. Der Täter wird dabei nicht verraten.</p></details>
+    <details><summary>Wo liegen meine Fortschritte?</summary><p>Nur auf deinem Gerät. Es gibt kein Konto. Löschst du die App oder die Websitedaten, sind auch die Fortschritte weg.</p></details>
+    <details><summary>Gibt es das Spiel auch auf Englisch?</summary><p>Ja. Beim ersten Start nimmt es die Sprache deines Geräts. Umschalten kannst du im Profil unter „Sprache“.</p></details>
+    <details><summary>Steckt KI im Spiel?</summary><p>Ja, bei der Herstellung: Code, Texte, Zeichnungen, Musik und Geräusche sind mit Hilfe von KI-Werkzeugen entstanden, Erzähler und Figuren hat ein KI-Sprachmodell gesprochen. Während des Spiels erzeugt das Spiel nichts mit KI.</p></details>
+    <details><summary>Ich höre nichts.</summary><p>Tippe auf der Startseite oben rechts auf den Lautsprecher und prüfe die Lautstärke deines Geräts.</p></details>
+    <p>Deine Frage ist nicht dabei? Die Adresse für Fragen steht zum Start im <a href="impressum.html">Impressum</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>Kein Konto, keine Werbung, keine Käufe.</p>
+  <p><a href="game.html">English</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></p>
+</footer>
+</body>
+</html>

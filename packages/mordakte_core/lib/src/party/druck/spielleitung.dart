@@ -130,8 +130,9 @@ List<pw.Widget> _deckblatt(DruckKontext k, {required bool druckspiel}) => [
 List<pw.Widget> _vorbereitung(DruckKontext k) => [
   _titel(k, k.ui('ui.druck.spielleitung.vorbereitung')),
   _absatz(k, k.ui('ui.druck.spielleitung.vorbereitung.einleitung')),
-  // Akten mit Einstimmung spielen in der App mit „Dein Moment“; die Druckfassung bleibt bei den Streifen A und B.
-  if (Einstimmung.aus(k.kanon) != null) _absatz(k, k.ui('ui.druck.spielleitung.ohne_moment')),
+  // Spielt die Akte in der App mit „Dein Moment“, sagt ihr Text, dass es hier bei den Streifen A und B bleibt.
+  if (Einstimmung.aus(k.kanon) != null && k.texte.sammlung.bausteine.containsKey('ui.druck.spielleitung.ohne_moment'))
+    _absatz(k, k.ui('ui.druck.spielleitung.ohne_moment')),
   pw.Table(
     border: pw.TableBorder(
       horizontalInside: pw.BorderSide(color: DruckStil.linie, width: 0.5),

@@ -12,9 +12,8 @@ import 'online_teile.dart';
 
 /// Rollenphase auf dem Gastgebergerät: Jede Person liest ihre Rolle auf dem
 /// eigenen Gerät; hier steht nur, wer schon fertig ist. Statt der Geräteübergabe
-/// des Spiels an einem Gerät (`RollenBildschirm`), im selben Rahmen: ein
-/// Wartezettel, das Gästeregister mit den Fotoabzügen der Figuren und darunter
-/// die Bots mit ihrem Stempel.
+/// des Spiels an einem Gerät (`RollenBildschirm`), im selben Rahmen: der Stand
+/// und alle Gäste als ihre Figuren; wer fertig ist, steht im Licht. Darunter die Bots.
 class GastgeberRollenWarten extends StatelessWidget {
   const GastgeberRollenWarten({super.key, required this.sitzung});
 
@@ -29,7 +28,20 @@ class GastgeberRollenWarten extends StatelessWidget {
           final menschen = [for (final g in s.dienst.gaeste) if (g.rolle != null) g];
           final gelesen = menschen.where((g) => s.gelesen.contains(g.rolle)).length;
           final alle = gelesen == menschen.length;
+          // Am PC steht der Zwischenstand links neben den Karten, sonst darüber.
+          final breit = MRahmen.doppelseite(context);
+          final stand = OnlineWarteNotiz(
+            text: menschen.isEmpty
+                ? l.online_rollen_ohne_gaeste
+                : alle
+                    ? l.online_rollen_alle
+                    : l.online_rollen_warten(gelesen, menschen.length),
+            textKey: const ValueKey('rollen-warten'),
+            gross: true,
+            uhr: !alle,
+          );
           return PartyRahmen(
+            linkeSpalte: breit ? stand : null,
             marke: s.ui('ui.rollen.marke'),
             titel: s.ui('ui.rollen.titel'),
             aktionen: [PartyKnopf(text: s.ui('ui.rollen.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
@@ -48,28 +60,13 @@ class GastgeberRollenWarten extends StatelessWidget {
                   Align(alignment: Alignment.centerLeft, child: ErzaehlerakteKnopf(sitzung: s)),
                   const SizedBox(height: MMass.s16),
                 ],
-                OnlineWarteNotiz(
-                  text: menschen.isEmpty
-                      ? l.online_rollen_ohne_gaeste
-                      : alle
-                          ? l.online_rollen_alle
-                          : l.online_rollen_warten(gelesen, menschen.length),
-                  textKey: const ValueKey('rollen-warten'),
-                  gross: true,
-                  uhr: !alle,
+                if (!breit) ...[stand, const SizedBox(height: MMass.s24)],
+                PlatzReihe(
+                  kinder: [
+                    for (final g in menschen)
+                      _platz(l, s, g, fertig: s.gelesen.contains(g.rolle), fertigText: l.online_rollen_gelesen, offenText: l.online_rollen_liest),
+                  ],
                 ),
-                const SizedBox(height: MMass.s24),
-                for (var i = 0; i < menschen.length; i++)
-                  _GastZeile(
-                    nr: i,
-                    name: menschen[i].name,
-                    rolle: menschen[i].rolle!,
-                    sitzung: s,
-                    fertig: s.gelesen.contains(menschen[i].rolle),
-                    online: menschen[i].online,
-                    fertigText: l.online_rollen_gelesen,
-                    offenText: l.online_rollen_liest,
-                  ),
                 _Bots(sitzung: s),
               ],
             ),
@@ -93,7 +90,20 @@ class GastgeberGruppenwahl extends StatelessWidget {
           final l = L.of(context);
           final menschen = [for (final g in s.dienst.gaeste) if (g.rolle != null) g];
           final fertig = menschen.where((g) => s.gestimmt.contains(g.rolle)).length;
+          // Am PC steht der Zwischenstand links neben den Karten, sonst darüber.
+          final breit = MRahmen.doppelseite(context);
+          final stand = OnlineWarteNotiz(
+            text: s.alleGestimmt
+                ? s.ui('ui.gruppenwahl.alle')
+                : menschen.isEmpty
+                    ? l.online_wahl_nur_bots
+                    : l.online_wahl_fortschritt(fertig, menschen.length),
+            textKey: const ValueKey('wahl-fortschritt'),
+            gross: true,
+            uhr: !s.alleGestimmt && menschen.isNotEmpty,
+          );
           return PartyRahmen(
+            linkeSpalte: breit ? stand : null,
             marke: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
             titel: s.ui('ui.gruppenwahl.titel'),
             untertitel: l.online_wahl_hinweis,
@@ -103,28 +113,13 @@ class GastgeberGruppenwahl extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                OnlineWarteNotiz(
-                  text: s.alleGestimmt
-                      ? s.ui('ui.gruppenwahl.alle')
-                      : menschen.isEmpty
-                          ? l.online_wahl_nur_bots
-                          : l.online_wahl_fortschritt(fertig, menschen.length),
-                  textKey: const ValueKey('wahl-fortschritt'),
-                  gross: true,
-                  uhr: !s.alleGestimmt && menschen.isNotEmpty,
+                if (!breit) ...[stand, const SizedBox(height: MMass.s24)],
+                PlatzReihe(
+                  kinder: [
+                    for (final g in menschen)
+                      _platz(l, s, g, fertig: s.gestimmt.contains(g.rolle), fertigText: l.online_wahl_abgegeben_kurz, offenText: l.online_wahl_waehlt),
+                  ],
                 ),
-                const SizedBox(height: MMass.s24),
-                for (var i = 0; i < menschen.length; i++)
-                  _GastZeile(
-                    nr: i,
-                    name: menschen[i].name,
-                    rolle: menschen[i].rolle!,
-                    sitzung: s,
-                    fertig: s.gestimmt.contains(menschen[i].rolle),
-                    online: menschen[i].online,
-                    fertigText: l.online_wahl_abgegeben_kurz,
-                    offenText: l.online_wahl_waehlt,
-                  ),
                 _Bots(sitzung: s),
               ],
             ),
@@ -133,50 +128,27 @@ class GastgeberGruppenwahl extends StatelessWidget {
       );
 }
 
-/// Ein Gast als Karteikarte: Fotoabzug der Figur, Name, Figur und Zustand
-/// (Stempel, wenn fertig; sonst „noch dabei“ oder „getrennt“).
-class _GastZeile extends StatelessWidget {
-  const _GastZeile({
-    required this.nr,
-    required this.name,
-    required this.rolle,
-    required this.sitzung,
-    required this.fertig,
-    required this.online,
-    required this.fertigText,
-    required this.offenText,
-  });
-
-  final int nr;
-  final String name;
-  final String rolle;
-  final GastgeberSitzung sitzung;
-  final bool fertig;
-  final bool online;
-  final String fertigText;
-  final String offenText;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final figur = sitzung.figurName(rolle);
-    final Widget marke = fertig
-        ? onlineStempel(fertigText)
-        : online
-            ? MChip(offenText, icon: Icons.hourglass_empty_rounded, farbe: MRoh.tinteLeise)
-            : MChip(l.online_getrennt, icon: Icons.wifi_off_rounded, farbe: onlineWarnTinte);
-    return OnlinePlatzKarte(
-      nr: nr,
-      name: name,
-      unter: figur != name ? figur : null,
-      look: sitzung.figurAussehen(rolle),
-      farbe: sitzung.figurFarbe(rolle),
-      zustand: marke,
-    );
-  }
+/// Ein Gast mit seiner Figur. Unter dem Namen der Figur steht nur, wie weit er ist, nie was er gewählt hat.
+Widget _platz(L l, GastgeberSitzung s, SpielerInfo g, {required bool fertig, required String fertigText, required String offenText}) {
+  final figur = s.figurName(g.rolle!);
+  return PlatzKachel(
+    key: ValueKey('platz-${g.id}'),
+    name: g.name,
+    unter: figur != g.name ? figur : null,
+    look: s.figurAussehen(g.rolle!),
+    farbe: s.figurFarbe(g.rolle!),
+    zustand: fertig ? PlatzZustand.fertig : (g.online ? PlatzZustand.offen : PlatzZustand.getrennt),
+    zustandText: fertig ? fertigText : (g.online ? offenText : l.online_getrennt),
+  );
 }
 
-/// Die Rollen ohne Gast: Fotoabzüge mit dem Stempel „Bot“.
+/// Rollen ohne Gast.
+List<String> _botRollen(GastgeberSitzung s) {
+  final menschen = s.menschenRollen.toSet();
+  return [for (final r in s.besetzt) if (!menschen.contains(r)) r];
+}
+
+/// Die Rollen ohne Gast: ihre Köpfe mit dem Vermerk „Bot“.
 class _Bots extends StatelessWidget {
   const _Bots({required this.sitzung});
 
@@ -185,11 +157,10 @@ class _Bots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = sitzung;
-    final menschen = s.menschenRollen.toSet();
-    final bots = [for (final r in s.besetzt) if (!menschen.contains(r)) r];
+    final bots = _botRollen(s);
     if (bots.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: MMass.s12),
+      padding: const EdgeInsets.only(top: MMass.s24),
       child: OnlineBotReihe(
         stempel: L.of(context).online_bot_stempel,
         bots: [for (final r in bots) (look: s.figurAussehen(r), name: s.figurName(r), farbe: s.figurFarbe(r))],

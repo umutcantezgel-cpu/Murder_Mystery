@@ -92,16 +92,23 @@ class Dia {
 
 /// Die Diashow einer Akte, unveränderlich.
 class Diashow {
-  Diashow._(this.akte, this.dias);
+  Diashow._(this.akte, this.dias, {this.trocken = false});
+
+  /// Bilder, deren Regie im Programm steht (Einstimmung).
+  factory Diashow.ausBildern(String akte, List<Dia> dias, {bool trocken = false}) => Diashow._(akte, List.unmodifiable(dias), trocken: trocken);
 
   final String akte;
+
+  /// Alle Bilder ohne das Wetter der Akte: Der Abend beginnt trocken, Regen und
+  /// Gewitter kommen erst danach.
+  final bool trocken;
   final List<Dia> dias;
 
-  /// Liest `{"format": "diashow/1", "akte": …, "dias": […]}`. Unbekannte
+  /// Liest `{"format": "diashow/1", "akte": …, "trocken": …, "dias": […]}`. Unbekannte
   /// Felder sind ein Fehler: Ein Dia trägt nie einen Text.
   factory Diashow.ausJson(Map<String, Object?> j) {
     if (j['format'] != diashowFormat) throw FormatException('Diashow: Format ${j['format']} statt $diashowFormat');
-    _nur(j, const {'format', 'akte', 'hinweis', 'dias'}, 'Diashow');
+    _nur(j, const {'format', 'akte', 'hinweis', 'trocken', 'dias'}, 'Diashow');
     final dias = <Dia>[];
     for (final (i, e) in (j['dias'] as List).indexed) {
       final m = (e as Map).cast<String, Object?>();
@@ -121,7 +128,7 @@ class Diashow {
         stimmung: _enum(DiaStimmung.values, m['stimmung'] ?? 'feier', 'stimmung'),
       ));
     }
-    return Diashow._(j['akte'] as String, List.unmodifiable(dias));
+    return Diashow._(j['akte'] as String, List.unmodifiable(dias), trocken: j['trocken'] as bool? ?? false);
   }
 
   /// Nummer des Bildes (ab 0) zum Erzähler-Baustein [kennung], sonst `null`.
@@ -309,3 +316,8 @@ Set<String> _pfadSpurOrte(Kanon kanon) {
   final ueberall = je.reduce((a, b) => a.intersection(b));
   return alle.difference(ueberall);
 }
+
+/// Was kein Bild von sich aus zeigen darf (R15): Sperrorte und Ziel-Räume nur, wenn der vorgelesene
+/// Text den Raum nennt, Orte mit Spuren einzelner Pfade nie. Auch für die Bilder zur Einstimmung.
+({Set<String> orte, Set<String> spurOrte, Set<String> raeume}) diaSperren(Kanon kanon) =>
+    (orte: _sperrorte(kanon), spurOrte: _pfadSpurOrte(kanon), raeume: _zielRaeume(kanon));

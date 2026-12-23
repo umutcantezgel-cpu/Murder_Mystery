@@ -25,6 +25,12 @@ class FigureLook {
   /// kein Bart, im Bildnis Wimpern und Lippenfarbe.
   final bool weiblich;
 
+  /// Kleidung in Worten (Kanon); bestimmt Schnitt, Hose und Schuhe.
+  final String? kleidung;
+
+  /// Erkennungszeichen und Gestalt in Worten (Kanon), siehe [Merkmale].
+  final String? merkmal;
+
   const FigureLook({
     required this.coat,
     required this.skin,
@@ -34,6 +40,8 @@ class FigureLook {
     required this.build,
     this.dress = false,
     this.weiblich = false,
+    this.kleidung,
+    this.merkmal,
   });
 
   factory FigureLook.fromLook(LookDef l) {
@@ -47,6 +55,8 @@ class FigureLook {
       build: l.build,
       dress: l.dress,
       weiblich: l.gender == 'w' || (l.gender == null && (l.dress || const {'bun', 'cloche', 'kopftuch'}.contains(l.hat))),
+      kleidung: l.clothing,
+      merkmal: l.feature,
     );
   }
 
@@ -80,6 +90,8 @@ FigurAussehen aussehenAus(FigureLook l) => FigurAussehen(
       statur: l.build,
       kleid: l.dress,
       weiblich: l.weiblich,
+      kleidung: l.kleidung,
+      merkmal: l.merkmal,
     );
 
 /// Zeichnet Figuren in Bildschirm-Pixeln (Ursprung = Füße).
@@ -103,9 +115,9 @@ class FigurePainter {
   /// Aussehen fürs Rig, je Farbkombination nur einmal abgeleitet.
   final Map<int, FigurAussehen> _aussehen = {};
 
-  FigurAussehen _fuerRig(FigureLook l) => _aussehen[Object.hash(l.coat, l.skin, l.hair, l.hatColor, l.hat, l.build, l.dress, l.weiblich)] ??= aussehenAus(l);
+  FigurAussehen _fuerRig(FigureLook l) => _aussehen[Object.hash(l.coat, l.skin, l.hair, l.hatColor, l.hat, l.build, l.dress, l.weiblich, l.kleidung, l.merkmal)] ??= aussehenAus(l);
 
-  /// Stehende oder gehende Figur (Figuren 2.0, [FigurRig]); Ursprung an den Füßen.
+  /// Stehende oder gehende Figur (Figuren 3.0, [FigurRig]); Ursprung an den Füßen.
   void standing(
     Canvas c,
     Offset feet,
@@ -122,6 +134,7 @@ class FigurePainter {
     Taetigkeit taetigkeit = Taetigkeit.keine,
     double taetigkeitsGrad = 0,
     double taetigkeitsZeit = 0,
+    double rede = 0,
   }) {
     final (wm, _) = buildScale(look.build);
     final sd = Iso.facingToScreen(facing);
@@ -146,6 +159,7 @@ class FigurePainter {
       taetigkeit: taetigkeit,
       taetigkeitsGrad: taetigkeitsGrad,
       taetigkeitsZeit: taetigkeitsZeit,
+      rede: rede,
     );
     c.restore();
   }

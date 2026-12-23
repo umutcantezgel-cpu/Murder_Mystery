@@ -7,6 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
+import '../stil/eingabe.dart';
+import '../stil/widgets/m_fokus_fang.dart' show MFokus;
+import '../stil/widgets/m_rahmen.dart' show MRahmen;
+import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
 import 'input/joystick.dart';
 import 'mordakte_game.dart';
@@ -29,6 +33,8 @@ class GameView extends StatefulWidget {
     this.kameraPassend = false,
     this.sichtRand = SzenenRand.keiner,
     this.umgebung,
+    this.fokus,
+    this.onWahl,
   });
 
   final GameSession session;
@@ -43,9 +49,16 @@ class GameView extends StatefulWidget {
   /// Hintergrund außerhalb der Karte statt reinem Schwarz.
   final SzenenUmgebung? umgebung;
 
+  /// Ohne [steuerung]: Ein Ziel der laufenden Wahl ist angetippt (Kennung der
+  /// Figur oder des Orts). Wischen rollt weiterhin die Seite.
+  final void Function(String id)? onWahl;
+
   /// Joystick, Aktionsknopf und Eingabe; `false` für reine Ansichten
   /// (Rückblende im Partymodus).
   final bool steuerung;
+
+  /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
+  final FocusNode? fokus;
 
   @override
   State<GameView> createState() => _GameViewState();
@@ -53,7 +66,7 @@ class GameView extends StatefulWidget {
 
 class _GameViewState extends State<GameView> {
   late MordakteGame _game;
-  final FocusNode _focus = FocusNode(debugLabel: 'MordakteScene');
+  late final FocusNode _focus = widget.fokus ?? FocusNode(debugLabel: 'MordakteScene');
   final JoystickState _joy = JoystickState();
 
   // Nicht-Joystick-Finger: Ping (langes Drücken) und Pinch-Zoom.
@@ -76,6 +89,7 @@ class _GameViewState extends State<GameView> {
     super.initState();
     _game = _createGame(widget.session);
     _joy.addListener(_onJoy);
+    MFokus.alsSzene(_focus);
   }
 
   MordakteGame _createGame(GameSession s) => MordakteGame(session: s)
@@ -96,6 +110,14 @@ class _GameViewState extends State<GameView> {
       _game = _createGame(widget.session);
       WidgetsBinding.instance.addPostFrameCallback((_) => prev.dispose());
     }
+    // Ist die Szene wieder frei und nichts anderes gewählt, gehören ihr die Tasten.
+    if (widget.steuerung && !old.steuerung) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final jetzt = FocusManager.instance.primaryFocus;
+        // Liegt ein Fenster darüber, hat es seinen eigenen Bereich und behält die Tasten.
+        if (mounted && widget.steuerung && (jetzt == null || jetzt == FocusScope.of(context)) && (ModalRoute.of(context)?.isCurrent ?? true)) _focus.requestFocus();
+      });
+    }
   }
 
   @override
@@ -104,7 +126,7 @@ class _GameViewState extends State<GameView> {
     _joy.removeListener(_onJoy);
     _joy.dispose();
     _game.dispose();
-    _focus.dispose();
+    if (widget.fokus == null) _focus.dispose();
     super.dispose();
   }
 
@@ -199,6 +221,9 @@ class _GameViewState extends State<GameView> {
   @override
   Widget build(BuildContext context) {
     final pad = MediaQuery.paddingOf(context);
+    // Am PC führen Maus und Tasten: Der Joystick ruht unsichtbar, der Knopf nennt seine Taste.
+    // Ein Tablet quer ist ebenso breit, braucht aber den Joystick.
+    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
@@ -209,12 +234,26 @@ class _GameViewState extends State<GameView> {
         return Stack(
           fit: StackFit.expand,
           children: [
-            GameWidget(
-              key: ObjectKey(_game),
-              game: _game,
-              focusNode: _focus,
-              autofocus: widget.steuerung,
+            // Eine reine Ansicht liegt den Pfeilen nicht im Weg: Aus ihr fände sonst niemand zurück zu den Knöpfen.
+            ExcludeFocusTraversal(
+              excluding: !widget.steuerung,
+              // Die Welt reicht über das Bild hinaus: Ohne Rand malte sie über Leiste und Papier daneben.
+              child: ClipRect(
+                child: GameWidget(
+                  key: ObjectKey(_game),
+                  game: _game,
+                  focusNode: _focus,
+                  autofocus: widget.steuerung,
+                ),
+              ),
             ),
+            if (!widget.steuerung && widget.onWahl != null)
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapUp: (d) {
+                  if (_game.wahlBei(d.localPosition) case final id?) widget.onWahl!(id);
+                },
+              ),
             if (widget.steuerung) Listener(
               behavior: HitTestBehavior.opaque,
               onPointerDown: (e) => _onDown(e, size),
@@ -227,7 +266,7 @@ class _GameViewState extends State<GameView> {
               },
               onPointerSignal: _onSignal,
               child: CustomPaint(
-                painter: JoystickPainter(_joy, rest, _game.palette.accent),
+                painter: JoystickPainter(_joy, rest, _game.palette.accent, ruhend: !amPc),
                 size: size,
               ),
             ),
@@ -238,6 +277,12 @@ class _GameViewState extends State<GameView> {
                 width: _buttonSize,
                 height: _buttonSize,
                 child: ActionButton(game: _game, size: _buttonSize),
+              ),
+            if (widget.steuerung && amPc)
+              Positioned(
+                right: _buttonMargin + pad.right + _buttonSize + 6,
+                bottom: _buttonMargin + pad.bottom + _buttonSize / 2 - 12,
+                child: const IgnorePointer(child: MTaste('E', pad: 'A', hell: true)),
               ),
           ],
         );

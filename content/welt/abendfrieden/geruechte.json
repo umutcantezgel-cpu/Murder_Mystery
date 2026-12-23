@@ -1,0 +1,177 @@
+{
+  "format": "geruechte/1",
+  "akte": "abendfrieden",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde ein bis zwei Zeilen, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "hannes",
+      "runde": 1,
+      "zeilen": [
+        "In Hamburg regnet es wenigstens ordentlich."
+      ]
+    },
+    {
+      "figur": "hannes",
+      "runde": 2,
+      "zeilen": [
+        "Dill gehört für mich an jede Kartoffel."
+      ]
+    },
+    {
+      "figur": "hannes",
+      "runde": 3,
+      "zeilen": [
+        "Zum Frühstück gibt es morgen Pfannkuchen für alle."
+      ]
+    },
+    {
+      "figur": "jutta",
+      "runde": 1,
+      "zeilen": [
+        "Ein Eimer hat zehn Liter, meistens jedenfalls."
+      ]
+    },
+    {
+      "figur": "jutta",
+      "runde": 2,
+      "zeilen": [
+        "Im Urlaub schaue ich nur den Möwen zu.",
+        "Am liebsten esse ich Eis mit Sahne."
+      ]
+    },
+    {
+      "figur": "jutta",
+      "runde": 3,
+      "zeilen": [
+        "Bei Regen spart man sich das Gießen."
+      ]
+    },
+    {
+      "figur": "ruediger",
+      "runde": 1,
+      "zeilen": [
+        "Nach einem Gewitter riecht der Kanal herrlich."
+      ]
+    },
+    {
+      "figur": "ruediger",
+      "runde": 2,
+      "zeilen": [
+        "Am Kanal sitzt es sich am ruhigsten."
+      ]
+    },
+    {
+      "figur": "ruediger",
+      "runde": 3,
+      "zeilen": [
+        "Morgen früh ist die Luft wieder klar."
+      ]
+    },
+    {
+      "figur": "gisela",
+      "runde": 1,
+      "zeilen": [
+        "Birnenkompott gelingt nur mit etwas Zimt."
+      ]
+    },
+    {
+      "figur": "gisela",
+      "runde": 2,
+      "zeilen": [
+        "So ein Regen tut dem Boden gut."
+      ]
+    },
+    {
+      "figur": "gisela",
+      "runde": 3,
+      "zeilen": [
+        "Im Herbst ist es hier am schönsten."
+      ]
+    },
+    {
+      "figur": "hilde",
+      "runde": 1,
+      "zeilen": [
+        "Früher gab es hier noch Hühner und Kaninchen."
+      ]
+    },
+    {
+      "figur": "hilde",
+      "runde": 2,
+      "zeilen": [
+        "Gegen Husten hilft heiße Milch mit Honig.",
+        "Mein Mittagsschlaf war heute viel zu kurz."
+      ]
+    },
+    {
+      "figur": "hilde",
+      "runde": 3,
+      "zeilen": [
+        "Donner höre ich noch mit beiden Ohren."
+      ]
+    },
+    {
+      "figur": "tarek",
+      "runde": 1,
+      "zeilen": [
+        "Mozart passt zu jedem Sommerabend."
+      ]
+    },
+    {
+      "figur": "tarek",
+      "runde": 2,
+      "zeilen": [
+        "Lindenblüten duften nach einem Regen am besten."
+      ]
+    },
+    {
+      "figur": "tarek",
+      "runde": 3,
+      "zeilen": [
+        "Morgen übe ich etwas ganz Leises."
+      ]
+    },
+    {
+      "figur": "walter",
+      "runde": 1,
+      "zeilen": [
+        "Bei Regen ziehe ich die gelben Stiefel an."
+      ]
+    },
+    {
+      "figur": "walter",
+      "runde": 2,
+      "zeilen": [
+        "Vor dem Frühstück laufe ich am liebsten."
+      ]
+    },
+    {
+      "figur": "walter",
+      "runde": 3,
+      "zeilen": [
+        "Wer früh aufsteht, hat den Weg für sich."
+      ]
+    },
+    {
+      "figur": "swantje",
+      "runde": 1,
+      "zeilen": [
+        "Diesen Satz muss ich mir unbedingt merken."
+      ]
+    },
+    {
+      "figur": "swantje",
+      "runde": 2,
+      "zeilen": [
+        "Die schönsten Sätze fallen immer nebenbei."
+      ]
+    },
+    {
+      "figur": "swantje",
+      "runde": 3,
+      "zeilen": [
+        "Über diesen Regen schreibe ich ein Gedicht."
+      ]
+    }
+  ]
+}

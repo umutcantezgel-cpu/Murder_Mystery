@@ -27,7 +27,7 @@ PartySitzung _beendet(String akte, String pfad, {bool richtig = true}) {
 void main() {
   setUpAll(echteSchriften);
 
-  for (final akte in ['schlosskeller', 'ravensmoor', 'gewoelbe', 'nachtexpress', 'blue_palm']) {
+  for (final akte in ['schlosskeller', 'ravensmoor', 'gewoelbe', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
     test('$akte: Text und Karte nennen Akte, Ende und Punkte, nie den Täter', () {
       final pfade = akteDaten(akte).kanon.pfade;
       for (final pfad in pfade) {
@@ -83,5 +83,21 @@ void main() {
     expect(png.sublist(0, 4), Uint8List.fromList([0x89, 0x50, 0x4E, 0x47]), reason: 'PNG');
     expect(tester.takeException(), isNull);
     s.dispose();
+  });
+
+  testWidgets('Am Rechner sagt ein Blatt, wo Bild und Text liegen', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1280, 800)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final s = _beendet('ravensmoor', 'butler');
+    addTearDown(s.dispose);
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(body: TeilBlatt(karte: teilKarteFuer(s), pfad: r'C:\Users\Robin\Downloads\mordakte-ravensmoor (2).png')),
+    ));
+    expect(find.textContaining('„Downloads“'), findsOneWidget);
+    expect(find.text('mordakte-ravensmoor (2).png'), findsOneWidget);
+    expect(find.text('Bild öffnen'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

@@ -4,11 +4,17 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
+import 'becken.dart';
+import 'ding_oeffnung.dart';
 import 'floor_painter.dart';
 import 'kulisse.dart';
+import 'lighting.dart' show FensterLicht, WandLicht;
 import 'palette.dart';
+import 'party_props.dart';
 import 'prop_painter.dart';
+import 'schatten.dart';
 import 'wall_painter.dart';
+import 'zug.dart';
 
 enum StaticKind { wall, door, prop }
 
@@ -29,6 +35,10 @@ class StaticDrawable {
   final WallInfo? wall;
   final DoorInfo? door;
   Picture? picture;
+
+  /// Gerastertes Bild von [picture] und [lowPicture] auf einem Bildbogen der
+  /// Szene ([StaticScene.boegen]); `null` zeichnet das Picture selbst.
+  BogenBild? bild, lowBild;
 
   /// Niedrige Variante (Cutaway), wenn die Wand den Raum des Spielers nach
   /// Süden/Osten begrenzt.
@@ -56,7 +66,14 @@ class StaticDrawable {
     this.wall,
     this.door,
     this.picture,
-  });
+    Rect? feld,
+  }) : feld = feld ?? bounds;
+
+  /// Bildfeld samt allem, was dazukommen kann: aufschwingende Türen, Deckel.
+  final Rect feld;
+
+  /// Unterlage für das geöffnete Möbel, wenn auf dem geschlossenen etwas steht.
+  Picture? offenPicture;
 
   /// Grober Silhouetten-Test gegen ein Bildschirm-Rechteck (Spielerfigur).
   bool occludes(Rect r) {
@@ -72,6 +89,14 @@ class StaticDrawable {
     }
     return false;
   }
+}
+
+/// Ausschnitt [quelle] eines Bildbogens; im Bild liegt er auf den [StaticDrawable.bounds].
+class BogenBild {
+  final Image bogen;
+  final Rect quelle;
+
+  const BogenBild(this.bogen, this.quelle);
 }
 
 /// Bodenbild eines Raums.
@@ -95,8 +120,37 @@ class StaticScene {
   final List<StaticDrawable> doors = [];
   final List<PropDef> lightProps = [];
   final Map<Pt, StaticDrawable> propAt = {};
+
+  /// Fenster, die in einen Innenraum schauen (Licht von draußen).
+  final List<FensterLicht> fensterLichter = [];
+
+  /// Wandlampen und Lichterketten; sie brennen, solange Strom da ist.
+  final List<FensterLicht> wandLichter = [];
+
+  /// Wände mit einem Fenster zum Innenraum: Dahinter sieht man das Wetter.
+  final List<StaticDrawable> wetterFenster = [];
+
+  /// Bildbögen: Wände, Türen und Möbel einmal gerastert. Gleiche Wandkacheln
+  /// teilen sich ein Bild. So kostet reiche Zeichnung im Spiel nichts.
+  final List<Image> boegen = [];
   Set<Pt> _openDoors = {};
   late final Rect worldBounds;
+
+  /// Teppiche auf dem Boden, mit eigener Farbe oder `null` für die der Akte.
+  List<(Rect, Color?)> teppiche = const [];
+  bool aufTeppich(double x, double y) => teppiche.any((t) => t.$1.contains(Offset(x, y)));
+
+  /// Schwimmbecken der Karte.
+  late final List<Becken> becken = Becken.aus(map.props);
+
+  /// Wassertiefe bei ([x], [y]); 0 auf trockenem Boden.
+  double wassertiefe(double x, double y) {
+    for (final b in becken) {
+      final t = b.tiefe(x, y);
+      if (t > 0) return t;
+    }
+    return 0;
+  }
 
   /// Umgebung jenseits der Karte (nur Darstellung); `null` ohne Kulisse.
   Kulisse? kulisse;
@@ -105,12 +159,15 @@ class StaticScene {
 
   /// Begehbares Dekor, flach im Boden gezeichnet. Der Ascheneimer gehört dazu:
   /// Er ist ein Suchort, aber kein Hindernis, und soll auch nicht so aussehen.
-  static const decorTypes = {'rug', 'bloodstain', 'papers', 'puddle', 'party_ascheneimer'};
+  static const decorTypes = {'rug', 'bloodstain', 'papers', 'puddle', 'becken', 'party_ascheneimer'};
 
-  factory StaticScene.build(ScenarioDef s, {double resolution = 1.6}) {
+  /// [resolution] gilt für die Böden, [bogenAufloesung] für Wände und Möbel
+  /// (0 lässt sie als Pictures, etwa für den Druck).
+  factory StaticScene.build(ScenarioDef s, {double resolution = 1.6, double bogenAufloesung = 2.0}) {
     final pal = ScenePalette.fromTheme(s.theme);
-    final scene = StaticScene._(s, pal, WallPainter(pal), PropPainter(pal, weather: s.theme.weather));
+    final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop), PropPainter(pal, weather: s.theme.weather, schnee: s.theme.verschneit, kulisse: s.theme.backdrop));
     scene._build(resolution);
+    if (bogenAufloesung > 0) scene._backeBoegen(bogenAufloesung);
     return scene;
   }
 
@@ -131,6 +188,13 @@ class StaticScene {
     return c == TileChar.door || c == TileChar.lockedDoor;
   }
 
+  /// Himmelsrichtungen, in denen die Wand bei ([x], [y]) weitergeht, siehe
+  /// [WallInfo.nachbarn].
+  int _mauerzug(int x, int y) {
+    bool da(int a, int b) => _isWall(a, b) || _isDoor(a, b);
+    return (da(x, y - 1) ? 1 : 0) + (da(x - 1, y) ? 2 : 0) + (da(x, y + 1) ? 4 : 0) + (da(x + 1, y) ? 8 : 0);
+  }
+
   void _build(double resolution) {
     final w = map.width, h = map.height;
     worldBounds = Rect.fromLTRB(
@@ -139,11 +203,12 @@ class StaticScene {
       w * Iso.halfW + 64,
       (w + h) * Iso.halfH + 64,
     );
-    _buildFloors(resolution);
     kulisse = Kulisse.baue(scenario, pal, propPainter);
     // Wände. Hohe Wände, die einen Raum zusätzlich nach Süden/Osten begrenzen,
     // bekommen eine niedrige Variante (Cutaway, solange der Spieler dort ist).
-    bool tallAt(int x, int y) => _isWall(x, y) && (_floorLike(x, y + 1) || _floorLike(x + 1, y) || _floorLike(x + 1, y + 1));
+    // Das Geländer der offenen Plattform ist nie hoch.
+    int gelaenderAt(int x, int y) => _zug?.gelaender(x, y) ?? 0;
+    bool tallAt(int x, int y) => _isWall(x, y) && gelaenderAt(x, y) == 0 && (_floorLike(x, y + 1) || _floorLike(x + 1, y) || _floorLike(x + 1, y + 1));
     bool cuttable(int x, int y) => tallAt(x, y) && _backRooms(x, y).isNotEmpty;
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
@@ -153,21 +218,34 @@ class StaticScene {
             x: x,
             y: y,
             tall: tall,
-            window: map.charAt(x, y) == TileChar.window,
+            window: map.charAt(x, y) == TileChar.window || _schmuckfenster(x, y, sued: true) || _schmuckfenster(x, y, sued: false),
             // Seiten zu absenkbaren Nachbarn mitzeichnen (sonst Loch im Cutaway).
-            south: !_isWall(x, y + 1) || (tall && cuttable(x, y + 1)),
-            east: !_isWall(x + 1, y) || (tall && cuttable(x + 1, y)),
+            // Am Ende des Hauses steht die hohe Wand neben einer niedrigen:
+            // auch dort sieht man ihre Seite.
+            south: !_isWall(x, y + 1) || (tall && (cuttable(x, y + 1) || !tallAt(x, y + 1))),
+            east: !_isWall(x + 1, y) || (tall && (cuttable(x + 1, y) || !tallAt(x + 1, y))),
             southFloor: _floorLike(x, y + 1),
             eastFloor: _floorLike(x + 1, y),
-            southOutdoor: map.roomAt(x, y + 1)?.outdoor ?? false,
-            eastOutdoor: map.roomAt(x + 1, y)?.outdoor ?? false,
+            southKante: !_isWall(x, y + 1),
+            eastKante: !_isWall(x + 1, y),
+            southStil: _wandStil(x, y, 0, 1),
+            eastStil: _wandStil(x, y, 1, 0),
+            southDekor: tall ? _dekor(x, y, sued: true) : WandDekor.keins,
+            eastDekor: tall ? _dekor(x, y, sued: false) : WandDekor.keins,
+            schnee: tall && _amHof(x, y),
+            fuge: _zug?.fuge(x, y) ?? false,
+            gelaender: gelaenderAt(x, y),
+            hofmauer: _hofmauer(x, y),
+            girlande: tall && _festlich(x, y),
+            zinnen: _zinnen(x, y, tall: tall),
+            nachbarn: _mauerzug(x, y),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
             x: x,
             y: y,
             depth: x + y + 1.0,
-            bounds: Iso.tileBounds(x, y, info.height, 2),
+            bounds: Iso.tileBounds(x, y, info.height + (info.zinnen == 0 ? 0 : 0.5), 2),
             height: info.height,
             tall: tall,
             wall: info,
@@ -176,34 +254,40 @@ class StaticScene {
           if (tall) {
             final back = _backRooms(x, y);
             if (back.isNotEmpty) {
-              final low = WallInfo(
-                x: x,
-                y: y,
-                tall: false,
-                window: info.window,
-                south: info.south,
-                east: info.east,
-                southFloor: info.southFloor,
-                eastFloor: info.eastFloor,
-                southOutdoor: info.southOutdoor,
-                eastOutdoor: info.eastOutdoor,
-              );
+              final low = info.niedrig();
               d.backRooms = back;
               d.lowPicture = _record(d.bounds, (c) => wallPainter.paintWall(c, low));
             }
           }
           drawables.add(d);
+          for (final sued in [if (info.south && info.southFloor) true, if (info.east && info.eastFloor) false]) {
+            if (!tall || info.hasWindowFace) continue;
+            final lx = sued ? x + 0.5 : x + 1.0, ly = sued ? y + 1.0 : y + 0.5;
+            if (const {WandDekor.wandlampe, WandDekor.leuchter}.contains(sued ? info.southDekor : info.eastDekor)) {
+              wandLichter.add(FensterLicht(lx, ly, sued: sued, farbe: _lampenlicht, art: WandLicht.lampe));
+            }
+            if (info.girlande && (sued ? x : y).isEven) wandLichter.add(FensterLicht(lx, ly, sued: sued, farbe: _lampenlicht, art: WandLicht.kette));
+          }
+          if (info.fensterInnen) wetterFenster.add(d);
+          if (info.hasWindowFace) {
+            // Zum Innenraum fällt Licht von draußen, nach draußen Lampenlicht.
+            for (final sued in [if (info.southFloor) true, if (info.eastFloor) false]) {
+              final raum = map.roomAt(sued ? x : x + 1, sued ? y + 1 : y);
+              if (raum == null) continue;
+              fensterLichter.add(FensterLicht(sued ? x + 0.5 : x + 1.0, sued ? y + 1.0 : y + 0.5, sued: sued, farbe: raum.outdoor ? _ausDemHaus : null));
+            }
+          }
         } else if (_isDoor(x, y)) {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor);
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y), zinnen: _zinnen(x, y, tall: tall));
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
             y: y,
             depth: x + y + 1.0,
-            bounds: Iso.tileBounds(x, y, tall ? kWallTall : 0.7, 4),
+            bounds: Iso.tileBounds(x, y, (tall ? kWallTall : 0.7) + (info.zinnen == 0 ? 0 : 0.5), 4),
             height: tall ? kWallTall : 0.6,
             tall: tall,
             door: info,
@@ -221,14 +305,27 @@ class StaticScene {
         }
       }
     }
+    // Erst jetzt die Böden: In nassen Plätzen spiegeln sich die Wände.
+    _buildFloors(resolution);
     // Props
     for (final p in map.props) {
-      if (decorTypes.contains(p.type)) continue;
+      if (decorTypes.contains(p.type)) {
+        if (p.type == 'becken' && propPainter.light(p) != null) lightProps.add(p);
+        continue;
+      }
       final spec = p.spec;
       if (!spec.blocks && spec.height <= 0) continue;
-      final east = _isWall(p.x - 1, p.y) && !_isWall(p.x, p.y - 1);
-      final hgt = math.max(0.3, spec.height);
+      final blick = _sitzBlick(p);
+      final reihe = p.type == 'party_tafel' || p.type == 'party_buffet' || p.type == 'party_tor' ? _anschluss(p) : Anschluss.allein;
+      final east = reihe.breite + reihe.tiefe > 2
+          ? p.type == 'party_tor' && reihe.tiefe > 1
+          : blick != null ? blick.dx != 0 : _isWall(p.x - 1, p.y) && !_isWall(p.x, p.y - 1);
+      final rueck = blick != null && (blick.dx < 0 || blick.dy < 0);
+      final hgt = math.max(0.3, p.hoehe);
       final extra = switch (p.type) {
+        _ when p.gestalt == 'ofen' || p.gestalt == 'palme' => 0.65,
+        _ when p.gestalt == 'uebertragungswagen' || p.gestalt == 'funkgeraet' => 0.5,
+        _ when p.gestalt == 'sicherungskasten' => 0.35,
         'tree' => 0.4,
         'car' => 0.2,
         'clock' => 0.2,
@@ -239,22 +336,454 @@ class StaticScene {
         x: p.x,
         y: p.y,
         depth: p.x + p.y + 1.0,
-        bounds: Iso.tileBounds(p.x, p.y, hgt + extra, p.type == 'car' || p.type == 'tree' ? 18 : 8),
+        bounds: Iso.tileBounds(p.x, p.y, hgt + extra, p.gestalt == 'palme' ? 34 : (p.type == 'car' || p.type == 'tree' ? 22 : 8)),
         height: hgt,
         tall: spec.tall,
         prop: p,
         east: east,
+        feld: DingOeffnung.kann(p) ? DingOeffnung.feld(p) : null,
       );
-      d.picture = _record(d.bounds, (c) => propPainter.paint(c, p, east: east));
+      // Polstersitze im Freien werden zur Gartenbank.
+      final garten = (p.gestalt == null || p.gestalt == 'schemel') && (p.type == 'seat' || p.type == 'armchair') && (map.roomAt(p.x, p.y)?.outdoor ?? false);
+      // Auf der offenen Plattform steht keine Stehlampe, sondern eine Laterne.
+      final laterne = p.type == 'lamp' && p.gestalt == null && _zug != null && (map.roomAt(p.x, p.y)?.outdoor ?? false);
+      final bild = garten
+          ? PropDef(type: 'party_bank', x: p.x, y: p.y)
+          : laterne
+              ? PropDef(type: 'lamp', gestalt: 'bahnlaterne', x: p.x, y: p.y)
+              : p;
+      d.picture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, rueck: rueck && !garten, reihe: reihe));
+      if (const {'geraetekiste', 'gemaelde', 'piano'}.contains(p.gestalt ?? p.type)) {
+        d.offenPicture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, reihe: reihe, offen: true));
+      }
       drawables.add(d);
       propAt[Pt(p.x, p.y)] = d;
       if (spec.light) lightProps.add(p);
     }
+    for (final b in becken) {
+      final x = b.feld.right.round(), y = b.feld.center.dy.floor();
+      final d = StaticDrawable(
+        kind: StaticKind.prop,
+        x: x,
+        y: y,
+        depth: x + y + 0.4,
+        bounds: Iso.tileBounds(x - 1, y, 0.5, 8).expandToInclude(Iso.tileBounds(x, y, 0.5, 8)),
+        height: 0.36,
+        tall: false,
+      );
+      d.picture = _record(d.bounds, b.leiter);
+      drawables.add(d);
+    }
   }
 
-  DoorInfo _lowDoor(DoorInfo d) => DoorInfo(x: d.x, y: d.y, alongX: d.alongX, tall: false, locked: d.locked);
+  /// Reihe gleicher Tische, in der [p] steht.
+  Anschluss _anschluss(PropDef p) {
+    int lauf(int dx, int dy) {
+      var n = 0;
+      while (_dinge[Pt(p.x + dx * (n + 1), p.y + dy * (n + 1))]?.type == p.type) {
+        n++;
+      }
+      return n;
+    }
+
+    final n = lauf(0, -1), o = lauf(1, 0), s = lauf(0, 1), w = lauf(-1, 0);
+    return Anschluss(nord: n > 0, ost: o > 0, sued: s > 0, west: w > 0, breite: o + w + 1, tiefe: n + s + 1);
+  }
+
+  static const _tische = {'table', 'desk', 'counter', 'pool_table', 'piano', 'party_tafel', 'party_buffet', 'party_theke'};
+  static const _sitze = {'chair', 'armchair', 'sofa', 'seat'};
+
+  /// Wohin ein Sitzmöbel zeigt: zum Tisch daneben, sonst zu Kamin, Fernseher,
+  /// Tisch oder Teppich in der Nähe. `null` = wie die Wand es vorgibt.
+  Offset? _sitzBlick(PropDef p) {
+    if (!_sitze.contains(p.type)) return null;
+    const richtungen = [Offset(0, 1), Offset(1, 0), Offset(0, -1), Offset(-1, 0)];
+    String? art(Offset r, int n) => _dinge[Pt(p.x + r.dx.toInt() * n, p.y + r.dy.toInt() * n)]?.type;
+    // Sofas in einer Reihe zeigen alle zur selben Seite, quer zur Reihe.
+    final reihe = p.type == 'sofa' && (art(const Offset(1, 0), 1) == 'sofa' || art(const Offset(-1, 0), 1) == 'sofa');
+    final spalte = p.type == 'sofa' && (art(const Offset(0, 1), 1) == 'sofa' || art(const Offset(0, -1), 1) == 'sofa');
+    final frei = [
+      for (final r in richtungen)
+        if (!(reihe && r.dx != 0) && !(spalte && r.dy != 0)) r,
+    ];
+    if (!reihe && !spalte) {
+      for (final r in frei) {
+        if (_tische.contains(art(r, 1))) return r;
+      }
+    }
+    // Reihen entscheiden gemeinsam: das nächste Ziel vor irgendeinem Teil.
+    final teile = <Pt>[Pt(p.x, p.y)];
+    if (reihe || spalte) {
+      final l = reihe ? const Pt(1, 0) : const Pt(0, 1);
+      for (final s in const [1, -1]) {
+        for (var n = 1; _dinge[Pt(p.x + l.x * n * s, p.y + l.y * n * s)]?.type == 'sofa'; n++) {
+          teile.add(Pt(p.x + l.x * n * s, p.y + l.y * n * s));
+        }
+      }
+    }
+    for (var n = 1; n <= 3; n++) {
+      for (final r in frei) {
+        for (final t in teile) {
+          final x = t.x + r.dx.toInt() * n, y = t.y + r.dy.toInt() * n;
+          if ([for (var k = 1; k <= n; k++) k].any((k) => _isWall(t.x + r.dx.toInt() * k, t.y + r.dy.toInt() * k))) continue;
+          final d = _dinge[Pt(x, y)]?.type;
+          if (d == 'fireplace' || d == 'tv' || d == 'rug' || d == 'party_kamin' || _tische.contains(d)) return r;
+        }
+      }
+    }
+    return null;
+  }
+
+  DoorInfo _lowDoor(DoorInfo d) => DoorInfo(x: d.x, y: d.y, alongX: d.alongX, tall: false, locked: d.locked, stil: d.stil);
+
+  WandStil _stil(int x, int y) {
+    final r = map.roomAt(x, y);
+    return (_zug?.balg(r) ?? false) ? WandStil.balg : wandStil(r, scenario.theme.backdrop);
+  }
+
+  /// Leere Wohnräume mit Holzboden bekommen einen Teppich in die Mitte. Er ist
+  /// nur gezeichnet: Gehen kann man dort wie zuvor.
+  Iterable<Rect> _stubenteppiche(Iterable<FloorGroup> raeume) sync* {
+    for (final g in raeume) {
+      if (g.outdoor || g.room == null || (g.style != 'planks' && g.style != 'parquet')) continue;
+      final felder = g.tiles.where((t) => map.charAt(t.x, t.y) == TileChar.floor).toSet();
+      if (felder.length < 15 || felder.any(_dinge.containsKey)) continue;
+      final l = felder.map((t) => t.x).reduce(math.min), r = felder.map((t) => t.x).reduce(math.max);
+      final o = felder.map((t) => t.y).reduce(math.min), u = felder.map((t) => t.y).reduce(math.max);
+      if (r - l < 3 || u - o < 2) continue;
+      yield Rect.fromLTRB(l + 1.0, o + 1.0, r.toDouble(), u.toDouble());
+    }
+  }
+
+  /// Unter den gedeckten Tafeln eines Festsaals liegt ein großer Teppich, je
+  /// Saal in einer anderen Farbe. Vor Türen bleibt der Steinboden frei.
+  Iterable<(Rect, Color)> _festteppiche() sync* {
+    const farben = [Color(0xFF6E2430), Color(0xFF22405F), Color(0xFF264D3E)];
+    for (final (i, id) in _festsaele.indexed) {
+      final tische = [for (final p in map.props) if (map.roomAt(p.x, p.y)?.id == id) p];
+      var tafeln = Becken.felder(tische, 'party_tafel');
+      if (tafeln.isEmpty) tafeln = Becken.felder(tische, 'party_buffet');
+      for (final t in tafeln) {
+        if (t.width * t.height < 2) continue;
+        var l = t.left, o = t.top, r = t.right, u = t.bottom;
+        bool frei(Iterable<Pt> reihe) => reihe.every((p) => map.charAt(p.x, p.y) == TileChar.floor && map.roomAt(p.x, p.y)?.id == id && !_naheTuer(p) && !tafeln.any((a) => a != t && a.inflate(0.4).contains(Offset(p.x + 0.5, p.y + 0.5))));
+        Iterable<Pt> spalte(double x) => [for (var y = o; y < u; y++) Pt(x.toInt(), y.toInt())];
+        Iterable<Pt> zeile(double y) => [for (var x = l; x < r; x++) Pt(x.toInt(), y.toInt())];
+        if (frei(spalte(l - 1))) l--;
+        if (frei(spalte(r))) r++;
+        if (frei(zeile(o - 1))) o--;
+        if (frei(zeile(u))) u++;
+        yield (Rect.fromLTRB(l, o, r, u).deflate(0.15), farben[i % farben.length]);
+      }
+    }
+  }
+
+  /// Steht man auf der Kachel [p] unmittelbar vor einer Tür?
+  bool _naheTuer(Pt p) => const [(0, -1), (1, 0), (0, 1), (-1, 0)].any((r) => _isDoor(p.x + r.$1, p.y + r.$2));
+
+  /// Trittsteine über den Rasen: von Tür zu Tür und zu Bänken und Statuen, auf
+  /// dem kürzesten freien Weg und möglichst mit Abstand zur Mauer. Sie sind nur
+  /// gezeichnet und liegen allein dort, wo man ohnehin gehen kann.
+  Iterable<List<Offset>> _gartenwege(FloorGroup g) sync* {
+    if (!g.outdoor || g.style != 'grass') return;
+    const richtungen = [(0, -1), (1, 0), (0, 1), (-1, 0)];
+    final frei = g.tiles.where((t) => map.charAt(t.x, t.y) == TileChar.floor && (_dinge[t] == null || _dinge[t]!.type == 'rug')).toSet();
+    final alle = g.tiles.toSet();
+    final tueren = <Pt>[], ziele = <Pt>[];
+    for (final t in g.tiles) {
+      final ding = _dinge[t];
+      if (ding != null && (ding.type == 'statue' || ding.type == 'seat' || ding.type == 'fountain')) {
+        for (final (dx, dy) in const [(0, 1), (1, 0), (-1, 0), (0, -1)]) {
+          final n = Pt(t.x + dx, t.y + dy);
+          if (!frei.contains(n)) continue;
+          ziele.add(n);
+          break;
+        }
+      }
+      if (frei.contains(t) && richtungen.any((r) => _isDoor(t.x + r.$1, t.y + r.$2))) tueren.add(t);
+    }
+    if (tueren.isEmpty) return;
+    double kosten(Pt p) => richtungen.any((r) => !alle.contains(Pt(p.x + r.$1, p.y + r.$2))) ? 2.2 : 1;
+    Offset mitte(Pt p) => Offset(p.x + 0.5, p.y + 0.5);
+    final belegt = <Pt>{tueren.first};
+    for (final ziel in [...tueren.skip(1), ...ziele]) {
+      if (belegt.contains(ziel)) continue;
+      final weit = <Pt, double>{ziel: 0}, von = <Pt, Pt>{};
+      final offen = <Pt>[ziel];
+      Pt? treffer;
+      while (offen.isNotEmpty) {
+        offen.sort((a, b) => weit[b]!.compareTo(weit[a]!));
+        final p = offen.removeLast();
+        if (belegt.contains(p)) {
+          treffer = p;
+          break;
+        }
+        for (final (dx, dy) in richtungen) {
+          final n = Pt(p.x + dx, p.y + dy);
+          if (!frei.contains(n)) continue;
+          final k = weit[p]! + kosten(n);
+          if (k >= (weit[n] ?? double.infinity)) continue;
+          weit[n] = k;
+          von[n] = p;
+          if (!offen.contains(n)) offen.add(n);
+        }
+      }
+      if (treffer == null) continue;
+      final weg = <Pt>[treffer];
+      while (von[weg.last] != null && weg.last != ziel) {
+        weg.add(von[weg.last]!);
+      }
+      belegt.addAll(weg);
+      yield [for (final p in weg) mitte(p)];
+    }
+    // Das letzte Stück bis auf die Schwelle.
+    for (final t in tueren) {
+      for (final (dx, dy) in richtungen) {
+        if (_isDoor(t.x + dx, t.y + dy)) yield [mitte(t), mitte(t) + Offset(dx * 0.4, dy * 0.4)];
+      }
+    }
+  }
+
+  /// Mauer an einer verschneiten Außenfläche: Auf ihr liegt Schnee.
+  bool _amHof(int x, int y) {
+    if (!scenario.theme.verschneit) return false;
+    for (final (dx, dy) in const [(0, 1), (1, 0), (1, 1)]) {
+      if (map.roomAt(x + dx, y + dy)?.outdoor ?? false) return true;
+    }
+    return false;
+  }
+
+  late final Color _lampenlicht = mix(pal.light, const Color(0xFFFFB870), 0.55);
+
+  /// Festsäle im Keller und in der Burg: Räume mit gedeckten Tafeln.
+  late final Set<String> _festsaele = {
+    if (scenario.theme.backdrop == 'keller' || scenario.theme.backdrop == 'burg')
+      for (final r in map.rooms)
+        if (!r.outdoor && map.props.where((p) => (p.type == 'party_tafel' || p.type == 'party_buffet') && map.roomAt(p.x, p.y)?.id == r.id).length >= 3) r.id,
+  };
+
+  /// Schaut die Wand bei ([x], [y]) in einen Festsaal? Dort hängen Wimpel und
+  /// eine Lichterkette.
+  bool _festlich(int x, int y) => _festsaele.isNotEmpty && [map.roomAt(x, y + 1), map.roomAt(x + 1, y)].any((r) => r != null && _festsaele.contains(r.id));
+
+  /// Wandkachel, die nur an Höfe und Plätze grenzt, nicht an ein Zimmer.
+  /// Zinnen auf den Außenmauern der Burg: hinten auf jeder hohen Mauer, vorn
+  /// nur auf der niedrigen Brüstung unter freiem Himmel. Zum Raum hin
+  /// aufgeschnittene Wände bleiben flach.
+  int _zinnen(int x, int y, {required bool tall}) {
+    if (scenario.theme.backdrop != 'burg') return 0;
+    bool leer(int dx, int dy) => map.charAt(x + dx, y + dy) == TileChar.void_;
+    if (tall) return (leer(0, -1) ? WallInfo.zinneNord : 0) | (leer(-1, 0) ? WallInfo.zinneWest : 0);
+    if (!_hofmauer(x, y)) return 0;
+    return (leer(0, 1) ? WallInfo.zinneSued : 0) | (leer(1, 0) ? WallInfo.zinneOst : 0);
+  }
+
+  bool _hofmauer(int x, int y) {
+    var hof = false;
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        final r = map.roomAt(x + dx, y + dy);
+        if (r == null) continue;
+        if (!r.outdoor) return false;
+        hof = true;
+      }
+    }
+    return hof;
+  }
+
+  /// Bauweise der Seite, mit der die Wandkachel ([x], [y]) nach ([dx], [dy])
+  /// schaut. Zwischen zwei Gartenflächen steht eine Hecke, und das Gewächshaus
+  /// ist auch von außen aus Glas.
+  WandStil _wandStil(int x, int y, int dx, int dy) {
+    if (_istHecke(x, y)) return WandStil.hecke;
+    // Der Übergang zwischen zwei Wagen ist auch von außen ein Faltenbalg.
+    if (_zug case final z? when map.roomAt(x + dx, y + dy) == null && z.balg(map.roomAt(x - dx, y - dy))) return WandStil.balg;
+    final s = _stil(x + dx, y + dy);
+    final frei = s == WandStil.mauer || map.roomAt(x + dx, y + dy) == null;
+    bool haus(int ax, int ay) => map.roomAt(ax, ay) != null && _stil(ax, ay) == WandStil.glas;
+    return frei && (haus(x - 1, y) || haus(x + 1, y) || haus(x, y - 1) || haus(x, y + 1)) ? WandStil.glas : s;
+  }
+
+  bool _istHecke(int x, int y) {
+    if (!scenario.theme.hausMitGarten || scenario.theme.backdrop == 'altstadt') return false;
+    var garten = false;
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        final r = map.roomAt(x + dx, y + dy);
+        if (r == null) continue;
+        if (!r.outdoor || (r.floor != 'grass' && r.floor != 'gravel')) return false;
+        garten = true;
+      }
+    }
+    return garten;
+  }
+
+  late final Color _ausDemHaus = shade(mix(pal.light, const Color(0xFFFFC98A), 0.5), -0.15);
+
+  /// Räume, in denen es kein Fenster geben kann oder darf.
+  static final _fensterlos = RegExp('keller|cellar|gruft|crypt|gew(oe|ö)lbe|kammer|vorrat|pantry|archiv|fundus|studio|regie|kabine|magazin|lager|schuppen|turm|windfang|durchgang');
+
+  /// Fenster in der Außenwand eines Zimmers, gleichmäßig über die Wand
+  /// verteilt: von innen zum Hof oder ins Freie, von außen erleuchtet. Nur
+  /// Darstellung nach dem Raumplan, nie ein Hinweis.
+  bool _schmuckfenster(int x, int y, {required bool sued}) {
+    Pt lage(int l, int v) => sued ? Pt(x + l, y + v) : Pt(x + v, y + l);
+    bool frei(int l) {
+      final w = lage(l, 0), f = lage(l, 1);
+      return map.charAt(w.x, w.y) == TileChar.wall && _floorLike(f.x, f.y);
+    }
+
+    if (!frei(0) || !frei(-1) || !frei(1)) return false;
+    final davor = lage(0, 1), dahinter = lage(0, -1);
+    final vorn = map.roomAt(davor.x, davor.y), hinten = map.roomAt(dahinter.x, dahinter.y);
+    if (vorn == null) return false;
+    final RoomDef zimmer;
+    if (vorn.outdoor) {
+      if (hinten == null || hinten.outdoor) return false;
+      zimmer = hinten;
+    } else {
+      if (hinten == null ? map.charAt(dahinter.x, dahinter.y) != TileChar.void_ : !hinten.outdoor) return false;
+      zimmer = vorn;
+    }
+    if (_fensterlos.hasMatch(zimmer.id)) return false;
+    final stil = _stil(zimmer.x, zimmer.y);
+    final bewohnt = stil == WandStil.stein && zimmer.floor != 'stone';
+    if (!bewohnt && stil != WandStil.tapete && stil != WandStil.wagen && stil != WandStil.neon && stil != WandStil.kacheln) return false;
+    final ding = _dinge[davor];
+    if (ding != null && (ding.hoehe > 0.62 || ding.type == 'sink')) return false;
+    final lang = sued ? zimmer.w : zimmer.h, ort = sued ? x - zimmer.x : y - zimmer.y;
+    final n = lang ~/ 3;
+    return [for (var i = 0; i < n; i++) ((i + 0.5) * lang / n - 0.5).round()].contains(ort);
+  }
+
+  late final Map<Pt, PropDef> _dinge = {for (final p in map.props) Pt(p.x, p.y): p};
+
+  /// Schmuck für die Süd- ([sued]) oder Ostseite einer hohen Wand: nur auf
+  /// freien Wandstücken im Innenraum, mit Abstand zueinander. Hängt allein von
+  /// der Karte ab, nie vom Spielstand oder Täterpfad.
+  WandDekor _dekor(int x, int y, {required bool sued}) {
+    // Entlang der Wand (l) und davor (v).
+    Pt lage(int l, int v) => sued ? Pt(x + l, y + v) : Pt(x + v, y + l);
+    bool freieWand(int l) {
+      final w = lage(l, 0), f = lage(l, 1);
+      return map.charAt(w.x, w.y) == TileChar.wall && map.charAt(f.x, f.y) == TileChar.floor;
+    }
+
+    final davor = lage(0, 1);
+    final raum = map.roomAt(davor.x, davor.y);
+    if (raum == null || !freieWand(0) || !freieWand(-1) || !freieWand(1)) return WandDekor.keins;
+    if (raum.outdoor) {
+      // Am Haus mit Garten klettert Efeu, wo kein Fenster ist.
+      final haus = map.roomAt(lage(0, -1).x, lage(0, -1).y);
+      final k = sued ? x : y;
+      return scenario.theme.hausMitGarten && haus != null && !haus.outdoor && _stil(davor.x, davor.y) == WandStil.mauer && (k * 5 + (sued ? y : x)) % 4 < 1
+          ? WandDekor.efeu
+          : WandDekor.keins;
+    }
+    final ding = _dinge[davor];
+    // Über dem Waschbecken hängt schon ein Spiegel.
+    if (ding != null && (ding.hoehe > 0.62 || ding.type == 'sink')) return WandDekor.keins;
+    // Jede dritte Kachel der Wand kommt in Frage, Lampen und Bilder im Wechsel.
+    final l = sued ? x : y;
+    final quer = sued ? y : x;
+    final stil = _stil(davor.x, davor.y);
+    if (stil == WandStil.stein && raum.floor != 'stone') {
+      // Bewohnte Räume in der Burg sind dichter behängt.
+      return const [WandDekor.leuchter, WandDekor.regal, WandDekor.keins, WandDekor.bild, WandDekor.keins, WandDekor.geweih][(l + quer) % 6];
+    }
+    if (_festsaele.contains(raum.id) && (l + quer * 2) % 6 == 1) return WandDekor.ballons;
+    if ((l + quer * 2) % 3 != 0) return WandDekor.keins;
+    final wahl = ((l + quer * 2) ~/ 3 + quer) % 4;
+    return switch (stil) {
+      WandStil.tapete => const [WandDekor.bild, WandDekor.wandlampe, WandDekor.bild, WandDekor.wandlampe][wahl],
+      WandStil.stein when scenario.theme.backdrop == 'wueste' => const [WandDekor.relief, WandDekor.relief, WandDekor.nische, WandDekor.relief][wahl],
+      WandStil.stein when scenario.theme.hausMitGarten => const [WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schlitz][wahl],
+      WandStil.stein => const [WandDekor.wandteppich, WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.wandteppich, WandDekor.leuchter, WandDekor.schild, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
+      WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
+      WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
+      WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
+      WandStil.zelt => const [WandDekor.wandlampe, WandDekor.keins, WandDekor.keins, WandDekor.netz][wahl],
+      WandStil.metall || WandStil.mauer || WandStil.zeltAussen || WandStil.hecke || WandStil.glas || WandStil.waggon || WandStil.balg || WandStil.putz => WandDekor.keins,
+    };
+  }
+
+  /// Rastert alle Pictures auf gemeinsame Bildbögen (Regalpackung).
+  void _backeBoegen(double res) {
+    const seite = 2048;
+    const luft = 2;
+    final auftraege = <({Picture bild, Rect rahmen, int w, int h, List<void Function(BogenBild)> ziele})>[];
+    final jeSchluessel = <String, List<void Function(BogenBild)>>{};
+    void vormerken(Picture? p, Rect rahmen, void Function(BogenBild) ziel, [String? schluessel]) {
+      if (p == null) return;
+      final da = schluessel == null ? null : jeSchluessel[schluessel];
+      if (da != null) {
+        da.add(ziel);
+        return;
+      }
+      final ziele = [ziel];
+      if (schluessel != null) jeSchluessel[schluessel] = ziele;
+      auftraege.add((bild: p, rahmen: rahmen, w: (rahmen.width * res).ceil(), h: (rahmen.height * res).ceil(), ziele: ziele));
+    }
+
+    for (final d in drawables) {
+      // Verschlossene Türen zeichnen sich beim Öffnen neu und bleiben Pictures.
+      if (d.door?.locked ?? false) continue;
+      final wand = d.wall;
+      vormerken(d.picture, d.bounds, (b) => d.bild = b, wand?.bildSchluessel);
+      // Niedrige Fassung im selben (hohen) Rahmen: eigener Schlüssel.
+      if (d.lowPicture != null) vormerken(d.lowPicture, d.bounds, (b) => d.lowBild = b, wand == null ? null : 'tief:${wand.niedrig().bildSchluessel}');
+    }
+    auftraege.sort((a, b) => b.h.compareTo(a.h));
+
+    var i = 0;
+    while (i < auftraege.length) {
+      final rec = PictureRecorder();
+      final c = Canvas(rec);
+      final fertig = <(List<void Function(BogenBild)>, Rect)>[];
+      var x = luft, y = luft, zeile = 0, hoehe = 0;
+      for (; i < auftraege.length; i++) {
+        final a = auftraege[i];
+        if (x + a.w + luft > seite) {
+          x = luft;
+          y += zeile + luft;
+          zeile = 0;
+        }
+        if (y + a.h + luft > seite && fertig.isNotEmpty) break;
+        final ziel = Rect.fromLTWH(x.toDouble(), y.toDouble(), a.rahmen.width * res, a.rahmen.height * res);
+        c.save();
+        c.clipRect(ziel);
+        c.translate(ziel.left, ziel.top);
+        c.scale(res);
+        c.translate(-a.rahmen.left, -a.rahmen.top);
+        c.drawPicture(a.bild);
+        c.restore();
+        fertig.add((a.ziele, ziel));
+        x += a.w + luft;
+        zeile = math.max(zeile, a.h);
+        hoehe = math.max(hoehe, y + a.h + luft);
+      }
+      final pic = rec.endRecording();
+      try {
+        final bogen = pic.toImageSync(seite, math.max(1, hoehe));
+        boegen.add(bogen);
+        for (final (ziele, quelle) in fertig) {
+          final b = BogenBild(bogen, quelle);
+          for (final z in ziele) {
+            z(b);
+          }
+        }
+      } catch (_) {
+        // Ohne Bildbogen zeichnet die Szene die Pictures direkt.
+      } finally {
+        pic.dispose();
+      }
+    }
+  }
 
   /// Räume nördlich/westlich (bzw. bei Türen: auf der Rückseite) dieser Kachel.
+  /// Aufbau des Zugs (Kulisse `gleis`), sonst `null`.
+  late final Zug? _zug = Zug.aus(map, scenario.theme.backdrop);
+
   Set<String> _backRooms(int x, int y, {bool door = false}) {
     final out = <String>{};
     final cand = door
@@ -308,8 +837,14 @@ class StaticScene {
         g.tiles.add(Pt(x, y));
       }
     }
-    final painter = FloorPainter(pal);
+    final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather, schnee: scenario.theme.verschneit);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
+    teppiche = [for (final f in [...Becken.felder(map.props, 'rug'), ..._stubenteppiche(groups.values)]) (f, null), ..._festteppiche()];
+    for (final p in map.props) {
+      final licht = propPainter.light(p);
+      final g = groups[map.roomAt(p.x, p.y)?.id];
+      if (licht != null && g != null) g.lampen.add(Lampe(p.x + 0.5, p.y + 0.5, licht.radius));
+    }
     for (final g in groups.values) {
       var l = double.infinity, t = double.infinity, r = -double.infinity, b = -double.infinity;
       final tileSet = g.tiles.toSet();
@@ -327,13 +862,30 @@ class StaticScene {
       if (maxDim > 4096) res *= 4096 / maxDim;
       c.scale(res);
       c.translate(-bounds.left, -bounds.top);
+      c.save();
       Iso.applyGround(c);
       painter.paintGroup(c, g, props: propMap, isWall: _isWall);
+      painter.trittsteine(c, _gartenwege(g));
+      for (final (f, farbe) in teppiche) {
+        if (tileSet.contains(Pt(f.left.floor(), f.top.floor()))) painter.teppich(c, f, farbe);
+      }
+      for (final t in g.tiles) {
+        if (g.outdoor || g.style == 'carpet' || _isDoor(t.x, t.y) || _dinge.containsKey(t)) continue;
+        for (final (dx, dy) in const [(0, -1), (1, 0), (0, 1), (-1, 0)]) {
+          if (_isDoor(t.x + dx, t.y + dy) && (map.roomAt(t.x + dx * 2, t.y + dy * 2)?.outdoor ?? false)) painter.fussmatte(c, t, dx, dy);
+        }
+      }
+      if (_festsaele.contains(g.key)) painter.konfetti(c, [for (final t in g.tiles) if (!_isDoor(t.x, t.y) && !_naheTuer(t)) t], Rng(g.key.length * 97 + 11));
+      for (final b in becken) {
+        if (tileSet.contains(Pt(b.feld.left.floor(), b.feld.top.floor()))) b.boden(c, pal);
+      }
       for (final p in map.props) {
-        if (decorTypes.contains(p.type) && tileSet.contains(Pt(p.x, p.y))) {
+        if (p.type != 'rug' && decorTypes.contains(p.type) && tileSet.contains(Pt(p.x, p.y))) {
           painter.paintDecor(c, p, Rng(p.x * 31 + p.y * 977 + 5));
         }
       }
+      c.restore();
+      _spiegelungen(c, g, tileSet);
       final pic = rec.endRecording();
       Image? img;
       try {
@@ -355,6 +907,55 @@ class StaticScene {
         floors.add(FloorTile(bounds, null, rec2.endRecording(), g.room));
       }
     }
+  }
+
+  /// Nasser Boden im Regen: Hauswände, Fenster und Leuchtendes spiegeln sich.
+  /// Alles liegt im gebackenen Bodenbild und kostet im Spiel nichts.
+  void _spiegelungen(Canvas c, FloorGroup g, Set<Pt> kacheln) {
+    final wetter = scenario.theme.weather;
+    if (!g.outdoor || (wetter != 'rain' && wetter != 'neon') || !const {'asphalt', 'stone', 'tiles'}.contains(g.style)) return;
+    final flaeche = Path();
+    for (final t in kacheln) {
+      if (becken.any((b) => b.feld.contains(Offset(t.x + 0.5, t.y + 0.5)))) continue;
+      final x = t.x.toDouble(), y = t.y.toDouble();
+      flaeche.addPolygon([Iso.toScreen(x, y), Iso.toScreen(x + 1, y), Iso.toScreen(x + 1, y + 1), Iso.toScreen(x, y + 1)], true);
+    }
+    c.save();
+    c.clipPath(flaeche);
+    for (final d in drawables) {
+      final tuer = d.door;
+      if (tuer != null && tuer.tall && kacheln.contains(tuer.alongX ? Pt(d.x, d.y + 1) : Pt(d.x + 1, d.y))) wallPainter.spiegelbildTuer(c, tuer);
+      final wand = d.wall;
+      if (wand == null || !wand.tall) continue;
+      if (wand.south && kacheln.contains(Pt(d.x, d.y + 1))) wallPainter.spiegelbild(c, wand, sued: true);
+      if (wand.east && kacheln.contains(Pt(d.x + 1, d.y))) wallPainter.spiegelbild(c, wand, sued: false);
+    }
+    // Lampen und Schilder ziehen einen langen Schimmer unter ihrem Fuß.
+    final rng = Rng(g.key.hashCode & 0x7fffffff);
+    final p = Paint()..blendMode = BlendMode.plus;
+    for (final ding in map.props) {
+      final licht = kacheln.contains(Pt(ding.x, ding.y)) ? propPainter.light(ding) : null;
+      if (licht == null || licht.z < 0.3) continue;
+      final m = Iso.toScreen(ding.x + 0.5, ding.y + 0.5, -licht.z * 1.15);
+      for (final (breit, kraft) in const [(30.0, 0.32), (12.0, 0.5)]) {
+        c.save();
+        c.translate(m.dx, m.dy);
+        c.scale(1, 40 * licht.z.clamp(0.6, 1.6) * 1.5 / breit);
+        p.shader = Gradient.radial(Offset.zero, breit, [withAlpha(licht.color, kraft), withAlpha(licht.color, kraft * 0.35), withAlpha(licht.color, 0)], const [0, 0.45, 1]);
+        c.drawCircle(Offset.zero, breit, p);
+        c.restore();
+      }
+    }
+    // Rauer Belag zerreißt das Spiegelbild in kurze, waagerechte Stücke.
+    final bruch = Paint();
+    for (final t in kacheln) {
+      for (var i = 0; i < 9; i++) {
+        final o = Iso.toScreen(t.x + rng.nextDouble(), t.y + rng.nextDouble());
+        bruch.color = withAlpha(i.isEven ? shade(pal.background, 0.05) : const Color(0xFFB9C6E8), i.isEven ? 0.2 : 0.07);
+        c.drawOval(Rect.fromCenter(center: o, width: 7 + rng.nextDouble() * 16, height: 0.8 + rng.nextDouble() * 0.9), bruch);
+      }
+    }
+    c.restore();
   }
 
   /// Verschlossene Türen öffnen/schließen (Pictures neu aufnehmen).
@@ -380,9 +981,13 @@ class StaticScene {
       f.image?.dispose();
       f.picture?.dispose();
     }
+    for (final b in boegen) {
+      b.dispose();
+    }
     for (final d in drawables) {
       d.picture?.dispose();
       d.lowPicture?.dispose();
+      d.offenPicture?.dispose();
     }
   }
 }

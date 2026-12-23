@@ -1,0 +1,79 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der vier Kernrollen, mit Sabotage.",
+  "eintraege": [
+    {
+      "id": "gw_thea_1",
+      "a": "Ich gestehe dem Kommissar, dass im Fundus Kostüme fehlen. Wo sie sind, sage ich noch nicht.",
+      "b": "Ich schweige. Der Fundus ist meine Sache, und meine Stelle brauche ich noch.",
+      "sabotage": "Ich halte mich zurück und erkläre lieber, wie man eine Glatze klebt. Das dauert schön lange."
+    },
+    {
+      "id": "gw_thea_2",
+      "a": "Ich sage dem Kommissar, dass Vera heute beim Schminken gezittert hat. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Vera hat mir als Einzige je Blumen geschenkt. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich erzähle dem Kommissar lieber von den Falten berühmter Leute. Davon gibt es viele."
+    },
+    {
+      "id": "gw_thea_3",
+      "a": "Ich sage offen: Die Kostüme sind verliehen, und ich habe Geld dafür genommen. Mehr war nicht.",
+      "b": "Ich halte dicht. Wer nach den Bügeln fragt, bekommt Puder auf die Nase.",
+      "sabotage": "Ich halte mich zurück und biete dem Kommissar eine neue Frisur an."
+    },
+    {
+      "id": "gw_bruno_1",
+      "a": "Ich erzähle dem Kommissar, dass in meinem Koffer mehr liegt als Objektive. Den Rest muss er selbst sehen.",
+      "b": "Der Koffer bleibt zu. Ich sage nichts, und das fällt bei mir nicht auf.",
+      "sabotage": "Ich halte mich zurück und erkläre lieber die Schärfentiefe. Danach fragt keiner mehr etwas."
+    },
+    {
+      "id": "gw_bruno_2",
+      "a": "Ich sage dem Kommissar, dass Enzo mich im Dunkeln genau sehen konnte. Damit bringe ich meinen Freund in eine schwierige Lage.",
+      "b": "Enzo hat mich noch nie etwas Unangenehmes gefragt. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich erzähle dem Kommissar lieber von meiner ersten Kamera. Sie hatte einen Namen."
+    },
+    {
+      "id": "gw_bruno_3",
+      "a": "Ich gebe zu: Sonntags filme ich Hochzeiten mit der Kamera des Hauses. Die Paare freuen sich sehr.",
+      "b": "Ich schweige. Was ich sonntags mache, geht das Haus nichts an.",
+      "sabotage": "Ich halte mich zurück und putze lieber die Objektive. Alle. Einzeln."
+    },
+    {
+      "id": "gw_vera_1",
+      "a": "Ich deute dem Kommissar an, dass mein Schrei nicht das ist, wofür ihn alle halten. Mehr bringe ich nicht über die Lippen.",
+      "b": "Mein Schrei bleibt mein Geheimnis. Ich lächle und sage nichts.",
+      "sabotage": "Ich halte mich zurück und erzähle lieber von meiner Zeit am Theater. In drei Akten."
+    },
+    {
+      "id": "gw_vera_2",
+      "a": "Ich sage dem Kommissar, dass Poldi mehr über mich weiß als jeder andere. Damit bringe ich ihn in eine blöde Lage.",
+      "b": "Poldi hat nie ein Wort über mich verloren. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich erzähle dem Kommissar lieber von meinen Verehrern. Die Liste ist lang."
+    },
+    {
+      "id": "gw_vera_3",
+      "a": "Ich sage es laut, so laut ich noch kann: Der Schrei kommt vom Band. Jetzt wissen Sie es.",
+      "b": "Ich schweige. Lady Evelyn hat keine Geheimnisse, und ich auch nicht.",
+      "sabotage": "Ich halte mich zurück und gebe dem Kommissar lieber ein Autogramm."
+    },
+    {
+      "id": "gw_voss_1",
+      "a": "Ich gestehe dem Kommissar, dass ich heute telefoniert habe. Mit wem, soll er selbst herausfinden.",
+      "b": "Ich schweige. Meine Telefonate stehen in keinem Drehbuch.",
+      "sabotage": "Ich halte mich zurück und erkläre lieber den Ablaufplan. Sekunde für Sekunde."
+    },
+    {
+      "id": "gw_voss_2",
+      "a": "Ich sage dem Kommissar, dass Hedda mehr hört, als sie hören darf. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Hedda ist die Beste in diesem Haus. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich erzähle dem Kommissar lieber von meinen Kritiken. Ich kann sie auswendig."
+    },
+    {
+      "id": "gw_voss_3",
+      "a": "Ich gebe zu: Ich habe einer Zeitung einen Namen verkauft. Er war geraten, und das ist fast das Schlimmste.",
+      "b": "Ich halte dicht. Mit der Presse habe ich nichts zu tun, und damit Schluss.",
+      "sabotage": "Ich halte mich zurück und bitte den Kommissar, noch einmal von links hereinzukommen."
+    }
+  ]
+}

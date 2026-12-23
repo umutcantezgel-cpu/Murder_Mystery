@@ -11,7 +11,8 @@ Diese Seite behält nur das **Druckspiel**: den Schlosskeller-Abend mit Papier. 
 ## Das Kammerspiel
 
 Das Kammerspiel ist ein Krimi zum Ausdrucken für **6 bis 20 Personen**. Am Tisch läuft es ganz ohne Bildschirm:
-Die App erstellt nur die PDFs und begleitet den Abend nicht.
+Die App erstellt die PDFs. Wer mag, legt sie danach als **Klangpult** auf den Tisch, für Musik, Geräusche und zum
+Vorlesen ([Abschnitt 11 der Anleitung](../ANLEITUNG.md#11-musik-klang-und-stimmen)). Nötig ist sie nicht.
 
 - **Wer mitspielt:** Personen = Rollen + Detektiv + Erzähler. Bei 6 Personen gibt es 4 Rollen, bei 20 Personen 18.
   Erzähler und Detektiv sind immer zwei verschiedene Personen.
@@ -188,7 +189,7 @@ und rätselt mit. Deshalb gehört die Erzählerakte **nicht** zum Kammerspiel, u
 So bekommt ihr sie:
 
 - **Am Abend:** In der offenen Erzählerakte am Erzähler-Platz steht **Als PDF** (siehe
-  [Anleitung, Abschnitt 5.4](../ANLEITUNG.md#54-einstimmung-und-erzählerakte-schlosskeller)). Die Datei hat die
+  [Anleitung, Abschnitt 5.4](../ANLEITUNG.md#54-einstimmung-und-erzählerakte)). Die Datei hat die
   Fassung, die der Erzähler gerade sieht, mit „Dein Moment“ also die Sterne, und die Personenzahl des Abends.
 - **Am Release:** `erzaehlerakte.pdf` (ohne „Dein Moment“) und `erzaehlerakte-dein-moment.pdf` (je Figur die zwei
   Ziele aus „Dein Moment“) hängen an jedem Release (siehe

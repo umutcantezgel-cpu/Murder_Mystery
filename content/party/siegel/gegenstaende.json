@@ -1,0 +1,555 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Gegenstände und Indizien. Lage = wo der Gegenstand während der Ermittlungsrunden ist; sie ist in allen Pfaden gleich (Regel K-1), außer bei der versteckten roten Teedose. Jede Spur nennt, in welchen Pfaden sie entsteht (entstehtWenn: immer oder pfade), was sie dort zeigt und was in den anderen Pfaden zu sehen ist (harmlos). Die Teedose ist nie ein Kartenmarker; ihre vier möglichen Verstecke gibt es in allen Pfaden als gleiche Untersuchungsziele.",
+  "nebendelikte": [
+    {
+      "id": "nd_brot",
+      "person": "clara",
+      "text": "Hat den berühmten Fluch erfunden. In Wahrheit steht an der Wand ein Rezept für Zwiebelbrot.",
+      "duText": "Du hast den berühmten Fluch erfunden. In Wahrheit steht an der Wand ein Rezept für Zwiebelbrot."
+    },
+    {
+      "id": "nd_eis",
+      "person": "konrad",
+      "text": "Betreibt mit dem knappen Benzin des Lagers heimlich eine Eismaschine.",
+      "duText": "Du betreibst mit dem knappen Benzin des Lagers heimlich eine Eismaschine."
+    },
+    {
+      "id": "nd_schach",
+      "person": "idris",
+      "text": "Kennt das Grab seit einem Jahr und verriet es niemandem, weil man darin so schön kühl Schach spielen kann.",
+      "duText": "Du kennst das Grab seit einem Jahr und hast es niemandem verraten, weil man darin so schön kühl Schach spielen kann."
+    },
+    {
+      "id": "nd_titel",
+      "person": "adelheid",
+      "text": "Ist keine Baronin. Ihr gehört ein Knopfladen in Wuppertal.",
+      "duText": "Du bist keine Baronin. Dir gehört ein Knopfladen in Wuppertal."
+    },
+    {
+      "id": "nd_artikel",
+      "person": "harriet",
+      "text": "Hat die große Öffnung schon vor drei Tagen nach London gemeldet, mit allen Einzelheiten.",
+      "duText": "Du hast die große Öffnung schon vor drei Tagen nach London gemeldet, mit allen Einzelheiten."
+    },
+    {
+      "id": "nd_musik",
+      "person": "yusuf",
+      "text": "Hört nachts am Dienstfunk heimlich Tanzmusik aus Kairo.",
+      "duText": "Du hörst nachts am Dienstfunk heimlich Tanzmusik aus Kairo."
+    },
+    {
+      "id": "nd_krug",
+      "person": "pip",
+      "text": "Hat einen dreitausend Jahre alten Krug zerbrochen und ihn mit Haferbrei wieder zusammengeklebt.",
+      "duText": "Du hast einen dreitausend Jahre alten Krug zerbrochen und ihn mit Haferbrei wieder zusammengeklebt."
+    },
+    {
+      "id": "nd_roman",
+      "person": "nadia",
+      "text": "Schreibt heimlich Liebesromane, und zwar auf die Rückseite der amtlichen Fundlisten.",
+      "duText": "Du schreibst heimlich Liebesromane, und zwar auf die Rückseite der amtlichen Fundlisten."
+    }
+  ],
+  "gegenstaende": [
+    {
+      "id": "steintuer",
+      "name": "Steintür mit dem roten Siegel",
+      "beschreibung": "Eine Steinplatte, so hoch wie ein Mensch. Das rote Siegel darauf war heil, bis man die Tür aufstemmte. Jetzt lehnt sie an der Wand.",
+      "lage": {
+        "einrichtung": "steintuer",
+        "ort": "am_siegel",
+        "stelle": "in der Vorkammer, neben dem Durchgang"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_tuer_frisch",
+          "stelle": "Rand des Siegels",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Am Rand ist das rote Siegel noch weich. Es ist keine dreitausend Jahre alt, sondern höchstens drei Stunden. Jemand hat die Tür heute Abend zugemacht und neu versiegelt.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        },
+        {
+          "id": "spur_tuer_konrad",
+          "stelle": "Mitte des Siegels",
+          "entstehtWenn": {
+            "pfade": [
+              "konrad"
+            ]
+          },
+          "zeigt": "In der Mitte steckt ein Daumenabdruck, schwarz von Maschinenöl. Solche Daumen hat hier nur Konrad.",
+          "harmlos": "In der Mitte ist nur der Stempel des Professors zu sehen, ein kleiner Mond.",
+          "rolle": {
+            "konrad": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_tuer_idris",
+          "stelle": "untere Ecke",
+          "entstehtWenn": {
+            "pfade": [
+              "idris"
+            ]
+          },
+          "zeigt": "In der unteren Ecke klebt eine indigoblaue Quaste. An Idris’ Schal fehlt genau so eine.",
+          "harmlos": "In der unteren Ecke klebt ein Käfer. Er sieht beleidigt aus und läuft davon.",
+          "rolle": {
+            "idris": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_tuer_adelheid",
+          "stelle": "obere Ecke",
+          "entstehtWenn": {
+            "pfade": [
+              "adelheid"
+            ]
+          },
+          "zeigt": "In der oberen Ecke steckt ein geschliffener roter Glasstein. In Adelheids Brosche ist eine Lücke, und der Stein passt genau hinein.",
+          "harmlos": "In der oberen Ecke steckt nur ein Sandkorn, allerdings ein großes.",
+          "rolle": {
+            "adelheid": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kittel_clara",
+      "name": "Claras Zeichenkittel",
+      "beschreibung": "Ein heller Kittel mit weiten Ärmeln. Clara trägt ihn den ganzen Abend.",
+      "lage": {
+        "traeger": "clara",
+        "stelle": "über Claras Kleid"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_kittel_rot",
+          "stelle": "Falten der Ärmel",
+          "entstehtWenn": {
+            "pfade": [
+              "clara"
+            ]
+          },
+          "zeigt": "In den Ärmelfalten klebt rote Siegelmasse, noch weich. Damit wurde heute Abend die Tür zur Kammer verschlossen.",
+          "harmlos": "In den Ärmelfalten steckt nur ein Radiergummi. Clara hat ihn seit Ostern gesucht.",
+          "rolle": {
+            "clara": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teekiste_idris",
+      "name": "Große Teekiste",
+      "beschreibung": "Eine Kiste aus dunklem Holz. Sie riecht nach Minze und ist für Tee viel zu schwer.",
+      "lage": {
+        "einrichtung": "teekiste",
+        "ort": "an_der_teekiste",
+        "stelle": "in Idris’ Teezelt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_teekiste_schach",
+          "stelle": "unter dem Tee",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Unter dem Tee liegt ein Heft voller Schachpartien. Auf der ersten Seite steht: „Partie eins, Vorkammer, angenehm kühl“. Das war vor einem Jahr. Darauf angesprochen gibt Idris zu: Er kennt das Grab schon lange.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_schach",
+          "widerlegt": [
+            "luege_idris_grab"
+          ]
+        },
+        {
+          "id": "spur_teekiste_vertrag",
+          "stelle": "Boden der Kiste",
+          "entstehtWenn": {
+            "pfade": [
+              "idris"
+            ]
+          },
+          "zeigt": "Ganz unten liegt ein Vertrag: Alle Funde gehen nach Berlin, das Dorf bekommt nichts. In der Schrift des Professors steht darunter: „Morgen unterschreibe ich.“",
+          "harmlos": "Ganz unten liegt ein Brief seiner Tochter. Sie fragt, wer beim Schach gewinnt.",
+          "rolle": {
+            "idris": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hefte_clara",
+      "name": "Claras Übersetzungshefte",
+      "beschreibung": "Sieben Hefte mit rotem Rücken. Auf jedem steht: „Bitte nicht lesen!“, mit drei Ausrufezeichen.",
+      "lage": {
+        "einrichtung": "hefttisch",
+        "ort": "an_claras_heften",
+        "stelle": "im Zeichenzelt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_hefte_rezept",
+          "stelle": "letzte Seite",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf der letzten Seite steht, was wirklich an der Wand steht: „Nimm drei Zwiebeln.“ Darauf angesprochen gibt Clara zu: Es ist ein Rezept für Brot. Den Fluch hat sie erfunden.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_brot",
+          "widerlegt": [
+            "luege_clara_fluch"
+          ]
+        },
+        {
+          "id": "spur_hefte_zettel",
+          "stelle": "zwischen den Heften",
+          "entstehtWenn": {
+            "pfade": [
+              "clara"
+            ]
+          },
+          "zeigt": "Zwischen den Heften steckt ein Zettel des Professors an den Verlag: „Titelblatt: Name streichen. Winterfeld sagt nichts dazu.“",
+          "harmlos": "Zwischen den Heften steckt eine gepresste Blume, die erste und einzige aus diesem Tal.",
+          "rolle": {
+            "clara": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grauer_kasten",
+      "name": "Grauer Kasten unter einem Tuch",
+      "beschreibung": "Ein Kasten aus Blech, so groß wie ein Schrank. Er brummt leise, und das Tuch darüber ist kalt.",
+      "lage": {
+        "einrichtung": "grauer_kasten",
+        "ort": "am_grauen_kasten",
+        "stelle": "im Generatorzelt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_kasten_eis",
+          "stelle": "im Kasten",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Im Kasten ist eine Eismaschine, noch halb voll mit Dattel-Eis. Darauf angesprochen gibt Konrad zu: Er macht jede Nacht Eis mit dem knappen Benzin des Lagers.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_eis",
+          "widerlegt": [
+            "luege_konrad_kasten"
+          ]
+        },
+        {
+          "id": "spur_kasten_bericht",
+          "stelle": "Falte im Tuch",
+          "entstehtWenn": {
+            "pfade": [
+              "konrad"
+            ]
+          },
+          "zeigt": "In einer Falte im Tuch steckt der Bericht über den eingestürzten Südschacht. Ganz unten steht: „Schuld: Eisenmann“. Dahinter ist das Papier abgerissen.",
+          "harmlos": "In einer Falte im Tuch steckt eine Liste mit Eissorten. „Linse“ ist durchgestrichen.",
+          "rolle": {
+            "konrad": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "koffer_adelheid",
+      "name": "Adelheids Koffer",
+      "beschreibung": "Vierzehn Koffer mit goldenen Buchstaben. Die Hälfte davon klingt beim Klopfen sehr leer.",
+      "lage": {
+        "einrichtung": "koffer_3",
+        "ort": "an_den_koffern",
+        "stelle": "im Salonzelt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_koffer_knoepfe",
+          "stelle": "der oberste Koffer",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Im Koffer sind Zeitungspapier, tausend Knöpfe und ein Schild: „Kuntze, Knöpfe aller Art, Wuppertal“. Darauf angesprochen gibt Adelheid zu: Sie ist keine Baronin.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_titel",
+          "widerlegt": [
+            "luege_adelheid_koffer"
+          ]
+        },
+        {
+          "id": "spur_koffer_telegramm",
+          "stelle": "Innenseite des Deckels",
+          "entstehtWenn": {
+            "pfade": [
+              "adelheid"
+            ]
+          },
+          "zeigt": "Im Deckel klebt die Kopie eines Telegramms vom Professor an seine Bank. Die Schrift ist verwischt. Lesen kann man nur: „Frau von Stetten … alles … Sie merkt nichts.“",
+          "harmlos": "Im Deckel klebt ein Bild von einem kleinen Laden. Davor steht Adelheid und winkt.",
+          "rolle": {
+            "adelheid": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kartenroehren",
+      "name": "Ständer mit Kartenröhren",
+      "beschreibung": "Zwölf lange Röhren aus Pappe, jede mit einer Zeichnung darin. Eine davon steht falsch herum.",
+      "lage": {
+        "einrichtung": "kartenroehren",
+        "ort": "an_den_kartenroehren",
+        "stelle": "im Zeichenzelt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_roehre_dose",
+          "stelle": "die Röhre, die falsch herum steht",
+          "entstehtWenn": {
+            "pfade": [
+              "clara"
+            ]
+          },
+          "zeigt": "In der Röhre, die falsch herum steht, steckt die rote Teedose. Darum herum ist der Nordflügel gewickelt.",
+          "harmlos": "In der Röhre, die falsch herum steht, steckt eine Zeichnung von Herrn Doktor, dem Kamel. Er trägt darauf eine Brille.",
+          "rolle": {
+            "clara": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ersatzteilkiste",
+      "name": "Kiste mit der Aufschrift „Ersatzteile“",
+      "beschreibung": "Eine Holzkiste, so schwer wie ein Klavier. Nur Konrad weiß, was darin ist, und auch er rät manchmal.",
+      "lage": {
+        "einrichtung": "ersatzteilkiste",
+        "ort": "an_der_ersatzteilkiste",
+        "stelle": "im Magazin"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_ersatzteile_dose",
+          "stelle": "unter den Zahnrädern",
+          "entstehtWenn": {
+            "pfade": [
+              "konrad"
+            ]
+          },
+          "zeigt": "Unter den Zahnrädern liegt die rote Teedose. Sie ist sorgfältig in einen Putzlappen gewickelt.",
+          "harmlos": "Unter den Zahnrädern liegen noch mehr Zahnräder. Und ein Butterbrot aus dem Januar.",
+          "rolle": {
+            "konrad": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "krugregal",
+      "name": "Regal mit Krügen",
+      "beschreibung": "Zehn alte Krüge in einer Reihe, jeder mit einer Nummer. Die Nummer vier riecht nach Frühstück.",
+      "lage": {
+        "einrichtung": "krugregal",
+        "ort": "am_krugregal",
+        "stelle": "im Magazin"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_krug_dose",
+          "stelle": "Krug Nummer sieben",
+          "entstehtWenn": {
+            "pfade": [
+              "idris"
+            ]
+          },
+          "zeigt": "Im Krug mit der Nummer sieben steckt die rote Teedose, sicher verpackt in Stroh.",
+          "harmlos": "Im Krug mit der Nummer sieben ist nichts als sehr alte Luft.",
+          "rolle": {
+            "idris": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hutschachtel",
+      "name": "Adelheids Hutschachtel",
+      "beschreibung": "Eine runde Schachtel mit Rosenmuster. Sie ist mit drei Knoten zugebunden.",
+      "lage": {
+        "einrichtung": "hutschachtel",
+        "ort": "an_der_hutschachtel",
+        "stelle": "im Salonzelt"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_schachtel_dose",
+          "stelle": "unter dem Seidenpapier",
+          "entstehtWenn": {
+            "pfade": [
+              "adelheid"
+            ]
+          },
+          "zeigt": "Unter dem Seidenpapier liegt kein Hut, denn den hat ein Kamel gefressen. Dort liegt die rote Teedose.",
+          "harmlos": "Unter dem Seidenpapier liegt eine halbe Schleife mit Bissspuren. Adelheid wollte wenigstens die behalten.",
+          "rolle": {
+            "adelheid": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teedose",
+      "name": "Die rote Teedose",
+      "beschreibung": "Eine rote Blechdose mit einem goldenen Kamel auf dem Deckel. Der Professor trug sie immer bei sich. Seit dem Sturm ist sie verschwunden.",
+      "lage": {
+        "versteckt": true
+      },
+      "sichtbar": false,
+      "versteckJePfad": {
+        "clara": {
+          "einrichtung": "kartenroehren",
+          "ort": "an_den_kartenroehren",
+          "stelle": "in einer Kartenröhre im Zeichenzelt"
+        },
+        "konrad": {
+          "einrichtung": "ersatzteilkiste",
+          "ort": "an_der_ersatzteilkiste",
+          "stelle": "in der Kiste mit den Ersatzteilen im Magazin"
+        },
+        "idris": {
+          "einrichtung": "krugregal",
+          "ort": "am_krugregal",
+          "stelle": "in einem Krug im Magazin"
+        },
+        "adelheid": {
+          "einrichtung": "hutschachtel",
+          "ort": "an_der_hutschachtel",
+          "stelle": "in der Hutschachtel im Salonzelt"
+        }
+      }
+    },
+    {
+      "id": "silberhammer",
+      "name": "Silberhammer",
+      "beschreibung": "Ein kleiner Hammer aus Silber, extra für die große Öffnung gemacht. Er ist schwerer, als er aussieht.",
+      "lage": {
+        "einrichtung": "werkzeugkorb",
+        "ort": "am_werkzeugkorb",
+        "stelle": "in der Vorkammer, zwischen den Pinseln"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_hammer_griff",
+          "stelle": "Griff",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Der Silberhammer ist sauber abgewischt und steckt ordentlich zwischen den Pinseln. Er gehört aber auf sein Samtkissen, und das lag offen auf der langen Tafel.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blechdosendraht",
+      "name": "Draht mit Blechdosen",
+      "beschreibung": "Rund um das Lager hängt ein Draht mit hundert leeren Blechdosen. Der Professor hat ihn um neun selbst eingehängt.",
+      "lage": {
+        "einrichtung": "lagertor",
+        "ort": "am_drahttor",
+        "stelle": "am Lagertor"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_draht_knoten",
+          "stelle": "Haken am Tor",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Am Haken klebt noch das Papierband des Professors, mit seiner Unterschrift und der Uhrzeit. Es ist nicht gerissen. Seit neun Uhr kam hier niemand herein. Der Täter ist einer von uns.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skizzenbuch_clara",
+      "name": "Claras Skizzenbuch",
+      "beschreibung": "Ein kleines Buch voller Bleistiftbilder. Sogar der Brunnen sieht darin freundlich aus.",
+      "lage": {
+        "traeger": "clara",
+        "stelle": "in Claras Kitteltasche"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_skizzenbuch",
+          "stelle": "letzte Seite",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf der letzten Seite steht achtzehnmal derselbe Satz: „Es ist auch mein Buch!“ Er wird jedes Mal größer. Daneben ist der Professor gezeichnet, mit Eselsohren.",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "clara"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scheckheft_adelheid",
+      "name": "Adelheids Scheckheft",
+      "beschreibung": "Ein schmales Heft in einer Hülle aus Samt. Es ist fast leer.",
+      "lage": {
+        "traeger": "adelheid",
+        "stelle": "in Adelheids großem Beutel"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_scheckheft",
+          "stelle": "letzter Abschnitt",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf dem letzten Abschnitt steht in der Schrift des Professors: „Nur noch einmal, liebe Baronin!“ Der Satz steht auf neun Abschnitten. Beim neunten hat Adelheid das Papier zerknüllt und wieder glatt gestrichen.",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "adelheid"
+          ]
+        }
+      ]
+    }
+  ]
+}

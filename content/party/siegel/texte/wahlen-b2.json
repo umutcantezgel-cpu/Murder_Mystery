@@ -1,0 +1,67 @@
+{
+  "settingId": "siegel",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der Zeugen.",
+  "eintraege": [
+    {
+      "id": "gw_nadia_1",
+      "a": "Ich gestehe dem Kommissar, dass meine Listen auch eine Rückseite haben. Danach glaubt er mir hoffentlich den Rest.",
+      "b": "Ich schweige. Amtliche Listen haben nur eine Seite, und damit Schluss."
+    },
+    {
+      "id": "gw_nadia_2",
+      "a": "Ich sage dem Kommissar, welcher Reisepass mich heute gewundert hat. Damit bringe ich Adelheid in eine schwierige Lage.",
+      "b": "Adelheid hat mir einen Knopf angenäht und nichts gefragt. Ich halte zu ihr und frage auch nichts."
+    },
+    {
+      "id": "gw_nadia_3",
+      "a": "Ich gebe zu: Auf den Rückseiten küsst ein Kapitän eine Archäologin. Kapitel neun ist das beste.",
+      "b": "Ich stempele weiter und sage nichts. Der Stempel ist laut genug."
+    },
+    {
+      "id": "gw_pip_1",
+      "a": "Ich gestehe dem Kommissar, dass Haferbrei sehr gut klebt. Mehr sage ich nicht.",
+      "b": "Ich sage nichts und stolpere vorsichtshalber aus dem Zelt."
+    },
+    {
+      "id": "gw_pip_2",
+      "a": "Ich sage dem Kommissar, was ich im Sturm an der Zeltwand gesehen habe. Damit bringe ich Idris in eine schwierige Lage.",
+      "b": "Idris hat mir am ersten Tag Wasser gebracht. Ich halte zu ihm und schaue auf meine Scherben."
+    },
+    {
+      "id": "gw_pip_3",
+      "a": "Ich gebe zu: Der Krug Nummer vier bestand gestern noch aus elf Teilen. Heute ist er wieder einer.",
+      "b": "Ich schweige und halte beide Hände hinter dem Rücken. Da können sie nichts umwerfen."
+    },
+    {
+      "id": "gw_harriet_1",
+      "a": "Ich gestehe dem Kommissar, dass London manchmal schneller ist als die Wirklichkeit.",
+      "b": "Ich schweige. Das ist für mich sehr ungewohnt, und man sieht es mir an."
+    },
+    {
+      "id": "gw_harriet_2",
+      "a": "Ich sage dem Kommissar, was ich im Sturm von gegenüber gehört habe. Damit bringe ich Clara in eine schwierige Lage.",
+      "b": "Clara hat mir ihr Vertrauen geschenkt, nicht ihre Geschichte. Ich halte zu ihr und klappe den Block zu."
+    },
+    {
+      "id": "gw_harriet_3",
+      "a": "Ich gebe zu: Der Artikel ist seit drei Tagen gedruckt. Die Krone habe ich mir ausgedacht, und zwar in Gold.",
+      "b": "Ich wechsle das Thema. Hat jemand das Kamel gesehen?"
+    },
+    {
+      "id": "gw_yusuf_1",
+      "a": "Ich gestehe dem Kommissar, dass es nachts nicht nur rauscht. Dann muss er mir zuhören.",
+      "b": "Ich setze den Kopfhörer auf und schweige. Es könnte ja jemand funken."
+    },
+    {
+      "id": "gw_yusuf_2",
+      "a": "Ich sage dem Kommissar, wie lange meine Funklampe im Sturm gebrannt hat. Damit bringe ich Konrad in eine schwierige Lage.",
+      "b": "Konrad hat mir den besten Lautsprecher der Wüste gebaut. Ich halte zu ihm und spreche nur über das Wetter."
+    },
+    {
+      "id": "gw_yusuf_3",
+      "a": "Ich gebe zu: Nachts höre ich Tanzmusik, und zwar im Dienst. Am besten sind die Trompeten.",
+      "b": "Ich tippe mit dem Fuß im Takt und schweige. Wer Ohren hat, versteht das."
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 5 bis 8.",
+  "eintraege": [
+    {
+      "rolle": "hilde",
+      "wer": "Du bist Hilde Morgenstern, einundachtzig Jahre alt und das älteste Mitglied. Du trägst eine fliederfarbene Kittelschürze, Wollsocken im August und eine sehr dicke Brille. In deiner Tasche sind Bonbons für alle. Du hörst schlecht, wenn du willst, und sehr gut, wenn du sollst.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_hilde_suppe"
+        },
+        {
+          "ref": "beobachtung:b_hilde_regal"
+        },
+        {
+          "ref": "beobachtung:b_hilde_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_hilde_ruhe_ruhig"
+        },
+        {
+          "ref": "beobachtung:b_hilde_ruhe_allein"
+        },
+        {
+          "ref": "beobachtung:b_hilde_telefon"
+        },
+        {
+          "ref": "beobachtung:b_hilde_kuehltasche"
+        },
+        {
+          "ref": "nebendelikt:nd_minka"
+        },
+        {
+          "ref": "luege:luege_hilde_minka"
+        },
+        {
+          "text": "Du schweigst, weil Hannes dir jeden Tag etwas Warmes kocht und immer sagt, er habe sich nur verrechnet."
+        }
+      ],
+      "ziel": "Minka soll weiter eine Katze sein.",
+      "besetzung": "Jede Person kann Hilde spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "tarek",
+      "wer": "Du bist Tarek Haddad, Musikstudent aus Dortmund und Imker. Du trägst ein honigfarbenes Leinenhemd, und auf deinem Rücken hängt ein Imkerhut mit Netz. Du bewegst dich langsam, denn Bienen mögen keine Hektik. Abends spielst du ihnen auf der Geige vor.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_tarek_matte"
+        },
+        {
+          "ref": "beobachtung:b_tarek_vorhang"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_tarek_ruhe_frueh"
+        },
+        {
+          "ref": "beobachtung:b_tarek_ruhe_spaet"
+        },
+        {
+          "ref": "beobachtung:b_tarek_ruhe_seife"
+        },
+        {
+          "ref": "beobachtung:b_tarek_wohnen"
+        },
+        {
+          "ref": "nebendelikt:nd_volk"
+        },
+        {
+          "ref": "luege:luege_tarek_volk"
+        },
+        {
+          "text": "Du schweigst, weil Rüdiger dein Freund ist. Und weil er nie nachzählt."
+        }
+      ],
+      "ziel": "Niemand soll die Bienenkästen zählen.",
+      "besetzung": "Jede Person kann Tarek spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "walter",
+      "wer": "Du bist Walter Linde, Briefträger im Ruhestand, wobei du von Ruhe nicht viel hältst. Du trägst ein heckengrünes Polohemd und deine alte Posttasche. Deine Hecke ist die geradeste der Anlage. Wenn jemand sie anfassen will, wechselst du schnell das Thema.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_walter_bank"
+        },
+        {
+          "ref": "beobachtung:b_walter_rosen"
+        },
+        {
+          "ref": "beobachtung:b_walter_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_walter_ruhe_frueh"
+        },
+        {
+          "ref": "beobachtung:b_walter_ruhe_spaet"
+        },
+        {
+          "ref": "beobachtung:b_walter_anhaenger"
+        },
+        {
+          "ref": "nebendelikt:nd_hecke"
+        },
+        {
+          "ref": "luege:luege_walter_hecke"
+        },
+        {
+          "text": "Du schweigst, weil du Gisela dein Wort gegeben hast."
+        }
+      ],
+      "ziel": "Giselas Geheimnis soll ein Geheimnis bleiben.",
+      "besetzung": "Jede Person kann Walter spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "swantje",
+      "wer": "Du bist Swantje Federsen, Schriftführerin. Du trägst ein tintenblaues Kleid, Turnschuhe und drei Kugelschreiber im Haar. Du schreibst jedes Protokoll und streichst die lustigen Stellen wieder heraus. Meistens jedenfalls. Du kennst den Unterschied zwischen einer Nachricht und einem Gerücht: etwa zwei Tage.",
+      "weiss": [
+        {
+          "ref": "beobachtung:b_swantje_kasse"
+        },
+        {
+          "ref": "beobachtung:b_swantje_zacken"
+        },
+        {
+          "ref": "beobachtung:b_swantje_plane"
+        },
+        {
+          "ref": "beobachtung:b_swantje_danach"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "beobachtung:b_swantje_ruhe_frueh"
+        },
+        {
+          "ref": "beobachtung:b_swantje_ruhe_spaet"
+        },
+        {
+          "ref": "beobachtung:b_swantje_becken"
+        },
+        {
+          "ref": "nebendelikt:nd_blattlaus"
+        },
+        {
+          "ref": "luege:luege_swantje_blattlaus"
+        },
+        {
+          "text": "Du schweigst, weil Jutta dir den Garten besorgt hat. Und weil du sonst erklären müsstest, woher du alles weißt."
+        }
+      ],
+      "ziel": "Niemand soll erfahren, dass du die „Blattlaus“ schreibst.",
+      "besetzung": "Jede Person kann Swantje spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

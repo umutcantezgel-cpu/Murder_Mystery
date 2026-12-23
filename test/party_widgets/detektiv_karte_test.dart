@@ -36,8 +36,8 @@ Future<void> _zeige(WidgetTester t, Widget kind, {Size groesse = const Size(390,
   await t.pump();
 }
 
-PartySitzung _sitzung(String akte, {String detektiv = 'w'}) {
-  final d = klassenDaten(akte);
+PartySitzung _sitzung(String akte, {String detektiv = 'w', bool ohneKlassen = false}) {
+  final d = klassenDaten(akte, ohneKlassen);
   final s = PartySitzung(d);
   s.einrichten(rollen: 4, detektiv: detektiv, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
   return s;
@@ -62,8 +62,8 @@ void main() {
     });
   }
 
-  testWidgets('Akte ohne Klassen (Gewölbe): keine Fähigkeit auf der Karte, nur die Belohnung', (t) async {
-    final s = _sitzung('gewoelbe');
+  testWidgets('Akte ohne den Zusatz klassen: keine Fähigkeit auf der Karte, nur die Belohnung', (t) async {
+    final s = _sitzung('gewoelbe', ohneKlassen: true);
     await _zeige(t, SingleChildScrollView(child: DetektivKarte(sitzung: s, klasse: 'forensic')));
     expect(find.text(_l.detektiv_karte_auftrag_2(3, 9), skipOffstage: false), findsOneWidget);
     expect(find.text(_l.className('forensic'), skipOffstage: false), findsOneWidget);
@@ -74,7 +74,7 @@ void main() {
 
   // R17: Was Spieler auf dem Handy lesen, ist eine Karte mit höchstens drei
   // Stichpunkten zu je höchstens acht Wörtern; die Prosa des Kanons bleibt dem Druck.
-  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+  for (final akte in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
     testWidgets('$akte: Kartenformat R17, keine Prosa aus dem Druck', (t) async {
       final s = _sitzung(akte);
       final kanonProsa = [

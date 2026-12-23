@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -8,6 +9,9 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
 import '../session/game_session.dart';
+import 'detektiv_look.dart';
+import 'scene/ding_oeffnung.dart';
+import 'schleichen.dart';
 import 'szenen_erweiterung.dart';
 
 /// Gemeinsame Grundlage der Szenen auf der Karte einer Partyakte (M1.5).
@@ -19,14 +23,13 @@ import 'szenen_erweiterung.dart';
 /// Wahl und Zug liest sie nur aus der
 /// [KartenQuelle]. Geführte Wege, Vorschläge, Gespräche und die Rückblende
 /// gehören den Unterklassen (am Tisch: `PartyKartenSession`).
-abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse {
+abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge, SzenenSchleichen {
   WeltSzene(this.daten, this.quelle, {this.klasse}) {
     final kanon = daten.kanon;
     final d = kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
     final ort = kanon.graph.orte[d['ermittlungsOrt'] as String]!;
     detektivX = ort.x;
     detektivY = ort.y;
-    _aussehen = LookDef.fromJson(renderLook(d));
     _offeneTueren = {
       for (final t in kanon.graph.tueren.values)
         if (t.zustand == 'offen') ...[(t.von, t.nach), (t.nach, t.von)],
@@ -42,7 +45,11 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
   /// oder in Akten ohne die Fähigkeit `klassen`: dann bleibt alles wie bisher.
   final SzenenKlasse? klasse;
 
-  late final LookDef _aussehen;
+  /// Detektivin (`w`) oder Detektiv (`m`) an diesem Abend; `null` ohne Abend.
+  String? get detektivGeschlecht => null;
+
+  late final LookDef _aussehen =
+      detektivLook(daten.kanon.figur((daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!, detektivGeschlecht);
   late final Set<(String, String)> _offeneTueren;
   final _world = ValueNotifier<WorldSnapshot?>(null);
   final _case = ValueNotifier<CaseView?>(null);
@@ -132,14 +139,22 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     vorDemZeigen();
     final hotspots = <String, String>{};
     final ziele = <Offset>[];
+    final wahl = <String, ZielArt>{};
+    _merkeAusgang();
+    _durchsucht = const {};
     if (zeigtErmittlung && mitKellerFall) {
       final z = kartenZustand;
+      _durchsucht = {for (final h in z.erledigt) ?_dingBei(h)};
       for (final h in z.erledigt) {
         hotspots[h] = HotspotState.searched;
       }
       if (quelle.laufendeEntscheidung != null) {
         for (final h in z.offen.keys) { hotspots[h] = HotspotState.open; }
         if (quelle.zug == null) {
+          wahl.addAll(z.offen);
+          for (final a in z.ansprechbar.entries) {
+            if (daten.npcKennung[a.key] case final id?) wahl[id] = a.value;
+          }
           // Die Ziele der laufenden Entscheidung bleiben im Bild.
           for (final h in z.offen.keys) {
             if (daten.szenario.hotspotById[h] case final d?) ziele.add(Offset(d.x + 0.5, d.y + 0.5));
@@ -160,6 +175,7 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     }
     hotspots.addAll(zusatzHotspots);
     _kameraZiele = ziele;
+    _wahl = wahl;
     _case.value = CaseView(
       version: ++_version,
       roomCode: 'PARTY',
@@ -193,6 +209,57 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     zeigeWelt();
   }
 
+  // ---------------------------------------------------------------------------
+  // SzenenWahl: was zur Wahl steht und wie die letzte Handlung ausging
+
+  Map<String, ZielArt> _wahl = const {};
+  RundenZug? _letzterZug;
+  SzenenAusgang? _ausgang;
+
+  @override
+  Map<String, ZielArt> get wahl => _wahl;
+
+  @override
+  String? get vorgemerkt => kennungVon(vorgemerkteOption);
+
+  /// Vorgeschlagene, noch nicht bestätigte Option der laufenden Entscheidung.
+  @protected
+  String? get vorgemerkteOption => null;
+
+  /// Kennung im Renderer (Figur oder Hotspot) zum Ziel der Option [option].
+  String? kennungVon(String? option) {
+    final ziel = daten.karte.ziele[option];
+    if (ziel == null) return null;
+    return ziel.person == null ? ziel.hotspot : daten.npcKennung[ziel.person];
+  }
+
+  @override
+  SzenenAusgang? get ausgang => _ausgang;
+
+  /// Ein Fund zählt, wenn seine Karte gelesen ist; Pech, wenn der Tisch
+  /// weitermacht. Vorher liegt die Karte vor der Szene.
+  void _merkeAusgang() {
+    final alt = _letzterZug, neu = quelle.zug;
+    _letzterZug = neu;
+    if (alt == null || !zeigtErmittlung || !mitKellerFall) return;
+    final gelungen = alt.phase == RundenZugPhase.fund && alt.aktion != neu?.aktion;
+    final pech = alt.phase == RundenZugPhase.tischruf && neu?.phase == RundenZugPhase.aktion;
+    if (!gelungen && !pech) return;
+    final ziel = daten.karte.ziele[alt.option];
+    Offset? ort;
+    if (ziel?.person case final person?) {
+      for (final f in daten.karte.figuren) {
+        if (f.id == person) ort = Offset(f.x, f.y);
+      }
+    } else if (ziel != null) {
+      ort = Offset(ziel.x! + 0.5, ziel.y! + 0.5);
+    } else if (alt.istAbstecher) {
+      ort = laufZiel;
+    }
+    if (ort == null) return;
+    _ausgang = (nummer: (_ausgang?.nummer ?? 0) + 1, ort: ort, person: ziel?.person != null, gelungen: gelungen);
+  }
+
   /// Figuren der Szene und wer von ihnen gerade geht. Vorgabe: alle Personen
   /// an ihren Ermittlungsorten, niemand geht.
   @protected
@@ -209,7 +276,17 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     if (_entsorgt) return;
     _t += 100;
     final figuren = figurenAnsicht();
-    final npcs = _nebeneinander(figuren.npcs, gehend: figuren.gehend);
+    // Wer belauscht oder verfolgt wird, steht, wo der Gang ihn hinstellt.
+    final heimlich = {for (final f in _schleichen?.figuren ?? const <SchleichFigur>[]) f.id: f};
+    final npcs = _nebeneinander(
+      heimlich.isEmpty
+          ? figuren.npcs
+          : [
+              for (final n in figuren.npcs)
+                if (heimlich[n.id] case final f?) NpcView(id: n.id, x: f.x, y: f.y, alive: n.alive) else n,
+            ],
+      gehend: {...figuren.gehend, ...heimlich.keys},
+    );
     _world.value = WorldSnapshot(
       t: _t,
       phase: Phase.investigation,
@@ -287,6 +364,69 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
   }
 
   // ---------------------------------------------------------------------------
+  // SzenenDinge: Was durchsucht wurde, bleibt offen stehen
+
+  final Map<String, (int, int)?> _dingAmOrt = {};
+  Set<(int, int)> _durchsucht = const {};
+
+  /// Kachel des Möbels, das man an einem Suchort öffnet: das am Ort selbst,
+  /// sonst eins direkt daneben, am liebsten das, nach dem der Ort heißt.
+  (int, int)? _dingBei(String hotspot) => _dingAmOrt.putIfAbsent(hotspot, () {
+        final h = daten.szenario.hotspotById[hotspot];
+        if (h == null) return null;
+        PropDef? besser;
+        var wert = 0;
+        for (final p in daten.szenario.map.props) {
+          final weit = (p.x - h.x).abs() + (p.y - h.y).abs();
+          if (weit > 1 || !DingOeffnung.kann(p)) continue;
+          final w = (weit == 0 ? 4 : 1) + (hotspot.contains(p.gestalt ?? '-') ? 2 : 0);
+          if (w > wert) {
+            wert = w;
+            besser = p;
+          }
+        }
+        return besser == null ? null : (besser.x, besser.y);
+      });
+
+  @override
+  Map<(int, int), DingStand> get dinge {
+    if (_entsorgt || !zeigtErmittlung || !mitKellerFall) return const {};
+    final aus = {for (final d in _durchsucht) d: DingStand.offen};
+    // Beim Suchen geht es auf, sobald der Detektiv davor steht.
+    final ich = this;
+    if (ich is GefuehrteSzene && (ich as GefuehrteSzene).figurenPose == SzenenPose.suchen) {
+      final ziel = daten.karte.ziele[quelle.zug?.option];
+      if (ziel != null && ziel.person == null) {
+        if (_dingBei(ziel.hotspot) case final d?) aus[d] = DingStand.offen;
+      }
+    }
+    return aus;
+  }
+
+  @override
+  ({String name, String aktion})? dingAktion(int x, int y) => null;
+
+  @override
+  void benutzeDing(int x, int y) {}
+
+  // ---------------------------------------------------------------------------
+  // SzenenSchleichen: belauschen und folgen
+
+  Schleichen? _schleichen;
+
+  @override
+  Schleichen? get schleichen => _schleichen;
+
+  /// Beginnt einen heimlichen Gang ([Belauschen], [Verfolgen] auf dem
+  /// [raster] der Szene) oder nimmt ihn mit `null` weg. Alle Beteiligten müssen
+  /// in [figurenAnsicht] stehen; danach gelten wieder deren Plätze.
+  void schleiche(Schleichen? gang) {
+    if (_entsorgt) return;
+    _schleichen = gang;
+    zeigeWelt();
+  }
+
+  // ---------------------------------------------------------------------------
   // GameSession
 
   @override
@@ -347,6 +487,33 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
   }
 
   // ---------------------------------------------------------------------------
+  // SzenenWegzeichen: offene Abstecher tragen ein leises Auge
+
+  /// Ein offener Abstecher ist in der Szene angetippt (Kennung des Orts).
+  void Function(String id)? onAbstecher;
+
+  @override
+  List<Wegzeichen> get wegzeichen {
+    if (!zeigtErmittlung || !mitKellerFall || _entsorgt || quelle.zug != null || vorgemerkteOption != null || quelle.phase != PartyPhase.entscheidungen) return const [];
+    final orte = daten.kanon.graph.orte;
+    return [
+      for (final a in quelle.abstecherOffen)
+        if (orte[a.ort] case final o?) Wegzeichen(a.id, o.x, o.y, Handlungsbild.umsehen, wichtig: false),
+    ];
+  }
+
+  @override
+  bool wegzeichenGewaehlt(String id) {
+    final melde = onAbstecher;
+    if (melde == null) return false;
+    melde(id);
+    return true;
+  }
+
+  @override
+  List<Offset> get laufWeg => const [];
+
+  // ---------------------------------------------------------------------------
   // SzenenKlasse: nur in der Ermittlung, sonst die neutralen Werte
 
   SzenenKlasse? get _klasse => zeigtErmittlung && !_entsorgt ? klasse : null;
@@ -380,14 +547,27 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
         for (final (x, y) in daten.karte.dekoKerzen) SzenenLichtpunkt(x, y, z: 0.9, radius: 1.5, farbe: _warm, flackern: bewegungReduziert ? 0 : 0.45),
       ];
 
-  /// Licht der Ermittlung: Deko-Kerzen und die Lichtquellen, die nach der Tat
-  /// noch brennen.
+  /// Gedämpftes Raumlicht in den Räumen, deren Lampen laut Raumplan später in
+  /// der Nacht (wieder) brennen: warm in der Mitte, dämmrig in den Ecken.
+  late final List<SzenenLichtpunkt> _raumlicht = () {
+    final g = daten.kanon.graph;
+    final nachts = Uhrzeit.parse('03:00');
+    return [
+      for (final id in {for (final l in g.lichtquellen.values) if (l.traeger == null && l.brennt(nachts)) ...l.raeume})
+        if (g.raeume[id] case final r?)
+          SzenenLichtpunkt(r.x + r.b / 2, r.y + r.l / 2, z: 2.2, radius: math.max(3, math.max(r.b, r.l) * 0.66), farbe: const Color(0xFF4B3925)),
+    ];
+  }();
+
+  /// Licht der Ermittlung: Raumlicht, Deko-Kerzen und die Lichtquellen, die
+  /// nach der Tat noch brennen.
   @override
   SzenenLicht? get licht {
     final g = daten.kanon.graph;
     return SzenenLicht(
       dunkel: 0.58,
       punkte: [
+        ..._raumlicht,
         ...dekoKerzen,
         for (final id in daten.karte.ermittlungsLichter)
           if (g.lichtquellen[id] case final l?)

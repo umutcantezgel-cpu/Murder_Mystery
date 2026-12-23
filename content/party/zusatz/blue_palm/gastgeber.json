@@ -1,0 +1,78 @@
+{
+ "format": "gastgeber/1",
+ "akte": "blue_palm",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Florida, Neonlicht und ein Sturm, der näher kommt. Hier ist alles ein bisschen zu bunt, und so soll es sein.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Pancakes rund um die Uhr",
+     "text": "Im Blue Palm gibt es sie auch mitten in der Nacht. Stapelt sie hoch und stellt Sirup, Obst und Butter daneben."
+    },
+    {
+     "name": "Kleine Burger",
+     "text": "Macht sie so klein, dass eine Hand reicht. Die andere hält die Rolle."
+    },
+    {
+     "name": "Limettenkuchen",
+     "text": "Der Boden ist aus Keksen, die Creme aus Frischkäse und Limette. Er kommt kalt auf den Tisch und schmeckt nach Urlaub."
+    },
+    {
+     "name": "Sonnenuntergang im Glas",
+     "text": "Füllt ein Glas mit Orangensaft und lasst langsam roten Sirup hineinlaufen. Ein Schirmchen macht das Getränk amtlich."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Neon",
+     "text": "Eine bunte Lichterkette reicht. Wer hat, stellt eine Lampe auf Pink und eine auf Türkis."
+    },
+    {
+     "name": "Die eine Palme",
+     "text": "Rollt braunes Papier zu einem Stamm und schneidet grüne Blätter aus. Eine genügt, mehr hat das Motel auch nicht."
+    },
+    {
+     "name": "Zimmernummern",
+     "text": "Hängt an jede Tür in der Wohnung eine Nummer. Nur Zimmer sieben bleibt heute lieber zu."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Achtzigerjahre",
+     "text": "Grelle Farben, große Ohrringe, Hemden mit Palmen und sehr viel Haarspray. Zu viel gibt es hier nicht."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Radio und Regen",
+     "text": "Lieder aus den Achtzigern laufen, bis in der Geschichte der Strom flackert. Danach passt nur noch Regen."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Pizza und bunte Hemden",
+     "text": "Bestellt Pizza und zieht etwas Buntes an. Im Motel kocht auch niemand selbst."
+    }
+   ]
+  }
+ ],
+ "einladung": {
+  "name": "Postkarte",
+  "text": "Viele Grüße von der Golfküste! Der Pool leuchtet blau, das Schild leuchtet rosa, und der Kuchen im Diner ist besser als sein Ruf. Im Radio reden sie von einem Sturm. Hier glaubt noch keiner so recht daran.",
+  "satz": "Es ist noch ein Zimmer frei."
+ }
+}

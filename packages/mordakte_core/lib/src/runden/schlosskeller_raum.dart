@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import '../party/ablauf.dart';
 import '../party/befragung.dart';
 import '../party/einstimmung.dart';
+import '../party/erzaehler.dart' show resuemeeOhneHilfe;
 import '../party/entscheidungen.dart';
 import '../party/erzaehler_paket.dart';
 import '../party/fall_code.dart';
@@ -30,6 +31,7 @@ import 'raum/rundgang_modul.dart';
 import 'raum/sichtfelder.dart';
 import 'raum/sitze_modul.dart';
 import 'raum/streifzug_modul.dart';
+import 'raum/zettel_modul.dart';
 import 'raum/uhr_modul.dart';
 import 'runden_uhr.dart' show RundenUhr, abendZeitFeld;
 import 'sitze.dart';
@@ -127,15 +129,19 @@ class SchlosskellerRaum implements AbendRaum {
     this.akte = 'schlosskeller',
     this.festerGastgeber = false,
     this.gastgeberSitz = Sitz.detektiv,
+    this.detektiv = 'm',
     KartenKatalog? katalog,
     List<AbstecherOrt> abstecher = const [],
     this.rundenMinuten = 30,
     this.diaAnzahl = 0,
     this.fassung = Abendfassung.kurz,
+    this.sprache = 'de',
     Erkundung? erkundung,
     VorspielMorgen? rundgang,
     this.einstimmung,
     this.einfluss,
+    this.kombinieren = false,
+    this.zettel = false,
     List<RaumModul> module = const [],
   }) : _module = List.unmodifiable(() {
          // Einstimmung (A-063) nur, wenn eingeschaltet; das Vorspiel wartet auf sie.
@@ -153,6 +159,8 @@ class SchlosskellerRaum implements AbendRaum {
            ?einstimmungModul,
            // Vorspiel und Morgen (M7b) nur im langen Abend und nur mit Inhalt der Akte.
            if (fassung.istLang && rundgang != null) RundgangModul(rundgang, wartet: einstimmungModul?.laeuft),
+           // Zettel unter dem Tisch und Zwischenrufe, nur unter Menschen.
+           if (zettel) ZettelModul(),
            ...module,
          ];
        }()), _katalog = katalog ?? KartenKatalog(const []), _abstecher = abstecher, _kanon = kanon, _texte = texte, _fallCode = fallCode, _salz = salz,
@@ -176,6 +184,14 @@ class SchlosskellerRaum implements AbendRaum {
   /// und Entscheidungen ([UhrModul.lang]); sonst ändert sie nichts am Abend.
   final Abendfassung fassung;
 
+  /// Kürzel der Sprache, in der [Texte] und Kanon vorliegen. Dossiers, Fragen und Funde gehen fertig
+  /// an die Geräte; die Gäste stellen ihre Oberfläche darauf ein, damit nicht zwei Sprachen gemischt stehen.
+  final String sprache;
+
+  /// Detektivin (`w`) oder Detektiv (`m`), wie eingerichtet: für das Bild in der
+  /// Lobby. Ab dem Start gilt, was die Nachricht `start` sagt.
+  final String detektiv;
+
   /// Einstimmung der Akte (Vorgeschichte und Vorstellung, A-063), wenn sie
   /// eingeschaltet ist; sonst `null` und der Abend wie bisher.
   final Einstimmung? einstimmung;
@@ -183,6 +199,13 @@ class SchlosskellerRaum implements AbendRaum {
   /// Regeln der Einfluss-Schicht „Dein Moment“ (Finale §3), wenn sie
   /// eingeschaltet ist; sonst `null` und der Abend wie bisher.
   final EinflussRegeln? einfluss;
+
+  /// Zieht der Tisch die Schlüsse selbst? Dann lässt das Resümee Restverdächtige und Lage
+  /// weg ([resuemeeOhneHilfe]), und der Detektiv bekommt keine Kreuze für seinen Bogen.
+  final bool kombinieren;
+
+  /// Dürfen sich die Plätze Zettel zustecken und dazwischenrufen ([ZettelModul])? Ohne bleibt jede Ansicht bytegleich.
+  final bool zettel;
 
   /// Raumseite der Schicht (letzter Aufruf, Bots je Runde, Ansichten); `null` ohne Schicht.
   late final EinflussRaum? _moment = einfluss == null ? null : EinflussRaum(einfluss!);
@@ -758,13 +781,20 @@ class SchlosskellerRaum implements AbendRaum {
     final rolle = ich.rolle;
     final dossier = p == null || rolle == null ? null : _texte.dossier(rolle, p.spiel.pfad, p.spiel.einstellungen.rollen);
     // Vorleser-Sitz: Die Bausteine des letzten Schritts liest ein Gerät vor.
-    final fenster = p == null ? const <String>[] : [for (final b in p.spiel.bausteine.skip(_erzaehlerAb)) _texte.baustein(b)];
+    final fenster = p == null
+        ? const <String>[]
+        : [
+            for (final b in p.spiel.bausteine.skip(_erzaehlerAb))
+              if (!(kombinieren && p.phase == PartyPhase.resuemee) || resuemeeOhneHilfe(b)) _texte.baustein(b),
+          ];
     final befragungsmodell = _texte.besetzung.befragungsmodell;
     final ansicht = <String, Object?>{
       't': 'abend', 'protokoll': 1, 'version': _version,
       'spiel': akte, 'akte': akte, 'raum': raumCode, 'host': _host,
       // Nur der lange Abend trägt die Fassung; kurze Ansichten bleiben bytegleich.
       if (fassung.istLang) 'fassung': fassung.name,
+      if (sprache != 'de') 'sprache': sprache,
+      if (kombinieren) 'kombinieren': true,
       'phase': p?.phase.name ?? 'lobby', 'runde': p?.runde ?? 0,
       'wuerfelZusage': wuerfelZusage,
       // Sitz, Figur (Lobby) und Wunsch sind am Tisch öffentlich, nie ein Dossier.
@@ -780,6 +810,7 @@ class SchlosskellerRaum implements AbendRaum {
       'kannWeiter': _kannWeiter,
       // In der Lobby liegt die Rollenzahl im Raum (`besetzung`).
       if (p == null && _sitze.rollen != null) 'rollen': _sitze.rollen,
+      if ((p?.spiel.einstellungen.detektiv ?? detektiv) == 'w') 'detektivGeschlecht': 'w',
       if (p != null) ...{
         'rollen': p.spiel.einstellungen.rollen,
         'restMinuten': p.restMinuten, 'marken': p.marken,
@@ -838,6 +869,10 @@ class SchlosskellerRaum implements AbendRaum {
         if (p != null && befragungsmodell) ...{
           if (id == _erzaehler) 'erzaehlerPaket': _erzaehlerPaket(p.spiel.einstellungen.rollen, p.runde.clamp(1, Befragungsplan.runden)),
           if (id == ermittler) 'erzaehlerNotizen': _npcNotizen(p),
+        },
+        // Ermittlungsbogen: je Kernperson die Arten der Funde, wie auf den gedruckten Indizkarten.
+        if (p != null && id == ermittler && !kombinieren) 'bogen': {
+          for (final e in p.spiel.ermittlung.stand(p.spiel.sichtbareFakten()).entries) e.key: [...e.value],
         },
         if (dossier != null) ...{
           'rolle': rolle, 'gelesen': ich.gelesen,

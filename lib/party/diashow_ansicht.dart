@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../game/detektiv_look.dart';
 import '../game/game_view.dart';
+import '../game/szenen_erweiterung.dart' show SzenenUmgebung;
 import '../stil/mappe/material.dart' show PapierMaler;
 import '../stil/stil.dart';
 import 'daten.dart';
@@ -24,13 +26,25 @@ import 'dia_session.dart';
 ///   Fotoabzug am Rand (er hat keine Figur in der Szene).
 /// - Kein Text im Bild; [beschriftung] liest nur der Bildschirmleser.
 class DiashowAnsicht extends StatefulWidget {
-  const DiashowAnsicht({super.key, required this.daten, required this.nr, this.beschriftung, this.testUhr});
+  const DiashowAnsicht({super.key, required this.daten, required this.nr, this.show, this.seiten = 3 / 2, this.abzug = true, this.detektiv, this.beschriftung, this.testUhr});
 
-  /// Akte mit Diashow ([PartyDaten.diashow] gesetzt).
+  /// Die Akte; ohne [show] eine mit Diashow ([PartyDaten.diashow] gesetzt).
   final PartyDaten daten;
+
+  /// Andere Bilder als die der Einleitung (Einstimmung).
+  final Diashow? show;
+
+  /// Breite zu Höhe des Bildes.
+  final double seiten;
+
+  /// Ohne Abzug füllt die Szene den Platz, den sie bekommt (Pressefoto im Finale).
+  final bool abzug;
 
   /// Bild (ab 0).
   final int nr;
+
+  /// Detektivin (`w`) oder Detektiv (`m`) an diesem Abend.
+  final String? detektiv;
 
   /// Für den Bildschirmleser, etwa „Bild 2 von 6“.
   final String? beschriftung;
@@ -43,7 +57,7 @@ class DiashowAnsicht extends StatefulWidget {
 }
 
 class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStateMixin {
-  late final Diashow _show = widget.daten.diashow!;
+  late final Diashow _show = widget.show ?? widget.daten.diashow!;
   late final DiaSession _session = DiaSession(widget.daten, _show, nr: widget.nr, testUhr: widget.testUhr);
 
   /// Blende zwischen zwei Bildern: 0 klar, 1 schwarz.
@@ -131,7 +145,7 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
         final t = widget.testUhr != null ? (widget.testUhr!() / DiaSession.fahrtSekunden).clamp(0.0, 1.0) : _fahrt.value;
         return Transform.scale(scale: _skala(dia.kamera, _ruhig ? 0 : t), child: kind);
       },
-      child: GameView(key: const ValueKey('dia-szene'), session: _session, steuerung: false),
+      child: GameView(key: const ValueKey('dia-szene'), session: _session, steuerung: false, umgebung: SzenenUmgebung.nacht),
     );
     if (dia.stimmung == DiaStimmung.rueckblick) szene = ColorFiltered(colorFilter: _sepia, child: szene);
     final bild = ClipRect(
@@ -151,6 +165,10 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
       ),
     );
 
+    if (!widget.abzug) {
+      return Semantics(key: const ValueKey('diashow'), container: true, image: true, label: widget.beschriftung, excludeSemantics: true, child: bild);
+    }
+
     final abzug = DecoratedBox(
       decoration: const BoxDecoration(boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 16, offset: Offset(0, 8))]),
       child: CustomPaint(
@@ -158,7 +176,7 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 10, 10, 22),
           child: AspectRatio(
-            aspectRatio: 3 / 2,
+            aspectRatio: widget.seiten,
             child: DecoratedBox(
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(border: Border.all(color: Colors.black.withValues(alpha: 0.22))),
@@ -187,7 +205,7 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
                 right: 4,
                 bottom: -6,
                 child: MFotoabzug(
-                  look: LookDef.fromJson(renderLook(kanon.figur(detektiv)!)),
+                  look: detektivLook(kanon.figur(detektiv)!, widget.detektiv),
                   groesse: 64,
                   neigung: 0.09,
                   klammer: true,

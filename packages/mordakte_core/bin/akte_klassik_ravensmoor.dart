@@ -433,6 +433,8 @@ _Json _baueSetting(_Quelle q, _Json overlay) {
     'atmosphaere': overlay['atmosphaere'],
     'brandschutz': overlay['brandschutz'],
     'ton': overlay['ton'],
+    'vorgeschichte': overlay['vorgeschichte'],
+    'vorstellung': overlay['vorstellung'],
     'darstellung': {
       'palette': theme['palette'],
       'wetter': theme['weather'],

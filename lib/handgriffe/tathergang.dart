@@ -1,0 +1,500 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flame/game.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:mordakte_core/mordakte_core.dart';
+
+import '../game/mordakte_game.dart';
+import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
+import '../klang/klang.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../party/daten.dart';
+import '../stil/stil.dart';
+import '../ui/haptics.dart';
+import '../ui/widgets/portrait.dart';
+import 'handgriff.dart';
+import 'rahmen.dart';
+import 'tathergang_buehne.dart';
+import 'tathergang_spiel.dart';
+import 'zustand.dart';
+
+/// Den Tathergang nachstellen: Für jede Uhrzeit bekommt jede Figur ihren Platz
+/// im echten Raum. „Abspielen“ lässt sie gehen, bis etwas nicht stimmen kann.
+class Tathergang extends StatefulWidget {
+  const Tathergang({super.key, required this.szene, required this.daten, required this.onFertig, required this.onZurueck});
+
+  final Map<String, Object?> szene;
+  final PartyDaten daten;
+  final ValueChanged<HandgriffErgebnis> onFertig;
+  final VoidCallback onZurueck;
+
+  @override
+  State<Tathergang> createState() => _TathergangState();
+}
+
+class _TathergangState extends HandgriffZustand<Tathergang> {
+  late final TathergangSpiel _spiel = TathergangSpiel(widget.szene);
+  late final TathergangBuehne _buehne;
+  late final MordakteGame _game;
+  final Map<String, String> _platzNamen = {};
+  final Map<String, LookDef> _looks = {};
+  final Map<String, String> _namen = {};
+
+  Offset _zeiger = Offset.zero;
+  String? _zug, _platz;
+  bool _begonnen = false, _aussagen = false, _ende = false, _spielt = false;
+  Timer? _naechster;
+
+  @override
+  void initState() {
+    super.initState();
+    final g = widget.daten.kanon.graph, raster = TileGrid(widget.daten.szenario.map), plaetze = <String, Offset>{};
+    Offset frei(double x, double y) {
+      if (raster.canStand(x, y, Tuning.playerRadius)) return Offset(x, y);
+      for (var r = 1; r < 5; r++) {
+        for (var i = 0; i < 8; i++) {
+          final p = Offset(x + math.cos(i * math.pi / 4) * r * 0.5, y + math.sin(i * math.pi / 4) * r * 0.5);
+          if (raster.canStand(p.dx, p.dy, Tuning.playerRadius)) return p;
+        }
+      }
+      return Offset(x, y);
+    }
+
+    Offset? lies(Map<String, Object?> p) => switch (g.orte[p.text('ort')]) {
+      final o? => frei(o.x, o.y),
+      _ => p['x'] is num ? frei(p.zahl('x'), p.zahl('y')) : null,
+    };
+    for (final p in widget.szene.liste('plaetze')) {
+      final id = p.text('id', p.text('ort'));
+      plaetze[id] = lies(p) ?? Offset.zero;
+      _platzNamen[id] = p.text('name', g.orte[p.text('ort')]?.name ?? '');
+    }
+    Offset stelle(String feld) => switch (widget.szene[feld]) {
+      final String ort when g.orte[ort] != null => frei(g.orte[ort]!.x, g.orte[ort]!.y),
+      final Map<Object?, Object?> m => lies(m.cast()) ?? plaetze.values.first,
+      _ => plaetze.values.last,
+    };
+    _buehne = TathergangBuehne(widget.daten, plaetze: plaetze, tuer: stelle('tuer'));
+    _game = MordakteGame(session: _buehne)..umgebung = SzenenUmgebung.nacht;
+    for (final id in _spiel.figuren) {
+      final f = widget.daten.kanon.figur(id);
+      if (f == null) continue;
+      _looks[id] = LookDef.fromJson(renderLook(f));
+      _namen[id] = f['name'] as String? ?? id;
+    }
+    _zeige();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _buehne.bewegungReduziert = MediaQuery.disableAnimationsOf(context);
+    lebe();
+  }
+
+  @override
+  void dispose() {
+    _naechster?.cancel();
+    _game.dispose();
+    unawaited(_buehne.dispose());
+    _spiel.dispose();
+    super.dispose();
+  }
+
+  void _zeige() => _buehne.stelle(_spiel.moment.stellung, _spiel.moment.haltung);
+
+  // Die Kreise folgen der Kamera, darum läuft die Uhr hier immer.
+  @override
+  bool schritt(double dt) {
+    if (_spielt && !_buehne.inBewegung && _naechster == null) _naechster = Timer(const Duration(milliseconds: 900), _weiterSpielen);
+    return true;
+  }
+
+  @override
+  Offset get zeiger => _zeiger;
+
+  @override
+  void vermessen(Rect frei, Size pixel, double dichte) {
+    if (_zeiger == Offset.zero) _zeiger = frei.center;
+    final r = SzenenRand(oben: frei.top * einheit + 34, unten: pixel.height - frei.bottom * einheit + _leistenHoehe, links: 6, rechts: 6);
+    if (_game.sichtRand != r) _game.sichtRand = r;
+  }
+
+  static const _leistenHoehe = 118.0;
+
+  Offset _aufBild(Offset kachel) => _game.worldToScreen(kachel.dx, kachel.dy);
+
+  /// Der Platz unter dem Bildpunkt [p].
+  String? _platzBei(Offset p, {double weite = 46}) {
+    String? bester;
+    var d = weite;
+    _buehne.plaetze.forEach((id, k) {
+      // Auch der Kopf der Figur zählt, nicht nur der Kreis am Boden.
+      final o = _aufBild(k), a = math.min((o - p).distance, (o - const Offset(0, 34) - p).distance);
+      if (a < d) {
+        d = a;
+        bester = id;
+      }
+    });
+    return bester;
+  }
+
+  String? _figurAuf(String? platz) => _spiel.moment.stellung.entries.where((e) => e.value == platz).firstOrNull?.key;
+
+  @override
+  void druecke(Offset p) {
+    if (_spielt) return;
+    _zeiger = p;
+    _zug = _figurAuf(_platzBei(p * einheit));
+    if (_zug != null) {
+      Haptics.selection();
+      setState(() => _spiel.waehle(_zug!));
+    }
+  }
+
+  @override
+  void bewege(Offset p) {
+    _zeiger = p;
+    _platz = _spielt ? null : _platzBei(p * einheit);
+  }
+
+  @override
+  void lasse(Offset p, {required bool kurz}) {
+    final f = _zug;
+    _zug = null;
+    if (_spielt) return;
+    final ziel = _platzBei(p * einheit);
+    if (kurz) {
+      // Angetippt: die gewählte Figur hierher, oder die stehende wählen.
+      if (f != null || ziel == null || _spiel.figur == null) return;
+      _setze(_spiel.figur!, ziel);
+    } else if (f != null) {
+      _setze(f, ziel);
+    }
+  }
+
+  void _setze(String f, String? platz) {
+    if (_spiel.moment.stellung[f] == platz) return;
+    Haptics.light();
+    Klang.instanz.spiele('figur', laut: 0.7, tonhoehe: platz == null ? 0.85 : 1);
+    setState(() {
+      _begonnen = true;
+      _spiel.setze(f, platz);
+    });
+    melde(null);
+    _zeige();
+  }
+
+  void _geheZu(int nr) {
+    if (_spielt || nr < 0 || nr >= _spiel.momente.length) return;
+    Klang.instanz.spiele('tippen', varianten: 3, laut: 0.4);
+    _buehne.widerspricht = null;
+    setState(() => _spiel.geheZu(nr));
+    melde(null);
+    _zeige();
+  }
+
+  void _abspielen() {
+    if (_spielt) return;
+    Klang.instanz.spiele('blatt', laut: 0.5);
+    for (var i = 0; i < _spiel.momente.length; i++) {
+      if (!_spiel.momente[i].gesehen) _spiel.geheZu(i);
+    }
+    _buehne.widerspricht = null;
+    melde(null);
+    setState(() {
+      _spielt = true;
+      _begonnen = true;
+      _spiel.nr = 0;
+    });
+    _zeige();
+    lebe();
+  }
+
+  /// Ein Augenblick steht: prüfen, dann gehen alle weiter.
+  void _weiterSpielen() {
+    _naechster = null;
+    if (!mounted || !_spielt) return;
+    final nr = _spiel.nr, e = _spiel.pruefe(nr);
+    if (e != null) {
+      final l = L.of(context), m = _spiel.moment, name = _namen[e.figur] ?? e.figur;
+      Haptics.heavy();
+      Klang.instanz.spiele('stempel', laut: 0.6);
+      _buehne.widerspricht = e.figur;
+      setState(() {
+        _spielt = false;
+        _spiel
+          ..merke(nr, einwand: e.art)
+          ..waehle(e.figur);
+      });
+      melde(
+        e.art == Einwand.fehlt
+            ? l.handgriff_tat_fehlt(m.zeit, name)
+            : m.einwaende[e.figur] ?? (e.art == Einwand.woanders ? l.handgriff_tat_woanders(m.zeit, name) : l.handgriff_tat_nichthier(m.zeit, name)),
+      );
+      return;
+    }
+    if (nr == _spiel.momente.length - 1) {
+      Haptics.heavy();
+      Klang.instanz.spiele('erfolg', laut: 0.7);
+      setState(() {
+        _spielt = false;
+        _spiel.merke(nr);
+        _ende = true;
+      });
+      return;
+    }
+    setState(() => _spiel.nr = nr + 1);
+    _buehne.geheZu(_spiel.moment.stellung, _spiel.moment.haltung);
+  }
+
+  void _tipp() {
+    if (_spielt) return;
+    final t = _spiel.tipp(), l = L.of(context);
+    if (t == null) return;
+    setState(() => _begonnen = true);
+    _zeige();
+    final name = _namen[t.figur] ?? t.figur;
+    melde(t.platz == null ? l.handgriff_tipp_weg(name) : l.handgriff_tipp_figur(name));
+    if (t.platz case final p?) zeigeEffekt(_aufBild(_buehne.plaetze[p]!) / einheit, funkeln: true);
+  }
+
+  @override
+  bool taste(KeyEvent e) {
+    if (e is! KeyDownEvent || (e.logicalKey != LogicalKeyboardKey.delete && e.logicalKey != LogicalKeyboardKey.backspace)) return false;
+    if (_spiel.figur case final f?) _setze(f, null);
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context), aussagen = widget.szene.worte('aussagen');
+    return HandgriffRahmen(
+      titel: widget.szene.text('titel'),
+      auftrag: widget.szene.text('auftrag'),
+      onZurueck: widget.onZurueck,
+      onTipp: _spielt ? null : _tipp,
+      onTaste: verarbeiteTaste,
+      onBlaettern: (um) => _geheZu(_spiel.nr + um),
+      meldung: meldung ?? (_begonnen ? null : l.handgriff_tat_hilfe),
+      werkzeuge: [
+        if (aussagen.isNotEmpty) HandgriffWerkzeug(l.handgriff_tat_aussagen, Icons.format_quote_rounded, gewaehlt: false, onTap: () => _spielt ? null : setState(() => _aussagen = true)),
+      ],
+      fertig: _spielt ? null : HandgriffFertig(l.handgriff_tat_los, _abspielen, schluessel: const Key('tathergang-los')),
+      auflage: _aussagen
+          ? HandgriffAuflage(titel: l.handgriff_tat_aussagen, zettel: aussagen, knopf: l.handgriff_weiter, onKnopf: () => setState(() => _aussagen = false))
+          : _ende
+          ? HandgriffAuflage(titel: l.handgriff_tat_stimmt, text: widget.szene.text('ende'), knopf: l.handgriff_weiter, onKnopf: () => widget.onFertig(_spiel.ergebnis))
+          : null,
+      leiste: _Leiste(spiel: _spiel, looks: _looks, namen: _namen, ruht: _spielt, onMoment: _geheZu, onFigur: (f) => setState(() => _spiel.waehle(f)), onZiehen: (o) => _platz = _platzBei(o), onAblegen: (f, o) {
+        _platz = null;
+        // Neben der Bühne losgelassen heißt: weg aus dem Raum.
+        _setze(f, _platzBei(o));
+      }),
+      szene: Stack(
+        fit: StackFit.expand,
+        children: [
+          IgnorePointer(child: GameWidget(key: ObjectKey(_game), game: _game, autofocus: false)),
+          spielflaeche(
+            flaechenKey: const Key('tathergang-flaeche'),
+            cursor: _spielt ? SystemMouseCursors.basic : SystemMouseCursors.click,
+            maler: () => _TatMaler(this, MediaQuery.paddingOf(context).top + HandgriffRahmen.oben),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Unten: die Figuren zum Aufstellen und die Zeitleiste.
+class _Leiste extends StatelessWidget {
+  const _Leiste({required this.spiel, required this.looks, required this.namen, required this.ruht, required this.onMoment, required this.onFigur, required this.onZiehen, required this.onAblegen});
+
+  final TathergangSpiel spiel;
+  final Map<String, LookDef> looks;
+  final Map<String, String> namen;
+  final bool ruht;
+  final ValueChanged<int> onMoment;
+  final ValueChanged<String> onFigur;
+  final ValueChanged<Offset> onZiehen;
+  final void Function(String figur, Offset ort) onAblegen;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context), s = MSchrift.von(context);
+    Widget kopf(String id, double g, {bool hell = false}) => Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: MRoh.schwarz,
+        border: Border.all(color: hell ? f.akzentHell : f.papier.withValues(alpha: 0.45), width: hell ? 2.5 : 1),
+        boxShadow: [if (hell) BoxShadow(color: f.akzent.withValues(alpha: 0.6), blurRadius: 12)],
+      ),
+      child: Portrait(look: looks[id]!, size: g, circle: true),
+    );
+    return SizedBox(
+      height: _TathergangState._leistenHoehe - 6,
+      child: Column(
+        children: [
+          SizedBox(
+            height: 70,
+            child: Center(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: MMass.s12),
+                child: Row(
+                  children: [
+                    for (final id in spiel.figuren)
+                      if (looks[id] != null)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 5),
+                          child: Semantics(
+                            button: true,
+                            selected: spiel.figur == id,
+                            label: namen[id],
+                            excludeSemantics: true,
+                            child: Draggable<String>(
+                              data: id,
+                              maxSimultaneousDrags: ruht ? 0 : 1,
+                              affinity: Axis.vertical,
+                              dragAnchorStrategy: pointerDragAnchorStrategy,
+                              feedback: FractionalTranslation(translation: const Offset(-0.5, -0.9), child: kopf(id, 58, hell: true)),
+                              childWhenDragging: Opacity(opacity: 0.25, child: kopf(id, 46)),
+                              onDragStarted: () {
+                                Haptics.selection();
+                                onFigur(id);
+                              },
+                              onDragUpdate: (d) => onZiehen(d.globalPosition),
+                              onDragEnd: (d) => onAblegen(id, d.offset),
+                              child: GestureDetector(
+                                key: ValueKey('tatfigur-$id'),
+                                onTap: ruht ? null : () => onFigur(id),
+                                child: Opacity(
+                                  opacity: spiel.moment.stellung.containsKey(id) && spiel.figur != id ? 0.5 : 1,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      kopf(id, 46, hell: spiel.figur == id && !ruht),
+                                      Text(namen[id] ?? '', maxLines: 1, style: s.leise.copyWith(fontSize: 11, height: 1.3, color: f.papier)),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Row(
+                children: [
+                  for (final (i, m) in spiel.momente.indexed)
+                    Expanded(
+                      child: InkWell(
+                        key: ValueKey('tatzeit-$i'),
+                        onTap: ruht ? null : () => onMoment(i),
+                        child: CustomPaint(
+                          painter: _Zeitpunkt(
+                            erster: i == 0,
+                            letzter: i == spiel.momente.length - 1,
+                            jetzt: i == spiel.nr,
+                            farbe: m.falsch ? f.gefahr : (m.stimmt ? f.erfolg : (i == spiel.nr ? f.akzentHell : f.papierLeise)),
+                            linie: f.papierLeise.withValues(alpha: 0.4),
+                          ),
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Text(m.zeit, maxLines: 1, style: s.marke.copyWith(fontSize: 13, color: i == spiel.nr ? f.akzentHell : f.papierLeise)),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Zeitpunkt extends CustomPainter {
+  _Zeitpunkt({required this.erster, required this.letzter, required this.jetzt, required this.farbe, required this.linie});
+
+  final bool erster, letzter, jetzt;
+  final Color farbe, linie;
+
+  @override
+  void paint(Canvas c, Size s) {
+    final o = Offset(s.width / 2, 11), p = Paint()..strokeWidth = 2..color = linie;
+    c
+      ..drawLine(Offset(erster ? o.dx : 0, o.dy), Offset(letzter ? o.dx : s.width, o.dy), p)
+      ..drawCircle(o, jetzt ? 8 : 5.5, Paint()..color = MRoh.schwarz)
+      ..drawCircle(o, jetzt ? 6 : 4, Paint()..color = farbe);
+    if (jetzt) c.drawCircle(o, 8.5, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..color = farbe);
+  }
+
+  @override
+  bool shouldRepaint(_Zeitpunkt alt) => alt.farbe != farbe || alt.jetzt != jetzt || alt.erster != erster || alt.letzter != letzter;
+}
+
+/// Kreidekreise am Boden mit ihren Namen, oben die Uhrzeit des Augenblicks.
+class _TatMaler extends CustomPainter {
+  _TatMaler(this.z, this.oben) : super(repaint: z.zeit);
+
+  final _TathergangState z;
+  final double oben;
+
+  static void _text(Canvas c, String t, Offset mitte, TextStyle stil, {double breite = 120, bool grund = false}) {
+    final p = TextPainter(text: TextSpan(text: t, style: stil), textAlign: TextAlign.center, textDirection: TextDirection.ltr, maxLines: 2, ellipsis: '…')..layout(maxWidth: breite);
+    final o = mitte - Offset(p.width / 2, 0);
+    if (grund) c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(o.dx - 6, o.dy - 2, p.width + 12, p.height + 4), const Radius.circular(5)), Paint()..color = const Color(0xA607060A));
+    p
+      ..paint(c, o)
+      ..dispose();
+  }
+
+  @override
+  void paint(Canvas c, Size size) {
+    final s = z._spiel, m = s.moment;
+    const kreide = Color(0xFFF3EAD6), gold = Color(0xFFFFC25A), rot = Color(0xFFE0563F);
+    final zoom = (z._aufBild(const Offset(1, 0)) - z._aufBild(Offset.zero)).distance;
+    if (!z._spielt) {
+      z._buehne.plaetze.forEach((id, k) {
+        final o = z._aufBild(k), belegt = m.stellung.containsValue(id), hier = id == z._platz;
+        final falsch = z._buehne.widerspricht != null && m.stellung[z._buehne.widerspricht] == id;
+        final farbe = falsch ? rot : (hier ? gold : kreide), b = zoom * 1.05;
+        final r = Rect.fromCenter(center: o, width: b, height: b / 2);
+        if (hier) c.drawOval(r, Paint()..color = gold.withValues(alpha: 0.22));
+        // Kreide: gestrichelt, leicht unruhig.
+        final stift = Paint()..style = PaintingStyle.stroke..strokeWidth = hier || falsch ? 2.6 : 1.8..strokeCap = StrokeCap.round..color = farbe.withValues(alpha: belegt && !hier && !falsch ? 0.4 : 0.9);
+        for (var i = 0; i < 12; i++) {
+          c.drawArc(r, i * math.pi / 6 + 0.05 * math.sin(i * 2.3), math.pi / 9, false, stift);
+        }
+      });
+      z._buehne.plaetze.forEach((id, k) {
+        final o = z._aufBild(k);
+        _text(c, z._platzNamen[id] ?? '', o + Offset(0, zoom * 0.3), TextStyle(fontFamily: MSchriftFamilie.ui, fontSize: 11.5, height: 1.15, fontWeight: FontWeight.w600, color: id == z._platz ? gold : kreide), breite: 96, grund: true);
+      });
+    }
+    final uhr = TextStyle(fontFamily: MSchriftFamilie.titel, fontSize: 30, fontWeight: FontWeight.w700, color: gold, shadows: const [Shadow(color: Color(0xE6000000), blurRadius: 10)]);
+    _text(c, m.zeit, Offset(size.width / 2, oben - 6), uhr, breite: size.width - 40);
+    if (m.text.isNotEmpty) _text(c, m.text, Offset(size.width / 2, oben + 34), TextStyle(fontFamily: MSchriftFamilie.lesen, fontSize: 15, height: 1.25, color: kreide, shadows: const [Shadow(color: Color(0xE6000000), blurRadius: 8)]), breite: math.min(size.width - 48, 460));
+    c
+      ..save()
+      ..scale(z.einheit);
+    maleEffekte(c, z.effekte, z.zeit.value);
+    if (z.zeigerSichtbar) maleZeiger(c, z._zeiger);
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_TatMaler alt) => true;
+}

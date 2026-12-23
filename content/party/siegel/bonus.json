@@ -1,0 +1,498 @@
+{
+  "settingId": "siegel",
+  "hinweis": "Bonus-Hinweise je Pfad, Runde und Qualität (E-024, E-025). Alle erscheinen im selben Rahmen ohne Quelle; je Runde haben die Hinweise möglichst dieselbe Satzform. Vor der Auflösung wird weder die Qualität noch die Stimmenzahl gezeigt. Wahr: ein wahrer Baustein, der nie allein ausschließt (W-1). Neutral: wahre, pfadgleiche Sätze ohne neuen Wert. Falsch: ein Gerücht über einen Unschuldigen, widerlegt durch eine im Pfad richtige Entscheidung.",
+  "hinweise": [
+    {
+      "id": "h_clara_1_wahr",
+      "pfad": "clara",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Sturm saß Clara nicht die ganze Zeit neben ihrem Grammophon.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "clara"
+      },
+      "quelle": [
+        "beobachtung:b_harriet_sturm_spaet"
+      ]
+    },
+    {
+      "id": "h_clara_1_neutral",
+      "pfad": "clara",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Sturm, und alle sollten zwanzig Minuten lang in ihren Zelten bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_sturm"
+      ]
+    },
+    {
+      "id": "h_clara_1_falsch",
+      "pfad": "clara",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Sturm saß Konrad nicht die ganze Zeit an seiner Handkurbel.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "konrad"
+      },
+      "widerlegtDurch": [
+        "e1_3_yusuf"
+      ]
+    },
+    {
+      "id": "h_clara_2_wahr",
+      "pfad": "clara",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Den berühmten Fluch an der Wand hat Clara selbst erfunden.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "clara"
+      },
+      "quelle": [
+        "beobachtung:b_harriet_fluch"
+      ]
+    },
+    {
+      "id": "h_clara_2_neutral",
+      "pfad": "clara",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Siegelmasse in der Vorkammer war am Abend noch weich.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_idris_rot"
+      ]
+    },
+    {
+      "id": "h_clara_2_falsch",
+      "pfad": "clara",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Idris macht im Generatorzelt heimlich Eis mit dem Benzin des Lagers.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "idris"
+      },
+      "widerlegtDurch": [
+        "e2_3_kasten"
+      ]
+    },
+    {
+      "id": "h_clara_3_wahr",
+      "pfad": "clara",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Sturm saß Adelheid auf ihrem Sofa und zog jede Minute am Seil.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "adelheid"
+      },
+      "quelle": [
+        "beobachtung:b_nadia_sturm_ruhig"
+      ]
+    },
+    {
+      "id": "h_clara_3_neutral",
+      "pfad": "clara",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Sturm trugen Konrad und Idris Kisten ins Magazin.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_yusuf_danach"
+      ]
+    },
+    {
+      "id": "h_clara_3_falsch",
+      "pfad": "clara",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Adelheid hat die rote Teedose in ihrer Hutschachtel versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "adelheid"
+      },
+      "widerlegtDurch": [
+        "e3_1_zeichenzelt"
+      ]
+    },
+    {
+      "id": "h_konrad_1_wahr",
+      "pfad": "konrad",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Sturm saß Konrad nicht die ganze Zeit an seiner Handkurbel.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "konrad"
+      },
+      "quelle": [
+        "beobachtung:b_yusuf_sturm_spaet"
+      ]
+    },
+    {
+      "id": "h_konrad_1_neutral",
+      "pfad": "konrad",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Sturm, und alle sollten zwanzig Minuten lang in ihren Zelten bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_sturm"
+      ]
+    },
+    {
+      "id": "h_konrad_1_falsch",
+      "pfad": "konrad",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Sturm saß Clara nicht die ganze Zeit neben ihrem Grammophon.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "clara"
+      },
+      "widerlegtDurch": [
+        "e1_2_harriet"
+      ]
+    },
+    {
+      "id": "h_konrad_2_wahr",
+      "pfad": "konrad",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Konrad macht im Generatorzelt heimlich Eis mit dem Benzin des Lagers.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "konrad"
+      },
+      "quelle": [
+        "beobachtung:b_yusuf_eis"
+      ]
+    },
+    {
+      "id": "h_konrad_2_neutral",
+      "pfad": "konrad",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Siegelmasse in der Vorkammer war am Abend noch weich.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_idris_rot"
+      ]
+    },
+    {
+      "id": "h_konrad_2_falsch",
+      "pfad": "konrad",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Idris macht im Generatorzelt heimlich Eis mit dem Benzin des Lagers.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "idris"
+      },
+      "widerlegtDurch": [
+        "e2_3_kasten"
+      ]
+    },
+    {
+      "id": "h_konrad_3_wahr",
+      "pfad": "konrad",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Sturm saß Adelheid auf ihrem Sofa und zog jede Minute am Seil.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "adelheid"
+      },
+      "quelle": [
+        "beobachtung:b_nadia_sturm_ruhig"
+      ]
+    },
+    {
+      "id": "h_konrad_3_neutral",
+      "pfad": "konrad",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Sturm trugen Konrad und Idris Kisten ins Magazin.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_yusuf_danach"
+      ]
+    },
+    {
+      "id": "h_konrad_3_falsch",
+      "pfad": "konrad",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Adelheid hat die rote Teedose in ihrer Hutschachtel versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "adelheid"
+      },
+      "widerlegtDurch": [
+        "e3_1_magazin"
+      ]
+    },
+    {
+      "id": "h_idris_1_wahr",
+      "pfad": "idris",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Sturm saß Idris nicht an seinem Schachbrett.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "idris"
+      },
+      "quelle": [
+        "beobachtung:b_pip_sturm_spaet"
+      ]
+    },
+    {
+      "id": "h_idris_1_neutral",
+      "pfad": "idris",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Sturm, und alle sollten zwanzig Minuten lang in ihren Zelten bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_sturm"
+      ]
+    },
+    {
+      "id": "h_idris_1_falsch",
+      "pfad": "idris",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Sturm saß Clara nicht die ganze Zeit neben ihrem Grammophon.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "clara"
+      },
+      "widerlegtDurch": [
+        "e1_2_harriet"
+      ]
+    },
+    {
+      "id": "h_idris_2_wahr",
+      "pfad": "idris",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Idris kennt das Grab schon seit einem Jahr und hat nichts gesagt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "idris"
+      },
+      "quelle": [
+        "beobachtung:b_pip_schach"
+      ]
+    },
+    {
+      "id": "h_idris_2_neutral",
+      "pfad": "idris",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Siegelmasse in der Vorkammer war am Abend noch weich.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_idris_rot"
+      ]
+    },
+    {
+      "id": "h_idris_2_falsch",
+      "pfad": "idris",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Clara macht im Generatorzelt heimlich Eis mit dem Benzin des Lagers.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "clara"
+      },
+      "widerlegtDurch": [
+        "e2_3_kasten"
+      ]
+    },
+    {
+      "id": "h_idris_3_wahr",
+      "pfad": "idris",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Sturm saß Adelheid auf ihrem Sofa und zog jede Minute am Seil.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "adelheid"
+      },
+      "quelle": [
+        "beobachtung:b_nadia_sturm_ruhig"
+      ]
+    },
+    {
+      "id": "h_idris_3_neutral",
+      "pfad": "idris",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Sturm trugen Konrad und Idris Kisten ins Magazin.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_yusuf_danach"
+      ]
+    },
+    {
+      "id": "h_idris_3_falsch",
+      "pfad": "idris",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Adelheid hat die rote Teedose in ihrer Hutschachtel versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "adelheid"
+      },
+      "widerlegtDurch": [
+        "e3_1_magazin"
+      ]
+    },
+    {
+      "id": "h_adelheid_1_wahr",
+      "pfad": "adelheid",
+      "runde": 1,
+      "qualitaet": "wahr",
+      "text": "Im Sturm saß Adelheid nicht die ganze Zeit auf ihrem Sofa.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "adelheid"
+      },
+      "quelle": [
+        "beobachtung:b_nadia_sturm_allein"
+      ]
+    },
+    {
+      "id": "h_adelheid_1_neutral",
+      "pfad": "adelheid",
+      "runde": 1,
+      "qualitaet": "neutral",
+      "text": "Um halb zehn kam der Sturm, und alle sollten zwanzig Minuten lang in ihren Zelten bleiben.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "zeitleiste:z_sturm"
+      ]
+    },
+    {
+      "id": "h_adelheid_1_falsch",
+      "pfad": "adelheid",
+      "runde": 1,
+      "qualitaet": "falsch",
+      "text": "Im Sturm saß Konrad nicht die ganze Zeit an seiner Handkurbel.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "konrad"
+      },
+      "widerlegtDurch": [
+        "e1_3_yusuf"
+      ]
+    },
+    {
+      "id": "h_adelheid_2_wahr",
+      "pfad": "adelheid",
+      "runde": 2,
+      "qualitaet": "wahr",
+      "text": "Adelheid ist keine Baronin und heißt in Wahrheit Adele Kuntze.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "adelheid"
+      },
+      "quelle": [
+        "beobachtung:b_nadia_pass"
+      ]
+    },
+    {
+      "id": "h_adelheid_2_neutral",
+      "pfad": "adelheid",
+      "runde": 2,
+      "qualitaet": "neutral",
+      "text": "Die rote Siegelmasse in der Vorkammer war am Abend noch weich.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_idris_rot"
+      ]
+    },
+    {
+      "id": "h_adelheid_2_falsch",
+      "pfad": "adelheid",
+      "runde": 2,
+      "qualitaet": "falsch",
+      "text": "Clara macht im Generatorzelt heimlich Eis mit dem Benzin des Lagers.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "clara"
+      },
+      "widerlegtDurch": [
+        "e2_3_kasten"
+      ]
+    },
+    {
+      "id": "h_adelheid_3_wahr",
+      "pfad": "adelheid",
+      "runde": 3,
+      "qualitaet": "wahr",
+      "text": "Im Sturm war Idris nicht im Grab, sondern bei den Kamelen.",
+      "wirkung": {
+        "art": "entlastet",
+        "person": "idris"
+      },
+      "quelle": [
+        "beobachtung:b_idris_kamel"
+      ]
+    },
+    {
+      "id": "h_adelheid_3_neutral",
+      "pfad": "adelheid",
+      "runde": 3,
+      "qualitaet": "neutral",
+      "text": "Nach dem Sturm trugen Konrad und Idris Kisten ins Magazin.",
+      "wirkung": {
+        "art": "neutral"
+      },
+      "quelle": [
+        "beobachtung:b_yusuf_danach"
+      ]
+    },
+    {
+      "id": "h_adelheid_3_falsch",
+      "pfad": "adelheid",
+      "runde": 3,
+      "qualitaet": "falsch",
+      "text": "Clara hat die rote Teedose in einer Kartenröhre versteckt.",
+      "wirkung": {
+        "art": "belastet",
+        "person": "clara"
+      },
+      "widerlegtDurch": [
+        "e3_1_salonzelt"
+      ]
+    }
+  ]
+}

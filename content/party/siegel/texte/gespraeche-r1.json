@@ -1,0 +1,291 @@
+{
+  "settingId": "siegel",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 1, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_adelheid_1_1",
+      "rolle": "adelheid",
+      "runde": 1,
+      "nr": 1,
+      "partner": "konrad",
+      "thema": "Der Hammer auf dem Kissen",
+      "ziel": "Ich will wissen, wer nach mir an der langen Tafel war.",
+      "preisgabe": [
+        "beobachtung:b_adelheid_hammer"
+      ],
+      "text": "Um Viertel nach acht bin ich um die lange Tafel spaziert. Da lag der Silberhammer noch auf seinem Samtkissen, ganz offen, jeder kam daran vorbei. Du kennst dich mit Hämmern aus. Wer war nach mir dort?"
+    },
+    {
+      "id": "g_adelheid_1_2",
+      "rolle": "adelheid",
+      "runde": 1,
+      "nr": 2,
+      "partner": "clara",
+      "thema": "Pfirsich gegen den Schreck",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Du hast das Licht zuerst gesehen, und du bist ganz blass. Setz dich auf mein Sofa und iss einen Pfirsich. Was hast du im Sturm eigentlich gemacht?"
+    },
+    {
+      "id": "g_adelheid_1_3",
+      "rolle": "adelheid",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Eine Dame fragt",
+      "ziel": "Ich will wissen, wen der Kommissar zuerst befragt.",
+      "preisgabe": [],
+      "text": "Sie sind also vom Fach. Und ich dachte, Sie sieben hier nur. Mit wem von uns sprechen Sie zuerst?"
+    },
+    {
+      "id": "g_konrad_1_1",
+      "rolle": "konrad",
+      "runde": 1,
+      "nr": 1,
+      "partner": "yusuf",
+      "thema": "Seine letzte Rede",
+      "ziel": "Ich will wissen, wie die andere Person die Rede verstanden hat.",
+      "preisgabe": [
+        "beobachtung:b_konrad_rede"
+      ],
+      "text": "Er hielt die rote Teedose genau vor meinen Teller. „Morgen lese ich vor, was in dieser Dose liegt“, hat er gesagt. „Dann wissen alle, wer hier stiehlt.“ Wen hat er dabei angesehen?"
+    },
+    {
+      "id": "g_konrad_1_2",
+      "rolle": "konrad",
+      "runde": 1,
+      "nr": 2,
+      "partner": "idris",
+      "thema": "Zwanzig Minuten Wind",
+      "ziel": "Ich will wissen, was die andere Person im Sturm tat.",
+      "preisgabe": [],
+      "text": "Der Sturm hatte Stärke neun, ich habe es am Generator gemerkt. Du kennst solche Stürme besser als ich. Womit hast du die zwanzig Minuten verbracht?"
+    },
+    {
+      "id": "g_konrad_1_3",
+      "rolle": "konrad",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Technische Auskunft",
+      "ziel": "Ich will wissen, ob der Kommissar den Generator prüfen will.",
+      "preisgabe": [],
+      "text": "Falls Sie Licht brauchen: Das Benzin reicht bis Mitternacht. Danach reicht nur noch meine Geduld. Soll ich Ihnen zeigen, wie die Kurbel geht?"
+    },
+    {
+      "id": "g_idris_1_1",
+      "rolle": "idris",
+      "runde": 1,
+      "nr": 1,
+      "partner": "pip",
+      "thema": "Ein Eimer voll Rot",
+      "ziel": "Ich will wissen, wer nach mir in der Vorkammer war.",
+      "preisgabe": [
+        "beobachtung:b_idris_rot"
+      ],
+      "text": "Am Nachmittag rührte der Professor einen Eimer rote Siegelmasse an. Für die Kisten, sagte er. Am Abend war sie noch weich. Wer war nach mir in der Vorkammer?"
+    },
+    {
+      "id": "g_idris_1_2",
+      "rolle": "idris",
+      "runde": 1,
+      "nr": 2,
+      "partner": "nadia",
+      "thema": "Der Wind trägt alles",
+      "ziel": "Ich will wissen, ob die andere Person etwas gehört hat.",
+      "preisgabe": [],
+      "text": "In einem Sturm hört man seltsame Dinge. Meistens ist es nur ein Topf. Hast du etwas gehört, das kein Topf war?"
+    },
+    {
+      "id": "g_idris_1_3",
+      "rolle": "idris",
+      "runde": 1,
+      "nr": 3,
+      "partner": "harriet",
+      "thema": "Wer saß wo",
+      "ziel": "Ich will wissen, ob jemand auf der Zeltgasse war.",
+      "preisgabe": [],
+      "text": "Dein Zelt liegt am Anfang der Gasse. Wer zum Grab will, kommt bei dir vorbei. Ist im Sturm jemand vorbeigekommen?"
+    },
+    {
+      "id": "g_clara_1_1",
+      "rolle": "clara",
+      "runde": 1,
+      "nr": 1,
+      "partner": "harriet",
+      "thema": "Licht unter der Tür",
+      "ziel": "Ich will wissen, warum niemand sonst dort gesucht hat.",
+      "preisgabe": [
+        "beobachtung:b_clara_licht"
+      ],
+      "text": "Fünf nach zehn war Licht unter der versiegelten Tür. Das rote Siegel war heil, ich habe es selbst berührt. Und dahinter saß er. Warum hat eigentlich keiner von euch dort gesucht?"
+    },
+    {
+      "id": "g_clara_1_2",
+      "rolle": "clara",
+      "runde": 1,
+      "nr": 2,
+      "partner": "nadia",
+      "thema": "Ein Strich zu viel",
+      "ziel": "Ich will wissen, wie die andere Person den Abend erlebt hat.",
+      "preisgabe": [],
+      "text": "Wenn ich etwas nicht verstehe, zeichne ich es. Heute hilft das nicht. Du hast schon viele Gräber gesehen. Gab es so etwas schon einmal?"
+    },
+    {
+      "id": "g_clara_1_3",
+      "rolle": "clara",
+      "runde": 1,
+      "nr": 3,
+      "partner": "adelheid",
+      "thema": "Kalte Pfirsiche",
+      "ziel": "Ich will wissen, wie die andere Person durch den Sturm kam.",
+      "preisgabe": [],
+      "text": "Du hast als Einzige ein richtiges Sofa. War es im Sturm wenigstens bequem? Und wer war bei dir?"
+    },
+    {
+      "id": "g_nadia_1_1",
+      "rolle": "nadia",
+      "runde": 1,
+      "nr": 1,
+      "partner": "adelheid",
+      "thema": "Am anderen Ende",
+      "ziel": "Ich will wissen, ob die andere Person bei ihrer Geschichte bleibt.",
+      "preisgabe": [
+        "beobachtung:b_nadia_seil"
+      ],
+      "text": "Kurz vor dem Sturm habe ich das Seil von meinem Zelt zu deinem gespannt. Einmal in der Minute ziehen, das hieß: Mir geht es gut. So war es doch verabredet?"
+    },
+    {
+      "id": "g_nadia_1_2",
+      "rolle": "nadia",
+      "runde": 1,
+      "nr": 2,
+      "partner": "pip",
+      "thema": "Eine Scherbe fehlt",
+      "ziel": "Ich will wissen, ob die andere Person ehrlich ist.",
+      "preisgabe": [],
+      "text": "Ich zähle jeden Abend die Funde. Heute zähle ich zum Beruhigen noch einmal. Wen hast du denn vor dem Sturm noch gesehen?"
+    },
+    {
+      "id": "g_nadia_1_3",
+      "rolle": "nadia",
+      "runde": 1,
+      "nr": 3,
+      "partner": "clara",
+      "thema": "Haltung bewahren",
+      "ziel": "Ich will die andere Person trösten.",
+      "preisgabe": [],
+      "text": "Trink etwas, Clara. Das ist eine amtliche Anordnung. Deine Hand zittert. Ist es der Schreck, oder ist es etwas anderes?"
+    },
+    {
+      "id": "g_pip_1_1",
+      "rolle": "pip",
+      "runde": 1,
+      "nr": 1,
+      "partner": "idris",
+      "thema": "Eine Zeltwand weiter",
+      "ziel": "Ich will wissen, was die andere Person über den Sturm sagt.",
+      "preisgabe": [
+        "beobachtung:b_pip_schach_vorher"
+      ],
+      "text": "Kurz vor dem Sturm bist du in dein Teezelt gegangen und hast das Schachbrett aufgestellt. Ich saß nebenan, da ist nur eine Zeltwand dazwischen. Was sagst du, wenn dich jemand nach dem Sturm fragt?"
+    },
+    {
+      "id": "g_pip_1_2",
+      "rolle": "pip",
+      "runde": 1,
+      "nr": 2,
+      "partner": "yusuf",
+      "thema": "Ein Gruß nach Hause",
+      "ziel": "Ich will wissen, ob das Funkgerät noch geht.",
+      "preisgabe": [],
+      "text": "Kannst du meiner Mutter funken, dass es mir gut geht? Bitte nicht erwähnen, warum. Wie war es bei dir im Sturm?"
+    },
+    {
+      "id": "g_pip_1_3",
+      "rolle": "pip",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Endlich etwas gefunden",
+      "ziel": "Ich will wissen, wie der Kommissar arbeitet.",
+      "preisgabe": [],
+      "text": "Sie haben neben mir gesiebt, sechs Tage lang. Und ich habe Ihnen gezeigt, wie man den Pinsel hält! Wo graben Sie jetzt zuerst?"
+    },
+    {
+      "id": "g_harriet_1_1",
+      "rolle": "harriet",
+      "runde": 1,
+      "nr": 1,
+      "partner": "clara",
+      "thema": "Gegenüber",
+      "ziel": "Ich will wissen, ob die andere Person mich bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_harriet_platte"
+      ],
+      "text": "Kurz vor dem Sturm hast du eine Schallplatte aufgelegt. Ich saß genau gegenüber an meiner Schreibmaschine. Hast du mich tippen gehört?"
+    },
+    {
+      "id": "g_harriet_1_2",
+      "rolle": "harriet",
+      "runde": 1,
+      "nr": 2,
+      "partner": "konrad",
+      "thema": "Eine Zeile für London",
+      "ziel": "Ich will wissen, ob die andere Person ihren Platz verlassen hat.",
+      "preisgabe": [],
+      "text": "Ich brauche einen Satz von dir, einen einzigen. Etwas mit Mut und Maschinen. Warst du den ganzen Sturm über an deiner Kurbel?"
+    },
+    {
+      "id": "g_harriet_1_3",
+      "rolle": "harriet",
+      "runde": 1,
+      "nr": 3,
+      "partner": "adelheid",
+      "thema": "Ein Versprechen",
+      "ziel": "Ich will prüfen, ob jemand die Zeitung von heute kennt.",
+      "preisgabe": [
+        "luege:luege_harriet_artikel"
+      ],
+      "text": "Über die Öffnung schreibe ich erst, wenn sie war. Das habe ich dem Professor versprochen, mit der Hand auf der Schreibmaschine. Glaubt das jemand nicht?"
+    },
+    {
+      "id": "g_yusuf_1_1",
+      "rolle": "yusuf",
+      "runde": 1,
+      "nr": 1,
+      "partner": "konrad",
+      "thema": "Strom von nebenan",
+      "ziel": "Ich will wissen, wie die Kurbel gelaufen ist.",
+      "preisgabe": [
+        "beobachtung:b_yusuf_kurbel"
+      ],
+      "text": "Kurz vor dem Sturm ist der Motor ausgefallen. Du hast dich an die Handkurbel gesetzt, damit mein Funkgerät Strom hat. Wie ging es deinem Arm dabei?"
+    },
+    {
+      "id": "g_yusuf_1_2",
+      "rolle": "yusuf",
+      "runde": 1,
+      "nr": 2,
+      "partner": "harriet",
+      "thema": "Zwischen den Zeilen",
+      "ziel": "Ich will wissen, was die andere Person gehört hat.",
+      "preisgabe": [],
+      "text": "Du hörst mehr als mein Funkgerät, und es rauscht weniger. Was hast du im Sturm gehört?"
+    },
+    {
+      "id": "g_yusuf_1_3",
+      "rolle": "yusuf",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ein einziges Klingeln",
+      "ziel": "Ich will wissen, ob der Kommissar vom Feldtelefon weiß.",
+      "preisgabe": [
+        "beobachtung:b_yusuf_klingel"
+      ],
+      "text": "Im Grab steht ein Feldtelefon. Im Sturm hat es genau einmal geklingelt, sechs Minuten nach dem Anfang. Am anderen Ende war niemand. Hilft Ihnen das?"
+    }
+  ]
+}

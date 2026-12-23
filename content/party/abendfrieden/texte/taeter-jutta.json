@@ -1,0 +1,52 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung jutta.",
+  "eintraege": [
+    {
+      "rolle": "jutta",
+      "tarnung": "Du sagst: Du hast am Zähltisch gesessen und Münzen gerollt. Das macht man leise, wenn man es kann. Frag zurück, ob jemand die Kasse prüfen will. Bleib dabei schnell, sachlich und ein wenig beleidigt.",
+      "tatwissen": [
+        {
+          "text": "Am Mittag findest du den Wahlzettel für morgen, mit einer Zeile in Halms Schrift."
+        },
+        {
+          "ref": "spur:spur_plane_wahlzettel"
+        },
+        {
+          "text": "Am Abend nimmst du den Goldenen Spaten aus dem Pokalschrank. Er steht drei Schritte neben deinem Tisch."
+        },
+        {
+          "text": "In der Ruheprobe rollst du zwei Münzrollen. Dann schleichst du hinaus und gehst zu Halm ins Gewächshaus. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst Kasimir mit, weil Kasimir alles weiß. Dabei verlierst du deinen Fingerhut."
+        },
+        {
+          "ref": "spur:spur_tisch_jutta"
+        },
+        {
+          "text": "Beim Gewitter trägst du Stühle in den Geräteschuppen. Dort versteckst du den Zwerg unter den Belegen."
+        },
+        {
+          "ref": "spur:spur_belege_zwerg"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_jutta_plane"
+        },
+        {
+          "ref": "luege:luege_jutta_vorsitz"
+        },
+        {
+          "ref": "nebendelikt:nd_becken"
+        },
+        {
+          "text": "Kommt es heraus, stimmt zum ersten Mal etwas nicht in deiner Kasse."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

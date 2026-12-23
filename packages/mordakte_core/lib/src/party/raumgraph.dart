@@ -1,6 +1,7 @@
 import '../scenario/catalog.dart';
 import '../scenario/grid.dart';
 import '../scenario/scenario_def.dart';
+import '../sprache/sprachtafel.dart';
 import '../util/geom.dart';
 import '../util/ltext.dart';
 import 'zeit.dart';
@@ -275,7 +276,11 @@ class Einrichtung {
   /// Prop-Typ für den 2.5D-Renderer (Katalog in `catalog.dart`), falls abweichend von [typ].
   final String? darstellung;
 
-  Einrichtung({required this.id, required this.name, required this.typ, required this.x, required this.y, required this.blockiert, this.darstellung});
+  /// Der deutsche Name, auch wenn [name] übersetzt ist. Nach ihm richtet sich das Aussehen.
+  final String urname;
+
+  Einrichtung({required this.id, required this.name, required this.typ, required this.x, required this.y, required this.blockiert, this.darstellung, String? urname})
+      : urname = urname ?? name;
 
   factory Einrichtung.fromJson(Map j) => Einrichtung(
         id: j['id'] as String,
@@ -285,6 +290,7 @@ class Einrichtung {
         y: (j['y'] as num).toInt(),
         blockiert: j['blockiert'] as bool,
         darstellung: j['darstellung'] as String?,
+        urname: j[Sprachtafel.urname] as String?,
       );
 }
 

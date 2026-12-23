@@ -1,0 +1,204 @@
+name: PC-Builds (Steam)
+
+# Windows, Linux und macOS für Steam. Eigener Lauf neben „Prüfen und Builds“, damit ein
+# Fehler hier APK, IPA und Web nicht aufhält. Hochladen zu Steam nur von Hand (steam_hochladen)
+# und nur mit den Secrets aus steam/README.md.
+on:
+  push:
+    branches: [main, 'claude/project-thread-a0rkj0']
+    paths-ignore: ['planung/**', 'docs/**', 'store/**', 'android/**', 'ios/**', 'steam/bilder/**', 'steam/texte/**', 'tool/steam/**', '**.md']
+  workflow_dispatch:
+    inputs:
+      steam_hochladen:
+        description: 'Fertige Builds zu Steam hochladen (braucht die Steam-Secrets)'
+        type: boolean
+        default: false
+      steam_zweig:
+        description: 'Steam-Zweig, auf dem der Build aktiv wird (leer: nur hochladen)'
+        type: string
+        default: 'intern'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MORDAKTE_SERVER: ${{ vars.MORDAKTE_SERVER }}
+  MORDAKTE_RELAY_URL: ${{ vars.MORDAKTE_RELAY_URL }}
+  MORDAKTE_RELAY_KEY: ${{ vars.MORDAKTE_RELAY_KEY }}
+  FLUTTER_VERSION: 3.47.6
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Flutter-SDK wiederherstellen
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: C:\flutter-sdk
+          key: flutter-${{ env.FLUTTER_VERSION }}-windows
+      - name: Gepinntes Flutter laden
+        if: steps.sdk.outputs.cache-hit != 'true'
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/flutter.zip" \
+            "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_${FLUTTER_VERSION}-stable.zip"
+          mkdir -p /c/flutter-sdk
+          7z x -y -bso0 -bsp0 "$RUNNER_TEMP/flutter.zip" -o"C:\flutter-sdk"
+      - run: echo 'C:\flutter-sdk\flutter\bin' >> "$GITHUB_PATH"
+      - name: Windows-Programm bauen
+        run: |
+          python tool/ci/check_server_url.py
+          args=(--release --build-number "$GITHUB_RUN_NUMBER")
+          args+=(--dart-define="FASSUNG=$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)-$GITHUB_RUN_NUMBER-${GITHUB_SHA::7}")
+          while IFS= read -r zeile; do
+            if [ -n "$zeile" ]; then args+=("$zeile"); fi
+          done < <(bash tool/ci/dart_defines.sh)
+          # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+          flutter build windows "${args[@]}" || { sleep 20; flutter build windows "${args[@]}"; }
+      # Ohne die C++-Laufzeit startet das Programm auf einem frischen Windows nicht. Steam kann sie
+      # auch selbst installieren; neben dem Programm liegend braucht es dafür keine Rückfrage.
+      - name: C++-Laufzeit beilegen
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $crt = Get-ChildItem "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory | Where-Object { $_.FullName -notmatch 'onecore|debug' } | Sort-Object FullName | Select-Object -Last 1
+          foreach ($d in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
+            Copy-Item "$($crt.FullName)\$d" build\windows\x64\runner\Release\
+          }
+          Get-ChildItem build\windows\x64\runner\Release
+      - name: Startet das Programm?
+        shell: pwsh
+        run: |
+          $p = Start-Process build\windows\x64\runner\Release\mordakte.exe -PassThru
+          Start-Sleep -Seconds 12
+          if ($p.HasExited) { throw "Das Programm hat sich nach dem Start beendet (Code $($p.ExitCode))." }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bild = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bild).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bild.Save("$pwd\windows-start.png")
+          Stop-Process -Id $p.Id
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mordakte-windows
+          path: build/windows/x64/runner/Release
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: startbild-windows
+          path: windows-start.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  linux:
+    name: Linux und Steam Deck
+    # Die älteste angebotene Fassung: Ihr Programm läuft auch auf neueren Systemen.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clang cmake ninja-build pkg-config libgtk-3-dev libasound2-dev liblzma-dev
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-${{ env.FLUTTER_VERSION }}-desktop-${{ runner.os }}-${{ runner.arch }}
+      - name: Linux-Programm bauen
+        run: |
+          source tool/flutter_env.sh
+          python3 tool/ci/check_server_url.py
+          args=(--release --build-number "$GITHUB_RUN_NUMBER")
+          args+=(--dart-define="FASSUNG=$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)-$GITHUB_RUN_NUMBER-${GITHUB_SHA::7}")
+          while IFS= read -r zeile; do
+            if [ -n "$zeile" ]; then args+=("$zeile"); fi
+          done < <(bash tool/ci/dart_defines.sh)
+          # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+          flutter build linux "${args[@]}" || { sleep 20; flutter build linux "${args[@]}"; }
+          # Das Archiv behält die Ausführrechte, ein Artefakt nicht.
+          tar -C build/linux/x64/release/bundle -czf mordakte-linux.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mordakte-linux
+          path: mordakte-linux.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  macos:
+    name: macOS (ohne Apple-Signatur)
+    # Intel-Mac: eigene Warteschlange, meist schneller frei. Das Programm läuft auf Intel und Apple Silicon.
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Flutter-SDK wiederherstellen
+        uses: actions/cache@v4
+        with:
+          path: .werkzeug/flutter
+          key: flutter-${{ env.FLUTTER_VERSION }}-desktop-${{ runner.os }}-${{ runner.arch }}
+      - name: macOS-App bauen
+        run: |
+          source tool/flutter_env.sh
+          python3 tool/ci/check_server_url.py
+          args=(--release --build-number "$GITHUB_RUN_NUMBER")
+          args+=(--dart-define="FASSUNG=$(sed -n 's/^version: *//p' pubspec.yaml | cut -d+ -f1)-$GITHUB_RUN_NUMBER-${GITHUB_SHA::7}")
+          while IFS= read -r zeile; do
+            if [ -n "$zeile" ]; then args+=("$zeile"); fi
+          done < <(bash tool/ci/dart_defines.sh)
+          # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+          flutter build macos "${args[@]}" || { sleep 20; flutter build macos "${args[@]}"; }
+          ditto -c -k --keepParent build/macos/Build/Products/Release/Mordakte.app mordakte-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mordakte-macos
+          path: mordakte-macos.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  steam:
+    name: Zu Steam hochladen
+    needs: [windows, linux, macos]
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.steam_hochladen }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: steam
+    env:
+      STEAM_APP_ID: ${{ vars.STEAM_APP_ID }}
+      STEAM_BENUTZER: ${{ secrets.STEAM_BENUTZER }}
+      STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+      STEAM_ZWEIG: ${{ inputs.steam_zweig }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: artefakte
+          pattern: mordakte-*
+      - name: Inhalte ordnen
+        run: bash steam/inhalt_ordnen.sh artefakte steam/inhalt
+      - name: Bauskripte erzeugen
+        run: python3 steam/bauskripte.py --app "$STEAM_APP_ID" --zweig "$STEAM_ZWEIG" --beschreibung "Lauf $GITHUB_RUN_NUMBER, $GITHUB_SHA"
+      - name: SteamCMD einrichten und hochladen
+        run: bash steam/hochladen.sh

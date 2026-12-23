@@ -18,7 +18,7 @@ SchlosskellerRaum _raum({String pfad = 'ahmet', KartenKatalog? katalog, bool fes
 );
 
 /// Die vier Altakten (Modell legacy, ohne Vorleser-Sitz); sie laufen online wie vor M3.
-const _altakten = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'];
+const _altakten = ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'];
 
 /// Raum einer Akte [akte] mit ihrem ersten Täterpfad (der Pfad steht im Ergebnis).
 (SchlosskellerRaum, String) _akteRaum(String akte) {

@@ -1,0 +1,54 @@
+import 'package:mordakte_core/mordakte_core.dart';
+import 'package:test/test.dart';
+
+void main() {
+  test('Namen führen zur passenden Gestalt', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: name.toLowerCase().replaceAll(' ', '_'), name: name);
+    expect(g('cabinet', 'Telefonzelle'), 'telefonzelle');
+    expect(g('cabinet', 'Ölbild mit falschem Tresor'), 'gemaelde');
+    expect(g('cabinet', 'Wandtresor'), 'tresor');
+    expect(g('seat', 'Sitzbank'), isNull);
+    expect(g('seat', 'Bank am Kamin'), 'party_bank');
+    expect(g('tv', 'Kamera 2'), 'kamera');
+    expect(g('tv', 'Fernseher'), isNull);
+    expect(g('wardrobe', 'Schrank mit Mänteln'), 'kleiderschrank_offen');
+    expect(g('fireplace', 'Kamin'), isNull);
+    expect(g('crate', 'Bienenkasten'), 'bienenkasten');
+    expect(g('party_brunnen', 'Alter Brunnen'), 'ziehbrunnen');
+    expect(g('party_brunnen', 'Brunnen'), isNull);
+  });
+
+  test('Einrichtung der Detektei', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    expect(g('wardrobe', 'Der verschlossene Schrank'), 'siegelschrank');
+    expect(g('wardrobe', 'Vales versiegelter Schrank'), 'valeschrank');
+    expect(g('statue', 'Büste von Vale'), 'bueste');
+    expect(g('statue', 'Büste von Vale mit Schal'), 'bueste_schal');
+    expect(g('statue', 'Büste von Vale ohne Nase'), 'bueste_nasenlos');
+    expect(g('desk', 'Tisch mit dem Tonbandgerät'), 'tonbandtisch');
+    expect(g('cabinet', 'Kommode mit dem Radio'), 'radiokommode');
+    expect(g('party_truhe', 'Alte Seekiste'), 'seekiste');
+    expect(g('stove', 'Kachelofen'), 'kachelofen');
+    expect(g('stove', 'Heizkessel'), 'heizkessel');
+    expect(g('wardrobe', 'Fahrstuhl, außer Betrieb'), 'fahrstuhl');
+    expect(g('desk', 'Empfang mit dem Telefon'), 'telefontisch');
+    expect(g('crate', 'Umzugskisten'), 'umzugskisten');
+    expect(g('counter', 'Bord mit siebzehn Tassen'), 'tassenbord');
+    expect(g('fridge', 'Kühlschrank mit Zetteln'), 'zettelkuehlschrank');
+    // Die einfachen Namen behalten ihre bisherige Zeichnung.
+    expect(g('fridge', 'Kühlschrank'), isNull);
+    expect(g('statue', 'Statue'), isNull);
+  });
+
+  test('Jede Gestalt aus den Akten hat eine Höhe', () {
+    for (final e in gestaltHoehen.entries) {
+      expect(e.value, inInclusiveRange(0, 3), reason: e.key);
+    }
+  });
+
+  test('Die Gestalt ändert nie, ob ein Ding blockiert', () {
+    final p = PropDef(type: 'cabinet', x: 1, y: 1, gestalt: 'sonnenliege');
+    expect(p.spec.blocks, isTrue);
+    expect(p.hoehe, gestaltHoehen['sonnenliege']);
+  });
+}

@@ -1,0 +1,52 @@
+{
+  "settingId": "siegel",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung konrad.",
+  "eintraege": [
+    {
+      "rolle": "konrad",
+      "tarnung": "Du sagst: Du hast gekurbelt, zwanzig Minuten lang, und dein Arm tut immer noch weh. Reib ihn ruhig. Bleib dabei sachlich und erkläre jedem, der fragt, den Generator. Sehr genau.",
+      "tatwissen": [
+        {
+          "text": "Am Montag findest du den Bericht des Professors über den Südschacht."
+        },
+        {
+          "ref": "spur:spur_kasten_bericht"
+        },
+        {
+          "text": "Nach dem Essen steckst du den Silberhammer in deine Werkzeugtasche, zwischen die anderen Hämmer."
+        },
+        {
+          "text": "Im Sturm lässt du nach zwei Minuten die Kurbel los und tastest dich zum Grab. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst die Teedose mit, stemmst die Tür zu und verschließt sie mit roter Masse aus dem Eimer."
+        },
+        {
+          "ref": "spur:spur_tuer_konrad"
+        },
+        {
+          "text": "Nach dem Sturm trägst du Kisten ins Magazin. Dort versteckst du die Dose zwischen deinen Zahnrädern."
+        },
+        {
+          "ref": "spur:spur_ersatzteile_dose"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_konrad_kasten"
+        },
+        {
+          "ref": "luege:luege_konrad_schacht"
+        },
+        {
+          "ref": "nebendelikt:nd_eis"
+        },
+        {
+          "text": "Kommt es heraus, hört das Geräusch in deinem Kopf nie wieder auf."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

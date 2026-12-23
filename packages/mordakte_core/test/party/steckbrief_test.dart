@@ -284,6 +284,25 @@ void main() {
     }
   });
 
+  // Akten neben dem Schlosskeller mit eigenen Steckbriefen: Wortlaut mit Kommissar aus der Akte,
+  // der Rest aus der gemeinsamen Basis. Den Inhalt prüft akte_pruefen.
+  for (final akte in ['sendeschluss', 'abendfrieden', 'siegel']) {
+    test('$akte: Übersicht und je Figur eine Seite A4, der Kommissar statt des Detektivs', () async {
+      final kn = ladeKanon(akte);
+      final sammlung = Textsammlung.lade((p) => leseJson('$repoWurzel/content/party/$akte/$p'))
+        ..ergaenzeUi(Textsammlung.lade((p) => leseJson('$repoWurzel/content/party/basis-ui/$p')));
+      final kx = SteckbriefKontext(kn, Texte(kn, sammlung), druckStil,
+          steckbriefe: _steckbriefe(leseJson('$repoWurzel/content/party/$akte/steckbriefe.json')), detektiv: 'm');
+      final alles = pdfPruefen((await steckbriefeGesamt(kx)).bytes);
+      final ueb = pdfPruefen((await uebersichtDatei(kx)).bytes);
+      expect(alles.a4, isTrue);
+      expect(alles.seiten, ueb.seiten + kn.figuren.length + 1);
+      final text = flach(alles.text);
+      expect(text, contains('Kommissar oder Kommissarin'));
+      expect(RegExp('Detektiv|Geburtstag|Täter').hasMatch(text), isFalse);
+    });
+  }
+
   test('Dateien: Übersicht, alles in einer Datei, je Figur ein Steckbrief mit Figurennamen (A-059)', () async {
     final dateien = await steckbriefDateien(k, rollen: 5);
     final ids = uebersichtFiguren(k, rollen: 5);

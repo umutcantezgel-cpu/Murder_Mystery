@@ -1,0 +1,79 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "wahl",
+  "hinweis": "Gruppenwahl der vier Kernrollen, mit Sabotage.",
+  "eintraege": [
+    {
+      "id": "gw_hannes_1",
+      "a": "Ich gestehe dem Kommissar, dass ich die Gläser nicht alle selbst esse. Wer sie isst, sage ich noch nicht.",
+      "b": "Ich schweige. Das Regal ist meine Sache, und den Garten brauche ich noch.",
+      "sabotage": "Ich halte mich zurück und erkläre lieber, wie man Linsen einweicht. Das dauert über Nacht."
+    },
+    {
+      "id": "gw_hannes_2",
+      "a": "Ich sage dem Kommissar, dass Gisela heute nichts essen wollte. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Gisela hat bei mir gegessen, als sonst niemand mehr kam. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich erzähle dem Kommissar lieber von meiner ersten Suppe. Sie war sehr dünn und sehr mutig."
+    },
+    {
+      "id": "gw_hannes_3",
+      "a": "Ich sage offen: Ich verkaufe Gurken an Leute aus der Stadt. Das Glas kostet vier Euro, mit Dill fünf.",
+      "b": "Ich halte dicht. Wer nach dem Regal fragt, bekommt einen Teller und keine Antwort.",
+      "sabotage": "Ich halte mich zurück und fülle dem Kommissar den Teller nach. Dreimal."
+    },
+    {
+      "id": "gw_jutta_1",
+      "a": "Ich deute dem Kommissar an, dass unter meiner Plane kein Mulch liegt. Mehr bringe ich nicht über die Lippen.",
+      "b": "Ich schweige. Zahlen lügen nicht, und nach Wellen hat keiner gefragt.",
+      "sabotage": "Ich halte mich zurück und lese dem Kommissar lieber den Kassenbericht vor. Von vorn."
+    },
+    {
+      "id": "gw_jutta_2",
+      "a": "Ich sage dem Kommissar, dass Swantje mehr weiß, als in ihren Protokollen steht. Damit bringe ich sie in eine schwierige Lage.",
+      "b": "Swantje hat meine Tränen nie ins Protokoll geschrieben. Ich halte zu ihr und sage nichts.",
+      "sabotage": "Ich erkläre dem Kommissar lieber die Pfandregelung. Sie hat elf Punkte."
+    },
+    {
+      "id": "gw_jutta_3",
+      "a": "Ich gebe zu: Es ist ein Schwimmbecken, und es ist herrlich. Die Wasserrechnung bezahle ich selbst.",
+      "b": "Ich halte dicht. Das Becken übrigens auch.",
+      "sabotage": "Ich halte mich zurück und zähle lieber noch einmal das Wechselgeld. Laut."
+    },
+    {
+      "id": "gw_ruediger_1",
+      "a": "Ich sage dem Kommissar, dass in meiner Laube mehr steht als Werkzeug. Den Rest muss er selbst sehen.",
+      "b": "Die Laube bleibt zu. Ich sage nichts, und das fällt bei mir nicht auf.",
+      "sabotage": "Ich halte mich zurück und erkläre lieber, wie man eine Angelfliege bindet. Sehr langsam."
+    },
+    {
+      "id": "gw_ruediger_2",
+      "a": "Ich sage dem Kommissar, dass Tarek mich in der Ruheprobe genau sehen konnte. Damit bringe ich meinen Freund in eine schwierige Lage.",
+      "b": "Tarek hat mich noch nie nach dem Licht in der Laube gefragt. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich erzähle dem Kommissar lieber von einem Hecht. Er wird bei jedem Satz länger."
+    },
+    {
+      "id": "gw_ruediger_3",
+      "a": "Ich gebe zu: Ich wohne hier, Sommer wie Winter. Es ist kalt, aber die Nachbarn sind nett.",
+      "b": "Ich schweige. Wo ich schlafe, geht den Verein nichts an.",
+      "sabotage": "Ich halte mich zurück und lege mich lieber noch einmal hin."
+    },
+    {
+      "id": "gw_gisela_1",
+      "a": "Ich deute dem Kommissar an, dass nicht jede Rose hier geboren wurde. Mehr sage ich nicht.",
+      "b": "Meine Rosen bleiben mein Geheimnis. Ich lächle und sage nichts.",
+      "sabotage": "Ich halte mich zurück und erzähle lieber von meinen neun Siegen. Einzeln."
+    },
+    {
+      "id": "gw_gisela_2",
+      "a": "Ich sage dem Kommissar, dass Walter mehr über mich weiß als jeder andere. Damit bringe ich ihn in eine blöde Lage.",
+      "b": "Walter hat nie ein Wort über mich verloren. Ich halte zu ihm und sage nichts.",
+      "sabotage": "Ich erkläre dem Kommissar lieber den Unterschied zwischen Strauchrose und Kletterrose."
+    },
+    {
+      "id": "gw_gisela_3",
+      "a": "Ich sage es laut, damit es alle hören: Die Rosen sind gekauft. Drei zum Preis von zwei.",
+      "b": "Ich schweige. Eine Königin erklärt sich nicht.",
+      "sabotage": "Ich halte mich zurück und schenke dem Kommissar lieber eine Rose. Das Preisschild ist ab."
+    }
+  ]
+}

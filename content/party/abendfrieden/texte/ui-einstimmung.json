@@ -1,0 +1,39 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.anlage",
+      "text": "Hinter dem Bahndamm"
+    },
+    {
+      "id": "ui.einstimmung.titel.ordnung",
+      "text": "Das kleine Regelbuch"
+    },
+    {
+      "id": "ui.einstimmung.titel.halm",
+      "text": "Der Mann mit Zollstock"
+    },
+    {
+      "id": "ui.einstimmung.titel.nachbarn",
+      "text": "Über den Zaun"
+    },
+    {
+      "id": "ui.einstimmung.titel.stille",
+      "text": "Zehn Minuten Stille"
+    },
+    {
+      "id": "ui.einstimmung.titel.zucchini",
+      "text": "Der Sommer der Zucchini"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Heute wird gefeiert"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

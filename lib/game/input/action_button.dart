@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../mordakte_game.dart';
+import '../scene/wahl_zeichen.dart';
 
 /// Runder Aktionsknopf (88 px). Reagiert auf rohe Pointer-Events, damit er
 /// gleichzeitig mit dem Joystick bedient werden kann.
@@ -36,34 +37,39 @@ class _ActionButtonState extends State<ActionButton> {
           },
           onPointerUp: (_) => setState(() => _pressed = false),
           onPointerCancel: (_) => setState(() => _pressed = false),
-          child: AnimatedScale(
-            scale: _pressed ? 0.9 : 1,
-            duration: const Duration(milliseconds: 90),
-            child: SizedBox(
-              width: widget.size,
-              height: widget.size,
-              child: CustomPaint(
-                painter: _ButtonPainter(
-                  enabled: enabled,
-                  kind: target?.kind ?? '',
-                  accent: accent,
-                  progress: game.channelProgress,
-                ),
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 34),
-                    child: Text(
-                      target?.label ?? '',
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: (target?.label.length ?? 0) > 12 ? 10 : 11.5,
-                        height: 1.05,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.2,
-                        color: enabled ? const Color(0xFFF3E9DC) : const Color(0x66F3E9DC),
-                        shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 2)],
+          // Ohne Ziel tritt der Knopf zurück; kommt eines in Reichweite, springt er vor.
+          child: AnimatedOpacity(
+            opacity: enabled ? 1 : 0.45,
+            duration: const Duration(milliseconds: 180),
+            child: AnimatedScale(
+              scale: _pressed
+                  ? 0.9
+                  : enabled
+                  ? 1
+                  : 0.8,
+              duration: Duration(milliseconds: _pressed ? 90 : 260),
+              curve: _pressed ? Curves.easeOut : Curves.easeOutBack,
+              child: SizedBox(
+                width: widget.size,
+                height: widget.size,
+                child: CustomPaint(
+                  painter: _ButtonPainter(enabled: enabled, kind: target?.kind ?? '', accent: accent, progress: game.channelProgress),
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 34),
+                      child: Text(
+                        target?.label ?? '',
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: (target?.label.length ?? 0) > 9 ? 10 : 11.5,
+                          height: 1.05,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.2,
+                          color: enabled ? const Color(0xFFF3E9DC) : const Color(0x66F3E9DC),
+                          shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 2)],
+                        ),
                       ),
                     ),
                   ),
@@ -89,31 +95,22 @@ class _ButtonPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final r = size.shortestSide / 2;
-    canvas.drawCircle(c.translate(0, 2), r, Paint()..color = const Color(0x66000000));
-    canvas.drawCircle(
-      c,
-      r - 1,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-0.3, -0.4),
-          colors: enabled
-              ? [Color.lerp(const Color(0xFF2A2230), accent, 0.25)!, const Color(0xFF120E16)]
-              : [const Color(0xFF26242A), const Color(0xFF141317)],
-        ).createShader(Rect.fromCircle(center: c, radius: r)),
-    );
-    canvas.drawCircle(c, r - 2, Paint()
-      ..color = enabled ? accent.withValues(alpha: 0.9) : const Color(0x33FFFFFF)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = enabled ? 2.4 : 1.4);
+    WahlZeichen.knopf(canvas, c, r - 2, akzent: enabled ? accent : null);
     final p = progress.value;
     if (enabled && kind == 'cancel' && p > 0) {
-      canvas.drawArc(Rect.fromCircle(center: c, radius: r - 6), -math.pi / 2, math.pi * 2 * p.clamp(0.0, 1.0), false, Paint()
-        ..color = accent
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeCap = StrokeCap.round);
+      canvas.drawArc(
+        Rect.fromCircle(center: c, radius: r - 6),
+        -math.pi / 2,
+        math.pi * 2 * p.clamp(0.0, 1.0),
+        false,
+        Paint()
+          ..color = accent
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4
+          ..strokeCap = StrokeCap.round,
+      );
     }
-    final ic = c.translate(0, -12);
+    final ic = c.translate(0, kind.isEmpty ? 0 : -12);
     final ink = Paint()
       ..color = enabled ? const Color(0xFFF3E9DC) : const Color(0x55F3E9DC)
       ..style = PaintingStyle.stroke
@@ -122,12 +119,8 @@ class _ButtonPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round;
     final fill = Paint()..color = ink.color;
     switch (kind) {
-      case 'search':
-      case 'body':
-      case 'blood':
-      case 'trace':
-        canvas.drawCircle(ic.translate(-3, -3), 8, ink);
-        canvas.drawLine(ic.translate(3, 3), ic.translate(9, 9), ink..strokeWidth = 3.4);
+      case 'search' || 'body' || 'blood' || 'trace':
+        WahlZeichen.handlungsbild(canvas, ic, Handlungsbild.suchen, ink.color, groesse: 2.3);
         if (kind == 'trace') canvas.drawCircle(ic.translate(-3, -3), 2.5, Paint()..color = const Color(0xFFE04050));
       case 'lab':
         final flask = Path()
@@ -147,12 +140,7 @@ class _ButtonPainter extends CustomPainter {
         canvas.drawCircle(ic.translate(-2.5, 1), 1.2, fill);
         canvas.drawCircle(ic.translate(2.5, 1), 1.2, fill);
       case 'npc':
-        final b = RRect.fromRectAndRadius(Rect.fromCenter(center: ic.translate(0, -2), width: 22, height: 15), const Radius.circular(6));
-        canvas.drawRRect(b, ink);
-        canvas.drawLine(ic.translate(-4, 5.5), ic.translate(-7, 10), ink);
-        for (final dx in [-5.0, 0.0, 5.0]) {
-          canvas.drawCircle(ic.translate(dx, -2), 1.4, fill);
-        }
+        WahlZeichen.handlungsbild(canvas, ic, Handlungsbild.sprechen, ink.color, groesse: 2.2);
       case 'item':
         canvas.drawLine(ic.translate(0, -10), ic.translate(0, 4), ink);
         canvas.drawLine(ic.translate(-5, -1), ic.translate(0, 4), ink);

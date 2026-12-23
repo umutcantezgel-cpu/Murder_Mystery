@@ -1,0 +1,3354 @@
+{
+ "format": "tagesfall/1",
+ "hinweis": "Fall des Tages: kurze Fälle für zwei Minuten. Jeder Fall hat genau eine Aussage, die nicht stimmen kann; loesung ist ihr Platz ab null. Der Tag zählt reihum durch die Liste, neue Fälle kommen hinten dran.",
+ "faelle": [
+  {
+   "id": "trockener-mantel",
+   "titel": "Der trockene Mantel",
+   "untertitel": "Café Linde, ein Nachmittag im November",
+   "text": "Seit dem Morgen regnet es ohne Pause. Um vier Uhr fehlt auf der Theke die Spendendose für das Tierheim. Drei Gäste sitzen noch im Café. An der Garderobe hängen ein grüner und ein blauer Mantel, beide tropfen. Der graue Mantel daneben ist trocken.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Nadja",
+     "beschreibung": "Der grüne Mantel gehört ihr",
+     "behauptung": "Ich bin gerade erst zur Tür herein. Von einer Dose weiß ich nichts.",
+     "look": {
+      "coat": "#3f7a4a",
+      "skin": "#e2b893",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Olaf",
+     "beschreibung": "Der blaue Mantel gehört ihm",
+     "behauptung": "Ich war kurz draußen und habe telefoniert. Als ich ging, stand die Dose noch da.",
+     "look": {
+      "coat": "#35568c",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Renate",
+     "beschreibung": "Der graue Mantel gehört ihr",
+     "behauptung": "Ich bin vor fünf Minuten zu Fuß vom Bahnhof gekommen. Da war die Dose schon weg.",
+     "look": {
+      "coat": "#7d7f86",
+      "skin": "#7c4f31",
+      "hair": "#b9b4ac",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Sieh dir die Mäntel an.",
+   "erklaerung": "Wer durch diesen Regen läuft, hat keinen trockenen Mantel. Renate saß schon seit dem Morgen im Café. Die Dose steckte in ihrer Tasche."
+  },
+  {
+   "id": "kuckuck",
+   "titel": "Der Kuckuck",
+   "untertitel": "Pension Talblick, ein Nachmittag im Mai",
+   "text": "Im Flur hängt eine Kuckucksuhr. Zu jeder vollen Stunde ruft der Kuckuck die Stunde aus. Zur halben Stunde ruft er genau ein Mal. Um halb fünf verschwand aus Zimmer drei eine Halskette. Die Wirtin fragt ihre drei Gäste.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Henning",
+     "beschreibung": "Gast in Zimmer zwei",
+     "behauptung": "Ich saß genau um halb fünf im Flur. Der Kuckuck rief gerade vier Mal.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#7c4f31",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Margot",
+     "beschreibung": "Gast in Zimmer eins",
+     "behauptung": "Um halb fünf saß ich im Garten. Den Kuckuck hört man bis dorthin nicht.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#f0cfb6",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Leyla",
+     "beschreibung": "Gast in Zimmer vier",
+     "behauptung": "Ich war unter der Dusche. Von der Uhr habe ich nichts mitbekommen.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#f3d8c6",
+      "hair": "#3b2a20",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Zähle die Rufe mit.",
+   "erklaerung": "Um halb fünf ruft der Kuckuck nur ein Mal. Henning saß also nicht im Flur. Er war gerade in Zimmer drei."
+  },
+  {
+   "id": "teekanne",
+   "titel": "Die Teekanne",
+   "untertitel": "Polizeiwache, ein Mittwochmorgen",
+   "text": "Bei der alten Frau Sommer war in der Nacht ein Einbrecher. Die Kommissarin ruft drei Bekannte an. Sie sagt jedes Mal nur einen Satz: Bei Frau Sommer wurde heute Nacht eingebrochen.",
+   "frage": "Wer war es?",
+   "personen": [
+    {
+     "name": "Ulla",
+     "beschreibung": "Nachbarin",
+     "behauptung": "Um Himmels willen! Geht es ihr gut? Ich gehe sofort hinüber.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Bernd",
+     "beschreibung": "Neffe",
+     "behauptung": "Wie furchtbar! Wer nimmt denn einer alten Frau die silberne Teekanne weg?",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#a56c45",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Philipp",
+     "beschreibung": "Hausmeister",
+     "behauptung": "Das Schloss unten klemmt seit Wochen. Ich habe es schon drei Mal gemeldet.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f0cfb6",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Wer weiß mehr, als er gehört hat?",
+   "erklaerung": "Von einer Teekanne hat die Kommissarin kein Wort gesagt. Davon konnte nur wissen, wer sie mitgenommen hat."
+  },
+  {
+   "id": "alter-atlas",
+   "titel": "Der alte Atlas",
+   "untertitel": "Villa am Stadtpark, ein Dienstag",
+   "text": "Aus einem alten Atlas ist eine wertvolle Briefmarke verschwunden. Sie war hoch versichert. Im Haus waren gestern nur der Besitzer, seine Enkelin und der Mann, der das neue Regal geliefert hat.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Paula",
+     "beschreibung": "Enkelin",
+     "behauptung": "Ich habe mir nur die Karte von Italien angesehen. Eine Marke lag da nicht.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#f0cfb6",
+      "hair": "#5a4630",
+      "hat": "bun",
+      "build": "small",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Egon",
+     "beschreibung": "Besitzer des Atlas",
+     "behauptung": "Die Marke lag immer am selben Platz, zwischen Seite einundvierzig und Seite zweiundvierzig.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#d8d4cc",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Ron",
+     "beschreibung": "Lieferant",
+     "behauptung": "Ich habe den Atlas ins neue Regal gestellt. Aufgeschlagen habe ich ihn nicht.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#7c4f31",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Nimm ein Buch in die Hand und blättere.",
+   "erklaerung": "Seite einundvierzig und Seite zweiundvierzig sind Vorderseite und Rückseite desselben Blatts. Dazwischen passt nichts. Egon hatte die Marke längst verkauft und wollte auch noch das Geld der Versicherung."
+  },
+  {
+   "id": "eis-im-glas",
+   "titel": "Eis im Glas",
+   "untertitel": "Gartenlokal am See, ein heißer Nachmittag im Juli",
+   "text": "Am Steg fehlt ein Ruderboot. Drei Gäste sitzen in der prallen Sonne und wollen ihren Platz seit zwei Stunden nicht verlassen haben. Vor Gerda klebt ein leerer Eisbecher am Tisch. Vor Florian liegt ein halb gelöstes Rätsel. Vor Anton steht ein volles Glas Limonade, darin klirren große Eiswürfel.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Gerda",
+     "beschreibung": "Sitzt vor dem Eisbecher",
+     "behauptung": "Das Eis war nach fünf Minuten weg. Seitdem sitze ich hier und schwitze.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Florian",
+     "beschreibung": "Sitzt vor dem Rätsel",
+     "behauptung": "Ich hänge seit zwei Stunden an diesem Rätsel. Ein Boot habe ich nicht gesehen.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#d7a57c",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Anton",
+     "beschreibung": "Sitzt vor der Limonade",
+     "behauptung": "Mein Glas steht seit zwei Stunden hier. Ich habe es noch nicht angerührt.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Denk an die Hitze.",
+   "erklaerung": "In der prallen Sonne schmelzen Eiswürfel in wenigen Minuten. Antons Glas kam gerade erst an den Tisch, und er selbst kam gerade erst vom See."
+  },
+  {
+   "id": "regenbogen",
+   "titel": "Der Regenbogen",
+   "untertitel": "Campingplatz, ein Abend im Juli",
+   "text": "Kurz vor Sonnenuntergang zog ein Schauer vorbei, und die Sonne schien weiter. In diesen Minuten verschwand am Kiosk ein ganzer Karton Eis. Die Polizistin fragt drei Camper, wo sie waren.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Nils",
+     "beschreibung": "Stand am See",
+     "behauptung": "Ich habe genau in die untergehende Sonne geschaut. Direkt darüber stand ein riesiger Regenbogen.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#f0cfb6",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Frieda",
+     "beschreibung": "Stand unter dem Vordach",
+     "behauptung": "Ich habe gewartet, bis der Regen vorbei war. Er hat auf das Blech getrommelt.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#7c4f31",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Samira",
+     "beschreibung": "Stand auf dem Hügel",
+     "behauptung": "Die Sonne wärmte mir den Rücken. Über dem Wald vor mir stand der Regenbogen.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#d7a57c",
+      "hair": "#7b4a2b",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Zwei haben den Regenbogen gesehen. Nur eine Richtung kann stimmen.",
+   "erklaerung": "Einen Regenbogen sieht man nur, wenn man die Sonne im Rücken hat. Über der untergehenden Sonne steht nie einer. Außerdem war die Zunge von Nils ganz blau vom Eis."
+  },
+  {
+   "id": "grosses-kino",
+   "titel": "Großes Kino",
+   "untertitel": "Kino Capitol, ein Freitagabend",
+   "text": "Nach zehn Minuten ging der Projektor kaputt. Alle bekamen ihr Geld zurück, und das Kino machte zu. Eine Stunde später fehlte nebenan im Süßwarenladen die Kasse.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Falk",
+     "beschreibung": "Hatte Platz neun",
+     "behauptung": "Ich saß bis zum Abspann im Kino. Das Ende hat mich zu Tränen gerührt.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#e2b893",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Greta",
+     "beschreibung": "Hatte Platz vier",
+     "behauptung": "Ich bin nach Hause und habe mir Nudeln gekocht. Der Abend war gelaufen.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#d7a57c",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Bela",
+     "beschreibung": "Arbeitet im Kino",
+     "behauptung": "Ich habe den ganzen Abend am Projektor geschraubt. Meine Hände sind noch schwarz.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Wie viel vom Film war zu sehen?",
+   "erklaerung": "Das Ende hat an diesem Abend niemand gesehen. Falk wusste nicht, dass der Projektor kaputt war. Er war nämlich nie im Kino."
+  },
+  {
+   "id": "frischer-schnee",
+   "titel": "Frischer Schnee",
+   "untertitel": "Am Dorfrand, ein Morgen im Januar",
+   "text": "Bis Mitternacht hat es kräftig geschneit, danach fiel keine Flocke mehr. Am Morgen fehlt aus dem Schuppen der teure Rennschlitten. Drei Nachbarn öffnen ihre Haustüren. Vor allen dreien liegt der Schnee glatt und unberührt.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Ida",
+     "beschreibung": "Haus mit dem roten Zaun",
+     "behauptung": "Ich lag um zehn im Bett. Der Wecker hat mich gerade erst geweckt.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#c98f66",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Kolja",
+     "beschreibung": "Haus an der Brücke",
+     "behauptung": "Ich bin um elf nach Hause gekommen. Da hat es noch dicht geschneit.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#f3d8c6",
+      "hair": "#3b2a20",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Wilma",
+     "beschreibung": "Haus am Wald",
+     "behauptung": "Ich kam erst um eins nach Hause und bin gleich schlafen gegangen.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Schnee merkt sich, wer kommt und wer geht.",
+   "erklaerung": "Wer nach Mitternacht heimkommt, hinterlässt Spuren im frischen Schnee. Vor Wilmas Tür sind keine. Sie war also längst zu Hause, als der Schlitten verschwand, und wollte das verbergen."
+  },
+  {
+   "id": "roemische-muenze",
+   "titel": "Die römische Münze",
+   "untertitel": "Antikmarkt, ein Samstag",
+   "text": "Auf dem Antikmarkt gibt jemand Fälschungen als echt aus. Die Marktleiterin geht an drei Ständen vorbei und hört genau zu.",
+   "frage": "Wer betrügt?",
+   "personen": [
+    {
+     "name": "Ludger",
+     "beschreibung": "Verkauft Möbel",
+     "behauptung": "Der Stuhl ist ein Nachbau. Das steht auch auf dem Schild.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Carla",
+     "beschreibung": "Verkauft Münzen",
+     "behauptung": "Echt römisch! Die Jahreszahl ist sogar eingeprägt: vierundvierzig vor Christus.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#e2b893",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Wim",
+     "beschreibung": "Verkauft Uhren",
+     "behauptung": "Die Taschenuhr geht jeden Tag zehn Minuten nach. Dafür ist sie billig.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Woher hätte man das damals wissen sollen?",
+   "erklaerung": "Damals konnte niemand wissen, dass die Jahre später einmal so gezählt werden. Auf einer echten Münze steht das nicht. Die von Carla ist keine zehn Jahre alt."
+  },
+  {
+   "id": "papagei",
+   "titel": "Der Papagei",
+   "untertitel": "Wohnung am Marktplatz, ein Freitag",
+   "text": "In der Nacht wurde der Schmuck von Frau Winter gestohlen. Ihr Papagei Kiko konnte bisher nur seinen Namen sagen. Seit dieser Nacht kreischt er einen neuen Satz: Nicht so laut, mein Goldstück!",
+   "frage": "Wer war in der Wohnung?",
+   "personen": [
+    {
+     "name": "Rolf",
+     "beschreibung": "Klempner",
+     "behauptung": "Ich kenne weder den Vogel noch den Schmuck. Aber fragen Sie ruhig weiter, mein Goldstück.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#c98f66",
+      "hair": "#c9c4ba",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Detlef",
+     "beschreibung": "Nachbar",
+     "behauptung": "Ich habe bis spät ferngesehen. Der Vogel hat gekreischt wie eine Säge.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f3d8c6",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Sonja",
+     "beschreibung": "Friseurin",
+     "behauptung": "Frau Winter ist meine liebste Kundin. In ihrer Wohnung war ich noch nie.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#e2b893",
+      "hair": "#d9b46a",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Hör genau hin, wie die drei reden.",
+   "erklaerung": "Kiko plappert nach, was er in der Nacht gehört hat. Von den dreien sagt nur Rolf mein Goldstück. Der Papagei bekam zum Dank eine Handvoll Nüsse."
+  },
+  {
+   "id": "neumond",
+   "titel": "Neumond",
+   "untertitel": "Obstgarten, eine Nacht im September",
+   "text": "Nachts um zwei hat jemand im Obstgarten alle Birnen gepflückt. Straßenlampen gibt es dort nicht. Im Kalender der Polizistin steht an diesem Tag ein schwarzer Kreis und daneben das Wort Neumond.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Dagmar",
+     "beschreibung": "Wohnt am Obstgarten",
+     "behauptung": "Ich bin vom Rascheln aufgewacht, gesehen habe ich nichts. Es war stockfinster.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#a56c45",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Lutz",
+     "beschreibung": "Wohnt gegenüber",
+     "behauptung": "Ich habe geschlafen wie ein Stein. Meine Frau sagt, ich habe geschnarcht.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#f0cfb6",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Theo",
+     "beschreibung": "Hat eine lange Leiter",
+     "behauptung": "Im hellen Mondlicht habe ich einen Mann mit Leiter gesehen. Er trug eine rote Mütze.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#d7a57c",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Was bedeutet der schwarze Kreis?",
+   "erklaerung": "Bei Neumond gibt es kein Mondlicht. Theo hat den Mann mit der Mütze erfunden, damit niemand nach seiner eigenen Leiter fragt."
+  },
+  {
+   "id": "frisch-gestrichen",
+   "titel": "Frisch gestrichen",
+   "untertitel": "Stadtpark, ein sonniger Nachmittag",
+   "text": "Am Brunnen steht eine einzige Bank. Sie wurde um elf Uhr grün gestrichen und klebt noch am Nachmittag. Das Warnschild ist umgefallen. Um halb eins hat jemand am Kiosk die Kasse geleert. Drei Leute waren in der Nähe, und niemand von ihnen hat einen Farbfleck.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Selma",
+     "beschreibung": "Trägt ein helles Kleid",
+     "behauptung": "Ich lag auf der Wiese und habe geschlafen. Das Gras klebt mir noch am Rücken.",
+     "look": {
+      "coat": "#e6dcc0",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Vincent",
+     "beschreibung": "Trägt eine weiße Hose",
+     "behauptung": "Von zwölf bis eins saß ich auf der Bank am Brunnen und habe gelesen.",
+     "look": {
+      "coat": "#e9e7e1",
+      "skin": "#e2b893",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Jonte",
+     "beschreibung": "Trägt Laufschuhe",
+     "behauptung": "Ich bin meine Runden gelaufen. Am Brunnen habe ich nur kurz getrunken.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#f0cfb6",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Achte auf die Farbe.",
+   "erklaerung": "Wer um zwölf auf dieser Bank sitzt, steht mit grünen Streifen wieder auf. Vincents weiße Hose ist sauber. Er saß nicht am Brunnen, er stand am Kiosk."
+  },
+  {
+   "id": "schach",
+   "titel": "Zwei Könige",
+   "untertitel": "Schachklub, ein Turnierabend",
+   "text": "Während der letzten Runde verschwand der Pokal aus der Vitrine. Drei Mitglieder wollen zu dieser Zeit am Brett gesessen haben. Gesehen hat sie niemand, denn alle schauten nur auf ihre Figuren.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Boris",
+     "beschreibung": "Spielt seit zehn Jahren",
+     "behauptung": "Am Ende standen die beiden Könige direkt nebeneinander. So eng war es noch nie.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f3d8c6",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Astrid",
+     "beschreibung": "Spielt seit zwanzig Jahren",
+     "behauptung": "Ich habe meine Dame verloren und trotzdem gewonnen. Das passiert mir sonst nie.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Chiara",
+     "beschreibung": "Spielt seit einem Jahr",
+     "behauptung": "Mein Bauer kam bis ganz nach hinten und wurde eine Dame. Danach war es leicht.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Für Könige gilt beim Schach eine besondere Regel.",
+   "erklaerung": "Zwei Könige dürfen beim Schach nie auf Feldern direkt nebeneinander stehen. So ein Ende gibt es nicht. Boris saß nicht am Brett, er stand an der Vitrine."
+  },
+  {
+   "id": "licht-aus",
+   "titel": "Licht aus",
+   "untertitel": "Mietshaus in der Gartenstraße, ein Abend im Februar",
+   "text": "Zwischen acht und neun fiel im ganzen Haus der Strom aus. In genau dieser Stunde verschwand im ersten Stock eine Sammlung alter Münzen. Drei Nachbarn waren daheim. Alle sagen, sie hätten ihre Wohnung nicht verlassen.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Tarek",
+     "beschreibung": "Zweiter Stock",
+     "behauptung": "Ich habe bei Kerzenlicht ein Buch gelesen. Schritte habe ich keine gehört.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#d7a57c",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Birgit",
+     "beschreibung": "Dritter Stock",
+     "behauptung": "Um halb neun habe ich mir die Haare geföhnt. Da hört man doch nichts.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#f0cfb6",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Sven",
+     "beschreibung": "Erdgeschoss",
+     "behauptung": "Ich saß im Dunkeln und habe Gitarre gespielt. Irgendwann bin ich eingeschlafen.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Überlege, was ohne Strom noch geht.",
+   "erklaerung": "Ein Föhn braucht Strom, und den gab es um halb neun nicht. Birgits Haare waren trocken, aber ihre Taschen waren voll."
+  },
+  {
+   "id": "eisbaeren",
+   "titel": "Bären am Südpol",
+   "untertitel": "Klub der Weltreisenden, ein Vortragsabend",
+   "text": "Der Klub hat drei Mitgliedern eine große Reise bezahlt. Jemand von ihnen hat das Geld behalten und ist zu Hause geblieben. Heute erzählen alle drei von ihren Abenteuern.",
+   "frage": "Wer war nie unterwegs?",
+   "personen": [
+    {
+     "name": "Sieglinde",
+     "beschreibung": "War in der Wüste",
+     "behauptung": "In der Sahara war es nachts so kalt, dass ich drei Decken gebraucht habe.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Arvid",
+     "beschreibung": "War am Südpol",
+     "behauptung": "Am Südpol haben wir jede Nacht Wache gehalten. Die Eisbären kamen bis ans Zelt.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#e2b893",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Noor",
+     "beschreibung": "War in Australien",
+     "behauptung": "In Australien habe ich Weihnachten am Strand gefeiert. Es war heiß wie in einem Backofen.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#7c4f31",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Welche Tiere leben wo?",
+   "erklaerung": "Eisbären leben nur rund um den Nordpol, am Südpol gibt es keinen einzigen. Die anderen Geschichten klingen seltsam, stimmen aber. In der Wüste wird es nachts eiskalt, und in Australien ist Weihnachten mitten im Sommer."
+  },
+  {
+   "id": "stiller-hund",
+   "titel": "Ein stiller Hund",
+   "untertitel": "Reiterhof, eine Nacht im Oktober",
+   "text": "In der Nacht wurde aus dem Stall ein Sattel gestohlen. Der Hofhund Krümel bellt bei jedem Fremden so laut, dass das ganze Dorf aufwacht. In dieser Nacht haben alle durchgeschlafen.",
+   "frage": "Wer hat den Sattel?",
+   "personen": [
+    {
+     "name": "Lorenz",
+     "beschreibung": "Neuer Postbote",
+     "behauptung": "Ich fahre die Strecke erst seit gestern. Der Hund hat mich angebellt wie einen Einbrecher.",
+     "look": {
+      "coat": "#c9a227",
+      "skin": "#f3d8c6",
+      "hair": "#d9b46a",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Casper",
+     "beschreibung": "Will ein Pferd kaufen",
+     "behauptung": "Ich war gestern zum ersten Mal hier. Der Hund hat geknurrt, das Pferd auch.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#7c4f31",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Marit",
+     "beschreibung": "Hilft im Stall",
+     "behauptung": "Nachts war ich zu Hause. Krümel und ich sind alte Freunde, ich bringe ihm jeden Morgen sein Futter.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#d7a57c",
+      "hair": "#a5652f",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Was hat in dieser Nacht niemand gehört?",
+   "erklaerung": "Krümel hat nicht gebellt, also kam kein Fremder. Von den dreien kennt er nur Marit. Den Sattel hatte sie schon zum Verkauf angeboten."
+  },
+  {
+   "id": "ebbe",
+   "titel": "Ebbe",
+   "untertitel": "Hafen von Norderhaven, ein Abend im August",
+   "text": "Um sechs Uhr abends war tiefste Ebbe. Rund um den Steg war nur noch Schlick, und die Boote lagen auf der Seite. Genau zu dieser Zeit wurde im Hafenbüro die alte Schiffsglocke gestohlen.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Hauke",
+     "beschreibung": "Hat ein Handtuch dabei",
+     "behauptung": "Punkt sechs bin ich vom Steg ins Wasser gesprungen und weit hinausgeschwommen.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#e2b893",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Fenja",
+     "beschreibung": "Isst Krabben",
+     "behauptung": "Um sechs saß ich auf der Mauer und habe Krabben gepult. Die Schalen liegen noch dort.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#f0cfb6",
+      "hair": "#3b2a20",
+      "hat": "bun",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Ove",
+     "beschreibung": "Hat ein altes Boot",
+     "behauptung": "Um sechs habe ich mein Boot geputzt, und zwar von unten. Da kommt man sonst nie hin.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#d7a57c",
+      "hair": "#d9b46a",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Wo war das Wasser?",
+   "erklaerung": "Bei Ebbe wäre Hauke vom Steg in den Schlick gesprungen. Geschwommen ist er an diesem Abend nicht. Ove dagegen hat recht: Von unten putzt man ein Boot am besten bei Ebbe."
+  },
+  {
+   "id": "weisse-schuhe",
+   "titel": "Weiße Schuhe",
+   "untertitel": "Waldlauf, ein Sonntag nach drei Tagen Regen",
+   "text": "Die ganze Strecke führt durch tiefen Matsch. Drei Leute sind schon am Ziel, doch jemand hat den Bus genommen. Karim ist braun bis zu den Knien. Swantje hat einen Schuh verloren. Udo ist als Erster da, und seine weißen Schuhe glänzen.",
+   "frage": "Wer hat geschummelt?",
+   "personen": [
+    {
+     "name": "Karim",
+     "beschreibung": "Dritter im Ziel",
+     "behauptung": "Ich bin zwei Mal ausgerutscht. Einmal mit dem Gesicht voran.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#a56c45",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Udo",
+     "beschreibung": "Erster im Ziel",
+     "behauptung": "Ich habe eben gut trainiert. Ich bin nicht einmal ins Schwitzen gekommen.",
+     "look": {
+      "coat": "#e9e7e1",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Swantje",
+     "beschreibung": "Zweite im Ziel",
+     "behauptung": "Den Schuh hat der Wald behalten. Das letzte Stück bin ich gehüpft.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#f3d8c6",
+      "hair": "#3b2a20",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Schau nach unten.",
+   "erklaerung": "Durch diesen Matsch kommt niemand mit sauberen Schuhen. Udo ist eine Haltestelle vor dem Ziel aus dem Bus gestiegen."
+  },
+  {
+   "id": "vollbart",
+   "titel": "Der Vollbart",
+   "untertitel": "Strandpromenade, ein Tag im August",
+   "text": "Gestern hat ein Mann ohne Bart am Strand eine teure Uhr gestohlen. Heute stehen drei Männer vor der Polizistin, alle frisch rasiert. Ruben ist blass wie ein Handtuch. Matteo ist braun, nur seine Stirn ist hell. Igor ist im ganzen Gesicht gleich braun, vom Kinn bis zur Stirn.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Ruben",
+     "beschreibung": "Blasses Gesicht",
+     "behauptung": "Ich bin heute früh erst angekommen. Sonne hatte ich dieses Jahr noch keine.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#f6e2d4",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Matteo",
+     "beschreibung": "Helle Stirn",
+     "behauptung": "Ich trage den ganzen Sommer eine Mütze. Gestern war ich mit zwei Kollegen auf dem Boot.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#c98f66",
+      "hair": "#5a4630",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Igor",
+     "beschreibung": "Braun vom Kinn bis zur Stirn",
+     "behauptung": "Gestern hatte ich noch einen Vollbart, seit Wochen schon. Den habe ich erst heute früh abrasiert.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#b97a50",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wo kommt die Sonne nicht hin?",
+   "erklaerung": "Unter einem Vollbart bleibt die Haut hell. Igors Kinn ist aber so braun wie seine Stirn. Einen Bart hatte er also auch gestern nicht."
+  },
+  {
+   "id": "klavier",
+   "titel": "Das stumme Klavier",
+   "untertitel": "Altbau am Fluss, ein Abend im März",
+   "text": "Zwischen sieben und acht verschwand im Treppenhaus ein teures Fahrrad. Drei Nachbarn wollen in ihrer Wohnung gewesen sein. Bei Oskar riecht es nach Bratkartoffeln. Bei Wiebke liegt dicker Staub auf dem Klavier, und auf dem Deckel stehen sechs Blumentöpfe. Bei Pavel rumpelt die Waschmaschine.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Oskar",
+     "beschreibung": "Erster Stock",
+     "behauptung": "Ich habe gekocht und dabei Radio gehört. Im Treppenhaus war ich nicht.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#a56c45",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Pavel",
+     "beschreibung": "Dritter Stock",
+     "behauptung": "Ich habe die Waschmaschine festgehalten. Sie wandert sonst durchs ganze Bad.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#e2b893",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Wiebke",
+     "beschreibung": "Zweiter Stock",
+     "behauptung": "Ich habe von sieben bis acht Klavier geübt, wie jeden Abend.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#f3d8c6",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Sieh dich in den Wohnungen um.",
+   "erklaerung": "Wer jeden Abend Klavier übt, klappt dafür den Deckel auf. Auf diesem liegt seit Wochen Staub, und die Blumentöpfe stehen auch noch dort. Geübt hat Wiebke nur das Radfahren."
+  },
+  {
+   "id": "erste-elisabeth",
+   "titel": "Die erste Elisabeth",
+   "untertitel": "Auktionshaus, ein Vormittag",
+   "text": "Drei alte Gemälde sollen versteigert werden. Bei einem davon ist die Inschrift gefälscht. Alle drei schwören, dass Bild und Inschrift aus derselben Zeit stammen.",
+   "frage": "Wer verkauft das falsche Bild?",
+   "personen": [
+    {
+     "name": "Quentin",
+     "beschreibung": "Verkauft ein Bild einer Königin",
+     "behauptung": "Unten steht: Königin Elisabeth die Erste. Gemalt und beschriftet zu ihren Lebzeiten.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Hedda",
+     "beschreibung": "Verkauft ein Bild von einer Bäckerin",
+     "behauptung": "Unten steht: Das Brot ist fertig. Mehr hatte sie wohl nicht zu sagen.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#d7a57c",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Tilda",
+     "beschreibung": "Verkauft ein Bild von einem Hund",
+     "behauptung": "Unten steht: Er war ein guter Hund. Das glaube ich sofort.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#f0cfb6",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Ab wann ist jemand die Erste?",
+   "erklaerung": "Solange es keine zweite Königin Elisabeth gab, nannte niemand sie die Erste. Die Inschrift kam erst Jahrhunderte später dazu. Der Hund dagegen war wirklich ein guter Hund."
+  },
+  {
+   "id": "kirschen",
+   "titel": "Kirschen im April",
+   "untertitel": "Dorf am Hang, ein Nachmittag im April",
+   "text": "Die Kirschbäume stehen in voller Blüte, überall summen Bienen. Um drei Uhr wurden aus dem Hofladen zwanzig Gläser Honig gestohlen. Die Bäuerin fragt drei Leute aus dem Dorf.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Anneke",
+     "beschreibung": "Hat Farbe an den Händen",
+     "behauptung": "Ich habe um drei die Blüten gemalt. Das Bild ist noch nass.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#f0cfb6",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Benno",
+     "beschreibung": "Hat zwei Eimer dabei",
+     "behauptung": "Ich saß um drei im Baum und habe Kirschen gepflückt. Zwei Eimer voll.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Clemens",
+     "beschreibung": "Hat eine dicke Nase",
+     "behauptung": "Ich bin um drei vor den Bienen weggelaufen. Eine war schneller.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#a56c45",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Welcher Monat ist es?",
+   "erklaerung": "Solange die Bäume blühen, gibt es noch keine Kirschen. In Bennos Eimern lag der Honig."
+  },
+  {
+   "id": "lange-schatten",
+   "titel": "Lange Schatten",
+   "untertitel": "Rathaus, ein Montag im Juni",
+   "text": "Am Sonntag um zwölf Uhr mittags hat jemand die Blumen vor dem Rathaus ausgegraben. Drei Leute mit Kamera sollen in der Nähe gewesen sein. Jeder zeigt ein Foto, das ihn entlasten soll. Auf dem Bild von Dorian sind die Schatten der Bäume länger als die Bäume selbst.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Dorian",
+     "beschreibung": "Zeigt ein Foto vom See",
+     "behauptung": "Das ist der See, aufgenommen am Sonntag um zwölf Uhr mittags. Ich war also weit weg.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Elke",
+     "beschreibung": "Zeigt ein Foto aus dem Zug",
+     "behauptung": "Am Sonntag um zwölf saß ich im Zug. So voll war das Abteil.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Murat",
+     "beschreibung": "Zeigt ein Foto von der Kirmes",
+     "behauptung": "Hier fahre ich Karussell. Auf der Turmuhr dahinter ist es genau zwölf.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#d7a57c",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Wo steht die Sonne im Juni am Mittag?",
+   "erklaerung": "Im Juni steht die Sonne mittags hoch, und alle Schatten sind kurz. So lange Schatten gibt es nur früh am Morgen oder am Abend. Als die Blumen verschwanden, war Dorian nicht am See."
+  },
+  {
+   "id": "zeitung",
+   "titel": "Die Zeitung von heute",
+   "untertitel": "Drei Berghütten, ein Donnerstag im März",
+   "text": "Im Tal wurde heute früh die Kasse des Skilifts gestohlen. Oben am Berg stehen drei Hütten, in jeder wohnt ein Gast. In der ersten trocknen nasse Socken. In der zweiten liegt die Zeitung von heute. In der dritten schnarcht ein Dackel.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Ansgar",
+     "beschreibung": "Erste Hütte",
+     "behauptung": "Ich war nur kurz Holz holen. Der Schnee stand mir bis in die Stiefel.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Beate",
+     "beschreibung": "Zweite Hütte",
+     "behauptung": "Ich bin seit einer Woche hier oben. Seitdem habe ich keinen Menschen gesehen.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#d7a57c",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Cem",
+     "beschreibung": "Dritte Hütte",
+     "behauptung": "Wir beide schlafen immer bis zum Mittag. Der Dackel hat damit angefangen.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Sieh dich in den Hütten um.",
+   "erklaerung": "Die Zeitung von heute kommt nicht von allein auf den Berg. Beate war heute früh im Tal, und nicht nur zum Zeitungkaufen."
+  },
+  {
+   "id": "pauke",
+   "titel": "Die Pauke",
+   "untertitel": "Konzerthaus, ein Sonntagabend",
+   "text": "Während des Konzerts wurde in der Garderobe der Dirigentin ein Ring gestohlen. Auf dem Programm stand ein einziges Stück. Es dauerte eine Stunde und war nur für Geigen, Bratschen und Celli geschrieben.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Mira",
+     "beschreibung": "Spielt Geige",
+     "behauptung": "Ich saß in der ersten Reihe. Tausend Leute haben mich gesehen.",
+     "look": {
+      "coat": "#22222a",
+      "skin": "#f3d8c6",
+      "hair": "#5a4630",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Gustav",
+     "beschreibung": "Spielt Pauke",
+     "behauptung": "Ich hatte die ganze Stunde beide Hände voll zu tun. Ohne mich klingt das Stück dünn.",
+     "look": {
+      "coat": "#22222a",
+      "skin": "#f0cfb6",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Rosa",
+     "beschreibung": "Spielt Cello",
+     "behauptung": "Mir ist mittendrin eine Saite gerissen. Das hat jeder im Saal gehört.",
+     "look": {
+      "coat": "#22222a",
+      "skin": "#d7a57c",
+      "hair": "#a5652f",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Welche Instrumente braucht das Stück?",
+   "erklaerung": "In einem Stück für Streicher hat die Pauke Pause. Gustav hatte an diesem Abend frei und beide Hände am Ring."
+  },
+  {
+   "id": "brille",
+   "titel": "Die klare Brille",
+   "untertitel": "Botanischer Garten, ein eisiger Tag im Januar",
+   "text": "Draußen friert es, im Tropenhaus ist es heiß und feucht. Um zwei Uhr hat dort jemand eine seltene Orchidee ausgegraben. Drei Besucher kamen genau zu dieser Zeit aus der Kälte herein.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Konstantin",
+     "beschreibung": "Trägt eine Brille",
+     "behauptung": "Schon an der Tür sah ich durch meine Brille alles ganz genau. Ein Mann im roten Pullover lief davon.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#c98f66",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Irmgard",
+     "beschreibung": "Trägt keine Brille",
+     "behauptung": "Mir lief sofort der Schweiß herunter. Ich bin gleich wieder gegangen.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Nele",
+     "beschreibung": "Trägt eine Brille",
+     "behauptung": "Ich musste erst einmal meine Brille putzen. Gesehen habe ich nur Nebel.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#d7a57c",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Was passiert mit einer kalten Brille?",
+   "erklaerung": "Eine kalte Brille beschlägt in feuchter Wärme sofort. Nele hat das richtig erzählt. Den Mann im roten Pullover hat Konstantin erfunden."
+  },
+  {
+   "id": "sonnenuhr",
+   "titel": "Die Sonnenuhr",
+   "untertitel": "Schlossgarten, eine Sommernacht",
+   "text": "Mitten im Schlossgarten steht eine Sonnenuhr aus Marmor. Um elf Uhr nachts stieg jemand durch ein Fenster und nahm zwei silberne Leuchter mit. Drei Leute waren noch im Garten.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Adele",
+     "beschreibung": "Gärtnerin",
+     "behauptung": "Ich habe die Rosen gegossen. Tagsüber ist es ihnen dafür zu heiß.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#7c4f31",
+      "hair": "#8d8a84",
+      "hat": "kopftuch",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Zora",
+     "beschreibung": "Studentin",
+     "behauptung": "Ich lag auf der Wiese und habe Sterne gezählt. Bei vierhundert bin ich eingeschlafen.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Emil",
+     "beschreibung": "Spaziergänger",
+     "behauptung": "Ich stand bei der Sonnenuhr. Es war genau elf, ich habe extra nachgesehen.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f3d8c6",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wie liest man diese Uhr?",
+   "erklaerung": "Eine Sonnenuhr braucht Sonne, und die scheint um elf Uhr nachts nicht. Emil hatte nur Augen für die Leuchter."
+  },
+  {
+   "id": "tiefe-spuren",
+   "titel": "Tiefe Spuren",
+   "untertitel": "Strandhaus, ein früher Morgen",
+   "text": "Aus dem Strandhaus fehlt eine Kiste mit altem Silber. Drei Spuren führen durch den nassen Sand zum Steg und wieder zurück. Die Spuren von Oda und Pit sind auf beiden Wegen flach. Die Spur von Lars ist auf dem Hinweg tief und auf dem Rückweg flach.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Oda",
+     "beschreibung": "War schwimmen",
+     "behauptung": "Das Wasser war eiskalt. Nach zwei Minuten war ich wieder draußen.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#f3d8c6",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Lars",
+     "beschreibung": "Hat auch ein Boot am Steg",
+     "behauptung": "Ich wollte die Sonne aufgehen sehen. Ich hatte nichts dabei, nicht einmal eine Jacke.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Pit",
+     "beschreibung": "Hat ein Boot am Steg",
+     "behauptung": "Ich habe nur nach meinem Boot gesehen. Es war noch fest.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#e2b893",
+      "hair": "#8d8a84",
+      "hat": "cap",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Vergleiche den Hinweg mit dem Rückweg.",
+   "erklaerung": "Wer schwer trägt, sinkt tiefer ein. Lars ging schwer beladen zum Steg und leicht wieder zurück. Die Kiste stand in seinem Boot."
+  },
+  {
+   "id": "stilles-tal",
+   "titel": "Das stille Tal",
+   "untertitel": "Ein Bergdorf, der Morgen nach dem Sturm",
+   "text": "Um zehn Uhr abends riss der Sturm die einzige Telefonleitung im Tal ab. Handys haben hier keinen Empfang. Um Mitternacht wurde im Dorfladen der größte Käse gestohlen.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Jakob",
+     "beschreibung": "Wohnt am Hang",
+     "behauptung": "Um Mitternacht habe ich mein Dach festgehalten. Es steht noch, danke der Nachfrage.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#d7a57c",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Vreni",
+     "beschreibung": "Hat sechs Kühe",
+     "behauptung": "Ich habe bei den Kühen geschlafen. Sie haben Angst vor dem Donner.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#f3d8c6",
+      "hair": "#a5652f",
+      "hat": "kopftuch",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Hilde",
+     "beschreibung": "Wohnt neben dem Laden",
+     "behauptung": "Um Mitternacht habe ich mit meiner Schwester in der Stadt telefoniert. Eine ganze Stunde lang.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#f0cfb6",
+      "hair": "#8d8a84",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Was ging um Mitternacht nicht mehr?",
+   "erklaerung": "Ab zehn Uhr war das Telefon im ganzen Tal tot. Das Gespräch gab es nie. Den Käse gab es, er lag unter Hildes Bett."
+  },
+  {
+   "id": "polarstern",
+   "titel": "Der Polarstern",
+   "untertitel": "Hafen, der Morgen nach einer Segelnacht",
+   "text": "In der Nacht wurde eine Kiste mit teuren Fernrohren auf die Insel im Norden gebracht und dort versteckt. Drei Leute waren nachts mit dem Segelboot draußen. Alle wollen in die andere Richtung gefahren sein, nach Süden.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Tabea",
+     "beschreibung": "Segelt nach den Sternen",
+     "behauptung": "Ich hatte den Polarstern die ganze Nacht vor mir. Er hat mich nach Süden geführt.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Enno",
+     "beschreibung": "Segelt nach den Lichtern",
+     "behauptung": "Ich hatte immer die Lichter der Küste neben mir. So kommt man sicher nach Süden.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#d7a57c",
+      "hair": "#7b4a2b",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Rasmus",
+     "beschreibung": "Segelt mit dem Kompass",
+     "behauptung": "Nach Süden, immer nach dem Kompass. Der Polarstern stand genau hinter mir.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "In welcher Richtung steht der Polarstern?",
+   "erklaerung": "Der Polarstern steht immer im Norden. Wer auf ihn zufährt, kommt nie nach Süden. Tabea ist geradewegs zur Insel gesegelt."
+  },
+  {
+   "id": "kerze",
+   "titel": "Die lange Kerze",
+   "untertitel": "Klosterherberge, eine Nacht im Herbst",
+   "text": "In der Herberge gibt es kein elektrisches Licht. Jeder Gast bekommt am Abend eine neue Kerze, die bis zum Morgen reicht. In der Nacht verschwand der Schlüssel zur Schatzkammer. Am Morgen sind zwei Kerzen ganz heruntergebrannt. Die von Fabian ist noch fast so lang wie neu.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Edda",
+     "beschreibung": "Zimmer am Brunnen",
+     "behauptung": "Ich habe die ganze Nacht Briefe geschrieben. Meine Finger sind voller Tinte.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#e2b893",
+      "hair": "#7b4a2b",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Fabian",
+     "beschreibung": "Zimmer am Turm",
+     "behauptung": "Ich habe bis zum Morgen in meinem Zimmer gelesen. Das Buch ist sehr dick.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#d7a57c",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Gunnar",
+     "beschreibung": "Zimmer am Tor",
+     "behauptung": "Ich bin bei brennender Kerze eingeschlafen. Das hätte schiefgehen können.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#f0cfb6",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Vergleiche die Kerzen.",
+   "erklaerung": "Im Dunkeln kann niemand lesen, und die Kerze von Fabian hat kaum gebrannt. Er war in dieser Nacht nicht in seinem Zimmer."
+  },
+  {
+   "id": "nichte",
+   "titel": "Die liebe Nichte",
+   "untertitel": "Haus am Hang, ein Samstag",
+   "text": "Während die Besitzer im Urlaub sind, brennt abends Licht im Haus. Als sie zurückkommen, ist der Kühlschrank leer. Drei Leute haben in dieser Zeit das Haus betreten und erklären, warum.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Isolde",
+     "beschreibung": "Gießt die Blumen",
+     "behauptung": "Ich war jeden zweiten Tag da. Den Schlüssel habe ich seit Jahren.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#f0cfb6",
+      "hair": "#d9b46a",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Jasper",
+     "beschreibung": "Wohnt gegenüber",
+     "behauptung": "Ich bin Einzelkind und war nie verheiratet. Meine Nichte hat mir den Schlüssel gegeben, sie kennt die Besitzer.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#e2b893",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Kerstin",
+     "beschreibung": "Liest den Stromzähler ab",
+     "behauptung": "Ich war zehn Minuten im Keller. Oben brannte Licht, das kam mir komisch vor.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#c98f66",
+      "hair": "#3b2a20",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Wie bekommt man eine Nichte?",
+   "erklaerung": "Eine Nichte ist die Tochter von Bruder oder Schwester, oder sie kommt durch eine Heirat dazu. Jasper hat keine Geschwister und war nie verheiratet. Satt war er trotzdem."
+  },
+  {
+   "id": "hering",
+   "titel": "Der Fang des Tages",
+   "untertitel": "Am Waldsee, ein Angelwettbewerb",
+   "text": "Der See liegt mitten im Wald, weit weg vom Meer. Wer heute den schönsten Fisch fängt, gewinnt eine Angel. Auf dem Tisch liegen drei Fische. Einer davon wurde nicht hier gefangen.",
+   "frage": "Wer hat geschummelt?",
+   "personen": [
+    {
+     "name": "Siegbert",
+     "beschreibung": "Zeigt einen Karpfen",
+     "behauptung": "Zwei Stunden habe ich mit ihm gekämpft. Er hat gewonnen, aber dann wurde er müde.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#a56c45",
+      "hair": "#5a4630",
+      "hat": "cap",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Trude",
+     "beschreibung": "Zeigt einen Hecht",
+     "behauptung": "Er hat mir den Köder geklaut und den Finger gleich mit. Fast jedenfalls.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#7b4a2b",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Uwe",
+     "beschreibung": "Zeigt einen Hering",
+     "behauptung": "Heute früh um fünf, gleich hier am Schilf. Er hat sofort angebissen.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#7c4f31",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wo leben diese Fische?",
+   "erklaerung": "Karpfen und Hechte leben in Seen, Heringe leben im Meer. Uwe hat seinen Fang im Laden gemacht. Am Schwanz klebte noch der Preis."
+  },
+  {
+   "id": "strickleiter",
+   "titel": "Die Strickleiter",
+   "untertitel": "Im Hafen, an Bord der Seeschwalbe",
+   "text": "Das Schiff liegt im tiefen Wasser vor Anker. An seiner Seite hängt eine Strickleiter bis ins Meer. Am Nachmittag kam die Flut, und das Wasser im Hafen stieg um zwei Meter. In dieser Zeit wurde die Schiffsglocke gestohlen.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Torben",
+     "beschreibung": "Hielt Wache an der Leiter",
+     "behauptung": "Ich stand die ganze Zeit hier. Erst waren zwei Sprossen im Wasser, am Ende waren es acht.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Rasmus",
+     "beschreibung": "Matrose",
+     "behauptung": "Ich habe das Deck geschrubbt. Von unten kam ein lautes Schnarchen.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#d7a57c",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Svea",
+     "beschreibung": "Köchin an Bord",
+     "behauptung": "Ich habe Zwiebeln geschnitten. Ich habe also viel geweint und nichts gesehen.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "kopftuch",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Was macht ein Schiff, wenn das Wasser steigt?",
+   "erklaerung": "Ein Schiff schwimmt und steigt mit der Flut nach oben, und seine Leiter steigt mit. Es sind immer gleich viele Sprossen im Wasser. Torben stand nicht an der Leiter, er schraubte an der Glocke."
+  },
+  {
+   "id": "busfahrt",
+   "titel": "Der schnelle Bus",
+   "untertitel": "Dorfplatz, ein Donnerstagmorgen",
+   "text": "In die Stadt kommt man nur mit dem Bus. Er hält unterwegs nirgends und braucht immer genau eine Stunde. Um zwanzig nach acht wurde im Dorf der Briefkasten aufgebrochen. Drei Leute sagen, sie seien zu dieser Zeit nicht im Dorf gewesen.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Alwin",
+     "beschreibung": "Fuhr mit dem ersten Bus",
+     "behauptung": "Ich bin um sieben losgefahren. Um acht stand ich schon beim Bäcker in der Stadt.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Curt",
+     "beschreibung": "Fuhr auch mit dem Bus",
+     "behauptung": "Ich bin um acht eingestiegen. Um halb neun saß ich in der Stadt beim Frühstück.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#d7a57c",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Britta",
+     "beschreibung": "Kam mit dem Bus zurück",
+     "behauptung": "Ich habe in der Stadt übernachtet. Um neun war ich wieder im Dorf.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#f0cfb6",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Rechne die Fahrzeit nach.",
+   "erklaerung": "Wer um acht einsteigt, ist erst um neun in der Stadt. Um halb neun konnte Curt dort nicht frühstücken. Er war noch im Dorf und las fremde Post."
+  },
+  {
+   "id": "stern-im-mond",
+   "titel": "Der Stern im Mond",
+   "untertitel": "Sternwarte auf dem Hügel, eine klare Nacht",
+   "text": "In dieser Nacht stand eine schmale Mondsichel am Himmel. Jemand hat aus der Sternwarte eine teure Linse gestohlen. Drei Gäste sagen, sie hätten draußen auf der Wiese in den Himmel geschaut.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Ottilie",
+     "beschreibung": "Lag auf einer Decke",
+     "behauptung": "Ich habe drei Sternschnuppen gezählt. Die Wünsche verrate ich nicht.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#c98f66",
+      "hair": "#5a4630",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Pascal",
+     "beschreibung": "Stand am Zaun",
+     "behauptung": "Man konnte sogar den dunklen Teil vom Mond ein wenig erkennen. Das hat mich gewundert.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#7c4f31",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Regina",
+     "beschreibung": "Saß auf der Bank",
+     "behauptung": "Es war wunderschön. Mitten in der Sichel, zwischen den beiden Spitzen, funkelte ein Stern.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Ist der dunkle Teil vom Mond ein Loch?",
+   "erklaerung": "Der Mond ist immer eine ganze Kugel, auch wenn nur eine Sichel leuchtet. Zwischen den Spitzen ist also kein freier Himmel, und durch den Mond scheint kein Stern. Pascal dagegen hat gut hingesehen."
+  },
+  {
+   "id": "seidenrosen",
+   "titel": "Frische Rosen",
+   "untertitel": "Grandhotel, ein Morgen im Juni",
+   "text": "In der Halle steht ein großer Strauß Rosen aus Seide. Heute hat sich jemand eingeschlichen, der hier gar nicht arbeitet. Die Direktorin hält drei Leute an und fragt, was sie den ganzen Tag machen.",
+   "frage": "Wer arbeitet nicht hier?",
+   "personen": [
+    {
+     "name": "Tassilo",
+     "beschreibung": "Trägt eine Gießkanne",
+     "behauptung": "Ich pflege die Blumen. Die Rosen in der Halle bekommen jeden Morgen frisches Wasser, darum halten sie so lange.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#e2b893",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Ursel",
+     "beschreibung": "Trägt drei Koffer",
+     "behauptung": "Ich bringe das Gepäck nach oben. Einer der Koffer hat vorhin gebellt.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f3d8c6",
+      "hair": "#c9c4ba",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Viktor",
+     "beschreibung": "Trägt einen Staubwedel",
+     "behauptung": "Ich wische in der Halle Staub. Bei den Rosen muss ich immer niesen.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#a56c45",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Woraus sind die Blumen?",
+   "erklaerung": "Rosen aus Seide brauchen kein Wasser, nur ab und zu einen Staubwedel. Wer hier arbeitet, weiß das. Tassilo hatte in seiner Gießkanne auch kein Wasser, sondern das Silberbesteck."
+  },
+  {
+   "id": "dreissigster-februar",
+   "titel": "Der Termin im Kalender",
+   "untertitel": "Zahnarztpraxis, Anfang März",
+   "text": "In den letzten Tagen im Februar hat jemand das goldene Zahnmodell aus dem Wartezimmer mitgenommen. Die Praxis fragt drei Patienten, wann sie zuletzt hier waren.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Ferdinand",
+     "beschreibung": "Kommt wegen einer Krone",
+     "behauptung": "Am fünfundzwanzigsten Februar. Danach konnte ich zwei Tage nichts kauen.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#f3d8c6",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Gesine",
+     "beschreibung": "Hat einen dicken Kalender",
+     "behauptung": "Da war ich verreist. Hier steht es: dreißigster Februar, Rückflug aus Spanien.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Hamid",
+     "beschreibung": "Kommt zur Kontrolle",
+     "behauptung": "Ich war im Januar zuletzt hier. Ich habe nämlich Angst vor dem Bohrer.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#c98f66",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Zähle die Tage im Februar.",
+   "erklaerung": "Der Februar hat höchstens neunundzwanzig Tage. Einen dreißigsten gab es noch nie. Gesine hat den Eintrag schnell erfunden, und leider zu schnell."
+  },
+  {
+   "id": "scherben",
+   "titel": "Die Scherben",
+   "untertitel": "Haus am Stadtrand, eine Nacht im August",
+   "text": "In der Nacht ist ein wertvoller Pokal verschwunden, und das Fenster im Wohnzimmer ist kaputt. Alle Scherben liegen draußen im Blumenbeet. Drinnen auf dem Teppich findet die Polizei keine einzige.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Rainer",
+     "beschreibung": "Der Besitzer des Pokals",
+     "behauptung": "Ich habe oben geschlafen. Ein Einbrecher hat von draußen die Scheibe eingeschlagen und ist hereingeklettert.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f0cfb6",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Pilar",
+     "beschreibung": "Wohnt nebenan",
+     "behauptung": "Gegen elf hat es geklirrt. Ich dachte, mein Mann spült ab. Das hätte mich sehr gefreut.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#e2b893",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Selma",
+     "beschreibung": "Ging mit dem Hund vorbei",
+     "behauptung": "Mein Hund ist kurz stehen geblieben. Aus dem Garten kam aber niemand heraus.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#7c4f31",
+      "hair": "#3b2a20",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Wohin fallen die Scherben?",
+   "erklaerung": "Wer ein Fenster von draußen einschlägt, hat die Scherben drinnen auf dem Teppich. Hier wurde von innen geschlagen. Rainer wollte das Geld der Versicherung, und der Pokal stand unter seinem Bett."
+  },
+  {
+   "id": "goldfisch",
+   "titel": "Gute Nacht, Goldfisch",
+   "untertitel": "Wohngemeinschaft im vierten Stock, ein Sonntag",
+   "text": "Im Aquarium stand ein kleines Schloss aus echtem Silber. Seit gestern Nacht ist es weg, und der Goldfisch schwimmt ratlos im Kreis. Drei Mitbewohner waren gestern noch bei ihm.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Alma",
+     "beschreibung": "Hat ihn mittags gefüttert",
+     "behauptung": "Er bekam drei Flocken. Er hat mich angesehen, als wären es zu wenig.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f3d8c6",
+      "hair": "#c9c4ba",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Bastian",
+     "beschreibung": "Hat abends das Licht gelöscht",
+     "behauptung": "Nachts schwebt er ganz still im Wasser. Beim ersten Mal habe ich mich furchtbar erschreckt.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Cornelius",
+     "beschreibung": "War als Letzter bei ihm",
+     "behauptung": "Ich habe ihm etwas vorgesungen, bis ihm die Augen zufielen. Das Schloss war da noch an seinem Platz.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#d7a57c",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Sieh einem Fisch genau ins Gesicht.",
+   "erklaerung": "Ein Goldfisch hat keine Augenlider. Er schläft mit offenen Augen, und zufallen können sie ihm nicht. Er hat also alles gesehen, aber er verrät nichts."
+  },
+  {
+   "id": "auto-im-schnee",
+   "titel": "Das Auto im Schnee",
+   "untertitel": "Parkplatz am Waldhotel, ein Winterabend",
+   "text": "Um sechs begann es zu schneien, und seitdem hat es nicht aufgehört. Um sieben wurde im Hotel die Kasse geleert. Um zehn stehen drei Autos auf dem Parkplatz, alle dick verschneit. Unter dem roten Auto ist der Boden trocken. Unter den beiden anderen liegt eine dünne Schicht Schnee.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Manfred",
+     "beschreibung": "Fährt das blaue Auto",
+     "behauptung": "Ich kam um halb acht an. Die Straße war schon ganz weiß.",
+     "look": {
+      "coat": "#35568c",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Leonie",
+     "beschreibung": "Fährt das rote Auto",
+     "behauptung": "Ich bin erst um acht angekommen. Von der Kasse habe ich beim Abendessen gehört.",
+     "look": {
+      "coat": "#a33b35",
+      "skin": "#7c4f31",
+      "hair": "#c9c4ba",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Nuria",
+     "beschreibung": "Fährt das grüne Auto",
+     "behauptung": "Ich bin um acht hier hereingerutscht. Ja, gerutscht.",
+     "look": {
+      "coat": "#3f7a4a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Schau unter die Autos.",
+   "erklaerung": "Wer nach sechs parkt, parkt auf Schnee. Unter Leonies Auto ist der Boden trocken. Sie war also schon da, bevor der erste Schnee fiel, und lange bevor die Kasse leer war."
+  },
+  {
+   "id": "ausgleich",
+   "titel": "Das Endspiel",
+   "untertitel": "Fußballplatz, ein Samstagabend",
+   "text": "Während des Endspiels wurde aus dem Vereinsheim der Wimpel gestohlen. Das Spiel ging null zu null aus. Drei Mitglieder sollen sagen, wo sie waren. Alle drei behaupten, sie hätten am Spielfeld gestanden.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Benedikt",
+     "beschreibung": "Verkauft Würstchen",
+     "behauptung": "Ich stand mit dem Rücken zum Spiel. Der Senf war um acht Uhr alle, das war das Drama des Abends.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Dorle",
+     "beschreibung": "Hat eine Trillerpfeife",
+     "behauptung": "Ich habe aus Spaß einmal gepfiffen. Danach haben alle aufgehört zu spielen. Es tut mir leid.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#3b2a20",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Clemens",
+     "beschreibung": "Trägt einen Schal",
+     "behauptung": "Ich stand bis zum Schluss am Zaun. Nach dem Ausgleich konnte ich vor Freude kaum noch rufen.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wie viele Tore sind gefallen?",
+   "erklaerung": "Für einen Ausgleich müssen zwei Tore fallen, eins für jede Seite. An diesem Abend fiel kein einziges. Clemens hatte den Wimpel unter dem Schal und vom Spiel keine Ahnung."
+  },
+  {
+   "id": "ritterkoch",
+   "titel": "Das Kochbuch der Ritter",
+   "untertitel": "Burgmuseum, ein Nachmittag",
+   "text": "Das Burgmuseum möchte etwas aus der Ritterzeit kaufen, achthundert Jahre alt soll es sein. Drei Händler bieten ihre Schätze an. Einer davon ist eine Fälschung.",
+   "frage": "Wer verkauft die Fälschung?",
+   "personen": [
+    {
+     "name": "Xaver",
+     "beschreibung": "Verkauft einen Helm",
+     "behauptung": "Innen ist eine Beule. Außen auch, aber die von außen war zuerst da.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#7c4f31",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Berthold",
+     "beschreibung": "Verkauft ein Kochbuch",
+     "behauptung": "Achthundert Jahre alt! Auf Seite eins steht das Lieblingsessen des Burgherrn: Bratkartoffeln mit Speck.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#d7a57c",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Annegret",
+     "beschreibung": "Verkauft einen Löffel",
+     "behauptung": "Ein Löffel aus Holz, ganz abgekaut. Da hatte jemand großen Hunger.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#e2b893",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Was gab es damals noch nicht zu essen?",
+   "erklaerung": "Die Kartoffel kommt aus Amerika und kam erst Jahrhunderte später nach Europa. Kein Ritter hat je Bratkartoffeln gegessen. Das muss für die Ritter hart gewesen sein."
+  },
+  {
+   "id": "uhr-im-spiegel",
+   "titel": "Die Uhr im Spiegel",
+   "untertitel": "Friseursalon, ein Freitagnachmittag",
+   "text": "Um drei Uhr verschwand nebenan beim Juwelier eine Brosche. Beim Friseur hängt eine Uhr hinter den Stühlen. Sie geht genau und hat statt Zahlen nur Striche. Wer im Stuhl sitzt, sieht sie allein im Spiegel.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Gisbert",
+     "beschreibung": "Ließ sich die Haare schneiden",
+     "behauptung": "Um Punkt drei saß ich im Stuhl. Im Spiegel zeigte der kleine Zeiger genau nach rechts, also auf die Drei.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#a56c45",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Fatma",
+     "beschreibung": "Bekam neue Locken",
+     "behauptung": "Ich konnte gar nichts sehen. Mir hing den ganzen Nachmittag ein Handtuch im Gesicht.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Hella",
+     "beschreibung": "Fegt den Boden",
+     "behauptung": "Um drei habe ich gefegt. Den Hund von Frau Lorenz hätte ich fast mit weggekehrt.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#7c4f31",
+      "hair": "#5a4630",
+      "hat": "bun",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Was macht ein Spiegel mit rechts und links?",
+   "erklaerung": "Im Spiegel ist alles seitenverkehrt. Um drei zeigt der kleine Zeiger dort nach links. Gisbert hat sich das nur ausgedacht, und zwar mit einer Brosche in der Hand."
+  },
+  {
+   "id": "windstille",
+   "titel": "Kein Lüftchen",
+   "untertitel": "Insel im See, ein heißer Nachmittag",
+   "text": "Seit dem Morgen weht kein Wind. Die Fahnen hängen schlaff, und der See ist glatt wie ein Spiegel. Um zwei wurde auf der Insel das Gästebuch des Königs gestohlen. Drei Leute erklären, wie sie danach auf die Insel gekommen sind.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Magda",
+     "beschreibung": "Kam mit dem Segelboot",
+     "behauptung": "Um drei bin ich drüben losgesegelt. Einen Motor habe ich nicht, aber ich war in zehn Minuten hier.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#c98f66",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Levin",
+     "beschreibung": "Kam mit dem Ruderboot",
+     "behauptung": "Ich habe eine ganze Stunde gerudert. Seht euch meine Hände an!",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Nils",
+     "beschreibung": "Kam mit der Fähre",
+     "behauptung": "Ich nahm die Fähre um halb drei. Der Kapitän hat die ganze Zeit gesungen.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#d7a57c",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Was treibt die Boote an?",
+   "erklaerung": "Ohne Wind kommt ein Segelboot nicht vom Fleck, schon gar nicht in zehn Minuten. Magda war seit dem Vortag auf der Insel. Das Gästebuch lag unter ihrem Segel."
+  },
+  {
+   "id": "hahn",
+   "titel": "Eier vom Hahn",
+   "untertitel": "Wochenmarkt, ein früher Morgen",
+   "text": "Aus dem Hühnerstall der Lehrerin sind in der Nacht alle Eier verschwunden. Am Morgen bieten drei Leute auf dem Markt frische Eier an. Woher sie kommen, erklären alle drei gern.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Friedhelm",
+     "beschreibung": "Hat zwölf Hühner",
+     "behauptung": "Meine zwölf legen fleißig. Nur Berta streikt, die ist beleidigt.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Hartmut",
+     "beschreibung": "Hat vier Enten",
+     "behauptung": "Das sind Enteneier, die sind größer. Die Enten waren dagegen, aber ich war schneller.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#d7a57c",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Gudrun",
+     "beschreibung": "Hat einen Hahn",
+     "behauptung": "Ich habe nur einen Hahn und sonst kein Tier. Er hat heute Nacht sechs Eier gelegt.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#f3d8c6",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wer legt die Eier?",
+   "erklaerung": "Eier legen nur die Hennen. Der Hahn kräht, und zwar um halb fünf. Um diese Zeit war Gudrun gerade auf dem Heimweg."
+  },
+  {
+   "id": "poststempel",
+   "titel": "Grüße aus Rom",
+   "untertitel": "Reisebüro in Altdorf, ein Montag",
+   "text": "Letzte Woche wurde im Reisebüro ein Globus gestohlen. Drei Kunden waren in dieser Woche angeblich verreist. Zum Beweis haben alle eine Postkarte an das Büro geschickt. Die Karte aus Rom trägt einen Stempel vom Postamt Altdorf.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Ignaz",
+     "beschreibung": "Schrieb aus den Bergen",
+     "behauptung": "Auf der Karte ist ein Murmeltier. So eines habe ich wirklich gesehen.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#7c4f31",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Kasimir",
+     "beschreibung": "Schrieb aus Rom",
+     "behauptung": "Ich habe die Karte am Mittwoch in Rom eingeworfen, gleich neben dem großen Brunnen.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#f0cfb6",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Jolanda",
+     "beschreibung": "Schrieb von der Küste",
+     "behauptung": "Die Karte kam nass an, das tut mir leid. Mir ging es genauso.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#f3d8c6",
+      "hair": "#a5652f",
+      "hat": "bun",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Wo bekommt eine Karte ihren Stempel?",
+   "erklaerung": "Den Stempel bekommt eine Karte dort, wo sie abgeschickt wird. Kasimir hat sie in Altdorf eingeworfen. Weiter als bis zum Globus ist er nicht gereist."
+  },
+  {
+   "id": "weltall",
+   "titel": "Knall im Weltall",
+   "untertitel": "Radiosender, ein Abend im September",
+   "text": "Das Radio hat drei Leute eingeladen, die im Weltall waren. Kurz vor der Sendung kommt ein Anruf: Einer der Gäste war noch nie dort oben. Die Moderatorin lässt sich von allen etwas erzählen.",
+   "frage": "Wer war nie im Weltall?",
+   "personen": [
+    {
+     "name": "Wanja",
+     "beschreibung": "War ein halbes Jahr oben",
+     "behauptung": "Zum Schlafen bindet man sich fest. Sonst wacht man in der Küche auf.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#e2b893",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Zita",
+     "beschreibung": "War zweimal oben",
+     "behauptung": "Ohne Schwerkraft streckt sich der Rücken. Ich kam ein Stück größer zurück, und keine Hose passte.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Arno",
+     "beschreibung": "War angeblich einen Monat oben",
+     "behauptung": "Ich schwebte draußen im Anzug. Weit weg stießen zwei Felsen zusammen, das hat vielleicht gekracht!",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#f3d8c6",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Was braucht der Schall, um zu dir zu kommen?",
+   "erklaerung": "Schall braucht Luft oder etwas anderes, das ihn weiterträgt. Draußen im Weltall ist es darum vollkommen still. Arno hat den Knall aus dem Kino, dritte Reihe, Mitte."
+  },
+  {
+   "id": "herz-im-baum",
+   "titel": "Das Herz im Baum",
+   "untertitel": "Alter Gutshof, ein Tag im Mai",
+   "text": "Der alte Gutsherr hat sein Haus dem Kind hinterlassen, das vor fünfzig Jahren hier gespielt hat. Drei Leute behaupten, sie seien dieses Kind. In der Eiche am Tor ist ein Herz eingeritzt, so hoch, dass man heute eine Leiter braucht.",
+   "frage": "Wer lügt ganz sicher?",
+   "personen": [
+    {
+     "name": "Sigurd",
+     "beschreibung": "Kommt aus dem Norden",
+     "behauptung": "Das Herz habe ich als Kind geritzt, genau auf Augenhöhe. Es ist mit dem Baum nach oben gewachsen.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#d7a57c",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Roswitha",
+     "beschreibung": "Kommt aus der Stadt",
+     "behauptung": "Ich weiß noch, dass die Küche nach Zimt roch. An ein Herz erinnere ich mich nicht.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#e2b893",
+      "hair": "#b9b4ac",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Theresia",
+     "beschreibung": "Kommt aus dem Dorf",
+     "behauptung": "Das Herz war schon damals so weit oben. Ich bin nie herangekommen.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#a56c45",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Wo wächst ein Baum?",
+   "erklaerung": "Ein Baum wächst an der Spitze in die Höhe, sein Stamm wird nur dicker. Ein Herz auf Augenhöhe bleibt immer auf dieser Höhe. Sigurd hat das Haus an diesem Tag zum ersten Mal gesehen."
+  },
+  {
+   "id": "suesser-tee",
+   "titel": "Der neue Tee",
+   "untertitel": "Hotel am Kurpark, zur Teestunde",
+   "text": "Frau Berger gibt drei Stück Zucker in ihren Tee und rührt um. Da fällt eine Fliege in die Tasse. Der Tee geht zurück in die Küche. Kurz darauf bekommt sie eine neue Tasse. Sie probiert einen Schluck, noch bevor sie Zucker nimmt: Der Tee ist süß.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Dorothee",
+     "beschreibung": "Köchin",
+     "behauptung": "Ich habe Jost nur mit einem Teelöffel am Spülbecken gesehen.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "kopftuch",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Jost",
+     "beschreibung": "Kellner",
+     "behauptung": "Das ist ein ganz neuer Tee. Ich habe ihn eben selbst frisch aufgegossen, ohne alles.",
+     "look": {
+      "coat": "#22222a",
+      "skin": "#f0cfb6",
+      "hair": "#c9c4ba",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Eberhard",
+     "beschreibung": "Gast am Nebentisch",
+     "behauptung": "Mein Tee war bitter wie immer. Der Zucker steht hier auf dem Tisch.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#e2b893",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Woher kommt der Zucker?",
+   "erklaerung": "In der Küche kommt kein Zucker in den Tee. Die neue Tasse war also die alte. Jost hat nur die Fliege herausgefischt."
+  },
+  {
+   "id": "zehnter-mai",
+   "titel": "Der zehnte Mai",
+   "untertitel": "Polizeiwache, Ende Mai",
+   "text": "Am zehnten Mai wurde aus dem Rathaus die Kette des Bürgermeisters gestohlen. In diesem Jahr fiel der erste Mai auf einen Montag. Leider ist der Kalender der Wache voller Kaffee. Die Kommissarin fragt, wo die drei an diesem Tag waren.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Kunigunde",
+     "beschreibung": "War beim Familienessen",
+     "behauptung": "Der zehnte war ein Sonntag. Da essen wir immer alle zusammen bei meiner Mutter.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#e2b893",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Jurek",
+     "beschreibung": "Lag auf dem Sofa",
+     "behauptung": "Am sechsten, einem Samstag, bin ich vom Rad gefallen. Danach lag ich zwei Wochen lang.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#f0cfb6",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Lorenzo",
+     "beschreibung": "War auf Reisen",
+     "behauptung": "Am achten, einem Montag, fuhr ich zu meiner Schwester. Geblieben bin ich bis zum Zwölften.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Zähle vom ersten Mai aus weiter.",
+   "erklaerung": "Ist der erste ein Montag, dann ist auch der achte einer. Der zehnte ist also ein Mittwoch. Kunigunde war an diesem Tag nicht bei ihrer Mutter, sondern im Rathaus."
+  },
+  {
+   "id": "stoerche",
+   "titel": "Störche im Herbst",
+   "untertitel": "Naturmuseum, ein Tag im November",
+   "text": "Beim Fotowettbewerb darf nur mitmachen, wer die Bilder selbst gemacht hat. Drei Fotos sind in der letzten Runde. Die Museumsleiterin fragt nach, wie sie entstanden sind.",
+   "frage": "Wer hat das Foto nicht selbst gemacht?",
+   "personen": [
+    {
+     "name": "Veit",
+     "beschreibung": "Foto von einem Igel",
+     "behauptung": "Im Oktober habe ich ihn erwischt, wie er Blätter für sein Winternest sammelte.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f3d8c6",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Yannick",
+     "beschreibung": "Foto von einem Eichhörnchen",
+     "behauptung": "Es hat eine Nuss vergraben und mich dabei angestarrt. Ich habe nichts verraten.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Walburga",
+     "beschreibung": "Foto von Störchen",
+     "behauptung": "Im Herbst zogen sie über mein Haus, zum Überwintern nach Norden. Ich habe extra auf den Kompass gesehen.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#c98f66",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wo ist es im Winter warm?",
+   "erklaerung": "Störche ziehen im Herbst nach Süden, dorthin, wo es warm ist. Nach Norden fliegen sie erst wieder im Frühling. Walburga hat das Foto gekauft und nie einen Storch gesehen."
+  },
+  {
+   "id": "schluesselloch",
+   "titel": "Durch das Schlüsselloch",
+   "untertitel": "Villa Rosenthal, ein Abend im März",
+   "text": "Die Tante schließt sich in ihrem Zimmer ein und lässt den Schlüssel von innen stecken. Dann versteckt sie ihren Ring in der blauen Vase. Eine Stunde später ist er weg. Drei Leute geben zu, dass sie das Versteck kannten.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Mirko",
+     "beschreibung": "Der Neffe",
+     "behauptung": "Sie hat es mir beim Abendessen selbst erzählt. Sie erzählt mir alles, leider auch vom Rücken.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Oswald",
+     "beschreibung": "Der Butler",
+     "behauptung": "Ich habe durch das Schlüsselloch gesehen, als sie den Ring versteckte. Im Zimmer war ich nie.",
+     "look": {
+      "coat": "#22222a",
+      "skin": "#d7a57c",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Nanette",
+     "beschreibung": "Die Gärtnerin",
+     "behauptung": "Ich stand draußen auf der Leiter. Durch das Fenster konnte ich die Vase gut sehen.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#f3d8c6",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Was steckt im Schlüsselloch?",
+   "erklaerung": "Von innen steckte der Schlüssel, also war durch das Schlüsselloch nichts zu sehen. Oswald saß die ganze Zeit im Kleiderschrank. Dort roch es nach Mottenkugeln, und er roch noch tagelang danach."
+  },
+  {
+   "id": "donner-vor-blitz",
+   "titel": "Blitz und Donner",
+   "untertitel": "Bauernhof, eine Gewitternacht",
+   "text": "In der Nacht zog ein Gewitter über den Hof. Ein einziger Blitz schlug ganz in der Nähe ein. Kurz danach war der neue Traktor weg. Drei Leute wollen den Blitz vom Fenster aus gesehen haben.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Mechthild",
+     "beschreibung": "Schläft über dem Stall",
+     "behauptung": "Erst kam der Donner, davon bin ich aufgewacht. Dann ging ich ans Fenster und sah den Blitz dazu.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Lennard",
+     "beschreibung": "Schläft im Haupthaus",
+     "behauptung": "Es wurde taghell, dann hat es gekracht. Der Hund lag danach bei mir im Bett.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#d7a57c",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Norbert",
+     "beschreibung": "Schläft im Gästezimmer",
+     "behauptung": "Ich habe nach dem Blitz bis zwei gezählt. Dann hat das ganze Haus gewackelt.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#e2b893",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Was ist schneller, das Licht oder der Schall?",
+   "erklaerung": "Licht ist viel schneller als Schall. Erst sieht man den Blitz, dann hört man seinen Donner, nie umgekehrt. Mechthild stand nicht am Fenster, sie saß schon auf dem Traktor."
+  },
+  {
+   "id": "handschuhe",
+   "titel": "Der einzelne Handschuh",
+   "untertitel": "Schloss Hohenfels, ein Morgen im Januar",
+   "text": "Vor der leeren Vitrine liegt ein grauer Handschuh für die rechte Hand. Drei Gäste besitzen genau solche Handschuhe. Alle legen ihre auf den Tisch, mit der Handfläche nach unten. Bei Orlando zeigen die Daumen zueinander, bei Petra auch. Bei Quentin zeigen beide Daumen nach rechts.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Orlando",
+     "beschreibung": "Hat immer kalte Finger",
+     "behauptung": "Ich ziehe sie nicht einmal zum Essen aus. Suppe ist schwierig.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#c98f66",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Petra",
+     "beschreibung": "Hat sie geschenkt bekommen",
+     "behauptung": "Meine kratzen. Ich wäre froh, wenn mir einer davon fehlte.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#f0cfb6",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Quentin",
+     "beschreibung": "Hat zwei Paar davon",
+     "behauptung": "Mir fehlt kein Handschuh. Hier liegt ein vollständiges Paar, einer für rechts und einer für links.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#e2b893",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Leg deine eigenen Hände flach auf den Tisch.",
+   "erklaerung": "Liegt die linke Hand flach auf dem Tisch, zeigt ihr Daumen nach rechts. Quentin hat also zwei linke Handschuhe hingelegt. Der rechte lag ja schon vor der Vitrine."
+  },
+  {
+   "id": "spinnen",
+   "titel": "Der Vortrag über Spinnen",
+   "untertitel": "Volkshochschule, ein Abend im Oktober",
+   "text": "Drei Leute sollen heute gemeinsam über Spinnen reden. Der Hausmeister ist misstrauisch. Er hat gehört, dass jemand sich nur als Fachmann ausgibt, um an den Kassenschlüssel zu kommen. Er stellt allen eine einfache Frage: Was gefällt Ihnen an Spinnen?",
+   "frage": "Wer kennt sich nicht aus?",
+   "personen": [
+    {
+     "name": "Dietlinde",
+     "beschreibung": "Hat Fotos dabei",
+     "behauptung": "Manche jagen ganz ohne Netz. Sie schleichen sich an und springen, wie winzige Katzen.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#f0cfb6",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Egon",
+     "beschreibung": "Hat eine Lupe dabei",
+     "behauptung": "Die flinken Beine! Alle sechs bewegen sich, ohne dass sie jemals stolpern.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#d7a57c",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Frauke",
+     "beschreibung": "Hat eine Spinne dabei",
+     "behauptung": "Die meisten haben acht Augen. Meine Hildegard sieht trotzdem nicht besonders gut.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#f3d8c6",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Zähle nach, sobald du eine siehst.",
+   "erklaerung": "Spinnen haben acht Beine. Sechs Beine haben Käfer, Bienen und andere Insekten, und zu denen gehören die Spinnen nicht. Hildegard hat sich sehr aufgeregt."
+  },
+  {
+   "id": "katze",
+   "titel": "Die kluge Katze",
+   "untertitel": "Reihenhaussiedlung, ein frostiger Morgen",
+   "text": "In der Nacht ist jemand mit dem Auto in den Gartenzaun gefahren und wieder verschwunden. Am Morgen stehen drei Autos in der Straße. Zwei sind weiß vor Frost. Auf der Motorhaube des dritten liegt eine Katze und schläft, und dort ist kein Frost.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Olga",
+     "beschreibung": "Auto mit Frost",
+     "behauptung": "Mein Auto springt seit Tagen nicht an. Ich fahre mit dem Rad.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#a56c45",
+      "hair": "#8d8a84",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Paul",
+     "beschreibung": "Auto mit Katze",
+     "behauptung": "Mein Auto steht seit gestern Mittag hier. Ich habe es nicht bewegt.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#f0cfb6",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Quirin",
+     "beschreibung": "Auto mit Frost",
+     "behauptung": "Ich habe gestern um sechs geparkt und bin früh ins Bett gegangen.",
+     "look": {
+      "coat": "#8a5a3a",
+      "skin": "#e2b893",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Warum liegt die Katze genau dort?",
+   "erklaerung": "Katzen suchen sich an kalten Tagen den wärmsten Platz. Warm ist eine Motorhaube nur, wenn das Auto gerade gefahren ist. An Pauls Stoßstange klebte noch ein Stück Zaun."
+  },
+  {
+   "id": "sonnenuntergang",
+   "titel": "Abendrot am Meer",
+   "untertitel": "Strandhotel an der Ostküste, ein Sommertag",
+   "text": "Vom Hotel blickt man nach Osten auf das weite Meer. Hinter dem Haus liegen die Berge. Am Abend, kurz bevor es dunkel wurde, verschwand aus der Halle ein Gemälde. Drei Gäste erzählen von ihrem Tag am Strand.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Undine",
+     "beschreibung": "Zimmer mit Meerblick",
+     "behauptung": "Ich saß bis zum Schluss am Strand. Die Sonne versank ganz langsam im Meer, es war herrlich.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#e2b893",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Valerian",
+     "beschreibung": "Zimmer mit Bergblick",
+     "behauptung": "Abends wird es am Strand früh kühl. Da habe ich mir im Zimmer einen Pullover geholt.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#d7a57c",
+      "hair": "#3b2a20",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Wiebke",
+     "beschreibung": "Zimmer neben dem Aufzug",
+     "behauptung": "Ich bin um fünf aufgestanden, um die Sonne aus dem Meer kommen zu sehen. Abends habe ich geschlafen.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Wo geht die Sonne unter?",
+   "erklaerung": "Die Sonne geht im Osten auf und im Westen unter. Hier kommt sie morgens aus dem Meer und verschwindet abends hinter den Bergen. Undine hat einen Sonnenuntergang gesehen, aber nur auf dem Gemälde."
+  },
+  {
+   "id": "dinosaurier",
+   "titel": "Die Höhle im Berg",
+   "untertitel": "Rathaus, ein Mittwoch",
+   "text": "Die Stadt sucht eine neue Attraktion. Drei Leute melden eine Entdeckung und möchten dafür Geld. Eine der drei Entdeckungen ist erfunden.",
+   "frage": "Wer hat etwas erfunden?",
+   "personen": [
+    {
+     "name": "Ulrike",
+     "beschreibung": "Fand etwas im Keller",
+     "behauptung": "Hinter der Mauer war ein alter Brunnen. Er hat sogar noch Wasser.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#d7a57c",
+      "hair": "#a5652f",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Wendelin",
+     "beschreibung": "Fand etwas auf dem Acker",
+     "behauptung": "Beim Pflügen kam ein rostiges Schwert hoch. Die Kühe waren sehr beeindruckt.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#f3d8c6",
+      "hair": "#7b4a2b",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Volker",
+     "beschreibung": "Fand etwas in einer Höhle",
+     "behauptung": "Eine echte Malerei aus der Steinzeit! Menschen mit Speeren jagen einen Dinosaurier.",
+     "look": {
+      "coat": "#5b3a3a",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wer hat wann gelebt?",
+   "erklaerung": "Als die ersten Menschen lebten, gab es schon seit Millionen von Jahren keine Dinosaurier mehr. Niemand konnte einen jagen. Die Farbe in Volkers Höhle war noch nicht einmal trocken."
+  },
+  {
+   "id": "wuerfel",
+   "titel": "Der falsche Würfel",
+   "untertitel": "Spielecafé, ein Dienstagabend",
+   "text": "Drei Leute spielen um den letzten Keks. Alle haben einen eigenen Würfel mitgebracht. Bei Cosima liegt die Fünf oben und die Drei vorn. Bei Dankwart liegt die Sechs oben und die Eins vorn. Bei Edith liegt die Zwei oben und die Vier vorn.",
+   "frage": "Wer spielt falsch?",
+   "personen": [
+    {
+     "name": "Dankwart",
+     "beschreibung": "Hat schon neun Kekse",
+     "behauptung": "Mein Würfel ist ganz normal. Ich würfle eben mit Gefühl.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#e2b893",
+      "hair": "#a5652f",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Cosima",
+     "beschreibung": "Hat schon vier Kekse",
+     "behauptung": "Ich habe eben Glück. Das liegt in der Familie.",
+     "look": {
+      "coat": "#6b5a34",
+      "skin": "#a56c45",
+      "hair": "#5a4630",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Edith",
+     "beschreibung": "Hat noch keinen Keks",
+     "behauptung": "Ich habe den ganzen Abend keine Sechs gewürfelt. Ich hätte so gern einen Keks.",
+     "look": {
+      "coat": "#3f5f7a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 0,
+   "tipp": "Nimm einen echten Würfel und sieh dir die Seiten an, die sich gegenüberliegen.",
+   "erklaerung": "Auf einem echten Würfel ergeben gegenüberliegende Seiten zusammen immer sieben. Die Eins liegt der Sechs also gegenüber, und man sieht nie beide zugleich. Den letzten Keks bekam Edith."
+  },
+  {
+   "id": "zusammen-gebunden",
+   "titel": "Das alte Buch",
+   "untertitel": "Lesekreis in der Bücherei, ein Montagabend",
+   "text": "Der Lesekreis liest einen alten Roman. In so alten Büchern hängen die Seiten am Rand noch zusammen, bis jemand sie aufschneidet. Heute wird geprüft, wer seine Aufgabe gemacht hat. Drei Bücher liegen auf dem Tisch, und zwei davon sind aufgeschnitten.",
+   "frage": "Wer schwindelt?",
+   "personen": [
+    {
+     "name": "Jonathan",
+     "beschreibung": "Sein Buch hat Krümel",
+     "behauptung": "Ich bin bis zur Hälfte gekommen. Danach kam jedes Mal der Schlaf.",
+     "look": {
+      "coat": "#4a4a6b",
+      "skin": "#f3d8c6",
+      "hair": "#d9b46a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Ilka",
+     "beschreibung": "Ihr Buch ist wie neu",
+     "behauptung": "Ich habe es zweimal ganz gelesen. Die Stelle in der Mitte hat mich sehr berührt.",
+     "look": {
+      "coat": "#7a3f4f",
+      "skin": "#7c4f31",
+      "hair": "#2b211c",
+      "hat": "bun",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Karla",
+     "beschreibung": "Ihr Buch hat viele Zettel",
+     "behauptung": "Ich habe geweint, als das Pferd starb. Ich habe auch geweint, als es doch noch lebte.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#a56c45",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 1,
+   "tipp": "Welches Buch wurde nie aufgeschnitten?",
+   "erklaerung": "Ein Buch, dessen Seiten noch zusammenhängen, kann niemand ganz lesen. Das Buch von Ilka ist noch wie neu. Immerhin hat sie Kuchen mitgebracht."
+  },
+  {
+   "id": "sechste-saite",
+   "titel": "Die gerissene Saite",
+   "untertitel": "Musikschule, ein Sommerkonzert",
+   "text": "Während des Konzerts verschwindet das Geld aus der Garderobe. Drei Musiker haben in dieser Zeit die Bühne verlassen. Einer spielt Gitarre, eine spielt Harfe, und eine spielt eine ganz gewöhnliche Geige.",
+   "frage": "Wer lügt?",
+   "personen": [
+    {
+     "name": "Giacomo",
+     "beschreibung": "Spielt Gitarre",
+     "behauptung": "Mir war die sechste Saite verstimmt. Ich habe sie draußen neu gestimmt.",
+     "look": {
+      "coat": "#54443a",
+      "skin": "#c98f66",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m"
+     }
+    },
+    {
+     "name": "Henrike",
+     "beschreibung": "Spielt Harfe",
+     "behauptung": "Ich musste mich hinsetzen. Meine Harfe hat vierzig Saiten und noch ein paar mehr.",
+     "look": {
+      "coat": "#5f6b45",
+      "skin": "#f0cfb6",
+      "hair": "#d9b46a",
+      "hat": "bun",
+      "build": "slim",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    },
+    {
+     "name": "Irmela",
+     "beschreibung": "Spielt Geige",
+     "behauptung": "Mir ist die fünfte Saite gerissen. Ich habe schnell eine neue aufgezogen, mehr nicht.",
+     "look": {
+      "coat": "#3d5a56",
+      "skin": "#f3d8c6",
+      "hair": "#2b211c",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "dress",
+      "gender": "w"
+     }
+    }
+   ],
+   "loesung": 2,
+   "tipp": "Wie viele Saiten hat welches Instrument?",
+   "erklaerung": "Eine gewöhnliche Geige hat nur vier Saiten, eine fünfte kann nicht reißen. Eine Gitarre hat wirklich sechs. Irmela hatte im Geigenkasten auch keine Saite, sondern das Geld."
+  }
+ ]
+}

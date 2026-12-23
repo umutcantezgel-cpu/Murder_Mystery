@@ -1,0 +1,52 @@
+{
+  "settingId": "siegel",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung idris.",
+  "eintraege": [
+    {
+      "rolle": "idris",
+      "tarnung": "Du sagst: Du hast Schach gespielt, gegen dich selbst, und du hast verloren. Mehr gibt es nicht zu sagen. Biete Tee an. Bleib dabei ruhig, denn das bist du immer, und alles andere würde auffallen.",
+      "tatwissen": [
+        {
+          "text": "Am Mittag findest du einen Vertrag, und darunter die Schrift des Professors."
+        },
+        {
+          "ref": "spur:spur_teekiste_vertrag"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den Silberhammer vom Samtkissen und trägst ihn unter dem Gewand."
+        },
+        {
+          "text": "Im Sturm gehst du zum Grab. Du kennst den Weg blind. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst die Teedose mit, lehnst dich gegen die Tür und verschließt sie mit roter Masse aus dem Eimer."
+        },
+        {
+          "ref": "spur:spur_tuer_idris"
+        },
+        {
+          "text": "Nach dem Sturm trägst du Kisten ins Magazin. Dort steckst du die Dose in einen Krug."
+        },
+        {
+          "ref": "spur:spur_krug_dose"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_idris_grab"
+        },
+        {
+          "ref": "luege:luege_idris_museum"
+        },
+        {
+          "ref": "nebendelikt:nd_schach"
+        },
+        {
+          "text": "Kommt es heraus, erzählt dein Dorf noch lange von dir, aber nicht so, wie du es wolltest."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

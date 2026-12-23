@@ -1,27 +1,25 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, detectiveCoats;
 
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../meta/progression.dart';
-import '../stil/mappe/material.dart' show PapierMaler;
 import '../stil/stil.dart';
 import '../ui/icons.dart';
 import '../ui/widgets/meters.dart' show RankBadge;
 import 'schreibtisch.dart';
 
-/// Aussehen des eigenen Detektivs aus der Ausrüstung (Mantel und Hut).
-LookDef detektivAussehen(MetaStore meta, {String? hut}) {
-  final lo = meta.loadout;
-  return LookDef(coat: detectiveCoats[lo.coat.clamp(0, detectiveCoats.length - 1)], hat: hut ?? lo.hat);
+/// Aussehen des eigenen Detektivs: das Gesicht aus dem Profil mit Mantel und Hut der Ausrüstung.
+LookDef detektivAussehen(MetaStore meta, {String? hut, Gesicht? gesicht}) => ausruestungAussehen(meta.loadout, hut: hut, gesicht: gesicht);
+
+/// Dasselbe aus einer Ausrüstung allein, z. B. aus einem übertragenen Spielstand.
+LookDef ausruestungAussehen(Loadout lo, {String? hut, Gesicht? gesicht}) {
+  return (gesicht ?? lo.gesicht).look(mantel: detectiveCoats[lo.coat.clamp(0, detectiveCoats.length - 1)], hut: hut ?? lo.hat);
 }
 
-/// Der Dienstausweis des Detektivs: ein Kartonausweis mit Schutzmuster, oben
-/// ein dunkles Band mit „Dienstausweis“ und Ausweisnummer, links der Fotoabzug
-/// mit Rangabzeichen und Behördenstempel, rechts Name, Dienstgrad und
-/// Erfahrung. [gross] zeigt zusätzlich Klasse und nächsten Rang (Profil).
+/// Der Dienstausweis des Detektivs: oben das Band mit „Dienstausweis“ und Ausweisnummer, links das
+/// Bild mit Rangabzeichen, rechts Name, Dienstgrad und Erfahrung. [gross] zeigt zusätzlich Klasse und nächsten Rang (Profil).
 ///
 /// Nur Bild und Text; Tippen und Bildschirmleser regelt der Bildschirm. Mit
 /// [onName] ist der Name antippbar (Name ändern).
@@ -85,78 +83,46 @@ class Dienstausweis extends StatelessWidget {
     final bild = Stack(
       clipBehavior: Clip.none,
       children: [
-        MFotoabzug(look: detektivAussehen(meta), groesse: foto, neigung: -0.03, akzent: MRoh.messingMitte),
-        // Behördenstempel quer über die obere Ecke des Fotos (unten links sitzt das
-        // Rangabzeichen); nur auf dem großen Ausweis, denn auf dem kleinen deckte er
-        // in lesbarer Größe das Gesicht zu.
-        if (gross)
-          Positioned(
-            right: -foto * 0.16,
-            top: -foto * 0.08,
-            child: IgnorePointer(
-              child: ExcludeSemantics(
-                child: Opacity(
-                  opacity: 0.78,
-                  child: MStempel(text: l.appTitle, farbe: MRoh.tinteBlau, groesse: 12, winkel: 0.2),
-                ),
-              ),
-            ),
-          ),
+        MPortrait(look: detektivAussehen(meta), groesse: foto * 1.16),
         Positioned(left: -8, bottom: -10, child: RankBadge(rank: meta.rank, size: gross ? 46 : 36)),
       ],
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(9),
-        boxShadow: const [
-          BoxShadow(color: Color(0x99000000), blurRadius: 16, offset: Offset(0, 7)),
-          BoxShadow(color: Color(0x55000000), blurRadius: 2, offset: Offset(0, 1)),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(9),
-        child: CustomPaint(
-          painter: PapierMaler(art: PapierArt.karteikarte, flecken: false, zeilenAbstand: 100000, kopf: 0.5, samen: nr.codeUnits.last),
-          foregroundPainter: const _SchutzmusterMaler(),
-          child: MFlaeche.papier(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _Band(titel: l.detektei_dienstausweis, nummer: 'Nr. $nr'),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(gross ? 18 : 14, 16, gross ? 18 : 14, gross ? 20 : 18),
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      // Bei großer Schrift auf schmalem Handy steht das Foto über den Feldern.
-                      final skala = MediaQuery.textScalerOf(context).scale(1);
-                      if (box.maxWidth - foto - 40 < 140 * skala) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [Align(alignment: Alignment.centerLeft, child: bild), const SizedBox(height: MMass.s24), felder],
-                        );
-                      }
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          bild,
-                          SizedBox(width: gross ? 26 : 22),
-                          Expanded(child: felder),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
+    return MTafelGrund(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _Band(titel: l.detektei_dienstausweis, nummer: oberflaeche.common_nummer(nr)),
+          Padding(
+            padding: EdgeInsets.fromLTRB(gross ? 18 : 14, 16, gross ? 18 : 14, gross ? 20 : 18),
+            child: LayoutBuilder(
+              builder: (context, box) {
+                // Bei großer Schrift auf schmalem Handy steht das Foto über den Feldern.
+                final skala = MediaQuery.textScalerOf(context).scale(1);
+                if (box.maxWidth - foto - 40 < 140 * skala) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [Align(alignment: Alignment.centerLeft, child: bild), const SizedBox(height: MMass.s24), felder],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    bild,
+                    SizedBox(width: gross ? 26 : 22),
+                    Expanded(child: felder),
+                  ],
+                );
+              },
             ),
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
-/// Dunkles Band oben auf dem Ausweis mit Messingschrift.
+/// Signalband oben auf dem Ausweis.
 class _Band extends StatelessWidget {
   const _Band({required this.titel, required this.nummer});
 
@@ -165,58 +131,20 @@ class _Band extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stil = MRohSchrift.schreibmaschine.copyWith(fontSize: 13, height: 1.3, letterSpacing: 2, color: MRoh.messingHell);
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF3A2A22), MRoh.leder]),
-        border: Border(bottom: BorderSide(color: MRoh.messingMitte, width: 1.5)),
-      ),
+    final f = MFarben.von(context);
+    final stil = MRohSchrift.knopf.copyWith(fontSize: 18, height: 1.2, color: f.signalAuf);
+    return ColoredBox(
+      color: f.signal,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 7, 14, 6),
+        padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
         child: Wrap(
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: MMass.s12,
           runSpacing: 2,
-          children: [
-            Text(titel, style: stil),
-            Text(nummer, style: stil.copyWith(fontSize: 12, letterSpacing: 1, color: MRoh.messingHell.withValues(alpha: 0.7))),
-          ],
+          children: [Text(titel, style: stil), Text(nummer, style: stil.copyWith(fontSize: 16))],
         ),
       ),
     );
   }
-}
-
-/// Feines Schutzmuster (Guilloche) eines Ausweises in blasser Tinte.
-class _SchutzmusterMaler extends CustomPainter {
-  const _SchutzmusterMaler();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    final p = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.6
-      ..color = MRoh.tinteBlau.withValues(alpha: 0.07);
-    for (var k = 0; k < 9; k++) {
-      final pfad = Path();
-      final phase = k * 0.7;
-      final amp = 6 + k * 1.3;
-      final basis = size.height * 0.35 + k * 6;
-      for (var x = 0.0; x <= size.width; x += 3) {
-        final y = basis + math.sin(x / 26 + phase) * amp + math.sin(x / 9 + phase * 2) * 1.6;
-        x == 0 ? pfad.moveTo(x, y) : pfad.lineTo(x, y);
-      }
-      canvas.drawPath(pfad, p);
-    }
-    // Wasserzeichen: zwei Ringe rechts unten.
-    final m = Offset(size.width * 0.86, size.height * 0.7);
-    final r = math.min(size.width, size.height) * 0.32;
-    canvas.drawCircle(m, r, p..color = MRoh.tinteBlau.withValues(alpha: 0.06));
-    canvas.drawCircle(m, r * 0.8, p);
-  }
-
-  @override
-  bool shouldRepaint(covariant _SchutzmusterMaler alt) => false;
 }

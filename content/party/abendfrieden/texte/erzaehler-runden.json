@@ -1,0 +1,123 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Runden: runde.N.start, bonus.rahmen, resuemee.gruppe.N, resuemee.rest.*, resuemee.lage.N.*, anklage.start.",
+  "eintraege": [
+    {
+      "id": "runde.1.start",
+      "text": "Es ist zwanzig vor elf. Der Regen trommelt auf das Glasdach, und die Lampions schaukeln. Die erste Runde heißt: Die Ruheprobe. Zehn Minuten lang hat niemand gesprochen. Aber wer schweigt, der hört. Jemand hat gehört, was ein anderer nicht getan hat."
+    },
+    {
+      "id": "runde.2.start",
+      "text": "Es ist fünf nach elf. Die Zucchinikuchen sind nass, und es sind immer noch neun. Die zweite Runde heißt: Was hinter den Hecken wächst. Fast jeder in dieser Anlage verstößt gegen irgendeinen Paragrafen. Mit dem Mord hat das meiste nichts zu tun. Trennt das Unkraut vom Gemüse."
+    },
+    {
+      "id": "runde.3.start",
+      "text": "Es ist halb zwölf. Um Mitternacht beginnt der Sonntag, und am Sonntag ist hier jede Arbeit verboten, auch deine. Die letzte Runde heißt: Der dreizehnte Zwerg. Jetzt zählt nur noch, wer bei Halm im Gewächshaus war und wo Kasimir steckt."
+    },
+    {
+      "id": "bonus.rahmen",
+      "text": "Jemand schiebt dir einen Zettel durch die Hecke …"
+    },
+    {
+      "id": "resuemee.gruppe.1",
+      "text": "Durch die Hecke kam ein Zettel. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.gruppe.2",
+      "text": "Wieder kam ein Zettel durch die Hecke. Prüfe selbst, ob er stimmt."
+    },
+    {
+      "id": "resuemee.gruppe.3",
+      "text": "Ein letzter Zettel kam durch die Hecke. Ob er stimmt, musst du selbst prüfen."
+    },
+    {
+      "id": "resuemee.rest.alle",
+      "text": "Alle vier sind noch verdächtig. In diesem Beet steht noch alles."
+    },
+    {
+      "id": "resuemee.rest.eins",
+      "text": "Das Beet ist fast leer. Jetzt liegt es an dir."
+    },
+    {
+      "id": "resuemee.rest.gisela_jutta_ruediger",
+      "text": "Gisela, Jutta und Rüdiger sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.gisela_jutta_hannes",
+      "text": "Gisela, Jutta und Hannes sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.gisela_ruediger_hannes",
+      "text": "Gisela, Rüdiger und Hannes sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.jutta_ruediger_hannes",
+      "text": "Jutta, Rüdiger und Hannes sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.gisela_jutta",
+      "text": "Gisela und Jutta sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.gisela_ruediger",
+      "text": "Gisela und Rüdiger sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.gisela_hannes",
+      "text": "Gisela und Hannes sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.jutta_ruediger",
+      "text": "Jutta und Rüdiger sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.jutta_hannes",
+      "text": "Jutta und Hannes sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.rest.ruediger_hannes",
+      "text": "Rüdiger und Hannes sind noch verdächtig."
+    },
+    {
+      "id": "resuemee.lage.1.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Frag weiter nach."
+    },
+    {
+      "id": "resuemee.lage.1.spur",
+      "text": "Es gibt erste Spuren. Schau sie dir genau an."
+    },
+    {
+      "id": "resuemee.lage.1.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Behalte ihn gut im Kopf."
+    },
+    {
+      "id": "resuemee.lage.2.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Bleib dran."
+    },
+    {
+      "id": "resuemee.lage.2.spur",
+      "text": "Es gibt erste Spuren. Schau genau hin."
+    },
+    {
+      "id": "resuemee.lage.2.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt wird es spannend."
+    },
+    {
+      "id": "resuemee.lage.3.offen",
+      "text": "Noch gibt es keine Spur gegen jemanden. Und der Sonntag rückt näher."
+    },
+    {
+      "id": "resuemee.lage.3.spur",
+      "text": "Es gibt erste Spuren. Die Zeit wird knapp."
+    },
+    {
+      "id": "resuemee.lage.3.klar",
+      "text": "Ein Schlüsselbeweis liegt vor. Jetzt zählt jede Antwort."
+    },
+    {
+      "id": "anklage.start",
+      "text": "Es ist fünf vor zwölf. Alle stehen unter dem Vordach vom Gewächshaus und machen sich schmal, denn es tropft. Vor dir stehen die vier Verdächtigen. Klag eine Person an und sag laut, warum. Einen zweiten Versuch gibt es nicht. Und bitte sprich deutlich. Geschwiegen wurde heute genug."
+    }
+  ]
+}

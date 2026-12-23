@@ -1,0 +1,291 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 1, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_hannes_1_1",
+      "rolle": "hannes",
+      "runde": 1,
+      "nr": 1,
+      "partner": "jutta",
+      "thema": "Der Spaten im Schrank",
+      "ziel": "Ich will wissen, wer nach mir am Pokalschrank war.",
+      "preisgabe": [
+        "beobachtung:b_hannes_spaten"
+      ],
+      "text": "Ich habe um Viertel nach acht Salatbesteck geholt. Da stand der Goldene Spaten noch im Pokalschrank, und der ist nie abgeschlossen. Du sitzt drei Schritte daneben. Wer war nach mir dort?"
+    },
+    {
+      "id": "g_hannes_1_2",
+      "rolle": "hannes",
+      "runde": 1,
+      "nr": 2,
+      "partner": "gisela",
+      "thema": "Ein Teller gegen den Schreck",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Du hast ihn gefunden, und du hast noch nichts gegessen. Setz dich, ich hole dir einen Teller. Was hast du in den zehn Minuten eigentlich gemacht?"
+    },
+    {
+      "id": "g_hannes_1_3",
+      "rolle": "hannes",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Die Frage an den Kommissar",
+      "ziel": "Ich will wissen, wen der Kommissar zuerst befragt.",
+      "preisgabe": [],
+      "text": "Sie sind der neue Mensch von Parzelle dreizehn. Willkommen, tut mir leid um den Abend. Mögen Sie Linsen? Und wen befragen Sie zuerst?"
+    },
+    {
+      "id": "g_jutta_1_1",
+      "rolle": "jutta",
+      "runde": 1,
+      "nr": 1,
+      "partner": "swantje",
+      "thema": "Seine letzte Rede",
+      "ziel": "Ich will wissen, wie die andere Person die Rede verstanden hat.",
+      "preisgabe": [
+        "beobachtung:b_jutta_rede"
+      ],
+      "text": "Er hielt mir Kasimir direkt vor die Nase. „Morgen mache ich reinen Tisch“, hat er gesagt. „Kasimir weiß alles.“ Du hast mitgeschrieben. Was meinte er damit?"
+    },
+    {
+      "id": "g_jutta_1_2",
+      "rolle": "jutta",
+      "runde": 1,
+      "nr": 2,
+      "partner": "ruediger",
+      "thema": "Zehn Minuten sind viel",
+      "ziel": "Ich will wissen, was die andere Person in der Ruheprobe tat.",
+      "preisgabe": [],
+      "text": "Zehn Minuten sind sechshundert Sekunden. Ich zähle so etwas mit. Womit hast du deine verbracht?"
+    },
+    {
+      "id": "g_jutta_1_3",
+      "rolle": "jutta",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ordnung muss sein",
+      "ziel": "Ich will wissen, ob der Kommissar nach der Kasse fragt.",
+      "preisgabe": [],
+      "text": "Falls Sie die Festkasse prüfen wollen: Sie stimmt. Sie stimmt immer. Möchten Sie trotzdem nachzählen?"
+    },
+    {
+      "id": "g_ruediger_1_1",
+      "rolle": "ruediger",
+      "runde": 1,
+      "nr": 1,
+      "partner": "tarek",
+      "thema": "Rote Farbe",
+      "ziel": "Ich will wissen, wer Kasimir nach mir gesehen hat.",
+      "preisgabe": [
+        "beobachtung:b_ruediger_farbe"
+      ],
+      "text": "Am Nachmittag habe ich Halm Dünger gebracht. Da strich er Kasimir gerade die Mütze rot. Am Abend war sie immer noch feucht. Wer hat den Zwerg zuletzt gesehen?"
+    },
+    {
+      "id": "g_ruediger_1_2",
+      "rolle": "ruediger",
+      "runde": 1,
+      "nr": 2,
+      "partner": "hilde",
+      "thema": "Fische reden auch nicht",
+      "ziel": "Ich will wissen, ob die andere Person etwas gehört hat.",
+      "preisgabe": [],
+      "text": "Zehn Minuten Stille, das ist für einen Angler gar nichts. Für andere ist es viel. Hast du dabei etwas gehört?"
+    },
+    {
+      "id": "g_ruediger_1_3",
+      "rolle": "ruediger",
+      "runde": 1,
+      "nr": 3,
+      "partner": "walter",
+      "thema": "Wer saß wo",
+      "ziel": "Ich will wissen, ob jemand auf dem Weg war.",
+      "preisgabe": [],
+      "text": "Du sitzt am Nebenweg und siehst jeden, der vorbeikommt. Ist in der Ruheprobe jemand vorbeigekommen?"
+    },
+    {
+      "id": "g_gisela_1_1",
+      "rolle": "gisela",
+      "runde": 1,
+      "nr": 1,
+      "partner": "walter",
+      "thema": "Das Klopfen",
+      "ziel": "Ich will wissen, warum niemand vor mir gegangen ist.",
+      "preisgabe": [
+        "beobachtung:b_gisela_tuer"
+      ],
+      "text": "Vierzehn Minuten nach zehn habe ich an seine Glastür geklopft. Er saß da wie immer. Nur Kasimir fehlte. Warum bin eigentlich ich gegangen und keiner von euch?"
+    },
+    {
+      "id": "g_gisela_1_2",
+      "rolle": "gisela",
+      "runde": 1,
+      "nr": 2,
+      "partner": "hilde",
+      "thema": "Haltung im Beet",
+      "ziel": "Ich will wissen, wie die andere Person den Schreck erlebt hat.",
+      "preisgabe": [],
+      "text": "Man muss Haltung bewahren, auch im Regen. Du bist länger im Verein als die meisten. Hast du so etwas schon einmal erlebt?"
+    },
+    {
+      "id": "g_gisela_1_3",
+      "rolle": "gisela",
+      "runde": 1,
+      "nr": 3,
+      "partner": "hannes",
+      "thema": "Etwas Angebranntes",
+      "ziel": "Ich will wissen, wie die Suppe heute gelungen ist.",
+      "preisgabe": [],
+      "text": "Deine Suppe war immer die beste im Verein. Heute habe ich sie noch gar nicht probiert. Ist sie dir gelungen?"
+    },
+    {
+      "id": "g_hilde_1_1",
+      "rolle": "hilde",
+      "runde": 1,
+      "nr": 1,
+      "partner": "hannes",
+      "thema": "Im Korbstuhl",
+      "ziel": "Ich will wissen, ob die andere Person bei ihrer Geschichte bleibt.",
+      "preisgabe": [
+        "beobachtung:b_hilde_suppe"
+      ],
+      "text": "Kurz vor zehn habe ich mich in den Korbstuhl gesetzt, gleich neben deinen Topf. Und du hast angefangen zu rühren. So war es doch, mein Junge?"
+    },
+    {
+      "id": "g_hilde_1_2",
+      "rolle": "hilde",
+      "runde": 1,
+      "nr": 2,
+      "partner": "tarek",
+      "thema": "Honig für den Hals",
+      "ziel": "Ich will wissen, ob die andere Person mir Honig mitbringt.",
+      "preisgabe": [],
+      "text": "Mir kratzt der Hals von so viel Schweigen. Hast du noch ein Glas Honig für mich? Und wen hast du denn heute Abend gesehen?"
+    },
+    {
+      "id": "g_hilde_1_3",
+      "rolle": "hilde",
+      "runde": 1,
+      "nr": 3,
+      "partner": "gisela",
+      "thema": "Bonbons für alle",
+      "ziel": "Ich will die andere Person trösten.",
+      "preisgabe": [],
+      "text": "Nimm ein Bonbon, Gisela, es ist Himbeere. Du zitterst ja. Ist es die Kälte, oder ist es etwas anderes?"
+    },
+    {
+      "id": "g_tarek_1_1",
+      "rolle": "tarek",
+      "runde": 1,
+      "nr": 1,
+      "partner": "ruediger",
+      "thema": "Neben der Hängematte",
+      "ziel": "Ich will wissen, was die andere Person über die Ruheprobe sagt.",
+      "preisgabe": [
+        "beobachtung:b_tarek_matte"
+      ],
+      "text": "Kurz vor zehn hast du dich in die Hängematte gelegt, und ich saß gleich daneben bei den Bienen. Was sagst du, wenn dich jemand nach den zehn Minuten fragt?"
+    },
+    {
+      "id": "g_tarek_1_2",
+      "rolle": "tarek",
+      "runde": 1,
+      "nr": 2,
+      "partner": "swantje",
+      "thema": "Der leiseste Ton",
+      "ziel": "Ich will wissen, ob das Messgerät die Bienen gehört hat.",
+      "preisgabe": [],
+      "text": "Meine Bienen haben sich an die Ruheprobe gehalten, fast alle. Hat dein Messgerät sie trotzdem aufgeschrieben?"
+    },
+    {
+      "id": "g_tarek_1_3",
+      "rolle": "tarek",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Keine Hektik",
+      "ziel": "Ich will wissen, wie der Kommissar arbeitet.",
+      "preisgabe": [],
+      "text": "Bewegen Sie sich langsam, dann passiert Ihnen nichts. Das gilt für Bienen und für Nachbarn. Wo fangen Sie an?"
+    },
+    {
+      "id": "g_walter_1_1",
+      "rolle": "walter",
+      "runde": 1,
+      "nr": 1,
+      "partner": "gisela",
+      "thema": "Hinter der Hecke",
+      "ziel": "Ich will wissen, ob die andere Person mich bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_walter_bank"
+      ],
+      "text": "Kurz vor zehn hast du dich mit deinem Strickzeug auf die Rosenbank gesetzt. Ich saß auf der anderen Seite der Hecke, keine zwei Meter weg. Hast du mich gehört?"
+    },
+    {
+      "id": "g_walter_1_2",
+      "rolle": "walter",
+      "runde": 1,
+      "nr": 2,
+      "partner": "jutta",
+      "thema": "Einschreiben für dich",
+      "ziel": "Ich will wissen, ob die andere Person ihren Platz verlassen hat.",
+      "preisgabe": [],
+      "text": "Früher habe ich Post zu dir gebracht, und du warst immer da. Warst du heute auch die ganze Zeit da?"
+    },
+    {
+      "id": "g_walter_1_3",
+      "rolle": "walter",
+      "runde": 1,
+      "nr": 3,
+      "partner": "hannes",
+      "thema": "Eine Hecke fällt um",
+      "ziel": "Ich will prüfen, ob jemand über meine Hecke redet.",
+      "preisgabe": [
+        "luege:luege_walter_hecke"
+      ],
+      "text": "Das mit dem Fußball war nur der Wind. Meine Hecke hat eben starke Wurzeln und einen beweglichen Charakter. Wer hat gelacht?"
+    },
+    {
+      "id": "g_swantje_1_1",
+      "rolle": "swantje",
+      "runde": 1,
+      "nr": 1,
+      "partner": "jutta",
+      "thema": "Ein Haufen Geld",
+      "ziel": "Ich will wissen, wie viele Rollen es geworden sind.",
+      "preisgabe": [
+        "beobachtung:b_swantje_kasse"
+      ],
+      "text": "In der Ruheprobe hast du hinter mir gesessen und wolltest Münzen rollen. Als es zehn wurde, lag noch alles auf einem Haufen. Wie viele Rollen sind es geworden?"
+    },
+    {
+      "id": "g_swantje_1_2",
+      "rolle": "swantje",
+      "runde": 1,
+      "nr": 2,
+      "partner": "walter",
+      "thema": "Fürs Protokoll",
+      "ziel": "Ich will wissen, was die andere Person gehört hat.",
+      "preisgabe": [],
+      "text": "Ich brauche für das Protokoll ein Geräusch von dir. Nur eines. Was hast du in der Ruheprobe gehört?"
+    },
+    {
+      "id": "g_swantje_1_3",
+      "rolle": "swantje",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ein einziger Zacken",
+      "ziel": "Ich will wissen, ob der Kommissar den Papierstreifen kennt.",
+      "preisgabe": [
+        "beobachtung:b_swantje_zacken"
+      ],
+      "text": "Das Messgerät schreibt jedes Geräusch auf. Auf dem Streifen ist genau ein Zacken, vier Minuten nach zehn. Davor und danach ist die Linie glatt. Hilft Ihnen das?"
+    }
+  ]
+}

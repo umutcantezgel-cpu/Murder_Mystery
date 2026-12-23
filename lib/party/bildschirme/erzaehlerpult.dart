@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../klang/klang.dart';
-import '../../l10n/gen/app_localizations_de.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../erzaehlerakte_ansicht.dart';
+import '../party_stil.dart';
 import '../sitzung.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Erzählerpult beim Spiel an einem Gerät (Langer Abend M3): Sitzt ein
 /// Erzähler am Tisch ([PartySitzung.erzaehlerAmPult]), liegen die Erzähltexte
@@ -31,53 +33,43 @@ class ErzaehlerpultZu extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = _de;
     final name = sitzung.erzaehlerName;
-    return MBlatt(
+    final s = context.schrift;
+    return Column(
       key: const ValueKey('erzaehlerpult-zu'),
-      art: PapierArt.telegramm,
-      neigung: -0.005,
-      samen: 61,
-      padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(l.erzaehlerpult_titel.toUpperCase(), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-          const SizedBox(height: MMass.s4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          const SizedBox(height: MMass.s12),
-          MGanzeWorte(l.erzaehlerpult_geben(name), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
-          const SizedBox(height: MMass.s8),
-          Text(l.erzaehlerpult_nur(name), style: MPapierSchrift.text),
-          if (texte > 0) ...[
-            const SizedBox(height: MMass.s4),
-            Text(l.erzaehlerpult_texte(texte), style: MPapierSchrift.leise),
-          ],
-          const SizedBox(height: MMass.s16),
-          Wrap(
-            spacing: MMass.s8,
-            runSpacing: MMass.s8,
-            children: [
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(l.erzaehlerpult_titel, style: s.marke),
+        const SizedBox(height: MMass.s4),
+        MGanzeWorte(l.erzaehlerpult_geben(name), stil: s.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 40 : 28, height: 1.06)),
+        const SizedBox(height: MMass.s8),
+        Text(l.erzaehlerpult_nur(name), style: s.text),
+        if (texte > 0) Text(l.erzaehlerpult_texte(texte), style: s.leise),
+        const SizedBox(height: MMass.s16),
+        Wrap(
+          spacing: MMass.s8,
+          runSpacing: MMass.s8,
+          children: [
+            MKnopf(
+              text: l.erzaehlerpult_zeigen(name),
+              icon: Icons.menu_book_rounded,
+              onPressed: () {
+                Klang.instanz.spiele('siegel');
+                sitzung.pultZeigen();
+              },
+            ),
+            // Erzähler-Begleiter: Der Erzähler liest am eigenen Handy mit.
+            if (sitzung.begleitung case final b?)
               MKnopf(
-                text: l.erzaehlerpult_zeigen(name),
-                icon: Icons.menu_book_rounded,
-                onPressed: () {
-                  Klang.instanz.spiele('siegel');
-                  sitzung.pultZeigen();
-                },
+                key: const ValueKey('erzaehlerpult-handy'),
+                text: l.erzaehlerpult_handy,
+                art: MKnopfArt.zweit,
+                icon: Icons.smartphone_rounded,
+                onPressed: () => b.zeigen(context),
               ),
-              // Erzähler-Begleiter: Der Erzähler liest am eigenen Handy mit.
-              if (sitzung.begleitung case final b?)
-                MKnopf(
-                  key: const ValueKey('erzaehlerpult-handy'),
-                  text: l.erzaehlerpult_handy,
-                  art: MKnopfArt.zweit,
-                  icon: Icons.smartphone_rounded,
-                  onPressed: () => b.zeigen(context),
-                ),
-            ],
-          ),
-        ],
-      ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -128,31 +120,30 @@ class VorleserKarte extends StatelessWidget {
     return Semantics(
       container: true,
       liveRegion: true,
-      child: MBlatt(
+      child: DecoratedBox(
         key: const ValueKey('vorleser-karte'),
-        art: PapierArt.notiz,
-        neigung: 0.004,
-        samen: 63,
-        padding: const EdgeInsets.fromLTRB(22, 18, 22, 18),
-        child: Row(
-          children: [
-            const Icon(Icons.record_voice_over_outlined, color: MRoh.tinteBlau, size: 30),
-            const SizedBox(width: MMass.s16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l.vorleser_titel.toUpperCase(), style: MPapierSchrift.marke),
-                  const SizedBox(height: MMass.s4),
-                  MGanzeWorte(l.vorleser_liest(wer), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
-                  const SizedBox(height: MMass.s4),
-                  Text(hinweis ?? l.vorleser_zuhoeren, style: MPapierSchrift.leise),
-                  if (texte > 0) Text(l.erzaehlerpult_texte(texte), style: MPapierSchrift.leise),
-                ],
+        decoration: BoxDecoration(border: Border(left: BorderSide(color: context.farben.signal, width: 5))),
+        child: Padding(
+          padding: const EdgeInsets.only(left: MMass.s16),
+          child: Row(
+            children: [
+              Icon(Icons.record_voice_over_rounded, color: context.farben.akzent, size: 40),
+              const SizedBox(width: MMass.s16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l.vorleser_titel, style: context.schrift.marke),
+                    MGanzeWorte(l.vorleser_liest(wer), stil: context.schrift.ueberschrift.copyWith(fontSize: 25, height: 1.1)),
+                    const SizedBox(height: MMass.s4),
+                    Text(hinweis ?? l.vorleser_zuhoeren, style: context.schrift.text),
+                    if (texte > 0) Text(l.erzaehlerpult_texte(texte), style: context.schrift.leise),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

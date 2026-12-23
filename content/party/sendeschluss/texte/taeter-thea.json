@@ -1,0 +1,52 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung thea.",
+  "eintraege": [
+    {
+      "rolle": "thea",
+      "tarnung": "Du sagst: Du hast in der Maske gestanden und gepudert, wie immer. Vom Studio hast du nur den schwarzen Bildschirm gesehen. Bleib dabei freundlich und praktisch. Biete jemandem Puder an, wenn es eng wird.",
+      "tatwissen": [
+        {
+          "text": "Am Nachmittag findest du deinen letzten Brief an Quast wieder. Eine Zeile ist angestrichen."
+        },
+        {
+          "ref": "spur:spur_stange_brief"
+        },
+        {
+          "text": "Du legst den Theaterdolch bereit. Kurz danach tauschst du ihn gegen den Brieföffner aus dem Autorenzimmer."
+        },
+        {
+          "text": "In der Dunkelminute sagst du, du holst nur schnell eine Nadel. Du gehst durch die Kulissentür zum Ohrensessel. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst den Umschlag aus seiner Innentasche. Eine Nadel von deinem Kragen bleibt zurück."
+        },
+        {
+          "ref": "spur:spur_sessel_thea"
+        },
+        {
+          "text": "Nach dem Abbruch räumst du in der Maske auf. Den Umschlag versteckst du unter der blonden Perücke."
+        },
+        {
+          "ref": "spur:spur_perueckenkopf_blatt"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_thea_fundus"
+        },
+        {
+          "ref": "luege:luege_thea_briefe"
+        },
+        {
+          "ref": "nebendelikt:nd_kostueme"
+        },
+        {
+          "text": "Kommt es heraus, liest das ganze Land deine Briefe."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

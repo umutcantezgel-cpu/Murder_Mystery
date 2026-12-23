@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../klang/klang.dart';
-import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../meta/meta_store.dart';
 import '../../stil/stil.dart';
 import '../sitzung.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Die Karte des Detektivs (M6): dein Auftrag, deine Regeln, was deine Klasse
 /// auf der Karte tut und wie Befragungen laufen. Jeder Abschnitt ist eine
@@ -103,7 +103,6 @@ Future<void> zeigeDetektivKarte(BuildContext context, PartySitzung sitzung) {
   Klang.instanz.spiele('blatt', laut: 0.7);
   return showDialog<void>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.6),
     builder: (c) {
       final l = _de;
       return MKarteikartenDialog(
@@ -146,7 +145,10 @@ class DetektivKarteEintrag extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.detektiv_karte_titel, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
+                  LayoutBuilder(builder: (context, box) {
+                    final stil = MPapierSchrift.ueberschrift.copyWith(fontSize: 18);
+                    return Text(l.detektiv_karte_titel, style: stil.copyWith(fontSize: ganzeWorteGroesse(context, l.detektiv_karte_titel, stil, box.maxWidth)));
+                  }),
                   Text(l.detektiv_karte_hinweis, style: MPapierSchrift.leise),
                 ],
               ),

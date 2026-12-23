@@ -1,0 +1,285 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 3, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_thea_3_1",
+      "rolle": "thea",
+      "runde": 3,
+      "nr": 1,
+      "partner": "voss",
+      "thema": "Nur über Puder",
+      "ziel": "Ich will wissen, was die andere Person über Quast und mich denkt.",
+      "preisgabe": [
+        "luege:luege_thea_briefe"
+      ],
+      "text": "Mit Quast habe ich nur über Puder gesprochen. Wer etwas anderes erzählt, hat zu viel ferngesehen. Was erzählen Sie?"
+    },
+    {
+      "id": "g_thea_3_2",
+      "rolle": "thea",
+      "runde": 3,
+      "nr": 2,
+      "partner": "vera",
+      "thema": "Die Sätze der Lady",
+      "ziel": "Ich will wissen, ob die andere Person etwas über die Texte weiß.",
+      "preisgabe": [],
+      "text": "Lady Evelyn sagt so schöne Dinge über die Liebe. Haben Sie sich je gefragt, wer so etwas schreibt?"
+    },
+    {
+      "id": "g_thea_3_3",
+      "rolle": "thea",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Jedes Gesicht erzählt",
+      "ziel": "Ich will wissen, wen der Kommissar verdächtigt.",
+      "preisgabe": [],
+      "text": "Sie haben eine Entscheidung im Gesicht, zwischen den Augenbrauen. Verraten Sie mir, wen Sie ansehen werden?"
+    },
+    {
+      "id": "g_bruno_3_1",
+      "rolle": "bruno",
+      "runde": 3,
+      "nr": 1,
+      "partner": "thea",
+      "thema": "Keine Geschwister",
+      "ziel": "Ich will wissen, warum man mich nach meiner Familie fragt.",
+      "preisgabe": [
+        "luege:luege_bruno_bruder"
+      ],
+      "text": "Geschwister habe ich keine. Schreiben Sie das ruhig auf einen Ihrer Zettel. Warum will das heute jeder wissen?"
+    },
+    {
+      "id": "g_bruno_3_2",
+      "rolle": "bruno",
+      "runde": 3,
+      "nr": 2,
+      "partner": "poldi",
+      "thema": "Schritte auf Parkett",
+      "ziel": "Ich will wissen, wie die Schritte im Dunkeln klangen.",
+      "preisgabe": [],
+      "text": "Sie erkennen Leute am Gang. Die Schritte im Dunkeln, waren die schwer oder leicht?"
+    },
+    {
+      "id": "g_bruno_3_3",
+      "rolle": "bruno",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Die letzte Einstellung",
+      "ziel": "Ich will wissen, wo ich beim Finale stehen soll.",
+      "preisgabe": [],
+      "text": "Um fünf vor zwölf brauchen Sie eine Kamera. Ich kann das. Wen soll ich groß ins Bild nehmen?"
+    },
+    {
+      "id": "g_vera_3_1",
+      "rolle": "vera",
+      "runde": 3,
+      "nr": 1,
+      "partner": "hedda",
+      "thema": "Was Sie alles hören",
+      "ziel": "Ich will wissen, ob die andere Person mein Geheimnis kennt.",
+      "preisgabe": [],
+      "text": "Eine Tonmeisterin hört doch alles. Dann haben Sie sicher auch gehört, was niemand hören sollte. Behalten Sie es für sich?"
+    },
+    {
+      "id": "g_vera_3_2",
+      "rolle": "vera",
+      "runde": 3,
+      "nr": 2,
+      "partner": "thea",
+      "thema": "Von Frau zu Frau",
+      "ziel": "Ich will prüfen, ob die andere Person bei ihrer Geschichte bleibt.",
+      "preisgabe": [],
+      "text": "Sie haben mir jeden Mittwoch das Gesicht gemacht. Sagen Sie mir jetzt eines ins Gesicht: Waren Sie die ganze Zeit in der Maske?"
+    },
+    {
+      "id": "g_vera_3_3",
+      "rolle": "vera",
+      "runde": 3,
+      "nr": 3,
+      "partner": "voss",
+      "thema": "Ein Ende ohne Autor",
+      "ziel": "Ich will wissen, was die andere Person über das letzte Blatt denkt.",
+      "preisgabe": [],
+      "text": "Niemand kennt das Ende außer ihm. Sie auch nicht, oder? Oder haben Sie das Blatt gelesen?"
+    },
+    {
+      "id": "g_voss_3_1",
+      "rolle": "voss",
+      "runde": 3,
+      "nr": 1,
+      "partner": "vera",
+      "thema": "Jede Zeile von ihm",
+      "ziel": "Ich will wissen, ob jemand meine Handschrift erkannt hat.",
+      "preisgabe": [
+        "luege:luege_voss_buch"
+      ],
+      "text": "Quast hat jede Zeile selbst geschrieben. Auch Ihre besten. Oder ist Ihnen je etwas anderes aufgefallen?"
+    },
+    {
+      "id": "g_voss_3_2",
+      "rolle": "voss",
+      "runde": 3,
+      "nr": 2,
+      "partner": "marlies",
+      "thema": "Noch eine Ansage",
+      "ziel": "Ich will wissen, ob die andere Person für den Schluss bereit ist.",
+      "preisgabe": [],
+      "text": "Gleich gehen wir noch einmal auf Sendung. Sie haben zehn Sekunden. Was sagen Sie?"
+    },
+    {
+      "id": "g_voss_3_3",
+      "rolle": "voss",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Regieanweisung",
+      "ziel": "Ich will wissen, ob der Kommissar sicher ist.",
+      "preisgabe": [],
+      "text": "Ein gutes Finale braucht drei Dinge: Licht, Ruhe und einen Schuldigen. Zwei davon kann ich Ihnen besorgen."
+    },
+    {
+      "id": "g_marlies_3_1",
+      "rolle": "marlies",
+      "runde": 3,
+      "nr": 1,
+      "partner": "poldi",
+      "thema": "Perücken nach dem Schreck",
+      "ziel": "Ich will wissen, was die andere Person nach dem Abbruch gesehen hat.",
+      "preisgabe": [
+        "beobachtung:b_marlies_danach"
+      ],
+      "text": "Nach dem Abbruch räumte Thea in der Maske auf. Sie rückte jede Perücke gerade, eine nach der anderen. Was tun Sie, wenn Sie Angst haben?"
+    },
+    {
+      "id": "g_marlies_3_2",
+      "rolle": "marlies",
+      "runde": 3,
+      "nr": 2,
+      "partner": "voss",
+      "thema": "Der Text für das Ende",
+      "ziel": "Ich will wissen, was ich vorlesen soll.",
+      "preisgabe": [],
+      "text": "Wenn das letzte Blatt wieder da ist, wer liest es vor? Ich hätte die Stimme dafür."
+    },
+    {
+      "id": "g_marlies_3_3",
+      "rolle": "marlies",
+      "runde": 3,
+      "nr": 3,
+      "partner": "bruno",
+      "thema": "Bitte nicht wackeln",
+      "ziel": "Ich will wissen, ob die andere Person nervös ist.",
+      "preisgabe": [],
+      "text": "Ihre Hände sind sonst ganz ruhig. Gerade eben nicht. Ist Ihnen kalt?"
+    },
+    {
+      "id": "g_enzo_3_1",
+      "rolle": "enzo",
+      "runde": 3,
+      "nr": 1,
+      "partner": "thea",
+      "thema": "Licht in der Maske",
+      "ziel": "Ich will wissen, ob in der Maske immer Licht war.",
+      "preisgabe": [],
+      "text": "Ihre Glühbirnen hängen nicht an meinem Pult. In der Maske war es also hell, als alle anderen im Dunkeln saßen. Oder?"
+    },
+    {
+      "id": "g_enzo_3_2",
+      "rolle": "enzo",
+      "runde": 3,
+      "nr": 2,
+      "partner": "detective",
+      "thema": "Sonntag ist Sonntag",
+      "ziel": "Ich will wissen, ob der Kommissar nach den Scheinwerfern fragt.",
+      "preisgabe": [
+        "luege:luege_enzo_sonntag"
+      ],
+      "text": "Sonntags schlafe ich bis Mittag. Falls Sie das fragen wollten. Wollten Sie das fragen?"
+    },
+    {
+      "id": "g_enzo_3_3",
+      "rolle": "enzo",
+      "runde": 3,
+      "nr": 3,
+      "partner": "hedda",
+      "thema": "Das letzte Licht",
+      "ziel": "Ich will wissen, wie die andere Person den Abend erlebt hat.",
+      "preisgabe": [],
+      "text": "Um Mitternacht mache ich alles aus. Diesmal habe ich Angst davor. Sie auch?"
+    },
+    {
+      "id": "g_poldi_3_1",
+      "rolle": "poldi",
+      "runde": 3,
+      "nr": 1,
+      "partner": "bruno",
+      "thema": "Wer blieb, wer ging",
+      "ziel": "Ich will wissen, wo die andere Person nach dem Abbruch war.",
+      "preisgabe": [
+        "beobachtung:b_poldi_danach"
+      ],
+      "text": "Nach dem Abbruch blieb Vera in der Kulisse sitzen, bis das Telefon klingelte. Keinen Schritt ging sie hinaus. Und wohin sind Sie gegangen?"
+    },
+    {
+      "id": "g_poldi_3_2",
+      "rolle": "poldi",
+      "runde": 3,
+      "nr": 2,
+      "partner": "enzo",
+      "thema": "Ein Lied zum Schluss",
+      "ziel": "Ich will wissen, ob die andere Person noch Mut hat.",
+      "preisgabe": [],
+      "text": "Sie haben aufgehört zu summen. Das ist das traurigste Geräusch des ganzen Abends. Fangen Sie wieder an?"
+    },
+    {
+      "id": "g_poldi_3_3",
+      "rolle": "poldi",
+      "runde": 3,
+      "nr": 3,
+      "partner": "vera",
+      "thema": "Ein Wort ist ein Wort",
+      "ziel": "Ich will wissen, ob die andere Person mir noch vertraut.",
+      "preisgabe": [],
+      "text": "Ich habe Ihnen einmal mein Wort gegeben. Aber jetzt ist einer tot, gnädige Frau. Wie lange soll mein Wort noch halten?"
+    },
+    {
+      "id": "g_hedda_3_1",
+      "rolle": "hedda",
+      "runde": 3,
+      "nr": 1,
+      "partner": "marlies",
+      "thema": "Der Ersatzfilm",
+      "ziel": "Ich will wissen, wer nach dem Abbruch wo war.",
+      "preisgabe": [
+        "beobachtung:b_hedda_ersatz"
+      ],
+      "text": "Nach dem Abbruch suchten Voss und Bruno im Filmarchiv nach einem Ersatzfilm. Beide kamen mit leeren Händen zurück. Kam Ihnen das auch seltsam vor?"
+    },
+    {
+      "id": "g_hedda_3_2",
+      "rolle": "hedda",
+      "runde": 3,
+      "nr": 2,
+      "partner": "bruno",
+      "thema": "Atem holen",
+      "ziel": "Ich will prüfen, wie die andere Person auf Stille reagiert.",
+      "preisgabe": [],
+      "text": "Wenn jemand lügt, atmet er vorher ein. Sie atmen gerade sehr viel. Möchten Sie etwas sagen?"
+    },
+    {
+      "id": "g_hedda_3_3",
+      "rolle": "hedda",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Noch einmal zurückspulen",
+      "ziel": "Ich will wissen, ob der Kommissar das Band hören will.",
+      "preisgabe": [],
+      "text": "Ich kann Ihnen die Dunkelminute noch einmal vorspielen. So oft Sie wollen. Beim dritten Mal hört man mehr als beim ersten."
+    }
+  ]
+}

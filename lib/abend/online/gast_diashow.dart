@@ -34,7 +34,7 @@ class GastDiashow extends StatelessWidget {
       key: const ValueKey('gast-diashow'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DiashowAnsicht(daten: daten, nr: nr, beschriftung: beschriftung),
+        DiashowAnsicht(daten: daten, nr: nr, detektiv: c.detektivGeschlecht, beschriftung: beschriftung),
         Padding(
           padding: const EdgeInsets.only(top: 4, bottom: MMass.s12),
           child: ExcludeSemantics(child: Text(beschriftung.toUpperCase(), style: c.t.marke, textAlign: TextAlign.center)),
@@ -44,9 +44,6 @@ class GastDiashow extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: MMass.s16),
             child: MBlatt(
               key: ValueKey('gast-dia-text-$nr'),
-              klammer: true,
-              samen: nr + 3,
-              neigung: nr.isEven ? -0.004 : 0.005,
               padding: const EdgeInsets.fromLTRB(22, 34, 22, 22),
               child: MGanzeWorte(text, stil: MPapierSchrift.erzaehler, minimum: 14),
             ),

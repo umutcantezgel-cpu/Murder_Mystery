@@ -1,0 +1,262 @@
+{
+  "stellen": {
+    "e2_1_salonkamin": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Kamin im Salon",
+        "auftrag": "In der Asche steckt Papier. Pinsle vorsichtig.",
+        "grund": "stein",
+        "belag": "asche",
+        "grundfarbe": "4E4844",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "brief", "was": "brandrest", "x": 48, "y": 46, "sicht": "pinsel", "gross": 1.8, "name": "Ein halb verbrannter Brief", "text": "Ein Londoner Poststempel ist noch zu lesen."},
+          {"id": "tinte", "was": "fleck", "x": 76, "y": 66, "fakt": "f_z_witwe", "sicht": "pinsel", "gross": 0.8, "farbe": "26335A", "name": "Ein Tintenfleck", "text": "Blauschwarz und frisch, am verkohlten Rand."},
+          {"id": "russ", "was": "pulver", "x": 76, "y": 66, "ohne": "f_z_witwe", "sicht": "pinsel", "gross": 1.1, "farbe": "1E1B1A", "name": "Ruß", "text": "Er klebt überall am Briefrand."}
+        ],
+        "dinge": [
+          {"was": "kohle", "x": 20, "y": 24},
+          {"was": "kohle", "x": 82, "y": 24, "gross": 1.2},
+          {"was": "kohle", "x": 24, "y": 80},
+          {"was": "scheit", "x": 60, "y": 86, "farbe": "2A2320"}
+        ]
+      }
+    ],
+    "e2_1_westentasche": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Julians Westentasche",
+        "auftrag": "Eng und voller Kram.",
+        "grund": "samt",
+        "grundfarbe": "3E3348",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "schein", "was": "fahrkarte", "x": 46, "y": 48, "gross": 1.8, "dreh": -8, "name": "Ein Pfandschein", "text": "Für Lord Edmunds goldene Taschenuhr."},
+          {"id": "tinte", "was": "fingerabdruck", "x": 74, "y": 70, "fakt": "f_z_neffe", "sicht": "lupe", "gross": 0.9, "farbe": "26335A", "name": "Tintenfinger", "text": "Blauschwarz und noch frisch."}
+        ],
+        "dinge": [
+          {"was": "taschentuch", "lose": true, "ueber": "schein", "gross": 1.6},
+          {"was": "kamm", "x": 26, "y": 82},
+          {"was": "muenze", "x": 80, "y": 22},
+          {"was": "muenze", "x": 70, "y": 14, "gross": 0.8, "farbe": "B06A3C"},
+          {"was": "faden", "x": 18, "y": 22, "farbe": "C9A23A"}
+        ]
+      }
+    ],
+    "e2_2_kartentisch": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Kartentisch",
+        "auftrag": "Jemand hat mitten im Spiel aufgehört.",
+        "grund": "samt",
+        "licht": "dunkel",
+        "grundfarbe": "1F4A33",
+        "funde": [
+          {"id": "patience", "was": "karte", "x": 36, "y": 44, "gross": 1.3, "dreh": 0, "name": "Eine halbfertige Patience", "text": "Die nächste Karte liegt schon bereit."},
+          {"id": "tasse", "was": "tasse", "x": 76, "y": 28, "gross": 1.4, "name": "Eine Teetasse", "text": "Sie steht noch neben den Karten."},
+          {"id": "kerze", "was": "kerze", "x": 70, "y": 76, "gross": 1.4, "name": "Eine Kerze", "text": "Weit heruntergebrannt."}
+        ],
+        "dinge": [
+          {"was": "karte", "x": 18, "y": 24, "dreh": 0},
+          {"was": "karte", "x": 34, "y": 20, "dreh": 0},
+          {"was": "karte", "x": 50, "y": 22, "dreh": 2},
+          {"was": "karte", "x": 20, "y": 48, "dreh": -1},
+          {"was": "karte", "x": 52, "y": 48, "dreh": 1},
+          {"was": "karte", "x": 24, "y": 76, "dreh": 14},
+          {"was": "karte", "x": 40, "y": 80, "dreh": -20}
+        ]
+      }
+    ],
+    "e2_2_sekretaer": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Lord Edmunds Sekretär",
+        "auftrag": "Die oberste Lade steht einen Fingerbreit offen.",
+        "grund": "dielen",
+        "rahmen": "schublade",
+        "grundfarbe": "6A3E22",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "briefe", "was": "brief", "x": 42, "y": 48, "gross": 1.2, "name": "Verschobene Briefe", "text": "Jemand hat darin gelesen."},
+          {"id": "schloss", "was": "kratzer", "x": 80, "y": 16, "sicht": "lupe", "gross": 0.8, "name": "Kratzer am Schloss", "text": "Hier war ein Nachschlüssel am Werk."},
+          {"id": "tinte", "was": "fingerabdruck", "x": 74, "y": 74, "fakt": "f_z_butler", "sicht": "lupe", "gross": 0.9, "farbe": "26335A", "name": "Tintenfinger", "text": "Blauschwarz und noch frisch."},
+          {"id": "staub", "was": "pulver", "x": 74, "y": 74, "ohne": "f_z_butler", "sicht": "lupe", "gross": 0.8, "farbe": "D8D0C0", "name": "Eine dünne Staubschicht", "text": "Sie liegt auf den unteren Briefen."}
+        ],
+        "dinge": [
+          {"was": "papiere", "lose": true, "ueber": "briefe", "gross": 1.1},
+          {"was": "umschlag", "lose": true, "x": 66, "y": 52, "dreh": 20},
+          {"was": "umschlag", "lose": true, "x": 26, "y": 74, "dreh": -14, "gross": 0.9},
+          {"was": "fuellfeder", "x": 30, "y": 12, "dreh": 6},
+          {"was": "siegel", "x": 88, "y": 46},
+          {"was": "tintenfass", "x": 14, "y": 24}
+        ]
+      }
+    ],
+    "e2_3_chemiekasten": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Chemiekasten",
+        "auftrag": "Gläser, Löffel, ein loses Futter im Deckel.",
+        "grund": "samt",
+        "rahmen": "kiste",
+        "grundfarbe": "23404A",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "diplom", "was": "telegramm", "x": 48, "y": 34, "gross": 1.5, "dreh": -4, "name": "Ein Diplom", "text": "Ausgestellt auf den Namen Henry Marsh."},
+          {"id": "tinte", "was": "fingerabdruck", "x": 82, "y": 82, "fakt": "f_z_aerztin", "sicht": "lupe", "gross": 0.9, "farbe": "26335A", "name": "Tintenfinger", "text": "Blauschwarz und frisch, am Griff."},
+          {"id": "faden", "was": "faden", "x": 82, "y": 82, "ohne": "f_z_aerztin", "sicht": "lupe", "gross": 0.6, "farbe": "7A6A8A", "name": "Ein Wollfaden", "text": "Am Griff, zwischen etwas Glasstaub."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "diplom", "gross": 1.2, "farbe": "2F5662"},
+          {"was": "flaeschchen", "x": 18, "y": 74, "text": "Sauber beschriftet."},
+          {"was": "flaeschchen", "x": 32, "y": 74, "farbe": "7A5A2C"},
+          {"was": "flaeschchen", "x": 46, "y": 74, "farbe": "3A5A8A"},
+          {"was": "flaeschchen", "x": 60, "y": 74},
+          {"was": "loeffel", "x": 20, "y": 90, "dreh": 0, "gross": 0.8}
+        ]
+      }
+    ],
+    "e2_3_arbeitskamin": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Kamin im Arbeitszimmer",
+        "auftrag": "Schwarze Flocken. Atme nicht zu fest.",
+        "grund": "stein",
+        "belag": "asche",
+        "grundfarbe": "4E4844",
+        "funde": [
+          {"id": "boegen", "was": "brandrest", "x": 36, "y": 38, "sicht": "pinsel", "gross": 1.7, "name": "Verkohlte Briefbögen", "text": "Sie zerfallen fast unter dem Pinsel."},
+          {"id": "worte", "was": "brandrest", "x": 66, "y": 66, "sicht": "pinsel", "gross": 1.3, "dreh": 40, "name": "Ein paar Wörter", "text": "Sie schimmern noch durch."}
+        ],
+        "dinge": [
+          {"was": "kohle", "x": 78, "y": 22},
+          {"was": "kohle", "x": 22, "y": 78, "gross": 1.2},
+          {"was": "kohle", "x": 84, "y": 84, "gross": 0.8}
+        ]
+      }
+    ],
+    "e3_1_halle": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Hinter dem Pendel",
+        "auftrag": "Halte das Pendel nicht an. Leuchte ins Gehäuse.",
+        "grund": "dielen",
+        "licht": "dunkel",
+        "rahmen": "schublade",
+        "grundfarbe": "4A2C18",
+        "funde": [
+          {"id": "ring", "was": "siegelring", "x": 60, "y": 66, "fakt": "f_fundort_witwe", "gross": 2, "name": "Ein Siegelring", "text": "Er gehört Lord Edmund."},
+          {"id": "schluessel", "was": "schluessel", "x": 60, "y": 66, "ohne": "f_fundort_witwe", "gross": 1.4, "dreh": 80, "name": "Ein Schlüssel", "text": "Für den Vorratskeller. Er hängt immer hier."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "ring", "gross": 0.9, "farbe": "4A3A2A", "fakt": "f_fundort_witwe"},
+          {"was": "tuch", "lose": true, "ueber": "schluessel", "gross": 0.9, "farbe": "4A3A2A", "ohne": "f_fundort_witwe"},
+          {"was": "zahnrad", "x": 24, "y": 18, "gross": 1.6},
+          {"was": "zahnrad", "x": 38, "y": 24, "gross": 1.1},
+          {"was": "kette", "x": 78, "y": 26, "gross": 1.3},
+          {"was": "spinnwebe", "x": 20, "y": 80, "gross": 0.8}
+        ]
+      }
+    ],
+    "e3_1_speisesaal": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Geschirrschrank",
+        "auftrag": "Schau auch hinter den Silberkasten.",
+        "grund": "dielen",
+        "rahmen": "schublade",
+        "funde": [
+          {"id": "ring", "was": "siegelring", "x": 54, "y": 40, "fakt": "f_fundort_butler", "gross": 2, "name": "Ein Siegelring", "text": "Er gehört Lord Edmund."},
+          {"id": "staub", "was": "staubrand", "x": 54, "y": 40, "ohne": "f_fundort_butler", "gross": 1.2, "name": "Nur Staub", "text": "Hinter dem Silberkasten liegt nichts."}
+        ],
+        "dinge": [
+          {"was": "schachtel", "lose": true, "ueber": "ring", "gross": 2.1, "farbe": "AEB4BA", "fakt": "f_fundort_butler"},
+          {"was": "schachtel", "lose": true, "ueber": "staub", "gross": 2.1, "farbe": "AEB4BA", "ohne": "f_fundort_butler"},
+          {"was": "teller", "x": 22, "y": 74},
+          {"was": "teller", "x": 26, "y": 78},
+          {"was": "teller", "x": 48, "y": 80},
+          {"was": "tasse", "x": 76, "y": 74},
+          {"was": "tasse", "x": 88, "y": 62, "gross": 0.9},
+          {"was": "loeffel", "x": 18, "y": 18, "dreh": 20}
+        ]
+      }
+    ],
+    "e3_1_garten": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Buchsbaumhecke",
+        "auftrag": "Alles trieft. Bieg das Laub beiseite.",
+        "grund": "gras",
+        "licht": "dunkel",
+        "streu": ["blatt", "zweig"],
+        "menge": 12,
+        "funde": [
+          {"id": "ring", "was": "siegelring", "x": 46, "y": 60, "fakt": "f_fundort_neffe", "gross": 1.9, "name": "Ein Siegelring", "text": "Tief zwischen den Zweigen. Er gehört Lord Edmund."},
+          {"id": "netz", "was": "spinnwebe", "x": 46, "y": 60, "ohne": "f_fundort_neffe", "gross": 1.2, "name": "Ein altes Spinnennetz", "text": "Voller Regentropfen. Sonst nichts."}
+        ],
+        "dinge": [
+          {"was": "laub", "lose": true, "ueber": "ring", "farbe": "3E5A2C", "fakt": "f_fundort_neffe"},
+          {"was": "laub", "lose": true, "ueber": "netz", "farbe": "3E5A2C", "ohne": "f_fundort_neffe"},
+          {"was": "laub", "lose": true, "x": 68, "y": 36, "farbe": "34502A"},
+          {"was": "laub", "lose": true, "x": 26, "y": 30, "farbe": "48642F"},
+          {"was": "laub", "lose": true, "x": 74, "y": 76, "farbe": "3A562A"}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die Gerätekiste",
+        "auftrag": "Räum die Säcke mit Rosenerde weg.",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "licht": "dunkel",
+        "streu": ["erdklumpen"],
+        "menge": 8,
+        "funde": [
+          {"id": "ring", "was": "siegelring", "x": 56, "y": 56, "fakt": "f_fundort_aerztin", "gross": 1.9, "name": "Ein Siegelring", "text": "Unter den Säcken. Er gehört Lord Edmund."},
+          {"id": "werkzeug", "was": "spachtel", "x": 56, "y": 56, "ohne": "f_fundort_aerztin", "gross": 1.4, "name": "Gartenwerkzeug", "text": "Unter den Säcken liegt nur eine alte Kelle."}
+        ],
+        "dinge": [
+          {"was": "sack", "lose": true, "ueber": "ring", "fakt": "f_fundort_aerztin"},
+          {"was": "sack", "lose": true, "ueber": "werkzeug", "ohne": "f_fundort_aerztin"},
+          {"was": "sack", "lose": true, "x": 32, "y": 34, "farbe": "8A6E48"},
+          {"was": "schere", "x": 78, "y": 20, "gross": 1.3},
+          {"was": "seil", "x": 24, "y": 80}
+        ]
+      }
+    ],
+    "e3_2_handschuhe": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Pells weiße Handschuhe",
+        "auftrag": "Er zieht sie nur ungern aus.",
+        "grund": "leinen",
+        "grundfarbe": "4A3A34",
+        "werkzeuge": ["lupe"],
+        "funde": [
+          {"id": "paar", "was": "handschuh", "x": 40, "y": 48, "gross": 2, "farbe": "F4F0E6", "dreh": -10, "name": "Weiße Handschuhe", "text": "Gestärkt. Pell trägt sie beim Servieren."},
+          {"id": "wachs", "was": "wachs", "x": 68, "y": 26, "fakt": "f_k_butler", "sicht": "lupe", "gross": 0.6, "farbe": "E3BE5E", "name": "Bienenwachs", "text": "Frisch, an den Fingerspitzen."}
+        ],
+        "dinge": [
+          {"was": "handschuh", "x": 62, "y": 56, "gross": 2, "farbe": "F1ECE0", "dreh": 14},
+          {"was": "loeffel", "x": 20, "y": 86, "dreh": 10}
+        ]
+      }
+    ],
+    "e3_2_taschentuch": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Taschentuch",
+        "auftrag": "Es liegt zerknüllt in Lord Edmunds Hand.",
+        "grund": "teppich",
+        "grundfarbe": "3A2430",
+        "funde": [
+          {"id": "tuch", "was": "schnupftuch", "x": 46, "y": 44, "gross": 2, "name": "Ein Tuch ohne Monogramm", "text": "Es gehört nicht zu Lord Edmunds Wäsche."},
+          {"id": "tee", "was": "fleck", "x": 72, "y": 72, "gross": 1.3, "farbe": "A9763C", "name": "Ein Teefleck", "text": "Der Stoff ist noch feucht. Riech einmal daran."}
+        ],
+        "dinge": [
+          {"was": "faden", "x": 20, "y": 20, "farbe": "E6DDCB"}
+        ]
+      }
+    ]
+  }
+}

@@ -4,11 +4,17 @@
     <application
         android:label="Mordakte"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:appCategory="game"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/daten_uebertragen"
+        android:fullBackupContent="@xml/sicherung">
+        <!-- singleTask: Liegt ein Dialog des Systems über der App (Speichern, Teilen), landet eine
+             Einladung sonst in einer zweiten MainActivity und startet das Spiel ein zweites Mal. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:taskAffinity=""
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
@@ -25,6 +31,13 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- mordakte://app/beitreten?raum=… aus dem Browser und vom App-Symbol (lib/geraet/schnellstart.dart). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="mordakte" android:host="app"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

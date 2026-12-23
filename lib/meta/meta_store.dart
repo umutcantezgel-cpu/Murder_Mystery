@@ -10,20 +10,100 @@ import 'progression.dart';
 
 export 'gaesteliste.dart';
 
-/// Bevorzugte Ausrüstung (wird in der Lobby automatisch gesetzt).
+/// Das Gesicht des eigenen Detektivs, frei gewählt im Profil. Die Zahlen zeigen in [haeute] und [haare].
+class Gesicht {
+  const Gesicht({this.weich = false, this.haut = 2, this.haar = 2, this.frisur = 'seitenscheitel', this.bart = 0, this.brille = false, this.schal = true});
+
+  /// Weiche Züge mit Wimpern und ohne Bart, sonst markante.
+  final bool weich;
+  final int haut;
+  final int haar;
+
+  /// Name einer Frisur des Zeichners ([frisuren]).
+  final String frisur;
+
+  /// 0 kein Bart, 1 Schnurrbart, 2 Vollbart.
+  final int bart;
+  final bool brille;
+  final bool schal;
+
+  static const haeute = ['#f0cdb4', '#e8c2a4', '#e0b89a', '#d8a882', '#b98563', '#8e5e40', '#6e4630'];
+  static const haare = ['#151214', '#2a1d14', '#3b2a20', '#5a3b1e', '#8a5a2e', '#b8a27a', '#9a3f1e', '#8f8d8a', '#e4e0d8'];
+  static const frisuren = ['kurz', 'seitenscheitel', 'zurueck', 'locken', 'lang', 'zopf', 'glatze'];
+
+  Gesicht mit({bool? weich, int? haut, int? haar, String? frisur, int? bart, bool? brille, bool? schal}) => Gesicht(
+    weich: weich ?? this.weich,
+    haut: haut ?? this.haut,
+    haar: haar ?? this.haar,
+    frisur: frisur ?? this.frisur,
+    bart: bart ?? this.bart,
+    brille: brille ?? this.brille,
+    schal: schal ?? this.schal,
+  );
+
+  /// Dieses Gesicht mit Mantelfarbe und Hut, so wie der Zeichner es braucht.
+  LookDef look({required String mantel, required String hut}) => LookDef(
+    coat: mantel,
+    skin: haeute[haut],
+    hair: haare[haar],
+    hat: hut,
+    gender: weich ? 'w' : 'm',
+    // Der Zeichner liest die Merkmale aus Worten wie bei den Figuren der Akten; ohne sie leitet er sie aus den Farben
+    // ab, und mit jedem Hut säße ein anderer Mensch darunter.
+    clothing: ' ',
+    feature: [
+      switch (frisur) {
+        'glatze' => 'Glatze',
+        'zopf' => 'Zopf',
+        'locken' => 'Locken',
+        'lang' => 'lange Haare',
+        'zurueck' => 'zurückgekämmt',
+        'seitenscheitel' => 'gescheitelt',
+        _ => 'kurzer Haarschnitt',
+      },
+      switch (weich ? 0 : bart) { 1 => 'Schnurrbart', 2 => 'Vollbart', _ => 'glatt rasiert' },
+      brille ? 'Brille' : 'ohne Brille',
+      if (schal) 'Schal',
+    ].join(', '),
+  );
+
+  Map<String, dynamic> toJson() => {'weich': weich, 'haut': haut, 'haar': haar, 'frisur': frisur, 'bart': bart, 'brille': brille, 'schal': schal};
+
+  factory Gesicht.fromJson(Map<String, dynamic> j) {
+    const vorgabe = Gesicht();
+    int zahl(String k, int sonst, int bis) => switch (j[k]) { final num n when n >= 0 && n < bis => n.toInt(), _ => sonst };
+    bool ja(String k, bool sonst) => j[k] is bool ? j[k] as bool : sonst;
+    return Gesicht(
+      weich: ja('weich', vorgabe.weich),
+      haut: zahl('haut', vorgabe.haut, haeute.length),
+      haar: zahl('haar', vorgabe.haar, haare.length),
+      frisur: frisuren.contains(j['frisur']) ? j['frisur'] as String : vorgabe.frisur,
+      bart: zahl('bart', vorgabe.bart, 3),
+      brille: ja('brille', vorgabe.brille),
+      schal: ja('schal', vorgabe.schal),
+    );
+  }
+}
+
+/// Bevorzugte Ausrüstung (wird in der Lobby automatisch gesetzt) und das eigene Gesicht.
 class Loadout {
   final String cls;
   final int coat;
   final String hat;
+  final Gesicht gesicht;
 
-  const Loadout({this.cls = 'forensic', this.coat = 0, this.hat = 'fedora'});
+  const Loadout({this.cls = 'forensic', this.coat = 0, this.hat = 'fedora', this.gesicht = const Gesicht()});
 
-  Map<String, dynamic> toJson() => {'cls': cls, 'coat': coat, 'hat': hat};
+  Loadout mit({String? cls, int? coat, String? hat, Gesicht? gesicht}) =>
+      Loadout(cls: cls ?? this.cls, coat: coat ?? this.coat, hat: hat ?? this.hat, gesicht: gesicht ?? this.gesicht);
+
+  Map<String, dynamic> toJson() => {'cls': cls, 'coat': coat, 'hat': hat, 'gesicht': gesicht.toJson()};
 
   factory Loadout.fromJson(Map<String, dynamic> j) => Loadout(
     cls: j['cls'] as String? ?? 'forensic',
     coat: (j['coat'] as num? ?? 0).toInt(),
     hat: j['hat'] as String? ?? 'fedora',
+    gesicht: j['gesicht'] is Map ? Gesicht.fromJson((j['gesicht'] as Map).cast<String, dynamic>()) : const Gesicht(),
   );
 }
 
@@ -80,7 +160,7 @@ class KartenBesitz {
 
 /// Stand einer Akte bei den Abenden dieses Geräts.
 class AkteStand {
-  const AkteStand({this.gespielt = 0, this.enden = const [], this.bestPunkte = 0});
+  const AkteStand({this.gespielt = 0, this.enden = const [], this.bestPunkte = 0, this.gesehen = const [], this.wahrheiten = const []});
 
   final int gespielt;
 
@@ -88,8 +168,20 @@ class AkteStand {
   final List<String> enden;
   final int bestPunkte;
 
-  AkteStand copyWith({int? gespielt, List<String>? enden, int? bestPunkte}) =>
-      AkteStand(gespielt: gespielt ?? this.gespielt, enden: enden ?? this.enden, bestPunkte: bestPunkte ?? this.bestPunkte);
+  /// Täter-Pfade, die hier schon zu Ende gespielt wurden, ob gelöst oder nicht (jeder einmal, ältester zuerst).
+  final List<String> gesehen;
+
+  /// Davon die Pfade, bei denen die Anklage stimmte: die gelösten Wahrheiten der Akte. Zu jeder
+  /// gehört ein Nachspiel (`lib/abend/nachspiel.dart`).
+  final List<String> wahrheiten;
+
+  AkteStand copyWith({int? gespielt, List<String>? enden, int? bestPunkte, List<String>? gesehen, List<String>? wahrheiten}) => AkteStand(
+        gespielt: gespielt ?? this.gespielt,
+        enden: enden ?? this.enden,
+        bestPunkte: bestPunkte ?? this.bestPunkte,
+        gesehen: gesehen ?? this.gesehen,
+        wahrheiten: wahrheiten ?? this.wahrheiten,
+      );
 }
 
 /// Was ein Abend dem Gerät bringt: Karten, Erfahrungspunkte, Rang.
@@ -102,12 +194,16 @@ class AbendBelohnung {
     this.rangVorher = 0,
     this.rangNachher = 0,
     this.schonVerbucht = false,
+    this.erfolge = const [],
+    this.freigeschaltet = const [],
   });
 
   /// Leere Belohnung (z. B. für einen schon verbuchten Abend ohne Zwischenspeicher).
   const AbendBelohnung.leer({this.xpVorher = 0, this.rangVorher = 0, this.rangNachher = 0, this.schonVerbucht = true})
       : karten = const [],
         neu = const [],
+        erfolge = const [],
+        freigeschaltet = const [],
         xp = 0;
 
   /// Alle erhaltenen Karten in Reihenfolge (auch Doppelte).
@@ -122,6 +218,12 @@ class AbendBelohnung {
 
   /// Der Abend war schon gebucht; es wurde nichts doppelt gutgeschrieben.
   final bool schonVerbucht;
+
+  /// Erfolge, die dieser Abend gebracht hat (Kennungen aus [abendErfolge]).
+  final List<String> erfolge;
+
+  /// Was der neue Rang freischaltet: Klassen, Hüte, Mäntel.
+  final List<Unlock> freigeschaltet;
 
   int get xpNachher => xpVorher + xp;
   bool get rangAufstieg => rangNachher > rangVorher;
@@ -155,7 +257,9 @@ class MetaStore extends ChangeNotifier {
   }
 
   /// Nur für Tests/Vorschau ohne Speicher.
-  factory MetaStore.memory() => MetaStore._(null).._read();
+  factory MetaStore.memory() => MetaStore._(null)
+    .._read()
+    .._hinweiseAn = false;
 
   String? _name;
   int _xp = 0;
@@ -183,6 +287,16 @@ class MetaStore extends ChangeNotifier {
   // Gästelisten je Akte (M5): wer welche Figur spielt, Personenzahl.
   final Map<String, GaesteListe> _gaeste = {};
 
+  // Hinweise für den ersten Abend (lib/party/ersthinweis.dart): an oder aus, und welche schon gelesen sind.
+  bool _hinweiseAn = true;
+  final Set<String> _hinweise = {};
+  final Map<String, String> _druckCodes = {};
+
+  // Zeitplan vor dem Abend je Akte (lib/detektei/gastgeber_seite.dart): erledigte Schritte.
+  final Map<String, Set<String>> _vorbereitet = {};
+  final Map<String, Map<String, String>> _einladungen = {};
+  final Map<String, ({String fall, int ergebnis})> _tagesfaelle = {};
+
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
 
@@ -206,6 +320,12 @@ class MetaStore extends ChangeNotifier {
   bool scenarioSolved(String scenarioId) => _solvedScenarios.contains(scenarioId);
   bool dailyDone(DateTime now) => _dailyDone == dayKey(now);
   int stat(String key) => _stats[key] ?? 0;
+
+  /// Akten, die an diesem Gerät schon einmal zu Ende gespielt wurden.
+  int get gespielteAkten => _akten.length;
+
+  /// Verschiedene Enden über alle Akten.
+  int get erreichteEnden => _akten.values.fold(0, (a, s) => a + s.enden.length);
 
   // --- Sammelkarten -----------------------------------------------------------
 
@@ -234,6 +354,38 @@ class MetaStore extends ChangeNotifier {
 
   /// Gästeliste der Akte [akte] (leer, wenn es keine gibt).
   GaesteListe gaesteliste(String akte) => _gaeste[akte] ?? const GaesteListe();
+
+  /// Fall-Code der Druckmappe von [akte], solange kein neuer Fall gezogen wird.
+  String? druckCode(String akte) => _druckCodes[akte];
+
+  /// Erledigte Schritte im Zeitplan der Akte [akte].
+  Set<String> vorbereitet(String akte) => Set.unmodifiable(_vorbereitet[akte] ?? const <String>{});
+
+  /// Wie der Fall des Tages [tag] (`2027-01-31`) ausging: 2 sofort gelöst, 1 mit Hinweis, 0 entwischt.
+  ({String fall, int ergebnis})? tagesfall(String tag) => _tagesfaelle[tag];
+
+  /// Tage in Folge mit gelöstem Fall des Tages, bis [heute]. Ist der heutige noch offen, zählt sie bis gestern.
+  int tagesserie(DateTime heute) {
+    bool geloest(int vor) => (_tagesfaelle[_tagKennung(heute, vor)]?.ergebnis ?? 0) > 0;
+    final ab = _tagesfaelle.containsKey(_tagKennung(heute, 0)) ? 0 : 1;
+    var n = 0;
+    while (geloest(ab + n)) {
+      n++;
+    }
+    return n;
+  }
+
+  static String _tagKennung(DateTime heute, int vor) =>
+      DateTime.utc(heute.year, heute.month, heute.day).subtract(Duration(days: vor)).toIso8601String().substring(0, 10);
+
+  /// Was auf der Einladungskarte der Akte [akte] steht (`wann`, `wo`, `kleidung`, `dazu`).
+  Map<String, String> einladung(String akte) => Map.unmodifiable(_einladungen[akte] ?? const <String, String>{});
+
+  /// Zeigt der nächste Abend Hinweise für Neulinge? Am Anfang ja, nach dem ersten gebuchten Abend nicht mehr.
+  bool get hinweiseAn => _hinweiseAn;
+
+  /// Ist der Hinweis [id] noch ungelesen?
+  bool hinweisOffen(String id) => _hinweiseAn && !_hinweise.contains(id);
 
   bool classUnlocked(String cls) => rank >= classUnlockRank(cls);
   bool hatUnlocked(String hat) => rank >= hatRank(hat);
@@ -274,6 +426,51 @@ class MetaStore extends ChangeNotifier {
     notifyListeners();
   }
 
+
+  /// Schaltet die Hinweise für Neulinge; beim Einschalten kommen alle wieder.
+  void setzeHinweise(bool an) {
+    if (an == _hinweiseAn) return;
+    _hinweiseAn = an;
+    _hinweise.clear();
+    _schreibeHinweise();
+    notifyListeners();
+  }
+
+  /// Merkt sich einen gelesenen Hinweis. Still, weil auch ein verschwindender Zettel das meldet.
+  void hinweisGelesen(String id) {
+    if (_hinweise.add(id)) _schreibeHinweise();
+  }
+
+  void _schreibeHinweise() => _put('hinweise', jsonEncode({'an': _hinweiseAn, 'gelesen': _hinweise.toList()}));
+
+  /// Merkt sich den Fall-Code der Druckmappe. Still, weil nur sie ihn zeigt.
+  void setzeDruckCode(String akte, String code) {
+    if (_druckCodes[akte] == code) return;
+    _druckCodes[akte] = code;
+    _put('druckcodes', jsonEncode(_druckCodes));
+  }
+
+  /// Hält fest, wie der Fall [fall] des Tages [tag] ausging. Der erste Versuch zählt.
+  void setzeTagesfall(String tag, String fall, int ergebnis) {
+    if (_tagesfaelle.containsKey(tag)) return;
+    _tagesfaelle[tag] = (fall: fall, ergebnis: ergebnis);
+    _put('tagesfaelle', jsonEncode({for (final e in _tagesfaelle.entries) e.key: [e.value.fall, e.value.ergebnis]}));
+    notifyListeners();
+  }
+
+  /// Merkt sich die Felder der Einladungskarte, ohne zu melden: Nur ihre Seite zeigt sie.
+  void setzeEinladung(String akte, Map<String, String> felder) {
+    _einladungen[akte] = {...felder};
+    _put('einladungen', jsonEncode(_einladungen));
+  }
+
+  /// Hakt einen Schritt im Zeitplan der Akte [akte] ab oder nimmt den Haken weg.
+  void setzeVorbereitet(String akte, String schritt, bool fertig) {
+    final da = _vorbereitet.putIfAbsent(akte, () => {});
+    if (fertig ? !da.add(schritt) : !da.remove(schritt)) return;
+    _put('vorbereitung', jsonEncode({for (final e in _vorbereitet.entries) if (e.value.isNotEmpty) e.key: [...e.value]}));
+    notifyListeners();
+  }
 
   /// Legt die Gästeliste der Akte [akte] ab; eine leere Liste löscht sie.
   void setzeGaesteliste(String akte, GaesteListe liste) {
@@ -349,11 +546,16 @@ class MetaStore extends ChangeNotifier {
   /// Fortschritt, Stand der Akte. Ein zweiter Aufruf mit derselben Kennung
   /// schreibt nichts gut und liefert die zuerst berechnete Belohnung (oder, nach
   /// einem Neustart, eine leere mit [AbendBelohnung.schonVerbucht]).
+  ///
+  /// Der Abend zählt auch für die Dienstakte und die [abendErfolge]; [umstand]
+  /// sagt, wie gespielt wurde, [alleAkten] sind die Kennungen aller Akten.
   AbendBelohnung verbucheAbend({
     required String abendId,
     required AbendErgebnis ergebnis,
     required KartenKatalog katalog,
     int punkte = 0,
+    AbendUmstand umstand = const AbendUmstand(),
+    Set<String> alleAkten = const {},
   }) {
     if (_abende.contains(abendId)) {
       final alt = _belohnungen[abendId];
@@ -365,6 +567,8 @@ class MetaStore extends ChangeNotifier {
           xpVorher: alt.xpVorher,
           rangVorher: alt.rangVorher,
           rangNachher: alt.rangNachher,
+          erfolge: alt.erfolge,
+          freigeschaltet: alt.freigeschaltet,
           schonVerbucht: true,
         );
       }
@@ -392,6 +596,8 @@ class MetaStore extends ChangeNotifier {
       gespielt: alt.gespielt + 1,
       enden: alt.enden.contains(ergebnis.ende) ? alt.enden : [...alt.enden, ergebnis.ende],
       bestPunkte: punkte > alt.bestPunkte ? punkte : alt.bestPunkte,
+      gesehen: _mit(alt.gesehen, ergebnis.pfad),
+      wahrheiten: ergebnis.anklageRichtig ? _mit(alt.wahrheiten, ergebnis.pfad) : alt.wahrheiten,
     );
     _abende.add(abendId);
     while (_abende.length > abendeMerken) {
@@ -405,14 +611,58 @@ class MetaStore extends ChangeNotifier {
       xpVorher: xpVorher,
       rangVorher: rangVorher,
       rangNachher: rank,
+      erfolge: List.unmodifiable(_zaehleAbend(ergebnis, umstand, alleAkten)),
+      freigeschaltet: List.unmodifiable(_freischaltungen(rangVorher, rank)),
     );
     _belohnungen[abendId] = b;
+    // Ein ganzer Abend ist geschafft: Ab jetzt nur noch auf Wunsch.
+    _hinweiseAn = false;
+    _schreibeHinweise();
     _write();
     _schreibeKarten();
     _schreibeAkten();
     _schreibeAbende();
     notifyListeners();
     return b;
+  }
+
+  static List<String> _mit(List<String> liste, String id) => liste.contains(id) ? liste : [...liste, id];
+
+  /// Führt die Dienstakte fort und vergibt die Erfolge des Abends. Besitz und
+  /// Stand der Akte sind schon gebucht.
+  List<String> _zaehleAbend(AbendErgebnis e, AbendUmstand umstand, Set<String> alleAkten) {
+    _inc('cases');
+    if (e.anklageRichtig) {
+      _inc('solved');
+      _solvedScenarios.add(e.akte);
+    }
+    if (e.ende == 'ende_meister') _inc('perfect');
+    if (umstand.online) _inc('online');
+    final verdient = {
+      'first_case': true,
+      'perfect': e.ende == 'ende_meister',
+      'geloest3': stat('solved') >= 3,
+      'justizirrtum': e.ende == 'ende_justizirrtum',
+      'abstecher': e.abstecherFunde.isNotEmpty,
+      'solo': umstand.solo,
+      'online': umstand.online,
+      'lang': umstand.lang,
+      'alle_enden': (_akten[e.akte]?.enden.length ?? 0) >= endenJeAkte,
+      'karten25': _besitz.length >= 25,
+      'abende10': stat('cases') >= 10,
+      'all_scenarios': alleAkten.isNotEmpty && _solvedScenarios.containsAll(alleAkten),
+    };
+    return [for (final id in abendErfolge) if (verdient[id]! && _achievements.add(id)) id];
+  }
+
+  /// Klassen, Hüte und Mäntel, die zwischen den Rängen [vorher] und [nachher] frei werden.
+  static List<Unlock> _freischaltungen(int vorher, int nachher) {
+    bool frisch(int r) => r > vorher && r <= nachher;
+    return [
+      for (final c in detectiveClasses.values) if (frisch(c.unlockRank)) Unlock('class', c.id),
+      for (final e in hatUnlockRank.entries) if (frisch(e.value)) Unlock('hat', e.key),
+      for (var i = 0; i < coatUnlockRank.length; i++) if (frisch(coatUnlockRank[i])) Unlock('coat', '$i'),
+    ];
   }
 
   /// Verbucht ein beendetes Spiel genau einmal.
@@ -486,20 +736,6 @@ class MetaStore extends ChangeNotifier {
     grant('online', online);
     grant('combos10', stat('combos') >= 10);
 
-    final unlocks = <Unlock>[];
-    if (rankAfter > rankBefore) {
-      bool fresh(int r) => r > rankBefore && r <= rankAfter;
-      for (final c in detectiveClasses.values) {
-        if (fresh(c.unlockRank)) unlocks.add(Unlock('class', c.id));
-      }
-      for (final e in hatUnlockRank.entries) {
-        if (fresh(e.value)) unlocks.add(Unlock('hat', e.key));
-      }
-      for (var i = 0; i < coatUnlockRank.length; i++) {
-        if (fresh(coatUnlockRank[i])) unlocks.add(Unlock('coat', '$i'));
-      }
-    }
-
     _write();
     notifyListeners();
     return GameResult(
@@ -512,7 +748,7 @@ class MetaStore extends ChangeNotifier {
       endingsInScenario: set.length,
       streak: _streak,
       newAchievements: newAch,
-      unlocks: unlocks,
+      unlocks: _freischaltungen(rankBefore, rankAfter),
     );
   }
 
@@ -530,9 +766,35 @@ class MetaStore extends ChangeNotifier {
     }
   }
 
+  /// Liest alles neu, nachdem ein anderer Spielstand in den Speicher kam
+  /// (`lib/geraet/spielstand.dart`).
+  void neuLesen() {
+    _xp = _streak = _bestStreak = 0;
+    _lastDay = _dailyDone = null;
+    _loadout = const Loadout();
+    _loadoutChosen = _kartenAngelegt = false;
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle]) {
+      m.clear();
+    }
+    _storySolved.clear();
+    _solvedScenarios.clear();
+    _achievements.clear();
+    _deck.clear();
+    _abende.clear();
+    _hinweise.clear();
+    _hinweiseAn = true;
+    _read();
+    notifyListeners();
+  }
+
   void _read() {
     _leseKarten();
     _leseGaeste();
+    _leseHinweise();
+    _leseDruckCodes();
+    _leseVorbereitung();
+    _leseEinladungen();
+    _leseTagesfaelle();
     try {
       final n = _get('name');
       _name = (n == null || n.isEmpty) ? null : n;
@@ -578,7 +840,13 @@ class MetaStore extends ChangeNotifier {
         'akten',
         jsonEncode({
           for (final e in _akten.entries)
-            e.key: {'gespielt': e.value.gespielt, 'enden': e.value.enden, 'bestPunkte': e.value.bestPunkte},
+            e.key: {
+              'gespielt': e.value.gespielt,
+              'enden': e.value.enden,
+              'bestPunkte': e.value.bestPunkte,
+              'gesehen': e.value.gesehen,
+              'wahrheiten': e.value.wahrheiten,
+            },
         }),
       );
 
@@ -614,6 +882,8 @@ class MetaStore extends ChangeNotifier {
             gespielt: (v['gespielt'] as num? ?? 0).toInt(),
             enden: (v['enden'] as List? ?? const []).cast<String>(),
             bestPunkte: (v['bestPunkte'] as num? ?? 0).toInt(),
+            gesehen: (v['gesehen'] as List? ?? const []).cast<String>(),
+            wahrheiten: (v['wahrheiten'] as List? ?? const []).cast<String>(),
           );
         }
       }
@@ -643,6 +913,65 @@ class MetaStore extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Meta: Gästelisten nicht lesbar ($e)');
+    }
+  }
+
+  void _leseHinweise() {
+    try {
+      final raw = _get('hinweise');
+      if (raw == null || raw.isEmpty) return;
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      _hinweiseAn = j['an'] != false;
+      _hinweise.addAll((j['gelesen'] as List? ?? const []).cast<String>());
+    } catch (e) {
+      debugPrint('Meta: Hinweise nicht lesbar ($e)');
+    }
+  }
+
+  void _leseDruckCodes() {
+    try {
+      final raw = _get('druckcodes');
+      if (raw == null || raw.isEmpty) return;
+      _druckCodes.addAll((jsonDecode(raw) as Map).cast<String, String>());
+    } catch (e) {
+      debugPrint('Meta: Druckmappen nicht lesbar ($e)');
+    }
+  }
+
+  void _leseTagesfaelle() {
+    try {
+      final raw = _get('tagesfaelle');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        final [fall as String, ergebnis as int] = e.value as List;
+        _tagesfaelle[e.key as String] = (fall: fall, ergebnis: ergebnis);
+      }
+    } catch (e) {
+      debugPrint('Meta: Tagesfälle nicht lesbar ($e)');
+    }
+  }
+
+  void _leseEinladungen() {
+    try {
+      final raw = _get('einladungen');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        _einladungen[e.key as String] = (e.value as Map).cast<String, String>();
+      }
+    } catch (e) {
+      debugPrint('Meta: Einladungen nicht lesbar ($e)');
+    }
+  }
+
+  void _leseVorbereitung() {
+    try {
+      final raw = _get('vorbereitung');
+      if (raw == null || raw.isEmpty) return;
+      for (final e in (jsonDecode(raw) as Map).entries) {
+        _vorbereitet[e.key as String] = {...(e.value as List).cast<String>()};
+      }
+    } catch (e) {
+      debugPrint('Meta: Zeitplan nicht lesbar ($e)');
     }
   }
 

@@ -1,0 +1,403 @@
+{
+  "hinweis": "Sammelkarten der Akte „Mord im Abendfrieden“: je Rolle zwei Karten (eine gewöhnliche, eine seltene), die vier Pfad-Personen zusätzlich eine Täterkarte, dazu die legendäre Meisterkarte. Motive und Namen stammen aus Aussehen, Beruf und Alltag der Figuren, nie aus einem Beweisstück oder einem Geheimnis. Die Wirkung kommt allein aus dem geschlossenen Katalog (Komfort, nie Wissen). Abstecher-Karten gehören nur Rollen, die auf keinem Pfad die Täterrolle haben.",
+  "akte": "abendfrieden",
+  "karten": [
+    {
+      "id": "abendfrieden:gisela:birnenkompott",
+      "akte": "abendfrieden",
+      "figur": "gisela",
+      "seltenheit": "gewoehnlich",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Giselas Birnenkompott",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "kompott mit karierter haube",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:gisela:sommerkleid",
+      "akte": "abendfrieden",
+      "figur": "gisela",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Giselas Sommerkleid",
+      "text": "Ein rosenrotes Sommerkleid, nur fürs Aussehen.",
+      "motiv": "rosenrotes sommerkleid auf der leine",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:gisela:ertappt",
+      "akte": "abendfrieden",
+      "figur": "gisela",
+      "seltenheit": "selten",
+      "art": "nochmal",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Ertappt: Gisela",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:jutta:eisbecher",
+      "akte": "abendfrieden",
+      "figur": "jutta",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Juttas Eisbecher",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "eisbecher mit drei kugeln und schirm",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:jutta:sonnenbrille",
+      "akte": "abendfrieden",
+      "figur": "jutta",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Juttas Sonnenbrille",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "sonnenbrille mit türkisem rand",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:jutta:ertappt",
+      "akte": "abendfrieden",
+      "figur": "jutta",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Ertappt: Jutta",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:ruediger:thermoskanne",
+      "akte": "abendfrieden",
+      "figur": "ruediger",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Rüdigers Thermoskanne",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "verbeulte thermoskanne im gras",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:ruediger:anglerweste",
+      "akte": "abendfrieden",
+      "figur": "ruediger",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Rüdigers Anglerweste",
+      "text": "Eine olivgrüne Anglerweste mit vielen Taschen, nur fürs Aussehen.",
+      "motiv": "olivgrüne weste mit vielen taschen",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:ruediger:ertappt",
+      "akte": "abendfrieden",
+      "figur": "ruediger",
+      "seltenheit": "selten",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Rüdiger",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:hannes:kochloeffel",
+      "akte": "abendfrieden",
+      "figur": "hannes",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Hannes’ Kochlöffel",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "großer kochlöffel mit gelbem stiel",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:hannes:holzschuhe",
+      "akte": "abendfrieden",
+      "figur": "hannes",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Hannes’ Holzschuhe",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "bemalte holzschuhe vor einer tür",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:hannes:ertappt",
+      "akte": "abendfrieden",
+      "figur": "hannes",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Ertappt: Hannes",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "ertappt mit erhobenen händen",
+      "quellen": [
+        {
+          "art": "taeter"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:hilde:himbeerbonbon",
+      "akte": "abendfrieden",
+      "figur": "hilde",
+      "seltenheit": "gewoehnlich",
+      "art": "nochmal",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Hildes Himbeerbonbon",
+      "text": "Ein Nochmal nach Pech kostet keine Nachtminuten.",
+      "motiv": "himbeerbonbon in glitzerpapier",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:hilde:zucchinikuchen",
+      "akte": "abendfrieden",
+      "figur": "hilde",
+      "seltenheit": "selten",
+      "art": "umweg",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Hildes Zucchinikuchen",
+      "text": "Ein Umweg nach Pech kostet keine Nachtminuten.",
+      "motiv": "kuchenstück mit kleiner fahne",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "kuchen_festwiese"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:hilde:wollsocken",
+      "akte": "abendfrieden",
+      "figur": "hilde",
+      "seltenheit": "selten",
+      "art": "kosmetik",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Hildes Wollsocken",
+      "text": "Geringelte Wollsocken, nur fürs Aussehen.",
+      "motiv": "geringelte wollsocken im sommer",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "bank_hauptweg"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:tarek:geige",
+      "akte": "abendfrieden",
+      "figur": "tarek",
+      "seltenheit": "gewoehnlich",
+      "art": "werkzeug",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Tareks Geige",
+      "text": "+1 auf den nächsten Suchwurf.",
+      "motiv": "geige zwischen sonnenblumen",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:tarek:notenblatt",
+      "akte": "abendfrieden",
+      "figur": "tarek",
+      "seltenheit": "selten",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 4,
+      "titel": "Tareks Notenblatt",
+      "text": "+4 Nachtminuten in dieser Runde.",
+      "motiv": "notenblatt mit einer kleinen gurke",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "gurken_gewaechshaus"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:walter:posttasche",
+      "akte": "abendfrieden",
+      "figur": "walter",
+      "seltenheit": "gewoehnlich",
+      "art": "gruendlich",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Walters Posttasche",
+      "text": "„Gründlich“ ohne Zeitkosten.",
+      "motiv": "alte posttasche mit messingschnalle",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:walter:briefmarke",
+      "akte": "abendfrieden",
+      "figur": "walter",
+      "seltenheit": "selten",
+      "art": "marke",
+      "ladungen": 1,
+      "wert": 1,
+      "titel": "Walters Briefmarke",
+      "text": "Eine Seifenblasen-Marke in den Bestand.",
+      "motiv": "briefmarke mit einer schnecke",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "briefkaesten_torplatz"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:walter:regenschirm",
+      "akte": "abendfrieden",
+      "figur": "walter",
+      "seltenheit": "selten",
+      "art": "erinnerung",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Walters Regenschirm",
+      "text": "Zeigt die Sprechblasen der letzten Runde noch einmal.",
+      "motiv": "regenschirm mit aufgemalten blättern",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "schirm_heckengarten"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:swantje:kugelschreiber",
+      "akte": "abendfrieden",
+      "figur": "swantje",
+      "seltenheit": "gewoehnlich",
+      "art": "zeit",
+      "ladungen": 1,
+      "wert": 3,
+      "titel": "Swantjes Kugelschreiber",
+      "text": "+3 Nachtminuten in dieser Runde.",
+      "motiv": "drei kugelschreiber in einem haarknoten",
+      "quellen": [
+        {
+          "art": "rolle"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:swantje:aushang",
+      "akte": "abendfrieden",
+      "figur": "swantje",
+      "seltenheit": "selten",
+      "art": "abstecher",
+      "ladungen": 2,
+      "wert": 1,
+      "titel": "Swantjes Aushang",
+      "text": "Ein Abstecher kostet keine Nachtminuten.",
+      "motiv": "aushang mit vier bunten stecknadeln",
+      "quellen": [
+        {
+          "art": "abstecher",
+          "abstecher": "schaukasten_hauptweg"
+        }
+      ]
+    },
+    {
+      "id": "abendfrieden:halm:tomatenschild",
+      "akte": "abendfrieden",
+      "figur": "halm",
+      "seltenheit": "legendaer",
+      "art": "zeit",
+      "ladungen": 2,
+      "wert": 5,
+      "titel": "Halms Tomatenschild",
+      "text": "+5 Nachtminuten in dieser Runde.",
+      "motiv": "goldenes namensschild an einer tomate",
+      "quellen": [
+        {
+          "art": "meister"
+        }
+      ]
+    }
+  ]
+}

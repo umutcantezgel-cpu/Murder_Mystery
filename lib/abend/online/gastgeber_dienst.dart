@@ -9,6 +9,7 @@ import 'package:mordakte_core/runden.dart';
 import 'package:mordakte_netz/mordakte_netz.dart';
 
 import '../../karten/katalog_laden.dart';
+import '../../l10n/sprache.dart' show sprache;
 import '../../netz/relay_einstellung.dart';
 import '../../party/daten.dart';
 import '../../party/sitzung.dart' show PartySitzung;
@@ -131,6 +132,7 @@ class GastgeberDienst extends ChangeNotifier {
         akte: akte,
         festerGastgeber: true,
         gastgeberSitz: _sitzAus(meta),
+        detektiv: meta['detektiv'] == 'm' ? 'm' : 'w',
         katalog: katalog,
         abstecher: abstecher,
         // Rundenuhr und Diashow (M4): Dauer der Einrichtung, Bilder der Akte.
@@ -138,6 +140,8 @@ class GastgeberDienst extends ChangeNotifier {
         diaAnzahl: daten.diashow?.dias.length ?? 0,
         // Fassung (M7b): lang nur aus der Meta und nur in Akten mit Langfassung.
         fassung: daten.hat('langfassung') ? Abendfassung.lesen(meta['fassung']) : Abendfassung.kurz,
+        // Die Akte ist eben in der Sprache der App geladen; der Raum behält sie, auch wenn jemand umschaltet.
+        sprache: sprache.value,
         // Streifzug (M7b): Erkundung und Treffpunkte nur im langen Abend.
         erkundung: erkundung,
         // Vorspiel und Morgen (M7b): der Rundgang der Akte; der Raum nimmt ihn nur im langen Abend.
@@ -146,6 +150,9 @@ class GastgeberDienst extends ChangeNotifier {
         einstimmung: meta['einstimmung'] == true ? daten.einstimmung : null,
         // „Dein Moment“ (Finale §3): nur aus der Meta und nur in Akten mit Regeln; sonst wie bisher.
         einfluss: meta['einfluss'] == true ? daten.einfluss : null,
+        kombinieren: meta['kombinieren'] == true,
+        // Abende von vor den Zetteln laufen ohne sie weiter.
+        zettel: meta['zettel'] == true,
       );
 
   /// Die Erkundung der Akte für den Streifzug, nur im langen Abend einer Akte
@@ -170,7 +177,8 @@ class GastgeberDienst extends ChangeNotifier {
   /// Einstimmung; die Meta trägt `einstimmung: true` nur, wenn sie an ist.
   /// Alle Einstellungen liegen in [meta], damit [wiederherstellen] denselben
   /// Abend aufbauen kann. [einfluss] schaltet „Dein Moment“ ein (nur Akten mit
-  /// Regeln, Meta `einfluss: true`, nur wenn an).
+  /// Regeln, Meta `einfluss: true`, nur wenn an). Mit [kombinieren] zieht der Tisch die
+  /// Schlüsse selbst (Meta `kombinieren: true`, nur wenn an).
   static Future<GastgeberDienst> neu({
     required PartyDaten daten,
     required String akteId,
@@ -187,6 +195,8 @@ class GastgeberDienst extends ChangeNotifier {
     Abendfassung fassung = Abendfassung.kurz,
     bool einstimmung = false,
     bool einfluss = false,
+    bool kombinieren = false,
+    bool zettel = true,
     RelayParameter? relay,
     void Function(String)? log,
   }) async {
@@ -209,6 +219,8 @@ class GastgeberDienst extends ChangeNotifier {
       if (fassung.istLang) 'fassung': fassung.name,
       if (einstimmung) 'einstimmung': true,
       if (einfluss) 'einfluss': true,
+      if (kombinieren) 'kombinieren': true,
+      if (zettel) 'zettel': true,
     };
     final erkundung = await _erkundungFuer(daten, akteId, fassung);
     final host = await RelayHost.neu(

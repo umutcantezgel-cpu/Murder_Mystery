@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -8,13 +9,16 @@ import 'package:provider/provider.dart';
 import '../app/router.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../meta/progression.dart' show AbendUmstand;
 import '../party/bildschirme/detektiv_karte.dart';
+import '../party/ersthinweis.dart';
 import '../party/party_seite.dart';
 import '../party/sitzung.dart';
 import '../stil/stil.dart';
 import 'abend_halter.dart';
 import 'abend_speicher.dart';
 import 'einrichtung/abend_neu_seite.dart' show Spielweise;
+import 'pause.dart';
 import 'rollen_uebersicht.dart';
 import 'online/erzaehler_begleiter.dart';
 import 'online/gastgeber_ablauf.dart';
@@ -25,11 +29,12 @@ import 'online/online_halter.dart';
 /// Bildschirme wie der alte Einstieg `/party`, teilt sich mit ihm den
 /// Phasenwechsel ([PartyAblauf]), beginnt aber hinter dem Assistenten bei den
 /// Rollen. Am Ende führt die Abschlusstafel zur Belohnung (`/abend/belohnung`),
-/// von dort geht es in die Detektei zurück. Solo und reihum lässt sich der Abend
-/// in jeder Phase abbrechen („Abend abbrechen“, Zurück-Taste); gefragt wird beim
-/// Verlassen der Route ([abendVerlassen]). Solo und reihum liegt der Abend nach
-/// jedem Schritt auf dem Gerät ([AbendAblage]); nach dem Neuladen setzt ihn die
-/// Detektei fort („Abend fortsetzen“).
+/// von dort geht es in die Detektei zurück. Solo und reihum führen „Pause“, die
+/// Zurück-Taste und Start am Controller in jeder Phase zur Pausenkarte
+/// ([zeigePause]): weiterspielen, später weiterspielen oder abbrechen. Dieselbe
+/// Karte kommt beim Verlassen der Route ([abendVerlassen]). Solo und reihum liegt
+/// der Abend nach jedem Schritt auf dem Gerät ([AbendAblage]); nach dem Neuladen
+/// oder „Später weiterspielen“ setzt ihn die Detektei fort („Abend fortsetzen“).
 class AbendSeite extends StatefulWidget {
   const AbendSeite({super.key});
 
@@ -51,6 +56,9 @@ class _AbendSeiteState extends State<AbendSeite> {
   /// (Erzähler-Begleiter, öffnet sich erst auf Wunsch am Pult).
   ErzaehlerBegleiter? _begleiter;
 
+  /// Die Pausenkarte ist offen: Rückblenden und Diaschau halten an.
+  bool _pausiert = false;
+
   @override
   void initState() {
     super.initState();
@@ -70,10 +78,10 @@ class _AbendSeiteState extends State<AbendSeite> {
   @override
   void dispose() {
     final s = _sitzung;
-    // Wer die Seite verlässt, hat den Abend abgebrochen oder geht zur
-    // Belohnung; nur ein Neuladen oder das Schließen der App lässt den Stand
-    // sonst liegen. Auf dem Weg zur Belohnung bleibt er, bis sie gebucht ist.
-    _ablage?.beenden(loeschen: _halter.abschluss == null);
+    // Wer die Seite verlässt, hat den Abend abgebrochen, unterbrochen oder geht
+    // zur Belohnung. Unterbrochen bleibt der Stand liegen, wie nach einem Neuladen;
+    // auf dem Weg zur Belohnung bleibt er, bis sie gebucht ist.
+    _ablage?.beenden(loeschen: _halter.abschluss == null && !_halter.behaeltStand);
     _begleiter?.dispose();
     if (s != null) {
       _halter.freigeben(s);
@@ -91,126 +99,146 @@ class _AbendSeiteState extends State<AbendSeite> {
     final s = _sitzung;
     if (s == null) return;
     final klasse = s.detektivKlasse ?? context.read<MetaStore>().loadout.cls;
-    _halter.beende(AbendAbschluss(
-      abendId: s.abendId,
-      ergebnis: s.abendErgebnis(rolle: s.detektivAmGeraet ? 'klasse:$klasse' : null),
-      punkte: s.spiel.punkte,
-      endeName: s.ende.name,
-    ));
+    _halter.beende(
+      AbendAbschluss(
+        abendId: s.abendId,
+        ergebnis: s.abendErgebnis(rolle: s.detektivAmGeraet ? 'klasse:$klasse' : null),
+        punkte: s.spiel.punkte,
+        endeName: s.ende.name,
+        umstand: AbendUmstand(solo: s.solo, online: s is GastgeberSitzung, lang: s.lang),
+      ),
+    );
     context.go(Routes.abendBelohnung);
   }
 
-  /// Zurück zur Detektei. Leiste und Zurück-Taste fragen selbst vorher nach:
-  /// „Weiterspielen“ löst so gar keine Navigation aus (im Web sonst ein
-  /// zusätzlicher Verlaufseintrag), und [abendVerlassen] fragt nach dem Ja nicht
-  /// ein zweites Mal.
-  Future<void> _abbrechen() async {
-    if (!await _abbruchFragen(context) || !mounted) return;
+  /// Zurück-Taste, Escape und Start: am eigenen Gerät die Pause, als Gastgeber online das Menü des Raums.
+  void _halt() {
+    final s = _sitzung;
+    if (s is GastgeberSitzung) {
+      unawaited(zeigeGastgeberMenue(context, s));
+    } else {
+      unawaited(_pause());
+    }
+  }
+
+  /// Die Pausenkarte. Leiste und Zurück-Taste zeigen sie selbst: „Weiterspielen“
+  /// löst so gar keine Navigation aus (im Web sonst ein zusätzlicher
+  /// Verlaufseintrag), und [abendVerlassen] fragt danach nicht ein zweites Mal.
+  Future<void> _pause() async {
+    final s = _sitzung;
+    if (s == null || _pausiert) return;
+    setState(() => _pausiert = true);
+    final wahl = await zeigePause(context, s);
+    if (!mounted) return;
+    setState(() => _pausiert = false);
+    if (wahl == PauseWahl.weiter) return;
+    final behalten = wahl == PauseWahl.spaeter;
     // Gleich löschen: Die Detektei liest die Ablage, bevor diese Seite abgebaut ist.
-    _ablage?.beenden();
-    _halter.bestaetigeAbbruch();
+    _ablage?.beenden(loeschen: !behalten);
+    _halter.bestaetigeAbbruch(behalten: behalten);
     context.go(Routes.start);
   }
 
   @override
   Widget build(BuildContext context) {
     final s = _sitzung;
-    // Online-Abende (Gastgeber) haben eigene Ausgänge im Menü der Leiste.
-    final abbrechbar = s != null && s is! GastgeberSitzung;
     // Der ganze Abend steht im Stil seiner Akte (Akzent, Hintergrundton), auch
     // Rahmen und Hinweise des Gerüsts; PartyAblauf und GastgeberAblauf färben
     // ihre Bildschirme zusätzlich selbst.
     return AkteThema(
       akte: s?.daten.fall ?? '',
-      // Die Zurück-Taste (Android) fragt nach, statt die App zu verlassen.
+      // Die Zurück-Taste (Android) macht Pause, statt die App zu verlassen.
       child: PopScope(
-        canPop: !abbrechbar,
+        canPop: s == null,
         onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) _abbrechen();
+          if (!didPop) _halt();
         },
-        child: Scaffold(
-          backgroundColor: MFarben.von(context).grund,
-          body: switch (s) {
-            null => const PartyMeldung(fehler: false),
-            GastgeberSitzung() => GastgeberAblauf(sitzung: s, onEnde: _zurBelohnung),
-            _ => Column(
-                children: [
-                  _AbbrechenLeiste(
-                    onPressed: _abbrechen,
-                    onDetektivKarte: () => zeigeDetektivKarte(context, s),
-                    onUebersicht: () => zeigeRollenUebersicht(
-                      context,
-                      weise: s.solo ? Spielweise.solo : Spielweise.reihum,
-                      hervorheben: Sitz.detektiv,
-                      // Altakten kennen keinen Erzähler und nennen den Ermittler mit eigenem Wort.
-                      mitErzaehler: s.daten.mitErzaehlerSitz,
-                      detektivWort: s.hatText('ui.allgemein.detektiv') ? s.text('ui.allgemein.detektiv') : null,
-                      mitEinstimmung: s.mitEinstimmung,
-                      einfluss: s.einfluss,
+        child: Actions(
+          actions: {MPauseIntent: CallbackAction<MPauseIntent>(onInvoke: (_) => _halt())},
+          child: Scaffold(
+            backgroundColor: MFarben.von(context).grund,
+            body: ErsthinweisBereich(
+              stand: context.read<MetaStore>(),
+              child: switch (s) {
+                null => const PartyMeldung(fehler: false),
+                GastgeberSitzung() => GastgeberAblauf(sitzung: s, onEnde: _zurBelohnung),
+                _ => Column(
+                  children: [
+                    _AbendLeiste(
+                      onPressed: _pause,
+                      onDetektivKarte: () => zeigeDetektivKarte(context, s),
+                      onUebersicht: () => zeigeRollenUebersicht(
+                        context,
+                        weise: s.solo ? Spielweise.solo : Spielweise.reihum,
+                        hervorheben: Sitz.detektiv,
+                        // Altakten kennen keinen Erzähler und nennen den Ermittler mit eigenem Wort.
+                        mitErzaehler: s.daten.mitErzaehlerSitz,
+                        detektivWort: s.hatText('ui.allgemein.detektiv') ? s.text('ui.allgemein.detektiv') : null,
+                        mitEinstimmung: s.mitEinstimmung,
+                        einfluss: s.einfluss,
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: MediaQuery.removePadding(
-                      context: context,
-                      removeTop: true,
-                      child: PartyAblauf(sitzung: s, onEnde: _zurBelohnung),
+                    Expanded(
+                      child: MediaQuery.removePadding(
+                        context: context,
+                        removeTop: true,
+                        child: TickerMode(
+                          enabled: !_pausiert,
+                          child: PartyAblauf(sitzung: s, onEnde: _zurBelohnung),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-          },
+                  ],
+                ),
+              },
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-/// Rand eines leisen Knopfs der Leiste um den Text: Polster und Symbol.
-const _knopfRand = 22.0 * 2 + 20 + MMass.s8;
+/// Rand eines Knopfs der Leiste um den Text: Polster und Symbol.
+const _knopfRand = 12.0 * 2 + 21 + MMass.s8;
 
-/// Breite des längsten Worts von [text] in der Schrift leiser Knöpfe.
-double _laengstesWort(BuildContext context, String text) {
-  final stil = MRohSchrift.schreibmaschine.copyWith(fontSize: 15, letterSpacing: 0.6);
-  var breite = 0.0;
-  for (final wort in text.split(RegExp(r'\s+'))) {
-    final tp = TextPainter(text: TextSpan(text: wort, style: stil), textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context))..layout();
-    if (tp.width > breite) breite = tp.width;
-    tp.dispose();
-  }
+TextStyle get _leistenSchrift => MRohSchrift.knopf.copyWith(fontSize: 16, letterSpacing: 0.6);
+
+/// Breite von [text] in der Schrift leiser Knöpfe, in einer Zeile.
+double _breite(BuildContext context, String text) {
+  final tp = TextPainter(
+    text: TextSpan(text: text.toUpperCase(), style: _leistenSchrift),
+    textDirection: TextDirection.ltr,
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout();
+  final breite = tp.width;
+  tp.dispose();
   return breite;
 }
 
-/// Fragt beim Verlassen des laufenden Abends (Route `/abend`) nach: bei „Abend
-/// abbrechen“, der Zurück-Taste und der Browser-Zurück-Taste. Ohne Rückfrage
-/// bleiben der Weg zur Belohnung (der Abschluss ist dann gemerkt), Online-Abende
-/// des Gastgebers (eigene Ausgänge) und die Seite ohne Abend.
+/// Breite des längsten Worts von [text] in der Schrift leiser Knöpfe.
+double _laengstesWort(BuildContext context, String text) => text.split(RegExp(r'\s+')).map((w) => _breite(context, w)).reduce(math.max);
+
+/// Zeigt beim Verlassen des laufenden Abends (Route `/abend`) die Pausenkarte, etwa
+/// bei der Zurück-Taste des Browsers. Ohne Rückfrage bleiben der Weg zur Belohnung
+/// (der Abschluss ist dann gemerkt), Online-Abende des Gastgebers (eigene Ausgänge)
+/// und die Seite ohne Abend.
 FutureOr<bool> abendVerlassen(BuildContext context, AbendHalter halter) async {
   final s = halter.sitzung;
   if (s == null || s is GastgeberSitzung || halter.abschluss != null || halter.abbruchBestaetigt) return true;
-  final ja = await _abbruchFragen(context);
-  // Abgebrochen: den abgelegten Abend sofort löschen (siehe _abbrechen).
-  if (ja) unawaited(AbendSpeicher.loeschen());
-  return ja;
+  final wahl = await zeigePause(context, s);
+  if (wahl == PauseWahl.weiter) return false;
+  final behalten = wahl == PauseWahl.spaeter;
+  halter.bestaetigeAbbruch(behalten: behalten);
+  // Abgebrochen: den abgelegten Abend sofort löschen (siehe _pause).
+  if (!behalten) unawaited(AbendSpeicher.loeschen());
+  return true;
 }
 
-/// Die Rückfrage als Karteikarte: „Weiterspielen“ als Etikett, „Abend abbrechen“
-/// als rotes Stempelschild. Wegtippen gilt als Weiterspielen.
-Future<bool> _abbruchFragen(BuildContext context) {
-  final l = L.of(context);
-  return frageKarteikarte(
-    context,
-    titel: l.abend_abbrechen_titel,
-    text: l.abend_abbrechen_text,
-    ja: l.abend_abbrechen_ja,
-    nein: l.abend_abbrechen_nein,
-    gefaehrlich: true,
-  );
-}
-
-/// Schmale Leiste über dem Abend (Solo und reihum) mit dem Ausgang „Abend abbrechen“
-/// und der Detektivkarte: die Lederkante des Schreibtischs mit einer Messinglinie.
-class _AbbrechenLeiste extends StatelessWidget {
-  const _AbbrechenLeiste({required this.onPressed, required this.onDetektivKarte, required this.onUebersicht});
+/// Schmale Leiste über dem Abend (Solo und reihum) mit der „Pause“
+/// und der Detektivkarte, in der Nachtfarbe der Akte: Die Szene darunter beginnt ohne Kante.
+class _AbendLeiste extends StatelessWidget {
+  const _AbendLeiste({required this.onPressed, required this.onDetektivKarte, required this.onUebersicht});
 
   final VoidCallback onPressed;
 
@@ -222,58 +250,103 @@ class _AbbrechenLeiste extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color.lerp(MRoh.leder, f.grund, 0.35)!, f.grund2],
-        ),
-        border: Border(bottom: BorderSide(color: MRoh.messingMitte.withValues(alpha: 0.35))),
-        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 6, offset: Offset(0, 2))],
-      ),
+    return ColoredBox(
+      color: MFarben.von(context).grund,
       child: SafeArea(
         bottom: false,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: MMass.s4),
-          child: LayoutBuilder(builder: (context, box) {
-            final l = L.of(context);
-            final karte = MKnopf(text: l.detektiv_karte_oeffnen, art: MKnopfArt.leise, icon: Icons.badge_outlined, onPressed: onDetektivKarte);
-            final uebersicht = IconButton(
-              key: const ValueKey('wer-macht-was'),
-              tooltip: l.rollen_uebersicht_oeffnen,
-              onPressed: onUebersicht,
-              icon: const Icon(Icons.groups_outlined),
-              color: MRoh.messingHell,
-              constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
-            );
-            final abbrechen = MKnopf(text: l.abend_abbrechen, art: MKnopfArt.leise, icon: Icons.close_rounded, onPressed: onPressed);
-            // Schmal und mit großer Schrift bräche ein langes Wort mitten durch:
-            // Dann steht die Detektivkarte allein in der ersten Zeile.
-            final halb = (box.maxWidth - MMass.tippflaeche) / 2;
-            final passt = [l.detektiv_karte_oeffnen, l.abend_abbrechen].every((t) => _laengstesWort(context, t) + _knopfRand <= halb);
-            if (!passt) {
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final l = L.of(context);
+              final karte = _LeistenKnopf(text: l.detektiv_karte_oeffnen, icon: Icons.badge_rounded, onPressed: onDetektivKarte);
+              if (MRahmen.doppelseite(context)) {
+                // Am breiten Bildschirm ist Platz für Worte: „Wer macht was?“ statt nur des Zeichens.
+                return Row(
+                  children: [
+                    karte,
+                    MNebensache(
+                      child: _LeistenKnopf(key: const ValueKey('wer-macht-was'), text: l.rollen_uebersicht_oeffnen, icon: Icons.groups_rounded, onPressed: onUebersicht),
+                    ),
+                    const Spacer(),
+                    _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed),
+                  ],
+                );
+              }
+              final uebersicht = MNebensache(
+                child: IconButton(
+                  key: const ValueKey('wer-macht-was'),
+                  tooltip: l.rollen_uebersicht_oeffnen,
+                  onPressed: onUebersicht,
+                  icon: const Icon(Icons.groups_rounded),
+                  color: MRoh.papier,
+                  constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+                ),
+              );
+              final pause = _LeistenKnopf(key: const ValueKey('abend-pause'), text: l.abend_pause, icon: Icons.pause_rounded, onPressed: onPressed);
+              // Passen beide Texte ganz neben das Zeichen, steht alles in einer Zeile.
+              final texte = [l.detektiv_karte_oeffnen, l.abend_pause];
+              final ganz = texte.fold(0.0, (b, t) => b + _breite(context, t) + _knopfRand);
+              if (ganz <= box.maxWidth - MMass.tippflaeche) return Row(children: [karte, const Spacer(), uebersicht, pause]);
+              // Sonst steht die Pause nur als Zeichen da: Eine Zeile lässt dem Abend den Platz.
+              final zeichen = IconButton(
+                key: const ValueKey('abend-pause'),
+                tooltip: l.abend_pause,
+                onPressed: onPressed,
+                icon: const Icon(Icons.pause_rounded),
+                color: MRoh.papier,
+                constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+              );
+              final links = Align(alignment: Alignment.centerLeft, child: karte);
+              if (_laengstesWort(context, l.detektiv_karte_oeffnen) + _knopfRand <= box.maxWidth - 2 * MMass.tippflaeche) {
+                return Row(
+                  children: [
+                    Expanded(child: links),
+                    uebersicht,
+                    zeichen,
+                  ],
+                );
+              }
+              // Sehr schmal und mit großer Schrift bräche ihr langes Wort mitten durch:
+              // Dann steht die Detektivkarte allein in der ersten Zeile.
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Align(alignment: Alignment.centerLeft, child: karte),
-                  Row(children: [uebersicht, Expanded(child: Align(alignment: Alignment.centerRight, child: abbrechen))]),
+                  links,
+                  Row(children: [uebersicht, const Spacer(), zeichen]),
                 ],
               );
-            }
-            // Je Knopf höchstens die halbe Breite: Mit großer Schrift brechen die Texte um, statt überzulaufen.
-            return Row(
-              children: [
-                Flexible(child: Align(alignment: Alignment.centerLeft, child: karte)),
-                uebersicht,
-                Flexible(child: Align(alignment: Alignment.centerRight, child: abbrechen)),
-              ],
-            );
-          }),
+            },
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Ein Knopf der Leiste: Zeichen und Wort ohne Fläche, beim Zeigen im Signalton.
+class _LeistenKnopf extends StatelessWidget {
+  const _LeistenKnopf({super.key, required this.text, required this.icon, required this.onPressed});
+
+  final String text;
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return TextButton.icon(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: MRoh.papier,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        minimumSize: const Size(MMass.tippflaeche, MMass.tippflaeche),
+        shape: const RoundedRectangleBorder(),
+        textStyle: _leistenSchrift,
+      ).copyWith(foregroundColor: WidgetStateProperty.resolveWith((z) => z.contains(WidgetState.hovered) || z.contains(WidgetState.focused) ? f.akzentHell : MRoh.papier)),
+      icon: Icon(icon, size: 21, color: f.akzent),
+      label: Text(text),
     );
   }
 }

@@ -1,31 +1,26 @@
-import 'dart:typed_data';
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../l10n/gen/app_localizations_de.dart';
+import '../detektei/filmplakat.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
+import 'rechner_datei_web.dart' if (dart.library.io) 'rechner_datei.dart';
 import 'sitzung.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Teilkarte eines geschlossenen Falls (M8): ohne Täter und ohne Lösung, damit
 /// sie niemandem den Fall verdirbt. Akte, Urteil, Punkte und Ende; gibt es einen
 /// Fall-Code, lädt er ein, denselben Fall zu spielen.
 class TeilKarte extends StatelessWidget {
-  const TeilKarte({
-    super.key,
-    required this.akte,
-    required this.akteId,
-    required this.richtig,
-    required this.urteil,
-    required this.punkte,
-    required this.ende,
-    this.code,
-  });
+  const TeilKarte({super.key, required this.akte, required this.akteId, required this.richtig, required this.urteil, required this.punkte, required this.ende, this.code});
 
   final String akte;
   final String akteId;
@@ -40,68 +35,87 @@ class TeilKarte extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final farbe = richtig ? const Color(0xFF2F6B37) : MRoh.stempelRot;
     final stil = AkteStil.fuer(akteId);
-    return Container(
-      width: groesse.width,
-      height: groesse.height,
-      padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(stil.hintergrund, MRoh.grund, 0.3)!, MRoh.grund]),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            _de.appTitle.toUpperCase(),
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontFamily: MRohSchrift.anzeige,
-              fontSize: 26,
-              fontWeight: FontWeight.w800,
-              fontVariations: [FontVariation('wght', 800)],
-              letterSpacing: 6,
-              color: MRoh.messingHell,
-            ),
-          ),
-          const Spacer(),
-          MAktenmappe(
-            reiter: akte,
-            farbe: farbe,
-            siegel: stil.sigel,
-            blaetter: 2,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(_de.teilen_marke, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-                const SizedBox(height: 6),
-                MGanzeWorte(ende, stil: MPapierSchrift.titel.copyWith(fontSize: 26), minimum: 16),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(child: Text(punkte, style: MPapierSchrift.maschine.copyWith(fontSize: 20))),
-                    MStempel(text: urteil, farbe: farbe, groesse: 17, winkel: -0.14),
-                  ],
+    final grund = Color.lerp(stil.hintergrund, Colors.black, 0.35)!;
+    return MediaQuery.withNoTextScaling(
+      child: SizedBox(
+        width: groesse.width,
+        height: groesse.height,
+        child: ColoredBox(
+          color: grund,
+          child: Stack(
+            children: [
+              Positioned(left: 0, right: 0, top: 0, height: 270, child: Kulissenbild(akte: akteId)),
+              Positioned(left: 0, right: 0, top: 22, height: 210, child: Plakatfiguren(akte: akteId)),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [grund.withValues(alpha: 0.7), grund.withValues(alpha: 0), grund.withValues(alpha: 0), grund, grund],
+                      stops: const [0, 0.16, 0.26, 0.54, 1],
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 22),
-                if (code case final c?) ...[
-                  Text(_de.teilen_code_aufruf, style: MPapierSchrift.hand.copyWith(fontSize: 19)),
-                  const SizedBox(height: 2),
-                  Text(c, style: MPapierSchrift.maschine.copyWith(fontSize: 22, letterSpacing: 2.4)),
-                ] else
-                  Text(_de.teilen_aufruf, style: MPapierSchrift.hand.copyWith(fontSize: 19)),
-              ],
-            ),
+              ),
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 14, 22, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        _de.appTitle.toUpperCase(),
+                        textAlign: TextAlign.center,
+                        style: MRohSchrift.marke.copyWith(color: Colors.white, letterSpacing: 5),
+                      ),
+                      const SizedBox(height: 146),
+                      SizedBox(
+                        height: 66,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: SizedBox(
+                            width: 316,
+                            child: MAktentitel(akte: akteId, titel: akte, groesse: 44, zentriert: true, fugen: false),
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(_de.teilen_marke.toUpperCase(), style: MRohSchrift.marke.copyWith(color: stil.akzent)),
+                      const SizedBox(height: 2),
+                      MGanzeWorte(ende, stil: MRohSchrift.titel.copyWith(fontSize: 31, color: Colors.white), minimum: 16),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          DecoratedBox(
+                            decoration: ShapeDecoration(color: richtig ? stil.signal : Colors.white.withValues(alpha: 0.18), shape: const MSchraege(schraege: 10)),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(12, 4, 20, 5),
+                              child: Text(urteil.toUpperCase(), style: MRohSchrift.knopf.copyWith(fontSize: 19, color: richtig ? stil.signalAuf : Colors.white)),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(punkte, style: MRohSchrift.fliesstext.copyWith(fontSize: 17, color: Colors.white)),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      if (code case final c?) ...[
+                        Text(_de.teilen_code_aufruf, style: MRohSchrift.fliesstext.copyWith(fontSize: 14, color: Colors.white.withValues(alpha: 0.8))),
+                        Text(c, style: MRohSchrift.knopf.copyWith(fontSize: 25, letterSpacing: 2.4, color: stil.akzent)),
+                      ] else
+                        Text(_de.teilen_aufruf, style: MRohSchrift.fliesstext.copyWith(fontSize: 14, color: Colors.white.withValues(alpha: 0.8))),
+                      const SizedBox(height: 6),
+                      Text(_de.teilen_fuss, style: MRohSchrift.leise.copyWith(color: Colors.white.withValues(alpha: 0.6), fontSize: 11.5)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-          const Spacer(),
-          Text(
-            _de.teilen_fuss,
-            textAlign: TextAlign.center,
-            style: MRohSchrift.leise.copyWith(color: MRoh.messingHell.withValues(alpha: 0.8), fontSize: 12),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -128,18 +142,80 @@ String teilText(PartySitzung s) {
   return s.daten.kanon.festeLoesung ? _de.teilen_text(akte, s.ende.name, punkte) : _de.teilen_text_code(akte, s.ende.name, punkte, s.fallCode.code);
 }
 
+/// Nach dem Teilen am Rechner: die Karte in groß und wo Bild und Text liegen.
+/// So lässt sie sich auch gleich als Screenshot aufnehmen.
+class TeilBlatt extends StatelessWidget {
+  const TeilBlatt({super.key, required this.karte, this.pfad});
+
+  final TeilKarte karte;
+
+  /// Ablageort des Bildes; `null`, wenn es sich nicht speichern ließ.
+  final String? pfad;
+
+  @override
+  Widget build(BuildContext context) {
+    final ort = pfad?.split(RegExp(r'[/\\]'));
+    final breit = MRahmen.doppelseite(context);
+    final bild = Center(
+      child: FittedBox(
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            boxShadow: [BoxShadow(color: Color(0x66000000), blurRadius: 14, offset: Offset(0, 6))],
+          ),
+          child: karte,
+        ),
+      ),
+    );
+    final hinweise = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (ort != null && ort.length > 1) ...[
+          Text(_de.teilen_rechner_bild(ort[ort.length - 2]), style: MPapierSchrift.text),
+          const SizedBox(height: MMass.s4),
+          Text(ort.last, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise)),
+          const SizedBox(height: MMass.s16),
+        ],
+        Text(_de.teilen_rechner_text, style: MPapierSchrift.text),
+      ],
+    );
+    return MKarteikartenDialog(
+      titel: _de.teilen_rechner_titel,
+      hoechstBreite: breit ? 820 : 460,
+      inhalt: breit
+          ? Row(
+              children: [
+                SizedBox(width: 400, height: 500, child: bild),
+                const SizedBox(width: MMass.s32),
+                Expanded(child: hinweise),
+              ],
+            )
+          : Column(
+              children: [
+                SizedBox(height: 360, child: bild),
+                const SizedBox(height: MMass.s16),
+                hinweise,
+              ],
+            ),
+      aktionen: [
+        if (pfad case final p?) MKnopf(text: _de.teilen_rechner_oeffnen, art: MKnopfArt.zweit, icon: Icons.open_in_new_rounded, onPressed: () => unawaited(dateiOeffnen(p))),
+        MKnopf(text: _de.common_close, onPressed: () => Navigator.of(context).pop()),
+      ],
+    );
+  }
+}
+
 /// Zeichnet [kind] abseits des Bildschirms in der Größe [groesse] und liefert
 /// ein PNG. Thema und Farben kommen aus [context]; Texte bringt [kind] selbst mit.
-Future<Uint8List?> widgetAlsPng(BuildContext context, Widget kind, {required Size groesse, double pixel = 3}) async {
+/// [bilder] werden vorher geladen, sonst fehlten sie auf der Aufnahme.
+Future<Uint8List?> widgetAlsPng(BuildContext context, Widget kind, {required Size groesse, double pixel = 3, List<ImageProvider> bilder = const []}) async {
+  await Future.wait([for (final b in bilder) precacheImage(b, context, onError: (_, _) {})]);
+  if (!context.mounted) return null;
   final grenze = RenderRepaintBoundary();
   final ansicht = RenderView(
     view: View.of(context),
     child: RenderPositionedBox(child: grenze),
-    configuration: ViewConfiguration(
-      logicalConstraints: BoxConstraints.tight(groesse),
-      physicalConstraints: BoxConstraints.tight(groesse * pixel),
-      devicePixelRatio: pixel,
-    ),
+    configuration: ViewConfiguration(logicalConstraints: BoxConstraints.tight(groesse), physicalConstraints: BoxConstraints.tight(groesse * pixel), devicePixelRatio: pixel),
   );
   final pipeline = PipelineOwner()..rootNode = ansicht;
   ansicht.prepareInitialFrame();
@@ -203,10 +279,18 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
     Uint8List? png;
     if (!kIsWeb) {
       try {
-        png = await widgetAlsPng(context, teilKarteFuer(s), groesse: TeilKarte.groesse);
+        png = await widgetAlsPng(context, teilKarteFuer(s), groesse: TeilKarte.groesse, bilder: plakatBilder(s.daten.fall));
       } catch (e) {
         debugPrint('TEILEN bild fehler $e');
       }
+    }
+    if (amRechner) {
+      // Am Rechner gibt es kein Teilen-Menü: Das Bild liegt in „Downloads“, der Text in der Zwischenablage.
+      // Beides sagt ein Blatt im Spiel; ein fremdes Fenster über dem Vollbild ginge am Fernseher unter.
+      await Clipboard.setData(ClipboardData(text: text));
+      final pfad = png == null ? null : await dateiAblegen(name, png, oeffnen: false);
+      if (context.mounted) await showDialog<void>(context: context, builder: (_) => TeilBlatt(karte: teilKarteFuer(s), pfad: pfad));
+      return;
     }
     await teilenUeber(
       ShareParams(
@@ -221,5 +305,17 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
     debugPrint('TEILEN fehler $e');
   } finally {
     _teiltGerade = false;
+  }
+}
+
+/// Teilt [text] über das Teilen des Systems. `false`, wenn das Gerät oder der Browser keines hat;
+/// ein Abbruch ist kein Fehler.
+Future<bool> nachrichtTeilen(String text, {required String betreff, Rect? ursprung}) async {
+  try {
+    final r = await teilenUeber(ShareParams(text: text, subject: betreff, sharePositionOrigin: ursprung));
+    return r.status != ShareResultStatus.unavailable;
+  } catch (e) {
+    debugPrint('TEILEN nachricht fehler $e');
+    return false;
   }
 }

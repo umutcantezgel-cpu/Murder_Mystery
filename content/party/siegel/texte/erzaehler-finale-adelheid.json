@@ -1,0 +1,27 @@
+{
+  "settingId": "siegel",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad adelheid: finale.adelheid.<ende> (4) und rueckblende.adelheid.",
+  "eintraege": [
+    {
+      "id": "finale.adelheid.ende_meister",
+      "text": "Du klagst Adelheid an, und es stimmt. Im roten Siegel steckt ein Stein aus ihrer Brosche. In der Hutschachtel liegt die Teedose, unter sehr viel Seidenpapier. Adelheid nimmt den Schleier ab. Mein ganzes Geld hat er genommen, sagt sie, und dann gelacht. In der roten Teedose liegen drei Zettel. Auf dem ersten steht: „Der Dieb bin ich.“ Der Professor hatte dreiundzwanzig Funde verkauft, um seinen sechzig Arbeitern den Lohn zu zahlen. Morgen wollte er es allen vorlesen. Der zweite ist das Telegramm an die Bank, diesmal ohne Flecken: „Frau von Stetten heimlich alles zurückzahlen. Sie merkt nichts.“ Eine Quittung hängt daran. Auf der Rückseite steht: „Sie heißt Kuntze und verkauft Knöpfe. Eine echtere Baronin habe ich nie getroffen.“ Adelheid sucht nach ihrem Fächer und findet ihn nicht. Der dritte Zettel ist für dich: „An unsere neue Grabungshilfe. Ihr Knopf vom Dienstag ist zweitausend Jahre alt. Ich wollte nur, dass Sie weitersieben.“"
+    },
+    {
+      "id": "finale.adelheid.ende_teilerfolg",
+      "text": "Du klagst Adelheid an, und es stimmt. Deine Beweise hängen aber nur an einem Faden, wie ein loser Knopf. Adelheid gesteht trotzdem, in tadelloser Haltung. Er hat mich ausgenommen, sagt sie, und ich habe noch Danke gesagt. Die Teedose taucht erst auf, als jemand der alten Hutschachtel ein neues Band schenken will. Darin liegt eine Quittung der Bank. Clara liest die Summe und setzt sich hin. Es ist alles, bis auf den letzten Pfennig."
+    },
+    {
+      "id": "finale.adelheid.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. An der langen Tafel ist es so still wie in der Kammer. Jemand hebt die Hände und findet keine Worte. Am Morgen steigt eine Unschuldige oder ein Unschuldiger auf das Kamel nach Kairo. Adelheid näht der beschuldigten Person noch schnell einen Knopf an. Zu Hause in Wuppertal liegt ein Brief von der Bank. Auf ihrem Konto ist wieder alles da. Sie liest den Brief einmal und macht den Laden für drei Tage zu."
+    },
+    {
+      "id": "finale.adelheid.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Jemand ruft: „Es war der Fluch!“ Ein anderer ruft: „Es war bestimmt der Koch!“ Dabei gibt es hier gar keinen. Um Mitternacht gehen die Lampen aus. Die Akte bleibt offen. Adelheid sagt, eine Dame gehe jetzt zu Bett. Sie nimmt nur ihre Hutschachtel mit, die leere, und trägt sie mit beiden Händen. Nadia hört noch lange, wie jemand Knoten aufmacht. Es sind drei."
+    },
+    {
+      "id": "rueckblende.adelheid",
+      "text": "Am Vormittag findet Adelheid die Kopie eines Telegramms. Die Hälfte ist verwischt, und den Rest ergänzt sie selbst. Nach dem Essen liegt der Silberhammer in ihrem großen Beutel. Um halb zehn kommt der Sturm. Sie zieht dreimal am Seil, bindet es an das Sofa und geht los, den Schleier vor dem Gesicht. Die Tür zur Kammer steht offen. Der Professor hat sie vorgestern heimlich aufgemacht, und dahinter war nichts, kein Gold und keine Königin. Seitdem macht er sie jeden Abend auf und wieder zu und weiß nicht, wie er es sagen soll. Um sechs nach halb zehn klingelt im Funkzelt das Feldtelefon, ein einziges Mal. Danach stemmt sich Adelheid gegen die Tür und verschließt sie mit roter Masse. An ihrer Brosche fehlt jetzt ein Stein. Kurz vor dem Ende ruckt das Seil wieder. Mir geht es gut, heißt das."
+    }
+  ]
+}

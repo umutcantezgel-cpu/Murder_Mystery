@@ -1,0 +1,47 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "erzaehler",
+  "hinweis": "Intro: intro.start, intro.lacher.<id>.<besetzt|npc>, intro.auftrag.<m|w>.",
+  "eintraege": [
+    {
+      "id": "intro.start",
+      "text": "Die heißeste Nacht des Jahres. In der Kleingartenanlage Abendfrieden hängen bunte Lampions, und auf der Festwiese stehen neun Zucchinikuchen. Punkt zehn beginnt die Ruheprobe. So steht es in der Gartenordnung, Paragraf sieben. Zehn Minuten lang bleibt jeder auf seinem Platz, und niemand macht einen Laut. Danach läutet der Vorsitzende die Glocke, und das Fest geht weiter."
+    },
+    {
+      "id": "intro.glocke",
+      "text": "Nur läutet heute keine Glocke. Dann klopft jemand am Gewächshaus. Siegfried Halm sitzt im Korbsessel, zwischen lauter Tomaten mit Namensschildern. Er ist tot. Und Kasimir fehlt, sein liebster Gartenzwerg. Dann flutet ein Gewitter die Unterführung. Bis zum Morgen kommt niemand herein und niemand hinaus. In den stillsten zehn Minuten des Jahres geschah ein Mord, und fast niemand hat etwas gehört."
+    },
+    {
+      "id": "intro.lacher.lacher_fingerhut.besetzt",
+      "text": "Vor dem Fest suchte Jutta überall ihren roten Gummifingerhut zum Geldzählen. Zwei Gäste krochen schon unter die Tische. Er steckte auf ihrem Daumen."
+    },
+    {
+      "id": "intro.lacher.lacher_fingerhut.npc",
+      "text": "Vor dem Fest suchte die Kassenwartin überall ihren roten Gummifingerhut zum Geldzählen. Zwei Gäste krochen schon unter die Tische. Er steckte auf ihrem Daumen."
+    },
+    {
+      "id": "intro.lacher.lacher_hecke.besetzt",
+      "text": "Am Abend flog ein Fußball in Walters preisgekrönte Hecke. Die Hecke quietschte und kippte im Ganzen um. Walter stellte sie wieder hin und sagte nichts."
+    },
+    {
+      "id": "intro.lacher.lacher_hecke.npc",
+      "text": "Am Abend flog ein Fußball in die preisgekrönte Hecke am Nebenweg. Die Hecke quietschte und kippte im Ganzen um. Ihr Besitzer stellte sie wieder hin und sagte nichts."
+    },
+    {
+      "id": "intro.lacher.lacher_minka.besetzt",
+      "text": "Kurz vor acht holte sich ein Waschbär einen Maiskolben vom Buffet. Hilde rief: „Minka, aus!“ Niemand hat ihr widersprochen, nicht einmal der Waschbär."
+    },
+    {
+      "id": "intro.lacher.lacher_minka.npc",
+      "text": "Kurz vor acht holte sich ein Waschbär einen Maiskolben vom Buffet. Das älteste Mitglied des Vereins rief: „Minka, aus!“ Niemand hat widersprochen, nicht einmal der Waschbär."
+    },
+    {
+      "id": "intro.auftrag.m",
+      "text": "Du bist Kommissar und hast heute frei. Seit heute früh gehört dir Parzelle dreizehn, nach elf Jahren auf der Warteliste. Um zwanzig vor elf klingelt dein Telefon. Deine Chefin sagt: „Du wolltest doch Ruhe im Grünen. Dann such mir in aller Ruhe den Täter, bevor der Sonntag anfängt.“"
+    },
+    {
+      "id": "intro.auftrag.w",
+      "text": "Du bist Kommissarin und hast heute frei. Seit heute früh gehört dir Parzelle dreizehn, nach elf Jahren auf der Warteliste. Um zwanzig vor elf klingelt dein Telefon. Deine Chefin sagt: „Du wolltest doch Ruhe im Grünen. Dann such mir in aller Ruhe den Täter, bevor der Sonntag anfängt.“"
+    }
+  ]
+}

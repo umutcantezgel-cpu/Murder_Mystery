@@ -4,12 +4,10 @@ import 'package:provider/provider.dart';
 
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
-import '../../stil/mappe/assistent_formular.dart' show MFormkopf;
 import '../../stil/stil.dart';
 import 'karten_ansicht.dart';
 
-/// „Deck für diesen Abend“ im Assistenten: ein Blatt mit Büroklammer, darauf die
-/// ausgerüsteten Karten des Geräts als kleiner Fächer und als getippte Liste,
+/// „Deck für diesen Abend“ im Assistenten: die ausgerüsteten Karten des Geräts als kleiner Fächer und als Liste,
 /// dazu ein Knopf zum Ändern. Ohne Katalog zeigt es nur den Knopf.
 class DeckZeile extends StatelessWidget {
   const DeckZeile({super.key, required this.katalog, required this.onAendern});
@@ -28,16 +26,10 @@ class DeckZeile extends StatelessWidget {
           if (k[id] != null) k[id]!,
     ];
     return MBlatt(
-      klammer: true,
-      neigung: -0.004,
-      samen: 61,
-      padding: const EdgeInsets.fromLTRB(18, 28, 18, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MFormkopf(l.karten_deck_abend_titel.toUpperCase()),
-          const SizedBox(height: MMass.s4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
+          Text(l.karten_deck_abend_titel, style: MPapierSchrift.ueberschrift),
           const SizedBox(height: MMass.s12),
           if (karten.isEmpty)
             Text(l.karten_deck_abend_leer, style: MPapierSchrift.leise)
@@ -47,7 +39,7 @@ class DeckZeile extends StatelessWidget {
                 final liste = _Liste(karten: karten);
                 // Schmal oder mit großer Schrift: der Fächer über der Liste.
                 final skala = MediaQuery.textScalerOf(context).scale(1);
-                if (box.maxWidth < 260 * (skala < 1 ? 1 : skala)) {
+                if (box.maxWidth < 300 * (skala < 1 ? 1 : skala)) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [Center(child: _Faecher(karten: karten)), const SizedBox(height: MMass.s12), liste],
@@ -76,7 +68,7 @@ class _Faecher extends StatelessWidget {
 
   final List<KartenDef> karten;
 
-  static const _breite = 50.0;
+  static const _breite = 72.0;
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +97,7 @@ class _Faecher extends StatelessWidget {
   }
 }
 
-/// Getippte Liste der Karten: Symbol der Wirkung und Titel.
+/// Liste der Karten: Symbol der Wirkung und Titel.
 class _Liste extends StatelessWidget {
   const _Liste({required this.karten});
 
@@ -127,10 +119,10 @@ class _Liste extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: Icon(artSymbol(c.art), size: 16, color: seltenheitTinte(c.seltenheit)),
+                      child: Icon(artSymbol(c.art), size: 16, color: MFarben.von(context).seltenheit(seltenheitStufe(c.seltenheit).index)),
                     ),
                     const SizedBox(width: MMass.s8),
-                    Expanded(child: Text(c.titel, style: MPapierSchrift.maschine.copyWith(fontSize: 15))),
+                    Expanded(child: Text(c.titel, style: MPapierSchrift.text)),
                   ],
                 ),
               ),

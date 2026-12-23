@@ -1,0 +1,54 @@
+import 'dart:math' as math;
+
+import 'package:mordakte_klang/mordakte_klang.dart' show fernNamen;
+
+/// Laute aus der Ferne, die zu einer Atmosphäre passen: ein Käuzchen über dem
+/// Schloss, eine Tür irgendwo im Gewölbe, die Lokomotive vor dem Übergang. Sie
+/// fallen in großen, unregelmäßigen Abständen, gehören zu niemandem und
+/// verraten nichts.
+class FerneLaute {
+  FerneLaute({math.Random? zufall}) : _zufall = zufall ?? math.Random();
+
+  final math.Random _zufall;
+  String? _zuletzt;
+
+  /// Atmosphäre → Laute (`fern_<name>1.ogg` …).
+  static const passend = <String, List<String>>{
+    'atmo_buero': ['heizung', 'auto', 'bahn', 'schritte'],
+    'atmo_keller': ['knarz', 'tuer', 'kette'],
+    'atmo_wind': ['kauz', 'laden', 'hund'],
+    'atmo_regen': ['laden', 'knarz'],
+    'atmo_salon': ['knarz', 'schritte', 'tuer'],
+    'atmo_zug': ['pfiff', 'weiche', 'knarz'],
+    // Der Hurrikan dreht auf die Küste zu, die Dünung ist schon da.
+    'atmo_neon': ['auto', 'hund', 'brandung', 'palme'],
+    'atmo_studio': ['heizung', 'schritte', 'tuer', 'seil', 'eis'],
+    'atmo_garten': ['windspiel', 'hund', 'gueterzug'],
+    'atmo_wueste': ['kamel'],
+    'atmo_morgen': ['hund'],
+  };
+
+  /// Was von draußen kommt und im Haus leiser ist.
+  static const vonDraussen = {'kauz', 'hund', 'auto', 'bahn', 'windspiel', 'kamel', 'laden', 'gueterzug', 'brandung', 'palme', 'seil', 'eis'};
+
+  /// Bis zum nächsten Laut: eine halbe bis anderthalb Minuten.
+  Duration pause() => Duration(milliseconds: 32000 + _zufall.nextInt(58000));
+
+  /// Datei einer zufälligen Fassung von [name].
+  String fassung(String name) => 'fern_$name${1 + _zufall.nextInt(fernNamen[name]!)}';
+
+  /// Der nächste Laut zu [atmosphaere]: Name, Datei, Stärke und Richtung.
+  /// Nicht zweimal derselbe, wenn es eine Wahl gibt.
+  ({String name, String datei, double laut, double lage})? naechster(String? atmosphaere) {
+    var wahl = passend[atmosphaere] ?? const <String>[];
+    if (wahl.isEmpty) return null;
+    if (wahl.length > 1) wahl = [...wahl]..remove(_zuletzt);
+    final name = _zuletzt = wahl[_zufall.nextInt(wahl.length)];
+    return (
+      name: name,
+      datei: fassung(name),
+      laut: 0.55 + 0.4 * _zufall.nextDouble(),
+      lage: (_zufall.nextBool() ? 1 : -1) * (0.25 + 0.55 * _zufall.nextDouble()),
+    );
+  }
+}

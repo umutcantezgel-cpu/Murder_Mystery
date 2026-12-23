@@ -1,9 +1,13 @@
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 
 /// Brücke für die vorhandene ui()-API. Neue Texte liegen in app_de.arb,
 /// außerhalb des eingefrorenen Kanons, nicht als Sätze in den Bildschirmen.
-final _de = LDe();
-final rundenTexte = <String, String>{
+L get _de => oberflaeche;
+Map<String, String> get rundenTexte => _rundenTexte[sprache.value] ??= _baueRundenTexte();
+final Map<String, Map<String, String>> _rundenTexte = {};
+
+Map<String, String> _baueRundenTexte() => {
   'ui.solo.spielweise': _de.party_solo_spielweise,
   'ui.solo.party': _de.party_solo_party,
   'ui.solo.solo': _de.party_solo_solo,
@@ -19,6 +23,9 @@ final rundenTexte = <String, String>{
   'ui.solo.fortschritt': _de.party_solo_fortschritt('{gesamt}', '{nr}'),
   'ui.solo.gehoert': _de.party_solo_gehoert,
   'ui.solo.vorheriges': _de.party_solo_vorheriges,
+  'ui.solo.fortschritt_mehrere': _de.party_solo_fortschritt_mehrere('{bis}', '{gesamt}', '{von}'),
+  'ui.solo.gehoert_mehrere': _de.party_solo_gehoert_mehrere,
+  'ui.solo.vorherige': _de.party_solo_vorherige,
   'ui.solo.fertig': _de.party_solo_fertig,
   'ui.solo.gruppenwahl': _de.party_solo_gruppenwahl,
   'ui.solo.gast': _de.party_solo_gast,
@@ -108,5 +115,10 @@ final rundenTexte = <String, String>{
   'ui.runde.angehalten': _de.party_runde_angehalten,
   'ui.runde.stellt': _de.party_runde_stellt('{name}'),
   'ui.intro.naechstes': _de.party_intro_naechstes,
+  'ui.pinnwand.hinweis': _de.pinnwand_hinweis,
+  // Stempel der Verdächtigen in der Auflösung.
+  'ui.aufloesung.entlastet': _de.aufloesung_entlastet,
+  'ui.aufloesung.ueberfuehrt': _de.aufloesung_ueberfuehrt,
+  'ui.aufloesung.uebersehen': _de.aufloesung_uebersehen,
   'ui.intro.bild': _de.party_intro_bild('{nr}', '{anzahl}'),
 };

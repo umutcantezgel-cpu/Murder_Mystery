@@ -590,9 +590,20 @@ class Umsetzer {
       textdatei(s.$1 == 1 ? 'wahlen-kern' : 'wahlen-b${s.$1}', 'wahl', s.$1 == 1 ? 'Rundenwahl der vier Kernrollen mit Sabotage der Täterfassung.' : 'Rundenwahl der ${plaetze(s.$1)}.', es);
     }
 
+    // Einstimmung, Steckbriefe und Druckmappe sind von Hand geschrieben und kommen nicht aus dem Kanon.
+    const handgeschrieben = {
+      'erzaehler-vorgeschichte': 'erzaehler',
+      'erzaehler-vorstellung': 'erzaehler',
+      'ui-einstimmung': 'ui',
+      'ui-druck-steckbrief': 'ui',
+      'ui-druckspiel': 'ui',
+    };
     final index = {
       'hinweis': 'Alle Dateien der Textsammlung. Jede Kennung kommt genau einmal vor; Verweise auf Kanon-Tatsachen statt Abschrift.',
-      'dateien': [for (final d in dateien) {'datei': '${d.name}.json', 'bereich': d.bereich}],
+      'dateien': [
+        for (final d in dateien) {'datei': '${d.name}.json', 'bereich': d.bereich},
+        for (final d in handgeschrieben.entries) {'datei': '${d.key}.json', 'bereich': d.value},
+      ],
     };
     datei('texte/index.json', index);
   }

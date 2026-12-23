@@ -1,0 +1,95 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Mord im Abendfrieden hat keine physische Tatnacht-Simulation (fall.simulation: false). Diese Datei gibt nur die Zeitfenster und die Hörweiten vor, die Karte und Erzähler brauchen. Weder Tatmatrix noch Plausibilitätsprüfer lesen sie.",
+  "tempo": {
+    "dunkel": 1.0,
+    "hell": 1.5,
+    "rennen": 2.5,
+    "regel": "Gehen im Dunkeln höchstens 1 m/s, bei Licht höchstens 1,5 m/s. Rennen höchstens 2,5 m/s und nie lautlos."
+  },
+  "licht": {
+    "voll": [
+      "elektrisch"
+    ],
+    "schwach": [
+      "kerze",
+      "lampe",
+      "feuer"
+    ],
+    "rest": [
+      "notlicht",
+      "nachleuchten"
+    ],
+    "erkennenSchwachBis": 3.0,
+    "regel": "Sehen braucht Licht am Ziel und eine freie Sichtlinie. Bei Kerzenlicht erkennt man Gesichter bis 3 m."
+  },
+  "hoeren": {
+    "klassen": {
+      "sehr_laut": "im selben Garten und in jedem Garten hinter einem offenen Tor",
+      "laut": "im selben Garten und hinter der nächsten Hecke",
+      "leise": "im selben Garten bis 3 m und direkt hinter der Hecke"
+    },
+    "tumult": {
+      "von": "22:00:00",
+      "bis": "22:10:00",
+      "raeume": [
+        "gewaechshaus"
+      ],
+      "lautBis": 12.0,
+      "leiseBis": 3.0,
+      "regel": "In der Ruheprobe ist es so still wie nie. Lautes hört man bis 12 m, Leises bis 3 m und durch eine Hecke hindurch."
+    },
+    "zweiTueren": "Zwei Gärten weiter hört man nichts Genaues.",
+    "schritte": {
+      "gehen": "leise",
+      "rennen": "laut"
+    },
+    "liegend": "Wer schläft, hört nichts.",
+    "bund": "Nicht benutzt.",
+    "tueren": "Eine offene Tür quietscht nicht, wenn man hindurchgeht.",
+    "hindernisse": "Es zählen nur Hecken, Wände und Abstand."
+  },
+  "fuehlen": {
+    "bis": 1.0,
+    "regel": "Berührung bis 1 m. Man spürt, dass jemand da ist, aber nicht, wer."
+  },
+  "riechen": {
+    "nachwirkenSekunden": 90,
+    "regel": "Im selben Garten oder im Garten nebenan."
+  },
+  "haltungen": {
+    "steht": {
+      "sieht": true,
+      "hoert": "alles"
+    },
+    "sitzt": {
+      "sieht": true,
+      "hoert": "alles"
+    },
+    "kauert": {
+      "sieht": false,
+      "hoert": "alles"
+    },
+    "augenbinde": {
+      "sieht": false,
+      "hoert": "nur_sehr_laut"
+    },
+    "liegt": {
+      "sieht": false,
+      "hoert": "nichts"
+    }
+  },
+  "abtastung": {
+    "sekunden": 1,
+    "matrixSchritt": 15,
+    "fenster": [
+      "21:50:00",
+      "22:20:00"
+    ],
+    "planFenster": [
+      "21:30:00",
+      "22:40:00"
+    ]
+  },
+  "zeitgefuehl": "Im Dunkeln schätzt niemand Zeitabstände verlässlich. Als Wissen zählt nur die Reihenfolge von Ereignissen, die eine Person selbst wahrgenommen hat."
+}

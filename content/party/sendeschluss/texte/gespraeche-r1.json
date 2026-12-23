@@ -1,0 +1,293 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 1, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_thea_1_1",
+      "rolle": "thea",
+      "runde": 1,
+      "nr": 1,
+      "partner": "vera",
+      "thema": "Der Dolch auf dem Tischchen",
+      "ziel": "Ich will wissen, wer nach mir am Tischchen war.",
+      "preisgabe": [
+        "beobachtung:b_thea_dolch"
+      ],
+      "text": "Ich habe den Theaterdolch vor der Sendung auf das Tischchen neben den Sessel gelegt. Seine Klinge verschwindet im Griff. Sie standen daneben. War er da noch da?"
+    },
+    {
+      "id": "g_thea_1_2",
+      "rolle": "thea",
+      "runde": 1,
+      "nr": 2,
+      "partner": "voss",
+      "thema": "Ein Regisseur im Dunkeln",
+      "ziel": "Ich will wissen, was die andere Person in der Dunkelminute tat.",
+      "preisgabe": [],
+      "text": "Sie sind blass, und das ist nicht mein Puder. Wo waren Sie in der Dunkelminute?"
+    },
+    {
+      "id": "g_thea_1_3",
+      "rolle": "thea",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Die Frage an den Kommissar",
+      "ziel": "Ich will wissen, wie viel der Kommissar schon weiß.",
+      "preisgabe": [],
+      "text": "Sie haben Ringe unter den Augen. Setzen Sie sich, ich mache Ihnen das weg. Wen haben Sie denn schon gefragt?"
+    },
+    {
+      "id": "g_bruno_1_1",
+      "rolle": "bruno",
+      "runde": 1,
+      "nr": 1,
+      "partner": "marlies",
+      "thema": "Alles im Bild",
+      "ziel": "Ich will wissen, was die andere Person auf dem Bildschirm gesehen hat.",
+      "preisgabe": [],
+      "text": "Sie haben die Sendung in der Maske verfolgt. War in meinem Bild etwas, das nicht hineingehörte?"
+    },
+    {
+      "id": "g_bruno_1_2",
+      "rolle": "bruno",
+      "runde": 1,
+      "nr": 2,
+      "partner": "enzo",
+      "thema": "Der Umschlag",
+      "ziel": "Ich will wissen, wer den Umschlag noch gesehen hat.",
+      "preisgabe": [
+        "beobachtung:b_bruno_umschlag"
+      ],
+      "text": "Der Umschlag war mit rotem Lack versiegelt. Quast steckte ihn in die Innentasche, ich hatte ihn genau im Sucher. Wer hat das noch gesehen?"
+    },
+    {
+      "id": "g_bruno_1_3",
+      "rolle": "bruno",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ein Bild sagt genug",
+      "ziel": "Ich will wissen, ob der Kommissar meine Aufnahmen braucht.",
+      "preisgabe": [],
+      "text": "In der Dunkelminute ist mein Bild schwarz. Sechzig Sekunden lang. Wollen Sie es trotzdem sehen?"
+    },
+    {
+      "id": "g_vera_1_1",
+      "rolle": "vera",
+      "runde": 1,
+      "nr": 1,
+      "partner": "thea",
+      "thema": "Der berühmteste Schrei",
+      "ziel": "Ich will wissen, ob jemand an meinem Schrei zweifelt.",
+      "preisgabe": [
+        "luege:luege_vera_schrei"
+      ],
+      "text": "Alle haben meinen Schrei gehört. Den schreit mir niemand nach. Und was haben Sie gehört?"
+    },
+    {
+      "id": "g_vera_1_2",
+      "rolle": "vera",
+      "runde": 1,
+      "nr": 2,
+      "partner": "poldi",
+      "thema": "Seine Hand",
+      "ziel": "Ich will wissen, was die andere Person nach dem Licht bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_vera_hand"
+      ],
+      "text": "Sechs Minuten nach neun rutschte seine Hand von der Lehne. Ich sagte meinen Satz, und beim zweiten Mal war es kein Text mehr. Haben Sie es auch gemerkt?"
+    },
+    {
+      "id": "g_vera_1_3",
+      "rolle": "vera",
+      "runde": 1,
+      "nr": 3,
+      "partner": "bruno",
+      "thema": "Der Mann hinter der Kamera",
+      "ziel": "Ich will wissen, was die andere Person durch den Sucher sah.",
+      "preisgabe": [],
+      "text": "Sie sehen mich seit sechs Folgen durch dieses kleine Glas an. Was haben Sie gesehen, als das Licht wiederkam?"
+    },
+    {
+      "id": "g_voss_1_1",
+      "rolle": "voss",
+      "runde": 1,
+      "nr": 1,
+      "partner": "hedda",
+      "thema": "Sein letzter Satz an alle",
+      "ziel": "Ich will wissen, wie die andere Person den Satz verstanden hat.",
+      "preisgabe": [
+        "beobachtung:b_voss_satz"
+      ],
+      "text": "Quast hielt uns allen den Umschlag unter die Nase. Er sagte: „Heute bekommt jeder, was ihm zusteht.“ Wie haben Sie das verstanden?"
+    },
+    {
+      "id": "g_voss_1_2",
+      "rolle": "voss",
+      "runde": 1,
+      "nr": 2,
+      "partner": "thea",
+      "thema": "Sechzig Sekunden",
+      "ziel": "Ich will wissen, wo die andere Person in der Dunkelminute war.",
+      "preisgabe": [],
+      "text": "Sechzig Sekunden, siebzehnmal geprobt. Jeder hatte seinen Platz. Wo war Ihrer?"
+    },
+    {
+      "id": "g_voss_1_3",
+      "rolle": "voss",
+      "runde": 1,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Der Zeitplan",
+      "ziel": "Ich will wissen, wie lange die Befragung dauert.",
+      "preisgabe": [],
+      "text": "Um Mitternacht ist Sendeschluss. Bis dahin brauche ich ein Ende für diese Serie. Und Sie brauchen eines für Ihren Fall. Wie lange noch?"
+    },
+    {
+      "id": "g_marlies_1_1",
+      "rolle": "marlies",
+      "runde": 1,
+      "nr": 1,
+      "partner": "bruno",
+      "thema": "Im Frisierstuhl",
+      "ziel": "Ich will wissen, was die andere Person kurz vor neun gemacht hat.",
+      "preisgabe": [
+        "beobachtung:b_marlies_maske"
+      ],
+      "text": "Zehn Minuten vor der Dunkelminute saß ich im Frisierstuhl, und Thea begann mich zu pudern. Da war noch alles wie immer. Und bei Ihnen?"
+    },
+    {
+      "id": "g_marlies_1_2",
+      "rolle": "marlies",
+      "runde": 1,
+      "nr": 2,
+      "partner": "hedda",
+      "thema": "Bitte warten",
+      "ziel": "Ich will wissen, wann ich wieder auf Sendung muss.",
+      "preisgabe": [],
+      "text": "Das ganze Land liest seit einer Stunde „Bitte warten“. Was soll ich den Leuten sagen, wenn wir wieder senden?"
+    },
+    {
+      "id": "g_marlies_1_3",
+      "rolle": "marlies",
+      "runde": 1,
+      "nr": 3,
+      "partner": "vera",
+      "thema": "Eine schreckliche Rolle",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Sie standen neben ihm, vor allen Leuten. Wie haben Sie nur Ihren Text behalten?"
+    },
+    {
+      "id": "g_enzo_1_1",
+      "rolle": "enzo",
+      "runde": 1,
+      "nr": 1,
+      "partner": "poldi",
+      "thema": "Zwei Schritte neben der Kamera",
+      "ziel": "Ich will wissen, wer im Dunkeln durch das Studio lief.",
+      "preisgabe": [
+        "beobachtung:b_enzo_kamera"
+      ],
+      "text": "Bis zur Dunkelminute saß Bruno auf seinem Hocker, und ich stand zwei Schritte daneben am Lichtpult. Haben Sie im Dunkeln jemanden gehört?"
+    },
+    {
+      "id": "g_enzo_1_2",
+      "rolle": "enzo",
+      "runde": 1,
+      "nr": 2,
+      "partner": "marlies",
+      "thema": "Schwarz ist auch eine Farbe",
+      "ziel": "Ich will wissen, wie die Dunkelheit auf dem Bildschirm aussah.",
+      "preisgabe": [],
+      "text": "Siebzehnmal haben wir die Dunkelheit geprobt. War sie wenigstens schön schwarz auf Ihrem Bildschirm?"
+    },
+    {
+      "id": "g_enzo_1_3",
+      "rolle": "enzo",
+      "runde": 1,
+      "nr": 3,
+      "partner": "voss",
+      "thema": "Das Zeichen für das Licht",
+      "ziel": "Ich will wissen, ob ich etwas falsch gemacht habe.",
+      "preisgabe": [],
+      "text": "Sie sagen „Licht“, und ich mache Licht. So war es auch heute. Oder habe ich etwas falsch gemacht?"
+    },
+    {
+      "id": "g_poldi_1_1",
+      "rolle": "poldi",
+      "runde": 1,
+      "nr": 1,
+      "partner": "vera",
+      "thema": "Ihr Platz neben mir",
+      "ziel": "Ich will wissen, ob die andere Person bei ihrer Geschichte bleibt.",
+      "preisgabe": [
+        "beobachtung:b_poldi_platz"
+      ],
+      "text": "Kurz vor neun gingen Sie aus dem Bild, gnädige Frau. In der Dunkelminute haben Sie ja Ihren festen Platz neben meinem Geräuschetisch. Geht es Ihnen gut?"
+    },
+    {
+      "id": "g_poldi_1_2",
+      "rolle": "poldi",
+      "runde": 1,
+      "nr": 2,
+      "partner": "enzo",
+      "thema": "Ein Geräusch zu viel",
+      "ziel": "Ich will wissen, ob die andere Person etwas gehört hat.",
+      "preisgabe": [],
+      "text": "Ich mache seit dreißig Jahren Geräusche. Aber heute war eines dabei, das nicht von mir war. Haben Sie es auch gehört?"
+    },
+    {
+      "id": "g_poldi_1_3",
+      "rolle": "poldi",
+      "runde": 1,
+      "nr": 3,
+      "partner": "thea",
+      "thema": "Kaffee und Scherben",
+      "ziel": "Ich will wissen, ob die andere Person mit in die Kantine kommt.",
+      "preisgabe": [
+        "luege:luege_poldi_teller"
+      ],
+      "text": "Die Teller in der Kantine hat die Hauskatze zerbrochen, glauben Sie mir. Aber Tassen sind noch da. Trinken Sie einen Kaffee mit mir?"
+    },
+    {
+      "id": "g_hedda_1_1",
+      "rolle": "hedda",
+      "runde": 1,
+      "nr": 1,
+      "partner": "voss",
+      "thema": "Eine Stimme im Ohr",
+      "ziel": "Ich will wissen, ob die andere Person bei ihrer Aussage bleibt.",
+      "preisgabe": [
+        "beobachtung:b_hedda_zaehlen"
+      ],
+      "text": "In der Dunkelminute zählen Sie die Sekunden über unsere Kopfhörer. Vor der Minute war Ihre Leitung klar. Haben Sie durchgezählt?"
+    },
+    {
+      "id": "g_hedda_1_2",
+      "rolle": "hedda",
+      "runde": 1,
+      "nr": 2,
+      "partner": "marlies",
+      "thema": "Stille ist mein Beruf",
+      "ziel": "Ich will wissen, ob in der Maske etwas zu hören war.",
+      "preisgabe": [],
+      "text": "Ich höre lieber zu, als zu reden. War in der Maske etwas zu hören, als es dunkel wurde?"
+    },
+    {
+      "id": "g_hedda_1_3",
+      "rolle": "hedda",
+      "runde": 1,
+      "nr": 3,
+      "partner": "poldi",
+      "thema": "Acht Schritte",
+      "ziel": "Ich will wissen, wie viele Schritte im Dunkeln wirklich zu hören waren.",
+      "preisgabe": [
+        "beobachtung:b_hedda_schritte"
+      ],
+      "text": "Im Drehbuch stehen für die Dunkelminute acht Schritte. Auf meinem Tonband sind mehr, leise und auf Parkett. Waren das alles Ihre Schuhe?"
+    }
+  ]
+}

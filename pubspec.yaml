@@ -1,7 +1,7 @@
 name: mordakte
 description: "Mordakte – kooperatives 2.5D-Murder-Mystery."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.13.5
@@ -40,17 +40,97 @@ flutter:
   generate: true
   assets:
     - assets/fonts/lizenzen/
+    - assets/fonts/Plakat-Druck.ttf
+    - assets/kulissen/
+    - assets/plakate/
     - assets/klang/
+    - assets/klang/musik/
+    - assets/klang/einladung/
+    - assets/klang/einladung/en/
+    - assets/klang/stimme/
+    - assets/klang/stimme/schlosskeller/
+    - assets/klang/stimme/gewoelbe/
+    - assets/klang/stimme/ravensmoor/
+    - assets/klang/stimme/nachtexpress/
+    - assets/klang/stimme/blue_palm/
+    - assets/klang/stimme/sendeschluss/
+    - assets/klang/stimme/abendfrieden/
+    - assets/klang/stimme/siegel/
+    - assets/klang/stimme/tagesfall/
+    - path: assets/klang/stimme/en/schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/tagesfall/
+      platforms: [web, windows, linux, macos]
+    # Stimmen der langen Geschichte: Handys laden sie je Kapitel nach.
+    - path: assets/klang/stimme/geschichte_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/schlosskeller_09/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtradio_08/
+      platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json
     - content/party/basis-ui/texte/
     - content/karten/
+    - assets/recht/
+    - content/tagesfall/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/
     - content/party/zusatz/nachtexpress/
     - content/party/zusatz/blue_palm/
+    - content/party/zusatz/sendeschluss/
+    - content/party/zusatz/abendfrieden/
+    - content/party/zusatz/siegel/
     - content/party/schlosskeller/
     - content/party/schlosskeller/tatmatrix/
     - content/party/schlosskeller/texte/
@@ -62,27 +142,82 @@ flutter:
     - content/party/nachtexpress/texte/
     - content/party/blue_palm/
     - content/party/blue_palm/texte/
+    - content/party/sendeschluss/
+    - content/party/sendeschluss/texte/
+    - content/party/abendfrieden/
+    - content/party/abendfrieden/texte/
+    - content/party/siegel/
+    - content/party/siegel/texte/
     - content/welt/schlosskeller/
     - content/welt/gewoelbe/
     - content/welt/ravensmoor/
     - content/welt/nachtexpress/
     - content/welt/blue_palm/
+    - content/welt/sendeschluss/
+    - content/welt/abendfrieden/
+    - content/welt/siegel/
     - content/erzaehlung/
     - content/erzaehlung/ravensmoor/
     - content/erzaehlung/blue_palm/
     - content/erzaehlung/gewoelbe/
     - content/erzaehlung/nachtexpress/
     - content/erzaehlung/schlosskeller/
+    - content/erzaehlung/sendeschluss/
+    - content/erzaehlung/abendfrieden/
+    - content/erzaehlung/siegel/
+    - content/sprachen/
+    - content/sprachen/en/
+    - content/handgriffe/
     - content/kammerspiel/schlosskeller/
     - content/kammerspiel/schlosskeller/ui/
     - content/kammerspiel/schlosskeller/rollen/
   fonts:
+    - family: Plakat
+      fonts:
+        - asset: assets/fonts/Plakat.ttf
+    - family: Alegreya
+      fonts:
+        - asset: assets/fonts/Alegreya.ttf
+        - asset: assets/fonts/Alegreya-Italic.ttf
+          style: italic
+    - family: AlegreyaSans
+      fonts:
+        - asset: assets/fonts/AlegreyaSans-Regular.ttf
+        - asset: assets/fonts/AlegreyaSans-Italic.ttf
+          style: italic
+        - asset: assets/fonts/AlegreyaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/AlegreyaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/AlegreyaSans-ExtraBold.ttf
+          weight: 800
+    - family: Titel_schlosskeller
+      fonts:
+        - asset: assets/fonts/titel/schlosskeller.ttf
+    - family: Titel_gewoelbe
+      fonts:
+        - asset: assets/fonts/titel/gewoelbe.ttf
+    - family: Titel_ravensmoor
+      fonts:
+        - asset: assets/fonts/titel/ravensmoor.ttf
+    - family: Titel_nachtexpress
+      fonts:
+        - asset: assets/fonts/titel/nachtexpress.ttf
+    - family: Titel_blue_palm
+      fonts:
+        - asset: assets/fonts/titel/blue_palm.ttf
+    - family: Titel_sendeschluss
+      fonts:
+        - asset: assets/fonts/titel/sendeschluss.ttf
+    - family: Titel_abendfrieden
+      fonts:
+        - asset: assets/fonts/titel/abendfrieden.ttf
+    - family: Titel_siegel
+      fonts:
+        - asset: assets/fonts/titel/siegel.ttf
     - family: SpecialElite
       fonts:
         - asset: assets/fonts/SpecialElite-Regular.ttf
-    - family: Playfair
-      fonts:
-        - asset: assets/fonts/PlayfairDisplay-Variabel.ttf
     - family: Lora
       fonts:
         - asset: assets/fonts/Lora-Variabel.ttf

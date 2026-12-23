@@ -1,0 +1,285 @@
+{
+  "settingId": "siegel",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 3, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_adelheid_3_1",
+      "rolle": "adelheid",
+      "runde": 3,
+      "nr": 1,
+      "partner": "pip",
+      "thema": "Reine Nebensache",
+      "ziel": "Ich will wissen, ob jemand nach meinem Vermögen gefragt hat.",
+      "preisgabe": [
+        "luege:luege_adelheid_geld"
+      ],
+      "text": "Geld spielt bei mir keine Rolle. Es war immer da, wie bei anderen Leuten das Wetter. Wer erzählt etwas anderes?"
+    },
+    {
+      "id": "g_adelheid_3_2",
+      "rolle": "adelheid",
+      "runde": 3,
+      "nr": 2,
+      "partner": "nadia",
+      "thema": "Das Seil zwischen uns",
+      "ziel": "Ich will wissen, was die andere Person dem Kommissar erzählt.",
+      "preisgabe": [],
+      "text": "Zwanzig Minuten lang hing dein Leben an meinem Seil und meines an deinem. So etwas verbindet. Was hast du über mich erzählt?"
+    },
+    {
+      "id": "g_adelheid_3_3",
+      "rolle": "adelheid",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Vor dem Finale",
+      "ziel": "Ich will wissen, ob der Kommissar sich entschieden hat.",
+      "preisgabe": [],
+      "text": "Bei uns auf dem Schloss gab es nach einem Verbrechen immer Kuchen. Hier gibt es nur Sand. Wissen Sie es schon?"
+    },
+    {
+      "id": "g_konrad_3_1",
+      "rolle": "konrad",
+      "runde": 3,
+      "nr": 1,
+      "partner": "harriet",
+      "thema": "Längst vergessen",
+      "ziel": "Ich will wissen, wer über den Südschacht redet.",
+      "preisgabe": [
+        "luege:luege_konrad_schacht"
+      ],
+      "text": "Der Südschacht ist längst vergessen. Ein Stützbalken, zu wenig Holz, Schwamm drüber. Wer hat wieder davon angefangen?"
+    },
+    {
+      "id": "g_konrad_3_2",
+      "rolle": "konrad",
+      "runde": 3,
+      "nr": 2,
+      "partner": "pip",
+      "thema": "Ein Klingeln im Sturm",
+      "ziel": "Ich will wissen, wo die andere Person beim Klingeln war.",
+      "preisgabe": [],
+      "text": "Sechs Minuten nach Beginn des Sturms hat das Feldtelefon geklingelt. Das hört man bis zu deinem Zelt. Was hast du da gerade gemacht?"
+    },
+    {
+      "id": "g_konrad_3_3",
+      "rolle": "konrad",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Tragende Teile",
+      "ziel": "Ich will wissen, wie viele noch verdächtig sind.",
+      "preisgabe": [],
+      "text": "Ein Fall ist wie ein Schacht. Man muss wissen, was trägt und was nur so aussieht. Wie viele Balken stehen bei Ihnen noch?"
+    },
+    {
+      "id": "g_idris_3_1",
+      "rolle": "idris",
+      "runde": 3,
+      "nr": 1,
+      "partner": "yusuf",
+      "thema": "Mir ist es gleich",
+      "ziel": "Ich will wissen, warum man mich nach den Funden fragt.",
+      "preisgabe": [
+        "luege:luege_idris_museum"
+      ],
+      "text": "Wohin die Funde kommen, ist mir gleich. Ich grabe nur, und danach trinke ich Tee. Wer hat dich danach gefragt?"
+    },
+    {
+      "id": "g_idris_3_2",
+      "rolle": "idris",
+      "runde": 3,
+      "nr": 2,
+      "partner": "adelheid",
+      "thema": "Drei Knoten",
+      "ziel": "Ich will wissen, was die andere Person nach dem Sturm gerettet hat.",
+      "preisgabe": [],
+      "text": "Nach einem Sturm rettet jeder zuerst, was ihm wichtig ist. Daran erkennt man die Leute. Was war es bei dir?"
+    },
+    {
+      "id": "g_idris_3_3",
+      "rolle": "idris",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Vor dem letzten Zug",
+      "ziel": "Ich will wissen, ob der Kommissar jemanden im Blick hat.",
+      "preisgabe": [],
+      "text": "Wer zu früh Schach sagt, verliert oft die Dame. Trinken Sie einen Tee und denken Sie noch einmal nach. Wen haben Sie im Blick?"
+    },
+    {
+      "id": "g_clara_3_1",
+      "rolle": "clara",
+      "runde": 3,
+      "nr": 1,
+      "partner": "idris",
+      "thema": "Ein Name auf Papier",
+      "ziel": "Ich will wissen, was man über das Buch erzählt.",
+      "preisgabe": [
+        "luege:luege_clara_buch"
+      ],
+      "text": "Mein Name muss nicht auf dem Buch stehen. Wichtig ist, dass die Zeichnungen stimmen. Was hast du gehört?"
+    },
+    {
+      "id": "g_clara_3_2",
+      "rolle": "clara",
+      "runde": 3,
+      "nr": 2,
+      "partner": "yusuf",
+      "thema": "Wie die Geschichte heißt",
+      "ziel": "Ich will wissen, was morgen nach Kairo gemeldet wird.",
+      "preisgabe": [],
+      "text": "Morgen früh funkst du einen Namen nach Kairo. Einer von uns wird es sein. Weißt du schon, wie du es sagst?"
+    },
+    {
+      "id": "g_clara_3_3",
+      "rolle": "clara",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Genau hinsehen",
+      "ziel": "Ich will wissen, wohin der Kommissar schaut.",
+      "preisgabe": [],
+      "text": "Sie schauen mir seit einer Stunde auf die Ärmel. Ich trage diesen Kittel immer. Möchten Sie ihn einmal anprobieren?"
+    },
+    {
+      "id": "g_nadia_3_1",
+      "rolle": "nadia",
+      "runde": 3,
+      "nr": 1,
+      "partner": "harriet",
+      "thema": "Eine leere Schachtel",
+      "ziel": "Ich will wissen, was die andere Person davon hält.",
+      "preisgabe": [
+        "beobachtung:b_nadia_danach"
+      ],
+      "text": "Nach dem Sturm hat Adelheid ihre Hutschachtel zugebunden, mit drei Knoten. Dabei hat ein Kamel den Hut längst gefressen. Machst du drei Knoten um etwas Leeres?"
+    },
+    {
+      "id": "g_nadia_3_2",
+      "rolle": "nadia",
+      "runde": 3,
+      "nr": 2,
+      "partner": "idris",
+      "thema": "Was hierbleibt",
+      "ziel": "Ich will wissen, wie es der anderen Person geht.",
+      "preisgabe": [],
+      "text": "Ich habe schon zu viele Kisten für die Ausfuhr gestempelt, und jedes Mal hat es mir leidgetan. Dir auch, glaube ich. Reden wir morgen über dein Dorf?"
+    },
+    {
+      "id": "g_nadia_3_3",
+      "rolle": "nadia",
+      "runde": 3,
+      "nr": 3,
+      "partner": "konrad",
+      "thema": "Wer macht weiter",
+      "ziel": "Ich will wissen, was aus der Ausgrabung wird.",
+      "preisgabe": [],
+      "text": "Ich habe schon vier Professoren in diesem Tal erlebt. Keiner war so laut, und keiner war so allein. Wer soll es denn jetzt machen?"
+    },
+    {
+      "id": "g_pip_3_1",
+      "rolle": "pip",
+      "runde": 3,
+      "nr": 1,
+      "partner": "nadia",
+      "thema": "Meine Hoffnung",
+      "ziel": "Ich will wissen, wem die andere Person vertraut.",
+      "preisgabe": [],
+      "text": "Der Professor hat mich „meine Hoffnung“ genannt. Ich glaube, er hatte nur den Namen vergessen. Wem vertraust du hier noch?"
+    },
+    {
+      "id": "g_pip_3_2",
+      "rolle": "pip",
+      "runde": 3,
+      "nr": 2,
+      "partner": "clara",
+      "thema": "Bilder lügen nicht",
+      "ziel": "Ich will prüfen, ob die andere Person die Wahrheit sagt.",
+      "preisgabe": [],
+      "text": "Du zeichnest immer genau das, was da ist. Heute zeichnest du gar nicht. Was willst du nicht sehen?"
+    },
+    {
+      "id": "g_pip_3_3",
+      "rolle": "pip",
+      "runde": 3,
+      "nr": 3,
+      "partner": "harriet",
+      "thema": "Kein schönes Ende",
+      "ziel": "Ich will wissen, wen die andere Person im Verdacht hat.",
+      "preisgabe": [],
+      "text": "Gleich fällt ein Name, und ich mag hier wirklich jeden. Sogar das Kamel. Hast du schon einen im Kopf?"
+    },
+    {
+      "id": "g_harriet_3_1",
+      "rolle": "harriet",
+      "runde": 3,
+      "nr": 1,
+      "partner": "yusuf",
+      "thema": "Papier im Sand",
+      "ziel": "Ich will wissen, wo die anderen nach dem Sturm waren.",
+      "preisgabe": [
+        "beobachtung:b_harriet_danach"
+      ],
+      "text": "Nach dem Sturm hat Clara ihre Kartenröhren umgeräumt. Aus ihrem Zelt kam sie erst, als alle nach dem Professor suchten. Und wo waren die anderen?"
+    },
+    {
+      "id": "g_harriet_3_2",
+      "rolle": "harriet",
+      "runde": 3,
+      "nr": 2,
+      "partner": "clara",
+      "thema": "Eine Geschichte zu viel",
+      "ziel": "Ich will wissen, ob die andere Person mir noch vertraut.",
+      "preisgabe": [],
+      "text": "Zwanzig Jahre lang habe ich jede Geschichte aufgeschrieben, die ich kriegen konnte. Bei dir habe ich den Stift weggelegt. Soll ich ihn wieder nehmen?"
+    },
+    {
+      "id": "g_harriet_3_3",
+      "rolle": "harriet",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Die letzte Zeile",
+      "ziel": "Ich will wissen, ob der Kommissar noch Fragen hat.",
+      "preisgabe": [],
+      "text": "Ein guter Artikel braucht am Ende einen Namen. Ein schlechter braucht nur ein Ausrufezeichen. Was haben Sie?"
+    },
+    {
+      "id": "g_yusuf_3_1",
+      "rolle": "yusuf",
+      "runde": 3,
+      "nr": 1,
+      "partner": "pip",
+      "thema": "Zwei Kisten",
+      "ziel": "Ich will wissen, wer nach dem Sturm wo war.",
+      "preisgabe": [
+        "beobachtung:b_yusuf_danach"
+      ],
+      "text": "Nach dem Sturm haben Konrad und Idris Kisten ins Magazin getragen. Zwei Kisten, und beide blieben länger, als man dafür braucht. Hast du sie herauskommen sehen?"
+    },
+    {
+      "id": "g_yusuf_3_2",
+      "rolle": "yusuf",
+      "runde": 3,
+      "nr": 2,
+      "partner": "adelheid",
+      "thema": "Zehn Wörter",
+      "ziel": "Ich will wissen, wie die andere Person den Abend beschreibt.",
+      "preisgabe": [],
+      "text": "Morgen muss ich diesen Abend nach Kairo funken, in höchstens zehn Wörtern. Wie würdest du anfangen?"
+    },
+    {
+      "id": "g_yusuf_3_3",
+      "rolle": "yusuf",
+      "runde": 3,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Letzte Meldung",
+      "ziel": "Ich will wissen, ob der Kommissar das Funkbuch sehen will.",
+      "preisgabe": [],
+      "text": "In meinem Funkbuch steht jede Minute dieses Abends. Bei den Nächten blättern Sie bitte schnell weiter. Wollen Sie es sehen, bevor Sie jemanden anklagen?"
+    }
+  ]
+}

@@ -75,12 +75,9 @@ void main() {
       final st = stationen[i];
       await t.pump();
       expect(find.text(st.text!.titel), findsOneWidget, reason: st.id);
-      for (final p in st.text!.punkte) {
-        expect(find.text(p), findsOneWidget, reason: st.id);
-      }
-      // Solo: Der Text steht unter der Karte.
+      // Solo: Der Text steht unter der Karte, die Stichpunkte braucht dann niemand.
       expect(find.byKey(const ValueKey('rundgang-vorlesetext')), findsOneWidget);
-      expect(find.text('STATION ${i + 1} VON ${stationen.length}'), findsOneWidget);
+      expect(find.textContaining('Station ${i + 1} von ${stationen.length}'), findsOneWidget);
       expect([karte.aktuelleEbene, karte.lage.uhr], [st.ebene, st.zeit], reason: st.id);
       if (st.id == 'v_lieferung') {
         // Die Lieferung kommt durchs offene Einfahrtstor; Marek steht beim Lieferwagen.
@@ -106,6 +103,7 @@ void main() {
     final punkte = s.spiel.punkte, ende = s.ende.id, wertung = _wertung(s);
     await _zeige(t, s);
     expect(find.byType(AufloesungBildschirm), findsOneWidget);
+    await alleAufloesen(t);
     await t.ensureVisible(find.text(s.ui('ui.allgemein.weiter')));
     await t.tap(find.text(s.ui('ui.allgemein.weiter')));
     await t.pump();
@@ -120,7 +118,6 @@ void main() {
       final st = stationen[i];
       final text = st.textFuer(ende);
       expect(find.text(text.titel), findsOneWidget, reason: st.id);
-      expect(find.text(text.punkte.first), findsOneWidget, reason: st.id);
       // Ab dem Finale lesen alle: Der Vorlesetext steht offen.
       expect(find.byKey(const ValueKey('rundgang-vorlesetext')), findsOneWidget);
       expect([karte.aktuelleEbene, karte.lage.uhr], [st.ebene, st.zeit], reason: st.id);

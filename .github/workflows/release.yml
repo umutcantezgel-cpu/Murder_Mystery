@@ -245,7 +245,8 @@ jobs:
           while IFS= read -r zeile; do
             if [ -n "$zeile" ]; then args+=("$zeile"); fi
           done < <(bash tool/ci/dart_defines.sh)
-          flutter build ios "${args[@]}"
+          # Die Klangbibliothek lädt ihre fertigen Teile beim Bauen aus dem Netz: Reißt das ab, hilft ein zweiter Versuch.
+          flutter build ios "${args[@]}" || { sleep 20; flutter build ios "${args[@]}"; }
       - name: IPA verpacken
         run: |
           rm -rf out

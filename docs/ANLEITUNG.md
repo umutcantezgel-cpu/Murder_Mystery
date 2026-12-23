@@ -15,14 +15,15 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 6. [Der Ablauf eines Abends](#6-der-ablauf-eines-abends)
 7. [Enden und Belohnung](#7-enden-und-belohnung)
 8. [Karten, Deck und Erkunden](#8-karten-deck-und-erkunden)
-9. [Die fünf Akten](#9-die-fünf-akten)
+9. [Die acht Akten](#9-die-acht-akten)
 10. [Wenn etwas hakt](#10-wenn-etwas-hakt)
+11. [Musik, Klang und Stimmen](#11-musik-klang-und-stimmen)
 
 ---
 
 ## 1. Was Mordakte ist
 
-Mordakte ist ein Krimi-Abend für den Tisch und für unterwegs. Es gibt **eine Kampagne aus fünf Akten**.
+Mordakte ist ein Krimi-Abend für den Tisch und für unterwegs. Es gibt **eine Kampagne aus acht Akten**.
 Jede Akte ist ein eigener Fall mit eigenen Figuren. Alle Akten laufen nach **denselben Regeln**.
 
 - Eine Person ermittelt als Detektiv. Alle anderen spielen Gäste mit Rollen und Geheimnissen.
@@ -82,7 +83,23 @@ nicht und rätselt mit. Fehlt eine der Dateien im neuesten Release, liegt sie im
 
 Das Druckspiel, das **Kammerspiel** für 6 bis 20 Personen, erstellt die App: Detektei → **PDFs zum Ausdrucken**,
 ganz oben (Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPhone und im Browser speicherst oder
-teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**.
+teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
+gibt sie in jeder Akte.
+
+**Fall des Tages** heißt der Zettel auf dem Schreibtisch, unter **Neuer Abend**. Dahinter liegt ein kurzer Fall für
+eine Person und zwei Minuten: Lies die drei Aussagen und beschuldige, wer lügt. Beim ersten Irrtum gibt es einen
+Hinweis und einen zweiten Versuch. Mit **Fall weitergeben** schickst du den Fall ohne Lösung an andere. Unter **Die
+letzten Tage** holst du bis zu sechs verpasste Fälle nach.
+
+**Ideen für euren Abend** heißt ein Zettel auf der Seite jeder Akte. Dahinter stehen Vorschläge für Essen, Deko,
+Kleidung, Licht und Klang, eine schnelle Fassung für alle mit wenig Zeit und ein Zeitplan ab zwei Wochen vorher. Was
+erledigt ist, hakst du ab; die App merkt es sich je Akte auf diesem Gerät. Unten gibt es alles als PDF. Der Zettel
+verrät nichts über den Fall.
+
+Mit **Einladung schreiben** machst du eine Einladungskarte im Stil der Akte, vom Telegramm bis zur Fahrkarte. Trag
+Zeit, Ort und Kleidung ein, dann verschickst du sie mit **Karte als Bild** oder **Als Nachricht teilen**. Am Rechner
+heißt der zweite Knopf **Als Text kopieren**. Lässt du Zeit und Ort leer, bleiben auf der Karte Linien zum Ausfüllen
+von Hand.
 
 **Prüfen (optional):** Lade `SHA256SUMS.txt` in denselben Ordner und führe `sha256sum -c SHA256SUMS.txt` aus.
 
@@ -94,16 +111,24 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
 
 - **Neuer Abend**: Der Assistent führt dich zu einem Abend (Abschnitt 4).
 - **Beitreten**: Du trittst mit einem Raumcode dem Abend eines anderen Geräts bei (Abschnitt 5.3).
-- **Kampagne**: Die fünf Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
+- **Kampagne**: Die acht Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
 - **PDFs zum Ausdrucken**: Der Knopf steht ganz oben, gleich unter dem Schriftzug **MORDAKTE** und vor deinem
   Dienstausweis, also ohne Rollen im ersten Bildschirm. Er öffnet die **Druckmappe** des Schlosskellers mit dem
-  Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht auch unter der Mappe jeder Akte mit
-  Druckfassung (bisher nur der Schlosskeller) und unten auf der Seite der Akte. In der Druckmappe stellst du unter
+  Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht auch unter der Mappe des
+  Schlosskellers und unten auf der Seite jeder Akte. In der Druckmappe des Schlosskellers stellst du unter
   **Personen am Tisch** die Zahl ein (Rollen, Detektiv und Erzähler zusammen) und unter **Wer ermittelt?**
   **Detektiv** oder **Detektivin**. Einen Fall wählst du nicht, das Kammerspiel hat einen festen Fall. Dann tippst du
   unten auf **Druckmappe vorbereiten**. Die Tafel **Kammerspiel** bietet **Alles in einer Datei**, einen Knopf je
   Teil und unter **Rollenhefte einzeln senden** je Rolle **Senden an …**. Eine Erzählerakte gibt es dort nicht
   (Abschnitt 5.4). Dabei entsteht kein Abend.
+
+  Die **anderen sieben Akten** haben ihre Druckmappe auf der Seite der Akte. Dort gibt es kein Kammerspiel, sondern
+  den Abend der App auf Papier, für 6 bis 10 Personen, im Gewölbe bis 22. Du stellst Personen und Ermittler ein,
+  darunter stehen gleich die Dateien. Der **Fall-Code** bestimmt, wer es war. Die App merkt ihn sich je Akte, damit ein
+  nachgedrucktes Heft zu den anderen passt. **Neuen Fall ziehen** mischt für den nächsten Abend neu, dann druckst du
+  alle Teile noch einmal. Das Gewölbe hat eine feste Lösung und darum diesen Knopf nicht. Das **Spielleitungsheft**
+  erklärt Vorbereitung und Ablauf und verrät die Lösung nicht.
+
   Jede Datei entsteht erst beim Tipp, das dauert einen Moment. Danach hängt es vom Gerät ab:
   - *Android-App:* Du tippst ein zweites Mal. **Herunterladen** öffnet den Speichern-Dialog des Systems: Ort wählen
     (meist „Downloads“), dann speichern; die App meldet „Gespeichert: …“. **Teilen** öffnet wie bisher das Teilen des
@@ -116,7 +141,8 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
   Der zweite Tipp gilt in der Android-App und im Browser für jede Datei, auch bei **Rollenhefte einzeln senden**.
   Details: [Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md).
 - **Sammlung**: Deine Karten. Dazu gehört das **Deck** (Abschnitt 8).
-- **Profil**: Name, Rang, Erfahrung und deine Dienstakte.
+- **Profil**: Name, Rang, Erfahrung und deine Dienstakte. Dort stellst du auch die **Sprache** um (Deutsch oder
+  English). Beim ersten Start nimmt das Spiel die Sprache des Geräts, bei anderen Sprachen Englisch.
 
 Hast du noch einen Platz in einem Online-Abend, erscheint oben ein Banner **„Zurück in Raum …“** oder
 **„Zurück zum Abend …“**. Das ist der Weg zurück nach einem Abbruch (Abschnitt 10).
@@ -141,17 +167,17 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
      keinen Erzähler-Platz; dort ermittelst du am Gastgeber-Gerät.
    - *Der Fall*: **Zufall** oder **Code eingeben**. Mit demselben fünfstelligen Fall-Code spielt ihr denselben
      Fall noch einmal.
-   - *Wie spielt ihr?* (Schlosskeller, nur bei „Ein Gerät reihum“): **Am Bildschirm** oder **Zum Drucken**.
-     **Zum Drucken** führt zur Druckmappe (Abschnitt 3). Das Druckspiel, das Kammerspiel für 6 bis 20 Personen, läuft
-     ganz auf Papier; die App erstellt nur die PDFs und begleitet den Abend nicht
-     ([Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md)). Wählst du **Zum Drucken**, verschwinden alle anderen
+   - *Wie spielt ihr?* (nur bei „Ein Gerät reihum“): **Am Bildschirm** oder **Zum Drucken**.
+     **Zum Drucken** führt zur Druckmappe der Akte (Abschnitt 3). Das Druckspiel läuft ganz auf Papier, im
+     Schlosskeller als Kammerspiel für 6 bis 20 Personen ([Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md)); die App
+     erstellt nur die PDFs und begleitet den Abend nicht. Wählst du **Zum Drucken**, verschwinden alle anderen
      Einstellungen: Personen und Detektiv stellst du in der Druckmappe ein. Dieselbe Druckmappe öffnet **PDFs zum
-     Ausdrucken** ganz oben in der Detektei.
+     Ausdrucken** auf der Seite der Akte.
    - *Länge des Abends* (Schlosskeller): **Kurzer Abend** oder **Langer Abend**. Der lange Abend ist ein
      Streifzug durch Schloss, Hof und Garten, mit Vorspiel am Anfang und Morgen am Ende.
-   - *Einstimmung* (Schlosskeller): der Schalter **Vorgeschichte und Vorstellung**. Er ist anfangs an. Dann
-     liest der Erzähler vor dem Auftakt eine kurze Vorgeschichte und stellt jede Figur vor (Abschnitt 6). Darunter
-     steht, wie lange das dauert: etwa 7 Minuten bis 8 Rollen, 9 Minuten bis 14 Rollen, 11 Minuten bei mehr.
+   - *Einstimmung*: der Schalter **Vorgeschichte und Vorstellung**. Er ist anfangs an. Dann liest der Erzähler vor dem Auftakt eine kurze Vorgeschichte und stellt
+     jede Figur vor (Abschnitt 6). Darunter steht, wie lange das dauert: etwa 7 Minuten bis 8 Rollen, 9 Minuten bis
+     14 Rollen, 11 Minuten bei mehr.
    - *Dein Moment* (Schlosskeller): der Schalter **Heimliche Züge in jeder Runde**. Er ist anfangs an. Dann zieht
      jede Rolle in jeder Runde geheim einen Zug (Abschnitt 6). Ist er aus, spielt ihr die Gruppenwahl wie bisher.
    - *Rundendauer*: 20, 30, 45 oder 60 Minuten. Im Schlosskeller sind es beim kurzen Abend 10, 15 oder 20 Minuten,
@@ -159,8 +185,13 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
    - *Zeitschätzung* (Schlosskeller, nicht solo): Unter der Rundendauer steht **Ganzer Abend: ca. … Min.**,
      neben jeder Länge des Abends ebenso. Ist die Einstimmung an, rechnet die Schätzung sie mit. Beispiel: kurzer
      Abend mit 15 Minuten und 12 Rollen, ohne Einstimmung ca. 100 Minuten, mit Einstimmung ca. 110.
-   - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus. Gibt es auf dem Gerät keine
-     deutsche Stimme, bleibt der Text auf dem Bildschirm.
+   - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus, bei „Solo mit Bots“ anfangs an.
+     Mit *Stimme probieren* hörst du sie kurz und stellst die Lautstärke ein, bevor es losgeht. In den Runden sagt
+     sie an, wenn noch fünf Minuten bleiben, wenn die letzte läuft und wenn die Zeit um ist. Erzählt sie von
+     Donner, Telefon oder einer zufallenden Tür, hört ihr das Geräusch an dieser Stelle.
+     Solo sprechen auch die Verdächtigen ihre Aussagen, im Schlosskeller ihre Antworten auf deine Fragen, und in
+     den Gesprächen auf der Karte wechseln sich Erzähler und Figur ab. Fehlt zu einem Text die Aufnahme, liest die deutsche Stimme des Geräts. Gibt es
+     auch die nicht, bleibt der Text auf dem Bildschirm.
 4. **Start.** Eine Zusammenfassung zeigt Akte, Spielweise, Personen und Rundendauer, im Schlosskeller auch Länge,
    Einstimmung und „Dein Moment“. Darunter siehst du dein **Deck** für diesen Abend. Mit **Deck ändern** passt du
    es an. Dann tippst du auf **Abend beginnen** (bei „Jeder am eigenen Gerät“ auf **Raum öffnen**).
@@ -326,7 +357,9 @@ eigene Rolle und keine Stimme. Sie verfolgen den öffentlichen Verlauf mit.
 - **Alle Geräte brauchen dieselbe App-Version.** Seit „Dein Moment“ gilt eine neue Fassung des Online-Protokolls.
   Ältere Apps kommen nicht in den Raum („Diese App-Version passt nicht zum Raum“).
 
-### 5.4 Einstimmung und Erzählerakte (Schlosskeller)
+### 5.4 Einstimmung und Erzählerakte
+
+Die Einstimmung gibt es in jeder Akte, die Erzählerakte nur im Schlosskeller.
 
 **Wer die Einstimmung liest.** Vorgeschichte und Vorstellung liest, wer auch sonst vorliest.
 
@@ -376,13 +409,23 @@ auch die Geheimnisse nicht vorab kennen. Mehr dazu in [Druckspiel Schlosskeller]
 ## 6. Der Ablauf eines Abends
 
 Die Abschnitte kommen in dieser Reihenfolge: **Rollen → Einstimmung → Vorspiel → Intro → drei Runden →
-Anklage → Finale → Auflösung → Ende → Belohnung.** Die Einstimmung gibt es nur im Schlosskeller mit dem Schalter
-„Vorgeschichte und Vorstellung“, das Vorspiel nur im langen Abend.
+Anklage → Finale → Auflösung → Ende → Belohnung.** Die Einstimmung gibt es in jeder Akte,
+mit dem Schalter „Vorgeschichte und Vorstellung“, das Vorspiel nur im langen Abend.
+
+**Hinweise für Neulinge.** Beim ersten Abend liegt an den wichtigen Stellen ein kleiner Zettel. Er erklärt, was dort zum
+ersten Mal vorkommt: Gespräche, Fragen, Entscheidung auf der Karte, Würfel, Gruppenwahl, Resümee und Anklage. Er
+hält nichts auf. **Verstanden** räumt ihn weg, sonst verschwindet er mit dem Abschnitt. Nach dem ersten Abend
+kommen keine Zettel mehr. Spielen neue Leute mit, schaltest du sie beim Einrichten unter **Zum ersten Mal
+dabei?** wieder ein.
+
+Wer am eigenen Handy mitspielt, bekommt eigene Zettel: zur Rolle, zu den Gesprächen, zur Spurensuche, zur Gruppenwahl
+und zur Anklage. Wer ermittelt oder vorliest, findet dort andere als die übrigen Gäste. Vor der Anklage steht auf jedem
+Handy noch einmal, was bisher gefunden wurde.
 
 **Einstimmung.** Sie kommt nach dem Rollenlesen, vor allem anderen.
 
-- **Vorgeschichte:** sieben kurze Teile, zusammen etwa fünf Minuten. Sie erzählen vom Schloss, von Herrn Schneider,
-  wie die Clique entstand und wie es zu diesem Abend kam. Alles spielt *vor* dem Abend und verrät nichts über den
+- **Vorgeschichte:** sieben kurze Teile, zusammen etwa fünf Minuten. Im Schlosskeller erzählen sie vom Schloss, von
+  Herrn Schneider, wie die Clique entstand und wie es zu diesem Abend kam. Alles spielt *vor* dem Abend und verrät nichts über den
   Fall. Oben steht der Kapitelzähler, etwa „Vorgeschichte · 3 von 7“, mit einem Titel. Der Titel wird nicht
   vorgelesen.
 - **Vorstellung:** Danach stellt der Erzähler jede Figur am Tisch vor, in der Reihenfolge der Rollen. Wer genannt
@@ -409,7 +452,8 @@ Jede Runde hat fünf Schritte. Mit „Dein Moment“ läuft sie etwas anders (n�
 2. **Ermittlung auf der Karte.** Der Detektiv trifft pro Runde **drei Entscheidungen**, insgesamt neun.
 3. **Gruppenwahl.** Jede Rolle wählt geheim. Der Detektiv wählt nicht mit.
 4. **Bonus-Hinweis.** Die Runde flüstert dem Detektiv etwas zu. Ob der Hinweis stimmt, sagt niemand.
-5. **Zwischenresümee.** Es zeigt das Gruppenergebnis, den Stand der Verdächtigen und die Lage.
+5. **Zwischenresümee.** Es zeigt das Gruppenergebnis, den Stand der Verdächtigen und die Lage. Wer selbst kombiniert
+   (siehe **Der Ermittlungsbogen**), bekommt nur das Gruppenergebnis.
 
 ### Eine Entscheidung treffen
 
@@ -432,6 +476,22 @@ Jede Runde hat fünf Schritte. Mit „Dein Moment“ läuft sie etwas anders (n�
 
 Der Würfel steuert nur, *wie schnell* du an einen Fund kommst und wie viel Nachtzeit das kostet. Er ändert nie
 einen Fakt, nie die Punkte und nie, ob der Fall lösbar ist.
+
+### Der Ermittlungsbogen
+
+Der **Ermittlungsbogen** liegt im Notizbuch, im Zwischenresümee und bei der Anklage bereit, wie sein Vorbild auf
+Papier: oben die vier Verdächtigen, darunter je Art von Fund eine Zeile und die Regel, wer ausscheidet. Ein Tipp auf einen
+Namen streicht die Person durch, ein zweiter nimmt sie wieder auf. Der Bogen sagt nie, ob ihr richtig liegt, und zählt
+nicht für die Wertung.
+
+Beim Einrichten wählt ihr unter **Wer zieht die Schlüsse?**:
+
+- **Das Resümee hilft** (Vorgabe): Nach jeder Runde steht im Resümee, wer noch verdächtig ist. Die Kreuze auf dem
+  Bogen setzt die App aus euren Funden.
+- **Wir kombinieren selbst:** Das Resümee nennt niemanden, und der Bogen beginnt leer. Ihr kreuzt selbst an, was zu wem
+  passt. Das ist die schwerere Spielweise für alle, die gern knobeln.
+
+Im Online-Abend liegt der Bogen auf dem Gerät, das ermittelt. Beim Spiel auf Papier ist er immer dabei.
 
 ### Erkunden (Abstecher)
 
@@ -543,7 +603,8 @@ Randnotiz, die noch fehlt, etwa nach einem Umweg.
 
 ### Anklage, Finale, Auflösung
 
-- **Anklage.** Der Detektiv klagt eine der vier Verdächtigen an. Das ist endgültig.
+- **Anklage.** Der Detektiv klagt eine der vier Verdächtigen an. Das ist endgültig. Vorher könnt ihr noch einmal im
+  **Notizbuch** und auf dem **Ermittlungsbogen** nachschlagen.
 - **Finale.** Eine Rückblende spielt die Nacht nach. Danach liest der Erzähler den Schluss. Mit „Dein Moment“
   liest er vorher einen Satz zum Tischbonus, wenn es einen gibt (Abschnitt 7).
 - **Auflösung.** Zu jeder Rolle steht, was sie wirklich getan hat. Mit „Dein Moment“ kommt mehr dazu
@@ -599,6 +660,22 @@ Nach dem Ende kommt die **Belohnung**. Tippe die Karten an, um sie umzudrehen. D
   eigene Geräte sammelbar),
 - **Erfahrungspunkte** für den Rang.
 
+Stimmte die Anklage, liegt darunter das **Nachspiel** dieses Täters: ein Brief, eine Zeitungsmeldung oder ein
+Aushang, der erzählt, wie es weiterging. Nach einer falschen Anklage bleibt der Umschlag zu.
+
+### Vier Wahrheiten
+
+Sieben Akten haben je vier mögliche Täter, das Gewölbe hat einen. Auf der Seite jeder Akte liegt je Täter ein
+**Umschlag**:
+
+- **offen**, mit Foto und Name: Diesen Täter habt ihr schon richtig angeklagt. Ein Tipp legt das Nachspiel hin.
+- **Entwischt**: Er war schon einmal dran, aber die Anklage traf jemand anderen.
+- **Versiegelt**: Ihn hattet ihr noch nicht. Wer es ist, verrät die Akte nicht.
+
+Mit dem Fall-Code **Zufall** bringt ein neuer Abend meistens jemanden, den dieses Gerät noch nicht hatte. Sicher ist
+das nie, auch gelöste Täter kommen wieder vor. So lässt sich der letzte nicht abzählen. Ein eingegebener Fall-Code
+gilt immer genau so. Online zählt für den Zufall das Gerät, das den Raum öffnet.
+
 Hast du eine Karte schon, wird sie ein weiteres Exemplar. Jeder Abend wird nur **einmal** verbucht.
 Jedes Gerät rechnet seine Belohnung selbst aus, in jeder Spielweise nach derselben Regel. Gäste bekommen die
 Karten ihrer eigenen Rolle.
@@ -648,7 +725,7 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 
 ---
 
-## 9. Die fünf Akten
+## 9. Die acht Akten
 
 | Akte | Ton | Rollen | Täter |
 | --- | --- | --- | --- |
@@ -657,13 +734,18 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
 | **Ravensmoor** · Ein Gewitter. Ein Herrenhaus. Ein Toter, der zu viele Geheimnisse kannte. | Noir | 4 bis 8 | vier Pfade |
 | **Nachtexpress 1931** · Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann. | Noir | 4 bis 8 | vier Pfade |
 | **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | vier Pfade |
+| **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | vier Pfade |
+| **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | vier Pfade |
+| **Das rote Siegel** · Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor. | Abenteuer | 4 bis 8 | vier Pfade |
 
 - Im Schlosskeller ermittelt der **Detektiv** oder die **Detektivin**; den Namen trägst du in der Einrichtung ein.
   Im Gewölbe heißt die ermittelnde Person weiter **Geburtstagskind**. In den Noir-Akten ermittelt der
-  **Inspektor** oder die **Inspektorin**. So heißt auch der Platz in Lobby, Tisch und „Wer macht was?“.
+  **Inspektor** oder die **Inspektorin**, in Sendeschluss 1961, im Abendfrieden und im roten Siegel der **Kommissar** oder die
+  **Kommissarin**. So heißt auch der Platz in Lobby, Tisch und „Wer macht was?“.
 - Bei der Rollenzahl zählen die Rollen ohne den Detektiv. Alle weiteren Figuren der Akte spielt das Spiel als Gäste ohne Spieler.
-- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die drei anderen je 6).
-- Den Schlosskeller gibt es auch als **Druckspiel** auf Papier, das **Kammerspiel** für 6 bis 20 Personen mit festem
+- Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die sechs anderen je 6).
+- Jede Akte lässt sich auch ganz auf Papier spielen (**PDFs zum Ausdrucken** auf der Seite der Akte, Abschnitt 3).
+- Der Schlosskeller hat dafür ein eigenes **Druckspiel**, das **Kammerspiel** für 6 bis 20 Personen mit festem
   Fall: **PDFs zum Ausdrucken** ganz oben in der Detektei, unter seiner Mappe oder auf der Seite der Akte öffnet die
   **Druckmappe** (Abschnitt 3, dort auch Herunterladen und Teilen je Gerät; siehe
   [Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md)).
@@ -704,8 +786,8 @@ Der Abend setzt sich fort. Lass den Bildschirm des Gastgebers während des Abend
 **„Keine Antwort vom Gastgeber. Versuche es noch einmal.“** Die Verbindung hakt kurz. Tippe noch einmal.
 
 **Ein Abend am Tisch ist weg.** Solo- und Reihum-Abende liegen nach jedem Schritt auf dem Gerät. Nach dem Neuladen
-oder Schließen steht in der Detektei **Abend fortsetzen**. Ist der Stand weg, bringt euch der Fall-Code zum selben
-Fall zurück. Ein Stand aus der App-Version vor „Dein Moment“ läuft ohne diese Züge weiter.
+geht es von selbst weiter. Nach dem Schließen steht in der Detektei **Abend fortsetzen**, ebenso im Menü, das ein langer
+Druck auf das App-Symbol öffnet. Ist der Stand weg, bringt euch der Fall-Code zum selben Fall zurück. Ein Stand aus der App-Version vor „Dein Moment“ läuft ohne diese Züge weiter.
 
 **Android will die APK nicht installieren.** Erlaube die Installation aus dieser Quelle. Ersetzt sie eine ältere,
 debug-signierte APK, deinstalliere die alte einmal.
@@ -713,5 +795,43 @@ debug-signierte APK, deinstalliere die alte einmal.
 **Die iOS-App startet nach einer Woche nicht mehr.** Das ist die Grenze einer kostenlosen Apple-ID.
 Signiere die IPA mit AltStore oder Sideloadly neu.
 
-**Keine Stimme.** Gibt es auf dem Gerät keine deutsche Stimme, steht der Text trotzdem auf dem Bildschirm.
+**Keine Stimme.** Ist im Profil unter „Ton“ der Regler **Erzähler** auf null, bleibt es still. Der Text steht
+immer auch auf dem Bildschirm.
 Mit **Noch einmal vorlesen** liest der Erzähler erneut.
+
+---
+
+## 11. Musik, Klang und Stimmen
+
+Jede Akte hat eigene Musik, dazu Regen, Kaminfeuer oder Zuggeräusche. Alles liegt in der App, du brauchst dafür kein
+Netz.
+
+- **Am Tisch:** Es klingt nur das Gerät, das den Abend führt. Dreh es laut oder verbinde es mit einem Lautsprecher.
+  Die Musik wird von Runde zu Runde gespannter und verrät nie, wer es war.
+- **Aus der Ferne:** Trefft ihr euch per Telefon oder Video, tippst du als Gast unten auf **Musik hier abspielen**.
+  Dann begleitet die Musik den Abend auch auf deinem Gerät.
+- **Vorlesen:** Eine Erzählerstimme liest alle Erzähltexte. Allein gespielt antworten die Verdächtigen mit eigener
+  Stimme, wenn du bei einer Aussage auf **Aussage anhören** tippst. Auf dem iPhone ist das Vorlesen am Tisch auch bei
+  stumm geschaltetem Telefon zu hören.
+- **Kostprobe:** Auf dem Deckblatt jeder Akte spielt **Kostprobe anhören** ein kurzes Hörspiel. Es verrät keine Spur.
+- **Gäste einladen:** Auf dem Deckblatt jeder Akte liegt eine gesprochene Einladung. Hör sie an und verschick sie als
+  Hörnachricht. Wann und wo ihr euch trefft, schreibst du dazu.
+- **Auf der Karte:** Kamin, Standuhr, Fernseher und andere Dinge klingen umso lauter, je näher du ihnen kommst.
+- **Finale im Schlosskeller:** Die Rückblende läuft mit Ton. Eine Uhr tickt immer lauter, bis es knallt.
+- **Plattenkiste:** Jede gespielte Akte legt ihre Musik ins Profil. Tippe eine Platte an, dann läuft sie in der
+  Detektei.
+- **Lautstärke:** Im Profil unter **Ton** stellst du Musik, Erzähler, Geräusche und Atmosphäre einzeln ein. Der
+  Schalter daneben macht alles still. Dann läuft auch deine eigene Musik aus einer anderen App weiter.
+- **Geräusche als Text:** Hörst du schlecht oder spielst ohne Ton, schalte unter **Ton** die Zeile **Geräusche als
+  Text zeigen** ein. Dann steht unten im Bild, wenn es klopft oder die Turmuhr schlägt.
+
+### Klangpult für den Abend auf Papier
+
+Das Kammerspiel läuft auf Papier, die App kann aber den Ton dazu liefern. Öffne die **Druckmappe** und tippe auf
+**Klangpult öffnen**. Leg das Gerät laut gedreht auf den Tisch.
+
+- Tippe den Schritt an, bei dem ihr gerade seid. Die Musik passt sich an. In den drei Runden liegt eine Uhr mit
+  30 Minuten bereit. Der Erzähler sagt an, wie viel Zeit bleibt; mit **Restzeit ansagen** stellst du das ab.
+- Mit **Vorlesen** übernimmt die App den Text aus dem Erzählerheft. Den Tat-Moment spielt sie als kleines Hörspiel.
+- Zwölf **Geräusche** liegen als Knöpfe bereit, zum Beispiel Donner, Klopfen und Schritte im Stock darüber.
+- Die Auflösung liest die App nicht vor. Sie bleibt beim Erzähler.

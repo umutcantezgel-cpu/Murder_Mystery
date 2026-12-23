@@ -1,0 +1,52 @@
+{
+  "schluss": {
+    "de": "Das ist eine Einladung zu einem Krimiabend. Wann und wo, sagt dir, wer sie geschickt hat.",
+    "en": "This is an invitation to a murder mystery night. Whoever sent it will tell you when and where."
+  },
+  "schlosskeller": {
+    "klang": ["turmglocke"],
+    "de": "Guten Abend. Im Keller unter dem alten Schlossturm ist für dich gedeckt. Es gibt warmes Essen, Kerzenlicht und um Mitternacht eine Torte. Die Mauern sind dick, dort unten hat kein Handy Empfang. Komm trotzdem. Und merk dir gut, wer neben dir sitzt, bevor das Licht ausgeht.",
+    "en": "Good evening. A place has been laid for you in the cellar beneath the old castle tower. There will be warm food, candlelight, and a cake at midnight. The walls are thick, and no phone has a signal down there. Come anyway. And take a good look at who is sitting beside you before the lights go out."
+  },
+  "gewoelbe": {
+    "klang": ["tuer2"],
+    "de": "Guten Abend. Auf Burg Schartenfels brennt der Kamin, und der Punsch wird warm. Draußen liegt Eisnebel, drinnen quietscht eine Eisentür wie eine Katze. Du stehst auf der Gästeliste. Zieh etwas Warmes an. Und wenn es knallt, bleib, wo du bist. Man wird dich danach fragen.",
+    "en": "Good evening. The fire is lit at Schartenfels Castle, and the punch is getting warm. Outside there is freezing fog. Inside, an iron door squeals like a cat. You are on the guest list. Wear something warm. And if you hear a bang, stay where you are. You will be asked about it afterwards."
+  },
+  "ravensmoor": {
+    "klang": ["klopfen1"],
+    "spricht": "butler",
+    "de": "Lord Edmund Ravensmoor bittet zum Dinner. Heute Nacht will er sein Testament ändern, und er möchte, dass du dabei bist. Nimm die Kutsche, solange die Brücke noch steht. Das Wasser im Moor steigt, und ein Gewitter zieht auf. Abendgarderobe ist erwünscht. Ein gutes Alibi auch.",
+    "en": "Lord Edmund Ravensmoor requests the pleasure of your company at dinner. Tonight he means to change his will, and he would like you to be there. Take the carriage while the bridge still stands. The water on the moor is rising, and a storm is on its way. Evening dress, if you please. And do bring a good alibi."
+  },
+  "nachtexpress": {
+    "klang": ["musik/fern_pfiff1"],
+    "spricht": "conductor",
+    "de": "Meine Damen und Herren, der Nachtexpress von Wien nach Paris steht bereit. Dein Abteil ist reserviert. In den Alpen hat es geschneit, wir rechnen mit Verspätung. Schließ nachts deine Tür ab. Und falls du jemanden im Gang siehst, merk dir die Uhrzeit.",
+    "en": "Ladies and gentlemen, the night express from Vienna to Paris is ready to depart. Your compartment is reserved. There has been snow in the Alps, so we expect a delay. Lock your door at night. And should you see anybody in the corridor, make a note of the time."
+  },
+  "blue_palm": {
+    "klang": ["telefon", "1.4"],
+    "spricht": "toby",
+    "de": "Blue Palm Motel, guten Abend. Dein Zimmer ist fertig, der Pool ist leider geschlossen. Da draußen kommt ein Hurrikan auf uns zu, und die Brücke machen sie bald dicht. Fahr also los, bevor dich der Regen einholt. Ach, und noch etwas. Frag hier niemanden nach dem schwarzen Notizbuch.",
+    "en": "Blue Palm Motel, good evening. Your room is ready. The pool is closed, sorry. There is a hurricane coming our way, and they will be shutting the bridge soon. So get going before the rain catches up with you. Oh, and one more thing. Don't ask anyone here about the black notebook."
+  },
+  "sendeschluss": {
+    "klang": ["licht", "0.6"],
+    "spricht": "marlies",
+    "de": "Guten Abend, meine Damen und Herren. Am Mittwoch senden wir live, und du bist im Studio dabei. Das ganze Land sieht zu. Um neun Uhr gehen nach Drehbuch alle Scheinwerfer aus, genau eine Minute lang. Was in dieser Minute passiert, steht nicht im Drehbuch. Sei bitte pünktlich.",
+    "en": "Good evening, ladies and gentlemen. On Wednesday we are broadcasting live, and you will be in the studio. The whole country will be watching. At nine o'clock, the script says, every light goes out for exactly one minute. What happens in that minute is not in the script. Please be on time."
+  },
+  "abendfrieden": {
+    "klang": ["musik/fern_windspiel1"],
+    "spricht": "swantje",
+    "de": "Liebe Gartenfreunde! Der Kleingartenverein Abendfrieden lädt zum Sommerfest. Es gibt bunte Lampions und neun Zucchinikuchen. Punkt zehn beginnt die Ruheprobe, so steht es in Paragraf sieben. Zehn Minuten lang bleibt jeder auf seinem Platz. Wer sich bewegt, macht sich verdächtig. Wir freuen uns auf dich.",
+    "en": "Dear fellow gardeners. Evenrest Gardens invites you to its summer party. There will be colourful lanterns, and nine courgette cakes. At ten o'clock sharp the silence drill begins, just as rule seven says. For ten minutes everyone stays in their place. Anyone who moves becomes a suspect. We look forward to seeing you."
+  },
+  "siegel": {
+    "klang": ["tippen1", "tippen3", "tippen2"],
+    "spricht": "yusuf",
+    "de": "Telegramm aus der ägyptischen Wüste. Tür gefunden, Stopp. Rotes Siegel unversehrt, Stopp. Dahinter war seit dreitausend Jahren niemand. Morgen früh wird sie geöffnet. Komm sofort, und erzähl niemandem davon. Pack ein Halstuch ein. Der Sand kommt schnell. Stopp.",
+    "en": "Telegram from the Egyptian desert. Door found, stop. Red seal unbroken, stop. Nobody has been behind it for three thousand years. It will be opened tomorrow morning. Come at once, and tell nobody. Bring a scarf. The sand comes fast. Stop."
+  }
+}

@@ -141,6 +141,12 @@ Future<void> _tippeUndWarte(WidgetTester t, Finder knopf, bool Function() fertig
 
 const _teile = ['spielleitung', 'detektivbogen', 'rollenhefte', 'fassungen', 'stimmkarten', 'indizkarten', 'umschlaege', 'aufloesung'];
 
+/// Steht [a] vor [b]: links daneben oder, wenn beide nicht in eine Zeile passen, darüber?
+bool _vorn(WidgetTester t, Finder a, Finder b) {
+  final x = t.getRect(a), y = t.getRect(b);
+  return x.bottom <= y.top || (x.right <= y.left && x.top < y.bottom);
+}
+
 void main() {
   testWidgets('ohne Druck und ohne Druckspiel-Akte gibt es keine Druckfassung', (t) async {
     final s = _sitzung(druck: false);
@@ -177,6 +183,7 @@ void main() {
     expect(geteilt, hasLength(1));
     final p = geteilt.single;
     expect(p.fileNameOverrides, ['90-aufloesung-versiegelt.pdf']);
+    expect(p.title, '90-aufloesung-versiegelt.pdf', reason: 'Überschrift im Teilen-Fenster des iPhones');
     expect(p.files!.single.mimeType, 'application/pdf');
     final bytes = await t.runAsync(() => p.files!.single.readAsBytes());
     expect(String.fromCharCodes(bytes!.take(5)), '%PDF-');
@@ -221,7 +228,7 @@ void main() {
     expect(browser.angeboten, isEmpty);
     expect(laden, findsOneWidget);
     expect(teilen, findsOneWidget);
-    expect(t.getTopLeft(laden).dx, lessThan(t.getTopLeft(teilen).dx));
+    expect(_vorn(t, laden, teilen), isTrue, reason: 'Herunterladen steht vorn');
 
     await t.tap(teilen);
     await t.pump();
@@ -263,7 +270,7 @@ void main() {
     expect(android.angeboten, isEmpty);
     expect(laden, findsOneWidget);
     expect(teilen, findsOneWidget);
-    expect(t.getTopLeft(laden).dx, lessThan(t.getTopLeft(teilen).dx));
+    expect(_vorn(t, laden, teilen), isTrue, reason: 'Herunterladen steht vorn');
 
     await t.tap(laden);
     await t.pump();

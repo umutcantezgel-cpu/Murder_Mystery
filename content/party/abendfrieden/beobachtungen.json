@@ -1,0 +1,709 @@
+{
+  "settingId": "abendfrieden",
+  "hinweis": "Beobachtungen der Zeugen. Jede gehört zur Zeitleiste des Abends (beleg). Kanal: pflichtgespraech = darf am Tisch erzählt werden (nur pfadneutral, Regel P-1); verborgen = steht im Dossier unter „Was ich verberge“ und erreicht den Kommissar nur über eine Entscheidung oder den Bonus-Hinweis; erzaehler = kommt über den Erzähler. Ein Trenner unterscheidet den Pfad einer Kernperson; jede hat genau einen Zeugen. Im Pfad hannes fehlt Rüdiger in der Ruheprobe aus einem harmlosen Grund: Nasse Haare und Kernseife verraten, wo er wirklich war.",
+  "beobachtungen": [
+    {
+      "id": "b_detektiv_ruhe",
+      "wer": "detective",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "erzaehler",
+      "text": "Du weißt: Um zehn Uhr abends begann die Ruheprobe, zehn Minuten Stille für alle. Danach sollte Halm die Glocke läuten. Da war er schon tot.",
+      "beleg": {
+        "zeitleiste": [
+          "z_ruhe",
+          "z_glocke"
+        ]
+      }
+    },
+    {
+      "id": "b_tarek_matte",
+      "wer": "tarek",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor zehn legte sich Rüdiger in seine Hängematte. Tarek saß gleich daneben bei seinen Bienenkästen.",
+      "duText": "Kurz vor zehn legte sich Rüdiger in seine Hängematte. Du hast gleich daneben bei deinen Bienenkästen gesessen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_matte"
+        ]
+      }
+    },
+    {
+      "id": "b_tarek_vorhang",
+      "wer": "tarek",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "An Rüdigers Laube hängen seit zwei Jahren dicke Vorhänge. Früher stand dort immer die Tür offen.",
+      "duText": "An Rüdigers Laube hast du dicke Vorhänge bemerkt, seit zwei Jahren. Früher stand dort immer die Tür offen.",
+      "beleg": {
+        "gegenstand": [
+          "kleiderschrank_ruediger"
+        ]
+      }
+    },
+    {
+      "id": "b_tarek_ruhe_frueh",
+      "wer": "tarek",
+      "pfade": [
+        "gisela",
+        "jutta"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe schlief Rüdiger in der Hängematte. Er schnarchte leise, genau im Ton der Bienen.",
+      "duText": "In der Ruheprobe hast du Rüdiger in der Hängematte schlafen sehen. Er schnarchte leise, genau im Ton der Bienen.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "ruediger",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "22:00:00",
+            "bis": "22:10:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "ruediger"
+      ],
+      "trenner": "ruediger",
+      "grundVerborgen": "Rüdiger hat ihm die ersten Bienenkästen gebaut. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_tarek_ruhe_spaet",
+      "wer": "tarek",
+      "pfade": [
+        "ruediger"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe war Rüdigers Hängematte leer. Er kam kurz vor dem Ende zurück. An seinem Hut fehlte eine der bunten Angelfliegen.",
+      "duText": "In der Ruheprobe hast du Rüdigers Hängematte leer gesehen. Er kam kurz vor dem Ende zurück. An seinem Hut fehlte eine der bunten Angelfliegen.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "ruediger",
+            "von": "22:03:00",
+            "bis": "22:07:00"
+          }
+        ]
+      },
+      "belastet": [
+        "ruediger"
+      ],
+      "trenner": "ruediger",
+      "grundVerborgen": "Rüdiger hat ihm die ersten Bienenkästen gebaut. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_tarek_ruhe_seife",
+      "wer": "tarek",
+      "pfade": [
+        "hannes"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe war Rüdigers Hängematte leer. Er kam kurz vor dem Ende zurück. Seine Haare waren nass, und er roch nach der Kernseife aus dem Waschhaus.",
+      "duText": "In der Ruheprobe hast du Rüdigers Hängematte leer gesehen. Er kam kurz vor dem Ende zurück. Seine Haare waren nass, und er roch nach der Kernseife aus dem Waschhaus.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "ruediger",
+            "von": "22:03:00",
+            "bis": "22:07:00"
+          }
+        ]
+      },
+      "belastet": [
+        "ruediger"
+      ],
+      "trenner": "ruediger",
+      "grundVerborgen": "Rüdiger hat ihm die ersten Bienenkästen gebaut. Er will ihn nicht verraten."
+    },
+    {
+      "id": "b_tarek_wohnen",
+      "wer": "tarek",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Rüdiger wohnt das ganze Jahr in seiner Laube. Dafür zählt er nie laut nach, wie viele Bienenvölker Tarek hat.",
+      "duText": "Rüdiger wohnt das ganze Jahr in seiner Laube. Dafür zählt er nie laut nach, wie viele Bienenvölker du hast.",
+      "beleg": {
+        "gegenstand": [
+          "kleiderschrank_ruediger"
+        ]
+      },
+      "belastet": [
+        "ruediger"
+      ],
+      "widerlegt": [
+        "luege_ruediger_laube",
+        "luege_tarek_volk"
+      ],
+      "grundVerborgen": "Sonst zählt auch bei ihm jemand nach."
+    },
+    {
+      "id": "b_walter_bank",
+      "wer": "walter",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor zehn setzte sich Gisela mit ihrem Strickzeug auf die Rosenbank. Walter saß auf der anderen Seite der Hecke, keine zwei Meter weg.",
+      "duText": "Kurz vor zehn setzte sich Gisela mit ihrem Strickzeug auf die Rosenbank. Du hast auf der anderen Seite der Hecke gesessen, keine zwei Meter weg.",
+      "beleg": {
+        "zeitleiste": [
+          "z_bank"
+        ]
+      }
+    },
+    {
+      "id": "b_walter_rosen",
+      "wer": "walter",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Vor jedem Sommerfest lässt Gisela niemanden an die hinterste Rosenreihe. Nicht einmal zum Gießen.",
+      "duText": "Vor jedem Sommerfest lässt Gisela niemanden an die hinterste Rosenreihe, auch dich nicht. Nicht einmal zum Gießen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_rosen"
+        ]
+      }
+    },
+    {
+      "id": "b_walter_danach",
+      "wer": "walter",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Als das Gewitter kam, deckte Gisela ihre Rosen ab. Danach stand sie unter dem Birnbaum, bis alle gerufen wurden. Aus dem Garten ging sie nicht mehr hinaus.",
+      "duText": "Als das Gewitter kam, deckte Gisela ihre Rosen ab. Danach stand sie unter dem Birnbaum, bis alle gerufen wurden. Du hast ihr einen Regenschirm über die Hecke gereicht.",
+      "beleg": {
+        "zeitleiste": [
+          "z_retten"
+        ]
+      }
+    },
+    {
+      "id": "b_walter_ruhe_frueh",
+      "wer": "walter",
+      "pfade": [
+        "jutta",
+        "ruediger",
+        "hannes"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe klickten hinter der Hecke Giselas Stricknadeln. Sie klickten ohne Pause, leise wie eine kleine Uhr.",
+      "duText": "In der Ruheprobe hast du hinter der Hecke Giselas Stricknadeln gehört. Sie klickten ohne Pause, leise wie eine kleine Uhr.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "gisela",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "22:00:00",
+            "bis": "22:10:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "gisela"
+      ],
+      "trenner": "gisela",
+      "grundVerborgen": "Er hat Gisela sein Wort gegeben. Über die Ruheprobe sagt er nur, dass sie ruhig war."
+    },
+    {
+      "id": "b_walter_ruhe_spaet",
+      "wer": "walter",
+      "pfade": [
+        "gisela"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe hörten Giselas Stricknadeln nach zwei Minuten auf. Erst kurz vor dem Ende klickten sie wieder, viel zu schnell.",
+      "duText": "In der Ruheprobe hast du gehört, wie Giselas Stricknadeln nach zwei Minuten aufhörten. Erst kurz vor dem Ende klickten sie wieder, viel zu schnell.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "gisela",
+            "von": "22:03:00",
+            "bis": "22:07:00"
+          }
+        ]
+      },
+      "belastet": [
+        "gisela"
+      ],
+      "trenner": "gisela",
+      "grundVerborgen": "Er hat Gisela sein Wort gegeben. Über die Ruheprobe sagt er nur, dass sie ruhig war."
+    },
+    {
+      "id": "b_walter_anhaenger",
+      "wer": "walter",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Giselas Siegerrosen kommen aus dem Gartencenter. Er holt sie jedes Jahr nachts mit dem Fahrradanhänger.",
+      "duText": "Giselas Siegerrosen kommen aus dem Gartencenter. Du holst sie jedes Jahr nachts mit dem Fahrradanhänger.",
+      "beleg": {
+        "gegenstand": [
+          "rosentoepfe"
+        ]
+      },
+      "belastet": [
+        "gisela"
+      ],
+      "widerlegt": [
+        "luege_gisela_rosen"
+      ],
+      "grundVerborgen": "Er hat Gisela sein Wort gegeben."
+    },
+    {
+      "id": "b_swantje_kasse",
+      "wer": "swantje",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "In der Ruheprobe saß Jutta hinter ihr am Zähltisch und wollte Münzen rollen. Als es zehn wurde, lag noch das ganze Geld auf einem Haufen.",
+      "duText": "In der Ruheprobe saß Jutta hinter dir am Zähltisch und wollte Münzen rollen. Als es zehn wurde, lag noch das ganze Geld auf einem Haufen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_kasse"
+        ]
+      }
+    },
+    {
+      "id": "b_swantje_zacken",
+      "wer": "swantje",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Der Papierstreifen vom Messgerät zeigt einen einzigen Zacken, vier Minuten nach zehn. Davor und danach ist die Linie glatt.",
+      "duText": "Auf dem Papierstreifen vom Messgerät hast du einen einzigen Zacken gefunden, vier Minuten nach zehn. Davor und danach ist die Linie glatt.",
+      "beleg": {
+        "zeitleiste": [
+          "z_zacken"
+        ]
+      }
+    },
+    {
+      "id": "b_swantje_plane",
+      "wer": "swantje",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "In Juttas Garten liegt seit drei Wochen eine große blaue Plane. Jutta sagt, darunter sei Rindenmulch. Rindenmulch macht aber keine Wellen.",
+      "duText": "In Juttas Garten hast du eine große blaue Plane gesehen, seit drei Wochen. Jutta sagt, darunter sei Rindenmulch. Rindenmulch macht aber keine Wellen.",
+      "beleg": {
+        "gegenstand": [
+          "blaue_plane"
+        ]
+      }
+    },
+    {
+      "id": "b_swantje_danach",
+      "wer": "swantje",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Als das Gewitter kam, trugen Jutta und Rüdiger die Stühle in den Geräteschuppen. Beide blieben länger, als vier Stühle brauchen.",
+      "duText": "Als das Gewitter kam, hast du Jutta und Rüdiger Stühle in den Geräteschuppen tragen sehen. Beide blieben länger, als vier Stühle brauchen.",
+      "beleg": {
+        "zeitleiste": [
+          "z_retten"
+        ]
+      }
+    },
+    {
+      "id": "b_swantje_ruhe_frueh",
+      "wer": "swantje",
+      "pfade": [
+        "gisela",
+        "ruediger",
+        "hannes"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe hörte sie hinter sich, wie Jutta Münzen in Papier rollte. Es wurden zwölf Rollen. Bei der siebten fiel eine Münze auf den Boden.",
+      "duText": "In der Ruheprobe hast du hinter dir gehört, wie Jutta Münzen in Papier rollte. Es wurden zwölf Rollen. Bei der siebten fiel eine Münze auf den Boden.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "hoeren",
+            "quelle": "jutta",
+            "detail": [
+              "sprecher"
+            ],
+            "von": "22:00:00",
+            "bis": "22:10:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "jutta"
+      ],
+      "trenner": "jutta",
+      "grundVerborgen": "Jutta hat ihr den Garten besorgt. Sie will erst sicher sein."
+    },
+    {
+      "id": "b_swantje_ruhe_spaet",
+      "wer": "swantje",
+      "pfade": [
+        "jutta"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe hörte sie hinter sich nur zwei Münzrollen. Dann war es dort still, bis kurz vor dem Ende. Danach war Jutta außer Atem.",
+      "duText": "In der Ruheprobe hast du hinter dir nur zwei Münzrollen gehört. Dann war es dort still, bis kurz vor dem Ende. Danach war Jutta außer Atem.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "hoeren",
+            "quelle": "jutta",
+            "von": "22:03:00",
+            "bis": "22:07:00"
+          }
+        ]
+      },
+      "belastet": [
+        "jutta"
+      ],
+      "trenner": "jutta",
+      "grundVerborgen": "Jutta hat ihr den Garten besorgt. Sie will erst sicher sein."
+    },
+    {
+      "id": "b_swantje_becken",
+      "wer": "swantje",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Unter Juttas Plane ist ein Schwimmbecken. Swantje hatte dafür schon eine Überschrift in der „Blattlaus“ und strich sie wieder.",
+      "duText": "Unter Juttas Plane ist ein Schwimmbecken. Du hattest dafür schon eine Überschrift in der „Blattlaus“ und hast sie wieder gestrichen.",
+      "beleg": {
+        "gegenstand": [
+          "blaue_plane"
+        ]
+      },
+      "belastet": [
+        "jutta"
+      ],
+      "widerlegt": [
+        "luege_jutta_plane",
+        "luege_swantje_blattlaus"
+      ],
+      "grundVerborgen": "Dann müsste sie zugeben, dass sie die „Blattlaus“ schreibt."
+    },
+    {
+      "id": "b_hilde_suppe",
+      "wer": "hilde",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Kurz vor zehn setzte sie sich in den Korbstuhl neben dem Suppentopf. Hannes stellte sich an den Topf und fing an zu rühren.",
+      "duText": "Kurz vor zehn hast du dich in den Korbstuhl neben dem Suppentopf gesetzt. Hannes stellte sich an den Topf und fing an zu rühren.",
+      "beleg": {
+        "zeitleiste": [
+          "z_suppe"
+        ]
+      }
+    },
+    {
+      "id": "b_hilde_regal",
+      "wer": "hilde",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Hannes’ Regal mit den Einmachgläsern ist jeden Montag leer. Auf ihre Frage lachte er nur und gab ihr einen Nachschlag.",
+      "duText": "Hannes’ Regal mit den Einmachgläsern hast du jeden Montag leer gesehen. Auf deine Frage lachte er nur und gab dir einen Nachschlag.",
+      "beleg": {
+        "gegenstand": [
+          "vorratsregal"
+        ]
+      }
+    },
+    {
+      "id": "b_hilde_danach",
+      "wer": "hilde",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Als das Gewitter kam, deckte Hannes seinen Lehmofen ab. Er band die Klappe zu, mit drei Knoten. Dabei ist der Ofen seit Wochen kalt.",
+      "duText": "Als das Gewitter kam, hast du Hannes seinen Lehmofen abdecken sehen. Er band die Klappe zu, mit drei Knoten. Dabei ist der Ofen seit Wochen kalt.",
+      "beleg": {
+        "zeitleiste": [
+          "z_retten"
+        ]
+      }
+    },
+    {
+      "id": "b_hilde_ruhe_ruhig",
+      "wer": "hilde",
+      "pfade": [
+        "gisela",
+        "jutta",
+        "ruediger"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe rührte Hannes ohne Pause in der Suppe. Der Löffel ging immer im Kreis, und sie ist davon fast eingeschlafen.",
+      "duText": "In der Ruheprobe hast du Hannes ohne Pause in der Suppe rühren sehen. Der Löffel ging immer im Kreis, und du bist davon fast eingeschlafen.",
+      "beleg": {
+        "alle": [
+          {
+            "sinn": "sehen",
+            "quelle": "hannes",
+            "detail": [
+              "erkannt"
+            ],
+            "von": "22:00:00",
+            "bis": "22:10:00"
+          }
+        ]
+      },
+      "entlastet": [
+        "hannes"
+      ],
+      "trenner": "hannes",
+      "grundVerborgen": "Hannes kocht ihr jeden Tag etwas Warmes. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_hilde_ruhe_allein",
+      "wer": "hilde",
+      "pfade": [
+        "hannes"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe saß sie allein neben dem Topf. Hannes hatte geflüstert, er hole nur schnell Thymian. Die Suppe ist ihm angebrannt.",
+      "duText": "In der Ruheprobe hast du allein neben dem Topf gesessen. Hannes hatte geflüstert, er hole nur schnell Thymian. Die Suppe ist ihm angebrannt.",
+      "beleg": {
+        "keine": [
+          {
+            "sinn": "sehen",
+            "quelle": "hannes",
+            "von": "22:03:00",
+            "bis": "22:07:00"
+          }
+        ]
+      },
+      "belastet": [
+        "hannes"
+      ],
+      "trenner": "hannes",
+      "grundVerborgen": "Hannes kocht ihr jeden Tag etwas Warmes. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_hilde_telefon",
+      "wer": "hilde",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Vor dem Fest hörte sie Halm im Gewächshaus telefonieren. Er sagte: „Nein, das nehme ich auf mich.“",
+      "duText": "Vor dem Fest hast du Halm im Gewächshaus telefonieren gehört. Er sagte: „Nein, das nehme ich auf mich.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_telefon"
+        ]
+      },
+      "grundVerborgen": "Man lauscht nicht. Man geht nur sehr langsam vorbei."
+    },
+    {
+      "id": "b_hilde_kuehltasche",
+      "wer": "hilde",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "verborgen",
+      "text": "Am Nachmittag holte eine Frau mit Kühltasche zwanzig volle Gläser bei Hannes ab. Er steckte einen Umschlag ein.",
+      "duText": "Am Nachmittag hast du gesehen, wie eine Frau mit Kühltasche zwanzig volle Gläser bei Hannes abholte. Er steckte einen Umschlag ein.",
+      "beleg": {
+        "zeitleiste": [
+          "z_glaeser"
+        ]
+      },
+      "belastet": [
+        "hannes"
+      ],
+      "widerlegt": [
+        "luege_hannes_glaeser"
+      ],
+      "grundVerborgen": "Hannes kocht ihr jeden Tag etwas Warmes. Das vergisst sie nicht."
+    },
+    {
+      "id": "b_hannes_spaten",
+      "wer": "hannes",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Um Viertel nach acht stand der Goldene Spaten noch im Pokalschrank. Der Schrank ist nie abgeschlossen, das weiß hier jeder.",
+      "duText": "Um Viertel nach acht hast du den Goldenen Spaten noch im Pokalschrank gesehen. Der Schrank ist nie abgeschlossen, das weiß hier jeder.",
+      "beleg": {
+        "zeitleiste": [
+          "z_pokal"
+        ]
+      }
+    },
+    {
+      "id": "b_ruediger_farbe",
+      "wer": "ruediger",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Am Nachmittag strich Halm die Mütze von Kasimir frisch rot an. Am Abend war die Farbe noch feucht.",
+      "duText": "Am Nachmittag hast du gesehen, wie Halm die Mütze von Kasimir frisch rot anstrich. Am Abend war die Farbe noch feucht.",
+      "beleg": {
+        "zeitleiste": [
+          "z_farbe"
+        ]
+      }
+    },
+    {
+      "id": "b_gisela_tuer",
+      "wer": "gisela",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "Vierzehn Minuten nach zehn klopfte sie am Gewächshaus. Halm saß in seinem Korbsessel, und der Platz neben ihm war leer.",
+      "duText": "Vierzehn Minuten nach zehn hast du am Gewächshaus geklopft. Halm saß in seinem Korbsessel, und der Platz neben ihm war leer.",
+      "beleg": {
+        "zeitleiste": [
+          "z_fund"
+        ]
+      }
+    },
+    {
+      "id": "b_jutta_rede",
+      "wer": "jutta",
+      "pfade": "alle",
+      "art": "pfadneutral",
+      "kanal": "pflichtgespraech",
+      "text": "In seiner Rede hielt Halm den Gartenzwerg Kasimir hoch. Er sagte: „Morgen mache ich reinen Tisch. Kasimir weiß alles.“",
+      "duText": "In seiner Rede hielt Halm den Gartenzwerg Kasimir hoch, genau vor deiner Nase. Er sagte: „Morgen mache ich reinen Tisch. Kasimir weiß alles.“",
+      "beleg": {
+        "zeitleiste": [
+          "z_rede"
+        ]
+      }
+    },
+    {
+      "id": "b_gisela_nadeln",
+      "wer": "gisela",
+      "pfade": [
+        "jutta",
+        "ruediger",
+        "hannes"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe saß sie auf ihrer Rosenbank und strickte. Sie dachte die ganze Zeit an ein vergessenes Preisschild.",
+      "duText": "In der Ruheprobe hast du auf deiner Rosenbank gesessen und gestrickt. Du hast die ganze Zeit an ein vergessenes Preisschild gedacht.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "gisela",
+          "ort": "auf_der_rosenbank",
+          "von": "22:00:00",
+          "bis": "22:10:00"
+        }
+      },
+      "grundVerborgen": "Wer nach dem Preisschild fragt, fragt auch nach den Rosen."
+    },
+    {
+      "id": "b_jutta_rollen",
+      "wer": "jutta",
+      "pfade": [
+        "gisela",
+        "ruediger",
+        "hannes"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe saß sie am Zähltisch und rollte zwölf Münzrollen. In Gedanken schwamm sie schon ihre Bahnen.",
+      "duText": "In der Ruheprobe hast du am Zähltisch gesessen und zwölf Münzrollen gerollt. In Gedanken bist du schon deine Bahnen geschwommen.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "jutta",
+          "ort": "am_zaehltisch",
+          "von": "22:00:00",
+          "bis": "22:10:00"
+        }
+      },
+      "grundVerborgen": "Sie gibt nicht zu, dass ihr eine Münze heruntergefallen ist."
+    },
+    {
+      "id": "b_hannes_ruehren",
+      "wer": "hannes",
+      "pfade": [
+        "gisela",
+        "jutta",
+        "ruediger"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe stand er am Suppentopf und rührte. Er hatte nur Angst, dass der Deckel klappert.",
+      "duText": "In der Ruheprobe hast du am Suppentopf gestanden und gerührt. Du hattest nur Angst, dass der Deckel klappert.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "hannes",
+          "ort": "am_suppentopf",
+          "von": "22:00:00",
+          "bis": "22:10:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, für wen er so viel kocht."
+    },
+    {
+      "id": "b_ruediger_schlaf",
+      "wer": "ruediger",
+      "pfade": [
+        "gisela",
+        "jutta"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe ist er in der Hängematte eingeschlafen. Er träumte von einem Karpfen.",
+      "duText": "In der Ruheprobe bist du in der Hängematte eingeschlafen. Du hast von einem Karpfen geträumt.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "ruediger",
+          "ort": "an_der_haengematte",
+          "von": "22:00:00",
+          "bis": "22:10:00"
+        }
+      },
+      "grundVerborgen": "Sonst fragt jemand, warum er hier so gut schläft."
+    },
+    {
+      "id": "b_ruediger_dusche",
+      "wer": "ruediger",
+      "pfade": [
+        "hannes"
+      ],
+      "art": "pfadabhaengig",
+      "kanal": "verborgen",
+      "text": "In der Ruheprobe schlich er ins Waschhaus und duschte, so leise es ging. Kurz vor dem Ende lag er wieder in der Hängematte.",
+      "duText": "In der Ruheprobe bist du ins Waschhaus geschlichen und hast geduscht, so leise es ging. Kurz vor dem Ende hast du wieder in der Hängematte gelegen.",
+      "beleg": {
+        "aufenthalt": {
+          "person": "ruediger",
+          "ort": "im_waschhaus",
+          "von": "22:00:00",
+          "bis": "22:10:00"
+        }
+      },
+      "eigenwissen": true,
+      "entlastet": [
+        "ruediger"
+      ],
+      "grundVerborgen": "Wer ein Zuhause hat, duscht nicht heimlich im Waschhaus. Lieber sieht er verdächtig aus."
+    }
+  ]
+}

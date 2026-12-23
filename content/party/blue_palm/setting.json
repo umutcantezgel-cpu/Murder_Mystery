@@ -46,6 +46,16 @@
     }
   ],
   "ton": "Neon-Noir mit Augenzwinkern: summende Leuchtschrift, prasselnder Regen und trockene Sprüche. Lucky ist tot, doch erzählt wird nur ein Schatten, ein Flackern und ein dumpfes Poltern. Alle Gäste dürfen bis zum Schluss verdächtig bleiben.",
+  "vorgeschichte": [
+    "kueste",
+    "motel",
+    "lucky",
+    "theke",
+    "hitze",
+    "delia",
+    "heute"
+  ],
+  "vorstellung": true,
   "darstellung": {
     "palette": {
       "background": "#0a0612",

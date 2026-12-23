@@ -283,6 +283,7 @@ class GastgeberSitzung extends PartySitzung {
       if (roh == null || _entsorgt) return;
       final d = jsonDecode(roh);
       if (d is! Map || d['salz'] != dienst.salz) return;
+      bogenStandUebernehmen(d['bogen']);
       final geladen = notizenAusAblage(daten.texte, d['notizen']);
       if (geladen.isEmpty) return;
       final jetzt = Map.of(_notizen);
@@ -301,8 +302,18 @@ class GastgeberSitzung extends PartySitzung {
 
   bool _notizenBereit = false;
 
+  /// Zieht der Tisch die Schlüsse selbst? Das legt der Raum fest.
+  @override
+  bool get kombinieren => dienst.raum.kombinieren;
+
+  /// Einträge auf dem Ermittlungsbogen liegen in derselben Ablage wie das Notizbuch.
+  @override
+  void bogenGeaendert() {
+    if (_notizenBereit) _notizenSichern();
+  }
+
   void _notizenSichern() {
-    final stand = jsonEncode({'salz': dienst.salz, 'notizen': notizenFuerAblage(_notizen.values)});
+    final stand = jsonEncode({'salz': dienst.salz, 'notizen': notizenFuerAblage(_notizen.values), 'bogen': bogenStand});
     unawaited(() async {
       try {
         await dienst.ablage.schreiben(GastgeberDienst.notizSchluessel, stand);

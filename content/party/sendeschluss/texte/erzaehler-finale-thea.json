@@ -1,0 +1,27 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad thea: finale.thea.<ende> (4) und rueckblende.thea.",
+  "eintraege": [
+    {
+      "id": "finale.thea.ende_meister",
+      "text": "Du klagst Thea an, und es stimmt. In der Rückenlehne des Ohrensessels steckt eine ihrer gebogenen Nadeln. Unter der blonden Perücke liegt der Umschlag. Thea wischt sich die Hände am Kittel ab. Ein Jahr lang hörte sie ihre Briefe aus dem Fernseher, sagt sie, und beim Bäcker sprachen die Leute sie nach. Um eine Minute vor zwölf gehst du auf Sendung und brichst das Siegel. Der Mörder der Serie ist Lord Ashcombe selbst, denn sein Tod war nur gespielt. „Der Tote steht auf“, liest du vor. Im Studio schauen alle zum Sofa. Darunter steht: „Evelyn verbrennt die Briefe ungelesen. Sie gehörten nie uns.“ Ganz klein hat Quast dazugeschrieben: „Verzeihung, T.“ Thea nimmt die Nadeln vom Kragen, eine nach der anderen. Dann ist Sendeschluss."
+    },
+    {
+      "id": "finale.thea.ende_teilerfolg",
+      "text": "Du klagst Thea an, und es stimmt. Deine Beweise halten so gut wie Puder im Regen. Thea gesteht trotzdem. Sie kann Gesichter lesen, und in deinem steht, dass du es weißt. Ein Jahr lang hörte sie ihre eigenen Briefe aus dem Fernseher. Der Umschlag taucht erst im Fasching auf, unter einer blonden Perücke. Bis dahin streitet das Land, wer der Mörder der Serie war."
+    },
+    {
+      "id": "finale.thea.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Studio wird es so still, dass man die Scheinwerfer hört. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen über das Eis zum Wagen. Thea pudert der beschuldigten Person noch schnell die Nase, wegen der Fotografen. Danach fragt niemand sie etwas. Maskenbildnerinnen fragt nie jemand etwas."
+    },
+    {
+      "id": "finale.thea.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Thea setzt sich an den Rand und steckt eine Nadel zurück an ihren Kragen. Um Mitternacht wird der Bildschirm schwarz, mitten in einem Satz. Die Akte bleibt offen. In der Maske brennt noch lange Licht. Auf dem Bildschirm im Flur steht: Bitte warten."
+    },
+    {
+      "id": "rueckblende.thea",
+      "text": "Am Nachmittag findet Thea ihren letzten Brief wieder, mit einer angestrichenen Zeile. Vor der Sendung legt sie den Theaterdolch bereit. Kurz danach tauscht sie ihn gegen den Brieföffner aus dem Autorenzimmer. Um neun wird der Bildschirm in der Maske schwarz. Thea sagt, sie hole nur schnell eine Nadel. Dann geht sie durch die Kulissentür. Am Ohrensessel wird es still. Beim Umdrehen bleibt eine Nadel im Polster zurück. Mit dem ersten Licht steht sie wieder hinter dem Frisierstuhl und pudert weiter. Nach dem Abbruch rückt sie jede Perücke gerade. Unter der blonden liegt jetzt der Umschlag."
+    }
+  ]
+}

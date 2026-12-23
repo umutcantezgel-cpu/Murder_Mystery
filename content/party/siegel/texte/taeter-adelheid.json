@@ -1,0 +1,52 @@
+{
+  "settingId": "siegel",
+  "bereich": "taeter",
+  "hinweis": "Täterfassung adelheid.",
+  "eintraege": [
+    {
+      "rolle": "adelheid",
+      "tarnung": "Du sagst: Du hast auf deinem Sofa gesessen und am Seil gezogen, wie verabredet. Eine Dame hält sich an Verabredungen. Bleib dabei gnädig und ein wenig gelangweilt. Wenn jemand nach der Brosche fragt, frag zurück, was sein Hemd gekostet hat.",
+      "tatwissen": [
+        {
+          "text": "Am Vormittag findest du die verwischte Kopie eines Telegramms vom Professor an seine Bank."
+        },
+        {
+          "ref": "spur:spur_koffer_telegramm"
+        },
+        {
+          "text": "Nach dem Essen nimmst du den Silberhammer vom Samtkissen und lässt ihn in deinem großen Beutel verschwinden."
+        },
+        {
+          "text": "Im Sturm ziehst du dreimal am Seil und bindest es dann an das Sofa. Du gehst zum Grab. Der Professor sitzt in der Kammer, und die Tür steht offen. Danach ist es dort still."
+        },
+        {
+          "text": "Du nimmst die Teedose mit, stemmst dich gegen die Tür und verschließt sie mit roter Masse aus dem Eimer."
+        },
+        {
+          "ref": "spur:spur_tuer_adelheid"
+        },
+        {
+          "text": "Nach dem Sturm bindest du deine Hutschachtel zu. Darin liegt jetzt die Dose."
+        },
+        {
+          "ref": "spur:spur_schachtel_dose"
+        }
+      ],
+      "verbirgt": [
+        {
+          "ref": "luege:luege_adelheid_koffer"
+        },
+        {
+          "ref": "luege:luege_adelheid_geld"
+        },
+        {
+          "ref": "nebendelikt:nd_titel"
+        },
+        {
+          "text": "Kommt es heraus, bist du auf einmal beides nicht mehr, weder Baronin noch Adele mit dem Laden."
+        }
+      ],
+      "ziel": "Unentdeckt bleiben, ohne einen Unschuldigen ins Unglück zu stürzen."
+    }
+  ]
+}

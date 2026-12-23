@@ -11,6 +11,7 @@ import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
+import 'package:mordakte/detektei/filmplakat.dart' show MAktentitel;
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/stil/stil.dart';
@@ -64,8 +65,8 @@ void main() {
     final state = await oeffnen(tester, 'schlosskeller');
     final figuren = _json('content/party/schlosskeller/figuren.json');
     final setting = _json('content/party/schlosskeller/setting.json');
-    expect(find.text('Akte Nr. 01'), findsOneWidget);
-    expect(find.text('Spuk im Schlosskeller'), findsOneWidget);
+    expect(find.textContaining('Akte 01'), findsOneWidget);
+    expect(find.bySemanticsLabel('Spuk im Schlosskeller'), findsOneWidget);
     expect(find.bySemanticsLabel('Ungelöst'), findsOneWidget, reason: 'Auf einem neuen Gerät ist die Akte ungelöst');
     expect(find.text('Diese Akte spielen'), findsOneWidget);
     // M5: Steckbriefe & Übersicht mit einem Tipp, ohne Einrichtung.
@@ -78,7 +79,7 @@ void main() {
     }
     expect(find.text(setting['schauplatz'] as String), findsOneWidget);
     for (final z in setting['atmosphaere'] as List) {
-      expect(find.text(z as String), findsOneWidget, reason: 'Randnotiz $z');
+      expect(find.textContaining(z as String), findsOneWidget, reason: 'Randnotiz $z');
     }
     final rollen = figuren['figuren'] as List;
     for (final f in rollen) {
@@ -106,11 +107,11 @@ void main() {
   for (final breite in [320.0, 390.0]) {
     testWidgets('Fallakte Blue Palm: $breite px, Schrift 2.0, ohne Überlauf', (tester) async {
       final state = await oeffnen(tester, 'blue_palm', breite: breite, schrift: 2);
-      expect(find.text('Blue Palm Motel'), findsOneWidget);
+      expect(find.byType(MAktentitel), findsOneWidget);
       expect(find.text('Die Lage'), findsOneWidget);
-      // Steckbriefe gibt es nur bei Akten mit dem Zusatz steckbriefe, PDFs nur mit Druckfassung.
-      expect(find.text('Steckbriefe & Übersicht'), findsNothing);
-      expect(find.text('PDFs zum Ausdrucken'), findsNothing);
+      // Steckbriefe gibt es bei Akten mit dem Zusatz steckbriefe, PDFs mit Druckfassung.
+      expect(find.text('Steckbriefe & Übersicht'), findsOneWidget);
+      expect(find.text('PDFs zum Ausdrucken'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       state.dispose();
@@ -118,7 +119,7 @@ void main() {
   }
 
   for (final schrift in [1.0, 2.0]) {
-    testWidgets('Fallakte Schlosskeller: 320 px, Schrift $schrift, alle vier Fußknöpfe ganz im Bild und antippbar', (tester) async {
+    testWidgets('Fallakte Schlosskeller: 320 px, Schrift $schrift, Zurück und Spielen fest im Bild, die übrigen gleich unter dem Titel', (tester) async {
       // Die Druckmappe liest die Akte aus dem Bündel: vorab in echter Zeit laden, ohne
       // Ladevorgänge, die frühere Tests begonnen und nicht abgewartet haben.
       await tester.runAsync(() async {
@@ -127,9 +128,13 @@ void main() {
       });
       final state = await oeffnen(tester, 'schlosskeller', breite: 320, schrift: schrift);
       const bild = Rect.fromLTWH(0, 0, 320, 844);
-      for (final text in ['Zurück', 'Steckbriefe & Übersicht', 'PDFs zum Ausdrucken', 'Diese Akte spielen']) {
+      for (final text in ['Zurück', 'Diese Akte spielen', 'Steckbriefe & Übersicht', 'PDFs zum Ausdrucken']) {
         final knopf = find.ancestor(of: find.text(text), matching: find.byType(MKnopf));
         expect(knopf, findsOneWidget, reason: text);
+        if (text != 'Zurück' && text != 'Diese Akte spielen') {
+          await tester.ensureVisible(knopf);
+          await tester.pump();
+        }
         final r = tester.getRect(knopf);
         expect(bild.contains(r.topLeft) && bild.contains(r.bottomRight - const Offset(0.01, 0.01)), isTrue, reason: '$text: $r');
         expect(knopf.hitTestable(), findsOneWidget, reason: '$text: antippbar');
@@ -158,7 +163,7 @@ void main() {
 
   test('Bündel enthält die gelesenen Dateien', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
-    for (final id in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
+    for (final id in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
       final a = await AkteAuszug.laden(id, rootBundle);
       expect(a.lage, isNotNull, reason: id);
       expect(a.personen, isNotEmpty, reason: id);

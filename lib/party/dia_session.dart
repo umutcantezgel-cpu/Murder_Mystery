@@ -35,6 +35,16 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
 
   final Diashow diashow;
 
+  /// Die Welt der Bilder: ohne Regen, wenn die Diashow vor dem Unwetter spielt
+  /// ([Diashow.trocken]).
+  late final ScenarioDef _welt = diashow.trocken ? daten.szenario.ohneWetter() : daten.szenario;
+
+  @override
+  Map<String, ScenarioDef> get scenarios => {_welt.id: _welt};
+
+  @override
+  ScenarioDef? get scenario => _welt;
+
   /// Ersatz für die Wanduhr der Fahrt (Sekunden seit Beginn des Bildes), für Tests
   /// und den Kontaktbogen.
   final double Function()? testUhr;
@@ -150,6 +160,8 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
   }
 
   static const _warm = Color(0xFFFFC27A);
+  static const _deckenlampe = Color(0xFFD69A5C);
+  static const _erinnerung = Color(0xFFE8CFA8);
   static const _kalt = Color(0xFFB8C6E0);
   static const _notlicht = Color(0xFFD6E2F5);
 
@@ -167,16 +179,29 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
         if (g.orte[l.ort] case final o?) SzenenLichtpunkt(o.x, o.y, z: 1.8, radius: l.radius, farbe: WeltSzene.lichtFarbe(l.farbe ?? '#3CFF8A')),
     ];
     return switch (dia.stimmung) {
-      DiaStimmung.feier || DiaStimmung.rueckblick => SzenenLicht(
-          dunkel: dia.stimmung == DiaStimmung.rueckblick ? 0.36 : 0.3,
+      // Feier: Kerzen und eine warme Deckenlampe je Raum, dazwischen Dämmer.
+      DiaStimmung.feier => SzenenLicht(
+          dunkel: 0.44,
           taschenlampe: false,
-          helleRaeume: g.raeume.keys.toSet(),
           punkte: [
             ...dekoKerzen,
+            for (final r in g.raeume.values) SzenenLichtpunkt(r.x + r.b / 2, r.y + r.l / 2, z: 2.2, radius: math.max(r.b, r.l) * 0.62, farbe: _deckenlampe),
+            SzenenLichtpunkt(z.dx, z.dy, z: 1.6, radius: 3.2, farbe: _warm),
+          ],
+        ),
+      // Rückblick: Nur der Ort der Erinnerung ist hell, ringsum verblasst sie.
+      DiaStimmung.rueckblick => SzenenLicht(
+          wandlampen: false,
+          dunkel: 0.52,
+          taschenlampe: false,
+          punkte: [
+            ...dekoKerzen,
+            SzenenLichtpunkt(z.dx, z.dy, z: 2.4, radius: 6.5, farbe: _erinnerung),
             SzenenLichtpunkt(z.dx, z.dy, z: 1.6, radius: 3.2, farbe: _warm),
           ],
         ),
       DiaStimmung.stromausfall => SzenenLicht(
+          wandlampen: false,
           dunkel: 0.8,
           taschenlampe: false,
           punkte: [
@@ -185,6 +210,7 @@ class DiaSession extends WeltSzene implements GefuehrteSzene {
           ],
         ),
       DiaStimmung.notlicht => SzenenLicht(
+          wandlampen: false,
           dunkel: notlichtDunkel,
           taschenlampe: false,
           punkte: [

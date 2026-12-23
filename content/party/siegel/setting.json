@@ -1,0 +1,82 @@
+{
+  "settingId": "siegel",
+  "schauplatz": "Ein Ausgrabungslager im Tal des Mondes, mitten in der ägyptischen Wüste: helle Zelte, ein Brunnen, zwei Kamele und ein Grab im Fels. Gespielt wird zwischen den Zelten und in den kühlen Kammern.",
+  "anlass": "Ein Todesfall am Abend vor der großen Öffnung. Professor Albrecht Morgenroth sitzt tot in einer Kammer, die seit dreitausend Jahren versiegelt ist. Das rote Siegel an der Tür war heil.",
+  "datum": "Donnerstag, 14. April 1927; ein heißer Abend, dann ein Sandsturm",
+  "essen": "Auf der langen Tafel stehen Linsen, Fladenbrot, gebratene Auberginen, Datteln und Pfirsiche aus der Dose. Es knirscht alles ein wenig.",
+  "getraenke": [
+    "Minztee",
+    "Roter Hibiskustee",
+    "Zitronenwasser",
+    "Kaffee mit Kardamom",
+    "Sehr warmes Wasser"
+  ],
+  "empfang": "Das Funkgerät geht, aber es hilft nicht. Der Sturm hat die Piste verweht, und bei Nacht findet niemand ins Tal. Die Polizei aus Kairo kommt erst nach Sonnenaufgang.",
+  "atmosphaere": [
+    "Feiner Sand rieselt von den Zeltdächern.",
+    "Ein Kamel beschwert sich, und niemand weiß, worüber.",
+    "Es riecht nach Minze, Lampenöl und warmem Stein."
+  ],
+  "brandschutz": "Zwischen den Zelten ist offenes Feuer verboten, denn Zelte brennen schnell. Alle Lampen sind elektrisch, und der Herd am Brunnen steht auf nacktem Fels.",
+  "lacher": [
+    {
+      "id": "lacher_schluessel",
+      "zeit": "17:40",
+      "wer": "konrad",
+      "ort": "an_der_kurbel",
+      "was": "Konrad sucht im ganzen Lager seinen Schraubenschlüssel. Er rührt gerade seinen Tee damit um.",
+      "traegt": "Falsche Fährte: Konrad verliert Werkzeug, aber nie die Übersicht über Kisten."
+    },
+    {
+      "id": "lacher_zepter",
+      "zeit": "18:40",
+      "wer": "pip",
+      "ort": "an_den_scherben",
+      "was": "Pip gräbt das Zepter eines Königs aus und weint vor Glück. Es ist der Kochlöffel, den das Lager seit Montag sucht.",
+      "traegt": "Stimmung: Pip will unbedingt etwas finden."
+    },
+    {
+      "id": "lacher_hut",
+      "zeit": "19:10",
+      "wer": "adelheid",
+      "ort": "bei_den_kamelen",
+      "was": "Das Kamel Herr Doktor frisst Adelheids Sonnenhut, mit Schleife. Danach schaut es sehr gebildet.",
+      "traegt": "Adelheids Hutschachtel ist ab jetzt leer. Das wird später wichtig."
+    }
+  ],
+  "ton": "Abenteuer mit Sand im Schuh: Laternen, Geheimnisse, alte Steine und trockener Witz. Spannung statt Gewalt. Der Professor ist tot, aber die Tat bleibt im Dunkeln.",
+  "darstellung": {
+    "palette": {
+      "background": "#120c08",
+      "floor": "#a5865a",
+      "floorAlt": "#93754b",
+      "wall": "#8a7048",
+      "wallTop": "#cbb383",
+      "trim": "#e5d09b",
+      "accent": "#d9482f",
+      "light": "#ffd48a",
+      "danger": "#c9432f",
+      "text": "#f6efe0",
+      "fog": "#2a1d13"
+    },
+    "wetter": "dust",
+    "blitze": false,
+    "tagLicht": 0.8,
+    "nachtLicht": 0.1,
+    "ratsraum": "lagerplatz",
+    "vorlage": "content/scenarios/ravensmoor.json"
+  },
+  "vorgeschichte": [
+    "tal",
+    "suche",
+    "morgenroth",
+    "lager",
+    "tag",
+    "welt",
+    "heute"
+  ],
+  "vorstellung": true,
+  "introTeile": [
+    "tuer"
+  ]
+}

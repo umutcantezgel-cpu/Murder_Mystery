@@ -1,0 +1,27 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Finale im Pfad bruno: finale.bruno.<ende> (4) und rueckblende.bruno.",
+  "eintraege": [
+    {
+      "id": "finale.bruno.ende_meister",
+      "text": "Du klagst Bruno an, und es stimmt. An der Armlehne des Ohrensessels klebt ein Streifen aus seinem Ärmelband. In der Dose mit dem Testbild liegt der Umschlag. Bruno sagt lange nichts. Dann erzählt er von Karl, der unschuldig in Haft saß und gerade wieder Arbeit hat. Heute sollte ihn das ganze Land für einen Mörder halten. Um eine Minute vor zwölf gehst du auf Sendung und brichst das Siegel. Der Mörder der Serie ist Lord Ashcombe selbst, denn sein Tod war nur gespielt. „Der Tote steht auf“, liest du vor. Im Studio schauen alle zum Sofa. Darunter steht: „Karl war es nie. Er geht durch die Vordertür, und alle grüßen ihn.“ Bruno dreht seine Kamera zur Wand. Dann ist Sendeschluss."
+    },
+    {
+      "id": "finale.bruno.ende_teilerfolg",
+      "text": "Du klagst Bruno an, und es stimmt. Deine Beweise sind so unscharf wie ein verwackeltes Bild. Bruno gesteht trotzdem, denn er will nicht, dass ein anderer unschuldig in Haft sitzt. Das kennt er aus der Familie. Der Umschlag bleibt verschwunden, bis jemand im Sommer wirklich einmal das Testbild sucht. Bis dahin streitet das Land, wer der Mörder der Serie war."
+    },
+    {
+      "id": "finale.bruno.ende_justizirrtum",
+      "text": "Du klagst die falsche Person an. Im Studio wird es so still, dass man die Scheinwerfer hört. Jemand hebt die Hände und findet keine Worte. Am Morgen führt man eine Unschuldige oder einen Unschuldigen über das Eis zum Wagen. Bruno filmt es nicht. Er weiß, wie es ist, wenn der Falsche geht, und er schweigt trotzdem. Seitdem sind seine Bilder ein wenig schief."
+    },
+    {
+      "id": "finale.bruno.ende_eskalation",
+      "text": "Du zeigst auf die falsche Person, und alle reden durcheinander. Bruno hält die Kamera drauf, aus alter Gewohnheit. Um Mitternacht wird der Bildschirm schwarz, mitten in einem Satz. Die Akte bleibt offen. Bruno klappt seinen Koffer zu und geht zu Fuß den Hügel hinunter. Auf dem Bildschirm im Flur steht noch lange: Bitte warten."
+    },
+    {
+      "id": "rueckblende.bruno",
+      "text": "Am Nachmittag findet Bruno ein Foto seines Bruders, mit einem Satz von Quast auf der Rückseite. Vor der Sendung holt er den Brieföffner aus dem Autorenzimmer und legt ihn statt des Theaterdolchs bereit. Um neun gehen die Scheinwerfer aus. Bruno steht auf. Er braucht kein Licht, denn er kennt jeden Schritt aus dem Sucher. Am Ohrensessel wird es still. Ein Streifen Klebeband bleibt an der Lehne hängen. Mit dem ersten Licht sitzt er wieder hinter der Kamera. Sein Bild ist gestochen scharf. Später sucht er im Filmarchiv nach einem Ersatzfilm und findet einen sicheren Platz für den Umschlag."
+    }
+  ]
+}

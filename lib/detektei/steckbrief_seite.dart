@@ -9,12 +9,13 @@ import 'package:provider/provider.dart';
 
 import '../app/router.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
 import '../party/datei_knopf.dart';
+import '../party/ermittler_wahl.dart';
 import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
-import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'schreibtisch.dart' show GanzeWorte;
 
@@ -81,7 +82,7 @@ class _SteckbriefSeiteState extends State<SteckbriefSeite> {
     try {
       Future<Uint8List> schrift(String name) async => (await rootBundle.load('assets/fonts/$name')).buffer.asUint8List();
       final daten = await PartyDaten.laden(rootBundle, fall: widget.akteId);
-      final roh = jsonDecode(await rootBundle.loadString('content/party/${widget.akteId}/steckbriefe.json')) as Map<String, Object?>;
+      final roh = jsonDecode(await inhalte(rootBundle).loadString('content/party/${widget.akteId}/steckbriefe.json')) as Map<String, Object?>;
       final stil = DruckStil(
         regular: await schrift('Inter-Regular.ttf'),
         fett: await schrift('Inter-Bold.ttf'),
@@ -137,15 +138,17 @@ class _SteckbriefSeiteState extends State<SteckbriefSeite> {
                 onPressed: () => context.go(Routes.akteVon(widget.akteId)),
               ),
             ],
+            // Am PC liegt die Mappe links, die Blätter daneben.
+            linkeSpalte: Padding(
+              padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s32),
+              child: FutureBuilder<List<AkteInfo>>(
+                future: _akten,
+                builder: (context, snap) => _Deckel(akteId: widget.akteId, akten: snap.data ?? const []),
+              ),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: MMass.s8),
-                FutureBuilder<List<AkteInfo>>(
-                  future: _akten,
-                  builder: (context, snap) => _Deckel(akteId: widget.akteId, akten: snap.data ?? const []),
-                ),
-                const SizedBox(height: MMass.s32),
                 if (_fehler)
                   MBlatt(
                     art: PapierArt.notiz,
@@ -269,7 +272,7 @@ class _SteckbriefSeiteState extends State<SteckbriefSeite> {
           GanzeWorte(ui('ui.einrichtung.detektiv'), style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise)),
           const SizedBox(height: MMass.s4),
           MAnkreuzWahl<String>(
-            optionen: [('m', ui('ui.einrichtung.detektiv_m')), ('w', ui('ui.einrichtung.detektiv_w'))],
+            optionen: ermittlerWahl(ui),
             gewaehlt: _detektiv,
             onWahl: (wert) => setState(() => _detektiv = wert),
           ),
@@ -451,9 +454,6 @@ class _Deckel extends StatelessWidget {
       builder: (context, aussen) => MAktenmappe(
         reiter: index < 0 ? l.steckbrief_titel : l.case_file_no(akteNummer(index)),
         farbe: AkteStil.fuer(akteId).akzent,
-        siegel: akte == null ? null : akteSigel(akte),
-        blaetter: mappenBlaetter(aussen.maxWidth),
-        neigung: 0.003,
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 26),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/game/szenen_erweiterung.dart' show Handlungsbild;
 import 'package:mordakte/party/bildschirme/befragung.dart';
 import 'package:mordakte/party/bildschirme/karte.dart';
 import 'package:mordakte/party/bildschirme/runde.dart';
@@ -118,7 +119,7 @@ void main() {
     // Rundenstart: Erzähltext und Uhr, dann los.
     expect(s.streifzug.offen, streifzugStart);
     expect(find.text(s.text('runde.1.start')), findsOneWidget);
-    expect(find.text(s.ui('ui.allgemein.uhrzeit', {'uhrzeit': '00:30'})), findsOneWidget);
+    expect(find.textContaining('00:30'), findsWidgets);
     await _tippe(t, find.byKey(const ValueKey('streifzug-los')));
     expect(s.streifzug.offen, isNull);
 
@@ -211,6 +212,35 @@ void main() {
     expect(weiter.erkundet, {'ek_brunnen'});
     expect(weiter.restMinuten, s.restMinuten);
     weiter.dispose();
+    await _ende(t, s);
+  });
+
+  testWidgets('Zeichen in der Szene: Treppe zu fernen Treffpunkten, Erkundungsorte leise; Antippen führt hin, unterwegs zeigt die Spur den Weg', (t) async {
+    final s = _lang();
+    spieleBis(s, PartyPhase.gespraeche);
+    await _zeige(t, s);
+    s.streifzug.schliessen();
+    await t.pump();
+    final k = t.widget<GameView>(find.byType(GameView)).session as StreifzugKarte;
+    expect(k.aktuelleEbene, kellerEbene);
+    final ferne = k.marken.where((m) => m.treffen && m.ebene != kellerEbene).map((m) => m.id);
+    final treppen = k.wegzeichen.where((z) => z.bild == Handlungsbild.treppe).toList();
+    expect(treppen, isNotEmpty);
+    expect(treppen.every((z) => z.wichtig && ferne.contains(z.id)), isTrue);
+    final leise = k.wegzeichen.where((z) => !z.wichtig);
+    expect(leise.map((z) => z.id), k.marken.where((m) => !m.treffen && m.ebene == kellerEbene).map((m) => m.id));
+    expect(k.laufWeg, isEmpty);
+    expect(k.wegzeichenGewaehlt(treppen.first.id), isTrue);
+    await t.pump(const Duration(milliseconds: 200));
+    expect(s.streifzug.unterwegs, treppen.first.id);
+    expect(k.laufWeg, isNotEmpty);
+    expect([k.wegzeichen.length, k.wahl.length], [0, 0], reason: 'unterwegs keine Zeichen');
+    await _bis(t, () => s.streifzug.offen == treppen.first.id, grund: 'Ankunft');
+    await t.pump();
+    expect([k.wegzeichen.length, k.wahl.length], [0, 0], reason: 'die Karte der Befragung ist offen');
+    s.streifzug.schliessen();
+    await t.pump();
+    expect(k.wahl, isNotEmpty, reason: 'wer hier wartet, trägt einen Anstecker');
     await _ende(t, s);
   });
 

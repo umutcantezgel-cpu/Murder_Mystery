@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../app/router.dart';
 import '../game/mordakte_game.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'bildschirme/anklage.dart';
@@ -24,6 +25,7 @@ import 'bildschirme/solo_gespraeche.dart';
 import 'bildschirme/streifzug.dart';
 import 'bildschirme/titel.dart';
 import 'daten.dart';
+import 'fall_beilage.dart';
 import 'party_stil.dart';
 import 'sitzung.dart';
 import 'skript.dart';
@@ -55,13 +57,14 @@ class _PartySeiteState extends State<PartySeite> {
         debugPrint('PARTY geladen fall=${d.fall}');
         if (dev.zoom != null) MordakteGame.debugInitialZoom = dev.zoom!;
         if (dev.at != null) s.detektivAn.value = dev.at;
+        if (dev.stimme) s.stimmeAn = true;
         if (dev.skript != null) {
           PartySkript(s, dev).starten();
         } else if (dev.bis != null) {
           PartySkript.vorspielenMitGespraech(s, dev, dev.bis!);
           debugPrint('PARTY foto=${dev.bis!.name}');
         } else if (dev.rollen != null) {
-          s.einrichten(rollen: dev.rollen!, detektiv: dev.detektiv, code: dev.fallCode(d.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s));
+          s.einrichten(rollen: dev.rollen!, detektiv: dev.detektiv, code: dev.fallCode(d.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s), kombinieren: dev.kombinieren);
           if (dev.dauerSekunden != null) s.rundendauer = Duration(seconds: dev.dauerSekunden!);
         }
       }
@@ -118,18 +121,24 @@ class PartyAblauf extends StatelessWidget {
   final VoidCallback? onEnde;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => AbendMusik(sitzung: sitzung, child: _abschnitte(context));
+
+  Widget _abschnitte(BuildContext context) {
     final s = sitzung;
     return AkteThema(
       akte: s.daten.fall,
       child: ListenableBuilder(
         listenable: s,
-        builder: (context, _) => AnimatedSwitcher(
-          duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 350),
+        builder: (context, _) => MAbschnittswechsel(
           child: KeyedSubtree(
             // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
             key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
-            child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+            // Am breiten Bildschirm liegen links die Akte und der Verlauf der Nacht.
+            child: MRahmenBeilage(
+              beilage: FallBeilage(sitzung: s),
+              streifen: VerlaufStreifen(sitzung: s),
+              child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+            ),
           ),
         ),
       ),

@@ -1,0 +1,39 @@
+{
+  "settingId": "blue_palm_motel",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.kueste",
+      "text": "Nach der dritten Palme"
+    },
+    {
+      "id": "ui.einstimmung.titel.motel",
+      "text": "Die Palme ist grün"
+    },
+    {
+      "id": "ui.einstimmung.titel.lucky",
+      "text": "Abendhimmel mit Delfin"
+    },
+    {
+      "id": "ui.einstimmung.titel.theke",
+      "text": "Alle an einer Theke"
+    },
+    {
+      "id": "ui.einstimmung.titel.hitze",
+      "text": "Mint kühlt von innen"
+    },
+    {
+      "id": "ui.einstimmung.titel.delia",
+      "text": "Eine gewisse Delia"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Noch etwas frei"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+ "schlosskeller": {
+  "ahmet": ["charles", 0], "fatma": ["eponine", 0], "olli": ["michael", -1.5], "can": ["george", 2.5],
+  "enes": ["george", 1], "meryem": ["fantine", 0], "murat": ["paul", 1], "serkan": ["michael", 1],
+  "leyla": ["azelma", 0], "emine": ["jane", 0], "tim": ["paul", 2.5], "johanna": ["mary", 0],
+  "zeynep": ["eve", 0], "baran": ["michael", -0.5], "aylin": ["anna", 0], "kaan": ["charles", 2],
+  "dilara": ["vera", 0], "selin": ["estelle", 0], "hakan": ["paul", -2], "tugba": ["mary", 2]
+ },
+ "gewoelbe": {
+  "adnan": ["george", 0], "rojda": ["eve", 0], "merle": ["anna", 0], "jonas": ["paul", 0],
+  "paulina": ["mary", 0], "diyar": ["michael", 0], "emre": ["george", 2], "lejla": ["fantine", 0],
+  "tomasz": ["charles", 0], "annika": ["vera", 0], "berfin": ["estelle", 0], "dino": ["george", -2],
+  "selin": ["jane", 0], "kamil": ["paul", -2], "derya": ["azelma", 0], "amar": ["michael", 2],
+  "henrik": ["charles", 2], "elif": ["mary", 2], "azad": ["paul", 2], "zofia": ["eponine", 1]
+ },
+ "ravensmoor": {
+  "witwe": ["eve", 0], "neffe": ["george", 0], "butler": ["charles", 0], "aerztin": ["mary", 0],
+  "gaertner": ["paul", -2], "koechin": ["eponine", -1], "zofe": ["estelle", 0], "anwalt": ["michael", 0]
+ },
+ "nachtexpress": {
+  "countess": ["vera", -1.5], "watchmaker": ["paul", 0], "singer": ["azelma", 0], "secretary": ["mary", 0],
+  "conductor": ["charles", 0], "student": ["george", 1.5], "doctor": ["anna", -1], "waiter": ["michael", -1.5]
+ },
+ "blue_palm": {
+  "viv": ["eponine", -1], "dale": ["michael", 0], "sol": ["jane", 0], "frank": ["charles", 0],
+  "toby": ["george", 2], "marcy": ["vera", 0], "gus": ["paul", -1], "dottie": ["fantine", -2.5]
+ },
+ "sendeschluss": {
+  "thea": ["eve", -1], "bruno": ["paul", 0], "vera": ["mary", 0], "voss": ["charles", 0],
+  "marlies": ["fantine", 0], "enzo": ["george", 1.5], "poldi": ["michael", -2], "hedda": ["anna", 0]
+ },
+ "abendfrieden": {
+  "hannes": ["michael", 0], "jutta": ["eponine", -1], "ruediger": ["charles", 0], "gisela": ["vera", -2],
+  "hilde": ["azelma", -2.5], "tarek": ["george", 1.5], "walter": ["paul", -2.5], "swantje": ["jane", 0]
+ },
+ "siegel": {
+  "idris": ["charles", 0], "clara": ["anna", 0], "konrad": ["michael", 0], "adelheid": ["vera", -2],
+  "nadia": ["eve", 0], "pip": ["george", 2], "yusuf": ["paul", 1], "harriet": ["mary", 0]
+ },
+ "tagesfall": {
+  "trockener-mantel": [["eve", 0], ["george", 0], ["anna", -1.5]],
+  "kuckuck": [["charles", -2], ["mary", 0], ["jane", 0]],
+  "teekanne": [["fantine", 0], ["paul", -2], ["michael", -0.5]],
+  "alter-atlas": [["azelma", 0], ["george", -2], ["charles", -2]],
+  "eis-im-glas": [["eponine", 0], ["paul", 1.5], ["michael", 1.5]],
+  "regenbogen": [["george", -0.5], ["estelle", -1.5], ["vera", 0]],
+  "grosses-kino": [["charles", 0], ["eve", 0], ["paul", 0]],
+  "frischer-schnee": [["anna", 0], ["michael", 1.5], ["mary", 0]],
+  "roemische-muenze": [["george", -0.5], ["jane", 0], ["charles", -0.5]],
+  "papagei": [["paul", -2], ["michael", 0], ["fantine", 0]],
+  "neumond": [["azelma", 0], ["george", 1.5], ["charles", -2]],
+  "frisch-gestrichen": [["eponine", 0], ["paul", -0.5], ["michael", -2]],
+  "schach": [["george", 0], ["estelle", 0], ["vera", 0]],
+  "licht-aus": [["charles", 1.5], ["eve", 0], ["paul", 1.5]],
+  "eisbaeren": [["anna", 0], ["michael", -2], ["mary", 0]],
+  "stiller-hund": [["george", 0], ["charles", -2], ["jane", 0]],
+  "ebbe": [["paul", 1.5], ["fantine", 0], ["michael", 1.5]],
+  "weisse-schuhe": [["george", -0.5], ["charles", -0.5], ["azelma", 0]],
+  "vollbart": [["paul", 0], ["michael", 0], ["george", -2]],
+  "klavier": [["charles", 1.5], ["paul", 1.5], ["eponine", -1.5]],
+  "erste-elisabeth": [["michael", -0.5], ["estelle", 0], ["vera", 0]],
+  "kirschen": [["eve", -1.5], ["george", 0], ["charles", -2]],
+  "lange-schatten": [["paul", 1.5], ["anna", 0], ["michael", 1.5]],
+  "zeitung": [["george", -0.5], ["mary", 0], ["charles", -0.5]],
+  "pauke": [["jane", 0], ["paul", 0], ["fantine", 0]],
+  "brille": [["michael", -2], ["azelma", 0], ["eponine", 0]],
+  "sonnenuhr": [["estelle", -1.5], ["vera", 0], ["george", -0.5]],
+  "tiefe-spuren": [["eve", 0], ["charles", 0], ["paul", -2]],
+  "stilles-tal": [["michael", -2], ["anna", 0], ["mary", -1.5]],
+  "polarstern": [["jane", 0], ["george", -0.5], ["charles", -0.5]],
+  "kerze": [["fantine", 0], ["paul", 0], ["michael", -2]],
+    "nichte": [["eve", 0], ["george", 0], ["anna", 0]],
+    "hering": [["charles", -0.5], ["mary", 0], ["paul", 1.5]],
+    "strickleiter": [["michael", 0], ["george", -0.5], ["jane", 0]],
+    "busfahrt": [["charles", 1.5], ["paul", 0], ["fantine", 0]],
+    "stern-im-mond": [["azelma", 0], ["michael", 0], ["eponine", 0]],
+    "seidenrosen": [["george", -0.5], ["estelle", 0], ["charles", 1.5]],
+    "dreissigster-februar": [["paul", 0], ["vera", 0], ["michael", -0.5]],
+    "scherben": [["george", 1.5], ["eve", 0], ["anna", 0]],
+    "goldfisch": [["mary", 0], ["charles", 0], ["paul", 0]],
+    "auto-im-schnee": [["michael", -0.5], ["jane", 0], ["fantine", 0]],
+    "ausgleich": [["george", 1.5], ["azelma", 0], ["charles", 0]],
+    "ritterkoch": [["paul", -0.5], ["michael", 1.5], ["eponine", 0]],
+    "uhr-im-spiegel": [["george", 0], ["estelle", 0], ["vera", 0]],
+    "windstille": [["eve", 0], ["charles", 0], ["paul", -0.5]],
+    "hahn": [["michael", 1.5], ["george", 0], ["anna", 0]],
+    "poststempel": [["charles", -0.5], ["paul", 1.5], ["mary", 0]],
+    "weltall": [["michael", 0], ["jane", 0], ["george", 0]],
+    "herz-im-baum": [["charles", -0.5], ["fantine", 0], ["azelma", 0]],
+    "suesser-tee": [["eponine", 0], ["paul", 1.5], ["michael", 0]],
+    "zehnter-mai": [["estelle", 0], ["george", -0.5], ["charles", 1.5]],
+    "stoerche": [["paul", 0], ["michael", 0], ["vera", 0]],
+    "schluesselloch": [["george", -0.5], ["charles", 1.5], ["eve", 0]],
+    "donner-vor-blitz": [["anna", 0], ["paul", 0], ["michael", -0.5]],
+    "handschuhe": [["george", 1.5], ["mary", 0], ["charles", 0]],
+    "spinnen": [["jane", 0], ["paul", 0], ["fantine", 0]],
+    "katze": [["azelma", 0], ["michael", -0.5], ["george", 1.5]],
+    "sonnenuntergang": [["eponine", 0], ["charles", 0], ["estelle", 0]],
+    "dinosaurier": [["vera", 0], ["paul", -0.5], ["michael", 1.5]],
+    "wuerfel": [["george", 0], ["eve", 0], ["anna", 0]],
+    "zusammen-gebunden": [["charles", 0], ["mary", 0], ["jane", 0]],
+    "sechste-saite": [["paul", -0.5], ["fantine", 0], ["azelma", 0]]
+ },
+ "kapitel": {
+  "*": {
+   "nachtradio": ["vera", -1, "funk"], "marcy": ["vera", -1], "marlies": ["fantine", -3, "alt"], "fatma": ["eponine", 0], "merle": ["anna", 0], "jutta": ["jane", -1.5],
+   "walter": ["paul", -2.5], "can": ["george", 2.5], "schneider": ["paul", -3], "rojda": ["eve", 0], "burgwart": ["michael", -2.5], "swantje": ["azelma", 0],
+   "frank": ["charles", -1.5, "alt"], "enzo": ["george", -1.5, "alt"], "hedda": ["anna", -3, "alt"], "crane": ["michael", 0], "greta": ["mary", 0], "clara": ["anna", 0], "ruby": ["azelma", 0],
+   "kubin": ["charles", -0.5], "sommerfeld": ["mary", -1], "milo": ["azelma", 1.5], "ebert": ["mary", -2], "petersen": ["george", -1]
+  },
+  "geschichte_02": {"nachtradio": ["vera", -1, "nah"], "burgwart": ["michael", -2.5, "telefon"]},
+  "ravensmoor": {"edmund": ["paul", 1, "alt"], "konstabler": ["paul", 3.5]},
+  "ravensmoor_07": {"butler@v_gestaendnis": ["charles", 0, "leise"], "butler@e_wahl": ["charles", 0, "leise"]},
+  "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
+  "siegel": {"miss_wren": ["estelle", -2]},
+  "nachtexpress": {"miss_wren": ["estelle", -3, "alt"]},
+  "sendeschluss": {"greta": ["mary", -2.5]},
+  "blue_palm": {"hedda": ["anna", -1.5]}
+ }
+}

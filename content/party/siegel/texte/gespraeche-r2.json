@@ -1,0 +1,293 @@
+{
+  "settingId": "siegel",
+  "bereich": "gespraech",
+  "hinweis": "Pflichtgespräche Runde 2, alle acht Rollen.",
+  "eintraege": [
+    {
+      "id": "g_adelheid_2_1",
+      "rolle": "adelheid",
+      "runde": 2,
+      "nr": 1,
+      "partner": "harriet",
+      "thema": "Garderobe",
+      "ziel": "Ich will wissen, ob jemand über meine Koffer redet.",
+      "preisgabe": [
+        "luege:luege_adelheid_koffer"
+      ],
+      "text": "In meinen Koffern ist Garderobe, vierzehnmal. Man weiß in der Wüste nie, wer zum Essen kommt. Hat dich jemand danach gefragt?"
+    },
+    {
+      "id": "g_adelheid_2_2",
+      "rolle": "adelheid",
+      "runde": 2,
+      "nr": 2,
+      "partner": "yusuf",
+      "thema": "Nachrichten aus aller Welt",
+      "ziel": "Ich will wissen, was der Professor gefunkt hat.",
+      "preisgabe": [],
+      "text": "Durch dein Gerät geht jede Nachricht, auch die an die Banken. Hat der Professor über mich gesprochen? Du darfst ruhig nicken."
+    },
+    {
+      "id": "g_adelheid_2_3",
+      "rolle": "adelheid",
+      "runde": 2,
+      "nr": 3,
+      "partner": "idris",
+      "thema": "Tee und Teilen",
+      "ziel": "Ich will wissen, ob die andere Person Streit mit dem Professor hatte.",
+      "preisgabe": [],
+      "text": "Du hast den Professor am längsten von uns ertragen. Nie ein lautes Wort. Was hat er dir eigentlich versprochen?"
+    },
+    {
+      "id": "g_konrad_2_1",
+      "rolle": "konrad",
+      "runde": 2,
+      "nr": 1,
+      "partner": "nadia",
+      "thema": "Nur Ersatzteile",
+      "ziel": "Ich will prüfen, ob jemand unter das Tuch geschaut hat.",
+      "preisgabe": [
+        "luege:luege_konrad_kasten"
+      ],
+      "text": "In dem grauen Kasten sind nur Ersatzteile. Sie müssen kühl liegen, das ist ganz normal. Warum fragen heute alle danach?"
+    },
+    {
+      "id": "g_konrad_2_2",
+      "rolle": "konrad",
+      "runde": 2,
+      "nr": 2,
+      "partner": "adelheid",
+      "thema": "Kostenrechnung",
+      "ziel": "Ich will wissen, ob die andere Person Streit um Geld hatte.",
+      "preisgabe": [],
+      "text": "Ich habe einmal ausgerechnet, was ein Eimer Sand hier kostet. Danach konnte ich nicht schlafen. Wie viel hat er dich eigentlich gekostet?"
+    },
+    {
+      "id": "g_konrad_2_3",
+      "rolle": "konrad",
+      "runde": 2,
+      "nr": 3,
+      "partner": "clara",
+      "thema": "Schwarz auf weiß",
+      "ziel": "Ich will wissen, was die andere Person für ihre Arbeit bekommt.",
+      "preisgabe": [],
+      "text": "Deine Zeichnungen stimmen auf den Zentimeter. Meine Schächte leider nicht immer. Was hat der Professor zu deiner Arbeit gesagt?"
+    },
+    {
+      "id": "g_idris_2_1",
+      "rolle": "idris",
+      "runde": 2,
+      "nr": 1,
+      "partner": "konrad",
+      "thema": "Eine Überraschung",
+      "ziel": "Ich will wissen, ob jemand in meine Teekiste schauen will.",
+      "preisgabe": [
+        "luege:luege_idris_grab"
+      ],
+      "text": "Von dem Grab wusste ich nichts, bis wir es gefunden haben. Ich war so überrascht wie alle. Hat jemand etwas anderes gesagt?"
+    },
+    {
+      "id": "g_idris_2_2",
+      "rolle": "idris",
+      "runde": 2,
+      "nr": 2,
+      "partner": "clara",
+      "thema": "Zwei Namen im Sand",
+      "ziel": "Ich will wissen, ob die andere Person auch Ärger mit dem Professor hatte.",
+      "preisgabe": [],
+      "text": "Er sagte immer „mein Grab“ und „mein Buch“. Ich habe dabei auf meine Hände geschaut und du auf deine. Hat dich das auch gestört?"
+    },
+    {
+      "id": "g_idris_2_3",
+      "rolle": "idris",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Ein ruhiger Zug",
+      "ziel": "Ich will wissen, wie weit der Kommissar ist.",
+      "preisgabe": [],
+      "text": "Beim Schach gewinnt, wer weiß, was der andere verschweigt. Sie laufen von Zelt zu Zelt und schreiben. Wer ist am Zug?"
+    },
+    {
+      "id": "g_clara_2_1",
+      "rolle": "clara",
+      "runde": 2,
+      "nr": 1,
+      "partner": "yusuf",
+      "thema": "Der Fluch an der Wand",
+      "ziel": "Ich will wissen, ob jemand an meiner Übersetzung zweifelt.",
+      "preisgabe": [
+        "luege:luege_clara_fluch"
+      ],
+      "text": "An der Wand steht ein furchtbarer Fluch. Wer die Kammer betritt, den holt die Nacht, und so weiter. Oder zweifelt jemand daran?"
+    },
+    {
+      "id": "g_clara_2_2",
+      "rolle": "clara",
+      "runde": 2,
+      "nr": 2,
+      "partner": "konrad",
+      "thema": "Wer kann eine Tür schließen",
+      "ziel": "Ich will wissen, wer sich mit Steintüren auskennt.",
+      "preisgabe": [],
+      "text": "Die Tür wiegt so viel wie ein Klavier, und sie war zu. Du hast die Rollen darunter gebaut. Könnte eine Person sie allein bewegen?"
+    },
+    {
+      "id": "g_clara_2_3",
+      "rolle": "clara",
+      "runde": 2,
+      "nr": 3,
+      "partner": "pip",
+      "thema": "Schattentheater",
+      "ziel": "Ich will wissen, ob die andere Person etwas gesehen hat.",
+      "preisgabe": [],
+      "text": "Abends sieht man auf den Zeltwänden alle Schatten, wie im Theater. Ich zeichne sie manchmal. Was hast du heute Abend dort gesehen?"
+    },
+    {
+      "id": "g_nadia_2_1",
+      "rolle": "nadia",
+      "runde": 2,
+      "nr": 1,
+      "partner": "konrad",
+      "thema": "Vierzehn Koffer",
+      "ziel": "Ich will wissen, ob die andere Person das auch seltsam findet.",
+      "preisgabe": [
+        "beobachtung:b_nadia_koffer"
+      ],
+      "text": "Adelheid hat vierzehn Koffer mitgebracht. Der eine klappert, und ein anderer raschelt wie ein Papierkorb. Du trägst hier doch alles. Was ist darin?"
+    },
+    {
+      "id": "g_nadia_2_2",
+      "rolle": "nadia",
+      "runde": 2,
+      "nr": 2,
+      "partner": "yusuf",
+      "thema": "Amtliche Listen",
+      "ziel": "Ich will prüfen, ob jemand meine Rückseiten gelesen hat.",
+      "preisgabe": [
+        "luege:luege_nadia_listen"
+      ],
+      "text": "Meine Listen sind vollständig und sehr langweilig. Niemand muss sie umdrehen, wirklich niemand. Hat sie jemand umgedreht?"
+    },
+    {
+      "id": "g_nadia_2_3",
+      "rolle": "nadia",
+      "runde": 2,
+      "nr": 3,
+      "partner": "detective",
+      "thema": "Stempel und Siegel",
+      "ziel": "Ich will wissen, ob der Kommissar ordentlich arbeitet.",
+      "preisgabe": [],
+      "text": "Ich prüfe jeden, der hier etwas ausgräbt, auch einen Täter. Haben Sie Ihre Funde nummeriert?"
+    },
+    {
+      "id": "g_pip_2_1",
+      "rolle": "pip",
+      "runde": 2,
+      "nr": 1,
+      "partner": "harriet",
+      "thema": "Roter Staub",
+      "ziel": "Ich will wissen, ob die andere Person auch etwas bemerkt hat.",
+      "preisgabe": [
+        "beobachtung:b_pip_staub"
+      ],
+      "text": "An Idris’ Schachfiguren klebt feiner roter Staub. Dabei ist der Sand hier überall gelb, nur im Grab nicht. Ist dir das auch aufgefallen?"
+    },
+    {
+      "id": "g_pip_2_2",
+      "rolle": "pip",
+      "runde": 2,
+      "nr": 2,
+      "partner": "adelheid",
+      "thema": "Zwei linke Hände",
+      "ziel": "Ich will wissen, ob jemand am Krugregal war.",
+      "preisgabe": [
+        "luege:luege_pip_krug"
+      ],
+      "text": "Mir ist hier noch nie etwas heruntergefallen. Ich stolpere nur sehr laut, das klingt manchmal nach Krug. Hat jemand etwas gehört?"
+    },
+    {
+      "id": "g_pip_2_3",
+      "rolle": "pip",
+      "runde": 2,
+      "nr": 3,
+      "partner": "konrad",
+      "thema": "Rückwärts aufstehen",
+      "ziel": "Ich will die andere Person zum Lachen bringen.",
+      "preisgabe": [],
+      "text": "Seit du meinen Wecker repariert hast, geht er rückwärts. Morgen früh ist es bei mir wieder gestern. Kannst du das auch mit heute Abend machen?"
+    },
+    {
+      "id": "g_harriet_2_1",
+      "rolle": "harriet",
+      "runde": 2,
+      "nr": 1,
+      "partner": "pip",
+      "thema": "Sieben Hefte",
+      "ziel": "Ich will wissen, ob die andere Person das auch komisch findet.",
+      "preisgabe": [
+        "beobachtung:b_harriet_hefte"
+      ],
+      "text": "Clara lässt niemanden in ihre Übersetzung schauen. Heute Nachmittag habe ich es versucht, da hat sie sich auf die Hefte gesetzt. Hat sie dir gesagt, warum?"
+    },
+    {
+      "id": "g_harriet_2_2",
+      "rolle": "harriet",
+      "runde": 2,
+      "nr": 2,
+      "partner": "idris",
+      "thema": "Eine alte Geschichte",
+      "ziel": "Ich will wissen, wie lange die andere Person das Tal kennt.",
+      "preisgabe": [],
+      "text": "Meine Leser wollen wissen, wer dieses Tal am besten kennt. Alle zeigen auf dich. Wie oft warst du eigentlich schon in dem Grab?"
+    },
+    {
+      "id": "g_harriet_2_3",
+      "rolle": "harriet",
+      "runde": 2,
+      "nr": 3,
+      "partner": "nadia",
+      "thema": "Zeile für Zeile",
+      "ziel": "Ich will wissen, wen die andere Person am Nachmittag gesehen hat.",
+      "preisgabe": [],
+      "text": "Bei dir muss jeder seinen Reisepass zeigen, sogar ich. Meiner war sehr langweilig. Welcher war es heute nicht?"
+    },
+    {
+      "id": "g_yusuf_2_1",
+      "rolle": "yusuf",
+      "runde": 2,
+      "nr": 1,
+      "partner": "nadia",
+      "thema": "Es brummt",
+      "ziel": "Ich will wissen, ob die andere Person das auch gehört hat.",
+      "preisgabe": [
+        "beobachtung:b_yusuf_kasten"
+      ],
+      "text": "Bei Konrad steht ein grauer Kasten unter einem Tuch. Er sagt, darin seien Ersatzteile. Aber der Kasten brummt, die ganze Nacht. Hast du schon einmal brummende Ersatzteile gestempelt?"
+    },
+    {
+      "id": "g_yusuf_2_2",
+      "rolle": "yusuf",
+      "runde": 2,
+      "nr": 2,
+      "partner": "clara",
+      "thema": "Nur Rauschen",
+      "ziel": "Ich will wissen, ob nachts jemand zuhört.",
+      "preisgabe": [
+        "luege:luege_yusuf_musik"
+      ],
+      "text": "Nachts ist im Funk nur Rauschen. Manchmal rauscht es im Takt, das liegt am Wetter. Hast du etwas gehört?"
+    },
+    {
+      "id": "g_yusuf_2_3",
+      "rolle": "yusuf",
+      "runde": 2,
+      "nr": 3,
+      "partner": "idris",
+      "thema": "Kurze Welle",
+      "ziel": "Ich will wissen, was die andere Person vom Professor hielt.",
+      "preisgabe": [],
+      "text": "In einem Funkspruch hat man zehn Wörter, dann wird es teuer. Sag mir in zehn Wörtern, wie der Professor war."
+    }
+  ]
+}

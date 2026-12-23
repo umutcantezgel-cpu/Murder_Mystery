@@ -14,7 +14,7 @@ import 'package:mordakte_core/src/party/druck/spielleitung.dart';
 import 'package:test/test.dart';
 
 import 'druck_hilfe.dart';
-import 'kanon_hilfe.dart' show kanon, ladeKanon, leseJson, repoWurzel;
+import 'kanon_hilfe.dart' show kanon, leseJson, repoWurzel;
 
 /// Die ersten 60 Zeichen eines Bausteins, flach wie der Text aus dem PDF.
 String _anfang(String s) {
@@ -426,11 +426,8 @@ void main() {
       }
     });
 
-    test('andere Akten: keine Einstimmung, also keine Abschnitte; die neuen Bausteine gibt es nur im Schlosskeller', () {
+    test('Die Bausteine der Spielleitung gibt es nur im Schlosskeller, dem einzigen Druckspiel', () {
       final basis = Textsammlung.lade((p) => leseJson('$repoWurzel/content/party/basis-ui/$p'));
-      for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm']) {
-        expect(Einstimmung.aus(ladeKanon(akte)), isNull, reason: akte);
-      }
       for (final kennung in ['ui.druck.spielleitung.vorgeschichte', 'ui.druck.spielleitung.gespielt', 'ui.druck.spielleitung.ohne_moment']) {
         expect(basis.bausteine.containsKey(kennung), isFalse, reason: kennung);
         expect(druckTexte.sammlung.bausteine.containsKey(kennung), isTrue, reason: kennung);

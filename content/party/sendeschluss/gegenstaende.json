@@ -1,0 +1,555 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Gegenstände und Indizien. Lage = wo der Gegenstand während der Ermittlungsrunden ist; sie ist in allen Pfaden gleich (Regel K-1), außer beim versteckten letzten Blatt. Jede Spur nennt, in welchen Pfaden sie entsteht (entstehtWenn: immer oder pfade), was sie dort zeigt und was in den anderen Pfaden zu sehen ist (harmlos). Das letzte Blatt ist nie ein Kartenmarker; seine vier möglichen Verstecke gibt es in allen Pfaden als gleiche Untersuchungsziele.",
+  "nebendelikte": [
+    {
+      "id": "nd_schrei",
+      "person": "vera",
+      "text": "Lässt ihren berühmten Schrei seit Jahren vom Tonband einspielen.",
+      "duText": "Du lässt deinen berühmten Schrei seit Jahren vom Tonband einspielen."
+    },
+    {
+      "id": "nd_presse",
+      "person": "voss",
+      "text": "Hat einer Zeitung für Geld den Mörder der Serie verraten und den Namen nur geraten.",
+      "duText": "Du hast einer Zeitung für Geld den Mörder der Serie verraten. Den Namen hast du nur geraten."
+    },
+    {
+      "id": "nd_hochzeit",
+      "person": "bruno",
+      "text": "Filmt sonntags gegen Geld Hochzeiten mit der Kamera des Hauses.",
+      "duText": "Du filmst sonntags gegen Geld Hochzeiten mit der Kamera des Hauses."
+    },
+    {
+      "id": "nd_kostueme",
+      "person": "thea",
+      "text": "Verleiht die Kostüme des Hauses gegen Geld an einen Faschingsverein.",
+      "duText": "Du verleihst die Kostüme des Hauses gegen Geld an einen Faschingsverein."
+    },
+    {
+      "id": "nd_teller",
+      "person": "poldi",
+      "text": "Hat für ein einziges Geräusch zwölf Teller der Kantine zerbrochen und es auf die Hauskatze geschoben.",
+      "duText": "Du hast für ein einziges Geräusch zwölf Teller der Kantine zerbrochen und es auf die Hauskatze geschoben."
+    },
+    {
+      "id": "nd_mikrofon",
+      "person": "hedda",
+      "text": "Lässt in den Pausen heimlich die Mikrofone offen und hört zu.",
+      "duText": "Du lässt in den Pausen heimlich die Mikrofone offen und hörst zu."
+    },
+    {
+      "id": "nd_sonntag",
+      "person": "enzo",
+      "text": "Leiht sich sonntags heimlich die Scheinwerfer des Hauses aus.",
+      "duText": "Du leihst dir sonntags heimlich die Scheinwerfer des Hauses aus."
+    },
+    {
+      "id": "nd_zettel",
+      "person": "marlies",
+      "text": "Liest jede Ansage heimlich von einem Zettel unter dem Tisch ab.",
+      "duText": "Du liest jede Ansage heimlich von einem Zettel unter dem Tisch ab."
+    }
+  ],
+  "gegenstaende": [
+    {
+      "id": "ohrensessel",
+      "name": "Ohrensessel der Kulisse",
+      "beschreibung": "Der Ohrensessel von Lord Ashcombe. Hier saß Quast, als das Licht wieder anging.",
+      "lage": {
+        "einrichtung": "ohrensessel",
+        "ort": "am_ohrensessel",
+        "stelle": "in der Mitte der Kulisse"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_sessel_dolch",
+          "stelle": "unter dem Kissen",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Unter dem Kissen steckt der Theaterdolch. Jemand hat ihn gegen den echten Brieföffner aus dem Autorenzimmer getauscht.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        },
+        {
+          "id": "spur_sessel_voss",
+          "stelle": "Spalt neben der Lehne",
+          "entstehtWenn": {
+            "pfade": [
+              "voss"
+            ]
+          },
+          "zeigt": "Zwischen Polster und Lehne steckt ein abgebrochener Rotstift. Er ist angekaut, wie alle Stifte von Voss.",
+          "harmlos": "Zwischen Polster und Lehne stecken nur Krümel und ein alter Knopf.",
+          "rolle": {
+            "voss": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_sessel_thea",
+          "stelle": "Rückenlehne",
+          "entstehtWenn": {
+            "pfade": [
+              "thea"
+            ]
+          },
+          "zeigt": "In der Rückenlehne steckt eine gebogene Perückennadel. Solche Nadeln trägt im Haus nur Thea, und immer am Kragen.",
+          "harmlos": "Die Rückenlehne ist glatt, nur eine Naht ist lose.",
+          "rolle": {
+            "thea": "schluesselbeweis"
+          }
+        },
+        {
+          "id": "spur_sessel_bruno",
+          "stelle": "Armlehne",
+          "entstehtWenn": {
+            "pfade": [
+              "bruno"
+            ]
+          },
+          "zeigt": "An der Armlehne klebt ein Streifen weißes Klebeband. Darauf stehen Zahlen in Brunos Handschrift, seine Marken für die Schärfe.",
+          "harmlos": "Auf der Armlehne liegt etwas Puder von der letzten Probe.",
+          "rolle": {
+            "bruno": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stola_vera",
+      "name": "Veras weiße Stola",
+      "beschreibung": "Eine weiße Stola mit langen Fransen. Vera trägt sie seit Beginn der Sendung.",
+      "lage": {
+        "traeger": "vera",
+        "stelle": "um Veras Schultern"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_stola_siegel",
+          "stelle": "Fransen",
+          "entstehtWenn": {
+            "pfade": [
+              "vera"
+            ]
+          },
+          "zeigt": "In den Fransen hängt ein Krümel roter Siegellack. Er passt genau zum Siegel auf dem Umschlag mit dem letzten Blatt.",
+          "harmlos": "In den Fransen hängen nur zwei Pailletten vom Abendkleid.",
+          "rolle": {
+            "vera": "schluesselbeweis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kamerakoffer",
+      "name": "Brunos Kamerakoffer",
+      "beschreibung": "Ein flacher schwarzer Koffer mit zwei Schlössern. Er steht an der Wand des Studios.",
+      "lage": {
+        "einrichtung": "kamerakoffer",
+        "ort": "am_kamerakoffer",
+        "stelle": "an der Wand des Studios"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_koffer_hochzeit",
+          "stelle": "oberes Fach",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Im Koffer liegt die kleine Filmkamera des Hauses, dazu eine Rolle mit der Aufschrift „Hochzeit Krause“. Darauf angesprochen gibt Bruno zu: Er filmt sonntags gegen Geld.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_hochzeit",
+          "widerlegt": [
+            "luege_bruno_koffer"
+          ]
+        },
+        {
+          "id": "spur_koffer_foto",
+          "stelle": "unter der Filmrolle",
+          "entstehtWenn": {
+            "pfade": [
+              "bruno"
+            ]
+          },
+          "zeigt": "Unter der Filmrolle liegt ein Foto von Brunos Bruder Karl. Auf der Rückseite steht in Quasts Schrift: „So stellt sich jeder unseren Mörder vor.“",
+          "harmlos": "Unter der Filmrolle liegt ein getrockneter Brautstrauß.",
+          "rolle": {
+            "bruno": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tonband_schrei",
+      "name": "Tonbandschachtel auf dem Geräuschetisch",
+      "beschreibung": "Eine graue Pappschachtel mit einem Tonband. Sie liegt immer griffbereit auf dem Geräuschetisch.",
+      "lage": {
+        "einrichtung": "geraeuschetisch",
+        "ort": "am_geraeuschetisch",
+        "stelle": "auf dem Geräuschetisch"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_band_schrei",
+          "stelle": "Deckel",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Auf dem Deckel steht: „Schrei Vera, laut“. Darauf angesprochen gibt Vera zu: Ihr berühmter Schrei kommt seit Jahren vom Band.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_schrei",
+          "widerlegt": [
+            "luege_vera_schrei"
+          ]
+        },
+        {
+          "id": "spur_band_zettel",
+          "stelle": "unter dem Tonband",
+          "entstehtWenn": {
+            "pfade": [
+              "vera"
+            ]
+          },
+          "zeigt": "Unter dem Tonband liegt ein Zettel in Quasts Schrift: „Heute ohne Band! Das ganze Land soll es hören.“",
+          "harmlos": "Unter dem Tonband liegt ein Rezept für Salbeitee.",
+          "rolle": {
+            "vera": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "regiebuch",
+      "name": "Regiebuch von Voss",
+      "beschreibung": "Ein dickes Buch mit schwarzem Einband und vielen roten Strichen. Es liegt auf dem Regiepult.",
+      "lage": {
+        "einrichtung": "regiepult",
+        "ort": "am_regiepult",
+        "stelle": "auf dem Regiepult"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_buch_quittung",
+          "stelle": "zwischen den Seiten",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Zwischen den Seiten steckt eine Quittung der Zeitung „Stadtbote“: „Für den Namen des Mörders“. Darauf angesprochen gibt Voss zu: Er hat den Namen verkauft und nur geraten.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_presse",
+          "widerlegt": [
+            "luege_voss_presse"
+          ]
+        },
+        {
+          "id": "spur_buch_abspann",
+          "stelle": "letzte Seite",
+          "entstehtWenn": {
+            "pfade": [
+              "voss"
+            ]
+          },
+          "zeigt": "Auf der letzten Seite klebt ein Entwurf für den Abspann. Der Name Voss ist dick durchgestrichen. Daneben steht in Quasts Schrift: „So nicht.“",
+          "harmlos": "Auf der letzten Seite klebt ein Plan mit den Wegen der Kameras.",
+          "rolle": {
+            "voss": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kostuemstange",
+      "name": "Kleiderstange im Fundus",
+      "beschreibung": "Eine lange Kleiderstange mit sieben leeren Bügeln zwischen den Mänteln.",
+      "lage": {
+        "einrichtung": "kleiderstange",
+        "ort": "an_der_kleiderstange",
+        "stelle": "im Fundus"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_stange_verein",
+          "stelle": "leere Bügel",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "An den leeren Bügeln hängen Zettel mit dem Stempel eines Faschingsvereins. Darauf angesprochen gibt Thea zu: Sie verleiht die Kostüme gegen Geld.",
+          "rolle": {
+            "alle": "nebendelikt"
+          },
+          "nebendelikt": "nd_kostueme",
+          "widerlegt": [
+            "luege_thea_fundus"
+          ]
+        },
+        {
+          "id": "spur_stange_brief",
+          "stelle": "Manteltasche",
+          "entstehtWenn": {
+            "pfade": [
+              "thea"
+            ]
+          },
+          "zeigt": "In einer Manteltasche steckt ein Brief von Thea an Quast. Eine Zeile ist angestrichen, daneben steht: „Kommt heute im Fernsehen!“",
+          "harmlos": "In einer Manteltasche steckt eine Rechnung der Reinigung.",
+          "rolle": {
+            "thea": "zusatzindiz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oelbild_tresor",
+      "name": "Ölbild in der Kulisse",
+      "beschreibung": "Ein gemalter Vorfahr mit strengem Blick. Hinter dem Rahmen ist ein falscher Tresor aus Pappe.",
+      "lage": {
+        "einrichtung": "oelbild",
+        "ort": "am_oelbild",
+        "stelle": "an der Rückwand der Kulisse"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_tresor_blatt",
+          "stelle": "falscher Tresor",
+          "entstehtWenn": {
+            "pfade": [
+              "vera"
+            ]
+          },
+          "zeigt": "Im falschen Tresor hinter dem Ölbild liegt der versiegelte Umschlag mit dem letzten Blatt. Am roten Siegel fehlt eine Ecke.",
+          "harmlos": "Im falschen Tresor hinter dem Ölbild liegt nur eine tote Fliege.",
+          "rolle": {
+            "vera": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drehbuchordner",
+      "name": "Ordner mit alten Drehbüchern",
+      "beschreibung": "Fünf dicke Ordner mit den Drehbüchern der ersten Folgen. Sie stehen im Filmarchiv.",
+      "lage": {
+        "einrichtung": "drehbuchregal",
+        "ort": "am_drehbuchregal",
+        "stelle": "im Regal des Filmarchivs"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_ordner_blatt",
+          "stelle": "zwischen Folge vier und Folge fünf",
+          "entstehtWenn": {
+            "pfade": [
+              "voss"
+            ]
+          },
+          "zeigt": "Zwischen den Drehbüchern der Folgen vier und fünf steckt der versiegelte Umschlag mit dem letzten Blatt.",
+          "harmlos": "In den Ordnern stecken fünf Drehbücher mit vielen Kaffeeflecken.",
+          "rolle": {
+            "voss": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "testbilddose",
+      "name": "Filmdose mit der Aufschrift „Testbild“",
+      "beschreibung": "Eine flache Filmdose. Niemand im Haus hat je Lust gehabt, sie zu öffnen.",
+      "lage": {
+        "einrichtung": "filmregal",
+        "ort": "am_filmregal",
+        "stelle": "im Regal des Filmarchivs"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_dose_blatt",
+          "stelle": "Dose",
+          "entstehtWenn": {
+            "pfade": [
+              "bruno"
+            ]
+          },
+          "zeigt": "In der Filmdose mit der Aufschrift „Testbild“ liegt der versiegelte Umschlag mit dem letzten Blatt.",
+          "harmlos": "In der Filmdose liegt wirklich das Testbild, zwei Stunden lang.",
+          "rolle": {
+            "bruno": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "perueckenkopf",
+      "name": "Perückenkopf in der Maske",
+      "beschreibung": "Ein Holzkopf mit blonder Perücke. Jemand hat ihm Wimpern aufgemalt.",
+      "lage": {
+        "einrichtung": "perueckenregal",
+        "ort": "am_perueckenregal",
+        "stelle": "im Regal der Maske"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_perueckenkopf_blatt",
+          "stelle": "unter der Perücke",
+          "entstehtWenn": {
+            "pfade": [
+              "thea"
+            ]
+          },
+          "zeigt": "Unter der blonden Perücke liegt, sauber gefaltet, der versiegelte Umschlag mit dem letzten Blatt.",
+          "harmlos": "Unter der blonden Perücke ist nur der Holzkopf. Er schaut beleidigt.",
+          "rolle": {
+            "thea": "fundort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "letztes_blatt",
+      "name": "Das letzte Blatt",
+      "beschreibung": "Ein versiegelter Umschlag mit der letzten Seite der Serie. Seit der Dunkelminute ist er verschwunden.",
+      "lage": {
+        "versteckt": true
+      },
+      "sichtbar": false,
+      "versteckJePfad": {
+        "vera": {
+          "einrichtung": "oelbild",
+          "ort": "am_oelbild",
+          "stelle": "im falschen Tresor hinter dem Ölbild"
+        },
+        "voss": {
+          "einrichtung": "drehbuchregal",
+          "ort": "am_drehbuchregal",
+          "stelle": "zwischen den alten Drehbüchern im Filmarchiv"
+        },
+        "bruno": {
+          "einrichtung": "filmregal",
+          "ort": "am_filmregal",
+          "stelle": "in der Filmdose mit der Aufschrift „Testbild“"
+        },
+        "thea": {
+          "einrichtung": "perueckenregal",
+          "ort": "am_perueckenregal",
+          "stelle": "unter der blonden Perücke in der Maske"
+        }
+      }
+    },
+    {
+      "id": "brieffoeffner",
+      "name": "Brieföffner",
+      "beschreibung": "Ein schwerer Brieföffner mit verziertem Griff. Der Theaterdolch der Serie wurde nach ihm gebaut.",
+      "lage": {
+        "einrichtung": "sesseltischchen",
+        "ort": "am_sesseltischchen",
+        "stelle": "in ein Tuch gewickelt auf dem Tischchen"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_oeffner_griff",
+          "stelle": "Griff",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Der Griff ist sauber abgewischt. Der Brieföffner lag bis zum frühen Abend auf Quasts Schreibtisch, und das Autorenzimmer ist nie abgesperrt.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uebertragungswagen",
+      "name": "Übertragungswagen im Hof",
+      "beschreibung": "Ein grauer Wagen mit einer Antenne auf dem Dach. Er steht im Innenhof und ist ganz mit Eis überzogen.",
+      "lage": {
+        "einrichtung": "uebertragungswagen",
+        "ort": "am_uebertragungswagen",
+        "stelle": "im Innenhof"
+      },
+      "sichtbar": true,
+      "spuren": [
+        {
+          "id": "spur_wagen_eis",
+          "stelle": "Eis um den Wagen",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Das Eis um den Wagen ist glatt und ohne einen einzigen Kratzer. Seit dem Abend war hier niemand. Von draußen kam der Täter nicht.",
+          "rolle": {
+            "alle": "umgebung"
+          }
+        }
+      ]
+    },
+    {
+      "id": "textheft_vera",
+      "name": "Veras Textheft",
+      "beschreibung": "Ein dünnes Heft mit Veras Text für die letzte Folge.",
+      "lage": {
+        "traeger": "vera",
+        "stelle": "in Veras Hand"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_textheft",
+          "stelle": "letzte Seite",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "In Veras Textheft ist der letzte Schrei dick eingekreist. Daneben steht in ihrer Schrift: „Warum ändern?“",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "vera"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "puderdose_thea",
+      "name": "Theas Puderdose",
+      "beschreibung": "Eine runde Dose aus Blech. Der Deckel klemmt.",
+      "lage": {
+        "traeger": "thea",
+        "stelle": "in Theas Kitteltasche"
+      },
+      "sichtbar": false,
+      "spuren": [
+        {
+          "id": "spur_puderdose",
+          "stelle": "Deckel",
+          "entstehtWenn": {
+            "immer": true
+          },
+          "zeigt": "Im Deckel der Puderdose klebt ein Zettel in Quasts Schrift: „Danke für die schönen Worte.“ Thea hat ihn nicht weggeworfen.",
+          "rolle": {
+            "alle": "motiv"
+          },
+          "belastet": [
+            "thea"
+          ]
+        }
+      ]
+    }
+  ]
+}

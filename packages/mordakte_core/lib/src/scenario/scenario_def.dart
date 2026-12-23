@@ -1,6 +1,7 @@
 import '../util/geom.dart';
 import '../util/ltext.dart';
 import 'catalog.dart';
+import 'gestalt.dart';
 
 /// Ein komplettes, vorgefertigtes Szenario (aus `content/scenarios/*.json`).
 ///
@@ -49,6 +50,37 @@ class ScenarioDef {
     required this.chapters,
     required this.endings,
   });
+
+  /// Dieselbe Welt ohne Niederschlag und Blitz (Bilder von vor dem Unwetter).
+  ScenarioDef ohneWetter() => ScenarioDef(
+        id: id,
+        title: title,
+        tagline: tagline,
+        synopsis: synopsis,
+        difficulty: difficulty,
+        minutes: minutes,
+        theme: ThemeDef(
+          palette: theme.palette,
+          weather: 'none',
+          lightning: false,
+          backdrop: theme.backdrop,
+          dayAmbient: theme.dayAmbient,
+          nightAmbient: theme.nightAmbient,
+        ),
+        map: map,
+        hotspots: hotspots,
+        items: items,
+        victim: victim,
+        traits: traits,
+        suspects: suspects,
+        motives: motives,
+        weapons: weapons,
+        story: story,
+        clues: clues,
+        combos: combos,
+        chapters: chapters,
+        endings: endings,
+      );
 
   late final Map<String, HotspotDef> hotspotById = {for (final h in hotspots) h.id: h};
   late final Map<String, SuspectDef> suspectById = {for (final s in suspects) s.id: s};
@@ -104,7 +136,10 @@ class ThemeDef {
   final bool lightning;
 
   /// Kulisse rund um die Karte (nur Darstellung): `none`, `keller`, `burg`,
-  /// `garten`, `gleis`, `motel` oder `schloss` (Ebenen des langen Abends).
+  /// `garten`, `moor` (Garten am überfluteten Moor, vor der Zeit der Autos),
+  /// `gleis`, `motel`, `schloss` (Ebenen des langen Abends), `wueste`,
+  /// `kleingarten` (Nachbargärten am Bahndamm), `tannenhoehe` (vereister Hügel
+  /// mit Sendemast über der Stadt) oder `altstadt` (Häuserzeilen am Markt).
   final String backdrop;
 
   /// Helligkeit bei Tag (0..1) und Restlicht in der Nacht (0..1).
@@ -117,7 +152,13 @@ class ThemeDef {
   ];
 
   static const weathers = {'rain', 'snow', 'neon', 'dust', 'none'};
-  static const backdrops = {'none', 'keller', 'burg', 'garten', 'gleis', 'motel', 'schloss'};
+  static const backdrops = {'none', 'keller', 'burg', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt'};
+
+  /// Liegt draußen Schnee oder Eis? Auf der Tannenhöhe auch bei Eisregen.
+  bool get verschneit => weather == 'snow' || backdrop == 'tannenhoehe';
+
+  /// Haus mit Garten, gleich in welcher Umgebung.
+  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt'}.contains(backdrop);
 
   ThemeDef({
     required this.palette,
@@ -239,15 +280,23 @@ class PropDef {
   /// Optionale Farbüberschreibung `#rrggbb`.
   final String? color;
 
-  PropDef({required this.type, required this.x, required this.y, this.color});
+  /// Wie das Ding aussieht, wenn seine Art zu grob ist (siehe `gestalt.dart`).
+  /// Ändert nie, ob es blockiert, leuchtet oder die Sicht verdeckt.
+  final String? gestalt;
+
+  PropDef({required this.type, required this.x, required this.y, this.color, this.gestalt});
 
   PropSpec get spec => propCatalog[type] ?? const PropSpec(true, 0.5);
+
+  /// Oberkante der Zeichnung.
+  double get hoehe => gestaltHoehen[gestalt] ?? propCatalog[gestalt]?.height ?? spec.height;
 
   factory PropDef.fromJson(Map<String, dynamic> j) => PropDef(
         type: j['type'] as String,
         x: _int(j['x']),
         y: _int(j['y']),
         color: j['color'] as String?,
+        gestalt: j['gestalt'] as String?,
       );
 }
 
@@ -383,6 +432,15 @@ class LookDef {
   /// (etwa kein Bart). Ohne Angabe entscheidet der Renderer nach der Kleidung.
   final String? gender;
 
+  /// Optional die Kleidung in Worten (Kanon `visualSpecs.outfit`): Der Zeichner
+  /// leitet Schnitt, Hose und Schuhe daraus ab. Nur für die Darstellung.
+  final String? clothing;
+
+  /// Optional Erkennungszeichen und Gestalt in Worten (Kanon
+  /// `distinguishingFeature`, `silhouette`, `accessories`): Brille, Bart,
+  /// Umhängetasche, Stift hinter dem Ohr. Nur für die Darstellung.
+  final String? feature;
+
   const LookDef({
     this.coat = '#3a3a44',
     this.skin = '#e0b89a',
@@ -392,6 +450,8 @@ class LookDef {
     this.outfit = 'suit',
     this.headColor,
     this.gender,
+    this.clothing,
+    this.feature,
   });
 
   static const hats = {'none', 'bowler', 'fedora', 'cap', 'bun', 'top', 'beret', 'cloche', 'kopftuch'};
@@ -409,6 +469,8 @@ class LookDef {
         outfit: j['outfit'] as String? ?? 'suit',
         headColor: j['headColor'] as String?,
         gender: j['gender'] as String?,
+        clothing: j['clothing'] as String?,
+        feature: j['feature'] as String?,
       );
 
   Map<String, dynamic> toJson() => {
@@ -420,6 +482,8 @@ class LookDef {
         'outfit': outfit,
         if (headColor != null) 'headColor': headColor,
         if (gender != null) 'gender': gender,
+        if (clothing != null) 'clothing': clothing,
+        if (feature != null) 'feature': feature,
       };
 }
 

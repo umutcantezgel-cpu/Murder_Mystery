@@ -1,0 +1,1093 @@
+{
+  "format": "erzaehlung/1",
+  "akte": "sendeschluss",
+  "hinweis": "Randgespräche mit unbesetzten Zeugen. Sie geben nur preis, was die Figur in Pflichtgesprächen allen sagt (pfade: alle), und ihre öffentliche Behauptung. Nie Würfel, nie Zeit, nie Wertung (ERZAEHLREGELN.md). Erzähler und Epiloge duzen wie der Erzähler des Falls; die Zeugen siezen.",
+  "gespraeche": [
+    {
+      "id": "marlies_erstes",
+      "figur": "marlies",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Marlies faltet die Hände und lächelt genau drei Sekunden lang. „Guten Abend. Leider haben wir eine kleine Störung. Womit darf ich Ihnen helfen?“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ihre Stimme kenne ich aus meinem Wohnzimmer. Sie beruhigt sogar meinen Wellensittich.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie, als das Studio dunkel wurde?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie hätten einmal das Wetter von gestern angesagt.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Diesmal dauert das Lächeln länger. „Grüßen Sie ihn von mir. Vor jeder Ansage zittern mir die Knie, wissen Sie. Zum Glück zeigt die Kamera nur den Rest.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Davon merkt man nichts. Sie haben sicher auch heute gut aufgepasst.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und wo waren diese Knie heute um neun?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„In der Maske, vor dem Spiegel. Eine Ansagerin wartet immer irgendwo.“ Sie zupft an ihrem weißen Kragen.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer wartet, sieht viel. Ist Ihnen etwas aufgefallen?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Nur gewartet? Den ganzen Abend?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe vorhin etwas gefunden. Sie haben ein gutes Auge für Kleinigkeiten.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "Das Lächeln fällt um eine halbe Sekunde zu früh. „Das Wetter von gestern? Es hat an beiden Tagen geregnet.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Verzeihen Sie. Das war ein schlechter Scherz.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Sie weichen mir aus.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Marlies beugt sich vor. „Zehn Minuten vor der Dunkelminute setzte ich mich in den Frisierstuhl. Thea begann, mich für die letzte Ansage zu pudern. Bis dahin war alles wie jeden Mittwoch.“",
+          "preisgabe": [
+            "beobachtung:b_marlies_maske"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "marlies_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Bitte haben Sie etwas Geduld.“ Es klingt, als stünde sie schon wieder vor der Kamera.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "„Wir unterbrechen dieses Gespräch.“ Marlies dreht ihren Stuhl zum Spiegel. Fürs Erste ist die Sendung vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "marlies_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "marlies_nachtrag",
+      "figur": "marlies",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "marlies_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Marlies winkt dich mit zwei Fingern heran. „Ich habe noch eine Durchsage. Aber leise, bitte.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich bin ganz Ohr.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bitte die Kurzfassung.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Im Fundus hängen seit heute sieben leere Bügel. Ich habe Thea gefragt, und sie lachte nur und wechselte das Thema. Sonst wechselt sie nie das Thema. Sonst wechselt sie nur Perücken.“",
+          "preisgabe": [
+            "beobachtung:b_marlies_buegel"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "marlies_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Sieben leere Bügel im Fundus. Thea lacht darüber. Ende der Durchsage.“",
+          "preisgabe": [
+            "beobachtung:b_marlies_buegel"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "marlies_versoehnung",
+      "figur": "marlies",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "marlies_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Marlies übt vor dem Spiegel ein Lächeln und sieht dich darin sehr wohl.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin unhöflich, Fräulein Engel. Es tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ich warte noch auf eine Antwort.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Das geübte Lächeln wird ein echtes. „Angenommen. Wir setzen unser Programm fort.“",
+          "geste": "nicken",
+          "setzt": [
+            "marlies_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Dieses Programm ist leider nicht verfügbar.“ Sie pudert sich die Nase, sehr gründlich.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "enzo_erstes",
+      "figur": "enzo",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Enzo steht auf Zehenspitzen und dreht an einer Lampe, die schon längst gerade hängt. „Moment. Licht ist wie Nudeln, eine Minute zu lang, und alles ist vorbei. Sie wollen etwas fragen?“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich habe noch nie so einen schönen falschen Abendhimmel gesehen wie Ihren.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie in der Dunkelminute?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie hätten einmal den Direktor im Dunkeln sitzen lassen.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er strahlt heller als seine Lampen. „Drei Folien, eine blaue, eine rosa und ein Geheimnis. Quast hat nie etwas dazu gesagt. Siebzehnmal geprobt, und nie ein Wort.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann sage ich es. Und wer so genau hinsieht, bemerkt auch anderes.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schön. Und wo standen Sie um neun?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Am Lichtpult, wo sonst? Einer muss das Licht wieder anmachen.“ Er klopft auf seine Handschuhe.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Von dort sieht man das ganze Studio. Was ist Ihnen aufgefallen?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Allein? Und das soll ich glauben?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Halten Sie es einmal ins Licht.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Der Direktor? Der saß im Dunkeln, weil er eingeschlafen war!“ Seine Hände fliegen durch die Luft.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das ist natürlich etwas anderes. Entschuldigung.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Reden Sie nicht mit den Händen, reden Sie mit mir.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Enzo sieht sich um und kommt näher. „Bis zur Dunkelminute saß Bruno auf dem Hocker hinter Kamera zwei. Ich stand am Lichtpult, zwei Schritte daneben. Dann kam das Zeichen, und ich machte alles aus.“",
+          "preisgabe": [
+            "beobachtung:b_enzo_kamera"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "enzo_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Fragen Sie die im Ton, die hören mehr, als ich sehe.“ Er summt und dreht weiter an seiner Lampe.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "„Basta. Ich habe hundert Lampen, und keine schreit mich an.“ Enzo zieht die Handschuhe an. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "enzo_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enzo_nachtrag",
+      "figur": "enzo",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "enzo_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Enzo leuchtet dir mit einer Taschenlampe den Weg. „Kommen Sie, kommen Sie. Ich habe nachgedacht, das passiert mir nachts immer.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Gut, dass Sie wach sind. Was gibt es?",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann schnell, bitte.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Brunos Kamerakoffer ist seit Wochen abgeschlossen. Früher stand er immer offen, und ich nahm mir Bonbons heraus. Ich vermisse die Bonbons.“ Er macht die Taschenlampe aus, als hätte er zu viel gesagt.",
+          "preisgabe": [
+            "beobachtung:b_enzo_koffer"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "enzo_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Brunos Koffer. Früher offen, seit Wochen zu. Mehr weiß ich nicht.“",
+          "preisgabe": [
+            "beobachtung:b_enzo_koffer"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "enzo_versoehnung",
+      "figur": "enzo",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "enzo_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Enzo putzt eine Glühbirne, die längst sauber ist, und summt sehr falsch.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war grob zu Ihnen. Das hatten Sie nicht verdient.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wir waren noch nicht fertig.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Das Summen findet den richtigen Ton. „Va bene. In diesem Licht sehen alle müde aus, auch ich.“",
+          "geste": "nicken",
+          "setzt": [
+            "enzo_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Ich schon.“ Er dreht die Glühbirne ein und dir den Rücken zu.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "poldi_erstes",
+      "figur": "poldi",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Poldi klopft zweimal auf den Tisch, öffnet eine winzige Tür ohne Zimmer und schaut dich darüber an. „Herein! Entschuldigen Sie, eine alte Gewohnheit. Was darf es sein?“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Können Sie mir ein Pferd machen? Nur ein kleines.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was haben Sie in der Dunkelminute gemacht?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Ihr berühmtes Gewitter sei bloß ein Backblech.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Zwei halbe Kokosnüsse, und ein Pony trabt über den Tisch. „Seit dreißig Jahren mache ich das. Der Regen kommt aus Erbsen, der Schnee aus Kartoffelmehl. Nur die Stille ist immer echt.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so gut hört, dem entgeht doch nichts.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Hübsch. Und was hörten Sie heute?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Meine Arbeit. Wind, Schritte, eine Tür. Alles aus diesen Kisten.“ Er tätschelt eine davon wie einen Hund.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Und wer stand dabei in Ihrer Nähe?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und sonst war da nichts? Gar nichts?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Hören Sie sich das an. Ich habe es vorhin gefunden.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "Poldi legt eine Hand aufs Herz. „Ein Backblech! Mein Herr oder meine Dame, es sind zwei Backbleche.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich nehme alles zurück und verneige mich.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann erklären Sie mir lieber den heutigen Abend.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Er macht mit zwei Fingern ein paar Schritte auf der Tischkante. „Kurz vor neun ging Vera aus dem Bild. Für die Dunkelminute hat sie ihren festen Platz neben meinem Geräuschetisch. Das steht so im Regieplan, schon seit der ersten Folge.“",
+          "preisgabe": [
+            "beobachtung:b_poldi_platz"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "poldi_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Fragen Sie doch jemanden, der etwas sieht. Ich bin nur fürs Hören da.“ Die winzige Tür fällt ins Schloss.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Poldi zieht einen Faden, und es klingt, als ginge ein schweres Tor zu. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "poldi_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "poldi_nachtrag",
+      "figur": "poldi",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "poldi_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Poldi lässt für dich einen kleinen Trommelwirbel erklingen. „Da sind Sie ja! Mir ist etwas eingefallen, während ich die Erbsen zählte.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Für einen Trommelwirbel nehme ich mir immer Zeit.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ohne Trommel, bitte.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Vera fragt jeden Mittwoch nach einer bestimmten Tonbandschachtel. Vor der Sendung will sie immer wissen, ob sie noch auf meinem Tisch liegt. Ich sage dann: Gnädige Frau, wo soll sie denn hin?“",
+          "preisgabe": [
+            "beobachtung:b_poldi_schachtel"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "poldi_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Eine Tonbandschachtel auf meinem Tisch. Vera fragt jeden Mittwoch danach. Punkt.“",
+          "preisgabe": [
+            "beobachtung:b_poldi_schachtel"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "poldi_versoehnung",
+      "figur": "poldi",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "poldi_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Poldi sortiert Türklinken nach Größe und tut, als hörte er dich nicht. Ausgerechnet er.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich habe mich vorhin im Ton vergriffen. Verzeihen Sie mir, Herr Navratil.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Stellen Sie sich nicht taub.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er drückt eine Klinke, und es klingt wie eine Tür, die aufgeht. „Bitte sehr. Hereinspaziert.“",
+          "geste": "nicken",
+          "setzt": [
+            "poldi_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "Er drückt eine Klinke, und es klingt wie eine Tür, die zugeht.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "hedda_erstes",
+      "figur": "hedda",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Hedda schiebt die Kopfhörer in den Nacken und sieht dich an, ohne etwas zu sagen. Es dauert eine Weile. „Sie atmen durch die Nase“, sagt sie dann. „Gut. Fragen Sie.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "So still wie hier war es heute noch nirgends. Darf ich kurz stehen bleiben?",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was haben Sie in der Dunkelminute gehört?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie hätten einmal bei laufendem Band geschnarcht.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "„Die meisten halten das keine zehn Sekunden aus.“ Sie schiebt dir einen Hocker hin. „Eierkartons an der Wand. Billig, aber sie schlucken jedes dumme Wort.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann bleibt nur das Wichtige übrig. Was war heute wichtig?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Meine Zeit ist knapp. Was haben Sie gehört?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Ich saß in der Tonkabine und hörte alle Leitungen mit. Das ist mein Beruf.“ Ihr Finger ruht auf einem Regler.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Und gab es etwas, das nicht ins Drehbuch gehörte?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Alle Leitungen? Und trotzdem wissen Sie nichts?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Vielleicht erkennen Sie den Klang.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "Eine Augenbraue hebt sich. „Das war der Direktor. Ich habe das Band noch.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das würde ich gern einmal hören. Verzeihen Sie die Frage.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Lenken Sie nicht ab.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Sie spult ein Stück zurück und lässt das Band laufen. „Im Drehbuch stehen für die Dunkelminute acht Schritte. Auf dem Tonband sind mehr zu hören. Leise, und auf Parkett. Zählen Sie selbst.“",
+          "preisgabe": [
+            "beobachtung:b_hedda_schritte"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "hedda_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Ich melde mich, wenn ich etwas höre.“ Die Kopfhörer sitzen wieder auf den Ohren.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Sie dreht einen Regler herunter und sieht dich dabei an. Deine nächste Frage hörst du selbst kaum noch. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "hedda_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hedda_nachtrag",
+      "figur": "hedda",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "hedda_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Hedda hebt einen Finger, noch bevor du etwas sagst. „Sie sind an der dritten Fliese stehen geblieben. Kommen Sie herein. Ich habe noch etwas.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ihnen entgeht wirklich nichts. Bitte.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "In zwei Sätzen, wenn es geht.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Voss gibt sein Regiebuch seit heute nicht mehr aus der Hand. Sonst liegt es für alle offen auf dem Pult. Er blättert auch anders. Vorsichtiger.“ Sie zuckt mit den Schultern. „Papier hört man gut.“",
+          "preisgabe": [
+            "beobachtung:b_hedda_regiebuch"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "hedda_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Voss und sein Regiebuch. Seit heute gibt er es nicht mehr aus der Hand. Das waren zwei Sätze.“",
+          "preisgabe": [
+            "beobachtung:b_hedda_regiebuch"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "hedda_versoehnung",
+      "figur": "hedda",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "hedda_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Hedda trägt Kopfhörer, aber das Kabel ist nirgends eingesteckt.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war zu laut vorhin. In jeder Hinsicht.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ich weiß, dass Sie mich hören.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie nimmt die Kopfhörer ab. „Jetzt ist die Lautstärke richtig.“",
+          "geste": "nicken",
+          "setzt": [
+            "hedda_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Ja“, sagt sie und schließt die gepolsterte Tür.",
+          "geste": "abwehr"
+        }
+      }
+    }
+  ],
+  "epiloge": [
+    {
+      "id": "marlies_freund_richtig",
+      "figur": "marlies",
+      "flags": [
+        "marlies_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Am nächsten Mittwoch sagt Marlies den neuen Krimi an. Ganz am Ende lächelt sie eine Sekunde länger, und du weißt, für wen."
+    },
+    {
+      "id": "marlies_freund",
+      "figur": "marlies",
+      "flags": [
+        "marlies_freund"
+      ],
+      "text": "Zum Geburtstag bekommst du eine Schallplatte. Darauf sagt Marlies nur deinen Namen an, sehr feierlich."
+    },
+    {
+      "id": "marlies_vertraut",
+      "figur": "marlies",
+      "flags": [
+        "marlies_vertraut"
+      ],
+      "text": "Marlies wünscht dir zum Abschied eine gute Nacht. Es klingt wie im Fernsehen, nur wärmer."
+    },
+    {
+      "id": "marlies_versoehnt",
+      "figur": "marlies",
+      "flags": [
+        "marlies_versoehnt"
+      ],
+      "text": "Marlies reicht dir an der Glastür die Hand. „Störung behoben“, sagt sie."
+    },
+    {
+      "id": "marlies_verstimmt",
+      "figur": "marlies",
+      "flags": [
+        "marlies_verstimmt"
+      ],
+      "text": "Marlies verabschiedet am Morgen alle mit Namen. Bei dir sagt sie: „Und Sie auch.“"
+    },
+    {
+      "id": "enzo_freund_richtig",
+      "figur": "enzo",
+      "flags": [
+        "enzo_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Sommer kommt eine Postkarte aus Verona. Darauf steht: „Hier macht die Sonne das Licht. Ich lerne noch.“"
+    },
+    {
+      "id": "enzo_freund",
+      "figur": "enzo",
+      "flags": [
+        "enzo_freund"
+      ],
+      "text": "Eines Abends brennt vor deiner Tür eine kleine Lampe mit rosa Folie. Von wem sie ist, steht nicht dabei."
+    },
+    {
+      "id": "enzo_vertraut",
+      "figur": "enzo",
+      "flags": [
+        "enzo_vertraut"
+      ],
+      "text": "Als du gehst, macht Enzo im Innenhof alle Lampen für dich an."
+    },
+    {
+      "id": "enzo_versoehnt",
+      "figur": "enzo",
+      "flags": [
+        "enzo_versoehnt"
+      ],
+      "text": "Enzo drückt dir an der Hoftür eine Taschenlampe in die Hand. „Zurückbringen!“"
+    },
+    {
+      "id": "enzo_verstimmt",
+      "figur": "enzo",
+      "flags": [
+        "enzo_verstimmt"
+      ],
+      "text": "Als du gehst, geht im Flur eine Lampe nach der anderen aus, immer kurz vor dir."
+    },
+    {
+      "id": "poldi_freund_richtig",
+      "figur": "poldi",
+      "flags": [
+        "poldi_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Am Telefon meldet sich niemand, nur zwei Kokosnüsse. Dann lacht Poldi und lädt dich zur nächsten Aufnahme ein."
+    },
+    {
+      "id": "poldi_freund",
+      "figur": "poldi",
+      "flags": [
+        "poldi_freund"
+      ],
+      "text": "Mit der Post kommt eine alte Türklinke. Auf dem Zettel steht: „Klingt nach Ihnen.“"
+    },
+    {
+      "id": "poldi_vertraut",
+      "figur": "poldi",
+      "flags": [
+        "poldi_vertraut"
+      ],
+      "text": "Zum Abschied macht Poldi das Geräusch von Beifall. Ein ganzer Saal steht auf."
+    },
+    {
+      "id": "poldi_versoehnt",
+      "figur": "poldi",
+      "flags": [
+        "poldi_versoehnt"
+      ],
+      "text": "Poldi zieht vor dir die Mütze und lässt dabei leise eine Fanfare hören."
+    },
+    {
+      "id": "poldi_verstimmt",
+      "figur": "poldi",
+      "flags": [
+        "poldi_verstimmt"
+      ],
+      "text": "Als du über den Flur gehst, macht Poldi zu jedem deiner Schritte ein Quaken."
+    },
+    {
+      "id": "hedda_freund_richtig",
+      "figur": "hedda",
+      "flags": [
+        "hedda_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Ein Tonband kommt mit der Post. Darauf sind Regen, eine Uhr und Heddas Stimme: „Sie haben gut zugehört.“"
+    },
+    {
+      "id": "hedda_freund",
+      "figur": "hedda",
+      "flags": [
+        "hedda_freund"
+      ],
+      "text": "Hedda schickt dir ein Tonband mit einer Stunde Regen. Es ist, sagt sie, ein Dienstag."
+    },
+    {
+      "id": "hedda_vertraut",
+      "figur": "hedda",
+      "flags": [
+        "hedda_vertraut"
+      ],
+      "text": "Zum Abschied nimmt Hedda die Kopfhörer ganz ab. Das tut sie sonst für niemanden."
+    },
+    {
+      "id": "hedda_versoehnt",
+      "figur": "hedda",
+      "flags": [
+        "hedda_versoehnt"
+      ],
+      "text": "Hedda begleitet dich bis zur Glastür. Sie sagt nichts, aber sie sagt es freundlich."
+    },
+    {
+      "id": "hedda_verstimmt",
+      "figur": "hedda",
+      "flags": [
+        "hedda_verstimmt"
+      ],
+      "text": "Im Flur knackt ein Lautsprecher. Heddas Stimme sagt: „Tür zu, es zieht.“"
+    }
+  ]
+}

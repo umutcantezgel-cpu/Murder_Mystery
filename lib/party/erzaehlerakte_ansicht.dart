@@ -4,18 +4,21 @@ import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../game/detektiv_look.dart';
 import '../klang/klang.dart';
-import '../l10n/gen/app_localizations_de.dart';
+import '../l10n/gen/app_localizations.dart';
+import '../l10n/sprache.dart';
 import '../stil/mappe/online_bausteine.dart' show MOnlineSilhouette;
 import '../stil/stil.dart';
 import 'daten.dart';
 import 'datei_knopf.dart';
 import 'erzaehlerakte_druck.dart';
 import 'party_stil.dart';
+import 'personenkachel.dart';
 import 'sitzung.dart';
 
 /// Wie die übrigen Partybildschirme deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Erzählerakte (Finale Schlosskeller, A-063): Hintergründe aller Figuren und
 /// ihr Beziehungsnetz, nur für die Person, die erzählt. Pfadgleich; die Akte
@@ -38,7 +41,7 @@ final _de = LDe();
 ///   durchgezogen, heimliche gestrichelt. Ein Tipp auf eine Figur hebt ihre
 ///   Bindungen hervor.
 class ErzaehlerakteAnsicht extends StatefulWidget {
-  const ErzaehlerakteAnsicht({super.key, required this.daten, required this.besetzt, required this.einfluss, this.spieler, this.reiter = 0});
+  const ErzaehlerakteAnsicht({super.key, required this.daten, required this.besetzt, required this.einfluss, this.spieler, this.reiter = 0, this.aktionen = const []});
 
   final PartyDaten daten;
 
@@ -55,6 +58,9 @@ class ErzaehlerakteAnsicht extends StatefulWidget {
   /// Reiter zu Beginn: 0 Figuren, 1 Netz.
   final int reiter;
 
+  /// Knöpfe der Seite.
+  final List<Widget> aktionen;
+
   @override
   State<ErzaehlerakteAnsicht> createState() => _ErzaehlerakteAnsichtState();
 }
@@ -62,30 +68,203 @@ class ErzaehlerakteAnsicht extends StatefulWidget {
 class _ErzaehlerakteAnsichtState extends State<ErzaehlerakteAnsicht> {
   late int _reiter = widget.reiter;
 
+  /// Schmal: welche Figuren aufgeklappt sind.
+  final Set<String> _offen = {};
+
+  /// Breit: wessen Blatt rechts liegt.
+  String? _gewaehlt;
+
+  /// Im Netz hervorgehoben.
+  String? _knoten;
+
+  void _waehle(String? id) => setState(() => _knoten = id == _knoten ? null : id);
+
   @override
   Widget build(BuildContext context) {
-    final akte = widget.daten.erzaehlerakteFuer(einfluss: widget.einfluss);
+    final d = widget.daten;
+    final akte = d.erzaehlerakteFuer(einfluss: widget.einfluss);
     if (akte == null) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        MReiterleiste(
-          key: const ValueKey('erzaehlerakte-reiter'),
-          reiter: [_de.erzaehlerakte_reiter_figuren, _de.erzaehlerakte_reiter_netz],
-          gewaehlt: _reiter,
-          onWahl: (i) => setState(() => _reiter = i),
-        ),
-        Expanded(
-          child: ColoredBox(
-            color: MRoh.blatt,
-            child: _reiter == 0
-                ? _FigurenReiter(key: const ValueKey('erzaehlerakte-figuren'), daten: widget.daten, akte: akte, besetzt: widget.besetzt, spieler: widget.spieler)
-                : _NetzReiter(key: const ValueKey('erzaehlerakte-netz'), daten: widget.daten, akte: akte, besetzt: widget.besetzt),
-          ),
-        ),
-      ],
+    final breit = MRahmen.doppelseite(context);
+    final leiste = MReiterleiste(
+      key: const ValueKey('erzaehlerakte-reiter'),
+      reiter: [_de.erzaehlerakte_reiter_figuren, _de.erzaehlerakte_reiter_netz],
+      gewaehlt: _reiter,
+      onWahl: (i) => setState(() => _reiter = i),
+    );
+    final figuren = _reiter == 0;
+    final liste = figuren ? _figuren(context, d, akte, breit) : _netz(context, d, akte);
+    final ring = _NetzRing(daten: d, akte: akte, besetzt: widget.besetzt.toSet(), wahl: _knoten, onWahl: _waehle);
+    return MRahmen(
+      marke: _ui(d, 'ui.druck.akte.nur'),
+      titel: _de.erzaehlerakte_titel,
+      aktionen: widget.aktionen,
+      scroll: breit && figuren,
+      linkeSpalte: breit
+          ? Column(
+              key: ValueKey(figuren ? 'erzaehlerakte-figuren' : 'erzaehlerakte-netz'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [leiste, const SizedBox(height: MMass.s24), ...liste],
+            )
+          : null,
+      child: breit
+          ? (figuren ? _lesen(context, d, akte) : ring)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                leiste,
+                const SizedBox(height: MMass.s16),
+                Expanded(
+                  child: ListView(
+                    key: ValueKey(figuren ? 'erzaehlerakte-figuren' : 'erzaehlerakte-netz'),
+                    padding: const EdgeInsets.only(bottom: MMass.s24),
+                    children: [
+                      if (!figuren) ...[
+                        LayoutBuilder(builder: (context, box) => SizedBox(height: math.min(box.maxWidth, 620), child: ring)),
+                        const SizedBox(height: MMass.s16),
+                      ],
+                      ...liste,
+                    ],
+                  ),
+                ),
+              ],
+            ),
     );
   }
+
+  /// Alle Personen der Akte, erst wer heute am Tisch sitzt.
+  List<Widget> _figuren(BuildContext context, PartyDaten d, Erzaehlerakte akte, bool breit) {
+    final besetzt = widget.besetzt.toSet();
+    final reihe = _reihe(d, akte);
+    final wahl = _gewaehlt ?? _erste(d, akte);
+    Widget figur(ErzaehlerakteFigur f) => _FigurZeile(
+          key: ValueKey('akte-figur-${f.figur}'),
+          look: _look(d, f.figur),
+          farbe: _farbe(d, f.figur),
+          nr: reihe.indexOf(f.figur) + 1,
+          name: f.name,
+          rolle: f.rolle,
+          spieler: widget.spieler?.call(f.figur),
+          gewaehlt: breit && f.figur == wahl,
+          offen: breit ? null : _offen.contains(f.figur),
+          inhalt: () => _figurInhalt(d, akte, f),
+          onTap: () => setState(() {
+            if (breit) {
+              _gewaehlt = f.figur;
+            } else if (!_offen.remove(f.figur)) {
+              _offen.add(f.figur);
+            }
+          }),
+        );
+    Widget person(ErzaehlerakteBlatt blatt, {required String name, String? rolle, LookDef? look}) => breit
+        ? _FigurZeile(
+            key: ValueKey('akte-blatt-${blatt.person}'),
+            look: look,
+            name: name,
+            rolle: rolle ?? '',
+            gewaehlt: blatt.person == wahl,
+            onTap: () => setState(() => _gewaehlt = blatt.person),
+          )
+        : _Blatt(key: ValueKey('akte-blatt-${blatt.person}'), titel: rolle, kinder: _blattInhalt(d, akte, blatt));
+    final mit = [for (final id in reihe) if (besetzt.contains(id)) akte.figur(id)!];
+    final ohne = [for (final id in reihe) if (!besetzt.contains(id)) akte.figur(id)!];
+    return [
+      if (akte.einleitung.isNotEmpty)
+        Padding(padding: const EdgeInsets.only(bottom: MMass.s24), child: Text(akte.einleitung, style: breit ? context.schrift.leise : context.schrift.text)),
+      if (mit.isNotEmpty) ...[
+        _Kopf(_ui(d, 'ui.druck.akte.besetzt'), key: const ValueKey('akte-besetzt')),
+        for (final f in mit) figur(f),
+      ],
+      if (ohne.isNotEmpty) ...[
+        _Kopf(_ui(d, 'ui.druck.akte.ohne'), key: const ValueKey('akte-ohne')),
+        for (final f in ohne) figur(f),
+      ],
+      _Kopf(akte.schneider.name ?? ''),
+      person(akte.schneider, name: akte.schneider.name ?? '', rolle: akte.schneider.rolle, look: _look(d, akte.schneider.person)),
+      _Kopf(_ui(d, 'ui.druck.akte.detektiv')),
+      person(akte.detektiv, name: _ui(d, 'ui.druck.akte.detektiv'), look: _detektiv(d, akte)),
+    ];
+  }
+
+  /// Das Blatt der gewählten Person, breit rechts neben der Liste.
+  Widget _lesen(BuildContext context, PartyDaten d, Erzaehlerakte akte) {
+    final wahl = _gewaehlt ?? _erste(d, akte) ?? '';
+    final f = akte.figur(wahl);
+    final blatt = wahl == akte.schneider.person ? akte.schneider : akte.detektiv;
+    final look = f != null || blatt == akte.schneider ? _look(d, wahl) : _detektiv(d, akte);
+    final name = f?.name ?? (blatt == akte.schneider ? blatt.name ?? '' : _ui(d, 'ui.druck.akte.detektiv'));
+    final kinder = f != null ? _figurInhalt(d, akte, f) : _blattInhalt(d, akte, blatt);
+    return KeyedSubtree(
+      key: ValueKey('akte-lesen-$wahl'),
+      child: look == null
+          ? _Blatt(titel: name, kinder: kinder)
+          : Personentafel(
+              look: look,
+              farbe: _farbe(d, wahl),
+              name: name,
+              dazu: f?.rolle ?? blatt.rolle,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: kinder),
+            ),
+    );
+  }
+
+  String? _erste(PartyDaten d, Erzaehlerakte akte) {
+    final reihe = _reihe(d, akte);
+    return reihe.where(widget.besetzt.contains).firstOrNull ?? reihe.firstOrNull;
+  }
+
+  /// Was zum Ring gehört: Legende, Bindungen der gewählten Person, alle Namen mit Nummer.
+  List<Widget> _netz(BuildContext context, PartyDaten d, Erzaehlerakte akte) {
+    final besetzt = widget.besetzt.toSet();
+    final wahl = _knoten;
+    final kanten = wahl == null ? const <NetzKante>[] : akte.kantenVon(wahl);
+    return [
+      Text(_ui(d, 'ui.druck.akte.netz.hinweis', {'opfer': akte.schneider.name ?? ''}), style: context.schrift.leise),
+      const SizedBox(height: MMass.s12),
+      _Legende(daten: d),
+      const SizedBox(height: MMass.s16),
+      if (wahl == null) ...[Text(_de.erzaehlerakte_netz_tipp, style: context.schrift.text), const SizedBox(height: MMass.s12)],
+      if (wahl != null) ...[
+        Row(
+          children: [
+            Expanded(child: MGanzeWorte(_knotenName(d, akte, wahl), stil: context.schrift.titel.copyWith(fontSize: 30, height: 1.08))),
+            MKnopf(key: const ValueKey('netz-alle'), text: _de.erzaehlerakte_netz_alle, art: MKnopfArt.leise, onPressed: () => _waehle(null)),
+          ],
+        ),
+        const SizedBox(height: MMass.s8),
+        if (kanten.isNotEmpty) _Bindungen(daten: d, akte: akte, figur: wahl, legende: false),
+        const SizedBox(height: MMass.s16),
+      ],
+      // Die Nummern des Rings: je Figur eine Zeile, antippbar wie der Ring.
+      for (final (i, id) in _reihe(d, akte).indexed)
+        InkWell(
+          key: ValueKey('netz-zeile-$id'),
+          onTap: () => _waehle(id),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+            child: Row(
+              children: [
+                SizedBox(width: 32, child: Text('${i + 1}', style: context.schrift.zwischentitel.copyWith(color: context.farben.akzent))),
+                Expanded(
+                  child: Text(
+                    _knotenName(d, akte, id),
+                    style: (besetzt.contains(id) ? context.schrift.text : context.schrift.leise).copyWith(color: id == wahl ? context.farben.akzentHell : null),
+                  ),
+                ),
+                Text('${akte.kantenVon(id).length}', style: context.schrift.leise),
+              ],
+            ),
+          ),
+        ),
+    ];
+  }
+}
+
+/// Alle Figuren der Akte in Besetzungsreihenfolge; ihr Platz ist ihre Nummer.
+List<String> _reihe(PartyDaten d, Erzaehlerakte akte) => [for (final r in d.texte.besetzung.reihenfolge) if (akte.figur(r) != null) r];
+
+LookDef? _detektiv(PartyDaten d, Erzaehlerakte akte) {
+  final f = d.kanon.figur(akte.detektiv.person);
+  return f == null ? null : detektivLook(f, 'w');
 }
 
 /// Text der Oberfläche aus den Bausteinen der Akte (`ui.druck.akte.*`, wie im Druck).
@@ -118,218 +297,99 @@ LookDef? _look(PartyDaten d, String id) {
 
 // ------------------------------------------------------------------- Figuren
 
-class _FigurenReiter extends StatefulWidget {
-  const _FigurenReiter({super.key, required this.daten, required this.akte, required this.besetzt, this.spieler});
-
-  final PartyDaten daten;
-  final Erzaehlerakte akte;
-  final List<String> besetzt;
-  final String? Function(String figur)? spieler;
-
-  @override
-  State<_FigurenReiter> createState() => _FigurenReiterState();
-}
-
-class _FigurenReiterState extends State<_FigurenReiter> {
-  final Set<String> _offen = {};
-
-  void _umschalten(String id) => setState(() => _offen.contains(id) ? _offen.remove(id) : _offen.add(id));
-
-  @override
-  Widget build(BuildContext context) {
-    final d = widget.daten;
-    final akte = widget.akte;
-    final besetzt = widget.besetzt.toSet();
-    final reihe = d.texte.besetzung.reihenfolge;
-    final figuren = [...akte.figuren]..sort((a, b) => reihe.indexOf(a.figur).compareTo(reihe.indexOf(b.figur)));
-    final mit = [for (final f in figuren) if (besetzt.contains(f.figur)) f];
-    final ohne = [for (final f in figuren) if (!besetzt.contains(f.figur)) f];
-    Widget figur(ErzaehlerakteFigur f) => _FigurKarte(
-          key: ValueKey('akte-figur-${f.figur}'),
-          daten: d,
-          akte: akte,
-          figur: f,
-          nr: reihe.indexOf(f.figur) + 1,
-          spieler: widget.spieler?.call(f.figur),
-          offen: _offen.contains(f.figur),
-          onTap: () => _umschalten(f.figur),
-        );
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(MMass.s16, MMass.s16, MMass.s16, MMass.s24),
-      children: [
-        if (akte.einleitung.isNotEmpty) ...[
-          MBlatt(
-            art: PapierArt.notiz,
-            neigung: 0.003,
-            samen: 91,
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-            child: Text(akte.einleitung, style: MPapierSchrift.text),
-          ),
-          const SizedBox(height: MMass.s16),
-        ],
-        if (mit.isNotEmpty) ...[
-          _Kopf(_ui(d, 'ui.druck.akte.besetzt'), key: const ValueKey('akte-besetzt')),
-          for (final f in mit) figur(f),
-        ],
-        if (ohne.isNotEmpty) ...[
-          _Kopf(_ui(d, 'ui.druck.akte.ohne'), key: const ValueKey('akte-ohne')),
-          for (final f in ohne) figur(f),
-        ],
-        _Kopf(akte.schneider.name ?? ''),
-        _BlattKarte(daten: d, akte: akte, blatt: akte.schneider, titel: akte.schneider.rolle),
-        _Kopf(_ui(d, 'ui.druck.akte.detektiv')),
-        _BlattKarte(daten: d, akte: akte, blatt: akte.detektiv),
-      ],
-    );
-  }
-}
-
-/// Zwischenkopf in Schreibmaschine über einer Tintenlinie.
 class _Kopf extends StatelessWidget {
   const _Kopf(this.text, {super.key});
 
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(text.toUpperCase(), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-            const SizedBox(height: MMass.s4),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Abschnittstitel(text));
 }
 
-/// Eine Figur der Akte als aufklappbare Karteikarte: oben Porträt, Nummer,
-/// Name, Rolle und wer sie spielt; offen alle Abschnitte.
-class _FigurKarte extends StatelessWidget {
-  const _FigurKarte({
+/// Eine Figur der Akte: Büste, Nummer, Name, Rolle und wer sie spielt. Schmal klappt sie auf
+/// ([offen]) und zeigt [inhalt] darunter; breit steht er rechts daneben.
+class _FigurZeile extends StatelessWidget {
+  const _FigurZeile({
     super.key,
-    required this.daten,
-    required this.akte,
-    required this.figur,
-    required this.nr,
-    required this.spieler,
-    required this.offen,
+    required this.look,
+    required this.name,
+    this.farbe,
+    this.nr,
+    this.rolle = '',
+    this.spieler,
+    this.gewaehlt = false,
+    this.offen,
+    this.inhalt,
     required this.onTap,
   });
 
-  final PartyDaten daten;
-  final Erzaehlerakte akte;
-  final ErzaehlerakteFigur figur;
-  final int nr;
+  final LookDef? look;
+  final String name;
+  final Color? farbe;
+  final int? nr;
+  final String rolle;
   final String? spieler;
-  final bool offen;
+  final bool gewaehlt;
+  final bool? offen;
+  final List<Widget> Function()? inhalt;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final f = figur;
-    final d = daten;
-    final look = _look(d, f.figur);
+    final f = context.farben;
+    final licht = farbe ?? f.akzent;
     final wer = spieler?.trim() ?? '';
-    final kopf = Row(
-      children: [
-        ExcludeSemantics(
-          child: look == null
-              ? MOnlineSilhouette(groesse: 48, samen: nr)
-              : MFotoabzug(look: look, groesse: 48, neigung: nr.isEven ? -0.05 : 0.04, akzent: _farbe(d, f.figur)),
-        ),
-        const SizedBox(width: MMass.s12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              MGanzeWorte('$nr · ${f.name}', stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18), minimum: 14),
-              if (f.rolle.isNotEmpty) Text(f.rolle, style: MPapierSchrift.leise),
-              if (wer.isNotEmpty && wer != f.name) Text(_de.einstimmung_gespielt_von(wer), style: MPapierSchrift.hand.copyWith(fontSize: 18)),
-            ],
-          ),
-        ),
-        Icon(offen ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: MRoh.tinte),
-      ],
-    );
-    final loyalitaet = f.loyalitaet;
+    final auf = offen ?? false;
     return Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s12),
-      child: Semantics(
-        button: true,
-        expanded: offen,
-        child: MBlatt(
-          art: PapierArt.karteikarte,
-          kopfLinie: 7,
-          linien: false,
-          randFarbe: _farbe(d, f.figur),
-          neigung: nr.isEven ? -0.003 : 0.003,
-          samen: 200 + nr,
-          onTap: onTap,
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              kopf,
-              if (offen) ...[
-                if (f.alltag.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.alltag'), [_text(f.alltag)]),
-                _abschnitt(_ui(d, 'ui.druck.akte.hintergrund'), [_text(f.hintergrund)]),
-                _abschnitt(_ui(d, 'ui.druck.akte.bindungen'), [_Bindungen(daten: d, akte: akte, figur: f.figur)]),
-                if (f.zuSchneider.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.zu_schneider'), [_text(f.zuSchneider)]),
-                if (f.motiv case final m? when m.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.motiv'), [_text(m)]),
-                if (f.geheimnis case final g? when g.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.geheimnis'), [_text(g)]),
-                if (f.nebendelikt case final n? when n.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.nebendelikt'), [_text(n)]),
-                if (loyalitaet != null)
-                  _abschnitt(_ui(d, 'ui.druck.akte.loyalitaet'), [
-                    Text(_ui(d, 'ui.druck.akte.loyalitaet.zu', {'name': _knotenName(d, akte, loyalitaet.zu)}), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 16)),
-                    if (loyalitaet.grund.isNotEmpty) _text(loyalitaet.grund),
-                  ]),
-                if (f.ziele.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.ziele'), [for (final z in f.ziele) _punkt(z.text)]),
-                if (f.stimme.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.stimme'), [for (final p in f.stimme) _punkt(p)]),
-              ],
-            ],
-          ),
+      padding: const EdgeInsets.only(bottom: MMass.s8),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: gewaehlt ? Color.lerp(f.flaeche, licht, 0.35) : f.flaeche.withValues(alpha: 0.88),
+          border: Border(left: BorderSide(color: gewaehlt || auf ? f.signal : licht.withValues(alpha: 0.7), width: 5)),
         ),
-      ),
-    );
-  }
-}
-
-/// Herr Schneider oder der Detektiv: Hintergrund und Stimme.
-class _BlattKarte extends StatelessWidget {
-  const _BlattKarte({required this.daten, required this.akte, required this.blatt, this.titel});
-
-  final PartyDaten daten;
-  final Erzaehlerakte akte;
-  final ErzaehlerakteBlatt blatt;
-  final String? titel;
-
-  @override
-  Widget build(BuildContext context) {
-    final d = daten;
-    final titel = this.titel;
-    final kanten = akte.kantenVon(blatt.person);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s12),
-      child: MBlatt(
-        key: ValueKey('akte-blatt-${blatt.person}'),
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        neigung: -0.002,
-        samen: blatt.person.length * 13,
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (titel != null && titel.isNotEmpty) Text(titel, style: MPapierSchrift.leise),
-            _abschnitt(_ui(d, 'ui.druck.akte.hintergrund'), [_text(blatt.hintergrund)]),
-            if (kanten.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.bindungen'), [_Bindungen(daten: d, akte: akte, figur: blatt.person)]),
-            if (blatt.stimme.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.stimme'), [for (final p in blatt.stimme) _punkt(p)]),
+            Semantics(
+              button: true,
+              selected: gewaehlt,
+              expanded: offen,
+              child: MTipp(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 8, 12, 8),
+                  child: Row(
+                    children: [
+                      ExcludeSemantics(
+                        child: switch (look) {
+                          final l? => MPortrait(look: l, groesse: 58, akzent: licht),
+                          null => MOnlineSilhouette(groesse: 58, samen: nr ?? 3),
+                        },
+                      ),
+                      const SizedBox(width: MMass.s12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            MGanzeWorte(nr == null ? name : '$nr · $name', stil: context.schrift.ueberschrift.copyWith(fontSize: 20, height: 1.1)),
+                            if (rolle.isNotEmpty) Text(rolle, style: context.schrift.leise),
+                            if (wer.isNotEmpty && wer != name) Text(_de.einstimmung_gespielt_von(wer), style: context.schrift.leise.copyWith(color: f.akzentHell)),
+                          ],
+                        ),
+                      ),
+                      if (offen != null) Icon(auf ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: f.akzent),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (auf)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: inhalt?.call() ?? const []),
+              ),
           ],
         ),
       ),
@@ -337,45 +397,72 @@ class _BlattKarte extends StatelessWidget {
   }
 }
 
+/// Eine Tafel ohne Büste: Herr Schneider und schmal auch der Detektiv.
+class _Blatt extends StatelessWidget {
+  const _Blatt({super.key, this.titel, required this.kinder});
+
+  final String? titel;
+  final List<Widget> kinder;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: MMass.s12),
+        child: MBlatt(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [if (titel case final t? when t.isNotEmpty) Text(t, style: context.schrift.leise), ...kinder],
+          ),
+        ),
+      );
+}
+
+/// Alle Abschnitte einer Figur.
+List<Widget> _figurInhalt(PartyDaten d, Erzaehlerakte akte, ErzaehlerakteFigur f) => [
+      if (f.alltag.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.alltag'), [_text(f.alltag)]),
+      _abschnitt(_ui(d, 'ui.druck.akte.hintergrund'), [_text(f.hintergrund)]),
+      _abschnitt(_ui(d, 'ui.druck.akte.bindungen'), [_Bindungen(daten: d, akte: akte, figur: f.figur)]),
+      if (f.zuSchneider.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.zu_schneider'), [_text(f.zuSchneider)]),
+      if (f.motiv case final m? when m.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.motiv'), [_text(m)]),
+      if (f.geheimnis case final g? when g.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.geheimnis'), [_text(g)]),
+      if (f.nebendelikt case final n? when n.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.nebendelikt'), [_text(n)]),
+      if (f.loyalitaet case final l?)
+        _abschnitt(_ui(d, 'ui.druck.akte.loyalitaet'), [
+          Text(_ui(d, 'ui.druck.akte.loyalitaet.zu', {'name': _knotenName(d, akte, l.zu)}), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
+          if (l.grund.isNotEmpty) _text(l.grund),
+        ]),
+      if (f.ziele.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.ziele'), [for (final z in f.ziele) Strichpunkt(z.text)]),
+      if (f.stimme.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.stimme'), [for (final p in f.stimme) Strichpunkt(p)]),
+    ];
+
+/// Herr Schneider oder der Detektiv: Hintergrund, Bindungen und Stimme.
+List<Widget> _blattInhalt(PartyDaten d, Erzaehlerakte akte, ErzaehlerakteBlatt blatt) => [
+      _abschnitt(_ui(d, 'ui.druck.akte.hintergrund'), [_text(blatt.hintergrund)]),
+      if (akte.kantenVon(blatt.person).isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.bindungen'), [_Bindungen(daten: d, akte: akte, figur: blatt.person)]),
+      if (blatt.stimme.isNotEmpty) _abschnitt(_ui(d, 'ui.druck.akte.stimme'), [for (final p in blatt.stimme) Strichpunkt(p)]),
+    ];
+
 Widget _abschnitt(String titel, List<Widget> kinder) => Padding(
-      padding: const EdgeInsets.only(top: MMass.s16),
+      padding: const EdgeInsets.only(top: MMass.s12, bottom: MMass.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(titel, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 15)),
-          const SizedBox(height: 4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          const SizedBox(height: MMass.s8),
-          ...kinder,
-        ],
+        children: [Text(titel, style: MPapierSchrift.marke), const SizedBox(height: 2), ...kinder],
       ),
     );
 
 Widget _text(String t) => Text(t, style: MPapierSchrift.text);
 
-Widget _punkt(String text) => Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 10, right: 10),
-            child: Container(width: 6, height: 6, decoration: BoxDecoration(color: MRoh.stempelRot.withValues(alpha: 0.8), shape: BoxShape.circle)),
-          ),
-          Expanded(child: Text(text, style: MPapierSchrift.text)),
-        ],
-      ),
-    );
-
-/// Die Bindungen eines Knotens als Chips: öffentlich in Tinte, heimlich in
-/// Stempelrot mit Schloss; der Text der Kante steht im Tooltip und darunter.
+/// Die Bindungen eines Knotens als Chips: öffentlich im Akzent, heimlich in
+/// Rot mit Schloss; der Text der Kante steht im Tooltip und darunter.
 class _Bindungen extends StatelessWidget {
-  const _Bindungen({required this.daten, required this.akte, required this.figur});
+  const _Bindungen({required this.daten, required this.akte, required this.figur, this.legende = true});
 
   final PartyDaten daten;
   final Erzaehlerakte akte;
   final String figur;
+  final bool legende;
 
   @override
   Widget build(BuildContext context) {
@@ -407,7 +494,7 @@ class _Bindungen extends StatelessWidget {
               ],
             ),
           ),
-        _Legende(daten: d),
+        if (legende) _Legende(daten: d),
       ],
     );
   }
@@ -415,161 +502,142 @@ class _Bindungen extends StatelessWidget {
 
 // ---------------------------------------------------------------------- Netz
 
-class _NetzReiter extends StatefulWidget {
-  const _NetzReiter({super.key, required this.daten, required this.akte, required this.besetzt});
+/// Der Ring aller Figuren um Herrn Schneider mit ihren Bindungen.
+class _NetzRing extends StatelessWidget {
+  const _NetzRing({required this.daten, required this.akte, required this.besetzt, required this.wahl, required this.onWahl});
 
   final PartyDaten daten;
   final Erzaehlerakte akte;
-  final List<String> besetzt;
-
-  @override
-  State<_NetzReiter> createState() => _NetzReiterState();
-}
-
-class _NetzReiterState extends State<_NetzReiter> {
-  String? _wahl;
-
-  void _waehle(String? id) => setState(() => _wahl = id == _wahl ? null : id);
+  final Set<String> besetzt;
+  final String? wahl;
+  final ValueChanged<String> onWahl;
 
   @override
   Widget build(BuildContext context) {
-    final d = widget.daten;
-    final akte = widget.akte;
-    final reihe = [for (final r in d.texte.besetzung.reihenfolge) if (akte.figur(r) != null) r];
-    final besetzt = widget.besetzt.toSet();
+    final d = daten;
+    final reihe = _reihe(d, akte);
     final mitte = akte.schneider.person;
-    final wahl = _wahl;
-    final kanten = wahl == null ? const <NetzKante>[] : akte.kantenVon(wahl);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(MMass.s16, MMass.s16, MMass.s16, MMass.s24),
-      children: [
-        Text(_ui(d, 'ui.druck.akte.netz.hinweis', {'opfer': akte.schneider.name ?? ''}), style: MPapierSchrift.leise),
-        const SizedBox(height: MMass.s12),
-        LayoutBuilder(
-          builder: (context, box) {
-            final seite = math.min(box.maxWidth, 560.0);
-            final knoten = seite >= 420 ? 40.0 : 32.0;
-            final radius = seite / 2 - knoten / 2 - 4;
-            final zentrum = Offset(seite / 2, seite / 2);
-            final orte = <String, Offset>{
-              mitte: zentrum,
-              for (final (i, id) in reihe.indexed) id: zentrum + Offset.fromDirection(-math.pi / 2 + 2 * math.pi * i / reihe.length, radius),
-            };
-            return Center(
-              child: SizedBox(
-                key: const ValueKey('netz-ring'),
-                width: seite,
-                height: seite,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: CustomPaint(painter: NetzMaler(kanten: akte.netz, orte: orte, wahl: wahl)),
-                    ),
-                    for (final MapEntry(key: id, value: o) in orte.entries)
-                      Positioned(
-                        left: o.dx - (id == mitte ? knoten * 0.75 : knoten / 2),
-                        top: o.dy - (id == mitte ? knoten * 0.75 : knoten / 2),
-                        width: id == mitte ? knoten * 1.5 : knoten,
-                        height: id == mitte ? knoten * 1.5 : knoten,
-                        child: _Knoten(
-                          key: ValueKey('netz-knoten-$id'),
-                          text: id == mitte ? '' : '${reihe.indexOf(id) + 1}',
-                          semantik: _de.erzaehlerakte_figur_semantik(_knotenName(d, akte, id), akte.kantenVon(id).length),
-                          farbe: id == mitte ? MRoh.tinte : (_farbe(d, id) ?? MRoh.tinteBlau),
-                          besetzt: id == mitte || besetzt.contains(id),
-                          gewaehlt: id == wahl,
-                          onTap: () => _waehle(id),
-                        ),
-                      ),
-                  ],
+    final kanten = wahl == null ? const <NetzKante>[] : akte.kantenVon(wahl!);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final seite = math.min(math.min(box.maxWidth, box.maxHeight), 760.0);
+        final knoten = (seite * 0.135).clamp(40.0, 84.0);
+        final radius = seite / 2 - knoten / 2 - 4;
+        final zentrum = Offset(seite / 2, seite / 2);
+        final orte = <String, Offset>{
+          mitte: zentrum,
+          for (final (i, id) in reihe.indexed) id: zentrum + Offset.fromDirection(-math.pi / 2 + 2 * math.pi * i / reihe.length, radius),
+        };
+        return Center(
+          child: SizedBox(
+            key: const ValueKey('netz-ring'),
+            width: seite,
+            height: seite,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(painter: NetzMaler(kanten: akte.netz, orte: orte, wahl: wahl)),
                 ),
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: MMass.s8),
-        _Legende(daten: d),
-        const SizedBox(height: MMass.s12),
-        Text(_de.erzaehlerakte_netz_tipp, style: MPapierSchrift.leise),
-        const SizedBox(height: MMass.s8),
-        if (wahl != null) ...[
-          Row(
-            children: [
-              Expanded(child: MGanzeWorte(_knotenName(d, akte, wahl), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18), minimum: 14)),
-              MKnopf(key: const ValueKey('netz-alle'), text: _de.erzaehlerakte_netz_alle, art: MKnopfArt.leise, onPressed: () => _waehle(null)),
-            ],
-          ),
-          const SizedBox(height: MMass.s8),
-          if (kanten.isNotEmpty) _Bindungen(daten: d, akte: akte, figur: wahl),
-          const SizedBox(height: MMass.s16),
-        ],
-        // Die Nummern des Rings: je Figur eine Zeile, antippbar wie der Ring.
-        for (final (i, id) in reihe.indexed)
-          InkWell(
-            key: ValueKey('netz-zeile-$id'),
-            onTap: () => _waehle(id),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-              child: Row(
-                children: [
-                  SizedBox(width: 32, child: Text('${i + 1}', style: MPapierSchrift.maschine.copyWith(fontSize: 15))),
-                  Expanded(
-                    child: Text(
-                      _knotenName(d, akte, id),
-                      style: (besetzt.contains(id) ? MPapierSchrift.text : MPapierSchrift.leise).copyWith(fontWeight: id == wahl ? FontWeight.w700 : null),
+                for (final MapEntry(key: id, value: o) in orte.entries)
+                  Positioned(
+                    left: o.dx - (id == mitte ? knoten * 0.6 : knoten / 2),
+                    top: o.dy - (id == mitte ? knoten * 0.6 : knoten / 2),
+                    width: id == mitte ? knoten * 1.2 : knoten,
+                    height: id == mitte ? knoten * 1.2 : knoten,
+                    child: _Knoten(
+                      key: ValueKey('netz-knoten-$id'),
+                      nr: id == mitte ? null : reihe.indexOf(id) + 1,
+                      look: _look(d, id),
+                      semantik: _de.erzaehlerakte_figur_semantik(_knotenName(d, akte, id), akte.kantenVon(id).length),
+                      farbe: id == mitte ? MRoh.papier : (_farbe(d, id) ?? context.farben.akzent),
+                      besetzt: id == mitte || besetzt.contains(id),
+                      matt: wahl != null && id != wahl && !kanten.any((k) => k.beruehrt(id)),
+                      gewaehlt: id == wahl,
+                      onTap: () => onWahl(id),
                     ),
                   ),
-                  Text('${akte.kantenVon(id).length}', style: MPapierSchrift.leise),
-                ],
-              ),
+              ],
             ),
           ),
-      ],
+        );
+      },
     );
   }
 }
 
-/// Ein Knoten im Ring: Kreis in der Farbe der Figur mit ihrer Nummer;
-/// besetzte gefüllt, unbesetzte nur umrandet. Herr Schneider in der Mitte.
+/// Ein Knoten im Ring: die Büste im Licht ihrer Farbe mit ihrer Nummer; wer heute nicht am
+/// Tisch sitzt, ist blasser. In der Mitte Herr Schneider.
 class _Knoten extends StatelessWidget {
-  const _Knoten({super.key, required this.text, required this.semantik, required this.farbe, required this.besetzt, required this.gewaehlt, required this.onTap});
+  const _Knoten({
+    super.key,
+    required this.nr,
+    required this.look,
+    required this.semantik,
+    required this.farbe,
+    required this.besetzt,
+    required this.gewaehlt,
+    required this.matt,
+    required this.onTap,
+  });
 
-  final String text, semantik;
+  final int? nr;
+  final LookDef? look;
+  final String semantik;
   final Color farbe;
-  final bool besetzt, gewaehlt;
+  final bool besetzt, gewaehlt, matt;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-        button: true,
-        selected: gewaehlt,
-        label: semantik,
-        excludeSemantics: true,
+  Widget build(BuildContext context) {
+    final f = context.farben;
+    return Semantics(
+      button: true,
+      selected: gewaehlt,
+      label: semantik,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: MTipp(
         onTap: onTap,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: besetzt ? farbe : MRoh.blatt,
-              border: Border.all(color: gewaehlt ? MRoh.stempelRot : farbe, width: gewaehlt ? 3.5 : 2),
-              boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 3, offset: Offset(0, 1))],
-            ),
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
+        child: LayoutBuilder(
+          builder: (context, box) => Stack(
+            clipBehavior: Clip.none,
+            fit: StackFit.expand,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: f.flaeche,
+                  border: Border.all(color: gewaehlt ? f.signal : farbe, width: gewaehlt ? 4 : 2),
+                ),
                 child: Padding(
                   padding: const EdgeInsets.all(2),
-                  child: text.isEmpty
-                      ? const Icon(Icons.person_rounded, color: MRoh.blatt)
-                      : Text(text, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: besetzt && farbe.computeLuminance() < 0.5 ? MRoh.blatt : MRoh.tinte)),
+                  child: AnimatedOpacity(
+                    duration: MBewegung.schnell(context),
+                    opacity: matt ? 0.35 : (besetzt ? 1 : 0.6),
+                    child: switch (look) {
+                      final l? => MPortrait(look: l, groesse: box.maxWidth - 8, kreis: true, rahmen: false, akzent: farbe),
+                      null => Icon(Icons.person_rounded, color: farbe, size: box.maxWidth * 0.62),
+                    },
+                  ),
                 ),
               ),
-            ),
+              if (nr case final n?)
+                Positioned(
+                  right: -4,
+                  bottom: -2,
+                  child: Container(
+                    constraints: const BoxConstraints(minWidth: 20),
+                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                    color: gewaehlt ? f.signal : f.grund,
+                    child: Text('$n', textAlign: TextAlign.center, textScaler: TextScaler.noScaling, style: context.schrift.zwischentitel.copyWith(fontSize: 13, height: 1.15)),
+                  ),
+                ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 /// Legende unter dem Ring: durchgezogen am Tisch bekannt, gestrichelt nur dem Erzähler.
@@ -619,7 +687,7 @@ class _LinienProbe extends CustomPainter {
 }
 
 /// Die Kanten des Netzes zwischen den Orten der Knoten: öffentlich
-/// durchgezogen in Tinte, heimlich gestrichelt in Stempelrot. Mit [wahl] treten
+/// durchgezogen im Akzent, heimlich gestrichelt in Rot. Mit [wahl] treten
 /// die Kanten dieses Knotens hervor, die übrigen verblassen.
 class NetzMaler extends CustomPainter {
   const NetzMaler({required this.kanten, required this.orte, this.wahl});
@@ -776,10 +844,11 @@ class _ErzaehlerakteSeiteState extends State<ErzaehlerakteSeite> {
     return Scaffold(
       key: const ValueKey('erzaehlerakte-seite'),
       backgroundColor: MFarben.von(context).grund,
-      body: MRahmen(
-        marke: _ui(widget.daten, 'ui.druck.akte.nur'),
-        titel: _de.erzaehlerakte_titel,
-        scroll: false,
+      body: ErzaehlerakteAnsicht(
+        daten: widget.daten,
+        besetzt: widget.besetzt,
+        einfluss: widget.einfluss,
+        spieler: widget.spieler,
         aktionen: [
           MKnopf(
             key: const ValueKey('erzaehlerakte-schliessen'),
@@ -800,7 +869,6 @@ class _ErzaehlerakteSeiteState extends State<ErzaehlerakteSeite> {
               bauen: () => _pdf(rollen),
             ),
         ],
-        child: ErzaehlerakteAnsicht(daten: widget.daten, besetzt: widget.besetzt, einfluss: widget.einfluss, spieler: widget.spieler),
       ),
     );
   }

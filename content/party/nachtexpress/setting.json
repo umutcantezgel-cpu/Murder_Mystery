@@ -46,6 +46,16 @@
     }
   ],
   "ton": "Winter-Krimi im Zug: Schneetreiben, flackerndes Licht und höfliche Verdächtige. Spannung statt Gewalt. Lindqvist ist tot, aber die Tat bleibt Schatten und Geräusch.",
+  "vorgeschichte": [
+    "gleis",
+    "zug",
+    "leute",
+    "stahl",
+    "reise",
+    "berge",
+    "heute"
+  ],
+  "vorstellung": true,
   "darstellung": {
     "palette": {
       "background": "#070b16",

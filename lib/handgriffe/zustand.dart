@@ -1,0 +1,252 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+
+import '../klang/klang.dart';
+import '../stil/stil.dart';
+import 'rahmen.dart';
+
+/// Ein kurzer Effekt auf der Fläche: Ring nach einem Fehlgriff, Funkeln beim Gelingen.
+class HandgriffEffekt {
+  HandgriffEffekt(this.ort, this.seit, {this.funkeln = false});
+
+  final Offset ort;
+  final double seit;
+  final bool funkeln;
+
+  static const dauer = 0.9;
+}
+
+/// Was alle Handgriffe teilen: eine Fläche in Einheiten der Szene, ein Zeiger
+/// (gleich für Finger, Maus und Tasten), eine Uhr, die nur läuft, solange sich
+/// etwas bewegt, und kurze Meldungen.
+abstract class HandgriffZustand<T extends StatefulWidget> extends State<T> with SingleTickerProviderStateMixin<T> {
+  late final Ticker _ticker = createTicker(_tick);
+  final _tasten = <LogicalKeyboardKey>{};
+  Timer? _meldungAus;
+  Duration _letzter = Duration.zero, _untenUm = Duration.zero;
+  Offset? _unten;
+
+  /// Sekunden, in denen die Uhr lief.
+  final zeit = ValueNotifier<double>(0);
+  final effekte = <HandgriffEffekt>[];
+
+  /// Bildpunkte je Einheit der Szene.
+  double einheit = 6;
+  Size flaeche = const Size(84, 84);
+  String? meldung;
+
+  /// Der Zeiger wird mit Tasten gelenkt und muss sichtbar sein.
+  bool zeigerSichtbar = false;
+
+  /// Zuletzt kam ein Finger, keine Maus.
+  bool finger = false;
+  bool gezogen = false;
+
+  bool get gedrueckt => _unten != null;
+
+  /// Ein fingerbreiter Rand in Einheiten.
+  double get rand => 22 / einheit;
+
+  // Das füllt jede Szene selbst aus.
+
+  Offset get zeiger;
+
+  /// Einheiten je Sekunde, mit denen die Pfeiltasten den Zeiger führen.
+  double get tastenTempo => 46;
+
+  /// Neue Maße: die ganze Fläche und der Teil, den keine Leiste verdeckt.
+  void vermessen(Rect frei, Size pixel, double dichte);
+  void druecke(Offset p) {}
+  void bewege(Offset p);
+
+  /// Losgelassen. [kurz] heißt: angetippt, nicht gezogen.
+  void lasse(Offset p, {required bool kurz});
+  void verwerfe() {}
+
+  /// Ein Bild weiter. Wahr, solange sich noch etwas bewegt.
+  bool schritt(double dt) => false;
+
+  /// Weitere Tasten der Szene.
+  bool taste(KeyEvent e) => false;
+
+  @override
+  void dispose() {
+    _meldungAus?.cancel();
+    _ticker.dispose();
+    zeit.dispose();
+    super.dispose();
+  }
+
+  void _tick(Duration t) {
+    final dt = ((t - _letzter).inMicroseconds / 1e6).clamp(0.0, 0.05);
+    _letzter = t;
+    zeit.value += dt;
+    if (_tasten.isNotEmpty) {
+      double achse(LogicalKeyboardKey minus, LogicalKeyboardKey plus) => (_tasten.contains(plus) ? 1.0 : 0) - (_tasten.contains(minus) ? 1 : 0);
+      final d = Offset(achse(LogicalKeyboardKey.arrowLeft, LogicalKeyboardKey.arrowRight), achse(LogicalKeyboardKey.arrowUp, LogicalKeyboardKey.arrowDown));
+      if (d != Offset.zero) {
+        final p = zeiger + d / d.distance * dt * tastenTempo;
+        _ziehe(Offset(p.dx.clamp(0, flaeche.width), p.dy.clamp(0, flaeche.height)));
+      }
+    }
+    final lebt = schritt(dt);
+    effekte.removeWhere((e) => zeit.value - e.seit > HandgriffEffekt.dauer);
+    if (!lebt && effekte.isEmpty && _tasten.isEmpty) {
+      _ticker.stop();
+      _letzter = Duration.zero;
+    }
+  }
+
+  /// Lässt die Uhr laufen, bis nichts mehr in Bewegung ist.
+  void lebe() {
+    if (_ticker.isActive) return;
+    _letzter = Duration.zero;
+    _ticker.start();
+  }
+
+  void ruheTasten() => _tasten.clear();
+
+  final _strichUhr = Stopwatch();
+
+  /// Ein Pinselstrich ist zu hören, beim Hin und Her höchstens alle 180 ms.
+  void streicht() {
+    if (_strichUhr.isRunning && _strichUhr.elapsedMilliseconds < 180) return;
+    _strichUhr
+      ..reset()
+      ..start();
+    Klang.instanz.spiele('pinsel', laut: 0.8);
+  }
+
+  void zeigeEffekt(Offset ort, {bool funkeln = false}) {
+    effekte.add(HandgriffEffekt(ort, zeit.value, funkeln: funkeln));
+    lebe();
+  }
+
+  void melde(String? t) {
+    _meldungAus?.cancel();
+    setState(() => meldung = t);
+    if (t != null) _meldungAus = Timer(const Duration(seconds: 5), () => mounted ? setState(() => meldung = null) : null);
+  }
+
+  void _drueckeAn(Offset p, Duration um) {
+    _unten = p;
+    _untenUm = um;
+    gezogen = false;
+    druecke(p);
+  }
+
+  void _ziehe(Offset p) {
+    if (_unten != null && (p - _unten!).distance * einheit > 9) gezogen = true;
+    bewege(p);
+  }
+
+  void _lasseLos(Offset p, Duration um) {
+    if (_unten == null) return;
+    final kurz = !gezogen && um - _untenUm < const Duration(milliseconds: 600);
+    _unten = null;
+    lasse(p, kurz: kurz);
+  }
+
+  /// Für [HandgriffRahmen.onTaste].
+  bool verarbeiteTaste(KeyEvent e) {
+    final k = e.logicalKey;
+    if (handgriffPfeile.contains(k)) {
+      if (e is KeyUpEvent) {
+        _tasten.remove(k);
+      } else {
+        finger = false;
+        _tasten.add(k);
+        if (!zeigerSichtbar) setState(() => zeigerSichtbar = true);
+        lebe();
+      }
+      return true;
+    }
+    if (handgriffDruck.contains(k)) {
+      if (e is KeyDownEvent) _drueckeAn(zeiger, e.timeStamp);
+      if (e is KeyUpEvent) _lasseLos(zeiger, e.timeStamp);
+      return true;
+    }
+    return taste(e);
+  }
+
+  /// Die Spielfläche: misst sich aus und reicht Finger und Maus weiter.
+  Widget spielflaeche({required Key flaechenKey, required CustomPainter Function() maler, MouseCursor cursor = SystemMouseCursors.basic, void Function(double)? onRad}) => LayoutBuilder(
+    builder: (context, box) {
+      final s = box.biggest, polster = MediaQuery.paddingOf(context);
+      einheit = math.sqrt(s.width * s.height) / 84;
+      final u = einheit, oben = polster.top + HandgriffRahmen.oben;
+      flaeche = s / u;
+      vermessen(
+        Rect.fromLTRB(MMass.s16 / u, oben / u, (s.width - MMass.s16) / u, math.max(s.height - polster.bottom - HandgriffRahmen.unten, oben + 80) / u),
+        s,
+        MediaQuery.devicePixelRatioOf(context),
+      );
+      return MouseRegion(
+        cursor: cursor,
+        child: Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerHover: (e) {
+            finger = false;
+            if (zeigerSichtbar) setState(() => zeigerSichtbar = false);
+            _ziehe(e.localPosition / einheit);
+          },
+          onPointerDown: (e) {
+            if (_unten != null) return;
+            finger = e.kind == PointerDeviceKind.touch;
+            _drueckeAn(e.localPosition / einheit, e.timeStamp);
+          },
+          onPointerMove: (e) => _ziehe(e.localPosition / einheit),
+          onPointerUp: (e) => _lasseLos(e.localPosition / einheit, e.timeStamp),
+          onPointerCancel: (_) {
+            _unten = null;
+            verwerfe();
+          },
+          onPointerSignal: onRad == null
+              ? null
+              : (e) {
+                  if (e is PointerScrollEvent) onRad(e.scrollDelta.dy);
+                },
+          child: RepaintBoundary(child: CustomPaint(key: flaechenKey, painter: maler(), size: Size.infinite)),
+        ),
+      );
+    },
+  );
+}
+
+/// Fadenkreuz für den Zeiger, den die Tasten lenken.
+void maleZeiger(Canvas c, Offset o) {
+  final p = Paint()..style = PaintingStyle.stroke..strokeWidth = 0.3..color = const Color(0xE6FFFFFF);
+  c
+    ..drawCircle(o, 1.8, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.7..color = const Color(0x88000000))
+    ..drawCircle(o, 1.8, p);
+  for (final d in const [Offset(1, 0), Offset(-1, 0), Offset(0, 1), Offset(0, -1)]) {
+    c.drawLine(o + d * 1.2, o + d * 2.7, p);
+  }
+}
+
+void maleEffekte(Canvas c, List<HandgriffEffekt> effekte, double t) {
+  for (final e in effekte) {
+    final a = ((t - e.seit) / HandgriffEffekt.dauer).clamp(0.0, 1.0);
+    if (e.funkeln) {
+      for (var i = 0; i < 12; i++) {
+        final w = i / 12 * math.pi * 2 + 0.3, r = 2 + 7 * Curves.easeOutCubic.transform(a);
+        c.drawCircle(e.ort + Offset(math.cos(w), math.sin(w)) * r * (i.isEven ? 1 : 0.7), 0.34 * (1 - a), Paint()..color = const Color(0xFFFFDC8C));
+      }
+    } else if (a < 0.6) {
+      c.drawCircle(e.ort, 1 + 4 * a, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.28..color = Color.fromRGBO(255, 255, 255, 0.55 * (1 - a / 0.6)));
+    }
+  }
+}
+
+/// Pulsierender Ring um die Stelle, auf die ein Tipp zeigt.
+void maleTippRing(Canvas c, Offset o, double t, {double r = 10}) {
+  final k = (t * 0.8) % 1, w = r * (1 - 0.6 * k);
+  c
+    ..drawCircle(o, w, Paint()..style = PaintingStyle.stroke..strokeWidth = 0.5..color = Color.fromRGBO(255, 214, 130, 0.9 * math.sin(k * math.pi)))
+    ..drawCircle(o, r * 0.9, Paint()..blendMode = BlendMode.plus..shader = const RadialGradient(colors: [Color(0x40FFD682), Color(0x00FFD682)]).createShader(Rect.fromCircle(center: o, radius: r * 0.9)));
+}

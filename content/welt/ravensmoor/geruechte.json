@@ -1,0 +1,175 @@
+{
+  "format": "geruechte/1",
+  "akte": "ravensmoor",
+  "hinweis": "Gerüchte für die Klassenfähigkeit Gerüchte: je Figur und Runde eine Zeile, die die Journalistin beim Vorbeigehen hört. Reine Stimmung, auf allen Pfaden gleich, ohne Namen, Fallgegenstände und Suchstellen (R15). Höchstens acht Wörter je Zeile (R17).",
+  "geruechte": [
+    {
+      "figur": "witwe",
+      "runde": 1,
+      "zeilen": [
+        "Im Frühling ist es hier beinahe hübsch."
+      ]
+    },
+    {
+      "figur": "witwe",
+      "runde": 2,
+      "zeilen": [
+        "Bei diesem Regen träumt man besser."
+      ]
+    },
+    {
+      "figur": "witwe",
+      "runde": 3,
+      "zeilen": [
+        "Morgen lasse ich mir Kakao bringen."
+      ]
+    },
+    {
+      "figur": "neffe",
+      "runde": 1,
+      "zeilen": [
+        "Bei Regen laufen Schimmel gleich viel schneller."
+      ]
+    },
+    {
+      "figur": "neffe",
+      "runde": 2,
+      "zeilen": [
+        "Mein Frühstück beginnt selten vor elf."
+      ]
+    },
+    {
+      "figur": "neffe",
+      "runde": 3,
+      "zeilen": [
+        "Morgen gehe ich früh ins Bett, vielleicht."
+      ]
+    },
+    {
+      "figur": "butler",
+      "runde": 1,
+      "zeilen": [
+        "Schlechtes Wetter ist keine Entschuldigung."
+      ]
+    },
+    {
+      "figur": "butler",
+      "runde": 2,
+      "zeilen": [
+        "In Irland regnet es viel freundlicher."
+      ]
+    },
+    {
+      "figur": "butler",
+      "runde": 3,
+      "zeilen": [
+        "Ein gerader Scheitel hilft in jeder Lage."
+      ]
+    },
+    {
+      "figur": "aerztin",
+      "runde": 1,
+      "zeilen": [
+        "Frische Luft hat noch keinem geschadet."
+      ]
+    },
+    {
+      "figur": "aerztin",
+      "runde": 2,
+      "zeilen": [
+        "Gurgeln Sie mit Salbei, und zwar täglich."
+      ]
+    },
+    {
+      "figur": "aerztin",
+      "runde": 3,
+      "zeilen": [
+        "Vier Stunden Schlaf genügen mir völlig."
+      ]
+    },
+    {
+      "figur": "gaertner",
+      "runde": 1,
+      "zeilen": [
+        "Das Moor hat heute schlechte Laune."
+      ]
+    },
+    {
+      "figur": "gaertner",
+      "runde": 2,
+      "zeilen": [
+        "Regenwürmer sind die besseren Nachbarn."
+      ]
+    },
+    {
+      "figur": "gaertner",
+      "runde": 3,
+      "zeilen": [
+        "Gegen Morgen legt sich der Wind."
+      ]
+    },
+    {
+      "figur": "koechin",
+      "runde": 1,
+      "zeilen": [
+        "Ein guter Teig braucht Ruhe und Wärme."
+      ]
+    },
+    {
+      "figur": "koechin",
+      "runde": 2,
+      "zeilen": [
+        "Haferbrei hilft gegen fast jeden Kummer."
+      ]
+    },
+    {
+      "figur": "koechin",
+      "runde": 3,
+      "zeilen": [
+        "Morgen backe ich frische Brötchen."
+      ]
+    },
+    {
+      "figur": "zofe",
+      "runde": 1,
+      "zeilen": [
+        "Meine Großmutter kann das Wetter riechen."
+      ]
+    },
+    {
+      "figur": "zofe",
+      "runde": 2,
+      "zeilen": [
+        "Zum Einschlafen zähle ich Schafe."
+      ]
+    },
+    {
+      "figur": "zofe",
+      "runde": 3,
+      "zeilen": [
+        "Morgen schlafe ich bestimmt im Stehen."
+      ]
+    },
+    {
+      "figur": "anwalt",
+      "runde": 1,
+      "zeilen": [
+        "Regen ist, genau besehen, auch nur Wasser."
+      ]
+    },
+    {
+      "figur": "anwalt",
+      "runde": 2,
+      "zeilen": [
+        "Kurze Sätze sind mir zu gefährlich."
+      ]
+    },
+    {
+      "figur": "anwalt",
+      "runde": 3,
+      "zeilen": [
+        "Zum Frühstück nehme ich vermutlich Toast."
+      ]
+    }
+  ]
+}

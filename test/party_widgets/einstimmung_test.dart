@@ -8,16 +8,18 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
 import 'package:mordakte/party/bildschirme/einstimmung.dart';
 import 'package:mordakte/party/bildschirme/erzaehlerpult.dart';
 import 'package:mordakte/party/bildschirme/intro.dart';
 import 'package:mordakte/party/bildschirme/rundgang.dart';
+import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/erzaehler_ausgabe.dart';
 import 'package:mordakte/party/party_seite.dart';
 import 'package:mordakte/party/sitzung.dart';
-import 'package:mordakte/stil/stil.dart' show MFotoabzug;
+import 'package:mordakte/ui/widgets/portrait.dart' show LebendesPortrait;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'erzaehl_hilfe.dart';
@@ -144,7 +146,7 @@ void main() {
     await _zeige(t, PartyAblauf(sitzung: s));
     expect(find.byType(EinstimmungBildschirm), findsOneWidget);
     final e = s.einstimmung!;
-    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorgeschichte, '1', '${e.von}').toUpperCase()), findsOneWidget);
+    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorgeschichte, '1', '${e.von}')), findsOneWidget);
     expect(find.text(s.ui(e.titel)), findsOneWidget);
     expect(find.text(s.text(e.kennung)), findsOneWidget, reason: 'Solo steht der Text offen');
     expect(find.byType(VorstellungsKarte), findsNothing);
@@ -154,12 +156,11 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     final ahmet = s.einstimmung!;
-    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorstellung, '2', '${ahmet.von}').toUpperCase()), findsOneWidget);
-    expect(find.text(s.ui(Einstimmung.vorstellungTitel)), findsOneWidget, reason: 'Titel der Vorstellung');
+    expect(find.text(_de.einstimmung_zaehler(_de.einstimmung_vorstellung, '2', '${ahmet.von}')), findsOneWidget);
     expect(_inKarte(find.text(s.figurName('ahmet'))), findsOneWidget);
-    expect(_inKarte(find.text(s.figurTitel('ahmet'))), findsOneWidget);
+    expect(_inKarte(find.text(s.figurTitel('ahmet').toUpperCase())), findsOneWidget);
     expect(_inKarte(find.text('„${erzaehlDaten.steckbriefe!.je['ahmet']!.satz}“')), findsOneWidget);
-    expect(_inKarte(find.byType(MFotoabzug)), findsOneWidget);
+    expect(_inKarte(find.byType(LebendesPortrait)), findsOneWidget);
     expect(_inKarte(find.text(_de.einstimmung_app_spielt(s.figurName('ahmet')))), findsOneWidget);
     expect(_imFeld(find.textContaining('App spielt')), findsNothing);
     expect(find.text(s.text('vorstellung.ahmet')), findsOneWidget);
@@ -235,4 +236,24 @@ void main() {
       expect(t.takeException(), isNull, reason: '$figur');
     }
   });
+
+  for (final akte in ['sendeschluss', 'abendfrieden', 'siegel']) {
+    testWidgets('$akte: Die Einstimmung aus dem Bündel läuft mit Vorstellungskarte und Satz bis zur Einleitung', (t) async {
+      final daten = (await t.runAsync(() => PartyDaten.laden(rootBundle, fall: akte)))!;
+      final e = daten.einstimmung!;
+      final s = PartySitzung(daten, salz: 'einstimmung-$akte')..einrichten(rollen: 4, detektiv: 'w', einstimmung: true);
+      bisZurEinleitung(s);
+      expect(s.einstimmungSchritte, e.schritte(rollen: 4, detektiv: 'w'));
+      final figur = daten.kanon.figuren.first['id'] as String;
+      _bisFigur(s, figur);
+      await _zeige(t, EinstimmungBildschirm(sitzung: s));
+      expect(_inKarte(find.textContaining(daten.steckbriefe!.von(figur).satz)), findsOneWidget);
+      expect(t.takeException(), isNull);
+      while (s.einstimmung != null) {
+        s.einstimmungWeiter();
+      }
+      expect(s.kannWeiter, isTrue);
+      await t.pumpWidget(const SizedBox.shrink());
+    });
+  }
 }

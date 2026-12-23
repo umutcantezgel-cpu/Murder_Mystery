@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ab Android 12: Der Spielstand zieht beim Gerätewechsel um und kommt in die Google-Sicherung der Person, aber nur,
+     wenn ihr Gerät sie selbst verschlüsselt (store/recht/datenschutz.de.md). Nachgeladene Stimmen liegen in
+     noBackupFilesDir und bleiben immer draußen. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="." />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

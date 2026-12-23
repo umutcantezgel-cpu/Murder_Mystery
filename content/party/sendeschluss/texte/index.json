@@ -1,0 +1,106 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Alle Dateien der Textsammlung (E-026). Jede Kennung kommt genau einmal vor; Verweise auf Kanon-Tatsachen statt Abschrift. Fehlende ui.*-Texte ergänzt die App aus der Textsammlung des Schlosskellers.",
+  "dateien": [
+    {
+      "datei": "erzaehler-intro.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-runden.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-finale-vera.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-finale-voss.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-finale-bruno.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-finale-thea.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-aufloesung.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "dossiers-b1.json",
+      "bereich": "dossier"
+    },
+    {
+      "datei": "dossiers-b2.json",
+      "bereich": "dossier"
+    },
+    {
+      "datei": "taeter-vera.json",
+      "bereich": "taeter"
+    },
+    {
+      "datei": "taeter-voss.json",
+      "bereich": "taeter"
+    },
+    {
+      "datei": "taeter-bruno.json",
+      "bereich": "taeter"
+    },
+    {
+      "datei": "taeter-thea.json",
+      "bereich": "taeter"
+    },
+    {
+      "datei": "detektiv.json",
+      "bereich": "detektiv"
+    },
+    {
+      "datei": "gespraeche-r1.json",
+      "bereich": "gespraech"
+    },
+    {
+      "datei": "gespraeche-r2.json",
+      "bereich": "gespraech"
+    },
+    {
+      "datei": "gespraeche-r3.json",
+      "bereich": "gespraech"
+    },
+    {
+      "datei": "wahlen-kern.json",
+      "bereich": "wahl"
+    },
+    {
+      "datei": "wahlen-b2.json",
+      "bereich": "wahl"
+    },
+    {
+      "datei": "ui-akte.json",
+      "bereich": "ui"
+    },
+    {
+      "datei": "erzaehler-vorgeschichte.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "erzaehler-vorstellung.json",
+      "bereich": "erzaehler"
+    },
+    {
+      "datei": "ui-einstimmung.json",
+      "bereich": "ui"
+    },
+    {
+      "datei": "ui-druck-steckbrief.json",
+      "bereich": "ui"
+    },
+    {
+      "datei": "ui-druckspiel.json",
+      "bereich": "ui"
+    }
+  ]
+}

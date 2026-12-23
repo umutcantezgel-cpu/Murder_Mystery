@@ -241,7 +241,7 @@ class _HubScreenState extends State<HubScreen> {
                   ),
                   const SizedBox(height: 26),
                   Text(
-                    '„${l.hub_motto}“',
+                    l.common_zitat(l.hub_motto),
                     textAlign: TextAlign.center,
                     style: Noir.typed(13, color: Noir.smokeDim),
                   ).animate().fadeIn(delay: 900.ms, duration: 600.ms),

@@ -1,0 +1,78 @@
+{
+ "format": "gastgeber/1",
+ "akte": "abendfrieden",
+ "hinweis": "Ideen für die Person, die einlädt: Essen, Deko, Kleidung, Licht und Klang. Spoilerfrei: keine Spur, keine Person der Ermittlung. Für die ganze Runde am Tisch, ohne Alkohol. Der Zeitplan ist in jeder Akte gleich und steht in den ARB-Dateien (gastgeber_*).",
+ "einleitung": "Ein Sommerfest im Kleingartenverein, mit Lampions und sehr vielen Regeln. Das geht im Garten, auf dem Balkon und im Wohnzimmer.",
+ "teile": [
+  {
+   "id": "essen",
+   "punkte": [
+    {
+     "name": "Zucchinikuchen",
+     "text": "Er muss sein, und er darf nach Schokolade schmecken. Mit Stimmzetteln wird daraus ein Wettbewerb."
+    },
+    {
+     "name": "Zweimal Kartoffelsalat",
+     "text": "Jeder schwört auf sein eigenes Rezept. Stellt zwei verschiedene hin und wartet ab."
+    },
+    {
+     "name": "Vom Grill oder aus der Pfanne",
+     "text": "Würstchen, Maiskolben und Grillkäse passen immer. Bei Gewitter zieht ihr einfach in die Küche um."
+    },
+    {
+     "name": "Limonade",
+     "text": "Mischt Zitronensaft, Zucker und kaltes Wasser und legt ein paar Blätter Minze hinein. In großen Gläsern sieht sie nach Hochsommer aus."
+    }
+   ]
+  },
+  {
+   "id": "deko",
+   "punkte": [
+    {
+     "name": "Lampions",
+     "text": "Hängt sie über den Tisch, so bunt wie möglich. Elektrische Lichter darin sind sicher und halten die ganze Nacht."
+    },
+    {
+     "name": "Die Gartenordnung",
+     "text": "Schreibt drei strenge Regeln auf und hängt sie aus. Pfeifen vor dem Frühstück ist zum Beispiel verboten."
+    },
+    {
+     "name": "Der wandernde Zwerg",
+     "text": "Stellt einen Gartenzwerg auf und verrückt ihn heimlich den ganzen Abend. Mal sehen, wer es zuerst merkt."
+    }
+   ]
+  },
+  {
+   "id": "kleidung",
+   "punkte": [
+    {
+     "name": "Sonntags im Garten",
+     "text": "Strohhut, Blumenkleid, kurze Hose oder Gummistiefel, alles ist richtig. Kariert geht immer."
+    }
+   ]
+  },
+  {
+   "id": "klang",
+   "punkte": [
+    {
+     "name": "Tanzmusik und Ruheprobe",
+     "text": "Beim Essen läuft Tanzmusik aus dem Radio. Für die Ruheprobe macht ihr alles aus und schaut, wer zuerst lacht."
+    }
+   ]
+  },
+  {
+   "id": "einfach",
+   "punkte": [
+    {
+     "name": "Picknick im Zimmer",
+     "text": "Würstchen, Brot und ein gekaufter Kuchen auf der Picknickdecke. Dagegen hat nicht einmal die Gartenordnung etwas."
+    }
+   ]
+  }
+ ],
+ "einladung": {
+  "name": "Aushang",
+  "text": "Der Kleingartenverein lädt zum Sommerfest. Es gibt Lampions, Kartoffelsalat und zehn Minuten angeordnete Stille. Die Hecken darf man bewundern, aber nicht berühren. Gute Laune ist laut Satzung Pflicht.",
+  "satz": "Bitte pünktlich. Es wird aufgeschrieben."
+ }
+}

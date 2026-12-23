@@ -1,0 +1,226 @@
+{
+  "settingId": "sendeschluss",
+  "hinweis": "Gemeinsame Zeitleiste vom Nachmittag bis zum Abbruch der Sendung. Sie ist in allen Pfaden gleich; was in der Dunkelminute je Pfad anders ist, steht in den Beobachtungen mit pfade.",
+  "eintraege": [
+    {
+      "id": "z_kisten",
+      "zeit": "16:30",
+      "ort": "am_uebertragungswagen",
+      "wer": [
+        "marlies",
+        "thea"
+      ],
+      "text": "Ein Mann vom Faschingsverein trägt drei Kisten mit Kostümen durch den Hof. Marlies sieht es vom Fenster aus. Thea steckt einen Umschlag ein.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_film",
+      "zeit": "17:30",
+      "ort": "am_kamerakoffer",
+      "wer": [
+        "bruno",
+        "enzo"
+      ],
+      "text": "Bruno schließt eine Filmrolle in seinen Kamerakoffer. Enzo steht dabei und schaut weg.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_umschlag",
+      "zeit": "18:30",
+      "ort": "studio_mitte",
+      "wer": [
+        "alle"
+      ],
+      "text": "Quast zeigt allen den Umschlag mit dem letzten Blatt. Er sagt: „Heute bekommt jeder, was ihm zusteht.“ Dann steckt er ihn in die Innentasche.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_anruf",
+      "zeit": "18:45",
+      "ort": "am_regiepult",
+      "wer": [
+        "voss",
+        "hedda"
+      ],
+      "text": "Voss telefoniert in der Regie mit einer Zeitung. Ein Mikrofon steht offen, und Hedda hört jedes Wort.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_kiesprobe",
+      "zeit": "19:05",
+      "ort": "am_geraeuschetisch",
+      "wer": [
+        "poldi"
+      ],
+      "text": "Poldi probt Schritte in seiner Kieskiste.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_dolch",
+      "zeit": "19:15",
+      "ort": "am_ohrensessel",
+      "wer": [
+        "thea"
+      ],
+      "text": "Thea legt den Theaterdolch auf das Tischchen neben dem Ohrensessel. Die Klinge verschwindet im Griff, sobald man sie andrückt.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_stift",
+      "zeit": "19:30",
+      "ort": "am_regiepult",
+      "wer": [
+        "voss"
+      ],
+      "text": "Voss sucht seinen Rotstift und findet zwei.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_puder",
+      "zeit": "19:40",
+      "ort": "am_schminktisch",
+      "wer": [
+        "thea",
+        "quast"
+      ],
+      "text": "Thea pudert Quast in der Maske für seinen Auftritt als Leiche.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_telefon",
+      "zeit": "19:55",
+      "ort": "am_schreibtisch_quast",
+      "wer": [
+        "quast",
+        "marlies"
+      ],
+      "text": "Quast telefoniert im Autorenzimmer. Marlies hört im Flur einen Satz: „Das Ende bleibt, wie es ist.“",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_ansageprobe",
+      "zeit": "20:10",
+      "ort": "studio_mitte",
+      "wer": [
+        "marlies"
+      ],
+      "text": "Marlies probt die Ansage vor einem Besen.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_sendung",
+      "zeit": "20:15",
+      "ort": "studio_mitte",
+      "wer": [
+        "alle"
+      ],
+      "text": "Das Rotlicht geht an, und die Türen zum Flur sind zu. Die sechste und letzte Folge von „Nebel über Dover“ läuft, live.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_maske",
+      "zeit": "20:50",
+      "ort": "am_frisierstuhl",
+      "wer": [
+        "marlies",
+        "thea"
+      ],
+      "text": "Marlies sitzt in der Maske. Thea pudert sie für die Ansage nach der Sendung.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_platz",
+      "zeit": "20:55",
+      "ort": "am_geraeuschetisch",
+      "wer": [
+        "vera",
+        "poldi"
+      ],
+      "text": "Vera geht aus dem Bild. Nach dem Regieplan hat sie für die Dunkelminute einen Platz neben dem Geräuschetisch.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_regie",
+      "zeit": "20:57",
+      "ort": "am_regiepult",
+      "wer": [
+        "voss",
+        "hedda"
+      ],
+      "text": "Voss prüft die Leitung zu allen Kopfhörern. Hedda hört ihn klar und deutlich.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_kamera",
+      "zeit": "20:58",
+      "ort": "an_kamera_2",
+      "wer": [
+        "bruno",
+        "enzo"
+      ],
+      "text": "Bruno setzt sich hinter Kamera 2. Enzo steht am Lichtpult daneben.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_dunkel",
+      "zeit": "21:00",
+      "ort": "am_lichtpult",
+      "wer": [
+        "alle"
+      ],
+      "text": "Die Dunkelminute. Nach Drehbuch gehen alle Scheinwerfer aus, genau eine Minute lang. Dazu Schritte, ein Schrei und Stille.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_licht",
+      "zeit": "21:01",
+      "ort": "am_ohrensessel",
+      "wer": [
+        "alle"
+      ],
+      "text": "Das Licht geht wieder an. Quast sitzt im Ohrensessel, im Gesicht ein Staunen. Alle finden, er spielt großartig.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_hand",
+      "zeit": "21:06",
+      "ort": "am_ohrensessel",
+      "wer": [
+        "vera"
+      ],
+      "text": "Quasts Hand rutscht von der Lehne. Vera sagt: „Er ist tot.“ So steht es im Drehbuch. Dann sagt sie es noch einmal. Das steht nicht im Drehbuch.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_tafel",
+      "zeit": "21:08",
+      "ort": "am_regiepult",
+      "wer": [
+        "voss"
+      ],
+      "text": "Voss bricht ab. Auf allen Bildschirmen im Land steht nur noch: „Bitte warten“.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_ersatz",
+      "zeit": "21:15",
+      "ort": "im_archiv_mitte",
+      "wer": [
+        "voss",
+        "bruno"
+      ],
+      "text": "Voss und Bruno suchen im Filmarchiv nach einem Ersatzfilm. Vera bleibt in der Kulisse, Thea räumt in der Maske auf.",
+      "pfade": "alle"
+    },
+    {
+      "id": "z_eis",
+      "zeit": "21:20",
+      "ort": "an_der_pforte",
+      "wer": [
+        "alle"
+      ],
+      "text": "Die Polizei ruft an. Die Straße zur Tannenhöhe ist spiegelglatt. Vor dem Morgen kommt niemand herauf.",
+      "pfade": "alle"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "settingId": "ravensmoor",
+  "bereich": "ui",
+  "hinweis": "Kapiteltitel der Einstimmung (nicht vorgelesen).",
+  "eintraege": [
+    {
+      "id": "ui.einstimmung.titel.moor",
+      "text": "Hinter dem letzten Dorf"
+    },
+    {
+      "id": "ui.einstimmung.titel.haus",
+      "text": "Vierzehn Schornsteine"
+    },
+    {
+      "id": "ui.einstimmung.titel.lord",
+      "text": "Der Lord nickt"
+    },
+    {
+      "id": "ui.einstimmung.titel.tafel",
+      "text": "Ein sehr langer Tisch"
+    },
+    {
+      "id": "ui.einstimmung.titel.tage",
+      "text": "Haferbrei um neun"
+    },
+    {
+      "id": "ui.einstimmung.titel.dorf",
+      "text": "Was man sich erzählt"
+    },
+    {
+      "id": "ui.einstimmung.titel.heute",
+      "text": "Es zieht sich zu"
+    },
+    {
+      "id": "ui.einstimmung.titel.vorstellung",
+      "text": "Die Vorstellung"
+    }
+  ]
+}

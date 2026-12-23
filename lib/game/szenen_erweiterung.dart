@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import 'schleichen.dart';
+
 /// Optionale Erweiterung einer `GameSession` für Szenen ohne Mordakte-Engine
 /// (Partymodus, E-030). [MordakteGame] prüft `session is SzenenErweiterung`;
 /// ohne sie bleibt alles wie bisher (Bestandsschutz).
@@ -49,6 +51,28 @@ abstract interface class SzenenErweiterung {
   bool get exakteFiguren;
 }
 
+/// Optional: Die Kamera zeigt statt des Detektivs das ganze Bild, etwa das
+/// Schloss bei der Ankunft. Der Detektiv bleibt klein im Vordergrund.
+abstract interface class SzenenWeitblick {
+  /// Mitte des Ausschnitts (Welt-Bildkoordinaten) und was hineinpassen soll;
+  /// `null`: Die Kamera folgt wie sonst dem Detektiv.
+  Rect? get weitblick;
+}
+
+/// Optional: eine Bühne, der man nur zusieht. Es gibt keine eigene Figur im
+/// Bild und keinen Rundflug am Anfang, der Ausschnitt steht sofort.
+abstract interface class SzenenBuehne implements SzenenWeitblick {}
+
+/// Optional: ein Gruppenfoto. Alle schauen in die Kamera, der Detektiv steht
+/// mit im Bild, und der Ausschnitt passt sich der Gruppe an.
+abstract interface class SzenenFoto {
+  /// So viel der Szene soll ins Bild passen (Pixel bei Zoom 1).
+  Size get ausschnitt;
+
+  /// Reißen gerade alle die Arme hoch? Sonst stehen sie da und lachen.
+  bool get jubel;
+}
+
 /// Optionale, vom Spielablauf geführte Figur. Klassische Sessions implementieren
 /// dies nicht und behalten ihre Vorhersage, Tastatur und Joystick-Steuerung.
 abstract interface class GefuehrteSzene {
@@ -83,6 +107,114 @@ class SzenenGlanzPunkt {
 }
 
 enum SzenenPose { gehen, suchen, befragen }
+
+/// Optional: was gerade zur Wahl steht und wie die letzte Wahl ausging, nur zum
+/// Zeigen. Der Renderer steckt über jede Person und jeden Ort der laufenden
+/// Entscheidung ein Zeichen und feiert den Fund, sobald seine Karte gelesen ist.
+/// Über Täter, richtige Wahl oder Würfel sagt beides nichts.
+abstract interface class SzenenWahl {
+  /// Kennung im Renderer (Figur oder Hotspot) → Art der Handlung; leer, wenn
+  /// gerade nichts zu wählen ist.
+  Map<String, ZielArt> get wahl;
+
+  /// Kennung aus [wahl], die vorgeschlagen, aber noch nicht bestätigt ist.
+  String? get vorgemerkt;
+
+  /// Ausgang der letzten Handlung, `null` ohne einen.
+  SzenenAusgang? get ausgang;
+}
+
+/// Ausgang einer Handlung am [ort] (Kachelkoordinaten): ein Fund oder, bei
+/// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang.
+typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
+
+/// Haltung einer Figur in einer Vorführung.
+enum Koerperhaltung { steht, geduckt, liegt }
+
+/// Optional: Regie einer Vorführung (Rückblende im Finale). Die Kamera rückt
+/// nach [naehe] heran, Figuren ducken sich oder liegen, wer spricht, trägt
+/// eine Sprechblase, und Knall oder Schlag sind zu sehen. Nur Darstellung.
+abstract interface class SzenenRegie {
+  /// 0 Übersicht, 1 ganz nah.
+  double get naehe;
+
+  Koerperhaltung haltungVon(String npcId);
+
+  /// Figuren (Kennung im Renderer), die gerade etwas sagen.
+  Set<String> get sprechende;
+
+  /// Knall ([funken]) oder Schlag, der gerade zu sehen ist: Kachelkoordinaten
+  /// und Alter in Sekunden.
+  ({Offset ort, double alter, bool funken})? get wucht;
+}
+
+/// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
+/// umsehen oder die Ebene wechseln.
+enum Handlungsbild { sprechen, suchen, umsehen, treppe }
+
+/// Zeichen an einer freien Stelle der Szene. Mit [wichtig] ein goldener Anstecker
+/// mit Wegweiser am Bildrand; sonst ein kleines Zeichen ohne Schein.
+class Wegzeichen {
+  const Wegzeichen(this.id, this.x, this.y, this.bild, {this.wichtig = true});
+
+  final String id;
+  final double x, y;
+  final Handlungsbild bild;
+  final bool wichtig;
+}
+
+/// Optional: Die Szene führt den Detektiv selbst zu ihren Zielen (Streifzug).
+/// Der Renderer zeigt die Zeichen und die Wegspur und meldet das Antippen.
+abstract interface class SzenenWegzeichen {
+  List<Wegzeichen> get wegzeichen;
+
+  /// Das Zeichen [id] ist angetippt; `false`, wenn dabei nichts geschieht.
+  bool wegzeichenGewaehlt(String id);
+
+  /// Restlicher geführter Weg auf der gezeigten Ebene, leer ohne einen.
+  List<Offset> get laufWeg;
+}
+
+/// Zustand eines Möbels, einer Lampe oder einer Zimmertür, wenn er vom
+/// Üblichen abweicht.
+enum DingStand {
+  /// Möbel: Türen, Laden und Deckel stehen offen (`DingOeffnung`). Zimmertür:
+  /// Sie steht weit offen, auch wenn der Plan sie als verschlossen kennt.
+  offen,
+
+  /// Lampe, Kamin oder Gerät ist aus.
+  aus,
+
+  /// Zimmertür: abgeschlossen, niemand kommt durch oder sieht hindurch. Möbel:
+  /// zu wie sonst. Wer daran geht, rüttelt nur ([SzenenDinge.benutzeDing] wird
+  /// trotzdem gemeldet).
+  verschlossen,
+}
+
+/// Optional: Möbel und Zimmertüren, die sich in der Szene öffnen, und Lichter,
+/// die sich schalten lassen. Der Renderer zeichnet den Zustand und den
+/// Übergang; was er bedeutet und ob er bleibt, weiß allein die Szene.
+abstract interface class SzenenDinge {
+  /// Kachel des Möbels oder der Tür → Zustand. Was fehlt, ist wie immer: das
+  /// Möbel zu, die Lampe an, die Tür angelehnt.
+  Map<(int, int), DingStand> get dinge;
+
+  /// Name und Aktion (etwa „Öffnen“) am freien Möbel oder an der Tür auf
+  /// ([x], [y]), `null`: keine. Orte mit eigenem Hotspot und Personen gehen
+  /// immer vor.
+  ({String name, String aktion})? dingAktion(int x, int y);
+
+  /// Der Detektiv steht davor und benutzt das Ding auf ([x], [y]).
+  void benutzeDing(int x, int y);
+}
+
+/// Optional: Der Detektiv belauscht ein Gespräch oder folgt jemandem. Der
+/// Renderer führt den Gang ([Schleichen.schritt]), stellt die Beteiligten hin
+/// und zeigt Blickfelder und Verdacht. Wie es ausging, erfährt die Szene über
+/// `onEnde` des Gangs; danach nimmt sie ihn weg.
+abstract interface class SzenenSchleichen {
+  Schleichen? get schleichen;
+}
 
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum
 /// Gehen, etwa ein Gast, dessen Weg der Gastgeber plant. Ohne sie plant der
@@ -136,6 +268,10 @@ abstract interface class SzenenKlasse {
 abstract interface class SzenenGespraech {
   /// Renderer-Kennung der Figur und Geste der aktuellen Zeile, sonst `null`.
   ({String npc, SzenenGeste geste})? get gespraechsGeste;
+
+  /// Nummer der aktuellen Zeile und wie viele Sekunden die Figur daran
+  /// spricht; `null` ohne Gespräch. Mit jeder neuen Zeile redet sie wieder.
+  ({int zeile, double dauer})? get gespraechsRede;
 }
 
 enum SzenenGeste { zuhoeren, abwehr, nachdenken }
@@ -172,7 +308,10 @@ class SzenenLicht {
   /// Nacht; sie bleibt, wie sie war.
   final bool tag;
 
-  const SzenenLicht({required this.dunkel, this.punkte = const [], this.taschenlampe = true, this.helleRaeume = const {}, this.tag = false});
+  /// Wandlampen und Lichterketten brennen; bei Stromausfall aus.
+  final bool wandlampen;
+
+  const SzenenLicht({required this.dunkel, this.punkte = const [], this.taschenlampe = true, this.helleRaeume = const {}, this.tag = false, this.wandlampen = true});
 }
 
 /// Szene mit mehreren Ebenen (langer Abend, M7a): Ihre Szenarien sind die
@@ -213,6 +352,10 @@ class SzenenRand {
 class SzenenUmgebung {
   final Color mitte, rand;
   const SzenenUmgebung({required this.mitte, required this.rand});
+
+  /// Dunkler Grund für Szenen, die in einem schwarzen Bildkasten laufen
+  /// (Diashow, Rückblende): Das Gelände läuft weich in den Kasten aus.
+  static const nacht = SzenenUmgebung(mitte: Color(0xFF17141C), rand: Color(0xFF0B0A0E));
 
   @override
   bool operator ==(Object other) => other is SzenenUmgebung && other.mitte == mitte && other.rand == rand;

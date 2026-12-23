@@ -6,8 +6,8 @@ import 'package:mordakte_core/mordakte_core.dart' show Befragungsplan, PartyPhas
 import 'package:mordakte_core/runden.dart' show AbendRaum, PartyRaumFehler, RundenZugPhase, Sitz, UhrAktion, istSuche;
 import 'package:mordakte_netz/mordakte_netz.dart' show RelayHost, RelayParameter;
 
-import '../../l10n/gen/app_localizations_de.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/erzaehler_begleitung.dart';
 import '../../party/sitzung.dart';
@@ -17,7 +17,7 @@ import 'gastgeber_lobby.dart' show OnlineCodeTafel;
 import 'online_teile.dart' show OnlineWarteNotiz;
 
 /// Namen im Raum stehen deutsch, auch ohne Lokalisierung im Baum.
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Der Raum des Erzähler-Begleiters (Langer Abend M3b): zwei Plätze, das
 /// Reihum-Gerät ([tisch], es hält den Abend) und der Erzähler am eigenen Handy.
@@ -224,6 +224,7 @@ class BegleiterRaum implements AbendRaum {
       't': 'abend', 'protokoll': 1, 'spiel': sitzung.daten.fall, 'akte': sitzung.daten.fall, 'raum': raumCode,
       // Wie im Online-Raum nur beim langen Abend (M7b).
       if (sitzung.lang) 'fassung': sitzung.fassung.name,
+      if (sprache.value != 'de') 'sprache': sprache.value,
     };
     if (id == tisch) return {...kopf, 'phase': _phase, 'privat': {'spieler': id}};
     if (id != _erzaehler) throw const PartyRaumFehler('not_in_room');
@@ -497,7 +498,6 @@ class ErzaehlerBegleiter extends ChangeNotifier implements ErzaehlerBegleitung {
     if ((!offen && !oeffnet) || (_raum?.erzaehlerWeg ?? false)) unawaited(oeffnen());
     return showDialog<void>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
       builder: (_) => BegleiterKarte(begleiter: this),
     );
   }
@@ -551,7 +551,7 @@ class BegleiterKarte extends StatelessWidget {
                   children: [
                     Text(l.begleiter_anleitung(name), style: MPapierSchrift.text),
                     const SizedBox(height: MMass.s12),
-                    OnlineCodeTafel(key: const ValueKey('begleiter-code'), code: code, link: beitrittsLink(code), sigel: AkteStil.fuer(b.sitzung.daten.fall).sigel),
+                    OnlineCodeTafel(key: const ValueKey('begleiter-code'), code: code, link: beitrittsLink(code)),
                     const SizedBox(height: MMass.s12),
                     Text(l.begleiter_hinweis, style: MPapierSchrift.leise),
                   ],

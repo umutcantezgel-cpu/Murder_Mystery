@@ -6,17 +6,33 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
 import 'iso_pen.dart';
+import 'kulisse_alpen.dart';
+import 'kulisse_altstadt.dart';
+import 'kulisse_burg.dart';
+import 'kulisse_fels.dart';
+import 'kulisse_hoehe.dart';
+import 'kulisse_kolonie.dart';
+import 'kulisse_meer.dart';
+import 'kulisse_moor.dart';
+import 'kulisse_schloss.dart';
+import 'kulisse_sendehoehe.dart';
+import 'kulisse_tal.dart';
 import 'lighting.dart';
 import 'palette.dart';
+import 'palme.dart';
 import 'prop_painter.dart';
+import 'zug.dart';
 
-/// Ein gebackenes Bildstück der Kulisse in Welt-Bildkoordinaten.
+/// Ein gebackenes Bildstück der Kulisse in Welt-Bildkoordinaten. Das Bild ist
+/// rundum etwas größer als [dst] ([quelle] ist der Ausschnitt darin): So
+/// mischt die Glättung an den Stößen Nachbarpixel statt Leere hinein.
 class KulissenStueck {
   final Rect dst;
+  final Rect quelle;
   final Image? bild;
   final Picture? ersatz;
 
-  KulissenStueck(this.dst, this.bild, this.ersatz);
+  KulissenStueck(this.dst, this.quelle, this.bild, this.ersatz);
 }
 
 /// Kulisse rund um die Karte (M4, nur Darstellung): Gelände, Bäume, Gleise
@@ -28,12 +44,27 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter);
+  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender, this.schloss);
 
   final List<KulissenStueck> stuecke;
 
   /// Laternen der Kulisse: warme Lichtinseln in der Nacht.
   final List<GlowLight> lichter;
+
+  /// Bäume rund um die Karte (Mitte in Kacheln), für die Schatten am Morgen.
+  final List<({double x, double y, double groesse})> baeume;
+
+  /// Meer mit bewegter Brandung (Kulisse `motel`).
+  final Meer? meer;
+
+  /// Moor mit Regenringen und Irrlichtern (Kulisse `moor`).
+  final Moor? moor;
+
+  /// Stadtlichter und Warnlichter am Mast (Kulisse `tannenhoehe`).
+  final Sendehoehe? sender;
+
+  /// Das Schloss hinter dem Parkplatz (Kulisse `schloss`, nur vor dem Tor).
+  final Schloss? schloss;
 
   static Kulisse? baue(ScenarioDef s, ScenePalette pal, PropPainter props, {double aufloesung = 1.0}) {
     final art = s.theme.backdrop;
@@ -42,14 +73,19 @@ class Kulisse {
     return plan.backen(aufloesung);
   }
 
-  /// Zeichnet die Stücke im Sichtbereich [cull] (Welt-Bildkoordinaten).
-  void zeichne(Canvas c, Rect cull, [Paint? paint]) {
-    final p = paint ?? (Paint()..filterQuality = FilterQuality.medium);
+  /// Fläche, auf der die Kulisse liegt (Welt-Bildkoordinaten).
+  late final Rect grenzen = stuecke.map((s) => s.dst).fold(stuecke.isEmpty ? Rect.zero : stuecke.first.dst, (a, b) => a.expandToInclude(b));
+
+  /// Zeichnet die Stücke im Sichtbereich [cull] (Welt-Bildkoordinaten); mit
+  /// [nur] allein die, für die es zutrifft.
+  void zeichne(Canvas c, Rect cull, [Paint? paint, bool Function(Rect)? nur]) {
+    // Ohne Kantenglättung schließen die Stücke lückenlos aneinander.
+    final p = (paint ?? (Paint()..filterQuality = FilterQuality.medium))..isAntiAlias = false;
     for (final s in stuecke) {
-      if (!s.dst.overlaps(cull)) continue;
+      if (!s.dst.overlaps(cull) || (nur != null && !nur(s.dst))) continue;
       final b = s.bild;
       if (b != null) {
-        c.drawImageRect(b, Rect.fromLTWH(0, 0, b.width.toDouble(), b.height.toDouble()), s.dst, p);
+        c.drawImageRect(b, s.quelle, s.dst, p);
       } else if (s.ersatz != null) {
         c.save();
         c.clipRect(s.dst);
@@ -60,6 +96,7 @@ class Kulisse {
   }
 
   void dispose() {
+    schloss?.dispose();
     for (final s in stuecke) {
       s.bild?.dispose();
       s.ersatz?.dispose();
@@ -82,8 +119,8 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = (art == 'palme' ? 52.0 : art == 'auto' ? 50.0 : 40.0) * groesse;
-    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
+    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
   }
 }
 
@@ -96,12 +133,47 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = art == 'keller' ? 7 : 11;
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = art == 'keller' ? 1.6 : 3.5;
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
-  late final bool schnee = wetter == 'snow' || art == 'burg';
+  /// Blick vom Turm hinab (Kulisse `hoehe`).
+  late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
+
+  /// Fels und Grundmauern um den Burgkeller.
+  late final Burgfels? fels = art == 'keller' ? Burgfels(w, h, pal) : null;
+
+  /// Felswände, Grab und Suchschnitt um das Lager in der Wüste.
+  late final Wuestental? tal = art == 'wueste' ? Wuestental(w, h, pal) : null;
+
+  /// Nachbargärten und Bahndamm um die Kleingartenanlage.
+  late final Kolonie? kolonie = art == 'kleingarten' ? Kolonie(w, h, pal) : null;
+
+  /// Häuserzeilen und Marktplatz der Kulisse `altstadt`.
+  late final Altstadt? stadt = art == 'altstadt' ? Altstadt(w, h, pal) : null;
+
+  /// Hang, Sendemast und Stadt um das Fernsehhaus.
+  late final Sendehoehe? sender = art == 'tannenhoehe' ? Sendehoehe(w, h, pal, deckkraft) : null;
+
+  /// Das Schloss hinter der Nordmauer des Parkplatzes. Die anderen Ebenen des
+  /// langen Abends liegen selbst im Schloss und brauchen es nicht.
+  late final Schloss? schloss = () {
+    if (art != 'schloss') return null;
+    final platz = map.rooms.where((r) => r.floor == 'asphalt').firstOrNull;
+    return platz == null ? null : Schloss(platz.x - 14.0, platz.y - 6.0, pal);
+  }();
+
+  /// Strand und Meer um das Motel.
+  late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
+
+  /// Berg und Tunnel hinter dem Nachtexpress.
+  late final Alpen? alpen = art == 'gleis' ? Alpen(w, h, reichweite, pal, deckkraft, tunnel: [-6.0, 3.0, 11.0, h + 4.0]) : null;
+
+  /// Hochwasser im Moor vor dem Herrenhaus.
+  late final Moor? moor = art == 'moor' ? Moor(w, h, reichweite, pal, deckkraft, regen: wetter == 'rain') : null;
+
+  late final bool schnee = wetter == 'snow' || art == 'burg' || art == 'tannenhoehe';
 
   final Map<Pt, int> abstand = {};
   final Map<Pt, String> boden = {};
@@ -109,18 +181,29 @@ class _Plan {
   final List<void Function(Canvas)> zeichen = [];
   final List<GlowLight> lichter = [];
   final Set<Pt> belegt = {};
+  final List<Offset> schlusslaternen = [];
   final Map<int, int> _minTiefe = {}, _maxTiefe = {};
 
   int get w => map.width;
   int get h => map.height;
 
-  bool karte(int x, int y) => map.charAt(x, y) != TileChar.void_;
+  /// Der Zug (Kulisse `gleis`). Er steht erhöht: Die ganze Landschaft liegt
+  /// um [kWagenHoch] tiefer als der Wagenboden.
+  late final Zug? zug = Zug.aus(map, art);
+  late final double tiefer = zug == null ? 0 : kWagenHoch;
+
+  /// Um so viele Kacheln (in x und y) rutscht ein Punkt der tiefer liegenden
+  /// Landschaft im Bild nach unten.
+  late final double versatz = tiefer * Iso.unitZ / (2 * Iso.halfH);
+
+  /// Kacheln der Karte; durch das Geländer der Plattform sieht man hindurch.
+  bool karte(int x, int y) => map.charAt(x, y) != TileChar.void_ && (zug?.gelaender(x, y) ?? 0) == 0;
   bool wand(int x, int y) {
     final c = map.charAt(x, y);
     return c == TileChar.wall || c == TileChar.window;
   }
 
-  double deckkraft(int d) {
+  double deckkraft(num d) {
     if (d <= dicht) return 1;
     // Am Rand der Reichweite ganz durchsichtig: kein Umriss am Ende.
     final t = (1 - (d - dicht) / (reichweite - 0.5 - dicht)).clamp(0.0, 1.0);
@@ -138,6 +221,10 @@ class _Plan {
         'burg' => 'schnee',
         'gleis' => 'schnee',
         'motel' => 'sand',
+        'wueste' => 'wuestensand',
+        'hoehe' => 'tiefe',
+        'altstadt' => 'kopfstein',
+        'tannenhoehe' => sender!.hang(t.x + 0.5, t.y + 0.5) > 0.4 ? 'tiefe' : 'schnee',
         _ => 'rasen',
       };
     }
@@ -146,7 +233,7 @@ class _Plan {
         _keller(Rng(0x6b656c));
       case 'burg':
         _burg(Rng(0x627572));
-      case 'garten':
+      case 'garten' || 'moor':
         _garten(Rng(0x676172));
       case 'gleis':
         _gleis(Rng(0x676c65));
@@ -154,6 +241,16 @@ class _Plan {
         _motel(Rng(0x6d6f74));
       case 'schloss':
         _schloss(Rng(0x736368));
+      case 'hoehe':
+        _hoehe(Rng(0x686f65));
+      case 'wueste':
+        _wueste(Rng(0x777565));
+      case 'kleingarten':
+        _kleingarten(Rng(0x6b6c67));
+      case 'tannenhoehe':
+        _tannenhoehe(Rng(0x74616e));
+      case 'altstadt':
+        _altstadt(Rng(0x616c74));
     }
   }
 
@@ -221,7 +318,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72};
+
+  static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
+
+  /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -230,12 +332,24 @@ class _Plan {
     final d = abstand[t];
     if (d == null || deckkraft(d) < (a == 'laterne' ? 0.7 : 0.2)) return false;
     final hoehe = (_hoehen[a] ?? 1) * groesse;
-    final erlaubt = hoehe > 1.0 ? _hinten(x, y) : _niedrig(x, y, hoehe);
+    if (alpen?.belegt(x + 0.5, y + 0.5) ?? false) return false;
+    if (moor case final m? when !_imMoor.contains(a) && m.tiefe(x + 0.5, y + 0.5) > -0.5) return false;
+    if (meer case final m? when a != 'sperre' && a != 'auto' && m.tiefe(x + 0.5, y + 0.5) > -0.7) return false;
+    final erlaubt = hoehe > 1.0 && !_schlank.contains(a) ? _hinten(x, y) : _niedrig(x, y, hoehe);
     if (!erlaubt || !_frei(x, y, rand)) return false;
     belegt.add(t);
     dinge.add(_Ding(a, x, y, groesse, _hoehen[a] ?? 1, rng.nextUint32(), farbe: farbe));
+    if (a == 'neonpalme') {
+      lichter
+        ..add(GlowLight(x + 0.5, y + 0.5, 2.3, 4.2, const Color(0xFF5FD8F2), 1.0))
+        ..add(GlowLight(x + 0.5, y + 0.5, 2.0, 2.4, const Color(0xFFFF7CB8), 0.7));
+    }
+    if (a == 'kutsche') lichter.add(GlowLight(x + 0.9, y + 1.0, 0.9, 2.2, const Color(0xFFFFCB7E), 0.75));
+    if (a == 'pfeiler') lichter.add(GlowLight(x + 0.5, y + 0.5, 1.32, 3.0, const Color(0xFFFFCB7E), 0.9));
+    if (a == 'sperre' || a == 'absperrung') lichter.add(GlowLight(x + 0.5, y + 0.5, 0.72, 1.5, const Color(0xFFFFA63D), 0.9));
+    if (a == 'rundturm') lichter.add(GlowLight(x + 0.9, y + 0.9, 1.7 * groesse, 2.6 * groesse, const Color(0xFFFFB661), 0.75));
     if (a == 'laterne') {
-      lichter.add(GlowLight(x + 0.5, y + 0.5, 2.55, 2.9, mix(pal.light, const Color(0xFFFFE2A8), 0.3), 1.0));
+      lichter.add(GlowLight(x + 0.5 + versatz, y + 0.5 + versatz, 2.55, 2.9, mix(pal.light, const Color(0xFFFFE2A8), 0.3), 1.0));
     }
     return true;
   }
@@ -257,9 +371,17 @@ class _Plan {
   // --- Akten ---------------------------------------------------------------
 
   void _keller(Rng rng) {
+    zeichen.add(fels!.male);
+    // Durch zwei Lichtschächte fällt Mondlicht auf den Fels hinter den Sälen.
+    lichter
+      ..add(GlowLight(w * 0.16, -2.6, 2.0, 7.5, const Color(0xFF7F9CD0), 0.42))
+      ..add(GlowLight(w * 0.76, -2.6, 2.0, 7.5, const Color(0xFF7F9CD0), 0.42))
+      ..add(GlowLight(fels!.zisterne.$1.dx, fels!.zisterne.$1.dy, 0.2, 3.4, const Color(0xFF6FB6C4), 0.7));
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
-      if (d >= 2 && rng.chance(0.09)) setze('fels', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.6, rand: 1);
+      final vorn = (t.y >= h && t.x > -4) || (t.x >= w && t.y > -4);
+      if (fels!.belegt(t.x + 0.5, t.y + 0.5) || (!vorn && setze('felsblock', t.x, t.y, rng))) continue;
+      if (d >= 2 && rng.chance(0.12)) setze('fels', t.x, t.y, rng, groesse: 0.7 + rng.nextDouble() * 0.9, rand: 1);
     }
   }
 
@@ -270,6 +392,17 @@ class _Plan {
       if (abstand[t]! <= 1) boden[t] = 'fels';
     }
     _flaeche('kies', -4, -r, -3, h + r);
+    // Vom Burgtor führt ein Weg hinüber zur Straße.
+    for (var x = 0; x < w; x++) {
+      final y = [for (var y = 0; y < h; y++) y].where((y) => map.charAt(x, y) != TileChar.void_).firstOrNull;
+      if (y == null || !{TileChar.door, TileChar.lockedDoor}.contains(map.charAt(x, y))) continue;
+      _flaeche('kies', x, -5, x + 1, y - 1);
+      _flaeche('kies', -3, -5, x + 1, -4);
+    }
+    // Rundtürme an den Ecken, der dickste mit der Wendeltreppe in der Mitte.
+    for (final (x, y, g) in _burgecken()) {
+      setze('rundturm', x, y, rng, groesse: g, rand: 1);
+    }
     for (var y = -r + 2; y < h + r; y += 7) {
       setze('laterne', -5, y, rng);
     }
@@ -283,11 +416,24 @@ class _Plan {
     }
   }
 
+  /// Äußere Ecken der Burg, hinter denen ein Turm nichts verdeckt.
+  List<(int, int, double)> _burgecken() {
+    int? oben(int x) => [for (var y = 0; y < h; y++) y].where((y) => map.charAt(x, y) != TileChar.void_).firstOrNull;
+    final liste = <(int, int, double)>[(-1, -1, 1.0), (w, -2, 0.92), (-2, h - 1, 0.92)];
+    // Wo die Nordmauer zurückspringt und wieder vorkommt, steht der Treppenturm.
+    for (var x = 1; x < w; x++) {
+      final a = oben(x - 1), b = oben(x);
+      if (a != null && b != null && a > b + 1) liste.add((x - 2, b - 1, 1.22));
+    }
+    return liste;
+  }
+
   void _garten(Rng rng) {
     final r = reichweite;
     // Kiesauffahrt im Süden, Kiesweg im Westen, Hecke hinter dem Haus.
-    _flaeche('kies', -r, h + 2, w + r, h + 3);
-    _flaeche('kies', -4, -r, -3, h + 3);
+    final weg = moor?.wegOben ?? h + 2;
+    _flaeche('kies', -r, weg, w + r, weg + 1);
+    _flaeche('kies', -4, -r, -3, weg + 1);
     for (var x = 0; x < w; x++) {
       if (rng.chance(0.75)) setze('busch', x, -1, rng, groesse: 0.85 + rng.nextDouble() * 0.3);
     }
@@ -298,8 +444,10 @@ class _Plan {
       setze('laterne', x, -3, rng);
     }
     const lacke = ['#5A1E24', '#24384A', '#2E3B2A'];
-    setze('auto', (w * 0.28).round(), h + 2, rng, farbe: lacke[0]);
-    setze('auto', (w * 0.64).round(), h + 2, rng, farbe: lacke[1]);
+    final wagen = moor == null ? 'auto' : 'kutsche';
+    setze(wagen, (w * 0.28).round(), weg, rng, farbe: lacke[0]);
+    setze(wagen, (w * 0.64).round(), weg, rng, farbe: lacke[1]);
+    if (moor case final m?) _moor(m, rng);
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
       if (boden[t] != 'rasen') continue;
@@ -312,22 +460,72 @@ class _Plan {
     }
   }
 
+  /// Die Auffahrt endet an der überfluteten Brücke, ringsum steht Schilf.
+  void _moor(Moor m, Rng rng) {
+    _flaeche('rasen', m.brueckeX, m.wegOben, w + reichweite, m.wegUnten - 1);
+    for (final y in [m.wegOben - 1, m.wegUnten]) {
+      setze('pfeiler', m.brueckeX - 1, y, rng);
+      for (var x = m.brueckeX; x < m.brueckeX + 6; x++) {
+        setze('bruestung', x, y, rng);
+      }
+    }
+    for (final t in _ringGeordnet) {
+      final d = m.tiefe(t.x + 0.5, t.y + 0.5);
+      final amWeg = t.y >= m.wegOben - 2 && t.y <= m.wegUnten + 1;
+      if (!amWeg && d > -0.4 && d < 3.5 && abstand[t]! < 10 && rng.chance(0.16)) setze('moorbaum', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.4, rand: 3);
+    }
+    for (final t in _ringGeordnet) {
+      final d = m.tiefe(t.x + 0.5, t.y + 0.5);
+      if (t.y >= m.wegOben - 1 && t.y <= m.wegUnten && t.x > -reichweite && d < 9) continue;
+      if (d > -0.5 && d < 0.75 && rng.chance(0.5)) {
+        setze('schilf', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.45);
+      } else if (d > 0.6 && rng.chance(0.13)) {
+        setze('bult', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.6);
+      }
+    }
+  }
+
+  static const _mastAbstand = 7;
+
   void _gleis(Rng rng) {
     final r = reichweite;
     // Gleisbetten: unter beiden Wagenreihen, ein Nachbargleis im Norden und
     // eines im Süden; dazwischen ein Bahnsteig an der Nordseite.
-    final gleise = <double>[3.0, 11.0, -5.0, h + 3.0];
+    final gleise = <double>[3.0, 11.0, -6.0, h + 4.0];
     for (final yc in gleise) {
       _flaeche('schotter', -r, yc.floor() - 2, w + r, yc.floor() + 1);
     }
     _flaeche('schotter', -r, 6, w + r, 7);
-    _flaeche('beton', -r, -2, w + r, -1);
+    if (zug case final z?) {
+      for (final room in map.rooms) {
+        // Rote Schlusslaterne außen am Geländer der Plattform.
+        if (!room.outdoor || z.gelaender(room.x - 1, room.y + 1) == 0) continue;
+        schlusslaternen.add(Offset(room.x - 0.3, room.y + room.h - 0.5));
+      }
+    }
+    // Aus den Wagen fällt warmes Licht auf den Schnee.
+    for (final f in zug?.fronten ?? const <({double kante, double von, double bis, List<double> fugen, bool plattform})>[]) {
+      if (f.plattform || f.kante < h) continue;
+      final teile = [f.von, ...f.fugen, f.bis];
+      for (var i = 0; i + 1 < teile.length; i++) {
+        lichter.add(GlowLight((teile[i] + teile[i + 1]) / 2, f.kante + 0.7, 0, 3.6, mix(pal.light, const Color(0xFFFFC98A), 0.4), 0.55));
+      }
+    }
+    for (final l in schlusslaternen) {
+      lichter.add(GlowLight(l.dx, l.dy, 0.4, 1.7, const Color(0xFFFF5A3C), 0.8));
+    }
     zeichen.add((c) {
       for (final yc in gleise) {
         _schienen(c, yc, -r.toDouble(), (w + r).toDouble());
       }
-      _bahnsteigKante(c, -0.32, -r.toDouble(), (w + r).toDouble());
     });
+    for (final (x, y, z) in alpen!.laternen) {
+      lichter.add(GlowLight(x + versatz, y + versatz, z, 3.6, const Color(0xFFFFCF8A), 0.9));
+    }
+    if (setze('signal', w + 1, -2, rng)) lichter.add(GlowLight(w + 1.5 + versatz, -1.5 + versatz, 2.2, 2.2, const Color(0xFFFF5A46), 0.8));
+    for (var x = -4; x < w + r; x += _mastAbstand) {
+      setze('telegrafenmast', x, -3, rng);
+    }
     for (var x = 2; x < w; x += 7) {
       setze('laterne', x, -2, rng);
     }
@@ -350,15 +548,20 @@ class _Plan {
       if (abstand[t]! <= 1) boden[t] = 'fels';
     }
     _flaeche('kies', -4, -r, -3, h + r);
+    if (schloss != null) _schlosszufahrt();
+    // Vor einem Tor nach Süden führt die Zufahrt weiter.
+    for (final p in map.props) {
+      if (p.type == 'party_tor' && !karte(p.x, p.y + 2)) _flaeche('kies', p.x, p.y + 1, p.x, h + r);
+    }
     for (final t in _ringGeordnet) {
-      if (abstand[t] == 1 && (t.x + t.y).isEven) setze('mauer', t.x, t.y, rng);
+      if (abstand[t] == 1 && boden[t] != 'kies' && (t.x + t.y).isEven && !(schloss?.verdeckt(t.x, t.y) ?? false)) setze('mauer', t.x, t.y, rng);
     }
     for (var y = -r + 2; y < h + r; y += 8) {
       setze('laterne', -5, y, rng);
     }
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
-      if (boden[t] != 'rasen') continue;
+      if (boden[t] != 'rasen' || (schloss?.verdeckt(t.x, t.y) ?? false)) continue;
       if (d >= 3 && rng.chance(d <= 4 ? 0.14 : 0.3)) {
         final tanne = rng.chance(0.4);
         final gross = 0.85 + rng.nextDouble() * 0.4 + (d >= 6 ? 0.2 : 0);
@@ -368,10 +571,36 @@ class _Plan {
     }
   }
 
+  /// Kies zwischen Einfahrtstor und Schlossbogen und vor dem Seitenflügel.
+  void _schlosszufahrt() {
+    final platz = map.rooms.firstWhere((r) => r.floor == 'asphalt');
+    for (var x = platz.x + 12; x < platz.x + platz.w + 2; x++) {
+      for (var y = platz.y - 8; y < platz.y - 1; y++) {
+        if (abstand.containsKey(Pt(x, y))) boden[Pt(x, y)] = 'kies';
+      }
+    }
+    lichter
+      ..add(GlowLight(platz.x + 17.0, platz.y - 6.4, 0.8, 3.4, const Color(0xFFFFC27A), 0.7))
+      ..add(GlowLight(platz.x - 1.6, platz.y - 3.6, 1.6, 4.4, const Color(0xFFFFC27A), 0.5))
+      ..add(GlowLight(platz.x + 9.0, platz.y - 7.0, 2.6, 4.6, const Color(0xFFFFC27A), 0.5));
+  }
+
+  /// Blick vom Turm: Wald, Straße und Häuser liegen tief unten.
+  void _hoehe(Rng rng) {
+    final b = blick!, r = reichweite;
+    zeichen.add((c) => b.strasse(c, -r.toDouble(), (w + r).toDouble()));
+    for (final p in b.haeuser) {
+      setze('haus', p.x, p.y, rng, groesse: 0.8);
+    }
+    for (final t in _ringGeordnet) {
+      if (!b.aufStrasse(t.x, t.y)) setze('wipfel', t.x, t.y, rng);
+    }
+  }
+
   void _motel(Rng rng) {
     final r = reichweite;
     // Gehweg, vierspurige Küstenstraße im Süden, Rasenstreifen hinter dem Haus.
-    _flaeche('rasen', -r, -2, w + r, -1);
+    _flaeche('rasen', -r, -2, w, -1);
     _flaeche('beton', -r, h, w + r, h);
     _flaeche('asphalt', -r, h + 1, w + r, h + 4);
     _flaeche('beton', -r, h + 5, w + r, h + 5);
@@ -382,6 +611,21 @@ class _Plan {
     for (var x = 3; x < w; x += 10) {
       setze('laterne', x, -3, rng);
     }
+    // Die Brücke zum Festland ist gesperrt, am Strand hat alles zu.
+    final auf = meer!.bruecke.left.ceil();
+    for (final y in const [1, 2, 3, 4]) {
+      setze('sperre', auf, h + y, rng);
+    }
+    if (setze('rettungsturm', w + 3, 12, rng, rand: 1)) lichter.add(GlowLight(w + 4.3, 13.4, 1.25, 3.6, const Color(0xFFFFD79A), 0.55));
+    setze('surfbretter', w + 3, 6, rng, rand: 1);
+    for (final y in const [1, 15, 17]) {
+      setze('sonnenschirm', w + 3, y, rng);
+    }
+    for (final l in meer!.steglampen) {
+      lichter.add(GlowLight(l.dx, l.dy, 0.9, 2.6, const Color(0xFFFFD79A), 0.75));
+    }
+    // Das Wahrzeichen des Motels leuchtet an der Einfahrt.
+    setze('neonpalme', -2, h - 5, rng, rand: 1);
     const lacke = ['#E3D6B8', '#7A2E3A', '#2E5E6E'];
     // Nur auf der hinteren Spur: näher am Haus würde das Dach die Mauer schneiden.
     setze('auto', (w * 0.22).round(), h + 3, rng, farbe: lacke[0]);
@@ -397,6 +641,233 @@ class _Plan {
     }
   }
 
+  /// Wüste: Sand mit Windrippen, Felsbrocken, trockene Büsche, wenige Palmen;
+  /// hinter dem Lager ein paar Dünen. Keine Straße, keine Hecke.
+  void _kleingarten(Rng rng) {
+    final k = kolonie!, r = reichweite;
+    // Wege zwischen den Gärten; der mittlere führt zur Unterführung.
+    _flaeche('kies', -4, Kolonie.dammY + 1, -3, h + r);
+    _flaeche('kies', Kolonie.tunnelX, Kolonie.dammY + 1, Kolonie.tunnelX + 2, -2);
+    _flaeche('kies', -4, -2, w + r, -2);
+    _flaeche('kies', w + 2, -2, w + 3, h + 2);
+    _flaeche('kies', -r, h + 2, w + r, h + 3);
+    zeichen.add(k.male);
+    for (var x = -r; x < w + r; x++) {
+      setze('damm', x, Kolonie.dammY, rng);
+    }
+    const tx = Kolonie.tunnelX, ty = Kolonie.dammY + 1;
+    setze('unterfuehrung', tx + 2, ty, rng);
+    lichter.add(const GlowLight(tx + 1.5, ty + 1.6, 1.4, 4.2, Color(0xFFFFD79A), 0.9));
+    setze('absperrung', tx, -4, rng);
+    setze('absperrung', tx + 1, -4, rng);
+    setze('absperrung', tx + 2, -4, rng);
+    for (final (i, p) in k.parzellen.indexed) {
+      final hecke = i % 3 != 1;
+      final torX = p.x0 + 2 + rng.nextInt(2), torY = p.y0 + 2 + rng.nextInt(2);
+      // Laube auf der Seite, die vom Tor am weitesten weg ist.
+      final (lx, ly) = switch (p.tor) { 's' => (p.x0 + 2 + rng.nextInt(3), p.y0 + 2), 'n' => (p.x0 + 2 + rng.nextInt(3), p.y1 - 1), 'o' => (p.x0 + 2, p.y0 + 2 + rng.nextInt(3)), _ => (p.x1 - 1, p.y0 + 2 + rng.nextInt(3)) };
+      final licht = rng.chance(0.55);
+      if (setze('laube', lx, ly, rng, farbe: licht ? 'an' : null)) {
+        belegt.addAll([Pt(lx - 1, ly), Pt(lx, ly - 1), Pt(lx - 1, ly - 1)]);
+        if (licht) lichter.add(GlowLight(lx + 0.4, ly + 1.0, 0.5, 2.6, const Color(0xFFFFC777), 0.8));
+      }
+      for (var y = p.y0; y <= p.y1; y++) {
+        for (var x = p.x0; x <= p.x1; x++) {
+          final seiten = [if (y == p.y0) 'n', if (y == p.y1) 's', if (x == p.x0) 'w', if (x == p.x1) 'o'].join();
+          if (seiten.isNotEmpty) {
+            final tor = switch (p.tor) { 's' => y == p.y1 && x == torX, 'n' => y == p.y0 && x == torX, 'o' => x == p.x1 && y == torY, _ => x == p.x0 && y == torY };
+            if (!tor) setze(hecke ? 'hecke' : 'zaun', x, y, rng, farbe: seiten);
+            continue;
+          }
+          final wahl = rng.nextDouble();
+          if (wahl < 0.42) {
+            setze('beet', x, y, rng);
+          } else if (wahl < 0.52) {
+            setze('sonnenblumen', x, y, rng);
+          } else if (wahl < 0.6) {
+            setze('tonne', x, y, rng);
+          } else if (wahl < 0.72) {
+            setze('baum', x, y, rng, groesse: 0.72 + rng.nextDouble() * 0.2, rand: 1);
+          } else if (wahl < 0.8) {
+            setze('busch', x, y, rng, groesse: 0.8);
+          }
+        }
+      }
+    }
+    for (var y = -5; y < h; y += 7) {
+      setze('laterne', -2, y, rng);
+    }
+    for (var x = 5; x < w; x += 9) {
+      setze('laterne', x, -1, rng);
+    }
+  }
+
+  /// Zwei Gassen mit Häuserzeilen gegenüber, davor der Marktplatz.
+  void _altstadt(Rng rng) {
+    final s = stadt!, r = reichweite;
+    _flaeche('platten', Altstadt.gehweg, Altstadt.gehweg, w + r, -1);
+    _flaeche('platten', Altstadt.gehweg, Altstadt.gehweg, -1, h + r);
+    _flaeche('platten', Altstadt.bahnBis + 1, Altstadt.drueben, w + r, Altstadt.drueben);
+    _flaeche('platten', Altstadt.drueben, Altstadt.bahnBis + 1, Altstadt.drueben, h + r);
+    // Rings um das Haus läuft auch vorn ein schmaler Gehweg.
+    _flaeche('platten', 0, h, w, h);
+    _flaeche('platten', w, 0, w, h);
+    final spiegel = <({double x, double y, double z, Color farbe})>[];
+    void leuchte(double x, double y, double z, Color f) => spiegel.add((x: x, y: y, z: z, farbe: f));
+    if (setze('kirchturm', -11, -11, rng)) lichter.add(const GlowLight(-9.3, -9.3, 5.2, 4.2, Color(0xFFFFC777), 0.7));
+    for (final b in s.haeuser) {
+      if (!setze('stadthaus', b.x, b.y, rng, farbe: b.kennung)) continue;
+      if (!Altstadt.offen(dinge.last.samen)) continue;
+      final m = b.breit / 2, d = deckkraft(abstand[Pt(b.x, b.y)]!);
+      final (x, y) = b.ost ? (b.x + 1.7, b.y + m) : (b.x + m, b.y + 1.7);
+      lichter.add(GlowLight(x, y, 0.6, 3.4, const Color(0xFFFFC777), 0.85 * d));
+      if (d > 0.6) leuchte(x, y, 0.9, const Color(0xFFFFB964));
+    }
+    for (var x = 3; x < w + 6; x += 7) {
+      if (setze('laterne', x, Altstadt.drueben, rng)) leuchte(x + 0.5, Altstadt.drueben + 0.5, 2.5, const Color(0xFFFFD79A));
+      if (setze('laterne', x + 3, Altstadt.gehweg, rng)) leuchte(x + 3.5, Altstadt.gehweg + 0.5, 0.6, const Color(0xFFFFD79A));
+    }
+    for (var y = 3; y < h + 6; y += 7) {
+      if (setze('laterne', Altstadt.drueben, y, rng)) leuchte(Altstadt.drueben + 0.5, y + 0.5, 2.5, const Color(0xFFFFD79A));
+      if (setze('laterne', Altstadt.gehweg, y + 3, rng)) leuchte(Altstadt.gehweg + 0.5, y + 3.5, 0.6, const Color(0xFFFFD79A));
+    }
+    const lacke = ['#5A1E24', '#24384A', '#C9BC9A', '#2E3B2A'];
+    setze('auto', (w * 0.3).round(), Altstadt.bahnBis, rng, farbe: lacke[0]);
+    setze('auto', (w * 0.72).round(), Altstadt.bahnBis, rng, farbe: lacke[1]);
+    // Der Marktplatz: Brunnen, Stände, Säule, Bänke, Poller am Rand.
+    final mx = w + 5, my = (h * 0.7).round();
+    if (setze('brunnen', mx, my, rng, rand: 1)) lichter.add(GlowLight(mx + 0.5, my + 0.5, 0.6, 2.8, const Color(0xFF8FD6E6), 0.8));
+    for (final (x, y) in [(1, h + 3), (10, h + 4), (w - 6, h + 3), (w + 1, h + 2), (w + 3, my - 3), (w + 3, 2), (5, h + 8), (w - 10, h + 8), (w + 8, my + 2)]) {
+      if (!setze('kandelaber', x, y, rng)) continue;
+      lichter.add(GlowLight(x + 0.5, y + 0.5, 1.8, 3.6, const Color(0xFFFFDDA4), 1));
+      leuchte(x + 0.5, y + 0.5, 0.9, const Color(0xFFFFD79A));
+    }
+    for (final (x, y) in [(3, h + 4), (7, h + 5), (12, h + 4)]) {
+      if (setze('marktstand', x, y, rng, rand: 1)) belegt.addAll([Pt(x - 1, y), Pt(x - 1, y + 1)]);
+    }
+    setze('litfass', (w * 0.68).round(), h + 5, rng, rand: 1);
+    setze('litfass', w + 5, 3, rng, rand: 1);
+    if (setze('telefonzelle', w + 6, 6, rng, rand: 1)) lichter.add(GlowLight(w + 6.9, 6.9, 1.0, 2.6, const Color(0xFFFFE2A8), 0.8));
+    for (final (x, y) in [(mx - 2, my + 3), (mx + 3, my - 2), (9, h + 8), (w - 3, h + 6)]) {
+      setze('bank', x, y, rng, rand: 1);
+    }
+    setze('auto', (w * 0.5).round(), Altstadt.bahnVon, rng, farbe: lacke[2]);
+    setze('auto', -4, h - 3, rng, farbe: lacke[3]);
+    for (var x = 1; x < w + 1; x++) {
+      if (x % 9 < 6) setze('poller', x, h + 2, rng, farbe: x % 9 == 5 ? null : 's');
+    }
+    for (var y = 1; y < h; y++) {
+      if (y % 8 < 5) setze('poller', w + 2, y, rng, farbe: y % 8 == 4 ? null : 'o');
+    }
+    for (final t in _ringGeordnet) {
+      final d = abstand[t]!;
+      if (t.x < 0 || t.y < 0 || d < 3 || d > 10) continue;
+      final wahl = rng.nextDouble();
+      if (wahl < 0.022) {
+        setze('kuebel', t.x, t.y, rng, rand: 1);
+      } else if (wahl < 0.034) {
+        setze('raeder', t.x, t.y, rng, rand: 1);
+      } else if (wahl < 0.06 && d > 6) {
+        setze('baum', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.2, rand: 1);
+      }
+    }
+    zeichen.add((c) => s.male(c, spiegel, reichweite.toDouble()));
+  }
+
+  void _tannenhoehe(Rng rng) {
+    final s = sender!, r = reichweite;
+    _flaeche('asphalt', Sendehoehe.strasseX, -r, Sendehoehe.strasseX + 1, s.strasseY + 1);
+    _flaeche('asphalt', Sendehoehe.strasseX, s.strasseY, w + 3, s.strasseY + 1);
+    zeichen
+      ..add(s.male)
+      ..add(s.schein);
+    if (setze('sendemast', s.mastX, Sendehoehe.mastY, rng)) {
+      for (final z in Sendehoehe.warnlichter) {
+        lichter.add(GlowLight(s.mastX + 0.5, Sendehoehe.mastY + 0.5, z, 2.2, const Color(0xFFFF4A38), 0.6));
+      }
+      for (var dy = -1; dy <= 2; dy++) {
+        for (var dx = -1; dx <= 2; dx++) {
+          belegt.add(Pt(s.mastX + dx, Sendehoehe.mastY + dy));
+        }
+      }
+    }
+    final hausX = s.mastX + 4, hausY = Sendehoehe.mastY + 2;
+    if (setze('technikhaus', hausX, hausY, rng)) {
+      belegt.addAll([Pt(hausX - 1, hausY), Pt(hausX, hausY - 1), Pt(hausX - 1, hausY - 1)]);
+      lichter.add(GlowLight(hausX + 0.4, hausY + 1.0, 0.6, 2.8, const Color(0xFFFFC777), 0.8));
+    }
+    const lacke = ['#7D2E2A', '#3E5C74', '#C9BC9A', '#4C5A48'];
+    for (final (i, x) in [w * 0.16, w * 0.42, w * 0.74].indexed) {
+      setze('auto', x.round(), s.strasseY + (i.isEven ? 0 : 1), rng, farbe: lacke[i]);
+    }
+    setze('auto', Sendehoehe.strasseX + 1, (h * 0.45).round(), rng, farbe: lacke[3]);
+    for (var y = -r + 2; y < h; y += 6) {
+      setze('laterne', Sendehoehe.strasseX + 2, y, rng);
+    }
+    for (var x = 3; x < w; x += 8) {
+      setze('laterne', x, -2, rng);
+    }
+    for (var x = -r; x <= w + 3; x += 2) {
+      setze('stange', x, s.strasseY + 2, rng);
+    }
+    for (var y = -r; y < s.strasseY; y += 3) {
+      setze('stange', Sendehoehe.strasseX - 1, y, rng);
+    }
+    for (final t in _ringGeordnet) {
+      final d = abstand[t]!, tief = s.hang(t.x + 0.5, t.y + 0.5);
+      if (boden[t] == 'asphalt') continue;
+      if (tief > -0.6) {
+        // Wipfel am Hang, darunter öffnet sich der Blick ins Tal.
+        if (tief < 2.4 && rng.chance(0.62)) {
+          setze('wipfel', t.x, t.y, rng);
+        } else if (tief > 1.8 && rng.chance(0.26)) {
+          setze('haus', t.x, t.y, rng, groesse: 0.5 + rng.nextDouble() * 0.12);
+        }
+        continue;
+      }
+      if (d >= 3 && rng.chance(d <= 4 ? 0.26 : 0.55)) {
+        if (setze('tanne', t.x, t.y, rng, groesse: 0.85 + rng.nextDouble() * 0.5, rand: rng.chance(0.5) ? 1 : 0)) continue;
+      }
+      if (d >= 2 && rng.chance(0.05)) setze('fels', t.x, t.y, rng, groesse: 0.9 + rng.nextDouble() * 0.5);
+    }
+  }
+
+  void _wueste(Rng rng) {
+    final t0 = tal!;
+    zeichen.add(t0.male);
+    setze('felsgrab', t0.grabX, t0.grabY, rng);
+    setze('laster', (w * 0.66).round(), h + 4, rng);
+    lichter
+      ..add(GlowLight(t0.grabX - 2.0, t0.grabY + 2.2, 1.2, 5.4, const Color(0xFFFFC27A), 0.85))
+      ..add(GlowLight(t0.schnitt.center.dx, t0.schnitt.center.dy, 0.6, 3.6, const Color(0xFFFFC27A), 0.55));
+    for (final (dx, dy) in const [(-2, 3), (1, 4), (3, 3)]) {
+      setze('saeule', t0.grabX + dx - (dx < 0 ? Wuestental.breit : 0), t0.grabY + dy, rng);
+    }
+    setze('saeule', w + 3, (h * 0.55).round(), rng);
+    setze('saeule', w + 4, (h * 0.55).round() + 3, rng);
+    for (final t in _ringGeordnet) {
+      if (t0.hoehe(t.x, t.y, abstand[t]!) > 0) setze('felswand', t.x, t.y, rng);
+    }
+    // Eine kleine Palmengruppe hinten, sonst stehen Palmen einzeln.
+    final oase = Offset(w * 0.12, -3);
+    for (final t in _ringGeordnet) {
+      final d = abstand[t]!;
+      final o = Offset(t.x + 0.5, t.y + 0.5);
+      if (belegt.contains(t) || t0.schnitt.inflate(0.9).contains(o) || t0.vorplatz.contains(o)) continue;
+      final nah = (o - oase).distance < 3.6;
+      if (d >= 5 && rng.chance(0.05)) {
+        if (setze('duene', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.7, rand: 2)) continue;
+      }
+      if (d >= 2 && rng.chance(nah ? 0.34 : 0.02)) {
+        if (setze('palme', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.45, rand: nah ? 0 : 1)) continue;
+      }
+      if (d >= 2 && rng.chance(0.07)) {
+        if (setze('fels', t.x, t.y, rng, groesse: 0.6 + rng.nextDouble() * rng.nextDouble() * 1.3, rand: 1)) continue;
+      }
+      if (d >= 2 && rng.chance(0.06)) setze('dornbusch', t.x, t.y, rng, groesse: 0.75 + rng.nextDouble() * 0.5, rand: 1);
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Backen
 
@@ -406,23 +877,28 @@ class _Plan {
       final d = (a.x + a.y).compareTo(b.x + b.y);
       return d != 0 ? d : a.x.compareTo(b.x);
     });
-    const zelle = 512.0;
+    const zelle = 512.0, rand = 4.0;
     final kacheln = <(int, int), List<Pt>>{};
     final dingeJe = <(int, int), List<_Ding>>{};
-    void eintragen<T>(Map<(int, int), List<T>> ziel, Rect r, T wert) {
-      for (var j = (r.top / zelle).floor(); j <= (r.bottom / zelle).floor(); j++) {
-        for (var i = (r.left / zelle).floor(); i <= (r.right / zelle).floor(); i++) {
-          (ziel[(i, j)] ??= []).add(wert);
+    void eintragen<T extends Object>(Map<(int, int), List<T>> ziel, Rect r, T? wert) {
+      for (var j = ((r.top - rand) / zelle).floor(); j <= ((r.bottom + rand) / zelle).floor(); j++) {
+        for (var i = ((r.left - rand) / zelle).floor(); i <= ((r.right + rand) / zelle).floor(); i++) {
+          final liste = ziel[(i, j)] ??= [];
+          if (wert != null) liste.add(wert);
         }
       }
     }
 
+    // Vor dem Zug ragen Fahrwerk und Wagenkasten über die Bodenkacheln auf.
     for (final t in ring) {
-      eintragen(kacheln, Iso.tileBounds(t.x, t.y, 0, 36), t);
+      eintragen(kacheln, Iso.tileBounds(t.x, t.y, tiefer * 2, 36), t);
     }
     for (final d in dinge) {
       eintragen(dingeJe, d.grenzen, d);
     }
+    // Der Berg ragt über seine Bodenkacheln hinaus.
+    if (alpen case final a?) eintragen(dingeJe, a.feld, null);
+    if (schloss case final s?) eintragen(dingeJe, s.feld, null);
     final maske = _maske();
     final stuecke = <KulissenStueck>[];
     final schluessel = {...kacheln.keys, ...dingeJe.keys}.toList()..sort((a, b) => a.$2 != b.$2 ? a.$2.compareTo(b.$2) : a.$1.compareTo(b.$1));
@@ -430,12 +906,13 @@ class _Plan {
       final rect = Rect.fromLTWH(k.$1 * zelle, k.$2 * zelle, zelle, zelle);
       final tiles = kacheln[k] ?? const <Pt>[];
       final ds = dingeJe[k] ?? const <_Ding>[];
-      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, 0).overlaps(rect)) && ds.isEmpty) continue;
+      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty && !(alpen?.feld.overlaps(rect) ?? false) && !(schloss?.feld.overlaps(rect) ?? false)) continue;
       // In Weltkoordinaten aufnehmen, dann gerastert backen.
       final rec = PictureRecorder();
       final c = Canvas(rec);
-      c.clipRect(rect);
-      c.saveLayer(rect, Paint());
+      final gross = rect.inflate(rand);
+      c.clipRect(gross);
+      c.saveLayer(gross, Paint());
       _zeichneZelle(c, tiles, ds, maske);
       c.restore();
       final welt = rec.endRecording();
@@ -444,23 +921,37 @@ class _Plan {
         final rec2 = PictureRecorder();
         final c2 = Canvas(rec2);
         c2.scale(res);
-        c2.translate(-rect.left, -rect.top);
+        c2.translate(-gross.left, -gross.top);
         c2.drawPicture(welt);
         final pic = rec2.endRecording();
-        bild = pic.toImageSync((zelle * res).ceil(), (zelle * res).ceil());
+        bild = pic.toImageSync((gross.width * res).ceil(), (gross.height * res).ceil());
         pic.dispose();
       } catch (_) {
         bild = null;
       }
+      final quelle = Rect.fromLTWH(rand * res, rand * res, zelle * res, zelle * res);
+      final ziel = rect.translate(0, tiefer * Iso.unitZ);
       if (bild != null) {
         welt.dispose();
-        stuecke.add(KulissenStueck(rect, bild, null));
+        stuecke.add(KulissenStueck(ziel, quelle, bild, null));
       } else {
-        stuecke.add(KulissenStueck(rect, null, welt));
+        stuecke.add(KulissenStueck(ziel, quelle, null, tiefer == 0 ? welt : _versetzt(welt)));
       }
     }
     maske?.dispose();
-    return Kulisse._(stuecke, lichter);
+    alpen?.dispose();
+    return Kulisse._(stuecke, lichter, [
+      for (final d in dinge)
+        if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
+    ], meer, moor, sender, schloss);
+  }
+
+  Picture _versetzt(Picture welt) {
+    final rec = PictureRecorder();
+    Canvas(rec)
+      ..translate(0, tiefer * Iso.unitZ)
+      ..drawPicture(welt);
+    return rec.endRecording();
   }
 
   /// Ausblendmaske: ein Bildpunkt je Kachel (0 = Kulisse bleibt, 1 = weg),
@@ -499,14 +990,61 @@ class _Plan {
     for (final t in tiles) {
       _muster(c, t);
     }
-    _kontaktschatten(c, tiles);
+    for (final t in tiles) {
+      _uebergang(c, t);
+    }
+    if (blick == null && zug == null) _kontaktschatten(c, tiles);
+    meer?.male(c, tiles);
+    moor?.male(c, tiles);
+    // Gleise und Straßen enden innerhalb der Ausblendmaske.
+    c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
       z(c);
     }
     c.restore();
-    for (final d in ds) {
-      _ding(c, d);
+    _ausblenden(c, tiles, maske);
+    alpen?.male(c);
+    schloss?.male(c);
+    if (zug case final z?) {
+      final maler = ZugMaler(pal, schnee: schnee)..untenrum(c, z);
+      for (final l in schlusslaternen) {
+        // Die Laterne hängt am Geländer, also in Höhe des Wagenbodens.
+        c.save();
+        c.translate(0, -tiefer * Iso.unitZ);
+        maler.schlusslaterne(c, l.dx, l.dy);
+        c.restore();
+      }
     }
+    // Dinge blenden als Ganzes aus, nach dem Abstand ihres Fußes: So bleibt
+    // keine Baumspitze über dem Dunkel hängen. Ferne Dinge werden Schattenriss.
+    for (final d in ds) {
+      // Beim Eckhaus zählt die Ecke, die der Karte am nächsten steht.
+      final nah = d.art == 'stadthaus' && d.farbe!.endsWith('e') ? int.parse(d.farbe![1]) - 1 : 0;
+      final a = deckkraft(abstand[Pt(d.x + nah, d.y)]!);
+      if (a >= 0.995) {
+        _ding(c, d);
+        continue;
+      }
+      final g = d.grenzen;
+      c.saveLayer(g, Paint()..color = Color.fromRGBO(0, 0, 0, a));
+      _ding(c, d);
+      c.drawRect(
+        g,
+        Paint()
+          ..blendMode = BlendMode.srcATop
+          ..color = withAlpha(mix(pal.background, _schwarz, 0.25), (1 - a) * 0.75),
+      );
+      c.restore();
+    }
+    if (blick case final b?) {
+      b.lichter(c, (x, y) => deckkraft(abstand[Pt(x, y)] ?? 99) > 0.6);
+      b.mauer(c);
+      b.schleier(c, abstand.keys.toList(), (t) => deckkraft(abstand[t]! + 2));
+    }
+  }
+
+  /// Nimmt dem Boden zum Rand hin die Deckkraft.
+  void _ausblenden(Canvas c, List<Pt> tiles, Image? maske) {
     final r = reichweite.toDouble();
     c.save();
     Iso.applyGround(c);
@@ -541,10 +1079,14 @@ class _Plan {
       'kies' => (mix(const Color(0xFF706A61), f, 0.2), mix(const Color(0xFF4E4943), f, 0.2)),
       'schotter' => (mix(const Color(0xFF59534D), f, 0.15), mix(const Color(0xFF3A3632), f, 0.15)),
       'schnee' => (mix(const Color(0xFFDCE4EE), f, 0.08), mix(const Color(0xFFA9B8CC), f, 0.08)),
+      'kopfstein' => (mix(const Color(0xFF6A6B70), f, 0.12), mix(const Color(0xFF3F4047), f, 0.12)),
+      'platten' => (mix(const Color(0xFF7F7B74), f, 0.14), mix(const Color(0xFF5F5C58), f, 0.14)),
       'asphalt' => (mix(const Color(0xFF303237), f, 0.08), mix(const Color(0xFF222428), f, 0.08)),
       'fels' => (mix(const Color(0xFF4B4641), f, 0.3), mix(const Color(0xFF2B2825), f, 0.3)),
       'beton' => (mix(const Color(0xFF85827A), f, 0.15), mix(const Color(0xFF65625C), f, 0.15)),
       'sand' => (mix(const Color(0xFFB59C70), f, 0.22), mix(const Color(0xFF8C7752), f, 0.22)),
+      'tiefe' => (mix(const Color(0xFF22352B), f, 0.3), mix(const Color(0xFF131F1C), f, 0.3)),
+      'wuestensand' => (mix(const Color(0xFFC9A46A), f, 0.16), mix(const Color(0xFF9C7644), f, 0.16)),
       _ => (pal.floor, pal.floorAlt),
     };
   }
@@ -603,8 +1145,7 @@ class _Plan {
     switch (stil) {
       case 'rasen':
         if (rng.chance(0.5)) {
-          p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.14) : b, 0.32);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.6 + rng.nextDouble(), height: 0.5 + rng.nextDouble() * 0.7), p);
+          weicherFleck(c, Offset(rx(), ry()), 0.5 + rng.nextDouble() * 0.7, 0.4 + rng.nextDouble() * 0.4, rng.nextDouble(), rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.1), 0.42);
         }
         final halm = Paint()
           ..style = PaintingStyle.stroke
@@ -626,19 +1167,36 @@ class _Plan {
           p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.25) : shade(b, -0.25), 0.75);
           c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: r * 2, height: r * 1.5), p);
         }
-        if (schnee && rng.chance(0.5)) {
-          p.color = withAlpha(_weiss, 0.35);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.5 + rng.nextDouble() * 0.5, height: 0.3 + rng.nextDouble() * 0.3), p);
-        }
+        if (schnee && rng.chance(0.55)) weicherFleck(c, Offset(rx(), ry()), 0.5 + rng.nextDouble() * 0.6, 0.25 + rng.nextDouble() * 0.25, -0.5 + rng.nextDouble(), const Color(0xFFE6EDF6), 0.5);
       case 'schnee':
-        if (rng.chance(0.55)) {
-          p.color = withAlpha(rng.chance(0.6) ? _weiss : b, 0.28);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.8 + rng.nextDouble(), height: 0.5 + rng.nextDouble() * 0.6), p);
+        // Verwehungen quer zum Wind: helle Rücken, dahinter ein blauer Schatten.
+        if (rng.chance(0.42)) {
+          final m = Offset(rx(), ry());
+          final l = 0.7 + rng.nextDouble() * 1.1, b = 0.16 + rng.nextDouble() * 0.2;
+          final wind = -0.62 + rng.nextDouble() * 0.3;
+          weicherFleck(c, m + const Offset(0.13, 0.15), l, b, wind, const Color(0xFF7088AE), 0.34);
+          weicherFleck(c, m, l * 0.94, b * 0.85, wind, _weiss, 0.6);
         }
-        p.color = const Color(0xCCFFFFFF);
-        for (var i = 0; i < 3; i++) {
-          c.drawCircle(Offset(rx(), ry()), 0.013, p);
+        if (rng.chance(0.2)) weicherFleck(c, Offset(rx(), ry()), 0.9, 0.7, 0, const Color(0xFF8094B6), 0.2);
+        p.color = const Color(0xE6FFFFFF);
+        for (var i = 0; i < 4; i++) {
+          c.drawCircle(Offset(rx(), ry()), 0.008 + rng.nextDouble() * 0.008, p);
         }
+        // Halme und Stoppeln, die herausschauen.
+        if (rng.chance(0.08)) {
+          final o = Offset(rx(), ry());
+          final halm = Paint()
+            ..color = const Color(0xB04A4436)
+            ..strokeWidth = 0.014
+            ..strokeCap = StrokeCap.round;
+          for (var i = 0; i < 4; i++) {
+            c.drawLine(o + Offset(i * 0.03, i * 0.02), o + Offset(i * 0.03 - 0.12 + i * 0.02, i * 0.02 - 0.13), halm);
+          }
+        }
+      case 'kopfstein':
+        Altstadt.kopfstein(c, t.x, t.y, rng, a, b);
+      case 'platten':
+        Altstadt.platten(c, t.x, t.y, rng, a, b);
       case 'asphalt':
         for (var i = 0; i < 10; i++) {
           p.color = withAlpha(rng.chance(0.5) ? _weiss : _schwarz, 0.08 + rng.nextDouble() * 0.08);
@@ -667,10 +1225,9 @@ class _Plan {
           p.color = withAlpha(rng.chance(0.5) ? _weiss : _schwarz, 0.1);
           c.drawCircle(Offset(rx(), ry()), 0.012, p);
         }
-        if (schnee && rng.chance(0.4)) {
-          p.color = withAlpha(_weiss, 0.3);
-          c.drawOval(Rect.fromCenter(center: Offset(rx(), ry()), width: 0.6, height: 0.35), p);
-        }
+        if (schnee && rng.chance(0.5)) weicherFleck(c, Offset(rx(), ry()), 0.6 + rng.nextDouble() * 0.4, 0.3, -0.4, const Color(0xFFE6EDF6), 0.5);
+      case 'wuestensand':
+        wuestenSand(c, t, rng, a, b, rippen: _rauschen(t.x * 1.7 + 40, t.y * 1.7) > 0.45);
       case 'sand':
         for (var i = 0; i < 14; i++) {
           p.color = withAlpha(rng.chance(0.5) ? shade(a, 0.2) : shade(b, -0.2), 0.22);
@@ -686,6 +1243,39 @@ class _Plan {
             ..moveTo(t.x.toDouble(), y)
             ..quadraticBezierTo(t.x + 0.5, y - 0.12, t.x + 1.0, y), welle);
         }
+    }
+  }
+
+  static const _weich = {'schnee', 'rasen', 'sand', 'wuestensand'};
+
+  /// Wo Schnee, Gras oder Sand an Fels und Wege stößt, greift das Weiche in
+  /// unregelmäßigen Zungen über: keine Kante wie mit dem Lineal.
+  void _uebergang(Canvas c, Pt t) {
+    final hier = boden[t]!;
+    if (_weich.contains(hier)) return;
+    for (final (dx, dy) in const [(0, -1), (1, 0), (0, 1), (-1, 0)]) {
+      final stil = boden[Pt(t.x + dx, t.y + dy)];
+      if (stil == null || !_weich.contains(stil)) continue;
+      final rng = Rng((t.x * 92821) ^ (t.y * 68917) ^ (dx * 3 + dy + 7) * 5179);
+      final (a, b) = _farben(stil);
+      for (var i = 0; i < 7; i++) {
+        final s = (i + rng.nextDouble()) / 7, tief = 0.05 + rng.nextDouble() * rng.nextDouble() * 0.34;
+        final quer = 0.1 + rng.nextDouble() * 0.14;
+        final m = dx == 0 ? Offset(t.x + s, dy < 0 ? t.y.toDouble() : t.y + 1.0) : Offset(dx < 0 ? t.x.toDouble() : t.x + 1.0, t.y + s);
+        final f = mix(a, b, 0.1 + 0.6 * _rauschen(m.dx, m.dy));
+        final zunge = Rect.fromCenter(center: m, width: (dx == 0 ? quer : tief) * 2, height: (dx == 0 ? tief : quer) * 2);
+        c.drawOval(zunge, Paint()..color = f);
+        if (stil == 'rasen') {
+          final halm = Paint()
+            ..color = shade(f, 0.12)
+            ..strokeWidth = 0.022
+            ..strokeCap = StrokeCap.round;
+          final o = m + Offset(-dx * tief * 0.8, -dy * tief * 0.8);
+          for (var k = 0; k < 3; k++) {
+            c.drawLine(o, o + Offset(-0.05 + k * 0.03 - 0.03, -0.09), halm);
+          }
+        }
+      }
     }
   }
 
@@ -726,13 +1316,13 @@ class _Plan {
   void _schienen(Canvas c, double yc, double x0, double x1) {
     final schwelle = Paint()..color = mix(const Color(0xFF3D3026), pal.fog, 0.2);
     final kante = Paint()..color = withAlpha(_schwarz, 0.35);
-    final reif = Paint()..color = withAlpha(_weiss, 0.55);
     final rng = Rng((yc * 1000).round() & 0x7fffffff);
     for (var x = x0; x < x1; x += 0.72) {
       c.drawRect(Rect.fromLTWH(x + 0.03, yc - 1.32, 0.26, 2.64), kante);
       c.drawRect(Rect.fromLTWH(x, yc - 1.35, 0.26, 2.64), schwelle);
       if (schnee && rng.chance(0.6)) {
-        c.drawOval(Rect.fromLTWH(x + 0.02, yc - 1.2 + rng.nextDouble() * 1.6, 0.22, 0.5 + rng.nextDouble() * 0.5), reif);
+        final y = yc - 1.0 + rng.nextDouble() * 1.7;
+        weicherFleck(c, Offset(x + 0.13, y), 0.42, 0.13, math.pi / 2, const Color(0xFFE6EDF6), 0.7);
       }
     }
     final stahl = Paint()
@@ -748,14 +1338,6 @@ class _Plan {
       c.drawLine(Offset(x0, yc + dy + 0.07), Offset(x1, yc + dy + 0.07), schatten);
       c.drawLine(Offset(x0, yc + dy), Offset(x1, yc + dy), stahl);
       c.drawLine(Offset(x0, yc + dy - 0.03), Offset(x1, yc + dy - 0.03), glanz);
-    }
-  }
-
-  void _bahnsteigKante(Canvas c, double y, double x0, double x1) {
-    c.drawRect(Rect.fromLTRB(x0, y, x1, y + 0.18), Paint()..color = mix(const Color(0xFFB8B4AA), pal.fog, 0.1));
-    final gelb = Paint()..color = mix(const Color(0xFFE2C04A), pal.fog, 0.15);
-    for (var x = x0; x < x1; x += 0.5) {
-      c.drawRect(Rect.fromLTWH(x, y - 0.32, 0.32, 0.08), gelb);
     }
   }
 
@@ -798,16 +1380,110 @@ class _Plan {
       case 'auto':
         _schattenOval(pen, 0.5, 0.55, 0.62);
         props.paint(c, PropDef(type: 'car', x: d.x, y: d.y, color: d.farbe));
+      case 'rundturm':
+        weicherFleck(c, pen.p(0.9, 0.7, 0), 86, 40, 0, const Color(0xFF16233C), 0.5);
+        maleRundturm(pen, pal, rng, schnee: schnee);
       case 'tanne':
         _tanne(pen, rng);
       case 'palme':
-        _palme(pen, rng);
+        _schattenOval(pen, 0.5, 0.55, 0.42);
+        malePalme(pen, pal, rng);
       case 'fels':
         _fels(pen, rng);
+      case 'laube':
+        kolonie!.laube(pen, rng, licht: d.farbe != null);
+      case 'hecke' || 'zaun':
+        kolonie!.einfassung(pen, d.farbe!, rng, hecke: d.art == 'hecke');
+      case 'beet':
+        kolonie!.beet(pen, rng);
+      case 'sonnenblumen':
+        kolonie!.sonnenblumen(pen, rng);
+      case 'tonne':
+        kolonie!.tonne(pen);
+      case 'damm':
+        kolonie!.damm(pen, d.x, rng);
+      case 'absperrung':
+        kolonie!.absperrung(pen);
+      case 'unterfuehrung':
+        kolonie!.unterfuehrung(pen);
+      case 'sendemast':
+        sender!.mast(pen);
+      case 'technikhaus':
+        sender!.technikhaus(pen, rng);
+      case 'stange':
+        sender!.stange(pen);
+      case 'stadthaus':
+        final f = d.farbe!, ost = f.startsWith('o');
+        stadt!.stadthaus(ost ? IsoPen(c, d.x.toDouble(), d.y.toDouble(), east: true) : pen, rng, d.samen, breit: int.parse(f[1]), ecke: f.endsWith('e'));
+      case 'kirchturm':
+        stadt!.kirchturm(pen, rng);
+      case 'litfass':
+        stadt!.litfass(pen, rng);
+      case 'brunnen':
+        stadt!.brunnen(pen);
+      case 'kandelaber':
+        stadt!.kandelaber(pen);
+      case 'marktstand':
+        stadt!.marktstand(pen, rng);
+      case 'bank':
+        stadt!.bank(pen);
+      case 'poller':
+        stadt!.poller(pen, nach: d.farbe);
+      case 'kuebel':
+        stadt!.kuebel(pen, rng);
+      case 'raeder':
+        stadt!.raeder(pen, rng);
+      case 'telefonzelle':
+        _schattenOval(pen, 0.5, 0.55, 0.5);
+        props.paint(c, PropDef(type: 'cabinet', gestalt: 'telefonzelle', x: d.x, y: d.y, color: '#D9A92C'));
+      case 'felswand':
+        tal!.block(c, d.x, d.y, abstand[Pt(d.x, d.y)]!);
+      case 'felsgrab':
+        tal!.felsgrab(pen);
+      case 'saeule':
+        tal!.saeule(pen, rng);
+      case 'laster':
+        tal!.laster(pen);
+      case 'felsblock':
+        fels!.block(c, d.x, d.y, abstand[Pt(d.x, d.y)]!);
+      case 'dornbusch':
+        _dornbusch(pen, rng);
+      case 'duene':
+        _duene(pen, rng);
       case 'laterne':
         _laterne(pen);
+      case 'neonpalme':
+        _neonpalme(pen);
       case 'mauer':
         _mauerkrone(pen);
+      case 'telegrafenmast':
+        alpen!.telegrafenmast(pen, d.x + _mastAbstand < w + reichweite ? _mastAbstand.toDouble() : 0);
+      case 'signal':
+        alpen!.signal(pen);
+      case 'schilf':
+        moor!.schilf(pen, rng);
+      case 'bult':
+        moor!.bult(pen, rng);
+      case 'moorbaum':
+        moor!.moorbaum(pen, rng);
+      case 'bruestung':
+        moor!.bruestung(pen, d.x, rng);
+      case 'pfeiler':
+        moor!.pfeiler(pen, rng);
+      case 'kutsche':
+        moor!.kutsche(pen, Color(int.parse(d.farbe!.substring(1), radix: 16) | 0xFF000000));
+      case 'sperre':
+        meer!.sperre(pen);
+      case 'rettungsturm':
+        meer!.rettungsturm(pen);
+      case 'surfbretter':
+        meer!.surfbretter(pen);
+      case 'sonnenschirm':
+        meer!.sonnenschirm(pen);
+      case 'wipfel':
+        (blick ?? sender!.tal).wipfel(pen, rng);
+      case 'haus':
+        (blick ?? sender!.tal).haus(pen, rng);
     }
     c.restore();
   }
@@ -819,145 +1495,255 @@ class _Plan {
     pen.box(0.15, 0.15, 0.85, 0.85, 0.55, 0.9, shade(stein, 0.1), edge: withAlpha(_weiss, 0.08));
   }
 
-  void _schattenOval(IsoPen pen, double u, double v, double r) => pen.oval(u, v, 0, r, pen.fill(withAlpha(_schwarz, 0.3)));
+  void _schattenOval(IsoPen pen, double u, double v, double r) =>
+      weicherFleck(pen.c, pen.p(u, v, 0), r * IsoPen.rx * 1.25, r * IsoPen.ry * 1.25, 0, schnee ? const Color(0xFF16233C) : _schwarz, 0.5);
 
   void _tanne(IsoPen pen, Rng rng) {
-    _schattenOval(pen, 0.5, 0.55, 0.48);
-    pen.cylinder(0.5, 0.5, 0.07, 0, 0.5, const Color(0xFF3E2A1C), rTop: 0.05);
-    final gruen = mix(const Color(0xFF1E3A2B), pal.fog, 0.2);
-    const lagen = 4;
-    for (var i = 0; i < lagen; i++) {
-      final z0 = 0.38 + i * 0.44;
-      final z1 = z0 + 0.95 - i * 0.08;
-      final r = 0.52 - i * 0.1;
-      _kegel(pen, z0, z1, r, shade(gruen, i * 0.035 + (rng.nextDouble() - 0.5) * 0.06), rng);
-    }
-  }
-
-  void _kegel(IsoPen pen, double z0, double z1, double r, Color col, Rng rng) {
     final c = pen.c;
-    final b = pen.p(0.5, 0.5, z0), t = pen.p(0.5, 0.5, z1);
-    final bw = r * IsoPen.rx, bh = r * IsoPen.ry;
-    // Unterkante leicht gezackt (Zweige).
-    final path = Path()..moveTo(b.dx - bw, b.dy);
-    const zacken = 7;
-    for (var i = 1; i <= zacken; i++) {
-      final a = math.pi - i / zacken * math.pi;
-      final aMitte = math.pi - (i - 0.5) / zacken * math.pi;
-      final tief = Offset(b.dx + math.cos(aMitte) * bw * 0.96, b.dy + math.sin(aMitte) * bh + 2.2);
-      final ende = Offset(b.dx + math.cos(a) * bw, b.dy + math.sin(a) * bh);
-      path.quadraticBezierTo(tief.dx, tief.dy, ende.dx, ende.dy);
-    }
-    path
-      ..lineTo(t.dx, t.dy)
-      ..close();
-    c.drawPath(
-      path,
-      Paint()
-        ..shader = Gradient.linear(Offset(b.dx - bw, 0), Offset(b.dx + bw, 0), [shade(col, 0.16), col, shade(col, -0.45)], const [0.0, 0.38, 1.0]),
-    );
-    if (schnee) {
-      const k = 0.45;
-      final m = Offset.lerp(t, b, k)!;
-      final mw = bw * k, mh = bh * k;
-      final kappe = Path()
-        ..moveTo(t.dx, t.dy)
-        ..lineTo(m.dx - mw, m.dy)
-        ..quadraticBezierTo(m.dx - mw * 0.4, m.dy + mh * 1.4, m.dx, m.dy + mh * 0.6)
-        ..quadraticBezierTo(m.dx + mw * 0.5, m.dy + mh * 1.5, m.dx + mw, m.dy)
+    _schattenOval(pen, 0.54, 0.58, 0.5);
+    pen.cylinder(0.5, 0.5, 0.07, 0, 0.5, const Color(0xFF3E2A1C), rTop: 0.05);
+    final gruen = mix(const Color(0xFF21402F), pal.fog, 0.14);
+    final fuss = pen.p(0.5, 0.5, 0.28), spitze = pen.p(0.5, 0.5, 2.42) + Offset((rng.nextDouble() - 0.5) * 3, 0);
+    final breit = 15.0 + rng.nextDouble() * 4.5;
+    const lagen = 7;
+    final h = fuss.dy - spitze.dy;
+    for (var i = 0; i < lagen; i++) {
+      // Jede Lage: ein hängender Kranz aus Zweigen, unten breit, oben schmal.
+      final t = i / (lagen - 1);
+      final b = breit * (1 - t * 0.8) * (0.93 + rng.nextDouble() * 0.14);
+      final m = Offset.lerp(fuss, spitze, i / (lagen + 0.4))!;
+      final oben = Offset(m.dx, math.max(spitze.dy, m.dy - h * (0.36 - t * 0.12)));
+      final n = 9 - (t * 4).round();
+      final zweige = <Offset>[];
+      final form = Path()..moveTo(oben.dx, oben.dy);
+      for (var k = 0; k <= n; k++) {
+        final q = k / n * 2 - 1;
+        final e = Offset(m.dx + q * b * (0.95 + rng.nextDouble() * 0.1), m.dy + (1 - q * q) * b * 0.3 + rng.nextDouble() * 1.4);
+        zweige.add(e);
+        if (k == 0) {
+          form.quadraticBezierTo(oben.dx - b * 0.34, m.dy - h * 0.09, e.dx, e.dy);
+        } else {
+          final v = zweige[k - 1];
+          final kerbe = Offset((v.dx + e.dx) / 2, math.min(v.dy, e.dy) - 2.6 - (1 - q.abs()) * 1.4);
+          form
+            ..lineTo(kerbe.dx, kerbe.dy)
+            ..lineTo(e.dx, e.dy);
+        }
+      }
+      form
+        ..quadraticBezierTo(oben.dx + b * 0.34, m.dy - h * 0.09, oben.dx, oben.dy)
         ..close();
-      c.drawPath(kappe, Paint()..color = const Color(0xF0EEF3F8));
-      final flocke = Paint()..color = const Color(0xD8F2F6FA);
-      for (var i = 0; i < 3; i++) {
-        final a = 0.4 + rng.nextDouble() * (math.pi - 0.8);
-        c.drawCircle(Offset(b.dx + math.cos(a) * bw * 0.8, b.dy + math.sin(a) * bh * 0.5 - 1), 1.6, flocke);
+      final f = shade(gruen, t * 0.12 + (rng.nextDouble() - 0.5) * 0.05);
+      c.drawPath(form.shift(const Offset(0, 1.6)), Paint()..color = withAlpha(shade(gruen, -0.7), 0.6));
+      c.drawPath(form, Paint()..shader = Gradient.linear(Offset(m.dx - b, 0), Offset(m.dx + b, 0), [shade(f, 0.24), shade(f, 0.02), shade(f, -0.5)], const [0.0, 0.42, 1.0]));
+      // Nadelstriche entlang der Zweige, darauf Schnee.
+      for (var k = 0; k < zweige.length; k++) {
+        final e = zweige[k];
+        final q = (e.dx - m.dx) / b;
+        final innen = Offset.lerp(e, oben, 0.62)!;
+        c.drawLine(innen, e, pen.stroke(withAlpha(shade(f, q < 0.1 ? 0.35 : -0.35), 0.4), 0.6));
+        if (!schnee || rng.chance(0.34)) continue;
+        final a = Offset.lerp(e, oben, 0.06)!, z = Offset.lerp(e, oben, 0.34 + rng.nextDouble() * 0.16)!;
+        final w = 1.5 + (1 - t) * 1.1;
+        final polster = Path()
+          ..moveTo(a.dx - w * 0.5, a.dy)
+          ..quadraticBezierTo((a.dx + z.dx) / 2 - w, (a.dy + z.dy) / 2 - w * 0.9, z.dx, z.dy)
+          ..quadraticBezierTo((a.dx + z.dx) / 2 + w, (a.dy + z.dy) / 2 + w * 0.6, a.dx + w * 0.6, a.dy + 0.7)
+          ..close();
+        c.drawPath(polster, Paint()..color = q > 0.25 ? const Color(0xE0A9BBD4) : const Color(0xF2EEF4FA));
       }
     }
-  }
-
-  void _palme(IsoPen pen, Rng rng) {
-    final c = pen.c;
-    _schattenOval(pen, 0.5, 0.55, 0.42);
-    final neig = (rng.nextDouble() - 0.5) * 0.9;
-    final basis = pen.p(0.5, 0.5, 0);
-    final kopf = pen.p(0.5, 0.5, 2.7) + Offset(neig * 30, 0);
-    final mitte = pen.p(0.5, 0.5, 1.35) + Offset(neig * 6, 0);
-    Offset bez(double t) {
-      final u = 1 - t;
-      return basis * (u * u) + mitte * (2 * u * t) + kopf * (t * t);
-    }
-
-    final stamm = mix(const Color(0xFF7A6040), pal.fog, 0.15);
-    for (var i = 0; i < 14; i++) {
-      final t0 = i / 14, t1 = (i + 1) / 14;
-      c.drawLine(
-        bez(t0),
-        bez(t1),
-        Paint()
-          ..color = shade(stamm, i.isEven ? 0.06 : -0.1)
-          ..strokeWidth = 5.6 - 2.2 * t0
-          ..strokeCap = StrokeCap.round,
+    if (schnee) {
+      c.drawPath(
+        Path()
+          ..moveTo(spitze.dx, spitze.dy - 1)
+          ..lineTo(spitze.dx - 2.4, spitze.dy + 6)
+          ..quadraticBezierTo(spitze.dx, spitze.dy + 7.4, spitze.dx + 2.0, spitze.dy + 5.4)
+          ..close(),
+        Paint()..color = const Color(0xF2EEF4FA),
       );
     }
-    final blatt = mix(const Color(0xFF2F6A3A), pal.fog, 0.22);
-    final wedel = <(double, void Function())>[];
-    final n = 8 + rng.nextInt(2);
-    for (var i = 0; i < n; i++) {
-      final a = i / n * 2 * math.pi + rng.nextDouble() * 0.5;
-      final len = 30 + rng.nextDouble() * 10;
-      wedel.add((
-        math.sin(a),
-        () {
-          final dir = Offset(math.cos(a), math.sin(a) * 0.5);
-          final spitze = kopf + dir * len + Offset(0, 13 + 7 * dir.dy.abs());
-          final m = kopf + dir * (len * 0.5) + const Offset(0, -7);
-          final nrm = Offset(-dir.dy, dir.dx) * 5.5;
-          final path = Path()
-            ..moveTo(kopf.dx, kopf.dy)
-            ..quadraticBezierTo(m.dx + nrm.dx, m.dy + nrm.dy, spitze.dx, spitze.dy)
-            ..quadraticBezierTo(m.dx - nrm.dx, m.dy - nrm.dy, kopf.dx, kopf.dy)
-            ..close();
-          c.drawPath(path, Paint()..color = shade(blatt, math.sin(a) * 0.12 - 0.04));
-          c.drawPath(
-            Path()
-              ..moveTo(kopf.dx, kopf.dy)
-              ..quadraticBezierTo(m.dx, m.dy, spitze.dx, spitze.dy),
-            Paint()
-              ..color = withAlpha(shade(blatt, 0.3), 0.6)
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 0.8,
-          );
-        },
-      ));
+  }
+
+
+  /// Kantiger Findling: Oberseite hell, linke Flanke im Licht, rechte dunkel.
+  void _fels(IsoPen pen, Rng rng) {
+    final c = pen.c;
+    _schattenOval(pen, 0.52, 0.58, 0.42);
+    final grau = art == 'wueste' ? mix(const Color(0xFFA07A50), pal.fog, 0.2) : mix(const Color(0xFF6B6862), pal.fog, 0.26);
+    void stein(Offset o, double r) {
+      double z() => 0.86 + rng.nextDouble() * 0.28;
+      final l = o + Offset(-r * z(), -r * 0.18), lo = o + Offset(-r * 0.62 * z(), -r * 0.78 * z()), ro = o + Offset(r * 0.42 * z(), -r * 0.92 * z());
+      final re = o + Offset(r * 0.98 * z(), -r * 0.3), ru = o + Offset(r * 0.66 * z(), r * 0.34), lu = o + Offset(-r * 0.6 * z(), r * 0.38);
+      final kern = o + Offset(r * 0.1, -r * 0.34 * z());
+      final f = shade(grau, (rng.nextDouble() - 0.5) * 0.12);
+      pen.poly([l, lo, ro, re, ru, lu], pen.stroke(withAlpha(shade(f, -0.65), 0.8), 1.2));
+      pen.poly([l, lo, kern, lu], pen.fill(shade(f, 0.08)));
+      pen.poly([lo, ro, re, kern], pen.fill(shade(f, 0.3)));
+      pen.poly([kern, re, ru], pen.fill(shade(f, -0.42)));
+      pen.poly([lu, kern, ru], pen.fill(shade(f, -0.2)));
+      c.drawLine(lo, kern, pen.stroke(withAlpha(shade(f, 0.6), 0.4), 0.6));
+      c.drawLine(kern, ru, pen.stroke(withAlpha(shade(f, 0.4), 0.3), 0.5));
+      if (schnee) {
+        final kappe = Path()
+          ..moveTo(l.dx + r * 0.1, l.dy - r * 0.2)
+          ..lineTo(lo.dx, lo.dy - 1.2)
+          ..quadraticBezierTo((lo.dx + ro.dx) / 2, lo.dy - r * 0.34, ro.dx, ro.dy - 1.0)
+          ..lineTo(re.dx - r * 0.06, re.dy - r * 0.1)
+          ..quadraticBezierTo(kern.dx + r * 0.3, kern.dy - r * 0.1, kern.dx, kern.dy - r * 0.02)
+          ..quadraticBezierTo(kern.dx - r * 0.4, kern.dy + r * 0.1, l.dx + r * 0.1, l.dy - r * 0.2)
+          ..close();
+        c.drawPath(kappe, Paint()..shader = Gradient.linear(l, re, const [Color(0xFFF2F6FB), Color(0xFFB4C4DA)]));
+      } else {
+        // Moos und Flechten.
+        for (var i = 0; i < 4; i++) {
+          c.drawCircle(Offset.lerp(lo, ro, rng.nextDouble())!.translate(0, r * (0.14 + rng.nextDouble() * 0.2)), 0.8 + rng.nextDouble(), Paint()..color = withAlpha(shade(grau, i.isEven ? 0.45 : -0.35), 0.35));
+        }
+      }
     }
-    wedel.sort((x, y) => x.$1.compareTo(y.$1));
-    for (final (tiefe, malen) in wedel) {
-      if (tiefe < 0) malen();
+
+    final m = pen.p(0.5, 0.5, 0.05);
+    stein(m.translate(9 + rng.nextDouble() * 2, -3.5), 5.6 + rng.nextDouble() * 2);
+    stein(m, 11.5);
+    stein(m.translate(-9.5, 3.4), 4.6 + rng.nextDouble() * 2);
+  }
+
+  /// Trockener Strauch: kahle, krumme Zweige mit wenigen grauen Blättern.
+  void _dornbusch(IsoPen pen, Rng rng) {
+    final c = pen.c;
+    _schattenOval(pen, 0.5, 0.55, 0.32);
+    final holz = mix(const Color(0xFF6E5638), pal.fog, 0.18), laub = mix(const Color(0xFF8C8A54), pal.fog, 0.18);
+    final fuss = pen.p(0.5, 0.5, 0);
+    void zweig(Offset von, double winkel, double laenge, double dicke, int tiefe) {
+      final bis = von + Offset(math.cos(winkel) * laenge, math.sin(winkel) * laenge * 0.86);
+      final knick = Offset.lerp(von, bis, 0.5)! + Offset((rng.nextDouble() - 0.5) * laenge * 0.3, 0);
+      final weg = Path()
+        ..moveTo(von.dx, von.dy)
+        ..quadraticBezierTo(knick.dx, knick.dy, bis.dx, bis.dy);
+      c.drawPath(weg, pen.stroke(shade(holz, -0.45), dicke + 0.8));
+      c.drawPath(weg, pen.stroke(shade(holz, winkel < -math.pi / 2 ? 0.22 : -0.05), dicke));
+      if (tiefe == 0) {
+        for (var i = 0; i < 3; i++) {
+          final o = bis + Offset((rng.nextDouble() - 0.5) * 6, (rng.nextDouble() - 0.5) * 5);
+          c.drawOval(Rect.fromCenter(center: o, width: 2.8, height: 1.5), Paint()..color = withAlpha(shade(laub, (rng.nextDouble() - 0.4) * 0.6), 0.9));
+        }
+        return;
+      }
+      final n = 2 + rng.nextInt(2);
+      for (var i = 0; i < n; i++) {
+        zweig(Offset.lerp(von, bis, 0.6 + 0.4 * i / n)!, winkel + (rng.nextDouble() - 0.5) * 1.5, laenge * (0.55 + rng.nextDouble() * 0.2), dicke * 0.62, tiefe - 1);
+      }
     }
-    final nuss = Paint()..color = const Color(0xFF4A3A22);
-    for (var k = 0; k < 3; k++) {
-      c.drawCircle(kopf + Offset(-3.0 + k * 3, 3), 2.3, nuss);
-    }
-    for (final (tiefe, malen) in wedel) {
-      if (tiefe >= 0) malen();
+
+    for (var i = 0; i < 6; i++) {
+      zweig(fuss, -math.pi / 2 + (i - 2.5) * 0.42 + (rng.nextDouble() - 0.5) * 0.25, 9 + rng.nextDouble() * 4, 1.7, 2);
     }
   }
 
-  void _fels(IsoPen pen, Rng rng) {
-    _schattenOval(pen, 0.5, 0.58, 0.4);
-    final grau = mix(const Color(0xFF6B6862), pal.fog, 0.3);
-    final teile = <(double, double, double, double)>[
-      (0.5, 0.5, 0.16, 0.3),
-      (0.3 + rng.nextDouble() * 0.1, 0.6, 0.1, 0.2),
-      (0.68, 0.45 + rng.nextDouble() * 0.15, 0.12, 0.22),
-    ]..sort((a, b) => (a.$1 + a.$2).compareTo(b.$1 + b.$2));
-    for (final (u, v, z, r) in teile) {
-      pen.sphere(u, v, z, r, shade(grau, (rng.nextDouble() - 0.5) * 0.2), squash: 0.72);
+  /// Flache Düne: weicher Rücken im Licht, dahinter die Schattenseite. Der
+  /// Fuß läuft ohne Kante in den Sand aus.
+  void _duene(IsoPen pen, Rng rng) {
+    final c = pen.c;
+    final (a, b) = _farben('wuestensand');
+    final sand = mix(a, b, 0.4);
+    final m = pen.p(0.5, 0.5, 0);
+    for (final (dx, dy, k) in [(rng.nextDouble() * 40 - 20, -9.0, 0.7), (0.0, 0.0, 1.0)]) {
+      final o = m + Offset(dx, dy);
+      final hoch = (15 + rng.nextDouble() * 7) * k, breit = (84 + rng.nextDouble() * 12) * k;
+      final gipfel = o + Offset((rng.nextDouble() - 0.5) * 34, -hoch);
+      final links = o + Offset(-breit, 4), rechts = o + Offset(breit, 1), fuss = o + Offset(gipfel.dx - o.dx + 26, 11);
+      final ruecken = Path()
+        ..moveTo(links.dx, links.dy)
+        ..cubicTo(o.dx - breit * 0.55, o.dy + 1, gipfel.dx - breit * 0.3, gipfel.dy, gipfel.dx, gipfel.dy)
+        ..cubicTo(gipfel.dx + 4, gipfel.dy + hoch * 0.5, fuss.dx - 22, fuss.dy - 9, fuss.dx, fuss.dy)
+        ..quadraticBezierTo(o.dx - breit * 0.3, o.dy + 14, links.dx, links.dy)
+        ..close();
+      final schatten = Path()
+        ..moveTo(gipfel.dx, gipfel.dy)
+        ..cubicTo(gipfel.dx + breit * 0.22, gipfel.dy + 1, o.dx + breit * 0.6, o.dy - 1, rechts.dx, rechts.dy)
+        ..quadraticBezierTo(o.dx + breit * 0.6, o.dy + 9, fuss.dx, fuss.dy)
+        ..cubicTo(fuss.dx - 22, fuss.dy - 9, gipfel.dx + 4, gipfel.dy + hoch * 0.5, gipfel.dx, gipfel.dy)
+        ..close();
+      Shader verlauf(Color f) => Gradient.linear(gipfel, o + const Offset(0, 11), [f, withAlpha(f, 0.75), withAlpha(f, 0)], const [0, 0.5, 1]);
+      c.drawPath(ruecken, Paint()..shader = verlauf(shade(sand, 0.12)));
+      c.drawPath(schatten, Paint()..shader = verlauf(shade(sand, -0.3)));
     }
-    if (schnee) {
-      final o = pen.p(0.5, 0.5, 0.3);
-      pen.c.drawOval(Rect.fromCenter(center: o.translate(0, -2), width: 0.36 * IsoPen.rx, height: 0.14 * IsoPen.rx), Paint()..color = const Color(0xE8F2F6FA));
+  }
+
+  /// Leuchtreklame am Straßenrand: eine Palme vor untergehender Sonne aus
+  /// Neonröhren, darunter ein Pfeil zur Einfahrt. Ohne Schrift.
+  void _neonpalme(IsoPen pen) {
+    final c = pen.c;
+    const mast = Color(0xFF3A3547);
+    _schattenOval(pen, 0.5, 0.55, 0.6);
+    for (final u in const [-0.1, 1.1]) {
+      pen.cylinder(u, 0.5, 0.055, 0, 1.62, mast);
+      pen.cylinder(u, 0.5, 0.1, 0, 0.08, shade(mast, -0.2));
     }
+    pen.box(-0.72, 0.42, 1.72, 0.58, 1.5, 3.3, const Color(0xFF1B1730), edge: const Color(0xFF6D5F92));
+    pen.onFront(0.58, () {
+      void roehre(Path p, Color f, double d) {
+        Paint s(Color farbe, double breite) => Paint()
+          ..color = farbe
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = breite;
+        c.drawPath(p, s(withAlpha(f, 0.22), d * 4.2));
+        c.drawPath(p, s(withAlpha(f, 0.5), d * 2.2));
+        c.drawPath(p, s(f, d));
+        c.drawPath(p, s(mix(f, _weiss, 0.75), d * 0.42));
+      }
+
+      const blau = Color(0xFF46E0F5), rosa = Color(0xFFFF5FA8), orange = Color(0xFFFFB04D), gruen = Color(0xFF52F2A8);
+      roehre(Path()..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-0.62, 1.6, 1.62, 3.2), const Radius.circular(0.14))), rosa, 0.035);
+      // Sonne: Halbkreis über Wellenlinien.
+      const m = Offset(0.72, 2.12);
+      roehre(Path()..addArc(Rect.fromCircle(center: m, radius: 0.5), 0, math.pi), orange, 0.04);
+      for (final (z, b) in const [(2.12, 0.62), (1.99, 0.48), (1.87, 0.32)]) {
+        roehre(
+          Path()
+            ..moveTo(m.dx - b, z)
+            ..quadraticBezierTo(m.dx - b / 2, z + 0.05, m.dx, z)
+            ..quadraticBezierTo(m.dx + b / 2, z - 0.05, m.dx + b, z),
+          blau,
+          0.028,
+        );
+      }
+      // Palme: geschwungener Stamm, sieben Wedel.
+      const krone = Offset(0.34, 2.72);
+      roehre(
+        Path()
+          ..moveTo(0.02, 1.76)
+          ..quadraticBezierTo(0.04, 2.3, krone.dx, krone.dy),
+        orange,
+        0.05,
+      );
+      for (final (dx, dz, bx, bz) in const [
+        (-0.62, -0.2, -0.34, 0.26), (-0.5, 0.12, -0.2, 0.32), (-0.14, 0.34, -0.02, 0.24), (0.3, 0.3, 0.18, 0.3), //
+        (0.62, 0.04, 0.36, 0.34), (0.56, -0.3, 0.4, 0.14), (-0.42, -0.42, -0.34, 0.02),
+      ]) {
+        roehre(
+          Path()
+            ..moveTo(krone.dx, krone.dy)
+            ..quadraticBezierTo(krone.dx + bx, krone.dy + bz, krone.dx + dx, krone.dy + dz),
+          gruen,
+          0.042,
+        );
+      }
+    });
+    pen.box(-0.3, 0.44, 1.3, 0.56, 1.02, 1.36, const Color(0xFF1B1730), edge: const Color(0xFF6D5F92));
+    pen.onFront(0.56, () {
+      for (var i = 0; i < 4; i++) {
+        final u = -0.08 + i * 0.32;
+        final p = Path()
+          ..moveTo(u, 1.29)
+          ..lineTo(u + 0.13, 1.19)
+          ..lineTo(u, 1.09);
+        c.drawPath(p, Paint()..color = const Color(0x66FF5FA8)..style = PaintingStyle.stroke..strokeWidth = 0.1);
+        c.drawPath(p, Paint()..color = const Color(0xFFFFB3D6)..style = PaintingStyle.stroke..strokeWidth = 0.035);
+      }
+    });
   }
 
   void _laterne(IsoPen pen) {

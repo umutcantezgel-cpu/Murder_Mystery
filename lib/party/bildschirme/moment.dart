@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, Texte;
+import 'package:mordakte_core/mordakte_core.dart' show LookDef, PartyPhase, Texte;
 import 'package:mordakte_core/runden.dart' show ZielStand, ZugArt, tippKeiner;
 
 import '../../l10n/gen/app_localizations.dart';
-import '../../l10n/gen/app_localizations_de.dart';
-import '../../stil/mappe/abend2_bausteine.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../einfluss_sicht.dart';
+import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
+import '../personenkachel.dart';
 import '../sitzung.dart';
 
-final _de = LDe();
+L get _de => oberflaeche;
 
 /// Texte der Oberfläche: aus der Lokalisierung, sonst deutsch (Tests ohne Delegates).
 L momentTexte(BuildContext context) => Localizations.of<L>(context, L) ?? _de;
@@ -19,22 +20,29 @@ L momentTexte(BuildContext context) => Localizations.of<L>(context, L) ?? _de;
 /// der Sitzung ([EinflussDarstellung.sitzung]), online aus der Akte des Gastes.
 /// Story-Texte kommen allein aus der Akte (`einfluss.*`), Bedienwörter aus der ARB.
 class EinflussDarstellung {
-  const EinflussDarstellung({required this.texte, required this.name, required this.bild});
+  const EinflussDarstellung({required this.texte, required this.name, required this.look, required this.farbe});
 
-  /// Am Tisch: Namen am Tisch und Fotoabzüge aus der Sitzung.
-  factory EinflussDarstellung.sitzung(PartySitzung s) => EinflussDarstellung(
-        texte: s.daten.texte,
-        name: s.spielerName,
-        bild: (f, groesse) => MFotoabzug(look: s.figurAussehen(f), groesse: groesse, neigung: f.length.isEven ? -0.04 : 0.04, akzent: s.figurFarbe(f)),
-      );
+  /// Am Tisch: Namen und Aussehen aus der Sitzung.
+  factory EinflussDarstellung.sitzung(PartySitzung s) => EinflussDarstellung(texte: s.daten.texte, name: s.spielerName, look: s.figurAussehen, farbe: s.figurFarbe);
 
   final Texte texte;
 
   /// Name am Tisch zu einer Figur (Spielername, sonst Figurenname).
   final String Function(String figur) name;
 
-  /// Fotoabzug einer Figur in der Größe [groesse].
-  final Widget Function(String figur, double groesse) bild;
+  /// Aussehen einer Figur; `null`, solange das Gerät eines Gastes sie nicht kennt.
+  final LookDef? Function(String figur) look;
+  final Color? Function(String figur) farbe;
+
+  /// Gesicht einer Figur in der Größe [groesse].
+  Widget bild(String figur, double groesse) => switch (look(figur)) {
+    final l? => MPortrait(look: l, groesse: groesse, akzent: farbe(figur)),
+    null => SizedBox(
+      width: groesse,
+      height: groesse,
+      child: Icon(Icons.person_rounded, size: groesse * 0.8, color: farbe(figur)),
+    ),
+  };
 
   String text(String kennung) => texte.baustein(kennung);
 
@@ -54,65 +62,44 @@ class EinflussDarstellung {
 
 /// Sinnbild je Zugart (Protokoll der Nacht, Kacheln, Zug-Tafel).
 IconData zugSymbol(ZugArt a) => switch (a) {
-      ZugArt.zeigen => Icons.record_voice_over_rounded,
-      ZugArt.decken => Icons.shield_rounded,
-      ZugArt.helfen => Icons.volunteer_activism_rounded,
-      ZugArt.auspacken => Icons.lock_open_rounded,
-      ZugArt.ablenken => Icons.celebration_rounded,
-      ZugArt.lauschen => Icons.hearing_rounded,
-      ZugArt.abgewartet => Icons.hourglass_empty_rounded,
-    };
+  ZugArt.zeigen => Icons.record_voice_over_rounded,
+  ZugArt.decken => Icons.shield_rounded,
+  ZugArt.helfen => Icons.volunteer_activism_rounded,
+  ZugArt.auspacken => Icons.lock_open_rounded,
+  ZugArt.ablenken => Icons.celebration_rounded,
+  ZugArt.lauschen => Icons.hearing_rounded,
+  ZugArt.abgewartet => Icons.hourglass_empty_rounded,
+};
 
-/// Formularkopf in Stempelrot mit Tintenlinie (Abschnitte der Moment-Karten).
+/// Überschrift eines Abschnitts von „Dein Moment“.
 class MomentKopf extends StatelessWidget {
   const MomentKopf(this.text, {super.key});
 
   final String text;
 
   @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MGanzeWorte(text.toUpperCase(), stil: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, letterSpacing: 1.1)),
-          const SizedBox(height: 4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          const SizedBox(height: 10),
-        ],
-      );
-}
-
-/// Ein Stichpunkt mit Tintenpunkt (Karten nach R17).
-class MomentPunkt extends StatelessWidget {
-  const MomentPunkt(this.text, {super.key, this.stil});
-
-  final String text;
-  final TextStyle? stil;
-
-  @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 8, right: 8),
-              child: Container(width: 5, height: 5, decoration: BoxDecoration(color: MRoh.stempelRot.withValues(alpha: 0.8), shape: BoxShape.circle)),
-            ),
-            Expanded(child: Text(text, style: stil ?? MPapierSchrift.text.copyWith(fontSize: 15))),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: MMass.s12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const MSignalstrich(),
+        const SizedBox(height: 6),
+        Semantics(header: true, child: MGanzeWorte(text, stil: context.schrift.titel.copyWith(fontSize: 26, height: 1.08))),
+      ],
+    ),
+  );
 }
 
 // ---------------------------------------------------------------------------
 // Der heimliche Zug: Raster, Zielwahl, Tipp
 
-/// Der heimliche Zug einer Rolle (§3.2): Raster 2 × 3 der Zugarten (Kartentexte
-/// `einfluss.zug.*`, ausgegraut, was nicht geht), darunter bei Zügen mit Ziel die
-/// Zielwahl mit Fotoabzügen (beim Decken auch „Ich selbst“), in der Tipp-Runde
-/// der geheime Tipp und „Das ist mein Zug“. Oben die Kachel „Wie letzte Runde“.
-/// Schmal oder mit großer Schrift steht eine Kachel je Zeile.
+/// Der heimliche Zug einer Rolle (§3.2): sechs Karten zum Ausspielen (Texte `einfluss.zug.*`,
+/// im Dunkel, was nicht geht). Die gewählte leuchtet; darunter steht, was sie bewirkt, und bei
+/// Zügen mit Ziel die Leute am Tisch (beim Decken auch „Ich selbst“), in der Tipp-Runde der
+/// geheime Tipp und „Das ist mein Zug“. Zuerst steht „Wie letzte Runde“.
+/// Mit großer Schrift steht eine Karte je Zeile.
 ///
 /// Gleich am Tisch (verdeckte Ansicht) und am eigenen Gerät (Gast); die Daten
 /// kommen aus `moment` ([MomentSicht]).
@@ -166,9 +153,9 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
   }
 
   void _waehle(ZugArt a, {String? ziel}) => setState(() {
-        _art = a;
-        _ziel = _brauchtZiel(a) ? (ziel ?? ((m.ziele[a] ?? const <String>[]).contains(_ziel) ? _ziel : null)) : null;
-      });
+    _art = a;
+    _ziel = _brauchtZiel(a) ? (ziel ?? ((m.ziele[a] ?? const <String>[]).contains(_ziel) ? _ziel : null)) : null;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -176,6 +163,7 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
     final letzte = m.wieLetzteRunde;
     final a = _art;
     final eigen = m.zug;
+    final t = context.schrift;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -183,51 +171,77 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
         MomentKopf(l.moment_zug_waehlen),
         if (eigen != null)
           Padding(
-            padding: const EdgeInsets.only(bottom: MMass.s8),
-            child: Text(l.moment_dein_zug(d.zugKurz(l, eigen, ich: widget.rolle)), key: const ValueKey('moment-gesetzt'), style: MPapierSchrift.kursiv),
+            padding: const EdgeInsets.only(bottom: MMass.s12),
+            child: Text(
+              l.moment_dein_zug(d.zugKurz(l, eigen, ich: widget.rolle)),
+              key: const ValueKey('moment-gesetzt'),
+              style: t.text.copyWith(color: context.farben.akzentHell),
+            ),
           ),
-        if (letzte != null) ...[
-          _Kachel(
-            key: const ValueKey('moment-wie-letzte'),
-            titel: l.moment_wie_letzte,
-            punkte: [d.zugKurz(l, letzte, ich: widget.rolle)],
-            symbol: Icons.replay_rounded,
-            gewaehlt: a == letzte.art && _ziel == letzte.ziel,
-            onTap: () => _waehle(letzte.art, ziel: letzte.ziel),
+        if (letzte != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: MMass.s12),
+            child: LayoutBuilder(
+              builder: (context, box) => ZeichenKachel(
+                key: const ValueKey('moment-wie-letzte'),
+                name: l.moment_wie_letzte,
+                unter: d.zugKurz(l, letzte, ich: widget.rolle),
+                icon: Icons.replay_rounded,
+                breite: box.maxWidth,
+                liegend: true,
+                gewaehlt: a == letzte.art && _ziel == letzte.ziel,
+                onTap: () => _waehle(letzte.art, ziel: letzte.ziel),
+              ),
+            ),
           ),
-          const SizedBox(height: MMass.s12),
-        ],
         LayoutBuilder(
           builder: (context, box) {
-            // Zwei Spalten, solange eine Kachel bei dieser Schrift mindestens 120 Punkte breit bleibt.
+            // So viele Karten nebeneinander, wie bei dieser Schrift bequem lesbar bleiben.
             final skala = MediaQuery.textScalerOf(context).scale(10) / 10;
             const abstand = MMass.s8;
-            final spalten = (box.maxWidth - abstand) / 2 / skala >= 120 ? 2 : 1;
-            final breite = (box.maxWidth - abstand * (spalten - 1)) / spalten;
+            double breiteBei(int n) => ((box.maxWidth - abstand * (n - 1)) / n).floorToDouble();
+            final spalten = [6, 3, 2].where((n) => breiteBei(n) / skala >= 88 + (n == 6 ? 20 : 0)).firstOrNull ?? 1;
             return Wrap(
               spacing: abstand,
               runSpacing: abstand,
               children: [
                 for (final art in ZugArt.waehlbar)
-                  SizedBox(
-                    width: breite,
-                    child: _Kachel(
-                      key: ValueKey('zug-${art.name}'),
-                      titel: d.text('einfluss.zug.${art.name}.titel'),
-                      punkte: [for (final p in const ['p1', 'p2', 'p3']) d.text('einfluss.zug.${art.name}.$p')],
-                      symbol: zugSymbol(art),
-                      gewaehlt: a == art,
-                      gesperrt: m.arten.contains(art) ? null : (_gespielt(art) ? l.moment_einmal : l.moment_gesperrt),
-                      onTap: () => _waehle(art),
-                    ),
+                  ZeichenKachel(
+                    key: ValueKey('zug-${art.name}'),
+                    name: d.text('einfluss.zug.${art.name}.titel'),
+                    icon: zugSymbol(art),
+                    breite: breiteBei(spalten),
+                    verhaeltnis: spalten == 6 ? 1.55 : 1.2,
+                    liegend: spalten == 1,
+                    gewaehlt: a == art,
+                    gesperrt: m.arten.contains(art) ? null : (_gespielt(art) ? l.moment_einmal : l.moment_gesperrt),
+                    onTap: m.arten.contains(art) ? () => _waehle(art) : null,
                   ),
               ],
             );
           },
         ),
+        // Was der gewählte Zug bewirkt; beim Wechsel blendet es über.
+        AnimatedSize(
+          duration: MBewegung.schnell(context),
+          alignment: Alignment.topCenter,
+          child: a == null
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  key: ValueKey('moment-wirkung-${a.name}'),
+                  padding: const EdgeInsets.only(top: MMass.s16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final p in const ['p1', 'p2', 'p3']) Strichpunkt(d.text('einfluss.zug.${a.name}.$p')),
+                    ],
+                  ),
+                ),
+        ),
         if (a != null && _brauchtZiel(a)) ...[
           const SizedBox(height: MMass.s16),
-          Text(d.text('einfluss.zug.${a.name}.wahl'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
+          Text(d.text('einfluss.zug.${a.name}.wahl'), style: t.ueberschrift),
           const SizedBox(height: MMass.s8),
           _FigurenWahl(
             praefix: 'ziel',
@@ -239,11 +253,11 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
           ),
         ],
         if (m.tipps.isNotEmpty) ...[
-          const SizedBox(height: MMass.s16),
+          const SizedBox(height: MMass.s32),
           MomentKopf(d.text('einfluss.tipp.titel')),
-          MomentPunkt(d.text('einfluss.tipp.p1')),
+          Strichpunkt(d.text('einfluss.tipp.p1')),
           const SizedBox(height: MMass.s4),
-          Text(d.text('einfluss.tipp.wahl'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
+          Text(d.text('einfluss.tipp.wahl'), style: t.ueberschrift),
           const SizedBox(height: MMass.s8),
           _FigurenWahl(
             praefix: 'tipp',
@@ -254,15 +268,13 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
             onWahl: (f) => setState(() => _tipp = f),
           ),
         ],
-        const SizedBox(height: MMass.s16),
+        const SizedBox(height: MMass.s24),
         MKnopf(
           key: const ValueKey('moment-bestaetigen'),
           text: l.moment_bestaetigen,
           breit: true,
           ganzeWorte: true,
-          onPressed: _bereit && !widget.laeuft && widget.onZug != null
-              ? () => widget.onZug!(_art!, _brauchtZiel(_art!) ? _ziel : null, m.tipps.isEmpty ? null : _tipp)
-              : null,
+          onPressed: _bereit && !widget.laeuft && widget.onZug != null ? () => widget.onZug!(_art!, _brauchtZiel(_art!) ? _ziel : null, m.tipps.isEmpty ? null : _tipp) : null,
         ),
       ],
     );
@@ -272,82 +284,9 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
   bool _gespielt(ZugArt art) => m.zuege.any((z) => z.art == art);
 }
 
-/// Eine Kachel des Rasters: Sinnbild, Titel und bis zu drei Stichpunkte (R17).
-/// Gewählt trägt sie einen blauen Rahmen; gesperrt ist sie ausgegraut und nennt den Grund.
-class _Kachel extends StatelessWidget {
-  const _Kachel({super.key, required this.titel, required this.punkte, required this.symbol, required this.gewaehlt, required this.onTap, this.gesperrt});
-
-  final String titel;
-  final List<String> punkte;
-  final IconData symbol;
-  final bool gewaehlt;
-  final String? gesperrt;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final aus = gesperrt != null;
-    return Semantics(
-      button: true,
-      selected: gewaehlt,
-      enabled: !aus,
-      child: Opacity(
-        opacity: aus ? 0.45 : 1,
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            onTap: aus ? null : onTap,
-            borderRadius: BorderRadius.circular(3),
-            splashFactory: NoSplash.splashFactory,
-            highlightColor: MRoh.tinteBlau.withValues(alpha: 0.06),
-            child: AnimatedContainer(
-              duration: MBewegung.schnell(context),
-              constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-              padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
-              decoration: BoxDecoration(
-                color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.07) : Colors.transparent,
-                borderRadius: BorderRadius.circular(3),
-                border: Border.all(
-                  color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.85) : MRoh.tinte.withValues(alpha: 0.35),
-                  width: gewaehlt ? 1.9 : 1.1,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(symbol, size: 22, color: gewaehlt ? MRoh.tinteBlau : MRoh.tinte),
-                      const SizedBox(width: 8),
-                      Expanded(child: MGanzeWorte(titel, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18))),
-                      if (gewaehlt) const Icon(Icons.check_rounded, size: 20, color: MRoh.tinteBlau),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  for (final p in punkte) MomentPunkt(p, stil: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.3)),
-                  if (gesperrt != null) Text(gesperrt!, style: MPapierSchrift.leise.copyWith(fontSize: 13)),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Wahl einer Figur mit Fotoabzug (Ziel oder Tipp); Tippen wählt.
+/// Wahl einer Person (Ziel oder Tipp); Tippen wählt.
 class _FigurenWahl extends StatelessWidget {
-  const _FigurenWahl({
-    required this.praefix,
-    required this.figuren,
-    required this.gewaehlt,
-    required this.darstellung,
-    required this.beschriftung,
-    required this.onWahl,
-  });
+  const _FigurenWahl({required this.praefix, required this.figuren, required this.gewaehlt, required this.darstellung, required this.beschriftung, required this.onWahl});
 
   final String praefix;
   final List<String> figuren;
@@ -357,66 +296,43 @@ class _FigurenWahl extends StatelessWidget {
   final ValueChanged<String> onWahl;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) {
-          final skala = MediaQuery.textScalerOf(context).scale(10) / 10;
-          // Drei bis vier Karten je Zeile; bei großer Schrift breiter, damit Namen ganz bleiben.
-          final breite = (96 * skala).clamp(96.0, box.maxWidth);
-          return Wrap(
-            spacing: MMass.s8,
-            runSpacing: MMass.s8,
-            children: [
-              for (final f in figuren)
-                SizedBox(
-                  width: breite,
-                  child: Semantics(
-                    button: true,
-                    selected: gewaehlt == f,
-                    label: beschriftung(f),
-                    excludeSemantics: true,
-                    child: Material(
-                      type: MaterialType.transparency,
-                      child: InkWell(
-                        key: ValueKey('$praefix-$f'),
-                        onTap: () => onWahl(f),
-                        borderRadius: BorderRadius.circular(3),
-                        splashFactory: NoSplash.splashFactory,
-                        child: Container(
-                          padding: const EdgeInsets.fromLTRB(4, 8, 4, 6),
-                          decoration: BoxDecoration(
-                            color: gewaehlt == f ? MRoh.tinteBlau.withValues(alpha: 0.07) : Colors.transparent,
-                            borderRadius: BorderRadius.circular(3),
-                            border: Border.all(
-                              color: gewaehlt == f ? MRoh.tinteBlau.withValues(alpha: 0.85) : MRoh.tinte.withValues(alpha: 0.25),
-                              width: gewaehlt == f ? 1.9 : 1,
-                            ),
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (f == tippKeiner)
-                                const SizedBox(width: 48, height: 48, child: Icon(Icons.help_outline_rounded, size: 34, color: MRoh.tinteLeise))
-                              else
-                                darstellung.bild(f, 48),
-                              const SizedBox(height: 6),
-                              MGanzeWorte(beschriftung(f), stil: MPapierSchrift.text.copyWith(fontSize: 14), textAlign: TextAlign.center),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          );
-        },
-      );
+  Widget build(BuildContext context) => PersonenGitter(
+    anzahl: figuren.length,
+    wunsch: 112,
+    hoechstens: 8,
+    abstand: MMass.s8,
+    bauen: (context, i, breite) {
+      final f = figuren[i];
+      final look = f == tippKeiner ? null : darstellung.look(f);
+      return look == null
+          ? ZeichenKachel(
+              key: ValueKey('$praefix-$f'),
+              name: beschriftung(f),
+              icon: f == tippKeiner ? Icons.question_mark_rounded : Icons.person_rounded,
+              breite: breite,
+              verhaeltnis: 1.16,
+              gewaehlt: gewaehlt == f,
+              onTap: () => onWahl(f),
+            )
+          : PersonenKachel(
+              key: ValueKey('$praefix-$f'),
+              look: look,
+              farbe: darstellung.farbe(f),
+              name: beschriftung(f),
+              breite: breite,
+              verhaeltnis: 1.16,
+              gewaehlt: gewaehlt == f,
+              gedimmt: gewaehlt != null && gewaehlt != f,
+              onTap: () => onWahl(f),
+            );
+    },
+  );
 }
 
 // ---------------------------------------------------------------------------
 // Sterne, Nachrichten, Erklärung
 
-/// Die zwei Sterne einer Rolle als Karteikarten (§3.9): Text des Ziels und Live-Stand.
+/// Die zwei Sterne einer Rolle (§3.9): Text des Ziels und Live-Stand.
 class ZielKarten extends StatelessWidget {
   const ZielKarten({super.key, required this.sterne, required this.darstellung});
 
@@ -426,6 +342,8 @@ class ZielKarten extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = momentTexte(context);
+    final f = context.farben;
+    final t = context.schrift;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -433,28 +351,31 @@ class ZielKarten extends StatelessWidget {
         for (final s in sterne)
           Padding(
             key: ValueKey('stern-${s.nr}'),
-            padding: const EdgeInsets.only(bottom: MMass.s8),
+            padding: const EdgeInsets.only(bottom: MMass.s12),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(
-                  s.stand == ZielStand.erreicht ? Icons.star_rounded : (s.stand == ZielStand.verloren ? Icons.star_border_rounded : Icons.star_half_rounded),
-                  color: s.stand == ZielStand.verloren ? MRoh.tinteLeise : MRoh.stempelRot,
-                  size: 26,
+                  s.stand == ZielStand.erreicht ? Icons.star_rounded : Icons.star_outline_rounded,
+                  color: s.stand == ZielStand.verloren ? f.papierLeise.withValues(alpha: 0.6) : f.akzent,
+                  size: 42,
+                  shadows: [if (s.stand == ZielStand.erreicht) Shadow(color: f.akzent.withValues(alpha: 0.8), blurRadius: 20)],
                 ),
-                const SizedBox(width: MMass.s8),
+                const SizedBox(width: MMass.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(l.moment_stern(s.nr).toUpperCase(), style: MPapierSchrift.marke),
-                      Text(darstellung.text(s.schluessel), style: MPapierSchrift.text),
-                      Text(switch (s.stand) {
-                        ZielStand.offen => l.moment_stand_offen,
-                        ZielStand.erreicht => l.moment_stand_erreicht,
-                        ZielStand.verloren => l.moment_stand_verloren,
-                      }, style: MPapierSchrift.leise),
+                      Text(
+                        '${l.moment_stern(s.nr)}  ·  ${switch (s.stand) {
+                          ZielStand.offen => l.moment_stand_offen,
+                          ZielStand.erreicht => l.moment_stand_erreicht,
+                          ZielStand.verloren => l.moment_stand_verloren,
+                        }}',
+                        style: t.marke.copyWith(color: s.stand == ZielStand.verloren ? f.papierLeise : f.akzent),
+                      ),
+                      Text(darstellung.text(s.schluessel), style: t.text),
                     ],
                   ),
                 ),
@@ -477,22 +398,23 @@ class MomentNachrichten extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = momentTexte(context);
+    final f = context.farben;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         MomentKopf(l.moment_erfahren),
-        if (nachrichten.isEmpty) Text(l.moment_nichts, key: const ValueKey('moment-nichts'), style: MPapierSchrift.leise),
+        if (nachrichten.isEmpty) Text(l.moment_nichts, key: const ValueKey('moment-nichts'), style: context.schrift.leise),
         for (final n in nachrichten)
           Padding(
             key: ValueKey('nachricht-${n.schluessel}-${n.figur ?? ''}'),
-            padding: const EdgeInsets.only(bottom: 4),
+            padding: const EdgeInsets.only(bottom: MMass.s8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(n.gelauscht ? Icons.hearing_rounded : Icons.mark_email_unread_outlined, size: 18, color: MRoh.tinteBlau),
-                const SizedBox(width: 8),
-                Expanded(child: Text(darstellung.nachricht(n), style: MPapierSchrift.hand.copyWith(fontSize: 22))),
+                Icon(n.gelauscht ? Icons.hearing_rounded : Icons.mark_email_unread_outlined, size: 24, color: f.akzent),
+                const SizedBox(width: MMass.s12),
+                Expanded(child: Text(darstellung.nachricht(n), style: context.schrift.erzaehler.copyWith(fontSize: 19, height: 1.32))),
               ],
             ),
           ),
@@ -512,7 +434,7 @@ class MomentErklaerung extends StatelessWidget {
       key: const ValueKey('moment-erklaerung'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: [MomentPunkt(l.moment_erklaerung_1), MomentPunkt(l.moment_erklaerung_2), MomentPunkt(l.moment_erklaerung_3)],
+      children: [Strichpunkt(l.moment_erklaerung_1), Strichpunkt(l.moment_erklaerung_2), Strichpunkt(l.moment_erklaerung_3)],
     );
   }
 }
@@ -532,61 +454,41 @@ class MomentListe extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = sitzung;
     final l = momentTexte(context);
-    return MBlatt(
+    return Column(
       key: const ValueKey('moment-liste'),
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      neigung: -0.003,
-      samen: 77 + s.runde,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MomentKopf(l.moment_titel),
-          Text(s.solo ? l.moment_solo : (s.momentOffen.isEmpty ? l.moment_alle : l.moment_hinweis), style: MPapierSchrift.leise),
-          if (!s.solo) ...[
-            const SizedBox(height: MMass.s8),
-            for (final r in s.besetzt) _zeile(context, l, r),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _zeile(BuildContext context, L l, String rolle) {
-    final s = sitzung;
-    final fertig = s.momentGezogen(rolle);
-    return Semantics(
-      button: true,
-      child: InkWell(
-        key: ValueKey('moment-$rolle'),
-        onTap: () => _weitergeben(context, rolle),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Row(
-              children: [
-                MFotoabzug(look: s.figurAussehen(rolle), groesse: 36, neigung: rolle.length.isEven ? -0.05 : 0.04, akzent: s.figurFarbe(rolle)),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      MGanzeWorte(s.spielerName(rolle), stil: MPapierSchrift.text.copyWith(fontSize: 17)),
-                      Text(l.moment_zeile(fertig ? l.moment_fertig : l.moment_offen), style: MPapierSchrift.leise.copyWith(fontSize: 13)),
-                    ],
-                  ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Abschnittstitel(l.moment_titel, hinweis: s.solo ? l.moment_solo : (s.momentOffen.isEmpty ? l.moment_alle : l.moment_hinweis)),
+        if (!s.solo)
+          PersonenGitter(
+            anzahl: s.besetzt.length,
+            wunsch: 132,
+            hoechstens: 7,
+            bauen: (context, i, breite) {
+              final r = s.besetzt[i];
+              final fertig = s.momentGezogen(r);
+              return Semantics(
+                label: '${s.spielerName(r)}, ${l.moment_zeile(fertig ? l.moment_fertig : l.moment_offen)}',
+                button: true,
+                onTap: () => _weitergeben(context, r),
+                excludeSemantics: true,
+                child: PersonenKachel(
+                  key: ValueKey('moment-$r'),
+                  look: s.figurAussehen(r),
+                  farbe: s.figurFarbe(r),
+                  name: s.spielerName(r),
+                  dazu: fertig ? l.moment_fertig : l.moment_offen,
+                  breite: breite,
+                  verhaeltnis: 1.12,
+                  erledigt: fertig,
+                  gedimmt: fertig,
+                  onTap: () => _weitergeben(context, r),
                 ),
-                Icon(fertig ? Icons.check : Icons.visibility_off_rounded, size: 20, color: fertig ? MRoh.tinteBlau : MRoh.tinteLeise),
-              ],
-            ),
+              );
+            },
           ),
-        ),
-      ),
+      ],
     );
   }
 
@@ -599,14 +501,20 @@ class MomentListe extends StatelessWidget {
     final name = s.spielerName(rolle);
     final ja = await showDialog<bool>(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.6),
-      builder: (c) => MKarteiFenster(
-        titel: l.moment_weitergeben(name),
-        inhalt: Center(child: MFotoabzug(look: s.figurAussehen(rolle), groesse: 72, neigung: -0.04, akzent: s.figurFarbe(rolle))),
-        aktionen: [
-          MKnopf(text: l.moment_zurueck, art: MKnopfArt.zweit, onPressed: () => Navigator.of(c).pop(false)),
-          MKnopf(key: const ValueKey('moment-zeig-her'), text: l.moment_zeig_her(name), onPressed: () => Navigator.of(c).pop(true)),
-        ],
+      useSafeArea: false,
+      barrierDismissible: false,
+      builder: (c) => Material(
+        color: context.farben.grund,
+        child: GeraetAn(
+          sitzung: s,
+          rolle: rolle,
+          marke: l.moment_titel,
+          text: l.moment_weitergeben(name),
+          zeigen: l.moment_zeig_her(name),
+          zeigenKey: const ValueKey('moment-zeig-her'),
+          onZeigen: () => Navigator.of(c).pop(true),
+          onZurueck: () => Navigator.of(c).pop(false),
+        ),
       ),
     );
     if ((ja ?? false) && s.einfluss && s.phase == PartyPhase.gespraeche) s.momentZeigen(rolle);
@@ -628,26 +536,27 @@ class MomentBildschirm extends StatelessWidget {
     final l = momentTexte(context);
     final m = s.momentSicht(rolle);
     final d = EinflussDarstellung.sitzung(s);
-    return PartyRahmen(
-      marke: l.moment_titel,
-      titel: s.spielerName(rolle),
-      untertitel: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
-      aktionen: [PartyKnopf(text: s.ui('ui.verdeckt.schliessen'), haupt: false, onPressed: s.verdecken)],
-      child: MBlatt(
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        randFarbe: s.figurFarbe(rolle),
-        samen: 83 + s.runde,
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
+    final breit = MRahmen.doppelseite(context);
+    // Am PC stehen Ziele und Nachrichten links neben den Karten.
+    final wissen = [
+      if (s.runde > 1) ...[MomentNachrichten(nachrichten: m.vorrunde, darstellung: d), const SizedBox(height: MMass.s24)],
+      MomentKopf(l.moment_ziele),
+      ZielKarten(sterne: m.sterne, darstellung: d),
+    ];
+    return MKulisse(
+      bild: 1 + (s.runde + 1) % 4,
+      offen: 0.35,
+      child: PartyRahmen(
+        marke: '${l.moment_titel}  ·  ${s.ui('ui.allgemein.runde', {'nr': '${s.runde}'})}',
+        titel: s.spielerName(rolle),
+        weit: true,
+        aktionen: [PartyKnopf(text: s.ui('ui.verdeckt.schliessen'), haupt: false, onPressed: s.verdecken)],
+        linkeSpalte: breit ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: wissen) : null,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (s.runde > 1) ...[MomentNachrichten(nachrichten: m.vorrunde, darstellung: d), const SizedBox(height: MMass.s12)],
-            MomentKopf(l.moment_ziele),
-            ZielKarten(sterne: m.sterne, darstellung: d),
-            const SizedBox(height: MMass.s12),
+            if (!breit) ...[...wissen, const SizedBox(height: MMass.s24)],
             HeimlicherZug(
               key: ValueKey('zug-$rolle-${s.runde}'),
               moment: m,

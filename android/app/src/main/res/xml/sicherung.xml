@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 bis 11, wie daten_uebertragen.xml: verschlüsselte Sicherung oder Übertragung von Gerät zu Gerät.
+     Android 7 und 8 kennen die Bedingungen nicht und sichern dann nichts. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="." requireFlags="deviceToDeviceTransfer" />
+    <include domain="file" path="." requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

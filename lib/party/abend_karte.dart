@@ -9,6 +9,7 @@ import 'package:mordakte_core/runden.dart' hide KartenQuelle;
 
 import '../game/szenen_erweiterung.dart';
 import '../game/welt_szene.dart';
+import '../l10n/sprache.dart';
 import 'daten.dart';
 import 'karten_quelle.dart';
 
@@ -52,6 +53,7 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
     (double, double)? start,
     super.klasse,
     this.detektivName = '',
+    this.detektivGeschlecht,
     this.onAnkunft,
     this.onInteraktion,
   })  : _jeEbene = Map.unmodifiable(szenarien),
@@ -78,16 +80,18 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
     (double, double)? start,
     SzenenKlasse? klasse,
     String detektivName = '',
+    String? detektivGeschlecht,
     void Function(String ebene, String ort)? onAnkunft,
     void Function(String ziel)? onInteraktion,
   }) async {
     final (welt, szenarien) = await ladeWelt(bundle, daten);
     return AbendKarte(daten, welt, szenarien,
-        lage: lage, quelle: quelle, ebene: ebene, start: start, klasse: klasse, detektivName: detektivName, onAnkunft: onAnkunft, onInteraktion: onInteraktion);
+        lage: lage, quelle: quelle, ebene: ebene, start: start, klasse: klasse, detektivName: detektivName, detektivGeschlecht: detektivGeschlecht, onAnkunft: onAnkunft, onInteraktion: onInteraktion);
   }
 
   /// Welt-Ebenen und Szenarien je Ebene der Akte aus den Assets.
-  static Future<(WeltEbenen, Map<String, ScenarioDef>)> ladeWelt(AssetBundle bundle, PartyDaten daten) async {
+  static Future<(WeltEbenen, Map<String, ScenarioDef>)> ladeWelt(AssetBundle buendel, PartyDaten daten) async {
+    final bundle = inhalte(buendel);
     final fall = daten.fall;
     final weltJson = jsonDecode(await bundle.loadString('content/welt/$fall/welt.json')) as Map<String, Object?>;
     final datei = weltJson['langfassung'];
@@ -564,6 +568,26 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
   /// Name des Detektivs am Tisch (Namensschild).
   @override
   final String detektivName;
+
+  /// Was vom geführten Weg auf der gezeigten Ebene noch vor dem Detektiv liegt.
+  List<Offset> get restWeg {
+    final l = _lauf;
+    if (l == null || l.abschnitt >= l.abschnitte.length) return const [];
+    final a = l.abschnitte[l.abschnitt];
+    return a.ebene == _ebene && l.punkt < a.punkte.length ? a.punkte.sublist(l.punkt) : const [];
+  }
+
+  /// Übergang, durch den der Weg von hier zum Punkt [ziel] auf [ebene] zuerst
+  /// führt; `null` auf derselben Ebene oder ohne offenen Weg.
+  PortalSeite? uebergangNach(String ebene, (double, double) ziel) {
+    if (ebene == _ebene) return null;
+    final id = planeWeg(ebene, ziel)?.first.portal;
+    final p = welt.portale.where((p) => p.id == id).firstOrNull;
+    return p == null ? null : (p.a.ebene == _ebene ? p.a : p.b);
+  }
+
+  @override
+  final String? detektivGeschlecht;
 
   @override
   bool get detektivGeht => _lauf != null;

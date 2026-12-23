@@ -50,18 +50,20 @@ class KartenHand extends StatelessWidget {
     if (karten.isEmpty) return const SizedBox.shrink();
     final t = MSchrift.von(context);
     final f = MFarben.von(context);
-    final basis = kompakt ? 68.0 : 92.0;
+    // Auf niedrigen Handys (360 × 640) stünden die Knöpfe unter dem Fächer sonst außerhalb des Bildes.
+    final klein = kompakt || MediaQuery.sizeOf(context).height < 720;
+    final basis = klein ? 68.0 : 92.0;
     final mitte = (karten.length - 1) / 2;
     return LayoutBuilder(builder: (context, box) {
       // Auch auf schmalen Bildschirmen (320 px, große Schrift) bleibt der Fächer in der Breite.
       final n = karten.length;
       final platz = box.maxWidth.isFinite ? (box.maxWidth - 8) / (n * 0.94 + 0.06) : basis;
       final breite = platz < basis ? math.max(52.0, platz) : basis;
-      return _faecher(context, t, f, karten, breite, mitte);
+      return _faecher(context, t, f, karten, breite, mitte, titel: !klein);
     });
   }
 
-  Widget _faecher(BuildContext context, MSchrift t, MFarben f, List<KartenDef> karten, double breite, double mitte) {
+  Widget _faecher(BuildContext context, MSchrift t, MFarben f, List<KartenDef> karten, double breite, double mitte, {required bool titel}) {
     return Semantics(
       container: true,
       label: KartenTexte.handTitel,
@@ -69,7 +71,7 @@ class KartenHand extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          if (!kompakt) ...[
+          if (titel) ...[
             Text(KartenTexte.handTitel.toUpperCase(), style: t.marke),
             const SizedBox(height: MMass.s8),
           ],
@@ -147,7 +149,7 @@ class _Handkarte extends StatelessWidget {
     final glanz = aktiv || gewaehlt;
     final karte = DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(breite * 0.06),
+        borderRadius: BorderRadius.circular(breite * 0.025),
         boxShadow: [
           if (glanz) BoxShadow(color: f.akzent.withValues(alpha: gewaehlt ? 0.85 : 0.6), blurRadius: gewaehlt ? 16 : 12, spreadRadius: gewaehlt ? 2 : 1),
           const BoxShadow(color: Color(0x88000000), blurRadius: 6, offset: Offset(0, 3)),
@@ -172,8 +174,7 @@ class _Handkarte extends StatelessWidget {
       label: '${KartenTexte.handKarte(def.titel, rest, def.ladungen)}, $zustand',
       onTap: onTipp == null ? null : () => onTipp!(def),
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: MTipp(
         onTap: onTipp == null ? null : () => onTipp!(def),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -185,7 +186,7 @@ class _Handkarte extends StatelessWidget {
             const SizedBox(height: 6),
             Transform.translate(
               offset: Offset(0, senkung),
-              child: _Ladungen(rest: rest, gesamt: def.ladungen, leise: f.linieStark),
+              child: LadungsStriche(voll: rest, gesamt: def.ladungen, hoehe: 9),
             ),
           ],
         ),
@@ -204,41 +205,6 @@ ColorFilter _saettigung(double s) {
     r * i, g * i, b * i + s, 0, 0, //
     0, 0, 0, 1, 0,
   ]);
-}
-
-/// Nieten für die Ladungen: eine Messingniete je Ladung, die noch übrig ist,
-/// ein leerer Ring je verbrauchte.
-class _Ladungen extends StatelessWidget {
-  const _Ladungen({required this.rest, required this.gesamt, required this.leise});
-
-  final int rest;
-  final int gesamt;
-  final Color leise;
-
-  @override
-  Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < gesamt; i++)
-            Container(
-              width: 10,
-              height: 10,
-              margin: const EdgeInsets.symmetric(horizontal: 2),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: i < rest
-                    ? const RadialGradient(
-                        center: Alignment(-0.35, -0.4),
-                        colors: [MRoh.messingHell, MRoh.messingMitte, MRoh.messingDunkel],
-                        stops: [0, 0.55, 1],
-                      )
-                    : null,
-                border: Border.all(color: i < rest ? MRoh.messingDunkel : leise, width: i < rest ? 1 : 1.5),
-                boxShadow: i < rest ? const [BoxShadow(color: Color(0x66000000), blurRadius: 2, offset: Offset(0, 1))] : null,
-              ),
-            ),
-        ],
-      );
 }
 
 /// Welche Karten wirken jetzt in welchem Moment? Gemeinsame Zuordnung für die

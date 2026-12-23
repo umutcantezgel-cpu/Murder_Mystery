@@ -102,10 +102,13 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Blue Palm hat keine Steckbriefe: kein Knopf auf der Akte', (tester) async {
+  testWidgets('Blue Palm: Der Knopf auf der Akte öffnet ihre Steckbriefe', (tester) async {
     final state = await _oeffnen(tester, ort: Routes.akteVon('blue_palm'));
     expect(find.text(_de.detektei_akte_lage), findsOneWidget);
-    expect(find.text(_de.detektei_akte_steckbriefe), findsNothing);
+    await _tippe(tester, find.text(_de.detektei_akte_steckbriefe), () => find.text(_de.steckbrief_personen).evaluate().isNotEmpty);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text(_de.steckbrief_personen), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
   });

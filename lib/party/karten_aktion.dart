@@ -64,7 +64,8 @@ class KartenAktion {
         p: p,
         pfad: pfad,
         // Außerhalb des Rings zählt zuerst die Nähe zum Ziel, dann die Sicht darauf.
-        kosten: ring ? kosten + abstand / 10 : 100 + abstand * 10 + (sicht ? 0 : 50) + kosten / 100,
+        // Im Ring gilt der kurze Weg, aber lieber neben dem Ziel als davor.
+        kosten: ring ? kosten + abstand / 10 + imWeg(x - zielX, y - zielY) : 100 + abstand * 10 + (sicht ? 0 : 50) + kosten / 100,
         frei: !aufPerson(x, y),
       ));
     }
@@ -110,6 +111,15 @@ class KartenAktion {
   /// ermittelt und dessen Gerät schweigt (`GastgeberSitzung`).
   static const hoechstDauer = Duration(seconds: 10);
 
+  /// Aufschlag für einen Stand ([dx], [dy] neben dem Ziel), der auf dem
+  /// Bildschirm in derselben Spalte liegt wie das Ziel: Davor verdeckt der
+  /// Detektiv die befragte Person, dahinter verschwindet er selbst.
+  static double imWeg(double dx, double dy) {
+    // Halbe Kachelbreite neben dem Ziel stehen beide frei.
+    final frei = ((dx - dy).abs() / 0.8).clamp(0.0, 1.0);
+    return (1 - frei) * (dx + dy > 0 ? 3.0 : 2.0);
+  }
+
   /// Abstand, unter dem eine Kachelmitte als „auf einer Person“ gilt.
   static const _personenAbstand = 0.6;
 
@@ -147,6 +157,9 @@ class KartenAktion {
   double _gelaufen = 0, _pose = 0;
   int _punkt = 0;
   bool get geht => _punkt < weg.length;
+
+  /// Was vom Weg noch vor dem Detektiv liegt.
+  Iterable<(double, double)> get restWeg => weg.skip(_punkt);
   bool get fertig => !geht && _pose >= _posenDauer;
   double get posenFortschritt => (_pose / _posenDauer).clamp(0, 1);
   double get dauer => _laufDauer + _posenDauer;

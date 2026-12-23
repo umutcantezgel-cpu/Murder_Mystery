@@ -1,6 +1,6 @@
 // M8 „Abend fortsetzen“: Ein Solo- oder Reihum-Abend liegt nach jedem Schritt auf
-// dem Gerät. Nach dem Neuladen zeigt die Detektei „Abend fortsetzen“ mit Akte
-// und Runde, und der Abend geht genau dort weiter. Abbrechen oder Verwerfen
+// dem Gerät. Nach dem Neuladen geht er ohne Umweg genau dort weiter; wer über
+// die Detektei kommt, findet dort „Abend fortsetzen“ mit Akte und Runde. Abbrechen oder Verwerfen
 // löscht den Stand. (Das Abspielen selbst prüft test/party_widgets/abendstand_test.dart.)
 import 'dart:convert';
 
@@ -11,6 +11,7 @@ import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/abend_seite.dart';
 import 'package:mordakte/abend/belohnung_seite.dart';
 import 'package:mordakte/abend/abend_speicher.dart';
+import 'package:mordakte/abend/pause.dart' show PauseBild;
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
@@ -61,6 +62,8 @@ Future<void> _warten(WidgetTester tester, {Finder? bis}) async {
 }
 
 Future<void> _tippen(WidgetTester tester, String text, {Finder? bis}) async {
+  await tester.ensureVisible(find.text(text).first);
+  await tester.pump();
   await tester.tap(find.text(text).first);
   await _warten(tester, bis: bis);
 }
@@ -111,11 +114,9 @@ void main() {
     // Neuladen: Der Speicher bleibt, alles andere beginnt von vorn.
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
-    // Das Neuladen auf /abend landet in der Detektei, dort liegt der Abend bereit.
+    // Das Neuladen auf /abend führt ohne Umweg über die Detektei zurück an den Tisch.
     state = await _oeffnen(tester, Routes.abend, ablage: {AbendSpeicher.schluessel: roh});
-    expect(find.byType(DetekteiSeite), findsOneWidget);
-    expect(find.text('Abend fortsetzen'), findsOneWidget);
-    await _tippen(tester, 'Abend fortsetzen', bis: find.byType(AbendSeite));
+    await _warten(tester, bis: find.byType(AbendSeite));
     final weiter = _halter(tester).sitzung;
     expect(weiter, isNotNull, reason: 'Der Abend ist wieder da');
     expect(weiter!.phase, phase);
@@ -143,7 +144,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
     state = await _oeffnen(tester, Routes.abend, ablage: {AbendSpeicher.schluessel: roh});
-    await _tippen(tester, 'Abend fortsetzen', bis: find.byType(AbendSeite));
+    await _warten(tester, bis: find.byType(AbendSeite));
     final weiter = _halter(tester).sitzung!;
     expect([weiter.fassung, weiter.weltSamen, weiter.phase], [Abendfassung.lang, samen, s.phase]);
     expect(tester.takeException(), isNull);
@@ -238,13 +239,30 @@ void main() {
     state.dispose();
   });
 
+  testWidgets('„Später weiterspielen“ behält den Stand, die Detektei setzt ihn fort', (tester) async {
+    final state = await _oeffnen(tester, Routes.abendNeu);
+    await _soloAbend(tester);
+    await tester.tap(find.byKey(const ValueKey('abend-pause')));
+    await _warten(tester, bis: find.byType(PauseBild));
+    await tester.tap(find.text('Später weiterspielen'));
+    await _warten(tester, bis: find.byType(DetekteiSeite));
+    expect(await _ablage(tester), isNotNull);
+    await _tippen(tester, 'Abend fortsetzen', bis: find.byType(AbendSeite));
+    expect(_halter(tester).laeuft, isTrue);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
+
   testWidgets('Abbrechen löscht den Stand; ein kaputter Stand führt in die Detektei', (tester) async {
     var state = await _oeffnen(tester, Routes.abendNeu);
     await _soloAbend(tester);
     expect(await _ablage(tester), isNotNull);
+    await tester.tap(find.byKey(const ValueKey('abend-pause')));
+    await _warten(tester, bis: find.byType(PauseBild));
     await tester.tap(find.text('Abend abbrechen'));
-    await _warten(tester, bis: find.byType(MKarteikartenDialog));
-    await tester.tap(find.descendant(of: find.byType(MKarteikartenDialog), matching: find.text('Abend abbrechen')));
+    await _warten(tester, bis: find.text('Abend abbrechen?'));
+    await tester.tap(find.text('Abend abbrechen').last);
     await _warten(tester, bis: find.byType(DetekteiSeite));
     expect(await _ablage(tester), isNull, reason: 'Abgebrochen ist abgebrochen');
     expect(find.text('Abend fortsetzen'), findsNothing);

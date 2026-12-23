@@ -1,0 +1,146 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "dossier",
+  "hinweis": "Dossiers der Besetzungsplätze 1 bis 4.",
+  "eintraege": [
+    {
+      "rolle": "thea",
+      "wer": "Du bist Thea Winkel, Maskenbildnerin seit dem ersten Tag dieses Hauses. Du trägst einen kittelweißen Arbeitsmantel, und an deinem Kragen stecken gebogene Perückennadeln. Du hast in jedes Gesicht hier geschaut, ganz ohne Puder. Darum macht dir keiner etwas vor.",
+      "weiss": [
+        {
+          "text": "Der Fundus gehört auch zu deinem Reich. Du weißt, welches Kostüm wo hängt."
+        },
+        {
+          "ref": "beobachtung:b_thea_dolch"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Du hast Quast ein Jahr lang Briefe geschrieben. Er hat nie geantwortet. Lady Evelyn sagte deine Sätze jeden Mittwoch im Fernsehen."
+        },
+        {
+          "ref": "beobachtung:b_thea_pinsel"
+        },
+        {
+          "ref": "nebendelikt:nd_kostueme"
+        },
+        {
+          "ref": "luege:luege_thea_fundus"
+        },
+        {
+          "ref": "luege:luege_thea_briefe"
+        },
+        {
+          "text": "Du schweigst, weil du sonst deine Stelle verlierst. Und ein bisschen auch deinen Stolz."
+        }
+      ],
+      "ziel": "Niemand soll erfahren, dass die Kostüme verliehen sind.",
+      "besetzung": "Jede Person kann Thea spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "bruno",
+      "wer": "Du bist Bruno Kessel, Kameramann, und siehst die Welt am liebsten durch den Sucher. Du trägst eine kamelbraune Strickjacke und eine Mütze. Am linken Ärmel kleben Streifen von weißem Klebeband mit Zahlen für die Schärfe. Du redest wenig, denn Bilder sagen genug.",
+      "weiss": [
+        {
+          "text": "Du sitzt bei jeder Folge hinter Kamera 2. Von dort hast du den Ohrensessel genau im Bild."
+        },
+        {
+          "ref": "beobachtung:b_bruno_umschlag"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Dein Bruder Karl saß unschuldig in Haft. Du hast es Quast erzählt, und er machte daraus einen Verdächtigen für die Serie."
+        },
+        {
+          "ref": "beobachtung:b_bruno_hocker"
+        },
+        {
+          "ref": "beobachtung:b_bruno_archiv"
+        },
+        {
+          "ref": "nebendelikt:nd_hochzeit"
+        },
+        {
+          "ref": "luege:luege_bruno_koffer"
+        },
+        {
+          "ref": "luege:luege_bruno_bruder"
+        },
+        {
+          "text": "Du schweigst, weil man dich sonst entlässt. Und weil Karl endlich seine Ruhe hat."
+        }
+      ],
+      "ziel": "Niemand soll in den Kamerakoffer schauen.",
+      "besetzung": "Jede Person kann Bruno spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "vera",
+      "wer": "Du bist Vera Sandow, und das ganze Land kennt dich als Lady Evelyn. Du trägst ein rubinrotes Abendkleid und eine weiße Stola mit Fransen. Im Fernsehen ist das Kleid grau, und das ärgert dich jeden Mittwoch. Dein Schrei ist berühmter als du selbst.",
+      "weiss": [
+        {
+          "text": "Bis kurz vor neun hast du in der Kulisse neben Quast gespielt. Er war gut gelaunt."
+        },
+        {
+          "ref": "beobachtung:b_vera_hand"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Quast wusste, dass deine Stimme den Schrei nicht mehr trägt. Heute wollte er etwas daran ändern. Was genau, sagte er dir nicht."
+        },
+        {
+          "ref": "beobachtung:b_vera_lippen"
+        },
+        {
+          "ref": "nebendelikt:nd_schrei"
+        },
+        {
+          "ref": "luege:luege_vera_schrei"
+        },
+        {
+          "ref": "luege:luege_vera_streit"
+        },
+        {
+          "text": "Du schweigst, weil eine Lady Evelyn ohne Schrei nur noch eine Frau in einem grauen Kleid ist."
+        }
+      ],
+      "ziel": "Niemand soll erfahren, dass der Schrei vom Band kommt.",
+      "besetzung": "Jede Person kann Vera spielen, egal welches Geschlecht sie hat."
+    },
+    {
+      "rolle": "voss",
+      "wer": "Du bist Henning Voss, Regisseur. Du trägst einen anthrazitfarbenen Anzug, eine Stoppuhr um den Hals und einen angekauten Rotstift hinter dem Ohr. Du sagst „Und bitte“, wenn du „Guten Morgen“ meinst. Bei dir läuft jede Sendung auf die Sekunde genau, jedenfalls bis heute.",
+      "weiss": [
+        {
+          "text": "Die Dunkelminute war deine Idee. Du hast sie siebzehnmal proben lassen."
+        },
+        {
+          "ref": "beobachtung:b_voss_satz"
+        }
+      ],
+      "verbirgt": [
+        {
+          "text": "Die Folgen drei, vier und fünf stammen von dir. Quast fiel nichts mehr ein. Im Abspann stand trotzdem nur sein Name."
+        },
+        {
+          "ref": "beobachtung:b_voss_zaehlt"
+        },
+        {
+          "ref": "nebendelikt:nd_presse"
+        },
+        {
+          "ref": "luege:luege_voss_presse"
+        },
+        {
+          "ref": "luege:luege_voss_buch"
+        },
+        {
+          "text": "Du schweigst, weil ein Regisseur keine Fehler macht. Und wenn doch, dann nicht vor Zeugen."
+        }
+      ],
+      "ziel": "Niemand soll von dem Geschäft mit der Zeitung erfahren.",
+      "besetzung": "Jede Person kann Voss spielen, egal welches Geschlecht sie hat."
+    }
+  ]
+}

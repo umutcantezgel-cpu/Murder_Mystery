@@ -1,0 +1,1093 @@
+{
+  "format": "erzaehlung/1",
+  "akte": "siegel",
+  "hinweis": "Randgespräche mit unbesetzten Zeugen. Sie geben nur preis, was die Figur in Pflichtgesprächen allen sagt (pfade: alle), und ihre öffentliche Behauptung. Nie Würfel, nie Zeit, nie Wertung (ERZAEHLREGELN.md). Erzähler und Epiloge duzen wie der Erzähler des Falls; die Zeugen siezen.",
+  "gespraeche": [
+    {
+      "id": "nadia_erstes",
+      "figur": "nadia",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Nadia sieht nicht auf. „Name, Beruf, Anliegen.“ Dann setzt sie einen Stempel auf ein leeres Blatt und nickt. „Jetzt dürfen Sie sprechen.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ein schöner Stempel. So klar gedruckt sieht man das selten, Frau Fahmy.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was haben Sie im Sturm gemacht?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie stempeln alles, auch das Frühstück.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Sie dreht den Stempel ins Licht. „Er hat meinem Vater gehört. Er hat damit drei Statuen gerettet und eine Hochzeit verhindert. Das zweite war ein Versehen.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so genau ist, dem entgeht nichts. Erzählen Sie mir von heute Abend.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schön. Und wo waren Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„In diesem Zelt, mit einem Seil in der Hand.“ Sie zeigt auf ihre Finger, und man sieht die Rillen noch.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ein Seil hat zwei Enden. Wer war am anderen?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und losgelassen haben Sie es nie?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Würden Sie es amtlich ansehen?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Das Frühstück war nicht angemeldet“, sagt Nadia. Ihr Gesicht bewegt sich dabei kein bisschen.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann melde ich hiermit eine Entschuldigung an.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bleiben wir bitte beim Sturm.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Nadia legt den Stempel weg, zum ersten Mal. „Kurz vor dem Sturm habe ich ein Seil zu Adelheids Zelt gespannt. Einmal in der Minute sollte sie ziehen. Das hieß: Mir geht es gut.“",
+          "preisgabe": [
+            "beobachtung:b_nadia_seil"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "nadia_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Ihr Antrag liegt vor“, sagt Nadia. „Er wird bearbeitet.“ Sie sagt nicht, wann.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Nadia stempelt deine leere Hand, ohne zu fragen. „Abgelehnt“ steht darauf. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "nadia_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nadia_nachtrag",
+      "figur": "nadia",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "nadia_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Nadia winkt dich mit zwei Fingern heran. „Ich ergänze meine Angaben. Freiwillig, das kommt im Amt selten vor.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das weiß ich zu schätzen. Lassen Sie sich Zeit.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bitte in einem Satz.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Adelheid hat vierzehn Koffer dabei. Einer klappert beim Tragen, und aus einem anderen raschelt es wie aus einem Papierkorb. Ich habe schon viel Gepäck gesehen, aber noch nie so gesprächiges.“",
+          "preisgabe": [
+            "beobachtung:b_nadia_koffer"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "nadia_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Vierzehn Koffer. Einer klappert, einer raschelt. Das war ein Satz, wenn man großzügig ist.“",
+          "preisgabe": [
+            "beobachtung:b_nadia_koffer"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "nadia_versoehnung",
+      "figur": "nadia",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "nadia_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Nadia ordnet ihre Stifte nach Länge. Es sind vier, und sie ordnet sie lange.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin unhöflich. Ich bitte um Entschuldigung.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Die Stifte liegen doch schon richtig.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie sucht einen anderen Stempel heraus, einen kleinen. „Genehmigt“ steht darauf.",
+          "geste": "nicken",
+          "setzt": [
+            "nadia_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Einer ist noch zu lang“, sagt Nadia und nimmt den Spitzer.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "pip_erstes",
+      "figur": "pip",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Pip springt auf und stößt sich den Kopf an einer Zeltstange. „Guten Abend! Nichts anfassen, bitte. Also, Sie dürfen. Ich darf es nicht.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ihre Scherben passen wunderbar zusammen. Das sieht nach viel Geduld aus.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie im Sturm?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Sie hätten einen Kochlöffel zum König gekrönt.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er wird rot bis unter den Sonnenbrand. „Danke! Das ist ein Teller. Oder ein Hut. Bei Stück neununddreißig weiß man es immer noch nicht.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so genau hinsieht, dem fällt auch anderes auf. Was war heute Abend?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Nett. Und wo saßen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Hier, zwischen den Konserven. Ich habe mich an den Pfirsichen festgehalten.“ Er macht es vor, und eine Dose fällt um.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das muss laut gewesen sein. War jemand in der Nähe?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Zwanzig Minuten lang nur Pfirsiche? Mehr war da nicht?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Sie haben doch ein gutes Auge dafür.",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "Pip schluckt. „Es war ein sehr guter Kochlöffel“, sagt er leise. „Er hatte Haltung.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das stimmt. Verzeihen Sie, das war gemein.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Lassen wir den Löffel. Reden wir über den Sturm.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Pip klopft an die Zeltwand, und sie wackelt. „Kurz vor dem Sturm ging Idris in sein Teezelt und stellte das Schachbrett auf. Ich saß hier, nur diese Wand war dazwischen. Er hat noch zu mir gesagt: Atme durch die Nase.“",
+          "preisgabe": [
+            "beobachtung:b_pip_schach_vorher"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "pip_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Ich glaube, ich sage lieber nichts“, sagt Pip. „Wenn ich viel rede, geht meistens etwas kaputt.“",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Pip setzt den Hut auf, verkehrt herum, und schaut auf seine Scherben. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "pip_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pip_nachtrag",
+      "figur": "pip",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "pip_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Pip winkt so heftig, dass zwei Bürsten herunterfallen. „Mir ist noch etwas eingefallen! Ich weiß nur nicht, ob es wichtig ist.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das entscheiden wir zusammen. Erzählen Sie.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Schnell, bitte.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„An Idris’ Schachfiguren klebt feiner roter Staub. Und hier draußen ist der Sand überall gelb, nur im Grab nicht. Ich habe es gesehen, weil der weiße König ganz rosa war. Das sah hübsch aus.“",
+          "preisgabe": [
+            "beobachtung:b_pip_staub"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "pip_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Roter Staub an Idris’ Schachfiguren. Roten gibt es nur im Grab. War das schnell genug?“",
+          "preisgabe": [
+            "beobachtung:b_pip_staub"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "pip_versoehnung",
+      "figur": "pip",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "pip_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Pip klebt eine Scherbe an. Er klebt sie an seinen Daumen und tut so, als wäre das Absicht.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich habe Sie vorhin geärgert. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Der Daumen gehört da nicht hin.",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er lacht erleichtert und schüttelt dir die Hand. Danach klebt ihr beide ein bisschen.",
+          "geste": "nicken",
+          "setzt": [
+            "pip_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Das ist eine neue Methode“, sagt Pip steif.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "harriet_erstes",
+      "figur": "harriet",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Harriet spannt ein frisches Blatt ein, bevor du ganz im Zelt bist. „Pennington, London. Sie haben drei Fragen, und ich habe vier. Wer fängt an?“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Sie zuerst. Eine Kollegin beim Fragenstellen lässt man vor.",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Wo waren Sie im Sturm?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Ihre Zeitung druckt nur, was sich reimt.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Sie grinst und schiebt dir eine Kiste zum Sitzen hin. „Meine erste Geschichte handelte von einem Hund, der Zug fuhr. Ich habe ihn zwei Wochen lang begleitet. Er stieg immer in Brighton aus.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer einem Hund zwei Wochen folgt, übersieht auch hier nichts.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Großartig. Und wo saßen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Hier, an der Maschine. Ich habe blind getippt, weil überall Sand war. Das Ergebnis ist nicht schlechter als sonst.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Von hier sieht man genau hinüber. Wen haben Sie bemerkt?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Getippt, sonst nichts? Das glaube ich Ihnen noch nicht.",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Was würden Sie darüber schreiben?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Ein einziges Mal hat es sich gereimt“, sagt Harriet kühl. „Es war ein Nachruf auf einen Dichter.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann war es genau richtig. Entschuldigen Sie bitte.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann reimen Sie mir jetzt etwas auf Sandsturm.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Harriet beugt sich vor und spricht leiser. „Kurz vor dem Sturm legte Clara drüben eine Schallplatte auf. Ich saß genau gegenüber und habe ihr noch zugewinkt. Es war das Lied vom Mond. Es ist immer das Lied vom Mond.“",
+          "preisgabe": [
+            "beobachtung:b_harriet_platte"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "harriet_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Darüber muss ich eine Nacht schlafen“, sagt Harriet. Sie schläft nie, das weiß hier jeder.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Harriet zieht das Blatt aus der Maschine und zerknüllt es. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "harriet_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "harriet_nachtrag",
+      "figur": "harriet",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "harriet_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Harriet tippt mit dem Bleistift an ihren Hut. „Ich habe da eine Zeile, die ich nicht drucken kann. Wollen Sie sie haben?“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Gern. Bei mir ist sie gut aufgehoben.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Lesen Sie einfach vor.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Clara lässt niemanden in ihre Übersetzung schauen. Heute Nachmittag wollte ich nur einen Blick hineinwerfen, da hat sie sich auf die Hefte gesetzt. Sieben Hefte. Bequem sah das nicht aus.“",
+          "preisgabe": [
+            "beobachtung:b_harriet_hefte"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "harriet_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Clara setzt sich lieber auf ihre Hefte, als sie zu zeigen. Punkt. Ende der Zeile.“",
+          "preisgabe": [
+            "beobachtung:b_harriet_hefte"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "harriet_versoehnung",
+      "figur": "harriet",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "harriet_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Harriet tippt und tippt. Auf dem Blatt steht achtmal das Wort „unerhört“.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Ich war vorhin grob. Das tut mir leid.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Ist das schon der Artikel?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Sie tippt ein letztes Wort und dreht das Blatt zu dir. „Verziehen“, steht da, und es ist sogar unterstrichen.",
+          "geste": "nicken",
+          "setzt": [
+            "harriet_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Das ist erst die Überschrift“, sagt Harriet.",
+          "geste": "abwehr"
+        }
+      }
+    },
+    {
+      "id": "yusuf_erstes",
+      "figur": "yusuf",
+      "abRunde": 1,
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Yusuf hebt einen Finger, lauscht noch kurz und nimmt dann den Kopfhörer ab. „Entschuldigung. Ein Schiff im Roten Meer hat gerade Geburtstag. Also, der Kapitän.“",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Dann hoffe ich, Sie haben gratuliert. Störe ich gerade?",
+              "vertrauen": 1,
+              "ziel": "warm"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Was haben Sie im Sturm gemacht?",
+              "druck": 1,
+              "ziel": "alibi"
+            },
+            {
+              "haltung": "bluffen",
+              "text": "Man erzählt sich, Ihre Schuhe seien sauberer als Ihr Funkbuch.",
+              "vertrauen": -1,
+              "druck": 1,
+              "ziel": "abwehr"
+            }
+          ]
+        },
+        "warm": {
+          "text": "Er zieht dir den zweiten Stuhl heran und wischt ihn vorher ab. „Natürlich habe ich gratuliert. In zehn Wörtern, mit Reim. Mein Großvater war Leuchtturmwärter. Bei uns grüßt man jedes Schiff.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Wer so gut zuhört, hat heute Abend bestimmt etwas bemerkt.",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 2
+                  }
+                },
+                {
+                  "knoten": "alibi"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Reizend. Und wo saßen Sie um halb zehn?",
+              "druck": 1,
+              "ziel": "alibi"
+            }
+          ]
+        },
+        "alibi": {
+          "text": "„Auf diesem Stuhl. Ein Funker verlässt im Sturm sein Gerät nicht. Vor allem, wenn draußen so viel Sand ist.“ Er sieht auf seine Schuhe.",
+          "geste": "nachdenken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Woher kam denn der Strom, mitten im Sturm?",
+              "vertrauen": 1,
+              "ziel": [
+                {
+                  "knoten": "vertraut",
+                  "wenn": {
+                    "vertrauenAb": 1
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "draengen",
+              "text": "Und Sie haben die ganze Zeit nur gewartet?",
+              "druck": 1,
+              "ziel": [
+                {
+                  "knoten": "verstimmt",
+                  "wenn": {
+                    "druckAb": 2
+                  }
+                },
+                {
+                  "knoten": "neutral"
+                }
+              ]
+            },
+            {
+              "haltung": "vorlegen",
+              "text": "Ich habe etwas gefunden. Haben Sie so etwas schon einmal gesehen?",
+              "vertrauen": 1,
+              "ziel": "vertraut"
+            }
+          ]
+        },
+        "abwehr": {
+          "text": "„Sauber sind beide“, sagt Yusuf freundlich. „Aber nur eines davon zeige ich jedem.“",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Gut gegeben. Entschuldigen Sie den Spruch.",
+              "vertrauen": 1,
+              "ziel": "neutral"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Dann zeigen Sie mir jetzt das andere.",
+              "druck": 1,
+              "ziel": "verstimmt"
+            }
+          ]
+        },
+        "vertraut": {
+          "text": "Yusuf nickt zur Zeltwand. „Kurz vor dem Sturm fiel nebenan der Motor aus. Konrad setzte sich an die Handkurbel, damit mein Funkgerät Strom hat. Er sagte noch: Halt dich fest, gleich wird es hell.“",
+          "preisgabe": [
+            "beobachtung:b_yusuf_kurbel"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "yusuf_vertraut"
+          ]
+        },
+        "neutral": {
+          "text": "„Die Verbindung ist gerade sehr schlecht“, sagt Yusuf. Du stehst einen halben Meter vor ihm.",
+          "geste": "nachdenken"
+        },
+        "verstimmt": {
+          "text": "Yusuf setzt den Kopfhörer wieder auf und dreht an einem Knopf. Fürs Erste ist das Gespräch vorbei.",
+          "geste": "abwehr",
+          "setzt": [
+            "yusuf_verstimmt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "yusuf_nachtrag",
+      "figur": "yusuf",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "yusuf_vertraut"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Yusuf schiebt dir einen Zettel über den Tisch. „Neue Meldung. Eigentlich hatte ich sie schon in den Papierkorb gefunkt.“",
+          "geste": "nicken",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Schön, dass Sie es sich anders überlegt haben.",
+              "vertrauen": 1,
+              "ziel": "freund"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Bitte die kurze Fassung.",
+              "druck": 1,
+              "ziel": "kurz"
+            }
+          ]
+        },
+        "freund": {
+          "text": "„Bei Konrad im Generatorzelt steht ein grauer Kasten unter einem Tuch. Er sagt, darin seien Ersatzteile. Aber der Kasten brummt, und zwar in einem sehr zufriedenen Ton. Ersatzteile sind nie zufrieden.“",
+          "preisgabe": [
+            "beobachtung:b_yusuf_kasten"
+          ],
+          "geste": "nicken",
+          "setzt": [
+            "yusuf_freund"
+          ]
+        },
+        "kurz": {
+          "text": "„Grauer Kasten bei Konrad. Angeblich Ersatzteile. Brummt. Ende.“",
+          "preisgabe": [
+            "beobachtung:b_yusuf_kasten"
+          ],
+          "geste": "nachdenken"
+        }
+      }
+    },
+    {
+      "id": "yusuf_versoehnung",
+      "figur": "yusuf",
+      "abRunde": 2,
+      "brauchtFlags": [
+        "yusuf_verstimmt"
+      ],
+      "start": "a",
+      "knoten": {
+        "a": {
+          "text": "Yusuf funkt etwas, sehr leise. Du verstehst nur das Wort „unhöflich“ und deinen Namen.",
+          "geste": "abwehr",
+          "wahlen": [
+            {
+              "haltung": "freundlich",
+              "text": "Das war vorhin nicht nett von mir. Verzeihung.",
+              "vertrauen": 2,
+              "ziel": "versoehnt"
+            },
+            {
+              "haltung": "draengen",
+              "text": "Mit wem sprechen Sie da über mich?",
+              "druck": 1,
+              "ziel": "kalt"
+            }
+          ]
+        },
+        "versoehnt": {
+          "text": "Er funkt noch einen Satz hinterher. „Meldung berichtigt“, übersetzt er für dich und lächelt.",
+          "geste": "nicken",
+          "setzt": [
+            "yusuf_versoehnt"
+          ]
+        },
+        "kalt": {
+          "text": "„Mit dem ganzen Roten Meer“, sagt Yusuf. „Es stimmt mir zu.“",
+          "geste": "abwehr"
+        }
+      }
+    }
+  ],
+  "epiloge": [
+    {
+      "id": "nadia_freund_richtig",
+      "figur": "nadia",
+      "flags": [
+        "nadia_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Im Winter kommt ein dickes Heft aus Kairo, ohne Absender. Auf der ersten Seite siebt jemand Sand und löst dabei einen Fall."
+    },
+    {
+      "id": "nadia_freund",
+      "figur": "nadia",
+      "flags": [
+        "nadia_freund"
+      ],
+      "text": "Du bekommst eine Urkunde: „Grabungshilfe erster Klasse“. Sie hat drei Stempel, und einer davon ist eine kleine Sonne."
+    },
+    {
+      "id": "nadia_vertraut",
+      "figur": "nadia",
+      "flags": [
+        "nadia_vertraut"
+      ],
+      "text": "Zum Abschied stempelt Nadia dir den Reisepass. Sie sucht dafür die schönste freie Seite aus."
+    },
+    {
+      "id": "nadia_versoehnt",
+      "figur": "nadia",
+      "flags": [
+        "nadia_versoehnt"
+      ],
+      "text": "Nadia nickt dir zu. Für ihre Verhältnisse ist das eine Umarmung."
+    },
+    {
+      "id": "nadia_verstimmt",
+      "figur": "nadia",
+      "flags": [
+        "nadia_verstimmt"
+      ],
+      "text": "An der Grenze fehlt in deinem Pass ein Stempel. Es dauert drei Stunden."
+    },
+    {
+      "id": "pip_freund_richtig",
+      "figur": "pip",
+      "flags": [
+        "pip_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "Zu Weihnachten kommt ein Paket aus Hannover, gepackt von Pips Mutter. Darin ist eine Karte von ihm: „Es war doch ziemlich heiß.“"
+    },
+    {
+      "id": "pip_freund",
+      "figur": "pip",
+      "flags": [
+        "pip_freund"
+      ],
+      "text": "Pip schickt dir ein Foto. Er steht neben einem Teller aus dreiundsechzig Teilen. Vielleicht ist es auch ein Hut."
+    },
+    {
+      "id": "pip_vertraut",
+      "figur": "pip",
+      "flags": [
+        "pip_vertraut"
+      ],
+      "text": "Zum Abschied schenkt Pip dir seinen zweitbesten Pinsel. Den besten hat er verlegt."
+    },
+    {
+      "id": "pip_versoehnt",
+      "figur": "pip",
+      "flags": [
+        "pip_versoehnt"
+      ],
+      "text": "Pip winkt dir nach, bis er über eine Zeltschnur fällt. Er winkt im Liegen weiter."
+    },
+    {
+      "id": "pip_verstimmt",
+      "figur": "pip",
+      "flags": [
+        "pip_verstimmt"
+      ],
+      "text": "Pip sagt höflich auf Wiedersehen. Dann räumt er alles Zerbrechliche aus deiner Nähe."
+    },
+    {
+      "id": "harriet_freund_richtig",
+      "figur": "harriet",
+      "flags": [
+        "harriet_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "In London erscheint ein Artikel über dich. Er ist fast ganz wahr. Nur das mit dem Tiger stimmt nicht."
+    },
+    {
+      "id": "harriet_freund",
+      "figur": "harriet",
+      "flags": [
+        "harriet_freund"
+      ],
+      "text": "Harriet schickt dir jede Woche eine Zeitung. Der beste Satz ist immer mit Bleistift angestrichen."
+    },
+    {
+      "id": "harriet_vertraut",
+      "figur": "harriet",
+      "flags": [
+        "harriet_vertraut"
+      ],
+      "text": "Zum Abschied macht Harriet ein Foto von dir. Du blinzelst. Sie findet, das passt."
+    },
+    {
+      "id": "harriet_versoehnt",
+      "figur": "harriet",
+      "flags": [
+        "harriet_versoehnt"
+      ],
+      "text": "Harriet lüftet zum Abschied ihren Hut. Zwei Bleistifte und ein Keks fallen heraus."
+    },
+    {
+      "id": "harriet_verstimmt",
+      "figur": "harriet",
+      "flags": [
+        "harriet_verstimmt"
+      ],
+      "text": "In Harriets Artikel kommst du nur einmal vor. Dein Name ist falsch geschrieben, und zwar gründlich."
+    },
+    {
+      "id": "yusuf_freund_richtig",
+      "figur": "yusuf",
+      "flags": [
+        "yusuf_freund"
+      ],
+      "ergebnis": "richtig",
+      "text": "An deinem Geburtstag kommt ein Telegramm von einem Schiff, das du nicht kennst. Es gratuliert in zehn Wörtern, mit Reim."
+    },
+    {
+      "id": "yusuf_freund",
+      "figur": "yusuf",
+      "flags": [
+        "yusuf_freund"
+      ],
+      "text": "Yusuf hat dir einen kleinen Empfänger gebaut. Nachts, bei klarem Himmel, hört man damit Kairo."
+    },
+    {
+      "id": "yusuf_vertraut",
+      "figur": "yusuf",
+      "flags": [
+        "yusuf_vertraut"
+      ],
+      "text": "Zum Abschied putzt Yusuf dir die Stiefel. Sie bleiben bis zum Lagertor sauber."
+    },
+    {
+      "id": "yusuf_versoehnt",
+      "figur": "yusuf",
+      "flags": [
+        "yusuf_versoehnt"
+      ],
+      "text": "Yusuf winkt dir mit dem Kopfhörer. Das macht er sonst nur bei Schiffen."
+    },
+    {
+      "id": "yusuf_verstimmt",
+      "figur": "yusuf",
+      "flags": [
+        "yusuf_verstimmt"
+      ],
+      "text": "Deine Abreise wird nach Kairo gemeldet. Mit zwei Wörtern: „Endlich. Gruß.“"
+    }
+  ]
+}

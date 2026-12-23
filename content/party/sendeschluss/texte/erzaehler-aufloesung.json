@@ -1,0 +1,75 @@
+{
+  "settingId": "sendeschluss",
+  "bereich": "erzaehler",
+  "hinweis": "Auflösung: aufloesung.gruppe.N und aufloesung.<rolle> bzw. aufloesung.<kernrolle>.<taeter|unschuldig>; bei eigenem Pfadverhalten aufloesung.<kernrolle>.unschuldig.<pfad>.",
+  "eintraege": [
+    {
+      "id": "aufloesung.gruppe.0",
+      "text": "Ihr habt in keiner der drei Runden zusammengehalten. Ein Ensemble seid ihr trotzdem, und nach jeder Vorstellung verbeugt man sich gemeinsam."
+    },
+    {
+      "id": "aufloesung.gruppe.1",
+      "text": "Einmal habt ihr in den drei Runden zusammengehalten. Mit ein paar Proben mehr wird daraus eine richtige Truppe."
+    },
+    {
+      "id": "aufloesung.gruppe.2",
+      "text": "Zweimal habt ihr in den drei Runden zusammengehalten. Man merkt, dass ihr einander zuhört, auch ohne Kopfhörer."
+    },
+    {
+      "id": "aufloesung.gruppe.3",
+      "text": "Dreimal habt ihr in den drei Runden zusammengehalten. So ein Ensemble wünscht sich jedes Fernsehhaus, und zwar für viele Folgen."
+    },
+    {
+      "id": "aufloesung.vera.taeter",
+      "text": "Vera hat Quast getötet. Sie glaubte, er wolle sie vor dem ganzen Land ohne Band schreien lassen. Während ihr Schrei vom Tonband lief, war sie am Ohrensessel. So war ihr eigener Schrei ihr Alibi."
+    },
+    {
+      "id": "aufloesung.vera.unschuldig",
+      "text": "Vera hat Quast nicht getötet. Ihr berühmter Schrei kommt seit Jahren vom Tonband, und davor hatte sie mehr Angst als vor jedem Verdacht. Im Dunkeln stand sie neben dem Geräuschetisch und bewegte nur die Lippen."
+    },
+    {
+      "id": "aufloesung.voss.taeter",
+      "text": "Voss hat Quast getötet. Drei Folgen hat er selbst geschrieben, und nie stand sein Name dabei. Im Dunkeln zählte er bis zehn. Den Rest der Minute brauchte er für den Weg zum Ohrensessel."
+    },
+    {
+      "id": "aufloesung.voss.unschuldig",
+      "text": "Voss hat Quast nicht getötet. Er hat einer Zeitung den Mörder der Serie verkauft und den Namen einfach geraten. Im Dunkeln saß er am Regiepult und zählte bis sechzig, mit einem Husten bei vierzig."
+    },
+    {
+      "id": "aufloesung.bruno.taeter",
+      "text": "Bruno hat Quast getötet. Er glaubte, heute werde sein Bruder Karl vor dem ganzen Land zum Mörder gemacht. Den Weg zum Ohrensessel kannte er blind, denn er hatte ihn seit Wochen im Sucher."
+    },
+    {
+      "id": "aufloesung.bruno.unschuldig",
+      "text": "Bruno hat Quast nicht getötet. Er filmt sonntags Hochzeiten mit der Kamera des Hauses, und dafür hätte man ihn entlassen. Im Dunkeln saß er auf seinem Hocker und sah nichts als Schwarz."
+    },
+    {
+      "id": "aufloesung.bruno.unschuldig.thea",
+      "text": "Bruno hat Quast nicht getötet. Sein Hocker war im Dunkeln leer, weil er im Filmarchiv eine leere Filmrolle für die nächste Hochzeit holte. Der Staub an seinem Ärmel hat ihn verraten, und er hat ihn auch gerettet."
+    },
+    {
+      "id": "aufloesung.thea.taeter",
+      "text": "Thea hat Quast getötet. Ein Jahr lang hörte sie ihre eigenen Briefe aus dem Fernseher. Heute sollte der letzte kommen. Im Dunkeln ging sie durch die Kulissentür, und niemand sah hin, denn auf Maskenbildnerinnen achtet niemand."
+    },
+    {
+      "id": "aufloesung.thea.unschuldig",
+      "text": "Thea hat Quast nicht getötet. Sie hat Kostüme des Hauses an einen Faschingsverein verliehen, und darum hat sie so laut über leere Bügel gelacht. Im Dunkeln blieb sie in der Maske und puderte weiter."
+    },
+    {
+      "id": "aufloesung.marlies",
+      "text": "Marlies liest jede Ansage von einem Zettel unter dem Tisch ab. Das Land hält sie für ein Wunder an Gedächtnis. Von ihr erfährt es nichts anderes, und von uns auch nicht."
+    },
+    {
+      "id": "aufloesung.enzo",
+      "text": "Enzo leuchtet sonntags heimlich Hochzeiten aus, mit den Scheinwerfern des Hauses. Bezahlt wird er mit Kuchen. Er wusste, ob Bruno auf seinem Hocker saß, und wollte seinen Freund nicht verraten."
+    },
+    {
+      "id": "aufloesung.poldi",
+      "text": "Poldi hat zwölf Teller für ein einziges Geräusch zerbrochen und es auf die Hauskatze geschoben. Die Katze hat sich nie dazu geäußert. Über Veras Schrei schwieg er, weil er ihr sein Wort gegeben hatte."
+    },
+    {
+      "id": "aufloesung.hedda",
+      "text": "Hedda lässt in den Pausen die Mikrofone offen und hört zu. So wusste sie mehr als alle anderen im Haus. Sie hat es nie jemandem gesagt, bis es um einen Mord ging."
+    }
+  ]
+}

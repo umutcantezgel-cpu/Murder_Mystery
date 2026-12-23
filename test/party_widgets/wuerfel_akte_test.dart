@@ -80,7 +80,7 @@ void main() {
     await tester.pumpWidget(rahmen(TischrufTafel(sitzung: s)));
     await tester.pump();
     expect(find.text(s.ui('ui.zug.pech_szene')), findsOneWidget);
-    expect(find.text(s.ui('ui.zug.pech_folge')), findsOneWidget);
+    expect(find.text(s.ui('ui.zug.pech_folge')), findsNothing, reason: 'Die Marke und beide Wege nennt schon das Telegramm');
     final tischruf = _texteIn(tester, find.byType(TischrufTafel));
     for (final wort in _verboten) {
       expect(tischruf.where((t) => t.contains(wort)), isEmpty, reason: 'Im Tischruf steht „$wort“');
