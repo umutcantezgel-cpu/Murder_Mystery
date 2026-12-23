@@ -2,6 +2,7 @@
 // Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   flutter test tool/bild/geschichte_bogen_test.dart  →  build/bild/geschichte/<gerät>_<seite>.png
 //   NUR=verhoer,wahl GERAET=handy SPRACHE=en flutter test …
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
 

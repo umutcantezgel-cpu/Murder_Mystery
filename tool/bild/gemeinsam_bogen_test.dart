@@ -1,6 +1,7 @@
 // Bildwerkstatt: „Gemeinsam ermitteln“ auf Handy und PC, mit einem echten zweiten
 // Gerät an einem Relais auf diesem Rechner. Keine Behauptungen; nur zum Ansehen. Aufruf:
 //   GERAET=handy SPRACHE=en flutter test tool/bild/gemeinsam_bogen_test.dart  →  build/bild/gemeinsam/
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
 

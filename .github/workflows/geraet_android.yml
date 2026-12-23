@@ -41,8 +41,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Offene Pull Requests dazunehmen
-        run: bash tool/ci/dazunehmen.sh 47 48 49
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
