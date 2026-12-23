@@ -1,0 +1,1770 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_03",
+ "akte": "schlosskeller",
+ "nr": 3,
+ "titel": "Leuchtfarbe und Möbelwachs",
+ "untertitel": "Zwei Geheimnisse, vier Freunde und ein Gespenst in Turnschuhen.",
+ "minuten": 50,
+ "start": "ost_eingang",
+ "zeit": "nacht",
+ "braucht": [
+  "f_leuchtspur",
+  "f_ablauf",
+  "f_zwei_leute",
+  "f_gesicht",
+  "f_tatort"
+ ],
+ "nimmt": [
+  "f_marzipan",
+  "f_tuer_schaden",
+  "f_streit_olli",
+  "f_can_helm",
+  "f_eule",
+  "f_wachs",
+  "f_splitter",
+  "f_guertel",
+  "f_schluessel_hier"
+ ],
+ "ende": [
+  "ereignis:hana"
+ ],
+ "vorspann": [
+  "Ein Uhr nachts. Damir hat eine Runde Tee gemacht, damit alle etwas in der Hand haben. Es hilft. Mit einer Tasse in der Hand kann man schlecht mit dem Finger auf jemanden zeigen.",
+  "Can sitzt auf der Bank im Ostsaal. Neben ihm sitzt Zeynep, mit verschränkten Armen, wie vor einem Elfmeter.",
+  "Aus Cans Bauchtasche schaut ein Stück Gummiband. Er legt die Hand darauf. Er lächelt. Es ist das schlechteste Lächeln, das du je gesehen hast."
+ ],
+ "abspann": [
+  "Ein Gespenst weniger. Und eine Tür, die jetzt wenigstens weiß, wem sie ihre Schramme verdankt.",
+  "Beides hat mit dem Schlag nichts zu tun. So ist das mit Geheimnissen. Man sucht eines und findet erst einmal alle anderen.",
+  "Am Kamin wartet Hana. Sie hat Ruß an der Nase und etwas auf dem Herzen."
+ ],
+ "personen": {
+  "can": "ost_bank",
+  "zeynep": "ost_tafel_ost",
+  "schneider": "hinter_theke_west",
+  "serkan": [
+   11.5,
+   10.5
+  ],
+  "enes": "hinter_theke_mitte",
+  "murat": "theke_ostende",
+  "selin": [
+   16.5,
+   15.5
+  ],
+  "olli": "west_bank_sued",
+  "kaan": "west_tafel_sued",
+  "ahmet": "am_rechten_buffet",
+  "meryem": "am_kamin",
+  "johanna": "ost_tafel_west",
+  "tim": "am_sicherungskasten",
+  "tugba": "an_der_wandtafel",
+  "fatma": [
+   13.5,
+   14.5
+  ],
+  "emine": [
+   13.5,
+   15.5
+  ],
+  "leyla": [
+   16.5,
+   12.5
+  ],
+  "dilara": [
+   13.5,
+   16.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "f_maske",
+   "titel": "Die Leuchtmaske",
+   "text": "Pappe, weiß bemalt, mit nachleuchtender Farbe. Zwei Löcher für die Augen, ein sehr trauriger Mund. Can hat sie am Freitag gebastelt. Kein Tropfen Wachs klebt daran.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_farbtopf",
+   "titel": "Ein Töpfchen Nachtleuchtfarbe",
+   "text": "Es steckt in Cans Jacke am Jackenständer. Der Deckel ist offen. Cans Jacke wird noch jahrelang leuchten, und die von Aylin auch.",
+   "art": "ding"
+  },
+  {
+   "id": "f_taktik",
+   "titel": "Zeyneps Taktikzettel",
+   "text": "Eine Serviette mit Kreisen, Kreuzen und Pfeilen. So zeichnet nur, wer eine Fußballmannschaft trainiert.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Spielzug: Gespenst",
+    "C wartet hinten im Strafraum, Licht aus",
+    "Z sichert am Bogen, pfeift, wenn der Hut kommt",
+    "Hut öffnet Tür, C: Buh!",
+    "Danach alle lachen"
+   ]
+  },
+  {
+   "id": "f_marek_gesicht",
+   "titel": "Was an Marek vorbeirannte",
+   "text": "Ein leuchtendes Gesicht flog an ihm vorbei, durch den Durchgang, Richtung Kaminsaal. Erst danach schepperte es an der Theke. Er ist sich sicher: Vor Schreck hat er da gerade eine Platte festgehalten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_schleifspur",
+   "titel": "Ein heller Streifen im Durchgang",
+   "text": "An der Wand hinter den Getränkekisten leuchtet ein Wischer, wenn man die Hand davorhält. Jemand mit frischer Farbe ist hier um die Ecke gerannt. Schnell.",
+   "art": "ding"
+  },
+  {
+   "id": "f_aufstellung",
+   "titel": "Wer stand wo im Kaminsaal",
+   "text": "Zeynep am Bogen, Wojtek an der Bogentür, Hana am Kamin, Sibel auf der Bank. Alle vier haben etwas an sich vorbeilaufen spüren. Das Gespenst kam von der Theke und lief in den Turm.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_can_wahr",
+   "titel": "Cans Geschichte",
+   "text": "Er wollte dich erschrecken. Es kam aber Herr Schneider. Der packte ihn an der Kapuze und rief: „Hab ich dich!“ Can riss sich los und rannte in den Turm. Geschlagen hat er niemanden.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_can_frei",
+   "titel": "Can war zu weit weg",
+   "text": "Beim Scheppern war das leuchtende Gesicht schon durch den Durchgang. Der Versuch hat es bestätigt: Zwanzig Sekunden reichen bis zum Turm. Can hat nicht zugeschlagen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_weich",
+   "titel": "Etwas Weiches an der Klappe",
+   "text": "Als Can an der Klappe vorbeirannte, stieß er mit jemandem zusammen. Die Person stand ganz still, trug etwas Schweres und roch nach Mandel. Sie sagte: „Entschuldigung.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_can_mehr",
+   "titel": "Nur das mit dem Gespenst",
+   "text": "Can sagt: „Das mit dem Gespenst war meine Idee. Nur das mit dem Gespenst.“ Dann wechselt er sehr schnell das Thema.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_handschuh",
+   "titel": "Der linke Arbeitshandschuh",
+   "text": "Er lag am Kamin. Größe elf, innen steht ein O. An den Fingern klebt nichts. Der rechte fehlt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_wachsdose",
+   "titel": "Eine Dose Möbelwachs, Eiche dunkel",
+   "text": "Sie lag in Wojteks Werkzeugtasche. Der Farbton passt genau zu dem Wachs in der Bogentür. Halb leer ist sie auch.",
+   "art": "ding"
+  },
+  {
+   "id": "f_rechenzettel",
+   "titel": "Wojteks Rechenzettel",
+   "text": "Kariertes Papier, sehr ordentliche Zahlen. Das Datum ist von heute, achtzehn Uhr zwanzig. Also von vor dem Unfall.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Bogentür, lichte Höhe: 204",
+    "Kiste mit Griffen: 206",
+    "Differenz: 2",
+    "Olli sagen: passt locker"
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile kann nicht stimmen?",
+    "loesung": [
+     3
+    ],
+    "text": "Die Kiste war höher als die Tür. Wojtek hat es gewusst, bevor sie losgingen.",
+    "gibt": [
+     "f_wojtek_schuld"
+    ]
+   }
+  },
+  {
+   "id": "f_wojtek_schuld",
+   "titel": "„Passt locker“",
+   "text": "Wojtek hat sich verrechnet und Olli in die Tür laufen lassen. Seitdem steht Olli allein für zweitausend Euro gerade.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_wojtek_wahr",
+   "titel": "Was Wojtek zugibt",
+   "text": "Er hat Olli gesagt, die Kiste passe durch. Danach gab er ihm das Wachs. Und als Herr Schneider brüllte, stand Wojtek hinter Olli und schwieg. Olli hat ihn nie verraten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_olli_satz",
+   "titel": "Acht Minuten vor zwölf",
+   "text": "Wojtek hatte sich an der Bogentür den Finger geklemmt. Olli sagte: „Ich hol dir Eis. Und dann red ich mit Schneider.“ Danach hat Wojtek ihn bis zum Licht nicht mehr gesehen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_beschlag",
+   "titel": "Der eiserne Beschlag",
+   "text": "Eine Weinranke aus Eisen, so lang wie ein Finger. Sie gehört an die Bogentür, unter den geschnitzten Vogel.",
+   "art": "ding",
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "jacken",
+   "ort": "am_jackenstaender",
+   "titel": "Der Jackenständer",
+   "text": [
+    "Zwanzig Jacken. Die dritte von links leuchtet, wenn man sich davorstellt. Sie ist violett und gehört Can."
+   ],
+   "handgriffe": [
+    {
+     "id": "tasche",
+     "text": "In die leuchtende Jacke sehen",
+     "zeilen": [
+      "Du greifst hinein und ziehst die Hand schnell wieder heraus. Jetzt hast du einen leuchtenden Daumen. Er wird dir heute noch nützen."
+     ],
+     "gibt": [
+      "f_farbtopf"
+     ]
+    },
+    {
+     "id": "schwarz",
+     "text": "Die schwarze Jacke daneben",
+     "zeilen": [
+      "Ahmets Jacke. In der Innentasche ist eine Beule, wo etwas Dickes steckte. Jetzt steckt dort nichts mehr."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank_nord",
+   "ort": "west_bank_nord",
+   "titel": "Die Bank unter den Lichtschächten",
+   "text": [
+    "Von hier sieht man durch den Bogen genau auf die Theke. Auf dem Stein liegen Krümel und eine zerknüllte Serviette. Jemand hat lange gewartet."
+   ],
+   "handgriffe": [
+    {
+     "id": "serviette",
+     "text": "Die Serviette glatt streichen",
+     "zeilen": [
+      "Kreise, Kreuze, Pfeile. Oben steht: Spielzug Gespenst. Darunter, sehr klein: Bitte vernichten."
+     ],
+     "gibt": [
+      "f_taktik"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kisten",
+   "ort": "bei_den_kisten",
+   "titel": "Die Getränkekisten im Durchgang",
+   "text": [
+    "Orangensaft, Wasser, Holunder. Eine Kiste steht schief, als wäre jemand dagegengelaufen."
+   ],
+   "handgriffe": [
+    {
+     "id": "schatten",
+     "text": "Die Hand vor die Wand halten",
+     "zeilen": [
+      "In deinem Schatten leuchtet ein Streifen auf, blassgrün, einen Meter lang. Dein Daumen leuchtet solidarisch mit."
+     ],
+     "gibt": [
+      "f_schleifspur"
+     ]
+    },
+    {
+     "id": "saft",
+     "text": "Die schiefe Kiste gerade rücken",
+     "zeilen": [
+      "Marek ruft von nebenan: „Danke!“ Du weißt nicht, wie er das gehört hat."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamin3",
+   "ort": "am_kamin",
+   "titel": "Die Kamin-Nische",
+   "text": [
+    "Die Asche ist noch lauwarm. Auf dem Sims liegt noch immer der einzelne Arbeitshandschuh."
+   ],
+   "handgriffe": [
+    {
+     "id": "handschuh",
+     "text": "Den Handschuh umdrehen",
+     "zeilen": [
+      "Er ist riesig. Du könntest darin übernachten. Innen steht mit Filzstift ein O."
+     ],
+     "gibt": [
+      "f_handschuh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bogentuer3",
+   "ort": "vor_bogentuer",
+   "titel": "Die Bogentür",
+   "text": [
+    "Der geschnitzte Vogel sieht beleidigt aus. Die Schramme sitzt ganz oben, knapp unter dem Türsturz. Wer dort anstößt, trägt etwas sehr Hohes."
+   ],
+   "handgriffe": [
+    {
+     "id": "messen",
+     "text": "Die Tür mit Wojteks Zollstock messen",
+     "zeilen": [
+      "Er lehnt noch neben dem Rahmen. Vom Boden bis zum Bogen sind es zweihundertvier Zentimeter. Du misst zweimal. Die Tür bleibt dabei."
+     ],
+     "gibt": [
+      "m_gemessen"
+     ]
+    },
+    {
+     "id": "beschlag3",
+     "text": "Hinter der Fußleiste suchen",
+     "zeilen": [
+      "Da liegt etwas aus Eisen. Oder lag es auf dem Fensterbrett? Jedenfalls hast du es jetzt in der Hand: eine kleine Ranke mit zwei Nagellöchern."
+     ],
+     "gibt": [
+      "f_beschlag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "werkzeug",
+   "ort": [
+    5.5,
+    16.5
+   ],
+   "titel": "Wojteks Werkzeugtasche",
+   "text": [
+    "Eine Tasche aus grauem Filz mit einem kleinen Zahlenschloss. Drei Ziffern. Auf dem Anhänger steht: „Code ist das Maß der Dinge.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss3",
+     "text": "Das Zahlenschloss öffnen",
+     "zeilen": [
+      "Klick. Darin liegen Wasserwaage, Bleistifte, eine Dose und ein gefalteter Zettel. Alles ist nach Größe sortiert."
+     ],
+     "gibt": [
+      "f_wachsdose",
+      "f_rechenzettel"
+     ],
+     "raetsel": "r_tasche"
+    }
+   ]
+  },
+  {
+   "id": "treppe",
+   "ort": "wendeltreppe_fuss",
+   "titel": "Der Fuß der Wendeltreppe",
+   "text": [
+    "Die Stufen drehen sich nach oben ins Dunkle. Irgendwo dort ist die Toilette. Am Geländer leuchtet ein Fingerabdruck."
+   ],
+   "handgriffe": [
+    {
+     "id": "hinauf",
+     "text": "Drei Stufen hinaufgehen",
+     "zeilen": [
+      "Es zieht. Im Fensterchen siehst du die Stadt, ganz klein und voller Lichter. Eines davon gehört zur Detektei. Marlies ist also noch wach."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ruestung3",
+   "ort": "an_der_ruestung",
+   "titel": "Die Ritterrüstung",
+   "text": [
+    "Du hältst deinen leuchtenden Daumen vor das Visier. Drinnen schimmert für einen Moment etwas Helles. Papier? Oder nur dein Daumen?"
+   ],
+   "handgriffe": [
+    {
+     "id": "visier3",
+     "text": "Das Visier öffnen",
+     "zeilen": [
+      "Es klemmt noch immer. Der Verschluss ist hinten am Hals, mit einem Riemen und einer sehr alten Schnalle. Dafür braucht man Ruhe und beide Hände. Heute Nacht hast du beides noch nicht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vorrat3",
+   "ort": "vorrat_mitte",
+   "titel": "Das Regal mit der Torte",
+   "text": [
+    "Die Torte wartet. Die kleine Figur mit dem Hut trägt noch immer ihre Augenbinde. Du verstehst sie besser als alle anderen."
+   ],
+   "handgriffe": [
+    {
+     "id": "ecke",
+     "text": "Dich in die dunkle Ecke stellen",
+     "zeilen": [
+      "Hier hat er gewartet, vier Minuten lang. Man hört alles: den Teekocher, die Schritte hinter der Theke, das eigene Herz."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wandtafel3",
+   "ort": [
+    25.5,
+    10.5
+   ],
+   "titel": "Die Wandtafel",
+   "text": [
+    "Tugba hat ein neues Blatt aufgehängt. Darauf steht: Neuer Plan. Darunter steht nichts."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "grundriss",
+   "ort": [
+    4.5,
+    9.5
+   ],
+   "titel": "Kreide auf dem Steinboden",
+   "text": [
+    "Du malst den Kaminsaal auf den Boden des Kaminsaals. Es fehlen nur noch die Leute."
+   ],
+   "wenn": [
+    "f_taktik",
+    "f_marek_gesicht"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen",
+     "text": "Die vier aufstellen",
+     "zeilen": [
+      "Vier Kreuze, vier Leute, ein Pfeil. Er kommt von der Theke und endet im Turm."
+     ],
+     "raetsel": "r_aufstellung"
+    }
+   ]
+  },
+  {
+   "id": "tuer_heilen",
+   "ort": [
+    2.5,
+    9.5
+   ],
+   "titel": "Verbandskasten für eine Tür",
+   "text": [
+    "Azra hat ein Fläschchen Leinöl aus ihrer Tasche geholt. Niemand fragt, warum jemand mit Leinöl auf ein Fest geht."
+   ],
+   "wenn": [
+    "f_beschlag",
+    "f_wojtek_wahr"
+   ],
+   "handgriffe": [
+    {
+     "id": "verarzten",
+     "text": "Die Tür gemeinsam verarzten",
+     "zeilen": [
+      "Olli hält die Lampe. Wojtek hält die Luft an. Am Ende ist noch ein feiner Strich zu sehen. „Den lassen wir“, sagt Azra. „Der gehört jetzt dazu.“"
+     ],
+     "raetsel": "r_beschlag"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Okay. Ich weiß, wie das aussieht. Es sieht grün aus."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_klo",
+     "frage": "Du hast gesagt, du warst auf der Toilette.",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "War ich auch! Oben im Turm! Frag Zeynep!"
+      }
+     ]
+    },
+    {
+     "id": "can_tasche",
+     "frage": "Zeigst du mir, was in deiner Tasche leuchtet?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Das ist, äh, mein Handy. Das hat so ein Nachtlicht. Sehr teuer. Sehr flach. Mit Gummiband."
+      }
+     ]
+    },
+    {
+     "id": "can_mehr",
+     "frage": "Ist das jetzt wirklich alles?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ja! Alles! Das mit dem Gespenst war meine Idee. Nur das mit dem Gespenst."
+      },
+      {
+       "wer": "ich",
+       "text": "Nur das?"
+      },
+      {
+       "wer": "can",
+       "text": "Der Tee ist gut, oder? Damir macht echt guten Tee."
+      }
+     ],
+     "gibt": [
+      "f_can_mehr"
+     ],
+     "wenn": [
+      "verhoer:v_can"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_farbtopf"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Das ist nicht meine Jacke. Doch, das ist meine Jacke. Leuchtet Aylins auch? Oh nein."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_eule"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Die Nachteulen? Das hat damit nichts zu tun. Das ist geheim. Also, nicht geheim geheim. Nur geheim."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_can_helm"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Der Helm? Ich hab ihm nur Hallo gesagt. Können wir über das Gespenst reden? Beim Gespenst kenn ich mich aus."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Leuchtet das? Nein? Dann war ich das nicht."
+    },
+    {
+     "wer": "can",
+     "text": "Ich sag erst mal gar nichts. Das kann ich nur sehr kurz, also beeil dich."
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Mein Mandant war auf dem Klo."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zeynep_mandant",
+     "frage": "Seit wann bist du seine Anwältin?",
+     "zeilen": [
+      {
+       "wer": "zeynep",
+       "text": "Seit der U zwölf. Er hat im Tor gestanden. Er hat keinen einzigen Ball gehalten, aber er ist bei jedem Spiel gekommen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_taktik"
+     ],
+     "zeilen": [
+      {
+       "wer": "zeynep",
+       "text": "Da steht doch: bitte vernichten!"
+      },
+      "Sie setzt sich hin. Zum ersten Mal heute sieht sie nicht aus wie jemand, der gleich eingewechselt wird.",
+      {
+       "wer": "zeynep",
+       "text": "Es sollte lustig sein. Du machst die Tür auf, er macht Buh, alle lachen. Ich stand am Bogen und sollte pfeifen. Dann ging das Licht aus, und dann ist er an mir vorbeigerannt. Ich hab nicht gepfiffen. Ich hab gar nichts gemacht."
+      }
+     ],
+     "gibt": [
+      "m_zeynep_weich"
+     ]
+    },
+    {
+     "fakt": [
+      "f_marek_gesicht"
+     ],
+     "zeilen": [
+      {
+       "wer": "zeynep",
+       "text": "Stimmt. Erst ist er an mir vorbei, dann hat es gescheppert. Das ist doch gut für ihn? Sag, dass das gut für ihn ist."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Kein Kommentar. Das sagen wir auch nach jeder Niederlage."
+    }
+   ]
+  },
+  {
+   "person": "murat",
+   "gruss": [
+    {
+     "wer": "murat",
+     "text": "Suppe ist in zehn Minuten fertig. Fragen gern vorher, dann habe ich die Hände frei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "murat_dunkel",
+     "frage": "Hast du im Dunkeln etwas gesehen?",
+     "zeilen": [
+      {
+       "wer": "murat",
+       "text": "Du lachst mich aus. Ein Gesicht. Es kam von der Theke, an mir vorbei, und weg durch den Durchgang. Ohne Körper. Mit traurigem Mund. Ich dachte, das ist mein Gewissen, wegen dem Parkplatz."
+      },
+      {
+       "wer": "ich",
+       "text": "War das vor dem Scheppern oder danach?"
+      },
+      {
+       "wer": "murat",
+       "text": "Davor. Ich hatte die Käseplatte im Arm und dachte: Wenn jetzt noch etwas kommt, lasse ich sie fallen. Dann kam das Scheppern. Und ich habe sie gehalten."
+      },
+      "Er ist immer noch stolz darauf."
+     ],
+     "gibt": [
+      "f_marek_gesicht"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "murat",
+     "text": "Das gehört nicht auf meine Rechnung."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Hast du es gefangen? Sag, dass du es gefangen hast."
+    }
+   ],
+   "themen": [
+    {
+     "id": "selin_gespenst",
+     "frage": "Wo warst du, als es dunkel war?",
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Auf der Bank, an der Westwand. Mit beiden Beinen oben. Und dann huscht dieses Gesicht vorbei. Es hat Entschuldigung gesagt! Ein höfliches Gespenst!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_maske"
+     ],
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Pappe. Ich habe wegen Pappe geschrien. Gib her. Ich will sie einmal aufsetzen. Nur kurz. Zur Rache."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Ist das echt oder ist das wieder Pappe?"
+    }
+   ]
+  },
+  {
+   "person": "meryem",
+   "gruss": [
+    {
+     "wer": "meryem",
+     "text": "Ich habe gefegt. Ich habe noch nie so gründlich gefegt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "meryem_wo",
+     "frage": "Warst du die ganze Zeit hier?",
+     "zeilen": [
+      {
+       "wer": "meryem",
+       "text": "Hier am Kamin, auf den Knien. Meine Hände sehen aus wie zwei Maulwürfe. Etwas ist hinter mir vorbeigerannt. Turnschuhe. Die quietschen auf Stein."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_handschuh"
+     ],
+     "zeilen": [
+      {
+       "wer": "meryem",
+       "text": "Der gehört Olli. Er hat sich um halb acht hier die Hände gewärmt. Am kalten Kamin. Ich habe nichts gesagt, er sah so zufrieden aus."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "meryem",
+     "text": "Das brennt nicht. Mehr weiß ich nicht darüber."
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "gruss": [
+    {
+     "wer": "olli",
+     "text": "Kann ich was tragen? Ich würde gern was tragen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "olli_tuer",
+     "frage": "Erzähl mir von der Bogentür.",
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "War ich. Hab nicht aufgepasst. Ich bin halt so breit."
+      },
+      {
+       "wer": "ich",
+       "text": "Die Schramme ist ganz oben. Nicht an der Seite."
+      },
+      "Er sieht kurz zu Wojtek hinüber. Dann wieder auf seine Schuhe.",
+      {
+       "wer": "olli",
+       "text": "War trotzdem ich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_handschuh"
+     ],
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Oh, den hab ich gesucht. Danke. Den anderen hab ich, glaub ich, in der Weste."
+      },
+      "Er klopft auf die Westentasche. Dann hört er auf zu klopfen und lächelt nicht mehr."
+     ]
+    },
+    {
+     "fakt": [
+      "f_rechenzettel"
+     ],
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Wo hast du das her? Leg das zurück. Bitte. Der hat nächste Woche eine wichtige Prüfung. Statik. Wenn das rauskommt, lachen die ihn aus."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Sieht schwer aus. Soll ich?"
+    }
+   ]
+  },
+  {
+   "person": "kaan",
+   "gruss": [
+    {
+     "wer": "kaan",
+     "text": "Weißt du, dass ein Gewölbe nur hält, weil jeder Stein fällt? Alle fallen gleichzeitig, und darum fällt keiner. Entschuldigung. Ich rede, wenn ich nicht reden will."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kaan_vorbei",
+     "frage": "Du standst an der Bogentür. Ist jemand vorbeigekommen?",
+     "zeilen": [
+      {
+       "wer": "kaan",
+       "text": "Ja. Im Dunkeln. Jemand hat sich an mir vorbeigedrückt, in den Turm. Schnell. Er hat ein bisschen geleuchtet, aber ich dachte, das ist der Schmerz."
+      }
+     ]
+    },
+    {
+     "id": "kaan_finger",
+     "frage": "Warum stehst du um Mitternacht an der kaputten Tür?",
+     "zeilen": [
+      {
+       "wer": "kaan",
+       "text": "Ich wollte, also, ich habe nur geschaut, ob man etwas sieht. Und dann ist sie zugefallen. Auf den Finger. Türen haben ein Gedächtnis."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_wachsdose"
+     ],
+     "zeilen": [
+      {
+       "wer": "kaan",
+       "text": "Eiche dunkel. Ja. Gut. Es war als Geste gemeint."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kaan",
+     "text": "Das ist nicht maßstabsgetreu."
+    }
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    {
+     "wer": "schneider",
+     "text": "Haben Sie das Gesicht?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_kopf",
+     "frage": "Fällt Ihnen inzwischen mehr ein?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Eine Kapuze. Ich hatte eine Kapuze in der Hand. Dann war sie weg, und meine Hand war leer. Und dann hatte ich wieder etwas in der Hand. Aber keine Kapuze mehr."
+      },
+      {
+       "wer": "ich",
+       "text": "Was war es?"
+      },
+      "Er macht eine Faust und öffnet sie wieder. Er sieht hinein, als läge es noch darin.",
+      {
+       "wer": "schneider",
+       "text": "Weiß ich nicht. Etwas, das man nicht loslässt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_maske"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Das ist es! Das ist das Gesicht! Aus Pappe! Ich habe mich vor Pappe erschrocken!"
+      },
+      {
+       "wer": "schneider",
+       "text": "Wer hat das gemacht? Die Farbe ist gut. Sehr gleichmäßig."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_rechenzettel"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Er hat es mir schon gesagt. Mit rotem Kopf, aber er hat es gesagt. Zwei Zentimeter. So etwas passiert auch Leuten mit Diplom."
+      }
+     ],
+     "wenn": [
+      "wahl:wojtek=selbst"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Was soll ich damit? Ich bin krank."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Er hat schon zweimal gefragt, ob jemand die Heizung herunterdreht. Er erholt sich."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Das heilt von allein."
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Wenn du noch einmal das Licht ausmachst, sag vorher Bescheid. Ich will das fotografieren."
+    }
+   ],
+   "themen": [
+    {
+     "id": "johanna_helfen",
+     "frage": "Kannst du für mich zählen? Ganz genau?",
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Ich zähle genauer als eine Kirchenuhr."
+      }
+     ],
+     "wenn": [
+      "f_can_wahr"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Dafür brauche ich ein Stativ."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Neuer Tee. Er heißt „Nach dem Schreck“. Das ist derselbe wie vorher, aber stärker."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_marzipan"
+     ],
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Can hat Marzipan am Ärmel. Ich sage es nur. Ich erkenne Marzipan auf drei Meter."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Nicht so laut, der Tee zieht."
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Licht läuft stabil. Ich habe der Sicherung einen Namen gegeben. Sie heißt Hoffnung."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Kann ich dir ein Verlängerungskabel anbieten? Nein? Verstehe ich."
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Ich mache einen neuen Plan. Drei Punkte. Mir fällt keiner ein."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_taktik"
+     ],
+     "zeilen": [
+      {
+       "wer": "tugba",
+       "text": "Das war ein eigener Programmpunkt?! Ohne Magnet?! Zeynep! Can!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Schreib es unter Punkt eins. Der ist noch frei."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "War es Can?"
+    },
+    "Sie fragt es sehr leise. Du kannst nicht sagen, ob sie hofft oder fürchtet, dass du Ja sagst."
+   ],
+   "themen": [
+    {
+     "id": "fatma_nein",
+     "frage": "Nein. Can war es nicht.",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Gut. Das ist gut. Er macht nur Quatsch. Er würde nie jemandem wehtun."
+      },
+      {
+       "wer": "ich",
+       "text": "Und du?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Ich zeichne nur."
+      }
+     ],
+     "wenn": [
+      "f_can_frei"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Zeigst du mir das morgen? Heute kann ich nicht mehr gut hinsehen."
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "gruss": [
+    {
+     "wer": "emine",
+     "text": "Kinder, die Unsinn machen, sehen einem in die Augen. Wer etwas Schlimmes getan hat, sieht auf seine Schuhe. Das ist meine Erfahrung mit der dritten Klasse."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Das klären wir nach der Pause."
+    }
+   ]
+  },
+  {
+   "person": "ahmet",
+   "gruss": [
+    {
+     "wer": "ahmet",
+     "text": "Es war Can? Mit einer Maske? Ha! Dann ist ja alles geklärt! Ist alles geklärt?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "ahmet_nein2",
+     "frage": "Leider nein. Er hat nicht zugeschlagen.",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Oh. Schade. Ich meine: gut für Can."
+      }
+     ],
+     "wenn": [
+      "f_can_frei"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Kann das bis nach der Suppe warten?"
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "In zehn Minuten Linsensuppe. Wer nicht isst, macht sich verdächtig."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Umrühren hilft."
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Die Maske? Pappe, Acryl, Freitag dieser Woche. Sammlerwert: ein Lächeln."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_beschlag"
+     ],
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "Gib mal. Handgeschmiedet, und die Löcher sind noch sauber. Das kann man wieder anbringen. Aber richtig, nicht mit Möbelwachs. Hol mich, wenn ihr so weit seid."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Hübsch. Ich würde es unter Glas legen."
+    },
+    "Sie sieht kurz zum Turm hinüber und runzelt die Stirn."
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_can",
+   "person": "can",
+   "titel": "Can und das Gespenst",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "can",
+       "text": "Verhör! Krass. Muss ich einen Anruf machen? Ach nein, geht ja nicht."
+      }
+     ],
+     "hilfe": "Er behauptet, er sei auf der Toilette gewesen. Seine Hand hat etwas anderes hinterlassen.",
+     "behauptungen": [
+      {
+       "text": "Um Mitternacht war ich auf dem Klo. Ich war nie im Vorratsraum.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Oben im Turm. Zwei Treppen hoch. Da hört man nichts. Und riechen tut es nach Zitrone."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Innen an der Vorratstür leuchtet eine linke Hand. Halt deine mal daneben."
+        },
+        {
+         "wer": "can",
+         "text": "Muss ich nicht. Ich weiß, wie groß die ist."
+        }
+       ],
+       "bricht": [
+        "f_leuchtspur",
+        "f_marzipan"
+       ]
+      },
+      {
+       "text": "Ich mag Herrn Schneider. Echt.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Wir machen zusammen den Adventsmarkt. Er hat zu meinem Plakat gesagt: Kann man lassen. Ich hab das eingerahmt!"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Das in meiner Tasche ist nur ein Spielzeug.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Es ist aus Pappe. Pappe hat noch nie jemandem wehgetan. Außer beim Schneiden."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "can",
+       "text": "Okay. Ich war drin. Ich wollte dich erschrecken. Buh und so. Nur dich! Mit Hut! Das wäre so gut gewesen!"
+      }
+     ],
+     "hilfe": "Er will niemanden mit hineinziehen. Aber es gibt einen Zettel mit einem Z darauf.",
+     "behauptungen": [
+      {
+       "text": "Das habe ich ganz allein geplant.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Total allein. Niemand wusste davon. Schon gar nicht Zeynep. Habe ich Zeynep gesagt? Ich meine niemand."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Spielzug Gespenst. Z sichert am Bogen. Bitte vernichten."
+        },
+        {
+         "wer": "can",
+         "text": "Zeynep! Du solltest ihn doch essen!"
+        }
+       ],
+       "bricht": [
+        "f_taktik"
+       ]
+      },
+      {
+       "text": "Dann ging das Licht aus, und ich dachte: perfekt.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Besser als geplant! Ich dachte, das ist von Tugba! Und dann geht die Tür auf, ich springe raus, ich mache Buh. Und dann war es nicht der Hut."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er hat mich an der Kapuze gepackt.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Hab ich dich! Hat er gerufen. Und er hat gelacht dabei. Kurz. Ich glaube, er fand es lustig, eine Sekunde lang."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "can",
+       "text": "Ich hab mich losgerissen und bin gerannt. Und jetzt denken alle, ich hab ihn umgehauen."
+      }
+     ],
+     "hilfe": "Die wichtigste Frage: Wo war er, als es schepperte? Jemand mit einer Käseplatte weiß es.",
+     "behauptungen": [
+      {
+       "text": "Ich kann nicht beweisen, dass ich da schon weg war.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Es war ja dunkel. Wer soll mich denn gesehen haben? Mich sieht doch keiner. Oh. Warte."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Doch. Du warst der Einzige, den man sehen konnte. Marek sah dich im Durchgang, und erst danach hat es gescheppert."
+        },
+        {
+         "wer": "can",
+         "text": "Die Maske hat mich gerettet? Die Maske hat mich gerettet!"
+        }
+       ],
+       "bricht": [
+        "f_marek_gesicht"
+       ]
+      },
+      {
+       "text": "An der Klappe bin ich in jemanden reingerannt.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Voll rein. Weich. Mit etwas Schwerem dabei. Und es hat nach Mandel gerochen. Die Person hat Entschuldigung gesagt. Dabei war ich es ja."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Danach hab ich mich im Turm versteckt.",
+       "mehr": [
+        {
+         "wer": "can",
+         "text": "Auf dem Klo! Das war also gar nicht gelogen! Nur zu früh gesagt!"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_taktik",
+    "f_marek_gesicht"
+   ],
+   "gibt": [
+    "f_can_wahr",
+    "f_maske",
+    "f_weich"
+   ],
+   "falsch": [
+    {
+     "wer": "can",
+     "text": "Das leuchtet mir nicht ein. Ha. Entschuldigung. Aber wirklich, das passt nicht."
+    },
+    {
+     "wer": "can",
+     "text": "Versteh ich nicht. Und ich verstehe sonst alles falsch, also ist das neu."
+    }
+   ],
+   "abbruch": [
+    "Can redet jetzt über Fußball. Zeynep redet über Can. Du wartest, bis beide Luft holen, und fängst von vorn an."
+   ],
+   "ende": [
+    "Can legt die Maske auf den Tisch. Sie sieht traurig zu ihm hoch.",
+    {
+     "wer": "can",
+     "text": "Ich wollte sofort zurück und gucken, wie es ihm geht. Aber ich hatte Angst. Und dann war Licht. Und alle standen da."
+    }
+   ]
+  },
+  {
+   "id": "v_wojtek",
+   "person": "kaan",
+   "titel": "Wojtek und die zwei Zentimeter",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "kaan",
+       "text": "Ich dachte, es geht um den Schlag. Es geht doch um den Schlag?"
+      }
+     ],
+     "hilfe": "Er sagt, das Wachs sei nicht von ihm. Du hast seine Tasche geöffnet.",
+     "behauptungen": [
+      {
+       "text": "Ein Unfall beim Tragen. So etwas passiert auf jeder Baustelle.",
+       "mehr": [
+        {
+         "wer": "kaan",
+         "text": "Man sagt dann Entschuldigung und ruft den Tischler."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Mit dem Möbelwachs habe ich nichts zu tun.",
+       "mehr": [
+        {
+         "wer": "kaan",
+         "text": "Vielleicht hatte Olli welches dabei. Leute haben Wachs dabei. Bestimmt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Eiche dunkel, halb leer, in deiner Tasche. Zwischen Wasserwaage und Bleistiften."
+        },
+        {
+         "wer": "kaan",
+         "text": "Nach Größe sortiert. Ja. Das bin ich."
+        }
+       ],
+       "bricht": [
+        "f_wachsdose"
+       ]
+      },
+      {
+       "text": "Olli hat gesagt, er war es. Das muss man doch respektieren.",
+       "mehr": [
+        {
+         "wer": "kaan",
+         "text": "Er hat es sofort gesagt. Bevor ich den Mund aufmachen konnte. Also, fast bevor."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "kaan",
+       "text": "Es ist eine Tür. Es sind zweitausend Euro. Und ich habe am Donnerstag Prüfung."
+      }
+     ],
+     "hilfe": "Auf einem karierten Zettel steht eine falsche Zeile.",
+     "behauptungen": [
+      {
+       "text": "Niemand konnte vorher wissen, dass die Kiste nicht passt.",
+       "mehr": [
+        {
+         "wer": "kaan",
+         "text": "Türen sind alt. Kisten sind neu. Da treffen zwei Welten aufeinander."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Zweihundertvier und zweihundertsechs. Du hast es ausgerechnet. Und dann hast du geschrieben: Passt locker."
+        },
+        {
+         "wer": "kaan",
+         "text": "Ich habe die Zahlen vertauscht. Im Kopf. Ich dachte, die Tür ist die größere. Und als es gekracht hat, wusste ich es sofort."
+        }
+       ],
+       "bricht": [
+        "f_wojtek_schuld",
+        "f_rechenzettel"
+       ]
+      },
+      {
+       "text": "Olli hat mich nie verraten.",
+       "mehr": [
+        {
+         "wer": "kaan",
+         "text": "Ich stand hinter ihm. Schneider brüllt, und Olli sagt: War ich. Und ich denke: Jetzt. Sag es jetzt. Und dann war jetzt vorbei."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und dann holt er mir auch noch Eis.",
+       "mehr": [
+        {
+         "wer": "kaan",
+         "text": "Acht Minuten vor zwölf. Mein Finger war in der Tür. Er sagt: Ich hol dir Eis. Und dann red ich mit Schneider. Dann ist er los. Ich habe ihn erst wieder gesehen, als das Licht an war."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_wachsdose",
+    "f_wojtek_schuld"
+   ],
+   "gibt": [
+    "f_wojtek_wahr",
+    "f_olli_satz"
+   ],
+   "falsch": [
+    {
+     "wer": "kaan",
+     "text": "Das trägt nicht. Rein statisch."
+    },
+    {
+     "wer": "kaan",
+     "text": "Hm. Nein. Miss noch mal nach."
+    }
+   ],
+   "abbruch": [
+    "Wojtek steht auf und misst die Tischplatte aus. Danach geht es ihm besser, und ihr beginnt von vorn."
+   ],
+   "ende": [
+    {
+     "wer": "kaan",
+     "text": "Zwei Zentimeter. Es sind nur zwei Zentimeter. Und ich lasse ihn dafür den ganzen Abend allein auf dieser Bank sitzen."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_tasche",
+   "art": "schloss",
+   "titel": "Das Maß der Dinge",
+   "text": [
+    "Drei Ziffern. Wojtek ist Architekt. Er würde nie seinen Geburtstag nehmen. Er würde etwas nehmen, das ihm heute den ganzen Tag verdorben hat."
+   ],
+   "hilfen": [
+    "Was hat Wojtek heute gemessen, und zwar zu spät?",
+    "Es ist die Höhe der Bogentür. Neben der Tür lehnt ein Zollstock.",
+    "Zwei, null, vier."
+   ],
+   "geloest": [
+    "Das Schloss springt auf. Auf der anderen Seite des Saals zuckt Wojtek zusammen."
+   ],
+   "loesung": "204"
+  },
+  {
+   "id": "r_aufstellung",
+   "art": "gitter",
+   "titel": "Die Aufstellung",
+   "text": [
+    "Vier Leute standen im Kaminsaal, als das Licht ausging. Wer stand wo?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_aufstellung"
+   ],
+   "links": [
+    "Zeynep",
+    "Wojtek",
+    "Hana",
+    "Sibel"
+   ],
+   "rechts": [
+    "Am Bogen zum Durchgang",
+    "An der Bogentür zum Turm",
+    "An der Kamin-Nische",
+    "Auf der Bank an der Westwand"
+   ],
+   "hinweise": [
+    "Zeynep hatte die Theke im Blick.",
+    "Hana hatte schwarze Hände und roch nach Asche.",
+    "Wojtek spürte, wie jemand an ihm vorbei in den Turm drängte.",
+    "Sibel weigerte sich zu stehen, solange das Gespenst nicht gefunden ist."
+   ]
+  },
+  {
+   "id": "r_beschlag",
+   "art": "reihe",
+   "titel": "Eine Tür wird verarztet",
+   "text": [
+    "Wojtek hat das richtige Werkzeug, Azra weiß, wie man es richtig macht. Bring die Schritte in die richtige Reihenfolge."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "m_tuer_heil"
+   ],
+   "teile": [
+    "Das falsche Wachs vorsichtig herauskratzen",
+    "Den Staub mit einem trockenen Pinsel entfernen",
+    "Die Schramme mit einem Tropfen Leinöl beruhigen",
+    "Den eisernen Beschlag anlegen",
+    "Zwei alte Nägel in die alten Löcher drücken"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_weich",
+    "f_zwei_leute"
+   ],
+   "zeilen": [
+    "Can stieß an der Klappe mit jemandem zusammen. Dort beginnt auch das Wachs. Die zweite Person stand also schon da, bevor Herr Schneider das zweite Mal rief. Sie hatte etwas Schweres bei sich. Und sie sagte Entschuldigung, obwohl sie gar nichts getan hatte. Noch nicht."
+   ],
+   "gibt": [
+    "m_zweite_person"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_gespenst",
+   "text": "Finde heraus, was Can um Mitternacht getan hat.",
+   "hilfen": [
+    "Rede mit Can und Zeynep im Ostsaal. Danach brauchst du Beweise.",
+    "Zeynep hat von der Bank unter den Lichtschächten aus aufgepasst. Sieh nach, was dort liegt. Marek hat im Dunkeln etwas gesehen.",
+    "Mit dem Taktikzettel und Mareks Aussage kannst du Can verhören."
+   ],
+   "fertig": [
+    "f_can_wahr"
+   ]
+  },
+  {
+   "id": "z_versuch",
+   "text": "Prüfe, ob Can die Wahrheit sagt.",
+   "hilfen": [
+    "Zeichne im Kaminsaal auf, wer wo stand. Die Kreide liegt bereit.",
+    "Bitte danach Joanna im Ostsaal, für dich zu zählen."
+   ],
+   "wenn": [
+    "f_can_wahr"
+   ],
+   "fertig": [
+    "f_can_frei"
+   ]
+  },
+  {
+   "id": "z_tuer",
+   "text": "Wer hat die Bogentür wirklich auf dem Gewissen?",
+   "hilfen": [
+    "Miss die Tür. Und sieh dir Wojteks Werkzeugtasche im Kaminsaal an.",
+    "Der Code der Tasche ist die Höhe der Tür. Prüfe danach im Notizbuch den Rechenzettel.",
+    "Auf dem Rechenzettel ist die letzte Zeile falsch. Danach kannst du Wojtek verhören."
+   ],
+   "fertig": [
+    "f_wojtek_wahr"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "versuch",
+   "zeilen": [
+    "Tim hat die Hand am Schalter. Can steht im Vorratsraum und trägt die Maske. Joanna steht an der Theke und hebt einen Finger.",
+    {
+     "wer": "johanna",
+     "text": "Eins. Zwei. Drei."
+    },
+    "Licht aus. Ein trauriges Gesicht fliegt durch die Dunkelheit. Es stolpert einmal, sagt „Aua“ und biegt in den Durchgang.",
+    {
+     "wer": "johanna",
+     "text": "Neun. Zehn. Elf."
+    },
+    "Aus dem Turm ruft Can: „Bin da!“ Joanna senkt den Finger.",
+    {
+     "wer": "johanna",
+     "text": "Vierzehn. Zum Scheppern hat er noch sechs Sekunden übrig. Und er war schon hinter der Bogentür."
+    },
+    "Zeynep klatscht einmal in die Hände. Dann wischt sie sich über die Augen und behauptet, das sei Staub."
+   ],
+   "wenn": [
+    "f_can_wahr",
+    "f_aufstellung",
+    "thema:johanna_helfen"
+   ],
+   "gibt": [
+    "f_can_frei"
+   ],
+   "titel": "Der Versuch"
+  },
+  {
+   "id": "wojtek",
+   "zeilen": [
+    "Wojtek hält den Rechenzettel in der Hand. Er sieht zu Olli hinüber, der allein auf seiner Bank sitzt. Dann sieht er dich an.",
+    {
+     "wer": "kaan",
+     "text": "Muss Herr Schneider das erfahren?"
+    }
+   ],
+   "wenn": [
+    "f_wojtek_wahr"
+   ],
+   "titel": "Zwei Zentimeter Mut",
+   "wahl": {
+    "frage": "Was sagst du ihm?",
+    "optionen": [
+     {
+      "id": "selbst",
+      "text": "„Ja. Aber nicht von mir. Von dir.“",
+      "zeilen": [
+       "Er geht. Zehn Schritte bis zum Durchgang, er zählt sie laut. Dann hörst du ihn reden, sehr schnell. Dann hörst du Herrn Schneider, sehr laut. Und dann hörst du lange nichts.",
+       "Als Wojtek zurückkommt, setzt er sich neben Olli auf die Bank. Die Bank knarrt. Olli rückt ein Stück, obwohl genug Platz ist."
+      ],
+      "gibt": [
+       "g_wojtek_selbst"
+      ]
+     },
+     {
+      "id": "morgen",
+      "text": "„Sag es zuerst Olli. Der Rest hat bis morgen Zeit.“",
+      "zeilen": [
+       "Wojtek setzt sich neben Olli. Du hörst nicht, was er sagt. Du siehst nur, wie Olli ihm mit einer riesigen Hand auf den Rücken klopft, bis Wojtek husten muss.",
+       {
+        "wer": "olli",
+        "text": "Hab ich doch gewusst. Seit der Tür. Alles gut."
+       }
+      ],
+      "gibt": [
+       "g_wojtek_spaeter"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hana",
+   "zeilen": [
+    "Hana zupft dich am Ärmel. Jetzt hast du auch Ruß dort. Sie sieht sich um, ob jemand zuhört.",
+    {
+     "wer": "meryem",
+     "text": "Ich wollte nichts sagen. Er ist so nett. Aber um zwölf nach zwölf, als alle bei Herrn Schneider standen, war Ahmet hier am Kamin. Er hat etwas in den Ascheneimer geworfen. Und dann hat er Asche darüber geschaufelt. Mit den Händen."
+    },
+    {
+     "wer": "ich",
+     "text": "Was war es?"
+    },
+    {
+     "wer": "meryem",
+     "text": "Papier. Es hat nicht gebrannt. Der Kamin war ja aus. Das war übrigens meine Schuld."
+    },
+    "Am anderen Ende des Saals teilt Ahmet Suppenteller aus. Er lacht sehr laut. Er sieht dabei die ganze Zeit zum Ascheneimer."
+   ],
+   "wenn": [
+    "f_can_frei",
+    "f_wojtek_wahr",
+    "ereignis:wojtek",
+    "m_zweite_person"
+   ],
+   "titel": "Etwas in der Asche"
+  }
+ ]
+}

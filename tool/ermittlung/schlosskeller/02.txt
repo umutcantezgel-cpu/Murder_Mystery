@@ -565,8 +565,8 @@ olli: Weiß ich nicht. Ich wünschte, ich wüsste was.
 kaan: Statisch gesehen steht der Keller noch. Das ist momentan das Einzige, was ich sicher weiß.
 = Structurally speaking, the cellar is still standing. At the moment that’s the only thing I know for sure.
 +thema hand
-# Was ist mit deinem Bein?
-= What happened to your leg?
+# Was ist mit deiner Hand?
+= What happened to your hand?
 kaan: Nichts! Tischkante. Architekten stoßen sich ständig. Wir denken immer, die Welt ist noch ein Plan.
 = Nothing! Edge of a table. Architects are always bumping into things. We keep thinking the world is still a drawing.
 +nichts

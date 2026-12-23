@@ -2,7 +2,8 @@
  "kapitel": [
   "geschichte_01",
   "schlosskeller_01",
-  "schlosskeller_02"
+  "schlosskeller_02",
+  "schlosskeller_03"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -43,6 +44,19 @@
   "f_zwei_leute": "schlosskeller_02",
   "f_schluessel_hier": "schlosskeller_02",
   "f_samt": "schlosskeller_02",
-  "f_kueche_luecke": "schlosskeller_02"
+  "f_kueche_luecke": "schlosskeller_02",
+  "f_maske": "schlosskeller_03",
+  "f_taktik": "schlosskeller_03",
+  "f_marek_gesicht": "schlosskeller_03",
+  "f_aufstellung": "schlosskeller_03",
+  "f_can_wahr": "schlosskeller_03",
+  "f_can_frei": "schlosskeller_03",
+  "f_weich": "schlosskeller_03",
+  "f_can_mehr": "schlosskeller_03",
+  "f_handschuh": "schlosskeller_03",
+  "f_rechenzettel": "schlosskeller_03",
+  "f_wojtek_schuld": "schlosskeller_03",
+  "f_wojtek_wahr": "schlosskeller_03",
+  "f_olli_satz": "schlosskeller_03"
  }
 }
