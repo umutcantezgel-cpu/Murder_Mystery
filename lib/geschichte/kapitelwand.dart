@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../ermittlung/bausteine.dart' show ZuKnopf;
+import '../ermittlung/rueckblick.dart' show zeigeRueckblick;
 import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
@@ -438,6 +439,16 @@ class _InDerHand extends StatelessWidget {
                         onLos();
                       },
                     ),
+                    if (bild.sterne != null) ...[
+                      const SizedBox(height: MMass.s12),
+                      MKnopf(
+                        text: l.ermittlung_rueck,
+                        icon: Icons.theaters_rounded,
+                        art: MKnopfArt.zweit,
+                        breit: true,
+                        onPressed: () => zeigeRueckblick(Navigator.of(context), bild.id),
+                      ),
+                    ],
                   ],
                 ),
               ),

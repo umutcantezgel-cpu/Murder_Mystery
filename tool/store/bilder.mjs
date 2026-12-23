@@ -37,7 +37,7 @@ const motive = [
   { id: 'gemeinsam', akte: 'nachtexpress', de: ['Ermittelt|zusammen', 'Zu zweit bis zu viert, jeder am eigenen Gerät'], en: ['Solve it|together', 'Two to four players, each on their own device'] },
   { id: 'scheibe', akte: 'abendfrieden', de: ['Knack|den Code', 'Schlösser, Geheimschriften, Rätsel zum Anfassen'], en: ['Crack|the code', 'Locks, ciphers and puzzles you can touch'] },
   { id: 'start', akte: 'blue_palm', de: ['{Akten} Akten.|Jede lösbar', 'Such dir einen Fall aus'], en: ['{Akten} cases.|All solvable', 'Pick your next case'] },
-  { id: 'anklage', akte: 'nachtexpress', de: ['Am Morgen|klagst du an', 'Liegst du richtig?'], en: ['At dawn|you accuse', 'Are you sure?'] },
+  { id: 'kartei', akte: 'ravensmoor', de: ['Vergiss|kein Wort', 'Alle Gespräche zum Nachlesen und Nachhören'], en: ['Miss|nothing', 'Reread and replay every conversation'] },
   { id: 'tagesfall', akte: 'siegel', de: ['Jeden Tag|ein neuer Fall', 'Drei Aussagen, eine kann nicht stimmen'], en: ['A new case|every day', 'Three statements, one can’t be true'] },
 ];
 // `kopf` ist der Anteil der Höhe für die Überschrift; das Gerät füllt den Rest und läuft unten aus dem Bild.

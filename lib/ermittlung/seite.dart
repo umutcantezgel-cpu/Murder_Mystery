@@ -117,12 +117,6 @@ class _LadenState extends State<_Laden> {
   }();
 
   /// Bilder, Farben und Titelschrift: Ein Kapitel auf einer eigenen Karte (Paris, Tauwetter) gehört weiter zu seiner Akte.
-  static String _stil(Kapitel k) {
-    if (AkteStil.fuer(k.akte).id == k.akte) return k.akte;
-    final reihe = k.id.substring(0, k.id.lastIndexOf('_'));
-    return reihe == 'geschichte' ? 'haelfte' : reihe;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -131,7 +125,7 @@ class _LadenState extends State<_Laden> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AkteThema(akte: _stil(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
+          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
           null => MRahmen(
             aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
             child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
@@ -276,7 +270,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _oeffne(() => RueckblickFenster(
           titel: _k.titel,
           bilder: bilder,
-          kulisse: _LadenState._stil(_k),
+          kulisse: kulisseZu(_k),
           ziel: _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull?.text,
           ich: _ich,
           onFertig: danach,
@@ -504,7 +498,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       _oeffne(() => EndeFenster(
             stand: _stand,
             leute: [for (final p in leute) ?_sprecher(p)],
-            kulisse: _LadenState._stil(_k),
+            kulisse: kulisseZu(_k),
             bild: 1 + _k.nr % 4,
             folgt: folgt,
             abzeichen: _verliehen.toList(),

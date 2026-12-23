@@ -65,11 +65,7 @@ abstract final class Kartei {
       final daten = await (orte[k.akte] ??= Ermittlungen.ort(k.akte));
       final stand = m.ermittlungFertig(id) != null ? null : ((m.ermittlungsStand(id)?['merkmale'] as List?) ?? const []).cast<String>().toSet();
       final mit = stand == null ? m.protokoll(id) : mitschrift(k, stand.contains);
-      Sprecher? sprecher(String wer) {
-        if (k.neue.where((n) => n.id == wer).firstOrNull case final n?) return sprecherAus(n);
-        final s = daten.szenario.suspectById[daten.npcKennung[wer] ?? wer];
-        return s == null ? null : (name: s.name.resolve(), rolle: s.role.resolve(), look: s.look);
-      }
+      Sprecher? sprecher(String wer) => sprecherIn(k, daten, wer);
 
       for (final p in {for (final g in k.gespraeche) g.person}) {
         if ((person != null && p != person) || !(mit?.contains('@$p') ?? true)) continue;
@@ -392,7 +388,7 @@ class _KarteiAuszugState extends State<KarteiAuszug> {
     );
     final blaetter = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final (i, p) in widget.karte.protokolle.indexed) _blatt(i, p)]);
     return Material(
-      color: f.grund.withValues(alpha: 0.92),
+      color: f.grund.withValues(alpha: 0.98),
       child: MFokusFang(
       onZurueck: widget.onZu,
       child: LayoutBuilder(
