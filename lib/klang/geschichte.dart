@@ -77,10 +77,14 @@ String _verhoer(String? akte) => switch (akte) {
 };
 
 /// Verhöre mit eigener Musik, auf Handys mit der ihrer Akte: Marcy Ellison steht
-/// im Treppenhaus, und ihre Sendung steht mit da.
-const Map<String, String> kapitelVerhoer = {'geschichte_04': 'verhoer_treppe'};
+/// im Treppenhaus, und ihre Sendung steht mit da. Herr Nachtweih kann nicht
+/// lügen, und vierzig Uhren hören zu.
+const Map<String, String> kapitelVerhoer = {'geschichte_04': 'verhoer_treppe', 'geschichte_05': 'verhoer_museum'};
 
-/// Handys haben die vierten Stücke und [kapitelVerhoer] nicht dabei (`musikNurGross`).
+/// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
+const Map<String, String> ortMusik = {'museum': 'museum'};
+
+/// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
 /// Kapitel, in denen es anders klingt als sonst in ihrer Akte: Zuerst wird
@@ -173,6 +177,7 @@ const Map<String, String> schauplatz = {
   'gefaengnis_heute': 'atmo_gefaengnis',
   'gefaengnis_kairo': 'atmo_kairo',
   'garten_winter': 'atmo_schnee',
+  'museum': 'atmo_museum',
 };
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
@@ -186,6 +191,7 @@ const Map<String, String> schauplatz = {
 Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende}) {
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
   final genau = wende ?? kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
+  final hier = _handy ? null : ortMusik[akte];
   if (!akteKlang.containsKey(akte) && akteKlang.containsKey(reihe)) akte = reihe;
   final eigen = akteKlang[akte];
   final ort = genau ?? eigen?.atmosphaere ?? 'atmo_buero', gilt = genau != null;
@@ -193,7 +199,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
   return switch (s) {
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
-        ? Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['detektei_abend', 'detektei_spur'])
+        ? Klangbild(musik: hier ?? 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['detektei_abend', hier ?? 'detektei_spur', if (hier != null) 'detektei_spur'])
         : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
@@ -268,7 +274,7 @@ abstract final class Kapitelton {
 /// Regungen, die zur Figur passen. Wer hier fehlt, bekommt eine zugeteilt.
 const Map<String, String> regungen = {
   // Geschichte
-  'sommerfeld': 'regung_glas', 'marlies': 'regung_ring',
+  'sommerfeld': 'regung_glas', 'marlies': 'regung_ring', 'nachtweih': 'regung_stoff',
   // Schlosskeller
   'tim': 'regung_finger', 'can': 'regung_fuss', 'kaan': 'regung_stuhl', 'ahmet': 'regung_glas', 'dilara': 'regung_stoff', 'olli': 'regung_finger', 'emine': 'regung_glas', 'fatma': 'regung_ring', 'ebert': 'regung_stoff',
   // Gewölbe

@@ -14,6 +14,8 @@ import 'szenen.dart' show grammophonSeite;
 final Map<String, Bus Function()> klangQuellen = {
   'quelle_kamin': quelleKamin,
   'quelle_standuhr': quelleStanduhr,
+  'quelle_uhren': quelleUhren,
+  'quelle_nachtradio': quelleNachtradio,
   'quelle_fernseher': quelleFernseher,
   'quelle_neon': quelleNeon,
   'quelle_kuehlung': quelleKuehlung,
@@ -122,6 +124,58 @@ Bus quelleStanduhr() {
     b.mische(q, _n(s + um));
   }
   return b..pegele(-29, decke: 0.8);
+}
+
+/// Der Saal der vierzig Uhren: erst hört man eine, dann alle und nach einer
+/// Weile keine mehr. Standuhren gehen im Sekundentakt, Wanduhren doppelt so
+/// schnell, Taschenuhren fünfmal, und jede sitzt ein wenig anders im Takt.
+Bus quelleUhren() {
+  const dauer = 20.0;
+  final n = _n(dauer), z = KlangZufall(5115), b = Bus(n);
+  // (wie viele, Schläge je Sekunde, tiefste und höchste Stimme, Lautstärke)
+  for (final (zahl, takt, tief, hoch, laut) in const [(7, 1.0, 250.0, 420.0, 0.8), (5, 0.8, 200.0, 300.0, 0.7), (12, 2.0, 480.0, 900.0, 0.24), (8, 2.5, 700.0, 1200.0, 0.14), (8, 5.0, 1300.0, 2100.0, 0.05)]) {
+    for (var u = 0; u < zahl; u++) {
+      final f = tief * math.pow(hoch / tief, z.naechste()).toDouble(), ab = z.naechste(), hinkt = 0.05 * z.naechste() / takt, g = laut * (0.45 + 0.55 * z.naechste());
+      final schlaege = (dauer * takt).round();
+      final tick = uhrtick(f, 0.3, 0.7, z), tack = uhrtick(f * 0.84, 0.3, 0.6, z);
+      for (var i = 0; i < schlaege; i++) {
+        b.mische(i.isEven ? tick : tack, _n((ab + i) / takt + (i.isOdd ? hinkt : 0)), g: g);
+      }
+    }
+  }
+  return b..pegele(-29, decke: 0.8);
+}
+
+/// Das Radio in der Wächterstube, sehr leise gestellt: Marcys Walzer aus einem
+/// kleinen Lautsprecher, dazwischen das Rauschen der Nacht.
+Bus quelleNachtradio() {
+  const dauer = 24.0;
+  final n = _n(dauer), z = KlangZufall(5117), b = Bus(n);
+  // Sechzehn Takte zu anderthalb Sekunden, d-Moll.
+  const bass = [146.8, 116.5, 98.0, 110.0], akkord = [(220.0, 293.7, 349.2), (233.1, 293.7, 349.2), (233.1, 293.7, 392.0), (220.0, 277.2, 392.0)];
+  const lied = [
+    (0, 587.3, 1.0), (1, 698.5, 0.5), (2, 880.0, 1.2), (4, 932.3, 0.5), (5, 784.0, 0.6), (6, 659.3, 1.4), (9, 587.3, 1.4),
+    (12, 587.3, 0.5), (13, 698.5, 0.5), (14, 1108.7, 1.0), (16, 880.0, 0.9), (18, 784.0, 0.5), (19, 659.3, 0.5), (21, 587.3, 1.6),
+    (24, 880.0, 0.9), (26, 784.0, 0.5), (27, 698.5, 0.9), (29, 587.3, 0.5), (30, 932.3, 0.9), (32, 880.0, 0.5), (33, 784.0, 0.9), (35, 587.3, 0.5),
+    (36, 1108.7, 0.9), (38, 932.3, 0.5), (39, 784.0, 0.5), (40, 659.3, 0.5), (42, 587.3, 2.2),
+  ];
+  for (var t = 0; t < 16; t++) {
+    final a = t % 4, um = t * 1.5;
+    b.mische(kontrabass(bass[a], 0.5, 0.5, z), _n(um), g: 0.5);
+    for (final s in const [0.5, 1.0]) {
+      final (x, y, w) = akkord[a];
+      for (final f in [x, y, w]) {
+        b.mische(epiano(f, 0.3, 0.34, z), _n(um + s), g: 0.2);
+      }
+    }
+  }
+  for (final (s, f, d) in lied) {
+    b.mische(vibraphon(f, d, 0.5, z), _n(s * 0.5), g: 0.42);
+  }
+  // Durch zehn Zentimeter Pappe.
+  b.filtere([() => Filter.hoch(330), () => Filter.hoch(260), () => Filter.tief(3100), () => Filter.glocke(1250, 5, q: 1.1)]);
+  _bett(b, z, [() => Filter.hoch(900), () => Filter.tief(3600)], (i) => 0.035 + 0.02 * math.sin(zweiPi * 3 * i / n));
+  return b..pegele(-30, decke: 0.8);
 }
 
 /// Der Fernseher läuft für sich: Eine Stimme erzählt, was niemand versteht,

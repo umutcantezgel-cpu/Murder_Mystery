@@ -102,6 +102,9 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_schaufel': (_schaufel, -26),
   'szene_summt': (_summt, -26),
   'szene_hupehoeflich': (_hupehoeflich, -26),
+  'szene_uhrenchor': (_uhrenchor, -21),
+  'szene_kirche': (_kirche, -25),
+  'szene_stechuhr': (_stechuhr, -23),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -1846,4 +1849,90 @@ Bus _hupehoeflich(KlangZufall z) {
     p[_n(0.04) + i] = h * hals.schritt(math.atan(2.2 * (s1.saege(415) + 0.8 * s2.saege(494))));
   }
   return _raum(p, raum: Raum.neu(0.9, vor: 0.04, dumpf: 0.6, samen: 1011), hall: 0.26, nach: 0.9);
+}
+
+/// Vierzig Uhren schlagen auf die Sekunde genau zusammen: Gongs aus Draht,
+/// Schalen aus Messing, eine Spieluhr und ein Kuckuck, der keine Pause lässt.
+/// Vier Schläge, danach schwirrt der ganze Saal.
+Bus _uhrenchor(KlangZufall z) {
+  final b = Bus(_n(7.4), ring: false);
+  void stelle(Float64List p, double ab, double g, double lage) {
+    final q = Probe.mono(p);
+    kanten(q, ein: 0.0005, aus: 0.05);
+    b.mische(q, _n(ab), g: g, lage: lage);
+  }
+
+  // Jede Uhr hat ihren Ton, ihren Platz und ihre winzige Ungenauigkeit.
+  const gongs = [147.0, 165.0, 175.0, 196.0, 220.0, 233.0, 262.0, 294.0, 330.0, 349.0, 392.0, 440.0];
+  const schalen = [784.0, 932.0, 1047.0, 1175.0, 1319.0, 1397.0, 1568.0, 1760.0, 1865.0, 2093.0];
+  for (var schlag = 0; schlag < 4; schlag++) {
+    final um = 0.03 + schlag * 1.15;
+    for (final (i, f) in gongs.indexed) {
+      final p = Float64List(_n(2.8)), ab = 0.012 * z.naechste();
+      _stoss(p, z, ab, 0.10, 0.006, Filter.tief(900));
+      // Gongdraht: Der tiefste Ton ist kaum da, die Obertöne liegen schief.
+      _moden(p, z, ab, 0.15, [(f, 0.5, 2.6), (f * 2.02, 1, 2.0), (f * 3.05, 0.55, 1.3), (f * 4.9, 0.3, 0.7), (f * 7.1, 0.14, 0.4)]);
+      stelle(p, um, 0.5 + 0.2 * z.naechste(), -0.8 + 1.6 * i / (gongs.length - 1));
+    }
+    for (final (i, f) in schalen.indexed) {
+      final p = Float64List(_n(1.5)), ab = 0.016 * z.naechste();
+      _stoss(p, z, ab, 0.08, 0.001, Filter.hoch(4000));
+      _moden(p, z, ab, 0.075, [(f, 1, 1.2), (f * 2.76, 0.5, 0.5), (f * 5.4, 0.2, 0.2)]);
+      stelle(p, um, 0.34 + 0.2 * z.naechste(), 0.8 - 1.6 * i / (schalen.length - 1));
+    }
+  }
+  // Der Kuckuck, einmal je zwei Schläge, etwas weiter hinten.
+  final k = Float64List(_n(4.6));
+  for (final ab in const [0.05, 2.35]) {
+    for (final (um, dauer, f) in const [(0.0, 0.26, 659.0), (0.42, 0.44, 554.0)]) {
+      var ph = 0.0;
+      for (var i = 0; i < _n(dauer); i++) {
+        final s = i / musikRate, h = weich(s / 0.022) * weich((dauer - s) / 0.05);
+        ph += zweiPi * f * (1 - 0.018 * math.exp(-s / 0.018)) / musikRate;
+        k[_n(ab + um) + i] += 0.26 * h * (math.sin(ph) + 0.1 * math.sin(3 * ph));
+      }
+    }
+  }
+  stelle(k, 0, 0.55, 0.35);
+  b.addiere(Raum.saal().hall(b), 0.34);
+  return b..blende(ein: 0.001, aus: 2.6);
+}
+
+/// Die Kirche schlägt, und es hat den ganzen Tag geschneit: drei Schläge ohne
+/// Glanz, der Rest bleibt in der Watte.
+Bus _kirche(KlangZufall z) {
+  final p = Float64List(_n(5.6));
+  for (final (i, ab) in const [0.05, 1.45, 2.85].indexed) {
+    _stoss(p, z, ab, 0.22, 0.007, Filter.tief(500));
+    for (final (r, a, t) in const [(0.5, 0.6, 3.4), (1.0, 0.8, 2.6), (1.19, 0.7, 2.0), (1.5, 0.24, 1.3), (2.0, 0.6, 1.3), (2.52, 0.14, 0.7), (3.0, 0.16, 0.6)]) {
+      mode(p, 262 * r, 0.24 * a * (1 - 0.12 * i), t, phase: 6.28 * z.naechste(), ab: _n(ab));
+    }
+  }
+  final watte = Filter.tief(950, q: 0.5);
+  for (var i = 0; i < p.length; i++) {
+    p[i] = watte.schritt(p[i]) * weich((p.length - i) / _n(2.0));
+  }
+  return _raum(p, raum: Raum.neu(1.3, vor: 0.03, dumpf: 0.9, samen: 961), hall: 0.35, nach: 0.7);
+}
+
+/// Die Wächteruhr am Riemen: Schlüssel hinein, halbe Drehung, und innen druckt
+/// ein Rad seine Zahl. Danach zieht das Werk den Streifen weiter.
+Bus _stechuhr(KlangZufall z) {
+  final p = Float64List(_n(1.55));
+  // Der kleine Schlüssel hängt an der Kette.
+  for (final ab in const [0.02, 0.07, 0.15]) {
+    _moden(p, z, ab, 0.05, const [(3900, 1, 0.09), (6100, 0.6, 0.06), (7700, 0.3, 0.04)]);
+  }
+  _stoss(p, z, 0.26, 0.34, 0.003, Filter.band(2300, q: 1.1));
+  _moden(p, z, 0.26, 0.12, const [(520, 1, 0.06), (1340, 0.7, 0.05), (2900, 0.4, 0.03)]);
+  for (var i = 0; i < 5; i++) {
+    _stoss(p, z, 0.42 + i * 0.045, 0.12 + 0.03 * i, 0.0018, Filter.band(3300, q: 1.4));
+  }
+  // Der Druck: satt, mit Leder und Messing darum.
+  _stoss(p, z, 0.70, 0.8, 0.006, Filter.tief(1200));
+  _moden(p, z, 0.70, 0.36, const [(148, 1, 0.14), (310, 0.8, 0.11), (690, 0.5, 0.08), (1730, 0.3, 0.12), (2480, 0.2, 0.16)]);
+  for (var i = 0; i < 9; i++) {
+    _stoss(p, z, 0.92 + i * 0.05 + 0.004 * z.naechste(), 0.10 * (1 - i / 14), 0.0014, Filter.band(4300, q: 1.6));
+  }
+  return _raum(p, raum: Raum.zimmer(), hall: 0.18, nach: 0.4);
 }

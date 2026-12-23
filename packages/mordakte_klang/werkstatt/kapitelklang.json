@@ -424,5 +424,28 @@
   {"de": "Sie stempelt jedes Ding einzeln, sogar die Suppe.", "en": "She stamps every item separately, even the soup.", "klang": "stempel", "laut": 0.7, "halt": 600},
   {"de": "Die Münze fällt in die Büchse.", "en": "The coin drops into the tin.", "klang": "szene_muenze", "laut": 0.9, "halt": 1200},
   {"de": "Dann knackt es im Lautsprecher,", "en": "Then the loudspeaker crackles,", "klang": "szene_funk", "laut": 0.6, "halt": 1900}
+ ],
+ "geschichte_05": [
+  {"de": "Es macht plopp.", "en": "It goes pop.", "klang": "szene_plopp", "laut": 0.8, "halt": 700},
+  {"de": "Danach ist es so still, dass die Stille ein Geräusch macht.", "en": "Afterwards it is so quiet that the quiet makes a noise.", "klang": "stille", "laut": 0, "halt": 1500},
+  {"de": "Zwölf Schläge, dumpf vom Schnee.", "en": "Twelve strokes, muffled by the snow.", "klang": "szene_kirche", "laut": 0.8, "halt": 4300},
+  {"de": "Vierzig Gongs, Glocken und ein Kuckuck, auf die Sekunde genau zusammen.", "en": "Forty gongs, bells and one cuckoo, together to the very second.", "klang": "szene_uhrenchor", "laut": 1, "halt": 6400},
+  {"de": "und er drückt dir einen Schlüssel in die Hand.", "en": "and presses a key into your hand.", "klang": "szene_schluessel", "laut": 0.6, "halt": 900},
+  {"de": "Die Kirche schlägt drei.", "en": "The church strikes three.", "klang": "szene_kirche", "laut": 0.7, "halt": 4600},
+  {"de": "Fünf Sekunden später schlagen die Uhren.", "en": "Five seconds later the clocks strike.", "klang": "szene_uhrenchor", "laut": 0.7, "halt": 4200},
+  {"de": "Er setzt den Stempel darunter.", "en": "He puts the stamp underneath.", "klang": "stempel", "laut": 0.8, "halt": 700},
+  {"de": "Herr Nachtweih geht zur Wand und macht einen Haken.", "en": "goes to the wall and ticks a mark.", "klang": "stift", "laut": 0.7, "halt": 900},
+  {"de": "Jede bekommt fünf Sekunden zurück.", "en": "Each one is given back five seconds.", "klang": "ticken", "laut": 0.5, "halt": 1200},
+  {"de": "nicht vorher und nicht danach, schlagen vierzig Uhren mit.", "en": "not before and not after, forty clocks strike with it.", "klang": "szene_uhrenchor", "laut": 1, "halt": 7000},
+  {"de": "Die Heizung knackt um elf.", "en": "The heating creaks at eleven.", "klang": "fern_heizung", "laut": 0.7, "halt": 1100},
+  {"de": "Ein Wecker tickt ihm zu Hilfe,", "en": "An alarm clock ticks to help him out,", "klang": "ticken", "laut": 0.6, "halt": 1100},
+  {"de": "Herr Nachtweih setzt sich.", "en": "Nachtweih sits down.", "klang": "regung_stuhl", "laut": 0.7, "halt": 900},
+  {"de": "Es hat geklopft, um elf.", "en": "There was a knock, at eleven.", "klang": "klopfen", "laut": 0.6, "halt": 1100},
+  {"de": "tippt eine Nummer ein.", "en": "and key in a number.", "klang": "szene_klick", "laut": 0.6, "halt": 500},
+  {"de": "drückt sie eine Zahl auf den Streifen.", "en": "it presses a number onto the tape.", "klang": "szene_stechuhr", "laut": 0.9, "halt": 1700},
+  {"de": "Du blätterst um.", "en": "You turn the page.", "klang": "blatt", "laut": 0.6, "halt": 700},
+  {"de": "Du blätterst zurück.", "en": "You turn back.", "klang": "blatt", "laut": 0.6, "halt": 700},
+  {"de": "Sie klemmt nicht.", "en": "It doesn’t stick.", "klang": "schublade", "laut": 0.7, "halt": 900},
+  {"de": "wie jemand seine Tasse abstellt.", "en": "somebody putting down their mug.", "klang": "regung_geschirr", "laut": 0.7, "halt": 800}
  ]
 }

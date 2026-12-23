@@ -81,6 +81,9 @@ void main() {
     // Ohne Kapitel, etwa im Finale: das Büro der großen Geschichte, aber derselbe Ort.
     final f = kapitelKlang('gefaengnis', Kapitelszene.erkunden, kapitel: 'geschichte_09');
     expect((f.musik, f.atmosphaere), ('detektei', 'atmo_gefaengnis'));
+    // Das Museum hat eigene Musik und ein eigenes Verhör. Handys (so zählt der Test) nehmen die der Detektei.
+    final m = kapitelKlang('museum', Kapitelszene.erkunden, kapitel: 'geschichte_05');
+    expect((m.musik, m.atmosphaere, m.ortGilt), ('detektei', 'atmo_museum', true));
   });
 
   test('Jede Figur verrät sich mit ihrem eigenen Geräusch, und das Herz schlägt erst, wenn es eng wird', () {

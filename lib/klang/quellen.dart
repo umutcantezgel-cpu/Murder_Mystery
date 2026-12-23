@@ -60,7 +60,13 @@ class Klangquellen {
 
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
-  static const raeume = {'generatorzelt': 'quelle_generator', 'funkzelt': 'quelle_funk'};
+  static const raeume = {
+    'generatorzelt': 'quelle_generator',
+    'funkzelt': 'quelle_funk',
+    // Das Museum am Markt: der Saal der vierzig Uhren, und beim Wächter läuft das Radio.
+    'uhren': 'quelle_uhren',
+    'wache': 'quelle_nachtradio',
+  };
 
   /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
   /// steht still. In den Kapiteln fällt der Motor aus, und jemand legt eine
@@ -87,6 +93,8 @@ class Klangquellen {
     'cellar': 'atmo_keller',
     'speisekammer': 'atmo_keller',
     'kamin_gewoelbe': 'atmo_keller',
+    'depot': 'atmo_depot',
+    'lieferhof': 'atmo_schnee',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.

@@ -38,6 +38,8 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_gartenfest': atmoGartenfest,
   'atmo_gartennacht': atmoGartennacht,
   'atmo_gartenfrueh': atmoGartenfrueh,
+  'atmo_museum': atmoMuseum,
+  'atmo_depot': atmoDepot,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.
@@ -855,4 +857,85 @@ Bus atmoBuero() {
   b.addiere(h, 1.2);
   b.addiere(Raum.zimmer().hall(innen), 0.5);
   return _fertig(b, -29);
+}
+
+/// Das Museum um Mitternacht: hohe Säle, Schnee vor den Fenstern, und die
+/// Heizung knackt. Von irgendwo kommt das Ticken, immer aus dem anderen Saal.
+Bus atmoMuseum() {
+  final n = _n(40), z = KlangZufall(1431);
+  final zug = RingKurve(z, n, 7);
+  // Raumton: Man hört, wie hoch die Decke ist.
+  final b = _bett(n, z, [() => Filter.tief(260), () => Filter.hoch(48), () => Filter.glocke(92, 4, q: 1.6)], gleich: 0.4, huelle: (i) => 0.26 + 0.05 * zug.bei(i));
+  b.addiere(_bett(n, z, [() => Filter.band(900, q: 0.7), () => Filter.tief(2400)], gleich: 0.15, huelle: (i) => 0.035 + 0.05 * math.pow(zug.bei(i + n ~/ 3), 2)));
+  final nass = Bus(n);
+  // Drei der großen Uhren, durch zwei offene Türen.
+  for (final (f, takt, ab, lage, g) in const [(300.0, 1.0, 0.0, 0.35, 0.20), (238.0, 0.8, 0.31, 0.6, 0.15), (520.0, 2.0, 0.17, 0.1, 0.05)]) {
+    final tick = uhrtick(f, 0.3, 0.7, z), tack = uhrtick(f * 0.84, 0.3, 0.6, z);
+    for (var i = 0; i < (40 * takt).round(); i++) {
+      nass.mische(i.isEven ? tick : tack, _n((ab + i) / takt), g: g, lage: lage);
+    }
+  }
+  // Der Heizkörper knackt, erst dicht, dann weiter auseinander: Er kühlt ab.
+  for (final (ab, zahl, lage) in const [(6.2, 5, -0.6), (24.8, 4, -0.45)]) {
+    var t = ab;
+    for (var i = 0; i < zahl; i++) {
+      final p = Float64List(_n(0.3)), f = 620 + 240 * z.naechste();
+      mode(p, f, 0.3, 0.09);
+      mode(p, f * 2.7, 0.16, 0.05);
+      mode(p, f * 4.6, 0.07, 0.03);
+      final q = Probe.mono(p);
+      kanten(q, ein: 0.0004, aus: 0.05);
+      nass.mische(q, _n(t), g: 0.34 * (0.6 + 0.4 * z.naechste()), lage: lage);
+      t += 0.22 + 0.34 * i + 0.2 * z.naechste();
+    }
+  }
+  nass.mische(_knarren(z, 1.1, 230), _n(15.3), g: 0.07, lage: -0.2);
+  nass.mische(_knarren(z, 0.8, 280), _n(34.4), g: 0.06, lage: 0.5);
+  nass.filtere([() => Filter.tief(3000)]);
+  b.addiere(nass, 0.9);
+  b.addiere(Raum.saal().hall(nass), 2.2);
+  return _fertig(b, -30);
+}
+
+/// Das Depot im Keller: Eine alte Röhre summt über den Regalen, ein Rohr
+/// gluckert, und oben gehen vierzig Uhren durch die Decke.
+Bus atmoDepot() {
+  final n = _n(36), z = KlangZufall(1441);
+  final b = _bett(n, z, [() => Filter.tief(170), () => Filter.hoch(52)], gleich: 0.5, huelle: (i) => 0.3);
+  final flackern = RingKurve(z, n, 30);
+  final brumm = Bus(n);
+  for (final (f, g) in const [(100.0, 0.030), (200.0, 0.018), (300.0, 0.013), (400.0, 0.006), (600.0, 0.004)]) {
+    for (var i = 0; i < n; i++) {
+      final x = g * math.sin(zweiPi * f * i / musikRate) * (0.8 + 0.3 * flackern.bei(i));
+      brumm.l[i] += x * 0.7;
+      brumm.r[i] += x;
+    }
+  }
+  b.addiere(brumm);
+  final oben = Bus(n);
+  for (final (f, takt, ab, g) in const [(280.0, 1.0, 0.0, 0.5), (230.0, 1.0, 0.37, 0.4), (350.0, 1.0, 0.71, 0.3), (640.0, 2.0, 0.1, 0.2)]) {
+    final tick = uhrtick(f, 0.3, 0.7, z), tack = uhrtick(f * 0.84, 0.3, 0.6, z);
+    for (var i = 0; i < (36 * takt).round(); i++) {
+      oben.mische(i.isEven ? tick : tack, _n((ab + i) / takt), g: g);
+    }
+  }
+  // Eine Kellerdecke lässt nur das Pochen durch.
+  oben.filtere([() => Filter.tief(420), () => Filter.tief(520)]);
+  b.addiere(oben, 0.5);
+  final nass = Bus(n);
+  for (final (ab, lage) in const [(9.4, 0.6), (22.7, 0.55), (30.1, 0.65)]) {
+    for (var i = 0; i < 4; i++) {
+      final p = Float64List(_n(0.22));
+      final f = 240 + 130 * z.naechste();
+      for (var k = 0; k < p.length; k++) {
+        final s = k / musikRate;
+        p[k] = 0.3 * math.sin(zweiPi * (f * s + 900 * s * s)) * math.exp(-s / 0.05) * weich(s / 0.006);
+      }
+      nass.mische(Probe.mono(p), _n(ab + i * (0.13 + 0.05 * z.naechste())), g: 0.22, lage: lage);
+    }
+  }
+  nass.mische(_knarren(z, 1.0, 190), _n(17.0), g: 0.09, lage: -0.5);
+  b.addiere(nass, 0.4);
+  b.addiere(Raum.zimmer().hall(nass), 0.7);
+  return _fertig(b, -31);
 }

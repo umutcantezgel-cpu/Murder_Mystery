@@ -44,6 +44,8 @@ class FerneLaute {
     'atmo_gartenfrueh': ['gueterzug', 'windspiel'],
     'atmo_fest': ['tuer', 'schritte'],
     'atmo_tafel': ['knarz', 'schritte', 'tuer'],
+    'atmo_museum': ['heizung', 'knarz', 'schritte'],
+    'atmo_depot': ['heizung', 'knarz'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.
