@@ -6695,6 +6695,8 @@
   "@handgriff_tipp_scheibe_da": {
     "description": "Geheimscheibe: zweiter Tipp, die Scheibe steht richtig"
   },
+  "einsatz_plakat": "Schleich dich nachts durch die Häuser",
+  "@einsatz_plakat": {"description": "Zeile unter dem Eintrag Nachteinsätze auf der Startseite."},
   "einsatz_titel": "Nachteinsätze",
   "@einsatz_titel": {"description": "Titel der Seite mit allen Nachteinsätzen: allein nachts in ein fremdes Haus schleichen."},
   "einsatz_einleitung": "Manches findet man nur heraus, wenn alle schlafen. Allein hinein, ungesehen wieder hinaus.",

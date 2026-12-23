@@ -7123,6 +7123,9 @@ class LDe extends L {
   String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
 
   @override
+  String get einsatz_plakat => 'Schleich dich nachts durch die Häuser';
+
+  @override
   String get einsatz_titel => 'Nachteinsätze';
 
   @override

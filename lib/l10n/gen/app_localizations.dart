@@ -12037,6 +12037,12 @@ abstract class L {
   /// **'So lässt es sich lesen.'**
   String get handgriff_tipp_scheibe_da;
 
+  /// Zeile unter dem Eintrag Nachteinsätze auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'Schleich dich nachts durch die Häuser'**
+  String get einsatz_plakat;
+
   /// Titel der Seite mit allen Nachteinsätzen: allein nachts in ein fremdes Haus schleichen.
   ///
   /// In de, this message translates to:

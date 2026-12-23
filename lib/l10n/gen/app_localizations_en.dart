@@ -7095,6 +7095,9 @@ class LEn extends L {
   String get handgriff_tipp_scheibe_da => 'Now you can read it.';
 
   @override
+  String get einsatz_plakat => 'Sneak through the houses at night';
+
+  @override
   String get einsatz_titel => 'Night jobs';
 
   @override
