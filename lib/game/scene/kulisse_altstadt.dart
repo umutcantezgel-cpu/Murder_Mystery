@@ -25,14 +25,17 @@ class Bauplatz {
 /// mit erleuchteten Fenstern und Läden, dahinter ein Kirchturm. Vorn liegt der
 /// Marktplatz. Nur Darstellung.
 class Altstadt {
-  Altstadt(this.w, this.h, this.pal);
+  Altstadt(this.w, this.h, this.pal, {this.schnee = false});
 
   final int w, h;
   final ScenePalette pal;
 
+  /// Im Winter liegt Schnee auf Dächern und Markt, die Gassen sind geräumt.
+  final bool schnee;
+
   static const _schwarz = Color(0xFF000000);
   static const _warm = Color(0xFFFFC777), _hell = Color(0xFFFFE2A8);
-  static const _rahmen = Color(0xFFE6DECB);
+  static const _rahmen = Color(0xFFE6DECB), _schneedecke = Color(0xFFDCE4EE);
 
   /// Gehweg am Haus bis −2, Fahrbahn −6 bis −3, Gehweg gegenüber −7, Häuser
   /// ab −8: gilt für die Gasse im Norden (y) und im Westen (x).
@@ -150,6 +153,7 @@ class Altstadt {
     final rng = Rng(0x706675);
     for (var i = 0; i < 46; i++) {
       final quer = i % 3;
+      if (schnee && quer == 2) continue;
       final o = switch (quer) {
         0 => Offset(-2 + rng.nextDouble() * (w + 10), bahnVon + 0.4 + rng.nextDouble() * 3.2),
         1 => Offset(bahnVon + 0.4 + rng.nextDouble() * 3.2, -2 + rng.nextDouble() * (h + 10)),
@@ -172,6 +176,7 @@ class Altstadt {
     }
     // Was leuchtet, steht als Streifen im nassen Pflaster davor.
     for (final s in spiegel) {
+      if (schnee && math.min(s.x, s.y) > gehweg + 1) continue;
       final fern = s.z * Iso.unitZ / (2 * Iso.halfH);
       weicherFleck(c, Offset(s.x + fern * 0.62, s.y + fern * 0.62), 0.55 + fern * 0.62, 0.3, math.pi / 4, s.farbe, 0.3);
       weicherFleck(c, Offset(s.x + fern * 0.8, s.y + fern * 0.8), 0.3 + fern * 0.3, 0.1, math.pi / 4, _hell, 0.34);
@@ -205,7 +210,9 @@ class Altstadt {
       0.16,
     );
     final vorn = pen.east ? shade(wand, -0.2) : wand, neben = pen.east ? shade(wand, -0.02) : shade(wand, -0.36);
-    final dach = mix(rng.chance(0.65) ? const Color(0xFF7C3F31) : const Color(0xFF4A4C55), pal.fog, 0.12);
+    final pfannen = mix(rng.chance(0.65) ? const Color(0xFF7C3F31) : const Color(0xFF4A4C55), pal.fog, 0.12);
+    final dach = schnee ? mix(pfannen, _schneedecke, 0.84) : pfannen;
+    final reihe = withAlpha(schnee ? pfannen : shade(dach, -0.6), schnee ? 0.22 : 0.45);
     final mitte = (u0 + u1) / 2, gh = giebel ? breit * 0.52 : 1.15;
 
     // Seitenwand mit Brandmauer.
@@ -232,7 +239,7 @@ class Altstadt {
       pen.poly(flaeche, pen.fill(shade(dach, pen.east ? 0.08 : -0.16)));
       for (var i = 1; i < 9; i++) {
         final t = i / 9, u = mitte + (tiefe - mitte) * t, z = ht + gh + (traufkante - ht - gh) * t;
-        c.drawLine(pen.p(u, v0, z), pen.p(u, v1 - 0.06, z), pen.stroke(withAlpha(shade(dach, -0.6), 0.45), 0.9));
+        c.drawLine(pen.p(u, v0, z), pen.p(u, v1 - 0.06, z), pen.stroke(reihe, 0.9));
       }
       c.drawLine(flaeche[0], flaeche[1], pen.stroke(shade(dach, 0.3), 1.6));
     } else {
@@ -243,7 +250,7 @@ class Altstadt {
       pen.poly([pen.p(l, first, ht + gh), pen.p(r, first, ht + gh), pen.p(r, v1 + ue, unten), pen.p(l, v1 + ue, unten)], pen.fill(shade(dach, pen.east ? -0.14 : 0.08)));
       for (var i = 1; i < 10; i++) {
         final t = i / 10, v = first + (v1 + ue - first) * t, z = ht + gh - fall * (v - first);
-        c.drawLine(pen.p(l, v, z), pen.p(r, v, z), pen.stroke(withAlpha(shade(dach, -0.6), 0.45), 0.9));
+        c.drawLine(pen.p(l, v, z), pen.p(r, v, z), pen.stroke(reihe, 0.9));
       }
       // Nasse Ziegel fangen einzelne Lichter.
       for (var i = 0; i < 12; i++) {
@@ -636,8 +643,8 @@ class Altstadt {
     // Helm.
     const d = 1.36, spitz = 10.6;
     final s = pen.p(0, 0, spitz);
-    pen.poly([pen.p(-d, d, z), pen.p(d, d, z), s], pen.fill(shade(kupfer, 0.12)));
-    pen.poly([pen.p(d, d, z), pen.p(d, -d, z), s], pen.fill(shade(kupfer, -0.26)));
+    pen.poly([pen.p(-d, d, z), pen.p(d, d, z), s], pen.fill(schnee ? mix(kupfer, _schneedecke, 0.7) : shade(kupfer, 0.12)));
+    pen.poly([pen.p(d, d, z), pen.p(d, -d, z), s], pen.fill(schnee ? mix(shade(kupfer, -0.26), _schneedecke, 0.4) : shade(kupfer, -0.26)));
     for (var i = 1; i < 5; i++) {
       c.drawLine(pen.p(-d + 2 * d * i / 5, d, z), s, pen.stroke(withAlpha(shade(kupfer, -0.5), 0.4), 0.9));
       c.drawLine(pen.p(d, d - 2 * d * i / 5, z), s, pen.stroke(withAlpha(shade(kupfer, -0.6), 0.4), 0.9));
