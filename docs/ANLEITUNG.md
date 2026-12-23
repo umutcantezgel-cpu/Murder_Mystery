@@ -163,6 +163,8 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
      neben jeder Länge des Abends ebenso. Ist die Einstimmung an, rechnet die Schätzung sie mit. Beispiel: kurzer
      Abend mit 15 Minuten und 12 Rollen, ohne Einstimmung ca. 100 Minuten, mit Einstimmung ca. 110.
    - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus, bei „Solo mit Bots“ anfangs an.
+     Mit *Stimme probieren* hörst du sie kurz und stellst die Lautstärke ein, bevor es losgeht. In den Runden sagt
+     sie an, wenn noch fünf Minuten bleiben, wenn die letzte läuft und wenn die Zeit um ist.
      Solo sprechen auch die Verdächtigen ihre Aussagen, im Schlosskeller ihre Antworten auf deine Fragen, und in
      den Gesprächen auf der Karte wechseln sich Erzähler und Figur ab. Fehlt zu einem Text die Aufnahme, liest die deutsche Stimme des Geräts. Gibt es
      auch die nicht, bleibt der Text auf dem Bildschirm.
@@ -786,7 +788,7 @@ Das Kammerspiel läuft auf Papier, die App kann aber den Ton dazu liefern. Öffn
 **Klangpult öffnen**. Leg das Gerät laut gedreht auf den Tisch.
 
 - Tippe den Schritt an, bei dem ihr gerade seid. Die Musik passt sich an. In den drei Runden liegt eine Uhr mit
-  30 Minuten bereit.
+  30 Minuten bereit. Der Erzähler sagt an, wie viel Zeit bleibt; mit **Restzeit ansagen** stellst du das ab.
 - Mit **Vorlesen** übernimmt die App den Text aus dem Erzählerheft. Den Tat-Moment spielt sie als kleines Hörspiel.
 - Zwölf **Geräusche** liegen als Knöpfe bereit, zum Beispiel Donner, Klopfen und Schritte im Stock darüber.
 - Die Auflösung liest die App nicht vor. Sie bleibt beim Erzähler.

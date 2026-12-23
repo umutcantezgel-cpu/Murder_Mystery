@@ -4949,5 +4949,13 @@
         "type": "String"
       }
     }
+  },
+  "tonprobe_hoeren": "Stimme probieren",
+  "@tonprobe_hoeren": {
+    "description": "Knopf beim Einrichten eines Abends: der Erzähler spricht zwei Sätze, damit die Lautstärke passt"
+  },
+  "pult_zeitansage": "Restzeit ansagen",
+  "@pult_zeitansage": {
+    "description": "Schalter unter der Rundenuhr: Der Erzähler sagt die letzten fünf Minuten, die letzte Minute und das Ende an"
   }
 }

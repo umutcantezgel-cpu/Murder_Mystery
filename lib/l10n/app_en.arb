@@ -1579,5 +1579,7 @@
   "einladung_hoeren": "Listen to the invitation",
   "einladung_senden": "Send the invitation",
   "einladung_name": "Invitation",
-  "einladung_datei": "Invitation {titel}"
+  "einladung_datei": "Invitation {titel}",
+  "tonprobe_hoeren": "Try the voice",
+  "pult_zeitansage": "Announce the time left"
 }

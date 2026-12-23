@@ -9582,6 +9582,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Einladung {titel}'**
   String einladung_datei(String titel);
+
+  /// Knopf beim Einrichten eines Abends: der Erzähler spricht zwei Sätze, damit die Lautstärke passt
+  ///
+  /// In de, this message translates to:
+  /// **'Stimme probieren'**
+  String get tonprobe_hoeren;
+
+  /// Schalter unter der Rundenuhr: Der Erzähler sagt die letzten fünf Minuten, die letzte Minute und das Ende an
+  ///
+  /// In de, this message translates to:
+  /// **'Restzeit ansagen'**
+  String get pult_zeitansage;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

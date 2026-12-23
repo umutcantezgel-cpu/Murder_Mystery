@@ -6,6 +6,7 @@ import 'package:mordakte_core/runden.dart' show Sitz;
 import 'package:provider/provider.dart';
 
 import '../../klang/aufnahmen.dart';
+import '../../klang/tonprobe.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/gaesteliste.dart';
@@ -997,6 +998,7 @@ class StimmeAbschnitt extends _Abschnitt {
           symbolAn: Icons.volume_up,
           symbolAus: Icons.volume_off,
         ),
+        if (werte.stimme) const TonprobeKnopf(),
       ],
     );
   }

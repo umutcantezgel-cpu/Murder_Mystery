@@ -578,6 +578,18 @@ class Klang {
     }
   }
 
+  /// Kurzer Satz des Erzählers zwischendurch ([Aufnahmen.ansage]). Liest
+  /// gerade jemand vor, entfällt er.
+  Future<void> ansage(String name, {Duration nach = Duration.zero}) async {
+    final datei = Aufnahmen.instanz.ansage(name);
+    if (!_bereit || !an.value || datei == null) return;
+    await Future<void>.delayed(nach);
+    if (_aufnahmeGriff != null) return;
+    stimmeSpricht(true);
+    await sprichAufnahme(datei);
+    if (_aufnahmeGriff == null) stimmeSpricht(false);
+  }
+
   /// Bricht die laufende Aufnahme ab, weich in einem Atemzug.
   void aufnahmeStopp() {
     _aufnahmeNummer++;

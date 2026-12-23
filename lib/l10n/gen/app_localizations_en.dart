@@ -5578,4 +5578,10 @@ class LEn extends L {
   String einladung_datei(String titel) {
     return 'Invitation $titel';
   }
+
+  @override
+  String get tonprobe_hoeren => 'Try the voice';
+
+  @override
+  String get pult_zeitansage => 'Announce the time left';
 }

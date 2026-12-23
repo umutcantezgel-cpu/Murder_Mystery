@@ -5592,4 +5592,10 @@ class LDe extends L {
   String einladung_datei(String titel) {
     return 'Einladung $titel';
   }
+
+  @override
+  String get tonprobe_hoeren => 'Stimme probieren';
+
+  @override
+  String get pult_zeitansage => 'Restzeit ansagen';
 }

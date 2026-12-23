@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/klang/aufnahmen.dart';
 import 'package:mordakte/klang/regie.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, RundgangTeil;
 import 'package:mordakte_klang/mordakte_klang.dart' show musikMitSpannung;
@@ -96,5 +97,22 @@ void main() {
     r.gastHoert.value = false;
     r.gast(gast, anklage);
     expect(r.bild.musik, isNull);
+  });
+
+  test('Der Erzähler sagt fünf Minuten, eine Minute und das Ende an, sonst nichts', () {
+    final gesagt = [for (var s = 1200; s > 0; s--) ?zeitansageFuer(s, s - 1)];
+    expect(gesagt, ['fuenf', 'eine', 'um']);
+    // Eine verschluckte Sekunde macht nichts, eine neu gestellte Uhr schweigt.
+    expect(zeitansageFuer(302, 299), 'fuenf');
+    expect(zeitansageFuer(1200, 300), isNull);
+    expect(zeitansageFuer(0, 1200), isNull);
+    expect(zeitansageFuer(59, 359), isNull);
+    for (final sprache in Aufnahmen.ansageSprachen) {
+      Aufnahmen.instanz.sprache = sprache;
+      for (final name in ['tonprobe', for (final a in gesagt) ...['${a}1', '${a}2']]) {
+        expect(File(Aufnahmen.instanz.ansage(name)!).existsSync(), isTrue, reason: '$name $sprache');
+      }
+    }
+    Aufnahmen.instanz.sprache = 'de';
   });
 }

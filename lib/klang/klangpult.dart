@@ -138,6 +138,9 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
   RundenUhr _uhr = RundenUhr.minuten(30);
   int? _uhrRunde;
 
+  /// Der Erzähler sagt die letzten fünf Minuten, die letzte und das Ende an.
+  bool _zeitansage = true;
+
   static int _jetzt() => DateTime.now().millisecondsSinceEpoch;
 
   @override
@@ -145,13 +148,16 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
     super.initState();
     // Am Tisch hört die ganze Runde zu.
     Klang.instanz.trotzStumm(this, true);
+    Musikregie.instanz.zeitansage = _zeitansage;
   }
 
   @override
   void dispose() {
     if (_liest != null) _stimme.stopp();
     Klang.instanz.trotzStumm(this, false);
-    Musikregie.instanz.verlassen(this);
+    Musikregie.instanz
+      ..zeitansage = false
+      ..verlassen(this);
     super.dispose();
   }
 
@@ -229,6 +235,21 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
                 groesse: 220,
                 steuern: (aktion, {minuten}) => setState(() => _uhr = _uhr.aktion(aktion, zeit: _jetzt(), minuten: minuten)),
               ),
+              if (Aufnahmen.instanz.ansage('um1') != null)
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(child: ExcludeSemantics(child: Text(l.pult_zeitansage, style: MSchrift.von(context).text))),
+                    const SizedBox(width: MMass.s12),
+                    MSchalter(
+                      wert: _zeitansage,
+                      onChanged: (w) => setState(() => Musikregie.instanz.zeitansage = _zeitansage = w),
+                      semantik: l.pult_zeitansage,
+                      symbolAn: Icons.record_voice_over_rounded,
+                      symbolAus: Icons.voice_over_off_rounded,
+                    ),
+                  ],
+                ),
               const SizedBox(height: MMass.s16),
             ],
             const _Geraeusche(),
