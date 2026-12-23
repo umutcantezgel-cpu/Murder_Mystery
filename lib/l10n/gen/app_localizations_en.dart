@@ -1969,6 +1969,137 @@ class LEn extends L {
   String get recht_lizenzen => 'Licences';
 
   @override
+  String get umzug_titel => 'Transfer progress';
+
+  @override
+  String get umzug_senden_titel => 'Take it from this device';
+
+  @override
+  String get umzug_senden_hinweis =>
+      'Profile, cards, cases and an evening in progress move to another phone, tablet or PC. Everything stays as it is here.';
+
+  @override
+  String get umzug_senden_knopf => 'Show code';
+
+  @override
+  String get umzug_holen_titel => 'Bring it to this device';
+
+  @override
+  String get umzug_holen_hinweis =>
+      'The other device shows a code. Type it in here.';
+
+  @override
+  String get umzug_holen_knopf => 'Enter code';
+
+  @override
+  String get umzug_vorher_titel => 'Previous progress';
+
+  @override
+  String get umzug_vorher_knopf => 'Bring back';
+
+  @override
+  String umzug_info(String name, String rang, int abende) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: '$abende evenings',
+      one: '1 evening',
+      zero: 'no evening yet',
+    );
+    return '$name, $rang, $_temp0';
+  }
+
+  @override
+  String get umzug_ohne_name => 'No name';
+
+  @override
+  String get umzug_verbinde => 'Connecting';
+
+  @override
+  String get umzug_code_zeigen =>
+      'Open Mordakte on the other device. In the profile there, tap “Transfer progress” and then “Enter code”.';
+
+  @override
+  String get umzug_code_wartet => 'This page is waiting for the other device.';
+
+  @override
+  String get umzug_zahl_frage => 'Does the other device show the same number?';
+
+  @override
+  String get umzug_zahl_hinweis =>
+      'A different number means it is someone else\'s device. In that case, don\'t send anything.';
+
+  @override
+  String get umzug_zahl_stimmt => 'Yes, send';
+
+  @override
+  String get umzug_zahl_falsch => 'Different number';
+
+  @override
+  String get umzug_sendet => 'Sending your progress';
+
+  @override
+  String get umzug_gesendet_titel => 'Arrived';
+
+  @override
+  String get umzug_gesendet =>
+      'Your progress is now on both devices. Tap “Use this” on the other one. After that, each device keeps its own count.';
+
+  @override
+  String get umzug_code_eingeben => 'Which code does the other device show?';
+
+  @override
+  String get umzug_code_los => 'Connect';
+
+  @override
+  String get umzug_zahl_zeigen =>
+      'Compare this number with the other device and tap “Yes, send” there.';
+
+  @override
+  String get umzug_holt => 'Your progress is arriving';
+
+  @override
+  String get umzug_angekommen => 'This progress has arrived';
+
+  @override
+  String umzug_ersetzt(String stand) {
+    return 'It replaces the progress on this device: $stand. You can bring that back on this page.';
+  }
+
+  @override
+  String get umzug_uebernehmen => 'Use this';
+
+  @override
+  String get umzug_uebernommen_titel => 'Done';
+
+  @override
+  String get umzug_uebernommen =>
+      'This device now carries on with the transferred progress.';
+
+  @override
+  String get umzug_fertig => 'Done';
+
+  @override
+  String get umzug_kein_netz =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get umzug_niemand =>
+      'No device is waiting under this code. Check the code and leave the page open on the other device.';
+
+  @override
+  String get umzug_code_falsch =>
+      'This code doesn\'t exist. It has six characters.';
+
+  @override
+  String get umzug_abgebrochen =>
+      'The other device has stopped answering. Try again with a new code.';
+
+  @override
+  String get umzug_unlesbar =>
+      'This progress comes from a newer version. Update the app on this device.';
+
+  @override
   String get stimmen_titel => 'Voices of the story';
 
   @override
