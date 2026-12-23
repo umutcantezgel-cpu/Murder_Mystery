@@ -1,7 +1,10 @@
 {
  "schlosskeller": {
   "ahmet": ["charles", 0], "fatma": ["eponine", 0], "olli": ["michael", -1.5], "can": ["george", 2.5],
-  "enes": ["george", 1], "meryem": ["fantine", 0], "murat": ["paul", 1], "serkan": ["michael", 1]
+  "enes": ["george", 1], "meryem": ["fantine", 0], "murat": ["paul", 1], "serkan": ["michael", 1],
+  "leyla": ["azelma", 0], "emine": ["jane", 0], "tim": ["paul", 2.5], "johanna": ["mary", 0],
+  "zeynep": ["eve", 0], "baran": ["michael", -0.5], "aylin": ["anna", 0], "kaan": ["charles", 2],
+  "dilara": ["vera", 0], "selin": ["estelle", 0], "hakan": ["paul", -2], "tugba": ["mary", 2]
  },
  "gewoelbe": {
   "adnan": ["george", 0], "rojda": ["eve", 0], "merle": ["anna", 0], "jonas": ["paul", 0],

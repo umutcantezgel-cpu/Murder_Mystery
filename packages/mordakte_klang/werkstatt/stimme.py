@@ -51,8 +51,8 @@ SCHREIBT = {
     'siegel': {'konrad': 'pip', 'idris': 'yusuf', 'adelheid': 'adelheid'},
 }
 
-# Aus „Dein Moment“ liest der Erzähler nur diese Texte. Der Rest steht auf Karten oder verdeckt auf einem Gerät.
-EINFLUSS = (r'einfluss\.(wieder|fluestern\.still|(folgen\.start|auspacken|ablenken|ereignis|morgen|tischbonus)\.\w+|(leiste|epilog)\.[\w.]+'
+# Aus „Dein Moment“ liest der Erzähler nur diese Texte, und die Rollen der App rufen dazwischen (`bot`). Der Rest steht auf Karten oder verdeckt auf einem Gerät.
+EINFLUSS = (r'einfluss\.(wieder|fluestern\.still|(folgen\.start|auspacken|ablenken|ereignis|morgen|tischbonus)\.\w+|(leiste|epilog|bot)\.[\w.]+'
             r'|geruecht\.\w+|preis\.(stern|spuernase|schlossgeist|treue_seele))')
 
 # Aussprache: So liest die Stimme Namen, die sie sonst verschluckt.
@@ -125,6 +125,8 @@ def teile(akte, kennung, text):
     """Ein Text als Folge von (Abschnitt, Stimme, Halbtöne)."""
     erzaehler = (STIMME, 0)
     if m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
+        folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
+    elif m := re.match(r'einfluss\.bot\.([^.]+)\.', kennung):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
     elif (m := re.fullmatch(r'bf_(.+)_\d+', kennung)) and m[1] in BEFRAGT.get(akte, ()):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]

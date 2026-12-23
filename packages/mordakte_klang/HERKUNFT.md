@@ -35,7 +35,9 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 ## Die Erzählerstimme
 
 Gesprochen werden die festen Erzähltexte aus `content/party/<akte>/texte/erzaehler-*.json`,
-auf Englisch deren Übersetzung aus `content/sprachen/en/<akte>.json`.
+die Hinweise (`bonus.json`), die Nachspiele, „Dein Moment“ (`einfluss.json`) und
+Vorspiel und Morgen des langen Abends, auf Englisch deren Übersetzung aus
+`content/sprachen/en/<akte>.json`.
 
 | Baustein | Lizenz | Was daraus folgt |
 | --- | --- | --- |
@@ -45,7 +47,8 @@ auf Englisch deren Übersetzung aus `content/sprachen/en/<akte>.json`.
 
 Im Solo-Spiel sprechen die Figuren ihre Aussagen (`gespraeche-*.json`) selbst.
 In den Gesprächen auf der Karte (`content/erzaehlung/<akte>/gespraeche.json`)
-liest der Erzähler, und die Figur spricht, was in Anführungszeichen steht.
+liest der Erzähler, und die Figur spricht, was in Anführungszeichen steht. Im
+Schlosskeller rufen die Rollen der App ihre Sätze zu den Folgen selbst dazwischen.
 Wer wen spricht, steht in `werkstatt/besetzung.json`:
 
 | Stimmen | Herkunft | Lizenz | Was daraus folgt |
