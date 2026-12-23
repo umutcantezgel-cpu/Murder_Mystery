@@ -19,6 +19,7 @@ extension _PortraetHaar on PortraitPainter {
   void _kamm(
     Canvas c,
     FigurAussehen a,
+    _Masse m,
     Path form,
     (Offset, Offset, Offset) von,
     (Offset, Offset, Offset) nach, {
@@ -28,6 +29,7 @@ extension _PortraetHaar on PortraitPainter {
     bool kante = true,
   }) {
     final f = _haarTon(a);
+    if (_fein) return _straehnen(c, a, m, form, von, nach, bauch: bauch, glanz: glanz);
     if (kante) c.drawPath(form, _stift(shade(f, -0.62).withValues(alpha: 0.8), 0.9));
     c.drawPath(form, _haarFarbe(a, form.getBounds()));
     c.save();
@@ -36,15 +38,15 @@ extension _PortraetHaar on PortraitPainter {
       final t = i / zahl;
       final z = ((a.variante >> (i % 13)) + i * 7) % 5;
       final p = _aufKurve(von.$1, von.$2, von.$3, t), q = _aufKurve(nach.$1, nach.$2, nach.$3, t);
-      final m = Offset.lerp(p, q, 0.5)! + bauch * (0.7 + z * 0.12);
+      final k = Offset.lerp(p, q, 0.5)! + bauch * (0.7 + z * 0.12);
       final s = Path()
         ..moveTo(p.dx, p.dy)
-        ..quadraticBezierTo(m.dx, m.dy, q.dx, q.dy);
+        ..quadraticBezierTo(k.dx, k.dy, q.dx, q.dy);
       final hell = z == 1 || z == 3;
       c.drawPath(s, _stift((hell ? shade(f, 0.34) : shade(f, -0.5)).withValues(alpha: hell ? 0.32 * (1.35 - t) : 0.38), 0.3 + z * 0.11));
       // Glanzband quer über die Strähnen, links am hellsten.
       if (glanz > 0 && z != 2 && t < 0.72) {
-        final g1 = _aufKurve(p, m, q, 0.34 + z * 0.02), g2 = _aufKurve(p, m, q, 0.56 - z * 0.02);
+        final g1 = _aufKurve(p, k, q, 0.34 + z * 0.02), g2 = _aufKurve(p, k, q, 0.56 - z * 0.02);
         c.drawLine(g1, g2, _stift(shade(f, 0.62).withValues(alpha: glanz * (0.85 - t) * 0.75), 0.75));
       }
     }
@@ -81,6 +83,7 @@ extension _PortraetHaar on PortraitPainter {
           dunkel,
         );
       case Frisur.locken when a.weiblich:
+        if (_fein) return _lockenHinten(c, a, m);
         for (final p in _lockenPunkte(a, m, hinten: true)) {
           c.drawCircle(p, 5.4, dunkel);
         }
@@ -116,7 +119,7 @@ extension _PortraetHaar on PortraitPainter {
           ..quadraticBezierTo(m.mitte, o + 8.4, m.mitte - 2.2, o + 6.6)
           ..cubicTo(50 - b * 0.62, o + 5.4, 50 - b * 0.92, o + 11, 50 - b + 1.4, m.augenY - 1.6)
           ..close();
-        _kamm(c, a, form, (Offset(50 - b, m.augenY - 5), Offset(50, o - 1.5), Offset(50 + b, m.augenY - 5)), (Offset(50 - b * 1.0, o + 6), Offset(50, o - 11), Offset(50 + b * 1.0, o + 6)), bauch: const Offset(0.4, -0.4), zahl: 34, glanz: 0.7);
+        _kamm(c, a, m, form, (Offset(50 - b, m.augenY - 5), Offset(50, o - 1.5), Offset(50 + b, m.augenY - 5)), (Offset(50 - b * 1.0, o + 6), Offset(50, o - 11), Offset(50 + b * 1.0, o + 6)), bauch: const Offset(0.4, -0.4), zahl: 34, glanz: 0.7);
       case Frisur.kurz:
         // Kurz und dicht, oben leicht aufgestellt.
         final form = Path()
@@ -135,7 +138,7 @@ extension _PortraetHaar on PortraitPainter {
           ..quadraticBezierTo(50 - b * 0.62, o + 6.8, 50 - b * 0.78, o + 10.5)
           ..quadraticBezierTo(50 - b * 0.88, o + 14, 50 - b + 1.7, m.augenY + 0.2)
           ..close();
-        _kamm(c, a, form, (Offset(50 - b * 1.05, m.augenY), Offset(50 - 2, o - 2.5), Offset(50 + b * 1.05, m.augenY)), (Offset(50 - b * 0.9, o + 4), Offset(50 + 4, o - 13), Offset(50 + b * 1.15, o + 4)), bauch: const Offset(-0.8, -0.2), zahl: 38, glanz: 0.4);
+        _kamm(c, a, m, form, (Offset(50 - b * 1.05, m.augenY), Offset(50 - 2, o - 2.5), Offset(50 + b * 1.05, m.augenY)), (Offset(50 - b * 0.9, o + 4), Offset(50 + 4, o - 13), Offset(50 + b * 1.15, o + 4)), bauch: const Offset(-0.8, -0.2), zahl: 38, glanz: 0.4);
       case Frisur.seitenscheitel:
         a.weiblich ? _bob(c, a, m) : _scheitel(c, a, m);
     }
@@ -152,7 +155,7 @@ extension _PortraetHaar on PortraitPainter {
       ..quadraticBezierTo(50 - b * 0.8, o + 8.5, 50 - b * 0.86, o + 13)
       ..lineTo(50 - b + 1.7, m.augenY)
       ..close();
-    _kamm(c, a, links, (Offset(sx, o - 2), Offset(50 - b * 0.7, o + 1), Offset(50 - b * 0.9, o + 9)), (Offset(50 - b * 0.55, o + 7), Offset(50 - b, o + 12), Offset(50 - b * 1.02, m.augenY)), zahl: 14, glanz: 0.3);
+    _kamm(c, a, m, links, (Offset(sx, o - 2), Offset(50 - b * 0.7, o + 1), Offset(50 - b * 0.9, o + 9)), (Offset(50 - b * 0.55, o + 7), Offset(50 - b, o + 12), Offset(50 - b * 1.02, m.augenY)), zahl: 14, glanz: 0.3);
     final tolle = Path()
       ..moveTo(sx - 0.6, o + 5.8)
       ..cubicTo(sx - 1.6, o - 1, sx + 1.6, o - 6.6, 50 + b * 0.22, o - 6.4)
@@ -161,7 +164,7 @@ extension _PortraetHaar on PortraitPainter {
       ..quadraticBezierTo(50 + b * 0.92, o + 13.5, 50 + b * 0.76, o + 10.4)
       ..cubicTo(50 + b * 0.4, o + 9.4, 50 - b * 0.1, o + 8.8, sx - 0.6, o + 5.8)
       ..close();
-    _kamm(c, a, tolle, (Offset(sx - 0.4, o + 5), Offset(sx - 0.4, o - 1), Offset(sx + 4, o - 6)), (Offset(50 + b * 0.62, o + 10), Offset(50 + b * 1.05, o + 9), Offset(50 + b * 1.08, m.augenY - 1)), bauch: const Offset(0.6, -3.4), zahl: 24, glanz: 0.55);
+    _kamm(c, a, m, tolle, (Offset(sx - 0.4, o + 5), Offset(sx - 0.4, o - 1), Offset(sx + 4, o - 6)), (Offset(50 + b * 0.62, o + 10), Offset(50 + b * 1.05, o + 9), Offset(50 + b * 1.08, m.augenY - 1)), bauch: const Offset(0.6, -3.4), zahl: 24, glanz: 0.55);
   }
 
   void _bob(Canvas c, FigurAussehen a, _Masse m) {
@@ -175,7 +178,7 @@ extension _PortraetHaar on PortraitPainter {
       ..cubicTo(50 - b * 1.02, unten - 6, 50 - b * 0.98, m.augenY + 4, 50 - b * 0.86, m.augenY - 4)
       ..quadraticBezierTo(50 - b * 0.74, o + 8, sx, o + 4.6)
       ..close();
-    _kamm(c, a, links, (Offset(sx, o + 3), Offset(50 - b * 0.9, o + 1), Offset(50 - b * 0.7, o - 0.5)), (Offset(50 - b * 0.8, unten + 1), Offset(50 - b, unten + 2), Offset(50 - b * 1.28, unten - 4)), bauch: Offset(-b * 0.36, -8), zahl: 20);
+    _kamm(c, a, m, links, (Offset(sx, o + 3), Offset(50 - b * 0.9, o + 1), Offset(50 - b * 0.7, o - 0.5)), (Offset(50 - b * 0.8, unten + 1), Offset(50 - b, unten + 2), Offset(50 - b * 1.28, unten - 4)), bauch: Offset(-b * 0.36, -8), zahl: 20);
     final rechts = Path()
       ..moveTo(sx - 0.5, o + 4.8)
       ..cubicTo(sx - 0.6, o - 2.4, 50 + b * 0.2, o - 5.8, 50 + b * 0.5, o - 3.8)
@@ -184,7 +187,7 @@ extension _PortraetHaar on PortraitPainter {
       ..cubicTo(50 + b * 1.04, unten - 7, 50 + b * 1.0, m.augenY + 3, 50 + b * 0.84, m.augenY - 5.5)
       ..cubicTo(50 + b * 0.5, o + 11.5, 50, o + 9.4, sx - 0.5, o + 4.8)
       ..close();
-    _kamm(c, a, rechts, (Offset(sx, o + 4), Offset(sx + 1, o - 1), Offset(50 + b * 0.3, o - 5)), (Offset(50 + b * 0.8, unten + 1), Offset(50 + b, unten + 2), Offset(50 + b * 1.32, unten - 5)), bauch: Offset(b * 0.62, -12), zahl: 26);
+    _kamm(c, a, m, rechts, (Offset(sx, o + 4), Offset(sx + 1, o - 1), Offset(50 + b * 0.3, o - 5)), (Offset(50 + b * 0.8, unten + 1), Offset(50 + b, unten + 2), Offset(50 + b * 1.32, unten - 5)), bauch: Offset(b * 0.62, -12), zahl: 26);
   }
 
   void _lang(Canvas c, FigurAussehen a, _Masse m) {
@@ -205,6 +208,7 @@ extension _PortraetHaar on PortraitPainter {
       _kamm(
         c,
         a,
+        m,
         form,
         (Offset(50 + m.dreh * 0.6, o + 3), Offset(50 + s * 1.2, o), Offset(50 + s * 2, o - 3)),
         (Offset(x(0.8), 90), Offset(x(1.1), 93), Offset(x(1.5), 88)),
@@ -227,12 +231,12 @@ extension _PortraetHaar on PortraitPainter {
         final r = Rect.fromCenter(center: q, width: br, height: 6.2);
         c.drawOval(r, _stift(shade(f, -0.62).withValues(alpha: 0.75), 0.8));
         c.drawOval(r, _haarFarbe(a, r));
-        for (final d in const [-0.7, 0.0, 0.7]) {
+        for (final d in _fein ? const [-0.95, -0.8, -0.62, -0.5, -0.36, -0.2, -0.08, 0.06, 0.2, 0.32, 0.48, 0.6, 0.75, 0.9] : const [-0.7, 0.0, 0.7]) {
           c.drawPath(
             Path()
               ..moveTo(q.dx + d * br * 0.4 - (i.isEven ? 1.2 : -1.2), q.dy - 2.4)
               ..quadraticBezierTo(q.dx + d * br * 0.5, q.dy, q.dx + d * br * 0.3 + (i.isEven ? 1.2 : -1.2), q.dy + 2.4),
-            _stift((d < 0 ? shade(f, 0.4) : shade(f, -0.5)).withValues(alpha: 0.45), 0.4),
+            _stift((d < 0 ? shade(f, 0.4) : shade(f, -0.5)).withValues(alpha: _fein ? 0.36 : 0.45), _fein ? 0.2 : 0.4),
           );
         }
       }
@@ -246,7 +250,7 @@ extension _PortraetHaar on PortraitPainter {
       ..cubicTo(50 - b * 0.3, o + 5.4, 50 - b * 0.7, o + 8.4, 50 - b * 0.86, m.augenY - 6)
       ..quadraticBezierTo(50 - b * 0.98, m.augenY - 3, 50 - b - 0.8, m.augenY + 3)
       ..close();
-    _kamm(c, a, form, (Offset(50 - b * 0.95, m.augenY - 2), Offset(m.mitte, o - 2.5), Offset(50 + b * 0.95, m.augenY - 2)), (Offset(50 - b * 1.16, m.augenY + 1), Offset(50, o - 37), Offset(50 + b * 1.16, m.augenY + 1)), bauch: const Offset(0, -1.0), zahl: 34, glanz: 0.6);
+    _kamm(c, a, m, form, (Offset(50 - b * 0.95, m.augenY - 2), Offset(m.mitte, o - 2.5), Offset(50 + b * 0.95, m.augenY - 2)), (Offset(50 - b * 1.16, m.augenY + 1), Offset(50, o - 37), Offset(50 + b * 1.16, m.augenY + 1)), bauch: const Offset(0, -1.0), zahl: 34, glanz: 0.6);
     // Lose Strähne an der Schläfe.
     c.drawPath(
       Path()
@@ -267,6 +271,13 @@ extension _PortraetHaar on PortraitPainter {
       c.drawPath(dutt, _haarFarbe(a, dutt.getBounds()));
       c.save();
       c.clipPath(dutt);
+      if (_fein) {
+        final z = math.Random(a.variante);
+        for (var i = 0; i < 110; i++) {
+          final q = 0.12 + z.nextDouble() * 0.9, w = z.nextDouble();
+          c.drawArc(Rect.fromCenter(center: mi.translate(math.sin(q * 9) * 0.7, (1 - q) * 2.6), width: 15.2 * q, height: 12.2 * q), q * 5 + z.nextDouble() * 2, 1.4 + z.nextDouble() * 2, false, _stift(shade(f, w > 0.5 ? 0.42 : -0.5).withValues(alpha: 0.34), 0.13 + z.nextDouble() * 0.16));
+        }
+      }
       for (var i = 0; i < 9; i++) {
         final r = Rect.fromCenter(center: mi.translate(math.sin(i * 1.3) * 0.9, i * 0.35), width: 14.6 - i * 1.5, height: 11.6 - i * 1.15);
         c.drawArc(r, 2.4 + i * 0.35, 3.4, false, _stift((i.isEven ? shade(f, 0.42) : shade(f, -0.5)).withValues(alpha: 0.42), 0.5));
@@ -282,7 +293,7 @@ extension _PortraetHaar on PortraitPainter {
       ..cubicTo(50 - b * 0.3, o + 5.0, 50 - b * 0.62, o + 7, 50 - b * 0.84, o + 13)
       ..quadraticBezierTo(50 - b * 0.96, m.augenY - 4, 50 - b - 0.6, m.augenY + 2)
       ..close();
-    _kamm(c, a, form, (Offset(50 - b, m.augenY - 1), Offset(m.mitte, o + 1), Offset(50 + b, m.augenY - 1)), (Offset(mi.dx - 5, o - 4), Offset(mi.dx, o - 5), Offset(mi.dx + 5, o - 4)), bauch: const Offset(0, -2.6), zahl: 34, glanz: 0.6);
+    _kamm(c, a, m, form, (Offset(50 - b, m.augenY - 1), Offset(m.mitte, o + 1), Offset(50 + b, m.augenY - 1)), (Offset(mi.dx - 5, o - 4), Offset(mi.dx, o - 5), Offset(mi.dx + 5, o - 4)), bauch: const Offset(0, -2.6), zahl: 34, glanz: 0.6);
     for (final s in const [-1.0, 1.0]) {
       c.drawPath(
         Path()
@@ -302,7 +313,7 @@ extension _PortraetHaar on PortraitPainter {
         ..lineTo(50 + s * (b - 1.5), m.augenY + 3)
         ..quadraticBezierTo(50 + s * (b - 0.6), m.augenY - 4, 50 + s * b * 0.95, m.oben + 11)
         ..close();
-      _kamm(c, a, form, (Offset(50 + s * b, m.oben + 11), Offset(50 + s * b, m.oben + 14), Offset(50 + s * b, m.oben + 20)), (Offset(50 + s * (b + 2), m.oben + 18), Offset(50 + s * (b + 2), m.augenY), Offset(50 + s * b, m.augenY + 5)), zahl: 9, glanz: 0.2);
+      _kamm(c, a, m, form, (Offset(50 + s * b, m.oben + 11), Offset(50 + s * b, m.oben + 14), Offset(50 + s * b, m.oben + 20)), (Offset(50 + s * (b + 2), m.oben + 18), Offset(50 + s * (b + 2), m.augenY), Offset(50 + s * b, m.augenY + 5)), zahl: 9, glanz: 0.2);
     }
     // Glanz auf dem Schädel.
     _fleck(c, Offset(50 - b * 0.34, m.oben + 5.5), 6.0, 3.0, PortraitPainter._weiss, 0.36);
@@ -341,6 +352,7 @@ extension _PortraetHaar on PortraitPainter {
   }
 
   void _locken(Canvas c, FigurAussehen a, _Masse m) {
+    if (_fein) return _lockenpracht(c, a, m);
     final f = _haarTon(a);
     // Unter einem Hut schauen nur die unteren Locken hervor.
     final ab = switch (a.hut) { 'cloche' => m.augenY - 5, 'none' => 0.0, 'beret' => m.oben + 3, _ => m.oben + 7 };

@@ -18,8 +18,9 @@ extension _PortraetKleidung on PortraitPainter {
     ], const [0, 0.34, 0.68, 1]);
 
   void _stueck(Canvas c, Path p, Color f, {double kante = 0.8}) {
-    c.drawPath(p, _stift(shade(f, -0.66).withValues(alpha: 0.75), kante));
+    c.drawPath(p, _stift(shade(f, -0.66).withValues(alpha: _fein ? 0.6 : 0.75), _fein ? kante * 0.5 : kante));
     c.drawPath(p, _tuch(f, p.getBounds()));
+    if (_fein) _gewebe(c, p);
   }
 
   void _kleidung(Canvas c, FigurAussehen a, _Masse m) {

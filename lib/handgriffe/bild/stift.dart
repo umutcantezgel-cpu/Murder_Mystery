@@ -254,3 +254,15 @@ Path vieleck(List<Offset> o) => Path()..addPolygon(o, true);
 
 /// Dreht [p] um [w] und verschiebt es nach [m].
 Path gedreht(Path p, double w, [Offset m = Offset.zero]) => p.transform((Matrix4.translationValues(m.dx, m.dy, 0)..rotateZ(w)).storage);
+
+/// Rastert, was [male] zeichnet, in ein Bild von [pixel] Größe.
+ui.Image rastere(Size pixel, void Function(Canvas c) male) {
+  final r = ui.PictureRecorder();
+  male(Canvas(r));
+  final p = r.endRecording(), b = p.toImageSync(math.max(1, pixel.width.ceil()), math.max(1, pixel.height.ceil()));
+  p.dispose();
+  return b;
+}
+
+/// Farbe aus sechs Ziffern der Beschreibung.
+Color? farbeAus(String t) => t.length == 6 ? Color(0xFF000000 | int.parse(t, radix: 16)) : null;

@@ -6618,6 +6618,67 @@ class LDe extends L {
   }
 
   @override
+  String get handgriff_dietrich_hilfe =>
+      'Halte einen Stift gedrückt und schieb ihn langsam hoch.';
+
+  @override
+  String get handgriff_dietrich_locker =>
+      'Der ist noch locker. Ein anderer Stift klemmt.';
+
+  @override
+  String get handgriff_dietrich_klick => 'Klick. Jetzt loslassen.';
+
+  @override
+  String get handgriff_dietrich_zuweit =>
+      'Zu weit. Ein Stift ist wieder gefallen.';
+
+  @override
+  String get handgriff_tipp_stift =>
+      'Dieser Stift klemmt. Schieb ihn bis zur Linie.';
+
+  @override
+  String get handgriff_tresor_hilfe =>
+      'Dreh langsam und achte auf den lauten Klick.';
+
+  @override
+  String get handgriff_tresor_code => 'Stell die Zahlen nacheinander ein.';
+
+  @override
+  String get handgriff_tresor_rechts => 'Nach rechts drehen';
+
+  @override
+  String get handgriff_tresor_links => 'Nach links drehen';
+
+  @override
+  String get handgriff_tresor_nehmen => 'Hier';
+
+  @override
+  String get handgriff_tresor_sitzt => 'Die Zahl sitzt. Jetzt andersherum.';
+
+  @override
+  String get handgriff_tresor_nichts => 'Hier klickt nichts. Such weiter.';
+
+  @override
+  String get handgriff_tresor_falsch =>
+      'Der Griff sitzt fest. Noch einmal von vorn.';
+
+  @override
+  String get handgriff_tresor_schnell => 'Zu schnell. So hörst du nichts.';
+
+  @override
+  String get handgriff_notizen => 'Notizen';
+
+  @override
+  String handgriff_tipp_zahl(String von, String bis) {
+    return 'Lausch zwischen $von und $bis.';
+  }
+
+  @override
+  String handgriff_tipp_code(String nr, String zahl) {
+    return 'Die $nr. Zahl ist $zahl.';
+  }
+
+  @override
   String handgriff_stand(int n, int m) {
     return '$n von $m';
   }
