@@ -149,6 +149,7 @@ class GastgeberDienst extends ChangeNotifier {
         einstimmung: meta['einstimmung'] == true ? daten.einstimmung : null,
         // „Dein Moment“ (Finale §3): nur aus der Meta und nur in Akten mit Regeln; sonst wie bisher.
         einfluss: meta['einfluss'] == true ? daten.einfluss : null,
+        kombinieren: meta['kombinieren'] == true,
       );
 
   /// Die Erkundung der Akte für den Streifzug, nur im langen Abend einer Akte
@@ -173,7 +174,8 @@ class GastgeberDienst extends ChangeNotifier {
   /// Einstimmung; die Meta trägt `einstimmung: true` nur, wenn sie an ist.
   /// Alle Einstellungen liegen in [meta], damit [wiederherstellen] denselben
   /// Abend aufbauen kann. [einfluss] schaltet „Dein Moment“ ein (nur Akten mit
-  /// Regeln, Meta `einfluss: true`, nur wenn an).
+  /// Regeln, Meta `einfluss: true`, nur wenn an). Mit [kombinieren] zieht der Tisch die
+  /// Schlüsse selbst (Meta `kombinieren: true`, nur wenn an).
   static Future<GastgeberDienst> neu({
     required PartyDaten daten,
     required String akteId,
@@ -190,6 +192,7 @@ class GastgeberDienst extends ChangeNotifier {
     Abendfassung fassung = Abendfassung.kurz,
     bool einstimmung = false,
     bool einfluss = false,
+    bool kombinieren = false,
     RelayParameter? relay,
     void Function(String)? log,
   }) async {
@@ -212,6 +215,7 @@ class GastgeberDienst extends ChangeNotifier {
       if (fassung.istLang) 'fassung': fassung.name,
       if (einstimmung) 'einstimmung': true,
       if (einfluss) 'einfluss': true,
+      if (kombinieren) 'kombinieren': true,
     };
     final erkundung = await _erkundungFuer(daten, akteId, fassung);
     final host = await RelayHost.neu(

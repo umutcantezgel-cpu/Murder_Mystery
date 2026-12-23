@@ -32,6 +32,7 @@ import 'streifzug_steuerung.dart';
 ///   sonst und ohne Angabe der kurze. Mit Skript geht er Vorspiel und Morgen
 ///   Station für Station ab (Fotostellen `vorspiel` und `morgen` in der Mitte
 ///   des Rundgangs); `bis=` überspringt sie
+/// - `kombinieren=1`: Das Resümee nennt niemanden, den Ermittlungsbogen füllt der Tisch.
 /// - `einstimmung=1`: Vorgeschichte und Vorstellung (A-063), nur in Akten mit
 ///   Einstimmung. Mit Skript geht es sie Schritt für Schritt durch
 ///   (Fotostellen `vorgeschichte` und `vorstellung` am ersten Schritt jedes
@@ -90,6 +91,9 @@ class PartyDev {
   /// „Dein Moment“ (`einfluss=1`, Finale §3).
   final bool einfluss;
 
+  /// Der Tisch zieht die Schlüsse selbst (`kombinieren=1`).
+  final bool kombinieren;
+
   const PartyDev({
     this.fall = 'schlosskeller',
     this.code,
@@ -114,6 +118,7 @@ class PartyDev {
     this.solo = false,
     this.einstimmung = false,
     this.einfluss = false,
+    this.kombinieren = false,
   });
 
   /// Aus den URL-Parametern; `null` ohne `party=`.
@@ -147,6 +152,7 @@ class PartyDev {
       solo: q['solo'] == '1',
       einstimmung: q['einstimmung'] == '1',
       einfluss: q['einfluss'] == '1',
+      kombinieren: q['kombinieren'] == '1',
     );
   }
 
@@ -239,7 +245,7 @@ class PartySkript {
         s.zurEinrichtung();
       case PartyPhase.einrichtung:
         await _foto('einrichtung');
-        s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, solo: dev.solo, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s));
+        s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, solo: dev.solo, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s), kombinieren: dev.kombinieren);
         if (dev.dauerSekunden != null) s.rundendauer = Duration(seconds: dev.dauerSekunden!);
         if (dev.zeitraffer != null) s.zeitraffer = dev.zeitraffer!;
       case PartyPhase.intro when s.einstimmung != null:
@@ -482,7 +488,7 @@ class PartySkript {
         case PartyPhase.titel:
           s.zurEinrichtung();
         case PartyPhase.einrichtung:
-          s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, solo: dev.solo, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s));
+          s.einrichten(rollen: dev.rollen ?? 7, detektiv: dev.detektiv, solo: dev.solo, code: dev.fallCode(s.kanon), fassung: dev.fassungFuer(s), einstimmung: dev.einstimmungFuer(s), einfluss: dev.einflussFuer(s), kombinieren: dev.kombinieren);
         case PartyPhase.entscheidungen:
           // Nur der explizite Standbild-Einstieg überspringt das Rendering.
           // Der vollständige E2E-Lauf unten wartet auf echte Kartenaktionen.

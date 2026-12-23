@@ -5668,4 +5668,74 @@ class LDe extends L {
 
   @override
   String get protokoll_zeigen => 'Protokoll zeigen';
+
+  @override
+  String get kombinieren_titel => 'Wer zieht die Schlüsse?';
+
+  @override
+  String get kombinieren_hilfe => 'Das Resümee hilft';
+
+  @override
+  String get kombinieren_hilfe_hinweis =>
+      'Nach jeder Runde steht im Resümee, wer noch verdächtig ist.';
+
+  @override
+  String kombinieren_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Ich kombiniere selbst',
+      'other': 'Wir kombinieren selbst',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kombinieren_selbst_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllst du selbst aus.',
+      'other': 'Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllt ihr selbst aus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String resuemee_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Wer noch verdächtig ist, sagt dir diesmal niemand. Lies im Notizbuch nach und füll den Ermittlungsbogen aus.',
+      'other': 'Wer noch verdächtig ist, sagt euch diesmal niemand. Lest im Notizbuch nach und füllt den Ermittlungsbogen aus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Die Kreuze kommen aus deinen Funden. Tippe auf einen Namen, um ihn durchzustreichen.',
+      'other': 'Die Kreuze kommen aus euren Funden. Tippt auf einen Namen, um ihn durchzustreichen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_hinweis_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'Passt ein Fund zu einer Person, kreuzt du hier das Kästchen an. Tippe auf einen Namen, um ihn durchzustreichen.',
+      'other': 'Passt ein Fund zu einer Person, kreuzt ihr hier das Kästchen an. Tippt auf einen Namen, um ihn durchzustreichen.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_feld(String name, String art) {
+    return '$name, $art';
+  }
+
+  @override
+  String bogen_streichen(String name) {
+    return '$name durchstreichen';
+  }
+
+  @override
+  String bogen_gestrichen(String name) {
+    return '$name, durchgestrichen';
+  }
 }
