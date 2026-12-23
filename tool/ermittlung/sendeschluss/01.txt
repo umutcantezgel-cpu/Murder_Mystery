@@ -53,7 +53,7 @@ Heute läuft die letzte Folge. Du stehst im Studio und suchst deinen Klappstuhl.
 = What did you really hear in the dark? Ask at the sound effects table.
 ? Poldi steht im Studio, ganz unten links. Er zeigt dir seine Sachen gern.
 = Poldi is in the studio, at the bottom left. He loves to show off his things.
-@ziel z_haus wenn=raetsel:r_geraeusche fertig=f_brille,raetsel:r_ansage,f_marken
+@ziel z_haus wenn=raetsel:r_geraeusche fertig=sd_brille,raetsel:r_ansage,sd_marken
 # Bis zum Abend geht noch dreierlei schief. Hilf Quast, Marlies und Bruno.
 = Three more things go wrong before the evening. Help Quast, Marlies and Bruno.
 ? Quast steht in der Kantine und hat seine Brille verloren. Sie liegt auf seinem Schreibtisch, unter etwas.
@@ -62,14 +62,14 @@ Heute läuft die letzte Folge. Du stehst im Studio und suchst deinen Klappstuhl.
 = Marlies is in the corridor. She has torn a slip of paper that doesn't exist.
 ? Bruno klebt an Kamera zwei Zeichen auf den Boden. Hilf ihm, sie zuzuordnen.
 = Bruno is by camera two, sticking marks on the floor. Help him work out which is whose.
-@ziel z_abend wenn=ereignis:e_umschlag fertig=f_dolch,f_pause
+@ziel z_abend wenn=ereignis:e_umschlag fertig=sd_dolch,sd_pause
 # Zwei Stunden noch. Sieh nach dem Dolch und hör dir das Pausenzeichen an.
 = Two hours to go. Check the dagger and listen to the interval signal.
 ? Thea hat den Theaterdolch auf das Tischchen neben dem Ohrensessel gelegt.
 = Thea has put the stage dagger on the little table beside the wing chair.
 ? Hedda sitzt in der Tonkabine. Man kommt durch die Regie hinein.
 = Hedda is in the sound booth. You get in through the control room.
-@ziel z_kaffee wenn=f_dolch,f_pause fertig=griff:theke.kaffee
+@ziel z_kaffee wenn=sd_dolch,sd_pause fertig=griff:theke.kaffee
 # Zehn nach acht. Hol dir einen Kaffee, bevor die Türen zugehen.
 = Ten past eight. Get yourself a coffee before the doors close.
 ? An der Ausgabe der Kantine. Es ist der einzige Ort in diesem Haus, den du wirklich magst.
@@ -297,7 +297,7 @@ Drei Wände des Salons sind gemalt, die vierte fehlt. Dort steht das ganze Land 
 = Sit down in it
 „Augen offen lassen!“, ruft Enzo. „Sie sind tot, aber Sie sind neugierig!“ Aus einem Lautsprecher zählt Voss rückwärts, drei, zwei, eins.
 = “Keep your eyes open!” calls Enzo. “You're dead, but you're curious!” From a loudspeaker Voss counts down: three, two, one.
-@ereignis e_probe wenn=griff:sessel.sitzen zu=am_ohrensessel
+@ereignis e_probe wenn=griff:sessel.sitzen gibt=sd_acht zu=am_ohrensessel
 # Nummer Siebzehn
 = Number Seventeen
 Es klackt, und die Welt ist weg.
@@ -342,7 +342,7 @@ Der alte Herr hinter dem Tisch trägt links einen schwarzen Herrenschuh und rech
 = Two different shoes?
 poldi: Links geht der Lord, rechts geht die Lady. Wenn sie einander entgegenkommen, tut mir am Abend die Hüfte weh.
 = The lord walks on the left, the lady walks on the right. When they come towards each other, my hip hurts in the evening.
-+thema acht wenn=ereignis:e_probe gibt=f_acht
++thema acht wenn=ereignis:e_probe
 # Es waren acht Schritte.
 = There were eight footsteps.
 poldi: Sie haben mitgezählt! Acht, mein Lieber, keiner mehr und keiner weniger. Seit dreißig Jahren mach ich Schritte. Bei acht bekommt man Angst, bei neun wird einem fad.
@@ -366,7 +366,7 @@ poldi: Eben. Die kommt auch nimmer.
 +nichts
 poldi: Klingt hohl.
 = Sounds hollow.
-@fakt f_acht aussage
+@fakt sd_acht aussage bleibt
 # Acht Schritte
 = Eight footsteps
 In der Dunkelminute macht Poldi in seiner Kieskiste genau acht Schritte. Keinen mehr und keinen weniger.
@@ -458,7 +458,7 @@ quast: Lenz! Haben Sie zufällig meine Brille? Oder Kuchen?
 = Where did you last have them?
 quast: Beim Lesen. Ich habe heute Nachmittag etwas sehr Schönes gelesen. Es war von mir. Danach war sie weg.
 = When I was reading. I read something very beautiful this afternoon. It was by me. After that they were gone.
-+zeige f_brille
++zeige sd_brille
 quast: Unter dem Teller! Da habe ich sogar nachgesehen. Aber ohne Brille.
 = Under the plate! I even looked there. But without my glasses.
 +thema dover
@@ -486,7 +486,7 @@ quast: Schreiben Sie das auf? Dann schreibe ich es ab.
 = Quast's desk
 Hier arbeitet jemand, der nie etwas wegwirft und nie etwas findet. Die Schreibunterlage ist aus Leder und voller Tinte.
 = Somebody works here who never throws anything away and never finds anything. The leather desk pad is covered in ink.
-+griff suchen raetsel=r_brille wenn=m_brille gibt=f_brille
++griff suchen raetsel=r_brille wenn=m_brille gibt=sd_brille
 # Nach der Brille suchen
 = Look for the glasses
 Du steckst die Brille ein. Den Kuchen lässt du liegen. Er sieht aus, als hätte er noch etwas vor.
@@ -533,7 +533,7 @@ Fast leer. Es war ein fleißiger Nachmittag.
 = Lift the plate.
 ? Zwei Dinge sieht man nur mit der Lupe: etwas Rotes und etwas sehr Gerades.
 = Two things can only be seen with the magnifying glass: something red and something very straight.
-@fakt f_brille ding
+@fakt sd_brille ding bleibt
 # Quasts Brille
 = Quast's glasses
 Sie lag unter dem Kuchenteller. Auf dem Teller lagen zwei Gabeln. Er hatte heute also Besuch zum Kuchen.
@@ -543,7 +543,7 @@ Sie lag unter dem Kuchenteller. Auf dem Teller lagen zwei Gabeln. Er hatte heute
 = The letter opener was still on the desk in the afternoon
 Schwer, mit verziertem Griff. Der Theaterdolch der Serie ist nach ihm gebaut. Man kann die beiden leicht verwechseln.
 = Heavy, with an ornate handle. The stage dagger in the series is modelled on it. The two are easy to mix up.
-@schluss f_brille gibt=sd_oeffner
+@schluss sd_brille gibt=sd_oeffner
 Neben der Brille lag der Brieföffner. Du hast ihn einmal in die Hand genommen und wieder hingelegt. Er war kalt und viel zu schwer für Briefe.
 = The letter opener was lying next to the glasses. You picked it up once and put it down again. It was cold and far too heavy for letters.
 
@@ -643,7 +643,7 @@ bruno: Unscharf.
 = Marks on the floor
 Kreuz, Punkt, Strich, Ring, Pfeil. Ohne Zettel sieht es aus, als hätte hier ein sehr ordentliches Huhn getanzt.
 = Cross, dot, line, ring, arrow. Without a key it looks as if a very tidy chicken had been dancing here.
-+griff ordnen raetsel=r_marken gibt=f_marken wenn=!raetsel:r_marken
++griff ordnen raetsel=r_marken gibt=sd_marken wenn=!raetsel:r_marken
 # Die Zeichen verteilen
 = Sort out the marks
 bruno: Scharf.
@@ -692,7 +692,7 @@ Bruno sagt: Ich bleibe, wo ich bin.
 = Start with the dead man. He is the easiest.
 ? Vera steht neben Poldi, aber nicht im Kies.
 = Vera stands next to Poldi, but not in the gravel.
-@fakt f_marken schrift
+@fakt sd_marken schrift bleibt
 # Wer in der Dunkelminute wo steht
 = Who stands where in the dark minute
 Quast sitzt im Ohrensessel. Vera wartet neben Poldi an der Kieskiste. Bruno sitzt hinter Kamera zwei, Enzo steht am Lichtpult. Die anderen haben im Studio nichts zu suchen.
@@ -818,7 +818,7 @@ Ein Stapel weißer Handtücher, in jeder Ecke zwei Buchstaben aus blauem Garn: T
 
 // ---------------------------------------------------------------- Der Umschlag
 
-@ereignis e_umschlag wenn=raetsel:r_geraeusche,f_brille,raetsel:r_ansage,f_marken,stelle:brett_liste zeit=abend zu=9.5/11.5
+@ereignis e_umschlag wenn=raetsel:r_geraeusche,sd_brille,raetsel:r_ansage,sd_marken,stelle:brett_liste zeit=abend zu=9.5/11.5
 # Halb Sieben
 = Half Past Six
 Draußen ist es dunkel. Etwas Feines tickt gegen die Scheiben, als würde jemand mit Nadeln werfen. Der Eisregen ist pünktlich.
@@ -878,7 +878,7 @@ quast: Tue ich das? Ich habe seit zehn Jahren nicht gepfiffen. Es ist ein gutes 
 = Have you told people that?
 quast: Dann wäre es ja keine Überraschung.
 = Then it wouldn't be a surprise.
-+thema besuch wenn=f_brille
++thema besuch wenn=sd_brille
 # Mit wem haben Sie heute Kuchen gegessen?
 = Who did you have cake with today?
 Er legt den Finger auf die Lippen. Der Finger ist blau.
@@ -910,14 +910,14 @@ thea: Nicht reden. Trocknen lassen.
 = The little table beside the chair
 Eine Lampe ohne Kabel, ein Buch ohne Seiten und der Dolch. Viertel nach sieben. In einer Stunde gehen die Türen zu.
 = A lamp without a cable, a book without pages, and the dagger. Quarter past seven. The doors close in an hour.
-+griff druecken gibt=f_dolch
++griff druecken gibt=sd_dolch
 # Den Dolch andrücken
 = Press the dagger
 Du drückst die Spitze gegen deine Handfläche. Es macht Klick, und die Klinge verschwindet im Griff. Noch einmal. Klick. Niemand könnte sich daran wehtun, und wenn er es den ganzen Abend versuchte.
 = You press the point against your palm. There is a click, and the blade vanishes into the handle. Once more. Click. Nobody could hurt themselves with it, not if they tried all evening.
 Eigentlich sollte man das kurz vor dem Rotlicht machen. Aber es steht ja jetzt am Brett. Irgendjemand wird es lesen.
 = Really, this ought to be done just before the red light. But it is on the board now. Somebody is bound to read it.
-@fakt f_dolch ding
+@fakt sd_dolch ding bleibt
 # Der Theaterdolch
 = The stage dagger
 Um Viertel nach sieben hast du ihn selbst angedrückt, zweimal. Die Klinge verschwindet im Griff. Er ist so gefährlich wie ein Löffel.
@@ -944,7 +944,7 @@ hedda: Sie atmen durch den Mund. Das macht mir die Aufnahme kaputt.
 = The musical box of Fir Hill
 Vier Töne, dann eine Pause, dann noch einmal vier. Das ganze Land kennt sie und könnte sie nicht nachsingen.
 = Four notes, then a pause, then four again. The whole country knows them and couldn't sing them back.
-+griff spielen raetsel=r_pause gibt=f_pause
++griff spielen raetsel=r_pause gibt=sd_pause
 # Das Pausenzeichen nachspielen
 = Play back the interval signal
 Hedda sieht dich zum ersten Mal richtig an. „Die Töne heißen C, A, F, E“, sagt sie. „Haben Sie es gemerkt? Es ist das Einzige in diesem Haus, das man lesen und hören und trinken kann.“
@@ -962,7 +962,7 @@ $ tempo: 80
 $ schwer: "leicht"
 ? Die Tasten leuchten, wenn sie an der Reihe sind.
 = The keys light up when it is their turn.
-@fakt f_pause gedanke
+@fakt sd_pause gedanke bleibt
 # Das Pausenzeichen
 = The interval signal
 Vier Töne: C, A, F, E. Man kann sie hören und lesen. Und wenn man in diesem Haus arbeitet, denkt man dabei an die Kantine.
@@ -971,12 +971,12 @@ Vier Töne: C, A, F, E. Man kann sie hören und lesen. Und wenn man in diesem Ha
 @gespraech marlies wenn=ereignis:e_umschlag
 Marlies sitzt im Frisierstuhl und übt das Einatmen.
 = Marlies is sitting in the hairdresser's chair, practising breathing in.
-+thema telefon wenn=f_dolch gibt=f_telefon
++thema telefon wenn=sd_dolch gibt=f_telefon
 # Sie sehen besorgt aus.
 = You look worried.
 marlies: Ich bin eben am Autorenzimmer vorbeigegangen. Herr Quast hat telefoniert. Er sagte: „Das Ende bleibt, wie es ist.“ Und dann hat er aufgelegt, sehr sanft. Warum legt jemand so sanft auf?
 = I have just walked past the writer's room. Mr Quast was on the phone. He said: “The ending stays as it is.” And then he hung up, very gently. Why would anybody hang up so gently?
-+thema geschenk
++thema geschenk gibt=sd_fahrkarte
 # Von wem ist eigentlich die Fahrkarte?
 = Who gave you the train ticket, by the way?
 marlies: Von einer sehr netten Dame. Ich habe ihr dafür einen Gefallen getan, einen winzigen. Und jetzt muss ich einatmen, sonst kommt das Wort zu früh.
@@ -989,6 +989,12 @@ marlies: Wir unterbrechen für eine kurze Pause.
 = A sentence on the telephone
 Kurz vor acht hörte Marlies Quast telefonieren. Er sagte: „Das Ende bleibt, wie es ist.“ Dann legte er sehr sanft auf.
 = Shortly before eight Marlies heard Quast on the phone. He said: “The ending stays as it is.” Then he hung up very gently.
+
+@fakt sd_fahrkarte aussage bleibt amRand
+# Eine Fahrkarte nach Hamburg
+= A ticket to Hamburg
+Marlies hat sie von einer sehr netten Dame bekommen, für einen winzigen Gefallen. In Hamburg suchen sie Ansagerinnen.
+= Marlies was given it by a very nice lady, in return for a tiny favour. They are looking for announcers in Hamburg.
 
 @gespraech vera wenn=ereignis:e_umschlag
 Vera trägt jetzt das rubinrote Kleid und eine weiße Stola mit langen Fransen. Im Fernsehen wird beides grau sein.
@@ -1049,7 +1055,7 @@ poldi: Pst. Die Maus.
 
 // ---------------------------------------------------------------- Rotlicht
 
-@ereignis e_acht wenn=f_dolch,f_pause
+@ereignis e_acht wenn=sd_dolch,sd_pause
 # Acht Uhr
 = Eight O'Clock
 Herr Knopp geht heim. Er hat Spikes unter den Schuhen und eine Tüte Salzstangen unter dem Arm. „Wer ist denn nun der Mörder?“, ruft er durch den Flur. „Wo ist nur meine Brille?“, ruft Quast zurück.

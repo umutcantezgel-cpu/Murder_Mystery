@@ -113,10 +113,11 @@
    "amRand": true
   },
   {
-   "id": "f_acht",
+   "id": "sd_acht",
    "titel": "Acht Schritte",
    "text": "In der Dunkelminute macht Poldi in seiner Kieskiste genau acht Schritte. Keinen mehr und keinen weniger.",
-   "art": "aussage"
+   "art": "aussage",
+   "bleibt": true
   },
   {
    "id": "f_echt",
@@ -125,10 +126,11 @@
    "art": "gedanke"
   },
   {
-   "id": "f_brille",
+   "id": "sd_brille",
    "titel": "Quasts Brille",
    "text": "Sie lag unter dem Kuchenteller. Auf dem Teller lagen zwei Gabeln. Er hatte heute also Besuch zum Kuchen.",
-   "art": "ding"
+   "art": "ding",
+   "bleibt": true
   },
   {
    "id": "sd_oeffner",
@@ -138,10 +140,11 @@
    "bleibt": true
   },
   {
-   "id": "f_marken",
+   "id": "sd_marken",
    "titel": "Wer in der Dunkelminute wo steht",
    "text": "Quast sitzt im Ohrensessel. Vera wartet neben Poldi an der Kieskiste. Bruno sitzt hinter Kamera zwei, Enzo steht am Lichtpult. Die anderen haben im Studio nichts zu suchen.",
-   "art": "schrift"
+   "art": "schrift",
+   "bleibt": true
   },
   {
    "id": "f_schrei",
@@ -150,22 +153,32 @@
    "art": "aussage"
   },
   {
-   "id": "f_dolch",
+   "id": "sd_dolch",
    "titel": "Der Theaterdolch",
    "text": "Um Viertel nach sieben hast du ihn selbst angedrückt, zweimal. Die Klinge verschwindet im Griff. Er ist so gefährlich wie ein Löffel.",
-   "art": "ding"
+   "art": "ding",
+   "bleibt": true
   },
   {
-   "id": "f_pause",
+   "id": "sd_pause",
    "titel": "Das Pausenzeichen",
    "text": "Vier Töne: C, A, F, E. Man kann sie hören und lesen. Und wenn man in diesem Haus arbeitet, denkt man dabei an die Kantine.",
-   "art": "gedanke"
+   "art": "gedanke",
+   "bleibt": true
   },
   {
    "id": "f_telefon",
    "titel": "Ein Satz am Telefon",
    "text": "Kurz vor acht hörte Marlies Quast telefonieren. Er sagte: „Das Ende bleibt, wie es ist.“ Dann legte er sehr sanft auf.",
    "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "sd_fahrkarte",
+   "titel": "Eine Fahrkarte nach Hamburg",
+   "text": "Marlies hat sie von einer sehr netten Dame bekommen, für einen winzigen Gefallen. In Hamburg suchen sie Ansagerinnen.",
+   "art": "aussage",
+   "bleibt": true,
    "amRand": true
   }
  ],
@@ -321,7 +334,7 @@
       "Du steckst die Brille ein. Den Kuchen lässt du liegen. Er sieht aus, als hätte er noch etwas vor."
      ],
      "gibt": [
-      "f_brille"
+      "sd_brille"
      ],
      "wenn": [
       "m_brille"
@@ -386,7 +399,7 @@
       "Es ist ein großes Lob. Du merkst es dir für schlechte Tage."
      ],
      "gibt": [
-      "f_marken"
+      "sd_marken"
      ],
      "wenn": [
       "!raetsel:r_marken"
@@ -450,7 +463,7 @@
       "Eigentlich sollte man das kurz vor dem Rotlicht machen. Aber es steht ja jetzt am Brett. Irgendjemand wird es lesen."
      ],
      "gibt": [
-      "f_dolch"
+      "sd_dolch"
      ]
     }
    ]
@@ -473,7 +486,7 @@
       "Hedda sieht dich zum ersten Mal richtig an. „Die Töne heißen C, A, F, E“, sagt sie. „Haben Sie es gemerkt? Es ist das Einzige in diesem Haus, das man lesen und hören und trinken kann.“"
      ],
      "gibt": [
-      "f_pause"
+      "sd_pause"
      ],
      "raetsel": "r_pause"
     }
@@ -811,9 +824,6 @@
        "text": "Sie haben mitgezählt! Acht, mein Lieber, keiner mehr und keiner weniger. Seit dreißig Jahren mach ich Schritte. Bei acht bekommt man Angst, bei neun wird einem fad."
       }
      ],
-     "gibt": [
-      "f_acht"
-     ],
      "wenn": [
       "ereignis:e_probe"
      ]
@@ -918,7 +928,7 @@
    "reaktionen": [
     {
      "fakt": [
-      "f_brille"
+      "sd_brille"
      ],
      "zeilen": [
       {
@@ -1273,7 +1283,7 @@
       }
      ],
      "wenn": [
-      "f_brille"
+      "sd_brille"
      ]
     }
    ],
@@ -1390,7 +1400,7 @@
       "f_telefon"
      ],
      "wenn": [
-      "f_dolch"
+      "sd_dolch"
      ]
     },
     {
@@ -1401,6 +1411,9 @@
        "wer": "marlies",
        "text": "Von einer sehr netten Dame. Ich habe ihr dafür einen Gefallen getan, einen winzigen. Und jetzt muss ich einatmen, sonst kommt das Wort zu früh."
       }
+     ],
+     "gibt": [
+      "sd_fahrkarte"
      ]
     }
    ],
@@ -1857,7 +1870,7 @@
  "schluesse": [
   {
    "aus": [
-    "f_brille"
+    "sd_brille"
    ],
    "zeilen": [
     "Neben der Brille lag der Brieföffner. Du hast ihn einmal in die Hand genommen und wieder hingelegt. Er war kalt und viel zu schwer für Briefe."
@@ -1931,9 +1944,9 @@
     "raetsel:r_geraeusche"
    ],
    "fertig": [
-    "f_brille",
+    "sd_brille",
     "raetsel:r_ansage",
-    "f_marken"
+    "sd_marken"
    ]
   },
   {
@@ -1947,8 +1960,8 @@
     "ereignis:e_umschlag"
    ],
    "fertig": [
-    "f_dolch",
-    "f_pause"
+    "sd_dolch",
+    "sd_pause"
    ]
   },
   {
@@ -1958,8 +1971,8 @@
     "An der Ausgabe der Kantine. Es ist der einzige Ort in diesem Haus, den du wirklich magst."
    ],
    "wenn": [
-    "f_dolch",
-    "f_pause"
+    "sd_dolch",
+    "sd_pause"
    ],
    "fertig": [
     "griff:theke.kaffee"
@@ -2044,6 +2057,9 @@
    "wenn": [
     "griff:sessel.sitzen"
    ],
+   "gibt": [
+    "sd_acht"
+   ],
    "titel": "Nummer Siebzehn",
    "zu": "am_ohrensessel",
    "personen": {
@@ -2077,9 +2093,9 @@
    ],
    "wenn": [
     "raetsel:r_geraeusche",
-    "f_brille",
+    "sd_brille",
     "raetsel:r_ansage",
-    "f_marken",
+    "sd_marken",
     "stelle:brett_liste"
    ],
    "titel": "Halb Sieben",
@@ -2157,8 +2173,8 @@
     "Es ist das letzte Mal, dass die beiden es sagen. Aber das weißt du nicht."
    ],
    "wenn": [
-    "f_dolch",
-    "f_pause"
+    "sd_dolch",
+    "sd_pause"
    ],
    "titel": "Acht Uhr",
    "personen": {

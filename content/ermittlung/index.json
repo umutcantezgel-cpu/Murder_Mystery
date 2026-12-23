@@ -51,6 +51,7 @@
   "nachtexpress_08",
   "nachtexpress_09",
   "sendeschluss_01",
+  "sendeschluss_02",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -622,6 +623,17 @@
     "en": "Lenz advises a crime series, and nobody listens. Tonight the last episode goes out, live. Before that, the lights go out once more, just to practise."
    },
    "minuten": 50
+  },
+  "sendeschluss_02": {
+   "titel": {
+    "de": "Bitte warten",
+    "en": "Please Stand By"
+   },
+   "untertitel": {
+    "de": "Um neun geht das Licht aus. Um eine Minute nach neun geht es wieder an, und das ganze Land bewundert einen Toten. Er ist nämlich wirklich einer.",
+    "en": "At nine the lights go out. At one minute past nine they come back on, and the whole country admires a dead man. The trouble is, he really is one."
+   },
+   "minuten": 55
   },
   "abendfrieden_01": {
    "titel": {
@@ -1322,7 +1334,22 @@
   "ne_greta_tor": "nachtexpress_09",
   "buch_brandt_zwei": "nachtexpress_09",
   "sd_liste": "sendeschluss_01",
+  "sd_acht": "sendeschluss_01",
+  "sd_brille": "sendeschluss_01",
   "sd_oeffner": "sendeschluss_01",
+  "sd_marken": "sendeschluss_01",
+  "sd_dolch": "sendeschluss_01",
+  "sd_pause": "sendeschluss_01",
+  "sd_fahrkarte": "sendeschluss_01",
+  "sd_tafel": "sendeschluss_02",
+  "sd_tasche": "sendeschluss_02",
+  "sd_getauscht": "sendeschluss_02",
+  "sd_vorher": "sendeschluss_02",
+  "sd_zu": "sendeschluss_02",
+  "sd_faden": "sendeschluss_02",
+  "sd_drohung": "sendeschluss_02",
+  "sd_alibis": "sendeschluss_02",
+  "sd_wort": "sendeschluss_02",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
