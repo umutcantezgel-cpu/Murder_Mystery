@@ -4507,6 +4507,10 @@ class LEn extends L {
   String get party_intro_naechstes => 'Next picture';
 
   @override
+  String get pinnwand_hinweis =>
+      'A thread leads to everyone named on the note. It is not a verdict.';
+
+  @override
   String party_intro_bild(String nr, String anzahl) {
     return 'Picture $nr of $anzahl';
   }
