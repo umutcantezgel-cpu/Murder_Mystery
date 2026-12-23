@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
 
 import '../detektei/filmplakat.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'sitzung.dart';
 
@@ -61,11 +62,13 @@ class _Verlauf extends StatelessWidget {
     PartyPhase.ende => 7,
   };
 
+  List<String> stationen(L l) => [l.verlauf_rollen, l.verlauf_auftakt, for (var r = 1; r <= 3; r++) l.verlauf_runde(r), l.verlauf_anklage, l.verlauf_aufloesung];
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final f = MFarben.von(context);
-    final stationen = [l.verlauf_rollen, l.verlauf_auftakt, for (var r = 1; r <= 3; r++) l.verlauf_runde(r), l.verlauf_anklage, l.verlauf_aufloesung];
+    final stationen = this.stationen(l);
     final jetzt = _jetzt;
     return Semantics(
       container: true,
@@ -105,4 +108,47 @@ class _Verlauf extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Der Verlauf der Nacht als schmaler Filmstreifen, für Szenen ohne linke Spalte und fürs Handy:
+/// je Station ein schräges Feld, die aktuelle breit mit ihrem Namen.
+class VerlaufStreifen extends StatelessWidget {
+  const VerlaufStreifen({super.key, required this.sitzung});
+
+  final PartySitzung sitzung;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: sitzung,
+        builder: (context, _) {
+          final l = oberflaeche;
+          final f = MFarben.von(context);
+          final breit = MRahmen.doppelseite(context);
+          final verlauf = _Verlauf(phase: sitzung.phase, runde: sitzung.runde);
+          final namen = verlauf.stationen(l), jetzt = verlauf._jetzt;
+          Widget feld(int i) => DecoratedBox(
+                decoration: ShapeDecoration(color: i < jetzt ? f.akzent : Colors.white.withValues(alpha: 0.26), shape: const MSchraege(schraege: 5, links: true)),
+                child: SizedBox(height: 7, width: breit ? 34 : null),
+              );
+          final felder = [
+            for (var i = 0; i < namen.length; i++)
+              if (i == jetzt)
+                DecoratedBox(
+                  decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 9, links: true)),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 2, 16, 3),
+                    child: Text(namen[i].toUpperCase(), maxLines: 1, style: MRohSchrift.knopf.copyWith(fontSize: breit ? 18 : 14, color: f.signalAuf)),
+                  ),
+                )
+              else
+                breit ? feld(i) : Expanded(child: feld(i)),
+          ];
+          return Semantics(
+            container: true,
+            label: '${l.verlauf_titel}: ${jetzt < namen.length ? namen[jetzt] : namen.last}',
+            excludeSemantics: true,
+            child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: Row(mainAxisSize: breit ? MainAxisSize.min : MainAxisSize.max, spacing: 4, children: felder)),
+          );
+        },
+      );
 }

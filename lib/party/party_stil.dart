@@ -55,6 +55,7 @@ class PartyRahmen extends StatelessWidget {
     this.scroll = true,
     this.linkeSpalte,
     this.buehne = false,
+    this.weit = false,
   });
 
   final Widget child;
@@ -67,31 +68,71 @@ class PartyRahmen extends StatelessWidget {
   /// Wie bei [MRahmen]: feste linke Spalte und Szene über die ganze rechte Seite.
   final Widget? linkeSpalte;
   final bool buehne;
+  final bool weit;
 
   @override
-  Widget build(BuildContext context) {
-    final hinweis = aktionen.isEmpty ? null : PartyFussHinweis.von(context);
-    return MRahmen(
+  Widget build(BuildContext context) => MRahmen(
       marke: marke,
       titel: titel,
       untertitel: untertitel,
-      aktionen: [
-        // Eine eigene Zeile vor den Knöpfen: Sie erklärt, warum „Weiter“ hier ruht.
-        if (hinweis != null)
-          Container(
-            key: MRahmen.hinweisSchluessel,
-            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-            alignment: Alignment.centerLeft,
-            child: Text(hinweis, style: context.schrift.leise),
-          ),
-        ...aktionen,
-      ],
+      aktionen: _mitHinweis(context, aktionen),
       scroll: scroll,
       linkeSpalte: linkeSpalte,
       buehne: buehne,
+      weit: weit,
       child: child,
     );
-  }
+}
+
+/// Eine Filmszene des Abends ([MFilmszene]): wie [PartyRahmen] mit dem Satz im Fuß, dazu oben der
+/// Verlauf der Nacht. [offen] lässt mehr oder weniger von der Kulisse sehen.
+class PartySzene extends StatelessWidget {
+  const PartySzene({super.key, this.bild, this.figuren, this.marke, this.titel, required this.text, this.aktionen = const [], this.onTippen, this.textBreite = 860, this.kulisse = 1, this.offen = 0.9});
+
+  final Widget? bild;
+  final Widget? figuren;
+  final String? marke;
+  final String? titel;
+  final Widget text;
+  final List<Widget> aktionen;
+  final VoidCallback? onTippen;
+  final double textBreite;
+
+  /// Welche der vier Kulissen der Akte dahinter steht, solange es kein [bild] gibt.
+  final int kulisse;
+  final double offen;
+
+  @override
+  Widget build(BuildContext context) => MKulisse(
+        bild: kulisse,
+        offen: offen,
+        child: MFilmszene(
+          bild: bild,
+          figuren: figuren,
+          marke: marke,
+          titel: titel,
+          oben: MRahmenBeilage.streifenVon(context),
+          text: text,
+          aktionen: _mitHinweis(context, aktionen),
+          onTippen: onTippen,
+          textBreite: textBreite,
+        ),
+      );
+}
+
+/// Eine eigene Zeile vor den Knöpfen: Sie erklärt, warum „Weiter“ hier ruht.
+List<Widget> _mitHinweis(BuildContext context, List<Widget> aktionen) {
+  final hinweis = aktionen.isEmpty ? null : PartyFussHinweis.von(context);
+  return [
+    if (hinweis != null)
+      Container(
+        key: MRahmen.hinweisSchluessel,
+        constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+        alignment: Alignment.centerLeft,
+        child: Text(hinweis, style: context.schrift.leise),
+      ),
+    ...aktionen,
+  ];
 }
 
 /// Ein Satz im Fuß jedes [PartyRahmen] vor den Knöpfen. Online sagt er etwa

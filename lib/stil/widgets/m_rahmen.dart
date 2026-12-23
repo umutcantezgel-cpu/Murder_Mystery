@@ -34,17 +34,22 @@ class MNebensache extends StatelessWidget implements RahmenNebensache {
 /// Beilage für die linke Spalte aller Doppelseiten darunter, solange ein
 /// Bildschirm dort nichts Eigenes zeigt (am Abend: Akte und Verlauf der Nacht).
 class MRahmenBeilage extends InheritedWidget {
-  const MRahmenBeilage({super.key, required this.beilage, required super.child});
+  const MRahmenBeilage({super.key, required this.beilage, this.streifen, required super.child});
 
   final Widget beilage;
+
+  /// Dasselbe als schmaler Streifen, für Seiten ohne linke Spalte ([MFilmszene]).
+  final Widget? streifen;
 
   /// So viel Höhe bekommt die Beilage immer; reicht der Platz nicht, rollt die Spalte.
   static const mindestens = 200.0;
 
   static Widget? von(BuildContext context) => context.dependOnInheritedWidgetOfExactType<MRahmenBeilage>()?.beilage;
 
+  static Widget? streifenVon(BuildContext context) => context.dependOnInheritedWidgetOfExactType<MRahmenBeilage>()?.streifen;
+
   @override
-  bool updateShouldNotify(MRahmenBeilage alt) => alt.beilage != beilage;
+  bool updateShouldNotify(MRahmenBeilage alt) => alt.beilage != beilage || alt.streifen != streifen;
 }
 
 /// Seitenrahmen des Spiels: Hintergrund ([MHintergrund]), Kopf (Marke, Titel,
@@ -170,7 +175,7 @@ class MRahmen extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: MMass.breite),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s12, MMass.s20, MMass.s12),
-                  child: _Fussleiste(haupt: aktionen.lastIndexWhere((a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion), children: aktionen),
+                  child: MFussleiste(children: aktionen),
                 ),
               ),
             ),
@@ -320,6 +325,16 @@ class _SpaltenRolleState extends State<_SpaltenRolle> {
           ),
         ),
       );
+}
+
+/// Die Knöpfe am unteren Rand einer schmalen Seite; welcher die Hauptaktion ist, sagt [RahmenKnopf].
+class MFussleiste extends StatelessWidget {
+  const MFussleiste({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => _Fussleiste(haupt: children.lastIndexWhere((a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion), children: children);
 }
 
 /// Die Knöpfe unter einer einspaltigen Seite: Die Hauptaktion nimmt, was die anderen in ihrer

@@ -5,6 +5,7 @@ import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
 import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
+import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
 import '../runden_uhr.dart';
 import '../sitzung.dart';
@@ -186,41 +187,20 @@ class _RundeBildschirmState extends State<RundeBildschirm> {
   /// Zwischenstufe: Das Gerät geht an diese Person; erst ihr Knopf öffnet den Zettel.
   Widget _zwischenstufe(String rolle) {
     final name = s.spielerName(rolle);
-    return PartyRahmen(
-      marke: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
-      titel: s.rundenName,
-      child: MBlatt(
-        art: PapierArt.telegramm,
-        padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
-        neigung: -0.006,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(child: MSiegel(kuerzel: AkteStil.fuer(s.daten.fall).sigel, farbe: context.farben.gefahr, groesse: 54)),
-            const SizedBox(height: 16),
-            Text(s.ui(_befragt != null ? 'ui.befragung.geraet' : 'ui.verdeckt.weitergeben', {'name': name}),
-                style: MPapierSchrift.ueberschrift, textAlign: TextAlign.center),
-            const SizedBox(height: 20),
-            PartyKnopf(
-              text: s.ui('ui.verdeckt.frage', {'name': name}),
-              onPressed: () {
-                setState(() => _vorbereitet = null);
-                s.zeigeVerdeckt(rolle);
-              },
-            ),
-            const SizedBox(height: 10),
-            PartyKnopf(
-              text: s.ui('ui.allgemein.zurueck'),
-              haupt: false,
-              onPressed: () => setState(() {
-                _vorbereitet = null;
-                _befragt = null;
-              }),
-            ),
-          ],
-        ),
-      ),
+    return GeraetAn(
+      sitzung: s,
+      rolle: rolle,
+      marke: '${s.ui('ui.allgemein.runde', {'nr': '${s.runde}'})}  ·  ${s.rundenName}',
+      text: s.ui(_befragt != null ? 'ui.befragung.geraet' : 'ui.verdeckt.weitergeben', {'name': name}),
+      zeigen: s.ui('ui.verdeckt.frage', {'name': name}),
+      onZeigen: () {
+        setState(() => _vorbereitet = null);
+        s.zeigeVerdeckt(rolle);
+      },
+      onZurueck: () => setState(() {
+        _vorbereitet = null;
+        _befragt = null;
+      }),
     );
   }
 

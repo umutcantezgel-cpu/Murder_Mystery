@@ -20,6 +20,7 @@ export 'thema.dart';
 export 'tokens.dart';
 export 'widgets/m_abschnitt.dart';
 export 'widgets/m_chip.dart';
+export 'widgets/m_filmszene.dart';
 export 'widgets/m_ganze_worte.dart';
 export 'widgets/m_hintergrund.dart';
 export 'widgets/m_knopf.dart';

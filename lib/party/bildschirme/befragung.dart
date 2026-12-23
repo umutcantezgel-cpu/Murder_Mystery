@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:mordakte_core/mordakte_core.dart' show TischPaarung;
+import 'package:mordakte_core/mordakte_core.dart' show Besetzung, TischPaarung;
 
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
+import '../../ui/widgets/portrait.dart' show PortraitStimmung;
 import '../aussage_stimme.dart';
 import '../ersthinweis.dart';
-import '../erzaehler_ausgabe.dart';
+import '../erzaehler_szene.dart';
+import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
+import '../personenkachel.dart';
 import '../sitzung.dart';
 import '../stand/befragung_stand.dart';
 
 /// Solo im Modell befragung (A-051): Der Detektiv befragt drei bis fünf Bots,
-/// die festen und ein bis zwei frei gewählte. Jede Karte zeigt wen, das Thema
-/// und die Fragen; erst nach dem Antippen einer Frage steht die Antwort darunter.
-/// Darunter höchstens drei Zeilen „Am Tisch aufgeschnappt“: nur wer mit wem
-/// worüber spricht, nie eine Antwort. „Weiter“ erscheint erst, wenn die Runde
-/// durch ist.
-class BefragungBildschirm extends StatelessWidget {
+/// die festen und ein bis zwei frei gewählte.
+///
+/// Nach der Titelkarte der Runde stehen alle als Standbilder zur Wahl. Ein Tipp
+/// setzt die Person groß ins Bild ([VerhoerSzene]): erst das Thema und die
+/// Fragen, nach dem Antippen einer Frage ihre Antwort. Darunter höchstens drei
+/// Zeilen „Am Tisch aufgeschnappt“: nur wer mit wem worüber spricht, nie eine
+/// Antwort. „Weiter“ erscheint erst, wenn die Runde durch ist.
+class BefragungBildschirm extends StatefulWidget {
   const BefragungBildschirm({super.key, required this.sitzung});
 
   final PartySitzung sitzung;
@@ -25,54 +31,219 @@ class BefragungBildschirm extends StatelessWidget {
   static const aufgeschnappt = 3;
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(listenable: sitzung, builder: (context, _) => _bild(context));
+  State<BefragungBildschirm> createState() => _BefragungBildschirmState();
+}
 
-  Widget _bild(BuildContext context) {
-    final s = sitzung;
+class _BefragungBildschirmState extends State<BefragungBildschirm> {
+  PartySitzung get s => widget.sitzung;
+
+  late bool _beginn = !s.befragungen.any((k) => k.gefragt) && s.erzaehler.any(s.hatText);
+
+  /// Wer gerade im Bild ist.
+  String? _vor;
+
+  String get _runde => s.ui('ui.allgemein.runde', {'nr': '${s.runde}'});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: s,
+        builder: (context, _) {
+          if (_beginn) return _erzaehler();
+          final karte = s.befragungen.where((k) => k.id == _vor).firstOrNull;
+          return karte == null ? _uebersicht(context) : _verhoer(karte);
+        },
+      );
+
+  void _beginne() => setState(() => _beginn = false);
+
+  Widget _erzaehler() => ErzaehlerSzene(
+        sitzung: s,
+        kennungen: s.erzaehler,
+        kulisse: 1 + s.runde,
+        figuren: (context, nr) => nr == 0 ? rundenTitel(context, s) : null,
+        hinweis: const ErstHinweis(Ersthinweis.fragen, solo: true, rand: EdgeInsets.only(bottom: 16)),
+        onEnde: _beginne,
+        danach: [PartyKnopf(key: const ValueKey('solo-beginnen'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: _beginne)],
+      );
+
+  Widget _verhoer(BefragungKarte k) {
+    final weiter = [for (final n in s.befragungen) if (n.pflicht && !n.gefragt && n.id != k.id) n].firstOrNull;
+    return VerhoerSzene(
+      key: ValueKey('verhoer-${k.id}'),
+      sitzung: s,
+      karte: k,
+      marke: '$_runde  ·  ${s.ui('ui.befragung.titel')}',
+      onFrage: (f) => s.befragen(k.id, f),
+      aktionen: [
+        PartyKnopf(text: s.ui('ui.allgemein.zurueck'), haupt: false, icon: Icons.arrow_back_rounded, onPressed: () => setState(() => _vor = null)),
+        if (k.gefragt)
+          if (s.kannWeiter)
+            PartyKnopf(text: s.ui('ui.runde.weiter'), onPressed: s.weiter)
+          else if (weiter != null)
+            PartyKnopf(text: s.spielerName(weiter.rolle), icon: Icons.arrow_forward_rounded, onPressed: () => setState(() => _vor = weiter.id)),
+      ],
+    );
+  }
+
+  Widget _uebersicht(BuildContext context) {
+    final karten = s.befragungen;
+    final offen = s.befragungenFrei;
+    final frei = [for (final k in karten) if (!k.pflicht && (k.gefragt || (offen > 0 && k.waehlbar))) k];
     final fertig = s.befragungenFertig;
-    return PartyRahmen(
-      marke: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
-      titel: s.ui('ui.befragung.titel'),
-      untertitel: s.ui('ui.befragung.hinweis'),
-      aktionen: [if (s.kannWeiter) PartyKnopf(text: s.ui('ui.runde.weiter'), onPressed: s.weiter)],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const ErstHinweis(Ersthinweis.fragen, solo: true, rand: EdgeInsets.only(top: 8, bottom: 20)),
-          ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler, nebeneinander: true),
-          const SizedBox(height: 20),
-          BefragungsListe(sitzung: s, onFrage: s.befragen),
-          const SizedBox(height: 22),
-          _aufgeschnappt(s),
-          const SizedBox(height: 18),
-          MBlatt(
-            art: PapierArt.notiz,
-            neigung: -0.006,
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-            child: MGanzeWorte(s.ui(fertig ? 'ui.befragung.fertig' : 'ui.befragung.offen'), stil: MPapierSchrift.hand.copyWith(fontSize: 22)),
-          ),
-        ],
+    Widget gitter(List<BefragungKarte> liste) => PersonenGitter(
+          anzahl: liste.length,
+          hoechstens: 6,
+          bauen: (context, i, breite) {
+            final k = liste[i];
+            return Semantics(
+              container: true,
+              identifier: 'befragung-waehlen-${k.id}',
+              child: PersonenKachel(
+                key: ValueKey('wahl-${k.id}'),
+                look: s.figurAussehen(k.rolle),
+                farbe: s.figurFarbe(k.rolle),
+                name: s.spielerName(k.rolle),
+                dazu: k.thema,
+                breite: breite,
+                marke: s.ui(k.pflicht ? 'ui.befragung.pflicht' : 'ui.befragung.frei_titel'),
+                erledigt: k.gefragt,
+                erledigtText: s.ui('ui.befragung.erledigt'),
+                onTap: () => setState(() => _vor = k.id),
+              ),
+            );
+          },
+        );
+    return MKulisse(
+      bild: 1 + s.runde,
+      offen: 0.55,
+      child: PartyRahmen(
+        marke: _runde,
+        titel: s.ui('ui.befragung.titel'),
+        untertitel: s.ui(fertig ? 'ui.befragung.fertig' : 'ui.befragung.hinweis'),
+        weit: true,
+        aktionen: [if (s.kannWeiter) PartyKnopf(text: s.ui('ui.runde.weiter'), onPressed: s.weiter)],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Ohne freie Wahl in dieser Runde gibt es auch keinen Satz dazu.
+            if (frei.isNotEmpty) ...[
+              Text(s.ui(switch (offen) { 0 => 'ui.befragung.frei_fertig', 1 => 'ui.befragung.frei_eine', _ => 'ui.befragung.frei_zwei' }), style: context.schrift.text),
+              const SizedBox(height: MMass.s12),
+            ],
+            gitter([for (final k in karten) if (k.pflicht) k, ...frei]),
+            const SizedBox(height: MMass.s24),
+            _aufgeschnappt(context),
+          ],
+        ),
       ),
     );
   }
 
   /// Höchstens drei Paarungen der Runde, nur Sprecher, Partner und Thema.
-  Widget _aufgeschnappt(PartySitzung s) {
-    final zeilen = s.tisch(s.runde).take(aufgeschnappt).toList();
+  Widget _aufgeschnappt(BuildContext context) {
+    final zeilen = s.tisch(s.runde).take(BefragungBildschirm.aufgeschnappt).toList();
     if (zeilen.isEmpty) return const SizedBox.shrink();
-    return MBlatt(
-      art: PapierArt.notiz,
-      neigung: 0.004,
-      samen: 31 + s.runde,
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          MGanzeWorte(s.ui('ui.befragung.aufgeschnappt'), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
-          const SizedBox(height: 10),
-          for (final t in zeilen) TischZeile(sitzung: s, paarung: t),
-        ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(s.ui('ui.befragung.aufgeschnappt'), style: context.schrift.ueberschrift),
+        const SizedBox(height: MMass.s8),
+        MSpalten(spalten: 3, kinder: [for (final t in zeilen) TischZeile(sitzung: s, paarung: t)]),
+      ],
+    );
+  }
+}
+
+/// Eine Befragung als Szene: die Person groß im Bild, unten das Thema und die Fragen als Knöpfe.
+/// Nach der Frage steht ihre Antwort da, je Preisgabe ein eigenes Zitat.
+class VerhoerSzene extends StatefulWidget {
+  const VerhoerSzene({super.key, required this.sitzung, required this.karte, required this.marke, required this.onFrage, required this.aktionen});
+
+  final PartySitzung sitzung;
+  final BefragungKarte karte;
+  final String marke;
+  final void Function(int frage) onFrage;
+  final List<Widget> aktionen;
+
+  @override
+  State<VerhoerSzene> createState() => _VerhoerSzeneState();
+}
+
+class _VerhoerSzeneState extends State<VerhoerSzene> {
+  bool _spricht = false;
+
+  /// Hier gefragt: Nur dann spricht die Antwort von selbst.
+  bool _frisch = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.sitzung, k = widget.karte;
+    final antwort = k.antwortKarten;
+    final breit = MRahmen.doppelseite(context);
+    return PartySzene(
+      kulisse: 1 + (s.runde + k.id.hashCode) % 4,
+      offen: 0.8,
+      marke: widget.marke,
+      titel: k.thema,
+      aktionen: widget.aktionen,
+      figuren: Gespraechsbuehne(
+        sprecher: s.figurAussehen(k.rolle),
+        farbe: s.figurFarbe(k.rolle),
+        partner: breit ? s.figurAussehen(Besetzung.detektiv) : null,
+        stimmung: antwort == null ? PortraitStimmung.misstrauisch : stimmungZu(antwort.expand((z) => z).join(' ')),
+        spricht: _spricht,
+      ),
+      text: Semantics(
+        container: true,
+        identifier: 'befragung-${k.id}',
+        child: Column(
+          key: ValueKey(k.id),
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Align(alignment: Alignment.centerLeft, child: Bauchbinde(name: s.spielerName(k.rolle), farbe: s.figurFarbe(k.rolle), dazu: s.figurTitel(k.rolle)))),
+                if (k.antwort case final a?)
+                  AussageStimme(
+                    sitzung: s,
+                    kennung: k.id,
+                    text: a.join(' '),
+                    vonSelbst: _frisch ? 0 : null,
+                    onSpricht: (an) {
+                      if (mounted) setState(() => _spricht = an);
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: MMass.s12),
+            if (!k.gefragt && k.waehlbar)
+              for (var i = 0; i < k.fragen.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: MMass.s8),
+                  // Eigener Knoten, damit die Kennung nicht in der Karte aufgeht (Browserproben).
+                  child: Semantics(
+                    container: true,
+                    identifier: 'befragung-frage-${k.id}-$i',
+                    child: Antwortbalken(
+                      text: k.fragen[i],
+                      onTap: () {
+                        setState(() => _frisch = true);
+                        widget.onFrage(i);
+                      },
+                    ),
+                  ),
+                )
+            else if (k.gefragt) ...[
+              Text(k.fragen[k.frage!], style: context.schrift.leise.copyWith(fontSize: breit ? 18 : 16)),
+              const SizedBox(height: MMass.s8),
+              if (antwort != null && antwort.isEmpty) Text(s.ui('ui.befragung.nichts'), style: MRohSchrift.erzaehler),
+              for (final z in antwort ?? const <List<String>>[]) AussageKarte(z, gross: true),
+            ] else
+              Text(s.ui('ui.befragung.vergeben'), style: context.schrift.leise),
+          ],
+        ),
       ),
     );
   }
@@ -344,15 +515,18 @@ class BefragungsKarte extends StatelessWidget {
 /// Eine Karte der Antwort zu Protokoll: ihre Stichpunkte kursiv, links eine
 /// gemeinsame Tintenlinie wie ein Zitat. Jede Karte ist ein eigenes Zitat.
 class AussageKarte extends StatelessWidget {
-  const AussageKarte(this.zeilen, {super.key});
+  const AussageKarte(this.zeilen, {super.key, this.gross = false});
 
   final List<String> zeilen;
+
+  /// Als Untertitel einer Szene statt auf einer Karte.
+  final bool gross;
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: DecoratedBox(
-          decoration: BoxDecoration(border: Border(left: BorderSide(color: MRoh.tinte.withValues(alpha: 0.28), width: 2))),
+          decoration: BoxDecoration(border: Border(left: BorderSide(color: context.farben.akzent.withValues(alpha: 0.8), width: 3))),
           child: Padding(
             padding: const EdgeInsets.only(left: 12),
             child: Column(
@@ -361,7 +535,7 @@ class AussageKarte extends StatelessWidget {
               children: [
                 for (final (i, z) in zeilen.indexed) Padding(
                   padding: EdgeInsets.only(top: i == 0 ? 0 : 3),
-                  child: Text(z, style: MPapierSchrift.kursiv),
+                  child: Text(z, style: gross ? MPapierSchrift.kursiv.copyWith(fontSize: MRahmen.doppelseite(context) ? 25 : 19, height: 1.34) : MPapierSchrift.kursiv),
                 ),
               ],
             ),

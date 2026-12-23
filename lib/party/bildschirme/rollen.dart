@@ -8,7 +8,9 @@ import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../druck_tafel.dart';
 import '../erzaehlerakte_ansicht.dart';
+import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
+import '../personenkachel.dart';
 import '../sitzung.dart';
 import 'detektiv_karte.dart';
 import 'moment.dart' show EinflussDarstellung, MomentErklaerung, ZielKarten, momentTexte;
@@ -93,74 +95,79 @@ class _RollenBildschirmState extends State<RollenBildschirm> {
   /// Erklärung, Liste aller Rollen und der Weiter-Knopf für die Gruppe.
   Widget _neutral() {
     final vorbereitet = _vorbereitet;
-    return PartyRahmen(
-      marke: s.ui('ui.rollen.marke'),
-      titel: s.ui('ui.rollen.titel'),
-      aktionen: [PartyKnopf(text: s.ui('ui.rollen.weiter'), onPressed: s.weiter)],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(s.ui(s.solo ? 'ui.solo.rollen_start' : 'ui.rollen.erklaerung'), style: Keller.text),
-          const SizedBox(height: 16),
-          // Die Karte des Detektivs (M6): Einweisung, Regeln, Klasse, Befragungen.
-          DetektivKarteEintrag(sitzung: s),
-          const SizedBox(height: 16),
-          // Erzählerakte (A-063): nur reihum mit Erzähler am Tisch, verdeckt wie ein Dossier.
-          if (s.erzaehlerakteSichtbar) ...[
-            ErzaehlerakteEintrag(sitzung: s),
+    if (vorbereitet != null) return _zwischenstufe(vorbereitet);
+    return MKulisse(
+      bild: 2,
+      offen: 0.55,
+      child: PartyRahmen(
+        marke: s.ui('ui.rollen.marke'),
+        titel: s.ui('ui.rollen.titel'),
+        weit: true,
+        aktionen: [PartyKnopf(text: s.ui('ui.rollen.weiter'), onPressed: s.weiter)],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(s.ui(s.solo ? 'ui.solo.rollen_start' : 'ui.rollen.erklaerung'), style: Keller.text),
             const SizedBox(height: 16),
+            if (_zugedeckt) ...[
+              PartyTafel(akzent: context.farben.akzent, child: Text(s.ui('ui.verdeckt.neutral'), style: Keller.text)),
+              const SizedBox(height: 16),
+            ],
+            _besetzung(),
+            const SizedBox(height: 20),
+            // Die Karte des Detektivs (M6): Einweisung, Regeln, Klasse, Befragungen.
+            DetektivKarteEintrag(sitzung: s),
+            // Erzählerakte (A-063): nur reihum mit Erzähler am Tisch, verdeckt wie ein Dossier.
+            if (s.erzaehlerakteSichtbar) ...[
+              const SizedBox(height: 12),
+              ErzaehlerakteEintrag(sitzung: s),
+            ],
+            if (s.einstellungen.druck) ...[
+              const SizedBox(height: 16),
+              DruckTafel(sitzung: s),
+            ] else if (!s.solo && s.daten.hat('druckspiel')) ...[
+              const SizedBox(height: 16),
+              // Abend am Bildschirm (M5): das Erzählerheft zum Vorlesen, ohne Druckspiel.
+              DruckTafel(sitzung: s, druckspiel: false),
+            ],
           ],
-          if (s.einstellungen.druck) ...[
-            DruckTafel(sitzung: s),
-            const SizedBox(height: 16),
-          ] else if (!s.solo && s.daten.hat('druckspiel')) ...[
-            // Abend am Bildschirm (M5): das Erzählerheft zum Vorlesen, ohne Druckspiel.
-            DruckTafel(sitzung: s, druckspiel: false),
-            const SizedBox(height: 16),
-          ],
-          if (_zugedeckt) ...[
-            PartyTafel(akzent: context.farben.akzent, child: Text(s.ui('ui.verdeckt.neutral'), style: Keller.text)),
-            const SizedBox(height: 16),
-          ],
-          if (vorbereitet == null) _liste() else _zwischenstufe(vorbereitet),
-        ],
+        ),
       ),
     );
   }
 
-  /// Alle besetzten Rollen: Farbpunkt, Spielername, Figur und Häkchen nach dem Sehen.
-  Widget _liste() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final r in s.besetzt)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _RollenZeile(sitzung: s, rolle: r, gesehen: _gesehen.contains(r), onTap: s.solo ? null : () => _vorbereiten(r)),
-            ),
-        ],
+  /// Alle besetzten Rollen als Standbilder: wer spielt, welche Figur, ein Haken nach dem Sehen.
+  Widget _besetzung() => PersonenGitter(
+        anzahl: s.besetzt.length,
+        bauen: (context, i, breite) {
+          final r = s.besetzt[i];
+          // Ohne eingetragenen Spielernamen steht der Figurenname schon oben: dann nur der Titel.
+          final name = s.spielerName(r) == s.figurName(r) ? '' : s.figurName(r);
+          return PersonenKachel(
+            key: ValueKey('rolle-$r'),
+            look: s.figurAussehen(r),
+            farbe: s.figurFarbe(r),
+            name: s.spielerName(r),
+            dazu: [name, s.figurTitel(r)].where((t) => t.isNotEmpty).join(' · '),
+            breite: breite,
+            erledigt: _gesehen.contains(r),
+            erledigtText: s.ui('ui.rollen.gesehen'),
+            onTap: s.solo ? null : () => _vorbereiten(r),
+          );
+        },
       );
 
-  /// Zwischenstufe: ein versiegelter Umschlag. Erst wenn die Person das Gerät
-  /// hat, öffnet der Knopf die Karte.
+  /// Zwischenstufe: Das Gerät geht an diese Person. Erst ihr Knopf öffnet die Karte.
   Widget _zwischenstufe(String rolle) {
     final name = s.spielerName(rolle);
-    return MBlatt(
-      art: PapierArt.telegramm,
-      padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
-      neigung: -0.006,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Center(child: MSiegel(kuerzel: AkteStil.fuer(s.daten.fall).sigel, farbe: context.farben.gefahr, groesse: 54)),
-          const SizedBox(height: 16),
-          Text(s.ui('ui.verdeckt.weitergeben', {'name': name}), style: MPapierSchrift.ueberschrift, textAlign: TextAlign.center),
-          const SizedBox(height: 20),
-          PartyKnopf(text: s.ui('ui.verdeckt.frage', {'name': name}), onPressed: () => _zeigen(rolle)),
-          const SizedBox(height: 10),
-          PartyKnopf(text: s.ui('ui.allgemein.zurueck'), haupt: false, onPressed: () => setState(() => _vorbereitet = null)),
-        ],
-      ),
+    return GeraetAn(
+      sitzung: s,
+      rolle: rolle,
+      marke: s.ui('ui.rollen.marke'),
+      text: s.ui('ui.verdeckt.weitergeben', {'name': name}),
+      zeigen: s.ui('ui.verdeckt.frage', {'name': name}),
+      onZeigen: () => _zeigen(rolle),
+      onZurueck: () => setState(() => _vorbereitet = null),
     );
   }
 
@@ -181,17 +188,17 @@ class _RollenBildschirmState extends State<RollenBildschirm> {
       titel: s.figurName(rolle),
       untertitel: titel.isEmpty ? null : titel,
       aktionen: [PartyKnopf(text: s.ui('ui.verdeckt.schliessen'), onPressed: () => _schliessen(rolle))],
-      child: MAktenmappe(
-        reiter: oberflaeche.common_nummer(nr),
-        farbe: s.figurFarbe(rolle),
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 22),
+      child: MBlatt(
+        aktenzeichen: oberflaeche.common_nummer(nr),
+        randFarbe: s.figurFarbe(rolle),
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MFotoabzug(look: s.figurAussehen(rolle), groesse: 76, neigung: -0.04, klammer: true, akzent: s.figurFarbe(rolle)),
+                ExcludeSemantics(child: MPortrait(look: s.figurAussehen(rolle), groesse: 132, akzent: s.figurFarbe(rolle))),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Padding(
@@ -328,54 +335,6 @@ class _RollenBildschirmState extends State<RollenBildschirm> {
           Text(sabotage, style: MPapierSchrift.text),
         ],
       ],
-    );
-  }
-}
-
-/// Eine Karteikarte der neutralen Liste: Fotoabzug der Figur, Spielername und
-/// Figur, ein grüner Haken nach dem Sehen.
-class _RollenZeile extends StatelessWidget {
-  const _RollenZeile({required this.sitzung, required this.rolle, required this.gesehen, required this.onTap});
-
-  final PartySitzung sitzung;
-  final String rolle;
-  final bool gesehen;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    // Ohne eingetragenen Spielernamen steht der Figurenname schon oben: dann nur der Titel.
-    final name = sitzung.spielerName(rolle) == sitzung.figurName(rolle) ? '' : sitzung.figurName(rolle);
-    final figur = [name, sitzung.figurTitel(rolle)].where((t) => t.isNotEmpty).join(' · ');
-    final nr = sitzung.besetzt.indexOf(rolle);
-    return Semantics(
-      button: onTap != null,
-      child: MBlatt(
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
-        onTap: onTap,
-        randFarbe: sitzung.figurFarbe(rolle),
-        neigung: nr.isEven ? -0.003 : 0.003,
-        samen: nr + 3,
-        padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
-        child: Row(
-          children: [
-            MFotoabzug(look: sitzung.figurAussehen(rolle), groesse: 52, neigung: nr.isEven ? -0.05 : 0.04, akzent: sitzung.figurFarbe(rolle)),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(sitzung.spielerName(rolle), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 19)),
-                  if (figur.isNotEmpty) Text(figur, style: MPapierSchrift.leise),
-                ],
-              ),
-            ),
-            if (gesehen) Icon(Icons.check_circle, color: const Color(0xFF2F6B37), semanticLabel: sitzung.ui('ui.rollen.gesehen')),
-          ],
-        ),
-      ),
     );
   }
 }
