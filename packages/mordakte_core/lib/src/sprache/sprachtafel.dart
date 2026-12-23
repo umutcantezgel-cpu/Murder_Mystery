@@ -50,6 +50,9 @@ class Sprachtafel {
   /// Name der Tafel mit den kurzen Fällen aus `content/tagesfall/`.
   static const tagesfall = 'tagesfall';
 
+  /// Name der Tafel mit der großen Geschichte (`content/geschichte/`) und ihren eigenen Orten.
+  static const geschichte = 'geschichte';
+
   /// Neben dem übersetzten `name` eines Möbels steht hier sein deutscher Name:
   /// Aus ihm liest die Szene, wie das Möbel aussieht.
   static const urname = 'name@de';
@@ -101,6 +104,7 @@ class Sprachtafel {
   static String? akteVon(String pfad) {
     if (pfad == 'content/party/akten.json' || pfad.startsWith('content/party/basis-ui/')) return gemeinsam;
     if (pfad.startsWith('content/tagesfall/')) return tagesfall;
+    if (pfad.startsWith('content/geschichte/') || pfad.startsWith('content/ermittlung/orte/')) return geschichte;
     if (_kammer.firstMatch(pfad) case final k?) return kammer(k.group(1)!);
     final m = _akte.firstMatch(pfad);
     final id = m?.group(1) ?? m?.group(2);

@@ -1,0 +1,9 @@
+{
+ "format": "welt/1",
+ "akte": "detektei",
+ "hinweis": "Altes Stadthaus mit Hinterhof.",
+ "aussen": [
+  "hinterhof"
+ ],
+ "kulisse": "garten"
+}

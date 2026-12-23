@@ -1,0 +1,840 @@
+{
+ "settingId": "detektei",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 25,
+  "hoehe": 19
+ },
+ "rooms": [
+  {
+   "id": "buero",
+   "name": "Büro",
+   "anzeigename": "Büro",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 10,
+    "l": 6
+   },
+   "boden": "parquet",
+   "features": [
+    "zwei Schreibtische",
+    "der verschlossene Schrank",
+    "Radio"
+   ],
+   "beschreibung": "Zwei Schreibtische, ein grünes Sofa und ein Kachelofen, der nur eine Seite wärmt. Hinter Glas stehen Akten bis unter die Decke."
+  },
+  {
+   "id": "vorzimmer",
+   "name": "Vorzimmer",
+   "anzeigename": "Vorzimmer",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 12,
+    "y": 1,
+    "b": 5,
+    "l": 6
+   },
+   "boden": "carpet",
+   "features": [
+    "Wartebank",
+    "Garderobe",
+    "Empfang"
+   ],
+   "beschreibung": "Hier wartet, wer etwas verloren hat. Die Bank ist hart. So überlegt man vorher, ob es wichtig ist."
+  },
+  {
+   "id": "teekueche",
+   "name": "Teeküche",
+   "anzeigename": "Teeküche",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 18,
+    "y": 1,
+    "b": 6,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Herd",
+    "Küchentisch",
+    "Kühlschrank mit Zetteln"
+   ],
+   "beschreibung": "Gelbe Fliesen, ein runder Tisch und siebzehn Tassen, von denen keine zur anderen passt."
+  },
+  {
+   "id": "treppenhaus",
+   "name": "Treppenhaus",
+   "anzeigename": "Treppenhaus",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 12,
+    "y": 8,
+    "b": 12,
+    "l": 3
+   },
+   "boden": "checker",
+   "features": [
+    "Briefkästen",
+    "Büste",
+    "Kellertreppe"
+   ],
+   "beschreibung": "Schachbrettfliesen, Briefkästen aus Messing und eine Büste mit abgegriffener Nase."
+  },
+  {
+   "id": "archiv",
+   "name": "Archiv",
+   "anzeigename": "Archiv",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 1,
+    "y": 8,
+    "b": 10,
+    "l": 8
+   },
+   "boden": "stone",
+   "features": [
+    "fünf Regale",
+    "Lesetisch",
+    "Heizkessel"
+   ],
+   "beschreibung": "Der Keller. Fünf Regale, ein Lesetisch, ein Heizkessel, der seufzt. Hier liegt alles, was gelöst ist."
+  },
+  {
+   "id": "hinterhof",
+   "name": "Hinterhof",
+   "anzeigename": "Hinterhof",
+   "widthMeters": 12,
+   "rechteck": {
+    "x": 12,
+    "y": 12,
+    "b": 12,
+    "l": 6
+   },
+   "boden": "gravel",
+   "features": [
+    "Kastanie",
+    "Laterne",
+    "Hoftor"
+   ],
+   "beschreibung": "Kies, eine Kastanie und eine Laterne. Am Hoftor klebt seit Jahren ein Zettel: Bitte leise schließen."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "buero_tuer",
+   "name": "Bürotür",
+   "von": "buero",
+   "nach": "vorzimmer",
+   "kacheln": [
+    [
+     11,
+     4
+    ]
+   ],
+   "art": "Tür mit Milchglas",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "kuechen_tuer",
+   "name": "Küchentür",
+   "von": "vorzimmer",
+   "nach": "teekueche",
+   "kacheln": [
+    [
+     17,
+     3
+    ]
+   ],
+   "art": "weiße Holztür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "wohnungstuer",
+   "name": "Eingangstür der Detektei",
+   "von": "vorzimmer",
+   "nach": "treppenhaus",
+   "kacheln": [
+    [
+     14,
+     7
+    ]
+   ],
+   "art": "schwere Tür mit Messingschild",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "keller_tuer",
+   "name": "Kellertreppe",
+   "von": "treppenhaus",
+   "nach": "archiv",
+   "kacheln": [
+    [
+     11,
+     9
+    ]
+   ],
+   "art": "schmale Tür zur Kellertreppe",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "hof_tuer",
+   "name": "Hoftür",
+   "von": "treppenhaus",
+   "nach": "hinterhof",
+   "kacheln": [
+    [
+     18,
+     11
+    ]
+   ],
+   "art": "Tür mit Riegel",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "kachelofen",
+   "name": "Kachelofen",
+   "typ": "stove",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "aktenschrank",
+   "name": "Aktenschrank",
+   "typ": "cabinet",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "vales_schrank",
+   "name": "Der verschlossene Schrank",
+   "typ": "wardrobe",
+   "x": 4,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "radio",
+   "name": "Kommode mit dem Radio",
+   "typ": "cabinet",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "buecherregal",
+   "name": "Regal mit Nachschlagewerken",
+   "typ": "bookshelf",
+   "x": 8,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "standuhr",
+   "name": "Standuhr",
+   "typ": "clock",
+   "x": 10,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "dein_schreibtisch",
+   "name": "Dein Schreibtisch",
+   "typ": "desk",
+   "x": 4,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "dein_stuhl",
+   "name": "Dein Stuhl",
+   "typ": "chair",
+   "x": 4,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "marlies_schreibtisch",
+   "name": "Marlies’ Schreibtisch",
+   "typ": "desk",
+   "x": 8,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "sessel_buero",
+   "name": "Ohrensessel",
+   "typ": "armchair",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "sofa_buero",
+   "name": "Grünes Sofa",
+   "typ": "sofa",
+   "x": 1,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "gummibaum",
+   "name": "Gummibaum",
+   "typ": "plant",
+   "x": 10,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_1",
+   "name": "Teppich",
+   "typ": "rug",
+   "x": 6,
+   "y": 4,
+   "blockiert": false
+  },
+  {
+   "id": "garderobe",
+   "name": "Garderobe",
+   "typ": "jackenstaender",
+   "x": 12,
+   "y": 1,
+   "blockiert": true,
+   "darstellung": "wardrobe"
+  },
+  {
+   "id": "empfang",
+   "name": "Empfang mit dem Telefon",
+   "typ": "desk",
+   "x": 15,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "wartebank",
+   "name": "Wartebank",
+   "typ": "seat",
+   "x": 12,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "farn",
+   "name": "Farn",
+   "typ": "plant",
+   "x": 16,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "spuele",
+   "name": "Spüle",
+   "typ": "sink",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "herd",
+   "name": "Herd",
+   "typ": "stove",
+   "x": 19,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "tassenregal",
+   "name": "Bord mit siebzehn Tassen",
+   "typ": "counter",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kuehlschrank",
+   "name": "Kühlschrank mit Zetteln",
+   "typ": "fridge",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kuechentisch",
+   "name": "Küchentisch",
+   "typ": "table",
+   "x": 21,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_1",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_2",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 21,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "briefkaesten",
+   "name": "Briefkästen",
+   "typ": "cabinet",
+   "x": 13,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "bueste",
+   "name": "Büste von Vale",
+   "typ": "statue",
+   "x": 17,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "fahrstuhl",
+   "name": "Fahrstuhl, außer Betrieb",
+   "typ": "wardrobe",
+   "x": 21,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "regal_1891",
+   "name": "Regal 1891",
+   "typ": "bookshelf",
+   "x": 1,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "regal_1927",
+   "name": "Regal 1927",
+   "typ": "bookshelf",
+   "x": 3,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "regal_1931",
+   "name": "Regal 1931",
+   "typ": "bookshelf",
+   "x": 5,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "regal_1961",
+   "name": "Regal 1961",
+   "typ": "bookshelf",
+   "x": 7,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "regal_1986",
+   "name": "Regal 1986",
+   "typ": "bookshelf",
+   "x": 9,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "lesetisch",
+   "name": "Lesetisch",
+   "typ": "table",
+   "x": 5,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "lesesessel",
+   "name": "Lesesessel",
+   "typ": "armchair",
+   "x": 6,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "leselampe",
+   "name": "Leselampe",
+   "typ": "lamp",
+   "x": 4,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "tonbandgeraet",
+   "name": "Tisch mit dem Tonbandgerät",
+   "typ": "desk",
+   "x": 1,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "heizkessel",
+   "name": "Heizkessel",
+   "typ": "stove",
+   "x": 10,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kisten_1",
+   "name": "Umzugskisten",
+   "typ": "crate",
+   "x": 7,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kisten_2",
+   "name": "Umzugskisten",
+   "typ": "crate",
+   "x": 8,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "seekiste",
+   "name": "Alte Seekiste",
+   "typ": "party_truhe",
+   "x": 1,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "kastanie",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 14,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "laterne",
+   "name": "Hoflaterne",
+   "typ": "party_laterne",
+   "x": 21,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hofbank",
+   "name": "Bank unter der Kastanie",
+   "typ": "party_bank",
+   "x": 15,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "regentonne",
+   "name": "Regentonne",
+   "typ": "barrel",
+   "x": 23,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "altpapier",
+   "name": "Altpapier",
+   "typ": "crate",
+   "x": 23,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "hoftor",
+   "name": "Hoftor",
+   "typ": "party_tor",
+   "x": 18,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "busch_hof",
+   "name": "Buchsbaum",
+   "typ": "bush",
+   "x": 12,
+   "y": 17,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "vor_deinem_tisch",
+   "raum": "buero",
+   "x": 5.5,
+   "y": 5.5,
+   "name": "an deinem Schreibtisch"
+  },
+  {
+   "id": "an_marlies_tisch",
+   "raum": "buero",
+   "x": 9.5,
+   "y": 3.5,
+   "name": "an Marlies’ Schreibtisch"
+  },
+  {
+   "id": "bei_marlies",
+   "raum": "buero",
+   "x": 7.5,
+   "y": 4.5,
+   "name": "vor Marlies’ Schreibtisch"
+  },
+  {
+   "id": "am_schrank",
+   "raum": "buero",
+   "x": 4.5,
+   "y": 2.5,
+   "name": "vor dem verschlossenen Schrank"
+  },
+  {
+   "id": "am_radio",
+   "raum": "buero",
+   "x": 6.5,
+   "y": 2.5,
+   "name": "am Radio"
+  },
+  {
+   "id": "am_ofen",
+   "raum": "buero",
+   "x": 1.5,
+   "y": 2.5,
+   "name": "am Kachelofen"
+  },
+  {
+   "id": "am_sofa",
+   "raum": "buero",
+   "x": 2.5,
+   "y": 5.5,
+   "name": "am Sofa"
+  },
+  {
+   "id": "buero_mitte",
+   "raum": "buero",
+   "x": 6.5,
+   "y": 5.5,
+   "name": "mitten im Büro"
+  },
+  {
+   "id": "am_buecherregal",
+   "raum": "buero",
+   "x": 8.5,
+   "y": 2.5,
+   "name": "am Bücherregal"
+  },
+  {
+   "id": "am_empfang",
+   "raum": "vorzimmer",
+   "x": 15.5,
+   "y": 3.5,
+   "name": "am Empfang"
+  },
+  {
+   "id": "hinter_empfang",
+   "raum": "vorzimmer",
+   "x": 15.5,
+   "y": 1.5,
+   "name": "hinter dem Empfang"
+  },
+  {
+   "id": "an_der_wartebank",
+   "raum": "vorzimmer",
+   "x": 13.5,
+   "y": 5.5,
+   "name": "an der Wartebank"
+  },
+  {
+   "id": "vorzimmer_mitte",
+   "raum": "vorzimmer",
+   "x": 14.5,
+   "y": 4.5,
+   "name": "im Vorzimmer"
+  },
+  {
+   "id": "am_kuechentisch",
+   "raum": "teekueche",
+   "x": 20.5,
+   "y": 4.5,
+   "name": "am Küchentisch"
+  },
+  {
+   "id": "am_herd",
+   "raum": "teekueche",
+   "x": 19.5,
+   "y": 2.5,
+   "name": "am Herd"
+  },
+  {
+   "id": "am_kuehlschrank",
+   "raum": "teekueche",
+   "x": 22.5,
+   "y": 2.5,
+   "name": "am Kühlschrank"
+  },
+  {
+   "id": "kuechenfenster",
+   "raum": "teekueche",
+   "x": 23.5,
+   "y": 5.5,
+   "name": "am Küchenfenster"
+  },
+  {
+   "id": "an_den_briefkaesten",
+   "raum": "treppenhaus",
+   "x": 13.5,
+   "y": 9.5,
+   "name": "an den Briefkästen"
+  },
+  {
+   "id": "an_der_bueste",
+   "raum": "treppenhaus",
+   "x": 17.5,
+   "y": 9.5,
+   "name": "vor der Büste"
+  },
+  {
+   "id": "treppenhaus_ende",
+   "raum": "treppenhaus",
+   "x": 22.5,
+   "y": 9.5,
+   "name": "am Fahrstuhl"
+  },
+  {
+   "id": "kellertreppe",
+   "raum": "archiv",
+   "x": 9.5,
+   "y": 10.5,
+   "name": "am Fuß der Kellertreppe"
+  },
+  {
+   "id": "am_lesetisch",
+   "raum": "archiv",
+   "x": 5.5,
+   "y": 13.5,
+   "name": "am Lesetisch"
+  },
+  {
+   "id": "am_tonband",
+   "raum": "archiv",
+   "x": 2.5,
+   "y": 12.5,
+   "name": "am Tonbandgerät"
+  },
+  {
+   "id": "an_den_kisten",
+   "raum": "archiv",
+   "x": 7.5,
+   "y": 13.5,
+   "name": "an den Umzugskisten"
+  },
+  {
+   "id": "archiv_mitte",
+   "raum": "archiv",
+   "x": 5.5,
+   "y": 10.5,
+   "name": "zwischen den Regalen"
+  },
+  {
+   "id": "am_heizkessel",
+   "raum": "archiv",
+   "x": 9.5,
+   "y": 14.5,
+   "name": "am Heizkessel"
+  },
+  {
+   "id": "unter_der_kastanie",
+   "raum": "hinterhof",
+   "x": 15.5,
+   "y": 14.5,
+   "name": "unter der Kastanie"
+  },
+  {
+   "id": "an_der_laterne",
+   "raum": "hinterhof",
+   "x": 20.5,
+   "y": 14.5,
+   "name": "an der Laterne"
+  },
+  {
+   "id": "am_hoftor",
+   "raum": "hinterhof",
+   "x": 18.5,
+   "y": 16.5,
+   "name": "am Hoftor"
+  },
+  {
+   "id": "hof_mitte",
+   "raum": "hinterhof",
+   "x": 18.5,
+   "y": 13.5,
+   "name": "mitten im Hof"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_detektei",
+   "art": "elektrisch",
+   "name": "Lampen im ganzen Haus",
+   "raeume": [
+    "buero",
+    "vorzimmer",
+    "teekueche",
+    "treppenhaus",
+    "archiv",
+    "hinterhof"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "buero",
+    "vorzimmer"
+   ],
+   [
+    "vorzimmer",
+    "teekueche"
+   ],
+   [
+    "vorzimmer",
+    "treppenhaus"
+   ],
+   [
+    "treppenhaus",
+    "archiv"
+   ],
+   [
+    "treppenhaus",
+    "hinterhof"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

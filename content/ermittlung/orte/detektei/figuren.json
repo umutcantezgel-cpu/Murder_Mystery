@@ -1,0 +1,212 @@
+{
+ "settingId": "detektei",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Kommissar / Die Kommissarin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#D8C27A",
+  "farbname": "Strohgelb",
+  "startRoom": "buero",
+  "ermittlungsOrt": "vor_deinem_tisch",
+  "coordinates": {
+   "x": 5.5,
+   "y": 5.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, müde Schultern, Hände voller Erde",
+   "baseOutfit": "Kurzärmeliges Hemd, helle Leinenhose, nagelneue Gummistiefel",
+   "accessories": [
+    "Strohhut mit breiter Krempe",
+    "Notizblock mit Blumensamen-Werbung",
+    "Preisschild am linken Stiefel"
+   ],
+   "interactiveTool": "Taschenlampe",
+   "idleAnimation": "Nimmt den Strohhut ab, wischt sich die Stirn und schreibt eine Zeile auf"
+  },
+  "tatnacht": "Du hast seit heute früh Parzelle dreizehn, nach elf Jahren auf der Warteliste. In der Ruheprobe sitzt du auf deinem Klappstuhl neben dem Messgerät. Du atmest so leise, wie du kannst.",
+  "auftrag": "Um zwanzig vor elf ruft deine Dienststelle an. Deine Chefin sagt: „Du wolltest doch Ruhe im Grünen. Dann such mir in aller Ruhe den Täter, bevor der Sonntag anfängt.“",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#dcae8b",
+   "haar": "#3b2a1e",
+   "kopf": "fedora",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Leiterin der Detektei",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "an_marlies_tisch",
+   "motiveAndConflict": "War Ansagerin beim Fernsehen, dann sechzig Jahre lang hier. Liest noch immer alles vom Zettel ab.",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Papier und Schnitt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_lesetisch"
+  },
+  {
+   "id": "can",
+   "name": "Can",
+   "age": 25,
+   "geschlecht": "m",
+   "colorCode": "#F5C400",
+   "farbname": "Signalgelb",
+   "look": {
+    "haut": "#d9a983",
+    "haar": "#191412",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Spaßvogel",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_wartebank"
+  },
+  {
+   "id": "schneider",
+   "name": "Herr Schneider",
+   "age": 61,
+   "geschlecht": "m",
+   "colorCode": "#2E473B",
+   "farbname": "Dunkelgrün",
+   "look": {
+    "haut": "#e8c9b0",
+    "haar": "#9a9a9a",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit",
+    "glatze": true
+   },
+   "roleTitle": "Der Schlossverwalter",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_wartebank"
+  },
+  {
+   "id": "merle",
+   "name": "Merle",
+   "vollerName": "Merle Hartwig",
+   "age": 28,
+   "geschlecht": "w",
+   "colorCode": "#1F5A3A",
+   "farbname": "Tannengrün",
+   "look": {
+    "haut": "#efd0b4",
+    "haar": "#8a6a45",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Alte Akten",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "archiv_mitte"
+  },
+  {
+   "id": "rojda",
+   "name": "Rojda",
+   "vollerName": "Rojda Baran",
+   "age": 29,
+   "geschlecht": "w",
+   "colorCode": "#5A5F66",
+   "farbname": "Anthrazit",
+   "look": {
+    "haut": "#c99872",
+    "haar": "#2a1a14",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Die Geräuschemacherin",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_tonband"
+  },
+  {
+   "id": "burgwart",
+   "name": "Eckehard Lüddecke",
+   "age": 71,
+   "geschlecht": "m",
+   "colorCode": "#7A6A55",
+   "farbname": "Graubraun",
+   "look": {
+    "haut": "#e0b79a",
+    "haar": "#e8e6e0",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Burgwart",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_wartebank"
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Zusteller",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_den_briefkaesten"
+  },
+  {
+   "id": "swantje",
+   "name": "Swantje",
+   "vollerName": "Swantje Federsen",
+   "age": 38,
+   "geschlecht": "w",
+   "colorCode": "#3F6FB0",
+   "farbname": "Tintenblau",
+   "look": {
+    "haut": "#f0cdb6",
+    "haar": "#d8b56a",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Die Schriftführerin",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_kuechentisch"
+  }
+ ]
+}

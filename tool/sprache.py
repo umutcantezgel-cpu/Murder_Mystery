@@ -33,6 +33,9 @@ def dateien(akte):
                 *sorted((WURZEL / 'content/party/basis-ui').rglob('*.json'))]
     if akte == 'tagesfall':
         return [WURZEL / 'content/tagesfall/faelle.json']
+    if akte == 'geschichte':
+        return [*sorted((WURZEL / 'content/geschichte').glob('*.json')),
+                *(d for d in sorted((WURZEL / 'content/ermittlung/orte').rglob('*.json')) if d.name in ('raeume.json', 'figuren.json'))]
     if akte.startswith('klassik_'):
         return [WURZEL / f'content/scenarios/{akte.removeprefix("klassik_")}.json']
     if akte.startswith('kammer_'):
