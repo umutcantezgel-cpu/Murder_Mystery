@@ -1654,8 +1654,14 @@
    "text": [
     "Merle flüstert, Fatma ruft aus der Werkstatt, und du denkst an deine Großmutter. Zusammen müsste es gehen."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit dem Brett an. Marlies hatte es achtunddreißig Jahre lang unter dem Schreibtisch, bei ihren nassen Schuhen.",
+    "Den Pilz steckt man in etwas hinein, das man sonst am Fuß trägt.",
+    "Das Dach schützt nicht den Tee, sondern den, der ihn trinkt."
+   ],
+   "geloest": [
+    "Schnurrbarttasse, Dochtschere, Stopfpilz, Handschuhweiter, Stiefelknecht. Du sagst die Namen laut, einen nach dem anderen. Es klingt wie eine sehr alte Familie, die sich vorstellt."
+   ],
    "links": [
     "Eine Tasse mit einem kleinen Dach am Rand",
     "Eine Schere mit einem Kästchen auf der Klinge",
@@ -1821,8 +1827,14 @@
    "text": [
     "Vorgeschrieben sind vier Runden durch fünf Stationen. Auf dem Streifen sieht jede anders aus."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit der Runde an, die gar keine war. Um elf stand jemand vor der Tür.",
+    "Erst Tee und Radio. Dann wollte jemand geradewegs in den Keller.",
+    "Um drei hielt er sich streng an die Vorschrift. Um fünf tat ihm alles leid."
+   ],
+   "geloest": [
+    "Du siehst ihn richtig vor dir. Um fünf Uhr früh, rückwärts durch vierzig Uhren, damit es vielleicht noch einmal Donnerstag wird."
+   ],
    "gibt": [
     "a5_runde"
    ],
@@ -1932,8 +1944,14 @@
    "text": [
     "Erst schlug die Kirche. Fünf Sekunden danach schlugen alle vierzig, auf die Sekunde gleichzeitig. Merles Telefon gibt der Kirche recht. Welche zwei Aussagen erklären das?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Vierzig alte Uhren machen vierzig verschiedene Fehler. Hier machen alle denselben.",
+    "„Es ist Mitternacht. Ihr hört das Nachtradio.“ Wer sagt das, und wann kommt es an?",
+    "Eine gemeinsame Ursache und eine gemeinsame Verspätung."
+   ],
+   "geloest": [
+    "Es ist gar nicht die Zeit, die hier an der Wand hängt. Es ist Marcys Zeit. Fünf Sekunden, in denen noch niemand etwas gehört hat und sie schon alles."
+   ],
    "gibt": [
     "a5_fuenf"
    ],

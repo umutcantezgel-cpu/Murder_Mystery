@@ -1486,6 +1486,10 @@
     {
      "auftakt": [
       {
+       "wer": "idris",
+       "text": "Ein Jahr. Ja. Ich suchte eine Ziege und fand eine Treppe."
+      },
+      {
        "wer": "ich",
        "text": "Warum haben Sie es dem Professor nicht gesagt?"
       }
@@ -1530,7 +1534,24 @@
      ]
     },
     {
-     "auftakt": [],
+     "auftakt": [
+      {
+       "wer": "idris",
+       "text": "Es gab kein Siegel. Es lag in Stücken am Boden, seit dreitausend Jahren. Die Kammer war leer."
+      },
+      {
+       "wer": "idris",
+       "text": "Und dann kam er meinem Hügel jeden Tag einen Meter näher. Dreißig Jahre hatte er gesucht. Einem solchen Mann zeigt man keine offene Tür."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben sie zugemacht."
+      },
+      {
+       "wer": "idris",
+       "text": "Mit rotem Lehm. Und weil ein Siegel ein Bild braucht, habe ich meine Dame hineingedrückt. Er sagte, es sei die schönste Königin, die er je gesehen habe."
+      }
+     ],
      "hilfe": "Er sagt, er habe dem Professor nichts vorzuwerfen. In der Dose „Donnerstag“ lag etwas anderes.",
      "behauptungen": [
       {
@@ -1580,6 +1601,14 @@
     "si_idris_jahr"
    ],
    "falsch": [
+    {
+     "wer": "idris",
+     "text": "Dieser Zug ist möglich. Er führt nur nirgends hin."
+    },
+    {
+     "wer": "idris",
+     "text": "Sie sind müde. Setzen Sie noch einmal neu auf."
+    },
     {
      "wer": "idris",
      "text": "Nein. Das tut nicht weh. Suchen Sie das, was wehtut."
@@ -1655,6 +1684,15 @@
     },
     {
      "auftakt": [
+      "Sie legt den Bleistift hin. Und dann, ganz kurz, lacht sie. Es ist ein richtiges Lachen, und es erschreckt sie selbst.",
+      {
+       "wer": "clara",
+       "text": "Drei Jahre lang habe ich Listen übersetzt. Fünf Gänse, zwölf Krüge. Niemand hat gefragt. Dann saß Harriet da, an einem heißen Nachmittag, und fragte: „Steht dort wenigstens ein Fluch?“"
+      },
+      {
+       "wer": "clara",
+       "text": "Für Zwiebeln interessiert sich doch kein Mensch."
+      },
       {
        "wer": "ich",
        "text": "Und der Professor?"
@@ -1712,6 +1750,10 @@
    "falsch": [
     {
      "wer": "clara",
+     "text": "Das ist nur Schraffur."
+    },
+    {
+     "wer": "clara",
      "text": "Das gehört in ein anderes Heft."
     }
    ],
@@ -1738,8 +1780,12 @@
    "art": "handgriff",
    "titel": "Drei Figuren, zwei Farben Sand",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Mit der Lupe siehst du die Farbe. Mit der Lampe siehst du, was klebt."
+   ],
+   "geloest": [
+    "Im ganzen Tal ist der Sand gelb. Rot ist er nur an einem einzigen Ort. Dorthin geht man eine Treppe hinunter und durch eine Tür mit einem Siegel."
+   ],
    "szene": {
     "titel": "Drei Figuren, zwei Farben Sand",
     "auftrag": "Woher kommt der Staub an den Figuren? Nimm Lampe und Lupe.",
@@ -1798,8 +1844,12 @@
    "art": "handgriff",
    "titel": "Sieben Tage Tee",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei Dosen lassen sich verschieben."
+   ],
+   "geloest": [
+    "Montag Nelken, Dienstag schwarz, Mittwoch Kardamom. Wer so lebt, bei dem weiß man auf den Tag genau, wann er welche Dose öffnet."
+   ],
    "szene": {
     "titel": "Sieben Tage Tee",
     "auftrag": "Was hebt ein Mann unter seinem Tee auf? Räum die Dosen beiseite.",
@@ -1872,8 +1922,14 @@
    "text": [
     "Ordne jeder Zeile an der Wand ihre Bedeutung zu."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Weinen kommt gleich nach den Zwiebeln. Das weiß jeder, der kocht.",
+    "Ein Bogen mit Flamme ist ein Ofen. Die Striche zählen, wie oft jemand die Tür aufmacht.",
+    "Ähre und Welle sind Mehl und Wasser. Ein Haufen Punkte ist Sand."
+   ],
+   "geloest": [
+    "Du liest es zweimal. Dann musst du dich auf den Boden setzen, weil man im Stehen nicht so lachen kann. Der schrecklichste Fluch der Welt ist ein Zwiebelbrot."
+   ],
    "links": [
     "Drei Kreise mit Büschel, daneben ein Messer",
     "Ein Auge mit drei Tropfen",
@@ -1896,7 +1952,9 @@
     "Harriet zeigt Yusuf ein altes Telegramm. Sie haben dich nicht gehört."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Du kommst hinter dem Schrank hervor. Harriet erschrickt nicht. Sie hält dir das Telegramm hin, als wäre sie froh, es loszuwerden."
+   ],
    "gang": {
     "art": "belauschen",
     "ort": "am_funkgeraet",
@@ -1948,8 +2006,13 @@
    "text": [
     "Dreitausend Jahre altes Zwiebelbrot. In welcher Reihenfolge wird es etwas?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zuerst kommen die Tränen. Zuletzt kommt die Geduld.",
+    "Kneten kann man erst, wenn alles in der Schüssel ist. Formen kann man erst nach dem Kneten."
+   ],
+   "geloest": [
+    "Alle wollen kneten. Also bekommt jeder ein Stück Teig, und jeder drückt am Ende ein Zeichen in seinen Fladen. Pip einen Kiesel. Adelheid einen Knopf. Konrad eine Schraube."
+   ],
    "teile": [
     "Drei Zwiebeln schneiden und dabei weinen.",
     "Mehl und Wasser zu den Zwiebeln geben.",

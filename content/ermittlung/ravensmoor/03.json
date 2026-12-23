@@ -1764,8 +1764,12 @@
    "art": "handgriff",
    "titel": "Der übermalte Name",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Leuchte von der Seite. Dann werfen Buchstaben Schatten."
+   ],
+   "geloest": [
+    "Jemand hat dreimal über den Namen gemalt. Er ist trotzdem noch da."
+   ],
    "szene": {
     "titel": "Der übermalte Name",
     "auftrag": "Leuchte flach über den Umschlag. Was hat die Tinte versteckt?",
@@ -1835,8 +1839,12 @@
    "art": "handgriff",
    "titel": "Der verbrannte Brief",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit dem Briefkopf an. Die beiden Masken gehören zusammen."
+   ],
+   "geloest": [
+    "Vier Sätze. Lady Constance hat sie gelesen und den Brief ins Feuer geworfen."
+   ],
    "szene": {
     "titel": "Der verbrannte Brief",
     "auftrag": "Lege zusammen, was das Feuer übrig gelassen hat.",
@@ -1872,8 +1880,13 @@
    "text": [
     "Von jedem Brief hat Lord Edmund einen Abdruck behalten. Die feuchten Blätter sind durcheinandergeraten. Bringe den Brief an Mr Palmer in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Brief fängt höflich an. Und dann kommt gleich die Hauptsache.",
+    "Erst singt sie, dann weiß er es, dann ist sie allein, dann die Lampe, dann der Preis."
+   ],
+   "geloest": [
+    "Unter dem letzten Satz ist ein Tintenfleck. Er hat die Feder lange dort stehen lassen."
+   ],
    "teile": [
     "Sehr geehrter Mr Palmer, meine Frau singt.",
     "Sie glaubt, ich weiß es nicht.",
@@ -1890,8 +1903,13 @@
    "text": [
     "Jede Kerbe ist eine Stunde. Mr Cranes Taschenuhr sagt, es ist halb zwei. Wann wurde welche Kerze angezündet?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Eine Kerbe weniger, eine Stunde früher.",
+    "Von halb zwei drei Stunden zurück, das ist halb elf."
+   ],
+   "geloest": [
+    "Halb elf: Da ging Lady Constance zu Bett. Zehn nach elf: Da ging das Licht aus, und Julian griff nach den Streichhölzern."
+   ],
    "links": [
     "Lady Constances Zimmer: drei Kerben",
     "Kartentisch: zwei Kerben und ein kleines Stück",

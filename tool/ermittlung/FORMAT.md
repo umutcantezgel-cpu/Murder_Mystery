@@ -279,6 +279,15 @@ Was man daran versteht.
 - Tonband: `$ handgriff: "tonband"`, je Satz `+satz greta schnitt=ja` (auch `knackt=ja`, `pause=1`) mit `# Name` und dem Satz, je Schnipsel `+schnipsel greta nach=2` (Nummer des Satzes davor, ab 0; ohne `nach` ist er falsch) mit `# Name`, Satz und `! ` (warum es der nicht ist).
 - Klavier: `$ handgriff: "klavier"`, `$ melodie: ["D5","F5:2"]` (6 bis 12 Töne), `$ schwer: "mittel"`, `$ stumm: ["A5"]`, `+versteck brief was=brief gibt=f_x` mit `# Name` und Text.
 - Stimmprobe: `$ handgriff: "stimmprobe"`, `$ tempo: 0.72`, `+anruf greta` mit `# Unbekannt` und dem Satz, je Person `+person thea` mit `# Name`, einem Satz und `! ` (warum nicht). Alle drei kommen ohne Ton aus. Wer sprechen soll, braucht im Kapitel eine Stimme.
+- Funkgerät: `$ handgriff: "funk"`, je Sender `+sender nagl bei=22 wandert=2.5` mit `# Name` und dem Satz (ohne Person: `+sender bei=86 morse=SOS`, das Wort muss in beiden Sprachen passen; `pflicht=nein` lenkt nur ab).
+- Wand: `$ handgriff: "wand"`, je Satz `+rede doctor wichtig=ja laut=0.6 wo=0.2/0.4 bis=0.6/0.5 stoerung=scheppern` mit `# Frau` und dem Satz.
+- Geräusche: `$ handgriff: "geraeusche"`, je Stelle `+band donner2` (oder `echt=ja`) mit höchstens fünf Wörtern, je Ding `+ding blech was=donnerblech klang=donner2` mit `# Name` und auf Wunsch `! ` (warum es nicht passt).
+- Schlussfrage dieser drei: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
+
+## Was wohin gehört
+- `? ` (Hilfe) und `! ` (Schluss) eines Rätsels dürfen vor oder nach den Teilen stehen, sie landen immer beim Rätsel. Nur `+person`, `+schnipsel`, `+antwort` und die Dinge bei `geraeusche` nehmen das erste `! ` für sich (warum es falsch ist).
+- `+ende` hinter einer Runde im Verhör leitet die nächste Runde ein; `+falsch` darf mehrmals stehen, die Sätze gehen reihum.
+- Das Bauwerkzeug meldet jede Zeile, die nirgends im Kapitel ankommt („Kommt im Spiel nicht vor“).
 
 ## Tote, frühere Kapitel, Sprache
 - `tot=edmund` im Kopf: Die Figur liegt auf der Karte und spricht nicht mehr.

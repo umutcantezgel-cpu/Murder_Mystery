@@ -1786,7 +1786,9 @@
    "text": [
     "Er kennt jeden Schritt in diesem Garten, auch deinen. Halte Abstand und nutze die Büsche."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Warte, bis er stehen bleibt, und geh erst weiter, wenn er wieder nach vorn sieht."
+   ],
    "geloest": [],
    "gang": {
     "art": "folgen",
@@ -1840,7 +1842,9 @@
    "text": [
     "Sie sprechen leise. Bleib neben der Tür und außer Sicht."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Neben der Tür, dicht an der Wand, sieht dich niemand. Durch eine offene Tür hört man gut."
+   ],
    "geloest": [],
    "gang": {
     "art": "belauschen",
@@ -1903,8 +1907,12 @@
    "art": "handgriff",
    "titel": "Um elf die Löffel",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Mit der Lupe siehst du mehr als mit dem guten Willen."
+   ],
+   "geloest": [
+    "Drei Spuren, und alle erzählen dasselbe. Hier wurde nichts poliert."
+   ],
    "szene": {
     "titel": "Um elf die Löffel",
     "auftrag": "Wurden diese Löffel gestern Nacht poliert? Suche drei Spuren.",
@@ -1981,8 +1989,13 @@
    "text": [
     "Pell ging mit einer Kerze von Lampe zu Lampe. Wo wurde es wann hell?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit der Ersten und der Letzten an.",
+    "Halle, Salon, Bibliothek. Dann das kleine Licht. Dann die Küche."
+   ],
+   "geloest": [
+    "Sieben Minuten zwischen Bibliothek und Küche. In der Mitte ein kleines Licht am Geschirrschrank."
+   ],
    "links": [
     "Halle",
     "Salon",
@@ -2010,7 +2023,10 @@
    "art": "handgriff",
    "titel": "Blaue Finger",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Vergleiche die Mitte des Musters: Schleife, Wirbel oder Bogen.",
+    "Wenn wirklich keine Karte passt, ist auch das eine Antwort."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Blaue Finger",
@@ -2079,8 +2095,12 @@
    "art": "handgriff",
    "titel": "Vom Sessel zum Kamin",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Halte die Lampe flach. Der Teppich merkt sich jeden Schritt."
+   ],
+   "geloest": [
+    "Zwei Streifen, ein Kissen, ein Knie. So räumt niemand etwas weg. So deckt man jemanden zu."
+   ],
    "szene": {
     "titel": "Vom Sessel zum Kamin",
     "auftrag": "Was ist zwischen zwölf nach elf und zwanzig vor zwölf hier geschehen?",

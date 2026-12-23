@@ -1254,8 +1254,14 @@
    "text": [
     "Vier Plätze an deinem Ende der Tafel. Die Farben sind verlaufen, aber Jonas erinnert sich an seine Regeln."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wer muss schnell durch die Tür? Setz diese Person zuerst.",
+    "Merle rechts, Tomasz an der Tür. Bleiben Rojda und Diyar, und einer davon mag den Kessel nicht.",
+    "Links Rojda, rechts Merle, am Punsch Diyar, an der Tür Tomasz."
+   ],
+   "geloest": [
+    "Jonas strahlt. „Endlich jemand, der einen Plan lesen kann, auf dem Suppe steht.“"
+   ],
    "links": [
     "Links neben dir",
     "Rechts neben dir",

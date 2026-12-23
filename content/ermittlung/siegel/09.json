@@ -800,6 +800,10 @@
    "nichts": [
     {
      "wer": "dame",
+     "text": "Das müssen Sie nicht mir zeigen."
+    },
+    {
+     "wer": "dame",
      "text": "Gehen Sie nur hinein. Man soll niemanden warten lassen."
     }
    ]
@@ -851,6 +855,10 @@
    ],
    "reaktionen": [],
    "nichts": [
+    {
+     "wer": "hosni",
+     "text": "Dazu müsste ich erst zuhören. Wo ist meine dritte Brille?"
+    },
     {
      "wer": "hosni",
      "text": "Reden Sie ruhig. Ich falte dabei."
@@ -957,6 +965,10 @@
     }
    ],
    "nichts": [
+    {
+     "wer": "colette",
+     "text": "Hübsch. Aber es fehlt der Rahmen."
+    },
     {
      "wer": "colette",
      "text": "Kommen Sie herein, wenn Sie einen Schatten mitbringen."
@@ -1076,6 +1088,10 @@
     }
    ],
    "nichts": [
+    {
+     "wer": "clara",
+     "text": "Ich weiß es nicht. Aber ich würde es gern wissen. Das ist neu."
+    },
     {
      "wer": "clara",
      "text": "Fragen Sie. Ich mag das inzwischen."
@@ -1544,8 +1560,13 @@
    "text": [
     "Welche drei Antworten sind ganz und gar wahr?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Du bist weder als Polizei hier noch mit leeren Händen.",
+    "Fünf Minuten werden für diesen Brief nicht reichen."
+   ],
+   "geloest": [
+    "Drei wahre Sätze auf einem Zettel. Vor zwei Wochen hat das schon einmal jemand geschafft, und keiner hat es gelesen."
+   ],
    "loesung": [
     -1,
     1,
@@ -1565,7 +1586,9 @@
    "art": "handgriff",
    "titel": "Elf Leute vor einem Portal",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Ganz links im Bild. Nimm die Lupe für das Gesicht und die Lampe für die Schrift."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Elf Leute vor einem Portal",
@@ -1648,7 +1671,9 @@
    "art": "handgriff",
    "titel": "Unter dem Schweißband",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Das Band lässt sich wegschieben. Die Rückseite scheint durch, wenn die Lampe darauf fällt."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Unter dem Schweißband",
@@ -1714,7 +1739,9 @@
    "art": "handgriff",
    "titel": "Post von Miss Wren",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Bild, Rückseite, Zettel und Rand. Nimm auch die Lampe und die Lupe."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Post von Miss Wren",

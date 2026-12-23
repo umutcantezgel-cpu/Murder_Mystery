@@ -1611,8 +1611,14 @@
    "text": [
     "Halte dich an die Reihenfolge. Die Chemie verzeiht nichts."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Lies das Rezept im Notizbuch. Jede Zeile verrät eine Nachbarschaft.",
+    "Tee, Flamme, Tropfen, Zählen, Papier."
+   ],
+   "geloest": [
+    "Du zählst bis zwanzig. Du zählst langsamer als je zuvor in deinem Leben.",
+    "Du ziehst das Papier heraus. Es ist blau. Du siehst noch einmal hin. Es bleibt blau."
+   ],
    "teile": [
     "Tee in das saubere Glas gießen",
     "Das Glas über die Kerze halten, bis es warm ist",
@@ -1628,8 +1634,13 @@
    "text": [
     "Auf der Flasche steht: sechshundert Tropfen. Lord Edmund bekam jeden Morgen drei. Auf der Liste sind zehn Reihen mit je zehn Strichen, einer für jeden Tag."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zehn mal zehn sind hundert Tage.",
+    "Hundert Tage zu drei Tropfen sind dreihundert Tropfen."
+   ],
+   "geloest": [
+    "Dreihundert von sechshundert. Kein Tropfen zu viel, kein Tropfen zu wenig."
+   ],
    "loesung": [
     2
    ],
@@ -1647,8 +1658,12 @@
    "text": [
     "Welches Buch meinte Mr Crane?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Er sagte nicht Moor. Er sagte nicht Pudding."
+   ],
+   "geloest": [
+    "Das Buch klemmt. Dann gibt es nach, und ein schmaler Papierstreifen segelt dir auf den Schuh."
+   ],
    "loesung": [
     3
    ],
@@ -1665,8 +1680,12 @@
    "art": "handgriff",
    "titel": "Die letzte Seite",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die gerade Schrift gehört nach oben. Je dunkler es wird, desto schiefer werden die Zeilen."
+   ],
+   "geloest": [
+    "Vor allem ein eigenes Haus für die Kinder. So also geht der Satz zu Ende."
+   ],
    "szene": {
     "titel": "Die letzte Seite",
     "auftrag": "Im Dunkeln geschrieben, bei Licht zerschnitten. Lege die Streifen zusammen.",
@@ -1708,7 +1727,9 @@
    "text": [
     "Mr Crane und Tilly stehen am Kamin, mit dem Rücken zur Tür. Du duckst dich hinter die Polster."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Beide sehen nur in eine Richtung. Bleib hinter den Sesseln."
+   ],
    "geloest": [],
    "gang": {
     "art": "belauschen",
@@ -1765,8 +1786,13 @@
    "text": [
     "Pell kennt jeden in diesem Haus. Du inzwischen auch."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wer riecht nach Veilchen? Wer wettet? Wer läuft immer zum nächsten Patienten?",
+    "Silas rührt mit dem Finger."
+   ],
+   "geloest": [
+    "Sechs Tabletts. Eins davon wird niemand mehr anrühren. Pell hat es trotzdem gedeckt."
+   ],
    "links": [
     "Ein Ei, vier Minuten. Und zwei Tassen.",
     "Drei Scheiben trockenes Brot, nach der Größe geordnet",

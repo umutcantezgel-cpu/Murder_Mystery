@@ -610,8 +610,6 @@ bodkin: „Lieber Tom. Der Kuh geht es gut.“ Das bleibt.
 = “Dear Tom. The cow is well.” That stays.
 bodkin: „Sie steht jeden Abend am Zaun und sieht den Weg hinunter, ob du kommst.“ Nein. Das kommt heraus.
 = “Every evening she stands at the fence and looks down the lane to see if you are coming.” No. That comes out.
-Es schneidet, ganz kurz. Dann klappt ein Deckel.
-= There is a very short snip. Then a lid opens.
 bodkin: Zu den anderen mit dir. „Ich warte. Frag nicht, wie lange. Ich warte.“ Das war im Mai.
 = In you go with the others. “I am waiting. Don't ask how long. I am waiting.” That was in May.
 bodkin: „Die Kleine ist da.“ Ach, die Kleine. Die muss jetzt bald laufen.
@@ -621,6 +619,8 @@ bodkin: Hier ist Postdienst! Haben Sie Post? Nein? Dann haben Sie hier auch nich
 = Post duty in progress! Have you any post? No? Then you have no business in here.
 Er schiebt dich zur Tür hinaus. Er war rot im Gesicht. Zorn war es nicht.
 = He pushes you out of the door. He was red in the face. It wasn't anger.
+! Es schneidet, ganz kurz. Dann klappt ein Deckel.
+= There is a very short snip. Then a lid opens.
 ? Der Aktenschrank ist breit genug für zwei.
 = The filing cabinet is wide enough for two.
 @fakt rm_schachtel aussage

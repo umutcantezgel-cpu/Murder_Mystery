@@ -1115,8 +1115,13 @@
    "text": [
     "Dunkelgrüner Hintergrund, drei Prozent Akku, vierzehn nach elf in der Nacht. Vier Leute sind in der Gruppe. Wer hat das Bild gemacht?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Drei Prozent. Wem passiert das?",
+    "Ahmet hat Angst vor leeren Akkus. Frau Ebert schläft um elf. Bleibt einer, der Leuchtfarbe mag."
+   ],
+   "geloest": [
+    "Dunkelgrün. Er hat sogar sein Handy zum Leuchten gebracht."
+   ],
    "gibt": [
     "f_wer_schnitt"
    ],
@@ -1137,8 +1142,13 @@
    "text": [
     "Das Nachtradio sendet jede Nacht zur selben Stunde. Um so viele Buchstaben ist die Zeile verschoben."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wann beginnt das Nachtradio? Die Ansage am Montag hat es gesagt.",
+    "Um Mitternacht. Also zwölf."
+   ],
+   "geloest": [
+    "Du liest es laut. Aus dem Turmgang antwortet ein leises Scheppern. Bestimmt nur der Wind."
+   ],
    "gibt": [
     "f_quittung_eule"
    ],
@@ -1152,8 +1162,13 @@
    "text": [
     "Azra weiß, wie man alte Rüstungen öffnet, ohne dass Herr Schneider weint. Bring die Handgriffe in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Höflichkeit zuerst. Auch bei Rittern.",
+    "Riemen, Schnalle, drehen, heben."
+   ],
+   "geloest": [
+    "„Mit Erlaubnis, Herr Ritter“, sagt Azra. Es klickt."
+   ],
    "teile": [
     "Um Erlaubnis fragen",
     "Den Riemen aus der Schlaufe ziehen",
@@ -1169,8 +1184,14 @@
    "text": [
     "Vier Tage, vier Ereignisse. Häng jedes an den richtigen Tag."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fatma bekam das Bild am Freitag. Die Nachricht war einen Tag älter.",
+    "Der Brief an Can kam zuerst. Der Schlag kam zuletzt.",
+    "Brief, Nachrichten, Bildschirmfoto, Beule."
+   ],
+   "geloest": [
+    "Tugba sieht die Tafel lange an. „Das ist auch ein Plan“, sagt sie. „Aber keiner von mir.“"
+   ],
    "links": [
     "Mittwoch",
     "Donnerstag",

@@ -738,6 +738,10 @@
    "nichts": [
     {
      "wer": "konrad",
+     "text": "Dafür habe ich kein Werkzeug."
+    },
+    {
+     "wer": "konrad",
      "text": "Leise, bitte. Sie arbeitet."
     }
    ],
@@ -819,6 +823,10 @@
    "nichts": [
     {
      "wer": "adelheid",
+     "text": "Das ist mir jetzt zu klein geknöpft."
+    },
+    {
+     "wer": "adelheid",
      "text": "Kommen Sie nachher zum Tee. Ich zähle bis dahin Hüte."
     }
    ],
@@ -889,6 +897,10 @@
    ],
    "reaktionen": [],
    "nichts": [
+    {
+     "wer": "idris",
+     "text": "Das weiß nicht einmal der Wind."
+    },
     {
      "wer": "idris",
      "text": "Ein kleiner Zug, dann bin ich bei Ihnen."
@@ -967,6 +979,10 @@
    "nichts": [
     {
      "wer": "clara",
+     "text": "Ich weiß es nicht. Ich habe sie nur gern gehabt."
+    },
+    {
+     "wer": "clara",
      "text": "Pst. Er überlegt."
     }
    ],
@@ -1028,6 +1044,10 @@
    ],
    "reaktionen": [],
    "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Dazu liegt nichts vor. Ich habe nachgesehen. Diesmal wirklich."
+    },
     {
      "wer": "nadia",
      "text": "Blatt zweihundertsechs. Setzen Sie sich, wenn Sie einen Platz finden, der kein Papier ist."
@@ -1097,6 +1117,10 @@
    "nichts": [
     {
      "wer": "harriet",
+     "text": "Dazu fällt mir nichts ein. Schreiben Sie sich das Datum auf."
+    },
+    {
+     "wer": "harriet",
      "text": "Ein Wort noch. Dann höre ich zu. Ich lerne es gerade."
     }
    ],
@@ -1164,6 +1188,10 @@
    "nichts": [
     {
      "wer": "yusuf",
+     "text": "Dazu gibt es nur Knistern."
+    },
+    {
+     "wer": "yusuf",
      "text": "Ich bleibe auf Empfang."
     }
    ],
@@ -1208,6 +1236,10 @@
    ],
    "reaktionen": [],
    "nichts": [
+    {
+     "wer": "pip",
+     "text": "Oh. Nichts, nichts. Doch! Ich weiß es wirklich nicht!"
+    },
     {
      "wer": "pip",
      "text": "Vorsicht, die Scherben schlafen schon."
@@ -1480,7 +1512,13 @@
      ]
     },
     {
-     "auftakt": [],
+     "auftakt": [
+      "Der Löffel in der Leitung hört auf zu klappern.",
+      {
+       "wer": "yusuf",
+       "text": "„Eine gute Zeitung ist früh dran.“"
+      }
+     ],
      "hilfe": "Wer hat Miss Wren ins Lager empfohlen?",
      "behauptungen": [
       {
@@ -1525,7 +1563,9 @@
      ]
     },
     {
-     "auftakt": [],
+     "auftakt": [
+      "Harriet nimmt den Hut ab und legt ihn auf den Boden. „Nette Person“, sagt sie leise. „Ich habe ihr alles erzählt.“"
+     ],
      "hilfe": "Was hat Miss Wren unter „Zweck der Reise“ geschrieben?",
      "behauptungen": [
       {
@@ -1578,6 +1618,14 @@
    "falsch": [
     {
      "wer": "yusuf",
+     "text": "„Das bestreite ich nicht. Was hat es mit mir zu tun?“"
+    },
+    {
+     "wer": "yusuf",
+     "text": "„Das ist richtig und sehr langweilig.“"
+    },
+    {
+     "wer": "yusuf",
      "text": "„Dagegen lässt sich nichts sagen. Darum habe ich es ja gesagt.“"
     }
    ],
@@ -1599,7 +1647,9 @@
    "art": "handgriff",
    "titel": "Vier Kanten nebeneinander",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Nimm die Lupe. Jedes Blatt hat eine gerade Kante."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Vier Kanten nebeneinander",
@@ -1676,8 +1726,13 @@
    "text": [
     "Auf jeder Rückseite steht etwas mit weißem Stift, aber kein Name. Wer ist gemeint?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Jeder hat dir heute gesagt, was Miss Wren von ihm wissen wollte.",
+    "Einer hätte sie beinahe etwas gefragt. Einer hat vier Minuten lang die Zeltwand angesehen."
+   ],
+   "geloest": [
+    "Sie hat es nicht einmal versteckt. Es hing acht Tage lang mitten im Lager, zwischen den Socken. Man hätte nur einmal nachsehen müssen, was hinten draufsteht."
+   ],
    "links": [
     "„Linke Schublade.“",
     "„Der grüne. Hat Angst vor dem eigenen Namen.“",
@@ -1704,8 +1759,12 @@
    "art": "handgriff",
    "titel": "Vier ehrliche Antworten",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fahre mit der Lampe unter die Stempelfarbe. Vier Felder sind ausgefüllt."
+   ],
+   "geloest": [
+    "Man hätte sie am ersten Tag wieder in den Lastwagen setzen können. Es stand alles da. Es hat nur niemand gelesen."
+   ],
    "szene": {
     "titel": "Vier ehrliche Antworten",
     "auftrag": "Lies unter den Stempeln, was Miss Wren eingetragen hat.",
@@ -1770,8 +1829,12 @@
    "art": "handgriff",
    "titel": "Sterne aus Buchstaben",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Such von oben nach unten. Vier Zeilen leuchten."
+   ],
+   "geloest": [
+    "Schuld: Eisenmann trifft keine. Er hat mich dreimal gewarnt. Ich habe nicht zugehört."
+   ],
    "szene": {
     "titel": "Sterne aus Buchstaben",
     "auftrag": "Das Licht scheint durch jeden Anschlag. Du musst nur von rechts nach links lesen.",
@@ -1862,8 +1925,13 @@
    "text": [
     "Drücke den Stempel auf das richtige Papier."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Idris hat nur die erste Seite gefunden. Also muss es eine zweite geben.",
+    "„Morgen unterschreibe ich“, stand darin. Unterschrieben werden sollte am Donnerstag."
+   ],
+   "geloest": [
+    "Hiermit gehen alle Funde nach Berlin. So hieß es im Januar. Morgen unterschreibe ich, dass das nicht mehr gilt."
+   ],
    "loesung": [
     1
    ],

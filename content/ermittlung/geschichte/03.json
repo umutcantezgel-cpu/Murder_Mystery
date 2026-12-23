@@ -2177,8 +2177,14 @@
    "text": [
     "In der Schachtel liegt eine Karte in Lenz’ Schrift: „Für Anfänger. Also für mich.“ Die Schritte sind leider durcheinandergeraten."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Ein Band läuft von links nach rechts, wie ein Satz.",
+    "Erst muss die Spule sitzen. Dann kann man an ihr ziehen.",
+    "Links aufsetzen, herausziehen, am Tonkopf vorbei, rechts aufwickeln, Taste drücken."
+   ],
+   "geloest": [
+    "Die Spulen drehen sich. Erst rauscht es nur. Fatma greift nach deinem Ärmel. Dann kommt der erste Ton, so klar, als wäre er gerade erst fertig geworden."
+   ],
    "gibt": [
     "m_band_liegt"
    ],
@@ -2346,8 +2352,14 @@
    "text": [
     "Drei Rückseiten, drei gezackte Ränder. Merle legt sie auf ein weißes Tuch und atmet durch die Nase. Welches Stück gehört wohin?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Ein Bogen fängt links oben an. Dort sitzt auch das Wappen.",
+    "Lies laut: Wir lügen nie. Wir schneiden nur. Was ergibt sich in welcher Reihenfolge?",
+    "Brandt hat den Anfang, Herr Schneider das zweite, der Burgwart das dritte Stück."
+   ],
+   "geloest": [
+    "„Achtzehnhunderteinundneunzig. Wir lügen nie. Wir schneiden nur. Was“, liest Merle vor. „Es ist kein Brief“, sagt sie dann. „Das ist eine Gründungsurkunde. So etwas schreiben Leute, die vorhaben zu bleiben.“"
+   ],
    "gibt": [
     "a3_anfang"
    ],
@@ -2438,8 +2450,14 @@
    "text": [
     "Hinten steht mit blauer Tinte: „Von links: Gerda, Ilse, ich, Traudl, Rosi, Annegret.“ Zwischen Traudl und Rosi ist das Loch, und der Name ist mit hinausgeschnitten. Welche zwei Aussagen sind sicher?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zähl die Namen von links. Wo sitzt das Loch?",
+    "Fatma hat etwas dahintergelegt. Sieh dir den Rand an: kein Absetzen, kein Zittern.",
+    "Sicher sind nur der Platz und die Art des Schnitts. Alles andere ist geraten."
+   ],
+   "geloest": [
+    "Fatma schiebt schwarzes Papier hinter das Foto. Aus dem Loch wird eine Frau. Hochgestecktes Haar, ein kleines Kinn, ein Kopfhörer am Ohr. „Guten Abend“, flüstert Fatma."
+   ],
    "gibt": [
     "a3_loch",
     "m_foto_gelesen"

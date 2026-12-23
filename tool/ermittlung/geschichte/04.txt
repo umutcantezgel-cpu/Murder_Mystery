@@ -731,8 +731,6 @@ fahrer: Werbung. Bleibt da. Kontoauszug. Geht mich nichts an.
 = Advertising. That stays. Bank statement. None of my business.
 fahrer: „Ein Pfund Mehl, zwei Eier, Geduld.“ Von Hand. Kommt mit.
 = “A pound of flour, two eggs, patience.” By hand. That comes along.
-Er summt die Melodie vom Nachtradio. Ein bisschen zu tief, aber mit Gefühl.
-= He hums the tune from Night Radio. A little too low, but with feeling.
 fahrer: Himmelblau! Da ist es wieder. Himmelblau zahlt doppelt.
 = Sky blue! There it is again. Sky blue pays double.
 fahrer: Halber Brief. Halber Brief. Warum reißen die hier alles durch? Das ist doch traurig.
@@ -742,6 +740,8 @@ fahrer: Huch! Ich tu nichts! Ich hole nur Papier!
 = Oh! I’m not doing anything! I’m only fetching paper!
 Er hält die Hände hoch. In jeder ist ein Einkaufszettel.
 = He puts his hands up. There is a shopping list in each of them.
+! Er summt die Melodie vom Nachtradio. Ein bisschen zu tief, aber mit Gefühl.
+= He hums the tune from Night Radio. A little too low, but with feeling.
 ! Himmelblau zahlt doppelt. Es gibt in diesem Haus genau einen Menschen, der himmelblau schreibt.
 = Sky blue pays double. There is exactly one person in this building who writes in sky blue.
 
