@@ -6873,6 +6873,12 @@
   "ermittlung_notizbuch": "Notizbuch",
   "ermittlung_verbinden_anleitung": "Welche Notizen ergeben zusammen etwas Neues?",
   "ermittlung_womit": "Was legst du vor?",
+  "ermittlung_hand_zeigen": "Vorlegen",
+  "@ermittlung_hand_zeigen": {"description": "Knopf: legt der Person die vorderste Karte aus der Hand vor. Dasselbe geschieht, wenn man die Karte nach oben zieht."},
+  "ermittlung_hand_los": "Loslassen",
+  "@ermittlung_hand_los": {"description": "Steht auf dem Tisch, solange man eine Karte über die Person hält: Finger loslassen, dann ist sie vorgelegt."},
+  "ermittlung_hand_gezeigt": "Schon gezeigt",
+  "@ermittlung_hand_gezeigt": {"description": "Über einer Karte, die diese Person schon gesehen hat."},
   "ermittlung_alles": "Alles",
   "ermittlung_dinge": "Funde",
   "ermittlung_aussagen": "Aussagen",
@@ -6916,6 +6922,8 @@
       }
     }
   },
+  "ermittlung_so_entschieden": "So hast du entschieden",
+  "@ermittlung_so_entschieden": {"description": "Am Ende eines Kapitels; darunter stehen die Antworten, die man gewählt hat."},
   "ermittlung_geschafft": "„{titel}“ ist geschafft",
   "@ermittlung_geschafft": {
     "placeholders": {
@@ -7451,6 +7459,7 @@
   "@ermittlung_faden": {},
   "ermittlung_leerer_platz": "Notiz hierher",
   "@ermittlung_leerer_platz": {},
+  "ermittlung_karten": "Karten",
   "ermittlung_liste": "Liste",
   "@ermittlung_liste": {},
   "ermittlung_wand_gedanken": "Was du daraus schließt",
