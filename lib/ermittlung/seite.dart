@@ -27,6 +27,7 @@ import '../party/erzaehler_szene.dart' show Titelkarte;
 import '../stil/stil.dart';
 import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
+import 'block.dart';
 import 'entscheidung.dart';
 import 'fenster.dart';
 import 'fundstelle.dart';
@@ -913,7 +914,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, sprecher: _sprecher, merk: _wandMerk, onZu: _zu, onErtrag: _zeige));
 
   final _wandMerk = WandMerk();
-  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
+  final _zielMerk = ZielMerk();
+  void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, merk: _zielMerk, onZu: _zu, onNotizbuch: _notizbuch, onRueckblick: _stand.notizbuch.length < 3 ? null : () => _rueckblick(danach: _ziele, vonSelbst: false)));
   void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
@@ -1128,11 +1130,17 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                     Expanded(
                       child: Align(
                         alignment: Alignment.topLeft,
-                        child: _gang != null || (ziel == null && !_stand.berichtOffen)
+                        child: _gang != null
                             ? const SizedBox.shrink()
                             : ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 560),
-                                child: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : _ZielZettel(ziel!.text, onTap: _ziele),
+                                child: ZielZettel(
+                                  ziel: _stand.berichtOffen ? null : ziel,
+                                  stand: _stand,
+                                  merk: _zielMerk,
+                                  onTap: _ziele,
+                                  sonst: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : null,
+                                ),
                               ),
                       ),
                     ),
@@ -1212,48 +1220,6 @@ class _KopfKnopf extends StatelessWidget {
                 ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Das nächste Ziel, antippbar für Hilfen.
-class _ZielZettel extends StatelessWidget {
-  const _ZielZettel(this.text, {required this.onTap});
-  final String text;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    final breit = MRahmen.doppelseite(context);
-    return Material(
-      color: f.grund.withValues(alpha: 0.78),
-      shape: const MSchraege(schraege: 14),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: IntrinsicHeight(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ColoredBox(color: f.signal, child: const SizedBox(width: 5)),
-              Flexible(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 52),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 6, 24, 6),
-                    child: Center(
-                      widthFactor: 1,
-                      child: Text(text, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 19 : 16, height: 1.2), maxLines: 3, overflow: TextOverflow.ellipsis),
-                    ),
-                  ),
-                ),
-              ),
-            ],
           ),
         ),
       ),

@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/entscheidung.dart';
+import 'package:mordakte/ermittlung/block.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
 import 'package:mordakte/ermittlung/fundstelle.dart';
 import 'package:mordakte/ermittlung/gespraech.dart';
@@ -260,7 +261,33 @@ void main() {
           }
         });
       }
-      await bild('ziele', vor('siegel_03', (_) => ZieleFenster(stand: stand('siegel_03', ganz: false)..merke('m_vorspann'), onZu: () {})));
+      ErmittlungsStand mitten(String id, int fertig) {
+        final s = stand(id, ganz: false)..merke('m_vorspann');
+        final ziele = s.kapitel.ziele;
+        for (final z in ziele.take(fertig + 1)) {
+          [...z.wenn, if (ziele.indexOf(z) < fertig) ...z.fertig].map((m) => m.split('|').first).where((m) => !m.startsWith('!')).forEach(s.merke);
+        }
+        return s;
+      }
+
+      for (final (i, id) in ['ravensmoor_01', 'ravensmoor_09'].indexed) {
+        final s = mitten(id, 3);
+        await bild('ziele_$i', vor(id, (_) => ZieleFenster(stand: s, onZu: () {}, onRueckblick: () {}, onNotizbuch: () {})), vorher: () async {
+          final u = find.byType(Umschlag);
+          if (i == 1 || u.evaluate().isEmpty) return;
+          await t.tap(u.first);
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(milliseconds: 300));
+          await bildJetzt('ziele_umschlag');
+          for (var n = 0; n < 6; n++) {
+            await t.pump(const Duration(milliseconds: 200));
+          }
+        });
+      }
+      {
+        final s = mitten('ravensmoor_01', 1), merk = ZielMerk()..zettel = mitten('ravensmoor_01', 0).kapitel.ziele.first;
+        await bild('zettel', vor('ravensmoor_01', (_) => Align(alignment: const Alignment(-0.6, -0.8), child: SizedBox(width: 330, child: ZielZettel(ziel: s.ziele.where((z) => !s.erreicht(z)).firstOrNull, stand: s, merk: merk, onTap: () {})))));
+      }
       // Eine kurze Wahl, eine lange und eine mit drei Antworten.
       final wahlen = [for (final g in kapitel.values) for (final e in g.kapitel.ereignisse) if (e.wahl != null) (id: g.kapitel.id, wahl: e.wahl!)];
       int laenge(Wahl w) => w.optionen.map((o) => o.text.length).reduce((a, b) => a > b ? a : b);
