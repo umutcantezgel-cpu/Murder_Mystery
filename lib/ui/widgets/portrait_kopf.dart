@@ -3,7 +3,7 @@ part of 'portrait.dart';
 /// Kopf der Büste: Ohren, Gesicht, Bart und Brille.
 extension _PortraetKopf on PortraitPainter {
   void _kopf(Canvas c, FigurAussehen a, _Masse m) {
-    if (a.hut != 'kopftuch' && !(a.frisur == Frisur.lang && a.hut != 'bun') && !_langesHaar(a)) _ohren(c, a, m);
+    if (a.hut != 'kopftuch' && !(a.frisur == Frisur.lang && !a.hochgesteckt) && !_langesHaar(a)) _ohren(c, a, m);
     final form = m.gesicht;
     final haut = a.haut;
     final warm = mix(shade(haut, -0.42), const Color(0xFF7A2E22), 0.28);
@@ -22,7 +22,7 @@ extension _PortraetKopf on PortraitPainter {
     c.save();
     c.clipPath(form);
     // Schatten der Haare (oder der Krempe) auf der Stirn.
-    final krempe = a.hut == 'fedora' || a.hut == 'cap' || a.hut == 'bowler' || a.hut == 'top' || a.hut == 'cloche';
+    final krempe = a.hut == 'fedora' || a.hut == 'cap' || a.hut == 'bowler' || a.hut == 'top' || a.hut == 'cloche' || a.hut == 'strohhut' || a.hut == 'tropenhut';
     if (a.frisur != Frisur.glatze || a.hut != 'none') {
       _fleck(c, Offset(50 + 2, m.oben + (krempe ? 11 : 6.5)), m.b * 1.35, krempe ? 9.5 : 7.5, warm, krempe ? 0.75 : 0.5);
     }
@@ -51,7 +51,7 @@ extension _PortraetKopf on PortraitPainter {
     if (a.bart > 0) _schnurrbart(c, a, m);
   }
 
-  bool _langesHaar(FigurAussehen a) => a.weiblich && a.hut != 'bun' && (a.frisur == Frisur.seitenscheitel || a.frisur == Frisur.locken);
+  bool _langesHaar(FigurAussehen a) => a.weiblich && !a.hochgesteckt && (a.frisur == Frisur.seitenscheitel || a.frisur == Frisur.locken);
 
   void _ohren(Canvas c, FigurAussehen a, _Masse m) {
     for (final s in const [-1.0, 1.0]) {

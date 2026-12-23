@@ -77,13 +77,20 @@ extension _Koerper on FigurRig {
     );
     final knie = _knie(huefte, ziel, p.oberschenkel, p.unterschenkel, p);
     final fern = p.profil && seite == p.fernSeite;
-    var stoff = g.kleid ? mix(a.haut, const Color(0xFF33242C), 0.5) : _stoff(g.hose);
+    var stoff = g.kleid || g.kurzeHose ? mix(a.haut, const Color(0xFF33242C), g.kurzeHose || g.robe ? 0.12 : 0.5) : _stoff(g.hose);
     if (fern) stoff = shade(stoff, -0.22);
     final w = (g.kleid ? 3.7 : g.weiteHose ? 5.9 : g.engeHose ? 3.9 : 4.9) * p.wm;
     final knoechel = ziel.translate(0, -2.2);
-    _schuh(c, p, ziel, fern);
+    _schuh(c, p, ziel, fern, seite);
     _schlauch(c, huefte, knie, knoechel, w * 1.12, w, w * (g.weiteHose ? 1.02 : g.kleid ? 0.74 : 0.86), stoff);
-    if (!g.kleid) {
+    if (g.kurzeHose) {
+      // Hosenbein bis übers Knie, unten Socken.
+      final hose = _stoff(fern ? shade(g.hose, -0.22) : g.hose);
+      final ende = Offset.lerp(huefte, knie, 0.86)!;
+      _schlauch(c, huefte, Offset.lerp(huefte, ende, 0.5)!, ende, w * 1.3, w * 1.3, w * 1.36, hose);
+      final socke = Offset.lerp(knoechel, knie, 0.3)!;
+      _schlauch(c, socke, Offset.lerp(socke, knoechel, 0.5)!, knoechel, w * 0.95, w * 0.92, w * 0.9, const Color(0xFFE6DFCF));
+    } else if (!g.kleid) {
       // Bügelfalte und Falten in der Kniekehle.
       c.drawLine(Offset.lerp(huefte, knie, 0.75)!.translate(-w * 0.1, 0), knie.translate(w * 0.28, 0.6), _linie(withAlpha(shade(stoff, -0.45), 0.55), 0.55));
       c.drawLine(knoechel.translate(-w * 0.38, -1.4), knoechel.translate(w * 0.3, -0.8), _linie(withAlpha(shade(stoff, -0.45), 0.5), 0.5));
@@ -95,9 +102,9 @@ extension _Koerper on FigurRig {
     }
   }
 
-  void _schuh(Canvas c, _Pose p, Offset fuss, bool fern) {
+  void _schuh(Canvas c, _Pose p, Offset fuss, bool fern, double seite) {
     final g = p.a.gewand;
-    var f = _stoff(g.schuh);
+    var f = _stoff(seite > 0 ? g.schuhZwei ?? g.schuh : g.schuh);
     if (fern) f = shade(f, -0.2);
     final laenge = (g.schuhwerk == Schuhwerk.pumps ? 5.2 : 6.0) * p.seiteAbs;
     final hacke = fuss.dx - p.vorX.sign * 1.4 * p.seiteAbs, spitze = fuss.dx + p.vorX * laenge;
@@ -178,7 +185,7 @@ extension _Koerper on FigurRig {
       unterarmRichtung = d.distance < 1e-6 ? unterarmRichtung : d / d.distance;
     }
     // Weste, Schürze und Latzhose lassen den Ärmel des Unterteils sehen.
-    var stoff = _stoff(g.offeneJacke ?? (g.aermelUnten ? g.unter : g.farbe));
+    var stoff = _stoff((g.offeneWeste ? null : g.offeneJacke) ?? (g.aermelUnten ? g.unter : g.farbe));
     stoff = shade(stoff, hinten ? -0.26 : -0.05);
     final haut = hinten ? shade(a.haut, -0.24) : shade(a.haut, -0.04);
     final dick = (g.gesteppt && !g.aermelUnten || g.schnitt == Schnitt.kapuzenpulli || g.unterteil == Unterteil.kapuze && g.aermelUnten ? 5.7 : g.kleid ? 4.5 : 5.1) * p.wm;
@@ -213,6 +220,13 @@ extension _Koerper on FigurRig {
           c.drawLine(o.translate(-dick * 0.4, 0.3), o.translate(dick * 0.4, 0.3), _linie(const Color(0x66100C10), 1.1));
         }
       }
+      if (g.gestreift && (g.aermelUnten || g.schnitt == Schnitt.hemd)) {
+        for (final o in const [-0.28, 0.0, 0.28]) {
+          final streif = _linie(const Color(0x993E5E8E), 0.7);
+          c.drawLine(schulter.translate(dick * o, 0.6), ell.translate(dick * o * 0.9, 0), streif);
+          c.drawLine(ell.translate(dick * o * 0.9, 0), hand.translate(dick * o * 0.7, -0.8), streif);
+        }
+      }
       if (g.leder) c.drawLine(schulter.translate(-dick * 0.2, 1), ell.translate(-dick * 0.2, -1), _linie(const Color(0x38FFFFFF), 0.8));
     }
     // Schulter: Der Ärmel geht ohne Naht in den Rumpf über.
@@ -222,7 +236,9 @@ extension _Koerper on FigurRig {
     }
     // Falten in der Armbeuge.
     c.drawLine(ell.translate(-dick * 0.3, 0.5), ell.translate(dick * 0.2, -0.4), _linie(withAlpha(shade(stoff, -0.5), 0.5), 0.55));
+    _zierArm(c, p, seite, ell, hand, dick);
     if (p.suchen && seite == gestenSeite && !hinten) _lupe(c, handPunkt, p);
+    if (g.last case final last? when seite == -gestenSeite && (ziel == null || p.grad < 0.15)) _last(c, p, last, handPunkt);
     if (ziel != null && p.grad > 0.4) _requisit(c, p, seite, gestenSeite, handPunkt, hand - unterarmRichtung * 1.4);
   }
 
@@ -438,8 +454,10 @@ extension _Koerper on FigurRig {
     c.drawPath(form.shift(const Offset(-1.4, -0.4)), _linie(withAlpha(shade(grund, -0.7), 0.28), 1.6));
     c.restore();
 
+    if (!ghost) _zierRumpf(c, p, form, mitte, saum, nach);
     _hals(c, p, g, mitte);
     if (a.schal && !ghost) _schal(c, p, a, mitte, nach);
+    if (!ghost) _zierHals(c, p, mitte, nach);
   }
 
   /// Webart: Karos, Steppnähte, Strickrippen, Lederglanz, Pailletten.
@@ -455,6 +473,18 @@ extension _Koerper on FigurRig {
       for (var y = sY + 1; y <= saum + 3; y += 4.2) {
         c.drawLine(Offset(-b, y), Offset(b, y), dunkel);
         c.drawLine(Offset(-b, y + 2.1), Offset(b, y + 2.1), fein);
+      }
+    }
+    if (g.gestreift && (g.aermelUnten || g.schnitt == Schnitt.hemd)) {
+      for (var x = -b; x <= b; x += 1.9) {
+        c.drawLine(Offset(x + v, sY - 3), Offset(x + v, saum + 3), _linie(const Color(0x883E5E8E), 0.65));
+      }
+    }
+    if (g.gemustert) {
+      final muster = Paint()..color = withAlpha(shade(f, 0.62), 0.85);
+      for (var i = 0; i < 26; i++) {
+        final o = Offset((i * 5.3 + (i ~/ 4) * 2.1) % (b * 2) - b + v, sY + 1 + (i ~/ 4) * 3.4);
+        c.drawArc(Rect.fromCenter(center: o, width: 2.2, height: 2.0), math.pi, math.pi, true, muster);
       }
     }
     if (g.gesteppt) {
@@ -546,17 +576,7 @@ extension _Koerper on FigurRig {
     }
 
     void binder(double tiefe) {
-      if (g.fliege) {
-        final farbe = _stoff(const Color(0xFF1C1A20));
-        final o = Offset(m, sY + 1.2);
-        c.drawPath(
-          Path()
-            ..addPolygon([o, o.translate(-2.6 * k, -1.5), o.translate(-2.6 * k, 1.5)], true)
-            ..addPolygon([o, o.translate(2.6 * k, -1.5), o.translate(2.6 * k, 1.5)], true),
-          Paint()..color = farbe,
-        );
-        c.drawCircle(o, 0.8, Paint()..color = shade(farbe, 0.2));
-      } else if (a.variante % 4 != 1 && !a.weiblich && g.unterteil == Unterteil.hemd) {
+      if (!g.fliege && a.variante % 4 != 1 && !a.weiblich && g.unterteil == Unterteil.hemd) {
         final b = Path()
           ..moveTo(m - 0.9, sY + 0.4)
           ..lineTo(m + 0.9, sY + 0.4)
@@ -823,7 +843,7 @@ extension _Koerper on FigurRig {
     } else {
       c.drawPath(hals, Paint()..shader = Gradient.linear(Offset(m, sY - 2), Offset(m, sY + 5), [shade(a.haut, -0.24), a.haut]));
       c.drawPath(hals, _linie(shade(f, -0.3), 0.9));
-      if (a.variante % 3 != 0) {
+      if (a.weiblich && a.variante % 3 != 0 && !g.zier.contains(Zier.weisserKragen)) {
         for (var i = -3; i <= 3; i++) {
           final t = i / 3.0;
           c.drawCircle(Offset(m + t * 2.7 * k, sY + 3.0 - t * t * 2.6), 0.58, Paint()..color = const Color(0xFFF6F0E6));
@@ -1054,7 +1074,12 @@ extension _Koerper on FigurRig {
   void _schal(Canvas c, _Pose p, FigurAussehen a, double m, double nach) {
     final sY = p.schulterY;
     final f = _stoff(a.gewand.schal ?? a.akzent);
-    if (p.front > -0.15) {
+    if (p.front > -0.15 && a.gewand.halstuch) {
+      // Halstuch: vorn ein kleines Dreieck mit Knoten.
+      final spitze = Path()..addPolygon([Offset(m - 4.6, sY + 0.4), Offset(m + 4.6, sY + 0.4), Offset(m + 0.4, sY + 7.0)], true);
+      _umriss(c, spitze, f, 1.0);
+      c.drawPath(spitze, Paint()..color = shade(f, -0.08));
+    } else if (p.front > -0.15) {
       final ende = Path()..addPolygon([Offset(m + 0.6, sY + 1), Offset(m + 3.8, sY + 0.6), Offset(m + 4.2 + nach * 0.5, sY + 12), Offset(m + 1.0 + nach * 0.5, sY + 12.4)], true);
       _umriss(c, ende, f, 1.0);
       c.drawPath(ende, Paint()..color = shade(f, -0.14));

@@ -16,9 +16,8 @@ void main() {
   test('Figuren aller Akten', () async {
     final nur = Platform.environment['AKTE'];
     final looks = [
-      for (final akte in const ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'])
-        if (nur == null || nur == akte)
-          for (final f in _figuren(akte)) FigureLook.fromLook(LookDef.fromJson(renderLook(f.cast<String, Object?>()))),
+      for (final akte in nur != null ? [nur] : const ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm'])
+        for (final f in _figuren(akte)) FigureLook.fromLook(LookDef.fromJson(renderLook(f.cast<String, Object?>()))),
     ];
     const skala = 4.0, spalte = 40.0, zeile = 74.0, ansichten = 3, jeZeile = 4;
     final zeilen = (looks.length / jeZeile).ceil();
