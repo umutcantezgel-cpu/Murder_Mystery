@@ -78,14 +78,19 @@ def texte(arbeit):
     print({a: sum(len(t.split()) for t in x.values()) for a, x in alle.items()}, len(stimme.liste(arbeit)), 'Abschnitte')
 
 
-def schnittstelle(datei, davor):
-    """Sekunde, in der das erste Wort nach den [davor] ersten Wörtern beginnt."""
+def schnittstelle(x, davor):
+    """Sekunde in [x], in der das erste Wort nach den [davor] ersten Wörtern beginnt."""
+    import librosa
     from faster_whisper import WhisperModel
 
     ohr = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2)
-    worte = [w for s in ohr.transcribe(datei, language=stimme.KURZ, beam_size=1, word_timestamps=True, condition_on_previous_text=False)[0] for w in s.words]
+    worte = [w for s in ohr.transcribe(librosa.resample(x.astype('f4'), orig_sr=stimme.RATE, target_sr=16000), language=stimme.KURZ, beam_size=1, word_timestamps=True, condition_on_previous_text=False)[0] for w in s.words]
     print('  Schnitt nach', [w.word for w in worte[max(0, davor - 3):davor]], 'vor', [w.word for w in worte[davor:davor + 2]])
-    return (worte[davor - 1].end + worte[davor].start) / 2
+    # Die Zeiten sind auf eine Zehntelsekunde ungenau: Geschnitten wird dort, wo es rundherum am leisesten ist.
+    von = int((worte[davor - 1].end - 0.05) * stimme.RATE)
+    fenster = x[von:int((max(worte[davor].start, worte[davor - 1].end) + 0.06) * stimme.RATE)]
+    b = stimme.RATE // 100
+    return (von + b * min(range(len(fenster) // b), key=lambda n: (fenster[n * b:(n + 1) * b] ** 2).sum()) + b / 2) / stimme.RATE
 
 
 def rede(arbeit, fertig, f, i, stimmen):
@@ -101,9 +106,7 @@ def rede(arbeit, fertig, f, i, stimmen):
             sys.exit(f'Folge {f["nr"]}, ohne Aufnahme: {s}')
         x, _ = sf.read(arbeit / 'roh' / f'{k}_{e["bester"]}.wav')
         if '{' in text and s.endswith(weg := re.search(r'\{(.*)\}', text)[1]):
-            probe = arbeit / 'schnitt.wav'
-            sf.write(probe, x, stimme.RATE)
-            x = x[:int(schnittstelle(str(probe), len(s[:-len(weg)].split())) * stimme.RATE)]
+            x = x[:int(schnittstelle(x, len(s[:-len(weg)].split())) * stimme.RATE)]
         if stuecke:
             stuecke.append(np.zeros(int(0.4 * stimme.RATE)))
         stuecke.append(stimme.klangbild(x, lage))

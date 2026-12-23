@@ -12,6 +12,7 @@ import 'stuecke/ruhig.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
+import 'stuecke/silvester.dart';
 import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
 import 'stuecke/trailer.dart';
@@ -57,6 +58,8 @@ final Map<String, Partitur Function()> musikKatalog = {
   'raetsel': raetsel,
   'raetsel_2': raetselZwei,
   'raetsel_3': raetselDrei,
+  'live': live,
+  'ohne_schnitt': ohneSchnitt,
   'archiv': archiv,
   'gestaendnis': gestaendnis,
   'anklage': anklage,

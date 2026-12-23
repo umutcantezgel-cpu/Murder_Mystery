@@ -40,6 +40,14 @@ enum Kapitelszene {
 
   /// Das ganze Blatt wird vorgelesen.
   gestaendnis,
+
+  /// Silvester auf der Tannenhöhe: Alle acht Welten sind im Studio. `druck`
+  /// lässt den Zeiger auf Mitternacht zulaufen.
+  live,
+
+  /// Jemand spricht auf Sendung und darf nicht abbrechen. Der Walzer des
+  /// Kontors, zum ersten Mal ohne Schnitte. `druck` wie im Verhör.
+  ohneSchnitt,
 }
 
 /// Welches Verhör zu welcher Akte klingt: alte Häuser, Bars und Züge, Freunde
@@ -53,8 +61,8 @@ String _verhoer(String? akte) => switch (akte) {
 };
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
-/// [druck] (0..1) zählt nur im Verhör und beim Erkunden, dort steht er für den
-/// Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
+/// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
+/// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
 Klangbild kapitelKlang(String? akte, Kapitelszene s, {double druck = 0}) {
   final eigen = akteKlang[akte];
   final ort = eigen?.atmosphaere ?? 'atmo_buero';
@@ -73,6 +81,8 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {double druck = 0}) {
     Kapitelszene.anklage => fest('anklage', 0.9),
     Kapitelszene.tat => fest('finale', 0.8),
     Kapitelszene.gestaendnis => fest('gestaendnis', 0.75),
+    Kapitelszene.live => Klangbild(musik: 'live', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
+    Kapitelszene.ohneSchnitt => Klangbild(musik: 'ohne_schnitt', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
   };
 }
 

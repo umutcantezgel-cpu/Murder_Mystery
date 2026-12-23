@@ -19,6 +19,9 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_herd': quelleHerd,
   'quelle_hahn': quelleHahn,
   'quelle_brunnen': quelleBrunnen,
+  'quelle_band': quelleBand,
+  'quelle_brummen': quelleBrummen,
+  'quelle_umspulen': quelleUmspulen,
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -292,4 +295,44 @@ Bus quelleBrunnen() {
     t += 0.004 + 0.026 * z.naechste() * (1.5 - strahl.bei(_n(t)));
   }
   return b..pegele(-28, decke: 0.8);
+}
+
+/// Tonband ohne Aufnahme: Bandrauschen, der Motor läuft, einmal je Umdrehung
+/// streift die Spule. Der Takt der Spulen geht in der Schleife auf.
+Bus quelleBand() {
+  const dauer = 9.6;
+  final n = _n(dauer), z = KlangZufall(5181), b = Bus(n);
+  _bett(b, z, [() => Filter.hoch(1800), () => Filter.tief(9000)], (i) => 0.5);
+  _bett(b, z, [() => Filter.band(420, q: 0.7)], (i) => 0.12);
+  _bett(b, z, [() => Filter.band(2600, q: 1.4)], (i) => 0.5 * math.pow(0.5 + 0.5 * math.sin(zweiPi * 6 * i / n), 14));
+  return b..pegele(-34, decke: 0.8);
+}
+
+/// Netzbrummen mit seinen Obertönen, genau 50 Hz: Läuft ein Band zu schnell
+/// oder zu langsam, verrät es sich hier zuerst.
+Bus quelleBrummen() {
+  const dauer = 4.0;
+  final n = _n(dauer), b = Bus(n);
+  for (var i = 0; i < n; i++) {
+    final w = zweiPi * 50 * i / musikRate, atem = 1 + 0.06 * math.sin(zweiPi * 2 * i / n);
+    final x = (0.5 * math.sin(w) + 0.8 * math.sin(2 * w + 0.4) + 0.42 * math.sin(3 * w + 1.1) + 0.5 * math.sin(4 * w + 2.0) + 0.16 * math.sin(6 * w) + 0.12 * math.sin(8 * w + 0.7) + 0.05 * math.sin(14 * w)) * atem;
+    b.l[i] += 0.2 * x;
+    b.r[i] += 0.2 * x;
+  }
+  return b..pegele(-30, decke: 0.8);
+}
+
+/// Umspulen, solange die Taste gedrückt ist: Das Band sirrt vorbei.
+Bus quelleUmspulen() {
+  const dauer = 3.0;
+  final n = _n(dauer), z = KlangZufall(5191), b = Bus(n);
+  _bett(b, z, [() => Filter.band(5000, q: 1.1)], (i) => 0.75 + 0.25 * math.sin(zweiPi * 48 * i / n));
+  _bett(b, z, [() => Filter.band(1700, q: 0.6)], (i) => 0.5);
+  for (var i = 0; i < n; i++) {
+    final w = zweiPi * 420 * i / musikRate + 0.6 * math.sin(zweiPi * 48 * i / n);
+    final x = 0.05 * math.sin(w) + 0.03 * math.sin(2 * w + 0.6) + 0.015 * math.sin(3 * w);
+    b.l[i] += x;
+    b.r[i] += x;
+  }
+  return b..pegele(-29, decke: 0.8);
 }
