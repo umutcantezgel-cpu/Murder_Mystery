@@ -18,6 +18,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart`, für die große Geschichte `geschichte.dart` |
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
 | Fall des Tages | `stimme/tagesfall/*.ogg`, `stimme/en/tagesfall/*.ogg` | Kurzfälle aus `content/tagesfall/faelle.json`, gesprochen mit `werkstatt/stimme.py`; wer wen spricht, steht unter `tagesfall` in `werkstatt/besetzung.json` |
+| Kapitel der langen Geschichte | `stimme/<akte>_<nr>/zeilen.band`, ebenso unter `stimme/en/` | Kapiteltexte aus `content/ermittlung`, gesprochen mit `werkstatt/stimme.py`, alle Zeilen eines Kapitels in einer Datei; Besetzung unter `kapitel` in `werkstatt/besetzung.json`, Geräusche in `werkstatt/kapitelklang.json` |
 | Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |
 | Tonprobe und Zeitansagen | `stimme/*_de.ogg`, `stimme/*_en.ogg` | Texte in `werkstatt/ansagen.json`, gesprochen vom Erzähler, zusammengestellt mit `werkstatt/ansagen.py` |
 
@@ -126,6 +127,16 @@ In den langen Kapiteln kommt ein drittes Stück dazu, `musik_<akte>_spur`, Musik
 zum Suchen und Umsehen und in der Plattenkiste die Zugabe der B-Seite: Auf
 Zehenspitzen, Wendeltreppe, Neun kalte Zimmer, Von Wagen zu Wagen, Eismaschine,
 Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“ (`stuecke/spur.dart`).
+
+Musik der großen Geschichte (`stuecke/geschichte.dart`): `geschichte` (Die
+andere Hälfte), `verhoer` (Setzen Sie sich), `kontor` (Wir schneiden nur),
+`nachtradio` (Nachtradio), `raetsel` (Kopf über Papier), `archiv` (Fünf
+Dienstbücher), `gestaendnis` (Das ganze Blatt).
+
+Verhöre und Rätsel der Kapitel (`stuecke/kapitel.dart`, alle d-Moll, die Verhöre
+mit zweiter Spur): `verhoer_schloss` (Unter vier Augen), `verhoer_nacht` (Fünf
+Fragen), `verhoer_garten` (Und wo waren Sie?), `verhoer_siegel` (Im Schatten des
+Zelts), `raetsel_2` (Zettel mit Löchern), `raetsel_3` (Drei Bleistifte).
 
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt

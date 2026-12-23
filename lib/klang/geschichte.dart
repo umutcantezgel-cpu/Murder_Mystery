@@ -42,6 +42,16 @@ enum Kapitelszene {
   gestaendnis,
 }
 
+/// Welches Verhör zu welcher Akte klingt: alte Häuser, Bars und Züge, Freunde
+/// und Nachbarn, die Ausgrabung. Ohne Akte das Verhör der großen Geschichte.
+String _verhoer(String? akte) => switch (akte) {
+  'gewoelbe' || 'ravensmoor' => 'verhoer_schloss',
+  'nachtexpress' || 'blue_palm' || 'sendeschluss' => 'verhoer_nacht',
+  'schlosskeller' || 'abendfrieden' => 'verhoer_garten',
+  'siegel' => 'verhoer_siegel',
+  _ => 'verhoer',
+};
+
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt nur im Verhör und beim Erkunden, dort steht er für den
 /// Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
@@ -55,8 +65,8 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {double druck = 0}) {
         ? const Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: 'atmo_buero', pausen: true)
         : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
-    Kapitelszene.verhoer => Klangbild(musik: 'verhoer', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort),
-    Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, pausen: true),
+    Kapitelszene.verhoer => Klangbild(musik: _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort),
+    Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
     Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),
     Kapitelszene.kontor => fest('kontor', 0.75),

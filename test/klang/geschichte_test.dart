@@ -33,13 +33,13 @@ void main() {
           ],
         );
     await t.pumpWidget(bild());
-    expect((r.bild.musik, r.bild.spannung), ('verhoer', 0));
+    expect((r.bild.musik, r.bild.spannung), ('verhoer_schloss', 0));
     await t.pumpWidget(bild(druck: 0.8));
-    expect((r.bild.musik, r.bild.spannung), ('verhoer', 0.8));
+    expect((r.bild.musik, r.bild.spannung), ('verhoer_schloss', 0.8));
     await t.pumpWidget(bild(druck: 0.8, raetsel: true));
     expect(r.bild.musik, 'raetsel');
     await t.pumpWidget(bild(druck: 0.9));
-    expect((r.bild.musik, r.bild.spannung), ('verhoer', 0.9));
+    expect((r.bild.musik, r.bild.spannung), ('verhoer_schloss', 0.9));
     await t.pumpWidget(const SizedBox());
     expect(r.bild.musik, 'detektei');
   });
