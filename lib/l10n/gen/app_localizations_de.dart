@@ -4526,6 +4526,15 @@ class LDe extends L {
       'Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.';
 
   @override
+  String get aufloesung_entlastet => 'Entlastet';
+
+  @override
+  String get aufloesung_ueberfuehrt => 'Überführt';
+
+  @override
+  String get aufloesung_uebersehen => 'Übersehen';
+
+  @override
   String party_intro_bild(String nr, String anzahl) {
     return 'Bild $nr von $anzahl';
   }

@@ -116,5 +116,9 @@ Map<String, String> _baueRundenTexte() => {
   'ui.runde.stellt': _de.party_runde_stellt('{name}'),
   'ui.intro.naechstes': _de.party_intro_naechstes,
   'ui.pinnwand.hinweis': _de.pinnwand_hinweis,
+  // Stempel der Verdächtigen in der Auflösung.
+  'ui.aufloesung.entlastet': _de.aufloesung_entlastet,
+  'ui.aufloesung.ueberfuehrt': _de.aufloesung_ueberfuehrt,
+  'ui.aufloesung.uebersehen': _de.aufloesung_uebersehen,
   'ui.intro.bild': _de.party_intro_bild('{nr}', '{anzahl}'),
 };

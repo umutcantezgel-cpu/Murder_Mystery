@@ -7771,6 +7771,24 @@ abstract class L {
   /// **'Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.'**
   String get pinnwand_hinweis;
 
+  /// Auflösung: Stempel auf dem Blatt einer verdächtigen Person, die es nicht war
+  ///
+  /// In de, this message translates to:
+  /// **'Entlastet'**
+  String get aufloesung_entlastet;
+
+  /// Auflösung: Stempel auf dem Blatt der schuldigen Person nach richtiger Anklage
+  ///
+  /// In de, this message translates to:
+  /// **'Überführt'**
+  String get aufloesung_ueberfuehrt;
+
+  /// Auflösung: Stempel auf dem Blatt der schuldigen Person nach falscher Anklage
+  ///
+  /// In de, this message translates to:
+  /// **'Übersehen'**
+  String get aufloesung_uebersehen;
+
   /// Diashow der Einleitung: Zähler und Beschriftung für den Bildschirmleser
   ///
   /// In de, this message translates to:
