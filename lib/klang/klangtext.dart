@@ -16,7 +16,7 @@ const klangtexte = {
   'donner', 'klopfen', 'telefon', 'turmglocke', 'streichholz', 'wecker',
   // Laute aus der Ferne (`fernNamen`).
   'fern_kauz', 'fern_hund', 'fern_knarz', 'fern_schritte', 'fern_tuer', 'fern_kette', 'fern_laden', 'fern_heizung', 'fern_auto', 'fern_bahn', 'fern_pfiff', 'fern_weiche',
-  'fern_windspiel', 'fern_kamel',
+  'fern_windspiel', 'fern_kamel', 'fern_gueterzug', 'fern_brandung', 'fern_palme', 'fern_seil', 'fern_eis',
 };
 
 /// Liegt über der ganzen App und zeigt die letzte Zeile aus [Klang.zuLesen]
