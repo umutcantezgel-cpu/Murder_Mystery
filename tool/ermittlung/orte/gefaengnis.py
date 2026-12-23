@@ -1,6 +1,7 @@
 """Schauplatz „Gefängnis“ für die letzten Kapitel der Akten.
 
 Der Grundriss ist immer derselbe, Zeit, Farben und Leute kommen aus FASSUNGEN.
+`raeume` und `dinge` ersetzen dort einzelne Beschreibungen und Namen.
 Aufruf: python3 tool/ermittlung/orte/gefaengnis.py
 """
 import json
@@ -103,14 +104,40 @@ FASSUNGEN = {
         ],
         'gaeste': ('abendfrieden', {'jutta': ('Führt das Küchenbuch', 'in_elf'), 'swantje': ('Vorsitzende, vorläufig', 'an_der_torbank'), 'walter': ('Briefträger im Ruhestand', 'an_der_torlaterne')}),
     },
+    'gefaengnis_kairo': {
+        'schauplatz': 'Das Frauengefängnis in Kairo', 'datum': 'Montag, 18. April 1927', 'kulisse': 'wueste', 'vorlage': 'content/scenarios/ravensmoor.json', 'wetter': 'dust', 'detektiv': 'siegel',
+        'hinweis': 'Kleines Gefängnis am Rand von Kairo.',
+        'palette': {'background': '#120c08', 'floor': '#a88f6c', 'floorAlt': '#97805f', 'wall': '#7d674a', 'wallTop': '#c4ab80', 'trim': '#e5d09b', 'accent': '#d9482f', 'light': '#ffe2a6', 'danger': '#c9432f', 'text': '#f6efe0', 'fog': '#2a1d13'},
+        'raeume': {
+            'zelle_elf': (['Pritsche', 'Tisch mit Farbflecken', 'vergittertes Fenster'], 'Eine Pritsche, ein Tisch und eine Wand voller Bilderrahmen. Die Rahmen sind mit Kreide gemalt.'),
+            'zelle_23': (['Pritsche', 'Tisch', 'Waschschüssel'], 'Die Decke ist Kante auf Kante gefaltet. Auf dem Tisch liegt ein Bleistift, so kurz wie ein Fingernagel.'),
+            'zelle_24': (['Pritsche', 'Eimer'], 'Leer. Auf der Fensterbank wohnt eine Taube. Sie zahlt nichts.'),
+            'waschkueche': (['zwei Bottiche', 'Mangel', 'Wäscheleinen'], 'Zwei Bottiche und zwölf Leinen voller Laken. Es ist der kühlste Ort der Stadt.'),
+            'zellengang': (['Eisentüren', 'Laternen', 'Hausordnung an der Wand'], 'Ein langer Gang mit runder Decke. Durch kleine Löcher fällt das Licht in Münzen auf den Boden.'),
+            'amtsstube': (['Schreibtisch', 'Regal mit Büchern', 'Ofen'], 'Ein Schreibtisch, ein Regal voller Romane und eine Kanne Hibiskustee. Vorschriften gibt es auch, eine Seite.'),
+            'gefaengnis_kammer': (['Regale mit Pappschachteln', 'Tisch', 'Waage'], 'Regale voller Schachteln, jede mit einem Namen darauf. Nummern gibt es hier nicht.'),
+            'vorplatz': (['Tor', 'Laterne', 'Bank'], 'Ein eisernes Tor, eine Laterne und eine Bank im Schatten. Der Schatten ist um elf Uhr vergeben.'),
+            'hof': (['Rundweg', 'Pfütze', 'ein einzelner Busch'], 'Ein Rundweg im Sand. In der Mitte wächst ein einziger Busch, und alle gießen ihn.'),
+        },
+        'dinge': {'tisch_elf': 'Tisch mit Farbflecken', 'vorschriften': 'Regal mit Romanen', 'amtsofen': 'Ofen mit Teekanne', 'hausordnung': 'Hausordnung, eine Seite'},
+        'figuren': [
+            {'id': 'hosni', 'name': 'Frau Hosni', 'vollerName': 'Dalila Hosni', 'age': 54, 'geschlecht': 'w', 'roleTitle': 'Die Leiterin', 'colorCode': '#2F6B62', 'farbname': 'Flaschengrün', 'ermittlungsOrt': 'am_pult', 'look': {'haut': '#b97f57', 'haar': '#4a4340', 'kopf': 'bun', 'statur': 'broad', 'schnitt': 'dress'}},
+            {'id': 'colette', 'name': 'Madame Colette', 'vollerName': 'Colette Rossignol', 'age': 71, 'geschlecht': 'w', 'roleTitle': 'Gast in Zelle elf', 'colorCode': '#8C5A7A', 'farbname': 'Altrosa', 'ermittlungsOrt': 'in_elf', 'look': {'haut': '#f0d2bd', 'haar': '#ece6dc', 'kopf': 'none', 'statur': 'small', 'schnitt': 'dress'}},
+        ],
+    },
 }
 
 
 def baue(id_, f):
     # Eine Fassung darf Räume, Möbel und Plätze umbenennen; der Grundriss bleibt.
-    raeume = [(i, neu[0], *r, neu[1], neu[2], neu[3]) if (neu := f.get('raeume', {}).get(i)) else (i, n, *r, bo, fe, be) for i, n, *r, bo, fe, be in RAEUME]
-    # Möbel: (Name, Art) oder (Name, Art, neue Kennung), None räumt es weg.
-    anders = f.get('dinge', {})
+    # Räume: (Dinge darin, Beschreibung) oder (Name, Boden, Dinge darin, Beschreibung).
+    raeume = []
+    for i, n, *flaeche, bo, fe, be in RAEUME:
+        *kopf, fe, be = f.get('raeume', {}).get(i, (fe, be))
+        n, bo = kopf or (n, bo)
+        raeume.append((i, n, *flaeche, bo, fe, be))
+    # Möbel: nur der Name, (Name, Art) oder (Name, Art, neue Kennung), None räumt es weg.
+    anders = {i: (neu, next(d[2] for d in DINGE if d[0] == i)) if isinstance(neu, str) else neu for i, neu in f.get('dinge', {}).items()}
     dinge = [((anders[i] + (i,))[2] if i in anders else i, *(anders.get(i) or (n, t))[:2], x, y) for i, n, t, x, y in DINGE if anders.get(i, i) is not None] + f.get('neu', [])
     orte = [(i, r, x, y, f.get('orte', {}).get(i, n)) for i, r, x, y, n in ORTE]
     raum = {r[0]: r for r in raeume}

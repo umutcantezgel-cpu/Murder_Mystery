@@ -152,6 +152,7 @@ flutter:
     - content/ermittlung/orte/gefaengnis/
     - content/ermittlung/orte/garten_winter/
     - content/ermittlung/orte/gefaengnis_heute/
+    - content/ermittlung/orte/gefaengnis_kairo/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/abendfrieden/
     - content/ermittlung/schlosskeller/

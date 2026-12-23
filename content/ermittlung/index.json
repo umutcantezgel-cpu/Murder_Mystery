@@ -37,6 +37,9 @@
   "siegel_04",
   "siegel_05",
   "siegel_06",
+  "siegel_07",
+  "siegel_08",
+  "siegel_09",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -454,6 +457,39 @@
     "en": "Friday evening. The sky is yellow again. This time everyone is to do exactly what they did on Thursday."
    },
    "minuten": 60
+  },
+  "siegel_07": {
+   "titel": {
+    "de": "Nordflügel",
+    "en": "The North Wing"
+   },
+   "untertitel": {
+    "de": "Samstag. Auf der Wäscheleine hängt ein Kittel, auf dem nie ein Tropfen Tinte war. Und alle haben etwas nicht gesagt.",
+    "en": "Saturday. On the washing line hangs a smock that never had a drop of ink on it. And everyone has left something unsaid."
+   },
+   "minuten": 65
+  },
+  "siegel_08": {
+   "titel": {
+    "de": "Die nette Dame",
+    "en": "The Nice Lady"
+   },
+   "untertitel": {
+    "de": "Der Fall ist gelöst. Auf der Wäscheleine schaukeln acht Gesichter, und noch nie hat sie jemand umgedreht.",
+    "en": "The case is solved. Eight faces are swaying on the washing line, and nobody has ever turned them round."
+   },
+   "minuten": 70
+  },
+  "siegel_09": {
+   "titel": {
+    "de": "„… und zwar meinen“",
+    "en": "“… Meaning Mine”"
+   },
+   "untertitel": {
+    "de": "Ein Kamel, ein Brief und eine Besuchszeit bis elf. Auf der Bank vor dem Tor sitzt heute früh schon jemand.",
+    "en": "A camel, a letter and visiting hours until eleven. Somebody is already sitting on the bench outside the gate this morning."
+   },
+   "minuten": 70
   },
   "abendfrieden_01": {
    "titel": {
@@ -1037,6 +1073,32 @@
   "si_mond": "siegel_06",
   "si_weg_clara": "siegel_06",
   "si_guten_morgen": "siegel_06",
+  "si_aermel": "siegel_07",
+  "si_dose_da": "siegel_07",
+  "si_hammer_da": "siegel_07",
+  "si_alle_wussten": "siegel_07",
+  "si_gestaendnis": "siegel_07",
+  "blatt_siegel_halb": "siegel_07",
+  "si_beileid": "siegel_07",
+  "si_zacken": "siegel_08",
+  "si_miss_wren": "siegel_08",
+  "si_schade": "siegel_08",
+  "si_rueckseiten": "siegel_08",
+  "si_formular": "siegel_08",
+  "si_ravensmoor": "siegel_08",
+  "si_bericht_ganz": "siegel_08",
+  "si_telegramm_ganz": "siegel_08",
+  "si_vertrag_ganz": "siegel_08",
+  "si_welcher": "siegel_08",
+  "si_auftrag": "siegel_08",
+  "si_dieb": "siegel_08",
+  "si_brief_ganz": "siegel_08",
+  "blatt_siegel_ganz": "siegel_09",
+  "si_tilly": "siegel_09",
+  "riss_siegel": "siegel_09",
+  "si_quittung": "siegel_09",
+  "si_brandt_riss": "siegel_09",
+  "buch_brandt": "siegel_09",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
@@ -1158,6 +1220,7 @@
   "detektei",
   "garten_winter",
   "gefaengnis",
-  "gefaengnis_heute"
+  "gefaengnis_heute",
+  "gefaengnis_kairo"
  ]
 }

@@ -1,0 +1,80 @@
+{
+ "settingId": "gefaengnis_kairo",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Kommissar / Die Kommissarin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#E3C98F",
+  "farbname": "Sandfarben",
+  "startRoom": "gefaengnis_pforte",
+  "ermittlungsOrt": "am_pult",
+  "coordinates": {
+   "x": 12.5,
+   "y": 13.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, leicht gebeugt, Sand in jeder Falte",
+   "baseOutfit": "Helles Leinenhemd, Hose mit neun Taschen, viel zu neue Stiefel",
+   "accessories": [
+    "Tropenhut mit Kinnriemen",
+    "Notizbuch mit einem Knopf auf dem Deckel",
+    "Kleiner Pinsel hinter dem Ohr"
+   ],
+   "interactiveTool": "Taschenlampe",
+   "idleAnimation": "Kippt einen Stiefel aus, sieht dem Sand nach und schreibt eine Zeile auf"
+  },
+  "tatnacht": "Du hast Urlaub und hilfst seit sechs Tagen beim Graben. Dein Zelt ist beim ersten Windstoß davongeflogen. Den Sturm verbringst du unter der langen Tafel und hältst dich an einem Tischbein fest.",
+  "auftrag": "Um zwanzig vor elf knistert das Funkgerät. Die Polizei in Kairo sagt: „Vor Sonnenaufgang kommt niemand durch. Sie sind doch vom Fach. Dann graben Sie eben den Täter aus.“",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#dcae8b",
+   "haar": "#3b2a1e",
+   "kopf": "fedora",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "hosni",
+   "name": "Frau Hosni",
+   "vollerName": "Dalila Hosni",
+   "age": 54,
+   "geschlecht": "w",
+   "roleTitle": "Die Leiterin",
+   "colorCode": "#2F6B62",
+   "farbname": "Flaschengrün",
+   "ermittlungsOrt": "am_pult",
+   "look": {
+    "haut": "#b97f57",
+    "haar": "#4a4340",
+    "kopf": "bun",
+    "statur": "broad",
+    "schnitt": "dress"
+   },
+   "isPotentialKiller": false
+  },
+  {
+   "id": "colette",
+   "name": "Madame Colette",
+   "vollerName": "Colette Rossignol",
+   "age": 71,
+   "geschlecht": "w",
+   "roleTitle": "Gast in Zelle elf",
+   "colorCode": "#8C5A7A",
+   "farbname": "Altrosa",
+   "ermittlungsOrt": "in_elf",
+   "look": {
+    "haut": "#f0d2bd",
+    "haar": "#ece6dc",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "isPotentialKiller": false
+  }
+ ]
+}
