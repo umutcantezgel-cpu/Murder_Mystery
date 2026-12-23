@@ -137,6 +137,11 @@ Verhöre und Rätsel der Kapitel (`stuecke/kapitel.dart`, alle d-Moll, die Verh�
 mit zweiter Spur): `verhoer_schloss` (Unter vier Augen), `verhoer_nacht` (Fünf
 Fragen), `verhoer_garten` (Und wo waren Sie?), `verhoer_siegel` (Im Schatten des
 Zelts), `raetsel_2` (Zettel mit Löchern), `raetsel_3` (Drei Bleistifte).
+Finale: `live` (Live auf der Tannenhöhe), `ohne_schnitt` (Ohne Schnitt).
+
+Die acht Folgen des Nachtradios (`assets/klang/stimme/nachtradio_<nr>/`) sind aus
+dem Drehbuch `werkstatt/nachtradio.txt` gemischt (`werkstatt/sendung.py`):
+Musik und Geräusche von hier, Stimmen wie unter „Stimmen“ beschrieben.
 
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt

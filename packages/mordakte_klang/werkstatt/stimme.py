@@ -145,9 +145,9 @@ def kapitelzeilen(k):
 
 
 def besetzt(kapitel, akte, wer):
-    """Stimme einer Person im Kapitel: erst die Reihe des Kapitels, dann die Akte, auf deren Karte es spielt, dann das Team von heute."""
+    """Stimme einer Person im Kapitel: erst das Kapitel selbst, dann seine Reihe, dann die Akte, auf deren Karte es spielt, dann das Team von heute."""
     reihe = kapitel.rsplit('_', 1)[0]
-    for liste in (BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG['kapitel']['*']):
+    for liste in (BESETZUNG['kapitel'].get(kapitel, {}), BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG['kapitel']['*']):
         if wer in liste:
             return liste[wer]
     return None
@@ -161,7 +161,8 @@ def klangstellen(plan, text):
     """Teilt [text] hinter jedem Satz, in dem etwas zu hören ist: (Stück, Geräusch oder None)."""
     schnitte = []
     for g in plan:
-        if (a := text.find(g[KURZ])) >= 0:
+        # `en` ist leer, solange die Übersetzung noch fehlt.
+        if g[KURZ] and (a := text.find(g[KURZ])) >= 0:
             ende = re.search(r'[.!?…]+[“”"]?(?=\s|$)', text[a + len(g[KURZ]) - 1:])
             schnitte.append((a + len(g[KURZ]) - 1 + ende.end() if ende else len(text), g))
     von = 0
@@ -538,6 +539,7 @@ HERKUNFT = {
     'telefon': 'highpass=f=330,lowpass=f=3300,equalizer=f=1900:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=4:attack=4:release=90:makeup=2,asoftclip=type=tanh',
     'band': 'highpass=f=150,lowpass=f=5600,equalizer=f=900:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=2,asoftclip=type=tanh',
     'sender': 'highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=4800:t=q:w=1:g=2,acompressor=threshold=-24dB:ratio=3:attack=5:release=140:makeup=2',
+    'nah': 'highpass=f=60,equalizer=f=170:t=q:w=1:g=2.5,equalizer=f=5200:t=q:w=1:g=1.5',
 }
 
 
@@ -545,8 +547,8 @@ def klangbild(x, halbtoene=None):
     """Ein Abschnitt, beschnitten und auf gleiche Lautheit gebracht: der Erzähler
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
-    Tonband), 'sender' (dicht am Mikrofon im Studio). 'alt' spricht langsamer
-    und mit einem leichten Zittern."""
+    Tonband), 'sender' (dicht am Mikrofon im Studio), 'nah' (steht leise direkt
+    neben einem). 'alt' spricht langsamer und mit einem leichten Zittern."""
     import numpy as np
 
     halbtoene, *art = halbtoene if isinstance(halbtoene, tuple) else (halbtoene,)
@@ -571,7 +573,8 @@ def klangbild(x, halbtoene=None):
         if 'alt' in art:
             kette = 'vibrato=f=5.2:d=0.05,tremolo=f=5.2:d=0.08,' + kette
     roh = ['-f', 'f32le', '-ar', str(RATE), '-ac', '1']
-    return gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
+    fertig = gleichlaut(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', *roh, '-i', '-', '-af', kette, *roh, '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True).stdout, 'f4').copy())
+    return fertig * 0.8 if 'nah' in art else fertig
 
 
 def gleichlaut(x):

@@ -1,4 +1,12 @@
 {
 "geschichte_01":{"zeilen.band":[2527911,3989241106]},
-"ravensmoor_01":{"zeilen.band":[3134464,1747258843]}
+"ravensmoor_01":{"zeilen.band":[3134464,1747258843]},
+"nachtradio_01":{"sendung.ogg":[1522450,1175809473]},
+"nachtradio_02":{"sendung.ogg":[1376063,1019147537]},
+"nachtradio_03":{"sendung.ogg":[1290833,2264051420]},
+"nachtradio_04":{"sendung.ogg":[1323359,1545236185]},
+"nachtradio_05":{"sendung.ogg":[1104032,2594941262]},
+"nachtradio_06":{"sendung.ogg":[1264312,992220524]},
+"nachtradio_07":{"sendung.ogg":[1147695,4068095757]},
+"nachtradio_08":{"sendung.ogg":[1322115,3891894211]}
 }

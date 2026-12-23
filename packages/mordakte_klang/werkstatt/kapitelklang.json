@@ -7,6 +7,15 @@
   {"de": "Es klickt", "en": "It clicks", "klang": "szene_klick", "laut": 0.9, "halt": 500},
   {"de": "schwingen beide Flügel auf", "en": "both wings swing open", "klang": "szene_quietschen", "laut": 0.7, "halt": 900}
  ],
+ "geschichte_02": [
+  {"de": "Dann läutet es noch einmal.", "en": null, "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "Die Tür geht auf. Can", "en": null, "klang": "tuer", "laut": 0.6, "halt": 900},
+  {"de": "Es klopft. Einmal, sehr leise.", "en": null, "klang": "klopfen", "laut": 0.4, "halt": 900},
+  {"de": "als es wieder zweimal läutet.", "en": null, "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "Es läutet elfmal.", "en": null, "klang": "telefon", "laut": 0.4, "halt": 1700},
+  {"de": "Er legt auf.", "en": null, "klang": "szene_klick", "laut": 0.7, "halt": 600},
+  {"de": "läutet es bei dir.", "en": null, "klang": "telefon", "laut": 0.6, "halt": 1700}
+ ],
  "ravensmoor_01": [
   {"de": "Ein Gong schlägt", "en": "A gong sounds", "klang": "szene_gong", "laut": 0.8, "halt": 2300},
   {"de": "knarrt eine Diele", "en": "A floorboard creaks", "klang": "fern_knarz", "laut": 0.9, "halt": 900},
