@@ -6,7 +6,7 @@
 <title>Mordakte: One of you did it</title>
 <!-- Erzeugt von tool/store/webseite.mjs, nicht von Hand ändern. -->
 <meta name="description" content="Mordakte turns your evening into a murder mystery. Eight solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device.">
-<meta name="theme-color" content="#140806">
+<meta name="theme-color" content="#17060D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mordakte: One of you did it">
 <meta property="og:description" content="Mordakte turns your evening into a murder mystery. Eight solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device.">
@@ -24,119 +24,141 @@
 </head>
 <body>
 <header class="held">
+  <img class="raum" src="assets/assets/kulissen/ravensmoor_2.webp" width="1600" height="1000" alt="">
+  <img class="leute" src="assets/assets/plakate/ravensmoor.webp" width="1200" height="800" alt="A widow, a maid and a nephew from the Ravensmoor case">
   <nav>
     <strong>MORDAKTE</strong>
     <a href="spiel.html" lang="de" hreflang="de">Deutsch</a>
   </nav>
   <div class="held-text">
-    <h1>One of you<br>did it.</h1>
+    <h1>One of you <b>did it.</b></h1>
     <p>Mordakte turns your evening into a murder mystery. You play the guests, one of you did it, and the truth has to be on the table by morning.</p>
     <a class="knopf" href="./">Play in the browser</a>
     <p class="bald">Coming to Android, iPhone, iPad and Steam.</p>
-  </div>
-  <div class="held-bild">
-    <video width="540" height="1170" poster="bilder/spiel-en.webp" autoplay muted loop playsinline aria-label="Footage from the game: investigating four cases, questioning a witness, rolling dice and accusing a suspect">
-      <source src="bilder/spiel-en.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-    </video>
-    <button type="button" aria-label="Pause the film" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
   </div>
 </header>
 <main>
   <section class="akten">
     <h2>Eight cases, all of them solvable</h2>
     <p class="vorspann">Seven of the eight cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.</p>
-    <ul class="mappen">
-    <li class="mappe" style="--reiter: 4%">
-      <span class="reiter">Case 1</span>
-      <div class="deckel">
-        <img src="bilder/akte-schlosskeller.webp" width="720" height="480" alt="Scene from Spooks in the Castle Cellar">
-        <h3>Spooks in the Castle Cellar</h3>
-        <p>A party behind thick castle walls, a bang, then darkness.</p>
-      </div>
+    <ul>
+    <li>
+      <a class="plakat schlosskeller" href="./#/akte/schlosskeller" aria-label="Spooks in the Castle Cellar">
+        <img class="raum" src="assets/assets/kulissen/schlosskeller_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/schlosskeller.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true" class="drei">Spooks in<br>the Castle<br>Cellar</span>
+      </a>
+      <p>A party behind thick castle walls, a bang, then darkness.</p>
     </li>
-    <li class="mappe" style="--reiter: 34%">
-      <span class="reiter">Case 2</span>
-      <div class="deckel">
-        <img src="bilder/akte-gewoelbe.webp" width="720" height="480" alt="Scene from Spooks in the Vault">
-        <h3>Spooks in the Vault</h3>
-        <p>A birthday at Schartenfels Castle, and something walks the cellar.</p>
-      </div>
+    <li>
+      <a class="plakat gewoelbe" href="./#/akte/gewoelbe" aria-label="Spooks in the Vault">
+        <img class="raum" src="assets/assets/kulissen/gewoelbe_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/gewoelbe.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true">Spooks in<br>the Vault</span>
+      </a>
+      <p>A birthday at Schartenfels Castle, and something walks the cellar.</p>
     </li>
-    <li class="mappe" style="--reiter: 62%">
-      <span class="reiter">Case 3</span>
-      <div class="deckel">
-        <img src="bilder/akte-ravensmoor.webp" width="720" height="480" alt="Scene from Ravensmoor">
-        <h3>Ravensmoor</h3>
-        <p>A thunderstorm, a manor house, a dead man with too many secrets.</p>
-      </div>
+    <li>
+      <a class="plakat ravensmoor" href="./#/akte/ravensmoor" aria-label="Ravensmoor">
+        <img class="raum" src="assets/assets/kulissen/ravensmoor_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/ravensmoor.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true">Ravensmoor</span>
+      </a>
+      <p>A thunderstorm, a manor house, a dead man with too many secrets.</p>
     </li>
-    <li class="mappe" style="--reiter: 4%">
-      <span class="reiter">Case 4</span>
-      <div class="deckel">
-        <img src="bilder/akte-nachtexpress.webp" width="720" height="480" alt="Scene from Night Express 1931" loading="lazy">
-        <h3>Night Express 1931</h3>
-        <p>A body in the sleeping car of a train nobody can leave.</p>
-      </div>
+    <li>
+      <a class="plakat nachtexpress" href="./#/akte/nachtexpress" aria-label="Night Express 1931">
+        <img class="raum" src="assets/assets/kulissen/nachtexpress_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/nachtexpress.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true" class="drei">Night<br>Express<br>1931</span>
+      </a>
+      <p>A body in the sleeping car of a train nobody can leave.</p>
     </li>
-    <li class="mappe" style="--reiter: 34%">
-      <span class="reiter">Case 5</span>
-      <div class="deckel">
-        <img src="bilder/akte-blue_palm.webp" width="720" height="480" alt="Scene from Blue Palm Motel" loading="lazy">
-        <h3>Blue Palm Motel</h3>
-        <p>Neon light, a hurricane warning and a dead man in room 7.</p>
-      </div>
+    <li>
+      <a class="plakat blue_palm" href="./#/akte/blue_palm" aria-label="Blue Palm Motel">
+        <img class="raum" src="assets/assets/kulissen/blue_palm_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/blue_palm.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true">Blue Palm<br>Motel</span>
+      </a>
+      <p>Neon light, a hurricane warning and a dead man in room 7.</p>
     </li>
-    <li class="mappe" style="--reiter: 62%">
-      <span class="reiter">Case 6</span>
-      <div class="deckel">
-        <img src="bilder/akte-sendeschluss.webp" width="720" height="480" alt="Scene from Sign-Off 1961" loading="lazy">
-        <h3>Sign-Off 1961</h3>
-        <p>The whole country saw the dead man on television. Nobody noticed he was real.</p>
-      </div>
+    <li>
+      <a class="plakat sendeschluss" href="./#/akte/sendeschluss" aria-label="Sign-Off 1961">
+        <img class="raum" src="assets/assets/kulissen/sendeschluss_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/sendeschluss.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true">Sign-Off<br>1961</span>
+      </a>
+      <p>The whole country saw the dead man on television. Nobody noticed he was real.</p>
     </li>
-    <li class="mappe" style="--reiter: 4%">
-      <span class="reiter">Case 7</span>
-      <div class="deckel">
-        <img src="bilder/akte-abendfrieden.webp" width="720" height="480" alt="Scene from Murder at Evenrest Gardens" loading="lazy">
-        <h3>Murder at Evenrest Gardens</h3>
-        <p>A summer party, ten minutes of silence, and one man who never speaks again.</p>
-      </div>
+    <li>
+      <a class="plakat abendfrieden" href="./#/akte/abendfrieden" aria-label="Murder at Evenrest Gardens">
+        <img class="raum" src="assets/assets/kulissen/abendfrieden_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/abendfrieden.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true" class="drei">Murder at<br>Evenrest<br>Gardens</span>
+      </a>
+      <p>A summer party, ten minutes of silence, and one man who never speaks again.</p>
     </li>
-    <li class="mappe" style="--reiter: 34%">
-      <span class="reiter">Case 8</span>
-      <div class="deckel">
-        <img src="bilder/akte-siegel.webp" width="720" height="480" alt="Scene from The Red Seal" loading="lazy">
-        <h3>The Red Seal</h3>
-        <p>Egypt 1927. A dead man in a chamber that has been sealed for three thousand years.</p>
-      </div>
+    <li>
+      <a class="plakat siegel" href="./#/akte/siegel" aria-label="The Red Seal">
+        <img class="raum" src="assets/assets/kulissen/siegel_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/siegel.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true">The Red<br>Seal</span>
+      </a>
+      <p>Egypt 1927. A dead man in a chamber that has been sealed for three thousand years.</p>
     </li>
     </ul>
+  </section>
+  <section class="haelfte">
+    <img class="raum" src="assets/assets/kulissen/haelfte_2.webp" width="1600" height="1000" alt="" loading="lazy">
+    <div>
+      <h2>The Other Half</h2>
+      <p class="vorspann">Behind the eight cases lies one long story that you uncover chapter by chapter. Over 40 hours, with new chapters still arriving.</p>
+      <dl>
+        <div><dt>Question suspects</dt><dd>Listen to every line and watch the face. One of them is a lie. Put down the piece of evidence that breaks it.</dd></div>
+        <div><dt>Pin it all to the wall</dt><dd>Photos, finds and letters hang on your case wall. Pull a thread between two things that belong together and you know more than before.</dd></div>
+        <div><dt>Get your hands on it</dt><dd>Turn combination locks, read secret writing, piece torn letters back together.</dd></div>
+        <div><dt>Investigate together</dt><dd>Two to four players in the same chapter, each on their own device. What one of you finds goes into everyone’s notebook.</dd></div>
+      </dl>
+      <a class="knopf" href="./#/geschichte">Start the story</a>
+    </div>
+    <div class="paar">
+      <img class="handy" src="bilder/handy-wand-en.webp" width="540" height="1173" alt="The case wall: photos, finds and notes joined by red threads" loading="lazy">
+      <img class="handy" src="bilder/handy-verhoer-en.webp" width="540" height="1173" alt="Questioning: three lines, one of them is a lie" loading="lazy">
+    </div>
   </section>
   <section class="ablauf">
     <h2>From dusk until morning</h2>
     <ol>
     <li>
-      <img src="bilder/handy-rollen-en.webp" width="540" height="1105" alt="Secret roles: the phone goes around the table" loading="lazy">
+      <img class="handy" src="bilder/handy-rollen-en.webp" width="540" height="1173" alt="Secret roles: the phone goes around the table" loading="lazy">
       <div><p class="zeit">In the evening</p><h3>Hand out the roles</h3><p>Everyone reads their role in secret: who they are, what they know and what they would rather keep quiet.</p></div>
     </li>
     <li>
-      <img src="bilder/handy-gespraech-en.webp" width="540" height="1105" alt="Talking to a witness with two answers to choose from" loading="lazy">
+      <img class="handy" src="bilder/handy-burg-en.webp" width="540" height="1173" alt="The snowy castle yard from above, with people to talk to and spots to examine" loading="lazy">
       <div><p class="zeit">At night</p><h3>Ask and search</h3><p>Search rooms, secure evidence and talk to witnesses. Be friendly, press them or bluff.</p></div>
     </li>
     <li>
-      <img src="bilder/handy-anklage-en.webp" width="540" height="1105" alt="The accusation: photos of the suspects on a pinboard" loading="lazy">
+      <img class="handy" src="bilder/handy-anklage-en.webp" width="540" height="1173" alt="The accusation: the four suspects side by side" loading="lazy">
       <div><p class="zeit">At dawn</p><h3>Accuse</h3><p>One person, one name, one reason. Then the solution shows who it was and why.</p></div>
     </li>
     </ol>
   </section>
   <section class="weisen">
-    <h2>However many you are</h2>
-    <dl>
-      <div><dt>Alone</dt><dd>You investigate and bots play the guests. Works offline.</dd></div>
-      <div><dt>One phone for everyone</dt><dd>The phone goes from hand to hand around the table. Works offline.</dd></div>
-      <div><dt>Everyone on their own device</dt><dd>One person invites, the others scan the QR code and join in the browser. Nobody has to install anything.</dd></div>
-      <div><dt>On paper</dt><dd>For the Castle Cellar you can print a complete mystery game with role booklets for 6 to 20 people.</dd></div>
-    </dl>
+    <div>
+      <h2>However many you are</h2>
+      <dl>
+        <div><dt>Alone</dt><dd>You investigate and bots play the guests. Works offline.</dd></div>
+        <div><dt>One phone for everyone</dt><dd>The phone goes from hand to hand around the table. Works offline.</dd></div>
+        <div><dt>Everyone on their own device</dt><dd>One person invites, the others scan the QR code and join in the browser. Nobody has to install anything.</dd></div>
+        <div><dt>On paper</dt><dd>For the Castle Cellar you can print a complete mystery game with role booklets for 6 to 20 people.</dd></div>
+      </dl>
+    </div>
+    <div class="film">
+      <video width="540" height="1066" poster="bilder/spiel-en.webp" autoplay muted loop playsinline preload="none" aria-label="Footage from the game: searching the crime scene, questioning a suspect, solving a puzzle">
+        <source src="bilder/spiel-en.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+      </video>
+      <button type="button" aria-label="Pause the film" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
+    </div>
   </section>
   <section class="hilfe" id="hilfe">
     <h2>Help</h2>

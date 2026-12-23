@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 
 import '../geschichte/schattenriss.dart';
 import '../klang/geschichte.dart' show Kapitelton;
+import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../party/gespraechsbuehne.dart' show Gespraechsbuehne;
 import '../stil/stil.dart';
@@ -12,6 +13,7 @@ import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
 import 'kapitel.dart';
 import 'stand.dart';
+import 'wand.dart';
 
 /// Eine Stelle nach dem ersten Blick: was sich dort noch tun lässt.
 class StellenFenster extends StatelessWidget {
@@ -111,7 +113,7 @@ class Meldung extends StatelessWidget {
 /// Am PC liegt links die Liste, rechts das aufgeschlagene Blatt, darunter die Plätze zum Verbinden.
 /// Auf dem Handy ist jedes davon eine eigene Seite. Notizen lassen sich überall aufeinander ziehen.
 class NotizbuchFenster extends StatefulWidget {
-  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig});
+  const NotizbuchFenster({super.key, required this.stand, required this.onZu, required this.onErtrag, this.onWahl, this.frage, this.look, this.stimmung = PortraitStimmung.ruhig, this.sprecher, this.merk});
   final ErmittlungsStand stand;
   final VoidCallback onZu;
   final void Function(Ertrag e) onErtrag;
@@ -121,6 +123,10 @@ class NotizbuchFenster extends StatefulWidget {
   final String? frage;
   final LookDef? look;
   final PortraitStimmung stimmung;
+
+  /// Mit beiden hängt alles an der Fallwand, und die Liste ist der zweite Weg.
+  final Sprecher? Function(String wer)? sprecher;
+  final WandMerk? merk;
 
   @override
   State<NotizbuchFenster> createState() => _NotizbuchFensterState();
@@ -185,6 +191,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
         ],
       );
     }
+    if (widget.merk case final m? when widget.sprecher != null && !m.liste) return _alsWand(l, m);
     return MRahmen.doppelseite(context) ? _doppelt(l) : _einfach(l);
   }
 
@@ -214,6 +221,229 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
         ),
       );
 
+  // --- Fallwand --------------------------------------------------------------------
+
+  final _wand = GlobalKey<FallwandState>();
+
+  /// Von dieser Karte geht ein Faden aus, die zweite wird noch gesucht.
+  String? _faden;
+
+  Widget _wechsel(L l, WandMerk m) => MKnopf(
+        text: m.liste ? l.fallwand : l.ermittlung_liste,
+        art: MKnopfArt.leise,
+        icon: m.liste ? Icons.push_pin_outlined : Icons.format_list_bulleted_rounded,
+        onPressed: () => setState(() {
+          m.liste = !m.liste;
+          _faden = _offen = _meldung = _verbinden = null;
+        }),
+      );
+
+  bool? _spanne(Set<String> fakten) {
+    final l = L.of(context);
+    if (stand.fehltNoch(fakten)) {
+      setState(() => _meldung = l.ermittlung_fehlt_noch);
+      return null;
+    }
+    final e = stand.verbinde(fakten);
+    setState(() {
+      _offen = null;
+      _meldung = e == null ? l.ermittlung_passt_nicht : null;
+    });
+    if (e == null) return false;
+    Klang.instanz.spiele('stempel');
+    // Erst zittert der Faden aus, dann kommt der Gedanke.
+    Future.delayed(MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 720), () {
+      if (mounted) widget.onErtrag(e);
+    });
+    return true;
+  }
+
+  void _karte(String id) {
+    if (_faden case final von?) {
+      setState(() => _faden = null);
+      if (von != id) _wand.currentState?.verbinde(von, id);
+      return;
+    }
+    Klang.instanz.spiele('blatt');
+    _schlageAuf(_offen == id ? null : id);
+  }
+
+  Widget _alsWand(L l, WandMerk m) {
+    final f = MFarben.von(context);
+    final s = MSchrift.von(context);
+    final breit = MRahmen.doppelseite(context);
+    final rand = MediaQuery.paddingOf(context);
+    final offen = _offen == null ? null : stand.fakt(_offen!);
+    final kopf = rand.top + (breit ? 112.0 : 84.0);
+    final hoehe = MediaQuery.sizeOf(context).height;
+    final hinweis = _faden != null ? l.ermittlung_faden_wohin : _meldung;
+    return MFokusFang(
+      onZurueck: () {
+        if (_faden == null && _offen == null) return widget.onZu();
+        setState(() => _faden = _offen = null);
+      },
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Fallwand(
+            key: _wand,
+            stand: stand,
+            sprecher: widget.sprecher!,
+            merk: m,
+            offen: _offen,
+            faden: _faden,
+            oben: kopf,
+            rechts: breit && offen != null ? 560 : 0,
+            unten: !breit && offen != null ? hoehe * 0.5 : 0,
+            onKarte: _karte,
+            onVerbinde: _spanne,
+          ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: IgnorePointer(
+              child: SizedBox(
+                height: kopf + 36,
+                width: double.infinity,
+                child: DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.grund, f.grund.withValues(alpha: 0.86), f.grund.withValues(alpha: 0)], stops: const [0, 0.6, 1]))),
+              ),
+            ),
+          ),
+          Positioned(
+            left: breit ? 40 : MMass.s16,
+            right: breit ? 90 : 64,
+            top: rand.top + (breit ? 18 : 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Die Hilfen der Kapitel sprechen vom Notizbuch.
+                      Text(l.ermittlung_notizbuch, style: s.knopf.copyWith(fontSize: breit ? 20 : 15, height: 1.1, color: f.akzentHell)),
+                      Semantics(header: true, child: MGanzeWorte(l.fallwand, stil: s.titel.copyWith(fontSize: breit ? 52 : 32, height: 1.05))),
+                    ],
+                  ),
+                ),
+                SizedBox(width: breit ? MMass.s20 : MMass.s8),
+                _wechsel(l, m),
+              ],
+            ),
+          ),
+          if (offen != null) breit ? _blattRechts(l, offen) : _blattUnten(l, offen, hoehe * 0.5),
+          if (hinweis != null && (offen == null || _faden != null))
+            Positioned(
+              left: MMass.s16,
+              right: MMass.s16,
+              bottom: rand.bottom + MMass.s20,
+              child: Center(
+                child: Semantics(
+                  liveRegion: true,
+                  child: DecoratedBox(
+                    decoration: ShapeDecoration(color: _faden != null ? f.signal : f.flaecheHoch, shape: const MSchraege(), shadows: const [BoxShadow(color: Color(0x99000000), blurRadius: 18, offset: Offset(0, 6))]),
+                    child: Padding(padding: const EdgeInsets.fromLTRB(20, 12, 32, 13), child: Text(hinweis, style: s.text.copyWith(color: _faden != null ? f.signalAuf : f.papier))),
+                  ),
+                ),
+              ),
+            ),
+          Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: widget.onZu)),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _blattKnoepfe(L l, Fakt offen) => [
+        ?_pruefKnopf(l, offen),
+        if (stand.notizbuch.length > 1)
+          MKnopf(
+            text: l.ermittlung_faden_spannen,
+            art: _pruefKnopf(l, offen) == null ? MKnopfArt.haupt : MKnopfArt.zweit,
+            icon: Icons.hub_outlined,
+            onPressed: () => setState(() {
+              _faden = offen.id;
+              _offen = _meldung = null;
+            }),
+          ),
+        MKnopf(text: l.ermittlung_schliessen, art: MKnopfArt.leise, onPressed: () => _schlageAuf(null)),
+      ];
+
+  Widget _blattRechts(L l, Fakt offen) {
+    final f = MFarben.von(context);
+    return Align(
+      alignment: Alignment.centerRight,
+      child: SizedBox(
+        width: 620,
+        child: DecoratedBox(
+          decoration: BoxDecoration(gradient: LinearGradient(colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.95), f.grund], stops: const [0, 0.14, 1])),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(104, 96, 40, 36),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: RollFlaeche(
+                    key: ValueKey('blatt-${offen.id}'),
+                    padding: const EdgeInsets.only(right: MMass.s12, bottom: MMass.s20),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      MGanzeWorte(offen.titel, stil: MSchrift.von(context).titel.copyWith(fontSize: 38)),
+                      const SizedBox(height: MMass.s12),
+                      ..._blatt(l, offen),
+                      if (_meldung case final m?) Meldung(m),
+                    ]),
+                  ),
+                ),
+                const SizedBox(height: MMass.s12),
+                Wrap(spacing: MMass.s12, runSpacing: MMass.s8, children: _blattKnoepfe(l, offen)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _blattUnten(L l, Fakt offen, double hoch) {
+    final f = MFarben.von(context);
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: hoch),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: f.grund,
+            border: Border(top: BorderSide(color: f.signal, width: 4)),
+            boxShadow: const [BoxShadow(color: Color(0xAA000000), blurRadius: 30, offset: Offset(0, -8))],
+          ),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(MMass.s16, MMass.s12, MMass.s16, MMass.s12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: RollFlaeche(
+                      key: ValueKey('blatt-${offen.id}'),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+                        MGanzeWorte(offen.titel, stil: MSchrift.von(context).titel.copyWith(fontSize: 25)),
+                        const SizedBox(height: MMass.s8),
+                        ..._blatt(l, offen),
+                      ]),
+                    ),
+                  ),
+                  const SizedBox(height: MMass.s12),
+                  Wrap(spacing: MMass.s8, runSpacing: MMass.s4, children: _blattKnoepfe(l, offen)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   // --- Handy: eine Seite nach der anderen ----------------------------------------
 
   Widget _einfach(L l) {
@@ -228,6 +458,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
       unter: verbinden != null ? l.ermittlung_verbinden_anleitung : (genug ? l.ermittlung_ziehen : null),
       onZu: widget.onZu,
       oben: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        if (widget.merk case final m? when verbinden == null) Align(alignment: Alignment.centerLeft, child: _wechsel(l, m)),
         _filter(l),
         if (verbinden != null) _plaetze(l, verbinden),
         if (_meldung case final m?) Meldung(m),
@@ -287,6 +518,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
                           const Align(alignment: Alignment.centerLeft, child: MSignalstrich()),
                           const SizedBox(height: 10),
                           Semantics(header: true, child: MGanzeWorte(l.ermittlung_notizbuch, stil: s.titel.copyWith(fontSize: 52))),
+                          if (widget.merk case final m?) Align(alignment: Alignment.centerLeft, child: _wechsel(l, m)),
                           _filter(l),
                           const SizedBox(height: MMass.s8),
                           Expanded(
@@ -326,7 +558,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
                                     ),
                                   ),
                           ),
-                          if (stand.notizbuch.length > 1) _faden(l, verbinden, offen),
+                          if (stand.notizbuch.length > 1) _verbindung(l, verbinden, offen),
                         ],
                       ),
                     ),
@@ -342,7 +574,7 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
   }
 
   /// Unten am PC: die Plätze zum Verbinden mit ihren Knöpfen.
-  Widget _faden(L l, Set<String> verbinden, Fakt? offen) {
+  Widget _verbindung(L l, Set<String> verbinden, Fakt? offen) {
     final s = MSchrift.von(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

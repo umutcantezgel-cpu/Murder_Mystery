@@ -1,123 +1,54 @@
-// Das Zeichen von Mordakte (Lupe über dem Fingerabdruck) als SVG, die eine Quelle für alle
-// App-Icons, Startbilder und Store-Grafiken. Farben aus `lib/stil/tokens.dart` (MRoh).
-// Grundfläche 1024 × 1024. Das Motiv liegt im sicheren Kreis des Android-Icons (Radius 313).
+// Das Zeichen von Mordakte als SVG, die eine Quelle für alle App-Symbole, Startbilder und Store-Grafiken:
+// eine Figur mit Hut, zur Hälfte Schattenriss auf Rot, zur Hälfte ein Gesicht auf Papier. Die Farben stehen in
+// `satz.mjs`, die Figur malt `tool/bild/zeichen_test.dart`.
+// Grundfläche 1024 × 1024. Der Schnitt läuft schräg durch die Mitte wie die Balken im Spiel.
+import { bild, farben as akten, papier } from './satz.mjs';
 
-export const farben = {
-  grund: '#0D0C11',
-  nachtOben: '#1D1727',
-  blatt: '#F2EBDD',
-  blattSchatten: '#D9CDB5',
-  stempelRot: '#A3242F',
-  messingHell: '#F3D58C',
-  messingMitte: '#C99A3E',
-  messingDunkel: '#7A5414',
-  leder: '#2B1A17',
-  lederHell: '#5A382C',
-};
+const { signal, nacht } = akten.haelfte;
+export const farben = { nacht, signal, papier, papierSchatten: '#D6C9B0', schwarz: '#000000' };
 
-// Lage der Linse; der Griff zeigt nach rechts unten.
-const mitte = { x: 452, y: 446 };
-const linse = 176;
-const fassung = 40;
+const figur = await bild('tool/store/bild/figur.webp');
 
-/// Rillen des Abdrucks: Bögen um einen leicht versetzten Kern, je Rille zwei bis drei Lücken.
-/// Die Lücken stehen fest in der Liste, damit das Zeichen bei jedem Lauf gleich aussieht.
-function rillen() {
-  const luecken = [
-    [[250, 300]],
-    [[70, 110], [215, 235]],
-    [[340, 362], [150, 172]],
-    [[95, 112], [262, 284]],
-    [[20, 40], [190, 208], [300, 312]],
-    [[118, 134], [232, 252]],
-  ];
-  const teile = [];
-  luecken.forEach((liste, i) => {
-    const rx = 13 + i * 21;
-    const ry = 18 + i * 25.5;
-    const cy = mitte.y + 8 - i * 1.5;
-    const punkt = (grad) => {
-      const w = (grad * Math.PI) / 180;
-      return `${(mitte.x + rx * Math.cos(w)).toFixed(1)} ${(cy + ry * Math.sin(w)).toFixed(1)}`;
-    };
-    const sortiert = liste.map(([a, b]) => [a % 360, b > 360 ? b - 360 : b]).sort((a, b) => a[0] - b[0]);
-    sortiert.forEach(([, ende], j) => {
-      const naechste = sortiert[(j + 1) % sortiert.length][0];
-      const bis = naechste <= ende ? naechste + 360 : naechste;
-      teile.push(`M ${punkt(ende)} A ${rx} ${ry} 0 ${bis - ende > 180 ? 1 : 0} 1 ${punkt(bis)}`);
-    });
-  });
-  return teile.join(' ');
-}
+// Der Schnitt trifft die Mittellinie bei x = 512; je Einheit nach unten geht er um diesen Teil nach links.
+const neigung = 0.2;
+const schnitt = (y) => 512 - (y - 512) * neigung;
+/// Links oder rechts vom Schnitt, weit über den Rand hinaus, damit auch vergrößerte Ebenen voll sind.
+const seite = (rand) => `${rand},-1000 ${schnitt(-1000)},-1000 ${schnitt(2024)},2024 ${rand},2024`;
 
-const abdruck = (farbe) => `<path d="${rillen()}" fill="none" stroke="${farbe}" stroke-width="11.5" stroke-linecap="round"/>`;
-
-/// Lupe in Farbe: Messingfassung, Papier in der Linse, roter Abdruck, Ledergriff.
-function lupeFarbig() {
-  const { x, y } = mitte;
-  return `
-  <g transform="rotate(45 ${x} ${y})">
-    <rect x="${x + linse + 18}" y="${y - 25}" width="62" height="50" rx="7" fill="url(#zwinge)"/>
-    <rect x="${x + linse + 68}" y="${y - 31}" width="158" height="62" rx="31" fill="url(#griff)"/>
-    <rect x="${x + linse + 86}" y="${y - 19}" width="118" height="9" rx="4.5" fill="#FFFFFF" opacity="0.16"/>
-  </g>
-  <circle cx="${x}" cy="${y}" r="${linse + fassung / 2}" fill="url(#fassung)"/>
-  <circle cx="${x}" cy="${y}" r="${linse + fassung / 2 - 3}" fill="none" stroke="${farben.messingHell}" stroke-width="3" opacity="0.8"/>
-  <circle cx="${x}" cy="${y}" r="${linse - 9}" fill="${farben.messingDunkel}"/>
-  <circle cx="${x}" cy="${y}" r="${linse - 15}" fill="url(#papier)"/>
-  ${abdruck(farben.stempelRot)}
-  <path d="M ${x - 132} ${y - 34} A 137 137 0 0 1 ${x - 34} ${y - 132}" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" opacity="0.75"/>`;
-}
-
-/// Dieselbe Form in einer Farbe, die Linse bleibt offen (Android „monochrom“, iOS „getönt“).
-export function lupeEinfarbig(farbe = '#FFFFFF') {
-  const { x, y } = mitte;
-  return `
-  <g transform="rotate(45 ${x} ${y})">
-    <rect x="${x + linse + 12}" y="${y - 31}" width="214" height="62" rx="31" fill="${farbe}"/>
-  </g>
-  <circle cx="${x}" cy="${y}" r="${linse}" fill="none" stroke="${farbe}" stroke-width="30"/>
-  ${abdruck(farbe)}`;
-}
-
-const verlaeufe = `
-  <linearGradient id="fassung" x1="0.1" y1="0" x2="0.9" y2="1">
-    <stop offset="0" stop-color="${farben.messingHell}"/><stop offset="0.45" stop-color="${farben.messingMitte}"/><stop offset="1" stop-color="${farben.messingDunkel}"/>
-  </linearGradient>
-  <linearGradient id="zwinge" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="${farben.messingHell}"/><stop offset="0.5" stop-color="${farben.messingMitte}"/><stop offset="1" stop-color="${farben.messingDunkel}"/>
-  </linearGradient>
-  <linearGradient id="griff" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#84523E"/><stop offset="0.55" stop-color="${farben.lederHell}"/><stop offset="1" stop-color="${farben.leder}"/>
-  </linearGradient>
-  <radialGradient id="papier" cx="0.4" cy="0.35" r="0.75">
-    <stop offset="0" stop-color="#FBF7EE"/><stop offset="0.7" stop-color="${farben.blatt}"/><stop offset="1" stop-color="${farben.blattSchatten}"/>
+const defs = `
+  <clipPath id="links"><polygon points="${seite(-1000)}"/></clipPath>
+  <clipPath id="rechts"><polygon points="${seite(2024)}"/></clipPath>
+  <radialGradient id="blatt" gradientUnits="userSpaceOnUse" cx="800" cy="330" r="760">
+    <stop offset="0" stop-color="#FBF7EE"/><stop offset="0.45" stop-color="${papier}"/><stop offset="1" stop-color="${farben.papierSchatten}"/>
   </radialGradient>
-  <radialGradient id="nacht" cx="0.46" cy="0.4" r="0.8">
-    <stop offset="0" stop-color="#3B2C45"/><stop offset="0.45" stop-color="${farben.nachtOben}"/><stop offset="1" stop-color="${farben.grund}"/>
-  </radialGradient>
-  <linearGradient id="kegel" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#F6C77E" stop-opacity="0.34"/><stop offset="1" stop-color="#F6C77E" stop-opacity="0.03"/>
-  </linearGradient>
-  <filter id="weich" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
-  <filter id="schatten" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/></filter>`;
+  <filter id="schwarz" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="weiss" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
+  <filter id="licht" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+    <feColorMatrix type="saturate" values="1.12" result="satt"/>
+    <feComponentTransfer in="satt" result="hell"><feFuncR type="linear" slope="1.2" intercept="-0.02"/><feFuncG type="linear" slope="1.2" intercept="-0.02"/><feFuncB type="linear" slope="1.2" intercept="-0.02"/></feComponentTransfer>
+    <feDropShadow in="hell" dx="0" dy="6" stdDeviation="14" flood-color="#3A2A18" flood-opacity="0.45"/>
+  </filter>`;
 
-const svg = (inhalt) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>${verlaeufe}</defs>${inhalt}</svg>`;
+const svg = (inhalt, mehr = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>${defs}${mehr}</defs>${inhalt}</svg>`;
+/// Der Hut reicht fast von Rand zu Rand, das Kinn sitzt über der Unterkante.
+const leute = (dazu) => `<image href="${figur}" x="-389" y="-46" width="1802" height="1802" ${dazu}/>`;
 
-const hintergrund = `
-  <rect width="1024" height="1024" fill="url(#nacht)"/>
-  <path d="M 404 -40 L 560 -40 L 900 1064 L 64 1064 Z" fill="url(#kegel)" filter="url(#weich)"/>`;
+const grund = `<rect x="-1000" y="-1000" width="3024" height="3024" fill="${signal}" clip-path="url(#links)"/><rect x="-1000" y="-1000" width="3024" height="3024" fill="url(#blatt)" clip-path="url(#rechts)"/>`;
+const halbe = `<g clip-path="url(#links)">${leute('filter="url(#schwarz)"')}</g><g clip-path="url(#rechts)">${leute('filter="url(#licht)"')}</g>`;
+/// Einfarbig im Wechsel: links steht die Figur im Leeren, rechts ist sie aus der Fläche geschnitten.
+const wechsel = (flaeche) => `<g clip-path="url(#links)">${leute('filter="url(#weiss)"')}</g><g clip-path="url(#rechts)"><g mask="url(#ausgeschnitten)">${flaeche}</g></g>`;
+const maske = `<mask id="ausgeschnitten" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="3024" height="3024"><rect x="-1000" y="-1000" width="3024" height="3024" fill="#FFFFFF"/>${leute('filter="url(#schwarz)"')}</mask>`;
 
-const vergroessert = (inhalt, faktor) => `<g transform="translate(512 512) scale(${faktor}) translate(-512 -512)">${inhalt}</g>`;
+// Android legt eine Maske über die Ebenen, sichtbar bleiben 72 von 108 dp.
+const inEbene = (inhalt) => `<g transform="translate(512 512) scale(${72 / 108}) translate(-512 -512)">${inhalt}</g>`;
 
-/// Volles Quadrat (iOS, Play, altes Android-Icon, Web).
-export const voll = () => svg(`${hintergrund}${vergroessert(`<g filter="url(#schatten)">${lupeFarbig()}</g>`, 1.42)}`);
-/// Ebenen des Android-Icons: Das System schneidet selbst zu, sichtbar bleiben 72 von 108 dp.
-export const ebeneHinten = () => svg(hintergrund);
-export const ebeneVorn = () => svg(`<g filter="url(#schatten)">${lupeFarbig()}</g>`);
-export const ebeneMonochrom = () => svg(lupeEinfarbig());
-/// iOS 18: dunkel (nur das Motiv, der Grund kommt vom System) und getönt (Graustufen auf Schwarz).
-export const iosDunkel = () => svg(vergroessert(lupeFarbig(), 1.42));
-export const iosGetoent = () => svg(`<rect width="1024" height="1024" fill="#000000"/>${vergroessert(lupeEinfarbig('#F2F2F2'), 1.42)}`);
-/// Motiv ohne Grund für Startbild und Store-Grafiken.
-export const motiv = () => svg(vergroessert(`<g filter="url(#schatten)">${lupeFarbig()}</g>`, 1.42));
+/// Volles Quadrat (iOS, Play, altes Android-Icon, Web, Rechner).
+export const voll = () => svg(grund + halbe);
+export const ebeneHinten = () => svg(inEbene(grund));
+export const ebeneVorn = () => svg(inEbene(halbe));
+export const ebeneMonochrom = () => svg(inEbene(wechsel('<rect x="-1000" y="-1000" width="3024" height="3024" fill="#FFFFFF"/>')), maske);
+/// iOS: dunkel (der Schattenriss braucht sein Rot, das Papier wird zur Nacht) und getönt (Graustufen auf Schwarz).
+export const iosDunkel = () => svg(`<rect width="1024" height="1024" fill="${nacht}"/><rect width="1024" height="1024" fill="${signal}" clip-path="url(#links)"/>${halbe}`);
+export const iosGetoent = () => svg(`<rect width="1024" height="1024" fill="#000000"/>${wechsel('<rect width="1024" height="1024" fill="#F2F2F2"/>')}`, maske);
+/// Das Zeichen als Scheibe, ohne Quadrat: für Startbild und Webseite.
+export const motiv = () => svg(`<g clip-path="url(#scheibe)">${grund}${halbe}</g>`, `<clipPath id="scheibe"><circle cx="512" cy="512" r="500"/></clipPath>`);
