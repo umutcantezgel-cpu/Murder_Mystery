@@ -555,7 +555,7 @@ class StaticScene {
   }
 
   bool _istHecke(int x, int y) {
-    if (scenario.theme.backdrop != 'garten') return false;
+    if (!scenario.theme.hausMitGarten) return false;
     var garten = false;
     for (var dy = -1; dy <= 1; dy++) {
       for (var dx = -1; dx <= 1; dx++) {
@@ -625,7 +625,7 @@ class StaticScene {
       // Am Haus mit Garten klettert Efeu, wo kein Fenster ist.
       final haus = map.roomAt(lage(0, -1).x, lage(0, -1).y);
       final k = sued ? x : y;
-      return scenario.theme.backdrop == 'garten' && haus != null && !haus.outdoor && _stil(davor.x, davor.y) == WandStil.mauer && (k * 5 + (sued ? y : x)) % 4 < 1
+      return scenario.theme.hausMitGarten && haus != null && !haus.outdoor && _stil(davor.x, davor.y) == WandStil.mauer && (k * 5 + (sued ? y : x)) % 4 < 1
           ? WandDekor.efeu
           : WandDekor.keins;
     }
@@ -642,7 +642,7 @@ class StaticScene {
       // Wohnräume der Burg (Dielen, Parkett, Teppich) und die steinernen Säle.
       WandStil.stein when raum.floor != 'stone' => const [WandDekor.bild, WandDekor.geweih, WandDekor.leuchter, WandDekor.regal][wahl],
       WandStil.stein when scenario.theme.backdrop == 'wueste' => const [WandDekor.relief, WandDekor.relief, WandDekor.nische, WandDekor.relief][wahl],
-      WandStil.stein when scenario.theme.backdrop == 'garten' => const [WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schlitz][wahl],
+      WandStil.stein when scenario.theme.hausMitGarten => const [WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schlitz][wahl],
       WandStil.stein => const [WandDekor.wandteppich, WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.leuchter, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
       WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],

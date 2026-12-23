@@ -9,6 +9,7 @@ import 'iso_pen.dart';
 import 'kulisse_burg.dart';
 import 'kulisse_hoehe.dart';
 import 'kulisse_meer.dart';
+import 'kulisse_moor.dart';
 import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
@@ -36,7 +37,7 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer);
+  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor);
 
   final List<KulissenStueck> stuecke;
 
@@ -48,6 +49,9 @@ class Kulisse {
 
   /// Meer mit bewegter Brandung (Kulisse `motel`).
   final Meer? meer;
+
+  /// Moor mit Regenringen und Irrlichtern (Kulisse `moor`).
+  final Moor? moor;
 
   static Kulisse? baue(ScenarioDef s, ScenePalette pal, PropPainter props, {double aufloesung = 1.0}) {
     final art = s.theme.backdrop;
@@ -101,7 +105,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
   }
 }
@@ -115,16 +119,19 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'keller' => 7, 'hoehe' => 13, 'motel' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'keller' => 7, 'hoehe' => 13, 'motel' || 'moor' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 1.6, 'hoehe' => 5, 'motel' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 1.6, 'hoehe' => 5, 'motel' || 'moor' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
 
   /// Strand und Meer um das Motel.
   late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
+
+  /// Hochwasser im Moor vor dem Herrenhaus.
+  late final Moor? moor = art == 'moor' ? Moor(w, h, reichweite, pal, deckkraft, regen: wetter == 'rain') : null;
 
   late final bool schnee = wetter == 'snow' || art == 'burg';
 
@@ -184,7 +191,7 @@ class _Plan {
         _keller(Rng(0x6b656c));
       case 'burg':
         _burg(Rng(0x627572));
-      case 'garten':
+      case 'garten' || 'moor':
         _garten(Rng(0x676172));
       case 'gleis':
         _gleis(Rng(0x676c65));
@@ -263,10 +270,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'surfbretter': 1.1, 'sonnenschirm': 1.15};
 
-  /// Schlanke Dinge am Strand, die neben der Karte stehen dürfen.
-  static const _strand = {'rettungsturm', 'surfbretter', 'sonnenschirm'};
+  static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
+
+  /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -275,8 +284,9 @@ class _Plan {
     final d = abstand[t];
     if (d == null || deckkraft(d) < (a == 'laterne' ? 0.7 : 0.2)) return false;
     final hoehe = (_hoehen[a] ?? 1) * groesse;
+    if (moor case final m? when !_imMoor.contains(a) && m.tiefe(x + 0.5, y + 0.5) > -0.5) return false;
     if (meer case final m? when a != 'sperre' && a != 'auto' && m.tiefe(x + 0.5, y + 0.5) > -0.7) return false;
-    final erlaubt = hoehe > 1.0 && !_strand.contains(a) ? _hinten(x, y) : _niedrig(x, y, hoehe);
+    final erlaubt = hoehe > 1.0 && !_schlank.contains(a) ? _hinten(x, y) : _niedrig(x, y, hoehe);
     if (!erlaubt || !_frei(x, y, rand)) return false;
     belegt.add(t);
     dinge.add(_Ding(a, x, y, groesse, _hoehen[a] ?? 1, rng.nextUint32(), farbe: farbe));
@@ -285,6 +295,8 @@ class _Plan {
         ..add(GlowLight(x + 0.5, y + 0.5, 2.3, 4.2, const Color(0xFF5FD8F2), 1.0))
         ..add(GlowLight(x + 0.5, y + 0.5, 2.0, 2.4, const Color(0xFFFF7CB8), 0.7));
     }
+    if (a == 'kutsche') lichter.add(GlowLight(x + 0.9, y + 1.0, 0.9, 2.2, const Color(0xFFFFCB7E), 0.75));
+    if (a == 'pfeiler') lichter.add(GlowLight(x + 0.5, y + 0.5, 1.32, 3.0, const Color(0xFFFFCB7E), 0.9));
     if (a == 'sperre') lichter.add(GlowLight(x + 0.5, y + 0.5, 0.72, 1.5, const Color(0xFFFFA63D), 0.9));
     if (a == 'rundturm') lichter.add(GlowLight(x + 0.9, y + 0.9, 1.7 * groesse, 2.6 * groesse, const Color(0xFFFFB661), 0.75));
     if (a == 'laterne') {
@@ -362,8 +374,9 @@ class _Plan {
   void _garten(Rng rng) {
     final r = reichweite;
     // Kiesauffahrt im Süden, Kiesweg im Westen, Hecke hinter dem Haus.
-    _flaeche('kies', -r, h + 2, w + r, h + 3);
-    _flaeche('kies', -4, -r, -3, h + 3);
+    final weg = moor?.wegOben ?? h + 2;
+    _flaeche('kies', -r, weg, w + r, weg + 1);
+    _flaeche('kies', -4, -r, -3, weg + 1);
     for (var x = 0; x < w; x++) {
       if (rng.chance(0.75)) setze('busch', x, -1, rng, groesse: 0.85 + rng.nextDouble() * 0.3);
     }
@@ -374,8 +387,10 @@ class _Plan {
       setze('laterne', x, -3, rng);
     }
     const lacke = ['#5A1E24', '#24384A', '#2E3B2A'];
-    setze('auto', (w * 0.28).round(), h + 2, rng, farbe: lacke[0]);
-    setze('auto', (w * 0.64).round(), h + 2, rng, farbe: lacke[1]);
+    final wagen = moor == null ? 'auto' : 'kutsche';
+    setze(wagen, (w * 0.28).round(), weg, rng, farbe: lacke[0]);
+    setze(wagen, (w * 0.64).round(), weg, rng, farbe: lacke[1]);
+    if (moor case final m?) _moor(m, rng);
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
       if (boden[t] != 'rasen') continue;
@@ -385,6 +400,31 @@ class _Plan {
         if (setze(tanne ? 'tanne' : 'baum', t.x, t.y, rng, groesse: gross, rand: 1)) continue;
       }
       if (d >= 3 && rng.chance(0.06)) setze('busch', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.4);
+    }
+  }
+
+  /// Die Auffahrt endet an der überfluteten Brücke, ringsum steht Schilf.
+  void _moor(Moor m, Rng rng) {
+    _flaeche('rasen', m.brueckeX, m.wegOben, w + reichweite, m.wegUnten - 1);
+    for (final y in [m.wegOben - 1, m.wegUnten]) {
+      setze('pfeiler', m.brueckeX - 1, y, rng);
+      for (var x = m.brueckeX; x < m.brueckeX + 6; x++) {
+        setze('bruestung', x, y, rng);
+      }
+    }
+    for (final t in _ringGeordnet) {
+      final d = m.tiefe(t.x + 0.5, t.y + 0.5);
+      final amWeg = t.y >= m.wegOben - 2 && t.y <= m.wegUnten + 1;
+      if (!amWeg && d > -0.4 && d < 3.5 && abstand[t]! < 10 && rng.chance(0.16)) setze('moorbaum', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.4, rand: 3);
+    }
+    for (final t in _ringGeordnet) {
+      final d = m.tiefe(t.x + 0.5, t.y + 0.5);
+      if (t.y >= m.wegOben - 1 && t.y <= m.wegUnten && t.x > -reichweite && d < 9) continue;
+      if (d > -0.5 && d < 0.75 && rng.chance(0.5)) {
+        setze('schilf', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.45);
+      } else if (d > 0.6 && rng.chance(0.13)) {
+        setze('bult', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.6);
+      }
     }
   }
 
@@ -613,7 +653,7 @@ class _Plan {
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
         if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
-    ], meer);
+    ], meer, moor);
   }
 
   Picture _versetzt(Picture welt) {
@@ -665,6 +705,7 @@ class _Plan {
     }
     if (blick == null && zug == null) _kontaktschatten(c, tiles);
     meer?.male(c, tiles);
+    moor?.male(c, tiles);
     // Gleise und Straßen enden innerhalb der Ausblendmaske.
     c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
@@ -1067,6 +1108,18 @@ class _Plan {
         _neonpalme(pen);
       case 'mauer':
         _mauerkrone(pen);
+      case 'schilf':
+        moor!.schilf(pen, rng);
+      case 'bult':
+        moor!.bult(pen, rng);
+      case 'moorbaum':
+        moor!.moorbaum(pen, rng);
+      case 'bruestung':
+        moor!.bruestung(pen, d.x, rng);
+      case 'pfeiler':
+        moor!.pfeiler(pen, rng);
+      case 'kutsche':
+        moor!.kutsche(pen, Color(int.parse(d.farbe!.substring(1), radix: 16) | 0xFF000000));
       case 'sperre':
         meer!.sperre(pen);
       case 'rettungsturm':
