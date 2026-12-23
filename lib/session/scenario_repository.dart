@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
-/// Lädt alle Szenarien aus `content/scenarios/*.json` (Assets).
+import '../l10n/sprache.dart';
+
+/// Lädt alle Szenarien aus `content/scenarios/*.json` (Assets), samt ihren Übersetzungen.
 class ScenarioRepository {
   ScenarioRepository._(this.scenarios);
 
@@ -19,7 +21,7 @@ class ScenarioRepository {
     final result = <String, ScenarioDef>{};
     for (final path in paths) {
       final raw = await rootBundle.loadString(path);
-      final def = ScenarioDef.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final def = ScenarioDef.fromJson(await mitUebersetzungen(jsonDecode(raw) as Map<String, Object?>, rootBundle));
       result[def.id] = def;
     }
     if (includeSample || result.isEmpty) {

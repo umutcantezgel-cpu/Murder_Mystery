@@ -25,7 +25,7 @@ class ClueTexts {
 /// - Stufe 1 je Art: trait → `fillTemplate(def.reveal, {value})`, motive → `motives[value].reveal`,
 ///   weapon → `weapons[value].reveal`, alibi → `reveal`/`revealFalse`, story → `found`,
 ///   sighting (ohne Def) → „Sichtung: {Merkmal} – {Wert}“.
-ClueTexts clueTexts(ScenarioDef? s, ClueView c, L l, {String locale = 'de'}) {
+ClueTexts clueTexts(ScenarioDef? s, ClueView c, L l, {String? locale}) {
   final def = s?.clueById[c.id];
   final title = def?.name.resolve(locale) ?? (c.kind == 'sighting' ? l.clue_sighting_title : l.clue_kind_other);
   final pending = c.revealed
@@ -44,7 +44,7 @@ ClueTexts clueTexts(ScenarioDef? s, ClueView c, L l, {String locale = 'de'}) {
 }
 
 /// Nur der Text eines Hinweises (siehe [clueTexts]).
-String clueText(ScenarioDef? s, ClueView c, L l, {String locale = 'de'}) {
+String clueText(ScenarioDef? s, ClueView c, L l, {String? locale}) {
   final def = s?.clueById[c.id];
   String traitValue(String? traitId, String? value) {
     if (traitId == null || value == null) return value ?? '?';

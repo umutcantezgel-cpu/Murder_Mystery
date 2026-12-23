@@ -2143,6 +2143,54 @@ abstract class L {
   /// **'Befragen'**
   String get dialogue_topics;
 
+  /// No description provided for @ziel_durchsuchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchsuchen'**
+  String get ziel_durchsuchen;
+
+  /// No description provided for @ziel_analysieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Analysieren'**
+  String get ziel_analysieren;
+
+  /// No description provided for @ziel_verstecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verstecken'**
+  String get ziel_verstecken;
+
+  /// No description provided for @ziel_rauskommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Rauskommen'**
+  String get ziel_rauskommen;
+
+  /// No description provided for @ziel_untersuchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Untersuchen'**
+  String get ziel_untersuchen;
+
+  /// No description provided for @ziel_spur.
+  ///
+  /// In de, this message translates to:
+  /// **'Spur untersuchen'**
+  String get ziel_spur;
+
+  /// No description provided for @ziel_aufheben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufheben'**
+  String get ziel_aufheben;
+
+  /// No description provided for @ziel_wiederbeleben.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederbeleben'**
+  String get ziel_wiederbeleben;
+
   /// No description provided for @topic_alibi.
   ///
   /// In de, this message translates to:

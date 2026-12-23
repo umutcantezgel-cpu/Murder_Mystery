@@ -197,7 +197,7 @@ class _Fassungen {
   /// nächsten Zeile. Ohne diese Form bleibt der Text, wie er ist.
   String _sobald(String roh) {
     final t = k.text(roh);
-    final i = t.indexOf(': „');
+    final i = t.indexOf(RegExp(': [„“]'));
     if (i < 0 || t.contains('*')) return t;
     return '**${t.substring(0, i + 1)}**\n${t.substring(i + 2)}';
   }

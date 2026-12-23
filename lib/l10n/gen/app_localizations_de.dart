@@ -1227,6 +1227,30 @@ class LDe extends L {
   String get dialogue_topics => 'Befragen';
 
   @override
+  String get ziel_durchsuchen => 'Durchsuchen';
+
+  @override
+  String get ziel_analysieren => 'Analysieren';
+
+  @override
+  String get ziel_verstecken => 'Verstecken';
+
+  @override
+  String get ziel_rauskommen => 'Rauskommen';
+
+  @override
+  String get ziel_untersuchen => 'Untersuchen';
+
+  @override
+  String get ziel_spur => 'Spur untersuchen';
+
+  @override
+  String get ziel_aufheben => 'Aufheben';
+
+  @override
+  String get ziel_wiederbeleben => 'Wiederbeleben';
+
+  @override
   String get topic_alibi => 'Wo waren Sie zur Tatzeit?';
 
   @override

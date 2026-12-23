@@ -10,6 +10,8 @@ passt die Zeile nicht mehr, und das Spiel zeigt dort wieder Deutsch, bis die Taf
   python3 tool/sprache.py pruefen                  alle Tafeln prüfen (Lücken, veraltete Zeilen, Platzhalter)
 
 Der Name „gemeinsam“ steht für die Texte aller Akten: Oberfläche, Verzeichnis der Akten, Klassenkarten.
+„klassik_ravensmoor“ und so weiter sind die klassischen Fälle aus content/scenarios,
+„kammer_schlosskeller“ ist das Kammerspiel zum Ausdrucken aus content/kammerspiel.
 """
 import json
 import re
@@ -29,6 +31,10 @@ def dateien(akte):
     if akte == 'gemeinsam':
         return [WURZEL / 'content/party/akten.json', WURZEL / 'content/karten/mordakte.json',
                 *sorted((WURZEL / 'content/party/basis-ui').rglob('*.json'))]
+    if akte.startswith('klassik_'):
+        return [WURZEL / f'content/scenarios/{akte.removeprefix("klassik_")}.json']
+    if akte.startswith('kammer_'):
+        return [d for d in sorted((WURZEL / f'content/kammerspiel/{akte.removeprefix("kammer_")}').rglob('*.json')) if d.name != 'textregeln.json']
     ordner = [f'content/party/{akte}', f'content/party/zusatz/{akte}', f'content/welt/{akte}', f'content/erzaehlung/{akte}']
     liste = [d for o in ordner for d in sorted((WURZEL / o).rglob('*.json')) if '_autor' not in d.parts and d.name not in OHNE_TEXT]
     return liste + [WURZEL / f'content/karten/{akte}.json']
@@ -41,11 +47,15 @@ def texte(akte):
         pfad = datei.relative_to(WURZEL).as_posix()
         gesperrt = {f for o, fs in FELDER['ausnahmen'].items() if pfad.startswith(o) for f in fs}
         erlaubt = set(FELDER['felder']) - gesperrt
+        # Im Kammerspiel trägt jedes Feld Text, außer es steht eine Kennung darin.
+        alle = pfad.startswith('content/kammerspiel/')
 
         def gehe(knoten, feld, stelle):
             if isinstance(knoten, str):
                 # Kein Text: Kennungen aus Kleinbuchstaben (figur, ort), Farben und Verweise wie „raeume.json#…“.
-                if feld in erlaubt and re.search(r'[^\W\d_]', knoten) and not re.fullmatch(r'[a-z0-9_]+|#[0-9a-fA-F]+|\S+\.json#\S+', knoten):
+                # Im Kammerspiel sehen nur drei Beschriftungen wie eine Kennung aus.
+                if ((alle or feld in erlaubt) and re.search(r'[^\W\d_]', knoten) and ((alle and knoten in ('alle', 'vorher', 'danach')) or not re.fullmatch(r'[a-z0-9_]+|#[0-9a-fA-F]+|\S+\.json#\S+', knoten))
+                        and not (alle and re.fullmatch(r'z\d+|I-\d\.\d+|R-\d+|[A-Z]{1,2}\d+|U4YRK|[a-z]+([A-Z][a-z]+)+|\S+\.json', knoten))):
                     gefunden.setdefault(knoten, f'{pfad}#{stelle}')
             elif isinstance(knoten, dict):
                 kennung = knoten.get('id') or knoten.get('rolle') or stelle
@@ -85,7 +95,8 @@ def schreibe(sprache, akte, zeilen):
                             ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
-PLATZHALTER = re.compile(r'\{[^{}]*\}|@\w+')
+# Von „{wenn:marek|Text|sonst}“ zählt nur der Kopf, der Text dahinter wird übersetzt.
+PLATZHALTER = re.compile(r'\{detektiv:|\{[^{}|]*|\}|@\w+')
 EIGENNAMEN = re.compile('|'.join(map(re.escape, FELDER['eigennamen'])))
 
 

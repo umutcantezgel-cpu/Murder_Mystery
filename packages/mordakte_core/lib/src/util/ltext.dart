@@ -2,6 +2,9 @@
 class LText {
   final Map<String, String> values;
 
+  /// Sprache für [resolve] ohne Angabe; die App stellt sie mit ihrer Sprache um.
+  static String sprache = 'de';
+
   const LText(this.values);
 
   static const empty = LText({});
@@ -21,9 +24,9 @@ class LText {
 
   bool get isEmpty => values.isEmpty;
 
-  /// Text in [locale], sonst Deutsch, sonst irgendeine vorhandene Sprache.
-  String resolve([String locale = 'de']) =>
-      values[locale] ?? values['de'] ?? (values.isEmpty ? '' : values.values.first);
+  /// Text in [locale] (sonst in [sprache]), sonst Deutsch, sonst irgendeine vorhandene Sprache.
+  String resolve([String? locale]) =>
+      values[locale ?? sprache] ?? values['de'] ?? (values.isEmpty ? '' : values.values.first);
 
   @override
   String toString() => resolve();

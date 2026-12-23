@@ -148,7 +148,7 @@ class _Bogen {
   String _etikett(String text) {
     final t = k.text(text);
     final i = t.indexOf(': ');
-    if (t.contains('*') || i <= 0 || i > 40 || t.substring(0, i).contains('„')) return t;
+    if (t.contains('*') || i <= 0 || i > 40 || t.substring(0, i).contains(RegExp('[„“]'))) return t;
     return '**${t.substring(0, i + 1)}**${t.substring(i + 1)}';
   }
 
