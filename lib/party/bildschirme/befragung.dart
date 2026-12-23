@@ -178,13 +178,19 @@ class _BefragungBildschirmState extends State<BefragungBildschirm> {
 /// Eine Befragung als Szene: die Person groß im Bild, unten das Thema und die Fragen als Knöpfe.
 /// Nach der Frage steht ihre Antwort da, je Preisgabe ein eigenes Zitat.
 class VerhoerSzene extends StatefulWidget {
-  const VerhoerSzene({super.key, required this.sitzung, required this.karte, required this.marke, required this.onFrage, required this.aktionen});
+  const VerhoerSzene({super.key, required this.sitzung, required this.karte, required this.marke, required this.onFrage, required this.aktionen, this.ueberKarte = false, this.dazu});
 
   final PartySitzung sitzung;
   final BefragungKarte karte;
   final String marke;
   final void Function(int frage) onFrage;
   final List<Widget> aktionen;
+
+  /// Das Treffen findet auf der Karte statt, die dahinter zu sehen ist (Streifzug).
+  final bool ueberKarte;
+
+  /// Unter den Fragen, solange noch keine gestellt ist.
+  final Widget? dazu;
 
   @override
   State<VerhoerSzene> createState() => _VerhoerSzeneState();
@@ -204,6 +210,7 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
     return PartySzene(
       kulisse: 1 + (s.runde + k.id.hashCode) % 4,
       offen: 0.8,
+      durchsichtig: widget.ueberKarte,
       marke: widget.marke,
       titel: k.thema,
       aktionen: widget.aktionen,
@@ -267,6 +274,7 @@ class _VerhoerSzeneState extends State<VerhoerSzene> {
               for (final z in antwort ?? const <List<String>>[]) AussageKarte(z, gross: true),
             ] else
               Text(s.ui('ui.befragung.vergeben'), style: context.schrift.leise),
+            if (widget.dazu case final d? when !k.gefragt) ...[const SizedBox(height: MMass.s12), d],
           ],
         ),
       ),

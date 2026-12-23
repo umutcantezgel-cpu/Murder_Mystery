@@ -12,7 +12,22 @@ import 'sitzung.dart';
 ///
 /// Liegt der Text zugedeckt am Pult oder liest ein anderes Gerät vor, stehen sie sofort da.
 class ErzaehlerSzene extends StatefulWidget {
-  const ErzaehlerSzene({super.key, required this.sitzung, required this.kennungen, this.marke, this.titel, this.figuren, this.kulisse = 1, this.hinweis, this.kopf, required this.danach, this.immer = const [], this.onEnde});
+  const ErzaehlerSzene({
+    super.key,
+    required this.sitzung,
+    required this.kennungen,
+    this.marke,
+    this.titel,
+    this.figuren,
+    this.kulisse = 1,
+    this.hinweis,
+    this.kopf,
+    required this.danach,
+    this.immer = const [],
+    this.onEnde,
+    this.dazu,
+    this.durchsichtig = false,
+  });
 
   final PartySitzung sitzung;
   final List<String> kennungen;
@@ -40,6 +55,12 @@ class ErzaehlerSzene extends StatefulWidget {
   /// Ein Tipp auf das letzte Bild, sofern er nichts beendet.
   final VoidCallback? onEnde;
 
+  /// Steht unter dem letzten Text.
+  final Widget? dazu;
+
+  /// Über einer Karte statt vor einer Kulisse.
+  final bool durchsichtig;
+
   @override
   State<ErzaehlerSzene> createState() => _ErzaehlerSzeneState();
 }
@@ -57,7 +78,10 @@ class _ErzaehlerSzeneState extends State<ErzaehlerSzene> {
 
   @override
   Widget build(BuildContext context) {
-    final kennungen = [for (final k in widget.kennungen) if (s.hatText(k)) k];
+    final kennungen = [
+      for (final k in widget.kennungen)
+        if (s.hatText(k)) k,
+    ];
     final offen = erzaehltextOffen(s) && kennungen.isNotEmpty;
     final nr = _nr.clamp(0, kennungen.isEmpty ? 0 : kennungen.length - 1);
     final letzter = !offen || nr >= kennungen.length - 1;
@@ -65,29 +89,22 @@ class _ErzaehlerSzeneState extends State<ErzaehlerSzene> {
     final figuren = widget.figuren?.call(context, nr) ?? (offen ? _person(kennungen[nr]) : null);
     return PartySzene(
       kulisse: (widget.kulisse - 1 + nr) % 4 + 1,
+      durchsichtig: widget.durchsichtig,
       marke: widget.marke,
       titel: widget.titel,
       figuren: figuren,
       onTippen: letzter ? widget.onEnde : weiter,
       aktionen: letzter
           ? widget.danach
-          : [
-              PartyKnopf(key: const ValueKey('erzaehler-weiter'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: weiter),
-              ...widget.immer,
-            ],
+          : [PartyKnopf(key: const ValueKey('erzaehler-weiter'), text: oberflaeche.einstimmung_weiter, icon: Icons.arrow_forward_rounded, onPressed: weiter), ...widget.immer],
       text: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
           if (nr == 0) ?widget.hinweis,
           if (offen) ?widget.kopf?.call(context, nr),
-          ErzaehlerFeld(
-            sitzung: s,
-            kennungen: offen ? kennungen : widget.kennungen,
-            film: true,
-            nur: offen ? nr : null,
-            onBaustein: (i) => setState(() => _nr = i),
-          ),
+          ErzaehlerFeld(sitzung: s, kennungen: offen ? kennungen : widget.kennungen, film: true, nur: offen ? nr : null, onBaustein: (i) => setState(() => _nr = i)),
+          if (widget.dazu case final d? when letzter) ...[const SizedBox(height: MMass.s16), d],
         ],
       ),
     );
@@ -107,16 +124,25 @@ class Titelkarte extends StatelessWidget {
 
   /// Titel in der Plakatschrift.
   static Widget schrift(BuildContext context, String text) => MGanzeWorte(
-        text,
-        textAlign: TextAlign.center,
-        minimum: 24,
-        stil: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 104 : 54, height: 0.98, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 22)]),
-      );
+    text,
+    textAlign: TextAlign.center,
+    minimum: 24,
+    stil: context.schrift.titel.copyWith(
+      fontSize: MRahmen.doppelseite(context) ? 104 : 54,
+      height: 0.98,
+      shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 22)],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final breit = MRahmen.doppelseite(context);
-    final klein = MRohSchrift.knopf.copyWith(fontSize: breit ? 26 : 18, letterSpacing: 2.4, color: context.farben.akzent, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 14)]);
+    final klein = MRohSchrift.knopf.copyWith(
+      fontSize: breit ? 26 : 18,
+      letterSpacing: 2.4,
+      color: context.farben.akzent,
+      shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 14)],
+    );
     return Padding(
       padding: const EdgeInsets.only(top: MMass.s16, bottom: MFilmszene.ueberlappung),
       child: Center(
@@ -129,7 +155,10 @@ class Titelkarte extends StatelessWidget {
                 duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 900),
                 curve: Curves.easeOutCubic,
                 tween: Tween(begin: 0, end: 1),
-                builder: (context, t, kind) => Opacity(opacity: t, child: Transform.scale(scale: 1.08 - 0.08 * t, child: kind)),
+                builder: (context, t, kind) => Opacity(
+                  opacity: t,
+                  child: Transform.scale(scale: 1.08 - 0.08 * t, child: kind),
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -149,7 +178,7 @@ class Titelkarte extends StatelessWidget {
 
 /// Die Titelkarte der laufenden Runde.
 Widget rundenTitel(BuildContext context, PartySitzung s) => Titelkarte(
-      oben: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
-      titel: Titelkarte.schrift(context, s.rundenName),
-      unten: s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit}),
-    );
+  oben: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
+  titel: Titelkarte.schrift(context, s.rundenName),
+  unten: s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit}),
+);

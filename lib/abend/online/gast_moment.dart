@@ -9,7 +9,6 @@ import '../../party/einfluss_sicht.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
 import 'gast_ansicht.dart' show GastKontext;
-import 'online_teile.dart' show OnlineKopf;
 
 /// „Dein Moment“ am eigenen Gerät (Finale §3, online): Wer eine Figur spielt,
 /// zieht in den Gesprächen über den pulsierenden Knopf „Dein Moment“ geheim
@@ -31,9 +30,8 @@ EinflussDarstellung? gastDarstellung(GastKontext c) {
   return EinflussDarstellung(
     texte: d.texte,
     name: c.personAmTisch,
-    bild: (f, groesse) {
-      return OnlineKopf(look: c.aussehen(f), groesse: groesse, farbe: c.figurFarbe(f));
-    },
+    look: c.aussehen,
+    farbe: c.figurFarbe,
   );
 }
 

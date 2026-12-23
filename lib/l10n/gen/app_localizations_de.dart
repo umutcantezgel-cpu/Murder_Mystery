@@ -5344,6 +5344,18 @@ class LDe extends L {
   String get streifzug_rundenstart_unter => 'Erzähler und Uhr';
 
   @override
+  String get streifzug_abschnitt_treffen => 'Wen triffst du?';
+
+  @override
+  String get streifzug_abschnitt_orte => 'Was siehst du dir an?';
+
+  @override
+  String get streifzug_uhr_start => 'Rundenuhr starten';
+
+  @override
+  String get streifzug_uhr_titel => 'Rundenuhr';
+
+  @override
   String get streifzug_impuls_titel => 'Am Tisch jetzt';
 
   @override

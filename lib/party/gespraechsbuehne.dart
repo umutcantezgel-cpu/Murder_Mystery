@@ -298,13 +298,14 @@ class PersonenZeile extends StatelessWidget {
 /// Reihum wandert das Gerät: Die Figur steht groß da, der Satz sagt, wer es bekommt, und erst
 /// der Knopf dieser Person zeigt, was nur sie sehen darf.
 class GeraetAn extends StatelessWidget {
-  const GeraetAn({super.key, required this.sitzung, required this.rolle, this.marke, required this.text, required this.zeigen, required this.onZeigen, required this.onZurueck});
+  const GeraetAn({super.key, required this.sitzung, required this.rolle, this.marke, required this.text, required this.zeigen, this.zeigenKey, required this.onZeigen, required this.onZurueck});
 
   final PartySitzung sitzung;
   final String rolle;
   final String? marke;
   final String text;
   final String zeigen;
+  final Key? zeigenKey;
   final VoidCallback onZeigen;
   final VoidCallback onZurueck;
 
@@ -316,7 +317,7 @@ class GeraetAn extends StatelessWidget {
         figuren: Gespraechsbuehne(sprecher: sitzung.figurAussehen(rolle), farbe: sitzung.figurFarbe(rolle), stimmung: PortraitStimmung.freundlich),
         aktionen: [
           PartyKnopf(text: sitzung.ui('ui.allgemein.zurueck'), haupt: false, onPressed: onZurueck),
-          PartyKnopf(text: zeigen, icon: Icons.visibility_rounded, onPressed: onZeigen),
+          PartyKnopf(key: zeigenKey, text: zeigen, icon: Icons.visibility_rounded, onPressed: onZeigen),
         ],
         text: MGanzeWorte(text, stil: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 58 : 34, height: 1.02)),
       );

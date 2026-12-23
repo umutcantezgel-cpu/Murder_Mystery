@@ -342,3 +342,123 @@ class Personentafel extends StatelessWidget {
     );
   }
 }
+
+/// Etwas ohne Gesicht als Kachel, so groß wie die Person daneben: sein Zeichen groß im Licht der
+/// Akte (Orte im Streifzug, Züge in „Dein Moment“). Ohne [onTap] liegt sie im Dunkel; [gesperrt]
+/// nennt dann den Grund.
+class ZeichenKachel extends StatefulWidget {
+  const ZeichenKachel({
+    super.key,
+    required this.name,
+    this.unter,
+    required this.icon,
+    required this.breite,
+    this.verhaeltnis = 1.36,
+    this.gewaehlt = false,
+    this.gesperrt,
+    this.liegend = false,
+    this.onTap,
+  });
+
+  final String name;
+  final String? unter;
+  final IconData icon;
+  final double breite;
+
+  /// Höhe zu Breite bei normaler Schrift.
+  final double verhaeltnis;
+  final bool gewaehlt;
+  final String? gesperrt;
+
+  /// Zeichen und Name nebeneinander, für eine Kachel je Zeile.
+  final bool liegend;
+  final VoidCallback? onTap;
+
+  @override
+  State<ZeichenKachel> createState() => _ZeichenKachelState();
+}
+
+class _ZeichenKachelState extends State<ZeichenKachel> {
+  bool _nah = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = widget;
+    final f = context.farben;
+    final frei = w.onTap != null;
+    final hell = w.gewaehlt || (_nah && frei);
+    final skala = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0);
+    final symbol = Icon(
+      w.icon,
+      size: 52,
+      color: w.gewaehlt ? f.papier : f.akzentHell,
+      shadows: [Shadow(color: (w.gewaehlt ? f.signal : f.akzent).withValues(alpha: 0.8), blurRadius: 24)],
+    );
+    final worte = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MGanzeWorte(w.name, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18, height: 1.05)),
+        if (w.gesperrt ?? w.unter case final u? when u.isNotEmpty)
+          Text(u, maxLines: w.liegend ? null : 2, overflow: w.liegend ? null : TextOverflow.ellipsis, style: MPapierSchrift.leise.copyWith(fontSize: 14, height: 1.2)),
+      ],
+    );
+    return Semantics(
+      button: true,
+      selected: w.gewaehlt ? true : null,
+      enabled: frei,
+      child: AnimatedOpacity(
+        duration: MBewegung.schnell(context),
+        opacity: frei ? 1 : 0.5,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: w.onTap,
+            onHover: (an) => setState(() => _nah = an),
+            onFocusChange: (an) => setState(() => _nah = an),
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: Colors.transparent,
+            hoverColor: Colors.transparent,
+            focusColor: Colors.transparent,
+            child: AnimatedContainer(
+              duration: MBewegung.schnell(context),
+              width: w.breite,
+              height: w.liegend ? null : w.breite * w.verhaeltnis + 70 * (skala - 1),
+              constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+              padding: EdgeInsets.fromLTRB(11, w.liegend ? 10 : 12, 9, 10),
+              foregroundDecoration: BoxDecoration(
+                border: Border.all(color: w.gewaehlt ? f.signal : (hell ? f.papier : Colors.white.withValues(alpha: 0.14)), width: w.gewaehlt ? 4 : (hell ? 2 : 1)),
+              ),
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment(w.liegend ? -0.8 : 0, w.liegend ? 0 : -0.45),
+                  radius: w.liegend ? 1.6 : 0.95,
+                  colors: [Color.lerp(f.flaecheHoch, w.gewaehlt ? f.signal : f.akzent, w.gewaehlt ? 0.72 : 0.34)!, f.flaeche, f.grund],
+                ),
+                boxShadow: [if (w.gewaehlt) BoxShadow(color: f.signal.withValues(alpha: 0.45), blurRadius: 26)],
+              ),
+              child: w.liegend
+                  ? Row(
+                      children: [
+                        SizedBox(width: 46, height: 46, child: FittedBox(child: symbol)),
+                        const SizedBox(width: MMass.s12),
+                        Expanded(child: worte),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: FittedBox(fit: BoxFit.scaleDown, child: symbol),
+                        ),
+                        const SizedBox(height: MMass.s8),
+                        worte,
+                      ],
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

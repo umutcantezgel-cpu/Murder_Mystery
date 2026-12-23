@@ -4510,6 +4510,22 @@
   "@streifzug_rundenstart_unter": {
     "description": "Streifzug (M7b): Zeile unter „Rundenstart“"
   },
+  "streifzug_abschnitt_treffen": "Wen triffst du?",
+  "@streifzug_abschnitt_treffen": {
+    "description": "Überschrift über den Treffen der Runde im Streifzug."
+  },
+  "streifzug_abschnitt_orte": "Was siehst du dir an?",
+  "@streifzug_abschnitt_orte": {
+    "description": "Überschrift über den Orten zum Erkunden im Streifzug."
+  },
+  "streifzug_uhr_start": "Rundenuhr starten",
+  "@streifzug_uhr_start": {
+    "description": "Vorlesetext des Knopfs, der die Rundenuhr im Streifzug startet."
+  },
+  "streifzug_uhr_titel": "Rundenuhr",
+  "@streifzug_uhr_titel": {
+    "description": "Titel der Seite mit der großen Rundenuhr im Streifzug."
+  },
   "streifzug_impuls_titel": "Am Tisch jetzt",
   "@streifzug_impuls_titel": {
     "description": "Streifzug (M7b): Impulskarte bei einer Befragung: worüber die Figur am Tisch spricht"

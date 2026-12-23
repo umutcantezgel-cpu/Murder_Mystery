@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show RenderProxyBox;
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 
@@ -14,6 +13,7 @@ import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
 import '../karte_session.dart';
 import '../karten_figur.dart';
+import '../karten_teile.dart';
 import '../ersthinweis.dart';
 import '../gespraechsbuehne.dart';
 import '../klasse_wirkung.dart';
@@ -62,8 +62,6 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
 
   /// Breite der Papiere am linken Rand auf dem PC, samt Rand.
   static const _dock = 440.0;
-
-  /// Gemessene Höhe des Gesprächsprotokolls (Randgespräch), für die Kamera.
 
   /// Eingesetzte Gründlich-Karte der Entscheidung, die gerade bestätigt wird.
   String? _gruendlichKarte;
@@ -174,8 +172,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
               )),
               // Der Auftrag steht wie ein Untertitel auf der Nacht der Akte: links am PC, sonst oben.
               if (s.gespraech == null && !szene) breit
-                  ? Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 220, child: const _Nacht(von: Alignment.centerLeft, bis: Alignment.centerRight))
-                  : Positioned(left: 0, right: 0, top: 0, height: rand.top + _kopfHoehe + 56, child: const _Nacht(von: Alignment.topCenter, bis: Alignment.bottomCenter)),
+                  ? Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 220, child: const KartenNacht(von: Alignment.centerLeft, bis: Alignment.centerRight))
+                  : Positioned(left: 0, right: 0, top: 0, height: rand.top + _kopfHoehe + 56, child: const KartenNacht(von: Alignment.topCenter, bis: Alignment.bottomCenter)),
               if (s.gespraech == null && !szene) Positioned(
                 left: breit ? 20 : 0,
                 right: breit ? null : 0,
@@ -188,7 +186,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                       // Auch bei 200-%-Schrift bleibt eine sichtbare Kartenbühne.
                       child: ConstrainedBox(
                         constraints: BoxConstraints(maxHeight: box.maxHeight * (breit ? 0.7 : (_hinweisDa ? 0.68 : 0.44))),
-                        child: _Misst(
+                        child: Misst(
                           onSize: (g) {
                             if (mounted && (g.height - _kopfHoehe).abs() > 0.5) setState(() => _kopfHoehe = g.height);
                           },
@@ -220,11 +218,11 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   s.starteAbstecher(ort.id, karte: karte);
                 },
               ), onZurueck: () => setState(() => _abstecher = null)),
-              if (aktion && !breit) Positioned(left: 0, right: 0, bottom: 0, height: rand.bottom + _leisteHoehe + 72, child: const _Nacht(von: Alignment.bottomCenter, bis: Alignment.topCenter)),
+              if (aktion && !breit) Positioned(left: 0, right: 0, bottom: 0, height: rand.bottom + _leisteHoehe + 72, child: const KartenNacht(von: Alignment.bottomCenter, bis: Alignment.topCenter)),
               if (aktion) Positioned(
                 left: breit ? 32 : 20, right: breit ? null : 20, bottom: breit ? 28 : 16,
                 width: breit ? _dock - 12 : null,
-                child: SafeArea(top: false, child: _Misst(
+                child: SafeArea(top: false, child: Misst(
                   onSize: (g) {
                     if (mounted && (g.height - _leisteHoehe).abs() > 0.5) setState(() => _leisteHoehe = g.height);
                   },
@@ -234,14 +232,17 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   ),
                 )),
               ),
-              if (zug?.phase == RundenZugPhase.wurf) _szeneDarueber('wurf', WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s), dunkel: 0.6),
-              if (zug?.phase == RundenZugPhase.tischruf) _szeneDarueber('tischruf', TischrufTafel(sitzung: s), dunkel: 0.6),
-              if (fund != null) _szeneDarueber('fund', FundKarte(sitzung: s, ziel: fund.ziel, funde: fund.funde, onGelesen: s.fundGelesen, wurf: zug?.wurf), dunkel: fund.ziel.person == null ? 0.12 : 0.45),
-              if (zug?.istAbstecher == true && zug?.phase == RundenZugPhase.fund)
-                _szeneDarueber('abstecher-fund', AbstecherFundKarte(sitzung: s, ort: s.abstecherLaufend!, text: zug!.nebenfund ?? '', onGelesen: s.fundGelesen, wurf: zug.wurf)),
-              if (zug?.istAuftakt == true && zug?.phase == RundenZugPhase.fund) _szeneDarueber('auftakt-fund', ProbewurfSzene(sitzung: s, wurf: zug!.wurf!, onWeiter: s.fundGelesen), dunkel: 0.6),
-              // Online führt vielleicht ein anderes Gerät weiter: Fertig ist die Runde trotzdem.
-              if (s.abschnittFertig && e == null && fund == null && vorschlag == null && _abstecher == null) _szeneDarueber('fertig', _fertig()),
+              // Solange der Vorleser die Folgen liest, wartet alles andere.
+              if (!s.folgenOffen) ...[
+                if (zug?.phase == RundenZugPhase.wurf) _szeneDarueber('wurf', WuerfelTafel(key: ValueKey(zug!.aktion), sitzung: s), dunkel: 0.6),
+                if (zug?.phase == RundenZugPhase.tischruf) _szeneDarueber('tischruf', TischrufTafel(sitzung: s), dunkel: 0.6),
+                if (fund != null) _szeneDarueber('fund', FundKarte(sitzung: s, ziel: fund.ziel, funde: fund.funde, onGelesen: s.fundGelesen, wurf: zug?.wurf), dunkel: fund.ziel.person == null ? 0.12 : 0.45),
+                if (zug?.istAbstecher == true && zug?.phase == RundenZugPhase.fund)
+                  _szeneDarueber('abstecher-fund', AbstecherFundKarte(sitzung: s, ort: s.abstecherLaufend!, text: zug!.nebenfund ?? '', onGelesen: s.fundGelesen, wurf: zug.wurf)),
+                if (zug?.istAuftakt == true && zug?.phase == RundenZugPhase.fund) _szeneDarueber('auftakt-fund', ProbewurfSzene(sitzung: s, wurf: zug!.wurf!, onWeiter: s.fundGelesen), dunkel: 0.6),
+                // Online führt vielleicht ein anderes Gerät weiter: Fertig ist die Runde trotzdem.
+                if (s.abschnittFertig && e == null && fund == null && vorschlag == null && _abstecher == null) _szeneDarueber('fertig', _fertig()),
+              ],
               // „Dein Moment“ (Finale §3.1): Zu Beginn der Ermittlung liest der Vorleser die Folgen.
               if (s.folgenOffen) _szeneDarueber('folgen', FolgenTafel(sitzung: s), dunkel: 0.5),
             ],
@@ -280,7 +281,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
       Text(s.ui(beschreibung), style: t.text.copyWith(color: context.farben.akzentHell)),
       const SizedBox(height: MMass.s12),
       // Eigene Ebene: Nur der Strich malt in jedem Bild neu.
-      RepaintBoundary(child: _Wegstrich(fortschritt: fortschritt, gestoert: fehler)),
+      RepaintBoundary(child: Wegstrich(fortschritt: fortschritt, gestoert: fehler)),
       const SizedBox(height: MMass.s12),
       MKnopf(text: s.ui('ui.zug.kurz'), art: MKnopfArt.zweit, onPressed: fehler ? null : _session.aktionAbkuerzen),
     ]);
@@ -300,8 +301,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
     // Auf dem Handy stehen Liste und Notizbuch als Symbole neben der Nummer: Die Szene behält den Platz.
     final symbole = [
       if (!breit && entscheidung) ...[
-        _Kopfsymbol(text: s.ui('ui.karte.liste'), icon: Icons.list_rounded, onPressed: () => _liste(e)),
-        _Kopfsymbol(text: s.ui('ui.karte.notizbuch'), icon: Icons.menu_book_rounded, onPressed: _notizbuch),
+        KartenSymbol(text: s.ui('ui.karte.liste'), icon: Icons.list_rounded, onPressed: () => _liste(e)),
+        KartenSymbol(text: s.ui('ui.karte.notizbuch'), icon: Icons.menu_book_rounded, onPressed: _notizbuch),
       ],
     ];
     return Column(
@@ -341,10 +342,10 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
           spacing: MMass.s16,
           runSpacing: 2,
           children: [
-            _Stand(icon: Icons.schedule_rounded, text: s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit})),
+            KartenStand(icon: Icons.schedule_rounded, text: s.ui('ui.allgemein.uhrzeit', {'uhrzeit': s.rundenUhrzeit})),
             if (s.mitWuerfel) ...[
-              _Stand(icon: Icons.hourglass_bottom_rounded, text: s.ui('ui.zug.nachtzeit', {'min': '${s.restMinuten}'})),
-              _Stand(icon: Icons.toll_rounded, text: s.ui('ui.zug.marken', {'zahl': '${s.marken}'})),
+              KartenStand(icon: Icons.hourglass_bottom_rounded, text: s.ui('ui.zug.nachtzeit', {'min': '${s.restMinuten}'})),
+              KartenStand(icon: Icons.toll_rounded, text: s.ui('ui.zug.marken', {'zahl': '${s.marken}'})),
             ],
           ],
         ),
@@ -358,8 +359,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
             spacing: MMass.s8,
             runSpacing: MMass.s8,
             children: [
-              _Kopfknopf(text: s.ui('ui.karte.liste'), taste: 'L', pad: 'X', icon: Icons.list_rounded, onPressed: () => _liste(e)),
-              _Kopfknopf(text: s.ui('ui.karte.notizbuch'), taste: 'N', pad: 'Y', icon: Icons.menu_book_rounded, onPressed: _notizbuch),
+              KartenKnopf(text: s.ui('ui.karte.liste'), taste: 'L', pad: 'X', icon: Icons.list_rounded, onPressed: () => _liste(e)),
+              KartenKnopf(text: s.ui('ui.karte.notizbuch'), taste: 'N', pad: 'Y', icon: Icons.menu_book_rounded, onPressed: _notizbuch),
             ],
           ),
         ],
@@ -451,28 +452,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
         ],
       ];
 
-  /// Eine Filmszene über der Karte. [dunkel] legt die Farbe der Akte über den Ort: viel,
-  /// wo Würfel oder eine Person im Bild stehen, wenig, wo der Ort selbst das Bild ist.
-  Widget _szeneDarueber(String name, Widget kind, {VoidCallback? onZurueck, double dunkel = 0.18}) => Positioned.fill(
-        // Jede Szene nimmt den Fokus für sich, auch wenn sie die vorige ohne Pause ablöst.
-        key: ValueKey('fenster-$name'),
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(end: dunkel),
-          duration: MBewegung.schnell(context) * 2,
-          builder: (context, wert, kind) => DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: RadialGradient(
-                center: const Alignment(0, -0.3),
-                radius: 1.1,
-                colors: [context.farben.grund.withValues(alpha: wert), context.farben.grund.withValues(alpha: (wert + 0.45).clamp(0, 0.94))],
-              ),
-            ),
-            child: kind,
-          ),
-          // Tipps neben den Knöpfen gehen nicht auf die Karte dahinter.
-          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () {}, excludeFromSemantics: true, child: MFokusFang(onZurueck: onZurueck, child: kind)),
-        ),
-      );
+  Widget _szeneDarueber(String name, Widget kind, {VoidCallback? onZurueck, double dunkel = 0.18}) =>
+      SzeneUeberKarte(key: ValueKey('fenster-$name'), onZurueck: onZurueck, dunkel: dunkel, child: kind);
 
   /// Rückfrage vor der endgültigen Wahl: wer oder wo, die Handlung groß,
   /// „gründlich“ als Haken und die Gründlich-Karten der Hand.
@@ -589,7 +570,7 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 for (final o in optionen)
                   Padding(
                     padding: const EdgeInsets.only(bottom: MMass.s8),
-                    child: _Wahlzeile(
+                    child: Wahlzeile(
                       text: o.text,
                       look: switch (s.karte.ziele[o.id]?.person) { final p? => s.figurAussehen(p), null => null },
                       farbe: switch (s.karte.ziele[o.id]?.person) { final p? => s.figurFarbe(p), null => null },
@@ -609,249 +590,4 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
       );
 
   Future<void> _notizbuch() => zeigeNotizbuch(context, s);
-}
-
-/// Verlauf in die Farbe der Akte, auf dem der Auftrag und der Weg stehen.
-class _Nacht extends StatelessWidget {
-  const _Nacht({required this.von, required this.bis});
-
-  final Alignment von, bis;
-
-  @override
-  Widget build(BuildContext context) {
-    final g = context.farben.grund;
-    return IgnorePointer(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(begin: von, end: bis, colors: [g.withValues(alpha: 0.94), g.withValues(alpha: 0.82), g.withValues(alpha: 0)], stops: const [0, 0.58, 1]),
-        ),
-      ),
-    );
-  }
-}
-
-/// Ein Wert des Abends mit seinem Zeichen: Uhrzeit, Nachtminuten, Marken.
-class _Stand extends StatelessWidget {
-  const _Stand({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 17, color: context.farben.akzent),
-          const SizedBox(width: 5),
-          Flexible(child: Text(text, style: context.schrift.maschine.copyWith(fontSize: 15))),
-        ],
-      );
-}
-
-/// Eine Möglichkeit der Liste: links das Gesicht oder eine Lupe, daneben die Handlung.
-class _Wahlzeile extends StatefulWidget {
-  const _Wahlzeile({required this.text, required this.look, required this.farbe, required this.abzeichen, required this.onTap});
-
-  final String text;
-  final LookDef? look;
-  final Color? farbe;
-  final Widget? abzeichen;
-  final VoidCallback onTap;
-
-  @override
-  State<_Wahlzeile> createState() => _WahlzeileState();
-}
-
-class _WahlzeileState extends State<_Wahlzeile> {
-  bool _nah = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = context.farben;
-    return Semantics(
-      container: true,
-      button: true,
-      label: widget.text,
-      onTap: widget.onTap,
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: widget.onTap,
-          excludeFromSemantics: true,
-          onHover: (an) => setState(() => _nah = an),
-          onFocusChange: (an) => setState(() => _nah = an),
-          splashFactory: NoSplash.splashFactory,
-          hoverColor: Colors.transparent,
-          focusColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          child: AnimatedContainer(
-            duration: MBewegung.schnell(context),
-            constraints: const BoxConstraints(minHeight: 68),
-            clipBehavior: Clip.antiAlias,
-            decoration: ShapeDecoration(
-              color: _nah ? f.signal : f.flaecheHoch.withValues(alpha: 0.9),
-              shape: MSchraege(schraege: 18, side: BorderSide(color: _nah ? f.signal : Colors.white.withValues(alpha: 0.22))),
-            ),
-            child: Row(
-              children: [
-                ExcludeSemantics(
-                  child: SizedBox(
-                    width: 72,
-                    height: 68,
-                    child: widget.look == null
-                        ? Icon(Icons.search_rounded, size: 30, color: _nah ? f.signalAuf : f.akzent)
-                        : ClipRect(
-                            child: OverflowBox(
-                              minHeight: 0,
-                              minWidth: 0,
-                              maxHeight: 96,
-                              maxWidth: 96,
-                              alignment: Alignment.topCenter,
-                              child: MPortrait(look: widget.look!, groesse: 88, akzent: widget.farbe),
-                            ),
-                          ),
-                  ),
-                ),
-                const SizedBox(width: MMass.s8),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 8, 28, 9),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(widget.text, style: context.schrift.text.copyWith(fontSize: 18, height: 1.25, color: _nah ? f.signalAuf : f.papier)),
-                        if (widget.abzeichen case final a?) Padding(padding: const EdgeInsets.only(top: 4), child: a),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Kleiner Knopf am Ermittlungsauftrag, schmaler als ein [MKnopf], damit über der Szene Platz
-/// bleibt. Die Tippfläche bleibt mindestens 48 Pixel hoch.
-class _Kopfknopf extends StatelessWidget {
-  const _Kopfknopf({required this.text, required this.taste, required this.pad, required this.icon, required this.onPressed});
-
-  final String text;
-
-  /// Taste mit derselben Wirkung; steht auf dem PC im Knopf.
-  final String taste;
-
-  /// Dasselbe am Controller.
-  final String pad;
-  final IconData icon;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-        onPressed: onPressed,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: MRoh.papier,
-          backgroundColor: context.farben.flaeche.withValues(alpha: 0.86),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.28)),
-          shape: const MSchraege(schraege: 11),
-          padding: const EdgeInsets.fromLTRB(14, 12, 22, 12),
-          visualDensity: VisualDensity.compact,
-          tapTargetSize: MaterialTapTargetSize.padded,
-          textStyle: MRohSchrift.schreibmaschine.copyWith(fontSize: 16),
-        ),
-        icon: Icon(icon, size: 17),
-        label: Rechner.aktiv
-            ? Row(mainAxisSize: MainAxisSize.min, children: [Text(text), const SizedBox(width: 8), MTaste(taste, pad: pad, hell: true)])
-            : Text(text),
-      );
-}
-
-/// [_Kopfknopf] ohne Text für kleine Bildschirme; der Text bleibt als Hinweis und für Bildschirmleser.
-class _Kopfsymbol extends StatelessWidget {
-  const _Kopfsymbol({required this.text, required this.icon, required this.onPressed});
-
-  final String text;
-  final IconData icon;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-        tooltip: text,
-        onPressed: onPressed,
-        padding: EdgeInsets.zero,
-        constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-        icon: Icon(icon, size: 25, color: MRoh.papier),
-      );
-}
-
-/// Fortschritt des Wegs: ein schräger Balken, der sich im Signalton füllt.
-/// Für den Bildschirmleser ein Prozentwert.
-class _Wegstrich extends StatelessWidget {
-  const _Wegstrich({required this.fortschritt, required this.gestoert});
-
-  final double fortschritt;
-  final bool gestoert;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-        value: '${(fortschritt.clamp(0.0, 1.0) * 100).round()}%',
-        child: SizedBox(height: 10, child: CustomPaint(painter: _WegMaler(fortschritt.clamp(0.0, 1.0), gestoert ? context.farben.papierLeise : context.farben.signal))),
-      );
-}
-
-class _WegMaler extends CustomPainter {
-  _WegMaler(this.wert, this.farbe);
-
-  final double wert;
-  final Color farbe;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    Path balken(double breite) => Path()
-      ..moveTo(size.height * 0.8, 0)
-      ..lineTo(breite, 0)
-      ..lineTo(breite - size.height * 0.8, size.height)
-      ..lineTo(0, size.height)
-      ..close();
-    canvas.drawPath(balken(size.width), Paint()..color = Colors.white.withValues(alpha: 0.18));
-    if (wert > 0) canvas.drawPath(balken(size.height * 1.6 + (size.width - size.height * 1.6) * wert), Paint()..color = farbe);
-  }
-
-  @override
-  bool shouldRepaint(covariant _WegMaler alt) => alt.wert != wert || alt.farbe != farbe;
-}
-
-/// Meldet die Größe des Kindes nach jedem Layout, damit die Kamera den
-/// Ausschnitt in den freien Rest des Bildes legen kann.
-class _Misst extends SingleChildRenderObjectWidget {
-  const _Misst({required this.onSize, required Widget super.child});
-
-  final ValueChanged<Size> onSize;
-
-  @override
-  RenderObject createRenderObject(BuildContext context) => _RenderMisst(onSize);
-
-  @override
-  void updateRenderObject(BuildContext context, _RenderMisst renderObject) => renderObject.onSize = onSize;
-}
-
-class _RenderMisst extends RenderProxyBox {
-  _RenderMisst(this.onSize);
-
-  ValueChanged<Size> onSize;
-  Size? _gemeldet;
-
-  @override
-  void performLayout() {
-    super.performLayout();
-    if (_gemeldet == size) return;
-    final g = _gemeldet = size;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (attached) onSize(g);
-    });
-  }
 }

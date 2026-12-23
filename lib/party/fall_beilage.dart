@@ -66,7 +66,7 @@ class _Verlauf extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context);
+    final l = oberflaeche;
     final f = MFarben.von(context);
     final stationen = this.stationen(l);
     final jetzt = _jetzt;

@@ -9121,6 +9121,30 @@ abstract class L {
   /// **'Erzähler und Uhr'**
   String get streifzug_rundenstart_unter;
 
+  /// Überschrift über den Treffen der Runde im Streifzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen triffst du?'**
+  String get streifzug_abschnitt_treffen;
+
+  /// Überschrift über den Orten zum Erkunden im Streifzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Was siehst du dir an?'**
+  String get streifzug_abschnitt_orte;
+
+  /// Vorlesetext des Knopfs, der die Rundenuhr im Streifzug startet.
+  ///
+  /// In de, this message translates to:
+  /// **'Rundenuhr starten'**
+  String get streifzug_uhr_start;
+
+  /// Titel der Seite mit der großen Rundenuhr im Streifzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Rundenuhr'**
+  String get streifzug_uhr_titel;
+
   /// Streifzug (M7b): Impulskarte bei einer Befragung: worüber die Figur am Tisch spricht
   ///
   /// In de, this message translates to:

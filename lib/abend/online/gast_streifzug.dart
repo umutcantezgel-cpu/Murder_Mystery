@@ -174,7 +174,13 @@ class GastStreifzug implements StreifzugAbend {
   String? get detektivGeschlecht => c.detektivGeschlecht;
 
   @override
-  Widget? rundenstart(BuildContext context) => null;
+  Widget? rundenstart(BuildContext context, VoidCallback los) => null;
+
+  @override
+  VoidCallback? get uhrStarten => null;
+
+  @override
+  bool get uhrNachStart => false;
 }
 
 /// Statuskarte der übrigen Gäste im Streifzug (R17): Der Detektiv streift

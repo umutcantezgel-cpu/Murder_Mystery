@@ -6,7 +6,7 @@ import 'package:mordakte_core/runden.dart';
 import '../../karten/widgets/karten_ansicht.dart';
 import '../../karten/widgets/karten_hand.dart';
 import '../../klang/klang.dart';
-import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart' show MGanzwortText;
 import '../../stil/stil.dart';
 import '../aufloesungsblatt.dart' show Urteilsbalken;
@@ -71,7 +71,7 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
         if (darf)
           MKnopf(text: s.ui('ui.zug.werfen'), gross: true, onPressed: wirf)
         else
-          Text(L.of(context).online_wuerfelt(s.wuerfelPate), key: const ValueKey('wuerfelt-gerade'), style: t.ueberschrift),
+          Text(oberflaeche.online_wuerfelt(s.wuerfelPate), key: const ValueKey('wuerfelt-gerade'), style: t.ueberschrift),
       ],
       text: Column(
         mainAxisSize: MainAxisSize.min,

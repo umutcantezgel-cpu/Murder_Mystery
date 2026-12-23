@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../gespraechsbuehne.dart';
 import '../party_stil.dart';
@@ -44,7 +45,7 @@ class _GespraechsSzeneState extends State<GespraechsSzene> {
   Widget build(BuildContext context) {
     final lauf = s.gespraech;
     if (lauf == null) return const SizedBox.shrink();
-    final l = L.of(context);
+    final l = oberflaeche;
     final id = lauf.gespraech.figur;
     final figur = s.kanon.figur(id) ?? const <String, Object?>{};
     final schritt = lauf.verlauf.length;

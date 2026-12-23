@@ -201,23 +201,7 @@ class _RundeBildschirmState extends State<RundeBildschirm> {
   }
 
   /// Der verdeckte Spickzettel der laufenden Runde; nach einer Frage steht die Befragung oben.
-  Widget _spickzettel(String rolle) => MKulisse(
-    bild: 3,
-    offen: 0.3,
-    child: PartyRahmen(
-      marke: s.ui('ui.befragung.spickzettel'),
-      titel: s.figurName(rolle),
-      untertitel: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
-      aktionen: [PartyKnopf(text: s.ui('ui.verdeckt.schliessen'), onPressed: () => _zudecken(rolle))],
-      child: Personentafel(
-        look: s.figurAussehen(rolle),
-        farbe: s.figurFarbe(rolle),
-        name: s.spielerName(rolle),
-        dazu: s.figurTitel(rolle),
-        child: SpickzettelInhalt(sitzung: s, rolle: rolle, runde: s.runde, befragungZuerst: _befragt != null),
-      ),
-    ),
-  );
+  Widget _spickzettel(String rolle) => SpickzettelSeite(sitzung: s, rolle: rolle, runde: s.runde, befragungZuerst: _befragt != null, onZu: () => _zudecken(rolle));
 
   /// Zudecken; kam der Blick von einer Befragung, ist sie damit beantwortet.
   void _zudecken(String rolle) {

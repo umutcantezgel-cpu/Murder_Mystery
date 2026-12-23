@@ -100,6 +100,7 @@ class PartySzene extends StatelessWidget {
     this.kulisse = 1,
     this.offen = 0.9,
     this.figurenTippbar = false,
+    this.durchsichtig = false,
   });
 
   final Widget? bild;
@@ -116,11 +117,12 @@ class PartySzene extends StatelessWidget {
   final double offen;
   final bool figurenTippbar;
 
+  /// Die Szene liegt über einer Karte: Der Ort dort ist das Bild.
+  final bool durchsichtig;
+
   @override
-  Widget build(BuildContext context) => MKulisse(
-    bild: kulisse,
-    offen: offen,
-    child: MFilmszene(
+  Widget build(BuildContext context) {
+    final szene = MFilmszene(
       bild: bild,
       figuren: figuren,
       marke: marke,
@@ -131,8 +133,10 @@ class PartySzene extends StatelessWidget {
       onTippen: onTippen,
       textBreite: textBreite,
       figurenTippbar: figurenTippbar,
-    ),
-  );
+      durchsichtig: durchsichtig,
+    );
+    return durchsichtig ? szene : MKulisse(bild: kulisse, offen: offen, child: szene);
+  }
 }
 
 /// Überschrift eines Abschnitts mitten auf einer Seite, darunter leise der [hinweis].

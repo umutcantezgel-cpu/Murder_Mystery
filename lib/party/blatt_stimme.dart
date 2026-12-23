@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../klang/aufnahmen.dart';
 import '../klang/klang.dart';
-import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'stimme.dart';
 
@@ -73,7 +73,7 @@ class _BlattStimmeState extends State<BlattStimme> {
   @override
   Widget build(BuildContext context) {
     if (!_da) return const SizedBox.shrink();
-    final l = L.of(context);
+    final l = oberflaeche;
     return Align(
       alignment: Alignment.centerLeft,
       child: TextButton.icon(

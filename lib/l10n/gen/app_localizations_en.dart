@@ -5329,6 +5329,18 @@ class LEn extends L {
   String get streifzug_rundenstart_unter => 'Narrator and clock';
 
   @override
+  String get streifzug_abschnitt_treffen => 'Who will you meet?';
+
+  @override
+  String get streifzug_abschnitt_orte => 'What will you look at?';
+
+  @override
+  String get streifzug_uhr_start => 'Start the round clock';
+
+  @override
+  String get streifzug_uhr_titel => 'Round clock';
+
+  @override
   String get streifzug_impuls_titel => 'At the table now';
 
   @override
