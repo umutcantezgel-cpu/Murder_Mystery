@@ -37,7 +37,8 @@ enum Abzeichen {
   siegel(Icons.verified_rounded),
   siegelkranz(Icons.workspace_premium_rounded),
   kammer(Icons.inventory_2_rounded),
-  ablage(Icons.all_inbox_rounded);
+  ablage(Icons.all_inbox_rounded),
+  kreuzung(Icons.alt_route_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -64,6 +65,7 @@ enum Abzeichen {
         siegelkranz => l.abzeichen_siegelkranz,
         kammer => l.abzeichen_kammer,
         ablage => l.abzeichen_ablage,
+        kreuzung => l.abzeichen_kreuzung,
       };
 
   String text(L l) => switch (this) {
@@ -84,6 +86,7 @@ enum Abzeichen {
         siegelkranz => l.abzeichen_siegelkranz_text,
         kammer => l.abzeichen_kammer_text,
         ablage => l.abzeichen_ablage_text,
+        kreuzung => l.abzeichen_kreuzung_text,
       };
 }
 
@@ -120,6 +123,7 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.siegel => zahl(gesiegelt, 1),
         Abzeichen.siegelkranz => zahl(gesiegelt, 20),
         Abzeichen.kammer => zahl(Asservate.gefunden(m), 300),
+        Abzeichen.kreuzung => zahl(m.doppelteWege, 10),
         _ => tat(a),
       },
   };

@@ -7780,6 +7780,72 @@ class LEn extends L {
   }
 
   @override
+  String get wege_titel => 'Forks in the road';
+
+  @override
+  String get wege_leer =>
+      'Once you have solved a chapter, you can see your decisions here.';
+
+  @override
+  String wege_zahl(int da, int alle) {
+    return '$da of $alle paths taken';
+  }
+
+  @override
+  String get wege_deiner => 'Your path';
+
+  @override
+  String get wege_frueher => 'Taken before';
+
+  @override
+  String get wege_nie => 'Not taken';
+
+  @override
+  String get wege_abbiegen => 'Take this path';
+
+  @override
+  String get wege_nachlesen => 'Read what happened next';
+
+  @override
+  String get wege_wirkt => 'This will come up again.';
+
+  @override
+  String wege_kam_wieder(String kapitel) {
+    return 'Came up again in chapter $kapitel.';
+  }
+
+  @override
+  String get wege_dunkel =>
+      'There is another fork here. Your path has not led past it yet.';
+
+  @override
+  String get wege_du => 'You';
+
+  @override
+  String get wege_frage => 'Turn off here this time?';
+
+  @override
+  String get wege_frage_text =>
+      'The chapter carries on from this decision. You keep your stars, your seal and your finds. For the rest of the story, what you decide now is what counts.';
+
+  @override
+  String get wege_frage_angefangen =>
+      'You are in the middle of playing this chapter again. That run will be lost.';
+
+  @override
+  String get wege_ja => 'Turn off here';
+
+  @override
+  String get wege_knopf => 'Your paths';
+
+  @override
+  String get abzeichen_kreuzung => 'Both roads';
+
+  @override
+  String get abzeichen_kreuzung_text =>
+      'Take more than one path at ten forks in the road.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }

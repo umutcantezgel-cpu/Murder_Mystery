@@ -14,6 +14,7 @@ import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../geschichte/abzeichen.dart';
 import '../geschichte/kartei.dart';
+import '../geschichte/wege.dart';
 import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
@@ -167,7 +168,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final j = _meta.ermittlungsStand(_platz);
     return _runde == null || (j?['runde'] as Map?)?['lauf'] == _lauf!.lauf ? j : null;
   }();
-  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _meta.merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
+
+  /// Beim zweiten Mal zählt nicht mehr, wie man sich in diesem Kapitel damals entschieden hat.
+  Set<String> get _merker => _meta.ermittlungFertig(_k.id) == null ? _meta.merker : _meta.merker.difference(_k.wahlMerker);
+  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
   late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, onZiel: _ziel, onDing: (e) {
     if (_fenster == null && _szene == null) _zeige(e);
   });
@@ -423,7 +427,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           look: look,
           onWahl: (o) {
             _schliesse();
-            _zeige(_stand.waehle(e, o));
+            _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt);
           },
         );
       }
@@ -468,12 +472,18 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final vorher = verlieheneAbzeichen(_meta, widget.geladen.alle);
     final (da, alle) = _stand.amRand;
     _fertig = true;
+    // Wer als Gast mitspielt und das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
+    final gast = _runde != null && !_runde!.gastgeber && schonGeloest;
+    final genommen = {for (final m in _stand.merkmale) if (m.startsWith('wahl:')) m.substring(5)};
+    final frueher = Wege.gegangen(_k, _meta);
     _meta.schliesseErmittlung(
       _k.id,
       sterne: _stand.sterne,
       minuten: (_stand.sekunden / 60).round(),
-      // Wer das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
-      merker: _runde != null && !_runde!.gastgeber && schonGeloest ? const {} : _stand.neueMerker,
+      merker: gast ? const {} : _stand.neueMerker,
+      verworfen: gast ? const {} : _k.wahlMerker.difference(_stand.neueMerker),
+      verlauf: gast ? null : _stand.verlauf,
+      wege: {...frueher, ...genommen},
       mitgenommen: [for (final f in _stand.bleibende) f.id],
       protokoll: Kartei.mitschrift(_k, _stand.weiss),
     );

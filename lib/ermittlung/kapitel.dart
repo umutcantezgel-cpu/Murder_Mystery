@@ -432,6 +432,12 @@ class Kapitel {
   /// Das Kapitel ist zu Ende, sobald das gilt (Vorgabe: der Bericht stimmt).
   final List<String> ende;
 
+  /// Ereignisse, an denen man sich entscheiden muss.
+  late final List<Ereignis> wahlen = [for (final e in ereignisse) if (e.wahl != null) e];
+
+  /// Merker über alle Akten, die nur an einer Entscheidung hängen.
+  late final Set<String> wahlMerker = {for (final e in wahlen) for (final o in e.wahl!.optionen) for (final g in o.gibt) if (g.startsWith('g_')) g};
+
   late final Map<String, Fakt> faktVon = {for (final f in fakten) f.id: f};
   late final Map<String, Raetsel> raetselVon = {for (final r in raetsel) r.id: r};
   late final Map<String, List<Gespraech>> gespraecheMit = {

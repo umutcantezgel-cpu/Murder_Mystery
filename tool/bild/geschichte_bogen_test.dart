@@ -34,6 +34,7 @@ import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
 import 'package:mordakte/geschichte/postkarte.dart';
+import 'package:mordakte/geschichte/wege.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
@@ -420,6 +421,28 @@ void main() {
         }
         await t.pump(const Duration(seconds: 1));
       }
+
+      // Weggabelungen: zwei Kapitel mit Mitschrift, eines aus der Zeit davor.
+      const wege = ['blue_palm_01', 'blue_palm_02', 'blue_palm_03'];
+      await t.runAsync(() async {
+        for (final id in wege) {
+          final g = await v.lade(id, mitgenommen: const {});
+          final s = ErmittlungsStand(g.kapitel, mitgebracht: g.mitgebracht);
+          spiele(s);
+          meta.schliesseErmittlung(id, sterne: 3, minuten: 60, merker: s.neueMerker, verlauf: id.endsWith('3') ? null : s.verlauf,
+              wege: {for (final m in s.merkmale) if (m.startsWith('wahl:')) m.substring(5), if (id.endsWith('2')) for (final e in g.kapitel.wahlen.take(1)) '${e.id}=${e.wahl!.optionen.last.id}'});
+        }
+        await Wege.laden(meta, wege);
+      });
+      Finder zettel() => find.byWidgetPredicate((w) => w is Icon && w.icon == Icons.expand_more_rounded);
+      await bild('wege', (_) => const WegeSeite(reihe: 'blue_palm'), vorher: () async {
+        await bis(zettel());
+        await t.ensureVisible(zettel().first);
+        await t.tap(zettel().first);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 800));
+      });
+      await bild('wege_ziel', (_) => const WegeSeite(kapitel: 'blue_palm_02'), vorher: () => bis(zettel()));
 
       final bestand = Asservate.bestand(v);
       meta.schliesseErmittlung('schlosskeller_01', sterne: 2, minuten: 50, mitgenommen: [for (final k in bestand.keys) if (meta.ermittlungFertig(k) != null || k == 'schlosskeller_01') for (final (i, x) in bestand[k]!.indexed) if (i % 5 != 3) x]);

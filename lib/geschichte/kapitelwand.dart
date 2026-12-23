@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../app/router.dart';
 import '../ermittlung/bausteine.dart' show ZuKnopf;
 import '../ermittlung/rueckblick.dart' show zeigeRueckblick;
 import '../ermittlung/siegel.dart' show Goldsiegel;
@@ -446,23 +448,21 @@ class _InDerHand extends StatelessWidget {
                         onLos();
                       },
                     ),
-                    if (bild.sterne != null) ...[
-                      const SizedBox(height: MMass.s12),
-                      MKnopf(
-                        text: l.ermittlung_rueck,
-                        icon: Icons.theaters_rounded,
-                        art: MKnopfArt.zweit,
-                        breit: true,
-                        onPressed: () => zeigeRueckblick(Navigator.of(context), bild.id),
-                      ),
-                      const SizedBox(height: MMass.s12),
-                      MKnopf(
-                        text: l.postkarte_teilen,
-                        icon: Icons.ios_share_rounded,
-                        art: MKnopfArt.zweit,
-                        breit: true,
-                        onPressed: () => zeigePostkarte(context, id: bild.id, nr: bild.nr, titel: bild.titel, sterne: bild.sterne!, siegel: bild.siegel),
-                      ),
+                    if (bild.sterne case final sterne?) ...[
+                      const SizedBox(height: MMass.s16),
+                      _Werkzeugleiste([
+                        (l.ermittlung_rueck, Icons.theaters_rounded, () => zeigeRueckblick(Navigator.of(context), bild.id)),
+                        (
+                          l.wege_knopf,
+                          Icons.alt_route_rounded,
+                          () {
+                            final weg = GoRouter.of(context);
+                            zu();
+                            weg.go('${Routes.geschichteWege}?kapitel=${bild.id}');
+                          },
+                        ),
+                        (l.postkarte_teilen, Icons.ios_share_rounded, () => zeigePostkarte(context, id: bild.id, nr: bild.nr, titel: bild.titel, sterne: sterne, siegel: bild.siegel)),
+                      ]),
                     ],
                   ],
                 ),
@@ -471,6 +471,55 @@ class _InDerHand extends StatelessWidget {
           ),
           Positioned(top: MMass.s8, right: MMass.s8, child: ZuKnopf(onZu: zu)),
         ]),
+      ),
+    );
+  }
+}
+
+/// Was man mit einem gelösten Kapitel sonst noch tun kann: Zeichen über Wort, nebeneinander. Bei großer
+/// Schrift stehen die Knöpfe untereinander.
+class _Werkzeugleiste extends StatelessWidget {
+  const _Werkzeugleiste(this.knoepfe);
+  final List<(String, IconData, VoidCallback)> knoepfe;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (text, zeichen, tut) in knoepfe) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: MKnopf(text: text, icon: zeichen, art: MKnopfArt.zweit, breit: true, onPressed: tut)),
+        ],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, (text, zeichen, tut)) in knoepfe.indexed) ...[
+            if (i > 0) const SizedBox(width: MMass.s8),
+            Expanded(
+              child: Semantics(
+                button: true,
+                child: Material(
+                  color: f.flaecheHoch.withValues(alpha: 0.9),
+                  child: InkWell(
+                    onTap: tut,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
+                      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Icon(zeichen, color: f.akzentHell, size: 26),
+                        const SizedBox(height: 6),
+                        Text(text, textAlign: TextAlign.center, style: MSchrift.von(context).text.copyWith(fontSize: 14.5, height: 1.15, color: f.papier)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }

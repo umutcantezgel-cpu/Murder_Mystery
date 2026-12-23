@@ -152,9 +152,7 @@ class _Leinwand extends StatelessWidget {
                     _zurueck(context),
                     const Spacer(),
                     for (final (text, zeichen, wohin) in [
-                      (l.kartei_titel, Icons.contact_page_outlined, Routes.geschichteKartei),
-                      (l.asservate_titel, Icons.inventory_2_outlined, Routes.geschichteAsservate),
-                      (l.abzeichen_seite, Icons.military_tech_outlined, Routes.geschichteAbzeichen),
+                      ..._Faecher.alle(l),
                       (l.gemeinsam_titel, Icons.group_outlined, Routes.gemeinsam),
                     ])
                       // Im schmalen Fenster und bei großer Schrift genügt das Zeichen.
@@ -256,9 +254,6 @@ class _Handzettel extends StatelessWidget {
                     child: Row(children: [
                       _zurueck(context),
                       const Spacer(),
-                      IconButton(tooltip: l.kartei_titel, icon: Icon(Icons.contact_page_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteKartei)),
-                      IconButton(tooltip: l.asservate_titel, icon: Icon(Icons.inventory_2_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteAsservate)),
-                      IconButton(tooltip: l.abzeichen_seite, icon: Icon(Icons.military_tech_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteAbzeichen)),
                       MTonSchalter(an: l.ton_an, aus: l.ton_aus)]),
                   ),
                   Positioned(left: rand, right: rand, bottom: 0, child: _Titelblock(s, groesse: math.min(g.width * 0.135, 92), text: false)),
@@ -273,6 +268,7 @@ class _Handzettel extends StatelessWidget {
                 _Weiter(s, breit: true),
                 const SizedBox(height: MMass.s12),
                 MKnopf(text: l.gemeinsam_titel, art: MKnopfArt.zweit, breit: true, icon: Icons.group_outlined, onPressed: () => context.go(Routes.gemeinsam)),
+                if (s.fertig > 0) ...[const SizedBox(height: MMass.s12), const _Faecher()],
               ]),
             ),
             const SizedBox(height: MMass.s24),
@@ -649,4 +645,55 @@ class _Standbild extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// Was sich beim Ermitteln ansammelt, am Handy zwei Fächer nebeneinander. Vor dem ersten gelösten
+/// Kapitel sind alle leer, dann fehlen sie.
+class _Faecher extends StatelessWidget {
+  const _Faecher();
+
+  static List<(String, IconData, String)> alle(L l) => [
+        (l.kartei_titel, Icons.contact_page_outlined, Routes.geschichteKartei),
+        (l.wege_titel, Icons.alt_route_rounded, Routes.geschichteWege),
+        (l.asservate_titel, Icons.inventory_2_outlined, Routes.geschichteAsservate),
+        (l.abzeichen_seite, Icons.military_tech_outlined, Routes.geschichteAbzeichen),
+      ];
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final faecher = alle(L.of(context));
+    final spalten = MediaQuery.textScalerOf(context).scale(10) > 13 ? 1 : 2;
+    Widget fach((String, IconData, String) x) => Semantics(
+          button: true,
+          child: Material(
+            color: f.flaecheHoch.withValues(alpha: 0.72),
+            child: InkWell(
+              onTap: () => context.go(x.$3),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 52),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  child: Row(children: [
+                    Icon(x.$2, color: f.akzentHell, size: 22),
+                    const SizedBox(width: 10),
+                    Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(x.$1, style: MSchrift.von(context).text.copyWith(fontSize: 16, color: f.papier)))),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        );
+    return Column(
+      children: [
+        for (var i = 0; i < faecher.length; i += spalten)
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : MMass.s8),
+            child: Row(children: [
+              for (var j = i; j < i + spalten; j++) ...[if (j > i) const SizedBox(width: MMass.s8), Expanded(child: fach(faecher[j]))],
+            ]),
+          ),
+      ],
+    );
+  }
 }

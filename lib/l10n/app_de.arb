@@ -7266,6 +7266,64 @@
       }
     }
   },
+  "wege_titel": "Weggabelungen",
+  "@wege_titel": {
+    "description": "Seite mit allen Entscheidungen der Geschichte"
+  },
+  "wege_leer": "Sobald du ein Kapitel gelöst hast, siehst du hier, wie du dich entschieden hast.",
+  "wege_zahl": "{da} von {alle} Wegen gegangen",
+  "@wege_zahl": {
+    "placeholders": {
+      "da": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "wege_deiner": "Dein Weg",
+  "@wege_deiner": {
+    "description": "Steht an der Antwort, die gilt"
+  },
+  "wege_frueher": "Auch schon gegangen",
+  "@wege_frueher": {
+    "description": "Steht an einer Antwort aus einem früheren Durchgang"
+  },
+  "wege_nie": "Nicht gegangen",
+  "wege_abbiegen": "Diesen Weg gehen",
+  "@wege_abbiegen": {
+    "description": "Knopf: das Kapitel ab dieser Entscheidung neu spielen"
+  },
+  "wege_nachlesen": "Nachlesen, was dann geschah",
+  "wege_wirkt": "Das wirkt noch nach.",
+  "@wege_wirkt": {
+    "description": "Die Entscheidung kommt in einem späteren Kapitel wieder vor"
+  },
+  "wege_kam_wieder": "Wieder aufgetaucht in Kapitel {kapitel}.",
+  "@wege_kam_wieder": {
+    "description": "Eine oder mehrere Nummern",
+    "placeholders": {
+      "kapitel": {
+        "type": "String"
+      }
+    }
+  },
+  "wege_dunkel": "Hier liegt noch eine Weggabelung. Auf deinem Weg bist du nicht an ihr vorbeigekommen.",
+  "wege_du": "Du",
+  "@wege_du": {
+    "description": "Name vor einer eigenen Zeile"
+  },
+  "wege_frage": "Hier noch einmal abbiegen?",
+  "wege_frage_text": "Das Kapitel geht ab dieser Entscheidung weiter. Sterne, Siegel und Fundstücke behältst du. Für die weitere Geschichte zählt, wie du dich jetzt entscheidest.",
+  "wege_frage_angefangen": "Du hast dieses Kapitel gerade noch einmal angefangen. Dieser Durchgang geht dabei verloren.",
+  "wege_ja": "Abbiegen",
+  "wege_knopf": "Deine Wege",
+  "@wege_knopf": {
+    "description": "Knopf unter dem Foto eines gelösten Kapitels"
+  },
+  "abzeichen_kreuzung": "Beide Wege",
+  "abzeichen_kreuzung_text": "Geh an zehn Weggabelungen mehr als einen Weg.",
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

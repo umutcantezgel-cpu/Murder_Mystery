@@ -91,7 +91,10 @@ void main() {
       sprache.value = kuerzel;
       addTearDown(t.view.reset);
       addTearDown(() => sprache.value = 'de');
-      final meta = MetaStore.memory()..name = 'Test';
+      // Am Handy stehen die Fächer im Blatt, sobald ein Kapitel gelöst ist.
+      final meta = MetaStore.memory()
+        ..name = 'Test'
+        ..schliesseErmittlung('geschichte_01', sterne: 2, minuten: 60);
       await t.pumpWidget(MordakteApp(app: AppState(meta: meta, scenarios: const {}), initialLocation: Routes.geschichte));
       for (final breite in const [360.0, 900.0, 1000.0, 1080.0, 1120.0, 1280.0, 1920.0]) {
         t.view.physicalSize = Size(breite, breite < 600 ? 760 : breite * 0.6);

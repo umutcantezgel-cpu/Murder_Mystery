@@ -13159,6 +13159,120 @@ abstract class L {
   /// **'Kapitel {nr} gelöst'**
   String postkarte_geloest(int nr);
 
+  /// Seite mit allen Entscheidungen der Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Weggabelungen'**
+  String get wege_titel;
+
+  /// No description provided for @wege_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Sobald du ein Kapitel gelöst hast, siehst du hier, wie du dich entschieden hast.'**
+  String get wege_leer;
+
+  /// No description provided for @wege_zahl.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Wegen gegangen'**
+  String wege_zahl(int da, int alle);
+
+  /// Steht an der Antwort, die gilt
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Weg'**
+  String get wege_deiner;
+
+  /// Steht an einer Antwort aus einem früheren Durchgang
+  ///
+  /// In de, this message translates to:
+  /// **'Auch schon gegangen'**
+  String get wege_frueher;
+
+  /// No description provided for @wege_nie.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gegangen'**
+  String get wege_nie;
+
+  /// Knopf: das Kapitel ab dieser Entscheidung neu spielen
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Weg gehen'**
+  String get wege_abbiegen;
+
+  /// No description provided for @wege_nachlesen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachlesen, was dann geschah'**
+  String get wege_nachlesen;
+
+  /// Die Entscheidung kommt in einem späteren Kapitel wieder vor
+  ///
+  /// In de, this message translates to:
+  /// **'Das wirkt noch nach.'**
+  String get wege_wirkt;
+
+  /// Eine oder mehrere Nummern
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder aufgetaucht in Kapitel {kapitel}.'**
+  String wege_kam_wieder(String kapitel);
+
+  /// No description provided for @wege_dunkel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier liegt noch eine Weggabelung. Auf deinem Weg bist du nicht an ihr vorbeigekommen.'**
+  String get wege_dunkel;
+
+  /// Name vor einer eigenen Zeile
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get wege_du;
+
+  /// No description provided for @wege_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Hier noch einmal abbiegen?'**
+  String get wege_frage;
+
+  /// No description provided for @wege_frage_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Kapitel geht ab dieser Entscheidung weiter. Sterne, Siegel und Fundstücke behältst du. Für die weitere Geschichte zählt, wie du dich jetzt entscheidest.'**
+  String get wege_frage_text;
+
+  /// No description provided for @wege_frage_angefangen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast dieses Kapitel gerade noch einmal angefangen. Dieser Durchgang geht dabei verloren.'**
+  String get wege_frage_angefangen;
+
+  /// No description provided for @wege_ja.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbiegen'**
+  String get wege_ja;
+
+  /// Knopf unter dem Foto eines gelösten Kapitels
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Wege'**
+  String get wege_knopf;
+
+  /// No description provided for @abzeichen_kreuzung.
+  ///
+  /// In de, this message translates to:
+  /// **'Beide Wege'**
+  String get abzeichen_kreuzung;
+
+  /// No description provided for @abzeichen_kreuzung_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Geh an zehn Weggabelungen mehr als einen Weg.'**
+  String get abzeichen_kreuzung_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:

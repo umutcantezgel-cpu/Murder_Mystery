@@ -7812,6 +7812,72 @@ class LDe extends L {
   }
 
   @override
+  String get wege_titel => 'Weggabelungen';
+
+  @override
+  String get wege_leer =>
+      'Sobald du ein Kapitel gelöst hast, siehst du hier, wie du dich entschieden hast.';
+
+  @override
+  String wege_zahl(int da, int alle) {
+    return '$da von $alle Wegen gegangen';
+  }
+
+  @override
+  String get wege_deiner => 'Dein Weg';
+
+  @override
+  String get wege_frueher => 'Auch schon gegangen';
+
+  @override
+  String get wege_nie => 'Nicht gegangen';
+
+  @override
+  String get wege_abbiegen => 'Diesen Weg gehen';
+
+  @override
+  String get wege_nachlesen => 'Nachlesen, was dann geschah';
+
+  @override
+  String get wege_wirkt => 'Das wirkt noch nach.';
+
+  @override
+  String wege_kam_wieder(String kapitel) {
+    return 'Wieder aufgetaucht in Kapitel $kapitel.';
+  }
+
+  @override
+  String get wege_dunkel =>
+      'Hier liegt noch eine Weggabelung. Auf deinem Weg bist du nicht an ihr vorbeigekommen.';
+
+  @override
+  String get wege_du => 'Du';
+
+  @override
+  String get wege_frage => 'Hier noch einmal abbiegen?';
+
+  @override
+  String get wege_frage_text =>
+      'Das Kapitel geht ab dieser Entscheidung weiter. Sterne, Siegel und Fundstücke behältst du. Für die weitere Geschichte zählt, wie du dich jetzt entscheidest.';
+
+  @override
+  String get wege_frage_angefangen =>
+      'Du hast dieses Kapitel gerade noch einmal angefangen. Dieser Durchgang geht dabei verloren.';
+
+  @override
+  String get wege_ja => 'Abbiegen';
+
+  @override
+  String get wege_knopf => 'Deine Wege';
+
+  @override
+  String get abzeichen_kreuzung => 'Beide Wege';
+
+  @override
+  String get abzeichen_kreuzung_text =>
+      'Geh an zehn Weggabelungen mehr als einen Weg.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }

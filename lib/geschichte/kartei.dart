@@ -151,7 +151,7 @@ class _KarteiSeiteState extends State<KarteiSeite> {
                             child: Wrap(
                               spacing: MMass.s8,
                               runSpacing: MMass.s8,
-                              children: [for (final r in reihen) _Reiter(key: ValueKey('reihe-${r.$1}'), text: name(r), an: r.$1 == reihe, onTap: () => setState(() => _reihe = r.$1))],
+                              children: [for (final r in reihen) Kastenreiter(key: ValueKey('reihe-${r.$1}'), text: name(r), an: r.$1 == reihe, onTap: () => setState(() => _reihe = r.$1))],
                             ),
                           ),
                     child: !fertig
@@ -187,8 +187,8 @@ class _KarteiSeiteState extends State<KarteiSeite> {
 }
 
 /// Ein Reiter im Kasten.
-class _Reiter extends StatelessWidget {
-  const _Reiter({super.key, required this.text, required this.an, required this.onTap});
+class Kastenreiter extends StatelessWidget {
+  const Kastenreiter({super.key, required this.text, required this.an, required this.onTap});
 
   final String text;
   final bool an;

@@ -489,6 +489,19 @@ class ErmittlungsStand extends ChangeNotifier {
         if (stelle case (final x, final y)) 'stelle': [x, y],
       };
 
+  /// Der Weg durch das gelöste Kapitel, in der Reihenfolge des Erlebten (`MetaStore.verlauf`).
+  Json get verlauf => {'merkmale': _merkmale.toList(), if (_hilfen.isNotEmpty) 'hilfen': _hilfen, 'fehler': fehler, 'sekunden': sekunden};
+
+  /// Der Stand im [verlauf], in dem das Ereignis [ereignis] schon erzählt, aber noch nichts entschieden
+  /// ist; `null`, wenn dieser Weg daran nicht vorbeikam. Das Siegel bleibt liegen: Es gilt nur für einen
+  /// Durchgang von vorn.
+  static Json? abzweig(Json? verlauf, String ereignis) {
+    final m = (verlauf?['merkmale'] as List?)?.cast<String>() ?? const [];
+    final bis = m.indexWhere((x) => x.startsWith('wahl:$ereignis='));
+    if (bis < 0 || !m.take(bis).contains('ereignis:$ereignis')) return null;
+    return {...verlauf!, 'merkmale': [for (final x in m.take(bis)) if (x != siegelMerkmal) x]};
+  }
+
   /// Liest einen gespeicherten Stand. Er kann aus einer älteren Fassung des Kapitels stammen: Was
   /// nicht mehr passt, fällt einzeln weg, damit es nie das ganze Kapitel versperrt.
   void _lies(Json j) {

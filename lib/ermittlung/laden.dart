@@ -8,11 +8,11 @@ import '../party/daten.dart';
 import 'kapitel.dart';
 
 /// Alles, was zum Spielen eines Kapitels nötig ist.
-typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt> mitgebracht, ({String id, String titel})? danach, List<String> alle});
+typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt> mitgebracht, ({String id, String titel})? danach, List<String> alle, Map<String, List<String>> folgen});
 
 /// Die Kapitel des Spiels in Reihenfolge (`content/ermittlung/index.json`).
 class Ermittlungen {
-  Ermittlungen._(this.kapitel, this.bleibende, this._uebersicht);
+  Ermittlungen._(this.kapitel, this.bleibende, this.folgen, this._uebersicht);
 
   /// Kennungen (`ravensmoor_01`) in der Reihenfolge der Geschichte.
   final List<String> kapitel;
@@ -20,12 +20,17 @@ class Ermittlungen {
   /// Fakt, der mitkommt → Kapitel, in dem er steht.
   final Map<String, String> bleibende;
 
+  /// Merker aus einer Entscheidung → spätere Kapitel, die darauf zurückkommen.
+  final Map<String, List<String>> folgen;
+
   /// Kapitel → Titel, Untertitel und Dauer.
   final Map<String, Object?> _uebersicht;
 
   static Future<Ermittlungen> verzeichnis([AssetBundle? bundle]) async {
     final j = jsonDecode(await (bundle ?? rootBundle).loadString('content/ermittlung/index.json')) as Map;
-    return Ermittlungen._((j['kapitel'] as List).cast<String>(), (j['bleibende'] as Map).cast<String, String>(), (j['uebersicht'] as Map).cast<String, Object?>());
+    return Ermittlungen._((j['kapitel'] as List).cast<String>(), (j['bleibende'] as Map).cast<String, String>(), {
+      for (final e in (j['folgen'] as Map? ?? const {}).entries) e.key as String: (e.value as List).cast<String>(),
+    }, (j['uebersicht'] as Map).cast<String, Object?>());
   }
 
   String? danach(String id) {
@@ -60,7 +65,7 @@ class Ermittlungen {
       final quelle = bleibende[f]!;
       mit[f] = (quellen[quelle] ??= await _lies(b, quelle)).faktVon[f]!;
     }
-    return (kapitel: k, daten: await _ort(b, k.akte), mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel);
+    return (kapitel: k, daten: await _ort(b, k.akte), mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel, folgen: folgen);
   }
 
   /// Schauplatz und Personen: eine Akte oder ein eigener Ort der Geschichte

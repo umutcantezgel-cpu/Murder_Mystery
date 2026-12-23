@@ -760,6 +760,7 @@ def main():
         raise Fehler(f'{i}: Die Akte fehlt in reihenfolge.json')
     kapitel = sorted(da, key=rang)
     bleibende, tafeln, uebersicht, schlecht = {}, {}, {}, 0
+    gebaut = {}
     summe = 0
     for id_ in kapitel:
         d = Drehbuch(da[id_])
@@ -802,11 +803,31 @@ def main():
         ziel = ZIEL / id_.rsplit('_', 1)[0] / f'{id_.rsplit("_", 1)[1]}.json'
         ziel.parent.mkdir(parents=True, exist_ok=True)
         ziel.write_text(json.dumps(k, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        gebaut[id_] = k
     for a, t in tafeln.items():
         (TAFELN / f'ermittlung_{a}.json').write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'folgen': folgen(gebaut), 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
     sys.exit(1 if schlecht else 0)
+
+
+def folgen(kapitel):
+    """Merker aus einer Entscheidung → spätere Kapitel, die danach fragen."""
+    def fragt(x, unter=None):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                yield from fragt(v, k)
+        elif isinstance(x, list):
+            for v in x:
+                yield from fragt(v, unter)
+        elif isinstance(x, str) and unter != 'gibt' and re.fullmatch(r'!?g_[a-z0-9_]+', x):
+            yield x.lstrip('!')
+    aus, gewaehlt = {}, set()
+    for id_, k in kapitel.items():
+        for m in sorted(set(fragt(k)) & gewaehlt):
+            aus.setdefault(m, []).append(id_)
+        gewaehlt |= {m for e in k.get('ereignisse', []) for o in (e.get('wahl') or {}).get('optionen', []) for m in o.get('gibt', []) if m.startswith('g_')}
+    return dict(sorted(aus.items()))
 
 
 def alle_figuren(o):
