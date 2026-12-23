@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:mordakte_core/mordakte_core.dart' show TischPaarung;
 
 import '../../stil/mappe/abend1_bausteine.dart';
@@ -39,7 +40,7 @@ class BefragungBildschirm extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const ErstHinweis(Ersthinweis.fragen, solo: true, rand: EdgeInsets.only(top: 8, bottom: 20)),
-          ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
+          ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler, nebeneinander: true),
           const SizedBox(height: 20),
           BefragungsListe(sitzung: s, onFrage: s.befragen),
           const SizedBox(height: 22),
@@ -132,10 +133,12 @@ class _BefragungsListeState extends State<BefragungsListe> {
             hoeren: k.antwort == null || onFrage == null ? null : AussageStimme(sitzung: s, kennung: k.id, text: k.antwort!.join(' '), vonSelbst: k.id == _frisch ? 0 : null),
           ),
         );
+    final auf = zurWahl.indexWhere((k) => k.id == _auf);
+    Widget zeile(int i) => _WahlZeile(sitzung: s, karte: zurWahl[i], nr: i, onTap: () => setState(() => _auf = zurWahl[i].id));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < pflicht.length; i++) karte(pflicht[i], i),
+        _inSpalten([for (var i = 0; i < pflicht.length; i++) karte(pflicht[i], i)]),
         // Ohne freie Wahl in dieser Runde gibt es auch keinen Abschnitt dafür.
         if (wahlen > 0) ...[
           const SizedBox(height: 10),
@@ -146,15 +149,40 @@ class _BefragungsListeState extends State<BefragungsListe> {
             style: Keller.text,
           ),
           const SizedBox(height: 12),
-          for (var i = 0; i < gewaehlt.length; i++) karte(gewaehlt[i], pflicht.length + i),
-          for (var i = 0; i < zurWahl.length; i++)
-            zurWahl[i].id == _auf
-                ? karte(zurWahl[i], pflicht.length + gewaehlt.length + i)
-                : _WahlZeile(sitzung: s, karte: zurWahl[i], nr: i, onTap: () => setState(() => _auf = zurWahl[i].id)),
+          _inSpalten([for (var i = 0; i < gewaehlt.length; i++) karte(gewaehlt[i], pflicht.length + i)]),
+          // Die aufgeschlagene Karte liegt über die ganze Breite, die übrigen Zeilen davor und danach.
+          _inSpalten([for (var i = 0; i < (auf < 0 ? zurWahl.length : auf); i++) zeile(i)]),
+          if (auf >= 0) ...[
+            karte(zurWahl[auf], pflicht.length + gewaehlt.length + auf),
+            _inSpalten([for (var i = auf + 1; i < zurWahl.length; i++) zeile(i)]),
+          ],
         ],
       ],
     );
   }
+
+  /// Auf dem PC liegen die Karten in zwei Spalten, damit alle Fragen einer Runde ins Bild passen.
+  Widget _inSpalten(List<Widget> karten) => LayoutBuilder(
+        builder: (context, box) {
+          if (karten.length < 2 || box.maxWidth < 760) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: karten);
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final spalte in const [0, 1]) ...[
+                if (spalte == 1) const SizedBox(width: MMass.s16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = spalte; i < karten.length; i += 2) Semantics(sortKey: OrdinalSortKey(i.toDouble()), child: karten[i]),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      );
 }
 
 /// Eine freie Befragung, die noch zur Wahl steht: schmale Karteikarte mit
@@ -256,52 +284,66 @@ class BefragungsKarte extends StatelessWidget {
         samen: 50 + nr,
         stempel: k.erledigt ? s.ui('ui.befragung.erledigt') : null,
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            LayoutBuilder(
-              // Schmal oder mit großer Schrift steht der Name unter dem Abzug.
-              builder: (context, box) => schmalFuerSchrift(context, box.maxWidth)
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Schmal oder mit großer Schrift steht der Name unter dem Abzug.
+            final person = [
+              schmalFuerSchrift(context, box.maxWidth)
                   ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [foto, const SizedBox(height: 8), kopf])
                   : Row(children: [foto, const SizedBox(width: 14), Expanded(child: kopf)]),
-            ),
-            const SizedBox(height: 10),
-            Text(s.ui('ui.befragung.thema'), style: MPapierSchrift.leise),
-            MGanzeWorte(k.thema, stil: MPapierSchrift.maschine),
-            if (!k.waehlbar && !k.gefragt) ...[
-              const SizedBox(height: 8),
-              Text(s.ui('ui.befragung.vergeben'), style: MPapierSchrift.leise),
-            ] else ...[
               const SizedBox(height: 10),
-              Text(s.ui('ui.befragung.fragen'), style: MPapierSchrift.leise),
-              const SizedBox(height: 4),
-              for (var i = 0; i < k.fragen.length; i++)
-                offen
-                    ? Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
-                        // Eigener Knoten, damit die Kennung nicht in der Karte aufgeht (Browserproben).
-                        child: Semantics(
-                          container: true,
-                          identifier: 'befragung-frage-${k.id}-$i',
-                          child: MKnopf(text: k.fragen[i], art: MKnopfArt.zweit, breit: true, onPressed: () => onFrage!(i)),
-                        ),
-                      )
-                    : _gestellt(k.fragen[i], i == k.frage),
-              if (k.antwortKarten case final karten?) ...[
-                const SizedBox(height: 8),
-                Row(children: [Expanded(child: Text(s.ui('ui.befragung.antwort'), style: MPapierSchrift.leise)), ?hoeren]),
+              Text(s.ui('ui.befragung.thema'), style: MPapierSchrift.leise),
+              MGanzeWorte(k.thema, stil: MPapierSchrift.maschine),
+            ];
+            final gespraech = [
+              if (!k.waehlbar && !k.gefragt)
+                Text(s.ui('ui.befragung.vergeben'), style: MPapierSchrift.leise)
+              else ...[
+                Text(s.ui('ui.befragung.fragen'), style: MPapierSchrift.leise),
                 const SizedBox(height: 4),
-                if (karten.isEmpty) Text(s.ui('ui.befragung.nichts'), style: MPapierSchrift.kursiv),
-                // Je Preisgabe ein Zitat (R17, E-044): So gehören Sätze wie „an ihm vorbei“ sichtbar zu ihrer Karte.
-                for (final z in karten) AussageKarte(z),
+                for (var i = 0; i < k.fragen.length; i++)
+                  offen
+                      ? Padding(
+                          padding: const EdgeInsets.only(bottom: 6),
+                          // Eigener Knoten, damit die Kennung nicht in der Karte aufgeht (Browserproben).
+                          child: Semantics(
+                            container: true,
+                            identifier: 'befragung-frage-${k.id}-$i',
+                            child: MKnopf(text: k.fragen[i], art: MKnopfArt.zweit, breit: true, onPressed: () => onFrage!(i)),
+                          ),
+                        )
+                      : _gestellt(k.fragen[i], i == k.frage),
+                if (k.antwortKarten case final karten?) ...[
+                  const SizedBox(height: 8),
+                  Row(children: [Expanded(child: Text(s.ui('ui.befragung.antwort'), style: MPapierSchrift.leise)), ?hoeren]),
+                  const SizedBox(height: 4),
+                  if (karten.isEmpty) Text(s.ui('ui.befragung.nichts'), style: MPapierSchrift.kursiv),
+                  // Je Preisgabe ein Zitat (R17, E-044): So gehören Sätze wie „an ihm vorbei“ sichtbar zu ihrer Karte.
+                  for (final z in karten) AussageKarte(z),
+                ],
               ],
-            ],
-            if (aktionen.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              Wrap(spacing: 10, runSpacing: 8, children: aktionen),
-            ],
-          ],
+              if (aktionen.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Wrap(spacing: 10, runSpacing: 8, children: aktionen),
+              ],
+            ];
+            // Allein auf der ganzen Breite (PC): links die Person, rechts ihre Fragen.
+            final breit = box.maxWidth >= 700;
+            return Flex(
+              direction: breit ? Axis.horizontal : Axis.vertical,
+              crossAxisAlignment: breit ? CrossAxisAlignment.start : CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(width: breit ? 240 : null, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: person)),
+                SizedBox(width: breit ? MMass.s24 : null, height: breit ? null : 10),
+                Flexible(
+                  flex: breit ? 1 : 0,
+                  fit: breit ? FlexFit.tight : FlexFit.loose,
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: gespraech),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

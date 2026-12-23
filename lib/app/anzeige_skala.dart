@@ -28,11 +28,12 @@ class AnzeigeSkala extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!Rechner.skaliert) return child;
-    return ValueListenableBuilder<double>(
-      valueListenable: Rechner.instanz.groesse,
-      builder: (context, wunsch, _) {
+    final r = Rechner.instanz;
+    return ListenableBuilder(
+      listenable: Listenable.merge([r.groesse, r.ruhig]),
+      builder: (context, _) {
         final mq = MediaQuery.of(context);
-        final f = faktor(mq.size, wunsch);
+        final f = faktor(mq.size, r.groesse.value);
         final innen = mq.size / f;
         // Immer derselbe Baum, auch beim Faktor 1: Beim Ziehen am Fenster darf kein
         // Zustand verloren gehen.
@@ -47,6 +48,7 @@ class AnzeigeSkala extends StatelessWidget {
                 padding: mq.padding / f,
                 viewPadding: mq.viewPadding / f,
                 viewInsets: mq.viewInsets / f,
+                disableAnimations: mq.disableAnimations || r.ruhig.value,
                 navigationMode: Rechner.aktiv ? NavigationMode.directional : null,
               ),
               child: child,

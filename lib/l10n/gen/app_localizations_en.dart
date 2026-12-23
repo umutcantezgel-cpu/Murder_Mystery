@@ -4934,6 +4934,15 @@ class LEn extends L {
   String get rechner_vollbild_aus => 'Full screen is off';
 
   @override
+  String get rechner_ruhig => 'Less motion';
+
+  @override
+  String get rechner_ruhig_an => 'Less motion is on';
+
+  @override
+  String get rechner_ruhig_aus => 'Less motion is off';
+
+  @override
   String get rechner_groesse => 'Size of text and cards';
 
   @override

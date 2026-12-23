@@ -17,6 +17,7 @@ import '../sitzung.dart';
 /// - Liest dieses Gerät vor (Solo, reihum ohne Begleiter, online der
 ///   Vorleser-Sitz), steht das Bild oben und darunter nur der Baustein dazu;
 ///   „Nächstes Bild“ schaltet Bild und Text zusammen weiter, die Stimme auch.
+///   Auf dem PC füllt das Bild die rechte Seite, der Text liegt als Blatt auf seinem unteren Rand.
 /// - Liest ein anderes Gerät (der Erzähler am eigenen Handy, online ein anderer
 ///   Sitz), zeigt dieses Gerät die Diashow groß, darunter nur, wer vorliest.
 ///
@@ -26,6 +27,9 @@ class IntroBildschirm extends StatelessWidget {
   const IntroBildschirm({super.key, required this.sitzung});
 
   final PartySitzung sitzung;
+
+  /// So weit liegt das Blatt auf dem PC über dem Bild.
+  static const _ueberBild = 34.0;
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +72,7 @@ class IntroBildschirm extends StatelessWidget {
     final letztes = nr >= n - 1;
     final beschriftung = s.ui('ui.intro.bild', {'nr': '${nr + 1}', 'anzahl': '$n'});
     final bild = DiashowAnsicht(key: const ValueKey('intro-diashow'), daten: s.daten, nr: nr, beschriftung: beschriftung);
+    final breit = MRahmen.doppelseite(context);
     final zaehler = Padding(
       padding: const EdgeInsets.only(top: 4, bottom: 12),
       child: ExcludeSemantics(
@@ -80,13 +85,17 @@ class IntroBildschirm extends StatelessWidget {
             sitzung: s,
             kennungen: kennungen,
             nur: zumBild < 0 ? null : zumBild,
+            kopfUnten: breit,
             onBaustein: (i) {
               final d = show.nrFuer(kennungen[i]);
               if (d != null) s.diaSetzen(d);
             },
           )
         : ErzaehlerFeld(sitzung: s, kennungen: kennungen);
+    // Auf dem PC stehen Bild und Text ohne Rollen auf einer Seite (Abzug 3:2, darunter etwa fünf Zeilen).
+    final hoechstens = (MediaQuery.sizeOf(context).height - 290) * 1.5;
     return PartyRahmen(
+      marke: breit ? beschriftung : null,
       titel: s.ui('ui.intro.titel'),
       aktionen: [
         if (!letztes)
@@ -101,13 +110,17 @@ class IntroBildschirm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Auf dem PC bleibt das Bild so klein, dass der Text darunter ohne Rollen beginnt.
-          if (MRahmen.doppelseite(context))
-            Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).height * 0.76), child: bild))
-          else
+          if (breit) ...[
+            Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: hoechstens), child: bild)),
+            Transform.translate(
+              offset: const Offset(0, -_ueberBild),
+              child: Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: hoechstens - 32), child: feld)),
+            ),
+          ] else ...[
             bild,
-          zaehler,
-          if (s.istVorleser) _mappe(context, feld) else feld,
+            zaehler,
+            if (s.istVorleser) _mappe(context, feld) else feld,
+          ],
         ],
       ),
     );

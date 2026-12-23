@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
@@ -38,7 +39,7 @@ bool erzaehltextOffen(PartySitzung s) => s.istVorleser && (!s.erzaehlerAmPult ||
 /// die Stimme liest ab ihm weiter und meldet jeden Baustein über
 /// [onBaustein], damit Bild und Text zusammen weiterschalten.
 class ErzaehlerFeld extends StatefulWidget {
-  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher});
+  const ErzaehlerFeld({super.key, required this.sitzung, required this.kennungen, this.verborgen = const {}, this.zudecken = true, this.nur, this.onBaustein, this.vorher, this.kopfUnten = false, this.nebeneinander = false});
 
   final PartySitzung sitzung;
 
@@ -53,6 +54,14 @@ class ErzaehlerFeld extends StatefulWidget {
   /// der Bildschirm den Text selbst unter das Feld setzt (Resümee) und den
   /// Knopf ([ErzaehlerpultZudecken]) danach stellt.
   final bool zudecken;
+
+  /// Der Schalter für die Stimme steht unter den Tafeln statt darüber (am PC liegt der Text dicht am Bild).
+  final bool kopfUnten;
+
+  /// Auf dem PC liegen ab drei Tafeln alle nach der ersten in zwei oder drei Spalten. Für Runden mit
+  /// mehreren kurzen Berichten: So stehen die Fragen und Gespräche darunter gleich mit im Bild.
+  final bool nebeneinander;
+
   /// Nur dieser Baustein (Index in [kennungen]) bekommt eine Tafel; vorgelesen
   /// wird ab ihm. `null`: alle.
   final int? nur;
@@ -258,17 +267,37 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     }
     final nur = widget.nur;
     final einzeln = nur != null && nur >= 0 && nur < widget.kennungen.length ? widget.kennungen[nur] : null;
+    final inSpalten = widget.nebeneinander && nur == null && widget.verborgen.isEmpty && kennungen.length > 2 && MRahmen.doppelseite(context);
+    // Drei oder fünf Berichte füllen drei Spalten, zwei oder vier füllen zwei.
+    final spalten = kennungen.length - 1 == 3 || kennungen.length - 1 > 4 ? 3 : 2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _kopf(),
-        const SizedBox(height: 16),
-        for (var i = 0; i < kennungen.length; i++)
-          if (!widget.verborgen.contains(kennungen[i]) && (nur == null || kennungen[i] == einzeln)) ...[
-            ?widget.vorher?.call(kennungen[i]),
-            _tafel(nur == null ? i : 0, kennungen[i]),
-            const SizedBox(height: 12),
-          ],
+        if (!widget.kopfUnten) ...[_kopf(), const SizedBox(height: 16)],
+        if (inSpalten) ...[
+          _mitVorher(0, kennungen.first),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var spalte = 1; spalte <= spalten; spalte++) ...[
+                if (spalte > 1) const SizedBox(width: MMass.s12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Vorgelesen (auch vom Bildschirmleser) wird zeilenweise, nicht spaltenweise.
+                      for (var i = spalte; i < kennungen.length; i += spalten)
+                        Semantics(sortKey: OrdinalSortKey(i.toDouble()), child: _mitVorher(i, kennungen[i])),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ] else
+          for (var i = 0; i < kennungen.length; i++)
+            if (!widget.verborgen.contains(kennungen[i]) && (nur == null || kennungen[i] == einzeln)) _mitVorher(nur == null ? i : 0, kennungen[i]),
+        if (widget.kopfUnten) _kopf(),
         // Am offenen Pult: nach dem Vorlesen zudecken (die Tafeln des Bildschirms stehen darüber).
         if (s.erzaehlerAmPult && widget.zudecken) ...[
           ErzaehlerpultZudecken(sitzung: s),
@@ -277,6 +306,12 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
       ],
     );
   }
+
+  Widget _mitVorher(int i, String k) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [?widget.vorher?.call(k), _tafel(i, k), const SizedBox(height: 12)],
+      );
 
   /// Kopfzeile: der Messingschalter für die Stimme, dazu je nach Gerät Knopf oder Hinweis.
   Widget _kopf() {
@@ -328,7 +363,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
               Text(s.ui('ui.erzaehler.rueckblick').toUpperCase(), style: MPapierSchrift.marke),
               const SizedBox(height: 8),
             ],
-            MGanzeWorte(s.text(k), stil: MPapierSchrift.erzaehler, minimum: 14),
+            MGanzeWorte(s.text(k), stil: widget.kopfUnten || widget.nebeneinander && MRahmen.doppelseite(context) ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14),
           ],
         ),
       ),

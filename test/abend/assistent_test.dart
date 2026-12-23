@@ -753,7 +753,7 @@ void main() {
     final halter = tester.element(find.byType(AbendSeite)).read<AbendHalter>();
     expect(halter.laeuft, isTrue);
 
-    await tester.tap(find.text('Pause'));
+    await tester.tap(find.byKey(const ValueKey('abend-pause')));
     await warten(tester, bis: find.byType(MKarteikartenDialog));
     expect(find.text('Später weiterspielen'), findsOneWidget, reason: 'Die Pausenkarte');
     expect(find.byType(AbendSeite), findsOneWidget, reason: 'Vor der Antwort bleibt der Abend stehen');
@@ -768,7 +768,7 @@ void main() {
       reason: 'Weiterspielen navigiert nicht: die Adresse bleibt die des Abends',
     );
 
-    await tester.tap(find.text('Pause'));
+    await tester.tap(find.byKey(const ValueKey('abend-pause')));
     await warten(tester, bis: find.byType(MKarteikartenDialog));
     await tester.tap(find.text('Abend abbrechen'));
     await warten(tester, bis: find.text('Abend abbrechen?'));

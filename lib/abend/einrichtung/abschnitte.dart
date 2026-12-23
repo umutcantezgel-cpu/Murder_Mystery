@@ -1097,7 +1097,8 @@ class _SchalterZeile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: MMass.s12),
-                MSchalter(wert: wert, onChanged: setze, symbolAn: symbolAn, symbolAus: symbolAus),
+                // Die ganze Zeile ist der Knopf: ein zweiter Halt für die Pfeiltasten verwirrt nur.
+                ExcludeFocus(child: MSchalter(wert: wert, onChanged: setze, symbolAn: symbolAn, symbolAus: symbolAus)),
               ],
             ),
           ),

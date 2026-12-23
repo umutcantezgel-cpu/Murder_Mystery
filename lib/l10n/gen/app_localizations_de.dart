@@ -4948,6 +4948,15 @@ class LDe extends L {
   String get rechner_vollbild_aus => 'Vollbild ist aus';
 
   @override
+  String get rechner_ruhig => 'Weniger Bewegung';
+
+  @override
+  String get rechner_ruhig_an => 'Weniger Bewegung ist an';
+
+  @override
+  String get rechner_ruhig_aus => 'Weniger Bewegung ist aus';
+
+  @override
   String get rechner_groesse => 'Größe der Schrift und Karten';
 
   @override
