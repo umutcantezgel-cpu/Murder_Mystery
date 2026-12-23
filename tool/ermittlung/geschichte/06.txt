@@ -1,5 +1,5 @@
 // Archivkapitel sechs, nach dem Nachtexpress: eine Kiste, die verschwindet, ohne eine Spur zu machen, und ein Mann, den niemand mitzählt.
-@kapitel minuten=90 start=unter_dem_vordach zeit=abend akte=bahnhof ende=ereignis:sechsuhr6 braucht=a4_lieferung,a4_tannenhoehe,a5_acht_bilder,a3_silvester
+@kapitel minuten=90 start=unter_dem_vordach zeit=abend akte=bahnhof ende=ereignis:sechsuhr6 braucht=a4_lieferung,a4_tannenhoehe,a5_acht_bilder,a3_silvester,riss_nachtexpress,ne_streifen,ne_haken
 # Keine Spur im Schnee
 = Not a Mark in the Snow
 * Ein Bahnhof am Ende der Strecke, eine Kiste nach oben und niemand, der es gewesen ist.
@@ -1274,6 +1274,12 @@ merle: „Hat sich bedankt.“ Man fährt in einer Kiste auf einen Berg, damit e
 +zeige a6_neun_stuehle
 merle: Neun. Wir sind fünf. Mit Marlies sechs, das hat Milo gezählt. Wer sind die anderen drei?
 = Nine. There are five of us. Six with Marlies, that’s what Milo counted. Who are the other three?
++zeige riss_nachtexpress
+merle: „Die nicht fragen. Jeder.“ Das fünfte Stück! Es lag in einer Taschenuhr und hat sie gebremst. Vier Minuten lang war Herr Lindqvist langsamer als alle anderen, und keiner hat gefragt, warum.
+= “Who fail to ask. Each.” The fifth piece! It was lying in a pocket watch and slowed it down. For four minutes Mr. Lindqvist was slower than everybody else, and nobody asked why.
++zeige ne_streifen
+merle: „Was groß genug wäre.“ Sie hat es abgeschnitten, und Brandt hat es aufgehoben. Dann gibt es irgendwo noch das Blatt dazu. Ich weiß, was ich mir wünsche. Dass sie es auch nicht wegwerfen konnte.
+= “That would be big enough.” She cut it off, and Brandt kept it. So somewhere there must still be the sheet that goes with it. I know what I’m wishing for. That she couldn’t throw it away either.
 +zeige a6_zeugen
 merle: Nur an Silvester kann sie nicht schneiden. Und sie sagt es uns auch noch! Weißt du, was das heißt? Sie will, dass es klappt.
 = New Year’s Eve is the only time she can’t cut. And she even tells us! Do you know what that means? She wants it to work.
@@ -1303,6 +1309,9 @@ fatma: Stumpf. Groß. Und schau, in der Mitte ist sie abgerutscht. Das ist keine
 +zeige a6_rampe
 fatma: Mein Faden! Der war doppelt geknotet. Da war jemand sehr vorsichtig mit meiner Glocke.
 = My thread! It had a double knot. Somebody was very careful with my bell.
++zeige ne_haken
+fatma: Ein Kranich, ein Zaunkönig, ein Falke. Und jede hat gewartet, bis eine Nächste kommt. Weißt du, was ich mich frage? Ob an dem Brett inzwischen mehr als drei Haken sind.
+= A crane, a wren, a falcon. And each of them waited until the next one came along. You know what I’m wondering? Whether that board has more than three hooks by now.
 +zeige a6_leerer_platz
 fatma: Warte. Da saß doch … Er hat mir vorhin seinen Stuhl angeboten! Ich hab sogar Nein danke gesagt. Und dann hab ich ihn vergessen? Ich?
 = Wait. Somebody was sitting … He offered me his chair earlier! I even said no thank you. And then I forgot him? Me?

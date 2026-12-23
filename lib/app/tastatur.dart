@@ -98,8 +98,11 @@ class _TastaturState extends State<Tastatur> {
   /// Bekommt den gefundenen Knopf, bevor er den Fokus erhält. Liegt er weit
   /// außerhalb des Sichtbaren oder in der Fußleiste, obwohl der Text noch
   /// weitergeht, rollt die Seite erst ein Stück.
-  void _waehle(FocusNode knoten, {ScrollPositionAlignmentPolicy? alignmentPolicy, double? alignment, Duration? duration, Curve? curve}) {
+  void _waehle(FocusNode gefunden, {ScrollPositionAlignmentPolicy? alignmentPolicy, double? alignment, Duration? duration, Curve? curve}) {
     final r = _richtung;
+    // Ist noch nichts gewählt, beginnt man beim ersten Eintrag, nicht beim Schließen oben in der Ecke.
+    final beginn = r != null && primaryFocus is FocusScopeNode && MFokus.nebensache(gefunden);
+    final knoten = beginn ? MFokus.hauptknopf(primaryFocus!, szene: false) ?? gefunden : gefunden;
     final ziel = knoten.context;
     if (r != null && ziel != null && (r == TraversalDirection.down || r == TraversalDirection.up)) {
       final runter = r == TraversalDirection.down;

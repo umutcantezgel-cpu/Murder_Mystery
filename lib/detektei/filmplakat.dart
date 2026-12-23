@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../einsatz/nacht_bild.dart';
 import '../geschichte/haelfte_bild.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
@@ -75,6 +76,8 @@ class MAktentitel extends StatelessWidget {
     'Abendfrieden': 'Abend\nfrieden',
     'Die andere Hälfte': 'DIE ANDERE\nHÄLFTE',
     'The Other Half': 'THE OTHER\nHALF',
+    'Nachteinsätze': 'NACHT\nEINSÄTZE',
+    'Night jobs': 'NIGHT\nJOBS',
   };
 
   @override
@@ -119,6 +122,7 @@ class Plakatfiguren extends StatelessWidget {
     '' => const SizedBox.shrink(),
     // Die lange Geschichte hat keine Leute auf dem Plakat, nur einen halben Schattenriss.
     'haelfte' => const HaelfteBild(),
+    'nacht' => const NachtBild(),
     _ => Image.asset(
       'assets/plakate/$akte.webp',
       fit: BoxFit.contain,
@@ -181,7 +185,7 @@ class Filmplakat extends StatelessWidget {
               right: -breite * 0.34,
               bottom: -2,
               // Der halbe Schattenriss steht frei, damit der Hut nicht in den Titel ragt.
-              height: breite * (akte == 'haelfte' ? 0.9 : 1.12),
+              height: breite * switch (akte) { 'haelfte' => 0.9, 'nacht' => 1.04, _ => 1.12 },
               child: Plakatfiguren(akte: akte),
             ),
             Positioned(

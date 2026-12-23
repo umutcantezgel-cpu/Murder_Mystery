@@ -12,7 +12,10 @@
   "a4_lieferung",
   "a4_tannenhoehe",
   "a5_acht_bilder",
-  "a3_silvester"
+  "a3_silvester",
+  "riss_nachtexpress",
+  "ne_streifen",
+  "ne_haken"
  ],
  "ende": [
   "ereignis:sechsuhr6"
@@ -1593,6 +1596,28 @@
     },
     {
      "fakt": [
+      "riss_nachtexpress"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "„Die nicht fragen. Jeder.“ Das fünfte Stück! Es lag in einer Taschenuhr und hat sie gebremst. Vier Minuten lang war Herr Lindqvist langsamer als alle anderen, und keiner hat gefragt, warum."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "ne_streifen"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "„Was groß genug wäre.“ Sie hat es abgeschnitten, und Brandt hat es aufgehoben. Dann gibt es irgendwo noch das Blatt dazu. Ich weiß, was ich mir wünsche. Dass sie es auch nicht wegwerfen konnte."
+      }
+     ]
+    },
+    {
+     "fakt": [
       "a6_zeugen"
      ],
      "zeilen": [
@@ -1667,6 +1692,17 @@
       {
        "wer": "fatma",
        "text": "Mein Faden! Der war doppelt geknotet. Da war jemand sehr vorsichtig mit meiner Glocke."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "ne_haken"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Ein Kranich, ein Zaunkönig, ein Falke. Und jede hat gewartet, bis eine Nächste kommt. Weißt du, was ich mich frage? Ob an dem Brett inzwischen mehr als drei Haken sind."
       }
      ]
     },

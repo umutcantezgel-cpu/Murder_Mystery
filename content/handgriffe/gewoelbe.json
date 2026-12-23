@@ -261,6 +261,175 @@
           {"was": "absatzabdruck", "x": 26, "y": 72, "gross": 2.9, "dreh": 0, "text": "Jonas: dasselbe Modell, aber alle Stollen sind da."}
         ]
       }
+    ],
+    "e2_1_adnan": [
+      {
+        "handgriff": "befragen",
+        "person": "adnan",
+        "titel": "Alles locker",
+        "auftrag": "Adnan repariert alles. Nur diese Stelle lässt er offen.",
+        "satz": "Er legt den Zettel flach auf den Tisch und streicht ihn glatt. „Ich sage dir, was davon meins ist“, sagt er. „Namen sage ich keine.“",
+        "schritte": [
+          {"art": "ton", "text": "Adnan dreht den Zettel um, dann sich selbst, dann den Zettel wieder zurück. „Locker“, sagt er. „Alles locker.“ Ein Kabelbinder fällt ihm aus der Tasche.", "miene": "misstrauisch", "antworten": [{"text": "Kennst du den Zettel?", "gut": 1, "antwort": "„Ich kenne viele Zettel“, sagt er und prüft sein Multitool.", "miene": "ruhig"}, {"text": "Heute hält alles nur noch mit Kabelbindern, oder?", "gut": 2, "antwort": "Er lacht einmal kurz auf und setzt sich auf eine Kiste. „Mich eingeschlossen“, sagt er.", "miene": "freundlich"}, {"text": "Raus damit, von wem ist das?", "gut": 0, "antwort": "„Das ist Papier“, sagt er. „Mehr sehe ich da nicht.“", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ein Sicherungskasten ist wie ein Hund. Man geht ruhig hin.“", "miene": "freundlich"}, {"text": "„Der Kamin hat schon beim Anheizen gequalmt.“", "miene": "ruhig"}, {"text": "„Wem der Zettel gehört, ist mir völlig egal.“", "miene": "ruhig", "verrat": "traurig"}], "antwort": "Er biegt den Kabelbinder zu einem Kreis und zieht ihn zu. „Ist es nicht“, sagt er. „Aber ich habe mein Wort gegeben.“"}
+        ]
+      }
+    ],
+    "e2_1_jonas": [
+      {
+        "handgriff": "befragen",
+        "person": "jonas",
+        "titel": "Punkt für Punkt",
+        "auftrag": "Jonas hat einen Zeitplan. Du stehst nicht darauf.",
+        "satz": "Er hält den Zettel näher an die Lampe, und in seinem Gesicht geht etwas auf wie ein Fenster. „Leute“, sagt er. „Ich glaube, ich weiß, was hier steht.“",
+        "schritte": [
+          {"art": "ton", "text": "„Punkt eins: Ich habe keine Zeit“, sagt Jonas und hebt den Daumen. Er sieht auf die Uhr. „Punkt zwei: siehe Punkt eins.“", "miene": "freundlich", "antworten": [{"text": "Deine Uhr interessiert mich nicht.", "gut": 0, "antwort": "Er legt schützend die Hand darüber. „Die kann nichts dafür“, sagt er.", "miene": "aergerlich"}, {"text": "Punkt drei: Du wolltest, dass es ein schöner Abend wird.", "gut": 2, "antwort": "Der Finger bleibt in der Luft stehen. „Ja“, sagt er nach einer Weile. „Punkt drei stimmt.“", "miene": "traurig"}, {"text": "Es dauert nur zwei Minuten.", "gut": 1, "antwort": "„Zwei Minuten hatte ich vor acht Minuten“, sagt er.", "miene": "ruhig"}]},
+          {"art": "schweigen", "text": "Er dreht den Zettel um. „Von mir ist das nicht“, sagt er. „Ich schreibe nur in Spalten.“", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„In geraden Spalten.“", "„Moment. Was steht da ganz unten?“"], "antwort": "„Genau, weiter im Programm!“, ruft er, klatscht in die Hände und gibt dir den Zettel zurück.", "satz": "Er liest noch einmal, langsamer, und seine Lippen lesen mit. Auf die Uhr sieht er dabei nicht mehr."}
+        ]
+      }
+    ],
+    "e2_1_rojda": [
+      {
+        "handgriff": "befragen",
+        "person": "rojda",
+        "titel": "Ton ab",
+        "auftrag": "Rojda hört alles. Jetzt soll sie etwas sagen.",
+        "satz": "Sie nimmt den Kopfhörer ganz ab und hängt ihn über die Stuhllehne. Der Wind darin pfeift leise weiter. „Gut“, sagt sie. „Ton ab.“",
+        "schritte": [
+          {"art": "ton", "text": "Rojda hebt die Hand. „Psst. Hörst du das?“ Du hörst nichts. „Eben“, flüstert sie. „So still war es hier noch nie.“", "miene": "traurig", "antworten": [{"text": "Wie würdest du diese Stille aufnehmen?", "gut": 2, "antwort": "Sie schiebt den Kopfhörer von einem Ohr. „Gar nicht“, sagt sie. „Die wird man nie wieder los.“", "miene": "traurig"}, {"text": "Für Geräusche haben wir keine Zeit.", "gut": 0, "antwort": "Der Kopfhörer rutscht wieder auf beide Ohren. Sehr deutlich.", "miene": "aergerlich"}, {"text": "Ich höre nur uns zwei.", "gut": 1, "antwort": "„Dann hörst du nicht richtig hin“, sagt sie, aber nicht unfreundlich.", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Wind macht man mit einem Seidentuch und einer Kurbel.“", "miene": "freundlich"}, {"text": "„Regen ist Reis auf einem Backblech.“", "miene": "freundlich"}, {"text": "„Diesen Zettel sehe ich zum ersten Mal.“", "miene": "ruhig", "verrat": "erschrocken"}, {"text": "„Das Papier knistert aber schön.“", "miene": "freundlich"}], "antwort": "Sie macht den Mund auf, und heraus kommt ein kleines Quietschen, wie von einer alten Tür. „Das war ich“, sagt sie. „Also, das Quietschen.“"}
+        ]
+      }
+    ],
+    "e2_2_rojda": [
+      {
+        "handgriff": "befragen",
+        "person": "rojda",
+        "titel": "Wie Zwieback",
+        "auftrag": "Frag Rojda nach dem Hof. Und achte auf die Pausen.",
+        "satz": "„Viel ist es nicht“, sagt sie und schiebt dir die Karte wieder hin. „Aber es stimmt.“",
+        "schritte": [
+          {"art": "ton", "text": "Rojda hält sich die Karte mit den Raureifspuren ans Ohr. „Knirscht nicht“, sagt sie enttäuscht.", "miene": "freundlich", "antworten": [{"text": "Das ist eine Karte, kein Lautsprecher.", "gut": 1, "antwort": "„Alles ist ein Lautsprecher“, sagt sie. „Manches ist nur sehr leise.“", "miene": "ruhig"}, {"text": "Nimm das bitte ernst.", "gut": 0, "antwort": "„Ich nehme alles ernst, was ich höre“, sagt sie und lässt die Karte sinken. „Von dir kam nur noch nichts.“", "miene": "aergerlich"}, {"text": "Wie klingen Schritte auf Raureif?", "gut": 2, "antwort": "„Wie Zwieback“, sagt sie sofort und macht es vor, mit zwei Fingern und ganz schmalen Lippen. Es klingt wirklich wie Zwieback.", "miene": "freundlich"}]},
+          {"art": "schweigen", "text": "Sie legt die Karte hin. „Der Hof also“, sagt sie. „Hm.“", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Der ist draußen, oder?“", "„Kalt.“"], "antwort": "„Schade“, sagt sie. „Das war gerade so eine schöne Pause.“", "satz": "„Du kannst das gut“, sagt sie anerkennend. „Still sein. Die meisten halten es keine drei Sekunden aus.“"}
+        ]
+      }
+    ],
+    "e2_2_jonas": [
+      {
+        "handgriff": "befragen",
+        "person": "jonas",
+        "titel": "Ein Punkt fehlt",
+        "auftrag": "Jonas zählt seine Punkte auf. Einer stimmt nicht.",
+        "satz": "Er nimmt die Uhr ab und steckt sie in die Tasche. „Ohne Punkte diesmal“, sagt er. „Es ist nämlich nicht schön.“",
+        "schritte": [
+          {"art": "gesicht", "saetze": [{"text": "„Punkt eins: Ich habe jeden an der Tür begrüßt.“", "miene": "freundlich"}, {"text": "„Punkt zwei: Ich war den ganzen Abend mittendrin.“", "miene": "freundlich", "verrat": "erschrocken"}, {"text": "„Punkt drei: Die Torte kommt noch.“", "miene": "freundlich"}], "antwort": "Der zweite Finger knickt wieder ein. „Fast den ganzen Abend“, sagt er. „Es gab eine kleine Unterbrechung.“"},
+          {"art": "ton", "text": "Er sieht auf die Uhr, aber so, als wüsste er danach nicht, wie spät es ist. „Muss das vor allen sein?“", "miene": "traurig", "antworten": [{"text": "Die anderen hören gar nicht zu.", "gut": 1, "antwort": "Drei Köpfe drehen sich schnell weg. „Sehe ich“, sagt er.", "miene": "ruhig"}, {"text": "Wer nichts getan hat, hat nichts zu verbergen.", "gut": 0, "antwort": "„So reden Leute, die noch nie etwas verbergen mussten“, sagt er.", "miene": "aergerlich"}, {"text": "Nein. Wir gehen zwei Schritte zur Seite.", "gut": 2, "antwort": "Er geht vier. Dann lehnt er sich an die kalte Wand und sieht auf einmal müde aus. „Danke“, sagt er.", "miene": "traurig"}]}
+        ]
+      }
+    ],
+    "e2_2_merle": [
+      {
+        "handgriff": "befragen",
+        "person": "merle",
+        "titel": "Wusstest du schon?",
+        "auftrag": "Merle weiß zu allem etwas. Auch zu dieser Karte?",
+        "satz": "Sie sieht erst die Karte an und dann dich. „Gut“, sagt sie. „Der Reihe nach.“",
+        "schritte": [
+          {"art": "ton", "text": "„Wusstest du, dass Burghöfe früher nie leer waren?“, fragt Merle. „Hühner, Schmiede, Misthaufen, alles auf einmal.“ Sie lächelt sehr schnell.", "miene": "freundlich", "antworten": [{"text": "Das hilft uns nicht weiter.", "gut": 0, "antwort": "Sie klappt das Heft zu. „Wissen hilft immer“, sagt sie. „Manchmal nur später.“", "miene": "aergerlich"}, {"text": "Und was davon hättest du am liebsten gesehen?", "gut": 2, "antwort": "„Die Schmiede“, sagt sie, ohne nachzudenken. Dann sieht sie dich überrascht an. „Das fragt mich sonst nie jemand.“", "miene": "freundlich"}, {"text": "Nein, das wusste ich nicht.", "gut": 1, "antwort": "„Es steht auf der Tafel am Eingang“, sagt sie. „Die liest nur keiner.“", "miene": "ruhig"}]},
+          {"art": "schweigen", "text": "Sie zeichnet eine Stufe, dann noch eine. „Der Hof ist nicht mein Fachgebiet“, sagt sie.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Treppen eher.“", "„Ich zähle immer die Stufen.“"], "antwort": "„Siehst du, du interessierst dich doch für Treppen“, sagt sie und blättert erleichtert um.", "satz": "Der Stift malt einen kleinen Kreis und bleibt stehen. „Du wartest“, stellt sie fest. „Das mache ich in der Schule auch. Es ist gemein.“"}
+        ]
+      }
+    ],
+    "e2_3_jonas": [
+      {
+        "handgriff": "befragen",
+        "person": "jonas",
+        "titel": "Das unscharfe Bild",
+        "auftrag": "Das Bild ist Jonas peinlich. Nimm ihm die Scheu.",
+        "satz": "Er tippt mit dem Finger auf den Rand des Bilds. „Also gut“, sagt er. „Punkt eins: Das da bin ich.“",
+        "schritte": [
+          {"art": "ton", "text": "Jonas sieht das Sofortbild und dreht es sofort um. „Das ist das unscharfe“, sagt er. „Es gibt bessere.“", "miene": "erschrocken", "antworten": [{"text": "Auf meinem letzten Gruppenbild habe ich die Augen zu und den Mund offen.", "gut": 2, "antwort": "„Immerhin“, sagt er und dreht das Bild wieder um, Stück für Stück. „Dann verstehst du das.“", "miene": "freundlich"}, {"text": "Ich mag unscharfe Bilder.", "gut": 1, "antwort": "„Das sagst du nur, weil du nicht drauf bist“, sagt er.", "miene": "ruhig"}, {"text": "Umdrehen. Jetzt.", "gut": 0, "antwort": "„Jawohl“, sagt er steif. Diesmal zählt er nicht einmal mit.", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Die Burgführung war der beste Programmpunkt.“", "miene": "freundlich"}, {"text": "„Bis dahin lagen wir genau im Zeitplan.“", "miene": "ruhig"}, {"text": "„Und ich habe mich benommen wie ein Erwachsener.“", "miene": "freundlich", "verrat": "erschrocken"}], "antwort": "Er reibt sich die Schulter. „Wie ein sehr junger Erwachsener“, sagt er. „Fotos sind gnadenlos.“"}
+        ]
+      }
+    ],
+    "e2_3_merle": [
+      {
+        "handgriff": "befragen",
+        "person": "merle",
+        "titel": "Genau hinsehen",
+        "auftrag": "Merle sieht das Bild länger an als nötig.",
+        "satz": "Sie legt den Finger auf eine Stelle im Bild und lässt ihn dort. „Das hatte ich ganz vergessen“, sagt sie. „Ehrlich.“",
+        "schritte": [
+          {"art": "schweigen", "text": "Merle nimmt das Bild in beide Hände. „Schöne Farben“, sagt sie. Dann sagt sie lange nichts.", "miene": "misstrauisch", "sekunden": 6, "zeilen": ["„Der Bogen im Hintergrund ist spitz. Sehr spitz.“", "„Das nennt man auch Spitzbogen.“"], "antwort": "„Ja, genau“, sagt sie, obwohl du gar nichts Genaues gesagt hast, und hält dir das Bild wieder hin.", "satz": "Sie zieht das Bild wieder näher heran. „Komisch“, sagt sie. „Man war dabei und weiß es trotzdem nicht mehr genau.“"},
+          {"art": "ton", "text": "„Bin ich jetzt verdächtig?“, fragt sie und zeichnet ein Fragezeichen ins Heft.", "miene": "erschrocken", "antworten": [{"text": "Alle sind verdächtig.", "gut": 1, "antwort": "„Rein rechnerisch ist das Unsinn“, sagt sie. „Aber höflich.“", "miene": "ruhig"}, {"text": "Das hängt davon ab, was du jetzt sagst.", "gut": 0, "antwort": "Der Bleistift bricht ab. Beide sehen ihn an.", "miene": "erschrocken"}, {"text": "Im Moment bist du die Einzige, die genau hinsieht.", "gut": 2, "antwort": "Aus dem Fragezeichen wird ein Ausrufezeichen. „Das übe ich mit meinen Schülern“, sagt sie. „Erst hinsehen, dann behaupten.“", "miene": "freundlich"}]}
+        ]
+      }
+    ],
+    "e2_3_adnan": [
+      {
+        "handgriff": "befragen",
+        "person": "adnan",
+        "titel": "Falsch belichtet",
+        "auftrag": "Zeig Adnan das Bild und sieh ihm dabei zu.",
+        "satz": "Er sucht das Bild noch einmal ab, von links nach rechts, wie einen Schaltplan. „Ich sage dir, was ich sehe“, sagt er. „Mehr kann ich nicht reparieren.“",
+        "schritte": [
+          {"art": "ton", "text": "Adnan hält das Bild gegen das Licht. „Falsch belichtet“, sagt er. „Eine Lampe von links, und alle sähen aus wie Könige.“", "miene": "ruhig", "antworten": [{"text": "Um das Licht geht es nicht.", "gut": 0, "antwort": "„Ums Licht geht es immer“, sagt er und gibt dir das Bild zurück.", "miene": "aergerlich"}, {"text": "Es ist nur ein Sofortbild.", "gut": 1, "antwort": "„Das entschuldigt nichts“, sagt er.", "miene": "ruhig"}, {"text": "Wie hättest du es gemacht?", "gut": 2, "antwort": "„Zwei Stative, eine Folie, zwei Minuten“, sagt er und baut dir alles in die Luft. Es dauert zehn. Es ist sehr schön.", "miene": "freundlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ich erkenne jeden auf dem Bild.“", "miene": "ruhig"}, {"text": "„Wer das geknipst hat, hatte kalte Finger. Das wackelt.“", "miene": "freundlich"}, {"text": "„Bei der Führung habe ich natürlich gut zugehört.“", "miene": "freundlich", "verrat": "misstrauisch"}], "antwort": "„Die ersten zwei Minuten“, gibt er zu. „Dann habe ich einen Verteilerkasten entdeckt. Der war wirklich alt.“"}
+        ]
+      }
+    ],
+    "e3_2_merle": [
+      {
+        "handgriff": "befragen",
+        "person": "merle",
+        "titel": "Stufe für Stufe",
+        "auftrag": "Geh mit Merle ihren Weg noch einmal ab.",
+        "satz": "Sie schreibt die erste Uhrzeit an die unterste Stufe und dreht dir das Heft hin. „Also“, sagt sie. „Rechnen wir.“",
+        "schritte": [
+          {"art": "ton", "text": "Merle schlägt eine neue Seite auf und zeichnet eine Treppe. „Von vorn“, sagt sie. „Ich mag Zeitleisten. Sonst.“", "miene": "misstrauisch", "antworten": [{"text": "Zeichne du, ich schreibe die Uhrzeiten daneben.", "gut": 2, "antwort": "Sie rückt das Heft in die Mitte. „Gruppenarbeit“, sagt sie, und die Treppe bekommt sogar ein Geländer.", "miene": "freundlich"}, {"text": "Jede Minute zählt jetzt. Auch gegen dich.", "gut": 0, "antwort": "Die Stufen auf dem Papier werden auf einmal sehr klein.", "miene": "erschrocken"}, {"text": "Nimm dir Zeit.", "gut": 1, "antwort": "„Um die geht es ja gerade“, sagt sie.", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Die Stufen sind ausgetreten, jede ein bisschen anders.“", "miene": "ruhig"}, {"text": "„Man geht am besten außen, da sind sie breiter.“", "miene": "freundlich"}, {"text": "„Ich weiß noch jede einzelne Minute.“", "miene": "ruhig", "verrat": "erschrocken"}], "antwort": "Sie greift zum Radiergummi. „Niemand weiß jede einzelne Minute“, sagt sie. „Das hätte ich in jeder Klassenarbeit angestrichen.“"}
+        ]
+      }
+    ],
+    "e3_2_adnan": [
+      {
+        "handgriff": "befragen",
+        "person": "adnan",
+        "titel": "Handgriff für Handgriff",
+        "auftrag": "Adnan soll erzählen, was er alles getan hat.",
+        "satz": "„Frag ruhig die anderen, wo ich war“, sagt er. „Aber hör es dir erst von mir an.“",
+        "schritte": [
+          {"art": "ton", "text": "„Minute für Minute?“, fragt Adnan. „Ich lebe nicht in Minuten. Ich lebe in Handgriffen.“", "miene": "ruhig", "antworten": [{"text": "Dann eben ungefähr.", "gut": 1, "antwort": "„Ungefähr ist, wenn hinterher noch Schrauben übrig sind“, sagt er.", "miene": "misstrauisch"}, {"text": "Dann Handgriff für Handgriff.", "gut": 2, "antwort": "„Das kann ich“, sagt er, holt tief Luft und fängt bei einer einzelnen Schraube an.", "miene": "freundlich"}, {"text": "Stell dich nicht so an.", "gut": 0, "antwort": "Er steckt sein Multitool ein. Das tut er sonst nur beim Essen.", "miene": "aergerlich"}]},
+          {"art": "schweigen", "text": "„War eigentlich alles locker“, sagt er und prüft zum dritten Mal dieselbe Kante.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Ziemlich locker.“", "„Bis auf den Qualm.“"], "antwort": "„Siehst du, sage ich doch“, nickt er. „Locker.“", "satz": "„Nichts war locker“, sagt er. „So viel wie heute ist mir noch nie auf einmal kaputtgegangen.“"}
+        ]
+      }
+    ],
+    "e3_2_rojda": [
+      {
+        "handgriff": "befragen",
+        "person": "rojda",
+        "titel": "Ohne Effekte",
+        "auftrag": "Rojda soll dir ihren Weg vorspielen.",
+        "satz": "Sie macht eine kleine Handbewegung, als würde sie ein Band anhalten. „Und jetzt ohne Effekte“, sagt sie.",
+        "schritte": [
+          {"art": "ton", "text": "„Meinen Weg?“, fragt Rojda. „Den kann ich dir vormachen. Also, vom Klang her.“", "miene": "freundlich", "antworten": [{"text": "Bitte ohne Theater.", "gut": 0, "antwort": "„Das ist Handwerk“, sagt sie spitz. „Theater ist, wenn man dafür Eintritt zahlt.“", "miene": "aergerlich"}, {"text": "Unbedingt. Ich mache die Augen zu.", "gut": 2, "antwort": "Tapp, tapp, ein Knarren, eine Kette, ein Tropfen. Als du die Augen öffnest, hat sie ihre geschlossen. „So ungefähr“, flüstert sie.", "miene": "freundlich"}, {"text": "Worte wären mir lieber.", "gut": 1, "antwort": "„Mir nicht“, seufzt sie.", "miene": "ruhig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Eisen klingt im Winter höher als im Sommer.“", "miene": "ruhig"}, {"text": "„Ich bereue heute Abend keinen einzigen Ton.“", "miene": "freundlich", "verrat": "traurig"}, {"text": "„Mein Herz war lauter als alles andere.“", "miene": "traurig"}], "antwort": "„Einen“, sagt sie. „Einen würde ich gern zurücknehmen. Das geht nur leider nicht bei Tönen.“"}
+        ]
+      }
+    ],
+    "e3_3_stiefel": [
+      {
+        "handgriff": "befragen",
+        "person": "jonas",
+        "titel": "Schuhe aus",
+        "auftrag": "Jonas soll dir seine Stiefel zeigen. Bitte ihn nett.",
+        "satz": "Er hält dir die Stiefel hin, mit den Sohlen nach oben und dem Gesicht zur Seite. „Bitte“, sagt er. „Aber sag nichts zum Geruch.“",
+        "schritte": [
+          {"art": "ton", "text": "Jonas stellt einen Fuß hinter den anderen. „Punkt eins: Die Stiefel sind bequem. Punkt zwei: Sie bleiben an.“", "miene": "erschrocken", "antworten": [{"text": "Nur ganz kurz.", "gut": 1, "antwort": "„Kurz ist dehnbar“, sagt er. „Glaub mir, ich mache Zeitpläne.“", "miene": "ruhig"}, {"text": "Was hast du denn zu verbergen?", "gut": 0, "antwort": "„Löchrige Socken“, sagt er eisig. „Ich habe löchrige Socken zu verbergen.“", "miene": "aergerlich"}, {"text": "Ich halte dir solange die Uhr.", "gut": 2, "antwort": "Er sieht deine ausgestreckte Hand an, dann seine Uhr, dann die Stiefel. „Aber nicht verstellen“, sagt er und bindet den ersten auf.", "miene": "freundlich"}]},
+          {"art": "schweigen", "text": "Ein Stiefel steht da. Der andere nicht. „Die sehen ja beide gleich aus“, sagt Jonas.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Fast gleich.“", "„Links ist eben links.“"], "antwort": "„Genau, einer reicht“, sagt er und will schon wieder hineinschlüpfen.", "satz": "Er seufzt, hüpft auf einem Bein und zieht auch den zweiten aus. Im Strumpf ist wirklich ein Loch."}
+        ]
+      }
     ]
   }
 }

@@ -200,8 +200,8 @@ class ErmittlungsFenster extends StatelessWidget {
   }
 }
 
-/// Schließt ein Fenster.
-class ZuKnopf extends StatelessWidget {
+/// Schließt ein Fenster. Eine Nebensache: Mit Tasten beginnt man bei der ersten Zeile, nicht hier.
+class ZuKnopf extends StatelessWidget implements RahmenNebensache {
   const ZuKnopf({super.key, required this.onZu, this.text});
   final VoidCallback onZu;
   final String? text;

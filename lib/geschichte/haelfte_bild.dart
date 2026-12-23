@@ -13,12 +13,16 @@ class HaelfteBild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const RepaintBoundary(
-    child: CustomPaint(painter: _HaelfteMaler(), size: Size.infinite),
+    child: CustomPaint(painter: HaelfteMaler(), size: Size.infinite),
   );
 }
 
-class _HaelfteMaler extends CustomPainter {
-  const _HaelfteMaler();
+/// Der Maler dazu, auch für die Bilder der Shopseite (tool/steam/figuren.dart).
+class HaelfteMaler extends CustomPainter {
+  const HaelfteMaler({this.faden = true});
+
+  /// Der rote Faden vom Blatt bis an den rechten Rand.
+  final bool faden;
 
   static const _papier = Color(0xFFF1E9DA);
   static const _schwarz = Color(0xFF121013);
@@ -98,13 +102,14 @@ class _HaelfteMaler extends CustomPainter {
       ..restore();
 
     // Der Faden: vom Blatt quer durch das, was fehlt, und aus dem Bild.
-    final faden = Path()
+    if (!faden) return canvas.restore();
+    final linie = Path()
       ..moveTo(41, 60)
       ..cubicTo(58, 71, 74, 49, 92, 55)
       ..cubicTo(108, 60, 118, 45, 170, 38);
     canvas
       ..drawPath(
-        faden.shift(const Offset(0.6, 1.4)),
+        linie.shift(const Offset(0.6, 1.4)),
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.1
@@ -112,7 +117,7 @@ class _HaelfteMaler extends CustomPainter {
           ..maskFilter = const ui.MaskFilter.blur(BlurStyle.normal, 1),
       )
       ..drawPath(
-        faden,
+        linie,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.95
@@ -128,5 +133,5 @@ class _HaelfteMaler extends CustomPainter {
   static Path _stueck(Papierstueck s) => s.eckig ? (Path()..addPolygon(s.punkte, !s.offen)) : SchattenrissMaler.kurve(s.punkte, zu: !s.offen);
 
   @override
-  bool shouldRepaint(_HaelfteMaler alt) => false;
+  bool shouldRepaint(HaelfteMaler alt) => alt.faden != faden;
 }
