@@ -3785,7 +3785,10 @@
    "titel": "Es läutet",
    "personen": {
     "petersen": "an_der_waage",
-    "enzo": "am_kuchen_foyer"
+    "enzo": [
+     16.5,
+     18.5
+    ]
    }
   },
   {
@@ -4513,14 +4516,17 @@
    "titel": "Hundert Meter",
    "zu": "foyermitte_oben",
    "personen": {
-    "burgwart": "im_gang",
+    "burgwart": [
+     18.5,
+     20.5
+    ],
     "hedda": [
      5.5,
      8.5
     ],
     "frank": [
      5.5,
-     19.5
+     18.5
     ]
    }
   },
@@ -4779,6 +4785,16 @@
    ],
    "titel": "Alle da",
    "zu": "am_langen_tisch"
+  },
+  {
+   "id": "vorgelesen11",
+   "zeilen": [
+    "Hedda lässt sich jede Zeile vorlesen. Beim letzten Satz nickt sie. „Kein Wort zu viel“, sagt sie. Dann überlegt sie. „Und keins zu wenig. Das ist neu.“"
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Kein Wort zu viel"
   },
   {
    "id": "zehn11",

@@ -1297,7 +1297,7 @@ milo: Das ist die Gondel! Die fährt!
 = That’s the gondola! It’s moving!
 hedda: Laufen Sie. Hundertzwölf Sekunden. Es sind nur noch hundertfünf.
 = Run. A hundred and twelve seconds. It’s only a hundred and five now.
-+personen petersen=an_der_waage enzo=am_kuchen_foyer
++personen petersen=an_der_waage enzo=16.5/18.5
 
 @ziel z_seil11 wenn=ereignis:weg11 fertig=ereignis:haelt11
 # Die Gondel fährt hinunter. Lauf zur Bergstation!
@@ -2017,7 +2017,7 @@ Du liest langsam. „Eine Reporterin wird aus Ihnen nie.“ Am anderen Ende hör
 
 @ereignis satz11 wenn=wahl:karte11=frank12|wahl:karte11=milo12|wahl:karte11=selbst12
 # Die andere Hälfte
-= The other half
+= The Other Half
 marcy: Den ersten Satz kenne ich. Er hat sich eine ganze Nacht lang meine Bänder angehört, und am Morgen hat er ihn gesagt. Nur den einen. Drei Finger, und weg war er.
 = I know the first sentence. He listened to my tapes for a whole night, and in the morning he said it. Only that one. Three fingers, and he was gone.
 Der Wind geht. Man hört ein Seil, das leise singt.
@@ -2237,7 +2237,7 @@ gast11: Neun Jahre lang war ich wütend. Ich habe sehr viel Kraft übrig.
 = I was angry for nine years. I’ve got a great deal of strength left over.
 wachsmuth: Station drei zieht im Sitzen! Eingetragen!
 = Ward three is pulling sitting down! It’s in the book!
-+personen burgwart=im_gang hedda=5.5/8.5 frank=5.5/19.5
++personen burgwart=18.5/20.5 hedda=5.5/8.5 frank=5.5/18.5
 
 @ziel z_reihe11 wenn=ereignis:tau11 fertig=raetsel:r_reihe11
 # Hundert Leute, ein Kabel, und alle reden durcheinander. Stell sie auf.
@@ -2612,13 +2612,17 @@ Heraufgekommen ist sie, weil {warum}.
 = Enzo fetched her
 - sie darum gebeten hat
 = she asked
-! Hedda lässt sich jede Zeile vorlesen. Beim letzten Satz nickt sie. „Kein Wort zu viel“, sagt sie. Dann überlegt sie. „Und keins zu wenig. Das ist neu.“
-= Hedda has every line read out to her. At the last one she nods. “Not a word too many,” she says. Then she considers. “And not one too few. That’s new.”
 @fakt a11_protokoll schrift bleibt
 # Das Sendeprotokoll
 = The broadcast log
 Fünf Zeilen, von Hedda diktiert, von dir geschrieben. Es ist das erste Protokoll der Tannenhöhe, in dem nichts fehlt.
 = Five lines, dictated by Hedda, written by you. It is the first log at Fir Hill with nothing missing.
+
+@ereignis vorgelesen11 wenn=bericht
+# Kein Wort zu viel
+= Not a word too many
+Hedda lässt sich jede Zeile vorlesen. Beim letzten Satz nickt sie. „Kein Wort zu viel“, sagt sie. Dann überlegt sie. „Und keins zu wenig. Das ist neu.“
+= Hedda has every line read out to her. At the last one she nods. “Not a word too many,” she says. Then she considers. “And not one too few. That’s new.”
 
 @ziel z_alles11 wenn=bericht fertig=ereignis:zehn11
 # Noch eine Minute. Am Regiepult ist ein Knopf, den nie jemand gedrückt hat.

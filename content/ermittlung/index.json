@@ -82,7 +82,8 @@
   "abendfrieden_09",
   "geschichte_09",
   "geschichte_10",
-  "geschichte_11"
+  "geschichte_11",
+  "geschichte_12"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -997,6 +998,17 @@
     "en": "New Year’s Eve, one minute to eleven. A hundred people are quiet, and one lamp is still off."
    },
    "minuten": 135
+  },
+  "geschichte_12": {
+   "titel": {
+    "de": "Die andere Hälfte",
+    "en": "The Other Half"
+   },
+   "untertitel": {
+    "de": "Neujahr, neun Sekunden davor. Niemand weiß, was jetzt kommt. Das ist neu.",
+    "en": "New Year’s Day, nine seconds before. Nobody knows what comes next. That is new."
+   },
+   "minuten": 105
   }
  },
  "bleibende": {
@@ -1947,7 +1959,21 @@
   "a11_hedda": "geschichte_11",
   "a11_hinauf": "geschichte_11",
   "a11_da": "geschichte_11",
-  "a11_protokoll": "geschichte_11"
+  "a11_protokoll": "geschichte_11",
+  "a12_null": "geschichte_12",
+  "a12_ich": "geschichte_12",
+  "a12_elsbeth": "geschichte_12",
+  "a12_seite_zwei": "geschichte_12",
+  "a12_rojda": "geschichte_12",
+  "a12_namen": "geschichte_12",
+  "a12_ende_post": "geschichte_12",
+  "a12_ende_haus": "geschichte_12",
+  "a12_ende_radio": "geschichte_12",
+  "a12_loecher": "geschichte_12",
+  "a12_hundert": "geschichte_12",
+  "a12_scheren": "geschichte_12",
+  "a12_bank": "geschichte_12",
+  "a12_bericht": "geschichte_12"
  },
  "orte": [
   "bahnhof",
