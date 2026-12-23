@@ -1,6 +1,7 @@
 // Die zweite Sprache der Inhalte (`content/sprachen/`): Die Tafeln greifen beim Laden, die Kennungen
 // bleiben, und in einer fertig übersetzten Akte steht kein deutscher Text mehr.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,19 @@ void main() {
   tearDown(() => sprache.value = 'de');
 
   test('auf Deutsch liest die App das Bündel selbst', () => expect(identical(inhalte(rootBundle), rootBundle), isTrue));
+
+  test('Oberfläche: jeder Schlüssel ist auf Englisch da, mit allen Zweigen seiner Auswahl', () {
+    Map<String, Object?> arb(String s) => jsonDecode(File('lib/l10n/app_$s.arb').readAsStringSync()) as Map<String, Object?>;
+    final de = arb('de'), en = arb('en');
+    Set<String> zweige(String t) => t.contains(', select,') ? {for (final m in RegExp(r'(\w+)\{').allMatches(t)) m[1]!} : const {};
+    expect([for (final k in de.keys) if (!k.startsWith('@') && !en.containsKey(k)) k], isEmpty);
+    // Kommt eine Übersetzung ohne Auswahl aus, braucht sie die Zweige nicht.
+    expect([
+      for (final e in en.entries)
+        if (e.value case final String t when !e.key.startsWith('@') && t.contains(', select,'))
+          for (final z in zweige(de[e.key] as String? ?? '').difference(zweige(t))) '${e.key}: $z',
+    ], isEmpty);
+  });
 
   test('Dateien ohne Tafel bleiben, wie sie sind', () {
     expect(Sprachtafel.akteVon('content/scenarios/ravensmoor.json'), isNull);
