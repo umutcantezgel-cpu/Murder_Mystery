@@ -145,6 +145,8 @@ class Klang {
           return await SoLoud.instance.loadAsset('assets/klang/musik/$name.ogg', mode: LoadMode.disk);
         } catch (e) {
           debugPrint('Klang $name fehlt: $e');
+          // Im Browser war vielleicht nur kurz das Netz weg: Der nächste Wunsch versucht es neu.
+          unawaited(_laedt.remove(name));
           return null;
         }
       }();
