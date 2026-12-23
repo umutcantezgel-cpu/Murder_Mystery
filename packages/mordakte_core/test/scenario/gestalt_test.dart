@@ -21,7 +21,10 @@ void main() {
   test('Einrichtung der Detektei', () {
     String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
     expect(g('wardrobe', 'Der verschlossene Schrank'), 'siegelschrank');
+    expect(g('wardrobe', 'Vales versiegelter Schrank'), 'valeschrank');
     expect(g('statue', 'Büste von Vale'), 'bueste');
+    expect(g('statue', 'Büste von Vale mit Schal'), 'bueste_schal');
+    expect(g('statue', 'Büste von Vale ohne Nase'), 'bueste_nasenlos');
     expect(g('desk', 'Tisch mit dem Tonbandgerät'), 'tonbandtisch');
     expect(g('cabinet', 'Kommode mit dem Radio'), 'radiokommode');
     expect(g('party_truhe', 'Alte Seekiste'), 'seekiste');
