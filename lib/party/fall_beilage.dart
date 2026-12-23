@@ -1,3 +1,5 @@
+import 'dart:math' show min;
+
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
 
@@ -33,27 +35,51 @@ class _FallBeilageState extends State<FallBeilage> {
     return _gelesen[(sprache.value, widget.sitzung.daten.fall)];
   }).catchError((Object _) => null);
 
+  /// Was Rand, Schrift und Abstand des Fotos zusätzlich zum Bild an Höhe brauchen.
+  static const _fotoRest = 74.0;
+
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-        listenable: widget.sitzung,
-        builder: (context, _) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            FutureBuilder<AkteInfo?>(
-              future: _akte,
-              initialData: _gelesen[(sprache.value, widget.sitzung.daten.fall)],
-              builder: (context, snap) => switch (snap.data) {
-                null => const SizedBox.shrink(),
-                final akte => Padding(
-                    padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s12, MMass.s24, MMass.s8),
-                    child: AkteTatortfoto(akte: akte, seitenverhaeltnis: 8 / 5, neigung: -0.022, klammer: true, beschriftung: akte.titel),
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          final zeilen = MediaQuery.textScalerOf(context).scale(22) * 1.25 + 2;
+          final verlauf = 7 * zeilen + 56;
+          // Bei wenig Höhe wird erst das Foto kleiner, dann fällt es weg.
+          final bild = min((box.maxWidth - MMass.s12 - MMass.s24 - 16) / 1.6, box.maxHeight - verlauf - _fotoRest);
+          return ListenableBuilder(
+            listenable: widget.sitzung,
+            builder: (context, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (bild >= 84)
+                  FutureBuilder<AkteInfo?>(
+                    future: _akte,
+                    initialData: _gelesen[(sprache.value, widget.sitzung.daten.fall)],
+                    builder: (context, snap) => switch (snap.data) {
+                      null => const SizedBox.shrink(),
+                      final akte => Padding(
+                          padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s12, MMass.s24, MMass.s8 + MMass.s16),
+                          child: AkteTatortfoto(
+                            akte: akte,
+                            seitenverhaeltnis: (box.maxWidth - MMass.s12 - MMass.s24 - 16) / bild,
+                            neigung: -0.022,
+                            klammer: true,
+                            beschriftung: akte.titel,
+                          ),
+                        ),
+                    },
                   ),
-              },
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.topCenter,
+                    child: SizedBox(width: box.maxWidth, child: _Verlauf(phase: widget.sitzung.phase, runde: widget.sitzung.runde)),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: MMass.s16),
-            _Verlauf(phase: widget.sitzung.phase, runde: widget.sitzung.runde),
-          ],
-        ),
+          );
+        },
       );
 }
 

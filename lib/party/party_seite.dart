@@ -125,8 +125,7 @@ class PartyAblauf extends StatelessWidget {
       akte: s.daten.fall,
       child: ListenableBuilder(
         listenable: s,
-        builder: (context, _) => AnimatedSwitcher(
-          duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 350),
+        builder: (context, _) => MAbschnittswechsel(
           child: KeyedSubtree(
             // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
             key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),

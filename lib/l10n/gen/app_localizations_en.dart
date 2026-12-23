@@ -143,6 +143,17 @@ class LEn extends L {
   String get party_solo_vorheriges => 'Previous conversation';
 
   @override
+  String party_solo_fortschritt_mehrere(Object bis, Object gesamt, Object von) {
+    return 'Conversations $von to $bis of $gesamt';
+  }
+
+  @override
+  String get party_solo_gehoert_mehrere => 'Heard them, next conversations';
+
+  @override
+  String get party_solo_vorherige => 'Previous conversations';
+
+  @override
   String get party_solo_fertig =>
       'You have heard every statement. Now you decide on the map.';
 

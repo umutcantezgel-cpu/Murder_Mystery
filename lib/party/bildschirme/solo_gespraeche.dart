@@ -21,28 +21,53 @@ class SoloGespraecheBildschirm extends StatefulWidget {
 }
 
 class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
-  int _nummer = 0;
+  /// Das erste Gespräch auf dem Tisch. Ein fortgesetzter Abend beginnt beim ersten ungehörten.
+  late int _nummer = _ersteUngehoerte();
   PartySitzung get s => widget.sitzung;
+
+  int _ersteUngehoerte() {
+    final liste = s.soloGespraeche, gehoert = {for (final n in s.soloNotizen) n.id};
+    final i = liste.indexWhere((g) => !gehoert.contains(g.id));
+    return i < 0 ? liste.length : i;
+  }
+
+  /// Auf der Doppelseite liegen vier Protokolle nebeneinander, am Anfang neben dem Erzähler zwei.
+  static const _breit = 4;
+  int _anzahl(BuildContext context) => !MRahmen.doppelseite(context)
+      ? 1
+      : _nummer == 0 && s.erzaehler.isNotEmpty
+          ? 2
+          : _breit;
+
+  void _zurueck(BuildContext context) => setState(() {
+        final ab = _nummer - (MRahmen.doppelseite(context) ? _breit : 1);
+        // Auf der ersten Seite liegen zwei: Von dort an geht es in Vierern weiter.
+        _nummer = ab < 2 && MRahmen.doppelseite(context) ? 0 : ab.clamp(0, _nummer);
+      });
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: s,
         builder: (context, _) {
           final liste = s.soloGespraeche;
-          final g = _nummer < liste.length ? liste[_nummer] : null;
+          final offen = liste.skip(_nummer).take(_anzahl(context)).toList();
+          final mehrere = MRahmen.doppelseite(context);
+          final danach = liste.length - _nummer - offen.length;
           return PartyRahmen(
             key: ValueKey('solo-${s.runde}-$_nummer'),
             marke: s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
             titel: s.ui('ui.solo.gespraeche'),
             untertitel: s.ui('ui.solo.gespraeche_hinweis'),
             aktionen: [
-              if (_nummer > 0) PartyKnopf(text: s.ui('ui.solo.vorheriges'), haupt: false, onPressed: () => setState(() => _nummer--)),
-              if (g != null)
+              if (_nummer > 0) PartyKnopf(text: s.ui(mehrere ? 'ui.solo.vorherige' : 'ui.solo.vorheriges'), haupt: false, onPressed: () => _zurueck(context)),
+              if (offen.isNotEmpty)
                 PartyKnopf(
-                  text: s.ui('ui.solo.gehoert'),
+                  text: s.ui(mehrere ? 'ui.solo.gehoert_mehrere' : 'ui.solo.gehoert'),
                   onPressed: () {
-                    s.soloGespraechGelesen(g.id);
-                    setState(() => _nummer++);
+                    for (final g in offen) {
+                      s.soloGespraechGelesen(g.id);
+                    }
+                    setState(() => _nummer += offen.length);
                   },
                 ),
               if (s.kannWeiter) PartyKnopf(text: s.ui('ui.runde.weiter'), onPressed: s.weiter),
@@ -54,21 +79,63 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
                   ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
                   const SizedBox(height: 20),
                 ],
-                if (g != null) ...[
-                  Text(s.ui('ui.solo.fortschritt', {'nr': '${_nummer + 1}', 'gesamt': '${liste.length}'}), style: context.schrift.marke),
-                  const SizedBox(height: 14),
-                  _Stapel(tiefe: (liste.length - _nummer - 1).clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g)),
-                ] else
+                if (offen.isEmpty)
                   MBlatt(
                     art: PapierArt.notiz,
                     neigung: -0.006,
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
                     child: MGanzeWorte(s.ui('ui.solo.fertig'), stil: MPapierSchrift.hand.copyWith(fontSize: 22)),
+                  )
+                else ...[
+                  Text(
+                    offen.length == 1
+                        ? s.ui('ui.solo.fortschritt', {'nr': '${_nummer + 1}', 'gesamt': '${liste.length}'})
+                        : s.ui('ui.solo.fortschritt_mehrere', {'von': '${_nummer + 1}', 'bis': '${_nummer + offen.length}', 'gesamt': '${liste.length}'}),
+                    style: context.schrift.marke,
                   ),
+                  const SizedBox(height: 14),
+                  if (offen.length == 1)
+                    _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: offen.single))
+                  else
+                    _Tisch(
+                      blaetter: [
+                        for (final (i, g) in offen.indexed)
+                          i < offen.length - 1
+                              ? BotSprechblase(sitzung: s, gespraech: g)
+                              : _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g)),
+                      ],
+                    ),
+                ],
               ],
             ),
           );
         },
+      );
+}
+
+/// Protokolle in zwei Spalten, zeilenweise zu lesen: links, rechts, darunter links, rechts.
+class _Tisch extends StatelessWidget {
+  const _Tisch({required this.blaetter});
+
+  final List<Widget> blaetter;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final spalte in const [0, 1]) ...[
+            if (spalte > 0) const SizedBox(width: MMass.s24),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (i, blatt) in blaetter.indexed)
+                    if (i % 2 == spalte) Padding(padding: const EdgeInsets.only(bottom: MMass.s24), child: blatt),
+                ],
+              ),
+            ),
+          ],
+        ],
       );
 }
 

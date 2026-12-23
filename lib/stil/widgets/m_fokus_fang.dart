@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../fokus_rahmen.dart';
@@ -11,13 +13,22 @@ class MZurueckIntent extends Intent {
 
 /// Sucht in einem Bereich den Knopf, der ohne Wahl am nächsten liegt.
 abstract final class MFokus {
-  /// Der erste freie Hauptknopf unter [bereich]. Ist keiner frei, fehlt noch eine
+  static final _szenen = Expando<bool>('Szene');
+
+  /// Meldet [k] als Szene, in der jemand selbst läuft: Ist sie frei, gehören ihr die Tasten.
+  static void alsSzene(FocusNode k) => _szenen[k] = true;
+
+  /// Der erste freie Hauptknopf unter [bereich] oder, wenn [szene] gilt, die spielbare Szene. Ist keiner frei, fehlt noch eine
   /// Wahl: dann die erste Karte im Inhalt, sonst der erste freie Knopf.
-  static FocusNode? hauptknopf(FocusNode bereich) {
+  static FocusNode? hauptknopf(FocusNode bereich, {bool szene = true}) {
     FocusNode? karte;
     FocusNode? knopf;
     for (final k in bereich.traversalDescendants) {
-      if (k.context == null) continue;
+      if (k.context == null || k is FocusScopeNode) continue;
+      if (inSzene(k)) {
+        if (szene) return k;
+        continue;
+      }
       switch (_art(k)) {
         case RahmenKnopf(gesperrt: true) || RahmenNebensache():
           continue;
@@ -31,6 +42,25 @@ abstract final class MFokus {
     }
     return karte ?? knopf;
   }
+
+  /// Der freie Knopf unter [bereich], der [mitte] am nächsten liegt.
+  static FocusNode? naechster(FocusNode bereich, Offset mitte) {
+    FocusNode? bester;
+    var weite = double.infinity;
+    for (final k in bereich.traversalDescendants) {
+      if (k is FocusScopeNode || inSzene(k) || !(k.context?.mounted ?? false)) continue;
+      final art = _art(k);
+      if (art is RahmenKnopf && art.gesperrt) continue;
+      final d = k.rect.center - mitte;
+      // Untereinander liegt meist, was zusammengehört: quer zählt nur halb.
+      final w = d.dy.abs() + d.dx.abs() / 2;
+      if (w < weite) (bester, weite) = (k, w);
+    }
+    return bester;
+  }
+
+  /// Gehören die Tasten gerade der Szene?
+  static bool inSzene(FocusNode k) => _szenen[k] ?? false;
 
   /// Liegt der Fokus auf einem Knopf, der gerade nichts tut?
   static bool gesperrt(FocusNode k) => switch (_art(k)) {
@@ -86,12 +116,18 @@ class _MFokusFangState extends State<MFokusFang> {
 
   @override
   void dispose() {
-    final vorher = _vorher;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final jetzt = FocusManager.instance.primaryFocus;
-      // Hat schon etwas anderes den Fokus (die nächste Karte), bleibt es dabei.
-      if ((jetzt == null || jetzt is FocusScopeNode) && vorher != null && vorher.context != null && vorher.canRequestFocus) vorher.requestFocus();
-    });
+    final vorher = _vorher, aussen = _bereich.enclosingScope;
+    // Erst wenn feststeht, wer den Fokus hat: Geht im selben Bild schon das nächste Fenster auf, behält es ihn.
+    WidgetsBinding.instance.addPostFrameCallback((_) => scheduleMicrotask(() {
+          final jetzt = FocusManager.instance.primaryFocus;
+          if (jetzt != null && jetzt != aussen) return;
+          if (vorher != null && vorher.canRequestFocus && (vorher.context?.mounted ?? false)) {
+            vorher.requestFocus();
+          } else if (aussen != null && FokusRahmen.sichtbar) {
+            // Der Knopf von damals ist weg (er lag im Fenster davor): zurück in die Szene oder auf den Hauptknopf.
+            MFokus.hauptknopf(aussen)?.requestFocus();
+          }
+        }));
     _bereich.dispose();
     super.dispose();
   }

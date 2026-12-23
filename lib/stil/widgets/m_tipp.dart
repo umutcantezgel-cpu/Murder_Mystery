@@ -11,18 +11,24 @@ class MTipp extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => FocusableActionDetector(
-        enabled: onTap != null,
-        includeFocusSemantics: false,
-        mouseCursor: onTap == null ? MouseCursor.defer : SystemMouseCursors.click,
+  Widget build(BuildContext context) => Actions(
+        // Kein FocusableActionDetector: Der hält auf dem PC auch bei gesperrten Flächen mit den Pfeilen an.
         actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(
-            onInvoke: (_) {
-              onTap?.call();
-              return null;
-            },
-          ),
+          if (onTap case final tippen?)
+            ActivateIntent: CallbackAction<ActivateIntent>(
+              onInvoke: (_) {
+                tippen();
+                return null;
+              },
+            ),
         },
-        child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: child),
+        child: Focus(
+          canRequestFocus: onTap != null,
+          includeSemantics: false,
+          child: MouseRegion(
+            cursor: onTap == null ? MouseCursor.defer : SystemMouseCursors.click,
+            child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: child),
+          ),
+        ),
       );
 }

@@ -317,6 +317,33 @@ void main() {
     s.dispose();
   });
 
+  testWidgets('Altakte am PC: mehrere Gespräche liegen auf einmal auf dem Tisch, fortgesetzt wird beim ersten ungehörten', (t) async {
+    final d = akteDaten('gewoelbe');
+    final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
+      ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
+    spieleBis(s, PartyPhase.gespraeche);
+    final alle = s.soloGespraeche.length;
+    await zeigen(t, bildschirm(s), 1280, 1);
+    expect(find.text('Gespräche 1 bis 2 von $alle'), findsOneWidget);
+    await tippen(t, s.ui('ui.solo.gehoert_mehrere'));
+    expect(s.soloNotizen, hasLength(2));
+    expect(find.byType(BotSprechblase), findsNWidgets(4));
+    await tippen(t, s.ui('ui.solo.vorherige'));
+    expect(find.text('Gespräche 1 bis 2 von $alle'), findsOneWidget);
+
+    await t.pumpWidget(const SizedBox());
+    await zeigen(t, bildschirm(s), 1280, 1);
+    expect(find.text('Gespräche 3 bis 6 von $alle'), findsOneWidget);
+    for (var i = 2; i < alle; i += 4) {
+      await tippen(t, s.ui('ui.solo.gehoert_mehrere'));
+    }
+    expect(s.soloNotizen, hasLength(alle));
+    expect(find.text(s.ui('ui.runde.weiter')), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    s.dispose();
+  });
+
   testWidgets('Notizbuch zeigt die Antworten der Befragungen, keine Bot-Dossiers', (t) async {
     final s = neueSitzung(rollen: 4, solo: true);
     spieleBis(s, PartyPhase.entscheidungen);

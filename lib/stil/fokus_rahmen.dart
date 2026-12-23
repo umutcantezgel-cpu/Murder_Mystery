@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import 'tokens.dart';
+import 'widgets/m_fokus_fang.dart';
 
 /// Messingrahmen um das Element, das gerade den Fokus hat, über allen
 /// Bildschirmen und Dialogen. Er erscheint nur, solange jemand mit Tastatur oder
@@ -32,6 +33,12 @@ class _FokusRahmenState extends State<FokusRahmen> {
   final _flaeche = GlobalKey();
   Rect? _ort;
   bool _geplant = false;
+
+  /// Der zuletzt gewählte Knopf, sein Bereich und seine Mitte auf dem Bildschirm.
+  FocusNode? _gewaehlt;
+  FocusScopeNode? _bereich;
+  Offset _mitte = Offset.zero;
+  final _frueher = Expando<bool>('schon gewählt');
 
   @override
   void initState() {
@@ -68,11 +75,34 @@ class _FokusRahmenState extends State<FokusRahmen> {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _geplant = false;
       if (!mounted) return;
+      _merken();
       final neu = _messen();
       if (neu != _ort) setState(() => _ort = neu);
       if (FokusRahmen._an.value) _plane();
     });
     if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) SchedulerBinding.instance.ensureVisualUpdate();
+  }
+
+  /// Merkt sich den gewählten Knopf. Verschwindet er mit seinem eigenen Druck (eine gestellte Frage,
+  /// eine abgelegte Karte), gibt Flutter die Wahl an irgendeinen früheren Knopf zurück, oft oben in
+  /// der Leiste. Dann rückt sie stattdessen zum nächsten Knopf an derselben Stelle.
+  void _merken() {
+    final jetzt = FocusManager.instance.primaryFocus;
+    final alt = _gewaehlt, bereich = _bereich;
+    if (jetzt != null && bereich != null && alt != null && alt != jetzt && FokusRahmen._an.value && !(alt.canRequestFocus && (alt.context?.mounted ?? false))) {
+      _gewaehlt = null;
+      final zurueckgefallen = jetzt == bereich || (jetzt.enclosingScope == bereich && (_frueher[jetzt] ?? false) && !MFokus.inSzene(jetzt));
+      final naechster = zurueckgefallen ? MFokus.naechster(bereich, _mitte) : null;
+      if (naechster != null) {
+        naechster.requestFocus();
+        return;
+      }
+    }
+    if (jetzt == null || jetzt is FocusScopeNode || !(jetzt.context?.mounted ?? false)) return;
+    _gewaehlt = jetzt;
+    _bereich = jetzt.enclosingScope;
+    _frueher[jetzt] = true;
+    _mitte = jetzt.rect.center;
   }
 
   Rect? _messen() {
@@ -85,7 +115,8 @@ class _FokusRahmenState extends State<FokusRahmen> {
     final eigen = _flaeche.currentContext?.findRenderObject();
     if (knoten == null || knoten is FocusScopeNode || feld is! RenderBox || eigen is! RenderBox || !feld.attached || !feld.hasSize) return null;
     final r = MatrixUtils.transformRect(feld.getTransformTo(eigen), Offset.zero & feld.size);
-    // Die Karte und ganze Seiten brauchen keinen Rahmen.
+    // Die Szene und ganze Seiten brauchen keinen Rahmen.
+    if (MFokus.inSzene(knoten)) return null;
     if (r.width > eigen.size.width * 0.9 && r.height > eigen.size.height * 0.6) return null;
     if (r.isEmpty || !r.overlaps(Offset.zero & eigen.size)) return null;
     return Rect.fromLTRB(r.left.roundToDouble(), r.top.roundToDouble(), r.right.roundToDouble(), r.bottom.roundToDouble()).inflate(5);

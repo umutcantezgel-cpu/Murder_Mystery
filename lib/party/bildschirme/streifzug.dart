@@ -9,6 +9,7 @@ import '../../game/game_view.dart';
 import '../../game/szenen_erweiterung.dart';
 import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
+import '../../stil/fokus_rahmen.dart';
 import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
 import '../karten_quelle.dart';
@@ -19,6 +20,7 @@ import '../sitzung.dart';
 import '../stand/befragung_stand.dart';
 import '../streifzug_karte.dart';
 import '../streifzug_steuerung.dart';
+import '../szenen_tasten.dart';
 import 'befragung.dart';
 import 'einfluss_teile.dart';
 import 'karte.dart';
@@ -265,6 +267,10 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
   String? _vorbereitet;
   String? _befragt;
 
+  /// Fokus der Szene und der Bereich der Karten daneben (Tastatur und Controller).
+  final _szene = FocusNode(debugLabel: 'MordakteScene');
+  final _papier = FocusNode(debugLabel: 'Streifzugliste', canRequestFocus: false, skipTraversal: true);
+
   /// Treffen, die schon gemeldet sind (je Befragung einmal).
   final Set<String> _gemeldet = {};
 
@@ -317,6 +323,8 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     a.removeListener(_abendGeaendert);
     a.steuerung.abmelden(this);
     unawaited(_karte?.dispose());
+    _szene.dispose();
+    _papier.dispose();
     super.dispose();
   }
 
@@ -481,6 +489,11 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       _vorbereitet = null;
     });
     _melden();
+    if (!FokusRahmen.sichtbar) return;
+    // Mit Tasten geht es in der Szene weiter, nicht auf dem Knopf, der zuletzt gewählt war.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _offen == null && _szene.context != null) _szene.requestFocus();
+    });
   }
 
   @override
@@ -551,7 +564,11 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     // Auf dem PC steht das Papier links und die Szene füllt den Rest.
     if (MRahmen.doppelseite(context)) {
       final start = _offen == streifzugStart;
-      return PartyRahmen(
+      return SzenenTasten(
+        szene: _szene,
+        frei: _offen == null && _modus == StreifzugModus.streifzug,
+        liste: () => SzenenTasten.waehleIn(_papier),
+        child: PartyRahmen(
         marke: s.ui('ui.allgemein.runde', {'nr': '${a.runde}'}),
         titel: l.streifzug_titel,
         scroll: start,
@@ -559,8 +576,9 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
         aktionen: aktionen,
         linkeSpalte: start
             ? _kopfzeile(l)
-            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_kopfzeile(l), const SizedBox(height: 12), panel]),
+            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_kopfzeile(l), const SizedBox(height: 12), Focus(focusNode: _papier, child: panel)]),
         child: start ? panel : karte,
+        ),
       );
     }
     return PartyRahmen(
@@ -617,6 +635,7 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
     return GameView(
       key: const ValueKey('streifzug-karte'),
       session: k,
+      fokus: _szene,
       steuerung: _offen == null && _modus == StreifzugModus.streifzug,
       kameraPassend: true,
       umgebung: SzenenUmgebung(mitte: Color.lerp(MFarben.von(context).nachtOben, MFarben.von(context).schein, 0.1)!, rand: MFarben.von(context).grund),
@@ -659,11 +678,17 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
         ],
       );
     }
-    if (offen == streifzugUhr) return _schliessbar(l, a.uhr(context));
-    if (offen == streifzugTisch) return _schliessbar(l, _tischKarte(l));
-    if (offen.startsWith(StreifzugMarke.treffPraefix)) return _befragung(l, offen.substring(StreifzugMarke.treffPraefix.length));
-    if (offen.startsWith(StreifzugMarke.erkundePraefix)) return _erkundung(l, offen.substring(StreifzugMarke.erkundePraefix.length));
-    return _leiste(l);
+    final karte = offen == streifzugUhr
+        ? _schliessbar(l, a.uhr(context))
+        : offen == streifzugTisch
+            ? _schliessbar(l, _tischKarte(l))
+            : offen.startsWith(StreifzugMarke.treffPraefix)
+                ? _befragung(l, offen.substring(StreifzugMarke.treffPraefix.length))
+                : offen.startsWith(StreifzugMarke.erkundePraefix)
+                    ? _erkundung(l, offen.substring(StreifzugMarke.erkundePraefix.length))
+                    : null;
+    // Die offene Karte nimmt der Szene die Tasten ab; Escape legt sie weg.
+    return karte == null ? _leiste(l) : MFokusFang(key: ValueKey('fang-$offen'), onZurueck: schliessen, child: karte);
   }
 
   Widget _schliessbar(L l, Widget inhalt, {String? text}) => Column(
@@ -752,6 +777,11 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
       mainAxisSize: MainAxisSize.min,
       children: [
         for (final h in hinweise) _hinweis(h),
+        if (widget.vollbild && MRahmen.doppelseite(context) && Eingabe.tastatur && karten.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(children: [Expanded(child: Text(l.rechner_taste_liste, style: context.schrift.leise)), const MTaste('L', pad: 'X', hell: true)]),
+          ),
         if (widget.vollbild && MRahmen.doppelseite(context))
           for (final k in karten) Padding(padding: const EdgeInsets.only(bottom: 10), child: k)
         else SingleChildScrollView(

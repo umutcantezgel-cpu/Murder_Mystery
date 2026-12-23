@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../session/game_session.dart';
 import '../stil/eingabe.dart';
+import '../stil/widgets/m_fokus_fang.dart' show MFokus;
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
 import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
@@ -83,6 +84,7 @@ class _GameViewState extends State<GameView> {
     super.initState();
     _game = _createGame(widget.session);
     _joy.addListener(_onJoy);
+    MFokus.alsSzene(_focus);
   }
 
   MordakteGame _createGame(GameSession s) => MordakteGame(session: s)
@@ -107,7 +109,8 @@ class _GameViewState extends State<GameView> {
     if (widget.steuerung && !old.steuerung) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final jetzt = FocusManager.instance.primaryFocus;
-        if (mounted && widget.steuerung && (jetzt == null || jetzt is FocusScopeNode) && (ModalRoute.of(context)?.isCurrent ?? true)) _focus.requestFocus();
+        // Liegt ein Fenster darüber, hat es seinen eigenen Bereich und behält die Tasten.
+        if (mounted && widget.steuerung && (jetzt == null || jetzt == FocusScope.of(context)) && (ModalRoute.of(context)?.isCurrent ?? true)) _focus.requestFocus();
       });
     }
   }
@@ -226,11 +229,18 @@ class _GameViewState extends State<GameView> {
         return Stack(
           fit: StackFit.expand,
           children: [
-            GameWidget(
-              key: ObjectKey(_game),
-              game: _game,
-              focusNode: _focus,
-              autofocus: widget.steuerung,
+            // Eine reine Ansicht liegt den Pfeilen nicht im Weg: Aus ihr fände sonst niemand zurück zu den Knöpfen.
+            ExcludeFocusTraversal(
+              excluding: !widget.steuerung,
+              // Die Welt reicht über das Bild hinaus: Ohne Rand malte sie über Leiste und Papier daneben.
+              child: ClipRect(
+                child: GameWidget(
+                  key: ObjectKey(_game),
+                  game: _game,
+                  focusNode: _focus,
+                  autofocus: widget.steuerung,
+                ),
+              ),
             ),
             if (widget.steuerung) Listener(
               behavior: HitTestBehavior.opaque,

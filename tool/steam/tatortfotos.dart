@@ -28,7 +28,7 @@ Future<void> _male(WidgetTester tester, String name, Widget kind, {required doub
 }
 
 void main() {
-  for (final id in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss']) {
+  for (final id in ['schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
     testWidgets('Tatortfoto $id', (tester) => _male(
           tester,
           id,
