@@ -308,49 +308,95 @@ def _verschluckt(s, hoert):
     return max(difflib.SequenceMatcher(None, _glatt(x)[:4], _glatt(hoert)[:4], autojunk=False).ratio() for x in (s, gesprochen(s))) < 0.6
 
 
+def _abzug(s, hoert, sekunden):
+    """Zu lang heißt: Die Stimme hat gestockt oder etwas dazuerfunden. Ein
+    verschluckter Anfang („Beklagst“ statt „Du klagst“) fällt sofort auf."""
+    return 0.1 * (not 8.5 < len(s) / sekunden < 22) + 0.06 * _verschluckt(s, hoert)
+
+
+def _hoere(ohr, probe):
+    teile, _ = ohr.transcribe(probe, language=KURZ, beam_size=1, condition_on_previous_text=False, without_timestamps=True)
+    return ''.join(t.text for t in teile).strip()
+
+
+def _gemeinsam(ohr, paket):
+    """Hört mehrere Abschnitte (Text, Ton) in einem Fenster und teilt das
+    Gehörte auf. Was zwischen zwei Abschnitten dazukam, zählt bei beiden."""
+    import numpy as np
+
+    hoert = _glatt(_hoere(ohr, np.concatenate([y for _, x in paket for y in (x, np.zeros(9600, 'f4'))])))
+    soll = [_glatt(gesprochen(s)) for s, _ in paket]
+    gleich = [b for b in difflib.SequenceMatcher(None, ''.join(soll), hoert, autojunk=False).get_matching_blocks() if b.size]
+    ab = 0
+    for (s, x), w in zip(paket, soll):
+        bis = ab + len(w)
+        von = max((b.b + min(b.size, ab - b.a) for b in gleich if b.a < ab), default=0)
+        ende = min((b.b + max(0, bis - b.a) for b in gleich if b.a + b.size > bis), default=len(hoert))
+        ab = bis
+        h = hoert[von:ende]
+        yield difflib.SequenceMatcher(None, w, h, autojunk=False).ratio() - _abzug(s, h, len(x) / 16000), h
+
+
 def pruefen(arbeit, teil='0/1', grenze=0.94):
     import librosa
     import soundfile as sf
     from faster_whisper import WhisperModel
 
     i, n = map(int, teil.split('/'))
-    # Das kleine Modell hört schnell vor, das große nur, wo jenes zweifelt.
-    ohren = [WhisperModel(m, device='cpu', compute_type='int8', cpu_threads=1) for m in ('small', 'large-v3-turbo')]
     # Jede Standdatei enthält alles bisher Geprüfte: So geht nichts verloren, wenn ein Prozess stirbt.
     alle = liste(arbeit)
     fertig, neu = {k: e for k, e in stand(arbeit).items() if k in alle}, 0
     ziel = arbeit / f'stand{i}.json'
-    for k, s in list(alle.items())[i::n]:
-        e = fertig[k] = fertig.get(k, {'versuche': 0, 'bester': None, 'wert': 0.0, 'gut': False})
-        f = arbeit / 'roh' / f'{k}_{e["versuche"]}.wav'
-        if e['gut'] or not f.exists():
-            continue
-        ton, _ = sf.read(f, dtype='float32')
-        probe = librosa.resample(ton, orig_sr=RATE, target_sr=16000)
-        wert, hoert = -1.0, ''
-        for ohr in ohren:
-            teile, _ = ohr.transcribe(probe, language=KURZ, beam_size=1, condition_on_previous_text=False, without_timestamps=True)
-            text = ''.join(t.text for t in teile).strip()
-            neuer = difflib.SequenceMatcher(None, _glatt(gesprochen(s)), _glatt(text), autojunk=False).ratio()
-            if neuer > wert:
-                wert, hoert = neuer, text
-            if wert >= 0.955:
-                break
-        # Zu lang heißt: Die Stimme hat gestockt oder etwas dazuerfunden.
-        tempo = len(s) / (len(ton) / RATE)
-        if not 8.5 < tempo < 22:
-            wert -= 0.1
-        # Ein verschluckter Anfang („Beklagst“ statt „Du klagst“) fällt sofort auf.
-        if _verschluckt(s, hoert):
-            wert -= 0.06
+
+    def notiere(k, wert, hoert, sekunden):
+        nonlocal neu
+        e = fertig[k]
         if wert > e['wert']:
-            e.update(bester=e['versuche'], wert=round(wert, 3), hoert=hoert, tempo=round(tempo, 1))
+            e.update(bester=e['versuche'], wert=round(wert, 3), hoert=hoert, tempo=round(len(alle[k]) / sekunden, 1))
         e['gut'] = e['wert'] >= grenze
         e['versuche'] += 1
         neu += 1
-        if neu % 10 == 0:
+        if neu % 20 == 0:
             ziel.write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
             print(teil, neu, flush=True)
+
+    offen = {}
+    for k in list(alle)[i::n]:
+        e = fertig.setdefault(k, {'versuche': 0, 'bester': None, 'wert': 0.0, 'gut': False})
+        f = arbeit / 'roh' / f'{k}_{e["versuche"]}.wav'
+        if not e['gut'] and f.exists():
+            offen[k] = f, sf.info(f).duration
+
+    def lies(k):
+        return librosa.resample(sf.read(offen[k][0], dtype='float32')[0], orig_sr=RATE, target_sr=16000)
+
+    # Das Ohr hört immer 30 Sekunden am Stück, also teilen sich mehrere Abschnitte ein Fenster.
+    # Wer dort zweifelsfrei zu verstehen ist, ist fertig; alle anderen hört es danach einzeln.
+    ohr, paket, laenge = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=1), [], 0
+    for k in [*sorted(offen, key=lambda k: offen[k][1]), None]:
+        if k is None or paket and laenge + offen[k][1] + 0.6 > 29:
+            toene = [(alle[p], lies(p)) for p in paket]
+            for p, (_, x), (wert, hoert) in zip(paket, toene, _gemeinsam(ohr, toene)):
+                if wert >= 0.955:
+                    notiere(p, wert, hoert, len(x) / 16000)
+                    del offen[p]
+            paket, laenge = [], 0
+        if k:
+            paket.append(k)
+            laenge += offen[k][1] + 0.6
+    print(teil, 'einzeln', len(offen), flush=True)
+
+    # Das große Modell hört nur, wo das kleine zweifelt.
+    ohren = [ohr] + ([WhisperModel('large-v3-turbo', device='cpu', compute_type='int8', cpu_threads=1)] if offen else [])
+    for k in offen:
+        s, probe, bestes = alle[k], lies(k), (-1.0, '')
+        for ohr in ohren:
+            text = _hoere(ohr, probe)
+            bestes = max(bestes, (difflib.SequenceMatcher(None, _glatt(gesprochen(s)), _glatt(text), autojunk=False).ratio(), text))
+            if bestes[0] >= 0.955:
+                break
+        sekunden = len(probe) / 16000
+        notiere(k, bestes[0] - _abzug(s, bestes[1], sekunden), bestes[1], sekunden)
     ziel.write_text(json.dumps(fertig, ensure_ascii=False, indent=0))
     print(teil, 'gut', sum(e['gut'] for e in fertig.values()), 'von', len(alle))
 
