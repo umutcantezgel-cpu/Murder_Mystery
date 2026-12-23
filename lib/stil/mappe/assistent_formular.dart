@@ -5,14 +5,15 @@ import 'package:flutter/material.dart';
 import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_rahmen.dart' show RahmenNebensache;
+import '../widgets/m_tipp.dart';
 
-/// Bausteine für Formulare auf Papier: Ankreuzfelder, Formularzeilen, ein
-/// Regler mit Messingknauf, Registerreiter für Schritte und eine Messingskala.
-/// Sie gehören zur Ermittlungsmappe (siehe `lib/stil/stil.dart`), werden aber
-/// direkt importiert.
+export 'regler.dart';
 
-/// Eine Wahl auf einem Formular: „Zutreffendes ankreuzen“. Jede Möglichkeit ist
-/// ein Kästchen mit Schreibmaschinentext; die gewählte trägt ein Tintenkreuz.
+/// Bausteine für Formulare: schräge Kacheln für eine Wahl, Eingabefelder,
+/// Schrittanzeige und (in `regler.dart`) der Pegelregler.
+
+/// Eine Wahl aus wenigen Möglichkeiten: schräge Kacheln nebeneinander, die
+/// gewählte leuchtet.
 ///
 /// Für den Bildschirmleser ist jede Möglichkeit ein Knopf mit ihrem Text, der
 /// gewählte ist ausgewählt (wie die Segmente eines Auswahlknopfs).
@@ -25,14 +26,18 @@ class MAnkreuzWahl<T> extends StatelessWidget {
   final ValueChanged<T> onWahl;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: MMass.s20,
-    runSpacing: 0,
-    children: [for (final (wert, text) in optionen) MAnkreuzFeld(text: text, gewaehlt: wert == gewaehlt, onTap: () => onWahl(wert))],
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: MMass.s4),
+    child: Wrap(
+      spacing: MMass.s4,
+      runSpacing: MMass.s8,
+      children: [for (final (wert, text) in optionen) MAnkreuzFeld(text: text, gewaehlt: wert == gewaehlt, onTap: () => onWahl(wert))],
+    ),
   );
 }
 
-/// Ein einzelnes Ankreuzfeld (siehe [MAnkreuzWahl]).
+/// Eine einzelne Möglichkeit als schräge Kachel (siehe [MAnkreuzWahl]): gewählt leuchtet sie in der
+/// Farbe der Akte. Auf echtem Papier bleibt es ein Kästchen mit Haken.
 class MAnkreuzFeld extends StatelessWidget {
   const MAnkreuzFeld({super.key, required this.text, required this.gewaehlt, required this.onTap});
 
@@ -41,43 +46,64 @@ class MAnkreuzFeld extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final papier = MFlaeche.hellVon(context);
-    final schrift = papier ? MPapierSchrift.maschine : MRohSchrift.schreibmaschine;
-    return Semantics(
-      button: true,
-      selected: gewaehlt,
-      inMutuallyExclusiveGroup: true,
-      enabled: onTap != null,
-      label: text,
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: gewaehlt,
+    inMutuallyExclusiveGroup: true,
+    enabled: onTap != null,
+    label: text,
+    onTap: onTap,
+    excludeSemantics: true,
+    child: MFlaeche.hellVon(context) ? _kaestchen() : _kachel(context),
+  );
+
+  Widget _kachel(BuildContext context) {
+    final f = MFarben.von(context);
+    return MTipp(
       onTap: onTap,
-      excludeSemantics: true,
-      // Eigene durchsichtige Fläche: der Druckschatten liegt auf dem Papier, nicht unter ihm.
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          splashFactory: NoSplash.splashFactory,
-          highlightColor: (papier ? MRoh.tinte : MRoh.papier).withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(3),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-            child: Padding(
-              padding: const EdgeInsets.only(right: MMass.s4),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  MKaestchen(gewaehlt: gewaehlt),
-                  const SizedBox(width: 10),
-                  Flexible(child: Text(text, style: schrift)),
-                ],
-              ),
-            ),
+      child: AnimatedContainer(
+        duration: MBewegung.schnell(context),
+        constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+        padding: const EdgeInsets.fromLTRB(16, 10, 26, 10),
+        decoration: ShapeDecoration(
+          color: gewaehlt ? f.akzent : f.papier.withValues(alpha: 0.07),
+          shape: MSchraege(side: BorderSide(color: gewaehlt ? f.akzent : f.linieStark)),
+        ),
+        child: Align(
+          widthFactor: 1,
+          heightFactor: 1,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            text,
+            style: MRohSchrift.schreibmaschine.copyWith(fontSize: 17, height: 1.2, fontWeight: FontWeight.w700, color: gewaehlt ? f.akzentAuf : (onTap == null ? f.papierLeise : f.papier)),
           ),
         ),
       ),
     );
   }
+
+  Widget _kaestchen() => Material(
+    type: MaterialType.transparency,
+    child: InkWell(
+      onTap: onTap,
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: MDruck.tinte.withValues(alpha: 0.06),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+        child: Padding(
+          padding: const EdgeInsets.only(right: MMass.s16),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MKaestchen(gewaehlt: gewaehlt),
+              const SizedBox(width: 10),
+              Flexible(child: Text(text, style: MDruckSchrift.maschine)),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Formularkopf auf Papier in roter Schreibmaschine (z. B. „PERSONEN AM TISCH“).
@@ -179,32 +205,7 @@ InputDecoration mPapierFeld(String platzhalter) {
     focusedErrorBorder: rand(MRoh.stempelRot, 2),
   );
 }
-/// Schieberegler in den Farben der Akte.
-class MPapierRegler extends StatelessWidget {
-  const MPapierRegler({super.key, required this.child});
 
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    return SliderTheme(
-      data: SliderTheme.of(context).copyWith(
-        trackHeight: 6,
-        activeTrackColor: f.akzent,
-        inactiveTrackColor: f.papier.withValues(alpha: 0.2),
-        activeTickMarkColor: f.akzentAuf.withValues(alpha: 0.6),
-        inactiveTickMarkColor: f.papier.withValues(alpha: 0.4),
-        tickMarkShape: const RoundSliderTickMarkShape(tickMarkRadius: 1.6),
-        thumbColor: f.papier,
-        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 12),
-        overlayColor: f.akzentSchwach,
-        overlayShape: const RoundSliderOverlayShape(overlayRadius: 22),
-      ),
-      child: child,
-    );
-  }
-}
 /// Schrittanzeige: Balken je Schritt, der aktuelle breit und benannt.
 class MRegisterSchritte extends StatelessWidget implements RahmenNebensache {
   const MRegisterSchritte({super.key, required this.namen, required this.aktuell, this.semantik, this.farbe});

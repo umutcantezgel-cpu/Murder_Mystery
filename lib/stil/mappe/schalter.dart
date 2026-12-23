@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kino.dart';
 import '../tokens.dart';
 import '../widgets/m_rahmen.dart' show RahmenNebensache;
 import '../widgets/m_tipp.dart';
@@ -32,22 +33,21 @@ class MSchalter extends StatelessWidget implements RahmenNebensache {
           child: Center(
             child: AnimatedContainer(
               duration: dauer,
-              width: 58,
+              width: 62,
               height: 30,
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(MMass.r6),
-                color: wert ? f.akzent : f.papier.withValues(alpha: 0.14),
-                border: Border.all(color: wert ? f.akzent : f.linieStark),
+              decoration: ShapeDecoration(
+                color: wert ? f.akzent : f.papier.withValues(alpha: 0.12),
+                shape: MSchraege(links: true, schraege: 9, side: BorderSide(color: wert ? f.akzent : f.linieStark, width: 1.4)),
               ),
               child: AnimatedAlign(
                 duration: dauer,
                 curve: Curves.easeOutCubic,
                 alignment: wert ? Alignment.centerRight : Alignment.centerLeft,
                 child: Container(
-                  width: 26,
-                  decoration: BoxDecoration(color: wert ? f.akzentAuf : f.papier, borderRadius: BorderRadius.circular(MMass.r10)),
-                  child: Icon(wert ? (symbolAn ?? Icons.check) : (symbolAus ?? Icons.close), size: 16, color: wert ? f.akzent : f.grund),
+                  width: 34,
+                  margin: const EdgeInsets.symmetric(vertical: 3, horizontal: 4),
+                  decoration: ShapeDecoration(color: wert ? f.akzentAuf : f.papierLeise, shape: const MSchraege(links: true, schraege: 7)),
+                  child: Icon(wert ? (symbolAn ?? Icons.check) : (symbolAus ?? Icons.close), size: 16, color: wert ? f.akzentHell : f.grund),
                 ),
               ),
             ),
@@ -81,7 +81,7 @@ class MSchalterZeile extends StatelessWidget implements RahmenNebensache {
           child: InkWell(
             onTap: () => onChanged(!wert),
             splashFactory: NoSplash.splashFactory,
-            highlightColor: MRoh.tinte.withValues(alpha: 0.06),
+            highlightColor: MRoh.papier.withValues(alpha: 0.06),
             child: Row(
               children: [
                 Expanded(child: Text(text, style: MPapierSchrift.text)),
