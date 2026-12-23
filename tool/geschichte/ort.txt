@@ -942,6 +942,8 @@ Lampen
 = Lamps
 Aushang
 = Notice
+Pinnwand mit Aushang
+= Pinboard with a notice
 Ein langer Flur. An jeder Tür steht ein Name statt einer Nummer.
 = A long corridor. Every door has a name on it instead of a number.
 Dienstzimmer
@@ -1091,8 +1093,8 @@ Ein eisernes Tor, eine Laterne und eine Bank im Schatten. Der Schatten ist um el
 = An iron gate, a lantern and a bench in the shade. By eleven o’clock the shade is taken.
 Ein Rundweg im Sand. In der Mitte wächst ein einziger Busch, und alle gießen ihn.
 = A circular path in the sand. A single bush grows in the middle, and everybody waters it.
-Hausordnung, eine Seite
-= House rules, one page
+Pinnwand mit einer Seite Hausordnung
+= Pinboard with one page of house rules
 Regal mit Romanen
 = Shelf of novels
 Ofen mit Teekanne
@@ -1880,14 +1882,14 @@ Tür von Zelle neun
 = Door of cell nine
 Tresen mit Klingel
 = Counter with a bell
-Schubladen A bis H
-= Drawers A to H
-Schubladen I bis P
-= Drawers I to P
-Schubladen Q bis Z
-= Drawers Q to Z
-Hutablage
-= Hat stand
+Aktenschrank A bis H
+= Filing cabinet A to H
+Aktenschrank I bis P
+= Filing cabinet I to P
+Aktenschrank Q bis Z
+= Filing cabinet Q to Z
+Garderobe mit Hüten
+= Coat stand with hats
 Sessel am Fenster
 = Armchair by the window
 Teetischchen
@@ -1898,8 +1900,10 @@ Schaukasten mit schwarzen Bildern
 = Display case with black pictures
 Langer Tisch mit Linealen
 = Long table with rulers
-Brett mit Scheren
-= Rack of scissors
+Pinnwand mit Scheren
+= Pinboard with scissors
+Pinnwand mit Schlüsseln
+= Pinboard with keys
 Stapel Zeitungen
 = Stack of newspapers
 Korb mit Schnipseln
