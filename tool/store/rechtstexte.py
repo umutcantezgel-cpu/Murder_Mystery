@@ -104,8 +104,8 @@ def ergebnisse():
         titel = text.split("\n", 1)[0].lstrip("# ").strip()
         gegenstueck = SEITEN[(art, "en" if sprache == "de" else "de")]
         dateien[WURZEL / "web" / seite] = als_html(text, sprache, titel, gegenstueck)
-        if sprache == "de":
-            dateien[WURZEL / "assets" / "recht" / f"{art}.md"] = text
+        endung = "" if sprache == "de" else f".{sprache}"
+        dateien[WURZEL / "assets" / "recht" / f"{art}{endung}.md"] = text
     adresse = str(betreiber.get("webadresse", "")).strip().rstrip("/")
     dateien[WURZEL / "lib" / "netz" / "web_adresse.dart"] = f"""/// Adresse der Web-Fassung ohne Schrägstrich am Ende, leer ohne Webseite. Gäste
 /// öffnen sie über den QR-Code und brauchen dafür keine installierte App.
