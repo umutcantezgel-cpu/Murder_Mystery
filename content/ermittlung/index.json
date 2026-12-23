@@ -32,7 +32,8 @@
   "ravensmoor_09",
   "siegel_01",
   "siegel_02",
-  "siegel_03"
+  "siegel_03",
+  "siegel_04"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -473,7 +474,16 @@
   "si_lampe": "siegel_03",
   "si_blasen": "siegel_03",
   "si_bericht_halb": "siegel_03",
-  "si_satz_fehlt": "siegel_03"
+  "si_satz_fehlt": "siegel_03",
+  "si_hammer_zeit": "siegel_04",
+  "si_donnerstagshut": "siegel_04",
+  "si_dieb_ahnung": "siegel_04",
+  "si_krug": "siegel_04",
+  "si_schatten": "siegel_04",
+  "si_striche": "siegel_04",
+  "si_seil_fest": "siegel_04",
+  "si_ausgehorcht": "siegel_04",
+  "si_telegramm_halb": "siegel_04"
  },
  "orte": [
   "detektei",

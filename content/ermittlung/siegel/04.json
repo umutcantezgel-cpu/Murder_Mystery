@@ -1,0 +1,2481 @@
+{
+ "format": "ermittlung/1",
+ "id": "siegel_04",
+ "akte": "siegel",
+ "nr": 4,
+ "titel": "Knöpfe aller Art",
+ "untertitel": "Freitag früh. Vierzehn Koffer sind umgefallen, und vor dem Tor warten sechzig Leute auf ihren Lohn.",
+ "minuten": 60,
+ "start": [
+  22.5,
+  14.5
+ ],
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "si_hammer_weg",
+  "si_alibis",
+  "si_schuldsatz",
+  "si_nichts_fehlt",
+  "si_wren"
+ ],
+ "nimmt": [
+  "si_zahltag"
+ ],
+ "ende": [
+  "ereignis:e_brunnen"
+ ],
+ "tot": [
+  "morgenroth"
+ ],
+ "vorspann": [
+  "Es ist ein ganz gewöhnlicher Knopf. Vier Löcher, braun, ein wenig abgewetzt. Er liegt vor deinem Stiefel und sieht dich an.",
+  "Du hebst ihn auf. Darunter liegt noch einer. Und dahinter noch einer. Es ist eine Spur, und sie führt zu einem Koffer mit goldenen Buchstaben.",
+  "„A. v. S.“ steht darauf. Aus dem Koffer rieselt es wie aus einem kaputten Sack. Rote, blaue, gläserne, hölzerne. Tausende.",
+  "Davor kniet die Baronin von Stetten und versucht, sie mit beiden Händen aufzuhalten."
+ ],
+ "abspann": [
+  "Im letzten Sommer. Gefunden wurde das Grab vor zwei Wochen.",
+  "Du siehst zu Idris hinüber. Er sieht zurück, ruhig, mit den Händen auf dem Rücken. Dann nimmt er seinen Schal und zählt die Quasten, eine nach der anderen, als hätte er alle Zeit der Welt."
+ ],
+ "neue": [
+  {
+   "id": "hassan",
+   "name": "Hassan",
+   "titel": "Ältester der Gräber",
+   "look": {
+    "coat": "#8a7a5c",
+    "skin": "#8a5a38",
+    "hair": "#c9c4ba",
+    "hat": "kopftuch",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "adelheid": "an_den_koffern",
+  "nadia": "am_amtstisch",
+  "pip": "an_den_scherben",
+  "yusuf": "am_funkgeraet",
+  "konrad": "an_der_kurbel",
+  "idris": "vor_dem_grab",
+  "clara": "am_zeichentisch",
+  "harriet": "an_der_schreibmaschine"
+ },
+ "fakten": [
+  {
+   "id": "f_schild",
+   "titel": "Ein Ladenschild",
+   "text": "Es lag unter den Knöpfen in einem Koffer der Baronin von Stetten.",
+   "art": "schrift",
+   "zeilen": [
+    "Knopf-Kuntze. Knöpfe aller Art.",
+    "Wuppertal, am Markt.",
+    "Inhaberin: Adele Kuntze."
+   ]
+  },
+  {
+   "id": "f_laden",
+   "titel": "Eine Spieluhr vom Ladentisch",
+   "text": "Sie gehörte in den Knopfladen. Adelheid zog sie auf, wenn jemand traurig aussah.",
+   "art": "ding"
+  },
+  {
+   "id": "f_foto_laden",
+   "titel": "Adele Kuntze, sechsundzwanzig",
+   "text": "Ein Foto von der Eröffnung des Ladens. Sie sieht darauf nicht aus wie eine Baronin. Sie sieht glücklich aus.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_ecke",
+   "titel": "Eine blaue Ecke unter dem Kissen",
+   "text": "Adelheid versteckt die Kopie eines Telegramms. Sie hat sie seit Donnerstagvormittag.",
+   "art": "ding"
+  },
+  {
+   "id": "f_scheckheft",
+   "titel": "Adelheids Scheckheft",
+   "text": "Es ist fast leer. Auf den Abschnitten steht jedes Mal dasselbe Wort.",
+   "art": "schrift",
+   "zeilen": [
+    "Morgenroth, fünfhundert Mark. Rest: viertausend.",
+    "Morgenroth, tausend Mark. Rest: dreitausend.",
+    "Morgenroth, „nur noch einmal“, tausend Mark. Rest: zweitausend.",
+    "Laden verpfändet. Rest: elf Mark vierzig."
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile hat sie niemandem gesagt?",
+    "loesung": [
+     3
+    ],
+    "text": "Der Laden gehört schon fast der Bank. Und in ihrem Scheckheft sind noch elf Mark vierzig.",
+    "gibt": [
+     "f_elf_mark"
+    ]
+   }
+  },
+  {
+   "id": "f_elf_mark",
+   "titel": "Elf Mark vierzig",
+   "text": "Adelheid hat alles gegeben, was sie hatte. Es war kein Reichtum. Es war ein Knopfladen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "si_hammer_zeit",
+   "titel": "Viertel nach acht lag der Hammer noch da",
+   "text": "Adelheid hat ihn im Vorbeigehen abgewischt. Danach hat ihn niemand mehr auf dem Kissen gesehen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "si_donnerstagshut",
+   "titel": "Der Donnerstagshut",
+   "text": "Das Telegramm steckte im Futter eines Huts, den Adelheid nur donnerstags trägt. Miss Wren kannte die Reihenfolge ihrer Hüte.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_puenktlich",
+   "titel": "Acht Wochen pünktlich",
+   "text": "Im Winter kam der Lohn drei Wochen zu spät. Seit acht Wochen kommt er wieder auf die Stunde genau.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_dieb_ahnung",
+   "titel": "Wer der Dieb war",
+   "text": "Der Professor hat die Funde selbst genommen und verkauft, um den Lohn zu zahlen. Beweisen kannst du es nicht. Es stand wohl in der Teedose.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_drohung",
+   "titel": "„Diesmal bringe ich den Hammer mit“",
+   "text": "Eine zerrissene Seite in blauer Tinte, vom Sturm über den Lagerplatz geweht. Unterschrieben mit N.",
+   "art": "schrift",
+   "zeilen": [
+    "Heute Nacht, wenn der Sand kommt, ist alles vorbei, Albert.",
+    "Ich komme zu dir, und diesmal bringe ich den Hammer mit.",
+    "N."
+   ]
+  },
+  {
+   "id": "f_hammer_satz",
+   "titel": "Ein Satz über einen Hammer",
+   "text": "Geschrieben, bevor der Silberhammer verschwand. Oder danach?",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "f_albert",
+   "titel": "Albert, nicht Albrecht",
+   "text": "Wer jeden Tag Listen führt, schreibt Namen richtig. Vielleicht ist wirklich ein Albert gemeint.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "f_haferbrei",
+   "titel": "Ein Krug mit Naht",
+   "text": "Der Krug Nummer vier war zerbrochen. Jemand hat ihn mit Haferbrei geklebt. Er hält erstaunlich gut.",
+   "art": "ding"
+  },
+  {
+   "id": "si_krug",
+   "titel": "Pip hat den Krug zerbrochen",
+   "text": "Im März, beim Abstauben. Seitdem hält ihn Haferbrei. Er wollte es dem Professor heute sagen.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "si_schatten",
+   "titel": "Ein Schatten an der Zeltwand",
+   "text": "Pip hat im Sturm Idris’ Schatten gesehen, die ganze Zeit. Er spielte Schach und schüttelte vierunddreißigmal den Kopf.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_rueckseite",
+   "titel": "Auf der Rückseite der Fundlisten",
+   "text": "Blaue Tinte, schöne Schrift. Jede amtliche Liste hat hinten ein Kapitel.",
+   "art": "schrift",
+   "zeilen": [
+    "Vorn: Fund dreihundertachtundachtzig, Kamm, Bein, zwei Zähne fehlen.",
+    "Hinten: Nora hielt die Laterne hoch, damit der Kapitän ihre Tränen nicht sah."
+   ]
+  },
+  {
+   "id": "si_striche",
+   "titel": "Zwanzig Striche",
+   "text": "Nadias Zettel aus dem Sturm. Adelheid hat jede Minute einmal am Seil gezogen, zwanzigmal, ohne Lücke.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_roman",
+   "titel": "Nadias Roman",
+   "text": "Auf den Rückseiten der Fundlisten steht eine Liebesgeschichte. Die zerrissene Seite war Kapitel achtzehn. Keine Drohung, nur ein Entwurf.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_mast",
+   "titel": "Der Mast ist noch krumm",
+   "text": "Kairo erreicht man, London nicht. Der Sturm hat ihn verbogen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_durchschlag",
+   "titel": "Kaffee für Yusuf",
+   "text": "Miss Wren hat Yusuf jeden Tag einen Kaffee ins Funkzelt gebracht. Dabei lagen die Durchschläge offen da.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_seil_fest",
+   "titel": "Am Seil zog eine Hand",
+   "text": "Konrad sagt, kein Trick hätte so gleichmäßig ziehen können. Am Ende des Seils saß zwanzig Minuten lang ein Mensch.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_wette",
+   "titel": "Eine Wette ohne Geld",
+   "text": "Miss Wren wusste am zweiten Tag, dass Adelheid keine Baronin ist. Als Gewinn wollte sie nur wissen, wovor sie Angst hat.",
+   "art": "aussage"
+  },
+  {
+   "id": "si_ausgehorcht",
+   "titel": "Miss Wren hat zugehört",
+   "text": "Sie kam an die Durchschläge und kannte Adelheids größte Angst. Sie hat beides zusammengelegt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_telegramm",
+   "titel": "Kopie eines Telegramms",
+   "text": "An die Bank in Wuppertal, vom Professor. Zwei Stellen sind unleserlich, wie verwischt.",
+   "art": "schrift",
+   "zeilen": [
+    "Frau von Stetten",
+    "hier ein Fleck, dann „alles“",
+    "noch ein Fleck",
+    "Sie merkt nichts"
+   ]
+  },
+  {
+   "id": "si_telegramm_halb",
+   "titel": "Das zerschnittene Telegramm",
+   "text": "Vom Professor an Adelheids Bank. Zwei Wörter wurden herausgeschnitten und überklebt, damit es verwischt aussieht.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Frau von Stetten … alles … Sie merkt nichts."
+   ]
+  },
+  {
+   "id": "f_zacken",
+   "titel": "Ein Zacken im Schnitt",
+   "text": "Die Schere, mit der die Wörter herausgeschnitten wurden, hat einen winzigen Fehler.",
+   "art": "ding",
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "koffer_3",
+   "ort": "an_den_koffern",
+   "titel": "Der aufgesprungene Koffer",
+   "text": [
+    "Obenauf liegt ein einzelner Seidenhandschuh, als Tarnung. Darunter Zeitungspapier. Darunter klappert es."
+   ],
+   "handgriffe": [
+    {
+     "id": "wuehlen",
+     "text": "Unter das Zeitungspapier sehen",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Das ist Reisegeld! In manchen Ländern!"
+      },
+      "Du hältst das Schild hoch. Sie klappt den Fächer auf und ist dahinter verschwunden."
+     ],
+     "gibt": [
+      "f_schild"
+     ],
+     "raetsel": "r_koffer"
+    }
+   ]
+  },
+  {
+   "id": "koffer_4",
+   "ort": [
+    23.5,
+    14.5
+   ],
+   "titel": "Der kleine Koffer am Sofa",
+   "text": [
+    "Der einzige ohne goldene Buchstaben. Darin liegt nur eins: eine Spieluhr aus dunklem Holz, in einen Schal gewickelt."
+   ],
+   "wenn": [
+    "raetsel:r_koffer"
+   ],
+   "handgriffe": [
+    {
+     "id": "spielen",
+     "text": "Die Spieluhr aufziehen",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Vorsicht damit. Sie stand auf dem Ladentisch. Wenn jemand traurig aussah, habe ich sie aufgezogen, statt zu fragen."
+      }
+     ],
+     "gibt": [
+      "f_laden"
+     ],
+     "raetsel": "r_spieluhr"
+    }
+   ]
+  },
+  {
+   "id": "salonsofa",
+   "ort": [
+    26.5,
+    12.5
+   ],
+   "titel": "Das Sofa",
+   "text": [
+    "Darauf ein Kissen mit Fransen. Unter dem Kissen steckt noch immer die blaue Ecke eines Telegramms. Sie ist heute früh ein wenig weiter hineingeschoben."
+   ],
+   "gibt": [
+    "f_ecke"
+   ],
+   "wenn": [
+    "raetsel:r_koffer"
+   ],
+   "handgriffe": [
+    {
+     "id": "ritze",
+     "text": "In die Ritze greifen",
+     "zeilen": [
+      "Ein Kamm, zwei Pfirsichkerne und ein schmales Heft in einer Hülle aus Samt. Ein Scheckheft."
+     ],
+     "gibt": [
+      "f_scheckheft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lagertor",
+   "ort": [
+    27.5,
+    3.5
+   ],
+   "titel": "Sechs Reihen",
+   "text": [
+    "Sechzig Leute, sechzig Paar Hände. Ein Junge in der letzten Reihe hält einen Strauß trockener Zweige. Er will sie dem Professor geben."
+   ],
+   "wenn": [
+    "ereignis:e_arbeiter"
+   ],
+   "handgriffe": [
+    {
+     "id": "junge",
+     "text": "Mit dem Jungen gehen",
+     "zeilen": [
+      "Du führst ihn zum Grab. Er legt die Zweige vor die Tür, sehr ordentlich. Dann sagt er auf Deutsch, was er vom Professor gelernt hat: „Guten Morgen.“",
+      "Nadia, die Wache steht, dreht sich weg und prüft lange einen Stempel."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scherbentisch",
+   "ort": "an_den_scherben",
+   "titel": "Was im Sieb hängen blieb",
+   "text": [
+    "Pip hat die ganze Nacht gesiebt. Neben sieben Kieseln liegt ein Häufchen Papierschnipsel, mit blauer Tinte beschrieben. Der Sturm hat sie über den Lagerplatz geweht."
+   ],
+   "wenn": [
+    "ereignis:e_arbeiter"
+   ],
+   "handgriffe": [
+    {
+     "id": "schnipsel",
+     "text": "Die Schnipsel zusammensetzen",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "„Heute Nacht, wenn der Sand kommt.“ Oh nein. Oh nein, oh nein."
+      }
+     ],
+     "gibt": [
+      "f_drohung"
+     ],
+     "raetsel": "r_seite"
+    }
+   ]
+  },
+  {
+   "id": "krugregal",
+   "ort": "am_krugregal",
+   "titel": "Der Krug Nummer vier",
+   "text": [
+    "Er steht ein wenig schief. Quer über den Bauch läuft eine helle Naht, und an der Naht sitzt eine sehr zufriedene Fliege."
+   ],
+   "gibt": [
+    "f_haferbrei"
+   ],
+   "wenn": [
+    "ereignis:e_arbeiter"
+   ],
+   "handgriffe": [
+    {
+     "id": "riechen",
+     "text": "Am Krug riechen",
+     "zeilen": [
+      "Haferbrei, mit einer Spur Honig. Dreitausend Jahre alter Ton, zusammengehalten von einem Frühstück."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "listenschrank",
+   "ort": [
+    21.5,
+    3.5
+   ],
+   "titel": "Der Schrank mit den Fundlisten",
+   "text": [
+    "Zweihundert Blätter, nach Datum. Vorn Zahlen, sauber wie Zinnsoldaten."
+   ],
+   "wenn": [
+    "raetsel:r_seite"
+   ],
+   "handgriffe": [
+    {
+     "id": "umdrehen",
+     "text": "Ein Blatt umdrehen",
+     "zeilen": [
+      "Hinten ist blaue Tinte. „Siebzehntes Kapitel. Der Kapitän trat näher. Nora hielt die Laterne hoch, damit er ihre Tränen nicht sah.“",
+      "Du liest drei Blätter. Dann noch fünf. Dann merkst du, dass du dich hingesetzt hast."
+     ],
+     "gibt": [
+      "f_rueckseite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teetisch",
+   "ort": "am_teetisch",
+   "titel": "Das blaue Blatt",
+   "text": [
+    "Ein Durchschlag aus dem Funkzelt. Zwei Flecken, beide länglich, beide genau so breit wie ein Wort. Verwischte Tinte ist sonst nicht so ordentlich."
+   ],
+   "wenn": [
+    "verhoer:v_adelheid"
+   ],
+   "handgriffe": [
+    {
+     "id": "licht",
+     "text": "Das Blatt gegen das Licht halten",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Da sind ja Löcher! Zugeklebt! Wer macht denn so etwas?"
+      }
+     ],
+     "gibt": [
+      "si_telegramm_halb"
+     ],
+     "raetsel": "r_telegramm"
+    }
+   ]
+  },
+  {
+   "id": "tafel_1",
+   "ort": [
+    15.5,
+    14.5
+   ],
+   "titel": "Die lange Tafel, voller Knöpfe",
+   "text": [
+    "Vierzehn Koffer, aufgeklappt in einer Reihe. Es glitzert wie eine Schatzkammer. Es ist wohl auch eine."
+   ],
+   "wenn": [
+    "ereignis:e_idee"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen",
+     "text": "Den Lohn ausrechnen",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Zwanzig Gräber, dreißig Träger, zehn Jungen."
+      },
+      {
+       "wer": "adelheid",
+       "text": "Ein Gräber drei Knöpfe, ein Träger zwei, ein Junge einen. Und jeder Knopf gilt. Darauf gebe ich mein Wort und meinen Laden."
+      }
+     ],
+     "raetsel": "r_lohn"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "Es ist nicht, wonach es aussieht."
+    },
+    {
+     "wer": "ich",
+     "text": "Es sieht nach Knöpfen aus."
+    },
+    {
+     "wer": "adelheid",
+     "text": "Dann ist es, wonach es aussieht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adelheid_geldgeberin",
+     "frage": "Warum packt man Zeitungspapier in vierzehn Koffer?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Weil eine Baronin mit einem einzigen Koffer beim Zoll warten muss. Mit vierzehn trägt man ihr einen Stuhl nach."
+      }
+     ]
+    },
+    {
+     "id": "adelheid_hammer",
+     "frage": "Wann haben Sie den Silberhammer zuletzt gesehen?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Um Viertel nach acht, als ich in mein Zelt ging. Er lag auf dem Kissen. Ich habe darübergewischt, da war ein Fingerabdruck. Von Pip, wenn Sie mich fragen. Haferbrei."
+      }
+     ],
+     "gibt": [
+      "si_hammer_zeit"
+     ]
+    },
+    {
+     "id": "adelheid_lohn",
+     "frage": "Vor dem Tor stehen sechzig Leute. Heute ist Zahltag.",
+     "zeilen": [
+      "Sie sieht auf ihre Hände. Ohne Handschuhe sind es breite, geschickte Hände.",
+      {
+       "wer": "adelheid",
+       "text": "Ich weiß. Ich habe sie gezählt. Ich zähle immer, wenn ich nicht zahlen kann."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_arbeiter"
+     ]
+    },
+    {
+     "id": "adelheid_donnerstagshut",
+     "frage": "Wo genau haben Sie das Telegramm gefunden?",
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "In meinem Donnerstagshut. Im Futter."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben einen Donnerstagshut?"
+      },
+      {
+       "wer": "adelheid",
+       "text": "Eine Dame trägt jeden Tag einen anderen. Ich habe zwei. Donnerstags ist der mit der Schleife dran. War."
+      },
+      {
+       "wer": "adelheid",
+       "text": "Miss Wren fand das entzückend. Sie hat sich alles genau aufzählen lassen."
+      }
+     ],
+     "gibt": [
+      "si_donnerstagshut"
+     ],
+     "wenn": [
+      "verhoer:v_adelheid"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_alibis"
+     ],
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Fragen Sie Frau Fahmy. Sie hat jeden Zug am Seil aufgeschrieben. Sie schreibt alles auf. Sogar meinen Husten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Von der Seite sah man an meinem Bild eine Lücke. Da, wo sonst die Leute einen Ring tragen. Sie hat sie geschnitten und nichts gesagt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_krug"
+     ],
+     "zeilen": [
+      {
+       "wer": "adelheid",
+       "text": "Haferbrei hält nicht bei Regen. Hier regnet es alle dreißig Jahre. Der Junge hat noch Zeit."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Vier Löcher oder zwei? Dann kann ich Ihnen helfen."
+    },
+    {
+     "wer": "adelheid",
+     "text": "Setzen Sie sich, wenn Sie einen Platz ohne Knöpfe finden."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "hassan",
+   "gruss": [
+    "Er ist der Älteste, siebzig vielleicht, und hält sich gerader als alle anderen. Er sieht dich an und dann deine Stiefel.",
+    {
+     "wer": "hassan",
+     "text": "Neu."
+    },
+    {
+     "wer": "ich",
+     "text": "Die Stiefel oder ich?"
+    },
+    {
+     "wer": "hassan",
+     "text": "Beide."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hassan_professor",
+     "frage": "Haben Sie lange für den Professor gearbeitet?",
+     "zeilen": [
+      {
+       "wer": "hassan",
+       "text": "Elf Jahre. Er sagt Guten Morgen zu den Steinen. Dann hat er es auch zu uns gesagt. Vor ihm hat es keiner gesagt."
+      }
+     ]
+    },
+    {
+     "id": "hassan_lohn_hassan",
+     "frage": "War der Lohn immer pünktlich?",
+     "zeilen": [
+      {
+       "wer": "hassan",
+       "text": "Sieben Jahre pünktlich. Im Winter zu spät, drei Wochen. Er kam selbst und hat sich entschuldigt. Danach wieder jeden Freitag, auf die Stunde."
+      },
+      {
+       "wer": "ich",
+       "text": "Seit wann?"
+      },
+      {
+       "wer": "hassan",
+       "text": "Acht Wochen."
+      }
+     ],
+     "gibt": [
+      "f_puenktlich"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_puenktlich",
+      "si_zahltag"
+     ],
+     "zeilen": [
+      {
+       "wer": "hassan",
+       "text": "Ich habe nicht gefragt, woher das Geld kam. Man fragt nicht, wenn die Kinder essen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    "Er denkt lange nach. Dann nickt er. Es ist kein Ja. Es heißt, dass er nachgedacht hat."
+   ],
+   "wenn": [
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Sie werden sitzen bleiben. Wenn man zu viert aufsteht, ist es ein Streik. Wenn alle sitzen, ist es ein Besuch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "idris_was_tun",
+     "frage": "Was brauchen sie?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Etwas in die Hand. Es muss kein Geld sein. Es muss nur etwas sein, das jemand einlöst."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_schild"
+     ],
+     "zeilen": [
+      "Zum ersten Mal seit gestern lächelt er richtig.",
+      {
+       "wer": "idris",
+       "text": "Ein Knopfladen. Dann war sie es also. Meine Weste hatte einen losen Knopf, drei Jahre lang. Und eines Morgens nicht mehr."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_dieb_ahnung"
+     ],
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Er war kein Dieb. Er hat sich nur in der Tür geirrt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Fragen Sie mich, wenn die Leute satt sind."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_arbeiter",
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Ich habe nicht geschlafen. Aber ich habe sieben Kiesel. Einer sieht aus wie Herr Eisenmann."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pip_gestehen",
+     "frage": "Ihnen ist hier schon einmal etwas heruntergefallen, Pip.",
+     "zeilen": [
+      "Er macht den Mund auf, macht ihn zu und wird bis zu den Ohren rot.",
+      {
+       "wer": "pip",
+       "text": "Im März. Ich wollte ihn nur abstauben! Er war dreitausend Jahre lang ganz, und dann kam ich!"
+      },
+      {
+       "wer": "pip",
+       "text": "Ich wollte es dem Professor am Freitag sagen. Heute. Nach der Öffnung, wenn er gute Laune hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Er hätte sich beim Krug entschuldigt. Und dann bei Ihnen."
+      },
+      "Pip nickt und lacht und weint, alles auf einmal. Das Pflaster hält zum Glück."
+     ],
+     "gibt": [
+      "si_krug"
+     ],
+     "wenn": [
+      "f_haferbrei"
+     ]
+    },
+    {
+     "id": "pip_schnipsel_pip",
+     "frage": "Trauen Sie Frau Fahmy so etwas zu?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Nein! Sie stempelt sogar meine Pflaster! So jemand erschlägt keinen!"
+      }
+     ],
+     "wenn": [
+      "raetsel:r_seite"
+     ]
+    },
+    {
+     "id": "pip_sturm_pip",
+     "frage": "Sie haben Idris im Sturm gesehen?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Seinen Schatten. An der Zeltwand. Er spielt gegen sich selbst und schüttelt nach jedem Zug den Kopf. Vierunddreißigmal. Ich zähle immer mit."
+      }
+     ],
+     "gibt": [
+      "si_schatten"
+     ],
+     "wenn": [
+      "si_krug"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_schild"
+     ],
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Eine Baronin mit einem Laden? Das ist ja noch viel besser als eine ohne!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_loeffel_rot"
+     ],
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Damit habe ich den Brei gerührt! Im März! Und er dann die Siegelmasse! Wir hatten denselben Löffel!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Ich weiß es nicht. Aber ich sage Ihnen ab jetzt immer alles. Sofort. Auch nachts."
+    },
+    {
+     "wer": "pip",
+     "text": "Vorsicht, die Zeltschnur! Oh. Zu spät."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_arbeiter",
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Freitag, acht Uhr. Vierhundertachtundzwanzig Funde. Eine Leiche. Kein Lastwagen."
+    },
+    "Sie stempelt das Datum. Dann stempelt sie es noch einmal, weil es beim ersten Mal nicht geholfen hat."
+   ],
+   "themen": [
+    {
+     "id": "nadia_baronin_pass",
+     "frage": "Sie haben den Pass der Baronin gesehen.",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Ich habe ihn gestempelt. Darin steht ein anderer Name. Es ist ein guter Name."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben nichts gesagt."
+      },
+      {
+       "wer": "nadia",
+       "text": "Sie hat mir den Mantelknopf angenäht und nicht gefragt, warum ich nachts so lange Licht habe."
+      }
+     ],
+     "wenn": [
+      "f_schild"
+     ]
+    },
+    {
+     "id": "nadia_striche",
+     "frage": "Was ist das für ein Zettel mit Strichen?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Das Seil. Jede Minute ein Zug, jeder Zug ein Strich. Es sind zwanzig. Der neunte war etwas schwach. Ich nehme an, da hatte sie den Mund voll."
+      }
+     ],
+     "gibt": [
+      "si_striche"
+     ]
+    },
+    {
+     "id": "nadia_lohn_amt",
+     "frage": "Kann das Amt den Lohn auslegen?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Das Amt kann vier Piaster für Briefmarken auslegen. Ich habe nachgesehen. Zweimal."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_arbeiter"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_dieb_ahnung"
+     ],
+     "zeilen": [
+      "Sie setzt sich. Das macht sie im Dienst sonst nie.",
+      {
+       "wer": "nadia",
+       "text": "Dreiundzwanzig. Ich habe acht Wochen lang nach einem Dieb gesucht. Und er hat mir jeden Morgen den Stuhl zurechtgerückt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_krug"
+     ],
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Ich weiß. Er steht auf der Liste. „Nummer vier: repariert. Material: landwirtschaftlich.“"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Auf welcher Seite?"
+    },
+    {
+     "wer": "nadia",
+     "text": "Das prüfe ich nach. Zweimal."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Kairo sagt, der Lastwagen steckt bis zu den Achsen. Der Fahrer sitzt daneben und spielt Karten. Er gewinnt gegen den Wind."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yusuf_mast",
+     "frage": "Ist der Mast wieder gerade?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Fast. Kairo ja, London nein. Für London muss er stehen wie eine Eins. Im Moment steht er wie eine Sieben."
+      }
+     ],
+     "gibt": [
+      "f_mast"
+     ]
+    },
+    {
+     "id": "yusuf_durchschlag",
+     "frage": "Wer kommt an die Durchschläge der Telegramme?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Jeder, der mir einen Kaffee bringt. Dann muss ich nämlich beide Hände frei haben."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer hat Ihnen in den letzten zwei Wochen einen gebracht?"
+      },
+      "Er denkt nach und zählt an den Fingern. Es dauert nicht lange.",
+      {
+       "wer": "yusuf",
+       "text": "Pip, der ihn verschüttet hat. Und Miss Wren. Jeden Tag. Sie macht guten Kaffee. Sie hat gefragt, ob ich nie Heimweh habe."
+      }
+     ],
+     "gibt": [
+      "f_durchschlag"
+     ],
+     "wenn": [
+      "f_ecke"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_schild"
+     ],
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Knopf-Kuntze! Das ist kein Name, das ist eine Sendekennung!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_puenktlich"
+     ],
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Jeden Freitag eine Anweisung aus Kairo. Von einem Händler, den ich nicht kannte. Ich dachte, der Professor hat eben Freunde."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Dazu habe ich nur Rauschen."
+    },
+    {
+     "wer": "yusuf",
+     "text": "Moment, Kairo. Ja. Nein. Bitte wiederholen. Nein, nicht das Lied!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Ich habe gestern Nacht viermal Vanille gemacht. Heute früh hat niemand gefragt, was das für ein Kasten ist. Sie haben nur ihre Löffel geholt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konrad_koffer",
+     "frage": "Haben Sie die Koffer der Baronin getragen?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Alle vierzehn. Seide wiegt anders. Aber ich habe einen Kasten, in dem es klirrt. Da fragt man nicht nach Koffern, in denen es klappert."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_koffer"
+     ]
+    },
+    {
+     "id": "konrad_seil",
+     "frage": "Hätte jemand das Seil im Sturm anders festmachen können?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Damit es von allein zieht? Nein. Ich habe es selbst gespannt. Wind reißt. Eine Hand zieht. Das ist ein Unterschied wie zwischen Husten und Reden."
+      }
+     ],
+     "gibt": [
+      "si_seil_fest"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_bericht_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Es fehlt ein Satz. Ich habe heute Nacht dreimal versucht, ihn mir auszudenken. Es ist jedes Mal ein freundlicher geworden. Das beunruhigt mich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_schild"
+     ],
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Knöpfe. Die Dame hat meine Westentasche repariert. Mit Doppelnaht. So näht kein Adel."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Dafür habe ich kein Werkzeug."
+    },
+    {
+     "wer": "konrad",
+     "text": "Reden Sie ruhig. Ich drehe dabei."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Ihr Tee ist kalt. Das Blatt vor ihr ist zum dritten Mal gespitzt worden, oder vielmehr der Bleistift darüber.",
+    {
+     "wer": "clara",
+     "text": "Haben Sie geschlafen? Nein. Niemand hat geschlafen. Fragen Sie nur, ich kann dabei zeichnen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "clara_zeichnen",
+     "frage": "Was zeichnen Sie da?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Den Lagerplatz, wie er vor dem Sturm war. Damit man weiß, wo alles hingehört. Der Wind räumt so schlecht auf."
+      },
+      "Auf der Zeichnung steht jede Kiste an ihrem Platz. Vor dem Grab hat sie jemanden mit Hut gezeichnet. Dann wieder wegradiert. Man sieht es noch."
+     ]
+    },
+    {
+     "id": "clara_knoepfe",
+     "frage": "Haben Sie von den Knöpfen gewusst?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich zeichne die Leute doch. Ihre Hände sind an den Fingerspitzen ganz glatt. Das kommt vom Zählen kleiner Dinge. Ich dachte an Münzen."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben niemandem etwas gesagt?"
+      },
+      {
+       "wer": "clara",
+       "text": "Es fragt mich ja keiner."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_koffer"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_alibis"
+     ],
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Ich war hier und habe die Kurbel gedreht. Im Kreis, bis mir der Arm eingeschlafen ist. Das sagte ich schon. Oder nicht?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_abende"
+     ],
+     "zeilen": [
+      "Ihr Bleistift bricht ab. Sie holt einen neuen, und es dauert etwas zu lange, bis sie ihn gefunden hat.",
+      {
+       "wer": "clara",
+       "text": "Er ist jeden Abend spazieren gegangen. Er sagte, dabei redet es sich leiser."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Das weiß ich nicht. Dafür müsste ich nachsehen."
+    },
+    {
+     "wer": "clara",
+     "text": "Nehmen Sie den Hocker. Nicht den. Der gehört dem Professor."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "„Knopf und Kragen.“ Nein. „Baronin zugeknöpft.“ Auch nicht. Sagen Sie nichts, ich habe es gleich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_schlagzeile",
+     "frage": "Sie wollen das doch nicht drucken?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Über den Professor drucke ich alles. Über eine Frau mit Knöpfen drucke ich nichts. Irgendwo muss selbst ich aufhören."
+      },
+      "Sie zieht das Blatt aus der Maschine, zerknüllt es und trifft den Papierkorb nicht. Es sind schon sieben Kugeln daneben."
+     ],
+     "wenn": [
+      "raetsel:r_koffer"
+     ]
+    },
+    {
+     "id": "harriet_wette",
+     "frage": "Seit wann wissen Sie von den Knöpfen?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Seit dem zweiten Tag. Ich habe fünf Pfund darauf gewettet, dass sie eine Schauspielerin ist. Gegen Miss Wren. Sie sagte: „Eine Händlerin. Sie sieht jedem zuerst auf den Kragen.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie bezahlt?"
+      },
+      {
+       "wer": "harriet",
+       "text": "Sie wollte kein Geld. Sie wollte wissen, wovor die Baronin Angst hat."
+      },
+      "Sie hört auf zu tippen. Zum ersten Mal, seit du sie kennst, hört sie auch auf zu reden.",
+      {
+       "wer": "harriet",
+       "text": "Ich habe es ihr gesagt. Dass man sie auslacht, wenn es herauskommt. Es war doch nur Geplauder."
+      }
+     ],
+     "gibt": [
+      "f_wette"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_drohung"
+     ],
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "„Diesmal bringe ich den Hammer mit“! Wer das geschrieben hat, den stelle ich sofort ein!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_wren"
+     ],
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Sie wusste von allen etwas und hat von sich nichts erzählt. In meinem Beruf nennt man das ein gutes Interview. Nur war ich diesmal die Falsche am Tisch."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Kein Kommentar. Das sage sonst nie ich."
+    },
+    {
+     "wer": "harriet",
+     "text": "Schnell, bevor mir etwas einfällt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_lohn"
+   ]
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    "Ihre Ärmel sind hochgekrempelt. In ihrem Haar steckt eine Nadel, und sie summt.",
+    {
+     "wer": "adelheid",
+     "text": "Der Nächste! Ach, Sie. Sie haben schon alle Knöpfe."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Später. Ich habe Kundschaft."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "adelheid#2"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Einhundertdreißig Knöpfe, einhundertdreißig Stempel. Es ist die ehrlichste Währung, die ich je gestempelt habe."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Kapitel neunzehn schreibt sich gerade von selbst."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "nadia#2"
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Ich habe auch einen bekommen! Einen halben! Er war schon zerbrochen, sagt sie, da kann nichts mehr passieren!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Ich muss Karten tragen!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "pip#2"
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Heute gehen sechzig Leute nach Hause und erzählen von einer Königin. Sie war also doch hier."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Gleich. Erst die Jungen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "idris#2"
+  },
+  {
+   "person": "hassan",
+   "gruss": [
+    "Er hält drei Knöpfe in der flachen Hand und sieht sehr zufrieden aus.",
+    {
+     "wer": "hassan",
+     "text": "Gut."
+    },
+    {
+     "wer": "ich",
+     "text": "Die Knöpfe oder der Tag?"
+    },
+    {
+     "wer": "hassan",
+     "text": "Beide."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hassan",
+     "text": "Später. Jetzt freue ich mich."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "hassan#2"
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Ich habe auch einen genommen. Ich weiß, ich werde anders bezahlt. Aber es ist ein sehr guter Knopf."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Nach der Schicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "konrad#2"
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    {
+     "wer": "clara",
+     "text": "Ich habe es gezeichnet. Alle sechzig. Er hätte sich so gefreut. Er hätte jedem Knopf Guten Tag gesagt."
+    },
+    "Dann sieht sie auf das Blatt und legt schnell ein anderes darüber."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Bitte nicht jetzt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "clara#2"
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "„Sechzig Mann, einhundertdreißig Knöpfe, ein Wort.“ Das ist die beste Zeile meines Lebens. Und ich habe versprochen, sie nicht zu drucken. Wem eigentlich?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Mir selbst. Furchtbar."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "harriet#2"
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Die Bank fragt, was ein Knopf in Mark ist. Ich habe gesagt, das kommt auf den Mantel an."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Später, die Bank lacht noch."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "id": "yusuf#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_nadia",
+   "person": "nadia",
+   "titel": "Ein N in blauer Tinte",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      "Du legst die zusammengesetzte Seite auf den Schreibtisch. Sie sieht sie an und wird sehr, sehr gerade."
+     ],
+     "hilfe": "Sie sagt, sie schreibe nur Listen. Dreh eine um.",
+     "behauptungen": [
+      {
+       "text": "Das ist nicht an den Professor gerichtet.",
+       "mehr": [
+        {
+         "wer": "nadia",
+         "text": "Er hieß Albrecht. Dort steht Albert. Das ist aktenkundig."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich schreibe nur Listen. Sie sind vollständig und sehr langweilig.",
+       "mehr": [
+        {
+         "wer": "nadia",
+         "text": "Zahl, Gegenstand, Zustand. Mehr steht dort nicht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Zurzeit küsst ein Kapitän eine Archäologin.“ Auf der Rückseite von Fund dreihundertachtundachtzig."
+        }
+       ],
+       "bricht": [
+        "f_rueckseite"
+       ]
+      },
+      {
+       "text": "Blaue Tinte haben viele.",
+       "mehr": [
+        {
+         "wer": "nadia",
+         "text": "Das ist richtig. Im Umkreis von vierhundert Kilometern bin das ich."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "nadia",
+       "text": "Kapitel achtzehn. Sie wirft ihm den Hammer vor die Füße, damit er endlich das Schiff repariert. Dann küssen sie sich."
+      }
+     ],
+     "hilfe": "Sie sagt, niemand wisse davon. Aber einer hat etwas auf den Rand geschrieben.",
+     "behauptungen": [
+      {
+       "text": "In Kairo merkt es niemand.",
+       "mehr": [
+        {
+         "wer": "nadia",
+         "text": "Das Archiv wird seit Monaten auffallend gern gelesen. Ich nehme an, es liegt an den Krügen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Albert habe ich mir einfach ausgedacht.",
+       "mehr": [
+        {
+         "wer": "nadia",
+         "text": "Ein häufiger Name. Er lag nahe."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "nadia",
+         "text": "Fast Albrecht. Ja. Er sprach zu Scherben. Man bekommt das nicht mehr aus dem Kopf. Der Kapitän spricht jetzt zu Muscheln."
+        }
+       ],
+       "bricht": [
+        "f_albert"
+       ]
+      },
+      {
+       "text": "Ich habe die Seite zerrissen, weil sie schlecht war.",
+       "mehr": [
+        {
+         "wer": "nadia",
+         "text": "„Zu lange warten lassen.“ Das ist kein Satz. Das ist ein Bahnhof."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_drohung",
+    "f_rueckseite"
+   ],
+   "gibt": [
+    "f_roman"
+   ],
+   "falsch": [
+    {
+     "wer": "nadia",
+     "text": "Das betrifft die Vorderseite."
+    }
+   ],
+   "abbruch": [
+    "Sie liest dir zur Beruhigung zwölf Fundnummern vor. Bei der elften fallen dir die Augen zu."
+   ],
+   "ende": [
+    {
+     "wer": "nadia",
+     "text": "Werden Sie es melden?"
+    },
+    {
+     "wer": "ich",
+     "text": "Nur, wenn ich nicht erfahre, wie es ausgeht."
+    },
+    "Sie sieht dich an wie jemand, dem man zum ersten Mal einen Stuhl anbietet. Dann schiebt sie dir Kapitel eins über den Tisch. Es ist gestempelt."
+   ]
+  },
+  {
+   "id": "v_adelheid",
+   "person": "adelheid",
+   "titel": "Zwei Löcher, vier Löcher",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "adelheid",
+       "text": "Von Stetten. Mit „von“. Sie dürfen dabei sitzen bleiben."
+      }
+     ],
+     "hilfe": "Sie bleibt dabei, eine Baronin zu sein. In ihrem Koffer lag ein Schild mit einem anderen Namen.",
+     "behauptungen": [
+      {
+       "text": "In meinen Koffern ist, was eine Dame braucht.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Man braucht viel, wenn man eine ist. Und noch mehr, wenn man keine"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe in meinem Leben noch nie hinter einem Ladentisch gestanden.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Davor vielleicht. Mit einem Diener, der zahlt."
+        }
+       ],
+       "bruch": [
+        "Du liest das Schild vor, Zeile für Zeile. Bei „Knöpfe aller Art“ nimmt sie den Schleier ab."
+       ],
+       "bricht": [
+        "f_schild"
+       ]
+      },
+      {
+       "text": "Meine Familie ist sehr alt.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Alle Familien sind alt. Sonst wären sie nicht da."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Warum eine Ausgrabung?"
+      },
+      {
+       "wer": "adelheid",
+       "text": "Weil in der Zeitung ein Mann stand, der seit dreißig Jahren sucht. Und ich dachte: Ich habe dreißig Jahre lang nicht einmal gesucht."
+      }
+     ],
+     "hilfe": "Sie tut, als hätte sie Geld wie Sand. Ihr Scheckheft kennt eine andere Zahl.",
+     "behauptungen": [
+      {
+       "text": "Ich habe es gern gegeben.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Jede Mark. Er hat sich bei jeder bedankt, als wäre sie ein Fund."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Geld spielt bei mir keine Rolle.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Man spricht nicht darüber. Das ist der ganze Unterschied zwischen Reichen und mir."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "adelheid",
+         "text": "Elf Mark vierzig. Ja. Damit komme ich bis Triest. Von dort kann man laufen."
+        }
+       ],
+       "bricht": [
+        "f_elf_mark"
+       ]
+      },
+      {
+       "text": "Der Laden läuft auch ohne mich.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Er läuft. Zur Bank."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Und gestern? Was war gestern Vormittag?"
+      }
+     ],
+     "hilfe": "Sie behauptet, es gebe keinen Grund, dem Professor böse zu sein. Unter dem Kissen liegt einer.",
+     "behauptungen": [
+      {
+       "text": "Ich habe ihm vertraut.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Er sagte „liebe Baronin“. Ich habe mich jedes Mal geschämt und jedes Mal gefreut."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es gab nichts, was ich ihm hätte vorwerfen können.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Nichts. Bis auf die Linsen."
+        }
+       ],
+       "bruch": [
+        "Du siehst zum Kissen. Sie sieht auch zum Kissen. Dann zieht sie langsam ein blaues Blatt hervor."
+       ],
+       "bricht": [
+        "f_ecke"
+       ]
+      },
+      {
+       "text": "Ich saß im Sturm auf diesem Sofa.",
+       "mehr": [
+        {
+         "wer": "adelheid",
+         "text": "Und zog. Jede Minute. Man zieht, und jemand am anderen Ende weiß, dass es einen gibt. Es war gar nicht so schlecht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_schild",
+    "f_elf_mark",
+    "f_ecke"
+   ],
+   "gibt": [
+    "f_telegramm"
+   ],
+   "falsch": [
+    {
+     "wer": "adelheid",
+     "text": "Das ist ein Knopf ohne Faden."
+    }
+   ],
+   "abbruch": [
+    "Eine Weile reicht sie dir Pfirsiche. Dann bist du satt und fragst noch einmal."
+   ],
+   "ende": [
+    {
+     "wer": "adelheid",
+     "text": "Es ist an meine Bank. Von ihm. „Alles“ steht da. „Sie merkt nichts.“ Ich habe es gelesen, bis es von allein verschwamm."
+    },
+    {
+     "wer": "ich",
+     "text": "Haben Sie ihn gefragt?"
+    },
+    {
+     "wer": "adelheid",
+     "text": "Eine Dame fragt nicht. Und Adele Kuntze hat sich nicht getraut."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_koffer",
+   "art": "handgriff",
+   "titel": "Garderobe, vierzehnmal",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Garderobe, vierzehnmal",
+    "auftrag": "Was liegt wirklich in diesem Koffer? Räum das Papier beiseite.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "5b2430",
+    "rahmen": "koffer",
+    "funde": [
+     {
+      "was": "knopf",
+      "x": 26,
+      "y": 34,
+      "gross": 1.8,
+      "farbe": "8a5a2e",
+      "sicht": "offen",
+      "id": "knopf_holz",
+      "name": "Knöpfe, nach Größe geordnet",
+      "text": "Holz, Horn, Perlmutt, Glas. Jede Sorte in einem eigenen Beutel, jeder Beutel mit einer Schleife. Das hat jemand mit Liebe gepackt."
+     },
+     {
+      "was": "karton",
+      "x": 66,
+      "y": 60,
+      "gross": 1.6,
+      "dreh": -7,
+      "farbe": "e8d9b0",
+      "sicht": "offen",
+      "id": "schild",
+      "name": "Ein Ladenschild aus Pappe",
+      "text": "„Knopf-Kuntze. Knöpfe aller Art. Wuppertal, am Markt. Inhaberin: Adele Kuntze.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "zeitung",
+      "lose": true,
+      "ueber": "knopf_holz",
+      "gross": 1.6
+     },
+     {
+      "was": "zeitung",
+      "lose": true,
+      "ueber": "schild",
+      "gross": 1.8,
+      "dreh": 14
+     },
+     {
+      "was": "garnrolle",
+      "x": 84,
+      "y": 24,
+      "farbe": "a83224",
+      "text": "Rotes Garn. Genau das Rot, mit dem an deiner Jacke ein Knopf wieder fest ist."
+     },
+     {
+      "was": "nadel",
+      "x": 48,
+      "y": 82,
+      "text": "Eine Nähnadel, blank vom Gebrauch. Kamele haben selten so eine."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_spieluhr",
+   "art": "handgriff",
+   "titel": "Eine Spieluhr, der ein Ton fehlt",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Spieluhr, der ein Ton fehlt",
+    "auftrag": "„Alle Vögel sind schon da“. Spiel nach, was sie dir vorspielt.",
+    "handgriff": "klavier",
+    "instrument": "spieluhr",
+    "melodie": [
+     "C5",
+     "E5",
+     "G5",
+     "C6",
+     "A5",
+     "C6",
+     "A5",
+     "G5:2"
+    ],
+    "tempo": 92,
+    "schwer": "leicht",
+    "stumm": [
+     "B5"
+    ],
+    "versteck": {
+     "was": "foto",
+     "name": "Ein kleines Foto unter dem Kamm",
+     "text": "Ein Ladentisch, tausend Schubladen, dahinter eine junge Frau mit hochgekrempelten Ärmeln. Sie lacht über das ganze Gesicht. Kein Schleier weit und breit.",
+     "id": "foto"
+    },
+    "ende": "Eröffnung. Achtzehnhundertfünfundneunzig. Ich war sechsundzwanzig und hatte Angst, dass keiner kommt. Es kamen drei. Einer wollte nur nach dem Weg fragen.",
+    "id": "r_spieluhr"
+   },
+   "funde": {
+    "foto": [
+     "f_foto_laden"
+    ]
+   }
+  },
+  {
+   "id": "r_seite",
+   "art": "handgriff",
+   "titel": "Eine zerrissene Seite",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine zerrissene Seite",
+    "auftrag": "Blaue Tinte, schöne Schrift. Was stand auf diesem Blatt?",
+    "handgriff": "brief",
+    "teile": 9,
+    "fremd": 3,
+    "schrift": "hand",
+    "tinte": "2b4a8a",
+    "text": "Heute Nacht, wenn der Sand kommt,\nist alles vorbei, Albert.\nDu hast mich zu lange warten lassen.\nIch komme zu dir, und diesmal\nbringe ich den Hammer mit.\nN.",
+    "stellen": [
+     {
+      "id": "hammer",
+      "name": "Der Hammer",
+      "text": "Ein Satz, der seit gestern Abend anders klingt.",
+      "worte": "bringe ich den Hammer mit"
+     },
+     {
+      "id": "name",
+      "name": "Albert",
+      "text": "Nicht Albrecht. Fast. Wer so sauber schreibt, vertut sich nicht bei einem Namen.",
+      "worte": "ist alles vorbei, Albert"
+     }
+    ],
+    "ende": "Unten steht ein N. Du kennst im ganzen Lager nur eine Person, deren Name so anfängt. Und ihre Tinte ist blau."
+   },
+   "funde": {
+    "hammer": [
+     "f_hammer_satz"
+    ],
+    "name": [
+     "f_albert"
+    ]
+   }
+  },
+  {
+   "id": "r_telegramm",
+   "art": "handgriff",
+   "titel": "Zwei Flecken",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Zwei Flecken",
+    "auftrag": "Sind das wirklich Flecken? Nimm die Lampe und die Lupe.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "grundfarbe": "9db4c8",
+    "funde": [
+     {
+      "was": "fleck",
+      "x": 32,
+      "y": 40,
+      "gross": 1.4,
+      "farbe": "5f7a94",
+      "sicht": "lampe",
+      "id": "fleck_a",
+      "name": "Der erste Fleck",
+      "text": "Darunter ist das Blatt doppelt. Jemand hat ein Wort herausgeschnitten und von hinten ein Stück Durchschlagpapier dagegengeklebt."
+     },
+     {
+      "was": "fleck",
+      "x": 68,
+      "y": 58,
+      "gross": 1.4,
+      "farbe": "5f7a94",
+      "sicht": "lampe",
+      "id": "fleck_b",
+      "name": "Der zweite Fleck",
+      "text": "Genauso. Ein langes Wort. Es fehlt sauber, mit vier geraden Kanten."
+     },
+     {
+      "was": "kratzer",
+      "x": 76,
+      "y": 30,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "noetig": false,
+      "id": "kante",
+      "name": "Ein winziger Zacken",
+      "text": "An einer Kante macht der Schnitt einen Hopser, kleiner als ein Sandkorn."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "stempel",
+      "x": 20,
+      "y": 80,
+      "text": "„Funkzelt Tal des Mondes, vierter April.“ Vier Tage, bevor Miss Wren fuhr."
+     }
+    ]
+   },
+   "funde": {
+    "kante": [
+     "f_zacken"
+    ]
+   }
+  },
+  {
+   "id": "r_lohn",
+   "art": "schloss",
+   "titel": "Knopfgeld",
+   "text": [
+    "Wie viele Knöpfe braucht ihr für sechzig Leute?"
+   ],
+   "hilfen": [
+    "Zwanzig mal drei. Dreißig mal zwei. Zehn mal eins.",
+    "Sechzig und sechzig und zehn."
+   ],
+   "geloest": [
+    "Nadia prüft die Rechnung und nickt. Dann holt sie ihren Stempel. „Ohne Stempel ist es kein Geld“, sagt sie."
+   ],
+   "loesung": "130"
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_puenktlich",
+    "si_nichts_fehlt"
+   ],
+   "zeilen": [
+    "Acht Wochen fehlen Funde. Acht Wochen stimmt der Lohn. Und in der Nacht, in der der Professor tot ist, fehlt nichts. Du setzt dich auf einen Stein. Es ist nicht einmal eine schwere Rechnung."
+   ],
+   "gibt": [
+    "si_dieb_ahnung"
+   ]
+  },
+  {
+   "aus": [
+    "f_wette",
+    "f_durchschlag"
+   ],
+   "zeilen": [
+    "Kaffee für den Funker. Eine Wette mit der Reporterin. Ein Lob für einen Donnerstagshut. Miss Wren hat nie nach dem Telegramm gefragt. Sie hat sich nur erklären lassen, wo es am meisten wehtut."
+   ],
+   "gibt": [
+    "si_ausgehorcht"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_koffer",
+   "text": "Vierzehn Koffer, und keiner klingt nach Garderobe. Sieh hinein.",
+   "hilfen": [
+    "Der offene Koffer liegt links im Salonzelt.",
+    "Schiebe das Zeitungspapier beiseite. Darunter ist ein Schild."
+   ],
+   "fertig": [
+    "raetsel:r_koffer"
+   ]
+  },
+  {
+   "id": "z_uhr",
+   "text": "In einem Koffer liegt eine Spieluhr. Ein Ton fehlt.",
+   "hilfen": [
+    "Sieh dir den kleinen Koffer beim Sofa an.",
+    "Höre zu und spiele nach. Jede Runde wird das Lied länger."
+   ],
+   "wenn": [
+    "raetsel:r_koffer"
+   ],
+   "fertig": [
+    "raetsel:r_spieluhr"
+   ]
+  },
+  {
+   "id": "z_seite",
+   "text": "Pip hat Papierschnipsel gesiebt. Setze sie zusammen.",
+   "hilfen": [
+    "Sie liegen auf dem Scherbentisch im Vorratszelt.",
+    "Drei Schnipsel gehören nicht dazu. Sie sind aus einer Zeitung."
+   ],
+   "wenn": [
+    "ereignis:e_arbeiter"
+   ],
+   "fertig": [
+    "raetsel:r_seite"
+   ]
+  },
+  {
+   "id": "z_nadia",
+   "text": "Eine Drohung mit einem N darunter. Rede mit Nadia.",
+   "hilfen": [
+    "Wähle „Zur Rede stellen“. Ihre Listen haben zwei Seiten.",
+    "Sieh zuerst im Schrank mit den Fundlisten nach. Dreh ein Blatt um."
+   ],
+   "wenn": [
+    "raetsel:r_seite"
+   ],
+   "fertig": [
+    "verhoer:v_nadia"
+   ]
+  },
+  {
+   "id": "z_krug",
+   "text": "Der Krug Nummer vier steht wieder im Regal. Er riecht stärker als vorher.",
+   "hilfen": [
+    "Er steht im Magazin, zwischen Nummer drei und Nummer fünf.",
+    "Sieh ihn dir an und frage dann Pip, ob ihm hier schon einmal etwas heruntergefallen ist."
+   ],
+   "wenn": [
+    "ereignis:e_arbeiter"
+   ],
+   "fertig": [
+    "si_krug"
+   ]
+  },
+  {
+   "id": "z_adelheid",
+   "text": "Rede mit der Baronin, die keine ist.",
+   "hilfen": [
+    "Wähle „Zur Rede stellen“. Erst geht es um die Koffer, dann um das Geld, dann um ein Telegramm.",
+    "Du brauchst das Schild aus dem Koffer, ihr Scheckheft und die Ecke Papier unter dem Kissen."
+   ],
+   "wenn": [
+    "raetsel:r_spieluhr",
+    "f_scheckheft"
+   ],
+   "fertig": [
+    "verhoer:v_adelheid"
+   ]
+  },
+  {
+   "id": "z_telegramm",
+   "text": "Untersuche die Kopie des Telegramms.",
+   "hilfen": [
+    "Sie liegt auf dem Teetisch im Salonzelt.",
+    "Halte sie gegen das Licht. Zwei Flecken sind dicker als der Rest."
+   ],
+   "wenn": [
+    "verhoer:v_adelheid"
+   ],
+   "fertig": [
+    "raetsel:r_telegramm"
+   ]
+  },
+  {
+   "id": "z_lohn",
+   "text": "Sechzig Leute warten. Die Baronin hat eine Idee.",
+   "hilfen": [
+    "Auf der langen Tafel stehen die Koffer mit den Knöpfen. Daneben liegt Idris’ Liste.",
+    "Zwanzig Gräber zu je drei Knöpfen, dreißig Träger zu je zwei, zehn Jungen zu je einem.",
+    "Sechzig und sechzig und zehn. Zusammen einhundertdreißig: eins, drei, null."
+   ],
+   "wenn": [
+    "raetsel:r_telegramm"
+   ],
+   "fertig": [
+    "raetsel:r_lohn"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Trage ein, was der Freitagmorgen gebracht hat.",
+   "hilfen": [
+    "Oben auf dem Bild wartet dein Dienstbuch.",
+    "Die Baronin hat einen Laden, Nadia eine zweite Seite und Pip einen Topf Haferbrei."
+   ],
+   "wenn": [
+    "ereignis:e_lohn"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "spiegel",
+   "zeilen": [
+    "Hinter den Zeitungen auf den Bügeln hängt eine graue Schürze mit großen Taschen. Sie ist frisch gestärkt. Man nimmt so etwas nur mit, wenn man Heimweh hat."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_arbeiter",
+   "zeilen": [
+    "Draußen ist es still geworden. Es ist die Art Stille, die viele Leute zusammen machen.",
+    "Vor dem Lagertor sitzen sechzig Arbeiter in der Morgensonne, in sechs geraden Reihen. Niemand ruft, niemand droht. Sie haben die Hüte auf den Knien und warten.",
+    {
+     "wer": "idris",
+     "text": "Sie wissen von dem Professor. Sie sind gekommen, um ihm Lebewohl zu sagen. Und es ist Freitag."
+    },
+    {
+     "wer": "ich",
+     "text": "Der Lastwagen mit dem Lohn steckt im Sand."
+    },
+    {
+     "wer": "idris",
+     "text": "Ja. Das wissen sie auch."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_koffer"
+   ],
+   "titel": "Sechzig",
+   "personen": {
+    "idris": [
+     25.5,
+     4.5
+    ],
+    "hassan": [
+     26.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "e_idee",
+   "zeilen": [
+    "Sie sitzt noch eine Weile da, das blaue Blatt auf den Knien. Draußen hustet jemand in der zweiten Reihe.",
+    {
+     "wer": "adelheid",
+     "text": "Vier Löcher sind drei Tage Lohn. Nein. Warten Sie. Perlmutt ist mehr als Holz. Tragen Sie die Koffer hinaus."
+    },
+    {
+     "wer": "ich",
+     "text": "Welche?"
+    },
+    {
+     "wer": "adelheid",
+     "text": "Alle!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_telegramm"
+   ],
+   "titel": "Eine Baronin steht auf",
+   "wahl": {
+    "frage": "Vorher fragt sie dich leise: „Sagen Sie ihnen, wer ich bin?“",
+    "optionen": [
+     {
+      "id": "geheim",
+      "text": "Für das ganze Lager bleiben Sie die Baronin.",
+      "zeilen": [
+       "Sie richtet den Schleier. Dann nimmt sie ihn wieder ab und steckt ihn in die Tasche. „Bei der Arbeit stört er“, sagt sie."
+      ],
+      "gibt": [
+       "g_si_adelheid_baronin"
+      ]
+     },
+     {
+      "id": "selbst",
+      "text": "Sagen Sie es selbst. Der Name ist gut.",
+      "zeilen": [
+       "Sie steigt auf einen Koffer. „Adele Kuntze!“, ruft sie über den Platz. „Knöpfe aller Art!“ Es ist die lauteste Vorstellung, die dieses Tal je gehört hat.",
+       "Es wird still. Dann hebt Hassan seinen Ärmel und zeigt ihr einen Knopf. Er ist mit rotem Garn angenäht."
+      ],
+      "gibt": [
+       "g_si_adelheid_kuntze"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_lohn",
+   "zeilen": [
+    "Es dauert zwei Stunden. Jeder tritt einzeln an die Tafel. Adelheid sucht aus, Nadia stempelt eine Karte dazu, und Yusuf verspricht über Funk einer Bank etwas, das er selbst nicht ganz versteht.",
+    "„Ein Knopf, ein Tag. Eingelöst in Wuppertal oder hier, sobald der Lastwagen kommt.“ So steht es auf den Karten. Darunter ein Stempel, der Kairo gehört, und ein Name, der niemandem gehört hat und jetzt doch.",
+    "Der letzte Junge bekommt den schönsten: blaues Glas mit einem goldenen Punkt. Er hält ihn gegen die Sonne und vergisst weiterzugehen."
+   ],
+   "wenn": [
+    "raetsel:r_lohn"
+   ],
+   "titel": "Zahltag",
+   "personen": {
+    "adelheid": [
+     16.5,
+     12.5
+    ],
+    "nadia": [
+     17.5,
+     12.5
+    ],
+    "pip": [
+     15.5,
+     15.5
+    ],
+    "idris": [
+     14.5,
+     14.5
+    ],
+    "hassan": [
+     18.5,
+     14.5
+    ],
+    "yusuf": "am_funkgeraet"
+   }
+  },
+  {
+   "id": "e_brunnen",
+   "zeilen": [
+    "Die Reihen lösen sich auf. Am Brunnen trinken die Letzten, ehe sie ins Dorf gehen. Hassan steht bei Idris und zeigt zum Felsen hinüber. Er sagt etwas auf Arabisch, freundlich, wie man an einen gemeinsamen Ausflug erinnert.",
+    "Idris legt ihm die Hand auf den Arm. Ein wenig zu schnell.",
+    {
+     "wer": "ich",
+     "text": "Was hat er gesagt?"
+    },
+    "Nadia ist neben dir stehen geblieben. Der Stempel an ihrer Kette dreht sich langsam.",
+    {
+     "wer": "nadia",
+     "text": "Er sagt, es sei traurig. Es sei so ein schöner kühler Platz gewesen. Schon im letzten Sommer."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Was Hassan sagt",
+   "zu": "am_brunnen",
+   "personen": {
+    "idris": [
+     24.5,
+     4.5
+    ],
+    "hassan": [
+     26.5,
+     5.5
+    ],
+    "nadia": [
+     26.5,
+     6.5
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dienstbuch, Freitag, zwölf Uhr",
+  "saetze": [
+   "Die Baronin ist {wer}. Sie besitzt {geld}.",
+   "Nadias Drohung ist {drohung}. Der Krug Nummer vier wird von {brei} gehalten.",
+   "Das Telegramm an die Bank ist nicht verwischt. Es {telegramm}."
+  ],
+  "hilfen": [
+   "Auf dem Schild im Koffer steht ihr Beruf. Im Scheckheft steht ihr Vermögen.",
+   "Zwei Wörter fehlen im Telegramm, mit geraden Kanten."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "wer",
+    "wort": 2
+   },
+   "geld": {
+    "liste": "geld",
+    "wort": 0
+   },
+   "drohung": {
+    "liste": "drohung",
+    "wort": 1
+   },
+   "brei": {
+    "liste": "brei",
+    "wort": 0
+   },
+   "telegramm": {
+    "liste": "telegramm",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "wer": [
+    {
+     "text": "eine Spionin"
+    },
+    {
+     "text": "die Schwester der Königin"
+    },
+    {
+     "text": "die Inhaberin eines Knopfladens"
+    }
+   ],
+   "geld": [
+    {
+     "text": "elf Mark vierzig"
+    },
+    {
+     "text": "drei Schlösser"
+    },
+    {
+     "text": "eine Goldmine"
+    }
+   ],
+   "drohung": [
+    {
+     "text": "ein Geständnis"
+    },
+    {
+     "text": "ein Kapitel aus einem Roman"
+    },
+    {
+     "text": "ein altes Rezept"
+    }
+   ],
+   "brei": [
+    {
+     "text": "Haferbrei"
+    },
+    {
+     "text": "roter Siegelmasse"
+    },
+    {
+     "text": "einem Fluch"
+    }
+   ],
+   "telegramm": [
+    {
+     "text": "stammt gar nicht vom Professor"
+    },
+    {
+     "text": "ist in Geheimschrift geschrieben"
+    },
+    {
+     "text": "wurde mit einer Schere zerschnitten"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_lohn"
+  ]
+ }
+}
