@@ -1982,6 +1982,220 @@ class LDe extends L {
   String get recht_lizenzen => 'Lizenzen';
 
   @override
+  String get app_oeffnen => 'In der App öffnen';
+
+  @override
+  String get app_oeffnen_frage => 'Mordakte ist schon auf diesem Gerät?';
+
+  @override
+  String get sprung_mitspielen => 'Mitspielen';
+
+  @override
+  String get sprung_mitspielen_dazu => 'Mit Raumcode beitreten';
+
+  @override
+  String get umzug_titel => 'Spielstand übertragen';
+
+  @override
+  String get umzug_senden_titel => 'Von diesem Gerät mitnehmen';
+
+  @override
+  String get umzug_senden_hinweis =>
+      'Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.';
+
+  @override
+  String get umzug_senden_knopf => 'Code zeigen';
+
+  @override
+  String get umzug_holen_titel => 'Auf dieses Gerät holen';
+
+  @override
+  String get umzug_holen_hinweis =>
+      'Das andere Gerät zeigt einen Code. Tippe ihn hier ein.';
+
+  @override
+  String get umzug_holen_knopf => 'Code eingeben';
+
+  @override
+  String get umzug_vorher_titel => 'Vorheriger Spielstand';
+
+  @override
+  String get umzug_vorher_knopf => 'Zurückholen';
+
+  @override
+  String umzug_info(String name, String rang, int abende) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: '$abende Abende',
+      one: '1 Abend',
+      zero: 'noch kein Abend',
+    );
+    return '$name, $rang, $_temp0';
+  }
+
+  @override
+  String get umzug_ohne_name => 'Ohne Namen';
+
+  @override
+  String get umzug_verbinde => 'Verbindung wird aufgebaut';
+
+  @override
+  String get umzug_code_zeigen =>
+      'Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.';
+
+  @override
+  String get umzug_code_wartet =>
+      'Diese Seite wartet, bis sich das andere Gerät meldet.';
+
+  @override
+  String get umzug_zahl_frage => 'Zeigt das andere Gerät dieselbe Zahl?';
+
+  @override
+  String get umzug_zahl_hinweis =>
+      'Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.';
+
+  @override
+  String get umzug_zahl_stimmt => 'Ja, senden';
+
+  @override
+  String get umzug_zahl_falsch => 'Andere Zahl';
+
+  @override
+  String get umzug_sendet => 'Der Spielstand wird gesendet';
+
+  @override
+  String get umzug_gesendet_titel => 'Angekommen';
+
+  @override
+  String get umzug_gesendet =>
+      'Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.';
+
+  @override
+  String get umzug_code_eingeben => 'Welchen Code zeigt das andere Gerät?';
+
+  @override
+  String get umzug_code_los => 'Verbinden';
+
+  @override
+  String get umzug_zahl_zeigen =>
+      'Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.';
+
+  @override
+  String get umzug_holt => 'Der Spielstand kommt an';
+
+  @override
+  String get umzug_angekommen => 'Dieser Spielstand ist da';
+
+  @override
+  String umzug_ersetzt(String stand) {
+    return 'Er ersetzt den Spielstand auf diesem Gerät: $stand. Du kannst ihn auf dieser Seite wieder zurückholen.';
+  }
+
+  @override
+  String get umzug_uebernehmen => 'Übernehmen';
+
+  @override
+  String get umzug_uebernommen_titel => 'Übernommen';
+
+  @override
+  String get umzug_uebernommen =>
+      'Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.';
+
+  @override
+  String get umzug_fertig => 'Fertig';
+
+  @override
+  String get umzug_kein_netz =>
+      'Keine Verbindung. Prüfe das Internet und versuche es noch einmal.';
+
+  @override
+  String get umzug_niemand =>
+      'Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.';
+
+  @override
+  String get umzug_code_falsch =>
+      'Diesen Code gibt es nicht. Er hat sechs Zeichen.';
+
+  @override
+  String get umzug_abgebrochen =>
+      'Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.';
+
+  @override
+  String get umzug_unlesbar =>
+      'Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.';
+
+  @override
+  String get stimmen_titel => 'Stimmen der Geschichte';
+
+  @override
+  String get stimmen_hinweis =>
+      'Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.';
+
+  @override
+  String get stimmen_von_selbst => 'Stimmen von selbst laden';
+
+  @override
+  String stimmen_stand(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return '$daString von $gesamtString MB geladen';
+  }
+
+  @override
+  String stimmen_laeuft(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return 'Stimmen werden geladen: $daString von $gesamtString MB';
+  }
+
+  @override
+  String get stimmen_fehlen =>
+      'Die Stimmen dazu sind noch nicht auf dem Gerät.';
+
+  @override
+  String get stimmen_kein_netz =>
+      'Gerade kein Netz. Die App versucht es gleich wieder.';
+
+  @override
+  String get stimmen_kein_platz =>
+      'Auf dem Gerät ist kein Platz mehr für die Stimmen.';
+
+  @override
+  String get stimmen_laden => 'Laden';
+
+  @override
+  String get stimmen_alle_laden => 'Alle laden';
+
+  @override
+  String get stimmen_anhalten => 'Anhalten';
+
+  @override
+  String get stimmen_loeschen => 'Vom Gerät löschen';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Mit Raumcode oder QR-Code einem Abend beitreten.';
 
@@ -2856,6 +3070,11 @@ class LDe extends L {
   String get online_bereit => 'Bereit';
 
   @override
+  String online_bereit_stand(int bereit, int alle) {
+    return '$bereit von $alle bereit';
+  }
+
+  @override
   String get online_nicht_bereit => 'Nicht bereit';
 
   @override
@@ -3166,6 +3385,12 @@ class LDe extends L {
 
   @override
   String get online_dossier_besetzung => 'Besetzung';
+
+  @override
+  String get online_dossier_aufdecken => 'Aufdecken';
+
+  @override
+  String get online_dossier_zudecken => 'Wieder zudecken';
 
   @override
   String get online_dossier_stempel => 'Geheim';
@@ -6238,4 +6463,291 @@ class LDe extends L {
   String handgriff_stand(int n, int m) {
     return '$n von $m';
   }
+
+  @override
+  String get zettel_titel => 'Unter dem Tisch';
+
+  @override
+  String get zettel_knopf => 'Zettel und Zwischenrufe';
+
+  @override
+  String zettel_fuer_dich(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl Zettel für dich',
+      one: 'Ein Zettel für dich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_unterwegs => 'Unter dem Tisch wandert ein Zettel.';
+
+  @override
+  String get zettel_alle_offen => 'Alle Zettel liegen offen';
+
+  @override
+  String get zettel_alle_titel => 'Die Zettel des Abends';
+
+  @override
+  String get zettel_alle_keine => 'Heute Abend blieb alles über dem Tisch.';
+
+  @override
+  String get zettel_post => 'Für dich';
+
+  @override
+  String get zettel_auffalten => 'Zettel auffalten';
+
+  @override
+  String get zettel_schreiben => 'Zettel zustecken';
+
+  @override
+  String get zettel_hinweis =>
+      'Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.';
+
+  @override
+  String zettel_rest(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: 'Noch $zahl Zettel in dieser Runde',
+      one: 'Noch ein Zettel in dieser Runde',
+      zero: 'Kein Zettel mehr in dieser Runde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_an => 'An wen?';
+
+  @override
+  String get zettel_was => 'Was steht darauf?';
+
+  @override
+  String get zettel_wer => 'Wen meinst du?';
+
+  @override
+  String get zettel_wo => 'Welcher Ort?';
+
+  @override
+  String get zettel_unterschreiben => 'Mit deinem Namen unterschreiben';
+
+  @override
+  String get zettel_zustecken => 'Zustecken';
+
+  @override
+  String get zettel_zugesteckt => 'Zugesteckt.';
+
+  @override
+  String get zettel_ohne_namen => 'Ohne Unterschrift';
+
+  @override
+  String zettel_runde(int runde) {
+    return 'Runde $runde';
+  }
+
+  @override
+  String zettel_von_an(String von, String an) {
+    return '$von an $an';
+  }
+
+  @override
+  String zettel_an_gelesen(String name) {
+    return '$name hat deinen Zettel gelesen';
+  }
+
+  @override
+  String zettel_an_ungelesen(String name) {
+    return '$name hat deinen Zettel noch nicht gelesen';
+  }
+
+  @override
+  String get zettel_satz_weissWas => 'Ich weiß, was du getan hast.';
+
+  @override
+  String get zettel_satz_luegst => 'Du lügst.';
+
+  @override
+  String get zettel_satz_schweige => 'Ich sage nichts. Noch nicht.';
+
+  @override
+  String get zettel_satz_angebot => 'Ich habe einen Vorschlag für dich.';
+
+  @override
+  String get zettel_satz_hilfe => 'Hilf mir, dann helfe ich dir.';
+
+  @override
+  String get zettel_satz_zusammen => 'Lass uns zusammenhalten.';
+
+  @override
+  String get zettel_satz_beobachtet => 'Du wirst beobachtet.';
+
+  @override
+  String get zettel_satz_ablenken => 'Lenk die anderen ab.';
+
+  @override
+  String get zettel_satz_verzeih => 'Es tut mir leid.';
+
+  @override
+  String get zettel_satz_danke => 'Danke. Das vergesse ich dir nicht.';
+
+  @override
+  String get zettel_satz_ja => 'Ja.';
+
+  @override
+  String get zettel_satz_nein => 'Nein.';
+
+  @override
+  String zettel_satz_traueNicht(String figur) {
+    return 'Trau $figur nicht.';
+  }
+
+  @override
+  String zettel_satz_luegt(String figur) {
+    return '$figur lügt.';
+  }
+
+  @override
+  String zettel_satz_gesehen(String figur) {
+    return 'Ich habe $figur gesehen.';
+  }
+
+  @override
+  String zettel_satz_fragNoch(String figur) {
+    return 'Frag $figur noch einmal.';
+  }
+
+  @override
+  String zettel_satz_treffen(String ort) {
+    return 'Treffpunkt: $ort.';
+  }
+
+  @override
+  String zettel_satz_schauNach(String ort) {
+    return 'Schau noch einmal nach. Ort: $ort.';
+  }
+
+  @override
+  String zettel_satz_warDort(String figur, String ort) {
+    return '$figur war dort. Ort: $ort.';
+  }
+
+  @override
+  String get ruf_titel => 'Dazwischenrufen';
+
+  @override
+  String get ruf_oh => 'Oho!';
+
+  @override
+  String get ruf_verdacht => 'Verdächtig!';
+
+  @override
+  String get ruf_unsinn => 'Unsinn!';
+
+  @override
+  String get ruf_bravo => 'Bravo!';
+
+  @override
+  String get ruf_ruhe => 'Ruhe!';
+
+  @override
+  String get online_fehler_zettel_leer =>
+      'In dieser Runde hast du keinen Zettel mehr.';
+
+  @override
+  String get online_fehler_zu_schnell =>
+      'Einen Moment, gleich darfst du wieder rufen.';
+
+  @override
+  String get profil_reiter_detektiv => 'Detektiv';
+
+  @override
+  String get profil_reiter_musik => 'Musik';
+
+  @override
+  String get profil_reiter_einstellungen => 'Einstellungen';
+
+  @override
+  String get profil_medaillen => 'Medaillen';
+
+  @override
+  String get profil_fach_kleidung => 'Kleidung';
+
+  @override
+  String get profil_fach_gesicht => 'Gesicht';
+
+  @override
+  String get profil_fach_haare => 'Haare';
+
+  @override
+  String get profil_wuerfeln => 'Aussehen auswürfeln';
+
+  @override
+  String get profil_schal => 'Schal';
+
+  @override
+  String get profil_zuege => 'Züge';
+
+  @override
+  String get profil_zuege_markant => 'Markant';
+
+  @override
+  String get profil_zuege_weich => 'Weich';
+
+  @override
+  String get profil_haut => 'Hautton';
+
+  @override
+  String get profil_bart => 'Bart';
+
+  @override
+  String get profil_bart_ohne => 'Ohne';
+
+  @override
+  String get profil_bart_schnurrbart => 'Schnurrbart';
+
+  @override
+  String get profil_bart_vollbart => 'Vollbart';
+
+  @override
+  String get profil_brille => 'Brille';
+
+  @override
+  String get profil_frisur => 'Frisur';
+
+  @override
+  String get profil_haarfarbe => 'Haarfarbe';
+
+  @override
+  String get profil_frisur_kurz => 'Kurz';
+
+  @override
+  String get profil_frisur_seitenscheitel => 'Scheitel';
+
+  @override
+  String get profil_frisur_zurueck => 'Gekämmt';
+
+  @override
+  String get profil_frisur_locken => 'Locken';
+
+  @override
+  String get profil_frisur_lang => 'Lang';
+
+  @override
+  String get profil_frisur_zopf => 'Zopf';
+
+  @override
+  String get profil_frisur_glatze => 'Glatze';
+
+  @override
+  String profil_ton(int n) {
+    return 'Ton $n';
+  }
+
+  @override
+  String get karten_blatt_vorige => 'Vorige Karte';
+
+  @override
+  String get karten_blatt_naechste => 'Nächste Karte';
 }

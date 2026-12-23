@@ -26,6 +26,8 @@ SEITEN = {
     ("impressum", "de"): "impressum.html",
     ("impressum", "en"): "legal.html",
 }
+MONATE = {"Januar": "January", "Februar": "February", "März": "March", "Mai": "May", "Juni": "June", "Juli": "July",
+          "Oktober": "October", "Dezember": "December"}
 OFFEN = {"de": "[wird vor der Veröffentlichung ergänzt]", "en": "[to be added before release]"}
 
 
@@ -40,7 +42,10 @@ def fuellen(text, betreiber, sprache):
         anschrift = OFFEN[sprache]
     else:
         anschrift = "  \n".join(wert(f) for f in ("name", "strasse", "ort", "land"))
-    ersatz = {"stand": wert("stand"), "anschrift": anschrift, "email": wert("email"), "hoster": wert("webseite_hoster")}
+    stand = wert("stand")
+    if sprache == "en":
+        stand = re.sub(r"^(\d+)\. (\w+) ", lambda m: f"{m[1]} {MONATE.get(m[2], m[2])} ", stand)
+    ersatz = {"stand": stand, "anschrift": anschrift, "email": wert("email"), "hoster": wert("webseite_hoster")}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: ersatz[m.group(1)], text)
 
 

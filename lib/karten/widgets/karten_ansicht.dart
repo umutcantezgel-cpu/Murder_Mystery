@@ -44,6 +44,7 @@ abstract final class KartenTexte {
         _ => '',
       };
 
+  static String anzahl(int n) => _de.karten_anzahl(n);
   static String get unbekannt => _de.karten_unbekannt;
   static String get rueckseite => _de.karten_rueckseite;
 
@@ -117,10 +118,10 @@ const _klassenFarben = {
   'klasse:medic': Color(0xFF2F6B52),
 };
 
-/// Grundfarbe des Ölverlaufs einer Karte: der Farbcode der Figur (leicht in
-/// Sättigung und Helligkeit gefasst, damit Namensband und Text lesbar bleiben),
+/// Farbe des Lichts auf einer Karte: der Farbcode der Figur (leicht in
+/// Sättigung und Helligkeit gefasst, damit sie sich von der Figur abhebt),
 /// bei Detektivklassen die feste Messing-/Tintenfarbe, sonst der Ton der Akte.
-/// Nie das Grau der Seltenheit: Zinn bleibt dem Rahmen und dem Edelstein.
+/// Nie das Grau der Seltenheit.
 Color kartenGrundfarbe(KartenDef def, KartenFigur? figur) {
   final stil = AkteStil.fuer(def.akte);
   final klasse = _klassenFarben[def.figur];
@@ -197,29 +198,16 @@ class KartenMotiv extends StatelessWidget {
       dimension: 100,
       child: Stack(
         children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  colors: [f.papier.withValues(alpha: l == null ? 0.2 : 0.28), f.papier.withValues(alpha: 0)],
-                ),
-              ),
-            ),
-          ),
           if (l != null) ...[
             Positioned.fill(child: CustomPaint(painter: PortraitPainter(look: l, background: false, accent: f.akzentHell))),
             Positioned(
-              left: 8,
-              top: 12,
-              width: 26,
-              height: 26,
+              left: 6,
+              top: 4,
+              width: 20,
+              height: 20,
               child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0x99000000),
-                  border: Border.all(color: f.papier.withValues(alpha: 0.7)),
-                ),
-                child: Icon(artSymbol(art), size: 16, color: f.papier.withValues(alpha: 0.95)),
+                decoration: const ShapeDecoration(color: Color(0xCC120B0A), shape: MSchraege(schraege: 4)),
+                child: Icon(artSymbol(art), size: 13, color: f.papier),
               ),
             ),
           ] else
@@ -230,50 +218,105 @@ class KartenMotiv extends StatelessWidget {
   }
 }
 
-/// Eine noch unbekannte Karte: verdeckt, gedämpft, mit Silhouette.
+/// Eine noch unbekannte Karte: Von der Figur ist nur der Schattenriss zu sehen, ohne Figur ein Fragezeichen.
 class UnbekannteKarte extends StatelessWidget {
-  const UnbekannteKarte({super.key, this.breite, this.semantik});
+  const UnbekannteKarte({super.key, this.breite, this.semantik, this.def, this.figur});
 
   final double? breite;
 
   /// Beschriftung für den Bildschirmleser.
   final String? semantik;
 
-  @override
-  Widget build(BuildContext context) => MFlaeche.dunkel(child: Builder(builder: _baue));
+  /// Um welche Karte es geht: für das Licht und den Schattenriss. Ohne Angabe bleibt beides neutral.
+  final KartenDef? def;
+  final KartenFigur? figur;
 
-  Widget _baue(BuildContext context) {
-    final f = MFarben.von(context);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final w = breite ?? (box.maxWidth.isFinite ? box.maxWidth : 120.0);
-        return Semantics(
-          label: semantik ?? KartenTexte.unbekannt,
-          image: true,
-          excludeSemantics: true,
-          child: SizedBox(
-            width: w,
-            height: w / MMass.kartenSeiten,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Opacity(
-                  opacity: 0.55,
-                  child: SpielKarte(
-                    name: '',
-                    farbe: f.zinn,
-                    aufgedeckt: false,
-                    umdrehbar: false,
-                    breite: w,
-                    rueckseitenSemantik: KartenTexte.unbekannt,
-                  ),
+  static const _schatten = ColorFilter.mode(Color(0xFF0C0706), BlendMode.srcIn);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          final w = breite ?? (box.maxWidth.isFinite ? box.maxWidth : 120.0);
+          final licht = def == null ? const Color(0xFF6A4A3C) : kartenGrundfarbe(def!, figur);
+          final look = figur?.look;
+          return Semantics(
+            label: semantik ?? KartenTexte.unbekannt,
+            image: true,
+            excludeSemantics: true,
+            child: SizedBox(
+              width: w,
+              height: w / MMass.kartenSeiten,
+              child: KartenGrund(
+                breite: w,
+                farbe: Color.lerp(licht, const Color(0xFF2A1A16), 0.45)!,
+                motiv: SizedBox.square(
+                  dimension: 100,
+                  child: look == null
+                      ? (def == null ? null : Center(child: Icon(artSymbol(def!.art), size: 56, color: const Color(0xFF0C0706))))
+                      : ColorFiltered(colorFilter: _schatten, child: CustomPaint(painter: PortraitPainter(look: look, background: false))),
                 ),
-                Center(child: Icon(Icons.person_rounded, size: w * 0.42, color: f.grund.withValues(alpha: 0.78))),
-              ],
+                children: [
+                  Positioned(
+                    left: w * 0.075,
+                    bottom: w * 0.03,
+                    child: Text(
+                      '?',
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(fontFamily: MRohSchrift.anzeige, fontWeight: FontWeight.w800, fontSize: w * 0.34, height: 1, color: Color.lerp(licht, Colors.white, 0.45)!.withValues(alpha: 0.75)),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      );
+}
+
+/// Wie oft eine Karte da ist, als kleines dunkles Etikett an ihrer Ecke.
+class KartenAnzahl extends StatelessWidget {
+  const KartenAnzahl(this.n, {super.key});
+
+  final int n;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: ShapeDecoration(color: MFarben.von(context).akzent, shape: const MSchraege(schraege: 6, links: true)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 3, 12, 3),
+          child: Text(KartenTexte.anzahl(n), textScaler: TextScaler.noScaling, style: MRohSchrift.zwischentitel.copyWith(fontSize: 15, height: 1.1, color: MFarben.von(context).akzentAuf)),
+        ),
+      );
+}
+
+/// Ladungen als schräge Striche: gefüllt = noch da oder belegt.
+class LadungsStriche extends StatelessWidget {
+  const LadungsStriche({super.key, required this.voll, required this.gesamt, this.hoehe = 12});
+
+  final int voll;
+  final int gesamt;
+  final double hoehe;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: hoehe * 0.25,
+        children: [
+          for (var i = 0; i < gesamt; i++)
+            AnimatedContainer(
+              duration: MBewegung.schnell(context),
+              width: hoehe * 1.5,
+              height: hoehe,
+              decoration: ShapeDecoration(
+                color: i < voll ? f.akzent : f.akzent.withValues(alpha: 0.08),
+                shape: MSchraege(schraege: hoehe * 0.5, links: true, side: BorderSide(color: i < voll ? f.akzent : f.linieStark, width: 1.4)),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

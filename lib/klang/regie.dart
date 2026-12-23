@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, RundgangTeil;
 
+import '../geraet/stimmlager.dart';
 import '../party/sitzung.dart';
 import 'klang.dart';
 
@@ -425,7 +426,10 @@ class _AktenMusikState extends State<AktenMusik> {
 
   void _folge() {
     final a = widget.akte;
-    if (a != null) Musikregie.instanz.blick(this, a);
+    if (a == null) return;
+    Musikregie.instanz.blick(this, a);
+    // Auf Handys fehlen die englischen Stimmen anfangs: Bis der Abend beginnt, sind sie da.
+    Stimmlager.instanz.vorbereiten(a);
   }
 
   @override

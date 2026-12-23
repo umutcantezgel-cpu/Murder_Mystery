@@ -11,7 +11,6 @@ import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../party/daten.dart';
 import '../../stil/mappe/assistent_formular.dart' show MAnkreuzWahl;
-import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
 import 'online_teile.dart';
@@ -196,7 +195,7 @@ LookDef? lobbyAussehen(LobbyStand stand, SpielerInfo s) => switch (s.sitz) {
       _ => onlineAussehen(stand.daten, s.figur),
     };
 
-/// Die Plätze der Lobby als Gästeregister. Wer zuteilen darf, tippt einen Platz
+/// Die Plätze der Lobby. Wer zuteilen darf, tippt einen Platz
 /// an und wählt Sitz und Figur ([zeigeLobbyWahl]).
 class LobbyTisch extends StatelessWidget {
   const LobbyTisch({super.key, required this.stand, required this.befehl, this.fuss});
@@ -224,8 +223,7 @@ class LobbyTisch extends StatelessWidget {
   }
 }
 
-/// Ein Platz der Lobby: Fotoabzug (Detektiv, zugeteilte Figur, sonst
-/// Schattenriss), Name, darunter Sitz oder Figur und Wunsch, rechts der
+/// Ein Platz der Lobby: Kopf (Detektiv, zugeteilte Figur, sonst leer), Name, darunter Sitz oder Figur und Wunsch, rechts der
 /// Zustand. Darf dieses Gerät zuteilen, ist die Karte eine Tippfläche.
 class LobbyPlatz extends StatelessWidget {
   const LobbyPlatz({super.key, required this.stand, required this.spieler, required this.nr, required this.befehl});
@@ -252,13 +250,15 @@ class LobbyPlatz extends StatelessWidget {
             ? null
             : s.bereit
             ? onlineStempel(l.online_bereit)
-            : MChip(l.online_nicht_bereit, icon: Icons.hourglass_empty_rounded, farbe: MRoh.tinteLeise);
+            : MChip(l.online_nicht_bereit, icon: Icons.hourglass_empty_rounded, farbe: MFarben.von(context).papierLeise);
     final karte = OnlinePlatzKarte(
       name: s.name,
       notiz: s.id == stand.ichId ? '(${l.common_you})' : null,
       unter: lobbyUnterzeile(l, stand, s),
       look: lobbyAussehen(stand, s),
       zustand: zustand,
+      blass: !s.online,
+      icon: s.sitz == Sitz.erzaehler ? Icons.menu_book_rounded : Icons.person_rounded,
       nr: nr,
     );
     if (!_antippbar) return KeyedSubtree(key: ValueKey('lobby-platz-${s.id}'), child: karte);
@@ -339,11 +339,11 @@ Future<void> zeigeLobbyWahl(BuildContext context, {required LobbyStand stand, re
   );
 }
 
-/// Die besetzten Figuren als Fotoabzüge zur Wahl, dazu „Zufall“. Eine Figur, die
+/// Die besetzten Figuren zur Wahl, dazu „Zufall“. Eine Figur, die
 /// schon ein anderes Gerät hat, nennt dessen Namen (wer sie wählt, tauscht);
 /// Wünsche stehen leise darunter. [onWahl] bekommt `null` für Zufall.
 class FigurWahl extends StatelessWidget {
-  const FigurWahl({super.key, required this.stand, required this.gewaehlt, required this.onWahl, this.fuer, this.zufallText});
+  const FigurWahl({super.key, required this.stand, required this.gewaehlt, required this.onWahl, this.fuer, this.zufallText, this.reihe = false});
 
   final LobbyStand stand;
 
@@ -357,40 +357,48 @@ class FigurWahl extends StatelessWidget {
   /// Beschriftung für „keine Figur“ (Vorgabe: „Zufall“).
   final String? zufallText;
 
+  /// Alle in einer Reihe zum Wischen statt untereinander.
+  final bool reihe;
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    return Wrap(
-      spacing: MMass.s12,
-      runSpacing: MMass.s12,
-      children: [
+    final kacheln = [
+      _FigurKachel(
+        key: const ValueKey('figur-zufall'),
+        name: zufallText ?? l.online_lobby_zufall,
+        look: null,
+        gewaehlt: gewaehlt == null,
+        onTap: () => onWahl(null),
+      ),
+      for (final f in stand.besetzt)
         _FigurKachel(
-          key: const ValueKey('figur-zufall'),
-          name: zufallText ?? l.online_lobby_zufall,
-          look: null,
-          gewaehlt: gewaehlt == null,
-          onTap: () => onWahl(null),
+          key: ValueKey('figur-$f'),
+          name: figurName(stand.daten, f),
+          look: onlineAussehen(stand.daten, f),
+          gewaehlt: gewaehlt == f,
+          vermerk: [
+            if (stand.inhaberVon(f) case final i? when i.id != fuer) l.online_lobby_vergeben(i.name),
+            for (final w in stand.wuenschenSich(f))
+              if (w.id != fuer || stand.ichId != fuer) l.online_lobby_wunsch(w.name),
+          ].join(' · '),
+          onTap: () => onWahl(f),
         ),
-        for (final f in stand.besetzt)
-          _FigurKachel(
-            key: ValueKey('figur-$f'),
-            name: figurName(stand.daten, f),
-            look: onlineAussehen(stand.daten, f),
-            gewaehlt: gewaehlt == f,
-            vermerk: [
-              if (stand.inhaberVon(f) case final i? when i.id != fuer) l.online_lobby_vergeben(i.name),
-              for (final w in stand.wuenschenSich(f))
-                if (w.id != fuer || stand.ichId != fuer) l.online_lobby_wunsch(w.name),
-            ].join(' · '),
-            onTap: () => onWahl(f),
-          ),
-      ],
+    ];
+    if (!reihe) return Wrap(spacing: MMass.s12, runSpacing: MMass.s12, children: kacheln);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [for (final (i, k) in kacheln.indexed) Padding(padding: EdgeInsets.only(left: i == 0 ? 0 : MMass.s12), child: k)],
+      ),
     );
   }
 }
 
-/// Eine Figur zur Wahl: Fotoabzug (oder Schattenriss für Zufall), Name und ein
-/// leiser Vermerk; die gewählte trägt einen roten Rahmen.
+/// Eine Figur zur Wahl: ihr Bild groß, darunter Name und ein leiser Vermerk. Die gewählte steht
+/// im Licht, die übrigen treten zurück.
 class _FigurKachel extends StatelessWidget {
   const _FigurKachel({super.key, required this.name, required this.look, required this.gewaehlt, required this.onTap, this.vermerk = ''});
 
@@ -400,9 +408,11 @@ class _FigurKachel extends StatelessWidget {
   final String vermerk;
   final VoidCallback onTap;
 
+  static const _breite = 92.0;
+
   @override
   Widget build(BuildContext context) {
-    final bild = look != null ? MFotoabzug(look: look!, groesse: 56) : MOnlineSilhouette(groesse: 56, samen: name.length);
+    final f = MFarben.von(context);
     return Semantics(
       button: true,
       selected: gewaehlt,
@@ -411,23 +421,25 @@ class _FigurKachel extends StatelessWidget {
       onTap: onTap,
       child: MTipp(
         onTap: onTap,
-        child: Container(
-          width: 104,
-          constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-          padding: const EdgeInsets.all(MMass.s4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.06) : Colors.transparent,
-            border: Border.all(color: gewaehlt ? MRoh.stempelRot : MRoh.tinte.withValues(alpha: 0.2), width: gewaehlt ? 2 : 1),
-          ),
+        child: SizedBox(
+          width: _breite,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              bild,
-              const SizedBox(height: MMass.s4),
-              MGanzeWorte(name, stil: MPapierSchrift.text.copyWith(fontSize: 14), minimum: 10),
+              AnimatedScale(
+                scale: gewaehlt ? 1 : 0.92,
+                duration: MBewegung.schnell(context),
+                curve: Curves.easeOutCubic,
+                child: AnimatedOpacity(
+                  opacity: gewaehlt ? 1 : 0.72,
+                  duration: MBewegung.schnell(context),
+                  child: OnlineKopf(look: look, groesse: _breite, farbe: gewaehlt ? f.akzent : null, icon: Icons.casino_rounded),
+                ),
+              ),
+              const SizedBox(height: MMass.s8),
+              MGanzeWorte(name, textAlign: TextAlign.center, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 17, color: gewaehlt ? f.akzentHell : null), minimum: 10),
               // Die Kachel ist schmal: Mit großer Schrift wird der Vermerk kleiner, statt „Wunsch:“ zu teilen.
-              if (vermerk.isNotEmpty) MGanzeWorte(vermerk, textAlign: TextAlign.center, stil: MPapierSchrift.leise.copyWith(fontSize: 12), minimum: 7),
+              if (vermerk.isNotEmpty) MGanzeWorte(vermerk, textAlign: TextAlign.center, stil: MPapierSchrift.leise.copyWith(fontSize: 13), minimum: 7),
             ],
           ),
         ),
@@ -436,9 +448,9 @@ class _FigurKachel extends StatelessWidget {
   }
 }
 
-/// Zahl der Rollen als Besetzungsblatt: mindestens so viele wie Geräte ohne
+/// Zahl der Rollen: mindestens so viele wie Geräte ohne
 /// Sitz, höchstens die Besetzung der Akte. Freie Rollen übernehmen Bots; je Bot
-/// liegt ein gestempelter Schattenriss auf dem Blatt. Ohne [onAendern] nur zum
+/// steht ein Zeichen da. Ohne [onAendern] nur zum
 /// Lesen (Gäste ohne Sitz).
 class LobbyRollenTafel extends StatelessWidget {
   const LobbyRollenTafel({super.key, required this.stand, this.onAendern});
@@ -454,16 +466,12 @@ class LobbyRollenTafel extends StatelessWidget {
     final bots = (anzahl - stand.ohneSitz.length).clamp(0, anzahl).toInt();
     final gesperrt = MRoh.tinte.withValues(alpha: 0.28);
     return MBlatt(
-      neigung: 0.004,
-      samen: 29,
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(l.online_rollen_titel, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-          const SizedBox(height: 4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
+          Text(l.online_rollen_titel, style: MPapierSchrift.zwischentitel.copyWith(color: MFarben.von(context).akzentHell)),
           const SizedBox(height: MMass.s12),
           Semantics(container: true, child: Text(l.online_rollen_anzahl(anzahl), textAlign: TextAlign.center, style: MPapierSchrift.titel)),
           if (aendern != null)
@@ -484,9 +492,9 @@ class LobbyRollenTafel extends StatelessWidget {
                           min: min.toDouble(),
                           max: max.toDouble(),
                           divisions: max - min,
-                          activeColor: MRoh.stempelRot,
+                          activeColor: MFarben.von(context).akzent,
                           inactiveColor: MRoh.tinte.withValues(alpha: 0.18),
-                          thumbColor: MRoh.messingMitte,
+                          thumbColor: MFarben.von(context).akzentHell,
                           semanticFormatterCallback: (v) => l.online_rollen_anzahl(v.round()),
                           onChanged: (v) => aendern(v.round()),
                         ),

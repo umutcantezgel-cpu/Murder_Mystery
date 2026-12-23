@@ -14,9 +14,11 @@ import 'app/router.dart';
 import 'app/sprachwahl.dart';
 import 'klang/klangtext.dart';
 import 'app/spielstand_sicherung.dart' if (dart.library.js_interop) 'app/spielstand_sicherung_web.dart';
+import 'klang/aufnahmen.dart';
 import 'klang/klang.dart';
 import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
+import 'geraet/stimmlager.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'stil/kino.dart' show Kulissenbild;
@@ -44,6 +46,12 @@ Future<void> main() async {
   }
 
   await Sprachwahl.starten();
+  // Welche Stimmen auf dem Handy liegen, muss vor dem ersten Vorlesen feststehen.
+  await Stimmlager.instanz.laden();
+  Aufnahmen.instanz
+    ..da = Stimmlager.instanz.da
+    ..ort = Stimmlager.instanz.ort;
+
   final meta = await MetaStore.load();
   try {
     // Das Kartenkonto (Startset) entsteht beim ersten Start, bevor die Oberfläche es braucht.

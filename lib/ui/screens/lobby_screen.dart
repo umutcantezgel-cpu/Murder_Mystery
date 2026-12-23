@@ -98,7 +98,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
     final app = context.read<AppState>();
     final me = _me(app.session?.caseView.value);
     final cur = Loadout(cls: me?.cls ?? 'forensic', coat: me?.coat ?? 0, hat: me?.hat ?? 'fedora');
-    final next = Loadout(cls: cls ?? cur.cls, coat: coat ?? cur.coat, hat: hat ?? cur.hat);
+    final next = app.meta.loadout.mit(cls: cls ?? cur.cls, coat: coat ?? cur.coat, hat: hat ?? cur.hat);
     app.meta.loadout = next;
     app.send(SetLoadout(cls: next.cls, coat: next.coat, hat: next.hat));
   }

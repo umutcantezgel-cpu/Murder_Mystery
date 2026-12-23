@@ -1158,6 +1158,139 @@
   "@recht_lizenzen": {
     "description": "Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen"
   },
+  "app_oeffnen": "In der App öffnen",
+  "@app_oeffnen": {
+    "description": "Beitreten im Browser am Handy: Knopf, der denselben Raum in der installierten App öffnet"
+  },
+  "app_oeffnen_frage": "Mordakte ist schon auf diesem Gerät?",
+  "@app_oeffnen_frage": {
+    "description": "Beitreten im Browser am Handy: Frage über dem Knopf „In der App öffnen“"
+  },
+  "sprung_mitspielen": "Mitspielen",
+  "@sprung_mitspielen": {
+    "description": "Menü am App-Symbol: einem Online-Abend beitreten, höchstens 12 Zeichen"
+  },
+  "sprung_mitspielen_dazu": "Mit Raumcode beitreten",
+  "@sprung_mitspielen_dazu": {
+    "description": "Menü am App-Symbol: Zeile unter „Mitspielen“"
+  },
+  "umzug_titel": "Spielstand übertragen",
+  "@umzug_titel": {
+    "description": "Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin"
+  },
+  "umzug_senden_titel": "Von diesem Gerät mitnehmen",
+  "umzug_senden_hinweis": "Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.",
+  "umzug_senden_knopf": "Code zeigen",
+  "umzug_holen_titel": "Auf dieses Gerät holen",
+  "umzug_holen_hinweis": "Das andere Gerät zeigt einen Code. Tippe ihn hier ein.",
+  "umzug_holen_knopf": "Code eingeben",
+  "umzug_vorher_titel": "Vorheriger Spielstand",
+  "umzug_vorher_knopf": "Zurückholen",
+  "umzug_info": "{name}, {rang}, {abende, plural, =0{noch kein Abend} =1{1 Abend} other{{abende} Abende}}",
+  "@umzug_info": {
+    "description": "Kurzfassung eines Spielstands",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "rang": {
+        "type": "String"
+      },
+      "abende": {
+        "type": "int"
+      }
+    }
+  },
+  "umzug_ohne_name": "Ohne Namen",
+  "umzug_verbinde": "Verbindung wird aufgebaut",
+  "umzug_code_zeigen": "Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.",
+  "umzug_code_wartet": "Diese Seite wartet, bis sich das andere Gerät meldet.",
+  "umzug_zahl_frage": "Zeigt das andere Gerät dieselbe Zahl?",
+  "umzug_zahl_hinweis": "Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.",
+  "umzug_zahl_stimmt": "Ja, senden",
+  "umzug_zahl_falsch": "Andere Zahl",
+  "umzug_sendet": "Der Spielstand wird gesendet",
+  "umzug_gesendet_titel": "Angekommen",
+  "umzug_gesendet": "Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.",
+  "umzug_code_eingeben": "Welchen Code zeigt das andere Gerät?",
+  "umzug_code_los": "Verbinden",
+  "umzug_zahl_zeigen": "Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.",
+  "umzug_holt": "Der Spielstand kommt an",
+  "umzug_angekommen": "Dieser Spielstand ist da",
+  "umzug_ersetzt": "Er ersetzt den Spielstand auf diesem Gerät: {stand}. Du kannst ihn auf dieser Seite wieder zurückholen.",
+  "@umzug_ersetzt": {
+    "description": "Warnung vor dem Übernehmen; stand ist umzug_info",
+    "placeholders": {
+      "stand": {
+        "type": "String"
+      }
+    }
+  },
+  "umzug_uebernehmen": "Übernehmen",
+  "umzug_uebernommen_titel": "Übernommen",
+  "umzug_uebernommen": "Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.",
+  "umzug_fertig": "Fertig",
+  "umzug_kein_netz": "Keine Verbindung. Prüfe das Internet und versuche es noch einmal.",
+  "umzug_niemand": "Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.",
+  "umzug_code_falsch": "Diesen Code gibt es nicht. Er hat sechs Zeichen.",
+  "umzug_abgebrochen": "Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.",
+  "umzug_unlesbar": "Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.",
+  "stimmen_titel": "Stimmen der Geschichte",
+  "@stimmen_titel": {
+    "description": "Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden"
+  },
+  "stimmen_hinweis": "Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.",
+  "stimmen_von_selbst": "Stimmen von selbst laden",
+  "@stimmen_von_selbst": {
+    "description": "Schalter in der Karte „Stimmen der Geschichte“"
+  },
+  "stimmen_stand": "{da} von {gesamt} MB geladen",
+  "@stimmen_stand": {
+    "description": "Wie viel von den Stimmen auf dem Gerät liegt",
+    "placeholders": {
+      "da": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "gesamt": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "stimmen_laeuft": "Stimmen werden geladen: {da} von {gesamt} MB",
+  "@stimmen_laeuft": {
+    "description": "Zeile beim Öffnen eines Kapitels, solange seine Stimmen laden",
+    "placeholders": {
+      "da": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      },
+      "gesamt": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "stimmen_fehlen": "Die Stimmen dazu sind noch nicht auf dem Gerät.",
+  "stimmen_kein_netz": "Gerade kein Netz. Die App versucht es gleich wieder.",
+  "stimmen_kein_platz": "Auf dem Gerät ist kein Platz mehr für die Stimmen.",
+  "stimmen_laden": "Laden",
+  "stimmen_alle_laden": "Alle laden",
+  "stimmen_anhalten": "Anhalten",
+  "stimmen_loeschen": "Vom Gerät löschen",
   "detektei_beitreten_hinweis": "Mit Raumcode oder QR-Code einem Abend beitreten.",
   "detektei_bald": "bald",
   "detektei_kampagne": "Kampagne",
@@ -1742,6 +1875,14 @@
   "online_tisch_leer": "Noch ist niemand beigetreten.",
   "online_spielleitung": "Gastgeber",
   "online_bereit": "Bereit",
+  "online_bereit_stand": "{bereit} von {alle} bereit",
+  "@online_bereit_stand": {
+    "description": "Lobby: wie viele Gäste „Bereit“ getippt haben.",
+    "placeholders": {
+      "bereit": {"type": "int"},
+      "alle": {"type": "int"}
+    }
+  },
   "online_nicht_bereit": "Nicht bereit",
   "online_getrennt": "Getrennt",
   "online_verbunden": "Verbunden",
@@ -1908,6 +2049,8 @@
   "online_dossier_tarnung": "Meine Tarngeschichte",
   "online_dossier_tatwissen": "Was wirklich geschah",
   "online_dossier_besetzung": "Besetzung",
+  "online_dossier_aufdecken": "Aufdecken",
+  "online_dossier_zudecken": "Wieder zudecken",
   "online_dossier_stempel": "Geheim",
   "online_gelesen_knopf": "Gelesen",
   "online_gelesen_warten": "Du hast deine Rolle gelesen. Es geht weiter, sobald alle gelesen haben.",
@@ -5687,5 +5830,399 @@
       "n": {"type": "int"},
       "m": {"type": "int"}
     }
-  }
+  },
+  "zettel_titel": "Unter dem Tisch",
+  "@zettel_titel": {
+    "description": "Fenster für heimliche Zettel und Zwischenrufe im Online-Abend."
+  },
+  "zettel_knopf": "Zettel und Zwischenrufe",
+  "@zettel_knopf": {
+    "description": "Beschriftung des Knopfes, der die Zettel öffnet."
+  },
+  "zettel_fuer_dich": "{zahl, plural, =1{Ein Zettel für dich} other{{zahl} Zettel für dich}}",
+  "@zettel_fuer_dich": {
+    "description": "Papierecke am Bildrand, wenn ungelesene Zettel da sind.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_unterwegs": "Unter dem Tisch wandert ein Zettel.",
+  "@zettel_unterwegs": {
+    "description": "Kurze Meldung für alle, wenn jemand jemandem heimlich etwas zusteckt."
+  },
+  "zettel_alle_offen": "Alle Zettel liegen offen",
+  "@zettel_alle_offen": {
+    "description": "Papierecke in der Auflösung: Jetzt sehen alle jeden Zettel."
+  },
+  "zettel_alle_titel": "Die Zettel des Abends",
+  "@zettel_alle_titel": {
+    "description": "Titel des Fensters in der Auflösung."
+  },
+  "zettel_alle_keine": "Heute Abend blieb alles über dem Tisch.",
+  "@zettel_alle_keine": {
+    "description": "In der Auflösung, wenn niemand einen Zettel geschrieben hat."
+  },
+  "zettel_post": "Für dich",
+  "@zettel_post": {
+    "description": "Überschrift über den erhaltenen Zetteln."
+  },
+  "zettel_auffalten": "Zettel auffalten",
+  "@zettel_auffalten": {
+    "description": "Ansage für Vorleseprogramme auf einem zugefalteten Zettel."
+  },
+  "zettel_schreiben": "Zettel zustecken",
+  "@zettel_schreiben": {
+    "description": "Überschrift über dem Schreiben eines Zettels."
+  },
+  "zettel_hinweis": "Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.",
+  "@zettel_hinweis": {
+    "description": "Regel unter der Überschrift."
+  },
+  "zettel_rest": "{zahl, plural, =0{Kein Zettel mehr in dieser Runde} =1{Noch ein Zettel in dieser Runde} other{Noch {zahl} Zettel in dieser Runde}}",
+  "@zettel_rest": {
+    "description": "Wie viele Zettel dieser Platz noch schreiben darf.",
+    "placeholders": {
+      "zahl": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_an": "An wen?",
+  "@zettel_an": {
+    "description": "Auswahl des Empfängers."
+  },
+  "zettel_was": "Was steht darauf?",
+  "@zettel_was": {
+    "description": "Auswahl des Satzes."
+  },
+  "zettel_wer": "Wen meinst du?",
+  "@zettel_wer": {
+    "description": "Auswahl der Figur im Satz."
+  },
+  "zettel_wo": "Welcher Ort?",
+  "@zettel_wo": {
+    "description": "Auswahl des Raums im Satz."
+  },
+  "zettel_unterschreiben": "Mit deinem Namen unterschreiben",
+  "@zettel_unterschreiben": {
+    "description": "Schalter: Der Empfänger erfährt, von wem der Zettel ist."
+  },
+  "zettel_zustecken": "Zustecken",
+  "@zettel_zustecken": {
+    "description": "Knopf, der den Zettel abschickt."
+  },
+  "zettel_zugesteckt": "Zugesteckt.",
+  "@zettel_zugesteckt": {
+    "description": "Kurze Meldung nach dem Abschicken."
+  },
+  "zettel_ohne_namen": "Ohne Unterschrift",
+  "@zettel_ohne_namen": {
+    "description": "Unter einem Zettel, dessen Absender geheim ist."
+  },
+  "zettel_runde": "Runde {runde}",
+  "@zettel_runde": {
+    "description": "Wann ein Zettel zugesteckt wurde.",
+    "placeholders": {
+      "runde": {
+        "type": "int"
+      }
+    }
+  },
+  "zettel_von_an": "{von} an {an}",
+  "@zettel_von_an": {
+    "description": "Absender und Empfänger in der Auflösung.",
+    "placeholders": {
+      "von": {
+        "type": "String"
+      },
+      "an": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_gelesen": "{name} hat deinen Zettel gelesen",
+  "@zettel_an_gelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_an_ungelesen": "{name} hat deinen Zettel noch nicht gelesen",
+  "@zettel_an_ungelesen": {
+    "description": "Unter den eigenen Zetteln.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_weissWas": "Ich weiß, was du getan hast.",
+  "@zettel_satz_weissWas": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_luegst": "Du lügst.",
+  "@zettel_satz_luegst": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_schweige": "Ich sage nichts. Noch nicht.",
+  "@zettel_satz_schweige": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_angebot": "Ich habe einen Vorschlag für dich.",
+  "@zettel_satz_angebot": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_hilfe": "Hilf mir, dann helfe ich dir.",
+  "@zettel_satz_hilfe": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_zusammen": "Lass uns zusammenhalten.",
+  "@zettel_satz_zusammen": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_beobachtet": "Du wirst beobachtet.",
+  "@zettel_satz_beobachtet": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ablenken": "Lenk die anderen ab.",
+  "@zettel_satz_ablenken": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_verzeih": "Es tut mir leid.",
+  "@zettel_satz_verzeih": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_danke": "Danke. Das vergesse ich dir nicht.",
+  "@zettel_satz_danke": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_ja": "Ja.",
+  "@zettel_satz_ja": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_nein": "Nein.",
+  "@zettel_satz_nein": {
+    "description": "Satz auf einem Zettel."
+  },
+  "zettel_satz_traueNicht": "Trau {figur} nicht.",
+  "@zettel_satz_traueNicht": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_luegt": "{figur} lügt.",
+  "@zettel_satz_luegt": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_gesehen": "Ich habe {figur} gesehen.",
+  "@zettel_satz_gesehen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_fragNoch": "Frag {figur} noch einmal.",
+  "@zettel_satz_fragNoch": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_treffen": "Treffpunkt: {ort}.",
+  "@zettel_satz_treffen": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_schauNach": "Schau noch einmal nach. Ort: {ort}.",
+  "@zettel_satz_schauNach": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "zettel_satz_warDort": "{figur} war dort. Ort: {ort}.",
+  "@zettel_satz_warDort": {
+    "description": "Satz auf einem Zettel.",
+    "placeholders": {
+      "figur": {
+        "type": "String"
+      },
+      "ort": {
+        "type": "String"
+      }
+    }
+  },
+  "ruf_titel": "Dazwischenrufen",
+  "@ruf_titel": {
+    "description": "Überschrift über den Zwischenrufen."
+  },
+  "ruf_oh": "Oho!",
+  "@ruf_oh": {
+    "description": "Zwischenruf."
+  },
+  "ruf_verdacht": "Verdächtig!",
+  "@ruf_verdacht": {
+    "description": "Zwischenruf."
+  },
+  "ruf_unsinn": "Unsinn!",
+  "@ruf_unsinn": {
+    "description": "Zwischenruf."
+  },
+  "ruf_bravo": "Bravo!",
+  "@ruf_bravo": {
+    "description": "Zwischenruf."
+  },
+  "ruf_ruhe": "Ruhe!",
+  "@ruf_ruhe": {
+    "description": "Zwischenruf."
+  },
+  "online_fehler_zettel_leer": "In dieser Runde hast du keinen Zettel mehr.",
+  "@online_fehler_zettel_leer": {
+    "description": "Meldung, wenn die Zettel der Runde verbraucht sind."
+  },
+  "online_fehler_zu_schnell": "Einen Moment, gleich darfst du wieder rufen.",
+  "@online_fehler_zu_schnell": {
+    "description": "Meldung bei zu schnellen Zwischenrufen."
+  },
+  "profil_reiter_detektiv": "Detektiv",
+  "@profil_reiter_detektiv": {
+    "description": "Reiter im Profil: Kleidung und Klasse."
+  },
+  "profil_reiter_musik": "Musik",
+  "@profil_reiter_musik": {
+    "description": "Reiter im Profil: die Plattenkiste."
+  },
+  "profil_reiter_einstellungen": "Einstellungen",
+  "@profil_reiter_einstellungen": {
+    "description": "Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand."
+  },
+  "profil_medaillen": "Medaillen",
+  "@profil_medaillen": {
+    "description": "Überschrift über den Erfolgen im Profil."
+  },
+  "profil_fach_kleidung": "Kleidung",
+  "@profil_fach_kleidung": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_gesicht": "Gesicht",
+  "@profil_fach_gesicht": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_fach_haare": "Haare",
+  "@profil_fach_haare": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_wuerfeln": "Aussehen auswürfeln",
+  "@profil_wuerfeln": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_schal": "Schal",
+  "@profil_schal": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege": "Züge",
+  "@profil_zuege": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_markant": "Markant",
+  "@profil_zuege_markant": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_zuege_weich": "Weich",
+  "@profil_zuege_weich": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haut": "Hautton",
+  "@profil_haut": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart": "Bart",
+  "@profil_bart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_ohne": "Ohne",
+  "@profil_bart_ohne": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_schnurrbart": "Schnurrbart",
+  "@profil_bart_schnurrbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_bart_vollbart": "Vollbart",
+  "@profil_bart_vollbart": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_brille": "Brille",
+  "@profil_brille": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur": "Frisur",
+  "@profil_frisur": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_haarfarbe": "Haarfarbe",
+  "@profil_haarfarbe": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_kurz": "Kurz",
+  "@profil_frisur_kurz": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_seitenscheitel": "Scheitel",
+  "@profil_frisur_seitenscheitel": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zurueck": "Gekämmt",
+  "@profil_frisur_zurueck": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_locken": "Locken",
+  "@profil_frisur_locken": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_lang": "Lang",
+  "@profil_frisur_lang": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_zopf": "Zopf",
+  "@profil_frisur_zopf": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_frisur_glatze": "Glatze",
+  "@profil_frisur_glatze": {
+    "description": "Profil, Aussehen des eigenen Detektivs."
+  },
+  "profil_ton": "Ton {n}",
+  "@profil_ton": {
+    "description": "Farbfeld für Haut oder Haar, nur für Vorleseprogramme.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "karten_blatt_vorige": "Vorige Karte",
+  "karten_blatt_naechste": "Nächste Karte"
 }

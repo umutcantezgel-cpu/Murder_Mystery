@@ -5,6 +5,7 @@ import '../../l10n/lookup.dart';
 import '../../stil/stil.dart';
 import '../katalog_laden.dart';
 import 'karten_ansicht.dart';
+import 'karten_neigung.dart';
 
 /// Name einer Figur oder Detektivklasse.
 String kartenFigurName(L l, String id, KartenFigur? figur) =>
@@ -40,8 +41,8 @@ class KartenBlick extends StatelessWidget {
   }
 }
 
-/// Die große Karte in der linken Spalte der Doppelseite, darunter ein Zettel
-/// mit Figur, Seltenheit und Art oder, bei einer unbekannten, dem Weg zu ihr.
+/// Die große Karte in der linken Spalte der Doppelseite, darunter Figur, Seltenheit und Art oder,
+/// bei einer unbekannten, der Weg zu ihr. Sie kippt mit der Maus.
 class KartenSchau extends StatelessWidget {
   const KartenSchau({super.key, required this.def, this.figur, this.figurName, required this.anzahl});
 
@@ -52,13 +53,14 @@ class KartenSchau extends StatelessWidget {
   /// Wie oft die Karte im Besitz ist (0 = unbekannt).
   final int anzahl;
 
-  static const _breite = 244.0;
+  static const _breite = 290.0;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final bekannt = anzahl > 0;
-    final samen = def.id.codeUnits.fold(11, (a, b) => (a * 31 + b) & 0xffff);
+    final f = MFarben.von(context);
+    final t = MSchrift.von(context);
     final wege = [for (final q in def.quellen) if (KartenTexte.quelle(q).isNotEmpty) KartenTexte.quelle(q)];
     return AnimatedSwitcher(
       duration: MBewegung.schnell(context),
@@ -68,40 +70,34 @@ class KartenSchau extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: MMass.s16),
-          Center(
-            child: Transform.rotate(
-              angle: samen.isEven ? 0.022 : -0.018,
-              child: bekannt ? KartenKarte(def: def, figur: figur, breite: _breite) : UnbekannteKarte(breite: _breite, semantik: l.karten_unbekannt_semantik(figurName ?? def.figur)),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: DecoratedBox(
+              decoration: BoxDecoration(boxShadow: [BoxShadow(color: kartenGrundfarbe(def, figur).withValues(alpha: 0.45), blurRadius: 60)]),
+              child: KartenNeigung(
+                glanz: def.seltenheit == Seltenheit.gewoehnlich ? Colors.white : f.seltenheit(seltenheitStufe(def.seltenheit).index),
+                child: bekannt
+                    ? KartenKarte(def: def, figur: figur, breite: _breite)
+                    : UnbekannteKarte(breite: _breite, def: def, figur: figur, semantik: l.karten_unbekannt_semantik(figurName ?? def.figur)),
+              ),
             ),
           ),
-          const SizedBox(height: MMass.s16),
-          MBlatt(
-            art: PapierArt.notiz,
-            linien: false,
-            neigung: samen.isEven ? -0.008 : 0.008,
-            samen: samen,
-            padding: const EdgeInsets.fromLTRB(40, 12, 14, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: MMass.s20),
+          if (figurName case final n?) Text(n, style: t.ueberschrift),
+          const SizedBox(height: 6),
+          if (bekannt)
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
               children: [
-                if (figurName case final n?) Text(n, style: MPapierSchrift.hand.copyWith(fontSize: 22, height: 1.15)),
-                const SizedBox(height: 6),
-                if (bekannt)
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      MChip(KartenTexte.seltenheit(def.seltenheit), farbe: seltenheitTinte(def.seltenheit)),
-                      MChip(KartenTexte.art(def.art), icon: artSymbol(def.art), farbe: MRoh.tinteBlau),
-                    ],
-                  )
-                else ...[
-                  Text(l.karten_quelle_titel, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.stempelRot)),
-                  for (final w in wege.take(2)) Text(w, style: MPapierSchrift.text.copyWith(fontSize: 14, height: 1.3)),
-                ],
+                MChip(KartenTexte.seltenheit(def.seltenheit), farbe: f.seltenheit(seltenheitStufe(def.seltenheit).index)),
+                MChip(KartenTexte.art(def.art), icon: artSymbol(def.art), farbe: f.papier),
               ],
-            ),
-          ),
+            )
+          else ...[
+            Text(l.karten_quelle_titel, style: t.marke),
+            for (final w in wege.take(2)) Text(w, style: t.leise),
+          ],
         ],
       ),
     );

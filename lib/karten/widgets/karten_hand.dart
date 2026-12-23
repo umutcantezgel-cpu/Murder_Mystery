@@ -149,7 +149,7 @@ class _Handkarte extends StatelessWidget {
     final glanz = aktiv || gewaehlt;
     final karte = DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(breite * 0.06),
+        borderRadius: BorderRadius.circular(breite * 0.025),
         boxShadow: [
           if (glanz) BoxShadow(color: f.akzent.withValues(alpha: gewaehlt ? 0.85 : 0.6), blurRadius: gewaehlt ? 16 : 12, spreadRadius: gewaehlt ? 2 : 1),
           const BoxShadow(color: Color(0x88000000), blurRadius: 6, offset: Offset(0, 3)),
@@ -186,7 +186,7 @@ class _Handkarte extends StatelessWidget {
             const SizedBox(height: 6),
             Transform.translate(
               offset: Offset(0, senkung),
-              child: _Ladungen(rest: rest, gesamt: def.ladungen, leise: f.linieStark),
+              child: LadungsStriche(voll: rest, gesamt: def.ladungen, hoehe: 9),
             ),
           ],
         ),
@@ -205,41 +205,6 @@ ColorFilter _saettigung(double s) {
     r * i, g * i, b * i + s, 0, 0, //
     0, 0, 0, 1, 0,
   ]);
-}
-
-/// Nieten für die Ladungen: eine Messingniete je Ladung, die noch übrig ist,
-/// ein leerer Ring je verbrauchte.
-class _Ladungen extends StatelessWidget {
-  const _Ladungen({required this.rest, required this.gesamt, required this.leise});
-
-  final int rest;
-  final int gesamt;
-  final Color leise;
-
-  @override
-  Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < gesamt; i++)
-            Container(
-              width: 10,
-              height: 10,
-              margin: const EdgeInsets.symmetric(horizontal: 2),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: i < rest
-                    ? const RadialGradient(
-                        center: Alignment(-0.35, -0.4),
-                        colors: [MRoh.messingHell, MRoh.messingMitte, MRoh.messingDunkel],
-                        stops: [0, 0.55, 1],
-                      )
-                    : null,
-                border: Border.all(color: i < rest ? MRoh.messingDunkel : leise, width: i < rest ? 1 : 1.5),
-                boxShadow: i < rest ? const [BoxShadow(color: Color(0x66000000), blurRadius: 2, offset: Offset(0, 1))] : null,
-              ),
-            ),
-        ],
-      );
 }
 
 /// Welche Karten wirken jetzt in welchem Moment? Gemeinsame Zuordnung für die

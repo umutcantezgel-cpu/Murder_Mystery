@@ -57,15 +57,24 @@ flutter:
     - assets/klang/stimme/abendfrieden/
     - assets/klang/stimme/siegel/
     - assets/klang/stimme/tagesfall/
-    - assets/klang/stimme/en/schlosskeller/
-    - assets/klang/stimme/en/gewoelbe/
-    - assets/klang/stimme/en/ravensmoor/
-    - assets/klang/stimme/en/nachtexpress/
-    - assets/klang/stimme/en/blue_palm/
-    - assets/klang/stimme/en/sendeschluss/
-    - assets/klang/stimme/en/abendfrieden/
-    - assets/klang/stimme/en/siegel/
-    - assets/klang/stimme/en/tagesfall/
+    - path: assets/klang/stimme/en/schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/tagesfall/
+      platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json

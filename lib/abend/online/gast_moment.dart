@@ -6,10 +6,10 @@ import 'package:mordakte_core/runden.dart' show EinflussFund, Sitz, momentAufruf
 import '../../party/bildschirme/einfluss_teile.dart';
 import '../../party/bildschirme/moment.dart';
 import '../../party/einfluss_sicht.dart';
-import '../../stil/mappe/online_bausteine.dart' show MOnlineSilhouette;
 import '../../stil/stil.dart';
 import 'ansicht.dart';
 import 'gast_ansicht.dart' show GastKontext;
+import 'online_teile.dart' show OnlineKopf;
 
 /// „Dein Moment“ am eigenen Gerät (Finale §3, online): Wer eine Figur spielt,
 /// zieht in den Gesprächen über den pulsierenden Knopf „Dein Moment“ geheim
@@ -24,7 +24,7 @@ import 'gast_ansicht.dart' show GastKontext;
 EinflussLage? gastEinflussLage(GastKontext c) => c.v['einfluss'] is Map ? EinflussLage.ausJson(c.v['einfluss']) : null;
 
 /// Darstellung für die Bausteine der Schicht: Texte aus der Akte des Geräts,
-/// Namen am Tisch und Fotoabzüge; `null`, solange die Akte lädt.
+/// Namen am Tisch und Köpfe; `null`, solange die Akte lädt.
 EinflussDarstellung? gastDarstellung(GastKontext c) {
   final d = c.daten;
   if (d == null) return null;
@@ -32,10 +32,7 @@ EinflussDarstellung? gastDarstellung(GastKontext c) {
     texte: d.texte,
     name: c.personAmTisch,
     bild: (f, groesse) {
-      final look = c.aussehen(f);
-      return look == null
-          ? MOnlineSilhouette(groesse: groesse, neigung: -0.04, samen: f.length)
-          : MFotoabzug(look: look, groesse: groesse, neigung: f.length.isEven ? -0.04 : 0.04, akzent: c.figurFarbe(f));
+      return OnlineKopf(look: c.aussehen(f), groesse: groesse, farbe: c.figurFarbe(f));
     },
   );
 }
@@ -155,11 +152,7 @@ class _GastMomentKarteState extends State<GastMomentKarte> with SingleTickerProv
       padding: const EdgeInsets.only(bottom: MMass.s16),
       child: MBlatt(
         key: const ValueKey('gast-moment-offen'),
-        art: PapierArt.karteikarte,
-        kopfLinie: 7,
-        linien: false,
         randFarbe: c.figurFarbe(rolle),
-        samen: 83 + c.runde,
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -325,10 +318,6 @@ Widget? gastEinflussWirkungen(GastKontext c) {
     key: const ValueKey('gast-einfluss-wirkungen'),
     padding: const EdgeInsets.only(bottom: MMass.s16),
     child: MBlatt(
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      samen: 71 + c.runde,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -3493,6 +3493,318 @@ abstract class L {
   /// **'Lizenzen'**
   String get recht_lizenzen;
 
+  /// Beitreten im Browser am Handy: Knopf, der denselben Raum in der installierten App öffnet
+  ///
+  /// In de, this message translates to:
+  /// **'In der App öffnen'**
+  String get app_oeffnen;
+
+  /// Beitreten im Browser am Handy: Frage über dem Knopf „In der App öffnen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte ist schon auf diesem Gerät?'**
+  String get app_oeffnen_frage;
+
+  /// Menü am App-Symbol: einem Online-Abend beitreten, höchstens 12 Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mitspielen'**
+  String get sprung_mitspielen;
+
+  /// Menü am App-Symbol: Zeile unter „Mitspielen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Raumcode beitreten'**
+  String get sprung_mitspielen_dazu;
+
+  /// Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin
+  ///
+  /// In de, this message translates to:
+  /// **'Spielstand übertragen'**
+  String get umzug_titel;
+
+  /// No description provided for @umzug_senden_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Von diesem Gerät mitnehmen'**
+  String get umzug_senden_titel;
+
+  /// No description provided for @umzug_senden_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.'**
+  String get umzug_senden_hinweis;
+
+  /// No description provided for @umzug_senden_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Code zeigen'**
+  String get umzug_senden_knopf;
+
+  /// No description provided for @umzug_holen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dieses Gerät holen'**
+  String get umzug_holen_titel;
+
+  /// No description provided for @umzug_holen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Gerät zeigt einen Code. Tippe ihn hier ein.'**
+  String get umzug_holen_hinweis;
+
+  /// No description provided for @umzug_holen_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Code eingeben'**
+  String get umzug_holen_knopf;
+
+  /// No description provided for @umzug_vorher_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriger Spielstand'**
+  String get umzug_vorher_titel;
+
+  /// No description provided for @umzug_vorher_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückholen'**
+  String get umzug_vorher_knopf;
+
+  /// Kurzfassung eines Spielstands
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {rang}, {abende, plural, =0{noch kein Abend} =1{1 Abend} other{{abende} Abende}}'**
+  String umzug_info(String name, String rang, int abende);
+
+  /// No description provided for @umzug_ohne_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Namen'**
+  String get umzug_ohne_name;
+
+  /// No description provided for @umzug_verbinde.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbindung wird aufgebaut'**
+  String get umzug_verbinde;
+
+  /// No description provided for @umzug_code_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.'**
+  String get umzug_code_zeigen;
+
+  /// No description provided for @umzug_code_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Seite wartet, bis sich das andere Gerät meldet.'**
+  String get umzug_code_wartet;
+
+  /// No description provided for @umzug_zahl_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigt das andere Gerät dieselbe Zahl?'**
+  String get umzug_zahl_frage;
+
+  /// No description provided for @umzug_zahl_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.'**
+  String get umzug_zahl_hinweis;
+
+  /// No description provided for @umzug_zahl_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, senden'**
+  String get umzug_zahl_stimmt;
+
+  /// No description provided for @umzug_zahl_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Zahl'**
+  String get umzug_zahl_falsch;
+
+  /// No description provided for @umzug_sendet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand wird gesendet'**
+  String get umzug_sendet;
+
+  /// No description provided for @umzug_gesendet_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Angekommen'**
+  String get umzug_gesendet_titel;
+
+  /// No description provided for @umzug_gesendet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.'**
+  String get umzug_gesendet;
+
+  /// No description provided for @umzug_code_eingeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Welchen Code zeigt das andere Gerät?'**
+  String get umzug_code_eingeben;
+
+  /// No description provided for @umzug_code_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get umzug_code_los;
+
+  /// No description provided for @umzug_zahl_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.'**
+  String get umzug_zahl_zeigen;
+
+  /// No description provided for @umzug_holt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand kommt an'**
+  String get umzug_holt;
+
+  /// No description provided for @umzug_angekommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Spielstand ist da'**
+  String get umzug_angekommen;
+
+  /// Warnung vor dem Übernehmen; stand ist umzug_info
+  ///
+  /// In de, this message translates to:
+  /// **'Er ersetzt den Spielstand auf diesem Gerät: {stand}. Du kannst ihn auf dieser Seite wieder zurückholen.'**
+  String umzug_ersetzt(String stand);
+
+  /// No description provided for @umzug_uebernehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Übernehmen'**
+  String get umzug_uebernehmen;
+
+  /// No description provided for @umzug_uebernommen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Übernommen'**
+  String get umzug_uebernommen_titel;
+
+  /// No description provided for @umzug_uebernommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.'**
+  String get umzug_uebernommen;
+
+  /// No description provided for @umzug_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get umzug_fertig;
+
+  /// No description provided for @umzug_kein_netz.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung. Prüfe das Internet und versuche es noch einmal.'**
+  String get umzug_kein_netz;
+
+  /// No description provided for @umzug_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.'**
+  String get umzug_niemand;
+
+  /// No description provided for @umzug_code_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Code gibt es nicht. Er hat sechs Zeichen.'**
+  String get umzug_code_falsch;
+
+  /// No description provided for @umzug_abgebrochen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.'**
+  String get umzug_abgebrochen;
+
+  /// No description provided for @umzug_unlesbar.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.'**
+  String get umzug_unlesbar;
+
+  /// Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen der Geschichte'**
+  String get stimmen_titel;
+
+  /// No description provided for @stimmen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.'**
+  String get stimmen_hinweis;
+
+  /// Schalter in der Karte „Stimmen der Geschichte“
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen von selbst laden'**
+  String get stimmen_von_selbst;
+
+  /// Wie viel von den Stimmen auf dem Gerät liegt
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {gesamt} MB geladen'**
+  String stimmen_stand(double da, double gesamt);
+
+  /// Zeile beim Öffnen eines Kapitels, solange seine Stimmen laden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen werden geladen: {da} von {gesamt} MB'**
+  String stimmen_laeuft(double da, double gesamt);
+
+  /// No description provided for @stimmen_fehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stimmen dazu sind noch nicht auf dem Gerät.'**
+  String get stimmen_fehlen;
+
+  /// No description provided for @stimmen_kein_netz.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade kein Netz. Die App versucht es gleich wieder.'**
+  String get stimmen_kein_netz;
+
+  /// No description provided for @stimmen_kein_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Gerät ist kein Platz mehr für die Stimmen.'**
+  String get stimmen_kein_platz;
+
+  /// No description provided for @stimmen_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Laden'**
+  String get stimmen_laden;
+
+  /// No description provided for @stimmen_alle_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle laden'**
+  String get stimmen_alle_laden;
+
+  /// No description provided for @stimmen_anhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get stimmen_anhalten;
+
+  /// No description provided for @stimmen_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Gerät löschen'**
+  String get stimmen_loeschen;
+
   /// No description provided for @detektei_beitreten_hinweis.
   ///
   /// In de, this message translates to:
@@ -4951,6 +5263,12 @@ abstract class L {
   /// **'Bereit'**
   String get online_bereit;
 
+  /// Lobby: wie viele Gäste „Bereit“ getippt haben.
+  ///
+  /// In de, this message translates to:
+  /// **'{bereit} von {alle} bereit'**
+  String online_bereit_stand(int bereit, int alle);
+
   /// No description provided for @online_nicht_bereit.
   ///
   /// In de, this message translates to:
@@ -5472,6 +5790,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Besetzung'**
   String get online_dossier_besetzung;
+
+  /// No description provided for @online_dossier_aufdecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufdecken'**
+  String get online_dossier_aufdecken;
+
+  /// No description provided for @online_dossier_zudecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder zudecken'**
+  String get online_dossier_zudecken;
 
   /// No description provided for @online_dossier_stempel.
   ///
@@ -10602,6 +10932,492 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n} von {m}'**
   String handgriff_stand(int n, int m);
+
+  /// Fenster für heimliche Zettel und Zwischenrufe im Online-Abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Tisch'**
+  String get zettel_titel;
+
+  /// Beschriftung des Knopfes, der die Zettel öffnet.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel und Zwischenrufe'**
+  String get zettel_knopf;
+
+  /// Papierecke am Bildrand, wenn ungelesene Zettel da sind.
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =1{Ein Zettel für dich} other{{zahl} Zettel für dich}}'**
+  String zettel_fuer_dich(int zahl);
+
+  /// Kurze Meldung für alle, wenn jemand jemandem heimlich etwas zusteckt.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Tisch wandert ein Zettel.'**
+  String get zettel_unterwegs;
+
+  /// Papierecke in der Auflösung: Jetzt sehen alle jeden Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Zettel liegen offen'**
+  String get zettel_alle_offen;
+
+  /// Titel des Fensters in der Auflösung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zettel des Abends'**
+  String get zettel_alle_titel;
+
+  /// In der Auflösung, wenn niemand einen Zettel geschrieben hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Abend blieb alles über dem Tisch.'**
+  String get zettel_alle_keine;
+
+  /// Überschrift über den erhaltenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Für dich'**
+  String get zettel_post;
+
+  /// Ansage für Vorleseprogramme auf einem zugefalteten Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel auffalten'**
+  String get zettel_auffalten;
+
+  /// Überschrift über dem Schreiben eines Zettels.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel zustecken'**
+  String get zettel_schreiben;
+
+  /// Regel unter der Überschrift.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.'**
+  String get zettel_hinweis;
+
+  /// Wie viele Zettel dieser Platz noch schreiben darf.
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =0{Kein Zettel mehr in dieser Runde} =1{Noch ein Zettel in dieser Runde} other{Noch {zahl} Zettel in dieser Runde}}'**
+  String zettel_rest(int zahl);
+
+  /// Auswahl des Empfängers.
+  ///
+  /// In de, this message translates to:
+  /// **'An wen?'**
+  String get zettel_an;
+
+  /// Auswahl des Satzes.
+  ///
+  /// In de, this message translates to:
+  /// **'Was steht darauf?'**
+  String get zettel_was;
+
+  /// Auswahl der Figur im Satz.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen meinst du?'**
+  String get zettel_wer;
+
+  /// Auswahl des Raums im Satz.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Ort?'**
+  String get zettel_wo;
+
+  /// Schalter: Der Empfänger erfährt, von wem der Zettel ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit deinem Namen unterschreiben'**
+  String get zettel_unterschreiben;
+
+  /// Knopf, der den Zettel abschickt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zustecken'**
+  String get zettel_zustecken;
+
+  /// Kurze Meldung nach dem Abschicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugesteckt.'**
+  String get zettel_zugesteckt;
+
+  /// Unter einem Zettel, dessen Absender geheim ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Unterschrift'**
+  String get zettel_ohne_namen;
+
+  /// Wann ein Zettel zugesteckt wurde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {runde}'**
+  String zettel_runde(int runde);
+
+  /// Absender und Empfänger in der Auflösung.
+  ///
+  /// In de, this message translates to:
+  /// **'{von} an {an}'**
+  String zettel_von_an(String von, String an);
+
+  /// Unter den eigenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat deinen Zettel gelesen'**
+  String zettel_an_gelesen(String name);
+
+  /// Unter den eigenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat deinen Zettel noch nicht gelesen'**
+  String zettel_an_ungelesen(String name);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß, was du getan hast.'**
+  String get zettel_satz_weissWas;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du lügst.'**
+  String get zettel_satz_luegst;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich sage nichts. Noch nicht.'**
+  String get zettel_satz_schweige;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe einen Vorschlag für dich.'**
+  String get zettel_satz_angebot;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hilf mir, dann helfe ich dir.'**
+  String get zettel_satz_hilfe;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Lass uns zusammenhalten.'**
+  String get zettel_satz_zusammen;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wirst beobachtet.'**
+  String get zettel_satz_beobachtet;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Lenk die anderen ab.'**
+  String get zettel_satz_ablenken;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Es tut mir leid.'**
+  String get zettel_satz_verzeih;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Danke. Das vergesse ich dir nicht.'**
+  String get zettel_satz_danke;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja.'**
+  String get zettel_satz_ja;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein.'**
+  String get zettel_satz_nein;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Trau {figur} nicht.'**
+  String zettel_satz_traueNicht(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur} lügt.'**
+  String zettel_satz_luegt(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe {figur} gesehen.'**
+  String zettel_satz_gesehen(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Frag {figur} noch einmal.'**
+  String zettel_satz_fragNoch(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Treffpunkt: {ort}.'**
+  String zettel_satz_treffen(String ort);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau noch einmal nach. Ort: {ort}.'**
+  String zettel_satz_schauNach(String ort);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur} war dort. Ort: {ort}.'**
+  String zettel_satz_warDort(String figur, String ort);
+
+  /// Überschrift über den Zwischenrufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazwischenrufen'**
+  String get ruf_titel;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Oho!'**
+  String get ruf_oh;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Verdächtig!'**
+  String get ruf_verdacht;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Unsinn!'**
+  String get ruf_unsinn;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Bravo!'**
+  String get ruf_bravo;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhe!'**
+  String get ruf_ruhe;
+
+  /// Meldung, wenn die Zettel der Runde verbraucht sind.
+  ///
+  /// In de, this message translates to:
+  /// **'In dieser Runde hast du keinen Zettel mehr.'**
+  String get online_fehler_zettel_leer;
+
+  /// Meldung bei zu schnellen Zwischenrufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Moment, gleich darfst du wieder rufen.'**
+  String get online_fehler_zu_schnell;
+
+  /// Reiter im Profil: Kleidung und Klasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Detektiv'**
+  String get profil_reiter_detektiv;
+
+  /// Reiter im Profil: die Plattenkiste.
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get profil_reiter_musik;
+
+  /// Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstellungen'**
+  String get profil_reiter_einstellungen;
+
+  /// Überschrift über den Erfolgen im Profil.
+  ///
+  /// In de, this message translates to:
+  /// **'Medaillen'**
+  String get profil_medaillen;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleidung'**
+  String get profil_fach_kleidung;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesicht'**
+  String get profil_fach_gesicht;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Haare'**
+  String get profil_fach_haare;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussehen auswürfeln'**
+  String get profil_wuerfeln;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Schal'**
+  String get profil_schal;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Züge'**
+  String get profil_zuege;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Markant'**
+  String get profil_zuege_markant;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Weich'**
+  String get profil_zuege_weich;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Hautton'**
+  String get profil_haut;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Bart'**
+  String get profil_bart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne'**
+  String get profil_bart_ohne;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnurrbart'**
+  String get profil_bart_schnurrbart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbart'**
+  String get profil_bart_vollbart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Brille'**
+  String get profil_brille;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Frisur'**
+  String get profil_frisur;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Haarfarbe'**
+  String get profil_haarfarbe;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz'**
+  String get profil_frisur_kurz;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheitel'**
+  String get profil_frisur_seitenscheitel;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Gekämmt'**
+  String get profil_frisur_zurueck;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Locken'**
+  String get profil_frisur_locken;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Lang'**
+  String get profil_frisur_lang;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Zopf'**
+  String get profil_frisur_zopf;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Glatze'**
+  String get profil_frisur_glatze;
+
+  /// Farbfeld für Haut oder Haar, nur für Vorleseprogramme.
+  ///
+  /// In de, this message translates to:
+  /// **'Ton {n}'**
+  String profil_ton(int n);
+
+  /// No description provided for @karten_blatt_vorige.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorige Karte'**
+  String get karten_blatt_vorige;
+
+  /// No description provided for @karten_blatt_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Karte'**
+  String get karten_blatt_naechste;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

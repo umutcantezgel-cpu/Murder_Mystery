@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../geraet/symbol_menue.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
 import '../abend/abend_halter.dart';
@@ -78,8 +79,12 @@ class _MordakteAppState extends State<MordakteApp> {
             GlobalCupertinoLocalizations.delegate,
           ],
           routerConfig: _router,
-          builder: (context, child) => AnzeigeSkala(
-            child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),
+          // Beendet das Handy die App im Hintergrund, öffnet sie danach wieder dieselbe Seite.
+          restorationScopeId: 'mordakte',
+          builder: (context, child) => SymbolMenue(
+            child: AnzeigeSkala(
+              child: Tastatur(zurueck: _router.routerDelegate.popRoute, child: child ?? const SizedBox.shrink()),
+            ),
           ),
         ),
       ),

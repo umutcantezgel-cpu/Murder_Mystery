@@ -10,20 +10,100 @@ import 'progression.dart';
 
 export 'gaesteliste.dart';
 
-/// Bevorzugte Ausrüstung (wird in der Lobby automatisch gesetzt).
+/// Das Gesicht des eigenen Detektivs, frei gewählt im Profil. Die Zahlen zeigen in [haeute] und [haare].
+class Gesicht {
+  const Gesicht({this.weich = false, this.haut = 2, this.haar = 2, this.frisur = 'seitenscheitel', this.bart = 0, this.brille = false, this.schal = true});
+
+  /// Weiche Züge mit Wimpern und ohne Bart, sonst markante.
+  final bool weich;
+  final int haut;
+  final int haar;
+
+  /// Name einer Frisur des Zeichners ([frisuren]).
+  final String frisur;
+
+  /// 0 kein Bart, 1 Schnurrbart, 2 Vollbart.
+  final int bart;
+  final bool brille;
+  final bool schal;
+
+  static const haeute = ['#f0cdb4', '#e8c2a4', '#e0b89a', '#d8a882', '#b98563', '#8e5e40', '#6e4630'];
+  static const haare = ['#151214', '#2a1d14', '#3b2a20', '#5a3b1e', '#8a5a2e', '#b8a27a', '#9a3f1e', '#8f8d8a', '#e4e0d8'];
+  static const frisuren = ['kurz', 'seitenscheitel', 'zurueck', 'locken', 'lang', 'zopf', 'glatze'];
+
+  Gesicht mit({bool? weich, int? haut, int? haar, String? frisur, int? bart, bool? brille, bool? schal}) => Gesicht(
+    weich: weich ?? this.weich,
+    haut: haut ?? this.haut,
+    haar: haar ?? this.haar,
+    frisur: frisur ?? this.frisur,
+    bart: bart ?? this.bart,
+    brille: brille ?? this.brille,
+    schal: schal ?? this.schal,
+  );
+
+  /// Dieses Gesicht mit Mantelfarbe und Hut, so wie der Zeichner es braucht.
+  LookDef look({required String mantel, required String hut}) => LookDef(
+    coat: mantel,
+    skin: haeute[haut],
+    hair: haare[haar],
+    hat: hut,
+    gender: weich ? 'w' : 'm',
+    // Der Zeichner liest die Merkmale aus Worten wie bei den Figuren der Akten; ohne sie leitet er sie aus den Farben
+    // ab, und mit jedem Hut säße ein anderer Mensch darunter.
+    clothing: ' ',
+    feature: [
+      switch (frisur) {
+        'glatze' => 'Glatze',
+        'zopf' => 'Zopf',
+        'locken' => 'Locken',
+        'lang' => 'lange Haare',
+        'zurueck' => 'zurückgekämmt',
+        'seitenscheitel' => 'gescheitelt',
+        _ => 'kurzer Haarschnitt',
+      },
+      switch (weich ? 0 : bart) { 1 => 'Schnurrbart', 2 => 'Vollbart', _ => 'glatt rasiert' },
+      brille ? 'Brille' : 'ohne Brille',
+      if (schal) 'Schal',
+    ].join(', '),
+  );
+
+  Map<String, dynamic> toJson() => {'weich': weich, 'haut': haut, 'haar': haar, 'frisur': frisur, 'bart': bart, 'brille': brille, 'schal': schal};
+
+  factory Gesicht.fromJson(Map<String, dynamic> j) {
+    const vorgabe = Gesicht();
+    int zahl(String k, int sonst, int bis) => switch (j[k]) { final num n when n >= 0 && n < bis => n.toInt(), _ => sonst };
+    bool ja(String k, bool sonst) => j[k] is bool ? j[k] as bool : sonst;
+    return Gesicht(
+      weich: ja('weich', vorgabe.weich),
+      haut: zahl('haut', vorgabe.haut, haeute.length),
+      haar: zahl('haar', vorgabe.haar, haare.length),
+      frisur: frisuren.contains(j['frisur']) ? j['frisur'] as String : vorgabe.frisur,
+      bart: zahl('bart', vorgabe.bart, 3),
+      brille: ja('brille', vorgabe.brille),
+      schal: ja('schal', vorgabe.schal),
+    );
+  }
+}
+
+/// Bevorzugte Ausrüstung (wird in der Lobby automatisch gesetzt) und das eigene Gesicht.
 class Loadout {
   final String cls;
   final int coat;
   final String hat;
+  final Gesicht gesicht;
 
-  const Loadout({this.cls = 'forensic', this.coat = 0, this.hat = 'fedora'});
+  const Loadout({this.cls = 'forensic', this.coat = 0, this.hat = 'fedora', this.gesicht = const Gesicht()});
 
-  Map<String, dynamic> toJson() => {'cls': cls, 'coat': coat, 'hat': hat};
+  Loadout mit({String? cls, int? coat, String? hat, Gesicht? gesicht}) =>
+      Loadout(cls: cls ?? this.cls, coat: coat ?? this.coat, hat: hat ?? this.hat, gesicht: gesicht ?? this.gesicht);
+
+  Map<String, dynamic> toJson() => {'cls': cls, 'coat': coat, 'hat': hat, 'gesicht': gesicht.toJson()};
 
   factory Loadout.fromJson(Map<String, dynamic> j) => Loadout(
     cls: j['cls'] as String? ?? 'forensic',
     coat: (j['coat'] as num? ?? 0).toInt(),
     hat: j['hat'] as String? ?? 'fedora',
+    gesicht: j['gesicht'] is Map ? Gesicht.fromJson((j['gesicht'] as Map).cast<String, dynamic>()) : const Gesicht(),
   );
 }
 
@@ -684,6 +764,25 @@ class MetaStore extends ChangeNotifier {
     } else {
       _memory[k] = v;
     }
+  }
+
+  /// Liest alles neu, nachdem ein anderer Spielstand in den Speicher kam
+  /// (`lib/geraet/spielstand.dart`).
+  void neuLesen() {
+    _xp = _streak = _bestStreak = 0;
+    _lastDay = _dailyDone = null;
+    _loadout = const Loadout();
+    _loadoutChosen = _kartenAngelegt = false;
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste]) {
+      m.clear();
+    }
+    _storySolved.clear();
+    _solvedScenarios.clear();
+    _achievements.clear();
+    _deck.clear();
+    _abende.clear();
+    _read();
+    notifyListeners();
   }
 
   void _read() {

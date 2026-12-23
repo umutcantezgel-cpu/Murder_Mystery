@@ -201,10 +201,7 @@ Widget? gastStreifzugStatus(GastKontext c) {
     key: const ValueKey('gast-streifzug'),
     padding: const EdgeInsets.only(bottom: MMass.s16),
     child: MBlatt(
-      art: PapierArt.notiz,
       hervorgehoben: mich,
-      neigung: -0.004,
-      samen: 29 + c.runde,
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -215,7 +212,7 @@ Widget? gastStreifzugStatus(GastKontext c) {
           for (final (text, key) in punkte)
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
-              child: Text(text, key: key, style: mich && key != null ? MPapierSchrift.hand.copyWith(fontSize: 20) : MPapierSchrift.text),
+              child: Text(text, key: key, style: mich && key != null ? MPapierSchrift.kursiv.copyWith(fontSize: 21, color: MRoh.akzentHell) : MPapierSchrift.text),
             ),
         ],
       ),

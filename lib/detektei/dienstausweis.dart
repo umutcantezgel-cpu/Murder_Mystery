@@ -10,10 +10,10 @@ import '../ui/icons.dart';
 import '../ui/widgets/meters.dart' show RankBadge;
 import 'schreibtisch.dart';
 
-/// Aussehen des eigenen Detektivs aus der Ausrüstung (Mantel und Hut).
-LookDef detektivAussehen(MetaStore meta, {String? hut}) {
+/// Aussehen des eigenen Detektivs: das Gesicht aus dem Profil mit Mantel und Hut der Ausrüstung.
+LookDef detektivAussehen(MetaStore meta, {String? hut, Gesicht? gesicht}) {
   final lo = meta.loadout;
-  return LookDef(coat: detectiveCoats[lo.coat.clamp(0, detectiveCoats.length - 1)], hat: hut ?? lo.hat);
+  return (gesicht ?? lo.gesicht).look(mantel: detectiveCoats[lo.coat.clamp(0, detectiveCoats.length - 1)], hut: hut ?? lo.hat);
 }
 
 /// Der Dienstausweis des Detektivs: oben das Band mit „Dienstausweis“ und Ausweisnummer, links das

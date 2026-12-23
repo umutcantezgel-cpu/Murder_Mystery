@@ -55,9 +55,6 @@ class GastRundgang extends StatelessWidget {
         if (vorlesen is String)
           MBlatt(
             key: const ValueKey('gast-rundgang-vorlesetext'),
-            klammer: true,
-            neigung: 0.004,
-            samen: vorlesen.length,
             padding: const EdgeInsets.fromLTRB(22, 30, 22, 20),
             child: MGanzeWorte(vorlesen, stil: MPapierSchrift.erzaehler, minimum: 14),
           )

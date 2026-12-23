@@ -24,6 +24,9 @@ String befehlsFehlerText(L l, String key) => switch (key) {
       'seats' => l.online_fehler_sitze,
       'not_detective' => l.online_fehler_nur_detektiv,
       'not_host' => l.online_fehler_nicht_leitung,
+      // Zettel unter dem Tisch und Zwischenrufe.
+      'zettel_leer' => l.online_fehler_zettel_leer,
+      'zu_schnell' => l.online_fehler_zu_schnell,
       'zeitueberschreitung' || 'getrennt' || 'geschlossen' => l.online_fehler_keine_antwort,
       _ => l.online_fehler_allgemein,
     };

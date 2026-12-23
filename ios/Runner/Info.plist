@@ -22,6 +22,19 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>mordakte</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSApplicationCategoryType</key>
@@ -74,6 +87,8 @@
 		<string>de</string>
 		<string>en</string>
 	</array>
+	<key>NSMotionUsageDescription</key>
+	<string>Kippst du das Gerät, bekommen die Bilder Tiefe.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Damit du die Karte deines gelösten Falls in deinen Fotos sichern kannst.</string>
 </dict>

@@ -1969,6 +1969,219 @@ class LEn extends L {
   String get recht_lizenzen => 'Licences';
 
   @override
+  String get app_oeffnen => 'Open in the app';
+
+  @override
+  String get app_oeffnen_frage => 'Already have Mordakte on this device?';
+
+  @override
+  String get sprung_mitspielen => 'Join';
+
+  @override
+  String get sprung_mitspielen_dazu => 'Join with a room code';
+
+  @override
+  String get umzug_titel => 'Transfer progress';
+
+  @override
+  String get umzug_senden_titel => 'Take it from this device';
+
+  @override
+  String get umzug_senden_hinweis =>
+      'Your profile, cards, cases and an evening in progress move to another phone, tablet or PC. Everything stays here as it is.';
+
+  @override
+  String get umzug_senden_knopf => 'Show code';
+
+  @override
+  String get umzug_holen_titel => 'Bring it to this device';
+
+  @override
+  String get umzug_holen_hinweis =>
+      'The other device shows a code. Type it in here.';
+
+  @override
+  String get umzug_holen_knopf => 'Enter code';
+
+  @override
+  String get umzug_vorher_titel => 'Previous progress';
+
+  @override
+  String get umzug_vorher_knopf => 'Bring back';
+
+  @override
+  String umzug_info(String name, String rang, int abende) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: '$abende evenings',
+      one: '1 evening',
+      zero: 'no evenings yet',
+    );
+    return '$name, $rang, $_temp0';
+  }
+
+  @override
+  String get umzug_ohne_name => 'No name';
+
+  @override
+  String get umzug_verbinde => 'Connecting';
+
+  @override
+  String get umzug_code_zeigen =>
+      'Open Mordakte on the other device. In the profile, tap “Transfer progress” and then “Enter code”.';
+
+  @override
+  String get umzug_code_wartet =>
+      'This page waits until the other device gets in touch.';
+
+  @override
+  String get umzug_zahl_frage => 'Does the other device show the same number?';
+
+  @override
+  String get umzug_zahl_hinweis =>
+      'A different number means this is someone else\'s device. Do not send anything.';
+
+  @override
+  String get umzug_zahl_stimmt => 'Yes, send';
+
+  @override
+  String get umzug_zahl_falsch => 'Different number';
+
+  @override
+  String get umzug_sendet => 'Sending your progress';
+
+  @override
+  String get umzug_gesendet_titel => 'Arrived';
+
+  @override
+  String get umzug_gesendet =>
+      'Your progress is now on both devices. Tap “Use it” on the other one. From then on, each device keeps its own count.';
+
+  @override
+  String get umzug_code_eingeben => 'Which code does the other device show?';
+
+  @override
+  String get umzug_code_los => 'Connect';
+
+  @override
+  String get umzug_zahl_zeigen =>
+      'Compare this number with the other device and tap “Yes, send” there.';
+
+  @override
+  String get umzug_holt => 'Your progress is arriving';
+
+  @override
+  String get umzug_angekommen => 'This progress has arrived';
+
+  @override
+  String umzug_ersetzt(String stand) {
+    return 'It replaces the progress on this device: $stand. You can bring it back on this page.';
+  }
+
+  @override
+  String get umzug_uebernehmen => 'Use it';
+
+  @override
+  String get umzug_uebernommen_titel => 'Done';
+
+  @override
+  String get umzug_uebernommen =>
+      'This device now continues with the transferred progress.';
+
+  @override
+  String get umzug_fertig => 'Close';
+
+  @override
+  String get umzug_kein_netz =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get umzug_niemand =>
+      'No device is waiting under this code. Check the code and keep the page open on the other device.';
+
+  @override
+  String get umzug_code_falsch =>
+      'This code does not exist. It has six characters.';
+
+  @override
+  String get umzug_abgebrochen =>
+      'The other device has stopped responding. Try again with a new code.';
+
+  @override
+  String get umzug_unlesbar =>
+      'This progress comes from a newer version. Update the app on this device.';
+
+  @override
+  String get stimmen_titel => 'Voices';
+
+  @override
+  String get stimmen_hinweis =>
+      'When you open a case or a chapter, the app downloads its voices. If one is missing, your device\'s own voice reads instead.';
+
+  @override
+  String get stimmen_von_selbst => 'Download voices automatically';
+
+  @override
+  String stimmen_stand(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return '$daString of $gesamtString MB downloaded';
+  }
+
+  @override
+  String stimmen_laeuft(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return 'Downloading voices: $daString of $gesamtString MB';
+  }
+
+  @override
+  String get stimmen_fehlen => 'The voices are not on your device yet.';
+
+  @override
+  String get stimmen_kein_netz =>
+      'No connection right now. The app will try again shortly.';
+
+  @override
+  String get stimmen_kein_platz =>
+      'There is no space left on your device for the voices.';
+
+  @override
+  String get stimmen_laden => 'Download';
+
+  @override
+  String get stimmen_alle_laden => 'Download all';
+
+  @override
+  String get stimmen_anhalten => 'Pause';
+
+  @override
+  String get stimmen_loeschen => 'Delete from device';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Join an evening with a room code or QR code.';
 
@@ -2840,6 +3053,11 @@ class LEn extends L {
   String get online_bereit => 'Ready';
 
   @override
+  String online_bereit_stand(int bereit, int alle) {
+    return '$bereit of $alle ready';
+  }
+
+  @override
   String get online_nicht_bereit => 'Not ready';
 
   @override
@@ -3146,6 +3364,12 @@ class LEn extends L {
 
   @override
   String get online_dossier_besetzung => 'Cast';
+
+  @override
+  String get online_dossier_aufdecken => 'Reveal';
+
+  @override
+  String get online_dossier_zudecken => 'Cover again';
 
   @override
   String get online_dossier_stempel => 'Secret';
@@ -6214,4 +6438,290 @@ class LEn extends L {
   String handgriff_stand(int n, int m) {
     return '$n of $m';
   }
+
+  @override
+  String get zettel_titel => 'Under the table';
+
+  @override
+  String get zettel_knopf => 'Notes and shouts';
+
+  @override
+  String zettel_fuer_dich(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl notes for you',
+      one: 'A note for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_unterwegs => 'A note is being passed under the table.';
+
+  @override
+  String get zettel_alle_offen => 'All notes are on the table';
+
+  @override
+  String get zettel_alle_titel => 'Tonight\'s notes';
+
+  @override
+  String get zettel_alle_keine => 'Tonight, everything stayed above the table.';
+
+  @override
+  String get zettel_post => 'For you';
+
+  @override
+  String get zettel_auffalten => 'Unfold note';
+
+  @override
+  String get zettel_schreiben => 'Pass a note';
+
+  @override
+  String get zettel_hinweis =>
+      'The table only sees that a note is on its way. Notes may lie.';
+
+  @override
+  String zettel_rest(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl notes left this round',
+      one: 'One note left this round',
+      zero: 'No notes left this round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_an => 'To whom?';
+
+  @override
+  String get zettel_was => 'What does it say?';
+
+  @override
+  String get zettel_wer => 'Who do you mean?';
+
+  @override
+  String get zettel_wo => 'Which place?';
+
+  @override
+  String get zettel_unterschreiben => 'Sign with your name';
+
+  @override
+  String get zettel_zustecken => 'Pass it on';
+
+  @override
+  String get zettel_zugesteckt => 'Passed on.';
+
+  @override
+  String get zettel_ohne_namen => 'Unsigned';
+
+  @override
+  String zettel_runde(int runde) {
+    return 'Round $runde';
+  }
+
+  @override
+  String zettel_von_an(String von, String an) {
+    return '$von to $an';
+  }
+
+  @override
+  String zettel_an_gelesen(String name) {
+    return '$name has read your note';
+  }
+
+  @override
+  String zettel_an_ungelesen(String name) {
+    return '$name hasn\'t read your note yet';
+  }
+
+  @override
+  String get zettel_satz_weissWas => 'I know what you did.';
+
+  @override
+  String get zettel_satz_luegst => 'You\'re lying.';
+
+  @override
+  String get zettel_satz_schweige => 'I won\'t say a word. Not yet.';
+
+  @override
+  String get zettel_satz_angebot => 'I have a proposal for you.';
+
+  @override
+  String get zettel_satz_hilfe => 'Help me and I\'ll help you.';
+
+  @override
+  String get zettel_satz_zusammen => 'Let\'s stick together.';
+
+  @override
+  String get zettel_satz_beobachtet => 'You\'re being watched.';
+
+  @override
+  String get zettel_satz_ablenken => 'Distract the others.';
+
+  @override
+  String get zettel_satz_verzeih => 'I\'m sorry.';
+
+  @override
+  String get zettel_satz_danke => 'Thank you. I won\'t forget this.';
+
+  @override
+  String get zettel_satz_ja => 'Yes.';
+
+  @override
+  String get zettel_satz_nein => 'No.';
+
+  @override
+  String zettel_satz_traueNicht(String figur) {
+    return 'Don\'t trust $figur.';
+  }
+
+  @override
+  String zettel_satz_luegt(String figur) {
+    return '$figur is lying.';
+  }
+
+  @override
+  String zettel_satz_gesehen(String figur) {
+    return 'I saw $figur.';
+  }
+
+  @override
+  String zettel_satz_fragNoch(String figur) {
+    return 'Ask $figur again.';
+  }
+
+  @override
+  String zettel_satz_treffen(String ort) {
+    return 'Meeting place: $ort.';
+  }
+
+  @override
+  String zettel_satz_schauNach(String ort) {
+    return 'Take another look. Place: $ort.';
+  }
+
+  @override
+  String zettel_satz_warDort(String figur, String ort) {
+    return '$figur was there. Place: $ort.';
+  }
+
+  @override
+  String get ruf_titel => 'Call out';
+
+  @override
+  String get ruf_oh => 'Oho!';
+
+  @override
+  String get ruf_verdacht => 'Suspicious!';
+
+  @override
+  String get ruf_unsinn => 'Nonsense!';
+
+  @override
+  String get ruf_bravo => 'Bravo!';
+
+  @override
+  String get ruf_ruhe => 'Quiet!';
+
+  @override
+  String get online_fehler_zettel_leer => 'You have no notes left this round.';
+
+  @override
+  String get online_fehler_zu_schnell =>
+      'One moment, you can call out again shortly.';
+
+  @override
+  String get profil_reiter_detektiv => 'Detective';
+
+  @override
+  String get profil_reiter_musik => 'Music';
+
+  @override
+  String get profil_reiter_einstellungen => 'Settings';
+
+  @override
+  String get profil_medaillen => 'Medals';
+
+  @override
+  String get profil_fach_kleidung => 'Clothes';
+
+  @override
+  String get profil_fach_gesicht => 'Face';
+
+  @override
+  String get profil_fach_haare => 'Hair';
+
+  @override
+  String get profil_wuerfeln => 'Roll a random look';
+
+  @override
+  String get profil_schal => 'Scarf';
+
+  @override
+  String get profil_zuege => 'Features';
+
+  @override
+  String get profil_zuege_markant => 'Angular';
+
+  @override
+  String get profil_zuege_weich => 'Soft';
+
+  @override
+  String get profil_haut => 'Skin tone';
+
+  @override
+  String get profil_bart => 'Beard';
+
+  @override
+  String get profil_bart_ohne => 'None';
+
+  @override
+  String get profil_bart_schnurrbart => 'Moustache';
+
+  @override
+  String get profil_bart_vollbart => 'Full beard';
+
+  @override
+  String get profil_brille => 'Glasses';
+
+  @override
+  String get profil_frisur => 'Hairstyle';
+
+  @override
+  String get profil_haarfarbe => 'Hair colour';
+
+  @override
+  String get profil_frisur_kurz => 'Short';
+
+  @override
+  String get profil_frisur_seitenscheitel => 'Parting';
+
+  @override
+  String get profil_frisur_zurueck => 'Slicked';
+
+  @override
+  String get profil_frisur_locken => 'Curls';
+
+  @override
+  String get profil_frisur_lang => 'Long';
+
+  @override
+  String get profil_frisur_zopf => 'Ponytail';
+
+  @override
+  String get profil_frisur_glatze => 'Bald';
+
+  @override
+  String profil_ton(int n) {
+    return 'Shade $n';
+  }
+
+  @override
+  String get karten_blatt_vorige => 'Previous card';
+
+  @override
+  String get karten_blatt_naechste => 'Next card';
 }
