@@ -10,6 +10,7 @@ import '../game/game_view.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../handgriffe/handgriff_szene.dart';
+import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
@@ -346,7 +347,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
         if (_abbruch) return _auf(() => _abbruch = false);
         if (_frei) _auf(() => _abbruch = true);
       },
-      child: Scaffold(
+      child: _mitMusik(Scaffold(
         backgroundColor: f.grund,
         body: Focus(
           onKeyEvent: _taste,
@@ -372,9 +373,28 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
             ],
           ),
         ),
-      ),
+      )),
     );
   }
+
+  /// Je enger es wird, desto lauter die zweite Spur der Musik.
+  Widget _mitMusik(Widget kind) => ValueListenableBuilder(
+    valueListenable: karte.anzeige,
+    builder: (_, _, kind) {
+      final w = karte.wache;
+      final druck = !_frei
+          ? 0.0
+          : w.gejagt
+          ? 1.0
+          : w.argwohn > 0.55
+          ? 0.75
+          : w.argwohn > 0.15 || w.gesucht
+          ? 0.4
+          : 0.0;
+      return KapitelMusik(akte: widget.einsatz.akte, szene: Kapitelszene.verhoer, druck: druck, child: kind!);
+    },
+    child: kind,
+  );
 
   // --- Leiste --------------------------------------------------------------------
 

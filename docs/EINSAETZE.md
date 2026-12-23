@@ -25,6 +25,9 @@ erzählen. Adresse `/einsaetze`, Eingang auf der Startseite.
 - Wurde man zuletzt erkannt, gilt in der nächsten Nacht der Merker `gewarnt`: Das Haus
   passt besser auf. Entscheidungen setzen eigene Merker, die spätere Nächte ändern.
 
+Die Musik ist zweispurig: Je mehr Verdacht eine Wache schöpft, desto lauter die zweite
+Spur (`KapitelMusik` in `einsatz_seite.dart`).
+
 ## Dateien
 
 `index.json` nennt die Häuser in ihrer Reihenfolge, `<akte>.json` enthält das Haus und
