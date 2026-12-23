@@ -1301,7 +1301,7 @@ Der Rest ist Sommer. Fünf Minuten. Sechs. Irgendwo zieht jemand die Nase hoch u
 
 @ereignis e_glocke wenn=ereignis:e_zacken
 # Keine Glocke
-= No bell
+= No Bell
 Zehn nach zehn. Jetzt müsste er läuten.
 = Ten past ten. He ought to be ringing it now.
 Alle warten. Man hört, wie alle warten. Im Gewächshaus brennt Licht, und zwischen den Tomaten rührt sich nichts.
