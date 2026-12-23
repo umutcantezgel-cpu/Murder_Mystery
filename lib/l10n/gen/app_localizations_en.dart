@@ -3619,6 +3619,11 @@ class LEn extends L {
       'fern_weiche': 'The train rumbles over a set of points',
       'fern_windspiel': 'Wind chimes ring',
       'fern_kamel': 'A camel complains',
+      'fern_gueterzug': 'A freight train rolls along the embankment',
+      'fern_brandung': 'A wave breaks on the beach',
+      'fern_palme': 'A gust rattles the palm trees',
+      'fern_seil': 'The guy wires on the mast are singing',
+      'fern_eis': 'Ice falls from the mast',
       'other': '',
     });
     return '$_temp0';
