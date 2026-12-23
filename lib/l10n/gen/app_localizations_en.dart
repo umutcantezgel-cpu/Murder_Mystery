@@ -6684,6 +6684,9 @@ class LEn extends L {
   String get profil_reiter_einstellungen => 'Settings';
 
   @override
+  String get profil_geschichte_abzeichen => 'Badges of the long story';
+
+  @override
   String get profil_medaillen => 'Medals';
 
   @override
@@ -7530,6 +7533,384 @@ class LEn extends L {
       'One sentence isn’t true. Listen, watch the face, and drag your proof onto the false one.';
 
   @override
+  String get abzeichen_seite => 'Badges';
+
+  @override
+  String get abzeichen_neu => 'New badge';
+
+  @override
+  String get abzeichen_verliehen => 'Earned.';
+
+  @override
+  String get abzeichen_offen => 'Still open.';
+
+  @override
+  String get abzeichen_schrank => 'The Cabinet Is Open';
+
+  @override
+  String get abzeichen_schrank_text => 'Solve the first chapter.';
+
+  @override
+  String get abzeichen_akte => 'Case Closed';
+
+  @override
+  String get abzeichen_akte_text => 'Solve every chapter of a case.';
+
+  @override
+  String get abzeichen_haelfte => 'The First Half';
+
+  @override
+  String get abzeichen_haelfte_text => 'Solve half of all chapters.';
+
+  @override
+  String get abzeichen_ganz => 'The Other Half';
+
+  @override
+  String get abzeichen_ganz_text => 'Solve every chapter.';
+
+  @override
+  String get abzeichen_sterne => 'A Clean Report';
+
+  @override
+  String get abzeichen_sterne_text => 'Finish a chapter with three stars.';
+
+  @override
+  String get abzeichen_himmel => 'Starry Sky';
+
+  @override
+  String get abzeichen_himmel_text => 'Collect a hundred stars.';
+
+  @override
+  String get abzeichen_verhoer => 'Not One Card Too Many';
+
+  @override
+  String get abzeichen_verhoer_text =>
+      'Get through an interrogation without a single wrong piece of evidence.';
+
+  @override
+  String get abzeichen_rand => 'Searched the Margins';
+
+  @override
+  String get abzeichen_rand_text =>
+      'Find everything off the beaten track in a chapter.';
+
+  @override
+  String get abzeichen_hilfe => 'Envelopes Sealed';
+
+  @override
+  String get abzeichen_hilfe_text => 'Solve a chapter without any hints.';
+
+  @override
+  String get abzeichen_schleichen => 'In Your Socks';
+
+  @override
+  String get abzeichen_schleichen_text =>
+      'Sneak through in a chapter on the first attempt.';
+
+  @override
+  String get abzeichen_zusammen => 'Four Eyes';
+
+  @override
+  String get abzeichen_zusammen_text => 'Solve a chapter together with others.';
+
+  @override
+  String get abzeichen_post => 'Walter’s Right Hand';
+
+  @override
+  String get abzeichen_post_text => 'Deliver ten half sheets.';
+
+  @override
+  String get abzeichen_radio => 'Night Owl';
+
+  @override
+  String get abzeichen_radio_text =>
+      'Listen to every episode of the night radio.';
+
+  @override
+  String get siegel_wahl => 'Solve under the golden seal';
+
+  @override
+  String get siegel_an => 'Under the golden seal';
+
+  @override
+  String siegel_regel(int n) {
+    return 'No hints, and mistake number $n breaks it. If it holds, it stays on the photo forever.';
+  }
+
+  @override
+  String get siegel_hilfe => 'Hint (breaks the seal)';
+
+  @override
+  String siegel_haelt(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more mistakes',
+      one: 'one more mistake',
+    );
+    return 'The seal can take $_temp0.';
+  }
+
+  @override
+  String get siegel_letzter => 'One more mistake and the seal breaks.';
+
+  @override
+  String get siegel_gebrochen =>
+      'The seal is broken. The case goes on all the same.';
+
+  @override
+  String get siegel_geschafft => 'The golden seal held';
+
+  @override
+  String get abzeichen_siegel => 'No Safety Net';
+
+  @override
+  String get abzeichen_siegel_text => 'Solve a chapter under the golden seal.';
+
+  @override
+  String get abzeichen_siegelkranz => 'Keeper of the Seals';
+
+  @override
+  String get abzeichen_siegelkranz_text =>
+      'Solve twenty chapters under the golden seal.';
+
+  @override
+  String get asservate_titel => 'Evidence Room';
+
+  @override
+  String asservate_zahl(int n, int alle) {
+    return '$n of $alle pieces found';
+  }
+
+  @override
+  String get asservate_leer =>
+      'Nothing here yet. Whatever you bring back from a chapter ends up on these shelves.';
+
+  @override
+  String get asservate_unbekannt => 'Still empty';
+
+  @override
+  String asservate_kapitel(int nr, String titel) {
+    return 'Chapter $nr: $titel';
+  }
+
+  @override
+  String get asservate_fehlt => 'Something is still missing here';
+
+  @override
+  String asservate_ort(String wo) {
+    return 'Found: $wo';
+  }
+
+  @override
+  String asservate_person(String wer) {
+    return 'From $wer';
+  }
+
+  @override
+  String get ablage_titel => 'Filing';
+
+  @override
+  String get ablage_text => 'Everything is mixed up. Where does this belong?';
+
+  @override
+  String get ablage_akten => 'Sort by case';
+
+  @override
+  String get ablage_kapitel => 'Sort by chapter';
+
+  @override
+  String ablage_gehoert(String kasten) {
+    return 'That belongs to: $kasten';
+  }
+
+  @override
+  String ablage_serie(int n) {
+    return '$n in a row';
+  }
+
+  @override
+  String get ablage_leer => 'You need more pieces for that.';
+
+  @override
+  String ablage_ergebnis(int n, int alle) {
+    return '$n of $alle correct';
+  }
+
+  @override
+  String get ablage_gut => 'Every piece is where it belongs.';
+
+  @override
+  String get ablage_mittel => 'Nearly. The rest will turn up.';
+
+  @override
+  String get ablage_schlecht =>
+      'It has been a while. Have another look in the boxes.';
+
+  @override
+  String ablage_beste(int n) {
+    return 'Longest streak: $n.';
+  }
+
+  @override
+  String get ablage_daneben => 'Ended up in the wrong box';
+
+  @override
+  String get ablage_nochmal => 'Shuffle again';
+
+  @override
+  String get ablage_regal => 'Back to the shelves';
+
+  @override
+  String get abzeichen_kammer => 'Full Shelves';
+
+  @override
+  String get abzeichen_kammer_text =>
+      'Bring three hundred pieces to the evidence room.';
+
+  @override
+  String get abzeichen_ablage => 'A Tidy Mind';
+
+  @override
+  String get abzeichen_ablage_text => 'File twelve pieces without a mistake.';
+
+  @override
+  String get postkarte_teilen => 'Share as a picture';
+
+  @override
+  String postkarte_geloest(int nr) {
+    return 'Chapter $nr solved';
+  }
+
+  @override
+  String get wege_titel => 'Forks in the road';
+
+  @override
+  String get wege_leer =>
+      'Once you have solved a chapter, you can see your decisions here.';
+
+  @override
+  String wege_zahl(int da, int alle) {
+    return '$da of $alle paths taken';
+  }
+
+  @override
+  String get wege_deiner => 'Your path';
+
+  @override
+  String get wege_frueher => 'Taken before';
+
+  @override
+  String get wege_nie => 'Not taken';
+
+  @override
+  String get wege_abbiegen => 'Take this path';
+
+  @override
+  String get wege_nachlesen => 'Read what happened next';
+
+  @override
+  String get wege_wirkt => 'This will come up again.';
+
+  @override
+  String wege_kam_wieder(String kapitel) {
+    return 'Came up again in chapter $kapitel.';
+  }
+
+  @override
+  String get wege_dunkel =>
+      'There is another fork here. Your path has not led past it yet.';
+
+  @override
+  String get wege_du => 'You';
+
+  @override
+  String get wege_frage => 'Turn off here this time?';
+
+  @override
+  String get wege_frage_text =>
+      'The chapter carries on from this decision. You keep your stars, your seal and your finds. For the rest of the story, what you decide now is what counts.';
+
+  @override
+  String get wege_frage_angefangen =>
+      'You are in the middle of playing this chapter again. That run will be lost.';
+
+  @override
+  String get wege_ja => 'Turn off here';
+
+  @override
+  String get wege_knopf => 'Your paths';
+
+  @override
+  String get abzeichen_kreuzung => 'Both roads';
+
+  @override
+  String get abzeichen_kreuzung_text =>
+      'Take more than one path at ten forks in the road.';
+
+  @override
+  String abzeichen_zahl(int n, int alle) {
+    return '$n of $alle earned';
+  }
+
+  @override
+  String get kartei_titel => 'Card Index';
+
+  @override
+  String get kartei_leer =>
+      'The box is still empty. Everyone you meet gets a card.';
+
+  @override
+  String get kartei_detektei => 'The Agency Today';
+
+  @override
+  String get kartei_frueher => 'Earlier Talks';
+
+  @override
+  String get kartei_hoeren => 'Listen again';
+
+  @override
+  String get kartei_halt => 'Stop';
+
+  @override
+  String get kartei_verhoert => 'Questioned';
+
+  @override
+  String get kartei_beweis => 'You present a piece of evidence.';
+
+  @override
+  String kartei_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people met',
+      one: 'One person met',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel(int n, String liste) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Chapters $liste',
+      one: 'Chapter $liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel_nr(int nr) {
+    return 'Chapter $nr';
+  }
+
+  @override
+  String kartei_beweis_titel(String beweis) {
+    return 'You show: $beweis';
+  }
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override
@@ -7629,6 +8010,12 @@ class LEn extends L {
 
   @override
   String get geschichte_offen => 'Open';
+
+  @override
+  String get geschichte_nochmal => 'Investigate again';
+
+  @override
+  String get geschichte_aufschlagen => 'Open the chapter';
 
   @override
   String get geschichte_versiegelt => 'Still sealed';
@@ -8777,4 +9164,178 @@ class LEn extends L {
   @override
   String get handgriff_wenden_tipp =>
       'Cards have two sides. Swipe sideways to turn it over.';
+
+  @override
+  String get altstadt_fall => 'Case';
+
+  @override
+  String get altstadt_fall_annehmen => 'I will look into it.';
+
+  @override
+  String altstadt_fall_fang_an(String namen) {
+    return 'These were nearby: $namen. Start there.';
+  }
+
+  @override
+  String altstadt_fall_gesehen(String zeit) {
+    return 'Did you see anything $zeit?';
+  }
+
+  @override
+  String altstadt_fall_gesehen_du(String zeit) {
+    return 'Did you see anything $zeit?';
+  }
+
+  @override
+  String altstadt_fall_wo(String zeit) {
+    return 'Where were you $zeit?';
+  }
+
+  @override
+  String altstadt_fall_wo_du(String zeit) {
+    return 'Where were you $zeit?';
+  }
+
+  @override
+  String get altstadt_fall_sie => 'I think it was you.';
+
+  @override
+  String get altstadt_fall_sie_du => 'I think it was you.';
+
+  @override
+  String get altstadt_fall_sicher =>
+      'Are you sure? People do not quickly forget being accused for nothing. It costs a star.';
+
+  @override
+  String get altstadt_fall_sicher_offen =>
+      'You do not know all the clues yet. Are you sure anyway? A false accusation costs a star.';
+
+  @override
+  String get altstadt_fall_ja => 'Yes. It was you.';
+
+  @override
+  String get altstadt_fall_ja_du => 'Yes. It was you.';
+
+  @override
+  String get altstadt_fall_nicht => 'Not yet.';
+
+  @override
+  String get altstadt_fall_spur => 'What was left behind here?';
+
+  @override
+  String get altstadt_fall_zuhause => 'at home';
+
+  @override
+  String get altstadt_fall_wartet => 'Someone is waiting for you at the agency';
+
+  @override
+  String get altstadt_und => 'and';
+
+  @override
+  String get altstadt_fall_neu => 'New case';
+
+  @override
+  String get altstadt_fall_geloest => 'Case solved';
+
+  @override
+  String get altstadt_fall_ruf => 'Your reputation in town';
+
+  @override
+  String altstadt_fall_klient(String name) {
+    return '$name is waiting for you.';
+  }
+
+  @override
+  String get altstadt_fall_anhoeren => 'Listen';
+
+  @override
+  String get altstadt_fall_keiner =>
+      'There is no case at the moment. You will hear when someone is waiting at the agency.';
+
+  @override
+  String get altstadt_fall_erst =>
+      'Do a few people a favour first. Then word gets round that you are the one to ask.';
+
+  @override
+  String altstadt_fall_hinweise(int da, int alle) {
+    return 'Clues: $da of $alle';
+  }
+
+  @override
+  String get altstadt_fall_verdaechtige => 'Suspects';
+
+  @override
+  String get altstadt_fall_streichen => 'Tap anyone you can rule out.';
+
+  @override
+  String altstadt_fall_gestrichen(String name) {
+    return '$name, ruled out';
+  }
+
+  @override
+  String altstadt_fall_frag(String name) {
+    return 'Ask $name';
+  }
+
+  @override
+  String altstadt_fall_suche(String ort) {
+    return 'Search the scene: $ort';
+  }
+
+  @override
+  String get altstadt_fall_suchen => 'Look for traces';
+
+  @override
+  String get altstadt_fall_vor_ort => 'Found at the scene';
+
+  @override
+  String altstadt_fall_von(String name) {
+    return 'Says $name';
+  }
+
+  @override
+  String altstadt_fall_schatten(String was) {
+    return 'Silhouette: $was';
+  }
+
+  @override
+  String get altstadt_fall_schatten_kurz => 'A shadow behind the curtain';
+
+  @override
+  String get altstadt_fall_irrt => 'Exactly one statement is wrong.';
+
+  @override
+  String get altstadt_fall_alibi_offen => 'Not asked yet';
+
+  @override
+  String altstadt_fall_alibi(String wo) {
+    return 'Was $wo';
+  }
+
+  @override
+  String get altstadt_fall_hilfe => 'Ask Marlies (costs a star)';
+
+  @override
+  String get altstadt_fall_wer => 'You have all the clues. Who did it?';
+
+  @override
+  String altstadt_fall_stand(int faelle, int sterne) {
+    return '$faelle solved, $sterne stars';
+  }
+
+  @override
+  String altstadt_fall_naechster(int n) {
+    return 'The next step comes after $n solved cases.';
+  }
+
+  @override
+  String get altstadt_fall_akten => 'Solved cases';
+
+  @override
+  String altstadt_fall_sterne(int n) {
+    return '$n of 3 stars';
+  }
+
+  @override
+  String get altstadt_jetzt => 'out and about now';
 }

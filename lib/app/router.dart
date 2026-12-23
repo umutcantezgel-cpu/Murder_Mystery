@@ -31,7 +31,11 @@ import '../einsatz/einsatz_seite.dart';
 import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
 import '../stil/tokens.dart';
+import '../geschichte/abzeichen.dart';
+import '../geschichte/asservate.dart';
+import '../geschichte/wege.dart';
 import '../geschichte/geschichte_seite.dart';
+import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
 import '../ermittlung/gemeinsam/lobby.dart';
@@ -108,6 +112,11 @@ abstract final class Routes {
 
   /// Die große Geschichte: Übersicht, eine Folge des Nachtradios, eine Zustellung.
   static const geschichte = '/geschichte';
+  static const geschichteAbzeichen = '/geschichte/abzeichen';
+  static const geschichteAbzeichenAusProfil = '/geschichte/abzeichen?aus=profil';
+  static const geschichteKartei = '/geschichte/kartei';
+  static const geschichteAsservate = '/geschichte/asservate';
+  static const geschichteWege = '/geschichte/wege';
 
   /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
   static const gemeinsam = '/gemeinsam';
@@ -148,6 +157,7 @@ abstract final class Routes {
   /// Deck-Bau der Sammlung (drei Plätze).
   static const sammlungDeck = '/sammlung/deck';
   static const profile = '/profile';
+  static const profilErfolge = '/profile?reiter=erfolge';
 
   // Entwickler- und Altrouten.
   static const cases = '/cases';
@@ -282,6 +292,25 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
       },
     ),
     GoRoute(
+      path: Routes.geschichteAbzeichen,
+      pageBuilder: (c, s) {
+        final ziel = s.uri.queryParameters['aus'] == 'profil' ? Routes.profilErfolge : Routes.geschichte;
+        return _fade(c, s, _zurueckNach(ziel, AbzeichenSeite(zurueck: ziel)));
+      },
+    ),
+    GoRoute(
+      path: Routes.geschichteWege,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, WegeSeite(reihe: s.uri.queryParameters['reihe'], kapitel: s.uri.queryParameters['kapitel']))),
+    ),
+    GoRoute(
+      path: Routes.geschichteAsservate,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, AsservatenSeite(reihe: s.uri.queryParameters['reihe']))),
+    ),
+    GoRoute(
+      path: Routes.geschichteKartei,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, KarteiSeite(reihe: s.uri.queryParameters['reihe']))),
+    ),
+    GoRoute(
       path: '/geschichte/radio/:nr',
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, NachtradioSeite(nr: int.tryParse(s.pathParameters['nr'] ?? '') ?? 0))),
     ),
@@ -337,7 +366,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(path: Routes.abendBelohnung, pageBuilder: (c, s) => _fade(c, s, const BelohnungSeite())),
     GoRoute(path: Routes.sammlung, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, const SammlungSeite()))),
     GoRoute(path: Routes.sammlungDeck, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.sammlung, const DeckSeite()))),
-    GoRoute(path: Routes.profile, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, const ProfileScreen()))),
+    GoRoute(path: Routes.profile, pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.start, ProfileScreen(erfolge: s.uri.queryParameters['reiter'] == 'erfolge')))),
     // Entwickler- und Altrouten (nicht im Menü).
     GoRoute(path: Routes.klassik, pageBuilder: (c, s) => _fade(c, s, const HubScreen())),
     GoRoute(path: Routes.cases, pageBuilder: (c, s) => _fade(c, s, const CasesScreen())),

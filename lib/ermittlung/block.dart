@@ -379,7 +379,7 @@ class _ZieleFensterState extends State<ZieleFenster> with TickerProviderStateMix
                 if (stand.mehrHilfe(z))
                   Padding(
                     padding: const EdgeInsets.only(top: MMass.s12),
-                    child: Umschlag(key: ValueKey('umschlag-${z.id}-${hilfen.length}'), text: hilfen.isEmpty ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe, onAuf: () => stand.hilf(z)),
+                    child: Umschlag(key: ValueKey('umschlag-${z.id}-${hilfen.length}'), text: stand.siegelHeil ? l.siegel_hilfe : (hilfen.isEmpty ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe), onAuf: () => stand.hilf(z)),
                   ),
               ],
             ),

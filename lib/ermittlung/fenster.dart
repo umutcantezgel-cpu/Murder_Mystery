@@ -889,7 +889,7 @@ class _BerichtFensterState extends State<BerichtFenster> with SingleTickerProvid
       ],
       unten: _luecke == null ? null : _woerter(b, _luecke!),
       knoepfe: [
-        if (hilfen < b.hilfen.length) MKnopf(text: hilfen == 0 ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe, art: MKnopfArt.leise, onPressed: () => stand.hilfGelesen('bericht')),
+        if (hilfen < b.hilfen.length) MKnopf(text: stand.siegelHeil ? l.siegel_hilfe : (hilfen == 0 ? l.ermittlung_hilfe : l.ermittlung_mehr_hilfe), art: MKnopfArt.leise, onPressed: () => stand.hilfGelesen('bericht')),
         MKnopf(
           text: l.ermittlung_einreichen,
           icon: Icons.task_alt_rounded,

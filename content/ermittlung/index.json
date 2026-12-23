@@ -1975,6 +1975,191 @@
   "a12_bank": "geschichte_12",
   "a12_bericht": "geschichte_12"
  },
+ "folgen": {
+  "g_af_jutta_hilft": [
+   "abendfrieden_03"
+  ],
+  "g_af_kante_gesagt": [
+   "abendfrieden_09"
+  ],
+  "g_af_swantje_mit": [
+   "abendfrieden_09"
+  ],
+  "g_ahmet_leise": [
+   "schlosskeller_09"
+  ],
+  "g_ahmet_offen": [
+   "schlosskeller_09"
+  ],
+  "g_bild_mitgegeben": [
+   "geschichte_06"
+  ],
+  "g_bp_sol_weiss": [
+   "blue_palm_08"
+  ],
+  "g_bp_tasse_steht": [
+   "blue_palm_07"
+  ],
+  "g_bp_witz_gericht": [
+   "blue_palm_09"
+  ],
+  "g_bp_witz_kollegen": [
+   "blue_palm_09"
+  ],
+  "g_bp_witz_pelikan": [
+   "blue_palm_09"
+  ],
+  "g_bund_genommen": [
+   "gewoelbe_07"
+  ],
+  "g_frage_warum": [
+   "geschichte_06"
+  ],
+  "g_frage_wer": [
+   "geschichte_06"
+  ],
+  "g_frage_wie": [
+   "geschichte_06"
+  ],
+  "g_julian_verraten": [
+   "ravensmoor_02"
+  ],
+  "g_julian_zeit": [
+   "ravensmoor_02"
+  ],
+  "g_marcy_bund": [
+   "geschichte_04"
+  ],
+  "g_marlies_gefragt": [
+   "geschichte_07"
+  ],
+  "g_marlies_gelassen": [
+   "geschichte_07"
+  ],
+  "g_marlies_offen": [
+   "geschichte_08"
+  ],
+  "g_marlies_spaeter": [
+   "geschichte_09"
+  ],
+  "g_ne_geglaubt": [
+   "nachtexpress_02"
+  ],
+  "g_ne_gezweifelt": [
+   "nachtexpress_02"
+  ],
+  "g_ne_ruby": [
+   "nachtexpress_09"
+  ],
+  "g_ne_ruth": [
+   "nachtexpress_09"
+  ],
+  "g_ne_seite_versprochen": [
+   "nachtexpress_09"
+  ],
+  "g_ne_seite_verweigert": [
+   "nachtexpress_09"
+  ],
+  "g_papier_antwort": [
+   "geschichte_05"
+  ],
+  "g_papier_behalten": [
+   "geschichte_05"
+  ],
+  "g_rm_crane_handel": [
+   "ravensmoor_09"
+  ],
+  "g_rm_crane_laut": [
+   "ravensmoor_06"
+  ],
+  "g_rm_crane_offen": [
+   "ravensmoor_09"
+  ],
+  "g_rm_crane_still": [
+   "ravensmoor_06"
+  ],
+  "g_rm_frei": [
+   "ravensmoor_03"
+  ],
+  "g_rm_julian_ganz": [
+   "ravensmoor_07"
+  ],
+  "g_rm_pell_offen": [
+   "ravensmoor_08",
+   "ravensmoor_09"
+  ],
+  "g_rm_pell_versprochen": [
+   "ravensmoor_09"
+  ],
+  "g_rm_zusammen": [
+   "ravensmoor_03"
+  ],
+  "g_sd_blaskapelle": [
+   "sendeschluss_03"
+  ],
+  "g_sd_fragen": [
+   "sendeschluss_02"
+  ],
+  "g_sd_haselmaus": [
+   "sendeschluss_03"
+  ],
+  "g_sd_moor": [
+   "sendeschluss_03"
+  ],
+  "g_sd_name_genannt": [
+   "sendeschluss_08",
+   "sendeschluss_09"
+  ],
+  "g_sd_name_verschwiegen": [
+   "sendeschluss_08",
+   "sendeschluss_09"
+  ],
+  "g_sd_rand": [
+   "sendeschluss_02"
+  ],
+  "g_sd_sieben_gezeigt": [
+   "sendeschluss_09"
+  ],
+  "g_sd_sieben_verschwiegen": [
+   "sendeschluss_09"
+  ],
+  "g_sd_warten": [
+   "sendeschluss_02"
+  ],
+  "g_si_clara_ahnt": [
+   "siegel_08"
+  ],
+  "g_si_clara_heft": [
+   "siegel_09"
+  ],
+  "g_si_clara_platte": [
+   "siegel_09"
+  ],
+  "g_si_clara_spaeter": [
+   "siegel_08"
+  ],
+  "g_si_harriet_wahr": [
+   "siegel_05"
+  ],
+  "g_si_harriet_wartet": [
+   "siegel_05"
+  ],
+  "g_tisch_gedeckt": [
+   "gewoelbe_09"
+  ],
+  "g_tomate_magda": [
+   "abendfrieden_02"
+  ],
+  "g_tomate_mensch": [
+   "abendfrieden_02"
+  ],
+  "g_tomate_moritz": [
+   "abendfrieden_02"
+  ],
+  "g_wojtek_spaeter": [
+   "schlosskeller_09"
+  ]
+ },
  "orte": [
   "bahnhof",
   "detektei",

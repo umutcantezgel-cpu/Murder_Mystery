@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../ui/pfade.dart';
 import '../iso_math.dart';
 import 'palette.dart';
 import 'schatten.dart';
@@ -140,7 +141,7 @@ class Morgensonne {
         Iso.toScreen(x1, y1),
       ], true);
     }
-    return Path.combine(PathOperation.difference, p, innen);
+    return verschneide(PathOperation.difference, p, innen);
   }();
 
   /// Belichtung im Freien: hebt die dunklen Farben der Karte an, die Lichter

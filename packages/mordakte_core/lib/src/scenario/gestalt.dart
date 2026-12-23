@@ -192,7 +192,20 @@ const gestaltHoehen = <String, double>{
   'lesepult': 1.44,
   // Haus am Heiligabend
   'christbaum': 2.02,
+  'kahler_baum': 2.1,
+  // Schränke, denen man ansieht, was darin ist
+  'schluesselbrett': 1.45,
+  'werkzeugschrank': 1.64,
+  'notenschrank': 1.52,
+  'schliessfaecher': 1.56,
   'skelett': 1.66,
+  // Hafen
+  'rettungsring': 1.36,
+  'steuerrad': 1.3,
+  'hafenpoller': 0.52,
+  'fischkiste': 0.52,
+  'schiffsglocke': 1.48,
+  'teppichstapel': 0.72,
   // Studio-Requisite
   'kieskiste': 0.24,
   'geraeuschtisch': 1.02,
@@ -207,7 +220,19 @@ typedef _Regel = ({String muster, String gestalt, Set<String>? arten});
 const _regeln = <_Regel>[
   // Haus am Heiligabend
   (muster: 'christbaum', gestalt: 'christbaum', arten: {'tree'}),
+  (muster: 'kahl', gestalt: 'kahler_baum', arten: {'tree'}),
+  (muster: 'schlüssel(brett|schrank|kasten)| schrank mit (den )?schlüsseln|pinnwand mit (den )?schlüsseln', gestalt: 'schluesselbrett', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
+  (muster: 'werkzeugschrank|schrank mit werkzeug', gestalt: 'werkzeugschrank', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
+  (muster: 'notenschrank|schrank mit noten', gestalt: 'notenschrank', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
+  (muster: 'schließf[aä]ch', gestalt: 'schliessfaecher', arten: {'cabinet', 'wardrobe', 'bookshelf'}),
   (muster: 'skelett', gestalt: 'skelett', arten: {'statue'}),
+  // Hafen
+  (muster: 'rettungsring(?!e)', gestalt: 'rettungsring', arten: null),
+  (muster: 'steuerrad', gestalt: 'steuerrad', arten: null),
+  (muster: '(^| )poller mit|(schiffs|hafen|eisen)poller', gestalt: 'hafenpoller', arten: null),
+  (muster: 'fischkiste|kisten? mit .*(fisch|hering|scholle|makrele)', gestalt: 'fischkiste', arten: {'crate', 'table', 'cabinet', 'barrel'}),
+  (muster: 'schiffsglocke', gestalt: 'schiffsglocke', arten: null),
+  (muster: 'teppichstapel|stapel .*teppiche|gestapelte teppiche', gestalt: 'teppichstapel', arten: null),
   // Theater
   (muster: 'reihe .*(samt|sitze)', gestalt: 'theatersitze', arten: {'seat'}),
   (muster: 'bühnenvorhang', gestalt: 'theatervorhang', arten: null),

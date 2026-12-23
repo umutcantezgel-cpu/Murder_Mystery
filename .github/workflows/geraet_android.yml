@@ -1,6 +1,6 @@
 name: Abend auf Android
 
-# Spielt im Android-Emulator einen ganzen Abend und sichert Bilder davon. So fällt auf, wenn
+# Spielt im Android-Emulator einen ganzen Abend und ein Kapitel der langen Geschichte und sichert Bilder davon. So fällt auf, wenn
 # die App zwar baut, aber auf einem Gerät nicht hochkommt oder unterwegs hängen bleibt. Ersetzt keine Probe auf
 # einem echten Handy.
 on:
@@ -97,7 +97,7 @@ jobs:
     name: Emulator ${{ matrix.name }}
     needs: bauen
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -128,7 +128,7 @@ jobs:
             >build/geraetestart/emulator.txt 2>&1 &
           echo "$ANDROID_HOME/platform-tools" >>"$GITHUB_PATH"
       - name: Abend spielen und Bilder machen
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: bash tool/ci/android_start.sh "apk/${{ matrix.name }}.apk" build/geraetestart
       - name: Bilder sichern
         if: ${{ always() }}

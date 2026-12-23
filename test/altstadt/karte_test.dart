@@ -52,6 +52,9 @@ void main() {
         }
       }
     }
+    for (final v in stadt.vorfaelle.values) {
+      pruefe('fall ${v.id}', v.ort);
+    }
     for (final f in stadt.fundsachen.values) {
       for (final o in f.orte) {
         pruefe(f.id, o);
