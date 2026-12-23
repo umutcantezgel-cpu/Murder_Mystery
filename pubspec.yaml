@@ -220,6 +220,7 @@ flutter:
     - assets/recht/
     - content/tagesfall/
     - content/geschichte/
+    - content/verhandlung/
     - content/ermittlung/
     - content/ermittlung/geschichte/
     - content/ermittlung/gewoelbe/

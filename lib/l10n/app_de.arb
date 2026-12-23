@@ -7331,6 +7331,248 @@
   },
   "abzeichen_kreuzung": "Beide Wege",
   "abzeichen_kreuzung_text": "Geh an zehn Weggabelungen mehr als einen Weg.",
+  "phantom_titel": "Phantombild",
+  "@phantom_titel": {
+    "description": "Spiel: ein Gesicht aus vier Papierstreifen zusammensetzen"
+  },
+  "phantom_frage": "Wie sah {name} aus?",
+  "@phantom_frage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phantom_text": "Schieb die Streifen, bis das Gesicht stimmt.",
+  "phantom_pruefen": "So war das Gesicht",
+  "@phantom_pruefen": {
+    "description": "Knopf: das zusammengesetzte Gesicht prüfen"
+  },
+  "phantom_blick": "Spicken kostet einen Streifen",
+  "@phantom_blick": {
+    "description": "Knopf: zeigt das Gesicht einen Augenblick, kostet einen Punkt"
+  },
+  "phantom_geblickt": "Schon gespickt",
+  "phantom_treffer": "{n} von 4 Streifen richtig",
+  "@phantom_treffer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_weiter": "Nächstes Gesicht",
+  "phantom_auswerten": "Zur Auswertung",
+  "phantom_ergebnis": "{n} von {von} Streifen",
+  "@phantom_ergebnis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_gut": "Kein Streifen lag daneben. Dieses Auge entgeht man nicht.",
+  "phantom_mittel": "Die meisten hättest du auf der Straße wiedererkannt.",
+  "phantom_schlecht": "Mit diesen Bildern sucht die halbe Stadt nach Leuten, die es nicht gibt.",
+  "phantom_beste": "Deine beste Runde: {n}.",
+  "@phantom_beste": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_dein": "Dein Bild",
+  "phantom_echt": "Das Gesicht",
+  "phantom_nochmal": "Noch fünf Gesichter",
+  "phantom_kartei": "Zurück zur Kartei",
+  "phantom_wenig": "Dafür musst du erst mehr Leute kennenlernen.",
+  "phantom_streifen": "Streifen {i} von 4, Bild {n} von {von}",
+  "@phantom_streifen": {
+    "description": "Für Bildschirmleser",
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_vor": "Nächstes Bild",
+  "@phantom_vor": {
+    "description": "Für Bildschirmleser: Streifen weiterschieben"
+  },
+  "phantom_rueck": "Voriges Bild",
+  "@phantom_rueck": {
+    "description": "Für Bildschirmleser: Streifen zurückschieben"
+  },
+  "abzeichen_phantom": "Gutes Auge",
+  "abzeichen_phantom_text": "Setze in einer Runde alle fünf Gesichter richtig zusammen.",
+  "bewertung_weg": "Mordakte im Play Store bewerten",
+  "@bewertung_weg": {
+    "description": "Zeile im Profil, nur auf Android"
+  },
+  "gericht_titel": "Vor Gericht",
+  "@gericht_titel": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_punkt": "{n}. Satz von {von}",
+  "@gericht_punkt": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "gericht_schnitt": "Hier wurde abgeschnitten.",
+  "@gericht_schnitt": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_aufgabe": "Welcher Beweis bringt die andere Hälfte zurück?",
+  "@gericht_aufgabe": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_vorlegen": "Vorlegen",
+  "@gericht_vorlegen": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_weitergeht": "Das Gericht geht zum nächsten Punkt über.",
+  "@gericht_weitergeht": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_traut_ding": "Glaubt, was man anfassen kann.",
+  "@gericht_traut_ding": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_traut_aussage": "Glaubt, was Menschen sagen.",
+  "@gericht_traut_aussage": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_traut_schrift": "Glaubt, was geschrieben steht.",
+  "@gericht_traut_schrift": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_traut_gedanke": "Glaubt, was zusammenpasst.",
+  "@gericht_traut_gedanke": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_gewonnen": "{name} sieht dich an.",
+  "@gericht_gewonnen": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gericht_verloren": "{name} sieht wieder weg.",
+  "@gericht_verloren": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gericht_zeugen": "{n, plural, =1{Einen Zeugen darfst du noch aufrufen.} other{Du darfst noch {n} Zeugen aufrufen.}}",
+  "@gericht_zeugen": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gericht_frage": "Du hast eine Frage.",
+  "@gericht_frage": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_saetze": "{n, plural, =1{Noch ein Satz.} other{Noch {n} Sätze.}}",
+  "@gericht_saetze": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gericht_stuehle": "{n} von 12 Stühlen",
+  "@gericht_stuehle": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gericht_beste": "Bisher am weitesten: {n} von 12.",
+  "@gericht_beste": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gericht_stuhl": "{name}, {stand, select, ja{überzeugt} other{noch nicht überzeugt}}",
+  "@gericht_stuhl": {
+    "description": "Verhandlung nach einer gelösten Akte",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "stand": {
+        "type": "String"
+      }
+    }
+  },
+  "gericht_nochmal": "Noch einmal verhandeln",
+  "@gericht_nochmal": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_zurueck": "Zurück zur Geschichte",
+  "@gericht_zurueck": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_vorladung": "Vorladung",
+  "@gericht_vorladung": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_vorladung_text": "Der Fall ist gelöst. Jetzt müssen zwölf Leute den ganzen Satz hören.",
+  "@gericht_vorladung_text": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_betreten": "Den Saal betreten",
+  "@gericht_betreten": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_weiter": "Weiter verhandeln",
+  "@gericht_weiter": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "gericht_zu": "Hier ist noch nichts zu verhandeln.",
+  "@gericht_zu": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "abzeichen_gericht": "Zwölf Stühle",
+  "@abzeichen_gericht": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
+  "abzeichen_gericht_text": "Überzeuge vor Gericht alle zwölf.",
+  "@abzeichen_gericht_text": {
+    "description": "Verhandlung nach einer gelösten Akte"
+  },
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

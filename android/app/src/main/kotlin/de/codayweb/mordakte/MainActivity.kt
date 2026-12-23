@@ -1,6 +1,7 @@
 package de.codayweb.mordakte
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ShortcutInfo
@@ -64,6 +65,15 @@ class MainActivity : FlutterActivity() {
                 // Das Menü am App-Symbol (`lib/geraet/schnellstart.dart`).
                 "spruenge" -> {
                     spruenge(call.arguments<List<Map<String, String>>>().orEmpty())
+                    result.success(null)
+                }
+                // Die Seite der App im Play Store (`lib/geraet/bewertung.dart`); ohne Play Store geschieht nichts.
+                "store" -> {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")).addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT))
+                    } catch (e: ActivityNotFoundException) {
+                        return@setMethodCallHandler result.error("store", e.message, null)
+                    }
                     result.success(null)
                 }
                 else -> result.notImplemented()

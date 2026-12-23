@@ -473,8 +473,13 @@ class _Spieler {
       await _bis(hand, 'Die Hand im Verhör');
       final blatt = _hand.state<ScrollableState>(hand.first).position;
       final ziel = find.byKey(ValueKey('karte-$beweis'));
-      for (blatt.jumpTo(0); ziel.evaluate().isEmpty && blatt.pixels < blatt.maxScrollExtent; blatt.jumpTo(math.min(blatt.pixels + 100, blatt.maxScrollExtent))) {
+      // Ein Bild kann auf dem Emulator eine halbe Sekunde brauchen; erst danach liegen die Karten da.
+      for (var wo = 0.0; ; wo += 100) {
+        blatt.jumpTo(math.min(wo, blatt.maxScrollExtent));
+        await WidgetsBinding.instance.endOfFrame;
         await _warten(60);
+        if (ziel.evaluate().isNotEmpty) break;
+        if (wo >= blatt.maxScrollExtent) throw StateError('Der Beweis $beweis liegt nicht in der Hand');
       }
       await Scrollable.ensureVisible(ziel.evaluate().first, alignment: 0.5);
       await _warten(200);

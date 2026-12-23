@@ -457,6 +457,12 @@ class MetaStore extends ChangeNotifier {
     return n;
   }
 
+  int get kapitelGeloest => _ermittlungen.length;
+
+  /// Wann das Fenster für eine Bewertung im Store zuletzt an der Reihe war (`lib/geraet/bewertung.dart`).
+  DateTime? get bewertungGefragt => switch (int.tryParse(_get('bewertung') ?? '')) { null => null, final z => DateTime.fromMillisecondsSinceEpoch(z) };
+  void merkeBewertung(DateTime wann) => _put('bewertung', '${wann.millisecondsSinceEpoch}');
+
   /// Wann zuletzt ein Kapitel zu Ende ging.
   DateTime? get ermittlungZuletzt => _ermittlungZuletzt;
 
@@ -572,6 +578,22 @@ class MetaStore extends ChangeNotifier {
   int get ablageSerie => int.tryParse(_get('ablage') ?? '') ?? 0;
   void merkeAblage({required int serie}) {
     if (serie > ablageSerie) _put('ablage', '$serie');
+  }
+
+  /// Beste Runde Phantombilder: richtige Streifen von zwanzig.
+  int get phantomBeste => int.tryParse(_get('phantom') ?? '') ?? 0;
+  void merkePhantom(int streifen) {
+    if (streifen > phantomBeste) _put('phantom', '$streifen');
+  }
+
+  /// Verhandlungen (`lib/geschichte/verhandlung.dart`): die meisten überzeugten Stühle und, solange eine läuft, ihr Stand.
+  Map<String, Object?> _gericht(String akte) => switch (_get('gericht.$akte')) { null || '' => const {}, final v => (jsonDecode(v) as Map).cast() };
+  int? stuehle(String akte) => _gericht(akte)['beste'] as int?;
+  Map<String, Object?>? prozess(String akte) => (_gericht(akte)['stand'] as Map?)?.cast();
+  void merkeProzess(String akte, Map<String, Object?>? stand, {int? stuehle}) {
+    final beste = [?stuehle, ?this.stuehle(akte)].fold<int?>(null, (a, b) => a == null || b > a ? b : a);
+    _put('gericht.$akte', jsonEncode({'beste': ?beste, 'stand': ?stand}));
+    if (stuehle != null) notifyListeners();
   }
 
   void setzeGeschichte(String was) {

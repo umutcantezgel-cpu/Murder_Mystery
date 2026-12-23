@@ -13297,6 +13297,318 @@ abstract class L {
   /// **'Geh an zehn Weggabelungen mehr als einen Weg.'**
   String get abzeichen_kreuzung_text;
 
+  /// Spiel: ein Gesicht aus vier Papierstreifen zusammensetzen
+  ///
+  /// In de, this message translates to:
+  /// **'Phantombild'**
+  String get phantom_titel;
+
+  /// No description provided for @phantom_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie sah {name} aus?'**
+  String phantom_frage(String name);
+
+  /// No description provided for @phantom_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Streifen, bis das Gesicht stimmt.'**
+  String get phantom_text;
+
+  /// Knopf: das zusammengesetzte Gesicht prüfen
+  ///
+  /// In de, this message translates to:
+  /// **'So war das Gesicht'**
+  String get phantom_pruefen;
+
+  /// Knopf: zeigt das Gesicht einen Augenblick, kostet einen Punkt
+  ///
+  /// In de, this message translates to:
+  /// **'Spicken kostet einen Streifen'**
+  String get phantom_blick;
+
+  /// No description provided for @phantom_geblickt.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon gespickt'**
+  String get phantom_geblickt;
+
+  /// No description provided for @phantom_treffer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 4 Streifen richtig'**
+  String phantom_treffer(int n);
+
+  /// No description provided for @phantom_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Gesicht'**
+  String get phantom_weiter;
+
+  /// No description provided for @phantom_auswerten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Auswertung'**
+  String get phantom_auswerten;
+
+  /// No description provided for @phantom_ergebnis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Streifen'**
+  String phantom_ergebnis(int n, int von);
+
+  /// No description provided for @phantom_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Streifen lag daneben. Dieses Auge entgeht man nicht.'**
+  String get phantom_gut;
+
+  /// No description provided for @phantom_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die meisten hättest du auf der Straße wiedererkannt.'**
+  String get phantom_mittel;
+
+  /// No description provided for @phantom_schlecht.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit diesen Bildern sucht die halbe Stadt nach Leuten, die es nicht gibt.'**
+  String get phantom_schlecht;
+
+  /// No description provided for @phantom_beste.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine beste Runde: {n}.'**
+  String phantom_beste(int n);
+
+  /// No description provided for @phantom_dein.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Bild'**
+  String get phantom_dein;
+
+  /// No description provided for @phantom_echt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gesicht'**
+  String get phantom_echt;
+
+  /// No description provided for @phantom_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch fünf Gesichter'**
+  String get phantom_nochmal;
+
+  /// No description provided for @phantom_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Kartei'**
+  String get phantom_kartei;
+
+  /// No description provided for @phantom_wenig.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür musst du erst mehr Leute kennenlernen.'**
+  String get phantom_wenig;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Streifen {i} von 4, Bild {n} von {von}'**
+  String phantom_streifen(int i, int n, int von);
+
+  /// Für Bildschirmleser: Streifen weiterschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Bild'**
+  String get phantom_vor;
+
+  /// Für Bildschirmleser: Streifen zurückschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Voriges Bild'**
+  String get phantom_rueck;
+
+  /// No description provided for @abzeichen_phantom.
+  ///
+  /// In de, this message translates to:
+  /// **'Gutes Auge'**
+  String get abzeichen_phantom;
+
+  /// No description provided for @abzeichen_phantom_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Setze in einer Runde alle fünf Gesichter richtig zusammen.'**
+  String get abzeichen_phantom_text;
+
+  /// Zeile im Profil, nur auf Android
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte im Play Store bewerten'**
+  String get bewertung_weg;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vor Gericht'**
+  String get gericht_titel;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n}. Satz von {von}'**
+  String gericht_punkt(int n, int von);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier wurde abgeschnitten.'**
+  String get gericht_schnitt;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Beweis bringt die andere Hälfte zurück?'**
+  String get gericht_aufgabe;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorlegen'**
+  String get gericht_vorlegen;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gericht geht zum nächsten Punkt über.'**
+  String get gericht_weitergeht;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was man anfassen kann.'**
+  String get gericht_traut_ding;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was Menschen sagen.'**
+  String get gericht_traut_aussage;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was geschrieben steht.'**
+  String get gericht_traut_schrift;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Glaubt, was zusammenpasst.'**
+  String get gericht_traut_gedanke;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht dich an.'**
+  String gericht_gewonnen(String name);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name} sieht wieder weg.'**
+  String gericht_verloren(String name);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Einen Zeugen darfst du noch aufrufen.} other{Du darfst noch {n} Zeugen aufrufen.}}'**
+  String gericht_zeugen(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast eine Frage.'**
+  String get gericht_frage;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Noch ein Satz.} other{Noch {n} Sätze.}}'**
+  String gericht_saetze(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 12 Stühlen'**
+  String gericht_stuehle(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Bisher am weitesten: {n} von 12.'**
+  String gericht_beste(int n);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {stand, select, ja{überzeugt} other{noch nicht überzeugt}}'**
+  String gericht_stuhl(String name, String stand);
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal verhandeln'**
+  String get gericht_nochmal;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Geschichte'**
+  String get gericht_zurueck;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorladung'**
+  String get gericht_vorladung;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall ist gelöst. Jetzt müssen zwölf Leute den ganzen Satz hören.'**
+  String get gericht_vorladung_text;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Den Saal betreten'**
+  String get gericht_betreten;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter verhandeln'**
+  String get gericht_weiter;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Hier ist noch nichts zu verhandeln.'**
+  String get gericht_zu;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Zwölf Stühle'**
+  String get abzeichen_gericht;
+
+  /// Verhandlung nach einer gelösten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'Überzeuge vor Gericht alle zwölf.'**
+  String get abzeichen_gericht_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:
