@@ -36,6 +36,7 @@ import 'kapitel.dart';
 import 'karte.dart';
 import 'laden.dart';
 import 'stand.dart';
+import 'verhoer.dart';
 
 /// Ein langes Ermittlungskapitel (Route `/ermittlung/<akte>/<nr>`).
 class ErmittlungSeite extends StatefulWidget {
@@ -815,20 +816,34 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         stand: _stand,
         verhoer: v,
         sprecher: _sprecher(v.person)!,
+        stimme: _stimme,
         onZu: () => _person(v.person),
         onNachhaken: (i) => _zeige(_stand.nachhaken(v, i)),
-        onWidersprechen: (i) => _waehleFakt(v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text, (f) {
-          final e = _stand.widersprich(v, i, f);
-          if (e.gebrochen) Kapitelton.treffer();
-          if (!e.fertig) setState(() => _druck = druck());
-          if (e.fertig) _person(v.person);
-          _zeige(
-            e.ertrag,
-            danach: () {
-              if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
-            },
-          );
-        }, wer: v.person, stimmung: verhoerStimmung(_stand, v)),
+        onWidersprechen: (i) {
+          final satz = v.runden[_stand.verhoerStand(v).runde].behauptungen[i].text;
+          _waehleFakt(satz, (f) {
+            final e = _stand.widersprich(v, i, f);
+            void dann() {
+              if (!e.fertig) setState(() => _druck = druck());
+              if (e.fertig) _person(v.person);
+              _zeige(
+                e.ertrag,
+                danach: () {
+                  if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
+                },
+              );
+            }
+
+            if (!e.gebrochen) return dann();
+            Kapitelton.treffer();
+            _oeffne(
+              klang: Kapitelszene.verhoer,
+              druck: _druck,
+              tut: 'verhoer:${v.id}',
+              () => WiderlegtMoment(key: ValueKey('widerlegt-$i'), satz: satz, beleg: _stand.fakt(f)!, sprecher: _sprecher(v.person)!, onFertig: dann),
+            );
+          }, wer: v.person, stimmung: verhoerStimmung(_stand, v));
+        },
       ),
     );
     _auftakt(v, fenster);

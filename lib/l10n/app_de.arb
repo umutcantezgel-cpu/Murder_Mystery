@@ -6653,7 +6653,9 @@
       }
     }
   },
-  "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.",
+  "ermittlung_verhoer_anleitung": "Ein Satz stimmt nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht.",
+  "ermittlung_blick": "Der Blick weicht kurz aus.",
+  "ermittlung_widerlegt": "Widerlegt",
   "ermittlung_hilfe": "Hilfe",
   "ermittlung_mehr_hilfe": "Noch eine Hilfe",
   "ermittlung_nachhaken": "Nachhaken",

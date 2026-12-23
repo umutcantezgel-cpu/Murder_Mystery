@@ -7056,7 +7056,13 @@ class LEn extends L {
 
   @override
   String get ermittlung_verhoer_anleitung =>
-      'One sentence isn\'t true. Choose it and disprove it.';
+      'One sentence isn’t true. Tap them, listen, and watch the face.';
+
+  @override
+  String get ermittlung_blick => 'The eyes flick away for a moment.';
+
+  @override
+  String get ermittlung_widerlegt => 'Disproved';
 
   @override
   String get ermittlung_hilfe => 'Hint';

@@ -7084,7 +7084,13 @@ class LDe extends L {
 
   @override
   String get ermittlung_verhoer_anleitung =>
-      'Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.';
+      'Ein Satz stimmt nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht.';
+
+  @override
+  String get ermittlung_blick => 'Der Blick weicht kurz aus.';
+
+  @override
+  String get ermittlung_widerlegt => 'Widerlegt';
 
   @override
   String get ermittlung_hilfe => 'Hilfe';

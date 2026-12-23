@@ -12004,8 +12004,20 @@ abstract class L {
   /// No description provided for @ermittlung_verhoer_anleitung.
   ///
   /// In de, this message translates to:
-  /// **'Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.'**
+  /// **'Ein Satz stimmt nicht. Tippe die Sätze an, hör zu und sieh ins Gesicht.'**
   String get ermittlung_verhoer_anleitung;
+
+  /// No description provided for @ermittlung_blick.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Blick weicht kurz aus.'**
+  String get ermittlung_blick;
+
+  /// No description provided for @ermittlung_widerlegt.
+  ///
+  /// In de, this message translates to:
+  /// **'Widerlegt'**
+  String get ermittlung_widerlegt;
 
   /// No description provided for @ermittlung_hilfe.
   ///

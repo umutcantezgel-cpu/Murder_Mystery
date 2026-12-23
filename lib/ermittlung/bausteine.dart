@@ -36,6 +36,7 @@ class ErmittlungsFenster extends StatelessWidget {
     this.look,
     this.stimmung = PortraitStimmung.ruhig,
     this.spricht = false,
+    this.zucken = 0,
     this.breite = 620,
     this.oben,
     this.unten,
@@ -51,6 +52,9 @@ class ErmittlungsFenster extends StatelessWidget {
   final LookDef? look;
   final PortraitStimmung stimmung;
   final bool spricht;
+
+  /// Siehe [LebendesPortrait.zucken].
+  final int zucken;
 
   /// So breit wird der Inhalt am PC.
   final double breite;
@@ -87,7 +91,7 @@ class ErmittlungsFenster extends StatelessWidget {
       );
 
   Widget _figur(double groesse) => ExcludeSemantics(
-        child: LebendesPortrait(look: look!, size: groesse, stimmung: stimmung, spricht: spricht, kante: sprecherFarbe(look!), accent: sprecherFarbe(look!)),
+        child: LebendesPortrait(look: look!, size: groesse, stimmung: stimmung, spricht: spricht, zucken: zucken, kante: sprecherFarbe(look!), accent: sprecherFarbe(look!)),
       );
 
   /// PC: links die Person vor der Welt, rechts der Inhalt auf dunklem Verlauf.

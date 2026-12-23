@@ -15,12 +15,14 @@ import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/ermittlung/verhoer.dart';
 import 'package:mordakte/game/detektiv_look.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/klang/kapitelstimme.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
@@ -146,9 +148,30 @@ void main() {
         final v = kapitel[id]!.kapitel.verhoere.firstOrNull;
         if (v == null) continue;
         await bild('verhoer_$id', vor(id, (_) => VerhoerFenster(stand: stand(id, ganz: false), verhoer: v, sprecher: sprecher(id, v.person)!, onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {})), vorher: () async {
-          await t.tap(find.byType(WahlZeile).at(1), warnIfMissed: false);
-          await t.pump(const Duration(milliseconds: 300));
+          final b = v.runden.first.behauptungen, i = b.indexWhere((x) => x.bricht.isNotEmpty);
+          await t.tap(find.byType(WahlZeile).at(i), warnIfMissed: false);
+          final dauer = Kapitelstimme.lesezeit(b[i].text) * 0.55;
+          for (var ms = 0; ms < dauer.inMilliseconds; ms += 40) {
+            await t.pump(const Duration(milliseconds: 40));
+          }
         });
+        final b = v.runden.first.behauptungen.firstWhere((x) => x.bricht.isNotEmpty);
+        for (final ms in [600, 900, 1900]) {
+          final los = ValueNotifier(false);
+          await bild(
+            'widerlegt_${id}_$ms',
+            vor(id, (_) => ValueListenableBuilder(
+                  valueListenable: los,
+                  builder: (_, an, _) => an ? WiderlegtMoment(satz: b.text, beleg: kapitel[id]!.kapitel.fakten.firstWhere((f) => f.id == b.bricht.first), sprecher: sprecher(id, v.person)!, onFertig: () {}) : const SizedBox.shrink(),
+                )),
+            vorher: () async {
+              los.value = true;
+              for (var z = 0; z < ms - 400; z += 20) {
+                await t.pump(const Duration(milliseconds: 20));
+              }
+            },
+          );
+        }
       }
       await bild('notizbuch', vor('ravensmoor_01', (_) => NotizbuchFenster(stand: stand('ravensmoor_01'), onZu: () {}, onErtrag: (_) {})));
       await bild('blatt', vor('ravensmoor_01', (_) => NotizbuchFenster(stand: stand('ravensmoor_01'), onZu: () {}, onErtrag: (_) {})), vorher: () async {
