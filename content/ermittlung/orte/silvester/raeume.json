@@ -1,0 +1,2346 @@
+{
+ "settingId": "silvester",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 40,
+  "hoehe": 25
+ },
+ "rooms": [
+  {
+   "id": "regie",
+   "name": "Regie",
+   "anzeigename": "Regie",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 8,
+    "l": 6
+   },
+   "boden": "carpet",
+   "features": [
+    "Regiepult",
+    "sechs Telefonleitungen",
+    "Bänder"
+   ],
+   "beschreibung": "Ein Pult mit hundert Knöpfen, von denen elf noch etwas tun. An der Vermittlung leuchten fünf Leitungen. Die sechste ist frei."
+  },
+  {
+   "id": "sprecherkabine",
+   "name": "Sprecherkabine",
+   "anzeigename": "Sprecherkabine",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 10,
+    "y": 1,
+    "b": 6,
+    "l": 6
+   },
+   "boden": "carpet",
+   "features": [
+    "Mikrofon",
+    "Glas zur Regie",
+    "Tasse"
+   ],
+   "beschreibung": "Klein, warm und sehr still. Man hört den eigenen Atem und merkt, dass man ihn sonst nie hört."
+  },
+  {
+   "id": "archiv",
+   "name": "Archiv",
+   "anzeigename": "Archiv",
+   "widthMeters": 14,
+   "rechteck": {
+    "x": 17,
+    "y": 1,
+    "b": 14,
+    "l": 6
+   },
+   "boden": "linoleum",
+   "features": [
+    "Regale bis zur Decke",
+    "Überseekoffer",
+    "Lesetisch"
+   ],
+   "beschreibung": "Einundvierzig Tonnen Papier. Von jedem Blatt liegt hier die Hälfte, die jemandem gefehlt hat."
+  },
+  {
+   "id": "heizungskeller",
+   "name": "Heizungsraum",
+   "anzeigename": "Heizungsraum",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 32,
+    "y": 1,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "stone",
+   "features": [
+    "kalter Ofen",
+    "Notstrom",
+    "leere Kohlenkiste"
+   ],
+   "beschreibung": "Ein Ofen, groß genug für ein ganzes Fernsehhaus. In ihm brennt kein Feuer mehr. Hier wird schon lange nichts mehr verbrannt."
+  },
+  {
+   "id": "studio_eins",
+   "name": "Studio eins",
+   "anzeigename": "Studio eins",
+   "widthMeters": 15,
+   "rechteck": {
+    "x": 1,
+    "y": 8,
+    "b": 15,
+    "l": 7
+   },
+   "boden": "linoleum",
+   "features": [
+    "langer Tisch",
+    "neun Stühle",
+    "Scheinwerfer"
+   ],
+   "beschreibung": "Hier wurde einmal ein ganzes Land zum Fürchten gebracht, immer mittwochs. Jetzt steht hier ein langer Tisch. Neun Stühle, neun Blätter, keine Karten mit Namen."
+  },
+  {
+   "id": "schreibzimmer",
+   "name": "Schreibzimmer",
+   "anzeigename": "Schreibzimmer",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 17,
+    "y": 8,
+    "b": 7,
+    "l": 7
+   },
+   "boden": "planks",
+   "features": [
+    "sieben Schreibmaschinen",
+    "drei Schränke",
+    "Stühle für Stenotypistinnen"
+   ],
+   "beschreibung": "Sieben Tische, sieben Schreibmaschinen, sieben Stühle. Bei sechsen ist die Haube drauf. Man könnte meinen, die Frauen seien nur kurz beim Mittagessen."
+  },
+  {
+   "id": "garderobe_neun",
+   "name": "Garderobe neun",
+   "anzeigename": "Garderobe neun",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 25,
+    "y": 8,
+    "b": 6,
+    "l": 7
+   },
+   "boden": "carpet",
+   "features": [
+    "Spiegel mit Glühbirnen",
+    "neun Tassen",
+    "Kleiderstange"
+   ],
+   "beschreibung": "Ein Spiegel, ein Sofa und eine Neun aus Messing an der Tür. Es hat im ganzen Haus nie eine Garderobe acht gegeben. Niemand hat je gefragt."
+  },
+  {
+   "id": "bergstation",
+   "name": "Bergstation",
+   "anzeigename": "Bergstation",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 1,
+    "y": 16,
+    "b": 11,
+    "l": 8
+   },
+   "boden": "stone",
+   "features": [
+    "Gondel",
+    "Frachtrampe",
+    "Waage"
+   ],
+   "beschreibung": "Kaltes Eisen, Fett und ein Seil, das nach oben kommt und wieder geht. Auf dem Schild steht „Nur Fracht“. Darunter steht, sehr klein: „und Gäste“."
+  },
+  {
+   "id": "foyer_tannenhoehe",
+   "name": "Foyer",
+   "anzeigename": "Foyer",
+   "widthMeters": 18,
+   "rechteck": {
+    "x": 13,
+    "y": 16,
+    "b": 18,
+    "l": 8
+   },
+   "boden": "checker",
+   "features": [
+    "hundert Klappstühle",
+    "Pult mit Mikrofon",
+    "Vitrine"
+   ],
+   "beschreibung": "Hundert Klappstühle für hundert Zeugen. Einer davon klemmt. Es ist immer der, auf den man sich gerade setzen will."
+  },
+  {
+   "id": "terrasse_mast",
+   "name": "Terrasse am Mast",
+   "anzeigename": "Terrasse am Mast",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 32,
+    "y": 8,
+    "b": 7,
+    "l": 16
+   },
+   "boden": "snow",
+   "features": [
+    "roter Mast",
+    "Münzfernrohr",
+    "Blick auf die Stadt"
+   ],
+   "beschreibung": "Schnee, Wind und das rote Licht vom Mast. Unten liegt die ganze Stadt und zählt schon. Drüben am Hang ist ein einzelnes Fenster hell."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "regie_tuer",
+   "name": "Tür zur Regie",
+   "von": "regie",
+   "nach": "studio_eins",
+   "kacheln": [
+    [
+     4,
+     7
+    ]
+   ],
+   "art": "schmale Tür mit Glasfenster",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "kabinen_tuer",
+   "name": "Tür zur Sprecherkabine",
+   "von": "regie",
+   "nach": "sprecherkabine",
+   "kacheln": [
+    [
+     9,
+     4
+    ]
+   ],
+   "art": "gepolsterte Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "archiv_tuer",
+   "name": "Tür zum Archiv",
+   "von": "sprecherkabine",
+   "nach": "archiv",
+   "kacheln": [
+    [
+     16,
+     4
+    ]
+   ],
+   "art": "graue Metalltür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "heizungs_tuer",
+   "name": "Tür zum Heizungsraum",
+   "von": "archiv",
+   "nach": "heizungskeller",
+   "kacheln": [
+    [
+     31,
+     4
+    ]
+   ],
+   "art": "eiserne Tür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "schreib_tuer",
+   "name": "Tür zum Schreibzimmer",
+   "von": "archiv",
+   "nach": "schreibzimmer",
+   "kacheln": [
+    [
+     20,
+     7
+    ]
+   ],
+   "art": "Tür mit Milchglas",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "mast_tuer",
+   "name": "Tür zum Mast",
+   "von": "heizungskeller",
+   "nach": "terrasse_mast",
+   "kacheln": [
+    [
+     35,
+     7
+    ]
+   ],
+   "art": "Stahltür mit Riegel",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "studio_tuer",
+   "name": "Tür zu Studio eins",
+   "von": "studio_eins",
+   "nach": "foyer_tannenhoehe",
+   "kacheln": [
+    [
+     14,
+     15
+    ]
+   ],
+   "art": "schwere Tür unter dem Rotlicht",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "schreib_tuer_unten",
+   "name": "Tür „Bitte leise“",
+   "von": "schreibzimmer",
+   "nach": "foyer_tannenhoehe",
+   "kacheln": [
+    [
+     20,
+     15
+    ]
+   ],
+   "art": "Tür mit Schild",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "neun_tuer",
+   "name": "Tür mit der Neun",
+   "von": "garderobe_neun",
+   "nach": "foyer_tannenhoehe",
+   "kacheln": [
+    [
+     27,
+     15
+    ]
+   ],
+   "art": "Tür mit einer Neun aus Messing",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "stations_tuer",
+   "name": "Tür zur Bergstation",
+   "von": "bergstation",
+   "nach": "foyer_tannenhoehe",
+   "kacheln": [
+    [
+     12,
+     19
+    ]
+   ],
+   "art": "Schiebetür aus Blech",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "terrassen_tuer",
+   "name": "Tür zur Terrasse",
+   "von": "foyer_tannenhoehe",
+   "nach": "terrasse_mast",
+   "kacheln": [
+    [
+     31,
+     19
+    ]
+   ],
+   "art": "breite Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "tonbandmaschine",
+   "name": "Tonbandmaschine",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "monitor_studio",
+   "name": "Bildschirm zum Studio",
+   "typ": "tv",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "monitor_aus",
+   "name": "Bildschirm ohne Bild",
+   "typ": "tv",
+   "x": 5,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "baender_regie",
+   "name": "Regal mit Tonbändern",
+   "typ": "bookshelf",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "uhr_regie",
+   "name": "Studiouhr, fünf Sekunden nach",
+   "typ": "clock",
+   "x": 7,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regiepult_links",
+   "name": "Regiepult",
+   "typ": "desk",
+   "x": 3,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "regiepult_rechts",
+   "name": "Regiepult mit der Stoppuhr",
+   "typ": "desk",
+   "x": 4,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "regiestuhl",
+   "name": "Drehstuhl",
+   "typ": "chair",
+   "x": 3,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "vermittlung_sechs",
+   "name": "Vermittlung mit sechs Leitungen",
+   "typ": "counter",
+   "x": 6,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_leitungen",
+   "name": "Stuhl an den Leitungen",
+   "typ": "chair",
+   "x": 6,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "regielampe",
+   "name": "Lampe in der Regie",
+   "typ": "lamp",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "mikrofonpult",
+   "name": "Pult mit dem Mikrofon",
+   "typ": "desk",
+   "x": 12,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "marcys_stuhl",
+   "name": "Marcys Stuhl",
+   "typ": "chair",
+   "x": 12,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kommode_kabine",
+   "name": "Kommode mit dem Radio",
+   "typ": "cabinet",
+   "x": 10,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "tassentisch",
+   "name": "Tischchen mit einer Tasse",
+   "typ": "table",
+   "x": 13,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "kabinenlampe",
+   "name": "Lampe in der Kabine",
+   "typ": "lamp",
+   "x": 14,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "briefkorb",
+   "name": "Korb mit Hörerpost",
+   "typ": "crate",
+   "x": 12,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "teppich_kabine",
+   "name": "Teppich",
+   "typ": "rug",
+   "x": 12,
+   "y": 5,
+   "blockiert": false
+  },
+  {
+   "id": "regal_briefe",
+   "name": "Regal mit halben Briefen",
+   "typ": "bookshelf",
+   "x": 17,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_briefe_zwei",
+   "name": "Regal mit halben Liebesbriefen",
+   "typ": "bookshelf",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_zeugnisse",
+   "name": "Regal mit halben Zeugnissen",
+   "typ": "bookshelf",
+   "x": 19,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_urteile",
+   "name": "Regal mit halben Urteilen",
+   "typ": "bookshelf",
+   "x": 20,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_rezepte",
+   "name": "Regal mit halben Rezepten",
+   "typ": "bookshelf",
+   "x": 21,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_testamente",
+   "name": "Regal mit halben Testamenten",
+   "typ": "bookshelf",
+   "x": 22,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_telegramme",
+   "name": "Regal mit halben Telegrammen",
+   "typ": "bookshelf",
+   "x": 23,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_zettel",
+   "name": "Regal mit halben Einkaufszetteln",
+   "typ": "bookshelf",
+   "x": 24,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_ausreden",
+   "name": "Regal mit halben Entschuldigungen",
+   "typ": "bookshelf",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "regal_leer",
+   "name": "Leeres Regal",
+   "typ": "bookshelf",
+   "x": 26,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "insel_1",
+   "name": "Regal aus Cranes Zeit",
+   "typ": "bookshelf",
+   "x": 22,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "insel_2",
+   "name": "Regal aus Gretas Zeit",
+   "typ": "bookshelf",
+   "x": 23,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "insel_3",
+   "name": "Regal aus Heddas Zeit",
+   "typ": "bookshelf",
+   "x": 24,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "ueberseekoffer_greta",
+   "name": "Greta Lindqvists Überseekoffer",
+   "typ": "luggage",
+   "x": 28,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "lesetisch_archiv",
+   "name": "Lesetisch",
+   "typ": "table",
+   "x": 26,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "lesestuhl",
+   "name": "Stuhl am Lesetisch",
+   "typ": "chair",
+   "x": 26,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "leselampe_archiv",
+   "name": "Leselampe",
+   "typ": "lamp",
+   "x": 27,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "buendel_1",
+   "name": "Bündel Altpapier",
+   "typ": "crate",
+   "x": 18,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "buendel_2",
+   "name": "Bündel Altpapier, verschnürt",
+   "typ": "crate",
+   "x": 19,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "buendel_3",
+   "name": "Bündel Altpapier von heute",
+   "typ": "crate",
+   "x": 20,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "scherenbrett",
+   "name": "Vitrine mit alten Scheren",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kalter_ofen",
+   "name": "Großer kalter Ofen",
+   "typ": "party_kamin",
+   "x": 34,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "sicherungskasten_notstrom",
+   "name": "Schrank mit dem Notstrom",
+   "typ": "cabinet",
+   "x": 36,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "stromaggregat",
+   "name": "Stromaggregat",
+   "typ": "crate",
+   "x": 37,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kohlenkiste",
+   "name": "Leere Kohlenkiste",
+   "typ": "crate",
+   "x": 32,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "werkbank_heizung",
+   "name": "Werkbank",
+   "typ": "table",
+   "x": 34,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "eimer_asche",
+   "name": "Eimer mit kalter Asche",
+   "typ": "barrel",
+   "x": 32,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "notlicht",
+   "name": "Notlicht",
+   "typ": "lamp",
+   "x": 32,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_1",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 4,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_2",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 5,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_3",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 6,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_4",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 7,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_5",
+   "name": "Langer Tisch mit der Glocke",
+   "typ": "party_tafel",
+   "x": 8,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_6",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 9,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_7",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 10,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_8",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 11,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tafel_9",
+   "name": "Langer Tisch mit neun Blättern",
+   "typ": "party_tafel",
+   "x": 12,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_eins",
+   "name": "Stuhl eins",
+   "typ": "chair",
+   "x": 3,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_zwei",
+   "name": "Stuhl zwei",
+   "typ": "chair",
+   "x": 5,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_drei",
+   "name": "Stuhl drei",
+   "typ": "chair",
+   "x": 7,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_vier",
+   "name": "Stuhl vier",
+   "typ": "chair",
+   "x": 9,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_fuenf",
+   "name": "Stuhl fünf",
+   "typ": "chair",
+   "x": 11,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_neun",
+   "name": "Stuhl neun",
+   "typ": "chair",
+   "x": 6,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_acht",
+   "name": "Stuhl acht",
+   "typ": "chair",
+   "x": 8,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_sieben",
+   "name": "Stuhl sieben",
+   "typ": "chair",
+   "x": 10,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "stuhl_sechs",
+   "name": "Stuhl sechs",
+   "typ": "chair",
+   "x": 12,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "kamin_pappe",
+   "name": "Kamin aus Pappe",
+   "typ": "fireplace",
+   "x": 8,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "ohrensessel_dover",
+   "name": "Ohrensessel aus Dover",
+   "typ": "armchair",
+   "x": 10,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "kamera_1",
+   "name": "Kamera 1",
+   "typ": "tv",
+   "x": 2,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "kamera_2",
+   "name": "Kamera 2",
+   "typ": "tv",
+   "x": 14,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "scheinwerfer_1",
+   "name": "Scheinwerfer",
+   "typ": "lamp",
+   "x": 1,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "scheinwerfer_2",
+   "name": "Scheinwerfer ohne Glühlampe",
+   "typ": "lamp",
+   "x": 12,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "geraeuschetisch",
+   "name": "Geräuschetisch",
+   "typ": "counter",
+   "x": 6,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "kabeltrommel",
+   "name": "Kabeltrommel",
+   "typ": "crate",
+   "x": 14,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "klavier",
+   "name": "Klavier aus Dover",
+   "typ": "piano",
+   "x": 1,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "pinnwand_studio",
+   "name": "Pinnwand mit schwarzen Bildern",
+   "typ": "cabinet",
+   "x": 1,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "schrank_eins",
+   "name": "Schrank eins",
+   "typ": "wardrobe",
+   "x": 17,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "schrank_zwei",
+   "name": "Schrank zwei",
+   "typ": "wardrobe",
+   "x": 18,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "schrank_drei",
+   "name": "Schrank drei",
+   "typ": "wardrobe",
+   "x": 22,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "maschine_eins",
+   "name": "Tisch mit Schreibmaschine eins",
+   "typ": "desk",
+   "x": 17,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "maschine_zwei",
+   "name": "Tisch mit Schreibmaschine zwei",
+   "typ": "desk",
+   "x": 19,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "maschine_drei",
+   "name": "Tisch mit Schreibmaschine drei",
+   "typ": "desk",
+   "x": 21,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "maschine_vier",
+   "name": "Tisch mit Schreibmaschine vier",
+   "typ": "desk",
+   "x": 17,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "maschine_fuenf",
+   "name": "Tisch mit Schreibmaschine fünf",
+   "typ": "desk",
+   "x": 23,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "maschine_sechs",
+   "name": "Tisch mit Schreibmaschine sechs",
+   "typ": "desk",
+   "x": 19,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "maschine_sieben",
+   "name": "Tisch mit Schreibmaschine sieben",
+   "typ": "desk",
+   "x": 23,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenstuhl_eins",
+   "name": "Stenostuhl",
+   "typ": "chair",
+   "x": 17,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenstuhl_zwei",
+   "name": "Stenostuhl",
+   "typ": "chair",
+   "x": 19,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenstuhl_drei",
+   "name": "Stenostuhl",
+   "typ": "chair",
+   "x": 21,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenstuhl_vier",
+   "name": "Stenostuhl",
+   "typ": "chair",
+   "x": 17,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenstuhl_fuenf",
+   "name": "Stenostuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenstuhl_sechs",
+   "name": "Stenostuhl",
+   "typ": "chair",
+   "x": 19,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "maschinenstuhl_sieben",
+   "name": "Stenostuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "schminktisch_neun",
+   "name": "Schminktisch mit Glühbirnen",
+   "typ": "desk",
+   "x": 26,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "frisierstuhl_neun",
+   "name": "Frisierstuhl",
+   "typ": "armchair",
+   "x": 26,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "kleiderstange_neun",
+   "name": "Kleiderstange mit neun Mänteln",
+   "typ": "wardrobe",
+   "x": 28,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "tassen_neun",
+   "name": "Bord mit neun Tassen",
+   "typ": "counter",
+   "x": 29,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "sofa_neun",
+   "name": "Grünes Sofa",
+   "typ": "sofa",
+   "x": 25,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "standspiegel_neun",
+   "name": "Standspiegel",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "lampe_neun",
+   "name": "Stehlampe",
+   "typ": "lamp",
+   "x": 25,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "farn_neun",
+   "name": "Farn aus Papier",
+   "typ": "plant",
+   "x": 30,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "seilrad",
+   "name": "Seilrad",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "gondel",
+   "name": "Gondel aus Blech",
+   "typ": "crate",
+   "x": 4,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hebelbank_seilbahn",
+   "name": "Hebelbank der Seilbahn",
+   "typ": "counter",
+   "x": 6,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "frachtscheine",
+   "name": "Schaukasten mit Frachtscheinen",
+   "typ": "cabinet",
+   "x": 8,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "stationsuhr",
+   "name": "Stationsuhr, fünf Sekunden nach",
+   "typ": "clock",
+   "x": 10,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "rollenbahn_1",
+   "name": "Rollenbahn",
+   "typ": "crate",
+   "x": 5,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "rollenbahn_2",
+   "name": "Rollenbahn",
+   "typ": "crate",
+   "x": 6,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "rollenbahn_3",
+   "name": "Rollenbahn mit einer Kiste",
+   "typ": "crate",
+   "x": 7,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "frachtwaage",
+   "name": "Große Waage",
+   "typ": "table",
+   "x": 9,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "frachtkiste_1",
+   "name": "Kiste nach unten",
+   "typ": "crate",
+   "x": 1,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "frachtkiste_2",
+   "name": "Kiste mit der Aufschrift „Zeugen“",
+   "typ": "crate",
+   "x": 1,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "deckentruhe",
+   "name": "Truhe mit Decken",
+   "typ": "party_truhe",
+   "x": 3,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "stationslampe",
+   "name": "Lampe in der Bergstation",
+   "typ": "lamp",
+   "x": 1,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "stationsbank",
+   "name": "Bank für Fracht",
+   "typ": "party_bank",
+   "x": 6,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "teetisch_station",
+   "name": "Tischchen mit einer Thermoskanne",
+   "typ": "table",
+   "x": 7,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "schneeschaufeln",
+   "name": "Ständer mit Geräten für den Schnee",
+   "typ": "cabinet",
+   "x": 10,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_1",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 15,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_2",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 16,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_3",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 17,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_4",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 18,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_5",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 21,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_6",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_7",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_8",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 24,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_9",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 25,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_10",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 15,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_11",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 16,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_12",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 17,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_13",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 18,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_14",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 21,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_15",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_16",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_17",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 24,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_18",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 25,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_19",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 15,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_20",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 16,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_21",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 17,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_22",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 18,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_23",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 21,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_24",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 22,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_25",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_26",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 24,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "klappstuhl_27",
+   "name": "Klappstuhl",
+   "typ": "chair",
+   "x": 25,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "stapel_1",
+   "name": "Gestapelte Stühle",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "stapel_2",
+   "name": "Gestapelte Stühle",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "stapel_3",
+   "name": "Gestapelte Stühle",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "stapel_4",
+   "name": "Gestapelte Stühle, einer klemmt",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "foyerpult",
+   "name": "Pult mit dem Mikrofon für alle",
+   "typ": "desk",
+   "x": 22,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "empfang_foyer",
+   "name": "Empfang",
+   "typ": "counter",
+   "x": 17,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "empfang_foyer_zwei",
+   "name": "Empfang mit der Gästeliste",
+   "typ": "counter",
+   "x": 18,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "vitrine_foyer",
+   "name": "Vitrine mit alten Eintrittskarten",
+   "typ": "cabinet",
+   "x": 23,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "foyeruhr",
+   "name": "Foyeruhr, fünf Sekunden nach",
+   "typ": "clock",
+   "x": 25,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "fernseher_foyer",
+   "name": "Großes altes Fernsehgerät",
+   "typ": "tv",
+   "x": 24,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "mantelstange",
+   "name": "Kleiderstange mit hundert Bügeln",
+   "typ": "wardrobe",
+   "x": 29,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "gummibaum_foyer",
+   "name": "Gummibaum",
+   "typ": "plant",
+   "x": 13,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "gummibaum_foyer_zwei",
+   "name": "Zweiter Gummibaum",
+   "typ": "plant",
+   "x": 13,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "foyerlampe",
+   "name": "Messinglampe",
+   "typ": "lamp",
+   "x": 19,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "kuchen_foyer",
+   "name": "Tisch mit Kuchen",
+   "typ": "table",
+   "x": 15,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "kannen_foyer",
+   "name": "Tischchen mit großen Kannen",
+   "typ": "table",
+   "x": 16,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "mastkasten",
+   "name": "Sicherungskasten am Mast",
+   "typ": "cabinet",
+   "x": 33,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "kamera_1_muenzfernrohr",
+   "name": "Münzfernrohr",
+   "typ": "tv",
+   "x": 36,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "mastbank",
+   "name": "Bank mit Blick auf die Stadt",
+   "typ": "party_bank",
+   "x": 36,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_mast",
+   "name": "Laterne am Mast",
+   "typ": "party_laterne",
+   "x": 37,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_glastuer",
+   "name": "Laterne an der Glastür",
+   "typ": "party_laterne",
+   "x": 32,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "wegweiser_mast",
+   "name": "Wegweiser nach Hause",
+   "typ": "party_laterne",
+   "x": 33,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "feuerwerk",
+   "name": "Kiste mit Feuerwerk",
+   "typ": "crate",
+   "x": 33,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "streukiste_mast",
+   "name": "Kiste mit Streusand",
+   "typ": "crate",
+   "x": 32,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "tanne_mast",
+   "name": "Verschneite Tanne",
+   "typ": "tree",
+   "x": 38,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "tanne_mast_zwei",
+   "name": "Kleine Tanne",
+   "typ": "tree",
+   "x": 32,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_mast",
+   "name": "Verschneite Hecke",
+   "typ": "bush",
+   "x": 36,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_mast_zwei",
+   "name": "Verschneite Hecke",
+   "typ": "bush",
+   "x": 37,
+   "y": 23,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_regiepult",
+   "raum": "regie",
+   "x": 3.5,
+   "y": 5.5,
+   "name": "am Regiepult"
+  },
+  {
+   "id": "an_den_leitungen",
+   "raum": "regie",
+   "x": 6.5,
+   "y": 5.5,
+   "name": "an den Leitungen"
+  },
+  {
+   "id": "an_den_baendern",
+   "raum": "regie",
+   "x": 5.5,
+   "y": 2.5,
+   "name": "an den Tonbändern"
+  },
+  {
+   "id": "an_der_tonbandmaschine",
+   "raum": "regie",
+   "x": 1.5,
+   "y": 2.5,
+   "name": "an der Tonbandmaschine"
+  },
+  {
+   "id": "am_glas",
+   "raum": "regie",
+   "x": 8.5,
+   "y": 2.5,
+   "name": "am Glas zur Kabine"
+  },
+  {
+   "id": "regiemitte",
+   "raum": "regie",
+   "x": 4.5,
+   "y": 5.5,
+   "name": "in der Regie"
+  },
+  {
+   "id": "am_mikrofon",
+   "raum": "sprecherkabine",
+   "x": 12.5,
+   "y": 5.5,
+   "name": "am Mikrofon"
+  },
+  {
+   "id": "hinter_dem_mikrofon",
+   "raum": "sprecherkabine",
+   "x": 13.5,
+   "y": 4.5,
+   "name": "neben Marcys Stuhl"
+  },
+  {
+   "id": "am_glas_innen",
+   "raum": "sprecherkabine",
+   "x": 10.5,
+   "y": 3.5,
+   "name": "hinter dem Glas"
+  },
+  {
+   "id": "an_der_hoererpost",
+   "raum": "sprecherkabine",
+   "x": 12.5,
+   "y": 2.5,
+   "name": "an der Hörerpost"
+  },
+  {
+   "id": "vor_den_regalen",
+   "raum": "archiv",
+   "x": 20.5,
+   "y": 2.5,
+   "name": "vor den Regalen"
+  },
+  {
+   "id": "am_ende_der_regale",
+   "raum": "archiv",
+   "x": 26.5,
+   "y": 2.5,
+   "name": "am leeren Regal"
+  },
+  {
+   "id": "am_koffer",
+   "raum": "archiv",
+   "x": 28.5,
+   "y": 4.5,
+   "name": "am Überseekoffer"
+  },
+  {
+   "id": "am_lesetisch_archiv",
+   "raum": "archiv",
+   "x": 25.5,
+   "y": 4.5,
+   "name": "am Lesetisch"
+  },
+  {
+   "id": "an_den_buendeln",
+   "raum": "archiv",
+   "x": 18.5,
+   "y": 4.5,
+   "name": "an den Papierbündeln"
+  },
+  {
+   "id": "an_den_scheren",
+   "raum": "archiv",
+   "x": 28.5,
+   "y": 2.5,
+   "name": "an der Vitrine mit den Scheren"
+  },
+  {
+   "id": "archivmitte",
+   "raum": "archiv",
+   "x": 23.5,
+   "y": 4.5,
+   "name": "zwischen den Regalen"
+  },
+  {
+   "id": "am_ofen",
+   "raum": "heizungskeller",
+   "x": 34.5,
+   "y": 2.5,
+   "name": "am kalten Ofen"
+  },
+  {
+   "id": "am_notstrom",
+   "raum": "heizungskeller",
+   "x": 36.5,
+   "y": 2.5,
+   "name": "am Notstrom"
+  },
+  {
+   "id": "an_der_werkbank_heizung",
+   "raum": "heizungskeller",
+   "x": 34.5,
+   "y": 4.5,
+   "name": "an der Werkbank"
+  },
+  {
+   "id": "heizungsmitte",
+   "raum": "heizungskeller",
+   "x": 35.5,
+   "y": 5.5,
+   "name": "im Heizungsraum"
+  },
+  {
+   "id": "am_tischende",
+   "raum": "studio_eins",
+   "x": 2.5,
+   "y": 11.5,
+   "name": "am Kopf des Tisches"
+  },
+  {
+   "id": "am_langen_tisch",
+   "raum": "studio_eins",
+   "x": 8.5,
+   "y": 10.5,
+   "name": "am langen Tisch"
+  },
+  {
+   "id": "hinter_stuhl_neun",
+   "raum": "studio_eins",
+   "x": 6.5,
+   "y": 13.5,
+   "name": "hinter Stuhl neun"
+  },
+  {
+   "id": "hinter_stuhl_sechs",
+   "raum": "studio_eins",
+   "x": 12.5,
+   "y": 13.5,
+   "name": "hinter Stuhl sechs"
+  },
+  {
+   "id": "hinter_stuhl_sieben",
+   "raum": "studio_eins",
+   "x": 10.5,
+   "y": 13.5,
+   "name": "hinter Stuhl sieben"
+  },
+  {
+   "id": "hinter_stuhl_acht",
+   "raum": "studio_eins",
+   "x": 8.5,
+   "y": 13.5,
+   "name": "hinter Stuhl acht"
+  },
+  {
+   "id": "hinter_stuhl_zwei",
+   "raum": "studio_eins",
+   "x": 5.5,
+   "y": 9.5,
+   "name": "hinter Stuhl zwei"
+  },
+  {
+   "id": "hinter_stuhl_drei",
+   "raum": "studio_eins",
+   "x": 7.5,
+   "y": 9.5,
+   "name": "hinter Stuhl drei"
+  },
+  {
+   "id": "hinter_stuhl_vier",
+   "raum": "studio_eins",
+   "x": 9.5,
+   "y": 9.5,
+   "name": "hinter Stuhl vier"
+  },
+  {
+   "id": "hinter_stuhl_fuenf",
+   "raum": "studio_eins",
+   "x": 11.5,
+   "y": 9.5,
+   "name": "hinter Stuhl fünf"
+  },
+  {
+   "id": "am_pappkamin",
+   "raum": "studio_eins",
+   "x": 8.5,
+   "y": 9.5,
+   "name": "am Kamin aus Pappe"
+  },
+  {
+   "id": "an_den_schwarzen_bildern",
+   "raum": "studio_eins",
+   "x": 1.5,
+   "y": 12.5,
+   "name": "an den schwarzen Bildern"
+  },
+  {
+   "id": "studiotuer",
+   "raum": "studio_eins",
+   "x": 14.5,
+   "y": 14.5,
+   "name": "an der Studiotür"
+  },
+  {
+   "id": "am_klavier_studio",
+   "raum": "studio_eins",
+   "x": 2.5,
+   "y": 8.5,
+   "name": "am Klavier"
+  },
+  {
+   "id": "an_maschine_fuenf",
+   "raum": "schreibzimmer",
+   "x": 22.5,
+   "y": 11.5,
+   "name": "an Maschine fünf"
+  },
+  {
+   "id": "an_maschine_drei",
+   "raum": "schreibzimmer",
+   "x": 20.5,
+   "y": 10.5,
+   "name": "an Maschine drei"
+  },
+  {
+   "id": "an_maschine_sechs",
+   "raum": "schreibzimmer",
+   "x": 20.5,
+   "y": 13.5,
+   "name": "an Maschine sechs"
+  },
+  {
+   "id": "an_schrank_drei",
+   "raum": "schreibzimmer",
+   "x": 22.5,
+   "y": 9.5,
+   "name": "an Schrank drei"
+  },
+  {
+   "id": "an_schrank_eins",
+   "raum": "schreibzimmer",
+   "x": 17.5,
+   "y": 9.5,
+   "name": "an Schrank eins"
+  },
+  {
+   "id": "schreibmitte",
+   "raum": "schreibzimmer",
+   "x": 20.5,
+   "y": 12.5,
+   "name": "zwischen den Schreibmaschinen"
+  },
+  {
+   "id": "am_spiegel_neun",
+   "raum": "garderobe_neun",
+   "x": 27.5,
+   "y": 9.5,
+   "name": "am Spiegel"
+  },
+  {
+   "id": "an_den_neun_tassen",
+   "raum": "garderobe_neun",
+   "x": 29.5,
+   "y": 9.5,
+   "name": "an den neun Tassen"
+  },
+  {
+   "id": "am_sofa_neun",
+   "raum": "garderobe_neun",
+   "x": 26.5,
+   "y": 12.5,
+   "name": "am grünen Sofa"
+  },
+  {
+   "id": "garderobenmitte_neun",
+   "raum": "garderobe_neun",
+   "x": 28.5,
+   "y": 11.5,
+   "name": "in Garderobe neun"
+  },
+  {
+   "id": "an_der_gondel",
+   "raum": "bergstation",
+   "x": 4.5,
+   "y": 18.5,
+   "name": "an der Gondel"
+  },
+  {
+   "id": "an_der_hebelbank",
+   "raum": "bergstation",
+   "x": 6.5,
+   "y": 17.5,
+   "name": "an der Hebelbank"
+  },
+  {
+   "id": "an_der_waage",
+   "raum": "bergstation",
+   "x": 9.5,
+   "y": 20.5,
+   "name": "an der Waage"
+  },
+  {
+   "id": "an_den_frachtscheinen",
+   "raum": "bergstation",
+   "x": 8.5,
+   "y": 17.5,
+   "name": "an den Frachtscheinen"
+  },
+  {
+   "id": "auf_der_rampe",
+   "raum": "bergstation",
+   "x": 5.5,
+   "y": 20.5,
+   "name": "auf der Frachtrampe"
+  },
+  {
+   "id": "an_der_deckentruhe",
+   "raum": "bergstation",
+   "x": 3.5,
+   "y": 20.5,
+   "name": "an der Truhe mit den Decken"
+  },
+  {
+   "id": "an_der_stationsbank",
+   "raum": "bergstation",
+   "x": 5.5,
+   "y": 21.5,
+   "name": "an der Bank"
+  },
+  {
+   "id": "stationsmitte",
+   "raum": "bergstation",
+   "x": 10.5,
+   "y": 18.5,
+   "name": "in der Bergstation"
+  },
+  {
+   "id": "am_foyerpult",
+   "raum": "foyer_tannenhoehe",
+   "x": 22.5,
+   "y": 18.5,
+   "name": "am Rednerpult"
+  },
+  {
+   "id": "hinter_dem_foyerpult",
+   "raum": "foyer_tannenhoehe",
+   "x": 22.5,
+   "y": 16.5,
+   "name": "hinter dem Rednerpult"
+  },
+  {
+   "id": "am_empfang_foyer",
+   "raum": "foyer_tannenhoehe",
+   "x": 18.5,
+   "y": 17.5,
+   "name": "am Empfang"
+  },
+  {
+   "id": "am_kuchen_foyer",
+   "raum": "foyer_tannenhoehe",
+   "x": 15.5,
+   "y": 18.5,
+   "name": "am Kuchen"
+  },
+  {
+   "id": "im_gang",
+   "raum": "foyer_tannenhoehe",
+   "x": 19.5,
+   "y": 20.5,
+   "name": "im Mittelgang"
+  },
+  {
+   "id": "in_reihe_eins",
+   "raum": "foyer_tannenhoehe",
+   "x": 23.5,
+   "y": 20.5,
+   "name": "hinter der ersten Reihe"
+  },
+  {
+   "id": "in_reihe_zwei_foyer",
+   "raum": "foyer_tannenhoehe",
+   "x": 16.5,
+   "y": 20.5,
+   "name": "vor der zweiten Reihe"
+  },
+  {
+   "id": "ganz_hinten",
+   "raum": "foyer_tannenhoehe",
+   "x": 21.5,
+   "y": 22.5,
+   "name": "ganz hinten"
+  },
+  {
+   "id": "an_den_stapeln",
+   "raum": "foyer_tannenhoehe",
+   "x": 27.5,
+   "y": 21.5,
+   "name": "an den gestapelten Stühlen"
+  },
+  {
+   "id": "an_der_foyeruhr",
+   "raum": "foyer_tannenhoehe",
+   "x": 25.5,
+   "y": 17.5,
+   "name": "an der Foyeruhr"
+  },
+  {
+   "id": "an_den_buegeln",
+   "raum": "foyer_tannenhoehe",
+   "x": 28.5,
+   "y": 17.5,
+   "name": "an der Kleiderstange"
+  },
+  {
+   "id": "foyermitte_oben",
+   "raum": "foyer_tannenhoehe",
+   "x": 27.5,
+   "y": 19.5,
+   "name": "im Foyer"
+  },
+  {
+   "id": "an_der_vitrine_foyer",
+   "raum": "foyer_tannenhoehe",
+   "x": 23.5,
+   "y": 17.5,
+   "name": "an der Vitrine"
+  },
+  {
+   "id": "vor_dem_gummibaum",
+   "raum": "foyer_tannenhoehe",
+   "x": 13.5,
+   "y": 21.5,
+   "name": "am zweiten Gummibaum"
+  },
+  {
+   "id": "hinten_links",
+   "raum": "foyer_tannenhoehe",
+   "x": 17.5,
+   "y": 22.5,
+   "name": "hinter der letzten Reihe"
+  },
+  {
+   "id": "an_der_terrassentuer",
+   "raum": "foyer_tannenhoehe",
+   "x": 30.5,
+   "y": 19.5,
+   "name": "an der Glastür zur Terrasse"
+  },
+  {
+   "id": "unter_dem_mast",
+   "raum": "terrasse_mast",
+   "x": 34.5,
+   "y": 9.5,
+   "name": "unter dem Mast"
+  },
+  {
+   "id": "am_mastkasten",
+   "raum": "terrasse_mast",
+   "x": 33.5,
+   "y": 9.5,
+   "name": "am Sicherungskasten"
+  },
+  {
+   "id": "am_muenzfernrohr",
+   "raum": "terrasse_mast",
+   "x": 36.5,
+   "y": 17.5,
+   "name": "am Münzfernrohr"
+  },
+  {
+   "id": "an_der_mastbank",
+   "raum": "terrasse_mast",
+   "x": 36.5,
+   "y": 14.5,
+   "name": "an der Bank mit Aussicht"
+  },
+  {
+   "id": "am_feuerwerk",
+   "raum": "terrasse_mast",
+   "x": 34.5,
+   "y": 13.5,
+   "name": "an der Kiste mit dem Feuerwerk"
+  },
+  {
+   "id": "vor_der_glastuer",
+   "raum": "terrasse_mast",
+   "x": 32.5,
+   "y": 19.5,
+   "name": "vor der Glastür"
+  },
+  {
+   "id": "am_gelaender",
+   "raum": "terrasse_mast",
+   "x": 38.5,
+   "y": 15.5,
+   "name": "am Rand der Terrasse"
+  },
+  {
+   "id": "terrassenmitte_mast",
+   "raum": "terrasse_mast",
+   "x": 34.5,
+   "y": 16.5,
+   "name": "mitten auf der Terrasse"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_silvester",
+   "art": "elektrisch",
+   "name": "Lampen im Fernsehhaus",
+   "raeume": [
+    "regie",
+    "sprecherkabine",
+    "archiv",
+    "heizungskeller",
+    "studio_eins",
+    "schreibzimmer",
+    "garderobe_neun",
+    "bergstation",
+    "foyer_tannenhoehe",
+    "terrasse_mast"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "regie",
+    "studio_eins"
+   ],
+   [
+    "regie",
+    "sprecherkabine"
+   ],
+   [
+    "sprecherkabine",
+    "archiv"
+   ],
+   [
+    "archiv",
+    "heizungskeller"
+   ],
+   [
+    "archiv",
+    "schreibzimmer"
+   ],
+   [
+    "heizungskeller",
+    "terrasse_mast"
+   ],
+   [
+    "studio_eins",
+    "foyer_tannenhoehe"
+   ],
+   [
+    "schreibzimmer",
+    "foyer_tannenhoehe"
+   ],
+   [
+    "garderobe_neun",
+    "foyer_tannenhoehe"
+   ],
+   [
+    "bergstation",
+    "foyer_tannenhoehe"
+   ],
+   [
+    "foyer_tannenhoehe",
+    "terrasse_mast"
+   ]
+  ],
+  "geschlossen": []
+ }
+}
