@@ -8,6 +8,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import 'app/app.dart';
 import 'app/app_state.dart';
+import 'app/bildtakt.dart';
 import 'app/protokoll.dart' if (dart.library.js_interop) 'app/protokoll_web.dart';
 import 'app/rechner.dart';
 import 'app/router.dart';
@@ -22,11 +23,12 @@ import 'geraet/stimmlager.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
 import 'stil/kino.dart' show Kulissenbild;
+import 'stil/schonung.dart';
 import 'ui/haptics.dart';
 import 'ui/widgets/fehlerblatt.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  Bildtakt.starten();
   Protokoll.starten();
   if (kReleaseMode) ErrorWidget.builder = (_) => const Fehlerblatt();
   Haptics.install();
@@ -75,7 +77,8 @@ Future<void> main() async {
   if (autoplay != null && await app.startAutoplay(autoplay, speed: speed)) initial = Routes.game;
   // Am Rechner beginnt das Spiel mit dem Titelbild, am Handy und im Browser gleich in der Detektei.
   if (initial == Routes.start && Rechner.aktiv) initial = Routes.titel;
-  Kulissenbild.fahrt = true;
+  // Im Browser steht das Bild: Die Fahrt zeichnete dort ohne Pause die ganze Seite neu.
+  Kulissenbild.fahrt = !Schonung.an;
   runApp(KlangUntertitel(child: MordakteApp(app: app, initialLocation: initial)));
 }
 
