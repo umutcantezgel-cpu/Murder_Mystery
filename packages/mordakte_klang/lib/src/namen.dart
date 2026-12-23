@@ -39,6 +39,7 @@ List<String> geraeuschDateien(String name) {
   return n == 1 ? [name] : [for (var i = 1; i <= n; i++) '$name$i'];
 }
 
-/// Akten mit eigener Musik: `musik_<akte>.ogg` und dazu die Spannungsspur
-/// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang.
+/// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
+/// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
+/// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
