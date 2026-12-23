@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
 import 'fuehlbar.dart';
+import 'ferne.dart';
 import 'klang_umgebung.dart';
 import 'quellen.dart';
 
@@ -300,6 +301,7 @@ class Klang {
     _atmoName = wunsch;
     if (alt != null) _ausblenden(alt, const Duration(milliseconds: 1500));
     if (protokoll) debugPrint('KLANG atmosphaere=$wunsch');
+    _fernerWarten();
     if (wunsch == null) return;
     unawaited(_hole(wunsch).then((q) {
       // Inzwischen kann etwas anderes gewünscht sein.
@@ -318,6 +320,29 @@ class Klang {
         s.fadeVolume(h, 0, dauer);
         s.scheduleStop(h, dauer + const Duration(milliseconds: 100));
       });
+
+  final _ferne = FerneLaute();
+  Timer? _fernUhr;
+
+  /// Der nächste Laut aus der Ferne; ohne Atmosphäre keiner.
+  void _fernerWarten([Duration? frist]) {
+    _fernUhr?.cancel();
+    _fernUhr = _atmoName == null ? null : Timer(frist ?? _ferne.pause(), _fernerLaut);
+  }
+
+  /// Spielt ihn, wenn niemand spricht. Sonst wartet er, bis Ruhe ist.
+  void _fernerLaut() {
+    if (_verborgen || _unterStimme < 1 || atmosphaere <= 0) return _fernerWarten(const Duration(seconds: 9));
+    final f = _ferne.naechster(_atmoName);
+    _fernerWarten();
+    if (f == null) return;
+    if (protokoll) debugPrint('KLANG fern=${f.datei}');
+    unawaited(_hole(f.datei).then((q) {
+      if (q == null || !an.value || _unterStimme < 1) return;
+      final haus = FerneLaute.vonDraussen.contains(f.name) ? _imHaus : 1.0;
+      _versuche((s) => s.play(q, volume: (f.laut * atmosphaere * haus).clamp(0.0, 1.0), pan: f.lage));
+    }));
+  }
 
   // --- Klänge mit Ort ----------------------------------------------------------------------
 

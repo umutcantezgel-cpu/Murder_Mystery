@@ -1,7 +1,7 @@
 // Backt Musik und Atmosphären nach assets/klang/musik/ und die Geräusche nach
 // assets/klang/ (Repo-Wurzel) als OGG Vorbis.
 // Aufruf (Repo-Wurzel): dart run packages/mordakte_klang/bin/backen.dart [Name …] [--wav=<Ordner>]
-// Ohne Namen entsteht alles, mit „geraeusche“ alle Geräusche, mit „quellen“ alle Klänge mit Ort. Zum Packen braucht es ffmpeg mit libvorbis;
+// Ohne Namen entsteht alles, mit „geraeusche“ alle Geräusche, mit „quellen“ alle Klänge mit Ort, mit „ferne“ alle fernen Laute. Zum Packen braucht es ffmpeg mit libvorbis;
 // --wav legt stattdessen unverpackte WAV-Dateien zum Prüfen ab.
 import 'dart:io';
 
@@ -54,6 +54,12 @@ Future<void> main(List<String> args) async {
   for (final e in klangQuellen.entries) {
     if (namen.isNotEmpty && !namen.contains(e.key) && !namen.contains('quellen')) continue;
     await schreibe(e.key, e.value(), 2, mono: true);
+  }
+  for (final e in fernNamen.entries) {
+    if (namen.isNotEmpty && !namen.contains(e.key) && !namen.contains('ferne')) continue;
+    for (var v = 1; v <= e.value; v++) {
+      await schreibe('fern_${e.key}$v', fernerLaut(e.key, v), 1, mono: true);
+    }
   }
   // Die Geräusche liegen eine Ebene höher, in assets/klang/.
   for (final e in geraeuschNamen.entries) {

@@ -41,6 +41,25 @@ List<String> geraeuschDateien(String name) {
   return n == 1 ? [name] : [for (var i = 1; i <= n; i++) '$name$i'];
 }
 
+/// Laute aus der Ferne und die Zahl ihrer Fassungen, je Datei
+/// `musik/fern_<name><fassung>.ogg`.
+const Map<String, int> fernNamen = {
+  'kauz': 2,
+  'hund': 2,
+  'knarz': 3,
+  'schritte': 2,
+  'tuer': 2,
+  'kette': 1,
+  'laden': 2,
+  'heizung': 2,
+  'auto': 2,
+  'bahn': 1,
+  'pfiff': 2,
+  'weiche': 2,
+  'windspiel': 2,
+  'kamel': 2,
+};
+
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
 /// Fassung für die Gespräche, `musik_<akte>_ruhig.ogg`.
