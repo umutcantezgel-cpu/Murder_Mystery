@@ -150,6 +150,13 @@
    "text": "Während der Mörder vom Sessel fortging, schrie sie neben Poldis Tisch. Das ganze Land kann es bezeugen.",
    "art": "gedanke",
    "bleibt": true
+  },
+  {
+   "id": "sd_anruf",
+   "titel": "Voss am Telefon, Viertel vor sieben",
+   "text": "Auf Heddas Band verkauft er einer Zeitung den Namen des Mörders, für fünfhundert Mark. Über Quast sagt er: „Der erfährt nichts mehr davon.“",
+   "art": "aussage",
+   "bleibt": true
   }
  ],
  "stellen": [
@@ -1252,9 +1259,9 @@
     "titel": "Ein Haus voller Stimmen",
     "auftrag": "Dreh langsam und schreib mit, was jeder sagt.",
     "handgriff": "funk",
-    "von": "1",
-    "bis": "9",
-    "mass": "",
+    "von": 1,
+    "bis": 9,
+    "mass": "dB",
     "sender": [
      {
       "bei": 88,
@@ -1682,6 +1689,9 @@
     "sd_kanaele",
     "sd_zettel_birne",
     "sd_tuer"
+   ],
+   "gibt": [
+    "sd_anruf"
    ],
    "titel": "Zu weit zurückgespult",
    "zu": "am_mischpult"

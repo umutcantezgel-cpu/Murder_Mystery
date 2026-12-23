@@ -387,9 +387,9 @@ Es ist ein merkwürdiges Gefühl. Du kennst jetzt lauter Geheimnisse, und alle L
 Dreh langsam und schreib mit, was jeder sagt.
 = Turn slowly and take down what each of them says.
 $ handgriff: "funk"
-$ von: "1"
-$ bis: "9"
-$ mass: ""
+$ von: 1
+$ bis: 9
+$ mass: "dB"
 +sender thea bei=88 wandert=1.5
 # Fundus
 = Costume store
@@ -831,7 +831,7 @@ Vier Sekunden lang schreit Vera, und genau in diesen vier Sekunden geht jemand v
 Während der Mörder vom Sessel fortging, schrie sie neben Poldis Tisch. Das ganze Land kann es bezeugen.
 = While the murderer was walking away from the chair, she was screaming next to Poldi's table. The whole country can testify to it.
 
-@ereignis e_zeitung wenn=sd_vera_frei,sd_im_schrei,sd_kanaele,sd_zettel_birne,sd_tuer zu=am_mischpult
+@ereignis e_zeitung wenn=sd_vera_frei,sd_im_schrei,sd_kanaele,sd_zettel_birne,sd_tuer gibt=sd_anruf zu=am_mischpult
 # Zu weit zurückgespult
 = Rewound Too Far
 hedda: Einmal noch?
@@ -850,6 +850,12 @@ Klick. Hedda hält das Band an. Sie sieht aus, als hätte sie gerade etwas falle
 = Click. Hedda stops the tape. She looks as if she had just dropped something.
 hedda: Viertel vor sieben. In der Regie. Ich wollte es Ihnen nicht … er hat mir damals das Pult gegeben, verstehen Sie? Als alle anderen gelacht haben.
 = Quarter to seven. In the control room. I didn't want to … he gave me this desk back then, do you understand? When everybody else was laughing.
+
+@fakt sd_anruf aussage bleibt
+# Voss am Telefon, Viertel vor sieben
+= Voss on the phone, quarter to seven
+Auf Heddas Band verkauft er einer Zeitung den Namen des Mörders, für fünfhundert Mark. Über Quast sagt er: „Der erfährt nichts mehr davon.“
+= On Hedda's tape he sells a newspaper the name of the murderer, for five hundred marks. About Quast he says: “He won't be hearing about it.”
 
 // ---------------------------------------------------------------- Kleine Überraschungen
 

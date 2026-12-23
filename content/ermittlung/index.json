@@ -53,6 +53,7 @@
   "sendeschluss_01",
   "sendeschluss_02",
   "sendeschluss_03",
+  "sendeschluss_04",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -644,6 +645,17 @@
    "untertitel": {
     "de": "Eine blinde Dame hat sechs Schritte gehört, die es nicht geben darf. Es soll ein Tonband geben. Und überall in diesem Haus hat jemand etwas zu verstecken, das mit dem Mord nichts zu tun hat.",
     "en": "A blind lady has heard six footsteps that ought not to exist. There is said to be a tape. And everywhere in this building somebody has something to hide that has nothing to do with the murder."
+   },
+   "minuten": 50
+  },
+  "sendeschluss_04": {
+   "titel": {
+    "de": "Sieben leere Bügel",
+    "en": "Seven Empty Hangers"
+   },
+   "untertitel": {
+    "de": "Jeder in diesem Haus hat eine Hälfte von etwas gelesen und die andere dazugedacht. Lenz sammelt Hälften. Und im Fundus fehlt eine Uniform.",
+    "en": "Everybody in this building has read one half of something and made up the other. Lenz collects halves. And a uniform is missing from the costume store."
    },
    "minuten": 50
   },
@@ -1371,6 +1383,18 @@
   "sd_rueckseite": "sendeschluss_03",
   "sd_im_schrei": "sendeschluss_03",
   "sd_vera_frei": "sendeschluss_03",
+  "sd_anruf": "sendeschluss_03",
+  "sd_handschrift": "sendeschluss_04",
+  "sd_entwurf": "sendeschluss_04",
+  "sd_kalender": "sendeschluss_04",
+  "sd_voss_presse": "sendeschluss_04",
+  "sd_voss_frei": "sendeschluss_04",
+  "sd_achter": "sendeschluss_04",
+  "sd_brief_t": "sendeschluss_04",
+  "sd_thea_briefe": "sendeschluss_04",
+  "sd_karl": "sendeschluss_04",
+  "sd_haelften": "sendeschluss_04",
+  "sd_fremder": "sendeschluss_04",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
