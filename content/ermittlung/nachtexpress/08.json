@@ -467,7 +467,7 @@
     }
    ],
    "wenn": [
-    "!raetsel:r_kisten"
+    "!raetsel:r_kisten|!d_waiter"
    ]
   },
   {
@@ -535,7 +535,7 @@
     }
    ],
    "wenn": [
-    "!raetsel:r_kisten"
+    "!raetsel:r_kisten|!d_countess|!m_bild"
    ]
   },
   {
@@ -582,7 +582,7 @@
     }
    ],
    "wenn": [
-    "!raetsel:r_kisten"
+    "!raetsel:r_kisten|!d_student"
    ]
   },
   {
@@ -635,7 +635,7 @@
     }
    ],
    "wenn": [
-    "!ereignis:e_erste_frage"
+    "!ereignis:e_erste_frage|!d_doctor"
    ]
   },
   {
@@ -696,7 +696,7 @@
     }
    ],
    "wenn": [
-    "!raetsel:r_kisten"
+    "!raetsel:r_kisten|!d_conductor"
    ]
   },
   {
@@ -782,7 +782,8 @@
     }
    ],
    "wenn": [
-    "raetsel:r_kisten"
+    "raetsel:r_kisten",
+    "d_waiter"
    ],
    "id": "waiter#2"
   },
@@ -821,7 +822,8 @@
     }
    ],
    "wenn": [
-    "raetsel:r_kisten"
+    "raetsel:r_kisten",
+    "d_student"
    ],
    "id": "student#2"
   },
@@ -900,7 +902,9 @@
     }
    ],
    "wenn": [
-    "raetsel:r_kisten"
+    "raetsel:r_kisten",
+    "d_countess",
+    "m_bild"
    ],
    "id": "countess#2"
   },
@@ -932,7 +936,8 @@
     }
    ],
    "wenn": [
-    "raetsel:r_kisten"
+    "raetsel:r_kisten",
+    "d_conductor"
    ],
    "id": "conductor#2"
   },

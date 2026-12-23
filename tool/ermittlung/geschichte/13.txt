@@ -1293,7 +1293,7 @@ petersen: Vierzig Mark. Ich weiß nicht, warum mir das gerade einfällt. Am näc
 = There is only one accordion in the building. Ask its owner where she got it.
 ? Es liegt in einer Kiste in der Wohnung von Frau Doktor Yilmaz. Sieh hinein.
 = It is in a box in Dr. Yilmaz’s flat. Take a look inside.
-@stelle kiste13 ort=am_akkordeon wenn=m_kiste13,!raetsel:r_kasten13
+@stelle kiste13 ort=am_akkordeon wenn=ereignis:weg13,m_kiste13,!raetsel:r_kasten13
 # Die Kiste mit dem Akkordeon
 = The box with the accordion
 Es sieht dich vorwurfsvoll an. Das tut es immer. Nur hast du bis heute nicht gefragt, was es dir vorwirft.

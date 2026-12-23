@@ -306,7 +306,7 @@ Mit einem Rest roter Schleife. Der Adventskranz der Konditorei. Er flog am viert
 Jeder Brief steckt in einer gewachsten Tüte, zugemacht mit einem Gummiband. Auf der Tüte steht: „Konditorei Mandel. Guten Morgen!“
 = Every letter is in a waxed bag, closed with a rubber band. On the bag it says: “Mandel’s Cake Shop. Good morning!”
 
-@ereignis zehn15 wenn=m_l_stiefel15,m_l_klub15,m_l_topf15,m_l_haufen15 gibt=f_fenster15
+@ereignis zehn15 wenn=f_post15,m_l_stiefel15,m_l_klub15,m_l_topf15,m_l_haufen15 gibt=f_fenster15
 # Zehn
 = Ten
 Milo und Jette kommen mit einem Schlitten, auf dem kein Schnee mehr liegt. Auf dem Schlitten liegen sechs Briefe. Du legst deine vier dazu.

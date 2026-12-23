@@ -586,6 +586,7 @@
     "Es sieht dich vorwurfsvoll an. Das tut es immer. Nur hast du bis heute nicht gefragt, was es dir vorwirft."
    ],
    "wenn": [
+    "ereignis:weg13",
     "m_kiste13",
     "!raetsel:r_kasten13"
    ],

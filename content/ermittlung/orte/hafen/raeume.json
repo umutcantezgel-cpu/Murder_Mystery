@@ -121,7 +121,7 @@
    "beschreibung": "Offen ab vier Uhr früh, weil dann die hungrigsten Leute kommen. Über der Theke steht: „Fragen Sie nicht. Es ist Hering.“"
   },
   {
-   "id": "barkassenbuero",
+   "id": "rundfahrtbuero",
    "name": "Barkassenbüro",
    "anzeigename": "Barkassenbüro",
    "widthMeters": 7,
@@ -140,7 +140,7 @@
    "beschreibung": "Am Schlüsselbrett hängen elf Schlüssel an zwölf Haken. An der Tür steht „Kontor“. Das steht hier an jeder zweiten Tür."
   },
   {
-   "id": "bootswerkstatt",
+   "id": "werkstatt_hafen",
    "name": "Bootswerkstatt",
    "anzeigename": "Bootswerkstatt",
    "widthMeters": 8,
@@ -265,7 +265,7 @@
   {
    "id": "speicher_tuer",
    "name": "Stiege zum Speicher",
-   "von": "barkassenbuero",
+   "von": "rundfahrtbuero",
    "nach": "speicherboden",
    "kacheln": [
     [
@@ -295,7 +295,7 @@
   {
    "id": "werkstatt_zoll",
    "name": "Tür mit der Aufschrift Zoll",
-   "von": "bootswerkstatt",
+   "von": "werkstatt_hafen",
    "nach": "zollstube",
    "kacheln": [
     [
@@ -355,7 +355,7 @@
   {
    "id": "buero_tuer",
    "name": "Bürotür mit der Aufschrift Kontor",
-   "von": "barkassenbuero",
+   "von": "rundfahrtbuero",
    "nach": "kai",
    "kacheln": [
     [
@@ -370,7 +370,7 @@
   {
    "id": "werkstatt_tor",
    "name": "Werkstatttor",
-   "von": "bootswerkstatt",
+   "von": "werkstatt_hafen",
    "nach": "kai",
    "kacheln": [
     [
@@ -616,7 +616,7 @@
   },
   {
    "id": "teppich_4",
-   "name": "Gerollter Teppich, sehr alt",
+   "name": "Teppichstapel, sehr alt",
    "typ": "crate",
    "x": 20,
    "y": 5,
@@ -1111,7 +1111,7 @@
    "blockiert": true
   },
   {
-   "id": "stadt_poller_1",
+   "id": "poller_1",
    "name": "Poller mit Tau",
    "typ": "crate",
    "x": 3,
@@ -1119,7 +1119,7 @@
    "blockiert": true
   },
   {
-   "id": "stadt_poller_2",
+   "id": "poller_2",
    "name": "Poller mit Möwe",
    "typ": "crate",
    "x": 14,
@@ -1127,15 +1127,15 @@
    "blockiert": true
   },
   {
-   "id": "stadt_poller_3",
-   "name": "Poller",
+   "id": "poller_3",
+   "name": "Eisenpoller",
    "typ": "crate",
    "x": 23,
    "y": 19,
    "blockiert": true
   },
   {
-   "id": "stadt_poller_4",
+   "id": "poller_4",
    "name": "Poller mit abgewetzter Kante",
    "typ": "crate",
    "x": 32,
@@ -1280,7 +1280,7 @@
   },
   {
    "id": "rettungsring_1",
-   "name": "Ständer mit Geräten zur Rettung",
+   "name": "Rettungsring mit langer Leine",
    "typ": "cabinet",
    "x": 6,
    "y": 21,
@@ -1288,14 +1288,14 @@
   },
   {
    "id": "rettungsring_2",
-   "name": "Ständer mit Geräten zur Rettung",
+   "name": "Rettungsring mit langer Leine",
    "typ": "cabinet",
    "x": 16,
    "y": 21,
    "blockiert": true
   },
   {
-   "id": "stadt_poller_5",
+   "id": "poller_5",
    "name": "Poller mit losem Tau",
    "typ": "crate",
    "x": 4,
@@ -1303,7 +1303,7 @@
    "blockiert": true
   },
   {
-   "id": "stadt_poller_6",
+   "id": "poller_6",
    "name": "Poller mit losem Tau",
    "typ": "crate",
    "x": 10,
@@ -1311,8 +1311,8 @@
    "blockiert": true
   },
   {
-   "id": "stadt_poller_7",
-   "name": "Poller der Frieda",
+   "id": "poller_7",
+   "name": "Hafenpoller der Frieda",
    "typ": "crate",
    "x": 19,
    "y": 25,
@@ -1667,56 +1667,56 @@
   },
   {
    "id": "am_schluesselbrett",
-   "raum": "barkassenbuero",
+   "raum": "rundfahrtbuero",
    "x": 24.5,
    "y": 9.5,
    "name": "am Schlüsselbrett"
   },
   {
    "id": "am_fahrtenbuch",
-   "raum": "barkassenbuero",
+   "raum": "rundfahrtbuero",
    "x": 25.5,
    "y": 11.5,
    "name": "am Fahrtenbuch"
   },
   {
    "id": "am_buerofunk",
-   "raum": "barkassenbuero",
+   "raum": "rundfahrtbuero",
    "x": 28.5,
    "y": 10.5,
    "name": "am kleinen Funkgerät"
   },
   {
    "id": "an_der_seekiste",
-   "raum": "barkassenbuero",
+   "raum": "rundfahrtbuero",
    "x": 24.5,
    "y": 12.5,
    "name": "an der Seekiste"
   },
   {
    "id": "an_der_werkbank_hafen",
-   "raum": "bootswerkstatt",
+   "raum": "werkstatt_hafen",
    "x": 33.5,
    "y": 9.5,
    "name": "an der Werkbank"
   },
   {
    "id": "am_ruderboot",
-   "raum": "bootswerkstatt",
+   "raum": "werkstatt_hafen",
    "x": 34.5,
    "y": 12.5,
    "name": "am halben Ruderboot"
   },
   {
    "id": "an_der_schraube",
-   "raum": "bootswerkstatt",
+   "raum": "werkstatt_hafen",
    "x": 37.5,
    "y": 9.5,
    "name": "an der Schiffsschraube"
   },
   {
    "id": "am_farbregal",
-   "raum": "bootswerkstatt",
+   "raum": "werkstatt_hafen",
    "x": 31.5,
    "y": 9.5,
    "name": "am Regal mit dem Blau"
@@ -1895,8 +1895,8 @@
     "zollstube",
     "wartehalle",
     "fischbude",
-    "barkassenbuero",
-    "bootswerkstatt",
+    "rundfahrtbuero",
+    "werkstatt_hafen",
     "kai",
     "ponton",
     "barkasse"
@@ -1926,7 +1926,7 @@
     "lotsenstube"
    ],
    [
-    "barkassenbuero",
+    "rundfahrtbuero",
     "speicherboden"
    ],
    [
@@ -1934,7 +1934,7 @@
     "zollstube"
    ],
    [
-    "bootswerkstatt",
+    "werkstatt_hafen",
     "zollstube"
    ],
    [
@@ -1950,11 +1950,11 @@
     "kai"
    ],
    [
-    "barkassenbuero",
+    "rundfahrtbuero",
     "kai"
    ],
    [
-    "bootswerkstatt",
+    "werkstatt_hafen",
     "kai"
    ],
    [

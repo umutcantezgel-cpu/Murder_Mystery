@@ -4268,8 +4268,8 @@ Gerollter Teppich mit Vögeln
 = Rolled-up carpet with birds
 Gerollter Teppich mit Etikett
 = Rolled-up carpet with a label
-Gerollter Teppich, sehr alt
-= Rolled-up carpet, very old
+Teppichstapel, sehr alt
+= Stack of carpets, very old
 Teekiste aus Assam
 = Tea chest from Assam
 Teekiste ohne Deckel
@@ -4362,6 +4362,8 @@ Kabeltrommel mit Tau
 = Cable drum with rope
 Werkstattlampe
 = Workshop lamp
+Eisenpoller
+= Iron bollard
 Poller mit Tau
 = Bollard with a rope
 Poller mit Möwe
@@ -4384,11 +4386,11 @@ Lieferwagen vom Fischmarkt
 = Van from the fish market
 Pontonlaterne
 = Pontoon lamp
-Ständer mit Geräten zur Rettung
-= Stand with rescue gear
+Rettungsring mit langer Leine
+= Lifebuoy on a long line
 Poller mit losem Tau
 = Bollard with a loose rope
-Poller der Frieda
+Hafenpoller der Frieda
 = The Frieda’s bollard
 Bank für Frühaufsteher
 = Bench for early risers

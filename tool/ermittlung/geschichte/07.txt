@@ -1490,7 +1490,7 @@ Am Rand sieht man noch die Spitzen einer zweiten Zeile. Man kann sie nicht lesen
 Mit dem Papier gearbeitet. So klingt es wie ein Verdacht. Wie der Satz weiterging, weiß heute nur noch, wer ihn abgeschnitten hat.
 = Worked with the papers. Put like that, it sounds like a suspicion. How it went on is something only the person who cut it still knows.
 
-@ereignis dose7 wenn=a7_zeugnis gibt=a7_rosi,f_zwoelf
+@ereignis dose7 wenn=a7_zeugnis,f_nein gibt=a7_rosi,f_zwoelf
 # Eine Brotdose
 = A lunch tin
 Frau Sacht stellt eine Brotdose auf den Rand des Kastens. Darin liegen ein halbes Käsebrot und fünf himmelblaue Karten, mit Küchengarn verschnürt.
