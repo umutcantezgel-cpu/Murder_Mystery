@@ -112,7 +112,18 @@ void main() {
         await warte(2);
         await lies();
         await warte(6);
-        await bild('gespraech_${nr++}');
+        await bild('gespraech_$nr');
+        // Und was darauf folgt: erst die Frage, dann die Antwort.
+        final frage = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('frage-'));
+        if (frage.evaluate().isNotEmpty) {
+          await t.tap(frage.first, warnIfMissed: false);
+          await warte(3);
+          await bild('gespraech_${nr}_a');
+          await t.tap(tippen.last, warnIfMissed: false);
+          await warte(4);
+          await bild('gespraech_${nr}_b');
+        }
+        nr++;
         await hinaus();
       }
       await t.tap(find.byIcon(Icons.map_outlined).first, warnIfMissed: false);
