@@ -75,21 +75,31 @@ const Map<String, String> kapitelOrt = {
   'ravensmoor_06': 'atmo_moor',
   'ravensmoor_07': 'atmo_moor',
   'ravensmoor_08': 'atmo_moor',
-  'ravensmoor_09': 'atmo_moor',
+  'ravensmoor_09': 'atmo_gefaengnis',
 };
+
+/// Orte mit eigener Karte, die zu keiner Akte allein gehören
+/// (`content/ermittlung/orte`), und wie es dort klingt.
+const Map<String, String> schauplatz = {'gefaengnis': 'atmo_gefaengnis'};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
 /// [kapitel] (`ravensmoor_03`) nennt den Ort genauer, siehe [kapitelOrt].
+///
+/// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
+/// Musik bei der Akte, zu der es gehört.
 Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0}) {
-  final eigen = akteKlang[akte], genau = kapitelOrt[kapitel];
+  final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
+  final genau = kapitelOrt[kapitel] ?? schauplatz[akte];
+  if (!akteKlang.containsKey(akte) && akteKlang.containsKey(reihe)) akte = reihe;
+  final eigen = akteKlang[akte];
   final ort = genau ?? eigen?.atmosphaere ?? 'atmo_buero', gilt = genau != null;
   Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort, ortGilt: gilt && atmosphaere == null);
   return switch (s) {
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
-        ? const Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: 'atmo_buero', pausen: true)
+        ? Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true)
         : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer => Klangbild(musik: _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),

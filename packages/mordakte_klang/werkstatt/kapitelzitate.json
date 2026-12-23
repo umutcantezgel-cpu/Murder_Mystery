@@ -1,0 +1,17 @@
+{
+ "geschichte_03": [
+  {"de": "Guten Abend, meine Damen und Herren", "en": "Good evening, ladies and gentlemen", "rolle": ["fantine", -0.5, "band"]},
+  {"de": "Hier ist das Fernsehhaus Tannenhöhe", "en": "This is the Television House at Fir Hill", "rolle": ["fantine", -0.5, "band"]},
+  {"de": "Und vor dem letzten Wort atmest du", "en": "And before the last word, you breathe", "rolle": ["anna", -1.5, "band"]},
+  {"de": "Es war nicht die Leitung", "en": "It wasn’t the line", "rolle": ["eve", 0, "telefon"]},
+  {"de": "Ich bin Tontechnikerin", "en": "I’m a sound technician", "rolle": ["eve", 0, "telefon"]},
+  {"de": "Sie waren nett", "en": "They were nice", "rolle": ["eve", 0, "telefon"]},
+  {"de": "Seit Anfang November", "en": "Since early November", "rolle": ["eve", 0, "telefon"]}
+ ],
+ "ravensmoor_09": [
+  {"de": "Dreißig Jahre lang habe ich gesagt", "en": "For thirty years I have said", "rolle": ["paul", 1, "alt"]},
+  {"de": "Pell ist nicht mein Sohn", "en": "Pell is not my son", "rolle": ["paul", 1, "alt"]},
+  {"de": "Es war gelogen. Morgen gehört ihm alles", "en": "It was a lie. Tomorrow everything is his", "rolle": ["paul", 1, "alt"]},
+  {"de": "Falls ich es wieder nicht sage", "en": "In case I fail to say it again", "rolle": ["paul", 1, "alt"]}
+ ]
+}

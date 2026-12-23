@@ -22,6 +22,7 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_morgen': atmoMorgen,
   'atmo_moor': atmoMoor,
   'atmo_schnee': atmoSchnee,
+  'atmo_gefaengnis': atmoGefaengnis,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.
@@ -471,6 +472,77 @@ Bus atmoSchnee() {
   b.addiere(fern, 0.7);
   b.addiere(Raum.zimmer().hall(fern)..filtere([() => Filter.tief(2600)]), 0.5);
   return _fertig(b, -31);
+}
+
+/// Ein altes Gefängnis am Vormittag: ein langer Gang aus Stein, in dem jeder
+/// Laut noch einmal vorbeikommt. An der Pforte geht eine Standuhr, in der
+/// Waschküche tropfen Hemden, jemand macht mit dem Schlüsselbund seine Runde,
+/// weit hinten fällt eine Tür ins Schloss, und in einer Zelle summt einer.
+Bus atmoGefaengnis() {
+  final n = _n(44), z = KlangZufall(1391);
+  final zug = RingKurve(z, n, 7);
+  final b = _bett(n, z, [() => Filter.tief(190), () => Filter.hoch(48)], gleich: 0.45, huelle: (i) => 0.26);
+  b.addiere(_bett(n, z, [() => Filter.band(610, q: 1.6)], gleich: 0.2, huelle: (i) => 0.14 * math.pow(zug.bei(i), 2)));
+  final gang = Bus(n);
+  // Die Standuhr: Tick und Tack, je eine Sekunde.
+  for (var k = 0; k < 44; k++) {
+    final p = Float64List(_n(0.09));
+    mode(p, k.isEven ? 1240 : 980, 0.5, 0.03);
+    mode(p, k.isEven ? 2900 : 2350, 0.25, 0.015);
+    mode(p, 310, 0.35, 0.05);
+    gang.mische(Probe.mono(p), _n(k + 0.2), g: 0.045, lage: -0.75);
+  }
+  // Hemden auf der Leine, jedes in seinem Takt.
+  for (final (abstand, lage, g) in const [(3.7, 0.55, 0.05), (5.9, 0.7, 0.07)]) {
+    for (var t = abstand * z.naechste(); t < 43.5; t += abstand * (0.9 + 0.2 * z.naechste())) {
+      gang.mische(_pfuetze(z), _n(t), g: g * (0.6 + 0.5 * z.naechste()), lage: lage);
+    }
+  }
+  // Die Runde: Schritte auf Stein, der Bund klingelt mit, von links nach rechts.
+  for (var k = 0; k < 17; k++) {
+    final x = k / 16, nah = math.sin(math.pi * (0.1 + 0.8 * x)), t = 12.5 + 0.66 * k + 0.03 * z.naechste(), lage = -0.7 + 1.4 * x;
+    final p = Float64List(_n(0.16));
+    mode(p, k.isEven ? 132 : 141, 0.7, 0.07);
+    mode(p, 415, 0.25, 0.03);
+    final sohle = Filter.band(1700, q: 0.8);
+    for (var i = 0; i < p.length; i++) {
+      p[i] += sohle.schritt(z.rauschen()) * 0.5 * math.exp(-i / (0.012 * musikRate));
+    }
+    gang.mische(Probe.mono(p), _n(t), g: 0.15 * nah, lage: lage);
+    for (var m = 0; m < 4; m++) {
+      final q = Float64List(_n(0.2)), f = 3300 + 3600 * z.naechste();
+      mode(q, f, 0.4, 0.09 + 0.08 * z.naechste());
+      mode(q, f * 1.51, 0.2, 0.06);
+      gang.mische(Probe.mono(q), _n(t + 0.05 + 0.13 * z.naechste()), g: 0.028 * nah * (0.4 + 0.6 * z.naechste()), lage: lage);
+    }
+  }
+  // Eisentüren, weit hinten: Schlag, Scheppern, Riegel.
+  for (final (ab, lage, g) in const [(6.3, 0.35, 0.13), (31.4, -0.2, 0.17)]) {
+    final p = Float64List(_n(1.4));
+    for (final (f, a, t60) in const [(71.0, 1.0, 0.5), (118.0, 0.7, 0.42), (263.0, 0.4, 0.6), (447.0, 0.26, 0.7), (912.0, 0.12, 0.45), (1530.0, 0.06, 0.3)]) {
+      mode(p, f, a * 0.5, t60);
+    }
+    mode(p, 1900, 0.16, 0.05, ab: _n(0.46));
+    mode(p, 640, 0.22, 0.06, ab: _n(0.47));
+    gang.mische(Probe.mono(p), _n(ab), g: g, lage: lage);
+  }
+  // Eine Zelle weiter summt jemand. Es wollte mal etwas Fröhliches werden.
+  final summ = Filter.tief(700, q: 0.7);
+  var ab = 34.6, ph = 0.0;
+  for (final (midi, dauer) in const [(50, 0.7), (54, 0.35), (57, 0.7), (55, 0.35), (54, 0.7), (52, 0.35), (50, 1.5)]) {
+    final p = Float64List(_n(dauer + 0.12)), f = 440 * math.pow(2, (midi - 69) / 12);
+    for (var i = 0; i < p.length; i++) {
+      final t = i / musikRate;
+      ph += f * (1 + 0.006 * math.sin(zweiPi * 5.1 * t) - 0.03 * math.exp(-t / 0.04)) / musikRate;
+      final h = weich(t / 0.09) * weich((dauer + 0.12 - t) / 0.16);
+      p[i] = summ.schritt(math.sin(zweiPi * ph) + 0.6 * math.sin(2 * zweiPi * ph) + 0.35 * math.sin(3 * zweiPi * ph) + 0.03 * z.rauschen()) * h;
+    }
+    gang.mische(Probe.mono(p), _n(ab), g: 0.017, lage: 0.4);
+    ab += dauer;
+  }
+  b.addiere(gang, 0.45);
+  b.addiere(Raum.gewoelbe().hall(gang)..filtere([() => Filter.tief(3600)]), 0.85);
+  return _fertig(b, -30);
 }
 
 /// Nacht im Ausgrabungslager nach dem Sturm: Wind über den Dünen, Sand rieselt

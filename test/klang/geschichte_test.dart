@@ -43,4 +43,12 @@ void main() {
     await t.pumpWidget(const SizedBox());
     expect(r.bild.musik, 'detektei');
   });
+
+  test('ein eigener Schauplatz behält die Musik seiner Akte', () {
+    final k = kapitelKlang('gefaengnis', Kapitelszene.erkunden, kapitel: 'ravensmoor_09');
+    expect((k.musik, k.atmosphaere, k.ortGilt), ('ravensmoor', 'atmo_gefaengnis', true));
+    // Ohne Kapitel, etwa im Finale: das Büro der großen Geschichte, aber derselbe Ort.
+    final f = kapitelKlang('gefaengnis', Kapitelszene.erkunden, kapitel: 'geschichte_09');
+    expect((f.musik, f.atmosphaere), ('detektei', 'atmo_gefaengnis'));
+  });
 }

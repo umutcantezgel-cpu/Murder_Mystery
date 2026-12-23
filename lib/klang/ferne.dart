@@ -28,6 +28,7 @@ class FerneLaute {
     'atmo_morgen': ['hund'],
     'atmo_moor': ['laden', 'knarz'],
     'atmo_schnee': ['kauz', 'kette', 'laden'],
+    'atmo_gefaengnis': ['tuer', 'schritte', 'kette'],
     'atmo_fest': ['tuer', 'schritte'],
     'atmo_tafel': ['knarz', 'schritte', 'tuer'],
   };

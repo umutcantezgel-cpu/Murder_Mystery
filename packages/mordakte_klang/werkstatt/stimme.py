@@ -154,9 +154,9 @@ def kapitelzeilen(k):
 
 
 def besetzt(kapitel, akte, wer):
-    """Stimme einer Person im Kapitel: erst das Kapitel selbst, dann seine Reihe, dann die Akte, auf deren Karte es spielt, dann das Team von heute."""
+    """Stimme einer Person im Kapitel: erst das Kapitel selbst, dann seine Reihe, dann die Akte, auf deren Karte es spielt, dann das Team von heute. Spielt es an einem eigenen Schauplatz wie dem Gefängnis, bleibt die Besetzung der Reihe."""
     reihe = kapitel.rsplit('_', 1)[0]
-    for liste in (BESETZUNG['kapitel'].get(kapitel, {}), BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG['kapitel']['*']):
+    for liste in (BESETZUNG['kapitel'].get(kapitel, {}), BESETZUNG['kapitel'].get(reihe, {}), BESETZUNG['kapitel'].get(akte, {}), BESETZUNG.get(akte, {}), BESETZUNG.get(reihe, {}), BESETZUNG['kapitel']['*']):
         if wer in liste:
             return liste[wer]
     return None
@@ -276,6 +276,24 @@ def abschnitte(text, laenge=190):
     return teile
 
 
+# Stimmen im Erzähltext: Ein Band läuft, ein Telefon klingelt, und man hört, wer da spricht.
+KAPITELZITATE = json.loads((Path(__file__).parent / 'kapitelzitate.json').read_text())
+
+
+def zitate(kapitel, text, rolle):
+    """Teilt [text] an den Anführungszeichen, wenn eine der Reden darin eine eigene Stimme hat: (Satz, Rolle)."""
+    stuecke = re.split(r'[„“]([^“”]*)[“”]', text)
+    eigene = [next((z['rolle'] for z in KAPITELZITATE.get(kapitel, ()) if z[KURZ] and z[KURZ] in rede), None) for rede in stuecke[1::2]]
+    if not any(eigene):
+        yield text, rolle
+        return
+    for i, t in enumerate(stuecke):
+        if re.search(r'\w', t):
+            # Ohne die Satzzeichen des anderen, wie in den Gesprächen auf der Karte.
+            t = t.strip(' ,')
+            yield (t if t[-1] in '.!?…' else t.rstrip(',;:') + '.'), (eigene[i // 2] if i % 2 else None) or rolle
+
+
 def pruefsumme(text):
     """Dieselbe Prüfsumme wie `Aufnahmen.pruefsumme` in lib/klang/aufnahmen.dart."""
     h = 7
@@ -293,7 +311,9 @@ def teile(akte, kennung, text):
         stimme, *lage = json.loads(kennung.split('|')[3])
         folge = []
         for stueck, klang in klangstellen(KAPITELKLANG.get(akte.split('/')[1], ()), text):
-            folge += [(s, stimme, lage[0] if len(lage) == 1 else tuple(lage)) for s in abschnitte(stueck)] + ([(klang, None, 0)] if klang else [])
+            for satz, (wer, *wie) in zitate(akte.split('/')[1], stueck, [stimme, *lage]):
+                folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(satz)]
+            folge += [(klang, None, 0)] if klang else []
         return folge
     if kennung == 'einladung':
         gast = LAEDT.get(akte)
