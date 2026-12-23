@@ -141,6 +141,19 @@ const gestaltHoehen = <String, double>{
   'kuchentisch': 0.7,
   'regentonne': 0.74,
   'dusche': 1.62,
+  // Detektei
+  'siegelschrank': 1.86,
+  'bueste': 1.86,
+  'tonbandtisch': 0.94,
+  'radiokommode': 1.12,
+  'seekiste': 0.64,
+  'kachelofen': 1.68,
+  'heizkessel': 1.66,
+  'fahrstuhl': 1.75,
+  'telefontisch': 0.82,
+  'umzugskisten': 0.76,
+  'tassenbord': 1.36,
+  'zettelkuehlschrank': 1.5,
   // Studio-Requisite
   'kieskiste': 0.24,
   'geraeuschtisch': 1.02,
@@ -153,6 +166,21 @@ const gestaltHoehen = <String, double>{
 typedef _Regel = ({String muster, String gestalt, Set<String>? arten});
 
 const _regeln = <_Regel>[
+  // Detektei; vor den allgemeineren Wörtern (Schrank, Ofen, Empfang)
+  (muster: '(verschlossene|versiegelte)r? schrank', gestalt: 'siegelschrank', arten: {'wardrobe', 'cabinet'}),
+  (muster: 'büste (von|mit hut)', gestalt: 'bueste', arten: {'statue'}),
+  (muster: 'tonbandgerät', gestalt: 'tonbandtisch', arten: {'desk', 'table'}),
+  (muster: 'mit dem radio|radiokommode', gestalt: 'radiokommode', arten: {'cabinet', 'desk', 'table'}),
+  (muster: 'seekiste', gestalt: 'seekiste', arten: {'party_truhe', 'crate'}),
+  (muster: 'kachelofen', gestalt: 'kachelofen', arten: {'stove', 'fireplace'}),
+  (muster: 'heizkessel', gestalt: 'heizkessel', arten: {'stove', 'barrel'}),
+  (muster: 'fahrstuhl', gestalt: 'fahrstuhl', arten: {'wardrobe', 'cabinet'}),
+  (muster: '(empfang|tisch) mit dem telefon', gestalt: 'telefontisch', arten: {'desk', 'table'}),
+  (muster: 'umzugskiste|pappkarton', gestalt: 'umzugskisten', arten: {'crate'}),
+  (muster: 'bord mit .*tassen', gestalt: 'tassenbord', arten: {'counter', 'cabinet', 'bookshelf'}),
+  (muster: 'kühlschrank mit .*zettel', gestalt: 'zettelkuehlschrank', arten: {'fridge'}),
+  (muster: 'altpapier', gestalt: 'zeitungen', arten: {'crate'}),
+  // Motel und Haushalt
   (muster: 'telefonzelle', gestalt: 'telefonzelle', arten: null),
   (muster: 'jukebox|musikbox', gestalt: 'jukebox', arten: null),
   (muster: 'sonnenliege|liegestuhl', gestalt: 'sonnenliege', arten: null),
