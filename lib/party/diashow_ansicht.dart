@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../game/game_view.dart';
+import '../game/szenen_erweiterung.dart' show SzenenUmgebung;
 import '../stil/mappe/material.dart' show PapierMaler;
 import '../stil/stil.dart';
 import 'daten.dart';
@@ -131,7 +132,7 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
         final t = widget.testUhr != null ? (widget.testUhr!() / DiaSession.fahrtSekunden).clamp(0.0, 1.0) : _fahrt.value;
         return Transform.scale(scale: _skala(dia.kamera, _ruhig ? 0 : t), child: kind);
       },
-      child: GameView(key: const ValueKey('dia-szene'), session: _session, steuerung: false),
+      child: GameView(key: const ValueKey('dia-szene'), session: _session, steuerung: false, umgebung: SzenenUmgebung.nacht),
     );
     if (dia.stimmung == DiaStimmung.rueckblick) szene = ColorFiltered(colorFilter: _sepia, child: szene);
     final bild = ClipRect(

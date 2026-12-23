@@ -6,6 +6,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
 import 'iso_pen.dart';
+import 'kulisse_hoehe.dart';
 import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
@@ -32,12 +33,15 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter);
+  Kulisse._(this.stuecke, this.lichter, this.baeume);
 
   final List<KulissenStueck> stuecke;
 
   /// Laternen der Kulisse: warme Lichtinseln in der Nacht.
   final List<GlowLight> lichter;
+
+  /// Bäume rund um die Karte (Mitte in Kacheln), für die Schatten am Morgen.
+  final List<({double x, double y, double groesse})> baeume;
 
   static Kulisse? baue(ScenarioDef s, ScenePalette pal, PropPainter props, {double aufloesung = 1.0}) {
     final art = s.theme.backdrop;
@@ -46,12 +50,16 @@ class Kulisse {
     return plan.backen(aufloesung);
   }
 
-  /// Zeichnet die Stücke im Sichtbereich [cull] (Welt-Bildkoordinaten).
-  void zeichne(Canvas c, Rect cull, [Paint? paint]) {
+  /// Fläche, auf der die Kulisse liegt (Welt-Bildkoordinaten).
+  late final Rect grenzen = stuecke.map((s) => s.dst).fold(stuecke.isEmpty ? Rect.zero : stuecke.first.dst, (a, b) => a.expandToInclude(b));
+
+  /// Zeichnet die Stücke im Sichtbereich [cull] (Welt-Bildkoordinaten); mit
+  /// [nur] allein die, für die es zutrifft.
+  void zeichne(Canvas c, Rect cull, [Paint? paint, bool Function(Rect)? nur]) {
     // Ohne Kantenglättung schließen die Stücke lückenlos aneinander.
     final p = (paint ?? (Paint()..filterQuality = FilterQuality.medium))..isAntiAlias = false;
     for (final s in stuecke) {
-      if (!s.dst.overlaps(cull)) continue;
+      if (!s.dst.overlaps(cull) || (nur != null && !nur(s.dst))) continue;
       final b = s.bild;
       if (b != null) {
         c.drawImageRect(b, s.quelle, s.dst, p);
@@ -87,7 +95,7 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' => 50.0, 'duene' => 96.0, _ => 40.0 } * groesse;
+    final breit = switch (art) { 'palme' => 52.0, 'auto' => 66.0, 'duene' => 96.0, _ => 40.0 } * groesse;
     return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + 22 * groesse);
   }
 }
@@ -101,10 +109,13 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = art == 'keller' ? 7 : 11;
+  late final int reichweite = art == 'keller' ? 7 : (art == 'hoehe' ? 13 : 11);
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = art == 'keller' ? 1.6 : 3.5;
+  late final double dicht = art == 'keller' ? 1.6 : (art == 'hoehe' ? 5 : 3.5);
+
+  /// Blick vom Turm hinab (Kulisse `hoehe`).
+  late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
 
   late final bool schnee = wetter == 'snow' || art == 'burg';
 
@@ -144,6 +155,7 @@ class _Plan {
         'gleis' => 'schnee',
         'motel' => 'sand',
         'wueste' => 'wuestensand',
+        'hoehe' => 'tiefe',
         _ => 'rasen',
       };
     }
@@ -160,6 +172,8 @@ class _Plan {
         _motel(Rng(0x6d6f74));
       case 'schloss':
         _schloss(Rng(0x736368));
+      case 'hoehe':
+        _hoehe(Rng(0x686f65));
       case 'wueste':
         _wueste(Rng(0x777565));
     }
@@ -229,7 +243,7 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'busch': 0.7, 'fels': 0.45, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -358,8 +372,12 @@ class _Plan {
       if (abstand[t]! <= 1) boden[t] = 'fels';
     }
     _flaeche('kies', -4, -r, -3, h + r);
+    // Vor einem Tor nach Süden führt die Zufahrt weiter.
+    for (final p in map.props) {
+      if (p.type == 'party_tor' && !karte(p.x, p.y + 2)) _flaeche('kies', p.x, p.y + 1, p.x, h + r);
+    }
     for (final t in _ringGeordnet) {
-      if (abstand[t] == 1 && (t.x + t.y).isEven) setze('mauer', t.x, t.y, rng);
+      if (abstand[t] == 1 && boden[t] != 'kies' && (t.x + t.y).isEven) setze('mauer', t.x, t.y, rng);
     }
     for (var y = -r + 2; y < h + r; y += 8) {
       setze('laterne', -5, y, rng);
@@ -373,6 +391,18 @@ class _Plan {
         if (setze(tanne ? 'tanne' : 'baum', t.x, t.y, rng, groesse: gross, rand: 1)) continue;
       }
       if (d >= 2 && rng.chance(0.05)) setze('busch', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.3);
+    }
+  }
+
+  /// Blick vom Turm: Wald, Straße und Häuser liegen tief unten.
+  void _hoehe(Rng rng) {
+    final b = blick!, r = reichweite;
+    zeichen.add((c) => b.strasse(c, -r.toDouble(), (w + r).toDouble()));
+    for (final p in b.haeuser) {
+      setze('haus', p.x, p.y, rng, groesse: 0.8);
+    }
+    for (final t in _ringGeordnet) {
+      if (!b.aufStrasse(t.x, t.y)) setze('wipfel', t.x, t.y, rng);
     }
   }
 
@@ -491,7 +521,10 @@ class _Plan {
       }
     }
     maske?.dispose();
-    return Kulisse._(stuecke, lichter);
+    return Kulisse._(stuecke, lichter, [
+      for (final d in dinge)
+        if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5, y: d.y + 0.5, groesse: d.groesse),
+    ]);
   }
 
   /// Ausblendmaske: ein Bildpunkt je Kachel (0 = Kulisse bleibt, 1 = weg),
@@ -533,7 +566,7 @@ class _Plan {
     for (final t in tiles) {
       _uebergang(c, t);
     }
-    _kontaktschatten(c, tiles);
+    if (blick == null) _kontaktschatten(c, tiles);
     // Gleise und Straßen enden innerhalb der Ausblendmaske.
     c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
@@ -559,6 +592,11 @@ class _Plan {
           ..color = withAlpha(mix(pal.background, _schwarz, 0.25), (1 - a) * 0.75),
       );
       c.restore();
+    }
+    if (blick case final b?) {
+      b.lichter(c, (x, y) => deckkraft(abstand[Pt(x, y)] ?? 99) > 0.6);
+      b.mauer(c);
+      b.schleier(c, abstand.keys.toList(), (t) => deckkraft(abstand[t]! + 2));
     }
   }
 
@@ -602,6 +640,7 @@ class _Plan {
       'fels' => (mix(const Color(0xFF4B4641), f, 0.3), mix(const Color(0xFF2B2825), f, 0.3)),
       'beton' => (mix(const Color(0xFF85827A), f, 0.15), mix(const Color(0xFF65625C), f, 0.15)),
       'sand' => (mix(const Color(0xFFB59C70), f, 0.22), mix(const Color(0xFF8C7752), f, 0.22)),
+      'tiefe' => (mix(const Color(0xFF22352B), f, 0.3), mix(const Color(0xFF131F1C), f, 0.3)),
       'wuestensand' => (mix(const Color(0xFFC9A46A), f, 0.16), mix(const Color(0xFF9C7644), f, 0.16)),
       _ => (pal.floor, pal.floorAlt),
     };
@@ -915,6 +954,10 @@ class _Plan {
         _laterne(pen);
       case 'mauer':
         _mauerkrone(pen);
+      case 'wipfel':
+        blick!.wipfel(pen, rng);
+      case 'haus':
+        blick!.haus(pen, rng);
     }
     c.restore();
   }

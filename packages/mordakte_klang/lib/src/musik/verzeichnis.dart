@@ -6,6 +6,7 @@ import 'stuecke/finale.dart';
 import 'stuecke/gewoelbe.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
+import 'stuecke/ruhig.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
@@ -24,6 +25,14 @@ final Map<String, Partitur Function()> musikKatalog = {
   'sendeschluss': sendeschluss,
   'abendfrieden': abendfrieden,
   'siegel': siegel,
+  'schlosskeller_ruhig': schlosskellerRuhig,
+  'gewoelbe_ruhig': gewoelbeRuhig,
+  'ravensmoor_ruhig': ravensmoorRuhig,
+  'nachtexpress_ruhig': nachtexpressRuhig,
+  'blue_palm_ruhig': bluePalmRuhig,
+  'sendeschluss_ruhig': sendeschlussRuhig,
+  'abendfrieden_ruhig': abendfriedenRuhig,
+  'siegel_ruhig': siegelRuhig,
   'anklage': anklage,
   'finale': finale,
   'aufloesung': aufloesungHell,

@@ -268,9 +268,9 @@ class StaticScene {
       final spec = p.spec;
       if (!spec.blocks && spec.height <= 0) continue;
       final blick = _sitzBlick(p);
-      final reihe = p.type == 'party_tafel' || p.type == 'party_buffet' ? _anschluss(p) : Anschluss.allein;
+      final reihe = p.type == 'party_tafel' || p.type == 'party_buffet' || p.type == 'party_tor' ? _anschluss(p) : Anschluss.allein;
       final east = reihe.breite + reihe.tiefe > 2
-          ? false
+          ? p.type == 'party_tor' && reihe.tiefe > 1
           : blick != null ? blick.dx != 0 : _isWall(p.x - 1, p.y) && !_isWall(p.x, p.y - 1);
       final rueck = blick != null && (blick.dx < 0 || blick.dy < 0);
       final hgt = math.max(0.3, p.hoehe);
@@ -508,7 +508,8 @@ class StaticScene {
     final raum = map.roomAt(davor.x, davor.y);
     if (raum == null || raum.outdoor || !freieWand(0) || !freieWand(-1) || !freieWand(1)) return WandDekor.keins;
     final ding = _dinge[davor];
-    if (ding != null && ding.hoehe > 0.62) return WandDekor.keins;
+    // Über dem Waschbecken hängt schon ein Spiegel.
+    if (ding != null && (ding.hoehe > 0.62 || ding.type == 'sink')) return WandDekor.keins;
     // Jede dritte Kachel der Wand kommt in Frage, Lampen und Bilder im Wechsel.
     final l = sued ? x : y;
     final quer = sued ? y : x;

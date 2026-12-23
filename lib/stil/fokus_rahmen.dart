@@ -38,6 +38,7 @@ class _FokusRahmenState extends State<FokusRahmen> {
   FocusNode? _gewaehlt;
   FocusScopeNode? _bereich;
   Offset _mitte = Offset.zero;
+  bool _warHaupt = false;
   final _frueher = Expando<bool>('schon gewählt');
 
   @override
@@ -85,24 +86,33 @@ class _FokusRahmenState extends State<FokusRahmen> {
 
   /// Merkt sich den gewählten Knopf. Verschwindet er mit seinem eigenen Druck (eine gestellte Frage,
   /// eine abgelegte Karte), gibt Flutter die Wahl an irgendeinen früheren Knopf zurück, oft oben in
-  /// der Leiste. Dann rückt sie stattdessen zum nächsten Knopf an derselben Stelle.
+  /// der Leiste. Dann rückt sie stattdessen zum nächsten Knopf an derselben Stelle. Nach dem
+  /// Hauptknopf kommt der neue Hauptknopf: Auf der nächsten Seite kann an seiner Stelle „Zurück“ stehen.
   void _merken() {
     final jetzt = FocusManager.instance.primaryFocus;
     final alt = _gewaehlt, bereich = _bereich;
     if (jetzt != null && bereich != null && alt != null && alt != jetzt && FokusRahmen._an.value && !(alt.canRequestFocus && (alt.context?.mounted ?? false))) {
       _gewaehlt = null;
       final zurueckgefallen = jetzt == bereich || (jetzt.enclosingScope == bereich && (_frueher[jetzt] ?? false) && !MFokus.inSzene(jetzt));
-      final naechster = zurueckgefallen ? MFokus.naechster(bereich, _mitte) : null;
+      final haupt = zurueckgefallen && _warHaupt ? MFokus.hauptknopf(bereich, szene: false) : null;
+      final naechster = !zurueckgefallen
+          ? null
+          : haupt != null && MFokus.istHaupt(haupt)
+              ? haupt
+              : MFokus.naechster(bereich, _mitte);
       if (naechster != null) {
         naechster.requestFocus();
         return;
       }
     }
     if (jetzt == null || jetzt is FocusScopeNode || !(jetzt.context?.mounted ?? false)) return;
+    final vorher = _gewaehlt;
     _gewaehlt = jetzt;
     _bereich = jetzt.enclosingScope;
     _frueher[jetzt] = true;
     _mitte = jetzt.rect.center;
+    // Beim Drücken kann der Knopf schon gesperrt sein; dann gilt, was er vorher war.
+    _warHaupt = MFokus.istHaupt(jetzt) || (jetzt == vorher && _warHaupt);
   }
 
   Rect? _messen() {

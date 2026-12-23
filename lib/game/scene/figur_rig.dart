@@ -44,12 +44,12 @@ class FigurRig {
     Taetigkeit taetigkeit = Taetigkeit.keine,
     double taetigkeitsGrad = 0,
     double taetigkeitsZeit = 0,
+    double rede = 0,
   }) {
     final p = _Pose(a, sx, sy, walk, moveAmt, ruhe, suchen, befragen, handlungsZeit,
-        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit);
+        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede);
 
     c.save();
-    c.translate(p.gewicht, -p.wippen);
     if (suchen) {
       // Vorgebeugt zur Spur, aufrecht im Stand.
       c.translate(p.vorX * 2.2, 0);
@@ -60,6 +60,14 @@ class FigurRig {
     if (!ghost) {
       _bein(c, p, p.fernSeite);
       _bein(c, p, p.nahSeite);
+    }
+    // Der Oberkörper wiegt über dem Standbein und lehnt sich in den Schritt;
+    // die Füße bleiben, wo sie stehen.
+    c.translate(p.gewicht + p.wiegen, -p.wippen);
+    if (p.move > 0) {
+      c.translate(0, p.hueftY);
+      c.skew(-0.07 * p.vorX * p.move, 0);
+      c.translate(0, -p.hueftY);
     }
     if (p.profil) _arm(c, p, p.fernSeite, hinten: true);
     // Langes Haar und Zopf liegen hinter Hals und Schultern.
@@ -175,7 +183,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen }
 
 /// Frisuren des Rigs (aus dem Aussehen abgeleitet).
 enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
@@ -183,7 +191,7 @@ enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
 /// Abgeleitete Pose eines Bildes: Drehung, Proportionen, Gang, Ruhe.
 class _Pose {
   _Pose(this.a, double sx, double sy, this.walk, double moveAmt, this.ruhe, this.suchen, this.befragen, this.handlungsZeit,
-      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0})
+      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0})
       : move = moveAmt.clamp(0.0, 1.0),
         grad = (suchen || befragen || moveAmt > 0.3) ? 0.0 : grad.clamp(0.0, 1.0) {
     // Gierwinkel: 0 = zum Betrachter, ±π/2 = seitlich, π = abgewandt.
@@ -223,8 +231,25 @@ class _Pose {
           _ => 0.0,
         } *
         this.grad;
-    nicken = befragen ? math.sin(handlungsZeit * 2.6) * 0.5 : 0.0;
-    wippen = math.sin(walk).abs() * 1.8 * move;
+    redet = math.max(rede.clamp(0.0, 1.0), taetigkeit == Taetigkeit.reden ? this.grad : 0.0);
+    nicken = befragen
+        ? math.sin(handlungsZeit * 2.6) * 0.5
+        : redet * (math.sin(tz * 3.3) * 0.35 + math.sin(tz * 5.1) * 0.2) +
+            switch (taetigkeit) {
+              // Zweimal kurz nicken, dann wieder ruhig zuhören.
+              Taetigkeit.zuhoeren => tz % 2.6 < 0.9 ? math.pow(math.sin(tz % 2.6 / 0.9 * 2 * math.pi), 2) * 1.0 : 0.0,
+              Taetigkeit.lachen => -0.6 + math.sin(tz * 15) * 0.25,
+              _ => 0.0,
+            } *
+            this.grad;
+    lachen = taetigkeit == Taetigkeit.lachen ? this.grad : 0.0;
+    // Silben: Der Mund geht unregelmäßig auf und zu, mit kurzen Pausen.
+    mundAuf = taetigkeit == Taetigkeit.lachen
+        ? (0.75 + 0.25 * math.sin(tz * 15)) * this.grad
+        : (math.sin(tz * 11.3) * 0.6 + math.sin(tz * 6.7 + 1) * 0.5).clamp(0.0, 1.0) * (math.sin(tz * 1.9 + 0.6) > -0.75 ? redet : 0.0);
+    // Am höchsten, wenn die Beine aneinander vorbeigehen, am tiefsten im weiten Schritt.
+    wippen = math.cos(walk).abs() * 1.5 * move + math.sin(tz * 15).abs() * 0.55 * lachen;
+    wiegen = -math.cos(walk) * 0.8 * frontAbs * move;
     // Blinzeln: kurz alle paar Sekunden, je Figur versetzt.
     final takt = ((ruhe == 0 ? handlungsZeit + walk * 0.1 : ruhe) * 0.7 + a.variante % 97 * 0.13) % 4.3;
     blinzeln = takt < 0.11;
@@ -247,11 +272,15 @@ class _Pose {
 
   late final double schluck, blickRunter;
 
+  /// Wie sehr die Figur gerade redet, wie weit der Mund dabei offen steht und
+  /// wie sehr sie lacht (0..1).
+  late final double redet, mundAuf, lachen;
+
   late final double seite, front, seiteAbs, frontAbs;
   late final bool profil;
   late final double nahSeite, fernSeite, vorX, vorY;
   late final double wm, hm;
-  late final double atmen, gewicht, kopfDrehung, nicken, wippen;
+  late final double atmen, gewicht, kopfDrehung, nicken, wippen, wiegen;
   late final bool blinzeln;
 
   double get _drehbreite => 0.62 + 0.38 * frontAbs;

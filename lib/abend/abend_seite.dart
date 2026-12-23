@@ -9,6 +9,7 @@ import '../app/router.dart';
 import '../geraet/wach_bleiben.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
+import '../meta/progression.dart' show AbendUmstand;
 import '../party/bildschirme/detektiv_karte.dart';
 import '../party/party_seite.dart';
 import '../party/sitzung.dart';
@@ -97,6 +98,7 @@ class _AbendSeiteState extends State<AbendSeite> with WachBleiben {
       ergebnis: s.abendErgebnis(rolle: s.detektivAmGeraet ? 'klasse:$klasse' : null),
       punkte: s.spiel.punkte,
       endeName: s.ende.name,
+      umstand: AbendUmstand(solo: s.solo, online: s is GastgeberSitzung, lang: s.lang),
     ));
     context.go(Routes.abendBelohnung);
   }
@@ -241,6 +243,25 @@ class _AbbrechenLeiste extends StatelessWidget {
           child: LayoutBuilder(builder: (context, box) {
             final l = L.of(context);
             final karte = MKnopf(text: l.detektiv_karte_oeffnen, art: MKnopfArt.leise, icon: Icons.badge_outlined, onPressed: onDetektivKarte);
+            if (MRahmen.doppelseite(context)) {
+              // Am breiten Bildschirm ist Platz für Worte: „Wer macht was?“ statt nur des Zeichens.
+              return Row(
+                children: [
+                  karte,
+                  MNebensache(
+                    child: MKnopf(
+                      key: const ValueKey('wer-macht-was'),
+                      text: l.rollen_uebersicht_oeffnen,
+                      art: MKnopfArt.leise,
+                      icon: Icons.groups_outlined,
+                      onPressed: onUebersicht,
+                    ),
+                  ),
+                  const Spacer(),
+                  MKnopf(text: l.abend_abbrechen, art: MKnopfArt.leise, icon: Icons.close_rounded, onPressed: onPressed),
+                ],
+              );
+            }
             final uebersicht = MNebensache(
               child: IconButton(
                 key: const ValueKey('wer-macht-was'),

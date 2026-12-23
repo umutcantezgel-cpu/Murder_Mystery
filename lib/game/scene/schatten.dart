@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../iso_math.dart';
 import 'palette.dart';
 
 /// Eine Lampe, wie der Schattenwurf sie sieht: Ort auf dem Boden (Kacheln),
@@ -21,6 +22,9 @@ double wurfWeite(double hoehe, double d) => math.min(hoehe * (0.34 + 0.3 * d), 1
 
 /// Der Mond steht oben links im Bild: Schatten fallen draußen nach rechts.
 Wurf mondWurf(double hoehe) => (dx: 0.96, dy: 0.28, laenge: math.min(hoehe * 0.62, 1.4), kraft: 0.5);
+
+/// Die Morgensonne steht auf derselben Seite, nur tiefer: lange Schatten.
+Wurf sonnenWurf(double hoehe) => (dx: 0.96, dy: 0.28, laenge: hoehe * 1.05, kraft: 0.8);
 
 /// Höchstens zwei Schatten für einen Körper bei ([x], [y]).
 ///
@@ -86,6 +90,19 @@ void figurSchatten(Canvas c, double x, double y, Wurf w, double breite) {
   c.restore();
 }
 
+/// Bildschirmrechtecke, die [figurSchatten] zusammen ganz bedecken: drei kurze
+/// Stücke statt eines großen, denn der Schatten liegt meist schräg.
+Iterable<Rect> wurfFelder(double x, double y, Wurf w, double breite) sync* {
+  const stuecke = 3;
+  final quer = Offset(-w.dy, w.dx) * (breite * 1.4), laengs = Offset(w.dx, w.dy) * w.laenge;
+  final fuss = Offset(x, y);
+  Offset s(Offset p) => Iso.toScreen(p.dx, p.dy);
+  for (var i = 0; i < stuecke; i++) {
+    final a = fuss + laengs * (-0.08 + 1.16 * i / stuecke), b = fuss + laengs * (-0.08 + 1.16 * (i + 1) / stuecke);
+    yield Rect.fromPoints(s(a - quer), s(a + quer)).expandToInclude(Rect.fromPoints(s(b - quer), s(b + quer))).inflate(2);
+  }
+}
+
 /// Ein stehender Kasten, der Schatten wirft (Grundfläche und Höhe).
 typedef Kasten = ({Rect flaeche, double hoehe});
 
@@ -99,7 +116,7 @@ void moebelSchatten(Canvas c, List<Kasten> kaesten, Lampe l, double deckung) {
     final v = Offset(m.dx - l.x, m.dy - l.y);
     final d = v.distance;
     if (d < 0.5 || d > weit) continue;
-    path.addPolygon(_huelle(k.flaeche, v / d * wurfWeite(k.hoehe, d)), true);
+    path.addPolygon(schattenHuelle(k.flaeche, v / d * wurfWeite(k.hoehe, d)), true);
   }
   final mitte = Offset(l.x, l.y);
   c.drawPath(
@@ -119,7 +136,7 @@ void moebelMondSchatten(Canvas c, List<Kasten> kaesten, double deckung) {
   final path = Path();
   for (final k in kaesten) {
     final w = mondWurf(k.hoehe);
-    path.addPolygon(_huelle(k.flaeche, Offset(w.dx, w.dy) * w.laenge), true);
+    path.addPolygon(schattenHuelle(k.flaeche, Offset(w.dx, w.dy) * w.laenge), true);
   }
   c.drawPath(
     path,
@@ -131,7 +148,7 @@ void moebelMondSchatten(Canvas c, List<Kasten> kaesten, double deckung) {
 
 /// Konvexe Hülle aus Grundfläche und der um [v] verschobenen, etwas kleineren
 /// Oberkante.
-List<Offset> _huelle(Rect r, Offset v) {
+List<Offset> schattenHuelle(Rect r, Offset v) {
   final oben = r.deflate(r.shortestSide * 0.06).shift(v);
   final p = [r.topLeft, r.topRight, r.bottomRight, r.bottomLeft, oben.topLeft, oben.topRight, oben.bottomRight, oben.bottomLeft]
     ..sort((a, b) => a.dx != b.dx ? a.dx.compareTo(b.dx) : a.dy.compareTo(b.dy));

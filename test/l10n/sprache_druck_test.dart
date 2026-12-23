@@ -1,10 +1,12 @@
 // Der Druck passt auch in der übersetzten Fassung auf seine Seiten: Der Satz wirft, wenn ein Text nicht passt.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/party/daten.dart';
+import 'package:mordakte/party/kammer_laden.dart';
 import 'package:mordakte_core/mordakte_core.dart' show FallCode;
 import 'package:mordakte_core/party_druck.dart';
 
@@ -38,5 +40,21 @@ void main() {
         }
       }, timeout: const Timeout(Duration(minutes: 5)));
     }
+
+    test('Kammerspiel auf $kuerzel: kein deutscher Text, und jede Personenzahl passt auf ihre Seiten', () async {
+      sprache.value = kuerzel;
+      final felder = jsonDecode(await rootBundle.loadString('content/sprachen/felder.json')) as Map;
+      final eigennamen = RegExp((felder['eigennamen'] as List).cast<String>().map(RegExp.escape).join('|'));
+      for (final d in kammerInhaltDateien) {
+        final text = await inhalte(rootBundle).loadString('$kammerInhaltOrdner/$d');
+        expect(RegExp('[^"]*[äöüßÄÖÜ„][^"]*').allMatches(text.replaceAll(eigennamen, '')).map((m) => m[0]), isEmpty, reason: d);
+      }
+      final (:inhalt, :stil) = await kammerGrundlageLaden();
+      for (var personen = inhalt.fall.personenMin; personen <= inhalt.fall.personenMax; personen++) {
+        final k = KammerKontext(inhalt, personen: personen, stil: stil, detektiv: personen.isEven ? 'w' : 'm');
+        expect((await kammerAlles(k)).bytes, isNotEmpty);
+        if (personen == inhalt.fall.personenMax) expect(await kammerEinzeldateien(k), isNotEmpty);
+      }
+    }, timeout: const Timeout(Duration(minutes: 5)));
   }
 }

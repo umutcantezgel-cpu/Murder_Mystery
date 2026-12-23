@@ -22,7 +22,7 @@ Directory? _downloads() {
       if (pfad != null && Directory(pfad).existsSync()) return Directory(pfad);
     }
   }
-  final d = Directory('$heim${Platform.pathSeparator}Downloads');
+  final d = Directory([heim, 'Downloads'].join(Platform.pathSeparator));
   return d.existsSync() ? d : Directory(heim);
 }
 

@@ -74,7 +74,7 @@ class GespraechsSzene extends StatelessWidget {
                 ),
               ),
               // Erzähler und Figur sprechen den Text; mit jeder Antwort den nächsten.
-              AussageStimme(key: ValueKey('hoeren-$schritt'), sitzung: sitzung, kennung: lauf.kennung, text: jetzt.figur, vonSelbst: true),
+              AussageStimme(key: ValueKey('hoeren-$schritt'), sitzung: sitzung, kennung: lauf.kennung, text: jetzt.figur, vonSelbst: 0),
             ],
           ),
           const SizedBox(height: 8),

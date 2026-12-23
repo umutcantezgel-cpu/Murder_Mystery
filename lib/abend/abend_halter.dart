@@ -1,12 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:mordakte_core/runden.dart' show AbendErgebnis;
 
+import '../meta/progression.dart' show AbendUmstand;
 import '../party/sitzung.dart';
 
 /// Was vom beendeten Abend für die Belohnung bleibt. Es enthält keine Sitzung:
 /// Die Abendseite räumt sie ab, bevor die Belohnungsseite öffnet.
 class AbendAbschluss {
-  const AbendAbschluss({required this.abendId, required this.ergebnis, this.punkte = 0, this.endeName = ''});
+  const AbendAbschluss({required this.abendId, required this.ergebnis, this.punkte = 0, this.endeName = '', this.umstand = const AbendUmstand()});
 
   /// Stabile Kennung des Abends (Doppelbuchungssperre des Geräts).
   final String abendId;
@@ -17,6 +18,9 @@ class AbendAbschluss {
 
   /// Name des erreichten Endes (Untertitel der Belohnungsseite).
   final String endeName;
+
+  /// Solo, online, langer Abend: zählt für die Erfolge.
+  final AbendUmstand umstand;
 }
 
 /// Hält den laufenden Abend zwischen dem Assistenten (`/abend/neu`) und der

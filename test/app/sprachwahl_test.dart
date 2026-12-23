@@ -53,13 +53,22 @@ void main() {
     expect((await SharedPreferences.getInstance()).getString('mordakte.sprache'), 'en');
   });
 
-  test('Der Start nimmt die gemerkte Sprache, Unbekanntes bleibt Deutsch', () async {
-    SharedPreferences.setMockInitialValues({'mordakte.sprache': 'en'});
-    await Sprachwahl.starten();
-    expect(sprache.value, 'en');
-    sprache.value = 'de';
-    SharedPreferences.setMockInitialValues({'mordakte.sprache': 'xx'});
-    await Sprachwahl.starten();
-    expect(sprache.value, 'de');
+  testWidgets('Der Start nimmt die gemerkte Sprache, sonst die des Geräts', (tester) async {
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    Future<String> start(String? gemerkt, List<Locale> geraet) async {
+      SharedPreferences.setMockInitialValues({'mordakte.sprache': ?gemerkt});
+      tester.platformDispatcher.localesTestValue = geraet;
+      await Sprachwahl.starten();
+      return sprache.value;
+    }
+
+    const deutsch = [Locale('de', 'AT')];
+    const franzoesisch = [Locale('fr', 'FR')];
+    expect(await start('en', deutsch), 'en');
+    expect(await start('de', franzoesisch), 'de');
+    expect(await start(null, deutsch), 'de');
+    expect(await start(null, franzoesisch), 'en');
+    expect(await start(null, const [Locale('fr'), Locale('de')]), 'de');
+    expect(await start('xx', deutsch), 'de');
   });
 }

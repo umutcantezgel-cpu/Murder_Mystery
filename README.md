@@ -109,6 +109,12 @@ Aussehen). Sie ändern nie Fakten, Punkte oder Ende. Du bekommst sie am Abendend
 Täterkarte bei richtiger Anklage, legendäre Karte beim Meister-Ende, solo und reihum eine Karte einer Figur vom
 Tisch) und bei Funden beim Erkunden.
 
+### 5. Vier Wahrheiten
+
+Sieben der acht Akten haben je vier mögliche Täter. Jede richtige Anklage öffnet das **Nachspiel** dieses Täters
+(`content/party/zusatz/<akte>/nachspiel.json`): ein Blatt, das erzählt, wie es weiterging. Die Seite der Akte zeigt
+je Täter einen Umschlag, und ein neuer Abend mit Zufalls-Code bringt meistens jemanden, den das Gerät noch nicht hatte.
+
 ## Die acht Akten
 
 | Akte | Ton | Rollen | Besonderes |
@@ -169,7 +175,8 @@ krimidinner/              Kanon „Spuk im Gewölbe“ (unverändert)
    und prüfen mit `--pruefen`, ob das Bündel noch dem Konverter entspricht (Drift):
    - Krimidinner (im Ordner `packages/krimidinner_kanon`): `dart run bin/akte_export.dart --akte <id>`
    - klassisches Szenario (im Ordner `packages/mordakte_core`): `dart run bin/akte_klassik_<id>.dart`
-3. **Karten** in `content/karten/<id>.json` und **Erkundungsorte** in `content/party/zusatz/<id>/abstecher.json`.
+3. **Karten** in `content/karten/<id>.json` und **Erkundungsorte** in `content/party/zusatz/<id>/abstecher.json`;
+   dort liegt auch `nachspiel.json` mit einem Blatt je Täter-Pfad (`test/abend/nachspiel_test.dart` prüft es).
 4. **Prüfen** (im Ordner `packages/mordakte_core`):
    `dart run bin/akte_pruefen.dart --fall <id>` (Schema, Verweise, Simulator, Beweise, Karte, Texte, Besetzung,
    vollständiger Abend) und `dart run bin/karten_pruefen.dart`.

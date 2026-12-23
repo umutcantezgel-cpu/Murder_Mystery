@@ -33,9 +33,18 @@ defaults:
 
 jobs:
   ios:
-    name: iOS-Simulator
-    runs-on: macos-15-intel
+    name: iOS-Simulator auf ${{ matrix.rechner }}
+    # Auf Intel friert der Simulator mit einem großen iPhone beim Zeichnen der Karte ein, darum dort das kleine.
+    # ARM-Rechner sind schneller, aber oft nicht frei; GitHub bricht den Lauf dann nach 15 Minuten ab.
+    runs-on: ${{ matrix.rechner }}
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {rechner: macos-15-intel, geraete: klein}
+          - {rechner: macos-26, geraete: iPhone iPad}
+          - {rechner: macos-15, geraete: iPhone iPad}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,11 +76,13 @@ jobs:
           flutter build ios "${args[@]}"
       - name: Abend spielen und Bilder machen
         timeout-minutes: 50
+        env:
+          GERAETE: ${{ matrix.geraete }}
         run: bash tool/ci/ios_start.sh build/ios/iphonesimulator/Runner.app build/geraetestart
       - name: Bilder sichern
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: ios-start
+          name: ios-${{ matrix.rechner }}
           path: build/geraetestart
           retention-days: 14

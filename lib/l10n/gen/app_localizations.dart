@@ -2143,6 +2143,54 @@ abstract class L {
   /// **'Befragen'**
   String get dialogue_topics;
 
+  /// No description provided for @ziel_durchsuchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Durchsuchen'**
+  String get ziel_durchsuchen;
+
+  /// No description provided for @ziel_analysieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Analysieren'**
+  String get ziel_analysieren;
+
+  /// No description provided for @ziel_verstecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Verstecken'**
+  String get ziel_verstecken;
+
+  /// No description provided for @ziel_rauskommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Rauskommen'**
+  String get ziel_rauskommen;
+
+  /// No description provided for @ziel_untersuchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Untersuchen'**
+  String get ziel_untersuchen;
+
+  /// No description provided for @ziel_spur.
+  ///
+  /// In de, this message translates to:
+  /// **'Spur untersuchen'**
+  String get ziel_spur;
+
+  /// No description provided for @ziel_aufheben.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufheben'**
+  String get ziel_aufheben;
+
+  /// No description provided for @ziel_wiederbeleben.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederbeleben'**
+  String get ziel_wiederbeleben;
+
   /// No description provided for @topic_alibi.
   ///
   /// In de, this message translates to:
@@ -2785,6 +2833,126 @@ abstract class L {
   /// **'Beste Serie'**
   String get stat_best_streak;
 
+  /// No description provided for @stat_abende.
+  ///
+  /// In de, this message translates to:
+  /// **'Abende'**
+  String get stat_abende;
+
+  /// No description provided for @stat_akten.
+  ///
+  /// In de, this message translates to:
+  /// **'Akten'**
+  String get stat_akten;
+
+  /// No description provided for @stat_enden.
+  ///
+  /// In de, this message translates to:
+  /// **'Enden'**
+  String get stat_enden;
+
+  /// No description provided for @stat_karten.
+  ///
+  /// In de, this message translates to:
+  /// **'Karten'**
+  String get stat_karten;
+
+  /// No description provided for @ach_geloest3.
+  ///
+  /// In de, this message translates to:
+  /// **'Drei Treffer'**
+  String get ach_geloest3;
+
+  /// No description provided for @ach_geloest3_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Überführe an drei Abenden die richtige Person.'**
+  String get ach_geloest3_desc;
+
+  /// No description provided for @ach_justizirrtum.
+  ///
+  /// In de, this message translates to:
+  /// **'Auch Kommissare irren'**
+  String get ach_justizirrtum;
+
+  /// No description provided for @ach_justizirrtum_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Klage die falsche Person an.'**
+  String get ach_justizirrtum_desc;
+
+  /// No description provided for @ach_abstecher.
+  ///
+  /// In de, this message translates to:
+  /// **'Umwege lohnen sich'**
+  String get ach_abstecher;
+
+  /// No description provided for @ach_abstecher_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Bring von einem Abstecher etwas mit.'**
+  String get ach_abstecher_desc;
+
+  /// No description provided for @ach_solo.
+  ///
+  /// In de, this message translates to:
+  /// **'Einzelgänger'**
+  String get ach_solo;
+
+  /// No description provided for @ach_solo_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließe einen Abend ganz allein ab.'**
+  String get ach_solo_desc;
+
+  /// No description provided for @ach_lang.
+  ///
+  /// In de, this message translates to:
+  /// **'Lange Nacht'**
+  String get ach_lang;
+
+  /// No description provided for @ach_lang_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Spiele einen langen Abend bis zum Schluss.'**
+  String get ach_lang_desc;
+
+  /// No description provided for @ach_alle_enden.
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Wahrheiten'**
+  String get ach_alle_enden;
+
+  /// No description provided for @ach_alle_enden_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Erreiche in einer Akte alle vier Enden.'**
+  String get ach_alle_enden_desc;
+
+  /// No description provided for @ach_karten25.
+  ///
+  /// In de, this message translates to:
+  /// **'Dickes Sammelalbum'**
+  String get ach_karten25;
+
+  /// No description provided for @ach_karten25_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Sammle 25 verschiedene Karten.'**
+  String get ach_karten25_desc;
+
+  /// No description provided for @ach_abende10.
+  ///
+  /// In de, this message translates to:
+  /// **'Stammkundschaft'**
+  String get ach_abende10;
+
+  /// No description provided for @ach_abende10_desc.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließe zehn Abende ab.'**
+  String get ach_abende10_desc;
+
   /// No description provided for @ach_first_case.
   ///
   /// In de, this message translates to:
@@ -2854,7 +3022,7 @@ abstract class L {
   /// No description provided for @ach_all_scenarios_desc.
   ///
   /// In de, this message translates to:
-  /// **'Löse jedes Szenario mindestens einmal.'**
+  /// **'Löse jede Akte mindestens einmal.'**
   String get ach_all_scenarios_desc;
 
   /// No description provided for @ach_streak5.
@@ -4543,6 +4711,18 @@ abstract class L {
   /// **'Neuer Rang: {rang}'**
   String abend_belohnung_rang_semantik(String rang);
 
+  /// No description provided for @abend_belohnung_erfolge.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Erfolge'**
+  String get abend_belohnung_erfolge;
+
+  /// No description provided for @abend_belohnung_garderobe.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Profil: {sachen}'**
+  String abend_belohnung_garderobe(String sachen);
+
   /// No description provided for @abend_belohnung_bereits.
   ///
   /// In de, this message translates to:
@@ -4710,6 +4890,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.'**
   String get online_qr_hinweis;
+
+  /// No description provided for @online_qr_hinweis_web.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.'**
+  String get online_qr_hinweis_web;
 
   /// No description provided for @online_tisch_titel.
   ///
@@ -5992,7 +6178,7 @@ abstract class L {
   /// Profil: Hinweis unter der Überschrift Plattenkiste
   ///
   /// In de, this message translates to:
-  /// **'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.'**
+  /// **'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.'**
   String get platten_hinweis;
 
   /// Profil: leere Plattenhülle, deren Akte noch niemand gespielt hat
@@ -8712,6 +8898,126 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Noch auf Deutsch: {akten}'**
   String sprache_fehlt(String akten);
+
+  /// No description provided for @schreibmaschine_tippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen'**
+  String get schreibmaschine_tippen;
+
+  /// No description provided for @schreibmaschine_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Leerzeichen'**
+  String get schreibmaschine_leer;
+
+  /// No description provided for @schreibmaschine_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get schreibmaschine_loeschen;
+
+  /// No description provided for @schreibmaschine_umschalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Umschalten'**
+  String get schreibmaschine_umschalten;
+
+  /// No description provided for @schreibmaschine_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get schreibmaschine_fertig;
+
+  /// Seite einer Akte: Kopf über den Umschlägen, einer je möglichem Täter
+  ///
+  /// In de, this message translates to:
+  /// **'{n, select, 4{Vier Wahrheiten} other{{n} Wahrheiten}}'**
+  String wahrheit_titel(String n);
+
+  /// Seite einer Akte mit nur einem Täter: Kopf über dem Umschlag
+  ///
+  /// In de, this message translates to:
+  /// **'Wie es weiterging'**
+  String get wahrheit_titel_eine;
+
+  /// Noch keine Wahrheit gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.'**
+  String wahrheit_hinweis_start(String n);
+
+  /// Einige, aber nicht alle Wahrheiten gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Am nächsten Abend ist es meistens jemand anderes. Sicher ist das nie.'**
+  String get wahrheit_hinweis_weiter;
+
+  /// Alle Wahrheiten gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.'**
+  String get wahrheit_hinweis_alle;
+
+  /// Akte mit nur einem Täter, noch nicht gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.'**
+  String get wahrheit_hinweis_eine;
+
+  /// Akte mit nur einem Täter, gelöst
+  ///
+  /// In de, this message translates to:
+  /// **'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.'**
+  String get wahrheit_hinweis_eine_offen;
+
+  /// Gelöste Wahrheiten einer Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{geloest} von {n} gelöst'**
+  String wahrheit_stand(int geloest, int n);
+
+  /// Umschlag, der noch zu ist
+  ///
+  /// In de, this message translates to:
+  /// **'Versiegelt'**
+  String get wahrheit_versiegelt;
+
+  /// Umschlag eines Täters, der schon einmal dran war, aber nicht richtig angeklagt wurde
+  ///
+  /// In de, this message translates to:
+  /// **'Entwischt'**
+  String get wahrheit_entwischt;
+
+  /// Unter einem offenen Umschlag: Nachspiel lesen
+  ///
+  /// In de, this message translates to:
+  /// **'Lesen'**
+  String get wahrheit_lesen;
+
+  /// Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt
+  ///
+  /// In de, this message translates to:
+  /// **'Weglegen'**
+  String get wahrheit_weglegen;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Offener Umschlag: {name}'**
+  String wahrheit_umschlag_offen(String name);
+
+  /// Belohnungsseite: Kopf über dem Nachspiel
+  ///
+  /// In de, this message translates to:
+  /// **'Nachspiel'**
+  String get nachspiel_marke;
+
+  /// Belohnungsseite nach einer falschen Anklage: Aufschrift auf dem Umschlag
+  ///
+  /// In de, this message translates to:
+  /// **'Bleibt zu, bis die Anklage stimmt'**
+  String get nachspiel_zu;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

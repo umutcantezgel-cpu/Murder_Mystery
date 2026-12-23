@@ -96,14 +96,14 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
                   ),
                   const SizedBox(height: 14),
                   if (offen.length == 1)
-                    _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: offen.single, vonSelbst: true))
+                    _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: offen.single, vonSelbst: 0))
                   else
                     _Tisch(
                       blaetter: [
                         for (final (i, g) in offen.indexed)
                           i < offen.length - 1
-                              ? BotSprechblase(sitzung: s, gespraech: g)
-                              : _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g)),
+                              ? BotSprechblase(sitzung: s, gespraech: g, vonSelbst: i)
+                              : _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: g, vonSelbst: i)),
                       ],
                     ),
                 ],
@@ -178,12 +178,13 @@ class _Stapel extends StatelessWidget {
 /// mit wem sie spricht, das Thema als getipptes Formularfeld und die Aussage
 /// in Kursive auf dem Blatt.
 class BotSprechblase extends StatelessWidget {
-  const BotSprechblase({super.key, required this.sitzung, required this.gespraech, this.vonSelbst = false});
+  const BotSprechblase({super.key, required this.sitzung, required this.gespraech, this.vonSelbst});
   final PartySitzung sitzung;
   final BotGespraech gespraech;
 
-  /// Die Figur spricht, sobald ihr Protokoll obenauf liegt (nicht im Notizbuch).
-  final bool vonSelbst;
+  /// Die Figur spricht, sobald ihr Protokoll obenauf liegt (nicht im Notizbuch). Liegen mehrere
+  /// nebeneinander, sprechen sie in dieser Reihenfolge.
+  final int? vonSelbst;
 
   @override
   Widget build(BuildContext context) {

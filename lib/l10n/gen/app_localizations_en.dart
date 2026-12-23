@@ -1218,6 +1218,30 @@ class LEn extends L {
   String get dialogue_topics => 'Question';
 
   @override
+  String get ziel_durchsuchen => 'Search';
+
+  @override
+  String get ziel_analysieren => 'Analyse';
+
+  @override
+  String get ziel_verstecken => 'Hide';
+
+  @override
+  String get ziel_rauskommen => 'Come out';
+
+  @override
+  String get ziel_untersuchen => 'Examine';
+
+  @override
+  String get ziel_spur => 'Examine the trace';
+
+  @override
+  String get ziel_aufheben => 'Pick up';
+
+  @override
+  String get ziel_wiederbeleben => 'Revive';
+
+  @override
   String get topic_alibi => 'Where were you at the time of the crime?';
 
   @override
@@ -1571,6 +1595,66 @@ class LEn extends L {
   String get stat_best_streak => 'Best streak';
 
   @override
+  String get stat_abende => 'Evenings';
+
+  @override
+  String get stat_akten => 'Cases';
+
+  @override
+  String get stat_enden => 'Endings';
+
+  @override
+  String get stat_karten => 'Cards';
+
+  @override
+  String get ach_geloest3 => 'Three for three';
+
+  @override
+  String get ach_geloest3_desc => 'Accuse the right person on three evenings.';
+
+  @override
+  String get ach_justizirrtum => 'Even inspectors make mistakes';
+
+  @override
+  String get ach_justizirrtum_desc => 'Accuse the wrong person.';
+
+  @override
+  String get ach_abstecher => 'Worth the detour';
+
+  @override
+  String get ach_abstecher_desc => 'Bring something back from a side trip.';
+
+  @override
+  String get ach_solo => 'Lone wolf';
+
+  @override
+  String get ach_solo_desc => 'Finish an evening all on your own.';
+
+  @override
+  String get ach_lang => 'Long night';
+
+  @override
+  String get ach_lang_desc => 'Play a long evening to the very end.';
+
+  @override
+  String get ach_alle_enden => 'Every which way';
+
+  @override
+  String get ach_alle_enden_desc => 'Reach all four endings in one case.';
+
+  @override
+  String get ach_karten25 => 'Bulging album';
+
+  @override
+  String get ach_karten25_desc => 'Collect 25 different cards.';
+
+  @override
+  String get ach_abende10 => 'Regular customer';
+
+  @override
+  String get ach_abende10_desc => 'Finish ten evenings.';
+
+  @override
   String get ach_first_case => 'First file';
 
   @override
@@ -1604,7 +1688,7 @@ class LEn extends L {
   String get ach_all_scenarios => 'All files closed';
 
   @override
-  String get ach_all_scenarios_desc => 'Solve every scenario at least once.';
+  String get ach_all_scenarios_desc => 'Solve every case at least once.';
 
   @override
   String get ach_streak5 => 'A regular at headquarters';
@@ -2607,6 +2691,14 @@ class LEn extends L {
   }
 
   @override
+  String get abend_belohnung_erfolge => 'New achievements';
+
+  @override
+  String abend_belohnung_garderobe(String sachen) {
+    return 'New in your profile: $sachen';
+  }
+
+  @override
   String get abend_belohnung_bereits =>
       'This evening has already been counted.';
 
@@ -2705,6 +2797,10 @@ class LEn extends L {
   @override
   String get online_qr_hinweis =>
       'Scan it, or tap “Join” in the agency and enter the code.';
+
+  @override
+  String get online_qr_hinweis_web =>
+      'Scan with a phone camera. You can join right in the browser, nothing to install.';
 
   @override
   String get online_tisch_titel => 'At the table';
@@ -5034,4 +5130,84 @@ class LEn extends L {
   String sprache_fehlt(String akten) {
     return 'Still in German: $akten';
   }
+
+  @override
+  String get schreibmaschine_tippen => 'Type';
+
+  @override
+  String get schreibmaschine_leer => 'Space';
+
+  @override
+  String get schreibmaschine_loeschen => 'Delete';
+
+  @override
+  String get schreibmaschine_umschalten => 'Shift';
+
+  @override
+  String get schreibmaschine_fertig => 'Done';
+
+  @override
+  String wahrheit_titel(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'Four Truths',
+      'other': '$n Truths',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get wahrheit_titel_eine => 'What Happened Next';
+
+  @override
+  String wahrheit_hinweis_start(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'four people',
+      'other': '$n people',
+    });
+    return 'In this case it could have been any of $_temp0. Who did it changes from evening to evening. There is an envelope here for each of them, with the epilogue inside. It opens as soon as you accuse the right person.';
+  }
+
+  @override
+  String get wahrheit_hinweis_weiter =>
+      'Next time it will usually be somebody else. But you can never be sure.';
+
+  @override
+  String get wahrheit_hinweis_alle =>
+      'All the envelopes are open. Nobody knows more about this case than you do.';
+
+  @override
+  String get wahrheit_hinweis_eine =>
+      'This envelope tells you what happened next. It opens as soon as you accuse the right person.';
+
+  @override
+  String get wahrheit_hinweis_eine_offen =>
+      'The envelope is open. Tap it to put the letter on the table.';
+
+  @override
+  String wahrheit_stand(int geloest, int n) {
+    return '$geloest of $n solved';
+  }
+
+  @override
+  String get wahrheit_versiegelt => 'Sealed';
+
+  @override
+  String get wahrheit_entwischt => 'Got away';
+
+  @override
+  String get wahrheit_lesen => 'Read';
+
+  @override
+  String get wahrheit_weglegen => 'Put away';
+
+  @override
+  String wahrheit_umschlag_offen(String name) {
+    return 'Open envelope: $name';
+  }
+
+  @override
+  String get nachspiel_marke => 'Epilogue';
+
+  @override
+  String get nachspiel_zu => 'Stays shut until you accuse the right person';
 }

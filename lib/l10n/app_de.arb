@@ -784,6 +784,14 @@
   },
   "clue_unknown": "Ein unleserlicher Zettel.",
   "dialogue_topics": "Befragen",
+  "ziel_durchsuchen": "Durchsuchen",
+  "ziel_analysieren": "Analysieren",
+  "ziel_verstecken": "Verstecken",
+  "ziel_rauskommen": "Rauskommen",
+  "ziel_untersuchen": "Untersuchen",
+  "ziel_spur": "Spur untersuchen",
+  "ziel_aufheben": "Aufheben",
+  "ziel_wiederbeleben": "Wiederbeleben",
   "topic_alibi": "Wo waren Sie zur Tatzeit?",
   "topic_victim": "Was wissen Sie über das Opfer?",
   "topic_observation": "Ist Ihnen etwas aufgefallen?",
@@ -967,6 +975,26 @@
   "stat_revives": "Rettungen",
   "stat_combos": "Kombinationen",
   "stat_best_streak": "Beste Serie",
+  "stat_abende": "Abende",
+  "stat_akten": "Akten",
+  "stat_enden": "Enden",
+  "stat_karten": "Karten",
+  "ach_geloest3": "Drei Treffer",
+  "ach_geloest3_desc": "Überführe an drei Abenden die richtige Person.",
+  "ach_justizirrtum": "Auch Kommissare irren",
+  "ach_justizirrtum_desc": "Klage die falsche Person an.",
+  "ach_abstecher": "Umwege lohnen sich",
+  "ach_abstecher_desc": "Bring von einem Abstecher etwas mit.",
+  "ach_solo": "Einzelgänger",
+  "ach_solo_desc": "Schließe einen Abend ganz allein ab.",
+  "ach_lang": "Lange Nacht",
+  "ach_lang_desc": "Spiele einen langen Abend bis zum Schluss.",
+  "ach_alle_enden": "Vier Wahrheiten",
+  "ach_alle_enden_desc": "Erreiche in einer Akte alle vier Enden.",
+  "ach_karten25": "Dickes Sammelalbum",
+  "ach_karten25_desc": "Sammle 25 verschiedene Karten.",
+  "ach_abende10": "Stammkundschaft",
+  "ach_abende10_desc": "Schließe zehn Abende ab.",
   "ach_first_case": "Erste Akte",
   "ach_first_case_desc": "Schließe deinen ersten Fall ab.",
   "ach_perfect": "Lückenlos",
@@ -978,7 +1006,7 @@
   "ach_secret": "Das Geheimnis",
   "ach_secret_desc": "Entdecke ein geheimes Ende.",
   "ach_all_scenarios": "Alle Akten geschlossen",
-  "ach_all_scenarios_desc": "Löse jedes Szenario mindestens einmal.",
+  "ach_all_scenarios_desc": "Löse jede Akte mindestens einmal.",
   "ach_streak5": "Stammgast im Präsidium",
   "ach_streak5_desc": "Ermittle fünf Tage in Folge.",
   "ach_ghost_helper": "Stimme aus dem Jenseits",
@@ -1612,6 +1640,15 @@
       }
     }
   },
+  "abend_belohnung_erfolge": "Neue Erfolge",
+  "abend_belohnung_garderobe": "Neu im Profil: {sachen}",
+  "@abend_belohnung_garderobe": {
+    "placeholders": {
+      "sachen": {
+        "type": "String"
+      }
+    }
+  },
   "abend_belohnung_bereits": "Dieser Abend ist schon verbucht.",
   "abend_belohnung_laedt": "Die Belohnung wird gezählt …",
   "abend_belohnung_fehler": "Die Belohnung konnte nicht verbucht werden.",
@@ -1664,13 +1701,18 @@
   "@online_einladung_text": {
     "description": "Nachricht, die der Gastgeber verschickt",
     "placeholders": {
-      "link": {"type": "String"},
-      "code": {"type": "String"}
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
     }
   },
   "online_kopiert": "Kopiert",
   "online_qr_semantik": "QR-Code zum Beitreten",
   "online_qr_hinweis": "Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.",
+  "online_qr_hinweis_web": "Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.",
   "online_tisch_titel": "Am Tisch",
   "online_tisch_leer": "Noch ist niemand beigetreten.",
   "online_spielleitung": "Gastgeber",
@@ -2221,7 +2263,7 @@
   "@platten_titel": {
     "description": "Profil: Überschrift der Schallplatten mit der Musik der gespielten Akten"
   },
-  "platten_hinweis": "Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.",
+  "platten_hinweis": "Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.",
   "@platten_hinweis": {
     "description": "Profil: Hinweis unter der Überschrift Plattenkiste"
   },
@@ -4302,9 +4344,23 @@
     "description": "Streifzug (M7b): Erzähler: Überschrift der Zuschauerkarte im langen Abend"
   },
   "common_nummer": "Nr. {nr}",
-  "@common_nummer": {"description": "Laufende Nummer auf Karten und Ausweisen", "placeholders": {"nr": {"type": "String"}}},
+  "@common_nummer": {
+    "description": "Laufende Nummer auf Karten und Ausweisen",
+    "placeholders": {
+      "nr": {
+        "type": "String"
+      }
+    }
+  },
   "common_zitat": "„{text}“",
-  "@common_zitat": {"description": "Wörtliche Rede in den Anführungszeichen der Sprache", "placeholders": {"text": {"type": "String"}}},
+  "@common_zitat": {
+    "description": "Wörtliche Rede in den Anführungszeichen der Sprache",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
   "rechner_titel": "Bildschirm",
   "@rechner_titel": {
     "description": "Profil am Rechner: Abschnitt mit Vollbild und Größe"
@@ -4423,7 +4479,104 @@
     }
   },
   "sprache_titel": "Sprache",
-  "@sprache_titel": {"description": "Profil: Abschnitt mit der Sprache des Spiels"},
+  "@sprache_titel": {
+    "description": "Profil: Abschnitt mit der Sprache des Spiels"
+  },
   "sprache_fehlt": "Noch auf Deutsch: {akten}",
-  "@sprache_fehlt": {"description": "Profil: Akten, die es in der gewählten Sprache noch nicht gibt", "placeholders": {"akten": {"type": "String"}}}
+  "@sprache_fehlt": {
+    "description": "Profil: Akten, die es in der gewählten Sprache noch nicht gibt",
+    "placeholders": {
+      "akten": {
+        "type": "String"
+      }
+    }
+  },
+  "schreibmaschine_tippen": "Tippen",
+  "schreibmaschine_leer": "Leerzeichen",
+  "schreibmaschine_loeschen": "Löschen",
+  "schreibmaschine_umschalten": "Umschalten",
+  "schreibmaschine_fertig": "Fertig",
+  "wahrheit_titel": "{n, select, 4{Vier Wahrheiten} other{{n} Wahrheiten}}",
+  "@wahrheit_titel": {
+    "description": "Seite einer Akte: Kopf über den Umschlägen, einer je möglichem Täter",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wahrheit_titel_eine": "Wie es weiterging",
+  "@wahrheit_titel_eine": {
+    "description": "Seite einer Akte mit nur einem Täter: Kopf über dem Umschlag"
+  },
+  "wahrheit_hinweis_start": "In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.",
+  "@wahrheit_hinweis_start": {
+    "description": "Noch keine Wahrheit gelöst",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wahrheit_hinweis_weiter": "Am nächsten Abend ist es meistens jemand anderes. Sicher ist das nie.",
+  "@wahrheit_hinweis_weiter": {
+    "description": "Einige, aber nicht alle Wahrheiten gelöst"
+  },
+  "wahrheit_hinweis_alle": "Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.",
+  "@wahrheit_hinweis_alle": {
+    "description": "Alle Wahrheiten gelöst"
+  },
+  "wahrheit_hinweis_eine": "In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.",
+  "@wahrheit_hinweis_eine": {
+    "description": "Akte mit nur einem Täter, noch nicht gelöst"
+  },
+  "wahrheit_hinweis_eine_offen": "Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.",
+  "@wahrheit_hinweis_eine_offen": {
+    "description": "Akte mit nur einem Täter, gelöst"
+  },
+  "wahrheit_stand": "{geloest} von {n} gelöst",
+  "@wahrheit_stand": {
+    "description": "Gelöste Wahrheiten einer Akte",
+    "placeholders": {
+      "geloest": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "wahrheit_versiegelt": "Versiegelt",
+  "@wahrheit_versiegelt": {
+    "description": "Umschlag, der noch zu ist"
+  },
+  "wahrheit_entwischt": "Entwischt",
+  "@wahrheit_entwischt": {
+    "description": "Umschlag eines Täters, der schon einmal dran war, aber nicht richtig angeklagt wurde"
+  },
+  "wahrheit_lesen": "Lesen",
+  "@wahrheit_lesen": {
+    "description": "Unter einem offenen Umschlag: Nachspiel lesen"
+  },
+  "wahrheit_weglegen": "Weglegen",
+  "@wahrheit_weglegen": {
+    "description": "Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt"
+  },
+  "wahrheit_umschlag_offen": "Offener Umschlag: {name}",
+  "@wahrheit_umschlag_offen": {
+    "description": "Für Bildschirmleser",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nachspiel_marke": "Nachspiel",
+  "@nachspiel_marke": {
+    "description": "Belohnungsseite: Kopf über dem Nachspiel"
+  },
+  "nachspiel_zu": "Bleibt zu, bis die Anklage stimmt",
+  "@nachspiel_zu": {
+    "description": "Belohnungsseite nach einer falschen Anklage: Aufschrift auf dem Umschlag"
+  }
 }

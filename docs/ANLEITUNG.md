@@ -117,7 +117,8 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
   Der zweite Tipp gilt in der Android-App und im Browser für jede Datei, auch bei **Rollenhefte einzeln senden**.
   Details: [Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md).
 - **Sammlung**: Deine Karten. Dazu gehört das **Deck** (Abschnitt 8).
-- **Profil**: Name, Rang, Erfahrung und deine Dienstakte.
+- **Profil**: Name, Rang, Erfahrung und deine Dienstakte. Dort stellst du auch die **Sprache** um (Deutsch oder
+  English). Beim ersten Start nimmt das Spiel die Sprache des Geräts, bei anderen Sprachen Englisch.
 
 Hast du noch einen Platz in einem Online-Abend, erscheint oben ein Banner **„Zurück in Raum …“** oder
 **„Zurück zum Abend …“**. Das ist der Weg zurück nach einem Abbruch (Abschnitt 10).
@@ -161,8 +162,10 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
    - *Zeitschätzung* (Schlosskeller, nicht solo): Unter der Rundendauer steht **Ganzer Abend: ca. … Min.**,
      neben jeder Länge des Abends ebenso. Ist die Einstimmung an, rechnet die Schätzung sie mit. Beispiel: kurzer
      Abend mit 15 Minuten und 12 Rollen, ohne Einstimmung ca. 100 Minuten, mit Einstimmung ca. 110.
-   - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus. Gibt es auf dem Gerät keine
-     deutsche Stimme, bleibt der Text auf dem Bildschirm.
+   - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus, bei „Solo mit Bots“ anfangs an.
+     Solo sprechen auch die Verdächtigen ihre Aussagen, und in den Gesprächen auf der Karte wechseln sich
+     Erzähler und Figur ab. Fehlt zu einem Text die Aufnahme, liest die deutsche Stimme des Geräts. Gibt es
+     auch die nicht, bleibt der Text auf dem Bildschirm.
 4. **Start.** Eine Zusammenfassung zeigt Akte, Spielweise, Personen und Rundendauer, im Schlosskeller auch Länge,
    Einstimmung und „Dein Moment“. Darunter siehst du dein **Deck** für diesen Abend. Mit **Deck ändern** passt du
    es an. Dann tippst du auf **Abend beginnen** (bei „Jeder am eigenen Gerät“ auf **Raum öffnen**).
@@ -605,6 +608,22 @@ Nach dem Ende kommt die **Belohnung**. Tippe die Karten an, um sie umzudrehen. D
   eigene Geräte sammelbar),
 - **Erfahrungspunkte** für den Rang.
 
+Stimmte die Anklage, liegt darunter das **Nachspiel** dieses Täters: ein Brief, eine Zeitungsmeldung oder ein
+Aushang, der erzählt, wie es weiterging. Nach einer falschen Anklage bleibt der Umschlag zu.
+
+### Vier Wahrheiten
+
+Sieben Akten haben je vier mögliche Täter, das Gewölbe hat einen. Auf der Seite jeder Akte liegt je Täter ein
+**Umschlag**:
+
+- **offen**, mit Foto und Name: Diesen Täter habt ihr schon richtig angeklagt. Ein Tipp legt das Nachspiel hin.
+- **Entwischt**: Er war schon einmal dran, aber die Anklage traf jemand anderen.
+- **Versiegelt**: Ihn hattet ihr noch nicht. Wer es ist, verrät die Akte nicht.
+
+Mit dem Fall-Code **Zufall** bringt ein neuer Abend meistens jemanden, den dieses Gerät noch nicht hatte. Sicher ist
+das nie, auch gelöste Täter kommen wieder vor. So lässt sich der letzte nicht abzählen. Ein eingegebener Fall-Code
+gilt immer genau so. Online zählt für den Zufall das Gerät, das den Raum öffnet.
+
 Hast du eine Karte schon, wird sie ein weiteres Exemplar. Jeder Abend wird nur **einmal** verbucht.
 Jedes Gerät rechnet seine Belohnung selbst aus, in jeder Spielweise nach derselben Regel. Gäste bekommen die
 Karten ihrer eigenen Rolle.
@@ -723,5 +742,6 @@ debug-signierte APK, deinstalliere die alte einmal.
 **Die iOS-App startet nach einer Woche nicht mehr.** Das ist die Grenze einer kostenlosen Apple-ID.
 Signiere die IPA mit AltStore oder Sideloadly neu.
 
-**Keine Stimme.** Gibt es auf dem Gerät keine deutsche Stimme, steht der Text trotzdem auf dem Bildschirm.
+**Keine Stimme.** Ist im Profil unter „Ton“ der Regler **Erzähler** auf null, bleibt es still. Der Text steht
+immer auch auf dem Bildschirm.
 Mit **Noch einmal vorlesen** liest der Erzähler erneut.

@@ -4,6 +4,27 @@ part of 'figur_rig.dart';
 extension _Kopf on FigurRig {
   static const _r = 7.5;
 
+  /// Offener Mund beim Reden (rund) und Lachen (breit, mit Zähnen).
+  void _offenerMund(Canvas c, _Pose p, double mx, double my, double mb) {
+    final a = p.a;
+    final auf = p.mundAuf, breit = mb * (0.72 + 0.4 * p.lachen);
+    final form = Path()
+      ..moveTo(mx - breit, my - 0.25 * p.lachen)
+      ..quadraticBezierTo(mx, my - 0.9 * (1 - p.lachen) * auf, mx + breit, my - 0.25 * p.lachen)
+      ..quadraticBezierTo(mx + breit * 0.75, my + 2.9 * auf, mx, my + 2.9 * auf)
+      ..quadraticBezierTo(mx - breit * 0.75, my + 2.9 * auf, mx - breit, my - 0.25 * p.lachen)
+      ..close();
+    c.drawPath(form, Paint()..color = const Color(0xFF4A1A1E));
+    if (p.lachen > 0.3) {
+      c.save();
+      c.clipPath(form);
+      c.drawRect(Rect.fromLTRB(mx - breit, my - 0.6, mx + breit, my + 0.55), Paint()..color = const Color(0xFFF6F0E6));
+      c.restore();
+    }
+    final lippe = a.weiblich ? mix(a.haut, const Color(0xFFB23A48), 0.62) : mix(shade(a.haut, -0.5), const Color(0xFF6A2A2A), 0.3);
+    c.drawPath(form, _linie(lippe, a.weiblich ? 0.8 : 0.6));
+  }
+
   Offset _kopfMitte(_Pose p) => Offset(p.seite * 1.2 + p.kopfDrehung * 1.2, p.kopfY + p.nicken + p.blickRunter * 0.7);
 
   void _kopf(Canvas c, _Pose p) {
@@ -62,7 +83,7 @@ extension _Kopf on FigurRig {
       ..quadraticBezierTo(k.dx + v * 1.9, k.dy + r * 1.1, k.dx - kinn + v * 1.7, k.dy + r * 0.98)
       ..cubicTo(k.dx - backe + v, k.dy + r * 0.74, k.dx - h, k.dy + r * 0.36, k.dx - h, k.dy - r * 0.15)
       ..close();
-    if (p.seiteAbs < 0.86) return f;
+    if (p.seiteAbs < 0.93) return f;
     // Profil: Die Nase bricht den Umriss.
     final d = s.sign;
     final nase = Path()
@@ -85,7 +106,7 @@ extension _Kopf on FigurRig {
   void _ohrSeitlich(Canvas c, Offset k, double r, _Pose p) {
     if (p.seiteAbs <= 0.3 || p.a.frisur == Frisur.lang && p.a.hut != 'bun' || p.a.frisur == Frisur.locken) return;
     if (p.a.frisur == Frisur.seitenscheitel && p.a.weiblich) return;
-    _ohr(c, Offset(k.dx - p.seite.sign * r * (1.02 - 0.72 * p.seiteAbs), k.dy + r * 0.16), -p.seite.sign, p);
+    _ohr(c, Offset(k.dx - p.seite.sign * r * (1.02 - 0.48 * p.seiteAbs), k.dy + r * 0.16), -p.seite.sign, p);
   }
 
   void _ohr(Canvas c, Offset o, double v, _Pose p) {
@@ -100,7 +121,9 @@ extension _Kopf on FigurRig {
     final a = p.a;
     final f = p.front.clamp(0.0, 1.0);
     final s = p.seite;
-    final mitte = k.dx + s * r * 0.54;
+    final mitte = k.dx + s * r * 0.43;
+    // Ganz von der Seite bleibt nur das nahe Auge.
+    final beide = p.seiteAbs < 0.93;
     final abstand = r * 0.43 * (0.4 + 0.6 * f);
     final augenY = k.dy + r * 0.13;
     final haarig = shade(a.haar, a.grau ? -0.18 : -0.22);
@@ -137,8 +160,8 @@ extension _Kopf on FigurRig {
 
     // Augen.
     final weiten = <(double, double)>[
-      if (f > 0.35 || s > 0) (mitte + abstand, s < -0.2 ? 0.8 : 1.0),
-      if (f > 0.35 || s < 0) (mitte - abstand, s > 0.2 ? 0.8 : 1.0),
+      if (beide || s > 0) (mitte + abstand, s < -0.2 ? 0.8 : 1.0),
+      if (beide || s < 0) (mitte - abstand, s > 0.2 ? 0.8 : 1.0),
     ];
     final runter = p.blickRunter * 0.5;
     final blick = s * 0.55 + p.kopfDrehung * 0.45;
@@ -151,6 +174,14 @@ extension _Kopf on FigurRig {
             ..moveTo(ex - b, augenY)
             ..quadraticBezierTo(ex, augenY + 0.9, ex + b, augenY),
           _linie(wimper, 0.85),
+        );
+      } else if (p.lachen > 0.5) {
+        // Lachend werden die Augen zu kleinen Bögen.
+        c.drawPath(
+          Path()
+            ..moveTo(ex - b, augenY + 0.6)
+            ..quadraticBezierTo(ex, augenY - 1.5, ex + b, augenY + 0.6),
+          _linie(wimper, 0.95),
         );
       } else {
         // Außen etwas höher als innen: offener, wacher Blick.
@@ -184,7 +215,7 @@ extension _Kopf on FigurRig {
         }
       }
       // Brauen: kräftig, außen schmaler; beim Befragen gehoben.
-      final hoch = p.befragen ? 0.7 : 0.0;
+      final hoch = p.befragen ? 0.7 : p.redet * (0.35 + 0.35 * math.sin(p.tz * 2.1)) + p.lachen * 0.6;
       final innen = ex >= mitte ? -1.0 : 1.0;
       final by = augenY - (a.weiblich ? 2.95 : 2.6) - hoch;
       c.drawPath(
@@ -197,7 +228,7 @@ extension _Kopf on FigurRig {
 
     // Nase: Rücken im Licht, Schatten an der abgewandten Seite.
     final nx = mitte + s * 1.7, ny = augenY + 1.0;
-    if (p.seiteAbs < 0.86) {
+    if (beide) {
       final d = s.abs() < 0.12 ? 1.0 : s.sign;
       c.drawPath(
         Path()
@@ -211,8 +242,11 @@ extension _Kopf on FigurRig {
 
     // Mund.
     final mb = (a.weiblich ? 1.75 : 2.0) * (0.5 + 0.5 * f);
-    final laecheln = p.befragen ? 0.9 : const [0.55, 0.3, 0.1][ernst];
-    if (a.weiblich) {
+    final ruhig = p.befragen ? 0.9 : const [0.55, 0.3, 0.1][ernst];
+    final laecheln = p.taetigkeit == Taetigkeit.zuhoeren ? ruhig + (0.9 - ruhig) * p.grad : ruhig;
+    if (p.mundAuf > 0.12) {
+      _offenerMund(c, p, mx, my, mb);
+    } else if (a.weiblich) {
       final lippe = mix(a.haut, const Color(0xFFB23A48), 0.62);
       c.drawPath(
         Path()
@@ -370,6 +404,8 @@ extension _Kopf on FigurRig {
         final wolke = Path();
         for (var i = 0; i < 9; i++) {
           final w = math.pi * (0.98 + i * 0.13);
+          // Zur Seite gedreht bleibt die Stirn vorn frei, die Locken sitzen hinten.
+          if (p.seiteAbs > 0.5 && math.cos(w) * s.sign > 0.86) continue;
           wolke.addOval(Rect.fromCircle(center: k + Offset(math.cos(w) * r * 0.98 - s * 0.6, math.sin(w) * r * 0.95 - 0.8), radius: 2.7 + (i % 3) * 0.35));
         }
         for (var i = 0; i < 5; i++) {

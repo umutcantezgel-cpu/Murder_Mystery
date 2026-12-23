@@ -36,7 +36,8 @@ void main() {
   });
 
   test('Alle Geräusche, Einsätze und Atmosphären sind gebacken, nichts liegt herum', () {
-    final da = {for (final f in Directory(_ordner).listSync(recursive: true).whereType<File>()) f.path.substring(_ordner.length + 1)};
+    // Die Stimmen backt eine eigene Werkstatt mit eigenem Verzeichnis.
+    final da = {for (final f in Directory(_ordner).listSync(recursive: true).whereType<File>()) f.path.substring(_ordner.length + 1)}..removeWhere((d) => d.startsWith('stimme/'));
     final soll = {
       for (final n in geraeuschNamen.keys) ...[for (final d in geraeuschDateien(n)) '$d.ogg'],
       for (final n in [...stereoAtmosphaeren.keys, ...stichKatalog.keys]) 'musik/$n.ogg',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../game/game_view.dart';
+import '../game/szenen_erweiterung.dart' show SzenenUmgebung;
 import '../stil/mappe/abend2_bausteine.dart';
 import '../stil/stil.dart';
 import 'karte_session.dart';
@@ -102,7 +103,7 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
             ),
           ),
           // Die Szene malt sonst über ihren Rand in die Kopfzeile mit der Uhr (F6-SPIEL-01).
-          Expanded(child: ClipRect(child: GameView(session: session, steuerung: false))),
+          Expanded(child: ClipRect(child: GameView(session: session, steuerung: false, umgebung: SzenenUmgebung.nacht))),
         ],
       ),
     ),

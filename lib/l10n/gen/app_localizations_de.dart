@@ -1227,6 +1227,30 @@ class LDe extends L {
   String get dialogue_topics => 'Befragen';
 
   @override
+  String get ziel_durchsuchen => 'Durchsuchen';
+
+  @override
+  String get ziel_analysieren => 'Analysieren';
+
+  @override
+  String get ziel_verstecken => 'Verstecken';
+
+  @override
+  String get ziel_rauskommen => 'Rauskommen';
+
+  @override
+  String get ziel_untersuchen => 'Untersuchen';
+
+  @override
+  String get ziel_spur => 'Spur untersuchen';
+
+  @override
+  String get ziel_aufheben => 'Aufheben';
+
+  @override
+  String get ziel_wiederbeleben => 'Wiederbeleben';
+
+  @override
   String get topic_alibi => 'Wo waren Sie zur Tatzeit?';
 
   @override
@@ -1580,6 +1604,67 @@ class LDe extends L {
   String get stat_best_streak => 'Beste Serie';
 
   @override
+  String get stat_abende => 'Abende';
+
+  @override
+  String get stat_akten => 'Akten';
+
+  @override
+  String get stat_enden => 'Enden';
+
+  @override
+  String get stat_karten => 'Karten';
+
+  @override
+  String get ach_geloest3 => 'Drei Treffer';
+
+  @override
+  String get ach_geloest3_desc =>
+      'Überführe an drei Abenden die richtige Person.';
+
+  @override
+  String get ach_justizirrtum => 'Auch Kommissare irren';
+
+  @override
+  String get ach_justizirrtum_desc => 'Klage die falsche Person an.';
+
+  @override
+  String get ach_abstecher => 'Umwege lohnen sich';
+
+  @override
+  String get ach_abstecher_desc => 'Bring von einem Abstecher etwas mit.';
+
+  @override
+  String get ach_solo => 'Einzelgänger';
+
+  @override
+  String get ach_solo_desc => 'Schließe einen Abend ganz allein ab.';
+
+  @override
+  String get ach_lang => 'Lange Nacht';
+
+  @override
+  String get ach_lang_desc => 'Spiele einen langen Abend bis zum Schluss.';
+
+  @override
+  String get ach_alle_enden => 'Vier Wahrheiten';
+
+  @override
+  String get ach_alle_enden_desc => 'Erreiche in einer Akte alle vier Enden.';
+
+  @override
+  String get ach_karten25 => 'Dickes Sammelalbum';
+
+  @override
+  String get ach_karten25_desc => 'Sammle 25 verschiedene Karten.';
+
+  @override
+  String get ach_abende10 => 'Stammkundschaft';
+
+  @override
+  String get ach_abende10_desc => 'Schließe zehn Abende ab.';
+
+  @override
   String get ach_first_case => 'Erste Akte';
 
   @override
@@ -1613,7 +1698,7 @@ class LDe extends L {
   String get ach_all_scenarios => 'Alle Akten geschlossen';
 
   @override
-  String get ach_all_scenarios_desc => 'Löse jedes Szenario mindestens einmal.';
+  String get ach_all_scenarios_desc => 'Löse jede Akte mindestens einmal.';
 
   @override
   String get ach_streak5 => 'Stammgast im Präsidium';
@@ -2623,6 +2708,14 @@ class LDe extends L {
   }
 
   @override
+  String get abend_belohnung_erfolge => 'Neue Erfolge';
+
+  @override
+  String abend_belohnung_garderobe(String sachen) {
+    return 'Neu im Profil: $sachen';
+  }
+
+  @override
   String get abend_belohnung_bereits => 'Dieser Abend ist schon verbucht.';
 
   @override
@@ -2720,6 +2813,10 @@ class LDe extends L {
   @override
   String get online_qr_hinweis =>
       'Scannen oder in der Detektei auf „Beitreten“ tippen und den Code eingeben.';
+
+  @override
+  String get online_qr_hinweis_web =>
+      'Mit der Handykamera scannen. Mitspielen geht direkt im Browser, ohne Installation.';
 
   @override
   String get online_tisch_titel => 'Am Tisch';
@@ -3466,7 +3563,7 @@ class LDe extends L {
 
   @override
   String get platten_hinweis =>
-      'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei.';
+      'Jede gespielte Akte bringt ihre Musik mit. Tippt eine Platte an, dann läuft sie in der Detektei. Noch ein Tipp dreht sie um.';
 
   @override
   String get platten_leer => 'Noch verschlossen';
@@ -5047,4 +5144,84 @@ class LDe extends L {
   String sprache_fehlt(String akten) {
     return 'Noch auf Deutsch: $akten';
   }
+
+  @override
+  String get schreibmaschine_tippen => 'Tippen';
+
+  @override
+  String get schreibmaschine_leer => 'Leerzeichen';
+
+  @override
+  String get schreibmaschine_loeschen => 'Löschen';
+
+  @override
+  String get schreibmaschine_umschalten => 'Umschalten';
+
+  @override
+  String get schreibmaschine_fertig => 'Fertig';
+
+  @override
+  String wahrheit_titel(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'Vier Wahrheiten',
+      'other': '$n Wahrheiten',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get wahrheit_titel_eine => 'Wie es weiterging';
+
+  @override
+  String wahrheit_hinweis_start(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '4': 'vier Leute',
+      'other': '$n Leute',
+    });
+    return 'In dieser Akte könnten es $_temp0 gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.';
+  }
+
+  @override
+  String get wahrheit_hinweis_weiter =>
+      'Am nächsten Abend ist es meistens jemand anderes. Sicher ist das nie.';
+
+  @override
+  String get wahrheit_hinweis_alle =>
+      'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.';
+
+  @override
+  String get wahrheit_hinweis_eine =>
+      'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.';
+
+  @override
+  String get wahrheit_hinweis_eine_offen =>
+      'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.';
+
+  @override
+  String wahrheit_stand(int geloest, int n) {
+    return '$geloest von $n gelöst';
+  }
+
+  @override
+  String get wahrheit_versiegelt => 'Versiegelt';
+
+  @override
+  String get wahrheit_entwischt => 'Entwischt';
+
+  @override
+  String get wahrheit_lesen => 'Lesen';
+
+  @override
+  String get wahrheit_weglegen => 'Weglegen';
+
+  @override
+  String wahrheit_umschlag_offen(String name) {
+    return 'Offener Umschlag: $name';
+  }
+
+  @override
+  String get nachspiel_marke => 'Nachspiel';
+
+  @override
+  String get nachspiel_zu => 'Bleibt zu, bis die Anklage stimmt';
 }

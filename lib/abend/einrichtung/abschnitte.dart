@@ -123,6 +123,13 @@ class EinrichtungsWerte extends ChangeNotifier {
   /// Der eingegebene Fall-Code oder `null` für Zufall (immer `null` bei fester Lösung).
   String? get codeEingabe => !festeLoesung && codeWahl == CodeWahl.eingabe ? code.text : null;
 
+  /// Zieht den Fall-Code für „Zufall“ (der Assistent bevorzugt hier Täter, die dieses Gerät noch
+  /// nicht hatte, [neuerFallCode]); ohne ihn würfelt die Sitzung frei.
+  String Function()? zufallscode;
+
+  /// Der Fall-Code des Abends: die Eingabe, sonst ein Zug von [zufallscode]. Jeder Aufruf zieht neu.
+  String? get fallCode => codeEingabe ?? zufallscode?.call();
+
   /// Wird gedruckt? Nur reihum und nur, wenn die Akte eine Druckfassung hat.
   bool get druck => !_solo && druckbar && spielart == Spielart.druck;
 
@@ -283,7 +290,7 @@ class EinrichtungsWerte extends ChangeNotifier {
     s.einrichten(
       rollen: rollen,
       detektiv: detektiv,
-      code: codeEingabe,
+      code: fallCode,
       druck: !_solo && (druckErzwingen || druck),
       solo: _solo,
       rundendauerMinuten: minuten,
@@ -483,10 +490,21 @@ class PersonenAbschnitt extends _Abschnitt {
         // Reihum: Wer welche Figur spielt, tauscht man über die Porträts.
         if (!solo) Text(_texte(context).abend_tausch_hinweis, key: const ValueKey('tausch-hinweis'), style: MPapierSchrift.leise),
         const SizedBox(height: MMass.s16),
-        for (var i = 0; i < rollen.length; i++) _rollenZeile(rollen[i], i),
+        if (solo) _bots(rollen) else for (var i = 0; i < rollen.length; i++) _rollenZeile(rollen[i], i),
       ],
     );
   }
+
+  /// Die Bot-Rollen haben kein Namensfeld: Auf breitem Papier stehen sie zu zweit oder dritt nebeneinander.
+  Widget _bots(List<String> rollen) => LayoutBuilder(
+        builder: (context, box) {
+          final skala = MediaQuery.textScalerOf(context).scale(1);
+          final spalten = (box.maxWidth / (240 * (skala < 1 ? 1 : skala))).floor().clamp(1, 3);
+          return Wrap(
+            children: [for (var i = 0; i < rollen.length; i++) SizedBox(width: box.maxWidth / spalten, child: _rollenZeile(rollen[i], i))],
+          );
+        },
+      );
 
   /// Fotoabzug einer Rolle. Reihum ist er eine Tippfläche: Zwei Porträts
   /// nacheinander antippen tauscht die Namen beider Rollen

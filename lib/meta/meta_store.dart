@@ -80,7 +80,7 @@ class KartenBesitz {
 
 /// Stand einer Akte bei den Abenden dieses Geräts.
 class AkteStand {
-  const AkteStand({this.gespielt = 0, this.enden = const [], this.bestPunkte = 0});
+  const AkteStand({this.gespielt = 0, this.enden = const [], this.bestPunkte = 0, this.gesehen = const [], this.wahrheiten = const []});
 
   final int gespielt;
 
@@ -88,8 +88,20 @@ class AkteStand {
   final List<String> enden;
   final int bestPunkte;
 
-  AkteStand copyWith({int? gespielt, List<String>? enden, int? bestPunkte}) =>
-      AkteStand(gespielt: gespielt ?? this.gespielt, enden: enden ?? this.enden, bestPunkte: bestPunkte ?? this.bestPunkte);
+  /// Täter-Pfade, die hier schon zu Ende gespielt wurden, ob gelöst oder nicht (jeder einmal, ältester zuerst).
+  final List<String> gesehen;
+
+  /// Davon die Pfade, bei denen die Anklage stimmte: die gelösten Wahrheiten der Akte. Zu jeder
+  /// gehört ein Nachspiel (`lib/abend/nachspiel.dart`).
+  final List<String> wahrheiten;
+
+  AkteStand copyWith({int? gespielt, List<String>? enden, int? bestPunkte, List<String>? gesehen, List<String>? wahrheiten}) => AkteStand(
+        gespielt: gespielt ?? this.gespielt,
+        enden: enden ?? this.enden,
+        bestPunkte: bestPunkte ?? this.bestPunkte,
+        gesehen: gesehen ?? this.gesehen,
+        wahrheiten: wahrheiten ?? this.wahrheiten,
+      );
 }
 
 /// Was ein Abend dem Gerät bringt: Karten, Erfahrungspunkte, Rang.
@@ -102,12 +114,16 @@ class AbendBelohnung {
     this.rangVorher = 0,
     this.rangNachher = 0,
     this.schonVerbucht = false,
+    this.erfolge = const [],
+    this.freigeschaltet = const [],
   });
 
   /// Leere Belohnung (z. B. für einen schon verbuchten Abend ohne Zwischenspeicher).
   const AbendBelohnung.leer({this.xpVorher = 0, this.rangVorher = 0, this.rangNachher = 0, this.schonVerbucht = true})
       : karten = const [],
         neu = const [],
+        erfolge = const [],
+        freigeschaltet = const [],
         xp = 0;
 
   /// Alle erhaltenen Karten in Reihenfolge (auch Doppelte).
@@ -122,6 +138,12 @@ class AbendBelohnung {
 
   /// Der Abend war schon gebucht; es wurde nichts doppelt gutgeschrieben.
   final bool schonVerbucht;
+
+  /// Erfolge, die dieser Abend gebracht hat (Kennungen aus [abendErfolge]).
+  final List<String> erfolge;
+
+  /// Was der neue Rang freischaltet: Klassen, Hüte, Mäntel.
+  final List<Unlock> freigeschaltet;
 
   int get xpNachher => xpVorher + xp;
   bool get rangAufstieg => rangNachher > rangVorher;
@@ -206,6 +228,12 @@ class MetaStore extends ChangeNotifier {
   bool scenarioSolved(String scenarioId) => _solvedScenarios.contains(scenarioId);
   bool dailyDone(DateTime now) => _dailyDone == dayKey(now);
   int stat(String key) => _stats[key] ?? 0;
+
+  /// Akten, die an diesem Gerät schon einmal zu Ende gespielt wurden.
+  int get gespielteAkten => _akten.length;
+
+  /// Verschiedene Enden über alle Akten.
+  int get erreichteEnden => _akten.values.fold(0, (a, s) => a + s.enden.length);
 
   // --- Sammelkarten -----------------------------------------------------------
 
@@ -349,11 +377,16 @@ class MetaStore extends ChangeNotifier {
   /// Fortschritt, Stand der Akte. Ein zweiter Aufruf mit derselben Kennung
   /// schreibt nichts gut und liefert die zuerst berechnete Belohnung (oder, nach
   /// einem Neustart, eine leere mit [AbendBelohnung.schonVerbucht]).
+  ///
+  /// Der Abend zählt auch für die Dienstakte und die [abendErfolge]; [umstand]
+  /// sagt, wie gespielt wurde, [alleAkten] sind die Kennungen aller Akten.
   AbendBelohnung verbucheAbend({
     required String abendId,
     required AbendErgebnis ergebnis,
     required KartenKatalog katalog,
     int punkte = 0,
+    AbendUmstand umstand = const AbendUmstand(),
+    Set<String> alleAkten = const {},
   }) {
     if (_abende.contains(abendId)) {
       final alt = _belohnungen[abendId];
@@ -365,6 +398,8 @@ class MetaStore extends ChangeNotifier {
           xpVorher: alt.xpVorher,
           rangVorher: alt.rangVorher,
           rangNachher: alt.rangNachher,
+          erfolge: alt.erfolge,
+          freigeschaltet: alt.freigeschaltet,
           schonVerbucht: true,
         );
       }
@@ -392,6 +427,8 @@ class MetaStore extends ChangeNotifier {
       gespielt: alt.gespielt + 1,
       enden: alt.enden.contains(ergebnis.ende) ? alt.enden : [...alt.enden, ergebnis.ende],
       bestPunkte: punkte > alt.bestPunkte ? punkte : alt.bestPunkte,
+      gesehen: _mit(alt.gesehen, ergebnis.pfad),
+      wahrheiten: ergebnis.anklageRichtig ? _mit(alt.wahrheiten, ergebnis.pfad) : alt.wahrheiten,
     );
     _abende.add(abendId);
     while (_abende.length > abendeMerken) {
@@ -405,6 +442,8 @@ class MetaStore extends ChangeNotifier {
       xpVorher: xpVorher,
       rangVorher: rangVorher,
       rangNachher: rank,
+      erfolge: List.unmodifiable(_zaehleAbend(ergebnis, umstand, alleAkten)),
+      freigeschaltet: List.unmodifiable(_freischaltungen(rangVorher, rank)),
     );
     _belohnungen[abendId] = b;
     _write();
@@ -413,6 +452,45 @@ class MetaStore extends ChangeNotifier {
     _schreibeAbende();
     notifyListeners();
     return b;
+  }
+
+  static List<String> _mit(List<String> liste, String id) => liste.contains(id) ? liste : [...liste, id];
+
+  /// Führt die Dienstakte fort und vergibt die Erfolge des Abends. Besitz und
+  /// Stand der Akte sind schon gebucht.
+  List<String> _zaehleAbend(AbendErgebnis e, AbendUmstand umstand, Set<String> alleAkten) {
+    _inc('cases');
+    if (e.anklageRichtig) {
+      _inc('solved');
+      _solvedScenarios.add(e.akte);
+    }
+    if (e.ende == 'ende_meister') _inc('perfect');
+    if (umstand.online) _inc('online');
+    final verdient = {
+      'first_case': true,
+      'perfect': e.ende == 'ende_meister',
+      'geloest3': stat('solved') >= 3,
+      'justizirrtum': e.ende == 'ende_justizirrtum',
+      'abstecher': e.abstecherFunde.isNotEmpty,
+      'solo': umstand.solo,
+      'online': umstand.online,
+      'lang': umstand.lang,
+      'alle_enden': (_akten[e.akte]?.enden.length ?? 0) >= endenJeAkte,
+      'karten25': _besitz.length >= 25,
+      'abende10': stat('cases') >= 10,
+      'all_scenarios': alleAkten.isNotEmpty && _solvedScenarios.containsAll(alleAkten),
+    };
+    return [for (final id in abendErfolge) if (verdient[id]! && _achievements.add(id)) id];
+  }
+
+  /// Klassen, Hüte und Mäntel, die zwischen den Rängen [vorher] und [nachher] frei werden.
+  static List<Unlock> _freischaltungen(int vorher, int nachher) {
+    bool frisch(int r) => r > vorher && r <= nachher;
+    return [
+      for (final c in detectiveClasses.values) if (frisch(c.unlockRank)) Unlock('class', c.id),
+      for (final e in hatUnlockRank.entries) if (frisch(e.value)) Unlock('hat', e.key),
+      for (var i = 0; i < coatUnlockRank.length; i++) if (frisch(coatUnlockRank[i])) Unlock('coat', '$i'),
+    ];
   }
 
   /// Verbucht ein beendetes Spiel genau einmal.
@@ -486,20 +564,6 @@ class MetaStore extends ChangeNotifier {
     grant('online', online);
     grant('combos10', stat('combos') >= 10);
 
-    final unlocks = <Unlock>[];
-    if (rankAfter > rankBefore) {
-      bool fresh(int r) => r > rankBefore && r <= rankAfter;
-      for (final c in detectiveClasses.values) {
-        if (fresh(c.unlockRank)) unlocks.add(Unlock('class', c.id));
-      }
-      for (final e in hatUnlockRank.entries) {
-        if (fresh(e.value)) unlocks.add(Unlock('hat', e.key));
-      }
-      for (var i = 0; i < coatUnlockRank.length; i++) {
-        if (fresh(coatUnlockRank[i])) unlocks.add(Unlock('coat', '$i'));
-      }
-    }
-
     _write();
     notifyListeners();
     return GameResult(
@@ -512,7 +576,7 @@ class MetaStore extends ChangeNotifier {
       endingsInScenario: set.length,
       streak: _streak,
       newAchievements: newAch,
-      unlocks: unlocks,
+      unlocks: _freischaltungen(rankBefore, rankAfter),
     );
   }
 
@@ -578,7 +642,13 @@ class MetaStore extends ChangeNotifier {
         'akten',
         jsonEncode({
           for (final e in _akten.entries)
-            e.key: {'gespielt': e.value.gespielt, 'enden': e.value.enden, 'bestPunkte': e.value.bestPunkte},
+            e.key: {
+              'gespielt': e.value.gespielt,
+              'enden': e.value.enden,
+              'bestPunkte': e.value.bestPunkte,
+              'gesehen': e.value.gesehen,
+              'wahrheiten': e.value.wahrheiten,
+            },
         }),
       );
 
@@ -614,6 +684,8 @@ class MetaStore extends ChangeNotifier {
             gespielt: (v['gespielt'] as num? ?? 0).toInt(),
             enden: (v['enden'] as List? ?? const []).cast<String>(),
             bestPunkte: (v['bestPunkte'] as num? ?? 0).toInt(),
+            gesehen: (v['gesehen'] as List? ?? const []).cast<String>(),
+            wahrheiten: (v['wahrheiten'] as List? ?? const []).cast<String>(),
           );
         }
       }

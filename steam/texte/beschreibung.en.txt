@@ -23,7 +23,7 @@ Every case lies on your desk as a file, with dossiers, reports, evidence, stamps
 [list]
 [*][b]Solo:[/b] you investigate alone and bots play the guests.
 [*][b]One device:[/b] everyone reads their role in secret and passes it on.
-[*][b]Everyone on their own device:[/b] connect online with a room code.
+[*][b]Everyone on their own device:[/b] Put the PC on your TV, let everyone scan the QR code and play along in their phone's browser. Only one person needs the game. Friends further away join with the room code.
 [*][b]On paper:[/b] for Schlosskeller you can print a complete mystery game with role booklets for 6 to 20 people.
 [/list]
 
@@ -35,6 +35,7 @@ Every case can be solved. In most cases the culprit changes with the case code, 
 [list]
 [*]Pick up an interrupted evening exactly where you left off
 [*]Trading cards, detective classes and ranks as rewards
+[*]A narrator leads you through the evening, the suspects speak in solo play, and every case has its own music
 [*]Suspense without gory scenes
 [*]Play with mouse, keyboard or controller
 [*]No ads, no purchases, no account. Solo and one-device evenings also work offline

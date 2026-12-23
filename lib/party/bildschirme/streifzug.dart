@@ -270,7 +270,7 @@ class _StreifzugAnsichtState extends State<StreifzugAnsicht> implements Streifzu
 
   /// Fokus der Szene und der Bereich der Karten daneben (Tastatur und Controller).
   final _szene = FocusNode(debugLabel: 'MordakteScene');
-  final _papier = FocusNode(debugLabel: 'Streifzugliste', canRequestFocus: false, skipTraversal: true);
+  final _papier = FocusNode(canRequestFocus: false, skipTraversal: true);
 
   /// Treffen, die schon gemeldet sind (je Befragung einmal).
   final Set<String> _gemeldet = {};

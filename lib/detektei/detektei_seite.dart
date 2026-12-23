@@ -162,6 +162,8 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
           }
           final akten = snap.data;
           if (akten == null) return Text(l.appLoading, style: t.leise);
+          // Am breiten Bildschirm steht derselbe Knopf schon links oben im Bild.
+          final obenLinks = MRahmen.doppelseite(context) ? akten.where((a) => a.druckbar).firstOrNull : null;
           final mappen = [
             for (var i = 0; i < akten.length; i++)
               AkteKarte(
@@ -169,7 +171,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
                 nummer: i,
                 onTap: () => context.go(Routes.akteVon(akten[i].id)),
                 // Der Weg zur Druckmappe bei ihrer Mappe, ohne den Umweg über die Akte.
-                unten: akten[i].druckbar
+                unten: akten[i].druckbar && akten[i] != obenLinks
                     ? Align(
                         alignment: Alignment.centerLeft,
                         child: MKnopf(
@@ -221,6 +223,8 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
           samen: 47,
           onTap: () => context.go(Routes.profile),
         );
+        // Auf der Doppelseite führt der Ausweis ins Profil, dazu ein Knopf ganz unten.
+        if (MRahmen.doppelseite(context)) return sammlung;
         if (box.maxWidth < 440) {
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [sammlung, const SizedBox(height: MMass.s16), profil]);
         }
@@ -248,10 +252,16 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
               knoepfe,
               const SizedBox(height: MMass.s20),
               karten,
-              if (Rechner.aktiv) ...[
-                const SizedBox(height: MMass.s20),
-                MKnopf(text: l.rechner_beenden, art: MKnopfArt.leise, icon: Icons.power_settings_new_rounded, onPressed: () => _beenden(context)),
-              ],
+              const SizedBox(height: MMass.s12),
+              Wrap(
+                alignment: WrapAlignment.spaceEvenly,
+                spacing: MMass.s8,
+                children: [
+                  MKnopf(text: l.detektei_profil, art: MKnopfArt.leise, icon: Icons.badge_outlined, onPressed: () => context.go(Routes.profile)),
+                  if (Rechner.aktiv)
+                    MKnopf(text: l.rechner_beenden, art: MKnopfArt.leise, icon: Icons.power_settings_new_rounded, onPressed: () => _beenden(context)),
+                ],
+              ),
             ],
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: kampagne),

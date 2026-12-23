@@ -121,6 +121,21 @@ class Belebung {
     c.drawCircle(m, gross, p);
   }
 
+  /// Dampf kringelt sich aus der Tülle einer Teekanne bei ([x], [y], [z]).
+  void dampf(Canvas c, Rect cull, double x, double y, double z, double t) {
+    final m = Iso.toScreen(x, y, z);
+    if (!cull.contains(m)) return;
+    final id = _kennung(x, y);
+    for (var i = 0; i < 4; i++) {
+      final k = (t / 3.4 + _hash(id, 3) + i / 4) % 1.0;
+      final o = m + Offset(math.sin(k * 5.5 + t * 0.5 + id % 7) * (0.8 + k * 2.6), -k * 15);
+      final gross = 1.3 + k * 3.2;
+      final p = Paint()
+        ..shader = Gradient.radial(o, gross, [withAlpha(const Color(0xFFF2EDE4), 0.34 * math.sin(math.min(1, k * 1.25 + 0.05) * math.pi)), const Color(0x00F2EDE4)]);
+      c.drawCircle(o, gross, p);
+    }
+  }
+
   /// Bodennebel zieht langsam über das Gelände. Der Aufrufer schneidet auf die
   /// Fläche im Freien zu; [welt] ist die Karte, weiter draußen läuft er aus.
   void bodennebel(Canvas c, Rect cull, Rect welt, double t, double staerke) {

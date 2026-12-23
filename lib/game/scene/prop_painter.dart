@@ -221,7 +221,7 @@ class PropPainter {
       case 'tree':
         _tree(pen, custom, rng);
       case 'car':
-        _car(pen, custom ?? _lacke[(p.x ~/ 3 + p.y) % _lacke.length]);
+        _car(pen, custom ?? _lacke[(p.x ~/ 3 + p.y) % _lacke.length], const [_Wagen.limousine, _Wagen.kombi, _Wagen.kugel, _Wagen.limousine][(p.x * 3 + p.y) % 4]);
       case 'candles':
         _candlesStatic(pen);
       default:
@@ -238,6 +238,8 @@ class PropPainter {
         _bush(pen, custom, rng, rosen: true);
       case 'buchs':
         _party.paint(pen, PropDef(type: 'party_hecke', x: p.x, y: p.y));
+      case 'lieferwagen':
+        _car(pen, custom ?? const Color(0xFF8FA39A), _Wagen.lieferwagen);
       case 'klavier_rekorder':
         _piano(pen, custom);
         _dinge.rekorder(pen);
@@ -252,7 +254,7 @@ class PropPainter {
   static const _blech = {
     'telefonzelle', 'sonnenliege', 'muellcontainer', 'aktenschrank', 'tresor', 'waschmaschine', 'trockner', 'buegeltisch', //
     'dinertheke', 'ofen', 'schrankkoffer', 'ueberseekoffer', 'tiefkuehltruhe', 'sicherungskasten', 'getraenkekisten', 'kamera', //
-    'pult', 'tonband', 'scheinwerfer', 'uebertragungswagen', 'generator', 'wasserkanister', 'feldbett', //
+    'pult', 'tonband', 'scheinwerfer', 'uebertragungswagen', 'lieferwagen', 'generator', 'wasserkanister', 'feldbett', //
     'bienenkasten', 'stuhlstapel', 'plane', 'briefkaesten', 'briefkasten_gelb', 'regentonne', 'dusche', 'lehmofen', 'kuchentisch', //
     'steinkasten', 'steinwaechter', 'steintuer', 'bildwand', 'schubkarre', 'schuttwagen', 'schlaflager', 'zeitungen', 'tuchkasten', //
     'frisierstuhl', 'rasenmaeher',
@@ -1477,16 +1479,21 @@ class PropPainter {
 
   static const _lacke = [Color(0xFF9C3B34), Color(0xFF3E5468), Color(0xFFCDBB92), Color(0xFF4F7F7C), Color(0xFF7B7F86), Color(0xFF6A4256)];
 
-  /// Limousine: Haube, schräge Scheiben, Dach, Kofferraum. Nach Süden sieht
+  /// Wagen in drei Bauformen, etwas über die Kachel hinaus. Nach Süden sieht
   /// man die Schnauze, nach Osten das Heck.
-  void _car(IsoPen pen, Color body) {
-    // Seitenriss (u, z) vom Heck zur Schnauze
-    const riss = [(-0.1, 0.15), (-0.11, 0.33), (-0.08, 0.41), (0.13, 0.43), (0.25, 0.68), (0.6, 0.7), (0.77, 0.43), (1.07, 0.39), (1.11, 0.3), (1.1, 0.15)];
+  void _car(IsoPen pen, Color body, _Wagen form) {
+    final riss = form.riss;
     const v0 = 0.17, v1 = 0.83;
     final glas = mix(pal.glass, const Color(0xFF9FC4D4), 0.25);
+    final c = pen.c;
+    final m = pen.p(0.5, 0.5, 0);
+    c.save();
+    c.translate(m.dx, m.dy);
+    c.scale(wagenMass);
+    c.translate(-m.dx, -m.dy);
     // hintere Räder
     for (final u in const [0.13, 0.87]) {
-      pen.c.drawOval(Rect.fromCenter(center: pen.p(u, v0, 0.1), width: 9, height: 11), pen.fill(const Color(0xFF0C0C0E)));
+      c.drawOval(Rect.fromCenter(center: pen.p(u, v0, 0.1), width: 9, height: 11), pen.fill(const Color(0xFF0C0C0E)));
     }
     final folge = [for (var i = 0; i < riss.length - 1; i++) i];
     for (final i in pen.east ? folge.reversed : folge) {
@@ -1494,7 +1501,6 @@ class PropPainter {
       final (u1, z1) = riss[i + 1];
       final steil = (z1 - z0) / (u1 - u0).abs().clamp(0.02, 1.0);
       // Flächen zum Himmel hell, zur Seite dunkler; Glas vorn und hinten.
-      final scheibe = i == 3 || i == 5;
       final hell = steil.abs() > 3 ? -0.28 : (steil.abs() > 0.8 ? -0.08 : 0.2);
       List<Offset> feld(double a, double b, double va, double vb) => [
             pen.p(u0 + (u1 - u0) * a, va, z0 + (z1 - z0) * a),
@@ -1503,34 +1509,66 @@ class PropPainter {
             pen.p(u0 + (u1 - u0) * a, vb, z0 + (z1 - z0) * a),
           ];
       pen.poly(feld(0, 1, v0, v1), pen.fill(shade(body, hell)));
-      if (scheibe) {
+      if (i == form.heckscheibe || i == form.frontscheibe) {
         pen.poly(feld(0.1, 0.9, v0 + 0.07, v1 - 0.07), pen.fill(shade(glas, 0.08)));
         pen.poly(feld(0.1, 0.9, v0 + 0.12, v0 + 0.24), pen.fill(withAlpha(_white, 0.2)));
       }
-      if (i == 6) {
+      if (i == form.haube) {
         // Mittelgrat und Chromlinie der Haube
-        pen.c.drawLine(pen.p(u0, 0.5, z0 + 0.004), pen.p(u1, 0.5, z1 + 0.004), pen.stroke(withAlpha(_white, 0.35), 0.8));
+        c.drawLine(pen.p(u0, 0.5, z0 + 0.004), pen.p(u1, 0.5, z1 + 0.004), pen.stroke(withAlpha(_white, 0.35), 0.8));
+      }
+      if (i == form.dach) {
+        // Himmelsglanz auf dem Dach, beim Kastenwagen Sicken.
+        if (form == _Wagen.lieferwagen) {
+          for (var k = 1; k < 6; k++) {
+            final u = u0 + (u1 - u0) * k / 6;
+            c.drawLine(pen.p(u, v0 + 0.06, z0 + 0.004), pen.p(u, v1 - 0.06, z1 + 0.004), pen.stroke(withAlpha(shade(body, -0.4), 0.4), 0.8));
+          }
+        }
+        pen.poly(feld(0.08, 0.92, v0 + 0.1, v0 + 0.2), pen.fill(withAlpha(_white, 0.16)));
       }
     }
     // Flanke
     pen.onFront(v1, () {
-      final c = pen.c;
       final flanke = Path()..addPolygon([for (final (u, z) in riss) Offset(u, z)], true);
-      c.drawPath(flanke, Paint()..shader = Gradient.linear(const Offset(0, 0.7), const Offset(0, 0.14), [shade(body, 0.12), body, shade(body, -0.35)], const [0, 0.5, 1]));
-      c.drawPath(Path()..addPolygon(const [Offset(0.185, 0.45), Offset(0.275, 0.65), Offset(0.42, 0.66), Offset(0.42, 0.45)], true), Paint()..color = glas);
-      c.drawPath(Path()..addPolygon(const [Offset(0.45, 0.45), Offset(0.45, 0.66), Offset(0.585, 0.665), Offset(0.715, 0.45)], true), Paint()..color = glas);
-      c.drawPath(Path()..addPolygon(const [Offset(0.48, 0.64), Offset(0.54, 0.64), Offset(0.52, 0.47), Offset(0.47, 0.47)], true), Paint()..color = withAlpha(_white, 0.22));
+      final oben = form == _Wagen.lieferwagen ? 0.9 : 0.7;
+      c.drawPath(flanke, Paint()..shader = Gradient.linear(Offset(0, oben), const Offset(0, 0.14), [shade(body, 0.12), body, shade(body, -0.35)], const [0, 0.5, 1]));
+      for (final f in form.fenster) {
+        final weg = Path()..addPolygon([for (final (u, z) in f) Offset(u, z)], true);
+        c.drawPath(weg, Paint()..color = glas);
+        c.save();
+        c.clipPath(weg);
+        final x = f.first.$1 + 0.05;
+        c.drawPath(Path()..addPolygon([Offset(x, 0.44), Offset(x + 0.05, 0.44), Offset(x + 0.12, 0.9), Offset(x + 0.06, 0.9)], true), Paint()..color = withAlpha(_white, 0.22));
+        c.restore();
+      }
       final linie = Paint()
         ..color = shade(body, -0.5)
         ..strokeWidth = 0.011;
-      c.drawLine(const Offset(0.435, 0.18), const Offset(0.435, 0.45), linie);
-      c.drawLine(const Offset(0.73, 0.2), const Offset(0.73, 0.43), linie);
+      for (final (u, bis) in form.tueren) {
+        c.drawLine(Offset(u, 0.19), Offset(u, bis), linie);
+      }
       final chrom = Paint()
         ..color = pal.metal
         ..strokeWidth = 0.018;
-      c.drawLine(const Offset(-0.1, 0.33), const Offset(1.1, 0.31), chrom);
-      for (final u in const [0.38, 0.67]) {
-        c.drawLine(Offset(u, 0.385), Offset(u + 0.05, 0.385), chrom);
+      if (form == _Wagen.lieferwagen) {
+        // Unten abgesetzt, darüber eine Zierleiste; Laderaum mit Sicken.
+        c.save();
+        c.clipPath(flanke);
+        c.drawRect(const Rect.fromLTRB(-0.2, 0.1, 1.2, 0.36), Paint()..color = withAlpha(shade(body, -0.55), 0.6));
+        c.restore();
+        for (var i = 0; i < 3; i++) {
+          c.drawLine(Offset(0.0, 0.5 + i * 0.1), Offset(0.5, 0.5 + i * 0.1), Paint()
+            ..color = withAlpha(shade(body, -0.4), 0.45)
+            ..strokeWidth = 0.012);
+        }
+        c.drawLine(const Offset(-0.1, 0.36), const Offset(1.1, 0.36), chrom);
+        c.drawLine(const Offset(0.62, 0.46), const Offset(0.67, 0.46), chrom);
+      } else {
+        c.drawLine(const Offset(-0.1, 0.33), const Offset(1.1, 0.31), chrom);
+        for (final (u, _) in form.tueren) {
+          c.drawLine(Offset(u - 0.075, 0.385), Offset(u - 0.025, 0.385), chrom);
+        }
       }
       for (final u in const [0.13, 0.87]) {
         c.drawCircle(Offset(u, 0.14), 0.155, Paint()..color = shade(body, -0.6));
@@ -1541,11 +1579,18 @@ class PropPainter {
     });
     // Stoßstange und Leuchten der sichtbaren Stirnseite
     pen.onSide(pen.sideU(-0.11, 1.11), () {
-      final c = pen.c;
       c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(0.15, 0.13, 0.85, 0.19), const Radius.circular(0.02)), Paint()..color = pal.metal);
       if (pen.east) {
         for (final v in const [0.25, 0.75]) {
           c.drawRect(Rect.fromLTRB(v - 0.06, 0.24, v + 0.06, 0.31), Paint()..color = const Color(0xFFB02A28));
+        }
+        if (form == _Wagen.lieferwagen) {
+          c.drawLine(const Offset(0.5, 0.2), const Offset(0.5, 0.84), Paint()
+            ..color = shade(body, -0.55)
+            ..strokeWidth = 0.014);
+          for (final v in const [0.24, 0.55]) {
+            c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(v, 0.56, 0.2, 0.2), const Radius.circular(0.03)), Paint()..color = glas);
+          }
         }
       } else {
         c.drawRect(const Rect.fromLTRB(0.36, 0.22, 0.64, 0.31), Paint()..color = shade(pal.metal, -0.45));
@@ -1559,6 +1604,7 @@ class PropPainter {
       }
       c.drawRect(const Rect.fromLTRB(0.42, 0.135, 0.58, 0.185), Paint()..color = const Color(0xFFE9E2CF));
     });
+    c.restore();
   }
 
   void _candlesStatic(IsoPen pen) {
@@ -1729,4 +1775,70 @@ class PropPainter {
     tropfen(w * 0.85, h * 1.12, const [Color(0xCCFF8A30), Color(0xFFFFB040), Color(0x66FF7020)]);
     tropfen(w * 0.45, h * 0.7, const [Color(0xFFFFFBE6), Color(0xFFFFF0A8), Color(0x66FFD060)]);
   }
+}
+
+/// So viel größer als seine Kachel ist ein Wagen gezeichnet.
+const wagenMass = 1.36;
+
+/// Bauform eines Wagens. Der Seitenriss (u, z) läuft vom Heck zur Schnauze.
+enum _Wagen {
+  limousine(
+    riss: [(-0.1, 0.15), (-0.11, 0.33), (-0.08, 0.41), (0.13, 0.43), (0.25, 0.68), (0.6, 0.7), (0.77, 0.43), (1.07, 0.39), (1.11, 0.3), (1.1, 0.15)],
+    heckscheibe: 3,
+    dach: 4,
+    frontscheibe: 5,
+    haube: 6,
+    fenster: [
+      [(0.185, 0.45), (0.275, 0.65), (0.42, 0.66), (0.42, 0.45)],
+      [(0.45, 0.45), (0.45, 0.66), (0.585, 0.665), (0.715, 0.45)],
+    ],
+    tueren: [(0.435, 0.45), (0.73, 0.43)],
+  ),
+  kombi(
+    riss: [(-0.1, 0.15), (-0.11, 0.33), (-0.1, 0.42), (-0.01, 0.69), (0.05, 0.71), (0.6, 0.71), (0.77, 0.43), (1.07, 0.39), (1.11, 0.3), (1.1, 0.15)],
+    heckscheibe: 2,
+    dach: 4,
+    frontscheibe: 5,
+    haube: 6,
+    fenster: [
+      [(-0.05, 0.46), (0.02, 0.66), (0.17, 0.665), (0.17, 0.46)],
+      [(0.2, 0.46), (0.2, 0.665), (0.42, 0.67), (0.42, 0.46)],
+      [(0.45, 0.46), (0.45, 0.67), (0.585, 0.67), (0.715, 0.46)],
+    ],
+    tueren: [(0.435, 0.45), (0.73, 0.43)],
+  ),
+  kugel(
+    riss: [(-0.05, 0.15), (-0.08, 0.27), (-0.02, 0.4), (0.1, 0.52), (0.26, 0.69), (0.54, 0.72), (0.63, 0.68), (0.74, 0.45), (0.96, 0.41), (1.06, 0.31), (1.07, 0.15)],
+    heckscheibe: 3,
+    dach: 4,
+    frontscheibe: 6,
+    haube: 7,
+    fenster: [
+      [(0.18, 0.47), (0.29, 0.65), (0.42, 0.67), (0.42, 0.47)],
+      [(0.45, 0.47), (0.45, 0.67), (0.57, 0.67), (0.68, 0.47)],
+    ],
+    tueren: [(0.435, 0.46), (0.71, 0.43)],
+  ),
+  lieferwagen(
+    riss: [(-0.1, 0.15), (-0.11, 0.8), (-0.07, 0.88), (0.0, 0.9), (0.84, 0.9), (0.91, 0.86), (1.03, 0.52), (1.1, 0.46), (1.11, 0.3), (1.1, 0.15)],
+    heckscheibe: -1,
+    dach: 3,
+    frontscheibe: 5,
+    haube: 6,
+    fenster: [
+      [(0.64, 0.52), (0.64, 0.79), (0.86, 0.79), (0.96, 0.52)],
+    ],
+    tueren: [(0.56, 0.84), (0.6, 0.84), (0.98, 0.5)],
+  );
+
+  const _Wagen({required this.riss, required this.heckscheibe, required this.dach, required this.frontscheibe, required this.haube, required this.fenster, required this.tueren});
+
+  final List<(double, double)> riss;
+
+  /// Nummer der Fläche im Riss; `-1` = gibt es nicht.
+  final int heckscheibe, dach, frontscheibe, haube;
+  final List<List<(double, double)>> fenster;
+
+  /// Türfugen: Lage und Oberkante.
+  final List<(double, double)> tueren;
 }

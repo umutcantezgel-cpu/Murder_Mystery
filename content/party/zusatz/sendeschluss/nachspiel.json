@@ -1,0 +1,54 @@
+{
+  "format": "nachspiel/1",
+  "akte": "sendeschluss",
+  "wahrheiten": [
+    {
+      "pfad": "vera",
+      "art": "zeitung",
+      "datum": "Funk und Bild, Heft 11, März 1961",
+      "titel": "Der lauteste Augenblick des Jahres",
+      "zeilen": [
+        "Am Mittwoch lief die letzte Folge noch einmal, so wie Leopold Quast sie geschrieben hatte. Evelyn schreit nicht. Sie steht da und schweigt, neun Sekunden lang. Im ganzen Land soll in dieser Zeit niemand gehustet haben. Danach brachen bei uns die Telefonleitungen zusammen.",
+        "Die Rolle spielte Marlies Engel, bisher Ansagerin. Sie sei sehr froh über den Text gewesen, sagt sie. Es war ja keiner. Sechstausend Zuschauer haben an Vera Sandow geschrieben. Die meisten wussten längst, dass ihr Schrei vom Band kommt. Es war ihnen gleich.",
+        "Vera Sandow beantwortet jeden Brief selbst, mit der Hand. Zeit hat sie jetzt genug. Ihre Stimme ist ein wenig zurückgekommen. Zum Schreien reicht sie nicht. Für „Danke“ reicht sie."
+      ],
+      "satz": "Der Geräuschemacher Poldi hat das Band mit dem Schrei gelöscht. Mit einem Klick, sagt er, wie eine Tür in Hessen."
+    },
+    {
+      "pfad": "voss",
+      "art": "brief",
+      "datum": "Aus der Tonkabine, im April 1961",
+      "titel": "Der Abspann",
+      "zeilen": [
+        "Liebe Detektei! Hier schreibt Hedda. Gestern haben wir die Folge wiederholt, mit dem richtigen Abspann. „Buch: Leopold Quast und Henning Voss.“ Der Name war so groß, dass er kaum auf den Bildschirm passte. Quast hatte es genau so bestellt.",
+        "Voss durfte im Gefängnis zusehen. Er bat darum, den Ton auszustellen und nur das Bild zu lassen. Als sein Name kam, drückte er auf die Stoppuhr. Vier Sekunden, sagte er. So lange hat ihn noch nie jemand angesehen.",
+        "Er schreibt jetzt eine neue Serie. Sie spielt in einem einzigen Zimmer, und die Hauptfigur darf nicht hinaus. Ich habe die ersten drei Folgen gelesen. Sie sind gut. Er hat kein einziges Mal unterschrieben. Als ich fragte, sagte er: „Das können andere entscheiden.“"
+      ],
+      "satz": "Hedda Seidel, Ton. Das Gespräch war offiziell. Ich hatte das Mikrofon nur ein ganz kleines bisschen offen."
+    },
+    {
+      "pfad": "bruno",
+      "art": "brief",
+      "datum": "Dresdner Straße 9, am 12. März 1961",
+      "titel": "Ich bin der Bruder",
+      "zeilen": [
+        "Sie kennen mich aus dem Fernsehen, obwohl ich nie dort war. Ich heiße Karl Kessel. Ich saß unschuldig in Haft, und mein Bruder Bruno hat jeden Sonntag vor dem Tor gewartet. Jetzt warte ich vor seinem.",
+        "Die Folge haben wir zusammen angesehen, er drinnen und ich draußen, jeder an einem anderen Gerät. „Karl war es nie“, sagte die Ansagerin. „Er geht durch die Vordertür, und alle grüßen ihn.“ Am nächsten Morgen grüßte mich der Bäcker. Dann grüßte mich die ganze Straße.",
+        "Ich wollte wütend auf Quast sein, und ich wollte wütend auf Bruno sein. Es gelingt mir bei keinem von beiden. Ich habe Bruno den Zettel mit dem Satz gebracht. Er hat ihn an die Wand gehängt, ganz gerade. Er ist eben Kameramann."
+      ],
+      "satz": "Karl Kessel. Sonntags filme ich jetzt die Hochzeiten. Ich mache das für ihn, bis er wiederkommt."
+    },
+    {
+      "pfad": "thea",
+      "art": "brief",
+      "datum": "Fernsehhaus Tannenhöhe, im Mai 1961",
+      "titel": "Zweiundfünfzig Antworten",
+      "zeilen": [
+        "Liebe Detektei! Beim Ausräumen haben Enzo und ich etwas gefunden. In Quasts Schreibtisch lag ein Karton mit Umschlägen. Auf jedem stand „Thea“. Es waren zweiundfünfzig, einer für jede Woche des Jahres.",
+        "Er hat ihr auf jeden Brief geantwortet, und keinen einzigen davon hat er abgeschickt. Stattdessen hat er die Sätze ins Fernsehen gegeben. Er konnte wohl nur so reden. Klug war das nicht. Es war nicht einmal nett. Aber es waren zweiundfünfzig.",
+        "Wir haben Thea den Karton gebracht. Sie hat lange nichts gesagt und Enzo eine Fluse vom Kragen gezupft. Nun öffnet sie jeden Sonntag einen Umschlag. Nur einen. Enzo hat gefragt, ob sie nicht neugierig sei. „Doch“, sagte sie. „Deshalb ja.“"
+      ],
+      "satz": "Marlies Engel. Diesen Brief habe ich übrigens auswendig geschrieben. Fast."
+    }
+  ]
+}

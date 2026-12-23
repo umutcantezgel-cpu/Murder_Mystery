@@ -34,6 +34,7 @@ void main() {
     final reden = klangbildFuer(const AbendLage(akte: 'ravensmoor', phase: PartyPhase.gespraeche, runde: 3));
     final waehlen = klangbildFuer(const AbendLage(akte: 'ravensmoor', phase: PartyPhase.entscheidungen, runde: 3));
     expect(reden.pegel, lessThan(waehlen.pegel));
+    expect(reden.musik, 'ravensmoor_ruhig');
   });
 
   test('Der Schlussakkord folgt dem Ende, vorher verrät die Musik nichts', () {

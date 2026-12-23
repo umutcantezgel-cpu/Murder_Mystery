@@ -18,6 +18,7 @@ import '../party/szenario_export.dart';
 import '../party/textpruefer.dart';
 import '../party/zeit.dart';
 import '../scenario/catalog.dart';
+import '../scenario/gestalt.dart';
 import '../scenario/grid.dart';
 import '../scenario/scenario_def.dart';
 import '../util/geom.dart';
@@ -709,7 +710,8 @@ Map<String, ScenarioDef> partyEbenenSzenarien(Kanon kanon, Map<String, dynamic> 
       if (e.palette != null) 'palette': e.palette,
       'weather': e.wetter ?? 'none',
       'lightning': false,
-      'backdrop': e.kulisse ?? 'none',
+      // Über dem Erdgeschoss liegt das Gelände tief unten.
+      'backdrop': e.stockwerk > 0 && e.kulisse == 'schloss' ? 'hoehe' : e.kulisse ?? 'none',
     };
     final start = w.portaleAuf(e.id).first.$2;
     j['map'] = {
@@ -729,7 +731,8 @@ Map<String, ScenarioDef> partyEbenenSzenarien(Kanon kanon, Map<String, dynamic> 
       ],
       'props': [
         for (final d in g.einrichtung.values)
-          if (propCatalog.containsKey(d.darstellung ?? d.typ)) {'type': d.darstellung ?? d.typ, 'x': d.x, 'y': d.y},
+          if (d.darstellung ?? d.typ case final art when propCatalog.containsKey(art))
+            {'type': art, 'x': d.x, 'y': d.y, 'gestalt': ?gestaltNach(typ: art, id: d.id, name: d.name)},
       ],
       'spawn': [
         [start.ankunft.x, start.ankunft.y],

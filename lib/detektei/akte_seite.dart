@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef;
 import 'package:provider/provider.dart';
 
+import '../abend/nachspiel_blatt.dart';
 import '../app/router.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -20,9 +21,10 @@ const _geloesteEnden = {'ende_meister', 'ende_teilerfolg'};
 ///   Marken und der Stempel „Ungelöst“ (oder „Gelöst“, wenn auf diesem Gerät ein
 ///   Abend der Akte mit richtiger Anklage endete).
 /// - „Die Lage“: Schauplatz, Anlass, Zeitpunkt, die Stimmung als Randnotizen.
+/// - „Vier Wahrheiten“: ein Umschlag je möglichem Täter, offen nur für gelöste ([WahrheitenBlatt]).
 /// - „Personen“: das Opfer und die Besetzung als Fotoabzüge mit Name und Rolle.
 ///
-/// Alles stammt aus öffentlichen Feldern ([AkteAuszug]); kein Blatt verrät,
+/// Alles andere stammt aus öffentlichen Feldern ([AkteAuszug]); kein Blatt verrät,
 /// wer als Täter in Frage kommt. Unten führt der Weg in den Assistenten, bei
 /// Akten mit Steckbriefen zu Steckbriefen und Übersicht (ein Tipp, M5), bei
 /// Akten mit Druckfassung auch zur Druckmappe („PDFs zum Ausdrucken“).
@@ -132,6 +134,7 @@ class _AkteSeiteState extends State<AkteSeite> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               if (lage != null) ...[SizedBox(height: breit ? MMass.s16 : MMass.s32), _LageBlatt(akte: akte, lage: lage)],
+                              WahrheitenBlatt(akte: akte.id, siegel: akteSigel(akte)),
                               if (a.personen.isNotEmpty || a.opfer != null) ...[
                                 const SizedBox(height: MMass.s32),
                                 _PersonenBlatt(akte: akte, auszug: a),

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import '../klang/aufnahmen.dart';
 import '../klang/klang.dart';
 import 'stimme_stub.dart' if (dart.library.js_interop) 'stimme_web.dart';
@@ -48,6 +50,16 @@ class Erzaehlerstimme extends Stimme {
 
   /// Wer gerade spricht, und wann er fertig ist.
   static Erzaehlerstimme? _amWort;
+
+  /// Dasselbe für die Anzeige. Folgt einen Moment später, denn verstummen kann
+  /// eine Stimme auch mitten im Abbau ihres Bildschirms.
+  static final ValueNotifier<Erzaehlerstimme?> amWort = ValueNotifier(null);
+
+  static void _wort(Erzaehlerstimme? wer) {
+    _amWort = wer;
+    scheduleMicrotask(() => amWort.value = _amWort);
+  }
+
   static Completer<void>? _fertig;
 
   /// Zählt die Aufträge dieses Feldes; ein neuer oder [stopp] macht alte ungültig.
@@ -85,14 +97,14 @@ class Erzaehlerstimme extends Stimme {
       if (auftrag != _auftrag) return false;
     }
     final fertig = _fertig = Completer<void>();
-    _amWort = this;
+    _wort(this);
     Klang.instanz.stimmeSpricht(true);
     try {
       return await vortrag() && auftrag == _auftrag;
     } finally {
       if (identical(_fertig, fertig)) {
         _fertig = null;
-        _amWort = null;
+        _wort(null);
         Klang.instanz.stimmeSpricht(false);
       }
       if (!fertig.isCompleted) fertig.complete();
@@ -103,7 +115,7 @@ class Erzaehlerstimme extends Stimme {
   void stopp() {
     _auftrag++;
     if (_amWort != this) return;
-    _amWort = null;
+    _wort(null);
     Klang.instanz.aufnahmeStopp();
     _geraet.stopp();
   }

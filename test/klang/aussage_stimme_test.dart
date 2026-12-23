@@ -85,6 +85,33 @@ void main() {
     s.dispose();
   });
 
+  testWidgets('Am breiten Bildschirm sprechen die Protokolle in Leserichtung nacheinander', (t) async {
+    t.view.physicalSize = const Size(1280, 800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    final ablauf = <String>[];
+    Stimme.testStimme = () => _Stimme(ablauf);
+    addTearDown(() => Stimme.testStimme = null);
+    addTearDown(() => Aufnahmen.instanz.verzeichnis = const {});
+    final d = akteDaten('ravensmoor');
+    final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
+      ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
+    spieleBis(s, PartyPhase.gespraeche);
+    final liste = s.soloGespraeche.toList();
+    Aufnahmen.instanz.verzeichnis = {
+      'ravensmoor': {for (final g in liste) g.id: Aufnahmen.pruefsumme(g.text)},
+    };
+    s.stimmeAn = true;
+    s.soloGespraechGelesen(liste[0].id);
+    s.soloGespraechGelesen(liste[1].id);
+    await t.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: SoloGespraecheBildschirm(sitzung: s))));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 200));
+    expect(ablauf, [for (final g in liste.skip(2).take(4)) 'ravensmoor/${g.id}']);
+    await t.pumpWidget(const SizedBox());
+    s.dispose();
+  });
+
   testWidgets('Gespräch auf der Karte: Jede Antwort bringt die nächste Szene zu Gehör', (t) async {
     final ablauf = <String>[];
     Stimme.testStimme = () => _Stimme(ablauf);
