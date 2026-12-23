@@ -12,7 +12,9 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import 'geschichte.dart';
+import 'kapitelwand.dart';
 import 'nachtradio.dart';
+import 'postwand.dart';
 import 'schattenriss.dart';
 import 'zustellung.dart';
 
@@ -148,7 +150,15 @@ class _Leinwand extends StatelessWidget {
                   child: Row(children: [
                     _zurueck(context),
                     const Spacer(),
-                    MKnopf(text: l.gemeinsam_titel, art: MKnopfArt.leise, icon: Icons.group_outlined, onPressed: () => context.go(Routes.gemeinsam)),
+                    for (final (text, zeichen, wohin) in [
+                      (l.kartei_titel, Icons.contact_page_outlined, Routes.geschichteKartei),
+                      (l.abzeichen_seite, Icons.military_tech_outlined, Routes.geschichteAbzeichen),
+                      (l.gemeinsam_titel, Icons.group_outlined, Routes.gemeinsam),
+                    ])
+                      // Im schmalen Fenster und bei großer Schrift genügt das Zeichen.
+                      MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) >= 1080
+                          ? MKnopf(text: text, art: MKnopfArt.leise, icon: zeichen, onPressed: () => context.go(wohin))
+                          : IconButton(tooltip: text, icon: Icon(zeichen, color: f.papier), onPressed: () => context.go(wohin)),
                     MTonSchalter(an: l.ton_an, aus: l.ton_aus),
                   ]),
                 ),
@@ -241,7 +251,12 @@ class _Handzettel extends StatelessWidget {
                     left: rand - 16,
                     right: rand - 10,
                     top: oben + 4,
-                    child: Row(children: [_zurueck(context), const Spacer(), MTonSchalter(an: l.ton_an, aus: l.ton_aus)]),
+                    child: Row(children: [
+                      _zurueck(context),
+                      const Spacer(),
+                      IconButton(tooltip: l.kartei_titel, icon: Icon(Icons.contact_page_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteKartei)),
+                      IconButton(tooltip: l.abzeichen_seite, icon: Icon(Icons.military_tech_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteAbzeichen)),
+                      MTonSchalter(an: l.ton_an, aus: l.ton_aus)]),
                   ),
                   Positioned(left: rand, right: rand, bottom: 0, child: _Titelblock(s, groesse: math.min(g.width * 0.135, 92), text: false)),
                 ],
@@ -500,33 +515,82 @@ class _Kapitelliste extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (t.kapitel.isEmpty) Text(l.geschichte_kommt_noch, style: MPapierSchrift.erzaehler),
-        for (final (i, k) in t.kapitel.indexed) ...[
-          _kapitel(context, l, i, k),
-          if (folge != null && k.id == folge.ab)
-            WahlZeile(
-              '${l.geschichte_nachtradio}: ${folge.titel}',
-              key: ValueKey('radio-${folge.nr}'),
-              vorn: const Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: EulenZeichen(groesse: 52)),
-              unter: meta.geschichteGetan(folge.luecke) ? l.geschichte_luecke_bemerkt : l.geschichte_radio_neu,
-              neu: !meta.geschichteGetan(folge.gehoert),
-              onTap: () => context.go(Routes.geschichteRadio(folge.nr)),
-            ),
-        ],
+        // Mit sehr großer Schrift passt nichts mehr unter ein Foto, dann bleibt es bei der Liste.
+        if (MediaQuery.textScalerOf(context).scale(10) <= 15)
+          Kapitelwand([
+            for (final (i, k) in t.kapitel.indexed) ...[
+              _bild(context, l, i, k),
+              if (folge != null && k.id == folge.ab)
+                Radiobild(
+                  schluessel: ValueKey('radio-${folge.nr}'),
+                  titel: folge.titel,
+                  text: '${l.geschichte_nachtradio}: ${folge.titel}. ${meta.geschichteGetan(folge.luecke) ? l.geschichte_luecke_bemerkt : l.geschichte_radio_neu}',
+                  neu: !meta.geschichteGetan(folge.gehoert),
+                  onTap: () => context.go(Routes.geschichteRadio(folge.nr)),
+                ),
+            ],
+          ])
+        else
+          for (final (i, k) in t.kapitel.indexed) ...[
+            _kapitel(context, l, i, k),
+            if (folge != null && k.id == folge.ab)
+              WahlZeile(
+                '${l.geschichte_nachtradio}: ${folge.titel}',
+                key: ValueKey('radio-${folge.nr}'),
+                vorn: const Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: EulenZeichen(groesse: 52)),
+                unter: meta.geschichteGetan(folge.luecke) ? l.geschichte_luecke_bemerkt : l.geschichte_radio_neu,
+                neu: !meta.geschichteGetan(folge.gehoert),
+                onTap: () => context.go(Routes.geschichteRadio(folge.nr)),
+              ),
+          ],
         if (post.isNotEmpty) ...[
           const SizedBox(height: MMass.s24),
           Text(l.geschichte_zustellungen, style: MPapierSchrift.ueberschrift),
           Text(l.geschichte_zustellungen_text, style: MPapierSchrift.leise.copyWith(fontSize: 16)),
-          for (final z in post)
-            WahlZeile(
-              z.titel,
-              key: ValueKey('post-${z.id}'),
-              icon: meta.geschichteGetan(z.zugestellt) ? Icons.mark_email_read_rounded : Icons.content_cut_rounded,
-              unter: meta.geschichteGetan(z.zugestellt) ? l.geschichte_zugestellt : z.fundort,
-              hinten: meta.geschichteGetan(z.zugestellt) ? Icon(Icons.check_rounded, color: f.akzentHell) : null,
-              onTap: () => context.go(Routes.geschichtePost(z.id)),
-            ),
+          if (MediaQuery.textScalerOf(context).scale(10) <= 15) ...[
+            const SizedBox(height: MMass.s16),
+            Postwand([
+              for (final z in post) (schluessel: ValueKey('post-${z.id}'), titel: z.titel, fundort: z.fundort, zugestellt: meta.geschichteGetan(z.zugestellt), onTap: () => context.go(Routes.geschichtePost(z.id))),
+            ]),
+          ] else
+            for (final z in post)
+              WahlZeile(
+                z.titel,
+                key: ValueKey('post-${z.id}'),
+                icon: meta.geschichteGetan(z.zugestellt) ? Icons.mark_email_read_rounded : Icons.content_cut_rounded,
+                unter: meta.geschichteGetan(z.zugestellt) ? l.geschichte_zugestellt : z.fundort,
+                hinten: meta.geschichteGetan(z.zugestellt) ? Icon(Icons.check_rounded, color: f.akzentHell) : null,
+                onTap: () => context.go(Routes.geschichtePost(z.id)),
+              ),
         ],
       ],
+    );
+  }
+
+  Kapitelbild _bild(BuildContext context, L l, int i, GeschichteKapitel k) {
+    final sterne = s.meta.ermittlungFertig(k.id)?.sterne;
+    final offen = s.g.offen(s.meta, k.id), angefangen = s.meta.ermittlungsStand(k.id) != null;
+    late final Kapitelbild bild;
+    return bild = Kapitelbild(
+      schluessel: ValueKey('kapitel-${k.id}'),
+      id: k.id,
+      nr: i + 1,
+      titel: k.titel,
+      text: offen ? '${l.geschichte_kapitel(i + 1, k.titel)}. ${k.untertitel} ${sterne == null ? l.geschichte_minuten(k.minuten) : l.ermittlung_sterne(sterne)}' : '${l.geschichte_kapitel_zu(i + 1)}. ${l.geschichte_versiegelt}',
+      offen: offen,
+      naechstes: k.id == s.weiter?.id,
+      frisch: sterne == null && !angefangen,
+      sterne: sterne,
+      onTap: !offen
+          ? null
+          : () => zeigeKapitelbild(
+                context,
+                bild: bild,
+                untertitel: k.untertitel,
+                dauer: l.geschichte_minuten(k.minuten).replaceAll('.', ''),
+                angefangen: angefangen,
+                onLos: () => context.go(Routes.ermittlungVon(k.id)),
+              ),
     );
   }
 

@@ -12733,6 +12733,264 @@ abstract class L {
   /// **'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.'**
   String get ermittlung_verhoer_hand;
 
+  /// Überschrift und Knopf zu den Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Abzeichen'**
+  String get abzeichen_seite;
+
+  /// Am Ende eines Kapitels
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Abzeichen'**
+  String get abzeichen_neu;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Verliehen.'**
+  String get abzeichen_verliehen;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Noch offen.'**
+  String get abzeichen_offen;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Der Schrank ist offen'**
+  String get abzeichen_schrank;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse das erste Kapitel.'**
+  String get abzeichen_schrank_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Akte geschlossen'**
+  String get abzeichen_akte;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse alle Kapitel einer Akte.'**
+  String get abzeichen_akte_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Die erste Hälfte'**
+  String get abzeichen_haelfte;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse die Hälfte aller Kapitel.'**
+  String get abzeichen_haelfte_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Die andere Hälfte'**
+  String get abzeichen_ganz;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse alle Kapitel.'**
+  String get abzeichen_ganz_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Sauberer Bericht'**
+  String get abzeichen_sterne;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Schließe ein Kapitel mit drei Sternen ab.'**
+  String get abzeichen_sterne_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Sternenhimmel'**
+  String get abzeichen_himmel;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Sammle hundert Sterne.'**
+  String get abzeichen_himmel_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Karte zu viel'**
+  String get abzeichen_verhoer;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Führe ein Verhör ohne einen falschen Beweis.'**
+  String get abzeichen_verhoer_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Auch am Rand gesucht'**
+  String get abzeichen_rand;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Finde in einem Kapitel alles, was am Rand liegt.'**
+  String get abzeichen_rand_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Umschläge zu'**
+  String get abzeichen_hilfe;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse ein Kapitel ganz ohne Hilfen.'**
+  String get abzeichen_hilfe_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Auf Socken'**
+  String get abzeichen_schleichen;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Schleich dich in einem Kapitel beim ersten Versuch durch.'**
+  String get abzeichen_schleichen_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Vier Augen'**
+  String get abzeichen_zusammen;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Löse ein Kapitel gemeinsam mit anderen.'**
+  String get abzeichen_zusammen_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Walters rechte Hand'**
+  String get abzeichen_post;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Stelle zehn halbe Blätter zu.'**
+  String get abzeichen_post_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Nachteule'**
+  String get abzeichen_radio;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Höre alle Folgen des Nachtradios.'**
+  String get abzeichen_radio_text;
+
+  /// Wie viele Abzeichen es schon sind
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} verliehen'**
+  String abzeichen_zahl(int n, int alle);
+
+  /// Seite mit allen Personen, die man in der langen Geschichte getroffen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Personenkartei'**
+  String get kartei_titel;
+
+  /// Personenkartei ohne Karten
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ist der Kasten leer. Wer dir begegnet, bekommt eine Karte.'**
+  String get kartei_leer;
+
+  /// Reiter der Kartei: die Kapitel, die heute spielen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Detektei heute'**
+  String get kartei_detektei;
+
+  /// Knopf im Gespräch: was die Person in früheren Kapiteln gesagt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Frühere Gespräche'**
+  String get kartei_frueher;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal hören'**
+  String get kartei_hoeren;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get kartei_halt;
+
+  /// Stempel auf dem Protokoll
+  ///
+  /// In de, this message translates to:
+  /// **'Verhört'**
+  String get kartei_verhoert;
+
+  /// Im Protokoll
+  ///
+  /// In de, this message translates to:
+  /// **'Du legst einen Beweis vor.'**
+  String get kartei_beweis;
+
+  /// Unter dem Titel der Kartei
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Person getroffen} other{{n} Personen getroffen}}'**
+  String kartei_zahl(int n);
+
+  /// In welchen Kapiteln man die Person getroffen hat
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Kapitel {liste}} other{Kapitel {liste}}}'**
+  String kartei_kapitel(int n, String liste);
+
+  /// Kopf eines Protokolls
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}'**
+  String kartei_kapitel_nr(int nr);
+
+  /// Im Protokoll, mit dem Titel des Beweises
+  ///
+  /// In de, this message translates to:
+  /// **'Du zeigst: {beweis}'**
+  String kartei_beweis_titel(String beweis);
+
   /// No description provided for @ermittlung_wohin.
   ///
   /// In de, this message translates to:
@@ -12888,6 +13146,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Offen'**
   String get geschichte_offen;
+
+  /// Knopf an einem gelösten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal ermitteln'**
+  String get geschichte_nochmal;
+
+  /// Knopf an einem Kapitel, das noch nie offen war
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel aufschlagen'**
+  String get geschichte_aufschlagen;
 
   /// Große Geschichte: Teil oder Kapitel ist noch nicht dran
   ///

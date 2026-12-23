@@ -25,7 +25,9 @@ import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
 import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/detektiv_look.dart';
+import 'package:mordakte/geschichte/abzeichen.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
+import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
@@ -183,7 +185,7 @@ void main() {
         final leute = {for (final g in k.gespraeche) g.person}.where((p) => sprecher(id, p) != null).toList()..sort((a, b) => s.themen(b).length.compareTo(s.themen(a).length));
         final wer = i == 1 ? leute.firstWhere((p) => s.verhoerMit(p) != null, orElse: () => leute.first) : leute.first;
         if (i == 2) s.frage(s.themen(wer).first);
-        await bild('gespraech_$i', vor(id, (_) => GespraechsFenster(stand: s, person: wer, sprecher: sprecher(id, wer)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {})));
+        await bild('gespraech_$i', vor(id, (_) => GespraechsFenster(stand: s, person: wer, sprecher: sprecher(id, wer)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {}, onFrueher: () {})));
         final stellen = k.stellen.toList()..sort((a, b) => b.handgriffe.length.compareTo(a.handgriffe.length));
         final stelle = stellen[i == 0 ? 0 : i * 2];
         for (final h in stelle.handgriffe) {
@@ -336,7 +338,7 @@ void main() {
         await t.pump(const Duration(milliseconds: 460));
       });
       final entschieden = siegel.ereignisse.where((e) => e.wahl != null).firstOrNull;
-      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, onWeiter: () {}, onZurueck: () {})));
+      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll..merke('wahl:${entschieden?.id}=${entschieden?.wahl!.optionen.first.id}'), leute: [for (final g in {for (final g in siegel.gespraeche) g.person}) ?sprecher('siegel_03', g)], kulisse: 'siegel', bild: 4, folgt: (id: 'siegel_04', titel: v.titel('siegel_04')), abzeichen: const [Abzeichen.verhoer, Abzeichen.sterne], onWeiter: () {}, onZurueck: () {})));
       for (final (n, id) in ['siegel_03', 'ravensmoor_01', kapitel.keys.last].indexed) {
         final graph = kapitel[id]!.daten.kanon.graph;
         final wer = {for (final g in kapitel[id]!.kapitel.gespraeche) g.person}.map((g) => sprecher(id, g)).nonNulls.toList();
@@ -376,11 +378,41 @@ void main() {
       await bild('uebersicht_neu', (_) => const GeschichteSeite());
       await t.runAsync(() async {
         for (final k in v.kapitel.takeWhile((k) => k != 'ravensmoor_05')) {
-          meta.schliesseErmittlung(k, sterne: 1 + k.length % 3, minuten: 48);
+          meta.schliesseErmittlung(k, sterne: 1 + k.codeUnits.last % 3, minuten: 48);
         }
       });
+      for (final a in [Abzeichen.verhoer, Abzeichen.hilfe, Abzeichen.schleichen]) {
+        meta.setzeGeschichte(a.tat);
+      }
+      await bild('abzeichen', (_) => const AbzeichenSeite());
+      await bild('abzeichen_unten', (_) => const AbzeichenSeite(), rollen: groesse.width < 600 ? 700 : 400);
+      // Vor der Seite laden: Was die Uhr des Tests einmal holt, kommt außerhalb nicht mehr an.
+      final uhr = Stopwatch()..start();
+      final karten = (await t.runAsync(() => Kartei.laden(meta, 'schlosskeller')))!;
+      debugPrint('KARTEI ${uhr.elapsedMilliseconds} ms');
+      await bild('kartei', (_) => const KarteiSeite(reihe: 'schlosskeller'), vorher: () async {
+        for (var i = 0; i < 40 && find.byType(Personenkarte).evaluate().isEmpty; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await t.pump(const Duration(milliseconds: 60));
+        }
+      });
+      await bild('kartei_karte', (_) => KarteiAuszug(karte: karten[1], onZu: () {}));
+      await bild('kartei_karte_unten', (_) => KarteiAuszug(karte: karten[2], onZu: () {}), rollen: 700);
       await bild('uebersicht_mitte', (_) => const GeschichteSeite());
+      await bild('uebersicht_wand', (_) => const GeschichteSeite(), rollen: groesse.width < 600 ? 760 : 300);
+      await bild('uebersicht_hand', (_) => const GeschichteSeite(teil: 'ravensmoor'), vorher: () async {
+        final foto = find.byKey(const ValueKey('kapitel-ravensmoor_03'));
+        await t.ensureVisible(foto);
+        await t.pump(const Duration(milliseconds: 400));
+        await t.tap(foto);
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 600));
+      });
       await bild('uebersicht_keller', (_) => const GeschichteSeite(teil: 'schlosskeller'), rollen: groesse.width < 600 ? 1100 : 600);
+      for (final (i, z) in (await t.runAsync(Zustellung.laden))!.where((z) => z.nach == 'gewoelbe').indexed) {
+        if (i < 2) meta.setzeGeschichte(z.zugestellt);
+      }
+      await bild('uebersicht_post', (_) => const GeschichteSeite(teil: 'gewoelbe'), rollen: 5000);
       await bild('uebersicht_zu', (_) => const GeschichteSeite(teil: 'blue_palm'));
       await bild('radio_bereit', (_) => const NachtradioSeite(nr: 3));
       meta.setzeGeschichte('folge_1');

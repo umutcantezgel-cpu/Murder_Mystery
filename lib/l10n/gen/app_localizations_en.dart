@@ -7530,6 +7530,162 @@ class LEn extends L {
       'One sentence isn’t true. Listen, watch the face, and drag your proof onto the false one.';
 
   @override
+  String get abzeichen_seite => 'Badges';
+
+  @override
+  String get abzeichen_neu => 'New badge';
+
+  @override
+  String get abzeichen_verliehen => 'Earned.';
+
+  @override
+  String get abzeichen_offen => 'Still open.';
+
+  @override
+  String get abzeichen_schrank => 'The Cabinet Is Open';
+
+  @override
+  String get abzeichen_schrank_text => 'Solve the first chapter.';
+
+  @override
+  String get abzeichen_akte => 'Case Closed';
+
+  @override
+  String get abzeichen_akte_text => 'Solve every chapter of a case.';
+
+  @override
+  String get abzeichen_haelfte => 'The First Half';
+
+  @override
+  String get abzeichen_haelfte_text => 'Solve half of all chapters.';
+
+  @override
+  String get abzeichen_ganz => 'The Other Half';
+
+  @override
+  String get abzeichen_ganz_text => 'Solve every chapter.';
+
+  @override
+  String get abzeichen_sterne => 'A Clean Report';
+
+  @override
+  String get abzeichen_sterne_text => 'Finish a chapter with three stars.';
+
+  @override
+  String get abzeichen_himmel => 'Starry Sky';
+
+  @override
+  String get abzeichen_himmel_text => 'Collect a hundred stars.';
+
+  @override
+  String get abzeichen_verhoer => 'Not One Card Too Many';
+
+  @override
+  String get abzeichen_verhoer_text =>
+      'Get through an interrogation without a single wrong piece of evidence.';
+
+  @override
+  String get abzeichen_rand => 'Searched the Margins';
+
+  @override
+  String get abzeichen_rand_text =>
+      'Find everything off the beaten track in a chapter.';
+
+  @override
+  String get abzeichen_hilfe => 'Envelopes Sealed';
+
+  @override
+  String get abzeichen_hilfe_text => 'Solve a chapter without any hints.';
+
+  @override
+  String get abzeichen_schleichen => 'In Your Socks';
+
+  @override
+  String get abzeichen_schleichen_text =>
+      'Sneak through in a chapter on the first attempt.';
+
+  @override
+  String get abzeichen_zusammen => 'Four Eyes';
+
+  @override
+  String get abzeichen_zusammen_text => 'Solve a chapter together with others.';
+
+  @override
+  String get abzeichen_post => 'Walter’s Right Hand';
+
+  @override
+  String get abzeichen_post_text => 'Deliver ten half sheets.';
+
+  @override
+  String get abzeichen_radio => 'Night Owl';
+
+  @override
+  String get abzeichen_radio_text =>
+      'Listen to every episode of the night radio.';
+
+  @override
+  String abzeichen_zahl(int n, int alle) {
+    return '$n of $alle earned';
+  }
+
+  @override
+  String get kartei_titel => 'Card Index';
+
+  @override
+  String get kartei_leer =>
+      'The box is still empty. Everyone you meet gets a card.';
+
+  @override
+  String get kartei_detektei => 'The Agency Today';
+
+  @override
+  String get kartei_frueher => 'Earlier Talks';
+
+  @override
+  String get kartei_hoeren => 'Listen again';
+
+  @override
+  String get kartei_halt => 'Stop';
+
+  @override
+  String get kartei_verhoert => 'Questioned';
+
+  @override
+  String get kartei_beweis => 'You present a piece of evidence.';
+
+  @override
+  String kartei_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people met',
+      one: 'One person met',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel(int n, String liste) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Chapters $liste',
+      one: 'Chapter $liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel_nr(int nr) {
+    return 'Chapter $nr';
+  }
+
+  @override
+  String kartei_beweis_titel(String beweis) {
+    return 'You show: $beweis';
+  }
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override
@@ -7629,6 +7785,12 @@ class LEn extends L {
 
   @override
   String get geschichte_offen => 'Open';
+
+  @override
+  String get geschichte_nochmal => 'Investigate again';
+
+  @override
+  String get geschichte_aufschlagen => 'Open the chapter';
 
   @override
   String get geschichte_versiegelt => 'Still sealed';

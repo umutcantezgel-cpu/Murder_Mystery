@@ -7560,6 +7560,163 @@ class LDe extends L {
       'Ein Satz stimmt nicht. Hör zu, sieh ins Gesicht und zieh den Beweis auf den falschen Satz.';
 
   @override
+  String get abzeichen_seite => 'Abzeichen';
+
+  @override
+  String get abzeichen_neu => 'Neues Abzeichen';
+
+  @override
+  String get abzeichen_verliehen => 'Verliehen.';
+
+  @override
+  String get abzeichen_offen => 'Noch offen.';
+
+  @override
+  String get abzeichen_schrank => 'Der Schrank ist offen';
+
+  @override
+  String get abzeichen_schrank_text => 'Löse das erste Kapitel.';
+
+  @override
+  String get abzeichen_akte => 'Akte geschlossen';
+
+  @override
+  String get abzeichen_akte_text => 'Löse alle Kapitel einer Akte.';
+
+  @override
+  String get abzeichen_haelfte => 'Die erste Hälfte';
+
+  @override
+  String get abzeichen_haelfte_text => 'Löse die Hälfte aller Kapitel.';
+
+  @override
+  String get abzeichen_ganz => 'Die andere Hälfte';
+
+  @override
+  String get abzeichen_ganz_text => 'Löse alle Kapitel.';
+
+  @override
+  String get abzeichen_sterne => 'Sauberer Bericht';
+
+  @override
+  String get abzeichen_sterne_text =>
+      'Schließe ein Kapitel mit drei Sternen ab.';
+
+  @override
+  String get abzeichen_himmel => 'Sternenhimmel';
+
+  @override
+  String get abzeichen_himmel_text => 'Sammle hundert Sterne.';
+
+  @override
+  String get abzeichen_verhoer => 'Keine Karte zu viel';
+
+  @override
+  String get abzeichen_verhoer_text =>
+      'Führe ein Verhör ohne einen falschen Beweis.';
+
+  @override
+  String get abzeichen_rand => 'Auch am Rand gesucht';
+
+  @override
+  String get abzeichen_rand_text =>
+      'Finde in einem Kapitel alles, was am Rand liegt.';
+
+  @override
+  String get abzeichen_hilfe => 'Umschläge zu';
+
+  @override
+  String get abzeichen_hilfe_text => 'Löse ein Kapitel ganz ohne Hilfen.';
+
+  @override
+  String get abzeichen_schleichen => 'Auf Socken';
+
+  @override
+  String get abzeichen_schleichen_text =>
+      'Schleich dich in einem Kapitel beim ersten Versuch durch.';
+
+  @override
+  String get abzeichen_zusammen => 'Vier Augen';
+
+  @override
+  String get abzeichen_zusammen_text =>
+      'Löse ein Kapitel gemeinsam mit anderen.';
+
+  @override
+  String get abzeichen_post => 'Walters rechte Hand';
+
+  @override
+  String get abzeichen_post_text => 'Stelle zehn halbe Blätter zu.';
+
+  @override
+  String get abzeichen_radio => 'Nachteule';
+
+  @override
+  String get abzeichen_radio_text => 'Höre alle Folgen des Nachtradios.';
+
+  @override
+  String abzeichen_zahl(int n, int alle) {
+    return '$n von $alle verliehen';
+  }
+
+  @override
+  String get kartei_titel => 'Personenkartei';
+
+  @override
+  String get kartei_leer =>
+      'Noch ist der Kasten leer. Wer dir begegnet, bekommt eine Karte.';
+
+  @override
+  String get kartei_detektei => 'Die Detektei heute';
+
+  @override
+  String get kartei_frueher => 'Frühere Gespräche';
+
+  @override
+  String get kartei_hoeren => 'Noch einmal hören';
+
+  @override
+  String get kartei_halt => 'Anhalten';
+
+  @override
+  String get kartei_verhoert => 'Verhört';
+
+  @override
+  String get kartei_beweis => 'Du legst einen Beweis vor.';
+
+  @override
+  String kartei_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Personen getroffen',
+      one: 'Eine Person getroffen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel(int n, String liste) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Kapitel $liste',
+      one: 'Kapitel $liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel_nr(int nr) {
+    return 'Kapitel $nr';
+  }
+
+  @override
+  String kartei_beweis_titel(String beweis) {
+    return 'Du zeigst: $beweis';
+  }
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override
@@ -7660,6 +7817,12 @@ class LDe extends L {
 
   @override
   String get geschichte_offen => 'Offen';
+
+  @override
+  String get geschichte_nochmal => 'Noch einmal ermitteln';
+
+  @override
+  String get geschichte_aufschlagen => 'Kapitel aufschlagen';
 
   @override
   String get geschichte_versiegelt => 'Noch versiegelt';

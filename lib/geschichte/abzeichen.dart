@@ -1,0 +1,277 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../app/router.dart';
+import '../ermittlung/laden.dart';
+import '../klang/geschichte.dart';
+import '../l10n/lookup.dart';
+import '../meta/meta_store.dart';
+import '../stil/stil.dart';
+import 'geschichte.dart';
+import 'nachtradio.dart';
+import 'zustellung.dart';
+
+/// Die Abzeichen der langen Geschichte. Fast alle ergeben sich aus dem, was gespielt ist; nur wie etwas
+/// gelungen ist, merkt sich das Kapitel als Tat.
+enum Abzeichen {
+  schrank(Icons.lock_open_rounded),
+  akte(Icons.folder_special_rounded),
+  haelfte(Icons.contrast_rounded),
+  ganz(Icons.circle_rounded),
+  sterne(Icons.star_rounded),
+  himmel(Icons.auto_awesome_rounded),
+  verhoer(Icons.gavel_rounded),
+  rand(Icons.travel_explore_rounded),
+  hilfe(Icons.mark_email_unread_rounded),
+  schleichen(Icons.do_not_step_rounded),
+  zusammen(Icons.group_rounded),
+  post(Icons.local_post_office_rounded),
+  radio(Icons.radio_rounded);
+
+  const Abzeichen(this.zeichen);
+
+  final IconData zeichen;
+
+  /// Unter diesem Namen steht die Tat im Spielstand.
+  String get tat => 'tat_$name';
+
+  String titel(L l) => switch (this) {
+        schrank => l.abzeichen_schrank,
+        akte => l.abzeichen_akte,
+        haelfte => l.abzeichen_haelfte,
+        ganz => l.abzeichen_ganz,
+        sterne => l.abzeichen_sterne,
+        himmel => l.abzeichen_himmel,
+        verhoer => l.abzeichen_verhoer,
+        rand => l.abzeichen_rand,
+        hilfe => l.abzeichen_hilfe,
+        schleichen => l.abzeichen_schleichen,
+        zusammen => l.abzeichen_zusammen,
+        post => l.abzeichen_post,
+        radio => l.abzeichen_radio,
+      };
+
+  String text(L l) => switch (this) {
+        schrank => l.abzeichen_schrank_text,
+        akte => l.abzeichen_akte_text,
+        haelfte => l.abzeichen_haelfte_text,
+        ganz => l.abzeichen_ganz_text,
+        sterne => l.abzeichen_sterne_text,
+        himmel => l.abzeichen_himmel_text,
+        verhoer => l.abzeichen_verhoer_text,
+        rand => l.abzeichen_rand_text,
+        hilfe => l.abzeichen_hilfe_text,
+        schleichen => l.abzeichen_schleichen_text,
+        zusammen => l.abzeichen_zusammen_text,
+        post => l.abzeichen_post_text,
+        radio => l.abzeichen_radio_text,
+      };
+}
+
+/// Wie weit jedes Abzeichen ist. [kapitel] sind die Kennungen aller Kapitel in Spielfolge, [folgen] und
+/// [post] die Merkmale der Radiofolgen und Zustellungen; am Ende eines Kapitels ändert sich an beiden nichts.
+Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<String> kapitel, List<String> folgen = const [], List<String> post = const []}) {
+  final sterne = [for (final k in kapitel) ?m.ermittlungFertig(k)?.sterne];
+  final akten = <String, List<String>>{};
+  for (final k in kapitel) {
+    final akte = k.substring(0, k.lastIndexOf('_'));
+    if (akte != 'geschichte') (akten[akte] ??= []).add(k);
+  }
+  // Von der Akte, die am weitesten ist.
+  var beste = (da: 0, von: 9);
+  for (final ids in akten.values) {
+    final da = ids.where((k) => m.ermittlungFertig(k) != null).length;
+    if (da * beste.von > beste.da * ids.length) beste = (da: da, von: ids.length);
+  }
+  final halb = (kapitel.length / 2).ceil();
+  ({int da, int von}) tat(Abzeichen a) => (da: m.geschichteGetan(a.tat) ? 1 : 0, von: 1);
+  ({int da, int von}) zahl(int da, int von) => (da: math.min(da, von), von: von);
+  return {
+    for (final a in Abzeichen.values)
+      a: switch (a) {
+        Abzeichen.schrank => zahl(sterne.length, 1),
+        Abzeichen.akte => beste,
+        Abzeichen.haelfte => zahl(sterne.length, halb),
+        Abzeichen.ganz => zahl(sterne.length, kapitel.length),
+        Abzeichen.sterne => zahl(sterne.where((s) => s == 3).length, 1),
+        Abzeichen.himmel => zahl(sterne.fold(0, (x, s) => x + s), 100),
+        Abzeichen.post => zahl(post.where(m.geschichteGetan).length, 10),
+        Abzeichen.radio => zahl(folgen.where(m.geschichteGetan).length, math.max(1, folgen.length)),
+        _ => tat(a),
+      },
+  };
+}
+
+/// Was schon verliehen ist.
+Set<Abzeichen> verlieheneAbzeichen(MetaStore m, List<String> kapitel) => {
+      for (final MapEntry(:key, :value) in abzeichenStand(m, kapitel: kapitel).entries)
+        if (value.da >= value.von) key,
+    };
+
+/// Die Marke selbst: ein zehnzackiger Stern aus Messing, matt und dunkel, solange er fehlt.
+class Dienstmarke extends StatelessWidget {
+  const Dienstmarke(this.abzeichen, {super.key, required this.da, this.groesse = 96});
+
+  final Abzeichen abzeichen;
+  final bool da;
+  final double groesse;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+        dimension: groesse,
+        child: CustomPaint(
+          painter: _Marke(da: da, signal: MFarben.von(context).signal),
+          child: Icon(abzeichen.zeichen, size: groesse * 0.34, color: da ? const Color(0xFFFFF3D0) : const Color(0x66F1E9D6)),
+        ),
+      );
+}
+
+class _Marke extends CustomPainter {
+  const _Marke({required this.da, required this.signal});
+
+  final bool da;
+  final Color signal;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final m = size.center(Offset.zero), r = size.shortestSide / 2;
+    final stern = Path();
+    const zacken = 10;
+    for (var i = 0; i < zacken * 2; i++) {
+      final w = -math.pi / 2 + i * math.pi / zacken, d = i.isEven ? r * 0.97 : r * 0.76;
+      final p = m + Offset(math.cos(w), math.sin(w)) * d;
+      i == 0 ? stern.moveTo(p.dx, p.dy) : stern.lineTo(p.dx, p.dy);
+    }
+    stern.close();
+    final feld = Rect.fromCircle(center: m, radius: r);
+    if (!da) {
+      canvas
+        ..drawPath(stern, Paint()..color = const Color(0x40000000))
+        ..drawPath(stern, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.6..color = const Color(0x55F1E9D6))
+        ..drawCircle(m, r * 0.52, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.2..color = const Color(0x40F1E9D6));
+      return;
+    }
+    canvas
+      ..drawShadow(stern, Colors.black, r * 0.14, false)
+      ..drawPath(stern, Paint()..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFFE9A8), Color(0xFFD79A33), Color(0xFF8A5716), Color(0xFFE9BC5C)], stops: [0, 0.42, 0.72, 1]).createShader(feld))
+      ..drawPath(stern, Paint()..style = PaintingStyle.stroke..strokeWidth = r * 0.03..color = const Color(0xFF5E3A0C));
+    // Jeder Zacken fängt das Licht auf einer Seite.
+    for (var i = 0; i < zacken; i++) {
+      final w = -math.pi / 2 + i * 2 * math.pi / zacken;
+      Offset an(double winkel, double d) => m + Offset(math.cos(winkel), math.sin(winkel)) * d;
+      final schatten = Path()..addPolygon([m, an(w, r * 0.97), an(w + math.pi / zacken, r * 0.76)], true);
+      canvas.drawPath(schatten, Paint()..color = const Color(0x2E3A1E00));
+    }
+    canvas
+      ..drawCircle(m, r * 0.56, Paint()..color = const Color(0xFF6B430F))
+      ..drawCircle(m, r * 0.52, Paint()..shader = RadialGradient(center: const Alignment(-0.3, -0.4), colors: [Color.lerp(signal, Colors.white, 0.18)!, signal, Color.lerp(signal, Colors.black, 0.45)!], stops: const [0, 0.5, 1]).createShader(Rect.fromCircle(center: m, radius: r * 0.52)))
+      ..drawCircle(m, r * 0.52, Paint()..style = PaintingStyle.stroke..strokeWidth = r * 0.035..color = const Color(0xFFFFE9A8));
+  }
+
+  @override
+  bool shouldRepaint(_Marke alt) => alt.da != da || alt.signal != signal;
+}
+
+/// Alle Abzeichen auf einen Blick (Route `/geschichte/abzeichen`).
+class AbzeichenSeite extends StatefulWidget {
+  const AbzeichenSeite({super.key});
+
+  @override
+  State<AbzeichenSeite> createState() => _AbzeichenSeiteState();
+}
+
+class _AbzeichenSeiteState extends State<AbzeichenSeite> {
+  late final _laden = () async {
+    return (
+      titel: (await Geschichte.laden()).titel,
+      kapitel: (await Ermittlungen.verzeichnis()).kapitel,
+      folgen: [for (final f in await Radiofolge.laden()) f.gehoert],
+      post: [for (final z in await Zustellung.laden()) z.zugestellt],
+    );
+  }();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final meta = context.watch<MetaStore>();
+    return KapitelMusik(
+      akte: null,
+      szene: Kapitelszene.titel,
+      child: FutureBuilder(
+        future: _laden,
+        builder: (context, snap) {
+          final stand = snap.data == null ? null : abzeichenStand(meta, kapitel: snap.data!.kapitel, folgen: snap.data!.folgen, post: snap.data!.post);
+          final da = stand?.values.where((s) => s.da >= s.von).length ?? 0;
+          return Scaffold(
+            backgroundColor: MFarben.von(context).grund,
+            body: MKulisse(
+              akte: '',
+              offen: 0.5,
+              child: MRahmen(
+                marke: snap.data?.titel,
+                titel: l.abzeichen_seite,
+                untertitel: stand == null ? null : l.abzeichen_zahl(da, stand.length),
+                aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.geschichte))],
+                child: stand == null
+                    ? Text(snap.hasError ? l.geschichte_fehler : l.abend_laedt, style: MSchrift.von(context).leise)
+                    : LayoutBuilder(
+                        builder: (context, box) {
+                          final gross = MediaQuery.textScalerOf(context).scale(10) > 15;
+                          final spalten = gross ? 1 : (box.maxWidth / 168).floor().clamp(2, 4);
+                          final breite = (box.maxWidth - (spalten - 1) * 14) / spalten - 0.01;
+                          // Verliehene zuerst, damit die Seite mit dem Messing anfängt.
+                          final reihe = [...stand.entries.where((e) => e.value.da >= e.value.von), ...stand.entries.where((e) => e.value.da < e.value.von)];
+                          return Wrap(spacing: 14, runSpacing: MMass.s24, children: [for (final e in reihe) SizedBox(width: breite, child: _Eintrag(e.key, e.value))]);
+                        },
+                      ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Eintrag extends StatelessWidget {
+  const _Eintrag(this.abzeichen, this.stand);
+
+  final Abzeichen abzeichen;
+  final ({int da, int von}) stand;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final f = MFarben.von(context), s = MSchrift.von(context);
+    final da = stand.da >= stand.von;
+    return Semantics(
+      label: '${abzeichen.titel(l)}. ${abzeichen.text(l)} ${da ? l.abzeichen_verliehen : (stand.von > 1 ? '${stand.da} / ${stand.von}' : l.abzeichen_offen)}',
+      excludeSemantics: true,
+      child: Column(
+        children: [
+          Dienstmarke(abzeichen, da: da, groesse: 108),
+          const SizedBox(height: MMass.s8),
+          Text(abzeichen.titel(l), textAlign: TextAlign.center, style: s.ueberschrift.copyWith(fontSize: 20, height: 1.1, color: da ? f.akzentHell : f.papier)),
+          const SizedBox(height: 4),
+          Text(abzeichen.text(l), textAlign: TextAlign.center, style: s.leise.copyWith(fontSize: 15, height: 1.3)),
+          if (!da && stand.von > 1) ...[
+            const SizedBox(height: MMass.s8),
+            SizedBox(
+              width: 112,
+              height: 5,
+              child: DecoratedBox(
+                decoration: BoxDecoration(color: f.papier.withValues(alpha: 0.16)),
+                child: FractionallySizedBox(alignment: Alignment.centerLeft, widthFactor: stand.da / stand.von, child: ColoredBox(color: f.signal)),
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text('${stand.da} / ${stand.von}', style: s.leise.copyWith(fontSize: 14)),
+          ],
+        ],
+      ),
+    );
+  }
+}
