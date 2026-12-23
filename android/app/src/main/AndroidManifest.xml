@@ -4,7 +4,11 @@
     <application
         android:label="Mordakte"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:appCategory="game"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/daten_uebertragen"
+        android:fullBackupContent="@xml/sicherung">
         <activity
             android:name=".MainActivity"
             android:exported="true"

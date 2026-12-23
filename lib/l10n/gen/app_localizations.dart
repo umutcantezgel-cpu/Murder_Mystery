@@ -3313,6 +3313,18 @@ abstract class L {
   /// **'Beitreten'**
   String get detektei_beitreten;
 
+  /// Titel der Seite mit Datenschutz, Impressum und Lizenzen; auch der Knopf dorthin im Profil
+  ///
+  /// In de, this message translates to:
+  /// **'Datenschutz und Impressum'**
+  String get recht_titel;
+
+  /// Knopf zur Übersicht der Lizenzen von Schriften und Programmteilen
+  ///
+  /// In de, this message translates to:
+  /// **'Lizenzen'**
+  String get recht_lizenzen;
+
   /// No description provided for @detektei_beitreten_hinweis.
   ///
   /// In de, this message translates to:
@@ -4594,7 +4606,7 @@ abstract class L {
   /// No description provided for @online_start_hinweis.
   ///
   /// In de, this message translates to:
-  /// **'Beim Öffnen verbindet sich dein Gerät mit dem Relais. Danach treten die anderen mit dem Raumcode bei.'**
+  /// **'Beim Öffnen verbindet sich dein Gerät mit dem Spielserver. Danach treten die anderen mit dem Raumcode bei.'**
   String get online_start_hinweis;
 
   /// No description provided for @online_oeffnen_fehler.
@@ -4630,7 +4642,7 @@ abstract class L {
   /// No description provided for @online_lobby_fehler.
   ///
   /// In de, this message translates to:
-  /// **'Das Relais ist nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.'**
+  /// **'Der Spielserver ist gerade nicht erreichbar. Prüfe die Internetverbindung und versuche es noch einmal.'**
   String get online_lobby_fehler;
 
   /// No description provided for @online_abend_starten.
@@ -4662,6 +4674,24 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Link kopieren'**
   String get online_link_kopieren;
+
+  /// Knopf neben dem Raumcode am Handy: öffnet das Teilen des Systems
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung teilen'**
+  String get online_einladung_teilen;
+
+  /// No description provided for @online_einladung_betreff.
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung zum Krimi-Abend'**
+  String get online_einladung_betreff;
+
+  /// Nachricht, die der Gastgeber verschickt
+  ///
+  /// In de, this message translates to:
+  /// **'Komm zu unserem Krimi-Abend! Öffne den Link, dann bist du dabei. Du musst nichts installieren.\n{link}\nRaumcode: {code}'**
+  String online_einladung_text(String link, String code);
 
   /// No description provided for @online_kopiert.
   ///
@@ -4960,13 +4990,13 @@ abstract class L {
   /// No description provided for @online_fehler_code.
   ///
   /// In de, this message translates to:
-  /// **'Der Raumcode ist nicht gültig. Er hat sechs Zeichen.'**
+  /// **'Diesen Raumcode gibt es nicht. Er hat sechs Zeichen, nie ein B, G, I, O, Q, S oder Z und nur die Ziffern 3, 4, 7 und 9.'**
   String get online_fehler_code;
 
   /// No description provided for @online_fehler_relay.
   ///
   /// In de, this message translates to:
-  /// **'Das Relais ist nicht erreichbar. Prüfe deine Internetverbindung.'**
+  /// **'Der Spielserver ist gerade nicht erreichbar. Prüfe deine Internetverbindung und versuche es noch einmal.'**
   String get online_fehler_relay;
 
   /// No description provided for @online_fehler_kein_raum.
@@ -5134,13 +5164,13 @@ abstract class L {
   /// No description provided for @online_lobby_getrennt.
   ///
   /// In de, this message translates to:
-  /// **'Die Verbindung zum Relais ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.'**
+  /// **'Die Verbindung zum Spielserver ist weg. Gäste können gerade nicht beitreten, und der Abend lässt sich nicht starten. Dein Gerät verbindet sich von selbst neu.'**
   String get online_lobby_getrennt;
 
   /// No description provided for @online_leiste_getrennt.
   ///
   /// In de, this message translates to:
-  /// **'Relais getrennt – Gäste erfahren gerade nichts'**
+  /// **'Verbindung weg: Gäste erfahren gerade nichts'**
   String get online_leiste_getrennt;
 
   /// No description provided for @online_zur_detektei.
@@ -7120,7 +7150,7 @@ abstract class L {
   /// Erzähler-Begleiter: Raum ließ sich nicht öffnen
   ///
   /// In de, this message translates to:
-  /// **'Dieses Gerät erreicht das Relais nicht. Lest am Pult weiter oder versucht es noch einmal.'**
+  /// **'Dieses Gerät erreicht den Spielserver nicht. Lest am Pult weiter oder versucht es noch einmal.'**
   String get begleiter_fehler;
 
   /// Erzähler-Begleiter: erneut öffnen

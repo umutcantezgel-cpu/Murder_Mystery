@@ -242,7 +242,7 @@ void main() {
     var state = await _oeffnen(tester, Routes.abendNeu);
     await _soloAbend(tester);
     expect(await _ablage(tester), isNotNull);
-    await tester.tap(find.text('Abend abbrechen'));
+    await tester.tap(find.byTooltip('Abend abbrechen'));
     await _warten(tester, bis: find.byType(MKarteikartenDialog));
     await tester.tap(find.descendant(of: find.byType(MKarteikartenDialog), matching: find.text('Abend abbrechen')));
     await _warten(tester, bis: find.byType(DetekteiSeite));

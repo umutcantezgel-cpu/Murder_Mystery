@@ -50,18 +50,20 @@ class KartenHand extends StatelessWidget {
     if (karten.isEmpty) return const SizedBox.shrink();
     final t = MSchrift.von(context);
     final f = MFarben.von(context);
-    final basis = kompakt ? 68.0 : 92.0;
+    // Auf niedrigen Handys (360 × 640) stünden die Knöpfe unter dem Fächer sonst außerhalb des Bildes.
+    final klein = kompakt || MediaQuery.sizeOf(context).height < 720;
+    final basis = klein ? 68.0 : 92.0;
     final mitte = (karten.length - 1) / 2;
     return LayoutBuilder(builder: (context, box) {
       // Auch auf schmalen Bildschirmen (320 px, große Schrift) bleibt der Fächer in der Breite.
       final n = karten.length;
       final platz = box.maxWidth.isFinite ? (box.maxWidth - 8) / (n * 0.94 + 0.06) : basis;
       final breite = platz < basis ? math.max(52.0, platz) : basis;
-      return _faecher(context, t, f, karten, breite, mitte);
+      return _faecher(context, t, f, karten, breite, mitte, titel: !klein);
     });
   }
 
-  Widget _faecher(BuildContext context, MSchrift t, MFarben f, List<KartenDef> karten, double breite, double mitte) {
+  Widget _faecher(BuildContext context, MSchrift t, MFarben f, List<KartenDef> karten, double breite, double mitte, {required bool titel}) {
     return Semantics(
       container: true,
       label: KartenTexte.handTitel,
@@ -69,7 +71,7 @@ class KartenHand extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          if (!kompakt) ...[
+          if (titel) ...[
             Text(KartenTexte.handTitel.toUpperCase(), style: t.marke),
             const SizedBox(height: MMass.s8),
           ],

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MRoh.grund aus lib/stil/tokens.dart: derselbe Grund wie die erste Seite der App. -->
+    <color name="grund">#0D0C11</color>
+</resources>

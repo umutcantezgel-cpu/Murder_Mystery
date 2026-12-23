@@ -1,0 +1,73 @@
+# Hochladen in die Stores. Aufruf im Ordner store/: bundle exec fastlane <plattform> <lane>
+# Keine Lane veröffentlicht etwas: Play bekommt Entwürfe, Apple TestFlight-Builds und Texte zur
+# nächsten Version. Freigeben muss ein Mensch in der Play Console und in App Store Connect.
+# Zugänge kommen nur aus der Umgebung, siehe store/README.md.
+opt_out_usage
+
+WURZEL = File.expand_path('../..', __dir__)
+PAKETE = File.join(WURZEL, 'build/store')
+BILDER = File.join(WURZEL, 'build/store-bilder')
+
+def verlange(*namen)
+  fehlt = namen.select { |n| ENV[n].to_s.strip.empty? }
+  UI.user_error!("Es fehlen: #{fehlt.join(', ')} (siehe store/README.md)") unless fehlt.empty?
+end
+
+platform :android do
+  desc 'AAB als Entwurf in den internen Test legen'
+  lane :intern do
+    verlange 'PLAY_SERVICE_ACCOUNT_JSON'
+    aab = File.join(PAKETE, 'mordakte.aab')
+    UI.user_error!('build/store/mordakte.aab fehlt. Ohne Upload-Schlüssel entsteht nur ein testsigniertes Paket.') unless File.file?(aab)
+    upload_to_play_store(
+      json_key_data: ENV['PLAY_SERVICE_ACCOUNT_JSON'],
+      aab: aab,
+      track: 'internal',
+      release_status: 'draft',
+      metadata_path: 'metadata/android',
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc 'Texte, Icon, Funktionsgrafik und Screenshots in den Store-Eintrag laden'
+  lane :eintrag do
+    verlange 'PLAY_SERVICE_ACCOUNT_JSON'
+    upload_to_play_store(
+      json_key_data: ENV['PLAY_SERVICE_ACCOUNT_JSON'],
+      track: 'internal',
+      metadata_path: File.join(BILDER, 'play'),
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_changelogs: true
+    )
+  end
+end
+
+platform :ios do
+  before_all do
+    verlange 'ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_KEY_P8'
+    app_store_connect_api_key(key_id: ENV['ASC_KEY_ID'], issuer_id: ENV['ASC_ISSUER_ID'], key_content: ENV['ASC_KEY_P8'])
+  end
+
+  desc 'Signierte IPA zu TestFlight laden (interne Tester)'
+  lane :testflight_build do
+    ipa = File.join(PAKETE, 'mordakte.ipa')
+    UI.user_error!('build/store/mordakte.ipa fehlt. Ohne Apple-Secrets entsteht nur ein unsigniertes Archiv.') unless File.file?(ipa)
+    upload_to_testflight(ipa: ipa, skip_waiting_for_build_processing: true)
+  end
+
+  desc 'Texte und Screenshots zur nächsten Version laden, ohne sie einzureichen'
+  lane :eintrag do
+    upload_to_app_store(
+      metadata_path: 'metadata/ios',
+      screenshots_path: File.join(BILDER, 'appstore'),
+      skip_binary_upload: true,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      precheck_include_in_app_purchases: false,
+      force: true
+    )
+  end
+end

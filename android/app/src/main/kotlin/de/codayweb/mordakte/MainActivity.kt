@@ -6,6 +6,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
+import android.view.WindowManager
 import android.widget.Toast
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -34,6 +35,16 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL).setMethodCallHandler { call, result ->
             if (call.method == "speichern") speichern(call, result) else result.notImplemented()
+        }
+        // Solange ein Abend offen ist, bleibt der Bildschirm an (`lib/geraet/wach_bleiben.dart`).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL_GERAET).setMethodCallHandler { call, result ->
+            if (call.method != "wach") return@setMethodCallHandler result.notImplemented()
+            if (call.arguments == true) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            } else {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+            result.success(null)
         }
     }
 
@@ -164,6 +175,7 @@ class MainActivity : FlutterActivity() {
 
     private companion object {
         const val KANAL = "mordakte/datei"
+        const val KANAL_GERAET = "mordakte/geraet"
 
         // Eigene Nummer für den Speichern-Dialog, neben denen der Plugins.
         const val ANFRAGE = 0x4d44

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mordakte: One of you did it</title>
+<!-- Erzeugt von tool/store/webseite.mjs, nicht von Hand ändern. -->
+<meta name="description" content="Mordakte turns your evening into a murder mystery. Six solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device. The game is in German.">
+<meta name="theme-color" content="#0D0C11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mordakte: One of you did it">
+<meta property="og:description" content="Mordakte turns your evening into a murder mystery. Six solvable cases for 4 to 20 players, solo with bots, on one shared phone or everyone on their own device. The game is in German.">
+<link rel="canonical" href="https://jovial-paprenjak-25ca2e.netlify.app/game.html">
+<link rel="alternate" hreflang="de" href="https://jovial-paprenjak-25ca2e.netlify.app/spiel.html">
+<link rel="alternate" hreflang="en" href="https://jovial-paprenjak-25ca2e.netlify.app/game.html">
+<meta property="og:url" content="https://jovial-paprenjak-25ca2e.netlify.app/game.html">
+<meta property="og:image" content="https://jovial-paprenjak-25ca2e.netlify.app/bilder/vorschau-en.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="stylesheet" href="spiel.css">
+</head>
+<body>
+<header class="held">
+  <nav>
+    <strong>MORDAKTE</strong>
+    <a href="spiel.html" lang="de" hreflang="de">Deutsch</a>
+  </nav>
+  <div class="held-text">
+    <h1>One of you<br>did it.</h1>
+    <p>Mordakte turns your evening into a murder mystery. You play the guests, one of you did it, and the truth has to be on the table by morning. The game is in German.</p>
+    <a class="knopf" href="./">Play in the browser</a>
+    <p class="bald">Coming to Android, iPhone, iPad and Steam.</p>
+  </div>
+  <div class="held-bild">
+    <video width="540" height="1170" poster="bilder/spiel.webp" autoplay muted loop playsinline aria-label="Footage from the game: investigating four cases, questioning a witness, rolling dice and accusing a suspect">
+      <source src="bilder/spiel.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+    </video>
+    <button type="button" aria-label="Pause the film" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
+  </div>
+</header>
+<main>
+  <section class="akten">
+    <h2>Six cases, all of them solvable</h2>
+    <p class="vorspann">In most cases the culprit changes with the case code. The clues stay fair, even the second time.</p>
+    <ul class="mappen">
+    <li class="mappe" style="--reiter: 4%">
+      <span class="reiter">Case 1</span>
+      <div class="deckel">
+        <img src="bilder/akte-schlosskeller.webp" width="720" height="480" alt="Scene from Spuk im Schlosskeller">
+        <h3 lang="de">Spuk im Schlosskeller</h3>
+        <p>A party behind thick castle walls, a bang, then darkness.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 34%">
+      <span class="reiter">Case 2</span>
+      <div class="deckel">
+        <img src="bilder/akte-gewoelbe.webp" width="720" height="480" alt="Scene from Spuk im Gewölbe">
+        <h3 lang="de">Spuk im Gewölbe</h3>
+        <p>A birthday at Schartenfels Castle, and something walks the cellar.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 62%">
+      <span class="reiter">Case 3</span>
+      <div class="deckel">
+        <img src="bilder/akte-ravensmoor.webp" width="720" height="480" alt="Scene from Ravensmoor">
+        <h3 lang="de">Ravensmoor</h3>
+        <p>A thunderstorm, a manor house, a dead man with too many secrets.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 4%">
+      <span class="reiter">Case 4</span>
+      <div class="deckel">
+        <img src="bilder/akte-nachtexpress.webp" width="720" height="480" alt="Scene from Nachtexpress 1931" loading="lazy">
+        <h3 lang="de">Nachtexpress 1931</h3>
+        <p>A body in the sleeping car of a train nobody can leave.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 34%">
+      <span class="reiter">Case 5</span>
+      <div class="deckel">
+        <img src="bilder/akte-blue_palm.webp" width="720" height="480" alt="Scene from Blue Palm Motel" loading="lazy">
+        <h3 lang="de">Blue Palm Motel</h3>
+        <p>Neon light, a hurricane warning and a dead man in room 7.</p>
+      </div>
+    </li>
+    <li class="mappe" style="--reiter: 62%">
+      <span class="reiter">Case 6</span>
+      <div class="deckel">
+        <img src="bilder/akte-sendeschluss.webp" width="720" height="480" alt="Scene from Sendeschluss 1961" loading="lazy">
+        <h3 lang="de">Sendeschluss 1961</h3>
+        <p>The whole country saw the dead man on television. Nobody noticed he was real.</p>
+      </div>
+    </li>
+    </ul>
+  </section>
+  <section class="ablauf">
+    <h2>From dusk until morning</h2>
+    <ol>
+    <li>
+      <img src="bilder/handy-rollen.webp" width="540" height="1105" alt="Secret roles: the phone goes around the table" loading="lazy">
+      <div><p class="zeit">In the evening</p><h3>Hand out the roles</h3><p>Everyone reads their role in secret: who they are, what they know and what they would rather keep quiet.</p></div>
+    </li>
+    <li>
+      <img src="bilder/handy-gespraech.webp" width="540" height="1105" alt="Talking to a witness with two answers to choose from" loading="lazy">
+      <div><p class="zeit">At night</p><h3>Ask and search</h3><p>Search rooms, secure evidence and talk to witnesses. Be friendly, press them or bluff.</p></div>
+    </li>
+    <li>
+      <img src="bilder/handy-anklage.webp" width="540" height="1105" alt="The accusation: photos of the suspects on a pinboard" loading="lazy">
+      <div><p class="zeit">At dawn</p><h3>Accuse</h3><p>One person, one name, one reason. Then the solution shows who it was and why.</p></div>
+    </li>
+    </ol>
+  </section>
+  <section class="weisen">
+    <h2>However many you are</h2>
+    <dl>
+      <div><dt>Alone</dt><dd>You investigate and bots play the guests. Works offline.</dd></div>
+      <div><dt>One phone for everyone</dt><dd>The phone goes from hand to hand around the table. Works offline.</dd></div>
+      <div><dt>Everyone on their own device</dt><dd>One person invites, the others scan the QR code and join in the browser. Nobody has to install anything.</dd></div>
+      <div><dt>On paper</dt><dd>For Schlosskeller you can print a complete mystery game with role booklets for 6 to 20 people.</dd></div>
+    </dl>
+  </section>
+  <section class="hilfe" id="hilfe">
+    <h2>Help</h2>
+    <details><summary>How many people do we need?</summary><p>4 to 20, depending on the case. You can always play alone, then bots play the guests.</p></details>
+    <details><summary>How do I join an online evening?</summary><p>The host starts a new evening and picks “Jeder am eigenen Gerät”. Scan the QR code with your phone camera to join in the browser. In the app, tap “Beitreten” on the start page and enter the room code.</p></details>
+    <details><summary>We were interrupted. Is the evening lost?</summary><p>No. Open the app again and you can continue the evening.</p></details>
+    <details><summary>Can friends play the same case?</summary><p>Yes. Share your result with the case code after the evening. It does not give away the culprit.</p></details>
+    <details><summary>Where is my progress stored?</summary><p>Only on your device. There is no account. If you delete the app or the website data, your progress is gone too.</p></details>
+    <details><summary>I hear nothing.</summary><p>Tap the speaker at the top right of the start page and check the volume of your device.</p></details>
+    <p>Your question is not here? The address for questions will be in the <a href="legal.html">legal notice</a> at launch.</p>
+  </section>
+</main>
+<footer>
+  <p>No account, no ads, no purchases.</p>
+  <p><a href="spiel.html">Deutsch</a><a href="privacy.html">Privacy</a><a href="legal.html">Legal notice</a></p>
+</footer>
+</body>
+</html>

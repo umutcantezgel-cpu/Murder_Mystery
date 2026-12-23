@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9 bis 11: nur die direkte Übertragung von Gerät zu Gerät, keine Cloud-Sicherung.
+     Android 7 und 8 kennen die Bedingung nicht und sichern dann nichts. -->
+<full-backup-content>
+    <include domain="file" path="." requireFlags="deviceToDeviceTransfer" />
+    <include domain="sharedpref" path="." requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

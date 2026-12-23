@@ -1,6 +1,6 @@
 # Datenangaben für die Stores
 
-Antworten für die Formulare der Stores, abgeleitet aus dem Code (Stand Oktober 2026). Ändert
+Antworten für die Formulare der Stores, abgeleitet aus dem Code (Stand 22. Dezember 2026). Ändert
 sich der Code, ändern sich diese Antworten mit.
 
 ## Google Play · Datensicherheit
@@ -13,14 +13,21 @@ sich der Code, ändern sich diese Antworten mit.
 - **Verschlüsselung bei der Übertragung:** Ja (TLS zum Weiterleitungsdienst, zusätzlich Ende-zu-Ende).
 - **Kann man das Löschen der Daten beantragen?** Entfällt (keine Daten beim Entwickler).
 - **Werbe-ID:** wird nicht verwendet.
-- **Zielgruppe:** ab 12 Jahren empfohlen (Krimi-Inhalte ohne Gewaltdarstellung); Einstufung über
-  den IARC-Fragebogen durch den Besitzer.
+- **Zielgruppe und Altersfreigabe:** siehe `store/altersfreigabe.md`.
+- **Datensicherung:** Spielstände sind von der Cloud-Sicherung ausgenommen (`res/xml/daten_uebertragen.xml`).
 
 ## Apple App Store · App-Datenschutz
 - **Datenerfassung:** „Keine Daten erfasst“ (Data Not Collected).
 - **Tracking:** nein; kein App Tracking Transparency nötig.
+- **Privacy Manifest:** `ios/Runner/PrivacyInfo.xcprivacy` (kein Tracking, keine erfassten Daten, drei
+  begründete Systemzugriffe).
 - **Exportangabe Verschlüsselung (`ITSAppUsesNonExemptEncryption`):** offen, Entscheidung des
-  Besitzers (siehe `planung/gesamt/STATUS.md`).
+  Besitzers. App Store Connect fragt danach bei jedem Build, solange der Schlüssel in `Info.plist` fehlt.
+  Fakten dafür: Der Online-Abend verschlüsselt Spielnachrichten Ende-zu-Ende mit Standardverfahren
+  (X25519, HKDF-SHA256 und ein Standardverfahren für die Nachrichten, Paket `cryptography`), also nicht
+  nur mit der Verschlüsselung des Betriebssystems. Die passende Antwort im Dialog ist deshalb „Standard
+  encryption algorithms instead of, or in addition to, using or accessing the encryption within Apple's
+  operating system“. Apple fragt dann, ob die App in Frankreich erscheint; dort kann eine Erklärung nötig sein.
 
 ## Berechtigungen
 - Android: Internet (Online-Abend) und Vibration (Rückmeldung beim Tippen). Keine Kamera, kein

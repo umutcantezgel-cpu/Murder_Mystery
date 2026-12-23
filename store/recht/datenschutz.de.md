@@ -1,0 +1,47 @@
+# Datenschutz
+
+Stand: {{stand}}
+
+## Kurz gesagt
+Mordakte hat kein Konto, keine Werbung, keine Käufe, keine Analyse und keine Absturzberichte. Was du in der App einträgst, bleibt auf deinem Gerät. Nur wenn ihr einen Abend online spielt („Jeder am eigenen Gerät“), laufen Nachrichten über das Internet. Sie sind Ende-zu-Ende verschlüsselt; den Inhalt können wir nicht lesen.
+
+## Wer verantwortlich ist
+{{anschrift}}
+
+E-Mail: {{email}}
+
+## Was auf deinem Gerät bleibt
+- Dein Detektivname, deine Sammelkarten, Klasse, Garderobe, Ränge und Erfolge.
+- Einstellungen wie Ton und Lautstärke.
+- Gästelisten, die du für Steckbriefe anlegst.
+- Ein laufender Abend, damit er nach einem Neustart weitergehen kann: Akte, Einstellungen, eingetragene Spielernamen und die bisherigen Schritte. Er wird gelöscht, sobald der Abend endet, abgebrochen oder verworfen wird.
+
+Diese Daten liegen im Speicher der App, im Browser im lokalen Speicher der Seite. Die App überträgt sie nicht an uns. Du löschst sie, indem du die App deinstallierst oder die Websitedaten im Browser löschst. Unter Android nehmen wir sie von der Cloud-Sicherung aus; beim Wechsel auf ein neues Gerät können sie direkt mit umziehen. Sicherst du dein iPhone oder iPad mit iCloud oder einem Computer, sind sie Teil deiner eigenen Sicherung.
+
+## Online-Abend
+Spielt ihr jeder am eigenen Gerät, tauschen die Geräte ihre Nachrichten über einen Weiterleitungsdienst aus.
+
+- **Inhalt:** Namen am Tisch, Rollen und Spielzüge sind Ende-zu-Ende verschlüsselt. Lesen können sie nur die Geräte am Tisch.
+- **Verbindungsdaten:** Für die Weiterleitung verarbeitet der Dienst die IP-Adresse deines Geräts, den Zeitpunkt und eine Kanalkennung, die aus dem Raumcode berechnet wird. Wir werten diese Daten nicht aus und führen sie nicht mit anderen zusammen.
+- **Dienst:** Supabase, Serverstandort Frankfurt am Main (Region eu-central-1). Supabase verarbeitet die Daten in unserem Auftrag. Technische Protokolle löscht der Dienst nach den Fristen seines Tarifs.
+- **Rechtsgrundlage:** Art. 6 Abs. 1 Buchst. b DSGVO, weil der Online-Abend ohne diese Verbindung nicht möglich ist.
+
+Der Gastgeber legt einen laufenden Online-Abend auf seinem Gerät ab, damit er nach einem Verbindungsabbruch weitergeht. Gäste merken sich auf ihrem Gerät, in welchem Raum sie sitzen.
+
+## Teilen und Drucken
+Teilst du ein Ergebnis oder eine Datei, öffnet die App das Teilen deines Betriebssystems. Was du wohin schickst, entscheidest du; die App selbst sendet dabei nichts. Sicherst du ein Bild in deinen Fotos, fragt iOS dich vorher um Erlaubnis. Die App liest deine Mediathek nicht.
+
+## Web-Version
+Rufst du die Web-Version auf, verarbeitet der Anbieter der Webseite ({{hoster}}) deine IP-Adresse und die üblichen Angaben deines Browsers, um die Dateien auszuliefern. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO, unser Interesse an einer sicheren und erreichbaren Seite. Die Seite setzt keine Cookies und lädt keine Schriften, Skripte oder Bilder von fremden Diensten. Die Erzählerstimme nutzt nur Stimmen, die auf deinem Gerät installiert sind.
+
+## App-Stores
+Lädst du die App aus einem Store, verarbeitet dessen Betreiber Daten nach seinen eigenen Regeln, zum Beispiel für dein Kundenkonto. Darauf haben wir keinen Einfluss. Die Stores zeigen uns nur zusammengefasste Zahlen.
+
+## Kinder
+Mordakte verlangt von niemandem persönliche Angaben, auch nicht von Kindern. Ein ausgedachter Name genügt.
+
+## Deine Rechte
+Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Du kannst dich außerdem bei einer Datenschutzaufsichtsbehörde beschweren. Weil wir kein Konto führen und Spielinhalte nicht lesen können, können wir Verbindungsdaten in der Regel keiner Person zuordnen. Schreib uns trotzdem, wenn du eine Frage hast: {{email}}
+
+## Änderungen
+Ändert sich die App, passen wir diesen Text an. Es gilt die Fassung mit dem oben genannten Stand.

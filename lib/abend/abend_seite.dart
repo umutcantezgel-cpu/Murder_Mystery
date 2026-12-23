@@ -6,6 +6,7 @@ import 'package:mordakte_core/runden.dart' show Sitz;
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../geraet/wach_bleiben.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/bildschirme/detektiv_karte.dart';
@@ -37,7 +38,7 @@ class AbendSeite extends StatefulWidget {
   State<AbendSeite> createState() => _AbendSeiteState();
 }
 
-class _AbendSeiteState extends State<AbendSeite> {
+class _AbendSeiteState extends State<AbendSeite> with WachBleiben {
   late final AbendHalter _halter = context.read<AbendHalter>();
   late final PartySitzung? _sitzung = _halter.sitzung;
 
@@ -251,10 +252,29 @@ class _AbbrechenLeiste extends StatelessWidget {
               ),
             );
             final abbrechen = MKnopf(text: l.abend_abbrechen, art: MKnopfArt.leise, icon: Icons.close_rounded, onPressed: onPressed);
-            // Schmal und mit großer Schrift bräche ein langes Wort mitten durch:
-            // Dann steht die Detektivkarte allein in der ersten Zeile.
+            double platz(String text) => _laengstesWort(context, text) + _knopfRand;
             final halb = (box.maxWidth - MMass.tippflaeche) / 2;
-            final passt = [l.detektiv_karte_oeffnen, l.abend_abbrechen].every((t) => _laengstesWort(context, t) + _knopfRand <= halb);
+            final passt = [l.detektiv_karte_oeffnen, l.abend_abbrechen].every((t) => platz(t) <= halb);
+            // Am Handy passen nicht beide Beschriftungen nebeneinander. Damit die Leiste einzeilig bleibt und der
+            // Abend den Platz bekommt, steht der Ausgang dann nur als Kreuz da; der Tipp darauf fragt ohnehin nach.
+            if (!passt && platz(l.detektiv_karte_oeffnen) <= box.maxWidth - 2 * MMass.tippflaeche) {
+              return Row(
+                children: [
+                  Expanded(child: Align(alignment: Alignment.centerLeft, child: karte)),
+                  uebersicht,
+                  IconButton(
+                    key: const ValueKey('abend-abbrechen'),
+                    tooltip: l.abend_abbrechen,
+                    onPressed: onPressed,
+                    icon: const Icon(Icons.close_rounded),
+                    color: MRoh.messingHell,
+                    constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+                  ),
+                ],
+              );
+            }
+            // Sehr schmal und mit großer Schrift bräche ein langes Wort mitten durch:
+            // Dann steht die Detektivkarte allein in der ersten Zeile.
             if (!passt) {
               return Column(
                 mainAxisSize: MainAxisSize.min,

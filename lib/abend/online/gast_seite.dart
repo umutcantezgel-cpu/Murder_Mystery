@@ -15,6 +15,7 @@ import '../../party/bildschirme/detektiv_karte.dart' show zeigeDetektivKarte;
 import '../../party/einfluss_sicht.dart' show AufloesungSicht;
 import '../../stil/mappe/online_bausteine.dart' show mOnlineStempelGruen;
 import '../../stil/stil.dart';
+import '../../geraet/wach_bleiben.dart';
 import '../abend_halter.dart';
 import '../rollen_uebersicht.dart';
 import 'ansicht.dart';
@@ -38,7 +39,7 @@ class GastSeite extends StatefulWidget {
   State<GastSeite> createState() => _GastSeiteState();
 }
 
-class _GastSeiteState extends State<GastSeite> {
+class _GastSeiteState extends State<GastSeite> with WachBleiben {
   late final OnlineHalter _halter = context.read<OnlineHalter>();
   late final AbendHalter _abendHalter = context.read<AbendHalter>();
   late final GastDienst? _dienst = _halter.gast;

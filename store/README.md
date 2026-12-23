@@ -1,22 +1,88 @@
-# Store-Paket
-
-Alles, was die Stores von Mordakte brauchen und sich aus dem Code ableiten lässt.
+# Store-Paket für Google Play und App Store
 
 | Ort | Inhalt |
 |---|---|
-| `metadata/android/de-DE/` | Play: Titel (≤ 30), Kurzbeschreibung (≤ 80), Beschreibung (≤ 4.000), Neuerungen (≤ 500) |
-| `metadata/ios/de-DE/` | App Store: Name (≤ 30), Untertitel (≤ 30), Werbetext (≤ 170), Beschreibung (≤ 4.000), Schlüsselwörter (≤ 100), Neuerungen |
-| `datenschutz.md` | Datenschutzhinweis für die Webseite (Angaben des Besitzers ergänzen) |
+| `metadata/android/<sprache>/` | Play: Titel (≤ 30), Kurzbeschreibung (≤ 80), Beschreibung (≤ 4.000), Neuerungen (≤ 500), Icon |
+| `metadata/ios/<sprache>/` | App Store: Name (≤ 30), Untertitel (≤ 30), Werbetext (≤ 170), Beschreibung (≤ 4.000), Schlüsselwörter (≤ 100) |
+| `metadata/ios/*.txt`, `review_information/` | Kategorien und Hinweise für die Prüfung bei Apple |
+| `recht/` | Datenschutz und Impressum (deutsch, englisch) und `betreiber.json` mit den Angaben dazu |
 | `datenangaben.md` | Antworten für „Datensicherheit“ (Play) und „App-Datenschutz“ (Apple) |
+| `altersfreigabe.md` | Antworten für die Fragebögen zur Altersfreigabe |
+| `testgruppe.md` | 14-tägiger Test für Google: Einladung, Aufgaben, Fragen, Antrag auf Veröffentlichung |
+| `fastlane/` | Hochladen: Entwurf im internen Test (Play), TestFlight, Texte und Bilder |
+| `schluessel_erzeugen.sh` | Erzeugt den Upload-Schlüssel für Play und legt ihn als Secrets ab |
 
-Die Ordner folgen dem Aufbau von fastlane (`supply`, `deliver`), damit ein späterer Schritt sie
-hochladen kann. `test/store/store_texte_test.dart` prüft Längen und Tonregeln und dass kein
-Täter genannt wird.
+Der Ablauf **Store-Pakete** (`.github/workflows/stores.yml`) baut das Play-Paket (AAB), das iOS-Archiv und alle
+Store-Bilder. Er läuft bei Änderungen an `android/`, `ios/` und `store/` und jederzeit von Hand (Actions →
+Store-Pakete → Run workflow). Die Ergebnisse liegen am Lauf unter „Artifacts“.
 
-## Noch offen (Besitzer)
-- Konten: Google Play Console, Apple Developer Program.
-- Signatur: Upload-Schlüssel für Play als Secrets der CI, Zertifikate und Profile für iOS.
-- Domain für Datenschutzhinweis und später Deep Links; `datenschutz.md` dort veröffentlichen.
-- Altersfreigabe (IARC, Apple-Fragebogen), Exportangabe Verschlüsselung.
-- Store-Bilder: erzeugt die Bildpipeline (`tool/e2e/kontaktbogen.mjs`), Auswahl durch den Besitzer.
-- Play: geschlossener Test mit 12 Personen über 14 Tage vor der Freigabe.
+## Bis zum Launch: was nur der Besitzer tun kann
+
+1. **Angaben eintragen.** `store/recht/betreiber.json` ausfüllen (Name, Anschrift, E-Mail, Anbieter der Webseite),
+   dann `python3 tool/store/rechtstexte.py` ausführen und alles einchecken. Damit stehen die Angaben auf den
+   Seiten `datenschutz.html`, `privacy.html`, `impressum.html`, `legal.html` und in der App (Profil →
+   Datenschutz und Impressum). Ohne sie lädt der Ablauf nichts hoch.
+2. **Web-Adresse.** Beide Stores verlangen eine öffentliche Adresse für den Datenschutz. Die Seiten gehören zum
+   Web-Build: `spiel.html` und `game.html` stellen das Spiel vor und enthalten die Hilfe, dazu kommen
+   `datenschutz.html` und `impressum.html`. Eine Netlify-Seite ist schon mit dem Repository verbunden, nach dem Zusammenführen liegen sie
+   dort. Eingetragen ist deshalb `https://jovial-paprenjak-25ca2e.netlify.app` als `webadresse` in
+   `store/recht/betreiber.json`. **Vor der ersten Veröffentlichung endgültig festlegen:** Die Adresse steckt in der App,
+   denn QR-Code und Einladung führen Gäste auf diese Seite. Ändert sie sich später, laufen Einladungen aus alten
+   App-Fassungen ins Leere. Der Name lässt sich bei Netlify unter Domain management ändern, eine eigene Domain geht auch.
+   Danach `webadresse` und den Anbieter als `webseite_hoster` eintragen (ohne Schrägstrich am Ende) und
+   `python3 tool/store/rechtstexte.py` und `node tool/store/webseite.mjs` ausführen.
+3. **Google Play.**
+   - Entwicklerkonto anlegen (einmalig 25 US-Dollar) und die Identität bestätigen.
+   - App anlegen: Name „Mordakte“, Standardsprache Deutsch, Spiel, kostenlos.
+   - `bash store/schluessel_erzeugen.sh` auf dem eigenen Rechner ausführen. Danach baut der Ablauf `mordakte.aab`.
+   - Das erste AAB von Hand in den internen Test laden, Google nimmt das erste Paket nicht über die Schnittstelle an.
+   - Fragebögen ausfüllen: `datenangaben.md`, `altersfreigabe.md`.
+   - Private Konten, die nach dem 13. November 2023 entstanden sind, brauchen vor der Freigabe einen geschlossenen
+     Test mit mindestens 12 Personen über 14 Tage am Stück. Damit früh anfangen, das ist der längste Schritt.
+     Einladung und Ablauf stehen in `testgruppe.md`.
+   - Für spätere Uploads aus dem Ablauf: Dienstkonto mit Zugriff auf die Play Console, sein JSON als Secret
+     `PLAY_SERVICE_ACCOUNT_JSON`.
+4. **App Store.**
+   - Apple Developer Program (99 US-Dollar im Jahr).
+   - App in App Store Connect anlegen: Bundle-ID `de.codayweb.mordakte`, Name „Mordakte: Krimi-Abend“, Sprache Deutsch.
+   - API-Schlüssel mit der Rolle **Admin** erzeugen (Users and Access → Integrations) und vier Secrets anlegen:
+     `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (der ganze Inhalt der `.p8`-Datei). Zertifikate
+     und Profile legt Apple beim Export selbst an.
+   - Fragebögen ausfüllen: `datenangaben.md`, `altersfreigabe.md`, Exportangabe zur Verschlüsselung, Händlerstatus
+     nach dem Digital Services Act.
+5. **Hochladen.** Actions → Store-Pakete → Run workflow, Haken bei **hochladen**. Play bekommt einen Entwurf im
+   internen Test, Apple einen TestFlight-Build. Nichts davon ist öffentlich.
+6. **Texte und Bilder.** Das Artefakt `store-bilder` in die Einträge laden, von Hand oder im Ordner `store/` mit
+   `bundle exec fastlane android eintrag` und `bundle exec fastlane ios eintrag` (Bilder vorher nach
+   `build/store-bilder/` entpacken).
+7. **Server für Online-Abende.** Das Supabase-Projekt muss laufen. Im Gratis-Tarif pausiert es nach etwa sieben Tagen
+   mit wenig Betrieb, dann findet kein Gerät mehr in einen Raum. Für den Launch braucht es einen bezahlten Tarif.
+
+## Selbst bauen
+- Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)
+- Screenshots und Funktionsgrafik: `flutter build web --release --no-web-resources-cdn`, dann `node tool/store/bilder.mjs`
+- Vorschauvideo (24 Sekunden, deutsch und englisch, hochkant für den App Store, quer für Play und die Webseite): derselbe
+  Web-Build, dann `node tool/store/film.mjs`. Szenen, Texte und Musik stehen oben in der Datei; `--probe` zeigt vorab, was
+  zu sehen ist. Hochkant-Filme in App Store Connect von Hand bei den Screenshots (iPhone 6,9 Zoll) hochladen, fastlane
+  kann das nicht. Play verlangt ein YouTube-Video: Quer-Film hochladen, öffentlich oder nicht gelistet, ohne Werbung und
+  ohne Altersbeschränkung, dann den Link als einzige Zeile in `metadata/android/<sprache>/video.txt` ablegen.
+- Webseite zum Spiel: Texte in `tool/store/webseite_texte.mjs`, dann `node tool/store/webseite.mjs`; mit `--bilder` nimmt es
+  auch die Bilder neu auf
+- Play-Paket: `bash tool/ci/build_aab.sh`, iOS-Archiv (nur auf dem Mac): `bash tool/ci/build_ios_store.sh`
+
+`test/store/store_texte_test.dart` prüft Längen, Tonregeln, die Zahl der Akten in den Beschreibungen, dass kein Täter
+genannt wird und dass die Rechtstexte zum Quelltext passen.
+
+## Wenn das Spiel auf Englisch erscheint
+Bis dahin ist Deutsch die einzige Sprache des Spiels, und jeder englische Text sagt das. Danach an diesen Stellen ändern:
+- `ios/Runner/Info.plist`: `en` unter `CFBundleLocalizations`, sonst nennt der App Store weiter nur Deutsch
+- `metadata/android/en-US/`, `metadata/ios/en-US/` und `metadata/ios/review_information/notes.txt`: Hinweise auf „in German“ streichen
+- `tool/store/webseite_texte.mjs`, `bilder.mjs`, `film.mjs`: ebenso, danach mit englischer Oberfläche neu aufnehmen
+- Die Akten heißen auf Englisch: Spooks in the Castle Cellar, Spooks in the Vault, Ravensmoor, Night Express 1931,
+  Blue Palm Motel, Sign-Off 1961. Bis dahin stehen auch in den englischen Texten die deutschen Titel, so wie im Spiel
+
+## Anforderungen der Stores (Stand Dezember 2026)
+- Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.
+- Apple: Build mit dem iOS-26-SDK oder neuer; ab April 2027 mit dem iOS-27-SDK. Der Ablauf nimmt das neueste stabile Xcode
+  auf dem Runner und prüft das SDK.
+- Apple: Screenshots für iPhone 6,9 Zoll und iPad 13 Zoll genügen, kleinere Größen leitet der Store ab.

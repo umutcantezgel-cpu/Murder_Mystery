@@ -12,5 +12,15 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    // Solange ein Abend offen ist, bleibt der Bildschirm an (lib/geraet/wach_bleiben.dart).
+    let geraet = FlutterMethodChannel(
+      name: "mordakte/geraet",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    geraet.setMethodCallHandler { call, result in
+      guard call.method == "wach" else { return result(FlutterMethodNotImplemented) }
+      UIApplication.shared.isIdleTimerDisabled = call.arguments as? Bool ?? false
+      result(nil)
+    }
   }
 }
