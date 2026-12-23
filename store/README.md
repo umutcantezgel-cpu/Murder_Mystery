@@ -69,6 +69,7 @@ Das sieht oder hört man im Emulator und im Simulator nicht:
 - **Eigene Musik läuft:** Ist der Ton im Profil aus, spielt sie beim Öffnen der App weiter.
 - **Bildschirm bleibt an,** solange ein Abend offen ist, und geht in der Detektei wieder normal aus.
 - **Anruf oder andere App mitten im Vorlesen:** Danach geht der Abend an derselben Stelle weiter, der Ton auch.
+- **Druckfassung teilen (iPhone):** Oben im Teilen-Fenster steht der Name der Datei, nicht nur „PDF“ und die Größe.
 - **QR-Code:** Ein zweites Handy scannt ihn mit der normalen Kamera und landet im Raum.
 - **Wärme und Akku** nach einer Stunde auf der Karte, flüssiges Laufen auf einem älteren Gerät.
 
