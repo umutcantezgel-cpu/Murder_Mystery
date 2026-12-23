@@ -169,11 +169,11 @@ class _AbendSeiteState extends State<AbendSeite> with WachBleiben {
 /// Rand eines leisen Knopfs der Leiste um den Text: Polster und Symbol.
 const _knopfRand = 22.0 * 2 + 20 + MMass.s8;
 
-/// Breite des längsten Worts von [text] in der Schrift leiser Knöpfe.
-double _laengstesWort(BuildContext context, String text) {
+/// Breite des längsten Worts von [text] in der Schrift leiser Knöpfe, mit [ganz] die des ganzen Texts.
+double _laengstesWort(BuildContext context, String text, {bool ganz = false}) {
   final stil = MRohSchrift.schreibmaschine.copyWith(fontSize: 15, letterSpacing: 0.6);
   var breite = 0.0;
-  for (final wort in text.split(RegExp(r'\s+'))) {
+  for (final wort in ganz ? [text] : text.split(RegExp(r'\s+'))) {
     final tp = TextPainter(text: TextSpan(text: wort, style: stil), textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context))..layout();
     if (tp.width > breite) breite = tp.width;
     tp.dispose();
@@ -254,8 +254,8 @@ class _AbbrechenLeiste extends StatelessWidget {
             final abbrechen = MKnopf(text: l.abend_abbrechen, art: MKnopfArt.leise, icon: Icons.close_rounded, onPressed: onPressed);
             double platz(String text) => _laengstesWort(context, text) + _knopfRand;
             final halb = (box.maxWidth - MMass.tippflaeche) / 2;
-            final passt = [l.detektiv_karte_oeffnen, l.abend_abbrechen].every((t) => platz(t) <= halb);
-            // Am Handy passen nicht beide Beschriftungen nebeneinander. Damit die Leiste einzeilig bleibt und der
+            final passt = [l.detektiv_karte_oeffnen, l.abend_abbrechen].every((t) => _laengstesWort(context, t, ganz: true) + _knopfRand <= halb);
+            // Am Handy passen nicht beide Beschriftungen in eine Zeile. Damit die Leiste einzeilig bleibt und der
             // Abend den Platz bekommt, steht der Ausgang dann nur als Kreuz da; der Tipp darauf fragt ohnehin nach.
             if (!passt && platz(l.detektiv_karte_oeffnen) <= box.maxWidth - 2 * MMass.tippflaeche) {
               return Row(
