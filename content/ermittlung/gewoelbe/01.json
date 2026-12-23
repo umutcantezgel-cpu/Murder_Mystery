@@ -1,0 +1,1661 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_01",
+ "akte": "gewoelbe",
+ "nr": 1,
+ "titel": "Ein Taler geht herum",
+ "untertitel": "Dein Geburtstag, deine Freunde und ein Mann, der Namen nicht verschenkt.",
+ "minuten": 40,
+ "start": "am_burgtor",
+ "zeit": "abend",
+ "wetter": false,
+ "ende": [
+  "ereignis:ultimatum"
+ ],
+ "vorspann": [
+  "Samstag, kurz nach halb sechs. Über dem Oberharz steht ein Himmel wie aus blauem Glas. Unten im Tal liegt der Eisnebel, und das Städtchen Silberhau ist darin versunken wie ein Löffel in Milch.",
+  "Heute wirst du ein Jahr älter. Wirklich. Vorige Woche warst du nur der Witz auf einer fremden Feier. Diesmal sind es deine eigenen Freunde, und sie haben eine Burg gemietet.",
+  "Fatma hat dir eine Lupe geschenkt. Marlies hat dir einen Zettel mitgegeben. Darauf steht: „Heute nicht arbeiten.“ Sie hat es zweimal unterstrichen.",
+  "Oben am Tor steht ein Mann mit Augenbrauen wie zwei kleine Besen. Er hebt die Hand und sagt zwei Worte. „Glück auf.“"
+ ],
+ "abspann": [
+  "Der Burgwart geht zum Kellerhals. Oben an der Treppe hängt sein Nagelbrett. Du siehst, wie er am Bleistift leckt und etwas aufschreibt.",
+  "Es passt nicht auf einen Zettel. Es passt nie auf einen Zettel.",
+  "Unten in der Speisekammer steht eine alte Kaffeedose offen im Regal. Bis Mitternacht ist es noch eine Stunde und ein bisschen.",
+  "Heute nicht arbeiten, hat Marlies geschrieben. Du steckst ihren Zettel tief in die Manteltasche, damit er nichts davon mitbekommt."
+ ],
+ "personen": {
+  "burgwart": "am_burgtor",
+  "merle": "am_brunnen",
+  "jonas": [
+   9.5,
+   6.5
+  ],
+  "zofia": [
+   5.5,
+   7.5
+  ],
+  "henrik": [
+   12.5,
+   8.5
+  ],
+  "rojda": "an_der_hoftuer",
+  "berfin": "an_der_dritten_zinne"
+ },
+ "fakten": [
+  {
+   "id": "gw_stollen",
+   "titel": "Ein abgebrochener Stollen",
+   "text": "Merle ist auf dem vereisten Burgweg ausgerutscht. Am linken Stiefel fehlt seitdem hinten ein Stollen. Sie sagt, sie laufe jetzt wie ein Klavier mit einem kurzen Bein.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_gleiche_stiefel",
+   "titel": "Zweimal derselbe Stiefel",
+   "text": "Jonas und Merle tragen dasselbe Modell, beide aus dem Sonderangebot. Seine sind heil. Beide behaupten, zuerst da gewesen zu sein.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_eichentuer",
+   "titel": "Die Eichentür",
+   "text": "Die Tür vom Gewölbe zur Speisekammer. Adnan hat sie mit dem Wagen und dem Punschkessel gerammt. Eine Füllung ist gesplittert, ein Scharnier gebrochen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_tuerzettel",
+   "titel": "Die Rechnung für die Tür",
+   "text": "Dicker Bleistift, kleine Zettel. Es sind zwei, denn auf einen passt es nie.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Die Tür ist dreihundert Jahre alt. Dreitausendachthundert Euro, bis Mitternacht, sonst bleibt das Tor",
+    "offen und ihr friert alle. Oder du reparierst sie. Das wär mir lieber."
+   ]
+  },
+  {
+   "id": "gw_nagelbrett",
+   "titel": "Das Nagelbrett am Kellerhals",
+   "text": "Ein Brett mit einem langen Nagel. Alles, was der Burgwart sich merken will, spießt er dort auf. Wer nur den obersten Zettel liest, kennt immer nur den Anfang.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_namen",
+   "titel": "Der Burgwart und die Namen",
+   "text": "Er nennt jeden, wie er will: Radio, Kabel, Zeitplan, Lehrerin. Einen richtigen Namen bekommt man bei ihm erst, wenn er einem traut. „Einen Namen geb ich nicht jedem.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_taler",
+   "titel": "Der Silberhauer Ausbeutetaler",
+   "text": "Aus dem ersten Silber der Grube, geprägt für die Bergleute. Ein Geleucht, zwei Hämmer und am Rand eine winzige Kerbe. Es gibt nur diesen einen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_gruen",
+   "titel": "Etwas Grünes",
+   "text": "Ohne Brille sieht der Burgwart von Gesichtern nur die Farbe darunter. Als es an der Rüstung krachte, sah er etwas Grünes mit dem Taler. Grün trägt Jonas. Grün trägt auch Merle.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_kunibert",
+   "titel": "Kuniberts rechter Handschuh",
+   "text": "Seit Jonas gegen die Rüstung geprallt ist, zeigt der rechte Panzerhandschuh nach vorn. Es sieht aus, als wollte Kunibert jemandem etwas geben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_welche_miete",
+   "titel": "„Welche Miete?“",
+   "text": "Jonas rief in seiner Rede: „Die Miete ist bezahlt!“ Der Burgwart fragte laut zurück: „Welche Miete?“ Alle hielten es für einen Scherz. Jonas lachte als Letzter und am kürzesten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_merle_dunkel",
+   "titel": "Merle und die Dunkelheit",
+   "text": "Als Kind blieb sie in einer Geisterbahn stecken. Seitdem hat sie im Dunkeln immer eine Lampe dabei. Heute liegt die Lampe im Auto, und die Batterien sind fast leer.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_rojda_aufgabe",
+   "titel": "Rojda hat noch etwas vor",
+   "text": "„Ich hab heute noch eine Aufgabe“, sagte sie und grinste. Welche, wollte sie nicht verraten. Vielleicht sammelt sie nur wieder Geräusche.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "gw_einziger_weg",
+   "titel": "Ein Weg weniger",
+   "text": "Die Eichentür ist jetzt von innen verkeilt. In die Speisekammer kommt man nur noch durch den Turm und die Eisentür. Und die quietscht wie eine Katze im Keller.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_ultimatum",
+   "titel": "Bis Mitternacht",
+   "text": "Der Taler ist weg. Der Burgwart sagt: „Bis zwölf liegt er in meiner Kaffeedose. Dann frag ich nicht, wer. Liegt er nicht drin, ruf ich die Polizei.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_sitzplan",
+   "titel": "Jonas’ Sitzplan",
+   "text": "In fünf Farben. Leider hat Tomasz eine Schüssel Linsensuppe daraufgestellt, und nun sind Grün und Blau dasselbe.",
+   "art": "schrift"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tor1",
+   "ort": [
+    11.5,
+    6.5
+   ],
+   "titel": "Das Burgtor",
+   "text": [
+    "Eiche und Eisen, höher als ein Bus. Das Schloss ist so alt, dass man den Schlüssel mit beiden Händen dreht. „Von innen geht es auch nur damit“, sagt der Burgwart. Er klingt stolz."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "brunnen1",
+   "ort": [
+    8.5,
+    8.5
+   ],
+   "titel": "Der Brunnen",
+   "text": [
+    "Über dem Brunnen hängt eine alte Grubenlampe. Der Burgwart nennt sie Geleucht. Er zündet sie jeden Abend an, für die, die noch unterwegs sind."
+   ],
+   "handgriffe": [
+    {
+     "id": "muenze1",
+     "text": "Eine Münze hineinwerfen",
+     "zeilen": [
+      "Du zählst bis fünf, dann macht es leise Plitsch. „Das waren zwanzig Cent“, sagt Selin hinter dir. „Verzinst wären das bald einundzwanzig.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weg1",
+   "ort": [
+    9.5,
+    8.5
+   ],
+   "titel": "Die Stelle auf dem Eis",
+   "text": [
+    "Eine lange Rutschspur, ein Handabdruck und ein Loch in der Form eines Rucksacks. Mittendrin steckt ein kleines schwarzes Stück Gummi."
+   ],
+   "wenn": [
+    "thema:merle_fuss"
+   ],
+   "handgriffe": [
+    {
+     "id": "stollen1",
+     "text": "Das Gummistück aufheben",
+     "zeilen": [
+      "Ein Stollen, sauber abgebrochen. Du gibst ihn Merle. Sie steckt ihn zu ihren historischen Funden."
+     ],
+     "gibt": [
+      "gw_stollen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tuer1",
+   "ort": "vor_eichentuer",
+   "titel": "Die Eichentür zur Speisekammer",
+   "text": [
+    "Ein Loch so groß wie eine Suppenschüssel, ein Scharnier in zwei Teilen. Der Punschkessel steht daneben und sieht aus, als täte es ihm leid."
+   ],
+   "gibt": [
+    "gw_eichentuer"
+   ],
+   "wenn": [
+    "ereignis:krach"
+   ],
+   "handgriffe": [
+    {
+     "id": "zettel1",
+     "text": "Die Zettel am Türrahmen lesen",
+     "zeilen": [
+      "Zwei kleine Zettel, übereinander. Adnan hat nur den ersten gelesen. Er sitzt seitdem auf dem Kessel und rechnet."
+     ],
+     "gibt": [
+      "gw_tuerzettel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nagel1",
+   "ort": "am_kellerhals",
+   "titel": "Das Nagelbrett",
+   "text": [
+    "Ein Brett, ein Nagel, ein Stapel Zettel wie ein sehr dünnes Butterbrot. Der oberste flattert im Wind."
+   ],
+   "gibt": [
+    "gw_nagelbrett"
+   ],
+   "wenn": [
+    "ereignis:krach"
+   ],
+   "handgriffe": [
+    {
+     "id": "blaettern1",
+     "text": "Ein wenig darin blättern",
+     "zeilen": [
+      "„Dem Dach sag ich morgen“, steht auf dem ersten. Auf dem nächsten: „dass es dicht zu sein hat.“ Dann: „Honig bezahlen“. Dann: „leider.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tafel1",
+   "ort": "an_der_festtafel",
+   "titel": "Die Festtafel",
+   "text": [
+    "Zwanzig Plätze, zwanzig Servietten, davon eine gefaltet wie ein Traktor. In der Mitte liegt der Sitzplan. Darauf steht die Suppe."
+   ],
+   "gibt": [
+    "f_sitzplan"
+   ],
+   "wenn": [
+    "ereignis:krach"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen1",
+     "text": "Die Tischkarten richtig verteilen",
+     "zeilen": [
+      "Kaum stehen die Karten, setzen sich alle woandershin. Jonas schließt kurz die Augen."
+     ],
+     "raetsel": "r_sitz"
+    }
+   ]
+  },
+  {
+   "id": "fotowand1",
+   "ort": "an_der_fotowand",
+   "titel": "Die Fotowand",
+   "text": [
+    "Azad hat Bilder von euch allen aufgehängt. Auf dem ältesten bist du neunzehn und trägst eine Frisur, für die es heute keinen Namen mehr gibt."
+   ],
+   "wenn": [
+    "ereignis:krach"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kamin1",
+   "ort": "am_kamin",
+   "titel": "Der große Kamin",
+   "text": [
+    "Jonas hat Mitternacht am lodernden Kamin versprochen. Im Moment lodert gar nichts. Das Holz ist so nass, dass man es auswringen könnte."
+   ],
+   "wenn": [
+    "ereignis:krach"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "vitrine1",
+   "ort": "an_der_vitrine",
+   "titel": "Die Schauvitrine",
+   "text": [
+    "Dunkelblauer Samt, eine kleine Lampe und in der Mitte ein runder Abdruck. Der Taler ist gerade auf Rundreise."
+   ],
+   "wenn": [
+    "ereignis:fuehrung"
+   ],
+   "handgriffe": [
+    {
+     "id": "schild1",
+     "text": "Das Schildchen lesen",
+     "zeilen": [
+      "„Silberhauer Ausbeutetaler. Eine Leihgabe des Berges.“ Das hat bestimmt keine Stiftung geschrieben."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taler1",
+   "ort": [
+    19.5,
+    10.5
+   ],
+   "titel": "Der Taler in deiner Hand",
+   "text": [
+    "Er ist schwerer, als er aussieht, und ganz warm von all den Händen vor dir. „Schau ruhig hin“, sagt der Burgwart. „Das ist er gewohnt.“"
+   ],
+   "wenn": [
+    "ereignis:fuehrung"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen1",
+     "text": "Den Taler unter die Lupe nehmen",
+     "zeilen": [
+      "Fatmas Geschenk, zum ersten Mal benutzt. Dann gibst du den Taler weiter. Die nächste Hand gehört Merle."
+     ],
+     "gibt": [
+      "gw_taler"
+     ],
+     "raetsel": "r_taler"
+    }
+   ]
+  },
+  {
+   "id": "treppe1",
+   "ort": [
+    18.5,
+    12.5
+   ],
+   "titel": "Die Wendeltreppe",
+   "text": [
+    "Jede Stufe hat eine andere Höhe. Merle sagt, das sei Absicht. Der Burgwart sagt, das sei der Maurer gewesen."
+   ],
+   "wenn": [
+    "ereignis:fuehrung"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen1",
+     "text": "Merles Stufenrätsel lösen",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Richtig! Das hat noch niemand auf Anhieb geschafft. Außer mir, aber ich habe es ja erfunden."
+      }
+     ],
+     "raetsel": "r_stufen"
+    }
+   ]
+  },
+  {
+   "id": "kunibert1",
+   "ort": "an_kunibert",
+   "titel": "Kunibert nach dem Zusammenstoß",
+   "text": [
+    "Der rechte Handschuh steht schief nach vorn. Das Visier hängt auf Halbmast. Der Burgwart klopft ihm auf die Schulter und fragt, ob alles dran ist."
+   ],
+   "gibt": [
+    "gw_kunibert"
+   ],
+   "wenn": [
+    "ereignis:rumms"
+   ],
+   "handgriffe": [
+    {
+     "id": "visier1",
+     "text": "Das Visier zuklappen",
+     "zeilen": [
+      "Es klappert wie ein Topfdeckel. Man hört es bis ins Gewölbe. Das ist gut zu wissen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dose1",
+   "ort": "an_der_dose",
+   "titel": "Eine Kaffeedose im Regal",
+   "text": [
+    "Blech, rot und golden, mit einer Dame, die sehr zufrieden an einer Tasse riecht. Darin liegen Knöpfe, ein Bleistiftstummel und ein Foto von einem jungen Mann mit Grubenhelm. Er hat schon damals diese Augenbrauen."
+   ],
+   "wenn": [
+    "ereignis:rumms"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "balken1",
+   "ort": [
+    16.5,
+    19.5
+   ],
+   "titel": "Der Balken",
+   "text": [
+    "Der Burgwart hat die kaputte Tür von innen verkeilt. Der Balken ist so dick wie Kamil. „Da geht heute keiner mehr durch“, hat er gesagt. „Auch kein Wagen.“"
+   ],
+   "gibt": [
+    "gw_einziger_weg"
+   ],
+   "wenn": [
+    "ereignis:rumms"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "torte1",
+   "ort": "an_der_torte",
+   "titel": "Die Geburtstagstorte",
+   "text": [
+    "Drei Stockwerke mit Zinnen aus Marzipan. Ganz oben steht eine kleine Rüstung aus Zucker. Sie sieht erschrocken aus."
+   ],
+   "wenn": [
+    "ereignis:rumms"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "burgwart",
+   "gruss": [
+    {
+     "wer": "burgwart",
+     "text": "Glück auf. Du bist der Geburtstag, das seh ich an der Schleife. Ich bin der Burgwart. Reicht."
+    },
+    "Es ist tatsächlich eine Schleife an deinem Mantel. Du ahnst, wer das war."
+   ],
+   "themen": [
+    {
+     "id": "burgwart_burg1",
+     "frage": "Wohnen Sie hier ganz allein?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Du. Hier oben sagen wir du. Und allein ist man auf einer Burg nie. Da ist der Wind. Da ist Kunibert. Und die Dohlen reden auch gern."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Früher war ich unter Tage. Dreiundzwanzig Jahre. Dann war das Silber alle, und ich wollte lieber nach oben. Höher ging nicht."
+      }
+     ],
+     "gibt": [
+      "m_begruesst"
+     ]
+    },
+    {
+     "id": "burgwart_regeln1",
+     "frage": "Gibt es Regeln?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Drei. Um elf ist das Tor zu. Auf den Wehrgang geht nachts keiner. Und wer etwas ausleiht, der bringt es zurück."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Mehr braucht ein Haus nicht. Mehr braucht eigentlich auch ein Mensch nicht."
+      }
+     ]
+    },
+    {
+     "id": "burgwart_namen1",
+     "frage": "Warum nennst du Rojda „Radio“ und Adnan „Kabel“?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Unter Tage hat jeder erst mal keinen Namen. Da heißt du Neuer oder Stiefel oder Du da. Den Namen kriegst du, wenn man weiß, dass du bleibst, wenn es knirscht."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Einen Namen geb ich nicht jedem. Geburtstag."
+      }
+     ],
+     "gibt": [
+      "gw_namen"
+     ],
+     "wenn": [
+      "ereignis:krach"
+     ]
+    },
+    {
+     "id": "burgwart_tuer1",
+     "frage": "Willst du wirklich dreitausendachthundert Euro von Adnan?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Steht doch da, was ich will. Auf dem zweiten."
+      },
+      {
+       "wer": "ich",
+       "text": "Er hat nur den ersten gelesen."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Dann soll er noch ein bisschen schwitzen. Das macht warm, und der Kamin geht ja nicht."
+      }
+     ],
+     "wenn": [
+      "gw_tuerzettel"
+     ]
+    },
+    {
+     "id": "burgwart_zettel1",
+     "frage": "Warum schreibst du alles auf so kleine Zettel?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Weil die Stiftung mir tausend Stück davon geschenkt hat. Falsch gedruckt. Man wirft doch kein Papier weg."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Der Wind holt sich manchmal den obersten. Dann steht da nur noch der Schluss, und ich rätsel den halben Tag, was ich gemeint hab."
+      }
+     ],
+     "wenn": [
+      "gw_nagelbrett"
+     ]
+    },
+    {
+     "id": "burgwart_gruenes1",
+     "frage": "Du hast deine Brille auf der Stirn.",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Da gehört sie hin. Ohne die seh ich von Leuten nur die Farbe. Das reicht meistens. Vorhin zum Beispiel, wie der Zeitplan gegen Kunibert gelaufen ist, da hatte was Grünes meinen Taler."
+      },
+      {
+       "wer": "ich",
+       "text": "Jonas trägt Grün. Merle aber auch."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Na, siehst du. Doppelt gut aufgehoben."
+      }
+     ],
+     "gibt": [
+      "gw_gruen"
+     ],
+     "wenn": [
+      "ereignis:rumms"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_taler"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Der ist wieder in der Vitrine. Hoff ich doch. Irgendwer hatte ihn grad noch. Etwas Grünes."
+      }
+     ],
+     "wenn": [
+      "ereignis:rumms"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Steck das weg, Geburtstag. Heute wird gefeiert."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Das ist älter als du. Mehr weiß ich nicht."
+    }
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Herzlichen Glückwunsch! Und nicht erschrecken, ich hinke nur äußerlich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_fuss",
+     "frage": "Was ist mit deinem Fuß?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Mit dem Fuß nichts. Mit dem Burgweg alles! Wusstest du, dass solche Wege früher mit Absicht so steil waren? Damit Angreifer ausrutschen. Es funktioniert noch."
+      },
+      {
+       "wer": "merle",
+       "text": "Hinten fehlt jetzt ein Stollen. Links. Schau. Ich laufe wie ein Klavier mit einem kurzen Bein."
+      }
+     ]
+    },
+    {
+     "id": "merle_schule1",
+     "frage": "Wie läuft es in der Schule?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Noch acht Monate, dann bin ich Beamtin auf Probe. Wenn nichts dazwischenkommt. Es darf eben nichts dazwischenkommen. Kein Punkt, kein Eintrag, kein gar nichts."
+      },
+      "Sie lacht dabei. Aber sie streicht sich zweimal über die Jackentasche, als säße dort ein kleines Tier."
+     ]
+    },
+    {
+     "id": "merle_dunkel1",
+     "frage": "Hast du deine Lampe dabei?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Im Auto. Und die Batterien sind fast leer. Kein Problem, hier sind ja überall Kerzen. Solange keiner das Licht ausmacht, bin ich ein sehr mutiger Mensch."
+      }
+     ],
+     "gibt": [
+      "gw_merle_dunkel"
+     ],
+     "wenn": [
+      "ereignis:krach"
+     ]
+    },
+    {
+     "id": "merle_burgwart1",
+     "frage": "Du magst den Burgwart.",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Er weiß Sachen, die in keinem Buch stehen! Er hat mir vorhin gezeigt, wo die Bergleute ihre Namen in die Wand geritzt haben. Er nennt mich Lehrerin. Ich bin es noch gar nicht. Aber bei ihm klingt es, als wäre es schon wahr."
+      }
+     ],
+     "wenn": [
+      "ereignis:fuehrung"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_taler"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Den habe ich doch weitergegeben. Oder? Es ging alles so schnell. Jonas hat geschrien, und dann haben alle gelacht."
+      }
+     ],
+     "wenn": [
+      "ereignis:rumms"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Fun Fact dazu: Ich habe keinen. Das ist selten."
+    },
+    {
+     "wer": "merle",
+     "text": "Schreib dir das auf. Man vergisst sonst die Hälfte."
+    }
+   ]
+  },
+  {
+   "person": "jonas",
+   "gruss": [
+    {
+     "wer": "jonas",
+     "text": "Leute, Leute, Leute! Das Geburtstagskind ist da! Vier Minuten zu früh, aber das buche ich unter Vorfreude."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jonas_plan1",
+     "frage": "Wie sieht der Abend aus?",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Drei Punkte. Neunzehn Uhr Essen. Viertel nach neun Führung mit Taler. Mitternacht lodernder Kamin, Torte, Tränen. Ich habe auch eine Uhrzeit für Spontanes."
+      }
+     ]
+    },
+    {
+     "id": "jonas_stiefel1",
+     "frage": "Sind das nicht Merles Stiefel?",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Das sind meine! Sonderangebot, letztes Paar. Dachte ich. Und dann kommt sie mit denselben. Aber meine haben noch alle Stollen. Ich plane eben, wo ich hintrete."
+      }
+     ],
+     "gibt": [
+      "gw_gleiche_stiefel"
+     ],
+     "wenn": [
+      "thema:merle_fuss"
+     ]
+    },
+    {
+     "id": "jonas_miete1",
+     "frage": "Was war das eben mit der Miete?",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Nichts! Ein Missverständnis. Verwaltung, Stiftung, da weiß die linke Hand nicht, was die rechte … Hast du schon Punsch?"
+      },
+      "Er redet mit beiden Händen. Sonst tut er das auch. Aber sonst schaut er einen dabei an."
+     ],
+     "wenn": [
+      "ereignis:rede"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_kunibert"
+     ],
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Das war kein Schrei. Das war eine Ansage. Eine sehr hohe Ansage."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Steht das auf der Liste? Nein? Dann nach dem Essen."
+    }
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Psst. Nicht reden. Hörst du das? Der Wind in den Schießscharten. Das ist ein Es. Ein ganz trauriges, schönes Es."
+    },
+    "Sie hält dir das Mikrofon hin. „Und jetzt sag: Ich bin alt.“"
+   ],
+   "themen": [
+    {
+     "id": "rojda_radio1",
+     "frage": "Wie läuft es beim Radio?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Ich schneide Staumeldungen. Aber nachts, wenn alle weg sind, sitzt Marcy Ellison im Studio nebenan. Die Marcy Ellison! Neulich hat sie mir Tee gebracht und gesagt, ich hätte ein gutes Ohr. Ich habe drei Tage nicht geschlafen."
+      },
+      {
+       "wer": "ich",
+       "text": "Ich habe sie am Dienstag kennengelernt."
+      },
+      {
+       "wer": "rojda",
+       "text": "Und das sagst du mir jetzt? Zwischen zwei Windböen?"
+      }
+     ]
+    },
+    {
+     "id": "rojda_aufgabe1",
+     "frage": "Du schaust dauernd auf die Uhr.",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Ich hab heute noch eine Aufgabe. Zwei sogar. Eine für dich und eine … Nein. Nichts. Ich sag nichts. Freu dich einfach."
+      }
+     ],
+     "gibt": [
+      "gw_rojda_aufgabe"
+     ],
+     "wenn": [
+      "ereignis:rumms"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Das macht kein Geräusch. Frag mich, wenn es eins macht."
+    }
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Glückwunsch. Ich würde dir die Hand geben, aber die zittert noch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adnan_wagen1",
+     "frage": "Was ist passiert?",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Der Wagen hat gesagt: Links. Der Boden hat gesagt: Rechts. Und der Kessel hat gar nichts gesagt, der ist einfach geradeaus. Dreitausendachthundert Euro. Bis Mitternacht. Sonst bleibt das Tor …"
+      },
+      {
+       "wer": "adnan",
+       "text": "Ja, was eigentlich? Zu, denke ich. Er hat es nicht zu Ende geschrieben."
+      }
+     ]
+    },
+    {
+     "id": "adnan_keller1",
+     "frage": "Was kostet so ein Keller eigentlich?",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Den? Gar … Frag Jonas. Jonas hat das mit dem Geld gemacht."
+      }
+     ],
+     "wenn": [
+      "ereignis:rede"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_tuerzettel"
+     ],
+     "zeilen": [
+      "Du hebst den ersten Zettel an. Adnan liest den zweiten. Dann liest er beide noch einmal, und beim dritten Mal fängt er an zu lachen.",
+      {
+       "wer": "adnan",
+       "text": "Oder du reparierst sie. Das wär mir lieber. Der Alte! Und ich rechne hier seit einer Stunde aus, was mein Transporter wert ist."
+      }
+     ],
+     "gibt": [
+      "m_adnan_ruhig"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Hält das? Locker."
+    }
+   ]
+  },
+  {
+   "person": "lejla",
+   "gruss": [
+    {
+     "wer": "lejla",
+     "text": "Du wirst heute biologisch gesehen gar nicht älter, oder? Deine Haut ist höchstens vier Wochen alt. Merk dir das für schlechte Tage."
+    }
+   ],
+   "themen": [
+    {
+     "id": "lejla_taler1",
+     "frage": "Hast du den Taler zurückgelegt?",
+     "zeilen": [
+      {
+       "wer": "lejla",
+       "text": "Ich? Ich hab ihn fotografiert, sechsmal, und dann weitergegeben. Danach hatte ihn das Geburtstagskind, also du. Und nach dir Merle, oder?"
+      }
+     ],
+     "wenn": [
+      "ereignis:rumms"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lejla",
+     "text": "Lebt es? Dann zeig es mir später. Dann hat es sich beruhigt."
+    }
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    {
+     "wer": "tomasz",
+     "text": "Fünf, vier, drei … Entschuldige. Ich zähle nur. Die Torte steht in der Speisekammer, und jetzt fehlt da eine Tür. Mach den Mund auf. Mehr Zimt?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "tomasz_torte1",
+     "frage": "Bist du wegen der Torte so nervös?",
+     "zeilen": [
+      {
+       "wer": "tomasz",
+       "text": "Wegen der Torte. Natürlich. Weswegen denn sonst?"
+      },
+      "Er sieht dabei kurz zu Annika hinüber. Sie zeichnet. Sie wird rot, ohne aufzublicken."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Kann man das essen? Dann später. Dann ehrlich."
+    }
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    {
+     "wer": "annika",
+     "text": "Halt still. Ich hab dich gleich. Dein Geburtstag ist übrigens orange. Mit einem Rand aus Dunkelblau."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Das ist eher grau. Zeig es mir bei Kerzenlicht."
+    }
+   ]
+  },
+  {
+   "person": "paulina",
+   "gruss": [
+    {
+     "wer": "paulina",
+     "text": "Alles Gute. Ich habe dir ein Buch geschenkt. Die Quittung liegt bei. Nicht wegen des Umtauschs. Es ist einfach eine sehr schöne Quittung."
+    }
+   ],
+   "themen": [
+    {
+     "id": "paulina_geld1",
+     "frage": "Was hast du für heute bezahlt?",
+     "zeilen": [
+      {
+       "wer": "paulina",
+       "text": "Fünfundfünfzig Euro. An Jonas. Ohne Beleg."
+      },
+      "Ihre linke Augenbraue geht nach oben und bleibt dort."
+     ],
+     "wenn": [
+      "ereignis:rede"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "paulina",
+     "text": "Hast du das schriftlich?"
+    }
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    {
+     "wer": "emre",
+     "text": "Applaus für das Geburtstagskind! Danke, danke. Ich mache heute den Ton. Es hallt dreifach. Wenn du flüsterst, klingt es wie ein Chor mit Geheimnissen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Das ist nicht mein Einsatz."
+    }
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Auf einer Skala von eins bis zehn: Wie alt fühlst du dich? Alles unter acht ist ausgezeichnet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "diyar_ruestung1",
+     "frage": "Warum bleibst du so weit hinten?",
+     "zeilen": [
+      {
+       "wer": "diyar",
+       "text": "Nur so. Einer muss ja sehen, ob alle nachkommen. Steht der die ganze Zeit da? Der mit dem Helm?"
+      }
+     ],
+     "wenn": [
+      "ereignis:fuehrung"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Tut es weh? Nein? Dann hat es Zeit."
+    }
+   ]
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Na ja. Alles Gute. Die Tür. Das tut mir richtig weh. Dreihundert Jahre. Und dann ein Suppentopf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kamil_tuer1b",
+     "frage": "Kann man sie retten?",
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Hm. Ja. Mit zwei Leuten, einem Wochenende und Geduld. Sag ihm das. Ich sag nichts. Aber sag ihm das."
+      }
+     ],
+     "wenn": [
+      "gw_eichentuer"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Hm."
+    }
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Glückwunsch. Hier oben summt im Winter nichts. Aber ich habe etwas für dich, das im Frühling summt. Mehr darf ich nicht sagen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Drohnenarbeit. Lass gut sein."
+    }
+   ]
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    {
+     "wer": "zofia",
+     "text": "Im Schnee waren vorhin Fuchsspuren. Direkt bis ans Tor. Die wissen genau, wo gefeiert wird. Und falls der Burgwart fragt: Es heißt Rangerin."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Das ist nicht von hier. So etwas lässt nur ein Mensch liegen."
+    }
+   ]
+  },
+  {
+   "person": "berfin",
+   "gruss": [
+    {
+     "wer": "berfin",
+     "text": "Schau hoch! Der da ist vierhundert Lichtjahre weg. Das Licht ist losgeflogen, als hier unten gerade das erste Silber kam. Und jetzt landet es auf deiner Nase. Alles Gute."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "berfin",
+     "text": "Zu nah. Ich sehe erst ab einer Million Kilometer richtig scharf."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Alles Gute. Mein Geschenk ist ein Sparbuch. Es ist etwas drauf. Nicht viel. Aber in zwanzig Jahren wirst du an mich denken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "selin_jonas1",
+     "frage": "Du siehst Jonas so streng an.",
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Tue ich das? Er weiß, warum. Und mehr sage ich an deinem Geburtstag nicht."
+      }
+     ],
+     "wenn": [
+      "ereignis:rede"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Rechnet sich das? Nein."
+    }
+   ]
+  },
+  {
+   "person": "dino",
+   "gruss": [
+    {
+     "wer": "dino",
+     "text": "Hör mal. Toktoktok. Bruchstein, Kalkmörtel, ein Meter achtzig dick. Diese Wand hat dich gerade gegrüßt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dino",
+     "text": "Trägt nichts. Kann weg."
+    }
+   ]
+  },
+  {
+   "person": "derya",
+   "gruss": [
+    {
+     "wer": "derya",
+     "text": "Ich habe dich heute Morgen noch schnell versichert. Gegen Sturz, Schnee und schlechte Laune. Gern geschehen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "derya",
+     "text": "Das ist leider nicht mitversichert."
+    }
+   ]
+  },
+  {
+   "person": "amar",
+   "gruss": [
+    {
+     "wer": "amar",
+     "text": "Zentrale Berglage, viel Charakter, Heizung ausbaufähig. Ich habe gefragt, was sie kostet. Er hat mich Stadtkind genannt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "amar",
+     "text": "Gutes Objekt. Falscher Zeitpunkt."
+    }
+   ]
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Rechtlich gesehen bist du seit Mitternacht ein Jahr älter. Einspruch ist zwecklos, ich habe es geprüft."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Irrelevant. Aber hübsch."
+    }
+   ]
+  },
+  {
+   "person": "azad",
+   "gruss": [
+    {
+     "wer": "azad",
+     "text": "Einmal lächeln. Nein, so, wie du wirklich guckst. Genau. Furchtbar. Wunderbar."
+    }
+   ],
+   "themen": [
+    {
+     "id": "azad_burgwart1b",
+     "frage": "Hast du ein Bild vom Burgwart?",
+     "zeilen": [
+      {
+       "wer": "azad",
+       "text": "Er lässt mich nicht. „Ich bin kein Museumsstück.“ Dabei hat er so ein tolles Profil. Das hat neulich sogar eine Frau vom Radio gesagt, meint er. Und dann hat er den ganzen Tag schlechte Laune gehabt."
+      }
+     ],
+     "wenn": [
+      "ereignis:fuehrung"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "azad",
+     "text": "Kein gutes Motiv. Zu wenig Licht."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_sitz",
+   "art": "gitter",
+   "titel": "Wer sitzt wo?",
+   "text": [
+    "Vier Plätze an deinem Ende der Tafel. Die Farben sind verlaufen, aber Jonas erinnert sich an seine Regeln."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Links neben dir",
+    "Rechts neben dir",
+    "Gegenüber, nah am Punsch",
+    "Gegenüber, nah an der Tür"
+   ],
+   "rechts": [
+    "Merle",
+    "Rojda",
+    "Tomasz",
+    "Diyar"
+   ],
+   "hinweise": [
+    "Tomasz muss schnell in die Speisekammer, wegen der Torte.",
+    "Rojda will auf keinen Fall neben dem Kessel sitzen, der blubbert in ihre Aufnahmen.",
+    "Merle sitzt rechts von dir, damit sie dir ins gute Ohr erzählen kann."
+   ]
+  },
+  {
+   "id": "r_taler",
+   "art": "handgriff",
+   "titel": "Der Ausbeutetaler",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Ausbeutetaler",
+    "auftrag": "Sieh ihn dir genau an, von vorn und am Rand.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "22304f",
+    "dinge": [
+     {
+      "was": "muenze",
+      "x": 50,
+      "y": 48,
+      "gross": 3.2
+     },
+     {
+      "was": "handschuh",
+      "x": 12,
+      "y": 82,
+      "gross": 0.9
+     }
+    ],
+    "funde": [
+     {
+      "was": "lampe",
+      "x": 50,
+      "y": 40,
+      "gross": 0.5,
+      "sicht": "lupe",
+      "id": "geleucht",
+      "name": "Ein Geleucht",
+      "text": "Winzig, aber mit Flamme. Man sieht sogar, dass sie flackert."
+     },
+     {
+      "was": "schraube",
+      "x": 68,
+      "y": 62,
+      "gross": 0.4,
+      "sicht": "lupe",
+      "id": "kerbe",
+      "name": "Eine Kerbe am Rand",
+      "text": "Hier hat jemand vor sehr langer Zeit geprüft, ob das Silber echt ist. Mit den Zähnen."
+     },
+     {
+      "was": "zettel",
+      "x": 36,
+      "y": 62,
+      "gross": 0.4,
+      "sicht": "lupe",
+      "id": "schrift",
+      "name": "Ein Spruch am Rand",
+      "text": "„Was du trägst, trägt auch dich.“ Merle schreibt es sofort in ihr Heft."
+     }
+    ],
+    "ende": "Ein Stück Berg, das durch viele Hände gegangen ist. Und immer wieder zurück."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_stufen",
+   "art": "schloss",
+   "titel": "Merles Stufenrätsel",
+   "text": [
+    "„Vom Turm-Fuß bis zum Absatz sind es dreizehn Stufen“, sagt Merle. „Vom Absatz zur Hofebene zwei weniger. Und bis zum Wehrgang noch einmal so viele wie beides zusammen. Wie viele Stufen hat der ganze Turm?“"
+   ],
+   "hilfen": [
+    "Rechne von unten nach oben. Das erste Stück hat dreizehn.",
+    "Dreizehn und elf sind vierundzwanzig. Und dann noch einmal so viele.",
+    "Achtundvierzig."
+   ],
+   "geloest": [
+    "Der Burgwart brummt. „Siebenundvierzig. Eine hat der Frost geholt.“ Dann zwinkert er. „Aber gerechnet war’s richtig.“"
+   ],
+   "loesung": "48"
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_ankommen",
+   "text": "Komm erst einmal an.",
+   "hilfen": [
+    "Begrüß den Burgwart am Tor.",
+    "Merle hinkt. Frag sie am Brunnen und such auf dem Eis, was ihr fehlt."
+   ],
+   "fertig": [
+    "m_begruesst",
+    "gw_stollen"
+   ]
+  },
+  {
+   "id": "z_adnan1",
+   "text": "Rette das Abendessen.",
+   "hilfen": [
+    "Sieh dir unten die Eichentür an. Am Rahmen hängen zwei Zettel.",
+    "Zeig Adnan am Punschkessel beide Zettel.",
+    "Auf dem Sitzplan steht Suppe. Verteile die Tischkarten an der Festtafel neu."
+   ],
+   "wenn": [
+    "ereignis:krach"
+   ],
+   "fertig": [
+    "m_adnan_ruhig",
+    "raetsel:r_sitz"
+   ]
+  },
+  {
+   "id": "z_fuehrung",
+   "text": "Mach bei der Führung mit.",
+   "hilfen": [
+    "Der Burgwart steht bei der Rüstung im Turm. Dort geht der Taler herum.",
+    "Merle hat ein Rätsel über die Treppe."
+   ],
+   "wenn": [
+    "ereignis:fuehrung"
+   ],
+   "fertig": [
+    "gw_taler",
+    "raetsel:r_stufen"
+   ]
+  },
+  {
+   "id": "z_danach",
+   "text": "Sieh nach, ob alles heil ist.",
+   "hilfen": [
+    "Was ist mit der Rüstung passiert? Und was hat der Burgwart gesehen?",
+    "Der Burgwart hat die Eichentür verkeilt. Sieh dir den Balken in der Speisekammer an."
+   ],
+   "wenn": [
+    "ereignis:rumms"
+   ],
+   "fertig": [
+    "gw_kunibert",
+    "gw_gruen",
+    "gw_einziger_weg"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Der Burgwart hat die Hand darauf. „Meine Stube“, sagt er. „Da sieht’s aus. Erst wenn ich aufgeräumt hab. Also nie.“"
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "krach",
+   "zeilen": [
+    "Es klingt, als hätte jemand eine Glocke in einen Kleiderschrank geworfen. Dann ist es still. Dann sagt eine Stimme ein sehr kurzes Wort.",
+    "Der Burgwart nimmt langsam die Brille von der Stirn, setzt sie auf und nimmt sie wieder ab. „Das“, sagt er, „war meine Tür.“",
+    "Ihr geht alle nach unten. Fladenbrot, Zimt, zwanzig Stühle. Und ein Loch in dreihundert Jahre alter Eiche."
+   ],
+   "wenn": [
+    "m_begruesst",
+    "gw_stollen"
+   ],
+   "titel": "Ein Geräusch aus dem Keller",
+   "zu": "an_der_festtafel",
+   "personen": {
+    "burgwart": "am_kellerhals",
+    "merle": "platz_merle",
+    "jonas": "am_kamin",
+    "zofia": "platz_zofia",
+    "henrik": "platz_henrik",
+    "rojda": "platz_rojda",
+    "berfin": "platz_berfin",
+    "adnan": "am_punschkessel",
+    "lejla": "platz_lejla",
+    "tomasz": "vor_eichentuer",
+    "annika": "platz_annika",
+    "paulina": "platz_paulina",
+    "emre": "platz_emre",
+    "diyar": "platz_diyar",
+    "kamil": [
+     13.5,
+     19.5
+    ],
+    "selin": "platz_selin",
+    "dino": "platz_dino",
+    "derya": "platz_derya",
+    "amar": "platz_amar",
+    "elif": "platz_elif",
+    "azad": "an_der_fotowand"
+   }
+  },
+  {
+   "id": "rede",
+   "zeilen": [
+    "Halb neun. Alle sind satt, alle sind laut. Jonas steigt auf einen Stuhl und nimmt das Mikrofon. Die Box hallt dreifach, und so hält er die Rede eigentlich zu dritt.",
+    {
+     "wer": "jonas",
+     "text": "Leute, Leute, Leute! Wir haben ein Geburtstagskind! Wir haben eine Burg! Und das Beste: Die Miete ist bezahlt!"
+    },
+    "Alle klatschen. Auf der Treppe steht der Burgwart mit einem Arm voll Holz.",
+    {
+     "wer": "burgwart",
+     "text": "Welche Miete?"
+    },
+    "Gelächter, dreifach. Jonas lacht mit. Er hört nur schneller auf als alle anderen und steigt sehr vorsichtig vom Stuhl.",
+    "Merle schenkt dir Punsch nach. Rojda nimmt das Lachen auf. Es wird das letzte unbeschwerte an diesem Abend sein, aber das weiß das Mikrofon noch nicht."
+   ],
+   "wenn": [
+    "m_adnan_ruhig",
+    "raetsel:r_sitz"
+   ],
+   "gibt": [
+    "gw_welche_miete"
+   ],
+   "titel": "Die Rede"
+  },
+  {
+   "id": "fuehrung",
+   "zeilen": [
+    {
+     "wer": "burgwart",
+     "text": "Mir nach. Keiner bleibt zurück, keiner klopft an Wände. Du auch nicht, Zollstock."
+    },
+    "Dino nimmt die Hand von der Wand. Durch die Turmtür geht es die Wendeltreppe hinauf. Auf dem ersten Absatz steht jemand und rührt sich nicht.",
+    {
+     "wer": "burgwart",
+     "text": "Das ist Kunibert. Der beißt nicht. Aber wer ihm die Hand schüttelt, der schraubt sie hinterher auch wieder an."
+    },
+    "Dann zieht er ein Tuch aus der Strickweste und wickelt es auf. Es wird ganz still.",
+    {
+     "wer": "burgwart",
+     "text": "Und das hier ist der Taler. Den gibt es nur einmal. Der geht jetzt durch eure Hände, und dann kommt er zu mir zurück. Er ist noch jedes Mal zurückgekommen."
+    }
+   ],
+   "wenn": [
+    "ereignis:rede"
+   ],
+   "titel": "Viertel nach neun: die Führung",
+   "zu": [
+    20.5,
+    10.5
+   ],
+   "personen": {
+    "burgwart": [
+     19.5,
+     12.5
+    ],
+    "merle": [
+     18.5,
+     10.5
+    ],
+    "lejla": [
+     20.5,
+     12.5
+    ],
+    "jonas": [
+     18.5,
+     12.5
+    ],
+    "rojda": [
+     21.5,
+     10.5
+    ],
+    "diyar": [
+     20.5,
+     13.5
+    ],
+    "azad": [
+     19.5,
+     13.5
+    ],
+    "adnan": "am_kamin",
+    "tomasz": "an_der_torte"
+   }
+  },
+  {
+   "id": "rumms",
+   "zeilen": [
+    "Jonas ist eine Runde vorausgegangen, um den Zeitplan zu retten. Jetzt kommt er die dunkle Treppe wieder herunter, rückwärts, weil er noch redet.",
+    "Er stößt gegen etwas. Er dreht sich um. Er sieht in ein Gesicht aus Eisen.",
+    "Den Ton, der dann kommt, wird Rojda sich später als Klingelton einrichten. Jonas kracht gegen Kunibert, das Visier klappert, das Licht wackelt, jemand kreischt, jemand lacht, und dann lachen alle.",
+    {
+     "wer": "burgwart",
+     "text": "Der beißt nicht! Der ist seit neunzehnhundertelf tot!"
+    },
+    "Es dauert Minuten, bis ihr euch beruhigt habt. Dann geht ihr weiter, zum Wehrgang, zur Vitrine, zurück zum Punsch. Niemand denkt mehr an den Taler. Das fällt dir erst später auf."
+   ],
+   "wenn": [
+    "gw_taler",
+    "raetsel:r_stufen"
+   ],
+   "titel": "Der Schrei",
+   "zu": "an_kunibert",
+   "personen": {
+    "burgwart": "am_kamin",
+    "merle": "platz_merle",
+    "lejla": "platz_lejla",
+    "jonas": "platz_jonas",
+    "rojda": "platz_rojda",
+    "diyar": "platz_diyar",
+    "azad": "platz_azad",
+    "adnan": "platz_adnan",
+    "tomasz": "platz_tomasz",
+    "kamil": "platz_kamil"
+   }
+  },
+  {
+   "id": "ultimatum",
+   "zeilen": [
+    "Der Burgwart kommt die Treppe herunter. Er geht langsamer als sonst. In der Hand hält er das Tuch. Es ist leer.",
+    "Er sagt nichts. Er wartet, bis es alle gemerkt haben. Emre dreht die Musik aus, ganz von selbst.",
+    {
+     "wer": "burgwart",
+     "text": "Der Taler liegt nicht in der Vitrine. Er ist durch eure Hände gegangen, und bei mir ist er nicht angekommen."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Ich mach das so. In der Speisekammer steht meine Kaffeedose. Bis zwölf liegt er da drin. Dann frag ich nicht, wer. Dann ist gut."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Liegt er nicht drin, geh ich ins Torhaus und ruf die Polizei. Da hab ich dann keine Wahl. Er gehört ja nicht mir. Er gehört dem Berg."
+    },
+    {
+     "wer": "merle",
+     "text": "Ich hab ihn doch zurückgegeben!"
+    },
+    "Sie ruft es sehr laut. Dann merkt sie, dass niemand sie gefragt hat. Der Burgwart sieht sie an, lange, mit der Brille auf der Stirn.",
+    {
+     "wer": "burgwart",
+     "text": "Ist gut, Lehrerin."
+    },
+    "Zwanzig Leute schauen auf ihre Teller. Es ist dein Geburtstag, und jemand an diesem Tisch hat Angst."
+   ],
+   "wenn": [
+    "gw_kunibert",
+    "gw_gruen",
+    "gw_einziger_weg"
+   ],
+   "gibt": [
+    "gw_ultimatum"
+   ],
+   "titel": "Viertel vor elf",
+   "zu": "an_der_festtafel",
+   "wahl": {
+    "frage": "Alle sehen dich an. Es ist schließlich dein Fest. Was sagst du?",
+    "optionen": [
+     {
+      "id": "versprechen",
+      "text": "„Er liegt um zwölf in der Dose. Dafür stehe ich ein.“",
+      "zeilen": [
+       {
+        "wer": "burgwart",
+        "text": "Du kennst ihn doch gar nicht. Den, der ihn hat."
+       },
+       {
+        "wer": "ich",
+        "text": "Ich kenne alle hier."
+       },
+       "Er nickt langsam. Neben dir atmet jemand aus, so leise, dass nur Rojdas Mikrofon es gehört haben kann."
+      ],
+      "gibt": [
+       "g_gewoelbe_versprochen"
+      ]
+     },
+     {
+      "id": "schauen",
+      "text": "Gar nichts sagen und einmal langsam in die Runde sehen.",
+      "zeilen": [
+       "Du sagst nichts. Du siehst nur hin.",
+       "Jonas zählt Servietten. Rojda sieht auf die Uhr. Adnan starrt auf seine Hände. Merle hält ihre Jackentasche zu, als könnte etwas herausfallen.",
+       "Dann steht sie auf und sagt, sie müsse kurz an die Luft. Du schreibst nichts auf. Heute nicht arbeiten."
+      ],
+      "gibt": [
+       "g_gewoelbe_geschaut"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

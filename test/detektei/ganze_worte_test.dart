@@ -12,6 +12,7 @@ import 'package:mordakte/abend/online/lobby_besetzung.dart' show LobbyStand, zei
 import 'package:mordakte/abend/rollen_uebersicht.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/druck_teile.dart';
+import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/schreibtisch.dart';
@@ -133,10 +134,15 @@ void main() {
   });
 
   testWidgets('Detektei: 320 px, doppelte Schrift, kein Wort geteilt (auch „Sammlung“ auf der Karteikarte)', (tester) async {
-    final state = await oeffnen(tester, Routes.start, bereit: find.text('Dein erster Fall'));
-    expect(find.text('Sammlung'), findsOneWidget);
-    keinWortGeteilt(tester, find.byType(RollFlaeche));
-    await schliessen(tester, state);
+    // Die lange Geschichte steht vorn, die Akte mit dem ersten Fall eine Reihe weiter.
+    for (final (film, bereit) in [(null, 'Alle Kapitel'), ('schlosskeller', 'Dein erster Fall')]) {
+      DetekteiSeite.zuletzt = film;
+      final state = await oeffnen(tester, Routes.start, bereit: find.text(bereit));
+      expect(find.text(bereit), findsOneWidget);
+      expect(find.text('Sammlung'), findsOneWidget);
+      keinWortGeteilt(tester, find.byType(RollFlaeche));
+      await schliessen(tester, state);
+    }
   });
 
   for (final id in ['schlosskeller', 'blue_palm']) {

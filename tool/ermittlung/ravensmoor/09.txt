@@ -1,0 +1,1325 @@
+// Ravensmoor 1891, Kapitel 9: Freitag im Stadtgefängnis. Ein ganzer Brief, ein Mann mit einer Schere und ein Stück schwarzes Papier.
+@kapitel akte=gefaengnis minuten=60 start=am_tor zeit=tag trocken ende=ereignis:e_abfahrt braucht=rm_brief_zu,blatt_ravensmoor_halb,rm_testament,rm_scharte,rm_gestaendnis,rm_crane_jahr,rm_gerade_kanten nimmt=rm_koffer,rm_karte,rm_wir,rm_chronik,rm_zweimal,f_eier,rm_donnerstag,rm_scherenschnitt
+# Die andere Hälfte
+= The Other Half
+* Ein Brief ist ganz geblieben. Nun muss er nur noch an einer Schere vorbei.
+= One letter has stayed whole. Now it only has to get past a pair of scissors.
+
+@vorspann
+Freitag, acht Uhr. Silas rudert. Er hat den ganzen Weg über nichts gesagt, und du hast ihm aufmerksam zugehört.
+= Friday, eight o'clock. Silas is rowing. He hasn't said a word the whole way, and you have listened to him attentively.
+Dann kommt eine Mauer aus dem Nebel. Sie ist grau, hoch und sehr sauber gefegt.
+= Then a wall comes out of the fog. It is grey and high and very neatly swept.
+In deiner Manteltasche liegt ein gefaltetes Blatt. „Für Ambrose. Er soll es zuerst lesen.“ Du hast in der Nacht dreimal nachgesehen, ob es noch da ist.
+= In your coat pocket lies a folded sheet. “For Ambrose. He shall read it first.” You checked three times in the night that it was still there.
+Auf der Bank vor dem Tor sitzt schon jemand. Sie hat einen kleinen Koffer auf den Knien und sieht aus, als wäre sie gar nicht da.
+= Somebody is already sitting on the bench outside the gate. She has a small suitcase on her knees and looks as if she weren't there at all.
+
+@personen gaertner=an_der_torlaterne zofe=an_der_torbank bodkin=hinter_dem_pult neffe=an_der_wartebank konstabler=im_gang_links nib=in_elf butler=in_23
+@neu butler coat=#7c7f83 skin=#d9b08c hair=#9c9c9c hat=none build=tall outfit=suit gender=m
+# Pell
+= Pell
+* Zelle dreiundzwanzig
+= Cell twenty-three
+@neu gaertner coat=#4B5A2E skin=#c99a74 hair=#d8d8d0 hat=cap build=broad outfit=suit gender=m
+# Silas
+= Silas
+* Der Gärtner, heute mit Kahn
+= The gardener, with a boat today
+@neu zofe coat=#9BB0C4 skin=#f2d6c0 hair=#b5651d hat=bun build=small outfit=dress gender=w
+# Tilly
+= Tilly
+* Reisefertig
+= Ready to travel
+@neu neffe coat=#7A2E3A skin=#e6bfa3 hair=#2e1d12 hat=top build=slim outfit=suit gender=m
+# Julian
+= Julian
+* Der Neffe, mit einem Korb
+= The nephew, with a basket
+@neu konstabler coat=#2f3b52 hair=#b07a45 hat=cap build=slim outfit=suit gender=m
+# Konstabler Pim
+= Constable Pim
+* Seit drei Wochen Polizist
+= A policeman for three weeks
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_hinein fertig=m_gepaeck
+# Heute ist kein Besuchstag. Finde einen Weg hinein.
+= Today is not a visiting day. Find a way in.
+? An der Pforte hängt ein Aushang. Mr Bodkin hält sich an jedes Wort davon.
+= There is a notice up in the gatehouse. Mr Bodkin keeps to every word of it.
+? Du bist kein Besuch. Du bringst einen Koffer.
+= You are not a visitor. You are delivering a suitcase.
+@ziel z_koffer wenn=m_gepaeck fertig=m_koffer_ok
+# Bring Pells Koffer durch die Kontrolle.
+= Get Pell's suitcase through the inspection.
+? Er steht auf dem Pult. Für jedes Stück gibt es eine Vorschrift und in jeder Vorschrift eine Lücke.
+= It is on the counter. There is a rule for every item and a gap in every rule.
+@ziel z_brief9 wenn=ereignis:e_schere fertig=rm_vorlesen
+# Mr Bodkin will den Brief beschneiden. Finde eine Regel, die ihn daran hindert.
+= Mr Bodkin wants to trim the letter. Find a rule that stops him.
+? Der Aushang ist nur die Kurzfassung. Die Vorschriften stehen in der Amtsstube, in elf Bänden.
+= The notice is only the short version. The rules are in the office, in eleven volumes.
+? In Band vier geht es um Papier. Lies genau, was dort nicht steht.
+= Volume four is about paper. Read closely what it does not say.
+@ziel z_loch wenn=ereignis:e_schere fertig=rm_loch,rm_schachtel
+# Was macht Mr Bodkin mit all den Stücken, die er herausschneidet?
+= What does Mr Bodkin do with all the pieces he cuts out?
+? Mr Nib in Zelle elf bekommt Briefe mit Löchern.
+= Mr Nib in cell eleven gets letters with holes in them.
+? Wenn du beides gelesen hast, geht Mr Bodkin in die Amtsstube und macht den Postdienst. Horch einmal, was er dabei tut.
+= Once you have read both, Mr Bodkin goes to the office to deal with the post. Have a listen to what he does there.
+@ziel z_bodkin wenn=rm_vorlesen,rm_loch,rm_schachtel fertig=verhoer:v_bodkin
+# Sprich mit Mr Bodkin, von Papier zu Papier.
+= Talk to Mr Bodkin, one paper to another.
+? Er hat für alles eine Vorschrift. Du jetzt auch.
+= He has a rule for everything. Now so do you.
+@ziel z_lesen wenn=verhoer:v_bodkin fertig=blatt_ravensmoor_ganz
+# Bring Pell den Brief.
+= Bring Pell the letter.
+? Er sitzt im Besuchszimmer und wartet. Darin hat er Übung.
+= He is sitting in the visiting room, waiting. He has had practice at that.
+@ziel z_kammer wenn=thema:butler_mitgenommen fertig=riss_ravensmoor
+# Pell hat etwas eingesteckt, das ihm nicht gehört. Sieh nach, was es ist.
+= Pell pocketed something that isn't his. Go and see what it is.
+? Was ein Gefangener bei sich hatte, liegt in der Kleiderkammer, hinter der Amtsstube.
+= Whatever a prisoner had on him is in the storeroom behind the office.
+? Der Schlüssel fehlt. Mr Nib kennt sich mit Schlössern aus. Er sagt, vom Hörensagen.
+= The key is missing. Mr Nib knows about locks. By hearsay, he says.
+@ziel z_papier wenn=riss_ravensmoor fertig=rm_vertrag
+# Woher stammt der Streifen auf der Rückseite?
+= Where does the strip on the back come from?
+? Du kennst jetzt einen Mann, der jedes Papier beim Vornamen nennt.
+= You now know a man who is on first-name terms with every kind of paper.
+? Zeig Mr Nib den Schattenriss. Und vergiss nicht, was du ihm noch schuldig bist.
+= Show Mr Nib the silhouette. And don't forget what you still owe him.
+@ziel z_bericht9 wenn=rm_vertrag,rm_vorher,ereignis:e_schachtel fertig=bericht
+# Schreib auf, was fehlt.
+= Write down what is missing.
+? Das Dienstbuch wartet oben auf dem Bild. Es sind noch zwei Seiten frei.
+= The logbook is waiting at the top of the screen. There are two pages left.
+@ziel z_tilly9 wenn=bericht fertig=m_abfahrt
+# Vor dem Tor wartet noch jemand.
+= Somebody is still waiting outside the gate.
+? Tilly sitzt auf der Bank. Um elf fährt die Kutsche zum Zug nach London.
+= Tilly is sitting on the bench. At eleven the coach leaves for the London train.
+
+// ---------------------------------------------------------------- Vorplatz
+
+@gespraech gaertner wenn=!ereignis:e_hinaus
+Silas steht unter der Laterne. Unter seiner Jacke ragt ein Stiel hervor. Es ist die letzte Rose des Jahres, und sie ist ein wenig zerdrückt.
+= Silas is standing under the lantern. A stem is sticking out from under his jacket. It is the last rose of the year, and it is a little squashed.
+gaertner: Hm.
+= Hm.
++thema rose
+# Ist die für Pell?
+= Is that for Pell?
+gaertner: Sie war übrig.
+= It was left over.
+Er hat bestimmt eine Stunde gesucht, bis eine übrig war.
+= He must have searched for a good hour before one was left over.
++thema warten
+# Kommen Sie nicht mit hinein?
+= Aren't you coming in?
+gaertner: Erst Sie. Sie haben was zu sagen. Ich hab nur was zu schweigen. Das hat Zeit.
+= You first. You've got something to say. I've only got something to keep quiet about. That can wait.
++thema foto gibt=rm_foto
+# Was haben Sie da unter dem Arm?
+= What's that under your arm?
+Es ist ein Rahmen, in eine Pferdedecke gewickelt. Er wickelt ihn aus, als wäre er ein Pflänzchen.
+= It is a frame, wrapped in a horse blanket. He unwraps it as if it were a seedling.
+gaertner: Hing in der Küche. Mrs Hobbs sagt, er soll wissen, dass er fehlt. Zeigen Sie es ihm. Ich kann so was nicht.
+= It hung in the kitchen. Mrs Hobbs says he ought to know he's missed. You show him. I'm no good at that.
++zeige rm_brief_zu
+gaertner: Gut, dass Sie ihn haben. Nicht verlieren.
+= Good that you've got it. Don't lose it.
+Das waren sieben Wörter. Für Silas ist das eine Rede.
+= That was eight words. For Silas that is a speech.
++zeige rm_foto
+gaertner: Ich hab auch gewackelt. Eine Biene.
+= I moved as well. A bee.
++nichts
+gaertner: Hm.
+= Hm.
+Er sieht auf die Mauer. Man merkt, dass er überlegt, was daran hochwachsen könnte.
+= He looks at the wall. You can tell he is wondering what might climb it.
+@fakt rm_foto ding bleibt
+# Das ganze Haus vor dem Portal
+= The whole household outside the front door
+Ein Foto der Dienerschaft vom letzten Mai. Beim langen Stillstehen haben sich alle bewegt und sind verwischt. Nur Tilly ist gestochen scharf.
+= A photograph of the servants from last May. Standing still for so long, everyone moved and came out blurred. Only Tilly is perfectly sharp.
+
+@gespraech zofe wenn=!ereignis:e_hinaus
+Tilly rückt ihren Koffer ein Stück zur Seite, damit du dich setzen kannst.
+= Tilly moves her suitcase a little to one side so that you can sit down.
+zofe: Guten Morgen. Hier zieht es. An der linken Seite weniger.
+= Good morning. There's a draught here. It's not so bad on the left.
++thema wohin
+# Wohin fahren Sie?
+= Where are you going?
+zofe: Nach London.
+= To London.
+Mehr sagt sie nicht. Du hast ja auch nicht mehr gefragt.
+= She says no more than that. You asked no more than that, after all.
++thema wann
+# Wann fährt Ihr Zug?
+= When does your train leave?
+zofe: Um zwölf. Die Kutsche kommt um elf. Ich wollte vorher noch die Schlüssel abgeben.
+= At twelve. The coach comes at eleven. I wanted to hand in the keys first.
+Sie hält den Bund von Ravensmoor im Schoß. Der kleine Schlüssel, der klemmt, ist mit einem blauen Faden markiert.
+= She is holding the Ravensmoor keys in her lap. The small one, the one that sticks, is marked with a blue thread.
++thema drin
+# Wollen Sie Pell besuchen?
+= Do you want to visit Pell?
+zofe: Ich möchte, dass er sie bekommt. Ich möchte nicht, dass er mich ansieht.
+= I want him to have them. I don't want him to look at me.
+ich: Warum nicht?
+= Why not?
+zofe: Er hat mir immer alles gesagt, was ich wissen muss. Ich ihm nicht.
+= He always told me everything I needed to know. I didn't do the same for him.
++zeige rm_karte
+Sie legt die Hand auf die Schürzentasche. Nur ganz kurz, so wie man nachsieht, ob ein Vogel noch da ist.
+= She puts her hand on her apron pocket. Only for a moment, the way you check whether a bird is still there.
+zofe: Man wird ja sehen dürfen, wie es dort aussieht.
+= There's no harm in seeing what it looks like there.
++zeige rm_foto
+zofe: Der Fotograf hat gesagt, wir sollen eine halbe Minute nicht atmen. Die anderen haben gedacht, er macht Spaß.
+= The photographer told us not to breathe for half a minute. The others thought he was joking.
++nichts
+zofe: Dazu haben Sie mich nichts gefragt.
+= You haven't asked me anything about that.
+Sie sieht dich dabei nicht an. Sie sieht auf ihre Schuhe.
+= She doesn't look at you as she says it. She looks at her shoes.
+
+// ---------------------------------------------------------------- Pforte
+
+@stelle aushang ort=14.5/11.5 gibt=rm_aushang
+# Der Aushang
+= The notice
+Neben der Standuhr hängt eine Tafel. Jemand hat die Buchstaben mit dem Lineal unterstrichen und dann noch das Lineal nachgezogen.
+= Beside the longcase clock hangs a board. Somebody has underlined the letters with a ruler and then drawn round the ruler as well.
+@fakt rm_aushang schrift
+# Kurze Hausordnung
+= House rules, short version
+Sie hängt an der Pforte, damit jeder gleich weiß, was nicht geht.
+= They hang in the gatehouse so that everyone knows at once what isn't possible.
+- Regel eins: Der Gefangene ist pünktlich. Er hat ja Zeit.
+= Rule one: The prisoner is punctual. He does have the time.
+- Regel sieben: Besuch ist am ersten Sonntag im Monat, von zwei bis drei.
+= Rule seven: Visits take place on the first Sunday of the month, from two until three.
+- Regel acht: Gepäck wird jederzeit angenommen. Der Gefangene ist dabei und benennt jedes Stück.
+= Rule eight: Luggage is accepted at any time. The prisoner is present and names every item.
+- Regel elf: Gesungen wird leise und nur Fröhliches.
+= Rule eleven: Singing shall be quiet, and cheerful songs only.
+- Regel zwölf: Briefe werden geöffnet und geprüft.
+= Rule twelve: Letters are opened and checked.
++pruefung zeilen=3 gibt=m_regel_acht
+# Welche Regel bringt dich noch heute zu Pell?
+= Which rule will get you to Pell today?
+Jederzeit steht da. Und der Gefangene ist dabei. Du bist also kein Besuch. Du bist nur jemand, der einen Koffer hat.
+= It says at any time. And the prisoner is present. So you are not a visitor. You are merely somebody with a suitcase.
+
+@gespraech bodkin wenn=!m_koffer_ok
+Hinter dem Pult steht ein breiter Mann in Dienstblau. Vor ihm liegen sechs Bleistifte, der Länge nach geordnet.
+= Behind the counter stands a broad man in uniform blue. In front of him lie six pencils in order of length.
+bodkin: Bodkin. Oberaufseher. Heute ist Freitag.
+= Bodkin. Head warder. Today is Friday.
+ich: Guten Morgen. Ich möchte zu Ambrose Pell.
+= Good morning. I would like to see Ambrose Pell.
+bodkin: Heute ist immer noch Freitag.
+= Today is still Friday.
++thema besuch
+# Können Sie keine Ausnahme machen?
+= Can't you make an exception?
+bodkin: Ich habe in zweiundzwanzig Jahren eine einzige Ausnahme gemacht. Es ging um eine Katze. Sie wohnt jetzt hier.
+= In twenty-two years I have made one single exception. It concerned a cat. She lives here now.
++thema stifte
+# Schöne Bleistifte.
+= Nice pencils.
+Zum ersten Mal sieht er dich an, als wärst du ein Mensch und kein Freitag.
+= For the first time he looks at you as if you were a person and not a Friday.
+bodkin: Ich hatte sie nach Farbe. Der Neue in dreiundzwanzig hat sie gestern Abend nach Länge gelegt. Ich war erst empört. Dann habe ich darüber geschlafen. Länge ist besser.
+= I had them by colour. The new man in twenty-three arranged them by length last night. At first I was outraged. Then I slept on it. Length is better.
++thema koffer wenn=m_regel_acht gibt=m_gepaeck
+# Ich bin gar kein Besuch. Ich bringe Gepäck.
+= I am not a visitor at all. I am delivering luggage.
+Er sieht auf den Aushang. Er kennt ihn auswendig. Er sieht trotzdem nach.
+= He looks at the notice. He knows it by heart. He checks all the same.
+bodkin: Regel acht. Jederzeit. Der Gefangene ist dabei.
+= Rule eight. At any time. The prisoner is present.
+Er schweigt so lange, dass die Standuhr dreimal schlagen könnte. Dann klopft er zweimal auf das Pult.
+= He is silent for so long that the clock could have struck three. Then he taps the counter twice.
+bodkin: Stellen Sie ihn hierhin. Es wird aber alles geprüft. Auch die Socken.
+= Put it here. But everything will be inspected. Socks included.
++zeige rm_brief_zu
+bodkin: Post. Die wird geprüft. Eins nach dem anderen.
+= Post. That will be checked. One thing at a time.
+Du steckst den Brief schnell wieder ein.
+= You quickly put the letter away again.
++nichts
+bodkin: Dafür gibt es ein Formular. Wir haben es nur nicht da.
+= There is a form for that. We just don't have any left.
+bodkin: Das steht nicht am Aushang. Also gibt es das nicht.
+= That isn't on the notice. So it doesn't exist.
+
+@stelle koffer9 ort=pult wenn=m_gepaeck
+# Pells Koffer
+= Pell's suitcase
+Der Koffer liegt offen auf dem Pult. Mr Bodkin hat Band zwei der Vorschriften danebengelegt und eine Lupe.
+= The suitcase lies open on the counter. Mr Bodkin has placed volume two of the rules beside it, and a magnifying glass.
++griff pruefen raetsel=r_koffer9 gibt=m_koffer_ok
+# Die Kontrolle über dich ergehen lassen
+= Submit to the inspection
+bodkin: Ein Zinnsoldat zu Besuch. Zweiundzwanzig Jahre bin ich hier, und das ist mir neu.
+= A tin soldier on a visit. Twenty-two years I have been here, and that is a new one on me.
+Er schreibt es ein, unter „Besucher“, mit Dienstgrad. Dann nimmt er den großen Schlüssel vom Brett.
+= He enters it under “Visitors”, with rank. Then he takes the big key from the board.
+@raetsel r_koffer9 art=zuordnen
+# Vier Fälle für Band zwei
+= Four cases for volume two
+Zu jedem Stück hat Mr Bodkin Bedenken. Finde für jedes die Stelle, an der die Vorschrift ein Loch hat.
+= Mr Bodkin has concerns about every item. For each, find the place where the rule has a hole.
++links
+Elf Paar Socken. Erlaubt sind zehn.
+= Eleven pairs of socks. Ten are allowed.
+Ein Zinnsoldat. Spielzeug ist verboten.
+= A tin soldier. Toys are forbidden.
+Ein polierter Apfel. Speisen gibt es nur aus der Küche.
+= A polished apple. Food comes from the kitchen only.
+Ein Putztuch. Geputzt wird nur mit Tüchern des Hauses.
+= A polishing cloth. Cleaning is done with house cloths only.
++rechts
+Ein Paar trägt er. Das gehört dann zu den Füßen.
+= He is wearing one pair. That counts as part of his feet.
+Angehörige des Heeres dürfen jederzeit herein.
+= Members of the army may enter at any time.
+Eine Ärztin hat ihn verordnet, einen am Tag.
+= A doctor has prescribed it, one a day.
+Taschentücher sind frei. Über ihre Größe steht nichts da.
+= Handkerchiefs are unrestricted. Nothing is said about their size.
+? Der Soldat ist aus Zinn. Aber er ist ein Soldat.
+= The soldier is made of tin. But he is a soldier.
+? Doktor Marsh hätte nichts dagegen, zitiert zu werden.
+= Doctor Marsh wouldn't mind being quoted.
+! Mr Bodkin klappt Band zwei zu. Er sieht aus wie jemand, der gerade ein sehr gutes Buch zu Ende gelesen hat.
+= Mr Bodkin closes volume two. He looks like somebody who has just finished a very good book.
+
+@gespraech neffe wenn=!ereignis:e_vetter9
+Julian sitzt auf der Wartebank, mit einem Korb auf den Knien. Seine Schuhe sind geputzt. Eine Socke leider auch.
+= Julian is sitting on the bench with a basket on his knees. His shoes have been polished. So, unfortunately, has one sock.
+neffe: Ich bin seit sieben hier. Ich bin mit Doktor Marshs Wagen gekommen. Ich gehe gleich hinein. Seit sieben gehe ich gleich hinein.
+= I've been here since seven. I came in Doctor Marsh's carriage. I'm just about to go in. I've been just about to go in since seven.
++thema korb
+# Was ist in dem Korb?
+= What's in the basket?
+neffe: Eier. Ich hab elf gekocht. Eins ist gelungen. Ich weiß nur nicht mehr, welches.
+= Eggs. I boiled eleven. One of them worked. I just can't remember which.
++thema angst
+# Wovor haben Sie Angst?
+= What are you afraid of?
+neffe: Ich bin mit ihm aufgewachsen. Er hat mir die Schleifen gebunden. Und jetzt weiß ich nicht, was man sagt. Er hat Onkel Edmund … Und er ist mein Vetter. Es passt nicht in denselben Kopf.
+= I grew up with him. He used to tie my laces. And now I don't know what one says. He did that to Uncle Edmund. And he's my cousin. It won't fit into one head.
+ich: Das muss es auch nicht. Nicht an einem Freitag.
+= It doesn't have to. Not on a Friday.
++thema erbe
+# Was wird jetzt aus Ravensmoor?
+= What will become of Ravensmoor now?
+neffe: Es gehört ihm. So steht es da. Ich passe nur auf. Heute früh habe ich angefangen, die Kladden zu lesen. Wussten Sie, dass wir dreiundvierzig Löffel haben?
+= It belongs to him. It says so. I'm only minding it. This morning I started reading the ledgers. Did you know we have forty-three spoons?
+Es klingt, als hätte er gerade vom Meer erzählt.
+= He sounds as if he were describing the sea.
++zeige rm_testament
+neffe: Mr Crane hat angeboten, es auszulegen. Tante Constance hat ihm angeboten, ihn hinauszubegleiten.
+= Mr Crane offered to interpret it. Aunt Constance offered to show him out.
++zeige rm_foto
+neffe: Der Fleck da bin ich. Ich hatte Schluckauf.
+= That smudge is me. I had hiccups.
++nichts
+neffe: Ich gehe gleich hinein.
+= I'm just about to go in.
+neffe: Möchten Sie ein Ei? Es ist entweder hart oder noch ein Geheimnis.
+= Would you like an egg? It's either hard or still a secret.
+
+// ---------------------------------------------------------------- Der Brief und die Schere
+
+@ereignis e_schere wenn=m_koffer_ok zu=besuch_aussen
+# Regel zwölf
+= Rule twelve
+Das Besuchszimmer hat einen langen Tisch mit einer Leiste in der Mitte. Darüber darf keine Hand. Es riecht nach kaltem Ofen.
+= The visiting room has a long table with a ridge down the middle. No hand may cross it. It smells of cold stove.
+Pell steht schon da. Man hat ihm graue Sachen gegeben. Er hat sie über Nacht gebügelt, du weißt nicht, womit.
+= Pell is already standing there. They have given him grey clothes. He has ironed them overnight, you don't know with what.
+butler: Guten Morgen. Verzeihen Sie den Ofen. Ich habe hier noch keinen Einfluss.
+= Good morning. Please forgive the stove. I have no influence here as yet.
+Er benennt jedes Stück im Koffer, wie es die Regel verlangt. Bei den Hemden geht es gut. Beim Apfel wird er leiser. Beim Zinnsoldaten hört er auf.
+= He names every item in the suitcase, as the rule demands. The shirts go well. At the apple his voice drops. At the tin soldier he stops.
+ich: Ich habe noch etwas für Sie. Einen Brief.
+= I have something else for you. A letter.
+Ein Stuhl knarrt. Mr Bodkin ist aufgestanden. In der Hand hält er eine kleine, runde Schere, wie man sie Kindern gibt.
+= A chair creaks. Mr Bodkin has stood up. In his hand he is holding a small round-nosed pair of scissors, the kind one gives to children.
+bodkin: Regel zwölf. Briefe werden geprüft. Was wehtut, kommt heraus.
+= Rule twelve. Letters are checked. Anything that hurts comes out.
+Du siehst die Schere an. Dann steckst du den Brief zurück in die Tasche und knöpfst sie zu.
+= You look at the scissors. Then you put the letter back in your pocket and button it up.
+ich: Dieser Brief ist schon einmal beschnitten worden.
+= This letter has been cut once already.
+Pell sagt nichts. Aber er sieht auf deine Tasche, so wie er dreißig Jahre lang auf eine Tür gesehen hat.
+= Pell says nothing. But he looks at your pocket the way he looked at a door for thirty years.
++personen butler=besuch_innen bodkin=an_der_aufsicht konstabler=am_pult
+
+@gespraech butler wenn=ereignis:e_schere,!ereignis:e_ganz
+Er steht gerade, die Hände an der Naht. Die Fingerspitzen der linken sind noch ein wenig blau.
+= He is standing up straight, hands at his seams. The fingertips of the left one are still a little blue.
+butler: Ich werde gut behandelt. Der Boden ist uneben. Dafür kann niemand etwas.
+= I am being treated well. The floor is uneven. That is nobody's fault.
++thema nacht
+# Haben Sie geschlafen?
+= Did you sleep?
+butler: Nicht übermäßig. Gegen drei habe ich die Schlüssel des Aufsehers geordnet. Er schlief. Ich wollte nicht stören.
+= Not excessively. Towards three I put the warder's keys in order. He was asleep. I did not wish to disturb him.
+ich: Sie hatten die Schlüssel in der Hand? Alle?
+= You had the keys in your hand? All of them?
+butler: Vierundzwanzig. Der für das Tor war rostig. Ich habe ihn geölt und zurückgehängt.
+= Twenty-four. The one for the gate was rusty. I oiled it and hung it up again.
++thema brief9
+# Wissen Sie, von wem der Brief ist?
+= Do you know who the letter is from?
+butler: Sie haben Ihre Hand auf der Tasche, seit Sie hier sind. So hält man nur Dinge, die nicht für einen selbst sind.
+= You have had your hand on that pocket ever since you came in. One only holds things like that when they are not for oneself.
+Er rückt den Stuhl zurecht, auf dem er nicht sitzt.
+= He straightens the chair he is not sitting on.
+butler: Ich kann warten. Ich möchte nur, dass Sie wissen, dass ich warte.
+= I can wait. I would only like you to know that I am waiting.
++zeige rm_foto
+Er sieht es lange an. Er sagt die Namen, einen nach dem anderen, auch die der verwischten.
+= He looks at it for a long time. He says the names one after another, even those of the blurred ones.
+butler: Mrs Hobbs hat gelacht. Darum hat sie zwei Köpfe. Nur Miss Wren hat stillgehalten. Sie hält immer still.
+= Mrs Hobbs was laughing. That is why she has two heads. Only Miss Wren kept still. She always keeps still.
+Dann schiebt er das Bild über die Leiste zurück, mit zwei Fingern.
+= Then he pushes the picture back across the ridge with two fingers.
+butler: Behalten Sie es bitte. Ich habe sie alle im Kopf. Und dort staubt nichts ein.
+= Please keep it. I have them all in my head. And nothing gathers dust there.
++zeige blatt_ravensmoor_halb
+butler: Das kenne ich. Bitte legen Sie es wieder weg.
+= I know that one. Please put it away again.
++nichts
+butler: Verzeihung. Ich höre Ihnen zu. Ich denke nur gerade an Ihre Tasche.
+= Forgive me. I am listening. It is just that I am thinking about your pocket.
+
+// ---------------------------------------------------------------- Zellengang
+
+@gespraech konstabler wenn=ereignis:e_schere,!ereignis:e_schachtel
+Konstabler Pim hütet die Pforte. Er trägt neue Socken. Sie kommen dir bekannt vor.
+= Constable Pim is minding the gatehouse. He is wearing new socks. They look familiar.
+konstabler: Von Pell. Er hat gesagt, er hat elf Paar und nur zwei Füße.
+= From Pell. He said he's got eleven pairs and only two feet.
++thema bodkin
+# Wie ist Mr Bodkin so?
+= What is Mr Bodkin like?
+konstabler: Streng. Aber gestern Abend hat er in der Amtsstube geredet, ganz lange, und da war keiner drin außer ihm.
+= Strict. But last night he was talking in the office, for ages, and there was nobody in there but him.
++thema socken
+# Haben Sie Ihren Bericht fertig?
+= Have you finished your report?
+konstabler: Fast. Ich hab geschrieben: „Der Gefangene war sehr nett.“ Darf man das?
+= Nearly. I've put: “The prisoner was very nice.” Is that allowed?
+ich: Wenn es stimmt.
+= If it's true.
++nichts
+konstabler: Ich bin nur vertretungsweise hier.
+= I'm only filling in.
+
+@stelle zelle23 ort=pritsche_23 wenn=m_koffer_ok
+# Zelle dreiundzwanzig
+= Cell twenty-three
+Pell war eine einzige Nacht hier. Die Decke hat Kanten wie ein Tablett. Der Blechnapf glänzt. An der Wand hängt ein Plan für Freitag, mit einem Nagel in den Putz geritzt.
+= Pell has been here for a single night. The blanket has edges like a tray. The tin bowl gleams. On the wall is a schedule for Friday, scratched into the plaster with a nail.
++griff plan gibt=rm_freitag
+# Den Plan lesen
+= Read the schedule
+Die letzte Zeile ist noch leer. Er hat sie trotzdem schon mit dem Lineal unterstrichen. Du fragst dich, woher er hier ein Lineal hat.
+= The last line is still empty. He has underlined it with a ruler all the same. You wonder where he got a ruler in here.
+@fakt rm_freitag schrift amRand
+# Pells Plan für Freitag
+= Pell's schedule for Friday
+In die Wand geritzt, aber sehr gerade.
+= Scratched into the wall, but very straight.
+- Sechs Uhr: Boden.
+= Six o'clock: floor.
+- Sieben Uhr: Boden, noch einmal. Er ist uneben.
+= Seven o'clock: floor, again. It is uneven.
+- Acht Uhr: Hemden der anderen.
+= Eight o'clock: the others' shirts.
+- Halb sieben am Abend: Vielleicht Silas.
+= Half past six in the evening: perhaps Silas.
+
+@stelle waesche ort=an_der_mangel wenn=m_koffer_ok
+# Zwölf Leinen voller Hemden
+= Twelve lines of shirts
+Auf elf Leinen hängen die Hemden kreuz und quer. Auf der zwölften hängen sie nach Größe, die Kragen alle nach Osten.
+= On eleven of the lines the shirts are hanging any old how. On the twelfth they are hanging in order of size, all the collars facing east.
+Zwei Gefangene stehen davor und staunen. „Das hat der Neue gemacht“, flüstert der eine. „In einer halben Stunde. Und dabei gesummt.“
+= Two prisoners are standing in front of it in wonder. “The new one did that,” whispers one. “In half an hour. Humming.”
+„Regel elf“, sagt der andere. „War es denn etwas Fröhliches?“ Der erste denkt nach. „Es wollte mal eins werden.“
+= “Rule eleven,” says the other. “Was it a cheerful one?” The first one considers. “It looked as if it had meant to be.”
+
+// ---------------------------------------------------------------- Mr Nib
+
+@gespraech nib wenn=ereignis:e_schere
+Die Tür zu Zelle elf steht offen. Sie klemmt seit neun Jahren. Der alte Herr darin hat versprochen, trotzdem zu bleiben.
+= The door of cell eleven is open. It has been jammed for nine years. The old gentleman inside has promised to stay in any case.
+nib: Percival Nib. Urkunden, Zeugnisse, Stammbäume. Alles selbst gemacht. Es war schöner als die echten, nur leider nicht echt.
+= Percival Nib. Deeds, certificates, family trees. All my own work. Nicer than the real ones, only sadly not real.
++thema papier
+# Sie kennen sich mit Papier aus?
+= You know about paper?
+nib: Ich habe drei Herzögen den Großvater geschrieben. Papier ist wie ein Mensch. Halten Sie es gegen das Licht, und es sagt Ihnen, wo es herkommt.
+= I wrote grandfathers for three dukes. Paper is like a person. Hold it up to the light and it will tell you where it comes from.
++thema post gibt=rm_loch
+# Bekommen Sie manchmal Post?
+= Do you ever get any post?
+Er zieht einen Brief unter dem Kissen hervor. Er ist so oft gefaltet, dass er fast von allein aufgeht. In der Mitte ist ein Loch, sauber geschnitten, zwei Zeilen hoch.
+= He pulls a letter out from under his pillow. It has been folded so often that it almost opens by itself. In the middle is a hole, neatly cut, two lines high.
+nib: Von meiner Tochter Ada. Seit elf Jahren der erste. „Lieber Vater, das Dach ist dicht, der Winter kann kommen.“ Dann das Loch. Dann „Ada“.
+= From my daughter Ada. The first in eleven years. “Dear Father, the roof is sound, winter can come.” Then the hole. Then “Ada”.
+nib: Sie muss sehr böse auf mich sein. So böse, dass sie es hingeschrieben und dann wieder herausgeschnitten hat.
+= She must be very angry with me. So angry that she wrote it down and then cut it out again.
+ich: Das glauben Sie?
+= Is that what you think?
+nib: Was sonst? Wer schneidet denn in fremden Briefen herum?
+= What else? Who goes round cutting up other people's letters?
++thema schloss wenn=stelle:kammertuer gibt=m_draht
+# Könnten Sie ein altes Schloss öffnen?
+= Could you open an old lock?
+nib: Ich? Ich bin Fälscher, kein Einbrecher. Das sind zwei ganz verschiedene Berufe.
+= Me? I am a forger, not a burglar. Those are two entirely different professions.
+Er sieht zur Tür. Dann zieht er einen gebogenen Draht aus seiner Matratze.
+= He glances at the door. Then he pulls a bent wire out of his mattress.
+nib: Vom Hörensagen weiß ich: Man hebt immer nur den Stift, der klemmt. Und man hat Geduld. Mein Bettnachbar hatte keine. Darum war er hier.
+= From hearsay I know this: you only ever lift the pin that sticks. And you are patient. The man in the next bed wasn't. That is why he was here.
++zeige rm_ada gibt=m_nib_froh
+Du legst ihm die zwei Zeilen in die Hand. Er liest sie. Er liest sie noch einmal. Dann legt er sie in das Loch in seinem Brief, und sie passen auf das Haar genau.
+= You put the two lines in his hand. He reads them. He reads them again. Then he lays them in the hole in his letter, and they fit to a hair.
+nib: Percy. So hat meine Mutter mich genannt. Sie hat dem Kind meinen richtigen Namen gegeben. Den einzigen, den ich nicht gefälscht habe.
+= Percy. That's what my mother called me. She gave the child my real name. The only one I never forged.
+Er sucht nach einem Taschentuch. Du gibst ihm deins. Regel zwölf, denkst du. Es führt wirklich zum Weinen. Es sieht nur ganz anders aus, als Mr Bodkin glaubt.
+= He looks for a handkerchief. You give him yours. Rule twelve, you think. It really does lead to crying. It just looks quite different from what Mr Bodkin believes.
++zeige rm_brief_zu
+nib: Ein echtes Blatt, eine echte Hand und nicht ein einziger Schnitt. Dass ich das hier noch einmal sehe!
+= A real sheet, a real hand and not a single cut. That I should live to see that in here!
++zeige blatt_ravensmoor_halb
+nib: Fünf Wörter, alle echt. Und zusammen eine Fälschung. Das ist die feinste Arbeit, die es gibt. Da kommt unsereins nicht mit.
+= Five words, all genuine. And together a forgery. That is the finest work there is. The likes of us can't compete.
++zeige riss_ravensmoor gibt=rm_vertrag
+Er sieht das Gesicht nur kurz an. Dann dreht er das schwarze Papier um, und seine Brille rutscht vor Freude.
+= He gives the face only a glance. Then he turns the black paper over, and his spectacles slip with delight.
+nib: Oh, ist das schön. Sehen Sie die Kante hier unten? Die ist nicht gerade. Die ist gewellt. So schneidet man Verträge.
+= Oh, isn't that lovely. Do you see the edge down here? It isn't straight. It's wavy. That is how contracts are cut.
+nib: Man schreibt alles auf einen einzigen Bogen. Dann schneidet man ihn in Wellen auseinander. Jeder bekommt ein Stück. Nur wenn alle Stücke zusammenliegen, gilt es. Und nur dann kann man es lesen.
+= You write everything on one single sheet. Then you cut it apart in waves. Everyone gets a piece. Only when all the pieces lie together is it valid. And only then can you read it.
+Er hält es gegen das kleine Fenster. In dem Streifen schimmert eine halbe Krone.
+= He holds it up to the little window. Half a crown shimmers in the strip.
+nib: Teures Papier. Und die Tinte ist noch schwarz wie ein Rabe. Die ist keine Woche alt. Irgendwo hat gerade jemand eine Firma gegründet.
+= Expensive paper. And the ink is still as black as a raven. That isn't a week old. Somewhere, somebody has just founded a firm.
++zeige rm_crane_jahr wenn=rm_vertrag gibt=m_schrift
+nib: Dieselbe Hand. Sehen Sie das kleine s? Es steht da wie ein Vogel auf einem Bein. Wer hat das geschrieben?
+= The same hand. Do you see the small s? It stands there like a bird on one leg. Who wrote this?
+ich: Ein Anwalt. Er sagt, er schneidet nur.
+= A lawyer. He says he only cuts.
+nib: Dann passen Sie auf Ihre Papiere auf.
+= Then mind your papers.
++nichts
+nib: Das ist leider echt. Dafür bin ich nicht zuständig.
+= That is genuine, I'm afraid. Not my department.
+nib: Hübsch. Aber ohne Wasserzeichen erkenne ich nicht einmal meine eigene Tante.
+= Pretty. But without a watermark I couldn't recognise my own aunt.
+@fakt rm_loch aussage
+# Ein Brief mit einem Loch
+= A letter with a hole in it
+Mr Nib glaubt, seine Tochter hat zwei Zeilen herausgeschnitten, weil sie böse auf ihn ist. Die Schere war aber rund und klein.
+= Mr Nib believes his daughter cut out two lines because she is angry with him. But the scissors were small and round-nosed.
+@fakt rm_vertrag aussage bleibt
+# Ein Stück von einem Vertrag
+= A piece of a contract
+Mr Nib sagt: Der Streifen wurde in Wellen aus einem Bogen geschnitten. Jeder Partner bekommt ein Stück. Die Tinte ist keine Woche alt, und das Papier trägt eine halbe Krone.
+= Mr Nib says: the strip was cut from a sheet in waves. Every partner gets a piece. The ink isn't a week old, and the paper bears half a crown.
+
+// ---------------------------------------------------------------- Amtsstube
+
+@stelle vorschriften9 ort=vorschriften wenn=ereignis:e_schere gibt=rm_band_vier
+# Elf Bände Vorschriften
+= Eleven volumes of rules
+Band eins: Türen. Band zwei: Dinge. Band drei: Suppe. Band vier: Papier. Band vier ist der einzige, dessen Rücken geknickt ist.
+= Volume one: doors. Volume two: things. Volume three: soup. Volume four: paper. Volume four is the only one with a cracked spine.
+@fakt rm_band_vier schrift
+# Band vier: Papier
+= Volume four: Paper
+Die Seite ist fettig vom vielen Aufschlagen. Am Rand stehen Bleistiftpunkte.
+= The page is greasy from being opened so often. There are pencil dots in the margin.
+- Ein Brief ist ein Papier, das dem Gefangenen übergeben wird.
+= A letter is a piece of paper which is handed to the prisoner.
+- Wer einen Brief übergeben will, legt ihn zuerst dem Oberaufseher vor.
+= Anyone wishing to hand over a letter shall first present it to the head warder.
+- Was zum Weinen führt, wird entfernt, denn Weinen stört die Nachtruhe.
+= Whatever leads to crying is removed, for crying disturbs the peace of the night.
+- Vorlesen ist erwünscht. Es dient der Bildung.
+= Reading aloud is encouraged. It serves education.
++pruefung zeilen=4 gibt=rm_vorlesen
+# Welche Zeile hält die Schere auf?
+= Which line stops the scissors?
+Ein Brief ist nur ein Brief, wenn man ihn übergibt. Wer vorliest, übergibt nichts. Er redet bloß.
+= A letter is only a letter if it is handed over. Somebody reading aloud hands nothing over. They merely talk.
+@fakt rm_vorlesen gedanke
+# Vorlesen ist keine Post
+= Reading aloud is not post
+In Band vier steht: Vorlesen ist erwünscht. Davon, dass man vorher etwas herausschneiden muss, steht dort nichts.
+= Volume four says: reading aloud is encouraged. It says nothing about having to cut anything out first.
+
+@ereignis e_postdienst wenn=rm_loch,rm_vorlesen
+# Zehn Uhr
+= Ten o'clock
+Die Uhr an der Pforte schlägt. Mr Bodkin steht auf, zieht die Uniform gerade und geht durch den Gang, ohne nach links oder rechts zu sehen.
+= The clock in the gatehouse strikes. Mr Bodkin stands up, straightens his uniform and walks down the corridor without looking left or right.
+konstabler: Postdienst. Da darf ihn keiner stören. Da hab ich gestern das Reden gehört.
+= Post duty. Nobody's allowed to disturb him. That's when I heard the talking yesterday.
++personen bodkin=hinter_dem_amtstisch
+
+@stelle amtstuer ort=tuer_amt wenn=ereignis:e_postdienst,!rm_schachtel
+# Die Tür mit dem Milchglas
+= The door with the frosted glass
+Sie steht einen Spalt offen. Dahinter raschelt es. Dann hörst du eine Stimme, die du kaum wiedererkennst, so leise ist sie.
+= It is open a crack. Something rustles behind it. Then you hear a voice you hardly recognise, it is so quiet.
++griff horchen raetsel=l_post gibt=rm_schachtel
+# Horchen
+= Listen
+Er putzt sich die Nase, zweimal. Dann schließt er die Schachtel, stellt sie in den Schrank und ist wieder der Oberaufseher.
+= He blows his nose, twice. Then he closes the box, puts it in the cabinet and is the head warder again.
+@raetsel l_post art=schleichen
+# Postdienst
+= Post duty
+Mr Bodkin sitzt allein am Schreibtisch. Schleich dich hinein und bleib hinter etwas Großem.
+= Mr Bodkin is alone at his desk. Creep in and stay behind something big.
+$ art: "belauschen"
+$ ort: "hinter_dem_amtstisch"
+$ leute: ["bodkin"]
+$ schwer: "leicht"
+$ ich: "am_pult"
++saetze
+bodkin: „Lieber Tom. Der Kuh geht es gut.“ Das bleibt.
+= “Dear Tom. The cow is well.” That stays.
+bodkin: „Sie steht jeden Abend am Zaun und sieht den Weg hinunter, ob du kommst.“ Nein. Das kommt heraus.
+= “Every evening she stands at the fence and looks down the lane to see if you are coming.” No. That comes out.
+Es schneidet, ganz kurz. Dann klappt ein Deckel.
+= There is a very short snip. Then a lid opens.
+bodkin: Zu den anderen mit dir. „Ich warte. Frag nicht, wie lange. Ich warte.“ Das war im Mai.
+= In you go with the others. “I am waiting. Don't ask how long. I am waiting.” That was in May.
+bodkin: „Die Kleine ist da.“ Ach, die Kleine. Die muss jetzt bald laufen.
+= “The little one is here.” Ah, the little one. She must be walking soon.
++entdeckt
+bodkin: Hier ist Postdienst! Haben Sie Post? Nein? Dann haben Sie hier auch nichts zu suchen.
+= Post duty in progress! Have you any post? No? Then you have no business in here.
+Er schiebt dich zur Tür hinaus. Er war rot im Gesicht. Zorn war es nicht.
+= He pushes you out of the door. He was red in the face. It wasn't anger.
+? Der Aktenschrank ist breit genug für zwei.
+= The filing cabinet is wide enough for two.
+@fakt rm_schachtel aussage
+# Mr Bodkins Schachtel
+= Mr Bodkin's box
+Er wirft nichts fort. Zweiundzwanzig Jahre lang hat er jeden herausgeschnittenen Satz aufgehoben. Abends liest er sie sich vor, damit sie jemand gehört hat.
+= He throws nothing away. For twenty-two years he has kept every sentence he ever cut out. In the evenings he reads them aloud to himself, so that somebody has heard them.
+
+@stelle schachtel ort=amtsschrank wenn=rm_schachtel,!ereignis:e_schachtel
+# Die Schachtel im Schrank
+= The box in the cabinet
+Eine Hutschachtel, bis obenhin voll mit schmalen Streifen. Manche sind schon gelb. Auf dem Deckel steht: „Zu schade.“
+= A hatbox filled to the brim with narrow strips. Some have already turned yellow. On the lid it says: “Too good to lose.”
++griff suchen raetsel=r_ada gibt=rm_ada
+# Mr Nibs Zeilen suchen
+= Look for Mr Nib's lines
+Du legst alles andere so zurück, wie es lag. Du hast das Gefühl, durch zweihundert Schlüssellöcher gesehen zu haben.
+= You put everything else back the way it was. You feel as if you have looked through two hundred keyholes.
+@raetsel r_ada art=handgriff
+# Zwei Zeilen von Ada
+= Two lines from Ada
+Beim Herausschneiden sind sie zerfallen. Leg sie zusammen.
+= They fell apart when they were cut out. Put them back together.
+$ handgriff: "brief"
+$ teile: 8
+$ rand: "geschnitten"
+$ format: "streifen"
+$ fremd: 3
++text
+Die Kleine ist da. Sie heißt Percy, nach dir.
+= The little one is here. She is called Percy, after you.
+Ich bin nicht mehr böse.
+= I am not angry any more.
+? Die fremden Schnipsel haben eine andere Tinte.
+= The stray scraps are in a different ink.
+! Zwei Zeilen. Mr Nib wartet seit einem halben Jahr auf sie, zwanzig Schritte von diesem Schrank entfernt.
+= Two lines. Mr Nib has been waiting for them for half a year, twenty paces from this cabinet.
+@fakt rm_ada schrift
+# Zwei Zeilen von Ada
+= Two lines from Ada
+Sie lagen in Mr Bodkins Schachtel. Sie gehören in ein Loch in einem Brief in Zelle elf.
+= They were in Mr Bodkin's box. They belong in a hole in a letter in cell eleven.
+- Die Kleine ist da. Sie heißt Percy, nach dir.
+= The little one is here. She is called Percy, after you.
+- Ich bin nicht mehr böse.
+= I am not angry any more.
+
+// ---------------------------------------------------------------- Mr Bodkin
+
+@verhoer v_bodkin person=bodkin wenn=rm_vorlesen,rm_loch,rm_schachtel geduld=6
+# Von Papier zu Papier
+= One paper to another
++runde
+? Band vier. Die letzte Zeile.
+= Volume four. The last line.
+Mr Bodkin legt die runde Schere vor sich hin, genau parallel zur Tischkante.
+= Mr Bodkin lays the round-nosed scissors down in front of him, exactly parallel to the edge of the desk.
+++satz
+# Ohne Vorschrift fällt ein Haus wie dieses auseinander.
+= Without rules, a house like this falls apart.
+> bodkin: Es fängt mit einem Knopf an. Dann fehlt ein Löffel. Dann singen sie Trauriges.
+= It starts with a button. Then a spoon goes missing. Then they sing sad songs.
+++satz bricht=rm_vorlesen
+# Von diesem Brief hört Pell nur, was ich durchlasse.
+= Of this letter, Pell will hear only what I let through.
+> bodkin: Erst ich, dann die Schere, dann er. In dieser Reihenfolge.
+= First me, then the scissors, then him. In that order.
+! ich: Band vier. Ein Brief ist nur dann ein Brief, wenn man ihn übergibt. Ich übergebe nichts. Ich lese vor. Es dient der Bildung.
+= Volume four. A letter is only a letter if it is handed over. I am not handing anything over. I am reading aloud. It serves education.
+! Er schlägt nach. Seine Lippen bewegen sich. Er blättert um, falls auf der Rückseite noch etwas steht.
+= He looks it up. His lips move. He turns the page in case there is something on the back.
+! bodkin: Das ist niemandem je aufgefallen.
+= Nobody has ever noticed that.
+++satz
+# Der Gefangene in dreiundzwanzig ist der ordentlichste, den ich je hatte.
+= The prisoner in twenty-three is the tidiest I have ever had.
+> bodkin: Darum möchte ich nicht, dass er weint. Er würde hinterher alles aufwischen wollen.
+= That is why I don't want him to cry. He would insist on mopping up afterwards.
++runde
+? Wer hat sich beschwert? Niemand. Aber warum nicht?
+= Who has complained? Nobody. But why not?
+bodkin: Ich schneide nur heraus, was wehtut. Das ist ein Dienst.
+= I only cut out what hurts. It is a service.
+++satz
+# Wer weint, schläft schlecht.
+= People who cry sleep badly.
+> bodkin: Ich weiß es. Ich höre sie nachts. Ich habe ein Zimmer neben dem Gang.
+= I know. I hear them at night. My room is next to the corridor.
+++satz bricht=rm_loch,rm_ada
+# In zweiundzwanzig Jahren hat sich kein Einziger beschwert.
+= In twenty-two years not a single one has complained.
+> bodkin: Kein Einziger. Ich hätte es eingetragen.
+= Not a single one. I would have entered it.
+! ich: Weil keiner weiß, dass Sie es sind. Mr Nib glaubt, seine Tochter hat das Loch geschnitten. Er hält sie seit einem halben Jahr für böse.
+= Because nobody knows it is you. Mr Nib thinks his daughter cut that hole. For half a year he has believed she is angry.
+! bodkin: Aber sie ist doch gar nicht böse! Sie schreibt doch …
+= But she isn't angry at all! She says so in …
+! Er hört auf zu sprechen. Man sieht, wie der Satz in ihm ankommt.
+= He stops talking. You can see the sentence arriving inside him.
+++satz
+# Ich lese jeden Brief zweimal.
+= I read every letter twice.
+> bodkin: Einmal für die Vorschrift. Einmal, weil sie meistens schön sind.
+= Once for the rules. Once because they are mostly beautiful.
++runde
+? Er wirft nichts fort.
+= He throws nothing away.
+bodkin: Ich wollte, dass es ihnen gut geht. Das müssen Sie mir glauben.
+= I wanted them to be all right. You must believe me.
+++satz
+# Ich habe es immer gut gemeint.
+= I have always meant well.
+> bodkin: Das steht in keinem Band. Aber es ist so.
+= It isn't in any volume. But it is so.
+++satz bricht=rm_schachtel
+# Was ich herausschneide, ist weg.
+= What I cut out is gone.
+> bodkin: Weg ist weg. Was keiner weiß, tut keinem weh.
+= Gone is gone. What nobody knows hurts nobody.
+! ich: Es liegt in einer Hutschachtel. Sie lesen es sich abends vor. Wenn es weg wäre, müssten Sie das nicht.
+= It is in a hatbox. You read it to yourself in the evenings. If it were gone, you wouldn't have to.
+! bodkin: Irgendjemand muss es doch gehört haben.
+= Somebody has to have heard it.
+++satz
+# Mein eigener Vater hat mir nie geschrieben.
+= My own father never wrote to me.
+> bodkin: Oder es hat ihn jemand geprüft. Das habe ich mich auch schon gefragt.
+= Or else somebody checked him. I have wondered about that too.
++falsch
+bodkin: Das ist unerheblich. Es ist aber ordentlich vorgetragen.
+= That is immaterial. But it was tidily put.
+bodkin: In welchem Band soll das stehen?
+= In which volume is that supposed to be?
++abbruch
+Mr Bodkin bittet um eine Pause und spitzt einen Bleistift. Jetzt passt er nicht mehr in die Reihe. Er seufzt, sortiert alle sechs neu, und ihr fangt noch einmal an.
+= Mr Bodkin requests a break and sharpens a pencil. Now it no longer fits the row. He sighs, rearranges all six, and the two of you start again.
++ende
+Er nimmt die runde Schere und legt sie in die Schublade. Dann schließt er die Schublade ab. Den Schlüssel gibt er dir.
+= He takes the round-nosed scissors and puts them in the drawer. Then he locks the drawer. He gives you the key.
+bodkin: Lesen Sie vor. Zur Bildung. Ich bin dabei, das muss ich. Aber ich werde aus dem Fenster sehen.
+= Read it to him. For his education. I shall be there, I have to be. But I will be looking out of the window.
+
+@ereignis e_bereit wenn=verhoer:v_bodkin zu=besuch_aussen
+Pell steht noch genauso da wie vorhin. Nur den Stuhl hat er für dich vom Tisch gezogen, so weit seine Seite es erlaubt.
+= Pell is standing exactly as he was before. Only he has pulled the chair out from the table for you, as far as his side of it allows.
++personen bodkin=an_der_aufsicht
+
+@gespraech bodkin wenn=ereignis:e_schere,!ereignis:e_bereit
+Mr Bodkin prüft mit dem Daumen, ob die Schere scharf ist. Sie ist es nicht. Er schneidet eben gründlich.
+= Mr Bodkin tests the scissors with his thumb to see if they are sharp. They aren't. He makes up for it by being thorough.
++thema warum9
+# Warum schneiden Sie in Briefen?
+= Why do you cut letters?
+bodkin: Weil es sonst keiner tut.
+= Because otherwise nobody would.
+Das ist keine Antwort. Er merkt es selbst und sieht zum Fenster.
+= That is no answer. He notices it himself and looks towards the window.
++thema crane9
+# War ein Mr Crane hier?
+= Has a Mr Crane been here?
+bodkin: Gestern um sieben. Er wollte wissen, ob wir hier Briefe prüfen. Ich habe Ja gesagt. Er sagte: „Das ist sehr beruhigend.“
+= Yesterday at seven. He wished to know whether we check letters here. I said we did. He said: “That is very reassuring.”
++zeige rm_brief_zu
+Er hält dir die offene Hand hin. In der anderen wartet die Schere.
+= He holds out his open hand to you. In the other, the scissors are waiting.
++zeige rm_loch
+bodkin: Kein Kommentar zu Löchern.
+= No comment on holes.
++nichts
+bodkin: Regel zwölf.
+= Rule twelve.
+
+// ---------------------------------------------------------------- Der Brief
+
+@ereignis e_lesen wenn=ereignis:e_bereit
+# Der Brief
+= The letter
+Du holst das Blatt heraus. „Für Ambrose“ steht darauf. Den Namen hat er seit Jahren nur von Silas gehört.
+= You take out the sheet. “For Ambrose” is written on it. For years Silas has been the only one to call him that.
+Er streckt die Hand aus, bis zur Leiste. Dann zieht er sie zurück.
+= He stretches out his hand as far as the ridge. Then he draws it back.
+butler: Ich würde es falsch betonen. Ich kenne von ihm nur den einen Satz. Bitte. Könnte es mir jemand vorlesen?
+= I would put the stress in the wrong places. I know only the one sentence of his. Please. Could somebody read it to me?
++wahl
+# Wer liest?
+= Who reads?
+++option selbst gibt=g_mitleid_ravensmoor
+# Ich lese es Ihnen vor.
+= I will read it to you.
+Du faltest das Blatt auf. Deine Stimme ist nicht ganz sicher. Pell tut so, als hätte er es nicht gemerkt. Er ist ein sehr guter Butler.
+= You unfold the sheet. Your voice isn't quite steady. Pell pretends not to have noticed. He is a very good butler.
+++option bodkin gibt=g_rm_bodkin_liest
+# Mr Bodkin, würden Sie vorlesen? Diesmal alles.
+= Mr Bodkin, would you read it? All of it, this time.
+Mr Bodkin dreht sich vom Fenster um. Er setzt die Brille auf. Zweiundzwanzig Jahre lang hat er Briefe gelesen, und noch nie hat jemand dabei zugehört.
+= Mr Bodkin turns round from the window. He puts on his spectacles. For twenty-two years he has been reading letters, and nobody has ever listened.
+Er liest langsam und sehr deutlich, wie eine Vorschrift, an die er glaubt.
+= He reads slowly and very clearly, like a rule he believes in.
+
+@ereignis e_ganz wenn=wahl:e_lesen=selbst|wahl:e_lesen=bodkin gibt=blatt_ravensmoor_ganz
+# Das ganze Blatt
+= The whole sheet
+„Dreißig Jahre lang habe ich gesagt:“
+= “For thirty years I have said:”
+Pell nickt. Er weiß, was jetzt kommt. Er stellt sich ein wenig gerader hin.
+= Pell nods. He knows what comes next. He stands a little straighter.
+„Pell ist nicht mein Sohn.“
+= “Pell is not my son.”
+Niemand atmet. Auch der Ofen nicht.
+= Nobody breathes. Not even the stove.
+„Es war gelogen. Morgen gehört ihm alles.“
+= “It was a lie. Tomorrow everything is his.”
+In der Waschküche tropft ein Hemd. Man hört jeden einzelnen Tropfen.
+= A shirt is dripping in the laundry. You can hear every single drop.
+butler: Ist das ein Irrtum?
+= Is that a mistake?
+Lord Edmund hat es vorausgesehen. Er hat es sogar in sein Testament geschrieben.
+= Lord Edmund saw it coming. He even wrote it in his will.
+ich: Nein.
+= No.
+butler: Darf ich um einen Augenblick bitten?
+= Might I ask for a moment?
+Er beugt sich vor und streicht die Tischdecke glatt. Von der Mitte nach außen, mit der flachen Hand, so wie man es richtig macht. Einmal. Zweimal. Es gibt gar keine Tischdecke.
+= He leans forward and smooths the tablecloth. From the middle outwards, with the flat of his hand, the way it is properly done. Once. Twice. There is no tablecloth.
+Mr Bodkin sieht aus dem Fenster. Es liegt so hoch, dass man nur Nebel sieht. Er sieht trotzdem sehr genau hin.
+= Mr Bodkin is looking out of the window. It is so high up that there is nothing to see but fog. He is looking very closely all the same.
+@fakt blatt_ravensmoor_ganz schrift bleibt
+# Das ganze Blatt
+= The whole sheet
+Lord Edmunds zweiter Brief, ohne einen einzigen Schnitt. Pell hat ihn gehört.
+= Lord Edmund's second letter, without a single cut. Pell has heard it.
+- Dreißig Jahre lang habe ich gesagt:
+= For thirty years I have said:
+- Pell ist nicht mein Sohn.
+= Pell is not my son.
+- Es war gelogen. Morgen gehört ihm alles.
+= It was a lie. Tomorrow everything is his.
+
+@gespraech butler wenn=ereignis:e_ganz
+Pell hat sich gesetzt. Du hast ihn noch nie sitzen sehen, ohne dass er vorher gefragt hat.
+= Pell has sat down. You have never seen him sit without asking first.
+butler: Und auf der Rückseite? Ich lese immer beide Seiten.
+= And on the back? I always read both sides.
++thema rueckseite gibt=rm_ps
+# Die Rückseite vorlesen
+= Read out the back
+„Falls ich es wieder nicht sage: Das Testament steckt im Keller hinter dem Pflaumenmus. Komm um halb sieben zum Frühstück. Zwei Tassen. Ich kann jetzt Eier. E.“
+= “In case I fail to say it again: the will is in the cellar behind the plum jam. Come to breakfast at half past six. Two cups. I can do eggs now. E.”
+butler: Er hat mir am Mittwoch gesagt: morgen zwei Tassen. Ich habe es in den Plan geschrieben. Ich dachte, er erwartet jemanden.
+= On Wednesday he told me: two cups tomorrow. I put it in the schedule. I thought he was expecting somebody.
+ich: Ja. Sie.
+= Yes. You.
+Es dauert einen Augenblick. Dann legt er die Hand vor den Mund, die linke, die blaue.
+= It takes a moment. Then he puts his hand to his mouth, the left one, the blue one.
++thema morgen wenn=thema:butler_rueckseite
+# Er wollte es am nächsten Tag allen sagen.
+= He was going to tell everyone the next day.
+ich: Beim Dinner sagte er zu mir: „Morgen möchte ich Ihnen jemanden vorstellen. Sie kennen ihn schon. Und keiner weiß, wer er ist.“
+= At dinner he said to me: “Tomorrow I should like to introduce you to somebody. You know him already. And nobody knows who he is.”
+butler: Dann hätte ich nur bis zum Morgen warten müssen.
+= Then I need only have waited until morning.
+Du könntest jetzt etwas Freundliches sagen. Es wäre leicht. Es müsste nur etwas fehlen.
+= You could say something kind now. It would be easy. You would only have to leave something out.
+ich: Ja.
+= Yes.
+butler: Danke. Alle anderen werden Nein sagen.
+= Thank you. Everyone else will say no.
++thema neun wenn=rm_zweimal,thema:butler_rueckseite
+# Lady Constance lässt Ihnen etwas ausrichten. Es waren neun.
+= Lady Constance has a message for you. It was nine.
+butler: Neun?
+= Nine?
+ich: So oft hat er gelacht. Sie haben einmal nicht gehört. Da ging es um Sie.
+= The number of times he laughed. There was one you didn't hear. It was about you.
+Er zählt an den Fingern nach. Beim neunten hält er inne und behält ihn in der Hand.
+= He counts on his fingers. At the ninth he stops and keeps hold of it.
++thema hobbs wenn=thema:butler_rueckseite
+# Mrs Hobbs sagt, sie weiß jetzt, warum.
+= Mrs Hobbs says she knows why now.
+butler: Warum was?
+= Why what?
+ich: Warum er sie gefragt hat, wie man Eier kocht. Für zwei.
+= Why he asked her how to boil eggs. For two.
+butler: Er kam herunter? In die Küche? Selbst?
+= He came down? To the kitchen? Himself?
+Man merkt, dass ihn das beinahe noch mehr umwirft als der Brief.
+= You can tell that this bowls him over almost more than the letter.
++thema wer wenn=thema:butler_rueckseite
+# Wissen Sie, wer den Brief zerschnitten hat?
+= Do you know who cut up the letter?
+butler: Mr Crane war am Nachmittag mit den Briefen allein. Ich habe ihm Tee gebracht. Er sagte: „Ich räume nur auf.“ Ich war dankbar.
+= Mr Crane was alone with the letters that afternoon. I brought him tea. He said: “I am only tidying up.” I was grateful.
+Er sieht auf seine Hände.
+= He looks at his hands.
+butler: Er hat Papier geschnitten. Das andere war ich. Bitte schreiben Sie es so auf. In dieser Reihenfolge, aber beides.
+= He cut paper. The other thing was me. Please write it down like that. In that order, but both.
++thema wort wenn=g_rm_pell_versprochen,thema:butler_rueckseite
+# Ich habe mein Wort gehalten. Aber alle wissen es jetzt.
+= I kept my word. But everyone knows now.
+butler: Von wem?
+= Who told them?
+ich: Von ihm. Es stand im Testament. „Meinem Sohn.“ Lady Constance hat es laut vorgelesen, bis unters Dach.
+= He did. It was in the will. “My son.” Lady Constance read it out so loudly that it reached the roof.
+butler: Vor Mrs Hobbs?
+= In front of Mrs Hobbs?
+ich: Vor allen.
+= In front of everyone.
+Er richtet seinen Kragen, als kämen sie gleich herein.
+= He straightens his collar as if they were about to walk in.
++thema ohren wenn=g_rm_pell_offen,thema:butler_rueckseite
+# Julian sagt, Sie haben seine Ohren.
+= Julian says you have his ears.
+Pell fasst sich ans Ohr, ganz vorsichtig, wie an etwas Geliehenes.
+= Pell touches his ear, very carefully, like something on loan.
+butler: Ich habe sie immer für unpraktisch gehalten. Ich werde das noch einmal überdenken.
+= I always considered them impractical. I shall have to reconsider.
++thema mitgenommen wenn=thema:butler_rueckseite
+# Sie wollten mir noch etwas sagen.
+= There was something else you wanted to tell me.
+butler: Ich habe am Mittwoch beim Abräumen etwas eingesteckt, das mir nicht gehört. Es lag unter der Serviette Seiner Lordschaft.
+= On Wednesday, when I was clearing the table, I pocketed something that isn't mine. It was under His Lordship's napkin.
+butler: Mr Crane hatte den ganzen Abend Gesichter ausgeschnitten, zum Zeitvertreib. Dieses war besonders gut getroffen. Ich besitze sonst kein Bild von ihm, auf dem er alt ist.
+= Mr Crane had been cutting out faces all evening, to pass the time. This one was a particularly good likeness. I have no other picture of him in which he is old.
+butler: Es liegt jetzt in der Kleiderkammer, in Schachtel dreiundzwanzig. Es stört mich, dass es niemand eingetragen hat.
+= It is in the storeroom now, in box twenty-three. It bothers me that nobody has entered it.
++zeige rm_testament
+butler: Ein Haus. Ich wüsste gar nicht, wo ich zuerst anfangen sollte, nicht zu putzen.
+= A house. I wouldn't know where to begin not polishing it.
++zeige blatt_ravensmoor_halb
+Er nimmt den Streifen aus deinem Dienstbuch und legt ihn auf den Brief, genau über die mittlere Zeile. Er deckt sie vollkommen zu.
+= He takes the strip from your logbook and lays it on the letter, exactly over the middle line. It covers it completely.
+butler: Derselbe Satz. Er braucht nur Nachbarn.
+= The same sentence. It only needs neighbours.
++zeige riss_ravensmoor
+butler: Das ist er. Sehen Sie das Kinn? So hielt er es, wenn er jemanden loben wollte und es dann doch nicht tat.
+= That's him. Do you see the chin? He held it like that when he wanted to praise somebody and then didn't.
+butler: Nehmen Sie es mit, wenn es etwas nützt. Ich habe jetzt den Brief.
+= Take it with you if it is any use. I have the letter now.
++nichts
+butler: Verzeihung. Ich habe gerade etwas nachgelesen. Im Kopf.
+= Forgive me. I was just rereading something. In my head.
+@fakt rm_ps schrift bleibt
+# Die Rückseite
+= The back of the sheet
+Fast hätte sie niemand gelesen.
+= It very nearly went unread.
+- Das Testament steckt im Keller hinter dem Pflaumenmus.
+= The will is in the cellar behind the plum jam.
+- Komm um halb sieben zum Frühstück. Zwei Tassen.
+= Come to breakfast at half past six. Two cups.
+- Ich kann jetzt Eier. E.
+= I can do eggs now. E.
+
+@ereignis e_vetter9 wenn=thema:butler_mitgenommen
+# Jemand geht hinein
+= Somebody goes in
+Die Tür zum Besuchszimmer öffnet sich einen Spalt. Zuerst kommt ein Korb herein. Dann, lange nichts. Dann Julian.
+= The door of the visiting room opens a crack. First a basket comes in. Then nothing, for a long time. Then Julian.
+neffe: Ich hab Eier gemacht. Eins davon ist gut. Ich dachte, wir suchen es zusammen.
+= I've made eggs. One of them is good. I thought we could look for it together.
+Pell sieht auf Julians Schuhe. Er sieht die Socke. Er steht auf, geht um den Tisch herum, über jede Leiste und jede Regel hinweg, und kniet sich hin.
+= Pell looks at Julian's shoes. He sees the sock. He gets up, walks round the table, past every ridge and every rule, and kneels down.
+butler: Man nimmt weniger Schuhcreme, Mr Julian. Und erst zum Schluss die Schleife.
+= One uses less polish, Mr Julian. And leaves the bow until last.
+Mr Bodkin räuspert sich. Dann findet er etwas sehr Interessantes an der Decke.
+= Mr Bodkin clears his throat. Then he finds something very interesting on the ceiling.
++personen neffe=besuch_innen butler=20.5/12.5
+
+@gespraech neffe wenn=ereignis:e_vetter9
+neffe: Es war das siebte. Das gute Ei. Wir haben es geteilt.
+= It was the seventh. The good egg. We shared it.
++nichts
+neffe: Nächsten Freitag mache ich zwölf.
+= Next Friday I'll do twelve.
+
+// ---------------------------------------------------------------- Kleiderkammer
+
+@stelle kammertuer ort=tuer_kammer wenn=thema:butler_mitgenommen
+# Die Tür zur Kleiderkammer
+= The storeroom door
+Ein Schild hängt daran: „Schlüssel beim Oberaufseher.“ Darunter steht in kleinerer Schrift: „Der Schlüssel liegt seit Dienstag in der Kammer. Bodkin.“
+= There is a sign on it: “Key with the head warder.” Below that, in smaller writing: “The key has been inside the storeroom since Tuesday. Bodkin.”
++griff oeffnen braucht=m_draht raetsel=r_kammer gibt=m_kammer
+# Das Schloss öffnen
+= Open the lock
+! Mit bloßen Fingern geht es nicht. Du bräuchtest jemanden, der sich mit Schlössern auskennt. In einem Gefängnis sollte sich so jemand finden.
+= It can't be done with bare fingers. You need somebody who knows about locks. In a prison there ought to be somebody like that.
+Mr Bodkin steht hinter dir. Er studiert Band eins, Türen, und zwar verkehrt herum. „Ich habe nichts gesehen“, sagt er. „Das trage ich ein.“
+= Mr Bodkin is standing behind you. He is studying volume one, doors, and he is holding it upside down. “I didn't see a thing,” he says. “I shall enter that.”
+@raetsel r_kammer art=handgriff
+# Vom Hörensagen
+= By hearsay
+Heb immer nur den Stift, der klemmt.
+= Only ever lift the pin that sticks.
+$ handgriff: "dietrich"
+$ stifte: 5
+$ schloss: "eisen"
+? Drück langsam und lass los, sobald es klickt.
+= Push slowly and let go as soon as it clicks.
+
+@stelle regal23 ort=regal_b wenn=m_kammer
+# Schachtel dreiundzwanzig
+= Box twenty-three
+Das Regal ist grau vor Staub. Nur eine Schachtel ist sauber. Sie hat sich offenbar geschämt.
+= The shelf is grey with dust. Only one box is clean. It must have been embarrassed.
+Auf dem Zettel steht: „Eine Uhr. Ein Medaillon. Ein Taschentuch, gebügelt. Schwarzes Papier, wertlos.“
+= The label says: “One watch. One locket. One handkerchief, ironed. Black paper, worthless.”
++griff papier raetsel=r_riss gibt=riss_ravensmoor
+# Das wertlose Papier ansehen
+= Look at the worthless paper
+Du hältst Lord Edmund gegen das Licht. Er sieht zur Seite, wie jemand, der gleich etwas sagen will.
+= You hold Lord Edmund up to the light. He is looking to one side, like somebody who is just about to speak.
+@raetsel r_riss art=handgriff
+# Schwarzes Papier, wertlos
+= Black paper, worthless
+Sieh dir die Vorderseite und die Rückseite genau an.
+= Take a close look at the front and the back.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ licht: "dunkel"
++ding was=taschentuch x=20 y=74 gross=1.2 dreh=-10
++ding was=uhr x=84 y=76 gross=0.8 dreh=14
++fund profil was=schattenriss x=48 y=36 gross=2.0 dreh=-3 sicht=offen
+# Ein Gesicht
+= A face
+Die Nase, die Brauen, das vorsichtige Kinn. Es ist Lord Edmund. Auf dem Papier wirkt er freundlicher als in seinen Briefen.
+= The nose, the eyebrows, the cautious chin. It is Lord Edmund. On paper he looks kinder than in his letters.
++fund kinn was=kratzer x=56 y=52 gross=0.6 sicht=lupe
+# Ein winziger Hopser
+= A tiny hop
+Unter dem Kinn hüpft der Schnitt. Diese Scharte kennst du. Sie gehört zu einem Hosenknopf und einer Schere.
+= Under the chin the cut hops. You know that nick. It belongs to a trouser button and a pair of scissors.
++fund rueckseite was=zettel x=78 y=34 gross=1.0 dreh=6 sicht=lampe
+# Auf der Rückseite klebt etwas
+= Something is pasted on the back
+Ein Streifen Papier, fünf Wörter in schwarzer Tinte: „we leave out is no“. Was wir weglassen, ist kein. Dann hört es auf.
+= A strip of paper, five words in black ink: “we leave out is no”. No what? There it stops.
+? Die Rückseite scheint durch, wenn du die Lampe darauf hältst.
+= The back shows through if you hold the lamp to it.
+! Wieder ein Satz ohne Anfang und ohne Ende. Langsam erkennst du die Handschrift.
+= Another sentence with no beginning and no end. You are starting to recognise the style.
+@fakt riss_ravensmoor ding bleibt
+# Lord Edmund in schwarzem Papier
+= Lord Edmund in black paper
+Von Mr Crane geschnitten. Am Kinn sitzt die Scharte seiner Schere. Hinten klebt ein Streifen Papier mit fünf Wörtern.
+= Cut by Mr Crane. At the chin is the nick of his scissors. Pasted on the back is a strip of paper with five words.
+- … we leave out is no …
+= … we leave out is no …
+
+@schluss riss_ravensmoor,rm_scharte gibt=rm_vorher
+Das Papier lag schon beim Dinner unter der Serviette. Da lebte Lord Edmund noch. Eine Quittung schreibt man, wenn etwas geliefert ist. Diese hier war vorher fertig.
+= The paper was already under the napkin at dinner. Lord Edmund was still alive then. One writes a receipt when something has been delivered. This one was finished beforehand.
+@fakt rm_vorher gedanke bleibt
+# Eine Quittung im Voraus
+= A receipt in advance
+Mr Crane schnitt Lord Edmunds Gesicht aus und klebte den Streifen dahinter, noch bevor etwas geschehen war. Er wusste, dass jemand gehen würde. Er wusste nur nicht, wer und wie.
+= Mr Crane cut out Lord Edmund's face and pasted the strip behind it before anything had happened. He knew that somebody would be leaving. He just didn't know who, or how.
+@schluss rm_vertrag,rm_crane_jahr gibt=rm_firma
+Dieselbe schöne Schrift wie auf der Jahresrechnung. Mr Crane hat den Vertrag geschrieben und zerschnitten. Aber einen Vertrag schließt man nicht mit sich allein.
+= The same beautiful handwriting as on the yearly bill. Mr Crane wrote the contract and cut it up. But one doesn't make a contract with oneself.
+@fakt rm_firma gedanke bleibt
+# Ein Vertrag mit wem?
+= A contract with whom?
+Mr Crane hat in dieser Woche etwas gegründet. Der Vertrag wurde in Wellen zerschnitten. Du hast eins von mehreren Stücken.
+= This week Mr Crane founded something. The contract was cut up in waves. You have one of several pieces.
+
+// ---------------------------------------------------------------- Die Schachtel
+
+@ereignis e_schachtel wenn=rm_vertrag,rm_vorher
+# Zu schade
+= Too good to lose
+Mr Bodkin stellt die Hutschachtel auf das Pult. Er hat den Deckel abgenommen. Zum ersten Mal seit zweiundzwanzig Jahren, bei Tag und vor Leuten.
+= Mr Bodkin puts the hatbox on the counter. He has taken off the lid. For the first time in twenty-two years, by daylight and in front of people.
+bodkin: Zweihundertsechs Sätze. Ich habe nachgezählt. Was macht man mit so etwas? Dafür habe ich keinen Band.
+= Two hundred and six sentences. I have counted. What does one do with such things? I have no volume for that.
+Du denkst an Mr Crane, der nie etwas fortwirft. Bei ihm heißt es abgelegt. Bei Mr Bodkin heißt es zu schade. Von außen sehen beide Schachteln gleich aus.
+= You think of Mr Crane, who never throws anything away. He calls it filed. Mr Bodkin calls it too good to lose. From the outside, the two boxes look the same.
++wahl
+# Was rätst du ihm?
+= What do you advise?
+++option zustellen gibt=g_rm_schnipsel_zugestellt
+# Bringen Sie jeden Satz dorthin, wo er hingehört.
+= Take every sentence to where it belongs.
+bodkin: Einzeln? Manche sind längst fort. Einer ist jetzt in Kanada.
+= One by one? Some left long ago. One is in Canada now.
+ich: Dann brauchen Sie Briefmarken.
+= Then you will need stamps.
+Er schreibt es auf. „Zweihundertsechs Briefmarken.“ Er sieht aus wie jemand, der zum ersten Mal ein Hobby hat.
+= He writes it down. “Two hundred and six stamps.” He looks like somebody who has a hobby for the first time.
+++option ofen gibt=g_rm_schnipsel_ofen
+# In den Ofen damit. Fragen Sie die Leute, was in den nächsten Briefen steht.
+= Into the stove with them. Ask people what is in the next letters.
+Er hebt eine Handvoll Streifen hoch. Er liest jeden noch einmal, bevor er ihn hineinlegt. Es dauert lange. Es wird sehr warm.
+= He lifts out a handful of strips. He reads each one again before he puts it in. It takes a long time. It gets very warm.
+bodkin: Und ab heute bleibt alles drin. Auch die Kuh.
+= And from today everything stays in. Even the cow.
+++option vorlesen gibt=g_rm_schnipsel_vorgelesen
+# Lesen Sie sie vor. Heute Abend, im Gang, für alle.
+= Read them out. Tonight, in the corridor, for everyone.
+bodkin: Alle zweihundertsechs? Laut?
+= All two hundred and six? Out loud?
+ich: Vorlesen ist erwünscht. Es dient der Bildung. Jeder wird seinen Satz erkennen.
+= Reading aloud is encouraged. It serves education. Everyone will recognise their own sentence.
+Er übt schon, ganz leise. Bei der Kuh versagt ihm die Stimme.
+= He is already practising, very quietly. At the cow his voice fails him.
++personen bodkin=am_pult konstabler=im_gang_rechts
+
+@gespraech konstabler wenn=ereignis:e_schachtel
+konstabler: Mr Bodkin hat mir das Du angeboten. Dann hat er es zurückgenommen. Aber freundlich.
+= Mr Bodkin said I could call him Horace. Then he took it back. But kindly.
++nichts
+konstabler: Kommt das in den Bericht? Bitte sagen Sie Ja.
+= Does that go in the report? Please say yes.
+
+@gespraech bodkin wenn=ereignis:e_schachtel
+bodkin: Heute ist Freitag. Es ist ein ungewöhnlich langer Freitag.
+= Today is Friday. It is an unusually long Friday.
++thema silas
+# Darf Silas zu Pell?
+= May Silas see Pell?
+bodkin: Regel sieben sagt Sonntag. Aber dieser Herr hat gar nichts gesagt. Wer nichts sagt, macht keinen Besuch. Er sitzt nur.
+= Rule seven says Sunday. But this gentleman hasn't said anything. Somebody who says nothing isn't visiting. He is merely sitting.
++zeige rm_brief_zu
+bodkin: Den behält er. Ungeschnitten. Ich habe es eingetragen.
+= He is keeping it. Uncut. I have entered it.
++nichts
+bodkin: Dafür muss ich erst einen neuen Band anlegen. Band zwölf. Ausnahmen.
+= I shall have to start a new volume for that. Volume twelve. Exceptions.
+
+@bericht wenn=ereignis:e_schachtel
+# Dein Dienstbuch, neunter Eintrag
+= Your logbook, ninth entry
+Dreißig Jahre lang hat Lord Edmund {gelogen}, und in seinem letzten Brief nahm er es zurück.
+= For thirty years Lord Edmund {gelogen}, and in his last letter he took it back.
+Pell bekam davon nur {teil}. Den Rest hat Mr Crane abgelegt.
+= Of that letter Pell was given only {teil}. The rest was filed by Mr Crane.
+Der Schattenriss lag schon beim Dinner da, also {wann}.
+= The silhouette was already there at dinner, that is, {wann}.
+Hinten klebt ein Stück von {was}, in Wellen geschnitten.
+= On the back is a piece of {was}, cut in waves.
+Wer es lesen will, braucht {alle}.
+= Anyone who wants to read it needs {alle}.
+? Er hat in seinem Brief selbst gesagt, was es war.
+= He said in his letter what it was himself.
+? Mr Nib hat dir erklärt, wozu die Wellen gut sind.
+= Mr Nib explained to you what the waves are for.
++liste verben gelogen=2
+- etwas vergessen, das wichtig war
+= forgot something important
+- etwas behauptet, das nicht stimmte
+= claimed something that wasn't true
+- etwas gesucht, das es nicht gab
+= looked for something that didn't exist
++liste teile teil=1 alle=3
+- die mittlere Zeile
+= the middle line
+- eine gute Brille
+= a good pair of spectacles
+- alle Stücke
+= all the pieces
++liste zeiten wann=1
+- vor der Tat
+= before the deed
+- nach der Tat
+= after the deed
++liste sachen was=2
+- einem Fahrplan
+= a timetable
+- einem Vertrag
+= a contract
+- einem Kochbuch
+= a cookery book
+
+// ---------------------------------------------------------------- Vor dem Tor
+
+@ereignis e_hinaus wenn=bericht zu=am_tor
+# Kurz vor elf
+= Just before eleven
+Der Nebel hebt sich. Im Hof sitzen zwei Männer auf einer Bank, mit einer Rose dazwischen. Sie sagen kein Wort. Es sieht nach einem sehr guten Gespräch aus.
+= The fog is lifting. In the yard two men are sitting on a bench with a rose between them. They aren't saying a word. It looks like a very good conversation.
+Die Bank vor dem Tor ist noch besetzt. Von der Straße her hört man Hufe.
+= The bench outside the gate is still occupied. From the road comes the sound of hooves.
++personen gaertner=18.5/20.5 butler=an_der_hofbank zofe=an_der_torbank neffe=an_der_wartebank
+
+@gespraech zofe wenn=ereignis:e_hinaus
+Tilly ist aufgestanden. Sie hält dir den Schlüsselbund hin, mit beiden Händen.
+= Tilly has stood up. She holds the keys out to you with both hands.
+zofe: Geben Sie sie ihm bitte. Sagen Sie, der kleine klemmt immer noch. Er weiß dann schon.
+= Please give them to him. Tell him the small one still sticks. He'll know what I mean.
++thema selbst
+# Warum geben Sie sie ihm nicht selbst?
+= Why don't you give them to him yourself?
+zofe: Er ist der Einzige, der je gesagt hat, dass ich etwas kann. Ich habe gesehen, wie Mr Crane geschnitten hat. Und dann habe ich Blumen in eine Vase gestellt.
+= He's the only one who ever told me I was good at something. I saw Mr Crane cutting. And then I put some flowers in a vase.
++thema gesagt wenn=thema:zofe_selbst
+# Warum haben Sie an dem Abend nichts gesagt?
+= Why didn't you say anything that evening?
+zofe: Es hat mich keiner gefragt.
+= Nobody asked me.
+Sie hört, wie es klingt. Sie sagt es gleich noch einmal, leiser, als wollte sie prüfen, ob es beim zweiten Mal besser wird.
+= She hears how it sounds. She says it again straight away, more quietly, as if to see whether it gets better the second time.
++thema crane9
+# Gehen Sie zu Mr Crane?
+= Are you going to Mr Crane?
+zofe: Er sagt, er braucht jemanden, der hinsieht und den Mund hält. Bisher war das immer ein Fehler. Jetzt soll es ein Beruf sein.
+= He says he needs somebody who watches and holds their tongue. So far that has always been a fault. Now it's supposed to be a profession.
++thema handel wenn=g_rm_crane_handel
+# Was hat Mr Crane über mich gesagt?
+= What did Mr Crane say about me?
+zofe: Dass man mit Ihnen reden kann. Er hat gesagt, im Keller waren Sie sich einig.
+= That you can be reasoned with. He said the two of you came to an agreement in the cellar.
+Es stimmt. Du hättest nie gedacht, dass ein Lob so kalt sein kann.
+= It is true. You would never have thought that praise could be so cold.
++thema offen9 wenn=g_rm_crane_offen
+# Was hat Mr Crane über mich gesagt?
+= What did Mr Crane say about me?
+zofe: Dass Sie zu viel fragen. Er hat Ihren Namen in ein kleines Buch geschrieben. Und dann unterstrichen.
+= That you ask too many questions. He wrote your name in a little book. And then he underlined it.
++thema bleiben wenn=thema:zofe_crane9
+# Sie hätten auch für mich arbeiten können.
+= You could have worked for me instead.
+Sie sieht dich an, richtig, zum ersten Mal an diesem Morgen. Ihre Augen sind sehr hell.
+= She looks at you, properly, for the first time this morning. Her eyes are very bright.
+zofe: Sie haben mich nicht gefragt.
+= You didn't ask me.
+Es ist kein Vorwurf. Es ist nur wahr. Das ist das Schlimme daran.
+= It isn't a reproach. It is merely true. That is the bad thing about it.
++thema fahrt wenn=thema:zofe_bleiben|thema:zofe_gesagt gibt=m_abfahrt
+# Dann gute Reise, Miss Wren.
+= Then have a good journey, Miss Wren.
+zofe: Achten Sie auf Ihre rechte Tasche. Der Knopf ist lose.
+= Mind your right pocket. The button is loose.
+Du siehst hinunter. Er hängt an einem einzigen Faden. Niemand sonst hätte es bemerkt.
+= You look down. It is hanging by a single thread. Nobody else would have noticed.
++zeige rm_foto
+zofe: Behalten Sie es. Dann wissen Sie wenigstens, wie ich aussehe.
+= You keep it. Then at least you'll know what I look like.
++zeige riss_ravensmoor
+zofe: Von mir hat er auch eins gemacht. Er hat gesagt, ich hätte eine ruhige Linie.
+= He made one of me as well. He said I had a steady line.
++nichts
+zofe: Ist das eine Frage?
+= Is that a question?
+
+@ereignis e_abfahrt wenn=m_abfahrt gibt=buch_vale
+# Elf Uhr
+= Eleven o'clock
+Die Kutsche hält. Tilly steigt ein, den Koffer auf den Knien. Am Fenster hält sie so still, dass sie aussieht wie ein Bild von sich selbst.
+= The coach stops. Tilly gets in, her suitcase on her knees. At the window she sits so still that she looks like a picture of herself.
+Du hebst die Hand. Sie hebt ihre auch. Dann nimmt die Straße sie mit.
+= You raise your hand. She raises hers too. Then the road takes her away.
+Du hättest sie fragen können. Es waren zwei Tage Zeit dafür. Du schreibst es ins Dienstbuch, weil man auch das nicht weglassen darf.
+= You could have asked her. There were two whole days to do it in. You write it in the logbook, because one mustn't leave that out either.
+@fakt buch_vale schrift bleibt
+# Vales Dienstbuch
+= Vale's logbook
+Die letzten zwei Seiten. Auf der einen steht ein Plan, auf der anderen fast nichts.
+= The last two pages. On one of them is a plan, on the other almost nothing.
+- Zimmer mieten. Zwei Schreibtische. Einer bleibt frei, falls ich rechtzeitig frage.
+= Rent rooms. Two desks. One stays empty, in case I ask in time.
+- Erste Regel des Hauses: Wir lesen beide Seiten.
+= First rule of the house: we read both sides.
+- Der Fall ist gelöst. Etwas fehlt.
+= The case is solved. Something is missing.
+
+@abspann
+Drei Wochen später hängt in einer Seitenstraße ein neues Messingschild. „Vale. Detektei.“ Es ist sehr gerade aufgehängt. Ein Mann in Zelle dreiundzwanzig hat aufgeschrieben, wie man das macht.
+= Three weeks later a new brass plate hangs in a side street. “Vale. Detective Agency.” It has been hung very straight. A man in cell twenty-three wrote down how it is done.
+Drinnen stehen zwei Schreibtische. An einem sitzt niemand.
+= Inside there are two desks. Nobody sits at one of them.
+Im Schrank liegt eine Mappe mit rotem Siegel. Darin stecken ein Brief, ein Foto und ein Stück schwarzes Papier mit einem vorsichtigen Kinn.
+= In the cabinet lies a folder with a red seal. It contains a letter, a photograph and a piece of black paper with a cautious chin.
+„We leave out is no.“ Kein was? Du hast alle Zeit der Welt, darüber nachzudenken. Jemand anderes wird es auch müssen.
+= “We leave out is no.” No what? You have all the time in the world to think about it. Somebody else will have to as well.
+
+// ---------------------------------------------------------------- Möbel
+
+@ding tuer_gitter zu=m_koffer_ok
+Die Gittertür schwingt auf. Kein Quietschen. Jemand hat sie heute Nacht geölt.
+= The barred gate swings open. Not a squeak. Somebody oiled it last night.
+! Verschlossen. Dahinter liegt ein langer Gang. Eine Katze sitzt auf der anderen Seite und sieht dich an, als hättest du einen Termin verpasst.
+= Locked. Behind it lies a long corridor. A cat is sitting on the other side, looking at you as if you had missed an appointment.
+@ding tuer_kammer zu=m_kammer
+Dahinter riecht es nach Mottenkugeln und nach letzten freien Tagen.
+= Inside, it smells of mothballs and last days of freedom.
+! Abgeschlossen.
+= Locked.
+@ding schluesselbrett
+Vierundzwanzig Schlüssel, nach Größe. Unter jedem klebt ein neuer kleiner Zettel in sehr sauberer Schrift. Beim letzten steht: „Bitte nicht am Bart anfassen.“
+= Twenty-four keys in order of size. Beneath each is a small new label in very neat handwriting. The last one says: “Please do not hold by the bit.”
+@ding pfortenuhr
+Im Uhrenkasten liegt eine Katze und schläft auf dem Pendel. Darum geht die Uhr hier etwas langsamer. Es beschwert sich keiner.
+= Inside the clock case a cat is asleep on the pendulum. That is why the time goes a little slower here. Nobody complains.
+@ding amtsofen
+Im Ofen brennt nichts. Auf der Klappe steht: „Kein Papier!“ Zweimal unterstrichen.
+= There is no fire in the stove. On the door it says: “No paper!” Underlined twice.
+@ding kleiderstange wenn=m_kammer
+Zwei Dutzend Mäntel, die auf ihre Leute warten. Einer hat eine neue Naht. Der Faden ist noch ganz weiß.
+= Two dozen coats, waiting for their people. One has a new seam. The thread is still quite white.
+@ding wartebank
+In das Holz ist etwas geritzt: „Hier saß Ada. Drei Sonntage.“ Darunter ein Datum aus dem Sommer.
+= Something is carved into the wood: “Ada sat here. Three Sundays.” Below it is a date from the summer.

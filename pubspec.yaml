@@ -123,6 +123,15 @@ flutter:
     - content/karten/
     - assets/recht/
     - content/tagesfall/
+    - content/geschichte/
+    - content/ermittlung/
+    - content/ermittlung/geschichte/
+    - content/ermittlung/gewoelbe/
+    - content/ermittlung/orte/detektei/
+    - content/ermittlung/orte/gefaengnis/
+    - content/ermittlung/ravensmoor/
+    - content/ermittlung/schlosskeller/
+    - content/ermittlung/siegel/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/

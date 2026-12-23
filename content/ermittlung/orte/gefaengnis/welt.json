@@ -1,0 +1,10 @@
+{
+ "format": "welt/1",
+ "akte": "gefaengnis",
+ "hinweis": "Kleines Gefängnis am Rand der Stadt.",
+ "aussen": [
+  "vorplatz",
+  "hof"
+ ],
+ "kulisse": "moor"
+}

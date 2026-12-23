@@ -206,7 +206,7 @@ class _Auslauf extends StatelessWidget {
                 child: kind,
               ),
             ),
-            layoutBuilder: (jetzt, frueher) => Stack(fit: StackFit.expand, children: [...frueher, ?jetzt]),
+            layoutBuilder: (jetzt, frueher) => Stack(fit: StackFit.expand, children: [...mVorher(jetzt, frueher), ?jetzt]),
             child: child,
           ),
         ),
@@ -255,16 +255,14 @@ class Buesten extends StatelessWidget {
           child: verdeckt.contains(look) ? ColorFiltered(colorFilter: schatten, child: person) : person,
         );
       }
+
       // Allein steht die Figur am Handy rechts von der Mitte: Links beginnt der Titel.
       final vorn = Stack(clipBehavior: Clip.none, children: [bueste(looks.first, gross, hinten.isEmpty ? w * 0.56 : w * 0.5)]);
       final dahinter = hinten.isEmpty
           ? null
           : ColorFiltered(
               colorFilter: ColorFilter.mode(MFarben.von(context).grund.withValues(alpha: 0.5), BlendMode.srcATop),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [bueste(hinten.first, klein, w * 0.17), if (hinten.length > 1) bueste(hinten[1], klein, w * 0.83)],
-              ),
+              child: Stack(clipBehavior: Clip.none, children: [bueste(hinten.first, klein, w * 0.17), if (hinten.length > 1) bueste(hinten[1], klein, w * 0.83)]),
             );
       if (!tiefe) return Stack(fit: StackFit.expand, clipBehavior: Clip.none, children: [?dahinter, vorn]);
       return TiefenBuehne(

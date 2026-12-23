@@ -255,17 +255,25 @@ class LDe extends L {
   String get name_prompt_text => 'Er steht ab sofort auf Ihrer Dienstmarke.';
 
   @override
-  String get name_prompt_hint => 'Name';
+  String get name_prompt_hint => 'Dein Name';
 
   @override
-  String get name_prompt_title_du => 'Wie heißt du, Detektiv?';
+  String get name_prompt_title_du => 'Wer ermittelt?';
 
   @override
   String get name_prompt_text_du =>
-      'Dein Name steht ab sofort auf deiner Dienstmarke.';
+      'Such dir ein Gesicht aus. Hut, Mantel und alles andere änderst du später im Profil.';
 
   @override
-  String get name_prompt_confirm => 'Dienstmarke ausstellen';
+  String get name_prompt_confirm => 'Los geht’s';
+
+  @override
+  String get name_prompt_marke => 'Deine erste Nacht';
+
+  @override
+  String name_prompt_gesicht(int nummer) {
+    return 'Gesicht $nummer';
+  }
 
   @override
   String get name_edit => 'Name ändern';
@@ -7113,4 +7121,357 @@ class LDe extends L {
 
   @override
   String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
+
+  @override
+  String get ermittlung_weiter => 'Weiter';
+
+  @override
+  String get ermittlung_schliessen => 'Schließen';
+
+  @override
+  String get ermittlung_neu_notiert => 'Neu im Notizbuch';
+
+  @override
+  String get ermittlung_zeigen => 'Etwas zeigen';
+
+  @override
+  String get ermittlung_sprechen => 'Ansprechen';
+
+  @override
+  String get ermittlung_ding_oeffnen => 'Öffnen';
+
+  @override
+  String get ermittlung_ding_schliessen => 'Schließen';
+
+  @override
+  String get ermittlung_ding_nachsehen => 'Nachsehen';
+
+  @override
+  String get ermittlung_ding_aufraeumen => 'Aufräumen';
+
+  @override
+  String get ermittlung_ding_licht_aus => 'Licht aus';
+
+  @override
+  String get ermittlung_ding_licht_an => 'Licht an';
+
+  @override
+  String get ermittlung_ding_probieren => 'Rütteln';
+
+  @override
+  String get ermittlung_verhoer => 'Zur Rede stellen';
+
+  @override
+  String ermittlung_runde(int runde, int gesamt) {
+    return 'Runde $runde von $gesamt';
+  }
+
+  @override
+  String ermittlung_geduld(int rest, int gesamt) {
+    return 'Geduld: $rest von $gesamt';
+  }
+
+  @override
+  String get ermittlung_verhoer_anleitung =>
+      'Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.';
+
+  @override
+  String get ermittlung_hilfe => 'Hilfe';
+
+  @override
+  String get ermittlung_mehr_hilfe => 'Noch eine Hilfe';
+
+  @override
+  String get ermittlung_nachhaken => 'Nachhaken';
+
+  @override
+  String get ermittlung_widersprechen => 'Widersprechen';
+
+  @override
+  String get ermittlung_passt_nicht =>
+      'Daraus ergibt sich nichts. Etwas anderes gehört zusammen.';
+
+  @override
+  String get ermittlung_notizbuch => 'Notizbuch';
+
+  @override
+  String get ermittlung_verbinden_anleitung =>
+      'Welche Notizen ergeben zusammen etwas Neues?';
+
+  @override
+  String get ermittlung_womit => 'Was legst du vor?';
+
+  @override
+  String get ermittlung_alles => 'Alles';
+
+  @override
+  String get ermittlung_dinge => 'Funde';
+
+  @override
+  String get ermittlung_aussagen => 'Aussagen';
+
+  @override
+  String get ermittlung_schriften => 'Schriftstücke';
+
+  @override
+  String get ermittlung_gedanken => 'Gedanken';
+
+  @override
+  String get ermittlung_notizbuch_leer =>
+      'Noch leer. Sieh dich um und sprich mit den Leuten.';
+
+  @override
+  String get ermittlung_verbinden => 'Verbinden';
+
+  @override
+  String get ermittlung_abbrechen => 'Abbrechen';
+
+  @override
+  String get ermittlung_passt_zusammen => 'Das gehört zusammen';
+
+  @override
+  String get ermittlung_anstreichen => 'Diese Stelle';
+
+  @override
+  String get ermittlung_nicht_die_stelle =>
+      'Das ist nicht die Stelle. Lies noch einmal genau.';
+
+  @override
+  String get ermittlung_ziele => 'Was gerade zu tun ist';
+
+  @override
+  String ermittlung_offene_schluesse(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'In deinem Notizbuch gibt es $n Verbindungen, die du noch nicht gezogen hast.',
+      one: 'In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_am_rand(int da, int alle) {
+    return 'Am Rand gefunden: $da von $alle';
+  }
+
+  @override
+  String get ermittlung_wohin => 'Wohin?';
+
+  @override
+  String get ermittlung_entscheidung => 'Deine Entscheidung';
+
+  @override
+  String get ermittlung_bericht_anleitung =>
+      'Tippe eine Lücke an und wähle, was hineingehört.';
+
+  @override
+  String get ermittlung_einreichen => 'Bericht abschließen';
+
+  @override
+  String ermittlung_bericht_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Lücken stimmen noch nicht.',
+      one: 'Eine Lücke stimmt noch nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_geschafft(String titel) {
+    return '„$titel“ ist geschafft';
+  }
+
+  @override
+  String ermittlung_sterne(int n) {
+    return '$n von drei Sternen';
+  }
+
+  @override
+  String ermittlung_dauer(int minuten) {
+    return 'Gespielt: $minuten Minuten';
+  }
+
+  @override
+  String get ermittlung_zur_uebersicht => 'Zur Akte';
+
+  @override
+  String get ermittlung_naechstes => 'Nächstes Kapitel';
+
+  @override
+  String get ermittlung_noch_nicht => 'So geht es noch nicht auf.';
+
+  @override
+  String get ermittlung_pruefen => 'Prüfen';
+
+  @override
+  String get ermittlung_reihe_anleitung =>
+      'Tippe eine Zeile an, dann die Stelle, an die sie gehört.';
+
+  @override
+  String get ermittlung_zuordnen_anleitung =>
+      'Tippe eine Zeile an und wähle darunter das passende Kärtchen.';
+
+  @override
+  String get ermittlung_zurueckdrehen => 'Zurückdrehen';
+
+  @override
+  String get ermittlung_weiterdrehen => 'Weiterdrehen';
+
+  @override
+  String get ermittlung_fehler =>
+      'Dieses Kapitel lässt sich gerade nicht öffnen.';
+
+  @override
+  String ermittlung_vorlegen(String name) {
+    return 'Was zeigst du $name?';
+  }
+
+  @override
+  String get ermittlung_du => 'Du';
+
+  @override
+  String get ermittlung_bericht_schreiben => 'Bericht schreiben';
+
+  @override
+  String get ermittlung_luecke => 'Lücke';
+
+  @override
+  String get geschichte_plakat => 'Der Fall ist gelöst. Etwas fehlt.';
+
+  @override
+  String geschichte_plakat_weiter(String titel) {
+    return 'Weiter mit „$titel“.';
+  }
+
+  @override
+  String geschichte_umfang(int kapitel, int stunden) {
+    return 'Geschichte in $kapitel Kapiteln, etwa $stunden Stunden';
+  }
+
+  @override
+  String get geschichte_alle_kapitel => 'Alle Kapitel';
+
+  @override
+  String get geschichte_beginnen => 'Geschichte beginnen';
+
+  @override
+  String get geschichte_weiter => 'Weiterspielen';
+
+  @override
+  String get geschichte_als_naechstes => 'Als Nächstes';
+
+  @override
+  String geschichte_fortschritt(int fertig, int alle) {
+    return '$fertig von $alle Kapiteln gelöst';
+  }
+
+  @override
+  String get geschichte_geloest => 'Gelöst';
+
+  @override
+  String get geschichte_offen => 'Offen';
+
+  @override
+  String get geschichte_versiegelt => 'Noch versiegelt';
+
+  @override
+  String get geschichte_kommt_noch => 'Diese Akte liegt noch beim Buchbinder.';
+
+  @override
+  String geschichte_kapitel(int nr, String titel) {
+    return 'Kapitel $nr: $titel';
+  }
+
+  @override
+  String geschichte_kapitel_zu(int nr) {
+    return 'Kapitel $nr';
+  }
+
+  @override
+  String geschichte_minuten(int minuten) {
+    return 'Etwa $minuten Minuten.';
+  }
+
+  @override
+  String get geschichte_fehler =>
+      'Dieses Blatt lässt sich gerade nicht öffnen.';
+
+  @override
+  String get geschichte_nachtradio => 'Nachtradio';
+
+  @override
+  String geschichte_folge(int nr) {
+    return 'Folge $nr';
+  }
+
+  @override
+  String get geschichte_mitschrift => 'Mitschrift der Sendung';
+
+  @override
+  String get geschichte_weiterhoeren => 'Weiter zuhören';
+
+  @override
+  String get geschichte_einschalten => 'Radio einschalten';
+
+  @override
+  String get geschichte_lieber_lesen => 'Lieber lesen';
+
+  @override
+  String get geschichte_radio_bereit =>
+      'Das Radio steht bereit. Die Eule wartet.';
+
+  @override
+  String get geschichte_marlies_fragt => 'Marlies fragt';
+
+  @override
+  String get geschichte_radio_neu =>
+      'Marcy Ellison erzählt, was bisher geschah.';
+
+  @override
+  String get geschichte_luecke_bemerkt => 'Du hast bemerkt, was gefehlt hat.';
+
+  @override
+  String get geschichte_antwort_waehlen => 'Wähle eine Antwort';
+
+  @override
+  String get geschichte_antwort_pruefen => 'So muss es sein';
+
+  @override
+  String get geschichte_richtig => 'Richtig';
+
+  @override
+  String get geschichte_falsch => 'Kann nicht sein';
+
+  @override
+  String get geschichte_zustellung => 'Zustellung';
+
+  @override
+  String get geschichte_zustellungen => 'Zustellungen';
+
+  @override
+  String get geschichte_zustellungen_text =>
+      'Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.';
+
+  @override
+  String get geschichte_erst_lesen => 'Öffne zuerst alle Fundstücke.';
+
+  @override
+  String geschichte_schritt(int nr, int alle) {
+    return 'Frage $nr von $alle';
+  }
+
+  @override
+  String get geschichte_zustellen => 'Walter losschicken';
+
+  @override
+  String get geschichte_zugestellt => 'Zugestellt';
+
+  @override
+  String geschichte_antwort_von(String name) {
+    return 'Antwort von $name';
+  }
 }

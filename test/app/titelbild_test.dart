@@ -10,6 +10,7 @@ import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
 import 'package:mordakte/detektei/titelbild.dart';
+import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte_core/runden.dart' show AbendErgebnis, KartenKatalog;
@@ -29,6 +30,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
     await t.runAsync(AktenKatalog.laden);
+    await t.runAsync(Geschichte.laden);
     await t.pumpWidget(const SizedBox.shrink());
     await t.pumpWidget(
       MordakteApp(
@@ -91,6 +93,7 @@ void main() {
     abend('a', 'schlosskeller', 'ende_justizirrtum', 5);
     abend('b', 'schlosskeller', 'ende_meister', 8);
     abend('c', 'ravensmoor', 'ende_justizirrtum', 4);
+    DetekteiSeite.zuletzt = 'schlosskeller';
     await oeffne(t, meta: meta, ort: Routes.detektei);
     await warte(t);
     expect(find.text('Gelöst, am besten 8 von 9'), findsOneWidget);

@@ -1762,7 +1762,7 @@ class MordakteGame extends Game with KeyboardEvents {
     var bestD = double.infinity;
     void consider(ActionTarget t, double d, [double bias = 0]) {
       if (d > range) return;
-      // Wer auf einen Pin getippt hat, meint ihn, auch wenn jemand näher steht.
+      // Was man angetippt hat, meint man, auch wenn jemand näher steht.
       if (t.id == _bevorzugtesZiel) bias -= range;
       if (d + bias < bestD) {
         bestD = d + bias;

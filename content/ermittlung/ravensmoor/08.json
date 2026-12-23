@@ -1,0 +1,2348 @@
+{
+ "format": "ermittlung/1",
+ "id": "ravensmoor_08",
+ "akte": "ravensmoor",
+ "nr": 8,
+ "titel": "Gerade Kanten",
+ "untertitel": "Fünf Wörter, von Lord Edmunds eigener Hand. Alle echt. Nur der Rand stimmt nicht.",
+ "minuten": 60,
+ "start": "table_14_10",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "blatt_ravensmoor_halb",
+  "rm_gestaendnis",
+  "rm_crane_neun",
+  "rm_seite_vier",
+  "rm_belauscht",
+  "rm_soldat_zurueck",
+  "f_haushalt"
+ ],
+ "nimmt": [
+  "rm_quittungen",
+  "f_chronik",
+  "f_glaeser",
+  "rm_keller_zug",
+  "rm_loeschblatt",
+  "rm_schere",
+  "rm_crane_spaet",
+  "f_crane_mappe",
+  "rm_crane_rechnung",
+  "rm_knistern",
+  "f_tilly_licht",
+  "rm_lieber_a"
+ ],
+ "vorspann": [
+  "Zwei Uhr. Das Haus ist so still, dass man die Butter im Speiseschrank hart werden hört.",
+  "Lord Edmund liegt oben, in seinem eigenen Bett. Mrs Hobbs hat ihm die Decke bis zum Kinn gezogen, damit er nicht friert.",
+  "Silas rudert Pell und Konstabler Pim zur Stadt. Um fünf kommt er mit dem Kahn zurück. Dann reisen alle ab, die abreisen wollen.",
+  "Mr Crane möchte abreisen. Sein Koffer steht schon neben dem Portal.",
+  "Vor dir liegt der schmale Streifen aus Pells Medaillon. Du hast ihn wohl zwanzigmal gelesen. Jetzt siehst du dir zum ersten Mal den Rand an."
+ ],
+ "abspann": [
+  "Am Abend sitzt du an Lord Edmunds Schreibtisch. Das Feuer brennt. Mrs Hobbs hat dir eine Tasse hingestellt, ohne zu fragen, wie viele du schon hattest.",
+  "Vor dir liegt ein gefaltetes Blatt. „Für Ambrose. Er soll es zuerst lesen.“",
+  "Seit gestern Nacht hast du jedes Papier in diesem Haus gelesen, die Einkaufslisten eingeschlossen. Dieses hier drehst du nicht einmal um.",
+  "Draußen legt Silas die Ruder in den Kahn. Er legt auch eine Decke hinein. Und einen Koffer, für den heute Mittag keine Zeit war."
+ ],
+ "personen": {
+  "witwe": "bei_edmund",
+  "neffe": "treffpunkt_salon",
+  "koechin": "bei_koechin",
+  "zofe": "an_der_standuhr",
+  "aerztin": "am_chemiekasten",
+  "anwalt": "an_der_garderobe"
+ },
+ "fakten": [
+  {
+   "id": "rm_gerade_kanten",
+   "titel": "Die Mitte von etwas",
+   "text": "Der Streifen wurde oben und unten abgeschnitten. Darüber stand eine Zeile und darunter auch. Die Schere hatte eine winzige Scharte.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "rm_durchdruck",
+   "titel": "Rillen im leeren Blatt",
+   "text": "So viel verrät das Buch „Briefe“ von Lord Edmunds letztem Brief. Der Abdruck selbst wurde herausgeschnitten.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "… dreißig Jahre lang …",
+    "… gelogen …",
+    "Morgen …"
+   ]
+  },
+  {
+   "id": "rm_dasselbe",
+   "titel": "Es lag die ganze Zeit da",
+   "text": "Das Löschblatt trug von Anfang an die Worte, die auf dem Streifen fehlen.",
+   "art": "gedanke",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_zwei_briefe",
+   "titel": "Er hat ihn zweimal geschrieben",
+   "text": "Der Streifen stammt aus dem ersten Brief, vom Nachmittag. Am Abend schrieb Lord Edmund alles noch einmal. Dieser zweite Brief verschwand um zwölf nach elf.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "rm_chronik",
+   "titel": "Das Jahr achtzehnhundertsiebenundvierzig",
+   "text": "Aus der Chronik fehlt eine halbe Seite, mit derselben Scharte geschnitten. In diesem Jahr wurde Pell geboren.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_scharte",
+   "titel": "Eine Scharte im Schnabel",
+   "text": "Mr Cranes Schere hüpft bei jedem Schnitt an derselben Stelle. Genau dieser Hopser sitzt am Rand des Streifens und im Buch „Briefe“.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_tinte_alt",
+   "titel": "Schwarz und blau",
+   "text": "Doktor Marsh sagt: Die Tinte auf dem Streifen war am Mittwochabend schon Stunden alt. Lord Edmund aber schrieb noch um zehn.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_zweimal",
+   "titel": "„Beim zweiten Mal ist man mutiger“",
+   "text": "Lady Constance sagt: Vor dem Dinner suchte Lord Edmund einen Brief, den er gerade erst geschrieben hatte. Dann beschloss er, ihn noch einmal zu schreiben.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_koffer",
+   "titel": "Pells Koffer",
+   "text": "Drei Hemden, elf Paar Socken, ein Putztuch, ein Zinnsoldat und ein Apfel, den Mrs Hobbs poliert hat.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_tilly_papier",
+   "titel": "Tilly hat es gesehen",
+   "text": "Am Mittwoch um fünf nahm Mr Crane Lord Edmunds Brief aus dem Bündel und schnitt zweimal. Die Mitte legte er obenauf. Den Rest steckte er ein.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_pflaumenmus",
+   "titel": "Zwei Herren und das Pflaumenmus",
+   "text": "Lord Edmund ging am Mittwochmittag allein in den Vorratskeller. Mr Crane möchte seit heute früh unbedingt auch dorthin.",
+   "art": "aussage"
+  },
+  {
+   "id": "rm_crane_jahr",
+   "titel": "Mr Cranes Jahresrechnung",
+   "text": "Verwaltung des Vermögens von Ravensmoor, in seiner schönsten Schrift.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Ein Zaun um den Teich: sechzig Pfund.",
+    "Ein neues Dach für das Gartenhaus: vierzig Pfund.",
+    "Die Standuhr, viermal gestellt: zwanzig Pfund.",
+    "Fünf neue Schornsteine: hundert Pfund."
+   ]
+  },
+  {
+   "id": "rm_nachgefragt",
+   "titel": "Pell hat nachgefragt",
+   "text": "Drei Abschriften, alle an Mr Crane, alle ohne Antwort. Die letzte ist vom Oktober.",
+   "art": "schrift",
+   "amRand": true,
+   "bleibt": true,
+   "zeilen": [
+    "Sehr geehrter Mr Crane, ich bitte noch einmal höflich um die Quittung für den Zaun.",
+    "Ich habe den Zaun gesucht. Vielleicht steht er an einer Stelle, die ich nicht kenne.",
+    "Es eilt nicht. Ich frage gern noch einmal. Pell, Butler."
+   ]
+  },
+  {
+   "id": "rm_unterschlagung",
+   "titel": "Der Zaun, den es nicht gibt",
+   "text": "Mr Crane hat sich jahrelang am Vermögen bedient. Ein Erbe, der jede Quittung aufhebt, hätte es am ersten Tag bemerkt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "rm_umschlag",
+   "titel": "Ein versiegelter Umschlag",
+   "text": "Er steckt im Vorratskeller zwischen Pflaumenmus und Gurken. Lord Edmund hat ihn dort versteckt. Du hast ihn liegen lassen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "rm_wir",
+   "titel": "„Wir schneiden nur“",
+   "text": "Mr Crane hat „wir“ gesagt. Er arbeitet allein. Danach hat er kein Wort mehr dazu gesagt.",
+   "art": "aussage",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_testament",
+   "titel": "Lord Edmunds letzter Wille",
+   "text": "Er lag im Vorratskeller. Mr Crane hat ihn gefunden. Streng genommen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Ravensmoor und alles Übrige gehört Ambrose Pell, meinem Sohn.",
+    "Er wird fragen, ob das ein Irrtum ist. Sagt ihm: Nein.",
+    "Der Rest steht in der Mappe, ausgenommen der Teil über die Kosten."
+   ]
+  },
+  {
+   "id": "rm_karte",
+   "titel": "Eine Karte mit einem Kranich",
+   "text": "Mr Crane hat Tilly eine Adresse in London gegeben. Für Arbeit, bei der man gute Augen braucht und einen ruhigen Mund.",
+   "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_brief_zu",
+   "titel": "Ein gefalteter Brief",
+   "text": "Lord Edmunds zweiter Brief, ganz und ungeschnitten. Außen steht: „Für Ambrose. Er soll es zuerst lesen.“ Du hast ihn nicht geöffnet.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "hallentisch",
+   "ort": "table_14_10",
+   "titel": "Der Hallentisch",
+   "text": [
+    "Links liegen die gefalteten Handschuhe. Niemand hat sie weggeräumt. Rechts liegt der Streifen."
+   ],
+   "handgriffe": [
+    {
+     "id": "streifen",
+     "text": "Den Streifen unter die Lupe nehmen",
+     "zeilen": [
+      "Du legst die Lupe hin. Es ist kein kurzer Brief. Es ist die Mitte von einem langen.",
+      "Jemand hat ihn oben gekappt und unten gekappt. Und dann hat er ihn so hingelegt, dass man ihn findet."
+     ],
+     "gibt": [
+      "rm_gerade_kanten"
+     ],
+     "raetsel": "r_streifen"
+    },
+    {
+     "id": "handschuhe",
+     "text": "Pells Handschuhe ansehen",
+     "zeilen": [
+      "Kante auf Kante. Du willst sie in die Schublade legen und lässt sie dann doch liegen. Alle im Haus gehen im Bogen um diesen Tisch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sekretaer",
+   "ort": "am_sekretaer",
+   "titel": "Der Sekretär",
+   "text": [
+    "Zwei Bücher, „Briefe“ und „Geld“. Lord Edmund brauchte keine weiteren Überschriften."
+   ],
+   "wenn": [
+    "rm_gerade_kanten"
+   ],
+   "handgriffe": [
+    {
+     "id": "briefe",
+     "text": "Das Buch „Briefe“ von hinten aufschlagen",
+     "zeilen": [
+      "Du liest die drei Wortfetzen und siehst dann auf den Streifen. Du hältst ihn genau dazwischen.",
+      "Dreißig Jahre lang. Pell ist nicht mein Sohn. Gelogen.",
+      "Du setzt dich auf Lord Edmunds Stuhl. Niemand sieht es, also darfst du kurz das Gesicht in die Hände legen."
+     ],
+     "gibt": [
+      "rm_durchdruck"
+     ],
+     "raetsel": "r_durchdruck"
+    },
+    {
+     "id": "geld",
+     "text": "Das Buch „Geld“ aufschlagen",
+     "zeilen": [
+      "Ganz hinten klemmt die letzte Jahresrechnung von Mr Crane. Lord Edmund hat ein Fragezeichen daneben gemalt. Es ist so groß wie die Rechnung."
+     ],
+     "gibt": [
+      "rm_crane_jahr"
+     ],
+     "wenn": [
+      "rm_scharte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schreibtisch",
+   "ort": "desk_12_3",
+   "titel": "Der Schreibtisch",
+   "text": [
+    "Das Tintenfass ist zugeschraubt. Jemand hat die Feder gespült. Das kann nur einer gewesen sein, und der sitzt jetzt in einem Kahn."
+   ],
+   "wenn": [
+    "rm_durchdruck"
+   ],
+   "handgriffe": [
+    {
+     "id": "mittwoch",
+     "text": "Den Mittwoch der Reihe nach aufschreiben",
+     "zeilen": [
+      "Um zehn stand Pell mit dem Tee neben diesem Tisch. Der ganze Brief lag vor ihm, noch nass.",
+      "Vielleicht hat Lord Edmund die Hand darüber gehalten. Es sollte ja eine Überraschung sein."
+     ],
+     "gibt": [
+      "rm_zwei_briefe"
+     ],
+     "wenn": [
+      "rm_zweimal",
+      "rm_tinte_alt"
+     ],
+     "raetsel": "r_mittwoch"
+    }
+   ]
+  },
+  {
+   "id": "kaminsims",
+   "ort": "am_arbeitskamin",
+   "titel": "Der Kaminsims",
+   "text": [
+    "Dreiundzwanzig Zinnsoldaten. Der mit dem Zettel steht wieder an seinem Platz, ganz rechts. Er sieht als Einziger zur Tür."
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen",
+     "text": "Den Zinnsoldaten „Für A.“ einstecken",
+     "zeilen": [
+      "Er ist schwerer, als er aussieht. Du fragst niemanden um Erlaubnis. Er gehört ja schon jemandem."
+     ],
+     "gibt": [
+      "m_soldat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regal",
+   "ort": "bookshelf_4_1",
+   "titel": "Die Chronik von Ravensmoor",
+   "text": [
+    "Vier Kilo Familie in Leder. Beim Jahr achtzehnhundertsiebenundvierzig fehlt eine halbe Seite. Du hältst die Lupe an den Schnitt.",
+    "Gerade wie ein Lineal, mit einem winzigen Hopser. Dieselbe Schere.",
+    "Pell ist vierundvierzig. Du rechnest es an den Fingern nach, zur Sicherheit zweimal. Es ist das Jahr, in dem er geboren wurde."
+   ],
+   "gibt": [
+    "rm_chronik"
+   ],
+   "wenn": [
+    "rm_gerade_kanten"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "lesetisch",
+   "ort": "table_4_3",
+   "titel": "Der Lesetisch",
+   "text": [
+    "Hier fällt das Licht von zwei Seiten. Du legst eine Sammlung an: alles, was in diesem Haus je durchgeschnitten wurde."
+   ],
+   "wenn": [
+    "rm_gerade_kanten"
+   ],
+   "handgriffe": [
+    {
+     "id": "vergleichen",
+     "text": "Die Schnitte vergleichen",
+     "zeilen": [
+      "Kranich, Fischschere, Stickschere, Zähne. Nur eine davon hüpft."
+     ],
+     "gibt": [
+      "rm_scharte"
+     ],
+     "wenn": [
+      "m_probe"
+     ],
+     "raetsel": "r_scheren"
+    }
+   ]
+  },
+  {
+   "id": "koffer",
+   "ort": "sofa_6_11",
+   "titel": "Pells Koffer",
+   "text": [
+    "Drei Hemden, elf Paar Socken, eine Zahnbürste. Es ist noch Platz für drei kleine Dinge. Vielleicht findest du etwas im Arbeitszimmer und in der Küche."
+   ],
+   "wenn": [
+    "thema:neffe_koffer"
+   ],
+   "handgriffe": [
+    {
+     "id": "packen",
+     "text": "Den Koffer fertig packen",
+     "zeilen": [
+      "Julian setzt sich auf den Deckel. Das Schloss schnappt zu. „Er wird alles noch einmal falten“, sagt er. „Darauf freue ich mich ein bisschen.“"
+     ],
+     "gibt": [
+      "rm_koffer"
+     ],
+     "wenn": [
+      "m_soldat",
+      "thema:koechin_apfel"
+     ],
+     "raetsel": "r_koffer"
+    }
+   ]
+  },
+  {
+   "id": "treppe",
+   "ort": "am_treppenaufgang",
+   "titel": "Die unterste Stufe",
+   "text": [
+    "Du setzt dich. Nach einer Weile klirrt es, und Tilly setzt sich neben dich. Zwischen euch sitzt die Katze. Ihr Bart ist nur noch hellblau."
+   ],
+   "wenn": [
+    "rm_scharte",
+    "rm_zwei_briefe"
+   ],
+   "handgriffe": [
+    {
+     "id": "fragen",
+     "text": "Die richtige Frage stellen",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Welches Papier."
+      },
+      "Sie sagt es dir nach, ganz leise, als hätte sie seit gestern darauf gewartet.",
+      {
+       "wer": "zofe",
+       "text": "Einen Brief. Ich kam mit den Blumen, und die Tür stand offen. Seine Lordschaft saß am Schreibtisch und schrieb. Mr Crane stand hinter ihm, am Sekretär."
+      },
+      {
+       "wer": "zofe",
+       "text": "Er nahm einen Brief aus dem Bündel und las ihn. Dann schnitt er zweimal. Man hörte es gar nicht. Die Mitte legte er obenauf. Den Rest steckte er ein."
+      },
+      {
+       "wer": "ich",
+       "text": "Tilly. Wenn Sie das am Mittwochabend jemandem gesagt hätten?"
+      },
+      {
+       "wer": "zofe",
+       "text": "Es hat mich doch niemand gefragt."
+      },
+      "Sie hört es selbst. Sie sieht auf die Schlüssel. Die Katze steht auf und geht."
+     ],
+     "gibt": [
+      "rm_tilly_papier"
+     ],
+     "raetsel": "r_frage"
+    }
+   ]
+  },
+  {
+   "id": "quittungen",
+   "ort": "cabinet_17_1",
+   "titel": "Pells Quittungsschrank",
+   "text": [
+    "Dreißig Fächer, zwölf Bündel in jedem. Auf den Schnüren hängen kleine Schilder. „Januar. Kerzen, Seife, ein Schirm.“"
+   ],
+   "wenn": [
+    "rm_scharte"
+   ],
+   "handgriffe": [
+    {
+     "id": "nachfragen",
+     "text": "Das Bündel „Unklar“ öffnen",
+     "zeilen": [
+      "Es ist das einzige, das nicht dünn ist. Obenauf liegt eine Abschrift, mit dem Lineal unterstrichen."
+     ],
+     "gibt": [
+      "rm_nachgefragt"
+     ]
+    },
+    {
+     "id": "vergleichen",
+     "text": "Mr Cranes Rechnung mit den Quittungen vergleichen",
+     "zeilen": [
+      "Zweihundertzwanzig Pfund in einem einzigen Jahr. Du siehst in den Schrank. Es sind dreißig Fächer.",
+      "Julian hätte das nie bemerkt. Pell am ersten Tag, vor dem Frühstück."
+     ],
+     "gibt": [
+      "rm_unterschlagung"
+     ],
+     "braucht": "rm_crane_jahr",
+     "raetsel": "r_rechnungen",
+     "fehlt": "Dazu brauchst du die Rechnung. Sie liegt im Buch „Geld“, im Sekretär."
+    }
+   ]
+  },
+  {
+   "id": "keller",
+   "ort": "am_kellerregal",
+   "titel": "Hinter dem Pflaumenmus",
+   "text": [
+    "Neunundvierzig Gläser. Rechts davon fangen die sauren Gurken an. Genau dazwischen ist der Staub verwischt."
+   ],
+   "wenn": [
+    "f_pflaumenmus",
+    "!ereignis:e_falle"
+   ],
+   "handgriffe": [
+    {
+     "id": "greifen",
+     "text": "Zwischen Pflaumenmus und Gurken greifen",
+     "zeilen": [
+      "In der Wand ist ein Spalt. Kalte Luft kommt heraus, und dann fühlst du Papier. Ein Umschlag, dick, mit rotem Wachs. Der Rabe auf dem Siegel sieht nach oben.",
+      "„Mein letzter Wille. Ich habe ihn selbst geschrieben, Anwälte rechnen nach Wörtern ab. Zu öffnen am Donnerstag, vor allen. E. R.“",
+      "Du könntest ihn mitnehmen. Aber dann wüsstest du nur, was darin steht. Du willst wissen, wer kommt, um ihn zu holen.",
+      "Du schiebst ihn zurück. Du rückst sogar das Glas gerade."
+     ],
+     "gibt": [
+      "rm_umschlag"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pendeltuer",
+   "ort": "tuer_kitchen_dining",
+   "titel": "Die Tür zum Speisesaal",
+   "text": [
+    "Wenn man sie offen lässt, hört man in der Halle jedes Wort aus der Küche. Pell hat sie immer geschlossen. Jetzt weißt du, warum."
+   ],
+   "wenn": [
+    "thema:koechin_aufraeumen",
+    "!ereignis:e_falle"
+   ],
+   "handgriffe": [
+    {
+     "id": "satz",
+     "text": "Einen Satz fallen lassen",
+     "zeilen": [
+      "Du sagst ihn laut und deutlich. In der Halle klappert kein Kleiderbügel mehr.",
+      "Es war kein falsches Wort dabei. Du hast nur eins weggelassen. Es ging erschreckend leicht."
+     ],
+     "gibt": [
+      "m_falle"
+     ],
+     "raetsel": "r_falle"
+    }
+   ]
+  },
+  {
+   "id": "fluegeltuer",
+   "ort": "tuer_hall_dining",
+   "titel": "Die Flügeltür zum Speisesaal",
+   "text": [
+    "Mr Crane sieht nach links. Er sieht nach rechts. Dann geht er los, so leise, wie seine Knie es erlauben."
+   ],
+   "wenn": [
+    "ereignis:e_falle",
+    "!m_ertappt"
+   ],
+   "handgriffe": [
+    {
+     "id": "folgen",
+     "text": "Mr Crane folgen",
+     "zeilen": [
+      "Im Keller geht er in die Hocke. Es knackt zweimal. Er rückt ein Glas nach links und eins nach rechts, zieht die Hand aus der Wand und hält einen Umschlag mit rotem Siegel.",
+      {
+       "wer": "ich",
+       "text": "Haben Sie etwas gefunden, Mr Crane?"
+      },
+      "Er erstarrt. Dann richtet er sich auf, dreht sich um und sieht auf den Umschlag in seiner Hand.",
+      {
+       "wer": "anwalt",
+       "text": "Das ist die erste Frage heute, die ich mit Vergnügen beantworte. Ja."
+      }
+     ],
+     "gibt": [
+      "m_ertappt"
+     ],
+     "raetsel": "l_keller"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "aerztin",
+   "gruss": [
+    "Doktor Marsh hat ihre Tasche gepackt, ausgepackt und wieder gepackt. Um fünf fährt sie mit ins Dorf. Neun Leute husten.",
+    {
+     "wer": "aerztin",
+     "text": "Ich habe Pell Tropfen gegen die Schlaflosigkeit mitgegeben. Er hat gefragt, ob er sie quittieren soll."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aerztin_tinte",
+     "frage": "Kann man sehen, wie alt Tinte ist?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Diese hier schon. Darin ist Eisen. Frisch ist sie blau. An der Luft wird sie schwarz, wie ein Nagel, der rostet. Das dauert ein paar Stunden."
+      },
+      "Sie hält den Streifen gegen das Fenster und dann neben ein Blatt aus der Nacht.",
+      {
+       "wer": "aerztin",
+       "text": "Der Streifen ist durch und durch schwarz. Und die Finger auf dem Tintenfass waren blau. Das sind zwei verschiedene Tageszeiten."
+      }
+     ],
+     "gibt": [
+      "rm_tinte_alt"
+     ],
+     "wenn": [
+      "rm_durchdruck"
+     ]
+    },
+    {
+     "id": "aerztin_ohren",
+     "frage": "Warum haben Sie niemandem gesagt, was Sie über Pell dachten?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Weil es mich nichts anging. Das ist ein sehr bequemer Satz. Ich habe ihn siebzehn Jahre lang für Anstand gehalten."
+      }
+     ],
+     "wenn": [
+      "thema:aerztin_tinte"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Fünf Wörter. Wenn ich so ein Rezept schriebe, dürfte man mich einsperren."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_gerade_kanten"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Ein sauberer Schnitt. Ich würde sagen, ruhige Hand, viel Übung. Das ist bei Chirurgen ein Lob."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_scharte"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Dann war das Messer nicht das Erste, was hier jemandem wehgetan hat."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aerztin",
+     "text": "Fragen Sie mich etwas über Husten. Da kenne ich mich aus."
+    },
+    {
+     "wer": "aerztin",
+     "text": "Das sehe ich mir gern an. Nach fünf Uhr habe ich allerdings Sprechstunde in neun Häusern."
+    }
+   ]
+  },
+  {
+   "person": "witwe",
+   "gruss": [
+    "Lady Constance steht vor dem Kamin im Arbeitszimmer, genau dort, wo der Teppich eine Delle hat. In der Hand hält sie Lord Edmunds Brille.",
+    {
+     "wer": "witwe",
+     "text": "In drei Wochen singe ich in London. Vor einem leeren Haus. Er hat es ja für sich allein gemietet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "witwe_suchen",
+     "frage": "Hat Ihr Mann am Mittwoch etwas gesucht?",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Vor dem Umziehen, ja! Er zog alle Schubladen auf. Er habe es doch eben erst geschrieben, hat er gebrummt, und nun sei es fort."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      "Sie putzt die Brille mit dem Ärmel, obwohl sie sauber ist.",
+      {
+       "wer": "witwe",
+       "text": "Dann hat er gelacht. Er sagte: „Dann schreibe ich es eben noch einmal. Beim zweiten Mal ist man mutiger.“"
+      }
+     ],
+     "gibt": [
+      "rm_zweimal"
+     ],
+     "wenn": [
+      "rm_durchdruck"
+     ]
+    },
+    {
+     "id": "witwe_lachen",
+     "frage": "Pell hat gezählt, wie oft er gelacht hat.",
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Hat er dieses eine Mal mitgezählt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Er war nicht im Zimmer."
+      },
+      {
+       "wer": "witwe",
+       "text": "Dann waren es neun. Sagen Sie ihm das. Es waren neun."
+      }
+     ],
+     "wenn": [
+      "thema:witwe_suchen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      "Sie liest es und schüttelt sofort den Kopf.",
+      {
+       "wer": "witwe",
+       "text": "Nein. So hat er nicht geschrieben. Er hat nie nur einen Satz geschrieben. Er hat immer noch etwas daruntergekritzelt, das alles änderte."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_durchdruck"
+     ],
+     "zeilen": [
+      "Sie fährt mit dem Finger über die Rillen, von links nach rechts, wie über eine Tastatur.",
+      {
+       "wer": "witwe",
+       "text": "Gelogen. Das Wort hat er geübt. Er konnte es nicht leiden."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_zwei_briefe"
+     ],
+     "zeilen": [
+      {
+       "wer": "witwe",
+       "text": "Zweimal. Der arme Mann. Es war schon einmal schwer genug."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "witwe",
+     "text": "Das weiß ich nicht. Ich habe in dieser Ehe zu selten gefragt."
+    },
+    {
+     "wer": "witwe",
+     "text": "Legen Sie es zu seinen Sachen. Er hätte es gern dort."
+    }
+   ]
+  },
+  {
+   "person": "neffe",
+   "gruss": [
+    "Julian kniet im Salon vor einem kleinen, alten Koffer. Er hat drei Hemden zusammengelegt. Es sind die schlechtesten Falten, die je ein Hemd gesehen hat.",
+    {
+     "wer": "neffe",
+     "text": "Das ist der, mit dem er gekommen ist. Er lag unter seinem Bett. Es war nichts drin. Nur Papier, damit er seine Form behält."
+    }
+   ],
+   "themen": [
+    {
+     "id": "neffe_koffer",
+     "frage": "Für wen packen Sie?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Für Pell. Er ist ohne alles gegangen. Er hat dem Polizisten die Stiefel geputzt und ist ohne Zahnbürste ins Gefängnis gegangen!"
+      },
+      {
+       "wer": "neffe",
+       "text": "Ich habe ihn dreißigmal angeschrien, seit er weg ist. In Gedanken. Und dann habe ich ihm Socken gestopft."
+      }
+     ]
+    },
+    {
+     "id": "neffe_haus",
+     "frage": "Was wird jetzt aus dem Haus?",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Crane sagt, es gehört mir. Er hat mir schon etwas zum Unterschreiben hingelegt. Elf Seiten. Er sagt, man müsse nur die letzte lesen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und? Haben Sie unterschrieben?"
+      },
+      {
+       "wer": "neffe",
+       "text": "Ich wollte. Dann habe ich an Pell gedacht. Er liest immer beide Seiten."
+      }
+     ],
+     "wenn": [
+      "thema:neffe_koffer"
+     ]
+    },
+    {
+     "id": "neffe_vetter",
+     "frage": "Er ist Ihr Vetter.",
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Ich habe mein Leben lang nach ihm geklingelt. Nach meinem Vetter. Mit einer kleinen Glocke!"
+      }
+     ],
+     "wenn": [
+      "g_rm_pell_offen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Das ist die Schrift vom Onkel. Aber das ist nicht der Onkel. Verstehen Sie, was ich meine?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_scharte"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Meine Zähne sind ein Beweismittel? Endlich taugen sie zu etwas."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_unterschlagung"
+     ],
+     "zeilen": [
+      {
+       "wer": "neffe",
+       "text": "Ein Zaun? Um den Teich? Ich bin da dreimal reingefallen! Man hätte doch einen Zaun bemerkt, unterwegs!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "neffe",
+     "text": "Halten Sie mal den Ärmel. Nein, den anderen."
+    },
+    {
+     "wer": "neffe",
+     "text": "Ich kann nicht denken. Ich falte."
+    }
+   ]
+  },
+  {
+   "person": "anwalt",
+   "gruss": [
+    "Mr Crane steht an der Garderobe. Vier Manteltaschen, vier Paar Handschuhe. Er prüft jede Tasche zweimal. Nur seine Weste prüft er nicht.",
+    {
+     "wer": "anwalt",
+     "text": "Der Kahn kommt um fünf. Bis dahin stehe ich zur Verfügung. Unter Vorbehalt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "anwalt_schere",
+     "frage": "Dürfte ich einmal Ihre Schere ausprobieren?",
+     "zeilen": [
+      "Er reicht sie dir, mit den Griffen voran. Er ist sehr höflich. Du schneidest ein Stück Zeitung durch. Kurz vor dem Ende hüpft die Klinge ein ganz klein wenig.",
+      {
+       "wer": "anwalt",
+       "text": "Ein Hosenknopf. Vor Jahren. Seitdem hat der Schnabel eine Scharte. Ich habe mich daran gewöhnt."
+      }
+     ],
+     "gibt": [
+      "m_probe"
+     ],
+     "wenn": [
+      "rm_gerade_kanten"
+     ]
+    },
+    {
+     "id": "anwalt_pell",
+     "frage": "Tut Ihnen Pell nicht leid?",
+     "zeilen": [
+      "Er denkt länger nach, als du erwartet hast.",
+      {
+       "wer": "anwalt",
+       "text": "Ich hatte angenommen, dass er geht. Mit einem Koffer, durch das Portal, so, wie er gekommen ist. Menschen gehen, wenn man ihnen einen Satz gibt."
+      },
+      {
+       "wer": "ich",
+       "text": "Welchen Satz?"
+      },
+      "Er schließt den Mund. Zum ersten Mal hast du das Gefühl, dass er sich über sich selbst geärgert hat."
+     ],
+     "wenn": [
+      "gruss:anwalt"
+     ]
+    },
+    {
+     "id": "anwalt_papiere",
+     "frage": "Was soll Mr Julian unterschreiben?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Dass ich das Vermögen weiter verwalte. Wie bisher. Er liest ungern. Das passt gut zu mir. Ich lese gern allein."
+      }
+     ],
+     "wenn": [
+      "thema:neffe_haus"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Fünf Wörter. Jedes davon von Lord Edmund. Ich kann daran nichts Falsches finden."
+      },
+      {
+       "wer": "ich",
+       "text": "Fehlt etwas?"
+      },
+      "Er sieht auf die Uhr. Es ist zehn nach elf auf ihr, wie seit gestern."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_scharte"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Eine Scharte. Ja. So etwas haben auch andere Scheren. Nicht viele. Ich will Sie nicht entmutigen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_durchdruck"
+     ],
+     "zeilen": [
+      "Er beugt sich vor und liest die drei Fetzen. Es dauert nur einen Augenblick. Aber du siehst, wie er nachrechnet, was sonst noch im Haus herumliegt.",
+      {
+       "wer": "anwalt",
+       "text": "Lord Edmund drückte immer zu fest auf."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "anwalt",
+     "text": "Ich nehme es zur Kenntnis. Es wiegt nicht viel."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Bitte in ganzen Sätzen. Es ist ein seltsamer Wunsch, ich weiß."
+    }
+   ]
+  },
+  {
+   "person": "zofe",
+   "gruss": [
+    "Tilly trägt Pells Schlüsselring am Gürtel. Er klirrt bei jedem Schritt. Bei Pell hat er nie geklirrt.",
+    {
+     "wer": "zofe",
+     "text": "Der kleine klemmt wirklich. Man muss ihn anheben und dabei an etwas Schönes denken. Das hat er gesagt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofe_gesehen",
+     "frage": "Haben Sie am Mittwoch etwas gesehen?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Ja."
+      },
+      "Du wartest. Sie wartet auch.",
+      {
+       "wer": "ich",
+       "text": "Und was?"
+      },
+      {
+       "wer": "zofe",
+       "text": "Den ganzen Mittwoch. Er war sehr lang."
+      }
+     ],
+     "wenn": [
+      "rm_gerade_kanten"
+     ]
+    },
+    {
+     "id": "zofe_geschnitten",
+     "frage": "Hat Mr Crane am Nachmittag etwas geschnitten?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Ja. Papier."
+      },
+      "Sie sieht dich an, als würde sie dir gern über einen Bach helfen und dürfte nicht. Es fehlt nur noch ein Schritt."
+     ],
+     "wenn": [
+      "thema:zofe_gesehen"
+     ]
+    },
+    {
+     "id": "zofe_schluessel",
+     "frage": "Wie fühlt es sich an, die Schlüssel zu haben?",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Schwer. Heute Mittag wollte ich sie Mrs Hobbs geben. Sie hat gesagt: Kind, er hat sie dir gegeben und nicht mir. Er wird sich etwas dabei gedacht haben."
+      }
+     ],
+     "wenn": [
+      "!ereignis:e_falle"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_scharte"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Dieselbe Stelle. Immer. Ich habe es bei meinem Bild auch gesehen, am Kinn."
+      },
+      "Sie sieht wirklich alles. Es ist fast schade, wie gut sie sieht."
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      "Sie wird rot, vom Kragen bis zu den Ohren.",
+      {
+       "wer": "zofe",
+       "text": "Das habe ich schon einmal gesehen."
+      },
+      "Dann beißt sie sich auf die Lippe und zählt ihre Schlüssel."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zofe",
+     "text": "Danach haben Sie nicht gefragt. Sie haben es nur gezeigt."
+    },
+    {
+     "wer": "zofe",
+     "text": "Weiß ich nicht. Ganz ehrlich nicht. Das andere war auch ehrlich."
+    }
+   ]
+  },
+  {
+   "person": "koechin",
+   "gruss": [
+    "Mrs Hobbs sitzt. Du hast sie noch nie sitzen sehen. Vor ihr stehen zwei Tassen, und eine davon hat einen geklebten Henkel.",
+    {
+     "wer": "koechin",
+     "text": "Um zwei trinkt er immer Tee. Ich hab ihn schon eingegossen gehabt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "koechin_apfel",
+     "frage": "Haben Sie einen Apfel für mich?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Für Sie nicht. Für ihn. Ich hab ihn eine halbe Stunde poliert. Eine halbe Stunde! Für einen Apfel!"
+      },
+      "Sie gibt ihn dir. Du siehst dich darin, sehr klein und sehr rot.",
+      {
+       "wer": "koechin",
+       "text": "Sagen Sie ihm, ich weiß jetzt, warum."
+      }
+     ],
+     "wenn": [
+      "gruss:koechin"
+     ]
+    },
+    {
+     "id": "koechin_mary",
+     "frage": "Kannten Sie die Köchin, die vor Ihnen hier war?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Die vor mir, ja. Die davor nicht. Aber innen an der Speisekammer steht ein Name ins Holz geritzt. Mary P. Ich hab immer drumherum gestrichen."
+      }
+     ],
+     "wenn": [
+      "gruss:koechin"
+     ]
+    },
+    {
+     "id": "koechin_crane",
+     "frage": "Hat Mr Crane heute etwas bei Ihnen gewollt?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Pflaumenmus! Dreimal hat er schon gefragt, wann die Küche leer ist. Er würde sich gern selbst ein Glas holen. Der Mann isst Pudding mit Messer und Gabel!"
+      },
+      {
+       "wer": "ich",
+       "text": "Wollte er das gestern schon?"
+      },
+      {
+       "wer": "koechin",
+       "text": "Vor der Nacht nicht. Und wissen Sie, wer noch? Seine Lordschaft! Mittwochmittag. Allein in den Keller. Er mag überhaupt kein Pflaumenmus."
+      }
+     ],
+     "gibt": [
+      "f_pflaumenmus"
+     ],
+     "wenn": [
+      "rm_unterschlagung"
+     ]
+    },
+    {
+     "id": "koechin_aufraeumen",
+     "frage": "Würden Sie heute noch den Keller aufräumen?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Heute? Mit den Knien? Na, besser, als hier zu sitzen und in Tassen zu sehen. Ich fang beim Pflaumenmus an."
+      },
+      {
+       "wer": "ich",
+       "text": "Holen Sie zuerst in aller Ruhe einen Besen. Aus dem Garten. Es darf dauern."
+      },
+      "Mrs Hobbs sieht dich an. Dann lächelt sie, zum ersten Mal seit gestern. Es ist kein freundliches Lächeln."
+     ],
+     "wenn": [
+      "rm_umschlag"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_unterschlagung"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Fünf neue Schornsteine? Da nisten seit zwanzig Jahren dieselben Dohlen drin! Ich kenn die mit Namen!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "blatt_ravensmoor_halb"
+     ],
+     "zeilen": [
+      "Sie liest es mit dem Finger, Wort für Wort. Dann legt sie die Hand flach darauf, als müsste sie es warm halten.",
+      {
+       "wer": "koechin",
+       "text": "Davon ist er also so geworden."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_durchdruck"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Gelogen? Er hat gelogen? Dann stimmt es ja gar nicht! Dann war er es ja doch!"
+      },
+      "Sie muss es zweimal sagen, bis sie merkt, wie schlimm das ist."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "koechin",
+     "text": "Das können Sie da hinlegen. Zu den Krümeln."
+    },
+    {
+     "wer": "koechin",
+     "text": "Ich hab heute kein Salz im Kopf. Fragen Sie später."
+    }
+   ]
+  },
+  {
+   "person": "gaertner",
+   "gruss": [
+    {
+     "wer": "gaertner",
+     "text": "Morgen früh fahr ich noch mal. Im Kahn ist Platz."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_keller",
+   "person": "anwalt",
+   "titel": "Zwischen Pflaumenmus und Gurken",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [],
+     "hilfe": "Gesagt hat ihm das Versteck keiner. Aber er hat etwas gelesen.",
+     "behauptungen": [
+      {
+       "text": "Ein Testament, das niemand findet, gilt nicht.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Es gilt immer das, was man vorlegen kann. Darum habe ich Ihnen gesagt, es gelte das alte. Das andere lag ja nirgends vor."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe das Pflaumenmus gesucht.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Es steht links. Rechts stehen die Gurken. Auf das Dazwischen kommt es an."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Von diesem Versteck hat Lord Edmund mir nie etwas gesagt.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Kein Wort. Wir sprachen meist über das Wetter."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Gesagt nicht. Geschrieben. Es stand im zweiten Brief. Sie haben ihn um zwölf nach elf vom Schreibtisch genommen."
+        },
+        {
+         "wer": "anwalt",
+         "text": "Auf der Rückseite. Die meisten Leute drehen ein Blatt nicht um."
+        },
+        {
+         "wer": "ich",
+         "text": "Pell schon."
+        },
+        {
+         "wer": "anwalt",
+         "text": "Ja. Darum bekam er einen Streifen, auf dem hinten nichts stand."
+        }
+       ],
+       "bricht": [
+        "rm_zwei_briefe"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      "Er lehnt sich an das Regal. Neunundvierzig Gläser zittern ein wenig."
+     ],
+     "hilfe": "Tilly kam mit den Blumen vorbei.",
+     "behauptungen": [
+      {
+       "text": "Auf dem Streifen steht kein einziges falsches Wort.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Fünf Wörter, alle von seiner Hand. Ich habe sie mehrmals geprüft."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Aber es stehen zu wenige darauf. Sie haben zweimal geschnitten, oben und unten. Miss Wren stand in der Tür."
+        },
+        {
+         "wer": "anwalt",
+         "text": "Miss Wren hat sehr gute Augen. Das sagte ich bereits."
+        }
+       ],
+       "bricht": [
+        "rm_tilly_papier",
+        "rm_scharte"
+       ]
+      },
+      {
+       "text": "Ich lege gern Papiere an ihren Platz.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Was obenauf liegt, wird gelesen. Mehr muss man über Menschen nicht wissen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe Lord Edmund kein Haar gekrümmt.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Auch Pell nicht. Ich habe überhaupt niemanden berührt. Nur Papier."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Und warum das alles?"
+      }
+     ],
+     "hilfe": "Denk an den Zaun.",
+     "behauptungen": [
+      {
+       "text": "Mr Julian wäre ein angenehmer Erbe gewesen.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Er unterschreibt gern und liest ungern. So jemanden findet man selten."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Pell hat mir dreimal geschrieben. Sehr höflich.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Er hätte auch ein viertes Mal geschrieben. Und ein fünftes. Es gibt Menschen, vor denen ist kein Papier sicher."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Vom Vermögen der Ravensmoors ist kaum noch etwas da.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Ich habe es selbst nachgezählt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ein Zaun, den niemand findet. Fünf Schornsteine voller alter Dohlen. Das Geld ist nicht weg. Es ist bei Ihnen."
+        },
+        {
+         "wer": "anwalt",
+         "text": "So könnte man es lesen. Mr Julian hätte es nie gelesen."
+        }
+       ],
+       "bricht": [
+        "rm_unterschlagung"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Sie wussten, was der Streifen mit Pell machen würde."
+      }
+     ],
+     "hilfe": "Seite vier endet mit einem Geräusch.",
+     "behauptungen": [
+      {
+       "text": "Ich wusste es nicht.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Ich rechnete mit einem Koffer. Mit dem anderen habe ich nicht gerechnet. Das schreiben Sie bitte auch auf."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Nach dem Brief haben Sie mich schon einmal gefragt.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Ich habe nicht geantwortet. Das war keine Lüge. Das war eine Pause."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Seite vier. „Etwas knistert.“ Es knistert noch immer, wenn Sie sich bücken. Tragen Sie den ganzen Brief unter Ihrer Weste?"
+        },
+        "Er sucht nach einem Loch in der Frage. Man sieht ihn suchen. Er findet keins.",
+        {
+         "wer": "anwalt",
+         "text": "Ja."
+        }
+       ],
+       "bricht": [
+        "rm_seite_vier"
+       ]
+      },
+      {
+       "text": "Als ich ins Zimmer kam, konnte ihm niemand mehr helfen.",
+       "mehr": [
+        {
+         "wer": "anwalt",
+         "text": "Ich habe nachgesehen. Zweimal. Ich bin kein Ungeheuer."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:e_ertappt"
+   ],
+   "gibt": [
+    "m_gestellt"
+   ],
+   "falsch": [
+    {
+     "wer": "anwalt",
+     "text": "Richtig. Und weiter? Sie hören zu früh auf. Das ist sonst meine Aufgabe."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Ein wahrer Satz gegen einen wahren Satz. So kommen wir nicht voran."
+    }
+   ],
+   "abbruch": [
+    "Oben singt Mrs Hobbs eine neue Strophe. Der Besen ist offenbar sehr gut versteckt. Mr Crane wischt ein Glas ab, und ihr fangt noch einmal an."
+   ],
+   "ende": [
+    "Er nimmt den Kneifer ab und reibt sich die Augen. Er sieht beinahe erleichtert aus.",
+    {
+     "wer": "anwalt",
+     "text": "Wissen Sie, wie lange mir niemand mehr eine Frage gestellt hat, auf die nur eine einzige Antwort passt?"
+    },
+    {
+     "wer": "ich",
+     "text": "Und die Ränder vom ersten Brief? Oben und unten?"
+    },
+    {
+     "wer": "anwalt",
+     "text": "Abgelegt. Ich werfe nie etwas fort. Wir schneiden nur."
+    },
+    "Er hört das Wort im selben Augenblick wie du.",
+    {
+     "wer": "ich",
+     "text": "Wir?"
+    },
+    "Mr Crane setzt den Kneifer wieder auf. Dahinter ist jetzt niemand mehr zu Hause."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_streifen",
+   "art": "handgriff",
+   "titel": "Der Rand",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Rand",
+    "auftrag": "Suche am Rand des Streifens. Finde vier Dinge.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "funde": [
+     {
+      "was": "fingerabdruck",
+      "x": 50,
+      "y": 50,
+      "gross": 1.1,
+      "dreh": 20,
+      "sicht": "offen",
+      "id": "glanz",
+      "name": "Eine blanke Stelle",
+      "text": "Auf dem letzten Wort ist das Papier ganz glatt. Da hat ein Daumen gelegen, die halbe Nacht."
+     },
+     {
+      "was": "durchdruck",
+      "x": 28,
+      "y": 12,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "fuesse",
+      "name": "Ein paar kleine Haken",
+      "text": "Am oberen Rand hängen blauschwarze Häkchen. Es sind die Füße von Buchstaben. Darüber stand also noch eine Zeile."
+     },
+     {
+      "was": "durchdruck",
+      "x": 70,
+      "y": 88,
+      "gross": 0.8,
+      "dreh": 180,
+      "sicht": "lupe",
+      "id": "spitzen",
+      "name": "Zwei feine Spitzen",
+      "text": "Unten ragen sie gerade noch ins Papier. So hoch reichen nur große Buchstaben. Es ging also weiter."
+     },
+     {
+      "was": "kratzer",
+      "x": 84,
+      "y": 16,
+      "gross": 0.9,
+      "dreh": 84,
+      "sicht": "lupe",
+      "id": "stufe",
+      "name": "Eine winzige Stufe",
+      "text": "Der Schnitt ist gerade wie ein Lineal. Nur an einer Stelle macht er einen Hopser, so klein wie ein Sandkorn. Die Schere hat eine Scharte."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "wachs",
+      "x": 14,
+      "y": 66,
+      "gross": 0.6,
+      "text": "Bienenwachs, von Pells Daumen. Es riecht noch immer nach Honig."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_durchdruck",
+   "art": "handgriff",
+   "titel": "Was der Brief zurückließ",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Was der Brief zurückließ",
+    "auftrag": "Der letzte Abdruck wurde herausgeschnitten. Aber Lord Edmund drückte beim Schreiben fest auf.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "schleifspur",
+      "x": 10,
+      "y": 50,
+      "gross": 1.1,
+      "dreh": 90,
+      "sicht": "offen",
+      "id": "falz",
+      "name": "Ein Rest im Falz",
+      "text": "Hier fehlt eine Seite. Der Schnitt ist gerade, und auf halber Höhe macht er einen winzigen Hopser."
+     },
+     {
+      "was": "durchdruck",
+      "x": 46,
+      "y": 22,
+      "gross": 1.5,
+      "sicht": "lampe",
+      "id": "dreissig",
+      "name": "„… dreißig Jahre lang …“",
+      "text": "Die Feder hat eine Rille ins Papier gedrückt. Er muss lange auf dieser Zeile gesessen haben."
+     },
+     {
+      "was": "durchdruck",
+      "x": 60,
+      "y": 62,
+      "gross": 1.5,
+      "dreh": -3,
+      "sicht": "lampe",
+      "id": "gelogen",
+      "name": "„… gelogen …“",
+      "text": "Ein einziges Wort. Es steht unter dem, was auf dem Streifen steht."
+     },
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 80,
+      "gross": 1.3,
+      "dreh": 2,
+      "sicht": "lampe",
+      "id": "morgen",
+      "name": "„Morgen …“",
+      "text": "Den Rest hat er schneller geschrieben. Man sieht nur noch Wellen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "bluete",
+      "x": 84,
+      "y": 30,
+      "gross": 0.8,
+      "text": "Ein gepresstes Veilchen. Daneben steht: Dienstag. Sie hat gelacht."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_mittwoch",
+   "art": "reihe",
+   "titel": "Zwei Briefe",
+   "text": [
+    "Lord Edmund hat denselben Brief zweimal geschrieben. Was geschah wann?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Lord Edmund schreibt den Brief und legt ihn zu den anderen in den Sekretär.",
+    "Um fünf schneidet jemand die Mitte heraus und legt sie obenauf.",
+    "Vor dem Dinner sucht Lord Edmund den Brief und findet ihn nicht.",
+    "Um halb zehn räumt Pell den Sekretär auf und liest fünf Wörter.",
+    "Um zehn bringt Pell den Tee. Lord Edmund schreibt alles noch einmal.",
+    "Es donnert.",
+    "Zwei Minuten später steht Mr Crane vor dem zweiten Brief."
+   ]
+  },
+  {
+   "id": "r_scheren",
+   "art": "zuordnen",
+   "titel": "Wer schneidet wie?",
+   "text": [
+    "Vier Papiere, vier Werkzeuge. Was hat was zerschnitten?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Der Streifen: gerade wie ein Lineal, mit einem winzigen Hopser",
+    "Das Käsepapier: krumm, mit Schuppen daran",
+    "Das Notenblatt: lauter zierliche kleine Bögen",
+    "Das Rennprogramm: feucht und in Fetzen"
+   ],
+   "rechts": [
+    "Die Kranichschere von Mr Crane",
+    "Die Fischschere von Mrs Hobbs",
+    "Die Stickschere von Lady Constance",
+    "Mr Julians Zähne"
+   ]
+  },
+  {
+   "id": "r_koffer",
+   "art": "auswahl",
+   "titel": "Drei kleine Dinge",
+   "text": [
+    "Was soll Pell bei sich haben? Wähle drei."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    1,
+    3,
+    4
+   ],
+   "optionen": [
+    "Die Rechnung für die zerbrochene Tasse",
+    "Ein Putztuch, frisch gewaschen",
+    "Der silberne Leuchter, der große",
+    "Der Zinnsoldat „Für A.“",
+    "Ein Apfel, blank poliert",
+    "Mr Cranes Pudding"
+   ]
+  },
+  {
+   "id": "r_frage",
+   "art": "auswahl",
+   "titel": "Die richtige Frage",
+   "text": [
+    "Tilly antwortet genau auf das, was du fragst. Was fragst du?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    2
+   ],
+   "optionen": [
+    "Ist Mr Crane ein guter Mensch?",
+    "Waren Sie am Mittwoch im Arbeitszimmer?",
+    "Welches Papier hat Mr Crane am Mittwoch geschnitten?",
+    "Haben Sie mir etwas zu sagen?",
+    "Finden Sie das eigentlich richtig?"
+   ]
+  },
+  {
+   "id": "r_rechnungen",
+   "art": "zuordnen",
+   "titel": "Der unsichtbare Zaun",
+   "text": [
+    "Vier Rechnungen. Was sagen Pells Papiere dazu?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Ein Zaun um den Teich",
+    "Ein neues Dach für Silas",
+    "Die Standuhr, viermal gestellt",
+    "Fünf neue Schornsteine"
+   ],
+   "rechts": [
+    "Mr Julian, nass, zum dritten Mal in diesem Jahr. Trockene Socken ausgegeben.",
+    "Abgelehnt. Er mag die Tropfen.",
+    "Geht vier Minuten nach, wie immer. Seine Lordschaft wünscht es so.",
+    "Dohlen gezählt. Es sind noch immer dieselben."
+   ]
+  },
+  {
+   "id": "r_falle",
+   "art": "auswahl",
+   "titel": "Ein wahrer Satz",
+   "text": [
+    "Mr Crane steht in der Halle und hört zu. Was sagst du, damit er sofort in den Keller geht? Lügen darfst du nicht."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    3
+   ],
+   "optionen": [
+    "Im Keller liegt überhaupt nichts.",
+    "Ich weiß, was hinter dem Pflaumenmus steckt.",
+    "Der Kahn kommt heute schon um drei.",
+    "Mrs Hobbs räumt gleich den Keller auf. Sie fängt beim Pflaumenmus an."
+   ]
+  },
+  {
+   "id": "l_keller",
+   "titel": "Appetit auf Pflaumenmus",
+   "text": [
+    "Bleib hinter ihm. Wenn seine Knie knacken, bleibt er stehen und sieht sich um."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "anwalt",
+    "start": "an_der_garderobe",
+    "schwer": "mittel",
+    "ich": [
+     12.5,
+     9.5
+    ],
+    "weg": [
+     "tuer_hall_dining",
+     {
+      "ort": "an_den_leuchtern",
+      "pause": 2,
+      "umdrehen": true
+     },
+     "tuer_kitchen_dining",
+     {
+      "ort": "bei_koechin",
+      "pause": 2.5,
+      "umdrehen": true
+     },
+     "tuer_kitchen_cellar",
+     {
+      "ort": "am_kellerregal",
+      "pause": 1
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "anwalt",
+     "text": "Gehen Sie ruhig vor. Ich vertrete mir nur die Beine. Beide."
+    },
+    "Er kehrt zur Garderobe zurück und zählt seine Handschuhe. Er wird es gleich noch einmal versuchen. Der Besen ist ja noch unterwegs."
+   ],
+   "verloren": [
+    "Er ist weg. Für einen Mann mit solchen Knien ist das eine Leistung."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "rm_durchdruck",
+    "rm_loeschblatt"
+   ],
+   "zeilen": [
+    "Das Löschblatt vom Mittwoch und die Rillen im Buch sagen dasselbe. Dreißig Jahre lang habe ich gesagt. Es war gelogen.",
+    "Du hattest die andere Hälfte schon vor dem Dinner in der Hand. Du wusstest nur nicht, wovon."
+   ],
+   "gibt": [
+    "rm_dasselbe"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_streifen",
+   "text": "Sieh dir den Streifen genau an. Nicht die Wörter, den Rand.",
+   "hilfen": [
+    "Er liegt auf dem Hallentisch, direkt vor dir.",
+    "Mit der Lupe findest du oben, unten und mitten im Schnitt etwas."
+   ],
+   "fertig": [
+    "rm_gerade_kanten"
+   ]
+  },
+  {
+   "id": "z_kopie",
+   "text": "Über den fünf Wörtern stand etwas und darunter auch. Was?",
+   "hilfen": [
+    "Lord Edmund hat von jedem Brief einen Abdruck behalten. Das Buch „Briefe“ liegt im Sekretär.",
+    "Halte die Lampe ganz flach. Dann werfen die Wörter Schatten."
+   ],
+   "wenn": [
+    "rm_gerade_kanten"
+   ],
+   "fertig": [
+    "rm_durchdruck"
+   ]
+  },
+  {
+   "id": "z_zwei",
+   "text": "Lord Edmund schrieb bis zum Donner. Der Streifen war da schon trocken. Wie kann das sein?",
+   "hilfen": [
+    "Frag Doktor Marsh nach der Tinte. Und Lady Constance, was ihr Mann vor dem Dinner gesucht hat.",
+    "Danach bring am Schreibtisch den Mittwoch in die richtige Reihenfolge."
+   ],
+   "wenn": [
+    "rm_durchdruck"
+   ],
+   "fertig": [
+    "rm_zwei_briefe"
+   ]
+  },
+  {
+   "id": "z_schere",
+   "text": "Finde die Schere, die so schneidet.",
+   "hilfen": [
+    "Mr Crane schneidet gern. Bitte ihn um seine Schere.",
+    "Vergleiche die Schnitte auf dem Lesetisch in der Bibliothek. Dort ist das beste Licht."
+   ],
+   "wenn": [
+    "rm_gerade_kanten"
+   ],
+   "fertig": [
+    "rm_scharte"
+   ]
+  },
+  {
+   "id": "z_tilly",
+   "text": "Tilly hat es gesehen. Stell ihr die richtige Frage.",
+   "hilfen": [
+    "Sie antwortet auf das, was du fragst, und auf nichts anderes. Setz dich zu ihr auf die Treppe.",
+    "Nicht ob. Nicht warum. Frag nach dem Papier."
+   ],
+   "wenn": [
+    "rm_scharte",
+    "rm_zwei_briefe"
+   ],
+   "fertig": [
+    "rm_tilly_papier"
+   ]
+  },
+  {
+   "id": "z_geld",
+   "text": "Was hatte Mr Crane davon?",
+   "hilfen": [
+    "Seine Rechnungen liegen im Buch „Geld“. Pells Quittungen haben einen eigenen Schrank in der Küche."
+   ],
+   "wenn": [
+    "rm_scharte",
+    "rm_zwei_briefe"
+   ],
+   "fertig": [
+    "rm_unterschlagung"
+   ]
+  },
+  {
+   "id": "z_keller",
+   "text": "Mr Crane hat Appetit auf Pflaumenmus. Seit wann?",
+   "hilfen": [
+    "Sprich mit Mrs Hobbs über den Vorratskeller.",
+    "Greif im Keller hinter die letzten Gläser."
+   ],
+   "wenn": [
+    "rm_tilly_papier",
+    "rm_unterschlagung"
+   ],
+   "fertig": [
+    "rm_umschlag"
+   ]
+  },
+  {
+   "id": "z_falle",
+   "text": "Lass den Umschlag liegen und bring Mr Crane dazu, ihn zu holen.",
+   "hilfen": [
+    "Er prüft jeden Satz. Es muss also ein wahrer sein. Mrs Hobbs kann dir dabei helfen.",
+    "Lass den Satz an der Tür zwischen Küche und Speisesaal fallen."
+   ],
+   "wenn": [
+    "rm_umschlag"
+   ],
+   "fertig": [
+    "ereignis:e_falle"
+   ]
+  },
+  {
+   "id": "z_folgen",
+   "text": "Folge Mr Crane in den Keller.",
+   "hilfen": [
+    "Fang an der Flügeltür zum Speisesaal an, sobald er losgeht.",
+    "Sprich ihn dann an und lies seine Sätze zu Ende. Tillys Aussage, die zwei Briefe, seine Rechnungen und Seite vier helfen dir."
+   ],
+   "wenn": [
+    "ereignis:e_falle"
+   ],
+   "fertig": [
+    "verhoer:v_keller"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib auf, was im Polizeibericht nicht steht.",
+   "hilfen": [
+    "Nur für dich. In dein eigenes Buch."
+   ],
+   "wenn": [
+    "ereignis:e_halle"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "stove_18_1",
+   "zeilen": [
+    "Im Ofen steht ein Teller Eintopf. Auf dem Deckel liegt ein Zettel: „Pell. Aufessen!“ Mrs Hobbs hat ihn hingestellt und dann erst nachgedacht."
+   ]
+  },
+  {
+   "id": "piano_2_8",
+   "zeilen": [
+    "Zwischen den Saiten liegt ein Zettel, schon ganz vergilbt. „Bitte weitersingen. Die Tür ist zu, ich höre nichts. E.“"
+   ]
+  },
+  {
+   "id": "bookshelf_11_1",
+   "zeilen": [
+    "Das Moor und seine Frösche, Band zwei. Als Lesezeichen dient ein Einkaufszettel von Pell. Ganz unten steht: „Etwas Schönes.“ Es ist abgehakt."
+   ]
+  },
+  {
+   "id": "cabinet_27_8",
+   "zeilen": [
+    "Zwölf Gedecke. Ganz hinten steht ein kleiner Kinderteller mit einem Raben darauf. Er ist nie benutzt worden. Jemand hat ihn dreißig Jahre lang abgestaubt."
+   ]
+  },
+  {
+   "id": "barrel_26_1",
+   "zeilen": [
+    "Äpfel, bis obenhin. Einer glänzt. Er liegt für den nächsten März bereit."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_falle",
+   "zeilen": [
+    "Mrs Hobbs marschiert durch die Halle in den Garten, um einen Besen zu suchen. Sie lässt sich Zeit. Sie singt sogar.",
+    "Mr Crane hängt seinen Mantel wieder auf. Er zieht die Handschuhe für Donnerstag an."
+   ],
+   "wenn": [
+    "m_falle"
+   ],
+   "personen": {
+    "koechin": "am_rosenbeet",
+    "zofe": "bei_zofe",
+    "anwalt": "an_der_garderobe"
+   }
+  },
+  {
+   "id": "e_ertappt",
+   "zeilen": [
+    "Ihr steht einander gegenüber, zwischen Pflaumenmus und sauren Gurken. Irgendwo tropft es. Er steckt den Umschlag nicht ein. Das ist bemerkenswert.",
+    {
+     "wer": "anwalt",
+     "text": "Bitte. Fragen Sie. Aber fragen Sie genau. Sie sind heute recht gut darin."
+    }
+   ],
+   "wenn": [
+    "m_ertappt"
+   ],
+   "zu": [
+    27.5,
+    4.5
+   ],
+   "personen": {
+    "anwalt": "am_kellerregal"
+   }
+  },
+  {
+   "id": "e_handel",
+   "zeilen": [
+    {
+     "wer": "anwalt",
+     "text": "Zwei Papiere. Eins ist für das Haus und eins für Pell. Ich mache Ihnen einen Vorschlag."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Ich gehe hinauf und habe das Testament gefunden. Das ist wahr. Sie bekommen den Brief, ganz und ungeschnitten. Das ist auch wahr. Nach dem Zaun fragt niemand."
+    },
+    "Er zieht ein gefaltetes Blatt unter der Weste hervor. Darauf steht in blauschwarzer Tinte ein Name, den im Haus nur Silas benutzt."
+   ],
+   "wenn": [
+    "verhoer:v_keller"
+   ],
+   "gibt": [
+    "rm_wir"
+   ],
+   "titel": "Ein Vorschlag",
+   "wahl": {
+    "frage": "Was tust du?",
+    "optionen": [
+     {
+      "id": "handel",
+      "text": "Geben Sie mir den Brief.",
+      "zeilen": [
+       "Er legt ihn dir in die Hand. Das Papier ist warm von seiner Weste.",
+       {
+        "wer": "anwalt",
+        "text": "Sehen Sie. Man muss gar nicht lügen. Man muss sich nur einig sein."
+       },
+       "Du hast, was Pell braucht. Du sagst dir das auf jeder Stufe. Es sind elf Stufen."
+      ],
+      "gibt": [
+       "g_rm_crane_handel"
+      ]
+     },
+     {
+      "id": "offen",
+      "text": "Nein. Das fragen wir oben, vor allen.",
+      "zeilen": [
+       {
+        "wer": "anwalt",
+        "text": "Vor allen. Das wird unbequem."
+       },
+       {
+        "wer": "ich",
+        "text": "Für wen?"
+       },
+       "Er denkt nach. Dann hält er dir die Kellertür auf."
+      ],
+      "gibt": [
+       "g_rm_crane_offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_halle",
+   "zeilen": [
+    "Mr Crane stellt sich in die Mitte der Halle. Er hebt den Umschlag hoch, damit auch Mrs Hobbs mit ihrem Besen ihn sieht.",
+    {
+     "wer": "anwalt",
+     "text": "Ich habe das Testament von Lord Edmund gefunden. Im Keller, zwischen Pflaumenmus und sauren Gurken."
+    },
+    "Jedes Wort ist wahr. So wird es am Samstag in der Zeitung stehen.",
+    "Lady Constance bricht das Siegel. Ihre Stimme trägt bis unters Dach.",
+    {
+     "wer": "witwe",
+     "text": "„Ravensmoor und alles Übrige gehört Ambrose Pell, meinem Sohn. Er wird fragen, ob das ein Irrtum ist. Sagt ihm: Nein.“"
+    },
+    "Die Standuhr macht ein Geräusch. Sie steht seit gestern. Es war Mrs Hobbs."
+   ],
+   "wenn": [
+    "wahl:e_handel=handel|wahl:e_handel=offen"
+   ],
+   "gibt": [
+    "rm_testament"
+   ],
+   "titel": "Vor allen",
+   "zu": "am_treppenaufgang",
+   "personen": {
+    "anwalt": [
+     14.5,
+     11.5
+    ],
+    "witwe": [
+     13.5,
+     10.5
+    ],
+    "neffe": "am_laeufer",
+    "koechin": [
+     16.5,
+     12.5
+    ],
+    "aerztin": "an_der_standuhr",
+    "zofe": [
+     12.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "id": "e_sohn",
+   "zeilen": [
+    {
+     "wer": "neffe",
+     "text": "Sein Sohn. Pell war sein Sohn."
+    },
+    "Er sieht dich an. Du hattest versprochen, es niemandem zu sagen. Nun hat es Lord Edmund selbst getan.",
+    {
+     "wer": "neffe",
+     "text": "Und er dachte, er sei es nicht. Er sitzt jetzt in einem Kahn und denkt, er sei es nicht!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "!g_rm_pell_offen"
+   ]
+  },
+  {
+   "id": "e_vetter",
+   "zeilen": [
+    {
+     "wer": "neffe",
+     "text": "Mein Sohn. Da steht: mein Sohn. Und Pell denkt noch immer das Gegenteil!"
+    },
+    "Julian sieht zur Tür, als könnte er dem Kahn hinterherschwimmen."
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "g_rm_pell_offen"
+   ]
+  },
+  {
+   "id": "e_offen",
+   "zeilen": [
+    {
+     "wer": "ich",
+     "text": "Mr Crane. Tragen Sie einen Brief bei sich, der Ihnen nicht gehört?"
+    },
+    "Es ist sehr still. Er könnte lügen. Es wäre das erste Mal.",
+    {
+     "wer": "anwalt",
+     "text": "Ja."
+    },
+    "Er legt ihn auf den Hallentisch, neben die gefalteten Handschuhe. Lady Constance hält ihm das Buch „Geld“ hin und eine Feder.",
+    {
+     "wer": "witwe",
+     "text": "Zweihundertzwanzig Pfund. Ich habe früher Gagen ausgezahlt, Mr Crane. Ich kann sehr gut rechnen."
+    },
+    "Er schreibt einen Scheck. Er verlangt eine Quittung. Damit ist es streng genommen kein Diebstahl mehr, nur noch ein Irrtum."
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "g_rm_crane_offen"
+   ]
+  },
+  {
+   "id": "e_still",
+   "zeilen": [
+    "Alle reden durcheinander. Niemand fragt Mr Crane, was er im Keller wollte. Er sieht zu dir herüber und nickt, wie man einem Kollegen zunickt.",
+    "Der Brief in deiner Tasche wiegt fast nichts. Du spürst ihn bei jedem Atemzug."
+   ],
+   "wenn": [
+    "ereignis:e_halle",
+    "g_rm_crane_handel"
+   ]
+  },
+  {
+   "id": "e_abreise",
+   "zeilen": [
+    "Silas kommt allein zurück. Er hat die ganze Fahrt lang auf den leeren Platz gesehen, das merkt man ihm an.",
+    {
+     "wer": "gaertner",
+     "text": "Er hat gesagt: Achte auf die dritte Diele. Sonst nichts."
+    },
+    "Mr Crane knöpft den Mantel zu. Vor Tilly bleibt er stehen und gibt ihr eine kleine Karte. Darauf sind ein Kranich und eine Adresse in London, sonst nichts.",
+    {
+     "wer": "anwalt",
+     "text": "Falls Sie einmal Arbeit suchen, bei der man gute Augen braucht. Und einen ruhigen Mund."
+    },
+    "Tilly steckt die Karte in die Schürze. Dann merkt sie, dass du zusiehst.",
+    {
+     "wer": "zofe",
+     "text": "Haben Sie mich etwas gefragt?"
+    },
+    "Sie sagt es ganz leise. Du wünschst dir, sie hätte es frech gesagt."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "gibt": [
+    "rm_brief_zu",
+    "rm_karte"
+   ],
+   "titel": "Fünf Uhr",
+   "zu": "vor_dem_portal",
+   "personen": {
+    "gaertner": [
+     16.5,
+     14.4
+    ],
+    "anwalt": [
+     15.5,
+     13.5
+    ],
+    "zofe": [
+     13.5,
+     13.5
+    ],
+    "aerztin": null,
+    "witwe": "bei_witwe",
+    "koechin": "bei_koechin",
+    "neffe": "treffpunkt_salon"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Was im Polizeibericht nicht steht",
+  "saetze": [
+   "Der Streifen in Pells Medaillon war die Mitte von {was}.",
+   "Am Mittwoch um fünf hat {wer} ihn zurechtgeschnitten.",
+   "Es gab eine Zeugin, nämlich {zeugin}. Sie wartete auf {frage}.",
+   "Einen Erben, der {erbe}, konnte er nicht brauchen.",
+   "Darum lag obenauf ein Satz, der {satz}."
+  ],
+  "hilfen": [
+   "Es gab zwei Briefe. Der Streifen ist der ältere.",
+   "Der Satz war nicht falsch. Es fehlte nur der Rest."
+  ],
+  "luecken": {
+   "was": {
+    "liste": "dinge",
+    "wort": 1
+   },
+   "wer": {
+    "liste": "personen",
+    "wort": 2
+   },
+   "zeugin": {
+    "liste": "personen",
+    "wort": 0
+   },
+   "frage": {
+    "liste": "sachen",
+    "wort": 0
+   },
+   "erbe": {
+    "liste": "saetze",
+    "wort": 1
+   },
+   "satz": {
+    "liste": "saetze",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "dinge": [
+    {
+     "text": "einem Kochrezept"
+    },
+    {
+     "text": "Lord Edmunds erstem Brief"
+    },
+    {
+     "text": "der Gästeliste"
+    }
+   ],
+   "personen": [
+    {
+     "text": "Tilly Wren"
+    },
+    {
+     "text": "Mrs Hobbs"
+    },
+    {
+     "text": "Mr Crane"
+    }
+   ],
+   "sachen": [
+    {
+     "text": "die richtige Frage"
+    },
+    {
+     "text": "den Pudding"
+    }
+   ],
+   "saetze": [
+    {
+     "text": "wahr war und doch gelogen"
+    },
+    {
+     "text": "jede Quittung aufhebt"
+    },
+    {
+     "text": "gern Karten spielt"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_halle"
+  ]
+ }
+}

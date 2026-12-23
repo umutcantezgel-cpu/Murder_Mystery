@@ -1,0 +1,738 @@
+@kapitel minuten=50 start=im_windfang zeit=tag ende=ereignis:torte braucht=blatt_schlosskeller_halb,riss_schlosskeller,f_rueckseite,f_can_gesteht,f_fatma_wahr,f_brief,f_bund,f_daumen,f_vorher nimmt=f_schneider_warm,f_zwei_nachrichten,f_brot,f_serviette,f_gaestebuch,f_schnitt_gut,f_radio_dame,f_wojtek_wahr,f_ausweis,f_schrank
+# Die andere Hälfte
+= The Other Half
+* Eine Nachricht kommt an, sieben Stunden zu spät und doch noch rechtzeitig.
+= A message arrives, seven hours too late and yet just in time.
+
+@vorspann
+Viertel nach sieben. Der Himmel über dem Schloss ist rosa wie der Zuckerguss auf der Torte, die noch immer niemand angeschnitten hat.
+= A quarter past seven. The sky above the castle is as pink as the icing on the cake that nobody has cut yet.
+Unten an der Straße stehen neunzehn Leute im Kreis und lesen, was die Welt ihnen seit gestern geschrieben hat. Zwölf Geburtstagsgrüße, vier Rabatte und eine Mutter, die wissen will, ob jemand warm angezogen ist.
+= Down by the road nineteen people are standing in a circle, reading what the world has written to them since yesterday. Twelve birthday greetings, four discounts and one mother wanting to know whether somebody is dressed warmly enough.
+Pling. Fatma sieht auf ihr Handy. Dann hält sie es dir hin, mit ausgestrecktem Arm.
+= Ping. Fatma looks at her phone. Then she holds it out to you, at arm’s length.
+„Lies du“, sagt sie. „Ich habe schon einmal nur die Hälfte gelesen.“
+= “You read it,” she says. “I’ve already read only half of it once.”
+
+@abspann
+Serkan fährt viermal. Beim letzten Mal sitzt du vorn, mit einem Teller Torte auf den Knien, und siehst das Schloss im Spiegel kleiner werden.
+= Serkan makes four trips. On the last one you are sitting in the front, a plate of cake on your lap, watching the castle grow smaller in the mirror.
+In deinem Dienstbuch steht jetzt der erste ganze Bericht. Wer, womit, wo, warum. Darunter hast du geschrieben: Der Fall ist gelöst.
+= Your logbook now contains its first full report. Who, with what, where, why. Below it you have written: The case is solved.
+Zwischen den Seiten liegt ein Stück schwarzes Papier. Es hat eine Nase, eine Brille und ein beleidigtes Kinn.
+= Between the pages lies a piece of black paper. It has a nose, a pair of glasses and an offended chin.
+Du setzt den Stift noch einmal an. Etwas fehlt. Diesmal weißt du auch, wer es hat.
+= You put pen to paper once more. Something is missing. And this time you have an idea who has it.
+
+@neu ebert coat=#4c5a4a hair=#c9c4bb hat=none build=small outfit=suit gender=w
+# Frau Ebert
+= Ms. Ebert
+* Von der Stiftung, steht seit fünf Uhr früh
+= From the foundation, up since five in the morning
+
+@personen fatma=15.5/20.5 can=15.5/18.5 schneider=an_anrichte ebert=vor_theke serkan=am_aussentor enes=hinter_theke_mitte leyla=am_linken_buffet emine=13.5/15.5 ahmet=am_rechten_buffet aylin=16.5/12.5 olli=vor_bogentuer kaan=3.5/9.5 dilara=an_der_vitrine selin=an_der_ruestung tim=hinter_theke_ost baran=ost_bank tugba=an_der_wandtafel hakan=ost_tafel_west johanna=saalmitte murat=theke_ostende meryem=am_kamin zeynep=west_bank_nord
+
+// ------------------------------------------------------------- Fakten
+@fakt f_zweite_haelfte schrift
+# Was um sieben ankam
+= What arrived at seven
+Drei graue Sprechblasen, in der falschen Reihenfolge. Das Netz hatte es eilig. Darunter ein Satz von Can: „es tut mir leid. ruf mich an. can“
+= Three grey speech bubbles, in the wrong order. The network was in a hurry. Below them a sentence from Can: “i’m sorry. call me. can”
+- Gebt ihr welche und lasst sie zeichnen, so lange sie will.
+= Give her a pair and let her draw for as long as she likes.
+- Endlich mal eine, die hinsieht.
+= At last, somebody who really looks.
+- Nicht ohne Handschuhe.
+= Not without gloves.
+@fakt blatt_schlosskeller_ganz schrift bleibt
+# Die ganze Nachricht
+= The whole message
+So hat Herr Schneider es geschrieben, am Donnerstag um acht Minuten nach elf. Erst die Keule, dann das Pflaster.
+= This is how Mr. Schneider wrote it, on Thursday at eight minutes past eleven at night. First the club, then the plaster.
+- Die Studentin fasst mir die Schatulle nicht an.
+= The student is not to touch my box.
+- Nicht ohne Handschuhe.
+= Not without gloves.
+- Gebt ihr welche und lasst sie zeichnen, so lange sie will.
+= Give her a pair and let her draw for as long as she likes.
+- Endlich mal eine, die hinsieht.
+= At last, somebody who really looks.
+@fakt f_weisse_handschuhe ding bleibt
+# Ein Paar weiße Handschuhe
+= A pair of white gloves
+Baumwolle, neu, noch mit Pappstreifen. Sie lagen seit Donnerstag im Schlüsselkasten. Auf dem Zettel steht in brummiger Schrift: „Für die Studentin.“
+= Cotton, new, still on their strip of cardboard. They have been in the key cabinet since Thursday. In gruff handwriting the note says: “For the student.”
+@fakt f_ebert_antwort aussage bleibt
+# Frau Eberts Antwort in der Gruppe
+= Ms. Ebert’s reply in the group
+Am Freitag um sechs Uhr früh schrieb sie: „EINVERSTANDEN. HANDSCHUHE LIEGEN BEREIT. EBERT.“ Die Erlaubnis gab es also. Nur eine Person wusste nichts davon.
+= On Friday at six in the morning she wrote: “AGREED. GLOVES ARE READY. EBERT.” So there was permission all along. Only one person didn’t know.
+@fakt f_ebert_ja aussage bleibt
+# Kein Fall für die Polizei
+= Not a matter for the police
+Frau Ebert hat die Schatulle geprüft: unversehrt, drei Tropfen Wachs. In ihr Formular schreibt sie: „Ausleihe ohne Quittung. Quittung wird nachgereicht.“
+= Ms. Ebert has examined the box: undamaged, three drops of wax. On her form she writes: “Borrowed without a receipt. Receipt to follow.”
+@fakt f_frage_gestellt aussage bleibt
+# Die Frage, endlich
+= The question, at last
+„Guten Morgen, Herr Schneider. Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?“ Sie hatte sie schon in der Hand, als sie fragte. Aber sie hat gefragt.
+= “Good morning, Mr. Schneider. Might I perhaps draw your box one day?” She was already holding it when she asked. But she did ask.
+@fakt f_schneider_antwort aussage bleibt
+# Was Herr Schneider sagte
+= What Mr. Schneider said
+Erst: „Sie haben mir eine Beule gemacht!“ Dann eine Pause. Dann: „Montag. Zehn Uhr. Bringen Sie einen weichen Bleistift mit.“
+= First: “You gave me a bump on the head!” Then a pause. Then: “Monday. Ten o’clock. Bring a soft pencil.”
+@fakt f_we_never_lie gedanke bleibt
+# Drei Wörter Englisch
+= Three English words
+„never lie. We“. Davor stand vermutlich ein „We“. Wir lügen nie. Wir. Und dann? Der Satz geht weiter, auf einem anderen Stück Papier. Jemand hat sogar den eigenen Wahlspruch zerschnitten.
+= “never lie. We”. There was probably a “We” before it. We never lie. We. And then? The sentence goes on, on another piece of paper. Somebody has even cut up their own motto.
+@fakt f_marcy_wusste aussage bleibt
+# Woher wusste sie das?
+= How did she know?
+Um zwanzig nach acht rief Marcy Ellison an und fragte nach der Beule. Da hatte noch niemand den Keller verlassen, der davon erzählt haben könnte.
+= At twenty past eight Marcy Ellison phoned and asked about the bump. At that point nobody who could have told her about it had left the cellar.
+@fakt f_mailbox aussage amRand
+# Drei Nachrichten von Marlies
+= Three messages from Marlies
+Um elf: „Tragen Sie flache Schuhe?“ Um eins: „Ich bleibe noch ein wenig wach.“ Um fünf: „Sie haben sicher einen guten Grund.“
+= At eleven: “Are you wearing flat shoes?” At one: “I shall stay up a little longer.” At five: “I am sure you have a good reason.”
+
+// ------------------------------------------------------------- Stellen
+@stelle netz ort=am_aussentor
+# Zwei Balken Empfang
+= Two bars of reception
+Wenn man genau in der Mitte des Tores steht und den Arm hebt, geht es auch hier. Dein Handy zittert dreimal.
+= If you stand exactly in the middle of the gateway and raise your arm, it works here too. Your phone shivers three times.
++griff mailbox gibt=f_mailbox
+# Marlies’ Nachrichten abhören
+= Listen to Marlies’s messages
+Drei Nachrichten, jede mit Datum, Uhrzeit und vollem Namen. Du sagst laut: „Mir geht es gut.“ Niemand hört es, aber es hilft.
+= Three messages, each with the date, the time and her full name. You say aloud: “I’m fine.” Nobody hears, but it helps.
+
+@stelle tisch9 ort=am_rechten_buffet
+# Ein freier Fleck auf dem Buffet
+= A clear space on the buffet
+Lejla hat einen Teller zur Seite geschoben und den Tisch abgewischt. Hier kann man zwei Hälften nebeneinanderlegen.
+= Lejla has pushed a plate aside and wiped the table. Here you can lay two halves side by side.
++griff legen raetsel=r_haelften
+# Die Nachricht zusammensetzen
+= Put the message together
+Fatma liest es. Sie liest es noch einmal, von oben. Dann legt sie das Handy hin und hält sich mit beiden Händen am Tisch fest.
+= Fatma reads it. She reads it again, from the top. Then she puts the phone down and holds on to the table with both hands.
+fatma: Endlich mal eine, die hinsieht.
+= At last, somebody who really looks.
+fatma: Das stand da. Am Donnerstag schon.
+= It said that. On Thursday already.
+
+@stelle schluesselkasten9 ort=2.5/6.5
+# Der graue Schlüsselkasten
+= The grey key cabinet
+„Handschuhe liegen bereit“, hat Frau Ebert geschrieben. Du hast den Bund noch in der Tasche. Neun Schlüssel, und einer davon ist winzig.
+= “Gloves are ready,” Ms. Ebert wrote. You still have the keys in your pocket. Nine keys, and one of them is tiny.
++griff aufschliessen raetsel=r_schluessel gibt=f_weisse_handschuhe
+# Den Kasten aufschließen
+= Unlock the cabinet
+Haken, Haken, Haken. Und ganz unten, auf einem gefalteten Taschentuch, etwas Weißes.
+= Hook, hook, hook. And right at the bottom, on a folded handkerchief, something white.
+
+@stelle briefplatz ort=13.5/16.5 wenn=blatt_schlosskeller_ganz
+# Emines Tisch
+= Emine’s table
+Fatma hat den angefangenen Brief vor sich hingelegt. Viermal „dürfte ich vielleicht“. Weiter ist sie nie gekommen.
+= Fatma has laid the unfinished letter in front of her. Four times “might I perhaps”. She never got any further.
++griff satz raetsel=r_frage gibt=m_satz
+# Den Satz gemeinsam zu Ende bringen
+= Finish the sentence together
+Emine liest mit rotem Stift in der Hand mit. Sie streicht nichts an.
+= Emine reads along with a red pen in her hand. She doesn’t mark a thing.
+
+@stelle vitrine9 ort=2.5/4.5
+# Die Vitrine
+= The display case
+Der blaue Samt ist glatt gebürstet. Azra hat einen Zettel danebengestellt: „Kommt gleich wieder.“
+= The blue velvet has been brushed smooth. Azra has put a note beside it: “Back shortly.”
++griff zurueck wenn=ereignis:frage gibt=m_zurueck
+# Die Schatulle zurücklegen
+= Put the box back
+Ihr macht es zu dritt. Herr Schneider hält die Scheibe, du hältst das Tuch, und Fatma hält die Schatulle, in weißen Handschuhen. Sie passt genau in ihren Abdruck. Es klingt wie ein leises Seufzen.
+= You do it together, the three of you. Mr. Schneider holds the pane, you hold the cloth, and Fatma holds the box, wearing white gloves. It fits exactly into its imprint. It sounds like a soft sigh.
+
+@stelle bogen9 ort=ost_tafel_kopf
+# Der alte Papierfetzen
+= The scrap of old paper
+Du legst den Schattenriss auf die Tafel, mit der Rückseite nach oben. Die Morgensonne fällt durch die braune Tinte.
+= You lay the silhouette on the table, face down. The morning sun shines through the brown ink.
++griff lesen9 raetsel=r_wahlspruch
+# Die drei Wörter ergänzen
+= Complete the three words
+Du schreibst es in dein Buch, auf Deutsch und auf Englisch. In beiden Sprachen klingt es wie ein Versprechen. Und wie eine Ausrede.
+= You write it in your book, in German and in English. In both languages it sounds like a promise. And like an excuse.
+
+@stelle ruestung9 ort=1.5/6.5
+# Der Ritter
+= The knight
+Sibel hat ihm den Kopf wieder aufgesetzt, ganz allein. Sie hat ihm dabei etwas zugeflüstert. Das Visier steht jetzt ein bisschen offen.
+= Sibel has put his head back on, all by herself. She whispered something to him while she did it. The visor is now slightly open.
++griff gruss9
+# Dem Ritter die Hand geben
+= Shake the knight’s hand
+Kalt, aber höflich. Ihr habt eine Nacht zusammen gearbeitet. Das verbindet.
+= Cold, but polite. You have worked a night together. That forms a bond.
+
+@stelle gaestebuch9 ort=15.5/18.5 wenn=ereignis:frage
+# Das Gästebuch
+= The visitors’ book
+Heute haben viele etwas hineingeschrieben. „Sehr kalt, aber schön.“ „Braun ist eine tolle Farbe.“ „Danke für das Eis.“ Und ein Daumen, winzig klein, mit Fingernagel.
+= Many people have written something in it today. “Very cold, but lovely.” “Brown is a great colour.” “Thanks for the ice.” And a thumb, tiny, complete with fingernail.
++griff eintragen
+# Dich eintragen
+= Sign the book
+Du überlegst lange. Dann schreibst du: „Alles heil. Fast.“ Und deinen Namen.
+= You think for a long time. Then you write: “All in one piece. Almost.” And your name.
+
+@stelle kamin9 ort=2.5/14.5
+# Der Kamin
+= The fireplace
+Hana hat ihn gefegt. Man könnte daraus essen. Damir hat es bereits versucht.
+= Hana has swept it. You could eat out of it. Damir has already tried.
+
+@stelle torte9 ort=vorrat_mitte
+# Die Mitternachtstorte
+= The midnight cake
+Drei Stockwerke, sieben Stunden zu spät. Jemand hat das fehlende Stück Zuckerguss mit Puderzucker geflickt. Die kleine Figur mit dem Hut hat jetzt keine Augenbinde mehr. Jemand hat ihr zwei Punkte als Augen gemalt.
+= Three tiers, seven hours late. Somebody has patched the missing piece of icing with icing sugar. The little figure in the hat no longer has a blindfold. Somebody has painted on two dots for eyes.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_haelften art=reihe gibt=blatt_schlosskeller_ganz
+# Zwei Hälften
+= Two halves
+Oben liegt Fatmas Satz vom Freitag. Bring alle vier Zeilen in die Reihenfolge, in der Herr Schneider sie geschrieben hat.
+= At the top is Fatma’s sentence from Friday. Put all four lines in the order in which Mr. Schneider wrote them.
++teile
+Die Studentin fasst mir die Schatulle nicht an.
+= The student is not to touch my box.
+Nicht ohne Handschuhe.
+= Not without gloves.
+Gebt ihr welche und lasst sie zeichnen, so lange sie will.
+= Give her a pair and let her draw for as long as she likes.
+Endlich mal eine, die hinsieht.
+= At last, somebody who really looks.
+? Der Satz, den Fatma kennt, kommt zuerst. Er geht weiter.
+= The sentence Fatma knows comes first. It continues.
+? „Gebt ihr welche.“ Welche was? Das muss davor stehen.
+= “Give her a pair.” A pair of what? That must come before.
+? Nicht an. Nicht ohne Handschuhe. Gebt ihr welche. Endlich mal eine.
+= Not to touch. Not without gloves. Give her a pair. At last, somebody.
+! Es ist dieselbe Nachricht. Kein Wort ist anders. Es sind nur alle da.
+= It is the same message. Not a word is different. They are just all there.
+
+@raetsel r_schluessel art=zuordnen
+# Neun Schlüssel, vier Schlösser
+= Nine keys, four locks
+Fünf der Schlüssel passen zu Schränken, die es nicht mehr gibt. Vier brauchst du. Welcher gehört wohin?
+= Five of the keys belong to cupboards that no longer exist. You need four. Which goes where?
++links
+Lang wie eine Hand, schwer, mit Rost
+= As long as a hand, heavy, with rust on it
+Mittelgroß, der Bart ist blank vom vielen Drehen
+= Medium-sized, the bit worn shiny from turning
+Zierlich, aus Messing, frisch poliert
+= Dainty, made of brass, freshly polished
+Flach und grau, wie von einem Briefkasten
+= Flat and grey, like a letterbox key
++rechts
+Das alte Außentor
+= The old outer gate
+Die Hoftür im Turm, jeden Tag benutzt
+= The yard door in the tower, used every day
+Die Vitrine
+= The display case
+Der graue Schlüsselkasten
+= The grey key cabinet
+? Was glänzt, gehört zu etwas, das Herr Schneider gern hat.
+= The shiny one belongs to something Mr. Schneider is fond of.
+? Das Tor ist das älteste Schloss. Der Kasten ist das neueste.
+= The gate has the oldest lock. The cabinet has the newest.
+? Lang zum Tor, blank zur Hoftür, Messing zur Vitrine, flach zum Kasten.
+= Long for the gate, shiny bit for the yard door, brass for the display case, flat for the cabinet.
+! Der flache dreht sich ganz leicht. Er wurde vor drei Tagen zuletzt benutzt.
+= The flat one turns very easily. It was last used three days ago.
+
+@raetsel r_frage art=reihe
+# Dürfte ich vielleicht
+= Might I perhaps
+Der Satz liegt in Stücken da. Hilf Fatma, ihn zu Ende zu schreiben.
+= The sentence is lying there in pieces. Help Fatma finish writing it.
++teile
+Guten Morgen, Herr Schneider.
+= Good morning, Mr. Schneider.
+Ich habe etwas, das Ihnen gehört,
+= I have something that belongs to you,
+und ich habe Ihnen wehgetan. Es tut mir leid.
+= and I hurt you. I’m sorry.
+Und dann habe ich noch eine Frage:
+= And then I have one more question:
+Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?
+= Might I perhaps draw your box one day?
+? Man grüßt zuerst. Und man fragt zuletzt.
+= You say hello first. And you ask last.
+? Vor der Frage kommt die Entschuldigung. Davor kommt die Schatulle.
+= Before the question comes the apology. Before that comes the box.
+? Gruß, Schatulle, Entschuldigung, noch eine Frage, dürfte ich.
+= Greeting, box, apology, one more question, might I.
+! Sie liest es dreimal leise. Beim vierten Mal stockt sie nicht mehr.
+= She reads it three times under her breath. The fourth time she no longer falters.
+
+@raetsel r_wahlspruch art=auswahl gibt=f_we_never_lie
+# Ein halber Wahlspruch
+= Half a motto
+Auf dem Fetzen steht: „never lie. We“. Danach reißt es ab. Was sagt dir dieses Stück mit Sicherheit?
+= The scrap says: “never lie. We”. Then it breaks off. What does this piece tell you for certain?
+$ loesung: [3]
++optionen
+Dass jemand nie gelogen hat
+= That somebody has never lied
+Dass der Satz auf Deutsch geschrieben wurde
+= That the sentence was written in German
+Dass der Satz weitergeht und das Ende fehlt
+= That the sentence goes on and the end is missing
+Dass Herr Schneider Engländer ist
+= That Mr. Schneider is English
+? Nach dem Punkt fängt etwas Neues an. Aber was?
+= After the full stop something new begins. But what?
+? Du hast heute gelernt, was ein halber Satz wert ist.
+= You have learned today what half a sentence is worth.
+! Wir lügen nie. Wir. Und dann kommt der Rest, den man dir nicht gibt.
+= We never lie. We. And then comes the rest, which they are not giving you.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech fatma
+Sie steht im Windfang, halb drinnen und halb draußen. Das Morgenlicht liegt auf ihrem Mantel.
+= She is standing in the porch, half inside and half outside. The morning light is on her coat.
++thema lies gibt=f_zweite_haelfte
+# Soll ich es dir vorlesen?
+= Shall I read it to you?
+fatma: Nicht hier. Drinnen. Am Tisch. Und leg es richtig hin, nicht so durcheinander. Ich will es sehen, wie er es gemeint hat.
+= Not here. Inside. At the table. And lay it out properly, not all jumbled up. I want to see it the way he meant it.
++thema angst9 wenn=blatt_schlosskeller_ganz
+# Hast du Angst, zu ihm zu gehen?
+= Are you afraid of going to him?
+fatma: Mehr als gestern. Gestern dachte ich, er mag mich nicht. Heute weiß ich, dass er mich mochte. Und dann habe ich ihn geschlagen.
+= More than yesterday. Yesterday I thought he didn’t like me. Today I know that he did. And then I hit him.
++thema detektei wenn=ereignis:frage
+# Was machst du nach deiner Abschlussarbeit?
+= What will you do after your thesis?
+fatma: Ich weiß nicht. Logos. Speisekarten. Warum?
+= I don’t know. Logos. Menus. Why?
+ich: Ich kenne eine Detektei mit einem freien Schreibtisch. Da liegt viel altes Papier herum. Und jemand müsste mir sagen, wo etwas zu knapp geschnitten ist.
+= I know a detective agency with a spare desk. There’s a lot of old paper lying around. And somebody would have to tell me where something’s been cut too tight.
+Sie sieht dich an, ob du Spaß machst. Dann sieht sie auf ihren Ring.
+= She looks at you to see whether you are joking. Then she looks at her ring.
+fatma: Du willst mich? Nach heute?
+= You want me? After today?
+ich: Wegen heute.
+= Because of today.
++zeige f_weisse_handschuhe
+Sie liest den Zettel. „Für die Studentin.“ Sie zieht einen Handschuh an, ganz langsam, Finger für Finger. Er passt.
+= She reads the note. “For the student.” She puts on one glove, very slowly, finger by finger. It fits.
+fatma: Er hat meine Größe geschätzt. Durch das Glas hat er sie geschätzt.
+= He guessed my size. He guessed it through the glass.
++nichts
+fatma: Zeig es mir nachher. Mir ist gerade alles zu hell.
+= Show me later. Everything’s too bright for me right now.
+
+@gespraech ebert
+Sie hat die Thermoskanne abgestellt, einen Klemmblock ausgepackt und drei Formulare geordnet. Das alles hat keine Minute gedauert.
+= She has put down her flask, unpacked a clipboard and arranged three forms. All of it took less than a minute.
+ebert: Ebert, Stiftung. Mir wurde ein Verletzter gemeldet, eine kaputte Tür, eine kaputte Scheibe und ein Brot. Ich brauche von allem eine Unterschrift.
+= Ebert, Foundation. I have reports of one injured person, one broken door, one broken pane and a loaf of bread. I need a signature for each.
++thema gruppe9 gibt=f_ebert_antwort
+# Sie sind doch auch in der Gruppe zum Adventsmarkt?
+= You’re in the Christmas market group too, aren’t you?
+ebert: Selbstverständlich. Ich lese alles, ich antworte einmal täglich, um sechs. Am Freitag schrieb ich: Einverstanden, Handschuhe liegen bereit, Ebert. Hat die junge Dame sie nicht bekommen?
+= Naturally. I read everything, I reply once a day, at six. On Friday I wrote: Agreed, gloves are ready, Ebert. Did the young lady not receive them?
+ich: Nein. Sie hat etwas anderes bekommen.
+= No. She received something else.
++nichts
+ebert: Dafür gibt es ein anderes Formular.
+= There’s a different form for that.
+
+@gespraech schneider
+Er sitzt an der Anrichte, die Rentierdecke um die Schultern. Vor ihm steht der verbogene Kerzenständer. Er sieht ihn an, als wollte er sich mit ihm vertragen.
+= He is sitting at the sideboard, the reindeer blanket around his shoulders. In front of him stands the bent candlestick. He is looking at it as if he wanted to make up with it.
+schneider: So. Es ist hell. Sie haben gesagt, dann sagen Sie es mir. Langsam.
+= Right. It’s light. You said that’s when you’d tell me. Slowly.
++thema nachricht9 wenn=blatt_schlosskeller_ganz
+# Erinnern Sie sich an Donnerstag, kurz nach elf?
+= Do you remember Thursday, just after eleven at night?
+schneider: Da habe ich in die Gruppe geschrieben. Wegen der Studentin. Die mit dem roten Mantel, die immer eine halbe Stunde davorsteht. Ich habe gedacht: Gebt ihr doch Handschuhe, Herrgott. Man kann doch nicht durch Glas zeichnen.
+= I wrote something in the group. About the student. The one in the red coat who always stands in front of it for half an hour. I thought: Give her some gloves, for heaven’s sake. You can’t draw through glass.
+ich: Sie hat nur den ersten Satz bekommen.
+= She only received the first sentence.
+Er sagt den ersten Satz leise vor sich hin. Du siehst, wie er ihn zum ersten Mal selbst hört.
+= He says the first sentence under his breath. You can see him hearing it for the first time himself.
+schneider: Oh.
+= Oh.
++zeige f_fatma_wahr wenn=thema:schneider_nachricht9 gibt=m_schneider_bereit
+Du sagst es ihm. Langsam, wie versprochen. Er unterbricht dich nicht ein einziges Mal. Das macht dir mehr Sorgen als die Beule.
+= You tell him. Slowly, as promised. He doesn’t interrupt you even once. That worries you more than the bump.
+schneider: Die mit der halben Stunde. Ausgerechnet.
+= The half-hour one. Of all people.
+schneider: Sie soll herkommen. Nein. Sagen Sie ihr, sie soll herkommen, wenn sie so weit ist. Ich habe Zeit. Ich habe einen Eisbeutel.
+= She should come over here. No. Tell her to come when she’s ready. I’ve got time. I’ve got an ice pack.
++zeige f_wojtek_wahr wenn=g_wojtek_spaeter
+schneider: Der Dünne? Der war um sechs schon hier. Er wollte die Tür von seinem Taschengeld bezahlen. Ich habe gesagt: Bestehen Sie erst Ihre Prüfung.
+= The thin one? He was here at six. He wanted to pay for the door out of his allowance. I told him: Pass your exam first.
++nichts
+schneider: Schön. Aber darum geht es jetzt nicht.
+= Lovely. But that isn’t what matters now.
+
+@gespraech can
+can: Es ist angekommen. Sieben Stunden, elf Minuten. Ich hab es gesehen. Aus der Uhr wurde ein Häkchen.
+= It got there. Seven hours, eleven minutes. I saw it. The clock turned into a tick.
++thema und_nun
+# Was machst du jetzt?
+= What are you going to do now?
+can: Ich hab die Eule abgezogen. Siehst du? Da ist jetzt ein Kleberand. Und ich geh Montag mit, wenn sie zeichnet. Ich trag ihr die Stifte. Falls sie will. Falls nicht, trag ich sie bis vor die Tür.
+= I’ve peeled off the owl. See? There’s a sticky mark now. And I’m going along on Monday when she draws. I’ll carry her pencils. If she wants. If not, I’ll carry them as far as the door.
++thema brief9 gibt=m_brief_can
+# Darf ich den schwarzen Brief behalten?
+= May I keep the black letter?
+can: Nimm ihn. Nimm alles. Und wenn du die findest, die das schreibt, sag ihr, dass Nachteule dreihundertfünf jetzt früh schlafen geht.
+= Take it. Take everything. And if you find whoever writes those, tell her that night owl three hundred and five goes to bed early now.
++nichts
+can: Ich sag nichts mehr, was nur halb stimmt. Also sag ich: keine Ahnung.
+= I’m not saying anything that’s only half true any more. So I’ll say: no idea.
+
+@gespraech emine
+emine: Sie hat ein Brötchen gegessen. Ein halbes. Ich habe die andere Hälfte aufgehoben. Man weiß ja jetzt, wozu das gut ist.
+= She ate a roll. Half of one. I’ve kept the other half. We know now what that’s good for.
++nichts
+emine: Eins mit Sternchen. Aber gehört nicht hierher.
+= Full marks. But it doesn’t belong here.
+
+@gespraech olli
+olli: Schau, die Tür. Man sieht es noch, wenn man es weiß. Ich finde sie jetzt schöner.
+= Look, the door. You can still see it if you know. I think it’s prettier now.
++thema geld9
+# Und die zweitausend Euro?
+= And the two thousand euros?
+olli: Er hat den Zettel zerrissen. Er hat gesagt, ich soll ihm dafür im Frühling die Bänke streichen. Alle. Ich freu mich schon.
+= He tore up the note. He said I should paint the benches for him in the spring instead. All of them. I’m looking forward to it.
++nichts
+olli: Behalt das. Du siehst aus, als ob du es brauchst.
+= Keep that. You look as if you need it.
+
+@gespraech kaan
+kaan: Er hat gesagt, ich darf im Sommer das Gewölbe vermessen. Für die Stiftung. Mit richtigem Auftrag! Ich messe dreimal. Mindestens.
+= He said I can survey the vaults this summer. For the foundation. A proper commission! I’ll measure three times. At least.
++nichts
+kaan: Maßstab eins zu eins. Mehr kann ich dazu nicht sagen.
+= Scale one to one. That’s all I can say about it.
+
+@gespraech ahmet
+ahmet: Es ist Sonntag, und ich habe nichts mehr zu verbergen. Ich weiß gar nicht, was ich mit meinen Händen machen soll.
+= It’s Sunday, and I’ve got nothing left to hide. I don’t know what to do with my hands.
++thema rad9 wenn=g_ahmet_offen
+# Was haben die anderen über dein Fahrrad beschlossen?
+= What did the others decide about your bicycle?
+ahmet: Sie haben den Zahnarzt angerufen. Um acht. An einem Sonntag! Blitz kommt am Dienstag zurück. Aylin hat verhandelt. Der Mann hat sogar noch einen Sattel dazugelegt.
+= They phoned the dentist. At eight. On a Sunday! Lightning’s coming back on Tuesday. Aylin did the negotiating. The man even threw in a saddle.
++thema rad9b wenn=g_ahmet_leise
+# Und dein Fahrrad?
+= And your bicycle?
+ahmet: Aylin will mit dem Zahnarzt reden. Sie sagt, der Preis war unter Wert, das könne sie so nicht stehen lassen. Der arme Mann.
+= Aylin’s going to have a word with the dentist. She says the price was below value and she can’t let that stand. That poor man.
++nichts
+ahmet: Ich sage dazu ehrlich: Ich weiß es nicht. Das fühlt sich toll an.
+= To be honest: I don’t know. That feels great.
+
+@gespraech aylin
+aylin: Abgeschlossen. Alle Posten geklärt. Ich habe sogar das Brot verbucht, unter „Vertretung“.
+= Accounts closed. Every item cleared. I even entered the loaf of bread, under “Stand-in”.
++nichts
+aylin: Nächstes Quartal.
+= Next quarter.
+
+@gespraech leyla
+leyla: Das zwölfte Brot haben wir angeschnitten. Es hat gut geschmeckt. Ein bisschen nach Museum.
+= We’ve cut into the twelfth loaf. It tasted good. A bit like museum.
++nichts
+leyla: Mit Butter. Alles geht mit Butter.
+= With butter. Everything goes with butter.
+
+@gespraech enes
+enes: Frau Ebert trinkt ihren Tee ohne alles. Ohne Zucker, ohne Zitrone, ohne Lächeln. Ich arbeite dran.
+= Ms. Ebert takes her tea without anything. No sugar, no lemon, no smile. I’m working on it.
++nichts
+enes: Nachher. Der Tee heißt „Endlich“.
+= Later. The tea’s called “At Last”.
+
+@gespraech dilara
+dilara: Sie kommt zurück. Ich habe schon mal den Samt gebürstet. Gegen den Strich, dann mit dem Strich.
+= It’s coming back. I’ve already brushed the velvet. Against the nap, then with the nap.
++zeige f_we_never_lie
+dilara: Irgendwo gibt es noch mehr Stücke davon. Wer so etwas zerschneidet, der verteilt es. Und wer es verteilt, führt eine Liste.
+= Somewhere there are more pieces of that. Anyone who cuts something like that up hands it out. And anyone who hands it out keeps a list.
++nichts
+dilara: Heb es auf. In hundert Jahren ist es antik.
+= Keep it. In a hundred years it’ll be an antique.
+
+@gespraech selin
+selin: Ich habe ihm gesagt, dass ich ihm glaube. Dem Ritter. Er hatte die ganze Zeit etwas im Kopf und konnte es keinem sagen. Ich kenne das.
+= I told him that I believe him. The knight. He had something in his head the whole time and couldn’t tell anyone. I know the feeling.
++nichts
+selin: Davor habe ich keine Angst. Guck. Gar keine!
+= I’m not afraid of that. Look. Not at all!
+
+@gespraech tim
+tim: Herr Schneider hat mir ein Buch geschenkt. „Elektrik für jedermann“. Von neunzehnhundertachtundfünfzig. Da ist meine Steckdose drin! Als Warnung!
+= Mr. Schneider’s given me a book. “Electrics for Everyone”. From nineteen fifty-eight. My power strip’s in it! As a warning!
++nichts
+tim: Seite vierzig: Finger weg.
+= Page forty: hands off.
+
+@gespraech baran
+baran: „Braun“ ist fertig. Drei Strophen. Olli hat geweint. Ich glaube, vor Freude. Er hat sich dabei die Ohren zugehalten.
+= “Brown” is finished. Three verses. Olli cried. With joy, I think. He was covering his ears at the time.
++nichts
+baran: Das ist der falsche Takt.
+= That’s the wrong beat.
+
+@gespraech tugba
+tugba: Es fehlt noch ein einziger Punkt auf meinem Plan. Weißt du, welcher?
+= There’s just one item left on my schedule. Do you know which?
++thema punkt9
+# Die Torte?
+= The cake?
+tugba: Die Torte! Und zwar richtig! Mit Augenbinde! Drei Punkte: Du setzt dich, du siehst nichts, du freust dich. Komm wieder, wenn alles geklärt ist.
+= The cake! And properly, too! With the blindfold! Three points: you sit down, you see nothing, you’re delighted. Come back when everything’s sorted out.
++nichts
+tugba: Erst Torte. Dann Fragen.
+= Cake first. Then questions.
+
+@gespraech hakan
+hakan: Ich habe heute Nacht gelernt, dass man manchmal keine Mitte finden darf. Manchmal muss man sich danebenstellen.
+= I learned something tonight: sometimes you shouldn’t look for the middle ground. Sometimes you have to go and stand next to somebody.
++nichts
+hakan: Das kläre ich gern. Nächste Woche.
+= I’d be happy to clear that up. Next week.
+
+@gespraech johanna
+johanna: Stell dich mal ins Tor. Nicht lächeln. Doch. Ein bisschen. So. Das ist das Titelbild.
+= Go and stand in the gateway. Don’t smile. Yes, do. A little. Like that. That’s the cover picture.
++nichts
+johanna: Im Album ist kein Platz mehr. Aber ich mache einen.
+= There’s no room left in the album. But I’ll make some.
+
+@gespraech murat
+murat: Der Wagen steht noch da. Auf dem Zettel an der Scheibe steht: „Ausnahmsweise. Schneider.“ Ich rahme das ein.
+= The van’s still there. The note on the windscreen says: “Just this once. Schneider.” I’m having it framed.
++nichts
+murat: Nimm eine Dose mit. Nimm zwei. Ich habe noch vierzig.
+= Take a tub home. Take two. I’ve got forty left.
+
+@gespraech meryem
+meryem: Ich darf im Winter wiederkommen und den Kamin anmachen. Herr Schneider hat gesagt: Aber ich halte die Klappe. Ich glaube, er hat es nicht gemerkt.
+= I’m allowed to come back in winter and light the fire. Mr. Schneider said he’d handle the damper himself. It sounds much funnier in German.
++nichts
+meryem: Kompost. Auch das hat seinen Wert.
+= Compost. That has its value too.
+
+@gespraech zeynep
+zeynep: Schlusspfiff. Kein Sieger. Aber alle stehen noch.
+= Final whistle. No winner. But everybody’s still standing.
++nichts
+zeynep: Rückspiel. Irgendwann.
+= Return match. Some day.
+
+@gespraech serkan
+serkan: Fahrt eins: die, die Montag arbeiten. Fahrt vier: die, die nicht gehen wollen. Du stehst auf vier.
+= Trip one: people who have to work on Monday. Trip four: people who don’t want to leave. You’re on four.
++nichts
+serkan: Gesund. Müde, aber gesund.
+= Healthy. Tired, but healthy.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_ebert person=ebert wenn=f_ebert_antwort,blatt_schlosskeller_ganz,f_weisse_handschuhe gibt=f_ebert_ja geduld=5
+# Frau Ebert und das Formular
+= Ms. Ebert and the form
++runde
+? Sie will Anzeige erstatten, weil niemand die Erlaubnis hatte. Doch, es gab eine. Von ihr selbst.
+= She wants to report it because nobody had permission. But somebody did. From her, in fact.
+ebert: Ich höre, Sie vertreten die junge Dame. Gut. Ich vertrete die Schatulle.
+= I hear you represent the young lady. Good. I represent the box.
+++satz
+# Ein Gegenstand von unschätzbarem Wert wurde aus der Vitrine entfernt.
+= An object of inestimable value was removed from its case.
+> ebert: Das ist eine Tatsache. Ich habe ein Kästchen dafür angekreuzt.
+= That is a fact. I have ticked a box for it.
+++satz bricht=f_ebert_antwort,blatt_schlosskeller_ganz,f_weisse_handschuhe
+# Und zwar ohne jede Erlaubnis.
+= And without any permission whatsoever.
+> ebert: Erlaubnisse sind bei uns grün. Ich sehe hier nichts Grünes.
+= Our permissions are green. I see nothing green here.
+! ich: Einverstanden. Handschuhe liegen bereit. Ebert. Freitag, sechs Uhr früh. Die Handschuhe lagen im Schlüsselkasten. Sie waren noch verpackt.
+= Agreed. Gloves are ready. Ebert. Friday, six in the morning. The gloves were in the key cabinet. They were still wrapped.
+! ebert: Dann hatte sie die Erlaubnis. Sie hat sie nur nicht zugestellt bekommen. Das ist ein Zustellfehler.
+= Then she did have permission. It simply wasn’t delivered to her. That is a delivery error.
+++satz
+# Ich bin nicht herzlos. Ich bin gründlich.
+= I am not heartless. I am thorough.
+> ebert: Das wird oft verwechselt. Meistens von Leuten, die ihre Formulare nicht ausfüllen.
+= The two are often confused. Mostly by people who don’t fill in their forms.
++runde
+? Jeder Schaden muss gemeldet werden, sagt sie. Pawel hat im Sommer die Bücher gesehen. Und auf Schneiders Block stand auch etwas. Sonst hilft die Schatulle selbst.
+= Every bit of damage must be reported, she says. Pawel saw the books last summer. And there was something on Schneider’s pad. Otherwise the box itself will help.
+ebert: Es bleibt der Verletzte. Und es bleibt die Scheibe. Und die Tür.
+= That leaves the injured man. And the pane. And the door.
+++satz bricht=f_schneider_warm,f_daumen
+# In fünfundzwanzig Jahren wurde hier kein einziger Schaden gemeldet. Und jetzt vier an einem Abend!
+= In twenty-five years not one case of damage has been reported here. And now four in one evening!
+> ebert: Ich habe das immer bewundert. Kein Kratzer in fünfundzwanzig Jahren. Man fragt sich, wie er das macht.
+= I have always admired that. Not a scratch in twenty-five years. One wonders how he does it.
+! ich: Er liebt dieses Haus. Er kennt sogar den Daumen auf der Waage. Und was kaputtging, hat er immer selbst bezahlt, ohne ein Wort.
+= He loves this place. He even knows about the thumb on the scales. And whatever got broken, he always paid for it himself, without a word.
+! Frau Ebert sieht zu Herrn Schneider hinüber. Er sieht sehr konzentriert auf ein Rentier.
+= Ms. Ebert looks over at Mr. Schneider. He is looking very hard at a reindeer.
+! ebert: Dafür gibt es kein Formular. Das ist ärgerlich. Dafür sollte es eines geben.
+= There is no form for that. How annoying. There ought to be one.
+++satz
+# Ich muss etwas in diese Zeile schreiben.
+= I have to write something on this line.
+> ebert: Sie darf nicht leer bleiben. Eine leere Zeile ist wie ein offenes Fenster.
+= It can’t be left blank. A blank line is like an open window.
+++satz
+# Und die Schatulle? Ist sie heil?
+= And the box? Is it intact?
+> ebert: Bitte sagen Sie Ja. Ich habe sie als Kind gesehen, bei einem Schulausflug. Ich stand auch eine halbe Stunde davor.
+= Please say yes. I saw it as a child, on a school trip. I stood in front of it for half an hour, too.
++falsch
+ebert: Das ist nicht einschlägig.
+= That is not pertinent.
+ebert: Bitte im passenden Feld eintragen.
+= Please enter that in the appropriate field.
++abbruch
+Frau Ebert schlägt eine neue Seite auf und spitzt den Bleistift. Der Vorgang beginnt von vorn.
+= Ms. Ebert turns to a new page and sharpens her pencil. The procedure starts again from the beginning.
++ende
+ebert: Ausleihe ohne Quittung. Quittung wird nachgereicht. So. Die Zeile ist voll.
+= Borrowed without a receipt. Receipt to follow. There. The line is filled.
+Damir stellt ihr ein Stück Zucker neben die Tasse. Sie nimmt es.
+= Damir puts a lump of sugar next to her cup. She takes it.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_lesen fertig=blatt_schlosskeller_ganz
+# Lies die ganze Nachricht.
+= Read the whole message.
+? Sprich mit Fatma im Windfang.
+= Talk to Fatma in the porch.
+? Setz die Zeilen am rechten Buffet in die richtige Reihenfolge.
+= Put the lines in the right order at the buffet table on the right.
+@ziel z_ebert fertig=f_weisse_handschuhe,f_ebert_ja
+# Überzeuge Frau Ebert.
+= Convince Ms. Ebert.
+? Frag sie an der Theke nach der Gruppe. Sie antwortet einmal täglich.
+= Ask her at the counter about the group. She replies once a day.
+? Sieh im grauen Schlüsselkasten im Turmgang nach. Du hast den Bund.
+= Look in the grey key cabinet in the tower passage. You have the keys.
+? Verhöre Frau Ebert, oder besser: Lass sie dich verhören.
+= Question Ms. Ebert, or rather: let her question you.
+@ziel z_satz wenn=blatt_schlosskeller_ganz fertig=m_satz,m_schneider_bereit
+# Bring die beiden zusammen.
+= Bring the two of them together.
+? Hilf Fatma an Emines Tisch, ihren Satz zu Ende zu schreiben.
+= Help Fatma finish writing her sentence at Emine’s table.
+? Erzähl Herrn Schneider an der Anrichte von der Nachricht. Leg ihm dann Fatmas Geständnis vor.
+= Tell Mr. Schneider at the sideboard about the message. Then show him Fatma’s confession.
+@ziel z_zurueck wenn=ereignis:frage fertig=m_zurueck,f_we_never_lie
+# Bring zu Ende, was noch offen ist.
+= Finish what is still open.
+? Legt die Schatulle zurück in die Vitrine.
+= Put the box back in the display case.
+? Sieh dir im Ostsaal die Rückseite des Schattenrisses im Morgenlicht an.
+= In the east hall, look at the back of the silhouette in the morning light.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis frage wenn=m_satz,m_schneider_bereit,f_weisse_handschuhe,f_ebert_ja gibt=f_frage_gestellt,f_schneider_antwort
+# Dürfte ich vielleicht
+= Might I perhaps
+Fatma geht durch den Buffetsaal. Es sind mehr als zehn Schritte diesmal. Alle sehen woandershin, sehr auffällig.
+= Fatma walks through the buffet hall. It is more than ten steps this time. Everyone looks the other way, very conspicuously.
+Sie stellt die Schatulle vor Herrn Schneider auf die Anrichte. Neben den Kerzenständer. Ihre Hände zittern. Ihre Stimme nicht.
+= She puts the box down on the sideboard in front of Mr. Schneider. Next to the candlestick. Her hands are shaking. Her voice isn’t.
+fatma: Guten Morgen, Herr Schneider. Ich habe etwas, das Ihnen gehört, und ich habe Ihnen wehgetan. Es tut mir leid. Und dann habe ich noch eine Frage: Dürfte ich vielleicht einmal Ihre Schatulle zeichnen?
+= Good morning, Mr. Schneider. I have something that belongs to you, and I hurt you. I’m sorry. And then I have one more question: Might I perhaps draw your box one day?
+schneider: Sie haben mir eine Beule gemacht! Mit meinem eigenen Kerzenständer! Den habe ich drei Stunden poliert!
+= You gave me a bump on the head! With my own candlestick! I spent three hours polishing it!
+Fatma nickt. Niemand im Saal atmet.
+= Fatma nods. Nobody in the hall is breathing.
+Dann wartet er. Und alle anderen warten auch. Du denkst: Jetzt. Jetzt kommt die zweite Nachricht.
+= Then he waits. And everyone else waits, too. You think: Now. Now comes the second message.
+schneider: Montag. Zehn Uhr. Und bringen Sie einen weichen Bleistift mit, der harte kratzt.
+= Monday. Ten o’clock. And bring a soft pencil, the hard ones scratch.
+Er schiebt ihr die Schatulle hin, mit einem Finger, bis das Licht richtig auf die Waage fällt.
+= He pushes the box towards her with one finger until the light falls just right on the scales.
+schneider: Haben Sie den Daumen gesehen?
+= Did you see the thumb?
+fatma: Ja.
+= Yes.
+schneider: Fünf Jahre habe ich gebraucht. Und Sie?
+= It took me five years. And you?
+fatma: Zwanzig Minuten.
+= Twenty minutes.
+Er brummt. Dann rutscht er auf der Kiste ein Stück zur Seite, damit sie sich setzen kann.
+= He grunts. Then he shifts along the crate a little so that she can sit down.
++personen fatma=12.5/8.5 schneider=an_anrichte emine=vor_theke_west
+
+@ereignis anruf wenn=m_zurueck,f_we_never_lie gibt=f_marcy_wusste
+# Eine warme Stimme
+= A warm voice
+Dein Handy klingelt. Du stehst zufällig gerade dort, wo zwei Balken sind.
+= Your phone rings. You happen to be standing just where there are two bars.
+nachtradio: Guten Morgen. Marcy Ellison. Ich hoffe, ich wecke Sie nicht. Ich hörte, Sie hatten eine lange Nacht. Und der arme Herr Schneider eine Beule.
+= Good morning. Marcy Ellison. I hope I’m not waking you. I heard you had a long night. And that poor Mr. Schneider has a bump.
+ich: Wer hat Ihnen das erzählt?
+= Who told you that?
+nachtradio: Ach. Nachteulen hören gut. Es ist eine wunderbare Geschichte, wissen Sie. Der Keller, die Dunkelheit, ein Brot in einer Vitrine. Ich würde sie so gern erzählen.
+= Oh. Night owls have sharp ears. It’s a wonderful story, you know. The cellar, the darkness, a loaf of bread in a display case. I would so love to tell it.
+Du siehst auf die Uhr. Zwanzig nach acht. Serkan ist noch kein einziges Mal gefahren.
+= You look at the time. Twenty past eight. Serkan hasn’t made a single trip yet.
++wahl
+# Was antwortest du?
+= What do you answer?
+++option erzaehlen gibt=g_marcy_erzaehlt
+# „Erzählen Sie. Aber erzählen Sie alles.“
+= “Go ahead and tell it. But tell all of it.”
+nachtradio: Alles? Natürlich. Ich erzähle nie etwas Falsches. Das können Sie nachprüfen.
+= All of it? Of course. I never say anything untrue. You’re welcome to check.
+Sie lacht warm. Dann legt sie auf. Du merkst erst später, dass sie auf das Wort „alles“ gar nicht geantwortet hat.
+= She laughs warmly. Then she hangs up. Only later do you realise that she never really answered the word “all”.
+++option schweigen gibt=g_marcy_schweigt
+# „Woher wissen Sie von dem Brot?“
+= “How do you know about the bread?”
+Zum ersten Mal ist es still in der Leitung. Man hört etwas, sehr leise. Ein kurzes, trockenes Klappern, wie von einer Schere.
+= For the first time the line is silent. You can hear something, very faintly. A short, dry clacking, like scissors.
+nachtradio: Schlafen Sie sich aus. Wir hören uns. Um Mitternacht.
+= Get some sleep. You’ll be hearing from me. At midnight.
+
+@ereignis torte wenn=ereignis:anruf,ereignis:frage
+# Punkt neun: Torte
+= Item nine: cake
+Tugba steht vor dir, mit der Augenbinde in der Hand und Tränen in den Augen, weil alles nach Plan läuft.
+= Tugba is standing in front of you, blindfold in hand and tears in her eyes, because everything is going according to schedule.
+tugba: Setzen. Nichts sehen. Freuen.
+= Sit down. See nothing. Be delighted.
+Es wird schwarz. Diesmal ohne Kopfhörer. Du hörst alles: das Kichern, das Pssst, Ollis vorsichtige Schritte, die drei Töne der Vorratstür. Eine Hand nimmt deine linke, eine andere deine rechte. Die rechte trägt einen weißen Handschuh.
+= It goes black. No headphones this time. You can hear everything: the giggling, the shushing, Olli’s careful footsteps, the three notes of the storeroom door. One hand takes your left, another takes your right. The right one is wearing a white glove.
+fatma: Zehn Schritte. Ich zähle mit.
+= Ten steps. I’ll count.
+Dann ruft jemand: „Überraschung!“ Alle rufen es. Sogar der Bass ist wieder da.
+= Then somebody shouts: “Surprise!” Everyone shouts it. Even the bass is back.
+Du nimmst die Binde ab. Drei Stockwerke Torte, einundzwanzig Teller. Drei rote Kerzen brennen, eine davon steht schief. Und dahinter steht Herr Schneider mit einem Messer und tut so, als habe er es nur zufällig in der Hand.
+= You take off the blindfold. Three tiers of cake, twenty-one plates. Three red candles are burning, one of them crooked. And behind them stands Mr. Schneider with a cake knife, pretending he just happens to be holding it.
+schneider: Wer pustet, fliegt.
+= Anyone who blows gets thrown out.
+Alle pusten.
+= Everyone blows.

@@ -1,0 +1,937 @@
+{
+ "kapitel": [
+  "geschichte_01",
+  "schlosskeller_01",
+  "schlosskeller_02",
+  "schlosskeller_03",
+  "schlosskeller_04",
+  "schlosskeller_05",
+  "schlosskeller_06",
+  "schlosskeller_07",
+  "schlosskeller_08",
+  "schlosskeller_09",
+  "geschichte_02",
+  "gewoelbe_01",
+  "gewoelbe_02",
+  "gewoelbe_03",
+  "gewoelbe_04",
+  "gewoelbe_05",
+  "gewoelbe_06",
+  "gewoelbe_07",
+  "gewoelbe_08",
+  "gewoelbe_09",
+  "geschichte_03",
+  "ravensmoor_01",
+  "ravensmoor_02",
+  "ravensmoor_03",
+  "ravensmoor_04",
+  "ravensmoor_05",
+  "ravensmoor_06",
+  "ravensmoor_07",
+  "ravensmoor_08",
+  "ravensmoor_09",
+  "geschichte_04",
+  "siegel_01",
+  "siegel_02",
+  "siegel_03",
+  "siegel_04",
+  "siegel_05",
+  "siegel_06"
+ ],
+ "uebersicht": {
+  "geschichte_01": {
+   "titel": {
+    "de": "Der verschlossene Schrank",
+    "en": "The Locked Cabinet"
+   },
+   "untertitel": {
+    "de": "Dein erster Tag in der Detektei beginnt mit einem Baum.",
+    "en": "Your first day at the agency begins with a tree."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_01": {
+   "titel": {
+    "de": "Die blinde Kuh",
+    "en": "Blind Man’s Buff"
+   },
+   "untertitel": {
+    "de": "Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.",
+    "en": "A party in the cellar, and nobody will tell you why you were invited."
+   },
+   "minuten": 40
+  },
+  "schlosskeller_02": {
+   "titel": {
+    "de": "Zwei Minuten",
+    "en": "Two Minutes"
+   },
+   "untertitel": {
+    "de": "Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.",
+    "en": "Nineteen guests, one blow, and nobody saw a thing."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_03": {
+   "titel": {
+    "de": "Leuchtfarbe und Möbelwachs",
+    "en": "Glow Paint and Furniture Wax"
+   },
+   "untertitel": {
+    "de": "Zwei Geheimnisse, vier Freunde und ein Gespenst in Turnschuhen.",
+    "en": "Two secrets, four friends and a ghost in trainers."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_04": {
+   "titel": {
+    "de": "Miete: null Euro",
+    "en": "Rent: Zero Euros"
+   },
+   "untertitel": {
+    "de": "Eine Vier zu viel, eine Null auf dem Zettel und ein Umschlag in der Asche.",
+    "en": "One four too many, one zero on a receipt and an envelope in the ashes."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_05": {
+   "titel": {
+    "de": "Der Falsche",
+    "en": "The Wrong One"
+   },
+   "untertitel": {
+    "de": "Alle sind sich einig. Das ist selten ein gutes Zeichen.",
+    "en": "Everyone agrees. That is rarely a good sign."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_06": {
+   "titel": {
+    "de": "Das zwölfte Brot",
+    "en": "The Twelfth Loaf"
+   },
+   "untertitel": {
+    "de": "Wer etwas wegnimmt und etwas hinlegt, hat ein Gewissen. Und Brot.",
+    "en": "Anyone who takes something away and puts something in its place has a conscience. And some bread."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_07": {
+   "titel": {
+    "de": "Zehn Schritte",
+    "en": "Ten Steps"
+   },
+   "untertitel": {
+    "de": "Jemand wollte etwas zurückgeben und kam zwei Minuten zu spät.",
+    "en": "Somebody wanted to give something back and was two minutes too late."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_08": {
+   "titel": {
+    "de": "Etwas fehlt",
+    "en": "Something Is Missing"
+   },
+   "untertitel": {
+    "de": "Wer hat geschnitten, und wohin gehört der Rest?",
+    "en": "Who did the cutting, and where does the rest belong?"
+   },
+   "minuten": 50
+  },
+  "schlosskeller_09": {
+   "titel": {
+    "de": "Die andere Hälfte",
+    "en": "The Other Half"
+   },
+   "untertitel": {
+    "de": "Eine Nachricht kommt an, sieben Stunden zu spät und doch noch rechtzeitig.",
+    "en": "A message arrives, seven hours too late and yet just in time."
+   },
+   "minuten": 50
+  },
+  "geschichte_02": {
+   "titel": {
+    "de": "Die Stimme im Vorzimmer",
+    "en": "The Voice in the Waiting Room"
+   },
+   "untertitel": {
+    "de": "Eine Kundin, die nie lügt, und eine Schreibmaschine, die es besser weiß.",
+    "en": "A client who never lies, and a typewriter that knows better."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_01": {
+   "titel": {
+    "de": "Ein Taler geht herum",
+    "en": "A Thaler Goes Round"
+   },
+   "untertitel": {
+    "de": "Dein Geburtstag, deine Freunde und ein Mann, der Namen nicht verschenkt.",
+    "en": "Your birthday, your friends and a man who doesn’t give names away."
+   },
+   "minuten": 40
+  },
+  "gewoelbe_02": {
+   "titel": {
+    "de": "Gleich spukt’s",
+    "en": "Any Minute Now, Ghosts"
+   },
+   "untertitel": {
+    "de": "Zwei vor zwölf geht das Licht aus. Um zwölf schreit jemand. Dazwischen liegt alles.",
+    "en": "At two minutes to twelve the lights go out. At twelve somebody screams. Everything lies in between."
+   },
+   "minuten": 45
+  },
+  "gewoelbe_03": {
+   "titel": {
+    "de": "Geisterstunde",
+    "en": "The Witching Hour"
+   },
+   "untertitel": {
+    "de": "Alle haben ein Alibi für den Schrei. Nur leider hat niemand geschrien.",
+    "en": "Everybody has an alibi for the scream. The trouble is, nobody screamed."
+   },
+   "minuten": 45
+  },
+  "gewoelbe_04": {
+   "titel": {
+    "de": "Welche Miete?",
+    "en": "What rent?"
+   },
+   "untertitel": {
+    "de": "Neunzehn Leute haben bezahlt. Nur nicht für diesen Keller.",
+    "en": "Nineteen people paid. Just not for this cellar."
+   },
+   "minuten": 40
+  },
+  "gewoelbe_05": {
+   "titel": {
+    "de": "Etwas Grünes",
+    "en": "Something green"
+   },
+   "untertitel": {
+    "de": "Alles zeigt auf Jonas. Das ist das Problem: wirklich alles.",
+    "en": "Everything points to Jonas. That is the trouble: absolutely everything."
+   },
+   "minuten": 36
+  },
+  "gewoelbe_06": {
+   "titel": {
+    "de": "Zwei vor zwölf",
+    "en": "Two minutes to twelve"
+   },
+   "untertitel": {
+    "de": "Du weißt, wer es war. Jetzt musst du herausfinden, was es war.",
+    "en": "You know who it was. Now you have to find out what it was."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_07": {
+   "titel": {
+    "de": "Der linke Stiefel",
+    "en": "The Left Boot"
+   },
+   "untertitel": {
+    "de": "Vier Uhr früh. Im Schnee fehlt an jedem zweiten Schritt dasselbe Stück.",
+    "en": "Four in the morning. In the snow the same piece is missing from every other step."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_08": {
+   "titel": {
+    "de": "Der zweite Zettel",
+    "en": "The Second Slip"
+   },
+   "untertitel": {
+    "de": "Du suchst eine Schere. Du findest einen Nagel.",
+    "en": "You are looking for a pair of scissors. You find a nail."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_09": {
+   "titel": {
+    "de": "Die ist in Ordnung",
+    "en": "She’s All Right"
+   },
+   "untertitel": {
+    "de": "Elf Wörter, sieben Uhr, zwanzig Teller.",
+    "en": "Eleven words, seven o’clock, twenty plates."
+   },
+   "minuten": 55
+  },
+  "geschichte_03": {
+   "titel": {
+    "de": "Drei Schlösser",
+    "en": "Three Locks"
+   },
+   "untertitel": {
+    "de": "Vale, Brandt und Lenz haben jeder eines hinterlassen. Keines davon hat ein Schlüsselloch.",
+    "en": "Vale, Brandt and Lenz each left one behind. None of them has a keyhole."
+   },
+   "minuten": 75
+  },
+  "ravensmoor_01": {
+   "titel": {
+    "de": "Ein Platz am langen Tisch",
+    "en": "A Seat at the Long Table"
+   },
+   "untertitel": {
+    "de": "Oktober 1891. Du bist nur zum Essen hier. Dann bittet dich der Hausherr um einen Gefallen.",
+    "en": "October 1891. You are only here for dinner. Then the master of the house asks you a favour."
+   },
+   "minuten": 50
+  },
+  "ravensmoor_02": {
+   "titel": {
+    "de": "Zehn nach elf",
+    "en": "Ten past Eleven"
+   },
+   "untertitel": {
+    "de": "Ein Donnerschlag, zehn Minuten Dunkelheit, und Lord Edmund steht nicht mehr auf.",
+    "en": "A clap of thunder, ten minutes of darkness, and Lord Edmund does not get up again."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_03": {
+   "titel": {
+    "de": "Constance Duval",
+    "en": "Constance Duval"
+   },
+   "untertitel": {
+    "de": "Um ein Uhr nachts bekommt das Haus eine Stimme. Und Lord Edmund bekommt eine zweite Seite.",
+    "en": "At one in the morning the house finds its voice. And Lord Edmund turns out to have a second side."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_04": {
+   "titel": {
+    "de": "Ein Mann namens Henry",
+    "en": "A Man Called Henry"
+   },
+   "untertitel": {
+    "de": "Doktor Marsh hat einen Kasten, der nicht aufgeht, und eine Vergangenheit, die es auch nicht tut.",
+    "en": "Doctor Marsh has a case that won't open, and a past that won't either."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_05": {
+   "titel": {
+    "de": "Halb leer",
+    "en": "Half Empty"
+   },
+   "untertitel": {
+    "de": "Mr Crane behauptet nichts. Er hält nur eine Flasche hoch. Mehr braucht es manchmal nicht.",
+    "en": "Mr Crane claims nothing. He merely holds up a bottle. Sometimes that is all it takes."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_06": {
+   "titel": {
+    "de": "Das Haus im Dunkeln",
+    "en": "The House in the Dark"
+   },
+   "untertitel": {
+    "de": "Zehn Minuten lang sah in diesem Haus niemand etwas. Also muss man alle fragen, was fehlte.",
+    "en": "For ten minutes nobody in this house saw anything. So you have to ask everyone what was missing."
+   },
+   "minuten": 65
+  },
+  "ravensmoor_07": {
+   "titel": {
+    "de": "Blank poliert",
+    "en": "Polished Bright"
+   },
+   "untertitel": {
+    "de": "Ein Nein ist noch kein Geständnis. Und in diesem Haus überlebt kein Beweisstück den Abwasch.",
+    "en": "A no is not yet a confession. And in this house no piece of evidence survives the washing-up."
+   },
+   "minuten": 60
+  },
+  "ravensmoor_08": {
+   "titel": {
+    "de": "Gerade Kanten",
+    "en": "Straight Edges"
+   },
+   "untertitel": {
+    "de": "Fünf Wörter, von Lord Edmunds eigener Hand. Alle echt. Nur der Rand stimmt nicht.",
+    "en": "Five words in Lord Edmund's own hand. All of them genuine. Only the edge is wrong."
+   },
+   "minuten": 60
+  },
+  "ravensmoor_09": {
+   "titel": {
+    "de": "Die andere Hälfte",
+    "en": "The Other Half"
+   },
+   "untertitel": {
+    "de": "Ein Brief ist ganz geblieben. Nun muss er nur noch an einer Schere vorbei.",
+    "en": "One letter has stayed whole. Now it only has to get past a pair of scissors."
+   },
+   "minuten": 60
+  },
+  "geschichte_04": {
+   "titel": {
+    "de": "Es hat mich keiner gefragt",
+    "en": "Nobody Asked Me"
+   },
+   "untertitel": {
+    "de": "Ein Schreibtisch zu wenig, ein Haken zu viel und jemand, der sehr gut zuhört.",
+    "en": "One desk too few, one hook too many, and somebody who is a very good listener."
+   },
+   "minuten": 75
+  },
+  "siegel_01": {
+   "titel": {
+    "de": "Guten Morgen, Scherbe",
+    "en": "Good Morning, Potsherd"
+   },
+   "untertitel": {
+    "de": "April 1927. Du hast Urlaub und siebst Sand. Dann bittet dich ein Professor, einen Eimer umzurühren.",
+    "en": "April 1927. You are on holiday, sifting sand. Then a professor asks you to stir a bucket."
+   },
+   "minuten": 60
+  },
+  "siegel_02": {
+   "titel": {
+    "de": "Zwanzig Minuten Wind",
+    "en": "Twenty Minutes of Wind"
+   },
+   "untertitel": {
+    "de": "Der Sturm ist vorbei. Jetzt zählt man, ob noch alle da sind.",
+    "en": "The storm is over. Now you count to see if everyone is still there."
+   },
+   "minuten": 60
+  },
+  "siegel_03": {
+   "titel": {
+    "de": "Vanille",
+    "en": "Vanilla"
+   },
+   "untertitel": {
+    "de": "Freitag, drei Uhr früh. Jemand isst mitten in der Wüste etwas Kaltes.",
+    "en": "Friday, three in the morning. In the middle of the desert somebody is eating something cold."
+   },
+   "minuten": 55
+  },
+  "siegel_04": {
+   "titel": {
+    "de": "Knöpfe aller Art",
+    "en": "Buttons of Every Kind"
+   },
+   "untertitel": {
+    "de": "Freitag früh. Vierzehn Koffer sind umgefallen, und vor dem Tor warten sechzig Leute auf ihren Lohn.",
+    "en": "Friday morning. Fourteen suitcases have fallen over, and sixty people are waiting at the gate for their wages."
+   },
+   "minuten": 60
+  },
+  "siegel_05": {
+   "titel": {
+    "de": "Der Fluch",
+    "en": "The Curse"
+   },
+   "untertitel": {
+    "de": "Freitagmittag. Ein Mann kannte das Grab, bevor es gefunden wurde. Und eine Wand sagt etwas anderes, als in der Zeitung steht.",
+    "en": "Friday noon. One man knew the tomb before it was found. And a wall says something different from what is in the newspaper."
+   },
+   "minuten": 65
+  },
+  "siegel_06": {
+   "titel": {
+    "de": "Einmal in der Minute",
+    "en": "Once a Minute"
+   },
+   "untertitel": {
+    "de": "Freitagabend. Der Himmel ist wieder gelb. Diesmal sollen alle genau das tun, was sie am Donnerstag getan haben.",
+    "en": "Friday evening. The sky is yellow again. This time everyone is to do exactly what they did on Thursday."
+   },
+   "minuten": 60
+  }
+ },
+ "bleibende": {
+  "f_ausweis": "geschichte_01",
+  "f_schrank": "geschichte_01",
+  "blatt_prolog_halb": "geschichte_01",
+  "aufgabe_nachteulen": "geschichte_01",
+  "blatt_prolog_ganz": "geschichte_01",
+  "f_sprung": "schlosskeller_01",
+  "f_schatulle": "schlosskeller_01",
+  "f_fatma_vitrine": "schlosskeller_01",
+  "f_plan": "schlosskeller_01",
+  "f_kerzen": "schlosskeller_01",
+  "f_tuer_schaden": "schlosskeller_01",
+  "f_streit_olli": "schlosskeller_01",
+  "f_quittung": "schlosskeller_01",
+  "f_radio_dame": "schlosskeller_01",
+  "f_can_helm": "schlosskeller_01",
+  "f_eule": "schlosskeller_01",
+  "f_steckdose": "schlosskeller_01",
+  "f_schneider_warm": "schlosskeller_01",
+  "f_berufe": "schlosskeller_01",
+  "f_essen": "schlosskeller_01",
+  "f_tatort": "schlosskeller_02",
+  "f_wachs": "schlosskeller_02",
+  "f_guertel": "schlosskeller_02",
+  "f_gesicht": "schlosskeller_02",
+  "f_beule": "schlosskeller_02",
+  "f_tor": "schlosskeller_02",
+  "f_leuchtspur": "schlosskeller_02",
+  "f_marzipan": "schlosskeller_02",
+  "f_splitter": "schlosskeller_02",
+  "f_steckdose_tot": "schlosskeller_02",
+  "f_baran_kabel": "schlosskeller_02",
+  "f_dunkel": "schlosskeller_02",
+  "f_ohr_damir": "schlosskeller_02",
+  "f_ohr_emine": "schlosskeller_02",
+  "f_ohr_joanna": "schlosskeller_02",
+  "f_ablauf": "schlosskeller_02",
+  "f_zwei_leute": "schlosskeller_02",
+  "f_schluessel_hier": "schlosskeller_02",
+  "f_samt": "schlosskeller_02",
+  "f_kueche_luecke": "schlosskeller_02",
+  "f_maske": "schlosskeller_03",
+  "f_taktik": "schlosskeller_03",
+  "f_marek_gesicht": "schlosskeller_03",
+  "f_aufstellung": "schlosskeller_03",
+  "f_can_wahr": "schlosskeller_03",
+  "f_can_frei": "schlosskeller_03",
+  "f_weich": "schlosskeller_03",
+  "f_can_mehr": "schlosskeller_03",
+  "f_handschuh": "schlosskeller_03",
+  "f_wachsdose": "schlosskeller_03",
+  "f_rechenzettel": "schlosskeller_03",
+  "f_wojtek_schuld": "schlosskeller_03",
+  "f_wojtek_wahr": "schlosskeller_03",
+  "f_olli_satz": "schlosskeller_03",
+  "f_umschlag": "schlosskeller_04",
+  "f_rad": "schlosskeller_04",
+  "f_lejla_umschlag": "schlosskeller_04",
+  "f_foto": "schlosskeller_04",
+  "f_drohung": "schlosskeller_04",
+  "f_liste": "schlosskeller_04",
+  "f_fatma_frei": "schlosskeller_04",
+  "f_rechnung": "schlosskeller_04",
+  "f_summe": "schlosskeller_04",
+  "f_namen": "schlosskeller_04",
+  "f_ahmet_alibi": "schlosskeller_04",
+  "f_ahmet_wahr": "schlosskeller_04",
+  "f_ahmet_frei": "schlosskeller_04",
+  "f_zwei_nachrichten": "schlosskeller_04",
+  "f_handschuh_rechts": "schlosskeller_05",
+  "f_wachsprobe": "schlosskeller_05",
+  "f_pfuetze": "schlosskeller_05",
+  "f_marek_eis": "schlosskeller_05",
+  "f_kein_kaminsaal": "schlosskeller_05",
+  "f_azra": "schlosskeller_05",
+  "f_olli_wahr": "schlosskeller_05",
+  "f_olli_frei": "schlosskeller_05",
+  "f_gurt": "schlosskeller_05",
+  "f_gaestebuch": "schlosskeller_05",
+  "f_fatma_olli": "schlosskeller_05",
+  "f_brot": "schlosskeller_05",
+  "f_kruemel": "schlosskeller_06",
+  "f_kante": "schlosskeller_06",
+  "f_zwoelf": "schlosskeller_06",
+  "f_bund": "schlosskeller_06",
+  "f_selfie": "schlosskeller_06",
+  "f_fenster": "schlosskeller_06",
+  "f_frage": "schlosskeller_06",
+  "f_serviette": "schlosskeller_06",
+  "f_daumen": "schlosskeller_06",
+  "f_in_der_hand": "schlosskeller_06",
+  "f_tasche": "schlosskeller_06",
+  "f_alibis": "schlosskeller_06",
+  "f_emine_wahr": "schlosskeller_06",
+  "f_freitag": "schlosskeller_06",
+  "f_ring": "schlosskeller_07",
+  "f_schatulle_rot": "schlosskeller_07",
+  "f_gurt_riss": "schlosskeller_07",
+  "f_schneider_klappe": "schlosskeller_07",
+  "f_brief": "schlosskeller_07",
+  "blatt_schlosskeller_halb": "schlosskeller_07",
+  "f_fatma_wahr": "schlosskeller_07",
+  "f_grauer_rand": "schlosskeller_07",
+  "f_keine_absicht": "schlosskeller_07",
+  "f_bild_genau": "schlosskeller_08",
+  "f_gruppe": "schlosskeller_08",
+  "f_wer_schnitt": "schlosskeller_08",
+  "f_sonderaufgabe": "schlosskeller_08",
+  "f_can_gesteht": "schlosskeller_08",
+  "f_wird_gesendet": "schlosskeller_08",
+  "riss_schlosskeller": "schlosskeller_08",
+  "f_rueckseite": "schlosskeller_08",
+  "f_vorher": "schlosskeller_08",
+  "f_schnitt_gut": "schlosskeller_08",
+  "f_schere_tisch": "schlosskeller_08",
+  "blatt_schlosskeller_ganz": "schlosskeller_09",
+  "f_weisse_handschuhe": "schlosskeller_09",
+  "f_ebert_antwort": "schlosskeller_09",
+  "f_ebert_ja": "schlosskeller_09",
+  "f_frage_gestellt": "schlosskeller_09",
+  "f_schneider_antwort": "schlosskeller_09",
+  "f_we_never_lie": "schlosskeller_09",
+  "f_marcy_wusste": "schlosskeller_09",
+  "f_zeichnung": "geschichte_02",
+  "f_umgedreht": "geschichte_02",
+  "f_marcy_sagt": "geschichte_02",
+  "f_kiste": "geschichte_02",
+  "f_profil": "geschichte_02",
+  "f_atem": "geschichte_02",
+  "f_ohne_stimme": "geschichte_02",
+  "f_marlies_weg": "geschichte_02",
+  "f_schwester": "geschichte_02",
+  "f_sechs": "geschichte_02",
+  "f_lieferschein": "geschichte_02",
+  "f_silvester": "geschichte_02",
+  "f_kontor": "geschichte_02",
+  "f_petersen_ganz": "geschichte_02",
+  "f_fremder_abdruck": "geschichte_02",
+  "gw_stollen": "gewoelbe_01",
+  "gw_gleiche_stiefel": "gewoelbe_01",
+  "gw_eichentuer": "gewoelbe_01",
+  "gw_tuerzettel": "gewoelbe_01",
+  "gw_nagelbrett": "gewoelbe_01",
+  "gw_namen": "gewoelbe_01",
+  "gw_taler": "gewoelbe_01",
+  "gw_gruen": "gewoelbe_01",
+  "gw_kunibert": "gewoelbe_01",
+  "gw_welche_miete": "gewoelbe_01",
+  "gw_merle_dunkel": "gewoelbe_01",
+  "gw_rojda_aufgabe": "gewoelbe_01",
+  "gw_einziger_weg": "gewoelbe_01",
+  "gw_ultimatum": "gewoelbe_01",
+  "gw_bett": "gewoelbe_02",
+  "gw_lampe_leer": "gewoelbe_02",
+  "gw_tomasz_licht": "gewoelbe_02",
+  "gw_klo": "gewoelbe_02",
+  "gw_jonas_raus": "gewoelbe_02",
+  "gw_geraeusche": "gewoelbe_02",
+  "gw_name_gefluestert": "gewoelbe_02",
+  "gw_verlaufen": "gewoelbe_02",
+  "gw_rojda_kasten": "gewoelbe_02",
+  "gw_staender": "gewoelbe_02",
+  "gw_wachs": "gewoelbe_02",
+  "gw_lampe": "gewoelbe_02",
+  "gw_taler_dose": "gewoelbe_02",
+  "gw_karabiner": "gewoelbe_02",
+  "gw_balken_heil": "gewoelbe_02",
+  "gw_reif": "gewoelbe_02",
+  "gw_einer_von_uns": "gewoelbe_02",
+  "gw_zurueckgebracht": "gewoelbe_02",
+  "gw_alibiliste": "gewoelbe_03",
+  "gw_track": "gewoelbe_03",
+  "gw_schrei_box": "gewoelbe_03",
+  "gw_tatzeit": "gewoelbe_03",
+  "gw_codezettel": "gewoelbe_03",
+  "gw_ablauf": "gewoelbe_03",
+  "gw_adnan_code": "gewoelbe_03",
+  "gw_rojda_streich": "gewoelbe_03",
+  "gw_gespenst": "gewoelbe_03",
+  "gw_zweiter_zettel": "gewoelbe_03",
+  "gw_jonas_hof": "gewoelbe_03",
+  "gw_kamil_sah": "gewoelbe_03",
+  "gw_nur_einer": "gewoelbe_03",
+  "gw_rojda_erledigt": "gewoelbe_03",
+  "gw_summe": "gewoelbe_04",
+  "gw_berfin_hoerte": "gewoelbe_04",
+  "gw_amar_nein": "gewoelbe_04",
+  "gw_selin_leihe": "gewoelbe_04",
+  "gw_freibad": "gewoelbe_04",
+  "gw_planer": "gewoelbe_04",
+  "gw_seit_juni": "gewoelbe_04",
+  "gw_jonas_zinne": "gewoelbe_04",
+  "gw_merle_oben": "gewoelbe_04",
+  "gw_drohung": "gewoelbe_04",
+  "gw_turmtuer": "gewoelbe_04",
+  "gw_wolle": "gewoelbe_04",
+  "gw_ring": "gewoelbe_04",
+  "gw_verdacht": "gewoelbe_05",
+  "gw_zwei_gruen": "gewoelbe_05",
+  "gw_sohlenkarten": "gewoelbe_05",
+  "gw_jonas_sohle": "gewoelbe_05",
+  "gw_lukas": "gewoelbe_05",
+  "gw_lauf": "gewoelbe_05",
+  "gw_freispruch": "gewoelbe_05",
+  "gw_bruder": "gewoelbe_05",
+  "gw_merles_stiefel": "gewoelbe_05",
+  "gw_merle_blass": "gewoelbe_06",
+  "gw_beamtin": "gewoelbe_06",
+  "gw_gekniffen": "gewoelbe_06",
+  "gw_nachts_kunibert": "gewoelbe_06",
+  "gw_streifen": "gewoelbe_06",
+  "gw_laken": "gewoelbe_06",
+  "gw_bund_gefunden": "gewoelbe_06",
+  "gw_heft": "gewoelbe_06",
+  "gw_name_merle": "gewoelbe_06",
+  "gw_hergang": "gewoelbe_06",
+  "gw_nicht_ernst": "gewoelbe_06",
+  "gw_entwurf": "gewoelbe_06",
+  "gw_schluessel_weg": "gewoelbe_07",
+  "gw_spur": "gewoelbe_07",
+  "gw_rief_mich": "gewoelbe_07",
+  "gw_band": "gewoelbe_07",
+  "gw_dosenbuch": "gewoelbe_07",
+  "gw_bis_freitag": "gewoelbe_07",
+  "gw_gestaendnis": "gewoelbe_07",
+  "gw_erster_zettel": "gewoelbe_07",
+  "gw_kein_punkt": "gewoelbe_07",
+  "gw_ottokar": "gewoelbe_07",
+  "gw_durchdruck": "gewoelbe_08",
+  "blatt_gewoelbe_ganz": "gewoelbe_08",
+  "gw_ritsch": "gewoelbe_08",
+  "gw_aufgabe_neunzig": "gewoelbe_08",
+  "riss_gewoelbe": "gewoelbe_08",
+  "gw_only_cut": "gewoelbe_08",
+  "gw_kanzlei": "gewoelbe_08",
+  "gw_glueckwunsch": "gewoelbe_08",
+  "gw_mass": "gewoelbe_08",
+  "gw_karte_stiftung": "gewoelbe_08",
+  "gw_plakat": "gewoelbe_08",
+  "gw_schere_post": "gewoelbe_08",
+  "gw_vorgelesen": "gewoelbe_09",
+  "gw_notwehr": "gewoelbe_09",
+  "gw_moser_ganz": "gewoelbe_09",
+  "gw_dame": "gewoelbe_09",
+  "gw_besucherbuch": "gewoelbe_09",
+  "gw_schluessel_nichts": "gewoelbe_09",
+  "gw_fehldruck": "gewoelbe_09",
+  "gw_tuer": "gewoelbe_09",
+  "gw_saetze": "gewoelbe_09",
+  "gw_merle_dabei": "gewoelbe_09",
+  "a3_klick": "geschichte_03",
+  "a3_band_gestern": "geschichte_03",
+  "a3_nicht_live": "geschichte_03",
+  "a3_silvester": "geschichte_03",
+  "a3_urlaub": "geschichte_03",
+  "a3_leitung": "geschichte_03",
+  "a3_nase": "geschichte_03",
+  "a3_tonband": "geschichte_03",
+  "a3_lachen": "geschichte_03",
+  "a3_milo_ganz": "geschichte_03",
+  "a3_fuenf": "geschichte_03",
+  "a3_brandt_riss": "geschichte_03",
+  "a3_anfang": "geschichte_03",
+  "a3_ueberklebt": "geschichte_03",
+  "a3_nummer": "geschichte_03",
+  "a3_foto": "geschichte_03",
+  "a3_loch": "geschichte_03",
+  "a3_der_reihe": "geschichte_03",
+  "a3_hingelegt": "geschichte_03",
+  "a3_gips": "geschichte_03",
+  "a3_galoschen": "geschichte_03",
+  "a3_rat": "geschichte_03",
+  "rm_loeschblatt": "ravensmoor_01",
+  "f_glaeser": "ravensmoor_01",
+  "rm_mahnung": "ravensmoor_01",
+  "f_uhrmacher": "ravensmoor_01",
+  "rm_schere": "ravensmoor_01",
+  "f_crane_mappe": "ravensmoor_01",
+  "f_chronik": "ravensmoor_01",
+  "f_sitzordnung": "ravensmoor_01",
+  "rm_crane_spaet": "ravensmoor_01",
+  "rm_scherenschnitt": "ravensmoor_01",
+  "f_ort_pell": "ravensmoor_02",
+  "f_taschentuch": "ravensmoor_02",
+  "f_ring_fehlt": "ravensmoor_02",
+  "f_tintenfinger": "ravensmoor_02",
+  "f_brieffehlt": "ravensmoor_02",
+  "f_wachs_tisch": "ravensmoor_02",
+  "f_sekretaer": "ravensmoor_02",
+  "f_briefe_verschoben": "ravensmoor_02",
+  "f_mappe": "ravensmoor_02",
+  "f_erbe": "ravensmoor_02",
+  "f_entwuerfe": "ravensmoor_02",
+  "f_oeffner_fehlt": "ravensmoor_02",
+  "f_soldat_fehlt": "ravensmoor_02",
+  "f_zeit": "ravensmoor_02",
+  "f_spitz": "ravensmoor_02",
+  "f_ort_marsh": "ravensmoor_02",
+  "f_uhr_steht": "ravensmoor_02",
+  "f_bote": "ravensmoor_02",
+  "f_aus_dem_haus": "ravensmoor_02",
+  "rm_plan": "ravensmoor_02",
+  "f_ort_tilly": "ravensmoor_02",
+  "f_tilly_treppe": "ravensmoor_02",
+  "rm_abendbote": "ravensmoor_02",
+  "f_ort_crane": "ravensmoor_02",
+  "f_ort_constance": "ravensmoor_02",
+  "f_luege_post": "ravensmoor_02",
+  "rm_poststempel": "ravensmoor_02",
+  "f_ort_julian": "ravensmoor_02",
+  "f_ort_hobbs": "ravensmoor_02",
+  "f_hobbs_pell": "ravensmoor_02",
+  "f_eier": "ravensmoor_02",
+  "f_ort_silas": "ravensmoor_02",
+  "f_silas_draussen": "ravensmoor_02",
+  "f_leuchter": "ravensmoor_02",
+  "f_name": "ravensmoor_03",
+  "f_randnotiz": "ravensmoor_03",
+  "f_palmer": "ravensmoor_03",
+  "rm_rueckseite": "ravensmoor_03",
+  "f_kopie": "ravensmoor_03",
+  "f_haushalt": "ravensmoor_03",
+  "rm_crane_rechnung": "ravensmoor_03",
+  "f_gesehen": "ravensmoor_03",
+  "rm_kerzen": "ravensmoor_03",
+  "rm_alibi_constance": "ravensmoor_03",
+  "rm_alibi_julian": "ravensmoor_03",
+  "f_tilly_licht": "ravensmoor_03",
+  "f_loeffel": "ravensmoor_03",
+  "f_pfandschein": "ravensmoor_03",
+  "f_vorschuss": "ravensmoor_03",
+  "rm_crane_knapp": "ravensmoor_03",
+  "f_marsh_kasten": "ravensmoor_03",
+  "rm_constance_wahr": "ravensmoor_03",
+  "rm_julian_wahr": "ravensmoor_03",
+  "rm_herz": "ravensmoor_04",
+  "rm_marsh_tuer": "ravensmoor_04",
+  "rm_diplom": "ravensmoor_04",
+  "rm_drohung": "ravensmoor_04",
+  "rm_henry": "ravensmoor_04",
+  "rm_patienten": "ravensmoor_04",
+  "rm_bericht_luecke": "ravensmoor_04",
+  "rm_fingerhut": "ravensmoor_04",
+  "f_pell_zettel": "ravensmoor_04",
+  "rm_crane_tuer": "ravensmoor_04",
+  "rm_hobbs_streit": "ravensmoor_04",
+  "rm_grab": "ravensmoor_04",
+  "rm_marsh_wahr": "ravensmoor_04",
+  "rm_kein_gift": "ravensmoor_05",
+  "rm_halber_satz": "ravensmoor_05",
+  "rm_wald": "ravensmoor_05",
+  "rm_seite_vier": "ravensmoor_05",
+  "rm_knistern": "ravensmoor_05",
+  "rm_belauscht": "ravensmoor_05",
+  "rm_zwei_tassen": "ravensmoor_05",
+  "rm_zettel_zwei": "ravensmoor_05",
+  "rm_keller_zug": "ravensmoor_05",
+  "rm_crane_neun": "ravensmoor_05",
+  "rm_silas_fenster": "ravensmoor_06",
+  "rm_silas_licht": "ravensmoor_06",
+  "rm_laterne": "ravensmoor_06",
+  "rm_ambrose": "ravensmoor_06",
+  "rm_lieber_a": "ravensmoor_06",
+  "rm_speisesaal": "ravensmoor_06",
+  "rm_putzbuch": "ravensmoor_06",
+  "rm_lampenweg": "ravensmoor_06",
+  "rm_sessel": "ravensmoor_06",
+  "rm_leise_tuer": "ravensmoor_06",
+  "rm_keine_passt": "ravensmoor_06",
+  "rm_umgebettet": "ravensmoor_06",
+  "rm_handschuhe": "ravensmoor_06",
+  "rm_zehn_minuten": "ravensmoor_06",
+  "rm_pell_kueche": "ravensmoor_06",
+  "rm_an_seinen_platz": "ravensmoor_06",
+  "rm_neues_paar": "ravensmoor_06",
+  "rm_alte_handschuhe": "ravensmoor_07",
+  "rm_honig": "ravensmoor_07",
+  "rm_tuch": "ravensmoor_07",
+  "rm_soldat_zurueck": "ravensmoor_07",
+  "rm_silberliste": "ravensmoor_07",
+  "rm_oeffner": "ravensmoor_07",
+  "rm_ring": "ravensmoor_07",
+  "rm_donnerstag": "ravensmoor_07",
+  "rm_wahrer_plan": "ravensmoor_07",
+  "rm_quittungen": "ravensmoor_07",
+  "rm_gestaendnis": "ravensmoor_07",
+  "blatt_ravensmoor_halb": "ravensmoor_07",
+  "rm_gerade_kanten": "ravensmoor_08",
+  "rm_durchdruck": "ravensmoor_08",
+  "rm_dasselbe": "ravensmoor_08",
+  "rm_zwei_briefe": "ravensmoor_08",
+  "rm_chronik": "ravensmoor_08",
+  "rm_scharte": "ravensmoor_08",
+  "rm_tinte_alt": "ravensmoor_08",
+  "rm_zweimal": "ravensmoor_08",
+  "rm_koffer": "ravensmoor_08",
+  "rm_tilly_papier": "ravensmoor_08",
+  "rm_crane_jahr": "ravensmoor_08",
+  "rm_nachgefragt": "ravensmoor_08",
+  "rm_unterschlagung": "ravensmoor_08",
+  "rm_umschlag": "ravensmoor_08",
+  "rm_wir": "ravensmoor_08",
+  "rm_testament": "ravensmoor_08",
+  "rm_karte": "ravensmoor_08",
+  "rm_brief_zu": "ravensmoor_08",
+  "rm_foto": "ravensmoor_09",
+  "rm_vertrag": "ravensmoor_09",
+  "blatt_ravensmoor_ganz": "ravensmoor_09",
+  "rm_ps": "ravensmoor_09",
+  "riss_ravensmoor": "ravensmoor_09",
+  "rm_vorher": "ravensmoor_09",
+  "rm_firma": "ravensmoor_09",
+  "buch_vale": "ravensmoor_09",
+  "a4_milo_hat": "geschichte_04",
+  "a4_stuhl": "geschichte_04",
+  "a4_karten": "geschichte_04",
+  "a4_tilly": "geschichte_04",
+  "a4_verpasst": "geschichte_04",
+  "a4_wahlspruch": "geschichte_04",
+  "a4_can_ganz": "geschichte_04",
+  "a4_quelle": "geschichte_04",
+  "a4_stimme": "geschichte_04",
+  "a4_ohne_luft": "geschichte_04",
+  "a4_zeigt_wieder": "geschichte_04",
+  "a4_lieferung": "geschichte_04",
+  "a4_tannenhoehe": "geschichte_04",
+  "a4_marcy_tilly": "geschichte_04",
+  "a4_eine": "geschichte_04",
+  "a4_lehrerin": "geschichte_04",
+  "a4_allein": "geschichte_04",
+  "a4_besuch": "geschichte_04",
+  "si_masse": "siegel_01",
+  "si_glatt": "siegel_01",
+  "si_zwiebel": "siegel_01",
+  "si_zahltag": "siegel_01",
+  "si_kratzer": "siegel_01",
+  "si_vier_zettel": "siegel_01",
+  "si_vier_freuden": "siegel_01",
+  "si_harcastle": "siegel_01",
+  "si_schuldsatz": "siegel_01",
+  "si_wren": "siegel_01",
+  "si_loeffel_rot": "siegel_01",
+  "si_morgen": "siegel_01",
+  "si_dose": "siegel_01",
+  "si_hammer_weg": "siegel_02",
+  "si_draht": "siegel_02",
+  "si_hoerer": "siegel_02",
+  "si_siegel_neu": "siegel_02",
+  "si_hut_knie": "siegel_02",
+  "si_dose_weg": "siegel_02",
+  "si_abende": "siegel_02",
+  "si_vier_kreise": "siegel_02",
+  "si_klingel": "siegel_02",
+  "si_alibis": "siegel_02",
+  "si_nichts_fehlt": "siegel_03",
+  "si_lampe": "siegel_03",
+  "si_blasen": "siegel_03",
+  "si_bericht_halb": "siegel_03",
+  "si_satz_fehlt": "siegel_03",
+  "si_hammer_zeit": "siegel_04",
+  "si_donnerstagshut": "siegel_04",
+  "si_dieb_ahnung": "siegel_04",
+  "si_krug": "siegel_04",
+  "si_schatten": "siegel_04",
+  "si_striche": "siegel_04",
+  "si_seil_fest": "siegel_04",
+  "si_ausgehorcht": "siegel_04",
+  "si_telegramm_halb": "siegel_04",
+  "si_vertrag_halb": "siegel_05",
+  "si_fallen": "siegel_05",
+  "si_idris_frei": "siegel_05",
+  "si_idris_jahr": "siegel_05",
+  "si_fluch_rezept": "siegel_05",
+  "si_wusste_alles": "siegel_05",
+  "si_seite_eins": "siegel_05",
+  "si_bestellt": "siegel_05",
+  "si_seil_spur": "siegel_06",
+  "si_hilfe": "siegel_06",
+  "si_viertelstunde": "siegel_06",
+  "si_mond": "siegel_06",
+  "si_weg_clara": "siegel_06",
+  "si_guten_morgen": "siegel_06"
+ },
+ "orte": [
+  "detektei",
+  "gefaengnis"
+ ]
+}

@@ -1,0 +1,3414 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_04",
+ "akte": "detektei",
+ "nr": 4,
+ "titel": "Es hat mich keiner gefragt",
+ "untertitel": "Ein Schreibtisch zu wenig, ein Haken zu viel und jemand, der sehr gut zuhört.",
+ "minuten": 75,
+ "start": "buero_mitte",
+ "zeit": "tag",
+ "braucht": [
+  "buch_vale",
+  "riss_ravensmoor",
+  "rm_foto",
+  "rm_vertrag",
+  "a3_anfang",
+  "a3_nase",
+  "a3_tonband",
+  "a3_lachen"
+ ],
+ "nimmt": [
+  "rm_karte",
+  "rm_crane_jahr",
+  "rm_ps",
+  "a3_hingelegt",
+  "a3_foto"
+ ],
+ "ende": [
+  "ereignis:zweites_siegel"
+ ],
+ "vorspann": [
+  "Donnerstag, kurz nach acht. Drei Abende lang habt ihr in Vales Dienstbuch gelesen. Gestern kam die letzte Seite.",
+  "„Zwei Schreibtische. Einer bleibt frei, falls ich rechtzeitig frage.“ Danach hat lange niemand etwas gesagt. Merle hat sich die Nase geputzt und sich beim Taschentuch entschuldigt.",
+  "Um Mitternacht kam das Nachtradio. Marcy Ellison hat von Ravensmoor erzählt. Und ganz nebenbei hat sie gesagt, dass in eurem Schrank fünf Akten liegen.",
+  "Marlies hat das Radio ausgemacht, mitten in der Nacht, mit einem Finger. Dann hat sie es abgestaubt.",
+  "Jetzt ist es Morgen. Es gibt Kaffee, es gibt Brötchen. Und jemand in diesem Haus ist auffallend still."
+ ],
+ "abspann": [
+  "Es rieselt noch, als längst alle sitzen. Sand auf dem Teppich, Sand im Kaffee, Sand in Fatmas Zeichenblock.",
+  "„Tal des Mondes, April neunzehnhundertsiebenundzwanzig“, steht auf der ersten Seite. „Versprochen waren mir vierzehn Tage Ruhe.“",
+  "Brandts Schrift lehnt sich nach hinten, als läge sie in einem Liegestuhl. Weiter unten richtet sie sich auf.",
+  "Du blätterst um. Es wird warm im Zimmer. Und das liegt diesmal nicht am Heizkessel."
+ ],
+ "neue": [
+  {
+   "id": "merle",
+   "name": "Merle",
+   "titel": "Seit drei Tagen hier, seit drei Tagen am Küchentisch",
+   "look": {
+    "coat": "#1F5A3A",
+    "skin": "#efd0b4",
+    "hair": "#8a6a45",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "kubin",
+   "name": "Herr Kubin",
+   "titel": "Hausmeister, redet nicht mit Leuten",
+   "look": {
+    "coat": "#5a6470",
+    "hair": "#8d8a86",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "titel": "Zwölf Jahre alt, seit gestern Nacht im Radio",
+   "look": {
+    "coat": "#c8782e",
+    "hair": "#5b3a22",
+    "hat": "none",
+    "build": "small",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "petersen",
+   "name": "Herr Petersen",
+   "titel": "Erster Stock links, kommt donnerstags zum Kuchen",
+   "look": {
+    "coat": "#6d6a5e",
+    "hair": "#a9a39a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "nachtradio",
+   "name": "Marcy Ellison",
+   "titel": "Die Stimme um Mitternacht",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "fahrer",
+   "name": "Tamme",
+   "titel": "Fährt für Blattgold, meistens allein",
+   "look": {
+    "coat": "#C9A227",
+    "skin": "#e8c4a0",
+    "hair": "#c9a15a",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "marlies": "an_marlies_tisch",
+  "merle": "am_kuechentisch",
+  "can": "am_empfang",
+  "fatma": "am_sofa",
+  "walter": "am_herd",
+  "kubin": "kellertreppe"
+ },
+ "fakten": [
+  {
+   "id": "a4_marcy_satz",
+   "titel": "Mitgeschrieben um Mitternacht",
+   "text": "Fatma hat jedes Wort notiert. Am Rand sitzt eine kleine gezeichnete Eule und hält sich ein Ohr zu.",
+   "art": "schrift",
+   "zeilen": [
+    "In der Detektei hat jemand einen alten Schrank aufgeschlossen.",
+    "Fünf Akten liegen darin.",
+    "Woher ich das weiß? Ich höre eben gut zu."
+   ]
+  },
+  {
+   "id": "a4_kessel",
+   "titel": "Mittwoch um vier, im Keller",
+   "text": "Vier Leute haben über den Schrank geredet oder eben nicht. Nur einer hat es laut getan, während jemand zuhören konnte: Herr Kubin, beim Heizen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a4_kissen",
+   "titel": "Ein Nest hinter dem Kessel",
+   "text": "Ein Kissen, ein Mathebuch, neun Buntstifte und ein kleines Radio. Es ist der wärmste Platz im Haus, und man hört dort jedes Wort.",
+   "art": "ding"
+  },
+  {
+   "id": "a4_milo_hat",
+   "titel": "Die nette Dame am Telefon",
+   "text": "Bevor man in die Sendung kommt, spricht man mit Marcy selbst. Sie hat Milo gefragt, was es Neues gibt im Haus. Das fragt ihn sonst keiner.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a4_stuhl",
+   "titel": "Milos sechster Stuhl",
+   "text": "Sechs Stühle hat er gemalt, zwölf Gabeln für jeden. Marcy hat sechs Menschen versprochen und fünf genannt. Auf dem leeren Stuhl saß Mr Crane.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a4_karten",
+   "titel": "Vales Adventspost",
+   "text": "Mit blauem Faden zusammengebunden. Auf jeder Karte steht in Rot: „Zurück. Empfängerin verzogen.“",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Advent achtzehnhunderteinundneunzig: Liebe Tilly, der zweite Tisch ist noch frei.",
+    "Advent achtzehnhundertzweiundneunzig: Er ist immer noch frei. Ich wische ihn freitags.",
+    "Zweiter Advent achtzehnhundertdreiundneunzig: Heute war ich in Ravensmoor und habe nach Ihnen gefragt. Niemand wusste etwas.",
+    "Advent achtzehnhundertvierundneunzig: Ich schreibe nicht mehr. Aber der Tisch bleibt."
+   ]
+  },
+  {
+   "id": "a4_zweiter",
+   "titel": "Vales zweiter Schreibtisch",
+   "text": "Vierzig Jahre lang war er Herrn Kubins Werkbank. Unter der Farbe sitzt eine Plakette aus Messing: „Vale. Zwei.“ Die Schublade ist abgeschlossen.",
+   "art": "ding"
+  },
+  {
+   "id": "a4_tilly",
+   "titel": "Ein Zettel unter einem schwarzen Vogel",
+   "text": "Jemand hat ihn durch den Schlitz der Schublade geschoben. Darauf lag ein kleiner Vogel aus schwarzem Papier. Vor dir hat das nie jemand gelesen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zweiter Advent, achtzehnhundertdreiundneunzig",
+    "Eine Frau mit einem Eimer hat mir aufgemacht. Es stehen wirklich zwei Tische da.",
+    "Ich habe eine halbe Stunde gewartet. Ich wollte wissen, ob der zweite noch frei ist.",
+    "Es war niemand da, der mich gefragt hätte.",
+    "Am Montag muss ich Mr Crane antworten. T. Wren"
+   ]
+  },
+  {
+   "id": "a4_verpasst",
+   "titel": "Zweimal derselbe Sonntag",
+   "text": "Vale fuhr nach Ravensmoor, um Tilly zu fragen. Tilly saß zur selben Stunde in der Detektei und wartete auf die Frage. Am Montag sagte sie Mr Crane zu.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a4_wahlspruch",
+   "titel": "Wer verschenkt sein Firmenschild?",
+   "text": "Über hundert Jahre lang gab das Kontor nur Stücke aus der Mitte her. In diesem Herbst verschenkt es seinen Wahlspruch. So handelt, wer aufhören will. Oder wer gefunden werden möchte.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a4_haken",
+   "titel": "Haken Nummer zwanzig",
+   "text": "Am Tassenbord gab es neunzehn Haken und neunzehn Tassen. Seit gestern Abend sind es zwanzig Haken. Der neue ist leer, und niemand spricht darüber.",
+   "art": "ding"
+  },
+  {
+   "id": "a4_rucksack",
+   "titel": "Can hat gepackt",
+   "text": "Unter der Wartebank steht sein Rucksack, voll bis oben. Ganz oben liegt sein Namensschild vom Empfang. Er hat es selbst gebastelt.",
+   "art": "ding"
+  },
+  {
+   "id": "a4_can_halb",
+   "titel": "Der Zettel in Cans Hemdtasche",
+   "text": "Er kam im schwarzen Umschlag. Himmelblaue Tinte, unten schnurgerade. Ganz weich vom vielen Falten.",
+   "art": "schrift",
+   "zeilen": [
+    "Can bleibt nicht auf der Wartebank.",
+    "Ich traue ihm nicht"
+   ]
+  },
+  {
+   "id": "a4_aufdruck",
+   "titel": "Marlies drückt auf",
+   "text": "Fatma sagt: Der Zettel ist nicht geschnitten, sondern am Lineal gerissen. Und Marlies schreibt so fest, dass es auf dem nächsten Blatt noch einmal steht.",
+   "art": "aussage"
+  },
+  {
+   "id": "a4_durchdruck",
+   "titel": "Rillen in Marlies’ Notizblock",
+   "text": "Ohne Tinte, nur Vertiefungen. Im schrägen Licht stehen die Zeilen wieder auf.",
+   "art": "schrift",
+   "zeilen": [
+    "nur die Stifte zu, sondern das ganze Telefon.",
+    "Er bekommt einen Schlüssel, einen Stuhl",
+    "und Haken Nummer zwanzig."
+   ]
+  },
+  {
+   "id": "a4_can_ganz",
+   "titel": "Was Marlies über Can schrieb",
+   "text": "„Can bleibt nicht auf der Wartebank. Ich traue ihm nicht nur die Stifte zu, sondern das ganze Telefon. Er bekommt einen Schlüssel, einen Stuhl und Haken Nummer zwanzig.“",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "a4_lineal",
+   "titel": "Einmal durch, am Lineal",
+   "text": "Walter sagt: Was Marlies nicht gefällt, reißt sie einmal durch und wirft es in den Korb. „Halbe Sätze kann niemand verraten.“ Den Korb leert Walter ins Altpapier.",
+   "art": "aussage"
+  },
+  {
+   "id": "a4_abholung",
+   "titel": "Blattgold, donnerstags um fünf",
+   "text": "Seit fünf Wochen holt eine neue Firma das Altpapier, jeden Donnerstag, umsonst. Angemeldet hat sie sich auf Herrn Kubins Anrufbeantworter.",
+   "art": "aussage"
+  },
+  {
+   "id": "a4_wagen",
+   "titel": "Der goldene Wagen",
+   "text": "Herr Petersen sieht ihn vom Fenster aus. Der Fahrer kippt die Kiste um und liest jedes Blatt. Gedrucktes wirft er zurück. Nur Handschrift nimmt er mit.",
+   "art": "aussage"
+  },
+  {
+   "id": "a4_quelle",
+   "titel": "Sie mussten nicht einmal schneiden",
+   "text": "Marlies hat ihren Entwurf selbst durchgerissen. Blattgold hat ihn mitgenommen. Jemand brauchte nur noch einen Umschlag, einen schwarzen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a4_stimme",
+   "titel": "Die Frau vom Band",
+   "text": "Auf Herrn Kubins Anrufbeantworter spricht die Tonmeisterin von der Tannenhöhe. Sie klingt genau wie neunzehnhunderteinundsechzig, keinen Tag älter. Das kann nicht sein.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a4_ohne_luft",
+   "titel": "Lauter verschiedene Tage",
+   "text": "Milo hört: Die Frau holt nie Luft, und jedes Wort steht in einem anderen Zimmer. Jemand besitzt alte Bänder von ihr und klebt daraus neue Sätze.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a4_zeigt_wieder",
+   "titel": "Schon wieder zeigt etwas auf Marlies",
+   "text": "In diesem Haus liegt ein Band mit derselben Stimme. Marlies hebt es seit Jahrzehnten auf. Und Marlies ist heute nicht da. Es stimmt alles. Das kennst du schon.",
+   "art": "gedanke",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "a4_sortiert",
+   "titel": "Himmelblau zahlt doppelt",
+   "text": "Der Fahrer von Blattgold hat eine Liste. Handschrift kommt mit. Am liebsten himmelblau. Dafür liegt im Umschlag das Doppelte.",
+   "art": "aussage"
+  },
+  {
+   "id": "a4_lieferung",
+   "titel": "Der Frachtschein von Blattgold",
+   "text": "Sauber getippt. Das kleine e hängt ein wenig unter der Zeile. Bei jedem Wort.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Blattgold. Wir holen, was Sie weglassen.",
+    "Inhalt: Handschriftliches, lose",
+    "Empfänger: Ausschnittbüro, T. H.",
+    "Bahnhof Unterschartental, Rampe zwei",
+    "Letzte Abholung: Silvester"
+   ],
+   "pruefung": {
+    "frage": "Welche zwei Buchstaben kleben auch auf Marcys Pult?",
+    "loesung": [
+     2
+    ],
+    "text": "Rojda dachte, es heißt Telefonhörer. Aber über Unterschartental liegt ein altes Fernsehhaus. Tannenhöhe. Dort geht das Papier hin, und von dort kommt die Stimme.",
+    "gibt": [
+     "a4_tannenhoehe"
+    ]
+   }
+  },
+  {
+   "id": "a4_tannenhoehe",
+   "titel": "T. H.",
+   "text": "Das Ausschnittbüro sitzt auf der Tannenhöhe. Dort steht die Schreibmaschine mit dem hängenden e. Und von dort sendet Marcy Ellison seit Anfang November.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a4_marcy_tilly",
+   "titel": "„Das kannte ich nicht“",
+   "text": "Marcy Ellison hat Tillys Zettel gelesen. Zum ersten Mal hat sie nicht vor dem letzten Wort geatmet. Sie hat gar nicht geatmet.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "a4_eine",
+   "titel": "Eine",
+   "text": "So viele Leute arbeiten für das Kontor. Alle anderen glauben, sie spielen.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "a4_lehrerin",
+   "titel": "Die Lehrerin aus Florida",
+   "text": "Die Frau vom Band hat Marcy beigebracht, wo man atmet. Sie lebt noch. Sie hört jede Nacht zu. Und sie hat noch nie gesagt, ob es gut war.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "a4_allein",
+   "titel": "Jede Nacht",
+   "text": "Milo hat Marcy Ellison gefragt, ob sie nachts auch allein ist. „Ja“, hat sie gesagt. „Jede Nacht.“",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "a4_besuch",
+   "titel": "Ein kleines weißes Schild",
+   "text": "Es klebte an Marlies’ Kragen, an einem Donnerstag. „Besuch. Haus am Hang, Station drei.“ Ein Zahnarzt vergibt so etwas nicht.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "radio4",
+   "ort": "am_radio",
+   "titel": "Fatmas Notizblock am Radio",
+   "text": [
+    "Das Radio glänzt. Sogar das Kabel ist geputzt. Daneben liegt, was Fatma heute Nacht mitgeschrieben hat."
+   ],
+   "gibt": [
+    "a4_marcy_satz"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "liste4",
+   "ort": "vor_deinem_tisch",
+   "titel": "Deine Liste",
+   "text": [
+    "Vier Leute, vier Antworten. Keiner hat etwas Böses getan. Das ist bei solchen Listen meistens das Problem."
+   ],
+   "wenn": [
+    "thema:fatma_geredet",
+    "thema:merle_geredet",
+    "thema:walter_geredet",
+    "thema:kubin_geredet"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Ordnen, wer wann geredet hat",
+     "zeilen": [],
+     "raetsel": "r_liste"
+    }
+   ]
+  },
+  {
+   "id": "nest4",
+   "ort": "am_heizkessel",
+   "titel": "Hinter dem Heizkessel",
+   "text": [
+    "Zwischen Kessel und Wand ist eine Lücke. Für einen Hausmeister ist sie viel zu schmal. Für jemand anderen ist sie genau richtig."
+   ],
+   "wenn": [
+    "a4_kessel"
+   ],
+   "handgriffe": [
+    {
+     "id": "leuchten",
+     "text": "In die Lücke leuchten",
+     "zeilen": [
+      "Ein Kissen, ein Mathebuch, neun Buntstifte. Das Mathebuch ist bei Aufgabe drei stehen geblieben. Seit Dienstag, wie es aussieht."
+     ],
+     "gibt": [
+      "a4_kissen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "werkbank4",
+   "ort": "an_den_kisten",
+   "titel": "Herrn Kubins Werkbank",
+   "text": [
+    "Ein Schraubstock, elf Pinsel und eine Dose mit Knöpfen, die niemandem gehören. Darunter zwei geschwungene Beine mit kleinen Blättern aus Holz. Für eine Werkbank gibt sie sich sehr viel Mühe."
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen4",
+     "text": "Die Werkbank genau ansehen",
+     "zeilen": [],
+     "raetsel": "r_bank"
+    },
+    {
+     "id": "lade",
+     "text": "Das alte Schloss öffnen",
+     "zeilen": [],
+     "braucht": "a4_zweiter",
+     "raetsel": "r_lade",
+     "fehlt": "Unter dem Schraubstock klemmt etwas. Du weißt nur noch nicht, was. Sieh dir erst den Tisch an."
+    }
+   ]
+  },
+  {
+   "id": "regal91",
+   "ort": [
+    1.5,
+    9.5
+   ],
+   "titel": "Das Regal von achtzehnhunderteinundneunzig",
+   "text": [
+    "Ein Hut in einer Hutschachtel, eine Laterne und ein Buch über Eier. Der Staub ist so alt, dass er schon Falten hat."
+   ],
+   "handgriffe": [
+    {
+     "id": "post4",
+     "text": "Vales Post durchsehen",
+     "zeilen": [
+      "Ganz hinten liegt ein Bündel Karten. Es sind keine Karten, die Vale bekommen hat. Es sind Karten, die Vale zurückbekommen hat."
+     ],
+     "gibt": [
+      "a4_karten"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bogen4",
+   "ort": "am_lesetisch",
+   "titel": "Das weiße Tuch auf dem Lesetisch",
+   "text": [
+    "Drei alte Stücke liegen schon da: das von Brandt, das aus dem Schlosskeller und das von der Burg. Rechts daneben ist eine Lücke in der Form eines Zackens."
+   ],
+   "handgriffe": [
+    {
+     "id": "dazulegen",
+     "text": "Das Stück aus Ravensmoor dazulegen",
+     "zeilen": [],
+     "braucht": "riss_ravensmoor",
+     "raetsel": "r_bogen4",
+     "fehlt": "Du hast den Schattenriss von Lord Edmund nicht dabei."
+    },
+    {
+     "id": "foto4",
+     "text": "Das Foto der Dienerschaft einordnen",
+     "zeilen": [
+      "Es kommt in die Mappe mit dem roten Siegel. Vale hat es selbst so gewollt. Auf der Rückseite steht mit Bleistift: „Für den Fall, dass sie jemand wiedererkennt.“"
+     ],
+     "braucht": "rm_foto",
+     "fehlt": "Das Foto fehlt."
+    }
+   ]
+  },
+  {
+   "id": "haken4",
+   "ort": [
+    21.5,
+    2.5
+   ],
+   "titel": "Das Bord mit den Tassen",
+   "text": [
+    "Neunzehn Tassen an neunzehn Haken. Und daneben ein zwanzigster, frisch angeschraubt. Er glänzt. Es hängt nichts daran, nicht einmal ein Zettel.",
+    "Du suchst Cans Tasse. Dann merkst du, dass er keine hat. Er ist seit dem ersten Tag hier, und keinem ist es aufgefallen. Dir auch nicht."
+   ],
+   "gibt": [
+    "a4_haken"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "rucksack4",
+   "ort": "an_der_wartebank",
+   "titel": "Etwas unter der Wartebank",
+   "text": [
+    "Ein Rucksack. Er ist zu, aber nur, weil jemand sich daraufgesetzt hat. Aus der Seitentasche ragt ein Butterbrot. So packt man für einen längeren Weg.",
+    "Obenauf liegt ein Schild aus Pappe. „Can. Empfang.“ Er hat drei Farben dafür benutzt."
+   ],
+   "gibt": [
+    "a4_rucksack"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "block4",
+   "ort": "bei_marlies",
+   "titel": "Marlies’ Notizblock",
+   "text": [
+    "Er liegt genau parallel zur Tischkante. Das oberste Blatt ist weiß. Jedenfalls tut es so."
+   ],
+   "wenn": [
+    "ereignis:fort",
+    "a4_aufdruck"
+   ],
+   "handgriffe": [
+    {
+     "id": "schraeg",
+     "text": "Schräg darüberleuchten",
+     "zeilen": [],
+     "raetsel": "r_block"
+    }
+   ]
+  },
+  {
+   "id": "apparat4",
+   "ort": [
+    8.5,
+    12.5
+   ],
+   "titel": "Herrn Kubins Anrufbeantworter",
+   "text": [
+    "Er steht auf einem Hocker und ist mit Klebeband umwickelt. „Damit keiner drankommt“, steht darauf. Damit meint er die Anrufer."
+   ],
+   "wenn": [
+    "a4_abholung"
+   ],
+   "handgriffe": [
+    {
+     "id": "abhoeren",
+     "text": "Die Nachricht von Blattgold abhören",
+     "zeilen": [],
+     "raetsel": "r_stimme"
+    }
+   ]
+  },
+  {
+   "id": "bueste4",
+   "ort": "an_der_bueste",
+   "titel": "Die Büste ohne Nase",
+   "text": [
+    "Vale trägt den beerenroten Schal und sieht erkältet aus. Das liegt an der Nase. Also daran, dass sie fehlt."
+   ],
+   "handgriffe": [
+    {
+     "id": "einsetzen",
+     "text": "Die Nase wieder einsetzen",
+     "zeilen": [
+      "Eine halbe Drehung nach rechts. Es klickt. Hinter dir steht Herr Kubin mit einem weichen Tuch. Er reibt einmal kurz darüber und tut dann so, als wäre er nur vorbeigekommen."
+     ],
+     "gibt": [
+      "m_nase_dran"
+     ],
+     "braucht": "a3_nase",
+     "fehlt": "Du hast die Nase nicht dabei. Das ist ein Satz, den man nur in diesem Haus sagt."
+    }
+   ]
+  },
+  {
+   "id": "hof4",
+   "ort": "hof_mitte",
+   "titel": "Der goldene Wagen im Hof",
+   "text": [
+    "Er ist nicht wirklich golden. Er ist gelb und sehr sauber. Auf der Seite sitzt ein kleiner Vogel mit offenem Schnabel. Darunter steht: „Wir holen, was Sie weglassen.“"
+   ],
+   "wenn": [
+    "ereignis:wagen",
+    "!ereignis:besuch4"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauschen",
+     "text": "In Deckung gehen und zuhören",
+     "zeilen": [],
+     "raetsel": "l_fahrer"
+    }
+   ]
+  },
+  {
+   "id": "fahrstuhl4",
+   "ort": [
+    21.5,
+    9.5
+   ],
+   "titel": "Der Fahrstuhl",
+   "text": [
+    "Unter den beiden Schildern hängt ein drittes. „Danke der Nachfrage. Es geht ihm schon besser.“"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "gummibaum4",
+   "ort": [
+    9.5,
+    6.5
+   ],
+   "titel": "Der Kommissar",
+   "text": [
+    "Das neue Blatt hat sich aufgerollt. Es ist an einer Seite ein wenig kürzer. Niemand macht ihm deswegen Vorwürfe."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Guten Morgen. Ich habe das Radio abgestaubt. Und die Wand dahinter. Und dann die andere Seite der Wand."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_radio4",
+     "frage": "Woher weiß Marcy Ellison von unserem Schrank?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Eine Ansagerin lernt drei Dinge. Gerade sitzen, nicht niesen und niemals sagen, woher man etwas weiß. Wenn sie es trotzdem erwähnt, möchte sie, dass wir suchen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wen sollen wir finden?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Einander. Das ist das Unangenehme daran."
+      }
+     ]
+    },
+    {
+     "id": "marlies_tisch4",
+     "frage": "Wo ist Vales zweiter Schreibtisch?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ihrer ist der erste. Meiner kam mit mir, neunzehnhunderteinundsechzig. Man erkennt es daran, dass die Schubladen schließen."
+      },
+      {
+       "wer": "marlies",
+       "text": "Lenz hat einmal gesagt, der zweite sei im Haus geblieben. Man wirft keinen Tisch weg, der auf jemanden wartet. Mehr weiß ich nicht. Ich habe nicht nachgefragt."
+      }
+     ]
+    },
+    {
+     "id": "marlies_can4",
+     "frage": "Ist Ihnen an Can etwas aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Er sagt seit Dienstag nur noch einmal „Detektei“ am Telefon. Ich hatte mich an zweimal gewöhnt. Es fehlt mir richtig."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie ihn gefragt, was los ist?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich wollte. Dann hat es geklingelt."
+      }
+     ]
+    },
+    {
+     "id": "marlies_mantel4",
+     "frage": "Haben Sie heute noch etwas vor?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Zahnarzt."
+      },
+      "Das Wort ist da, bevor deine Frage ganz zu Ende ist."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "buch_vale"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "„Wir lesen beide Seiten.“ Lenz hat mir das am ersten Tag beigebracht. Ich dachte, es geht um Papier."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_foto"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Auf jedem alten Foto gibt es so eine. Alle wackeln, und eine hält still. Bei uns saß sie am Fenster."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "riss_ravensmoor"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Legen Sie ihn zu den anderen. Vale hat ihn nie weggeworfen, Brandt nicht und Lenz auch nicht. Gesichter wirft man nicht weg."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_marcy_satz"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Drei Sätze, alle wahr. Und danach schlafen wir alle schlecht. Handwerklich ist das hervorragend."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_karten"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Vier Winter lang. Und keine einzige Karte ist angekommen. Ich weiß nicht, ob ich das traurig finde oder ordentlich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      "Sie liest den Zettel im Stehen. Dann setzt sie sich, obwohl kein Stuhl da ist. Du schiebst schnell einen darunter.",
+      {
+       "wer": "marlies",
+       "text": "Eine halbe Stunde. So lange braucht man für eine Kanne Kaffee."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Dazu müsste ich raten. Raten ist Lügen mit Hut."
+    },
+    {
+     "wer": "marlies",
+     "text": "Fragen Sie die anderen. Und fragen Sie freundlich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:zurueck4"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    {
+     "wer": "marlies",
+     "text": "Ich ziehe nur eben die Schuhe aus. Die guten sind noch im Ofen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "marlies_anfragen4",
+     "frage": "Drei Schreibfehler hatte der Entwurf nicht. Warum haben Sie ihn zerrissen?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Weil er mir zu herzlich war. Ich habe es dann förmlicher versucht. Und noch förmlicher. Am Ende stand nur noch da: „Haken bestellen.“"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_can_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich wollte ihn überraschen. Man sollte Menschen nicht mit etwas überraschen, vor dem sie sich vorher drei Tage lang fürchten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_stimme",
+      "a4_ohne_luft"
+     ],
+     "zeilen": [
+      "Du spielst ihr das Band vor. Sie hört es bis zum Ende an. Dann hört sie auch noch das Rauschen dahinter an.",
+      {
+       "wer": "marlies",
+       "text": "So hat sie geklungen, als wir jung waren. Ich habe Ihnen etwas versprochen, der Reihe nach. Bitte lesen Sie schnell."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Hätte Vale an dem Sonntag nur einen Tag gewartet. Dann säßen wir heute alle woanders. Und vermutlich gäbe es mehr Stühle."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_eine",
+      "a4_lehrerin",
+      "a4_allein"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Das hat sie Ihnen gesagt? Einfach so? Dann hat sie seit sehr langer Zeit niemand mehr etwas gefragt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tannenhoehe"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Da oben war immer Wind. Man hat ihn auf jeder Aufnahme gehört. Wir haben gesagt, das ist das Publikum."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Morgen wieder. Heute habe ich schon einmal die Wahrheit gesagt."
+    },
+    {
+     "wer": "marlies",
+     "text": "Fragen Sie Can. Der sitzt jetzt am Empfang. Offiziell."
+    }
+   ],
+   "wenn": [
+    "ereignis:zurueck4"
+   ],
+   "id": "marlies#2"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Guten Morgen. Ich hab geträumt, ich hätte Tilly Wren interviewt. Sie hätte auf alles geantwortet. Aber ich hatte meine Fragen im Zug vergessen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_geredet",
+     "frage": "Hast du jemandem vom Schrank erzählt?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Niemandem. Kamil hat beim Schleifen dreimal gefragt, und ich hab dreimal Nein gesagt. Beim dritten Mal ist mir die Raspel heruntergefallen. Auf Eckehards Fuß."
+      },
+      {
+       "wer": "merle",
+       "text": "Er hat gesagt: „Halb so schlimm.“ Und dann ganz schnell: „Das war der ganze Satz.“"
+      }
+     ]
+    },
+    {
+     "id": "merle_seite4",
+     "frage": "Was denkst du über Vales letzte Seite?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Da kauft ein Mensch einen ganzen Tisch, um eine Frage nicht noch einmal zu verpassen. Und dann steht nirgends, ob jemals jemand daran gesessen hat."
+      },
+      {
+       "wer": "merle",
+       "text": "Im Regal von achtzehnhunderteinundneunzig liegt Vales Post. Ich hab mich noch nicht hingetraut. Den Staub da drauf hat Vale noch persönlich gekannt."
+      }
+     ]
+    },
+    {
+     "id": "merle_kerbzettel",
+     "frage": "Und warum fängt der Bogen in der Mitte an?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Das hab ich mich auch gefragt! Eine Quittung gibt man doch von vorn aus. Außer, der Anfang ist einem zu wertvoll. Komm nachher ins Archiv, ich hab ein weißes Tuch hingelegt."
+      }
+     ],
+     "wenn": [
+      "m_kerbzettel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_vertrag"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "In Wellen geschnitten. Das nennt man einen Kerbzettel! Ein Bogen, viele Stücke, und wahr ist es nur, wenn alle zusammenliegen. Darüber hab ich eine Hausarbeit geschrieben. Zwei Leute haben sie gelesen. Einer war ich."
+      }
+     ],
+     "gibt": [
+      "m_kerbzettel"
+     ]
+    },
+    {
+     "fakt": [
+      "rm_foto"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Alle wackeln, und eine hält still. Ein Fotograf sagt dazu: das gute Modell. Eine Historikerin sagt dazu: die Quelle."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_karten"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Jedes Jahr im Advent. Und jedes Jahr zurück. Das Porto hätte für einen dritten Tisch gereicht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_zweiter"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Herr Kubin hat darauf gesägt? Ich muss mich kurz setzen. Auf etwas ohne Geschichte."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      "Merle liest. Dann hält sie sich an ihrer grünen Tasse fest.",
+      {
+       "wer": "merle",
+       "text": "Zweiter Advent. Bitte sag mir, dass Vale an dem Tag krank war. Oder dass die Uhr falsch ging. Irgendwas, wofür keiner was kann."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_can_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Das ist Frau Engels Schrift. Aber es klingt nicht nach Frau Engel. Und bei „nicht“ hört man nicht auf. Dahinter kommt immer noch was."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_wahlspruch"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Ich glaube, sie will, dass wir es lesen. Das macht mir mehr Angst, als wenn sie es verstecken würde."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Das schlage ich nach. Ich hab nur keinen Platz zum Aufschlagen. Da steht der Kuchen."
+    },
+    {
+     "wer": "merle",
+     "text": "Dazu gibt es bestimmt eine Fußnote."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Guten Morgen. Ich zeichne Tilly Wren, nach dem Foto. Endlich mal jemand, der stillhält."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_geredet",
+     "frage": "Hast du jemandem vom Schrank erzählt?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Herrn Schneider, beim Zeichnen. Er hat gesagt: „Das interessiert mich überhaupt nicht.“ Und dann hatte er elf Fragen."
+      },
+      {
+       "wer": "fatma",
+       "text": "Aber da oben hat man keinen Empfang. Und wen sollte er anrufen? Er mag ja niemanden. Sagt er."
+      }
+     ]
+    },
+    {
+     "id": "fatma_can4",
+     "frage": "Was ist mit Can los?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Er hat heute ein einziges Brötchen gegessen. Ich hab die anderen elf erst gesucht. Ich dachte, er hätte sie versteckt."
+      },
+      {
+       "wer": "ich",
+       "text": "Hast du ihn gefragt?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Ich wollte ihm Zeit lassen. Vielleicht ist das manchmal nur ein schönes Wort für Nicht-Fragen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_can_halb"
+     ],
+     "zeilen": [
+      "Fatma hält den Zettel ganz flach vor die Augen und sieht an ihm entlang wie über einen See.",
+      {
+       "wer": "fatma",
+       "text": "Nicht geschnitten. Gerissen, am Lineal. Das hat Marlies selbst gemacht. Und sie drückt beim Schreiben auf, als sollte man es im Keller noch lesen können."
+      },
+      {
+       "wer": "fatma",
+       "text": "Leuchte mal schräg auf ihren Notizblock. Sobald sie weg ist. Da steht alles noch einmal."
+      }
+     ],
+     "gibt": [
+      "a4_aufdruck"
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Der Vogel ist aus einem Stück. Nicht ein einziges Mal abgesetzt. Mit neunzehn hat sie das schon gekonnt. Was die alles hätte zeichnen können!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_vertrag"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Wellen. Ohne Vorzeichnung. Wer so schneidet, hat Freude daran. Das ist ja das Unheimliche."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_stimme"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Eine Stimme, die nicht älter wird? Das ist wie bei Fotos. Da ist die Person auch immer noch zwanzig."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Leg es mal hin. Ich gucke später, wenn ich nicht mehr hinsehe."
+    },
+    {
+     "wer": "fatma",
+     "text": "Daran sehe ich nur Papier. Schönes Papier, aber Papier."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Setz dich. Es gibt Donnerstagskuchen. Also, ab Mittag. Vorher gibt es nur den Geruch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_geredet",
+     "frage": "Hast du jemandem vom Schrank erzählt?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Meiner Hilde, auf dem Friedhof. Die ganze Geschichte, mit allen fünf Siegeln. Zwei Stunden hab ich geredet. Sie hat wieder nichts gesagt. Aber sie hört besser zu als früher."
+      }
+     ]
+    },
+    {
+     "id": "walter_haken",
+     "frage": "Für wen ist der zwanzigste Haken?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Keine Ahnung. Kubin hat ihn gestern Abend angeschraubt und dabei gepfiffen. Das war mir so unheimlich, dass ich nicht gefragt hab."
+      }
+     ],
+     "wenn": [
+      "a4_haken"
+     ]
+    },
+    {
+     "id": "walter_entwurf",
+     "frage": "Was macht Marlies mit Briefen, die ihr nicht gefallen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Einmal durch, am Lineal, und ab in den Korb. „Halbe Sätze kann niemand verraten“, sagt sie immer. Und den Korb trag ich in den Hof, zum Altpapier."
+      },
+      "Er rührt im Topf. Dann hört er auf zu rühren.",
+      {
+       "wer": "walter",
+       "text": "Halbe Sätze. Ach du meine Güte."
+      }
+     ],
+     "gibt": [
+      "a4_lineal"
+     ],
+     "wenn": [
+      "a4_can_halb"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_karten"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "„Empfängerin verzogen.“ Das schreibt man als Briefträger nicht gern. Man hofft ja immer, dass sie einem noch hinterherläuft."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Nicht aufgegeben, nicht frankiert. Durch den Schlitz geschoben. Das ist die ehrlichste Post, die es gibt. Und keiner war da zum Annehmen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_can_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Das glaub ich nicht. Ich kenne Marlies seit dem Sommer. Die traut sogar mir. Und ich habe schon einmal eine Torte fallen lassen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Riech mal dran. Nein? Dann weiß ich auch nicht weiter."
+    },
+    {
+     "wer": "walter",
+     "text": "Erst Kuchen. Dann Beweise."
+    }
+   ]
+  },
+  {
+   "person": "kubin",
+   "gruss": [
+    {
+     "wer": "kubin",
+     "text": "Guten Morgen. Er macht heute vierundsechzig Grad. Freiwillig."
+    },
+    "Er meint den Heizkessel."
+   ],
+   "themen": [
+    {
+     "id": "kubin_geredet",
+     "frage": "Haben Sie jemandem vom Schrank erzählt?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Ich rede nicht mit Leuten."
+      },
+      {
+       "wer": "ich",
+       "text": "Und mit dem Kessel?"
+      },
+      {
+       "wer": "kubin",
+       "text": "Das ist etwas anderes. Das ist Wartung."
+      }
+     ]
+    },
+    {
+     "id": "kubin_nase",
+     "frage": "Morgen ist Freitag. Es geht um die Nase.",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Weiß ich. Das Tuch habe ich schon gewaschen. Eindrehen können Sie sie selbst. Und nicht überdrehen. Das hat Vale nicht gern."
+      }
+     ]
+    },
+    {
+     "id": "kubin_abholung",
+     "frage": "Seit wann wird das Altpapier jede Woche abgeholt?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Seit fünf Wochen. Neue Firma, Blattgold. Die nehmen nicht einmal Geld dafür."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das kam Ihnen nicht seltsam vor?"
+      },
+      {
+       "wer": "kubin",
+       "text": "Doch. Aber mich hat ja keiner gefragt."
+      },
+      {
+       "wer": "kubin",
+       "text": "Die Frau hat mir auf den Apparat gesprochen. Er steht drüben bei den Regalen und leiert. Zu nah am Kessel. Hören Sie selbst."
+      }
+     ],
+     "gibt": [
+      "a4_abholung"
+     ],
+     "wenn": [
+      "a4_kessel"
+     ]
+    },
+    {
+     "id": "kubin_werkbank",
+     "frage": "Das war Vales Schreibtisch.",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Das ist eine Werkbank."
+      },
+      {
+       "wer": "ich",
+       "text": "Unter der Farbe sitzt eine Plakette."
+      },
+      "Er streicht mit der flachen Hand über die Platte. Vierzig Jahre Farbe. Man sieht, wie er sich bei jeder einzelnen Schicht erinnert.",
+      {
+       "wer": "kubin",
+       "text": "Für eine Werkbank hat sie sehr schöne Beine. Das habe ich oft gedacht. Ich habe es nur keinem gesagt."
+      }
+     ],
+     "wenn": [
+      "a4_zweiter"
+     ]
+    },
+    {
+     "id": "kubin_haken",
+     "frage": "Wofür ist der zwanzigste Haken?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Für eine Tasse."
+      },
+      {
+       "wer": "ich",
+       "text": "Und für wen ist die Tasse?"
+      },
+      {
+       "wer": "kubin",
+       "text": "Das darf ich nicht sagen. Frau Engel will, dass es eine Überraschung wird. Jetzt habe ich gesagt, dass es eine Überraschung wird. Mist."
+      }
+     ],
+     "wenn": [
+      "a4_can_halb",
+      "a4_haken"
+     ]
+    },
+    {
+     "id": "kubin_kissen",
+     "frage": "Wussten Sie, dass Milo hinter dem Kessel sitzt?",
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Was denken Sie, wer das Kissen hingelegt hat?"
+      }
+     ],
+     "wenn": [
+      "a4_kissen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_can_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Falsch. Das stimmt hinten und vorne nicht. Mehr sage ich nicht. Fragen Sie nicht nach dem Haken."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      {
+       "wer": "kubin",
+       "text": "Eine Frau mit einem Eimer hat ihr aufgemacht. Das war meine Vorgängerin. Von der ist auch der Eimer."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kubin",
+     "text": "Hat das einen Motor? Dann nicht mein Bereich."
+    },
+    {
+     "wer": "kubin",
+     "text": "Der Kessel sagt dazu auch nichts."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Detektei."
+    },
+    {
+     "wer": "ich",
+     "text": "Can, ich stehe direkt vor dir."
+    },
+    {
+     "wer": "can",
+     "text": "Ach so. Guten Morgen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_istwas",
+     "frage": "Ist etwas?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Nein."
+      },
+      "Can hat noch nie eine Frage mit einem einzigen Wort beantwortet. Nicht einmal die nach der Uhrzeit."
+     ]
+    },
+    {
+     "id": "can_brief",
+     "frage": "Hast du den schwarzen Brief vom Nachbarn geholt?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ja. Mit Handschuhen. Herr Doktor Wolters hatte ihn als Lesezeichen im Sportteil."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was stand drin?"
+      },
+      {
+       "wer": "can",
+       "text": "Nichts. Nur so was für mich. Soll ich dir Stifte bringen?"
+      }
+     ]
+    },
+    {
+     "id": "can_geredet",
+     "frage": "Hast du jemandem vom Schrank erzählt?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Nein. Mich hat aber auch keiner gefragt."
+      }
+     ]
+    },
+    {
+     "id": "can_gepackt",
+     "frage": "Can. Warum hast du gepackt?",
+     "zeilen": [
+      "Er sieht zum Rucksack. Dann sieht er sehr lange auf das Telefon. Dann zieht er ein Stück Papier aus der Hemdtasche.",
+      {
+       "wer": "can",
+       "text": "Das war in dem Brief von der Eule. Dabei stand: „Keine Aufgabe diesmal. Nur etwas, das dich betrifft. Es ist echt.“ Und es ist echt. Ich kenne doch die Tinte."
+      },
+      {
+       "wer": "can",
+       "text": "Und dann ist da plötzlich dieser Haken. Ich hab gar keine Tasse, weißt du? Ich trink immer aus der von jemand anderem. Also hab ich gedacht: Klar. Der ist für die, die nach mir kommen."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum hast du denn nichts gesagt?"
+      },
+      {
+       "wer": "can",
+       "text": "Es hat mich keiner gefragt."
+      },
+      "Er sagt es ganz leicht. In Vales Dienstbuch steht derselbe Satz, kurz vor dem Ende. Dort sagt ihn Tilly Wren."
+     ],
+     "gibt": [
+      "a4_can_halb"
+     ],
+     "wenn": [
+      "a4_haken",
+      "a4_rucksack"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_durchdruck"
+     ],
+     "zeilen": [
+      "Du legst das Blatt vom Block unter seinen Zettel. Die Zeilen laufen weiter, als hätten sie nur kurz Luft geholt.",
+      {
+       "wer": "can",
+       "text": "„Ich traue ihm nicht nur die Stifte zu, sondern das ganze Telefon.“"
+      },
+      "Er liest den Rest. Er liest ihn noch einmal, von hinten nach vorn. Dann muss er sich auf den Rucksack setzen.",
+      {
+       "wer": "can",
+       "text": "Das ganze Telefon."
+      }
+     ],
+     "gibt": [
+      "a4_can_ganz"
+     ],
+     "wenn": [
+      "a4_can_halb"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Schön. Soll ich es irgendwo hinlegen?"
+    },
+    {
+     "wer": "can",
+     "text": "Weiß nicht. Frag vielleicht jemand anderen."
+    }
+   ],
+   "wenn": [
+    "!a4_can_ganz"
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Detektei. Detektei! Entschuldigung. Ich wärme mich nur auf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_warumich",
+     "frage": "Warum schickt das Kontor so etwas ausgerechnet dir?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Weil ich hier alles höre. Und wenn ich gehe, hebt keiner mehr ab. Marlies redet immer in das falsche Ende."
+      },
+      {
+       "wer": "can",
+       "text": "Oder weil es bei mir schon einmal geklappt hat. Mit dem Bildschirmfoto. Aber diesmal hab ich nichts gemacht! Nur gepackt. Und wieder ausgepackt. Das Butterbrot hab ich noch."
+      }
+     ]
+    },
+    {
+     "id": "can_fragen4",
+     "frage": "Beim nächsten Mal sagst du es mir sofort.",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Beim nächsten Mal fragst du mich sofort."
+      },
+      "Ihr gebt euch die Hand darauf. Es ist der kürzeste Vertrag, der je in diesem Haus geschlossen wurde. Niemand schneidet ihn durch."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Und ich hab drei Tage gebraucht, bis einer fragt. Die Arme. Die hatte nur eine halbe Stunde."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_quelle"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ich hab den Korb noch hinuntergetragen. Also, einmal. Mit Walter. Ich hab mein eigenes Zeugnis weggebracht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_lieferung"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ausschnittbüro. Das klingt so harmlos. Wie Bastelstunde."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Soll ich dafür jemanden anrufen? Ich darf das jetzt."
+    },
+    {
+     "wer": "can",
+     "text": "Ich nehme es ins Protokoll. Gibt es ein Protokoll? Ab jetzt gibt es eins."
+    }
+   ],
+   "wenn": [
+    "a4_can_ganz"
+   ],
+   "id": "can#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Hallo! Ich war heute Nacht im Radio! Haben Sie mich gehört? Meine Mutter nicht. Die hatte Nachtschicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_stuhl",
+     "frage": "Du hattest einen Stuhl übrig.",
+     "zeilen": [
+      "Er zieht eine Papierrolle aus dem Ranzen. Sechs Stühle, zwölf Gabeln für jeden. Er hat wirklich alle Gabeln gemalt.",
+      {
+       "wer": "milo",
+       "text": "Kopfende, Fenster, daneben, Kamin, ganz unten. Fünf. Sie hat aber sechs gesagt. Ich hab zweimal gezählt."
+      },
+      {
+       "wer": "ich",
+       "text": "Auf dem sechsten Stuhl saß Mr Crane. Er war Anwalt. An dem Abend hat er allen ein Gesicht aus Papier geschnitten."
+      },
+      {
+       "wer": "milo",
+       "text": "Den hat sie vergessen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich glaube nicht, dass sie ihn vergessen hat."
+      }
+     ],
+     "gibt": [
+      "a4_stuhl"
+     ]
+    },
+    {
+     "id": "milo_mutter",
+     "frage": "Bist du nachts oft allein?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Nur bei Nachtschicht. Fünfmal die Woche. Dann mach ich das Radio an, damit jemand redet."
+      },
+      "Er sagt es, wie man sagt, was es zum Mittagessen gab."
+     ]
+    },
+    {
+     "id": "milo_nest",
+     "frage": "Sitzt du manchmal unten hinter dem Heizkessel?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Da ist es warm. Und Herr Kubin erzählt da immer. Gestern vom Schrank, mit allen Siegeln! Er macht so gute Pausen."
+      },
+      {
+       "wer": "ich",
+       "text": "Hast du das jemandem weitererzählt?"
+      },
+      {
+       "wer": "milo",
+       "text": "Nur der Dame vom Radio. Wenn man anruft, redet man doch erst mit ihr. Früher war das Rojda. Jetzt macht sie es selbst."
+      },
+      {
+       "wer": "milo",
+       "text": "Sie hat gefragt: „Und, Milo? Was gibt es Neues bei euch im Haus?“ Das fragt mich sonst keiner."
+      },
+      "Dann sieht er dein Gesicht."
+     ],
+     "gibt": [
+      "a4_milo_hat"
+     ],
+     "wenn": [
+      "a4_kissen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_stimme"
+     ],
+     "zeilen": [
+      "Du spielst ihm das Band von Blattgold vor. Milo legt den Kopf schief wie ein Vogel.",
+      {
+       "wer": "milo",
+       "text": "Die Dame holt nie Luft. Da nicht. Und da auch nicht. Und bei „Donnerstag“ ist ein anderes Zimmer drum herum. Ein kleineres, mit Teppich."
+      },
+      {
+       "wer": "ich",
+       "text": "Ein anderes Zimmer?"
+      },
+      {
+       "wer": "milo",
+       "text": "Das sind lauter verschiedene Tage. Die hat jemand hintereinandergeklebt. Hören Sie das nicht?"
+      }
+     ],
+     "gibt": [
+      "a4_ohne_luft"
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Hätte sie halt länger gewartet. Ich warte manchmal bis sechs Uhr früh. Dann kommt meine Mutter."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Kann ich das malen? Dann überleg ich."
+    },
+    {
+     "wer": "milo",
+     "text": "Klingt nach nichts. Tut mir leid."
+    }
+   ]
+  },
+  {
+   "person": "petersen",
+   "gruss": [
+    {
+     "wer": "petersen",
+     "text": "Guten Tag. Ich bin zum Kuchen da. Frau Engel ist beim Zahnarzt. Sie hat mir einen Zettel hingelegt. Einen ganzen."
+    },
+    "Er ist sehr stolz auf diesen Zettel."
+   ],
+   "themen": [
+    {
+     "id": "petersen_fenster",
+     "frage": "Sehen Sie von Ihrem Fenster in den Hof?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Ich sehe nichts anderes. Ein Jahr lang hatte ich sehr viel Zeit dafür."
+      },
+      {
+       "wer": "petersen",
+       "text": "Donnerstags um fünf kommt ein Wagen, goldgelb, mit einem Vogel. Der junge Mann kippt unsere Kiste aus und liest."
+      },
+      {
+       "wer": "ich",
+       "text": "Er liest?"
+      },
+      {
+       "wer": "petersen",
+       "text": "Jedes Blatt. Was gedruckt ist, wirft er zurück. Nur was jemand mit der Hand geschrieben hat, nimmt er mit."
+      }
+     ],
+     "gibt": [
+      "a4_wagen"
+     ]
+    },
+    {
+     "id": "petersen_niemand",
+     "frage": "Warum haben Sie das niemandem erzählt?",
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Ich grüße doch erst seit zwei Wochen wieder. Ich wollte nicht gleich übertreiben."
+      }
+     ],
+     "wenn": [
+      "thema:petersen_fenster"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_can_halb"
+     ],
+     "zeilen": [
+      "Herr Petersen liest die zwei Zeilen. Dann legt er die Gabel hin.",
+      {
+       "wer": "petersen",
+       "text": "Suchen Sie den Rest. Heute noch, bitte. Ich weiß, wie lang ein Jahr ist."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_can_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "petersen",
+       "text": "Sehen Sie. Da steht noch etwas. Es steht immer noch etwas da."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "petersen",
+     "text": "Dazu sage ich lieber nichts. Aber ich habe Sie gern hier sitzen."
+    },
+    {
+     "wer": "petersen",
+     "text": "Möchten Sie das zweite Stück? Ich habe es nur angesehen."
+    }
+   ]
+  },
+  {
+   "person": "fahrer",
+   "gruss": [
+    {
+     "wer": "fahrer",
+     "text": "Guten Abend. Sie standen die ganze Zeit hinter dem Baum, oder? Ich hab Ihren Ärmel gesehen. Ich dachte, Sie wollen vielleicht allein sein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fahrer_wer",
+     "frage": "Für wen sammeln Sie das?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Für Blattgold. Gesehen hab ich da nie jemanden. Der Wagen steht am Bahnhof, der Schlüssel liegt unter der Matte. Das Geld kommt im Umschlag. Schwarz und sehr pünktlich."
+      }
+     ]
+    },
+    {
+     "id": "fahrer_komisch",
+     "frage": "Kam Ihnen das nie komisch vor?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Doch. Schon. Aber es hat mich keiner gefragt."
+      },
+      "Er hört sich dabei selbst zu. Diesen Satz hast du heute so oft gehört, dass du ihn an die Wand hängen könntest."
+     ],
+     "wenn": [
+      "thema:fahrer_wer"
+     ]
+    },
+    {
+     "id": "fahrer_wohin",
+     "frage": "Und wohin bringen Sie die Blätter?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "In den Zug um sechs. Eine Kiste, jeden Donnerstag. Hier ist der Schein. Ich hab ihn nie richtig gelesen. Ich lese ja schon den ganzen Tag."
+      }
+     ],
+     "gibt": [
+      "a4_lieferung"
+     ],
+     "wenn": [
+      "thema:fahrer_wer"
+     ]
+    },
+    {
+     "id": "fahrer_radio",
+     "frage": "Hören Sie das Nachtradio?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Jede Nacht. Im Wagen redet ja sonst keiner. Sie hat mal gesagt: „Ihr da draußen in den Autos, ich fahre mit.“ Seitdem räume ich den Beifahrersitz frei."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_can_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Himmelblau. Das war von hier. Ich hab noch gedacht: Schade, da fehlt ja die Hälfte. Hat das jemandem wehgetan?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ja."
+      },
+      "Er nimmt die Mütze ab. Er weiß nur nicht, wohin damit."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fahrer",
+     "text": "Ist das Altpapier? Nein? Dann darf ich nicht."
+    },
+    {
+     "wer": "fahrer",
+     "text": "Kann ich nichts zu sagen. Ich fahre nur."
+    }
+   ],
+   "wenn": [
+    "a4_sortiert"
+   ]
+  },
+  {
+   "person": "nachtradio",
+   "gruss": [
+    "Graues Kostüm, graue Handschuhe, der Schirm mit dem Vogelkopf. Sie steht so ruhig vor der Büste, als wären die beiden verabredet.",
+    {
+     "wer": "nachtradio",
+     "text": "Milo hat mich heute Nachmittag angerufen. Er sagte, bei Ihnen wird gezählt. Da wollte ich gern dabei sein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nachtradio_wozu",
+     "frage": "Milo hat Sie etwas gefragt.",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Ja. Wozu ich eigentlich frage. Das hat noch niemand wissen wollen. Ich habe gesagt: Damit ich nicht allein rede. Das stimmt übrigens."
+      }
+     ],
+     "wenn": [
+      "g_milo_ehrlich"
+     ]
+    },
+    {
+     "id": "nachtradio_bund",
+     "frage": "Sie wollten mir sagen, was Sie hören.",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Das habe ich doch. Um Mitternacht, vor dem ganzen Land. Fünf Akten, ein Schrank. Haben Sie nicht zugehört?"
+      }
+     ],
+     "wenn": [
+      "g_marcy_bund"
+     ]
+    },
+    {
+     "id": "nachtradio_handschuhe",
+     "frage": "Sie tragen immer Handschuhe.",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Papier ist scharf. Man merkt es immer erst hinterher."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a4_stimme",
+      "a4_ohne_luft"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Eine schöne Stimme. Man möchte sofort gerade sitzen. Sie sollten das Band nicht so nah an einen Kessel stellen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_lieferung",
+      "a4_tannenhoehe"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Tannenhöhe. Schöne Aussicht. Im Winter kommt man nur schwer hinauf. Und noch schwerer wieder herunter."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_wahlspruch"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Ein Firmenschild. Ja. Irgendwann möchte man, dass es jemand liest."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a4_tilly"
+     ],
+     "zeilen": [
+      "Sie nimmt den Zettel in beide Handschuhe. Sie liest ihn. Dann liest sie die Rückseite, obwohl dort nichts steht.",
+      {
+       "wer": "nachtradio",
+       "text": "Das kannte ich nicht."
+      },
+      "Zum ersten Mal klingt sie nicht wie im Radio. Sie gibt dir das Blatt zurück und lässt es einen Augenblick zu spät los."
+     ],
+     "gibt": [
+      "a4_marcy_tilly"
+     ]
+    },
+    {
+     "fakt": [
+      "riss_ravensmoor"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Mr Crane konnte es noch mit der Hand. Heute macht das kaum noch jemand."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nachtradio",
+     "text": "Das ist hübsch. Aber es ist ganz. Damit kann ich nichts anfangen."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Heben Sie es auf. Man weiß nie, was einem später fehlt."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_marcy",
+   "person": "nachtradio",
+   "titel": "Eine, die nie lügt",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Woher wissen Sie, was in unserem Schrank liegt?"
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Fragen Sie nur. Ich lüge nicht. Das wäre mir zu einfach."
+      }
+     ],
+     "hilfe": "Jeder Satz ist wahr. Bei einem hat sie etwas weggelassen: wer zuerst gefragt hat.",
+     "behauptungen": [
+      {
+       "text": "Ich war seit zwei Wochen nicht mehr in Ihren Räumen.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Auch heute nicht. Ich stehe auf der Treppe."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Eine Nachteule hat es mir erzählt.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Einfach so? Das haben jetzt Sie gesagt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Sie haben Milo gefragt, was es Neues gibt im Haus."
+        },
+        {
+         "wer": "milo",
+         "text": "Stimmt. Haben Sie."
+        },
+        {
+         "wer": "nachtradio",
+         "text": "Natürlich habe ich gefragt. Das tut ja sonst niemand."
+        },
+        "Auf der dritten Stufe wird es sehr still. Das Schlimme ist: Auch das ist wahr."
+       ],
+       "bricht": [
+        "a4_milo_hat"
+       ]
+      },
+      {
+       "text": "In meiner Sendung war kein einziges Wort falsch.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Fünf Akten, ein Schrank. Sie dürfen gern nachzählen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "nachtradio",
+       "text": "Sie möchten über Ravensmoor sprechen. Gern. Die Gabeln fand ich am schönsten."
+      }
+     ],
+     "hilfe": "Sechs am Tisch, aber nur fünf Namen. Milo hat es gemalt.",
+     "behauptungen": [
+      {
+       "text": "Am Kopfende saß der Lord und ganz unten saß Vale.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Vale hat von dort unten mehr gesehen als alle anderen. Das liegt manchmal am Platz."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Sechs Menschen saßen an diesem Tisch, und jeder war wichtig.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Daran halte ich fest."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Ich nenne sie euch“, haben Sie gesagt. Genannt haben Sie fünf."
+        },
+        {
+         "wer": "nachtradio",
+         "text": "Ich habe nicht gesagt, wann."
+        },
+        "Sie beugt sich zu Milo hinunter, bis sie auf einer Höhe mit ihm ist.",
+        {
+         "wer": "nachtradio",
+         "text": "Mr Crane. Er war Anwalt. Bitte. Jetzt habe ich es getan."
+        },
+        {
+         "wer": "milo",
+         "text": "Sie haben ihn vergessen."
+        },
+        {
+         "wer": "nachtradio",
+         "text": "Nein, Milo. Vergessen habe ich ihn nicht."
+        }
+       ],
+       "bricht": [
+        "a4_stuhl"
+       ]
+      },
+      {
+       "text": "Kinder zählen genauer als Erwachsene.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Erwachsene hören bei fünf auf. Es klingt so rund."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Jemand hat Can ein halbes Blatt geschickt."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Der arme Junge. Wie geht es ihm?"
+      }
+     ],
+     "hilfe": "Sie wird nichts abstreiten. Leg ihr das ganze Blatt hin.",
+     "behauptungen": [
+      {
+       "text": "Meine Sendung hat ihm keinen Brief geschickt.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Fragen Sie meine Redaktion. Sie besteht im Moment aus mir."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Jedes Wort auf diesem Blatt hat Frau Engel selbst geschrieben.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Mit eigener Hand. In einem sehr schönen Blau."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ja. Und diese hier auch: „Nur die Stifte zu, sondern das ganze Telefon.“"
+        },
+        "In der Tür steht Can. Er hält seinen Zettel hoch, beide Hälften, mit beiden Händen.",
+        {
+         "wer": "can",
+         "text": "Haken Nummer zwanzig!"
+        },
+        {
+         "wer": "nachtradio",
+         "text": "Wie schön. Dann ist er ja doch noch ganz geworden. Das passiert selten."
+        }
+       ],
+       "bricht": [
+        "a4_can_ganz"
+       ]
+      },
+      {
+       "text": "Er hätte nur fragen müssen.",
+       "mehr": [
+        {
+         "wer": "nachtradio",
+         "text": "Alle müssten immer nur fragen. Ich warte seit Jahren darauf."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:besuch4"
+   ],
+   "gibt": [
+    "m_marcy"
+   ],
+   "falsch": [
+    {
+     "wer": "nachtradio",
+     "text": "Das stimmt. Aber daran fehlt nichts."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Falsche Hälfte. Sie sind aber nah dran."
+    }
+   ],
+   "abbruch": [
+    "Marcy Ellison sieht auf die Uhr. „Ein paar Minuten habe ich noch“, sagt sie. „Fangen Sie ruhig von vorn an. Ich höre auch zweimal zu.“"
+   ],
+   "ende": [
+    "Sie sieht dich lange an. So sieht man auf eine Seite, bei der man noch nicht weiß, wie sie ausgeht.",
+    {
+     "wer": "nachtradio",
+     "text": "Wissen Sie, wie viele Menschen mir jede Nacht zuhören? Und wissen Sie, wie viele mich etwas fragen?"
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Eine Frage haben Sie frei. Eine. Und ich antworte ganz."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_liste",
+   "art": "gitter",
+   "titel": "Wer hat wann geredet?",
+   "text": [
+    "Am Montagabend ging der Schrank auf. Am Mittwoch um Mitternacht wusste es das ganze Land. Dazwischen liegen zwei Tage und vier Leute."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a4_kessel"
+   ],
+   "links": [
+    "Fatma, auf dem Schloss",
+    "Merle, beim Schleifen",
+    "Walter, auf dem Friedhof",
+    "Herr Kubin, am Kessel"
+   ],
+   "rechts": [
+    "Dienstag früh",
+    "Dienstagabend",
+    "Mittwoch um zwölf",
+    "Mittwoch um vier"
+   ],
+   "hinweise": [
+    "Walter hatte kaum angefangen, da läutete es zum Mittag.",
+    "Herr Schneider empfängt nur vor dem Frühstück. Danach hat er schlechte Laune.",
+    "Merle war mit ihrem Nein schon fertig, bevor Walter seine Blumen gekauft hatte.",
+    "Herr Kubin redet nur beim Nachheizen. Und nachgeheizt wird am Nachmittag."
+   ]
+  },
+  {
+   "id": "r_bank",
+   "art": "handgriff",
+   "titel": "Ein Tisch, der eine Werkbank spielt",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a4_zweiter"
+   ],
+   "szene": {
+    "titel": "Ein Tisch, der eine Werkbank spielt",
+    "auftrag": "Räum weg, was darauf liegt, und such, was der Tisch früher war.",
+    "handgriff": "nahaufnahme",
+    "grund": "schreibtisch",
+    "dinge": [
+     {
+      "was": "tuch",
+      "lose": true,
+      "ueber": "plakette",
+      "gross": 1.6,
+      "farbe": "6b6a5a"
+     },
+     {
+      "was": "schraube",
+      "x": 82,
+      "y": 22,
+      "gross": 0.6,
+      "dreh": 30
+     },
+     {
+      "was": "pinsel",
+      "x": 16,
+      "y": 80,
+      "gross": 1.1,
+      "dreh": -20
+     },
+     {
+      "was": "knopf",
+      "x": 88,
+      "y": 70,
+      "gross": 0.5
+     }
+    ],
+    "funde": [
+     {
+      "was": "muenze",
+      "x": 34,
+      "y": 36,
+      "gross": 1.1,
+      "sicht": "offen",
+      "id": "plakette",
+      "name": "Eine Plakette aus Messing",
+      "text": "„Vale. Zwei.“ Auf deinem eigenen Tisch sitzt an derselben Stelle ein kleiner heller Kreis. Dort stand vermutlich einmal: Eins."
+     },
+     {
+      "was": "staubrand",
+      "x": 70,
+      "y": 34,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "id": "lampe",
+      "name": "Der Kreis einer Lampe",
+      "text": "Hier stand jahrelang eine Lampe. Jemand hat sie Abend für Abend angemacht, obwohl niemand an diesem Tisch saß."
+     },
+     {
+      "was": "kratzer",
+      "x": 52,
+      "y": 74,
+      "gross": 0.7,
+      "sicht": "lupe",
+      "id": "loch",
+      "name": "Ein Schlüsselloch unter der Farbe",
+      "text": "Grüne Farbe, graue Farbe, braune Farbe. Und darunter ein Schloss. In vierzig Jahren hat Herr Kubin die Schublade nie aufbekommen. Er dachte, das gehört so."
+     }
+    ],
+    "ende": "Kein Tintenfleck, kein Kratzer von einer Feder. An diesem Tisch hat nie jemand geschrieben. Er hat nur gewartet."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_lade",
+   "art": "handgriff",
+   "titel": "Die Schublade, die niemand aufbekam",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a4_tilly"
+   ],
+   "szene": {
+    "titel": "Die Schublade, die niemand aufbekam",
+    "auftrag": "Heb immer nur den Stift, der klemmt.",
+    "handgriff": "dietrich",
+    "stifte": 5,
+    "schwer": "mittel",
+    "schloss": "messing",
+    "ende": "Sie geht auf, ganz leicht, als hätte sie nie geklemmt. Darin liegt fast nichts. Nur ein Vogel, so klein wie dein Daumen. Und unter ihm ein Zettel.",
+    "id": "r_lade"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_bogen4",
+   "art": "auswahl",
+   "titel": "Vier Stücke, vier Zeiten",
+   "text": [
+    "Unter jedem Stück steht jetzt, wann es ans Licht kam. „We leave out is no“ lag achtzehnhunderteinundneunzig unter einer Serviette. „We“ bekam Brandt. „Never lie. We“ und „only cut. What“ kamen erst in diesem Herbst. Welche zwei Aussagen sind sicher?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a4_wahlspruch"
+   ],
+   "loesung": [
+    0,
+    2
+   ],
+   "optionen": [
+    "Das älteste Stück stammt aus der Mitte des Bogens",
+    "Mr Crane hat sich beim Schneiden vertan",
+    "Den Wahlspruch hat das Kontor bis zu diesem Herbst für sich behalten",
+    "Die Stücke, die noch fehlen, sind verbrannt",
+    "Vale hatte die anderen Stücke und hat sie verloren"
+   ]
+  },
+  {
+   "id": "r_block",
+   "art": "handgriff",
+   "titel": "Ein weißes Blatt, das nicht weiß ist",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a4_durchdruck"
+   ],
+   "szene": {
+    "titel": "Ein weißes Blatt, das nicht weiß ist",
+    "auftrag": "Leuchte schräg über das Papier und such die Rillen.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "bleistift",
+      "x": 84,
+      "y": 60,
+      "gross": 1.2,
+      "dreh": 70
+     },
+     {
+      "was": "tassenrand",
+      "x": 18,
+      "y": 78,
+      "gross": 1.0
+     }
+    ],
+    "funde": [
+     {
+      "was": "durchdruck",
+      "x": 48,
+      "y": 26,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "eins",
+      "name": "Die erste Rille",
+      "text": "„Nur die Stifte zu“, steht da. Du musst es zweimal lesen. Dann musst du dich kurz am Tisch festhalten."
+     },
+     {
+      "was": "durchdruck",
+      "x": 52,
+      "y": 48,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "zwei",
+      "name": "Die zweite Rille",
+      "text": "Ein Schlüssel und ein Stuhl. Bei „Stuhl“ hat Marlies den Punkt vom Ausrufezeichen wieder weggestrichen."
+     },
+     {
+      "was": "durchdruck",
+      "x": 46,
+      "y": 70,
+      "gross": 1.1,
+      "sicht": "lampe",
+      "id": "drei",
+      "name": "Die dritte Rille",
+      "text": "„Und Haken Nummer zwanzig.“ Zweimal unterstrichen. Die Rille geht durch bis auf das nächste Blatt."
+     }
+    ],
+    "ende": "Es war nie ein böser Zettel. Es war nur ein zerrissener."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_stimme",
+   "art": "handgriff",
+   "titel": "Eine Stimme, zu nah am Kessel",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a4_stimme"
+   ],
+   "szene": {
+    "titel": "Eine Stimme, zu nah am Kessel",
+    "auftrag": "Hol die Stimme zurück und finde heraus, wem sie gehört.",
+    "handgriff": "stimmprobe",
+    "tempo": 0.7,
+    "anruf": {
+     "name": "Blattgold, Altpapier",
+     "text": "Guten Tag. Wir holen ab sofort am Donnerstag. Bitte nichts sortieren. Wir nehmen alles, was Sie weglassen.",
+     "wer": "hedda"
+    },
+    "personen": [
+     {
+      "name": "Marlies Engel",
+      "text": "Guten Abend, meine Damen und Herren. Bleiben Sie bei uns.",
+      "id": "marlies",
+      "warum": "Marlies hebt den Satz am Ende an, als hielte sie einem die Tür auf. Diese Stimme hier hält niemandem die Tür auf."
+     },
+     {
+      "name": "Marcy Ellison",
+      "text": "Gute Nacht, ihr Nachteulen. Bleibt wach, dann verpasst ihr nichts.",
+      "id": "nachtradio",
+      "warum": "Sehr nah dran. Dieselbe Ruhe, dieselben Pausen. Aber Marcy klingt wie jemand, der es gelernt hat. Diese hier klingt wie jemand, der es beibringt."
+     },
+     {
+      "name": "Die zweite Stimme auf Lenz’ Tonband",
+      "text": "Noch einmal. Und vor dem letzten Wort atmest du. Dann hören sie alle zu.",
+      "id": "hedda"
+     }
+    ],
+    "frage": "Wer spricht hier für Blattgold?",
+    "ende": "Die Linien laufen über die Naht, ohne zu stocken. Es ist die Frau, die Marlies das Atmen beigebracht hat. Und sie ist in all den Jahrzehnten keinen Tag älter geworden.",
+    "id": "r_stimme",
+    "kapitel": "geschichte_04"
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_fahrer",
+   "titel": "Der Mann, der alles liest",
+   "text": [
+    "Der Fahrer kniet am Altpapier und sortiert. Bleib hinter der Kastanie oder der Regentonne."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a4_sortiert"
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "an_der_laterne",
+    "leute": [
+     "fahrer"
+    ],
+    "schwer": "leicht",
+    "ich": "unter_der_kastanie",
+    "saetze": [
+     {
+      "wer": "fahrer",
+      "text": "Werbung. Bleibt da. Kontoauszug. Geht mich nichts an."
+     },
+     {
+      "wer": "fahrer",
+      "text": "„Ein Pfund Mehl, zwei Eier, Geduld.“ Von Hand. Kommt mit."
+     },
+     {
+      "wer": "fahrer",
+      "text": "Himmelblau! Da ist es wieder. Himmelblau zahlt doppelt."
+     },
+     {
+      "wer": "fahrer",
+      "text": "Halber Brief. Halber Brief. Warum reißen die hier alles durch? Das ist doch traurig."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "fahrer",
+     "text": "Huch! Ich tu nichts! Ich hole nur Papier!"
+    },
+    "Er hält die Hände hoch. In jeder ist ein Einkaufszettel."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "a4_karten",
+    "a4_tilly"
+   ],
+   "zeilen": [
+    "Zweiter Advent achtzehnhundertdreiundneunzig, auf beiden Blättern. Du legst sie nebeneinander. Es ist derselbe Sonntag. Es ist vermutlich sogar dieselbe halbe Stunde."
+   ],
+   "gibt": [
+    "a4_verpasst"
+   ]
+  },
+  {
+   "aus": [
+    "a4_lineal",
+    "a4_wagen"
+   ],
+   "zeilen": [
+    "Marlies reißt durch, Walter trägt hinaus, Blattgold liest. Jeder hat nur getan, was er immer tut. So einfach ist das."
+   ],
+   "gibt": [
+    "a4_quelle"
+   ]
+  },
+  {
+   "aus": [
+    "a3_tonband",
+    "a4_ohne_luft"
+   ],
+   "zeilen": [
+    "Wer neue Sätze aus alten Bändern klebt, braucht alte Bänder. Eines davon steht hier im Regal, und es ist das einzige ohne Staub."
+   ],
+   "gibt": [
+    "a4_zeigt_wieder"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_wissen",
+   "text": "Finde heraus, wer über den Schrank geredet hat.",
+   "hilfen": [
+    "Lies zuerst, was Fatma heute Nacht mitgeschrieben hat. Der Block liegt am Radio.",
+    "Frag Fatma, Merle, Walter und Herrn Kubin, wem sie davon erzählt haben.",
+    "An deinem Schreibtisch kannst du alles ordnen. Wichtig ist nicht nur wer, sondern wann."
+   ],
+   "fertig": [
+    "a4_kessel"
+   ]
+  },
+  {
+   "id": "z_nest",
+   "text": "Wer hört im Keller zu, wenn Herr Kubin heizt?",
+   "hilfen": [
+    "Hinter dem Heizkessel ist mehr Platz, als man denkt."
+   ],
+   "wenn": [
+    "a4_kessel"
+   ],
+   "fertig": [
+    "a4_kissen"
+   ]
+  },
+  {
+   "id": "z_milo4",
+   "text": "Rede mit dem, dem das Nest gehört.",
+   "hilfen": [
+    "Neun Buntstifte und ein Mathebuch. Die Schule ist erst mittags aus.",
+    "Sprich mit Marlies über das Radio und über den Tisch. Danach wird es Mittag.",
+    "Milo steht am Fahrstuhl. Frag ihn nach dem Platz hinter dem Kessel und nach seinem Bild."
+   ],
+   "wenn": [
+    "a4_kissen"
+   ],
+   "fertig": [
+    "a4_milo_hat",
+    "a4_stuhl"
+   ]
+  },
+  {
+   "id": "z_tisch",
+   "text": "Such Vales zweiten Schreibtisch.",
+   "hilfen": [
+    "Einen Tisch, der auf jemanden wartet, wirft man nicht weg. Er steht noch im Haus.",
+    "Er muss seit vielen Jahren etwas anderes sein. Was in diesem Keller hat zu schöne Beine?",
+    "Sieh dir Herrn Kubins Werkbank an, bei den Umzugskisten."
+   ],
+   "fertig": [
+    "a4_zweiter"
+   ]
+  },
+  {
+   "id": "z_lade",
+   "text": "Öffne die Schublade.",
+   "hilfen": [
+    "Den Schlüssel gibt es nicht mehr. Ein alter Tisch hat aber auch ein altes Schloss."
+   ],
+   "wenn": [
+    "a4_zweiter"
+   ],
+   "fertig": [
+    "a4_tilly"
+   ]
+  },
+  {
+   "id": "z_advent",
+   "text": "Hat Vale je gefragt?",
+   "hilfen": [
+    "Im Archiv steht ein Regal von achtzehnhunderteinundneunzig. Dort liegt Vales Post.",
+    "Vergleiche die Karten mit Tillys Zettel. Achte auf den Sonntag. Verbinde beides im Notizbuch."
+   ],
+   "wenn": [
+    "a4_tilly"
+   ],
+   "fertig": [
+    "a4_verpasst"
+   ]
+  },
+  {
+   "id": "z_bogen4",
+   "text": "Leg das Stück aus Ravensmoor zu den anderen.",
+   "hilfen": [
+    "Auf dem Lesetisch im Archiv hat Merle ein weißes Tuch ausgebreitet.",
+    "Welches Stück kam wann ans Licht? Das älteste stammt nicht vom Anfang."
+   ],
+   "fertig": [
+    "a4_wahlspruch"
+   ]
+  },
+  {
+   "id": "z_can",
+   "text": "Can sagt nur noch einmal „Detektei“. Finde heraus, warum.",
+   "hilfen": [
+    "Er sagt, es ist nichts. Sieh dir an, was sich in der Teeküche verändert hat.",
+    "Unter der Wartebank steht etwas, das dort sonst nicht steht.",
+    "Wenn du beides gesehen hast, frag ihn noch einmal. Diesmal richtig."
+   ],
+   "fertig": [
+    "a4_can_halb"
+   ]
+  },
+  {
+   "id": "z_zettel4",
+   "text": "Finde die andere Hälfte von Marlies’ Zettel.",
+   "hilfen": [
+    "Zeig Fatma den Zettel. Sie sieht, wie er geteilt wurde.",
+    "Marlies drückt beim Schreiben fest auf. Sobald sie aus dem Haus ist, liegt ihr Notizblock auf dem Tisch.",
+    "Zeig Can, was in den Rillen steht."
+   ],
+   "wenn": [
+    "a4_can_halb"
+   ],
+   "fertig": [
+    "a4_can_ganz"
+   ]
+  },
+  {
+   "id": "z_papier4",
+   "text": "Wie kam Marlies’ Zettel in einen schwarzen Umschlag?",
+   "hilfen": [
+    "Frag Walter, was mit Briefen passiert, die Marlies nicht gefallen.",
+    "Herr Petersen kommt mittags zum Kuchen. Er sieht seit einem Jahr aus demselben Fenster.",
+    "Verbinde im Notizbuch, was Walter und Herr Petersen gesagt haben."
+   ],
+   "wenn": [
+    "a4_can_halb"
+   ],
+   "fertig": [
+    "a4_quelle"
+   ]
+  },
+  {
+   "id": "z_stimme4",
+   "text": "Wer spricht für Blattgold?",
+   "hilfen": [
+    "Frag Herrn Kubin nach der Abholung. Sein Anrufbeantworter steht neben den Regalen im Archiv.",
+    "Das Band leiert. Hol die Stimme zurück und vergleiche sie mit allen, die du kennst.",
+    "Einer in diesem Haus hört Dinge, die sonst niemand hört. Zeig Milo, wer da spricht."
+   ],
+   "wenn": [
+    "a4_abholung"
+   ],
+   "fertig": [
+    "a4_stimme",
+    "a4_ohne_luft"
+   ]
+  },
+  {
+   "id": "z_wagen4",
+   "text": "Folge dem Papier.",
+   "hilfen": [
+    "Der goldene Wagen steht im Hof. Versteck dich und hör zu, was der Fahrer sagt.",
+    "Danach kannst du mit ihm reden. Frag ihn, wohin die Kiste geht, und lies den Schein genau."
+   ],
+   "wenn": [
+    "ereignis:wagen"
+   ],
+   "fertig": [
+    "a4_sortiert",
+    "a4_tannenhoehe"
+   ]
+  },
+  {
+   "id": "z_marcy4",
+   "text": "Rede mit einer Frau, die nie lügt.",
+   "hilfen": [
+    "Es hat keinen Sinn, nach einer Lüge zu suchen. Such den Satz, der zu früh aufhört.",
+    "Du brauchst Milos Auskunft, Milos Bild und Cans ganzen Zettel."
+   ],
+   "wenn": [
+    "ereignis:besuch4"
+   ],
+   "fertig": [
+    "verhoer:v_marcy"
+   ]
+  },
+  {
+   "id": "z_nase4",
+   "text": "Bring Vale die Nase zurück.",
+   "hilfen": [
+    "Herr Kubin will sie bis Freitag. Heute ist Donnerstag. Die Büste steht im Treppenhaus."
+   ],
+   "fertig": [
+    "m_nase_dran"
+   ]
+  },
+  {
+   "id": "z_bericht4",
+   "text": "Schreib auf, was heute alles gefehlt hat.",
+   "hilfen": [
+    "Es ging den ganzen Tag um denselben Satz."
+   ],
+   "wenn": [
+    "ereignis:zurueck4"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "kuehlschrank",
+   "zeilen": [
+    "Neue Zettel. „Milch.“ „Atmen.“ „Donnerstag um fünf Hoftor auf, Blattgold.“ Und in Merles Schrift: „Darf ich hier etwas hinhängen?“"
+   ]
+  },
+  {
+   "id": "seekiste",
+   "zeilen": [
+    "In der Seekiste liegt jetzt ein zweites Ruder. Daran hängt ein Zettel: „Sie haben sich ausgesprochen.“"
+   ]
+  },
+  {
+   "id": "garderobe",
+   "zeilen": [
+    "Neben dem gelben Regenmantel hängt ein leerer Bügel. Dort hängt sonst der Mantel von Marlies. Der liegt heute griffbereit über der Stuhllehne."
+   ]
+  },
+  {
+   "id": "aktenschrank",
+   "zeilen": [
+    "Unter dem Buchstaben Q hängt eine einzige Mappe. „Quittungen, die niemand wollte.“ Sie ist sehr dick."
+   ]
+  },
+  {
+   "id": "kachelofen",
+   "zeilen": [
+    "Hinter der Ofenklappe steht ein Paar Schuhe zum Trocknen. Größe achtunddreißig. Es sind Marlies’ gute Schuhe. Die für draußen."
+   ]
+  },
+  {
+   "id": "kisten_1",
+   "zeilen": [
+    "Der Toaster aus deiner Umzugskiste steht jetzt oben auf dem Deckel. Jemand hat ihm ein Kabel gebunden, mit Schleife."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "fort",
+   "zeilen": [
+    "Marlies setzt vor dem Spiegel ein Kopftuch auf. Dann eine dunkle Brille. Draußen ist es so grau, dass die Tauben zu Fuß gehen.",
+    {
+     "wer": "marlies",
+     "text": "Zahnarzt. Ich bin zum Abendessen zurück. Der Kuchen steht auf dem Herd, und Herr Petersen darf zwei Stücke."
+    },
+    "Die Tür fällt zu. Auf der Treppe begegnet sie Herrn Petersen und einem Schulranzen. Man hört dreimal „Guten Tag“ und sehr schnelle Schritte.",
+    "Can sieht ihr nach. Er macht den Mund auf. Dann macht er ihn wieder zu."
+   ],
+   "wenn": [
+    "thema:marlies_radio4",
+    "thema:marlies_tisch4",
+    "a4_kessel"
+   ],
+   "titel": "Es läutet Mittag",
+   "zu": "vorzimmer_mitte",
+   "personen": {
+    "marlies": null,
+    "petersen": [
+     20.5,
+     5.5
+    ],
+    "milo": "treppenhaus_ende"
+   }
+  },
+  {
+   "id": "milo_fragt",
+   "zeilen": [
+    "Milo hat das Bild wieder eingerollt, ganz eng. Er schaut nicht dich an, sondern seine Schuhe.",
+    {
+     "wer": "milo",
+     "text": "Sie war so nett. War das falsch?"
+    }
+   ],
+   "wenn": [
+    "a4_milo_hat"
+   ],
+   "titel": "„War das falsch?“",
+   "wahl": {
+    "frage": "Was sagst du ihm?",
+    "optionen": [
+     {
+      "id": "ehrlich",
+      "text": "„Falsch war nur, dass sie dir nicht gesagt hat, wozu sie fragt.“",
+      "zeilen": [
+       "Er denkt sehr lange nach. „Dann frag ich sie das“, sagt er. Du glaubst es ihm aufs Wort. Du hättest es auch gern so einfach."
+      ],
+      "gibt": [
+       "g_milo_ehrlich"
+      ]
+     },
+     {
+      "id": "schonen",
+      "text": "„Nein. Du hast gar nichts falsch gemacht.“",
+      "zeilen": [
+       "Er atmet auf. Dann sieht er dich genauer an. „Das war nur die Hälfte, oder?“, fragt er. „Erwachsene sagen immer die Hälfte, wenn sie nett sind.“ Da setzt du dich zu ihm auf die Stufe und erzählst ihm den Rest."
+      ],
+      "gibt": [
+       "g_milo_geschont"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "zweimal",
+   "zeilen": [
+    "Es klingelt genau im richtigen Moment. So etwas kann man nicht üben.",
+    {
+     "wer": "can",
+     "text": "Detektei! Detektei!"
+    },
+    "Es ist falsch verbunden. Jemand wollte eine Pizza bestellen. Can nimmt die Bestellung trotzdem auf und wünscht zweimal guten Appetit.",
+    "In der Küche hört Walter auf zu rühren. In der Bürotür steht Fatma. Merle weint ein bisschen und sagt, es sei der Staub."
+   ],
+   "wenn": [
+    "a4_can_ganz"
+   ],
+   "titel": "Das Telefon klingelt",
+   "zu": "am_empfang"
+  },
+  {
+   "id": "wagen",
+   "zeilen": [
+    "Vom Hoftor her brummt ein Motor. Jemand steigt aus und pfeift die Melodie vom Nachtradio.",
+    "Herr Petersen steht oben an seinem Fenster und hebt einen Finger. Dann überlegt er kurz und winkt."
+   ],
+   "wenn": [
+    "a4_can_ganz",
+    "a4_quelle",
+    "a4_milo_hat",
+    "a4_stimme",
+    "a4_ohne_luft",
+    "wahl:milo_fragt=ehrlich|wahl:milo_fragt=schonen"
+   ],
+   "titel": "Fünf Uhr",
+   "zu": "hof_mitte",
+   "personen": {
+    "fahrer": [
+     22.5,
+     14.5
+    ],
+    "petersen": null,
+    "kubin": "am_hoftor"
+   }
+  },
+  {
+   "id": "papier",
+   "zeilen": [
+    "Tamme hat die Kiste zugeklebt und dann wieder aufgemacht. Jetzt steht er davor, als könnte sie beißen.",
+    {
+     "wer": "fahrer",
+     "text": "Der Zug geht um sechs. Was soll ich denn jetzt machen? Ich kann auch leer fahren."
+    }
+   ],
+   "wenn": [
+    "a4_sortiert",
+    "a4_tannenhoehe"
+   ],
+   "titel": "Zwanzig vor sechs",
+   "wahl": {
+    "frage": "Was geschieht mit der Kiste?",
+    "optionen": [
+     {
+      "id": "antwort",
+      "text": "„Fahren Sie. Aber dieses Blatt kommt obenauf.“",
+      "zeilen": [
+       "Du schreibst es groß, und du lässt es ganz: „Wir lesen beide Seiten.“ Auf die Rückseite schreibst du es noch einmal. Can hat dir dafür den besten Stift gebracht."
+      ],
+      "gibt": [
+       "g_papier_antwort"
+      ]
+     },
+     {
+      "id": "behalten",
+      "text": "„Fahren Sie leer. Das Papier bleibt hier.“",
+      "zeilen": [
+       "Ihr tragt alles zurück ins Haus, Blatt für Blatt. Tamme hilft. „Darf ich wiederkommen?“, fragt er. „Ohne Wagen?“ Walter sieht auf. Er sucht seit Tagen jemanden, der die Hälften mit ihm ausfährt."
+      ],
+      "gibt": [
+       "g_papier_behalten"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "besuch4",
+   "zeilen": [
+    "Es läutet. Dann läutet es noch einmal. Can geht zur Tür. Er kommt sehr langsam zurück.",
+    {
+     "wer": "can",
+     "text": "Da ist jemand für dich. Sie möchte aber nicht hereinkommen."
+    },
+    "Im Treppenhaus steht Marcy Ellison. Auf der dritten Stufe sitzt Milo und hält die Luft an.",
+    {
+     "wer": "nachtradio",
+     "text": "Ich bleibe lieber hier draußen. Dann kann ich morgen sagen, dass ich nicht in Ihrer Detektei war."
+    },
+    "Du merkst dir den Satz. Er ist vollkommen wahr. Und vollkommen unverschämt."
+   ],
+   "wenn": [
+    "wahl:papier=antwort|wahl:papier=behalten",
+    "a4_stuhl"
+   ],
+   "titel": "Es läutet zweimal",
+   "zeit": "abend",
+   "zu": [
+    17.5,
+    10.5
+   ],
+   "personen": {
+    "nachtradio": [
+     18.5,
+     10.5
+    ],
+    "milo": [
+     20.5,
+     10.5
+    ],
+    "fahrer": null,
+    "can": "vorzimmer_mitte",
+    "kubin": "kellertreppe"
+   }
+  },
+  {
+   "id": "eine_frage",
+   "zeilen": [
+    "Im Treppenhaus geht das Licht aus. Milo drückt auf den Schalter, ohne hinzusehen. Es geht wieder an. Sie steht noch da."
+   ],
+   "wenn": [
+    "verhoer:v_marcy"
+   ],
+   "titel": "Eine Frage, ganz beantwortet",
+   "wahl": {
+    "frage": "Was fragst du?",
+    "optionen": [
+     {
+      "id": "wieviele",
+      "text": "„Wie viele Leute arbeiten für das Kontor?“",
+      "zeilen": [
+       {
+        "wer": "nachtradio",
+        "text": "Eine."
+       },
+       "Sie lässt das Wort stehen. Du wartest auf den Rest. Es kommt keiner. „Das ist die ganze Antwort“, sagt sie. „Alle anderen glauben, sie spielen.“"
+      ],
+      "gibt": [
+       "a4_eine",
+       "g_marcy_eine"
+      ]
+     },
+     {
+      "id": "lehrerin",
+      "text": "„Wer ist die Frau auf Herrn Kubins Band?“",
+      "zeilen": [
+       {
+        "wer": "nachtradio",
+        "text": "Sie hat mir beigebracht, wo man atmet. In Florida, in einem Zimmer mit Blick auf das Schwimmbecken."
+       },
+       {
+        "wer": "nachtradio",
+        "text": "Sie lebt. Sie hört mich jede Nacht. Und sie hat mir noch nie gesagt, ob es gut war."
+       }
+      ],
+      "gibt": [
+       "a4_lehrerin",
+       "g_marcy_lehrerin"
+      ]
+     },
+     {
+      "id": "kind",
+      "text": "„Milo, frag du.“",
+      "zeilen": [
+       "Milo überlegt sehr lange. „Sind Sie nachts auch allein?“, fragt er dann.",
+       "Es bleibt so lange still, dass man es im Radio für eine Störung halten würde.",
+       {
+        "wer": "nachtradio",
+        "text": "Ja. Jede Nacht."
+       },
+       "„Ich auch“, sagt Milo. „Fünfmal die Woche.“ Und dann, weil er höflich ist: „Sie können ja auch mal zum Kuchen kommen. Donnerstags.“"
+      ],
+      "gibt": [
+       "a4_allein",
+       "g_marcy_allein"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bild4",
+   "zeilen": [
+    "Marcy Ellison spannt den Schirm auf, mitten im trockenen Treppenhaus. Dann zeigt sie auf Milos Papierrolle.",
+    {
+     "wer": "nachtradio",
+     "text": "Darf ich mir das ausleihen? Ich bringe es zurück. Ganz."
+    },
+    {
+     "wer": "milo",
+     "text": "Aber nicht knicken."
+    },
+    "Sie nimmt es wie etwas, das noch schläft. An der Haustür bleibt sie noch einmal stehen.",
+    {
+     "wer": "nachtradio",
+     "text": "Ein Rat, weil Sie gefragt haben. In der nächsten Akte gibt es jemanden, den alle mögen. Achten Sie darauf."
+    },
+    "Dann ist sie fort. Man hört auf der Straße keinen Schritt.",
+    {
+     "wer": "fatma",
+     "text": "Sie hat gar nichts liegen lassen."
+    },
+    {
+     "wer": "can",
+     "text": "Nein. Diesmal hat sie was mitgenommen."
+    }
+   ],
+   "wenn": [
+    "wahl:eine_frage=wieviele|wahl:eine_frage=lehrerin|wahl:eine_frage=kind"
+   ],
+   "gibt": [
+    "m_bild_weg"
+   ],
+   "titel": "Ausgeliehen",
+   "personen": {
+    "nachtradio": null,
+    "milo": "am_kuechentisch",
+    "merle": "am_ofen",
+    "fatma": "an_der_wartebank",
+    "can": "am_empfang"
+   }
+  },
+  {
+   "id": "zurueck4",
+   "zeilen": [
+    "Halb acht. Du kennst den Schritt auf der Treppe. Marlies kommt herein, mit Kopftuch und dunkler Brille. Ihre Schuhe sind nass. Hier hat es heute nicht geregnet.",
+    "Sie stellt ein Päckchen auf den Empfang, in Zeitung gewickelt. Genau vor Can.",
+    {
+     "wer": "marlies",
+     "text": "Nummer zwanzig. Ich war in drei Geschäften. Es gab nur welche mit Blümchen."
+    },
+    "Can wickelt eine himmelblaue Tasse aus. Innen auf dem Boden steht ein Wort, das man erst sieht, wenn man ausgetrunken hat. „Detektei.“ Er dreht sie um. Unten steht es noch einmal.",
+    {
+     "wer": "can",
+     "text": "Sie hätten es mir auch einfach sagen können."
+    },
+    {
+     "wer": "marlies",
+     "text": "Ja. Ich lese doch immer alles vom Zettel ab. Und den habe ich zerrissen."
+    },
+    "Sie nimmt die Brille ab. An ihrem Kragen klebt ein kleines weißes Schild. „Besuch“, steht darauf. „Haus am Hang, Station drei.“ Sie hat es vergessen."
+   ],
+   "wenn": [
+    "m_bild_weg"
+   ],
+   "gibt": [
+    "a4_besuch"
+   ],
+   "titel": "Nummer zwanzig",
+   "zu": "vorzimmer_mitte",
+   "personen": {
+    "marlies": [
+     14.5,
+     3.5
+    ],
+    "petersen": [
+     20.5,
+     5.5
+    ]
+   },
+   "wahl": {
+    "frage": "Das Schild an Marlies’ Kragen",
+    "optionen": [
+     {
+      "id": "fragen",
+      "text": "„Das ist aber kein Zahnarzt.“",
+      "zeilen": [
+       "Marlies fasst sich an den Kragen. „Nein“, sagt sie. „Ich besuche jemanden, der nicht mehr aus dem Haus kommt. Mehr sage ich heute nicht. Aber ich sage Ihnen, dass ich etwas weglasse. Das ist neu für mich.“"
+      ],
+      "gibt": [
+       "g_marlies_gefragt"
+      ]
+     },
+     {
+      "id": "abnehmen",
+      "text": "Das Schild abnehmen und nichts sagen",
+      "zeilen": [
+       "Du ziehst es ab, so vorsichtig wie einen Fussel. Marlies sieht auf deine Hand. „Danke“, sagt sie. „Das war ein sehr höfliches Schweigen. Passen Sie auf, dass Sie es sich nicht angewöhnen. Lenz hatte das auch.“"
+      ],
+      "gibt": [
+       "g_marlies_gelassen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tisch4",
+   "zeilen": [
+    "Um acht tragen vier Leute einen Tisch die Kellertreppe hinauf. Herr Kubin geht voran und warnt jede einzelne Stufe.",
+    "Jetzt steht er gegenüber von deinem. Jemand hat ihn frisch gewischt. Er wackelt nicht. Nach über hundert Jahren steht er zum ersten Mal am richtigen Platz.",
+    "Alle sehen Merle an. Merle sieht den Tisch an. Niemand sagt etwas. Und dann merkst du, dass genau das der Fehler ist."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Der zweite Schreibtisch",
+   "zu": "buero_mitte",
+   "personen": {
+    "kubin": "am_ofen",
+    "merle": [
+     7.5,
+     5.5
+    ],
+    "fatma": "am_sofa",
+    "can": [
+     8.5,
+     4.5
+    ],
+    "walter": "am_radio",
+    "marlies": "an_marlies_tisch",
+    "milo": [
+     5.5,
+     3.5
+    ],
+    "petersen": [
+     8.5,
+     2.5
+    ]
+   },
+   "wahl": {
+    "frage": "Was sagst du?",
+    "optionen": [
+     {
+      "id": "merle",
+      "text": "„Merle, möchtest du hier sitzen?“",
+      "zeilen": [
+       "„Ja“, sagt Merle. Und nach einer Weile: „Danke, dass du fragst.“ Sie legt den schwarzen Vogel zurück in die Schublade. Sie schließt nicht ab."
+      ],
+      "gibt": [
+       "g_tisch_merle"
+      ]
+     },
+     {
+      "id": "frei",
+      "text": "„Der bleibt frei. Für alle, die hereinkommen und sich nicht trauen.“",
+      "zeilen": [
+       "Merle nickt, sehr schnell und sehr oft. „Ich behalte den Küchentisch“, sagt sie. „Da ist es wärmer.“ Herr Kubin holt ein Schild aus der Tasche. Er hat es schon fertig. „Bitte setzen. Wir fragen dann.“"
+      ],
+      "gibt": [
+       "g_tisch_frei"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "zweites_siegel",
+   "zeilen": [
+    "Marlies reicht dir das Buttermesser. Die zweite Mappe ist schwer und ein bisschen krumm. Darauf steht: „Das rote Siegel.“ Und darunter, kleiner: „Eigentlich Urlaub. Brandt.“",
+    {
+     "wer": "can",
+     "text": "Moment! Hat jeder einen Platz? Hat jeder eine Tasse?"
+    },
+    "Er zählt. Er zählt zweimal, wie Milo es ihm gezeigt hat. Niemand fehlt.",
+    "Das Wachs bricht. Erst passiert gar nichts. Dann beginnt es zu rieseln.",
+    {
+     "wer": "kubin",
+     "text": "Ist das Sand?"
+    },
+    "Es ist sehr viel Sand. Herr Kubin geht einen Besen holen. Er sagt den ganzen Weg lang kein einziges Wort, und alle hören es."
+   ],
+   "wenn": [
+    "wahl:tisch4=merle|wahl:tisch4=frei"
+   ],
+   "titel": "Das rote Siegel",
+   "zu": "am_schrank"
+  }
+ ],
+ "bericht": {
+  "titel": "Dein Dienstbuch, Donnerstag",
+  "saetze": [
+   "Marcy Ellison wusste vom Schrank, weil sie {wen} gefragt hatte.",
+   "Den Zettel über Can hat {riss} durchgerissen, und {holt} hat ihn abgeholt.",
+   "Das Papier fährt jeden Donnerstag {wohin}.",
+   "Tilly Wren war einmal hier und wartete auf {worauf}."
+  ],
+  "hilfen": [
+   "Im Heizungskeller ist es warm, und um vier ist die Schule aus.",
+   "T. H. steht auf dem Frachtschein und auf Marcys Pult.",
+   "Sie hat eine halbe Stunde gewartet. Nicht auf den Zug."
+  ],
+  "luecken": {
+   "wen": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "riss": {
+    "liste": "leute",
+    "wort": 3
+   },
+   "holt": {
+    "liste": "holt",
+    "wort": 0
+   },
+   "wohin": {
+    "liste": "orte",
+    "wort": 2
+   },
+   "worauf": {
+    "liste": "dinge",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "leute": [
+    {
+     "text": "Herrn Schneider"
+    },
+    {
+     "text": "Milo"
+    },
+    {
+     "text": "Rojda"
+    },
+    {
+     "text": "Marlies selbst"
+    }
+   ],
+   "holt": [
+    {
+     "text": "Blattgold"
+    },
+    {
+     "text": "die Müllabfuhr"
+    },
+    {
+     "text": "Herr Petersen"
+    }
+   ],
+   "orte": [
+    {
+     "text": "zum Friedhof"
+    },
+    {
+     "text": "nach Ravensmoor"
+    },
+    {
+     "text": "auf die Tannenhöhe"
+    }
+   ],
+   "dinge": [
+    {
+     "text": "einen Zug"
+    },
+    {
+     "text": "eine Frage"
+    },
+    {
+     "text": "eine Tasse Tee"
+    }
+   ]
+  },
+  "wenn": [
+   "wahl:zurueck4=fragen|wahl:zurueck4=abnehmen"
+  ]
+ }
+}
