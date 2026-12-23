@@ -16,6 +16,8 @@ const Map<String, Map<String, int>> stimmlagen = {
   'ravensmoor_09': {'bodkin': 80, 'nib': 107},
   'geschichte_04': {'fahrer': 104, 'hedda': 184, 'nachtradio': 170},
   'siegel_06': {},
+  'siegel_07': {},
+  'siegel_09': {'colette': 193, 'dame': 212, 'hosni': 184},
 };
 
 /// Wie hoch [wer] im Kapitel [kapitel] (`ravensmoor_03`) spricht, oder `null`.

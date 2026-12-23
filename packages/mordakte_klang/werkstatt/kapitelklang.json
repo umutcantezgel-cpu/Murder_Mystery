@@ -318,5 +318,42 @@
   {"de": "Er kurbelt mit beiden Händen.", "en": "He is cranking with both hands.", "klang": "szene_kurbel", "laut": 0.9, "halt": 2400},
   {"de": "Es ist straff wie eine Saite und brummt.", "en": "It is as taut as a string and humming.", "klang": "szene_seil", "laut": 1, "halt": 2200},
   {"de": "und den Arm wieder aufsetzen.", "en": "and put the arm back down.", "klang": "nadel", "laut": 0.8, "halt": 900}
+ ],
+ "siegel_07": [
+  {"de": "Dann war es still.", "en": "Then it was quiet.", "klang": "szene_abgelaufen", "laut": 0.8, "halt": 5200},
+  {"de": "siebt den Sand von gestern.", "en": "Clara is sifting yesterday's sand.", "klang": "szene_sieb", "laut": 0.8, "halt": 3000},
+  {"de": "schlägt Adelheid mit dem Löffel an eine Kanne.", "en": "At eleven Adelheid bangs a spoon on a teapot.", "klang": "szene_glas", "laut": 0.9, "halt": 900},
+  {"de": "Sie schüttelt das Sieb.", "en": "She shakes the sieve.", "klang": "szene_sieb", "laut": 0.7, "halt": 2600},
+  {"de": "Er dreht an einem Knopf, der zu nichts gehört.", "en": "He turns a knob that isn't connected to anything.", "klang": "szene_klick", "laut": 0.5, "halt": 500},
+  {"de": "und lässt einen einzigen Tropfen Öl in den Rand laufen.", "en": "and lets a single drop of oil run into the rim.", "klang": "szene_tropfen", "laut": 0.5, "halt": 900},
+  {"de": "und baut die Figuren auf.", "en": "and is setting up the pieces.", "klang": "figur", "laut": 0.7, "halt": 500},
+  {"de": "„Mond“, sagt die Platte. Du tippst an den Arm, nur mit der Fingerspitze.", "en": "“Moon,” says the record. You tap the arm, just with your fingertip.", "klang": "szene_ausgang", "laut": 1, "halt": 5600},
+  {"de": "Hinter dir klopft Adelheid einen Teppich,", "en": "Behind you Adelheid is beating a carpet", "klang": "szene_teppich", "laut": 0.5, "halt": 1300},
+  {"de": "Es macht leise „tick“, einmal in der Minute.", "en": "It goes “tick”, very softly, once a minute.", "klang": "ticken", "laut": 0.7, "halt": 900}
+ ],
+ "siegel_08": [
+  {"de": "Im Funkzelt pfeift es, knackt es,", "en": "In the radio tent there is a whistle and a click,", "klang": "szene_funk", "laut": 0.9, "halt": 1600},
+  {"de": "Und eine Oper aus Mailand, aber die mache ich leiser!", "en": "And an opera from Milan, but I'll turn that down!", "klang": "szene_oper", "laut": 0.8, "halt": 3600},
+  {"de": "Dann hupen die Sterne.", "en": "Then the stars sound their horn.", "klang": "szene_hupe", "laut": 0.8, "halt": 2400},
+  {"de": "Als der Wagen anfährt, klopft sie an die Scheibe.", "en": "As the lorry moves off, she knocks on the glass.", "klang": "klopfen", "laut": 0.5, "halt": 900},
+  {"de": "Es hat „plopp“ gemacht!", "en": "It went “pop”!", "klang": "szene_plopp", "laut": 0.9, "halt": 900},
+  {"de": "„Tick“, macht sie.", "en": "It goes “tick”.", "klang": "ticken", "laut": 0.8, "halt": 800},
+  {"de": "Die Dose macht „tick“.", "en": "The tin goes “tick”.", "klang": "ticken", "laut": 0.8, "halt": 1500},
+  {"de": "Dann singt Mailand.", "en": "Then Milan sings.", "klang": "szene_oper", "laut": 0.8, "halt": 3400},
+  {"de": "Quer darüber, dreimal kräftig gestempelt:", "en": "Across it, stamped three times with vigour:", "klang": "stempel", "laut": 0.7, "halt": 500},
+  {"de": "legt ihn in die unterste Schublade und schließt ab.", "en": "puts it in the bottom drawer and locks it.", "klang": "schublade", "laut": 0.8, "halt": 600},
+  {"de": "Nadia blättert um.", "en": "Nadia turns the page.", "klang": "blatt", "laut": 0.8, "halt": 500},
+  {"de": "Es knirscht. Es ächzt.", "en": "It grinds. It groans.", "klang": "szene_mast", "laut": 1, "halt": 5000},
+  {"de": "Sogar das Kamel sagt etwas.", "en": "Even the camel says something.", "klang": "fern_kamel", "laut": 1, "halt": 1500}
+ ],
+ "siegel_09": [
+  {"de": "Drinnen singt jemand beim Wischen.", "en": "Inside, somebody is singing while mopping the floor.", "klang": "szene_kuechenlied", "laut": 0.8, "halt": 3600},
+  {"de": "Er ist so lang wie ein Suppenlöffel.", "en": "It is as long as a soup spoon.", "klang": "szene_schluessel", "laut": 0.8, "halt": 4000},
+  {"de": "In Zelle elf fällt ein Stück Kreide herunter, die Taube fliegt auf,", "en": "In cell eleven a piece of chalk drops, the pigeon flies up", "klang": "szene_taube", "laut": 0.9, "halt": 1700},
+  {"de": "Kurz vor elf hupt es vor dem Tor.", "en": "Just before eleven there is a honk outside the gate.", "klang": "szene_hupe", "laut": 0.7, "halt": 2300},
+  {"de": "zieht mit Kreide einen Goldrahmen um einen Riss in der Wand.", "en": "drawing a gold frame in chalk around a crack in the wall.", "klang": "szene_kreide", "laut": 0.9, "halt": 2700},
+  {"de": "Drinnen fällt ein Bleistift auf den Boden.", "en": "Inside, a pencil falls to the floor.", "klang": "szene_bleistift", "laut": 0.8, "halt": 1500},
+  {"de": "Draußen im Gang tropft ein Eimer, einmal, zweimal.", "en": "Out in the corridor a bucket is dripping, once, twice.", "klang": "szene_tropfen", "laut": 0.6, "halt": 2200},
+  {"de": "Drinnen schlägt die Standuhr halb elf.", "en": "Inside, the clock strikes half past ten.", "klang": "szene_gong", "laut": 0.5, "halt": 2600}
  ]
 }

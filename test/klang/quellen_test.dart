@@ -67,9 +67,8 @@ void main() {
     // Jedes Merkmal gibt es im Kapitel.
     for (final MapEntry(key: kapitel, value: liste) in kapitelGeraete.entries) {
       final [akte, nr] = kapitel.split('_');
-      final text = File('content/ermittlung/$akte/$nr.json').readAsStringSync();
-      for (final (merkmal, _) in liste) {
-        if (merkmal != null) expect(text, contains('"${merkmal.replaceFirst('ereignis:', '')}"'), reason: '$kapitel $merkmal');
+      for (final merkmal in [for (final (m, _) in liste) m].nonNulls) {
+        expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"${merkmal.replaceFirst('ereignis:', '')}"'), reason: '$kapitel $merkmal');
       }
     }
   });

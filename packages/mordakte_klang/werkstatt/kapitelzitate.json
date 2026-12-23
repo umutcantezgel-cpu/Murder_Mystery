@@ -85,5 +85,27 @@
  ],
  "siegel_05": [
   {"de": "Guten Morgen.", "en": "Good morning.", "rolle": ["george", -2, "alt"]}
+ ],
+ "siegel_07": [
+  {"de": "Aufgegeben in London", "wer": "yusuf"},
+  {"de": "Am Donnerstag. Um vier Uhr nachmittags.", "wer": "yusuf"}
+ ],
+ "siegel_08": [
+  {"de": "Achtzehn Balken, Clara. Immer achtzehn", "wer": "konrad"},
+  {"de": "Für Freitag. Vier schöne Dinge", "wer": "morgenroth"},
+  {"de": "Liebe Freunde. Zuerst das Hässliche", "wer": "morgenroth"},
+  {"de": "Im Februar hat Berlin", "wer": "morgenroth"},
+  {"de": "Dreiundzwanzig Stücke.", "wer": "morgenroth"},
+  {"de": "Konrad. Der Bericht nach Kairo", "wer": "morgenroth"},
+  {"de": "Verehrte Baronin!", "wer": "morgenroth"},
+  {"de": "Idris. Ich weiß, dass Sie", "wer": "morgenroth"},
+  {"de": "Das Museum nehmen Sie an.", "wer": "morgenroth"},
+  {"de": "Und nun Clara.", "wer": "morgenroth"},
+  {"de": "Lieber Brandt!", "wer": "morgenroth"}
+ ],
+ "siegel_09": [
+  {"de": "Haben Sie es eilig?", "wer": "dame"},
+  {"de": "Ihren bekommen Sie später, Herr Professor.", "wer": "dame"},
+  {"de": "Für Albrecht Morgenroth, der mir", "wer": "clara"}
  ]
 }

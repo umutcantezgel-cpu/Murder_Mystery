@@ -130,6 +130,8 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     ('ereignis:e_ruhe', {'grammophon': null, 'generatorzelt': 'quelle_generator'}),
     ('ereignis:e_guten_morgen', {'grammophon': 'quelle_grammophon'}),
   ],
+  'siegel_07': [(null, {'generatorzelt': null})],
+  'siegel_08': [(null, {'generatorzelt': null})],
 };
 
 /// Was nach allem, was [weiss] kennt, in [kapitel] anders läuft.

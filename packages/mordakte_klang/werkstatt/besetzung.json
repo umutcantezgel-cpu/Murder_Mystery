@@ -116,6 +116,8 @@
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "siegel": {"miss_wren": ["estelle", -2], "morgenroth": ["george", -2], "hassan": ["paul", -3.5, "langsam"]},
   "siegel_06": {"yusuf@feldtelefon_grab": ["paul", 1, "telefon"], "clara@e_guten_morgen": ["anna", 0, "leise"]},
+  "siegel_07": {"clara@v_clara": ["anna", 0, "leise"], "clara@e_umschlag": ["anna", 0, "leise"]},
+  "siegel_09": {"hosni": ["jane", -2], "colette": ["fantine", -1, "alt"], "dame": ["estelle", -2, "leise"], "clara@zellentuer": ["anna", 0, "leise"], "clara@besuchstisch_b": ["anna", 0, "nah"], "clara@e_drei_woerter": ["anna", 0, "leise"]},
   "nachtexpress": {"miss_wren": ["estelle", -3, "alt"]},
   "sendeschluss": {"greta": ["mary", -2.5]},
   "blue_palm": {"hedda": ["anna", -1.5]}
