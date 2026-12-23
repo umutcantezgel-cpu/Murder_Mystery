@@ -159,6 +159,27 @@ void main() {
     expect(laeuft({'ereignis:e_dame_geht', 'ereignis:e_umschlag'}), isNot(contains('quelle_seilrad')));
   });
 
+  test('Vor der Kamera wird es ganz still, und im März tropft es', () async {
+    Klangbild bild(String akte, String kapitel, [Set<String> weiss = const {}, Kapitelszene s = Kapitelszene.erkunden, String? verhoer]) =>
+        kapitelKlang(akte, s, kapitel: kapitel, verhoer: verhoer, tag: kapitel.endsWith('09'), wende: wendeOrt(kapitel, weiss.contains));
+    expect(bild('sendeschluss', 'sendeschluss_07').atmosphaere, 'atmo_spiegel');
+    // Kein Licht, keine Musik. Danach redet das ganze Haus wieder, bis das Rotlicht angeht.
+    final dunkel = {'griff:spiegel.lampe4'};
+    expect((bild('sendeschluss', 'sendeschluss_07', dunkel).atmosphaere, bild('sendeschluss', 'sendeschluss_07', dunkel).musik), ('atmo_dunkelmaske', null));
+    expect(bild('sendeschluss', 'sendeschluss_07', {...dunkel, 'ereignis:e_alle'}).musik, isNotNull);
+    expect(bild('sendeschluss', 'sendeschluss_07', {...dunkel, 'ereignis:e_alle', 'ereignis:e_sendung'}).musik, isNull);
+    expect(bild('sendeschluss', 'sendeschluss_07', {'ereignis:e_alle', 'ereignis:e_sendung', 'thema:karl_gegruesst'}).musik, isNotNull);
+    expect(bild('tauwetter', 'sendeschluss_09').atmosphaere, 'atmo_tauwetter');
+    expect(bild('tauwetter', 'sendeschluss_09', {'ereignis:e_dunkel9'}).atmosphaere, 'atmo_blech');
+    expect(bild('tauwetter', 'sendeschluss_09', {'ereignis:e_dunkel9', 'thema:vera_bild9'}).atmosphaere, 'atmo_tauwetter');
+
+    final b = _Dateien(), v = await Ermittlungen.verzeichnis(b);
+    final karte = TileGrid((await v.lade('sendeschluss_09', mitgenommen: const {}, bundle: b)).daten.szenario.map);
+    Set<String> laeuft(Set<String> weiss) => {for (final (name, _, _) in Klangquellen.orte(karte, geraeteStand('sendeschluss_09', weiss.contains))) name};
+    expect(laeuft({}), containsAll(['quelle_neon', 'quelle_kamin', 'quelle_regentonne']));
+    expect(laeuft({'griff:lampe9.aus'}), isNot(contains('quelle_neon')));
+  });
+
   test('Über dem Motel kommt der Sturm, hält um vier den Atem an und geht um sieben', () async {
     Klangbild bild(String kapitel, [Set<String> weiss = const {}, Kapitelszene s = Kapitelszene.erkunden, String? verhoer]) =>
         kapitelKlang('blue_palm', s, kapitel: kapitel, verhoer: verhoer, tag: kapitel.endsWith('01') || kapitel.endsWith('09'), wende: wendeOrt(kapitel, weiss.contains));

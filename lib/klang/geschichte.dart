@@ -91,11 +91,19 @@ const Map<String, String> kapitelVerhoer = {
   'geschichte_06/v_zirngibl': 'verhoer_zirngibl',
   'sendeschluss_03': 'verhoer_hedda',
   'sendeschluss_04': 'verhoer_voss',
+  // Karl war es noch nie, Poldi hat etwas versprochen, Vera sitzt im Dunkeln, und Frau Falk sagt nur wahre Sätze.
+  'sendeschluss_05': 'verhoer_karl',
+  'sendeschluss_06': 'verhoer_poldi',
+  'sendeschluss_07': 'verhoer_vera',
+  'sendeschluss_09': 'verhoer_falk',
   // Viv sucht die zweite Strophe, Dale gibt die Hand zweimal, und Frank zählt nur bis zwei.
   'blue_palm_03/v_viv': 'verhoer_viv',
   'blue_palm_05': 'verhoer_dale',
   'blue_palm_07': 'verhoer_frank',
 };
+
+/// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist.
+const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
 const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof'};
@@ -131,6 +139,8 @@ const Map<String, String> kapitelOrt = {
   'nachtexpress_01': 'atmo_zug',
   // Am Nachmittag wird noch genagelt und gepfiffen. Der Eisregen kommt um fünf.
   'sendeschluss_01': 'atmo_probe',
+  // Vierundzwanzig Glühbirnen, und im Flur zählt Voss.
+  'sendeschluss_07': 'atmo_spiegel',
   'nachtexpress_08': 'atmo_zug',
   // Der Hurrikan steht über dem Motel, bis um vier das Auge kommt.
   'blue_palm_02': 'atmo_hurrikan',
@@ -161,6 +171,28 @@ const Map<String, List<(String, String?)>> kapitelWende = {
   'sendeschluss_01': [('ereignis:e_umschlag', 'atmo_studio')],
   // „Bitte warten“: vier Töne aus jedem Lautsprecher, bis ein Tierfilm läuft.
   'sendeschluss_02': [('ereignis:e_tot', 'atmo_sendepause'), ('ereignis:e_film', null)],
+  // Die Birnen sind herausgedreht. Später wird es vor vierzehn Millionen still, und
+  // die Musik kommt erst wieder, wenn jemand etwas sagt.
+  'sendeschluss_07': [
+    ('griff:spiegel.lampe4', 'atmo_dunkelmaske'),
+    ('ereignis:e_alle', 'atmo_studio'),
+    ('ereignis:e_sendung', 'atmo_lautlos'),
+    ('thema:voss_gut7', 'atmo_studio'),
+    ('thema:karl_gegruesst', 'atmo_studio'),
+    ('thema:vera_nacht', 'atmo_studio'),
+    ('thema:thea_bleiben', 'atmo_studio'),
+    ('griff:telefon8.kassel8', 'atmo_studio'),
+    ('ereignis:e_dunkel', 'atmo_lautlos'),
+  ],
+  // Licht aus, Vorhang zu. Man hört nur, wie es auf Blech tropft.
+  'sendeschluss_09': [
+    ('ereignis:e_dunkel9', 'atmo_blech'),
+    ('thema:vera_bild9', null),
+    ('thema:vera_wer9', null),
+    ('thema:vera_strafe', null),
+    ('thema:oschmann_lassen', null),
+    ('griff:tuer9.brief9', null),
+  ],
   // Erst Möwen, dann das summende Schild, dann singt Viv gegen den Wind.
   'blue_palm_01': [('ereignis:e_bruecke', 'atmo_neon'), ('ereignis:e_beifall', 'atmo_hurrikan')],
   // Der Regen kommt zurück, und Frank und die zweite Tasse sitzen im Wagen.
@@ -170,8 +202,9 @@ const Map<String, List<(String, String?)>> kapitelWende = {
 };
 
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
-/// redet. Im dunklen Zug ist wichtig, was man wirklich hört.
-const Set<String> ohneMusik = {'atmo_zugdunkel'};
+/// redet. Im dunklen Zug ist wichtig, was man wirklich hört, und vor dem
+/// Spiegel, wer als Erster etwas sagt.
+const Set<String> ohneMusik = {'atmo_zugdunkel', 'atmo_dunkelmaske', 'atmo_lautlos', 'atmo_blech'};
 
 /// Der Ort nach der letzten Wende, die [weiss] kennt.
 String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
@@ -251,6 +284,11 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     (null, {'kantine': 'quelle_brummen', 'tonkabine': 'quelle_band'}),
     ('raetsel:r_schwan', {'kantine': null}),
   ],
+  // Die sehr helle Lampe im Besuchszimmer summt, bis man sie nach Paragraf siebzehn löscht.
+  'sendeschluss_09': [
+    (null, {'besuch_haft': 'quelle_neon', 'telefonzelle': null}),
+    ('griff:lampe9.aus', {'besuch_haft': null}),
+  ],
   // Dreimal dasselbe Lied, dann zieht Sol den Stecker.
   'blue_palm_01': [('ereignis:e_dreimal', {'jukebox': null})],
   'blue_palm_02': [(null, {'jukebox': null})],
@@ -299,6 +337,7 @@ const Map<String, String> schauplatz = {
   'museum': 'atmo_museum',
   'paris': 'atmo_paris',
   'bahnhof': 'atmo_bahnhof',
+  'tauwetter': 'atmo_tauwetter',
 };
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
@@ -317,6 +356,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
   if (!akteKlang.containsKey(akte) && akteKlang.containsKey(reihe)) akte = reihe;
   final eigen = akteKlang[akte];
   final ort = genau ?? eigen?.atmosphaere ?? 'atmo_buero', gilt = genau != null;
+  final eigenes = (_handy ? null : kapitelVerhoer['$kapitel/$verhoer'] ?? kapitelVerhoer[kapitel]) ?? _verhoer(akte);
   Klangbild fest(String musik, double pegel, {String? atmosphaere}) => Klangbild(musik: musik, pegel: pegel, atmosphaere: atmosphaere ?? ort, ortGilt: gilt && atmosphaere == null);
   return switch (s) {
     Kapitelszene.erkunden || Kapitelszene.gespraech when ohneMusik.contains(ort) => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
@@ -327,7 +367,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
             ? Klangbild(musik: hier, pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', hier])
             : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
-    Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer['$kapitel/$verhoer'] ?? kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
+    Kapitelszene.verhoer => Klangbild(musik: eigenes, zweispurig: true, pegel: verhoerPegel[eigenes] ?? 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
     Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),
@@ -414,6 +454,8 @@ const Map<String, String> regungen = {
   'watchmaker': 'regung_uhr', 'waiter': 'regung_geschirr', 'countess': 'regung_seide', 'secretary': 'regung_taste', 'conductor': 'regung_fuss', 'doctor': 'regung_finger', 'singer': 'regung_ring', 'student': 'regung_stuhl', 'nagl': 'regung_stoff',
   // Sendeschluss: Hedda hört auf zu summen, und Voss stoppt eine Zeit, die niemand läuft.
   'hedda': 'regung_summen', 'voss': 'regung_stoppuhr',
+  // Karl dreht die Mütze, Poldi steht im Kies, und Vera stellt den Henkel gerade.
+  'karl': 'regung_stoff', 'poldi': 'regung_fuss', 'vera': 'regung_geschirr',
   // Blue Palm: Franks Ring klopft an die Tasse, und Toby hört auf zu wippen.
   'frank': 'regung_ring', 'toby': 'regung_fuss', 'dottie': 'regung_stoff', 'sol': 'regung_glas', 'dale': 'regung_finger', 'viv': 'regung_stuhl',
   // Die Gegenseite. Die Dame im Studio schneidet auch gern Fäden ab.

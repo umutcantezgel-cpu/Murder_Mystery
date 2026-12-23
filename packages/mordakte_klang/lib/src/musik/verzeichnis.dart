@@ -20,6 +20,7 @@ import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
 import 'stuecke/silvester.dart';
+import 'stuecke/sendung.dart';
 import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
 import 'stuecke/studio.dart';
@@ -87,6 +88,10 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_frank': verhoerFrank,
   'verhoer_viv': verhoerViv,
   'verhoer_dale': verhoerDale,
+  'verhoer_karl': verhoerKarl,
+  'verhoer_poldi': verhoerPoldi,
+  'verhoer_vera': verhoerVera,
+  'verhoer_falk': verhoerFalk,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,

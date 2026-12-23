@@ -57,6 +57,12 @@ class FerneLaute {
     'atmo_parisabend': ['hund'],
     'atmo_passage': ['tuer', 'schritte'],
     'atmo_cafe': ['tuer'],
+    'atmo_tauwetter': ['hund', 'bahn', 'auto'],
+    'atmo_blech': ['schritte', 'kette'],
+    'atmo_spiegel': ['heizung', 'tuer', 'eis'],
+    'atmo_dunkelmaske': ['heizung', 'eis'],
+    // Vor vierzehn Millionen darf höchstens die Heizung etwas sagen.
+    'atmo_lautlos': ['heizung'],
     'atmo_bahnhof': ['laden', 'knarz', 'kauz'],
   };
 

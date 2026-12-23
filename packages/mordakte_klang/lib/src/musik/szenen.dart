@@ -11,6 +11,7 @@ import 'rubylied.dart';
 part 'szenen_bahnhof.dart';
 part 'szenen_motel.dart';
 part 'szenen_reise.dart';
+part 'szenen_sendung.dart';
 part 'szenen_studio.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
@@ -228,6 +229,21 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_indenkaffee': (_indenkaffee, -28),
   'szene_loeffelspringen': (_loeffelspringen, -19),
   'szene_wagenlichtaus': (_wagenlichtaus, -27),
+  'szene_schluckauf': (_schluckauf, -22),
+  'szene_pressen': (_pressen, -24),
+  'szene_birnen': (_birnen, -28),
+  'szene_siegelbruch': (_siegelbruch, -25),
+  'szene_siebenschritte': (_siebenschritte, -23),
+  'szene_spieluhrlangsam': (_spieluhrlangsam, -23),
+  'szene_bildweg': (_bildweg, -27),
+  'szene_kiesmaus': (_kiesmaus, -32),
+  'szene_testton': (_testton, -28),
+  'szene_geburtstag': (_geburtstag, -20),
+  'szene_gongsieben': (_gongsieben, -23),
+  'szene_dachschnee': (_dachschnee, -23),
+  'szene_kaffeemaschine': (_kaffeemaschine, -19),
+  'szene_lasterpfuetze': (_lasterpfuetze, -21),
+  'szene_viertassen': (_viertassen, -25),
 };
 
 int _n(double s) => (s * musikRate).round();

@@ -7,7 +7,7 @@ const Map<String, Map<String, int>> stimmlagen = {
   'ravensmoor': {'aerztin': 188, 'anwalt': 93, 'butler': 74, 'edmund': 118, 'gaertner': 99, 'koechin': 152, 'konstabler': 136, 'neffe': 116, 'witwe': 175, 'zofe': 238},
   'nachtexpress': {'aljoscha': 83, 'conductor': 74, 'countess': 165, 'doctor': 190, 'gendarm': 88, 'lindqvist': 91, 'miss_wren': 200, 'nagl': 104, 'odile': 156, 'secretary': 188, 'singer': 219, 'staatsanwalt': 78, 'student': 126, 'waiter': 85, 'watchmaker': 111, 'wren': 200},
   'blue_palm': {'badegast': 169, 'consuelo': 175, 'dale': 93, 'dottie': 177, 'frank': 74, 'gus': 105, 'hedda': 184, 'kind_band': 272, 'lucky': 95, 'mama_whitmore': 158, 'marcy': 180, 'marlies': 182, 'ruth_band': 219, 'sol': 207, 'toby': 130, 'viv': 152},
-  'sendeschluss': {'baeckerin': 201, 'brieftraeger': 102, 'bruno': 111, 'chef': 64, 'enzo': 126, 'falk': 163, 'greta': 163, 'hedda': 201, 'karl': 102, 'kasselerin': 176, 'marlies': 204, 'pfoertner': 98, 'poldi': 83, 'quast': 99, 'thea': 165, 'vera': 188, 'voss': 74},
+  'sendeschluss': {'baeckerin': 201, 'brieftraeger': 102, 'bruno': 111, 'chef': 64, 'enzo': 126, 'falk': 163, 'fernamt': 225, 'greta': 163, 'hedda': 201, 'karl': 102, 'kasselerin': 176, 'marlies': 204, 'oschmann': 151, 'pfoertner': 98, 'poldi': 83, 'quast': 99, 'thea': 165, 'vera': 188, 'voss': 74, 'zeitung': 103},
   'abendfrieden': {'adeyemi': 180, 'baumpflege': 78, 'bruno': 83, 'chefin': 158, 'gisela': 160, 'halm': 100, 'hannes': 93, 'hilde': 190, 'jutta': 152, 'ruediger': 74, 'swantje': 207, 'tarek': 126, 'walter': 96},
   'siegel': {'adelheid': 160, 'clara': 201, 'harriet': 188, 'hassan': 91, 'idris': 74, 'konrad': 93, 'miss_wren': 212, 'morgenroth': 103, 'nadia': 175, 'pip': 130, 'yusuf': 118},
   '*': {'burgwart': 80, 'can': 134, 'clara': 201, 'crane': 93, 'ebert': 167, 'enzo': 106, 'fatma': 161, 'frank': 68, 'greta': 188, 'hedda': 169, 'jutta': 190, 'kubin': 72, 'marcy': 170, 'marlies': 172, 'merle': 201, 'milo': 239, 'nachtradio': 170, 'petersen': 109, 'rojda': 175, 'ruby': 219, 'schneider': 93, 'sommerfeld': 177, 'swantje': 219, 'walter': 96},
@@ -31,6 +31,9 @@ const Map<String, Map<String, int>> stimmlagen = {
   'nachtexpress_09': {},
   'sendeschluss_03': {},
   'sendeschluss_04': {},
+  'sendeschluss_06': {},
+  'sendeschluss_07': {},
+  'sendeschluss_09': {},
 };
 
 /// Wie hoch [wer] im Kapitel [kapitel] (`ravensmoor_03`) spricht, oder `null`.

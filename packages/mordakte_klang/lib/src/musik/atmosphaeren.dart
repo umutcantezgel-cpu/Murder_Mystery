@@ -52,6 +52,12 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_parisabend': () => atmoParis(abend: true),
   'atmo_passage': atmoPassage,
   'atmo_cafe': atmoCafe,
+  'atmo_tauwetter': atmoTauwetter,
+  'atmo_blech': atmoBlech,
+  'atmo_spiegel': atmoSpiegel,
+  // Die Birnen sind herausgedreht.
+  'atmo_dunkelmaske': () => atmoSpiegel(dunkel: true),
+  'atmo_lautlos': atmoLautlos,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.
