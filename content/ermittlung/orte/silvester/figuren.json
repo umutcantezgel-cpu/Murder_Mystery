@@ -1,0 +1,532 @@
+{
+ "settingId": "silvester",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Detektiv / Die Detektivin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "bergstation",
+  "ermittlungsOrt": "an_der_gondel",
+  "coordinates": {
+   "x": 4.5,
+   "y": 18.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
+   "accessories": [
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
+   ],
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
+  },
+  "tatnacht": "",
+  "auftrag": "",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "marcy",
+   "name": "Marcy",
+   "vollerName": "Marcy Ellison",
+   "age": 69,
+   "geschlecht": "w",
+   "roleTitle": "Die Stimme im Nachtradio",
+   "isPotentialKiller": false,
+   "colorCode": "#A8483A",
+   "farbname": "Korallenrot, verblasst",
+   "ermittlungsOrt": "hinter_dem_mikrofon",
+   "motiveAndConflict": "Kennt jede Nachteule beim Namen. Trägt Handschuhe, auch am Mikrofon, und lügt nie.",
+   "look": {
+    "haut": "#f1c9a5",
+    "haar": "#cfc6ba",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Korallenrote Strickjacke über dunklem Rollkragen, dunkle Hose, Kopfhörer um den Hals, Handschuhe"
+   }
+  },
+  {
+   "id": "rosi",
+   "name": "Rosi Sacht",
+   "vollerName": "Rosi Sacht",
+   "age": 88,
+   "geschlecht": "w",
+   "roleTitle": "Maschine sechs",
+   "isPotentialKiller": false,
+   "colorCode": "#B0607A",
+   "farbname": "Altrosa",
+   "ermittlungsOrt": "an_maschine_sechs",
+   "motiveAndConflict": "Hat hier getippt, bis man sie vor allen Leuten nach Hause schickte. Ist seitdem nie wieder heraufgekommen. Bis heute.",
+   "look": {
+    "haut": "#efcfb6",
+    "haar": "#eeeae3",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Altrosa Strickjacke über hellem Kleid",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "marlies",
+   "name": "Marlies",
+   "vollerName": "Marlies Engel",
+   "age": 91,
+   "geschlecht": "w",
+   "roleTitle": "Hat das letzte Wort",
+   "isPotentialKiller": false,
+   "colorCode": "#8EC3DC",
+   "farbname": "Himmelblau",
+   "ermittlungsOrt": "hinter_stuhl_drei",
+   "look": {
+    "haut": "#f2d2bd",
+    "haar": "#e9e4dc",
+    "kopf": "bun",
+    "statur": "small",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "hedda",
+   "name": "Hedda",
+   "vollerName": "Hedda Seidel",
+   "age": 99,
+   "geschlecht": "w",
+   "roleTitle": "Kommt noch einmal herauf",
+   "isPotentialKiller": false,
+   "colorCode": "#D09A2C",
+   "farbname": "Senfgelb",
+   "ermittlungsOrt": "am_regiepult",
+   "look": {
+    "haut": "#ecd0ba",
+    "haar": "#f1ede6",
+    "kopf": "bun",
+    "statur": "slim",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Senfgelbe Strickjacke über langem Kleid",
+    "accessories": [
+     "Brille an einer Kette"
+    ]
+   }
+  },
+  {
+   "id": "brenner",
+   "name": "Frau Brenner",
+   "vollerName": "Sonja Brenner",
+   "age": 41,
+   "geschlecht": "w",
+   "roleTitle": "Hat heute Nacht frei",
+   "isPotentialKiller": false,
+   "colorCode": "#3F7D5A",
+   "farbname": "Klinikgrün",
+   "ermittlungsOrt": "am_kuchen_foyer",
+   "look": {
+    "haut": "#e8bd9a",
+    "haar": "#6b3f26",
+    "kopf": "bun",
+    "statur": "normal",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Grüner Kittel, weiße Turnschuhe",
+    "accessories": [
+     "Stift in der Brusttasche"
+    ]
+   }
+  },
+  {
+   "id": "nothnagel",
+   "name": "Frau Nothnagel",
+   "vollerName": "Adele Nothnagel",
+   "age": 93,
+   "geschlecht": "w",
+   "roleTitle": "War Landvermesserin",
+   "isPotentialKiller": false,
+   "colorCode": "#4F6F8F",
+   "farbname": "Kartenblau",
+   "ermittlungsOrt": "an_der_terrassentuer",
+   "look": {
+    "haut": "#e2b48f",
+    "haar": "#d8d3ca",
+    "kopf": "beret",
+    "statur": "small",
+    "schnitt": "dress"
+   },
+   "visualSpecs": {
+    "outfit": "Blaue Strickjacke über dunklem Kleid",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "habicht",
+   "name": "Herr Habicht",
+   "vollerName": "Quirin Habicht",
+   "age": 88,
+   "geschlecht": "m",
+   "roleTitle": "War Klavierstimmer",
+   "isPotentialKiller": false,
+   "colorCode": "#7B3F3A",
+   "farbname": "Rostrot",
+   "ermittlungsOrt": "am_klavier_studio",
+   "look": {
+    "haut": "#edc9ae",
+    "haar": "#e6e2da",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Rostrote Weste über weißem Hemd, Fliege"
+   }
+  },
+  {
+   "id": "wenk",
+   "name": "Herr Wenk",
+   "vollerName": "Balthasar Wenk",
+   "age": 86,
+   "geschlecht": "m",
+   "roleTitle": "War bei der Rohrpost",
+   "isPotentialKiller": false,
+   "colorCode": "#8A6A2F",
+   "farbname": "Messinggelb",
+   "ermittlungsOrt": "heizungsmitte",
+   "look": {
+    "haut": "#f0cfb8",
+    "haar": "#c9c4ba",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Brauner Pullover über hellem Hemd",
+    "accessories": [
+     "Brille"
+    ]
+   }
+  },
+  {
+   "id": "wachsmuth",
+   "name": "Herr Wachsmuth",
+   "vollerName": "Detlef Wachsmuth",
+   "age": 62,
+   "geschlecht": "m",
+   "roleTitle": "Nachtpförtner, heute Gast",
+   "isPotentialKiller": false,
+   "colorCode": "#3B4F78",
+   "farbname": "Pförtnerblau",
+   "ermittlungsOrt": "am_empfang_foyer",
+   "look": {
+    "haut": "#e6b996",
+    "haar": "#8d8a84",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Dunkelblaue Uniformjacke",
+    "accessories": [
+     "Schnurrbart"
+    ]
+   }
+  },
+  {
+   "id": "milo",
+   "name": "Milo",
+   "vollerName": "Milo Brenner",
+   "age": 12,
+   "geschlecht": "m",
+   "roleTitle": "Nachteule Nummer viertausendzwölf",
+   "isPotentialKiller": false,
+   "colorCode": "#C8782E",
+   "farbname": "Kürbisorange",
+   "ermittlungsOrt": "an_den_leitungen",
+   "look": {
+    "haut": "#efc9a6",
+    "haar": "#5b3a22",
+    "kopf": "none",
+    "statur": "small",
+    "schnitt": "suit"
+   },
+   "visualSpecs": {
+    "outfit": "Kapuzenpulli",
+    "distinguishingFeature": "bartlos"
+   }
+  },
+  {
+   "id": "petersen",
+   "name": "Herr Petersen",
+   "vollerName": "Hinrich Petersen",
+   "age": 71,
+   "geschlecht": "m",
+   "roleTitle": "Erster Stock links",
+   "isPotentialKiller": false,
+   "colorCode": "#6D6A5E",
+   "farbname": "Steingrau",
+   "ermittlungsOrt": "in_reihe_eins",
+   "look": {
+    "haut": "#efcdb2",
+    "haar": "#a9a39a",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "kubin",
+   "name": "Herr Kubin",
+   "vollerName": "Alfons Kubin",
+   "age": 66,
+   "geschlecht": "m",
+   "roleTitle": "Hausmeister",
+   "isPotentialKiller": false,
+   "colorCode": "#5A6470",
+   "farbname": "Blaugrau",
+   "ermittlungsOrt": "an_der_foyeruhr",
+   "look": {
+    "haut": "#e6bf9d",
+    "haar": "#8d8a86",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "sommerfeld",
+   "name": "Frau Sommerfeld",
+   "vollerName": "Adele Sommerfeld",
+   "age": 78,
+   "geschlecht": "w",
+   "roleTitle": "Klavierlehrerin",
+   "isPotentialKiller": false,
+   "colorCode": "#4A5F8A",
+   "farbname": "Tintenblau",
+   "ermittlungsOrt": "in_reihe_zwei_foyer",
+   "look": {
+    "haut": "#f1d3bd",
+    "haar": "#d8d4cc",
+    "kopf": "bun",
+    "statur": "slim",
+    "schnitt": "dress"
+   }
+  },
+  {
+   "id": "yilmaz",
+   "name": "Frau Doktor Yilmaz",
+   "vollerName": "Selin Yilmaz",
+   "age": 49,
+   "geschlecht": "w",
+   "roleTitle": "Ärztin",
+   "isPotentialKiller": false,
+   "colorCode": "#A33A4A",
+   "farbname": "Kirschrot",
+   "ermittlungsOrt": "an_der_waage",
+   "look": {
+    "haut": "#d9a77f",
+    "haar": "#2b211d",
+    "kopf": "bun",
+    "statur": "tall",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "schneider",
+   "name": "Herr Schneider",
+   "age": 61,
+   "geschlecht": "m",
+   "colorCode": "#2E473B",
+   "farbname": "Dunkelgrün",
+   "look": {
+    "haut": "#e8c9b0",
+    "haar": "#9a9a9a",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit",
+    "glatze": true
+   },
+   "roleTitle": "Schlossverwalter",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_der_deckentruhe"
+  },
+  {
+   "id": "burgwart",
+   "name": "Eckehard Lüddecke",
+   "age": 71,
+   "geschlecht": "m",
+   "colorCode": "#7A6A55",
+   "farbname": "Graubraun",
+   "look": {
+    "haut": "#e0b79a",
+    "haar": "#e8e6e0",
+    "kopf": "none",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Burgwart",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_ofen"
+  },
+  {
+   "id": "swantje",
+   "name": "Swantje",
+   "vollerName": "Swantje Federsen",
+   "age": 38,
+   "geschlecht": "w",
+   "colorCode": "#3F6FB0",
+   "farbname": "Tintenblau",
+   "look": {
+    "haut": "#f0cdb6",
+    "haar": "#d8b56a",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "dress"
+   },
+   "roleTitle": "Die Schriftführerin",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_spiegel_neun"
+  },
+  {
+   "id": "fatma",
+   "name": "Fatma",
+   "aussprache": "Fatma",
+   "age": 26,
+   "geschlecht": "w",
+   "colorCode": "#6B1D2F",
+   "farbname": "Beerenrot",
+   "look": {
+    "haut": "#e6be9e",
+    "haar": "#2b1d14",
+    "kopf": "kopftuch",
+    "statur": "slim",
+    "schnitt": "dress",
+    "kopftuchFarbe": "#9A8C98"
+   },
+   "roleTitle": "Papier und Schnitt",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_den_buendeln"
+  },
+  {
+   "id": "can",
+   "name": "Can",
+   "aussprache": "Dschan",
+   "age": 25,
+   "geschlecht": "m",
+   "colorCode": "#F5C400",
+   "farbname": "Signalgelb",
+   "look": {
+    "haut": "#d9a983",
+    "haar": "#191412",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Nimmt alles auf",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_foyerpult"
+  },
+  {
+   "id": "merle",
+   "name": "Merle",
+   "vollerName": "Merle Hartwig",
+   "aussprache": "MER-le HART-wich",
+   "age": 28,
+   "geschlecht": "w",
+   "colorCode": "#1F5A3A",
+   "farbname": "Tannengrün",
+   "look": {
+    "haut": "#efd0b4",
+    "haar": "#8a6a45",
+    "kopf": "none",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Alte Akten",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "am_koffer"
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "vollerName": "Walter Linde",
+   "aussprache": "WAL-ter",
+   "age": 74,
+   "geschlecht": "m",
+   "colorCode": "#3E7352",
+   "farbname": "Heckengrün",
+   "look": {
+    "haut": "#eac3a6",
+    "haar": "#9d9a94",
+    "kopf": "beret",
+    "statur": "normal",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Der Zusteller",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "an_den_stapeln"
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "vollerName": "Enzo Rinaldi",
+   "age": 89,
+   "geschlecht": "m",
+   "roleTitle": "Macht das Licht",
+   "isPotentialKiller": false,
+   "colorCode": "#2F6DA3",
+   "farbname": "Arbeitsblau",
+   "ermittlungsOrt": "am_notstrom",
+   "look": {
+    "haut": "#cf9a6c",
+    "haar": "#ece8e1",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit"
+   }
+  },
+  {
+   "id": "frank",
+   "name": "Frank",
+   "vollerName": "Frank Kowalski",
+   "geschlecht": "m",
+   "colorCode": "#c2a878",
+   "farbname": "Sandbeige",
+   "age": 85,
+   "look": {
+    "haut": "#e2ae88",
+    "haar": "#e6e2da",
+    "kopf": "none",
+    "statur": "tall",
+    "schnitt": "suit"
+   },
+   "roleTitle": "Von weit her",
+   "isPotentialKiller": false,
+   "ermittlungsOrt": "im_gang",
+   "visualSpecs": {
+    "outfit": "Beige Windjacke über Hemd, Cowboystiefel"
+   }
+  }
+ ]
+}

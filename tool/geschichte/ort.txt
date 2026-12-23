@@ -3390,3 +3390,695 @@ Hat die ganze Gegend zu Fuß vermessen. Weiß von jedem Fenster, was man daraus 
 = Surveyed the whole district on foot. Knows what you can see from every window, and who isn’t supposed to know.
 Hat vierzig Jahre lang Büchsen durch Rohre geschickt. Glaubt bis heute, dass Briefe zu Fuß nicht ankommen.
 = Sent canisters through pipes for forty years. Still believes that letters don’t arrive if they have to walk.
+// Silvester (content/ermittlung/orte/silvester)
+@ort silvester
+Das Fernsehhaus auf der Tannenhöhe
+= The television house on Fir Hill
+Das alte Fernsehhaus, fast stillgelegt.
+= The old television house, almost closed down.
+Regie
+= Control room
+Regiepult
+= Control desk
+sechs Telefonleitungen
+= six telephone lines
+Bänder
+= Tapes
+Ein Pult mit hundert Knöpfen, von denen elf noch etwas tun. An der Vermittlung leuchten fünf Leitungen. Die sechste ist frei.
+= A desk with a hundred buttons, eleven of which still do something. Five lines are lit on the switchboard. The sixth is free.
+Sprecherkabine
+= Announcer’s booth
+Mikrofon
+= Microphone
+Glas zur Regie
+= Glass to the control room
+Tasse
+= Cup
+Klein, warm und sehr still. Man hört den eigenen Atem und merkt, dass man ihn sonst nie hört.
+= Small, warm, and very quiet. You can hear yourself breathing, and you notice that you never normally do.
+Archiv
+= Archive
+Regale bis zur Decke
+= Shelves up to the ceiling
+Überseekoffer
+= Steamer trunk
+Lesetisch
+= Reading table
+Einundvierzig Tonnen Papier. Von jedem Blatt liegt hier die Hälfte, die jemandem gefehlt hat.
+= Forty-one tonnes of paper. Of every sheet, the half that somebody was missing is here.
+Heizungsraum
+= Boiler room
+kalter Ofen
+= cold furnace
+Notstrom
+= Emergency power
+leere Kohlenkiste
+= empty coal box
+Ein Ofen, groß genug für ein ganzes Fernsehhaus. In ihm brennt kein Feuer mehr. Hier wird schon lange nichts mehr verbrannt.
+= A furnace big enough for a whole television house. There is no fire in it any more. Nothing has been burned here for a long time.
+Studio eins
+= Studio One
+langer Tisch
+= long table
+neun Stühle
+= nine chairs
+Scheinwerfer
+= Spotlight
+Hier wurde einmal ein ganzes Land zum Fürchten gebracht, immer mittwochs. Jetzt steht hier ein langer Tisch. Neun Stühle, neun Blätter, keine Karten mit Namen.
+= A whole country used to be frightened from here, always on Wednesdays. Now there is a long table. Nine chairs, nine sheets, no name cards.
+Schreibzimmer
+= Typing room
+sieben Schreibmaschinen
+= seven typewriters
+drei Schränke
+= three cupboards
+Stühle für Stenotypistinnen
+= Typists’ chairs
+Sieben Tische, sieben Schreibmaschinen, sieben Stühle. Bei sechsen ist die Haube drauf. Man könnte meinen, die Frauen seien nur kurz beim Mittagessen.
+= Seven tables, seven typewriters, seven chairs. Six of them have their covers on. You might think the women had only gone to lunch.
+Garderobe neun
+= Dressing room nine
+Spiegel mit Glühbirnen
+= Mirror with light bulbs
+neun Tassen
+= nine cups
+Kleiderstange
+= Clothes rail
+Ein Spiegel, ein Sofa und eine Neun aus Messing an der Tür. Es hat im ganzen Haus nie eine Garderobe acht gegeben. Niemand hat je gefragt.
+= A mirror, a sofa, and a brass nine on the door. There has never been a dressing room eight anywhere in the building. Nobody has ever asked.
+Bergstation
+= Top station
+Gondel
+= Gondola
+Frachtrampe
+= Freight ramp
+Waage
+= Scales
+Kaltes Eisen, Fett und ein Seil, das nach oben kommt und wieder geht. Auf dem Schild steht „Nur Fracht“. Darunter steht, sehr klein: „und Gäste“.
+= Cold iron, grease, and a cable that comes up and goes down again. The sign says “Freight only”. Underneath, very small, it says: “and guests”.
+Foyer
+= Foyer
+hundert Klappstühle
+= a hundred folding chairs
+Pult mit Mikrofon
+= Desk with a microphone
+Vitrine
+= Display cabinet
+Hundert Klappstühle für hundert Zeugen. Einer davon klemmt. Es ist immer der, auf den man sich gerade setzen will.
+= A hundred folding chairs for a hundred witnesses. One of them sticks. It is always the one you are about to sit on.
+Terrasse am Mast
+= Terrace by the mast
+roter Mast
+= red mast
+Münzfernrohr
+= Coin-operated telescope
+Blick auf die Stadt
+= View of the town
+Schnee, Wind und das rote Licht vom Mast. Unten liegt die ganze Stadt und zählt schon. Drüben am Hang ist ein einzelnes Fenster hell.
+= Snow, wind, and the red light from the mast. The whole town lies below and is already counting. Over on the slope, a single window is lit.
+Tür zur Regie
+= Door to the control room
+schmale Tür mit Glasfenster
+= narrow door with a glass window
+Tür zur Sprecherkabine
+= Door to the announcer’s booth
+gepolsterte Tür
+= padded door
+Tür zum Archiv
+= Door to the archive
+graue Metalltür
+= grey metal door
+Tür zum Heizungsraum
+= Door to the boiler room
+eiserne Tür
+= iron door
+Tür zum Schreibzimmer
+= Door to the typing room
+Tür mit Milchglas
+= Frosted glass door
+Tür zum Mast
+= Door to the mast
+Stahltür mit Riegel
+= steel door with a bolt
+Tür zu Studio eins
+= Door to Studio One
+schwere Tür unter dem Rotlicht
+= heavy door under the red light
+Tür „Bitte leise“
+= Door marked “Quiet, please”
+Tür mit Schild
+= door with a sign
+Tür mit der Neun
+= Door with the nine
+Tür mit einer Neun aus Messing
+= door with a brass nine
+Tür zur Bergstation
+= Door to the top station
+Schiebetür aus Blech
+= sheet-metal sliding door
+Tür zur Terrasse
+= Door to the terrace
+breite Glastür
+= wide glass door
+Tonbandmaschine
+= Tape machine
+Bildschirm zum Studio
+= Screen showing the studio
+Bildschirm ohne Bild
+= Screen without a picture
+Regal mit Tonbändern
+= Shelves of tapes
+Studiouhr, fünf Sekunden nach
+= Studio clock, five seconds slow
+Regiepult mit der Stoppuhr
+= Control desk with the stopwatch
+Drehstuhl
+= Swivel chair
+Vermittlung mit sechs Leitungen
+= Switchboard with six lines
+Stuhl an den Leitungen
+= Chair at the lines
+Lampe in der Regie
+= Lamp in the control room
+Pult mit dem Mikrofon
+= Desk with the microphone
+Marcys Stuhl
+= Marcy’s chair
+Kommode mit dem Radio
+= Chest of drawers with the radio
+Tischchen mit einer Tasse
+= Little table with a cup
+Lampe in der Kabine
+= Lamp in the booth
+Korb mit Hörerpost
+= Basket of listeners’ letters
+Teppich
+= Rug
+Regal mit halben Briefen
+= Shelves of half letters
+Regal mit halben Liebesbriefen
+= Shelves of half love letters
+Regal mit halben Zeugnissen
+= Shelves of half references
+Regal mit halben Urteilen
+= Shelves of half verdicts
+Regal mit halben Rezepten
+= Shelves of half recipes
+Regal mit halben Testamenten
+= Shelves of half wills
+Regal mit halben Telegrammen
+= Shelves of half telegrams
+Regal mit halben Einkaufszetteln
+= Shelves of half shopping lists
+Regal mit halben Entschuldigungen
+= Shelves of half apologies
+Leeres Regal
+= Empty shelves
+Regal aus Cranes Zeit
+= Shelves from Crane’s time
+Regal aus Gretas Zeit
+= Shelves from Greta’s time
+Regal aus Heddas Zeit
+= Shelves from Hedda’s time
+Greta Lindqvists Überseekoffer
+= Greta Lindqvist’s steamer trunk
+Stuhl am Lesetisch
+= Chair at the reading table
+Leselampe
+= Reading lamp
+Bündel Altpapier
+= Bundle of waste paper
+Bündel Altpapier, verschnürt
+= Bundle of waste paper, tied up
+Bündel Altpapier von heute
+= Bundle of today’s waste paper
+Vitrine mit alten Scheren
+= Display cabinet of old scissors
+Großer kalter Ofen
+= Large cold furnace
+Schrank mit dem Notstrom
+= Cabinet with the emergency power
+Stromaggregat
+= Generator
+Leere Kohlenkiste
+= Empty coal box
+Werkbank
+= Workbench
+Eimer mit kalter Asche
+= Bucket of cold ash
+Notlicht
+= Emergency light
+Langer Tisch mit neun Blättern
+= Long table with nine sheets
+Langer Tisch mit der Glocke
+= Long table with the bell
+Stuhl eins
+= Chair one
+Stuhl zwei
+= Chair two
+Stuhl drei
+= Chair three
+Stuhl vier
+= Chair four
+Stuhl fünf
+= Chair five
+Stuhl sechs
+= Chair six
+Stuhl sieben
+= Chair seven
+Stuhl acht
+= Chair eight
+Stuhl neun
+= Chair nine
+Kamin aus Pappe
+= Cardboard fireplace
+Ohrensessel aus Dover
+= Wing chair from Dover
+Kamera 1
+= Camera 1
+Kamera 2
+= Camera 2
+Scheinwerfer ohne Glühlampe
+= Spotlight without a bulb
+Geräuschetisch
+= Sound effects table
+Kabeltrommel
+= Cable drum
+Pinnwand mit schwarzen Bildern
+= Noticeboard with black pictures
+Schrank eins
+= Cupboard one
+Schrank zwei
+= Cupboard two
+Schrank drei
+= Cupboard three
+Tisch mit Schreibmaschine eins
+= Table with typewriter one
+Tisch mit Schreibmaschine zwei
+= Table with typewriter two
+Tisch mit Schreibmaschine drei
+= Table with typewriter three
+Tisch mit Schreibmaschine vier
+= Table with typewriter four
+Tisch mit Schreibmaschine fünf
+= Table with typewriter five
+Tisch mit Schreibmaschine sechs
+= Table with typewriter six
+Tisch mit Schreibmaschine sieben
+= Table with typewriter seven
+Stenostuhl
+= Typist’s chair
+Schminktisch mit Glühbirnen
+= Dressing table with light bulbs
+Frisierstuhl
+= Hairdressing chair
+Kleiderstange mit neun Mänteln
+= Clothes rail with nine coats
+Bord mit neun Tassen
+= Shelf with nine cups
+Grünes Sofa
+= Green sofa
+Standspiegel
+= Full-length mirror
+Stehlampe
+= Floor lamp
+Farn aus Papier
+= Paper fern
+Seilrad
+= Ropeway wheel
+Gondel aus Blech
+= Metal gondola
+Hebelbank der Seilbahn
+= Lever bench for the cable car
+Schaukasten mit Frachtscheinen
+= Display case with freight notes
+Stationsuhr, fünf Sekunden nach
+= Station clock, five seconds slow
+Rollenbahn
+= Roller track
+Rollenbahn mit einer Kiste
+= Roller track with a box
+Große Waage
+= Large scales
+Kiste nach unten
+= Box going down
+Kiste mit der Aufschrift „Zeugen“
+= Box marked “Witnesses”
+Truhe mit Decken
+= Chest of blankets
+Lampe in der Bergstation
+= Lamp in the top station
+Bank für Fracht
+= Bench for freight
+Tischchen mit einer Thermoskanne
+= Little table with a flask
+Ständer mit Geräten für den Schnee
+= Rack of tools for the snow
+Klappstuhl
+= Folding chair
+Gestapelte Stühle
+= Stacked chairs
+Gestapelte Stühle, einer klemmt
+= Stacked chairs, one sticks
+Pult mit dem Mikrofon für alle
+= Desk with the microphone for everyone
+Empfang
+= Reception
+Empfang mit der Gästeliste
+= Reception with the guest list
+Vitrine mit alten Eintrittskarten
+= Display cabinet of old tickets
+Foyeruhr, fünf Sekunden nach
+= Foyer clock, five seconds slow
+Großes altes Fernsehgerät
+= Large old television set
+Kleiderstange mit hundert Bügeln
+= Clothes rail with a hundred hangers
+Gummibaum
+= Rubber plant
+Zweiter Gummibaum
+= Second rubber plant
+Messinglampe
+= Brass lamp
+Tisch mit Kuchen
+= Table with cake
+Tischchen mit großen Kannen
+= Little table with large pots
+Sicherungskasten am Mast
+= Fuse box by the mast
+Bank mit Blick auf die Stadt
+= Bench with a view of the town
+Laterne am Mast
+= Lantern by the mast
+Laterne an der Glastür
+= Lantern by the glass door
+Wegweiser nach Hause
+= Signpost home
+Kiste mit Feuerwerk
+= Box of fireworks
+Kiste mit Streusand
+= Box of grit
+Verschneite Tanne
+= Snow-covered fir
+Kleine Tanne
+= Small fir
+Verschneite Hecke
+= Snow-covered hedge
+am Regiepult
+= at the control desk
+an den Leitungen
+= at the lines
+an den Tonbändern
+= by the tapes
+an der Tonbandmaschine
+= at the tape machine
+am Glas zur Kabine
+= at the glass to the booth
+in der Regie
+= in the control room
+am Mikrofon
+= at the microphone
+neben Marcys Stuhl
+= beside Marcy’s chair
+hinter dem Glas
+= behind the glass
+an der Hörerpost
+= by the listeners’ letters
+vor den Regalen
+= in front of the shelves
+am leeren Regal
+= by the empty shelves
+am Überseekoffer
+= by the steamer trunk
+am Lesetisch
+= at the reading table
+an den Papierbündeln
+= by the bundles of paper
+an der Vitrine mit den Scheren
+= by the cabinet of scissors
+zwischen den Regalen
+= between the shelves
+am kalten Ofen
+= by the cold furnace
+am Notstrom
+= at the emergency power
+an der Werkbank
+= by the workbench
+im Heizungsraum
+= in the boiler room
+am Kopf des Tisches
+= at the head of the table
+am langen Tisch
+= at the long table
+hinter Stuhl neun
+= behind chair nine
+hinter Stuhl sechs
+= behind chair six
+hinter Stuhl sieben
+= behind chair seven
+hinter Stuhl acht
+= behind chair eight
+hinter Stuhl zwei
+= behind chair two
+hinter Stuhl drei
+= behind chair three
+hinter Stuhl vier
+= behind chair four
+hinter Stuhl fünf
+= behind chair five
+am Kamin aus Pappe
+= at the cardboard fireplace
+an den schwarzen Bildern
+= by the black pictures
+an der Studiotür
+= at the studio door
+an Maschine fünf
+= at machine five
+an Maschine drei
+= at machine three
+an Maschine sechs
+= at machine six
+an Schrank drei
+= at cupboard three
+an Schrank eins
+= at cupboard one
+zwischen den Schreibmaschinen
+= among the typewriters
+am Spiegel
+= at the mirror
+an den neun Tassen
+= by the nine cups
+am grünen Sofa
+= by the green sofa
+in Garderobe neun
+= in dressing room nine
+an der Gondel
+= by the gondola
+an der Hebelbank
+= at the lever bench
+an der Waage
+= at the scales
+an den Frachtscheinen
+= by the freight notes
+auf der Frachtrampe
+= on the freight ramp
+an der Bank
+= by the bench
+in der Bergstation
+= in the top station
+am Rednerpult
+= at the lectern
+hinter dem Rednerpult
+= behind the lectern
+am Empfang
+= at reception
+am Kuchen
+= at the cake
+im Mittelgang
+= in the centre aisle
+hinter der ersten Reihe
+= behind the front row
+vor der zweiten Reihe
+= in front of the second row
+ganz hinten
+= right at the back
+an den gestapelten Stühlen
+= by the stacked chairs
+an der Foyeruhr
+= by the foyer clock
+an der Kleiderstange
+= by the clothes rail
+im Foyer
+= in the foyer
+unter dem Mast
+= under the mast
+am Sicherungskasten
+= by the fuse box
+am Münzfernrohr
+= at the coin-operated telescope
+an der Bank mit Aussicht
+= by the bench with a view
+an der Kiste mit dem Feuerwerk
+= by the box of fireworks
+vor der Glastür
+= outside the glass door
+am Rand der Terrasse
+= at the edge of the terrace
+mitten auf der Terrasse
+= in the middle of the terrace
+Lampen im Fernsehhaus
+= Lamps in the television house
+Marcy
+= Marcy
+Marcy Ellison
+= Marcy Ellison
+Die Stimme im Nachtradio
+= The voice on Night Radio
+Kennt jede Nachteule beim Namen. Trägt Handschuhe, auch am Mikrofon, und lügt nie.
+= Knows every night owl by name. Wears gloves, even at the microphone, and never lies.
+Rosi Sacht
+= Rosi Sacht
+Maschine sechs
+= Machine six
+Hat hier getippt, bis man sie vor allen Leuten nach Hause schickte. Ist seitdem nie wieder heraufgekommen. Bis heute.
+= Typed here until she was sent home in front of everybody. Has never come back up here since. Until today.
+Herr Petersen
+= Mr. Petersen
+Jens Petersen
+= Jens Petersen
+Der Nachbar
+= The neighbour
+Hat ein Jahr lang niemanden gegrüßt, weil ihm ein halber Zettel dazu riet. Holt es seitdem nach.
+= Didn’t greet anyone for a year, because half a note advised him not to. Has been catching up ever since.
+Milo
+= Milo
+Milo Brenner
+= Milo Brenner
+Nachteule Nummer viertausendzwölf
+= Night owl number four thousand and twelve
+Zwölf Jahre alt und um diese Zeit eigentlich im Bett. Hört einen Löffel fallen und sagt, welcher Ton das war.
+= Twelve years old, and really in bed at this hour. Hears a spoon drop and tells you which note it was.
+Marlies
+= Marlies
+Marlies Engel
+= Marlies Engel
+Hat das letzte Wort
+= Has the last word
+Hedda
+= Hedda
+Hedda Seidel
+= Hedda Seidel
+Kommt noch einmal herauf
+= Comes up one more time
+Frau Brenner
+= Mrs. Brenner
+Sonja Brenner
+= Sonja Brenner
+Hat heute Nacht frei
+= Has the night off
+Fatma
+= Fatma
+Papier und Schnitt
+= Paper and cuts
+Can
+= Can
+Nimmt alles auf
+= Records everything
+Merle
+= Merle
+Merle Hartwig
+= Merle Hartwig
+Alte Akten
+= Old files
+Walter
+= Walter
+Walter Linde
+= Walter Linde
+Der Zusteller
+= The delivery man
+Enzo
+= Enzo
+Enzo Rinaldi
+= Enzo Rinaldi
+Macht das Licht
+= Does the lights
+Frank
+= Frank
+Frank Kowalski
+= Frank Kowalski
+Von weit her
+= From far away
+Frau Nothnagel
+= Mrs. Nothnagel
+Adele Nothnagel
+= Adele Nothnagel
+War Landvermesserin
+= Used to be a land surveyor
+Herr Habicht
+= Mr. Habicht
+Quirin Habicht
+= Quirin Habicht
+War Klavierstimmer
+= Used to tune pianos
+Herr Wenk
+= Mr. Wenk
+Balthasar Wenk
+= Balthasar Wenk
+War bei der Rohrpost
+= Used to run the pneumatic post
+Herr Wachsmuth
+= Mr. Wachsmuth
+Detlef Wachsmuth
+= Detlef Wachsmuth
+Nachtpförtner, heute Gast
+= Night porter, a guest tonight
+Hinrich Petersen
+= Hinrich Petersen
+Erster Stock links
+= First floor left
+Herr Kubin
+= Mr. Kubin
+Alfons Kubin
+= Alfons Kubin
+Hausmeister
+= Caretaker
+Frau Sommerfeld
+= Mrs. Sommerfeld
+Adele Sommerfeld
+= Adele Sommerfeld
+Klavierlehrerin
+= Piano teacher
+Frau Doktor Yilmaz
+= Dr. Yilmaz
+Selin Yilmaz
+= Selin Yilmaz
+Ärztin
+= Doctor
+Herr Schneider
+= Mr. Schneider
+Schlossverwalter
+= Castle caretaker
+Eckehard Lüddecke
+= Eckehard Lüddecke
+Der Burgwart
+= The warden
+Swantje
+= Swantje
+Swantje Federsen
+= Swantje Federsen
+Die Schriftführerin
+= The secretary
+Klavier aus Dover
+= Piano from Dover
+am Klavier
+= at the piano
+an der Truhe mit den Decken
+= at the chest of blankets
+an der Vitrine
+= at the display case
+am zweiten Gummibaum
+= by the second rubber plant
+hinter der letzten Reihe
+= behind the last row
+an der Glastür zur Terrasse
+= at the glass door to the terrace
