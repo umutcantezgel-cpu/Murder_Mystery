@@ -56,7 +56,7 @@ Future<Uint8List> portraetPng(LookDef look, {double groesse = 360}) async {
         stops: [0, 0.55, 1],
       ).createShader(r),
   );
-  PortraitPainter(look: look, background: false).paint(c, Size.square(groesse));
+  PortraitPainter(look: look, background: false, fein: false).paint(c, Size.square(groesse));
   final bild = await rec.endRecording().toImage(groesse.round(), groesse.round());
   try {
     final png = await bild.toByteData(format: ui.ImageByteFormat.png);
