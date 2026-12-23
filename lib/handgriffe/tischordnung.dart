@@ -10,6 +10,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../stil/stil.dart';
 import '../ui/haptics.dart';
 import 'aufgabe.dart';
+import 'bild/fundstuecke.dart';
 import 'bild/stift.dart';
 import 'bild/untergrund.dart';
 import 'handgriff.dart';
@@ -18,7 +19,8 @@ import 'tischordnung_spiel.dart';
 
 /// Leute an einen Tisch setzen. Man zieht jeden auf einen Stuhl oder tippt erst
 /// die Person und dann den Stuhl an. Neben jedem Wunsch steht sofort, ob er
-/// erfüllt ist; sind es alle, gehen die Kerzen an.
+/// erfüllt ist; sind es alle, gehen die Kerzen an. Mit `art: beet` sind es
+/// Pflanzen in einem Beet, und zum Schluss scheint die Sonne darauf.
 class Tischordnung extends StatefulWidget {
   const Tischordnung({super.key, required this.szene, required this.onFertig, required this.onZurueck, this.leute, this.vorher, this.onStand});
 
@@ -37,6 +39,7 @@ class Tischordnung extends StatefulWidget {
 
 class _TischordnungState extends AufgabeZustand<Tischordnung> {
   late final TischordnungSpiel _spiel = TischordnungSpiel(widget.szene)..uebernimm(widget.vorher);
+  late final bool _beet = szene.text('art') == 'beet';
   late final List<Sprecher?> _leute = [for (final g in _spiel.gaeste) widget.leute?.call(g)];
   _Tischbild? _bild;
 
@@ -67,7 +70,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
   @override
   bool get beschaeftigt => _hand != null;
   @override
-  String anleitung(L l) => l.handgriff_tisch_hilfe;
+  String anleitung(L l) => _beet ? l.handgriff_beet_hilfe : l.handgriff_tisch_hilfe;
   @override
   void uebernimm() => _spiel.uebernimm(widget.vorher);
 
@@ -89,7 +92,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
   void feiere(VoidCallback danach) {
     _danach = danach;
     Haptics.heavy();
-    Klang.instanz.spiele('streichholz', laut: 0.7);
+    Klang.instanz.spiele(_beet ? 'blatt' : 'streichholz', laut: 0.7);
   }
 
   @override
@@ -98,7 +101,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
     if (i == null) return null;
     _gewaehlt = null;
     _nachZug();
-    return l.handgriff_tisch_tipp(_name(i));
+    return _beet ? l.handgriff_beet_tipp(_name(i)) : l.handgriff_tisch_tipp(_name(i));
   }
 
   String _name(int i) => _leute[i]?.name ?? szene.liste('gaeste')[i].text('name');
@@ -114,7 +117,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
       _gewaehlt = null;
     });
     Haptics.medium();
-    Klang.instanz.spiele(_leute[gast] == null ? 'regung_geschirr' : (stuhl == null ? 'karte' : 'regung_stuhl'), laut: 0.6);
+    Klang.instanz.spiele(_beet ? 'blatt' : _leute[gast] == null ? 'regung_geschirr' : (stuhl == null ? 'karte' : 'regung_stuhl'), laut: 0.6);
     merke();
     _nachZug();
   }
@@ -135,7 +138,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
     if (ende) return;
     if (_gewaehlt case final g?) return _setze(g, s);
     if (_spiel.gastAuf(s) case final i?) return _tippeGast(i);
-    melde(L.of(context).handgriff_tisch_hilfe);
+    melde(anleitung(L.of(context)));
   }
 
   bool _taste(KeyEvent e) {
@@ -191,7 +194,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
     final an = _gewaehlt == i || zieht, marke = _tastatur && (sitz == null ? _marke == warten.indexOf(i) : _marke == warten.length + sitz);
     final r = b.r * (an ? 1.14 : 1), f = MFarben.von(context), name = _name(i), breite = b.r * 2.9, schild = sitz == null || zieht ? b.warteBreite(warten.length) : b.schildBreite;
     final bild = _leute[i] == null
-        ? CustomPaint(size: Size.square(r * 2), painter: const _TellerMaler())
+        ? CustomPaint(size: Size.square(r * 2), painter: fundstuecke.containsKey(_spiel.gaeste[i]) ? _PflanzenMaler(_spiel.gaeste[i], sitz == null ? 0 : _kerzen) : const _TellerMaler())
         : MPortrait(look: _leute[i]!.look, groesse: r * 2, kreis: true, rahmen: false);
     return AnimatedPositioned(
       key: ValueKey('gast-$i'),
@@ -204,7 +207,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
         container: true,
         button: true,
         selected: an,
-        label: sitz == null ? name : L.of(context).handgriff_tisch_platz(name, sitz + 1),
+        label: sitz == null ? name : _beet ? L.of(context).handgriff_beet_platz(name, sitz + 1) : L.of(context).handgriff_tisch_platz(name, sitz + 1),
         excludeSemantics: true,
         onTap: () => _tippeGast(i),
         child: GestureDetector(
@@ -267,7 +270,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
       onZurueck: onZurueck,
       onTipp: ende ? null : tipp,
       onTaste: _taste,
-      meldung: meldung ?? (_spiel.sitz.nonNulls.isEmpty && _gewaehlt == null ? l.handgriff_tisch_hilfe : null),
+      meldung: meldung ?? (_spiel.sitz.nonNulls.isEmpty && _gewaehlt == null ? anleitung(l) : null),
       szene: LayoutBuilder(
         builder: (context, box) {
           final s = box.biggest, polster = MediaQuery.paddingOf(context), scaler = MediaQuery.textScalerOf(context), breit = s.width >= 760 && s.width > s.height;
@@ -310,7 +313,7 @@ class _TischordnungState extends AufgabeZustand<Tischordnung> {
                   child: Semantics(
                     container: true,
                     button: true,
-                    label: l.handgriff_tisch_stuhl(i + 1),
+                    label: _beet ? l.handgriff_beet_stelle(i + 1) : l.handgriff_tisch_stuhl(i + 1),
                     child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => _tippeStuhl(i)),
                   ),
                 ),
@@ -388,7 +391,7 @@ class _Tischbild {
     final mehr = math.max(spiel.oben, spiel.unten), wartend = spiel.gaeste.length;
     // Die Wartenden stehen unten in einer Reihe, notfalls in zweien.
     reihen = frei.width / wartend < 52 ? 2 : 1;
-    r = math.min(math.min(40, frei.height * 0.07), frei.width / (mehr + 1.4) / 2.35);
+    r = math.min(math.min(40, frei.height * (beet ? 0.06 : 0.07)), frei.width / (mehr + 1.4) / 2.35);
     final zeile = r * 2 + _namen;
     ablage = Rect.fromLTRB(frei.left, frei.bottom - zeile * reihen - 4, frei.right, frei.bottom);
     final feld = Rect.fromLTRB(frei.left, frei.top, frei.right, ablage.top - 6), seite = r * 2.3;
@@ -398,9 +401,9 @@ class _Tischbild {
       const u = 6.0;
       c.scale(dichte * u);
       final g = pixel / u;
-      Untergrund(c, g, 57, farbe: const Color(0xFF6A4526)).male('dielen');
+      beet ? Untergrund(c, g, 57, farbe: const Color(0xFF46652E)).male('gras') : Untergrund(c, g, 57, farbe: const Color(0xFF6A4526)).male('dielen');
       c.scale(1 / u);
-      _male(c, Stift(c, 12));
+      beet ? _maleBeet(c) : _male(c, Stift(c, 12));
       c.drawRect(Offset.zero & pixel, Paint()..shader = ui.Gradient.radial(tisch.center, pixel.longestSide * 0.62, const [Color(0x22FFC878), Color(0x33080402), Color(0xD9050302)], const [0, 0.5, 1]));
     });
   }
@@ -408,6 +411,7 @@ class _Tischbild {
   final TischordnungSpiel spiel;
   final Size pixel;
   final Rect frei;
+  late final bool beet = spiel.szene.text('art') == 'beet';
   late final double r;
   late final int reihen;
   late final Rect tisch, ablage;
@@ -435,6 +439,8 @@ class _Tischbild {
       o += spiel.ort(s, tisch, r * 0.95);
     }
     o = o / m.stellen.length.toDouble();
+    // Im Beet liegt ein Schild für beide Reihen auf dem Brett dazwischen.
+    if (beet && (o.dy - tisch.center.dy).abs() < 1) return o;
     if (m.stellen.length == 1 && (o.dy - tisch.center.dy).abs() < 1) return o + Offset(0, r + _namen + 12);
     return o + Offset(0, o.dy < tisch.center.dy ? -r * 1.65 : r + _namen + 12);
   }
@@ -488,6 +494,38 @@ class _Tischbild {
     }
   }
 
+  /// Ein Hochbeet aus Brettern, die Pflanzlöcher am Rand, in der Mitte ein Brett zum Treten.
+  void _maleBeet(Canvas c) {
+    const u = 6.0;
+    var aussen = tisch;
+    for (var i = 0; i < spiel.stuehle; i++) {
+      aussen = aussen.expandToInclude(Rect.fromCenter(center: stuhl(i) + const Offset(0, _namen * 0.4), width: r * 2.5, height: r * 2.4 + _namen * 0.8));
+    }
+    final s = Stift(c, 12), e = aussen.inflate(4);
+    c
+      ..save()
+      ..scale(u);
+    Rect k(Rect x) => Rect.fromLTRB(x.left / u, x.top / u, x.right / u, x.bottom / u);
+    final rahmen = k(e.inflate(9)), erde = k(e);
+    s
+      ..koerper(eckPfad(rahmen.center, rahmen.width, rahmen.height, 0.8), const Color(0xFF7D5A37), h: 1.1)
+      ..koerper(eckPfad(erde.center, erde.width, erde.height, 0.4), const Color(0xFF3A271A), h: 0.1);
+    s.koernung(eckPfad(erde.center, erde.width - 0.6, erde.height - 0.6), 1100, const Color(0xFF6A4C32), const Color(0xFF1C120B), r: 0.2);
+    final brett = k(tisch.deflate(math.min(r * 0.3, 10)));
+    s.koerper(eckPfad(brett.center, brett.width, brett.height * 0.36, 0.3), const Color(0xFF9A7A52), h: 0.5);
+    for (var i = 0; i < 4; i++) {
+      final y = brett.center.dy + brett.height * (-0.12 + i * 0.08);
+      s.strich(Offset(brett.left + 1, y), Offset(brett.right - 1, y + 0.2), const Color(0x44432A14), 0.12);
+    }
+    for (var i = 0; i < spiel.stuehle; i++) {
+      final o = stuhl(i) / u, w = r / u;
+      s
+        ..koerper(s.klecks(o, w * 1.12, w * 1.05, ecken: 13, unruhe: 0.1), const Color(0xFF50372A), h: 0.35, glanz: 0.12)
+        ..koerper(ovalPfad(o, w * 1.6, w * 1.5), const Color(0xFF1E130C), h: 0.05);
+    }
+    c.restore();
+  }
+
   late final kerzen = [for (final x in [-0.26, 0.26]) tisch.center + Offset(tisch.width * x, 0)];
 
   void dispose() => grund.dispose();
@@ -522,6 +560,27 @@ class _TellerMaler extends CustomPainter {
   bool shouldRepaint(_TellerMaler alt) => false;
 }
 
+/// Eine Pflanze auf einem runden Fleck Erde. [wachs] lässt sie zum Schluss größer werden.
+class _PflanzenMaler extends CustomPainter {
+  const _PflanzenMaler(this.was, this.wachs);
+
+  final String was;
+  final double wachs;
+
+  @override
+  void paint(Canvas c, Size g) {
+    final r = g.width / 2, f = fundstuecke[was]!, k = r * 1.62 / math.max(f.breite, f.hoehe) * (1 + 0.24 * Curves.easeOutBack.transform(wachs));
+    c
+      ..translate(r, r)
+      ..drawCircle(Offset.zero, r, Paint()..shader = ui.Gradient.radial(Offset(-r * 0.3, -r * 0.4), r * 1.7, const [Color(0xFFB79A6C), Color(0xFF6E5233)]))
+      ..scale(k);
+    maleFundstueck(c, was, 9);
+  }
+
+  @override
+  bool shouldRepaint(_PflanzenMaler alt) => alt.was != was || alt.wachs != wachs;
+}
+
 class _TischMaler extends CustomPainter {
   _TischMaler(this.b, this.kerzen, this.sucht, this.spiel, this.marke);
 
@@ -541,6 +600,11 @@ class _TischMaler extends CustomPainter {
     }
     if (kerzen == 0) return;
     final t = Curves.easeOut.transform(kerzen);
+    if (b.beet) {
+      final weit = b.tisch.longestSide * (0.5 + 0.35 * t);
+      c.drawCircle(b.tisch.center, weit, Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.radial(b.tisch.center, weit, [Color.fromRGBO(255, 214, 120, 0.4 * t), const Color(0x00FFC860)]));
+      return;
+    }
     for (final k in b.kerzen) {
       c
         ..drawCircle(k, b.tisch.width * 0.42 * t, Paint()..blendMode = BlendMode.plus..shader = ui.Gradient.radial(k, b.tisch.width * 0.42 * t + 1, [Color.fromRGBO(255, 190, 96, 0.42 * t), const Color(0x00FFB050)]))

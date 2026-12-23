@@ -1,0 +1,2162 @@
+{
+ "settingId": "kleingarten",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden; Rechtecke als Bodenkacheln (x, y, b, l).",
+ "raster": {
+  "breite": 31,
+  "hoehe": 39
+ },
+ "rooms": [
+  {
+   "id": "vereinsheim",
+   "name": "Vereinsheim",
+   "anzeigename": "Vereinsheim",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 2,
+    "y": 12,
+    "b": 9,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Pokalschrank",
+    "Schreibtisch am Fenster",
+    "Telefon neben der Kaffeemaschine"
+   ],
+   "beschreibung": "Es riecht nach Kaffee und Bohnerwachs. An der Wand hängt die Satzung. Jemand hat einen neuen Paragrafen darunter geklebt."
+  },
+  {
+   "id": "waschhaus",
+   "name": "Waschhaus",
+   "anzeigename": "Waschhaus",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 12,
+    "y": 12,
+    "b": 4,
+    "l": 5
+   },
+   "boden": "tiles",
+   "features": [
+    "Zwei Waschbecken",
+    "Eine Dusche mit Namensschild",
+    "Kernseife an einer Schnur"
+   ],
+   "beschreibung": "Seit März läuft das Wasser wieder. Die Seife ist neu, die Schnur ist es nicht."
+  },
+  {
+   "id": "schuppen",
+   "name": "Geräteschuppen",
+   "anzeigename": "Geräteschuppen",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 17,
+    "y": 12,
+    "b": 4,
+    "l": 5
+   },
+   "boden": "planks",
+   "features": [
+    "Regal für Zwerge",
+    "Werkzeugschrank",
+    "Kiste mit der Aufschrift „Belege“"
+   ],
+   "beschreibung": "Alles hat seinen Haken, und jeder Haken hat einen Namen. Nur die Haken für die Spaten sind heute leer."
+  },
+  {
+   "id": "torplatz",
+   "name": "Torplatz",
+   "anzeigename": "Torplatz",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 24,
+    "y": 12,
+    "b": 5,
+    "l": 5
+   },
+   "boden": "gravel",
+   "features": [
+    "Eisernes Vereinstor",
+    "Briefkästen",
+    "Ein altes Auto"
+   ],
+   "beschreibung": "Vierzehn Briefkästen in einer Reihe. Am Tor hängt ein Schild: „Samstag Arbeitseinsatz. Sonntag Heinz.“"
+  },
+  {
+   "id": "hauptweg",
+   "name": "Hauptweg",
+   "anzeigename": "Hauptweg",
+   "widthMeters": 27,
+   "rechteck": {
+    "x": 2,
+    "y": 18,
+    "b": 27,
+    "l": 2
+   },
+   "boden": "gravel",
+   "features": [
+    "Schaukasten",
+    "Laternen",
+    "Frisch geharkter Kies"
+   ],
+   "beschreibung": "Der Kies ist geharkt, so gerade wie mit dem Lineal. Zwei Spuren führen quer darüber. Eine davon ist sehr klein."
+  },
+  {
+   "id": "rosengarten",
+   "name": "Rosengarten",
+   "anzeigename": "Rosengarten",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 2,
+    "y": 21,
+    "b": 7,
+    "l": 6
+   },
+   "boden": "grass",
+   "features": [
+    "Rosen mit dicken Knospen",
+    "Ein blühender Birnbaum",
+    "Rosenbank"
+   ],
+   "beschreibung": "Die Rosen haben Knospen, und jede hat einen Namen. Zwischen den Beeten wachsen Erdbeeren in einer schnurgeraden Reihe."
+  },
+  {
+   "id": "festwiese",
+   "name": "Festwiese",
+   "anzeigename": "Festwiese",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 10,
+    "y": 21,
+    "b": 10,
+    "l": 6
+   },
+   "boden": "grass",
+   "features": [
+    "Kasimir auf seinem Sockel",
+    "Tisch mit Suppentöpfen",
+    "Lichterketten"
+   ],
+   "beschreibung": "Das Gras ist zum ersten Mal gemäht. Mittendrin steht ein Zwerg mit roter Mütze und sieht zu."
+  },
+  {
+   "id": "gewaechshaus",
+   "name": "Gewächshaus",
+   "anzeigename": "Gewächshaus",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 21,
+    "y": 21,
+    "b": 8,
+    "l": 6
+   },
+   "boden": "stone",
+   "features": [
+    "Kleine Tomaten",
+    "Pflanztisch",
+    "Halms Korbsessel"
+   ],
+   "beschreibung": "Hier warten alle Tomaten auf die kalte Sophie. Vorher darf keine hinaus, da ist man streng."
+  },
+  {
+   "id": "nebenweg",
+   "name": "Nebenweg",
+   "anzeigename": "Nebenweg",
+   "widthMeters": 27,
+   "rechteck": {
+    "x": 2,
+    "y": 28,
+    "b": 27,
+    "l": 2
+   },
+   "boden": "gravel",
+   "features": [
+    "Laternen",
+    "Niedrige Gartentore",
+    "Walters Klappstuhl"
+   ],
+   "beschreibung": "Aus jedem Garten riecht es anders. Man könnte hier mit geschlossenen Augen gehen und wüsste immer, wo man ist."
+  },
+  {
+   "id": "heckengarten",
+   "name": "Heckengarten",
+   "anzeigename": "Heckengarten",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 2,
+    "y": 31,
+    "b": 5,
+    "l": 6
+   },
+   "boden": "grass",
+   "features": [
+    "Eine Hecke wie mit dem Lineal",
+    "Ein alter gelber Briefkasten",
+    "Gartentisch"
+   ],
+   "beschreibung": "Die Hecke ist überall gleich hoch. In der Mitte ist eine Stelle, die Walter umschneidet. Dort brütet ein Rotkehlchen."
+  },
+  {
+   "id": "kraeutergarten",
+   "name": "Kräutergarten",
+   "anzeigename": "Kräutergarten",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 8,
+    "y": 31,
+    "b": 6,
+    "l": 6
+   },
+   "boden": "grass",
+   "features": [
+    "Kräuterbeete",
+    "Lehmofen",
+    "Regal mit Einmachgläsern"
+   ],
+   "beschreibung": "Minze, Thymian, Koriander. Der Lehmofen ist warm. Er ist eigentlich immer warm."
+  },
+  {
+   "id": "liegewiese",
+   "name": "Liegewiese",
+   "anzeigename": "Liegewiese",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 15,
+    "y": 31,
+    "b": 4,
+    "l": 6
+   },
+   "boden": "grass",
+   "features": [
+    "Ein blaues Becken",
+    "Ein leerer Liegestuhl"
+   ],
+   "beschreibung": "Juttas Garten. Der Liegestuhl steht gerade, das Wasser ist sauber. Jemand gießt hier, und es steht nicht dabei, wer."
+  },
+  {
+   "id": "laube",
+   "name": "Laube",
+   "anzeigename": "Laube",
+   "widthMeters": 3,
+   "rechteck": {
+    "x": 20,
+    "y": 31,
+    "b": 3,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "Schmales Bett",
+    "Kleiderschrank",
+    "Eine dichte Tür"
+   ],
+   "beschreibung": "An der Tür hängt eine Hausnummer: vier. Auf dem Tisch steht ein Kasten mit Angelfliegen, nach Farben sortiert."
+  },
+  {
+   "id": "teichgarten",
+   "name": "Teichgarten",
+   "anzeigename": "Teichgarten",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 24,
+    "y": 31,
+    "b": 5,
+    "l": 6
+   },
+   "boden": "grass",
+   "features": [
+    "Ein neuer Teich",
+    "Bienenkästen",
+    "Hängematte"
+   ],
+   "beschreibung": "Wo im Winter eine Grube war, ist jetzt Wasser. Es ist noch niemand darin. Am Rand steht ein Schild: „Reserviert.“"
+  },
+  {
+   "id": "parzelle13",
+   "name": "Parzelle dreizehn",
+   "anzeigename": "Parzelle dreizehn",
+   "widthMeters": 16,
+   "rechteck": {
+    "x": 13,
+    "y": 2,
+    "b": 16,
+    "l": 9
+   },
+   "boden": "grass",
+   "features": [
+    "Brennnesseln",
+    "Flieder",
+    "Bänkchen"
+   ],
+   "beschreibung": "Links stehen Brennnesseln, so hoch wie du. Rechts auch, aber da sieht man schon Erde. In der Mitte ist ein Bänkchen, und hinten blüht ein Flieder, den niemand gegossen hat."
+  },
+  {
+   "id": "gartenweg13",
+   "name": "Weg am Schuppen vorbei",
+   "anzeigename": "Weg am Schuppen vorbei",
+   "widthMeters": 1,
+   "rechteck": {
+    "x": 22,
+    "y": 12,
+    "b": 1,
+    "l": 5
+   },
+   "boden": "gravel",
+   "features": [
+    "Trittsteine"
+   ],
+   "beschreibung": "Ein Weg, so breit wie ein Mensch mit einem Eimer. Kommt einem hier jemand entgegen, muss einer von beiden sehr freundlich sein."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "heim_tuer",
+   "name": "Tür zum Vereinsheim",
+   "von": "vereinsheim",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     6,
+     17
+    ]
+   ],
+   "art": "breite Holztür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "wasch_tuer",
+   "name": "Tür zum Waschhaus",
+   "von": "waschhaus",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     13,
+     17
+    ]
+   ],
+   "art": "weiße Tür mit Haken",
+   "zustand": "angelehnt",
+   "quietscht": false
+  },
+  {
+   "id": "schuppen_tuer",
+   "name": "Tür zum Geräteschuppen",
+   "von": "schuppen",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     19,
+     17
+    ]
+   ],
+   "art": "Schiebetür aus Blech",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "tor_zugang",
+   "name": "Zugang zum Torplatz",
+   "von": "torplatz",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     26,
+     17
+    ],
+    [
+     27,
+     17
+    ]
+   ],
+   "art": "offene Lücke in der Hecke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "rosen_tor",
+   "name": "Rosentor",
+   "von": "rosengarten",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     4,
+     20
+    ]
+   ],
+   "art": "Bogen mit Kletterrosen",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "rosen_luecke",
+   "name": "Lücke zur Festwiese",
+   "von": "rosengarten",
+   "nach": "festwiese",
+   "kacheln": [
+    [
+     9,
+     23
+    ]
+   ],
+   "art": "schmale Lücke in der Hecke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "wiesen_tor",
+   "name": "Tor zur Festwiese",
+   "von": "festwiese",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     14,
+     20
+    ],
+    [
+     15,
+     20
+    ]
+   ],
+   "art": "offenes Gartentor mit Girlande",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "glastuer_nord",
+   "name": "Vordere Glastür",
+   "von": "gewaechshaus",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     24,
+     20
+    ]
+   ],
+   "art": "Glastür mit Messinggriff",
+   "zustand": "angelehnt",
+   "quietscht": false
+  },
+  {
+   "id": "glastuer_sued",
+   "name": "Hintere Glastür",
+   "von": "gewaechshaus",
+   "nach": "nebenweg",
+   "kacheln": [
+    [
+     24,
+     27
+    ]
+   ],
+   "art": "Glastür mit Haken",
+   "zustand": "angelehnt",
+   "quietscht": false
+  },
+  {
+   "id": "wiesen_tor_sued",
+   "name": "Hinteres Tor der Festwiese",
+   "von": "festwiese",
+   "nach": "nebenweg",
+   "kacheln": [
+    [
+     14,
+     27
+    ],
+    [
+     15,
+     27
+    ]
+   ],
+   "art": "offenes Gartentor",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "hecken_tor",
+   "name": "Walters Gartentor",
+   "von": "heckengarten",
+   "nach": "nebenweg",
+   "kacheln": [
+    [
+     4,
+     30
+    ]
+   ],
+   "art": "grünes Gartentor",
+   "zustand": "angelehnt",
+   "quietscht": false
+  },
+  {
+   "id": "kraeuter_tor",
+   "name": "Hannes’ Gartentor",
+   "von": "kraeutergarten",
+   "nach": "nebenweg",
+   "kacheln": [
+    [
+     10,
+     30
+    ]
+   ],
+   "art": "Holztor mit Kochlöffel als Griff",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "liege_tor",
+   "name": "Juttas Gartentor",
+   "von": "liegewiese",
+   "nach": "nebenweg",
+   "kacheln": [
+    [
+     16,
+     30
+    ]
+   ],
+   "art": "weißes Gartentor",
+   "zustand": "angelehnt",
+   "quietscht": false
+  },
+  {
+   "id": "lauben_tuer",
+   "name": "Laubentür",
+   "von": "laube",
+   "nach": "nebenweg",
+   "kacheln": [
+    [
+     21,
+     30
+    ]
+   ],
+   "art": "Holztür mit dickem Vorhang",
+   "zustand": "angelehnt",
+   "quietscht": true
+  },
+  {
+   "id": "teich_tor",
+   "name": "Tor zum Teichgarten",
+   "von": "teichgarten",
+   "nach": "nebenweg",
+   "kacheln": [
+    [
+     26,
+     30
+    ]
+   ],
+   "art": "niedriges Gartentor",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "lauben_seitentuer",
+   "name": "Seitentür der Laube",
+   "von": "laube",
+   "nach": "teichgarten",
+   "kacheln": [
+    [
+     23,
+     33
+    ]
+   ],
+   "art": "schmale Seitentür",
+   "zustand": "angelehnt",
+   "quietscht": false
+  },
+  {
+   "id": "gartenweg_luecke",
+   "name": "Lücke in der Hecke",
+   "von": "gartenweg13",
+   "nach": "hauptweg",
+   "kacheln": [
+    [
+     22,
+     17
+    ]
+   ],
+   "art": "schmale Lücke in der Hecke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "tor_13",
+   "name": "Gartentor Nummer dreizehn",
+   "von": "parzelle13",
+   "nach": "gartenweg13",
+   "kacheln": [
+    [
+     22,
+     11
+    ]
+   ],
+   "art": "schiefes Gartentor",
+   "zustand": "offen",
+   "quietscht": true
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "pokalschrank",
+   "name": "Pokalschrank",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "ordnerregal",
+   "name": "Regal mit Protokollen",
+   "typ": "bookshelf",
+   "x": 3,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "vereinstheke",
+   "name": "Ausgabe mit Tassen",
+   "typ": "counter",
+   "x": 5,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "kaffeemaschine",
+   "name": "Kaffeemaschine",
+   "typ": "counter",
+   "x": 6,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "vereinsuhr",
+   "name": "Uhr, die vorgeht",
+   "typ": "clock",
+   "x": 8,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "heimlampe",
+   "name": "Lampe im Vereinsheim",
+   "typ": "lamp",
+   "x": 10,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "zaehltisch",
+   "name": "Zähltisch",
+   "typ": "desk",
+   "x": 4,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "schreibtisch_swantje",
+   "name": "Schreibtisch am Fenster",
+   "typ": "desk",
+   "x": 9,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "heimsofa",
+   "name": "Sofa",
+   "typ": "sofa",
+   "x": 2,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "heimpflanze",
+   "name": "Gummibaum",
+   "typ": "plant",
+   "x": 10,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "waschbecken_1",
+   "name": "Waschbecken",
+   "typ": "sink",
+   "x": 12,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "waschbecken_2",
+   "name": "Waschbecken",
+   "typ": "sink",
+   "x": 13,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "dusche",
+   "name": "Dusche mit Namensschild",
+   "typ": "bathtub",
+   "x": 15,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "waschbank",
+   "name": "Holzbank",
+   "typ": "party_bank",
+   "x": 12,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "zwergenregal",
+   "name": "Regal mit eingezogenen Gartenzwergen",
+   "typ": "bookshelf",
+   "x": 17,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "zwergenregal_2",
+   "name": "Regal mit Blumentöpfen",
+   "typ": "bookshelf",
+   "x": 18,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "werkzeugschrank",
+   "name": "Schrank mit Werkzeug",
+   "typ": "cabinet",
+   "x": 19,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "belegkiste",
+   "name": "Kiste mit der Aufschrift „Belege“",
+   "typ": "crate",
+   "x": 20,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "schuppenlampe",
+   "name": "Lampe im Geräteschuppen",
+   "typ": "lamp",
+   "x": 20,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "rasenmaeher",
+   "name": "Rasenmäher unter einer Decke",
+   "typ": "crate",
+   "x": 17,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "vereinstor",
+   "name": "Vereinstor",
+   "typ": "party_tor",
+   "x": 26,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "briefkaesten",
+   "name": "Briefkästen",
+   "typ": "cabinet",
+   "x": 24,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "torlaterne",
+   "name": "Laterne am Tor",
+   "typ": "party_laterne",
+   "x": 28,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "altes_auto",
+   "name": "Altes Auto",
+   "typ": "car",
+   "x": 24,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_haupt_1",
+   "name": "Laterne",
+   "typ": "party_laterne",
+   "x": 2,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "schaukasten",
+   "name": "Schaukasten",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_haupt_2",
+   "name": "Laterne",
+   "typ": "party_laterne",
+   "x": 16,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "wegbank",
+   "name": "Bank am Hauptweg",
+   "typ": "party_bank",
+   "x": 21,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_haupt_3",
+   "name": "Laterne",
+   "typ": "party_laterne",
+   "x": 28,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "rosenbeet_1",
+   "name": "Rosenbeet",
+   "typ": "party_beet",
+   "x": 2,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "rosenbeet_2",
+   "name": "Rosenbeet",
+   "typ": "party_beet",
+   "x": 3,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "rosenbeet_3",
+   "name": "Rosenbeet",
+   "typ": "party_beet",
+   "x": 6,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "rosenbeet_4",
+   "name": "Rosenbeet",
+   "typ": "party_beet",
+   "x": 7,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "rosenlaterne",
+   "name": "Laterne im Rosengarten",
+   "typ": "party_laterne",
+   "x": 8,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "rosenbank",
+   "name": "Rosenbank",
+   "typ": "party_bank",
+   "x": 4,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "rosenreihe",
+   "name": "Hinterste Rosenreihe",
+   "typ": "plant",
+   "x": 2,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "rosenreihe_2",
+   "name": "Hinterste Rosenreihe",
+   "typ": "plant",
+   "x": 2,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "rosenkuebel",
+   "name": "Großer Rosenkübel",
+   "typ": "bush",
+   "x": 8,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "tomatenreihe_1",
+   "name": "Tomaten „Harald“ bis „Horst“",
+   "typ": "plant",
+   "x": 21,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "tomatenreihe_2",
+   "name": "Tomaten „Ilse“ bis „Inge“",
+   "typ": "plant",
+   "x": 22,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "tomatenreihe_3",
+   "name": "Tomaten „Karin“ bis „Kurt“",
+   "typ": "plant",
+   "x": 26,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "tomatenreihe_4",
+   "name": "Tomaten „Lotte“ bis „Ludwig“",
+   "typ": "plant",
+   "x": 27,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "pflanztisch",
+   "name": "Pflanztisch voller Töpfchen",
+   "typ": "desk",
+   "x": 24,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "korbsessel_halm",
+   "name": "Halms Korbsessel",
+   "typ": "armchair",
+   "x": 26,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "glaslampe",
+   "name": "Lampe im Gewächshaus",
+   "typ": "lamp",
+   "x": 28,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "spatenstaender",
+   "name": "Ständer mit Geräten",
+   "typ": "cabinet",
+   "x": 21,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_neben_1",
+   "name": "Laterne",
+   "typ": "party_laterne",
+   "x": 2,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "walters_stuhl",
+   "name": "Walters Klappstuhl",
+   "typ": "chair",
+   "x": 5,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_neben_2",
+   "name": "Laterne",
+   "typ": "party_laterne",
+   "x": 12,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "wegbusch",
+   "name": "Busch",
+   "typ": "bush",
+   "x": 19,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_neben_3",
+   "name": "Laterne",
+   "typ": "party_laterne",
+   "x": 28,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_1",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 2,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_2",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 3,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_3",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 5,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_4",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 6,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_5",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 2,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_6",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 2,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_7",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 6,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_8",
+   "name": "Walters Hecke",
+   "typ": "party_hecke",
+   "x": 6,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "walters_tisch",
+   "name": "Gartentisch",
+   "typ": "table",
+   "x": 4,
+   "y": 35,
+   "blockiert": true
+  },
+  {
+   "id": "alter_briefkasten",
+   "name": "Alter gelber Briefkasten",
+   "typ": "cabinet",
+   "x": 2,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "kraeuterbeet_1",
+   "name": "Minze",
+   "typ": "party_beet",
+   "x": 8,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "kraeuterbeet_2",
+   "name": "Thymian",
+   "typ": "party_beet",
+   "x": 9,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "kraeuterbeet_3",
+   "name": "Koriander",
+   "typ": "party_beet",
+   "x": 11,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "vorratsregal",
+   "name": "Regal mit Einmachgläsern",
+   "typ": "bookshelf",
+   "x": 13,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "lehmofen",
+   "name": "Lehmofen",
+   "typ": "stove",
+   "x": 8,
+   "y": 35,
+   "blockiert": true
+  },
+  {
+   "id": "korbstuhl_hilde",
+   "name": "Korbstuhl",
+   "typ": "armchair",
+   "x": 13,
+   "y": 34,
+   "blockiert": true
+  },
+  {
+   "id": "kraeuterlaterne",
+   "name": "Laterne im Kräutergarten",
+   "typ": "party_laterne",
+   "x": 13,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "liegestuhl",
+   "name": "Liegestuhl",
+   "typ": "sofa",
+   "x": 15,
+   "y": 35,
+   "blockiert": true
+  },
+  {
+   "id": "topfpalme_1",
+   "name": "Topfpalme",
+   "typ": "plant",
+   "x": 15,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "topfpalme_2",
+   "name": "Topfpalme",
+   "typ": "plant",
+   "x": 18,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "liegelampe",
+   "name": "Lampe mit Muscheln",
+   "typ": "party_laterne",
+   "x": 18,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "kleiderschrank",
+   "name": "Rüdigers Kleiderschrank",
+   "typ": "wardrobe",
+   "x": 20,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "laubenbett",
+   "name": "Schmales Bett",
+   "typ": "bed",
+   "x": 20,
+   "y": 35,
+   "blockiert": true
+  },
+  {
+   "id": "laubenplatte",
+   "name": "Rüdigers Kochplatte",
+   "typ": "stove",
+   "x": 22,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "laubenlampe",
+   "name": "Lampe in der Laube",
+   "typ": "lamp",
+   "x": 22,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "haengematte",
+   "name": "Hängematte",
+   "typ": "sofa",
+   "x": 25,
+   "y": 34,
+   "blockiert": true
+  },
+  {
+   "id": "bienenkasten_1",
+   "name": "Bienenkasten",
+   "typ": "crate",
+   "x": 28,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "bienenkasten_2",
+   "name": "Bienenkasten",
+   "typ": "crate",
+   "x": 28,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "bienenkasten_3",
+   "name": "Bienenkasten",
+   "typ": "crate",
+   "x": 28,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "regentonne",
+   "name": "Regentonne",
+   "typ": "barrel",
+   "x": 24,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "kasimir_sockel",
+   "name": "Kasimir auf seinem Sockel",
+   "typ": "statue",
+   "x": 14,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "imbisstisch",
+   "name": "Imbiss von Hannes",
+   "typ": "table",
+   "x": 17,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "imbisstopf",
+   "name": "Kochplatte mit Suppentöpfen",
+   "typ": "party_herd",
+   "x": 18,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "imbissbank",
+   "name": "Bank am Imbiss",
+   "typ": "party_bank",
+   "x": 17,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "lichterkette_1",
+   "name": "Mast mit Lichterkette",
+   "typ": "party_laterne",
+   "x": 10,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "lichterkette_2",
+   "name": "Mast mit Lichterkette",
+   "typ": "party_laterne",
+   "x": 19,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "lichterkette_3",
+   "name": "Mast mit Lichterkette",
+   "typ": "party_laterne",
+   "x": 10,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "lichterkette_4",
+   "name": "Mast mit Lichterkette",
+   "typ": "party_laterne",
+   "x": 19,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "birnbaum",
+   "name": "Blühender Birnbaum",
+   "typ": "tree",
+   "x": 6,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "erdbeerreihe",
+   "name": "Reihe mit Erdbeeren",
+   "typ": "party_beet",
+   "x": 8,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "heimtelefon",
+   "name": "Tisch mit dem Telefon",
+   "typ": "table",
+   "x": 7,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "becken_17_33",
+   "name": "Löschwasserteich",
+   "typ": "puddle",
+   "x": 17,
+   "y": 33,
+   "blockiert": false
+  },
+  {
+   "id": "becken_17_34",
+   "name": "Löschwasserteich",
+   "typ": "puddle",
+   "x": 17,
+   "y": 34,
+   "blockiert": false
+  },
+  {
+   "id": "becken_18_33",
+   "name": "Löschwasserteich",
+   "typ": "puddle",
+   "x": 18,
+   "y": 33,
+   "blockiert": false
+  },
+  {
+   "id": "becken_18_34",
+   "name": "Löschwasserteich",
+   "typ": "puddle",
+   "x": 18,
+   "y": 34,
+   "blockiert": false
+  },
+  {
+   "id": "teich",
+   "name": "Rüdigers neuer Gartenteich",
+   "typ": "crate",
+   "x": 27,
+   "y": 35,
+   "blockiert": true
+  },
+  {
+   "id": "teichschild",
+   "name": "Schild am Teich",
+   "typ": "crate",
+   "x": 25,
+   "y": 36,
+   "blockiert": true
+  },
+  {
+   "id": "flieder",
+   "name": "Flieder",
+   "typ": "bush",
+   "x": 26,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "flieder_2",
+   "name": "Flieder",
+   "typ": "bush",
+   "x": 27,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "baenkchen",
+   "name": "Frisch gestrichenes Bänkchen",
+   "typ": "party_bank",
+   "x": 21,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "kirsche",
+   "name": "Blühender Kirschbaum",
+   "typ": "tree",
+   "x": 19,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "pumpe",
+   "name": "Gusseiserne Pumpe",
+   "typ": "barrel",
+   "x": 28,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "kompost",
+   "name": "Kompostkiste",
+   "typ": "crate",
+   "x": 13,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "beet13_1",
+   "name": "Umgegrabenes Beet",
+   "typ": "party_beet",
+   "x": 24,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "beet13_2",
+   "name": "Umgegrabenes Beet",
+   "typ": "party_beet",
+   "x": 25,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "beet13_3",
+   "name": "Umgegrabenes Beet",
+   "typ": "party_beet",
+   "x": 24,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "beet13_4",
+   "name": "Umgegrabenes Beet",
+   "typ": "party_beet",
+   "x": 25,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_1",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 13,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_2",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 14,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_3",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 15,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_4",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 16,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_5",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 17,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_6",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 13,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_7",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 14,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_8",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 16,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_9",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 13,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_10",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 14,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_11",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 16,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_12",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 13,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_13",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 17,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_14",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 13,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_15",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 14,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_16",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 16,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_17",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 17,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_18",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 13,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_19",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 14,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_20",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 16,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_21",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 13,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_22",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 14,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_23",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 17,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_24",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 14,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_25",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 15,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_26",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 16,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_27",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 22,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_28",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 23,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_29",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 28,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_30",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 28,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "nessel_31",
+   "name": "Brennnesseln",
+   "typ": "bush",
+   "x": 28,
+   "y": 5,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_pokalschrank",
+   "raum": "vereinsheim",
+   "x": 2.5,
+   "y": 13.5,
+   "name": "am Pokalschrank"
+  },
+  {
+   "id": "am_zaehltisch",
+   "raum": "vereinsheim",
+   "x": 4.5,
+   "y": 15.5,
+   "name": "am Zähltisch"
+  },
+  {
+   "id": "am_schreibtisch_swantje",
+   "raum": "vereinsheim",
+   "x": 8.5,
+   "y": 15.5,
+   "name": "am Schreibtisch am Fenster"
+  },
+  {
+   "id": "im_waschhaus",
+   "raum": "waschhaus",
+   "x": 14.5,
+   "y": 14.5,
+   "name": "im Waschhaus"
+  },
+  {
+   "id": "im_schuppen_mitte",
+   "raum": "schuppen",
+   "x": 19.5,
+   "y": 14.5,
+   "name": "in der Mitte des Geräteschuppens"
+  },
+  {
+   "id": "am_zwergenregal",
+   "raum": "schuppen",
+   "x": 17.5,
+   "y": 13.5,
+   "name": "am Zwergenregal"
+  },
+  {
+   "id": "an_der_belegkiste",
+   "raum": "schuppen",
+   "x": 20.5,
+   "y": 13.5,
+   "name": "an der Kiste mit den Belegen"
+  },
+  {
+   "id": "am_vereinstor",
+   "raum": "torplatz",
+   "x": 26.5,
+   "y": 13.5,
+   "name": "am Vereinstor"
+  },
+  {
+   "id": "an_den_briefkaesten",
+   "raum": "torplatz",
+   "x": 24.5,
+   "y": 13.5,
+   "name": "an den Briefkästen"
+  },
+  {
+   "id": "am_schaukasten",
+   "raum": "hauptweg",
+   "x": 9.5,
+   "y": 19.5,
+   "name": "am Schaukasten"
+  },
+  {
+   "id": "auf_der_wegbank",
+   "raum": "hauptweg",
+   "x": 21.5,
+   "y": 19.5,
+   "name": "an der Bank am Hauptweg"
+  },
+  {
+   "id": "vor_dem_gewaechshaus",
+   "raum": "hauptweg",
+   "x": 24.5,
+   "y": 18.5,
+   "name": "vor dem Gewächshaus"
+  },
+  {
+   "id": "auf_der_rosenbank",
+   "raum": "rosengarten",
+   "x": 4.5,
+   "y": 25.5,
+   "name": "an der Rosenbank"
+  },
+  {
+   "id": "an_der_rosenreihe",
+   "raum": "rosengarten",
+   "x": 3.5,
+   "y": 24.5,
+   "name": "an der hintersten Rosenreihe"
+  },
+  {
+   "id": "am_rosenkuebel",
+   "raum": "rosengarten",
+   "x": 7.5,
+   "y": 25.5,
+   "name": "am großen Rosenkübel"
+  },
+  {
+   "id": "am_birnbaum",
+   "raum": "rosengarten",
+   "x": 5.5,
+   "y": 23.5,
+   "name": "unter dem Birnbaum"
+  },
+  {
+   "id": "auf_der_festwiese",
+   "raum": "festwiese",
+   "x": 14.5,
+   "y": 24.5,
+   "name": "auf der Festwiese"
+  },
+  {
+   "id": "am_pflanztisch",
+   "raum": "gewaechshaus",
+   "x": 24.5,
+   "y": 24.5,
+   "name": "am Pflanztisch"
+  },
+  {
+   "id": "bei_halm",
+   "raum": "gewaechshaus",
+   "x": 26.5,
+   "y": 24.5,
+   "name": "bei Halm"
+  },
+  {
+   "id": "am_spatenstaender",
+   "raum": "gewaechshaus",
+   "x": 22.5,
+   "y": 23.5,
+   "name": "am Ständer mit den Geräten"
+  },
+  {
+   "id": "an_walters_stuhl",
+   "raum": "nebenweg",
+   "x": 5.5,
+   "y": 29.5,
+   "name": "an Walters Klappstuhl"
+  },
+  {
+   "id": "im_heckengarten",
+   "raum": "heckengarten",
+   "x": 4.5,
+   "y": 33.5,
+   "name": "im Heckengarten"
+  },
+  {
+   "id": "am_briefkasten",
+   "raum": "heckengarten",
+   "x": 2.5,
+   "y": 35.5,
+   "name": "am alten gelben Briefkasten"
+  },
+  {
+   "id": "am_vorratsregal",
+   "raum": "kraeutergarten",
+   "x": 13.5,
+   "y": 32.5,
+   "name": "am Regal mit den Einmachgläsern"
+  },
+  {
+   "id": "am_lehmofen",
+   "raum": "kraeutergarten",
+   "x": 9.5,
+   "y": 35.5,
+   "name": "am Lehmofen"
+  },
+  {
+   "id": "am_korbstuhl",
+   "raum": "kraeutergarten",
+   "x": 12.5,
+   "y": 34.5,
+   "name": "am Korbstuhl"
+  },
+  {
+   "id": "an_der_plane",
+   "raum": "liegewiese",
+   "x": 16.5,
+   "y": 34.5,
+   "name": "am Löschwasserteich"
+  },
+  {
+   "id": "am_liegestuhl",
+   "raum": "liegewiese",
+   "x": 16.5,
+   "y": 35.5,
+   "name": "am Liegestuhl"
+  },
+  {
+   "id": "am_kleiderschrank",
+   "raum": "laube",
+   "x": 20.5,
+   "y": 32.5,
+   "name": "an Rüdigers Kleiderschrank"
+  },
+  {
+   "id": "an_der_haengematte",
+   "raum": "teichgarten",
+   "x": 25.5,
+   "y": 35.5,
+   "name": "an der Hängematte"
+  },
+  {
+   "id": "an_den_bienenkaesten",
+   "raum": "teichgarten",
+   "x": 27.5,
+   "y": 33.5,
+   "name": "an den Bienenkästen"
+  },
+  {
+   "id": "hinter_dem_imbiss",
+   "raum": "festwiese",
+   "x": 17.5,
+   "y": 22.5,
+   "name": "hinter dem Imbiss"
+  },
+  {
+   "id": "an_der_bank_imbiss",
+   "raum": "festwiese",
+   "x": 16.5,
+   "y": 24.5,
+   "name": "an der Bank vor dem Imbiss"
+  },
+  {
+   "id": "bei_kasimir",
+   "raum": "festwiese",
+   "x": 13.5,
+   "y": 24.5,
+   "name": "bei Kasimir"
+  },
+  {
+   "id": "am_heimtelefon",
+   "raum": "vereinsheim",
+   "x": 7.5,
+   "y": 13.5,
+   "name": "am Telefon"
+  },
+  {
+   "id": "am_heimsofa",
+   "raum": "vereinsheim",
+   "x": 3.5,
+   "y": 15.5,
+   "name": "am Sofa"
+  },
+  {
+   "id": "am_ordnerregal",
+   "raum": "vereinsheim",
+   "x": 3.5,
+   "y": 13.5,
+   "name": "am Ordnerregal"
+  },
+  {
+   "id": "an_den_erdbeeren",
+   "raum": "rosengarten",
+   "x": 8.5,
+   "y": 23.5,
+   "name": "an den Erdbeeren"
+  },
+  {
+   "id": "am_teich",
+   "raum": "teichgarten",
+   "x": 26.5,
+   "y": 36.5,
+   "name": "am Teich"
+  },
+  {
+   "id": "auf_dem_gartenweg",
+   "raum": "gartenweg13",
+   "x": 22.5,
+   "y": 14.5,
+   "name": "auf dem Weg am Schuppen"
+  },
+  {
+   "id": "am_bank_13",
+   "raum": "parzelle13",
+   "x": 21.5,
+   "y": 7.5,
+   "name": "am Bänkchen"
+  },
+  {
+   "id": "am_flieder",
+   "raum": "parzelle13",
+   "x": 25.5,
+   "y": 4.5,
+   "name": "am Flieder"
+  },
+  {
+   "id": "am_beet_13",
+   "raum": "parzelle13",
+   "x": 23.5,
+   "y": 8.5,
+   "name": "am Beet"
+  },
+  {
+   "id": "am_gartentor_13",
+   "raum": "parzelle13",
+   "x": 22.5,
+   "y": 9.5,
+   "name": "am Gartentor"
+  },
+  {
+   "id": "an_den_nesseln",
+   "raum": "parzelle13",
+   "x": 18.5,
+   "y": 7.5,
+   "name": "an den Brennnesseln"
+  },
+  {
+   "id": "in_den_nesseln",
+   "raum": "parzelle13",
+   "x": 15.5,
+   "y": 5.5,
+   "name": "mitten in den Brennnesseln"
+  },
+  {
+   "id": "an_der_pumpe",
+   "raum": "parzelle13",
+   "x": 27.5,
+   "y": 8.5,
+   "name": "an der Pumpe"
+  },
+  {
+   "id": "am_kompost",
+   "raum": "parzelle13",
+   "x": 13.5,
+   "y": 9.5,
+   "name": "am Kompost"
+  },
+  {
+   "id": "unter_der_kirsche",
+   "raum": "parzelle13",
+   "x": 19.5,
+   "y": 4.5,
+   "name": "unter dem Kirschbaum"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_anlage",
+   "art": "elektrisch",
+   "name": "Laternen und Lichterketten in der ganzen Anlage",
+   "raeume": [
+    "vereinsheim",
+    "waschhaus",
+    "schuppen",
+    "torplatz",
+    "hauptweg",
+    "rosengarten",
+    "festwiese",
+    "gewaechshaus",
+    "nebenweg",
+    "heckengarten",
+    "kraeutergarten",
+    "liegewiese",
+    "laube",
+    "teichgarten"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Nachbarschaft der Gärten und Häuser für das Hören: Wer durch eine Tür oder ein Tor verbunden ist, hört einander. Die Hörregeln stehen in wahrnehmung.json.",
+  "nachbarn": [
+   [
+    "festwiese",
+    "hauptweg"
+   ],
+   [
+    "festwiese",
+    "nebenweg"
+   ],
+   [
+    "festwiese",
+    "rosengarten"
+   ],
+   [
+    "gewaechshaus",
+    "hauptweg"
+   ],
+   [
+    "gewaechshaus",
+    "nebenweg"
+   ],
+   [
+    "hauptweg",
+    "rosengarten"
+   ],
+   [
+    "hauptweg",
+    "schuppen"
+   ],
+   [
+    "hauptweg",
+    "torplatz"
+   ],
+   [
+    "hauptweg",
+    "vereinsheim"
+   ],
+   [
+    "hauptweg",
+    "waschhaus"
+   ],
+   [
+    "heckengarten",
+    "nebenweg"
+   ],
+   [
+    "kraeutergarten",
+    "nebenweg"
+   ],
+   [
+    "laube",
+    "nebenweg"
+   ],
+   [
+    "laube",
+    "teichgarten"
+   ],
+   [
+    "liegewiese",
+    "nebenweg"
+   ],
+   [
+    "nebenweg",
+    "teichgarten"
+   ],
+   [
+    "gartenweg13",
+    "hauptweg"
+   ],
+   [
+    "gartenweg13",
+    "parzelle13"
+   ]
+  ],
+  "geschlossen": []
+ }
+}

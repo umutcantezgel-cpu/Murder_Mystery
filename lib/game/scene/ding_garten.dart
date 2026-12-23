@@ -61,6 +61,18 @@ extension _Garten on DingPainter {
         _regentonne(pen);
       case 'dusche':
         _dusche(pen);
+      case 'nesseln':
+        _nesseln(pen, rng);
+      case 'flieder':
+        _flieder(pen, rng);
+      case 'bluetenbaum':
+        _bluetenbaum(pen, rng, weiss: p.x.isEven);
+      case 'gartenpumpe':
+        _gartenpumpe(pen);
+      case 'gartenteich':
+        _gartenteich(pen, rng);
+      case 'schildchen':
+        _schildchen(pen);
       default:
         return false;
     }
@@ -513,6 +525,135 @@ extension _Garten on DingPainter {
     for (final (u, z) in const [(0.3, 0.74), (0.62, 1.1), (0.8, 1.0)]) {
       pen.c.drawCircle(pen.p(u, 0.46, z), 1.7, pen.fill(const Color(0xFFF2CF4A)));
     }
+  }
+
+  /// Brennnesseln, mannshoch: gerade Stängel, gegenständige gezackte Blätter, oben helle Kätzchen.
+  void _nesseln(IsoPen pen, Rng rng) {
+    final stauden = [for (var i = 0; i < 9; i++) (0.12 + (i % 3) * 0.34 + rng.nextDouble() * 0.12, 0.14 + (i ~/ 3) * 0.32 + rng.nextDouble() * 0.12)]
+      ..sort((a, b) => (a.$1 + a.$2).compareTo(b.$1 + b.$2));
+    for (final (u, v) in stauden) {
+      final hoch = 0.72 + rng.nextDouble() * 0.33, f = shade(const Color(0xFF3F6B34), (rng.nextDouble() - 0.5) * 0.22);
+      final fuss = pen.p(u, v, 0), kopf = pen.p(u, v, hoch).translate((rng.nextDouble() - 0.5) * 4, 0);
+      pen.c.drawLine(fuss, kopf, pen.stroke(shade(f, -0.35), 1.4));
+      const paare = 5;
+      for (var i = 0; i < paare; i++) {
+        final t = 0.24 + i / paare * 0.74, o = Offset.lerp(fuss, kopf, t)!, l = 7.6 * (1.12 - t * 0.62), s = i.isEven ? 1.0 : 0.72;
+        for (final r in const [-1.0, 1.0]) {
+          final spitze = o + Offset(r * l * s, l * 0.36 - (i.isOdd ? 1.6 : 0)), m = Offset.lerp(o, spitze, 0.4)!;
+          final blatt = Path()
+            ..moveTo(o.dx, o.dy)
+            ..quadraticBezierTo(m.dx, m.dy - l * 0.36, spitze.dx, spitze.dy)
+            ..quadraticBezierTo(m.dx, m.dy + l * 0.32, o.dx, o.dy)
+            ..close();
+          pen.c.drawPath(blatt, pen.fill(shade(f, (r < 0 ? 0.16 : -0.08) + t * 0.12)));
+          pen.c.drawLine(o, spitze, pen.stroke(withAlpha(shade(f, 0.4), 0.6), 0.5));
+        }
+      }
+      for (var i = 0; i < 4; i++) {
+        pen.c.drawCircle(kopf + Offset((i - 1.5) * 1.5, (i % 2) * 1.6 - 0.6), 1.2, pen.fill(const Color(0xFFA9B873)));
+      }
+    }
+  }
+
+  /// Ein Flieder mit schweren Dolden, die ein wenig nach außen hängen.
+  void _flieder(IsoPen pen, Rng rng) {
+    for (final (u, v) in const [(0.44, 0.5), (0.54, 0.56), (0.5, 0.44)]) {
+      pen.c.drawLine(pen.p(u, v, 0), pen.p(0.5 + (u - 0.5) * 3.4, v, 0.8), pen.stroke(const Color(0xFF5A4634), 2));
+    }
+    const laub = Color(0xFF47743C);
+    final ballen = [(0.5, 0.5, 0.86, 0.38), (0.24, 0.46, 1.04, 0.29), (0.76, 0.5, 1.08, 0.3), (0.46, 0.66, 1.02, 0.29), (0.56, 0.44, 1.36, 0.29)];
+    for (final (u, v, z, r) in ballen) {
+      pen.laub(u, v, z, r, shade(laub, (rng.nextDouble() - 0.5) * 0.14), rng);
+    }
+    for (var i = 0; i < 15; i++) {
+      final a = i * 2.4, r = 0.4 * math.sqrt((i + 1) / 15), o = pen.p(0.5 + math.cos(a) * r, 0.56 + math.sin(a) * r * 0.5, 1.14 - math.sin(a) * 0.32 + rng.nextDouble() * 0.12);
+      final f = Color.lerp(const Color(0xFF8E6BB8), const Color(0xFFC9A6DE), rng.nextDouble())!, neig = math.cos(a) * 1.8;
+      for (var k = 0; k < 13; k++) {
+        final t = k / 12, b = (1 - t) * 2.7;
+        pen.c.drawCircle(o + Offset(neig * t + (rng.nextDouble() - 0.5) * 2 * b, 3.4 - t * 8.2), 1.25, pen.fill(shade(f, (rng.nextDouble() - 0.4) * 0.4)));
+      }
+    }
+  }
+
+  /// Ein Obstbaum in voller Blüte.
+  void _bluetenbaum(IsoPen pen, Rng rng, {required bool weiss}) {
+    const rinde = Color(0xFF54402F);
+    final fuss = pen.p(0.5, 0.5, 0), kopf = pen.p(0.5, 0.5, 1.15), c = pen.c;
+    c.drawPath(
+      Path()..addPolygon([fuss.translate(-4.6, 1.4), fuss.translate(4.6, 1.2), kopf.translate(2, 0), kopf.translate(-2, 0)], true),
+      Paint()..shader = Gradient.linear(fuss.translate(-4, 0), fuss.translate(4, 0), [shade(rinde, 0.24), rinde, shade(rinde, -0.45)], const [0, 0.42, 1]),
+    );
+    for (final s in const [-1.0, 1.0]) {
+      c.drawLine(kopf.translate(0, 8), kopf.translate(s * 10, -8), pen.stroke(shade(rinde, s < 0 ? 0.05 : -0.3), 2));
+    }
+    final bluete = weiss ? const Color(0xFFF3EDE4) : const Color(0xFFEFC4D0);
+    for (final (u, v, z, r) in const [(0.5, 0.5, 1.14, 0.4), (0.26, 0.46, 1.32, 0.32), (0.74, 0.44, 1.36, 0.32), (0.46, 0.68, 1.28, 0.33), (0.6, 0.56, 1.6, 0.31), (0.42, 0.42, 1.72, 0.27), (0.52, 0.5, 1.9, 0.21)]) {
+      pen.laub(u, v, z, r, mix(shade(bluete, -0.12), const Color(0xFF7FA05A), 0.1 + rng.nextDouble() * 0.12), rng);
+      final m = pen.p(u, v, z);
+      for (var i = 0; i < 26; i++) {
+        final a = rng.nextDouble() * 2 * math.pi, k = math.sqrt(rng.nextDouble());
+        final o = m + Offset(math.cos(a) * k * r * 27, math.sin(a) * k * r * 24);
+        c.drawCircle(o, 1.5, pen.fill(shade(bluete, (rng.nextDouble() - 0.35) * 0.18)));
+        if (i.isEven) c.drawCircle(o, 0.5, pen.fill(weiss ? const Color(0xFFD9B34A) : const Color(0xFFB8516E)));
+      }
+    }
+    // Was schon heruntergeweht ist.
+    for (var i = 0; i < 14; i++) {
+      c.drawCircle(pen.p(rng.nextDouble() * 1.4 - 0.2, rng.nextDouble() * 1.4 - 0.2, 0), 1, pen.fill(withAlpha(bluete, 0.8)));
+    }
+  }
+
+  /// Eine Handpumpe mit Schwengel und einem Zinkeimer darunter.
+  void _gartenpumpe(IsoPen pen) {
+    const eisen = Color(0xFF2F5747);
+    pen.box(0.2, 0.2, 0.8, 0.8, 0, 0.07, const Color(0xFF8E8A80));
+    pen.cylinder(0.5, 0.42, 0.1, 0.07, 0.8, eisen, rTop: 0.085);
+    pen.cylinder(0.5, 0.42, 0.13, 0.8, 0.9, shade(eisen, 0.12), rTop: 0.1);
+    pen.cylinder(0.5, 0.42, 0.04, 0.9, 1.04, shade(eisen, -0.15));
+    final gelenk = pen.p(0.5, 0.42, 1.0);
+    pen.c.drawLine(gelenk.translate(-3, -2), pen.p(1.02, 0.3, 0.5), pen.stroke(shade(eisen, -0.3), 3.2));
+    pen.c.drawLine(gelenk.translate(-3, -2.6), pen.p(1.02, 0.3, 0.52), pen.stroke(shade(eisen, 0.35), 1));
+    final aus = pen.p(0.5, 0.52, 0.66);
+    pen.c.drawPath(Path()..moveTo(aus.dx, aus.dy)..quadraticBezierTo(aus.dx - 9, aus.dy + 1, aus.dx - 9, aus.dy + 8), pen.stroke(shade(eisen, 0.08), 4.4));
+    pen.cylinder(0.24, 0.74, 0.13, 0.07, 0.32, _blech, rTop: 0.17, top: const Color(0xFF3D5C68));
+  }
+
+  /// Ein kleiner Gartenteich mit Steinrand und Seerosen, etwas größer als seine Kachel.
+  void _gartenteich(IsoPen pen, Rng rng) {
+    final m = pen.p(0.5, 0.5, 0), c = pen.c;
+    Rect oval(double r) => Rect.fromCenter(center: m, width: r * 74, height: r * 37);
+    c.drawOval(oval(1.36), pen.fill(const Color(0xFF4A5A34)));
+    c.drawOval(oval(1.2), Paint()..shader = Gradient.radial(m.translate(-10, -6), 48, const [Color(0xFF6FA3A8), Color(0xFF3B6C74), Color(0xFF234650)], const [0, 0.5, 1]));
+    for (var i = 0; i < 3; i++) {
+      c.drawArc(oval(0.5 + i * 0.22).translate(-3, 1), 3.5, 1.5, false, pen.stroke(const Color(0x55FFFFFF), 0.9));
+    }
+    for (var i = 0; i < 20; i++) {
+      final a = i / 20 * 2 * math.pi, o = m + Offset(math.cos(a) * 47, math.sin(a) * 23.5), b = 7.5 + rng.nextDouble() * 3;
+      final f = shade(const Color(0xFF9A968B), (rng.nextDouble() - 0.5) * 0.3);
+      c.drawOval(Rect.fromCenter(center: o.translate(0.6, 1.4), width: b, height: b * 0.62), pen.fill(shade(f, -0.45)));
+      c.drawOval(Rect.fromCenter(center: o, width: b, height: b * 0.62), pen.fill(f));
+      c.drawOval(Rect.fromCenter(center: o.translate(-1, -0.8), width: b * 0.5, height: b * 0.26), pen.fill(shade(f, 0.22)));
+    }
+    for (final (dx, dy, g) in const [(16.0, 5.0, 1.0), (22.0, -3.0, 0.8), (-20.0, 6.0, 0.9)]) {
+      c.drawOval(Rect.fromCenter(center: m.translate(dx, dy), width: 11 * g, height: 5.6 * g), pen.fill(const Color(0xFF5E8E48)));
+      c.drawLine(m.translate(dx, dy), m.translate(dx + 5 * g, dy + 1), pen.stroke(const Color(0xFF2F5C5F), 1));
+    }
+    final b = m.translate(17, 2.5);
+    for (var i = 0; i < 6; i++) {
+      c.drawOval(Rect.fromCenter(center: b + Offset(math.cos(i * 1.05) * 2.2, math.sin(i * 1.05) * 1.2), width: 3, height: 2), pen.fill(const Color(0xFFF2D6DF)));
+    }
+    c.drawCircle(b, 1, pen.fill(const Color(0xFFE9B52F)));
+  }
+
+  /// Ein Holzschild an einem Pfahl.
+  void _schildchen(IsoPen pen) {
+    pen.box(0.47, 0.5, 0.53, 0.56, 0, 0.62, pal.darkWood);
+    pen.box(0.2, 0.52, 0.8, 0.57, 0.34, 0.68, const Color(0xFFD9C79A), edge: const Color(0x88604020));
+    pen.onFront(0.571, () {
+      for (final (u, z) in const [(0.68, 0.58), (0.6, 0.5), (0.64, 0.42)]) {
+        pen.c.drawLine(Offset(0.28, z), Offset(u, z), _strich(const Color(0xFF4A3424), 0.022));
+      }
+    });
   }
 
   void _paprika(IsoPen pen, Rng rng) {

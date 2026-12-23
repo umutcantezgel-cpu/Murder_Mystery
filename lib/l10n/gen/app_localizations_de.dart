@@ -9180,6 +9180,68 @@ class LDe extends L {
   }
 
   @override
+  String handgriff_locken_hilfe(String name) {
+    return 'Tippe auf eine Stelle und leg ein Blatt hin. $name schaut nur geradeaus.';
+  }
+
+  @override
+  String handgriff_locken_blind(String name) {
+    return 'Das sieht $name von dort nicht. Tippe das Blatt an, dann nimmst du es wieder.';
+  }
+
+  @override
+  String handgriff_locken_beere(String name) {
+    return 'Eine Erdbeere! $name hat alles andere vergessen. Du trägst ihn zurück.';
+  }
+
+  @override
+  String handgriff_locken_neu(String name) {
+    return '$name sitzt wieder am Anfang und tut, als wäre nichts gewesen.';
+  }
+
+  @override
+  String handgriff_locken_eilt(String name) {
+    return '$name beeilt sich schon.';
+  }
+
+  @override
+  String handgriff_locken_tipp(String name) {
+    return 'Das sieht er. Und Erdbeeren sieht $name von dort keine.';
+  }
+
+  @override
+  String get handgriff_locken_vorn => 'Von vorn';
+
+  @override
+  String handgriff_locken_rest(int n) {
+    return '$n Blätter';
+  }
+
+  @override
+  String handgriff_locken_feld(int reihe, int feld) {
+    return 'Reihe $reihe, Feld $feld: Hier sieht er ein Blatt.';
+  }
+
+  @override
+  String get handgriff_beet_hilfe =>
+      'Zieh jede Pflanze an eine Stelle. Oder tippe erst die Pflanze an, dann die Stelle.';
+
+  @override
+  String handgriff_beet_platz(String name, int nummer) {
+    return '$name, Stelle $nummer';
+  }
+
+  @override
+  String handgriff_beet_stelle(int nummer) {
+    return 'Stelle $nummer im Beet';
+  }
+
+  @override
+  String handgriff_beet_tipp(String name) {
+    return '$name: Das ist die richtige Stelle.';
+  }
+
+  @override
   String get handgriff_tisch_hilfe =>
       'Zieh jeden auf einen Stuhl. Oder tippe erst die Person an, dann den Stuhl.';
 
