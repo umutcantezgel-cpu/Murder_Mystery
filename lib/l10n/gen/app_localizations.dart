@@ -10236,6 +10236,192 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
   String detektei_akte_stand(int abende, int punkte);
+
+  /// Große Geschichte: Knopf vor dem ersten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Geschichte beginnen'**
+  String get geschichte_beginnen;
+
+  /// Große Geschichte: Knopf zum nächsten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get geschichte_weiter;
+
+  /// Große Geschichte: Zeile über dem nächsten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Als Nächstes'**
+  String get geschichte_als_naechstes;
+
+  /// Große Geschichte: Fortschritt
+  ///
+  /// In de, this message translates to:
+  /// **'{fertig} von {alle} Kapiteln gelöst'**
+  String geschichte_fortschritt(int fertig, int alle);
+
+  /// Große Geschichte: Stempel auf einem fertigen Teil
+  ///
+  /// In de, this message translates to:
+  /// **'Gelöst'**
+  String get geschichte_geloest;
+
+  /// Große Geschichte: Teil ist spielbar
+  ///
+  /// In de, this message translates to:
+  /// **'Offen'**
+  String get geschichte_offen;
+
+  /// Große Geschichte: Teil oder Kapitel ist noch nicht dran
+  ///
+  /// In de, this message translates to:
+  /// **'Noch versiegelt'**
+  String get geschichte_versiegelt;
+
+  /// Große Geschichte: zu diesem Teil gibt es noch keine Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Akte liegt noch beim Buchbinder.'**
+  String get geschichte_kommt_noch;
+
+  /// Große Geschichte: Kapitel in der Liste
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}: {titel}'**
+  String geschichte_kapitel(int nr, String titel);
+
+  /// Große Geschichte: versiegeltes Kapitel, ohne Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}'**
+  String geschichte_kapitel_zu(int nr);
+
+  /// Große Geschichte: Spielzeit eines Kapitels
+  ///
+  /// In de, this message translates to:
+  /// **'Etwa {minuten} Minuten.'**
+  String geschichte_minuten(int minuten);
+
+  /// Große Geschichte: Inhalt fehlt oder ist nicht lesbar
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Blatt lässt sich gerade nicht öffnen.'**
+  String get geschichte_fehler;
+
+  /// Name der Sendung von Marcy Ellison
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtradio'**
+  String get geschichte_nachtradio;
+
+  /// Nachtradio: Nummer der Folge
+  ///
+  /// In de, this message translates to:
+  /// **'Folge {nr}'**
+  String geschichte_folge(int nr);
+
+  /// Nachtradio: Kopf der Mitschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschrift der Sendung'**
+  String get geschichte_mitschrift;
+
+  /// Nachtradio: zeigt den nächsten Absatz der Sendung
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter zuhören'**
+  String get geschichte_weiterhoeren;
+
+  /// Nachtradio: Zeile über der Frage, was gefehlt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Marlies fragt'**
+  String get geschichte_marlies_fragt;
+
+  /// Übersicht: Hinweis auf eine neue Folge
+  ///
+  /// In de, this message translates to:
+  /// **'Marcy Ellison erzählt, was bisher geschah.'**
+  String get geschichte_radio_neu;
+
+  /// Übersicht: Frage zur Folge richtig beantwortet
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast bemerkt, was gefehlt hat.'**
+  String get geschichte_luecke_bemerkt;
+
+  /// Frage: Knopf, solange nichts gewählt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle eine Antwort'**
+  String get geschichte_antwort_waehlen;
+
+  /// Frage: Knopf, prüft die gewählte Antwort
+  ///
+  /// In de, this message translates to:
+  /// **'So muss es sein'**
+  String get geschichte_antwort_pruefen;
+
+  /// Frage: Vorlesetext der richtigen Antwort
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig'**
+  String get geschichte_richtig;
+
+  /// Frage: Vorlesetext einer falschen Antwort
+  ///
+  /// In de, this message translates to:
+  /// **'Kann nicht sein'**
+  String get geschichte_falsch;
+
+  /// Nebenfall: ein halbes Blatt, das jemandem fehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Zustellung'**
+  String get geschichte_zustellung;
+
+  /// Übersicht: Überschrift über den Nebenfällen
+  ///
+  /// In de, this message translates to:
+  /// **'Zustellungen'**
+  String get geschichte_zustellungen;
+
+  /// Übersicht: Erklärung der Nebenfälle
+  ///
+  /// In de, this message translates to:
+  /// **'Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.'**
+  String get geschichte_zustellungen_text;
+
+  /// Zustellung: Fragen erscheinen erst nach dem Lesen
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne zuerst alle Fundstücke.'**
+  String get geschichte_erst_lesen;
+
+  /// Zustellung: Zähler über der Frage
+  ///
+  /// In de, this message translates to:
+  /// **'Frage {nr} von {alle}'**
+  String geschichte_schritt(int nr, int alle);
+
+  /// Zustellung: Knopf, das ganze Blatt wird zugestellt
+  ///
+  /// In de, this message translates to:
+  /// **'Walter losschicken'**
+  String get geschichte_zustellen;
+
+  /// Zustellung: Stempel und Zeile, wenn sie erledigt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Zugestellt'**
+  String get geschichte_zugestellt;
+
+  /// Zustellung: Kopf des Antwortbriefs
+  ///
+  /// In de, this message translates to:
+  /// **'Antwort von {name}'**
+  String geschichte_antwort_von(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

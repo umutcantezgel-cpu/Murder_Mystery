@@ -6021,4 +6021,114 @@ class LDe extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get geschichte_beginnen => 'Geschichte beginnen';
+
+  @override
+  String get geschichte_weiter => 'Weiterspielen';
+
+  @override
+  String get geschichte_als_naechstes => 'Als Nächstes';
+
+  @override
+  String geschichte_fortschritt(int fertig, int alle) {
+    return '$fertig von $alle Kapiteln gelöst';
+  }
+
+  @override
+  String get geschichte_geloest => 'Gelöst';
+
+  @override
+  String get geschichte_offen => 'Offen';
+
+  @override
+  String get geschichte_versiegelt => 'Noch versiegelt';
+
+  @override
+  String get geschichte_kommt_noch => 'Diese Akte liegt noch beim Buchbinder.';
+
+  @override
+  String geschichte_kapitel(int nr, String titel) {
+    return 'Kapitel $nr: $titel';
+  }
+
+  @override
+  String geschichte_kapitel_zu(int nr) {
+    return 'Kapitel $nr';
+  }
+
+  @override
+  String geschichte_minuten(int minuten) {
+    return 'Etwa $minuten Minuten.';
+  }
+
+  @override
+  String get geschichte_fehler =>
+      'Dieses Blatt lässt sich gerade nicht öffnen.';
+
+  @override
+  String get geschichte_nachtradio => 'Nachtradio';
+
+  @override
+  String geschichte_folge(int nr) {
+    return 'Folge $nr';
+  }
+
+  @override
+  String get geschichte_mitschrift => 'Mitschrift der Sendung';
+
+  @override
+  String get geschichte_weiterhoeren => 'Weiter zuhören';
+
+  @override
+  String get geschichte_marlies_fragt => 'Marlies fragt';
+
+  @override
+  String get geschichte_radio_neu =>
+      'Marcy Ellison erzählt, was bisher geschah.';
+
+  @override
+  String get geschichte_luecke_bemerkt => 'Du hast bemerkt, was gefehlt hat.';
+
+  @override
+  String get geschichte_antwort_waehlen => 'Wähle eine Antwort';
+
+  @override
+  String get geschichte_antwort_pruefen => 'So muss es sein';
+
+  @override
+  String get geschichte_richtig => 'Richtig';
+
+  @override
+  String get geschichte_falsch => 'Kann nicht sein';
+
+  @override
+  String get geschichte_zustellung => 'Zustellung';
+
+  @override
+  String get geschichte_zustellungen => 'Zustellungen';
+
+  @override
+  String get geschichte_zustellungen_text =>
+      'Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.';
+
+  @override
+  String get geschichte_erst_lesen => 'Öffne zuerst alle Fundstücke.';
+
+  @override
+  String geschichte_schritt(int nr, int alle) {
+    return 'Frage $nr von $alle';
+  }
+
+  @override
+  String get geschichte_zustellen => 'Walter losschicken';
+
+  @override
+  String get geschichte_zugestellt => 'Zugestellt';
+
+  @override
+  String geschichte_antwort_von(String name) {
+    return 'Antwort von $name';
+  }
 }

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
 import '../meta/meta_store.dart';
@@ -63,6 +64,13 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
   late final Future<Radiofolge?> _folge = Radiofolge.laden().then((l) => l.where((f) => f.nr == widget.nr).firstOrNull);
   int _bis = 1;
 
+  @override
+  void initState() {
+    super.initState();
+    // Der Folge zu Akte n fehlt der n-te Ton der Erkennungsmelodie.
+    Kapitelton.nachtradio(widget.nr >= 1 && widget.nr <= 8 ? widget.nr : null);
+  }
+
   void _weiter(Radiofolge f) {
     setState(() => _bis++);
     if (_bis >= f.zeilen.length) context.read<MetaStore>().setzeGeschichte(f.gehoert);
@@ -72,7 +80,10 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final meta = context.watch<MetaStore>();
-    return Scaffold(
+    return KapitelMusik(
+      akte: null,
+      szene: Kapitelszene.nachtradio,
+      child: Scaffold(
       backgroundColor: MFarben.von(context).grund,
       body: FutureBuilder(
         future: _folge,
@@ -128,6 +139,7 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
           );
         },
       ),
+      ),
     );
   }
 
@@ -142,15 +154,70 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
           const EulenZeichen(groesse: 132),
           const SizedBox(height: MMass.s12),
           Text(l.geschichte_nachtradio, style: t.titel, textAlign: TextAlign.center),
+          const SizedBox(height: MMass.s8),
+          _Laempchen(ohne: f.nr),
           const SizedBox(height: MMass.s4),
           Text(l.geschichte_folge(f.nr), style: t.leise, textAlign: TextAlign.center),
           const SizedBox(height: MMass.s12),
           _Pegel(laeuft: laeuft),
           const SizedBox(height: MMass.s12),
-          Semantics(header: true, child: Text(f.titel, style: t.untertitel, textAlign: TextAlign.center)),
+          Semantics(header: true, child: Text(f.titel, style: t.ueberschrift, textAlign: TextAlign.center)),
           const SizedBox(height: MMass.s4),
           Text(f.untertitel, style: t.leise, textAlign: TextAlign.center),
         ],
+      ),
+    );
+  }
+}
+
+/// Acht Lämpchen zur Erkennungsmelodie, eines je Akte. Der Ton, der fehlt, bleibt auch dunkel:
+/// So sieht man die Lücke, wenn man sie nicht hört.
+class _Laempchen extends StatefulWidget {
+  const _Laempchen({required this.ohne});
+
+  final int ohne;
+
+  @override
+  State<_Laempchen> createState() => _LaempchenState();
+}
+
+class _LaempchenState extends State<_Laempchen> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: Duration(milliseconds: nachtradioToene.last + 600));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_c.isDismissed) MediaQuery.disableAnimationsOf(context) ? _c.value = 1 : _c.forward();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    return ExcludeSemantics(
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (i, ms) in nachtradioToene.indexed)
+              Container(
+                width: 12,
+                height: 12,
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: f.akzent.withValues(alpha: 0.6)),
+                  color: i + 1 != widget.ohne && _c.value * _c.duration!.inMilliseconds >= ms ? f.akzentHell : Colors.transparent,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

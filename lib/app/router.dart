@@ -24,6 +24,9 @@ import '../party/ebenen_vorschau.dart';
 import '../party/party_seite.dart';
 import '../party/skript.dart';
 import '../stil/tokens.dart';
+import '../geschichte/geschichte_seite.dart';
+import '../geschichte/nachtradio.dart';
+import '../geschichte/zustellung.dart';
 import '../tagesfall/tagesfall_seite.dart';
 import '../ui/screens/cases_screen.dart';
 import '../ui/screens/collection_screen.dart';
@@ -73,6 +76,12 @@ abstract final class Routes {
 
   /// Fall des Tages; mit `?tag=2027-01-31` ein verpasster Tag.
   static const tagesfall = '/tagesfall';
+
+  /// Die große Geschichte: Übersicht, eine Folge des Nachtradios, eine Zustellung.
+  static const geschichte = '/geschichte';
+  static String geschichteTeil(String id) => '/geschichte?teil=$id';
+  static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
+  static String geschichtePost(String id) => '/geschichte/post/$id';
   static String tagesfallVon(String tag) => '/tagesfall?tag=$tag';
 
   /// Einladungskarte zu einer Akte.
@@ -205,6 +214,21 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
         final id = s.pathParameters['id'] ?? '';
         return _fade(c, s, AktenMusik(akte: id, child: _zurueckNach(Routes.akteVon(id), GastgeberSeite(akteId: id))));
       },
+    ),
+    GoRoute(
+      path: Routes.geschichte,
+      pageBuilder: (c, s) {
+        final teil = s.uri.queryParameters['teil'];
+        return _fade(c, s, _zurueckNach(Routes.detektei, GeschichteSeite(key: ValueKey(teil), teil: teil)));
+      },
+    ),
+    GoRoute(
+      path: '/geschichte/radio/:nr',
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, NachtradioSeite(nr: int.tryParse(s.pathParameters['nr'] ?? '') ?? 0))),
+    ),
+    GoRoute(
+      path: '/geschichte/post/:id',
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, ZustellungSeite(id: s.pathParameters['id'] ?? ''))),
     ),
     GoRoute(
       path: Routes.tagesfall,

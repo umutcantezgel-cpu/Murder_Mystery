@@ -5445,5 +5445,173 @@
         "type": "int"
       }
     }
+  },
+  "geschichte_beginnen": "Geschichte beginnen",
+  "@geschichte_beginnen": {
+    "description": "Große Geschichte: Knopf vor dem ersten Kapitel"
+  },
+  "geschichte_weiter": "Weiterspielen",
+  "@geschichte_weiter": {
+    "description": "Große Geschichte: Knopf zum nächsten Kapitel"
+  },
+  "geschichte_als_naechstes": "Als Nächstes",
+  "@geschichte_als_naechstes": {
+    "description": "Große Geschichte: Zeile über dem nächsten Kapitel"
+  },
+  "geschichte_fortschritt": "{fertig} von {alle} Kapiteln gelöst",
+  "@geschichte_fortschritt": {
+    "description": "Große Geschichte: Fortschritt",
+    "placeholders": {
+      "fertig": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_geloest": "Gelöst",
+  "@geschichte_geloest": {
+    "description": "Große Geschichte: Stempel auf einem fertigen Teil"
+  },
+  "geschichte_offen": "Offen",
+  "@geschichte_offen": {
+    "description": "Große Geschichte: Teil ist spielbar"
+  },
+  "geschichte_versiegelt": "Noch versiegelt",
+  "@geschichte_versiegelt": {
+    "description": "Große Geschichte: Teil oder Kapitel ist noch nicht dran"
+  },
+  "geschichte_kommt_noch": "Diese Akte liegt noch beim Buchbinder.",
+  "@geschichte_kommt_noch": {
+    "description": "Große Geschichte: zu diesem Teil gibt es noch keine Kapitel"
+  },
+  "geschichte_kapitel": "Kapitel {nr}: {titel}",
+  "@geschichte_kapitel": {
+    "description": "Große Geschichte: Kapitel in der Liste",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "geschichte_kapitel_zu": "Kapitel {nr}",
+  "@geschichte_kapitel_zu": {
+    "description": "Große Geschichte: versiegeltes Kapitel, ohne Titel",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_minuten": "Etwa {minuten} Minuten.",
+  "@geschichte_minuten": {
+    "description": "Große Geschichte: Spielzeit eines Kapitels",
+    "placeholders": {
+      "minuten": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_fehler": "Dieses Blatt lässt sich gerade nicht öffnen.",
+  "@geschichte_fehler": {
+    "description": "Große Geschichte: Inhalt fehlt oder ist nicht lesbar"
+  },
+  "geschichte_nachtradio": "Nachtradio",
+  "@geschichte_nachtradio": {
+    "description": "Name der Sendung von Marcy Ellison"
+  },
+  "geschichte_folge": "Folge {nr}",
+  "@geschichte_folge": {
+    "description": "Nachtradio: Nummer der Folge",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_mitschrift": "Mitschrift der Sendung",
+  "@geschichte_mitschrift": {
+    "description": "Nachtradio: Kopf der Mitschrift"
+  },
+  "geschichte_weiterhoeren": "Weiter zuhören",
+  "@geschichte_weiterhoeren": {
+    "description": "Nachtradio: zeigt den nächsten Absatz der Sendung"
+  },
+  "geschichte_marlies_fragt": "Marlies fragt",
+  "@geschichte_marlies_fragt": {
+    "description": "Nachtradio: Zeile über der Frage, was gefehlt hat"
+  },
+  "geschichte_radio_neu": "Marcy Ellison erzählt, was bisher geschah.",
+  "@geschichte_radio_neu": {
+    "description": "Übersicht: Hinweis auf eine neue Folge"
+  },
+  "geschichte_luecke_bemerkt": "Du hast bemerkt, was gefehlt hat.",
+  "@geschichte_luecke_bemerkt": {
+    "description": "Übersicht: Frage zur Folge richtig beantwortet"
+  },
+  "geschichte_antwort_waehlen": "Wähle eine Antwort",
+  "@geschichte_antwort_waehlen": {
+    "description": "Frage: Knopf, solange nichts gewählt ist"
+  },
+  "geschichte_antwort_pruefen": "So muss es sein",
+  "@geschichte_antwort_pruefen": {
+    "description": "Frage: Knopf, prüft die gewählte Antwort"
+  },
+  "geschichte_richtig": "Richtig",
+  "@geschichte_richtig": {
+    "description": "Frage: Vorlesetext der richtigen Antwort"
+  },
+  "geschichte_falsch": "Kann nicht sein",
+  "@geschichte_falsch": {
+    "description": "Frage: Vorlesetext einer falschen Antwort"
+  },
+  "geschichte_zustellung": "Zustellung",
+  "@geschichte_zustellung": {
+    "description": "Nebenfall: ein halbes Blatt, das jemandem fehlt"
+  },
+  "geschichte_zustellungen": "Zustellungen",
+  "@geschichte_zustellungen": {
+    "description": "Übersicht: Überschrift über den Nebenfällen"
+  },
+  "geschichte_zustellungen_text": "Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.",
+  "@geschichte_zustellungen_text": {
+    "description": "Übersicht: Erklärung der Nebenfälle"
+  },
+  "geschichte_erst_lesen": "Öffne zuerst alle Fundstücke.",
+  "@geschichte_erst_lesen": {
+    "description": "Zustellung: Fragen erscheinen erst nach dem Lesen"
+  },
+  "geschichte_schritt": "Frage {nr} von {alle}",
+  "@geschichte_schritt": {
+    "description": "Zustellung: Zähler über der Frage",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "geschichte_zustellen": "Walter losschicken",
+  "@geschichte_zustellen": {
+    "description": "Zustellung: Knopf, das ganze Blatt wird zugestellt"
+  },
+  "geschichte_zugestellt": "Zugestellt",
+  "@geschichte_zugestellt": {
+    "description": "Zustellung: Stempel und Zeile, wenn sie erledigt ist"
+  },
+  "geschichte_antwort_von": "Antwort von {name}",
+  "@geschichte_antwort_von": {
+    "description": "Zustellung: Kopf des Antwortbriefs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -373,6 +373,9 @@ class MetaStore extends ChangeNotifier {
     _put('druckcodes', jsonEncode(_druckCodes));
   }
 
+  /// Sterne und Minuten eines gelösten Kapitels, sonst `null`.
+  ({int sterne, int minuten})? ermittlungFertig(String kapitel) => null;
+
   /// Was in der großen Geschichte neben den Kapiteln geschafft ist: `folge_3` gehört,
   /// `luecke_3` bemerkt, `post_ulk` zugestellt.
   bool geschichteGetan(String was) => _geschichte.contains(was);

@@ -12,6 +12,7 @@ import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/kammer_laden.dart' show hatKammerspiel;
 import '../stil/stil.dart';
+import '../geschichte/geschichte_seite.dart' show GeschichteEingang;
 import '../tagesfall/tagesfall_zettel.dart';
 import 'akte_bausteine.dart';
 import 'akten.dart';
@@ -87,6 +88,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         const OnlineRueckkehr(),
         // Wer noch nie gespielt hat: sofort in den ersten Fall.
         const ErsterFall(),
+        const GeschichteEingang(),
         MKnopf(
           text: l.detektei_neuer_abend,
           icon: Icons.nightlight_round,
