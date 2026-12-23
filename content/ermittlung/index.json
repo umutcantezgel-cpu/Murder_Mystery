@@ -48,6 +48,7 @@
   "nachtexpress_05",
   "nachtexpress_06",
   "nachtexpress_07",
+  "nachtexpress_08",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -586,6 +587,17 @@
     "en": "At half past five half the train is queuing up to confess. Unfortunately, none of them did it. And there is a note missing on the piano."
    },
    "minuten": 60
+  },
+  "nachtexpress_08": {
+   "titel": {
+    "de": "Durchschläge",
+    "en": "Carbon Copies"
+   },
+   "untertitel": {
+    "de": "Der Fall ist gelöst, und Brandt kann nicht schlafen. Alle im Zug mochten dieselbe nette Dame. Und Greta beantwortet jede Frage. Man muss sie nur stellen.",
+    "en": "The case is solved, and Brandt can't sleep. Everyone on the train liked the same nice lady. And Greta answers every question. You only have to ask it."
+   },
+   "minuten": 50
   },
   "abendfrieden_01": {
    "titel": {
@@ -1265,6 +1277,15 @@
   "blatt_nachtexpress_halb": "nachtexpress_07",
   "ne_zacken": "nachtexpress_07",
   "ne_halbe_zeile": "nachtexpress_07",
+  "ne_aufgezogen": "nachtexpress_08",
+  "ne_dame_foto": "nachtexpress_08",
+  "ne_adresse": "nachtexpress_08",
+  "ne_wren_im_zug": "nachtexpress_08",
+  "ne_greta_schachtel": "nachtexpress_08",
+  "blatt_nachtexpress_ganz": "nachtexpress_08",
+  "ne_gute_briefe": "nachtexpress_08",
+  "ne_greta": "nachtexpress_08",
+  "ne_g_l": "nachtexpress_08",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
