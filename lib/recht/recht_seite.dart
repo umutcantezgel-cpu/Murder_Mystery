@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 
 /// Datenschutz, Impressum und Lizenzen in der App. Beide Stores verlangen, dass
@@ -21,7 +22,7 @@ class RechtSeite extends StatefulWidget {
 
 class _RechtSeiteState extends State<RechtSeite> {
   late final Future<List<String>> _texte = Future.wait([
-    for (final name in const ['datenschutz', 'impressum']) rootBundle.loadString('assets/recht/$name.md'),
+    for (final name in const ['datenschutz', 'impressum']) rootBundle.loadString('assets/recht/$name${sprache.value == 'de' ? '' : '.${sprache.value}'}.md'),
   ]);
 
   @override

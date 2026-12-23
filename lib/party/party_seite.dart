@@ -121,9 +121,7 @@ class PartyAblauf extends StatelessWidget {
   final VoidCallback? onEnde;
 
   @override
-  Widget build(BuildContext context) => AbendMusik(sitzung: sitzung, child: _abschnitte(context));
-
-  Widget _abschnitte(BuildContext context) {
+  Widget build(BuildContext context) {
     final s = sitzung;
     return AkteThema(
       akte: s.daten.fall,
