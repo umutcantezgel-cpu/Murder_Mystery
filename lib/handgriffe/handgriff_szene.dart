@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../ermittlung/bausteine.dart' show Sprecher;
 import '../party/daten.dart';
 import 'abdruck.dart';
 import 'befragen.dart';
@@ -29,7 +30,7 @@ export 'handgriff.dart';
 /// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
 /// sich die Seite).
 class HandgriffSzene extends StatelessWidget {
-  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.stand, this.onStand});
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten, this.wer, this.stand, this.onStand});
 
   final Map<String, Object?> szene;
   final ValueChanged<HandgriffErgebnis> onFertig;
@@ -37,6 +38,9 @@ class HandgriffSzene extends StatelessWidget {
 
   /// Die Akte, in deren Räumen die Szene spielt; nur der Tathergang und das Befragen brauchen sie.
   final PartyDaten? daten;
+
+  /// Mit wem man beim Befragen spricht, wenn die Person nicht im Kanon steht.
+  final Sprecher? wer;
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
@@ -53,7 +57,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.tathergang when daten != null => Tathergang(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
-        HandgriffArt.befragen when daten != null => Befragen(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.befragen when daten != null || wer != null => Befragen(szene: szene, daten: daten, wer: wer, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.dietrich => Dietrich(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.reihe => ReiheLegen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.faeden => FadenSpannen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),

@@ -2438,7 +2438,7 @@
   "beschattung_lage_vorn": "He is following you",
   "beschattung_lage_umgedreht": "Do not look back!",
   "beschattung_lage_verliert": "He is losing you",
-  "handgriff_schritte_hilfe": "He starts here: {raum}. Listen, then tap the rooms he walks through.",
+  "handgriff_schritte_hilfe": "The footsteps start here: {raum}. Listen, then tap the rooms they pass through.",
   "@handgriff_schritte_hilfe": {
     "description": "Schritte in der Nacht: Hilfe am Anfang",
     "placeholders": {
