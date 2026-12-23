@@ -244,6 +244,10 @@ class _Leinwand extends StatelessWidget {
     final plakat = math.min((g.width - 2 * rand - (zahl - 1) * 14) / zahl, g.height * 0.17).clamp(104.0, 200.0);
     final streifen = Plakatreihe.hoehe(plakat);
     final titel = math.min(g.width * 0.082, g.height * (g.height < 860 ? 0.12 : 0.145)).clamp(54.0, 170.0);
+    // Text und Knöpfe links, das Bild rechts daneben und unter der Leiste: Helle Schrift auf dem hellen Blatt wäre nicht zu lesen.
+    final textbreite = (g.width * 0.52).clamp(580.0, 860.0);
+    final bildhoehe = math.min(g.height * 0.8, g.height - streifen * 0.62 - MediaQuery.paddingOf(context).top - 74);
+    final bildbreite = math.min(math.min(g.width * 0.66, g.height * 1.2), (g.width * 1.02 - rand - textbreite) / 0.79);
     final film = s.film;
     final leiste = Row(
       children: [
@@ -277,8 +281,8 @@ class _Leinwand extends StatelessWidget {
           Positioned(
             right: -g.width * 0.02,
             bottom: streifen * 0.62,
-            width: math.min(g.width * 0.66, g.height * 1.2),
-            height: g.height * 0.8,
+            width: bildbreite,
+            height: bildhoehe,
             child: IgnorePointer(
               child: _Auftritt(film?.id ?? '', child: Plakatfiguren(akte: film?.id ?? '')),
             ),
@@ -308,20 +312,23 @@ class _Leinwand extends StatelessWidget {
                   child: LayoutBuilder(
                     builder: (context, box) => SingleChildScrollView(
                       padding: EdgeInsets.only(left: rand),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: box.maxHeight, maxWidth: math.min(g.width * 0.52, 860)),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (s.fehler != null) _Fehler(s.fehler!),
-                            if (film != null) ...[
-                              _Auftritt(film.id, frei: true, child: _Titelblock(film, groesse: titel)),
-                              const SizedBox(height: MMass.s20),
-                              const _Rueckkehr(),
-                              ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: box.maxHeight, maxWidth: textbreite),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (s.fehler != null) _Fehler(s.fehler!),
+                              if (film != null) ...[
+                                _Auftritt(film.id, frei: true, child: _Titelblock(film, groesse: titel)),
+                                const SizedBox(height: MMass.s20),
+                                const _Rueckkehr(),
+                                ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
+                              ],
                             ],
-                          ],
+                          ),
                         ),
                       ),
                     ),
