@@ -470,7 +470,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     }
 
     _stand.personen.forEach((p, o) {
-      if (_k.gespraechMit.containsKey(p) && (alles || _stand.gegruesst(p))) weg(o, _sprecher(p)?.name ?? p, () => _person(p));
+      if (_stand.gespraechMit(p) != null && (alles || _stand.gegruesst(p))) weg(o, _sprecher(p)?.name ?? p, () => _person(p));
     });
     for (final s in _stand.stellen) {
       if (_stand.offen(s)) if (_karte.raumVon(s.platz) case final r?) offen.add(r);

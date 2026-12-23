@@ -1,0 +1,1583 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_02",
+ "akte": "gewoelbe",
+ "nr": 2,
+ "titel": "Gleich spukt’s",
+ "untertitel": "Zwei vor zwölf geht das Licht aus. Um zwölf schreit jemand. Dazwischen liegt alles.",
+ "minuten": 45,
+ "start": "an_der_bank",
+ "zeit": "nacht",
+ "ende": [
+  "ereignis:tor_zu"
+ ],
+ "vorspann": [
+  "Fünf nach halb zwölf. Es hat eine ganze Weile gedauert, aber jetzt lacht wieder jemand. Adnan und der Burgwart haben sich die Hand gegeben. Adnan repariert die Tür selbst, und der Zettel mit den dreitausendachthundert Euro ist durchgestrichen.",
+  "Nur der Taler ist noch nicht da. Niemand redet davon. Alle schauen auf die Uhr.",
+  "Der Burgwart steht am Kellerhals und zieht seine Mütze tief. „So“, sagt er sehr laut. „Ich geh jetzt ins Bett.“ Er sagt es, wie jemand, der noch nie im Theater war und trotzdem die Hauptrolle bekommen hat.",
+  "Dann ist er draußen, und das Gewölbe gehört euch."
+ ],
+ "abspann": [
+  "Null Uhr zwölf. Jonas steht oben an der dritten Zinne, dem einzigen Ort mit Netz, und telefoniert mit der Leitstelle. „Beobachten“, sagt eine ruhige Stimme. „Alle fünfzehn Minuten wecken. Und es kommt heute keiner den Burgweg hinauf. Da unten sieht man die Hand vor Augen nicht.“",
+  "Ihr seid also eingeschlossen, zwanzig Freunde und ein alter Bergmann mit einem Beutel Erbsen auf dem Kopf.",
+  "Jemand hat dir eine Kerze in den Kuchen gesteckt. Du pustest sie aus und wünschst dir etwas. Dann holst du dein Notizbuch heraus.",
+  "Marlies wird es verstehen."
+ ],
+ "personen": {
+  "adnan": "am_kamin",
+  "diyar": [
+   3.5,
+   15.5
+  ],
+  "rojda": "an_der_nische",
+  "merle": "am_punschkessel",
+  "jonas": [
+   9.5,
+   16.5
+  ],
+  "selin": "an_der_bank",
+  "annika": "platz_annika",
+  "lejla": "platz_lejla",
+  "paulina": "platz_paulina",
+  "emre": "platz_emre",
+  "tomasz": "an_der_festtafel",
+  "berfin": "an_der_dritten_zinne",
+  "dino": "platz_dino",
+  "kamil": "platz_kamil",
+  "derya": "platz_derya",
+  "amar": "platz_amar",
+  "henrik": "platz_henrik",
+  "elif": [
+   11.5,
+   12.5
+  ],
+  "azad": "an_der_fotowand",
+  "zofia": "platz_zofia"
+ },
+ "fakten": [
+  {
+   "id": "gw_bett",
+   "titel": "„Ich geh jetzt ins Bett“",
+   "text": "So laut hat der Burgwart den ganzen Abend nichts gesagt. Als wollte er, dass es jemand Bestimmtes hört.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_lampe_leer",
+   "titel": "„Meine Lampe ist fast leer“",
+   "text": "Merle hat Adnan um zwanzig vor zwölf nach Batterien gefragt. Elif stand daneben. Am Abend lag Merles Lampe noch im Auto.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_tomasz_licht",
+   "titel": "Kerzenlicht unter der Eisentür",
+   "text": "Tomasz wollte um zehn vor zwölf die Torte holen. Er kam ohne Torte zurück, sehr rot im Gesicht. „Da ist niemand“, sagte er. „Und der will auch nicht gestört werden.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_klo",
+   "titel": "Merle geht hinaus",
+   "text": "Acht vor zwölf: „Ich geh mal aufs Klo“, sagte Merle. Sie nahm ihre große Tasche mit.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_jonas_raus",
+   "titel": "Jonas geht hinaus",
+   "text": "Sieben vor zwölf: „Frische Luft“, sagte Jonas und hielt sein Handy hoch wie eine Fackel. Kurz darauf dröhnte die Box: „Verbindung getrennt.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_geraeusche",
+   "titel": "Was hinter der Eichentür zu hören war",
+   "text": "Knall, Quietschen, ein Klimpern, „Hab ich dich!“, ein dumpfer Schlag, rollende Dosen. Dann Ketten, und darunter noch einmal das Quietschen. Der Schrei kam erst zwei Minuten nach dem Knall.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_name_gefluestert",
+   "titel": "Ein geflüsterter Name",
+   "text": "Nach dem Schlag war es still. Dann flüsterte jemand hinter der Tür ein Wort. Es klang wie „Eckehard“. Hier heißt niemand Eckehard.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_verlaufen",
+   "titel": "„Ich hab mich total verlaufen“",
+   "text": "Kurz vor dem Schrei stand Merle plötzlich drüben am Kamin neben Adnan und rief das durch die Dunkelheit. Sehr laut. So laut hatte an diesem Abend nur der Burgwart gesprochen, als er ins Bett ging.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_rojda_kasten",
+   "titel": "Rojda am offenen Sicherungskasten",
+   "text": "Sie stand mit Handylicht davor. „Ich wollte nur das Licht wieder …“, sagte sie. Die Hauptsicherung ist durchgeschmort.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_staender",
+   "titel": "Der Kerzenständer",
+   "text": "Eisen, schwer wie ein Kind, drei dicke Kerzen, alle kalt. Der Griff ist sauber. Er lag neben der Tonne, auf der er vorher stand.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_wachs",
+   "titel": "Ein Absatz im Wachs",
+   "text": "Neben der Eisentür ist Wachs auf den kalten Stein gespritzt. In einem Fleck steckt der Abdruck eines Absatzes mit Stollen. Die Spitze zeigt zur Tür hinaus, und am Rand ist eine Lücke.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_lampe",
+   "titel": "Eine Stablampe unter dem Regal",
+   "text": "Auf dem Klebeband steht „Hodžić VT, Nummer drei“. Der Schalter steht auf An, aber sie ist aus. Sie gehört Adnan.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_taler_dose",
+   "titel": "Der Taler liegt in der Dose",
+   "text": "Zwischen den Knöpfen und dem Foto. Jemand hat ihn zurückgebracht, pünktlich, im Dunkeln. Genau wie verlangt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_karabiner",
+   "titel": "Der leere Karabiner",
+   "text": "Am Gürtel des Burgwarts hängt sonst der große Schlüsselbund. Der Haken ist offen und leer. Damit sind Burgtor und Torhaus zu, und das einzige Festnetz steht im Torhaus.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_balken_heil",
+   "titel": "Spinnweben am Balken",
+   "text": "Der Balken an der Eichentür sitzt fest, sogar der Staub liegt noch darauf. Durch diese Tür ist heute Nacht niemand gegangen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_reif",
+   "titel": "Der Raureif auf dem Hof",
+   "text": "Seit elf liegt er da, weiß wie Zucker. Darin sind zwei Spuren, einmal hin und einmal zurück. Beide sind breit und schwer. Beide gehören dem Burgwart.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_einer_von_uns",
+   "titel": "Einer von uns",
+   "text": "Das Tor ist zu, der Reif ist unberührt, der Balken sitzt. Niemand kam herein, niemand ging hinaus. Es war jemand von deinen eigenen Freunden.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_zurueckgebracht",
+   "titel": "Kein Dieb",
+   "text": "Wer den Taler im Dunkeln zurückbringt, will ihn nicht behalten. Wer den Taler brachte, stand aber auch im Raum, als der Schlag fiel. Beides ist dieselbe Person.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "kamin2",
+   "ort": [
+    2.5,
+    17.5
+   ],
+   "titel": "Der Kamin",
+   "text": [
+    "Jonas hat Mitternacht am lodernden Kamin versprochen. Adnan hat eine Heißluftpistole versprochen. Dazwischen liegt ein Stapel Holz, so nass wie ein Badeschwamm."
+   ],
+   "wenn": [
+    "!ereignis:qualm"
+   ],
+   "handgriffe": [
+    {
+     "id": "feuer2",
+     "text": "Adnan beim Feuermachen helfen",
+     "zeilen": [
+      "Es brennt! Für vier Sekunden sieht es aus wie auf einer Postkarte. Dann überlegt es sich das nasse Holz anders."
+     ],
+     "raetsel": "r_feuer"
+    }
+   ]
+  },
+  {
+   "id": "nische2",
+   "ort": [
+    13.5,
+    17.5
+   ],
+   "titel": "Die Nische neben der Eichentür",
+   "text": [
+    "Emres kleine Box steht jetzt hier und nicht mehr am Kamin. Sie wackelt ein bisschen. Rojda schiebt sich davor. „Akustik“, sagt sie."
+   ],
+   "wenn": [
+    "!ereignis:knall"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "eiche2",
+   "ort": "vor_eichentuer",
+   "titel": "Die Eichentür",
+   "text": [
+    "Durch das Loch in der Füllung kommt kalte Luft. Dahinter ist es dunkel, dabei hat Tomasz doch gerade erst von Kerzenlicht erzählt."
+   ],
+   "wenn": [
+    "ereignis:qualm",
+    "!ereignis:knall"
+   ],
+   "handgriffe": [
+    {
+     "id": "ohr2",
+     "text": "Das Ohr an das Loch legen",
+     "zeilen": [
+      "Holz, Kälte, ein ganz leises Knacken. Und jemand atmet. Oder du bist es selbst."
+     ],
+     "gibt": [
+      "m_am_loch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dunkel2",
+   "ort": [
+    14.5,
+    19.5
+   ],
+   "titel": "Lauschen",
+   "text": [
+    "Du siehst nichts. Kein Fenster, kein Schalter, keine Hand. Aber du hast zwei Ohren, und die sind gerade sehr wach."
+   ],
+   "wenn": [
+    "ereignis:knall",
+    "!ereignis:schrei"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen2",
+     "text": "Die Geräusche im Kopf ordnen",
+     "zeilen": [
+      "Hinter dir im Gewölbe wird gekichert. Alle halten es für einen Teil des Festes. Du bist der einzige Mensch, der gerade nicht lacht."
+     ],
+     "gibt": [
+      "gw_geraeusche"
+     ],
+     "raetsel": "r_toene2"
+    }
+   ]
+  },
+  {
+   "id": "kasten2",
+   "ort": "am_sicherungskasten",
+   "titel": "Der Sicherungskasten",
+   "text": [
+    "Die graue Tür steht offen. Der große Hebel zeigt nach unten. Die Hauptsicherung ist schwarz und riecht nach verbranntem Toast."
+   ],
+   "gibt": [
+    "gw_rojda_kasten"
+   ],
+   "wenn": [
+    "ereignis:schrei"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "eisen2",
+   "ort": "wachs_an_eisentuer",
+   "titel": "Neben der Eisentür",
+   "text": [
+    "Auf dem Stein glänzen helle Flecken. Du hältst dein Handy tiefer. Es ist Wachs, und es ist schon hart."
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "handgriffe": [
+    {
+     "id": "wachs2",
+     "text": "Den Boden genau absuchen",
+     "zeilen": [
+      "Du legst einen umgedrehten Topf darüber, damit niemand hineintritt. Tomasz sieht den Topf an und nickt, als sei das eine übliche Verwendung."
+     ],
+     "gibt": [
+      "gw_wachs"
+     ],
+     "raetsel": "r_wachs"
+    }
+   ]
+  },
+  {
+   "id": "regal2",
+   "ort": "unter_dem_regal",
+   "titel": "Unter dem Regal",
+   "text": [
+    "Zwischen zwei Dosen Pfirsichen liegt eine schwarze Stablampe. Sie ist noch ein kleines bisschen warm."
+   ],
+   "gibt": [
+    "gw_lampe"
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "dose2",
+   "ort": "an_der_dose",
+   "titel": "Die Kaffeedose",
+   "text": [
+    "Sie steht noch im Regal, als Einzige. Alle anderen sind heruntergerollt. Der Deckel liegt daneben."
+   ],
+   "gibt": [
+    "gw_taler_dose"
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "handgriffe": [
+    {
+     "id": "schuetteln2",
+     "text": "Hineinsehen",
+     "zeilen": [
+      "Silber. Ein Geleucht, zwei Hämmer. Du zählst nach, obwohl man bis eins nicht zählen muss."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "staender2",
+   "ort": "am_kerzenstaender",
+   "titel": "Der Kerzenständer",
+   "text": [
+    "Er liegt da, als hätte er sich hingelegt und wollte jetzt nicht mehr darüber reden."
+   ],
+   "gibt": [
+    "gw_staender"
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "balken2",
+   "ort": [
+    16.5,
+    19.5
+   ],
+   "titel": "Der Balken an der Eichentür",
+   "text": [
+    "Auf der anderen Seite dieser Tür hast du gestanden. Du siehst dein eigenes Auge fast noch im Loch."
+   ],
+   "gibt": [
+    "gw_balken_heil"
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "torte2",
+   "ort": "an_der_torte",
+   "titel": "Die Torte",
+   "text": [
+    "Unversehrt, bis zur letzten Zinne. Tomasz stellt sich davor und lässt ab jetzt niemanden mehr näher heran als einen Meter."
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "hof2",
+   "ort": "im_raureif",
+   "titel": "Der Hof im Mondlicht",
+   "text": [
+    "Alles ist weiß. Es ist so still, dass man die Kälte hört. Über dem Brunnen brennt noch das Geleucht."
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ],
+   "handgriffe": [
+    {
+     "id": "spuren2",
+     "text": "Die Spuren im Reif lesen",
+     "zeilen": [
+      "Du gehst am Rand entlang, damit du nichts zertrittst. Auf halbem Weg fällt dir auf, dass du leise vor dich hin summst. Marlies hat recht. Du kannst es nicht lassen."
+     ],
+     "gibt": [
+      "gw_reif"
+     ],
+     "raetsel": "r_reif"
+    }
+   ]
+  },
+  {
+   "id": "tor2",
+   "ort": [
+    11.5,
+    6.5
+   ],
+   "titel": "Das Burgtor",
+   "text": [
+    "Zu. Du rüttelst daran, und es rüttelt höflich zurück. Von innen geht es auch nur mit dem Schlüssel. Das hat er dir schon am Nachmittag erklärt, sehr stolz."
+   ],
+   "gibt": [
+    "m_tor_zu"
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "haus2",
+   "ort": "vor_torhaus",
+   "titel": "Das Torhaus",
+   "text": [
+    "Durch das Fenster siehst du ein grünes Telefon mit Wählscheibe. Es steht auf einem Häkeldeckchen, drei Meter von dir entfernt und völlig unerreichbar."
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "liegt2",
+   "ort": [
+    20.5,
+    20.5
+   ],
+   "titel": "Der Burgwart",
+   "text": [
+    "Eine Beule wie ein Hühnerei, genau dort, wo sonst die Mütze sitzt. Die Mütze liegt daneben. Sie hat das Schlimmste abgefangen."
+   ],
+   "wenn": [
+    "ereignis:fund",
+    "!m_versorgt"
+   ],
+   "handgriffe": [
+    {
+     "id": "helfen2",
+     "text": "Ruhig bleiben und ansagen",
+     "zeilen": [
+      "Alle tun, was du sagst. Das ist dir an deinem Geburtstag noch nie passiert."
+     ],
+     "raetsel": "r_erbsen"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Nasses Holz ist kein Problem. Nasses Holz ist eine Einstellungssache."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adnan_hand2",
+     "frage": "Alles gut mit dem Burgwart?",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Handschlag. Ich repariere sie, zwei Wochenenden, Kamil gibt mir sein Werkzeug. Und er kocht für uns. Erbsensuppe. Er sagt, er hat immer Erbsen da."
+      }
+     ]
+    },
+    {
+     "id": "adnan_batterie2",
+     "frage": "Was wollte Merle eben von dir?",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Batterien. Ich habe ihr gesagt, meine sind alle in den Lampen. Komisch, sie hat doch gesagt, ihre liegt im Auto."
+      },
+      "Elif blickt von ihrem Punsch auf. „Sie sagte: Meine Lampe ist fast leer. Wörtlich. Ich merke mir so etwas, es ist eine Berufskrankheit.“"
+     ],
+     "gibt": [
+      "gw_lampe_leer"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Später. Jetzt erst Feuer."
+    }
+   ],
+   "wenn": [
+    "!ereignis:knall"
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    "Adnans Gesicht ist schwarz bis zu den Ohren. Nur die Augen sind weiß und sehr groß.",
+    {
+     "wer": "adnan",
+     "text": "Ich dachte, das gehört dazu. Ich habe noch geklatscht. Beim Schrei. Ich habe geklatscht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adnan_merle2",
+     "frage": "Wer war beim Schrei bei dir?",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Diyar. Und Merle. Die kam kurz davor an. „Ich hab mich total verlaufen“, hat sie gerufen. Hast du bestimmt gehört. Das hat man im Tal gehört."
+      }
+     ],
+     "gibt": [
+      "gw_verlaufen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_lampe"
+     ],
+     "zeilen": [
+      "Er nimmt die Lampe, dreht sie und wird unter dem Ruß blass.",
+      {
+       "wer": "adnan",
+       "text": "Das ist meine. Die Drei. Ja. Aber die hatte ich … Die habe ich heute verliehen. Frag mich nicht, wem. Bitte. Nicht jetzt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Ich fasse hier nichts mehr an. Heute geht alles kaputt."
+    }
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "adnan#2"
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Wenn Adnan Feuer macht, habe ich gern ein Tablett in der Hand. Zum Wedeln. Und ein Pflaster. Zum Beruhigen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Erst mal hinsetzen und atmen. Dann zeigst du mir das noch einmal."
+    }
+   ],
+   "wenn": [
+    "!ereignis:knall"
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Puls gut. Pupillen gut. Laune schlecht, das ist das beste Zeichen. Er darf nur nicht allein sein, und wir wecken ihn alle Viertelstunde."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Nicht jetzt. Ich zähle gerade seinen Atem."
+    }
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "diyar#2"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Oh. Hallo. Wusstest du eigentlich, dass um Mitternacht … dass man früher … Nein. Ich weiß es nicht mehr."
+    },
+    "Merle hat noch nie einen Fun Fact vergessen."
+   ],
+   "themen": [
+    {
+     "id": "merle_gut2",
+     "frage": "Geht es dir gut?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Klar! Es ist nur … Hast du schon mal etwas gelesen, das du nicht lesen solltest? Und dann kannst du es nicht mehr nicht gelesen haben?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ständig. Ich bin in einer Detektei."
+      },
+      "Sie lacht, aber nur mit dem Mund. Dann drückt sie ihr Heft an sich."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Schön. Entschuldige. Ich hab gerade nicht hingesehen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:qualm"
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle sitzt auf der untersten Stufe der Treppe. Sie hat die Hände in die Ärmel gezogen.",
+    {
+     "wer": "merle",
+     "text": "Er atmet, oder? Er atmet doch?"
+    },
+    {
+     "wer": "ich",
+     "text": "Er schimpft sogar schon."
+    },
+    "Sie nickt. Und nickt. Und hört eine Weile nicht mehr damit auf."
+   ],
+   "themen": [
+    {
+     "id": "merle_wo2",
+     "frage": "Wo warst du, als das Licht ausging?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Ich wollte aufs Klo, und dann war da kein Schalter, und dann bin ich dem Licht von Jonas nach, bis ganz nach oben. Und dann war es dunkel, und ich habe die Stufen gezählt. Achtundvierzig. Nein, siebenundvierzig."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Ich kann gerade nicht. Entschuldige."
+    }
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "merle#2"
+  },
+  {
+   "person": "jonas",
+   "gruss": [
+    {
+     "wer": "jonas",
+     "text": "Noch zwanzig Minuten! Torte ist startklar, Kamin ist … in Arbeit. Leute, wir liegen fast im Zeitplan!"
+    },
+    "Er sagt es zu seiner Uhr. Sein Handy hat er schon zum dritten Mal in der Hand, und zum dritten Mal steckt er es wieder weg."
+   ],
+   "themen": [
+    {
+     "id": "jonas_leise2",
+     "frage": "Was hat der Burgwart dir eben zugeflüstert?",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Nur … dass das Frühstück um sieben ist. Und dass man beim Frühstück über alles reden kann."
+      },
+      "Er schluckt. „Er hat gesagt, sonst redet er.“"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Nach Mitternacht. Alles nach Mitternacht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:qualm"
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Nicht so nah an die Box! Also. Du darfst natürlich überall stehen. Nur nicht da. Und nicht fragen. Und um vier vor zwölf bist du ganz brav und tust, was ich sage."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Pssst. Geburtstagskinder haben Pause."
+    }
+   ],
+   "wenn": [
+    "!ereignis:qualm"
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    "Rojda hält ihr Handy mit beiden Händen. Der Lichtkegel zittert.",
+    {
+     "wer": "rojda",
+     "text": "Ich wollte nur das Licht wieder … Es sollte ganz anders … Warum kommt ihr so schnell? Ihr solltet doch erst lachen!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "rojda_wer2",
+     "frage": "Wer war noch hier unten?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Niemand! Also. Ich weiß es nicht. Ich habe kein Gesicht gesehen, ehrlich. Frag mich das nachher. Wenn er wieder schimpft."
+      }
+     ],
+     "wenn": [
+      "ereignis:fund"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Ich kann gerade nicht zuhören. Und ich kann sonst immer zuhören."
+    }
+   ],
+   "wenn": [
+    "ereignis:schrei"
+   ],
+   "id": "rojda#2"
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Einspruch gegen dieses Feuer. Es verstößt gegen mindestens vier Vorschriften und einen Naturzustand."
+    }
+   ],
+   "themen": [
+    {
+     "id": "elif_merle2b",
+     "frage": "Merle sah eben so ernst aus.",
+     "zeilen": [
+      {
+       "wer": "elif",
+       "text": "Sie hat Adnan nach Batterien gefragt. „Meine Lampe ist fast leer.“ Ich habe nur gedacht: Welche Lampe? Aber ich bin heute privat hier."
+      }
+     ],
+     "gibt": [
+      "gw_lampe_leer"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Beweisstück abgelehnt. Vorerst."
+    }
+   ],
+   "wenn": [
+    "!ereignis:knall"
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    "Tomasz steht neben der Turmtür und zählt sehr leise rückwärts."
+   ],
+   "themen": [
+    {
+     "id": "tomasz_torte2b",
+     "frage": "Wolltest du nicht die Torte holen?",
+     "zeilen": [
+      {
+       "wer": "tomasz",
+       "text": "Da ist niemand! In der Speisekammer. Gar niemand. Und der will auch nicht gestört werden."
+      },
+      {
+       "wer": "ich",
+       "text": "Der Niemand."
+      },
+      {
+       "wer": "tomasz",
+       "text": "Er hat Kerzen an. Ich hab nichts gesagt. Ich hab dir nichts gesagt! Fünf, vier, drei …"
+      }
+     ],
+     "gibt": [
+      "gw_tomasz_licht"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Nach der Torte. Nach. Der. Torte."
+    }
+   ],
+   "wenn": [
+    "ereignis:qualm",
+    "!ereignis:knall"
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    {
+     "wer": "tomasz",
+     "text": "Ich war hier. Zehn Minuten vorher! Er saß hinter dem Regal und hat Psst gemacht. „Ich bin nicht hier. Geh wieder.“ Und ich bin gegangen. Ich bin einfach gegangen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Ich zähle bis zehn. Dann frag noch mal."
+    }
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "id": "tomasz#2"
+  },
+  {
+   "person": "burgwart",
+   "gruss": [
+    {
+     "wer": "burgwart",
+     "text": "Wer hat mir das Licht ausgeknipst?"
+    },
+    {
+     "wer": "ich",
+     "text": "Das wissen wir noch nicht."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Ich mein nicht das an der Decke."
+    }
+   ],
+   "themen": [
+    {
+     "id": "burgwart_tat2",
+     "frage": "Was ist passiert?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Ich hab im Dunkeln gesessen. Die Kerzen hatte ich ausgepustet, da kam wer die Treppe runter. Dann hat’s in meiner Dose geklimpert. Und da hab ich zugepackt und gebrüllt. Hab ich dich. Zum Spaß."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Und dann war’s dunkel. Dunkler als vorher."
+      }
+     ]
+    },
+    {
+     "id": "burgwart_bett2",
+     "frage": "Du wolltest doch ins Bett gehen.",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Hab ich extra so gesagt. Laut, damit’s auch die Hinteren hören. Wenn einer was zurückbringen will, dann braucht er einen leeren Raum. Ich wollt nur gucken. Nur gucken."
+      }
+     ],
+     "gibt": [
+      "gw_bett"
+     ]
+    },
+    {
+     "id": "burgwart_schrei2",
+     "frage": "Hast du um Mitternacht geschrien?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Geschrien? Ich? Dreiundzwanzig Jahre unter Tage, und nicht ein Mal. Gebrüllt hab ich. Das ist was anderes."
+      }
+     ]
+    },
+    {
+     "id": "burgwart_wen2",
+     "frage": "Weißt du, wer es war?",
+     "zeilen": [
+      "Er sieht auf seine Hand, als läge darin noch etwas. Dann schließt er sie.",
+      {
+       "wer": "burgwart",
+       "text": "Wer einen Namen sagt, der kriegt ihn nicht mehr zurück. Frag mich was anderes."
+      }
+     ]
+    },
+    {
+     "id": "burgwart_bund2",
+     "frage": "Wo sind deine Schlüssel?",
+     "zeilen": [
+      "Er greift an den Gürtel. Er greift noch einmal hin. Zum ersten Mal an diesem Abend sieht er alt aus.",
+      {
+       "wer": "burgwart",
+       "text": "Weg. Der ganze Bund. Dann ist das Tor zu, und das Torhaus auch. Und im Torhaus steht das Telefon."
+      }
+     ],
+     "gibt": [
+      "gw_karabiner"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_taler_dose"
+     ],
+     "zeilen": [
+      "Er nimmt den Taler nicht. Er sieht ihn nur an, und seine Augenbrauen werden ganz weich.",
+      {
+       "wer": "burgwart",
+       "text": "Siehst du. Er ist noch jedes Mal zurückgekommen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Halt’s mal näher. Nein. Doch weiter weg."
+    }
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    {
+     "wer": "annika",
+     "text": "Das Quietschen war orange. Beide Male. Einmal gleich nach dem Knall und einmal, als die Ketten kamen. Dazwischen war es ganz lange dunkelgrau."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Ich habe gerade keine Farbe dafür."
+    }
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    {
+     "wer": "emre",
+     "text": "Vorhang. Bitte. Kann jemand den Vorhang zumachen? Das ist kein schönes Finale."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Pause. Zwanzig Minuten. Nein, dreißig."
+    }
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ]
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    {
+     "wer": "zofia",
+     "text": "Ich stand die ganze Zeit an der Schießscharte. Über den Hof ist niemand gegangen. Kein Mensch, kein Tier, und ich glaube nur an Sachen, die Spuren machen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Das läuft nicht weg. Sieh lieber nach dem Reif, bevor alle darin herumlaufen."
+    }
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Der Reif kam um elf. Ich habe es gerochen. Seitdem ist der Hof ein aufgeschlagenes Buch. Lies es, bevor die Kinder darin malen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Im Wald wäre das längst geklärt."
+    }
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_feuer",
+   "art": "reihe",
+   "titel": "Feuer machen für Anfänger",
+   "text": [
+    "Adnan hat fünf gute Ideen gleichzeitig. Bring sie in eine Reihenfolge, die der Kamin mitmacht."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Die Klappe im Schornstein öffnen",
+    "Die trockensten Scheite nach unten legen",
+    "Kleine Späne in die Mitte stecken",
+    "Die Späne mit einem Streichholz anzünden",
+    "Mit der Heißluft vorsichtig nachhelfen"
+   ]
+  },
+  {
+   "id": "r_toene2",
+   "art": "reihe",
+   "titel": "Zwei Minuten im Dunkeln",
+   "text": [
+    "Was kam zuerst? Ordne die Geräusche, solange du sie noch im Ohr hast."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Der Knall, und alles ist dunkel",
+    "Die Eisentür quietscht zum ersten Mal",
+    "Ein Klimpern, hell, wie Silber auf Blech",
+    "Eine tiefe Stimme ruft: „Hab ich dich!“",
+    "Ein dumpfer Schlag, dann rollen Dosen",
+    "Ketten rasseln, und darunter quietscht es noch einmal"
+   ]
+  },
+  {
+   "id": "r_erbsen",
+   "art": "reihe",
+   "titel": "Erste Hilfe mit Tiefkühlkost",
+   "text": [
+    "Diyar ist Pfleger und plötzlich sehr ruhig. „Sag du an“, bittet er. „Dann machen es alle, und keiner redet durcheinander.“"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "m_versorgt"
+   ],
+   "teile": [
+    "Ihn ansprechen und die Hand auf seine Schulter legen",
+    "Prüfen, ob er ruhig atmet",
+    "Ihn auf die Seite drehen und warm zudecken",
+    "Einen Beutel Erbsen in ein Handtuch wickeln und kühlen",
+    "Jemanden losschicken, der Hilfe ruft"
+   ]
+  },
+  {
+   "id": "r_wachs",
+   "art": "handgriff",
+   "titel": "Wachs auf kaltem Stein",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Wachs auf kaltem Stein",
+    "auftrag": "Leuchte den Boden ab. Was ist hier passiert?",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "kerze",
+      "x": 80,
+      "y": 22,
+      "gross": 1.1,
+      "dreh": 80
+     },
+     {
+      "was": "kiesel",
+      "x": 14,
+      "y": 24,
+      "gross": 0.8
+     }
+    ],
+    "funde": [
+     {
+      "was": "wachs",
+      "x": 30,
+      "y": 36,
+      "gross": 0.9,
+      "sicht": "lampe",
+      "id": "flecken",
+      "name": "Wachsspritzer",
+      "text": "Eine ganze Reihe, wie von einem Pinsel geschleudert. Jemand hat den Kerzenständer geschwungen, als die Kerzen gerade erst aus waren."
+     },
+     {
+      "was": "absatzabdruck",
+      "x": 56,
+      "y": 58,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "absatz",
+      "name": "Der Abdruck eines Absatzes",
+      "text": "Stollenprofil, tief und klar. Das Wachs war noch flüssig, als jemand hineintrat. Auf diesem Stein dauert das nur Sekunden."
+     },
+     {
+      "was": "kratzer",
+      "x": 66,
+      "y": 66,
+      "gross": 0.4,
+      "sicht": "lupe",
+      "id": "luecke",
+      "name": "Eine Lücke im Profil",
+      "text": "Am äußeren Rand fehlt ein Stollen. Das Wachs ist dort ganz glatt."
+     }
+    ],
+    "ende": "Die Spitze zeigt zur Eisentür. Hinaus also. Und das wenige Sekunden nach dem Schlag."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_reif",
+   "art": "auswahl",
+   "titel": "Wer war auf dem Hof?",
+   "text": [
+    "Zwei Spuren im Weiß. Was kannst du sicher sagen?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    0,
+    3
+   ],
+   "optionen": [
+    "Beide Spuren sind gleich breit und haben dieselben schweren Sohlen",
+    "Eine Spur führt vom Turm direkt zum Burgtor",
+    "Neben der zweiten Spur ist jemand auf Zehenspitzen gegangen",
+    "Die zweite Spur kommt aus dem Torhaus zurück und endet an der Hoftür des Turms"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "gw_taler_dose",
+    "gw_geraeusche"
+   ],
+   "zeilen": [
+    "Erst klimperte es, dann rief er, dann kam der Schlag. Zwischen dem Silber und dem Schlag liegen nur ein paar Sekunden."
+   ],
+   "gibt": [
+    "gw_zurueckgebracht"
+   ]
+  },
+  {
+   "aus": [
+    "gw_reif",
+    "gw_balken_heil"
+   ],
+   "zeilen": [
+    "Zwei Türen, ein Hof, ein Tor. Du gehst alles noch einmal durch und hoffst, dass du etwas übersehen hast. Hast du nicht."
+   ],
+   "gibt": [
+    "gw_einer_von_uns"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_kamin2",
+   "text": "Vertreib dir die Zeit bis Mitternacht.",
+   "hilfen": [
+    "Adnan kniet am Kamin und braucht Hilfe mit dem nassen Holz.",
+    "Frag Adnan oder Elif, was Merle gerade wollte."
+   ],
+   "fertig": [
+    "raetsel:r_feuer",
+    "gw_lampe_leer"
+   ]
+  },
+  {
+   "id": "z_tuer2",
+   "text": "Tu, was Rojda sagt. Du bist heute ganz brav.",
+   "hilfen": [
+    "Geh zur Eichentür, rechts hinten im Gewölbe.",
+    "Leg das Ohr an das Loch."
+   ],
+   "wenn": [
+    "ereignis:qualm"
+   ],
+   "fertig": [
+    "m_am_loch"
+   ]
+  },
+  {
+   "id": "z_lauschen2",
+   "text": "Bleib stehen und hör genau hin.",
+   "hilfen": [
+    "Du kannst jetzt nur lauschen. Ordne, was du gehört hast."
+   ],
+   "wenn": [
+    "ereignis:knall"
+   ],
+   "fertig": [
+    "gw_geraeusche"
+   ]
+  },
+  {
+   "id": "z_hin2",
+   "text": "Durch die Turmtür, schnell!",
+   "hilfen": [
+    "Die Eichentür ist verkeilt. Der einzige Weg führt am Sicherungskasten vorbei."
+   ],
+   "wenn": [
+    "ereignis:schrei"
+   ],
+   "fertig": [
+    "gw_rojda_kasten"
+   ]
+  },
+  {
+   "id": "z_hilfe2",
+   "text": "Hilf dem Burgwart.",
+   "hilfen": [
+    "Er liegt in der Speisekammer zwischen Kartoffeln und Konserven. Diyar ist schon da."
+   ],
+   "wenn": [
+    "ereignis:fund"
+   ],
+   "fertig": [
+    "m_versorgt"
+   ]
+  },
+  {
+   "id": "z_kammer2",
+   "text": "Sieh dich in der Speisekammer um, solange alles noch so liegt.",
+   "hilfen": [
+    "Neben der Eisentür glänzt etwas auf dem Boden. Unter dem Regal liegt etwas Schwarzes.",
+    "Sieh in die Kaffeedose, prüf den Kerzenständer und den Balken an der Eichentür.",
+    "Frag den Burgwart nach seinen Schlüsseln."
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ],
+   "fertig": [
+    "gw_wachs",
+    "gw_lampe",
+    "gw_taler_dose",
+    "gw_staender",
+    "gw_balken_heil",
+    "gw_karabiner"
+   ]
+  },
+  {
+   "id": "z_hof2",
+   "text": "Prüf, ob jemand die Burg verlassen hat.",
+   "hilfen": [
+    "Geh durch den Turm nach oben auf den Hof. Sieh dir das Tor und den Reif an."
+   ],
+   "wenn": [
+    "ereignis:wach"
+   ],
+   "fertig": [
+    "gw_reif",
+    "m_tor_zu"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Abgeschlossen. Der Schlüssel hängt am Bund. Und der Bund ist nicht mehr da, wo er hingehört."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Der Schlüssel dafür ist so groß wie ein Löffel, und er ist verschwunden."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "qualm",
+   "zeilen": [
+    "Erst kommt ein dünner grauer Faden aus dem Kamin. Dann kommt der Rest. In einer Minute ist das halbe Gewölbe voller Qualm, und Diyar wedelt mit dem Tablett, als wollte er abheben.",
+    {
+     "wer": "adnan",
+     "text": "Alles unter Kontrolle! Alles … hust … locker!"
+    },
+    "Er springt auf und reißt die Turmtür auf und die Läden. Eiskalte Luft fällt herein. Er sieht jetzt aus wie ein Schornsteinfeger am ersten Arbeitstag.",
+    {
+     "wer": "merle",
+     "text": "Ich geh mal aufs Klo."
+    },
+    "Sie nimmt ihre große Tasche mit. Azads Kamera blitzt. Eine Minute später geht auch Jonas.",
+    {
+     "wer": "jonas",
+     "text": "Frische Luft! Bin gleich zurück! Drei Minuten, höchstens vier!"
+    },
+    "Er hält sein Handy in die Höhe wie eine Fackel und verschwindet auf der Treppe. Kurz darauf sagt die Box mit Grabesstimme: „Verbindung getrennt.“ Alle erschrecken. Dann lachen alle. Rojda lacht nicht. Rojda nickt dir zu.",
+    {
+     "wer": "rojda",
+     "text": "So, Geburtstag. Geh zur Speisekammertür. Gleich spukt’s."
+    },
+    "Dann nimmt sie ihr Handy und geht allein durch die Turmtür. Tomasz kommt ihr entgegen, ohne Torte."
+   ],
+   "wenn": [
+    "raetsel:r_feuer",
+    "gw_lampe_leer"
+   ],
+   "gibt": [
+    "gw_klo",
+    "gw_jonas_raus",
+    "gw_bett"
+   ],
+   "titel": "Zwölf vor zwölf",
+   "personen": {
+    "merle": "an_der_toilette",
+    "jonas": "an_der_dritten_zinne",
+    "rojda": "am_sicherungskasten",
+    "tomasz": [
+     13.5,
+     16.5
+    ],
+    "annika": [
+     14.5,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "knall",
+   "zeilen": [
+    "Aus der Nische neben dir heult Wind. Du grinst. Emre kann das wirklich gut.",
+    "Dann knallt es. Nicht aus der Nische. Von unten, von überall. Der Kessel hört auf zu blubbern, die Lichterkette geht aus, das Gewölbe ist schwarz.",
+    "Hinter der Eichentür quietscht etwas. Dann klimpert es, hell, wie Silber auf Blech.",
+    "Und dann ruft jemand, tief und laut: „Hab ich dich!“",
+    "Ein Schlag. Etwas Schweres fällt. Dosen rollen und rollen und wollen gar nicht mehr aufhören."
+   ],
+   "wenn": [
+    "m_am_loch"
+   ],
+   "titel": "Zwei vor zwölf",
+   "zu": "vor_eichentuer",
+   "wahl": {
+    "frage": "Dein Mund ist schon offen. Was tust du?",
+    "optionen": [
+     {
+      "id": "still",
+      "text": "Den Atem anhalten und lauschen.",
+      "zeilen": [
+       "Es ist still. Dann flüstert jemand, ganz nah hinter dem Holz. Ein einziges Wort. „Eckehard?“ Es klingt, als hätte es jemand mit beiden Händen festhalten wollen.",
+       "Dann rasseln in der Nische die Ketten, und du hörst nichts mehr als Blech."
+      ],
+      "gibt": [
+       "gw_name_gefluestert"
+      ]
+     },
+     {
+      "id": "rufen",
+      "text": "Laut rufen: „Ist da jemand?“",
+      "zeilen": [
+       "Auf der anderen Seite hört etwas auf. Ein Atem vielleicht. Dann schlurft etwas über den Stein, schnell und schief, und in der Nische rasseln Ketten.",
+       "Niemand antwortet dir. Hinter dir ruft Emre: „Bravo!“"
+      ],
+      "gibt": [
+       "m_gerufen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "schrei",
+   "zeilen": [
+    {
+     "wer": "merle",
+     "text": "Adnan? Ich bin’s, Merle! Ich hab mich total verlaufen!"
+    },
+    "Das kommt von drüben, vom Kamin. Du drehst den Kopf. In diesem Moment schreit es.",
+    "Es schreit lang und hoch und direkt neben deinem Ohr. Alle im Gewölbe kreischen mit. Jemand klatscht. Emre sagt: „Und Vorhang.“",
+    "Du klatschst nicht. Du hämmerst gegen die Tür. „Aufmachen! Da drin liegt jemand!“ Der Balken gibt keinen Millimeter nach.",
+    "Ein Handylicht geht an. Dahinter ist Adnan, schwarz wie der Kamin. Er sieht dein Gesicht und fragt nichts mehr.",
+    {
+     "wer": "adnan",
+     "text": "Der Turm. Außenrum. Komm!"
+    }
+   ],
+   "wenn": [
+    "gw_geraeusche"
+   ],
+   "gibt": [
+    "gw_verlaufen"
+   ],
+   "titel": "Mitternacht",
+   "zu": [
+    14.5,
+    15.5
+   ],
+   "personen": {
+    "adnan": [
+     14.5,
+     14.5
+    ],
+    "merle": [
+     14.5,
+     16.5
+    ],
+    "rojda": "am_sicherungskasten"
+   }
+  },
+  {
+   "id": "fund",
+   "zeilen": [
+    "Die Eisentür quietscht wie eine Katze im Keller. Adnan leuchtet hinein.",
+    "Zuerst siehst du nur Dosen. Pfirsiche, Bohnen, Linsen. Dann einen Stiefel. Dann den Rest vom Burgwart. Er liegt halb im Regal, die Brille auf der Stirn, und sieht aus, als hätte er sich in seinem eigenen Vorrat schlafen gelegt.",
+    "Hinter dir macht jemand ein Geräusch, für das es keinen Buchstaben gibt.",
+    {
+     "wer": "diyar",
+     "text": "Lasst mich durch. Alle anderen bleiben draußen. Du nicht. Du sagst an."
+    }
+   ],
+   "wenn": [
+    "gw_rojda_kasten"
+   ],
+   "titel": "Zwischen Kartoffeln und Konserven",
+   "zu": "wachs_an_eisentuer",
+   "personen": {
+    "burgwart": [
+     20.5,
+     19.5
+    ],
+    "diyar": [
+     19.5,
+     20.5
+    ],
+    "adnan": [
+     18.5,
+     17.5
+    ],
+    "merle": [
+     19.5,
+     12.5
+    ],
+    "rojda": [
+     20.5,
+     14.5
+    ],
+    "tomasz": "an_der_torte",
+    "jonas": "am_brunnen",
+    "annika": [
+     18.5,
+     14.5
+    ]
+   }
+  },
+  {
+   "id": "wach",
+   "zeilen": [
+    "Der Burgwart setzt sich auf, gegen Diyars Rat, gegen Adnans Rat und gegen den Rat des Regals.",
+    {
+     "wer": "burgwart",
+     "text": "Einundzwanzig Leute in meiner Speisekammer. Und keiner räumt auf."
+    },
+    "Du zählst nach. Es sind acht. Diyar hält drei Finger hoch, und der Burgwart sagt: „Zu viele.“ Diyar beschließt, das gelten zu lassen.",
+    "Dann sieht er dich an, eine ganze Weile, über den Beutel Erbsen hinweg.",
+    {
+     "wer": "burgwart",
+     "text": "Du bist doch vom Fach, Geburtstag. Oder?"
+    }
+   ],
+   "wenn": [
+    "m_versorgt"
+   ],
+   "titel": "Er schimpft",
+   "personen": {
+    "burgwart": [
+     19.5,
+     18.5
+    ],
+    "zofia": "an_der_hoftuer",
+    "henrik": [
+     12.5,
+     8.5
+    ],
+    "jonas": "am_burgtor"
+   }
+  },
+  {
+   "id": "tor_zu",
+   "zeilen": [
+    "Adnan und Jonas kommen vom Tor zurück. Sie haben daran gezogen, gedrückt und ihm gut zugeredet.",
+    {
+     "wer": "jonas",
+     "text": "Zu. Das Torhaus auch. Ich gehe nach oben und rufe an. Ich weiß … Ich habe gehört, da oben hat man Netz."
+    },
+    "Unten sitzen alle um den Kamin. Niemand redet. Jemand hat Kerzen verteilt, und in jedem Gesicht flackert dieselbe Frage.",
+    "Paulina spricht sie schließlich aus. „Es war einer von uns. Oder?“"
+   ],
+   "wenn": [
+    "gw_wachs",
+    "gw_lampe",
+    "gw_taler_dose",
+    "gw_staender",
+    "gw_balken_heil",
+    "gw_karabiner",
+    "gw_reif",
+    "m_tor_zu",
+    "gw_einer_von_uns"
+   ],
+   "gibt": [
+    "m_ende2"
+   ],
+   "titel": "Keiner rein, keiner raus"
+  }
+ ]
+}

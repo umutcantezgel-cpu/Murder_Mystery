@@ -137,13 +137,17 @@ class ErmittlungsStand extends ChangeNotifier {
 
   // --- Gespräche ---------------------------------------------------------------
 
-  List<Thema> themen(String person) => [for (final t in kapitel.gespraechMit[person]?.themen ?? const <Thema>[]) if (_gilt(t.wenn)) t];
+  /// Das Gespräch, das gerade mit der Person möglich ist: Von mehreren gilt das
+  /// letzte, dessen Bedingung erfüllt ist.
+  Gespraech? gespraechMit(String person) => kapitel.gespraecheMit[person]?.where((g) => _gilt(g.wenn)).lastOrNull;
+
+  List<Thema> themen(String person) => [for (final t in gespraechMit(person)?.themen ?? const <Thema>[]) if (_gilt(t.wenn)) t];
 
   bool gefragt(Thema t) => weiss('thema:${t.id}');
 
-  bool gegruesst(String person) => weiss('gruss:$person');
+  bool gegruesst(String person) => weiss('gruss:${gespraechMit(person)?.id ?? person}');
 
-  Ertrag gruesse(String person) => _gib(const [], kapitel.gespraechMit[person]?.gruss ?? const [], dazu: 'gruss:$person');
+  Ertrag gruesse(String person) => _gib(const [], gespraechMit(person)?.gruss ?? const [], dazu: 'gruss:${gespraechMit(person)?.id ?? person}');
 
   /// Hat die Person noch etwas Neues zu sagen, ohne dass man ihr etwas zeigt?
   bool hatNeues(String person) => themen(person).any((t) => !gefragt(t)) || verhoerMit(person) != null;
@@ -152,7 +156,7 @@ class ErmittlungsStand extends ChangeNotifier {
 
   /// Legt der Person einen Fakt vor.
   Ertrag zeige(String person, String faktId) {
-    final g = kapitel.gespraechMit[person];
+    final g = gespraechMit(person);
     if (g == null) return (zeilen: const [], neu: const []);
     for (final r in g.reaktionen) {
       if (r.fakten.contains(faktId) && _gilt(r.wenn)) return _gib(r.gibt, r.zeilen, dazu: 'gezeigt:$person:$faktId');

@@ -300,7 +300,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   }
 
   @override
-  String? npcAktion(String npcId) => schleichen != null ? null : stand.kapitel.gespraechMit.containsKey(_person(npcId)) || stand.verhoerMit(_person(npcId)) != null ? oberflaeche.ermittlung_sprechen : null;
+  String? npcAktion(String npcId) => schleichen != null ? null : stand.gespraechMit(_person(npcId)) != null || stand.verhoerMit(_person(npcId)) != null ? oberflaeche.ermittlung_sprechen : null;
 
   @override
   bool npcUntersuchen(String npcId) => false;

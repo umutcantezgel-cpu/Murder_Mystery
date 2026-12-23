@@ -20,6 +20,10 @@ TAFELN = WURZEL / 'content/sprachen/en'
 RAETSEL = {'schloss', 'reihe', 'zuordnen', 'scheibe', 'gitter', 'auswahl', 'handgriff', 'schleichen'}
 
 
+# Was eine Szene zeichnen kann, steht in der Anleitung; was dort fehlt, bliebe unsichtbar.
+BILDER = set(re.findall(r'`([^`]+)`', next(z for z in (WURZEL / 'docs/HANDGRIFFE.md').read_text(encoding='utf-8').splitlines() if z.startswith('`was` ist eins von')))) - {'was'}
+
+
 class Fehler(Exception):
     pass
 
@@ -171,6 +175,8 @@ def handgriff(d, b, felder):
             e['worte'] = w[0]
         if 'gibt' in t.werte:
             funde[t.id] = liste(t.werte['gibt'])
+        if 'was' in e and e['was'] not in BILDER:
+            raise Fehler(f'Zeile {t.nr}: „was={e["was"]}“ kann keine Szene zeichnen')
         szene.setdefault(listen[t.typ], []).append(e)
     if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor'):
         szene.setdefault('id', b.id)
@@ -236,7 +242,9 @@ def lies(d, id_):
         aus['stellen'].append(s)
     aus['gespraeche'] = []
     for b in d.alle('gespraech'):
-        g = {'person': b.id, 'gruss': b.zeilen(), 'themen': [], 'reaktionen': [], 'nichts': []}
+        g = b.nimm({'person': b.id, 'gruss': b.zeilen(), 'themen': [], 'reaktionen': [], 'nichts': []}, 'wenn')
+        if frueher := sum(x['person'] == b.id for x in aus['gespraeche']):
+            g['id'] = f'{b.id}#{frueher + 1}'
         for t in b.kinder:
             if t.typ == 'thema':
                 g['themen'].append(t.nimm({'id': f'{b.id}_{t.id}', 'frage': titel(t), 'zeilen': t.zeilen()}, 'gibt', 'wenn'))
@@ -359,7 +367,7 @@ def bedingungen(o):
             yield from bedingungen(x)
 
 
-def pruefe(k, orte, dinge, figuren, bleibende, ausfuehrlich):
+def pruefe(k, orte, raeume, dinge, figuren, bleibende, ausfuehrlich):
     """Spielt das Kapitel in Gedanken durch: Ist alles erreichbar, geht es zu Ende?"""
     f = []
     fakten = {x['id']: x for x in k.get('fakten', [])}
@@ -368,6 +376,8 @@ def pruefe(k, orte, dinge, figuren, bleibende, ausfuehrlich):
     for ort in [k['start']] + [s['ort'] for s in k.get('stellen', [])] + list(k.get('personen', {}).values()) + [o for e in k.get('ereignisse', []) for o in list(e.get('personen', {}).values()) + [e.get('zu')]]:
         if isinstance(ort, str) and ort not in orte:
             f.append(f'Ort „{ort}“ gibt es nicht')
+        elif isinstance(ort, list) and not any(a['x'] <= ort[0] < a['x'] + a['b'] and a['y'] <= ort[1] < a['y'] + a['l'] for a in raeume):
+            f.append(f'Platz {ort[0]}/{ort[1]} liegt in keinem Raum')
     for x in k.get('dinge', []):
         if x['id'] not in dinge:
             f.append(f'Ding „{x["id"]}“ gibt es nicht')
@@ -427,15 +437,17 @@ def pruefe(k, orte, dinge, figuren, bleibende, ausfuehrlich):
                 if f'ding:{x["id"]}' not in getan and gilt(x.get('zu'), da):
                     gib(f'ding:{x["id"]}', x)
             for g in k.get('gespraeche', []):
-                if plaetze.get(g['person']) is None:
+                # Bei mehreren Gesprächen mit derselben Person gilt das letzte passende.
+                if plaetze.get(g['person']) is None or [x for x in k['gespraeche'] if x['person'] == g['person'] and gilt(x.get('wenn'), da)][-1:] != [g]:
                     continue
-                if f'gruss:{g["person"]}' not in getan:
-                    gib(f'gruss:{g["person"]}', {})
+                wer = g.get('id', g['person'])
+                if f'gruss:{wer}' not in getan:
+                    gib(f'gruss:{wer}', {})
                 for t in g['themen']:
                     if f'thema:{t["id"]}' not in getan and gilt(t.get('wenn'), da):
                         gib(f'thema:{t["id"]}', t)
                 for i, r in enumerate(g['reaktionen']):
-                    m = f'reaktion:{g["person"]}.{i}'
+                    m = f'reaktion:{wer}.{i}'
                     if m not in getan and gilt(r.get('wenn'), da) and any(x in da for x in r['fakt']):
                         gib(m, r)
             for v in k.get('verhoere', []):
@@ -488,6 +500,8 @@ def pruefe(k, orte, dinge, figuren, bleibende, ausfuehrlich):
         for x in k.get(a, []):
             if f'{praefix}:{x["id"]}' not in getan:
                 f.append(f'{praefix} „{x["id"]}“ kommt nie dran')
+    doppelt = [t['id'] for g in k.get('gespraeche', []) for t in g['themen']]
+    f += [f'Thema „{x}“ gibt es zweimal' for x in sorted(set(doppelt)) if doppelt.count(x) > 1]
     for g in k.get('gespraeche', []):
         for t in g['themen']:
             if f'thema:{t["id"]}' not in getan:
@@ -566,7 +580,7 @@ def main():
         orte = {o['id'] for o in r['orte']} | dinge
         figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
-        f = pruefe(k, orte, dinge, kennungen, bleibende, id_ == nur)
+        f = pruefe(k, orte, [x['rechteck'] for x in r['rooms']], dinge, kennungen, bleibende, id_ == nur)
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
         f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]
         for x in k.get('fakten', []):

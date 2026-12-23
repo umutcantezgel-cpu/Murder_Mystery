@@ -93,6 +93,8 @@ butler: Woher haben Sie das?
 butler: Dazu fällt mir nichts ein.
 = …
 ```
+
+Verhält sich jemand nach einem Ereignis ganz anders, bekommt die Person ein zweites Gespräch mit eigener Begrüßung: `@gespraech butler wenn=!ereignis:knall` und `@gespraech butler wenn=ereignis:fund`. Es gilt das letzte, dessen Bedingung passt. Passt keines, lässt sich die Person nicht ansprechen. Die Themen heißen in beiden verschieden.
 Zuerst der Gruß, dann Fragen, dann Antworten auf vorgelegte Fakten. `nichts` geht reihum.
 
 ```

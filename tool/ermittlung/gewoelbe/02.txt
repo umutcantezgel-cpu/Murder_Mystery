@@ -1,0 +1,785 @@
+@kapitel minuten=45 start=an_der_bank zeit=nacht ende=ereignis:tor_zu
+# Gleich spukt’s
+= Any Minute Now, Ghosts
+* Zwei vor zwölf geht das Licht aus. Um zwölf schreit jemand. Dazwischen liegt alles.
+= At two minutes to twelve the lights go out. At twelve somebody screams. Everything lies in between.
+
+@vorspann
+Fünf nach halb zwölf. Es hat eine ganze Weile gedauert, aber jetzt lacht wieder jemand. Adnan und der Burgwart haben sich die Hand gegeben. Adnan repariert die Tür selbst, und der Zettel mit den dreitausendachthundert Euro ist durchgestrichen.
+= Twenty-five to midnight. It took quite a while, but now somebody is laughing again. Adnan and the warden have shaken hands. Adnan will mend the door himself, and the slip with the three thousand eight hundred euros has been crossed out.
+Nur der Taler ist noch nicht da. Niemand redet davon. Alle schauen auf die Uhr.
+= Only the thaler hasn’t turned up yet. Nobody mentions it. Everybody is looking at the clock.
+Der Burgwart steht am Kellerhals und zieht seine Mütze tief. „So“, sagt er sehr laut. „Ich geh jetzt ins Bett.“ Er sagt es, wie jemand, der noch nie im Theater war und trotzdem die Hauptrolle bekommen hat.
+= The warden stands by the cellar steps and pulls his cap down low. “Right,” he says very loudly. “I’m off to bed now.” He says it like somebody who has never been to the theatre and has been given the lead all the same.
+Dann ist er draußen, und das Gewölbe gehört euch.
+= Then he is gone, and the vault is yours.
+
+@abspann
+Null Uhr zwölf. Jonas steht oben an der dritten Zinne, dem einzigen Ort mit Netz, und telefoniert mit der Leitstelle. „Beobachten“, sagt eine ruhige Stimme. „Alle fünfzehn Minuten wecken. Und es kommt heute keiner den Burgweg hinauf. Da unten sieht man die Hand vor Augen nicht.“
+= Twelve minutes past midnight. Jonas is standing up at the third merlon, the only place with a signal, talking to the emergency control centre. “Keep an eye on him,” says a calm voice. “Wake him every fifteen minutes. And nobody’s coming up the castle road tonight. You can’t see your hand in front of your face down here.”
+Ihr seid also eingeschlossen, zwanzig Freunde und ein alter Bergmann mit einem Beutel Erbsen auf dem Kopf.
+= So you are locked in, twenty friends and an old miner with a bag of peas on his head.
+Jemand hat dir eine Kerze in den Kuchen gesteckt. Du pustest sie aus und wünschst dir etwas. Dann holst du dein Notizbuch heraus.
+= Somebody has stuck a candle in your cake. You blow it out and make a wish. Then you take out your notebook.
+Marlies wird es verstehen.
+= Marlies will understand.
+
+@personen adnan=am_kamin diyar=3.5/15.5 rojda=an_der_nische merle=am_punschkessel jonas=9.5/16.5 selin=an_der_bank annika=platz_annika lejla=platz_lejla paulina=platz_paulina emre=platz_emre tomasz=an_der_festtafel berfin=an_der_dritten_zinne dino=platz_dino kamil=platz_kamil derya=platz_derya amar=platz_amar henrik=platz_henrik elif=11.5/12.5 azad=an_der_fotowand zofia=platz_zofia
+
+// ------------------------------------------------------------- Fakten
+@fakt gw_bett aussage bleibt
+# „Ich geh jetzt ins Bett“
+= “I’m off to bed now”
+So laut hat der Burgwart den ganzen Abend nichts gesagt. Als wollte er, dass es jemand Bestimmtes hört.
+= The warden hasn’t said anything that loudly all evening. As if he wanted somebody in particular to hear it.
+@fakt gw_lampe_leer aussage bleibt
+# „Meine Lampe ist fast leer“
+= “My torch is nearly flat”
+Merle hat Adnan um zwanzig vor zwölf nach Batterien gefragt. Elif stand daneben. Am Abend lag Merles Lampe noch im Auto.
+= At twenty to twelve Merle asked Adnan for batteries. Elif was standing next to them. Earlier that evening Merle’s torch was still in the car.
+@fakt gw_tomasz_licht aussage bleibt
+# Kerzenlicht unter der Eisentür
+= Candlelight under the iron door
+Tomasz wollte um zehn vor zwölf die Torte holen. Er kam ohne Torte zurück, sehr rot im Gesicht. „Da ist niemand“, sagte er. „Und der will auch nicht gestört werden.“
+= At ten to twelve Tomasz went to fetch the cake. He came back without it, very red in the face. “There’s nobody there,” he said. “And he doesn’t want to be disturbed.”
+@fakt gw_klo aussage bleibt
+# Merle geht hinaus
+= Merle goes out
+Acht vor zwölf: „Ich geh mal aufs Klo“, sagte Merle. Sie nahm ihre große Tasche mit.
+= Eight minutes to twelve: “I’m just going to the loo,” said Merle. She took her big bag with her.
+@fakt gw_jonas_raus aussage bleibt
+# Jonas geht hinaus
+= Jonas goes out
+Sieben vor zwölf: „Frische Luft“, sagte Jonas und hielt sein Handy hoch wie eine Fackel. Kurz darauf dröhnte die Box: „Verbindung getrennt.“
+= Seven minutes to twelve: “Fresh air,” said Jonas, holding up his phone like a torch. Shortly afterwards the speaker boomed: “Connection lost.”
+@fakt gw_geraeusche aussage bleibt
+# Was hinter der Eichentür zu hören war
+= What could be heard behind the oak door
+Knall, Quietschen, ein Klimpern, „Hab ich dich!“, ein dumpfer Schlag, rollende Dosen. Dann Ketten, und darunter noch einmal das Quietschen. Der Schrei kam erst zwei Minuten nach dem Knall.
+= Bang, squeak, a clink, “Got you!”, a dull thud, rolling tins. Then chains, and underneath them the squeak once more. The scream didn’t come until two minutes after the bang.
+@fakt gw_name_gefluestert aussage bleibt
+# Ein geflüsterter Name
+= A whispered name
+Nach dem Schlag war es still. Dann flüsterte jemand hinter der Tür ein Wort. Es klang wie „Eckehard“. Hier heißt niemand Eckehard.
+= After the thud it was silent. Then somebody behind the door whispered a word. It sounded like “Eckehard”. Nobody here is called Eckehard.
+@fakt gw_verlaufen aussage bleibt
+# „Ich hab mich total verlaufen“
+= “I got completely lost”
+Kurz vor dem Schrei stand Merle plötzlich drüben am Kamin neben Adnan und rief das durch die Dunkelheit. Sehr laut. So laut hatte an diesem Abend nur der Burgwart gesprochen, als er ins Bett ging.
+= Shortly before the scream Merle was suddenly over by the fireplace next to Adnan, calling that through the darkness. Very loudly. The only other person to speak that loudly this evening was the warden, when he went to bed.
+@fakt gw_rojda_kasten ding bleibt
+# Rojda am offenen Sicherungskasten
+= Rojda at the open fuse box
+Sie stand mit Handylicht davor. „Ich wollte nur das Licht wieder …“, sagte sie. Die Hauptsicherung ist durchgeschmort.
+= She was standing in front of it with the light of her phone. “I only wanted to get the lights …” she said. The main fuse has blown.
+@fakt gw_staender ding bleibt
+# Der Kerzenständer
+= The candlestick
+Eisen, schwer wie ein Kind, drei dicke Kerzen, alle kalt. Der Griff ist sauber. Er lag neben der Tonne, auf der er vorher stand.
+= Iron, as heavy as a child, three thick candles, all of them cold. The handle is clean. It was lying next to the barrel it had been standing on.
+@fakt gw_wachs ding bleibt
+# Ein Absatz im Wachs
+= A heel in the wax
+Neben der Eisentür ist Wachs auf den kalten Stein gespritzt. In einem Fleck steckt der Abdruck eines Absatzes mit Stollen. Die Spitze zeigt zur Tür hinaus, und am Rand ist eine Lücke.
+= Next to the iron door wax has splashed onto the cold stone. In one of the spots is the print of a heel with studs. The toe points out towards the door, and there is a gap at the edge.
+@fakt gw_lampe ding bleibt
+# Eine Stablampe unter dem Regal
+= A torch under the shelf
+Auf dem Klebeband steht „Hodžić VT, Nummer drei“. Der Schalter steht auf An, aber sie ist aus. Sie gehört Adnan.
+= The tape says “Hodžić VT, number three”. The switch is on, but the torch is dead. It belongs to Adnan.
+@fakt gw_taler_dose ding bleibt
+# Der Taler liegt in der Dose
+= The thaler is in the tin
+Zwischen den Knöpfen und dem Foto. Jemand hat ihn zurückgebracht, pünktlich, im Dunkeln. Genau wie verlangt.
+= Between the buttons and the photo. Somebody brought it back, on time, in the dark. Exactly as asked.
+@fakt gw_karabiner ding bleibt
+# Der leere Karabiner
+= The empty snap hook
+Am Gürtel des Burgwarts hängt sonst der große Schlüsselbund. Der Haken ist offen und leer. Damit sind Burgtor und Torhaus zu, und das einzige Festnetz steht im Torhaus.
+= The big bunch of keys normally hangs from the warden’s belt. The hook is open and empty. That means the castle gate and the gatehouse are locked, and the only landline is in the gatehouse.
+@fakt gw_balken_heil ding bleibt
+# Spinnweben am Balken
+= Cobwebs on the beam
+Der Balken an der Eichentür sitzt fest, sogar der Staub liegt noch darauf. Durch diese Tür ist heute Nacht niemand gegangen.
+= The beam on the oak door is firmly in place, even the dust is still on it. Nobody has gone through that door tonight.
+@fakt gw_reif ding bleibt
+# Der Raureif auf dem Hof
+= The frost in the courtyard
+Seit elf liegt er da, weiß wie Zucker. Darin sind zwei Spuren, einmal hin und einmal zurück. Beide sind breit und schwer. Beide gehören dem Burgwart.
+= It has been there since eleven, as white as sugar. In it there are two trails, one going and one coming back. Both are broad and heavy. Both belong to the warden.
+@fakt gw_einer_von_uns gedanke bleibt
+# Einer von uns
+= One of us
+Das Tor ist zu, der Reif ist unberührt, der Balken sitzt. Niemand kam herein, niemand ging hinaus. Es war jemand von deinen eigenen Freunden.
+= The gate is shut, the frost untouched, the beam in place. Nobody came in, nobody went out. It was one of your own friends.
+@fakt gw_zurueckgebracht gedanke bleibt
+# Kein Dieb
+= Not a thief
+Wer den Taler im Dunkeln zurückbringt, will ihn nicht behalten. Wer den Taler brachte, stand aber auch im Raum, als der Schlag fiel. Beides ist dieselbe Person.
+= Somebody who brings the thaler back in the dark doesn’t want to keep it. But whoever brought the thaler was also in the room when the blow fell. Both are the same person.
+
+// ------------------------------------------------------------- Türen
+@ding torhaus_tuer zu=g_nie
+! Abgeschlossen. Der Schlüssel hängt am Bund. Und der Bund ist nicht mehr da, wo er hingehört.
+= Locked. The key is on the ring. And the ring is no longer where it belongs.
+@ding burgtor zu=g_nie
+! Zu. Der Schlüssel dafür ist so groß wie ein Löffel, und er ist verschwunden.
+= Shut. The key for it is as big as a spoon, and it has disappeared.
+
+// ------------------------------------------------------------- Stellen
+@stelle kamin2 ort=2.5/17.5 wenn=!ereignis:qualm
+# Der Kamin
+= The fireplace
+Jonas hat Mitternacht am lodernden Kamin versprochen. Adnan hat eine Heißluftpistole versprochen. Dazwischen liegt ein Stapel Holz, so nass wie ein Badeschwamm.
+= Jonas has promised midnight by a blazing fire. Adnan has promised a hot-air gun. In between lies a pile of wood as wet as a sponge.
++griff feuer2 raetsel=r_feuer
+# Adnan beim Feuermachen helfen
+= Help Adnan light the fire
+Es brennt! Für vier Sekunden sieht es aus wie auf einer Postkarte. Dann überlegt es sich das nasse Holz anders.
+= It’s burning! For four seconds it looks like a postcard. Then the wet wood changes its mind.
+
+@stelle nische2 ort=13.5/17.5 wenn=!ereignis:knall
+# Die Nische neben der Eichentür
+= The niche next to the oak door
+Emres kleine Box steht jetzt hier und nicht mehr am Kamin. Sie wackelt ein bisschen. Rojda schiebt sich davor. „Akustik“, sagt sie.
+= Emre’s little speaker is standing here now instead of by the fireplace. It wobbles a bit. Rojda moves in front of it. “Acoustics,” she says.
+
+@stelle eiche2 ort=vor_eichentuer wenn=ereignis:qualm,!ereignis:knall
+# Die Eichentür
+= The oak door
+Durch das Loch in der Füllung kommt kalte Luft. Dahinter ist es dunkel, dabei hat Tomasz doch gerade erst von Kerzenlicht erzählt.
+= Cold air is coming through the hole in the panel. Behind it is darkness, although Tomasz mentioned candlelight only a moment ago.
++griff ohr2 gibt=m_am_loch
+# Das Ohr an das Loch legen
+= Put your ear to the hole
+Holz, Kälte, ein ganz leises Knacken. Und jemand atmet. Oder du bist es selbst.
+= Wood, cold, a very faint creak. And somebody is breathing. Or perhaps it is you.
+
+@stelle dunkel2 ort=14.5/19.5 wenn=ereignis:knall,!ereignis:schrei
+# Lauschen
+= Listen
+Du siehst nichts. Kein Fenster, kein Schalter, keine Hand. Aber du hast zwei Ohren, und die sind gerade sehr wach.
+= You can’t see a thing. No window, no switch, no hand. But you have two ears, and they are wide awake just now.
++griff ordnen2 raetsel=r_toene2 gibt=gw_geraeusche
+# Die Geräusche im Kopf ordnen
+= Put the sounds in order in your head
+Hinter dir im Gewölbe wird gekichert. Alle halten es für einen Teil des Festes. Du bist der einzige Mensch, der gerade nicht lacht.
+= Behind you in the vault people are giggling. Everybody thinks it is part of the party. You are the only person who isn’t laughing.
+
+@stelle kasten2 ort=am_sicherungskasten wenn=ereignis:schrei gibt=gw_rojda_kasten
+# Der Sicherungskasten
+= The fuse box
+Die graue Tür steht offen. Der große Hebel zeigt nach unten. Die Hauptsicherung ist schwarz und riecht nach verbranntem Toast.
+= The grey door is open. The big lever is pointing down. The main fuse is black and smells of burnt toast.
+
+@stelle eisen2 ort=wachs_an_eisentuer wenn=ereignis:fund
+# Neben der Eisentür
+= Next to the iron door
+Auf dem Stein glänzen helle Flecken. Du hältst dein Handy tiefer. Es ist Wachs, und es ist schon hart.
+= Pale spots are gleaming on the stone. You hold your phone lower. It is wax, and it has already set.
++griff wachs2 raetsel=r_wachs gibt=gw_wachs
+# Den Boden genau absuchen
+= Search the floor carefully
+Du legst einen umgedrehten Topf darüber, damit niemand hineintritt. Tomasz sieht den Topf an und nickt, als sei das eine übliche Verwendung.
+= You put an upturned pot over it so that nobody treads on it. Tomasz looks at the pot and nods as if that were a perfectly normal use for it.
+
+@stelle regal2 ort=unter_dem_regal wenn=ereignis:fund gibt=gw_lampe
+# Unter dem Regal
+= Under the shelf
+Zwischen zwei Dosen Pfirsichen liegt eine schwarze Stablampe. Sie ist noch ein kleines bisschen warm.
+= Between two tins of peaches lies a black torch. It is still just a little warm.
+
+@stelle dose2 ort=an_der_dose wenn=ereignis:fund gibt=gw_taler_dose
+# Die Kaffeedose
+= The coffee tin
+Sie steht noch im Regal, als Einzige. Alle anderen sind heruntergerollt. Der Deckel liegt daneben.
+= It is still on the shelf, the only one that is. All the others have rolled down. The lid is lying beside it.
++griff schuetteln2
+# Hineinsehen
+= Look inside
+Silber. Ein Geleucht, zwei Hämmer. Du zählst nach, obwohl man bis eins nicht zählen muss.
+= Silver. A miner’s lamp, two hammers. You count, although you don’t really need to count up to one.
+
+@stelle staender2 ort=am_kerzenstaender wenn=ereignis:fund gibt=gw_staender
+# Der Kerzenständer
+= The candlestick
+Er liegt da, als hätte er sich hingelegt und wollte jetzt nicht mehr darüber reden.
+= It is lying there as if it had gone for a lie-down and didn’t want to talk about it any more.
+
+@stelle balken2 ort=16.5/19.5 wenn=ereignis:fund gibt=gw_balken_heil
+# Der Balken an der Eichentür
+= The beam on the oak door
+Auf der anderen Seite dieser Tür hast du gestanden. Du siehst dein eigenes Auge fast noch im Loch.
+= You were standing on the other side of this door. You can almost still see your own eye in the hole.
+
+@stelle torte2 ort=an_der_torte wenn=ereignis:fund
+# Die Torte
+= The cake
+Unversehrt, bis zur letzten Zinne. Tomasz stellt sich davor und lässt ab jetzt niemanden mehr näher heran als einen Meter.
+= Undamaged, right up to the last battlement. Tomasz plants himself in front of it and from now on lets nobody come closer than a metre.
+
+@stelle hof2 ort=im_raureif wenn=ereignis:wach
+# Der Hof im Mondlicht
+= The courtyard in the moonlight
+Alles ist weiß. Es ist so still, dass man die Kälte hört. Über dem Brunnen brennt noch das Geleucht.
+= Everything is white. It is so quiet you can hear the cold. The miner’s lamp is still burning above the well.
++griff spuren2 raetsel=r_reif gibt=gw_reif
+# Die Spuren im Reif lesen
+= Read the tracks in the frost
+Du gehst am Rand entlang, damit du nichts zertrittst. Auf halbem Weg fällt dir auf, dass du leise vor dich hin summst. Marlies hat recht. Du kannst es nicht lassen.
+= You walk along the edge so as not to destroy anything. Halfway round you notice that you are humming quietly to yourself. Marlies is right. You can’t help it.
+
+@stelle tor2 ort=11.5/6.5 wenn=ereignis:wach gibt=m_tor_zu
+# Das Burgtor
+= The castle gate
+Zu. Du rüttelst daran, und es rüttelt höflich zurück. Von innen geht es auch nur mit dem Schlüssel. Das hat er dir schon am Nachmittag erklärt, sehr stolz.
+= Locked. You rattle it, and it politely rattles back. It won’t open from the inside without the key, either. He told you so himself this afternoon, very proudly.
+
+@stelle haus2 ort=vor_torhaus wenn=ereignis:wach
+# Das Torhaus
+= The gatehouse
+Durch das Fenster siehst du ein grünes Telefon mit Wählscheibe. Es steht auf einem Häkeldeckchen, drei Meter von dir entfernt und völlig unerreichbar.
+= Through the window you can see a green telephone with a dial. It is standing on a crocheted doily, three metres away from you and completely out of reach.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_feuer art=reihe
+# Feuer machen für Anfänger
+= Lighting a fire, for beginners
+Adnan hat fünf gute Ideen gleichzeitig. Bring sie in eine Reihenfolge, die der Kamin mitmacht.
+= Adnan has five good ideas all at once. Put them in an order the fireplace will go along with.
++teile
+Die Klappe im Schornstein öffnen
+= Open the flap in the chimney
+Die trockensten Scheite nach unten legen
+= Put the driest logs at the bottom
+Kleine Späne in die Mitte stecken
+= Tuck small shavings into the middle
+Die Späne mit einem Streichholz anzünden
+= Light the shavings with a match
+Mit der Heißluft vorsichtig nachhelfen
+= Give it a gentle helping hand with the hot air
+? Nichts anzünden, bevor die Luft irgendwohin kann.
+= Don’t light anything until the air has somewhere to go.
+? Erst die Klappe, dann bauen, dann anzünden. Die Heißluft kommt ganz zum Schluss.
+= The flap first, then build, then light it. The hot air comes right at the end.
+? Klappe, Scheite, Späne, Streichholz, Heißluft.
+= Flap, logs, shavings, match, hot air.
+! „Locker“, sagt Adnan. Er hält die Heißluftpistole wie ein Cowboy. Du trittst einen Schritt zurück.
+= “No problem,” says Adnan. He is holding the hot-air gun like a cowboy. You take a step back.
+
+@raetsel r_toene2 art=reihe
+# Zwei Minuten im Dunkeln
+= Two minutes in the dark
+Was kam zuerst? Ordne die Geräusche, solange du sie noch im Ohr hast.
+= What came first? Put the sounds in order while they are still in your ears.
++teile
+Der Knall, und alles ist dunkel
+= The bang, and everything goes dark
+Die Eisentür quietscht zum ersten Mal
+= The iron door squeaks for the first time
+Ein Klimpern, hell, wie Silber auf Blech
+= A clink, bright, like silver on tin
+Eine tiefe Stimme ruft: „Hab ich dich!“
+= A deep voice shouts: “Got you!”
+Ein dumpfer Schlag, dann rollen Dosen
+= A dull thud, then tins roll about
+Ketten rasseln, und darunter quietscht es noch einmal
+= Chains rattle, and underneath them it squeaks once more
+? Erst wird es dunkel. Dann muss jemand hinein, bevor drinnen etwas klimpern kann.
+= First it goes dark. Then somebody has to go in before anything can clink in there.
+? Der Ruf kam nach dem Klimpern. Der Schlag kam nach dem Ruf. Die Ketten kamen als Letztes.
+= The shout came after the clink. The thud came after the shout. The chains came last.
+? Knall, Tür, Klimpern, Ruf, Schlag, Ketten.
+= Bang, door, clink, shout, thud, chains.
+! Du sagst es dir leise dreimal vor. Beim dritten Mal wird dir kalt. Das war kein Spiel. Das hat jemand wirklich gerufen.
+= You repeat it to yourself three times under your breath. The third time you turn cold. That was no game. Somebody really shouted that.
+
+@raetsel r_erbsen art=reihe gibt=m_versorgt
+# Erste Hilfe mit Tiefkühlkost
+= First aid with frozen food
+Diyar ist Pfleger und plötzlich sehr ruhig. „Sag du an“, bittet er. „Dann machen es alle, und keiner redet durcheinander.“
+= Diyar is a nurse and suddenly very calm. “You call it out,” he asks you. “Then everybody will do it and nobody will talk at once.”
++teile
+Ihn ansprechen und die Hand auf seine Schulter legen
+= Talk to him and put a hand on his shoulder
+Prüfen, ob er ruhig atmet
+= Check that he is breathing calmly
+Ihn auf die Seite drehen und warm zudecken
+= Turn him on his side and cover him up warmly
+Einen Beutel Erbsen in ein Handtuch wickeln und kühlen
+= Wrap a bag of peas in a towel and cool the bump
+Jemanden losschicken, der Hilfe ruft
+= Send somebody to call for help
+? Als Erstes musst du wissen, ob er dich hört.
+= The first thing you need to know is whether he can hear you.
+? Ansprechen, atmen, zudecken. Die Beule ist wichtig, aber nicht das Wichtigste.
+= Talk, breathing, blanket. The bump matters, but it isn’t what matters most.
+? Ansprechen, Atem prüfen, zudecken, kühlen, Hilfe rufen.
+= Talk to him, check his breathing, cover him up, cool the bump, call for help.
+! Er atmet, tief und empört. Dann öffnet er ein Auge und sieht den Beutel an. „Das“, sagt er, „sind meine guten Erbsen.“
+= He is breathing, deeply and indignantly. Then he opens one eye and looks at the bag. “Those,” he says, “are my good peas.”
+
+@raetsel r_wachs art=handgriff
+# Wachs auf kaltem Stein
+= Wax on cold stone
+Leuchte den Boden ab. Was ist hier passiert?
+= Shine your light over the floor. What happened here?
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ licht: "dunkel"
++ding was=kerze x=80 y=22 gross=1.1 dreh=80
++ding was=kiesel x=14 y=24 gross=0.8
++fund flecken was=wachs x=30 y=36 gross=0.9 sicht=lampe
+# Wachsspritzer
+= Splashes of wax
+Eine ganze Reihe, wie von einem Pinsel geschleudert. Jemand hat den Kerzenständer geschwungen, als die Kerzen gerade erst aus waren.
+= A whole row, as if flicked from a brush. Somebody swung the candlestick when the candles had only just gone out.
++fund absatz was=absatzabdruck x=56 y=58 gross=1.2 sicht=lampe
+# Der Abdruck eines Absatzes
+= The print of a heel
+Stollenprofil, tief und klar. Das Wachs war noch flüssig, als jemand hineintrat. Auf diesem Stein dauert das nur Sekunden.
+= A studded sole, deep and clear. The wax was still liquid when somebody trod in it. On this stone that only lasts for seconds.
++fund luecke was=kratzer x=66 y=66 gross=0.4 sicht=lupe
+# Eine Lücke im Profil
+= A gap in the tread
+Am äußeren Rand fehlt ein Stollen. Das Wachs ist dort ganz glatt.
+= One stud is missing at the outer edge. The wax is perfectly smooth there.
++ende
+Die Spitze zeigt zur Eisentür. Hinaus also. Und das wenige Sekunden nach dem Schlag.
+= The toe points to the iron door. Out, then. And only seconds after the blow.
+
+@raetsel r_reif art=auswahl
+# Wer war auf dem Hof?
+= Who was in the courtyard?
+Zwei Spuren im Weiß. Was kannst du sicher sagen?
+= Two trails in the white. What can you say for certain?
+$ loesung: [1, 4]
++optionen
+Beide Spuren sind gleich breit und haben dieselben schweren Sohlen
+= Both trails are equally broad and have the same heavy soles
+Eine Spur führt vom Turm direkt zum Burgtor
+= One trail leads from the tower straight to the castle gate
+Neben der zweiten Spur ist jemand auf Zehenspitzen gegangen
+= Somebody walked on tiptoe beside the second trail
+Die zweite Spur kommt aus dem Torhaus zurück und endet an der Hoftür des Turms
+= The second trail comes back from the gatehouse and ends at the courtyard door of the tower
+? Schau nur auf das, was da ist. Zehenspitzen siehst du nirgends.
+= Look only at what is there. You can’t see any tiptoes anywhere.
+? Eine Spur geht vom Kellerhals zum Torhaus. Wohin geht die andere?
+= One trail goes from the cellar steps to the gatehouse. Where does the other one go?
+? Dieselben Sohlen, und die zweite Spur endet am Turm.
+= The same soles, and the second trail ends at the tower.
+! Er ist also ins Bett gegangen und nach ein paar Minuten wieder aufgestanden. Leise, über den Hof, in den Turm. Sonst war hier niemand. Kein Fuchs, kein Dieb, kein Geist.
+= So he went to bed and got up again after a few minutes. Quietly, across the courtyard, into the tower. Nobody else was here. No fox, no thief, no ghost.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech adnan wenn=!ereignis:knall
+adnan: Nasses Holz ist kein Problem. Nasses Holz ist eine Einstellungssache.
+= Wet wood isn’t a problem. Wet wood is a question of attitude.
++thema hand2
+# Alles gut mit dem Burgwart?
+= Everything all right with the warden?
+adnan: Handschlag. Ich repariere sie, zwei Wochenenden, Kamil gibt mir sein Werkzeug. Und er kocht für uns. Erbsensuppe. Er sagt, er hat immer Erbsen da.
+= We shook on it. I’ll mend it, two weekends, Kamil’s lending me his tools. And he’ll cook for us. Pea soup. He says he’s always got peas in.
++thema batterie2 gibt=gw_lampe_leer
+# Was wollte Merle eben von dir?
+= What did Merle want from you just now?
+adnan: Batterien. Ich habe ihr gesagt, meine sind alle in den Lampen. Komisch, sie hat doch gesagt, ihre liegt im Auto.
+= Batteries. I told her all mine are in the torches. Funny, she said hers was in the car.
+Elif blickt von ihrem Punsch auf. „Sie sagte: Meine Lampe ist fast leer. Wörtlich. Ich merke mir so etwas, es ist eine Berufskrankheit.“
+= Elif looks up from her punch. “She said: My torch is nearly flat. Word for word. I remember things like that, it’s an occupational disease.”
++nichts
+adnan: Später. Jetzt erst Feuer.
+= Later. Fire first.
+
+@gespraech adnan wenn=ereignis:fund
+Adnans Gesicht ist schwarz bis zu den Ohren. Nur die Augen sind weiß und sehr groß.
+= Adnan’s face is black right up to his ears. Only his eyes are white, and very wide.
+adnan: Ich dachte, das gehört dazu. Ich habe noch geklatscht. Beim Schrei. Ich habe geklatscht.
+= I thought it was part of the show. I even clapped. When it screamed. I clapped.
++thema merle2 gibt=gw_verlaufen
+# Wer war beim Schrei bei dir?
+= Who was with you when it screamed?
+adnan: Diyar. Und Merle. Die kam kurz davor an. „Ich hab mich total verlaufen“, hat sie gerufen. Hast du bestimmt gehört. Das hat man im Tal gehört.
+= Diyar. And Merle. She turned up just before. “I got completely lost,” she shouted. You must have heard it. They must have heard it down in the valley.
++zeige gw_lampe
+Er nimmt die Lampe, dreht sie und wird unter dem Ruß blass.
+= He takes the torch, turns it over and goes pale under the soot.
+adnan: Das ist meine. Die Drei. Ja. Aber die hatte ich … Die habe ich heute verliehen. Frag mich nicht, wem. Bitte. Nicht jetzt.
+= That’s mine. Number three. Yes. But I’d … I lent it to somebody today. Don’t ask me who. Please. Not now.
++nichts
+adnan: Ich fasse hier nichts mehr an. Heute geht alles kaputt.
+= I’m not touching anything else. Everything breaks today.
+
+@gespraech diyar wenn=!ereignis:knall
+diyar: Wenn Adnan Feuer macht, habe ich gern ein Tablett in der Hand. Zum Wedeln. Und ein Pflaster. Zum Beruhigen.
+= When Adnan lights a fire I like to have a tray in my hand. For fanning. And a plaster. For peace of mind.
++nichts
+diyar: Erst mal hinsetzen und atmen. Dann zeigst du mir das noch einmal.
+= Sit down and breathe first. Then you can show me again.
+
+@gespraech diyar wenn=ereignis:fund
+diyar: Puls gut. Pupillen gut. Laune schlecht, das ist das beste Zeichen. Er darf nur nicht allein sein, und wir wecken ihn alle Viertelstunde.
+= Pulse good. Pupils good. Mood bad, that’s the best sign of all. He just mustn’t be left alone, and we wake him every quarter of an hour.
++nichts
+diyar: Nicht jetzt. Ich zähle gerade seinen Atem.
+= Not now. I’m counting his breathing.
+
+@gespraech merle wenn=!ereignis:qualm
+merle: Oh. Hallo. Wusstest du eigentlich, dass um Mitternacht … dass man früher … Nein. Ich weiß es nicht mehr.
+= Oh. Hello. Did you know that at midnight … that in the old days … No. I’ve forgotten.
+Merle hat noch nie einen Fun Fact vergessen.
+= Merle has never forgotten a fun fact before.
++thema gut2
+# Geht es dir gut?
+= Are you all right?
+merle: Klar! Es ist nur … Hast du schon mal etwas gelesen, das du nicht lesen solltest? Und dann kannst du es nicht mehr nicht gelesen haben?
+= Sure! It’s just … Have you ever read something you weren’t supposed to read? And then you can’t un-read it?
+ich: Ständig. Ich bin in einer Detektei.
+= All the time. I work in a detective agency.
+Sie lacht, aber nur mit dem Mund. Dann drückt sie ihr Heft an sich.
+= She laughs, but only with her mouth. Then she hugs her notebook to her chest.
++nichts
+merle: Schön. Entschuldige. Ich hab gerade nicht hingesehen.
+= Lovely. Sorry. I wasn’t looking just then.
+
+@gespraech merle wenn=ereignis:fund
+Merle sitzt auf der untersten Stufe der Treppe. Sie hat die Hände in die Ärmel gezogen.
+= Merle is sitting on the bottom step of the stairs. She has pulled her hands up into her sleeves.
+merle: Er atmet, oder? Er atmet doch?
+= He’s breathing, isn’t he? He is breathing?
+ich: Er schimpft sogar schon.
+= He’s even grumbling already.
+Sie nickt. Und nickt. Und hört eine Weile nicht mehr damit auf.
+= She nods. And nods. And doesn’t stop for quite a while.
++thema wo2
+# Wo warst du, als das Licht ausging?
+= Where were you when the lights went out?
+merle: Ich wollte aufs Klo, und dann war da kein Schalter, und dann bin ich dem Licht von Jonas nach, bis ganz nach oben. Und dann war es dunkel, und ich habe die Stufen gezählt. Achtundvierzig. Nein, siebenundvierzig.
+= I wanted to go to the loo, and there wasn’t a switch, so I followed Jonas’s light all the way to the top. And then it was dark, and I counted the steps. Forty-eight. No, forty-seven.
++nichts
+merle: Ich kann gerade nicht. Entschuldige.
+= I can’t just now. Sorry.
+
+@gespraech jonas wenn=!ereignis:qualm
+jonas: Noch zwanzig Minuten! Torte ist startklar, Kamin ist … in Arbeit. Leute, wir liegen fast im Zeitplan!
+= Twenty minutes to go! Cake’s ready for take-off, the fire’s … in progress. People, we’re almost on schedule!
+Er sagt es zu seiner Uhr. Sein Handy hat er schon zum dritten Mal in der Hand, und zum dritten Mal steckt er es wieder weg.
+= He says it to his watch. It is the third time he has taken out his phone, and the third time he has put it away again.
++thema leise2
+# Was hat der Burgwart dir eben zugeflüstert?
+= What did the warden whisper to you just now?
+jonas: Nur … dass das Frühstück um sieben ist. Und dass man beim Frühstück über alles reden kann.
+= Only … that breakfast’s at seven. And that you can talk about anything at breakfast.
+Er schluckt. „Er hat gesagt, sonst redet er.“
+= He swallows. “He said if I don’t, he will.”
++nichts
+jonas: Nach Mitternacht. Alles nach Mitternacht.
+= After midnight. Everything after midnight.
+
+@gespraech rojda wenn=!ereignis:qualm
+rojda: Nicht so nah an die Box! Also. Du darfst natürlich überall stehen. Nur nicht da. Und nicht fragen. Und um vier vor zwölf bist du ganz brav und tust, was ich sage.
+= Not so close to the speaker! I mean. You can stand wherever you like, of course. Just not there. And no questions. And at four minutes to twelve you’ll be very good and do as I say.
++nichts
+rojda: Pssst. Geburtstagskinder haben Pause.
+= Shhh. Birthday people are off duty.
+
+@gespraech rojda wenn=ereignis:schrei
+Rojda hält ihr Handy mit beiden Händen. Der Lichtkegel zittert.
+= Rojda is holding her phone in both hands. The beam is trembling.
+rojda: Ich wollte nur das Licht wieder … Es sollte ganz anders … Warum kommt ihr so schnell? Ihr solltet doch erst lachen!
+= I only wanted to get the lights … It was supposed to be completely … Why are you here so soon? You were supposed to laugh first!
++thema wer2 wenn=ereignis:fund
+# Wer war noch hier unten?
+= Who else was down here?
+rojda: Niemand! Also. Ich weiß es nicht. Ich habe kein Gesicht gesehen, ehrlich. Frag mich das nachher. Wenn er wieder schimpft.
+= Nobody! I mean. I don’t know. I didn’t see a face, honestly. Ask me later. When he’s grumbling again.
++nichts
+rojda: Ich kann gerade nicht zuhören. Und ich kann sonst immer zuhören.
+= I can’t listen just now. And I can always listen.
+
+@gespraech elif wenn=!ereignis:knall
+elif: Einspruch gegen dieses Feuer. Es verstößt gegen mindestens vier Vorschriften und einen Naturzustand.
+= I object to this fire. It violates at least four regulations and a law of nature.
++thema merle2b gibt=gw_lampe_leer
+# Merle sah eben so ernst aus.
+= Merle looked so serious just now.
+elif: Sie hat Adnan nach Batterien gefragt. „Meine Lampe ist fast leer.“ Ich habe nur gedacht: Welche Lampe? Aber ich bin heute privat hier.
+= She asked Adnan for batteries. “My torch is nearly flat.” I just thought: What torch? But I’m off duty tonight.
++nichts
+elif: Beweisstück abgelehnt. Vorerst.
+= Exhibit refused. For the time being.
+
+@gespraech tomasz wenn=ereignis:qualm,!ereignis:knall
+Tomasz steht neben der Turmtür und zählt sehr leise rückwärts.
+= Tomasz is standing next to the tower door, counting backwards very quietly.
++thema torte2b gibt=gw_tomasz_licht
+# Wolltest du nicht die Torte holen?
+= Weren’t you going to fetch the cake?
+tomasz: Da ist niemand! In der Speisekammer. Gar niemand. Und der will auch nicht gestört werden.
+= There’s nobody there! In the pantry. Nobody at all. And he doesn’t want to be disturbed.
+ich: Der Niemand.
+= This nobody.
+tomasz: Er hat Kerzen an. Ich hab nichts gesagt. Ich hab dir nichts gesagt! Fünf, vier, drei …
+= He’s got candles lit. I didn’t say a word. I didn’t tell you anything! Five, four, three …
++nichts
+tomasz: Nach der Torte. Nach. Der. Torte.
+= After the cake. After. The. Cake.
+
+@gespraech tomasz wenn=ereignis:fund
+tomasz: Ich war hier. Zehn Minuten vorher! Er saß hinter dem Regal und hat Psst gemacht. „Ich bin nicht hier. Geh wieder.“ Und ich bin gegangen. Ich bin einfach gegangen.
+= I was here. Ten minutes before! He was sitting behind the shelf and said shh. “I’m not here. Go away.” And I went. I just went.
++nichts
+tomasz: Ich zähle bis zehn. Dann frag noch mal.
+= I’ll count to ten. Then ask me again.
+
+@gespraech burgwart wenn=ereignis:wach
+burgwart: Wer hat mir das Licht ausgeknipst?
+= Who switched my lights off?
+ich: Das wissen wir noch nicht.
+= We don’t know yet.
+burgwart: Ich mein nicht das an der Decke.
+= I don’t mean the one on the ceiling.
++thema tat2
+# Was ist passiert?
+= What happened?
+burgwart: Ich hab im Dunkeln gesessen. Die Kerzen hatte ich ausgepustet, da kam wer die Treppe runter. Dann hat’s in meiner Dose geklimpert. Und da hab ich zugepackt und gebrüllt. Hab ich dich. Zum Spaß.
+= I was sitting in the dark. I’d blown out the candles, because somebody was coming down the stairs. Then there was a clink in my tin. So I grabbed hold and roared. Got you. For fun.
+burgwart: Und dann war’s dunkel. Dunkler als vorher.
+= And then it was dark. Darker than before.
++thema bett2 gibt=gw_bett
+# Du wolltest doch ins Bett gehen.
+= I thought you were going to bed.
+burgwart: Hab ich extra so gesagt. Laut, damit’s auch die Hinteren hören. Wenn einer was zurückbringen will, dann braucht er einen leeren Raum. Ich wollt nur gucken. Nur gucken.
+= I said that on purpose. Loudly, so they’d hear it at the back. If somebody wants to bring something back, they need an empty room. I only wanted to look. Just look.
++thema schrei2
+# Hast du um Mitternacht geschrien?
+= Did you scream at midnight?
+burgwart: Geschrien? Ich? Dreiundzwanzig Jahre unter Tage, und nicht ein Mal. Gebrüllt hab ich. Das ist was anderes.
+= Scream? Me? Twenty-three years down the mine, and not once. I roared. That’s different.
++thema wen2
+# Weißt du, wer es war?
+= Do you know who it was?
+Er sieht auf seine Hand, als läge darin noch etwas. Dann schließt er sie.
+= He looks at his hand as if there were still something in it. Then he closes it.
+burgwart: Wer einen Namen sagt, der kriegt ihn nicht mehr zurück. Frag mich was anderes.
+= Say a name and you can’t get it back. Ask me something else.
++zeige gw_taler_dose
+Er nimmt den Taler nicht. Er sieht ihn nur an, und seine Augenbrauen werden ganz weich.
+= He doesn’t take the thaler. He just looks at it, and his eyebrows go quite soft.
+burgwart: Siehst du. Er ist noch jedes Mal zurückgekommen.
+= There you are. It’s come back every single time.
++thema bund2 gibt=gw_karabiner
+# Wo sind deine Schlüssel?
+= Where are your keys?
+Er greift an den Gürtel. Er greift noch einmal hin. Zum ersten Mal an diesem Abend sieht er alt aus.
+= He reaches for his belt. He reaches for it again. For the first time this evening he looks old.
+burgwart: Weg. Der ganze Bund. Dann ist das Tor zu, und das Torhaus auch. Und im Torhaus steht das Telefon.
+= Gone. The whole bunch. Then the gate’s locked, and so’s the gatehouse. And the telephone’s in the gatehouse.
++nichts
+burgwart: Halt’s mal näher. Nein. Doch weiter weg.
+= Hold it closer. No. Further away.
+
+@gespraech annika wenn=ereignis:fund
+annika: Das Quietschen war orange. Beide Male. Einmal gleich nach dem Knall und einmal, als die Ketten kamen. Dazwischen war es ganz lange dunkelgrau.
+= The squeak was orange. Both times. Once just after the bang and once when the chains came. In between it was dark grey for ages.
++nichts
+annika: Ich habe gerade keine Farbe dafür.
+= I haven’t got a colour for that just now.
+
+@gespraech emre wenn=ereignis:fund
+emre: Vorhang. Bitte. Kann jemand den Vorhang zumachen? Das ist kein schönes Finale.
+= Curtain. Please. Can somebody draw the curtain? This isn’t a nice finale.
++nichts
+emre: Pause. Zwanzig Minuten. Nein, dreißig.
+= Interval. Twenty minutes. No, thirty.
+
+@gespraech zofia wenn=ereignis:wach
+zofia: Ich stand die ganze Zeit an der Schießscharte. Über den Hof ist niemand gegangen. Kein Mensch, kein Tier, und ich glaube nur an Sachen, die Spuren machen.
+= I was standing at the arrow slit the whole time. Nobody crossed the courtyard. No person, no animal, and I only believe in things that leave tracks.
++nichts
+zofia: Das läuft nicht weg. Sieh lieber nach dem Reif, bevor alle darin herumlaufen.
+= That won’t run away. Go and look at the frost before everybody tramples about in it.
+
+@gespraech henrik wenn=ereignis:wach
+henrik: Der Reif kam um elf. Ich habe es gerochen. Seitdem ist der Hof ein aufgeschlagenes Buch. Lies es, bevor die Kinder darin malen.
+= The frost came at eleven. I could smell it. Since then the courtyard’s been an open book. Read it before the children draw in it.
++nichts
+henrik: Im Wald wäre das längst geklärt.
+= In the forest this would have been cleared up long ago.
+
+// ------------------------------------------------------------- Schlüsse
+@schluss gw_taler_dose,gw_geraeusche gibt=gw_zurueckgebracht
+Erst klimperte es, dann rief er, dann kam der Schlag. Zwischen dem Silber und dem Schlag liegen nur ein paar Sekunden.
+= First there was a clink, then he shouted, then came the blow. Between the silver and the blow there are only a few seconds.
+@schluss gw_reif,gw_balken_heil gibt=gw_einer_von_uns
+Zwei Türen, ein Hof, ein Tor. Du gehst alles noch einmal durch und hoffst, dass du etwas übersehen hast. Hast du nicht.
+= Two doors, one courtyard, one gate. You go through it all once more and hope that you have overlooked something. You haven’t.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_kamin2 fertig=raetsel:r_feuer,gw_lampe_leer
+# Vertreib dir die Zeit bis Mitternacht.
+= Pass the time until midnight.
+? Adnan kniet am Kamin und braucht Hilfe mit dem nassen Holz.
+= Adnan is kneeling by the fireplace and needs help with the wet wood.
+? Frag Adnan oder Elif, was Merle gerade wollte.
+= Ask Adnan or Elif what Merle wanted just now.
+@ziel z_tuer2 wenn=ereignis:qualm fertig=m_am_loch
+# Tu, was Rojda sagt. Du bist heute ganz brav.
+= Do as Rojda says. You are being very good today.
+? Geh zur Eichentür, rechts hinten im Gewölbe.
+= Go to the oak door, at the back right of the vault.
+? Leg das Ohr an das Loch.
+= Put your ear to the hole.
+@ziel z_lauschen2 wenn=ereignis:knall fertig=gw_geraeusche
+# Bleib stehen und hör genau hin.
+= Stay where you are and listen carefully.
+? Du kannst jetzt nur lauschen. Ordne, was du gehört hast.
+= All you can do now is listen. Put what you heard in order.
+@ziel z_hin2 wenn=ereignis:schrei fertig=gw_rojda_kasten
+# Durch die Turmtür, schnell!
+= Through the tower door, quick!
+? Die Eichentür ist verkeilt. Der einzige Weg führt am Sicherungskasten vorbei.
+= The oak door is wedged. The only way is past the fuse box.
+@ziel z_hilfe2 wenn=ereignis:fund fertig=m_versorgt
+# Hilf dem Burgwart.
+= Help the warden.
+? Er liegt in der Speisekammer zwischen Kartoffeln und Konserven. Diyar ist schon da.
+= He is lying in the pantry between the potatoes and the tins. Diyar is already there.
+@ziel z_kammer2 wenn=ereignis:wach fertig=gw_wachs,gw_lampe,gw_taler_dose,gw_staender,gw_balken_heil,gw_karabiner
+# Sieh dich in der Speisekammer um, solange alles noch so liegt.
+= Look round the pantry while everything is still lying where it fell.
+? Neben der Eisentür glänzt etwas auf dem Boden. Unter dem Regal liegt etwas Schwarzes.
+= Something is gleaming on the floor next to the iron door. Something black is lying under the shelf.
+? Sieh in die Kaffeedose, prüf den Kerzenständer und den Balken an der Eichentür.
+= Look in the coffee tin, check the candlestick and the beam on the oak door.
+? Frag den Burgwart nach seinen Schlüsseln.
+= Ask the warden about his keys.
+@ziel z_hof2 wenn=ereignis:wach fertig=gw_reif,m_tor_zu
+# Prüf, ob jemand die Burg verlassen hat.
+= Check whether anybody has left the castle.
+? Geh durch den Turm nach oben auf den Hof. Sieh dir das Tor und den Reif an.
+= Go up through the tower to the courtyard. Look at the gate and at the frost.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis qualm wenn=raetsel:r_feuer,gw_lampe_leer gibt=gw_klo,gw_jonas_raus,gw_bett
+# Zwölf vor zwölf
+= Twelve minutes to twelve
+Erst kommt ein dünner grauer Faden aus dem Kamin. Dann kommt der Rest. In einer Minute ist das halbe Gewölbe voller Qualm, und Diyar wedelt mit dem Tablett, als wollte er abheben.
+= First a thin grey thread comes out of the fireplace. Then comes the rest. Within a minute half the vault is full of smoke, and Diyar is fanning with his tray as if he were about to take off.
+adnan: Alles unter Kontrolle! Alles … hust … locker!
+= Everything’s under control! Everything’s … cough … fine!
+Er springt auf und reißt die Turmtür auf und die Läden. Eiskalte Luft fällt herein. Er sieht jetzt aus wie ein Schornsteinfeger am ersten Arbeitstag.
+= He jumps up and flings open the tower door and the shutters. Icy air tumbles in. He now looks like a chimney sweep on his first day.
+merle: Ich geh mal aufs Klo.
+= I’m just going to the loo.
+Sie nimmt ihre große Tasche mit. Azads Kamera blitzt. Eine Minute später geht auch Jonas.
+= She takes her big bag with her. Azad’s camera flashes. A minute later Jonas goes, too.
+jonas: Frische Luft! Bin gleich zurück! Drei Minuten, höchstens vier!
+= Fresh air! Back in a moment! Three minutes, four at most!
+Er hält sein Handy in die Höhe wie eine Fackel und verschwindet auf der Treppe. Kurz darauf sagt die Box mit Grabesstimme: „Verbindung getrennt.“ Alle erschrecken. Dann lachen alle. Rojda lacht nicht. Rojda nickt dir zu.
+= He holds his phone up high like a torch and disappears up the stairs. Shortly afterwards the speaker says in a sepulchral voice: “Connection lost.” Everybody jumps. Then everybody laughs. Rojda isn’t laughing. Rojda nods to you.
+rojda: So, Geburtstag. Geh zur Speisekammertür. Gleich spukt’s.
+= Right, birthday. Go to the pantry door. Any minute now, ghosts.
+Dann nimmt sie ihr Handy und geht allein durch die Turmtür. Tomasz kommt ihr entgegen, ohne Torte.
+= Then she takes her phone and goes through the tower door on her own. Tomasz comes the other way, without the cake.
++personen merle=an_der_toilette jonas=an_der_dritten_zinne rojda=am_sicherungskasten tomasz=13.5/16.5 annika=14.5/13.5
+
+@ereignis knall wenn=m_am_loch zu=vor_eichentuer
+# Zwei vor zwölf
+= Two minutes to twelve
+Aus der Nische neben dir heult Wind. Du grinst. Emre kann das wirklich gut.
+= Wind howls from the niche next to you. You grin. Emre really is good at this.
+Dann knallt es. Nicht aus der Nische. Von unten, von überall. Der Kessel hört auf zu blubbern, die Lichterkette geht aus, das Gewölbe ist schwarz.
+= Then there is a bang. Not from the niche. From below, from everywhere. The urn stops bubbling, the fairy lights go out, the vault is black.
+Hinter der Eichentür quietscht etwas. Dann klimpert es, hell, wie Silber auf Blech.
+= Something squeaks behind the oak door. Then there is a clink, bright, like silver on tin.
+Und dann ruft jemand, tief und laut: „Hab ich dich!“
+= And then somebody shouts, deep and loud: “Got you!”
+Ein Schlag. Etwas Schweres fällt. Dosen rollen und rollen und wollen gar nicht mehr aufhören.
+= A thud. Something heavy falls. Tins roll and roll and don’t seem to want to stop.
++wahl
+# Dein Mund ist schon offen. Was tust du?
+= Your mouth is already open. What do you do?
+++option still gibt=gw_name_gefluestert
+# Den Atem anhalten und lauschen.
+= Hold your breath and listen.
+Es ist still. Dann flüstert jemand, ganz nah hinter dem Holz. Ein einziges Wort. „Eckehard?“ Es klingt, als hätte es jemand mit beiden Händen festhalten wollen.
+= It is silent. Then somebody whispers, very close behind the wood. A single word. “Eckehard?” It sounds as if somebody had tried to hold on to it with both hands.
+Dann rasseln in der Nische die Ketten, und du hörst nichts mehr als Blech.
+= Then the chains start rattling in the niche, and all you can hear is metal.
+++option rufen gibt=m_gerufen
+# Laut rufen: „Ist da jemand?“
+= Shout: “Is anybody there?”
+Auf der anderen Seite hört etwas auf. Ein Atem vielleicht. Dann schlurft etwas über den Stein, schnell und schief, und in der Nische rasseln Ketten.
+= On the other side something stops. A breath, perhaps. Then something shuffles across the stone, fast and lopsided, and in the niche chains start to rattle.
+Niemand antwortet dir. Hinter dir ruft Emre: „Bravo!“
+= Nobody answers. Behind you Emre calls: “Bravo!”
+
+@ereignis schrei wenn=gw_geraeusche gibt=gw_verlaufen zu=14.5/15.5
+# Mitternacht
+= Midnight
+merle: Adnan? Ich bin’s, Merle! Ich hab mich total verlaufen!
+= Adnan? It’s me, Merle! I got completely lost!
+Das kommt von drüben, vom Kamin. Du drehst den Kopf. In diesem Moment schreit es.
+= That comes from over by the fireplace. You turn your head. At that moment there is a scream.
+Es schreit lang und hoch und direkt neben deinem Ohr. Alle im Gewölbe kreischen mit. Jemand klatscht. Emre sagt: „Und Vorhang.“
+= It is long and high and right next to your ear. Everyone in the vault shrieks along. Somebody claps. Emre says: “And curtain.”
+Du klatschst nicht. Du hämmerst gegen die Tür. „Aufmachen! Da drin liegt jemand!“ Der Balken gibt keinen Millimeter nach.
+= You don’t clap. You hammer on the door. “Open up! There’s somebody lying in there!” The beam doesn’t give a millimetre.
+Ein Handylicht geht an. Dahinter ist Adnan, schwarz wie der Kamin. Er sieht dein Gesicht und fragt nichts mehr.
+= A phone light comes on. Behind it is Adnan, as black as the fireplace. He sees your face and asks no questions.
+adnan: Der Turm. Außenrum. Komm!
+= The tower. Round the outside. Come on!
++personen adnan=14.5/14.5 merle=14.5/16.5 rojda=am_sicherungskasten
+
+@ereignis fund wenn=gw_rojda_kasten zu=wachs_an_eisentuer
+# Zwischen Kartoffeln und Konserven
+= Between the potatoes and the tins
+Die Eisentür quietscht wie eine Katze im Keller. Adnan leuchtet hinein.
+= The iron door squeaks like a cat in a cellar. Adnan shines his light inside.
+Zuerst siehst du nur Dosen. Pfirsiche, Bohnen, Linsen. Dann einen Stiefel. Dann den Rest vom Burgwart. Er liegt halb im Regal, die Brille auf der Stirn, und sieht aus, als hätte er sich in seinem eigenen Vorrat schlafen gelegt.
+= At first you see only tins. Peaches, beans, lentils. Then a boot. Then the rest of the warden. He is lying half in the shelf, his glasses on his forehead, and looks as if he had gone to sleep among his own supplies.
+Hinter dir macht jemand ein Geräusch, für das es keinen Buchstaben gibt.
+= Behind you somebody makes a sound for which there is no letter.
+diyar: Lasst mich durch. Alle anderen bleiben draußen. Du nicht. Du sagst an.
+= Let me through. Everybody else stays outside. Not you. You call it out.
++personen burgwart=20.5/19.5 diyar=19.5/20.5 adnan=18.5/17.5 merle=19.5/12.5 rojda=20.5/14.5 tomasz=an_der_torte jonas=am_brunnen annika=18.5/14.5
+
+@stelle liegt2 ort=20.5/20.5 wenn=ereignis:fund,!m_versorgt
+# Der Burgwart
+= The warden
+Eine Beule wie ein Hühnerei, genau dort, wo sonst die Mütze sitzt. Die Mütze liegt daneben. Sie hat das Schlimmste abgefangen.
+= A bump like a hen’s egg, exactly where his cap normally sits. The cap is lying next to him. It took the worst of it.
++griff helfen2 raetsel=r_erbsen
+# Ruhig bleiben und ansagen
+= Stay calm and call it out
+Alle tun, was du sagst. Das ist dir an deinem Geburtstag noch nie passiert.
+= Everybody does as you say. That has never happened to you on your birthday before.
+
+@ereignis wach wenn=m_versorgt
+# Er schimpft
+= He’s grumbling
+Der Burgwart setzt sich auf, gegen Diyars Rat, gegen Adnans Rat und gegen den Rat des Regals.
+= The warden sits up, against Diyar’s advice, against Adnan’s advice and against the shelf’s advice.
+burgwart: Einundzwanzig Leute in meiner Speisekammer. Und keiner räumt auf.
+= Twenty-one people in my pantry. And nobody’s tidying up.
+Du zählst nach. Es sind acht. Diyar hält drei Finger hoch, und der Burgwart sagt: „Zu viele.“ Diyar beschließt, das gelten zu lassen.
+= You count. There are eight. Diyar holds up three fingers, and the warden says: “Too many.” Diyar decides to let that pass.
+Dann sieht er dich an, eine ganze Weile, über den Beutel Erbsen hinweg.
+= Then he looks at you for quite a while over the bag of peas.
+burgwart: Du bist doch vom Fach, Geburtstag. Oder?
+= You’re in the trade, aren’t you, Birthday?
++personen burgwart=19.5/18.5 zofia=an_der_hoftuer henrik=12.5/8.5 jonas=am_burgtor
+
+@ereignis tor_zu wenn=gw_wachs,gw_lampe,gw_taler_dose,gw_staender,gw_balken_heil,gw_karabiner,gw_reif,m_tor_zu,gw_einer_von_uns gibt=m_ende2
+# Keiner rein, keiner raus
+= Nobody in, nobody out
+Adnan und Jonas kommen vom Tor zurück. Sie haben daran gezogen, gedrückt und ihm gut zugeredet.
+= Adnan and Jonas come back from the gate. They have pulled it, pushed it and talked to it nicely.
+jonas: Zu. Das Torhaus auch. Ich gehe nach oben und rufe an. Ich weiß … Ich habe gehört, da oben hat man Netz.
+= Locked. The gatehouse as well. I’ll go up and call. I know … I’ve heard you can get a signal up there.
+Unten sitzen alle um den Kamin. Niemand redet. Jemand hat Kerzen verteilt, und in jedem Gesicht flackert dieselbe Frage.
+= Downstairs everybody is sitting round the fireplace. Nobody is talking. Somebody has handed out candles, and the same question is flickering in every face.
+Paulina spricht sie schließlich aus. „Es war einer von uns. Oder?“
+= In the end it is Paulina who says it. “It was one of us. Wasn’t it?”

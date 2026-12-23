@@ -1,0 +1,1776 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_06",
+ "akte": "gewoelbe",
+ "nr": 6,
+ "titel": "Zwei vor zwölf",
+ "untertitel": "Du weißt, wer es war. Jetzt musst du herausfinden, was es war.",
+ "minuten": 50,
+ "start": "an_der_bank",
+ "zeit": "nacht",
+ "braucht": [
+  "gw_merles_stiefel",
+  "gw_wachs",
+  "gw_gespenst",
+  "gw_taler_dose"
+ ],
+ "nimmt": [
+  "gw_name_gefluestert",
+  "gw_nur_einer",
+  "gw_wolle",
+  "gw_merle_dunkel",
+  "gw_stollen",
+  "gw_zweiter_zettel",
+  "gw_verlaufen",
+  "gw_lampe_leer",
+  "gw_kunibert",
+  "gw_karabiner"
+ ],
+ "ende": [
+  "ereignis:aufgeschrieben"
+ ],
+ "vorspann": [
+  "Viertel vor drei. Das Feuer ist nur noch ein orangefarbener Atemzug. Jonas schläft im Sitzen, die Papierkrone schief auf dem Ohr. Einer nach dem anderen ist umgekippt, wie Kerzen auf einer Torte.",
+  "Du bist wach. Du hast einen Stiefel in der Hand gehabt, und jetzt hast du ihn im Kopf.",
+  "Wer. Das ist nur ein Name, hat der Burgwart gesagt. Was, das ist eine Geschichte.",
+  "Du schlägst eine neue Seite auf. Du schreibst keinen Namen darauf."
+ ],
+ "abspann": [
+  "Es ist kurz vor vier. Die Seite ist voll. Oben steht jetzt doch ein Name, ganz klein, mit Bleistift. So kann man ihn noch wegradieren.",
+  "Eine einzige Zeile ist leer geblieben. „Warum hatte sie solche Angst?“",
+  "Er hat doch gesagt, er fragt nicht, wer. Sie hat danebengestanden, als er es gesagt hat."
+ ],
+ "personen": {
+  "burgwart": [
+   3.5,
+   16.5
+  ],
+  "diyar": [
+   4.5,
+   14.5
+  ],
+  "jonas": [
+   9.5,
+   20.5
+  ],
+  "paulina": [
+   11.5,
+   14.5
+  ],
+  "selin": [
+   2.5,
+   18.5
+  ],
+  "amar": [
+   8.5,
+   20.5
+  ],
+  "elif": "an_der_festtafel",
+  "derya": "platz_derya",
+  "kamil": [
+   14.5,
+   18.5
+  ],
+  "adnan": "am_punschkessel",
+  "tomasz": [
+   12.5,
+   14.5
+  ],
+  "annika": [
+   11.5,
+   16.5
+  ],
+  "rojda": "an_der_nische",
+  "emre": [
+   12.5,
+   18.5
+  ],
+  "merle": [
+   5.5,
+   18.5
+  ],
+  "lejla": [
+   4.5,
+   18.5
+  ],
+  "henrik": [
+   6.5,
+   13.5
+  ],
+  "zofia": "an_der_hoftuer",
+  "berfin": [
+   10.5,
+   12.5
+  ],
+  "dino": "platz_dino",
+  "azad": "an_der_fotowand"
+ },
+ "fakten": [
+  {
+   "id": "gw_merle_blass",
+   "titel": "Merle war kreidebleich",
+   "text": "Fünf vor elf kam sie vom Klo zurück, die Hand in der Jackentasche. „Wenn mich jemand anzeigt, ist alles aus“, flüsterte sie Lejla zu. Mehr sagte sie nicht.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_beamtin",
+   "titel": "Kein Eintrag, kein gar nichts",
+   "text": "Wer Lehrerin wird, darf nicht einmal ein Verfahren am Hals haben. Schon der Verdacht genügt, und alles bleibt liegen. Bei Merle sind es noch acht Monate.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_gekniffen",
+   "titel": "„Ich hab gekniffen“",
+   "text": "Merle sollte das Gespenst sein. Nach der Tat sagte sie Rojda, sie habe sich nicht getraut. Rojda hat das Gespenst aber gesehen. Beide wissen, dass das nicht zusammenpasst. Keine hat es ausgesprochen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_nachts_kunibert",
+   "titel": "Merle bei Kunibert",
+   "text": "Um drei Uhr nachts stand sie allein vor der Rüstung. Sie hob die Hand zum Visier und ließ sie wieder sinken. „Entschuldigung“, flüsterte sie. Dann ging sie zurück ans Feuer.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_streifen",
+   "titel": "Ein Streifen Leinen",
+   "text": "Er hing an Kuniberts verbogenem Handschuh. Weiß, mit rotem Wäschezeichen: „Schartenfels sieben.“ Wer hier im Laken vorbeilief, blieb hängen und riss sich los.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_laken",
+   "titel": "Das Laken in der Truhe",
+   "text": "Zusammengeknüllt, ganz unten. An der Ecke fehlt genau ein Streifen. Am Saum klebt Wachs. In der Mitte sind zwei Löcher, sauber ausgeschnitten, und um eines ist mit Filzstift eine Wimper gemalt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_bund_gefunden",
+   "titel": "Der Schlüsselbund im Helm",
+   "text": "Kunibert hat ihn die ganze Nacht im Kopf gehabt. Der Haken ist heil. Niemand hat den Bund abgerissen. Er wurde vorsichtig ausgehakt, mit zitternden Fingern vielleicht, aber vorsichtig.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_heft",
+   "titel": "Merles Heft",
+   "text": "Sie schreibt zu jeder Geschichte die Quelle auf. Unter der vom Taler steht: „Mündlich, Eckehard Lüddecke, Bergmann. Er sagt, den Namen soll ich für mich behalten.“ Dahinter ist eine Seite herausgerissen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_name_merle",
+   "titel": "Wer den Namen geflüstert hat",
+   "text": "Nur ein Mensch kannte ihn. Nach dem Schlag blieb sie noch einen Augenblick bei ihm und rief ihn, leise, bei seinem richtigen Namen. Sie wollte wissen, ob er atmet.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "gw_hergang",
+   "titel": "Was in der Speisekammer geschah",
+   "text": "Sie brachte den Taler zurück. Er packte sie im Spaß. Sie dachte, es sei Ernst, griff nach dem Nächstbesten und schlug um sich. Dann nahm sie die Schlüssel, damit niemand zum Telefon kommt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_nicht_ernst",
+   "titel": "„Ich hab sie erschreckt“",
+   "text": "Der Burgwart macht sich selbst Vorwürfe. Er hatte versprochen, nicht zu fragen, wer. Dann setzte er sich doch auf die Lauer. „Ein halbes Ehrenwort ist keins“, sagt er.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_entwurf",
+   "titel": "Ein Brief, der nicht fertig wurde",
+   "text": "„Lieber Herr Lüddecke“, fängt er an. Merle wollte ihm alles erklären. Er hört mitten im Satz auf: „Dann las ich, was Sie …“",
+   "art": "schrift",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "heft6",
+   "ort": [
+    6.5,
+    19.5
+   ],
+   "titel": "Ein Heft auf dem Boden",
+   "text": [
+    "Es ist Merle vom Schoß gerutscht, als sie aufstand. Es liegt offen da, das Gesicht nach oben."
+   ],
+   "wenn": [
+    "ereignis:sie_geht"
+   ],
+   "handgriffe": [
+    {
+     "id": "aufheben6",
+     "text": "Es aufheben und dabei hinsehen",
+     "zeilen": [
+      "Du liest nur die eine Seite. Dann schlägst du es zu und legst es zurück auf ihre Decke, genau in die warme Kuhle."
+     ],
+     "gibt": [
+      "gw_heft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kunibert6",
+   "ort": "an_kunibert",
+   "titel": "Kunibert",
+   "text": [
+    "Sein Visier ist zu. Seit Jonas gegen ihn gelaufen ist, streckt er die rechte Hand vor. Es sah den ganzen Abend so aus, als wollte er etwas haben. Vielleicht wollte er etwas geben."
+   ],
+   "wenn": [
+    "gw_nachts_kunibert"
+   ],
+   "handgriffe": [
+    {
+     "id": "untersuchen6",
+     "text": "Die Rüstung absuchen",
+     "zeilen": [
+      "Du ziehst den Stoff vorsichtig von den eisernen Fingern. Kunibert lässt ihn sofort los."
+     ],
+     "gibt": [
+      "gw_streifen"
+     ],
+     "raetsel": "r_kunibert"
+    },
+    {
+     "id": "visier6",
+     "text": "Das Visier öffnen",
+     "zeilen": [
+      "Diyar hält deine Hand, und du hältst das Visier. Es quietscht. Dahinter ist kein Gesicht. Dahinter ist ein großer Haufen Schlüssel.",
+      {
+       "wer": "diyar",
+       "text": "Er hat … Schlüssel im Kopf."
+      },
+      {
+       "wer": "ich",
+       "text": "Siehst du. Nur Schlüssel."
+      },
+      "Diyar atmet aus. Es klingt, als hätte er seit seinem siebten Geburtstag die Luft angehalten."
+     ],
+     "gibt": [
+      "gw_bund_gefunden"
+     ],
+     "braucht": "m_diyar_mit"
+    }
+   ]
+  },
+  {
+   "id": "truhe6",
+   "ort": "an_der_holztruhe",
+   "titel": "Die Holztruhe",
+   "text": [
+    "Selins Tablett steht noch darauf. Elf Becher. Sie knarrt, und sie klirrt, und das alles um drei Uhr nachts."
+   ],
+   "wenn": [
+    "gw_streifen"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben6",
+     "text": "Das Tablett herunterheben, ganz leise",
+     "zeilen": [
+      "Der letzte Becher sagt leise Pling. Oben schnarcht jemand weiter. Du atmest wieder."
+     ],
+     "raetsel": "r_becher"
+    },
+    {
+     "id": "oeffnen6",
+     "text": "Den Deckel anheben",
+     "zeilen": [
+      "Alte Decken, ein Besen ohne Stiel. Und ganz unten etwas Weißes, das dich mit zwei Löchern ansieht."
+     ],
+     "gibt": [
+      "gw_laken"
+     ],
+     "braucht": "raetsel:r_becher"
+    }
+   ]
+  },
+  {
+   "id": "tisch6",
+   "ort": [
+    11.5,
+    17.5
+   ],
+   "titel": "Dein Notizbuch",
+   "text": [
+    "Du legst zwei Zuckerwürfel und einen Korken auf den Tisch. Rojda, Burgwart, Gespenst. Dann schiebst du sie hin und her, bis es stimmt."
+   ],
+   "wenn": [
+    "gw_laken",
+    "gw_bund_gefunden",
+    "gw_gekniffen"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen6",
+     "text": "Die zwei Minuten nachstellen",
+     "zeilen": [
+      "Der Korken steht jetzt am Kamin, bei den anderen. Als wäre er nie weg gewesen. Du nimmst ihn in die Hand, und dann weißt du nicht, wohin damit."
+     ],
+     "gibt": [
+      "gw_hergang"
+     ],
+     "raetsel": "r_nacht"
+    }
+   ]
+  },
+  {
+   "id": "korb6",
+   "ort": [
+    1.5,
+    18.5
+   ],
+   "titel": "Der Korb mit dem Anmachholz",
+   "text": [
+    "Zwischen Spänen und alten Zeitungen liegen Papierschnipsel. Liniert, mit rotem Rand. Wie ein Schulheft."
+   ],
+   "wenn": [
+    "gw_heft"
+   ],
+   "handgriffe": [
+    {
+     "id": "schnipsel6",
+     "text": "Die Schnipsel herausfischen",
+     "zeilen": [
+      "Acht Stück. Sie hat gründlich gerissen und schlecht gezielt. Das Feuer war einen halben Meter weiter links."
+     ],
+     "raetsel": "r_entwurf"
+    }
+   ]
+  },
+  {
+   "id": "dose6",
+   "ort": "an_der_dose",
+   "titel": "Die Kaffeedose",
+   "text": [
+    "Der Taler liegt noch darin. Du siehst dir zum ersten Mal den Boden der Dose an. Dort ist etwas eingeritzt, mit einem Nagel: „Bis Freitag.“ Es ist sehr alt."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "turm6",
+   "ort": [
+    14.5,
+    13.5
+   ],
+   "titel": "Die offene Turmtür",
+   "text": [
+    "Du könntest dich räuspern. Das wäre höflich."
+   ],
+   "wenn": [
+    "ereignis:stimmen",
+    "!gw_gekniffen"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauschen6",
+     "text": "Dich dahinter verstecken und lauschen",
+     "zeilen": [
+      "„Ganz leise laut“, hat sie gesagt. Du gehst rückwärts, bis du wieder am Feuer bist."
+     ],
+     "raetsel": "l_fluestern"
+    }
+   ]
+  },
+  {
+   "id": "hinterher6",
+   "ort": [
+    13.5,
+    15.5
+   ],
+   "titel": "Ihr nachgehen",
+   "text": [
+    "Du ziehst die Schuhe aus. Der Stein ist so kalt, dass deine Füße kurz überlegen, ob sie noch zu dir gehören."
+   ],
+   "wenn": [
+    "ereignis:sie_geht",
+    "!gw_nachts_kunibert"
+   ],
+   "handgriffe": [
+    {
+     "id": "los6",
+     "text": "Leise hinterher",
+     "zeilen": [
+      "Vor Kunibert bleibt sie stehen. Sie hebt die Hand bis zum Visier. Dann legt sie sie nur auf seine Brust. „Entschuldigung“, flüstert sie. Sie sagt es zu Eisen, aber sie meint jemand anderen."
+     ],
+     "raetsel": "l_merle"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "burgwart",
+   "gruss": [
+    "Der Burgwart schläft nicht. Er tut nur so, für Diyar.",
+    {
+     "wer": "burgwart",
+     "text": "Du hast den Stiefel umgedreht."
+    },
+    {
+     "wer": "ich",
+     "text": "Ja."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Hm."
+    },
+    "Eine Weile seht ihr beide ins Feuer. Es ist angenehm, mit jemandem zu schweigen, der es gelernt hat."
+   ],
+   "themen": [
+    {
+     "id": "burgwart_seit_wann6",
+     "frage": "Seit wann weißt du, dass es Merle war?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Hab ich einen Namen gesagt?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Ich."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Dann nimm ihn wieder runter. Leg ihn wieder hin. Ich kann den nicht brauchen, verstehst du? Wenn du ihn sagst, muss ich was damit machen."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Wenn sie ihn sagt, ist das was anderes."
+      }
+     ],
+     "gibt": [
+      "m_noch_nicht"
+     ]
+    },
+    {
+     "id": "burgwart_angst6",
+     "frage": "Warum hast du „Hab ich dich“ gerufen?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Weil ich ein alter Esel bin. Ich wollt sagen: Ist gut, Mädchen. Das wollt ich sagen. Ich hab’s mir extra zurechtgelegt. Und dann klimpert’s, und ich freu mich so, dass sie’s gemacht hat, und da kommt das andere raus."
+      },
+      "Er drückt den Beutel an die Stirn. „Ich hab gesagt, ich frag nicht, wer. Und dann hock ich mich ins Dunkle und guck. Ein halbes Ehrenwort ist keins.“"
+     ],
+     "gibt": [
+      "gw_nicht_ernst"
+     ],
+     "wenn": [
+      "m_noch_nicht"
+     ]
+    },
+    {
+     "id": "burgwart_wieso_angst6",
+     "frage": "Du hast gesagt, du fragst nicht. Warum hatte sie trotzdem solche Angst?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Das frag ich mich auch. Die ganze Nacht. Ich hab doch extra laut gesprochen. Und um elf war sie noch bei mir am Kellerhals und hat mir den Schal zurechtgezogen, da war noch alles gut."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Danach nicht mehr. Danach hat sie mich angeguckt, als hätt ich sie geschlagen."
+      }
+     ],
+     "wenn": [
+      "gw_merle_blass"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_heft"
+     ],
+     "zeilen": [
+      "Er liest die Zeile mit dem Namen. Er nimmt dafür sogar die Brille.",
+      {
+       "wer": "burgwart",
+       "text": "„Bergmann.“ Nicht Burgwart. Bergmann hat sie geschrieben."
+      },
+      "Er gibt dir das Heft zurück und putzt sich sehr lange die Nase."
+     ]
+    },
+    {
+     "fakt": [
+      "gw_entwurf"
+     ],
+     "zeilen": [
+      "Er liest ihn zweimal. Beim zweiten Mal bewegt er die Lippen.",
+      {
+       "wer": "burgwart",
+       "text": "„Was Sie.“ Was ich was? Ich hab ihr nix geschrieben. Ich schreib doch keine Briefe."
+      },
+      {
+       "wer": "ich",
+       "text": "Was schreibst du denn?"
+      },
+      {
+       "wer": "burgwart",
+       "text": "Zettel. Damit ich nix vergess. Die sind für keinen. Die hängen am Brett, und da liest sie keiner."
+      },
+      "Er hört sich selbst zu. Seine Augenbrauen gehen langsam nach oben, eine nach der anderen. Dann schüttelt er den Kopf. „Ach was. Die war doch gar nicht im Torhaus.“"
+     ],
+     "gibt": [
+      "m_nichts_geschrieben"
+     ]
+    },
+    {
+     "fakt": [
+      "gw_bund_gefunden"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Beim Kunibert. Schau an. Da hätt ich sie auch versteckt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "gw_laken"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Die Sieben. Die hat meine Mutter noch bestickt. Und eine Wimper hat sie drangemalt. So was malt doch keiner, der was Böses vorhat."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "gw_hergang"
+     ],
+     "zeilen": [
+      "Du erzählst es ihm, leise, von Anfang bis Ende. Er nickt an drei Stellen. An der vierten hält er sich die Hand vor die Augen.",
+      {
+       "wer": "burgwart",
+       "text": "Sie hat noch nach mir geguckt. Vorher. Bevor sie gelaufen ist. Schreib das mit rein. Das vergessen die Leute sonst."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Lass gut sein. Morgen ist auch noch Nacht."
+    }
+   ]
+  },
+  {
+   "person": "lejla",
+   "gruss": [
+    {
+     "wer": "lejla",
+     "text": "Ich habe gesagt, du sollst mich später fragen. Es ist jetzt später."
+    },
+    "Sie rückt vorsichtig zur Seite, damit Merles Kopf nicht von ihrer Schulter rutscht."
+   ],
+   "themen": [
+    {
+     "id": "lejla_blass6",
+     "frage": "Was hat dich so beunruhigt?",
+     "zeilen": [
+      {
+       "wer": "lejla",
+       "text": "Kurz vor elf, nach dem Ultimatum. Sie kam vom Klo und war weiß wie Quark. Ihre Hand steckte in der Tasche, und sie bekam sie gar nicht mehr heraus. „Wenn mich jemand anzeigt“, hat sie geflüstert, „dann ist alles aus.“"
+      },
+      {
+       "wer": "lejla",
+       "text": "Ich habe gefragt: Wofür denn? Da hat sie gelacht und gesagt: „Fun Fact: für nichts.“"
+      }
+     ],
+     "gibt": [
+      "gw_merle_blass"
+     ]
+    },
+    {
+     "id": "lejla_schule6",
+     "frage": "Was wäre so schlimm an einer Anzeige?",
+     "zeilen": [
+      {
+       "wer": "lejla",
+       "text": "Wir sind im selben Seminar. Wer verbeamtet werden will, darf nichts haben. Kein Verfahren. Nicht einmal ein laufendes. Es muss gar nichts dran sein. Es bleibt einfach alles liegen, und die Stelle bekommt jemand anderes."
+      },
+      {
+       "wer": "lejla",
+       "text": "Merle spart seit drei Jahren für nichts. Sie sagt immer: Wenn ich erst Lehrerin bin. Sie sagt es wie andere Leute: Wenn ich erst am Meer bin."
+      }
+     ],
+     "gibt": [
+      "gw_beamtin"
+     ],
+     "wenn": [
+      "gw_merle_blass"
+     ]
+    },
+    {
+     "id": "lejla_selbst6",
+     "frage": "Und bei dir?",
+     "zeilen": [
+      {
+       "wer": "lejla",
+       "text": "Ich habe eine Lehrprobe verhauen. Ameisen. Sie sind weggelaufen. Alle. In den Overheadprojektor. Ich muss sie wiederholen, und ich habe es ihr nicht gesagt, weil sie sich dann um mich gekümmert hätte statt um sich."
+      }
+     ],
+     "wenn": [
+      "gw_beamtin"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lejla",
+     "text": "Leise. Zeig es mir, wenn sie wach ist. Nein. Zeig es mir nicht, wenn sie wach ist."
+    }
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    "Diyar sitzt auf dem Boden, den Rücken an der Kiste. Er bewacht den Burgwart, und er bewacht sein Handy.",
+    {
+     "wer": "diyar",
+     "text": "Auf einer Skala von eins bis zehn: Wie müde bist du? Ich bin eine Zwölf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "diyar_ritter6",
+     "frage": "Ich brauche jemanden, der mit mir ein Visier öffnet.",
+     "zeilen": [
+      "Diyar sagt lange nichts. Dann zieht er sein Halstuch zurecht, wie jemand, der gleich einen Verband wechselt. Seinen eigenen.",
+      {
+       "wer": "diyar",
+       "text": "Ich war sieben. Im Museum. Mein Geburtstag. Ich habe mich auf Zehenspitzen gestellt, um hineinzusehen, und das Visier ist zugefallen. Direkt vor meiner Nase. Ich habe bis heute das Geräusch im Ohr."
+      },
+      {
+       "wer": "ich",
+       "text": "Es klingt wie ein Topfdeckel."
+      },
+      {
+       "wer": "diyar",
+       "text": "Ja. Seitdem koche ich nicht."
+      },
+      "Dann steht er auf. „Alle sagen mir ständig, wo es ihnen wehtut. Da kann ich ja auch einmal hingehen.“"
+     ],
+     "gibt": [
+      "m_diyar_mit"
+     ],
+     "wenn": [
+      "gw_streifen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Später. Er atmet gerade so schön."
+    }
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    "Rojda ist nicht an ihrem Platz. Nur die Kopfhörer liegen noch da, und sie summen leise."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Psst."
+    }
+   ],
+   "wenn": [
+    "!raetsel:l_fluestern"
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Du warst da vorhin. Hinter der Wand. Ich habe dich gehört."
+    },
+    {
+     "wer": "ich",
+     "text": "Warum hast du nichts gesagt?"
+    },
+    {
+     "wer": "rojda",
+     "text": "Weil ich es dir nicht sagen durfte. Aber ich durfte es ihr sagen. Und wenn zufällig jemand in der Nähe ist, der gute Ohren hat …"
+    },
+    "Sie zuckt mit den Schultern. Es ist die traurigste Tonregie, die sie je gemacht hat."
+   ],
+   "themen": [
+    {
+     "id": "rojda_visier6",
+     "frage": "Was hast du nach dem Knall noch gehört?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Die Eisentür. Schnelle Schritte, links leiser als rechts. Dann oben ein Klappern, wie ein Topf. Dann wieder Schritte, herunter, und das Knarren von der Truhe. Und die ganze Zeit hat jemand versucht, nicht zu weinen. Das ist ein sehr lautes Geräusch."
+      }
+     ],
+     "gibt": [
+      "m_visier_gehoert"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Nicht jetzt. Ich lösche gerade etwas."
+    }
+   ],
+   "wenn": [
+    "raetsel:l_fluestern"
+   ],
+   "id": "rojda#2"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle schläft. Oder sie hält die Augen sehr fest zu."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    "Du steckst es wieder ein. Nicht so. Nicht im Schlaf."
+   ],
+   "wenn": [
+    "!ereignis:sie_geht"
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Sie sitzt wieder auf ihrer Decke. Sie hat das Heft auf dem Schoß und schreibt nicht.",
+    {
+     "wer": "merle",
+     "text": "Kannst du auch nicht schlafen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Nein."
+    },
+    {
+     "wer": "merle",
+     "text": "Fun Fact: Früher hat man in zwei Teilen geschlafen. Dazwischen saß man eine Stunde wach und hat geredet. Oder gebetet. Oder etwas in Ordnung gebracht."
+    },
+    "Sie sieht dich an. Eine Sekunde lang ist die Tür offen. Dann knackt ein Scheit, und sie ist wieder zu."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Bitte nicht heute Nacht."
+    }
+   ],
+   "wenn": [
+    "gw_nachts_kunibert"
+   ],
+   "id": "merle#2"
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    {
+     "wer": "zofia",
+     "text": "Ich gehe gleich kurz ans Tor. Da wartet einer."
+    },
+    {
+     "wer": "ich",
+     "text": "Es ist abgeschlossen. Und es ist drei Uhr nachts."
+    },
+    {
+     "wer": "zofia",
+     "text": "Er wartet auf der anderen Seite. Er heißt Ottokar. Er ist rot, und er bekommt einen Rest Fladenbrot, und du weißt von nichts. Man darf das nämlich nicht."
+    },
+    "Als Rangerin hat sie dazu vermutlich ein Schild aufgestellt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Frisst er nicht."
+    }
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Ich halte Wache. Einer muss ja das Feuer ansehen, sonst fühlt es sich allein."
+    }
+   ],
+   "themen": [
+    {
+     "id": "henrik_bienen6",
+     "frage": "Was machen Bienen mit einer, die gestochen hat?",
+     "zeilen": [
+      {
+       "wer": "henrik",
+       "text": "Nichts. Sie sticht nur, wenn sie glaubt, es geht um alles. Und meistens ging es um gar nichts. Einer hat nur den Deckel zu schnell aufgemacht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Birke. Brennt gut."
+    }
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    {
+     "wer": "emre",
+     "text": "Ich kann nicht schlafen. Ich höre immer noch den Schlag. Ich habe ihn für einen Effekt gehalten. Einen guten. Das verzeihe ich mir nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Kein Applaus."
+    }
+   ]
+  },
+  {
+   "person": "paulina",
+   "gruss": [
+    "Paulina schläft kerzengerade, den Kugelschreiber in der Hand. Als du näher kommst, sagt sie laut und deutlich: „Anlage drei.“ Dann schläft sie weiter."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "paulina",
+     "text": "Abgeheftet."
+    }
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    "Tomasz schläft neben Annika. Sie halten Händchen unter der Schürze. Offiziell weiß das niemand."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Noch fünf Minuten im Ofen."
+    }
+   ]
+  },
+  {
+   "person": "dino",
+   "gruss": [
+    "Dino schläft mit dem Ohr an der Wand. „Die atmet“, murmelt er zufrieden."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dino",
+     "text": "Trägt."
+    }
+   ]
+  },
+  {
+   "person": "amar",
+   "gruss": [
+    "Amar liegt zusammengerollt auf seinem Sakko. Im Schlaf sieht er aus wie jemand, der in einem sehr kleinen Zimmer aufgewachsen ist."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "amar",
+     "text": "Provisionsfrei."
+    }
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Ich habe ausgerechnet, was die Sicherung kostet. Vier Euro. Vier! Und dafür das alles."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Morgen. Mit Licht."
+    }
+   ]
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Du hast etwas gefunden. Man sieht es. Du gehst wie jemand, der ein volles Glas trägt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "elif_rat6",
+     "frage": "Was rätst du jemandem, der etwas getan hat?",
+     "zeilen": [
+      {
+       "wer": "elif",
+       "text": "Als Anwältin? Schweigen. Als Elif? Reden, bevor es ein anderer tut. Es ist derselbe Satz, weißt du. Aber wer ihn sagt, macht den ganzen Unterschied."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Ich habe nichts gesehen. Das ist meine Aussage."
+    }
+   ]
+  },
+  {
+   "person": "azad",
+   "gruss": [
+    {
+     "wer": "azad",
+     "text": "Eins habe ich noch entwickelt. Willst du es sehen? Lieber nicht. Es ist von der Führung. Jonas kracht gegen die Rüstung, alle lachen. Nur eine lacht nicht. Sie steckt gerade etwas ein und weiß es selbst nicht."
+    },
+    "Er dreht das Bild um und legt es unter seinen Kameragurt. „Ich lösche nie etwas. Aber ich muss es auch nicht aufhängen.“"
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "azad",
+     "text": "Gute Nacht. Oder guten Morgen. Je nach Belichtung."
+    }
+   ]
+  },
+  {
+   "person": "berfin",
+   "gruss": [
+    "Berfin schreibt im Schein eines einzigen Teelichts. Sie schreibt, streicht durch, schreibt.",
+    {
+     "wer": "berfin",
+     "text": "Sag mir ein Wort, das nach drei Uhr nachts klingt."
+    },
+    {
+     "wer": "ich",
+     "text": "Fladenbrot."
+    },
+    {
+     "wer": "berfin",
+     "text": "Du bist keine Hilfe. Schreib ich auf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "berfin_entschuldigung6",
+     "frage": "Wie schreibt man eine Entschuldigung?",
+     "zeilen": [
+      {
+       "wer": "berfin",
+       "text": "Man fängt an und reißt es durch. Dann fängt man wieder an. Alle guten Entschuldigungen liegen irgendwo in kleinen Stücken. Die schlechten werden abgeschickt."
+      },
+      "Sie sieht dabei nicht zum Holzkorb. Sie sieht so deutlich nicht hin, dass man es bis zum Turm hört."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "berfin",
+     "text": "Das ist kein Gedicht. Das ist ein Ding."
+    }
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    "Annika ist wach, bewegt sich aber nicht. Tomasz’ Kopf liegt auf ihrem Arm.",
+    {
+     "wer": "annika",
+     "text": "Mein Arm ist seit einer Stunde eingeschlafen. Als Einziger von uns beiden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "annika_farben6",
+     "frage": "Welche Farbe hat die Stille hier?",
+     "zeilen": [
+      {
+       "wer": "annika",
+       "text": "Vorhin war sie dunkelblau. Jetzt ist ein Streifen drin, ganz dünn, hellgrün. Jemand hier will etwas sagen und tut es nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Nicht so hell, bitte."
+    }
+   ]
+  },
+  {
+   "person": "jonas",
+   "gruss": [
+    "Jonas schläft. Auf seinem Schoß liegt der Zeitplan. Er hat eine neue Zeile hineingeschrieben: „Drei Uhr. Sorgen machen. Fünf Minuten.“ Er hat sie abgehakt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Hinten anstellen."
+    }
+   ]
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Die Tür da geht nach dem Winter wieder zu wie neu. Drei Schrauben, ein Tropfen Öl. Ich hab’s mir angeschaut. Man kann nicht schlafen, wenn eine Tür so hängt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kamil_tueren6",
+     "frage": "Warum quietscht die Eisentür eigentlich?",
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Weil keiner sie fragt. Eine Tür quietscht nicht, um zu ärgern. Die sagt: Hier unten, bitte, einmal. Und dann kommt zwanzig Jahre niemand."
+      },
+      "Er merkt, dass das ein ziemlich guter Satz war, und sieht sich um, ob ihn jemand gehört hat."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Kann man kleben."
+    }
+   ]
+  },
+  {
+   "person": "derya",
+   "gruss": [
+    "Derya hat vier Mäntel übereinandergelegt und liegt obenauf wie auf einer Torte. Sie schläft und lächelt dabei, als hätte ihr gerade jemand ein Haus geschenkt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "derya",
+     "text": "Das geht auf mich."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Kaffee kann ich dir keinen machen. Kein Strom. Ich kann dir aber sagen, wie er schmecken würde."
+    },
+    {
+     "wer": "ich",
+     "text": "Bitte."
+    },
+    "Sie sagt es dir. Es dauert zwei Minuten, und du riechst ihn wirklich."
+   ],
+   "themen": [
+    {
+     "id": "selin_becher6",
+     "frage": "Dein Tablett steht auf der Truhe. Darf ich es bewegen?",
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Wenn du leise bist. Der dritte von links wackelt. Der wackelt immer. Ich nehm den nie weg, ich mag ihn."
+      }
+     ],
+     "wenn": [
+      "gw_streifen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Das ist kein Becher."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "l_fluestern",
+   "titel": "Zwei an der Truhe",
+   "text": [
+    "Rojda und Merle stehen am Turm-Fuß und flüstern. Es ist nicht nett, zu lauschen. Du tust es trotzdem."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "gw_gekniffen"
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "an_der_holztruhe",
+    "leute": [
+     "rojda",
+     "merle"
+    ],
+    "schwer": "leicht",
+    "ich": "turmtuer",
+    "saetze": [
+     {
+      "wer": "rojda",
+      "text": "Ich hab nichts gesagt. Ich hab gesagt, ich hab kein Gesicht gesehen."
+     },
+     {
+      "wer": "merle",
+      "text": "Danke."
+     },
+     {
+      "wer": "rojda",
+      "text": "Du hast gesagt, du hast gekniffen."
+     },
+     {
+      "wer": "merle",
+      "text": "Ja."
+     },
+     {
+      "wer": "rojda",
+      "text": "Aber da stand jemand, Merle. Neben der Tür. Mit deiner Wimper."
+     },
+     {
+      "wer": "merle",
+      "text": "Vielleicht hast du dich geirrt. Es war dunkel."
+     },
+     {
+      "wer": "rojda",
+      "text": "Da war es noch hell."
+     },
+     {
+      "wer": "merle",
+      "text": "Bitte, Rojda."
+     },
+     {
+      "wer": "rojda",
+      "text": "Okay. Ich wollte es nur einmal laut gesagt haben. Ganz leise laut."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "rojda",
+     "text": "Ist da jemand? Ich höre dich atmen. In Fis."
+    },
+    "Du sagst, du suchst ein Glas Wasser. Merle zeigt dir den Weg. Sie ist sehr höflich."
+   ]
+  },
+  {
+   "id": "l_merle",
+   "titel": "Wohin geht sie?",
+   "text": [
+    "Merle ist aufgestanden, in Socken. Sie geht durch die Turmtür und dreht sich dabei zweimal um."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "gw_nachts_kunibert"
+   ],
+   "gang": {
+    "art": "folgen",
+    "wer": "merle",
+    "start": "vor_eichentuer",
+    "schwer": "leicht",
+    "weg": [
+     {
+      "ort": "turmtuer",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_sicherungskasten",
+      "pause": 2
+     },
+     {
+      "ort": "treppe_unten",
+      "pause": 1,
+      "umdrehen": true
+     },
+     {
+      "ort": "an_kunibert",
+      "pause": 4
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "merle",
+     "text": "Oh! Ich … wollte nur Stufen zählen. Schlaf gut."
+    },
+    "Sie geht zurück ans Feuer. Eine Weile später steht sie wieder auf."
+   ],
+   "verloren": [
+    "Du hörst nur noch Socken auf Stein. Dann hörst du nichts mehr. Als du oben ankommst, ist da niemand. Zum Glück kann sie nicht schlafen, und du auch nicht."
+   ]
+  },
+  {
+   "id": "r_kunibert",
+   "art": "handgriff",
+   "titel": "Eine Rüstung um drei Uhr nachts",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine Rüstung um drei Uhr nachts",
+    "auftrag": "Leuchte ihn ab. Er hat bestimmt nichts dagegen.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "handschuh",
+      "x": 66,
+      "y": 60,
+      "gross": 1.8,
+      "dreh": 20
+     },
+     {
+      "was": "schraube",
+      "x": 22,
+      "y": 30,
+      "gross": 0.7
+     }
+    ],
+    "funde": [
+     {
+      "was": "stofffetzen",
+      "x": 74,
+      "y": 50,
+      "gross": 0.8,
+      "sicht": "lampe",
+      "id": "stoff",
+      "name": "Ein weißer Streifen",
+      "text": "Leinen, am verbogenen Handschuh. Darauf ein rotes Wäschezeichen: „Schartenfels sieben.“"
+     },
+     {
+      "was": "kratzer",
+      "x": 36,
+      "y": 34,
+      "gross": 0.8,
+      "sicht": "lampe",
+      "id": "kratzer",
+      "name": "Ein frischer Kratzer am Visier",
+      "text": "Es wurde aufgeklappt und schnell wieder zugeworfen. Vorher war es monatelang nicht bewegt worden. Man sieht es am Staub."
+     },
+     {
+      "was": "handabdruck",
+      "x": 48,
+      "y": 74,
+      "gross": 0.9,
+      "sicht": "lupe",
+      "id": "finger",
+      "name": "Eine kleine Hand im Staub",
+      "text": "Auf der Brust, dort, wo das Herz wäre. Jemand hat sich hier abgestützt. Oder um Verzeihung gebeten."
+     }
+    ],
+    "ende": "Wer hier vorbeikam, hatte es eilig, trug ein Laken und wollte etwas loswerden."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_entwurf",
+   "art": "handgriff",
+   "titel": "Eine Seite aus Merles Heft",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "gw_entwurf"
+   ],
+   "szene": {
+    "titel": "Eine Seite aus Merles Heft",
+    "auftrag": "Leg die Seite wieder zusammen.",
+    "handgriff": "brief",
+    "teile": 8,
+    "rand": "gerissen",
+    "tinte": "2f4a7a",
+    "format": "hoch",
+    "text": "Lieber Herr Lüddecke,\nich habe den Taler nicht gestohlen.\nEr war auf einmal in meiner Tasche.\nIch wollte ihn gleich zurücklegen,\naber da standen schon alle davor.\nDann haben Sie das mit der Dose gesagt,\nund ich war so froh.\nDann las ich, was Sie",
+    "stellen": [
+     {
+      "id": "froh",
+      "name": "„so froh“",
+      "text": "Sie hat dem Angebot geglaubt. Um elf war alles gut. Sie wollte genau das tun, worum er gebeten hatte.",
+      "worte": "so froh"
+     },
+     {
+      "id": "abbruch",
+      "name": "Der letzte Satz",
+      "text": "Hier hat der Stift ein Loch ins Papier gedrückt. Danach kommt nichts mehr, nur ein runder Fleck. Der Fleck ist keine Tinte.",
+      "worte": "was Sie"
+     }
+    ],
+    "ende": "„Was Sie.“ Was der Burgwart was? Was er geschrieben hat? Er schreibt doch nur Zettel.",
+    "frage": "An welcher Stelle hört die gute Nachricht auf?"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_becher",
+   "art": "reihe",
+   "titel": "Elf Becher und kein Pling",
+   "text": [
+    "Alle schlafen, und das soll so bleiben. In welcher Reihenfolge räumst du die Truhe leer?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Marlies’ Zettel unter den wackligen Becher falten",
+    "Das Tablett mit beiden Händen fassen",
+    "Es gerade anheben, ohne zu atmen",
+    "Es auf den Decken abstellen, nicht auf dem Stein"
+   ]
+  },
+  {
+   "id": "r_nacht",
+   "art": "handgriff",
+   "titel": "Drei Leute, zwei Minuten",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Drei Leute, zwei Minuten",
+    "auftrag": "Stell nach, wer wann wo war.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "rojda",
+     "burgwart",
+     "merle"
+    ],
+    "tuer": "turmtuer",
+    "plaetze": [
+     {
+      "ort": "am_sicherungskasten",
+      "id": "kasten",
+      "name": "Kasten"
+     },
+     {
+      "x": 17.5,
+      "y": 14.5,
+      "id": "tuer",
+      "name": "Eisentür"
+     },
+     {
+      "ort": "an_der_dose",
+      "id": "dose",
+      "name": "Dose"
+     },
+     {
+      "x": 19.5,
+      "y": 21.5,
+      "id": "versteck",
+      "name": "Versteck"
+     },
+     {
+      "ort": "an_kunibert",
+      "id": "kunibert",
+      "name": "Kunibert"
+     }
+    ],
+    "aussagen": [
+     "Rojda: „Das Gespenst stand schon an der Eisentür, als ich den Track gestartet habe.“",
+     "Burgwart: „Ich saß hinten im Dunkeln. Dann hat’s in meiner Dose geklimpert.“",
+     "Burgwart: „Da hab ich zugepackt. Am Handgelenk, mitten an der Dose.“",
+     "Rojda: „Ich bin vom Kasten nicht weg. Ich konnte gar nicht.“",
+     "Annika: „Kurz vor dem Schrei ging jemand an mir vorbei zurück ins Gewölbe.“"
+    ],
+    "momente": [
+     {
+      "zeit": "23:57",
+      "text": "Aus der Box heult Wind.",
+      "loesung": {
+       "rojda": "kasten",
+       "merle": "tuer",
+       "burgwart": "versteck"
+      },
+      "einwaende": {
+       "merle": "Rojda hat das Gespenst vor dem Knall an der Eisentür gesehen.",
+       "burgwart": "Er wollte zusehen, ohne gesehen zu werden."
+      }
+     },
+     {
+      "zeit": "23:58:15",
+      "text": "Es ist dunkel, und etwas klimpert.",
+      "loesung": {
+       "rojda": "kasten",
+       "merle": "dose",
+       "burgwart": "versteck"
+      },
+      "einwaende": {
+       "burgwart": "Er hat gewartet, bis der Taler lag.",
+       "merle": "Das Klimpern kam aus der Kaffeedose."
+      }
+     },
+     {
+      "zeit": "23:58:20",
+      "text": "„Hab ich dich!“",
+      "loesung": {
+       "rojda": "kasten",
+       "merle": "dose",
+       "burgwart": "dose"
+      },
+      "einwaende": {
+       "burgwart": "Er hat ihr Handgelenk gepackt. So lang ist kein Arm.",
+       "rojda": "Sie hatte die Hand noch am Hebel."
+      }
+     },
+     {
+      "zeit": "23:58:50",
+      "text": "Ein Visier klappert.",
+      "loesung": {
+       "rojda": "kasten",
+       "merle": "kunibert",
+       "burgwart": "dose"
+      },
+      "haltung": {
+       "burgwart": "liegt"
+      },
+      "einwaende": {
+       "merle": "Der Schlüsselbund kam nicht von allein in den Helm."
+      }
+     },
+     {
+      "zeit": "23:59:40",
+      "text": "Drüben am Kamin ruft jemand Adnans Namen.",
+      "loesung": {
+       "rojda": "kasten",
+       "merle": "-",
+       "burgwart": "dose"
+      },
+      "haltung": {
+       "burgwart": "liegt"
+      },
+      "einwaende": {
+       "merle": "Annika hat gespürt, wie jemand ins Gewölbe zurückging."
+      }
+     }
+    ],
+    "ende": "Keine zwei Minuten. In der ersten Hälfte wollte sie alles gutmachen. In der zweiten hat sie es schlimmer gemacht.",
+    "id": "r_nacht"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "gw_heft",
+    "gw_nur_einer"
+   ],
+   "zeilen": [
+    "Eckehard. Er hat den Namen genau einem Menschen gegeben. Und hier steht er, in Merles schönster Schulschrift."
+   ],
+   "gibt": [
+    "gw_name_merle"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_reden6",
+   "text": "Sprich mit dem Burgwart. Er ist wach.",
+   "hilfen": [
+    "Er sitzt im Sessel am Kamin und tut so, als ob er schläft."
+   ],
+   "fertig": [
+    "m_noch_nicht",
+    "gw_nicht_ernst"
+   ]
+  },
+  {
+   "id": "z_lejla6",
+   "text": "Lejla wollte, dass du sie später fragst.",
+   "hilfen": [
+    "Sie sitzt neben Merle am Kamin."
+   ],
+   "fertig": [
+    "gw_merle_blass",
+    "gw_beamtin"
+   ]
+  },
+  {
+   "id": "z_fluestern6",
+   "text": "Hör nach, wer da am Turm-Fuß flüstert.",
+   "hilfen": [
+    "Geh zur Turmtür und bleib ungesehen."
+   ],
+   "wenn": [
+    "ereignis:stimmen"
+   ],
+   "fertig": [
+    "gw_gekniffen"
+   ]
+  },
+  {
+   "id": "z_seite6",
+   "text": "Eine Seite fehlt. Papier brennt gut, aber nicht von allein.",
+   "hilfen": [
+    "Sieh in den Korb mit dem Anmachholz neben dem Kamin."
+   ],
+   "wenn": [
+    "gw_heft"
+   ],
+   "fertig": [
+    "gw_entwurf"
+   ]
+  },
+  {
+   "id": "z_folgen6",
+   "text": "Folge Merle, ohne dass sie es merkt.",
+   "hilfen": [
+    "Sie geht durch die Turmtür. Halte Abstand."
+   ],
+   "wenn": [
+    "ereignis:sie_geht"
+   ],
+   "fertig": [
+    "gw_nachts_kunibert"
+   ]
+  },
+  {
+   "id": "z_kunibert6",
+   "text": "Was wollte sie bei Kunibert?",
+   "hilfen": [
+    "Such die Rüstung auf dem ersten Absatz ab.",
+    "Für das Visier brauchst du jemanden, der mitkommt. Diyar kennt sich mit Rüstungen aus. Leider.",
+    "Der Streifen gehört zu einem Laken. Wo würdest du am Turm-Fuß eins verstecken?"
+   ],
+   "wenn": [
+    "gw_nachts_kunibert"
+   ],
+   "fertig": [
+    "gw_streifen",
+    "gw_bund_gefunden",
+    "gw_laken"
+   ]
+  },
+  {
+   "id": "z_hergang6",
+   "text": "Setz die zwei Minuten zusammen.",
+   "hilfen": [
+    "Geh an die Festtafel. Du hast Zuckerwürfel und einen Korken."
+   ],
+   "wenn": [
+    "gw_laken",
+    "gw_bund_gefunden",
+    "gw_gekniffen"
+   ],
+   "fertig": [
+    "gw_hergang"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Zu. Aber du bist ihm heute Nacht näher als sonst. Irgendwo in dieser Burg liegt der Schlüssel, und jemand weiß, wo."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Draußen knackt ein Ast. Ein Fuchs vielleicht."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "regal_links",
+   "zeilen": [
+    "Tomasz’ Torte steht unter einer Glocke aus Salatschüssel und Klebeband. Daran hängt ein Zettel: „Ich zähle die Zinnen.“"
+   ]
+  },
+  {
+   "id": "tiefkuehltruhe",
+   "zeilen": [
+    "Erbsen, Erbsen, Erbsen. Und ganz unten ein Eis am Stiel mit einem Namensschild: „Kunibert.“"
+   ]
+  },
+  {
+   "id": "tonne",
+   "zeilen": [
+    "Kartoffelschalen, eine Lesebrille ohne Gläser und ein Stadtplan von Paris. Eine Reise ist darin eingezeichnet. Sie wurde nie gemacht, das Papier ist noch ganz glatt."
+   ]
+  },
+  {
+   "id": "waeschekorb",
+   "zeilen": [
+    "Laken, alle mit demselben roten Zeichen. Eins bis sechs, acht bis zwölf. Die Sieben fehlt."
+   ]
+  },
+  {
+   "id": "brunnen",
+   "zeilen": [
+    "Das Geleucht brennt ruhig. Unten auf dem Wasser schwimmt ein Stern. Vielleicht ist es auch nur dein Zwanzigcentstück."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "stimmen",
+   "zeilen": [
+    "Hinter dir raschelt eine Decke. Als du dich umdrehst, ist Merles Platz leer. Lejla schläft mit offenem Mund.",
+    "Vom Turm her kommt ein Flüstern. Zwei Stimmen, ganz nah beieinander."
+   ],
+   "wenn": [
+    "m_noch_nicht",
+    "gw_merle_blass"
+   ],
+   "titel": "Socken auf Stein",
+   "personen": {
+    "rojda": [
+     20.5,
+     15.5
+    ],
+    "merle": [
+     19.5,
+     14.5
+    ]
+   }
+  },
+  {
+   "id": "sie_geht",
+   "zeilen": [
+    "Beide sind zurückgekommen, erst Rojda, dann Merle. Du hast die Augen zugemacht und so gleichmäßig geatmet, dass Diyar stolz gewesen wäre.",
+    "Zehn Minuten später steht Merle wieder auf. Diesmal geht sie allein."
+   ],
+   "wenn": [
+    "gw_gekniffen",
+    "gw_nicht_ernst"
+   ],
+   "titel": "Drei Uhr",
+   "personen": {
+    "rojda": "an_der_nische",
+    "merle": [
+     14.5,
+     16.5
+    ]
+   }
+  },
+  {
+   "id": "bund6",
+   "zeilen": [
+    "Er ist schwer und kalt. Damit geht das Burgtor auf und das Torhaus. Und im Torhaus steht das grüne Telefon.",
+    {
+     "wer": "diyar",
+     "text": "Damit könnten wir raus. Oder jemanden anrufen."
+    },
+    "Er fragt nicht. Er sagt es nur und sieht dich an, sehr müde und sehr freundlich."
+   ],
+   "wenn": [
+    "gw_bund_gefunden"
+   ],
+   "titel": "Der Bund in deiner Hand",
+   "zu": "an_kunibert",
+   "wahl": {
+    "frage": "Was machst du mit den Schlüsseln?",
+    "optionen": [
+     {
+      "id": "stecken",
+      "text": "Sie zurück in den Helm legen. Jemand soll sie selbst holen dürfen.",
+      "zeilen": [
+       "Das Visier klappt zu. Es klingt wie ein Topfdeckel. Diyar zuckt nicht einmal.",
+       {
+        "wer": "diyar",
+        "text": "Der Burgwart ist stabil. Bis sieben kann er warten. Und wer auch immer bis dahin mutig wird, hat noch etwas zurückzubringen."
+       }
+      ],
+      "gibt": [
+       "g_bund_gelassen"
+      ]
+     },
+     {
+      "id": "nehmen",
+      "text": "Sie einstecken. Falls es dem Burgwart schlechter geht.",
+      "zeilen": [
+       {
+        "wer": "diyar",
+        "text": "Gut. Dann schlafe ich ruhiger. Also, ich schlafe gar nicht. Aber dann schlafe ich ruhiger nicht."
+       },
+       "Der Bund zieht deine Manteltasche nach unten, die ganze Nacht lang. Man vergisst ihn keinen Schritt lang."
+      ],
+      "gibt": [
+       "g_bund_genommen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "aufgeschrieben",
+   "zeilen": [
+    "Du liest dir alles noch einmal durch. Es stimmt. Es ist die traurigste Rechnung, die je aufgegangen ist.",
+    "Nur an einer Stelle hakt es. Der Alte hat vor allen gesagt: „Dann frag ich nicht, wer.“ Trotzdem hatte sie Angst, dass er anruft. Sie hatte so viel Angst, dass sie ihm die Schlüssel wegnahm.",
+    "Irgendetwas muss dazwischen passiert sein. Zwischen elf und Mitternacht. „Dann las ich, was Sie …“",
+    "Sie hat etwas gelesen. Und es passt in keine deiner Minuten."
+   ],
+   "wenn": [
+    "gw_hergang",
+    "ereignis:bund6",
+    "gw_beamtin",
+    "gw_entwurf"
+   ],
+   "titel": "Die leere Zeile",
+   "zu": "an_der_festtafel"
+  }
+ ]
+}

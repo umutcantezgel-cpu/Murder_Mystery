@@ -59,9 +59,9 @@ void spiele(ErmittlungsStand s, {int wahl = 0, void Function()? jeSchritt}) {
         tat();
       }
       // Dieselbe Sache kann später mehr bewirken: Jede Reaktion zählt für sich.
-      for (final (i, r) in (s.kapitel.gespraechMit[p]?.reaktionen ?? const <Reaktion>[]).indexed) {
+      for (final (i, r) in (s.gespraechMit(p)?.reaktionen ?? const <Reaktion>[]).indexed) {
         final f = r.fakten.where(s.weiss).firstOrNull;
-        if (f == null || !gilt(r.wenn, s.weiss) || !gezeigt.add('$p:$i')) continue;
+        if (f == null || !gilt(r.wenn, s.weiss) || !gezeigt.add('${s.gespraechMit(p)?.id}:$i')) continue;
         s.zeige(p, f);
         tat();
       }
