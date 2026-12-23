@@ -52,6 +52,7 @@
   "nachtexpress_09",
   "sendeschluss_01",
   "sendeschluss_02",
+  "sendeschluss_03",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -634,6 +635,17 @@
     "en": "At nine the lights go out. At one minute past nine they come back on, and the whole country admires a dead man. The trouble is, he really is one."
    },
    "minuten": 55
+  },
+  "sendeschluss_03": {
+   "titel": {
+    "de": "Zwölf Teller",
+    "en": "Twelve Plates"
+   },
+   "untertitel": {
+    "de": "Eine blinde Dame hat sechs Schritte gehört, die es nicht geben darf. Es soll ein Tonband geben. Und überall in diesem Haus hat jemand etwas zu verstecken, das mit dem Mord nichts zu tun hat.",
+    "en": "A blind lady has heard six footsteps that ought not to exist. There is said to be a tape. And everywhere in this building somebody has something to hide that has nothing to do with the murder."
+   },
+   "minuten": 50
   },
   "abendfrieden_01": {
    "titel": {
@@ -1350,6 +1362,15 @@
   "sd_drohung": "sendeschluss_02",
   "sd_alibis": "sendeschluss_02",
   "sd_wort": "sendeschluss_02",
+  "sd_drei": "sendeschluss_03",
+  "sd_tuer": "sendeschluss_03",
+  "sd_mikrofone": "sendeschluss_03",
+  "sd_kanaele": "sendeschluss_03",
+  "sd_teller": "sendeschluss_03",
+  "sd_zettel_birne": "sendeschluss_03",
+  "sd_rueckseite": "sendeschluss_03",
+  "sd_im_schrei": "sendeschluss_03",
+  "sd_vera_frei": "sendeschluss_03",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",

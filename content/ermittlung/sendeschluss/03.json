@@ -1,0 +1,1690 @@
+{
+ "format": "ermittlung/1",
+ "id": "sendeschluss_03",
+ "akte": "sendeschluss",
+ "nr": 3,
+ "titel": "Zwölf Teller",
+ "untertitel": "Eine blinde Dame hat sechs Schritte gehört, die es nicht geben darf. Es soll ein Tonband geben. Und überall in diesem Haus hat jemand etwas zu verstecken, das mit dem Mord nichts zu tun hat.",
+ "minuten": 60,
+ "start": "an_der_pforte",
+ "zeit": "nacht",
+ "braucht": [
+  "sd_acht",
+  "sd_alibis",
+  "sd_wort",
+  "sd_getauscht",
+  "sd_vorher",
+  "sd_zu",
+  "sd_faden",
+  "sd_tasche"
+ ],
+ "nimmt": [
+  "sd_fahrkarte",
+  "sd_drohung"
+ ],
+ "ende": [
+  "ereignis:e_zeitung"
+ ],
+ "tot": [
+  "quast"
+ ],
+ "vorspann": [
+  "Fünf vor zehn. Du sitzt auf Herrn Knopps Stuhl und hast sechs Striche auf seine Zeitung gemalt.",
+  "Sechs Schritte auf blankem Holz. Du hast sie nicht gehört. Dabei hast du zugehört, mit beiden Ohren, zwölf Meter entfernt. Du hast nur auf das gehört, was du erwartet hast.",
+  "Es gibt ein paar Dinge, die du jetzt gern hättest. Ein Tonband dieser Minute. Einen Kaffee. Und eine Erklärung dafür, warum in der Kantine zwölf Teller fehlen.",
+  "Das Letzte ist vermutlich unwichtig. Aber in deinem Beruf sagt man das immer erst hinterher."
+ ],
+ "abspann": [
+  "„Der erfährt nichts mehr davon.“ Man kann den Satz harmlos lesen. Du liest ihn dreimal, und er wird mit jedem Mal weniger harmlos.",
+  "Voss hat gezählt, die ganze Minute lang, sagt Hedda. Mit einem Husten bei vierzig. Aber zählen kann man auch im Gehen.",
+  "Es ist halb elf. In den Wohnzimmern sitzen sie noch immer und warten.",
+  "Im Fundus schaukeln sieben leere Bügel. Du hast sie gezählt. Eben waren es acht."
+ ],
+ "personen": {
+  "voss": "am_schwarzen_brett",
+  "hedda": "am_mischpult",
+  "enzo": "am_lichtpult",
+  "bruno": "am_kamerakoffer",
+  "vera": "am_papierfarn",
+  "thea": "an_der_kleiderstange",
+  "marlies": [
+   9.5,
+   21.5
+  ],
+  "poldi": "am_kuehlschrank"
+ },
+ "fakten": [
+  {
+   "id": "sd_drei",
+   "titel": "Drei hin, drei zurück",
+   "text": "Die sechs Schritte auf dem Parkett passen nur zu einem Weg: aus dem Studio zum Sessel und zurück. Auf dem Linoleum im Studio hört man nichts. Thea und Marlies in der Maske hätten zehn gebraucht.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_schnipsel",
+   "titel": "Nur ihr zwei wusstet es",
+   "text": "Marlies hat niemandem erzählt, dass ihr Zettel in acht Stücke zerrissen war. Hedda weiß es trotzdem.",
+   "art": "aussage"
+  },
+  {
+   "id": "sd_tuer",
+   "titel": "Die Tür quietschte um acht",
+   "text": "Während Herr Knopp laut Abschied nahm, ging die Tür zum Autorenzimmer auf und wieder zu. Quast war da schon in der Kulisse. Jemand holte den Brieföffner, und zwar genau dann, als es im Flur laut war.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_mikro",
+   "titel": "Ein Mikrofon im Serviettenschwan",
+   "text": "Es stand auf dem Tisch in der Kantine und war eingeschaltet. Der Draht führt zur Tonkabine. Auf dem Pflaster steht „Kantine“, also gibt es noch andere.",
+   "art": "ding"
+  },
+  {
+   "id": "sd_mikrofone",
+   "titel": "Hedda hört das ganze Haus",
+   "text": "In den Pausen bleiben ihre Mikrofone offen: Kantine, Flur, Regie, Kulisse. Sie nimmt alles auf und löscht wenig. Niemand im Haus weiß davon.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_kanaele",
+   "titel": "Im Hof knistert Butterbrotpapier",
+   "text": "Acht Leute sind im Haus, und du hast alle acht gezählt. Draußen im vereisten Hof klopfte jemand gegen Blech und aß etwas.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_teller",
+   "titel": "Zwölf Teller unter dem Kies",
+   "text": "Poldi hat sie für ein einziges Geräusch zerbrochen und in der Kieskiste begraben. Seitdem klingt jeder seiner Schritte ganz leise hell nach. Kein anderer Schritt im Haus klingt so.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_reis",
+   "titel": "Reis auf dem Scheinwerfer",
+   "text": "Der Scheinwerfer war auf einer Hochzeit. Er gehört dem Haus und hätte dort nicht sein dürfen.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "sd_zettel_birne",
+   "titel": "Der Zettel an Enzos Pult",
+   "text": "Kurz vor acht klebte er am Lichtpult. Enzo wechselte die Birne, und drei Minuten lang lag das Tischchen im Dunkeln. Die alte Birne war heil.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "BIRNE ÜBER DEM TISCHCHEN FLACKERT. BITTE GLEICH WECHSELN.",
+    "Auf der Rückseite, in anderer Schrift: „… hat mir und meiner Mutter sehr gefallen, und wir hoffen“"
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile sagt etwas über den, der es schrieb?",
+    "loesung": [
+     1
+    ],
+    "text": "Der Zettel ist aus einem Brief herausgerissen. Jemand schrieb nicht auf irgendein Papier, sondern auf das, was gerade zur Hand war. Fremde Post.",
+    "gibt": [
+     "sd_rueckseite"
+    ]
+   }
+  },
+  {
+   "id": "sd_rueckseite",
+   "titel": "Aus einem Brief gerissen",
+   "text": "Der Zettel an Enzos Pult stammt aus einem Brief von Zuschauern. Davon stehen im ganzen Haus Waschkörbe voll herum.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "sd_im_schrei",
+   "titel": "Drei Schritte mitten im Schrei",
+   "text": "Auf dem Band geht jemand mit harten Absätzen drei Schritte zum Sessel. Dann kommt der Schrei, und darunter gehen drei Schritte zurück. Wer da ging, hat den Schrei benutzt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "sd_vera_frei",
+   "titel": "Vera kann es nicht gewesen sein",
+   "text": "Während der Mörder vom Sessel fortging, schrie sie neben Poldis Tisch. Das ganze Land kann es bezeugen.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "sessel",
+   "ort": "am_ohrensessel",
+   "titel": "Neben dem Ohrensessel",
+   "text": [
+    "Jemand hat eine Decke über den Sessel gelegt. Du stehst auf dem einzigen Parkett des Hauses. Bruno bohnert es jeden Mittwoch, damit sich das Licht darin spiegelt."
+   ],
+   "handgriffe": [
+    {
+     "id": "hinten",
+     "text": "Von der Kulissentür bis zum Sessel gehen",
+     "zeilen": [
+      "Du ziehst einen Schuh aus und klopfst mit dem Absatz mit, sonst hört man deine Gummisohlen nicht. Fünf Schritte hin. Fünf zurück. Zusammen zehn."
+     ]
+    },
+    {
+     "id": "vorn",
+     "text": "Vom Studio bis zum Sessel gehen",
+     "zeilen": [
+      "Draußen im Studio liegt Linoleum. Darauf hört man nichts, nicht einmal den Absatz. Dann beginnt das Parkett. Drei Schritte hin. Drei zurück. Zusammen sechs."
+     ]
+    },
+    {
+     "id": "schluss",
+     "text": "Woher kamen die sechs Schritte?",
+     "zeilen": [
+      "Du ziehst deinen Schuh wieder an. Vom Farn her sieht Vera dir zu. „Ist das jetzt Polizeiarbeit?“, fragt sie. Du sagst Ja. Es ist dir ein wenig peinlich."
+     ],
+     "gibt": [
+      "sd_drei"
+     ],
+     "wenn": [
+      "griff:sessel.hinten",
+      "griff:sessel.vorn",
+      "!raetsel:r_woher"
+     ],
+     "raetsel": "r_woher"
+    }
+   ]
+  },
+  {
+   "id": "schwan",
+   "ort": "kantinentisch",
+   "titel": "Neun Servietten, neun Schwäne",
+   "text": [
+    "Die Feier steht noch da und weiß nicht, dass sie ausfällt. Einer der Schwäne ist dicker als die anderen. Außerdem summt er."
+   ],
+   "handgriffe": [
+    {
+     "id": "schwan",
+     "text": "Den dicken Schwan auseinanderfalten",
+     "zeilen": [
+      "Du sagst „Guten Abend, Hedda“ in den Schwan. Zwei Türen weiter fällt etwas um."
+     ],
+     "gibt": [
+      "f_mikro"
+     ],
+     "raetsel": "r_schwan"
+    }
+   ]
+  },
+  {
+   "id": "pult",
+   "ort": "mischpult",
+   "titel": "Heddas Mischpult",
+   "text": [
+    "Ein Regler für jedes Zimmer. Neben jedem klebt ein Pflaster mit dem Namen. Einige sind abgegriffen, andere sehen neu aus.",
+    {
+     "wer": "hedda",
+     "text": "Einmal dürfen Sie. Aber man lacht nicht mit. Das ist die einzige Regel."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_hedda"
+   ],
+   "handgriffe": [
+    {
+     "id": "drehen",
+     "text": "In die Zimmer hineinhören",
+     "zeilen": [
+      "Es ist ein merkwürdiges Gefühl. Du kennst jetzt lauter Geheimnisse, und alle Leute darin klingen netter als vorher."
+     ],
+     "gibt": [
+      "sd_kanaele"
+     ],
+     "wenn": [
+      "!raetsel:r_kanaele"
+     ],
+     "raetsel": "r_kanaele"
+    }
+   ]
+  },
+  {
+   "id": "sofa_quast",
+   "ort": "beim_toten",
+   "titel": "Bei Quast",
+   "text": [
+    "Jemand hat ihm ein Kissen unter den Kopf geschoben. Auf dem Samt liegt ein Stück Pflaumenkuchen auf einer Untertasse. Es ist nicht vernünftig. Du lässt es liegen."
+   ],
+   "handgriffe": [
+    {
+     "id": "reden",
+     "text": "Ihm sagen, was du bisher hast",
+     "zeilen": [
+      "„Sechs Schritte“, sagst du. „Ein Zettel. Eine Tür, die quietscht.“ Er hätte jetzt gefragt, wie es ausgeht. Du hättest gesagt: Dafür bin ich nicht zuständig. Und dann hättet ihr beide gelacht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fenster_flur",
+   "ort": "wanduhr_flur",
+   "titel": "Die Wanduhr im Flur",
+   "text": [
+    "Sie geht auf die Sekunde richtig. Voss stellt sie jeden Morgen nach seinem Ei. Darunter hängt eine Tafel mit einer Zahl: „Tage ohne Panne“. Jemand hat die Einunddreißig ausgewischt und noch nichts Neues hingeschrieben."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kieskiste",
+   "ort": "kieskiste",
+   "titel": "Die Kieskiste",
+   "text": [
+    "Hier hat Poldi heute Abend acht Schritte gemacht. Es sind noch acht Mulden darin, vier große und vier kleine. Der Lord und die Lady."
+   ],
+   "handgriffe": [
+    {
+     "id": "graben",
+     "text": "Im Kies graben",
+     "zeilen": [
+      "Du legst die größte Scherbe obenauf. Sie macht ein feines helles Geräusch, wenn sie die Steine berührt. Fast wie eine Glocke."
+     ],
+     "gibt": [
+      "sd_teller"
+     ],
+     "raetsel": "r_scherben"
+    }
+   ]
+  },
+  {
+   "id": "scheinwerfer",
+   "ort": "scheinwerfer_1",
+   "titel": "Ein Scheinwerfer mit Reis",
+   "text": [
+    "Auf dem Gehäuse liegen Reiskörner. In einer Ritze steckt ein winziges Schleierkraut. Dieser Scheinwerfer hat in letzter Zeit etwas Schönes gesehen."
+   ],
+   "handgriffe": [
+    {
+     "id": "reis",
+     "text": "Den Reis einstecken",
+     "zeilen": [
+      "Sieben Körner. Man wirft sie nicht im Studio. Man wirft sie vor einer Kirche."
+     ],
+     "gibt": [
+      "f_reis"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "birne",
+   "ort": "lichtpult",
+   "titel": "Die alte Birne",
+   "text": [
+    "Enzo hat sie in Watte gelegt. Er wirft keine Birne weg, die noch atmet."
+   ],
+   "wenn": [
+    "sd_zettel_birne"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen",
+     "text": "Gegen das Licht halten",
+     "zeilen": [
+      "Du schraubst sie ein. Sie leuchtet sofort und flackert kein bisschen. Jemand brauchte drei Minuten Schatten und hat sie sich schriftlich bestellt."
+     ],
+     "raetsel": "r_birne"
+    }
+   ]
+  },
+  {
+   "id": "maschine",
+   "ort": "tonbandmaschine",
+   "titel": "Die Tonbandmaschine",
+   "text": [
+    "Zwei Spulen, groß wie Kuchenteller. Hedda legt das Band ein, dreht einen Knopf in zwei Sekunden genau richtig und schiebt dir einen Kopfhörer hin.",
+    {
+     "wer": "hedda",
+     "text": "Neun Uhr. Machen Sie die Augen zu. Dann sind Sie wieder dort."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_hedda",
+    "sd_teller",
+    "sd_drei"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Die Dunkelminute anhören",
+     "zeilen": [
+      "Du nimmst den Kopfhörer ab. Deine Hände sind kalt. Es ist etwas anderes, ob man etwas weiß oder ob man es hört."
+     ],
+     "gibt": [
+      "sd_im_schrei"
+     ],
+     "raetsel": "r_minute"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "vera",
+   "gruss": [
+    "Vera sitzt noch immer neben dem Farn. Auf ihrem Schoß liegt ein Brief, den sie seit einer Stunde beantworten will."
+   ],
+   "themen": [
+    {
+     "id": "vera_gehen",
+     "frage": "Möchten Sie nicht lieber woanders sitzen?",
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Jemand muss doch bei ihm bleiben. Man lässt einen Kollegen nicht allein auf der Bühne liegen."
+      }
+     ]
+    },
+    {
+     "id": "vera_mochten",
+     "frage": "Mochten Sie ihn?",
+     "zeilen": [
+      "Sie braucht lange für die Antwort. „Er hat mir jeden Mittwoch die schönsten Sätze gegeben“, sagt sie. „Und nie einen für mich.“"
+     ]
+    },
+    {
+     "id": "vera_farn",
+     "frage": "Der Farn ist aus Papier.",
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Seit Folge eins. Ich gieße ihn trotzdem. Er war nie undankbar."
+      }
+     ]
+    },
+    {
+     "id": "vera_blind",
+     "frage": "Eine Dame aus Kassel hört die Serie nur. Am Telefon.",
+     "zeilen": [
+      "Zum ersten Mal heute Abend dreht Vera sich zu dir um, ohne auf das Licht zu achten.",
+      {
+       "wer": "vera",
+       "text": "Dann hat sie mein Kleid nie gesehen. Und mein Gesicht nicht. Nur den Schrei."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie hat eine sehr genaue Meinung dazu."
+      },
+      {
+       "wer": "vera",
+       "text": "So. Hat sie die."
+      }
+     ],
+     "gibt": [
+      "m_vera_kassel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_wort"
+     ],
+     "zeilen": [
+      {
+       "wer": "vera",
+       "text": "Sie haben gelauscht. Dann haben Sie ja auch gehört, dass es nichts zu hören gab."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "vera",
+     "text": "Leiser, bitte. Er liegt doch da."
+    }
+   ]
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    "Hedda hat die Augen geschlossen. In den Kopfhörern läuft nichts, das siehst du an den Zeigern.",
+    {
+     "wer": "hedda",
+     "text": "Kommen Sie ruhig herein. Die Dame aus Kassel hatte eine schöne Stimme."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hedda_band",
+     "frage": "Gibt es von der Sendung ein Tonband?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Nein. Bänder sind teuer. Ich lösche alles gleich danach. So ist die Vorschrift."
+      },
+      "Hinter ihr steht die Tonbandmaschine. Sie ist aus. Eine Fliege sitzt darauf und wärmt sich die Füße."
+     ]
+    },
+    {
+     "id": "hedda_kassel",
+     "frage": "Woher wissen Sie von der Dame aus Kassel?",
+     "zeilen": [
+      "Sie macht die Augen auf.",
+      {
+       "wer": "hedda",
+       "text": "Das haben Sie eben erzählt."
+      },
+      "Hast du nicht."
+     ]
+    },
+    {
+     "id": "hedda_marlies",
+     "frage": "Wie geht es den anderen, was meinen Sie?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Marlies macht mir Sorgen. Sie hat heute schon ihren Zettel zerrissen, in acht Stücke. Und Enzo redet mit seinen Lampen. Italienisch, das macht er nur, wenn es schlimm ist."
+      },
+      "Es klingt freundlich. Es klingt, als wäre sie dabei gewesen. Du hast sie heute kein einziges Mal außerhalb dieser Kabine gesehen, außer um halb sieben."
+     ]
+    },
+    {
+     "id": "hedda_summen",
+     "frage": "Sie summen wieder.",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Tu ich das? Vier Töne. Dann ist es gut. Wenn ich damit aufhöre, müssen Sie sich Sorgen machen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Zu weit weg vom Mikrofon."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_hedda"
+   ]
+  },
+  {
+   "person": "marlies",
+   "gruss": [
+    "Marlies sitzt auf dem Sofa für Besucher. Seit das Haus steht, ist sie vermutlich der erste Mensch, der hier auf etwas wartet."
+   ],
+   "themen": [
+    {
+     "id": "marlies_schnipsel",
+     "frage": "Wem haben Sie erzählt, dass Ihr Zettel zerrissen war?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Niemandem! Sie waren doch dabei. Ich habe es Ihnen gesagt, und dem Besen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dass es acht Stücke waren?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Das weiß nicht einmal der Besen."
+      }
+     ],
+     "gibt": [
+      "f_schnipsel"
+     ]
+    },
+    {
+     "id": "marlies_auswendig",
+     "frage": "Warum lernen Sie es nicht auswendig?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ich kann es auswendig. Jedes Wort. Aber wenn der Zettel da liegt, brauche ich ihn nicht. Und wenn er fort ist, bin ich auch fort. Verstehen Sie das?"
+      },
+      "Du denkst an dein Dienstbuch und nickst."
+     ],
+     "wenn": [
+      "f_schnipsel"
+     ]
+    },
+    {
+     "id": "marlies_tuer",
+     "frage": "Sie waren kurz vor acht im Flur. Haben Sie noch etwas gehört?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Herr Quast hat aufgelegt, ist herausgekommen und zur Kulisse gegangen. Dann hat Herr Knopp sich verabschiedet, sehr laut, mit den Spikes. Und mittendrin hat die Tür zum Autorenzimmer gequietscht. Zweimal."
+      },
+      {
+       "wer": "ich",
+       "text": "Obwohl Quast schon fort war."
+      },
+      {
+       "wer": "marlies",
+       "text": "Ich dachte, es ist Poldi. Er wollte das Quietschen schon lange haben."
+      }
+     ],
+     "gibt": [
+      "sd_tuer"
+     ]
+    },
+    {
+     "id": "marlies_mutter",
+     "frage": "Schaut Ihre Mutter zu?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Jeden Abend. Sie sitzt im guten Kleid davor, weil sie glaubt, ich könnte sie sehen. Heute hat sie bis zum Schluss auf mich gewartet, und dann kam eine Tafel."
+      }
+     ]
+    },
+    {
+     "id": "marlies_dame",
+     "frage": "Die nette Dame mit der Fahrkarte. Kannten Sie sie?",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Nein. Sie sagte, ich hätte eine Stimme, die man nicht verschwenden darf. Das hat noch nie jemand gesagt. Und dann musste ich ja nur etwas auf einen Tisch legen."
+      },
+      "Sie hört plötzlich auf zu reden und sieht auf ihre Hände. Du wartest. Diesmal kommt nichts mehr."
+     ],
+     "wenn": [
+      "sd_fahrkarte"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marlies",
+     "text": "Es folgt eine Tonstörung."
+    }
+   ]
+  },
+  {
+   "person": "hedda",
+   "gruss": [
+    "Hedda hat dir einen Stuhl hingeschoben. Es ist der einzige zweite Stuhl, den du in dieser Kabine je gesehen hast."
+   ],
+   "themen": [
+    {
+     "id": "hedda_mittag",
+     "frage": "Morgen esse ich mit Ihnen zu Mittag.",
+     "zeilen": [
+      "Sie legt den Kopf schräg, als wäre das ein sehr seltenes Geräusch.",
+      {
+       "wer": "hedda",
+       "text": "Erbsensuppe. Von Mittwoch."
+      }
+     ]
+    },
+    {
+     "id": "hedda_nachmittag",
+     "frage": "Haben Sie auch den Nachmittag aufgenommen?",
+     "zeilen": [
+      {
+       "wer": "hedda",
+       "text": "Ein paar Stunden. Meistens Kuchen. Ich höre es noch durch. Wenn etwas dabei ist, sage ich es Ihnen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hedda",
+     "text": "Pst. Ich spule."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_hedda"
+   ],
+   "id": "hedda#2"
+  },
+  {
+   "person": "poldi",
+   "gruss": [
+    "Poldi steht vor dem offenen Kühlschrank und hört ihm zu. „As“, sagt er. „Früher war das ein A.“"
+   ],
+   "themen": [
+    {
+     "id": "poldi_teller",
+     "frage": "Zwölf Teller, Poldi.",
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Die Katze."
+      },
+      {
+       "wer": "ich",
+       "text": "Es gibt keine Katze."
+      },
+      {
+       "wer": "poldi",
+       "text": "Drum hat sie ja auch niemand erwischt."
+      }
+     ]
+    },
+    {
+     "id": "poldi_wort",
+     "frage": "Und das andere Geheimnis? Das von Vera?",
+     "zeilen": [
+      "Er setzt die Mütze wieder auf. Damit ist er wieder im Dienst.",
+      {
+       "wer": "poldi",
+       "text": "Die Teller waren meine. Die durfte ich zerbrechen. Das andere gehört mir nicht."
+      }
+     ],
+     "gibt": [
+      "m_poldi_wort"
+     ],
+     "wenn": [
+      "m_poldi_offen"
+     ]
+    },
+    {
+     "id": "poldi_schachtel",
+     "frage": "Was ist in der grauen Schachtel auf Ihrem Tisch?",
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Ein Band. Mit einem Geräusch."
+      },
+      {
+       "wer": "ich",
+       "text": "Mit welchem?"
+      },
+      {
+       "wer": "poldi",
+       "text": "Mit einem alten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "sd_teller"
+     ],
+     "zeilen": [
+      "Er nimmt die Mütze ab. Es dauert, bis er die richtige Stelle für sie gefunden hat.",
+      {
+       "wer": "poldi",
+       "text": "Folge vier. Im Buch steht: „Evelyns Herz bricht.“ Sonst nix. Jetzt sagen Sie mir, wie das klingt! Ich hab's mit Zwieback probiert, mit Eis, mit einer Geige. Und dann ist mir ein Teller aus der Hand gerutscht."
+      },
+      {
+       "wer": "ich",
+       "text": "Und warum zwölf?"
+      },
+      {
+       "wer": "poldi",
+       "text": "Weil es beim ersten Mal nur ein Teller war. Beim zwölften war's ein Herz. Der Leopold hat geweint, hinter der Kamera. Er hat gesagt, das zahlt er. Und jetzt …"
+      }
+     ],
+     "gibt": [
+      "m_poldi_offen"
+     ]
+    },
+    {
+     "fakt": [
+      "sd_wort"
+     ],
+     "zeilen": [
+      {
+       "wer": "poldi",
+       "text": "Dann wissen Sie, dass ich mein Wort gegeben hab. Und dass ich's nicht hergeb. Fragen Sie mich etwas, das ich zerbrechen darf."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "poldi",
+     "text": "Klingt nach Sperrholz."
+    }
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    "Enzo steht so vor dem Pult, dass man nicht sieht, was dahinter ist. Dahinter ist nichts. Er kann es nur nicht besonders gut."
+   ],
+   "themen": [
+    {
+     "id": "enzo_sonntag",
+     "frage": "Was machen Sie eigentlich sonntags?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Schlafen. Bis Mittag. Ich träume von Kuchen."
+      }
+     ]
+    },
+    {
+     "id": "enzo_acht",
+     "frage": "Zwischen sieben und acht: Hatten Sie das Tischchen im Blick?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Ja! Immer. Es stand im Licht. Nur kurz nach acht nicht, da habe ich die Birne gewechselt. Drei Minuten."
+      },
+      {
+       "wer": "ich",
+       "text": "War sie kaputt?"
+      },
+      "Er zieht einen Zettel aus der Brusttasche. Er hat ihn aufgehoben, weil er alles aufhebt.",
+      {
+       "wer": "enzo",
+       "text": "Das klebte an meinem Pult. Also habe ich sie gewechselt. Sie hat aber gar nicht geflackert, wissen Sie. Sie war ganz gesund. Sehen Sie selbst."
+      }
+     ],
+     "gibt": [
+      "sd_zettel_birne"
+     ]
+    },
+    {
+     "id": "enzo_allein",
+     "frage": "Weiß Bruno von den Hochzeiten?",
+     "zeilen": [
+      "Er sieht auf seine Handschuhe. „Das müssen Sie Bruno fragen“, sagt er. „Ich sage nur, was ich selbst geputzt habe.“"
+     ],
+     "wenn": [
+      "m_enzo_offen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_reis"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Madonna. Sie wissen alles."
+      },
+      "Er setzt sich auf eine Kiste und redet eine ganze Minute lang, ohne Luft zu holen. Sonntags. Hochzeiten. Zwei Lampen, manchmal drei. Er bekommt Kuchen dafür. Er schickt das Geld nach Verona. Er bringt jede Lampe zurück, geputzt!",
+      {
+       "wer": "ich",
+       "text": "Enzo. Ich suche einen Mörder."
+      },
+      {
+       "wer": "enzo",
+       "text": "Ach so."
+      },
+      "Dann fängt er an zu lachen, und dann muss er sich die Augen wischen."
+     ],
+     "gibt": [
+      "m_enzo_offen"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Diesen Film kenne ich nicht."
+    }
+   ]
+  },
+  {
+   "person": "voss",
+   "gruss": [
+    "Voss steht im Flur am Telefon und sagt immer denselben Satz. „Nein, das gehört nicht zur Serie.“ Dann legt er auf, und es klingelt wieder."
+   ],
+   "themen": [
+    {
+     "id": "voss_zuschauer",
+     "frage": "Was wollen die Leute?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Den Mörder. Alle wollen den Mörder. Ich habe inzwischen siebenundvierzig Vorschläge."
+      }
+     ]
+    },
+    {
+     "id": "voss_maus",
+     "frage": "Und die Haselmaus?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Hat sich um halb umgedreht. Sechzig Anrufe. Eine Schulklasse aus Celle möchte wissen, wie sie heißt."
+      }
+     ],
+     "wenn": [
+      "g_sd_haselmaus"
+     ]
+    },
+    {
+     "id": "voss_kapelle",
+     "frage": "Und die Blaskapelle?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Der Tuba läuft das Wasser hinein. Sechzig Anrufe. Eine Schulklasse aus Celle möchte Schirme schicken."
+      }
+     ],
+     "wenn": [
+      "g_sd_blaskapelle"
+     ]
+    },
+    {
+     "id": "voss_moor",
+     "frage": "Und das Moor?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Um halb ist ein Vogel durchgeflogen. Sechzig Anrufe. Eine Schulklasse aus Celle hält ihn für den Täter."
+      }
+     ],
+     "wenn": [
+      "g_sd_moor"
+     ]
+    },
+    {
+     "id": "voss_husten",
+     "frage": "Warum mussten Sie bei vierzig husten?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Der Rotstift. Ich habe ein Stück davon verschluckt. Es war im Drehbuch nicht vorgesehen."
+      }
+     ]
+    },
+    {
+     "id": "voss_ende",
+     "frage": "Kennen Sie das Ende jetzt? Haben Sie eine Vermutung?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Ich habe sechs. Alle sauber. Wenn der Umschlag bis Mitternacht nicht auftaucht, muss ich eine davon senden. Dann bin ich der Mann, der einem Toten das Ende weggenommen hat."
+      }
+     ]
+    },
+    {
+     "id": "voss_telefon",
+     "frage": "Haben Sie heute schon einmal telefoniert? Vor der Sendung?",
+     "zeilen": [
+      {
+       "wer": "voss",
+       "text": "Mit der Presse rede ich nicht."
+      },
+      "Du hattest nicht nach der Presse gefragt."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "voss",
+     "text": "Fassen Sie sich kurz. Es klingelt gleich."
+    }
+   ]
+  },
+  {
+   "person": "bruno",
+   "gruss": [
+    "Bruno sitzt auf seinem Kamerakoffer. Es sieht unbequem aus und ein bisschen wie ein Schloss mit Mensch."
+   ],
+   "themen": [
+    {
+     "id": "bruno_koffer",
+     "frage": "Sitzen Sie gut?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Nein."
+      },
+      "Er bleibt sitzen."
+     ]
+    },
+    {
+     "id": "bruno_boden",
+     "frage": "Bohnern Sie wirklich jeden Mittwoch das Parkett?",
+     "zeilen": [
+      {
+       "wer": "bruno",
+       "text": "Für den Glanz. Sieht aus wie Wasser."
+      },
+      "Er überlegt. „Man rutscht aber“, sagt er. „In Socken geht keiner darüber. Und mit Absatz hört man's.“"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bruno",
+     "text": "Kein Film drin."
+    }
+   ]
+  },
+  {
+   "person": "thea",
+   "gruss": [
+    "Thea zählt Kostüme. Als sie dich hört, zählt sie lauter, und dann stimmt es nicht mehr."
+   ],
+   "themen": [
+    {
+     "id": "thea_zaehlen",
+     "frage": "Fehlt etwas?",
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Im Fundus fehlt kein einziger Knopf."
+      },
+      "Hinter ihr hängen sieben leere Bügel und schaukeln noch."
+     ]
+    },
+    {
+     "id": "thea_evelyn",
+     "frage": "Lady Evelyn hat in Folge drei gesagt: „Man schreibt Briefe, damit einer sie nicht beantwortet.“",
+     "zeilen": [
+      "Thea hört auf zu zählen.",
+      {
+       "wer": "thea",
+       "text": "Den haben Sie sich gemerkt."
+      },
+      {
+       "wer": "ich",
+       "text": "Er klingt nicht nach Quast."
+      },
+      {
+       "wer": "thea",
+       "text": "Nee. Quast hätte da noch einen Kuchen reingeschrieben."
+      }
+     ]
+    },
+    {
+     "id": "thea_stola",
+     "frage": "Was ist in diesem Haus alles weiß?",
+     "zeilen": [
+      {
+       "wer": "thea",
+       "text": "Mein Kittel. Handtücher. Veras Stola. Mein Gesicht, wenn Sie so weitermachen. Warum?"
+      }
+     ],
+     "wenn": [
+      "sd_faden"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "thea",
+     "text": "Kommen Sie wieder, wenn Sie eine Perücke brauchen."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_hedda",
+   "person": "hedda",
+   "titel": "Hedda und die Vorschriften",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "hedda",
+       "text": "Guten Abend, Lenz. Ich habe den Schwan gehört. Das war nicht nötig."
+      }
+     ],
+     "hilfe": "Sie sagt, ihre Mikrofone sind in den Pausen aus. Leg ihr etwas hin, das an war.",
+     "behauptungen": [
+      {
+       "text": "Ich lösche jedes Band sofort. So ist die Vorschrift.",
+       "mehr": [
+        {
+         "wer": "hedda",
+         "text": "Die Vorschrift hängt an der Tür. Man kann sie auch von hier aus lesen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In den Pausen sind bei mir alle Mikrofone zu.",
+       "mehr": [
+        {
+         "wer": "hedda",
+         "text": "Alle. Ein Druck auf den Knopf, und das Haus ist taub."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "hedda",
+         "text": "Das ist die Kantine. Montag bis Freitag. Am Wochenende nehme ich Regen auf."
+        }
+       ],
+       "bricht": [
+        "f_mikro"
+       ]
+      },
+      {
+       "text": "Ich bin für den Ton da und nicht für das, was die Leute reden.",
+       "mehr": [
+        {
+         "wer": "hedda",
+         "text": "Das eine geht leider ohne das andere nicht. Aber das ist nicht meine Schuld."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "hedda",
+       "text": "Gut. Sie sind an. Aber ich höre nur, ob es brummt. Auf Wörter achte ich nicht."
+      }
+     ],
+     "hilfe": "Jetzt sagt sie, sie höre nur Geräusche und keine Wörter. Was wusste sie, das nur zwei Leute wussten?",
+     "behauptungen": [
+      {
+       "text": "Man muss ein Mikrofon warmhalten. Sonst zieht es Feuchtigkeit.",
+       "mehr": [
+        {
+         "wer": "hedda",
+         "text": "Das stimmt sogar. Halb."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Was die anderen erzählen, bekomme ich gar nicht mit.",
+       "mehr": [
+        {
+         "wer": "hedda",
+         "text": "Ich könnte Ihnen nicht einmal sagen, worüber sie lachen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "hedda",
+         "text": "Acht Stücke. Ja. Das war dumm von mir. Es klang nur so traurig, wie sie gezählt hat."
+        }
+       ],
+       "bricht": [
+        "f_schnipsel"
+       ]
+      },
+      {
+       "text": "Voss weiß davon. Voss hat mir das Pult gegeben.",
+       "mehr": [
+        {
+         "wer": "hedda",
+         "text": "Er weiß, dass ich gut höre. Er hat nie gefragt, wie gut."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_mikro",
+    "f_schnipsel"
+   ],
+   "gibt": [
+    "sd_mikrofone",
+    "m_band"
+   ],
+   "falsch": [
+    {
+     "wer": "hedda",
+     "text": "Das rauscht nur. Haben Sie nichts Klares?"
+    },
+    {
+     "wer": "hedda",
+     "text": "Dazu müsste ich etwas gehört haben. Und ich höre ja nichts."
+    }
+   ],
+   "abbruch": [
+    "Sie setzt die Kopfhörer auf. Du siehst ihre Lippen ein Wort formen: „Ruhe.“ Ihr fangt noch einmal an."
+   ],
+   "ende": [
+    "Sie nimmt die Kopfhörer ganz ab und legt sie vor sich hin. Dann hört sie auf zu summen.",
+    {
+     "wer": "hedda",
+     "text": "Wissen Sie, was das Schlimme daran ist? Ich bin seit vier Jahren hier, und keiner hat je mit mir gegessen. Sie reden alle mit mir, wenn ich nicht da bin. Dann ist es schön."
+    },
+    {
+     "wer": "hedda",
+     "text": "Es gibt ein Band. Es gibt immer ein Band. Ich habe es nicht gelöscht, weil man so etwas nicht löscht. Es ist sehr gut geworden."
+    },
+    "Sie zieht eine flache Schachtel hinter dem Schrank hervor. Sie trägt sie wie einen Kuchen."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_woher",
+   "art": "auswahl",
+   "titel": "Drei hin, drei zurück",
+   "text": [
+    "Die Dame in Kassel hat sechs Schritte gezählt. Zu Ende gedacht heißt das …"
+   ],
+   "hilfen": [
+    "Von der Maske aus sind es allein auf dem Hinweg fünf."
+   ],
+   "geloest": [],
+   "loesung": [
+    0
+   ],
+   "optionen": [
+    "Jemand kam aus dem Studio und ging dorthin zurück",
+    "Jemand kam aus der Maske und ging dorthin zurück",
+    "Jemand kam aus der Maske und blieb am Sessel stehen"
+   ]
+  },
+  {
+   "id": "r_schwan",
+   "art": "handgriff",
+   "titel": "Der Schwan, der zuhört",
+   "text": [],
+   "hilfen": [
+    "Schwäne haben im Allgemeinen keinen Strom."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Schwan, der zuhört",
+    "auftrag": "Neun Schwäne auf einem Tisch. Einer hat ein Kabel.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "funde": [
+     {
+      "was": "mikrofon",
+      "x": 60,
+      "y": 48,
+      "gross": 1.2,
+      "sicht": "offen",
+      "id": "mikro",
+      "name": "Ein Mikrofon",
+      "text": "Klein, gut und eingeschaltet. Auf der Unterseite klebt ein Pflaster: „Kantine“. Es ist das von Montag bis Freitag."
+     },
+     {
+      "was": "draht",
+      "x": 34,
+      "y": 74,
+      "gross": 1.4,
+      "sicht": "lupe",
+      "id": "draht",
+      "name": "Ein Draht, dünn wie ein Haar",
+      "text": "Er läuft unter dem Tischtuch entlang, durch ein Loch in der Wand, Richtung Tonkabine. Sehr saubere Arbeit. Sie hat sogar das Loch gestrichen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "taschentuch",
+      "x": 58,
+      "y": 46,
+      "gross": 2.0,
+      "lose": true,
+      "ueber": "mikro",
+      "text": "Der Schwan. Entfaltet ist er nur noch eine Serviette. So geht es vielen."
+     },
+     {
+      "was": "stulle",
+      "x": 22,
+      "y": 30,
+      "gross": 1.3,
+      "text": "Ein Schnittchen mit Gurke. Jemand hat ein Gesicht hineingeschnitten. Es sieht aus wie Voss."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kanaele",
+   "art": "handgriff",
+   "titel": "Ein Haus voller Stimmen",
+   "text": [],
+   "hilfen": [
+    "Der Regler für den Hof steht ganz links. Dort draußen sollte es still sein."
+   ],
+   "geloest": [
+    "Hedda dreht noch einmal zurück. Draußen im Hof ist es jetzt still. „Der Wagen knackt manchmal im Frost“, sagt sie. Dann runzelt sie die Stirn. „Aber er isst nicht.“"
+   ],
+   "szene": {
+    "titel": "Ein Haus voller Stimmen",
+    "auftrag": "Dreh langsam und schreib mit, was jeder sagt.",
+    "handgriff": "funk",
+    "von": "1",
+    "bis": "9",
+    "mass": "",
+    "sender": [
+     {
+      "bei": 88,
+      "wandert": 1.5,
+      "name": "Fundus",
+      "text": "Sieben Bügel. Und wo ist jetzt der achte hin? Ich werd noch verrückt.",
+      "wer": "thea"
+     },
+     {
+      "bei": 62,
+      "wandert": 2,
+      "name": "Studio",
+      "text": "Lenz weiß das mit den Lampen, Enzo. Aber nichts von meinem Bruder.",
+      "wer": "bruno"
+     },
+     {
+      "bei": 38,
+      "wandert": 1,
+      "name": "Kulisse",
+      "text": "Liebe Frau Behnke, danke für Ihren Brief. Nein, ich habe keine Angst im Dunkeln.",
+      "wer": "vera"
+     },
+     {
+      "bei": 12,
+      "morse": "PST",
+      "name": "Hof",
+      "text": "Jemand klopft mit dem Finger gegen Blech, kurz und lang. Vielleicht aus Langeweile. Dazwischen knistert Butterbrotpapier."
+     }
+    ],
+    "frage": "Auf welchem Kanal dürfte jetzt niemand sein?",
+    "antworten": [
+     {
+      "text": "Fundus",
+      "warum": "Dort zählt Thea Kostüme. Es wird nicht besser davon."
+     },
+     {
+      "richtig": true,
+      "text": "Hof"
+     },
+     {
+      "text": "Kulisse",
+      "warum": "Dort sitzt Vera und schreibt."
+     }
+    ],
+    "id": "r_kanaele",
+    "kapitel": "sendeschluss_03"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_scherben",
+   "art": "handgriff",
+   "titel": "Unter den Steinen",
+   "text": [],
+   "hilfen": [
+    "Nimm den Pinsel. Was knirscht, liegt weiter unten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Unter den Steinen",
+    "auftrag": "Kies von der Auffahrt zum Schloss Dover. Und noch etwas anderes.",
+    "handgriff": "nahaufnahme",
+    "grund": "pflaster",
+    "rahmen": "kiste",
+    "belag": "sand",
+    "streu": [
+     "kiesel"
+    ],
+    "menge": 16,
+    "funde": [
+     {
+      "was": "scherbe",
+      "x": 32,
+      "y": 40,
+      "gross": 1.3,
+      "sicht": "pinsel",
+      "id": "scherbe1",
+      "name": "Eine Scherbe",
+      "text": "Weiß, mit blauem Rand. Kantine der Tannenhöhe, flacher Teller."
+     },
+     {
+      "was": "scherbe",
+      "x": 64,
+      "y": 64,
+      "gross": 1.1,
+      "dreh": 80,
+      "sicht": "pinsel",
+      "id": "scherbe2",
+      "name": "Noch eine Scherbe",
+      "text": "Du zählst die Ränder. Zwölf Teller. Jede Scherbe ist sauber gewaschen. Er hat ihnen ein anständiges Grab gegeben."
+     },
+     {
+      "was": "zettel",
+      "x": 72,
+      "y": 30,
+      "gross": 1.0,
+      "sicht": "pinsel",
+      "id": "zettel",
+      "name": "Ein Zettel",
+      "text": "„Herz, Folge vier. Aufnahme zwölf. Bitte nicht wieder verwenden.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "pfotenabdruck",
+      "x": 24,
+      "y": 72,
+      "gross": 0.7,
+      "text": "Die Maus. Sie wohnt hier und ist an allem unschuldig."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_birne",
+   "art": "handgriff",
+   "titel": "Eine ganz gesunde Birne",
+   "text": [],
+   "hilfen": [
+    "Eine Birne flackert, wenn der Faden angeknackst ist. Dafür brauchst du die Lupe."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Eine ganz gesunde Birne",
+    "auftrag": "Ist der Faden heil? Und wer hat sie angefasst?",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "e8e4da",
+    "funde": [
+     {
+      "was": "draht",
+      "x": 50,
+      "y": 40,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "faden",
+      "name": "Der Glühfaden",
+      "text": "Heil, ohne einen einzigen Knick. Diese Birne hätte noch hundert Lords beleuchtet."
+     },
+     {
+      "was": "fingerabdruck",
+      "x": 62,
+      "y": 62,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "id": "hand",
+      "name": "Fingerabdrücke",
+      "text": "Dicke Lederhandschuhe, mehr nicht. Enzo fasst Birnen an wie Eier."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "gluehbirne",
+      "x": 52,
+      "y": 50,
+      "gross": 2.0,
+      "text": "Hundert Watt. Am Sockel hat jemand mit Bleistift ein Datum notiert: Weihnachten."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_minute",
+   "art": "handgriff",
+   "titel": "Sechzig Sekunden",
+   "text": [],
+   "hilfen": [
+    "Poldis Schritte erkennst du an den Tellern."
+   ],
+   "geloest": [
+    "Hedda spult zurück und lässt nur noch die Schritte laufen. Drei. Dann nichts. Dann der Schrei, so laut, dass die Zeiger anschlagen. Und mitten darin, ganz unten, wieder drei."
+   ],
+   "szene": {
+    "titel": "Sechzig Sekunden",
+    "auftrag": "Leg zu jedem Geräusch, was es gemacht hat. Etwas bleibt übrig.",
+    "handgriff": "geraeusche",
+    "band": [
+     {
+      "klang": "schritt_kies2",
+      "text": "Schritte im Kies, mit hellem Nachklang"
+     },
+     {
+      "klang": "tuer1",
+      "text": "Eine Tür"
+     },
+     {
+      "klang": "schritt_holz2",
+      "text": "Leise Schritte auf Holz",
+      "echt": true
+     },
+     {
+      "klang": "szene_wind",
+      "text": "Wind vom Meer"
+     },
+     {
+      "klang": "fern_heizung1",
+      "text": "Ein tiefes Klopfen",
+      "echt": true
+     }
+    ],
+    "dinge": [
+     {
+      "was": "kieskiste",
+      "klang": "schritt_kies2",
+      "id": "kies",
+      "name": "Die Kieskiste, mit zwölf Tellern darin"
+     },
+     {
+      "was": "tuerchen",
+      "klang": "tuer1",
+      "id": "tuer",
+      "name": "Eine Tür ohne Haus"
+     },
+     {
+      "was": "windmaschine",
+      "klang": "szene_wind",
+      "id": "maschine",
+      "name": "Eine Trommel mit Stoff"
+     },
+     {
+      "was": "erbsensieb",
+      "klang": "szene_regen",
+      "id": "sieb",
+      "name": "Ein Sieb mit Erbsen",
+      "warum": "Geregnet hat es heute nur draußen."
+     }
+    ],
+    "frage": "Zwei Geräusche kommen nicht von Poldis Tisch. Welches davon ist nicht die Heizung?",
+    "antworten": [
+     {
+      "text": "Der Wind",
+      "warum": "Der kommt aus einer Trommel mit Stoff."
+     },
+     {
+      "richtig": true,
+      "text": "Die Schritte auf Holz"
+     },
+     {
+      "text": "Die Schritte im Kies",
+      "warum": "Die klingen hell nach. Darin liegen zwölf Teller begraben."
+     }
+    ],
+    "id": "r_minute"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "sd_im_schrei",
+    "sd_alibis"
+   ],
+   "zeilen": [
+    "Vier Sekunden lang schreit Vera, und genau in diesen vier Sekunden geht jemand vom Sessel fort. Wer so schreit, der kann nicht gehen. Von allen im Haus ist Vera die Einzige, die es nicht gewesen sein kann. Du bist fast erleichtert."
+   ],
+   "gibt": [
+    "sd_vera_frei"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_parkett",
+   "text": "Sechs Schritte auf Holz. Geh sie selbst.",
+   "hilfen": [
+    "Der einzige Raum mit Parkett ist die Kulisse. Stell dich neben den Ohrensessel.",
+    "Es gibt zwei Wege zum Sessel: durch die Kulissentür aus der Maske oder von vorn aus dem Studio. Probier beide."
+   ],
+   "fertig": [
+    "sd_drei"
+   ]
+  },
+  {
+   "id": "z_band",
+   "text": "Frag Hedda, ob es von der Sendung ein Tonband gibt.",
+   "hilfen": [
+    "Sie sitzt in der Tonkabine. Der Weg führt durch die Regie."
+   ],
+   "fertig": [
+    "thema:hedda_band"
+   ]
+  },
+  {
+   "id": "z_mikro",
+   "text": "Hedda weiß Dinge, die sie nicht wissen kann. Finde heraus, woher.",
+   "hilfen": [
+    "Sprich mit Marlies auf dem Sofa in der Halle. Wem hat sie von den acht Schnipseln erzählt?",
+    "In der Kantine steht etwas im Weg, das leise summt. Sieh dir den Tisch mit den Schnittchen an."
+   ],
+   "wenn": [
+    "thema:hedda_band"
+   ],
+   "fertig": [
+    "f_mikro",
+    "f_schnipsel"
+   ]
+  },
+  {
+   "id": "z_hedda",
+   "text": "Jetzt noch einmal zu Hedda. Diesmal mit etwas in der Hand.",
+   "hilfen": [
+    "Ein Mikrofon in einem Serviettenschwan lässt sich schlecht erklären."
+   ],
+   "wenn": [
+    "f_mikro",
+    "f_schnipsel"
+   ],
+   "fertig": [
+    "verhoer:v_hedda"
+   ]
+  },
+  {
+   "id": "z_kanaele",
+   "text": "Hedda leiht dir ihre Ohren. Hör in jedes Zimmer hinein.",
+   "hilfen": [
+    "Das Mischpult in der Tonkabine. Dreh langsam, bis das grüne Auge zugeht."
+   ],
+   "wenn": [
+    "verhoer:v_hedda"
+   ],
+   "fertig": [
+    "sd_kanaele"
+   ]
+  },
+  {
+   "id": "z_teller",
+   "text": "Zwölf Teller, eine Katze. Eins davon stimmt nicht.",
+   "hilfen": [
+    "Wer etwas zerbricht, muss die Scherben irgendwo lassen. Am besten dort, wo es ohnehin knirscht.",
+    "Die Kieskiste im Studio."
+   ],
+   "fertig": [
+    "sd_teller"
+   ]
+  },
+  {
+   "id": "z_enzo",
+   "text": "Enzo sieht dich an, als wüsstest du etwas. Frag ihn, was.",
+   "hilfen": [
+    "Am Lichtpult. Sieh dir vorher den Scheinwerfer hinten links an, dort liegt Reis."
+   ],
+   "fertig": [
+    "sd_zettel_birne"
+   ]
+  },
+  {
+   "id": "z_hoeren",
+   "text": "Hör dir die Dunkelminute an.",
+   "hilfen": [
+    "Das Band läuft auf der Tonbandmaschine in der Tonkabine."
+   ],
+   "wenn": [
+    "verhoer:v_hedda",
+    "sd_teller",
+    "sd_drei"
+   ],
+   "fertig": [
+    "sd_im_schrei"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "tonkiste",
+   "zeilen": [
+    "Neun Mikrofone, jedes in einem Wollstrumpf. Auf den Strümpfen stehen Namen. „Kantine“ fehlt."
+   ]
+  },
+  {
+   "id": "bandschrank",
+   "zeilen": [
+    "Zwischen den Regentagen steht eine Schachtel mit der Aufschrift: „Poldi lacht. Nur für mich.“"
+   ]
+  },
+  {
+   "id": "kantinenherd",
+   "zeilen": [
+    "Ein Topf Erbsensuppe, zugedeckt mit einem Drehbuch von Folge eins. Die Suppe hat besser gehalten."
+   ]
+  },
+  {
+   "id": "archivkiste",
+   "zeilen": [
+    "Leere Spulen. Eine ist beschriftet: „Bruno redet.“ Es ist wirklich nichts darauf."
+   ]
+  },
+  {
+   "id": "gummibaum_links",
+   "zeilen": [
+    "In der Erde steckt ein kleines Schild: „Bitte nicht mit Kaffee gießen. Er schläft nicht mehr.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_zeitung",
+   "zeilen": [
+    {
+     "wer": "hedda",
+     "text": "Einmal noch?"
+    },
+    "Du nickst. Sie drückt die Taste, das Band läuft rückwärts, es zwitschert. Sie lässt zu spät los.",
+    "Erst ein Klicken. Dann eine Stimme, die du kennst. Sie redet leise und sehr deutlich, wie jemand, der gewohnt ist, dass man mitschreibt.",
+    {
+     "wer": "voss",
+     "text": "Fünfhundert. Dafür bekommen Sie den Namen des Mörders. Morgen früh in Ihrer Zeitung, auf der ersten Seite."
+    },
+    "Eine Pause. Am anderen Ende fragt jemand etwas.",
+    {
+     "wer": "voss",
+     "text": "Quast? Der erfährt nichts mehr davon."
+    },
+    "Klick. Hedda hält das Band an. Sie sieht aus, als hätte sie gerade etwas fallen lassen.",
+    {
+     "wer": "hedda",
+     "text": "Viertel vor sieben. In der Regie. Ich wollte es Ihnen nicht … er hat mir damals das Pult gegeben, verstehen Sie? Als alle anderen gelacht haben."
+    }
+   ],
+   "wenn": [
+    "sd_vera_frei",
+    "sd_im_schrei",
+    "sd_kanaele",
+    "sd_zettel_birne",
+    "sd_tuer"
+   ],
+   "titel": "Zu weit zurückgespult",
+   "zu": "am_mischpult"
+  }
+ ]
+}

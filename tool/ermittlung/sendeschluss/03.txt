@@ -1,0 +1,880 @@
+// Sendeschluss 1961, Kapitel 3: Fünf vor zehn. Sechs Schritte auf Parkett, zwölf Teller, und ein Haus, das alles mithört.
+@kapitel minuten=60 start=an_der_pforte zeit=nacht tot=quast ende=ereignis:e_zeitung braucht=sd_acht,sd_alibis,sd_wort,sd_getauscht,sd_vorher,sd_zu,sd_faden,sd_tasche nimmt=sd_fahrkarte,sd_drohung
+# Zwölf Teller
+= Twelve Plates
+* Eine blinde Dame hat sechs Schritte gehört, die es nicht geben darf. Es soll ein Tonband geben. Und überall in diesem Haus hat jemand etwas zu verstecken, das mit dem Mord nichts zu tun hat.
+= A blind lady has heard six footsteps that ought not to exist. There is said to be a tape. And everywhere in this building somebody has something to hide that has nothing to do with the murder.
+
+@vorspann
+Fünf vor zehn. Du sitzt auf Herrn Knopps Stuhl und hast sechs Striche auf seine Zeitung gemalt.
+= Five to ten. You are sitting on Mr Knopp's chair and have drawn six strokes on his newspaper.
+Sechs Schritte auf blankem Holz. Du hast sie nicht gehört. Dabei hast du zugehört, mit beiden Ohren, zwölf Meter entfernt. Du hast nur auf das gehört, was du erwartet hast.
+= Six footsteps on polished wood. You didn't hear them. And yet you were listening, with both ears, twelve metres away. You only listened for what you were expecting.
+Es gibt ein paar Dinge, die du jetzt gern hättest. Ein Tonband dieser Minute. Einen Kaffee. Und eine Erklärung dafür, warum in der Kantine zwölf Teller fehlen.
+= There are a few things you would like now. A tape of that minute. A coffee. And an explanation of why twelve plates are missing from the canteen.
+Das Letzte ist vermutlich unwichtig. Aber in deinem Beruf sagt man das immer erst hinterher.
+= The last of those is probably unimportant. But in your profession one only ever says so afterwards.
+
+@personen voss=am_schwarzen_brett hedda=am_mischpult enzo=am_lichtpult bruno=am_kamerakoffer vera=am_papierfarn thea=an_der_kleiderstange marlies=9.5/21.5 poldi=am_kuehlschrank
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_parkett fertig=sd_drei
+# Sechs Schritte auf Holz. Geh sie selbst.
+= Six footsteps on wood. Walk them yourself.
+? Der einzige Raum mit Parkett ist die Kulisse. Stell dich neben den Ohrensessel.
+= The only room with parquet is the set. Stand next to the wing chair.
+? Es gibt zwei Wege zum Sessel: durch die Kulissentür aus der Maske oder von vorn aus dem Studio. Probier beide.
+= There are two ways to the chair: through the set door from the make-up room, or from the front, from the studio. Try both.
+@ziel z_band fertig=thema:hedda_band
+# Frag Hedda, ob es von der Sendung ein Tonband gibt.
+= Ask Hedda whether there is a tape of the broadcast.
+? Sie sitzt in der Tonkabine. Der Weg führt durch die Regie.
+= She is in the sound booth. The way in is through the control room.
+@ziel z_mikro wenn=thema:hedda_band fertig=f_mikro,f_schnipsel
+# Hedda weiß Dinge, die sie nicht wissen kann. Finde heraus, woher.
+= Hedda knows things she can't know. Find out how.
+? Sprich mit Marlies auf dem Sofa in der Halle. Wem hat sie von den acht Schnipseln erzählt?
+= Talk to Marlies on the sofa in the hall. Who did she tell about the eight scraps?
+? In der Kantine steht etwas im Weg, das leise summt. Sieh dir den Tisch mit den Schnittchen an.
+= In the canteen there is something in the way that is humming softly. Take a look at the table with the sandwiches.
+@ziel z_hedda wenn=f_mikro,f_schnipsel fertig=verhoer:v_hedda
+# Jetzt noch einmal zu Hedda. Diesmal mit etwas in der Hand.
+= Back to Hedda now. This time with something in your hand.
+? Ein Mikrofon in einem Serviettenschwan lässt sich schlecht erklären.
+= A microphone in a napkin swan is hard to explain.
+@ziel z_kanaele wenn=verhoer:v_hedda fertig=sd_kanaele
+# Hedda leiht dir ihre Ohren. Hör in jedes Zimmer hinein.
+= Hedda is lending you her ears. Listen in on every room.
+? Das Mischpult in der Tonkabine. Dreh langsam, bis das grüne Auge zugeht.
+= The mixing desk in the sound booth. Turn it slowly until the green eye closes.
+@ziel z_teller fertig=sd_teller
+# Zwölf Teller, eine Katze. Eins davon stimmt nicht.
+= Twelve plates, one cat. One of those isn't true.
+? Wer etwas zerbricht, muss die Scherben irgendwo lassen. Am besten dort, wo es ohnehin knirscht.
+= If you break something you have to put the pieces somewhere. Preferably where it crunches anyway.
+? Die Kieskiste im Studio.
+= The gravel box in the studio.
+@ziel z_enzo fertig=sd_zettel_birne
+# Enzo sieht dich an, als wüsstest du etwas. Frag ihn, was.
+= Enzo is looking at you as if you knew something. Ask him what.
+? Am Lichtpult. Sieh dir vorher den Scheinwerfer hinten links an, dort liegt Reis.
+= At the lighting desk. Have a look at the spotlight at the back left first, there is rice on it.
+@ziel z_hoeren wenn=verhoer:v_hedda,sd_teller,sd_drei fertig=sd_im_schrei
+# Hör dir die Dunkelminute an.
+= Listen to the dark minute.
+? Das Band läuft auf der Tonbandmaschine in der Tonkabine.
+= The tape is on the machine in the sound booth.
+
+// ---------------------------------------------------------------- Sechs Schritte
+
+@stelle sessel ort=am_ohrensessel
+# Neben dem Ohrensessel
+= Next to the wing chair
+Jemand hat eine Decke über den Sessel gelegt. Du stehst auf dem einzigen Parkett des Hauses. Bruno bohnert es jeden Mittwoch, damit sich das Licht darin spiegelt.
+= Somebody has put a blanket over the chair. You are standing on the only parquet in the building. Bruno polishes it every Wednesday so that the light reflects in it.
++griff hinten
+# Von der Kulissentür bis zum Sessel gehen
+= Walk from the set door to the chair
+Du ziehst einen Schuh aus und klopfst mit dem Absatz mit, sonst hört man deine Gummisohlen nicht. Fünf Schritte hin. Fünf zurück. Zusammen zehn.
+= You take off one shoe and tap along with the heel, otherwise nobody could hear your rubber soles. Five steps there. Five back. Ten altogether.
++griff vorn
+# Vom Studio bis zum Sessel gehen
+= Walk from the studio to the chair
+Draußen im Studio liegt Linoleum. Darauf hört man nichts, nicht einmal den Absatz. Dann beginnt das Parkett. Drei Schritte hin. Drei zurück. Zusammen sechs.
+= Out in the studio the floor is linoleum. You can't hear a thing on it, not even the heel. Then the parquet begins. Three steps there. Three back. Six altogether.
++griff schluss raetsel=r_woher gibt=sd_drei wenn=griff:sessel.hinten,griff:sessel.vorn,!raetsel:r_woher
+# Woher kamen die sechs Schritte?
+= Where did the six footsteps come from?
+Du ziehst deinen Schuh wieder an. Vom Farn her sieht Vera dir zu. „Ist das jetzt Polizeiarbeit?“, fragt sie. Du sagst Ja. Es ist dir ein wenig peinlich.
+= You put your shoe back on. Vera is watching you from beside the fern. “Is this police work now?” she asks. You say yes. It is slightly embarrassing.
+@raetsel r_woher art=auswahl
+# Drei hin, drei zurück
+= Three there, three back
+Die Dame in Kassel hat sechs Schritte gezählt. Zu Ende gedacht heißt das …
+= The lady in Kassel counted six footsteps. Thought through to the end, that means …
+$ loesung: [1]
++optionen
+Jemand kam aus dem Studio und ging dorthin zurück
+= Somebody came from the studio and went back there
+Jemand kam aus der Maske und ging dorthin zurück
+= Somebody came from the make-up room and went back there
+Jemand kam aus der Maske und blieb am Sessel stehen
+= Somebody came from the make-up room and stopped at the chair
+? Von der Maske aus sind es allein auf dem Hinweg fünf.
+= From the make-up room it takes five just to get there.
+@fakt sd_drei gedanke bleibt
+# Drei hin, drei zurück
+= Three there, three back
+Die sechs Schritte auf dem Parkett passen nur zu einem Weg: aus dem Studio zum Sessel und zurück. Auf dem Linoleum im Studio hört man nichts. Thea und Marlies in der Maske hätten zehn gebraucht.
+= The six footsteps on the parquet only fit one route: from the studio to the chair and back. On the linoleum in the studio you can't hear anything. Thea and Marlies in the make-up room would have needed ten.
+
+@gespraech vera
+Vera sitzt noch immer neben dem Farn. Auf ihrem Schoß liegt ein Brief, den sie seit einer Stunde beantworten will.
+= Vera is still sitting beside the fern. On her lap is a letter she has been meaning to answer for an hour.
++thema gehen
+# Möchten Sie nicht lieber woanders sitzen?
+= Wouldn't you rather sit somewhere else?
+vera: Jemand muss doch bei ihm bleiben. Man lässt einen Kollegen nicht allein auf der Bühne liegen.
+= Somebody has to stay with him. You don't leave a colleague lying on the stage alone.
++thema mochten
+# Mochten Sie ihn?
+= Did you like him?
+Sie braucht lange für die Antwort. „Er hat mir jeden Mittwoch die schönsten Sätze gegeben“, sagt sie. „Und nie einen für mich.“
+= She takes a long time to answer. “Every Wednesday he gave me the most beautiful lines,” she says. “And never one that was for me.”
++thema farn
+# Der Farn ist aus Papier.
+= The fern is made of paper.
+vera: Seit Folge eins. Ich gieße ihn trotzdem. Er war nie undankbar.
+= Since episode one. I water it all the same. It has never been ungrateful.
++thema blind gibt=m_vera_kassel
+# Eine Dame aus Kassel hört die Serie nur. Am Telefon.
+= A lady in Kassel only listens to the series. On the telephone.
+Zum ersten Mal heute Abend dreht Vera sich zu dir um, ohne auf das Licht zu achten.
+= For the first time this evening Vera turns to face you without thinking about the light.
+vera: Dann hat sie mein Kleid nie gesehen. Und mein Gesicht nicht. Nur den Schrei.
+= Then she has never seen my dress. Or my face. Only the scream.
+ich: Sie hat eine sehr genaue Meinung dazu.
+= She has a very precise opinion about it.
+vera: So. Hat sie die.
+= Has she. I see.
++zeige sd_wort
+vera: Sie haben gelauscht. Dann haben Sie ja auch gehört, dass es nichts zu hören gab.
+= You were eavesdropping. Then you will also have heard that there was nothing to hear.
++nichts
+vera: Leiser, bitte. Er liegt doch da.
+= Quietly, please. He's lying right there.
+
+// ---------------------------------------------------------------- Hedda, die alles hört
+
+@gespraech hedda wenn=!verhoer:v_hedda
+Hedda hat die Augen geschlossen. In den Kopfhörern läuft nichts, das siehst du an den Zeigern.
+= Hedda has her eyes closed. There is nothing playing in the headphones, you can tell from the needles.
+hedda: Kommen Sie ruhig herein. Die Dame aus Kassel hatte eine schöne Stimme.
+= Do come in. The lady from Kassel had a lovely voice.
++thema band
+# Gibt es von der Sendung ein Tonband?
+= Is there a tape of the broadcast?
+hedda: Nein. Bänder sind teuer. Ich lösche alles gleich danach. So ist die Vorschrift.
+= No. Tapes are expensive. I wipe everything straight afterwards. Those are the rules.
+Hinter ihr steht die Tonbandmaschine. Sie ist aus. Eine Fliege sitzt darauf und wärmt sich die Füße.
+= The tape machine is behind her. It is off. A fly is sitting on it, warming its feet.
++thema kassel
+# Woher wissen Sie von der Dame aus Kassel?
+= How do you know about the lady from Kassel?
+Sie macht die Augen auf.
+= She opens her eyes.
+hedda: Das haben Sie eben erzählt.
+= You just told me.
+Hast du nicht.
+= You didn't.
++thema marlies
+# Wie geht es den anderen, was meinen Sie?
+= How are the others doing, do you think?
+hedda: Marlies macht mir Sorgen. Sie hat heute schon ihren Zettel zerrissen, in acht Stücke. Und Enzo redet mit seinen Lampen. Italienisch, das macht er nur, wenn es schlimm ist.
+= I'm worried about Marlies. She tore up her slip today, into eight pieces. And Enzo is talking to his lamps. In Italian, which he only does when it's bad.
+Es klingt freundlich. Es klingt, als wäre sie dabei gewesen. Du hast sie heute kein einziges Mal außerhalb dieser Kabine gesehen, außer um halb sieben.
+= It sounds kind. It sounds as if she had been there. You haven't seen her outside this booth a single time today, except at half past six.
++thema summen
+# Sie summen wieder.
+= You're humming again.
+hedda: Tu ich das? Vier Töne. Dann ist es gut. Wenn ich damit aufhöre, müssen Sie sich Sorgen machen.
+= Am I? Four notes. Then everything is fine. If I stop, that's when you should worry.
++nichts
+hedda: Zu weit weg vom Mikrofon.
+= Too far away from the microphone.
+
+@gespraech marlies
+Marlies sitzt auf dem Sofa für Besucher. Seit das Haus steht, ist sie vermutlich der erste Mensch, der hier auf etwas wartet.
+= Marlies is sitting on the visitors' sofa. She is probably the first person to wait for anything here since the building went up.
++thema schnipsel gibt=f_schnipsel
+# Wem haben Sie erzählt, dass Ihr Zettel zerrissen war?
+= Who did you tell that your slip was torn?
+marlies: Niemandem! Sie waren doch dabei. Ich habe es Ihnen gesagt, und dem Besen.
+= Nobody! You were there. I told you, and the broom.
+ich: Und dass es acht Stücke waren?
+= And that there were eight pieces?
+marlies: Das weiß nicht einmal der Besen.
+= Not even the broom knows that.
++thema auswendig wenn=f_schnipsel
+# Warum lernen Sie es nicht auswendig?
+= Why don't you learn it by heart?
+marlies: Ich kann es auswendig. Jedes Wort. Aber wenn der Zettel da liegt, brauche ich ihn nicht. Und wenn er fort ist, bin ich auch fort. Verstehen Sie das?
+= I do know it by heart. Every word. But when the slip is there I don't need it. And when it's gone, I'm gone too. Do you understand that?
+Du denkst an dein Dienstbuch und nickst.
+= You think of your notebook, and nod.
++thema tuer gibt=sd_tuer
+# Sie waren kurz vor acht im Flur. Haben Sie noch etwas gehört?
+= You were in the corridor just before eight. Did you hear anything else?
+marlies: Herr Quast hat aufgelegt, ist herausgekommen und zur Kulisse gegangen. Dann hat Herr Knopp sich verabschiedet, sehr laut, mit den Spikes. Und mittendrin hat die Tür zum Autorenzimmer gequietscht. Zweimal.
+= Mr Quast hung up, came out and went off to the set. Then Mr Knopp said goodbye, very loudly, with those spikes. And in the middle of it the door to the writer's room squeaked. Twice.
+ich: Obwohl Quast schon fort war.
+= Although Quast had already gone.
+marlies: Ich dachte, es ist Poldi. Er wollte das Quietschen schon lange haben.
+= I thought it was Poldi. He has wanted that squeak for a long time.
++thema mutter
+# Schaut Ihre Mutter zu?
+= Is your mother watching?
+marlies: Jeden Abend. Sie sitzt im guten Kleid davor, weil sie glaubt, ich könnte sie sehen. Heute hat sie bis zum Schluss auf mich gewartet, und dann kam eine Tafel.
+= Every evening. She sits in front of it in her best dress because she thinks I might be able to see her. Tonight she waited right to the end for me, and then there was a card.
++thema dame wenn=sd_fahrkarte
+# Die nette Dame mit der Fahrkarte. Kannten Sie sie?
+= The nice lady with the ticket. Did you know her?
+marlies: Nein. Sie sagte, ich hätte eine Stimme, die man nicht verschwenden darf. Das hat noch nie jemand gesagt. Und dann musste ich ja nur etwas auf einen Tisch legen.
+= No. She said I had a voice that mustn't be wasted. Nobody has ever said that to me. And then all I had to do was put something on a table.
+Sie hört plötzlich auf zu reden und sieht auf ihre Hände. Du wartest. Diesmal kommt nichts mehr.
+= She suddenly stops talking and looks at her hands. You wait. This time nothing more comes.
++nichts
+marlies: Es folgt eine Tonstörung.
+= We are experiencing a sound fault.
+@fakt f_schnipsel aussage
+# Nur ihr zwei wusstet es
+= Only the two of you knew
+Marlies hat niemandem erzählt, dass ihr Zettel in acht Stücke zerrissen war. Hedda weiß es trotzdem.
+= Marlies told nobody that her slip was torn into eight pieces. Hedda knows it all the same.
+@fakt sd_tuer aussage bleibt
+# Die Tür quietschte um acht
+= The door squeaked at eight
+Während Herr Knopp laut Abschied nahm, ging die Tür zum Autorenzimmer auf und wieder zu. Quast war da schon in der Kulisse. Jemand holte den Brieföffner, und zwar genau dann, als es im Flur laut war.
+= While Mr Knopp was loudly saying goodbye, the door to the writer's room opened and closed again. Quast was already on the set by then. Somebody was fetching the letter opener, precisely when it was noisy in the corridor.
+
+@stelle schwan ort=kantinentisch
+# Neun Servietten, neun Schwäne
+= Nine napkins, nine swans
+Die Feier steht noch da und weiß nicht, dass sie ausfällt. Einer der Schwäne ist dicker als die anderen. Außerdem summt er.
+= The party is still standing there and doesn't know it has been cancelled. One of the swans is fatter than the others. It is also humming.
++griff schwan raetsel=r_schwan gibt=f_mikro
+# Den dicken Schwan auseinanderfalten
+= Unfold the fat swan
+Du sagst „Guten Abend, Hedda“ in den Schwan. Zwei Türen weiter fällt etwas um.
+= You say “Good evening, Hedda” into the swan. Two doors away, something falls over.
+@raetsel r_schwan art=handgriff
+# Der Schwan, der zuhört
+= The swan that listens
+Neun Schwäne auf einem Tisch. Einer hat ein Kabel.
+= Nine swans on a table. One of them has a cable.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
++fund mikro was=mikrofon x=60 y=48 gross=1.2 sicht=offen
+# Ein Mikrofon
+= A microphone
+Klein, gut und eingeschaltet. Auf der Unterseite klebt ein Pflaster: „Kantine“. Es ist das von Montag bis Freitag.
+= Small, good and switched on. There is a plaster stuck to the bottom: “Canteen”. It is the one for Monday to Friday.
++fund draht was=draht x=34 y=74 gross=1.4 sicht=lupe
+# Ein Draht, dünn wie ein Haar
+= A wire as thin as a hair
+Er läuft unter dem Tischtuch entlang, durch ein Loch in der Wand, Richtung Tonkabine. Sehr saubere Arbeit. Sie hat sogar das Loch gestrichen.
+= It runs along under the tablecloth, through a hole in the wall, towards the sound booth. Very neat work. She has even painted the hole.
++ding was=taschentuch x=58 y=46 gross=2.0 lose=ja ueber=mikro
+Der Schwan. Entfaltet ist er nur noch eine Serviette. So geht es vielen.
+= The swan. Unfolded, it is just a napkin. It happens to a lot of us.
++ding was=stulle x=22 y=30 gross=1.3
+Ein Schnittchen mit Gurke. Jemand hat ein Gesicht hineingeschnitten. Es sieht aus wie Voss.
+= A sandwich with cucumber. Somebody has carved a face into it. It looks like Voss.
+? Schwäne haben im Allgemeinen keinen Strom.
+= Swans do not generally run on electricity.
+@fakt f_mikro ding
+# Ein Mikrofon im Serviettenschwan
+= A microphone in a napkin swan
+Es stand auf dem Tisch in der Kantine und war eingeschaltet. Der Draht führt zur Tonkabine. Auf dem Pflaster steht „Kantine“, also gibt es noch andere.
+= It was standing on the table in the canteen and was switched on. The wire leads to the sound booth. The plaster says “Canteen”, so there are others.
+
+@verhoer v_hedda person=hedda wenn=f_mikro,f_schnipsel gibt=sd_mikrofone,m_band geduld=5
+# Hedda und die Vorschriften
+= Hedda and the rules
++runde
+? Sie sagt, ihre Mikrofone sind in den Pausen aus. Leg ihr etwas hin, das an war.
+= She says her microphones are off during the breaks. Show her something that was on.
+hedda: Guten Abend, Lenz. Ich habe den Schwan gehört. Das war nicht nötig.
+= Good evening, Lenz. I heard the swan. That wasn't necessary.
+++satz
+# Ich lösche jedes Band sofort. So ist die Vorschrift.
+= I wipe every tape at once. Those are the rules.
+> hedda: Die Vorschrift hängt an der Tür. Man kann sie auch von hier aus lesen.
+= The rules are up on the door. You can read them from here, too.
+++satz bricht=f_mikro
+# In den Pausen sind bei mir alle Mikrofone zu.
+= All my microphones are off during the breaks.
+> hedda: Alle. Ein Druck auf den Knopf, und das Haus ist taub.
+= All of them. One press of the button, and the building is deaf.
+! hedda: Das ist die Kantine. Montag bis Freitag. Am Wochenende nehme ich Regen auf.
+= That is the canteen. Monday to Friday. At the weekend I record rain.
+++satz
+# Ich bin für den Ton da und nicht für das, was die Leute reden.
+= I am here for the sound and not for what people say.
+> hedda: Das eine geht leider ohne das andere nicht. Aber das ist nicht meine Schuld.
+= Unfortunately you can't have one without the other. But that isn't my fault.
++falsch
+hedda: Das rauscht nur. Haben Sie nichts Klares?
+= That's just hiss. Don't you have anything clear?
++runde
+? Jetzt sagt sie, sie höre nur Geräusche und keine Wörter. Was wusste sie, das nur zwei Leute wussten?
+= Now she says she only hears sounds and no words. What did she know that only two people knew?
+hedda: Gut. Sie sind an. Aber ich höre nur, ob es brummt. Auf Wörter achte ich nicht.
+= All right. They are on. But I only listen for a buzz. I don't pay attention to words.
+++satz
+# Man muss ein Mikrofon warmhalten. Sonst zieht es Feuchtigkeit.
+= You have to keep a microphone warm. Otherwise it draws moisture.
+> hedda: Das stimmt sogar. Halb.
+= That is even true. Half true.
+++satz bricht=f_schnipsel
+# Was die anderen erzählen, bekomme ich gar nicht mit.
+= I don't even notice what the others are saying.
+> hedda: Ich könnte Ihnen nicht einmal sagen, worüber sie lachen.
+= I couldn't even tell you what they laugh about.
+! hedda: Acht Stücke. Ja. Das war dumm von mir. Es klang nur so traurig, wie sie gezählt hat.
+= Eight pieces. Yes. That was stupid of me. It just sounded so sad, the way she was counting.
+++satz
+# Voss weiß davon. Voss hat mir das Pult gegeben.
+= Voss knows about it. Voss gave me this desk.
+> hedda: Er weiß, dass ich gut höre. Er hat nie gefragt, wie gut.
+= He knows I have good hearing. He never asked how good.
++falsch
+hedda: Dazu müsste ich etwas gehört haben. Und ich höre ja nichts.
+= For that I would have to have heard something. And I don't hear anything, do I.
++abbruch
+Sie setzt die Kopfhörer auf. Du siehst ihre Lippen ein Wort formen: „Ruhe.“ Ihr fangt noch einmal an.
+= She puts her headphones on. You see her lips form a word: “Quiet.” You start again.
++ende
+Sie nimmt die Kopfhörer ganz ab und legt sie vor sich hin. Dann hört sie auf zu summen.
+= She takes the headphones right off and puts them down in front of her. Then she stops humming.
+hedda: Wissen Sie, was das Schlimme daran ist? Ich bin seit vier Jahren hier, und keiner hat je mit mir gegessen. Sie reden alle mit mir, wenn ich nicht da bin. Dann ist es schön.
+= Do you know what the worst thing about it is? I've been here four years, and nobody has ever had lunch with me. They all talk to me when I'm not there. That's when it's nice.
+hedda: Es gibt ein Band. Es gibt immer ein Band. Ich habe es nicht gelöscht, weil man so etwas nicht löscht. Es ist sehr gut geworden.
+= There is a tape. There is always a tape. I didn't wipe it, because that isn't the kind of thing you wipe. It came out very well.
+Sie zieht eine flache Schachtel hinter dem Schrank hervor. Sie trägt sie wie einen Kuchen.
+= She pulls a flat box out from behind the cabinet. She carries it like a cake.
+@fakt sd_mikrofone aussage bleibt
+# Hedda hört das ganze Haus
+= Hedda hears the whole building
+In den Pausen bleiben ihre Mikrofone offen: Kantine, Flur, Regie, Kulisse. Sie nimmt alles auf und löscht wenig. Niemand im Haus weiß davon.
+= Her microphones stay open during the breaks: canteen, corridor, control room, set. She records everything and wipes very little. Nobody in the building knows about it.
+
+@gespraech hedda wenn=verhoer:v_hedda
+Hedda hat dir einen Stuhl hingeschoben. Es ist der einzige zweite Stuhl, den du in dieser Kabine je gesehen hast.
+= Hedda has pushed a chair over for you. It is the only second chair you have ever seen in this booth.
++thema mittag
+# Morgen esse ich mit Ihnen zu Mittag.
+= Tomorrow I'll have lunch with you.
+Sie legt den Kopf schräg, als wäre das ein sehr seltenes Geräusch.
+= She tilts her head as if that were a very rare sound.
+hedda: Erbsensuppe. Von Mittwoch.
+= Pea soup. From Wednesday.
++thema nachmittag
+# Haben Sie auch den Nachmittag aufgenommen?
+= Did you record the afternoon as well?
+hedda: Ein paar Stunden. Meistens Kuchen. Ich höre es noch durch. Wenn etwas dabei ist, sage ich es Ihnen.
+= A few hours. Mostly cake. I'm still listening through it. If there's anything on it, I'll tell you.
++nichts
+hedda: Pst. Ich spule.
+= Shh. I'm rewinding.
+
+@stelle pult ort=mischpult wenn=verhoer:v_hedda
+# Heddas Mischpult
+= Hedda's mixing desk
+Ein Regler für jedes Zimmer. Neben jedem klebt ein Pflaster mit dem Namen. Einige sind abgegriffen, andere sehen neu aus.
+= One dial for every room. Next to each is a plaster with a name on it. Some of them are worn, others look new.
+hedda: Einmal dürfen Sie. Aber man lacht nicht mit. Das ist die einzige Regel.
+= You may, just this once. But you mustn't laugh along. That is the only rule.
++griff drehen raetsel=r_kanaele gibt=sd_kanaele wenn=!raetsel:r_kanaele
+# In die Zimmer hineinhören
+= Listen in on the rooms
+Es ist ein merkwürdiges Gefühl. Du kennst jetzt lauter Geheimnisse, und alle Leute darin klingen netter als vorher.
+= It is a strange feeling. You now know nothing but secrets, and everybody in them sounds nicer than before.
+@raetsel r_kanaele art=handgriff
+# Ein Haus voller Stimmen
+= A building full of voices
+Dreh langsam und schreib mit, was jeder sagt.
+= Turn slowly and take down what each of them says.
+$ handgriff: "funk"
+$ von: "1"
+$ bis: "9"
+$ mass: ""
++sender thea bei=88 wandert=1.5
+# Fundus
+= Costume store
+Sieben Bügel. Und wo ist jetzt der achte hin? Ich werd noch verrückt.
+= Seven hangers. And where has the eighth one gone now? I'm going out of my mind.
++sender bruno bei=62 wandert=2
+# Studio
+= Studio
+Lenz weiß das mit den Lampen, Enzo. Aber nichts von meinem Bruder.
+= Lenz knows about the lamps, Enzo. But not about my brother.
++sender vera bei=38 wandert=1
+# Kulisse
+= Set
+Liebe Frau Behnke, danke für Ihren Brief. Nein, ich habe keine Angst im Dunkeln.
+= Dear Mrs Behnke, thank you for your letter. No, I am not afraid of the dark.
++sender bei=12 morse=PST
+# Hof
+= Courtyard
+Jemand klopft mit dem Finger gegen Blech, kurz und lang. Vielleicht aus Langeweile. Dazwischen knistert Butterbrotpapier.
+= Somebody is tapping on metal with a finger, short and long. Out of boredom, perhaps. In between, sandwich paper is rustling.
+? Der Regler für den Hof steht ganz links. Dort draußen sollte es still sein.
+= The dial for the courtyard is on the far left. It ought to be quiet out there.
++frage
+Auf welchem Kanal dürfte jetzt niemand sein?
+= On which channel ought there to be nobody at all?
++antwort
+Fundus
+= Costume store
+! Dort zählt Thea Kostüme. Es wird nicht besser davon.
+= Thea is counting costumes there. It isn't helping.
++antwort richtig=ja
+Hof
+= Courtyard
++antwort
+Kulisse
+= Set
+! Dort sitzt Vera und schreibt.
+= Vera is sitting there, writing.
+! Hedda dreht noch einmal zurück. Draußen im Hof ist es jetzt still. „Der Wagen knackt manchmal im Frost“, sagt sie. Dann runzelt sie die Stirn. „Aber er isst nicht.“
+= Hedda turns it back again. Out in the courtyard it is quiet now. “The van sometimes creaks in the frost,” she says. Then she frowns. “But it doesn't eat.”
+@fakt sd_kanaele aussage bleibt
+# Im Hof knistert Butterbrotpapier
+= Sandwich paper rustling in the courtyard
+Acht Leute sind im Haus, und du hast alle acht gezählt. Draußen im vereisten Hof klopfte jemand gegen Blech und aß etwas.
+= There are eight people in the building, and you have counted all eight. Out in the icy courtyard somebody was tapping on metal and eating something.
+
+@stelle sofa_quast ort=beim_toten
+# Bei Quast
+= With Quast
+Jemand hat ihm ein Kissen unter den Kopf geschoben. Auf dem Samt liegt ein Stück Pflaumenkuchen auf einer Untertasse. Es ist nicht vernünftig. Du lässt es liegen.
+= Somebody has put a cushion under his head. On the velvet lies a piece of plum cake on a saucer. It isn't sensible. You leave it there.
++griff reden
+# Ihm sagen, was du bisher hast
+= Tell him what you have so far
+„Sechs Schritte“, sagst du. „Ein Zettel. Eine Tür, die quietscht.“ Er hätte jetzt gefragt, wie es ausgeht. Du hättest gesagt: Dafür bin ich nicht zuständig. Und dann hättet ihr beide gelacht.
+= “Six footsteps,” you say. “A note. A door that squeaks.” Now he would have asked how it ends. You would have said: That isn't my department. And then you would both have laughed.
+@stelle fenster_flur ort=wanduhr_flur
+# Die Wanduhr im Flur
+= The wall clock in the corridor
+Sie geht auf die Sekunde richtig. Voss stellt sie jeden Morgen nach seinem Ei. Darunter hängt eine Tafel mit einer Zahl: „Tage ohne Panne“. Jemand hat die Einunddreißig ausgewischt und noch nichts Neues hingeschrieben.
+= It is accurate to the second. Voss sets it every morning by his egg. Below it hangs a slate: “Days without a mishap”. Somebody has wiped out the thirty-one and hasn't written anything new yet.
+
+// ---------------------------------------------------------------- Zwölf Teller
+
+@gespraech poldi
+Poldi steht vor dem offenen Kühlschrank und hört ihm zu. „As“, sagt er. „Früher war das ein A.“
+= Poldi is standing in front of the open fridge, listening to it. “A flat,” he says. “It used to be an A.”
++thema teller
+# Zwölf Teller, Poldi.
+= Twelve plates, Poldi.
+poldi: Die Katze.
+= The cat.
+ich: Es gibt keine Katze.
+= There is no cat.
+poldi: Drum hat sie ja auch niemand erwischt.
+= That's why nobody ever caught it.
++zeige sd_teller gibt=m_poldi_offen
+Er nimmt die Mütze ab. Es dauert, bis er die richtige Stelle für sie gefunden hat.
+= He takes off his cap. It takes him a while to find the right place for it.
+poldi: Folge vier. Im Buch steht: „Evelyns Herz bricht.“ Sonst nix. Jetzt sagen Sie mir, wie das klingt! Ich hab's mit Zwieback probiert, mit Eis, mit einer Geige. Und dann ist mir ein Teller aus der Hand gerutscht.
+= Episode four. The script says: “Evelyn's heart breaks.” Nothing else. Now you tell me what that sounds like! I tried rusks, I tried ice, I tried a violin. And then a plate slipped out of my hand.
+ich: Und warum zwölf?
+= And why twelve?
+poldi: Weil es beim ersten Mal nur ein Teller war. Beim zwölften war's ein Herz. Der Leopold hat geweint, hinter der Kamera. Er hat gesagt, das zahlt er. Und jetzt …
+= Because the first time it was only a plate. The twelfth time it was a heart. Leopold cried, behind the camera. He said he'd pay for it. And now …
++thema wort wenn=m_poldi_offen gibt=m_poldi_wort
+# Und das andere Geheimnis? Das von Vera?
+= And the other secret? Vera's?
+Er setzt die Mütze wieder auf. Damit ist er wieder im Dienst.
+= He puts his cap back on. Now he is on duty again.
+poldi: Die Teller waren meine. Die durfte ich zerbrechen. Das andere gehört mir nicht.
+= The plates were mine. I was allowed to break those. The other thing doesn't belong to me.
++zeige sd_wort
+poldi: Dann wissen Sie, dass ich mein Wort gegeben hab. Und dass ich's nicht hergeb. Fragen Sie mich etwas, das ich zerbrechen darf.
+= Then you know that I gave my word. And that I won't give it up. Ask me about something I'm allowed to break.
++thema schachtel
+# Was ist in der grauen Schachtel auf Ihrem Tisch?
+= What is in the grey box on your table?
+poldi: Ein Band. Mit einem Geräusch.
+= A tape. With a sound on it.
+ich: Mit welchem?
+= Which one?
+poldi: Mit einem alten.
+= An old one.
++nichts
+poldi: Klingt nach Sperrholz.
+= Sounds like plywood.
+
+@stelle kieskiste
+# Die Kieskiste
+= The gravel box
+Hier hat Poldi heute Abend acht Schritte gemacht. Es sind noch acht Mulden darin, vier große und vier kleine. Der Lord und die Lady.
+= This is where Poldi made eight footsteps tonight. There are still eight hollows in it, four big and four small. The lord and the lady.
++griff graben raetsel=r_scherben gibt=sd_teller
+# Im Kies graben
+= Dig in the gravel
+Du legst die größte Scherbe obenauf. Sie macht ein feines helles Geräusch, wenn sie die Steine berührt. Fast wie eine Glocke.
+= You put the biggest piece on top. It makes a fine, bright sound when it touches the stones. Almost like a bell.
+@raetsel r_scherben art=handgriff
+# Unter den Steinen
+= Under the stones
+Kies von der Auffahrt zum Schloss Dover. Und noch etwas anderes.
+= Gravel from the drive of Dover Castle. And something else.
+$ handgriff: "nahaufnahme"
+$ grund: "pflaster"
+$ rahmen: "kiste"
+$ belag: "sand"
+$ streu: ["kiesel"]
+$ menge: 16
++fund scherbe1 was=scherbe x=32 y=40 gross=1.3 sicht=pinsel
+# Eine Scherbe
+= A shard
+Weiß, mit blauem Rand. Kantine der Tannenhöhe, flacher Teller.
+= White, with a blue rim. Fir Hill canteen, dinner plate.
++fund scherbe2 was=scherbe x=64 y=64 gross=1.1 dreh=80 sicht=pinsel
+# Noch eine Scherbe
+= Another shard
+Du zählst die Ränder. Zwölf Teller. Jede Scherbe ist sauber gewaschen. Er hat ihnen ein anständiges Grab gegeben.
+= You count the rims. Twelve plates. Every shard has been washed clean. He gave them a decent burial.
++fund zettel was=zettel x=72 y=30 gross=1.0 sicht=pinsel
+# Ein Zettel
+= A note
+„Herz, Folge vier. Aufnahme zwölf. Bitte nicht wieder verwenden.“
+= “Heart, episode four. Take twelve. Please do not use again.”
++ding was=pfotenabdruck x=24 y=72 gross=0.7
+Die Maus. Sie wohnt hier und ist an allem unschuldig.
+= The mouse. It lives here and is innocent of everything.
+? Nimm den Pinsel. Was knirscht, liegt weiter unten.
+= Take the brush. Whatever is crunching lies further down.
+@fakt sd_teller ding bleibt
+# Zwölf Teller unter dem Kies
+= Twelve plates under the gravel
+Poldi hat sie für ein einziges Geräusch zerbrochen und in der Kieskiste begraben. Seitdem klingt jeder seiner Schritte ganz leise hell nach. Kein anderer Schritt im Haus klingt so.
+= Poldi broke them for a single sound and buried them in the gravel box. Since then each of his footsteps has had a very faint bright ring to it. No other footstep in the building sounds like that.
+
+// ---------------------------------------------------------------- Enzos Sonntage
+
+@stelle scheinwerfer ort=scheinwerfer_1
+# Ein Scheinwerfer mit Reis
+= A spotlight with rice on it
+Auf dem Gehäuse liegen Reiskörner. In einer Ritze steckt ein winziges Schleierkraut. Dieser Scheinwerfer hat in letzter Zeit etwas Schönes gesehen.
+= There are grains of rice on the casing. A tiny sprig of baby's breath is stuck in a crack. This spotlight has seen something lovely lately.
++griff reis gibt=f_reis
+# Den Reis einstecken
+= Pocket the rice
+Sieben Körner. Man wirft sie nicht im Studio. Man wirft sie vor einer Kirche.
+= Seven grains. People don't throw it in a studio. They throw it outside a church.
+@fakt f_reis ding amRand
+# Reis auf dem Scheinwerfer
+= Rice on the spotlight
+Der Scheinwerfer war auf einer Hochzeit. Er gehört dem Haus und hätte dort nicht sein dürfen.
+= The spotlight has been to a wedding. It belongs to the building and should not have been there.
+@gespraech enzo
+Enzo steht so vor dem Pult, dass man nicht sieht, was dahinter ist. Dahinter ist nichts. Er kann es nur nicht besonders gut.
+= Enzo is standing in front of the desk so that you can't see what is behind it. There is nothing behind it. He just isn't very good at this.
++zeige f_reis gibt=m_enzo_offen
+enzo: Madonna. Sie wissen alles.
+= Madonna. You know everything.
+Er setzt sich auf eine Kiste und redet eine ganze Minute lang, ohne Luft zu holen. Sonntags. Hochzeiten. Zwei Lampen, manchmal drei. Er bekommt Kuchen dafür. Er schickt das Geld nach Verona. Er bringt jede Lampe zurück, geputzt!
+= He sits down on a crate and talks for a whole minute without drawing breath. Sundays. Weddings. Two lamps, sometimes three. He gets cake for it. He sends the money to Verona. He brings back every lamp, polished!
+ich: Enzo. Ich suche einen Mörder.
+= Enzo. I'm looking for a murderer.
+enzo: Ach so.
+= Oh, I see.
+Dann fängt er an zu lachen, und dann muss er sich die Augen wischen.
+= Then he begins to laugh, and then he has to wipe his eyes.
++thema sonntag
+# Was machen Sie eigentlich sonntags?
+= What do you do on Sundays, by the way?
+enzo: Schlafen. Bis Mittag. Ich träume von Kuchen.
+= Sleep. Until noon. I dream of cake.
++thema acht gibt=sd_zettel_birne
+# Zwischen sieben und acht: Hatten Sie das Tischchen im Blick?
+= Between seven and eight: could you see the little table?
+enzo: Ja! Immer. Es stand im Licht. Nur kurz nach acht nicht, da habe ich die Birne gewechselt. Drei Minuten.
+= Yes! All the time. It was in the light. Only just after eight I couldn't, I was changing the bulb. Three minutes.
+ich: War sie kaputt?
+= Was it broken?
+Er zieht einen Zettel aus der Brusttasche. Er hat ihn aufgehoben, weil er alles aufhebt.
+= He pulls a note out of his breast pocket. He has kept it because he keeps everything.
+enzo: Das klebte an meinem Pult. Also habe ich sie gewechselt. Sie hat aber gar nicht geflackert, wissen Sie. Sie war ganz gesund. Sehen Sie selbst.
+= This was stuck to my desk. So I changed it. But it wasn't flickering at all, you know. It was perfectly healthy. See for yourself.
++thema allein wenn=m_enzo_offen
+# Weiß Bruno von den Hochzeiten?
+= Does Bruno know about the weddings?
+Er sieht auf seine Handschuhe. „Das müssen Sie Bruno fragen“, sagt er. „Ich sage nur, was ich selbst geputzt habe.“
+= He looks at his gloves. “You have to ask Bruno that,” he says. “I only talk about what I polished myself.”
++nichts
+enzo: Diesen Film kenne ich nicht.
+= I don't know that film.
+@fakt sd_zettel_birne schrift bleibt
+# Der Zettel an Enzos Pult
+= The note on Enzo's desk
+Kurz vor acht klebte er am Lichtpult. Enzo wechselte die Birne, und drei Minuten lang lag das Tischchen im Dunkeln. Die alte Birne war heil.
+= It was stuck to the lighting desk just before eight. Enzo changed the bulb, and for three minutes the little table was in the dark. The old bulb was fine.
+- BIRNE ÜBER DEM TISCHCHEN FLACKERT. BITTE GLEICH WECHSELN.
+= BULB ABOVE THE LITTLE TABLE IS FLICKERING. PLEASE CHANGE AT ONCE.
+- Auf der Rückseite, in anderer Schrift: „… hat mir und meiner Mutter sehr gefallen, und wir hoffen“
+= On the back, in a different hand: “… and my mother and I enjoyed it very much, and we hope”
++pruefung zeilen=2 gibt=sd_rueckseite
+# Welche Zeile sagt etwas über den, der es schrieb?
+= Which line says something about whoever wrote it?
+Der Zettel ist aus einem Brief herausgerissen. Jemand schrieb nicht auf irgendein Papier, sondern auf das, was gerade zur Hand war. Fremde Post.
+= The note has been torn out of a letter. Somebody didn't write on just any old paper, but on what happened to be at hand. Other people's post.
+@fakt sd_rueckseite gedanke bleibt amRand
+# Aus einem Brief gerissen
+= Torn from a letter
+Der Zettel an Enzos Pult stammt aus einem Brief von Zuschauern. Davon stehen im ganzen Haus Waschkörbe voll herum.
+= The note on Enzo's desk comes from a viewer's letter. There are laundry baskets full of those all over the building.
+@stelle birne ort=lichtpult wenn=sd_zettel_birne
+# Die alte Birne
+= The old bulb
+Enzo hat sie in Watte gelegt. Er wirft keine Birne weg, die noch atmet.
+= Enzo has laid it in cotton wool. He never throws away a bulb that is still breathing.
++griff ansehen raetsel=r_birne
+# Gegen das Licht halten
+= Hold it up to the light
+Du schraubst sie ein. Sie leuchtet sofort und flackert kein bisschen. Jemand brauchte drei Minuten Schatten und hat sie sich schriftlich bestellt.
+= You screw it in. It lights up at once and doesn't flicker in the least. Somebody needed three minutes of shadow and ordered it in writing.
+@raetsel r_birne art=handgriff
+# Eine ganz gesunde Birne
+= A perfectly healthy bulb
+Ist der Faden heil? Und wer hat sie angefasst?
+= Is the filament intact? And who has touched it?
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "e8e4da"
++fund faden was=draht x=50 y=40 gross=0.8 sicht=lupe
+# Der Glühfaden
+= The filament
+Heil, ohne einen einzigen Knick. Diese Birne hätte noch hundert Lords beleuchtet.
+= Intact, without a single kink. This bulb could have lit another hundred lords.
++fund hand was=fingerabdruck x=62 y=62 gross=1.0 sicht=lampe
+# Fingerabdrücke
+= Fingerprints
+Dicke Lederhandschuhe, mehr nicht. Enzo fasst Birnen an wie Eier.
+= Thick leather gloves, nothing else. Enzo handles bulbs like eggs.
++ding was=gluehbirne x=52 y=50 gross=2.0
+Hundert Watt. Am Sockel hat jemand mit Bleistift ein Datum notiert: Weihnachten.
+= A hundred watts. Somebody has pencilled a date on the base: Christmas.
+? Eine Birne flackert, wenn der Faden angeknackst ist. Dafür brauchst du die Lupe.
+= A bulb flickers when the filament is cracked. You need the magnifying glass for that.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech voss
+Voss steht im Flur am Telefon und sagt immer denselben Satz. „Nein, das gehört nicht zur Serie.“ Dann legt er auf, und es klingelt wieder.
+= Voss is standing at the corridor telephone, saying the same sentence over and over. “No, that is not part of the series.” Then he hangs up, and it rings again.
++thema zuschauer
+# Was wollen die Leute?
+= What do people want?
+voss: Den Mörder. Alle wollen den Mörder. Ich habe inzwischen siebenundvierzig Vorschläge.
+= The murderer. They all want the murderer. By now I have forty-seven suggestions.
++thema maus wenn=g_sd_haselmaus
+# Und die Haselmaus?
+= And the dormouse?
+voss: Hat sich um halb umgedreht. Sechzig Anrufe. Eine Schulklasse aus Celle möchte wissen, wie sie heißt.
+= Turned over at half past. Sixty calls. A school class in Celle would like to know what it is called.
++thema kapelle wenn=g_sd_blaskapelle
+# Und die Blaskapelle?
+= And the brass band?
+voss: Der Tuba läuft das Wasser hinein. Sechzig Anrufe. Eine Schulklasse aus Celle möchte Schirme schicken.
+= Water is running into the tuba. Sixty calls. A school class in Celle would like to send umbrellas.
++thema moor wenn=g_sd_moor
+# Und das Moor?
+= And the moor?
+voss: Um halb ist ein Vogel durchgeflogen. Sechzig Anrufe. Eine Schulklasse aus Celle hält ihn für den Täter.
+= At half past a bird flew through. Sixty calls. A school class in Celle thinks it did it.
++thema husten
+# Warum mussten Sie bei vierzig husten?
+= Why did you have to cough at forty?
+voss: Der Rotstift. Ich habe ein Stück davon verschluckt. Es war im Drehbuch nicht vorgesehen.
+= The red pencil. I swallowed a bit of it. It was not provided for in the script.
++thema ende
+# Kennen Sie das Ende jetzt? Haben Sie eine Vermutung?
+= Do you know the ending now? Have you got a theory?
+voss: Ich habe sechs. Alle sauber. Wenn der Umschlag bis Mitternacht nicht auftaucht, muss ich eine davon senden. Dann bin ich der Mann, der einem Toten das Ende weggenommen hat.
+= I have six. All of them neat. If the envelope doesn't turn up by midnight I'll have to broadcast one of them. Then I'll be the man who took a dead man's ending away from him.
++thema telefon
+# Haben Sie heute schon einmal telefoniert? Vor der Sendung?
+= Did you make any calls today? Before the broadcast?
+voss: Mit der Presse rede ich nicht.
+= I don't talk to the press.
+Du hattest nicht nach der Presse gefragt.
+= You hadn't asked about the press.
++nichts
+voss: Fassen Sie sich kurz. Es klingelt gleich.
+= Keep it short. It's about to ring.
+@gespraech bruno
+Bruno sitzt auf seinem Kamerakoffer. Es sieht unbequem aus und ein bisschen wie ein Schloss mit Mensch.
+= Bruno is sitting on his camera case. It looks uncomfortable, and a little like a padlock with a person attached.
++thema koffer
+# Sitzen Sie gut?
+= Comfortable?
+bruno: Nein.
+= No.
+Er bleibt sitzen.
+= He stays where he is.
++thema boden
+# Bohnern Sie wirklich jeden Mittwoch das Parkett?
+= Do you really polish the parquet every Wednesday?
+bruno: Für den Glanz. Sieht aus wie Wasser.
+= For the shine. Looks like water.
+Er überlegt. „Man rutscht aber“, sagt er. „In Socken geht keiner darüber. Und mit Absatz hört man's.“
+= He thinks. “It's slippery, though,” he says. “Nobody walks across it in their socks. And with heels you can hear them.”
++nichts
+bruno: Kein Film drin.
+= No film in it.
+@gespraech thea
+Thea zählt Kostüme. Als sie dich hört, zählt sie lauter, und dann stimmt es nicht mehr.
+= Thea is counting costumes. When she hears you she counts louder, and then it doesn't add up any more.
++thema zaehlen
+# Fehlt etwas?
+= Is anything missing?
+thea: Im Fundus fehlt kein einziger Knopf.
+= There isn't so much as a button missing in here.
+Hinter ihr hängen sieben leere Bügel und schaukeln noch.
+= Behind her hang seven empty hangers, still swinging.
++thema evelyn
+# Lady Evelyn hat in Folge drei gesagt: „Man schreibt Briefe, damit einer sie nicht beantwortet.“
+= In episode three Lady Evelyn said: “One writes letters so that somebody will not answer them.”
+Thea hört auf zu zählen.
+= Thea stops counting.
+thea: Den haben Sie sich gemerkt.
+= You remembered that one.
+ich: Er klingt nicht nach Quast.
+= It doesn't sound like Quast.
+thea: Nee. Quast hätte da noch einen Kuchen reingeschrieben.
+= No. Quast would have put a cake in it somewhere.
++thema stola wenn=sd_faden
+# Was ist in diesem Haus alles weiß?
+= What is there in this building that's white?
+thea: Mein Kittel. Handtücher. Veras Stola. Mein Gesicht, wenn Sie so weitermachen. Warum?
+= My work coat. Towels. Vera's stole. My face, if you carry on like this. Why?
++nichts
+thea: Kommen Sie wieder, wenn Sie eine Perücke brauchen.
+= Come back when you need a wig.
+
+// ---------------------------------------------------------------- Das Band
+
+@stelle maschine ort=tonbandmaschine wenn=verhoer:v_hedda,sd_teller,sd_drei
+# Die Tonbandmaschine
+= The tape machine
+Zwei Spulen, groß wie Kuchenteller. Hedda legt das Band ein, dreht einen Knopf in zwei Sekunden genau richtig und schiebt dir einen Kopfhörer hin.
+= Two reels, as big as cake plates. Hedda puts the tape on, sets a knob exactly right in two seconds and pushes a pair of headphones across to you.
+hedda: Neun Uhr. Machen Sie die Augen zu. Dann sind Sie wieder dort.
+= Nine o'clock. Close your eyes. Then you're back there.
++griff hoeren raetsel=r_minute gibt=sd_im_schrei
+# Die Dunkelminute anhören
+= Listen to the dark minute
+Du nimmst den Kopfhörer ab. Deine Hände sind kalt. Es ist etwas anderes, ob man etwas weiß oder ob man es hört.
+= You take off the headphones. Your hands are cold. It is one thing to know something and quite another to hear it.
+@raetsel r_minute art=handgriff
+# Sechzig Sekunden
+= Sixty seconds
+Leg zu jedem Geräusch, was es gemacht hat. Etwas bleibt übrig.
+= Match each sound with what made it. Something is left over.
+$ handgriff: "geraeusche"
++band schritt_kies2
+Schritte im Kies, mit hellem Nachklang
+= Footsteps on gravel, ringing
++band tuer1
+Eine Tür
+= A door
++band schritt_holz2 echt=ja
+Leise Schritte auf Holz
+= Soft footsteps on wood
++band szene_wind
+Wind vom Meer
+= Wind off the sea
++band fern_heizung1 echt=ja
+Ein tiefes Klopfen
+= A low knocking
++ding kies was=kieskiste klang=schritt_kies2
+# Die Kieskiste, mit zwölf Tellern darin
+= The gravel box, with twelve plates in it
++ding tuer was=tuerchen klang=tuer1
+# Eine Tür ohne Haus
+= A door without a house
++ding maschine was=windmaschine klang=szene_wind
+# Eine Trommel mit Stoff
+= A drum with cloth
++ding sieb was=erbsensieb klang=szene_regen
+# Ein Sieb mit Erbsen
+= A sieve of peas
+! Geregnet hat es heute nur draußen.
+= Today it only rained outside.
++frage
+Zwei Geräusche kommen nicht von Poldis Tisch. Welches davon ist nicht die Heizung?
+= Two sounds don't come from Poldi's table. Which of them isn't the heating?
++antwort
+Der Wind
+= The wind
+! Der kommt aus einer Trommel mit Stoff.
+= That comes from a drum with cloth.
++antwort richtig=ja
+Die Schritte auf Holz
+= The footsteps on wood
++antwort
+Die Schritte im Kies
+= The footsteps on gravel
+! Die klingen hell nach. Darin liegen zwölf Teller begraben.
+= Those have a bright ring to them. There are twelve plates buried in there.
+? Poldis Schritte erkennst du an den Tellern.
+= You can tell Poldi's footsteps by the plates.
+! Hedda spult zurück und lässt nur noch die Schritte laufen. Drei. Dann nichts. Dann der Schrei, so laut, dass die Zeiger anschlagen. Und mitten darin, ganz unten, wieder drei.
+= Hedda winds it back and plays just the footsteps. Three. Then nothing. Then the scream, so loud that the needles hit the stops. And in the middle of it, right down at the bottom, three more.
+@fakt sd_im_schrei aussage bleibt
+# Drei Schritte mitten im Schrei
+= Three footsteps in the middle of the scream
+Auf dem Band geht jemand mit harten Absätzen drei Schritte zum Sessel. Dann kommt der Schrei, und darunter gehen drei Schritte zurück. Wer da ging, hat den Schrei benutzt.
+= On the tape somebody with hard heels walks three steps to the chair. Then comes the scream, and beneath it three steps going back. Whoever was walking used the scream.
+@schluss sd_im_schrei,sd_alibis gibt=sd_vera_frei
+Vier Sekunden lang schreit Vera, und genau in diesen vier Sekunden geht jemand vom Sessel fort. Wer so schreit, der kann nicht gehen. Von allen im Haus ist Vera die Einzige, die es nicht gewesen sein kann. Du bist fast erleichtert.
+= Vera screams for four seconds, and in precisely those four seconds somebody walks away from the chair. Nobody can walk while screaming like that. Of everybody in the building, Vera is the only one who can't have done it. You are almost relieved.
+@fakt sd_vera_frei gedanke bleibt
+# Vera kann es nicht gewesen sein
+= It can't have been Vera
+Während der Mörder vom Sessel fortging, schrie sie neben Poldis Tisch. Das ganze Land kann es bezeugen.
+= While the murderer was walking away from the chair, she was screaming next to Poldi's table. The whole country can testify to it.
+
+@ereignis e_zeitung wenn=sd_vera_frei,sd_im_schrei,sd_kanaele,sd_zettel_birne,sd_tuer zu=am_mischpult
+# Zu weit zurückgespult
+= Rewound Too Far
+hedda: Einmal noch?
+= Once more?
+Du nickst. Sie drückt die Taste, das Band läuft rückwärts, es zwitschert. Sie lässt zu spät los.
+= You nod. She presses the key, the tape runs backwards, twittering. She lets go too late.
+Erst ein Klicken. Dann eine Stimme, die du kennst. Sie redet leise und sehr deutlich, wie jemand, der gewohnt ist, dass man mitschreibt.
+= First a click. Then a voice you know. It is speaking softly and very clearly, like somebody who is used to having people take notes.
+voss: Fünfhundert. Dafür bekommen Sie den Namen des Mörders. Morgen früh in Ihrer Zeitung, auf der ersten Seite.
+= Five hundred. For that you get the name of the murderer. Tomorrow morning, in your newspaper, on the front page.
+Eine Pause. Am anderen Ende fragt jemand etwas.
+= A pause. At the other end somebody asks something.
+voss: Quast? Der erfährt nichts mehr davon.
+= Quast? He won't be hearing about it.
+Klick. Hedda hält das Band an. Sie sieht aus, als hätte sie gerade etwas fallen lassen.
+= Click. Hedda stops the tape. She looks as if she had just dropped something.
+hedda: Viertel vor sieben. In der Regie. Ich wollte es Ihnen nicht … er hat mir damals das Pult gegeben, verstehen Sie? Als alle anderen gelacht haben.
+= Quarter to seven. In the control room. I didn't want to … he gave me this desk back then, do you understand? When everybody else was laughing.
+
+// ---------------------------------------------------------------- Kleine Überraschungen
+
+@ding tonkiste
+Neun Mikrofone, jedes in einem Wollstrumpf. Auf den Strümpfen stehen Namen. „Kantine“ fehlt.
+= Nine microphones, each in a woollen stocking. There are names on the stockings. “Canteen” is missing.
+@ding bandschrank
+Zwischen den Regentagen steht eine Schachtel mit der Aufschrift: „Poldi lacht. Nur für mich.“
+= Among the rainy days stands a box labelled: “Poldi laughing. Just for me.”
+@ding kantinenherd
+Ein Topf Erbsensuppe, zugedeckt mit einem Drehbuch von Folge eins. Die Suppe hat besser gehalten.
+= A pot of pea soup, covered with the script of episode one. The soup has kept better.
+@ding archivkiste
+Leere Spulen. Eine ist beschriftet: „Bruno redet.“ Es ist wirklich nichts darauf.
+= Empty reels. One is labelled: “Bruno talking.” There really is nothing on it.
+@ding gummibaum_links
+In der Erde steckt ein kleines Schild: „Bitte nicht mit Kaffee gießen. Er schläft nicht mehr.“
+= There is a little sign in the soil: “Please don't water me with coffee. I can't sleep any more.”
+
+@abspann
+„Der erfährt nichts mehr davon.“ Man kann den Satz harmlos lesen. Du liest ihn dreimal, und er wird mit jedem Mal weniger harmlos.
+= “He won't be hearing about it.” You can read the sentence harmlessly. You read it three times, and each time it gets less harmless.
+Voss hat gezählt, die ganze Minute lang, sagt Hedda. Mit einem Husten bei vierzig. Aber zählen kann man auch im Gehen.
+= Voss was counting, the entire minute, says Hedda. With a cough at forty. But you can count while walking.
+Es ist halb elf. In den Wohnzimmern sitzen sie noch immer und warten.
+= It is half past ten. In the living rooms they are still sitting there, waiting.
+Im Fundus schaukeln sieben leere Bügel. Du hast sie gezählt. Eben waren es acht.
+= In the costume store seven empty hangers are swinging. You counted them. Just now there were eight.

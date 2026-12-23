@@ -239,7 +239,7 @@ In der Handfläche steht etwas mit Tinte. Es ist dein Satz von heute Abend. Er h
 +griff rand wenn=g_sd_rand
 # Den Satz lesen
 = Read the sentence
-„Den Rand ansehen.“ Dahinter ein Ausrufezeichen. Und dahinter, winzig: „Er hat es!“ Du weißt nicht, was du hast.
+„Den Rand ansehen.“ Dahinter ein Ausrufezeichen. Und dahinter, winzig: „Lenz hat es!“ Du weißt nicht, was du hast.
 = “Look at the edge.” Then an exclamation mark. And after that, tiny: “Lenz has got it!” You have no idea what you have got.
 +griff frage wenn=g_sd_fragen
 # Den Satz lesen
