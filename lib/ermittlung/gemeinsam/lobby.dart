@@ -1,0 +1,352 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler, GruppenPlatz, RaumCode;
+import 'package:provider/provider.dart';
+
+import '../../abend/online/einladung.dart';
+import '../../abend/online/nacht_seite.dart';
+import '../../abend/online/online_teile.dart' show CodeFeld, raumCodeSchoen;
+import '../../abend/online/qr_bild.dart';
+import '../../app/router.dart';
+import '../../detektei/dienstausweis.dart' show detektivAussehen;
+import '../../geraet/wach_bleiben.dart';
+import '../../geschichte/geschichte.dart';
+import '../../l10n/lookup.dart';
+import '../../meta/meta_store.dart';
+import '../../netz/relay_einstellung.dart';
+import '../../stil/stil.dart';
+import '../bausteine.dart' show WahlZeile;
+import 'ablage.dart';
+import 'runde.dart';
+import 'teile.dart';
+
+/// „Gemeinsam ermitteln“ (Route `/gemeinsam`): eine Runde eröffnen oder mit Code
+/// dazukommen, danach ein Kapitel aufschlagen. Die Runde läuft weiter, auch wenn
+/// man die Seite verlässt; hierher kommt man aus dem Kapitel zurück.
+class GemeinsamSeite extends StatefulWidget {
+  const GemeinsamSeite({super.key, this.raum});
+
+  /// Raumcode aus der Einladung.
+  final String? raum;
+
+  @override
+  State<GemeinsamSeite> createState() => _GemeinsamSeiteState();
+}
+
+class _GemeinsamSeiteState extends State<GemeinsamSeite> with WachBleiben {
+  late final MetaStore _meta = context.read<MetaStore>();
+  late final _code = TextEditingController(text: raumCodeSchoen(widget.raum ?? ''));
+  late final _name = TextEditingController(text: _meta.name ?? '');
+  final _nameFokus = FocusNode();
+  RundenAblage? _ablage;
+  Geschichte? _geschichte;
+  bool _verbindet = false;
+  String? _fehler;
+
+  /// Das Kapitel, das der Gastgeber aufschlagen will, und ob die ganze Liste offen ist.
+  String? _wahl;
+  bool _alle = false;
+
+  Ermittlungsrunde? get _runde => Ermittlungsrunde.laufend.value;
+  LookDef get _look => detektivAussehen(_meta);
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(() async {
+      final (a, g) = await (RundenAblage.laden(), Geschichte.laden()).wait;
+      if (!mounted) return;
+      setState(() {
+        _ablage = a;
+        _geschichte = g;
+        if (_code.text.isEmpty) _code.text = raumCodeSchoen(a.code ?? '');
+      });
+      // Wer über eine Einladung kommt und schon einen Namen hat, klopft gleich an.
+      if (widget.raum != null && _runde == null && _name.text.trim().isNotEmpty) unawaited(_beitreten());
+    }());
+  }
+
+  @override
+  void dispose() {
+    _code.dispose();
+    _name.dispose();
+    _nameFokus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _verbinde(Future<Ermittlungsrunde> Function(RundenAblage a, String name) los) async {
+    final l = L.of(context);
+    final name = String.fromCharCodes(_name.text.trim().runes.take(24));
+    final a = _ablage;
+    if (_verbindet || a == null) return;
+    if (name.isEmpty) {
+      setState(() => _fehler = l.online_fehler_name);
+      return _nameFokus.requestFocus();
+    }
+    setState(() {
+      _verbindet = true;
+      _fehler = null;
+    });
+    final weg = GoRouter.of(context);
+    _meta.name ??= name;
+    try {
+      final r = await los(a, name);
+      r.beiKapitel = (k) => weg.go(Routes.ermittlungVon(k.id));
+    } on AbendFehler {
+      if (mounted) setState(() => _fehler = l.online_fehler_relay);
+    } finally {
+      if (mounted) setState(() => _verbindet = false);
+    }
+  }
+
+  Future<void> _oeffnen() => _verbinde((a, name) => a.oeffnen(name, _look));
+
+  Future<void> _beitreten() async {
+    final code = RaumCode.lesen(_code.text);
+    if (code == null) return setState(() => _fehler = L.of(context).online_fehler_code);
+    await _verbinde((a, name) => a.anklopfen(code, name, _look));
+  }
+
+  /// Schlägt [id] für alle auf: Hat die Runde das Kapitel schon begonnen, geht es dort
+  /// weiter, sonst mit dem, was der Gastgeber allein schon gefunden hat.
+  void _aufschlagen(String id) {
+    final alt = _runde!.kapitel ?? _ablage?.zuletzt;
+    if (alt != null && alt.id == id && _meta.ermittlungsStand(rundenPlatz(id)) != null) return _runde!.beginne(alt);
+    final k = RundenKapitel(id: id, lauf: Ermittlungsrunde.neuerLauf(), mitgenommen: _meta.mitgenommen, merker: _meta.merker);
+    final allein = _meta.ermittlungsStand(id);
+    _meta.merkeErmittlung(rundenPlatz(id), allein == null ? null : {...allein, 'runde': {'lauf': k.lauf}});
+    _runde!.beginne(k);
+  }
+
+  Future<void> _verlassen() async {
+    await _runde?.verlassen();
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+        valueListenable: Ermittlungsrunde.laufend,
+        builder: (context, runde, _) => ListenableBuilder(
+          listenable: Listenable.merge([runde]),
+          builder: (context, _) => MKulisse(
+            bild: 4,
+            offen: 0.6,
+            child: Scaffold(
+              backgroundColor: MFarben.von(context).grund,
+              body: runde == null ? _eingang(context) : (runde.gastgeber ? _gastgeber(context, runde) : _gast(context, runde)),
+            ),
+          ),
+        ),
+      );
+
+  Widget _hinweis(BuildContext context, String text) => Padding(
+        padding: const EdgeInsets.only(bottom: MMass.s20),
+        child: Semantics(liveRegion: true, child: RundenZettel(text: text, icon: Icons.error_outline_rounded)),
+      );
+
+  // --- Noch keine Runde ----------------------------------------------------------
+
+  Widget _eingang(BuildContext context) {
+    final l = L.of(context);
+    final f = MFarben.von(context);
+    final s = MSchrift.von(context);
+    final frueher = _ablage?.leute ?? const [];
+    // Mit einer Einladung in der Hand ist Beitreten der Hauptweg.
+    final eingeladen = widget.raum != null || (_ablage?.code != null && _ablage?.schluessel == null);
+    final beitreten = MKnopf(text: l.gemeinsam_beitreten, icon: Icons.login_rounded, art: eingeladen ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: _verbindet ? null : _beitreten);
+    final oeffnen = MKnopf(
+      text: _ablage?.schluessel == null ? l.gemeinsam_oeffnen : l.gemeinsam_wieder_oeffnen,
+      icon: Icons.group_add_rounded,
+      art: eingeladen ? MKnopfArt.zweit : MKnopfArt.haupt,
+      onPressed: _verbindet || _ablage == null ? null : _oeffnen,
+    );
+    return NachtSeite(
+      figur: Buesten([_look, for (final p in frueher.take(2)) Mitspieler.profil(p).$2], tiefe: true),
+      marke: _geschichte?.titel,
+      titel: l.gemeinsam_titel,
+      untertitel: l.gemeinsam_text,
+      aktionen: [
+        MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: () => context.go(Routes.geschichte)),
+        eingeladen ? beitreten : oeffnen,
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_fehler case final e?) _hinweis(context, e),
+          if (_verbindet) Padding(padding: const EdgeInsets.only(bottom: MMass.s20), child: LinearProgressIndicator(color: f.akzent, backgroundColor: f.flaeche)),
+          ExcludeSemantics(child: Text(l.online_name_feld, style: s.marke)),
+          TextField(
+            key: const ValueKey('gemeinsam-name'),
+            controller: _name,
+            focusNode: _nameFokus,
+            enabled: !_verbindet,
+            maxLength: 24,
+            textCapitalization: TextCapitalization.words,
+            style: s.text.copyWith(fontSize: 24),
+            cursorColor: f.akzent,
+            decoration: InputDecoration(
+              counterText: '',
+              hintText: l.online_name_platzhalter,
+              hintStyle: s.leise.copyWith(fontSize: 22),
+              filled: true,
+              fillColor: f.flaeche.withValues(alpha: 0.8),
+              border: _linie(f.linieStark, 2),
+              enabledBorder: _linie(f.linieStark, 2),
+              focusedBorder: _linie(f.akzent, 3),
+            ),
+          ),
+          const SizedBox(height: MMass.s24),
+          ExcludeSemantics(child: Text(l.gemeinsam_beitreten, style: s.marke)),
+          const SizedBox(height: MMass.s8),
+          CodeFeld(feldKey: const ValueKey('gemeinsam-code'), controller: _code, enabled: !_verbindet, semantik: l.online_code_feld, onVoll: () => _name.text.trim().isEmpty ? _nameFokus.requestFocus() : unawaited(_beitreten())),
+          const SizedBox(height: MMass.s16),
+          Align(alignment: Alignment.centerLeft, child: eingeladen ? oeffnen : beitreten),
+        ],
+      ),
+    );
+  }
+
+  static UnderlineInputBorder _linie(Color farbe, double breite) => UnderlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: farbe, width: breite));
+
+  // --- Gastgeber -----------------------------------------------------------------
+
+  Widget _leute(BuildContext context, Ermittlungsrunde r) {
+    final l = L.of(context);
+    final s = MSchrift.von(context);
+    final gross = MRahmen.doppelseite(context) ? 164.0 : 92.0;
+    Widget wer(String name, LookDef look, int farbe, {bool da = true}) => SizedBox(
+          width: gross + 12,
+          child: Column(
+            children: [
+              RundenBild(look: look, farbe: farbe, groesse: gross, da: da),
+              const SizedBox(height: 6),
+              Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: s.marke.copyWith(color: rundenFarbe(farbe), fontSize: gross > 100 ? 24 : 18)),
+              if (!da) Text(l.gemeinsam_weg, textAlign: TextAlign.center, style: s.leise.copyWith(fontSize: 14, height: 1.1)),
+            ],
+          ),
+        );
+    return Wrap(
+      spacing: MMass.s12,
+      runSpacing: MMass.s16,
+      children: [
+        wer(l.gemeinsam_du, r.ichLook, r.farbe),
+        for (final m in r.mitspieler) wer(m.name, m.look, m.farbe, da: m.da),
+      ],
+    );
+  }
+
+  Widget _gastgeber(BuildContext context, Ermittlungsrunde r) {
+    final l = L.of(context);
+    final s = MSchrift.von(context);
+    final code = r.codeSchoen;
+    final link = rundenLink(r.gruppe.code);
+    final text = l.gemeinsam_einladung(link ?? '', code);
+    final g = _geschichte;
+    final offen = g == null ? const <GeschichteKapitel>[] : [for (final k in g.kapitel) if (g.offen(_meta, k.id)) k];
+    final zuletzt = r.kapitel ?? _ablage?.zuletzt;
+    final vor = zuletzt != null && _meta.ermittlungsStand(rundenPlatz(zuletzt.id)) != null ? zuletzt.id : null;
+    final id = _wahl ?? vor ?? g?.naechstes(_meta)?.id ?? offen.lastOrNull?.id;
+    final k = offen.where((k) => k.id == id).firstOrNull ?? g?.kapitel.where((k) => k.id == id).firstOrNull;
+    return NachtSeite(
+      figurAmPc: false,
+      marke: l.gemeinsam_titel,
+      titel: l.gemeinsam_runde,
+      linkeSpalte: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.gemeinsam_code, style: s.marke),
+          Semantics(label: code.split('').join(' '), excludeSemantics: true, child: FittedBox(child: Text(code, style: s.titel.copyWith(fontSize: 72, letterSpacing: 5, height: 1.1)))),
+          Text(l.gemeinsam_code_hinweis, style: s.leise),
+          const SizedBox(height: MMass.s16),
+          Wrap(spacing: MMass.s16, runSpacing: MMass.s16, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          QrBild(daten: link ?? r.gruppe.code, semantik: l.gemeinsam_code, groesse: MRahmen.doppelseite(context) ? 200 : 112),
+          Builder(
+            builder: (knopf) => MKnopf(
+              text: einladungTeilbar ? l.online_einladung_teilen : l.online_link_kopieren,
+              art: MKnopfArt.zweit,
+              icon: einladungTeilbar ? Icons.ios_share_rounded : Icons.copy_rounded,
+              onPressed: () async {
+                if (einladungTeilbar) return unawaited(einladungTeilen(knopf, link ?? '', code, text: text));
+                await Clipboard.setData(ClipboardData(text: text));
+                if (knopf.mounted) ScaffoldMessenger.of(knopf).showSnackBar(SnackBar(content: Text(l.online_kopiert)));
+              },
+            ),
+          ),
+          ]),
+        ],
+      ),
+      aktionen: [
+        MKnopf(text: l.gemeinsam_verlassen, art: MKnopfArt.leise, onPressed: _verlassen),
+        MKnopf(text: l.gemeinsam_aufschlagen, icon: Icons.auto_stories_rounded, onPressed: k == null ? null : () => _aufschlagen(k.id)),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final gast in r.gruppe.klopfendeJetzt) Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: KlopfZettel(runde: r, gast: gast)),
+          if (!r.verbunden) _hinweis(context, l.online_fehler_relay),
+          _leute(context, r),
+          if (r.mitspieler.isEmpty) Padding(padding: const EdgeInsets.only(top: MMass.s16), child: Text(l.gemeinsam_allein, style: s.text)),
+          const SizedBox(height: MMass.s32),
+          Text(l.gemeinsam_kapitel, style: s.marke),
+          const SizedBox(height: MMass.s8),
+          if (k != null && !_alle) ...[
+            _zeile(k, true, onTap: () => setState(() => _alle = true)),
+            if (k.id == vor) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(l.gemeinsam_wieder, style: s.leise)),
+          ] else
+            // Das neueste Kapitel zuerst: Dort geht es meistens weiter.
+            for (final x in offen.reversed)
+              _zeile(x, x.id == id, onTap: () => setState(() {
+                    _wahl = x.id;
+                    _alle = false;
+                  })),
+        ],
+      ),
+    );
+  }
+
+  Widget _zeile(GeschichteKapitel k, bool gewaehlt, {required VoidCallback onTap}) {
+    final l = L.of(context);
+    final fertig = _meta.ermittlungFertig(k.id) != null;
+    return WahlZeile(k.titel, unter: '${k.untertitel} ${l.geschichte_minuten(k.minuten)}', icon: fertig ? Icons.check_rounded : Icons.auto_stories_rounded, gewaehlt: gewaehlt, hinten: _alle ? null : const Icon(Icons.expand_more_rounded), onTap: onTap);
+  }
+
+  // --- Gast ----------------------------------------------------------------------
+
+  Widget _gast(BuildContext context, Ermittlungsrunde r) {
+    final l = L.of(context);
+    final s = MSchrift.von(context);
+    final platz = r.gruppe.platzJetzt;
+    final k = r.kapitel;
+    final drin = platz == GruppenPlatz.drin;
+    final (titel, text) = switch (platz) {
+      GruppenPlatz.klopft => (l.gemeinsam_klopft, l.gemeinsam_klopft_text),
+      GruppenPlatz.wartet => (l.gemeinsam_wartet, l.gemeinsam_wartet_text),
+      GruppenPlatz.abgelehnt => (l.gemeinsam_titel, l.gemeinsam_abgelehnt),
+      GruppenPlatz.voll => (l.gemeinsam_titel, l.gemeinsam_voll),
+      GruppenPlatz.drin => (l.gemeinsam_runde, k != null ? l.gemeinsam_wieder : l.gemeinsam_warte_kapitel(r.gastgeberName.isEmpty ? r.mitspieler.firstOrNull?.name ?? '' : r.gastgeberName)),
+    };
+    final kapitel = _geschichte?.kapitel.where((x) => x.id == k?.id).firstOrNull;
+    return NachtSeite(
+      figur: Buesten([if (drin) for (final m in r.anwesend.take(1)) m.look, r.ichLook, if (drin) for (final m in r.anwesend.skip(1).take(1)) m.look], tiefe: true),
+      marke: r.codeSchoen,
+      titel: titel,
+      untertitel: text,
+      aktionen: [
+        MKnopf(text: drin ? l.gemeinsam_verlassen : l.common_back, art: MKnopfArt.leise, onPressed: _verlassen),
+        if (drin && k != null) MKnopf(text: l.gemeinsam_weiter_kapitel(kapitel?.titel ?? ''), icon: Icons.play_arrow_rounded, onPressed: () => context.go(Routes.ermittlungVon(k.id))),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (!r.verbunden) _hinweis(context, l.online_fehler_relay),
+          if (platz == GruppenPlatz.klopft || platz == GruppenPlatz.wartet) LinearProgressIndicator(color: MFarben.von(context).akzent, backgroundColor: MFarben.von(context).flaeche),
+          if (drin) ...[Text(l.gemeinsam_runde, style: s.marke), const SizedBox(height: MMass.s12), _leute(context, r)],
+        ],
+      ),
+    );
+  }
+}

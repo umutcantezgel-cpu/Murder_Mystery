@@ -125,7 +125,7 @@ def mischen(arbeit, *nur):
     for f in folgen:
         if nur and str(f['nr']) not in nur:
             continue
-        zeit, zuvor, reden, klaenge, bilder, still, zeiten = 0.3, None, [], [], [], [], []
+        zeit, zuvor, reden, klaenge, bilder, still, zeiten, schnitte = 0.3, None, [], [], [], [], [], []
         for i, (art, *z) in enumerate(f['folge']):
             if art == 'zeile':
                 x = rede(arbeit, fertig, f, i, stimmen)
@@ -135,6 +135,8 @@ def mischen(arbeit, *nur):
                 reden.append((zeit, x))
                 zeit += len(x) / RATE
                 zuvor = z[0]
+                if '{' in z[1][stimme.KURZ]:
+                    schnitte.append(zeit)
             elif art == 'bild':
                 # Die neue Musik darf einen Moment allein stehen.
                 bilder.append((zeit, *z))
@@ -163,6 +165,13 @@ def mischen(arbeit, *nur):
             a = int(t * RATE)
             x = x[:laenge - a]
             ton[a:a + len(x)] += x
+        # Die Uhr im Studio, ganz leise: Man hört sie nur, wenn niemand spricht. Wo geschnitten wurde, stolpert sie.
+        takt, schlag = 0.5, 0
+        while takt < zeit - 1:
+            x = klang(f'ticken{1 + schlag % 2}')[:laenge - int(takt * RATE)] * db(-31)
+            ton[int(takt * RATE):int(takt * RATE) + len(x)] += x
+            sprung = 0.43 if any(takt <= c < takt + 1 for c in schnitte) else 0
+            takt, schlag = takt + 1 - sprung, schlag + 1
         for a, b in still:
             ruhe[int(a * RATE):int(b * RATE)] = 1
         frei = 1 - 0.995 * weich(ruhe, 0.5)

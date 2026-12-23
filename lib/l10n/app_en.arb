@@ -2013,7 +2013,7 @@
   "ermittlung_verhoer": "Confront",
   "ermittlung_runde": "Round {runde} of {gesamt}",
   "ermittlung_geduld": "Patience: {rest} of {gesamt}",
-  "ermittlung_verhoer_anleitung": "One sentence isn't true. Choose it and disprove it.",
+  "ermittlung_verhoer_anleitung": "One sentence isn’t true. Tap them, listen, and watch the face.",
   "ermittlung_hilfe": "Hint",
   "ermittlung_mehr_hilfe": "Another hint",
   "ermittlung_nachhaken": "Press further",
@@ -2046,12 +2046,6 @@
   "ermittlung_dauer": "Time played: {minuten} minutes",
   "ermittlung_zur_uebersicht": "To the case",
   "ermittlung_naechstes": "Next chapter",
-  "ermittlung_noch_nicht": "It doesn't work out like this yet.",
-  "ermittlung_pruefen": "Check",
-  "ermittlung_reihe_anleitung": "Tap a line, then the place where it belongs.",
-  "ermittlung_zuordnen_anleitung": "Tap a line, then choose the matching card below it.",
-  "ermittlung_zurueckdrehen": "Turn back",
-  "ermittlung_weiterdrehen": "Turn on",
   "ermittlung_fehler": "This chapter can't be opened right now.",
   "ermittlung_vorlegen": "What do you show {name}?",
   "ermittlung_du": "You",
@@ -2094,5 +2088,177 @@
   "geschichte_schritt": "Question {nr} of {alle}",
   "geschichte_zustellen": "Send Walter off",
   "geschichte_zugestellt": "Delivered",
-  "geschichte_antwort_von": "Reply from {name}"
+  "geschichte_antwort_von": "Reply from {name}",
+  "handgriff_funk_hilfe": "Turn the dial. When the green eye closes, someone is there.",
+  "@handgriff_funk_hilfe": {
+    "description": "Funkgerät: erste Hilfe"
+  },
+  "handgriff_funk_steht": "That's in the log now.",
+  "@handgriff_funk_steht": {
+    "description": "Funkgerät: eine Meldung ist vollständig mitgeschrieben"
+  },
+  "handgriff_funk_andere": "Not the one you want. Keep looking.",
+  "@handgriff_funk_andere": {
+    "description": "Funkgerät: ein Sender, der nur ablenkt"
+  },
+  "handgriff_funk_morse": "Morse code. Write it down.",
+  "@handgriff_funk_morse": {
+    "description": "Funkgerät: ein Sender morst"
+  },
+  "handgriff_funk_mitschreiben": "Write it down",
+  "@handgriff_funk_mitschreiben": {
+    "description": "Funkgerät: Knopf, öffnet die Morsetafel"
+  },
+  "handgriff_funk_tafel": "The paper strip shows the letter. Find it on the chart.",
+  "@handgriff_funk_tafel": {
+    "description": "Funkgerät: Hilfe zur Morsetafel"
+  },
+  "handgriff_funk_tipp": "Someone is sending where it glows.",
+  "@handgriff_funk_tipp": {
+    "description": "Funkgerät: Tipp auf der Skala"
+  },
+  "handgriff_funk_tipp_tafel": "It's one of these.",
+  "@handgriff_funk_tipp_tafel": {
+    "description": "Funkgerät: Tipp auf der Morsetafel"
+  },
+  "handgriff_funk_fertig": "Read the log",
+  "@handgriff_funk_fertig": {
+    "description": "Funkgerät: Knopf, stellt die Schlussfrage"
+  },
+  "handgriff_glas_hilfe": "Slide the glass across the wall and follow the voice. If it fades, you miss the words.",
+  "@handgriff_glas_hilfe": {
+    "description": "An der Wand lauschen: Hilfe"
+  },
+  "handgriff_glas_beginn": "Listen",
+  "@handgriff_glas_beginn": {
+    "description": "An der Wand lauschen: Knopf"
+  },
+  "handgriff_glas_wieder": "Keep listening",
+  "@handgriff_glas_wieder": {
+    "description": "An der Wand lauschen: Knopf nach einer Runde mit Lücken"
+  },
+  "handgriff_glas_luecke": "You missed something important. They're about to bring it up again.",
+  "@handgriff_glas_luecke": {
+    "description": "An der Wand lauschen: nach einer Runde mit Lücken"
+  },
+  "handgriff_glas_tipp": "For one round you can see where the voice is.",
+  "@handgriff_glas_tipp": {
+    "description": "An der Wand lauschen: Tipp"
+  },
+  "handgriff_glas_leise": "They're whispering now. Get right up close.",
+  "@handgriff_glas_leise": {
+    "description": "An der Wand lauschen: ein leiser Satz beginnt"
+  },
+  "handgriff_geraeusch_hilfe": "Tap a spot on the tape, then try the things on the table.",
+  "@handgriff_geraeusch_hilfe": {
+    "description": "Geräusche entlarven: Hilfe"
+  },
+  "handgriff_geraeusch_legen": "Place it",
+  "@handgriff_geraeusch_legen": {
+    "description": "Geräusche entlarven: Knopf, legt den Gegenstand an die Bandstelle"
+  },
+  "handgriff_geraeusch_vergleich": "Compare everything",
+  "@handgriff_geraeusch_vergleich": {
+    "description": "Geräusche entlarven: Knopf"
+  },
+  "handgriff_geraeusch_echt": "This one is real",
+  "@handgriff_geraeusch_echt": {
+    "description": "Geräusche entlarven: Kärtchen für ein Geräusch, das niemand gemacht hat"
+  },
+  "handgriff_geraeusch_falsch": "{n, plural, =1{One spot sounds different.} other{{n} spots sound different.}}",
+  "@handgriff_geraeusch_falsch": {
+    "description": "Geräusche entlarven: so viele Stellen passen nicht",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_geraeusch_tipp": "One spot is now filled correctly.",
+  "@handgriff_geraeusch_tipp": {
+    "description": "Geräusche entlarven: Tipp"
+  },
+  "handgriff_geraeusch_band": "Tape",
+  "@handgriff_geraeusch_band": {
+    "description": "Geräusche entlarven: Beschriftung der oberen Welle"
+  },
+  "handgriff_geraeusch_tisch": "Table",
+  "@handgriff_geraeusch_tisch": {
+    "description": "Geräusche entlarven: Beschriftung der unteren Welle"
+  },
+  "ermittlung_blick": "The eyes flick away for a moment.",
+  "ermittlung_widerlegt": "Disproved",
+  "titel_womit": "With what?",
+  "gemeinsam_titel": "Investigate together",
+  "gemeinsam_text": "Play the story with one, two or three friends, everyone on their own device. What one finds, everyone knows.",
+  "gemeinsam_oeffnen": "Open a group",
+  "gemeinsam_wieder_oeffnen": "Reopen your group",
+  "gemeinsam_beitreten": "Join with a code",
+  "gemeinsam_code": "Your group code",
+  "gemeinsam_code_hinweis": "Pass it on to the others. It stays the same next time.",
+  "gemeinsam_moechte_rein": "{name} wants to join the investigation.",
+  "gemeinsam_reinlassen": "Let them in",
+  "gemeinsam_abweisen": "Not now",
+  "gemeinsam_klopft": "You are knocking …",
+  "gemeinsam_klopft_text": "Nobody has opened yet. Is the group open and the code correct?",
+  "gemeinsam_wartet": "The door is about to open",
+  "gemeinsam_wartet_text": "Whoever opened the group still has to let you in.",
+  "gemeinsam_abgelehnt": "The door stays closed this time. Ask again whether you can join.",
+  "gemeinsam_voll": "The group is full. A chapter has room for four people at most.",
+  "gemeinsam_warte_kapitel": "{name} is about to open a chapter.",
+  "gemeinsam_kapitel": "Which chapter?",
+  "gemeinsam_aufschlagen": "Open the chapter",
+  "gemeinsam_wieder": "You carry on where you left off.",
+  "gemeinsam_allein": "You are still alone. Feel free to start, the others can join at any time.",
+  "gemeinsam_verlassen": "Leave the group",
+  "gemeinsam_runde": "Your group",
+  "gemeinsam_du": "You",
+  "gemeinsam_weg": "away right now",
+  "gemeinsam_tut_verhoer": "is interrogating {person}",
+  "gemeinsam_tut_gespraech": "is talking to {person}",
+  "gemeinsam_tut_raetsel": "is working on a puzzle",
+  "gemeinsam_tut_bericht": "is writing the report",
+  "gemeinsam_tut_notizbuch": "is reading the notebook",
+  "gemeinsam_tut_wahl": "is thinking it over",
+  "gemeinsam_hingehen": "Go there",
+  "gemeinsam_dazukommen": "Join in",
+  "gemeinsam_mitlesen": "Read up",
+  "gemeinsam_mitlesen_titel": "What you missed",
+  "gemeinsam_mitlesen_alles": "Read everything",
+  "gemeinsam_mitlesen_leer": "Nothing missed. Whatever the others experience while you are elsewhere will be listed here.",
+  "gemeinsam_fragt": "{name}: {text}",
+  "gemeinsam_zeigt": "{name} shows: {text}",
+  "gemeinsam_hakt_nach": "{name} presses the point",
+  "gemeinsam_widerspricht": "{name} objects",
+  "gemeinsam_zuruf_schau": "Look here!",
+  "gemeinsam_zuruf_komm": "Come to me!",
+  "gemeinsam_zuruf_gefunden": "I found something!",
+  "gemeinsam_zuruf_luegt": "Someone is lying.",
+  "gemeinsam_zuruf_warte": "Wait a moment.",
+  "gemeinsam_zuruf_gut": "Well done!",
+  "gemeinsam_rufen": "Call out to the others",
+  "gemeinsam_zeigen_hinweis": "Press and hold on the floor to point out a spot to the others.",
+  "gemeinsam_wahl": "Decide together",
+  "gemeinsam_fehlt": "Still missing: {namen}",
+  "gemeinsam_uneinig": "You do not agree. Talk it over, or let the dice decide.",
+  "gemeinsam_wuerfeln": "Roll the dice",
+  "gemeinsam_ohne": "Stop waiting",
+  "gemeinsam_wurf": "The highest number decides.",
+  "gemeinsam_entschieden": "Your decision: {text}",
+  "gemeinsam_geloest": "{name} solved it.",
+  "gemeinsam_da": "{name} has joined.",
+  "gemeinsam_gegangen": "{name} is away.",
+  "gemeinsam_getrennt": "No connection. You can keep playing, everything syncs up later.",
+  "gemeinsam_naechstes": "{name} opens the next chapter.",
+  "gemeinsam_einladung": "Will you investigate with me in Mordakte? {link}\nGroup code: {code}",
+  "gemeinsam_neu_fakt": "{name} found: {text}",
+  "gemeinsam_neu_mehr": "{name} found {zahl} things",
+  "ermittlung_fehlt_noch": "These belong together, but something is still missing.",
+  "ermittlung_ziehen": "Drag one note onto another if together they tell you something new.",
+  "ermittlung_dazu": "Use for connecting",
+  "ermittlung_faden": "What belongs together?",
+  "ermittlung_leerer_platz": "Drop a note here",
+  "gemeinsam_tut_liest": "is listening",
+  "gemeinsam_weghoeren": "Stop listening",
+  "gemeinsam_weiter_kapitel": "Continue: {titel}"
 }

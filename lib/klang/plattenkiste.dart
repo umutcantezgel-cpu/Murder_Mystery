@@ -11,7 +11,7 @@ import 'regie.dart';
 
 /// Eine Schallplatte: Stück, Titel und die Akte, die sie mitbringt.
 class Platte {
-  const Platte(this.musik, this.titel, this.farbe, {this.akte, this.ende, this.rueckseite, this.zugabe});
+  const Platte(this.musik, this.titel, this.farbe, {this.akte, this.ende, this.rueckseite, this.zugabe, this.rueck = 'ruhig'});
 
   final String musik;
   final String titel;
@@ -29,8 +29,11 @@ class Platte {
   /// Titel der Zugabe auf der B-Seite: das Stück zum Suchen aus den langen Kapiteln.
   final String? zugabe;
 
+  /// Welche Fassung auf der B-Seite liegt.
+  final String rueck;
+
   /// Musik der B-Seite.
-  String get rueckmusik => '${musik}_ruhig';
+  String get rueckmusik => '${musik}_$rueck';
   String get zugabemusik => '${musik}_spur';
 
   /// Titel dessen, was von dieser Platte gerade läuft; sonst der der A-Seite.
@@ -57,7 +60,7 @@ class Platte {
 /// Alle Platten in der Reihenfolge der Kiste. Titel wie in
 /// `packages/mordakte_klang/HERKUNFT.md`.
 const platten = [
-  Platte('detektei', 'Nach Mitternacht', Color(0xFFE8A33D)),
+  Platte('detektei', 'Nach Mitternacht', Color(0xFFE8A33D), rueckseite: 'Licht im zweiten Stock', rueck: 'abend', zugabe: 'Siebenunddreißig Stufen'),
   Platte('schlosskeller', 'Geisterwalzer', Color(0xFFFF9329), akte: 'schlosskeller', rueckseite: 'Spieluhr im Dunkeln', zugabe: 'Auf Zehenspitzen'),
   Platte('gewoelbe', 'Passacaglia auf Schartenfels', Color(0xFF7FA7D9), akte: 'gewoelbe', rueckseite: 'Am erloschenen Kamin', zugabe: 'Wendeltreppe'),
   Platte('ravensmoor', 'Die Standuhr', Color(0xFF6FC3C8), akte: 'ravensmoor', rueckseite: 'Das Haus schläft', zugabe: 'Neun kalte Zimmer'),

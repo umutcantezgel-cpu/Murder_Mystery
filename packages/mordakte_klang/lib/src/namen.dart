@@ -55,6 +55,9 @@ const Map<String, int> geraeuschNamen = {
   'bandtaste': 2,
   'bandstopp': 2,
   'spule': 1,
+  // Das Funkgerät
+  'morse_kurz': 1,
+  'morse_lang': 1,
   // Klaviertasten und Spieluhr, je alle sechs Halbtöne (MIDI-Nummer)
   'taste_klavier_57': 1,
   'taste_klavier_63': 1,
@@ -107,8 +110,12 @@ const Map<String, int> fernNamen = {
   'eis': 2,
 };
 
+/// Atmosphären aus Stimmen, gemischt mit `werkstatt/gaeste.py`, je Datei
+/// `musik/<name>.ogg`.
+const Set<String> gaesteNamen = {'atmo_fest', 'atmo_tafel'};
+
 /// Geräusche für vorgelesene Szenen, je Datei `musik/<name>.ogg`.
-const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren', 'szene_gesang', 'szene_gesang_hoch', 'szene_tischglocke', 'szene_lerche', 'szene_geist', 'szene_handy', 'szene_piep', 'szene_kuechenlied', 'szene_tropfen'};
+const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ruck', 'szene_poltern', 'szene_steintuer', 'szene_funk', 'szene_sandsturm', 'szene_beifall', 'szene_wind', 'szene_klimpern', 'szene_nadeln', 'szene_kuckuck', 'szene_klingel', 'szene_gong', 'szene_glas', 'szene_schere', 'szene_klick', 'szene_klirren', 'szene_gesang', 'szene_gesang_hoch', 'szene_tischglocke', 'szene_lerche', 'szene_geist', 'szene_handy', 'szene_piep', 'szene_kuechenlied', 'szene_tropfen', 'szene_pausenzeichen', 'szene_pausenband', 'szene_kessel', 'szene_schwer', 'szene_tram', 'szene_ruder', 'szene_hufe', 'szene_ofen', 'szene_motor', 'szene_pfeifen', 'szene_schirm', 'szene_sand', 'szene_ruehren', 'szene_regen', 'szene_fluegel', 'szene_schneeschritte'};
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
@@ -116,4 +123,13 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'live', 'ohne_schnitt'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'live', 'ohne_schnitt'};
+
+/// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
+/// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
+/// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe'};
+
+/// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
+/// Atmosphären.
+String musikDatei(String name) => '${musikNurGross.contains(name.replaceFirst('musik_', '').replaceFirst('_spannung', '')) ? 'nacht' : 'musik'}/$name.ogg';

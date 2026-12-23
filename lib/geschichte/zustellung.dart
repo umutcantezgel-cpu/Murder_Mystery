@@ -114,43 +114,54 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
             final fertig = meta.geschichteGetan(z.zugestellt);
             final geschafft = fertig ? z.schritte.length : z.schritte.indexed.takeWhile((s) => meta.geschichteGetan(z.schritt(s.$1))).length;
             final alleGelesen = fertig || geschafft > 0 || _gelesen.length == z.spuren.length;
-            return MRahmen(
-              aktionen: [zurueck],
-              linkeSpalte: _links(l, z, ganz: geschafft == z.schritte.length),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (i, s) in z.spuren.indexed) _spur(l, i, s),
-                  const SizedBox(height: MMass.s16),
-                  if (!alleGelesen)
-                    Text(l.geschichte_erst_lesen, style: MSchrift.von(context).leise)
-                  else
-                    for (final (i, s) in z.schritte.indexed)
-                      if (i <= geschafft)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: MMass.s16),
-                          child: FragenBlatt(
-                            key: ValueKey('schritt-$i'),
-                            frage: s,
-                            marke: l.geschichte_schritt(i + 1, z.schritte.length),
-                            geloest: i < geschafft,
-                            onRichtig: (_) {
-                              meta.setzeGeschichte(z.schritt(i));
-                              i == z.schritte.length - 1 ? Kapitelton.haelfte() : Kapitelton.fund();
-                            },
-                          ),
-                        ),
-                  if (geschafft == z.schritte.length && !fertig)
+            final ganz = geschafft == z.schritte.length;
+            return MKulisse(
+              akte: '',
+              offen: 0.3,
+              child: MRahmen(
+                weit: true,
+                marke: l.geschichte_zustellung,
+                titel: z.titel,
+                untertitel: z.fundort,
+                aktionen: [
+                  zurueck,
+                  if (ganz && !fertig)
                     MKnopf(
                       text: l.geschichte_zustellen,
                       icon: Icons.mark_email_read_rounded,
-                      breit: true,
-                      gross: true,
-                      onPressed: () => meta.setzeGeschichte(z.zugestellt),
+                      onPressed: () {
+                        meta.setzeGeschichte(z.zugestellt);
+                        Kapitelton.fund();
+                      },
                     ),
-                  if (fertig) _antwort(l, z),
-                  const SizedBox(height: MMass.s16),
                 ],
+                linkeSpalte: _links(l, z, ganz: ganz),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (fertig) ...[_antwort(l, z), const SizedBox(height: MMass.s32)],
+                    _tisch(l, z),
+                    const SizedBox(height: MMass.s24),
+                    if (!alleGelesen)
+                      Text(l.geschichte_erst_lesen, style: MSchrift.von(context).erzaehler)
+                    else
+                      for (final (i, s) in z.schritte.indexed)
+                        if (i <= geschafft)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: MMass.s32),
+                            child: FragenBlatt(
+                              key: ValueKey('schritt-$i'),
+                              frage: s,
+                              marke: l.geschichte_schritt(i + 1, z.schritte.length),
+                              geloest: i < geschafft,
+                              onRichtig: (_) {
+                                meta.setzeGeschichte(z.schritt(i));
+                                i == z.schritte.length - 1 ? Kapitelton.haelfte() : Kapitelton.fund();
+                              },
+                            ),
+                          ),
+                  ],
+                ),
               ),
             );
           },
@@ -164,17 +175,27 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.geschichte_zustellung, style: MSchrift.von(context).marke),
-            const SizedBox(height: MMass.s4),
-            Semantics(header: true, child: MGanzeWorte(z.titel, stil: MSchrift.von(context).titel, minimum: 18)),
-            const SizedBox(height: MMass.s4),
-            Text(z.fundort, style: MSchrift.von(context).leise),
-            const SizedBox(height: MMass.s16),
-            for (final t in z.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(t, style: MSchrift.von(context).text)),
-            const SizedBox(height: MMass.s8),
             HalbesBlatt(halb: z.halb, zeilen: z.ganz, unten: z.halb.last == z.ganz.last, ganz: ganz),
+            const SizedBox(height: MMass.s20),
+            for (final t in z.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(t, style: MSchrift.von(context).text)),
           ],
         ),
+      );
+
+  /// Die Fundstücke liegen als Papiere nebeneinander, am PC in zwei Spalten.
+  Widget _tisch(L l, Zustellung z) => LayoutBuilder(
+        builder: (context, box) {
+          final spalten = box.maxWidth >= 720 ? 2 : 1;
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (var n = 0; n < spalten; n++) ...[
+                if (n > 0) const SizedBox(width: MMass.s24),
+                Expanded(child: Column(children: [for (final (i, s) in z.spuren.indexed) if (i % spalten == n) _spur(l, i, s)])),
+              ],
+            ],
+          );
+        },
       );
 
   Widget _spur(L l, int i, Postspur s) {
@@ -184,58 +205,76 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
           _gelesen.add(i);
         });
     return Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s12),
-      child: MBlatt(
-        key: ValueKey('spur-$i'),
-        echt: true,
-        samen: 120 + i,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              button: true,
-              expanded: auf,
-              child: InkWell(
-                onTap: um,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(s.titel, style: MDruckSchrift.ueberschrift),
-                          Text(s.art, style: MDruckSchrift.maschine.copyWith(fontSize: 13, color: MDruck.tinteLeise)),
-                        ],
+      padding: const EdgeInsets.only(bottom: MMass.s20),
+      child: Semantics(
+        button: true,
+        expanded: auf,
+        child: AnimatedRotation(
+          turns: auf ? 0 : const [-0.004, 0.003, -0.002, 0.004, -0.003][i % 5],
+          duration: MBewegung.normal(context),
+          child: MBlatt(
+            key: ValueKey('spur-$i'),
+            echt: true,
+            art: const [PapierArt.akte, PapierArt.karteikarte, PapierArt.akte][i % 3],
+            kopfLinie: 7,
+            linien: false,
+            klammer: i % 3 == 0,
+            samen: 120 + i * 17 + s.titel.length,
+            padding: const EdgeInsets.fromLTRB(22, 20, 18, 18),
+            onTap: um,
+            child: AnimatedSize(
+              duration: MBewegung.normal(context),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(s.titel, style: MDruckSchrift.ueberschrift.copyWith(fontSize: 21, height: 1.15)),
+                            const SizedBox(height: 2),
+                            Text(s.art, style: MDruckSchrift.maschine.copyWith(fontSize: 13, color: MDruck.tinteLeise)),
+                          ],
+                        ),
                       ),
-                    ),
-                    Icon(auf ? Icons.expand_less_rounded : (_gelesen.contains(i) ? Icons.done_rounded : Icons.expand_more_rounded), color: MDruck.tinteLeise),
+                      Icon(auf ? Icons.expand_less_rounded : (_gelesen.contains(i) ? Icons.done_rounded : Icons.expand_more_rounded), color: MDruck.tinteLeise),
+                    ],
+                  ),
+                  if (auf) ...[
+                    for (final t in s.text) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MDruckSchrift.text)),
+                    if (s.liste.isNotEmpty) const SizedBox(height: MMass.s8),
+                    for (final t in s.liste) Padding(padding: const EdgeInsets.only(top: 3), child: Text(t, style: MDruckSchrift.maschine)),
                   ],
-                ),
+                ],
               ),
             ),
-            if (auf) ...[
-              for (final t in s.text) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MDruckSchrift.text)),
-              if (s.liste.isNotEmpty) const SizedBox(height: MMass.s8),
-              for (final t in s.liste) Padding(padding: const EdgeInsets.only(top: 2), child: Text(t, style: MDruckSchrift.maschine.copyWith(fontSize: 15))),
-            ],
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _antwort(L l, Zustellung z) => MBlatt(
-        key: const ValueKey('post-antwort'),
-        echt: true,
-        stempel: l.geschichte_zugestellt,
-        padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l.geschichte_antwort_von(z.absender), style: MDruckSchrift.leise),
-            for (final t in z.antwort) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MDruckSchrift.hand.copyWith(fontSize: 21))),
-          ],
+  Widget _antwort(L l, Zustellung z) => Padding(
+        padding: const EdgeInsets.only(top: MMass.s12),
+        child: MBlatt(
+          key: const ValueKey('post-antwort'),
+          echt: true,
+          klebestreifen: true,
+          samen: 131,
+          neigung: -0.006,
+          stempel: l.geschichte_zugestellt,
+          padding: const EdgeInsets.fromLTRB(26, 34, 26, 26),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.geschichte_antwort_von(z.absender), style: MDruckSchrift.leise),
+              for (final t in z.antwort) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MDruckSchrift.hand.copyWith(fontSize: 24))),
+            ],
+          ),
         ),
       );
 }
@@ -265,7 +304,7 @@ class HalbesBlatt extends StatelessWidget {
               for (final z in ganz ? zeilen : halb)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Text(z, style: MDruckSchrift.hand.copyWith(fontSize: 23, color: ganz && !halb.contains(z) ? MRoh.signal : null)),
+                  child: Text(z, style: MDruckSchrift.hand.copyWith(fontSize: 25, color: ganz && !halb.contains(z) ? MDruck.rot : null)),
                 ),
             ],
           ),

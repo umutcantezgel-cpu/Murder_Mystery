@@ -5,6 +5,8 @@ import 'abdruck.dart';
 import 'brief.dart';
 import 'dietrich.dart';
 import 'faeden.dart';
+import 'funk.dart';
+import 'geraeusche.dart';
 import 'handgriff.dart';
 import 'klavier.dart';
 import 'nahaufnahme.dart';
@@ -15,6 +17,7 @@ import 'stimmprobe.dart';
 import 'tathergang.dart';
 import 'tonband.dart';
 import 'tresor.dart';
+import 'wand.dart';
 import 'zahlenschloss.dart';
 
 export 'handgriff.dart';
@@ -58,6 +61,9 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.tonband => Tonband(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.klavier => Klavier(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         HandgriffArt.stimmprobe => Stimmprobe(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.funk => Funk(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.wand => Wand(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.geraeusche => Geraeusche(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

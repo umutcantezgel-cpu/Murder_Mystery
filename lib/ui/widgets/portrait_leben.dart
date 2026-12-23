@@ -15,6 +15,7 @@ class LebendesPortrait extends StatefulWidget {
     this.background = false,
     this.accent = Noir.brass,
     this.kante,
+    this.zucken = 0,
   });
 
   final LookDef look;
@@ -23,6 +24,9 @@ class LebendesPortrait extends StatefulWidget {
   final bool spricht, background;
   final Color accent;
   final Color? kante;
+
+  /// Jede neue Zahl ist ein nervöser Moment: Der Blick weicht aus, die Lider flattern.
+  final int zucken;
 
   @override
   State<LebendesPortrait> createState() => _LebendesPortraitState();
@@ -41,6 +45,9 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
   double _zeit = 0, _seit = 1, _lidschlag = 1.2, _silbe = 0, _silbenlaenge = 0.15, _laut = 0, _mund = 0, _blickwechsel = 3;
   Offset _blick = Offset.zero, _blickZiel = Offset.zero;
   bool _zweimal = false, _ruhig = false;
+
+  /// Sekunden seit dem letzten nervösen Moment.
+  double _nervoes = 9;
   _Tafel? _tafel;
 
   @override
@@ -60,6 +67,7 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
   @override
   void didUpdateWidget(LebendesPortrait alt) {
     super.didUpdateWidget(alt);
+    if (alt.zucken != widget.zucken) _nervoes = 0;
     if (alt.stimmung == widget.stimmung) return;
     _von = _regung.value.miene;
     _nach = Miene.fuer(widget.stimmung);
@@ -113,9 +121,21 @@ class _LebendesPortraitState extends State<LebendesPortrait> with SingleTickerPr
     }
     _blick += (_blickZiel - _blick) * (1 - math.exp(-dt * 30));
     if ((_blickZiel - _blick).distance < 0.01) _blick = _blickZiel;
-    final m = Miene.mische(_von, _nach, Curves.easeInOutCubic.transform(_seit));
+    var m = Miene.mische(_von, _nach, Curves.easeInOutCubic.transform(_seit));
+    var blick = m.blick + _blick;
+    _nervoes += dt;
+    if (_nervoes < 1.1) {
+      // Zur Seite und zurück, dabei zwei schnelle Lidschläge und die Brauen kurz hoch.
+      final weg = (math.sin(math.pi * (_nervoes / 1.1)) * 1.5).clamp(0.0, 1.0);
+      m = Miene.mische(m, Miene.fuer(PortraitStimmung.erschrocken), 0.34 * weg);
+      blick = Offset.lerp(blick, const Offset(-1.05, 0.42), weg)!;
+      for (final beginn in const [0.12, 0.36]) {
+        final s = (_nervoes - beginn) / 0.17;
+        if (s > 0 && s < 1) lid = math.max(lid, math.sin(math.pi * s));
+      }
+    }
     // Gleiche Werte lösen kein neues Bild aus.
-    _regung.value = (miene: m.mit(blick: m.blick + _blick), lid: lid, mund: _mund);
+    _regung.value = (miene: m.mit(blick: blick), lid: lid, mund: _mund);
   }
 
   PortraitPainter _maler([_Regung? r]) => PortraitPainter(look: widget.look, background: widget.background, accent: widget.accent, kante: widget.kante, miene: r?.miene, lid: r?.lid ?? 0, mund: r?.mund ?? 0);

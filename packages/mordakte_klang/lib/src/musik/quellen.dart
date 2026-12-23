@@ -22,6 +22,11 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_band': quelleBand,
   'quelle_brummen': quelleBrummen,
   'quelle_umspulen': quelleUmspulen,
+  'quelle_generator': quelleGenerator,
+  'quelle_funk': quelleFunk,
+  'quelle_rauschen': quelleRauschen,
+  'quelle_pfeifton': quellePfeifton,
+  'quelle_glas': quelleGlas,
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -335,4 +340,114 @@ Bus quelleUmspulen() {
     b.r[i] += x;
   }
   return b..pegele(-29, decke: 0.8);
+}
+
+/// Der Generator im Lager: ein Zylinder, der sich jede Umdrehung einzeln
+/// überlegt, und dahinter das Summen der Lampen, die an ihm hängen.
+Bus quelleGenerator() {
+  const dauer = 16.0;
+  final n = _n(dauer), z = KlangZufall(5171), b = Bus(n);
+  final last = RingKurve(z, n, 5);
+  // Zündungen: 9 in der Sekunde, jede fünfte etwa fällt matter aus.
+  const zahl = 144;
+  for (var k = 0; k < zahl; k++) {
+    final ab = (k * n / zahl + 260 * z.rauschen()).round() % n, g = (z.naechste() < 0.2 ? 0.55 : 1.0) * (0.8 + 0.3 * last.bei(ab));
+    final p = Float64List(_n(0.2)), f = Filter.band(330, q: 0.8);
+    mode(p, 58, 0.8, 0.14);
+    mode(p, 97, 0.6, 0.10);
+    mode(p, 214, 0.35, 0.05);
+    mode(p, 640, 0.10, 0.03);
+    for (var i = 0; i < p.length; i++) {
+      p[i] += 1.3 * f.schritt(z.rauschen()) * math.exp(-i / (0.02 * musikRate));
+    }
+    b.mische(Probe.mono(p), ab, g: 0.3 * g);
+  }
+  for (var i = 0; i < n; i++) {
+    final t = i / musikRate;
+    final x = 0.05 * math.sin(zweiPi * 100 * t) + 0.03 * math.sin(zweiPi * 200 * t) + 0.012 * math.sin(zweiPi * 600 * t);
+    b.l[i] += x;
+    b.r[i] += x;
+  }
+  // Etwas Blechernes klappert mit, wenn er sich anstrengt.
+  for (var k = 0; k < zahl; k += 2) {
+    final ab = k * n ~/ zahl + 900, m = last.bei(ab);
+    if (m < 0.55) continue;
+    final p = Float64List(_n(0.06));
+    mode(p, 2350, 0.3, 0.03);
+    mode(p, 3720, 0.2, 0.02);
+    b.mische(Probe.mono(p), ab, g: 0.10 * m);
+  }
+  return b..pegele(-27, decke: 0.8);
+}
+
+/// Das Funkgerät: Rauschen, eine Pfeifstelle, die langsam durch die Tonleiter
+/// kriecht, und sehr weit weg morst jemand. Es ist das Wetter.
+Bus quelleFunk() {
+  const dauer = 18.0;
+  final n = _n(dauer), z = KlangZufall(5179), b = Bus(n);
+  final schwund = RingKurve(z, n, 9), krabbeln = RingKurve(z, n, 60);
+  _bett(b, z, [() => Filter.band(1500, q: 0.5), () => Filter.tief(3200)], (i) => 0.34 * (0.35 + 0.65 * schwund.bei(i)) * (0.7 + 0.5 * krabbeln.bei(i)));
+  var ph = 0.0;
+  for (var i = 0; i < n; i++) {
+    // Beginnt und endet auf derselben Tonhöhe, dazwischen still.
+    final u = i / n, f = 900 + 520 * math.sin(zweiPi * u) + 130 * math.sin(3 * zweiPi * u);
+    ph += f / musikRate;
+    final x = 0.028 * math.sin(zweiPi * ph) * math.pow(math.sin(math.pi * u), 2) * schwund.bei(i);
+    b.l[i] += x;
+    b.r[i] += x;
+  }
+  // WETTER, langsam gegeben.
+  const zeichen = '.-- . - - . .-.';
+  var t = 5.2;
+  for (final c in zeichen.split('')) {
+    if (c == ' ') {
+      t += 0.24;
+      continue;
+    }
+    final d = c == '.' ? 0.08 : 0.24, p = Float64List(_n(d));
+    for (var i = 0; i < p.length; i++) {
+      final s = i / musikRate;
+      p[i] = math.sin(zweiPi * 740 * s) * weich(s / 0.006) * weich((d - s) / 0.006);
+    }
+    b.mische(Probe.mono(p), _n(t), g: 0.05);
+    b.mische(Probe.mono(p), _n(t + 8.1), g: 0.03);
+    t += d + 0.08;
+  }
+  return b..pegele(-30, decke: 0.8);
+}
+
+/// Kurzwelle zwischen den Sendern: Rauschen, das atmet, mit Knistern von
+/// fernen Gewittern. Ohne Töne, denn wer sucht, soll jeden Ton für eine Spur halten.
+Bus quelleRauschen() {
+  final n = _n(9), b = Bus(n, ring: true), z = KlangZufall(8871);
+  final schwund = RingKurve(z, n, 7), krabbeln = RingKurve(z, n, 70);
+  _bett(b, z, [() => Filter.band(1700, q: 0.45), () => Filter.tief(3400), () => Filter.hoch(280)], (i) => 0.3 * (0.6 + 0.4 * schwund.bei(i)) * (0.75 + 0.4 * krabbeln.bei(i)));
+  for (var k = 0; k < 46; k++) {
+    b.mische(_knack(z, 0.05 + 0.2 * math.pow(z.naechste(), 3), f: 1400 + 1500 * z.naechste(), t60: 0.02), (z.naechste() * n).floor());
+  }
+  return b..pegele(-26, decke: 0.8);
+}
+
+/// Der Überlagerungston, wenn man neben einem Sender steht. Die Tonhöhe stellt
+/// die App: Je näher, desto tiefer.
+Bus quellePfeifton() {
+  final n = _n(2), b = Bus(n, ring: true), z = KlangZufall(8872);
+  final zittern = RingKurve(z, n, 24);
+  for (var i = 0; i < n; i++) {
+    // 2000 volle Schwingungen, dazu ein leiser Oberton: nahtlos.
+    final w = zweiPi * 2000 * i / n, x = (0.3 * math.sin(w) + 0.05 * math.sin(2 * w)) * (0.86 + 0.14 * zittern.bei(i));
+    b.l[i] = x;
+    b.r[i] = x;
+  }
+  return b..pegele(-26, decke: 0.8);
+}
+
+/// Ein Glas am Ohr: Es rauscht wie eine Muschel, und das Haus brummt darin mit.
+Bus quelleGlas() {
+  final n = _n(8), b = Bus(n, ring: true), z = KlangZufall(8873);
+  final atem = RingKurve(z, n, 5);
+  _bett(b, z, [() => Filter.band(620, q: 3.2)], (i) => 0.5 * (0.7 + 0.3 * atem.bei(i)));
+  _bett(b, z, [() => Filter.band(1480, q: 3.6)], (i) => 0.22 * (0.7 + 0.3 * atem.bei(i)));
+  _bett(b, z, [() => Filter.tief(140)], (i) => 0.5);
+  return b..pegele(-30, decke: 0.8);
 }
