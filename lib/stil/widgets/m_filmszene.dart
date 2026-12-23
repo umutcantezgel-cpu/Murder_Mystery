@@ -26,6 +26,7 @@ class MFilmszene extends StatelessWidget {
     this.onTippen,
     this.textBreite = 860,
     this.figurenTippbar = false,
+    this.durchsichtig = false,
   });
 
   /// Füllt die ganze Seite an Stelle der Kulisse.
@@ -49,6 +50,9 @@ class MFilmszene extends StatelessWidget {
 
   /// Zwischen Kopf und Text gibt es etwas anzutippen; sonst gehen Tipps durch die [figuren] auf das Bild.
   final bool figurenTippbar;
+
+  /// Die Szene liegt über etwas, das schon ein Bild ist (die Karte), und malt keinen eigenen Hintergrund.
+  final bool durchsichtig;
 
   /// So weit reichen die [figuren] hinter den Text.
   static const ueberlappung = 96.0;
@@ -128,7 +132,7 @@ class MFilmszene extends StatelessWidget {
         ),
       ],
     );
-    return MHintergrund(szene: true, child: flaeche);
+    return durchsichtig ? flaeche : MHintergrund(szene: true, child: flaeche);
   }
 
   Widget? _kopf(BuildContext context, bool breit) {

@@ -63,7 +63,6 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
   static const _dock = 372.0;
 
   /// Gemessene Höhe des Gesprächsprotokolls (Randgespräch), für die Kamera.
-  double _gespraechHoehe = 0;
 
   /// Eingesetzte Gründlich-Karte der Entscheidung, die gerade bestätigt wird.
   String? _gruendlichKarte;
@@ -159,13 +158,14 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                 kameraPassend: true,
                 // Kopf oben, in der Aktion die Leiste unten; sonst Platz für Joystick und Knopf.
                 // Im Randgespräch ruht der Auftrag: die Szene bekommt den Platz oben.
-                sichtRand: breit ? SzenenRand(links: _dock + rand.left, oben: rand.top + 24, unten: rand.bottom + 40) : SzenenRand(
+                sichtRand: breit ? SzenenRand(links: (s.gespraech != null ? box.maxWidth * 0.4 : _dock) + rand.left, oben: rand.top + 24, unten: rand.bottom + (s.gespraech != null ? box.maxHeight * 0.4 : 40)) : SzenenRand(
                   oben: rand.top + (s.gespraech != null ? 12 : _kopfHoehe),
-                  unten: rand.bottom + (s.gespraech != null ? _gespraechHoehe + 12 : aktion ? _leisteHoehe + 12 : 56),
+                  // Im Randgespräch liegt der Text über der unteren Hälfte.
+                  unten: rand.bottom + (s.gespraech != null ? box.maxHeight * 0.45 : aktion ? _leisteHoehe + 12 : 56),
                 ),
                 umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
               )),
-              if (breit) Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 120, child: const _DockSchatten()),
+              if (breit && s.gespraech == null) Positioned(left: 0, top: 0, bottom: 0, width: _dock + rand.left + 120, child: const _DockSchatten()),
               if (s.gespraech == null) Positioned(
                 left: breit ? 12 : 0,
                 right: breit ? null : 0,
@@ -197,23 +197,8 @@ class _KartenBildschirmState extends State<KartenBildschirm> {
                   ),
                 ),
               ),
-              // Randgespräch mit einem Zeugen: Protokoll unten, darüber die Szene.
-              if (s.gespraech != null) Positioned(
-                left: breit ? 24 : 12, right: breit ? null : 12, bottom: breit ? 24 : 12, top: breit ? 24 : null,
-                width: breit ? _dock - 12 : null,
-                child: SafeArea(top: false, child: Center(child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: 560, maxHeight: box.maxHeight * (breit ? 1 : 0.55)),
-                  child: _Misst(
-                    onSize: (g) {
-                      if (mounted && (g.height - _gespraechHoehe).abs() > 0.5) setState(() => _gespraechHoehe = g.height);
-                    },
-                    child: SingleChildScrollView(child: Padding(
-                      padding: const EdgeInsets.only(top: 16),
-                      child: MFokusFang(child: GespraechsSzene(sitzung: s)),
-                    )),
-                  ),
-                ))),
-              ),
+              // Randgespräch mit einem Zeugen: groß im Bild, dahinter der Ort.
+              if (s.gespraech != null) Positioned.fill(child: MFokusFang(child: GespraechsSzene(sitzung: s))),
               if (vorschlag != null) _abgedeckt('vorschlag', _bestaetigung(vorschlag), onZurueck: _verwerfen),
               if (_abstecher != null && zug == null && vorschlag == null && fund == null) _abgedeckt('abstecher', AbstecherBestaetigung(
                 key: ValueKey('abstecher-${_abstecher!.id}'),
