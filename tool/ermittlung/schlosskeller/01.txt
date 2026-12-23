@@ -38,8 +38,8 @@ Messing, mehrere hundert Jahre alt. Auf dem Deckel sind Münzbilder eingeprägt,
 @fakt f_fatma_vitrine aussage bleibt
 # Fatma zeichnet durch das Glas
 = Fatma draws through the glass
-Sie schreibt ihre Abschlussarbeit über alte Münzbilder. Sie hätte die Schatulle gern einmal aus der Nähe gezeichnet. Gefragt hat sie Herrn Schneider heute nicht. Sie sagt: „Ich kenne die Antwort schon.“
-= She is writing her final thesis about old coin pictures. She would have loved to draw the box from close up. She did not ask Mr. Schneider today. She says: “I already know the answer.”
+Sie schreibt ihre Abschlussarbeit über alte Münzbilder. Was in der rechten Schale der Waage liegt, sieht sie durch das Glas nicht. Gefragt hat sie Herrn Schneider heute nicht. Sie sagt: „Ich kenne die Antwort schon.“
+= She is writing her final thesis about old coin pictures. She cannot see through the glass what is lying in the right-hand pan of the scales. She did not ask Mr. Schneider today. She says: “I already know the answer.”
 @fakt f_auftrag aussage
 # Du bist die blinde Kuh
 = You are It
@@ -116,7 +116,7 @@ Er schimpft über jeden Kratzer. Aber die kleinen Schäden bezahlt er selbst, da
 = Mr. Schneider’s reading glasses
 Sie lag auf dem Schlüsselkasten im Turmgang. Ohne sie liest er Quittungen auf Armlänge und Menschen gar nicht.
 = They were on top of the key cabinet in the tower passage. Without them he reads receipts at arm’s length, and people not at all.
-@fakt f_berufe gedanke amRand
+@fakt f_berufe gedanke bleibt amRand
 # Zwölf Bilder auf einem Deckel
 = The pictures on the lid
 Schlüssel, Waage, Feder, Schere. Vier Zünfte haben die Schatulle einst bezahlt, und jede wollte vorn stehen. Die Schere gehörte den Schneidern. Er hat das nur nebenbei erwähnt.
@@ -456,10 +456,10 @@ fatma: Hallo. Du bist der Hut, oder? Fatma. Ich gucke nur.
 +thema zeichnen
 # Was zeichnest du da?
 = What are you drawing?
-Sie zögert, dann schiebt sie das Gebäck zur Seite. Es ist die Schatulle, aus dem Kopf gezeichnet. Drei Bilder sind perfekt. Wo das vierte sein müsste, ist ein Fragezeichen.
-= She hesitates, then pushes the pastry aside. It is the box, drawn from memory. Three of the pictures are perfect. Where the fourth should be, there is a question mark.
-fatma: Meine Abschlussarbeit. Münzbilder. Durch das Glas spiegelt es immer genau da, wo es interessant wird.
-= My final thesis. Coin pictures. The glass always reflects in exactly the spot where it gets interesting.
+Sie zögert, dann schiebt sie das Gebäck zur Seite. Es ist die Schatulle, aus dem Kopf gezeichnet. Jedes Bild ist perfekt. Nur in der Waage, in der rechten Schale, steht ein Fragezeichen.
+= She hesitates, then pushes the pastry aside. It is the box, drawn from memory. Every picture is perfect. Only in the pair of scales, in the right-hand pan, there is a question mark.
+fatma: Meine Abschlussarbeit. Münzbilder. Links in der Waage liegt eine Münze. Aber was liegt rechts? Genau da spiegelt das Glas. Immer genau da.
+= My final thesis. Coin pictures. In the left-hand pan of the scales there’s a coin. But what’s in the right one? That’s exactly where the glass reflects. Always exactly there.
 +thema fragen wenn=thema:fatma_zeichnen,f_schatulle gibt=f_fatma_vitrine
 # Warum fragst du Herrn Schneider nicht, ob er sie herausnimmt?
 = Why don’t you ask Mr. Schneider to take it out?

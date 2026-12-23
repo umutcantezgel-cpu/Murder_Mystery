@@ -1623,6 +1623,9 @@
     "m_tasche",
     "ereignis:abstimmung"
    ],
+   "gibt": [
+    "f_brot"
+   ],
    "titel": "Etwas zum Festhalten"
   }
  ]

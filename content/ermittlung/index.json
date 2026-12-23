@@ -5,7 +5,8 @@
   "schlosskeller_02",
   "schlosskeller_03",
   "schlosskeller_04",
-  "schlosskeller_05"
+  "schlosskeller_05",
+  "schlosskeller_06"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -26,6 +27,7 @@
   "f_eule": "schlosskeller_01",
   "f_steckdose": "schlosskeller_01",
   "f_schneider_warm": "schlosskeller_01",
+  "f_berufe": "schlosskeller_01",
   "f_essen": "schlosskeller_01",
   "f_tatort": "schlosskeller_02",
   "f_wachs": "schlosskeller_02",
@@ -86,6 +88,20 @@
   "f_gurt": "schlosskeller_05",
   "f_gaestebuch": "schlosskeller_05",
   "f_fatma_olli": "schlosskeller_05",
-  "f_brot": "schlosskeller_05"
+  "f_brot": "schlosskeller_05",
+  "f_kruemel": "schlosskeller_06",
+  "f_kante": "schlosskeller_06",
+  "f_zwoelf": "schlosskeller_06",
+  "f_bund": "schlosskeller_06",
+  "f_selfie": "schlosskeller_06",
+  "f_fenster": "schlosskeller_06",
+  "f_frage": "schlosskeller_06",
+  "f_serviette": "schlosskeller_06",
+  "f_daumen": "schlosskeller_06",
+  "f_in_der_hand": "schlosskeller_06",
+  "f_tasche": "schlosskeller_06",
+  "f_alibis": "schlosskeller_06",
+  "f_emine_wahr": "schlosskeller_06",
+  "f_freitag": "schlosskeller_06"
  }
 }

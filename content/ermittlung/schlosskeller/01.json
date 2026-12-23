@@ -75,7 +75,7 @@
   {
    "id": "f_fatma_vitrine",
    "titel": "Fatma zeichnet durch das Glas",
-   "text": "Sie schreibt ihre Abschlussarbeit über alte Münzbilder. Sie hätte die Schatulle gern einmal aus der Nähe gezeichnet. Gefragt hat sie Herrn Schneider heute nicht. Sie sagt: „Ich kenne die Antwort schon.“",
+   "text": "Sie schreibt ihre Abschlussarbeit über alte Münzbilder. Was in der rechten Schale der Waage liegt, sieht sie durch das Glas nicht. Gefragt hat sie Herrn Schneider heute nicht. Sie sagt: „Ich kenne die Antwort schon.“",
    "art": "aussage",
    "bleibt": true
   },
@@ -182,6 +182,7 @@
    "titel": "Zwölf Bilder auf einem Deckel",
    "text": "Schlüssel, Waage, Feder, Schere. Vier Zünfte haben die Schatulle einst bezahlt, und jede wollte vorn stehen. Die Schere gehörte den Schneidern. Er hat das nur nebenbei erwähnt.",
    "art": "gedanke",
+   "bleibt": true,
    "amRand": true
   },
   {
@@ -763,10 +764,10 @@
      "id": "fatma_zeichnen",
      "frage": "Was zeichnest du da?",
      "zeilen": [
-      "Sie zögert, dann schiebt sie das Gebäck zur Seite. Es ist die Schatulle, aus dem Kopf gezeichnet. Drei Bilder sind perfekt. Wo das vierte sein müsste, ist ein Fragezeichen.",
+      "Sie zögert, dann schiebt sie das Gebäck zur Seite. Es ist die Schatulle, aus dem Kopf gezeichnet. Jedes Bild ist perfekt. Nur in der Waage, in der rechten Schale, steht ein Fragezeichen.",
       {
        "wer": "fatma",
-       "text": "Meine Abschlussarbeit. Münzbilder. Durch das Glas spiegelt es immer genau da, wo es interessant wird."
+       "text": "Meine Abschlussarbeit. Münzbilder. Links in der Waage liegt eine Münze. Aber was liegt rechts? Genau da spiegelt das Glas. Immer genau da."
       }
      ]
     },
