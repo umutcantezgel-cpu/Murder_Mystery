@@ -66,6 +66,22 @@
   {"de": "Du hörst ein leises Klicken, wie von Metall auf Stein.", "en": "You hear a faint click, like metal on stone.", "klang": "stiftsitz", "laut": 0.5, "halt": 700},
   {"de": "Dann kam der Donner.", "en": "Then came the thunder.", "klang": "donner", "laut": 0.6, "halt": 2000}
  ],
+ "ravensmoor_08": [
+  {"de": "Sie singt sogar.", "en": "She even sings.", "klang": "szene_kuechenlied", "laut": 0.7, "halt": 4600},
+  {"de": "Irgendwo tropft es.", "en": "Something is dripping somewhere.", "klang": "szene_tropfen", "laut": 0.7, "halt": 1700},
+  {"de": "Lady Constance bricht das Siegel.", "en": "Lady Constance breaks the seal.", "klang": "siegel", "laut": 0.7, "halt": 700},
+  {"de": "Die Standuhr macht ein Geräusch.", "en": "The longcase clock makes a sound.", "klang": "szene_gong", "laut": 0.45, "halt": 1500},
+  {"de": "Es ist sehr still.", "en": "It is very quiet.", "klang": "stille", "laut": 0, "halt": 1400},
+  {"de": "Er schreibt einen Scheck.", "en": "He writes a cheque.", "klang": "feder", "laut": 0.6, "halt": 900},
+  {"de": "Mit einer kleinen Glocke!", "en": "With a little bell!", "klang": "szene_tischglocke", "laut": 0.3, "halt": 900},
+  {"de": "Tilly trägt Pells Schlüsselring am Gürtel.", "en": "Tilly is wearing Pell's key ring on her belt.", "klang": "szene_klimpern", "laut": 0.6, "halt": 700},
+  {"de": "Oben singt Mrs Hobbs eine neue Strophe.", "en": "Up above, Mrs Hobbs sings another verse.", "klang": "szene_kuechenlied", "laut": 0.45, "halt": 4600},
+  {"de": "Das Schloss schnappt zu.", "en": "The catch snaps shut.", "klang": "riegel", "laut": 0.7, "halt": 500},
+  {"de": "Nach einer Weile klirrt es, und Tilly setzt sich neben dich.", "en": "After a while there is a jingling, and Tilly sits down beside you.", "klang": "szene_klimpern", "laut": 0.45, "halt": 600},
+  {"de": "Kalte Luft kommt heraus, und dann fühlst du Papier.", "en": "Cold air comes out of it, and then you feel paper.", "klang": "blatt", "laut": 0.6, "halt": 500},
+  {"de": "Es knackt zweimal.", "en": "There are two cracks.", "klang": "stiftfall", "laut": 0.45, "halt": 700},
+  {"de": "Dieses hier drehst du nicht einmal um.", "en": "This one you don't even turn over.", "klang": "stille", "laut": 0, "halt": 1800}
+ ],
  "gewoelbe_01": [
   {"de": "Jonas kracht gegen Kunibert,", "en": "Jonas crashes into Kunibert,", "klang": "scheppern", "laut": 0.8, "halt": 2100},
   {"de": "Es klappert wie ein Topfdeckel.", "en": "It clatters like a saucepan lid.", "klang": "szene_klirren", "laut": 0.7, "halt": 800}

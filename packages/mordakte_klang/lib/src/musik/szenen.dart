@@ -44,6 +44,8 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_geist': (_geist, -19),
   'szene_handy': (_handy, -24),
   'szene_piep': (_piep, -23),
+  'szene_kuechenlied': (_kuechenlied, -25),
+  'szene_tropfen': (_tropfen, -25),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -423,11 +425,12 @@ const _vokale = {
 /// Jemand singt im Nebenraum, ohne Worte: Noten als (Midi, Schläge, Vokal).
 /// Eine einzelne Stimme mit Schleifern zwischen den Tönen und einem Vibrato,
 /// das erst auf langen Tönen aufgeht. Tür und Halle nehmen den Rest.
-Bus _singt(KlangZufall z, List<(int, double, String)> noten, double schlag) {
+/// [tuer] ist die Grenze, ab der Wände die Höhen schlucken.
+Bus _singt(KlangZufall z, List<(int, double, String)> noten, double schlag, {double tuer = 2100}) {
   final laenge = noten.fold(0.0, (s, n) => s + n.$2) * schlag;
   final p = Float64List(_n(laenge + 0.5));
   final fil = [for (var k = 0; k < 4; k++) Filter.band(_vokale['a']![k].$1, q: 6.0 + 2 * k)];
-  final hauch = Filter.band(2400, q: 0.7), kehle = Filter.tief(1500, q: 0.5), wand = Wanderer(z, 3), tuer = Filter.tief(2100, q: 0.6);
+  final hauch = Filter.band(2400, q: 0.7), kehle = Filter.tief(1500, q: 0.5), wand = Wanderer(z, 3), dumpf = Filter.tief(tuer, q: 0.6);
   final form = [for (final (f, a) in _vokale[noten.first.$3]!) [f, a]];
   var ph = 0.0, hoehe = noten.first.$1 - 1.5, ab = 0.0, laut = 0.0;
   for (final (nr, (midi, schlaege, vokal)) in noten.indexed) {
@@ -459,7 +462,7 @@ Bus _singt(KlangZufall z, List<(int, double, String)> noten, double schlag) {
       for (var k = 0; k < 4; k++) {
         x += fil[k].schritt(q) * form[k][1];
       }
-      p[i0 + i] = tuer.schritt((x + hauch.schritt(z.rauschen()) * 0.02) * laut);
+      p[i0 + i] = dumpf.schritt((x + hauch.schritt(z.rauschen()) * 0.02) * laut);
     }
     ab += dauer;
   }
@@ -489,6 +492,26 @@ Bus _lerche(KlangZufall z) {
 
 /// Dasselbe Lied steigt auf den hohen Ton und bleibt dort.
 Bus _gesangHoch(KlangZufall z) => _singt(z, const [(69, 1, 'a'), (71, 1, 'o'), (73, 1, 'a'), (74, 2, 'o'), (76, 1, 'a'), (78, 7, 'a')], 0.46);
+
+/// Jemand singt bei der Arbeit, draußen vor dem Haus: ein Kehrreim im
+/// Dreiertakt, tief, vergnügt und nicht ganz sauber.
+Bus _kuechenlied(KlangZufall z) => _singt(z, const [(57, 1, 'a'), (62, 1, 'a'), (62, 0.5, 'o'), (64, 0.5, 'a'), (66, 1, 'a'), (62, 1, 'o'), (64, 1, 'e'), (61, 1, 'o'), (57, 1, 'a'), (59, 0.5, 'a'), (61, 0.5, 'o'), (62, 3, 'a')], 0.34, tuer: 950);
+
+/// Im Keller fallen drei Tropfen in eine Pfütze.
+Bus _tropfen(KlangZufall z) {
+  final p = Float64List(_n(2.9));
+  for (final (ab, f, a) in const [(0.05, 1050.0, 0.3), (1.22, 1240.0, 0.2), (2.31, 980.0, 0.27)]) {
+    // Erst das Platschen, dann die Luftblase, die beim Zuschnappen höher wird.
+    _stoss(p, z, ab, 0.05 * a, 0.002, Filter.hoch(3000));
+    var ph = 0.0;
+    for (var i = 0; i < _n(0.12); i++) {
+      final s = i / musikRate;
+      ph += f * (1 + 2.4 * s) / musikRate;
+      p[_n(ab + 0.035) + i] += a * math.sin(zweiPi * ph) * math.min(1, s / 0.002) * math.exp(-s / 0.022);
+    }
+  }
+  return _raum(p, raum: Raum.neu(2.2, vor: 0.02, dumpf: 0.35, samen: 957), hall: 0.6, nach: 1.6);
+}
 
 /// Die Tischglocke im Speisesaal, kräftig geschüttelt.
 Bus _tischglocke(KlangZufall z) {
