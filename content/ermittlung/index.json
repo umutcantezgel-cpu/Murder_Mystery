@@ -58,6 +58,7 @@
   "sendeschluss_05",
   "sendeschluss_06",
   "sendeschluss_07",
+  "sendeschluss_08",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -706,6 +707,17 @@
     "en": "Lenz puts down two cups and says nothing. In twenty-five minutes the picture will go off all over the country. By then somebody should have told the truth, and somebody should have the courage to read it out."
    },
    "minuten": 45
+  },
+  "sendeschluss_08": {
+   "titel": {
+    "de": "Der Abspann",
+    "en": "The End Credits"
+   },
+   "untertitel": {
+    "de": "Der Fall ist gelöst, und das ganze Haus schläft. Fast. Ein Blatt ist zu kurz, eine Liste ist zu kurz, und auf einem Tonband stolpert eine Uhr. Heute Nachmittag war jemand hier, den keiner aufgeschrieben hat.",
+    "en": "The case is solved, and the whole building is asleep. Almost. A page is too short, a list is too short, and on a tape a clock stumbles. Somebody was here this afternoon, and nobody wrote it down."
+   },
+   "minuten": 50
   },
   "abendfrieden_01": {
    "titel": {
@@ -1477,6 +1489,14 @@
   "sd_streifen": "sendeschluss_07",
   "sd_gestaendnis": "sendeschluss_07",
   "blatt_sendeschluss_halb": "sendeschluss_07",
+  "sd_kante": "sendeschluss_08",
+  "sd_sechs": "sendeschluss_08",
+  "sd_weg": "sendeschluss_08",
+  "sd_tonband": "sendeschluss_08",
+  "blatt_sendeschluss_ganz": "sendeschluss_08",
+  "sd_ausschnitte": "sendeschluss_08",
+  "sd_falk": "sendeschluss_08",
+  "sd_schere": "sendeschluss_08",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
