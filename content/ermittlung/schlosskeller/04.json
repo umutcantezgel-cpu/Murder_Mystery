@@ -1397,8 +1397,13 @@
    "text": [
     "Jeder Buchstabe ist um gleich viele Plätze verschoben. Um wie viele, das wissen nur zwei Kinder von damals."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Frag Lejla nach der Geheimschrift. Sie und Ahmet sind zusammen aufgewachsen.",
+    "Sie waren damals sieben Jahre alt."
+   ],
+   "geloest": [
+    "Du liest es zweimal. Dann drehst du den Zettel um, damit das kleine Fahrrad nicht so nach oben guckt."
+   ],
    "gibt": [
     "f_rad"
    ],
@@ -1432,8 +1437,13 @@
    "text": [
     "Joanna hat auf den Auslöser gedrückt, ohne hinzusehen. Sieh du hin. Welche zwei Dinge auf dem Bild gehören nicht zu einem Streit über Miete?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Streit ist im Vordergrund. Sieh weiter nach hinten.",
+    "Hinten kommt Fatma aus dem Durchgang. Zwei Dinge an ihr sind seltsam."
+   ],
+   "geloest": [
+    "„Pailletten?“, fragt Joanna. Du sagst: „Vielleicht.“ Du schreibst es auf, ganz unten auf die Seite, und machst einen Kreis darum."
+   ],
    "gibt": [
     "m_foto_gelesen"
    ],

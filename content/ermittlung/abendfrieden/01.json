@@ -1894,8 +1894,13 @@
    "text": [
     "Jutta hat alle Wege aufgeschrieben, die das Geld heute genommen hat. An einer Stelle ging etwas verloren."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei Cent sind klein und aus Metall. Wer hat heute ein neues Geräusch?",
+    "Hildes linker Schuh klickt. Aber erst, seit sie ihr Kleingeld fallen ließ."
+   ],
+   "geloest": [
+    "Jutta sieht dich an, als hättest du einen Drachen besiegt. „Drei Nächte“, sagt sie. „Letztes Mal habe ich drei Nächte gebraucht.“"
+   ],
    "loesung": [
     2
    ],
@@ -1985,8 +1990,16 @@
    "text": [
     "Hannes redet beim Kochen mit dem Topf. „Erst wird geweint, dann wird es gelb. Danach dürfen die Kleinen baden. Sauer werden wir immer erst am Schluss. Und Grün ist nur für die Augen.“"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wobei weint man in der Küche?",
+    "Die Kleinen, die baden, sind rund und braun. Grün kommt ganz zuletzt, weil es nur schön aussehen soll."
+   ],
+   "geloest": [
+    {
+     "wer": "hannes",
+     "text": "Moin! Du hast das im Blut. Im Gemüse, meine ich."
+    }
+   ],
    "teile": [
     "Zwiebeln, sehr langsam",
     "Kurkuma, bis die Finger gelb sind",
@@ -2002,8 +2015,13 @@
    "text": [
     "Walter hat vier Einladungen zum Fest. Eine Gießkanne hat die Namen verwischt. Aber jede Karte hat schon einmal in einem Garten gelegen."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit dem gelben Daumen an. Den hast du heute schon gesehen.",
+    "Gelocht hat Jutta, geklebt hat Tareks Honig. Und wer bindet Federn an Haken?"
+   ],
+   "geloest": [
+    "Walter setzt die Mütze auf, die er gar nicht dabeihat. „So“, sagt er. „Und jetzt stellen wir zu.“ Ihr geht zusammen einmal rund um die Anlage. Es ist der längste kurze Weg deines Lebens."
+   ],
    "links": [
     "Die Karte mit dem gelben Daumen",
     "Die Karte, die ganz leise klebt",
@@ -2029,7 +2047,9 @@
     "Halm telefoniert. Er steht am Pflanztisch und sieht nicht in deine Richtung."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Alle vier. Du weißt nicht, wen er meint. Er klang nicht wie jemand, der droht. Er klang wie jemand, der übt."
+   ],
    "gang": {
     "art": "belauschen",
     "ort": "am_pflanztisch",
@@ -2076,8 +2096,13 @@
    "text": [
     "Erst hörst du gar nichts. Dann die Grillen. Und dann, ganz langsam, hörst du alle."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit dem Löffel an. Nur einer steht heute am Topf.",
+    "Neben den Bienen liegt jemand in der Hängematte. Und am offenen Fenster vom Vereinsheim sitzen zwei."
+   ],
+   "geloest": [
+    "Du sitzt mitten in einem Verein, der so tut, als wäre er nicht da. Es ist das Friedlichste, was du je gehört hast."
+   ],
    "gibt": [
     "af_plaetze"
    ],

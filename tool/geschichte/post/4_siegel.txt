@@ -1,0 +1,841 @@
+// Zustellungen nach „Das rote Siegel“. Seit hier gibt es Schritte zum Anfassen (+raetsel).
+
+@post kiesel nach=siegel
+# Frau Kiesel ist eingeschlafen
+= Mrs. Kiesel has fallen asleep
+* Fünfter Karton, von einem Treppenhaus in der Gerberstraße
+= Fifth box, from a stairwell in Gerberstrasse
+Kugelschreiber, sehr sorgfältig. Hinten steht: „Aufgabe achtundachtzig. Hing am schwarzen Brett. Jetzt hängt dort nur noch die obere Hälfte, und das Haus ist so schön ruhig.“
+= Ballpoint, very careful. On the back it says: “Challenge eighty-eight. Was on the noticeboard. Now only the top half is hanging there, and the building is so nice and quiet.”
+Walter nimmt die Mütze ab, als er es liest. Dann liest er es noch einmal und setzt sie langsam wieder auf. „Wer schläft denn an einem Sonntag ein“, sagt er, „und keiner im Haus weiß, in welchem Stock?“
+= Walter takes off his cap when he reads it. Then he reads it again and slowly puts it back on. “Who falls asleep on a Sunday,” he says, “without anybody in the building knowing on which floor?”
+- Liebe Hausgemeinschaft,
+= Dear neighbours,
+- Frau Kiesel ist am Sonntag friedlich eingeschlafen
+= Mrs. Kiesel fell peacefully asleep on Sunday
++spur
+# Das Heft im Treppenhaus
+= The book in the stairwell
+* Liegt auf dem Fensterbrett, daneben brennt eine Kerze
+= Lies on the windowsill with a candle burning beside it
+Vorn steht: „Wer Frau Kiesel gekannt hat, schreibt bitte seinen schönsten Moment mit ihr auf.“
+= On the cover it says: “If you knew Mrs. Kiesel, please write down your loveliest moment with her.”
+- Erster Stock: Wir haben sie leider nie sprechen hören. Aber laut war sie auch nie.
+= First floor: Sadly we never heard her speak. But she was never noisy, either.
+- Zweiter Stock: Ich habe sie im Hof überholt. Ich hatte es eilig, sie nicht. Heute denke ich, sie hatte recht.
+= Second floor: I overtook her in the yard. I was in a hurry, she wasn’t. These days I think she was right.
+- Vierter Stock: Einmal hat sie meinen ganzen Salat gegessen, und ich habe nichts gesagt. Jetzt tut es mir leid, dass ich so geguckt habe.
+= Fourth floor: Once she ate all my salad, and I didn’t say a word. Now I’m sorry I gave her that look.
+- Erdgeschoss: Als der Hund vom Paketboten kam, war sie plötzlich weg. Und sie stand noch da. Das habe ich nie verstanden.
+= Ground floor: When the courier’s dog came along, she was suddenly gone. And she was still standing there. I never understood that.
++spur
+# Die Briefkästen
+= The letterboxes
+* Von Walter abgeschrieben, er kann nicht anders
+= Copied down by Walter, he can’t help it
+- Erdgeschoss: B. Behrendt, Hausmeister
+= Ground floor: B. Behrendt, caretaker
+- Erster Stock: Familie Demir
+= First floor: the Demir family
+- Zweiter Stock: S. Lorenz
+= Second floor: S. Lorenz
+- Dritter Stock: Anton Pilz. Bitte keine Werbung, außer für Gemüse.
+= Third floor: Anton Pilz. No advertising please, except for vegetables.
+- Vierter Stock: G. Okafor
+= Fourth floor: G. Okafor
+„Eine Frau Kiesel hat in diesem Haus nie Post bekommen“, sagt Walter. „Nicht einmal eine Rechnung. So lebt doch kein Mensch.“
+= “No Mrs. Kiesel has ever had any post in this building,” says Walter. “Not even a bill. That’s no way for a person to live.”
++spur
+# Einkaufszettel von Anton Pilz
+= Anton Pilz’s shopping list
+* Lag im Altpapier, dritter Stock
+= Was in the waste paper, third floor
+- Gurken im Glas, für mich
+= Gherkins, for me
+- Löwenzahn, falls noch einer wächst, für Frau K.
+= Dandelion, if there’s any still growing, for Mrs. K.
+- Trockenes Laub, einen Schuhkarton voll
+= Dry leaves, a shoebox full
+- Kleines Thermometer. Es müssen vier bis sechs Grad sein, sonst wacht sie zu früh auf.
+= Small thermometer. It has to be four to six degrees, or she’ll wake up too early.
++spur
+# An der Tür im dritten Stock
+= On the door on the third floor
+* Mit sehr viel Klebeband befestigt
+= Stuck on with a great deal of tape
+Der Zettel ist von allen Parteien unterschrieben. Sogar die Kinder durften.
+= The note is signed by every household. Even the children were allowed to.
+- Herr Pilz! Sie schreiben so etwas ans Brett und fahren am selben Tag in den Urlaub!
+= Mr. Pilz! You put something like that on the board and go on holiday the very same day!
+- Vom Kranz haben Sie nichts gehört, und bezahlt haben Sie auch nichts.
+= You never asked about the wreath, and you didn’t pay for it either.
+- Wenn Sie an Neujahr zurückkommen, grüßen wir nicht. Das Haus
+= When you come back at New Year, we won’t be saying hello. The building
++spur
+# Aus dem Kalender des Hausmeisters
+= From the caretaker’s diary
+* B. Behrendt, Erdgeschoss, Bleistift hinter dem Ohr
+= B. Behrendt, ground floor, pencil behind the ear
+- Freitag: Der Kühlschrank von Pilz brummt in einer leeren Wohnung. Verschwendung.
+= Friday: Pilz’s fridge is humming away in an empty flat. A waste.
+- Montag, acht Uhr: Strom im dritten Stock abstellen. Dann ist da endlich auch Ruhe.
+= Monday, eight o’clock: turn off the electricity on the third floor. Then there’ll finally be some peace up there too.
++raetsel wer_kiesel art=zuordnen
+# Wer war Frau Kiesel?
+= Who was Mrs. Kiesel?
+Vier Leute erinnern sich an vier seltsame Dinge. Verbinde jede Erinnerung mit ihrem Grund.
+= Four people remember four strange things. Connect every memory with the reason for it.
+++links
+Sie hatte es nie eilig
+= She was never in a hurry
+Sie hat meinen Salat gegessen
+= She ate my salad
+Sie war weg und stand noch da
+= She was gone and still standing there
+Sie hat nie Post bekommen
+= She never had any post
+++rechts
+Sehr kurze Beine
+= Very short legs
+Liebt alles, was grün ist
+= Loves anything green
+Hat ihr Haus immer dabei
+= Always has her house with her
+Kommt nicht an den Briefkasten
+= Can’t reach the letterbox
+? Stell dir Frau Kiesel ungefähr so groß vor wie einen Suppenteller.
+= Imagine Mrs. Kiesel about the size of a soup plate.
+? Wer sein Haus dabei hat, kann darin verschwinden, ohne wegzugehen.
+= If you have your house with you, you can vanish into it without going anywhere.
+! Frau Kiesel ist eine Schildkröte. Vermutlich hat sie der Trauerfeier nur deshalb nicht widersprochen, weil sie nicht eingeladen war.
+= Mrs. Kiesel is a tortoise. She probably only failed to object to her own memorial because nobody invited her.
++schritt loesung=2
+# Wo schläft Frau Kiesel?
+= Where is Mrs. Kiesel sleeping?
+- Unter der Hecke im Hof
+= Under the hedge in the yard
+- Im Kühlschrank von Anton Pilz
+= In Anton Pilz’s fridge
+- Im Koffer, bei der Schwester
+= In a suitcase, at his sister’s
+? Wo in einer leeren Wohnung hat es den ganzen Winter genau vier bis sechs Grad?
+= Where in an empty flat is it exactly four to six degrees all winter long?
+! Viele Schildkröten verschlafen den Winter im Kühlschrank. Dort ist es gleichmäßig kalt, und niemand will etwas von ihnen.
+= Lots of tortoises sleep through the winter in a fridge. It’s evenly cold in there, and nobody wants anything from them.
++raetsel kuehlschrank art=handgriff
+# Hinter den Gurken
+= Behind the gherkins
+Frau Demir hat den Schlüssel. Sieh nach, und zwar leise.
+= Mrs. Demir has the key. Take a look, and do it quietly.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ rahmen: "kiste"
+$ licht: "dunkel"
+++ding was=flaeschchen x=22 y=30 gross=1.5 farbe=7fa05a lose=ja ueber=thermo
+Gurken. Eine fehlt. Anton Pilz hat sich vor der Reise noch gestärkt.
+= Gherkins. One is missing. Anton Pilz had a little something before he set off.
+++ding was=tuch x=62 y=52 gross=1.7 farbe=8a5a3a lose=ja ueber=karton
+Ein Küchentuch mit Karos. Jemand hat es sorgfältig festgesteckt, wie bei einem Kind.
+= A checked tea towel. Somebody has tucked it in carefully, the way you do with a child.
+++fund thermo was=uhr x=22 y=34 gross=0.9
+# Ein rundes Thermometer
+= A round thermometer
+Fünf Grad. Daneben klebt ein Zettel: „So bleibt es, bis die Krokusse kommen.“
+= Five degrees. A note is stuck beside it: “It stays like this until the crocuses come.”
+++fund karton was=schachtel x=62 y=54 gross=1.4
+# Ein Schuhkarton mit Löchern
+= A shoebox with holes in it
+Trockenes Laub, und mittendrin ein Panzer, der sich ganz langsam hebt und senkt. Du hältst die Luft an. Frau Kiesel auch, aber länger.
+= Dry leaves, and in the middle of them a shell that rises and falls very slowly. You hold your breath. So does Mrs. Kiesel, but for longer.
+++fund schild was=zettel x=78 y=80 gross=0.9 sicht=lupe
+# Ein winziges Schild am Karton
+= A tiny label on the box
+„Edeltraud Kiesel, geboren ungefähr im selben Jahr wie ich. Bitte nicht schütteln. A. P.“
+= “Edeltraud Kiesel, born in roughly the same year as me. Please do not shake. A. P.”
+++ende
+Du machst die Tür so leise zu wie noch nie eine Tür. Drinnen geht das Licht aus.
+= You close the door more quietly than you have ever closed a door. Inside, the light goes out.
+! Sie lebt, sie schläft, und sie hat es gut. Nur das Haus weiß es nicht.
+= She is alive, she is asleep, and she is comfortable. The only ones who don’t know are the neighbours.
++schritt loesung=3
+# Was muss noch vor Montag passieren?
+= What has to happen before Monday?
+- Jemand muss Frau Kiesel wecken.
+= Somebody has to wake Mrs. Kiesel.
+- Jemand muss den Kranz bezahlen.
+= Somebody has to pay for the wreath.
+- Jemand muss den Hausmeister aufhalten.
+= Somebody has to stop the caretaker.
+? Lies den Kalender aus dem Erdgeschoss. Woher kommt die Kälte im Kühlschrank?
+= Read the diary from the ground floor. Where does the cold in the fridge come from?
+! Ohne Strom wird es warm, und dann wacht sie mitten im Winter auf. Walter fährt heute eine halbe Stunde früher los.
+= With no electricity it gets warm, and then she wakes up in the middle of winter. Walter is setting off half an hour early today.
++ganz
+- Liebe Hausgemeinschaft,
+= Dear neighbours,
+- Frau Kiesel ist am Sonntag friedlich eingeschlafen
+= Mrs. Kiesel fell peacefully asleep on Sunday
+- und schläft jetzt bis März in meinem Kühlschrank. Bitte lasst den Strom an.
+= and will now sleep in my fridge until March. Please leave the electricity on.
+- Ich bin bis Neujahr bei meiner Schwester. Anton Pilz, dritter Stock
+= I’m at my sister’s until New Year. Anton Pilz, third floor
++antwort
+# Das ganze Haus, Gerberstraße
+= The whole building, Gerberstrasse
+Liebe Detektei, Herr Behrendt hatte die Hand schon am Schalter. Walter hat gerufen, wir haben gerufen, und dann haben wir alle gleichzeitig geflüstert.
+= Dear agency, Mr. Behrendt already had his hand on the switch. Walter shouted, we shouted, and then we all whispered at the same time.
+Seitdem geht das ganze Haus auf Socken. Der Kranz ist aus Löwenzahn und Petersilie. Wir haben ihn eingefroren, für März.
+= The whole building has been walking around in socks ever since. The wreath is made of dandelion and parsley. We have frozen it, for March.
+Herrn Pilz haben wir die Treppe geputzt und einen Kuchen vor die Tür gestellt. Er wird sich fragen, warum. Wir sagen es ihm nicht.
+= We have cleaned the stairs for Mr. Pilz and put a cake outside his door. He’ll wonder why. We’re not going to tell him.
+
+@post wand nach=siegel
+# Eine Wand für zwei
+= One wall for two
+* Fünfter Karton, zwischen zwei Notenblättern
+= Fifth box, between two sheets of music
+Füllfeder, mit Schwung. Hinten steht: „Aufgabe siebenundsiebzig. Unter der Tür durchgeschoben, aber erst nach dem Schneiden. Seitdem kann ich abends endlich lesen.“
+= Fountain pen, with a flourish. On the back it says: “Challenge seventy-seven. Slipped under the door, but only after cutting it. At last I can read in the evenings.”
+Milo sieht sich das Papier an. „Das hat jemand geschrieben, der ein Streichinstrument spielt“, sagt er. „Da ist überall Kolofonium.“ Er riecht daran. „Cello.“
+= Milo looks at the paper. “Somebody who plays a string instrument wrote this,” he says. “There’s rosin all over it.” He sniffs it. “Cello.”
+- Liebe Frau Achterberg,
+= Dear Mrs. Achterberg,
+- ich höre auf
+= I will stop
++spur
+# Klavierkalender von Frau Achterberg
+= Mrs. Achterberg’s piano calendar
+* Hängt neben den Noten, zweiter Stock links
+= Hangs beside the sheet music, second floor left
+Sie ist einundachtzig und allein. Zumindest steht es so im Telefonbuch.
+= She is eighty-one and lives alone. At least according to the phone book.
+- März: Die Wand hat heute Abend geantwortet. Mit einem Cello!
+= March: The wall answered me this evening. With a cello!
+- April: Der Mond ist aufgegangen. Ich oben, er unten. Dann haben wir beide gelacht, jeder in seinem Zimmer.
+= April: The Moon Has Risen. Me on top, him below. Then we both laughed, each in our own room.
+- August: Er hört auf. Ich hätte ihn nicht mit so etwas belästigen sollen. Klavier zu.
+= August: He is stopping. I shouldn’t have bothered him with something like that. Piano shut.
++spur
+# Bleistift auf der Tapete
+= Pencil on the wallpaper
+* Hinter dem Klavier, in zwei Handschriften, auf beiden Seiten der Wand gleich
+= Behind the piano, and the same on the other side of the wall
+Sie haben sich nie gesehen. Aber sie haben sich geeinigt.
+= They have never met. But they came to an agreement.
+- Einmal klopfen: Noch mal von vorn
+= One knock: From the top
+- Zweimal klopfen: Zu schnell
+= Two knocks: Too fast
+- Viermal klopfen: Gute Nacht
+= Four knocks: Good night
++spur
+# Ein Brief in Reinschrift
+= A letter in best handwriting
+* Durchgedrückt auf ihrer Schreibunterlage, Anfang August
+= Pressed through onto her desk pad, early August
+„Lieber Herr Nachbar, im Juli bin ich gestürzt und lag eine Stunde neben dem Klavier. Es ist nichts passiert. Aber ich habe mir dabei etwas überlegt.“
+= “Dear neighbour, in July I had a fall and lay beside the piano for an hour. No harm done. But it gave me an idea.”
+„Wenn ich eines Abends dreimal klopfe, was machen Sie dann?“
+= “If I should knock three times one evening, what will you do?”
++spur
+# Angebot einer Baufirma
+= A quote from a building firm
+* An den Mieter im zweiten Stock rechts
+= To the tenant on the second floor, right-hand side
+- Wand zu Frau Achterberg gegen Lärm dämmen, komplett, mit Garantie
+= Soundproof the wall to Mrs. Achterberg’s, complete, with guarantee
+- Sie hören danach nichts mehr!
+= You won’t hear a thing after that!
+Quer darüber, mit Füllfeder: „Um Himmels willen, nein.“
+= Written across it in fountain pen: “Good heavens, no.”
++spur
+# Notizen auf einem Cellokasten
+= Notes on a cello case
+* Kreide, mehrmals weggewischt
+= Chalk, wiped off several times
+- August: Sie spielt nicht. Vielleicht ist sie verreist.
+= August: She isn’t playing. Perhaps she’s away.
+- Oktober: Ich spiele meine Hälfte. Es klingt wie telefonieren, wenn keiner dran ist.
+= October: I play my half. It sounds like being on the phone with nobody there.
+- Dezember: Ich spiele jetzt auch nicht mehr. Aber ich übe das Aufhören. Der Bogen liegt immer oben.
+= December: I don’t play any more either. But I practise stopping. The bow is always on top.
++raetsel mond_wand art=handgriff
+# Der Mond ist aufgegangen
+= The Moon Has Risen
+Milo spielt ihre Hälfte vor. Spiel sie nach.
+= Milo plays her half. Play it back.
+$ handgriff: "klavier"
+$ melodie: ["F4","G4","F4","Bb4","A4","G4","F4:2","A4","A4","A4","D5","C5","Bb4","A4:2"]
+$ teile: [4,7,14]
+$ tempo: 80
+$ stumm: ["E5"]
+++versteck zettel_wand was=zettel farbe=f0e6c8
+# Ein gefaltetes Papier
+= A folded piece of paper
+„Falls Sie einmal zum Tee kommen wollen: Ich habe zwei Tassen.“ Es ist nie abgeschickt worden. Es lag die ganze Zeit unter dem hohen E.
+= “In case you ever want to come round for tea: I have two cups.” It was never sent. It has been lying under the top E all this time.
+++ende
+Es klingt schön. Und es klingt, als würde nach jeder Zeile jemand fehlen.
+= It sounds lovely. And it sounds as if somebody were missing after every line.
+! Das ist nur die obere Stimme. Ohne ein Cello darunter ist der Mond zwar aufgegangen, aber er steht ziemlich allein da.
+= That is only the upper part. Without a cello underneath, the moon has risen all right, but it is rather on its own up there.
++schritt loesung=3
+# Welches Zeichen fehlt auf der Tapete?
+= Which signal is missing from the wallpaper?
+- Einmal klopfen
+= One knock
+- Zweimal klopfen
+= Two knocks
+- Dreimal klopfen
+= Three knocks
+? Zähl nach: eins, zwei, vier.
+= Count them: one, two, four.
+! Drei war noch frei. Dafür hatte Frau Achterberg eine Idee, und die war nicht musikalisch.
+= Three was still free. Mrs. Achterberg had an idea for it, and it wasn’t a musical one.
++raetsel folge_wand art=reihe
+# Wie zwei Leute leise wurden
+= How two people went quiet
+Bring die Zettel in die richtige Reihenfolge.
+= Put the notes in the right order.
+++teile
+Sie stürzt und liegt eine Stunde allein
+= She has a fall and lies there alone for an hour
+Sie fragt, was er tut, wenn sie dreimal klopft
+= She asks what he’ll do if she knocks three times
+Er antwortet, und jemand schneidet
+= He replies, and somebody cuts
+Sie macht das Klavier zu
+= She shuts the piano
+Er spielt seine Hälfte allein
+= He plays his half on his own
+Er spielt auch nicht mehr
+= He stops playing too
+? Der Sturz war im Juli.
+= The fall was in July.
+? Im August steht im Kalender: „Klavier zu.“ Er merkt es erst danach.
+= In August the calendar says: “Piano shut.” He only notices after that.
+! Jeder von beiden hält den anderen für fort. Dabei sitzen sie eine Tapete voneinander entfernt.
+= Each of them thinks the other one is gone. And all the while they are sitting one layer of wallpaper apart.
++schritt loesung=1
+# Womit will der Nachbar aufhören?
+= What is the neighbour going to stop?
+- Mit allem anderen, sobald sie klopft
+= Everything else, the moment she knocks
+- Mit dem Cello, weil es sie stört
+= The cello, because it disturbs her
+- Mit dem Klopfen, weil es albern ist
+= The knocking, because it’s silly
+? Sie hat ihn etwas gefragt. Lies seinen Brief als Antwort. Und lies, was er auf den Cellokasten schreibt.
+= She asked him something. Read his letter as an answer. And read what he writes on the cello case.
+! Er übt sogar das Aufhören. Der Bogen liegt immer oben, damit er schneller an der Tür ist.
+= He even practises stopping. The bow is always on top so that he can get to the door faster.
++ganz
+- Liebe Frau Achterberg,
+= Dear Mrs. Achterberg,
+- ich höre auf
+= I will stop
+- mit allem, was ich gerade tue, sobald Sie dreimal klopfen. Auch nachts.
+= whatever I am doing the moment you knock three times. Even at night.
+- Und sonst spielen wir weiter wie immer. Ihr Nachbar mit dem Cello
+= And otherwise we play on as always. Your neighbour with the cello
++antwort
+# Frau Achterberg, zweiter Stock links
+= Mrs. Achterberg, second floor left
+Liebe Detektei, ich habe das Blatt gelesen und dann dreimal geklopft. Nur zur Probe.
+= Dear agency, I read the sheet and then I knocked three times. Just to test it.
+Elf Sekunden. Er hatte einen Hausschuh an und den Bogen noch in der Hand. Wir haben uns angesehen und beide dasselbe gesagt: „So klein habe ich mir Sie nicht vorgestellt.“
+= Eleven seconds. He had one slipper on and the bow still in his hand. We looked at each other and both said the same thing: “I didn’t imagine you so short.”
+Ich habe tatsächlich zwei Tassen. Sonntags bleibt die Tür jetzt offen. Man hört den Mond bis in den Keller.
+= I really do have two cups. On Sundays the door stays open now. You can hear the moon all the way down to the basement.
+
+@post teig nach=siegel
+# Du kannst nichts
+= You can do nothing
+* Fünfter Karton, mehlig
+= Fifth box, floury
+Dicker Bleistift, auf der Rückseite einer Mehltüte. Hinten steht: „Aufgabe einundachtzig. Morgens um drei durch das offene Backstubenfenster. Die Brezeln waren früher besser. Jetzt gibt es gar keine.“
+= Thick pencil, on the back of a flour bag. On the reverse it says: “Challenge eighty-one. At three in the morning, through the open bakery window. The pretzels used to be better. Now there aren’t any.”
+Can streicht mit dem Finger über das Papier. „Den kenne ich, den Satz“, sagt er. „Den hatte ich mal in Mathe.“ Er lacht, aber nur kurz.
+= Can runs a finger over the paper. “I know that sentence,” he says. “I had that one in maths once.” He laughs, but only briefly.
+- Liebe Nadja,
+= Dear Nadja,
+- du kannst nichts
+= you can do nothing
++spur
+# Dienstplan der Bäckerei Huber
+= Rota at Huber’s bakery
+* Hinter der Theke, mit Fettfleck
+= Behind the counter, with a grease stain
+- Montag bis Mittwoch: Nadja mit mir
+= Monday to Wednesday: Nadja with me
+- Donnerstag, drei Uhr: Nadja zum ersten Mal allein. Ich komme um fünf.
+= Thursday, three o’clock: Nadja on her own for the first time. I’ll be there at five.
+- Ab Freitag: steht nur noch „Huber“. Jeden Tag. In immer müderer Schrift.
+= From Friday: it only says “Huber”. Every day. In handwriting that gets more and more tired.
++spur
+# Schild im Schaufenster
+= Sign in the shop window
+* Seit September
+= Since September
+- Wegen Personalmangel bis auf Weiteres keine Brezeln
+= No pretzels until further notice due to staff shortage
+- Aushilfe gesucht. Vorkenntnisse egal. Wer lacht, wird genommen.
+= Help wanted. Experience doesn’t matter. If you laugh, you’re hired.
+- Darunter klein: Nadja, falls du das liest, dein Haken ist noch frei.
+= Below, in small letters: Nadja, if you’re reading this, your hook is still free.
++spur
+# Aus dem Tagebuch einer Waschanlage
+= From the log of a car wash
+* Schichtbuch, Spalte „Besonderes“
+= Shift book, column “Special notes”
+- Die Neue heißt Nadja. Fleißig. Entschuldigt sich bei den Autos.
+= The new one is called Nadja. Hard worker. Apologises to the cars.
+- Sie knetet die Schwämme. Ich habe gefragt, warum. Sie sagt: „Gewohnheit.“
+= She kneads the sponges. I asked her why. She says: “Habit.”
+- Bringt jeden Morgen Brötchen mit. Sagt, die sind gekauft. Sie sind noch warm, und in der Nähe hat nichts offen.
+= Brings rolls every morning. Says they’re from a shop. They’re still warm, and nothing around here is open.
++spur
+# Brief eines Mieters
+= A tenant’s letter
+* An die Hausverwaltung, Lerchenweg
+= To the property management, Lerchenweg
+„Seit September riecht es bei uns jede Nacht um drei nach frischem Brot. Ich will mich nicht beschweren. Ich will nur wissen, bei wem man klingeln muss.“
+= “Since September our building has smelled of fresh bread at three o’clock every night. I’m not complaining. I’d just like to know whose doorbell to ring.”
++spur
+# Was Meister Huber gesagt hat
+= What Master Huber said
+* Notiert von Walter, zwischen zwei Zimtschnecken
+= Written down by Walter, between two cinnamon rolls
+„Sie war gut. Zu vorsichtig, aber gut. Ich habe ihr noch einen Zettel hingelegt, damit sie keine Angst hat. Um fünf war der Ofen kalt und die Schürze hing nicht mehr da. Ich verstehe es bis heute nicht.“
+= “She was good. Too careful, but good. I even left her a note so she wouldn’t be scared. At five the oven was cold and her apron was gone from the hook. I still don’t understand it.”
++raetsel mehl art=handgriff
+# Was unter dem Mehl liegt
+= What lies under the flour
+Auf dem Tisch von damals liegt noch Mehl. Pinsel es weg.
+= There’s still flour on the table from that night. Brush it off.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ belag: "staub"
+++ding was=loeffel x=84 y=24 gross=1.2 dreh=30
+Ein Holzlöffel mit einer Kerbe. Huber sagt, die Kerbe ist älter als er.
+= A wooden spoon with a notch. Huber says the notch is older than he is.
+++ding was=tasse x=16 y=70 gross=1.0
+Kakao, angetrocknet. Drei Uhr nachts ist früh, auch wenn man schon wach ist.
+= Cocoa, dried up. Three in the morning is early, even when you’re already awake.
+++fund liste_mehl was=zettel x=34 y=30 gross=1.2 sicht=pinsel
+# Nadjas Liste
+= Nadja’s list
+„Heute: nichts falsch machen. Nichts falsch machen. Nichts falsch machen.“ Beim dritten Mal ist der Stift abgebrochen.
+= “Today: don’t do anything wrong. Don’t do anything wrong. Don’t do anything wrong.” The third time, the pencil snapped.
+++fund schluessel_mehl was=schluessel x=66 y=42 gross=1.0 sicht=pinsel
+# Der Schlüssel zur Backstube
+= The key to the bakery
+Sie hat ihn ordentlich hingelegt, genau in die Mitte. So legt man etwas hin, wenn man nicht wiederkommen will.
+= She put it down neatly, right in the middle. That’s how you put something down when you don’t mean to come back.
+++fund brezel_mehl was=seil x=52 y=74 gross=1.3 farbe=d9b98a sicht=pinsel
+# Eine halbe Brezel, steinhart
+= Half a pretzel, hard as rock
+Der eine Bogen ist perfekt. Beim zweiten hat sie aufgehört, genau in dem Moment, als sie den Zettel sah.
+= One loop is perfect. She stopped halfway through the second, at the very moment she saw the note.
+++ende
+Sie hatte schon angefangen. Und sie konnte es.
+= She had already started. And she could do it.
+! „Nichts falsch machen“, dreimal. Das stand in ihrem Kopf, als sie Hubers Zettel las. Und dort stand nur das erste Wort davon.
+= “Don’t do anything wrong”, three times. That was in her head when she read Huber’s note. And the note only had the beginning.
++schritt loesung=2
+# Wo backt Nadja jetzt?
+= Where is Nadja baking now?
+- Gar nicht mehr
+= Not at all any more
+- Nachts um drei, zu Hause im Lerchenweg
+= At three in the morning, at home in Lerchenweg
+- Heimlich bei Huber
+= Secretly at Huber’s
+? Zwei Leute riechen oder essen etwas Warmes und wundern sich.
+= Two people smell or eat something warm and wonder about it.
+! Sie kneten nicht umsonst Schwämme, diese Hände. Sie steht jede Nacht zur alten Zeit auf und backt für Leute, denen sie nichts davon sagt.
+= Hands like that don’t knead sponges for nothing. She gets up at the old time every night and bakes for people without telling them.
++raetsel brezel art=reihe
+# Beweis, dass sie es kann
+= Proof that she can do it
+Walter hat bei Nadja durchs Küchenfenster gesehen. Er hat alles notiert, nur durcheinander. Bring es in Ordnung, dann hast du ein Rezept.
+= Walter looked in through Nadja’s kitchen window. He wrote everything down, just not in order. Sort it out and you have a recipe.
+++teile
+Mehl, Hefe und Wasser kneten
+= Knead flour, yeast, and water
+Den Teig ruhen lassen und selber auch kurz
+= Let the dough rest, and yourself for a moment too
+Lange Stränge rollen, in der Mitte dick
+= Roll long strands, thick in the middle
+Zur Brezel schlingen
+= Twist into a pretzel
+In die Lauge tauchen
+= Dip into the lye bath
+Salz darüber
+= Sprinkle with salt
+Ab in den Ofen
+= Into the oven
+? Erst der Teig, dann die Form.
+= First the dough, then the shape.
+? Das Salz hält nur, wenn die Brezel noch nass ist.
+= The salt only sticks while the pretzel is still wet.
+! Sieben Schritte, kein einziger Fehler. Dem Teig hat offenbar niemand gesagt, dass sie nichts kann.
+= Seven steps, not one mistake. Evidently nobody told the dough that she can do nothing.
++schritt loesung=1
+# Was fehlt hinter „du kannst nichts“?
+= What is missing after “you can do nothing”?
+- Falsch machen
+= Wrong
+- Dafür
+= About it
+- Und du lernst es auch nicht
+= And you never will
+? Huber wollte, dass sie keine Angst hat. Und wovor hat sie Angst? Es steht dreimal auf ihrer Liste.
+= Huber didn’t want her to be scared. And what is she scared of? It’s on her list three times.
+! Er hat genau den Satz geschrieben, den sie gebraucht hätte. Er kam nur nicht ganz an.
+= He wrote the very sentence she needed. It just didn’t arrive in one piece.
++ganz
+- Liebe Nadja,
+= Dear Nadja,
+- du kannst nichts
+= you can do nothing
+- falsch machen. Der Teig verzeiht alles, nur keine Eile.
+= wrong. Dough forgives everything except hurry.
+- Fang mit den Brezeln an, die kannst du besser als ich. Huber
+= Start with the pretzels, you’re better at those than I am. Huber
++antwort
+# Nadja, Bäckerei Huber
+= Nadja, Huber’s bakery
+Liebe Detektei, ich habe den Zettel auf dem Hof der Waschanlage gelesen. Dann habe ich mich bei einem Kombi entschuldigt und bin gegangen.
+= Dear agency, I read the note in the yard of the car wash. Then I apologised to an estate car and left.
+Mein Haken war noch frei. Herr Huber hat nichts gesagt. Er hat sich nur umgedreht und sehr lange nach dem Salz gesucht. Es stand vor ihm.
+= My hook was still free. Mr. Huber didn’t say anything. He just turned round and spent a very long time looking for the salt. It was right in front of him.
+Hier sind zwölf Brezeln. Eine ist schief. Die habe ich mit Absicht dringelassen.
+= Here are twelve pretzels. One is crooked. I left that one in on purpose.
+
+@post kiste nach=siegel
+# Auf keinen Fall ausgraben
+= Whatever you do, don’t dig it up
+* Fünfter Karton, aus einem Klassentreffen
+= Fifth box, from a class reunion
+Grüne Tinte, eine Schrift wie an der Tafel. Hinten steht: „Aufgabe achtzig. Aus der Post der Klassensprecherin. Manche Sachen bleiben besser unten.“
+= Green ink, blackboard handwriting. On the back it says: “Challenge eighty. From the class representative’s post. Some things are better left down there.”
+„Nach dem roten Siegel“, sagt Merle, „grabe ich gar nichts mehr aus.“ Dann holt sie die Schaufel. „Wo?“
+= “After the red seal,” says Merle, “I’m not digging anything up ever again.” Then she fetches the spade. “Where?”
+- Liebe vierte Klasse,
+= Dear Class Four,
+- grabt die Kiste auf keinen Fall aus
+= whatever you do, don’t dig up the box
++spur
+# Einladung zum Klassentreffen
+= Invitation to the class reunion
+* Fünfundzwanzig Jahre danach
+= Twenty-five years on
+- Wir wollten im Herbst die Kiste ausgraben, die wir damals im Schulhof vergraben haben.
+= In the autumn we were going to dig up the box we buried in the school yard back then.
+- Frau Wendt hat aber geschrieben, dass sie das nicht möchte. Sie wird ihre Gründe haben.
+= But Mrs. Wendt has written that she doesn’t want us to. She’ll have her reasons.
+- Das Treffen fällt darum aus. Schade. Eure Jule
+= So the reunion is off. A pity. Yours, Jule
++spur
+# Aus Frau Wendts Notizbuch
+= From Mrs. Wendt’s notebook
+* Wohnt heute im Lindenstift, Zimmer mit Blick auf den Bus
+= Now lives at the Lindenstift home, room with a view of the bus
+- Mantel aus der Reinigung holen. Es wird kühl beim Graben.
+= Fetch coat from the cleaner’s. It’ll be chilly, digging.
+- Rezept für Apfelkuchen suchen, das große, für siebenundzwanzig
+= Find the apple cake recipe, the big one, for twenty-seven
+- Warum schreibt denn keiner zurück?
+= Why isn’t anybody writing back?
++spur
+# Schatzkarte, Rückseite einer Rechenarbeit
+= Treasure map, back of a maths test
+* Von damals, gezeichnet von einem gewissen Timo
+= From back then, drawn by a certain Timo
+- Geh vom Klettergerüst zur alten Linde.
+= Go from the climbing frame to the old lime tree.
+- Dann zwanzig Schritte auf die Turnhalle zu.
+= Then twenty steps towards the gym.
+- ACHTUNG: Schritte von Frau Wendt! Unsere sind zu kurz!
+= CAREFUL: Mrs. Wendt’s steps! Ours are too short!
++spur
+# Bericht des Hausmeisters
+= The caretaker’s report
+* Aus der Schulchronik, dazu ein paar Kaffeeflecken
+= From the school chronicle, with a few coffee stains
+- Das Klettergerüst steht seit sechs Jahren auf der anderen Seite. Wegen der Sonne.
+= The climbing frame has been on the other side for six years. Because of the sun.
+- Die Turnhalle ist neu, aber sie steht genau, wo die alte stand.
+= The gym is new, but it stands exactly where the old one stood.
+- Die Linde steht. Die Linde stand schon immer. Ich würde sie auch nicht fragen.
+= The lime tree is standing. The lime tree has always been standing. I wouldn’t argue with it.
+- Im Klassenzimmer hängt noch das alte Schild: Zimmer zwölf.
+= The old sign is still up in the classroom: Room Twelve.
++spur
+# Zettel am Schlüsselbrett
+= Note on the key rack
+* Frau Wendt vergisst nie etwas. Sie schreibt es auf.
+= Mrs. Wendt never forgets anything. She writes it down.
+„Schloss an der Kiste: erst die Nummer von unserem Zimmer, dann wie viele wir waren. Das vergisst keiner von uns.“
+= “Lock on the box: first the number of our room, then how many of us there were. None of us will ever forget that.”
++schritt loesung=2
+# Von wo aus musst du zählen?
+= Where do you have to count from?
+- Vom Klettergerüst
+= From the climbing frame
+- Von der alten Linde
+= From the old lime tree
+- Vom Klassenzimmer
+= From the classroom
+? Der Hausmeister schreibt, was sich in all den Jahren bewegt hat.
+= The caretaker writes down what has moved in all those years.
+! Das Gerüst ist umgezogen, die Linde nicht. Und gegangen wird mit den Schritten von Frau Wendt. Merle macht sich so lang, wie sie kann.
+= The frame has moved, the lime tree hasn’t. And the steps have to be Mrs. Wendt’s. Merle makes herself as tall as she can.
++raetsel graben art=handgriff
+# Zwanzig lange Schritte
+= Twenty long steps
+Hier ist die Stelle. Grab vorsichtig mit dem Pinsel weiter.
+= This is the spot. Carry on carefully with the brush.
+$ handgriff: "nahaufnahme"
+$ grund: "erde"
+$ rahmen: "grube"
+$ belag: "erde"
+++ding was=kiesel x=18 y=26 gross=1.3
+Ein Stein. Merle nickt ihm zu. Er kann ja nichts dafür.
+= A stone. Merle gives it a nod. It’s not its fault.
+++ding was=zweig x=80 y=78 gross=1.2 dreh=40
+Eine Wurzel der Linde. Sie hat sich einmal um die Kiste gelegt, wie ein Arm.
+= One of the lime tree’s roots. It has wrapped itself round the box once, like an arm.
+++fund deckel was=schachtel x=52 y=50 gross=1.6 farbe=4a7a8c sicht=pinsel
+# Eine Kiste aus Blech
+= A tin box
+Himmelblau, mit Aufklebern. Zwischen den Sternen klebt ein Zahlenschloss.
+= Sky blue, with stickers. In among the stars there is a combination lock.
+++fund murmel was=perle x=28 y=66 gross=1.0 farbe=3f8f5a sicht=pinsel
+# Eine grüne Murmel
+= A green marble
+Die hat damals jemand in letzter Sekunde dazugelegt. Vermutlich, weil sie das Schönste war, was in der Hosentasche war.
+= Somebody added it at the very last second. Probably because it was the loveliest thing in their pocket.
+++ende
+Merle wischt den Deckel mit dem Ärmel ab. Es klappert, wenn man die Kiste bewegt. Es klappert aufgeregt.
+= Merle wipes the lid with her sleeve. The box rattles when you move it. It’s an excited sort of rattle.
+! Sie liegt noch da. Fünfundzwanzig Jahre lang ist die ganze Schule jeden Tag darüber gelaufen.
+= It’s still there. For twenty-five years the whole school has walked over it every day.
++raetsel blechschloss art=schloss
+# Das vergisst keiner von uns
+= None of us will ever forget that
+Vier Rädchen, ein bisschen rostig. Erst das Zimmer, dann die Kinder.
+= Four little wheels, slightly rusty. First the room, then the children.
+$ loesung: "1227"
+? Der Hausmeister nennt das Zimmer.
+= The caretaker mentions the room.
+? Für wie viele Leute ist der große Apfelkuchen?
+= How many people is the big apple cake for?
+! Zwölf, siebenundzwanzig. Es klickt. Obenauf liegen siebenundzwanzig gefaltete Zettel und ein leeres Bonbonpapier. Auf jedem Zettel steht: „Wenn ich groß bin.“
+= Twelve, twenty-seven. It clicks. On top lie twenty-seven folded notes and an empty sweet wrapper. On every note it says: “When I grow up.”
++raetsel grosswerden art=zuordnen
+# Wenn ich groß bin
+= When I grow up
+Merle hat vier von ihnen im Telefonbuch gefunden. Wer von damals ist wer von heute?
+= Merle has found four of them in the phone book. Who from back then is who today?
+++links
+Timo: Ich werde Pirat und zeichne Karten.
+= Timo: I’ll be a pirate and draw maps.
+Jule: Ich will bestimmen, wer zuerst drankommt.
+= Jule: I want to decide who goes first.
+Aylin: Ich werde Astronautin, aber ich will abends zu Hause sein.
+= Aylin: I’ll be an astronaut, but I want to be home in the evenings.
+Paul: Weiß nicht. Etwas, wo man schlafen darf.
+= Paul: Don’t know. Something where you’re allowed to sleep.
+++rechts
+Zeichnet Seekarten im Hafenamt
+= Draws sea charts at the harbour office
+Regelt den Verkehr am Marktplatz
+= Directs the traffic on the market square
+Führt durch die Sternwarte, bis zehn
+= Gives tours at the observatory, until ten
+Prüft Matratzen
+= Tests mattresses
+? Fang mit Paul an. Es gibt wirklich so einen Beruf.
+= Start with Paul. There really is a job like that.
+? Wer bestimmt auf einer Kreuzung, wer zuerst drankommt?
+= Who decides who goes first at a crossroads?
+! Niemand ist geworden, was auf dem Zettel steht. Und alle vier irgendwie doch.
+= None of them became what it says on the note. And all four of them did, in a way.
++schritt loesung=3
+# Warum sollten sie die Kiste nicht ausgraben?
+= Why weren’t they supposed to dig up the box?
+- Weil Frau Wendt sich für etwas darin schämt
+= Because Mrs. Wendt is ashamed of something in it
+- Weil es im Schulhof verboten ist
+= Because it isn’t allowed in the school yard
+- Weil Frau Wendt dabei sein will
+= Because Mrs. Wendt wants to be there
+? Wozu braucht sie einen Mantel und Kuchen für siebenundzwanzig?
+= Why does she need a coat, and cake for twenty-seven?
+! Merle macht die Kiste wieder zu, legt die Murmel hinein und schaufelt alles zurück. „Wir waren nie hier“, sagt sie zur Linde.
+= Merle shuts the box, puts the marble inside, and shovels everything back. “We were never here,” she tells the lime tree.
++ganz
+- Liebe vierte Klasse,
+= Dear Class Four,
+- grabt die Kiste auf keinen Fall aus
+= whatever you do, don’t dig up the box
+- ohne mich! Nur mit meinen Schritten findet ihr sie.
+= without me! You’ll only find it with my steps.
+- Ich bringe den Apfelkuchen mit. Eure Frau Wendt
+= I’ll bring the apple cake. Yours, Mrs. Wendt
++antwort
+# Frau Wendt, Lindenstift
+= Mrs. Wendt, Lindenstift
+Liebe Detektei, sie waren alle da. Siebenundzwanzig. Paul kam zu spät, er hatte gearbeitet.
+= Dear agency, they were all there. Twenty-seven of them. Paul was late, he had been at work.
+Ich bin die zwanzig Schritte gegangen, und alle sind hinter mir hergelaufen, in Zweierreihen. Das haben sie von selbst gemacht. Da musste ich kurz an der Linde stehen bleiben.
+= I walked the twenty steps, and they all came along behind me, two by two. They did that all by themselves. I had to stop by the lime tree for a moment.
+Die Erde war übrigens sehr locker. Und in der Kiste lag ein Haar, das zu keinem von uns gehört. Braun und lang. Einer Lehrerin entgeht nichts. Vielen Dank.
+= The earth was very loose, by the way. And there was a hair in the box that doesn’t belong to any of us. Long and brown. Nothing gets past a teacher. Thank you very much.
+
+@post brille nach=siegel
+# Platz am Fenster
+= The seat by the window
+* Fünfter Karton, steckte in einem Buch über Flüsse
+= Fifth box, was tucked into a book about rivers
+Gedruckt, mit dem Stempel der Stadtbücherei. Hinten steht: „Aufgabe dreiundachtzig. Den Platz am Fenster wollte ich schon immer. Er gehört jetzt mir.“
+= Printed, with the stamp of the public library. On the back it says: “Challenge eighty-three. I always wanted the seat by the window. Now it’s mine.”
+Marlies liest den Brief und setzt langsam ihre eigene Brille ab. „So etwas schreibt keine Bücherei“, sagt sie. „Eine Bücherei schreibt immer noch einen zweiten Satz.“
+= Marlies reads the letter and slowly takes off her own glasses. “No library writes a thing like that,” she says. “A library always writes a second sentence.”
+- Sehr geehrter Herr Vogt,
+= Dear Mr. Vogt,
+- wir möchten Sie hier nicht mehr
+= we no longer want you here
++spur
+# Ausleihkarte von Ignaz Vogt
+= Ignaz Vogt’s library card
+* Vorn und hinten vollgestempelt, die vierte seit dem Frühjahr
+= Stamped all over, front and back, his fourth since spring
+- Januar bis April: jede Woche fünf Bücher
+= January to April: five books every week
+- Mai: ein Buch. Verlängert. Verlängert. Verlängert.
+= May: one book. Renewed. Renewed. Renewed.
+- September: Alle Bücher zurück, mit einem Strauß Astern. Danach nichts mehr.
+= September: All books returned, with a bunch of asters. Nothing after that.
++spur
+# Dienstbuch der Ausleihe
+= Logbook of the lending desk
+* Geführt von Frau Nguyen
+= Kept by Mrs. Nguyen
+- Herr V. sitzt am Fenster und hat die Nase im Buch. Das meine ich wörtlich.
+= Mr. V. sits by the window with his nose in his book. I mean that literally.
+- Er hat heute ein Kochbuch gelesen und an der falschen Stelle geweint. Er dachte, es ist ein Roman.
+= He read a cookbook today and cried in the wrong place. He thought it was a novel.
+- Seit September ist der Platz leer. Ich stelle trotzdem jeden Morgen die Lampe an.
+= The seat has been empty since September. I still switch the lamp on every morning.
++spur
+# Fahrplan an der Haltestelle Bücherei
+= Timetable at the library stop
+* Mit Anmerkungen in zittriger Schrift
+= With notes in a shaky hand
+Seit September sitzt dort jeden Nachmittag ein alter Herr und steigt in keinen Bus. Er sieht durch die große Scheibe hinein.
+= Since September an old gentleman has been sitting there every afternoon without getting on a single bus. He looks in through the big window.
+- Neben der Abfahrt um vier steht: „Sehr spannend.“
+= Beside the four o’clock departure it says: “Very exciting.”
+- Neben der Abfahrt um fünf steht: „Der Schluss ist etwas vorhersehbar.“
+= Beside the five o’clock departure it says: “The ending is a little predictable.”
++spur
+# Ein Lesezeichen
+= A bookmark
+* Eines von vielen, alle aus Büchern, die Herr Vogt zurückgegeben hat
+= One of many, all from books that Mr. Vogt has returned
+„Für Frau N. an der Ausleihe. Jede Woche ein Rätsel. Dreh die Buchstaben so weit, wie Sie in der Woche Tage geöffnet haben.“
+= “For Mrs. N. at the desk. A puzzle every week. Turn the letters as far as the number of days you are open each week.”
+Sie hat jedes gelöst und die Lösung ins nächste Buch gelegt. Sie haben nie darüber gesprochen. In einer Bücherei soll man ja leise sein.
+= She solved every one and put the answer into the next book. They never talked about it. You’re supposed to be quiet in a library, after all.
++spur
+# Aushang am Eingang
+= Notice at the entrance
+* Öffnungszeiten, seit vielen Jahren gleich
+= Opening hours, unchanged for many years
+- Dienstag bis Samstag, zehn bis achtzehn Uhr
+= Tuesday to Saturday, ten to six
+- Sonntag und Montag lesen wir selbst.
+= On Sundays and Mondays we do our own reading.
+- Fundsachen heben wir auf, bis jemand sie vermisst.
+= We keep lost property until somebody misses it.
++raetsel fundsachen art=handgriff
+# Die Schublade für Verlorenes
+= The lost property drawer
+Frau Nguyen zieht sie auf. Such, was Herrn Vogt seit Mai fehlt.
+= Mrs. Nguyen pulls it open. Find what Mr. Vogt has been missing since May.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ rahmen: "schublade"
+++ding was=handschuh x=26 y=30 gross=1.3 lose=ja farbe=8a3a3a
+Ein roter Handschuh. Es ist immer nur einer. Man fragt sich, wo die anderen alle hingehen.
+= A red glove. There is only ever one. You wonder where all the others go.
+++ding was=tuch x=56 y=56 gross=1.6 farbe=5a6a8a lose=ja ueber=vogts_brille
+Ein Halstuch. Es riecht nach Pfefferminz und nach Seite dreihundert.
+= A scarf. It smells of peppermint and page three hundred.
+++ding was=schluesselbund x=80 y=26 gross=1.0
+Elf Schlüssel. Jemand steht seit drei Jahren sehr geduldig vor elf Türen.
+= Eleven keys. Somebody has been standing very patiently outside eleven doors for three years.
+++fund vogts_brille was=brille x=56 y=58 gross=1.3
+# Eine dicke Lesebrille
+= A thick pair of reading glasses
+Am Bügel hängt ein Zettel: „Neunter Mai, Platz am Fenster.“ Durch die Gläser sieht die ganze Schublade aus wie ein Abenteuer.
+= A tag hangs from one arm: “Ninth of May, seat by the window.” Through the lenses the whole drawer looks like an adventure.
+++fund initialen was=haar x=82 y=72 gross=0.9 sicht=lupe
+# Etwas ins Etui gekratzt
+= Something scratched into the case
+„I. V.“, winzig klein. Er hat es so klein geschrieben, dass er es selbst nicht lesen kann.
+= “I. V.”, in tiny letters. He wrote it so small that he can’t read it himself.
+++ende
+Frau Nguyen setzt sich die Brille kurz auf und gleich wieder ab. „Ach“, sagt sie. „Deshalb das Kochbuch.“
+= Mrs. Nguyen puts the glasses on for a moment and takes them straight off again. “Oh,” she says. “That explains the cookbook.”
+! Seit dem neunten Mai liest er ohne Brille. Darum die Nase im Buch, darum nur ein Buch im Monat.
+= He has been reading without glasses since the ninth of May. Hence the nose in the book, hence only one book a month.
++raetsel lesezeichen art=scheibe
+# Das letzte Lesezeichen
+= The last bookmark
+Es steckte zwischen den Astern. Frau Nguyen hat sich nicht getraut. Dreh die Scheibe so weit, wie die Bücherei Tage geöffnet hat.
+= It was tucked in among the asters. Mrs. Nguyen didn’t dare. Turn the disc as far as the number of days the library is open.
+$ schluessel: 5
+++klartext
+SCHADE ES WAR DER SCHOENSTE PLATZ DER STADT
+= A PITY IT WAS THE BEST SEAT IN TOWN
+? Zähl nach: Dienstag, Mittwoch und so weiter. Sonntag und Montag lesen sie selbst.
+= Count them: Tuesday, Wednesday, and so on. On Sundays and Mondays they do their own reading.
+? Es sind fünf Tage.
+= It’s five days.
+! Frau Nguyen faltet den Streifen zusammen und steckt ihn ein. Dann geht sie ans Fenster und sieht zum ersten Mal seit September richtig hinaus. Auf der Bank sitzt jemand.
+= Mrs. Nguyen folds up the strip and puts it in her pocket. Then she goes to the window and, for the first time since September, takes a proper look outside. Somebody is sitting on the bench.
++schritt loesung=1
+# Wie geht der Satz der Bücherei weiter?
+= How does the library’s sentence go on?
+- Mit der Nase im Buch sehen
+= With your nose in the book
+- Lesen lassen, weil Sie Seiten verknicken
+= As a reader, because you fold the pages
+- Einlassen, weil Sie nie etwas ausleihen
+= At all, because you never borrow anything
+? Der zweite Satz sagt bestimmt, was in der Schublade liegt.
+= The second sentence surely says what’s in the drawer.
+! Sie wollten ihm eine Freude machen. Bei ihm kam nur ein Rauswurf an.
+= They wanted to make him happy. All that reached him was an order to leave.
++ganz
+- Sehr geehrter Herr Vogt,
+= Dear Mr. Vogt,
+- wir möchten Sie hier nicht mehr
+= we no longer want you here
+- mit der Nase im Buch sehen. Ihre Brille liegt seit Mai bei uns.
+= with your nose in the book. We have had your glasses since May.
+- Der Platz am Fenster ist und bleibt Ihrer. T. Nguyen, Ausleihe
+= The seat by the window is and always will be yours. T. Nguyen, lending desk
++antwort
+# Ignaz Vogt, Platz am Fenster
+= Ignaz Vogt, the seat by the window
+Liebe Detektei, Frau Nguyen kam über die Straße, ohne Jacke, und hat mir die Brille aufgesetzt. Mitten auf der Nase, vor allen Leuten.
+= Dear agency, Mrs. Nguyen came across the street without a jacket and put my glasses on for me. Right on my nose, in front of everybody.
+Ich habe sie seit drei Jahren zum ersten Mal richtig gesehen. Sie hat gesagt: „Der Bus um vier ist gar nicht so gut, wie alle sagen.“
+= For the first time in three years I had a proper look at her. She said: “The four o’clock bus isn’t half as good as everyone says.”
+Auf meinem Platz saß jemand mit Hut, der sehr schnell aufstand. Das Kochbuch habe ich übrigens noch einmal gelesen. Ich habe wieder geweint. Diesmal an der richtigen Stelle, bei den Zwiebeln.
+= There was somebody with a hat in my seat, who got up very quickly. I have read the cookbook again, by the way. I cried again. In the right place this time, at the onions.

@@ -1133,8 +1133,14 @@
    "text": [
     "Rojda spielt dir Schnipsel vor. In welcher Reihenfolge hat ihr Mikrofon sie gehört?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Erst wird geschrieben, dann aufgespießt. Und erst dann kann jemand etwas abreißen.",
+    "Ein Satz, der nicht passt, hat auf dem ersten Zettel keinen Punkt.",
+    "Schlurfen, Kratzen ohne Klopfen, neues Blatt mit Klopfen, Plopp, Kichern, Ritsch."
+   ],
+   "geloest": [
+    "Zwei Zettel, ein Klopfen. Man kann den Punkt sogar hören. Und das Kichern kennst du. Du hast es heute Abend bestimmt zwanzigmal gehört."
+   ],
    "gibt": [
     "gw_ritsch"
    ],
@@ -1215,8 +1221,14 @@
    "text": [
     "Vier Dinge sieht man an dem Fetzen. Merle weiß, was jedes davon bedeutet. Hilf ihr beim Sortieren."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Was macht Eisen, wenn es alt wird?",
+    "Ein Wasserzeichen sieht man nur gegen das Licht.",
+    "Braun ist die Tinte, dick und dünn die Feder, gleich hoch der Schreiber, Krone das Papier."
+   ],
+   "geloest": [
+    "Merle hat rote Wangen. Zum ersten Mal seit Stunden vergisst sie, dass sie Angst hat."
+   ],
    "links": [
     "Die Tinte ist braun, und an den dicken Stellen hat sie das Papier angefressen",
     "Beim Hinabziehen ist der Strich dick, beim Hinaufziehen haarfein",
@@ -1237,8 +1249,13 @@
    "text": [
     "„Tausend Zettel, Fehldruck, zur freien Verwendung. Sie schreiben doch so gern. Ihre Stiftung.“ Getippt. Was verrät diese Karte?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Sieh dir die Buchstaben an. Einer davon hat einen alten Fehler, den du schon kennst.",
+    "„Sie schreiben doch so gern.“ Woher weiß die Stiftung das?"
+   ],
+   "geloest": [
+    "Eine Schreibmaschine von sieben. Und jemand, der einen alten Mann sehr genau beobachtet hat."
+   ],
    "loesung": [
     0,
     3

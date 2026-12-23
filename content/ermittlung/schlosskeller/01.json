@@ -1441,8 +1441,14 @@
    "text": [
     "Fünf Magnete liegen durcheinander. Bring sie in die richtige Reihenfolge, vom frühen Abend bis Mitternacht."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die Torte ist der Höhepunkt. Sie kommt ganz zum Schluss.",
+    "Die Kerzen brennen schon, wenn der Kamin angemacht wird.",
+    "Erst Nachtisch, dann Kerzen, dann Kamin, dann Handys, dann Torte."
+   ],
+   "geloest": [
+    "Tugba zählt nach. Einmal, zweimal. Dann tippt sie dir mit dem Fineliner auf den Hut: „Du bist eingestellt.“"
+   ],
    "teile": [
     "Nachtisch, zweiter Durchgang",
     "Herr Schneider zündet die Kerzen an",
@@ -1458,8 +1464,13 @@
    "text": [
     "Vier Bilder, vier Zünfte. Herr Schneider hat dir die Geschichte erzählt. Wer hat welches Bild bezahlt?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wer arbeitet womit? Die Kaufleute wiegen alles, sogar ihre Worte.",
+    "Schlosser und Schlüssel, Schreiber und Feder. Der Rest ergibt sich."
+   ],
+   "geloest": [
+    "„Und die Schere ganz unten rechts“, sagt Herr Schneider. „Weil die Schneider am wenigsten gezahlt haben. So war das schon immer.“"
+   ],
    "gibt": [
     "f_berufe"
    ],

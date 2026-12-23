@@ -1522,6 +1522,10 @@
      "auftakt": [
       {
        "wer": "yusuf",
+       "text": "Also gut. Es hat geklingelt. Einmal. Es war niemand dran."
+      },
+      {
+       "wer": "yusuf",
        "text": "Er ruft jeden Abend an. Meistens will er nur Gute Nacht sagen. Ich dachte, es ist wieder das."
       }
      ],
@@ -1569,6 +1573,15 @@
     },
     {
      "auftakt": [
+      "Er nimmt den Kopfhörer ab und legt ihn auf den Tisch, ganz vorsichtig.",
+      {
+       "wer": "yusuf",
+       "text": "Wissen Sie, was ich gesagt habe, als ich abhob? „Hier Funkzelt. Falls es um Datteln geht: Ich bin nicht da.“"
+      },
+      {
+       "wer": "yusuf",
+       "text": "Das waren die letzten Worte, die jemand zu ihm gesagt hat. Ein Witz über Datteln."
+      },
       {
        "wer": "ich",
        "text": "Die Leitung war offen, Yusuf. Was haben Sie gehört?"
@@ -1624,6 +1637,14 @@
    "falsch": [
     {
      "wer": "yusuf",
+     "text": "Bitte wiederholen. Das kam verzerrt an."
+    },
+    {
+     "wer": "yusuf",
+     "text": "Dazu liegt mir nichts vor."
+    },
+    {
+     "wer": "yusuf",
      "text": "Das hat damit nichts zu tun. Ich wünschte, es hätte."
     }
    ],
@@ -1649,8 +1670,12 @@
    "art": "handgriff",
    "titel": "Das rote Siegel",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Halte die Lampe schräg, dann glänzt, was noch weich ist."
+   ],
+   "geloest": [
+    "Dieses Siegel ist keine dreitausend Jahre alt. Es ist keine drei Stunden alt."
+   ],
    "szene": {
     "titel": "Das rote Siegel",
     "auftrag": "Wie alt ist dieses Siegel? Leuchte schräg darüber und nimm die Lupe.",
@@ -1709,8 +1734,12 @@
    "art": "handgriff",
    "titel": "Roter Staub",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Flach gehaltenes Licht macht aus jedem Abdruck ein kleines Tal."
+   ],
+   "geloest": [
+    "Er kam jeden Abend her. Er wusste, dass die Kammer leer war. Und heute kam noch jemand."
+   ],
    "szene": {
     "titel": "Roter Staub",
     "auftrag": "Wer war hier, und wie oft? Halte die Lampe schräg über den Boden.",
@@ -1778,8 +1807,13 @@
    "text": [
     "Wer saß im Sturm an welchem Platz?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei hingen am selben Seil. Die eine zog, die andere zählte.",
+    "Unter dem Tisch saß jemand mit einem Krug. Unter dem Bett jemand mit einer Schlagzeile."
+   ],
+   "geloest": [
+    "Jeder hat einen Nachbarn, der etwas gehört oder gesehen haben muss. Morgen früh fragst du die Nachbarn."
+   ],
    "links": [
     "Zeichenzelt, neben dem Trichter",
     "Teezelt, auf dem Kissen",

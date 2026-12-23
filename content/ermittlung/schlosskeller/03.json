@@ -1567,8 +1567,14 @@
    "text": [
     "Vier Leute standen im Kaminsaal, als das Licht ausging. Wer stand wo?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zeynep sollte pfeifen, wenn du kommst. Das ging nur von einer Stelle aus.",
+    "Wer in den Turm will, muss durch die Bogentür. Also stand Wojtek dort.",
+    "Zeynep am Bogen, Wojtek an der Tür, Hana am Kamin, Sibel auf der Bank."
+   ],
+   "geloest": [
+    "Zeynep sieht sich dein Kreidebild an. „Saubere Raumaufteilung“, sagt sie. Dann merkt sie, was sie gerade zugegeben hat."
+   ],
    "gibt": [
     "f_aufstellung"
    ],
@@ -1598,8 +1604,14 @@
    "text": [
     "Wojtek hat das richtige Werkzeug, Azra weiß, wie man es richtig macht. Bring die Schritte in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Erst muss alles Falsche heraus, bevor das Richtige hineindarf.",
+    "Der Beschlag kommt fast zum Schluss. Nur die Nägel kommen noch danach.",
+    "Wachs, Staub, Leinöl, Beschlag, Nägel."
+   ],
+   "geloest": [
+    "Der Vogel sieht gleich viel weniger beleidigt aus."
+   ],
    "gibt": [
     "m_tuer_heil"
    ],

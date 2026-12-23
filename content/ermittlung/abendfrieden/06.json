@@ -757,8 +757,13 @@
    "text": [
     "Fünf Geräusche von gestern Abend. Welche drei müssten hinter dem Zacken stehen und tun es nicht?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die Glocke und der Löffel kamen vor dem Zacken. Sie sind auf dem Papier zu sehen.",
+    "Drei Geräusche kamen später als fünf nach zehn."
+   ],
+   "geloest": [
+    "Ein Bleistift, eine Nase, ein Räuspern. Das Gerät hört jedes Flüstern. Diese drei hat es nicht gehört. Und einen Schlag also auch nicht."
+   ],
    "loesung": [
     1,
     2,

@@ -1540,7 +1540,7 @@
        "text": "Nun gut. Ich war wach. Eine alte Frau darf nachts Klavier spielen."
       }
      ],
-     "hilfe": "In der Teeküche hat jemand Spuren hinterlassen, die nach Fenchel und Honig riechen.",
+     "hilfe": "In der Teeküche hat jemand Spuren hinterlassen, die nach Fenchel und Honig riechen. Zwei ihrer Sätze sind falsch. Einen davon widerlegt eine Tasse, den anderen ein Buch.",
      "behauptungen": [
       {
        "text": "Aber ich war die ganze Zeit oben in meiner Wohnung.",
@@ -1670,8 +1670,14 @@
    "text": [
     "Vier Leute, vier volle Stunden. Wenn du weißt, wer wann kam, weißt du auch, wann die Schere kam."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Das Konzert war um halb zehn aus. Welche volle Stunde bleibt da für Frau Sommerfeld?",
+    "Frau Doktor Yilmaz kam vor Milo, und Milo kam direkt nach ihr.",
+    "Die Reihenfolge ist: Frau Doktor Yilmaz, Milo, Herr Petersen, Frau Sommerfeld."
+   ],
+   "geloest": [
+    "Um sieben war der Zettel ganz. Um neun war er kurz. Bleibt acht Uhr. Und um acht Uhr trug jemand den Müll hinunter und hatte offenbar eine Schere dabei."
+   ],
    "gibt": [
     "f_um_acht"
    ],

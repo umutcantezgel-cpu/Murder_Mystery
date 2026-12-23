@@ -23,6 +23,8 @@ RAETSEL = {'schloss', 'reihe', 'zuordnen', 'scheibe', 'gitter', 'auswahl', 'hand
 # Was eine Szene zeichnen kann, steht in der Anleitung; was dort fehlt, bliebe unsichtbar.
 BILDER = set(re.findall(r'`([^`]+)`', next(z for z in (WURZEL / 'docs/HANDGRIFFE.md').read_text(encoding='utf-8').splitlines() if z.startswith('`was` ist eins von')))) - {'was'}
 
+GERAEUSCHE = {'kokosnuss', 'donnerblech', 'erbsensieb', 'windmaschine', 'zellophan', 'handschuh', 'staerkebeutel', 'tuerchen', 'kieskiste', 'lineal', 'wasserschuessel'}
+
 
 class Fehler(Exception):
     pass
@@ -55,6 +57,15 @@ class Block:
 
     def zeilen(self, zeichen=''):
         return [t if wer is None else {'wer': wer, 'text': t} for z, wer, t in self.texte if z == zeichen]
+
+    def folge(self, zeichen):
+        """Wie `zeilen`, dazu die Zeilen ohne Zeichen, die darauf folgen: Erzähltes zwischen zwei Sätzen."""
+        aus, dabei = [], False
+        for z, wer, t in self.texte:
+            dabei = z == zeichen or dabei and z == ''
+            if dabei:
+                aus.append(t if wer is None else {'wer': wer, 'text': t})
+        return aus
 
     def worte_text(self, zeichen):
         return [t for z, _, t in self.texte if z == zeichen]
@@ -101,10 +112,23 @@ class Drehbuch:
             if zeichen == '$':  # Wert eines Rätsels, ohne Übersetzung
                 stapel[-1].texte.append(('$', wer, z))
                 continue
-            stapel[-1].texte.append((zeichen, wer, z))
+            self._ziel(stapel, zeichen, wer).texte.append((zeichen, wer, z))
             letzte = z
         if letzte is not None:
             raise Fehler(f'{pfad.name}: ohne Englisch: „{letzte[:60]}“')
+
+    @staticmethod
+    def _ziel(stapel, zeichen, wer):
+        """Hilfen und der Schluss eines Rätsels dürfen auch hinter dem letzten Teil stehen: Sie gehören trotzdem zum Rätsel."""
+        teil = stapel[-1]
+        b = stapel[-2] if len(stapel) > 1 else teil
+        if b is teil or b.typ not in ('raetsel', 'bericht') or zeichen not in ('?', '!'):
+            return teil
+        if zeichen == '!' and not teil.worte_text('!') and (
+                teil.typ in ('schnipsel', 'person', 'antwort') or teil.typ == 'moment' and wer
+                or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
+            return teil
+        return teil if teil.typ == 'moment' and wer else b
 
     def alle(self, typ):
         return [b for b in self.bloecke if b.typ == typ]
@@ -123,6 +147,13 @@ def platz(v):
     return [float(m[1]), float(m[2])] if m else v
 
 
+def zusammen(d, texte):
+    """Mehrere Zeilen als ein Text, auch auf Englisch."""
+    t = ' '.join(texte)
+    d.en.setdefault(t, ' '.join(d.en[x] for x in texte))
+    return t
+
+
 def titel(b):
     t = b.worte_text('#')
     if len(t) != 1:
@@ -132,11 +163,11 @@ def titel(b):
 
 def wert(v):
     """Wert aus einer Kopfzeile: Zahl, ja/nein oder Wort."""
-    return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if '.' in v else int(v) if re.fullmatch(r'-?\d+', v) else v
+    return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if re.fullmatch(r'-?\d*\.\d+', v) else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
 # Szenen zum Hören: `+satz greta schnitt=ja` + `# Name` + Text, `! ` sagt, warum es das nicht ist.
-HOEREN = {'satz': 'saetze', 'schnipsel': 'schnipsel', 'person': 'personen', 'anruf': 'anruf', 'versteck': 'versteck'}
+HOEREN = {'satz': 'saetze', 'schnipsel': 'schnipsel', 'person': 'personen', 'anruf': 'anruf', 'versteck': 'versteck', 'sender': 'sender', 'rede': 'gespraech'}
 
 
 def handgriff(d, b, felder, kapitel):
@@ -163,10 +194,24 @@ def handgriff(d, b, felder, kapitel):
                 m['einwaende'] = ein
             szene.setdefault('momente', []).append(m)
             continue
+        if t.typ == 'antwort':
+            # Schlussfrage bei `funk`, `wand` und `geraeusche`: `+antwort richtig=ja`, sonst sagt `! `, warum nicht.
+            szene.setdefault('antworten', []).append({k: wert(v) for k, v in t.werte.items()} | {'text': zeilen[0]} | {'warum': w for w in t.worte_text('!')})
+            continue
+        if t.typ == 'band':
+            szene.setdefault('band', []).append({'klang': t.id, 'text': zeilen[0]} | {k: wert(v) for k, v in t.werte.items()})
+            continue
         if t.typ in HOEREN:
             e = {k: wert(v) for k, v in t.werte.items() if k != 'gibt'} | {'name': titel(t), 'text': ' '.join(zeilen)}
-            e['id' if t.typ in ('person', 'versteck') else 'wer'] = t.id
-            d.en.setdefault(e['text'], ' '.join(d.en[z] for z in zeilen))
+            for k in ('wo', 'bis'):
+                if k in t.werte and t.typ == 'rede':
+                    e[k] = [float(x) for x in t.werte[k].split('/')]
+            if t.worte:
+                e['id' if t.typ in ('person', 'versteck') else 'wer'] = t.id
+            if not e['text']:
+                del e['text']
+            elif len(zeilen) > 1:
+                d.en.setdefault(e['text'], ' '.join(d.en[z] for z in zeilen))
             if w := t.worte_text('!'):
                 e['warum'] = w[0]
             if t.typ in ('anruf', 'versteck'):
@@ -192,13 +237,17 @@ def handgriff(d, b, felder, kapitel):
             e['worte'] = w[0]
         if 'gibt' in t.werte:
             funde[t.id] = liste(t.werte['gibt'])
-        if 'was' in e and e['was'] not in BILDER:
+        if w := t.worte_text('!'):
+            e['warum'] = w[0]
+        if 'was' in e and e['was'] not in BILDER | GERAEUSCHE:
             raise Fehler(f'Zeile {t.nr}: „was={e["was"]}“ kann keine Szene zeichnen')
         szene.setdefault(listen[t.typ], []).append(e)
-    if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor', 'tonband', 'klavier', 'stimmprobe'):
+    if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor', 'tonband', 'klavier', 'stimmprobe', 'funk', 'wand', 'geraeusche'):
         szene.setdefault('id', b.id)
-    if szene['handgriff'] in ('tonband', 'stimmprobe'):
+    if szene['handgriff'] in ('tonband', 'stimmprobe', 'funk', 'wand'):
         szene['kapitel'] = kapitel
+    if 'antworten' in szene and sum(x.get('richtig', False) for x in szene['antworten']) != 1:
+        raise Fehler(f'Zeile {b.nr}: genau eine `+antwort` braucht richtig=ja')
     if 'momente' in szene:
         plaetze = {p['id'] for p in szene['plaetze']} | {'-'}
         for m in szene['momente']:
@@ -209,6 +258,42 @@ def handgriff(d, b, felder, kapitel):
         if s['worte'] not in szene['text'] or d.en[s['worte']] not in d.en[szene['text']]:
             raise Fehler(f'Zeile {b.nr}: „{s["worte"]}“ steht nicht wörtlich im Text')
     return szene, funde
+
+
+def raetsel(d, b, id_):
+    """Ein Rätsel aus seinem Block; auch die Zustellungen (tool/geschichte/bauen.py) nehmen es."""
+    art = b.werte['art']
+    if art not in RAETSEL:
+        raise Fehler(f'Zeile {b.nr}: unbekanntes Rätsel „{art}“')
+    r = b.nimm({'id': b.id, 'art': art, 'titel': titel(b), 'text': b.zeilen(), 'hilfen': b.worte_text('?'), 'geloest': b.zeilen('!')}, 'gibt')
+    for z, wer, t in b.texte:
+        if z == '$':
+            r[wer] = json.loads(t)
+    if art == 'handgriff':
+        r['szene'], r['funde'] = handgriff(d, b, {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}, id_)
+        r['text'] = []
+        return r
+    if art == 'schleichen':
+        # Ein Gang für lib/game/schleich_plan.dart: `$`-Werte, `+saetze`, dazu was geschieht, wenn es misslingt.
+        r['gang'] = {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}
+        r['art'] = art
+        for t in b.kinder:
+            if t.typ == 'saetze':
+                r['gang']['saetze'] = [x for x in t.zeilen() if isinstance(x, dict)]
+            elif t.typ in ('entdeckt', 'verloren'):
+                r[t.typ] = t.zeilen()
+            else:
+                raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
+        if 'entdeckt' not in r or (r['gang']['art'] == 'folgen') != ('verloren' in r):
+            raise Fehler(f'Zeile {b.nr}: was geschieht, wenn man entdeckt wird (und beim Folgen: die Spur verliert)?')
+        return r
+    for t in b.kinder:
+        r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
+    if art == 'auswahl':
+        r['loesung'] = [n - 1 for n in r['loesung']]
+    if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
+        raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')
+    return r
 
 
 def lies(d, id_):
@@ -270,58 +355,32 @@ def lies(d, id_):
             elif t.typ == 'zeige':
                 g['reaktionen'].append(t.nimm({'fakt': liste(t.id), 'zeilen': t.zeilen()}, 'gibt', 'wenn'))
             elif t.typ == 'nichts':
-                g['nichts'] = t.zeilen()
+                g['nichts'] += t.zeilen()
             else:
                 raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
         aus['gespraeche'].append(g)
     aus['verhoere'] = []
     for b in d.alle('verhoer'):
         v = b.nimm({'id': b.id, 'person': b.werte['person'], 'titel': titel(b), 'geduld': int(b.werte.get('geduld', 5)), 'runden': []}, 'wenn', 'gibt')
+        ende = []
         for r in b.kinder:
             if r.typ == 'runde':
-                v['runden'].append({'auftakt': r.zeilen(), 'hilfe': r.worte_text('?')[0], 'behauptungen': [
-                    s.nimm({'text': titel(s), 'mehr': s.zeilen('>'), 'bruch': s.zeilen('!')}, 'gibt', 'bricht') for s in r.kinder]})
-            elif r.typ in ('falsch', 'abbruch', 'ende'):
-                v[r.typ] = r.zeilen()
+                # Was am Ende einer Runde gesagt wird, leitet die nächste ein.
+                v['runden'].append({'auftakt': ende + r.zeilen(), 'hilfe': zusammen(d, r.worte_text('?')), 'behauptungen': [
+                    s.nimm({'text': titel(s), 'mehr': s.folge('>'), 'bruch': s.folge('!')}, 'gibt', 'bricht') for s in r.kinder]})
+                ende = []
+            elif r.typ == 'falsch':
+                v['falsch'] = v.get('falsch', []) + [z for z in r.zeilen() if z not in v.get('falsch', [])]
+            elif r.typ == 'abbruch':
+                v['abbruch'] = r.zeilen()
+            elif r.typ == 'ende':
+                ende = v['ende'] = r.zeilen()
             else:
                 raise Fehler(f'Zeile {r.nr}: unbekannt „+{r.typ}“')
         aus['verhoere'].append(v)
     aus['raetsel'] = []
     for b in d.alle('raetsel'):
-        art = b.werte['art']
-        if art not in RAETSEL:
-            raise Fehler(f'Zeile {b.nr}: unbekanntes Rätsel „{art}“')
-        r = b.nimm({'id': b.id, 'art': art, 'titel': titel(b), 'text': b.zeilen(), 'hilfen': b.worte_text('?'), 'geloest': b.zeilen('!')}, 'gibt')
-        for z, wer, t in b.texte:
-            if z == '$':
-                r[wer] = json.loads(t)
-        if art == 'handgriff':
-            r['szene'], r['funde'] = handgriff(d, b, {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}, id_)
-            r['text'] = []
-            aus['raetsel'].append(r)
-            continue
-        if art == 'schleichen':
-            # Ein Gang für lib/game/schleich_plan.dart: `$`-Werte, `+saetze`, dazu was geschieht, wenn es misslingt.
-            r['gang'] = {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}
-            r['art'] = art
-            for t in b.kinder:
-                if t.typ == 'saetze':
-                    r['gang']['saetze'] = [x for x in t.zeilen() if isinstance(x, dict)]
-                elif t.typ in ('entdeckt', 'verloren'):
-                    r[t.typ] = t.zeilen()
-                else:
-                    raise Fehler(f'Zeile {t.nr}: unbekannt „+{t.typ}“')
-            if 'entdeckt' not in r or (r['gang']['art'] == 'folgen') != ('verloren' in r):
-                raise Fehler(f'Zeile {b.nr}: was geschieht, wenn man entdeckt wird (und beim Folgen: die Spur verliert)?')
-            aus['raetsel'].append(r)
-            continue
-        for t in b.kinder:
-            r[t.typ] = t.worte_text('') if t.typ != 'klartext' else t.worte_text('')[0]
-        if art == 'auswahl':
-            r['loesung'] = [n - 1 for n in r['loesung']]
-        if art in ('zuordnen', 'gitter') and len(r['links']) != len(r['rechts']):
-            raise Fehler(f'Zeile {b.nr}: links und rechts sind verschieden lang')
-        aus['raetsel'].append(r)
+        aus['raetsel'].append(raetsel(d, b, id_))
     aus['schluesse'] = [b.nimm({'aus': liste(b.id), 'zeilen': b.zeilen()}, 'gibt') for b in d.alle('schluss')]
     aus['ziele'] = [b.nimm({'id': b.id, 'text': titel(b), 'hilfen': b.worte_text('?')}, 'wenn', 'fertig') for b in d.alle('ziel')]
     aus['dinge'] = []
@@ -561,6 +620,13 @@ def texte(o, k=''):
             yield from texte(b, a)
 
 
+def verloren(d, k):
+    """Zeilen aus dem Drehbuch, die nirgends im Kapitel ankommen: meist ein Zeichen am falschen Teil."""
+    da = ' '.join(' '.join(texte(k)).split())
+    abbruch = {t for v in d.alle('verhoer') for r in v.kinder if r.typ == 'abbruch' for _, _, t in r.texte}
+    return [t for t in d.en if t and ' '.join(t.split()) not in da and t not in abbruch]
+
+
 def minuten(k, en):
     """Geschätzte Spielzeit: Lesen (170 Wörter je Minute) und Zeit für jeden Handgriff."""
     woerter = sum(len(t.split()) for t in set(texte(k)) if t in en)
@@ -607,6 +673,7 @@ def main():
                 if x['id'] in bleibende:
                     f.append(f'„{x["id"]}“ gibt es schon in {bleibende[x["id"]]}')
                 bleibende[x['id']] = id_
+        f += [f'Kommt im Spiel nicht vor: „{t[:60]}“' for t in verloren(d, k)]
         tafel = tafeln.setdefault(id_.rsplit('_', 1)[0], {})
         for t, e in d.en.items():
             if tafel.get(t, e) != e:
@@ -615,7 +682,8 @@ def main():
         w, m = minuten(k, d.en)
         summe += m
         # Titel und Dauer stehen im Verzeichnis, damit die Startseite nicht jedes Kapitel lesen muss.
-        uebersicht[id_] = {x: {'de': k[x], 'en': d.en.get(k[x], k[x])} for x in ('titel', 'untertitel')} | {'minuten': k['minuten']}
+        # Die Dauer ist gerechnet, nicht aus dem Drehbuch: Vorn soll keine zu große Zahl stehen.
+        uebersicht[id_] = {x: {'de': k[x], 'en': d.en.get(k[x], k[x])} for x in ('titel', 'untertitel')} | {'minuten': max(5, round(m / 5) * 5)}
         if nur in (None, id_):
             print(f'{id_}: {w} Wörter, etwa {m} Minuten' + (f', {len(f)} Fehler' if f else ''))
             for x in f:

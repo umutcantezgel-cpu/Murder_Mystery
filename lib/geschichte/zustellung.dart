@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../handgriffe/handgriff_szene.dart';
+import '../handgriffe/raetsel_szene.dart';
 import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../l10n/sprache.dart';
@@ -15,8 +17,28 @@ import 'frage.dart';
 
 typedef Postspur = ({String titel, String art, List<String> text, List<String> liste});
 
-/// Ein Nebenfall: ein halbes Blatt aus dem Archiv, das noch jemandem fehlt. Spuren lesen, drei
-/// Fragen beantworten, das Blatt zusammensetzen, zustellen und die Antwort bekommen.
+/// Ein Schritt auf dem Weg zur anderen Hälfte: eine Frage oder eine Aufgabe für die Hände.
+typedef Postschritt = ({GeschichteFrage? frage, Postaufgabe? aufgabe});
+
+/// Eine Szene aus `lib/handgriffe/`: [szene] für [HandgriffSzene], [erklaerung] steht da, wenn sie geschafft ist.
+typedef Postaufgabe = ({String titel, List<String> text, Map<String, Object?> szene, String erklaerung});
+
+Postschritt _schrittAusJson(Map<String, Object?> j) {
+  if (j['art'] is! String) return (frage: frageAusJson(j), aufgabe: null);
+  final daten = j['daten'] as Map<String, Object?>;
+  return (
+    frage: null,
+    aufgabe: (
+      titel: j['titel'] as String,
+      text: (j['zeilen'] as List).cast<String>(),
+      szene: raetselSzene(j['art'] as String, daten) ?? daten['szene'] as Map<String, Object?>,
+      erklaerung: j['erklaerung'] as String,
+    ),
+  );
+}
+
+/// Ein Nebenfall: ein halbes Blatt aus dem Archiv, das noch jemandem fehlt. Spuren lesen, Fragen
+/// beantworten und Hand anlegen, das Blatt zusammensetzen, zustellen und die Antwort bekommen.
 class Zustellung {
   const Zustellung({
     required this.id,
@@ -41,7 +63,7 @@ class Zustellung {
   final List<String> text;
   final List<String> halb;
   final List<Postspur> spuren;
-  final List<GeschichteFrage> schritte;
+  final List<Postschritt> schritte;
   final List<String> ganz;
   final String absender;
   final List<String> antwort;
@@ -67,7 +89,7 @@ class Zustellung {
             for (final s in (f['spuren'] as List).cast<Map<String, Object?>>())
               (titel: s['titel'] as String, art: s['untertitel'] as String, text: (s['zeilen'] as List).cast<String>(), liste: texte(s['liste'])),
           ],
-          schritte: [for (final s in (f['schritte'] as List).cast<Map<String, Object?>>()) frageAusJson(s)],
+          schritte: [for (final s in (f['schritte'] as List).cast<Map<String, Object?>>()) _schrittAusJson(s)],
           ganz: texte(f['ganz']),
           absender: (f['antwort'] as Map)['wer'] as String,
           antwort: ((f['antwort'] as Map)['zeilen'] as List).cast<String>(),
@@ -90,6 +112,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
   late final Future<Zustellung?> _fall = Zustellung.laden().then((l) => l.where((z) => z.id == widget.id).firstOrNull);
   final Set<int> _offen = {};
   final Set<int> _gelesen = {};
+  final Map<int, Object> _staende = {};
 
   @override
   Widget build(BuildContext context) {
@@ -149,16 +172,7 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
                         if (i <= geschafft)
                           Padding(
                             padding: const EdgeInsets.only(bottom: MMass.s32),
-                            child: FragenBlatt(
-                              key: ValueKey('schritt-$i'),
-                              frage: s,
-                              marke: l.geschichte_schritt(i + 1, z.schritte.length),
-                              geloest: i < geschafft,
-                              onRichtig: (_) {
-                                meta.setzeGeschichte(z.schritt(i));
-                                i == z.schritte.length - 1 ? Kapitelton.haelfte() : Kapitelton.fund();
-                              },
-                            ),
+                            child: _schritt(l, meta, z, i, s, geloest: i < geschafft),
                           ),
                   ],
                 ),
@@ -168,6 +182,41 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
         ),
       ),
     );
+  }
+
+  Widget _schritt(L l, MetaStore meta, Zustellung z, int i, Postschritt s, {required bool geloest}) {
+    final marke = l.geschichte_schritt(i + 1, z.schritte.length);
+    void richtig() {
+      meta.setzeGeschichte(z.schritt(i));
+      i == z.schritte.length - 1 ? Kapitelton.haelfte() : Kapitelton.fund();
+    }
+
+    if (s.aufgabe case final a?) {
+      return AufgabenBlatt(key: ValueKey('schritt-$i'), aufgabe: a, marke: marke, geloest: geloest, onAnfassen: () => _anfassen(i, a, richtig));
+    }
+    return FragenBlatt(key: ValueKey('schritt-$i'), frage: s.frage!, marke: marke, geloest: geloest, onRichtig: (_) => richtig());
+  }
+
+  /// Öffnet die Szene über dem ganzen Bildschirm. Wer zurückgeht, findet seinen Zwischenstand wieder.
+  Future<void> _anfassen(int i, Postaufgabe a, VoidCallback richtig) async {
+    final geschafft = await Navigator.of(context).push<bool>(
+      PageRouteBuilder(
+        transitionDuration: MBewegung.langsam(context),
+        reverseTransitionDuration: MBewegung.normal(context),
+        pageBuilder: (seite, _, _) => ColoredBox(
+          color: MFarben.von(seite).grund,
+          child: HandgriffSzene(
+            szene: a.szene,
+            stand: _staende[i],
+            onStand: (w) => _staende[i] = w,
+            onFertig: (_) => Navigator.of(seite).pop(true),
+            onZurueck: () => Navigator.of(seite).pop(false),
+          ),
+        ),
+        transitionsBuilder: (_, auf, _, kind) => FadeTransition(opacity: CurvedAnimation(parent: auf, curve: Curves.easeInOut), child: kind),
+      ),
+    );
+    if (geschafft == true && mounted) richtig();
   }
 
   Widget _links(L l, Zustellung z, {required bool ganz}) => Padding(
@@ -277,6 +326,40 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
           ),
         ),
       );
+}
+
+/// Ein Schritt zum Anfassen: worum es geht und der Knopf in die Szene, danach die Auflösung.
+class AufgabenBlatt extends StatelessWidget {
+  const AufgabenBlatt({super.key, required this.aufgabe, required this.marke, required this.geloest, required this.onAnfassen});
+
+  final Postaufgabe aufgabe;
+  final String marke;
+  final bool geloest;
+  final VoidCallback onAnfassen;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = MSchrift.von(context);
+    final breit = MRahmen.doppelseite(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(marke, style: s.marke),
+        Semantics(header: true, child: Text(aufgabe.titel, style: s.ueberschrift.copyWith(fontSize: breit ? 28 : 22, height: 1.15))),
+        const SizedBox(height: MMass.s8),
+        if (geloest)
+          Semantics(liveRegion: true, child: Text(aufgabe.erklaerung, key: const ValueKey('aufgabe-erklaerung'), style: s.erzaehler))
+        else ...[
+          for (final t in aufgabe.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s4), child: Text(t, style: s.text)),
+          const SizedBox(height: MMass.s12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: MKnopf(key: const ValueKey('anfassen'), text: L.of(context).geschichte_anfassen, icon: Icons.back_hand_rounded, breit: !breit, onPressed: onAnfassen),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 /// Ein Blatt, das jemand mit einem geraden Schnitt geteilt hat. [ganz]: Beide Teile liegen wieder

@@ -1848,8 +1848,13 @@
    "text": [
     "Zu jedem Stück hat Mr Bodkin Bedenken. Finde für jedes die Stelle, an der die Vorschrift ein Loch hat."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Soldat ist aus Zinn. Aber er ist ein Soldat.",
+    "Doktor Marsh hätte nichts dagegen, zitiert zu werden."
+   ],
+   "geloest": [
+    "Mr Bodkin klappt Band zwei zu. Er sieht aus wie jemand, der gerade ein sehr gutes Buch zu Ende gelesen hat."
+   ],
    "links": [
     "Elf Paar Socken. Erlaubt sind zehn.",
     "Ein Zinnsoldat. Spielzeug ist verboten.",
@@ -1869,8 +1874,12 @@
    "text": [
     "Mr Bodkin sitzt allein am Schreibtisch. Schleich dich hinein und bleib hinter etwas Großem."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Aktenschrank ist breit genug für zwei."
+   ],
+   "geloest": [
+    "Es schneidet, ganz kurz. Dann klappt ein Deckel."
+   ],
    "gang": {
     "art": "belauschen",
     "ort": "hinter_dem_amtstisch",
@@ -1912,8 +1921,12 @@
    "art": "handgriff",
    "titel": "Zwei Zeilen von Ada",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die fremden Schnipsel haben eine andere Tinte."
+   ],
+   "geloest": [
+    "Zwei Zeilen. Mr Nib wartet seit einem halben Jahr auf sie, zwanzig Schritte von diesem Schrank entfernt."
+   ],
    "szene": {
     "titel": "Zwei Zeilen von Ada",
     "auftrag": "Beim Herausschneiden sind sie zerfallen. Leg sie zusammen.",
@@ -1950,8 +1963,12 @@
    "art": "handgriff",
    "titel": "Schwarzes Papier, wertlos",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die Rückseite scheint durch, wenn du die Lampe darauf hältst."
+   ],
+   "geloest": [
+    "Wieder ein Satz ohne Anfang und ohne Ende. Langsam erkennst du die Handschrift."
+   ],
    "szene": {
     "titel": "Schwarzes Papier, wertlos",
     "auftrag": "Sieh dir die Vorderseite und die Rückseite genau an.",

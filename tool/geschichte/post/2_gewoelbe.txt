@@ -80,6 +80,37 @@ Das gezeichnete Gemüse ist rund, hat viele Schichten und weint selbst ein bissc
 = Who stopped coming to skittles in April? And who always had a stomach ache afterwards?
 ! Herr Hagedorn hat gelesen, dass er Abschied nehmen muss. Also hat er Abschied genommen. Von allem, der Reihe nach.
 = Mr. Hagedorn read that he would have to say goodbye. So he said goodbye. To everything, one thing after another.
++raetsel rezeptblock art=handgriff
+# Ein Block, der einfach so daliegt
+= A pad that just happens to be lying there
+Frau Doktor geht Kaffee holen. Halte die Lampe schräg.
+= The doctor has gone to get coffee. Hold the lamp at an angle.
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ licht: "dunkel"
+++ding was=fuellfeder x=82 y=26 gross=1.2 dreh=40
+Sie drückt sehr fest auf. Das machen Ärztinnen, damit man es wenigstens fühlen kann, wenn man es schon nicht lesen kann.
+= She presses very hard. Doctors do that so that you can at least feel it, even if you can’t read it.
+++fund druck_wort was=durchdruck x=38 y=28 gross=1.2 sicht=lampe
+# Ein Wort mit acht Buchstaben
+= A single word
+Es beginnt mit einem großen Z. Dahinter hat der Stift einen kleinen Kreis gemalt, mit Schichten.
+= It’s something you peel. Next to it the pen has drawn a little circle, with layers.
+++fund druck_schluss was=durchdruck x=60 y=56 gross=1.2 sicht=lampe
+# Zwei Zeilen tiefer
+= Two lines further down
+„Alles Gute“, mit einem Ausrufezeichen. Auf ein schlimmes Blatt schreibt niemand ein Ausrufezeichen.
+= “All the best”, with an exclamation mark. Nobody puts an exclamation mark on a bad piece of news.
+++fund druck_gesicht was=durchdruck x=34 y=78 gross=1.0 sicht=lampe
+# Ganz unten
+= Right at the bottom
+Ein lachendes Gesicht. Sie malt es allen dazu, die gesund sind.
+= A smiling face. She draws one for everybody who is healthy.
+++ende
+Frau Doktor Yilmaz kommt mit zwei Tassen zurück. „Hier hat niemand etwas gesehen“, sagt sie zufrieden.
+= Dr. Yilmaz comes back with two mugs. “Nobody has seen anything here,” she says, pleased.
+! Ein Gemüse, ein Ausrufezeichen und ein Lachen. Schlimm sieht anders aus.
+= A vegetable, an exclamation mark, and a smile. That’s not what bad news looks like.
 +schritt loesung=4
 # Wovon sollte er sich wirklich verabschieden?
 = What was he really meant to say goodbye to?
@@ -238,6 +269,42 @@ Er schreibt mit sehr weichem Bleistift. Man sieht, wo er lange überlegt hat.
 = Count who lives in the building. With nine signatures there must be some small people among them.
 ! Sechs Erwachsene bekommt man in diesem Haus nicht zusammen, wenn Frau Adam nicht mitzählt. Der Rest hat Buntstifte.
 = You can’t get nine grown-ups together in this building, not counting Mrs. Adam. The rest have crayons.
++raetsel wochenplan_adam art=gitter
+# Der neue Wochenplan
+= The new weekly plan
+Alle wollen mit Frau Adam gehen. Damit es keinen Streit gibt, bekommt jeder einen Tag.
+= Everybody wants to walk with Mrs. Adam. To avoid arguments, each of them gets a day.
+++links
+Montag
+= Monday
+Dienstag
+= Tuesday
+Mittwoch
+= Wednesday
+Donnerstag
+= Thursday
+++rechts
+Herr Blum
+= Mr. Blum
+Die Kinder aus dem ersten Stock
+= The children from the first floor
+Die Studentin mit dem Cello
+= The student with the cello
+Frau Okafor
+= Mrs. Okafor
+++hinweise
+Das Cello hat montags und dienstags Unterricht.
+= The cello has lessons on Mondays and Tuesdays.
+Die Kinder gehen am Tag direkt nach Herrn Blum. Er zeigt ihnen vorher, wie man eine Hand hält.
+= The children go the day right after Mr. Blum. He shows them how to hold a hand first.
+Frau Okafor hat nur am letzten der vier Tage frei.
+= Mrs. Okafor is only off on the last of the four days.
+? Fang mit Frau Okafor an.
+= Start with Mrs. Okafor.
+? Dann bleibt für das Cello nur noch ein Tag.
+= Then there is only one day left for the cello.
+! Freitag bis Sonntag ist noch frei. Walter sieht sehr lange auf den Plan. „Freitags“, sagt er dann, „komme ich sowieso vorbei.“
+= Friday to Sunday are still free. Walter looks at the plan for a very long time. “On Fridays,” he says then, “I come past here anyway.”
 +ganz
 - An alle im Haus:
 = To everyone in the building:
@@ -334,6 +401,40 @@ Daneben hängt noch Platz für eine zweite Anzeige. Jemand hat dorthin geschrieb
 = Read the card from the seaside again. What do you have to digest first?
 ! Der eine wartete auf eine Antwort, der andere auf eine Entschuldigung. Dazwischen lagen zweihundert Kilometer und eine Schere.
 = One was waiting for an answer, the other for an apology. In between lay two hundred kilometres and a pair of scissors.
++raetsel satteltasche art=handgriff
+# Die Satteltasche vom Tandem
+= The tandem’s saddlebag
+Sie hängt noch am hinteren Sattel. Räum sie vorsichtig aus.
+= It’s still hanging from the rear saddle. Empty it carefully.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ rahmen: "koffer"
+++ding was=tuch x=46 y=42 gross=1.7 farbe=b0483a lose=ja ueber=foto_ziel
+Ein Halstuch vom Verein. Es hat mehr Gegenwind gesehen als wir alle.
+= A club scarf. It has seen more headwind than the rest of us put together.
+++ding was=schraube x=80 y=74 gross=1.0
+Eine Schraube, die übrig war. Einunddreißig Jahre lang hat sich keiner getraut zu fragen, wovon.
+= A screw that was left over. For thirty-one years nobody dared to ask from where.
+++fund foto_ziel was=foto x=46 y=44 gross=1.2 dreh=-6
+# Ein Zielfoto
+= A photo finish
+Vierter Platz. Rolf reißt die Arme hoch. Hinter seinem Rücken sieht man zwei Finger, die ein Siegeszeichen machen. Mehr sieht man von Egon nie.
+= Fourth place. Rolf throws up his arms. Behind his back you can see two fingers making a victory sign. That’s all you ever see of Egon.
+++fund zettel_rolf was=zettel x=24 y=74 gross=1.0
+# Ein Zettel in Rolfs Schrift
+= A note in Rolf’s handwriting
+„Egon fragen, ob er nicht auch mal vorn sitzen will.“ Das Datum ist vom letzten Frühjahr. Er hat es sich nicht mehr getraut.
+= “Ask Egon whether he wouldn’t like to sit up front for once.” It’s dated last spring. He never got up the nerve.
+++fund bonbon was=schachtel x=76 y=28 gross=0.9
+# Eine Dose Pfefferminz, zwei Fächer
+= A tin of peppermints, two compartments
+Auf dem einen steht R, auf dem anderen E. Das Fach für E ist noch voll.
+= One is marked R, the other E. The one for E is still full.
+++ende
+Du legst alles wieder hinein. Nur den Zettel nicht. Den legst du oben auf den Helm.
+= You put everything back. Except for the note. You put that on top of the helmet.
+! Rolf wollte ihn auch etwas fragen. Es lag die ganze Zeit in der Tasche, direkt unter Egon.
+= Rolf wanted to ask him something, too. It was in the bag all along, right underneath Egon.
 +schritt loesung=2
 # Wem bringt Walter das ganze Blatt?
 = Who does Walter take the whole sheet to?
@@ -468,6 +569,19 @@ Oben steht: „Was mir wichtig ist.“ Es spielen nur zwei Mannschaften.
 = When points are level, something else decides. It has to do with his jokes.
 ! Petra lacht über seine Witze. Das hat der Fußball in all den Jahren nicht ein einziges Mal getan.
 = Petra laughs at his jokes. In all these years football hasn’t done that even once.
++raetsel drehkreuz art=schloss
+# Das Drehkreuz
+= The turnstile
+Es will erst die Reihe und dann den Platz, mit einer Null davor, wo es nötig ist. Nimm den Platz, auf dem noch nie jemand saß.
+= It wants the row first and then the seat, with a nought in front where needed. Take the seat nobody has ever sat in.
+$ loesung: "0912"
+$ grundfarbe: "4a5560"
+? Es ist Reihe neun.
+= It’s row nine.
+? Uwe sitzt auf Platz elf.
+= Uwe sits in seat eleven.
+! Es klackt. Platz zwölf ist sauberer als alle anderen, und auf der Lehne klebt ein kleiner Zettel: „Reserviert. Für den Fall.“
+= It clicks. Seat twelve is cleaner than all the others, and there’s a little note stuck to the back: “Reserved. In case.”
 +ganz
 - Liebe Petra, ich muss dir etwas gestehen.
 = Dear Petra, I have something to confess.
@@ -581,6 +695,41 @@ Antwort der Beschwerdestelle: „Bei ihrem Onkel. Sie saß als Kind jeden Samsta
 = A wife won’t come home until something stops striking.
 ! Herr Ruck wirft beruflich weg. Aber vierzig Stück, und alle haben getickt. Das hat er nicht übers Herz gebracht.
 = Mr. Ruck throws things away for a living. But there were forty of them, and they were all ticking. He didn’t have the heart.
++raetsel garage_ruck art=handgriff
+# Vierzigmal Ticken
+= Forty times ticking
+Es ist dunkel in der Garage. Such die kleine mit dem Vogel.
+= It’s dark in the garage. Find the little one with the bird.
+$ handgriff: "nahaufnahme"
+$ grund: "asphalt"
+$ licht: "dunkel"
+++ding was=uhr x=20 y=24 gross=1.4
+Vier Uhr achtzehn. Sie ist sich ganz sicher.
+= Eighteen minutes past four. It’s quite certain.
+++ding was=armbanduhr x=78 y=22 gross=1.1
+Eine Uhr für das Handgelenk, sechsmal repariert. Der Besitzer kam jedes Mal, um zu reden.
+= A wristwatch, repaired six times. The owner came in every time for a chat.
+++ding was=uhr x=80 y=62 gross=1.6
+Die große aus dem Rathaus von Unterschartental. Sie geht vor. Das war dort so gewünscht.
+= The big one from Unterschartental town hall. It’s fast. That’s how they wanted it there.
+++ding was=tuch x=44 y=60 gross=1.6 farbe=6a6f5a lose=ja ueber=vogeluhr
+Eine Decke. Herr Ruck hat sie darübergelegt, damit niemand friert.
+= A blanket. Mr. Ruck put it there so that nobody would be cold.
+++fund vogeluhr was=uhr x=44 y=62 gross=0.8 farbe=5f8f6a
+# Die kleine mit dem Vogel
+= The little one with the bird
+Der Vogel ist aus Messing und hat einen schiefen Schnabel. Sie tickt schneller als die anderen, wie ein Kinderherz.
+= The bird is made of brass and has a crooked beak. It ticks faster than the others, like a child’s heart.
+++fund lene_innen was=haar x=22 y=78 gross=0.9 sicht=lampe
+# Eine Gravur auf einem losen Deckel
+= An engraving on a loose lid
+„Für L., zum Meisterbrief. Falls sie doch noch will.“ Sie wollte immer. Sie wusste nur nicht, dass man sie gefragt hätte.
+= “For L., on becoming a master. In case she still wants to.” She always wanted to. She just didn’t know anyone would have asked.
+++ende
+In diesem Moment wird es fünf. Du hältst dir die Ohren zu und lachst, und Herr Ruck lacht auch.
+= At that moment it turns five. You put your hands over your ears and laugh, and so does Mr. Ruck.
+! Herr Ruck zieht sie jeden Abend auf, alle vierzig. Er sagt, sie schlafen sonst so schlecht.
+= Mr. Ruck winds them up every evening, all forty of them. He says they don’t sleep well otherwise.
 +ganz
 - Für den Tag, an dem ich nicht mehr in die Werkstatt komme:
 = For the day when I no longer come to the workshop:
@@ -680,6 +829,32 @@ Walter kennt an jedem Ort jemanden, der jemanden kennt. Alle vier wohnen weniger
 = The other four were waiting for somebody to ring. Who?
 ! Traudl hat nur einen Brief geschrieben, an die Zuverlässigste von allen. Die Zuverlässigste hat gehorcht und ist zu Hause geblieben.
 = Traudl only wrote one letter, to the most reliable of them all. The most reliable of them all did as she was told and stayed at home.
++raetsel sitzordnung art=reihe
+# Sieben Plätze
+= Seven places
+Setz die Frauen so hin, wie sie an Silvester saßen, von links nach rechts.
+= Seat the women the way they sat on New Year’s Eve, from left to right.
+++teile
+Gerda, die heute schlecht hört
+= Gerda, who doesn’t hear well these days
+Ilse, die heute alles sagt
+= Ilse, who says everything these days
+Marlies, die Zuverlässige
+= Marlies, the reliable one
+Traudl, die Einladende
+= Traudl, the one who invites everybody
+Ein Loch in Form eines Menschen
+= A hole in the shape of a person
+Rosi mit den zwei Telefonen
+= Rosi with the two telephones
+Annegret, die noch selbst fährt
+= Annegret, who still drives herself
+? Auf dem Foto steht alles von links. „Ich“ ist Marlies.
+= The photo lists them from the left. “Me” is Marlies.
+? Das Loch sitzt neben Traudl.
+= The hole is next to Traudl.
+! So saßen sie, und so wollte Traudl sie wieder sitzen haben. Auch das Loch.
+= That’s how they sat, and that’s how Traudl wanted them to sit again. Including the hole.
 +schritt loesung=3
 # Wie viele Frauen sollten an diesem Tisch sitzen?
 = How many women were supposed to sit at that table?
