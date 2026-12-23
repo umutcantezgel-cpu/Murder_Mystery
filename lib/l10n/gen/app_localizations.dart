@@ -11910,6 +11910,120 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Tippe auf einen Satz, um ihn anzustreichen.'**
   String get tagesfall_markieren;
+
+  /// Reihe legen: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Zettel in die richtige Reihenfolge.'**
+  String get handgriff_reihe_hilfe;
+
+  /// Fäden spannen: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinde mit Fäden, was zusammengehört.'**
+  String get handgriff_faeden_hilfe;
+
+  /// Stempeln: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =1{Stemple die eine Antwort, die passt.} =2{Stemple die zwei Antworten, die passen.} other{Stemple die {anzahl} Antworten, die passen.}}'**
+  String handgriff_stempel_hilfe(int anzahl);
+
+  /// Stempeln: Es sind schon alle Abdrücke vergeben
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm erst einen Abdruck weg. Tippe ihn dazu an.'**
+  String get handgriff_stempel_voll;
+
+  /// Stempeln: Vorlesetext für einen Zettel mit Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'{text}, gestempelt'**
+  String handgriff_stempel_an(String text);
+
+  /// Fäden spannen: Vorlesetext für eine verbundene Karte
+  ///
+  /// In de, this message translates to:
+  /// **'{karte}, verbunden mit: {andere}'**
+  String handgriff_faden_an(String karte, String andere);
+
+  /// Pinnwand: Knopf, wenn alles hängt
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfen'**
+  String get handgriff_wand_pruefen;
+
+  /// Pinnwand: Die Lösung stimmt noch nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Da passt noch etwas nicht.'**
+  String get handgriff_wand_nicht;
+
+  /// Reihe legen: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Alles mit goldener Nadel stimmt.'**
+  String get handgriff_tipp_reihe;
+
+  /// Fäden spannen: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Der Faden mit den goldenen Nadeln stimmt.'**
+  String get handgriff_tipp_faden;
+
+  /// Stempeln: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Ein falscher Zettel ist abgefallen.'**
+  String get handgriff_tipp_faellt;
+
+  /// Zahlenschloss: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Rädchen und drück dann auf den Bügel.'**
+  String get handgriff_raedchen_hilfe;
+
+  /// Zahlenschloss: Vorlesetext für ein Rädchen
+  ///
+  /// In de, this message translates to:
+  /// **'Rädchen {n}'**
+  String handgriff_raedchen(int n);
+
+  /// Zahlenschloss: Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get handgriff_oeffnen;
+
+  /// Zahlenschloss: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Das Rädchen mit dem goldenen Rand stimmt.'**
+  String get handgriff_tipp_raedchen;
+
+  /// Geheimscheibe: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die innere Scheibe, bis man den Text lesen kann.'**
+  String get handgriff_scheibe_hilfe;
+
+  /// Geheimscheibe: Vorlesetext, der Wert ist der entzifferte Text
+  ///
+  /// In de, this message translates to:
+  /// **'Geheimscheibe'**
+  String get handgriff_scheibe;
+
+  /// Geheimscheibe: erster Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Das erste Wort beginnt mit {buchstabe}.'**
+  String handgriff_tipp_scheibe(String buchstabe);
+
+  /// Geheimscheibe: zweiter Tipp, die Scheibe steht richtig
+  ///
+  /// In de, this message translates to:
+  /// **'So lässt es sich lesen.'**
+  String get handgriff_tipp_scheibe_da;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

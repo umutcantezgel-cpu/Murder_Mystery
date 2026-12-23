@@ -1,0 +1,127 @@
+// Bildwerkstatt: Aufgaben an der Pinnwand (Reihe, Fäden, Stempel), dazu Zahlenschloss und Scheibe, je am Anfang,
+// mitten im Zug und gelöst. Keine Behauptungen; nur zum Ansehen.
+// Aufruf: flutter test tool/bild/wand_bogen_test.dart   →  build/bild/wand_<id>_<n>.png
+//   GERAET=pc quer, NUR=<id>, DATEI=<kapitel.json> nimmt die Rätsel eines langen
+//   Kapitels, SCHRIFT=2 doppelt so große Schrift.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/handgriff_szene.dart';
+import 'package:mordakte/handgriffe/raetsel_szene.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/stil/thema.dart';
+
+import '../../test/handgriffe/szenen.dart';
+import '../../test/party_widgets/hilfe.dart';
+
+final _rahmen = GlobalKey(), _umgebung = Platform.environment;
+final _pc = _umgebung['GERAET'] == 'pc';
+
+Future<void> _bild(WidgetTester t, String name) => t.runAsync(() async {
+  final b = await (_rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: _pc ? 1.5 : 2);
+  final png = await b.toByteData(format: ui.ImageByteFormat.png);
+  File('build/bild/wand_$name${_pc ? '_pc' : ''}.png')
+    ..createSync(recursive: true)
+    ..writeAsBytesSync(png!.buffer.asUint8List());
+  b.dispose();
+});
+
+Future<void> _ruhe(WidgetTester t, [int n = 14]) async {
+  for (var i = 0; i < n; i++) {
+    await t.pump(const Duration(milliseconds: 40));
+  }
+}
+
+List<Map<String, Object?>> _szenen() {
+  final datei = _umgebung['DATEI'];
+  if (datei == null) return const [reiheSzene, faedenSzene, stempelSzene, zahlenschlossSzene, scheibeSzene];
+  final r = (jsonDecode(File(datei).readAsStringSync()) as Map)['raetsel'];
+  return [
+    for (final e in (r is Map ? r.values : r as List).cast<Map<String, Object?>>())
+      ?raetselSzene(e['art']! as String, e),
+  ];
+}
+
+void main() {
+  setUpAll(() async {
+    await echteSchriften();
+    await echteSymbole();
+  });
+  for (final s in _szenen()) {
+    final id = s['id']! as String;
+    if ((_umgebung['NUR'] ?? id) != id) continue;
+    testWidgets(id, (t) async {
+      t.view.physicalSize = (_pc ? const Size(1280, 720) : const Size(390, 844)) * 2;
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(RepaintBoundary(
+        key: _rahmen,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: buildMordakteTheme(),
+          locale: const Locale('de'),
+          localizationsDelegates: L.localizationsDelegates,
+          supportedLocales: L.supportedLocales,
+          builder: (context, kind) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(double.parse(_umgebung['SCHRIFT'] ?? '1'))),
+            child: kind!,
+          ),
+          home: Scaffold(body: HandgriffSzene(szene: s, onFertig: (_) {}, onZurueck: () {})),
+        ),
+      ));
+      await _ruhe(t);
+      await _bild(t, '${id}_1');
+
+      Finder zettel(int i) => find.byKey(ValueKey('zettel-$i'));
+      final n = (s['links'] as List? ?? const []).length;
+      if (s['handgriff'] case 'zahlenschloss' || 'scheibe') {
+        for (var k = 0; k < 5; k++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')));
+          await _ruhe(t, k < 4 ? 2 : 3);
+        }
+        await _bild(t, '${id}_2');
+        for (var k = 0; k < 3; k++) {
+          await t.tap(find.byKey(const Key('handgriff-tipp')));
+          await _ruhe(t);
+        }
+        await t.tap(find.byKey(const Key('handgriff-pruefen')));
+        await _ruhe(t, 18);
+        await _bild(t, '${id}_3');
+        return t.pump(const Duration(seconds: 20));
+      }
+      if (s['handgriff'] == 'stempel') {
+        for (final i in s['loesung']! as List) {
+          await t.tap(zettel(i as int), warnIfMissed: false);
+          await _ruhe(t, i == (s['loesung']! as List).last ? 3 : 14);
+        }
+        await _bild(t, '${id}_2');
+      } else {
+        final (von, nach) = s['handgriff'] == 'reihe' ? (zettel(0), zettel(2)) : (zettel(0), zettel(n));
+        if (n > 1) {
+          await t.tap(zettel(1), warnIfMissed: false);
+          await t.tap(zettel(n + 1), warnIfMissed: false);
+        }
+        final g = await t.startGesture(t.getCenter(von));
+        await _ruhe(t, 6);
+        for (var k = 1; k <= 8; k++) {
+          await g.moveTo(Offset.lerp(t.getCenter(von), t.getCenter(nach), k / 12)! + const Offset(12, 0));
+          await t.pump(const Duration(milliseconds: 30));
+        }
+        await _bild(t, '${id}_2');
+        await g.up();
+      }
+      await _ruhe(t);
+      for (var k = 0; k < 9 && s['handgriff'] != 'stempel'; k++) {
+        await t.tap(find.byKey(const Key('handgriff-tipp')));
+        await _ruhe(t, 4);
+      }
+      await _ruhe(t);
+      await _bild(t, '${id}_3');
+      await t.pump(const Duration(seconds: 20));
+    });
+  }
+}
