@@ -258,7 +258,7 @@ class _Leinwand extends StatelessWidget {
           ),
         ),
         // Mit sehr großer Schrift brechen die Knöpfe in eine zweite Zeile um.
-        Flexible(
+        Expanded(
           flex: 5,
           child: Wrap(
             alignment: WrapAlignment.end,
