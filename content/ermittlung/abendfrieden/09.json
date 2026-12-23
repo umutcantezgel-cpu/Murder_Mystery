@@ -861,8 +861,13 @@
    "text": [
     "Frau Adeyemi sieht sich jedes Ding an. Was kommt wohin?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Lies den Aushang. Für das Geld gibt es genau eine Ausnahme.",
+    "Handy ins Fach, Suppe bleibt hier. Der Rest darf mit."
+   ],
+   "geloest": [
+    "„Sehr ordentlich“, sagt Frau Adeyemi. „Sie sind bestimmt mit Frau Pfennig befreundet.“ Du überlegst kurz. „Ja“, sagst du."
+   ],
    "links": [
     "Das Handy",
     "Die Lupe",
@@ -885,8 +890,13 @@
    "text": [
     "Jutta hat danebengeschrieben: „Hier fehlen zwei Cent. Nicht bei mir.“ Bei welcher Rechnung?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Rechne jede nach. Drei gehen glatt auf.",
+    "Elfmal zwölf Euro sind hundertzweiunddreißig. Und elfmal zwei Cent?"
+   ],
+   "geloest": [
+    "Zweiundzwanzig, nicht zwanzig. Und unter der Summe klebt eine Briefmarke. Jemand konnte die zwei Cent auch nicht stehen lassen."
+   ],
    "loesung": [
     2
    ],
@@ -905,8 +915,13 @@
     "Der Pudding verschwand um zehn Uhr abends. Wer hat was getan?",
     "Jutta hat notiert: Bruno hatte bis zu den Ellbogen Mandelteig. Kalle baut Vogelhäuser und friert nie. Frau Adeyemi hatte die Taschenlampe. Herr Novak verwaltet die Bücherstube."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Ein Löffel fehlt. In der Bücherstube steckt etwas in einem Krimi.",
+    "Wer Teig an den Händen hat, hinterlässt Krümel. Am Kühlschrank ist keiner."
+   ],
+   "geloest": [
+    "Der Täter ist gefunden. Nur eines steht nicht in der Tabelle: warum. Vielleicht weiß Frau Adeyemi mehr."
+   ],
    "links": [
     "Bruno",
     "Frau Adeyemi",
@@ -999,8 +1014,14 @@
    "text": [
     "Acht Rückseiten hast du abgeschrieben, die neunte liegt vor dir. Bring sie in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Es sind drei Sätze. Der erste beginnt mit einem Wort auf Brandts eigenem Bild.",
+    "Wir lügen nie. Wir schneiden nur. Was wir weglassen, ist …",
+    "Der letzte Satz: Jede Leitung wählt die nächste, und zwar unter denen, die es sahen."
+   ],
+   "geloest": [
+    "Jutta liest mit dem Finger mit. Beim letzten Punkt klopft sie zweimal auf den Tisch. „Aufgegangen“, sagt sie. „Leider.“"
+   ],
    "teile": [
     "Brandts Bild: „Wir …“",
     "Schlosskeller: „… lügen nie. Wir …“",
@@ -1048,8 +1069,13 @@
    "text": [
     "Marcy schneidet alles heraus, was ihr gefährlich wird. Welche Frage lässt sie trotzdem durch?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die Frage muss freundlich klingen. So freundlich, dass niemand zur Schere greift.",
+    "Wer Ja oder Nein sagt, muss das Rätsel kennen. Und das Rätsel kannte nur, wer es bestellt hat."
+   ],
+   "geloest": [
+    "Eine Frage wie ein Stück Kuchen. Man nimmt sie, bevor man nachdenkt. Und dann steht man mit Krümeln da."
+   ],
    "loesung": [
     1
    ],

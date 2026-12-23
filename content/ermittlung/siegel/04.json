@@ -1575,6 +1575,11 @@
     },
     {
      "auftakt": [
+      "Es dauert eine Weile. Dann haucht sie den Stempel an, aus reiner Gewohnheit, und legt ihn weg.",
+      {
+       "wer": "nadia",
+       "text": "Es ist ein Roman."
+      },
       {
        "wer": "nadia",
        "text": "Kapitel achtzehn. Sie wirft ihm den Hammer vor die Füße, damit er endlich das Schiff repariert. Dann küssen sie sich."
@@ -1633,6 +1638,10 @@
    "falsch": [
     {
      "wer": "nadia",
+     "text": "Abgelehnt. Bitte in anderer Form einreichen."
+    },
+    {
+     "wer": "nadia",
      "text": "Das betrifft die Vorderseite."
     }
    ],
@@ -1672,7 +1681,8 @@
         {
          "wer": "adelheid",
          "text": "Man braucht viel, wenn man eine ist. Und noch mehr, wenn man keine"
-        }
+        },
+        "Sie hustet."
        ],
        "bruch": []
       },
@@ -1705,6 +1715,10 @@
     },
     {
      "auftakt": [
+      {
+       "wer": "adelheid",
+       "text": "Kuntze. Adele Kuntze. Wuppertal, am Markt. Zweiunddreißig Jahre lang habe ich anderen Leuten die Jacken geschlossen."
+      },
       {
        "wer": "ich",
        "text": "Warum eine Ausgrabung?"
@@ -1758,6 +1772,7 @@
     },
     {
      "auftakt": [
+      "Eine Weile sortiert sie Knöpfe, ohne hinzusehen. Vier Löcher links, zwei Löcher rechts.",
       {
        "wer": "ich",
        "text": "Und gestern? Was war gestern Vormittag?"
@@ -1814,6 +1829,14 @@
    "falsch": [
     {
      "wer": "adelheid",
+     "text": "Zu groß für dieses Knopfloch."
+    },
+    {
+     "wer": "adelheid",
+     "text": "Das passt farblich nicht."
+    },
+    {
+     "wer": "adelheid",
      "text": "Das ist ein Knopf ohne Faden."
     }
    ],
@@ -1842,8 +1865,12 @@
    "art": "handgriff",
    "titel": "Garderobe, vierzehnmal",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei Dinge liegen unter dem Papier."
+   ],
+   "geloest": [
+    "Vierzehn Koffer mit Zeitung und Knöpfen. Garderobe hat sie zweimal. Einen Laden hat sie ganz."
+   ],
    "szene": {
     "titel": "Garderobe, vierzehnmal",
     "auftrag": "Was liegt wirklich in diesem Koffer? Räum das Papier beiseite.",
@@ -1995,8 +2022,12 @@
    "art": "handgriff",
    "titel": "Zwei Flecken",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Gegen das Licht siehst du, wo das Papier doppelt liegt."
+   ],
+   "geloest": [
+    "Das ist kein verwischtes Telegramm. Das ist ein zerschnittenes. Jemand wollte, dass Adelheid den Rest selbst ergänzt."
+   ],
    "szene": {
     "titel": "Zwei Flecken",
     "auftrag": "Sind das wirklich Flecken? Nimm die Lampe und die Lupe.",

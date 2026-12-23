@@ -1049,8 +1049,13 @@
    "text": [
     "Fünf Leute wollen ihn gesehen haben, jeder woanders. Ordne zu, wer was behauptet."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit der Katze an. Dann der Topf.",
+    "Rosen gehören zu Gisela, Wege zu Walter, Gedichte zu Swantje."
+   ],
+   "geloest": [
+    "Fünf falsche Alibis in einer Nacht. So viel Freundlichkeit hast du noch nie zu Protokoll genommen."
+   ],
    "links": [
     "Gisela",
     "Walter",
@@ -1148,8 +1153,13 @@
    "text": [
     "Fischfutter und Rosendünger sind leicht. Aber für wen ist der Rest?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zuerst die Hecke, dann die Katze, die keine ist.",
+    "Die Linsen standen jeden Montag an einem Zaun im Kräutergarten."
+   ],
+   "geloest": [
+    "Er hat Jutta das Chlor hingestellt und „Rindenmulch, soso“ gesagt. Und sie hat gedacht, er droht ihr."
+   ],
    "links": [
     "Vierzig Kilo Linsen",
     "Ein Staubwedel, extra weich",

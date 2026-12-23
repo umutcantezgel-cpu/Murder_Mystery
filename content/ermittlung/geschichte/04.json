@@ -2291,8 +2291,14 @@
    "text": [
     "Am Montagabend ging der Schrank auf. Am Mittwoch um Mitternacht wusste es das ganze Land. Dazwischen liegen zwei Tage und vier Leute."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zwei Zeiten liegen am Dienstag. Eine gehört Fatma. Wem gehört die andere?",
+    "Walter hört die Mittagsglocke. Dann bleibt für Herrn Kubin nur noch der Nachmittag.",
+    "Fatma Dienstag früh, Merle Dienstagabend, Walter um zwölf, Herr Kubin um vier."
+   ],
+   "geloest": [
+    "Mittwoch um vier, im Keller. Da hallt es. Und um vier ist in dieser Stadt noch etwas anderes aus als die Glut: die Schule."
+   ],
    "gibt": [
     "a4_kessel"
    ],
@@ -2424,8 +2430,14 @@
    "text": [
     "Unter jedem Stück steht jetzt, wann es ans Licht kam. „We leave out is no“ lag achtzehnhunderteinundneunzig unter einer Serviette. „We“ bekam Brandt. „Never lie. We“ und „only cut. What“ kamen erst in diesem Herbst. Welche zwei Aussagen sind sicher?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Lies den Bogen von links nach rechts und dann die Zeiten darunter. Passt die Reihenfolge zusammen?",
+    "„We never lie. We only cut.“ Wann kam dieser Satz zum ersten Mal ganz ans Licht?",
+    "Sicher ist, was man an den Stücken ablesen kann: die Mitte zuerst und der Wahlspruch zuletzt."
+   ],
+   "geloest": [
+    "„Wir lügen nie. Wir schneiden nur“, liest Merle. „So etwas hängt man sich ins Büro. So etwas verschenkt man nicht.“ Sie rückt das Tuch gerade. „Außer, man macht den Laden zu.“"
+   ],
    "gibt": [
     "a4_wahlspruch"
    ],
@@ -2561,7 +2573,10 @@
     "Der Fahrer kniet am Altpapier und sortiert. Bleib hinter der Kastanie oder der Regentonne."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Er summt die Melodie vom Nachtradio. Ein bisschen zu tief, aber mit Gefühl.",
+    "Himmelblau zahlt doppelt. Es gibt in diesem Haus genau einen Menschen, der himmelblau schreibt."
+   ],
    "gibt": [
     "a4_sortiert"
    ],

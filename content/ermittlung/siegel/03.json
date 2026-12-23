@@ -1172,6 +1172,10 @@
     {
      "auftakt": [
       {
+       "wer": "konrad",
+       "text": "Zwei Liter jede Nacht. Ich zahle es zurück. Ich habe schon angefangen, meine Uhr zu verkaufen. Stück für Stück."
+      },
+      {
        "wer": "ich",
        "text": "Reden wir über den Südschacht."
       }
@@ -1220,6 +1224,10 @@
     },
     {
      "auftakt": [
+      {
+       "wer": "konrad",
+       "text": "Ich habe es gesehen, wissen Sie. Wochen vorher. Ich habe es gezeichnet und hingelegt. Man legt es hin und denkt, nun ist es gesagt."
+      },
       "Seine Hand liegt wieder auf der Brusttasche."
      ],
      "hilfe": "Er sagt, in der Tasche sei eine Stückliste. Du hast etwas anderes gehört.",
@@ -1277,6 +1285,14 @@
    "falsch": [
     {
      "wer": "konrad",
+     "text": "Das hat nichts mit Benzin zu tun. Riechen Sie daran."
+    },
+    {
+     "wer": "konrad",
+     "text": "Das hält nicht. Versuchen Sie einen anderen Balken."
+    },
+    {
+     "wer": "konrad",
      "text": "Falsches Teil. Passt nicht."
     }
    ],
@@ -1308,7 +1324,9 @@
     "Konrad und Yusuf sitzen am grauen Kasten und reden leise. Bleib hinter den Benzinkanistern."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Acht Wochen, zwei Liter und etwas, das knistert. So reden Mörder. So reden allerdings auch Leute, die Kekse geklaut haben."
+   ],
    "gang": {
     "art": "belauschen",
     "ort": "am_grauen_kasten",
@@ -1371,8 +1389,12 @@
    "art": "handgriff",
    "titel": "Ersatzteile, diesmal wirklich",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Schieb die Zahnräder beiseite. Darunter liegt Papier."
+   ],
+   "geloest": [
+    "Dreimal gewarnt. Dreimal gesehen. Und dreimal später, bald, morgen."
+   ],
    "szene": {
     "titel": "Ersatzteile, diesmal wirklich",
     "auftrag": "Hat Konrad vor dem Einsturz gewarnt? Räum das Eisen beiseite.",
@@ -1457,8 +1479,13 @@
    "text": [
     "Vorn steht: „Schlüssel: so viele Plätze, wie ein Walzer Schläge hat.“ Drehe die Scheibe, bis Wörter daraus werden."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Zähle mit dem Fuß mit: Eins, zwei, drei. Eins, zwei, drei.",
+    "Drei Plätze weiter."
+   ],
+   "geloest": [
+    "Seite um Seite: Rumba, Walzer, Foxtrott. Und an jedem Dienstag ein kleiner Stern mit dem Wort „Dattel“."
+   ],
    "schluessel": 3,
    "klartext": "HOTEL NILBLICK TANZMUSIK AB ELF"
   },

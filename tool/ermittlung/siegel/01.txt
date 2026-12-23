@@ -122,6 +122,11 @@ Ein Holzrahmen, ein Drahtnetz, daneben eine Schubkarre voll Wüste. Man schütte
 = Sift today's load
 Kiesel, Kiesel, ein sehr beleidigter Käfer. Und eine Scherbe mit einem blauen Strich.
 = Pebble, pebble, one very offended beetle. And a potsherd with a blue line on it.
++griff schubkarre wenn=raetsel:r_sieb
+# Die Schubkarre ansehen
+= Look at the wheelbarrow
+Voll. Als du heute Morgen fertig warst, war sie leer. Die Wüste gibt nicht so schnell auf wie du.
+= Full. When you finished this morning, it was empty. The desert doesn't give up as quickly as you do.
 @raetsel r_sieb art=handgriff
 # Ladung Nummer vierhundertzwölf
 = Load number four hundred and twelve
@@ -154,11 +159,6 @@ Kein Schmuckstück, sondern ein Käfer. Er lebt, und er hätte gern seine Ruhe.
 = Run the brush over the smooth patches.
 ! Du hältst die Scherbe ins Licht. Irgendwer hat vor dreitausend Jahren diesen Strich gezogen und war wahrscheinlich zufrieden damit.
 = You hold the potsherd up to the light. Three thousand years ago somebody drew this line and was probably pleased with it.
-+griff schubkarre wenn=raetsel:r_sieb
-# Die Schubkarre ansehen
-= Look at the wheelbarrow
-Voll. Als du heute Morgen fertig warst, war sie leer. Die Wüste gibt nicht so schnell auf wie du.
-= Full. When you finished this morning, it was empty. The desert doesn't give up as quickly as you do.
 @fakt f_scherbe ding
 # Eine Scherbe mit blauem Strich
 = A potsherd with a blue line

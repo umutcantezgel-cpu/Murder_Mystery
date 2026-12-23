@@ -1064,8 +1064,14 @@
    "text": [
     "Adnan hat fünf gute Ideen gleichzeitig. Bring sie in eine Reihenfolge, die der Kamin mitmacht."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Nichts anzünden, bevor die Luft irgendwohin kann.",
+    "Erst die Klappe, dann bauen, dann anzünden. Die Heißluft kommt ganz zum Schluss.",
+    "Klappe, Scheite, Späne, Streichholz, Heißluft."
+   ],
+   "geloest": [
+    "„Locker“, sagt Adnan. Er hält die Heißluftpistole wie ein Cowboy. Du trittst einen Schritt zurück."
+   ],
    "teile": [
     "Die Klappe im Schornstein öffnen",
     "Die trockensten Scheite nach unten legen",
@@ -1081,8 +1087,14 @@
    "text": [
     "Was kam zuerst? Ordne die Geräusche, solange du sie noch im Ohr hast."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Erst wird es dunkel. Dann muss jemand hinein, bevor drinnen etwas klimpern kann.",
+    "Der Ruf kam nach dem Klimpern. Der Schlag kam nach dem Ruf. Die Ketten kamen als Letztes.",
+    "Knall, Tür, Klimpern, Ruf, Schlag, Ketten."
+   ],
+   "geloest": [
+    "Du sagst es dir leise dreimal vor. Beim dritten Mal wird dir kalt. Das war kein Spiel. Das hat jemand wirklich gerufen."
+   ],
    "teile": [
     "Der Knall, und alles ist dunkel",
     "Die Eisentür quietscht zum ersten Mal",
@@ -1099,8 +1111,14 @@
    "text": [
     "Diyar ist Pfleger und plötzlich sehr ruhig. „Sag du an“, bittet er. „Dann machen es alle, und keiner redet durcheinander.“"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Als Erstes musst du wissen, ob er dich hört.",
+    "Ansprechen, atmen, zudecken. Die Beule ist wichtig, aber nicht das Wichtigste.",
+    "Ansprechen, Atem prüfen, zudecken, kühlen, Hilfe rufen."
+   ],
+   "geloest": [
+    "Er atmet, tief und empört. Dann öffnet er ein Auge und sieht den Beutel an. „Das“, sagt er, „sind meine guten Erbsen.“"
+   ],
    "gibt": [
     "m_versorgt"
    ],
@@ -1183,8 +1201,14 @@
    "text": [
     "Zwei Spuren im Weiß. Was kannst du sicher sagen?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Schau nur auf das, was da ist. Zehenspitzen siehst du nirgends.",
+    "Eine Spur geht vom Kellerhals zum Torhaus. Wohin geht die andere?",
+    "Dieselben Sohlen, und die zweite Spur endet am Turm."
+   ],
+   "geloest": [
+    "Er ist also ins Bett gegangen und nach ein paar Minuten wieder aufgestanden. Leise, über den Hof, in den Turm. Sonst war hier niemand. Kein Fuchs, kein Dieb, kein Geist."
+   ],
    "loesung": [
     0,
     3

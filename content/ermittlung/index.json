@@ -40,6 +40,8 @@
   "siegel_07",
   "siegel_08",
   "siegel_09",
+  "nachtexpress_01",
+  "nachtexpress_02",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -60,7 +62,7 @@
     "de": "Dein erster Tag in der Detektei beginnt mit einem Baum.",
     "en": "Your first day at the agency begins with a tree."
    },
-   "minuten": 50
+   "minuten": 55
   },
   "schlosskeller_01": {
    "titel": {
@@ -82,7 +84,7 @@
     "de": "Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.",
     "en": "Nineteen guests, one blow, and nobody saw a thing."
    },
-   "minuten": 50
+   "minuten": 45
   },
   "schlosskeller_03": {
    "titel": {
@@ -93,7 +95,7 @@
     "de": "Zwei Geheimnisse, vier Freunde und ein Gespenst in Turnschuhen.",
     "en": "Two secrets, four friends and a ghost in trainers."
    },
-   "minuten": 50
+   "minuten": 45
   },
   "schlosskeller_04": {
    "titel": {
@@ -104,7 +106,7 @@
     "de": "Eine Vier zu viel, eine Null auf dem Zettel und ein Umschlag in der Asche.",
     "en": "One four too many, one zero on a receipt and an envelope in the ashes."
    },
-   "minuten": 50
+   "minuten": 40
   },
   "schlosskeller_05": {
    "titel": {
@@ -115,7 +117,7 @@
     "de": "Alle sind sich einig. Das ist selten ein gutes Zeichen.",
     "en": "Everyone agrees. That is rarely a good sign."
    },
-   "minuten": 50
+   "minuten": 45
   },
   "schlosskeller_06": {
    "titel": {
@@ -126,7 +128,7 @@
     "de": "Wer etwas wegnimmt und etwas hinlegt, hat ein Gewissen. Und Brot.",
     "en": "Anyone who takes something away and puts something in its place has a conscience. And some bread."
    },
-   "minuten": 50
+   "minuten": 40
   },
   "schlosskeller_07": {
    "titel": {
@@ -137,7 +139,7 @@
     "de": "Jemand wollte etwas zurückgeben und kam zwei Minuten zu spät.",
     "en": "Somebody wanted to give something back and was two minutes too late."
    },
-   "minuten": 50
+   "minuten": 30
   },
   "schlosskeller_08": {
    "titel": {
@@ -148,7 +150,7 @@
     "de": "Wer hat geschnitten, und wohin gehört der Rest?",
     "en": "Who did the cutting, and where does the rest belong?"
    },
-   "minuten": 50
+   "minuten": 40
   },
   "schlosskeller_09": {
    "titel": {
@@ -159,7 +161,7 @@
     "de": "Eine Nachricht kommt an, sieben Stunden zu spät und doch noch rechtzeitig.",
     "en": "A message arrives, seven hours too late and yet just in time."
    },
-   "minuten": 50
+   "minuten": 40
   },
   "geschichte_02": {
    "titel": {
@@ -170,7 +172,7 @@
     "de": "Eine Kundin, die nie lügt, und eine Schreibmaschine, die es besser weiß.",
     "en": "A client who never lies, and a typewriter that knows better."
    },
-   "minuten": 50
+   "minuten": 55
   },
   "gewoelbe_01": {
    "titel": {
@@ -214,7 +216,7 @@
     "de": "Neunzehn Leute haben bezahlt. Nur nicht für diesen Keller.",
     "en": "Nineteen people paid. Just not for this cellar."
    },
-   "minuten": 40
+   "minuten": 35
   },
   "gewoelbe_05": {
    "titel": {
@@ -225,7 +227,7 @@
     "de": "Alles zeigt auf Jonas. Das ist das Problem: wirklich alles.",
     "en": "Everything points to Jonas. That is the trouble: absolutely everything."
    },
-   "minuten": 36
+   "minuten": 35
   },
   "gewoelbe_06": {
    "titel": {
@@ -236,7 +238,7 @@
     "de": "Du weißt, wer es war. Jetzt musst du herausfinden, was es war.",
     "en": "You know who it was. Now you have to find out what it was."
    },
-   "minuten": 50
+   "minuten": 45
   },
   "gewoelbe_07": {
    "titel": {
@@ -258,7 +260,7 @@
     "de": "Du suchst eine Schere. Du findest einen Nagel.",
     "en": "You are looking for a pair of scissors. You find a nail."
    },
-   "minuten": 50
+   "minuten": 40
   },
   "gewoelbe_09": {
    "titel": {
@@ -269,7 +271,7 @@
     "de": "Elf Wörter, sieben Uhr, zwanzig Teller.",
     "en": "Eleven words, seven o’clock, twenty plates."
    },
-   "minuten": 55
+   "minuten": 45
   },
   "geschichte_03": {
    "titel": {
@@ -280,7 +282,7 @@
     "de": "Vale, Brandt und Lenz haben jeder eines hinterlassen. Keines davon hat ein Schlüsselloch.",
     "en": "Vale, Brandt and Lenz each left one behind. None of them has a keyhole."
    },
-   "minuten": 75
+   "minuten": 90
   },
   "ravensmoor_01": {
    "titel": {
@@ -291,7 +293,7 @@
     "de": "Oktober 1891. Du bist nur zum Essen hier. Dann bittet dich der Hausherr um einen Gefallen.",
     "en": "October 1891. You are only here for dinner. Then the master of the house asks you a favour."
    },
-   "minuten": 50
+   "minuten": 70
   },
   "ravensmoor_02": {
    "titel": {
@@ -302,7 +304,7 @@
     "de": "Ein Donnerschlag, zehn Minuten Dunkelheit, und Lord Edmund steht nicht mehr auf.",
     "en": "A clap of thunder, ten minutes of darkness, and Lord Edmund does not get up again."
    },
-   "minuten": 55
+   "minuten": 60
   },
   "ravensmoor_03": {
    "titel": {
@@ -335,7 +337,7 @@
     "de": "Mr Crane behauptet nichts. Er hält nur eine Flasche hoch. Mehr braucht es manchmal nicht.",
     "en": "Mr Crane claims nothing. He merely holds up a bottle. Sometimes that is all it takes."
    },
-   "minuten": 55
+   "minuten": 60
   },
   "ravensmoor_06": {
    "titel": {
@@ -346,7 +348,7 @@
     "de": "Zehn Minuten lang sah in diesem Haus niemand etwas. Also muss man alle fragen, was fehlte.",
     "en": "For ten minutes nobody in this house saw anything. So you have to ask everyone what was missing."
    },
-   "minuten": 65
+   "minuten": 70
   },
   "ravensmoor_07": {
    "titel": {
@@ -357,7 +359,7 @@
     "de": "Ein Nein ist noch kein Geständnis. Und in diesem Haus überlebt kein Beweisstück den Abwasch.",
     "en": "A no is not yet a confession. And in this house no piece of evidence survives the washing-up."
    },
-   "minuten": 60
+   "minuten": 55
   },
   "ravensmoor_08": {
    "titel": {
@@ -368,7 +370,7 @@
     "de": "Fünf Wörter, von Lord Edmunds eigener Hand. Alle echt. Nur der Rand stimmt nicht.",
     "en": "Five words in Lord Edmund's own hand. All of them genuine. Only the edge is wrong."
    },
-   "minuten": 60
+   "minuten": 70
   },
   "ravensmoor_09": {
    "titel": {
@@ -379,7 +381,7 @@
     "de": "Ein Brief ist ganz geblieben. Nun muss er nur noch an einer Schere vorbei.",
     "en": "One letter has stayed whole. Now it only has to get past a pair of scissors."
    },
-   "minuten": 60
+   "minuten": 65
   },
   "geschichte_04": {
    "titel": {
@@ -390,7 +392,7 @@
     "de": "Ein Schreibtisch zu wenig, ein Haken zu viel und jemand, der sehr gut zuhört.",
     "en": "One desk too few, one hook too many, and somebody who is a very good listener."
    },
-   "minuten": 75
+   "minuten": 85
   },
   "siegel_01": {
    "titel": {
@@ -401,7 +403,7 @@
     "de": "April 1927. Du hast Urlaub und siebst Sand. Dann bittet dich ein Professor, einen Eimer umzurühren.",
     "en": "April 1927. You are on holiday, sifting sand. Then a professor asks you to stir a bucket."
    },
-   "minuten": 60
+   "minuten": 75
   },
   "siegel_02": {
    "titel": {
@@ -412,7 +414,7 @@
     "de": "Der Sturm ist vorbei. Jetzt zählt man, ob noch alle da sind.",
     "en": "The storm is over. Now you count to see if everyone is still there."
    },
-   "minuten": 60
+   "minuten": 55
   },
   "siegel_03": {
    "titel": {
@@ -423,7 +425,7 @@
     "de": "Freitag, drei Uhr früh. Jemand isst mitten in der Wüste etwas Kaltes.",
     "en": "Friday, three in the morning. In the middle of the desert somebody is eating something cold."
    },
-   "minuten": 55
+   "minuten": 45
   },
   "siegel_04": {
    "titel": {
@@ -456,7 +458,7 @@
     "de": "Freitagabend. Der Himmel ist wieder gelb. Diesmal sollen alle genau das tun, was sie am Donnerstag getan haben.",
     "en": "Friday evening. The sky is yellow again. This time everyone is to do exactly what they did on Thursday."
    },
-   "minuten": 60
+   "minuten": 55
   },
   "siegel_07": {
    "titel": {
@@ -467,7 +469,7 @@
     "de": "Samstag. Auf der Wäscheleine hängt ein Kittel, auf dem nie ein Tropfen Tinte war. Und alle haben etwas nicht gesagt.",
     "en": "Saturday. On the washing line hangs a smock that never had a drop of ink on it. And everyone has left something unsaid."
    },
-   "minuten": 65
+   "minuten": 60
   },
   "siegel_08": {
    "titel": {
@@ -478,7 +480,7 @@
     "de": "Der Fall ist gelöst. Auf der Wäscheleine schaukeln acht Gesichter, und noch nie hat sie jemand umgedreht.",
     "en": "The case is solved. Eight faces are swaying on the washing line, and nobody has ever turned them round."
    },
-   "minuten": 70
+   "minuten": 65
   },
   "siegel_09": {
    "titel": {
@@ -489,7 +491,29 @@
     "de": "Ein Kamel, ein Brief und eine Besuchszeit bis elf. Auf der Bank vor dem Tor sitzt heute früh schon jemand.",
     "en": "A camel, a letter and visiting hours until eleven. Somebody is already sitting on the bench outside the gate this morning."
    },
-   "minuten": 70
+   "minuten": 50
+  },
+  "nachtexpress_01": {
+   "titel": {
+    "de": "Gesundheit",
+    "en": "Bless You"
+   },
+   "untertitel": {
+    "de": "Brandt fährt in den Urlaub. Schon wieder. Diesmal mit Schnupfen und in einem Zug, den niemand verlassen kann.",
+    "en": "Brandt is going on holiday. Again. This time with a cold, and on a train that nobody can leave."
+   },
+   "minuten": 45
+  },
+  "nachtexpress_02": {
+   "titel": {
+    "de": "Genau ein Ei",
+    "en": "Exactly One Egg"
+   },
+   "untertitel": {
+    "de": "Halb sieben, sechs Minuten, ein Löffel. Der Gast, der immer pünktlich ist, kommt nicht.",
+    "en": "Half past six, six minutes, one spoon. The guest who is always punctual does not come."
+   },
+   "minuten": 55
   },
   "abendfrieden_01": {
    "titel": {
@@ -500,7 +524,7 @@
     "de": "Du hast elf Jahre auf einen Garten gewartet. Heute bekommst du ihn. Er besteht aus Brennnesseln.",
     "en": "You have waited eleven years for a garden. Today you get it. It consists of stinging nettles."
    },
-   "minuten": 60
+   "minuten": 65
   },
   "abendfrieden_02": {
    "titel": {
@@ -511,7 +535,7 @@
     "de": "Neun Leute haben zehn Minuten lang geschwiegen. Einer von ihnen hört nicht mehr damit auf.",
     "en": "Nine people kept quiet for ten minutes. One of them isn’t going to stop."
    },
-   "minuten": 55
+   "minuten": 45
   },
   "abendfrieden_03": {
    "titel": {
@@ -522,7 +546,7 @@
     "de": "Drei Zeugen haben gelogen, und keiner hat es gern getan. Im Regen findet man manchmal, was bei Sonne keiner zeigt.",
     "en": "Three witnesses have lied, and none of them enjoyed it. In the rain you sometimes find what nobody shows you in the sun."
    },
-   "minuten": 60
+   "minuten": 45
   },
   "abendfrieden_04": {
    "titel": {
@@ -533,7 +557,7 @@
     "de": "Vier Namen stehen noch auf der Liste. Drei davon haben etwas zu verbergen, und eine gibt es sofort zu.",
     "en": "Four names are still on the list. Three of them have something to hide, and one admits it straight away."
    },
-   "minuten": 60
+   "minuten": 40
   },
   "abendfrieden_05": {
    "titel": {
@@ -544,7 +568,7 @@
     "de": "Ein Geständnis ist das Beste, was einem Detektiv passieren kann. Dieses hier passt nirgends.",
     "en": "A confession is the best thing that can happen to a detective. This one doesn’t fit anywhere."
    },
-   "minuten": 60
+   "minuten": 40
   },
   "abendfrieden_06": {
    "titel": {
@@ -555,7 +579,7 @@
     "de": "Acht Leute, acht Haken, und trotzdem ist jemand tot. Dann muss man den Menschen befragen, der die Haken gemacht hat.",
     "en": "Eight people, eight ticks, and still somebody is dead. Then you have to question the person who made the ticks."
    },
-   "minuten": 60
+   "minuten": 40
   },
   "abendfrieden_07": {
    "titel": {
@@ -566,7 +590,7 @@
     "de": "Um neun ist Wahl. Du weißt, wer es war. Jetzt musst du es nur noch verstehen.",
     "en": "The election is at nine. You know who did it. Now all you have to do is understand it."
    },
-   "minuten": 65
+   "minuten": 35
   },
   "abendfrieden_08": {
    "titel": {
@@ -577,7 +601,7 @@
     "de": "Der Fall ist seit August gelöst. Heute fragst du zum ersten Mal, wer den Zettel abgeschnitten hat.",
     "en": "The case was solved in August. Today, for the first time, you ask who cut the note."
    },
-   "minuten": 65
+   "minuten": 55
   },
   "abendfrieden_09": {
    "titel": {
@@ -588,7 +612,7 @@
     "de": "Auskunft nur auf Nachfrage. Heute fragst du nach.",
     "en": "Information on request only. Today you are requesting it."
    },
-   "minuten": 65
+   "minuten": 50
   }
  },
  "bleibende": {
@@ -1099,6 +1123,30 @@
   "si_quittung": "siegel_09",
   "si_brandt_riss": "siegel_09",
   "buch_brandt": "siegel_09",
+  "ne_schritte": "nachtexpress_01",
+  "ne_montag": "nachtexpress_01",
+  "ne_hut": "nachtexpress_01",
+  "ne_strophe": "nachtexpress_01",
+  "ne_durchschlag": "nachtexpress_01",
+  "ne_uhr": "nachtexpress_01",
+  "ne_einschreiben": "nachtexpress_01",
+  "ne_gute_nachricht": "nachtexpress_01",
+  "ne_mittel": "nachtexpress_01",
+  "ne_letztes": "nachtexpress_01",
+  "ne_schluessel": "nachtexpress_02",
+  "ne_messing": "nachtexpress_02",
+  "ne_bonds": "nachtexpress_02",
+  "ne_splitter": "nachtexpress_02",
+  "ne_liste": "nachtexpress_02",
+  "ne_wachs": "nachtexpress_02",
+  "ne_ein_schlag": "nachtexpress_02",
+  "ne_dunkel": "nachtexpress_02",
+  "ne_gast": "nachtexpress_02",
+  "ne_leuchter": "nachtexpress_02",
+  "ne_pfoten": "nachtexpress_02",
+  "ne_versprechen": "nachtexpress_02",
+  "ne_nacht": "nachtexpress_02",
+  "ne_seite": "nachtexpress_02",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",

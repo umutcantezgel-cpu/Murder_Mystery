@@ -1046,8 +1046,14 @@
    "text": [
     "Bring Fatmas Weg in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Can kam ihr an der Klappe entgegen. Da war es schon dunkel.",
+    "Erst das Licht der Kerzen, dann der Ruf, dann der Griff.",
+    "Emine, dunkel, Can, Kerzenlicht, Gurt, Kerzenständer, Schlüssel, Brot."
+   ],
+   "geloest": [
+    "Du liest es noch einmal. Es ist kein Plan darin. Nur eine Reihe von Leuten, die im Dunkeln aneinandergeraten."
+   ],
    "gibt": [
     "m_zehn"
    ],

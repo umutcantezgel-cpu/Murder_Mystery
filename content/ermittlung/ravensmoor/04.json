@@ -1674,8 +1674,12 @@
    "art": "handgriff",
    "titel": "Das Futter im Deckel",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Schieb den losen Samt beiseite."
+   ],
+   "geloest": [
+    "Ein Diplom, ein Foto, ein Zettel. So wenig wiegt ein ganzes Leben, wenn man es in einem Deckel verstecken muss."
+   ],
    "szene": {
     "titel": "Das Futter im Deckel",
     "auftrag": "Der Samt ist an einer Ecke lose. Was steckt darunter?",
@@ -1749,8 +1753,13 @@
    "text": [
     "Zwei Kinder haben sich eine Schrift ausgedacht. Jeder Buchstabe rückt um so viele Plätze weiter, wie das ältere Kind Jahre zählt."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Auf den Mützen stehen eine Sieben und eine Acht.",
+    "Das ältere Kind ist acht."
+   ],
+   "geloest": [
+    "Du drehst das Foto wieder um. Das Mädchen mit der Acht auf der Mütze hält die Tasche. Der Junge sieht sie an, als könnte sie alles."
+   ],
    "schluessel": 8,
    "klartext": "HENRY IST TOT ICH MACHE WEITER HELENA"
   },
@@ -1761,8 +1770,13 @@
    "text": [
     "Doktor Marsh hat die Namen weggelassen. Wer ist wer?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit denen an, die man am Regen, an den Rennen und an der Butter erkennt.",
+    "Lord Edmund steigt Treppen. Und wer klagt in diesem Haus nie?"
+   ],
+   "geloest": [
+    "Beim letzten bleibst du hängen. Dieselben Ohren wie der Erste. Der Erste ist Lord Edmund."
+   ],
    "links": [
     "„Herz schwach. Soll keine Treppen steigen. Steigt Treppen.“",
     "„Migräne, wenn es zu still ist.“",
@@ -1787,8 +1801,13 @@
    "text": [
     "Jemand hat die Bögen durcheinandergebracht. Ordne die Absätze nach der Zeit."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Sie hat jede Zeile mit der Uhrzeit begonnen. Sie ist sehr gründlich.",
+    "Zehn vor elf kommt vor elf."
+   ],
+   "geloest": [
+    "Vor allem ein. Ein was? Der Satz geht auf einer Seite weiter, die nicht mehr da ist."
+   ],
    "teile": [
     "Zehn vor elf. Beginn. Mr Crane sitzt am Fenster und seufzt.",
     "Elf Uhr. Vier neue Fälle von Keuchhusten im Dorf. Alle unter sechs Jahren.",
@@ -1801,8 +1820,12 @@
    "art": "handgriff",
    "titel": "Das Knopfglas",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Sieh dir an, was an den Knöpfen hängt: Faden, Erde, Politur, ein Buchstabe."
+   ],
+   "geloest": [
+    "Du schätzt, dass es über tausend sind. Siebzehn Jahre passen in ein Einmachglas."
+   ],
    "szene": {
     "titel": "Das Knopfglas",
     "auftrag": "Wer gesund wird, bezahlt Doktor Marsh mit einem Knopf. Vier davon stammen aus diesem Haus. Findest du sie?",

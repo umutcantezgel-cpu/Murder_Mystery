@@ -516,6 +516,10 @@
    "nichts": [
     {
      "wer": "clara",
+     "text": "Hören Sie, wie fein er heute ist? Wie Mehl."
+    },
+    {
+     "wer": "clara",
      "text": "Ich bin gleich so weit. Nur noch dieser Eimer."
     }
    ],
@@ -1216,6 +1220,10 @@
      "auftakt": [
       {
        "wer": "clara",
+       "text": "Ich habe sie heute Nacht heruntergerollt. Ich wollte, dass es aufhört. Bevor ich es mir anders überlege."
+      },
+      {
+       "wer": "clara",
        "text": "Die Tür stand offen. Er hat nie eine Tür hinter sich zugemacht."
       }
      ],
@@ -1262,7 +1270,13 @@
      ]
     },
     {
-     "auftakt": [],
+     "auftakt": [
+      "Sie lacht. Ganz kurz, und dann hält sie sich die Hand vor den Mund.",
+      {
+       "wer": "clara",
+       "text": "Mir fiel nichts Besseres ein. Pläne sind das Einzige, was ich kann. Ich wollte nur die Dose. Damit er es nicht vorliest."
+      }
+     ],
      "hilfe": "Sie hatte etwas dabei, als sie kam. Du weißt, wo es liegt.",
      "behauptungen": [
       {
@@ -1307,6 +1321,23 @@
     },
     {
      "auftakt": [
+      {
+       "wer": "clara",
+       "text": "Er hielt die Dose fest und strahlte mich an. „Sie werden staunen, Clara“, sagte er. „Ihr Name.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Und weiter?"
+      },
+      {
+       "wer": "clara",
+       "text": "Er holte Luft. Er holte immer Luft vor der zweiten Hälfte. Und ich dachte, ich weiß schon, wie sie geht."
+      },
+      "Es dauert lange, bis sie den Rest sagt. Du fragst nicht. Du wartest nur.",
+      {
+       "wer": "clara",
+       "text": "Einmal. Dann war es still. Ich habe auf den Rest gewartet. Ich warte immer noch."
+      },
       {
        "wer": "clara",
        "text": "Schreiben Sie es ruhig auf. Schreiben Sie es so, wie es klingt."
@@ -1364,6 +1395,18 @@
    "falsch": [
     {
      "wer": "clara",
+     "text": "Das weiß ich selbst nicht. Fragen Sie mich etwas, das ich weiß."
+    },
+    {
+     "wer": "clara",
+     "text": "Nein. Das ist ein anderes Blatt."
+    },
+    {
+     "wer": "clara",
+     "text": "Das haben Sie falsch abgezeichnet."
+    },
+    {
+     "wer": "clara",
      "text": "Das glaube ich mir selbst nicht mehr."
     }
    ],
@@ -1389,8 +1432,12 @@
    "art": "handgriff",
    "titel": "Zwei Tage hochgekrempelt",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Die Lampe zeigt das Rote. Für die zwei kleinen Dinge brauchst du die Lupe."
+   ],
+   "geloest": [
+    "Zwei Tage lang waren diese Ärmel oben. Nicht wegen der Hitze. Und heute Nacht hat Clara sie heruntergerollt, glatt gestrichen und vor ein Zelt gelegt."
+   ],
    "szene": {
     "titel": "Zwei Tage hochgekrempelt",
     "auftrag": "Was steckt in den Falten? Nimm Lampe und Lupe.",
@@ -1458,8 +1505,13 @@
    "text": [
     "Fünf Pläne sind herausgerutscht. Welcher gehört in welche Röhre?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Aus dem Südschacht sind im Februar alle zwölf lebend herausgekommen.",
+    "Die Wächter stehen vor der Steintür. Die Zeichen mit den Büscheln sind Zwiebeln."
+   ],
+   "geloest": [
+    "Übrig bleibt eine Röhre ohne Plan. Auf dem Schild steht: „Nordflügel“. Dieses Grab hat eine Vorkammer und eine Kammer. Es hat nicht einmal einen Flur."
+   ],
    "links": [
     "Südschacht",
     "Vorkammer",
@@ -1539,8 +1591,12 @@
    "art": "handgriff",
    "titel": "Der Platz für die Katze",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Lappen lässt sich wegschieben. Die Krümel siehst du nur mit der Lampe."
+   ],
+   "geloest": [
+    "Niemand poliert eine Waffe und legt sie dann in ein Porträt. So versteckt man nichts. So deckt man etwas zu."
+   ],
    "szene": {
     "titel": "Der Platz für die Katze",
     "auftrag": "Schieb die Blätter weg und sieh nach, was darunter liegt.",
@@ -1606,7 +1662,9 @@
     "Sie haben die Köpfe zusammengesteckt. Geh näher heran."
    ],
    "hilfen": [],
-   "geloest": [],
+   "geloest": [
+    "Auf der Tafel stehen neun Tassen für sieben Leute. Adelheid hat sich nicht verzählt."
+   ],
    "gang": {
     "art": "belauschen",
     "ort": "an_der_langen_tafel",
@@ -1686,8 +1744,13 @@
    "text": [
     "Was geschah zuerst, was zuletzt?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Der Hammer lag nach dem Sturm schon nicht mehr auf dem Kissen.",
+    "Yusuf hörte erst das Klingeln und danach den Pinsel."
+   ],
+   "geloest": [
+    "Sechs Zeilen. So kurz ist ein Unglück, wenn man es ordentlich aufschreibt."
+   ],
    "teile": [
     "Clara nimmt den Hammer vom Samtkissen.",
     "Sie stellt die Musik an und geht am Seil hinaus.",
