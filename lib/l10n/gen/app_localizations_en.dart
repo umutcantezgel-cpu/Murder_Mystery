@@ -6595,4 +6595,7 @@ class LEn extends L {
   String handgriff_stand(int n, int m) {
     return '$n of $m';
   }
+
+  @override
+  String get ermittlung_luecke => 'Gap';
 }

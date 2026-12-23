@@ -6621,4 +6621,7 @@ class LDe extends L {
   String handgriff_stand(int n, int m) {
     return '$n von $m';
   }
+
+  @override
+  String get ermittlung_luecke => 'Lücke';
 }

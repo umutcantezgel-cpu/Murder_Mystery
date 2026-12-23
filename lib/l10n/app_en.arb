@@ -1846,5 +1846,6 @@
   "handgriff_tat_nichthier": "{zeit}: {name} was not here at all.",
   "handgriff_tat_stimmt": "That is how it was",
   "handgriff_tipp_figur": "{name} belongs here at this time.",
-  "handgriff_tipp_weg": "{name} was not here at this time."
+  "handgriff_tipp_weg": "{name} was not here at this time.",
+  "ermittlung_luecke": "Gap"
 }

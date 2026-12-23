@@ -5861,5 +5861,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "ermittlung_luecke": "Lücke"
 }

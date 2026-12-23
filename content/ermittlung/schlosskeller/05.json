@@ -1,0 +1,1632 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_05",
+ "akte": "schlosskeller",
+ "nr": 5,
+ "titel": "Der Falsche",
+ "untertitel": "Alle sind sich einig. Das ist selten ein gutes Zeichen.",
+ "minuten": 50,
+ "start": "saalmitte",
+ "zeit": "nacht",
+ "braucht": [
+  "f_tatort",
+  "f_streit_olli",
+  "f_wojtek_wahr",
+  "f_olli_satz",
+  "f_ablauf",
+  "f_weich"
+ ],
+ "nimmt": [
+  "f_wachsdose",
+  "f_handschuh",
+  "f_wachs",
+  "f_samt",
+  "f_foto",
+  "f_splitter",
+  "f_radio_dame",
+  "f_guertel"
+ ],
+ "ende": [
+  "ereignis:brot"
+ ],
+ "vorspann": [
+  "Drei Uhr nachts. Der Handschuh liegt auf der Theke, auf einem sauberen Teller. Jemand hat eine Serviette darunter gefaltet. Es sieht aus, als könnte man ihn bestellen.",
+  "Pawel hat Stühle in einen Halbkreis gestellt. Er nennt es eine Aussprache. Es sieht aus wie ein Gericht.",
+  "In der Mitte steht Olli. Er hat gefragt, ob er sich setzen darf, und niemand hat geantwortet. Also steht er."
+ ],
+ "abspann": [
+  "Es ist schwer, sich bei jemandem zu entschuldigen, der sofort sagt, dass es nichts macht. Neunzehn Leute versuchen es trotzdem.",
+  "Aber dafür ist jetzt keine Zeit. In der Vitrine der Stiftung liegt ein Brot. Und irgendwo in diesem Keller liegt etwas, das dort liegen sollte."
+ ],
+ "personen": {
+  "olli": [
+   14.5,
+   13.5
+  ],
+  "hakan": "vor_theke",
+  "baran": [
+   13.5,
+   11.5
+  ],
+  "tugba": [
+   15.5,
+   11.5
+  ],
+  "murat": "theke_ostende",
+  "leyla": [
+   16.5,
+   12.5
+  ],
+  "dilara": "am_rechten_buffet",
+  "kaan": [
+   16.5,
+   14.5
+  ],
+  "schneider": "hinter_theke_west",
+  "serkan": [
+   11.5,
+   10.5
+  ],
+  "enes": "hinter_theke_mitte",
+  "fatma": [
+   13.5,
+   14.5
+  ],
+  "emine": [
+   13.5,
+   15.5
+  ],
+  "ahmet": "vor_theke_west",
+  "aylin": [
+   16.5,
+   15.5
+  ],
+  "johanna": [
+   16.5,
+   11.5
+  ],
+  "can": "unter_notausgang",
+  "zeynep": [
+   15.5,
+   17.5
+  ],
+  "selin": [
+   15.5,
+   15.5
+  ],
+  "tim": "hinter_theke_ost",
+  "meryem": "am_kamin"
+ },
+ "fakten": [
+  {
+   "id": "f_handschuh_rechts",
+   "titel": "Der rechte Arbeitshandschuh",
+   "text": "Er fiel aus Ollis Weste. An den Fingerkuppen klebt Wachs. Alle haben Wachs gesagt. Niemand hat gesagt, welche Farbe es hat.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_wachsprobe",
+   "titel": "Wachs ist nicht gleich Wachs",
+   "text": "Das Wachs am Handschuh ist braun, weich und riecht nach Terpentin. Das Wachs am Tatort ist rot, hart und riecht nach Honig. Der Handschuh war an der Tür, nicht am Kerzenständer.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_eiskuebel",
+   "titel": "Eine Lücke im Eiskübel",
+   "text": "Die Zange liegt daneben auf dem Boden. Jemand hat mit der bloßen Hand hineingegriffen. Mit einer sehr großen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_pfuetze",
+   "titel": "Zwei Abdrücke in einer Pfütze",
+   "text": "Hinter dem rechten Buffettisch ist Eis geschmolzen. Im nassen Staub haben zwei Leute gekniet, dicht nebeneinander. Ein großes Knie und ein kleines mit einem Muster aus Cord.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_marek_eis",
+   "titel": "Olli am Eiskübel",
+   "text": "Marek hat Olli drei Minuten vor zwölf am Eiskübel gesehen. Herr Schneider raunzte ihn dort an: „Zweitausend, bis zwölf.“ Olli hat nichts gesagt. Er hat nur Eis genommen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_kein_kaminsaal",
+   "titel": "Olli war nicht im Kaminsaal",
+   "text": "Hana kniete die ganze Zeit am Kamin. Auf der Bank an der Südwand saß niemand. Olli hat dir um eins etwas Falsches gesagt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_azra",
+   "titel": "Eine Hand im Dunkeln",
+   "text": "Beim Knall kroch Olli vom Eiskübel zu Azra hinter das rechte Buffet. Sie hatte Angst und nahm seine Hand. Als es schepperte, hielt sie sie noch immer. Sie war eiskalt und tropfte.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_olli_weg",
+   "titel": "Ollis acht Minuten",
+   "text": "Bogentür, Eiskübel, rechtes Buffet, Kaminsaal. Olli war nie auf der linken Seite der Theke. Dort aber beginnt die Wachsspur.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_olli_wahr",
+   "titel": "Warum Olli gelogen hat",
+   "text": "Hätte er vom Eis erzählt, hätten alle nach Wojteks Finger gefragt. Dann nach der Tür. Dann nach den zwei Zentimetern. Also hat er lieber gar kein Alibi gehabt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_olli_frei",
+   "titel": "Olli hat nicht zugeschlagen",
+   "text": "Beim Scheppern hielt Azra seine Hand, und das Wachs an seinem Handschuh ist Möbelwachs. Er hat den Streit, den Handschuh und die Lüge. Aber er hat es nicht getan.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_gurt",
+   "titel": "Ein gewebter Gurt",
+   "text": "Mit verbundenen Augen erkannte Herr Schneider, was er in der Hand gehabt hatte: einen breiten, gewebten Gurt. Wie von einer Umhängetasche. Er hat daran gezogen, und jemand hat zurückgezogen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_gaestebuch",
+   "titel": "Das Gästebuch der Stiftung",
+   "text": "Der letzte Eintrag ist von voriger Woche. Schwarze Tinte, sehr gerade Schrift. Ein Datum, ein Satz, zwei Buchstaben.",
+   "art": "schrift",
+   "bleibt": true,
+   "amRand": true,
+   "zeilen": [
+    "Ein Haus mit Profil. Und sein Verwalter erst recht.",
+    "M. E."
+   ]
+  },
+  {
+   "id": "f_fatma_olli",
+   "titel": "„Er war es nicht“",
+   "text": "Fatma war die Einzige, die für Olli aufgestanden ist, bevor es Beweise gab. Emine hat sie am Ärmel wieder auf den Stuhl gezogen.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_brot",
+   "titel": "Ein Kastenbrot unter Samt",
+   "text": "In der Vitrine liegt keine Schatulle. Unter dem blauen Tuch lag ein Brot, genau so groß wie die Schatulle. Jemand hat es dort zugedeckt, damit niemand etwas vermisst.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "teller",
+   "ort": [
+    14.5,
+    10.5
+   ],
+   "titel": "Der Handschuh auf dem Teller",
+   "text": [
+    "Größe elf, innen ein O. Alle machen einen Bogen darum. Damir hat vorsichtshalber eine Glasglocke darübergestellt, die für Käse."
+   ],
+   "gibt": [
+    "f_handschuh_rechts"
+   ],
+   "handgriffe": [
+    {
+     "id": "schnuppern",
+     "text": "Die Glasglocke anheben und riechen",
+     "zeilen": [
+      "Es riecht nach Möbelhaus. Und ein wenig nach Käse, aber das ist die Glocke."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wachstisch",
+   "ort": "an_anrichte",
+   "titel": "Zwei Wachse nebeneinander",
+   "text": [
+    "Du legst eine rote Scherbe vom Kerzenständer neben die Fingerkuppe des Handschuhs. Azra gibt dir ungefragt eine Lupe. Natürlich hat sie eine Lupe."
+   ],
+   "wenn": [
+    "f_handschuh_rechts"
+   ],
+   "handgriffe": [
+    {
+     "id": "vergleichen5",
+     "text": "Die beiden Wachse vergleichen",
+     "zeilen": [
+      "Du drehst dich zum Halbkreis um. „Hat eigentlich jemand hingesehen?“, fragst du. Es hat niemand hingesehen."
+     ],
+     "raetsel": "r_wachs"
+    }
+   ]
+  },
+  {
+   "id": "eis",
+   "ort": [
+    17.5,
+    11.5
+   ],
+   "titel": "Der Eiskübel",
+   "text": [
+    "Blech, beschlagen, halb leer. In der Mitte ist ein Krater. Die Zange liegt unter dem Tisch."
+   ],
+   "gibt": [
+    "f_eiskuebel"
+   ],
+   "handgriffe": [
+    {
+     "id": "hand",
+     "text": "Deine Hand in den Krater halten",
+     "zeilen": [
+      "Sie passt zweimal hinein. Danach fühlst du deine Finger eine Weile nicht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hinter_buffet",
+   "ort": "hinter_rechtem_buffet",
+   "titel": "Hinter dem rechten Buffettisch",
+   "text": [
+    "Zwischen Tischtuch und Wand ist gerade genug Platz für zwei Leute, die sich gut verstehen. Der Boden ist nass."
+   ],
+   "gibt": [
+    "f_pfuetze"
+   ],
+   "handgriffe": [
+    {
+     "id": "knie",
+     "text": "Die Abdrücke messen",
+     "zeilen": [
+      "Das große Knie ist so breit wie dein Notizbuch. Das kleine hat Rillen. Wer trägt heute Abend Cord?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gaestebuch",
+   "ort": [
+    15.5,
+    18.5
+   ],
+   "titel": "Das Gästebuch neben der Innentür",
+   "text": [
+    "Ein dickes Buch auf einem Pult. Die meisten Einträge lauten: „Sehr kalt, aber schön.“ Der letzte ist anders."
+   ],
+   "gibt": [
+    "f_gaestebuch"
+   ],
+   "handgriffe": [
+    {
+     "id": "blaettern5",
+     "text": "Zurückblättern",
+     "zeilen": [
+      "Schulklassen, ein Kegelverein, ein Kind, das einen Drachen gemalt hat. Und jeden Dezember derselbe Satz in brummiger Schrift: „Alles heil. Schneider.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "ort": [
+    12.5,
+    8.5
+   ],
+   "titel": "Fünf Dinge auf einem Geschirrtuch",
+   "text": [
+    "Du hast sie im ganzen Keller zusammengesucht: eine Kapuzenkordel, einen Ledergürtel, ein Schürzenband, ein Stück Wimpelkette und den Tragegurt von Joannas Kamera."
+   ],
+   "wenn": [
+    "thema:schneider_faust"
+   ],
+   "handgriffe": [
+    {
+     "id": "augenbinde",
+     "text": "Herrn Schneider die Augen verbinden",
+     "zeilen": [
+      "Jetzt ist er die blinde Kuh. Er sitzt sehr aufrecht. „Wenn das jemand fotografiert“, sagt er, „bleibt das Tor bis Montag zu.“"
+     ],
+     "gibt": [
+      "f_gurt"
+     ],
+     "raetsel": "r_probe"
+    }
+   ]
+  },
+  {
+   "id": "bank_sued",
+   "ort": "west_bank_sued",
+   "titel": "Die Bank an der Südwand",
+   "text": [
+    "Hier will Olli gesessen haben, als das Licht ausging. Auf dem Stein liegt eine Schicht Ruß vom Kamin, fein wie Puderzucker. Um Mitternacht war sie schon da."
+   ],
+   "handgriffe": [
+    {
+     "id": "russ",
+     "text": "Den Ruß genau ansehen",
+     "zeilen": [
+      "Eine einzige breite Sitzspur, und die ist frisch. Darunter ist alles gleichmäßig schwarz. Wer hier gesessen hat, kam erst nach Mitternacht."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zeitzettel",
+   "ort": "ost_tafel_kopf",
+   "titel": "Ein leeres Blatt im Ostsaal",
+   "text": [
+    "Hier ist es ruhig. Du schreibst vier Uhrzeiten untereinander und daneben, wer Olli wo gesehen hat."
+   ],
+   "wenn": [
+    "f_marek_eis",
+    "f_kein_kaminsaal",
+    "f_azra"
+   ],
+   "handgriffe": [
+    {
+     "id": "schreiben",
+     "text": "Ollis Weg aufschreiben",
+     "zeilen": [
+      "Rechts, rechts, immer rechts. Die Wachsspur ist links."
+     ],
+     "raetsel": "r_weg"
+    }
+   ]
+  },
+  {
+   "id": "kerzen5",
+   "ort": "vor_vorratstuer",
+   "titel": "Die Tür zum Vorratsraum",
+   "text": [
+    "Baran hat einen Stuhl davorgestellt. Jemand hat ein Schild gemalt: „Olli“. Darunter hat jemand anderes ein trauriges Gesicht gezeichnet."
+   ],
+   "handgriffe": [
+    {
+     "id": "stuhl",
+     "text": "Den Stuhl wegräumen",
+     "zeilen": [
+      "Du stellst ihn zurück in den Halbkreis. Das Schild steckst du ein. Es muss ja nicht jeder sehen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine5",
+   "ort": "an_der_vitrine",
+   "titel": "Die Schauvitrine",
+   "text": [
+    "Blauer Samt, sauber gefaltet. Du hast gerade andere Sorgen. Aber irgendwo riecht es ganz schwach nach Bäckerei."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "buffet5",
+   "ort": "am_linken_buffet",
+   "titel": "Der linke Buffettisch",
+   "text": [
+    "Lejla zählt die Brote für das Frühstück. Sie zählt noch einmal. „Elf“, sagt sie. „Ich hatte zwölf.“ Dann zuckt sie mit den Schultern. „Damir“, sagt sie."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "uhr5",
+   "ort": "im_windfang",
+   "titel": "Der Windfang",
+   "text": [
+    "Der Wind hat sich gelegt. Durch das Schlüsselloch fällt ein Streifen Mondlicht, genau auf Serkans Liste. Bei Olli steht: hinten sitzen, wegen der Federung."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "olli",
+   "gruss": [
+    {
+     "wer": "olli",
+     "text": "Ich versteh das schon. Ich würde mich auch verdächtigen. Ich bin groß, ich war wütend, und ich hab Wachs in der Tasche."
+    }
+   ],
+   "themen": [
+    {
+     "id": "olli_wehren",
+     "frage": "Warum wehrst du dich nicht?",
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Wenn ich laut werde, haben alle Angst. Also werd ich nicht laut."
+      }
+     ]
+    },
+    {
+     "id": "olli_setzen",
+     "frage": "Setz dich doch.",
+     "zeilen": [
+      "Du schiebst ihm deinen Stuhl hin. Er setzt sich, ganz vorsichtig, und der Stuhl hält.",
+      {
+       "wer": "olli",
+       "text": "Danke. Das ist nett. Meine Knie waren schon ein bisschen aufgeregt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_handschuh_rechts"
+     ],
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Das ist Wachs, ja. Von der Tür. Das hab ich denen gesagt. Aber wenn man einmal Tatwaffe gesagt hat, hört keiner mehr Tür."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Weiß nicht. Ist nicht meins."
+    }
+   ]
+  },
+  {
+   "person": "hakan",
+   "gruss": [
+    {
+     "wer": "hakan",
+     "text": "Dies ist kein Gericht. Dies ist ein moderiertes Gespräch. Der Angeklagte, ich meine Olli, darf gleich etwas sagen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hakan_gericht",
+     "frage": "Der Halbkreis war deine Idee?",
+     "zeilen": [
+      {
+       "wer": "hakan",
+       "text": "Ein Kreis hat keine Seiten. Aber für einen ganzen Kreis hatten wir zu wenig Stühle. Und jetzt gibt es plötzlich vorn."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_wachsprobe"
+     ],
+     "zeilen": [
+      {
+       "wer": "hakan",
+       "text": "Braun. Oh. Dann haben wir gerade einen Freund angeklagt, weil keiner hingesehen hat. Das muss ins Protokoll."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hakan",
+     "text": "Das nehme ich als Beitrag auf."
+    }
+   ]
+  },
+  {
+   "person": "baran",
+   "gruss": [
+    {
+     "wer": "baran",
+     "text": "Ich will gar nicht, dass er es war. Aber ich hab den Handschuh gefunden. Und jetzt schauen alle mich an, als ob ich weiß, wie es weitergeht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "baran_angst",
+     "frage": "Wovor hast du Angst?",
+     "zeilen": [
+      {
+       "wer": "baran",
+       "text": "Dass es einer von uns war, den ich nett finde. Olli finde ich auch nett. Es ist alles furchtbar."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_wachsprobe"
+     ],
+     "zeilen": [
+      {
+       "wer": "baran",
+       "text": "Es ist braun. Ich hab gesagt, da ist Wachs. Ich hab nicht gesagt, dass es braun ist. Warum hab ich das nicht gesagt?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "baran",
+     "text": "Mir ist nicht nach Musik."
+    }
+   ]
+  },
+  {
+   "person": "murat",
+   "gruss": [
+    {
+     "wer": "murat",
+     "text": "Er hat mir beim Tragen geholfen. Alle Kisten. Und dann stellt man so einen in die Mitte. Aber ich habe ihn gesehen. Ich muss es ja sagen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "murat_gesehen",
+     "frage": "Was hast du gesehen?",
+     "zeilen": [
+      {
+       "wer": "murat",
+       "text": "Drei Minuten vor zwölf. Er steht am Eiskübel. Schneider kommt vorbei und sagt: Zweitausend, bis zwölf. Und Olli nimmt Eis. Mit der bloßen Hand. Er hat so fest zugedrückt, dass es geknackt hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Mir hat er gesagt, er sei im Kaminsaal gewesen."
+      },
+      {
+       "wer": "murat",
+       "text": "Ja. Das ist ja das Schlimme."
+      }
+     ],
+     "gibt": [
+      "f_marek_eis"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "murat",
+     "text": "Ich koche nur. Ich richte nicht."
+    }
+   ]
+  },
+  {
+   "person": "meryem",
+   "gruss": [
+    {
+     "wer": "meryem",
+     "text": "Ich mag da drüben nicht sitzen. Es ist mir zu leise."
+    }
+   ],
+   "themen": [
+    {
+     "id": "meryem_bank",
+     "frage": "Saß Olli hier auf der Bank, als es dunkel wurde?",
+     "zeilen": [
+      "Sie stochert in der kalten Asche.",
+      {
+       "wer": "meryem",
+       "text": "Nein. Ich war die ganze Zeit hier. Zeynep, Wojtek, Sibel, ich. Wenn Olli sich hinsetzt, hört man das. Die Bank sagt dann etwas."
+      }
+     ],
+     "gibt": [
+      "f_kein_kaminsaal"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "meryem",
+     "text": "Davon verstehe ich nichts. Hat es Rinde?"
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Muss das wirklich so aussehen? Ein Halbkreis? Das hatten wir in der Kunstgeschichte. Es geht nie gut aus für den in der Mitte."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dilara_cord",
+     "frage": "Du trägst eine Cordhose.",
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "Neunzehnhundertvierundsiebzig, beinahe ungetragen. Warum?"
+      },
+      "Sie sieht dein Notizbuch an. Dann sieht sie zu Olli."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_handschuh_rechts"
+     ],
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "Das ist nie im Leben Kerzenwachs. Aber mich fragt ja keiner. Ich bin nur die mit dem Flohmarkt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Dazu müsste ich die Unterseite sehen."
+    }
+   ]
+  },
+  {
+   "person": "kaan",
+   "gruss": [
+    {
+     "wer": "kaan",
+     "text": "Das ist meine Schuld. Alles. Das Wachs ist meins, die Tür ist meine, das Eis war für mich. Er steht da vorn statt mir."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kaan_sagen",
+     "frage": "Dann sag es ihnen.",
+     "zeilen": [
+      {
+       "wer": "kaan",
+       "text": "Hab ich! Drei Mal! Baran sagt, natürlich hältst du zu ihm, ihr seid ja Freunde. Seit wann zählt das gegen einen?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_wachsprobe"
+     ],
+     "zeilen": [
+      {
+       "wer": "kaan",
+       "text": "Eiche dunkel. Danke. Danke! Das ist das schönste Braun, das ich je gesehen habe."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "kaan",
+     "text": "Ich kann gerade nicht rechnen."
+    }
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    {
+     "wer": "schneider",
+     "text": "Was ist das da für ein Theater?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_olli5",
+     "frage": "Sie halten Olli für den Täter.",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Den? Der hat sich bei der Tür entschuldigt! Nicht bei mir. Bei der Tür!"
+      }
+     ]
+    },
+    {
+     "id": "schneider_faust",
+     "frage": "Sie sagten, Sie hatten etwas in der Hand. Etwas, das man nicht loslässt.",
+     "zeilen": [
+      "Er öffnet und schließt die Faust. Es ist eine Bewegung, die mehr weiß als er.",
+      {
+       "wer": "schneider",
+       "text": "Es war kein Ärmel. Und auch keine Kapuze. Wenn ich es noch einmal in die Hand bekäme, wüsste ich es sofort."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann machen wir das. Ich suche Ihnen etwas zusammen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gurt"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Eine Tasche also. Ich halte doch keine Leute an der Tasche fest. Das macht man nicht. Warum habe ich das gemacht?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_gaestebuch"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Das war die Dame vom Radio. Schöne Schrift. Sie hat mich von der Seite angesehen, die ganze Zeit. Und mit der Schere hat sie gespielt, die auf meinem Tisch lag."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Davon wird mir schon wieder schwindlig."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Wenn die den Großen einsperren, geh ich mit rein. Nur dass das klar ist."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Keine Diagnose möglich."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Sie sitzt nicht. Sie steht hinter ihrem Stuhl und hält die Lehne fest. Ihre Knöchel sind weiß.",
+    {
+     "wer": "fatma",
+     "text": "Er war es nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_woher",
+     "frage": "Woher weißt du das?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Weil er Olli ist."
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist kein Beweis."
+      },
+      {
+       "wer": "fatma",
+       "text": "Dann find einen! Bitte! Du kannst das doch! Er darf da nicht so stehen!"
+      },
+      "Es ist das Lauteste, was sie heute gesagt hat. Emine zieht sie am Ärmel, bis sie sitzt."
+     ],
+     "gibt": [
+      "f_fatma_olli"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_wachsprobe"
+     ],
+     "zeilen": [
+      "Sie schließt die Augen. Dann weint sie, ganz leise, vor Erleichterung oder aus einem anderen Grund."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Hilf ihm. Dann rede ich mit dir."
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "gruss": [
+    {
+     "wer": "emine",
+     "text": "In meiner Klasse gibt es eine Regel. Wer etwas weiß und schweigt, bekommt keine Strafe. Aber er bekommt Bauchweh."
+    },
+    {
+     "wer": "ich",
+     "text": "Und, wie geht es deinem Bauch?"
+    },
+    {
+     "wer": "emine",
+     "text": "Danke der Nachfrage."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Bitte erst melden, dann fragen."
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "Ich habe ihm Tee gebracht. Der Baran hat geguckt, als hätte ich ihm eine Feile gebracht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Dafür bin ich zu müde. Und wenn ich müde bin, backe ich."
+    }
+   ]
+  },
+  {
+   "person": "ahmet",
+   "gruss": [
+    {
+     "wer": "ahmet",
+     "text": "Vor einer Stunde wäre ich das da vorn gewesen. Ich glaube, ich setze mich neben ihn."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Ich sage nichts mehr ohne Aylin."
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "gruss": [
+    {
+     "wer": "aylin",
+     "text": "Motiv, Mittel, Gelegenheit. Formal ist alles vorhanden. Es gefällt mir trotzdem nicht. Die Summe stimmt, aber die Posten nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aylin",
+     "text": "Das ist kein Beleg. Das ist eine Meinung."
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Ich fotografiere das hier nicht. Manche Bilder will später keiner haben."
+    }
+   ],
+   "themen": [
+    {
+     "id": "johanna_gurt5",
+     "frage": "Leihst du mir kurz deinen Kameragurt?",
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Nur den Gurt. Die Kamera bleibt bei mir. Die schläft schlecht woanders."
+      }
+     ],
+     "wenn": [
+      "thema:schneider_faust"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Ich sehe es. Aber ich sehe es nicht."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Alter, das mit Olli geht gar nicht. Der hat mir mal das Auto angeschoben. Es war gar nicht kaputt, ich hatte nur keine Lust zu lenken."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Ich denke nach. Ja, ich kann das. Es dauert nur."
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Elf gegen einen. So etwas pfeife ich ab."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Kein Foul. Weiter."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Er hat seinen Tee nicht getrunken. Olli trinkt immer seinen Tee. Das ist das Schlimmste, was ich heute gesehen habe, und ich habe heute viel gesehen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Da hilft auch kein Zucker."
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Können wir nicht einfach abstimmen, dass es keiner war?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Kein Netz, kein Plan."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Ich hatte vor allem Angst heute. Aber nie vor Olli."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Das ist harmlos, oder? Sag, dass es harmlos ist."
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Auf keinem meiner Pläne stand je ein Punkt, bei dem einer allein in der Mitte steht. Drei Punkte: falsch, falsch, falsch."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Kommt auf die Liste."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_azra",
+   "person": "dilara",
+   "titel": "Azra und die nasse Stelle",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "dilara",
+       "text": "Endlich ein richtiges Verhör. Ich habe bestimmt dreißig alte Kriminalromane. Fang ruhig streng an."
+      }
+     ],
+     "hilfe": "Sie sagt, sie sei allein gewesen. Der nasse Boden erzählt etwas anderes.",
+     "behauptungen": [
+      {
+       "text": "Als es dunkel wurde, war ich am rechten Buffet.",
+       "mehr": [
+        {
+         "wer": "dilara",
+         "text": "Ich wollte mir die Zuckerzange ansehen. Jugendstil. Da war das Licht weg, und ich hatte die Zange in der Hand."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe mich dahinter gehockt. Ganz allein.",
+       "mehr": [
+        {
+         "wer": "dilara",
+         "text": "Allein. Ich und die Zange. Wir haben uns gegenseitig beruhigt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Da sind zwei Knie im Staub. Ein kleines aus Cord und ein sehr großes. Und dazwischen ist Eis geschmolzen."
+        },
+        {
+         "wer": "dilara",
+         "text": "Ich hätte wischen sollen."
+        }
+       ],
+       "bricht": [
+        "f_pfuetze"
+       ]
+      },
+      {
+       "text": "Ich hatte Angst, ja. Man darf im Dunkeln Angst haben.",
+       "mehr": [
+        {
+         "wer": "dilara",
+         "text": "In meinen Büchern passiert immer etwas, wenn das Licht ausgeht. Und dann ist es wirklich passiert."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "dilara",
+       "text": "Gut, da war jemand. Ich habe versprochen, nichts zu sagen. Ich halte meine Versprechen. Es ist eine altmodische Macke."
+      }
+     ],
+     "hilfe": "Sie schützt ihn, weil er sie darum gebeten hat. Aber gerade steht er allein in der Mitte. Zeig ihr, was Marek gesehen hat.",
+     "behauptungen": [
+      {
+       "text": "Ich weiß nicht, wem es hilft, wenn ich rede.",
+       "mehr": [
+        {
+         "wer": "dilara",
+         "text": "Vielleicht schadet es jemandem. Er hat gesagt, es schadet jemandem."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Olli hat damit nichts zu tun.",
+       "mehr": [
+        {
+         "wer": "dilara",
+         "text": "Welcher Olli? Ach, der Olli. Nein, ich dachte an einen anderen großen Mann mit kalten Händen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Marek sah ihn am Eiskübel, drei Schritte von dir. Azra, er steht da vorn, weil ihm keiner glaubt. Du könntest das ändern."
+        },
+        {
+         "wer": "dilara",
+         "text": "Er hat mich gebeten, das Eis nicht zu erwähnen. Wegen Wojtek. Aber er hat nicht gesagt, dass er dafür in der Mitte stehen will."
+        }
+       ],
+       "bricht": [
+        "f_marek_eis",
+        "f_olli_satz"
+       ]
+      },
+      {
+       "text": "Er kam angekrochen und hat geflüstert: Nicht erschrecken, ich bin es nur.",
+       "mehr": [
+        {
+         "wer": "dilara",
+         "text": "Ich habe seine Hand genommen. Sie war eiskalt, sie hat getropft. Dann rief Schneider, dann schepperte es. Ich hatte die Hand noch. Ich hatte sie, bis das Licht kam."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_pfuetze",
+    "f_marek_eis"
+   ],
+   "gibt": [
+    "f_azra"
+   ],
+   "falsch": [
+    {
+     "wer": "dilara",
+     "text": "Interessantes Stück. Aber falsch zugeordnet."
+    },
+    {
+     "wer": "dilara",
+     "text": "Nein. In meinen Büchern würde der Kommissar jetzt noch einmal nachdenken."
+    }
+   ],
+   "abbruch": [
+    "Azra erzählt dir den Schluss von drei Kriminalromanen. In keinem kommt eine Zuckerzange vor. Ihr fangt noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "dilara",
+     "text": "Er hat mir einen Witz erzählt, im Dunkeln. Damit ich keine Angst habe. Der Witz war sehr schlecht. Ich sage dir das nur, damit du weißt, was für einer er ist."
+    }
+   ]
+  },
+  {
+   "id": "v_olli",
+   "person": "olli",
+   "titel": "Olli in der Mitte",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "olli",
+       "text": "Vor allen? Okay. Dann sag ich es einmal richtig laut. Nein, doch nicht so laut."
+      }
+     ],
+     "hilfe": "Er sagt, er sei im Kaminsaal gewesen. Hana und Marek wissen es besser.",
+     "behauptungen": [
+      {
+       "text": "Als das Licht ausging, saß ich im Kaminsaal auf der Bank.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Auf der Bank. Ich sitze gern auf Bänken. Die haben keine Lehnen, die abbrechen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Du standest am Eiskübel. Marek hat dich gesehen. Und auf der Bank lag unberührter Ruß."
+        },
+        {
+         "wer": "olli",
+         "text": "Ja. Stimmt. Ich kann nicht lügen. Ich werde dabei noch größer."
+        }
+       ],
+       "bricht": [
+        "f_kein_kaminsaal",
+        "f_marek_eis"
+       ]
+      },
+      {
+       "text": "Ich war wütend auf ihn. Das stimmt.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Zweitausend Euro, und bis zwölf. Ich hab Eis genommen, damit ich nicht antworte."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe ihn nicht geschlagen.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Ich hab noch nie jemanden geschlagen. Ich hab Angst davor, wie fest ich bin."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "baran",
+       "text": "Und das Wachs? Erklär uns das Wachs!"
+      }
+     ],
+     "hilfe": "Alle reden vom Wachs. Zeig ihnen die Farbe.",
+     "behauptungen": [
+      {
+       "text": "Das Wachs kann ich nicht erklären.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Also, ich könnte. Aber dann wird jemand anderes rot. Und der hat genug."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Dann erkläre ich es. Das ist Möbelwachs, Eiche dunkel. Es war nie am Kerzenständer. Wer Augen hat, sieht es."
+        },
+        {
+         "wer": "olli",
+         "text": "Du hättest das nicht so sagen müssen. Aber es war gut."
+        }
+       ],
+       "bricht": [
+        "f_wachsprobe"
+       ]
+      },
+      {
+       "text": "Den Handschuh hatte ich seit dem Abend in der Weste.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Den anderen hab ich verloren. Einer allein nützt nichts. Aber man wirft ja keinen weg, der noch gut ist."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich nehme es niemandem übel.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Alle haben Angst. Wenn man Angst hat, sucht man sich den Größten aus. Dann passt sie irgendwo rein."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "olli",
+       "text": "Also, ich war am Eis. Dann war es dunkel. Und mehr kann ich nicht beweisen."
+      }
+     ],
+     "hilfe": "Er glaubt, er stünde allein da. Jemand hat im Dunkeln seine Hand gehalten.",
+     "behauptungen": [
+      {
+       "text": "Für mich kann keiner sprechen.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Ist nicht schlimm. Ich bin das gewohnt. Meistens sprech ich ja auch nicht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Doch. Azra hat deine Hand gehalten, vom Knall bis zum Licht."
+        },
+        {
+         "wer": "dilara",
+         "text": "Beide Hände! Und den Witz erzähle ich jetzt auch! Was sagt ein großer Stein zu einem kleinen Stein?"
+        },
+        {
+         "wer": "olli",
+         "text": "Bitte nicht."
+        }
+       ],
+       "bricht": [
+        "f_azra"
+       ]
+      },
+      {
+       "text": "Das Eis war nur für einen Freund.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Er hatte Aua. Mehr sag ich nicht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und jemand ist an uns vorbeigelaufen, auf der anderen Seite.",
+       "mehr": [
+        {
+         "wer": "olli",
+         "text": "Nach dem Scheppern. Drüben, am linken Buffet. Es hat geklimpert. Und dann hat es geraschelt, wie Brot in einer Tüte."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_wachsprobe",
+    "f_azra",
+    "f_kein_kaminsaal",
+    "f_marek_eis"
+   ],
+   "gibt": [
+    "f_olli_wahr"
+   ],
+   "falsch": [
+    {
+     "wer": "olli",
+     "text": "Das passt nicht. Ich probier es sonst noch mal, aber es passt nicht."
+    },
+    {
+     "wer": "baran",
+     "text": "Moment, was hat das jetzt mit Olli zu tun?"
+    }
+   ],
+   "abbruch": [
+    "Im Halbkreis reden alle durcheinander. Pawel läutet mit einem Löffel an ein Glas. Dann bekommt Olli eine zweite Chance, und du auch."
+   ],
+   "ende": [
+    {
+     "wer": "kaan",
+     "text": "Das Eis war für mich! Für meinen Finger! Und die Tür war ich auch! Ich habe zweihundertsechs aufgeschrieben und passt locker gesagt! So! Jetzt wissen es alle!"
+    },
+    "Es ist sehr still. Dann sagt Olli: „Du hast doch am Donnerstag Prüfung.“"
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_wachs",
+   "art": "zuordnen",
+   "titel": "Rot und Braun",
+   "text": [
+    "Vier Beobachtungen, zwei Wachse. Ordne jeder Beobachtung zu, woher sie kommt."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_wachsprobe"
+   ],
+   "links": [
+    "Braun, weich, riecht nach Terpentin",
+    "Rot, hart, riecht nach Honig",
+    "Eingerieben, tief in den Fasern",
+    "Getropft, in runden Perlen"
+   ],
+   "rechts": [
+    "Die Dose in Wojteks Tasche",
+    "Die Kerzen auf der Anrichte",
+    "Der Handschuh auf dem Teller",
+    "Der Boden vor der Anrichte"
+   ]
+  },
+  {
+   "id": "r_weg",
+   "art": "zuordnen",
+   "titel": "Ollis acht Minuten",
+   "text": [
+    "Vier Zeiten, vier Orte. Wojtek, Marek, Azra und der Ruß auf der Bank haben dir gesagt, wo er war."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_olli_weg"
+   ],
+   "links": [
+    "Acht Minuten vor zwölf",
+    "Drei Minuten vor zwölf",
+    "Als es schepperte",
+    "Nachdem das Licht wieder anging"
+   ],
+   "rechts": [
+    "An der Bogentür, bei Wojtek",
+    "Am Eiskübel",
+    "Hinter dem rechten Buffettisch",
+    "Auf der Bank im Kaminsaal"
+   ]
+  },
+  {
+   "id": "r_probe",
+   "art": "auswahl",
+   "titel": "Die blinde Kuh, zweiter Teil",
+   "text": [
+    "Herr Schneider nimmt jedes Ding in die Faust und zieht daran. Er sagt: „Nicht rund. Nicht glatt. Nicht dünn. Breit wie drei Finger, und man spürt die Fäden.“ Was gibst du ihm noch einmal?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    4
+   ],
+   "optionen": [
+    "Die Kapuzenkordel",
+    "Den Ledergürtel",
+    "Das Schürzenband",
+    "Das Stück Wimpelkette",
+    "Den Tragegurt von Joannas Kamera"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_wachsprobe",
+    "f_azra"
+   ],
+   "zeilen": [
+    "Das Wachs ist das falsche, und die Hand war besetzt. Damit bleibt gegen Olli nur noch, dass er groß ist."
+   ],
+   "gibt": [
+    "f_olli_frei"
+   ]
+  },
+  {
+   "aus": [
+    "f_gurt",
+    "f_weich"
+   ],
+   "zeilen": [
+    "Can stieß an der Klappe gegen jemanden mit etwas Schwerem. Herr Schneider hielt einen Gurt fest. Es ist dieselbe Person. Sie trug eine schwere Umhängetasche, und sie wollte sie um keinen Preis hergeben."
+   ],
+   "gibt": [
+    "m_tasche"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_wachs",
+   "text": "Sieh dir den Handschuh an, bevor es alle anderen nicht tun.",
+   "hilfen": [
+    "Er liegt auf der Theke, unter der Käseglocke.",
+    "Vergleiche das Wachs an der Anrichte mit dem am Handschuh."
+   ],
+   "fertig": [
+    "f_wachsprobe"
+   ]
+  },
+  {
+   "id": "z_olli",
+   "text": "Wo war Olli wirklich?",
+   "hilfen": [
+    "Frag Marek an der Theke und Hana im Kaminsaal.",
+    "Sieh hinter dem rechten Buffettisch nach. Dort haben zwei Leute gekniet.",
+    "Verhöre Azra. Sie trägt Cord."
+   ],
+   "fertig": [
+    "f_marek_eis",
+    "f_kein_kaminsaal",
+    "f_azra"
+   ]
+  },
+  {
+   "id": "z_gurt",
+   "text": "Hilf Herrn Schneider, sich zu erinnern.",
+   "hilfen": [
+    "Sprich mit ihm über das, was er in der Hand hatte.",
+    "Verbinde ihm an der Spüle die Augen, und gib ihm die fünf Dinge zu fühlen."
+   ],
+   "fertig": [
+    "f_gurt"
+   ]
+  },
+  {
+   "id": "z_frei",
+   "text": "Hol Olli aus der Mitte.",
+   "hilfen": [
+    "Verhöre Olli vor allen anderen.",
+    "Verbinde im Notizbuch die Wachsprobe mit der Hand im Dunkeln.",
+    "Verbinde auch den Gurt mit dem, was Can an der Klappe gespürt hat."
+   ],
+   "wenn": [
+    "f_wachsprobe",
+    "f_azra"
+   ],
+   "fertig": [
+    "f_olli_wahr",
+    "f_olli_frei",
+    "m_tasche"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "abstimmung",
+   "zeilen": [
+    "Pawel räuspert sich. Es ist herausgekommen, dass Olli nicht im Kaminsaal war. Es hat keine Minute gedauert, bis es alle wussten.",
+    {
+     "wer": "hakan",
+     "text": "Es gibt den Antrag, dass Olli bis sieben im Vorratsraum bleibt. Nur zur Sicherheit. Ich möchte festhalten, dass ich das nicht gut finde."
+    },
+    "Hände gehen hoch. Zögernd, eine nach der anderen. Es sind mehr als die Hälfte. Olli hebt auch die Hand.",
+    {
+     "wer": "olli",
+     "text": "Wenn ihr dann besser schlaft."
+    }
+   ],
+   "wenn": [
+    "f_marek_eis",
+    "f_kein_kaminsaal"
+   ],
+   "titel": "Hände hoch",
+   "wahl": {
+    "frage": "Was tust du?",
+    "optionen": [
+     {
+      "id": "buergen",
+      "text": "„Ich bürge für ihn. Er bleibt hier, bei mir.“",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Ihr habt eine Detektei gebucht. Dann lasst sie arbeiten. Eine Stunde. Wenn ich falschliege, setze ich mich selbst in den Vorratsraum."
+       },
+       "Die Hände sinken. „Mit der Torte?“, fragt Damir. Es ist nicht der richtige Moment. Aber jemand lacht, und das hilft."
+      ],
+      "gibt": [
+       "g_olli_buerge"
+      ]
+     },
+     {
+      "id": "hinein",
+      "text": "„Gut. Aber dann bringt ihm jemand Licht, eine Decke und Kuchen.“",
+      "zeilen": [
+       "Lejla bringt die Decke. Damir bringt Tee. Sibel bringt die Notlaterne. Tim bringt eine zweite. Nach fünf Minuten sitzen sechs Leute mit Olli im Vorratsraum, und niemand weiß mehr, wer hier wen bewacht.",
+       "Dann bittet Pawel alle wieder heraus. „Die Aussprache“, sagt er unglücklich."
+      ],
+      "gibt": [
+       "g_olli_vorrat"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "brot",
+   "zeilen": [
+    "Der Halbkreis ist wieder ein Haufen Stühle. Olli sitzt zwischen Azra und Wojtek und hält zwei Teetassen, weil ihm jeder eine gebracht hat.",
+    "Herr Schneider steht auf, zum ersten Mal seit Mitternacht. Serkan will ihn stützen und wird angeknurrt.",
+    {
+     "wer": "schneider",
+     "text": "Ich sehe jetzt nach meiner Schatulle. Das beruhigt mich. Andere Leute haben eine Katze."
+    },
+    "Du gehst mit. Durch den Kaminsaal, durch die Bogentür, in den stillen Gang. Er hebt die lose Scheibe an, vorsichtig, mit zwei Fingern. Dann zieht er das blaue Tuch weg.",
+    "Lange sagt er nichts.",
+    {
+     "wer": "schneider",
+     "text": "Das ist ein Brot."
+    }
+   ],
+   "wenn": [
+    "f_olli_wahr",
+    "f_olli_frei",
+    "f_gurt",
+    "m_tasche",
+    "ereignis:abstimmung"
+   ],
+   "gibt": [
+    "f_brot"
+   ],
+   "titel": "Etwas zum Festhalten"
+  }
+ ]
+}

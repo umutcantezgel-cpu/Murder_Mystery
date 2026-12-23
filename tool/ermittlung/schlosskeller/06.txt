@@ -1,0 +1,774 @@
+@kapitel minuten=50 start=an_der_vitrine zeit=nacht ende=ereignis:platz_leer braucht=f_brot,f_gurt,f_foto,f_ahmet_alibi,f_azra,f_can_frei,f_ablauf,f_guertel nimmt=f_samt,f_sprung,f_schatulle,f_fatma_vitrine,f_splitter,f_schluessel_hier,f_berufe,f_wachs,f_weich,f_dunkel,f_ohr_emine
+# Das zwölfte Brot
+= The Twelfth Loaf
+* Wer etwas wegnimmt und etwas hinlegt, hat ein Gewissen. Und Brot.
+= Anyone who takes something away and puts something in its place has a conscience. And some bread.
+
+@vorspann
+Vier Uhr nachts. Herr Schneider hält das Brot in beiden Händen. Er hält es so, wie er die Schatulle halten würde.
+= Four o’clock in the morning. Mr. Schneider is holding the loaf in both hands. He is holding it the way he would hold the box.
+„Es ist noch frisch“, sagt er. Es ist das Traurigste, was man über ein Brot sagen kann.
+= “It’s still fresh,” he says. It is the saddest thing you can say about a loaf of bread.
+Er hat nicht geschimpft. Er hat gar nichts gesagt, den ganzen Weg zurück zur Bogentür. Dort blieb er stehen und strich dem geschnitzten Vogel über den Kopf.
+= He did not grumble. He said nothing at all, the whole way back to the arched door. There he stopped and stroked the carved bird’s head.
+„Finden Sie sie“, sagte er. „Der Kopf ist mir egal.“
+= “Find it,” he said. “I don’t care about my head.”
+
+@abspann
+Du hast jetzt fast alles. Einen Gurt, einen Daumen, einen Schlüsselbund. Und einen Namen, den du lieber nicht hättest.
+= You have almost everything now. A strap, a thumb, a bunch of keys. And a name you would rather not have.
+Es ist die schönste Zeichnung, die du je als Beweis eingesteckt hast.
+= It is the most beautiful drawing you have ever pocketed as evidence.
+Der Stuhl neben Emine ist leer. Du weißt, wo du suchen musst. Du gehst langsam.
+= The chair next to Emine is empty. You know where to look. You walk slowly.
+
+@personen schneider=an_der_ruestung fatma=13.5/14.5 emine=13.5/15.5 leyla=12.5/16.5 dilara=16.5/14.5 olli=16.5/15.5 kaan=16.5/12.5 johanna=ost_tafel_west enes=hinter_theke_mitte hakan=saalmitte selin=west_bank_west aylin=ost_tafel_kopf ahmet=21.5/14.5 tugba=an_der_wandtafel serkan=im_windfang can=ost_bank zeynep=ost_tafel_ost tim=am_sicherungskasten baran=24.5/14.5 meryem=am_kamin murat=theke_ostende
+
+// ------------------------------------------------------------- Fakten
+@fakt f_kruemel ding bleibt
+# Eine Spur aus Krümeln
+= A trail of crumbs
+Sie führt von der Vitrine durch die Bogentür bis in den Kaminsaal. Roggen mit Kümmel. Wer das Brot hierhergetragen hat, trug es unter dem Arm, wie ein Kind einen Teddy.
+= It leads from the display case through the arched door into the fireplace hall. Rye with caraway. Whoever carried the loaf here carried it under their arm, the way a child carries a teddy bear.
+@fakt f_kante ding bleibt
+# Wollfasern an der Scheibe
+= Wool fibres on the pane
+An der gesprungenen Kante hängen drei Fäden. Beerenrot. Daneben fehlen im Glas winzige Splitter. Einen davon hast du an der Theken-Klappe gefunden.
+= Three threads are caught on the cracked edge. Berry red. Next to them, tiny splinters are missing from the glass. You found one of them by the counter flap.
+@fakt f_zwoelf aussage bleibt
+# Zwölf Brote
+= Twelve loaves
+Lejla hat zwölf Brote gebacken. Elf sind in der Stofftasche. Das zwölfte lag in der Vitrine. Wer es nahm, stand am linken Buffettisch.
+= Lejla baked twelve loaves. Eleven are in the cloth bag. The twelfth was in the display case. Whoever took it was standing by the buffet table on the left.
+@fakt f_bund ding bleibt
+# Der Schlüsselbund im Brotbeutel
+= The bunch of keys in the bread bag
+Neun Schlüssel, ein Messingring mit einer Neun. Er lag ganz unten, unter elf Broten. Am Leder klebt ein roter Tropfen.
+= Nine keys, a brass ring with a nine on it. It was right at the bottom, under eleven loaves. There is a red drop on the leather.
+@fakt f_selfie ding bleibt
+# Damirs Selbstporträt mit Ritter
+= Damir’s self-portrait with a knight
+Aufgenommen fünf vor halb zwölf, fünf Minuten vor dem Ruß. Damir streckt die Zunge heraus. Hinter ihm glänzt die Schatulle in der Vitrine, ohne Tuch.
+= Taken at five to half past eleven, five minutes before the soot. Damir is sticking out his tongue. Behind him the box is gleaming in the display case, with no cloth over it.
+@fakt f_fenster gedanke bleibt
+# Als alle husteten
+= While everyone was coughing
+Die Schatulle verschwand zwischen dem Ruß um halb zwölf und Joannas Foto um neun vor zwölf. Alle waren am Kamin. Nur eine Person kam gerade aus dem Durchgang zurück.
+= The box vanished between the soot at half past eleven and Joanna’s photo at nine minutes to twelve. Everyone was at the fireplace. Only one person was just coming back through the passage.
+@fakt f_frage aussage bleibt
+# Was liegt in der Waage?
+= What is in the scales?
+Fatma redet seit Wochen von einem Rätsel. Auf dem Deckel ist eine Waage. Links liegt eine Münze, aber was liegt rechts? Durch das Glas konnte es niemand erkennen. Auch sie nicht.
+= For weeks Fatma has been talking about a riddle. There is a pair of scales on the lid. On the left lies a coin, but what is on the right? Nobody could make it out through the glass. Not even she could.
+@fakt f_serviette ding bleibt
+# Die zweite Serviette
+= The second napkin
+Fatma hat die Schatulle noch einmal gezeichnet. Wo früher ein Fragezeichen stand, liegt jetzt ein winziger Daumen in der Waagschale. Mit Fingernagel.
+= Fatma has drawn the box again. Where there used to be a question mark, a tiny thumb now lies in the pan of the scales. Complete with fingernail.
+@fakt f_daumen aussage bleibt
+# Der Daumen auf der Waage
+= The thumb on the scales
+Der Graveur mochte die Kaufleute nicht. Darum drückt auf ihrer Waage ein Daumen. Herr Schneider hat es nie jemandem erzählt. Man sieht es nur, wenn man die Schatulle in der Hand hält.
+= The engraver did not like the merchants. That is why a thumb is pressing down on their scales. Mr. Schneider has never told anyone. You can only see it if you are holding the box in your hand.
+@fakt f_in_der_hand gedanke bleibt
+# Sie hatte sie in der Hand
+= She held it in her hand
+Fatma kennt den Daumen. Durch das Glas ist er nicht zu sehen. Also hielt sie die Schatulle in der Hand, irgendwann nach neun Uhr heute Abend.
+= Fatma knows about the thumb. It cannot be seen through the glass. So she held the box in her hand, some time after nine o’clock this evening.
+@fakt f_tasche ding bleibt
+# Fatmas Umhängetasche
+= Fatma’s shoulder bag
+Altes Leder, breiter gewebter Gurt, eine Naht frisch aufgerissen. Sie steht unter ihrem Stuhl. Fatma hat den Fuß durch den Gurt gesteckt, damit sie niemand wegnimmt.
+= Old leather, broad woven strap, one seam freshly torn. It is standing under her chair. Fatma has put her foot through the strap so that nobody can take it away.
+@fakt f_alibis gedanke bleibt
+# Wer für wen spricht
+= Who speaks for whom
+Alle haben einen Zeugen, der nichts davon hat. Nur Fatma und Emine haben nur einander. Und Emine sieht jedes Mal auf ihre Hände, wenn du danach fragst.
+= Everyone has a witness who gains nothing by it. Only Fatma and Emine have nobody but each other. And Emine looks at her hands every time you ask about it.
+@fakt f_emine_wahr aussage bleibt
+# Was Emine nicht mehr abstreitet
+= What Emine no longer denies
+Fatma saß beim Scheppern nicht neben ihr. Sie kam kurz danach, außer Atem, und hielt ihre Hand, bis das Licht anging. Mehr sagt Emine nicht. Sie sagt: „Frag sie. Bitte sei freundlich.“
+= Fatma was not sitting next to her when it clattered. She came shortly afterwards, out of breath, and held her hand until the light came on. Emine says no more than that. She says: “Ask her. Please be kind.”
+@fakt f_freitag aussage bleibt
+# Die Nachricht vom Freitag
+= Friday’s message
+Am Freitagabend bekam Fatma eine Nachricht. Darauf stand etwas, das Herr Schneider über sie geschrieben hatte. Danach hat sie aufgehört, ihn fragen zu wollen.
+= On Friday evening Fatma received a message. It contained something Mr. Schneider had written about her. After that she no longer wanted to ask him.
+@fakt f_glatteis aussage amRand
+# Glatteis
+= Black ice
+Serkan fährt niemanden, bevor gestreut ist. Um sechs kommt der Streuwagen. Empfang hat man erst unten an der Straße.
+= Serkan won’t drive anyone before the road has been gritted. The gritting lorry comes at six. You only get a signal down by the road.
+
+// ------------------------------------------------------------- Stellen
+@stelle vitrine6 ort=2.5/4.5
+# Die leere Vitrine
+= The empty display case
+Auf dem blauen Samt ist ein Abdruck geblieben, viereckig und tief. Fünfundzwanzig Jahre Gewicht. Das Brot hat ihn nicht gefüllt.
+= There is still an imprint on the blue velvet, square and deep. Twenty-five years of weight. The loaf did not fill it.
++griff kante gibt=f_kante
+# Die gesprungene Kante untersuchen
+= Examine the cracked edge
+Drei Wollfäden, fein wie Spinnenbeine. Du legst sie zwischen zwei Seiten deines Notizbuchs.
+= Three threads of wool, as fine as spiders’ legs. You place them between two pages of your notebook.
++griff kruemel gibt=f_kruemel
+# Dem Kümmel nachgehen
+= Follow the caraway
+Ein Krümel hier, einer an der Bogentür, einer auf der Schwelle. Du sammelst sie ein. Eine Detektei verschwendet nichts.
+= A crumb here, one by the arched door, one on the threshold. You gather them up. A detective agency wastes nothing.
++griff abdruck
+# Die Hand in den Abdruck legen
+= Put your hand in the imprint
+Der Samt ist an den Rändern hart und in der Mitte weich. Du nimmst die Hand schnell wieder weg. Es fühlt sich an wie ein fremdes Bett.
+= The velvet is stiff at the edges and soft in the middle. You quickly take your hand away. It feels like somebody else’s bed.
+
+@stelle brotbeutel6 ort=am_linken_buffet
+# Der Brotbeutel
+= The bread bag
+Weißes Leinen, so groß wie ein Kopfkissen. Elf Brote stecken darin, Schulter an Schulter. Lejla steht daneben wie eine Wächterin.
+= White linen, as big as a pillowcase. Eleven loaves are packed inside, shoulder to shoulder. Lejla is standing next to it like a guard.
++griff grund braucht=m_brote_erlaubt gibt=f_bund
+# Bis ganz nach unten greifen
+= Reach right down to the bottom
+! Lejla hebt den Kochlöffel. Ohne ihre Erlaubnis kommst du hier nicht weiter. Frag sie nach den Broten.
+= Lejla raises the wooden spoon. You won’t get any further here without her permission. Ask her about the loaves.
+Dein Arm verschwindet bis zur Schulter. Brot, Brot, Brot. Dann etwas Kaltes. Es klimpert.
+= Your arm disappears up to the shoulder. Bread, bread, bread. Then something cold. It jingles.
+
+@stelle taschenbank ort=21.5/15.5
+# Fünf Taschen auf einer Bank
+= Five bags on a bench
+Tugba hat alle Taschen einsammeln und nebeneinanderstellen lassen. Nur für die Ordnung, sagt sie. Eine fehlt.
+= Tugba has had all the bags collected and lined up. Just to keep things tidy, she says. One is missing.
++griff gurte raetsel=r_taschen
+# Die Gurte vergleichen
+= Compare the straps
+Keiner davon ist breit und gewebt. Dann fällt dir ein, welche Tasche hier nicht steht.
+= None of them is wide and woven. Then it occurs to you which bag is not here.
+
+@stelle fatmas_platz ort=hinter_linkem_buffet gibt=f_tasche
+# Hinter Fatmas Stuhl
+= Behind Fatma’s chair
+Von hier siehst du, was man von vorn nicht sieht. Ihre Tasche steht unter dem Stuhl. Der Gurt läuft um ihren Knöchel.
+= From here you can see what cannot be seen from the front. Her bag is standing under the chair. The strap runs around her ankle.
++griff serviette6 wenn=f_frage gibt=f_serviette
+# Die zusammengeknüllte Serviette aufheben
+= Pick up the crumpled napkin
+Sie ist unter den Tisch gerollt. Du streichst sie glatt. Fatma sieht es nicht. Oder sie sieht es und sagt nichts.
+= It has rolled under the table. You smooth it out. Fatma does not see. Or she does see and says nothing.
+
+@stelle kamera ort=ost_tafel_kopf
+# Joannas Bilderreihe
+= Joanna’s sequence of pictures
+Vierhundert kleine Bilder, der ganze Abend zum Durchwischen. Auf dreihundert wird gegessen. Auf hundert wird gelacht. Auf einem sieht jemand Wojteks Maßband an wie einen Freund.
+= Four hundred little pictures, the whole evening to swipe through. In three hundred people are eating. In a hundred they are laughing. In one somebody is looking at Wojtek’s tape measure as if it were a friend.
+
+@stelle alibitafel ort=25.5/10.5 wenn=f_zwoelf
+# Eine leere Seite an der Wandtafel
+= A blank page on the notice board
+Tugba hat dir die ganze Tafel überlassen. „Aber benutz die Magnete“, sagt sie. „Sie warten schon so lange.“
+= Tugba has let you have the whole board. “But do use the magnets,” she says. “They’ve been waiting for so long.”
++griff alibi raetsel=r_alibi
+# Wer war bei wem, als es schepperte?
+= Who was with whom when it clattered?
+Du hängst sechs Magnete auf. Fünf davon hängen fest. Der sechste rutscht ein Stück.
+= You put up six magnets. Five of them hold. The sixth slips a little.
++griff zeit raetsel=r_zeit wenn=f_selfie
+# Wann verschwand die Schatulle?
+= When did the box disappear?
+Zwischen zwei Magneten bleibt eine Lücke. Sie ist zwanzig Minuten breit.
+= There is a gap between two magnets. It is twenty minutes wide.
+
+@stelle ruestung6 ort=1.5/6.5
+# Die Rückseite der Ritterrüstung
+= The back of the suit of armour
+Jetzt siehst du die Schnalle am Hals. Der Riemen ist alt, aber er wurde vor Kurzem geölt. Daneben klebt ein winziger runder Aufkleber: eine halbe Eule.
+= Now you can see the buckle at the neck. The strap is old, but it was oiled recently. Next to it is a tiny round sticker: half an owl.
++griff schnalle
+# Die Schnalle öffnen
+= Undo the buckle
+Herr Schneider steht direkt davor. „Jetzt nicht auch noch der“, sagt er leise. Du nimmst die Hand herunter. Der Ritter kann warten. Er hat Übung.
+= Mr. Schneider is standing right in front of it. “Not him as well, not now,” he says quietly. You lower your hand. The knight can wait. He has had practice.
+
+@stelle thermos ort=13.5/16.5
+# Emines Thermoskanne
+= Emine’s flask
+Pfefferminze. Zwei Becher stehen daneben. Einer ist leer, der andere ist voll und kalt.
+= Peppermint. Two cups are standing beside it. One is empty, the other is full and cold.
+
+@stelle tor6 ort=am_aussentor wenn=f_bund
+# Das Außentor
+= The outer gate
+Du hast jetzt neun Schlüssel. Der dritte passt. Das Tor geht eine Handbreit auf, und die Nacht kommt herein, kalt und sauber. Die Straße glänzt wie Glas.
+= You have nine keys now. The third one fits. The gate opens by a hand’s breadth and the night comes in, cold and clean. The road is shining like glass.
++griff zu gibt=f_glatteis
+# Einen Schritt hinausgehen
+= Take one step outside
+Dein Fuß rutscht weg. Serkan fängt dich am Kragen. „Eben“, sagt er. „Darum fährt hier keiner, bevor der Streuwagen da war. Empfang hat man auch erst unten an der Straße.“
+= Your foot slips. Serkan catches you by the collar. “Exactly,” he says. “That’s why nobody’s driving until the gritting lorry has been. And you only get a signal down by the road.”
+
+@stelle kamin6 ort=2.5/14.5
+# Der Kamin
+= The fireplace
+Hana hat noch einmal Feuer gemacht. Diesmal mit offener Klappe. Es knistert, wie es sich gehört, und drei Leute schlafen davor auf einem Haufen Jacken.
+= Hana has lit the fire again. This time with the damper open. It is crackling the way it should, and three people are asleep in front of it on a pile of coats.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_taschen art=auswahl gibt=m_taschen
+# Fünf Taschen und eine, die fehlt
+= Five bags and one that is missing
+Herr Schneider hatte einen breiten, gewebten Gurt in der Hand. Welche Tasche könnte das gewesen sein?
+= Mr. Schneider was holding a broad, woven strap. Which bag could it have been?
+$ loesung: [6]
++optionen
+Lejlas Apothekertasche mit zwei Ledergriffen
+= Lejla’s pharmacist’s bag with two leather handles
+Wojteks Filztasche mit kurzem Henkel
+= Wojtek’s felt bag with a short handle
+Aylins Ledermappe ohne Gurt
+= Aylin’s leather folder without a strap
+Tugbas Rucksack mit zwei Polstern
+= Tugba’s rucksack with two padded straps
+Azras Perlenbeutel an einer Kette
+= Azra’s beaded pouch on a chain
+Die Tasche, die nicht hier steht
+= The bag that is not here
+? Keine der fünf Taschen auf der Bank hat einen breiten, gewebten Gurt.
+= None of the five bags on the bench has a broad, woven strap.
+? Wer hat seine Tasche nicht abgegeben?
+= Who has not handed in their bag?
+? Es ist die sechste Antwort. Eine fehlt.
+= It is the sixth answer. One is missing.
+! „Fatma wollte ihre behalten“, sagt Tugba. „Wegen der Bücher.“ Sie klebt trotzdem einen leeren Zettel auf die Bank, für die Vollständigkeit.
+= “Fatma wanted to keep hers,” says Tugba. “Because of the books.” She sticks an empty label on the bench anyway, for the sake of completeness.
+
+@raetsel r_zeit art=reihe gibt=f_fenster
+# Die letzten Stunden der Schatulle
+= The last hours of the box
+Bring alles in die richtige Reihenfolge, was heute an der Vitrine geschah.
+= Put everything that happened at the display case today in the right order.
++teile
+Sibel stolpert gegen das Glas
+= Sibel stumbles against the glass
+Herr Schneider zündet drei Kerzen an
+= Mr. Schneider lights three candles
+Damir fotografiert sich mit dem Ritter, die Schatulle glänzt
+= Damir photographs himself with the knight, the box is gleaming
+Im Kaminsaal ist alles voller Ruß
+= The fireplace hall is full of soot
+Joanna fotografiert Fatma mit schwerer Tasche
+= Joanna photographs Fatma with a heavy bag
+Du findest das Samttuch über der Schatulle
+= You find the velvet over the box
+? Sibel war um neun, die Kerzen kamen um zehn.
+= Sibel was at nine, the candles came at ten.
+? Damirs Bild entstand kurz vor dem Ruß. Joannas Bild kurz vor Mitternacht.
+= Damir’s picture was taken just before the soot. Joanna’s picture just before midnight.
+? Glas, Kerzen, Damir, Ruß, Joanna, Samttuch.
+= Glass, candles, Damir, soot, Joanna, velvet.
+! Zwischen dem Ruß und Joannas Foto liegen zwanzig Minuten. Alle haben gehustet, alle haben gelacht. Eine Person ging in die andere Richtung.
+= Between the soot and Joanna’s photo there are twenty minutes. Everyone was coughing, everyone was laughing. One person was walking the other way.
+
+@raetsel r_alibi art=gitter gibt=f_alibis
+# Als es schepperte
+= When it clattered
+Sechs Leute, sechs Orte. Du hast die ganze Nacht dafür gebraucht. Jetzt häng es auf.
+= Six people, six places. It has taken you all night. Now put it up on the board.
++links
+Ahmet
+= Ahmet
+Olli
+= Olli
+Can
+= Can
+Serkan
+= Serkan
+Tim
+= Tim
+Fatma
+= Fatma
++rechts
+Hinter der Theke, an Damirs Arm
+= Behind the counter, on Damir’s arm
+Hinter dem rechten Buffet, an Azras Hand
+= Behind the right-hand buffet, holding Azra’s hand
+Im Turm, hinter der Bogentür
+= In the tower, beyond the arched door
+Im Windfang, mit einer Taschenlampe
+= In the porch, with a torch
+Unterwegs zum Sicherungskasten
+= On the way to the fuse box
+Am linken Buffet, sagt Emine
+= By the left-hand buffet, says Emine
++hinweise
+Damir hat einen blauen Arm.
+= Damir has a bruised arm.
+Azra kennt seit heute einen sehr schlechten Witz.
+= As of today, Azra knows a very bad joke.
+Das leuchtende Gesicht war schneller als das Scheppern.
+= The glowing face was faster than the clatter.
+Der Sanitäter starrte ein Schloss an.
+= The paramedic was staring at a lock.
+Wer das Licht wieder anmacht, muss erst hinkommen.
+= Anyone who wants to turn the light back on has to get there first.
+? Ahmet und Olli hielten sich beide an jemandem fest. Damir hat einen blauen Arm, Azra kennt einen Witz.
+= Ahmet and Olli were both holding on to somebody. Damir has a bruised arm, Azra knows a joke.
+? Can war im Turm, Serkan am Tor, Tim auf dem Weg zum Licht.
+= Can was in the tower, Serkan at the gate, Tim on his way to the light.
+? Ahmet zu Damir, Olli zu Azra, Can in den Turm, Serkan in den Windfang, Tim zum Kasten. Fatma bleibt übrig.
+= Ahmet with Damir, Olli with Azra, Can in the tower, Serkan in the porch, Tim to the fuse box. That leaves Fatma.
+! Fünf Zettel sagen: So war es. Der sechste sagt: „Sagt Emine.“ Es ist ein kleiner Unterschied. Du siehst ihn lange an.
+= Five notes say: this is how it was. The sixth says: “says Emine”. It is a small difference. You look at it for a long time.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech schneider
+Er steht vor der Ritterrüstung, als wäre sie ein alter Kollege.
+= He is standing in front of the suit of armour as if it were an old colleague.
+schneider: Montag ist Poliertag. Was poliere ich denn am Montag?
+= Monday is polishing day. What am I supposed to polish on Monday?
++thema bedeutung
+# Was bedeutet Ihnen die Schatulle?
+= What does the box mean to you?
+schneider: Als ich hier angefangen habe, war ich sechsunddreißig, und meine Frau war gerade weg. Es war sehr still. Der alte Verwalter hat mir einen Lappen gegeben. Er hat gesagt: Fang damit an.
+= When I started here I was thirty-six, and my wife had just gone. It was very quiet. The old manager gave me a cloth. He said: Start with that.
+schneider: Also habe ich damit angefangen. Seitdem ist es nicht mehr so still.
+= So I started with that. It hasn’t been so quiet since.
++thema waage wenn=f_frage gibt=f_daumen
+# Was liegt eigentlich rechts in der Waage?
+= What is actually lying in the right-hand pan of the scales?
+Er sieht sich um. Dann beugt er sich zu dir, und seine Stimme wird ganz klein.
+= He looks around. Then he leans towards you, and his voice becomes very small.
+schneider: Ein Daumen.
+= A thumb.
+ich: Ein Daumen?
+= A thumb?
+schneider: Der Graveur konnte die Kaufleute nicht leiden. Also drückt da ein Daumen auf die Schale. Fünf Jahre habe ich poliert, bis ich ihn gesehen habe. Man muss sie in die Hand nehmen und kippen. Durch das Glas geht das nicht. Das weiß außer mir kein Mensch.
+= The engraver couldn’t stand the merchants. So there’s a thumb pressing down on the pan. I’d been polishing for five years before I saw it. You have to take it in your hand and tilt it. You can’t do it through the glass. Nobody knows that but me.
+Zum ersten Mal in dieser Nacht lächelt er. Dann fällt ihm ein, warum ihr hier steht.
+= For the first time tonight he smiles. Then he remembers why you are standing here.
++zeige f_serviette wenn=thema:schneider_waage gibt=m_schneider_weiss
+Er nimmt die Serviette mit beiden Händen. Er sagt sehr lange nichts.
+= He takes the napkin in both hands. He says nothing for a very long time.
+schneider: Das ist er. Mit Nagel. Wer hat das gezeichnet?
+= That’s it. Complete with nail. Who drew this?
+ich: Das sage ich Ihnen, wenn ich mit ihr gesprochen habe.
+= I’ll tell you once I’ve spoken to her.
+schneider: Das ist die beste Zeichnung, die je einer davon gemacht hat. Verdammt noch mal. Entschuldigung.
+= That’s the best drawing anyone’s ever made of it. Damn it all. Pardon me.
++zeige f_bund
+schneider: Mein Bund! Geben Sie her. Neun. Alle da. Er riecht nach Roggen.
+= My keys! Give them here. Nine. All there. They smell of rye.
+schneider: Behalten Sie ihn bis sieben. Ich will wissen, wer es war. Nicht, wer als Erster rausrennt.
+= You keep them until seven. I want to know who did it. Not who’s first out of the door.
++nichts
+schneider: Das ist nicht aus Messing. Lassen Sie mich in Ruhe.
+= That isn’t made of brass. Leave me in peace.
+
+@gespraech leyla
+leyla: Zwölf. Ich habe zwölf gebacken. Ich zähle Tabletten von Beruf, ich verzähle mich nicht bei Brot.
+= Twelve. I baked twelve. I count pills for a living, I don’t miscount bread.
++thema brote gibt=f_zwoelf,m_brote_erlaubt
+# Das zwölfte lag in der Vitrine. Darf ich in den Beutel sehen?
+= The twelfth was in the display case. May I look in the bag?
+leyla: In der Vitrine? Mein Kümmelbrot? Unter Glas?
+= In the display case? My caraway loaf? Under glass?
+Sie weiß nicht, ob sie empört oder geschmeichelt sein soll. Dann tritt sie zur Seite.
+= She does not know whether to be outraged or flattered. Then she steps aside.
+leyla: Greif rein. Aber wasch dir die Hände. Beide.
+= Reach in. But wash your hands. Both of them.
++thema wer6 wenn=thema:leyla_brote
+# Wer war am Abend oft hier am Tisch?
+= Who was often at this table during the evening?
+leyla: Alle. Es ist das Gebäck. Aber lange? Emine und Fatma. Die zwei sitzen da seit acht.
+= Everybody. It’s the pastries. But for long? Emine and Fatma. Those two have been sitting there since eight.
++zeige f_bund
+leyla: Unter meinen Broten?! Darum lag das mit den Oliven so schief!
+= Under my loaves?! So that’s why the olive one was lying so crooked!
++nichts
+leyla: Nicht backfähig. Weg damit.
+= Not suitable for baking. Take it away.
+
+@gespraech dilara
+dilara: Ein Brot. Ich habe es doch gesagt! Ich hatte sie höher in Erinnerung!
+= A loaf of bread. I said so, didn’t I! I remembered it being taller!
++thema waage6 gibt=f_frage
+# Was weißt du über die Bilder auf dem Deckel?
+= What do you know about the pictures on the lid?
+dilara: Schlüssel, Feder, Waage, Schere. Vier Zünfte. Und ein Rätsel! Links in der Waage liegt eine Münze. Aber rechts? Es spiegelt genau da. Fatma ist seit Wochen verrückt danach. Sie hat sogar mit einer Taschenlampe davorgestanden.
+= Key, quill, scales, scissors. Four guilds. And a riddle! In the left-hand pan there’s a coin. But the right-hand one? It reflects right there. Fatma’s been crazy about it for weeks. She’s even stood in front of it with a torch.
+dilara: Ich habe auf ein Ei getippt. Sie hat gesagt: Es ist kein Ei. Es ist etwas, worüber jemand gelacht hat.
+= I guessed an egg. She said: It’s not an egg. It’s something that made somebody laugh.
++zeige f_serviette
+dilara: Ein Daumen! Ein Daumen auf der Waage! Das ist großartig! Woher weiß sie das?
+= A thumb! A thumb on the scales! That’s brilliant! How does she know?
+Dann hörst du, wie sie sich selbst zuhört.
+= Then you hear her listening to herself.
+dilara: Oh. Oh nein.
+= Oh. Oh no.
++zeige f_kante
+dilara: Wolle, gefärbt, gute Qualität. Beere. Ich kenne nur einen Mantel in dieser Farbe. Bitte frag mich nicht, welchen.
+= Wool, dyed, good quality. Berry. I only know one coat that colour. Please don’t ask me which.
++nichts
+dilara: Nachkriegszeit. Unwichtig.
+= Post-war. Unimportant.
+
+@gespraech enes
+enes: Ich habe heute neunzehn Leute mit Tee versorgt und einen mit Eis. Das ist meine Bilanz.
+= Tonight I’ve supplied nineteen people with tea and one with ice. That’s my record.
++thema turm6 gibt=f_selfie
+# Warst du heute Abend im Turmgang?
+= Were you in the tower passage this evening?
+enes: Einmal! Fünf vor halb zwölf. Sibel hat gesagt, der Ritter bewegt sich. Also hab ich ein Bild mit ihm gemacht, für sie. Damit sie sieht, dass er nett ist. Hier.
+= Once! At five to half past eleven. Sibel said the knight was moving. So I took a picture with him, for her. So that she could see he’s nice. Here.
+Damir streckt auf dem Bild die Zunge heraus. Der Ritter hat mehr Würde. Hinter beiden glänzt etwas Goldenes.
+= In the picture Damir is sticking out his tongue. The knight has more dignity. Behind the two of them something golden is gleaming.
++nichts
+enes: Nicht mein Geschirr.
+= Not my crockery.
+
+@gespraech johanna
+johanna: Ich sortiere die Bilder nach Uhrzeit. Es beruhigt mich. Der Abend geht immer wieder von vorn los, und alle leben noch. Also, sie leben ja auch jetzt noch.
+= I’m sorting the pictures by time. It calms me down. The evening keeps starting all over again, and everybody’s still alive. I mean, they’re still alive now, too.
++thema rueckblick
+# Wo ist Fatma auf deinen Bildern?
+= Where is Fatma in your pictures?
+johanna: Bis halb zwölf auf jedem zweiten. Immer am linken Buffet. Dann ist überall Ruß, und sie ist weg. Und dann kommt sie um neun vor zwölf aus dem Durchgang.
+= Until half past eleven, in every other one. Always by the buffet on the left. Then there’s soot everywhere and she’s gone. And then at nine minutes to twelve she comes out of the passage.
+Sie wischt zurück. Und wieder vor. Und zurück.
+= She swipes back. And forward again. And back.
+johanna: Ich lösche das jetzt nicht. Aber ich würde gern.
+= I’m not going to delete that. But I’d like to.
++nichts
+johanna: Abgeschnitten. Da fehlt der Rand.
+= Cropped. The edge is missing.
+
+@gespraech fatma
+Sie sitzt sehr gerade. Sie hat keine Serviette mehr vor sich.
+= She is sitting up very straight. There is no napkin in front of her any more.
+fatma: Ich habe gehört, was mit der Vitrine ist.
+= I heard about the display case.
++thema mantel
+# Dir ist immer noch kalt?
+= Are you still cold?
+fatma: Ja.
+= Yes.
+Der Kamin brennt seit einer Stunde. Alle anderen haben ihre Jacken ausgezogen.
+= The fire has been burning for an hour. Everyone else has taken their coats off.
++thema schneider6
+# Herr Schneider steht im Turm und weiß nicht, was er am Montag polieren soll.
+= Mr. Schneider is standing in the tower, wondering what to polish on Monday.
+Sie presst die Lippen zusammen. Ihr Fuß zieht den Gurt ein Stück näher.
+= She presses her lips together. Her foot pulls the strap a little closer.
+fatma: Er hat sie noch. Bestimmt. Sie kommt bestimmt zurück.
+= He still has it. I’m sure. I’m sure it’ll come back.
++nichts
+fatma: Bitte. Nicht hier vor allen.
+= Please. Not here in front of everyone.
+
+@gespraech emine
+emine: Setz dich. Du bist seit sieben Stunden auf den Beinen. Ich habe noch Pfefferminztee.
+= Sit down. You’ve been on your feet for seven hours. I’ve still got some peppermint tea.
++thema tee6
+# Da stehen zwei Becher.
+= There are two cups there.
+emine: Einer ist für sie. Sie trinkt nicht. Sie isst nicht. Sie zeichnet nicht mehr. Ich kenne sie, seit sie sechs war, und sie hat noch nie nicht gezeichnet.
+= One’s for her. She won’t drink. She won’t eat. She’s stopped drawing. I’ve known her since she was six, and there’s never been a time when she didn’t draw.
++nichts
+emine: Eins nach dem anderen.
+= One thing at a time.
+
+@gespraech olli
+olli: Wojtek hat mir gerade erklärt, warum ein Bogen hält. Ich hab nichts verstanden. War schön.
+= Wojtek’s just explained to me why an arch stays up. I didn’t understand a thing. It was lovely.
++zeige f_bund
+olli: Das hab ich gehört! Klimpern, und dann rascheln. Wie wenn man in eine Brottüte greift. Hab ich doch gesagt!
+= That’s what I heard! Jingling, and then rustling. Like when you reach into a bread bag. I said so!
++nichts
+olli: Kann ich dir nicht helfen. Aber ich kann dir einen Stuhl holen.
+= Can’t help you. But I can get you a chair.
+
+@gespraech kaan
+kaan: Ein Brot trägt übrigens erstaunlich viel. Ich habe es ausgerechnet. Man könnte damit bauen.
+= By the way, a loaf of bread can bear an astonishing load. I worked it out. You could build with it.
++nichts
+kaan: Nicht tragend.
+= Not load-bearing.
+
+@gespraech hakan
+hakan: Ich habe mich bei Olli entschuldigt. Er hat sich dann bei mir entschuldigt, weil ich so ein schlechtes Gewissen hatte.
+= I apologised to Olli. Then he apologised to me, because I felt so bad about it.
++nichts
+hakan: Ich enthalte mich.
+= I abstain.
+
+@gespraech selin
+selin: Also hat der Ritter doch etwas bewacht. Und keiner hat auf mich gehört.
+= So the knight was guarding something after all. And nobody listened to me.
++nichts
+selin: Ich berühre das nicht.
+= I’m not touching that.
+
+@gespraech aylin
+aylin: Ein Brot, eins fünfzig. Eine Schatulle, unbezahlbar. Das ist die schlechteste Buchung des Abends, und es gab heute schon einige.
+= One loaf, one fifty. One box, priceless. That’s the worst entry of the evening, and there have been a few.
++nichts
+aylin: Unleserlich.
+= Illegible.
+
+@gespraech ahmet
+ahmet: Seit ich nichts mehr verstecke, habe ich einen Riesenhunger. Ist das normal?
+= Now that I’m not hiding anything any more, I’m absolutely starving. Is that normal?
++nichts
+ahmet: Diesmal bin ich es wirklich nicht!
+= This time it’s really not me!
+
+@gespraech tugba
+tugba: Drei Punkte: Schatulle weg, Brot da, ich verstehe nichts mehr.
+= Three points: box gone, bread here, I don’t understand anything any more.
++nichts
+tugba: Rot, gelb oder grün? Ich brauche eine Farbe.
+= Red, yellow or green? I need a colour.
+
+@gespraech serkan
+serkan: Die Straße ist eine Eisbahn. Selbst mit Schlüssel fährt hier vor sechs keiner.
+= The road’s an ice rink. Even with the keys, nobody’s driving before six.
++nichts
+serkan: Später. Da vorn schläft einer mit offenem Mund, das überwache ich.
+= Later. There’s somebody over there asleep with their mouth open, I’m monitoring that.
+
+@gespraech can
+Er sitzt auf der Bank und starrt auf sein Handy. Kein Balken. Er hält es trotzdem hoch.
+= He is sitting on the bench, staring at his phone. No bars. He holds it up all the same.
+can: Wenn ich jetzt Netz hätte, könnte ich etwas nachsehen. Aber ich hab ja keins. Also kann ich auch nichts wissen. Oder?
+= If I had a signal now, I could look something up. But I don’t. So I can’t know anything. Right?
++thema nachsehen
+# Was würdest du nachsehen?
+= What would you look up?
+can: Nur, ob da noch eine zweite Nachricht war.
+= Only whether there was a second message.
+Dann steht er auf und fragt Damir sehr laut nach Keksen.
+= Then he gets up and asks Damir very loudly for biscuits.
++nichts
+can: Frag mich was Leichtes.
+= Ask me something easy.
+
+@gespraech zeynep
+zeynep: Can ist komisch. Also, komischer. Er macht keine Witze mehr. Tu was.
+= Can’s being weird. I mean, weirder. He’s stopped making jokes. Do something.
++nichts
+zeynep: Nachspielzeit. Halt durch.
+= Injury time. Hang in there.
+
+@gespraech tim
+tim: Wusstest du, dass Hoffnung sechzehn Ampere hat?
+= Did you know that Hope is sixteen amps?
++nichts
+tim: Kein Kontakt.
+= No connection.
+
+@gespraech baran
+baran: Ich habe Olli einen Song gewidmet. Er heißt „Braun“. Er ist noch nicht gut, aber er ist ehrlich.
+= I’ve dedicated a song to Olli. It’s called “Brown”. It’s not good yet, but it’s honest.
++nichts
+baran: Zu leise. Ich höre nichts.
+= Too quiet. I can’t hear anything.
+
+@gespraech meryem
+meryem: Schau. Klappe offen. Birke unten, Buche oben. So hätte es sein sollen.
+= Look. Damper open. Birch below, beech on top. That’s how it should have been.
++zeige f_fenster
+meryem: Um halb zwölf waren alle hier und haben gehustet. Wegen mir. Dann bin ich auch noch schuld, dass keiner aufgepasst hat.
+= At half past eleven everyone was here, coughing. Because of me. So it’s my fault too that nobody was watching.
+ich: Du hast Feuer gemacht. Mehr nicht.
+= You lit a fire. That’s all.
++nichts
+meryem: Zu feucht zum Verbrennen.
+= Too damp to burn.
+
+@gespraech murat
+murat: Kümmelbrot in einer Vitrine. Ich sollte die Preise erhöhen.
+= Caraway bread in a display case. I ought to put my prices up.
++nichts
+murat: Das steht nicht auf der Karte.
+= That’s not on the menu.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_emine person=emine wenn=f_alibis,f_in_der_hand,f_bund gibt=f_emine_wahr,f_freitag geduld=6
+# Emine und der zweite Becher
+= Emine and the second cup
++runde
+? Sie sagt, Fatma sei die ganze Zeit hier gewesen. Joanna hat ein Foto.
+= She says Fatma was here the whole time. Joanna has a photo.
+emine: Ich sage dir gleich, dass ich nicht lügen möchte. Und ich sage dir auch, dass ich nicht alles sagen werde.
+= I’ll tell you right away that I don’t want to lie. And I’ll also tell you that I won’t say everything.
+++satz
+# Fatma ist meine beste Freundin.
+= Fatma is my best friend.
+> emine: Seit der ersten Klasse. Sie hat mir einen Hund gezeichnet, weil ich keinen haben durfte. Ich habe ihn noch.
+= Since year one. She drew me a dog, because I wasn’t allowed to have one. I’ve still got it.
+++satz bricht=f_foto,f_fenster
+# Sie saß den ganzen Abend hier neben mir.
+= She sat here next to me all evening.
+> emine: Hier. Auf diesem Stuhl. Man sieht es am Kissen.
+= Here. On this chair. You can tell by the cushion.
+! ich: Um halb zwölf war sie weg. Um neun vor zwölf kam sie aus dem Durchgang zurück. Mit einer schweren Tasche.
+= At half past eleven she was gone. At nine minutes to twelve she came back through the passage. With a heavy bag.
+! emine: Ja. Sie war kurz weg. Sie hat gesagt, sie will nur einmal schauen.
+= Yes. She was gone for a while. She said she only wanted to have one look.
+++satz
+# Ich habe ihr gesagt, sie soll mit ihm reden.
+= I told her to talk to him.
+> emine: Um Mitternacht. Kurz davor. Ich habe gesagt: Geh hin. Jetzt. Sag es ihm. Und sie ist aufgestanden.
+= At midnight. Just before. I said: Go to him. Now. Tell him. And she got up.
++runde
+? Wer kam an Emine vorbei, und wo landeten die Schlüssel? Zwei Schritte neben ihr.
+= Who came past Emine, and where did the keys end up? Two steps away from her.
+emine: Du fragst sehr genau. Ich frage auch so, bei Hausaufgaben.
+= You ask very precise questions. I do the same, about homework.
+++satz bricht=f_bund
+# Im Dunkeln lief jemand mit Schlüsseln vorbei. Ich weiß nicht, wohin.
+= In the dark somebody ran past with keys. I don’t know where to.
+> emine: Es war ja dunkel. Man hört nur, dass etwas klimpert. Und dann nichts mehr.
+= It was dark, after all. You only hear something jingling. And then nothing.
+! ich: Der Bund lag in diesem Beutel. Eine Armlänge von deinem Stuhl. Du hast gehört, wo es aufhörte.
+= The keys were in this bag. An arm’s length from your chair. You heard where it stopped.
+! emine: Es hat geraschelt. Und dann hat jemand meine Hand genommen. Und ich wusste, wessen Hand das ist.
+= There was a rustling. And then somebody took my hand. And I knew whose hand it was.
+++satz
+# Ich bin Lehrerin. Ich verrate keine Kinder.
+= I’m a teacher. I don’t tell on children.
+> emine: Sie ist siebenundzwanzig nächste Woche. Aber heute Nacht ist sie sechs.
+= She’ll be twenty-seven next week. But tonight she’s six.
+++satz
+# Sie wollte nichts Böses. Das musst du mir glauben.
+= She didn’t mean any harm. You have to believe me.
+> emine: Sie wollte es zurückgeben. Sie war schon unterwegs. Es fehlten ihr nur zehn Schritte.
+= She wanted to give it back. She was already on her way. She was only ten steps short.
++runde
+? Sie weiß, was Fatma verändert hat. Zeig ihr, dass du die Zeichnung verstanden hast.
+= She knows what changed Fatma. Show her that you have understood the drawing.
+emine: Ich habe ihr versprochen, dass ich nichts sage. Und ich merke gerade, dass das nicht dasselbe ist wie ihr zu helfen.
+= I promised her I wouldn’t say anything. And I’m just realising that that’s not the same as helping her.
+++satz bricht=f_in_der_hand,f_daumen,f_serviette
+# Fatma hat die Schatulle nur durch das Glas gesehen.
+= Fatma only ever saw the box through the glass.
+> emine: Wie wir alle. Durch das Glas. Es spiegelt so.
+= Like all of us. Through the glass. It reflects so much.
+! ich: Sie hat einen Daumen gezeichnet. Den sieht man nur, wenn man sie in der Hand hält.
+= She drew a thumb. You can only see it when you’re holding the box in your hand.
+! emine: Sie hat gelacht, als sie ihn gefunden hat. Sie hat es mir ins Ohr geflüstert: Es ist ein Daumen! Und dann hat sie angefangen zu weinen.
+= She laughed when she found it. She whispered it in my ear: It’s a thumb! And then she started crying.
+++satz
+# Sie hätte ihn doch gefragt. Bis Freitag hätte sie ihn gefragt.
+= She would have asked him. Until Friday she would have asked him.
+> emine: Sie hatte den Satz schon geübt. Guten Abend, Herr Schneider, dürfte ich vielleicht. Und dann kam am Freitag diese Nachricht. Etwas, das er über sie geschrieben hat. Danach hat sie nicht mehr geübt.
+= She’d already been practising the sentence. Good evening, Mr. Schneider, might I perhaps. And then on Friday this message came. Something he’d written about her. After that she stopped practising.
+++satz
+# Mehr weiß ich nicht. Mehr will ich auch nicht wissen.
+= I don’t know any more than that. I don’t want to know any more, either.
+> emine: Doch. Ich will wissen, ob es ihr morgen besser geht.
+= Yes, I do. I want to know whether she’ll be all right tomorrow.
++falsch
+emine: Das ist fleißig. Aber es ist nicht richtig.
+= You’ve worked hard. But it isn’t right.
+emine: Lies die Aufgabe noch einmal in Ruhe durch.
+= Read the question again, take your time.
++abbruch
+Emine schenkt dir Tee ein und wartet, bis du ausgetrunken hast. Sie hat sehr viel Geduld. Ihr beginnt noch einmal.
+= Emine pours you some tea and waits until you have finished it. She has a great deal of patience. You begin again.
++ende
+emine: Als es schepperte, saß sie nicht neben mir. Sie kam danach. Sie hat gezittert wie ein Vogel. Mehr sage ich nicht. Den Rest muss sie sagen.
+= When it clattered she wasn’t sitting next to me. She came afterwards. She was trembling like a bird. I won’t say any more. The rest she has to say herself.
+emine: Bitte sei freundlich. Sie ist es selbst nicht zu sich.
+= Please be kind. She isn’t kind to herself.
+
+// ------------------------------------------------------------- Schlüsse
+@schluss f_serviette,f_daumen gibt=f_in_der_hand
+Fatma hat etwas gezeichnet, das außer Herrn Schneider niemand kennt. Raten kann man einen Daumen nicht. Man muss die Schatulle kippen, im Licht, ganz nah vor den Augen.
+= Fatma has drawn something that nobody but Mr. Schneider knows about. You cannot guess a thumb. You have to tilt the box, in the light, right in front of your eyes.
+@schluss f_bund,f_guertel gibt=m_bund_klar
+Der Bund wurde abgerissen, aber nicht benutzt. Wer fliehen will, läuft zum Tor. Wer nach drei Schritten merkt, was er getan hat, steckt die Schlüssel ins Brot und setzt sich wieder hin.
+= The keys were torn off but never used. Anyone who wants to escape runs for the gate. Anyone who realises after three steps what they have done puts the keys in with the bread and sits down again.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_brot fertig=f_kante,f_kruemel,f_zwoelf,f_bund
+# Woher kommt das Brot?
+= Where did the bread come from?
+? Untersuche die leere Vitrine genau. Folge dann den Krümeln.
+= Examine the empty display case closely. Then follow the crumbs.
+? Lejla hat das Brot gebacken. Sprich mit ihr am linken Buffet.
+= Lejla baked the bread. Talk to her by the buffet table on the left.
+? Greif mit ihrer Erlaubnis bis auf den Grund des Brotbeutels.
+= With her permission, reach right down to the bottom of the bread bag.
+@ziel z_wann fertig=f_fenster
+# Wann verschwand die Schatulle?
+= When did the box disappear?
+? Wer war spät am Abend noch im Turmgang? Damir war sehr stolz auf sein Bild.
+= Who was in the tower passage late in the evening? Damir was very proud of his picture.
+? Ordne danach die Ereignisse an der Wandtafel im Ostsaal.
+= Then arrange the events on the notice board in the east hall.
+@ziel z_waage fertig=f_in_der_hand
+# Löse das Rätsel der Waage.
+= Solve the riddle of the scales.
+? Azra kennt die Bilder auf dem Deckel. Frag sie danach.
+= Azra knows the pictures on the lid. Ask her about them.
+? Frag Herrn Schneider im Turmgang, was rechts in der Waage liegt. Und sieh hinter Fatmas Stuhl nach.
+= Ask Mr. Schneider in the tower passage what is in the right-hand pan of the scales. And look behind Fatma’s chair.
+? Verbinde im Notizbuch die Serviette mit dem Daumen.
+= In your notebook, connect the napkin with the thumb.
+@ziel z_alibi fertig=f_alibis,m_taschen
+# Wer hat kein gutes Alibi?
+= Who does not have a good alibi?
+? Geh zur Wandtafel im Ostsaal und häng alle Alibis auf.
+= Go to the notice board in the east hall and put up all the alibis.
+? Vergleiche auch die Taschen auf der Bank im Ostsaal mit dem Gurt, den Herr Schneider gespürt hat.
+= Also compare the bags on the bench in the east hall with the strap Mr. Schneider felt.
+@ziel z_emine wenn=f_alibis,f_in_der_hand,f_bund fertig=f_emine_wahr,m_bund_klar
+# Sprich mit Emine.
+= Talk to Emine.
+? Sie sitzt am linken Buffet. Verhöre sie, aber freundlich.
+= She is sitting by the buffet table on the left. Question her, but gently.
+? Verbinde im Notizbuch den Schlüsselbund mit dem abgerissenen Ring.
+= In your notebook, connect the bunch of keys with the torn-off ring.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis schluessel wenn=f_bund
+# Neun Schlüssel in der Hand
+= Nine keys in your hand
+Du hältst den Bund unter der Jacke fest, damit er nicht klimpert. Niemand hat es gesehen. Nur Lejla, und die presst sich den Kochlöffel vor den Mund.
+= You hold the keys tight under your jacket so that they won’t jingle. Nobody has seen. Only Lejla, and she is pressing the wooden spoon to her lips.
+Mit diesem Bund könnten alle nach Hause. Auch die Person, die ihn hier versteckt hat.
+= With these keys everyone could go home. Including the person who hid them here.
++wahl
+# Was machst du mit den Schlüsseln?
+= What do you do with the keys?
+++option sagen gibt=g_schluessel_offen
+# Ich halte sie hoch, sodass alle sie sehen.
+= I hold them up for everyone to see.
+ich: Das Tor geht auf. Wer gehen will, kann gehen. Ich bleibe hier, bis ich es weiß.
+= The gate can be opened. Anyone who wants to go can go. I’m staying here until I know.
+Stühle rücken. Drei Leute stehen auf. Dann sehen sie sich an und setzen sich wieder hin. „Ich will auch wissen, wie es ausgeht“, sagt Marek. Damir setzt Wasser auf.
+= Chairs scrape. Three people stand up. Then they look at each other and sit down again. “I want to know how it ends, too,” says Marek. Damir puts the kettle on.
+Am linken Buffet sieht Fatma auf den Bund. Sie sieht ihn an wie jemand, der gerade erfahren hat, dass man auch hätte weglaufen können.
+= By the buffet on the left Fatma looks at the keys. She looks at them like somebody who has just learned that one could have run away.
+++option still gibt=g_schluessel_still
+# Ich stecke sie ein und sage nichts.
+= I put them in my pocket and say nothing.
+Leder, Messing, Roggenkrümel. Der Bund liegt schwer in deiner Tasche. Bei jedem Schritt gibt er einen winzigen Ton von sich.
+= Leather, brass, rye crumbs. The keys lie heavy in your pocket. With every step they make a tiny sound.
+Am linken Buffet hebt Fatma den Kopf. Sie hat es gehört. Du siehst, dass sie es gehört hat. Und sie sieht, dass du es siehst.
+= By the buffet on the left Fatma raises her head. She heard it. You can see that she heard it. And she sees that you see.
+
+@ereignis platz_leer wenn=f_emine_wahr,m_bund_klar,f_fenster,m_taschen,ereignis:schluessel
+# Der leere Stuhl
+= The empty chair
+Emine wischt sich über die Augen. Sie dreht sich zu dem Stuhl neben sich um, weil sie etwas sagen will.
+= Emine wipes her eyes. She turns to the chair beside her because she wants to say something.
+Der Stuhl ist leer. Die Tasche ist weg. Auf dem Kissen liegt ein Bleistift.
+= The chair is empty. The bag is gone. A pencil is lying on the cushion.
+emine: Sie läuft nicht weg. Das macht sie nicht. Sie geht nur dahin, wo sie den Fehler gemacht hat.
+= She isn’t running away. She doesn’t do that. She just goes back to where she made the mistake.
+Vom Turmgang her zieht ein kalter Hauch durch den Kaminsaal. Jemand hat die Bogentür offen gelassen.
+= A cold breath of air drifts through the fireplace hall from the tower passage. Somebody has left the arched door open.
++personen fatma=an_der_vitrine schneider=hinter_theke_west

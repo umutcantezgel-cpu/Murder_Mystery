@@ -362,10 +362,15 @@ class BerichtFenster extends StatefulWidget {
 }
 
 class _BerichtFensterState extends State<BerichtFenster> {
-  String? _luecke;
+  late String? _luecke = _ersteFreie;
   String? _meldung;
 
   static final _marke = RegExp(r'\{([a-z0-9_]+)\}');
+
+  /// Die erste leere Lücke in der Reihenfolge, in der man liest.
+  String? get _ersteFreie => [
+        for (final satz in widget.stand.kapitel.bericht!.saetze) ..._marke.allMatches(satz).map((m) => m.group(1)!),
+      ].where((k) => widget.stand.eingesetzt(k) == null).firstOrNull;
 
   @override
   Widget build(BuildContext context) {
@@ -380,7 +385,7 @@ class _BerichtFensterState extends State<BerichtFenster> {
       unter: l.ermittlung_bericht_anleitung,
       onZu: widget.onZu,
       kinder: [
-        for (final satz in b.saetze)
+        for (final satz in b.saetze) ...[
           Padding(
             padding: const EdgeInsets.only(top: MMass.s8),
             child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -391,20 +396,23 @@ class _BerichtFensterState extends State<BerichtFenster> {
                   _feld(teil, b, f, s),
             ]),
           ),
-        if (_luecke case final offen?) ...[
-          const SizedBox(height: MMass.s16),
-          Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: [
-            for (final (i, w) in stand.woerter(b.luecken[offen]!.liste))
-              ChoiceChip(
-                label: Text(w.text),
-                selected: stand.eingesetzt(offen) == i,
-                onSelected: (_) => setState(() {
-                  stand.setzeEin(offen, i);
-                  _meldung = null;
-                  _luecke = b.luecken.keys.where((k) => stand.eingesetzt(k) == null).firstOrNull;
-                }),
-              ),
-          ]),
+          // Die Wörter zur offenen Lücke stehen gleich unter ihrem Satz.
+          if (_luecke case final offen? when satz.contains('{$offen}'))
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: MMass.s8),
+              child: Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: [
+                for (final (i, w) in stand.woerter(b.luecken[offen]!.liste))
+                  ChoiceChip(
+                    label: Text(w.text),
+                    selected: stand.eingesetzt(offen) == i,
+                    onSelected: (_) => setState(() {
+                      stand.setzeEin(offen, i);
+                      _meldung = null;
+                      _luecke = _ersteFreie;
+                    }),
+                  ),
+              ]),
+            ),
         ],
         if (_meldung case final m?) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Semantics(liveRegion: true, child: Text(m, style: s.erzaehler.copyWith(color: f.warnung)))),
         for (final h in b.hilfen.take(hilfen)) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(h, style: s.erzaehler)),
@@ -455,7 +463,7 @@ class _BerichtFensterState extends State<BerichtFenster> {
             constraints: const BoxConstraints(minHeight: 40, minWidth: 72),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              child: Text(wort ?? '…', textAlign: TextAlign.center, style: s.text.copyWith(color: f.akzentHell)),
+              child: Text(wort ?? '…', semanticsLabel: wort ?? L.of(context).ermittlung_luecke, textAlign: TextAlign.center, style: s.text.copyWith(color: f.akzentHell)),
             ),
           ),
         ),

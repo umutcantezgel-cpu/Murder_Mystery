@@ -1,0 +1,1798 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_02",
+ "akte": "schlosskeller",
+ "nr": 2,
+ "titel": "Zwei Minuten",
+ "untertitel": "Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.",
+ "minuten": 50,
+ "start": "ost_eingang",
+ "zeit": "nacht",
+ "braucht": [
+  "f_kerzen"
+ ],
+ "nimmt": [
+  "f_steckdose",
+  "f_sprung",
+  "f_schatulle",
+  "f_plan",
+  "f_tuer_schaden",
+  "f_streit_olli",
+  "f_quittung"
+ ],
+ "ende": [
+  "ereignis:gesicht_wieder"
+ ],
+ "vorspann": [
+  "Drei Minuten nach zwölf. Das Licht brennt wieder, aber es brennt anders. Heller als vorher, und niemand mag darin stehen.",
+  "Tim hat die Sicherung wieder hineingedreht. Damir hat eine Teekanne fallen lassen. Und Serkan ist über zwei Bänke gesprungen, weil jemand auf dem Boden lag.",
+  "Jetzt sitzt Herr Schneider auf einer Kiste, hält sich ein Geschirrtuch voller Eiswürfel an den Kopf und schimpft. Das ist die gute Nachricht. Wer schimpft, dem geht es besser.",
+  "Die Kopfhörer hängen dir noch um den Hals. Darin spielt Baran leise für niemanden."
+ ],
+ "abspann": [
+  "Du schreibst die Uhrzeit in dein Notizbuch. Kurz vor eins. Bis sieben sind es sechs Stunden.",
+  "Neunzehn Leute sitzen in diesem Keller. Einer davon hat einen Schlüsselbund, der ihm nicht gehört. Und einer hatte heute Nacht zwei Gesichter.",
+  "Mit den zwei Gesichtern fängst du an."
+ ],
+ "personen": {
+  "schneider": "hinter_theke_west",
+  "serkan": [
+   11.5,
+   10.5
+  ],
+  "enes": "hinter_theke_mitte",
+  "tim": "am_sicherungskasten",
+  "tugba": "vor_theke",
+  "emine": [
+   13.5,
+   15.5
+  ],
+  "fatma": [
+   13.5,
+   14.5
+  ],
+  "johanna": "am_rechten_buffet",
+  "can": "ost_bank",
+  "zeynep": "ost_tafel_ost",
+  "olli": "west_bank_sued",
+  "kaan": "west_tafel_sued",
+  "ahmet": "am_kamin",
+  "leyla": [
+   16.5,
+   12.5
+  ],
+  "aylin": "ost_tafel_west",
+  "baran": "unter_notausgang",
+  "hakan": "saalmitte",
+  "selin": [
+   16.5,
+   15.5
+  ],
+  "dilara": [
+   13.5,
+   16.5
+  ],
+  "murat": "am_eiskuebel",
+  "meryem": "west_bank_west"
+ },
+ "fakten": [
+  {
+   "id": "f_tatort",
+   "titel": "Der Kerzenständer auf dem Boden",
+   "text": "Er liegt vor der Anrichte. Ein Arm ist verbogen. Eine Kerze steckt noch, eine ist zerbrochen, die dritte ist unter die Spüle gerollt. Jemand hat ihn benutzt und dann fallen gelassen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_wachs",
+   "titel": "Eine Spur aus rotem Wachs",
+   "text": "Die Tropfen führen von der Anrichte zur Theken-Klappe am Westende. Sie werden kleiner und hören dann auf. Wer den Ständer hielt, ging danach nach links hinaus. Oder kam von dort.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_guertel",
+   "titel": "Der abgerissene Schlüsselring",
+   "text": "Am Gürtel von Herrn Schneider hängt nur noch eine leere Lederschlaufe. Die Naht ist gerissen, nicht geschnitten. Der ganze Bund ist weg: Tor, Hoftür, Schlüsselkasten.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_gesicht",
+   "titel": "Ein grünes Gesicht",
+   "text": "Herr Schneider erinnert sich an die Vorratstür. Er machte sie auf, und im Dunkeln schwebte ein leuchtendes Gesicht. Ohne Körper. Danach weiß er nichts mehr.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_beule",
+   "titel": "Serkans Befund",
+   "text": "Eine Beule links über dem Ohr, sonst nichts. Ein einziger Schlag, nicht besonders fest. Serkan meint: „Das war kein Kämpfer. Das war jemand, der sich erschrocken hat.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_tor",
+   "titel": "Bis sieben kommt niemand hinaus",
+   "text": "Beide Türen nach draußen sind abgeschlossen, Empfang gibt es unten keinen. Um sieben kommt die Kollegin von Herrn Schneider. Sie hat den zweiten Schlüssel.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_leuchtspur",
+   "titel": "Fünf leuchtende Finger",
+   "text": "Im dunklen Vorratsraum leuchtet auf der Innenseite der Tür ein Handabdruck, blassgrün. Bei Licht ist er unsichtbar. Es ist eine linke Hand.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_marzipan",
+   "titel": "Der Torte fehlt etwas",
+   "text": "Aus der Rückseite der Torte ist ein Stück Zuckerguss gebrochen, etwa so groß wie ein Daumen. Um halb elf war sie noch ganz. Jemand hat hier gewartet und Hunger bekommen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_splitter",
+   "titel": "Ein flacher Glassplitter",
+   "text": "Er lag an der Theken-Klappe, nicht größer als ein Reiskorn. Die zerbrochene Teekanne ist aus Porzellan. Dieser Splitter ist klar, flach und sehr alt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_steckdose_tot",
+   "titel": "Die geschmolzene Steckdosenleiste",
+   "text": "Vier Stecker stecken noch darin: Kaffeemaschine, Teekocher, Tims Ladegerät und ein Kabel, das bis in den Ostsaal führt. Das Weihnachtsklebeband ist braun.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_baran_kabel",
+   "titel": "Das vierte Kabel",
+   "text": "Es gehört zu Barans Verstärker. Er hat ihn um kurz vor zwölf lauter gedreht, damit du durch die Kopfhörer nichts hörst.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_dunkel",
+   "titel": "Die Dunkelheit war Zufall",
+   "text": "Tim hat um zwei Minuten vor zwölf die Kaffeemaschine eingeschaltet, für die Torte. Mit dem Verstärker zusammen war es zu viel. Niemand konnte wissen, dass das Licht ausgeht.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_ohr_damir",
+   "titel": "Was Damir hörte",
+   "text": "Er stand am Teekocher. Erst der Knall, dann quietschte neben ihm die Vorratstür. Erst danach rief jemand: „Hab ich dich!“",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_ohr_emine",
+   "titel": "Was Emine hörte",
+   "text": "Sie saß am linken Buffet. Jemand rief: „Stehen bleiben!“ Dann das Scheppern. Und gleich darauf klimperte etwas, ganz nah an ihr vorbei.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_ohr_joanna",
+   "titel": "Was Joanna hörte",
+   "text": "Sie zählt beim Fotografieren immer mit. Zwischen „Hab ich dich!“ und „Stehen bleiben!“ lagen etwa zwanzig Sekunden. Beide Male war es Herr Schneider.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_ablauf",
+   "titel": "Zwei Minuten, der Reihe nach",
+   "text": "Knall, Tür, der erste Ruf, zwanzig Sekunden Pause, der zweite Ruf, der Schlag, die Schlüssel. Zwischen den beiden Rufen ist etwas geschehen, das niemand erzählt.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_zwei_leute",
+   "titel": "Es waren zwei",
+   "text": "Im Vorratsraum wartete jemand mit leuchtendem Gesicht. Ihn rief Herr Schneider zuerst an. Der Schlag kam aber von der anderen Seite, von der Klappe. Das war eine zweite Person.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_schluessel_hier",
+   "titel": "Der Schlüsselbund ist noch im Keller",
+   "text": "Das Klimpern lief in den Buffetsaal hinein, nicht zum Tor. Serkan stand im Windfang und hat niemanden kommen sehen. Also sind die Schlüssel noch hier. Bei jemandem.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_samt",
+   "titel": "Die Schatulle ist zugedeckt",
+   "text": "In der Vitrine liegt das blaue Samttuch über der Schatulle, ordentlich eingeschlagen, als hätte sie jemand schlafen gelegt. Um neun Uhr lag sie noch offen da.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_anhaenger",
+   "titel": "Der Messingring am Bund",
+   "text": "Am Schlüsselbund hängt ein alter Ring aus Messing mit der Zahl neun. Herr Schneider hat ihn von seinem Vorgänger. Der hatte ihn auch schon von seinem.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_kueche_luecke",
+   "titel": "Wer war wo?",
+   "text": "Um fünf vor zwölf sollten alle im Ostsaal sein. Tugba zählte zehn. Fünf fehlten ohne Erklärung: Can, Fatma, Ahmet, Olli und Wojtek.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "tatort",
+   "ort": "an_anrichte",
+   "titel": "Vor der Anrichte",
+   "text": [
+    "Hier ist es passiert. Der Kerzenständer liegt auf der Seite, daneben glänzt ein See aus geschmolzenem Eis. Jemand hat ein Stuhlkissen dazugelegt. Es ist sehr rührend und völlig nutzlos."
+   ],
+   "gibt": [
+    "f_tatort"
+   ],
+   "handgriffe": [
+    {
+     "id": "wachs",
+     "text": "Den roten Tropfen folgen",
+     "zeilen": [
+      "Du gehst in die Hocke. Tropfen, Tropfen, Pause, Tropfen. Du folgst ihnen hinter der Theke entlang, bis deine Nase an der Klappe ist. Tugba schreibt sich etwas auf."
+     ],
+     "gibt": [
+      "f_wachs"
+     ]
+    },
+    {
+     "id": "kerze",
+     "text": "Die Kerze unter der Spüle hervorholen",
+     "zeilen": [
+      "Rot, handgezogen, auf der einen Seite platt. Du stellst sie auf die Anrichte. Sie steht schief, aber sie steht."
+     ]
+    },
+    {
+     "id": "wiegen",
+     "text": "Den Ständer in die Hand nehmen",
+     "zeilen": [
+      "Am liebsten greift man ihn unten am Schaft, mit der ganzen Faust. Dort ist die Politur stumpf. Jemand hat sehr fest zugedrückt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klappe",
+   "ort": "theke_klappe",
+   "titel": "Die Theken-Klappe",
+   "text": [
+    "Ein Brett mit zwei Scharnieren am Westende der Theke. Hier endet die Wachsspur. Wer in die Küchenzeile will, muss hier durch oder ganz außen herum."
+   ],
+   "handgriffe": [
+    {
+     "id": "boden",
+     "text": "Den Boden mit der flachen Hand abtasten",
+     "zeilen": [
+      "Etwas pikst. Du hebst den Finger ins Licht. Darauf glitzert ein winziges Stück Glas."
+     ],
+     "gibt": [
+      "f_splitter"
+     ]
+    },
+    {
+     "id": "scharnier",
+     "text": "Die Klappe bewegen",
+     "zeilen": [
+      "Sie ist lautlos. Damir hat sie heute Nachmittag geölt, mit Olivenöl."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vorratsraum",
+   "ort": "vorrat_innen",
+   "titel": "Der Vorratsraum von innen",
+   "text": [
+    "Regale, eine nackte Glühbirne und ein Lichtschalter innen neben der Tür. Am Haken hängt eine Notlaterne, an die keiner gedacht hat."
+   ],
+   "wenn": [
+    "f_gesicht"
+   ],
+   "handgriffe": [
+    {
+     "id": "licht",
+     "text": "Das Licht ausschalten",
+     "zeilen": [
+      "Klick. Es wird schwarz. Du wartest, bis deine Augen aufgeben. Dann siehst du es, genau in Kopfhöhe: fünf Finger, blassgrün, wie Mondlicht.",
+      "Von draußen fragt Sibel, warum es da drin schon wieder dunkel ist."
+     ],
+     "gibt": [
+      "f_leuchtspur"
+     ]
+    },
+    {
+     "id": "torte",
+     "text": "Einmal um die Torte herumgehen",
+     "zeilen": [
+      "Von vorn ist sie ein Kunstwerk. Von hinten ist sie ein Tatort."
+     ],
+     "gibt": [
+      "f_marzipan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steckdose",
+   "ort": "hinter_theke_ost",
+   "titel": "Die Steckdosenleiste",
+   "text": [
+    "Sie ist jetzt eher eine Skulptur. In der Mitte ist das Plastik weich geworden und in Falten erstarrt."
+   ],
+   "gibt": [
+    "f_steckdose_tot"
+   ],
+   "handgriffe": [
+    {
+     "id": "kabel",
+     "text": "Dem vierten Kabel nachgehen",
+     "zeilen": [
+      "Es läuft an der Wand entlang, durch die Tür in den Ostsaal und endet unter Barans Mischpult. Unterwegs trägt es zwei Wimpel und einen Zettel: Bitte nicht stolpern."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sicherungen",
+   "ort": "am_sicherungskasten",
+   "titel": "Der Sicherungskasten",
+   "text": [
+    "Tim hat die Hauptsicherung ersetzt, die Klappe steht offen. Unter dem Zettel „Finger weg“ hat jemand ergänzt: Entschuldigung."
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen",
+     "text": "Die Sicherungen zählen",
+     "zeilen": [
+      "Acht Stück. Eine ist neu, sieben sind älter als Herr Schneider. Sie hängen alle an derselben Leitung. Darum war es überall gleichzeitig dunkel."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tor",
+   "ort": "am_aussentor",
+   "titel": "Das Außentor",
+   "text": [
+    "Du drückst die Klinke. Du ziehst. Du drückst noch einmal, weil man das eben so macht. Das Schloss ist zu, und der Wind pfeift durch das Schlüsselloch wie jemand, der es lustig findet."
+   ],
+   "handgriffe": [
+    {
+     "id": "loch",
+     "text": "Durch das Schlüsselloch sehen",
+     "zeilen": [
+      "Ein Hof, eine Laterne, ein weißer Lieferwagen. Auf dem Lieferwagen sitzt eine Eule. Eine echte. Sie sieht dich an und fliegt weg."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handykorb2",
+   "ort": "am_handykorb",
+   "titel": "Der Handykorb",
+   "text": [
+    "Er ist jetzt leer. Im Dunkeln haben alle ihre Handys herausgewühlt, um Licht zu machen. Übrig ist eine einzelne Brotkruste."
+   ],
+   "handgriffe": [
+    {
+     "id": "kruste",
+     "text": "Die Brotkruste ansehen",
+     "zeilen": [
+      "Es ist eine Brotkruste. Manchmal ist das alles."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine2",
+   "ort": "an_der_vitrine",
+   "titel": "Die Schauvitrine",
+   "text": [
+    "Alles ist still im Turmgang. Der Sprung läuft noch immer quer über die Scheibe. Dahinter liegt das blaue Samttuch, glatt gestrichen. Darunter zeichnet sich eine Schachtel ab.",
+    "Du wunderst dich kurz. Dann hustet hinter dir die Ritterrüstung, und du hast es plötzlich eilig. Es war natürlich nur der Wind."
+   ],
+   "gibt": [
+    "f_samt"
+   ],
+   "wenn": [
+    "f_schluessel_hier|f_zwei_leute"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "ruestung2",
+   "ort": "an_der_ruestung",
+   "titel": "Die Ritterrüstung",
+   "text": [
+    "Sie steht noch genauso da wie um neun. Als Zeuge wäre sie ideal. Sie steht seit dreihundert Jahren hier und hat noch nie gelogen."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "hoftuer2",
+   "ort": [
+    2.5,
+    1.5
+   ],
+   "titel": "Die Hoftür im Turm",
+   "text": [
+    "Abgeschlossen. Auf der Schwelle liegt ungestörter Staub. Hier ist heute Nacht niemand hinausgegangen."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "teekanne",
+   "ort": "hinter_theke_mitte",
+   "titel": "Die Scherben der Teekanne",
+   "text": [
+    "Porzellan, dick und weiß, mit einem halben Schwan darauf. Damir hat die Scherben nach Größe sortiert."
+   ],
+   "handgriffe": [
+    {
+     "id": "vergleichen",
+     "text": "Den Glassplitter danebenhalten",
+     "zeilen": [
+      "Kein bisschen ähnlich. Dein Splitter ist Fensterglas, und zwar solches, das noch Blasen hat."
+     ],
+     "wenn": [
+      "f_splitter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brotbeutel",
+   "ort": "am_linken_buffet",
+   "titel": "Der linke Buffettisch",
+   "text": [
+    "Sieben Sorten Gebäck, sechs davon unberührt. Daneben der große Stoffbeutel mit dem Brot. Er steht ein wenig schief."
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen2",
+     "text": "Die Brote zählen",
+     "zeilen": [
+      "Lejla schreit durch den ganzen Saal: „Hände weg! Das ist für das Frühstück!“ Du nimmst die Hände weg. Vier Sekunden später hast du ein Stück Gebäck darin."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ehrenplatz2",
+   "ort": "geburtstagsplatz",
+   "titel": "Dein Stuhl",
+   "text": [
+    "Girlande, Konfetti, eine Delle im Kissen. Hier hast du gesessen, während es geschah. Von allen Alibis in diesem Keller ist deines das beste und das peinlichste."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "zeugentafel",
+   "ort": "vor_theke",
+   "titel": "Die Papiertischdecke auf der Theke",
+   "text": [
+    "Tugba hat sie umgedreht und einen Strich quer darüber gezogen. Links steht: Licht aus. Rechts steht: Licht an. Dazwischen ist viel Platz."
+   ],
+   "wenn": [
+    "f_ohr_damir",
+    "f_ohr_emine",
+    "f_ohr_joanna"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen2",
+     "text": "Die Geräusche der Reihe nach aufschreiben",
+     "zeilen": [
+      "Jetzt haben die zwei Minuten ein Gerippe. Fehlt nur noch das Fleisch, würde Marek sagen."
+     ],
+     "raetsel": "r_toene"
+    }
+   ]
+  },
+  {
+   "id": "leiste_rechnen",
+   "ort": [
+    17.5,
+    8.5
+   ],
+   "titel": "Das Typenschild der Leiste",
+   "text": [
+    "Tims Oma hat das Klebeband genau über die wichtigste Zahl geklebt. Jetzt ist es abgeschmolzen, und man kann sie endlich lesen."
+   ],
+   "wenn": [
+    "f_steckdose_tot",
+    "f_baran_kabel"
+   ],
+   "handgriffe": [
+    {
+     "id": "rechnen",
+     "text": "Die Watt zusammenzählen",
+     "zeilen": [
+      "Du unterstreichst das Ergebnis zweimal."
+     ],
+     "raetsel": "r_strom"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "schneider",
+   "gruss": [
+    "Er sitzt auf der Kiste wie auf einem Amtsstuhl. Aus dem Geschirrtuch tropft es ihm in den Kragen.",
+    {
+     "wer": "schneider",
+     "text": "Fragen Sie nicht, wie es mir geht. Fragen Sie, wer den Boden wischt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_auftrag",
+     "frage": "Herr Schneider, was ist passiert?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Das frage ich Sie! Sie sind doch die Detektei!"
+      },
+      {
+       "wer": "ich",
+       "text": "Ich saß mit verbundenen Augen auf einem Stuhl mit Girlande."
+      },
+      "Er schließt die Augen. Vielleicht wegen der Beule.",
+      {
+       "wer": "schneider",
+       "text": "Dann sind Sie der einzige Mensch hier, der es nicht gewesen sein kann. Gut. Finden Sie raus, wer das war. Bis zum Morgen. Und fassen Sie nichts an, was glänzt."
+      }
+     ],
+     "gibt": [
+      "m_auftrag"
+     ]
+    },
+    {
+     "id": "schneider_erinnern",
+     "frage": "Woran erinnern Sie sich noch?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "An den Knall. Ich war im Kaminsaal, dann durch den Durchgang, die Hand an der Wand. Fünfundzwanzig Jahre, ich finde hier jede Tür blind. Und hinter der Vorratstür hat etwas geraschelt."
+      },
+      {
+       "wer": "schneider",
+       "text": "Ich mache auf. Und da schwebt ein Gesicht. Grün. Ohne Kopf dran."
+      },
+      {
+       "wer": "ich",
+       "text": "Ohne Körper, meinen Sie."
+      },
+      {
+       "wer": "schneider",
+       "text": "Ich meine, was ich sage! Danach ist es weg. Alles. Wie ausradiert."
+      }
+     ],
+     "gibt": [
+      "f_gesicht"
+     ],
+     "wenn": [
+      "m_auftrag"
+     ]
+    },
+    {
+     "id": "schneider_schluessel",
+     "frage": "Können Sie uns bitte das Tor aufschließen?",
+     "zeilen": [
+      "Er greift an seinen Gürtel. Dann greift er noch einmal hin. Es ist das erste Mal, dass du ihn erschrocken siehst.",
+      {
+       "wer": "schneider",
+       "text": "Der Bund ist weg."
+      },
+      {
+       "wer": "schneider",
+       "text": "Meine Kollegin kommt um sieben. Die hat noch einen. Vorher geht hier niemand raus. Und niemand rein. Das ist ein Schloss. Dafür hat man es gebaut."
+      }
+     ],
+     "gibt": [
+      "f_guertel",
+      "f_tor"
+     ],
+     "wenn": [
+      "m_auftrag"
+     ]
+    },
+    {
+     "id": "schneider_bund",
+     "frage": "Wie sieht Ihr Schlüsselbund aus?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Neun Schlüssel, ein Ring aus Messing, darauf eine Neun. Den hatte schon mein Vorgänger. Er klingt wie sonst keiner. Wenn jemand damit läuft, höre ich das durch zwei Wände."
+      }
+     ],
+     "gibt": [
+      "f_anhaenger"
+     ],
+     "wenn": [
+      "thema:schneider_schluessel"
+     ]
+    },
+    {
+     "id": "schneider_warum",
+     "frage": "Hatte jemand einen Grund, Sie zu schlagen?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Alle. Ich habe heute Abend mit jedem geschimpft. Das ist mein Beruf."
+      },
+      "Er überlegt. Man hört, wie es ihm leidtut, sehr weit hinten."
+     ],
+     "wenn": [
+      "f_beule"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_tatort"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Mein Kerzenständer. Ein Arm verbogen. Mit meinem eigenen Kerzenständer. Den habe ich heute noch poliert!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_leuchtspur"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Sag ich doch. Ich bin alt, aber ich bin nicht verrückt. Das Gesicht hatte eine Hand."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_splitter"
+     ],
+     "zeilen": [
+      "Er hält sich den Splitter nah an die Brille und will etwas sagen. Dann fasst er sich an die Beule.",
+      {
+       "wer": "schneider",
+       "text": "Altes Glas. Davon habe ich hier dreißig Fenster. Fragen Sie mich morgen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_streit_olli"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Der Große? Der hat mir seine Schuld ins Gesicht gesagt. Wer so etwas kann, der schlägt nicht im Dunkeln."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Mir ist schwindlig. Legen Sie es zu den Akten."
+    },
+    {
+     "wer": "schneider",
+     "text": "Das hat mit meinem Kopf nichts zu tun. Hoffe ich."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Nicht aufregen, nicht aufstehen, nicht schimpfen. Er macht alles drei. Ihm geht es gut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "serkan_befund",
+     "frage": "Was sagst du als Sanitäter?",
+     "zeilen": [
+      {
+       "wer": "serkan",
+       "text": "Beule links, Pupillen gleich, Laune wie immer. Ein Schlag, eher zufällig. Er war gut eine Minute weg. Wäre das Tor offen, würde ich ihn trotzdem ins Krankenhaus fahren. Das ist mein Beruf."
+      }
+     ],
+     "gibt": [
+      "f_beule"
+     ]
+    },
+    {
+     "id": "serkan_windfang",
+     "frage": "Du warst im Windfang. Ist jemand gekommen?",
+     "zeilen": [
+      {
+       "wer": "serkan",
+       "text": "Niemand. Ich stand mit der Taschenlampe am Tor und hab das Schloss angestarrt, als ob es davon aufgeht. Wer raus gewollt hätte, wäre in mich reingelaufen."
+      }
+     ],
+     "gibt": [
+      "m_windfang_leer"
+     ],
+     "wenn": [
+      "f_guertel|f_ablauf"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gesicht"
+     ],
+     "zeilen": [
+      {
+       "wer": "serkan",
+       "text": "Ein grünes Gesicht? Vor dem Schlag oder danach? Danach wäre normal. Davor ist es ein Problem für dich, nicht für mich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_tatort"
+     ],
+     "zeilen": [
+      {
+       "wer": "serkan",
+       "text": "Drei Kilo Messing. Und nur eine Beule. Wer immer das war, wollte nicht treffen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Medizinisch unauffällig."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Die Kanne ist mir runtergefallen. Die mit dem Schwan. Ich hab sie nicht fallen gelassen, sie ist gegangen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "enes_gehoert",
+     "frage": "Du warst am nächsten dran. Was hast du gehört?",
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Erst knallt es hinter mir. Dann quietscht die Vorratstür. Die quietscht in drei Tönen, die kenne ich, ich hab sie den ganzen Abend gehört. Und dann schreit er: Hab ich dich!"
+      },
+      {
+       "wer": "enes",
+       "text": "Ich hab mich hinter den Teekocher geduckt. Er ist warm und groß. Er gibt einem Halt."
+      }
+     ],
+     "gibt": [
+      "f_ohr_damir"
+     ]
+    },
+    {
+     "id": "enes_gefunden",
+     "frage": "Du hast ihn gefunden?",
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Licht an, und da liegt er. Ich sage: Herr Schneider, möchten Sie einen Tee? Was sagt man denn da sonst?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_marzipan"
+     ],
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Das war ich nicht! Diesmal war ich das nicht!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_splitter"
+     ],
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Von mir ist das nicht. Bei mir geht nur Porzellan kaputt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Ich mach dir erst mal einen Tee. Der Kocher geht noch."
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Es war nicht das Kabel. Also, es war schon das Kabel. Aber es war nicht nur das Kabel."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Ist da Strom drin? Dann frag mich lieber nicht."
+    },
+    {
+     "wer": "tim",
+     "text": "Ich hab das Licht wieder angemacht. Können wir uns darauf konzentrieren?"
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "gruss": [
+    "Sie hält Fatmas Hand. Als du kommst, lässt sie los, langsam, damit es nicht auffällt.",
+    {
+     "wer": "emine",
+     "text": "Wie geht es ihm? Wirklich, meine ich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "emine_gehoert",
+     "frage": "Du saßt hier am Tisch. Was hast du gehört?",
+     "zeilen": [
+      {
+       "wer": "emine",
+       "text": "„Stehen bleiben“, das habe ich gehört. Danach das Scheppern. Und dann ist jemand an mir vorbei, ganz schnell. Es hat geklimpert, wie bei einem Hausmeister."
+      },
+      {
+       "wer": "ich",
+       "text": "In welche Richtung?"
+      },
+      "Sie sieht auf ihre Hände. Es dauert einen Herzschlag zu lange.",
+      {
+       "wer": "emine",
+       "text": "Es war dunkel."
+      }
+     ],
+     "gibt": [
+      "f_ohr_emine"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_splitter"
+     ],
+     "zeilen": [
+      {
+       "wer": "emine",
+       "text": "Pass auf, dass du dich nicht schneidest."
+      },
+      "Mehr sagt sie nicht. Aber sie schaut nicht auf den Splitter. Sie schaut auf Fatmas Mantel."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Das kann ich dir nicht beantworten."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Er sitzt wieder, oder? Er schimpft wieder? Das ist gut. Das ist doch gut?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_wo",
+     "frage": "Wo warst du, als es dunkel wurde?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Hier. Beim Gebäck. Am linken Buffet, die ganze Zeit. Emine war neben mir."
+      },
+      "Sie dreht an einem breiten Silberring. Dann steckt sie die Hand in die Manteltasche."
+     ]
+    },
+    {
+     "id": "fatma_hilfe",
+     "frage": "Du zitterst ja.",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Mir ist nur kalt. Es ist ein Keller."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Kann ich ihm etwas bringen? Ein Kissen? Ich habe ihm schon eins hingelegt."
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Das eine Mal, dass wirklich etwas passiert, und mein Handy liegt in einem Brotkorb."
+    }
+   ],
+   "themen": [
+    {
+     "id": "johanna_gehoert",
+     "frage": "Dann beschreib mir das Bild, das du nicht gemacht hast.",
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Schwarz. Voll schwarz. Aber ich hab gezählt, das mache ich immer, wegen der Belichtung. Er ruft: Hab ich dich. Dann zwanzig Sekunden nichts. Dann ruft er: Stehen bleiben. Wieder er, aber von weiter links."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dazwischen?"
+      },
+      {
+       "wer": "johanna",
+       "text": "Getrappel. Zwei Paar Füße. Eins davon in Turnschuhen."
+      }
+     ],
+     "gibt": [
+      "f_ohr_joanna"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_leuchtspur"
+     ],
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Oh, das ist schön. Halt mal die Tür. Nein, nicht das Licht an!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Zu unscharf. Bring mir etwas mit Kontrast."
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Das stand nicht auf dem Plan. Ich habe nachgesehen. Zweimal."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tugba_zaehlen",
+     "frage": "Du hast doch bestimmt gezählt, wer im Ostsaal war.",
+     "zeilen": [
+      {
+       "wer": "tugba",
+       "text": "Natürlich! Zehn. Es hätten achtzehn sein sollen. Drei hatte ich eingeplant, die haben Aufgaben. Aber fünf waren einfach weg. Can, Fatma, Ahmet, Olli und Wojtek."
+      },
+      {
+       "wer": "tugba",
+       "text": "Ich wollte sie gerade holen. Und dann war es dunkel. Drei Punkte: Schrecken, Panik, Magnete."
+      }
+     ],
+     "gibt": [
+      "f_kueche_luecke"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_plan"
+     ],
+     "zeilen": [
+      {
+       "wer": "tugba",
+       "text": "Um null Uhr dreißig wäre Aufatmen gewesen. Ich verschiebe es."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Ich schreibe es auf. Unter Verschiedenes."
+    }
+   ]
+  },
+  {
+   "person": "baran",
+   "gruss": [
+    {
+     "wer": "baran",
+     "text": "Meine Kopfhörer! Leben sie noch? Danke. Danke. Entschuldigung, wie geht es Herrn Schneider?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "baran_kabel",
+     "frage": "Gehört dir das vierte Kabel in Tims Leiste?",
+     "zeilen": [
+      "Er sieht das Kabel an. Dann sieht er seinen Verstärker an. Dann die Decke.",
+      {
+       "wer": "baran",
+       "text": "Oh nein. Ich hab um kurz vor zwölf aufgedreht. Damit du nichts hörst! Das war ja die Idee! Bin ich schuld?"
+      },
+      {
+       "wer": "ich",
+       "text": "Am Strom ein Viertel. Am Rest nichts."
+      }
+     ],
+     "gibt": [
+      "f_baran_kabel"
+     ],
+     "wenn": [
+      "f_steckdose_tot"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_ablauf"
+     ],
+     "zeilen": [
+      {
+       "wer": "baran",
+       "text": "Das hat Rhythmus. Knall, Pause, Ruf, Pause, Schepper. Entschuldigung. Das ist geschmacklos. Aber es hat Rhythmus."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "baran",
+     "text": "Ich hab nur Bass gehört. Eigentlich höre ich ihn immer noch."
+    }
+   ]
+  },
+  {
+   "person": "hakan",
+   "gruss": [
+    {
+     "wer": "hakan",
+     "text": "Ich bin dafür, dass wir alle ruhig bleiben. Ich bin auch dafür, dass jemand anderes damit anfängt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hakan_stimmung",
+     "frage": "Wie ist die Stimmung?",
+     "zeilen": [
+      {
+       "wer": "hakan",
+       "text": "Die eine Hälfte will das Tor aufbrechen. Die andere Hälfte sieht sich an, wer neben ihr sitzt. Ich weiß nicht, was mir weniger gefällt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hakan",
+     "text": "Darüber könnte man abstimmen. Aber besser nicht jetzt."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    "Er sitzt ganz ruhig auf der Bank. Das ist das Verdächtigste, was du heute gesehen hast.",
+    {
+     "wer": "can",
+     "text": "Hey. Schlimm, oder? Echt schlimm."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_wo",
+     "frage": "Wo warst du um Mitternacht?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ich? Überall. Also nirgends. Auf dem Klo. Oben, im Turm. Da ist es sehr dunkel. Auch wenn das Licht an ist."
+      },
+      "Er redet mit der linken Hand in der Bauchtasche."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Keine Ahnung. Wirklich. Ich hab gar keine Ahnung von irgendwas."
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Can war auf dem Klo. Falls du fragst. Du hast noch nicht gefragt. Vergiss es."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zeynep_halt",
+     "frage": "Warum sagst du mir das?",
+     "zeilen": [
+      {
+       "wer": "zeynep",
+       "text": "Nur so. Teamgeist."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Weiterspielen."
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "gruss": [
+    "Er sitzt am Ende der Bank, damit neben ihm Platz ist. Niemand hat sich hingesetzt.",
+    {
+     "wer": "olli",
+     "text": "Die gucken alle. Ich hab ihn angeschrien, um elf. Das haben alle gehört."
+    }
+   ],
+   "themen": [
+    {
+     "id": "olli_wo",
+     "frage": "Wo warst du, als das Licht ausging?",
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Hier. Ich hab Wojtek gesucht. Dann war es dunkel, und ich bin stehen geblieben. Wenn ich mich im Dunkeln bewege, geht immer was kaputt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_streit_olli"
+     ],
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Ich weiß, wie das aussieht. Du musst es mir nicht vorlesen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Weiß ich nicht. Ich wünschte, ich wüsste was."
+    }
+   ]
+  },
+  {
+   "person": "kaan",
+   "gruss": [
+    {
+     "wer": "kaan",
+     "text": "Statisch gesehen steht der Keller noch. Das ist momentan das Einzige, was ich sicher weiß."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kaan_hand",
+     "frage": "Was ist mit deiner Hand?",
+     "zeilen": [
+      {
+       "wer": "kaan",
+       "text": "Nichts! Tischkante. Architekten stoßen sich ständig. Wir denken immer, die Welt ist noch ein Plan."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaan",
+     "text": "Dazu fehlt mir der Grundriss."
+    }
+   ]
+  },
+  {
+   "person": "ahmet",
+   "gruss": [
+    {
+     "wer": "ahmet",
+     "text": "Kann ich helfen? Ich räume nur ein bisschen den Kamin auf. Einer muss ja anfangen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ahmet_wo",
+     "frage": "Wo warst du um Mitternacht?",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Ich war, warte, ich wollte zum Buffet, und dann war es dunkel. Und dann war ich hier. Es ging alles so schnell."
+      },
+      "Er wischt sich die Hände an der Hose ab. Sie sind schwarz von Asche. Der Kamin ist noch warm."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Leg es doch erst mal hin. Möchtest du etwas essen?"
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "Ich mache Suppe. In einer Krise macht man Suppe."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Vorsicht, heiß."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Ich hab es euch gesagt! Seit neun Uhr sage ich es! In diesem Schloss läuft etwas herum!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_gesicht"
+     ],
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Grün?! Ohne Körper?! Ich schlafe heute im Hellen. Ich schlafe bis zum Frühling im Hellen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_samt"
+     ],
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Zugedeckt? Also ich war das nicht. Ich gehe da nie wieder hin. Vielleicht war ihr kalt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Ist das vom Gespenst? Dann nimm es weg!"
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Der Kerzenständer ist neunzehntes Jahrhundert, süddeutsch. Den Arm kann man richten. Ich kenne da jemanden."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_splitter"
+     ],
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "Mundgeblasenes Flachglas. Siehst du die Blase? So etwas gibt es in Kirchen, in alten Schränken und in Museen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Schön, aber ohne Herkunft wertlos."
+    }
+   ]
+  },
+  {
+   "person": "murat",
+   "gruss": [
+    {
+     "wer": "murat",
+     "text": "Er wollte meinen Wagen abschleppen lassen. Jetzt habe ich ihm das Eis gebracht. So ist das Leben."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "murat",
+     "text": "Das müsste man mal lüften."
+    }
+   ]
+  },
+  {
+   "person": "meryem",
+   "gruss": [
+    {
+     "wer": "meryem",
+     "text": "Um halb zwölf habe ich den Keller eingeräuchert, und eine halbe Stunde später das. Schlimmer kann es nicht mehr werden, oder?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "meryem",
+     "text": "Nadelholz. Entschuldigung, ich sage das, wenn ich nervös bin."
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "gruss": [
+    {
+     "wer": "aylin",
+     "text": "Ich habe alle Uhrzeiten notiert. Licht aus: zwei Minuten vor zwölf. Licht an: Punkt zwölf. Möchten Sie eine Kopie?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aylin",
+     "text": "Ohne Datum kann ich das nicht einordnen."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_tim",
+   "person": "tim",
+   "titel": "Tim und das Licht",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "tim",
+       "text": "Muss ich mich dafür setzen? Ich sitze schon. Okay."
+      }
+     ],
+     "hilfe": "Er sagt, er habe nichts angefasst. Was an der Leiste spricht dagegen?",
+     "behauptungen": [
+      {
+       "text": "Als es knallte, stand ich hinter der Theke. Bei der Kaffeemaschine.",
+       "mehr": [
+        {
+         "wer": "tim",
+         "text": "Zwei Meter von der Leiste weg. Vielleicht einen. Ich hab die Funken gezählt. Es waren elf."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe an der Leiste gar nichts gemacht. Die ist von allein durchgegangen.",
+       "mehr": [
+        {
+         "wer": "tim",
+         "text": "Die ist alt. Alte Sachen machen das. Meine Oma schläft auch manchmal einfach ein."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Die Kaffeemaschine steckt. Und ihr Schalter steht auf an."
+        },
+        {
+         "wer": "tim",
+         "text": "Ja. Das. Tugba hat gesagt, zur Torte gibt es Kaffee. Und auf dem Plan stand es auch."
+        }
+       ],
+       "bricht": [
+        "f_steckdose_tot"
+       ]
+      },
+      {
+       "text": "Danach bin ich sofort zum Sicherungskasten gerannt.",
+       "mehr": [
+        {
+         "wer": "tim",
+         "text": "Mit Stirnlampe. Die hab ich immer dabei. Ich hab sie nur nicht gleich gefunden. Sie war auf meiner Stirn."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "tim",
+       "text": "Dann bin ich es also gewesen. Ich hab es dunkel gemacht. Und deswegen hat ihn jemand geschlagen."
+      }
+     ],
+     "hilfe": "Er denkt, er allein sei schuld. Zeig ihm, was außerdem an der Leiste hing.",
+     "behauptungen": [
+      {
+       "text": "Es war allein meine Schuld.",
+       "mehr": [
+        {
+         "wer": "tim",
+         "text": "Er hat mich gewarnt! Er hat gesagt, mir brennt die Mütze! Und ich hab noch gelacht!"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Barans Verstärker hing auch daran. Ohne ihn hätte es gerade noch gereicht. Das konntest du nicht wissen."
+        },
+        {
+         "wer": "tim",
+         "text": "Echt? Dreihundert Watt? Oh Mann. Danke. Also nicht danke. Aber danke."
+        }
+       ],
+       "bricht": [
+        "f_baran_kabel"
+       ]
+      },
+      {
+       "text": "Niemand hat mir gesagt, ich soll sie um Punkt zwei vor zwölf einschalten.",
+       "mehr": [
+        {
+         "wer": "tim",
+         "text": "Das war einfach so. Kaffee braucht zwei Minuten. Torte um zwölf. Man rechnet halt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und im Kaminsaal ist mir unterwegs jemand entgegengekommen.",
+       "mehr": [
+        {
+         "wer": "tim",
+         "text": "Im Dunkeln. Hat mich angerempelt. Groß war er nicht. Und er hat ganz schwach geleuchtet. Ich dachte, das sind meine Augen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_steckdose_tot",
+    "f_baran_kabel",
+    "m_strom_klar"
+   ],
+   "gibt": [
+    "f_dunkel"
+   ],
+   "falsch": [
+    {
+     "wer": "tim",
+     "text": "Äh. Das hat aber nichts mit Strom zu tun, oder?"
+    },
+    {
+     "wer": "tim",
+     "text": "Sorry, ich steh gerade auf der Leitung. Haha. Nein, wirklich, ich versteh es nicht."
+    }
+   ],
+   "abbruch": [
+    "Tim sieht aus, als müsste er sich gleich hinlegen. Damir bringt ihm Tee. Dann fangt ihr noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "tim",
+     "text": "Also hat es keiner geplant. Es war einfach nur Pech."
+    },
+    {
+     "wer": "ich",
+     "text": "Ja. Und jemand hatte zwei Minuten, um einen Fehler zu machen."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_toene",
+   "art": "reihe",
+   "titel": "Was man im Dunkeln hört",
+   "text": [
+    "Alle haben etwas gehört, und jeder etwas anderes. Leg die Geräusche in die richtige Reihenfolge."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_ablauf"
+   ],
+   "teile": [
+    "Der Knall an der Steckdose",
+    "Die Vorratstür quietscht in drei Tönen",
+    "Herr Schneider ruft: „Hab ich dich!“",
+    "Getrappel von zwei Paar Füßen",
+    "Herr Schneider ruft: „Stehen bleiben!“",
+    "Der Kerzenständer scheppert über den Stein",
+    "Ein Schlüsselbund klimpert davon"
+   ]
+  },
+  {
+   "id": "r_strom",
+   "art": "auswahl",
+   "titel": "Zu viel für eine Steckdose",
+   "text": [
+    "Auf der Leiste steht, kaum noch lesbar: höchstens dreitausendfünfhundert Watt. Kaffeemaschine tausendvierhundert, Teekocher tausendachthundert, Ladegerät zwanzig, Verstärker sechshundert. Welche zwei Geräte haben sie gemeinsam zu Fall gebracht, als der Teekocher schon lief?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "m_strom_klar"
+   ],
+   "loesung": [
+    0,
+    2
+   ],
+   "optionen": [
+    "Die Kaffeemaschine",
+    "Das Ladegerät",
+    "Der Verstärker",
+    "Barans Lichterkette"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_ablauf",
+    "f_guertel"
+   ],
+   "zeilen": [
+    "Erst scheppert es, dann klimpert es davon. Aber nicht zum Tor, denn dort stand Serkan. Wer die Schlüssel hat, sitzt noch mit euch im Keller und tut so, als hätte er keine."
+   ],
+   "gibt": [
+    "f_schluessel_hier"
+   ]
+  },
+  {
+   "aus": [
+    "f_gesicht",
+    "f_wachs"
+   ],
+   "zeilen": [
+    "Das leuchtende Gesicht war im Vorratsraum. Das Wachs führt aber zur Klappe, zur anderen Seite. Herr Schneider stand genau dazwischen. Er hatte zwei Leute um sich, und keiner wusste vom anderen."
+   ],
+   "gibt": [
+    "f_zwei_leute"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_schneider",
+   "text": "Sprich mit Herrn Schneider und mit Serkan.",
+   "hilfen": [
+    "Beide sind am Westende der Theke, im Buffetsaal.",
+    "Frag Herrn Schneider, was passiert ist, woran er sich erinnert und ob er das Tor öffnen kann. Frag Serkan nach der Beule."
+   ],
+   "fertig": [
+    "f_gesicht",
+    "f_guertel",
+    "f_beule"
+   ]
+  },
+  {
+   "id": "z_tatort",
+   "text": "Untersuche den Tatort und den Vorratsraum.",
+   "hilfen": [
+    "Fang bei der Anrichte an, und folge den roten Tropfen.",
+    "Ein leuchtendes Gesicht sieht man nur im Dunkeln. Schalte im Vorratsraum das Licht aus."
+   ],
+   "wenn": [
+    "m_auftrag"
+   ],
+   "fertig": [
+    "f_tatort",
+    "f_wachs",
+    "f_leuchtspur"
+   ]
+  },
+  {
+   "id": "z_ohren",
+   "text": "Finde heraus, was in den zwei Minuten zu hören war.",
+   "hilfen": [
+    "Frag die Leute, die nah dran waren: Damir, Emine und Joanna.",
+    "Danach liegt auf der Theke eine Papiertischdecke. Bring dort die Geräusche in die richtige Reihenfolge."
+   ],
+   "wenn": [
+    "m_auftrag"
+   ],
+   "fertig": [
+    "f_ablauf"
+   ]
+  },
+  {
+   "id": "z_strom",
+   "text": "Warum wurde es dunkel?",
+   "hilfen": [
+    "Sieh dir die Steckdosenleiste am Ostende der Theke an. Vier Stecker, vier Besitzer.",
+    "Frag Baran nach dem vierten Kabel. Rechne dann am Typenschild nach.",
+    "Verhöre Tim am Sicherungskasten im Kaminsaal."
+   ],
+   "wenn": [
+    "m_auftrag"
+   ],
+   "fertig": [
+    "f_dunkel"
+   ]
+  },
+  {
+   "id": "z_denken",
+   "text": "Zieh deine Schlüsse.",
+   "hilfen": [
+    "Leg im Notizbuch zwei Fakten zusammen, die zueinander passen.",
+    "Wohin lief das Klimpern? Verbinde den Ablauf mit dem abgerissenen Schlüsselring.",
+    "Wo war das Gesicht, und wohin führt das Wachs? Verbinde die beiden."
+   ],
+   "wenn": [
+    "f_ablauf"
+   ],
+   "fertig": [
+    "f_schluessel_hier",
+    "f_zwei_leute"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "tumult",
+   "zeilen": [
+    "Baran, Marek und Wojtek haben eine Wandbank hochgehoben. Sie stehen damit im Buffetsaal und zielen auf das Tor.",
+    {
+     "wer": "baran",
+     "text": "Auf drei! Eins! Zwei!"
+    },
+    {
+     "wer": "schneider",
+     "text": "Das Tor ist von siebzehnhundertzwölf! Die Bank ist von mir! Hinstellen!"
+    },
+    "Alle sehen dich an. Du trägst schließlich den Hut."
+   ],
+   "wenn": [
+    "f_tor",
+    "f_beule"
+   ],
+   "titel": "Eine Bank als Rammbock",
+   "wahl": {
+    "frage": "Was sagst du ihnen?",
+    "optionen": [
+     {
+      "id": "versprechen",
+      "text": "„Niemand wird beschuldigt, bevor ich es beweisen kann.“",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Um sieben geht das Tor auf. Bis dahin finde ich heraus, was passiert ist. Und bis ich es weiß, ist hier jeder ein Gast."
+       },
+       "Die Bank sinkt langsam auf den Boden. Jemand atmet aus. Im Augenwinkel siehst du, wie sich Olli die Augen reibt."
+      ],
+      "gibt": [
+       "g_schloss_versprechen"
+      ]
+     },
+     {
+      "id": "streng",
+      "text": "„Eine Person hier hat die Schlüssel. Ich rate ihr, sie mir zu geben.“",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Ich gehe jetzt durch jeden Raum und stelle jede Frage zweimal. Wer mir etwas sagen will, sagt es besser vor der Suppe."
+       },
+       "Niemand sagt etwas. Die Bank sinkt auf den Boden. Neunzehn Leute rücken ein kleines Stück auseinander."
+      ],
+      "gibt": [
+       "g_schloss_streng"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gesicht_wieder",
+   "zeilen": [
+    "Du bittest Tim, das Licht noch einmal auszuschalten. Nur für zehn Sekunden. Sibel protestiert schriftlich.",
+    "Klick. Der Keller verschwindet. Neunzehn Leute halten die Luft an.",
+    "Und dann siehst du es. Hinten im Ostsaal, an der Bank, auf Hüfthöhe. Ein blassgrüner Schimmer, der durch den Stoff einer Bauchtasche dringt. Er hat zwei Augenlöcher.",
+    {
+     "wer": "ich",
+     "text": "Can. Du leuchtest."
+    },
+    "Klick. Als das Licht wieder angeht, ist Can zum ersten Mal an diesem Abend sprachlos."
+   ],
+   "wenn": [
+    "f_schluessel_hier",
+    "f_zwei_leute",
+    "f_dunkel",
+    "f_leuchtspur"
+   ],
+   "titel": "Noch einmal dunkel"
+  }
+ ]
+}

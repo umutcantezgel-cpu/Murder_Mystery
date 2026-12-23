@@ -11178,6 +11178,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n} von {m}'**
   String handgriff_stand(int n, int m);
+
+  /// No description provided for @ermittlung_luecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Lücke'**
+  String get ermittlung_luecke;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
