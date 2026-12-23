@@ -149,7 +149,8 @@ class _Karte extends StatelessWidget {
     final titel = sitzung.figurTitel(person);
     return LayoutBuilder(
       builder: (context, box) {
-        final foto = (box.maxWidth - 64).clamp(64.0, 120.0);
+        // Am PC und am Fernseher füllen die Fotos ihre Karte.
+        final foto = (box.maxWidth - 64).clamp(64.0, MRahmen.doppelseite(context) ? 200.0 : 120.0);
         return Semantics(
           button: true,
           selected: markiert,

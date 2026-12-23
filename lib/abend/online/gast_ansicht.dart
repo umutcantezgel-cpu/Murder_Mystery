@@ -8,6 +8,7 @@ import '../../l10n/lookup.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
 import '../../party/daten.dart';
+import '../../party/rueckblendebilder.dart';
 import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
@@ -267,7 +268,7 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
     case 'anklage':
       return _abschnitt(c, marke, l.online_phase_anklage, [_anklage(c)]);
     case 'finale':
-      return _abschnitt(c, marke, l.online_phase_finale, [], aktionen: _belohnungOhneGastgeber(c));
+      return _abschnitt(c, marke, l.online_phase_finale, [?_rueckblende(c)], aktionen: _belohnungOhneGastgeber(c));
     case 'aufloesung':
       return _abschnitt(c, marke, l.online_phase_aufloesung, [_aufloesung(c), ?gastEinflussAufloesung(c)], aktionen: _belohnungOhneGastgeber(c));
     // Langer Abend (M7b): nach der Auflösung der Morgen, dann das Schlussbild.
@@ -1301,6 +1302,25 @@ Widget _anklage(GastKontext c) {
           ),
         ),
     ],
+  );
+}
+
+/// Im Finale zeigt jedes Gerät die Rückblende als Bilder; den Text dazu liest
+/// der Tisch. Akten mit Simulation zeigen ihren Zeitraffer nur beim Gastgeber.
+Widget? _rueckblende(GastKontext c) {
+  final daten = c.daten;
+  final show = daten == null ? null : rueckblendebilder(daten, jText(jMap(c.v['aufloesung'])['pfad']));
+  if (daten == null || show == null) return null;
+  return Padding(
+    padding: const EdgeInsets.only(bottom: MMass.s16),
+    child: MBlatt(
+      samen: 57,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+      child: RueckblendeFoto(
+        unterschrift: daten.texte.baustein('ui.finale.rueckblende'),
+        child: RueckblendeBilder(daten: daten, show: show),
+      ),
+    ),
   );
 }
 
