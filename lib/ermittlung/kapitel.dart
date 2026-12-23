@@ -351,6 +351,7 @@ class Kapitel {
         wetter = j['wetter'] != false,
         neue = _liste(j['neue'], NeuePerson.new),
         personen = plaetze(j['personen']),
+        tot = _worte(j['tot']),
         fakten = _liste(j['fakten'], Fakt.new),
         stellen = _liste(j['stellen'], Stelle.new),
         gespraeche = _liste(j['gespraeche'], Gespraech.new),
@@ -378,6 +379,9 @@ class Kapitel {
   final bool wetter;
   final List<NeuePerson> neue;
   final Map<String, Platz?> personen;
+
+  /// Wer in diesem Kapitel nicht mehr aufsteht.
+  final List<String> tot;
   final List<Fakt> fakten;
   final List<Stelle> stellen;
   final List<Gespraech> gespraeche;

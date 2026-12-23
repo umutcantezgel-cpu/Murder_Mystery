@@ -1,7 +1,8 @@
 {
  "kapitel": [
   "geschichte_01",
-  "ravensmoor_01"
+  "ravensmoor_01",
+  "ravensmoor_02"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -17,7 +18,42 @@
   "f_crane_mappe": "ravensmoor_01",
   "f_chronik": "ravensmoor_01",
   "f_sitzordnung": "ravensmoor_01",
-  "rm_scherenschnitt": "ravensmoor_01"
+  "rm_crane_spaet": "ravensmoor_01",
+  "rm_scherenschnitt": "ravensmoor_01",
+  "f_ort_pell": "ravensmoor_02",
+  "f_taschentuch": "ravensmoor_02",
+  "f_ring_fehlt": "ravensmoor_02",
+  "f_tintenfinger": "ravensmoor_02",
+  "f_brieffehlt": "ravensmoor_02",
+  "f_wachs_tisch": "ravensmoor_02",
+  "f_sekretaer": "ravensmoor_02",
+  "f_briefe_verschoben": "ravensmoor_02",
+  "f_mappe": "ravensmoor_02",
+  "f_erbe": "ravensmoor_02",
+  "f_entwuerfe": "ravensmoor_02",
+  "f_oeffner_fehlt": "ravensmoor_02",
+  "f_soldat_fehlt": "ravensmoor_02",
+  "f_zeit": "ravensmoor_02",
+  "f_spitz": "ravensmoor_02",
+  "f_ort_marsh": "ravensmoor_02",
+  "f_uhr_steht": "ravensmoor_02",
+  "f_bote": "ravensmoor_02",
+  "f_aus_dem_haus": "ravensmoor_02",
+  "rm_plan": "ravensmoor_02",
+  "f_ort_tilly": "ravensmoor_02",
+  "f_tilly_treppe": "ravensmoor_02",
+  "rm_abendbote": "ravensmoor_02",
+  "f_ort_crane": "ravensmoor_02",
+  "f_ort_constance": "ravensmoor_02",
+  "f_luege_post": "ravensmoor_02",
+  "rm_poststempel": "ravensmoor_02",
+  "f_ort_julian": "ravensmoor_02",
+  "f_ort_hobbs": "ravensmoor_02",
+  "f_hobbs_pell": "ravensmoor_02",
+  "f_eier": "ravensmoor_02",
+  "f_ort_silas": "ravensmoor_02",
+  "f_silas_draussen": "ravensmoor_02",
+  "f_leuchter": "ravensmoor_02"
  },
  "orte": [
   "detektei"

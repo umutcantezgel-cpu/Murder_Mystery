@@ -16,10 +16,10 @@ In deiner Tasche steckt eine Einladung. „Dinner auf Ravensmoor. Kommen Sie fr�
 = In your pocket is an invitation. “Dinner at Ravensmoor. Come early. Come curious. Edmund Ravensmoor.”
 Du kennst keinen Edmund Ravensmoor. Aber es gibt Pudding, das stand auf der Rückseite.
 = You don't know any Edmund Ravensmoor. But there will be pudding. It said so on the back.
-Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schornsteinen. Aus neun davon steigt Rauch. Die übrigen sehen zu.
-= Then the fog lifts, and on the hill stands a house with fourteen chimneys. Smoke rises from nine of them. The others look on.
-Hinter dir gurgelt der Fluss unter der Brücke. Er klingt, als hätte er heute noch etwas vor.
-= Behind you the river gurgles under the bridge. It sounds as if it still has plans for tonight.
+Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schornsteinen. Über neun davon flimmert warme Luft. Die übrigen sehen zu.
+= Then the fog lifts, and on the hill stands a house with fourteen chimneys. Warm air shimmers above nine of them. The others look on.
+Hinter dir steigt der Fluss über die Brücke, ganz ohne Eile. Du bist als Letztes hinübergekommen. Zurück geht es heute nicht mehr.
+= Behind you the river climbs over the bridge, in no hurry at all. You were the last to cross. There is no going back tonight.
 
 @personen butler=bei_butler zofe=am_treppenaufgang edmund=am_schreibtisch witwe=bei_witwe neffe=am_kartentisch aerztin=am_chemiekasten anwalt=bei_anwalt koechin=bei_koechin gaertner=an_der_statue
 
@@ -191,8 +191,8 @@ Um sechs stellt Lord Edmund die Standuhr nach der Taschenuhr. Heute nicht. Die U
 = A racing paper
 Sie steckte in Julians Mantel. Am Rand hat er gerechnet, und das Ergebnis gefiel ihm nicht.
 = It was in Julian's coat. He has done sums in the margin, and he didn't like the answer.
-- Drittes Rennen: Morgenröte. Sicher! (dick unterstrichen)
-= Third race: Rosy Dawn. A certainty! (heavily underlined)
+- Drittes Rennen: Morgenröte. Sicher! Ganz sicher!
+= Third race: Rosy Dawn. A certainty! An absolute certainty!
 - Morgenröte: Letzter.
 = Rosy Dawn: last.
 - Schneider zwölf Pfund. Stall sechs. Dem kleinen Tom ein Paar Schuhe versprochen.
@@ -234,6 +234,13 @@ ich: Was ist mit der Küche?
 = What about the kitchen?
 butler: Dort steht Mrs Hobbs.
 = Mrs Hobbs is in there.
++thema zimmer wenn=thema:butler_ankunft
+# Die Brücke steht unter Wasser. Gibt es hier ein Gasthaus?
+= The bridge is under water. Is there an inn nearby?
+butler: Das nächste Gasthaus liegt auf der anderen Seite. Es liegt immer auf der anderen Seite.
+= The nearest inn is on the other side. It is always on the other side.
+butler: Ich habe mir erlaubt, Ihnen das Gästezimmer herzurichten. Es ist etwas frisch. Die Aussicht ist dafür nicht vorhanden.
+= I have taken the liberty of preparing the guest room. It is a little fresh. The view, on the other hand, does not exist.
 +thema haus wenn=thema:butler_ankunft
 # Wie lange sind Sie schon im Haus?
 = How long have you been in this house?
@@ -495,8 +502,8 @@ Lord Edmunds Brief, spiegelverkehrt. Das meiste ist verwischt.
 = Lord Edmund's letter, in mirror writing. Most of it is smudged.
 - … dreißig Jahre lang habe ich gesagt …
 = … for thirty years I have said …
-- (verwischt)
-= (smudged)
+- … hier ist alles verwischt …
+= … all smudged here …
 - … war gelogen …
 = … was a lie …
 
@@ -618,12 +625,12 @@ Er sieht zum Haus, dann auf seine Hände.
 gaertner: Das Pony sagt nichts. Ich auch nicht.
 = The pony isn't saying. Nor am I.
 +thema fluss
-# Glauben Sie, die Brücke hält?
-= Do you think the bridge will hold?
-gaertner: Nein.
-= No.
-gaertner: Bis zehn vielleicht. Der Fluss holt sie sich alle paar Jahre. Danach gibt er sie zurück. Er meint es nicht böse.
-= Until ten, perhaps. The river takes it every few years. Then it gives it back. It doesn't mean any harm.
+# Wann ist die Brücke wieder frei?
+= When will the bridge be clear again?
+gaertner: Morgen früh.
+= Tomorrow morning.
+gaertner: Der Fluss holt sie sich alle paar Jahre. Danach gibt er sie zurück. Er meint es nicht böse.
+= The river takes it every few years. Then it gives it back. It doesn't mean any harm.
 +zeige f_strauch
 Zum ersten Mal sieht er dich richtig an.
 = He looks straight at you for the first time.
@@ -736,7 +743,7 @@ Pferdesalbe. Du bereust es sofort.
 @fakt f_stiefel ding
 # Stiefel mit Kreidestaub
 = Boots with chalk dust
-Ein Paar elegante Stiefel im Schuhkasten ist weiß vom Kreidestaub. Kreide liegt nur auf der Straße in die Stadt, jenseits der Brücke.
+Ein Paar elegante Stiefel im Schuhkasten ist weiß vom Kreidestaub. Kreide liegt nur auf der Straße in die Stadt, auf der anderen Seite der Brücke.
 = A pair of elegant boots in the boot box is white with chalk dust. There is chalk only on the road to town, on the far side of the bridge.
 
 @stelle speiseschrank ort=am_speiseschrank wenn=f_senf gibt=f_senftoepfe
@@ -1117,8 +1124,8 @@ aerztin: Wer mich nicht bezahlen kann, bringt Eier. Ich habe diese Woche zweiund
 +thema edmund wenn=gruss:edmund
 # Ist Lord Edmund gesund?
 = Is Lord Edmund in good health?
-aerztin: Er hat das Herz eines Ochsen und die Laune eines Ochsen. Er wird hundert, falls ihn vorher niemand erschlägt.
-= He has the heart of an ox and the temper of an ox. He'll live to be a hundred, unless someone hits him over the head first.
+aerztin: Ein schwaches Herz und ein sehr starker Dickkopf. Ich habe ihm Ruhe verordnet. Er hat mir das Rezept zurückgegeben, mit Verbesserungen. Er wird achtzig, falls ihn vorher niemand erschlägt.
+= A weak heart and a very strong will. I prescribed rest. He gave me the prescription back, with corrections. He'll live to be eighty, unless someone hits him over the head first.
 Sie hört, was sie gesagt hat, und räuspert sich.
 = She hears what she has said and clears her throat.
 aerztin: Das war ein Scherz. Schreiben Sie das nicht auf.
@@ -1408,11 +1415,13 @@ Mrs Hobbs sprach von {ausrede}. Davon stehen noch drei Töpfe im Schrank.
 - Mrs Hobbs
 = Mrs Hobbs
 
-@ereignis e_dinner wenn=bericht zu=an_den_leuchtern
+@ereignis e_dinner wenn=bericht zu=an_den_leuchtern gibt=rm_crane_spaet
 # Dinner auf Ravensmoor
 = Dinner at Ravensmoor
 Ein Gong schlägt. Pell öffnet die Flügeltür, als würde er einen Vorhang heben.
 = A gong sounds. Pell opens the double doors as if he were raising a curtain.
+Mr Crane kommt als Letzter. Er habe noch Papiere abgelegt, streng genommen. An seinem Ärmel hängt ein winziger weißer Papierstreifen. Er pflückt ihn ab und steckt ihn ein.
+= Mr Crane is the last to arrive. He had been filing papers, strictly speaking. A tiny white strip of paper is clinging to his sleeve. He picks it off and puts it in his pocket.
 Die Suppe kommt, der Fisch kommt, und zwischen den Gängen kommt nichts als das Ticken der Uhr. Dann sagt Lady Constance: „Edmund, unser Gast ist aus London.“
 = The soup comes, the fish comes, and between the courses comes nothing but the ticking of the clock. Then Lady Constance says: “Edmund, our guest is from London.”
 edmund: Dafür kann niemand etwas.
@@ -1422,6 +1431,12 @@ Es dauert einen Augenblick, bis alle merken, dass er einen Witz gemacht hat. Jul
 Es ist, für die Dauer eines Bratens, ein glücklicher Tisch.
 = For the length of a roast, it is a happy table.
 +personen edmund=chair_27_11 witwe=chair_25_10 neffe=chair_23_10 anwalt=chair_25_12 aerztin=chair_23_12 butler=an_der_anrichte koechin=bei_koechin zofe=am_treppenaufgang gaertner=bei_gaertner
+
+@fakt rm_crane_spaet aussage amRand bleibt
+# Crane kam als Letzter zu Tisch
+= Crane was the last to the table
+Er hatte vor dem Dinner noch Papiere abgelegt. An seinem Ärmel hing ein schmaler weißer Papierstreifen.
+= He had been filing papers before dinner. A narrow white strip of paper was clinging to his sleeve.
 
 @ereignis e_testament wenn=ereignis:e_dinner,m_satt
 Lord Edmund klopft mit der Gabel an sein Wasserglas. Nummer sieben von zwölf, die für Ansprachen.
@@ -1470,13 +1485,11 @@ Mr Crane hat beim Dinner alle Gäste aus schwarzem Papier geschnitten, auch dich
 
 @ereignis donner wenn=ereignis:e_pudding zeit=nacht zu=vor_dem_portal
 # Zehn nach elf
-= Ten past eleven
-Um zehn sagst du Gute Nacht. Dein Zimmer ist eines von den neun kalten. Der Regen erzählt etwas an der Scheibe, und du schläfst ein, ehe er zum Ende kommt.
-= At ten you say goodnight. Your room is one of the nine cold ones. The rain is telling a story at the window, and you fall asleep before it gets to the end.
+= Ten past Eleven
+Um zehn sagst du Gute Nacht. Dein Zimmer gehört zu einem der fünf Schornsteine, die nur zusehen. Der Regen erzählt etwas an der Scheibe, und du schläfst ein, ehe er zum Ende kommt.
+= At ten you say goodnight. Your room belongs to one of the five chimneys that only look on. The rain is telling a story at the window, and you fall asleep before it gets to the end.
 Dann kommt ein Donner, wie du noch keinen gehört hast. Das Bett springt. Alle Lampen gehen aus, und unten in der Halle hört ein Ticken auf.
 = Then comes thunder such as you have never heard. The bed jumps. All the lamps go out, and down in the hall a ticking stops.
-Draußen reißt etwas mit einem langen Seufzer. Das ist die Brücke.
-= Outside, something gives way with a long sigh. That is the bridge.
 Du liegst im Dunkeln und zählst. Zwanzig Minuten. Dreißig. Dann ruft jemand durch das Haus, und es ist Pell, und seine Stimme ist zum ersten Mal nicht gerade.
 = You lie in the dark and count. Twenty minutes. Thirty. Then someone calls through the house, and it is Pell, and for the first time his voice is not steady.
 +personen butler=- zofe=- edmund=- witwe=- neffe=- aerztin=- anwalt=- koechin=- gaertner=-

@@ -172,7 +172,7 @@ def lies(d, id_):
         aus['zeit'] = k.werte['zeit']
     if 'trocken' in k.worte:
         aus['wetter'] = False
-    k.nimm(aus, 'braucht', 'nimmt', 'ende')
+    k.nimm(aus, 'braucht', 'nimmt', 'ende', 'tot')
     for teil in ('vorspann', 'abspann'):
         if b := d.eins(teil):
             aus[teil] = b.zeilen()

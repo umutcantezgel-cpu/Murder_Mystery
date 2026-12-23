@@ -136,7 +136,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   ({List<NpcView> npcs, Set<String> gehend}) figurenAnsicht() => (
         npcs: [
           for (final e in stand.personen.entries)
-            if (platz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: true, talkingTo: _spricht == e.key ? 'me' : null),
+            if (platz(e.value) case (final x, final y)) NpcView(id: _kennung(e.key), x: x, y: y, alive: !stand.kapitel.tot.contains(e.key), talkingTo: _spricht == e.key ? 'me' : null),
         ],
         gehend: const {},
       );

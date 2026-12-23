@@ -17,8 +17,8 @@
   "Du heißt Vale. In London klärst du Dinge auf, die andere Leute lieber im Dunkeln lassen. Diese Woche klärst du gar nichts auf. Diese Woche hast du frei.",
   "In deiner Tasche steckt eine Einladung. „Dinner auf Ravensmoor. Kommen Sie früh. Kommen Sie neugierig. Edmund Ravensmoor.“",
   "Du kennst keinen Edmund Ravensmoor. Aber es gibt Pudding, das stand auf der Rückseite.",
-  "Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schornsteinen. Aus neun davon steigt Rauch. Die übrigen sehen zu.",
-  "Hinter dir gurgelt der Fluss unter der Brücke. Er klingt, als hätte er heute noch etwas vor."
+  "Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schornsteinen. Über neun davon flimmert warme Luft. Die übrigen sehen zu.",
+  "Hinter dir steigt der Fluss über die Brücke, ganz ohne Eile. Du bist als Letztes hinübergekommen. Zurück geht es heute nicht mehr."
  ],
  "abspann": [
   "Du ziehst den Mantel über das Nachthemd und nimmst dein Notizbuch. Nur aus Gewohnheit.",
@@ -84,7 +84,7 @@
    "art": "schrift",
    "amRand": true,
    "zeilen": [
-    "Drittes Rennen: Morgenröte. Sicher! (dick unterstrichen)",
+    "Drittes Rennen: Morgenröte. Sicher! Ganz sicher!",
     "Morgenröte: Letzter.",
     "Schneider zwölf Pfund. Stall sechs. Dem kleinen Tom ein Paar Schuhe versprochen.",
     "Onkel nicht fragen. NICHT fragen."
@@ -137,7 +137,7 @@
    "bleibt": true,
    "zeilen": [
     "… dreißig Jahre lang habe ich gesagt …",
-    "(verwischt)",
+    "… hier ist alles verwischt …",
     "… war gelogen …"
    ]
   },
@@ -188,7 +188,7 @@
   {
    "id": "f_stiefel",
    "titel": "Stiefel mit Kreidestaub",
-   "text": "Ein Paar elegante Stiefel im Schuhkasten ist weiß vom Kreidestaub. Kreide liegt nur auf der Straße in die Stadt, jenseits der Brücke.",
+   "text": "Ein Paar elegante Stiefel im Schuhkasten ist weiß vom Kreidestaub. Kreide liegt nur auf der Straße in die Stadt, auf der anderen Seite der Brücke.",
    "art": "ding"
   },
   {
@@ -285,6 +285,14 @@
    "titel": "Die Sitzordnung beim Dinner",
    "text": "Lord Edmund am Kopfende, Lady Constance und Julian am Fenster, Mr Crane und Doktor Marsh am Kamin, du am Fußende.",
    "art": "ding",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "rm_crane_spaet",
+   "titel": "Crane kam als Letzter zu Tisch",
+   "text": "Er hatte vor dem Dinner noch Papiere abgelegt. An seinem Ärmel hing ein schmaler weißer Papierstreifen.",
+   "art": "aussage",
    "amRand": true,
    "bleibt": true
   },
@@ -807,6 +815,23 @@
        "wer": "butler",
        "text": "Dort steht Mrs Hobbs."
       }
+     ]
+    },
+    {
+     "id": "butler_zimmer",
+     "frage": "Die Brücke steht unter Wasser. Gibt es hier ein Gasthaus?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Das nächste Gasthaus liegt auf der anderen Seite. Es liegt immer auf der anderen Seite."
+      },
+      {
+       "wer": "butler",
+       "text": "Ich habe mir erlaubt, Ihnen das Gästezimmer herzurichten. Es ist etwas frisch. Die Aussicht ist dafür nicht vorhanden."
+      }
+     ],
+     "wenn": [
+      "thema:butler_ankunft"
      ]
     },
     {
@@ -1334,15 +1359,15 @@
     },
     {
      "id": "gaertner_fluss",
-     "frage": "Glauben Sie, die Brücke hält?",
+     "frage": "Wann ist die Brücke wieder frei?",
      "zeilen": [
       {
        "wer": "gaertner",
-       "text": "Nein."
+       "text": "Morgen früh."
       },
       {
        "wer": "gaertner",
-       "text": "Bis zehn vielleicht. Der Fluss holt sie sich alle paar Jahre. Danach gibt er sie zurück. Er meint es nicht böse."
+       "text": "Der Fluss holt sie sich alle paar Jahre. Danach gibt er sie zurück. Er meint es nicht böse."
       }
      ]
     }
@@ -1773,7 +1798,7 @@
      "zeilen": [
       {
        "wer": "aerztin",
-       "text": "Er hat das Herz eines Ochsen und die Laune eines Ochsen. Er wird hundert, falls ihn vorher niemand erschlägt."
+       "text": "Ein schwaches Herz und ein sehr starker Dickkopf. Ich habe ihm Ruhe verordnet. Er hat mir das Rezept zurückgegeben, mit Verbesserungen. Er wird achtzig, falls ihn vorher niemand erschlägt."
       },
       "Sie hört, was sie gesagt hat, und räuspert sich.",
       {
@@ -2474,6 +2499,7 @@
    "id": "e_dinner",
    "zeilen": [
     "Ein Gong schlägt. Pell öffnet die Flügeltür, als würde er einen Vorhang heben.",
+    "Mr Crane kommt als Letzter. Er habe noch Papiere abgelegt, streng genommen. An seinem Ärmel hängt ein winziger weißer Papierstreifen. Er pflückt ihn ab und steckt ihn ein.",
     "Die Suppe kommt, der Fisch kommt, und zwischen den Gängen kommt nichts als das Ticken der Uhr. Dann sagt Lady Constance: „Edmund, unser Gast ist aus London.“",
     {
      "wer": "edmund",
@@ -2484,6 +2510,9 @@
    ],
    "wenn": [
     "bericht"
+   ],
+   "gibt": [
+    "rm_crane_spaet"
    ],
    "titel": "Dinner auf Ravensmoor",
    "zu": "an_den_leuchtern",
@@ -2563,9 +2592,8 @@
   {
    "id": "donner",
    "zeilen": [
-    "Um zehn sagst du Gute Nacht. Dein Zimmer ist eines von den neun kalten. Der Regen erzählt etwas an der Scheibe, und du schläfst ein, ehe er zum Ende kommt.",
+    "Um zehn sagst du Gute Nacht. Dein Zimmer gehört zu einem der fünf Schornsteine, die nur zusehen. Der Regen erzählt etwas an der Scheibe, und du schläfst ein, ehe er zum Ende kommt.",
     "Dann kommt ein Donner, wie du noch keinen gehört hast. Das Bett springt. Alle Lampen gehen aus, und unten in der Halle hört ein Ticken auf.",
-    "Draußen reißt etwas mit einem langen Seufzer. Das ist die Brücke.",
     "Du liegst im Dunkeln und zählst. Zwanzig Minuten. Dreißig. Dann ruft jemand durch das Haus, und es ist Pell, und seine Stimme ist zum ersten Mal nicht gerade."
    ],
    "wenn": [
