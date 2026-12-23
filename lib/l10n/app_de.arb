@@ -6731,12 +6731,6 @@
   },
   "ermittlung_zur_uebersicht": "Zur Akte",
   "ermittlung_naechstes": "Nächstes Kapitel",
-  "ermittlung_noch_nicht": "So geht es noch nicht auf.",
-  "ermittlung_pruefen": "Prüfen",
-  "ermittlung_reihe_anleitung": "Zieh die Zeilen an ihren Platz, oder tippe erst die Zeile an und dann die Stelle.",
-  "ermittlung_zuordnen_anleitung": "Zieh die Kärtchen auf ihre Zeile, oder tippe eine Zeile an und wähle darunter.",
-  "ermittlung_zurueckdrehen": "Zurückdrehen",
-  "ermittlung_weiterdrehen": "Weiterdrehen",
   "ermittlung_fehler": "Dieses Kapitel lässt sich gerade nicht öffnen.",
   "ermittlung_vorlegen": "Was zeigst du {name}?",
   "@ermittlung_vorlegen": {
@@ -7143,10 +7137,6 @@
   },
   "gemeinsam_weghoeren": "Nicht zuhören",
   "@gemeinsam_weghoeren": {
-    "description": "Gemeinsam ermitteln"
-  },
-  "gemeinsam_zurueck_runde": "Zu eurer Runde",
-  "@gemeinsam_zurueck_runde": {
     "description": "Gemeinsam ermitteln"
   },
   "gemeinsam_weiter_kapitel": "Weiterspielen: {titel}",

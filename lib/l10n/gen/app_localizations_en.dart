@@ -7184,26 +7184,6 @@ class LEn extends L {
   String get ermittlung_naechstes => 'Next chapter';
 
   @override
-  String get ermittlung_noch_nicht => 'It doesn\'t work out like this yet.';
-
-  @override
-  String get ermittlung_pruefen => 'Check';
-
-  @override
-  String get ermittlung_reihe_anleitung =>
-      'Drag the lines into place, or tap a line and then the spot where it belongs.';
-
-  @override
-  String get ermittlung_zuordnen_anleitung =>
-      'Drag each card onto its line, or tap a line and choose below it.';
-
-  @override
-  String get ermittlung_zurueckdrehen => 'Turn back';
-
-  @override
-  String get ermittlung_weiterdrehen => 'Turn on';
-
-  @override
   String get ermittlung_fehler => 'This chapter can\'t be opened right now.';
 
   @override
@@ -7597,9 +7577,6 @@ class LEn extends L {
 
   @override
   String get gemeinsam_weghoeren => 'Stop listening';
-
-  @override
-  String get gemeinsam_zurueck_runde => 'Back to your group';
 
   @override
   String gemeinsam_weiter_kapitel(String titel) {

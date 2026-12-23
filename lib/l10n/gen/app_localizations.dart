@@ -12199,42 +12199,6 @@ abstract class L {
   /// **'Nächstes Kapitel'**
   String get ermittlung_naechstes;
 
-  /// No description provided for @ermittlung_noch_nicht.
-  ///
-  /// In de, this message translates to:
-  /// **'So geht es noch nicht auf.'**
-  String get ermittlung_noch_nicht;
-
-  /// No description provided for @ermittlung_pruefen.
-  ///
-  /// In de, this message translates to:
-  /// **'Prüfen'**
-  String get ermittlung_pruefen;
-
-  /// No description provided for @ermittlung_reihe_anleitung.
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh die Zeilen an ihren Platz, oder tippe erst die Zeile an und dann die Stelle.'**
-  String get ermittlung_reihe_anleitung;
-
-  /// No description provided for @ermittlung_zuordnen_anleitung.
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh die Kärtchen auf ihre Zeile, oder tippe eine Zeile an und wähle darunter.'**
-  String get ermittlung_zuordnen_anleitung;
-
-  /// No description provided for @ermittlung_zurueckdrehen.
-  ///
-  /// In de, this message translates to:
-  /// **'Zurückdrehen'**
-  String get ermittlung_zurueckdrehen;
-
-  /// No description provided for @ermittlung_weiterdrehen.
-  ///
-  /// In de, this message translates to:
-  /// **'Weiterdrehen'**
-  String get ermittlung_weiterdrehen;
-
   /// No description provided for @ermittlung_fehler.
   ///
   /// In de, this message translates to:
@@ -12894,12 +12858,6 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Nicht zuhören'**
   String get gemeinsam_weghoeren;
-
-  /// Gemeinsam ermitteln
-  ///
-  /// In de, this message translates to:
-  /// **'Zu eurer Runde'**
-  String get gemeinsam_zurueck_runde;
 
   /// Gemeinsam ermitteln
   ///

@@ -7213,26 +7213,6 @@ class LDe extends L {
   String get ermittlung_naechstes => 'Nächstes Kapitel';
 
   @override
-  String get ermittlung_noch_nicht => 'So geht es noch nicht auf.';
-
-  @override
-  String get ermittlung_pruefen => 'Prüfen';
-
-  @override
-  String get ermittlung_reihe_anleitung =>
-      'Zieh die Zeilen an ihren Platz, oder tippe erst die Zeile an und dann die Stelle.';
-
-  @override
-  String get ermittlung_zuordnen_anleitung =>
-      'Zieh die Kärtchen auf ihre Zeile, oder tippe eine Zeile an und wähle darunter.';
-
-  @override
-  String get ermittlung_zurueckdrehen => 'Zurückdrehen';
-
-  @override
-  String get ermittlung_weiterdrehen => 'Weiterdrehen';
-
-  @override
   String get ermittlung_fehler =>
       'Dieses Kapitel lässt sich gerade nicht öffnen.';
 
@@ -7630,9 +7610,6 @@ class LDe extends L {
 
   @override
   String get gemeinsam_weghoeren => 'Nicht zuhören';
-
-  @override
-  String get gemeinsam_zurueck_runde => 'Zu eurer Runde';
 
   @override
   String gemeinsam_weiter_kapitel(String titel) {
