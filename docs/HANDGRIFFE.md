@@ -176,3 +176,57 @@ Fund. `test/party_widgets/selbst_suchen_test.dart` prüft das alles. Ansehen:
 `AKTE=<akte> flutter test tool/bild/handarbeit_bogen_test.dart` (mit `NUR=e2_1` nur
 einen Teil, `GERAET=pc` für quer), je Szene einmal mit und einmal ohne das, was
 obenauf liegt.
+
+# Szenen zum Hören
+
+Alle drei gehen auch ohne Ton: Was man hört, ist zugleich zu sehen. Die Stimmen
+kommen aus dem Band des Kapitels (`kapitel`, etwa `sendeschluss_03`), `wer` ist
+die Kennung der Person dort. Ohne Aufnahme laufen die Sätze im Lesetempo mit.
+Beispiele: `test/handgriffe/hoer_szenen.dart`, Bilder: `tool/bild/hoer_bogen_test.dart`.
+
+## `tonband`: den Schnitt finden und das fehlende Stück einsetzen
+
+Im Hintergrund der Aufnahme tickt eine Uhr. Wo jemand Band herausgeschnitten
+hat, stolpert sie. Ist die Stelle gefunden, liegen Schnipsel aus dem Papierkorb
+bereit. Nur im richtigen tickt die Uhr sauber weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `kapitel` | Band mit den Stimmen |
+| `saetze` | der Reihe nach: `wer`, `name`, `text`; `schnitt: true`, wenn dahinter etwas fehlt; `knackt: true` für ein harmloses Knacken, das täuscht; `pause` in Sekunden danach |
+| `schnipsel` | `wer`, `name`, `text`; `nach` ist die Nummer des Satzes, hinter den er gehört (ab 0). Ohne `nach` ist er falsch, `warum` sagt dann den Grund. Ohne Schnipsel genügt es, die Schnitte zu finden |
+| `farbe`, `grund`, `grundfarbe` | Gerät und Tisch |
+
+## `klavier`: eine Melodie nachspielen
+
+Es spielt vor, man spielt nach, und jede Runde wird es ein Stück länger. Eine
+stumme Taste kann etwas verbergen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id`, `notizen` | wie oben |
+| `melodie` | Töne von A3 bis C7 als `D5`, `C#6`, `Bb5`; mit `:2` doppelt so lang |
+| `tempo` | Schläge je Minute, sonst 96 |
+| `teile` | Töne je Runde, etwa `[3, 5, 8]`; sonst von selbst |
+| `schwer` | `leicht` (sonst): alle Tasten leuchten beim Vorspielen; `mittel`: nur die erste neue; `schwer`: keine |
+| `stumm` | Tasten ohne Ton |
+| `versteck` | was unter der stummen Taste liegt: `id`, `was`, `name`, `text`, `farbe` |
+| `instrument` | `klavier` (sonst) oder `spieluhr` |
+
+## `stimmprobe`: eine verstellte Stimme erkennen
+
+Ein mitgeschnittener Anruf, die Stimme zu tief oder zu hoch, dazu Rauschen und
+Brummen. Drei Regler holen sie zurück. Danach vergleicht man sie mit denen, die
+in Frage kommen: Bei derselben Person laufen die Linien über die Naht weiter.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `frage`, `ende`, `id`, `notizen` | wie oben; `frage` steht beim Vergleichen, sonst „Wer ist das am Telefon?“ |
+| `kapitel` | Band mit den Stimmen |
+| `anruf` | `wer` (die echte Person, sie spricht), `name` (was auf dem Zettel steht, etwa „Unbekannt“), `text` |
+| `tempo` | so schnell lief das Band: 0.6 bis 0.8 zu tief, 1.25 bis 1.5 zu hoch, sonst 0.72 |
+| `stoerung` | welche Regler es außer dem Tempo gibt: `["rauschen", "brummen"]`, sonst beide |
+| `personen` | 2 bis 5: `id` (Person des Kapitels), `name`, `text` (ein Satz von ihr), `warum` (warum sie es nicht ist) |
+| `keine` | `true`: „Keine davon“ steht zur Wahl. Kommt von selbst, wenn die Stimme nicht in der Reihe ist |
+| `loesung` | sonst `anruf.wer`; `-` heißt, keine davon stimmt |
