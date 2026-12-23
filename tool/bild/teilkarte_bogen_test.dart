@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/detektei/filmplakat.dart' show plakatBilder;
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/party/teilen.dart';
 import 'package:mordakte_core/mordakte_core.dart';
@@ -27,7 +28,7 @@ void main() {
       await tester.pump();
       expect(tester.takeException(), isNull);
       final kontext = tester.element(find.byType(TeilKarte));
-      final png = await tester.runAsync(() => widgetAlsPng(kontext, teilKarteFuer(s), groesse: TeilKarte.groesse, pixel: 2));
+      final png = await tester.runAsync(() => widgetAlsPng(kontext, teilKarteFuer(s), groesse: TeilKarte.groesse, pixel: 2, bilder: plakatBilder(akte)));
       final datei = File('tool/e2e/fotos/teilkarte/$akte.png')..createSync(recursive: true);
       datei.writeAsBytesSync(png!);
       s.dispose();

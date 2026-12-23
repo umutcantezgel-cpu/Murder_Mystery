@@ -91,47 +91,6 @@ class MordakteWortmarke extends StatelessWidget {
   }
 }
 
-/// Kopf eines Abschnitts auf dem Schreibtisch: Marke in Messing, eine feine
-/// Linie und ein leiser Hinweis darunter.
-class SchreibtischKopf extends StatelessWidget {
-  const SchreibtischKopf({super.key, required this.marke, this.hinweis});
-
-  /// Bereits in der gewünschten Schreibweise (z. B. Versalien).
-  final String marke;
-  final String? hinweis;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = MSchrift.von(context);
-    final f = MFarben.von(context);
-    final linie = Container(
-      height: 1,
-      decoration: BoxDecoration(gradient: LinearGradient(colors: [f.akzent.withValues(alpha: 0.55), f.akzent.withValues(alpha: 0)])),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        LayoutBuilder(
-          builder: (context, box) {
-            final tp = TextPainter(
-              text: TextSpan(text: marke, style: t.marke),
-              textDirection: TextDirection.ltr,
-              textScaler: MediaQuery.textScalerOf(context),
-              maxLines: 1,
-            )..layout();
-            final breite = tp.width;
-            tp.dispose();
-            // Die Linie läuft hinter der Marke aus; passt die Marke nicht, steht sie allein.
-            if (breite + 60 > box.maxWidth) return Text(marke, style: t.marke);
-            return Row(children: [Text(marke, style: t.marke), const SizedBox(width: MMass.s12), Expanded(child: linie)]);
-          },
-        ),
-        if (hinweis != null) ...[const SizedBox(height: 2), Text(hinweis!, style: t.leise)],
-      ],
-    );
-  }
-}
-
 /// Fortschritt als Balken im Licht der Akte. Nur Bild; die Zahl steht daneben.
 class TintenBalken extends StatelessWidget {
   const TintenBalken({super.key, required this.wert, this.hoehe = 8, this.farbe});

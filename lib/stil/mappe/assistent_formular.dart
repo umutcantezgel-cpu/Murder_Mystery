@@ -225,13 +225,7 @@ class MRegisterSchritte extends StatelessWidget implements RahmenNebensache {
       excludeSemantics: true,
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.4,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('${aktuell + 1}/${namen.length}  ${namen[aktuell]}', maxLines: 1, overflow: TextOverflow.ellipsis, style: MRohSchrift.zwischentitel.copyWith(color: f.papier)),
-            const SizedBox(height: 8),
-            Row(
+        child: Row(
               children: [
                 for (var i = 0; i < namen.length; i++)
                   Expanded(
@@ -247,8 +241,6 @@ class MRegisterSchritte extends StatelessWidget implements RahmenNebensache {
                   ),
               ],
             ),
-          ],
-        ),
       ),
     );
   }

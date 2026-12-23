@@ -30,6 +30,9 @@ import 'schreibtisch.dart';
 class DetekteiSeite extends StatefulWidget {
   const DetekteiSeite({super.key});
 
+  /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr.
+  static String? zuletzt;
+
   @override
   State<DetekteiSeite> createState() => _DetekteiSeiteState();
 }
@@ -39,9 +42,6 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
 
   /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
   KartenKatalog? _katalog;
-
-  /// Zuletzt gewählter Film; wer aus einer Akte zurückkommt, steht wieder bei ihr.
-  static String? _zuletzt;
 
   @override
   void initState() {
@@ -92,14 +92,14 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
       final meta = context.watch<MetaStore>();
       final akten = snap.data ?? const <AkteInfo>[];
       final filme = _filme(l, akten, meta);
-      final stelle = filme.indexWhere((f) => f.id == _zuletzt);
+      final stelle = filme.indexWhere((f) => f.id == DetekteiSeite.zuletzt);
       final wahl = stelle < 0 ? 0 : stelle;
       final film = filme.isEmpty ? null : filme[wahl];
       final katalog = _katalog;
       final sicht = _Sicht(
         filme: filme,
         wahl: wahl,
-        onWahl: (i) => setState(() => _zuletzt = filme[i].id),
+        onWahl: (i) => setState(() => DetekteiSeite.zuletzt = filme[i].id),
         druck: switch (akten.where((a) => a.druckbar).firstOrNull) {
           final a? => () => context.go(Routes.druckmappeVon(a.id, ausDetektei: true)),
           _ => null,
@@ -338,7 +338,7 @@ class _Handzettel extends StatelessWidget {
     );
     return ColoredBox(
       color: f.grund,
-      child: SingleChildScrollView(
+      child: RollFlaeche(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -621,8 +621,8 @@ class _Eintrag extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     MGanzeWorte(titel, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 23)),
-                    if (hinweis != null) Text(hinweis!, style: MPapierSchrift.leise),
-                    if (zusatz != null) Text(zusatz!, style: MPapierSchrift.leise.copyWith(color: f.akzentHell)),
+                    if (hinweis != null) GanzeWorte(hinweis!, style: MPapierSchrift.leise),
+                    if (zusatz != null) GanzeWorte(zusatz!, style: MPapierSchrift.leise.copyWith(color: f.akzentHell)),
                   ],
                 ),
               ),

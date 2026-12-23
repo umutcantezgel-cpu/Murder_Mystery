@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../../klang/klang.dart';
 import '../kino.dart';
@@ -48,31 +51,39 @@ class MKarteikartenDialog extends StatelessWidget {
             child: Builder(
               builder: (context) {
                 final s = MSchrift.von(context);
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Align(alignment: Alignment.centerLeft, child: MSignalstrich()),
-                    const SizedBox(height: 12),
-                    MGanzeWorte(titel, stil: s.ueberschrift.copyWith(fontSize: 32), minimum: 18),
-                    const SizedBox(height: 12),
-                    Flexible(
-                      child: SingleChildScrollView(
-                        child: Column(
+                return LayoutBuilder(
+                  builder: (context, box) => SingleChildScrollView(
+                    child: _Kartenteile(
+                      hoechstens: box.maxHeight,
+                      children: [
+                        Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (text != null) Text(text!, style: s.text),
-                            if (inhalt != null) ...[const SizedBox(height: 12), inhalt!],
+                            const Align(alignment: Alignment.centerLeft, child: MSignalstrich()),
+                            const SizedBox(height: 12),
+                            MGanzeWorte(titel, stil: s.ueberschrift.copyWith(fontSize: 32), minimum: 18),
+                            const SizedBox(height: 12),
                           ],
                         ),
-                      ),
+                        SingleChildScrollView(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (text != null) Text(text!, style: s.text),
+                              if (inhalt != null) ...[const SizedBox(height: 12), inhalt!],
+                            ],
+                          ),
+                        ),
+                        if (aktionen.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 20),
+                            child: Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 8, children: aktionen),
+                          ),
+                      ],
                     ),
-                    if (aktionen.isNotEmpty) ...[
-                      const SizedBox(height: 20),
-                      Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 8, children: aktionen),
-                    ],
-                  ],
+                  ),
                 );
               },
             ),
@@ -107,4 +118,63 @@ Future<bool> frageKarteikarte(
     ),
   );
   return antwort ?? false;
+}
+
+/// Kopf, rollende Mitte und Knöpfe einer Karte. Die Knöpfe bleiben im Bild, solange der Mitte
+/// mindestens [_mitte] Pixel bleiben; bei wenig Höhe oder großer Schrift wird die Karte höher
+/// als der Platz, und das Ganze rollt.
+class _Kartenteile extends MultiChildRenderObjectWidget {
+  const _Kartenteile({required this.hoechstens, required super.children});
+
+  final double hoechstens;
+
+  static const _mitte = 130.0;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _KartenteileRender(hoechstens);
+
+  @override
+  void updateRenderObject(BuildContext context, _KartenteileRender renderObject) => renderObject.hoechstens = hoechstens;
+}
+
+class _TeilPlatz extends ContainerBoxParentData<RenderBox> {}
+
+class _KartenteileRender extends RenderBox with ContainerRenderObjectMixin<RenderBox, _TeilPlatz>, RenderBoxContainerDefaultsMixin<RenderBox, _TeilPlatz> {
+  _KartenteileRender(this._hoechstens);
+
+  double _hoechstens;
+  set hoechstens(double wert) {
+    if (wert == _hoechstens) return;
+    _hoechstens = wert;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _TeilPlatz) child.parentData = _TeilPlatz();
+  }
+
+  @override
+  void performLayout() {
+    final breite = BoxConstraints.tightFor(width: constraints.maxWidth);
+    final [kopf, mitte, ...fuss] = getChildrenAsList();
+    var rest = _hoechstens;
+    for (final k in [kopf, ...fuss]) {
+      k.layout(breite, parentUsesSize: true);
+      rest -= k.size.height;
+    }
+    mitte.layout(breite.copyWith(maxHeight: math.max(rest, _Kartenteile._mitte)), parentUsesSize: true);
+    var y = 0.0;
+    for (final k in [kopf, mitte, ...fuss]) {
+      (k.parentData! as _TeilPlatz).offset = Offset(0, y);
+      y += k.size.height;
+    }
+    size = constraints.constrain(Size(constraints.maxWidth, y));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }

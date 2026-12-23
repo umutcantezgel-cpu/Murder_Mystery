@@ -373,7 +373,7 @@ class RueckblendeFoto extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(4),
               child: SizedBox(
-                height: math.max(240.0, MediaQuery.sizeOf(context).height * (MRahmen.doppelseite(context) ? 0.45 : 0.38)),
+                height: math.max(MediaQuery.textScalerOf(context).scale(170).clamp(240.0, 340.0), MediaQuery.sizeOf(context).height * (MRahmen.doppelseite(context) ? 0.45 : 0.38)),
                 // Eigene Ebene: Die Szene malt in jedem Bild neu, das Papier nicht.
                 child: RepaintBoundary(child: child),
               ),

@@ -87,7 +87,7 @@ class Plattenkiste extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l.platten_titel, style: MPapierSchrift.ueberschrift),
+              GanzeWorte(l.platten_titel, style: MPapierSchrift.ueberschrift),
               const SizedBox(height: MMass.s8),
               Text(l.platten_hinweis, style: MPapierSchrift.leise),
               const SizedBox(height: MMass.s16),

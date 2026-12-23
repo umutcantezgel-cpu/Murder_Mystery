@@ -61,6 +61,8 @@ Future<void> _warten(WidgetTester tester, {Finder? bis}) async {
 }
 
 Future<void> _tippen(WidgetTester tester, String text, {Finder? bis}) async {
+  await tester.ensureVisible(find.text(text).first);
+  await tester.pump();
   await tester.tap(find.text(text).first);
   await _warten(tester, bis: bis);
 }

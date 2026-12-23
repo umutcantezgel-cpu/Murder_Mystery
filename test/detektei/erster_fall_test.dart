@@ -64,6 +64,8 @@ void main() {
   testWidgets('Neu in der Detektei: „Sofort ermitteln“ öffnet einen Solo-Abend im Schlosskeller', (tester) async {
     final state = await _oeffnen(tester, MetaStore.memory()..name = 'Ada');
     expect(find.text('Dein erster Fall'), findsOneWidget);
+    await tester.ensureVisible(find.text('Sofort ermitteln'));
+    await tester.pump();
     await tester.tap(find.text('Sofort ermitteln'));
     await _warten(tester, bis: find.byType(AbendSeite));
     final s = tester.element(find.byType(AbendSeite)).read<AbendHalter>().sitzung!;
@@ -92,6 +94,8 @@ void main() {
     expect(find.text('Dein erster Fall'), findsNothing, reason: 'Erst den abgelegten Abend fortsetzen');
     expect(find.text('Abend fortsetzen'), findsOneWidget);
     // Wer den abgelegten Abend verwirft, findet den ersten Fall wieder.
+    await tester.ensureVisible(find.text('Abend verwerfen'));
+    await tester.pump();
     await tester.tap(find.text('Abend verwerfen'));
     await _warten(tester, bis: find.text('Dein erster Fall'));
     expect(find.text('Dein erster Fall'), findsOneWidget);

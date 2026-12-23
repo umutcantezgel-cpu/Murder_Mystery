@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
+import 'akte_bausteine.dart' show akteTonText;
 import 'akten.dart';
 
 /// Ein Titel im Programm: eine Akte oder eine Kampagne. Mehr braucht die Startseite nicht, um
@@ -101,6 +102,9 @@ class Plakatfiguren extends StatelessWidget {
     errorBuilder: (_, _, _) => const SizedBox.shrink(),
   );
 }
+
+/// Die Bilder, die ein Plakat braucht: Wer es abseits des Bildschirms zeichnet, lädt sie vorher.
+List<ImageProvider> plakatBilder(String akte) => [AssetImage(Kulissenbild.pfad(akte, 1)), AssetImage('assets/plakate/$akte.webp')];
 
 /// Das Filmplakat einer Akte: Raum, Leute, Schriftzug.
 class Filmplakat extends StatelessWidget {
@@ -202,6 +206,12 @@ class _PlakatreiheState extends State<Plakatreihe> {
   static const _luecke = 14.0;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.gewaehlt > 0) WidgetsBinding.instance.addPostFrameCallback((_) => _zeigen(sofort: true));
+  }
+
+  @override
   void didUpdateWidget(Plakatreihe alt) {
     super.didUpdateWidget(alt);
     if (alt.gewaehlt != widget.gewaehlt) WidgetsBinding.instance.addPostFrameCallback((_) => _zeigen());
@@ -213,12 +223,12 @@ class _PlakatreiheState extends State<Plakatreihe> {
     super.dispose();
   }
 
-  void _zeigen() {
+  void _zeigen({bool sofort = false}) {
     if (!mounted || !_rolle.hasClients) return;
     final p = _rolle.position;
     final mitte = widget.gewaehlt * (widget.breite + _luecke) + widget.breite / 2 + widget.rand - p.viewportDimension / 2;
     final ziel = mitte.clamp(0.0, p.maxScrollExtent);
-    MBewegung.ruhig(context) ? _rolle.jumpTo(ziel) : _rolle.animateTo(ziel, duration: MBewegung.normal(context), curve: Curves.easeOutCubic);
+    sofort || MBewegung.ruhig(context) ? _rolle.jumpTo(ziel) : _rolle.animateTo(ziel, duration: MBewegung.normal(context), curve: Curves.easeOutCubic);
   }
 
   @override
@@ -272,3 +282,9 @@ class _PlakatreiheState extends State<Plakatreihe> {
 /// Angaben einer Akte für ihre Marke: Nummer und Besetzung.
 String aktenmarke(L l, AkteInfo a, int index) =>
     [l.start_akte_nummer(akteNummer(index)), if (a.minRollen != null && a.maxRollen != null) l.detektei_personen(a.minRollen!, a.maxRollen!)].join('  ·  ');
+
+/// Ton und Besetzung einer Akte („Noir  ·  4 bis 8 Personen“).
+String aktenAngaben(L l, AkteInfo a) => [
+      if (a.ton.isNotEmpty) akteTonText(l, a.ton),
+      if (a.minRollen != null && a.maxRollen != null) l.detektei_personen(a.minRollen!, a.maxRollen!),
+    ].join('  ·  ');

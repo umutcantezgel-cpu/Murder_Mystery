@@ -98,9 +98,9 @@ class _ErsterFallState extends State<ErsterFall> {
           runSpacing: MMass.s12,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            MKnopf(text: l.erster_fall_los, icon: Icons.search_rounded, gross: true, onPressed: _laeuft ? null : _los),
-            MKnopf(text: l.start_eigener_abend, art: MKnopfArt.zweit, onPressed: () => context.go(Routes.abendNeu)),
-            MKnopf(text: l.detektei_beitreten, art: MKnopfArt.leise, onPressed: () => context.go(Routes.beitreten)),
+            MKnopf(text: l.erster_fall_los, icon: Icons.search_rounded, gross: true, ganzeWorte: true, onPressed: _laeuft ? null : _los),
+            MKnopf(text: l.start_eigener_abend, art: MKnopfArt.zweit, ganzeWorte: true, onPressed: () => context.go(Routes.abendNeu)),
+            MKnopf(text: l.detektei_beitreten, art: MKnopfArt.leise, ganzeWorte: true, onPressed: () => context.go(Routes.beitreten)),
           ],
         ),
         const SizedBox(height: MMass.s8),

@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../kino.dart';
 import '../tokens.dart';
@@ -167,7 +170,7 @@ class MRahmen extends StatelessWidget {
                 constraints: const BoxConstraints(maxWidth: MMass.breite),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(MMass.s20, MMass.s12, MMass.s20, MMass.s12),
-                  child: Wrap(alignment: WrapAlignment.end, spacing: MMass.s12, runSpacing: MMass.s8, children: aktionen),
+                  child: _Fussleiste(haupt: aktionen.lastIndexWhere((a) => a is RahmenKnopf && (a as RahmenKnopf).hauptaktion), children: aktionen),
                 ),
               ),
             ),
@@ -317,4 +320,87 @@ class _SpaltenRolleState extends State<_SpaltenRolle> {
           ),
         ),
       );
+}
+
+/// Die Knöpfe unter einer einspaltigen Seite: Die Hauptaktion nimmt, was die anderen in ihrer
+/// Zeile übrig lassen. Passt das nicht, steht sie unten über die ganze Breite.
+class _Fussleiste extends MultiChildRenderObjectWidget {
+  const _Fussleiste({required this.haupt, required super.children});
+
+  /// Platz der Hauptaktion unter den Kindern, -1 ohne.
+  final int haupt;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _FussleisteRender(haupt);
+
+  @override
+  void updateRenderObject(BuildContext context, _FussleisteRender renderObject) => renderObject.haupt = haupt;
+}
+
+class _FussPlatz extends ContainerBoxParentData<RenderBox> {}
+
+class _FussleisteRender extends RenderBox
+    with ContainerRenderObjectMixin<RenderBox, _FussPlatz>, RenderBoxContainerDefaultsMixin<RenderBox, _FussPlatz> {
+  _FussleisteRender(this._haupt);
+
+  static const _luecke = MMass.s12;
+  static const _zeile = MMass.s8;
+
+  int _haupt;
+  set haupt(int wert) {
+    if (wert == _haupt) return;
+    _haupt = wert;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _FussPlatz) child.parentData = _FussPlatz();
+  }
+
+  @override
+  void performLayout() {
+    final breite = constraints.maxWidth;
+    final lose = BoxConstraints(maxWidth: breite);
+    final kinder = getChildrenAsList();
+    for (final k in kinder) {
+      k.layout(lose, parentUsesSize: true);
+    }
+    final haupt = _haupt >= 0 && _haupt < kinder.length ? kinder[_haupt] : null;
+    // Zeilen aus den übrigen Knöpfen, die Hauptaktion zuletzt.
+    final zeilen = <List<RenderBox>>[[]];
+    var belegt = 0.0;
+    for (final k in [...kinder.where((k) => k != haupt), ?haupt]) {
+      final dazu = k.size.width + (zeilen.last.isEmpty ? 0 : _luecke);
+      if (belegt + dazu > breite + 0.5 && zeilen.last.isNotEmpty) {
+        zeilen.add([]);
+        belegt = k.size.width;
+      } else {
+        belegt += dazu;
+      }
+      zeilen.last.add(k);
+    }
+    var y = 0.0;
+    for (final z in zeilen) {
+      if (z.isEmpty) continue;
+      if (z.last == haupt) {
+        final rest = breite - [for (final k in z.take(z.length - 1)) k.size.width + _luecke].fold(0.0, (a, b) => a + b);
+        haupt!.layout(BoxConstraints.tightFor(width: rest), parentUsesSize: true);
+      }
+      final hoehe = [for (final k in z) k.size.height].reduce(math.max);
+      var x = 0.0;
+      for (final k in z) {
+        (k.parentData! as _FussPlatz).offset = Offset(x, y + (hoehe - k.size.height) / 2);
+        x += k.size.width + _luecke;
+      }
+      y += hoehe + _zeile;
+    }
+    size = constraints.constrain(Size(breite, math.max(0, y - _zeile)));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }
