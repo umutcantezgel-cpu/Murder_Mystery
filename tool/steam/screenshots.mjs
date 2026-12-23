@@ -28,10 +28,19 @@ const ansichten = [
   ['10-diashow', '?party=schlosskeller&pfad=ahmet&n=6&bis=intro#/party', 26000, []],
   ['11-karte-sendeschluss', abend('sendeschluss', 'entscheidungen'), 22000, karte],
   ['12-aktenwahl', '?screen=neu', 16000, ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowDown', 1500]],
+  ['13-aussagen', abend('nachtexpress', 'gespraeche', '&solo=1'), 12000, []],
+  ['14-karte-siegel', abend('siegel', 'entscheidungen'), 24000, karte],
+  ['15-karte-abendfrieden', abend('abendfrieden', 'entscheidungen'), 24000, karte],
 ];
 
 const nur = process.argv.slice(2);
-const offen = ansichten.filter(([n]) => !nur.length || nur.some((x) => n.includes(x)));
+// Eine Akte, die dieser Stand noch nicht enthält, überspringen.
+const gebaut = await fs.readFile(path.join(repo, 'content/party/akten.json'), 'utf8');
+const vorhanden = (route) => {
+  const akte = /[?&](?:party|akte)=([a-z_]+)/.exec(route)?.[1];
+  return !akte || gebaut.includes(`"${akte}"`);
+};
+const offen = ansichten.filter(([n, route]) => (!nur.length || nur.some((x) => n.includes(x))) && vorhanden(route));
 await fs.mkdir(ziel, { recursive: true });
 const server = await starteServer(path.join(repo, 'build/web'));
 const base = `http://127.0.0.1:${server.address().port}/`;

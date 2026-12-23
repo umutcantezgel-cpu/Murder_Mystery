@@ -223,14 +223,14 @@ class _GewoelbeSeiteState extends State<GewoelbeSeite> {
         ),
       );
 
-  Widget _laden() => const Center(
+  Widget _laden() => Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(width: 30, height: 30, child: CircularProgressIndicator(strokeWidth: 2.5, color: K9.akzent)),
-              SizedBox(height: 16),
+              const SizedBox(width: 30, height: 30, child: CircularProgressIndicator(strokeWidth: 2.5, color: K9.akzent)),
+              const SizedBox(height: 16),
               Text(GewoelbeTexte.laden, textAlign: TextAlign.center, style: Keller.text),
             ],
           ),

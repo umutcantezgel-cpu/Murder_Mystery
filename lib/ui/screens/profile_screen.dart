@@ -116,7 +116,7 @@ class ProfileScreen extends StatelessWidget {
             Plattenkiste(akten: meta.akten),
             const SizedBox(height: MMass.s32),
             _Erfolge(meta: meta),
-            if (!breit) ...[const SizedBox(height: MMass.s32), const Sprachkarte(), const SizedBox(height: MMass.s24), const _Tonregler()],
+            if (!breit) ...[const SizedBox(height: MMass.s32), const Sprachkarte(), const SizedBox(height: MMass.s24), const _Tonregler(child: HandyEinstellungen())],
             const SizedBox(height: MMass.s16),
             MKnopf(text: l.recht_titel, art: MKnopfArt.zweit, icon: Icons.gavel_rounded, breit: true, onPressed: () => RechtSeite.oeffnen(context)),
             const SizedBox(height: MMass.s16),
@@ -129,17 +129,19 @@ class ProfileScreen extends StatelessWidget {
 
 /// Ton auf einer Karteikarte ([TonEinstellungen]).
 class _Tonregler extends StatelessWidget {
-  const _Tonregler();
+  const _Tonregler({this.child = const TonEinstellungen()});
+
+  final Widget child;
 
   @override
-  Widget build(BuildContext context) => const MBlatt(
+  Widget build(BuildContext context) => MBlatt(
         art: PapierArt.karteikarte,
         kopfLinie: 7,
         linien: false,
         neigung: -0.003,
         samen: 83,
-        padding: EdgeInsets.fromLTRB(18, 16, 18, 8),
-        child: TonEinstellungen(),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
+        child: child,
       );
 }
 

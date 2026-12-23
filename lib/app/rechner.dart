@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../stil/eingabe.dart';
+import '../stil/schriften.dart';
 import 'steuergeraet.dart';
 
 /// Die App als Programm am Rechner (Windows, Linux, macOS, Steam Deck):
@@ -22,6 +23,7 @@ class Rechner {
   static const _schluesselVollbild = 'mordakte.rechner.vollbild';
   static const _schluesselGroesse = 'mordakte.rechner.groesse';
   static const _schluesselRuhig = 'mordakte.rechner.ruhig';
+  static const _schluesselKlar = 'mordakte.anzeige.klare_schrift';
 
   /// Stufen für „Größe der Oberfläche“.
   static const groessen = [0.85, 1.0, 1.15, 1.3];
@@ -42,6 +44,11 @@ class Rechner {
   /// Einmal beim Start: stellt Vollbild und Größe der letzten Sitzung wieder her.
   /// Beim ersten Start am Rechner beginnt das Spiel im Vollbild.
   Future<void> starten() async {
+    try {
+      MKlareSchrift.setze((await SharedPreferences.getInstance()).getBool(_schluesselKlar) ?? false);
+    } catch (e) {
+      debugPrint('ANZEIGE start fehler $e');
+    }
     if (!skaliert) return;
     if (aktiv) {
       _kanal.setMethodCallHandler((aufruf) async {
@@ -106,6 +113,14 @@ class Rechner {
     ruhig.value = wert;
     try {
       await (await SharedPreferences.getInstance()).setBool(_schluesselRuhig, wert);
+    } catch (_) {}
+  }
+
+  /// „Klare Schrift“ gilt auf allen Geräten, auch am Handy.
+  Future<void> setzeKlareSchrift(bool wert) async {
+    MKlareSchrift.setze(wert);
+    try {
+      await (await SharedPreferences.getInstance()).setBool(_schluesselKlar, wert);
     } catch (_) {}
   }
 

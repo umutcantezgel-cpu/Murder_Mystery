@@ -147,7 +147,7 @@ class RueckblendeText extends StatelessWidget {
                 // Großes Anführungszeichen als Zierde (Symbol statt Text).
                 Icon(Icons.format_quote_rounded, size: 36, color: MRoh.tinte.withValues(alpha: 0.55)),
                 const SizedBox(height: 2),
-                Text(sitzung.text(kennung), style: MPapierSchrift.erzaehler.copyWith(fontStyle: FontStyle.italic, height: 1.7)),
+                Text(sitzung.text(kennung), style: MPapierSchrift.erzaehler.copyWith(fontStyle: MKlareSchrift.kursive, height: 1.7)),
                 const SizedBox(height: 12),
                 Align(
                   alignment: Alignment.centerRight,

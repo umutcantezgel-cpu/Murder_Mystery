@@ -5598,4 +5598,13 @@ class LDe extends L {
 
   @override
   String get pult_zeitansage => 'Restzeit ansagen';
+
+  @override
+  String get klare_schrift => 'Klare Schrift';
+
+  @override
+  String get klare_schrift_an => 'Klare Schrift ist an';
+
+  @override
+  String get klare_schrift_aus => 'Klare Schrift ist aus';
 }

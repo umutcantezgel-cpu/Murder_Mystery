@@ -43,7 +43,7 @@ class MappenTeil extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(GewoelbeTexte.mappenErklaerung, style: Keller.text),
+        Text(GewoelbeTexte.mappenErklaerung, style: Keller.text),
         const SizedBox(height: 8),
         BesetzungsLeiste(rollen: rollen, onBesetzung: onBesetzung),
         const SizedBox(height: 8),

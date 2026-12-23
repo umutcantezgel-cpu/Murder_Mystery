@@ -5584,4 +5584,13 @@ class LEn extends L {
 
   @override
   String get pult_zeitansage => 'Announce the time left';
+
+  @override
+  String get klare_schrift => 'Clear font';
+
+  @override
+  String get klare_schrift_an => 'Clear font is on';
+
+  @override
+  String get klare_schrift_aus => 'Clear font is off';
 }

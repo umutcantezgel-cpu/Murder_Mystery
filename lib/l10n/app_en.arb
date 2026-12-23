@@ -1581,5 +1581,8 @@
   "einladung_name": "Invitation",
   "einladung_datei": "Invitation {titel}",
   "tonprobe_hoeren": "Try the voice",
-  "pult_zeitansage": "Announce the time left"
+  "pult_zeitansage": "Announce the time left",
+  "klare_schrift": "Clear font",
+  "klare_schrift_an": "Clear font is on",
+  "klare_schrift_aus": "Clear font is off"
 }
