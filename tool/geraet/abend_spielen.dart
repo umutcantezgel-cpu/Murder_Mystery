@@ -449,6 +449,13 @@ class _Spieler {
   Future<void> _verhoer(ErmittlungsKarte karte, Verhoer v) async {
     final stand = karte.stand;
     [...v.wenn.where((w) => !w.startsWith('!')), for (final r in v.runden) for (final b in r.behauptungen) ...b.bricht].forEach(stand.merke);
+    // Was dadurch geschieht, soll vorbei sein, bevor das Verhör beginnt.
+    for (var i = 0; i < 6 && stand.anstehend != null; i++) {
+      karte.versetze(stand.personen[v.person]!);
+      karte.onZiel(person: v.person);
+      await _warten(1500);
+      await _liesAus();
+    }
     await _liesAus();
     karte.versetze(stand.personen[v.person]!);
     karte.onZiel(person: v.person);
