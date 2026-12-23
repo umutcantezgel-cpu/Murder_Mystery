@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+
+import 'handgriff.dart';
+import 'nahaufnahme.dart';
+
+export 'handgriff.dart';
+
+/// Die eine Tür zu allen Handgriffen: baut aus [szene] die passende Spielszene.
+/// Das Feld `handgriff` nennt die Art ([HandgriffArt]). [onFertig] kommt, wenn
+/// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
+/// sich die Seite).
+class HandgriffSzene extends StatelessWidget {
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck});
+
+  final Map<String, Object?> szene;
+  final ValueChanged<HandgriffErgebnis> onFertig;
+  final VoidCallback? onZurueck;
+
+  @override
+  Widget build(BuildContext context) {
+    void zurueck() => onZurueck != null ? onZurueck!() : Navigator.maybeOf(context)?.maybePop();
+    return Material(
+      type: MaterialType.transparency,
+      child: Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+    );
+  }
+}
