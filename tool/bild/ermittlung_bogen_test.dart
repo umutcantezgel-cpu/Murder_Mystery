@@ -1,0 +1,123 @@
+// Bildwerkstatt: ein Kapitel der langen Geschichte in der echten Spielwelt: Stellen aus der Nähe,
+// Gespräche und der Grundriss. Keine Behauptungen; nur zum Ansehen. Aufruf:
+//   KAPITEL=ravensmoor_01 GERAET=handy flutter test tool/bild/ermittlung_bogen_test.dart  →  build/bild/ermittlung/
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/karte.dart';
+import 'package:mordakte/ermittlung/seite.dart';
+import 'package:mordakte/game/game_view.dart';
+import 'package:mordakte/l10n/lookup.dart';
+import 'package:mordakte/l10n/sprache.dart' as app;
+import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stil/stil.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../test/schriften.dart';
+
+const _geraete = {'handy': Size(390, 844), 'pc': Size(1600, 900)};
+
+void main() {
+  final geraet = Platform.environment['GERAET']?.split(',');
+  final kapitel = Platform.environment['KAPITEL'] ?? 'ravensmoor_01';
+  final sprache = Platform.environment['SPRACHE'] ?? 'de';
+
+  setUpAll(() async {
+    app.sprache.value = sprache;
+    await ladeSchriften();
+    final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
+  });
+
+  for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
+    if (geraet != null && !geraet.contains(name)) continue;
+    testWidgets(name, (t) async {
+      SharedPreferences.setMockInitialValues({});
+      t.view.physicalSize = groesse;
+      t.view.devicePixelRatio = 1;
+      final rahmen = GlobalKey();
+
+      Future<void> warte([int mal = 6]) async {
+        for (var i = 0; i < mal; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await t.pump(const Duration(milliseconds: 250));
+        }
+      }
+
+      Future<void> bild(String seite) async {
+        await t.runAsync(() async {
+          final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+          final png = await b.toByteData(format: ui.ImageByteFormat.png);
+          File('build/bild/ermittlung/${name}_${kapitel}_$seite.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(png!.buffer.asUint8List());
+          b.dispose();
+        });
+        for (Object? f = t.takeException(); f != null; f = t.takeException()) {
+          debugPrint('$name $seite: $f');
+        }
+      }
+
+      final tippen = find.byKey(const ValueKey('szene-tippen'));
+      Future<void> lies() async {
+        for (var i = 0; i < 60 && tippen.evaluate().isNotEmpty; i++) {
+          await t.tap(tippen.last, warnIfMissed: false);
+          await warte(1);
+        }
+      }
+
+      await t.pumpWidget(RepaintBoundary(
+        key: rahmen,
+        child: ChangeNotifierProvider<MetaStore>.value(
+          value: MetaStore.memory(),
+          child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildMordakteTheme(), locale: Locale(sprache), supportedLocales: L.supportedLocales, localizationsDelegates: L.localizationsDelegates, home: ErmittlungSeite(kapitel: kapitel)),
+        ),
+      ));
+      await warte(12);
+      await lies();
+      await warte(24);
+      final karte = t.widget<GameView>(find.byType(GameView)).session as ErmittlungsKarte;
+      await bild('karte');
+      Future<void> hinaus() async {
+        await lies();
+        for (var i = 0; i < 4 && find.byIcon(Icons.close_rounded).evaluate().isNotEmpty; i++) {
+          await t.tap(find.byIcon(Icons.close_rounded).last, warnIfMissed: false);
+          await warte(2);
+          await lies();
+        }
+      }
+
+      final k = karte.stand.kapitel;
+      var nr = 0;
+      for (final s in k.stellen.where((s) => s.wenn.isEmpty && s.handgriffe.any((h) => h.wenn.isEmpty)).take(4)) {
+        karte.versetze(s.platz);
+        karte.onZiel(stelle: s);
+        await warte(8);
+        if (nr == 0) await bild('stelle_text');
+        await lies();
+        await warte(6);
+        await bild('stelle_${nr++}');
+        await hinaus();
+      }
+      nr = 0;
+      for (final p in karte.stand.personen.keys.take(2).toList()) {
+        karte.versetze(karte.stand.personen[p]!);
+        karte.onZiel(person: p);
+        await warte(2);
+        await lies();
+        await warte(6);
+        await bild('gespraech_${nr++}');
+        await hinaus();
+      }
+      await t.tap(find.byIcon(Icons.map_outlined).first, warnIfMissed: false);
+      await warte(4);
+      await bild('plan');
+    });
+  }
+}

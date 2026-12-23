@@ -13,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/bausteine.dart';
 import 'package:mordakte/ermittlung/entscheidung.dart';
 import 'package:mordakte/ermittlung/fenster.dart';
+import 'package:mordakte/ermittlung/fundstelle.dart';
+import 'package:mordakte/ermittlung/gespraech.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/kapitelende.dart';
 import 'package:mordakte/ermittlung/laden.dart';
@@ -147,7 +149,28 @@ void main() {
       await bild('lesung1', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(1));
       await bild('lesung2', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(2));
       await bild('funde', vor('siegel_03', (_) => lesung('siegel_03', const [], neu: voll.notizbuch.take(3).toList())));
-      await bild('gespraech', vor('siegel_03', (_) => GespraechsFenster(stand: voll, person: gespraech.person, sprecher: sprecher('siegel_03', gespraech.person)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {})));
+      for (final (i, id) in ['siegel_03', 'ravensmoor_01', 'ravensmoor_09', 'schlosskeller_03'].indexed) {
+        final k = kapitel[id]!.kapitel;
+        // Einmal ganz am Anfang, sonst mit allem, was man wissen kann.
+        final s = ErmittlungsStand(k, gemeinsam: const {}, mitgebracht: kapitel[id]!.mitgebracht);
+        for (final x in [for (final g in k.gespraeche) for (final t in g.themen) ...t.wenn, if (i > 0) for (final v in k.verhoere) ...v.wenn]) {
+          s.merke(x);
+        }
+        for (final x in k.fakten.take(4)) {
+          s.merke(x.id);
+        }
+        final leute = {for (final g in k.gespraeche) g.person}.where((p) => sprecher(id, p) != null).toList()..sort((a, b) => s.themen(b).length.compareTo(s.themen(a).length));
+        final wer = i == 1 ? leute.firstWhere((p) => s.verhoerMit(p) != null, orElse: () => leute.first) : leute.first;
+        if (i == 2) s.frage(s.themen(wer).first);
+        await bild('gespraech_$i', vor(id, (_) => GespraechsFenster(stand: s, person: wer, sprecher: sprecher(id, wer)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {})));
+        final stellen = k.stellen.toList()..sort((a, b) => b.handgriffe.length.compareTo(a.handgriffe.length));
+        final stelle = stellen[i == 0 ? 0 : i * 2];
+        for (final h in stelle.handgriffe) {
+          h.wenn.forEach(s.merke);
+        }
+        if (i == 0) s.greife(stelle, stelle.handgriffe.first);
+        await bild('stelle_$i', vor(id, (_) => StellenFenster(stand: s, stelle: stelle, onGriff: (_) {}, onZu: () {})));
+      }
       for (final id in kapitel.keys) {
         final v = kapitel[id]!.kapitel.verhoere.firstOrNull;
         if (v == null) continue;

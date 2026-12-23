@@ -29,10 +29,12 @@ import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
 import 'entscheidung.dart';
 import 'fenster.dart';
+import 'fundstelle.dart';
 import 'gemeinsam/abgleich.dart' show Nachricht;
 import 'gemeinsam/runde.dart';
 import 'gemeinsam/szenen.dart';
 import 'gemeinsam/teile.dart';
+import 'gespraech.dart';
 import 'kapitel.dart';
 import 'kapitelende.dart';
 import 'karte.dart';
@@ -315,8 +317,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   // --- Ablauf ------------------------------------------------------------------
 
+  /// Die Stelle, die man gerade untersucht: So lange bleibt die Kamera nah dran.
+  Stelle? _nah;
+
   void _halte() {
-    _karte.halte(still: _fenster != null || _szene != null || _titelbild, spricht: _spricht);
+    if (_fenster == null && _szene == null) _nah = null;
+    _karte.halte(still: _fenster != null || _szene != null || _titelbild, spricht: _spricht, stelle: _nah);
     _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
   }
 
@@ -344,7 +350,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
-      if (umzug) _schliesse();
+      if (umzug) {
+        _nah = null;
+        _schliesse();
+      }
       if (e.zeit != null) Kapitelton.zeit();
       return _zeige(
         _stand.geschieht(e),
@@ -693,9 +702,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   void _stelle(Stelle s) {
+    _nah = s;
     void fenster() {
       if (_stand.handgriffe(s).isEmpty) return;
-      _oeffne(() => StellenFenster(stand: _stand, stelle: s, onZu: _zu, onGriff: (h) => _griff(s, h)));
+      _oeffne(() => StellenFenster(stand: _stand, stelle: s, onZu: _zu, onGriff: (h) => _griff(s, h), punkt: (g) => _karte.imBild(s, g, _rand(context))));
     }
 
     if (_stand.weiss('stelle:${s.id}')) {
@@ -957,6 +967,18 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, child: _bild(context));
 
+  /// Was von der Karte neben Fenster und Szene frei bleibt.
+  SzenenRand _rand(BuildContext context) {
+    final breit = MRahmen.doppelseite(context);
+    final rand = MediaQuery.paddingOf(context);
+    final frei = _fenster == null && _szene == null && !_titelbild;
+    return SzenenRand(
+      oben: rand.top + 72,
+      unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)),
+      rechts: breit && _fenster != null && _szene == null ? StellenFenster.tafelBreit : 0,
+    );
+  }
+
   Widget _bild(BuildContext context) {
     final f = MFarben.von(context);
     final l = L.of(context);
@@ -984,11 +1006,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             fokus: _fokus,
             steuerung: frei,
             kameraPassend: true,
-            sichtRand: SzenenRand(
-              oben: rand.top + 72,
-              unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)),
-              rechts: breit && _fenster != null && szene == null ? 620 : 0,
-            ),
+            sichtRand: _rand(context),
             umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
           ),
           if (_gang case final g? when frei) LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id),

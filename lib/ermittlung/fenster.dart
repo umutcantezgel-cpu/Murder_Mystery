@@ -16,59 +16,6 @@ import 'stand.dart';
 import 'vorlegen.dart';
 import 'wand.dart';
 
-/// Eine Stelle nach dem ersten Blick: was sich dort noch tun lässt.
-class StellenFenster extends StatelessWidget {
-  const StellenFenster({super.key, required this.stand, required this.stelle, required this.onGriff, required this.onZu});
-  final ErmittlungsStand stand;
-  final Stelle stelle;
-  final void Function(Handgriff h) onGriff;
-  final VoidCallback onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = MSchrift.von(context);
-    return ErmittlungsFenster(titel: stelle.titel, onZu: onZu, kinder: [
-      for (final z in stelle.text) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: Text(z.text, style: s.text.copyWith(fontSize: MRahmen.doppelseite(context) ? 20 : 17))),
-      for (final h in stand.handgriffe(stelle))
-        WahlZeile(h.text, icon: h.raetsel == null ? Icons.pan_tool_alt_outlined : Icons.extension_outlined, erledigt: stand.griffGetan(stelle, h), onTap: () => onGriff(h)),
-    ]);
-  }
-}
-
-/// Gespräch mit einer Person: fragen, etwas zeigen, zur Rede stellen.
-class GespraechsFenster extends StatelessWidget {
-  const GespraechsFenster({super.key, required this.stand, required this.person, required this.sprecher, required this.onThema, required this.onZeigen, required this.onVerhoer, required this.onZu});
-  final ErmittlungsStand stand;
-  final String person;
-  final Sprecher sprecher;
-  final void Function(Thema t) onThema;
-  final VoidCallback onZeigen;
-  final void Function(Verhoer v) onVerhoer;
-  final VoidCallback onZu;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context);
-    final themen = stand.themen(person);
-    final verhoer = stand.verhoerMit(person);
-    return ErmittlungsFenster(
-      titel: sprecher.name,
-      unter: sprecher.rolle,
-      look: sprecher.look,
-      stimmung: verhoer == null ? PortraitStimmung.freundlich : PortraitStimmung.misstrauisch,
-      onZu: onZu,
-      kinder: [
-        for (final t in themen.where((t) => !stand.gefragt(t))) WahlZeile(t.frage, icon: Icons.chat_bubble_outline_rounded, onTap: () => onThema(t)),
-        for (final t in themen.where(stand.gefragt)) WahlZeile(t.frage, erledigt: true, onTap: () => onThema(t)),
-      ],
-      knoepfe: [
-        if (stand.gespraechMit(person) != null) MKnopf(text: l.ermittlung_zeigen, art: MKnopfArt.zweit, icon: Icons.back_hand_outlined, onPressed: onZeigen),
-        if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => onVerhoer(verhoer)),
-      ],
-    );
-  }
-}
-
 /// Eine Hilfe: Glühbirne und Satz.
 class HilfeSatz extends StatelessWidget {
   const HilfeSatz(this.text, {super.key});
