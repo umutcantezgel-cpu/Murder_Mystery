@@ -122,7 +122,9 @@ final szenen = {
         fahrt: const [Blick(0, 960, 300, 1), Blick(4.4, 1000, 380, 1.14)]),
     Szene('09_anklage', abend: _abend('nachtexpress', 'anklage'), vorlauf: 10, dauer: 6,
         zeilen: const [Zeile('Und wer war es?', 'So who did it?', von: 1.5)],
-        fahrt: const [Blick(0, 960, 540, 1), Blick(2.4, 1185, 900, 1.18), Blick(6.4, 1185, 900, 1.24)]),
+        fahrt: const [Blick(0, 960, 540, 1), Blick(2.6, 1226, 600, 1.45), Blick(6.4, 1226, 610, 1.52)],
+        // Von den Verdächtigen hinunter zu den Zetteln der ersten Runde. Weiter unten stünden die Geheimnisse.
+        ablauf: [(0.8, (r) => r.rolle(230, 1.8))]),
     Szene('10_detektei', ort: Routes.start, vorlauf: 4, dauer: 5,
         zeilen: const [Zeile('Jede Akte ein neuer Fall.', 'Every file, a new case.', von: 0.4, bis: 3.4)],
         fahrt: const [Blick(0, 1100, 200, 1.12), Blick(1, 1100, 200, 1.12), Blick(4, 1160, 900, 1.14), Blick(5.4, 1160, 900, 1.16)],

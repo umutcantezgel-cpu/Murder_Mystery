@@ -28,9 +28,11 @@ const ansichten = [
   ['10-diashow', '?party=schlosskeller&pfad=ahmet&n=6&bis=intro#/party', 26000, []],
   ['11-karte-sendeschluss', abend('sendeschluss', 'entscheidungen'), 22000, karte],
   ['12-aktenwahl', '?screen=neu', 16000, ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowDown', 1500]],
-  ['13-aussagen', abend('nachtexpress', 'gespraeche', '&solo=1'), 12000, []],
+  ['13-aussagen', abend('nachtexpress', 'gespraeche', '&solo=1'), 20000, []],
   ['14-karte-siegel', abend('siegel', 'entscheidungen'), 24000, karte],
   ['15-karte-abendfrieden', abend('abendfrieden', 'entscheidungen'), 24000, karte],
+  // Die Pinnwand der Ermittlung nach der ersten Runde: Ihre Funde verraten noch niemanden.
+  ['16-pinnwand', abend('siegel', 'resuemee'), 11000, ['PageDown', 800, 'PageDown', 1500]],
 ];
 
 const nur = process.argv.slice(2);

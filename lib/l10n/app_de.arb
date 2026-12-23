@@ -5551,5 +5551,24 @@
   "ermittlung_vorlegen": "Was zeigst du {name}?",
   "@ermittlung_vorlegen": {"placeholders": {"name": {"type": "String"}}},
   "ermittlung_du": "Du",
-  "ermittlung_bericht_schreiben": "Bericht schreiben"
+  "ermittlung_bericht_schreiben": "Bericht schreiben",
+  "detektei_akte_stand": "{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}",
+  "@detektei_akte_stand": {
+    "description": "Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte",
+    "placeholders": {
+      "abende": {
+        "type": "int"
+      },
+      "punkte": {
+        "type": "int"
+      }
+    }
+  },
+  "titel_taste": "Drück eine Taste",
+  "@titel_taste": {
+    "description": "Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter"
+  },
+  "titel_wer": "Wer?",
+  "titel_warum": "Warum?",
+  "titel_womit": "Womit?"
 }

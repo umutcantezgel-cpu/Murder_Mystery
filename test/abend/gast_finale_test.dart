@@ -3,9 +3,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/party/aufloesungsblatt.dart';
+import 'package:mordakte/party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
+import 'package:mordakte/party/diashow_ansicht.dart';
 import 'package:mordakte/party/pinnwand.dart';
 import 'package:mordakte/party/rueckblende_ansicht.dart';
 
+import '../party_widgets/erzaehl_hilfe.dart' show erzaehlDaten;
 import 'online_hilfe.dart';
 
 const _pc = Size(1280, 800), _handy = Size(390, 844);
@@ -16,7 +19,7 @@ void main() {
     final raum = testRaum(pfad: pfad);
     starte(raum);
     spieleBisPhase(raum, phase, pfad: pfad);
-    await zeigeImThema(t, (c) => gastSeite(c, raum.zustandFuer('g1')), groesse: g);
+    await zeigeImThema(t, (c) => gastSeite(c, raum.zustandFuer('g1'), daten: erzaehlDaten), groesse: g);
     await t.pump(const Duration(milliseconds: 300));
     expect(t.takeException(), isNull);
   }
@@ -30,6 +33,15 @@ void main() {
       expect(find.byType(Pinnwand), findsNothing, reason: phase);
       expect(find.text('NOTIZBUCH', skipOffstage: false), findsOneWidget, reason: phase);
     }
+  });
+
+  testWidgets('Während der Einleitung liegt am PC das Bild des Abends auf dem Tisch', (t) async {
+    await zeige(t, 'intro', _pc);
+    expect(find.byType(DiashowAnsicht), findsOneWidget);
+    expect(find.byType(VorleserKarte), findsOneWidget);
+    await zeige(t, 'intro', _handy);
+    expect(find.byType(DiashowAnsicht), findsNothing);
+    expect(find.byType(VorleserKarte), findsOneWidget);
   });
 
   testWidgets('Der Zeitraffer kommt erst mit dem Finale', (t) async {

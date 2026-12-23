@@ -8,6 +8,7 @@ import '../aussage_stimme.dart';
 import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
+import '../schon_gesagt.dart';
 import '../sitzung.dart';
 
 /// Der Mensch bleibt Detektiv: eine öffentliche Aussage nach der anderen,
@@ -335,10 +336,10 @@ class BotSprechblase extends StatelessWidget {
           _Formularfeld(name: s.ui('ui.rollen.gespraech_thema'), wert: g.thema),
           const SizedBox(height: 14),
           _Aussage(g.text),
-          if (g.preisgaben.isNotEmpty) ...[
+          if (g.preisgaben.any((z) => !schonGesagt(g.text, z.text))) ...[
             const SizedBox(height: 16),
             Text(oberflaeche.solo_notiert, style: MPapierSchrift.zwischentitel.copyWith(fontSize: 13, color: MRoh.stempelRot, letterSpacing: 1.1)),
-            for (final z in g.preisgaben) ...[
+            for (final z in g.preisgaben.where((z) => !schonGesagt(g.text, z.text))) ...[
               const SizedBox(height: 4),
               MGanzeWorte(z.text, stil: MPapierSchrift.hand.copyWith(fontSize: 20, height: 1.25)),
             ],

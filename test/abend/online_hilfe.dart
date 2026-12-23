@@ -24,7 +24,7 @@ List<Map<String, Object?>> _liste(Object? wert) => [for (final v in wert as List
 
 /// Gastgerät mit fester Ansicht und Akte; alles andere ist nicht nötig.
 class TestGast implements GastDienst {
-  TestGast(this.ansicht, {this.spielerId = 'g1', this.status = VerbindungsStatus.verbunden}) : daten = partyDaten;
+  TestGast(this.ansicht, {this.spielerId = 'g1', this.status = VerbindungsStatus.verbunden, PartyDaten? daten}) : daten = daten ?? partyDaten;
 
   /// Abendzeit des Gastgebers (Rundenuhr, M4); Tests stellen sie selbst.
   int Function() abendzeit = LokaleVerbindung.wanduhr;
@@ -553,8 +553,8 @@ Future<void> zeigeImThema(
 }
 
 /// Die Gastseite für [ansicht] wie in `GastSeite`: Rahmen mit Kopf, Inhalt und Aktionen.
-Widget gastSeite(BuildContext context, Map<String, Object?> ansicht, {String spieler = 'g1'}) {
-  final inhalt = baueGastSeite(GastKontext(context: context, dienst: TestGast(ansicht, spielerId: spieler), befehl: (_) async {}, belohnung: () {}));
+Widget gastSeite(BuildContext context, Map<String, Object?> ansicht, {String spieler = 'g1', PartyDaten? daten}) {
+  final inhalt = baueGastSeite(GastKontext(context: context, dienst: TestGast(ansicht, spielerId: spieler, daten: daten), befehl: (_) async {}, belohnung: () {}));
   return Scaffold(
     body: MRahmen(
       marke: inhalt.marke,

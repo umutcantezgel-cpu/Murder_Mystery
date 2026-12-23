@@ -69,6 +69,8 @@ Future<void> main() async {
   final autoplay = _query['autoplay'];
   final speed = double.tryParse(_query['speed'] ?? '') ?? 1;
   if (autoplay != null && await app.startAutoplay(autoplay, speed: speed)) initial = Routes.game;
+  // Am Rechner beginnt das Spiel mit dem Titelbild, am Handy und im Browser gleich in der Detektei.
+  if (initial == Routes.start && Rechner.aktiv) initial = Routes.titel;
   runApp(KlangUntertitel(child: MordakteApp(app: app, initialLocation: initial)));
 }
 
@@ -118,7 +120,7 @@ Map<String, String> get _query {
 /// Einstieg ohne Parameter ist die Detektei (`/`), der Start des einen Spiels.
 ///
 /// Entwickler-Einstieg (Web): `?fake=<phase>` öffnet eine Fake-Session in dieser Phase,
-/// `?screen=detektei|neu|akte|sammlung|deck|profile|beitreten` springt zu einem Bildschirm des Spiels
+/// `?screen=detektei|titel|neu|akte|sammlung|deck|profile|beitreten` springt zu einem Bildschirm des Spiels
 /// (`neu` und `akte` mit `&akte=<id>`, `beitreten` mit `&raum=<CODE>`), `?screen=hub|cases|collection|online` zu den
 /// klassischen Bildschirmen (nicht im Menü).
 /// Online-Abende: `?relay=ws://127.0.0.1:<port>` nimmt die lokale Relais-Attrappe (nur auf
@@ -157,6 +159,7 @@ String _devEntry(AppState app) {
   }
   return switch (q['screen']) {
     'detektei' => Routes.detektei,
+    'titel' => Routes.titel,
     'neu' => q['akte'] == null ? Routes.abendNeu : Routes.abendNeuMit(q['akte']!),
     'beitreten' => q['raum'] == null ? Routes.beitreten : Routes.beitretenMit(q['raum']!),
     'akte' => Routes.akteVon(q['akte'] ?? 'schlosskeller'),

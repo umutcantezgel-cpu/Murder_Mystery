@@ -19,11 +19,16 @@ class MStempel extends StatefulWidget {
     this.groesse = 18,
     this.winkel = -0.12,
     this.aufschlagen = false,
+    this.etikett = false,
     this.semantik,
   });
 
   final String text;
   final Color farbe;
+
+  /// Klebt ein Papieretikett unter den Stempel. Auf dunklen Fotos und an Kanten, die
+  /// halb über dem Tisch liegen, wäre die Farbe sonst nicht zu lesen.
+  final bool etikett;
 
   /// Schriftgröße des Stempeltexts.
   final double groesse;
@@ -81,6 +86,7 @@ class _MStempelState extends State<MStempel> with SingleTickerProviderStateMixin
     final tp = TextPainter(text: TextSpan(text: widget.text.toUpperCase(), style: stil), textDirection: TextDirection.ltr)..layout();
     final pad = EdgeInsets.symmetric(horizontal: widget.groesse * 0.65, vertical: widget.groesse * 0.3);
     final groesse = Size(tp.width + pad.horizontal + 8, tp.height + pad.vertical + 8);
+    final bild = SizedBox.fromSize(size: groesse, child: CustomPaint(painter: _StempelMaler(tp, widget.farbe)));
     return Semantics(
       label: widget.semantik ?? widget.text,
       excludeSemantics: true,
@@ -94,7 +100,15 @@ class _MStempelState extends State<MStempel> with SingleTickerProviderStateMixin
             child: Transform.rotate(angle: widget.winkel, child: Transform.scale(scale: skala, child: kind)),
           );
         },
-        child: SizedBox.fromSize(size: groesse, child: CustomPaint(painter: _StempelMaler(tp, widget.farbe))),
+        child: widget.etikett
+            ? DecoratedBox(
+                decoration: const BoxDecoration(
+                  color: MRoh.papier,
+                  boxShadow: [BoxShadow(color: Color(0x80000000), blurRadius: 4, offset: Offset(1, 3))],
+                ),
+                child: Padding(padding: EdgeInsets.all(widget.groesse * 0.26), child: bild),
+              )
+            : bild,
       ),
     );
   }

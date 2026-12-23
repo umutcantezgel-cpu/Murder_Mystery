@@ -1754,5 +1754,10 @@
   "stimmen_laden": "Download",
   "stimmen_alle_laden": "Download all",
   "stimmen_anhalten": "Pause",
-  "stimmen_loeschen": "Delete from device"
+  "stimmen_loeschen": "Delete from device",
+  "detektei_akte_stand": "{abende, plural, one{{punkte} of 9 points} other{best {punkte} of 9}}",
+  "titel_taste": "Press any key",
+  "titel_wer": "Who?",
+  "titel_warum": "Why?",
+  "titel_womit": "With what?"
 }

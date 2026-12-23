@@ -16,6 +16,7 @@ import '../detektei/einladung_seite.dart';
 import '../detektei/gastgeber_seite.dart';
 import '../detektei/sammlung_seite.dart';
 import '../detektei/steckbrief_seite.dart';
+import '../detektei/titelbild.dart';
 import '../krimidinner/gewoelbe_seite.dart';
 import '../karten/deck_seite.dart';
 import '../klang/regie.dart';
@@ -47,6 +48,9 @@ abstract final class Routes {
 
   /// Einstieg der App ohne Parameter.
   static const start = detektei;
+
+  /// Titelbild, mit dem das Spiel am Rechner beginnt.
+  static const titel = '/titel';
 
   /// Rücksprung der klassischen Bildschirme: ebenfalls die Detektei.
   static const hub = detektei;
@@ -180,6 +184,7 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
   },
   routes: [
     GoRoute(path: Routes.detektei, pageBuilder: (c, s) => _fade(c, s, const DetekteiSeite())),
+    GoRoute(path: Routes.titel, pageBuilder: (c, s) => _fade(c, s, const TitelbildSeite())),
     GoRoute(
       path: Routes.akte,
       pageBuilder: (c, s) {
