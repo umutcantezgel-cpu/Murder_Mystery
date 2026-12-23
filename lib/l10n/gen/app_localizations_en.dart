@@ -5997,4 +5997,37 @@ class LEn extends L {
     );
     return '$_temp0';
   }
+
+  @override
+  String get solo_genug_gehoert =>
+      'You\'ve heard what matters. Now you decide on the map.';
+
+  @override
+  String get solo_am_rande => 'Overheard in passing';
+
+  @override
+  String solo_am_rande_hinweis(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other:
+          '$anzahl conversations in which nobody says anything about the night.',
+      one: 'One conversation in which nobody says anything about the night.',
+    );
+    return '$_temp0 Listen in if you\'d like to get to know these people better.';
+  }
+
+  @override
+  String solo_am_rande_wer(String name, String partner) {
+    return '$name with $partner';
+  }
+
+  @override
+  String get karte_hinweis_auf => 'Show instructions';
+
+  @override
+  String get karte_hinweis_zu => 'Hide instructions';
+
+  @override
+  String get solo_notiert => 'For the notebook';
 }

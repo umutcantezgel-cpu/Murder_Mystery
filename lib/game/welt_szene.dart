@@ -21,7 +21,7 @@ import 'szenen_erweiterung.dart';
 /// Wahl und Zug liest sie nur aus der
 /// [KartenQuelle]. Geführte Wege, Vorschläge, Gespräche und die Rückblende
 /// gehören den Unterklassen (am Tisch: `PartyKartenSession`).
-abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl {
+abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen {
   WeltSzene(this.daten, this.quelle, {this.klasse}) {
     final kanon = daten.kanon;
     final d = kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
@@ -216,6 +216,20 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
   Map<String, ZielArt> get wahl => _wahl;
 
   @override
+  String? get vorgemerkt => kennungVon(vorgemerkteOption);
+
+  /// Vorgeschlagene, noch nicht bestätigte Option der laufenden Entscheidung.
+  @protected
+  String? get vorgemerkteOption => null;
+
+  /// Kennung im Renderer (Figur oder Hotspot) zum Ziel der Option [option].
+  String? kennungVon(String? option) {
+    final ziel = daten.karte.ziele[option];
+    if (ziel == null) return null;
+    return ziel.person == null ? ziel.hotspot : daten.npcKennung[ziel.person];
+  }
+
+  @override
   SzenenAusgang? get ausgang => _ausgang;
 
   /// Ein Fund zählt, wenn seine Karte gelesen ist; Pech, wenn der Tisch
@@ -394,6 +408,33 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
         if (orte[a.ort] case final o?) SzenenGlanzPunkt(a.id, o.x, o.y),
     ];
   }
+
+  // ---------------------------------------------------------------------------
+  // SzenenWegzeichen: offene Abstecher tragen ein leises Auge
+
+  /// Ein offener Abstecher ist in der Szene angetippt (Kennung des Orts).
+  void Function(String id)? onAbstecher;
+
+  @override
+  List<Wegzeichen> get wegzeichen {
+    if (!zeigtErmittlung || !mitKellerFall || _entsorgt || quelle.zug != null || vorgemerkteOption != null || quelle.phase != PartyPhase.entscheidungen) return const [];
+    final orte = daten.kanon.graph.orte;
+    return [
+      for (final a in quelle.abstecherOffen)
+        if (orte[a.ort] case final o?) Wegzeichen(a.id, o.x, o.y, Handlungsbild.umsehen, wichtig: false),
+    ];
+  }
+
+  @override
+  bool wegzeichenGewaehlt(String id) {
+    final melde = onAbstecher;
+    if (melde == null) return false;
+    melde(id);
+    return true;
+  }
+
+  @override
+  List<Offset> get laufWeg => const [];
 
   // ---------------------------------------------------------------------------
   // SzenenKlasse: nur in der Ermittlung, sonst die neutralen Werte

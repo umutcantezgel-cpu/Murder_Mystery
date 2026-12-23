@@ -1689,5 +1689,12 @@
   "titel_wer": "Who?",
   "titel_warum": "Why?",
   "titel_womit": "How?",
-  "detektei_akte_stand": "{abende, plural, one{{punkte} out of 9} other{best {punkte} out of 9}}"
+  "detektei_akte_stand": "{abende, plural, one{{punkte} out of 9} other{best {punkte} out of 9}}",
+  "solo_genug_gehoert": "You've heard what matters. Now you decide on the map.",
+  "solo_am_rande": "Overheard in passing",
+  "solo_am_rande_hinweis": "{anzahl, plural, one{One conversation in which nobody says anything about the night.} other{{anzahl} conversations in which nobody says anything about the night.}} Listen in if you'd like to get to know these people better.",
+  "solo_am_rande_wer": "{name} with {partner}",
+  "karte_hinweis_auf": "Show instructions",
+  "karte_hinweis_zu": "Hide instructions",
+  "solo_notiert": "For the notebook"
 }

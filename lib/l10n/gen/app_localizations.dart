@@ -10236,6 +10236,48 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
   String detektei_akte_stand(int abende, int punkte);
+
+  /// No description provided for @solo_genug_gehoert.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.'**
+  String get solo_genug_gehoert;
+
+  /// No description provided for @solo_am_rande.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rande gehört'**
+  String get solo_am_rande;
+
+  /// No description provided for @solo_am_rande_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, one{Ein Gespräch, in dem niemand etwas zur Nacht sagt.} other{{anzahl} Gespräche, in denen niemand etwas zur Nacht sagt.}} Hör hinein, wenn du die Leute besser kennenlernen möchtest.'**
+  String solo_am_rande_hinweis(int anzahl);
+
+  /// No description provided for @solo_am_rande_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} mit {partner}'**
+  String solo_am_rande_wer(String name, String partner);
+
+  /// No description provided for @karte_hinweis_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Anleitung einblenden'**
+  String get karte_hinweis_auf;
+
+  /// No description provided for @karte_hinweis_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Anleitung ausblenden'**
+  String get karte_hinweis_zu;
+
+  /// No description provided for @solo_notiert.
+  ///
+  /// In de, this message translates to:
+  /// **'Fürs Notizbuch'**
+  String get solo_notiert;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

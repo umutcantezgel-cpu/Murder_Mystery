@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/runden.dart';
 
 import '../../stil/mappe/abend1_bausteine.dart';
+import '../../l10n/sprache.dart';
 import '../../stil/stil.dart';
 import '../aussage_stimme.dart';
 import '../ersthinweis.dart';
@@ -14,7 +15,8 @@ import '../sitzung.dart';
 /// ohne Rollenwechsel, Gesprächsuhr oder Zugriff auf ein fremdes Dossier.
 ///
 /// Jede Aussage liegt als Vernehmungsprotokoll obenauf; dahinter deutet ein
-/// Stapel an, dass noch weitere Protokolle folgen.
+/// Stapel an, dass noch weitere Protokolle folgen. Gespräche, in denen niemand
+/// etwas zur Nacht sagt, liegen danach als Liste aus: Wer mag, hört hinein.
 class SoloGespraecheBildschirm extends StatefulWidget {
   const SoloGespraecheBildschirm({super.key, required this.sitzung});
   final PartySitzung sitzung;
@@ -28,8 +30,11 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
   late int _nummer = _ersteUngehoerte();
   PartySitzung get s => widget.sitzung;
 
+  /// Das aufgeschlagene Gespräch am Rande.
+  String? _amRande;
+
   int _ersteUngehoerte() {
-    final liste = s.soloGespraeche, gehoert = {for (final n in s.soloNotizen) n.id};
+    final liste = s.soloPflicht, gehoert = {for (final n in s.soloNotizen) n.id};
     final i = liste.indexWhere((g) => !gehoert.contains(g.id));
     return i < 0 ? liste.length : i;
   }
@@ -52,7 +57,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: s,
         builder: (context, _) {
-          final liste = s.soloGespraeche;
+          final liste = s.soloPflicht, amRande = s.soloAmRande;
           final offen = liste.skip(_nummer).take(_anzahl(context)).toList();
           final mehrere = MRahmen.doppelseite(context);
           final danach = liste.length - _nummer - offen.length;
@@ -83,14 +88,39 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
                   ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler, nebeneinander: true),
                   const SizedBox(height: 20),
                 ],
-                if (offen.isEmpty)
+                if (offen.isEmpty) ...[
                   MBlatt(
                     art: PapierArt.notiz,
                     neigung: -0.006,
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
-                    child: MGanzeWorte(s.ui('ui.solo.fertig'), stil: MPapierSchrift.hand.copyWith(fontSize: 22)),
-                  )
-                else ...[
+                    child: MGanzeWorte(amRande.isEmpty ? s.ui('ui.solo.fertig') : oberflaeche.solo_genug_gehoert, stil: MPapierSchrift.hand.copyWith(fontSize: 22)),
+                  ),
+                  if (amRande.isNotEmpty) ...[
+                    const SizedBox(height: 24),
+                    Text(oberflaeche.solo_am_rande, style: context.schrift.marke),
+                    const SizedBox(height: 6),
+                    Text(oberflaeche.solo_am_rande_hinweis(amRande.length), style: context.schrift.leise),
+                    const SizedBox(height: 14),
+                    _Spalten(
+                      abstand: 0,
+                      blaetter: [
+                        for (final (i, g) in amRande.indexed)
+                          g.id == _amRande
+                              ? Padding(padding: const EdgeInsets.only(bottom: 12), child: BotSprechblase(sitzung: s, gespraech: g, vonSelbst: 0))
+                              : _RandZeile(
+                                  sitzung: s,
+                                  gespraech: g,
+                                  nr: i,
+                                  gehoert: s.soloNotizen.any((n) => n.id == g.id),
+                                  onTap: () {
+                                    s.soloGespraechGelesen(g.id);
+                                    setState(() => _amRande = g.id);
+                                  },
+                                ),
+                      ],
+                    ),
+                  ],
+                ] else ...[
                   Text(
                     offen.length == 1
                         ? s.ui('ui.solo.fortschritt', {'nr': '${_nummer + 1}', 'gesamt': '${liste.length}'})
@@ -101,7 +131,7 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
                   if (offen.length == 1)
                     _Stapel(tiefe: danach.clamp(0, 2), child: BotSprechblase(sitzung: s, gespraech: offen.single, vonSelbst: 0))
                   else
-                    _Tisch(
+                    _Spalten(
                       blaetter: [
                         for (final (i, g) in offen.indexed)
                           i < offen.length - 1
@@ -117,30 +147,83 @@ class _SoloGespraecheBildschirmState extends State<SoloGespraecheBildschirm> {
       );
 }
 
-/// Protokolle in zwei Spalten, zeilenweise zu lesen: links, rechts, darunter links, rechts.
-class _Tisch extends StatelessWidget {
-  const _Tisch({required this.blaetter});
+/// Blätter in zwei Spalten, zeilenweise zu lesen: links, rechts, darunter links, rechts. Auf dem Handy eine Spalte.
+class _Spalten extends StatelessWidget {
+  const _Spalten({required this.blaetter, this.abstand = MMass.s24});
 
   final List<Widget> blaetter;
+  final double abstand;
 
   @override
-  Widget build(BuildContext context) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final spalte in const [0, 1]) ...[
-            if (spalte > 0) const SizedBox(width: MMass.s24),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (i, blatt) in blaetter.indexed)
-                    if (i % 2 == spalte) Padding(padding: const EdgeInsets.only(bottom: MMass.s24), child: blatt),
-                ],
-              ),
-            ),
-          ],
+  Widget build(BuildContext context) {
+    Widget spalte(Iterable<Widget> teile) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [for (final blatt in teile) Padding(padding: EdgeInsets.only(bottom: abstand), child: blatt)],
+        );
+    if (!MRahmen.doppelseite(context)) return spalte(blaetter);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final nr in const [0, 1]) ...[
+          if (nr > 0) const SizedBox(width: MMass.s24),
+          Expanded(child: spalte([for (final (i, blatt) in blaetter.indexed) if (i % 2 == nr) blatt])),
         ],
-      );
+      ],
+    );
+  }
+}
+
+/// Ein Gespräch am Rande, noch zugeklappt: wer mit wem, und worüber.
+class _RandZeile extends StatelessWidget {
+  const _RandZeile({required this.sitzung, required this.gespraech, required this.nr, required this.gehoert, required this.onTap});
+
+  final PartySitzung sitzung;
+  final BotGespraech gespraech;
+  final int nr;
+  final bool gehoert;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = sitzung;
+    final g = gespraech;
+    final farbe = s.figurFarbe(g.rolle);
+    return Padding(
+      key: ValueKey('rand-${g.id}'),
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Semantics(
+        container: true,
+        button: true,
+        child: MBlatt(
+          art: PapierArt.karteikarte,
+          kopfLinie: 7,
+          linien: false,
+          randFarbe: farbe,
+          neigung: nr.isEven ? 0.003 : -0.003,
+          samen: 60 + nr,
+          padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+          onTap: onTap,
+          child: Row(
+            children: [
+              MFotoabzug(look: s.figurAussehen(g.rolle), groesse: 40, neigung: nr.isEven ? 0.04 : -0.05, akzent: farbe),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MGanzeWorte(oberflaeche.solo_am_rande_wer(s.figurName(g.rolle), s.personAmTisch(g.partner)), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 17)),
+                    MGanzeWorte(g.thema, stil: MPapierSchrift.maschine.copyWith(fontSize: 14)),
+                  ],
+                ),
+              ),
+              Icon(gehoert ? Icons.check_rounded : Icons.expand_more_rounded, size: 22, color: MRoh.tinteLeise),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Weitere Protokolle unter dem obersten: leere Blätter, leicht versetzt.
@@ -179,7 +262,8 @@ class _Stapel extends StatelessWidget {
 /// Vernehmungsprotokoll einer öffentlichen Aussage. Auch das Notizbuch zeigt
 /// nur diese unveränderliche Ansicht: Fotoabzug und Name der sprechenden Figur,
 /// mit wem sie spricht, das Thema als getipptes Formularfeld und die Aussage
-/// in Kursive auf dem Blatt.
+/// in Kursive auf dem Blatt. Darunter steht von Hand, was davon zählt: Das ist
+/// die knappe Fassung ohne Gegenfrage, mit der auch die Ermittlung rechnet.
 class BotSprechblase extends StatelessWidget {
   const BotSprechblase({super.key, required this.sitzung, required this.gespraech, this.vonSelbst});
   final PartySitzung sitzung;
@@ -252,11 +336,15 @@ class BotSprechblase extends StatelessWidget {
           _Formularfeld(name: s.ui('ui.rollen.gespraech_thema'), wert: g.thema),
           const SizedBox(height: 14),
           _Aussage(g.text),
-          for (final z in g.preisgaben)
-            if (!schonGesagt(g.text, z.text)) ...[
-              const SizedBox(height: 12),
-              _Aussage(z.text),
+          if (g.preisgaben.any((z) => !schonGesagt(g.text, z.text))) ...[
+            const SizedBox(height: 16),
+            Text(oberflaeche.solo_notiert, style: MPapierSchrift.zwischentitel.copyWith(fontSize: 13, color: MRoh.stempelRot, letterSpacing: 1.1)),
+            for (final z in g.preisgaben)
+              if (!schonGesagt(g.text, z.text)) ...[
+              const SizedBox(height: 4),
+              MGanzeWorte(z.text, stil: MPapierSchrift.hand.copyWith(fontSize: 20, height: 1.25)),
             ],
+          ],
         ],
       ),
     );

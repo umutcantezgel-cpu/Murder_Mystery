@@ -93,6 +93,9 @@ abstract interface class SzenenWahl {
   /// gerade nichts zu wählen ist.
   Map<String, ZielArt> get wahl;
 
+  /// Kennung aus [wahl], die vorgeschlagen, aber noch nicht bestätigt ist.
+  String? get vorgemerkt;
+
   /// Ausgang der letzten Handlung, `null` ohne einen.
   SzenenAusgang? get ausgang;
 }
@@ -100,6 +103,33 @@ abstract interface class SzenenWahl {
 /// Ausgang einer Handlung am [ort] (Kachelkoordinaten): ein Fund oder, bei
 /// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang.
 typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
+
+/// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
+/// umsehen oder die Ebene wechseln.
+enum Handlungsbild { sprechen, suchen, umsehen, treppe }
+
+/// Zeichen an einer freien Stelle der Szene. Mit [wichtig] ein goldener Anstecker
+/// mit Wegweiser am Bildrand; sonst ein kleines Zeichen ohne Schein.
+class Wegzeichen {
+  const Wegzeichen(this.id, this.x, this.y, this.bild, {this.wichtig = true});
+
+  final String id;
+  final double x, y;
+  final Handlungsbild bild;
+  final bool wichtig;
+}
+
+/// Optional: Die Szene führt den Detektiv selbst zu ihren Zielen (Streifzug).
+/// Der Renderer zeigt die Zeichen und die Wegspur und meldet das Antippen.
+abstract interface class SzenenWegzeichen {
+  List<Wegzeichen> get wegzeichen;
+
+  /// Das Zeichen [id] ist angetippt; `false`, wenn dabei nichts geschieht.
+  bool wegzeichenGewaehlt(String id);
+
+  /// Restlicher geführter Weg auf der gezeigten Ebene, leer ohne einen.
+  List<Offset> get laufWeg;
+}
 
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum
 /// Gehen, etwa ein Gast, dessen Weg der Gastgeber plant. Ohne sie plant der

@@ -96,6 +96,9 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
   bool get eingabeGesperrt => zuschauer || rueckblendeModus || sitzung.phase != PartyPhase.entscheidungen ||
       sitzung.zug != null || sitzung.vorschlag != null || sitzung.letzterFund != null || sitzung.gespraech != null;
 
+  @override
+  String? get vorgemerkteOption => sitzung.zug == null ? sitzung.vorschlag?.option : null;
+
   /// Position der Figur im laufenden Randgespräch (Kachelkoordinaten).
   Offset? get _gespraechsOrt {
     final g = sitzung.gespraech;
@@ -245,6 +248,9 @@ class PartyKartenSession extends WeltSzene implements GefuehrteSzene, SzenenGesp
 
   @override
   bool get detektivGeht => _aktion?.geht ?? false;
+
+  @override
+  List<Offset> get laufWeg => [for (final (x, y) in _aktion?.restWeg ?? const <(double, double)>[]) Offset(x, y)];
 
   @override
   ChannelView? get detektivKanal {
