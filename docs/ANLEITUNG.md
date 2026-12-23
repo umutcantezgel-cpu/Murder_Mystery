@@ -160,8 +160,8 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
      neben jeder Länge des Abends ebenso. Ist die Einstimmung an, rechnet die Schätzung sie mit. Beispiel: kurzer
      Abend mit 15 Minuten und 12 Rollen, ohne Einstimmung ca. 100 Minuten, mit Einstimmung ca. 110.
    - *Erzählerstimme*: Sie liest die festen Texte vor und ist anfangs aus, bei „Solo mit Bots“ anfangs an.
-     Solo sprechen auch die Verdächtigen ihre Aussagen, und in den Gesprächen auf der Karte wechseln sich
-     Erzähler und Figur ab. Fehlt zu einem Text die Aufnahme, liest die deutsche Stimme des Geräts. Gibt es
+     Solo sprechen auch die Verdächtigen ihre Aussagen, im Schlosskeller ihre Antworten auf deine Fragen, und in
+     den Gesprächen auf der Karte wechseln sich Erzähler und Figur ab. Fehlt zu einem Text die Aufnahme, liest die deutsche Stimme des Geräts. Gibt es
      auch die nicht, bleibt der Text auf dem Bildschirm.
 4. **Start.** Eine Zusammenfassung zeigt Akte, Spielweise, Personen und Rundendauer, im Schlosskeller auch Länge,
    Einstimmung und „Dein Moment“. Darunter siehst du dein **Deck** für diesen Abend. Mit **Deck ändern** passt du

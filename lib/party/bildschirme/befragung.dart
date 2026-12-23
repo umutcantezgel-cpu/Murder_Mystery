@@ -3,6 +3,7 @@ import 'package:mordakte_core/mordakte_core.dart' show TischPaarung;
 
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
+import '../aussage_stimme.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -97,6 +98,9 @@ class _BefragungsListeState extends State<BefragungsListe> {
   /// Freie Befragung, deren Fragen gerade aufgeklappt sind (noch ohne Frage).
   String? _auf;
 
+  /// Zuletzt gefragt: Nur diese Antwort spricht von selbst, ältere auf Knopfdruck.
+  String? _frisch;
+
   @override
   Widget build(BuildContext context) {
     final s = widget.sitzung;
@@ -119,9 +123,11 @@ class _BefragungsListeState extends State<BefragungsListe> {
                 ? null
                 : (f) {
                     if (_auf == k.id) _auf = null;
+                    _frisch = k.id;
                     onFrage(k.id, f);
                   },
             aktionen: widget.aktionen?.call(k) ?? const [],
+            hoeren: k.antwort == null || onFrage == null ? null : AussageStimme(sitzung: s, kennung: k.id, text: k.antwort!.join(' '), vonSelbst: k.id == _frisch ? 0 : null),
           ),
         );
     return Column(
@@ -209,13 +215,16 @@ class _WahlZeile extends StatelessWidget {
 /// zum Lesen. Eine freie Befragung, die nicht mehr wählbar ist, zeigt nur Name
 /// und Thema.
 class BefragungsKarte extends StatelessWidget {
-  const BefragungsKarte({super.key, required this.sitzung, required this.karte, this.nr = 0, this.onFrage, this.aktionen = const []});
+  const BefragungsKarte({super.key, required this.sitzung, required this.karte, this.nr = 0, this.onFrage, this.aktionen = const [], this.hoeren});
 
   final PartySitzung sitzung;
   final BefragungKarte karte;
   final int nr;
   final void Function(int frage)? onFrage;
   final List<Widget> aktionen;
+
+  /// Hörknopf neben der Antwort; nur dort, wo auch gefragt wird.
+  final Widget? hoeren;
 
   @override
   Widget build(BuildContext context) {
@@ -279,7 +288,7 @@ class BefragungsKarte extends StatelessWidget {
                     : _gestellt(k.fragen[i], i == k.frage),
               if (k.antwortKarten case final karten?) ...[
                 const SizedBox(height: 8),
-                Text(s.ui('ui.befragung.antwort'), style: MPapierSchrift.leise),
+                Row(children: [Expanded(child: Text(s.ui('ui.befragung.antwort'), style: MPapierSchrift.leise)), ?hoeren]),
                 const SizedBox(height: 4),
                 if (karten.isEmpty) Text(s.ui('ui.befragung.nichts'), style: MPapierSchrift.kursiv),
                 // Je Preisgabe ein Zitat (R17, E-044): So gehören Sätze wie „an ihm vorbei“ sichtbar zu ihrer Karte.
