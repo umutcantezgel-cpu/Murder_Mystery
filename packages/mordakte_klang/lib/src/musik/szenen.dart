@@ -10,6 +10,7 @@ import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_hang.dart';
 part 'szenen_haus.dart';
 part 'szenen_motel.dart';
 part 'szenen_reise.dart';
@@ -289,6 +290,24 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_klavierrollt': (_klavierrollt, -22),
   'szene_allerennen': (_allerennen, -22),
   'szene_metronom': (_metronom, -28),
+  'szene_einton': (_einton, -29),
+  'szene_schiefesc': (_schiefesCnah, -23),
+  'szene_viertoene': (_viertoene, -25),
+  'szene_klavierdeckel': (_klavierdeckel, -28),
+  'szene_rohrpost': (_rohrpost, -21),
+  'szene_rohrhinauf': (_rohrhinauf, -24),
+  'szene_waeschewagen': (_waeschewagen, -25),
+  'szene_zimmerradio': (_zimmerradio, -29),
+  'szene_leiserjubel': (_leiserjubel, -28),
+  'szene_zweilachen': (_zweilachen, -29),
+  'szene_schuettelt': (_schuettelt, -28),
+  'szene_waehlscheibe': (_waehlscheibe, -25),
+  'szene_viermalticken': (_viermalticken, -30),
+  'szene_schniefen': (_schniefen, -28),
+  'szene_zweicent': (_zweicent, -26),
+  'szene_standuhrelf': (((z) => _standuhr(z, 11)), -25),
+  'szene_standuhrzwoelf': (((z) => _standuhr(z, 12)), -25),
+  'szene_standuhrvier': (((z) => _standuhr(z, 4)), -26),
 };
 
 int _n(double s) => (s * musikRate).round();

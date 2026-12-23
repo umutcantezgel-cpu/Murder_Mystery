@@ -163,7 +163,9 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
   'szene_schluckauf', 'szene_pressen', 'szene_birnen', 'szene_siegelbruch', 'szene_siebenschritte', 'szene_spieluhrlangsam', 'szene_bildweg', 'szene_kiesmaus', 'szene_testton', 'szene_geburtstag', 'szene_gongsieben', 'szene_dachschnee', 'szene_kaffeemaschine', 'szene_lasterpfuetze', 'szene_viertassen',
   'szene_ping', 'szene_fahrstuhl', 'szene_klavierfaehrt', 'szene_fahrstuhlwacht', 'szene_viertakt', 'szene_dreihaende', 'szene_allesingen', 'szene_heiligabendglocken', 'szene_loeffelradio', 'szene_klingelradio', 'szene_milotreppe', 'szene_briefschlitz', 'szene_schnabel', 'szene_bushalt', 'szene_vieleloeffel', 'szene_skelett',
   // Die Kammerspiele
-  'szene_blattlacht', 'szene_saallacht', 'szene_einerlacht', 'szene_vorhangschnee', 'szene_saalredet', 'szene_marliesweg', 'szene_saalwaehlt', 'szene_tutet', 'szene_saaldunkel', 'szene_saalsteht', 'szene_huestuhr', 'szene_donnerblech', 'szene_donnerfunk', 'szene_hoererschwingt', 'szene_papierrutscht', 'szene_untertasse', 'szene_theatergong', 'szene_freizeichen', 'szene_rohrdreimal', 'szene_reglerhoch', 'szene_vorhangauf', 'szene_lampefaellt', 'szene_standuhrsechs', 'szene_klavierrollt', 'szene_allerennen', 'szene_metronom'};
+  'szene_blattlacht', 'szene_saallacht', 'szene_einerlacht', 'szene_vorhangschnee', 'szene_saalredet', 'szene_marliesweg', 'szene_saalwaehlt', 'szene_tutet', 'szene_saaldunkel', 'szene_saalsteht', 'szene_huestuhr', 'szene_donnerblech', 'szene_donnerfunk', 'szene_hoererschwingt', 'szene_papierrutscht', 'szene_untertasse', 'szene_theatergong', 'szene_freizeichen', 'szene_rohrdreimal', 'szene_reglerhoch', 'szene_vorhangauf', 'szene_lampefaellt', 'szene_standuhrsechs', 'szene_klavierrollt', 'szene_allerennen', 'szene_metronom',
+  // Das Haus am Hang
+  'szene_einton', 'szene_schiefesc', 'szene_viertoene', 'szene_klavierdeckel', 'szene_rohrpost', 'szene_rohrhinauf', 'szene_waeschewagen', 'szene_zimmerradio', 'szene_leiserjubel', 'szene_zweilachen', 'szene_schuettelt', 'szene_waehlscheibe', 'szene_viermalticken', 'szene_schniefen', 'szene_zweicent', 'szene_standuhrelf', 'szene_standuhrzwoelf', 'szene_standuhrvier'};
 
 /// Akten mit eigener Musik: `musik_<akte>.ogg`, dazu die Spannungsspur
 /// `musik_<akte>_spannung.ogg`, auf die Probe gleich lang, und eine ruhige
@@ -171,7 +173,7 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'verhoer_fahrstuhl', 'verhoer_fluestern', 'verhoer_habicht', 'live', 'ohne_schnitt', 'beschattung', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
 /// Lieder mit Worten: `musik_<name>_<sprache>.ogg`. Gesungen und gemischt werden sie in
 /// der Werkstatt (`lied.py`), darum stehen sie nicht im Verzeichnis der Partituren.
@@ -181,7 +183,7 @@ const List<String> liedSprachen = ['de', 'en'];
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s']};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', 'altstadt_regen', 'einer_mehr', 'verhoer_fahrstuhl', 'kammerspiele', 'verhoer_fluestern', 'donnerstag', 'verhoer_habicht', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s']};
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
 /// Atmosphären.

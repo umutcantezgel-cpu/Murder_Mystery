@@ -145,7 +145,8 @@ class Klangquellen {
   /// Auf dem Bergbahnhof summt es durch die Wand, und in der Küche schnattert es.
   /// In der Altstadt findet man Ilja und den Kasper mit den Ohren. Im Theater
   /// klopft es unter der Bühne, und im Foyer tutet ein Hörer, der noch schwingt.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0};
+  /// Herrn Habichts einzelne Töne hört man auf der ganzen Station.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0, 'quelle_einzeltoene': 26.0};
 
   /// Was im Fahrstuhlschacht zusammenkommt, wenn es irgendwo im Haus klingt, und
   /// auf welcher Seite man es hört. Alle Stockwerke auf einmal, siehe [_imSchacht].

@@ -3916,6 +3916,10 @@ class LDe extends L {
       'quelle_rohrklopfen':
           'Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal',
       'quelle_hoererpendelt': 'Irgendwo tutet ein Hörer, der noch schwingt',
+      'quelle_einzeltoene':
+          'Jemand schlägt einzelne Töne an, einer ist verstimmt',
+      'quelle_marcyszimmer': 'Ein Radio flüstert in einem leeren Zimmer',
+      'quelle_rohrwand': 'In den Rohren atmet das ganze Haus',
       'other': '',
     });
     return '$_temp0';

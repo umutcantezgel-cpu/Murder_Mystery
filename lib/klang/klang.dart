@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
-import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, liederMitWorten, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,6 +14,7 @@ import 'ferne.dart';
 import 'klang_umgebung.dart';
 import 'klangtext.dart';
 import 'quellen.dart';
+import 'tonwerk.dart';
 
 /// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
 /// je Akte und Musik in zwei Spuren. Alles ist per Code erzeugt
@@ -128,9 +128,8 @@ class Klang {
       _atmoStellen();
       _musikStellen();
       // Musik und Atmosphäre zuerst; die Geräusche kommen nach und nach dazu.
-      // Im Browser entpackt sie der Faden, der auch die Seite bedient: Dort
-      // kommen nur die Töne der Bedienung vorab, mit Luft dazwischen, der Rest
-      // beim ersten Gebrauch.
+      // Im Browser muss jedes erst durchs Netz: Dort kommen nur die Töne der
+      // Bedienung vorab, mit Luft dazwischen, der Rest beim ersten Gebrauch.
       for (final name in kIsWeb ? _bedienung : geraeuschNamen.keys) {
         await _geraeusch(name);
         if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 120));
@@ -179,16 +178,19 @@ class Klang {
   /// Lädt Musik, Einsatz oder Atmosphäre [name] einmal; `null` bei Fehlern.
   Future<AudioSource?> _hole(String name) => _lade(_gesungen(name));
 
-  Future<AudioSource?> _lade(String name) => _laedt[name] ??= () async {
-        try {
-          return await SoLoud.instance.loadAsset('assets/klang/${musikDatei(name)}', mode: LoadMode.disk);
-        } catch (e) {
-          debugPrint('Klang $name fehlt: $e');
-          // Im Browser war vielleicht nur kurz das Netz weg: Der nächste Wunsch versucht es neu.
-          unawaited(_laedt.remove(name));
-          return null;
-        }
-      }();
+  /// Im Browser fragt jeder Wunsch neu an: Dort lässt das Tonwerk Musik wieder
+  /// los, wenn sie niemand mehr hört.
+  Future<AudioSource?> _lade(String name) => kIsWeb ? _ladeNeu(name) : _laedt[name] ??= _ladeNeu(name);
+
+  Future<AudioSource?> _ladeNeu(String name) async {
+    try {
+      return await SoLoud.instance.loadAsset('assets/klang/${musikDatei(name)}', mode: LoadMode.disk);
+    } catch (e) {
+      debugPrint('Klang $name fehlt: $e');
+      unawaited(_laedt.remove(name));
+      return null;
+    }
+  }
 
   /// Schaltet den Ton an oder aus und merkt sich die Wahl.
   Future<void> schalten(bool wert) async {

@@ -6729,5 +6729,252 @@
    "laut": 0.9,
    "halt": 6600
   }
+ ],
+ "geschichte_09": [
+  {
+   "de": "spielt jemand auf dem Klavier einen einzigen Ton.",
+   "en": "somebody plays a single note on the piano.",
+   "klang": "szene_einton",
+   "laut": 0.8,
+   "halt": 3000
+  },
+  {
+   "de": "Es schlägt elf.",
+   "en": "It strikes eleven.",
+   "klang": "szene_standuhrelf",
+   "laut": 0.6,
+   "halt": 2600
+  },
+  {
+   "de": "Eine Sekunde. Anderthalb.",
+   "en": "One second.",
+   "klang": "stille",
+   "laut": 0,
+   "halt": 1500
+  },
+  {
+   "de": "in allen Lautsprechern zugleich.",
+   "en": "in all the speakers at once.",
+   "klang": "szene_lautsprecher",
+   "laut": 1,
+   "halt": 2000
+  },
+  {
+   "de": "Etwas kommt näher, sehr schnell.",
+   "en": "Something is coming closer, very fast.",
+   "klang": "szene_rohrpost",
+   "laut": 1,
+   "halt": 5000
+  },
+  {
+   "de": "wird ein Klavierdeckel zugemacht, sehr vorsichtig.",
+   "en": "a piano lid is closed, very carefully.",
+   "klang": "szene_klavierdeckel",
+   "laut": 0.6,
+   "halt": 3200
+  },
+  {
+   "de": "Dann schlägt es zwölf.",
+   "en": "Then it strikes twelve.",
+   "klang": "szene_standuhrzwoelf",
+   "laut": 0.8,
+   "halt": 17000
+  },
+  {
+   "de": "Marlies schraubt die Kanne auf.",
+   "en": "Marlies unscrews the flask.",
+   "klang": "szene_einschenken",
+   "laut": 0.8,
+   "halt": 2800
+  },
+  {
+   "de": "Man hört ein Rad quietschen.",
+   "en": "A wheel squeaks.",
+   "klang": "szene_waeschewagen",
+   "laut": 1,
+   "halt": 4300
+  },
+  {
+   "de": "Die Uhr tickt viermal.",
+   "en": "The clock ticks four times.",
+   "klang": "szene_viermalticken",
+   "laut": 1,
+   "halt": 4700
+  },
+  {
+   "de": "wieder und wieder.",
+   "en": "again and again.",
+   "klang": "szene_spuleflattert",
+   "laut": 0.9,
+   "halt": 4000
+  },
+  {
+   "de": "sehr leise und beinahe gleichzeitig.",
+   "en": "very quietly and almost at the same moment.",
+   "klang": "szene_zweilachen",
+   "laut": 0.9,
+   "halt": 3100
+  },
+  {
+   "de": "Es schlägt vier.",
+   "en": "It strikes four.",
+   "klang": "szene_standuhrvier",
+   "laut": 0.7,
+   "halt": 6500
+  },
+  {
+   "de": "wird lauter und macht Plopp.",
+   "en": "grows louder, and goes plop.",
+   "klang": "szene_rohrpost",
+   "laut": 1,
+   "halt": 5000
+  },
+  {
+   "de": "bis nichts mehr zu hören ist.",
+   "en": "until there is nothing left to hear.",
+   "klang": "szene_rohrhinauf",
+   "laut": 1,
+   "halt": 9000
+  },
+  {
+   "de": "Es tickt sehr lange.",
+   "en": "It ticks for a very long time.",
+   "klang": "szene_viermalticken",
+   "laut": 0.7,
+   "halt": 4700
+  },
+  {
+   "de": "und zwar auf beiden Seiten.",
+   "en": "at both ends.",
+   "klang": "szene_schniefen",
+   "laut": 0.9,
+   "halt": 2100
+  },
+  {
+   "de": "Sie legt auf.",
+   "en": "She hangs up.",
+   "klang": "szene_aufgelegt",
+   "laut": 0.9,
+   "halt": 1700
+  },
+  {
+   "de": "Der Jubel ist so leise, wie es die Hausordnung verlangt.",
+   "en": "The cheering is as quiet as the house rules demand.",
+   "klang": "szene_leiserjubel",
+   "laut": 1,
+   "halt": 4300
+  },
+  {
+   "de": "Dann kommt Herr Wenk durch den Schnee, in Bergstiefeln",
+   "en": "Then Mr. Wenk comes through the snow in climbing boots",
+   "klang": "szene_schneeschritte",
+   "laut": 0.8,
+   "halt": 0
+  },
+  {
+   "de": "in ihre Hand fallen zwei Münzen.",
+   "en": "two coins drop into her hand.",
+   "klang": "szene_zweicent",
+   "laut": 1,
+   "halt": 2800
+  },
+  {
+   "de": "Hören Sie das? Es klingt wie ein H.",
+   "en": "Do you hear it? It sounds like a B.",
+   "klang": "szene_schiefesc",
+   "laut": 1,
+   "halt": 3300
+  },
+  {
+   "de": "jedes Mal ein bisschen zu tief.",
+   "en": "a little too low every time.",
+   "klang": "szene_viertoene",
+   "laut": 0.9,
+   "halt": 5500
+  },
+  {
+   "de": "Einmal, wie ein Ei.",
+   "en": "Once, like an egg.",
+   "klang": "szene_schuettelt",
+   "laut": 1,
+   "halt": 1600
+  },
+  {
+   "de": "Weiter hinten hustet jemand.",
+   "en": "Further along, somebody coughs.",
+   "klang": "szene_husten",
+   "laut": 0.5,
+   "halt": 1400
+  },
+  {
+   "de": "klappt er langsam den Deckel über die Tasten.",
+   "en": "slowly closes the lid over the keys.",
+   "klang": "szene_klavierdeckel",
+   "laut": 1,
+   "halt": 3400
+  },
+  {
+   "de": "Man hört überhaupt nichts.",
+   "en": "There is no sound at all.",
+   "klang": "stille",
+   "laut": 0,
+   "halt": 1500
+  },
+  {
+   "de": "dass man den Schnee hört.",
+   "en": "that you can hear the snow.",
+   "klang": "stille",
+   "laut": 0,
+   "halt": 2200
+  },
+  {
+   "de": "sehr leise, auf Holz.",
+   "en": "very quietly, on wood.",
+   "klang": "szene_zimmerradio",
+   "laut": 0.9,
+   "halt": 7200
+  },
+  {
+   "de": "Weiter hinten quietscht ein Rad.",
+   "en": "A wheel is squeaking further along.",
+   "klang": "szene_waeschewagen",
+   "laut": 0.4,
+   "halt": 4200
+  },
+  {
+   "de": "Die Scheibe schnurrt.",
+   "en": "The dial purrs.",
+   "klang": "szene_waehlscheibe",
+   "laut": 0.9,
+   "halt": 6500
+  },
+  {
+   "de": "ein kleiner Schnitt",
+   "en": "one small cut",
+   "klang": "szene_schere",
+   "laut": 0.8,
+   "halt": 1400
+  },
+  {
+   "de": "Er braucht zwei Anläufe",
+   "en": "It takes him two tries",
+   "klang": "szene_bleistift",
+   "laut": 0.8,
+   "halt": 2200
+  },
+  {
+   "de": "ein leises, trockenes Husten.",
+   "en": "A soft, dry cough comes from the sheets.",
+   "klang": "szene_husten",
+   "laut": 0.6,
+   "halt": 1500
+  },
+  {
+   "de": "Dann ist es sehr lange still.",
+   "en": "Then it is quiet for a very long time.",
+   "klang": "stille",
+   "laut": 0,
+   "halt": 2800
+  }
  ]
 }

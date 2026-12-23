@@ -21,6 +21,7 @@ const klangtexte = {
   'quelle_geige', 'quelle_fegen', 'quelle_kasper', 'quelle_walzerschritte', 'quelle_kinder', 'quelle_tippen', 'quelle_gans', 'quelle_klavier', 'quelle_klaviertief', 'quelle_schnarchen',
   'quelle_bleche', 'quelle_viertakt', 'quelle_schluesselbein', 'quelle_radiokind', 'quelle_brummer', 'quelle_summen', 'quelle_hauskonzert', 'quelle_fahrstuhl',
   'quelle_foyer', 'quelle_huestuhr', 'quelle_naehmaschine', 'quelle_rohrklopfen', 'quelle_hoererpendelt',
+  'quelle_einzeltoene', 'quelle_marcyszimmer', 'quelle_rohrwand',
   // Womit sich jemand im Verhör verrät.
   'regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas', 'regung_uhr', 'regung_geschirr', 'regung_seide', 'regung_taste', 'regung_schere', 'regung_gans', 'regung_summen', 'regung_stoppuhr',
 };

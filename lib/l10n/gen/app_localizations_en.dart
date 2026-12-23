@@ -3901,6 +3901,10 @@ class LEn extends L {
           'Someone below knocks on a pipe: three times, a pause, three times',
       'quelle_hoererpendelt':
           'Somewhere a dangling receiver is giving the dial tone',
+      'quelle_einzeltoene':
+          'Somebody is striking single notes, and one of them is out of tune',
+      'quelle_marcyszimmer': 'A radio whispers in an empty room',
+      'quelle_rohrwand': 'The whole building is breathing in the tubes',
       'other': '',
     });
     return '$_temp0';

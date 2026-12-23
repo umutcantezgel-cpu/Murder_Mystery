@@ -252,3 +252,9 @@ a-Moll, zwei Spuren), beide nur auf PC und Web; die Orte `atmo_saal`, `atmo_saal
 `quelle_naehmaschine`, `quelle_rohrklopfen`, `quelle_lichtpult`, `quelle_hoererpendelt`). Die 111
 Leute im Saal lachen, reden, klatschen und atmen gerechnet, jede und jeder mit eigener Tonhöhe und
 eigenem Einsatz. Es gibt keine Aufnahme von einem Publikum.
+
+Das Haus am Hang (`stuecke/hang.dart`, `szenen_hang.dart`): `donnerstag` (Ist schon Donnerstag?,
+F-Dur) und `verhoer_habicht` (Das Haus arbeitet, C-Dur mit einem verstimmten C, zwei Spuren), beide
+nur auf PC und Web; drei Dinge zum Horchen (`quelle_einzeltoene`, `quelle_marcyszimmer`,
+`quelle_rohrwand`) und achtzehn Geräusche für erzählte Stellen, von `szene_einton` bis
+`szene_zweicent`.

@@ -7,7 +7,7 @@ import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
 import 'rubylied.dart';
-import 'szenen.dart' show bahnhofsuhr, gansImKasten, grammophonSeite, hauskonzert, marliesSummt, seilradSummt, viertakt;
+import 'szenen.dart' show bahnhofsuhr, einzeltoene, gansImKasten, grammophonSeite, hauskonzert, marcysZimmer, marliesSummt, rohrwand, seilradSummt, viertakt;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
 /// Schleifen in Mono, ohne Raum und ohne Hintergrund, denn Nähe und Richtung
@@ -72,6 +72,9 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_fahrstuhl': quelleFahrstuhl,
   // Das Haus am Hang
   'quelle_aquarium': quelleAquarium,
+  'quelle_einzeltoene': einzeltoene,
+  'quelle_marcyszimmer': marcysZimmer,
+  'quelle_rohrwand': rohrwand,
   // Die Kammerspiele am Markt
   'quelle_foyer': quelleFoyer,
   'quelle_huestuhr': quelleHuestuhr,

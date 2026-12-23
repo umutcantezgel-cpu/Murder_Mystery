@@ -7,6 +7,7 @@ import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
 import 'stuecke/geschichte.dart';
 import 'stuecke/gewoelbe.dart';
+import 'stuecke/hang.dart';
 import 'stuecke/haus.dart';
 import 'stuecke/kapitel.dart';
 import 'stuecke/lied.dart';
@@ -120,6 +121,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   // Ein Donnerstag in den Kammerspielen
   'kammerspiele': kammerspiele,
   'verhoer_fluestern': verhoerFluestern,
+  // Mittwochnacht im Haus am Hang
+  'donnerstag': donnerstag,
+  'verhoer_habicht': verhoerHabicht,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

@@ -97,6 +97,8 @@ const Map<String, String> kapitelVerhoer = {
   'geschichte_07': 'verhoer_fluestern',
   // Herr Kubin ist gar nicht im Fahrstuhl.
   'geschichte_08': 'verhoer_fahrstuhl',
+  // Herr Habicht klopft das ganze Haus ab, immer mit demselben verstimmten Ton.
+  'geschichte_09': 'verhoer_habicht',
   'sendeschluss_03': 'verhoer_hedda',
   'sendeschluss_04': 'verhoer_voss',
   // Karl war es noch nie, Poldi hat etwas versprochen, Vera sitzt im Dunkeln, und Frau Falk sagt nur wahre Sätze.
@@ -118,7 +120,7 @@ const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
 const Set<String> verhoerStumm = {'geschichte_07/v_buehne'};
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele', 'hanghaus': 'donnerstag'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -323,6 +325,14 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     ('ereignis:live8', {'buero': null}),
     ('ereignis:mitternacht8', {'fahrstuhl': 'quelle_fahrstuhl'}),
   ],
+  // In Heddas Zimmer flüstert das Radio, und niemand hört zu. Im Tagesraum
+  // schlägt Herr Habicht einzelne Töne an, bis man ihn fragt, warum. Im Keller
+  // atmen die vier Rohre: Wer horcht, hört das ganze Haus.
+  'geschichte_09': [
+    (null, {'radiokommode': 'quelle_marcyszimmer', 'piano': 'quelle_einzeltoene', 'keller': 'quelle_rohrwand'}),
+    ('ereignis:kommt9', {'radiokommode': null}),
+    ('verhoer:v_habicht9', {'piano': null}),
+  ],
   // In der Eingangshalle tippt eine Dame, bis es halb vier schlägt. Draußen
   // summt die Seilbahn, bis sie vereist.
   'sendeschluss_01': [
@@ -396,7 +406,7 @@ const Map<String, String> schauplatz = {
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
-const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'geschichte_09': 'donnerstag', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
