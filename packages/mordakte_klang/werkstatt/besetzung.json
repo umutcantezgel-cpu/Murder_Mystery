@@ -125,5 +125,15 @@
   "nachtexpress": {"miss_wren": ["estelle", -3, "alt"]},
   "sendeschluss": {"greta": ["mary", -2.5]},
   "blue_palm": {"hedda": ["anna", -1.5]}
+ },
+ "wachen": {
+  "schlosskeller": {"w_wirt": ["michael", -1.5], "w_putz": ["eve", -1], "w_makler": ["paul", 0]},
+  "gewoelbe": {"w_kastellan": ["george", -2.5], "w_student": ["charles", 1], "w_fuehrerin": ["azelma", 0], "w_dame": ["vera", -1.5]},
+  "ravensmoor": {"w_diener": ["paul", -2], "w_knecht": ["michael", -3], "w_haus": ["jane", -2.5]},
+  "nachtexpress": {"w_schaffner": ["charles", -1], "w_post": ["george", 1], "w_kellner": ["paul", 1], "w_zoll": ["mary", -1.5]},
+  "blue_palm": {"w_portier": ["michael", 0.5], "w_agent": ["charles", -2.5], "w_wache": ["eponine", -1], "w_koch": ["george", -1]},
+  "sendeschluss": {"w_pfoertner": ["george", -3], "w_technik": ["anna", 0], "w_koechin": ["fantine", -2], "w_loescher": ["paul", -0.5]},
+  "abendfrieden": {"w_wart": ["michael", -2], "w_igel": ["fantine", 0.5], "w_jung": ["charles", 3], "w_giesser": ["george", -1.5]},
+  "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]}
  }
 }

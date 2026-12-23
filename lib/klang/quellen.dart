@@ -98,6 +98,10 @@ class Klangquellen {
   /// Was vom Wetter im Haus noch ankommt.
   static const imHaus = 0.45;
 
+  /// Was sich bewegt oder kommt und geht, etwa wer auf seinem Posten
+  /// schnarcht: Schleife und Ort, gefragt bei jeder Rechnung.
+  Iterable<(String, double, double)> Function()? lebendes;
+
   static const _abstand = 0.2;
   double _seit = _abstand;
   TileGrid? _karte;
@@ -125,7 +129,7 @@ class Klangquellen {
       _raum = raum.id;
       if (_treu == 2) Klang.instanz.raumAtmosphaere(raumklang[_raum]);
     }
-    Klang.instanz.ortsklaenge(anStelle(karte, _orte, x, y), draussen: raum?.outdoor ?? true);
+    Klang.instanz.ortsklaenge(anStelle(karte, [..._orte, ...?lebendes?.call()], x, y), draussen: raum?.outdoor ?? true);
   }
 
   /// Alle klingenden Dinge und Räume von [karte] mit ihrer Mitte.

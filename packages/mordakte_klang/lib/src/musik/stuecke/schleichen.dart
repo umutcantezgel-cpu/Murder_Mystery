@@ -185,3 +185,49 @@ Partitur schleichenNeon() {
   sirene.spiele('D4+F4+C#5:4 | D4+F4+A4:4 | D4+F4+Bb4:4 | D4+F4+A4:4 | D4+G4+Bb4:4 | D4+G4+F#5:4 | C#4+G4+Bb4:4 | C#4+G4+A4:4 | ' * 4, v: 0.55);
   return p;
 }
+
+// --- Kurze Einsätze beim Schleichen ---
+
+Partitur _ruck(double tempo, int takte, double nachklang, int samen) =>
+    Partitur(tempo: tempo, zaehler: 4, takte: takte, raum: Raum.saal, ring: false, nachklang: nachklang, samen: samen);
+
+/// „Halt!“ Jemand hat einen erkannt: Die Streicher fahren hoch, und die Jagd beginnt.
+Partitur stichEntdeckt() {
+  final p = _ruck(150, 1, 1.7, 490);
+  p.stimme('streicher', klang: staccato, pegel: -20, hall: 0.25, lage: -0.15).spiele('D4+G#4+C#5:.25 r:.25 D4+G#4+C#5:.25 r:3.25 |', v: 0.9);
+  p.stimme('zitter', klang: zitterstreicher, pegel: -24, hall: 0.35, lage: 0.15).spiele('r:.5 G#4+C#5+D5:3.5 |', v: 0.75);
+  p.stimme('blech', klang: blech, pegel: -23.5, hall: 0.3, lage: 0.2).spiele('r:.5 Ab3+D4:1 r:2.5 |', v: 0.85);
+  p.stimme('pauke', klang: pauke, pegel: -22, hall: 0.2).spiele('D2:.25 r:.25 D2:1.5 r:2 |', v: 0.9);
+  p.stimme('klavier', klang: barklavier, pegel: -22, hall: 0.2).spiele('D2+Ab2:.5 D1+D2:3.5 |', v: 0.85);
+  return p;
+}
+
+/// Entwischt: Die Schritte laufen aus, die Schultern sinken. Gelöst ist noch nichts.
+Partitur stichEntkommen() {
+  final p = _ruck(84, 1, 2.4, 491);
+  p.stimme('bass', klang: pizzicato, pegel: -22, hall: 0.2, lage: -0.1).spiele('A3:.25 F3:.25 E3:.25 D3:.25 A2:.5 D2:2.5 |', v: 0.6);
+  p.stimme('vibraphon', klang: vibraphon, pegel: -25, hall: 0.45, lage: 0.25, nach: (b) => b.tremolo(4.4, 0.4)).spiele('r:1.5 F4+A4+E5:2.5 |', v: 0.42);
+  p.stimme('besen', klang: besenKreis, pegel: -33, hall: 0.15).muster('5...3...', dauer: 1.5);
+  return p;
+}
+
+/// Gefasst: Eine Hand liegt auf der Schulter.
+Partitur stichGefasst() {
+  final p = _ruck(72, 1, 2.8, 492);
+  p.stimme('klavier', klang: barklavier, pegel: -20.5, hall: 0.3).spiele('D3+Ab3+B3:.5 D3+G3+Bb3:.5 C#2+G2+C#3+E3:3 |', v: 0.8);
+  p.stimme('blech', klang: blech, pegel: -24, hall: 0.35, lage: 0.15).spiele('r:1 C#4+G4:3 |', v: 0.6);
+  p.stimme('bass', klang: bassStreicher, pegel: -23.5, hall: 0.25).spiele('D2:.5 D2:.5 C#2:3 |', v: 0.7);
+  p.stimme('pauke', klang: pauke, pegel: -23, hall: 0.3).spiele('D2:.5 D2:.5 C#2:3 |', v: 0.8);
+  return p;
+}
+
+/// Draußen, ungesehen: Das Motiv auf Zehenspitzen, und am Ende ein Zwinkern in Dur.
+Partitur stichHinaus() {
+  final p = _ruck(112, 2, 2.6, 493);
+  p.stimme('pizz', klang: pizzicato, pegel: -20.5, hall: 0.22, lage: -0.15).spiele('D3:.5 F3:.5 C#4:.5 A3:.5 D3:.5 E3:.5 F#3:.5 A3:.5 | D3+A3+F#4:.5 r:3.5 |', v: 0.7);
+  p.stimme('bass', klang: kontrabass, pegel: -22, hall: 0.08).spiele('D2:1 A1:1 D2:1 C#2:1 | D2:4 |', v: 0.7);
+  p.stimme('vibraphon', klang: vibraphon, pegel: -24, hall: 0.4, lage: 0.3).spiele('r:4 | r:.5 F#5+C#6:.5 E5+A5:3 |', v: 0.5);
+  p.stimme('besen', klang: besenTipp, pegel: -31, hall: 0.12, lage: 0.15).muster('5.7.5.75', anzahl: 1);
+  p.stimme('schere', klang: schere, pegel: -33, hall: 0.3, lage: 0.2, locker: 0).spiele('r:4 | r:2 A4:2 |', v: 0.7);
+  return p;
+}

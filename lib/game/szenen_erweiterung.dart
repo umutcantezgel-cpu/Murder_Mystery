@@ -220,6 +220,10 @@ abstract interface class SzenenDinge {
 /// `onEnde` des Gangs; danach nimmt sie ihn weg.
 abstract interface class SzenenSchleichen {
   Schleichen? get schleichen;
+
+  /// Was die Figur [id] dabei gerade sagt. Es steht in einer Blase über ihr,
+  /// blasser, wenn man sie nur durch die Wand hört.
+  String? satzVon(String id);
 }
 
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum

@@ -36,6 +36,8 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_regentonne': quelleRegentonne,
   'quelle_kurbel': quelleKurbel,
   'quelle_puls': quellePuls,
+  'quelle_schnarchen': () => quelleSchnarchen(58, 1),
+  'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -714,4 +716,31 @@ Bus quellePuls() {
   return b
     ..filtere([() => Filter.tief(260)])
     ..pegele(-27, decke: 0.8);
+}
+
+/// Jemand schläft auf seinem Posten: drei Atemzüge, keiner gleich. [f] ist die
+/// Lage des Gaumens, [rau] geht vom leisen Pusten (0) bis zum Sägewerk (1).
+/// Solange das zu hören ist, wacht niemand auf.
+Bus quelleSchnarchen(double f, double rau) {
+  const zug = 3.7;
+  final z = KlangZufall(5400 + f.round()), b = Bus(_n(3 * zug)), p = Float64List(b.n);
+  final s1 = Schwinger(0), gaumen = Filter.band(330 + f, q: 1.1), nase = Filter.band(1250 + 3 * f, q: 0.9), aus = Filter.band(720 + 4 * f, q: 0.7), wand = Wanderer(z, 9);
+  for (var k = 0; k < 3; k++) {
+    final ab = k * zug + 0.12 * z.naechste(), stark = const [1.0, 0.8, 1.12][k], ein = 1.15 + 0.2 * z.naechste();
+    for (var i = 0; i < _n(ein); i++) {
+      final u = i / _n(ein), x = s1.saege(f * (1 + 0.22 * u + 0.12 * rau * wand.schritt()));
+      final h = stark * math.pow(math.sin(math.pi * math.pow(u, 0.8)), 1.3);
+      p[(_n(ab) + i) % p.length] += h * (rau * gaumen.schritt(x) + (0.16 + 0.3 * (1 - rau)) * nase.schritt(z.rauschen() * (0.55 + 0.45 * rau * x)));
+    }
+    // Aus geht es mit einem Pusten durch die Lippen, die dabei flattern.
+    final start = ab + ein + 0.32, lang = 0.85 + 0.2 * z.naechste();
+    for (var i = 0; i < _n(lang); i++) {
+      final u = i / _n(lang), flattern = 1 - 0.45 * rau * (0.5 + 0.5 * math.sin(zweiPi * (21 - 6 * u) * i / musikRate));
+      p[(_n(start) + i) % p.length] += 0.3 * stark * aus.schritt(z.rauschen()) * weich(u / 0.12) * math.pow(1 - u, 1.4) * flattern;
+    }
+  }
+  return b
+    ..mische(Probe.mono(p), 0)
+    ..filtere([() => Filter.hoch(48), () => Filter.tief(rau > 0.5 ? 3200 : 5200)])
+    ..pegele(rau > 0.5 ? -26 : -31, decke: 0.8);
 }

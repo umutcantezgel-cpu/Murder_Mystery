@@ -391,7 +391,7 @@ class EinsatzSpielState extends State<EinsatzSpiel> with WidgetsBindingObserver 
           : w.argwohn > 0.15 || w.gesucht
           ? 0.4
           : 0.0;
-      return KapitelMusik(akte: widget.einsatz.akte, szene: Kapitelszene.verhoer, druck: druck, child: kind!);
+      return KapitelMusik(akte: widget.einsatz.akte, szene: Kapitelszene.schleichen, druck: druck, child: kind!);
     },
     child: kind,
   );

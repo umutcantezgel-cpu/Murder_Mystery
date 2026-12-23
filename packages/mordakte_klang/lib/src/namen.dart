@@ -79,6 +79,15 @@ const Map<String, int> geraeuschNamen = {
   'regung_ring': 2,
   'regung_fuss': 2,
   'regung_glas': 2,
+  'regung_uhr': 2,
+  'regung_geschirr': 2,
+  'regung_seide': 2,
+  'regung_taste': 2,
+  // Bei Nacht im fremden Haus
+  'muenze': 3,
+  'aufhorchen': 2,
+  'stock': 3,
+  'diele': 2,
   // Würfelproben (musikalisch, in D)
   'erfolg': 1,
   'pech': 1,

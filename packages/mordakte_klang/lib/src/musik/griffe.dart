@@ -35,6 +35,14 @@ final Map<String, (Bus Function(int v), double)> _griffe = {
   'regung_ring': (_regungRing, -28),
   'regung_fuss': (_regungFuss, -25),
   'regung_glas': (_regungGlas, -25),
+  'regung_uhr': (_regungUhr, -31),
+  'regung_geschirr': (_regungGeschirr, -26),
+  'regung_seide': (_regungSeide, -28),
+  'regung_taste': (_regungTaste, -28),
+  'muenze': (_muenzeBoden, -24),
+  'aufhorchen': (_aufhorchen, -21),
+  'stock': (_stock, -26),
+  'diele': (_diele, -24),
 };
 
 /// Weiche Haare streichen über Papier oder Holz: ein Hauch, kein Schaben.
@@ -411,4 +419,133 @@ Bus _regungGlas(int v) {
     _koerper(p, z, ab + d, 0.25 * a, const [(190, 1, 0.05), (380, 0.5, 0.03)]);
   }
   return _raum(p, raum: _kammer, hall: 0.16, nach: 0.25, ziel: 0.5);
+}
+
+/// Jemand zieht die Taschenuhr und lässt den Deckel aufspringen: Es tickt schneller, als man denkt.
+Bus _regungUhr(int v) {
+  final z = KlangZufall(6260 + v);
+  final p = Float64List(_n(1.35));
+  _stoss(p, z, 0.01, 0.3, 0.0016, [Filter.band(3400, q: 0.9)]);
+  _koerper(p, z, 0.01, 0.16, const [(2380, 1, 0.09), (4120, 0.6, 0.06), (6650, 0.3, 0.04)]);
+  for (var k = 0; k < (v == 1 ? 5 : 4); k++) {
+    final ab = 0.2 + k * 0.2, a = k.isEven ? 0.75 : 0.55;
+    _stoss(p, z, ab, 0.24 * a, 0.0011, [Filter.band(5200, q: 1.1)]);
+    _koerper(p, z, ab, 0.2 * a, [(k.isEven ? 3900 : 3450, 1, 0.012), (6900, 0.5, 0.008), (1250, 0.4, 0.014)], streu: 0.01);
+  }
+  if (v == 2) {
+    _stoss(p, z, 1.06, 0.4, 0.002, [Filter.band(2600, q: 0.8)]);
+    _koerper(p, z, 1.06, 0.2, const [(1980, 1, 0.05), (3700, 0.6, 0.03)]);
+  }
+  return _raum(p, raum: _kammer, hall: 0.14, nach: 0.18, ziel: 0.45);
+}
+
+/// Eine Tasse klappert auf der Untertasse, weil die Hand nicht stillhält.
+Bus _regungGeschirr(int v) {
+  final z = KlangZufall(6270 + v);
+  final p = Float64List(_n(1.0));
+  const tasse = [(2140.0, 1.0, 0.09), (3380.0, 0.7, 0.07), (5260.0, 0.4, 0.045), (7900.0, 0.18, 0.025)];
+  var t = 0.01;
+  final n = v == 1 ? 7 : 5;
+  for (var k = 0; k < n; k++) {
+    final a = (k == 0 ? 0.8 : 1 - 0.12 * k) * (0.75 + 0.25 * z.naechste());
+    _stoss(p, z, t, 0.2 * a, 0.0012, [Filter.band(3600, q: 0.8)]);
+    _koerper(p, z, t, 0.2 * a, tasse, streu: 0.012);
+    t += 0.062 + 0.022 * z.naechste();
+  }
+  _koerper(p, z, t + 0.05, 0.12, const [(1490, 1, 0.16), (2870, 0.5, 0.1)]);
+  _koerper(p, z, t + 0.05, 0.2, const [(240, 1, 0.05), (510, 0.5, 0.03)]);
+  return _raum(p, raum: _kammer, hall: 0.14, nach: 0.2, ziel: 0.45);
+}
+
+/// Seide rauscht: heller und glatter als ein Ärmel, mit feinem Knistern.
+Bus _regungSeide(int v) {
+  final z = KlangZufall(6280 + v);
+  final dauer = v == 1 ? 0.6 : 0.78;
+  final p = Float64List(_n(dauer + 0.1));
+  final bp = Filter.band(4800, q: 0.7), hp = Filter.hoch(2200), w = Wanderer(z, 26);
+  final n = _n(dauer);
+  for (var i = 0; i < n; i++) {
+    final x = i / n;
+    if (i % 64 == 0) bp.stimme(Filter.band(3600 + 3000 * math.sin(math.pi * x), q: 0.7));
+    p[i] = hp.schritt(bp.schritt(z.rauschen())) * math.pow(math.sin(math.pi * math.pow(x, v == 1 ? 0.6 : 1.3)), 1.5) * (0.65 + 0.35 * w.schritt());
+  }
+  for (var k = 0; k < 40; k++) {
+    _korn(p, z, dauer * (0.1 + 0.8 * z.naechste()), 0.05 * z.naechste(), 4200, 9500, 0.002);
+  }
+  return _raum(p, raum: _kammer, hall: 0.1, nach: 0.12, ziel: 0.35);
+}
+
+/// Eine Taste der Schreibmaschine rastet ein: halb gedrückt, dann doch angeschlagen.
+Bus _regungTaste(int v) {
+  final z = KlangZufall(6290 + v);
+  final p = Float64List(_n(0.62));
+  void anschlag(double ab, double a) {
+    _stoss(p, z, ab, 0.12 * a, 0.004, [Filter.band(700, q: 0.8)]);
+    _stoss(p, z, ab + 0.022, 0.75 * a, 0.0022, [Filter.band(2500, q: 0.6)]);
+    _koerper(p, z, ab + 0.022, 0.22 * a, const [(310, 1, 0.03), (870, 0.8, 0.022), (2140, 0.6, 0.016), (4100, 0.35, 0.01)]);
+  }
+
+  _stoss(p, z, 0.01, 0.14, 0.006, [Filter.band(900, q: 0.8)]);
+  _koerper(p, z, 0.01, 0.07, const [(620, 1, 0.02), (1500, 0.6, 0.012)]);
+  anschlag(v == 1 ? 0.17 : 0.24, 1);
+  if (v == 2) anschlag(0.37, 0.55);
+  return _raum(p, raum: _kammer, hall: 0.13, nach: 0.16, ziel: 0.5);
+}
+
+// --- Unterwegs bei Nacht ---
+
+/// Eine Münze landet auf Stein, springt ein paarmal und kreiselt aus.
+Bus _muenzeBoden(int v) {
+  final z = KlangZufall(6300 + v);
+  final p = Float64List(_n(1.7));
+  final hoch = const [1.0, 1.07, 0.94][(v - 1) % 3];
+  final muenze = [(4180.0 * hoch, 1.0, 0.22), (6720.0 * hoch, 0.65, 0.15), (9350.0 * hoch, 0.3, 0.09), (2650.0 * hoch, 0.35, 0.1)];
+  var t = 0.004, a = 1.0, pause = const [0.21, 0.17, 0.25][(v - 1) % 3];
+  for (var k = 0; k < 6; k++) {
+    _stoss(p, z, t, 0.3 * a, 0.0012, [Filter.band(3300, q: 0.7)]);
+    _koerper(p, z, t, 0.2 * a, muenze, streu: 0.004);
+    _koerper(p, z, t, 0.12 * a, const [(520, 1, 0.03), (1130, 0.6, 0.02)]);
+    t += pause;
+    a *= 0.68;
+    pause *= 0.68;
+  }
+  // Auf dem Rand: Es wird schneller und tiefer, dann liegt sie.
+  var rate = 17.0;
+  while (rate < 62) {
+    _koerper(p, z, t, 0.05 * (0.6 + 0.4 * z.naechste()) * (1 - (rate - 17) / 60), muenze, streu: 0.01);
+    t += 1 / rate;
+    rate *= 1.055;
+  }
+  return _raum(p, raum: _gang, hall: 0.2, nach: 0.7, ziel: 0.55);
+}
+
+/// Jemand horcht auf: zwei gezupfte Töne nach oben, und die Frage bleibt stehen.
+Bus _aufhorchen(int v) {
+  final p = Partitur(tempo: 126, zaehler: 4, takte: 1, raum: Raum.saal, ring: false, nachklang: 0.9, samen: 4110 + v);
+  p.stimme('pizz', klang: pizzicato, pegel: -20, hall: 0.25, lage: -0.1).spiele(v == 1 ? 'D3:.25 G#3:.5 r:3.25 |' : 'F3:.25 C#4:.5 r:3.25 |', v: 0.75);
+  p.stimme('vibraphon', klang: vibraphon, pegel: -25, hall: 0.4, lage: 0.2).spiele(v == 1 ? 'r:.25 D5+G#5:1.75 r:2 |' : 'r:.25 C#5+G5:1.75 r:2 |', v: 0.45);
+  final b = p.mischen(ziel: -18)['basis']!;
+  return _fertig(b, 0.5, aus: 0.9);
+}
+
+/// Ein Gehstock setzt auf: hart, hohl, mit Gummi oder ohne.
+Bus _stock(int v) {
+  final z = KlangZufall(6320 + v);
+  final p = Float64List(_n(0.36));
+  final f = const [1.0, 1.05, 0.95][(v - 1) % 3];
+  _stoss(p, z, 0.002, 0.7, 0.0022, [Filter.band(1900, q: 0.6)]);
+  _koerper(p, z, 0.002, 0.5, [(318 * f, 1, 0.05), (702 * f, 0.8, 0.038), (1290 * f, 0.5, 0.026), (2280 * f, 0.25, 0.015)], streu: 0.02);
+  _koerper(p, z, 0.002, 0.25, const [(118, 1, 0.07)]);
+  return _raum(p, raum: _gang, hall: 0.13, nach: 0.4, ziel: 0.65);
+}
+
+/// Die eine Diele, die immer knarrt.
+Bus _diele(int v) {
+  final z = KlangZufall(6330 + v);
+  final dauer = v == 1 ? 0.5 : 0.66, f = v == 1 ? 470.0 : 405.0;
+  final p = Float64List(_n(dauer + 0.3));
+  _stoss(p, z, 0.002, 0.4, 0.006, [Filter.tief(900)]);
+  _koerper(p, z, 0.002, 0.35, const [(104, 1, 0.1), (190, 0.6, 0.07)]);
+  _angel(p, z, 0.05, dauer, 0.3, 26, v == 1 ? 74 : 58, [(f, 1, 0.034), (f * 1.71, 0.7, 0.026), (f * 2.9, 0.45, 0.016), (f * 4.6, 0.18, 0.009)]);
+  return _raum(p, raum: _gang, hall: 0.12, nach: 0.45, ziel: 0.55);
 }

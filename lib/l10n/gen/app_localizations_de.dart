@@ -3881,6 +3881,10 @@ class LDe extends L {
       'regung_finger': 'Finger trommeln auf den Tisch',
       'regung_ring': 'Ein Ring schlägt an die Tischkante',
       'regung_fuss': 'Ein Schuh scharrt unter dem Tisch',
+      'regung_uhr': 'Eine Taschenuhr tickt',
+      'regung_geschirr': 'Geschirr klappert',
+      'regung_seide': 'Seide raschelt',
+      'regung_taste': 'Eine Schreibmaschine klackt',
       'regung_glas': 'Ein Glas wird verschoben',
       'other': '',
     });

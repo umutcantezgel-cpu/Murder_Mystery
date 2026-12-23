@@ -50,7 +50,21 @@ enum Kapitelszene {
   /// Jemand spricht auf Sendung und darf nicht abbrechen. Der Walzer des
   /// Kontors, zum ersten Mal ohne Schnitte. `druck` wie im Verhör.
   ohneSchnitt,
+
+  /// Bei Nacht in einem fremden Haus. `druck` steht für die Wachen: 0 ahnungslos,
+  /// 0,4 misstrauisch, 1 hinter einem her.
+  schleichen,
 }
+
+/// Welche Schleichmusik zu welchem Haus: alte Mauern mit Cembalo, der Sand mit
+/// Oud, Neon und Sendehaus mit Synthbass. Auf dem Handy klingt überall die erste.
+String _schleichen(String? akte) => switch (akte) {
+  _ when _handy => 'schleichen',
+  'schlosskeller' || 'gewoelbe' || 'ravensmoor' => 'schleichen_haus',
+  'siegel' => 'schleichen_sand',
+  'blue_palm' || 'sendeschluss' => 'schleichen_neon',
+  _ => 'schleichen',
+};
 
 /// Welches Verhör zu welcher Akte klingt: alte Häuser, Bars und Züge, Freunde
 /// und Nachbarn, die Ausgrabung. Ohne Akte das Verhör der großen Geschichte.
@@ -191,6 +205,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
     Kapitelszene.tat => fest('finale', 0.8),
     Kapitelszene.gestaendnis => fest('gestaendnis', 0.75),
     Kapitelszene.live => Klangbild(musik: 'live', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
+    Kapitelszene.schleichen => Klangbild(musik: _schleichen(akte), zweispurig: true, pegel: 0.65, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.ohneSchnitt => Klangbild(musik: 'ohne_schnitt', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
   };
 }
@@ -264,14 +279,17 @@ const Map<String, String> regungen = {
   'morgenroth': 'regung_stuhl', 'yusuf': 'regung_fuss', 'konrad': 'regung_finger', 'nadia': 'regung_glas', 'adelheid': 'regung_ring', 'idris': 'regung_glas', 'clara': 'regung_stoff',
   // Abendfrieden
   'swantje': 'regung_finger', 'walter': 'regung_stuhl', 'hilde': 'regung_stoff', 'ruediger': 'regung_fuss', 'jutta': 'regung_glas',
+  // Nachtexpress
+  'watchmaker': 'regung_uhr', 'waiter': 'regung_geschirr', 'countess': 'regung_seide', 'secretary': 'regung_taste', 'conductor': 'regung_fuss', 'doctor': 'regung_finger', 'singer': 'regung_ring', 'student': 'regung_stuhl', 'nagl': 'regung_stoff',
 };
 
+// Uhr, Geschirr, Seide und Schreibmaschine gehören fest zu ihrer Figur.
 const _regungen = ['regung_stuhl', 'regung_stoff', 'regung_finger', 'regung_ring', 'regung_fuss', 'regung_glas'];
 
 /// Das Geräusch, mit dem sich [person] verrät, immer dasselbe.
 String regungVon(String person) => regungen[person] ?? _regungen[person.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0xffff) % _regungen.length];
 
-/// Wie laut und wie schnell das eigene Herz im Verhör schlägt; `null` heißt:
+/// Wie laut und wie schnell das eigene Herz im Verhör und beim Schleichen schlägt; `null` heißt:
 /// Noch ist es nicht eng genug.
 ({double laut, double tonhoehe})? pulsBei(double druck) {
   if (druck < 0.45) return null;
@@ -318,7 +336,7 @@ class _KapitelMusikState extends State<KapitelMusik> {
 
   void _stellen() {
     Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, druck: widget.druck.clamp(0.0, 1.0)));
-    _puls(widget.szene == Kapitelszene.verhoer ? pulsBei(widget.druck) : null);
+    _puls(widget.szene == Kapitelszene.verhoer || widget.szene == Kapitelszene.schleichen ? pulsBei(widget.druck) : null);
   }
 
   static bool _schlaegt = false;

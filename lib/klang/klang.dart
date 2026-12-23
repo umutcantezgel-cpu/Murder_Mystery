@@ -259,17 +259,18 @@ class Klang {
   /// Würfelproben stehen in D und werden darauf umgestimmt.
   int tonart = 0;
 
-  static const _musikalisch = {'erfolg', 'pech'};
+  static const _musikalisch = {'erfolg', 'pech', 'aufhorchen'};
   final Map<String, int> _zuletzt = {};
 
   /// Spielt einen kurzen Klang. Gibt es mehrere Fassungen, wechselt er
   /// zwischen ihnen und nimmt nie zweimal dieselbe; [streuung] verändert die
   /// Tonhöhe leicht, damit Wiederholungen lebendig klingen. [nach] wartet.
   /// Ohne [spuerbar] tippt das Telefon nicht mit.
-  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1, Duration nach = Duration.zero, bool spuerbar = true}) {
+  /// [lage] schiebt ihn nach links (-1) oder rechts (1).
+  void spiele(String name, {double laut = 1, int varianten = 0, double streuung = 0.04, double tonhoehe = 1, double lage = 0, Duration nach = Duration.zero, bool spuerbar = true}) {
     if (!_gestartet || _verborgen) return;
     if (nach > Duration.zero) {
-      Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe, spuerbar: spuerbar));
+      Timer(nach, () => spiele(name, laut: laut, streuung: streuung, tonhoehe: tonhoehe, lage: lage, spuerbar: spuerbar));
       return;
     }
     // Zu spüren und zu lesen ist der Augenblick auch bei ausgeschaltetem Ton.
@@ -285,7 +286,7 @@ class Klang {
     if (n == _zuletzt[name]) n = (n + 1) % fassungen.length;
     _zuletzt[name] = n;
     _versuche((s) {
-      final h = s.play(fassungen[n], volume: (laut * effekte * (spricht ? 0.6 : 1)).clamp(0.0, 1.0));
+      final h = s.play(fassungen[n], volume: (laut * effekte * (spricht ? 0.6 : 1)).clamp(0.0, 1.0), pan: lage.clamp(-1.0, 1.0));
       final hoehe = _musikalisch.contains(name) ? tonhoehe * math.pow(2, tonart / 12) : tonhoehe * (1 + (_zufall.nextDouble() * 2 - 1) * streuung);
       if ((hoehe - 1).abs() > 0.001) s.setRelativePlaySpeed(h, hoehe.toDouble());
     });
@@ -701,6 +702,52 @@ class Klang {
       final q = quelle;
       if (q != null) unawaited(SoLoud.instance.disposeSource(q).catchError((_) {}));
     }
+  }
+
+  // --- Zurufe -----------------------------------------------------------------------------
+
+  SoundHandle? _rufGriff;
+  int _rufNummer = 0;
+
+  /// Eine Stimme aus dem Raum, neben allem anderen: Musik und Vorleser weichen
+  /// ihr nicht. [laut] und [lage] sagen, wie nah und auf welcher Seite; mit
+  /// [rufStellen] wandert sie mit. Ein neuer Ruf fällt dem alten ins Wort.
+  Future<void> ruf(String name, Uint8List daten, {double laut = 1, double lage = 0}) async {
+    rufStopp();
+    if (!_bereit || !an.value || _verborgen) return;
+    final nummer = _rufNummer;
+    AudioSource? quelle;
+    try {
+      final s = SoLoud.instance;
+      quelle = await s.loadMem(name, daten);
+      if (nummer != _rufNummer) return;
+      final ende = quelle.allInstancesFinished.first;
+      _rufGriff = s.play(quelle, volume: (laut * stimme).clamp(0.0, 1.0), pan: lage);
+      await ende;
+      if (nummer == _rufNummer) _rufGriff = null;
+    } catch (e) {
+      debugPrint('Ruf $name fehlt: $e');
+    } finally {
+      final q = quelle;
+      if (q != null) unawaited(SoLoud.instance.disposeSource(q).catchError((_) {}));
+    }
+  }
+
+  void rufStellen(double laut, double lage) {
+    final h = _rufGriff;
+    if (h == null || !_bereit) return;
+    const weich = Duration(milliseconds: 120);
+    _versuche((s) {
+      s.fadeVolume(h, (laut * stimme).clamp(0.0, 1.0), weich);
+      s.fadePan(h, lage, weich);
+    });
+  }
+
+  void rufStopp() {
+    _rufNummer++;
+    final h = _rufGriff;
+    _rufGriff = null;
+    if (h != null && _bereit) _ausblenden(h, const Duration(milliseconds: 90));
   }
 
   double _tempo = 1, _aufnahmePegel = 1;

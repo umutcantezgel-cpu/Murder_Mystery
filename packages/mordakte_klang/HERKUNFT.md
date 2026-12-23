@@ -148,6 +148,14 @@ Zelts), `verhoer_treppe` (Zwei Stufen Abstand, nur PC und Web), `raetsel_2`
 (Zettel mit Löchern), `raetsel_3` (Drei Bleistifte).
 Finale: `live` (Live auf der Tannenhöhe), `ohne_schnitt` (Ohne Schnitt).
 
+Nachteinsätze (`stuecke/schleichen.dart`, alle in d, mit zweiter Spur für die
+Verfolgung): `schleichen` (Auf Socken), nur für PC und Web `schleichen_haus` (Die
+dritte Stufe knarrt), `schleichen_sand` (Barfuß im Sand), `schleichen_neon` (Hinterausgang).
+Dazu die Einsätze `stich_entdeckt`, `stich_entkommen`, `stich_gefasst`, `stich_hinaus`.
+Was die Wachen sagen, steht in `assets/klang/wachrufe.json` und ist für das Spiel
+geschrieben; gesprochen wird es wie die Kapitel, Besetzung unter `wachen` in
+`werkstatt/besetzung.json`.
+
 Die acht Folgen des Nachtradios (`assets/klang/stimme/nachtradio_<nr>/`) sind aus
 dem Drehbuch `werkstatt/nachtradio.txt` gemischt (`werkstatt/sendung.py`):
 Musik und Geräusche von hier, Stimmen wie unter „Stimmen“ beschrieben.

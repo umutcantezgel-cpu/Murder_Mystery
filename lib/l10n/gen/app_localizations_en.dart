@@ -3862,6 +3862,10 @@ class LEn extends L {
       'regung_finger': 'Fingers drum on the table',
       'regung_ring': 'A ring taps the edge of the table',
       'regung_fuss': 'A shoe scrapes under the table',
+      'regung_uhr': 'A pocket watch ticks',
+      'regung_geschirr': 'Crockery rattles',
+      'regung_seide': 'Silk rustles',
+      'regung_taste': 'A typewriter key clacks',
       'regung_glas': 'A glass is nudged aside',
       'other': '',
     });
