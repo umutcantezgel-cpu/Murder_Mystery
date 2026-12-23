@@ -325,10 +325,40 @@ class WallPainter {
     if (ost) hang(Iso.toScreen(x + 1, y + 1), const Offset(Iso.halfW, -Iso.halfH), 0.18);
   }
 
+  /// Spiegelbild der Wandseite im nassen Boden davor: dieselbe Zeichnung, nach
+  /// unten geklappt und zum Betrachter hin verblassend.
+  void spiegelbild(Canvas c, WallInfo w, {required bool sued}) =>
+      _spiegelseite(c, w.x, w.y, sued: sued, stil: sued ? w.southStil : w.eastStil, lauf: sued ? w.southLauf : w.eastLauf, fenster: w.window);
+
+  /// Spiegelbild einer Tür: ihre Wand mit dunkler Öffnung.
+  void spiegelbildTuer(Canvas c, DoorInfo d) => _spiegelseite(c, d.x, d.y, sued: d.alongX, stil: d.stil, lauf: d.alongX ? d.x % 4 : (3 - d.y % 4) % 4, tuer: true);
+
+  void _spiegelseite(Canvas c, int wx, int wy, {required bool sued, required WandStil stil, required int lauf, bool fenster = false, bool tuer = false}) {
+    final x = wx.toDouble(), y = wy.toDouble();
+    final fuss = sued ? Iso.toScreen(x, y + 1) : Iso.toScreen(x + 1, y + 1);
+    final laengs = sued ? const Offset(Iso.halfW, Iso.halfH) : const Offset(Iso.halfW, -Iso.halfH);
+    c.saveLayer(Iso.tileBounds(wx, wy, 0, 4).expandToInclude(Iso.tileBounds(wx + 2, wy + 2, 0, 4)), Paint());
+    _spiegel = true;
+    _seite(c, fuss, laengs, kWallTall, sued ? 0 : 0.24, stil, WandDekor.keins, lauf, fenster: fenster, hoch: true);
+    _ebene(c, fuss, laengs, () {
+      if (tuer) c.drawRect(_r(0.12, 0.88, 0, 1.3), Paint()..color = withAlpha(shade(pal.background, -0.2), 0.75));
+      c.drawRect(
+        _r(-0.1, 1.1, -0.1, kWallTall + 0.1),
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = Gradient.linear(const Offset(0, 0), const Offset(0, kWallTall), [withAlpha(_black, 0.5), withAlpha(_black, 0.3), withAlpha(_black, 0)], const [0, 0.5, 0.97]),
+      );
+    });
+    _spiegel = false;
+    c.restore();
+  }
+
+  bool _spiegel = false;
+
   /// Zeichnet in der Ebene einer Wandseite: (u, z), z nach oben.
   void _ebene(Canvas c, Offset fuss, Offset laengs, void Function() draw) {
     c.save();
-    c.transform(Float64List.fromList([laengs.dx, laengs.dy, 0, 0, 0, -Iso.unitZ, 0, 0, 0, 0, 1, 0, fuss.dx, fuss.dy, 0, 1]));
+    c.transform(Float64List.fromList([laengs.dx, laengs.dy, 0, 0, 0, _spiegel ? Iso.unitZ : -Iso.unitZ, 0, 0, 0, 0, 1, 0, fuss.dx, fuss.dy, 0, 1]));
     draw();
     c.restore();
   }

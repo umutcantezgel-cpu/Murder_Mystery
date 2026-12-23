@@ -184,7 +184,6 @@ class StaticScene {
       w * Iso.halfW + 64,
       (w + h) * Iso.halfH + 64,
     );
-    _buildFloors(resolution);
     kulisse = Kulisse.baue(scenario, pal, propPainter);
     // Wände. Hohe Wände, die einen Raum zusätzlich nach Süden/Osten begrenzen,
     // bekommen eine niedrige Variante (Cutaway, solange der Spieler dort ist).
@@ -285,6 +284,8 @@ class StaticScene {
         }
       }
     }
+    // Erst jetzt die Böden: In nassen Plätzen spiegeln sich die Wände.
+    _buildFloors(resolution);
     // Props
     for (final p in map.props) {
       if (decorTypes.contains(p.type)) {
@@ -794,6 +795,7 @@ class StaticScene {
       if (maxDim > 4096) res *= 4096 / maxDim;
       c.scale(res);
       c.translate(-bounds.left, -bounds.top);
+      c.save();
       Iso.applyGround(c);
       painter.paintGroup(c, g, props: propMap, isWall: _isWall);
       painter.trittsteine(c, _gartenwege(g));
@@ -808,6 +810,8 @@ class StaticScene {
           painter.paintDecor(c, p, Rng(p.x * 31 + p.y * 977 + 5));
         }
       }
+      c.restore();
+      _spiegelungen(c, g, tileSet);
       final pic = rec.endRecording();
       Image? img;
       try {
@@ -829,6 +833,55 @@ class StaticScene {
         floors.add(FloorTile(bounds, null, rec2.endRecording(), g.room));
       }
     }
+  }
+
+  /// Nasser Boden im Regen: Hauswände, Fenster und Leuchtendes spiegeln sich.
+  /// Alles liegt im gebackenen Bodenbild und kostet im Spiel nichts.
+  void _spiegelungen(Canvas c, FloorGroup g, Set<Pt> kacheln) {
+    final wetter = scenario.theme.weather;
+    if (!g.outdoor || (wetter != 'rain' && wetter != 'neon') || !const {'asphalt', 'stone', 'tiles'}.contains(g.style)) return;
+    final flaeche = Path();
+    for (final t in kacheln) {
+      if (becken.any((b) => b.feld.contains(Offset(t.x + 0.5, t.y + 0.5)))) continue;
+      final x = t.x.toDouble(), y = t.y.toDouble();
+      flaeche.addPolygon([Iso.toScreen(x, y), Iso.toScreen(x + 1, y), Iso.toScreen(x + 1, y + 1), Iso.toScreen(x, y + 1)], true);
+    }
+    c.save();
+    c.clipPath(flaeche);
+    for (final d in drawables) {
+      final tuer = d.door;
+      if (tuer != null && tuer.tall && kacheln.contains(tuer.alongX ? Pt(d.x, d.y + 1) : Pt(d.x + 1, d.y))) wallPainter.spiegelbildTuer(c, tuer);
+      final wand = d.wall;
+      if (wand == null || !wand.tall) continue;
+      if (wand.south && kacheln.contains(Pt(d.x, d.y + 1))) wallPainter.spiegelbild(c, wand, sued: true);
+      if (wand.east && kacheln.contains(Pt(d.x + 1, d.y))) wallPainter.spiegelbild(c, wand, sued: false);
+    }
+    // Lampen und Schilder ziehen einen langen Schimmer unter ihrem Fuß.
+    final rng = Rng(g.key.hashCode & 0x7fffffff);
+    final p = Paint()..blendMode = BlendMode.plus;
+    for (final ding in map.props) {
+      final licht = kacheln.contains(Pt(ding.x, ding.y)) ? propPainter.light(ding) : null;
+      if (licht == null || licht.z < 0.3) continue;
+      final m = Iso.toScreen(ding.x + 0.5, ding.y + 0.5, -licht.z * 1.15);
+      for (final (breit, kraft) in const [(30.0, 0.32), (12.0, 0.5)]) {
+        c.save();
+        c.translate(m.dx, m.dy);
+        c.scale(1, 40 * licht.z.clamp(0.6, 1.6) * 1.5 / breit);
+        p.shader = Gradient.radial(Offset.zero, breit, [withAlpha(licht.color, kraft), withAlpha(licht.color, kraft * 0.35), withAlpha(licht.color, 0)], const [0, 0.45, 1]);
+        c.drawCircle(Offset.zero, breit, p);
+        c.restore();
+      }
+    }
+    // Rauer Belag zerreißt das Spiegelbild in kurze, waagerechte Stücke.
+    final bruch = Paint();
+    for (final t in kacheln) {
+      for (var i = 0; i < 9; i++) {
+        final o = Iso.toScreen(t.x + rng.nextDouble(), t.y + rng.nextDouble());
+        bruch.color = withAlpha(i.isEven ? shade(pal.background, 0.05) : const Color(0xFFB9C6E8), i.isEven ? 0.2 : 0.07);
+        c.drawOval(Rect.fromCenter(center: o, width: 7 + rng.nextDouble() * 16, height: 0.8 + rng.nextDouble() * 0.9), bruch);
+      }
+    }
+    c.restore();
   }
 
   /// Verschlossene Türen öffnen/schließen (Pictures neu aufnehmen).
