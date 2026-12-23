@@ -1,0 +1,30 @@
+{
+  "tonprobe": {
+    "de": "Guten Abend. Ich bin heute der Erzähler. Bin ich gut zu hören, auch ganz hinten am Tisch? Dann kann das Licht jetzt ausgehen. Und irgendjemand hier verschweigt etwas.",
+    "en": "Good evening. I am your narrator tonight. Can you hear me, even at the far end of the table? Then you may dim the lights. And somebody here is keeping a secret."
+  },
+  "fuenf1": {
+    "de": "Noch fünf Minuten. Wer noch eine Frage hat, stellt sie jetzt.",
+    "en": "Five minutes left. If you still have a question, ask it now."
+  },
+  "fuenf2": {
+    "de": "Noch fünf Minuten. Irgendjemand hat noch nicht alles gesagt.",
+    "en": "Five minutes left. Somebody here has not told you everything."
+  },
+  "eine1": {
+    "de": "Noch eine Minute. Kommt langsam zum Schluss.",
+    "en": "One minute left. Time to bring it to an end."
+  },
+  "eine2": {
+    "de": "Die letzte Minute läuft. Ein Satz noch, höchstens zwei.",
+    "en": "The last minute has begun. One more sentence, two at most."
+  },
+  "um1": {
+    "de": "Die Zeit ist um. Kommt bitte wieder zusammen.",
+    "en": "Time is up. Please come back together."
+  },
+  "um2": {
+    "de": "Genug geredet, meine Herrschaften. Die Zeit ist um.",
+    "en": "That is enough talk for now, everyone. Your time is up."
+  }
+}

@@ -13,11 +13,6 @@ import 'klang_knopf.dart';
 class TonprobeKnopf extends StatefulWidget {
   const TonprobeKnopf({super.key});
 
-  /// Sprachen, in denen es die Tonprobe gibt (`assets/klang/stimme/`).
-  static const sprachen = {'de', 'en'};
-
-  static String pfad(String sprache) => 'assets/klang/stimme/tonprobe_$sprache.ogg';
-
   @override
   State<TonprobeKnopf> createState() => _TonprobeKnopfState();
 }
@@ -25,13 +20,13 @@ class TonprobeKnopf extends StatefulWidget {
 class _TonprobeKnopfState extends State<TonprobeKnopf> {
   bool _laeuft = false;
 
-  Future<void> _spiele() async {
+  Future<void> _spiele(String datei) async {
     final k = Klang.instanz;
     setState(() => _laeuft = true);
     k.trotzStumm(this, true);
     if (await k.wirdBereit() && mounted) {
       k.stimmeSpricht(true);
-      await k.sprichAufnahme(TonprobeKnopf.pfad(Aufnahmen.instanz.sprache));
+      await k.sprichAufnahme(datei);
     }
     if (mounted) _still();
   }
@@ -58,14 +53,15 @@ class _TonprobeKnopfState extends State<TonprobeKnopf> {
   Widget build(BuildContext context) => ValueListenableBuilder(
         valueListenable: Klang.instanz.an,
         builder: (context, an, _) {
-          if (!an || !TonprobeKnopf.sprachen.contains(Aufnahmen.instanz.sprache)) return const SizedBox.shrink();
+          final datei = Aufnahmen.instanz.ansage('tonprobe');
+          if (!an || datei == null) return const SizedBox.shrink();
           final l = L.of(context);
           return Align(
             alignment: Alignment.centerLeft,
             child: KlangKnopf(
               bild: _laeuft ? Icons.stop_rounded : Icons.record_voice_over_outlined,
               text: _laeuft ? l.aussage_halt : l.tonprobe_hoeren,
-              onPressed: _laeuft ? Klang.instanz.aufnahmeStopp : () => unawaited(_spiele()),
+              onPressed: _laeuft ? Klang.instanz.aufnahmeStopp : () => unawaited(_spiele(datei)),
             ),
           );
         },

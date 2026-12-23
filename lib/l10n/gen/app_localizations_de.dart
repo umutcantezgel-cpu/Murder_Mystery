@@ -5086,6 +5086,9 @@ class LDe extends L {
   String get pult_g_fund => 'Beweis!';
 
   @override
+  String get pult_zeitansage => 'Restzeit ansagen';
+
+  @override
   String pult_runde(String nr) {
     return 'Runde $nr';
   }

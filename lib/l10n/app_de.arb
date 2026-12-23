@@ -4477,6 +4477,10 @@
   "@pult_g_fund": {
     "description": "Geräuschknopf: kurzer musikalischer Einsatz bei einem Fund"
   },
+  "pult_zeitansage": "Restzeit ansagen",
+  "@pult_zeitansage": {
+    "description": "Schalter unter der Rundenuhr: Der Erzähler sagt die letzten fünf Minuten, die letzte Minute und das Ende an"
+  },
   "pult_runde": "Runde {nr}",
   "@pult_runde": {
     "description": "Schritt des Abends auf Papier: Runde 1 bis 3",

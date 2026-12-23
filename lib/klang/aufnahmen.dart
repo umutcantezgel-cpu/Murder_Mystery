@@ -52,6 +52,14 @@ class Aufnahmen {
   String? vorhanden(String akte, String kennung) =>
       _verzeichnis[_platz(akte)]?.containsKey(kennung) ?? false ? _pfad(akte, kennung) : null;
 
+  /// Sprachen der [ansage]n.
+  static const ansageSprachen = {'de', 'en'};
+
+  /// Kurzer Satz des Erzählers, der zu keiner Akte gehört: `tonprobe` und die
+  /// Zeitansagen `fuenf1`, `eine1`, `um1` … (werkstatt/ansagen.py). `null`,
+  /// wenn es ihn in der Sprache der App nicht gibt.
+  String? ansage(String name) => ansageSprachen.contains(sprache) ? '$_ordner/${name}_$sprache.ogg' : null;
+
   /// Prüfsumme eines Textes. Bleibt unter 2^53 und rechnet damit auch im
   /// Browser genau; dieselbe Rechnung steht in der Werkstatt.
   static int pruefsumme(String text) {

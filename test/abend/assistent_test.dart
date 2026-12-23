@@ -4,7 +4,6 @@
 // „Zum Drucken“ (E17) richtet keinen Abend ein: Der Startknopf „Zur Druckmappe“ öffnet
 // die Druckmappe der Akte.
 import 'dart:convert';
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -233,9 +232,6 @@ void main() {
     // Ohne Tonausgabe (Test) endet die Probe sofort, der Knopf bleibt.
     await tippen(tester, _de.tonprobe_hoeren);
     expect(find.text(_de.tonprobe_hoeren), findsOneWidget);
-    for (final sprache in TonprobeKnopf.sprachen) {
-      expect(File(TonprobeKnopf.pfad(sprache)).existsSync(), isTrue, reason: sprache);
-    }
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();

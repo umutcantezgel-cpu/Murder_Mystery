@@ -8745,6 +8745,12 @@ abstract class L {
   /// **'Beweis!'**
   String get pult_g_fund;
 
+  /// Schalter unter der Rundenuhr: Der Erzähler sagt die letzten fünf Minuten, die letzte Minute und das Ende an
+  ///
+  /// In de, this message translates to:
+  /// **'Restzeit ansagen'**
+  String get pult_zeitansage;
+
   /// Schritt des Abends auf Papier: Runde 1 bis 3
   ///
   /// In de, this message translates to:

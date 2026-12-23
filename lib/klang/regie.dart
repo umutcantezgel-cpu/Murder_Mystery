@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase, RundgangTeil;
@@ -133,6 +134,15 @@ Klangbild klangbildFuer(AbendLage l) {
 }
 
 bool _gutesEnde(String? ende) => ende == null || ende == 'ende_meister' || ende == 'ende_teilerfolg';
+
+/// Zeitansage, wenn die Rundenuhr von [vorher] auf [sekunde] Restsekunden
+/// läuft: bei fünf Minuten, bei einer und am Ende. Springt die Uhr, etwa bei
+/// einer neuen Runde oder nach einem Ausflug in eine andere App, schweigt sie.
+String? zeitansageFuer(int vorher, int sekunde) {
+  if (vorher <= sekunde || vorher - sekunde > 5) return null;
+  bool ueber(int marke) => vorher > marke && sekunde <= marke;
+  return ueber(300) ? 'fuenf' : ueber(60) ? 'eine' : ueber(0) ? 'um' : null;
+}
 
 /// Der Einsatz beim Wechsel von [von] nach [nach], falls es einen gibt.
 String? stichFuer(AbendLage? von, AbendLage nach) {
@@ -271,6 +281,11 @@ class Musikregie {
   }
 
   int _uhrSekunde = -1;
+  final _wuerfel = Random();
+
+  /// Der Erzähler sagt an, wie viel Zeit in der Runde bleibt: im Abend am
+  /// Bildschirm mit der Erzählerstimme, am Klangpult nach dessen Schalter.
+  bool zeitansage = false;
 
   /// Rundenuhr mit [restMs] Restzeit: Die letzten zehn Sekunden ticken, dann
   /// schnarrt der Wecker. Zeigen zwei Anzeigen dieselbe Uhr, klingt sie einmal.
@@ -279,6 +294,11 @@ class Musikregie {
     if (sekunde == _uhrSekunde) return;
     final vorher = _uhrSekunde;
     _uhrSekunde = sekunde;
+    if (zeitansage) {
+      final ansage = zeitansageFuer(vorher, sekunde);
+      // Am Ende redet er erst nach dem Wecker.
+      if (ansage != null) unawaited(Klang.instanz.ansage('$ansage${1 + _wuerfel.nextInt(2)}', nach: Duration(milliseconds: ansage == 'um' ? 1800 : 0)));
+    }
     if (sekunde > 10) return;
     if (sekunde > 0) {
       Klang.instanz.spiele('ticken', laut: 0.9, streuung: 0);
@@ -412,6 +432,7 @@ class _AbendMusikState extends State<AbendMusik> {
   void dispose() {
     widget.sitzung.removeListener(_folge);
     Klang.instanz.trotzStumm(this, false);
+    Musikregie.instanz.zeitansage = false;
     Musikregie.instanz.verlassen(this);
     super.dispose();
   }
@@ -420,6 +441,7 @@ class _AbendMusikState extends State<AbendMusik> {
     final s = widget.sitzung;
     // Am Tisch liest der Erzähler für alle, allein gilt der Stummschalter.
     Klang.instanz.trotzStumm(this, s.stimmeAn && !s.solo);
+    Musikregie.instanz.zeitansage = s.stimmeAn;
     final offen = s.phase.index >= PartyPhase.aufloesung.index;
     Musikregie.instanz.lage(this, AbendLage(akte: s.daten.fall, phase: s.phase, runde: s.runde, teil: s.rundgang, ende: offen ? s.spiel.ende.id : null, allein: s.solo));
     final jetzt = Augenblick(
