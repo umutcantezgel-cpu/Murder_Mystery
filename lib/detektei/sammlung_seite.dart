@@ -7,6 +7,7 @@ import '../app/router.dart';
 import '../karten/katalog_laden.dart';
 import '../karten/widgets/karten_ansicht.dart';
 import '../karten/widgets/karten_blatt.dart';
+import '../karten/widgets/karten_schau.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
@@ -61,6 +62,15 @@ class _SammlungSeiteState extends State<SammlungSeite> {
   late Future<_Daten> _laden = _ladeDaten();
   String? _reiter;
 
+  /// Karte unter dem Zeiger oder der Tastenwahl; sie liegt auf der Doppelseite links groß.
+  final _blick = ValueNotifier<String?>(null);
+
+  @override
+  void dispose() {
+    _blick.dispose();
+    super.dispose();
+  }
+
   Future<_Daten> _ladeDaten() async {
     final katalog = await kartenBereit(_meta);
     List<AkteInfo> akten;
@@ -92,6 +102,7 @@ class _SammlungSeiteState extends State<SammlungSeite> {
                 // Breit steht der Titel in der linken Spalte.
                 titel: MRahmen.doppelseite(context) ? l.karten_sammlung_titel : null,
                 untertitel: MRahmen.doppelseite(context) ? l.karten_sammlung_text : null,
+                linkeSpalte: daten != null && aktiv != null && MRahmen.doppelseite(context) ? _schau(daten, aktiv) : null,
                 aktionen: [
                   MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.start)),
                   MKnopf(text: l.karten_deck_bearbeiten, icon: Icons.style_rounded, onPressed: () => context.push(Routes.sammlungDeck)),
@@ -116,6 +127,19 @@ class _SammlungSeiteState extends State<SammlungSeite> {
       },
     );
   }
+
+  /// Die angesehene Karte, sonst die neueste dieses Reiters, sonst die neueste überhaupt.
+  Widget _schau(_Daten daten, String akte) => ValueListenableBuilder<String?>(
+        valueListenable: _blick,
+        builder: (context, blick, _) {
+          final meta = context.watch<MetaStore>();
+          final neueste = [for (final id in meta.besitz.keys) ?daten.katalog[id]].reversed;
+          final def = (blick == null ? null : daten.katalog[blick]) ?? neueste.where((k) => k.akte == akte).firstOrNull ?? neueste.firstOrNull;
+          if (def == null) return const SizedBox.shrink();
+          final figur = kartenFigurVon(daten.figuren, def);
+          return KartenSchau(def: def, figur: figur, figurName: kartenFigurName(L.of(context), def.figur, figur), anzahl: meta.kartenAnzahl(def.id));
+        },
+      );
 
   Widget _inhalt(BuildContext context, AsyncSnapshot<_Daten> snap, _Daten? daten, String? aktiv) {
     final l = L.of(context);
@@ -164,7 +188,13 @@ class _SammlungSeiteState extends State<SammlungSeite> {
           ),
         ),
         const SizedBox(height: MMass.s20),
-        _Akte(daten: daten, akte: aktiv, meta: meta),
+        NotificationListener<KartenBlickMeldung>(
+          onNotification: (m) {
+            _blick.value = m.nach(_blick.value);
+            return true;
+          },
+          child: _Akte(daten: daten, akte: aktiv, meta: meta),
+        ),
       ],
     );
   }
@@ -317,16 +347,10 @@ class _Figur extends StatelessWidget {
   final double abstand;
   final int nr;
 
-  String _name(L l) {
-    if (figur != null) return figur!.name;
-    if (figurId.startsWith('klasse:')) return l.className(figurId.substring('klasse:'.length));
-    return figurId;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final name = _name(l);
+    final name = kartenFigurName(l, figurId, figur);
     final besessen = karten.where((k) => meta.besitztKarte(k.id)).length;
     final look = figur?.look;
     final klasse = figurId.startsWith('klasse:') ? figurId.substring('klasse:'.length) : null;
@@ -375,7 +399,10 @@ class _Figur extends StatelessWidget {
         for (final k in karten)
           SizedBox(
             width: kartenBreite,
-            child: _Kachel(def: k, figur: figur, figurName: name, besitz: meta.besitz[k.id], meta: meta),
+            child: KartenBlick(
+              id: k.id,
+              child: _Kachel(def: k, figur: figur, figurName: name, besitz: meta.besitz[k.id], meta: meta),
+            ),
           ),
       ],
     );
