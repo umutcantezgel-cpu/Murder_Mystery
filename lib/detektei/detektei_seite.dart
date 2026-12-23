@@ -267,7 +267,7 @@ class _Leinwand extends StatelessWidget {
                           children: [
                             if (s.fehler != null) _Fehler(s.fehler!),
                             if (film != null) ...[
-                              _Auftritt(film.id, child: _Titelblock(film, groesse: titel)),
+                              _Auftritt(film.id, frei: true, child: _Titelblock(film, groesse: titel)),
                               const SizedBox(height: MMass.s20),
                               const _Rueckkehr(),
                               ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
@@ -375,7 +375,7 @@ class _Handzettel extends StatelessWidget {
               left: rand,
               right: rand,
               bottom: 0,
-              child: _Auftritt(film.id, child: _Titelblock(film, groesse: titel, zeile: false)),
+              child: _Auftritt(film.id, frei: true, child: _Titelblock(film, groesse: titel, zeile: false)),
             ),
           Positioned(left: 0, right: 0, top: 0, child: wort),
         ],
@@ -464,10 +464,13 @@ class _Handzettel extends StatelessWidget {
 
 /// Blendet beim Wechsel des Films weich über.
 class _Auftritt extends StatelessWidget {
-  const _Auftritt(this.id, {required this.child});
+  const _Auftritt(this.id, {required this.child, this.frei = false});
 
   final String id;
   final Widget child;
+
+  /// Der scheidende Titel darf höher sein als der neue. Figuren füllen dagegen ihren Platz und brauchen seine Höhe.
+  final bool frei;
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
@@ -481,7 +484,7 @@ class _Auftritt extends StatelessWidget {
           Positioned.fill(
             child: OverflowBox(
               alignment: Alignment.bottomLeft,
-              maxHeight: double.infinity,
+              maxHeight: frei ? double.infinity : null,
               child: ExcludeSemantics(child: k),
             ),
           ),

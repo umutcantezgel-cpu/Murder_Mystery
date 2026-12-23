@@ -192,14 +192,11 @@ jobs:
           npm ci --prefix tool/e2e
           cd tool/e2e
           npx playwright install --with-deps chromium
-      - name: Web-Fassung bauen
+      - name: Screenshots und Grafiken zeichnen
         run: |
           source tool/flutter_env.sh
           flutter pub get
-          flutter build web --release --no-web-resources-cdn
-      - name: Screenshots und Grafiken zeichnen
-        # Der Runner hat keine Grafikkarte: nacheinander und mit mehr Geduld.
-        run: node tool/store/bilder.mjs --parallel 1 --warten 25000
+          node tool/store/bilder.mjs
       - name: Bilder sichern
         uses: actions/upload-artifact@v4
         with:

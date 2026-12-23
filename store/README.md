@@ -99,15 +99,18 @@ Umweg die App nimmt, muss die Web-Adresse die App kennen. Das geht erst mit den 
 Die App versteht die Web-Adresse schon (`AppAdresse` in `lib/geraet/schnellstart.dart`).
 
 ## Selbst bauen
-- Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)
-- Screenshots und Funktionsgrafik: `flutter build web --release --no-web-resources-cdn`, dann `node tool/store/bilder.mjs`
-- Vorschauvideo (28 Sekunden, deutsch und englisch, hochkant für den App Store, quer für Play und die Webseite): derselbe
-  Web-Build, dann `node tool/store/film.mjs`. Szenen, Texte und Musik stehen oben in der Datei; `--probe` zeigt vorab, was
-  zu sehen ist. Hochkant-Filme in App Store Connect von Hand bei den Screenshots (iPhone 6,9 Zoll) hochladen, fastlane
-  kann das nicht. Play verlangt ein YouTube-Video: Quer-Film hochladen, öffentlich oder nicht gelistet, ohne Werbung und
-  ohne Altersbeschränkung, dann den Link als einzige Zeile in `metadata/android/<sprache>/video.txt` ablegen.
-- Webseite zum Spiel: Texte in `tool/store/webseite_texte.mjs`, dann `node tool/store/webseite.mjs`; mit `--bilder` nimmt es
-  auch die Bilder neu auf
+- App-Symbole, Startbilder und Web-Icons: `node tool/store/icons.mjs`, für den Rechner danach `node tool/steam/icons.mjs`
+  (Zeichnung in `tool/store/zeichen.mjs`, die Figur malt `flutter test tool/bild/zeichen_test.dart`)
+- Screenshots und Funktionsgrafik: `node tool/store/bilder.mjs`. Die Szenen kommen aus `tool/bild/store_bild_test.dart`, einen
+  Web-Build braucht es nicht. `--nur verhoer,karte` zeichnet einzelne Motive neu, `--nur-setzen` nur die Überschriften.
+- Vorschauvideo (28 Sekunden, deutsch und englisch, hochkant für den App Store, quer für Play und die Webseite):
+  `node tool/store/film.mjs`. Die Szenen stehen in `tool/bild/store_film_test.dart`, Reihenfolge, Titel und Musik oben in
+  `film.mjs`; `--webseite` erneuert auch die stummen Schleifen der Webseite. Hochkant-Filme in App Store Connect von
+  Hand bei den Screenshots (iPhone 6,9 Zoll) hochladen, fastlane kann das nicht. Play verlangt ein YouTube-Video:
+  Quer-Film hochladen, öffentlich oder nicht gelistet, ohne Werbung und ohne Altersbeschränkung, dann den Link als
+  einzige Zeile in `metadata/android/<sprache>/video.txt` ablegen.
+- Webseite zum Spiel: Texte in `tool/store/webseite_texte.mjs`, dann `node tool/store/webseite.mjs`; mit `--bilder` setzt es
+  auch die Handybilder neu, aus den Szenen von `bilder.mjs`
 - Play-Paket: `bash tool/ci/build_aab.sh`, iOS-Archiv (nur auf dem Mac): `bash tool/ci/build_ios_store.sh`
 
 `test/store/store_texte_test.dart` prüft Längen, Tonregeln, die Zahl der Akten in den Beschreibungen, dass kein Täter

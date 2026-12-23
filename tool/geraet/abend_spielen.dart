@@ -1,5 +1,5 @@
 // Spielt in der echten App einen ganzen Abend, so wie jemand, der sie zum ersten Mal öffnet: Name eintragen,
-// „Sofort ermitteln“, Befragungen, Würfel, Karte, Anklage, Auflösung und zurück in die Detektei.
+// Schlosskeller wählen, „Sofort ermitteln“, Befragungen, Würfel, Karte, Anklage, Auflösung und zurück in die Detektei.
 //
 // Eigener Einstieg statt `lib/main.dart`, nur zum Ausprobieren im Emulator, im Simulator oder am Rechner:
 //   flutter build apk --release --target-platform android-x64 -t tool/geraet/abend_spielen.dart
@@ -51,6 +51,7 @@ class _Spieler {
   Future<bool>? _naechstesBild;
   var _bildNr = 0;
   var _fehler = 0;
+  var _benannt = false;
 
   // ---- Verbindung zum Rechner -------------------------------------------------------------
 
@@ -133,8 +134,11 @@ class _Spieler {
 
   Future<void> _nameEintragen() async {
     final feld = find.byType(EditableText);
-    if (feld.evaluate().isEmpty) return;
+    if (_benannt || feld.evaluate().isEmpty) return;
+    _benannt = true;
     await _bild('name-tastatur');
+    // Während der Aufnahme kann der Ausweis schon zugegangen sein.
+    if (feld.evaluate().isEmpty) return;
     final eingabe = (feld.evaluate().first as StatefulElement).state as EditableTextState;
     eingabe.userUpdateTextEditingValue(const TextEditingValue(text: 'Kim', selection: TextSelection.collapsed(offset: 3)), SelectionChangedCause.keyboard);
     await _warten(500);
@@ -193,6 +197,7 @@ class _Spieler {
     ];
     const nurEinmal = {'name', 'pause', 'pause-oeffnen', 'detektei', 'rollen', 'einleitung', 'zur-ermittlung', 'folgen', 'zur-gruppenwahl', 'wurf', 'karte-frage', 'naechste-runde', 'zur-anklage', 'anklage-sicher', 'weiter'};
     final erkundenAnfang = _l.karten_erkunden('').trimRight();
+    var gewaehlt = false;
     var erkundet = false;
     var pausiert = false;
     var fertig = false;
@@ -202,6 +207,8 @@ class _Spieler {
       ('ende-detektei', () => _knopf(_l.abend_belohnung_detektei), () async => fertig = true),
       ('belohnung', () => _knopf(_l.abend_belohnung_ansehen), null),
       ('detektei', () => _knopf(_l.erster_fall_los), null),
+      // Groß im Bild steht anfangs die lange Geschichte. „Sofort ermitteln“ gehört zum Plakat des Schlosskellers.
+      ('plakate', () => gewaehlt ? _nichts : find.byKey(const ValueKey('plakat-schlosskeller')), () async => gewaehlt = true),
       ('rollen', () => _knopf(_text('ui.rollen.weiter')), null),
       ('vorgeschichte', () => _knopf(_l.einstimmung_ueberspringen_vorgeschichte), null),
       ('vorstellung', () => _knopf(_l.einstimmung_ueberspringen_vorstellung), null),
@@ -245,7 +252,7 @@ class _Spieler {
         getan = await _tippen(f, name);
         if (getan) {
           // Erst weiter, wenn der alte Knopf weg ist: Sonst träfe ein zweiter Tipp noch den ausblendenden Dialog.
-          for (var i = 0; i < 20 && nurEinmal.contains(name) && f.evaluate().isNotEmpty; i++) {
+          for (var i = 0; i < 60 && nurEinmal.contains(name) && f.evaluate().isNotEmpty; i++) {
             await _warten(250);
           }
           break;

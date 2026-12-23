@@ -225,18 +225,22 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       ..vorbereiten(_k.id, danach: widget.geladen.danach)
       ..addListener(_holeStimme);
     unawaited(Radiofolge.laden().then((alle) => _radio = alle.where((f) => f.ab == _k.id).firstOrNull));
+    final neu = _titelbild;
+    if (neu) Kapitelton.kapitel();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await _holeStimme();
-      if (!mounted) return;
-      if (_stand.weiss('m_vorspann')) return _weiter();
-      Kapitelton.kapitel();
-      setState(() => _titelbild = true);
+      await _ersteStimme;
+      if (!neu && mounted) _weiter();
     });
   }
 
   /// Das Kapitel beginnt mit seinem Titel, groß wie im Kino; danach der Vorspann.
-  bool _titelbild = false;
-  void _beginne() {
+  late bool _titelbild = !_stand.weiss('m_vorspann');
+
+  /// Der Vorspann wartet auf seine Stimme, falls sie noch lädt.
+  late final Future<void> _ersteStimme = _holeStimme();
+  Future<void> _beginne() async {
+    await _ersteStimme;
+    if (!mounted || !_titelbild) return;
     setState(() => _titelbild = false);
     _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
   }
