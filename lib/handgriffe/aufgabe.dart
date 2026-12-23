@@ -240,7 +240,7 @@ class _AufgabenBlattState extends State<AufgabenBlatt> {
   Widget build(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
     return CustomPaint(
-      painter: const _BlattMaler(),
+      painter: const BlattMaler(),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
         child: Column(
@@ -303,8 +303,8 @@ class _AufgabenBlattState extends State<AufgabenBlatt> {
   }
 }
 
-class _BlattMaler extends CustomPainter {
-  const _BlattMaler();
+class BlattMaler extends CustomPainter {
+  const BlattMaler();
 
   @override
   void paint(Canvas c, Size g) {
@@ -328,5 +328,5 @@ class _BlattMaler extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BlattMaler alt) => false;
+  bool shouldRepaint(BlattMaler alt) => false;
 }

@@ -1,0 +1,26 @@
+{
+ "settingId": "hanghaus",
+ "schauplatz": "Das Haus am Hang",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#080b10",
+   "floor": "#5e5446",
+   "floorAlt": "#52493d",
+   "wall": "#34463f",
+   "wallTop": "#4d6359",
+   "trim": "#b79a63",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#10151c"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.7,
+  "nachtLicht": 0.12,
+  "ratsraum": "eingang",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

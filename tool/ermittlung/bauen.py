@@ -124,6 +124,8 @@ class Drehbuch:
         b = stapel[-2] if len(stapel) > 1 else teil
         if b is teil or b.typ not in ('raetsel', 'bericht') or zeichen not in ('?', '!'):
             return teil
+        if zeichen == '!' and teil.typ == 'karte' and any(w == 'handgriff' and 'wenden' in t for _, w, t in b.texte):
+            return teil  # die Rückseite einer Karte, auch mehrere Zeilen
         if zeichen == '!' and not teil.worte_text('!') and (
                 teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
@@ -189,6 +191,47 @@ def gespraechsschritt(d, t):
     return s
 
 
+def sitzordnung(szene):
+    """Alle Sitzordnungen, die jede Regel erfüllen (höchstens zwei), siehe lib/handgriffe/tischordnung_spiel.dart."""
+    oben, unten, links, rechts = (int(szene.get(k, v)) for k, v in (('oben', 4), ('unten', 4), ('links', 0), ('rechts', 0)))
+    n, gaeste, marken = oben + rechts + unten + links, [g['id'] for g in szene['gaeste']], {m['id']: m['bei'] for m in szene.get('marken', [])}
+
+    def neben(a, b):
+        k, g = sorted((a, b))
+        return g == k + 1 and (rechts or k != oben - 1) or bool(links) and k == 0 and g == n - 1
+
+    def gegen(s):
+        if rechts and s == oben:
+            return n - 1 if links else None
+        if links and s == n - 1:
+            return oben if rechts else None
+        return n - 1 - links - s if oben == unten else None
+
+    def stimmt(r, sitz):
+        wer = [w for w in r['wer'] if w not in marken]
+        if not all(w in sitz for w in wer):
+            return True
+        p = [sitz[w] for w in wer]
+        return {'neben': lambda: neben(*p), 'nicht': lambda: not neben(*p), 'gegenueber': lambda: gegen(p[0]) == p[1],
+                'zwischen': lambda: neben(p[0], p[1]) and neben(p[0], p[2]), 'bei': lambda: p[0] in marken[r['wer'][1]],
+                'nichtbei': lambda: p[0] not in marken[r['wer'][1]]}[r['art']]()
+
+    gefunden = []
+
+    def setze(i, sitz):
+        if len(gefunden) > 1:
+            return
+        if i == len(gaeste):
+            return gefunden.append(dict(sitz))
+        for s in set(range(n)) - set(sitz.values()):
+            neu = sitz | {gaeste[i]: s}
+            if all(stimmt(r, neu) for r in szene['regeln'] if gaeste[i] in r['wer']):
+                setze(i + 1, neu)
+
+    setze(0, {})
+    return gefunden
+
+
 def handgriff(d, b, felder, kapitel):
     """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
     listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze', 'inhalt': 'inhalt'}
@@ -200,6 +243,27 @@ def handgriff(d, b, felder, kapitel):
         zeilen = t.worte_text('')
         if t.typ in ('aussagen', 'notizen'):
             szene[t.typ] = t.worte_text('-')
+            continue
+        if t.typ == 'karte' and szene['handgriff'] == 'wenden':
+            # `+karte farbe=` mit `# Wem sie gehört`, Vorderseite, `! ` Rückseite, `> ` Bemerkung
+            karte = {k: wert(v) for k, v in t.werte.items()} | {'name': titel(t)}
+            for feld, zeichen in (('vorn', ''), ('hinten', '!'), ('dazu', '>')):
+                if z := t.worte_text(zeichen):
+                    karte[feld] = '\n'.join(z)
+                    d.en[karte[feld]] = '\n'.join(d.en[x] for x in z)
+            szene.setdefault('karten', []).append(karte)
+            continue
+        if t.typ in ('gast', 'marke'):
+            # `tischordnung`: `+gast petersen` (unbekannte mit `# Name`), `+marke tuer bei=0,1` mit `# Tür`
+            e = {'id': t.id} | ({'name': titel(t)} if t.worte_text('#') else {})
+            if t.typ == 'marke':
+                e['bei'] = [int(x) for x in liste(t.werte['bei'])]
+            szene.setdefault('gaeste' if t.typ == 'gast' else 'marken', []).append(e)
+            continue
+        if t.typ == 'regel':
+            # `+regel neben=petersen,marlies`, darunter, wie es jemand sagt
+            (art, wer), = t.werte.items()
+            szene.setdefault('regeln', []).append({'art': art, 'wer': liste(wer), 'text': zeilen[0]})
             continue
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
@@ -280,6 +344,11 @@ def handgriff(d, b, felder, kapitel):
         szene.setdefault('id', b.id)
     if szene['handgriff'] in ('tonband', 'stimmprobe', 'funk', 'wand'):
         szene['kapitel'] = kapitel
+    if szene['handgriff'] == 'tischordnung':
+        loesungen = sitzordnung(szene)
+        if len(loesungen) != 1:
+            raise Fehler(f'Zeile {b.nr}: die Sitzordnung hat {"keine" if not loesungen else "mehr als eine"} Lösung')
+        szene['loesung'] = loesungen[0]
     if szene['handgriff'] == 'befragen':
         # Womit die Person zu erzählen anfängt.
         szene['satz'] = szene.pop('ende')

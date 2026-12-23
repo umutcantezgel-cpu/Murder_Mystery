@@ -36,7 +36,7 @@ Du blätterst um. Und irgendwo, weit weg, setzt sich eine Kutsche in den Schlamm
 = Mr. Kubin
 * Hausmeister, spricht mit dem Heizkessel
 = Caretaker, on speaking terms with the boiler
-@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m
+@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m clothing=Kapuzenpulli feature=bartlos
 # Milo
 = Milo
 * Zwölf Jahre alt, heute schulfrei
@@ -843,7 +843,7 @@ Leuchte von hinten durch das Papier und such, was unter dem Streifen steht.
 $ handgriff: "nahaufnahme"
 $ grund: "papier"
 $ licht: "dunkel"
-+ding was=blatt x=50 y=50 gross=2.2
++ding was=brief x=50 y=50 gross=2.2
 +ding was=siegel x=78 y=80 gross=0.8
 +fund satz was=durchdruck x=48 y=52 gross=1.3 sicht=lampe
 # Eine zweite Zeile
