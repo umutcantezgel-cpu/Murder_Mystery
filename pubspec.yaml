@@ -157,6 +157,7 @@ flutter:
     - content/ermittlung/abendfrieden/
     - content/ermittlung/schlosskeller/
     - content/ermittlung/siegel/
+    - content/ermittlung/nachtexpress/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/

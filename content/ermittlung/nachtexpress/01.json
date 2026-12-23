@@ -1,0 +1,2112 @@
+{
+ "format": "ermittlung/1",
+ "id": "nachtexpress_01",
+ "akte": "nachtexpress",
+ "nr": 1,
+ "titel": "Gesundheit",
+ "untertitel": "Brandt fährt in den Urlaub. Schon wieder. Diesmal mit Schnupfen und in einem Zug, den niemand verlassen kann.",
+ "minuten": 65,
+ "start": "auf_der_plattform",
+ "zeit": "abend",
+ "ende": [
+  "ereignis:e_halt"
+ ],
+ "vorspann": [
+  "Freitag, elfter Dezember neunzehnhunderteinunddreißig, Salzburg. Du bist drei Stunden zu früh am Bahnhof. Im Urlaub soll man sich Zeit nehmen, hat man dir gesagt.",
+  "Jetzt hast du drei Stunden Zeit genommen und dafür einen Schnupfen bekommen. Vor dir liegen zehn Tage Paris. Das Zimmer hat einen Balkon und ist im Voraus bezahlt.",
+  "Der Nachtexpress hält. Eine Tür geht auf, jemand steigt aus, und genau da musst du niesen. Dreimal, mit geschlossenen Augen.",
+  "„Gesundheit“, sagt eine freundliche Stimme. Als du die Augen wieder aufmachst, ist der Bahnsteig leer. Schade. Du hättest dich gern bedankt."
+ ],
+ "abspann": [
+  "Morel hat dir eine Decke auf den Tisch gelegt. Du schreibst in dein Dienstbuch: „Behauptet, ein ehrlicher Mensch zu werden.“ Du überlegst und schreibst dahinter: „Seltsamer Urlaub.“",
+  "Im Halbschlaf hörst du ein Klavier. Eine Schreibmaschine. Schritte, eine Tür, einmal eine laute Stimme. Und ein Bellen, aber das hast du sicher geträumt.",
+  "Um fünf vor eins gibt es einen Ruck. Alle Lichter gehen aus.",
+  "Und das Klavier spielt weiter, denkst du. Aber du schläfst ja."
+ ],
+ "neue": [
+  {
+   "id": "nagl",
+   "name": "Nagl",
+   "titel": "Der Postbeamte im ersten Wagen",
+   "look": {
+    "coat": "#3E5A46",
+    "skin": "#eac0a0",
+    "hair": "#c9a25a",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "conductor": [
+   2.5,
+   10.5
+  ],
+  "lindqvist": [
+   16.5,
+   11.5
+  ],
+  "countess": "beim_sessel",
+  "singer": "neben_dem_klavier",
+  "doctor": "am_salonende",
+  "secretary": "neben_der_schreibmaschine",
+  "waiter": "bordkueche",
+  "watchmaker": "am_wagenende",
+  "nagl": "im_postwagen"
+ },
+ "fakten": [
+  {
+   "id": "f_karte",
+   "titel": "Deine Fahrkarte",
+   "text": "Salzburg bis Paris, Schlafwagen zwei, Bett vier. Mit einem sehr sauberen Loch.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_besetzt",
+   "titel": "Bett vier ist besetzt",
+   "text": "Ein Student mit einer Karte dritter Klasse. Er tut so, als ob er schläft.",
+   "art": "gedanke"
+  },
+  {
+   "id": "ne_schritte",
+   "titel": "Hubers Wand",
+   "text": "Huber erkennt jeden am Schritt. Ruby geht im Takt, jeder dritte Schritt ist ein wenig leichter.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_tisch",
+   "titel": "Ein Tisch für die Nacht",
+   "text": "Du schläfst im Speisewagen am Fenster. Der Urlaub fängt gut an.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_koepfe",
+   "titel": "Ein Telefon für alle",
+   "text": "Alle siebenundvierzig Firmen haben dieselbe Nummer. Lindqvists Reich besteht aus Papier.",
+   "art": "schrift"
+  },
+  {
+   "id": "ne_montag",
+   "titel": "Montag um neun",
+   "text": "Lindqvist will sich in Paris selbst anzeigen. Du hast versprochen, neben ihm zu gehen, vom Bahnhof bis zu der Tür.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Man hört mir nicht zu Ende zu. Früher kam am Ende immer die Rechnung."
+   ]
+  },
+  {
+   "id": "f_gespielt",
+   "titel": "Eine linke Hand",
+   "text": "Du hast mit Ruby Klavier gespielt. Niemand hat den Wagen verlassen.",
+   "art": "gedanke"
+  },
+  {
+   "id": "ne_hut",
+   "titel": "Der Hut in der Teekanne",
+   "text": "Zehn nach zehn. Alle haben zur Teekanne gesehen und gelacht. Greta hat die Hutschachtel aufgefangen und den Deckel festgedrückt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_strophe",
+   "titel": "Ein Lied ohne Ende",
+   "text": "Rubys Lied hat nur eine Strophe: „Frag mich nicht, woher ich komme. Frag mich, wo ich morgen sing.“ Die zweite sucht sie seit drei Jahren.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_durchschlag",
+   "titel": "Von allem ein Durchschlag",
+   "text": "Greta hebt von jedem Brief einen Durchschlag auf, seit neun Jahren. Sie liegen in einem schweren Koffer.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_uhr",
+   "titel": "Vier Minuten",
+   "text": "Lindqvists Taschenuhr geht seit heute Abend vier Minuten nach. Brändli sagt: Da drückt etwas auf das Werk.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "ne_einschreiben",
+   "titel": "Ein Einschreiben nach Paris",
+   "text": "Lindqvist hat es am Freitagabend aufgegeben. Eine Seite darin hat er mit der Hand geschrieben. Greta sollte sie nicht tippen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "ne_gute_nachricht",
+   "titel": "Eine gute Nachricht für Ruby",
+   "text": "Ruby hat Lindqvist voriges Jahr zweihundert Dollar gezahlt. Jetzt will er ihr etwas Gutes schriftlich geben. Sie glaubt ihm kein Wort.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_mittel",
+   "titel": "Neun Mittel gegen Schnupfen",
+   "text": "Jeder im Zug hat eines. Keines davon hilft. Alle sind nett gemeint.",
+   "art": "schrift",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "m_huber",
+   "titel": "Der Ziegelstein",
+   "text": "Hubers Mittel gegen Schnupfen: heiß, unter die Füße.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_lukas",
+   "titel": "Kopf in den Schnee",
+   "text": "Lukas' Mittel gegen Schnupfen. Theoretisch.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_morel",
+   "titel": "Zwiebelsaft mit Honig",
+   "text": "Morels Mittel gegen Schnupfen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_greta",
+   "titel": "Rückwärts zählen",
+   "text": "Gretas Mittel gegen Schnupfen. Es hilft nicht, sagt sie selbst.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_graefin",
+   "titel": "Veilchenwasser",
+   "text": "Das Mittel der Gräfin. Du riechst nichts davon.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_szabo",
+   "titel": "Ein Pfefferminz",
+   "text": "Das Mittel von Doktor Szabó. Sieben Tage oder eine Woche.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_ruby",
+   "titel": "Dagegen ansingen",
+   "text": "Rubys Mittel gegen Schnupfen. Möglichst laut.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_braendli",
+   "titel": "Eine warme Uhr",
+   "text": "Brändlis Mittel gegen Schnupfen: auf die Brust, zur Beruhigung.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_lindqvist",
+   "titel": "Genau ein Ei",
+   "text": "Lindqvists Mittel gegen Schnupfen. Sechs Minuten, jeden Morgen um halb sieben.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_weiter",
+   "titel": "Riga und ein Vater",
+   "text": "Morgen früh will Lindqvist einer Dame etwas über Riga sagen und einer anderen etwas über ihren Vater.",
+   "art": "aussage"
+  },
+  {
+   "id": "ne_letztes",
+   "titel": "Gute Nacht",
+   "text": "Zehn vor zwölf, vor Abteil sieben. Er wollte noch drei Leuten etwas Gutes sagen.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "bett_vier",
+   "ort": [
+    24.5,
+    2.5
+   ],
+   "titel": "Bett vier",
+   "text": [
+    "Es ist besetzt. Ein junger Mann liegt darin, in Mantel und Mütze. Er schnarcht sehr laut und sehr gleichmäßig. Niemand schnarcht so gleichmäßig.",
+    "Aus der Manteltasche schaut eine Fahrkarte. Sie ist braun. Die Karten für den Schlafwagen sind blau."
+   ],
+   "wenn": [
+    "!ereignis:e_bett"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen",
+     "text": "Ihn genauer ansehen",
+     "zeilen": [
+      "Seine Schuhe haben Löcher. In den Löchern steckt Zeitungspapier. Auf der Zeitung geht es um Physik."
+     ],
+     "gibt": [
+      "f_besetzt"
+     ],
+     "braucht": "f_karte",
+     "fehlt": "Erst musst du wissen, welches Bett deins ist."
+    }
+   ]
+  },
+  {
+   "id": "ueberseekoffer_gepaeck",
+   "ort": "ueberseekoffer_gepaeck",
+   "titel": "Ein Koffer ohne Namen",
+   "text": [
+    "Ein Überseekoffer, groß wie ein Schrank. Am Schloss hängt eine kleine Plombe vom Zoll in Wien. Ein Schild hat er nicht."
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "Versuchen, ihn anzuheben",
+     "zeilen": [
+      "Er bewegt sich keinen Fingerbreit. Jemand reist mit sehr viel Papier oder mit ein paar Ziegelsteinen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wand_gepaeck",
+   "ort": [
+    16.5,
+    2.5
+   ],
+   "titel": "Die Wand im Gepäckwagen",
+   "text": [
+    "Kaltes Eisen. Es zittert wie ein Tier, das träumt."
+   ],
+   "wenn": [
+    "thema:conductor_schritte",
+    "!ereignis:e_schnee"
+   ],
+   "handgriffe": [
+    {
+     "id": "fuehlen",
+     "text": "Die Hand flach auflegen",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Alle richtig! Sie sollten zur Bahn gehen. Der Lohn ist schlecht, aber das Frieren ist umsonst."
+      }
+     ],
+     "gibt": [
+      "ne_schritte"
+     ],
+     "raetsel": "r_schritte"
+    }
+   ]
+  },
+  {
+   "id": "herd_bordkueche",
+   "ort": "herd_bordkueche",
+   "titel": "Der Herd",
+   "text": [
+    "Ein eiserner Herd mit einer großen Klappe. Die Klappe steht einen Spalt offen, obwohl niemand kocht."
+   ],
+   "wenn": [
+    "!ereignis:e_schnee"
+   ],
+   "handgriffe": [
+    {
+     "id": "hineinsehen",
+     "text": "Hineinsehen",
+     "zeilen": [
+      "Morel steht schon davor. „Der Herd ist kalt“, sagt er. „Und bitte nicht so laut, er schläft.“ Er überlegt. „Der Teig.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stammplatz_tisch",
+   "ort": "stammplatz_tisch",
+   "titel": "Die dünne Mappe",
+   "text": [
+    "Darin liegen Bögen mit wunderschönen Briefköpfen. Adler, Kräne, goldene Zahnräder. Kein einziger ist beschrieben."
+   ],
+   "wenn": [
+    "ereignis:e_keine",
+    "!ereignis:e_lied"
+   ],
+   "handgriffe": [
+    {
+     "id": "koepfe",
+     "text": "Die Briefköpfe vergleichen",
+     "zeilen": [
+      "Siebenundvierzig Firmen, und jede ist nur ein Blatt Papier. Der Mann dir gegenüber isst ein Radieschen und sieht erleichtert aus."
+     ],
+     "gibt": [
+      "f_koepfe"
+     ],
+     "raetsel": "r_koepfe"
+    }
+   ]
+  },
+  {
+   "id": "klavier_salon",
+   "ort": "klavier_salon",
+   "titel": "Das Klavier",
+   "text": [
+    "Schwarz, ein wenig verstimmt, zwei schwere Leuchter aus Messing links und rechts. Ruby hat die Handschuhe ausgezogen und auf die Hutschachtel gelegt. Die Schachtel steht auf dem Sofa."
+   ],
+   "wenn": [
+    "ereignis:e_lied",
+    "!ereignis:e_hut"
+   ],
+   "handgriffe": [
+    {
+     "id": "spielen",
+     "text": "Die linke Hand spielen",
+     "zeilen": [
+      "Beim ersten Mal klingt es wie ein Umzug. Beim zweiten Mal klingt es wie ein Lied. Beim dritten Mal ist es das wildeste Stück, das je durch Tirol gefahren ist."
+     ],
+     "gibt": [
+      "f_gespielt"
+     ],
+     "raetsel": "r_lied"
+    }
+   ]
+  },
+  {
+   "id": "ofen_salon",
+   "ort": "ofen_salon",
+   "titel": "Der Hut am Ofen",
+   "text": [
+    "Rubys Glockenhut hängt an der Ofentür und tropft. Er riecht nach Tee, sagt die Ärztin. Du musst es ihr glauben."
+   ],
+   "wenn": [
+    "ereignis:e_hut"
+   ],
+   "handgriffe": [
+    {
+     "id": "wenden",
+     "text": "Ihn umdrehen, damit er gleichmäßig trocknet",
+     "zeilen": [
+      "Er wird dabei kleiner. Man kann zusehen. Du hängst ihn vorsichtig zurück und gehst zügig weiter."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klapptisch_brandli",
+   "ort": "klapptisch_brandli",
+   "titel": "Brändlis Notizen",
+   "text": [
+    "Eine Liste in winziger Schrift. Vier Uhren, vier Fehler. Darunter steht: „Bitte jemand anderes. Ich rege mich zu sehr auf.“"
+   ],
+   "wenn": [
+    "thema:watchmaker_zeit",
+    "!ereignis:e_halt"
+   ],
+   "handgriffe": [
+    {
+     "id": "uhren",
+     "text": "Die vier Uhren zuordnen",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Sehen Sie! Lindqvists Uhr. Elf Jahre lang ging sie auf die Sekunde, und seit heute Abend geht sie nach. Eine Uhr wird nicht müde. Da drückt etwas auf das Werk."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie hineingesehen?"
+      },
+      {
+       "wer": "watchmaker",
+       "text": "Er gibt sie nicht her. „Morgen“, sagt er. Heute sei schon jemand daran gewesen. Seit wann lässt man jemanden an seine Uhr?"
+      }
+     ],
+     "gibt": [
+      "ne_uhr"
+     ],
+     "raetsel": "r_uhren"
+    }
+   ]
+  },
+  {
+   "id": "sofa_salon",
+   "ort": "sofa_salon",
+   "titel": "Das Sofa",
+   "text": [
+    "Der Salonwagen ist fast leer. Am Klavier stehen zwei Leute und sprechen leise. Du könntest weitergehen. Du könntest auch deinen Schuh binden, sehr lange."
+   ],
+   "wenn": [
+    "ne_einschreiben",
+    "ne_uhr",
+    "ne_schritte",
+    "!ereignis:e_halt"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauschen",
+     "text": "Den Schuh binden",
+     "zeilen": [
+      "Sie geht. Nach drei Schritten summt sie wieder. Er bleibt stehen und sieht das Klavier an, als hätte es ihm geantwortet."
+     ],
+     "gibt": [
+      "ne_gute_nachricht"
+     ],
+     "raetsel": "l_ruby"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "conductor",
+   "gruss": [
+    {
+     "wer": "conductor",
+     "text": "Habe die Ehre! Der Nachtexpress nach Paris. Schuhe abklopfen, Sorgen draußen lassen. Suchen Sie etwas? Ich nämlich schon."
+    }
+   ],
+   "themen": [
+    {
+     "id": "conductor_uhr",
+     "frage": "Was suchen Sie denn?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Meine Taschenuhr. Fünfundzwanzig Jahre habe ich sie, und seit Linz ist sie fort."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie hängt hinter Ihrem Ohr."
+      },
+      "Huber greift hin. Sein Gesicht bleibt vollkommen dienstlich.",
+      {
+       "wer": "conductor",
+       "text": "Dort habe ich sie hingehängt, damit ich sie nicht verliere."
+      }
+     ]
+    },
+    {
+     "id": "conductor_karte",
+     "frage": "Meine Fahrkarte, bitte. Ich habe Bett vier.",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Das Klavier? Das steht im Salonwagen."
+      },
+      {
+       "wer": "ich",
+       "text": "Bett vier."
+      },
+      {
+       "wer": "conductor",
+       "text": "Ach so! Schlafwagen zwei, durch den Speisewagen und über den Übergang. Nicht stehen bleiben im Übergang. Dort friert man an."
+      },
+      "Er knipst ein sehr sauberes Loch in deine Karte."
+     ],
+     "gibt": [
+      "f_karte"
+     ]
+    },
+    {
+     "id": "conductor_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Schnupfen! Da hilft ein heißer Ziegelstein. Unter die Füße, nicht auf den Kopf. Das sage ich, weil einmal jemand gefragt hat."
+      }
+     ],
+     "gibt": [
+      "m_huber"
+     ]
+    },
+    {
+     "id": "conductor_dame",
+     "frage": "Wer ist hier eben ausgestiegen?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Ausgestiegen? Drei Leute und ein Hund ohne Leine. Nein, der Hund ist in Wien ausgestiegen. Oder eingestiegen. Ich habe jemanden rufen gesehen."
+      },
+      "„Rufen gesehen“, denkst du. Dann pfeift es, und er dreht den Kopf erst, als die Plattform schon zittert."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Das steht in den Vorschriften. Glaube ich. Die Vorschriften sind sehr klein gedruckt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_bett"
+   ]
+  },
+  {
+   "person": "student",
+   "gruss": [
+    "Er ist lang, dünn und trägt eine dicke Brille. Er hat sich so in seinen Mantel gewickelt, dass nur die Brille herausschaut.",
+    {
+     "wer": "student",
+     "text": "Ich gehe sofort. Wenn Sie wollen. Wollen Sie?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "student_paris",
+     "frage": "Was machen Sie in Paris?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Es gibt einen Kongress. Über Strahlen. Madame Curie sitzt in der ersten Reihe. Ich will nur in derselben Luft sitzen."
+      }
+     ]
+    },
+    {
+     "id": "student_radio",
+     "frage": "Was klappert da in Ihrer Tasche?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Zwei Spulen, ein Kristall und ein halber Wecker. Daraus wird ein Radio. Es war schon dreimal eins. Es hält nur nicht."
+      }
+     ]
+    },
+    {
+     "id": "student_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Kopf in den Schnee! Das zieht die Blutgefäße zusammen. Theoretisch. Praktisch hat man danach einen nassen Kopf."
+      }
+     ],
+     "gibt": [
+      "m_lukas"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Darf ich das behalten? Ich meine, wenn Sie es wegwerfen."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_bett"
+   ]
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber sitzt auf einer Kiste und hat die Hand flach an die Wand gelegt, als würde er dem Zug den Puls fühlen.",
+    {
+     "wer": "conductor",
+     "text": "Wagen drei hat eine lose Schraube. Links hinten. Ich merke so etwas."
+    }
+   ],
+   "themen": [
+    {
+     "id": "conductor_bett",
+     "frage": "In meinem Bett liegt jemand.",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Ich weiß von nichts. Das ist eine Dienstauskunft. Morel hat noch einen Tisch."
+      }
+     ]
+    },
+    {
+     "id": "conductor_wien",
+     "frage": "Gab es in Wien etwas Besonderes?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Die gnädige Frau Gräfin hat Herrn Lindqvist angeschrien. Auf Russisch, vor allen Leuten. Er wollte ihr etwas sagen, da hat sie noch lauter geschrien. So einen offenen Mund vergisst man nicht."
+      }
+     ]
+    },
+    {
+     "id": "conductor_schritte",
+     "frage": "Was fühlen Sie da an der Wand?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Alles. Legen Sie die Hand hin. Na? Da geht jemand durch den Schlafwagen. Fünfundzwanzig Jahre, und ich kenne jeden am Schritt. Auch die Neuen, nach einem Abend."
+      },
+      "Er sieht dich an wie ein Lehrer mit einer Lieblingsaufgabe."
+     ],
+     "wenn": [
+      "ereignis:e_hut"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Zeigen Sie das bitte dem Zug. Mir sagt es nichts."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_bett",
+    "!ereignis:e_halt"
+   ],
+   "id": "conductor#2"
+  },
+  {
+   "person": "waiter",
+   "gruss": [
+    "Der Kellner trägt vier Teller auf einem Arm und verbeugt sich trotzdem.",
+    {
+     "wer": "waiter",
+     "text": "Jacques Morel. Ich stehe seit dreißig Jahren in Speisewagen. Zu Hause falle ich um."
+    }
+   ],
+   "themen": [
+    {
+     "id": "waiter_tisch",
+     "frage": "Mein Bett ist vergeben. Haben Sie noch etwas frei?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Den Tisch am Fenster. Er ist hart, aber er hat die beste Aussicht. Um Mitternacht decke ich ihn ab, und um sechs decke ich Sie wieder ein."
+      }
+     ],
+     "gibt": [
+      "f_tisch"
+     ],
+     "wenn": [
+      "ereignis:e_bett"
+     ]
+    },
+    {
+     "id": "waiter_bellen",
+     "frage": "Hat da eben etwas gebellt?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Das ist die Heizung."
+      },
+      "Es bellt noch einmal.",
+      {
+       "wer": "waiter",
+       "text": "Eine sehr alte Heizung."
+      }
+     ]
+    },
+    {
+     "id": "waiter_lindqvist",
+     "frage": "Wie ist Herr Lindqvist so?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Die Leute sagen, er sei ein harter Mann. Mich fragt er jeden Abend nach Claudine. Meine Tochter hat Masern. Er wollte wissen, ob links oder rechts mehr Punkte sind."
+      }
+     ]
+    },
+    {
+     "id": "waiter_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Zwiebelsaft mit Honig! Sie werden wieder riechen können. Leider zuerst die Zwiebel."
+      }
+     ],
+     "gibt": [
+      "m_morel"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Sehr interessant. Möchten Sie es warm oder kalt?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halt"
+   ]
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Sie tippt, ohne auf die Tasten zu sehen. Ohne aufzublicken schiebt sie dir ein Taschentuch hin.",
+    {
+     "wer": "secretary",
+     "text": "Greta Falk. Ich schreibe die Briefe von Herrn Lindqvist. Sie haben neunmal geniest, seit Sie im Zug sind."
+    }
+   ],
+   "themen": [
+    {
+     "id": "secretary_arbeit",
+     "frage": "Arbeiten Sie schon lange für ihn?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Neun Jahre. Ich habe mich beworben wie alle anderen. Mit einem Brief."
+      }
+     ]
+    },
+    {
+     "id": "secretary_tippen",
+     "frage": "Was tippen Sie so spät noch?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Abschriften. Es soll in Paris alles vollständig sein, sagt er. Vollständig ist sein neues Lieblingswort."
+      },
+      "Sie zieht ein Blatt aus der Maschine. Darunter liegt ein schwarzes, und darunter noch ein weißes."
+     ]
+    },
+    {
+     "id": "secretary_chef",
+     "frage": "Mögen Sie ihn?",
+     "zeilen": [
+      "Die Tasten halten an. Nur ganz kurz.",
+      {
+       "wer": "secretary",
+       "text": "Er war immer pünktlich."
+      }
+     ]
+    },
+    {
+     "id": "secretary_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Zehn. Halten Sie die Luft an und zählen Sie rückwärts. Es hilft nicht. Aber man ist beschäftigt."
+      }
+     ],
+     "gibt": [
+      "m_greta"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_hut"
+   ]
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    "Eine große Dame in Beerenrot. Die silbernen Haare streifen fast die Lampe.",
+    {
+     "wer": "countess",
+     "text": "Gräfin Natalja Orlowa. Sie dürfen sitzen. Der andere Sessel ist aber für meinen Mantel."
+    }
+   ],
+   "themen": [
+    {
+     "id": "countess_petrograd",
+     "frage": "Reisen Sie oft?",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Ich bin einmal gereist, und das hat gereicht. Mit zwei Schlitten, vier Pferden und einem Klavier. Angekommen bin ich mit einem Koffer."
+      }
+     ]
+    },
+    {
+     "id": "countess_wien",
+     "frage": "Kennen Sie Herrn Lindqvist?",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Ich habe mit diesem Herrn nichts zu besprechen. Wenn er noch einmal seinen Mund aufmacht, schreie ich wieder."
+      },
+      {
+       "wer": "ich",
+       "text": "Was wollte er Ihnen denn sagen?"
+      },
+      {
+       "wer": "countess",
+       "text": "Woher soll ich das wissen? Ich habe geschrien."
+      }
+     ]
+    },
+    {
+     "id": "countess_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      "Sie zieht ein Spitzentuch hervor und wedelt damit vor deinem Gesicht.",
+      {
+       "wer": "countess",
+       "text": "Veilchenwasser. Es hat schon Fürsten geheilt."
+      },
+      "Du riechst nichts. Gar nichts. Es ist, als hätte jemand die halbe Welt ausgeschaltet."
+     ],
+     "gibt": [
+      "m_graefin"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Damit befasst sich mein Personal. Sobald ich wieder welches habe."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halt"
+   ]
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    "Sie sieht dich über den Brillenrand an, und du setzt dich automatisch gerade hin.",
+    {
+     "wer": "doctor",
+     "text": "Margit Szabó, Ärztin in Budapest. Zunge heraus. Danke. Sie leben noch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "doctor_buch",
+     "frage": "Was lesen Sie da?",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Einen Roman mit sechshundert Seiten. Die letzte lese ich immer zuerst. Ich will wissen, ob ich mich auf jemanden einlassen darf."
+      }
+     ]
+    },
+    {
+     "id": "doctor_ruby",
+     "frage": "Kennen Sie die Sängerin?",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Seit Salzburg. Sie hatte Kopfschmerzen, ich hatte ein Pulver. Seitdem sind wir alte Freundinnen."
+      }
+     ]
+    },
+    {
+     "id": "doctor_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Ein Schnupfen dauert mit Arzt sieben Tage und ohne Arzt eine Woche. Hier ist ein Pfefferminz."
+      }
+     ],
+     "gibt": [
+      "m_szabo"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Dafür gibt es keine Tabletten."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halt"
+   ]
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Ein smaragdgrünes Kleid, ein Glockenhut, weiße Handschuhe mit Perlen. Sie trommelt auf einer Hutschachtel, und sogar die Lampen wackeln im Takt.",
+    {
+     "wer": "singer",
+     "text": "Ruby Lafleur. Honey, Sie niesen in F-Dur. Machen Sie das noch mal?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "singer_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Singen Sie dagegen an! Wer singt, kann nicht niesen. Wer niest, war zu leise."
+      }
+     ],
+     "gibt": [
+      "m_ruby"
+     ]
+    },
+    {
+     "id": "singer_paris",
+     "frage": "Was wartet in Paris auf Sie?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Eine Bühne, so groß wie ein Bahnhof. Und eine Tür mit meinem Namen darauf. Ruby Lafleur, in Gold."
+      },
+      "Sie sagt es so, wie andere Leute eine Telefonnummer aufsagen, die sie nicht vergessen dürfen."
+     ]
+    },
+    {
+     "id": "singer_schachtel",
+     "frage": "Ist da ein Hut drin?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Mein halbes Leben. Die andere Hälfte habe ich an."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Kann man das singen? Dann behalte ich es."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_lied"
+   ]
+  },
+  {
+   "person": "lindqvist",
+   "gruss": [
+    "Er ist breit und schwer und hat weißes Haar. Vor ihm stehen zwei Teller. Auf deinem liegt schon ein Brötchen, in der Mitte durchgeschnitten, sehr gerecht.",
+    {
+     "wer": "lindqvist",
+     "text": "Viktor Lindqvist. Sie sind Brandt, der Detektivberuf steht Ihnen im Gesicht. Und der Sand von neunzehnhundertsiebenundzwanzig noch an den Schuhen. Ich lese Zeitung."
+    }
+   ],
+   "themen": [
+    {
+     "id": "lindqvist_geschichte_a",
+     "frage": "Sie wollten mit mir essen?",
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Ich möchte etwas ausprobieren. Ich erzähle Ihnen drei Geschichten, und Sie sagen mir, welche gelogen ist. Erste Geschichte: Ich habe einmal einem Fürsten eine Brücke verkauft, über einen Fluss, den es nicht gab."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat er es gemerkt?"
+      },
+      {
+       "wer": "lindqvist",
+       "text": "Er hat einen Fluss dazubestellt."
+      }
+     ]
+    },
+    {
+     "id": "lindqvist_geschichte_b",
+     "frage": "Die zweite Geschichte?",
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Mir gehören siebenundvierzig Firmen in elf Ländern. Sie haben zusammen ein einziges Telefon. Es steht in Göteborg in meinem Badezimmer."
+      }
+     ],
+     "wenn": [
+      "thema:lindqvist_geschichte_a"
+     ]
+    },
+    {
+     "id": "lindqvist_geschichte_c",
+     "frage": "Und die dritte?",
+     "zeilen": [
+      "Er legt das Messer hin, sehr gerade.",
+      {
+       "wer": "lindqvist",
+       "text": "Am Montag um neun gehe ich in Paris zur Staatsanwaltschaft und zeige einen Betrüger an. Sein Name ist Viktor Lindqvist."
+      }
+     ],
+     "wenn": [
+      "thema:lindqvist_geschichte_b"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_koepfe"
+     ],
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Sie haben es also gefunden. Eine Nummer für alle. Ich habe vierzig Jahre lang gebadet, wenn das Geschäft gut lief."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "lindqvist",
+     "text": "Fragen Sie weiter. Mich fragt sonst nie jemand etwas. Alle erschrecken nur."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_einladung",
+    "!ereignis:e_lied"
+   ]
+  },
+  {
+   "person": "lindqvist",
+   "gruss": [
+    "Er hat dir das letzte Radieschen aufgehoben."
+   ],
+   "themen": [
+    {
+     "id": "lindqvist_preis",
+     "frage": "Warum erzählen Sie mir das?",
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Weil ich feige bin. Was kostet es, wenn Sie am Montag um neun neben mir gehen? Vom Bahnhof bis zu der Tür. Damit ich nicht umdrehe."
+      },
+      {
+       "wer": "ich",
+       "text": "Ich habe Urlaub."
+      },
+      {
+       "wer": "lindqvist",
+       "text": "Ich weiß. Deshalb frage ich so höflich."
+      },
+      "Du siehst aus dem Fenster. Draußen ist nichts als Schnee. „Montag um neun“, sagst du. „Aber ich trage keine Koffer.“"
+     ],
+     "gibt": [
+      "ne_montag"
+     ]
+    },
+    {
+     "id": "lindqvist_bereuen",
+     "frage": "Was ist vor drei Wochen passiert?",
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Ein alter Mann hat mir auf der Straße den Hut nachgetragen. Er hatte durch mich alles verloren, und er wusste nicht, wer ich bin. Er sagte: Sie sehen aus wie ein anständiger Mensch."
+      },
+      "Er dreht sein Glas Wasser, bis das Etikett der Karaffe gerade steht.",
+      {
+       "wer": "lindqvist",
+       "text": "Seitdem räume ich auf. Vier Dinge habe ich schon in Ordnung gebracht. Beim fünften sitze ich seit neun Jahren daneben und finde den Anfang nicht."
+      }
+     ]
+    },
+    {
+     "id": "lindqvist_leute",
+     "frage": "Wissen die Leute, dass Sie aufräumen?",
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Einer hat eine Fahrkarte bekommen und weiß es nicht. Eine hat geschrien, bevor ich beim guten Teil war. Man hört mir nicht zu Ende zu. Ich verstehe das. Früher kam am Ende immer die Rechnung."
+      }
+     ]
+    },
+    {
+     "id": "lindqvist_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Essen Sie ein Ei. Genau eins, sechs Minuten. Ich nehme es jeden Morgen um halb sieben. Ich war in meinem Leben nie krank. Nur unausstehlich."
+      }
+     ],
+     "gibt": [
+      "m_lindqvist"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lindqvist",
+     "text": "Ja, das ist auch von mir. Leider."
+    }
+   ],
+   "wenn": [
+    "f_koepfe",
+    "!ereignis:e_hut"
+   ],
+   "id": "lindqvist#2"
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    {
+     "wer": "singer",
+     "text": "Setzen Sie sich, Honey. Ich mache das Feuerwerk, Sie machen den Boden, auf dem es steht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Später! Erst spielen!"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_lied",
+    "!ereignis:e_hut"
+   ],
+   "id": "singer#2"
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Ihre Haare stehen in alle Richtungen. Sie spielt weiter, mit einer Hand, während sie mit der anderen in deine Richtung zeigt."
+   ],
+   "themen": [
+    {
+     "id": "singer_strophe",
+     "frage": "Wie geht das Lied weiter?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Gar nicht. Die erste Strophe hatte ich in fünf Minuten. Die zweite suche ich seit drei Jahren. Mir fehlt das Ende."
+      },
+      {
+       "wer": "ich",
+       "text": "Vielleicht findet es sich in Paris."
+      },
+      {
+       "wer": "singer",
+       "text": "Paris muss einiges finden, Honey."
+      }
+     ],
+     "gibt": [
+      "ne_strophe"
+     ]
+    },
+    {
+     "id": "singer_hut",
+     "frage": "Und der Hut?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Trocknet am Ofen. Die Ärztin sagt, er wird es überleben. Sie hat ihm den Puls gefühlt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Kann man das singen? Dann behalte ich es."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_hut",
+    "!ereignis:e_schnee"
+   ],
+   "id": "singer#3"
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Sie sitzt wieder an ihrer Maschine. Ein neues Blatt, ein schwarzes, noch ein weißes."
+   ],
+   "themen": [
+    {
+     "id": "secretary_durchschlag",
+     "frage": "Machen Sie von allem einen Durchschlag?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Von allem. Immer. Ein Brief geht fort, und dann weiß man nicht mehr, was darin stand. Ein Durchschlag bleibt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wo bleiben sie?"
+      },
+      {
+       "wer": "secretary",
+       "text": "In einem Koffer. Er ist schwer."
+      }
+     ],
+     "gibt": [
+      "ne_durchschlag"
+     ]
+    },
+    {
+     "id": "secretary_schachtel",
+     "frage": "Danke, dass Sie die Hutschachtel gerettet haben.",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Sie wäre gefallen."
+      },
+      "Sie sagt es zu ihren Tasten. Der Fleck an ihrem Zeigefinger ist violett. Sie reibt daran, aber er geht nicht weg."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_hut",
+    "!ereignis:e_schnee"
+   ],
+   "id": "secretary#2"
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    "Ein kleiner Mann mit rundem Hut beugt sich vor, als hättest du Zahnräder in der Stirn.",
+    {
+     "wer": "watchmaker",
+     "text": "Emil Brändli, Uhrmacher aus Biel. Moment, bitte. Ihre Uhr geht. Danke. Man weiß ja nie."
+    }
+   ],
+   "themen": [
+    {
+     "id": "watchmaker_zeit",
+     "frage": "Wie spät ist es eigentlich?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Das ist eine schreckliche Frage. In diesem Zug gibt es vier wichtige Uhren, und jede sagt etwas anderes. Ich habe es aufgeschrieben. Es liegt auf dem Klapptisch. Ich konnte nicht schlafen."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_hut"
+     ]
+    },
+    {
+     "id": "watchmaker_koffer",
+     "frage": "Was haben Sie in dem großen Koffer?",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Uhren."
+      },
+      {
+       "wer": "ich",
+       "text": "Und darunter?"
+      },
+      {
+       "wer": "watchmaker",
+       "text": "Noch mehr Zeit."
+      },
+      "Er stellt den Fuß davor. Es ist ein sehr kleiner Fuß."
+     ]
+    },
+    {
+     "id": "watchmaker_schnupfen",
+     "frage": "Hatschi.",
+     "zeilen": [
+      {
+       "wer": "watchmaker",
+       "text": "Legen Sie sich eine warme Uhr auf die Brust. Das Ticken beruhigt. Bei mir jedenfalls."
+      }
+     ],
+     "gibt": [
+      "m_braendli"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Nein. Das tickt nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halt"
+   ]
+  },
+  {
+   "person": "nagl",
+   "gruss": [
+    "Der Postbeamte sortiert Briefe, ohne hinzusehen. Neben ihm lehnt ein Paar Skier.",
+    {
+     "wer": "nagl",
+     "text": "Alois Nagl, Bahnpost. Wenn Sie etwas schicken wollen, sagen Sie es leise. Es gilt das Briefgeheimnis."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nagl_ski",
+     "frage": "Wozu brauchen Sie im Zug Skier?",
+     "zeilen": [
+      {
+       "wer": "nagl",
+       "text": "Für den Tag, an dem er stehen bleibt. Er bleibt nie stehen. Aber ich bin aus Kitzbühel."
+      }
+     ]
+    },
+    {
+     "id": "nagl_lindqvist",
+     "frage": "Was hat Herr Lindqvist hier gewollt?",
+     "zeilen": [
+      {
+       "wer": "nagl",
+       "text": "Darüber darf ich nicht sprechen. Es ist ein Einschreiben, es geht nach Paris, und es ist ganz schön dick. Mehr sage ich nicht."
+      },
+      "Er legt den Umschlag in das Wertfach und schließt ab. Der Schlüssel hängt an seinem Hals.",
+      {
+       "wer": "nagl",
+       "text": "Einschreiben ist Einschreiben. Das kommt an. Und wenn ich es hintrage."
+      }
+     ],
+     "gibt": [
+      "ne_einschreiben"
+     ],
+     "wenn": [
+      "ereignis:e_hut"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nagl",
+     "text": "Zu wenig Porto."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_halt"
+   ]
+  },
+  {
+   "person": "lindqvist",
+   "gruss": [
+    {
+     "wer": "lindqvist",
+     "text": "Jetzt ist er weg. Ich kann ihn nicht mehr zurückholen. Eine Seite habe ich sogar selbst geschrieben, mit der Hand. Man sieht es ihr an."
+    }
+   ],
+   "themen": [
+    {
+     "id": "lindqvist_seite",
+     "frage": "Warum eine Seite mit der Hand?",
+     "zeilen": [
+      {
+       "wer": "lindqvist",
+       "text": "Es gibt Dinge, die kann man nicht diktieren. Jedenfalls nicht der Person, die mitschreibt."
+      },
+      "Er sagt es so nebenbei, dass du es fast überhörst."
+     ],
+     "wenn": [
+      "ne_einschreiben"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lindqvist",
+     "text": "Morgen. Heute habe ich noch etwas vor. Etwas Schönes, glaube ich. Ich bin nicht geübt darin."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_hut",
+    "!ereignis:e_halt"
+   ],
+   "id": "lindqvist#3"
+  },
+  {
+   "person": "lindqvist",
+   "gruss": [
+    {
+     "wer": "lindqvist",
+     "text": "Sie sind der erste Mensch seit Jahren, der mich hat ausreden lassen. Ist Ihnen das aufgefallen?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "lindqvist_weiter",
+     "frage": "Und weiter, Herr Lindqvist?",
+     "zeilen": [
+      "Er lacht leise. Es klingt eingerostet.",
+      {
+       "wer": "lindqvist",
+       "text": "Und dann esse ich morgen früh ein Ei. Und dann sage ich einer Dame etwas über Riga und einer anderen etwas über ihren Vater. Und am Montag bin ich ein armer Mann mit gutem Appetit."
+      },
+      "Er sieht dich an. Er wartet auf etwas."
+     ],
+     "gibt": [
+      "f_weiter"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lindqvist",
+     "text": "Nicht heute. Es ist spät, und Sie frieren."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_schnee"
+   ],
+   "id": "lindqvist#4"
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_schritte",
+   "art": "gitter",
+   "titel": "Wer geht da?",
+   "text": [
+    "Vier Leute gehen durch den Zug. Welcher Schritt gehört wem?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Gräfin Orlowa",
+    "Greta",
+    "Ruby",
+    "Brändli"
+   ],
+   "rechts": [
+    "langsam, mit Pausen, als stünden Leute am Rand",
+    "vollkommen gleichmäßig, jeder Schritt gleich lang",
+    "im Takt, jeder dritte Schritt ein wenig leichter",
+    "sehr viele, sehr kleine"
+   ],
+   "hinweise": [
+    "Greta geht, wie sie tippt.",
+    "Die Gräfin erwartet bei jedem Schritt, dass sich jemand verbeugt.",
+    "Wer ein Lied im Kopf hat, dem läuft es in die Füße.",
+    "Brändli hat die kürzesten Beine im Zug und den schwersten Koffer."
+   ]
+  },
+  {
+   "id": "r_koepfe",
+   "art": "handgriff",
+   "titel": "Siebenundvierzig Firmen",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Siebenundvierzig Firmen",
+    "auftrag": "Was ist auf jedem Bogen gleich? Nimm die Lupe.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "2a2233",
+    "funde": [
+     {
+      "was": "blatt",
+      "x": 30,
+      "y": 34,
+      "gross": 1.7,
+      "dreh": -4,
+      "sicht": "lupe",
+      "id": "nord",
+      "name": "Nordische Brückenwerke",
+      "text": "Ein goldener Kran. Ganz klein darunter: Telefon Göteborg, achtundsiebzig."
+     },
+     {
+      "was": "blatt",
+      "x": 66,
+      "y": 30,
+      "gross": 1.7,
+      "dreh": 5,
+      "sicht": "lupe",
+      "id": "sued",
+      "name": "Süddeutsche Trägergesellschaft",
+      "text": "Zwei Löwen halten einen Balken. Telefon Göteborg, achtundsiebzig."
+     },
+     {
+      "was": "blatt",
+      "x": 48,
+      "y": 66,
+      "gross": 1.7,
+      "dreh": -2,
+      "sicht": "lupe",
+      "id": "donau",
+      "name": "Vereinigte Donaustahl",
+      "text": "Ein Adler mit Zahnrad. Telefon Göteborg, achtundsiebzig. Daneben ist ein kleiner Wasserfleck. Es war also wirklich im Bad."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "stempel",
+      "x": 84,
+      "y": 78,
+      "dreh": 12,
+      "text": "Ein Stempel mit wechselbarem Firmennamen. Sehr praktisch."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_lied",
+   "art": "handgriff",
+   "titel": "„Frag mich nicht“",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "„Frag mich nicht“",
+    "auftrag": "Ruby spielt es dir vor. Spiel es nach.",
+    "handgriff": "klavier",
+    "melodie": [
+     "F4",
+     "A4",
+     "C5",
+     "D5:2",
+     "C5",
+     "A4",
+     "F4:2"
+    ],
+    "tempo": 104,
+    "ende": "„Frag mich nicht, woher ich komme“, singt Ruby. „Frag mich, wo ich morgen sing.“",
+    "id": "r_lied"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_uhren",
+   "art": "gitter",
+   "titel": "Vier Uhren",
+   "text": [
+    "Welche Uhr macht welchen Fehler?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Die Uhr im Salonwagen",
+    "Hubers Uhr",
+    "Brändlis Uhr",
+    "Lindqvists Uhr"
+   ],
+   "rechts": [
+    "steht seit Jahren",
+    "geht zwei Minuten vor",
+    "geht richtig",
+    "geht vier Minuten nach"
+   ],
+   "hinweise": [
+    "Als Huber in Salzburg abpfiff, musste er danach noch zwei Minuten warten.",
+    "Brändlis Uhr zeigte dabei genau dasselbe wie die Bahnhofsuhr.",
+    "Lindqvist kam zum ersten Mal in seinem Leben zu spät zum Essen und war entsetzt.",
+    "Wer nach der Uhr im Salonwagen lebt, hat immer Zeit für noch einen Tee."
+   ]
+  },
+  {
+   "id": "l_ruby",
+   "titel": "Eine gute Nachricht",
+   "text": [
+    "Lindqvist und Ruby stehen am Klavier. Sie haben dich nicht bemerkt."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "belauschen",
+    "ort": "am_klavier",
+    "leute": [
+     "lindqvist",
+     "singer"
+    ],
+    "schwer": "leicht",
+    "ich": "20.5/11.5",
+    "saetze": [
+     {
+      "wer": "lindqvist",
+      "text": "Miss Lafleur, ich muss mit Ihnen sprechen. Es ist eine gute Nachricht."
+     },
+     {
+      "wer": "singer",
+      "text": "Von Ihnen? Gute Nachrichten von Ihnen haben mich voriges Jahr zweihundert Dollar gekostet."
+     },
+     {
+      "wer": "lindqvist",
+      "text": "Das war ein anderer Mann. Er hieß nur genauso."
+     },
+     {
+      "wer": "singer",
+      "text": "Gute Nacht, Mister Lindqvist."
+     },
+     {
+      "wer": "lindqvist",
+      "text": "Dann lasse ich es Ihnen schriftlich geben. Schwarz auf weiß. Versprochen."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "singer",
+     "text": "Ist Ihr Schuh jetzt fertig, Honey?"
+    }
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_huber",
+   "text": "Zeig dem Schaffner deine Fahrkarte.",
+   "hilfen": [
+    "Er steht mit dir auf der Plattform am Zugende."
+   ],
+   "fertig": [
+    "f_karte"
+   ]
+  },
+  {
+   "id": "z_bett",
+   "text": "Such dein Bett: Schlafwagen zwei, Bett vier.",
+   "hilfen": [
+    "Geh durch den Salonwagen und den Speisewagen, dann durch den Übergang nach oben.",
+    "Auf dem Knopf „Wohin?“ stehen alle Wagen."
+   ],
+   "wenn": [
+    "f_karte"
+   ],
+   "fertig": [
+    "ereignis:e_bett"
+   ]
+  },
+  {
+   "id": "z_tisch",
+   "text": "Finde einen anderen Platz für die Nacht.",
+   "hilfen": [
+    "Frag den Kellner. Kellner wissen immer einen freien Tisch."
+   ],
+   "wenn": [
+    "ereignis:e_bett"
+   ],
+   "fertig": [
+    "f_tisch"
+   ]
+  },
+  {
+   "id": "z_essen",
+   "text": "Iss mit Viktor Lindqvist zu Abend.",
+   "hilfen": [
+    "Er sitzt im Salonwagen an seinem Stammplatz.",
+    "Er erzählt dir drei Geschichten. Hör dir alle an und sag ihm, welche gelogen ist.",
+    "Sieh dir dann die Briefköpfe an, die er dir hinlegt."
+   ],
+   "wenn": [
+    "ereignis:e_einladung"
+   ],
+   "fertig": [
+    "ereignis:e_lied"
+   ]
+  },
+  {
+   "id": "z_klavier",
+   "text": "Ruby braucht am Klavier eine linke Hand.",
+   "hilfen": [
+    "Das Klavier steht im Salonwagen."
+   ],
+   "wenn": [
+    "ereignis:e_lied"
+   ],
+   "fertig": [
+    "ereignis:e_hut"
+   ]
+  },
+  {
+   "id": "z_uhr",
+   "text": "Vier Uhren, vier Meinungen. Welche geht richtig?",
+   "hilfen": [
+    "Brändli sitzt am Ende des Schlafwagens. Sprich ihn auf die Zeit an.",
+    "An seinem Klapptisch liegen seine Notizen."
+   ],
+   "wenn": [
+    "ereignis:e_hut"
+   ],
+   "fertig": [
+    "ne_uhr"
+   ]
+  },
+  {
+   "id": "z_post",
+   "text": "Lindqvist ist nach vorn zum Postwagen gegangen. Was will er dort?",
+   "hilfen": [
+    "Durch den Schlafwagen und den Gepäckwagen nach vorn, dort sitzt der Postbeamte Nagl."
+   ],
+   "wenn": [
+    "ereignis:e_hut"
+   ],
+   "fertig": [
+    "ne_einschreiben"
+   ]
+  },
+  {
+   "id": "z_wand",
+   "text": "Huber will dir im Gepäckwagen etwas beibringen.",
+   "hilfen": [
+    "Frag ihn, was er an der Wand fühlt, und leg dann selbst die Hand auf."
+   ],
+   "wenn": [
+    "ereignis:e_hut"
+   ],
+   "fertig": [
+    "ne_schritte"
+   ]
+  },
+  {
+   "id": "z_stimmen",
+   "text": "Im Salonwagen reden zwei leise miteinander.",
+   "hilfen": [
+    "Geh zum Sofa im Salonwagen und bleib unauffällig."
+   ],
+   "wenn": [
+    "ne_einschreiben",
+    "ne_uhr",
+    "ne_schritte"
+   ],
+   "fertig": [
+    "ne_gute_nachricht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "lamp_1_9",
+   "zeilen": [
+    "Die rote Laterne am Zugende. Huber grüßt sie jeden Abend."
+   ]
+  },
+  {
+   "id": "schrankkoffer_gepaeck",
+   "zeilen": [
+    "Darin hängen elf gleiche Anzüge und ein Hawaiihemd. Du machst ihn schnell wieder zu."
+   ]
+  },
+  {
+   "id": "sortierpult_gepaeck",
+   "zeilen": [
+    "Hubers Reich. Drei Stempel, zwei Brötchen und ein Brief an seine Mutter, der mit dem Wetter beginnt und mit dem Wetter aufhört."
+   ]
+  },
+  {
+   "id": "spuele_bordkueche",
+   "zeilen": [
+    "Neben dem Geschirr steht eine kleine Schüssel mit Wasser auf dem Boden. „Für die Heizung“, steht auf einem Zettel."
+   ]
+  },
+  {
+   "id": "ofen_salon",
+   "zeilen": [
+    "Der einzige warme Ort im ganzen Zug. Die Gräfin hat ihren Sessel so gestellt, dass alle anderen darum herum sitzen müssen."
+   ]
+  },
+  {
+   "id": "cabinet_20_9",
+   "zeilen": [
+    "Noten. Zuoberst liegt ein Heft: „Für Anfänger“. Daneben steht mit Bleistift: „Für Nachbarn von Anfängern“, und dahinter steckt Watte."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_bett",
+   "zeilen": [
+    "Das Schnarchen wird langsamer. Ein Auge geht einen Spalt auf und sofort wieder zu."
+   ],
+   "wenn": [
+    "f_besetzt"
+   ],
+   "titel": "Der lauteste Schläfer Europas",
+   "wahl": {
+    "frage": "Es ist dein Bett. Was tust du?",
+    "optionen": [
+     {
+      "id": "lassen",
+      "text": "Ich lege ihm die Decke über die Schuhe und gehe leise fort.",
+      "zeilen": [
+       "Du bist schon an der Tür, da hört das Schnarchen auf. „Danke“, sagt jemand sehr leise, im Schlaf natürlich."
+      ],
+      "gibt": [
+       "g_ne_lukas_schlaeft"
+      ]
+     },
+     {
+      "id": "wecken",
+      "text": "Ich räuspere mich.",
+      "zeilen": [
+       "Er fährt hoch, stößt mit dem Kopf an das obere Bett und setzt sich wieder. Das Bett gibt nach. Es geht sehr langsam zu Boden, wie ein müdes Kamel.",
+       "„Entschuldigung“, sagt er von unten. „Lukas Hartmann. Ich kann das berechnen. Reparieren kann ich es nicht.“"
+      ],
+      "gibt": [
+       "g_ne_lukas_geweckt"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "student": [
+     24.5,
+     3.5
+    ],
+    "conductor": "im_gepaeckwagen"
+   }
+  },
+  {
+   "id": "e_einladung",
+   "zeilen": [
+    "Morel kommt mit dem silbernen Tablett. Darauf liegt eine Visitenkarte, ganz allein, wie ein Fisch.",
+    {
+     "wer": "waiter",
+     "text": "Herr Lindqvist lässt fragen, ob Sie mit ihm essen möchten. Er isst ungern allein. Er isst seit vierzig Jahren allein."
+    }
+   ],
+   "wenn": [
+    "f_tisch"
+   ],
+   "titel": "Eine Karte auf einem Tablett",
+   "zu": "im_speisewagen_mitte"
+  },
+  {
+   "id": "e_drei",
+   "zeilen": [
+    "Lindqvist schneidet ein Radieschen in vier gleiche Teile und wartet. Er wartet gern, das merkt man. Er sieht aus wie jemand, der das neu gelernt hat."
+   ],
+   "wenn": [
+    "thema:lindqvist_geschichte_c"
+   ],
+   "titel": "Welche ist gelogen?",
+   "zu": "am_stammplatz",
+   "wahl": {
+    "frage": "Welche Geschichte ist gelogen?",
+    "optionen": [
+     {
+      "id": "bruecke",
+      "text": "Die Brücke ohne Fluss.",
+      "zeilen": [
+       {
+        "wer": "lindqvist",
+        "text": "Leider nein. Den Fluss gibt es inzwischen. Er führt nur sehr wenig Wasser."
+       }
+      ]
+     },
+     {
+      "id": "telefon",
+      "text": "Das Telefon im Badezimmer.",
+      "zeilen": [
+       {
+        "wer": "lindqvist",
+        "text": "Leider nein. Rufen Sie an. Um diese Zeit hören Sie den Wasserhahn."
+       }
+      ]
+     },
+     {
+      "id": "anzeige",
+      "text": "Der Betrüger, der sich selbst anzeigt.",
+      "zeilen": [
+       "Er nickt langsam. „Ja“, sagt er. „Die hätte ich auch genommen.“"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_keine",
+   "zeilen": [
+    {
+     "wer": "lindqvist",
+     "text": "Es ist keine gelogen. Ich lüge seit drei Wochen nicht mehr. Es ist sehr anstrengend, und niemand merkt es."
+    },
+    "Er schiebt dir eine dünne Mappe hin.",
+    {
+     "wer": "lindqvist",
+     "text": "Sie glauben mir nicht. Gut so. Prüfen Sie nach."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_drei"
+   ],
+   "titel": "Keine",
+   "zu": "am_stammplatz"
+  },
+  {
+   "id": "e_lied",
+   "zeilen": [
+    {
+     "wer": "singer",
+     "text": "Hey, Sie da! F-Dur! Mein Pianist sitzt in Salzburg und wartet auf den falschen Zug. Ich brauche eine linke Hand!"
+    },
+    "Sie klappt den Deckel auf. Alle rücken näher. Sogar Greta ist aus dem Speisewagen gekommen und bleibt beim Sofa stehen."
+   ],
+   "wenn": [
+    "ne_montag"
+   ],
+   "titel": "Linke Hand gesucht",
+   "zu": [
+    17.5,
+    11.5
+   ],
+   "personen": {
+    "secretary": [
+     20.5,
+     11.5
+    ],
+    "lindqvist": [
+     16.5,
+     11.5
+    ],
+    "watchmaker": [
+     19.5,
+     11.5
+    ],
+    "waiter": [
+     20.5,
+     9.5
+    ]
+   }
+  },
+  {
+   "id": "e_hut",
+   "zeilen": [
+    "Beim letzten Akkord wirft Ruby den Kopf zurück. Der Glockenhut fliegt davon, dreht sich zweimal unter der Lampe und landet in der Teekanne der Ärztin.",
+    "Doktor Szabó sieht hinein. „Zitrone hätte gereicht“, sagt sie.",
+    "Dann lachen alle. Die Gräfin lacht hinter dem Tuch, Lindqvist klopft auf den Tisch, Morel weint fast. Der Zug legt sich in eine Kurve, und die Hutschachtel rutscht vom Sofa.",
+    "Greta fängt sie auf. Sie stellt sie zurück und drückt den Deckel fest. Dann reicht sie der Ärztin ein Handtuch.",
+    {
+     "wer": "singer",
+     "text": "Mein Lebensretter! Und jetzt noch mal, ohne Hut!"
+    }
+   ],
+   "wenn": [
+    "f_gespielt"
+   ],
+   "gibt": [
+    "ne_hut"
+   ],
+   "titel": "Der Hut",
+   "zu": [
+    17.5,
+    10.5
+   ],
+   "personen": {
+    "secretary": "neben_der_schreibmaschine",
+    "lindqvist": [
+     5.5,
+     2.5
+    ],
+    "watchmaker": "am_wagenende",
+    "waiter": "bordkueche"
+   }
+  },
+  {
+   "id": "e_mittel",
+   "zeilen": [
+    "Du schreibst sie alle auf: Ziegelstein, Schnee, Zwiebel, Zählen, Veilchen, Pfefferminz, Singen, eine warme Uhr und genau ein Ei. Dann niest du auf die Liste."
+   ],
+   "wenn": [
+    "m_huber",
+    "m_lukas",
+    "m_morel",
+    "m_greta",
+    "m_graefin",
+    "m_szabo",
+    "m_ruby",
+    "m_braendli",
+    "m_lindqvist"
+   ],
+   "gibt": [
+    "ne_mittel"
+   ],
+   "titel": "Eine lange Liste"
+  },
+  {
+   "id": "e_schnee",
+   "zeilen": [
+    "Der Zug seufzt. Dann schiebt sich etwas Weiches gegen die Lokomotive, sehr langsam, und alles rutscht einen halben Meter nach vorn. Danach ist es still.",
+    "Du wusstest gar nicht, wie laut so ein Zug ist, bis er aufhört.",
+    {
+     "wer": "conductor",
+     "text": "Eine Schneewehe! Meine Herrschaften, kein Grund zur Sorge! Angekommen ist der Nachtexpress noch immer. Nur wann, das hat nie jemand gefragt."
+    },
+    "Vorn klappern Skier. Der Postbeamte strahlt über das ganze Gesicht. „Ich hole Hilfe“, ruft er und ist schon im Weiß verschwunden.",
+    "Einer nach dem anderen geht zu Bett. Zuletzt steht nur noch Lindqvist im Gang, vor Abteil sieben, die Hand an der Klinke."
+   ],
+   "wenn": [
+    "ne_gute_nachricht"
+   ],
+   "titel": "Zehn vor zwölf",
+   "zeit": "nacht",
+   "zu": "im_gang",
+   "personen": {
+    "conductor": "im_gepaeckwagen",
+    "nagl": null,
+    "lindqvist": "vor_abteil_7",
+    "singer": "neben_dem_klavier",
+    "doctor": "am_salonende",
+    "countess": [
+     11.5,
+     11.5
+    ],
+    "student": [
+     24.5,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "e_halt",
+   "zeilen": [
+    {
+     "wer": "lindqvist",
+     "text": "Glauben Sie mir eigentlich?"
+    }
+   ],
+   "wenn": [
+    "f_weiter"
+   ],
+   "gibt": [
+    "ne_letztes"
+   ],
+   "titel": "Vor Abteil sieben",
+   "wahl": {
+    "frage": "Was sagst du?",
+    "optionen": [
+     {
+      "id": "ja",
+      "text": "Ja.",
+      "zeilen": [
+       "Er sagt eine Weile nichts. Er sieht aus, als hätte ihm jemand den Hut nachgetragen.",
+       {
+        "wer": "lindqvist",
+        "text": "Das ist ungewohnt. Sagen Sie es morgen noch einmal. Vielleicht glaube ich es dann auch."
+       }
+      ],
+      "gibt": [
+       "g_ne_geglaubt"
+      ]
+     },
+     {
+      "id": "pruefen",
+      "text": "Ich prüfe es nach.",
+      "zeilen": [
+       "Er nickt, ohne beleidigt zu sein.",
+       {
+        "wer": "lindqvist",
+        "text": "Sie glauben mir nicht. Das macht nichts. Ich übe noch."
+       }
+      ],
+      "gibt": [
+       "g_ne_gezweifelt"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

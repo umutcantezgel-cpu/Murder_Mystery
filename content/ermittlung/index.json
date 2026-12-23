@@ -40,6 +40,7 @@
   "siegel_07",
   "siegel_08",
   "siegel_09",
+  "nachtexpress_01",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -490,6 +491,17 @@
     "en": "A camel, a letter and visiting hours until eleven. Somebody is already sitting on the bench outside the gate this morning."
    },
    "minuten": 70
+  },
+  "nachtexpress_01": {
+   "titel": {
+    "de": "Gesundheit",
+    "en": "Bless You"
+   },
+   "untertitel": {
+    "de": "Brandt fährt in den Urlaub. Schon wieder. Diesmal mit Schnupfen und in einem Zug, den niemand verlassen kann.",
+    "en": "Brandt is going on holiday. Again. This time with a cold, and on a train that nobody can leave."
+   },
+   "minuten": 65
   },
   "abendfrieden_01": {
    "titel": {
@@ -1099,6 +1111,16 @@
   "si_quittung": "siegel_09",
   "si_brandt_riss": "siegel_09",
   "buch_brandt": "siegel_09",
+  "ne_schritte": "nachtexpress_01",
+  "ne_montag": "nachtexpress_01",
+  "ne_hut": "nachtexpress_01",
+  "ne_strophe": "nachtexpress_01",
+  "ne_durchschlag": "nachtexpress_01",
+  "ne_uhr": "nachtexpress_01",
+  "ne_einschreiben": "nachtexpress_01",
+  "ne_gute_nachricht": "nachtexpress_01",
+  "ne_mittel": "nachtexpress_01",
+  "ne_letztes": "nachtexpress_01",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
