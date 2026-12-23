@@ -521,6 +521,20 @@ Laternen im ganzen Haus
 
 // Der Kleingarten im Schnee (content/ermittlung/orte/garten_winter)
 @ort garten_winter
+SWANT-je
+= SVANT-yeh
+HAN-nes
+= HAN-ness
+RÜ-di-ger
+= REW-dee-ger
+GI-se-la
+= GEE-ze-la
+HIL-de
+= HIL-da
+TA-rek
+= TAH-rek
+WAL-ter
+= VAL-ter
 Ein warmer Kachelofen
 = A warm tiled stove
 Der Ofen bullert. Auf allen Stühlen trocknen Handschuhe.
@@ -886,6 +900,8 @@ Der Imker
 
 // Das Gefängnis heute (content/ermittlung/orte/gefaengnis_heute)
 @ort gefaengnis_heute
+JUT-ta
+= YOO-ta
 Zimmer elf
 = Room eleven
 Zwölf Ordner

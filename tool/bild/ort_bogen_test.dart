@@ -1,6 +1,7 @@
 // Bildwerkstatt: zeichnet einen Ort der großen Geschichte (content/ermittlung/orte/<ort>) als PNG,
 // ohne Licht. Keine Behauptungen.
 // Aufruf: ORT=detektei flutter test tool/bild/ort_bogen_test.dart  →  build/bild/ort_<ort>.png
+// Mit UMGEBUNG=1 samt der Kulisse ringsum.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -15,11 +16,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('Ortsbogen', () async {
     final ort = Platform.environment['ORT'] ?? 'detektei';
+    final umgebung = Platform.environment['UMGEBUNG'] != null;
     Map<String, dynamic> lies(String p) => jsonDecode(File(p).readAsStringSync()) as Map<String, dynamic>;
     final g = RaumGraph.fromJson(lies('content/ermittlung/orte/$ort/raeume.json'));
     final d = lies('content/ermittlung/orte/$ort/setting.json')['darstellung'] as Map<String, dynamic>;
     final j = lies(d['vorlage'] as String);
-    j['theme'] = {'palette': d['palette'], 'weather': d['wetter'] == 'snow' ? 'snow' : 'none', 'lightning': false, 'backdrop': 'none', 'dayAmbient': d['tagLicht'], 'nightAmbient': d['nachtLicht']};
+    j['theme'] = {'palette': d['palette'], 'weather': d['wetter'] == 'snow' ? 'snow' : 'none', 'lightning': false, 'backdrop': umgebung ? lies('content/ermittlung/orte/$ort/welt.json')['kulisse'] : 'none', 'dayAmbient': d['tagLicht'], 'nightAmbient': d['nachtLicht']};
     j['map'] = {
       'rows': g.karte.rows,
       'rooms': [
@@ -42,13 +44,17 @@ void main() {
       if (g.weg(g.orte.keys.first, o) == null) fail('Kein Weg zu $o');
     }
     final scene = StaticScene.build(ScenarioDef.fromJson(j));
-    final welt = scene.worldBounds;
-    const skala = 0.6;
+    var welt = scene.worldBounds;
+    for (final s in scene.kulisse?.stuecke ?? const []) {
+      welt = welt.expandToInclude(s.dst);
+    }
+    final skala = umgebung ? 0.4 : 0.6;
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
     c.drawRect(Rect.fromLTWH(0, 0, welt.width * skala, welt.height * skala), Paint()..color = scene.pal.background);
     c.scale(skala);
     c.translate(-welt.left, -welt.top);
+    scene.kulisse?.zeichne(c, welt);
     final p = Paint()..filterQuality = FilterQuality.medium;
     for (final f in scene.floors) {
       if (f.image case final img?) {
