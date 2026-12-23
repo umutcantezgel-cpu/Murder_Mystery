@@ -1,6 +1,6 @@
 // Profil (/profile) als Personalakte: Dienstausweis, Dienstakte, Klassen als Karteikarten
 // mit ihrer Wirkung auf der Karte des Abends (und in welchen Akten sie wirkt), Garderobe,
-// Erfolge und Ton; der Name lässt sich auf der Karteikarte ändern. Kein Überlauf bei 320 und
+// Erfolge, Ton und Plattenkiste; der Name lässt sich auf der Karteikarte ändern. Kein Überlauf bei 320 und
 // 390 px, auch mit doppelter Schrift.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -43,7 +43,7 @@ void main() {
     for (final schrift in [1.0, 2.0]) {
       testWidgets('Profil: $breite px, Schrift $schrift, ohne Überlauf', (tester) async {
         final (state, _) = await oeffnen(tester, breite: breite, schrift: schrift);
-        for (final text in ['Profil', 'Dienstausweis', 'Test', 'Dienstakte', 'Klassen', 'Hüte', 'Mäntel', 'Erfolge', 'Ton', 'Geräusche', 'Atmosphäre']) {
+        for (final text in ['Profil', 'Dienstausweis', 'Test', 'Dienstakte', 'Klassen', 'Hüte', 'Mäntel', 'Erfolge', 'Ton', 'Musik', 'Erzähler', 'Geräusche', 'Atmosphäre', 'Plattenkiste']) {
           expect(find.text(text, skipOffstage: false), findsOneWidget, reason: text);
         }
         expect(find.text('Zurück'), findsOneWidget);
@@ -54,17 +54,27 @@ void main() {
     }
   }
 
-  testWidgets('Ton: die Regler stellen Geräusche und Atmosphäre, aus sperrt sie', (tester) async {
+  testWidgets('Ton: die Regler stellen Musik, Stimme, Geräusche und Atmosphäre, aus sperrt sie', (tester) async {
     final (state, _) = await oeffnen(tester);
     final k = Klang.instanz;
     final vorher = k.lautstaerke.value;
-    addTearDown(() => k.setzeLautstaerke(effekte: vorher.$1, atmosphaere: vorher.$2));
+    final musik = k.musikLautstaerke.value;
+    final stimme = k.stimmeLautstaerke.value;
+    addTearDown(() => k.setzeLautstaerke(effekte: vorher.$1, atmosphaere: vorher.$2, musik: musik, stimme: stimme));
     final regler = find.byType(Slider, skipOffstage: false);
-    expect(regler, findsNWidgets(2));
+    expect(regler, findsNWidgets(4));
     await tester.ensureVisible(regler.first);
     await tester.pump(const Duration(milliseconds: 300));
-    // Ganz nach links: die Geräusche verstummen, die Atmosphäre bleibt.
+    // Ganz nach links: die Musik verstummt, der Rest bleibt; dann Stimme und Geräusche.
     await tester.drag(regler.first, const Offset(-600, 0));
+    await tester.pump();
+    expect(k.musikLautstaerke.value, 0);
+    expect(k.lautstaerke.value, vorher);
+    await tester.drag(regler.at(1), const Offset(-600, 0));
+    await tester.pump();
+    expect(k.stimmeLautstaerke.value, 0);
+    expect(k.lautstaerke.value, vorher);
+    await tester.drag(regler.at(2), const Offset(-600, 0));
     await tester.pump();
     expect(k.lautstaerke.value.$1, 0);
     expect(k.lautstaerke.value.$2, vorher.$2);

@@ -11,6 +11,7 @@ import 'app/app_state.dart';
 import 'app/rechner.dart';
 import 'app/router.dart';
 import 'klang/klang.dart';
+import 'klang/regie.dart';
 import 'karten/katalog_laden.dart';
 import 'meta/meta_store.dart';
 import 'session/scenario_repository.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
   _schriftLizenzen();
   // Ton: nativ sofort, im Web nach der ersten Berührung; nie in Tests.
   unawaited(Klang.instanz.starten());
+  Musikregie.instanz.beginnen();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light);
   unawaited(Rechner.instanz.starten());
   // Telefone hochkant (alle Bildschirme sind dafür gestaltet), Tablets frei.
@@ -55,7 +57,8 @@ Future<void> main() async {
   runApp(MordakteApp(app: app, initialLocation: initial));
 }
 
-/// Die OFL-Lizenzen der neuen Schriften erscheinen in der Lizenzübersicht der App.
+/// Die OFL-Lizenzen der neuen Schriften und die Quelle der Erzählerstimme
+/// erscheinen in der Lizenzübersicht der App.
 void _schriftLizenzen() {
   const schriften = {
     'Playfair Display': 'OFL-PlayfairDisplay.txt',
@@ -68,6 +71,22 @@ void _schriftLizenzen() {
       final text = await rootBundle.loadString('assets/fonts/lizenzen/${e.value}');
       yield LicenseEntryWithLineBreaks([e.key], text);
     }
+    // Namensnennung nach CC BY 4.0 (packages/mordakte_klang/HERKUNFT.md).
+    yield const LicenseEntryWithLineBreaks(
+      ['Erzählerstimme (Pocket TTS)'],
+      'Die Erzählerstimme wurde mit dem Sprachmodell „Pocket TTS“ von Kyutai erzeugt.\n'
+      'Modell: https://huggingface.co/kyutai/pocket-tts, Creative Commons Namensnennung 4.0 International '
+      '(https://creativecommons.org/licenses/by/4.0/deed.de).\n'
+      'Die Aufnahmen wurden geschnitten, im Klang bearbeitet und in der Lautstärke angeglichen.\n\n'
+      'Stimme: gespendet im Unmute Voice Donation Project, CC0 1.0.',
+    );
+    yield const LicenseEntryWithLineBreaks(
+      ['Stimmen der Figuren (Pocket TTS)'],
+      'Die Aussagen der Figuren wurden mit „Pocket TTS“ von Kyutai erzeugt. Vorlage der Stimmen (dazu eine Aufnahme von Kyutai, CC0):\n\n'
+      'CSTR VCTK Corpus, Junichi Yamagishi, Christophe Veaux, Kirsten MacDonald, University of Edinburgh, '
+      'https://datashare.ed.ac.uk/handle/10283/3443, Creative Commons Namensnennung 4.0 International.\n\n'
+      'Die Stimmen wurden in Tonhöhe und Klang verändert.',
+    );
   });
 }
 
@@ -100,6 +119,8 @@ String _devEntry(AppState app) {
   final xp = int.tryParse(q['xp'] ?? '');
   if (xp != null) app.meta.debugSetXp(xp);
 
+  // `&klang=1` meldet Musik, Atmosphäre und Einsätze auf der Konsole.
+  if (q['klang'] == '1') Klang.protokoll = true;
   // Partymodus: `?party=schlosskeller` (Parameter siehe lib/party/skript.dart),
   // `&semantik=1` schaltet die Bedienhilfen ein (Klicks in E2E-Läufen).
   if (q['semantik'] == '1') WidgetsBinding.instance.ensureSemantics();

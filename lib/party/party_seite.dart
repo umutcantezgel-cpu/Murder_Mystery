@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../app/router.dart';
 import '../game/mordakte_game.dart';
+import '../klang/regie.dart';
 import '../l10n/lookup.dart';
 import '../stil/stil.dart';
 import 'bildschirme/anklage.dart';
@@ -56,6 +57,7 @@ class _PartySeiteState extends State<PartySeite> {
         debugPrint('PARTY geladen fall=${d.fall}');
         if (dev.zoom != null) MordakteGame.debugInitialZoom = dev.zoom!;
         if (dev.at != null) s.detektivAn.value = dev.at;
+        if (dev.stimme) s.stimmeAn = true;
         if (dev.skript != null) {
           PartySkript(s, dev).starten();
         } else if (dev.bis != null) {
@@ -123,16 +125,19 @@ class PartyAblauf extends StatelessWidget {
     final s = sitzung;
     return AkteThema(
       akte: s.daten.fall,
-      child: ListenableBuilder(
-        listenable: s,
-        builder: (context, _) => MAbschnittswechsel(
-          child: KeyedSubtree(
-            // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
-            key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
-            // Am breiten Bildschirm liegen links die Akte und der Verlauf der Nacht.
-            child: MRahmenBeilage(
-              beilage: FallBeilage(sitzung: s),
-              child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+      child: AbendMusik(
+        sitzung: s,
+        child: ListenableBuilder(
+          listenable: s,
+          builder: (context, _) => MAbschnittswechsel(
+            child: KeyedSubtree(
+              // Vorspiel und Morgen (M7b) blenden wie ein eigener Abschnitt über; kurz bleibt der Schlüssel gleich.
+              key: ValueKey('${s.phase.name}-${s.runde}${s.rundgang == null ? '' : '-${s.rundgang!.name}'}${s.einstimmung == null ? '' : '-einstimmung'}'),
+              // Am breiten Bildschirm liegen links die Akte und der Verlauf der Nacht.
+              child: MRahmenBeilage(
+                beilage: FallBeilage(sitzung: s),
+                child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
+              ),
             ),
           ),
         ),

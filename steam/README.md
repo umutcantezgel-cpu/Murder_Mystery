@@ -29,8 +29,8 @@ Ab der Zahlung dauert es also mindestens gut drei Wochen. Quelle: Steamworks, �
 - **Texte:** `texte/kurzbeschreibung.de.txt`, `texte/beschreibung.de.txt`, dieselben für Englisch (`.en.txt`)
   In der Beschreibung stehen vier Schleifen aus dem Spiel. Erst die GIFs aus `bilder/beschreibung/` im Editor der Seite
   hochladen, dann den Text einfügen. Neu aufnehmen: `node tool/steam/trailer/schleifen.mjs`.
-- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Nur
-  der Erzähler spricht, die Figuren nicht.
+- **Sprachen:** nur Deutsch ankreuzen (Oberfläche und Untertitel). Keine Sprachausgabe ankreuzen: Der Erzähler spricht,
+  die Figuren aber nur im Solo-Spiel und in den Gesprächen auf der Karte. Steam meint damit vollständig vertonte Spiele.
 - **Genres:** Adventure, Gelegenheitsspiel
 - **Tags:** Detektivspiel, Mystery, Ermittlung, Krimi, Partyspiel, Koop, Online-Koop, Einzelspieler, Lokaler Mehrspieler,
   Social Deduction, Geschichte, Textlastig, Entscheidungen mit Konsequenzen, Point & Click, Isometrisch, Noir,

@@ -33,6 +33,7 @@ Jeder Fall ist lösbar. In den meisten Akten wechselt der Täter mit dem Fall-Co
 [list]
 [*]Ein unterbrochener Abend geht später genau dort weiter
 [*]Sammelkarten, Detektivklassen und Ränge als Belohnung
+[*]Ein Erzähler führt durch den Abend, im Solo-Spiel sprechen auch die Verdächtigen, und jede Akte hat ihre eigene Musik
 [*]Spannung ohne blutige Szenen
 [*]Spielbar mit Maus, Tastatur oder Controller
 [*]Keine Werbung, keine Käufe, kein Konto. Solo und reihum auch ohne Internet

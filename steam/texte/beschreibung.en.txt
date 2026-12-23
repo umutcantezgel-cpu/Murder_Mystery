@@ -35,6 +35,7 @@ Every case can be solved. In most cases the culprit changes with the case code, 
 [list]
 [*]Pick up an interrupted evening exactly where you left off
 [*]Trading cards, detective classes and ranks as rewards
+[*]A narrator leads you through the evening, the suspects speak in solo play, and every case has its own music
 [*]Suspense without gory scenes
 [*]Play with mouse, keyboard or controller
 [*]No ads, no purchases, no account. Solo and one-device evenings also work offline

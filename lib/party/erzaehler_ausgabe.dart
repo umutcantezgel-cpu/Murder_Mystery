@@ -145,6 +145,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     s.removeListener(_offenGeaendert);
     _lauf++;
     if (_spricht) _stimme.stopp();
+    _spricht = false;
     _einblenden.dispose();
     super.dispose();
   }
@@ -170,7 +171,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
     final lauf = ++_lauf;
     _stimme.stopp();
     _liest = null;
-    if (!_stimme.verfuegbar) return;
+    if (!_stimme.verfuegbarFuer(s.daten.fall)) return;
     final kennungen = widget.kennungen;
     for (var i = widget.nur ?? 0; i < kennungen.length; i++) {
       final k = kennungen[i];
@@ -183,7 +184,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
       // Der erste Baustein eines Laufs steht schon da; gemeldet wird erst der nächste
       // (nach dem Vorlesen, nie mitten im Aufbau).
       if (i != (widget.nur ?? 0)) widget.onBaustein?.call(i);
-      final ok = await _stimme.sprich(text);
+      final ok = await _stimme.sprichBaustein(s.daten.fall, k, text);
       if (lauf == _lauf) _spricht = false;
       if (!ok) return;
     }
@@ -277,7 +278,7 @@ class _ErzaehlerFeldState extends State<ErzaehlerFeld> with SingleTickerProvider
   /// Kopfzeile: der Messingschalter für die Stimme, dazu je nach Gerät Knopf oder Hinweis.
   Widget _kopf() {
     final an = s.stimmeAn;
-    final da = _stimme.verfuegbar;
+    final da = _stimme.verfuegbarFuer(s.daten.fall);
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 12,

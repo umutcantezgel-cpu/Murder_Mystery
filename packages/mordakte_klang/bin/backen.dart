@@ -1,10 +1,16 @@
-// Backt alle Klänge als WAV nach assets/klang/ (Repo-Wurzel).
-// Aufruf (Repo-Wurzel): dart run packages/mordakte_klang/bin/backen.dart
+// Backt Musik und Atmosphären nach assets/klang/musik/ und die Geräusche nach
+// assets/klang/ (Repo-Wurzel) als OGG Vorbis.
+// Aufruf (Repo-Wurzel): dart run packages/mordakte_klang/bin/backen.dart [Name …] [--wav=<Ordner>]
+// Ohne Namen entsteht alles, mit „geraeusche“ alle Geräusche. Zum Packen braucht es ffmpeg mit libvorbis;
+// --wav legt stattdessen unverpackte WAV-Dateien zum Prüfen ab.
 import 'dart:io';
 
 import 'package:mordakte_klang/mordakte_klang.dart';
+import 'package:mordakte_klang/musik.dart';
 
-void main() {
+Future<void> main(List<String> args) async {
+  final wav = args.where((a) => a.startsWith('--wav=')).map((a) => a.substring(6)).firstOrNull;
+  final namen = args.where((a) => !a.startsWith('--')).toList();
   var wurzel = Directory.current;
   while (!File('${wurzel.path}/pubspec.yaml').existsSync() || !Directory('${wurzel.path}/content').existsSync()) {
     final oben = wurzel.parent;
@@ -14,13 +20,43 @@ void main() {
     }
     wurzel = oben;
   }
-  final ziel = Directory('${wurzel.path}/assets/klang')..createSync(recursive: true);
-  var summe = 0;
-  for (final e in {...klangKatalog, ...atmosphaerenKatalog}.entries) {
-    final bytes = wavMono16(e.value(), klangRate);
-    File('${ziel.path}/${e.key}.wav').writeAsBytesSync(bytes);
-    summe += bytes.length;
-    stdout.writeln('${e.key}.wav  ${(bytes.length / 1024).toStringAsFixed(1)} KB');
+  final ziel = Directory(wav ?? '${wurzel.path}/assets/klang/musik')..createSync(recursive: true);
+
+  /// Schreibt [b] als OGG (Güte [q]) oder mit --wav als WAV.
+  Future<void> schreibe(String name, Bus b, double q) async {
+    final roh = File('${ziel.path}/$name.wav')..writeAsBytesSync(wavStereo16(b));
+    stdout.writeln('  $name: ${(b.n / musikRate).toStringAsFixed(2)} s, ${b.lautheit().toStringAsFixed(1)} LUFS, Spitze ${b.spitze.toStringAsFixed(2)}');
+    if (wav != null) return;
+    final r = await Process.run('ffmpeg', ['-v', 'error', '-y', '-i', roh.path, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-c:a', 'libvorbis', '-q:a', '$q', '${ziel.path}/$name.ogg']);
+    roh.deleteSync();
+    if (r.exitCode != 0) {
+      stderr.writeln(r.stderr);
+      exit(1);
+    }
   }
-  stdout.writeln('Gesamt ${(summe / 1024).toStringAsFixed(0)} KB');
+
+  final filme = wav == null ? const <String>{} : filmKatalog.keys.where(namen.contains).toSet();
+  for (final e in {...musikKatalog, ...stichKatalog, for (final f in filme) f: filmKatalog[f]!}.entries) {
+    if (namen.isNotEmpty && !namen.contains(e.key)) continue;
+    final uhr = Stopwatch()..start();
+    stdout.writeln(e.key);
+    final spuren = e.value().mischen(ziel: stichKatalog.containsKey(e.key) ? -18 : -20, melde: stdout.writeln);
+    for (final s in spuren.entries) {
+      final name = stichKatalog.containsKey(e.key) ? e.key : 'musik_${e.key}${s.key == 'basis' ? '' : '_${s.key}'}';
+      await schreibe(name, s.value, s.key == 'basis' ? 3 : 2);
+    }
+    stdout.writeln('  ${uhr.elapsed.inSeconds} s');
+  }
+  for (final e in stereoAtmosphaeren.entries) {
+    if (namen.isNotEmpty && !namen.contains(e.key)) continue;
+    await schreibe(e.key, e.value(), 1);
+  }
+  // Die Geräusche liegen eine Ebene höher, in assets/klang/.
+  for (final e in geraeuschNamen.entries) {
+    if (namen.isNotEmpty && !namen.contains(e.key) && !namen.contains('geraeusche')) continue;
+    final dateien = geraeuschDateien(e.key);
+    for (var v = 1; v <= dateien.length; v++) {
+      await schreibe(wav == null ? '../${dateien[v - 1]}' : dateien[v - 1], geraeusch(e.key, v), 4);
+    }
+  }
 }

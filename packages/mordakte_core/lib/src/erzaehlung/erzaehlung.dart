@@ -250,6 +250,9 @@ class GespraechsLauf {
 
   Knoten get knoten => gespraech.knoten[_knoten]!;
 
+  /// Kennung des Textes, der gerade dasteht (für seine Aufnahme).
+  String get kennung => 'gespraech.${gespraech.figur}.${gespraech.id}.$_knoten';
+
   Set<String> get _flags => {...umwelt.flags, ...neueFlags};
 
   /// Wahlen, die jetzt angeboten werden. In kurzer Tiefe nur beim ersten Schritt.

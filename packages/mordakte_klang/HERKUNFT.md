@@ -1,0 +1,108 @@
+# Herkunft und Rechte: Musik und Klang
+
+Alles in `assets/klang` ist eigens für „Mordakte“ entstanden. Musik,
+Atmosphären und Geräusche kommen ohne fremde Aufnahmen, Samples, Loops,
+Soundfonts, MIDI-Dateien oder Presets aus und damit ohne fremde Lizenzen,
+Gebühren oder Pflichten zur Namensnennung. Die Erzählerstimme spricht ein freies
+Sprachmodell, das genannt werden muss (siehe unten). Alle Dateien dürfen mit dem
+Spiel verkauft, gestreamt und in Trailern benutzt werden.
+
+| Was | Dateien | Quelle |
+| --- | --- | --- |
+| Geräusche | `*.ogg` | `packages/mordakte_klang/lib/src/musik/geraeusche.dart` |
+| Atmosphären | `musik/atmo_*.ogg` | `…/musik/atmosphaeren.dart` |
+| Musik | `musik/musik_*.ogg` | Partituren in `…/musik/stuecke/` |
+| Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
+| Erzählerstimme | `stimme/<akte>/*.ogg` | Erzähltexte der Akten, gesprochen mit `werkstatt/stimme.py` |
+
+## Wie sie entstehen
+
+- **Komposition:** Neue Stücke, als Partituren im Quelltext notiert. Kein Stück
+  zitiert oder bearbeitet ein vorhandenes Werk. Gemeinsames Motiv: Grundton,
+  kleine Terz, große Septime, Quinte.
+- **Klang:** Instrumente, Räume und Geräusche werden aus Formeln berechnet
+  (`instrumente.dart`, `pult.dart`, `geraeusche.dart`). Gleicher Quelltext,
+  gleicher Klang; der Zufall hat feste Samen.
+- **Werkzeuge:** Dart (BSD-3-Clause) rechnet, ffmpeg mit libvorbis packt.
+  OGG Vorbis ist frei von Lizenzgebühren. Beide Werkzeuge stellen keine
+  Ansprüche an die erzeugten Dateien. Die App spielt mit `flutter_soloud` ab
+  (MIT; SoLoud selbst: zlib/libpng).
+- **KI:** Partituren und Klangformeln wurden mit KI-Unterstützung (Claude)
+  geschrieben. Stores, die danach fragen (Steam: Abschnitt „KI-Inhalte“ der
+  Inhaltsumfrage), bekommen das so angegeben.
+
+## Die Erzählerstimme
+
+Gesprochen werden die festen Erzähltexte aus `content/party/<akte>/texte/erzaehler-*.json`,
+auf Englisch deren Übersetzung aus `content/sprachen/en/<akte>.json`.
+
+| Baustein | Lizenz | Was daraus folgt |
+| --- | --- | --- |
+| Programm [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) 4.0.1 von Kyutai | MIT | nur Werkzeug, liegt dem Spiel nicht bei |
+| Sprachmodell [`kyutai/pocket-tts-without-voice-cloning`](https://huggingface.co/kyutai/pocket-tts-without-voice-cloning), Fassungen `german` und `english` | CC BY 4.0 | Kyutai wird in der Lizenzliste der App genannt (`lib/main.dart`) |
+| Stimme „javert“ aus dem [Unmute Voice Donation Project](https://huggingface.co/kyutai/tts-voices) (`voice-donations/Butter.wav`) | CC0 | für Sprachmodelle gespendet, frei verwendbar |
+
+Im Solo-Spiel sprechen die Figuren ihre Aussagen (`gespraeche-*.json`) selbst.
+Wer wen spricht, steht in `werkstatt/besetzung.json`:
+
+| Stimmen | Herkunft | Lizenz | Was daraus folgt |
+| --- | --- | --- | --- |
+| anna, azelma, charles, eponine, eve, fantine, george, jane, mary, michael, paul, vera | [CSTR VCTK Corpus](https://datashare.ed.ac.uk/handle/10283/3443), Universität Edinburgh, für Sprachsynthese aufgenommen | CC BY 4.0 | wird in der Lizenzliste der App genannt |
+| estelle | eigene Aufnahme von Kyutai (`unmute-prod-website/developpeuse-3.wav`) | CC0 | frei verwendbar |
+
+Gewählt sind nur Stimmen, die für Sprachsynthese aufgenommen oder gespendet
+wurden. Nicht verwendet: „cosette“ und „jean“ (Expresso und EARS, nur nicht
+kommerziell), „daan“ (LibriVox), „giovanni“, „lola“, „rafael“ und „juergen“
+(Herkunft unklar).
+
+- Die Nutzungsregeln des Modells verbieten Täuschung und das Nachahmen echter
+  Menschen. Die Stimme erzählt hier eine erfundene Geschichte und gibt sich als
+  niemand aus.
+- Andere deutsche Stimmen fielen weg: „juergen“ hat keine erkennbare Herkunft,
+  Piper „thorsten“ baut auf einem Modell mit Forschungslizenz auf.
+- Auf Englisch erzählt dieselbe Stimme. Die freien LibriVox-Stimmen des Modells
+  („peter_yearsley“ und andere) sind zwar CC0, gehören aber namentlich bekannten
+  Menschen, die ihre Stimme nicht für Sprachmodelle gespendet haben.
+- Eine Spracherkennung (Whisper large-v3-turbo, MIT) schreibt jede Aufnahme
+  zurück; was vom Text abweicht, wird neu gesprochen.
+- Die Aufnahmen sind KI-erzeugt. Stores, die danach fragen, bekommen das so
+  angegeben.
+- Ändert sich ein Text, schweigt seine Aufnahme (Prüfsumme in
+  `stimme/index.json`), und die Stimme des Geräts springt ein, wo es eine gibt.
+
+## Neu backen
+
+```sh
+dart run packages/mordakte_klang/bin/backen.dart              # alles
+dart run packages/mordakte_klang/bin/backen.dart geraeusche   # nur Geräusche
+dart run packages/mordakte_klang/bin/backen.dart ravensmoor   # ein Stück
+```
+
+## Die Stücke
+
+| Datei | Titel | Tonart | Wann |
+| --- | --- | --- | --- |
+| `musik_detektei` | Nach Mitternacht | d-Moll | Detektei, Akten, Sammlung, Profil |
+| `musik_schlosskeller` | Geisterwalzer | c-Moll | Akte Schlosskeller |
+| `musik_gewoelbe` | Passacaglia auf Schartenfels | g-Moll | Akte Gewölbe |
+| `musik_ravensmoor` | Die Standuhr | h-Moll | Akte Ravensmoor |
+| `musik_nachtexpress` | Schlafwagen-Swing | e-Moll | Akte Nachtexpress |
+| `musik_blue_palm` | Zimmer 7 | fis-Moll | Akte Blue Palm |
+| `musik_sendeschluss` | Bitte warten | f-Moll | Akte Sendeschluss 1961 |
+| `musik_abendfrieden` | Ruheprobe | a-Moll | Akte Mord im Abendfrieden |
+| `musik_siegel` | Tal des Mondes | b-Moll | Akte Das rote Siegel |
+| `musik_anklage` | Anklage | d-Moll | Anklage |
+| `musik_finale` | Finale | d-Moll | Finale |
+| `musik_aufloesung` | Der Regen lässt nach | D-Dur | richtig angeklagt |
+| `musik_aufloesung_dunkel` | Zu spät | d-Moll | falsch angeklagt oder Eskalation |
+
+Jede Akte hat eine zweite, gleich lange Spur `…_spannung`. Sie läuft stumm mit
+und wird von der Musikregie (`lib/klang/regie.dart`) umso lauter eingeblendet,
+je später der Abend und je wichtiger die Entscheidung ist.
+
+Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
+d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
+`werkstatt/film.py`; Stimme und Lizenz sind dieselben wie beim Erzähler.
+
+Das Soundtrack-Album (14 Stücke zum Durchhören als MP3 und FLAC) baut
+`werkstatt/album.py` aus denselben Dateien; es liegt nicht im Spiel.
