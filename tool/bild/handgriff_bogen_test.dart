@@ -1,0 +1,223 @@
+// Bildwerkstatt: Handgriffe in Handy- und PC-Größe, in mehreren Zuständen.
+// Keine Behauptungen; nur zum Ansehen.
+// Aufruf: flutter test tool/bild/handgriff_bogen_test.dart
+//   →  build/bild/handgriff_<szene>_<zustand>.png   (GERAET=pc für quer, NUR=garten)
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/handgriff_szene.dart';
+import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/daten.dart';
+import 'package:mordakte/stil/thema.dart';
+
+import '../../test/handgriffe/szenen.dart';
+import '../../test/party_widgets/hilfe.dart';
+import '../../test/party_widgets/klasse_hilfe.dart';
+
+final _rahmen = GlobalKey();
+final _pc = Platform.environment['GERAET'] == 'pc';
+
+Future<void> bild(WidgetTester t, String name) async {
+  await t.runAsync(() async {
+    final b = await (_rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: _pc ? 1.5 : 2);
+    final png = await b.toByteData(format: ui.ImageByteFormat.png);
+    File('build/bild/handgriff_$name${_pc ? '_pc' : ''}.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(png!.buffer.asUint8List());
+    b.dispose();
+  });
+}
+
+Future<void> zeige(WidgetTester t, Map<String, Object?> szene, {PartyDaten? daten}) async {
+  t.view.physicalSize = (_pc ? const Size(1280, 720) : const Size(390, 844)) * 2;
+  t.view.devicePixelRatio = 2;
+  addTearDown(t.view.reset);
+  await t.pumpWidget(RepaintBoundary(
+    key: _rahmen,
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildMordakteTheme(),
+      locale: const Locale('de'),
+      localizationsDelegates: L.localizationsDelegates,
+      supportedLocales: L.supportedLocales,
+      home: Scaffold(body: HandgriffSzene(szene: szene, daten: daten, onFertig: (_) {}, onZurueck: () {})),
+    ),
+  ));
+  await t.pump(const Duration(milliseconds: 100));
+}
+
+/// Punkt in Hundertsteln der freien Fläche.
+Offset stelle(WidgetTester t, double x, double y) {
+  final s = t.view.physicalSize / t.view.devicePixelRatio;
+  return Offset(16 + (s.width - 32) * x / 100, 104 + (s.height - 104 - 112) * y / 100);
+}
+
+Future<void> ruhe(WidgetTester t, [int n = 12]) async {
+  for (var i = 0; i < n; i++) {
+    await t.pump(const Duration(milliseconds: 50));
+  }
+}
+
+void main() {
+  setUpAll(echteSchriften);
+  final nur = Platform.environment['NUR'];
+  void szene(String name, Future<void> Function(WidgetTester t) lauf) {
+    if (nur == null || nur == name) testWidgets(name, lauf);
+  }
+
+  szene('schreibtisch', (t) async {
+    await zeige(t, schreibtischSzene);
+    await bild(t, 'schreibtisch_1');
+    await t.dragFrom(stelle(t, 34, 40), const Offset(150, 60));
+    await ruhe(t);
+    await bild(t, 'schreibtisch_2_weg');
+    await t.tapAt(stelle(t, 34, 40));
+    await ruhe(t);
+    await bild(t, 'schreibtisch_3_fund');
+    await t.tap(find.byKey(const Key('handgriff-knopf')));
+    await ruhe(t, 4);
+    await t.tap(find.text('Lupe'));
+    await t.pump();
+    final g = await t.startGesture(stelle(t, 60, 40));
+    await g.moveTo(stelle(t, 72, 24) + Offset(0, _pc ? 150 : 90));
+    await ruhe(t);
+    await bild(t, 'schreibtisch_4_lupe');
+    await g.moveTo(stelle(t, 40, 90));
+    await g.up();
+    await t.tap(find.text('UV-Licht'));
+    await t.pump();
+    final h = await t.startGesture(stelle(t, 50, 60));
+    await h.moveTo(stelle(t, 66, 82));
+    await ruhe(t);
+    await bild(t, 'schreibtisch_5_uv');
+    await h.up();
+  });
+
+  szene('garten', (t) async {
+    await zeige(t, gartenSzene);
+    await bild(t, 'garten_1');
+    final g = await t.startGesture(stelle(t, 60, 60));
+    await g.moveTo(stelle(t, 44, 48));
+    await ruhe(t);
+    await bild(t, 'garten_2_licht');
+    await g.up();
+    await t.tap(find.byKey(const Key('handgriff-tipp')));
+    await ruhe(t);
+    await bild(t, 'garten_3_tipp');
+  });
+
+  szene('grabung', (t) async {
+    await zeige(t, grabungSzene);
+    await bild(t, 'grabung_1');
+    await t.tap(find.text('Pinsel'));
+    await t.pump();
+    final g = await t.startGesture(stelle(t, 20, 26));
+    for (final (x, y) in const [(50.0, 28.0), (18.0, 34.0), (52.0, 38.0), (20.0, 42.0), (54.0, 52.0), (76.0, 56.0), (62.0, 62.0), (80.0, 64.0)]) {
+      await g.moveTo(stelle(t, x, y));
+    }
+    await ruhe(t);
+    await bild(t, 'grabung_2_frei');
+    await g.up();
+  });
+
+  szene('brief', (t) async {
+    await zeige(t, briefSzene);
+    await bild(t, 'brief_1');
+    final flaeche = find.byKey(const Key('brief-flaeche'));
+    final tipp = find.byKey(const Key('handgriff-tipp'));
+    for (var i = 0; i < 4; i++) {
+      await t.tap(tipp);
+      await ruhe(t, 3);
+    }
+    await ruhe(t, 30);
+    await bild(t, 'brief_2_halb');
+    for (var i = 0; i < 4; i++) {
+      await t.tap(tipp);
+      await ruhe(t, 3);
+    }
+    await ruhe(t, 40);
+    await t.tap(tipp);
+    await ruhe(t, 8);
+    await bild(t, 'brief_3_lesen');
+    final m = t.getCenter(flaeche);
+    for (var y = -160.0; y < 160; y += 14) {
+      if (find.byKey(const Key('handgriff-knopf')).evaluate().isNotEmpty) break;
+      await t.tapAt(m + Offset(10, y));
+      await ruhe(t, 3);
+    }
+    await ruhe(t);
+    await bild(t, 'brief_4_fund');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  szene('haelfte', (t) async {
+    await zeige(t, haelfteSzene);
+    await bild(t, 'haelfte_1');
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byKey(const Key('handgriff-tipp')));
+      await ruhe(t, 3);
+    }
+    await ruhe(t, 40);
+    await bild(t, 'haelfte_2_ganz');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  szene('glas', (t) async {
+    await zeige(t, glasSzene);
+    await bild(t, 'glas_1');
+    // Mitte des Glases und kurze Striche darüber.
+    final m = t.getCenter(find.byKey(const Key('abdruck-flaeche'))) + const Offset(0, -4), k = _pc ? 13.0 : 11.0;
+    final g = await t.startGesture(m + Offset(-9 * k, -9 * k));
+    for (final (x, y) in const [(9.0, -8.0), (-8.0, -4.0), (8.0, 0.0), (-7.0, 4.0), (7.0, 8.0)]) {
+      await g.moveTo(m + Offset(x * k, y * k));
+    }
+    await ruhe(t, 3);
+    await bild(t, 'glas_2_staub');
+    await g.up();
+    await t.tapAt(m + Offset(-0.14 * 28 * k * 0.98, -0.04 * 38 * k));
+    await ruhe(t, 14);
+    await bild(t, 'glas_3_folie');
+    await ruhe(t, 20);
+    final h = await t.startGesture(m + Offset(_pc ? -300 : -60, _pc ? 0 : -110));
+    await h.moveBy(const Offset(4, 12));
+    await ruhe(t, 3);
+    await bild(t, 'glas_4_vergleich');
+    await h.up();
+    await t.tap(find.text('Nächste'));
+    await t.pump();
+    await t.tap(find.text('Nächste'));
+    await t.pump();
+    await t.tap(find.byKey(const Key('abdruck-passt')));
+    await ruhe(t, 26);
+    await bild(t, 'glas_5_beweis');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  szene('halle', (t) async {
+    await zeige(t, hallenSzene, daten: klassenDaten('ravensmoor'));
+    await ruhe(t, 40);
+    await bild(t, 'halle_1');
+    final g = await t.startGesture(t.getCenter(find.byKey(const ValueKey('tatfigur-butler'))));
+    await g.moveBy(const Offset(0, -40));
+    await g.moveTo(Offset(t.view.physicalSize.width / t.view.devicePixelRatio * 0.5, t.view.physicalSize.height / t.view.devicePixelRatio * 0.46));
+    await ruhe(t, 3);
+    await bild(t, 'halle_1b_zieht');
+    await g.up();
+    for (var i = 0; i < 8; i++) {
+      await t.tap(find.byKey(const Key('handgriff-tipp')));
+      await ruhe(t, 3);
+    }
+    await t.tap(find.byKey(const ValueKey('tatzeit-1')));
+    await ruhe(t, 20);
+    await bild(t, 'halle_2_gestellt');
+    await t.tap(find.byKey(const Key('tathergang-los')));
+    await ruhe(t, 34);
+    await bild(t, 'halle_3_spielt');
+    await ruhe(t, 400);
+    await bild(t, 'halle_4_ende');
+    await t.pumpWidget(const SizedBox());
+  });
+}

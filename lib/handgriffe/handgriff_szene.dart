@@ -1,0 +1,39 @@
+import 'package:flutter/material.dart';
+
+import '../party/daten.dart';
+import 'abdruck.dart';
+import 'brief.dart';
+import 'handgriff.dart';
+import 'nahaufnahme.dart';
+import 'tathergang.dart';
+
+export 'handgriff.dart';
+
+/// Die eine Tür zu allen Handgriffen: baut aus [szene] die passende Spielszene.
+/// Das Feld `handgriff` nennt die Art ([HandgriffArt]). [onFertig] kommt, wenn
+/// die Szene gelöst ist, [onZurueck], wenn man sie verlässt (sonst schließt
+/// sich die Seite).
+class HandgriffSzene extends StatelessWidget {
+  const HandgriffSzene({super.key, required this.szene, required this.onFertig, this.onZurueck, this.daten});
+
+  final Map<String, Object?> szene;
+  final ValueChanged<HandgriffErgebnis> onFertig;
+  final VoidCallback? onZurueck;
+
+  /// Die Akte, in deren Räumen die Szene spielt; nur der Tathergang braucht sie.
+  final PartyDaten? daten;
+
+  @override
+  Widget build(BuildContext context) {
+    void zurueck() => onZurueck != null ? onZurueck!() : Navigator.maybeOf(context)?.maybePop();
+    return Material(
+      type: MaterialType.transparency,
+      child: switch (HandgriffArt.von(szene['handgriff'])) {
+        HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.tathergang when daten != null => Tathergang(szene: szene, daten: daten!, onFertig: onFertig, onZurueck: zurueck),
+        _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+      },
+    );
+  }
+}

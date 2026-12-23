@@ -62,7 +62,7 @@ class Augenblick {
 /// Musik, Spannung und Atmosphäre zu einer Lage.
 @immutable
 class Klangbild {
-  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel});
+  const Klangbild({required this.musik, this.zweispurig = false, this.pegel = 1, this.spannung = 0, required this.atmosphaere, this.pausen = false, this.wechsel = const []});
 
   final String? musik;
   final bool zweispurig;
@@ -72,9 +72,10 @@ class Klangbild {
   /// Lange Abschnitte: Die Musik setzt zwischendurch aus.
   final bool pausen;
 
-  /// Nach jeder Pause wechselt die Musik zwischen [musik] und diesem Stück
-  /// (einspurig), damit eine Stunde nicht nach zwei Minuten klingt.
-  final String? wechsel;
+  /// Nach jeder Pause kommt das nächste Stück an die Reihe: [musik], dann diese
+  /// (einspurig), dann wieder von vorn. So klingt eine Stunde nicht nach zwei
+  /// Minuten.
+  final List<String> wechsel;
 }
 
 /// Akten mit eigener Musik: Atmosphäre des Abends und Halbtöne von D bis zum
@@ -120,6 +121,29 @@ const Map<String, String> kurzfallOrt = {
   'stilles-tal': 'atmo_wind',
   'polarstern': 'atmo_wind',
   'kerze': 'atmo_keller',
+  'nichte': 'atmo_garten',
+  'hering': 'atmo_garten',
+  'strickleiter': 'atmo_wind',
+  'busfahrt': 'atmo_morgen',
+  'stern-im-mond': 'atmo_garten',
+  'seidenrosen': 'atmo_salon',
+  'scherben': 'atmo_garten',
+  'goldfisch': 'atmo_salon',
+  'auto-im-schnee': 'atmo_wind',
+  'ausgleich': 'atmo_garten',
+  'ritterkoch': 'atmo_keller',
+  'windstille': 'atmo_garten',
+  'hahn': 'atmo_morgen',
+  'weltall': 'atmo_studio',
+  'herz-im-baum': 'atmo_morgen',
+  'suesser-tee': 'atmo_salon',
+  'schluesselloch': 'atmo_salon',
+  'donner-vor-blitz': 'atmo_regen',
+  'handschuhe': 'atmo_wind',
+  'katze': 'atmo_morgen',
+  'sonnenuntergang': 'atmo_wind',
+  'zusammen-gebunden': 'atmo_salon',
+  'sechste-saite': 'atmo_garten',
 };
 
 /// Detektei, Akten, Sammlung, Profil: die Titelmusik im Büro bei Nacht.
@@ -397,28 +421,38 @@ class Musikregie {
     _bild = b;
     _pause?.cancel();
     _pause = null;
-    _still = _gewechselt = false;
+    _still = false;
     final k = Klang.instanz;
     // Titelmusik, Anklage, Finale und Auflösung stehen in D.
-    k.tonart = akteKlang[b.musik?.replaceFirst('_ruhig', '')]?.halbtoene ?? 0;
+    k.tonart = akteKlang[b.musik?.replaceFirst(RegExp(r'_(ruhig|spur)$'), '')]?.halbtoene ?? 0;
     k.grundAtmosphaere(b.atmosphaere);
-    k.musikSpielen(b.musik, zweispurig: b.zweispurig, pegel: b.pegel, spannung: b.spannung);
+    final stueck = _stueck(b);
+    k.musikSpielen(stueck, zweispurig: stueck == b.musik && b.zweispurig, pegel: b.pegel, spannung: b.spannung);
     if (b.pausen && k.bereit) _pausenplan(true);
   }
 
-  /// In der Pause des Plans, und ob gerade das zweite Stück dran ist.
-  bool _still = false, _gewechselt = false;
+  /// In der Pause des Plans.
+  bool _still = false;
+
+  /// Das wievielte Stück einer Akte dran ist. Bleibt stehen, wenn ein Gespräch
+  /// dazwischenkommt, sonst finge jede Suche wieder mit demselben an.
+  final _reihe = <String?, int>{};
+
+  String? _stueck(Klangbild b) => switch ((_reihe[b.musik] ?? 0) % (b.wechsel.length + 1)) {
+    0 => b.musik,
+    final n => b.wechsel[n - 1],
+  };
 
   void _spiele(Klangbild b, double pegel, Duration blende) {
-    final zweites = _gewechselt ? b.wechsel : null;
-    Klang.instanz.musikSpielen(zweites ?? b.musik, zweispurig: zweites == null && b.zweispurig, pegel: _still ? 0 : pegel, spannung: b.spannung, blende: blende);
+    final stueck = _stueck(b);
+    Klang.instanz.musikSpielen(stueck, zweispurig: stueck == b.musik && b.zweispurig, pegel: _still ? 0 : pegel, spannung: b.spannung, blende: blende);
   }
 
   /// Zwei bis drei Minuten Musik, dann gut eine Minute nur Atmosphäre.
   void _pausenplan(bool spielt) {
     _pause = Timer(spielt ? const Duration(seconds: 165) : const Duration(seconds: 70), () {
       _still = spielt;
-      if (!spielt && _bild.wechsel != null) _gewechselt = !_gewechselt;
+      if (!spielt && _bild.wechsel.isNotEmpty) _reihe[_bild.musik] = (_reihe[_bild.musik] ?? 0) + 1;
       _spiele(_bild, _bild.pegel, const Duration(seconds: 8));
       _pausenplan(!spielt);
     });

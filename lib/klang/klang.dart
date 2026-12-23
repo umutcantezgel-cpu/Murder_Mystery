@@ -3,7 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart' show MethodChannel;
+import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen;
@@ -247,6 +247,7 @@ class Klang {
   /// Hält die Erzählerstimme in der Pause des Abends an und lässt sie danach weiterlesen.
   /// Musik und Atmosphäre laufen weiter, damit man an ihren Reglern hört, was man tut.
   void stimmeAnhalten(bool ja) {
+    angehalten = ja;
     final h = _aufnahmeGriff;
     if (h != null && _bereit && !_verborgen) _versuche((s) => s.setPause(h, ja));
   }
@@ -553,7 +554,22 @@ class Klang {
 
   /// Spielt die Aufnahme [datei] der Erzählerstimme. `true`, wenn sie bis zum
   /// Ende lief; `false` nach [aufnahmeStopp], ohne Ton und bei Fehlern.
-  Future<bool> sprichAufnahme(String datei) async {
+  Future<bool> sprichAufnahme(String datei) {
+    final ort = Aufnahmen.instanz.ort?.call(datei);
+    return _sprich(datei, Aufnahmen.instanz.einsaetze(datei), (s) => ort == null ? s.loadAsset(datei, mode: LoadMode.disk) : s.loadFile(ort, mode: LoadMode.disk));
+  }
+
+  /// Dasselbe für eine Aufnahme aus dem Speicher (Zeile eines Kapitelbands).
+  /// [name] unterscheidet sie von anderen.
+  Future<bool> sprichDaten(String name, Uint8List daten, {List<Einsatz> einsaetze = const []}) => _sprich(name, einsaetze, (s) => s.loadMem(name, daten, mode: LoadMode.disk));
+
+  /// Inhalt einer Datei aus der App oder, wenn sie nachgeladen wurde, vom Gerät.
+  Future<Uint8List> rohdaten(String datei) async {
+    final ort = Aufnahmen.instanz.ort?.call(datei);
+    return ort == null ? Uint8List.sublistView(await rootBundle.load(datei)) : dateiLesen(ort);
+  }
+
+  Future<bool> _sprich(String datei, List<Einsatz> einsaetze, Future<AudioSource> Function(SoLoud s) laden) async {
     if (!_bereit || !an.value) return false;
     aufnahmeStopp();
     final nummer = _aufnahmeNummer;
@@ -561,13 +577,12 @@ class Klang {
     AudioSource? quelle;
     try {
       final s = SoLoud.instance;
-      final ort = Aufnahmen.instanz.ort?.call(datei);
-      quelle = ort == null ? await s.loadAsset(datei, mode: LoadMode.disk) : await s.loadFile(ort, mode: LoadMode.disk);
+      quelle = await laden(s);
       if (nummer != _aufnahmeNummer) return false;
       final ende = quelle.allInstancesFinished.first;
       final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
       s.setProtectVoice(h, true);
-      _szeneBeginnen(h, Aufnahmen.instanz.einsaetze(datei));
+      _szeneBeginnen(h, einsaetze);
       await ende;
       if (nummer != _aufnahmeNummer) return false;
       _aufnahmeGriff = null;

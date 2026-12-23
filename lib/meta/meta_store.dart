@@ -216,6 +216,9 @@ class MetaStore extends ChangeNotifier {
   final Map<String, Set<String>> _vorbereitet = {};
   final Map<String, Map<String, String>> _einladungen = {};
   final Map<String, ({String fall, int ergebnis})> _tagesfaelle = {};
+  final Map<String, ({int sterne, int minuten})> _ermittlungen = {};
+  final Set<String> _merker = {};
+  final Set<String> _mitgenommen = {};
 
   // Große Geschichte (lib/geschichte/): gehörte Folgen, bemerkte Lücken, zugestellte Hälften.
   final Set<String> _geschichte = {};
@@ -286,6 +289,26 @@ class MetaStore extends ChangeNotifier {
 
   /// Wie der Fall des Tages [tag] (`2027-01-31`) ausging: 2 sofort gelöst, 1 mit Hinweis, 0 entwischt.
   ({String fall, int ergebnis})? tagesfall(String tag) => _tagesfaelle[tag];
+
+  /// Bestes Ergebnis eines abgeschlossenen Ermittlungskapitels (`ravensmoor_01`), `null` ohne Abschluss.
+  ({int sterne, int minuten})? ermittlungFertig(String kapitel) => _ermittlungen[kapitel];
+
+  /// Merker der Ermittlungen, die über alle Akten gelten (`g_…`).
+  Set<String> get merker => Set.unmodifiable(_merker);
+
+  /// Kennungen der Fakten, die aus abgeschlossenen Kapiteln mitkommen.
+  Set<String> get mitgenommen => Set.unmodifiable(_mitgenommen);
+
+  /// Zwischenstand eines angefangenen Kapitels.
+  Map<String, Object?>? ermittlungsStand(String kapitel) {
+    try {
+      final raw = _get('ermittlung.$kapitel');
+      return raw == null || raw.isEmpty ? null : (jsonDecode(raw) as Map).cast<String, Object?>();
+    } catch (e) {
+      debugPrint('Meta: Stand von $kapitel nicht lesbar ($e)');
+      return null;
+    }
+  }
 
   /// Tage in Folge mit gelöstem Fall des Tages, bis [heute]. Ist der heutige noch offen, zählt sie bis gestern.
   int tagesserie(DateTime heute) {
@@ -373,9 +396,6 @@ class MetaStore extends ChangeNotifier {
     _put('druckcodes', jsonEncode(_druckCodes));
   }
 
-  /// Sterne und Minuten eines gelösten Kapitels, sonst `null`.
-  ({int sterne, int minuten})? ermittlungFertig(String kapitel) => null;
-
   /// Was in der großen Geschichte neben den Kapiteln geschafft ist: `folge_3` gehört,
   /// `luecke_3` bemerkt, `post_ulk` zugestellt.
   bool geschichteGetan(String was) => _geschichte.contains(was);
@@ -392,6 +412,35 @@ class MetaStore extends ChangeNotifier {
     if (_tagesfaelle.containsKey(tag)) return;
     _tagesfaelle[tag] = (fall: fall, ergebnis: ergebnis);
     _put('tagesfaelle', jsonEncode({for (final e in _tagesfaelle.entries) e.key: [e.value.fall, e.value.ergebnis]}));
+    notifyListeners();
+  }
+
+  /// Merkt sich den Zwischenstand eines Kapitels, ohne zu melden; `null` vergisst ihn.
+  void merkeErmittlung(String kapitel, Map<String, Object?>? stand) => _put('ermittlung.$kapitel', stand == null ? '' : jsonEncode(stand));
+
+  /// Schließt ein Kapitel ab. Das beste Ergebnis bleibt, Merker und mitgenommene Fakten kommen dazu.
+  void schliesseErmittlung(String kapitel, {required int sterne, required int minuten, Set<String> merker = const {}, Iterable<String> mitgenommen = const []}) {
+    final alt = _ermittlungen[kapitel];
+    if (alt == null || sterne >= alt.sterne) _ermittlungen[kapitel] = (sterne: sterne, minuten: minuten);
+    _merker.addAll(merker);
+    _mitgenommen.addAll(mitgenommen);
+    merkeErmittlung(kapitel, null);
+    _speichereErmittlungen();
+  }
+
+  /// Setzt Merker über alle Akten.
+  void setzeMerker(Iterable<String> neue) {
+    if (_merker.containsAll(neue)) return;
+    _merker.addAll(neue);
+    _speichereErmittlungen();
+  }
+
+  void _speichereErmittlungen() {
+    _put('ermittlungen', jsonEncode({
+      'fertig': {for (final e in _ermittlungen.entries) e.key: [e.value.sterne, e.value.minuten]},
+      'merker': _merker.toList(),
+      'mitgenommen': _mitgenommen.toList(),
+    }));
     notifyListeners();
   }
 
@@ -703,6 +752,25 @@ class MetaStore extends ChangeNotifier {
     }
   }
 
+  /// Liest alles neu, nachdem ein anderer Spielstand in den Speicher kam
+  /// (`lib/geraet/spielstand.dart`).
+  void neuLesen() {
+    _xp = _streak = _bestStreak = 0;
+    _lastDay = _dailyDone = null;
+    _loadout = const Loadout();
+    _loadoutChosen = _kartenAngelegt = false;
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste]) {
+      m.clear();
+    }
+    _storySolved.clear();
+    _solvedScenarios.clear();
+    _achievements.clear();
+    _deck.clear();
+    _abende.clear();
+    _read();
+    notifyListeners();
+  }
+
   void _read() {
     _leseKarten();
     _leseGaeste();
@@ -712,6 +780,7 @@ class MetaStore extends ChangeNotifier {
     _leseEinladungen();
     _leseTagesfaelle();
     _leseGeschichte();
+    _leseErmittlungen();
     try {
       final n = _get('name');
       _name = (n == null || n.isEmpty) ? null : n;
@@ -852,6 +921,22 @@ class MetaStore extends ChangeNotifier {
       _druckCodes.addAll((jsonDecode(raw) as Map).cast<String, String>());
     } catch (e) {
       debugPrint('Meta: Druckmappen nicht lesbar ($e)');
+    }
+  }
+
+  void _leseErmittlungen() {
+    try {
+      final raw = _get('ermittlungen');
+      if (raw == null || raw.isEmpty) return;
+      final j = jsonDecode(raw) as Map;
+      for (final e in (j['fertig'] as Map).entries) {
+        final [sterne as int, minuten as int] = e.value as List;
+        _ermittlungen[e.key as String] = (sterne: sterne, minuten: minuten);
+      }
+      _merker.addAll((j['merker'] as List).cast<String>());
+      _mitgenommen.addAll((j['mitgenommen'] as List).cast<String>());
+    } catch (e) {
+      debugPrint('Meta: Ermittlungen nicht lesbar ($e)');
     }
   }
 

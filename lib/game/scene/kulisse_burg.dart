@@ -12,8 +12,9 @@ Color burgstein(ScenePalette pal) => mix(mix(pal.wand, const Color(0xFF8D8378), 
 
 /// Runder Mauerturm mit Zinnenkranz und Kegeldach. Er steht hinter der Karte
 /// und verdeckt dort nur Landschaft. [r] ist der Radius in Kacheln, [hoch] die
-/// Höhe bis zum Wehrgang.
-void maleRundturm(IsoPen pen, ScenePalette pal, Rng rng, {double r = 1.2, double hoch = 3.3, bool schnee = true}) {
+/// Höhe bis zum Wehrgang, [dach] die des Kegeldachs. In [helle] sammeln sich die
+/// Mitten der erleuchteten Scharten.
+void maleRundturm(IsoPen pen, ScenePalette pal, Rng rng, {double r = 1.2, double hoch = 3.3, bool schnee = true, double? dach, List<Offset>? helle}) {
   final c = pen.c;
   const u = 0.5, v = 0.5;
   final stein = burgstein(pal);
@@ -39,6 +40,7 @@ void maleRundturm(IsoPen pen, ScenePalette pal, Rng rng, {double r = 1.2, double
     c.drawRRect(loch.inflate(2), Paint()..color = shade(stein, 0.16));
     c.drawRRect(loch, Paint()..color = hell ? const Color(0xFFFFC46B) : const Color(0xFF14161D));
     if (hell) {
+      helle?.add(m);
       c.drawCircle(m, 20, Paint()..shader = Gradient.radial(m, 20, const [Color(0x55FFB65A), Color(0x00FFB65A)]));
       c.drawLine(m.translate(0, -9), m.translate(0, 10), Paint()..color = const Color(0x99403020)..strokeWidth = 1);
     }
@@ -70,7 +72,7 @@ void maleRundturm(IsoPen pen, ScenePalette pal, Rng rng, {double r = 1.2, double
     final w = (i + 0.5) / n * 2 * math.pi;
     if (math.sin(w) < 0) zinne(w);
   }
-  _kegeldach(c, pen, r * 0.98, hoch + 0.12, hoch + 0.3 + r * 1.35, schnee, rng);
+  _kegeldach(c, pen, r * 0.98, hoch + 0.12, hoch + 0.12 + (dach ?? 0.18 + r * 1.35), schnee, rng);
   for (var i = 0; i < n; i++) {
     final w = (i + 0.5) / n * 2 * math.pi;
     if (math.sin(w) >= 0) zinne(w);

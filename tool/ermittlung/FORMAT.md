@@ -201,3 +201,38 @@ Ziel sind 45 bis 60 Minuten: rund 4.500 Wörter, 15 bis 25 Stellen, drei bis vie
 
 ## Im Spiel
 Route `/ermittlung/<akte>/<nr>`. In `MetaStore`: `ermittlungFertig(kapitel)` gibt Sterne und Minuten oder `null`, `merker` die gesetzten `g_…`, `mitgenommen` die Kennungen der Fakten mit `bleibt`, `setzeMerker(...)` setzt weitere. `content/ermittlung/index.json` nennt die Reihenfolge aller Kapitel.
+
+### Handgriffe
+Ein Rätsel mit `art=handgriff` öffnet eine Szene aus `lib/handgriffe/`. Alle Felder der Szenen stehen in `docs/HANDGRIFFE.md`; hier nur die Schreibweise.
+```
+@raetsel r_brief art=handgriff gibt=f_brief
+# Der zerrissene Brief
+= The torn letter
+Lege die Schnipsel zusammen.
+= Put the scraps together.
+$ handgriff: "brief"
+$ teile: 8
++text
+Lieber Mr Julian,
+= Dear Mr Julian,
+Ich bekomme vierzig Pfund bis Freitag.
+= I am owed forty pounds by Friday.
++stelle frist gibt=f_frist
+# Eine Frist
+= A deadline
+Was man daran versteht.
+= …
+- vierzig Pfund bis Freitag
+= forty pounds by Friday
+```
+- Der Text des Blocks ist der Auftrag (auf dem Handy zwei Zeilen, also kurz). `$ feld: json` setzt jedes andere Feld der Szene.
+- Mehrzeilige Felder sind Teile: `+text`, `+kopf`, `+gruss`, `+ende`, `+frage`.
+- Listen: `+fund id was=… x=… y=… sicht=… noetig=nein gibt=f_x`, `+ding was=… lose=ja ueber=id`, `+zier …`, `+stelle id` (die Zeile mit `- ` muss wörtlich im deutschen und im englischen Text stehen), `+abdruck id x=… y=… person=butler`, `+karte butler`, `+platz id ort=…`. `# ` ist der Name, eine Zeile ohne Zeichen der Text.
+- `gibt=` an einem Fund, einer Stelle oder einem Abdruck gilt nur, wenn man genau das gefunden hat; `gibt=` am Rätsel gilt immer.
+- Tathergang: `$ figuren: ["butler","zofe"]`, `+aussagen` mit einer `- `-Zeile je Satz und je Uhrzeit ein `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, darin der Satz zum Augenblick und Einwände mit `! butler: …`. `-` heißt „nicht hier“, wer fehlt, darf überall stehen.
+
+## Tote, frühere Kapitel, Sprache
+- `tot=edmund` im Kopf: Die Figur liegt auf der Karte und spricht nicht mehr.
+- Fragt ein Kapitel nach `g_…` oder `nimmt`-Fakten, spielt der Prüfer es zweimal durch, einmal mit allem und einmal ganz ohne. Es muss beide Male zu Ende gehen.
+- `python3 tool/ermittlung/stil.py tool/ermittlung/<akte>/<nr>.txt` prüft die Vorleseregeln: kurze Sätze, keine Ziffern, kein Alkohol und kein Rauch, keine Gedankenstriche.
+- Fakten mit `bleibt` sind im ganzen Spiel einmalig: am besten mit dem Kürzel der Akte beginnen (`rm_`, `si_`, `ne_` …).

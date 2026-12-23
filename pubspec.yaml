@@ -72,7 +72,10 @@ flutter:
     - content/tagesfall/
     - content/geschichte/
     - content/ermittlung/
+    - content/ermittlung/geschichte/
     - content/ermittlung/orte/detektei/
+    - content/ermittlung/ravensmoor/
+    - content/ermittlung/schlosskeller/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/

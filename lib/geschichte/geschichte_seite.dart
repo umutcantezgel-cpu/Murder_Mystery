@@ -14,9 +14,6 @@ import 'zustellung.dart';
 
 typedef _Alles = ({Geschichte g, List<Radiofolge> radio, List<Zustellung> post});
 
-/// Wo ein Kapitel gespielt wird.
-String kapitelRoute(String id) => '/ermittlung/${id.substring(0, id.lastIndexOf('_'))}/${id.substring(id.lastIndexOf('_') + 1)}';
-
 /// Alles, was die Übersicht braucht, aus denselben Dateien wie die einzelnen Seiten.
 Future<_Alles> _laden() async => (g: await Geschichte.laden(), radio: await Radiofolge.laden(), post: await Zustellung.laden());
 
@@ -67,7 +64,7 @@ class _GeschichteSeiteState extends State<GeschichteSeite> {
                   MKnopf(
                     text: meta.ermittlungFertig(g.kapitel.first.id) == null ? l.geschichte_beginnen : l.geschichte_weiter,
                     icon: Icons.play_arrow_rounded,
-                    onPressed: () => context.go(kapitelRoute(weiter.id)),
+                    onPressed: () => context.go(Routes.ermittlungVon(weiter.id)),
                   ),
                 zurueck,
               ],
@@ -288,7 +285,7 @@ class _TeilBlatt extends StatelessWidget {
       titel: offen ? l.geschichte_kapitel(i + 1, k.titel) : l.geschichte_kapitel_zu(i + 1),
       unten: offen ? '${k.untertitel} ${l.geschichte_minuten(k.minuten)}' : l.geschichte_versiegelt,
       sterne: stand?.sterne,
-      onTap: offen ? () => context.go(kapitelRoute(k.id)) : null,
+      onTap: offen ? () => context.go(Routes.ermittlungVon(k.id)) : null,
     );
   }
 

@@ -49,6 +49,28 @@ abstract interface class SzenenErweiterung {
   bool get exakteFiguren;
 }
 
+/// Optional: Die Kamera zeigt statt des Detektivs das ganze Bild, etwa das
+/// Schloss bei der Ankunft. Der Detektiv bleibt klein im Vordergrund.
+abstract interface class SzenenWeitblick {
+  /// Mitte des Ausschnitts (Welt-Bildkoordinaten) und was hineinpassen soll;
+  /// `null`: Die Kamera folgt wie sonst dem Detektiv.
+  Rect? get weitblick;
+}
+
+/// Optional: eine Bühne, der man nur zusieht. Es gibt keine eigene Figur im
+/// Bild und keinen Rundflug am Anfang, der Ausschnitt steht sofort.
+abstract interface class SzenenBuehne implements SzenenWeitblick {}
+
+/// Optional: ein Gruppenfoto. Alle schauen in die Kamera, der Detektiv steht
+/// mit im Bild, und der Ausschnitt passt sich der Gruppe an.
+abstract interface class SzenenFoto {
+  /// So viel der Szene soll ins Bild passen (Pixel bei Zoom 1).
+  Size get ausschnitt;
+
+  /// Reißen gerade alle die Arme hoch? Sonst stehen sie da und lachen.
+  bool get jubel;
+}
+
 /// Optionale, vom Spielablauf geführte Figur. Klassische Sessions implementieren
 /// dies nicht und behalten ihre Vorhersage, Tastatur und Joystick-Steuerung.
 abstract interface class GefuehrteSzene {
@@ -93,6 +115,9 @@ abstract interface class SzenenWahl {
   /// gerade nichts zu wählen ist.
   Map<String, ZielArt> get wahl;
 
+  /// Kennung aus [wahl], die vorgeschlagen, aber noch nicht bestätigt ist.
+  String? get vorgemerkt;
+
   /// Ausgang der letzten Handlung, `null` ohne einen.
   SzenenAusgang? get ausgang;
 }
@@ -100,6 +125,53 @@ abstract interface class SzenenWahl {
 /// Ausgang einer Handlung am [ort] (Kachelkoordinaten): ein Fund oder, bei
 /// Pech, nur Spuk. [nummer] steigt mit jedem Ausgang.
 typedef SzenenAusgang = ({int nummer, Offset ort, bool person, bool gelungen});
+
+/// Haltung einer Figur in einer Vorführung.
+enum Koerperhaltung { steht, geduckt, liegt }
+
+/// Optional: Regie einer Vorführung (Rückblende im Finale). Die Kamera rückt
+/// nach [naehe] heran, Figuren ducken sich oder liegen, wer spricht, trägt
+/// eine Sprechblase, und Knall oder Schlag sind zu sehen. Nur Darstellung.
+abstract interface class SzenenRegie {
+  /// 0 Übersicht, 1 ganz nah.
+  double get naehe;
+
+  Koerperhaltung haltungVon(String npcId);
+
+  /// Figuren (Kennung im Renderer), die gerade etwas sagen.
+  Set<String> get sprechende;
+
+  /// Knall ([funken]) oder Schlag, der gerade zu sehen ist: Kachelkoordinaten
+  /// und Alter in Sekunden.
+  ({Offset ort, double alter, bool funken})? get wucht;
+}
+
+/// Bildzeichen einer Handlung in der Szene: ansprechen, untersuchen, sich
+/// umsehen oder die Ebene wechseln.
+enum Handlungsbild { sprechen, suchen, umsehen, treppe }
+
+/// Zeichen an einer freien Stelle der Szene. Mit [wichtig] ein goldener Anstecker
+/// mit Wegweiser am Bildrand; sonst ein kleines Zeichen ohne Schein.
+class Wegzeichen {
+  const Wegzeichen(this.id, this.x, this.y, this.bild, {this.wichtig = true});
+
+  final String id;
+  final double x, y;
+  final Handlungsbild bild;
+  final bool wichtig;
+}
+
+/// Optional: Die Szene führt den Detektiv selbst zu ihren Zielen (Streifzug).
+/// Der Renderer zeigt die Zeichen und die Wegspur und meldet das Antippen.
+abstract interface class SzenenWegzeichen {
+  List<Wegzeichen> get wegzeichen;
+
+  /// Das Zeichen [id] ist angetippt; `false`, wenn dabei nichts geschieht.
+  bool wegzeichenGewaehlt(String id);
+
+  /// Restlicher geführter Weg auf der gezeigten Ebene, leer ohne einen.
+  List<Offset> get laufWeg;
+}
 
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum
 /// Gehen, etwa ein Gast, dessen Weg der Gastgeber plant. Ohne sie plant der

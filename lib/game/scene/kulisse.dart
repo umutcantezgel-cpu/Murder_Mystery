@@ -13,6 +13,7 @@ import 'kulisse_hoehe.dart';
 import 'kulisse_kolonie.dart';
 import 'kulisse_meer.dart';
 import 'kulisse_moor.dart';
+import 'kulisse_schloss.dart';
 import 'kulisse_sendehoehe.dart';
 import 'kulisse_tal.dart';
 import 'lighting.dart';
@@ -42,7 +43,7 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender);
+  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender, this.schloss);
 
   final List<KulissenStueck> stuecke;
 
@@ -60,6 +61,9 @@ class Kulisse {
 
   /// Stadtlichter und Warnlichter am Mast (Kulisse `tannenhoehe`).
   final Sendehoehe? sender;
+
+  /// Das Schloss hinter dem Parkplatz (Kulisse `schloss`, nur vor dem Tor).
+  final Schloss? schloss;
 
   static Kulisse? baue(ScenarioDef s, ScenePalette pal, PropPainter props, {double aufloesung = 1.0}) {
     final art = s.theme.backdrop;
@@ -91,6 +95,7 @@ class Kulisse {
   }
 
   void dispose() {
+    schloss?.dispose();
     for (final s in stuecke) {
       s.bild?.dispose();
       s.ersatz?.dispose();
@@ -146,6 +151,14 @@ class _Plan {
 
   /// Hang, Sendemast und Stadt um das Fernsehhaus.
   late final Sendehoehe? sender = art == 'tannenhoehe' ? Sendehoehe(w, h, pal, deckkraft) : null;
+
+  /// Das Schloss hinter der Nordmauer des Parkplatzes. Die anderen Ebenen des
+  /// langen Abends liegen selbst im Schloss und brauchen es nicht.
+  late final Schloss? schloss = () {
+    if (art != 'schloss') return null;
+    final platz = map.rooms.where((r) => r.floor == 'asphalt').firstOrNull;
+    return platz == null ? null : Schloss(platz.x - 14.0, platz.y - 6.0, pal);
+  }();
 
   /// Strand und Meer um das Motel.
   late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
@@ -528,19 +541,20 @@ class _Plan {
       if (abstand[t]! <= 1) boden[t] = 'fels';
     }
     _flaeche('kies', -4, -r, -3, h + r);
+    if (schloss != null) _schlosszufahrt();
     // Vor einem Tor nach Süden führt die Zufahrt weiter.
     for (final p in map.props) {
       if (p.type == 'party_tor' && !karte(p.x, p.y + 2)) _flaeche('kies', p.x, p.y + 1, p.x, h + r);
     }
     for (final t in _ringGeordnet) {
-      if (abstand[t] == 1 && boden[t] != 'kies' && (t.x + t.y).isEven) setze('mauer', t.x, t.y, rng);
+      if (abstand[t] == 1 && boden[t] != 'kies' && (t.x + t.y).isEven && !(schloss?.verdeckt(t.x, t.y) ?? false)) setze('mauer', t.x, t.y, rng);
     }
     for (var y = -r + 2; y < h + r; y += 8) {
       setze('laterne', -5, y, rng);
     }
     for (final t in _ringGeordnet) {
       final d = abstand[t]!;
-      if (boden[t] != 'rasen') continue;
+      if (boden[t] != 'rasen' || (schloss?.verdeckt(t.x, t.y) ?? false)) continue;
       if (d >= 3 && rng.chance(d <= 4 ? 0.14 : 0.3)) {
         final tanne = rng.chance(0.4);
         final gross = 0.85 + rng.nextDouble() * 0.4 + (d >= 6 ? 0.2 : 0);
@@ -548,6 +562,20 @@ class _Plan {
       }
       if (d >= 2 && rng.chance(0.05)) setze('busch', t.x, t.y, rng, groesse: 0.8 + rng.nextDouble() * 0.3);
     }
+  }
+
+  /// Kies zwischen Einfahrtstor und Schlossbogen und vor dem Seitenflügel.
+  void _schlosszufahrt() {
+    final platz = map.rooms.firstWhere((r) => r.floor == 'asphalt');
+    for (var x = platz.x + 12; x < platz.x + platz.w + 2; x++) {
+      for (var y = platz.y - 8; y < platz.y - 1; y++) {
+        if (abstand.containsKey(Pt(x, y))) boden[Pt(x, y)] = 'kies';
+      }
+    }
+    lichter
+      ..add(GlowLight(platz.x + 17.0, platz.y - 6.4, 0.8, 3.4, const Color(0xFFFFC27A), 0.7))
+      ..add(GlowLight(platz.x - 1.6, platz.y - 3.6, 1.6, 4.4, const Color(0xFFFFC27A), 0.5))
+      ..add(GlowLight(platz.x + 9.0, platz.y - 7.0, 2.6, 4.6, const Color(0xFFFFC27A), 0.5));
   }
 
   /// Blick vom Turm: Wald, Straße und Häuser liegen tief unten.
@@ -791,6 +819,7 @@ class _Plan {
     }
     // Der Berg ragt über seine Bodenkacheln hinaus.
     if (alpen case final a?) eintragen(dingeJe, a.feld, null);
+    if (schloss case final s?) eintragen(dingeJe, s.feld, null);
     final maske = _maske();
     final stuecke = <KulissenStueck>[];
     final schluessel = {...kacheln.keys, ...dingeJe.keys}.toList()..sort((a, b) => a.$2 != b.$2 ? a.$2.compareTo(b.$2) : a.$1.compareTo(b.$1));
@@ -798,7 +827,7 @@ class _Plan {
       final rect = Rect.fromLTWH(k.$1 * zelle, k.$2 * zelle, zelle, zelle);
       final tiles = kacheln[k] ?? const <Pt>[];
       final ds = dingeJe[k] ?? const <_Ding>[];
-      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty && !(alpen?.feld.overlaps(rect) ?? false)) continue;
+      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty && !(alpen?.feld.overlaps(rect) ?? false) && !(schloss?.feld.overlaps(rect) ?? false)) continue;
       // In Weltkoordinaten aufnehmen, dann gerastert backen.
       final rec = PictureRecorder();
       final c = Canvas(rec);
@@ -835,7 +864,7 @@ class _Plan {
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
         if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
-    ], meer, moor, sender);
+    ], meer, moor, sender, schloss);
   }
 
   Picture _versetzt(Picture welt) {
@@ -896,6 +925,7 @@ class _Plan {
     c.restore();
     _ausblenden(c, tiles, maske);
     alpen?.male(c);
+    schloss?.male(c);
     if (zug case final z?) {
       final maler = ZugMaler(pal, schnee: schnee)..untenrum(c, z);
       for (final l in schlusslaternen) {

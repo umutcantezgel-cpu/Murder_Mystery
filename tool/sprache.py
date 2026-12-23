@@ -135,6 +135,8 @@ def pruefe():
     befunde = len(fremd)
     for p in sorted((WURZEL / 'content/sprachen').glob('*/*.json')):
         sprache, akte = p.parent.name, p.stem
+        if akte.startswith('ermittlung_'):
+            continue  # entsteht aus dem Drehbuch und wird dort geprüft (tool/ermittlung/bauen.py)
         quelle, da = texte(akte), tafel(sprache, akte)
         luecken = offen(sprache, akte)
         meldungen = [f'fehlt: {s}: {t[:60]}' for t, s in luecken] + [f'veraltet: {t[:60]}' for t in da if t not in quelle]

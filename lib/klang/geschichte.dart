@@ -9,7 +9,7 @@ enum Kapitelszene {
   /// Übersicht der Geschichte, Kapitelbild, Zwischenszene.
   titel,
 
-  /// Auf der Karte unterwegs, suchen, mit Leuten am Rande reden. Die beiden
+  /// Auf der Karte unterwegs, suchen, mit Leuten am Rande reden. Die drei
   /// Fassungen der Akte wechseln sich mit Pausen ab, damit eine Stunde lang ist
   /// und nicht dieselben zwei Minuten.
   erkunden,
@@ -53,7 +53,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {double druck = 0}) {
     Kapitelszene.titel => fest('geschichte', 0.85),
     Kapitelszene.erkunden => eigen == null
         ? const Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: 'atmo_buero', pausen: true)
-        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, pausen: true, wechsel: '${akte}_ruhig'),
+        : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
     Kapitelszene.verhoer => Klangbild(musik: 'verhoer', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, pausen: true),

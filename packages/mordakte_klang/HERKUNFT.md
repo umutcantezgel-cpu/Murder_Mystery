@@ -122,6 +122,11 @@ erloschenen Kamin, Das Haus schläft, „Barwagen, drei Uhr“, Stromausfall, Le
 Studio, Letzte Lampions, Glut. Sie nimmt Harmonien und Melodien aus dem Stück
 der Akte (`stuecke/ruhig.dart`).
 
+In den langen Kapiteln kommt ein drittes Stück dazu, `musik_<akte>_spur`, Musik
+zum Suchen und Umsehen und in der Plattenkiste die Zugabe der B-Seite: Auf
+Zehenspitzen, Wendeltreppe, Neun kalte Zimmer, Von Wagen zu Wagen, Eismaschine,
+Hinter den Kulissen, Heckenhöhe, „Quadrat C, Fund vier“ (`stuecke/spur.dart`).
+
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
 `werkstatt/film.py`; Stimme und Lizenz sind dieselben wie beim Erzähler.

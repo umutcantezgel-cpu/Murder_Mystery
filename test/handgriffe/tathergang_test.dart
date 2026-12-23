@@ -1,0 +1,102 @@
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/handgriffe/handgriff.dart';
+import 'package:mordakte/handgriffe/tathergang_spiel.dart';
+
+import '../party_widgets/klasse_hilfe.dart';
+import 'probe.dart';
+import 'szenen.dart';
+
+void main() {
+  test('Ein neuer Augenblick beginnt, wo der letzte aufhörte', () {
+    final s = TathergangSpiel(hallenSzene)..setze('butler', 'garderobe');
+    expect(s.figur, 'zofe', reason: 'die nächste Figur ist an der Reihe');
+    s.geheZu(1);
+    expect(s.moment.stellung, {'butler': 'garderobe'});
+    s
+      ..setze('butler', 'treppe')
+      ..geheZu(0);
+    expect(s.moment.stellung, {'butler': 'garderobe'});
+  });
+
+  test('Der erste Widerspruch zählt, Fehlendes kostet nichts', () {
+    final s = TathergangSpiel(hallenSzene)..setze('butler', 'garderobe');
+    expect(s.pruefe(0), (figur: 'witwe', art: Einwand.fehlt));
+    s.merke(0, einwand: Einwand.fehlt);
+    s
+      ..setze('witwe', 'kamin')
+      ..setze('zofe', 'uhr');
+    expect(s.pruefe(0), (figur: 'zofe', art: Einwand.nichtHier));
+    s
+      ..merke(0, einwand: Einwand.nichtHier)
+      ..setze('zofe', null);
+    expect(s.pruefe(0), (figur: 'witwe', art: Einwand.woanders));
+    s.setze('witwe', 'garderobe');
+    expect(s.pruefe(0), isNull);
+    expect(s.versuche, 1);
+  });
+
+  test('Mehrere richtige Plätze und Figuren, über die nichts bekannt ist', () {
+    final s = TathergangSpiel({
+      'figuren': ['a', 'b'],
+      'plaetze': [
+        {'id': 'x'},
+        {'id': 'y'},
+      ],
+      'momente': [
+        {
+          'zeit': '9:00',
+          'loesung': {
+            'a': ['x', 'y'],
+          },
+        },
+      ],
+    })..setze('a', 'y');
+    expect(s.pruefe(0), isNull);
+    s.merke(0);
+    expect(s.ergebnis.guete, 3);
+  });
+
+  test('Tipps stellen nacheinander alles richtig', () {
+    final s = TathergangSpiel(hallenSzene);
+    var n = 0;
+    while (s.tipp() != null) {
+      n++;
+    }
+    expect([for (var i = 0; i < 3; i++) s.pruefe(i)], [null, null, null]);
+    expect(n, lessThan(9));
+    s.merke(2);
+    expect(s.ergebnis.gefunden, {'halle_geklaert'});
+    expect(s.ergebnis.guete, 1);
+  });
+
+  testWidgets('Aufstellen, Widerspruch, Tipp und ablaufen lassen', (t) async {
+    HandgriffErgebnis? e;
+    await zeigeHandgriff(t, hallenSzene, daten: klassenDaten('ravensmoor'), onFertig: (x) => e = x);
+    // Der Raum lädt über mehrere Bilder.
+    await warte(t, 20);
+    // Pell in der Leiste greifen und irgendwo auf die Bühne ziehen: kein Platz, nichts passiert.
+    await t.drag(find.byKey(const ValueKey('tatfigur-butler')), const Offset(0, -60));
+    await warte(t, 2);
+    await t.sendKeyEvent(LogicalKeyboardKey.keyF);
+    await warte(t, 25);
+    expect(find.textContaining('fehlt noch'), findsOneWidget);
+    for (var i = 0; i < 8; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.keyT);
+      await warte(t, 1);
+    }
+    await t.tap(find.byKey(const Key('tathergang-los')));
+    await warte(t, 5);
+    expect(find.byKey(const Key('tathergang-los')), findsNothing, reason: 'während es läuft, ruht der Knopf');
+    for (var i = 0; i < 60 && find.text('So war es').evaluate().isEmpty; i++) {
+      await warte(t, 10);
+    }
+    expect(find.text('So war es'), findsOneWidget);
+    await warte(t, 5);
+    await t.tap(find.text('Weiter'));
+    await warte(t, 3);
+    expect(e?.geschafft, isTrue);
+    await t.pumpWidget(const SizedBox());
+  });
+}

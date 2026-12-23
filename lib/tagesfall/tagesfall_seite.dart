@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../app/router.dart';
+import '../klang/tagesfall_stimme.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/rechner_datei_web.dart' if (dart.library.io) '../party/rechner_datei.dart';
@@ -54,6 +55,12 @@ class _TagesfallSeiteState extends State<TagesfallSeite> {
 
   /// Wen der erste Verdacht zu Unrecht traf.
   int? _irrtum;
+
+  /// Jemand hört zu: Dann liest der Erzähler auch Hinweis und Auflösung.
+  bool _hoert = false;
+
+  /// Wer von den Befragten gerade spricht.
+  int? _spricht;
 
   void _anklagen(Kurzfall f) {
     final wer = _gewaehlt;
@@ -135,6 +142,11 @@ class _TagesfallSeiteState extends State<TagesfallSeite> {
               Text(f.ort, style: MPapierSchrift.maschine.copyWith(fontSize: 14, color: MRoh.tinteLeise)),
               const SizedBox(height: MMass.s16),
               Text(f.text, style: MPapierSchrift.text),
+              TagesfallStimme(
+                folge: TagesfallStimme.fall(f.id, titel: f.titel, text: f.text, frage: f.frage, leute: [for (final p in f.personen) (p.name, p.beschreibung, p.aussage)]),
+                onSchalten: (ja) => _hoert = ja,
+                onSpricht: (teil) => setState(() => _spricht = teil == null || teil == 0 ? null : teil - 1),
+              ),
             ],
           ),
         ),
@@ -172,6 +184,7 @@ class _TagesfallSeiteState extends State<TagesfallSeite> {
                     ),
                   ),
                 ),
+              if (_irrtum != null) TagesfallStimme(folge: TagesfallStimme.tipp(f.id, f.tipp), gleich: _hoert, knopf: false),
               const SizedBox(height: MMass.s16),
               MKnopf(
                 text: _gewaehlt == null ? l.tagesfall_waehlen : l.tagesfall_anklagen(f.personen[_gewaehlt!].name),
@@ -205,7 +218,7 @@ class _TagesfallSeiteState extends State<TagesfallSeite> {
             margin: const EdgeInsets.only(top: MMass.s8),
             padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
             decoration: BoxDecoration(
-              color: gewaehlt ? MRoh.stempelRot.withValues(alpha: 0.07) : MRoh.tinte.withValues(alpha: 0.03),
+              color: gewaehlt ? MRoh.stempelRot.withValues(alpha: 0.07) : MRoh.tinte.withValues(alpha: _spricht == i ? 0.11 : 0.03),
               border: Border.all(color: gewaehlt ? MRoh.stempelRot : MRoh.tinte.withValues(alpha: 0.2), width: gewaehlt ? 2 : 1),
             ),
             child: Row(
@@ -261,6 +274,7 @@ class _TagesfallSeiteState extends State<TagesfallSeite> {
           ),
           const SizedBox(height: MMass.s8),
           Text(f.erklaerung, style: MPapierSchrift.text),
+          TagesfallStimme(folge: TagesfallStimme.loesung(f.id, f.erklaerung), gleich: _hoert),
           const SizedBox(height: MMass.s12),
           if (serie > 1) Text(l.tagesfall_serie(serie), style: MPapierSchrift.hand.copyWith(fontSize: 21)),
           if (_tag == Tagesfall.heute) Text(l.tagesfall_morgen, style: MPapierSchrift.leise),

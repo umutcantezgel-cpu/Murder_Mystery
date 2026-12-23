@@ -307,8 +307,8 @@ void main() {
     expect(s.befragungen, isEmpty);
     await zeigen(t, bildschirm(s), 390, 1);
     expect(find.byType(SoloGespraecheBildschirm), findsOneWidget);
-    expect(find.text('Gespräch 1 von ${s.soloGespraeche.length}'), findsOneWidget);
-    for (final _ in s.soloGespraeche) {
+    expect(find.text('Gespräch 1 von ${s.soloPflicht.length}'), findsOneWidget);
+    for (final _ in s.soloPflicht) {
       await tippen(t, s.ui('ui.solo.gehoert'));
     }
     expect(find.text(s.ui('ui.runde.weiter')), findsOneWidget);
@@ -317,12 +317,55 @@ void main() {
     s.dispose();
   });
 
+  test('Allein: Vor der Ermittlung stehen nur die Aussagen zur Nacht, der Rest ist freiwillig', () {
+    for (final akte in ['gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel']) {
+      final d = akteDaten(akte);
+      final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
+        ..einrichten(rollen: 7, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
+      for (var runde = 1; runde <= 3; runde++) {
+        spieleBis(s, PartyPhase.gespraeche, runde: runde);
+        expect(s.soloPflicht.length, inInclusiveRange(4, 16), reason: '$akte, Runde $runde');
+        expect(s.soloAmRande.every((g) => g.preisgaben.isEmpty), isTrue, reason: '$akte, Runde $runde: ein Hinweis steht am Rand');
+        for (final g in s.soloPflicht) {
+          expect(s.kannWeiter, isFalse);
+          s.soloGespraechGelesen(g.id);
+        }
+        expect(s.kannWeiter, isTrue, reason: '$akte, Runde $runde');
+        s.weiter();
+      }
+      s.dispose();
+    }
+  });
+
+  testWidgets('Allein: Ein Gespräch am Rande klappt auf und steht danach im Notizbuch', (t) async {
+    final d = akteDaten('gewoelbe');
+    final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
+      ..einrichten(rollen: 7, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
+    spieleBis(s, PartyPhase.gespraeche);
+    for (final g in s.soloPflicht) {
+      s.soloGespraechGelesen(g.id);
+    }
+    for (final breite in [320.0, 1280.0]) {
+      final g = s.soloAmRande[breite < 600 ? 0 : 1];
+      await zeigen(t, bildschirm(s), breite, breite < 600 ? 2 : 1);
+      expect(find.byType(BotSprechblase), findsNothing);
+      expect(s.soloNotizen.any((n) => n.id == g.id), isFalse);
+      await tippen(t, g.thema);
+      expect(find.byType(BotSprechblase), findsOneWidget);
+      expect(find.text(g.text), findsOneWidget);
+      expect(s.soloNotizen.any((n) => n.id == g.id), isTrue);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    }
+    s.dispose();
+  });
+
   testWidgets('Altakte am PC: mehrere Gespräche liegen auf einmal auf dem Tisch, fortgesetzt wird beim ersten ungehörten', (t) async {
     final d = akteDaten('gewoelbe');
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
     spieleBis(s, PartyPhase.gespraeche);
-    final alle = s.soloGespraeche.length;
+    final alle = s.soloPflicht.length;
     await zeigen(t, bildschirm(s), 1280, 1);
     expect(find.text('Gespräche 1 bis 2 von $alle'), findsOneWidget);
     await tippen(t, s.ui('ui.solo.gehoert_mehrere'));

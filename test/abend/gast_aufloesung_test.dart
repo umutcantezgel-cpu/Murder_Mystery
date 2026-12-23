@@ -10,6 +10,7 @@ import 'package:mordakte/abend/online/gast_dienst.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/gen/app_localizations_de.dart';
 import 'package:mordakte/party/daten.dart';
+import 'package:mordakte/party/gruppenfoto.dart';
 import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 
 import '../party_widgets/hilfe.dart' show partyDaten;
@@ -87,6 +88,25 @@ void main() {
     final l = LDe();
     expect(find.text(l.online_aufloesung_code.toUpperCase()), findsOneWidget);
     expect(find.text('ABC-DEF'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Am Ende hängt das Gruppenfoto: Namen der Runde, sonst der Name der Figur', (tester) async {
+    final ansicht = {
+      ..._auflosung(),
+      'phase': 'ende',
+      'rollen': 6,
+      'spieler': [
+        {'id': 'gast', 'name': 'Kim', 'rolle': 'fatma', 'online': true, 'bereit': true},
+      ],
+    };
+    await zeigeAuflosung(tester, _Gast(ansicht, partyDaten));
+    final foto = find.byType(Gruppenfoto);
+    expect(foto, findsOneWidget);
+    expect(find.descendant(of: foto, matching: find.textContaining('Kim')), findsOneWidget);
+    expect(find.descendant(of: foto, matching: find.textContaining('Fatma')), findsNothing);
+    expect(find.descendant(of: foto, matching: find.textContaining('Ahmet')), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });

@@ -2,10 +2,10 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../iso_math.dart';
+import '../szenen_erweiterung.dart' show Handlungsbild;
 import 'palette.dart';
 
-/// Bildzeichen einer Handlung: ansprechen oder untersuchen.
-enum Handlungsbild { sprechen, suchen }
+export '../szenen_erweiterung.dart' show Handlungsbild;
 
 /// Zeichen der laufenden Wahl in der Szene: Anstecker über Personen und Orten,
 /// die Punktspur zum angetippten Ziel, die Beweistafel an durchsuchten Stellen
@@ -21,6 +21,7 @@ abstract final class WahlZeichen {
   static const _tinteUnten = Color(0xFF151019);
   static const _papier = Color(0xFFF6EFDD);
   static const _weiss = Color(0xFFFFFFFF);
+  static const _kuehl = Color(0xFFCFE6F2);
 
   /// Dauer des Auftritts nach einem Fund und nach Pech (Sekunden).
   static const fundDauer = 2.1, spukDauer = 2.6;
@@ -90,6 +91,22 @@ abstract final class WahlZeichen {
       c.drawPath(_stern(5.2 * k), Paint()..color = withAlpha(_weiss, 0.95 * k));
       c.restore();
     }
+    c.restore();
+  }
+
+  /// Kleines Zeichen an einer Stelle, die man freiwillig besuchen kann:
+  /// halb so laut wie ein Anstecker und ohne Schein.
+  static void merkzeichen(Canvas c, Offset spitze, Handlungsbild bild, double t, int same, {double massstab = 1, double auftritt = 1, double deckung = 1, bool ruhig = false}) {
+    if (auftritt <= 0 || deckung <= 0.02) return;
+    final heben = ruhig ? 0.0 : math.sin(t * 1.7 + same) * 1.1;
+    c.save();
+    c.translate(spitze.dx, spitze.dy + heben);
+    c.scale(massstab * _federn(auftritt));
+    c.translate(0, -16);
+    final hell = withAlpha(_kuehl, 0.95 * deckung);
+    c.drawCircle(Offset.zero, 7.6, Paint()..color = withAlpha(_tinteUnten, 0.78 * deckung));
+    c.drawCircle(Offset.zero, 7.6, Paint()..color = withAlpha(_kuehl, 0.7 * deckung)..style = PaintingStyle.stroke..strokeWidth = 1.1);
+    handlungsbild(c, Offset.zero, bild, hell, groesse: 0.78);
     c.restore();
   }
 
@@ -191,6 +208,27 @@ abstract final class WahlZeichen {
         c.drawCircle(const Offset(-1.2, -1.2), 3.7, Paint()..color = withAlpha(const Color(0xFF8FD6E6), 0.35));
         c.drawCircle(const Offset(-1.2, -1.2), 3.7, rand..strokeWidth = 1.7);
         c.drawArc(Rect.fromCircle(center: const Offset(-1.2, -1.2), radius: 1.9), 3.5, 1.2, false, rand..strokeWidth = 0.9);
+      case Handlungsbild.umsehen:
+        final auge = Path()
+          ..moveTo(-6, 0)
+          ..quadraticBezierTo(0, -7.6, 6, 0)
+          ..quadraticBezierTo(0, 7.6, -6, 0)
+          ..close();
+        c.drawPath(auge, Paint()..color = farbe);
+        c.drawCircle(Offset.zero, 2.5, Paint()..color = _tinteUnten);
+        c.drawCircle(const Offset(-0.8, -0.8), 0.8, Paint()..color = farbe);
+      case Handlungsbild.treppe:
+        final stufen = Path()
+          ..moveTo(-5.4, 4.6)
+          ..lineTo(-5.4, 2)
+          ..lineTo(-1.9, 2)
+          ..lineTo(-1.9, -1)
+          ..lineTo(1.6, -1)
+          ..lineTo(1.6, -4)
+          ..lineTo(5.4, -4)
+          ..lineTo(5.4, 4.6)
+          ..close();
+        c.drawPath(stufen, Paint()..color = farbe..strokeJoin = StrokeJoin.round);
     }
     c.restore();
   }
@@ -234,10 +272,10 @@ abstract final class WahlZeichen {
     final aus = <Offset>[];
     var rest = _schritt * 1.4;
     var b = weg.isEmpty ? von : weg.last;
-    for (var i = weg.length - 2; i >= -1 && aus.length < 48; i--) {
+    for (var i = weg.length - 2; i >= -1 && aus.length < 400; i--) {
       final a = i < 0 ? von : weg[i];
       final lang = (a - b).distance;
-      while (rest < lang && aus.length < 48) {
+      while (rest < lang && aus.length < 400) {
         aus.add(Offset.lerp(b, a, rest / lang)!);
         rest += _schritt;
       }
@@ -247,14 +285,21 @@ abstract final class WahlZeichen {
     return aus;
   }
 
+  /// Erster sichtbarer Punkt der Spur: Auf langen Wegen zeigt sie nur das
+  /// Stück vor dem Detektiv.
+  static int spurAb(List<Offset> punkte) => math.max(0, punkte.length - 40);
+
   /// Punktspur auf dem Boden; eine helle Welle läuft zum Ziel.
   static void spur(Canvas c, Offset von, List<Offset> punkte, Color farbe, double t, {bool ruhig = false}) {
     final hell = mix(farbe, _weiss, 0.8);
     c.save();
     Iso.applyGround(c);
-    for (var i = 0; i < punkte.length; i++) {
+    final ab = spurAb(punkte);
+    for (var i = ab; i < punkte.length; i++) {
       final p = punkte[i];
-      final nah = (((p - von).distance - 0.3) / 0.5).clamp(0.0, 1.0);
+      // Unter den Füßen verschwindet die Spur, weit voraus läuft sie aus.
+      final fern = ab == 0 ? 1.0 : ((i - ab + 1) / 10).clamp(0.0, 1.0);
+      final nah = (((p - von).distance - 0.3) / 0.5).clamp(0.0, 1.0) * fern;
       if (nah <= 0) continue;
       final welle = ruhig ? 0.5 : math.pow(0.5 + 0.5 * math.sin(t * 7 + i * 0.75), 3).toDouble();
       final r = 0.062 + 0.026 * welle;

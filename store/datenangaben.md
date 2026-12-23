@@ -1,6 +1,6 @@
 # Datenangaben für die Stores
 
-Antworten für die Formulare der Stores, abgeleitet aus dem Code (Stand 22. Dezember 2026). Ändert
+Antworten für die Formulare der Stores, abgeleitet aus dem Code (Stand 23. Dezember 2026). Ändert
 sich der Code, ändern sich diese Antworten mit.
 
 ## Google Play · Datensicherheit
@@ -14,7 +14,10 @@ sich der Code, ändern sich diese Antworten mit.
 - **Kann man das Löschen der Daten beantragen?** Entfällt (keine Daten beim Entwickler).
 - **Werbe-ID:** wird nicht verwendet.
 - **Zielgruppe und Altersfreigabe:** siehe `store/altersfreigabe.md`.
-- **Datensicherung:** Spielstände sind von der Cloud-Sicherung ausgenommen (`res/xml/daten_uebertragen.xml`).
+- **Datensicherung:** Spielstände kommen nur in die eigene Google-Sicherung der Person und nur, wenn das Gerät sie
+  selbst verschlüsselt (`res/xml/daten_uebertragen.xml`). Der Entwickler hat darauf keinen Zugriff.
+- **Spielstand übertragen:** Der Spielstand läuft Ende-zu-Ende verschlüsselt über denselben Weiterleitungsdienst und
+  wird dort nicht gespeichert.
 
 ## Apple App Store · App-Datenschutz
 - **Datenerfassung:** „Keine Daten erfasst“ (Data Not Collected).
@@ -30,6 +33,6 @@ sich der Code, ändern sich diese Antworten mit.
   operating system“. Apple fragt dann, ob die App in Frankreich erscheint; dort kann eine Erklärung nötig sein.
 
 ## Berechtigungen
-- Android: Internet (Online-Abend) und Vibration (Rückmeldung beim Tippen). Keine Kamera, kein
+- Android: Internet (Online-Abend, Spielstand übertragen, Stimmen zum Nachladen) und Vibration (Rückmeldung beim Tippen). Keine Kamera, kein
   Mikrofon, kein Standort, keine Kontakte.
 - iOS: nur beim Sichern einer geteilten Karte in „Fotos“ fragt iOS nach (`NSPhotoLibraryAddUsageDescription`, nur Hinzufügen, kein Lesen der Mediathek); sonst keine Berechtigungsabfragen.

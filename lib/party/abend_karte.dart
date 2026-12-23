@@ -569,6 +569,23 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
   @override
   final String detektivName;
 
+  /// Was vom geführten Weg auf der gezeigten Ebene noch vor dem Detektiv liegt.
+  List<Offset> get restWeg {
+    final l = _lauf;
+    if (l == null || l.abschnitt >= l.abschnitte.length) return const [];
+    final a = l.abschnitte[l.abschnitt];
+    return a.ebene == _ebene && l.punkt < a.punkte.length ? a.punkte.sublist(l.punkt) : const [];
+  }
+
+  /// Übergang, durch den der Weg von hier zum Punkt [ziel] auf [ebene] zuerst
+  /// führt; `null` auf derselben Ebene oder ohne offenen Weg.
+  PortalSeite? uebergangNach(String ebene, (double, double) ziel) {
+    if (ebene == _ebene) return null;
+    final id = planeWeg(ebene, ziel)?.first.portal;
+    final p = welt.portale.where((p) => p.id == id).firstOrNull;
+    return p == null ? null : (p.a.ebene == _ebene ? p.a : p.b);
+  }
+
   @override
   final String? detektivGeschlecht;
 

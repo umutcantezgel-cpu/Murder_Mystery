@@ -3493,6 +3493,318 @@ abstract class L {
   /// **'Lizenzen'**
   String get recht_lizenzen;
 
+  /// Beitreten im Browser am Handy: Knopf, der denselben Raum in der installierten App öffnet
+  ///
+  /// In de, this message translates to:
+  /// **'In der App öffnen'**
+  String get app_oeffnen;
+
+  /// Beitreten im Browser am Handy: Frage über dem Knopf „In der App öffnen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mordakte ist schon auf diesem Gerät?'**
+  String get app_oeffnen_frage;
+
+  /// Menü am App-Symbol: einem Online-Abend beitreten, höchstens 12 Zeichen
+  ///
+  /// In de, this message translates to:
+  /// **'Mitspielen'**
+  String get sprung_mitspielen;
+
+  /// Menü am App-Symbol: Zeile unter „Mitspielen“
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Raumcode beitreten'**
+  String get sprung_mitspielen_dazu;
+
+  /// Seite im Profil: Spielstand auf ein anderes Gerät bringen; auch der Knopf dorthin
+  ///
+  /// In de, this message translates to:
+  /// **'Spielstand übertragen'**
+  String get umzug_titel;
+
+  /// No description provided for @umzug_senden_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Von diesem Gerät mitnehmen'**
+  String get umzug_senden_titel;
+
+  /// No description provided for @umzug_senden_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.'**
+  String get umzug_senden_hinweis;
+
+  /// No description provided for @umzug_senden_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Code zeigen'**
+  String get umzug_senden_knopf;
+
+  /// No description provided for @umzug_holen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dieses Gerät holen'**
+  String get umzug_holen_titel;
+
+  /// No description provided for @umzug_holen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Gerät zeigt einen Code. Tippe ihn hier ein.'**
+  String get umzug_holen_hinweis;
+
+  /// No description provided for @umzug_holen_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Code eingeben'**
+  String get umzug_holen_knopf;
+
+  /// No description provided for @umzug_vorher_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorheriger Spielstand'**
+  String get umzug_vorher_titel;
+
+  /// No description provided for @umzug_vorher_knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückholen'**
+  String get umzug_vorher_knopf;
+
+  /// Kurzfassung eines Spielstands
+  ///
+  /// In de, this message translates to:
+  /// **'{name}, {rang}, {abende, plural, =0{noch kein Abend} =1{1 Abend} other{{abende} Abende}}'**
+  String umzug_info(String name, String rang, int abende);
+
+  /// No description provided for @umzug_ohne_name.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Namen'**
+  String get umzug_ohne_name;
+
+  /// No description provided for @umzug_verbinde.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbindung wird aufgebaut'**
+  String get umzug_verbinde;
+
+  /// No description provided for @umzug_code_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.'**
+  String get umzug_code_zeigen;
+
+  /// No description provided for @umzug_code_wartet.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Seite wartet, bis sich das andere Gerät meldet.'**
+  String get umzug_code_wartet;
+
+  /// No description provided for @umzug_zahl_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeigt das andere Gerät dieselbe Zahl?'**
+  String get umzug_zahl_frage;
+
+  /// No description provided for @umzug_zahl_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.'**
+  String get umzug_zahl_hinweis;
+
+  /// No description provided for @umzug_zahl_stimmt.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja, senden'**
+  String get umzug_zahl_stimmt;
+
+  /// No description provided for @umzug_zahl_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Andere Zahl'**
+  String get umzug_zahl_falsch;
+
+  /// No description provided for @umzug_sendet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand wird gesendet'**
+  String get umzug_sendet;
+
+  /// No description provided for @umzug_gesendet_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Angekommen'**
+  String get umzug_gesendet_titel;
+
+  /// No description provided for @umzug_gesendet.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.'**
+  String get umzug_gesendet;
+
+  /// No description provided for @umzug_code_eingeben.
+  ///
+  /// In de, this message translates to:
+  /// **'Welchen Code zeigt das andere Gerät?'**
+  String get umzug_code_eingeben;
+
+  /// No description provided for @umzug_code_los.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get umzug_code_los;
+
+  /// No description provided for @umzug_zahl_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.'**
+  String get umzug_zahl_zeigen;
+
+  /// No description provided for @umzug_holt.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Spielstand kommt an'**
+  String get umzug_holt;
+
+  /// No description provided for @umzug_angekommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Spielstand ist da'**
+  String get umzug_angekommen;
+
+  /// Warnung vor dem Übernehmen; stand ist umzug_info
+  ///
+  /// In de, this message translates to:
+  /// **'Er ersetzt den Spielstand auf diesem Gerät: {stand}. Du kannst ihn auf dieser Seite wieder zurückholen.'**
+  String umzug_ersetzt(String stand);
+
+  /// No description provided for @umzug_uebernehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Übernehmen'**
+  String get umzug_uebernehmen;
+
+  /// No description provided for @umzug_uebernommen_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Übernommen'**
+  String get umzug_uebernommen_titel;
+
+  /// No description provided for @umzug_uebernommen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.'**
+  String get umzug_uebernommen;
+
+  /// No description provided for @umzug_fertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get umzug_fertig;
+
+  /// No description provided for @umzug_kein_netz.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung. Prüfe das Internet und versuche es noch einmal.'**
+  String get umzug_kein_netz;
+
+  /// No description provided for @umzug_niemand.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.'**
+  String get umzug_niemand;
+
+  /// No description provided for @umzug_code_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Code gibt es nicht. Er hat sechs Zeichen.'**
+  String get umzug_code_falsch;
+
+  /// No description provided for @umzug_abgebrochen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.'**
+  String get umzug_abgebrochen;
+
+  /// No description provided for @umzug_unlesbar.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.'**
+  String get umzug_unlesbar;
+
+  /// Karte im Profil auf Handys: Stimmen, die erst beim Spielen geladen werden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen der Geschichte'**
+  String get stimmen_titel;
+
+  /// No description provided for @stimmen_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.'**
+  String get stimmen_hinweis;
+
+  /// Schalter in der Karte „Stimmen der Geschichte“
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen von selbst laden'**
+  String get stimmen_von_selbst;
+
+  /// Wie viel von den Stimmen auf dem Gerät liegt
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {gesamt} MB geladen'**
+  String stimmen_stand(double da, double gesamt);
+
+  /// Zeile beim Öffnen eines Kapitels, solange seine Stimmen laden
+  ///
+  /// In de, this message translates to:
+  /// **'Stimmen werden geladen: {da} von {gesamt} MB'**
+  String stimmen_laeuft(double da, double gesamt);
+
+  /// No description provided for @stimmen_fehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.'**
+  String get stimmen_fehlen;
+
+  /// No description provided for @stimmen_kein_netz.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade kein Netz. Die App versucht es gleich wieder.'**
+  String get stimmen_kein_netz;
+
+  /// No description provided for @stimmen_kein_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf dem Gerät ist kein Platz mehr für die Stimmen.'**
+  String get stimmen_kein_platz;
+
+  /// No description provided for @stimmen_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Laden'**
+  String get stimmen_laden;
+
+  /// No description provided for @stimmen_alle_laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle laden'**
+  String get stimmen_alle_laden;
+
+  /// No description provided for @stimmen_anhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get stimmen_anhalten;
+
+  /// No description provided for @stimmen_loeschen.
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Gerät löschen'**
+  String get stimmen_loeschen;
+
   /// No description provided for @detektei_beitreten_hinweis.
   ///
   /// In de, this message translates to:
@@ -10207,6 +10519,360 @@ abstract class L {
   /// **'{tage, plural, one{1 Tag} other{{tage} Tage}} in Folge gelöst'**
   String tagesfall_serie(int tage);
 
+  /// No description provided for @solo_genug_gehoert.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.'**
+  String get solo_genug_gehoert;
+
+  /// No description provided for @solo_am_rande.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rande gehört'**
+  String get solo_am_rande;
+
+  /// No description provided for @solo_am_rande_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, one{Ein Gespräch, in dem niemand etwas zur Nacht sagt.} other{{anzahl} Gespräche, in denen niemand etwas zur Nacht sagt.}} Hör hinein, wenn du die Leute besser kennenlernen möchtest.'**
+  String solo_am_rande_hinweis(int anzahl);
+
+  /// No description provided for @solo_am_rande_wer.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} mit {partner}'**
+  String solo_am_rande_wer(String name, String partner);
+
+  /// No description provided for @karte_hinweis_auf.
+  ///
+  /// In de, this message translates to:
+  /// **'Anleitung einblenden'**
+  String get karte_hinweis_auf;
+
+  /// No description provided for @karte_hinweis_zu.
+  ///
+  /// In de, this message translates to:
+  /// **'Anleitung ausblenden'**
+  String get karte_hinweis_zu;
+
+  /// No description provided for @solo_notiert.
+  ///
+  /// In de, this message translates to:
+  /// **'Fürs Notizbuch'**
+  String get solo_notiert;
+
+  /// No description provided for @ermittlung_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get ermittlung_weiter;
+
+  /// No description provided for @ermittlung_schliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get ermittlung_schliessen;
+
+  /// No description provided for @ermittlung_neu_notiert.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Notizbuch'**
+  String get ermittlung_neu_notiert;
+
+  /// No description provided for @ermittlung_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas zeigen'**
+  String get ermittlung_zeigen;
+
+  /// No description provided for @ermittlung_sprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ansprechen'**
+  String get ermittlung_sprechen;
+
+  /// No description provided for @ermittlung_verhoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Rede stellen'**
+  String get ermittlung_verhoer;
+
+  /// No description provided for @ermittlung_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {runde} von {gesamt}'**
+  String ermittlung_runde(int runde, int gesamt);
+
+  /// No description provided for @ermittlung_geduld.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduld: {rest} von {gesamt}'**
+  String ermittlung_geduld(int rest, int gesamt);
+
+  /// No description provided for @ermittlung_verhoer_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.'**
+  String get ermittlung_verhoer_anleitung;
+
+  /// No description provided for @ermittlung_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Hilfe'**
+  String get ermittlung_hilfe;
+
+  /// No description provided for @ermittlung_mehr_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Hilfe'**
+  String get ermittlung_mehr_hilfe;
+
+  /// No description provided for @ermittlung_nachhaken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachhaken'**
+  String get ermittlung_nachhaken;
+
+  /// No description provided for @ermittlung_widersprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Widersprechen'**
+  String get ermittlung_widersprechen;
+
+  /// No description provided for @ermittlung_passt_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Daraus ergibt sich nichts. Etwas anderes gehört zusammen.'**
+  String get ermittlung_passt_nicht;
+
+  /// No description provided for @ermittlung_notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizbuch'**
+  String get ermittlung_notizbuch;
+
+  /// No description provided for @ermittlung_verbinden_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Notizen ergeben zusammen etwas Neues?'**
+  String get ermittlung_verbinden_anleitung;
+
+  /// No description provided for @ermittlung_womit.
+  ///
+  /// In de, this message translates to:
+  /// **'Was legst du vor?'**
+  String get ermittlung_womit;
+
+  /// No description provided for @ermittlung_alles.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles'**
+  String get ermittlung_alles;
+
+  /// No description provided for @ermittlung_dinge.
+  ///
+  /// In de, this message translates to:
+  /// **'Funde'**
+  String get ermittlung_dinge;
+
+  /// No description provided for @ermittlung_aussagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get ermittlung_aussagen;
+
+  /// No description provided for @ermittlung_schriften.
+  ///
+  /// In de, this message translates to:
+  /// **'Schriftstücke'**
+  String get ermittlung_schriften;
+
+  /// No description provided for @ermittlung_gedanken.
+  ///
+  /// In de, this message translates to:
+  /// **'Gedanken'**
+  String get ermittlung_gedanken;
+
+  /// No description provided for @ermittlung_notizbuch_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer. Sieh dich um und sprich mit den Leuten.'**
+  String get ermittlung_notizbuch_leer;
+
+  /// No description provided for @ermittlung_verbinden.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get ermittlung_verbinden;
+
+  /// No description provided for @ermittlung_abbrechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get ermittlung_abbrechen;
+
+  /// No description provided for @ermittlung_passt_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört zusammen'**
+  String get ermittlung_passt_zusammen;
+
+  /// No description provided for @ermittlung_anstreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Stelle'**
+  String get ermittlung_anstreichen;
+
+  /// No description provided for @ermittlung_nicht_die_stelle.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nicht die Stelle. Lies noch einmal genau.'**
+  String get ermittlung_nicht_die_stelle;
+
+  /// No description provided for @ermittlung_ziele.
+  ///
+  /// In de, this message translates to:
+  /// **'Was gerade zu tun ist'**
+  String get ermittlung_ziele;
+
+  /// No description provided for @ermittlung_offene_schluesse.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.} other{In deinem Notizbuch gibt es {n} Verbindungen, die du noch nicht gezogen hast.}}'**
+  String ermittlung_offene_schluesse(int n);
+
+  /// No description provided for @ermittlung_am_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rand gefunden: {da} von {alle}'**
+  String ermittlung_am_rand(int da, int alle);
+
+  /// No description provided for @ermittlung_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin?'**
+  String get ermittlung_wohin;
+
+  /// No description provided for @ermittlung_entscheidung.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Entscheidung'**
+  String get ermittlung_entscheidung;
+
+  /// No description provided for @ermittlung_bericht_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Lücke an und wähle, was hineingehört.'**
+  String get ermittlung_bericht_anleitung;
+
+  /// No description provided for @ermittlung_einreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bericht abschließen'**
+  String get ermittlung_einreichen;
+
+  /// No description provided for @ermittlung_bericht_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}'**
+  String ermittlung_bericht_falsch(int n);
+
+  /// No description provided for @ermittlung_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“ ist geschafft'**
+  String ermittlung_geschafft(String titel);
+
+  /// No description provided for @ermittlung_sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von drei Sternen'**
+  String ermittlung_sterne(int n);
+
+  /// No description provided for @ermittlung_dauer.
+  ///
+  /// In de, this message translates to:
+  /// **'Gespielt: {minuten} Minuten'**
+  String ermittlung_dauer(int minuten);
+
+  /// No description provided for @ermittlung_zur_uebersicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Akte'**
+  String get ermittlung_zur_uebersicht;
+
+  /// No description provided for @ermittlung_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Kapitel'**
+  String get ermittlung_naechstes;
+
+  /// No description provided for @ermittlung_noch_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'So geht es noch nicht auf.'**
+  String get ermittlung_noch_nicht;
+
+  /// No description provided for @ermittlung_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfen'**
+  String get ermittlung_pruefen;
+
+  /// No description provided for @ermittlung_reihe_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Zeile an, dann die Stelle, an die sie gehört.'**
+  String get ermittlung_reihe_anleitung;
+
+  /// No description provided for @ermittlung_zuordnen_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Zeile an und wähle darunter das passende Kärtchen.'**
+  String get ermittlung_zuordnen_anleitung;
+
+  /// No description provided for @ermittlung_zurueckdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückdrehen'**
+  String get ermittlung_zurueckdrehen;
+
+  /// No description provided for @ermittlung_weiterdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterdrehen'**
+  String get ermittlung_weiterdrehen;
+
+  /// No description provided for @ermittlung_fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Kapitel lässt sich gerade nicht öffnen.'**
+  String get ermittlung_fehler;
+
+  /// No description provided for @ermittlung_vorlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Was zeigst du {name}?'**
+  String ermittlung_vorlegen(String name);
+
+  /// No description provided for @ermittlung_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get ermittlung_du;
+
+  /// No description provided for @ermittlung_bericht_schreiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Bericht schreiben'**
+  String get ermittlung_bericht_schreiben;
+
+  /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
+  String detektei_akte_stand(int abende, int punkte);
+
   /// Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter
   ///
   /// In de, this message translates to:
@@ -10231,11 +10897,287 @@ abstract class L {
   /// **'Womit?'**
   String get titel_womit;
 
-  /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
+  /// Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt
   ///
   /// In de, this message translates to:
-  /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
-  String detektei_akte_stand(int abende, int punkte);
+  /// **'Hand'**
+  String get handgriff_hand;
+
+  /// Nahaufnahme: Werkzeug
+  ///
+  /// In de, this message translates to:
+  /// **'Lupe'**
+  String get handgriff_lupe;
+
+  /// Nahaufnahme: Werkzeug, eine Taschenlampe
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe'**
+  String get handgriff_lampe;
+
+  /// Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht
+  ///
+  /// In de, this message translates to:
+  /// **'UV-Licht'**
+  String get handgriff_uv;
+
+  /// Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt
+  ///
+  /// In de, this message translates to:
+  /// **'Pinsel'**
+  String get handgriff_pinsel;
+
+  /// Handgriff: Knopf für eine kleine Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp'**
+  String get handgriff_tipp;
+
+  /// Handgriff: Szene verlassen, ohne sie zu lösen
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get handgriff_zurueck;
+
+  /// Handgriff: gefundene Spur einpacken
+  ///
+  /// In de, this message translates to:
+  /// **'Sichern'**
+  String get handgriff_sichern;
+
+  /// Handgriff: Szene ist geschafft
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get handgriff_weiter;
+
+  /// Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get handgriff_genug;
+
+  /// Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Alles gesichert'**
+  String get handgriff_alles;
+
+  /// Handgriff: Überschrift am Ende
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft'**
+  String get handgriff_geschafft;
+
+  /// Tipp der Nahaufnahme: Die Spur liegt offen da
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh hier genauer hin.'**
+  String get handgriff_tipp_offen;
+
+  /// Tipp der Nahaufnahme: Etwas verdeckt die Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Hier liegt etwas darunter.'**
+  String get handgriff_tipp_unter;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist winzig. Nimm die Lupe.'**
+  String get handgriff_tipp_lupe;
+
+  /// Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Lampe schräg daneben.'**
+  String get handgriff_tipp_lampe;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.'**
+  String get handgriff_tipp_uv;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch hier vorsichtig frei.'**
+  String get handgriff_tipp_pinsel;
+
+  /// Hilfe beim zerrissenen Brief, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Stücke zusammen. Antippen dreht sie.'**
+  String get handgriff_brief_hilfe;
+
+  /// Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Stelle verrät etwas? Tippe sie an.'**
+  String get handgriff_brief_lesen;
+
+  /// Antwort auf eine falsche Stelle im Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Daran ist nichts Auffälliges.'**
+  String get handgriff_brief_nichts;
+
+  /// Tipp beim zerrissenen Brief: ein Stück wird angelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört hierher.'**
+  String get handgriff_tipp_lege;
+
+  /// Tipp beim Lesen des Briefs
+  ///
+  /// In de, this message translates to:
+  /// **'Lies diese Stelle noch einmal.'**
+  String get handgriff_tipp_lies;
+
+  /// Hilfe beim Fingerabdruck, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.'**
+  String get handgriff_abdruck_hilfe;
+
+  /// Antippen eines unbrauchbaren Fingerabdrucks
+  ///
+  /// In de, this message translates to:
+  /// **'Verwischt. Damit lässt sich nichts anfangen.'**
+  String get handgriff_abdruck_verwischt;
+
+  /// Auftrag beim Vergleich mit der Kartei
+  ///
+  /// In de, this message translates to:
+  /// **'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.'**
+  String get handgriff_abdruck_vergleichen;
+
+  /// Falsche Karte gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Rillen laufen anders. Das ist ein anderer Finger.'**
+  String get handgriff_abdruck_falsch;
+
+  /// Zu früh gesagt, dass keine Karte passt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh genauer hin. Eine Karte passt.'**
+  String get handgriff_abdruck_doch;
+
+  /// Knopf: diese Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Passt'**
+  String get handgriff_abdruck_passt;
+
+  /// Knopf: keine Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Keine passt'**
+  String get handgriff_abdruck_keiner;
+
+  /// Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht in der Kartei'**
+  String get handgriff_abdruck_fremd;
+
+  /// Beschriftung der Karte mit dem gefundenen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Tatort'**
+  String get handgriff_abdruck_tatort;
+
+  /// Knopf: vorige Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorige'**
+  String get handgriff_vorige;
+
+  /// Knopf: nächste Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste'**
+  String get handgriff_naechste;
+
+  /// Tipp beim Fingerabdruck: hier ist einer
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube hier.'**
+  String get handgriff_tipp_staub;
+
+  /// Tipp beim Fingerabdruck: diesen abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser ist klar genug. Tippe ihn an.'**
+  String get handgriff_tipp_abziehen;
+
+  /// Tipp beim Vergleich: eine falsche Karte wird durchgestrichen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte scheidet aus.'**
+  String get handgriff_tipp_karte;
+
+  /// Hilfe beim Tathergang, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.'**
+  String get handgriff_tat_hilfe;
+
+  /// Knopf und Überschrift: was die Zeugen gesagt haben
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get handgriff_tat_aussagen;
+
+  /// Knopf: den Tathergang ablaufen lassen
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get handgriff_tat_los;
+
+  /// Einwand beim Abspielen, die Figur steht falsch
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war woanders.'**
+  String handgriff_tat_woanders(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur ist nicht aufgestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} fehlt noch.'**
+  String handgriff_tat_fehlt(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur gehört nicht in den Raum
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war gar nicht hier.'**
+  String handgriff_tat_nichthier(String zeit, String name);
+
+  /// Überschrift, wenn der Tathergang stimmt
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get handgriff_tat_stimmt;
+
+  /// Tipp beim Tathergang: eine Figur wird richtig hingestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gehört um diese Zeit hierher.'**
+  String handgriff_tipp_figur(String name);
+
+  /// Tipp beim Tathergang: eine Figur wird weggenommen
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war um diese Zeit nicht hier.'**
+  String handgriff_tipp_weg(String name);
+
+  /// Handgriff: so viele Spuren sind gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m}'**
+  String handgriff_stand(int n, int m);
 
   /// Große Geschichte: Knopf vor dem ersten Kapitel
   ///

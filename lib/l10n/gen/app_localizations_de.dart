@@ -1982,6 +1982,220 @@ class LDe extends L {
   String get recht_lizenzen => 'Lizenzen';
 
   @override
+  String get app_oeffnen => 'In der App öffnen';
+
+  @override
+  String get app_oeffnen_frage => 'Mordakte ist schon auf diesem Gerät?';
+
+  @override
+  String get sprung_mitspielen => 'Mitspielen';
+
+  @override
+  String get sprung_mitspielen_dazu => 'Mit Raumcode beitreten';
+
+  @override
+  String get umzug_titel => 'Spielstand übertragen';
+
+  @override
+  String get umzug_senden_titel => 'Von diesem Gerät mitnehmen';
+
+  @override
+  String get umzug_senden_hinweis =>
+      'Profil, Karten, Akten und ein laufender Abend ziehen auf ein anderes Handy, Tablet oder einen PC um. Hier bleibt alles, wie es ist.';
+
+  @override
+  String get umzug_senden_knopf => 'Code zeigen';
+
+  @override
+  String get umzug_holen_titel => 'Auf dieses Gerät holen';
+
+  @override
+  String get umzug_holen_hinweis =>
+      'Das andere Gerät zeigt einen Code. Tippe ihn hier ein.';
+
+  @override
+  String get umzug_holen_knopf => 'Code eingeben';
+
+  @override
+  String get umzug_vorher_titel => 'Vorheriger Spielstand';
+
+  @override
+  String get umzug_vorher_knopf => 'Zurückholen';
+
+  @override
+  String umzug_info(String name, String rang, int abende) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: '$abende Abende',
+      one: '1 Abend',
+      zero: 'noch kein Abend',
+    );
+    return '$name, $rang, $_temp0';
+  }
+
+  @override
+  String get umzug_ohne_name => 'Ohne Namen';
+
+  @override
+  String get umzug_verbinde => 'Verbindung wird aufgebaut';
+
+  @override
+  String get umzug_code_zeigen =>
+      'Öffne Mordakte auf dem anderen Gerät. Tippe dort im Profil auf „Spielstand übertragen“ und dann auf „Code eingeben“.';
+
+  @override
+  String get umzug_code_wartet =>
+      'Diese Seite wartet, bis sich das andere Gerät meldet.';
+
+  @override
+  String get umzug_zahl_frage => 'Zeigt das andere Gerät dieselbe Zahl?';
+
+  @override
+  String get umzug_zahl_hinweis =>
+      'Eine andere Zahl heißt: Das ist ein fremdes Gerät. Sende dann nichts.';
+
+  @override
+  String get umzug_zahl_stimmt => 'Ja, senden';
+
+  @override
+  String get umzug_zahl_falsch => 'Andere Zahl';
+
+  @override
+  String get umzug_sendet => 'Der Spielstand wird gesendet';
+
+  @override
+  String get umzug_gesendet_titel => 'Angekommen';
+
+  @override
+  String get umzug_gesendet =>
+      'Der Spielstand liegt jetzt auf beiden Geräten. Tippe auf dem anderen auf „Übernehmen“. Danach zählt jedes Gerät für sich weiter.';
+
+  @override
+  String get umzug_code_eingeben => 'Welchen Code zeigt das andere Gerät?';
+
+  @override
+  String get umzug_code_los => 'Verbinden';
+
+  @override
+  String get umzug_zahl_zeigen =>
+      'Vergleiche diese Zahl mit dem anderen Gerät und tippe dort auf „Ja, senden“.';
+
+  @override
+  String get umzug_holt => 'Der Spielstand kommt an';
+
+  @override
+  String get umzug_angekommen => 'Dieser Spielstand ist da';
+
+  @override
+  String umzug_ersetzt(String stand) {
+    return 'Er ersetzt den Spielstand auf diesem Gerät: $stand. Du kannst ihn auf dieser Seite wieder zurückholen.';
+  }
+
+  @override
+  String get umzug_uebernehmen => 'Übernehmen';
+
+  @override
+  String get umzug_uebernommen_titel => 'Übernommen';
+
+  @override
+  String get umzug_uebernommen =>
+      'Dieses Gerät spielt jetzt mit dem übertragenen Stand weiter.';
+
+  @override
+  String get umzug_fertig => 'Fertig';
+
+  @override
+  String get umzug_kein_netz =>
+      'Keine Verbindung. Prüfe das Internet und versuche es noch einmal.';
+
+  @override
+  String get umzug_niemand =>
+      'Unter diesem Code wartet kein Gerät. Prüfe den Code und lass die Seite auf dem anderen Gerät offen.';
+
+  @override
+  String get umzug_code_falsch =>
+      'Diesen Code gibt es nicht. Er hat sechs Zeichen.';
+
+  @override
+  String get umzug_abgebrochen =>
+      'Das andere Gerät antwortet nicht mehr. Versuche es mit einem neuen Code noch einmal.';
+
+  @override
+  String get umzug_unlesbar =>
+      'Dieser Spielstand kommt aus einer neueren Fassung. Aktualisiere die App auf diesem Gerät.';
+
+  @override
+  String get stimmen_titel => 'Stimmen der Geschichte';
+
+  @override
+  String get stimmen_hinweis =>
+      'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.';
+
+  @override
+  String get stimmen_von_selbst => 'Stimmen von selbst laden';
+
+  @override
+  String stimmen_stand(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return '$daString von $gesamtString MB geladen';
+  }
+
+  @override
+  String stimmen_laeuft(double da, double gesamt) {
+    final intl.NumberFormat daNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String daString = daNumberFormat.format(da);
+    final intl.NumberFormat gesamtNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String gesamtString = gesamtNumberFormat.format(gesamt);
+
+    return 'Stimmen werden geladen: $daString von $gesamtString MB';
+  }
+
+  @override
+  String get stimmen_fehlen =>
+      'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.';
+
+  @override
+  String get stimmen_kein_netz =>
+      'Gerade kein Netz. Die App versucht es gleich wieder.';
+
+  @override
+  String get stimmen_kein_platz =>
+      'Auf dem Gerät ist kein Platz mehr für die Stimmen.';
+
+  @override
+  String get stimmen_laden => 'Laden';
+
+  @override
+  String get stimmen_alle_laden => 'Alle laden';
+
+  @override
+  String get stimmen_anhalten => 'Anhalten';
+
+  @override
+  String get stimmen_loeschen => 'Vom Gerät löschen';
+
+  @override
   String get detektei_beitreten_hinweis =>
       'Mit Raumcode oder QR-Code einem Abend beitreten.';
 
@@ -6000,6 +6214,242 @@ class LDe extends L {
   }
 
   @override
+  String get solo_genug_gehoert =>
+      'Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.';
+
+  @override
+  String get solo_am_rande => 'Am Rande gehört';
+
+  @override
+  String solo_am_rande_hinweis(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Gespräche, in denen niemand etwas zur Nacht sagt.',
+      one: 'Ein Gespräch, in dem niemand etwas zur Nacht sagt.',
+    );
+    return '$_temp0 Hör hinein, wenn du die Leute besser kennenlernen möchtest.';
+  }
+
+  @override
+  String solo_am_rande_wer(String name, String partner) {
+    return '$name mit $partner';
+  }
+
+  @override
+  String get karte_hinweis_auf => 'Anleitung einblenden';
+
+  @override
+  String get karte_hinweis_zu => 'Anleitung ausblenden';
+
+  @override
+  String get solo_notiert => 'Fürs Notizbuch';
+
+  @override
+  String get ermittlung_weiter => 'Weiter';
+
+  @override
+  String get ermittlung_schliessen => 'Schließen';
+
+  @override
+  String get ermittlung_neu_notiert => 'Neu im Notizbuch';
+
+  @override
+  String get ermittlung_zeigen => 'Etwas zeigen';
+
+  @override
+  String get ermittlung_sprechen => 'Ansprechen';
+
+  @override
+  String get ermittlung_verhoer => 'Zur Rede stellen';
+
+  @override
+  String ermittlung_runde(int runde, int gesamt) {
+    return 'Runde $runde von $gesamt';
+  }
+
+  @override
+  String ermittlung_geduld(int rest, int gesamt) {
+    return 'Geduld: $rest von $gesamt';
+  }
+
+  @override
+  String get ermittlung_verhoer_anleitung =>
+      'Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.';
+
+  @override
+  String get ermittlung_hilfe => 'Hilfe';
+
+  @override
+  String get ermittlung_mehr_hilfe => 'Noch eine Hilfe';
+
+  @override
+  String get ermittlung_nachhaken => 'Nachhaken';
+
+  @override
+  String get ermittlung_widersprechen => 'Widersprechen';
+
+  @override
+  String get ermittlung_passt_nicht =>
+      'Daraus ergibt sich nichts. Etwas anderes gehört zusammen.';
+
+  @override
+  String get ermittlung_notizbuch => 'Notizbuch';
+
+  @override
+  String get ermittlung_verbinden_anleitung =>
+      'Welche Notizen ergeben zusammen etwas Neues?';
+
+  @override
+  String get ermittlung_womit => 'Was legst du vor?';
+
+  @override
+  String get ermittlung_alles => 'Alles';
+
+  @override
+  String get ermittlung_dinge => 'Funde';
+
+  @override
+  String get ermittlung_aussagen => 'Aussagen';
+
+  @override
+  String get ermittlung_schriften => 'Schriftstücke';
+
+  @override
+  String get ermittlung_gedanken => 'Gedanken';
+
+  @override
+  String get ermittlung_notizbuch_leer =>
+      'Noch leer. Sieh dich um und sprich mit den Leuten.';
+
+  @override
+  String get ermittlung_verbinden => 'Verbinden';
+
+  @override
+  String get ermittlung_abbrechen => 'Abbrechen';
+
+  @override
+  String get ermittlung_passt_zusammen => 'Das gehört zusammen';
+
+  @override
+  String get ermittlung_anstreichen => 'Diese Stelle';
+
+  @override
+  String get ermittlung_nicht_die_stelle =>
+      'Das ist nicht die Stelle. Lies noch einmal genau.';
+
+  @override
+  String get ermittlung_ziele => 'Was gerade zu tun ist';
+
+  @override
+  String ermittlung_offene_schluesse(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'In deinem Notizbuch gibt es $n Verbindungen, die du noch nicht gezogen hast.',
+      one: 'In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_am_rand(int da, int alle) {
+    return 'Am Rand gefunden: $da von $alle';
+  }
+
+  @override
+  String get ermittlung_wohin => 'Wohin?';
+
+  @override
+  String get ermittlung_entscheidung => 'Deine Entscheidung';
+
+  @override
+  String get ermittlung_bericht_anleitung =>
+      'Tippe eine Lücke an und wähle, was hineingehört.';
+
+  @override
+  String get ermittlung_einreichen => 'Bericht abschließen';
+
+  @override
+  String ermittlung_bericht_falsch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Lücken stimmen noch nicht.',
+      one: 'Eine Lücke stimmt noch nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ermittlung_geschafft(String titel) {
+    return '„$titel“ ist geschafft';
+  }
+
+  @override
+  String ermittlung_sterne(int n) {
+    return '$n von drei Sternen';
+  }
+
+  @override
+  String ermittlung_dauer(int minuten) {
+    return 'Gespielt: $minuten Minuten';
+  }
+
+  @override
+  String get ermittlung_zur_uebersicht => 'Zur Akte';
+
+  @override
+  String get ermittlung_naechstes => 'Nächstes Kapitel';
+
+  @override
+  String get ermittlung_noch_nicht => 'So geht es noch nicht auf.';
+
+  @override
+  String get ermittlung_pruefen => 'Prüfen';
+
+  @override
+  String get ermittlung_reihe_anleitung =>
+      'Tippe eine Zeile an, dann die Stelle, an die sie gehört.';
+
+  @override
+  String get ermittlung_zuordnen_anleitung =>
+      'Tippe eine Zeile an und wähle darunter das passende Kärtchen.';
+
+  @override
+  String get ermittlung_zurueckdrehen => 'Zurückdrehen';
+
+  @override
+  String get ermittlung_weiterdrehen => 'Weiterdrehen';
+
+  @override
+  String get ermittlung_fehler =>
+      'Dieses Kapitel lässt sich gerade nicht öffnen.';
+
+  @override
+  String ermittlung_vorlegen(String name) {
+    return 'Was zeigst du $name?';
+  }
+
+  @override
+  String get ermittlung_du => 'Du';
+
+  @override
+  String get ermittlung_bericht_schreiben => 'Bericht schreiben';
+
+  @override
+  String detektei_akte_stand(int abende, int punkte) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: 'am besten $punkte von 9',
+      one: '$punkte von 9 Punkten',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get titel_taste => 'Drück eine Taste';
 
   @override
@@ -6012,14 +6462,164 @@ class LDe extends L {
   String get titel_womit => 'Womit?';
 
   @override
-  String detektei_akte_stand(int abende, int punkte) {
-    String _temp0 = intl.Intl.pluralLogic(
-      abende,
-      locale: localeName,
-      other: 'am besten $punkte von 9',
-      one: '$punkte von 9 Punkten',
-    );
-    return '$_temp0';
+  String get handgriff_hand => 'Hand';
+
+  @override
+  String get handgriff_lupe => 'Lupe';
+
+  @override
+  String get handgriff_lampe => 'Lampe';
+
+  @override
+  String get handgriff_uv => 'UV-Licht';
+
+  @override
+  String get handgriff_pinsel => 'Pinsel';
+
+  @override
+  String get handgriff_tipp => 'Tipp';
+
+  @override
+  String get handgriff_zurueck => 'Zurück';
+
+  @override
+  String get handgriff_sichern => 'Sichern';
+
+  @override
+  String get handgriff_weiter => 'Weiter';
+
+  @override
+  String get handgriff_genug => 'Fertig';
+
+  @override
+  String get handgriff_alles => 'Alles gesichert';
+
+  @override
+  String get handgriff_geschafft => 'Geschafft';
+
+  @override
+  String get handgriff_tipp_offen => 'Sieh hier genauer hin.';
+
+  @override
+  String get handgriff_tipp_unter => 'Hier liegt etwas darunter.';
+
+  @override
+  String get handgriff_tipp_lupe => 'Das ist winzig. Nimm die Lupe.';
+
+  @override
+  String get handgriff_tipp_lampe => 'Halte die Lampe schräg daneben.';
+
+  @override
+  String get handgriff_tipp_uv =>
+      'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.';
+
+  @override
+  String get handgriff_tipp_pinsel => 'Wisch hier vorsichtig frei.';
+
+  @override
+  String get handgriff_brief_hilfe =>
+      'Zieh die Stücke zusammen. Antippen dreht sie.';
+
+  @override
+  String get handgriff_brief_lesen =>
+      'Welche Stelle verrät etwas? Tippe sie an.';
+
+  @override
+  String get handgriff_brief_nichts => 'Daran ist nichts Auffälliges.';
+
+  @override
+  String get handgriff_tipp_lege => 'Dieses Stück gehört hierher.';
+
+  @override
+  String get handgriff_tipp_lies => 'Lies diese Stelle noch einmal.';
+
+  @override
+  String get handgriff_abdruck_hilfe =>
+      'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.';
+
+  @override
+  String get handgriff_abdruck_verwischt =>
+      'Verwischt. Damit lässt sich nichts anfangen.';
+
+  @override
+  String get handgriff_abdruck_vergleichen =>
+      'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.';
+
+  @override
+  String get handgriff_abdruck_falsch =>
+      'Die Rillen laufen anders. Das ist ein anderer Finger.';
+
+  @override
+  String get handgriff_abdruck_doch => 'Sieh genauer hin. Eine Karte passt.';
+
+  @override
+  String get handgriff_abdruck_passt => 'Passt';
+
+  @override
+  String get handgriff_abdruck_keiner => 'Keine passt';
+
+  @override
+  String get handgriff_abdruck_fremd => 'Nicht in der Kartei';
+
+  @override
+  String get handgriff_abdruck_tatort => 'Vom Tatort';
+
+  @override
+  String get handgriff_vorige => 'Vorige';
+
+  @override
+  String get handgriff_naechste => 'Nächste';
+
+  @override
+  String get handgriff_tipp_staub => 'Stäube hier.';
+
+  @override
+  String get handgriff_tipp_abziehen => 'Dieser ist klar genug. Tippe ihn an.';
+
+  @override
+  String get handgriff_tipp_karte => 'Diese Karte scheidet aus.';
+
+  @override
+  String get handgriff_tat_hilfe =>
+      'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.';
+
+  @override
+  String get handgriff_tat_aussagen => 'Aussagen';
+
+  @override
+  String get handgriff_tat_los => 'Abspielen';
+
+  @override
+  String handgriff_tat_woanders(String zeit, String name) {
+    return '$zeit: $name war woanders.';
+  }
+
+  @override
+  String handgriff_tat_fehlt(String zeit, String name) {
+    return '$zeit: $name fehlt noch.';
+  }
+
+  @override
+  String handgriff_tat_nichthier(String zeit, String name) {
+    return '$zeit: $name war gar nicht hier.';
+  }
+
+  @override
+  String get handgriff_tat_stimmt => 'So war es';
+
+  @override
+  String handgriff_tipp_figur(String name) {
+    return '$name gehört um diese Zeit hierher.';
+  }
+
+  @override
+  String handgriff_tipp_weg(String name) {
+    return '$name war um diese Zeit nicht hier.';
+  }
+
+  @override
+  String handgriff_stand(int n, int m) {
+    return '$n von $m';
   }
 
   @override

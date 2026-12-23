@@ -2,7 +2,8 @@
 // UI-Faden und Rastern in Software) und wie lang seine Zeichenliste ist. Die
 // Zahlen taugen zum Vergleich zweier Stände auf demselben Rechner, nicht als
 // Bildrate eines Handys.
-// Aufruf: flutter test tool/bild/bildzeit_test.dart   (AKTE=<id> nur eine Akte)
+// Aufruf: flutter test tool/bild/bildzeit_test.dart   (AKTE=<id> nur eine Akte,
+// WAHL=1 mit den Zeichen einer laufenden Entscheidung)
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -12,7 +13,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/game/szenen_erweiterung.dart';
 import 'package:mordakte/party/karte_session.dart';
+import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
 
+import '../../test/party_widgets/hilfe.dart';
 import '../../test/party_widgets/klasse_hilfe.dart';
 
 void main() {
@@ -23,7 +26,10 @@ void main() {
     test('Bildzeit $fall', () async {
       final daten = klassenDaten(fall);
       final figuren = daten.karte.figuren;
-      final karte = PartyKartenSession(klassenSitzung(fall: fall, n: figuren.length > 8 ? 8 : 6, pfad: daten.kanon.pfade.first));
+      final sitzung = klassenSitzung(fall: fall, n: figuren.length > 8 ? 8 : 6, pfad: daten.kanon.pfade.first);
+      // WAHL=1: mitten in der ersten Entscheidung, mit den Zeichen der Wahl.
+      if (Platform.environment['WAHL'] == '1') spieleBis(sitzung, PartyPhase.entscheidungen);
+      final karte = PartyKartenSession(sitzung);
       final game = MordakteGame(session: karte)
         ..kameraPassend = false
         ..umgebung = const SzenenUmgebung(mitte: ui.Color(0xFF1B1A2A), rand: ui.Color(0xFF0E0D16))
