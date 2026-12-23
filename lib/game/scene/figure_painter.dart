@@ -6,7 +6,9 @@ import 'package:mordakte_core/mordakte_core.dart';
 import '../iso_math.dart';
 import 'figur_rig.dart';
 
+
 export 'figur_rig.dart' show Taetigkeit, fnv32;
+export 'zier.dart' show Last;
 import 'palette.dart';
 
 /// Aussehen einer Figur (Detektiv oder Verdächtige).
@@ -118,6 +120,7 @@ class FigurePainter {
   FigurAussehen _fuerRig(FigureLook l) => _aussehen[Object.hash(l.coat, l.skin, l.hair, l.hatColor, l.hat, l.build, l.dress, l.weiblich, l.kleidung, l.merkmal)] ??= aussehenAus(l);
 
   /// Stehende oder gehende Figur (Figuren 3.0, [FigurRig]); Ursprung an den Füßen.
+  /// [traegt] geht vor dem, was die Kleidung der Figur ohnehin in der Hand hat.
   void standing(
     Canvas c,
     Offset feet,
@@ -136,6 +139,7 @@ class FigurePainter {
     double taetigkeitsZeit = 0,
     double rede = 0,
     double hocke = 0,
+    Last? traegt,
   }) {
     final (wm, _) = buildScale(look.build);
     final sd = Iso.facingToScreen(facing);
@@ -162,6 +166,7 @@ class FigurePainter {
       taetigkeitsZeit: taetigkeitsZeit,
       rede: rede,
       hocke: hocke,
+      traegt: traegt,
     );
     c.restore();
   }

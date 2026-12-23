@@ -222,6 +222,36 @@ abstract interface class SzenenSchleichen {
   Schleichen? get schleichen;
 }
 
+/// Leben auf der Straße: was die Leute tun und tragen, und wie der Detektiv
+/// sich tarnt. Dazu der Rückweg von der Karte ins Bild, damit die Szene weiß,
+/// was gerade wo zu sehen ist (Sucher der Kamera).
+abstract interface class SzenenStrasse {
+  /// Tätigkeit der Figur (Name aus `Taetigkeit`), `null`: keine besondere.
+  String? tutGerade(String npcId);
+
+  /// Was sie in der Hand hat (Name aus `Last`), `null`: nichts Besonderes.
+  String? traegt(String npcId);
+
+  /// Wie deutlich die Figur zu sehen ist (0 bis 1).
+  double sichtbarkeit(String npcId);
+
+  /// Tätigkeit des Detektivs, solange er steht.
+  String? get detektivTut;
+
+  /// Nur das Bild, wie es auf einem Foto wäre: ohne Zeichen, Namen und
+  /// Blickfelder und ohne den Detektiv, der es macht.
+  bool get nurBild;
+
+  /// Der Renderer legt hier ab, wo eine Stelle der Karte im Bild liegt.
+  set zumBild(Offset Function(double x, double y, [double z])? umrechnung);
+}
+
+/// Auf einer Stadtkarte: Wer auch hinter Häusern zu sehen sein soll, außer dem
+/// Detektiv selbst. Vor diesen Stellen öffnen sich die Häuser.
+abstract interface class SzenenHausblick {
+  List<Offset> get hinterHaeusern;
+}
+
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum
 /// Gehen, etwa ein Gast, dessen Weg der Gastgeber plant. Ohne sie plant der
 /// Renderer den Weg selbst wie bisher.

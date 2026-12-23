@@ -8096,4 +8096,271 @@ class LEn extends L {
   String befragen_gewinn(int min) {
     return 'You found the right tone every time. That saves $min night minutes.';
   }
+
+  @override
+  String get beschattung_titel => 'Shadowing';
+
+  @override
+  String get beschattung_einleitung =>
+      'Follow people through the old town, take photos and find out what is really going on.';
+
+  @override
+  String beschattung_nr(int n) {
+    return 'Job $n';
+  }
+
+  @override
+  String beschattung_sterne(int alle, int da) {
+    return '$da of $alle stars';
+  }
+
+  @override
+  String get beschattung_fehler => 'The jobs cannot be loaded right now.';
+
+  @override
+  String get beschattung_laedt => 'The old town is waking up…';
+
+  @override
+  String get beschattung_los => 'Out into the street';
+
+  @override
+  String get beschattung_woran => 'How to recognise the person';
+
+  @override
+  String get beschattung_hilfe_titel => 'How to keep up';
+
+  @override
+  String get beschattung_hilfe_abstand =>
+      'Stay four to eight paces behind. If you get too close or run, you stand out.';
+
+  @override
+  String get beschattung_hilfe_tarnung =>
+      'Benches, advertising pillars, stalls and tram stops give you cover. Nobody notices you there.';
+
+  @override
+  String get beschattung_hilfe_kamera =>
+      'Raise the camera at the right moment. Your film has twelve pictures.';
+
+  @override
+  String get beschattung_hilfe_mantel =>
+      'Once per job you can change your coat and hat. After that, the person no longer knows you.';
+
+  @override
+  String get beschattung_hilfe_fragen =>
+      'Lost the trail? Twice per job you can ask a passer-by.';
+
+  @override
+  String get beschattung_stern_bilder => 'Every important moment photographed';
+
+  @override
+  String get beschattung_stern_unauffaellig =>
+      'Never noticed and never lost the trail';
+
+  @override
+  String get beschattung_stern_richtig => 'Right first time at the photo wall';
+
+  @override
+  String get beschattung_bank => 'Bench';
+
+  @override
+  String get beschattung_litfass => 'Advertising pillar';
+
+  @override
+  String get beschattung_halt => 'Tram stop';
+
+  @override
+  String get beschattung_kiosk => 'Kiosk';
+
+  @override
+  String get beschattung_brunnen => 'Fountain';
+
+  @override
+  String get beschattung_stand => 'Market stall';
+
+  @override
+  String get beschattung_zeitung => 'Read the paper';
+
+  @override
+  String get beschattung_warten => 'Wait for the tram';
+
+  @override
+  String get beschattung_umsehen => 'Look around';
+
+  @override
+  String get beschattung_fragen => 'Ask which way';
+
+  @override
+  String beschattung_antwort_1(String ort) {
+    return '“Saw them just now. That way: $ort.”';
+  }
+
+  @override
+  String beschattung_antwort_2(String ort) {
+    return '“Last seen here: $ort. In no hurry at all.”';
+  }
+
+  @override
+  String beschattung_antwort_3(String ort) {
+    return '“Try there: $ort. Are you asking for a friend?”';
+  }
+
+  @override
+  String get beschattung_kamera => 'Camera';
+
+  @override
+  String get beschattung_kamera_weg => 'Lower the camera';
+
+  @override
+  String get beschattung_ausloesen => 'Take the picture';
+
+  @override
+  String beschattung_film(int n) {
+    return '$n pictures left';
+  }
+
+  @override
+  String get beschattung_film_leer => 'The film is used up.';
+
+  @override
+  String get beschattung_mantel => 'Change coat and hat';
+
+  @override
+  String get beschattung_mantel_getauscht =>
+      'A different coat, a different cap. Nobody knows you now.';
+
+  @override
+  String get beschattung_lage_gut => 'You have them in sight';
+
+  @override
+  String get beschattung_lage_getarnt => 'Under cover';
+
+  @override
+  String get beschattung_lage_gesehen => 'You are being looked at';
+
+  @override
+  String get beschattung_lage_dreht => 'About to turn round';
+
+  @override
+  String get beschattung_lage_kalt => 'The trail is going cold';
+
+  @override
+  String get beschattung_lage_warten => 'Nobody here yet';
+
+  @override
+  String get beschattung_guete_1 => 'Something is visible';
+
+  @override
+  String get beschattung_guete_2 => 'Good picture';
+
+  @override
+  String get beschattung_guete_3 => 'Exactly the moment';
+
+  @override
+  String get beschattung_guete_0 => 'Nobody you know in the picture';
+
+  @override
+  String get beschattung_verloren => 'Trail lost';
+
+  @override
+  String get beschattung_entdeckt => 'Rumbled';
+
+  @override
+  String get beschattung_weiter_ab => 'Carry on from the last corner';
+
+  @override
+  String get beschattung_abbruch_frage =>
+      'Stop this job for today? Your pictures will be lost.';
+
+  @override
+  String get beschattung_bleiben => 'Stay on it';
+
+  @override
+  String get beschattung_abbrechen => 'Stop the job';
+
+  @override
+  String get beschattung_weiter => 'Continue';
+
+  @override
+  String get beschattung_wand_titel => 'Your pictures';
+
+  @override
+  String get beschattung_wand_leer =>
+      'Not a single picture. Your memory will have to do.';
+
+  @override
+  String get beschattung_beweis_frage => 'Which picture shows it?';
+
+  @override
+  String get beschattung_beweis_falsch => 'You cannot see it in this one.';
+
+  @override
+  String get beschattung_beweis_keins => 'I have no picture of it';
+
+  @override
+  String get beschattung_ergebnis => 'Job done';
+
+  @override
+  String get beschattung_album => 'For the album';
+
+  @override
+  String get beschattung_nochmal => 'Again';
+
+  @override
+  String get beschattung_naechster => 'Next job';
+
+  @override
+  String get beschattung_alle => 'All jobs';
+
+  @override
+  String beschattung_verschlossen(int n) {
+    return 'After job $n';
+  }
+
+  @override
+  String beschattung_bild_von(int nr, String ort) {
+    return 'Picture $nr. $ort.';
+  }
+
+  @override
+  String get beschattung_du => 'You';
+
+  @override
+  String get beschattung_gruen_eins =>
+      'In one of your pictures there is someone in green at the back. A coincidence, surely.';
+
+  @override
+  String beschattung_gruen(int n) {
+    return 'There is someone in green at the back again. That makes $n jobs now.';
+  }
+
+  @override
+  String get beschattung_plakat => 'Follow him. But not too closely.';
+
+  @override
+  String beschattung_umfang(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl jobs',
+      one: 'One job',
+    );
+    return '$_temp0 on the street, solo';
+  }
+
+  @override
+  String get beschattung_annehmen => 'Take the job';
+
+  @override
+  String beschattung_lage_belegt(int alle, int n) {
+    return 'Caught in $n of $alle places';
+  }
+
+  @override
+  String get beschattung_lage_vorn => 'He is following you';
+
+  @override
+  String get beschattung_lage_umgedreht => 'Do not look back!';
+
+  @override
+  String get beschattung_lage_verliert => 'He is losing you';
 }

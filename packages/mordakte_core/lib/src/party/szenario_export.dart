@@ -67,6 +67,7 @@ Map<String, dynamic> partySzenarioJson(Kanon kanon, Map<String, dynamic> vorlage
         },
     ],
     'props': partyProps(kanon),
+    if (g.bauten.isNotEmpty) 'bauten': [for (final b in g.bauten) b.toJson()],
     'spawn': [
       [spawnOrt.x.floor(), spawnOrt.y.floor()],
     ],

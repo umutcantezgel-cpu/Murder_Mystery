@@ -8131,4 +8131,274 @@ class LDe extends L {
   String befragen_gewinn(int min) {
     return 'Jeden Ton getroffen. Das spart $min Nachtminuten.';
   }
+
+  @override
+  String get beschattung_titel => 'Beschattungen';
+
+  @override
+  String get beschattung_einleitung =>
+      'Folge Leuten durch die Altstadt, mach Fotos und finde heraus, was wirklich dahintersteckt.';
+
+  @override
+  String beschattung_nr(int n) {
+    return 'Auftrag $n';
+  }
+
+  @override
+  String beschattung_sterne(int alle, int da) {
+    return '$da von $alle Sternen';
+  }
+
+  @override
+  String get beschattung_fehler =>
+      'Die Aufträge lassen sich gerade nicht laden.';
+
+  @override
+  String get beschattung_laedt => 'Die Altstadt wacht auf …';
+
+  @override
+  String get beschattung_los => 'Hinaus auf die Straße';
+
+  @override
+  String get beschattung_woran => 'Daran erkennst du die Person';
+
+  @override
+  String get beschattung_hilfe_titel => 'So bleibst du dran';
+
+  @override
+  String get beschattung_hilfe_abstand =>
+      'Bleib vier bis acht Schritte zurück. Wer zu nah ist oder rennt, fällt auf.';
+
+  @override
+  String get beschattung_hilfe_tarnung =>
+      'An Bänken, Litfaßsäulen, Ständen und Haltestellen tauchst du unter. Dort beachtet dich niemand.';
+
+  @override
+  String get beschattung_hilfe_kamera =>
+      'Heb die Kamera im richtigen Augenblick. Dein Film hat zwölf Bilder.';
+
+  @override
+  String get beschattung_hilfe_mantel =>
+      'Einmal je Auftrag kannst du Mantel und Hut tauschen. Dann kennt dich die Person nicht mehr.';
+
+  @override
+  String get beschattung_hilfe_fragen =>
+      'Spur verloren? Frag zweimal je Auftrag jemanden nach dem Weg.';
+
+  @override
+  String get beschattung_stern_bilder =>
+      'Alle wichtigen Augenblicke fotografiert';
+
+  @override
+  String get beschattung_stern_unauffaellig =>
+      'Nie aufgefallen und die Spur nie verloren';
+
+  @override
+  String get beschattung_stern_richtig =>
+      'An der Fotowand auf Anhieb richtig gelegen';
+
+  @override
+  String get beschattung_bank => 'Bank';
+
+  @override
+  String get beschattung_litfass => 'Litfaßsäule';
+
+  @override
+  String get beschattung_halt => 'Haltestelle';
+
+  @override
+  String get beschattung_kiosk => 'Kiosk';
+
+  @override
+  String get beschattung_brunnen => 'Brunnen';
+
+  @override
+  String get beschattung_stand => 'Marktstand';
+
+  @override
+  String get beschattung_zeitung => 'Zeitung lesen';
+
+  @override
+  String get beschattung_warten => 'Auf die Bahn warten';
+
+  @override
+  String get beschattung_umsehen => 'Umsehen';
+
+  @override
+  String get beschattung_fragen => 'Nach dem Weg fragen';
+
+  @override
+  String beschattung_antwort_1(String ort) {
+    return '„Eben noch gesehen. Dort lang: $ort.“';
+  }
+
+  @override
+  String beschattung_antwort_2(String ort) {
+    return '„Zuletzt hier: $ort. Ganz ohne Eile.“';
+  }
+
+  @override
+  String beschattung_antwort_3(String ort) {
+    return '„Schauen Sie da: $ort. Fragen Sie für einen Freund?“';
+  }
+
+  @override
+  String get beschattung_kamera => 'Kamera';
+
+  @override
+  String get beschattung_kamera_weg => 'Kamera senken';
+
+  @override
+  String get beschattung_ausloesen => 'Auslösen';
+
+  @override
+  String beschattung_film(int n) {
+    return '$n Bilder übrig';
+  }
+
+  @override
+  String get beschattung_film_leer => 'Der Film ist voll.';
+
+  @override
+  String get beschattung_mantel => 'Mantel und Hut tauschen';
+
+  @override
+  String get beschattung_mantel_getauscht =>
+      'Anderer Mantel, andere Mütze. Jetzt kennt dich niemand.';
+
+  @override
+  String get beschattung_lage_gut => 'Im Blick';
+
+  @override
+  String get beschattung_lage_getarnt => 'Untergetaucht';
+
+  @override
+  String get beschattung_lage_gesehen => 'Du wirst angesehen';
+
+  @override
+  String get beschattung_lage_dreht => 'Gleich ein Blick zurück';
+
+  @override
+  String get beschattung_lage_kalt => 'Die Spur wird kalt';
+
+  @override
+  String get beschattung_lage_warten => 'Noch ist niemand da';
+
+  @override
+  String get beschattung_guete_1 => 'Man erkennt etwas';
+
+  @override
+  String get beschattung_guete_2 => 'Gutes Bild';
+
+  @override
+  String get beschattung_guete_3 => 'Genau der Augenblick';
+
+  @override
+  String get beschattung_guete_0 => 'Niemand Bekanntes im Bild';
+
+  @override
+  String get beschattung_verloren => 'Spur verloren';
+
+  @override
+  String get beschattung_entdeckt => 'Aufgeflogen';
+
+  @override
+  String get beschattung_weiter_ab => 'Ab der letzten Ecke weiter';
+
+  @override
+  String get beschattung_abbruch_frage =>
+      'Den Auftrag für heute abbrechen? Deine Bilder sind dann weg.';
+
+  @override
+  String get beschattung_bleiben => 'Dranbleiben';
+
+  @override
+  String get beschattung_abbrechen => 'Auftrag abbrechen';
+
+  @override
+  String get beschattung_weiter => 'Weiter';
+
+  @override
+  String get beschattung_wand_titel => 'Deine Bilder';
+
+  @override
+  String get beschattung_wand_leer =>
+      'Kein einziges Bild. Dann muss deine Erinnerung reichen.';
+
+  @override
+  String get beschattung_beweis_frage => 'Welches Bild zeigt es?';
+
+  @override
+  String get beschattung_beweis_falsch => 'Darauf sieht man es nicht.';
+
+  @override
+  String get beschattung_beweis_keins => 'Ich habe kein Bild davon';
+
+  @override
+  String get beschattung_ergebnis => 'Auftrag erledigt';
+
+  @override
+  String get beschattung_album => 'Fürs Album';
+
+  @override
+  String get beschattung_nochmal => 'Noch einmal';
+
+  @override
+  String get beschattung_naechster => 'Nächster Auftrag';
+
+  @override
+  String get beschattung_alle => 'Alle Aufträge';
+
+  @override
+  String beschattung_verschlossen(int n) {
+    return 'Erst nach Auftrag $n';
+  }
+
+  @override
+  String beschattung_bild_von(int nr, String ort) {
+    return 'Bild $nr. $ort.';
+  }
+
+  @override
+  String get beschattung_du => 'Du';
+
+  @override
+  String get beschattung_gruen_eins =>
+      'Auf einem deiner Bilder steht hinten jemand in Grün. Bestimmt Zufall.';
+
+  @override
+  String beschattung_gruen(int n) {
+    return 'Hinten im Bild steht wieder jemand in Grün. Das ist jetzt in $n Aufträgen so.';
+  }
+
+  @override
+  String get beschattung_plakat => 'Folge ihm. Aber nicht zu nah.';
+
+  @override
+  String beschattung_umfang(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl Aufträge',
+      one: 'Ein Auftrag',
+    );
+    return '$_temp0 auf der Straße, allein';
+  }
+
+  @override
+  String get beschattung_annehmen => 'Auftrag annehmen';
+
+  @override
+  String beschattung_lage_belegt(int alle, int n) {
+    return 'An $n von $alle Orten belegt';
+  }
+
+  @override
+  String get beschattung_lage_vorn => 'Er folgt dir';
+
+  @override
+  String get beschattung_lage_umgedreht => 'Nicht umdrehen!';
+
+  @override
+  String get beschattung_lage_verliert => 'Er verliert dich';
 }

@@ -320,6 +320,10 @@ class MetaStore extends ChangeNotifier {
   final Map<String, EinsatzStand> _einsaetze = {};
   final Set<String> _einsatzMerker = {};
 
+  // Beschattungen (lib/beschattung): Sterne je Auftrag und welche Antworten man gab.
+  final Map<String, int> _beschattungen = {};
+  final Set<String> _beschattungMerker = {};
+
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
 
@@ -392,6 +396,17 @@ class MetaStore extends ChangeNotifier {
 
   /// Antworten, die sich ein Haus aus früheren Nachteinsätzen gemerkt hat.
   Set<String> get einsatzMerker => Set.unmodifiable(_einsatzMerker);
+
+  /// Sterne eines Beschattungsauftrags (1 Bilder, 2 unauffällig, 4 richtig gedeutet), 0 ohne.
+  int beschattung(String id) => _beschattungen[id] ?? 0;
+  bool beschattungErledigt(String id) => _beschattungen.containsKey(id);
+  Set<String> get beschattungMerker => Set.unmodifiable(_beschattungMerker);
+
+  /// Das Bild, das man selbst fürs Album wählte (PNG, base64).
+  String? beschattungsbildVon(String id) => switch (_get('beschattungsbild.$id')) {
+    null || '' => null,
+    final b => b,
+  };
 
   /// Bestes Ergebnis eines abgeschlossenen Ermittlungskapitels (`ravensmoor_01`), `null` ohne Abschluss.
   ({int sterne, int minuten})? ermittlungFertig(String kapitel) => _ermittlungen[kapitel];
@@ -535,6 +550,29 @@ class MetaStore extends ChangeNotifier {
     _sichereEinsaetze();
     notifyListeners();
   }
+
+  /// Verbucht einen erledigten Beschattungsauftrag; Sterne sammeln sich über alle Versuche.
+  void bucheBeschattung(String id, {required int sterne}) {
+    _beschattungen[id] = beschattung(id) | sterne;
+    _sichereBeschattungen();
+    notifyListeners();
+  }
+
+  /// Merkt sich [merker]; die anderen aus [auswahl] gelten nicht mehr.
+  void merkeBeschattung(String merker, Iterable<String> auswahl) {
+    _beschattungMerker
+      ..removeAll(auswahl)
+      ..add(merker);
+    _sichereBeschattungen();
+    notifyListeners();
+  }
+
+  void beschattungsbild(String id, String png) {
+    _put('beschattungsbild.$id', png);
+    notifyListeners();
+  }
+
+  void _sichereBeschattungen() => _put('beschattungen', jsonEncode({'sterne': _beschattungen, 'merker': [..._beschattungMerker]}));
 
   void _sichereEinsaetze() => _put('einsaetze', jsonEncode({
         'stand': {for (final MapEntry(:key, :value) in _einsaetze.entries) key: [value.sterne, value.bestzeit, value.gesehen ? 1 : 0]},
@@ -885,7 +923,7 @@ class MetaStore extends ChangeNotifier {
     _lastDay = _dailyDone = null;
     _loadout = const Loadout();
     _loadoutChosen = _kartenAngelegt = false;
-    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle, _einsaetze]) {
+    for (final Map<Object?, Object?> m in [_endings, _stats, _besitz, _akten, _belohnungen, _gaeste, _druckCodes, _vorbereitet, _einladungen, _tagesfaelle, _einsaetze, _beschattungen]) {
       m.clear();
     }
     _storySolved.clear();
@@ -895,6 +933,7 @@ class MetaStore extends ChangeNotifier {
     _abende.clear();
     _hinweise.clear();
     _einsatzMerker.clear();
+    _beschattungMerker.clear();
     _hinweiseAn = true;
     _read();
     notifyListeners();
@@ -909,6 +948,7 @@ class MetaStore extends ChangeNotifier {
     _leseEinladungen();
     _leseTagesfaelle();
     _leseEinsaetze();
+    _leseBeschattungen();
     _leseGeschichte();
     _leseErmittlungen();
     try {
@@ -1080,6 +1120,18 @@ class MetaStore extends ChangeNotifier {
       }
     } catch (e) {
       debugPrint('Meta: Tagesfälle nicht lesbar ($e)');
+    }
+  }
+
+  void _leseBeschattungen() {
+    try {
+      final raw = _get('beschattungen');
+      if (raw == null || raw.isEmpty) return;
+      final j = jsonDecode(raw) as Map;
+      _beschattungen.addAll((j['sterne'] as Map).cast<String, int>());
+      _beschattungMerker.addAll((j['merker'] as List).cast<String>());
+    } catch (e) {
+      debugPrint('Meta: Beschattungen nicht lesbar ($e)');
     }
   }
 

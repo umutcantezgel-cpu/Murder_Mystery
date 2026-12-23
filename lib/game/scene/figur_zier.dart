@@ -393,6 +393,83 @@ extension _ZierMaler on FigurRig {
         _kasten(c, const Rect.fromLTWH(-1.2, -1.6, 2.4, 6.8), const Color(0xFF34363E));
         c.drawPath(Path()..addPolygon(const [Offset(-1.3, 5.0), Offset(1.3, 5.0), Offset(2.2, 7.4), Offset(-2.2, 7.4)], true), Paint()..color = const Color(0xFF55585F));
         c.drawLine(const Offset(-2.0, 7.5), const Offset(2.0, 7.5), _linie(const Color(0xFFE6E2CE), 0.9));
+      case Last.aktentasche:
+        _kasten(c, Rect.fromLTWH(-5.6 * k, 2.2, 11.2 * k, 7.6), const Color(0xFF7A4B2A));
+        c.drawArc(Rect.fromCenter(center: const Offset(0, 2.2), width: 3.8 * k, height: 3.2), math.pi, math.pi, false, _linie(const Color(0xFF2A1810), 1.1));
+        c.drawPath(
+          Path()
+            ..moveTo(-5.6 * k, 2.4)
+            ..lineTo(-4.6 * k, 6.4)
+            ..lineTo(4.6 * k, 6.4)
+            ..lineTo(5.6 * k, 2.4),
+          _linie(const Color(0xAA2A1810), 0.7),
+        );
+        c.drawRect(Rect.fromCenter(center: const Offset(0, 6.4), width: 1.6, height: 1.6), Paint()..color = _gold);
+      case Last.paket:
+        c.rotate(-pendel);
+        final r = Rect.fromLTWH(-5.6 * k, -2.6, 11.2 * k, 7.4);
+        _kasten(c, r, const Color(0xFFB98B54));
+        final schnur = _linie(const Color(0xFFE9DDBE), 0.8);
+        c.drawLine(r.topCenter, r.bottomCenter, schnur);
+        c.drawLine(r.centerLeft, r.centerRight, schnur);
+        c.drawCircle(r.center, 1.0, Paint()..color = const Color(0xFFE9DDBE));
+      case Last.umschlag:
+        final r = Rect.fromLTWH(-4.2 * k, -1.0, 8.4 * k, 5.4);
+        c.drawRect(r.inflate(0.6), Paint()..color = FigurRig._tinte);
+        c.drawRect(r, Paint()..color = const Color(0xFFF3ECDC));
+        c.drawPath(
+          Path()
+            ..moveTo(r.left, r.top)
+            ..lineTo(0, r.top + 3.0)
+            ..lineTo(r.right, r.top),
+          _linie(const Color(0xFFB5A98E), 0.6),
+        );
+      case Last.blumen:
+        c.drawPath(Path()..addPolygon(const [Offset(-0.8, 4.4), Offset(0.8, 4.4), Offset(4.2, -4.6), Offset(-4.2, -4.6)], true), Paint()..color = const Color(0xFFEDE4D2));
+        c.drawPath(Path()..addPolygon(const [Offset(-0.8, 4.4), Offset(0.8, 4.4), Offset(4.2, -4.6), Offset(-4.2, -4.6)], true), _linie(FigurRig._tinte, 0.7));
+        for (final (i, f) in const [Color(0xFFE7C04A), Color(0xFFD88FA8), Color(0xFFF1EBDD), Color(0xFFD88FA8), Color(0xFFE7C04A)].indexed) {
+          final o = Offset(-4.0 + i * 2.0, -5.6 - (i.isEven ? 0 : 1.8));
+          c.drawCircle(o.translate(0, 1.2), 1.5, Paint()..color = const Color(0xFF4F7A48));
+          c.drawCircle(o, 1.9, Paint()..color = FigurRig._tinte);
+          c.drawCircle(o, 1.5, Paint()..color = f);
+          c.drawCircle(o, 0.5, Paint()..color = shade(f, -0.35));
+        }
+      case Last.korb:
+        c.drawArc(Rect.fromCenter(center: const Offset(0, 3.6), width: 8.4 * k, height: 8.0), math.pi, math.pi, false, _linie(const Color(0xFF6B4A26), 1.2));
+        final form = Path()..addPolygon([Offset(-5.4 * k, 3.4), Offset(5.4 * k, 3.4), Offset(4.2 * k, 9.4), Offset(-4.2 * k, 9.4)], true);
+        _umriss(c, form, const Color(0xFF9A6E3A), 1.3);
+        c.drawPath(form, Paint()..color = const Color(0xFFB4854A));
+        for (final y in const [5.2, 7.2]) {
+          c.drawLine(Offset(-4.8 * k, y), Offset(4.8 * k, y), _linie(const Color(0xAA6B4A26), 0.7));
+        }
+        c.drawOval(Rect.fromCenter(center: const Offset(0, 3.2), width: 9.6 * k, height: 2.6), Paint()..color = const Color(0xFFE9E1CF));
+      case Last.buecher:
+        c.rotate(-pendel);
+        for (final (i, f) in const [Color(0xFF3E5A78), Color(0xFF8C3B34), Color(0xFF4F6B45)].indexed) {
+          _kasten(c, Rect.fromLTWH(-4.8 * k + (i == 1 ? 0.6 : 0), 2.6 - i * 2.5, 9.6 * k, 2.4), f);
+        }
+      case Last.geigenkasten:
+        c.rotate(-0.5 * (p.vorX >= 0 ? 1 : -1));
+        final form = Path()
+          ..addOval(Rect.fromCenter(center: const Offset(0, 9.2), width: 7.4, height: 7.0))
+          ..addOval(Rect.fromCenter(center: const Offset(0, 4.4), width: 5.8, height: 5.6))
+          ..addRRect(RRect.fromRectAndRadius(const Rect.fromLTRB(-1.7, -4.4, 1.7, 5), const Radius.circular(1.2)));
+        _umriss(c, form, const Color(0xFF241B22), 1.4);
+        c.drawPath(form, Paint()..color = const Color(0xFF4A3640));
+        c.drawLine(const Offset(-1.6, 11.4), const Offset(-1.6, 6.8), _linie(const Color(0x44FFFFFF), 0.8));
+        c.drawCircle(const Offset(1.8, 6.8), 0.7, Paint()..color = _gold);
+      case Last.tuete:
+        final form = Path()..addPolygon([Offset(-3.8 * k, 1.4), Offset(3.8 * k, 1.4), Offset(4.2 * k, 9.4), Offset(-4.2 * k, 9.4)], true);
+        _umriss(c, form, const Color(0xFFC9B48C), 1.2);
+        c.drawPath(form, Paint()..color = const Color(0xFFD8C6A0));
+        c.drawLine(Offset(-3.6 * k, 2.6), Offset(3.6 * k, 2.6), _linie(const Color(0x88705A36), 0.6));
+      case Last.schirm:
+        break;
+      case Last.schirmzu:
+        c.rotate(0.12);
+        c.drawLine(const Offset(0, -1.5), const Offset(0, 13), _linie(FigurRig._tinte, 3.4));
+        c.drawLine(const Offset(0, 0.5), const Offset(0, 11.5), _linie(const [Color(0xFF7C2F3A), Color(0xFF2F4B66), Color(0xFF3C5A46), Color(0xFF6A5638), Color(0xFF4C3F66)][p.a.variante % 5], 2.4));
+        c.drawArc(Rect.fromCenter(center: const Offset(1.4, -1.6), width: 2.8, height: 3.2), math.pi, math.pi, false, _linie(const Color(0xFF6B4326), 1.1));
     }
     c.restore();
   }

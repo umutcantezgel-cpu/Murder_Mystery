@@ -30,10 +30,12 @@ abstract final class SchleichZeichen {
         _spur(c, s);
       case Nachtwache():
         _wellen(c, s, sicht);
+      case Beschattung():
+        _strasse(c, s, t, ruhig: ruhig);
     }
     for (final f in s.figuren) {
       if (f is Waechter && !f.wach) continue;
-      final k = sicht(f.x, f.y);
+      final k = sicht(f.x, f.y) * (s is Beschattung ? s.sicht * 0.75 : 1);
       if (k < 0.05) continue;
       if (f.unruhe > 0) _blickfeld(c, s, f, f.gleich, k * 0.55 * f.unruhe, _ruhig, nurRand: true);
       _blickfeld(c, s, f, f.blick, k, Color.lerp(_ruhig, _alarm, f is Waechter && f.tun == WachTun.jagt ? 1 : (f.sieht > 0 ? 0.5 + 0.5 * s.argwohn : 0))!);
@@ -96,9 +98,29 @@ abstract final class SchleichZeichen {
   }
 
   /// Schuhabdrücke der verfolgten Person, die neuesten am hellsten.
-  static void _spur(Canvas c, Verfolgen s) {
-    final a = s.spuren;
-    final farbe = Color.lerp(_stimme, _alarm, s.kalt * 0.6)!;
+  static void _spur(Canvas c, Verfolgen s) => _abdruecke(c, s.spuren, Color.lerp(_stimme, _alarm, s.kalt * 0.6)!);
+
+  /// Am Tag bleiben auf dem Pflaster keine Spuren. Nur wer nachfragt, bekommt
+  /// gezeigt, wo sie entlangging; sonst bleibt die Stelle, an der man sie
+  /// zuletzt gesehen hat.
+  static void _strasse(Canvas c, Beschattung s, double t, {required bool ruhig}) {
+    if (s.spurZeit > 0) _abdruecke(c, s.spuren, withAlpha(_stimme, (s.spurZeit / 2).clamp(0.0, 1.0)));
+    if (s.zuletzt case (final x, final y) when !s.imBlick) {
+      final k = ((s.kalt - 0.04) * 8).clamp(0.0, 1.0), farbe = Color.lerp(_ruhig, _alarm, s.kalt)!;
+      final puls = ruhig ? 0.0 : math.sin(t * 4) * 0.05;
+      final p = Paint()
+        ..color = withAlpha(farbe, 0.85 * k)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.07
+        ..strokeCap = StrokeCap.round;
+      for (var i = 0; i < 8; i++) {
+        c.drawArc(Rect.fromCircle(center: Offset(x, y), radius: 0.62 + puls), i * math.pi / 4 + t * (ruhig ? 0 : 0.4), 0.42, false, p);
+      }
+      c.drawCircle(Offset(x, y), 0.09, Paint()..color = withAlpha(farbe, 0.85 * k));
+    }
+  }
+
+  static void _abdruecke(Canvas c, List<(double, double)> a, Color farbe) {
     for (var i = 1; i < a.length; i++) {
       final (x, y) = a[i];
       final (vx, vy) = a[i - 1];
@@ -107,7 +129,7 @@ abstract final class SchleichZeichen {
       c.save();
       c.translate(x, y);
       c.rotate(w);
-      final p = Paint()..color = withAlpha(farbe, 0.15 + 0.6 * k * k);
+      final p = Paint()..color = withAlpha(farbe, (0.15 + 0.6 * math.max(0, k) * k) * farbe.a);
       c.drawOval(Rect.fromCenter(center: Offset(0.05, seite), width: 0.2, height: 0.095), p);
       c.drawOval(Rect.fromCenter(center: Offset(-0.1, seite), width: 0.09, height: 0.075), p);
       c.restore();
@@ -274,7 +296,7 @@ abstract final class SchleichZeichen {
               ..strokeCap = StrokeCap.round);
           }
         }
-      case Verfolgen():
+      case Verfolgen() || Beschattung():
         final p = Paint()..color = farbe;
         for (final (x, y) in const [(-3.0, 2.4), (3.0, -2.4)]) {
           c.drawOval(Rect.fromCenter(center: m.translate(x, y - 1.5), width: 4, height: 6), p);

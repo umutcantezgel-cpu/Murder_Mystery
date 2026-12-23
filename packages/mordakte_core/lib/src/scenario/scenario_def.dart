@@ -203,12 +203,16 @@ class MapDef {
   final List<Pt> spawn;
   final String councilRoom;
 
+  /// Häuser, um die man außen herumgeht.
+  final List<BauDef> bauten;
+
   MapDef({
     required this.rows,
     required this.rooms,
     required this.props,
     required this.spawn,
     required this.councilRoom,
+    this.bauten = const [],
   });
 
   int get height => rows.length;
@@ -239,7 +243,31 @@ class MapDef {
         props: _list(j['props'], 'props', PropDef.fromJson),
         spawn: (j['spawn'] as List).map(Pt.fromJson).toList(),
         councilRoom: j['councilRoom'] as String,
+        bauten: _list(j['bauten'] ?? const [], 'bauten', BauDef.fromJson),
       );
+}
+
+/// Ein Haus zwischen den Gassen einer Stadtkarte: Grundriss in Kacheln, mit
+/// der Front nach Süden oder ([ost]) nach Osten. Für die Regeln ist es Wand;
+/// nur der Renderer zeichnet daraus ein Haus.
+class BauDef {
+  final int x, y, b, l;
+  final bool ost;
+
+  /// Auch die Seitenwand ist frei und hat Fenster.
+  final bool ecke;
+
+  /// Entscheidet über Art, Höhe, Laden und Haustür.
+  final int samen;
+
+  const BauDef({required this.x, required this.y, required this.b, required this.l, required this.samen, this.ost = false, this.ecke = false});
+
+  bool enthaelt(int tx, int ty) => tx >= x && ty >= y && tx < x + b && ty < y + l;
+
+  factory BauDef.fromJson(Map<String, dynamic> j) =>
+      BauDef(x: _int(j['x']), y: _int(j['y']), b: _int(j['b']), l: _int(j['l']), samen: _int(j['samen']), ost: j['ost'] == true, ecke: j['ecke'] == true);
+
+  Map<String, Object> toJson() => {'x': x, 'y': y, 'b': b, 'l': l, 'samen': samen, if (ost) 'ost': true, if (ecke) 'ecke': true};
 }
 
 class RoomDef {

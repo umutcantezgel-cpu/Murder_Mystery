@@ -13680,6 +13680,462 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Jeden Ton getroffen. Das spart {min} Nachtminuten.'**
   String befragen_gewinn(int min);
+
+  /// Überschrift der Aufträge, bei denen man jemandem durch die Stadt folgt.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschattungen'**
+  String get beschattung_titel;
+
+  /// Ein Satz unter der Überschrift.
+  ///
+  /// In de, this message translates to:
+  /// **'Folge Leuten durch die Altstadt, mach Fotos und finde heraus, was wirklich dahintersteckt.'**
+  String get beschattung_einleitung;
+
+  /// Nummer eines Auftrags.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag {n}'**
+  String beschattung_nr(int n);
+
+  /// Gesammelte Sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{da} von {alle} Sternen'**
+  String beschattung_sterne(int alle, int da);
+
+  /// Fehlermeldung beim Laden.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Aufträge lassen sich gerade nicht laden.'**
+  String get beschattung_fehler;
+
+  /// Während des Ladens.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Altstadt wacht auf …'**
+  String get beschattung_laedt;
+
+  /// Knopf: Auftrag beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinaus auf die Straße'**
+  String get beschattung_los;
+
+  /// Überschrift über der Beschreibung der gesuchten Person.
+  ///
+  /// In de, this message translates to:
+  /// **'Daran erkennst du die Person'**
+  String get beschattung_woran;
+
+  /// Überschrift der Hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'So bleibst du dran'**
+  String get beschattung_hilfe_titel;
+
+  /// Hilfe: Abstand.
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib vier bis acht Schritte zurück. Wer zu nah ist oder rennt, fällt auf.'**
+  String get beschattung_hilfe_abstand;
+
+  /// Hilfe: Tarnplätze.
+  ///
+  /// In de, this message translates to:
+  /// **'An Bänken, Litfaßsäulen, Ständen und Haltestellen tauchst du unter. Dort beachtet dich niemand.'**
+  String get beschattung_hilfe_tarnung;
+
+  /// Hilfe: Kamera.
+  ///
+  /// In de, this message translates to:
+  /// **'Heb die Kamera im richtigen Augenblick. Dein Film hat zwölf Bilder.'**
+  String get beschattung_hilfe_kamera;
+
+  /// Hilfe: umziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einmal je Auftrag kannst du Mantel und Hut tauschen. Dann kennt dich die Person nicht mehr.'**
+  String get beschattung_hilfe_mantel;
+
+  /// Hilfe: nachfragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spur verloren? Frag zweimal je Auftrag jemanden nach dem Weg.'**
+  String get beschattung_hilfe_fragen;
+
+  /// Stern 1.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle wichtigen Augenblicke fotografiert'**
+  String get beschattung_stern_bilder;
+
+  /// Stern 2.
+  ///
+  /// In de, this message translates to:
+  /// **'Nie aufgefallen und die Spur nie verloren'**
+  String get beschattung_stern_unauffaellig;
+
+  /// Stern 3.
+  ///
+  /// In de, this message translates to:
+  /// **'An der Fotowand auf Anhieb richtig gelegen'**
+  String get beschattung_stern_richtig;
+
+  /// Tarnplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Bank'**
+  String get beschattung_bank;
+
+  /// Tarnplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Litfaßsäule'**
+  String get beschattung_litfass;
+
+  /// Tarnplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Haltestelle'**
+  String get beschattung_halt;
+
+  /// Tarnplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Kiosk'**
+  String get beschattung_kiosk;
+
+  /// Tarnplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Brunnen'**
+  String get beschattung_brunnen;
+
+  /// Tarnplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Marktstand'**
+  String get beschattung_stand;
+
+  /// Aktion am Tarnplatz: hinter einer Zeitung untertauchen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeitung lesen'**
+  String get beschattung_zeitung;
+
+  /// Aktion am Tarnplatz.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf die Bahn warten'**
+  String get beschattung_warten;
+
+  /// Aktion am Tarnplatz: so tun, als sähe man sich um.
+  ///
+  /// In de, this message translates to:
+  /// **'Umsehen'**
+  String get beschattung_umsehen;
+
+  /// Aktion an Passanten, wenn die Spur kalt wird.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach dem Weg fragen'**
+  String get beschattung_fragen;
+
+  /// Antwort eines Passanten.
+  ///
+  /// In de, this message translates to:
+  /// **'„Eben noch gesehen. Dort lang: {ort}.“'**
+  String beschattung_antwort_1(String ort);
+
+  /// Antwort eines Passanten.
+  ///
+  /// In de, this message translates to:
+  /// **'„Zuletzt hier: {ort}. Ganz ohne Eile.“'**
+  String beschattung_antwort_2(String ort);
+
+  /// Antwort eines Passanten.
+  ///
+  /// In de, this message translates to:
+  /// **'„Schauen Sie da: {ort}. Fragen Sie für einen Freund?“'**
+  String beschattung_antwort_3(String ort);
+
+  /// Knopf: Kamera heben.
+  ///
+  /// In de, this message translates to:
+  /// **'Kamera'**
+  String get beschattung_kamera;
+
+  /// Knopf: Kamera senken.
+  ///
+  /// In de, this message translates to:
+  /// **'Kamera senken'**
+  String get beschattung_kamera_weg;
+
+  /// Knopf: Foto machen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auslösen'**
+  String get beschattung_ausloesen;
+
+  /// Wie viele Bilder der Film noch hat.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} Bilder übrig'**
+  String beschattung_film(int n);
+
+  /// Es geht kein Foto mehr.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Film ist voll.'**
+  String get beschattung_film_leer;
+
+  /// Knopf: umziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Mantel und Hut tauschen'**
+  String get beschattung_mantel;
+
+  /// Meldung nach dem Umziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Anderer Mantel, andere Mütze. Jetzt kennt dich niemand.'**
+  String get beschattung_mantel_getauscht;
+
+  /// Lage: alles gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Im Blick'**
+  String get beschattung_lage_gut;
+
+  /// Lage: getarnt.
+  ///
+  /// In de, this message translates to:
+  /// **'Untergetaucht'**
+  String get beschattung_lage_getarnt;
+
+  /// Lage: gesehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wirst angesehen'**
+  String get beschattung_lage_gesehen;
+
+  /// Lage: Ankündigung.
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich ein Blick zurück'**
+  String get beschattung_lage_dreht;
+
+  /// Lage: Person außer Sicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Spur wird kalt'**
+  String get beschattung_lage_kalt;
+
+  /// Lage: Person noch nicht erschienen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ist niemand da'**
+  String get beschattung_lage_warten;
+
+  /// Güte eines Fotos: 1 von 3.
+  ///
+  /// In de, this message translates to:
+  /// **'Man erkennt etwas'**
+  String get beschattung_guete_1;
+
+  /// Güte eines Fotos: 2 von 3.
+  ///
+  /// In de, this message translates to:
+  /// **'Gutes Bild'**
+  String get beschattung_guete_2;
+
+  /// Güte eines Fotos: 3 von 3.
+  ///
+  /// In de, this message translates to:
+  /// **'Genau der Augenblick'**
+  String get beschattung_guete_3;
+
+  /// Güte eines Fotos: 0.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand Bekanntes im Bild'**
+  String get beschattung_guete_0;
+
+  /// Überschrift: Person ist fort.
+  ///
+  /// In de, this message translates to:
+  /// **'Spur verloren'**
+  String get beschattung_verloren;
+
+  /// Überschrift: die Person spricht einen an.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufgeflogen'**
+  String get beschattung_entdeckt;
+
+  /// Knopf: neuer Versuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab der letzten Ecke weiter'**
+  String get beschattung_weiter_ab;
+
+  /// Rückfrage beim Verlassen.
+  ///
+  /// In de, this message translates to:
+  /// **'Den Auftrag für heute abbrechen? Deine Bilder sind dann weg.'**
+  String get beschattung_abbruch_frage;
+
+  /// Knopf: nicht abbrechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dranbleiben'**
+  String get beschattung_bleiben;
+
+  /// Knopf: abbrechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag abbrechen'**
+  String get beschattung_abbrechen;
+
+  /// Knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get beschattung_weiter;
+
+  /// Überschrift der Fotowand.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Bilder'**
+  String get beschattung_wand_titel;
+
+  /// Fotowand ohne Fotos.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein einziges Bild. Dann muss deine Erinnerung reichen.'**
+  String get beschattung_wand_leer;
+
+  /// Aufforderung, ein Foto als Beleg zu wählen.
+  ///
+  /// In de, this message translates to:
+  /// **'Welches Bild zeigt es?'**
+  String get beschattung_beweis_frage;
+
+  /// Falsches Foto gewählt.
+  ///
+  /// In de, this message translates to:
+  /// **'Darauf sieht man es nicht.'**
+  String get beschattung_beweis_falsch;
+
+  /// Knopf: ohne Beleg weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe kein Bild davon'**
+  String get beschattung_beweis_keins;
+
+  /// Überschrift am Ende.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag erledigt'**
+  String get beschattung_ergebnis;
+
+  /// Überschrift über dem besten Foto.
+  ///
+  /// In de, this message translates to:
+  /// **'Fürs Album'**
+  String get beschattung_album;
+
+  /// Knopf: Auftrag wiederholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get beschattung_nochmal;
+
+  /// Knopf.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Auftrag'**
+  String get beschattung_naechster;
+
+  /// Knopf: zur Übersicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Aufträge'**
+  String get beschattung_alle;
+
+  /// Hinweis an einem gesperrten Auftrag.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst nach Auftrag {n}'**
+  String beschattung_verschlossen(int n);
+
+  /// Beschriftung eines Fotos für den Bildschirmleser.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild {nr}. {ort}.'**
+  String beschattung_bild_von(int nr, String ort);
+
+  /// Name über den eigenen Sätzen im Gespräch.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get beschattung_du;
+
+  /// Nach dem ersten Auftrag, bei dem der Mann in Grün auf einem eigenen Bild ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf einem deiner Bilder steht hinten jemand in Grün. Bestimmt Zufall.'**
+  String get beschattung_gruen_eins;
+
+  /// Der Mann in Grün ist wieder auf einem eigenen Bild.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinten im Bild steht wieder jemand in Grün. Das ist jetzt in {n} Aufträgen so.'**
+  String beschattung_gruen(int n);
+
+  /// Der eine Satz unter dem Titel der Beschattungen auf ihrem Plakat.
+  ///
+  /// In de, this message translates to:
+  /// **'Folge ihm. Aber nicht zu nah.'**
+  String get beschattung_plakat;
+
+  /// Über dem Titel der Beschattungen auf der Startseite.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =1{Ein Auftrag} other{{anzahl} Aufträge}} auf der Straße, allein'**
+  String beschattung_umfang(int anzahl);
+
+  /// Startseite: den nächsten offenen Auftrag beginnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag annehmen'**
+  String get beschattung_annehmen;
+
+  /// Lage beim Entdecken: in wie vielen Gegenden man den Verfolger gut fotografiert hat.
+  ///
+  /// In de, this message translates to:
+  /// **'An {n} von {alle} Orten belegt'**
+  String beschattung_lage_belegt(int alle, int n);
+
+  /// Lage beim Führen: alles gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Er folgt dir'**
+  String get beschattung_lage_vorn;
+
+  /// Lage beim Führen: Man schaut zu ihm hin.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht umdrehen!'**
+  String get beschattung_lage_umgedreht;
+
+  /// Lage beim Führen: zu weit weg.
+  ///
+  /// In de, this message translates to:
+  /// **'Er verliert dich'**
+  String get beschattung_lage_verliert;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

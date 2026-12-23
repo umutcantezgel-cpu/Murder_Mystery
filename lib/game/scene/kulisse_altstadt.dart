@@ -191,15 +191,22 @@ class Altstadt {
   /// Höhe der Traufe für das Haus mit [samen]; die Zeile soll unruhig sein.
   static double traufe(int samen) => 1.2 + 0.98 * (2 + (samen >> 3) % 2);
 
+  /// Höchster Punkt des Hauses samt Schornstein.
+  static double hoehe(int samen, int breit) {
+    final art = samen % 7;
+    return traufe(samen) + (art == 0 || art == 3 || art > 4 ? breit * 0.52 + 0.3 : 1.15 + 0.65);
+  }
+
   /// Leuchtet der Laden im Erdgeschoss?
   static bool offen(int samen) => (samen >> 5) % 5 < 3;
 
   /// Ein Haus der Zeile: Laden oder Hauseingang unten, darüber zwei oder drei
   /// Stockwerke, Giebel oder Traufe zur Straße.
-  void stadthaus(IsoPen pen, Rng rng, int samen, {required int breit, required bool ecke}) {
+  void stadthaus(IsoPen pen, Rng rng, int samen, {required int breit, required bool ecke, double tief = 3.6}) {
     final c = pen.c;
     final u0 = pen.east ? 1.0 - breit : 0.0, u1 = u0 + breit;
-    const v0 = -2.6, v1 = 1.0;
+    const v1 = 1.0;
+    final v0 = v1 - tief;
     final seite = pen.sideU(u0, u1), aus = pen.east ? -1.0 : 1.0;
     final ht = traufe(samen), stock = ((ht - 1.2) / 0.98).round();
     final art = samen % 7; // 0,1 Fachwerk · 2,3,4 Putz · 5,6 Backstein
@@ -224,7 +231,7 @@ class Altstadt {
       }
       if (ecke) {
         for (var s = 0; s <= stock; s++) {
-          for (var i = 0; i < 3; i++) {
+          for (var i = 0; i < (tief / 1.2).round(); i++) {
             _fenster(c, v0 + 0.65 + i * 1.15, s == 0 ? 0.36 : 1.42 + (s - 1) * 0.98, 0.52, 0.6, rng, wand: neben, dunkler: pen.east ? 0 : 0.15);
           }
         }
@@ -763,6 +770,13 @@ class Altstadt {
       pen.poly([pen.p(l, 1.05, 1.1), pen.p(r, 1.05, 1.1), pen.p(r, 1.05, 1.01), pen.p((l + r) / 2, 1.05, 0.95), pen.p(l, 1.05, 1.01)], pen.fill(shade(f, -0.24)));
     }
     pen.poly([pen.p(1.12, 0, 1.36), pen.p(1.12, 1.05, 1.1), pen.p(1.12, 1.05, 1.02), pen.p(1.12, 0, 1.28)], pen.fill(shade(farbe, -0.3)));
+    if (schnee) {
+      // Schnee auf dem Dach, nach vorn abgerutscht.
+      Offset d(double u, double v) => pen.p(u, v, 1.39 - v * 0.248);
+      final kante = [for (var i = 0; i <= 14; i++) d(1.12 - 1.84 * i / 14, 0.62 + 0.12 * math.sin(i * 1.9 + farbe.r * 9) + 0.06 * math.sin(i * 4.1))];
+      pen.poly([d(-0.72, -0.02), d(1.12, -0.02), ...kante], pen.fill(_schneedecke));
+      c.drawPath(Path()..addPolygon(kante, false), pen.stroke(const Color(0x66829AB4), 1.6));
+    }
   }
 
   /// Sitzbank aus Latten mit eisernen Füßen.
@@ -778,6 +792,10 @@ class Altstadt {
     }
     for (var i = 0; i < 2; i++) {
       pen.box(-0.18, 0.3, 1.1, 0.34, 0.44 + i * 0.13, 0.53 + i * 0.13, shade(holz, 0.08));
+    }
+    if (schnee) {
+      pen.box(-0.14, 0.42, 0.42, 0.7, 0.34, 0.38, _schneedecke);
+      pen.box(-0.18, 0.3, 1.1, 0.345, 0.66, 0.7, _schneedecke);
     }
   }
 
