@@ -46,6 +46,7 @@
   "nachtexpress_03",
   "nachtexpress_04",
   "nachtexpress_05",
+  "nachtexpress_06",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -560,6 +561,17 @@
    "untertitel": {
     "de": "Das Wachs riecht nach Abteil acht. Die Gräfin hat Briefe geschrieben, ohne Tinte. Und jemand kommt auf Skiern zurück.",
     "en": "The wax smells of Compartment Eight. The Countess wrote letters without ink. And somebody comes back on skis."
+   },
+   "minuten": 65
+  },
+  "nachtexpress_06": {
+   "titel": {
+    "de": "Zehn Minuten Dunkelheit",
+    "en": "Ten Minutes of Darkness"
+   },
+   "untertitel": {
+    "de": "Alle setzen sich dorthin, wo sie gestern waren. Diesmal wirklich. Und Brandt muss einen Zeugen verhören, der sehr schlecht geschlafen hat: Brandt.",
+    "en": "Everyone sits where they were yesterday. Really, this time. And Brandt has to question a witness who slept very badly: Brandt."
    },
    "minuten": 65
   },
@@ -1230,6 +1242,10 @@
   "ne_aljoscha": "nachtexpress_05",
   "ne_ja": "nachtexpress_05",
   "ne_leihe": "nachtexpress_05",
+  "ne_still": "nachtexpress_06",
+  "ne_im_takt": "nachtexpress_06",
+  "ne_hergang": "nachtexpress_06",
+  "ne_ruby_tuer": "nachtexpress_06",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",

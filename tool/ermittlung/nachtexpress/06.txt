@@ -1,0 +1,952 @@
+// Nachtexpress 1931, Kapitel 6: Sonntag, kurz nach Mitternacht. Alles noch einmal, genau wie gestern. Nur diesmal hört jemand hin.
+@kapitel minuten=65 start=im_speisewagen_mitte zeit=nacht tot=lindqvist ende=ereignis:e_warten braucht=ne_drei,ne_ja,ne_leihe,ne_minuten,ne_huber,ne_schritte,ne_versprechen,ne_nacht,ne_leuchter
+# Zehn Minuten Dunkelheit
+= Ten Minutes of Darkness
+* Alle setzen sich dorthin, wo sie gestern waren. Diesmal wirklich. Und Brandt muss einen Zeugen verhören, der sehr schlecht geschlafen hat: Brandt.
+= Everyone sits where they were yesterday. Really, this time. And Brandt has to question a witness who slept very badly: Brandt.
+
+@vorspann
+Sonntag, zehn nach zwölf. Alle sind wach. Du hast sie in den Speisewagen gebeten, und sie sind gekommen, in Mänteln über den Schlafanzügen.
+= Sunday, ten past twelve. Everyone is awake. You asked them to come to the dining car, and they have come, in coats over their pyjamas.
+„In einer Dreiviertelstunde ist es fünf vor eins“, sagst du. „Ich möchte, dass wir es noch einmal machen. Jeder an seinem Platz. An seinem richtigen.“
+= “In three quarters of an hour it will be five to one,” you say. “I would like us to do it again. Everyone in their place. Their real place.”
+Niemand sagt etwas. Dann hebt Morel die Hand. „Muss ich die Brötchen auch wieder essen?“
+= Nobody says anything. Then Morel raises his hand. “Do I have to eat the rolls again, too?”
+Im Herd gähnt Dessert. Es ist ein gutes, ehrliches Gähnen. Du bist froh, dass wenigstens einer nichts zu verbergen hat.
+= In the oven Dessert yawns. It is a good, honest yawn. You are glad that at least one of them has nothing to hide.
+
+@personen countess=24.5/10.5 singer=22.5/11.5 doctor=25.5/11.5 waiter=bordkueche secretary=neben_der_schreibmaschine conductor=am_speisetisch student=22.5/10.5 watchmaker=26.5/11.5 nagl=im_postwagen
+@neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
+# Nagl
+= Nagl
+* Der Postbeamte im ersten Wagen
+= The mail clerk in the first car
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_wahr fertig=w_countess,w_watchmaker,w_waiter,w_conductor,w_secretary,w_student,w_doctor,w_singer
+# Frag alle acht noch einmal: Wo waren Sie um fünf vor eins?
+= Ask all eight again: where were you at five minutes to one?
+? Alle stehen im Speisewagen. Es geht schnell, wenn man die Wahrheit sagt.
+= They are all in the dining car. It goes quickly when people tell the truth.
+@ziel z_plan wenn=ereignis:e_acht fertig=raetsel:r_plaetze
+# Schreib den Plan für fünf vor eins.
+= Write the plan for five to one.
+? Auf deinem Tisch liegt dein Dienstbuch. Setz jeden an seinen Platz.
+= Your notebook is on your table. Put everybody in their place.
+@ziel z_licht wenn=ereignis:e_acht fertig=f_schalter
+# Es muss dunkel werden. Sprich mit Huber.
+= It has to go dark. Talk to Huber.
+? Frag ihn nach dem Licht.
+= Ask him about the lights.
+@ziel z_probe wenn=ereignis:e_ruck fertig=f_durch_die_wand,f_im_boden
+# Zehn Minuten. Finde heraus, was heute anders ist als gestern.
+= Ten minutes. Find out what is different today from yesterday.
+? Geh in Abteil sieben und sag laut, was Lindqvist gesagt hat. Frag dann die Gräfin, was sie verstanden hat.
+= Go to Compartment Seven and say aloud what Lindqvist said. Then ask the Countess what she understood.
+? Huber hat die Hand am Boden. Frag ihn, was er spürt.
+= Huber has his hand on the floor. Ask him what he feels.
+@ziel z_decke wenn=ereignis:e_licht fertig=f_klavier_spaet
+# Du hast das Klavier selbst gehört. Wann genau?
+= You heard the piano yourself. When exactly?
+? Das letzte Wort steht nicht in deinem Buch, sondern auf der Tischdecke.
+= The last word isn't in your notebook but on the tablecloth.
+@ziel z_szabo wenn=ereignis:e_licht fertig=verhoer:v_doctor
+# Es ist eins. Doktor Szabó wollte dir sagen, was sie versprochen hat.
+= It is one o'clock. Doctor Szabó was going to tell you what she promised.
+? Drei Dinge sprechen dafür, dass es still war: die Wand, der Boden und die Tischdecke.
+= Three things suggest that it was silent: the wall, the floor and the tablecloth.
+@ziel z_hergang wenn=verhoer:v_doctor fertig=raetsel:r_hergang
+# Stell nach, wer in den zehn Minuten wo war.
+= Reconstruct who was where during those ten minutes.
+? Setz dich im Salonwagen ans Fenster und leg alles aus.
+= Sit down by the window in the lounge car and lay everything out.
+? Um eine Minute vor eins war es schon kalt. Da stand das Fenster offen.
+= At one minute to one it was already cold. By then the window was open.
+@ziel z_ruby wenn=raetsel:r_hergang fertig=ne_ruby_tuer
+# Ruby ist nicht mehr im Salonwagen. Wo ist sie?
+= Ruby is no longer in the lounge car. Where is she?
+? Hinten im Gang brennt eine Kerze.
+= There is a candle burning at the far end of the corridor.
+@ziel z_bericht wenn=ne_ruby_tuer fertig=bericht
+# Schreib in dein Dienstbuch, was du weißt.
+= Write down what you know in your notebook.
+? Dein Dienstbuch liegt im Speisewagen auf dem Tisch.
+= Your notebook is on the table in the dining car.
+
+// ---------------------------------------------------------------- Acht Aussagen, zweite Fassung
+
+@gespraech countess wenn=!ereignis:e_acht
+Die Gräfin trägt keinen Schal. Alle sehen es, und niemand sagt etwas.
+= The Countess isn't wearing a scarf. Everyone notices, and nobody says anything.
++thema wahr gibt=w_countess
+# Und diesmal, Gräfin?
+= And this time, Countess?
+countess: In Abteil acht, auf dem Bett, im Dunkeln. Um halb eins war ich am Ofen und habe meine eigene Post verbrannt. Sie dürfen es ruhig alle hören.
+= In Compartment Eight, on the bed, in the dark. At half past twelve I was at the stove, burning my own letters. I don't mind if everybody hears it.
++nichts
+countess: Ich höre zu. Das ist neu für mich.
+= I am listening. It is new to me.
+@gespraech watchmaker wenn=!ereignis:e_acht
+Brändli hat einen Zettel dabei, damit er nichts vergisst.
+= Brändli has brought a slip of paper so that he won't forget anything.
++thema wahr gibt=w_watchmaker
+# Herr Brändli?
+= Mr Brändli?
+watchmaker: Fünf vor eins im Übergang. Drei vor eins an Herrn Morels Bauch. Vier nach eins wieder am Tisch. Vorher im Postwagen, dafür entschuldige ich mich. Auch beim Sack.
+= Five to one in the gangway. Three minutes to one at Mr Morel's stomach. Four minutes past one back at my table. Before that in the mail car, and I apologise for that. To the sack as well.
++nichts
+watchmaker: Moment, bitte. Es steht alles auf dem Zettel.
+= One moment, please. It's all on the slip.
+@gespraech waiter wenn=!ereignis:e_acht
++thema wahr gibt=w_waiter
+# Und Sie, Morel?
+= And you, Morel?
+waiter: Im Speisewagen. Mit einem Hund im Herd, zwei Brötchen im Bauch und einem schlechten Gewissen darüber. In dieser Reihenfolge.
+= In the dining car. With a dog in the oven, two rolls in my stomach and a bad conscience on top. In that order.
++nichts
+waiter: Darf es noch etwas Schnee sein?
+= A little more snow?
+@gespraech conductor wenn=!ereignis:e_acht
+Huber steht unter der Lampe und sieht von einem Mund zum anderen wie beim Tennis.
+= Huber is standing under the lamp, looking from one mouth to the next as if at a tennis match.
++thema wahr gibt=w_conductor
+# Herr Huber?
+= Mr Huber?
+Er nimmt die Mütze ab. Er sagt es nicht zu dir. Er sagt es zu allen.
+= He takes off his cap. He isn't saying it to you. He is saying it to everyone.
+conductor: Ich saß hinter sechs Kisten. Und ich höre fast nichts mehr. Seit vier Jahren.
+= I was sitting behind six crates. And I can hardly hear anything any more. I haven't for four years.
+Einen Moment lang ist es still. Dann klopft Lukas zweimal auf den Tisch, ganz leicht. Morel klopft auch. Dann klopfen alle.
+= For a moment there is silence. Then Lukas taps the table twice, very lightly. Morel taps too. Then everybody is tapping.
++nichts
+conductor: Ins Licht, bitte. Ja, so.
+= Into the light, please. Yes, like that.
+@gespraech secretary wenn=!ereignis:e_acht
+Greta sitzt etwas abseits, wie immer. Ihre Haube liegt schon neben der Maschine.
+= Greta is sitting slightly apart, as always. The cover is already lying next to her machine.
++thema wahr gibt=w_secretary
+# Fräulein Falk?
+= Miss Falk?
+secretary: Um fünf vor eins saß ich hier. Von halb eins bis zehn vor eins stand ich im Salonwagen und las in einer Mappe, die mir nicht gehört. Ich habe zweiundzwanzig Seiten gezählt.
+= At five to one I was sitting here. From half past twelve until ten to one I was in the lounge car, reading a folder that doesn't belong to me. I counted twenty-two pages.
+ich: Ist das jetzt alles?
+= Is that everything now?
+secretary: Es ist alles, wonach Sie gefragt haben.
+= It is everything you asked about.
++nichts
+secretary: Soll ich das abtippen?
+= Shall I type that up?
+@gespraech student wenn=!ereignis:e_acht
++thema wahr gibt=w_student
+# Lukas?
+= Lukas?
+student: In Bett vier. Mit offenen Augen. Ich habe geschnarcht, damit es niemand merkt. Soll ich nachher wieder schnarchen? Ich kann es jetzt viel besser.
+= In berth four. With my eyes open. I was snoring so that nobody would notice. Shall I snore again later? I'm much better at it now.
++nichts
+student: Theoretisch ja.
+= In theory, yes.
+@gespraech doctor wenn=!ereignis:e_acht
++thema wahr gibt=w_doctor
+# Doktor Szabó?
+= Doctor Szabó?
+doctor: Auf dem Sofa im Salonwagen. Mit meinem Roman, Seite vierhundertelf. Das war gestern wahr, und es ist heute wahr.
+= On the sofa in the lounge car. With my novel, page four hundred and eleven. That was true yesterday, and it is true today.
+ich: Und das Klavier?
+= And the piano?
+doctor: Um eins, habe ich gesagt.
+= At one, I said.
++nichts
+doctor: Um eins, bitte.
+= At one, please.
+@gespraech singer wenn=!ereignis:e_acht
+Ruby hat den Mantel bis oben zugeknöpft. Sie lächelt. Es sieht aus wie ein Kleid, das sie schon zu oft getragen hat.
+= Ruby has buttoned her coat right up to the top. She is smiling. It looks like a dress she has worn too many times.
++thema wahr gibt=w_singer
+# Und Sie, Miss Lafleur?
+= And you, Miss Lafleur?
+singer: Am Klavier, Honey. Wo denn sonst? Ich bin die Einzige hier, die ein Alibi hat, zu dem man tanzen kann.
+= At the piano, honey. Where else? I'm the only one here with an alibi you can dance to.
+Ein paar lachen. Du auch. Du hast es ja selbst gehört.
+= A few of them laugh. So do you. After all, you heard it yourself.
++nichts
+singer: Kann man das singen? Dann behalte ich es.
+= Can you sing it? Then I'll keep it.
+@fakt w_countess aussage
+# Gräfin Orlowa, zweite Fassung
+= Countess Orlova, second version
+Im Dunkeln auf dem Bett, Abteil acht.
+= On the bed in the dark, Compartment Eight.
+@fakt w_watchmaker aussage
+# Brändli, zweite Fassung
+= Brändli, second version
+Erst im Übergang, dann an Morels Bauch.
+= First in the gangway, then at Morel's stomach.
+@fakt w_waiter aussage
+# Morel, zweite Fassung
+= Morel, second version
+Im Speisewagen, mit Hund und schlechtem Gewissen.
+= In the dining car, with a dog and a bad conscience.
+@fakt w_conductor aussage
+# Huber, zweite Fassung
+= Huber, second version
+Hinter sechs Kisten im Gepäckwagen. Er hat es vor allen gesagt.
+= Behind six crates in the luggage car. He said it in front of everyone.
+@fakt w_secretary aussage
+# Greta, zweite Fassung
+= Greta, second version
+An der Schreibmaschine. Vorher zwanzig Minuten an Lindqvists Mappe.
+= At the typewriter. Before that, twenty minutes with Lindqvist's folder.
+@fakt w_student aussage
+# Lukas, zweite Fassung
+= Lukas, second version
+In Bett vier, wach, laut schnarchend.
+= In berth four, awake, snoring loudly.
+@fakt w_doctor aussage
+# Doktor Szabó, zweite Fassung
+= Doctor Szabó, second version
+Auf dem Sofa im Salonwagen. Über das Klavier spricht sie erst um eins.
+= On the sofa in the lounge car. She won't talk about the piano until one o'clock.
+@fakt w_singer aussage
+# Ruby, zweite Fassung
+= Ruby, second version
+Am Klavier. Es ist genau dieselbe Aussage wie gestern.
+= At the piano. It is exactly the same statement as yesterday.
+
+@ereignis e_acht wenn=w_countess,w_watchmaker,w_waiter,w_conductor,w_secretary,w_student,w_doctor,w_singer zu=im_speisewagen_mitte
+# Sieben neue Sätze
+= Seven New Sentences
+Acht Leute. Sieben haben heute etwas anderes gesagt als gestern. Jeder hat etwas dazugetan, das ihm unangenehm war.
+= Eight people. Seven of them said something different today from yesterday. Each of them added something that made them uncomfortable.
+Nur ein Satz ist genau gleich geblieben, Wort für Wort. Bei einem Lied wäre das normal.
+= Only one sentence has stayed exactly the same, word for word. With a song that would be normal.
+Du legst die flache Hand auf den Tisch und klopfst. „Um fünf vor eins machen wir das Licht aus“, sagst du. Huber nickt als Erster.
+= You lay your hand flat on the table and tap. “At five to one we'll turn out the lights,” you say. Huber is the first to nod.
+
+// ---------------------------------------------------------------- Vorbereitungen
+
+@stelle dienstbuch ort=table_26_9 wenn=ereignis:e_acht
+# Dein Dienstbuch
+= Your notebook
+Eine neue Seite, sehr sauber. Du schreibst „Fünf vor eins“ darüber und unterstreichst es. Dann niest du darauf.
+= A new page, very clean. You write “Five to one” at the top and underline it. Then you sneeze on it.
++griff plan raetsel=r_plaetze wenn=!raetsel:r_plaetze
+# Den Plan schreiben
+= Write the plan
+Du liest den Plan laut vor. Alle gehen los wie bei einem Theaterstück, bei dem man nur eine einzige Probe hat.
+= You read the plan aloud. Everybody sets off as if for a play with only one rehearsal.
+@raetsel r_plaetze art=zuordnen
+# Jeder an seinen Platz
+= Everyone in their place
+Wer war um fünf vor eins wo?
+= Who was where at five to one?
++links
+Brändli
+= Brändli
+Greta
+= Greta
+Huber
+= Huber
+Lukas
+= Lukas
+Die Gräfin
+= The Countess
+Doktor Szabó
+= Doctor Szabó
++rechts
+im Übergang, auf dem Weg zu zwei Brötchen
+= in the gangway, on the way to two rolls
+an der Schreibmaschine, mit klemmendem Farbband
+= at the typewriter, with a stuck ribbon
+hinter sechs Kisten
+= behind six crates
+in Bett vier, laut schnarchend
+= in berth four, snoring loudly
+auf dem Bett in Abteil acht
+= on the bed in Compartment Eight
+auf dem Sofa, Seite vierhundertelf
+= on the sofa, page four hundred and eleven
+? Sechs Kisten sind im Gepäckwagen umgefallen.
+= Six crates fell over in the luggage car.
+? Bett vier gehört eigentlich dir.
+= Berth four is actually yours.
+@gespraech conductor wenn=ereignis:e_acht,!ereignis:e_ruck
+Huber hat die Laterne schon angezündet, für alle Fälle.
+= Huber has already lit the lantern, just in case.
++thema licht gibt=f_schalter
+# Können Sie das Licht im ganzen Zug ausschalten?
+= Can you turn off the lights on the whole train?
+conductor: Ich habe fünfundzwanzig Jahre lang dafür gesorgt, dass es an bleibt. Aber ja. Der Hebel ist hinter meiner Kiste.
+= For twenty-five years I have made sure they stay on. But yes. The lever is behind my crate.
+Er denkt nach.
+= He thinks.
+conductor: Die sechs Kisten kann ich leider nicht noch einmal umwerfen. Zwei könnte ich schieben.
+= I'm afraid I can't knock over the six crates again. I could push two of them.
++thema hand wenn=f_schalter
+# Legen Sie die Hand auf den Boden, sobald es dunkel ist.
+= Put your hand on the floor as soon as it's dark.
+conductor: Das hatte ich vor. Ich will wissen, ob ich mich gestern verspürt habe.
+= I was going to. I want to know whether I felt wrong yesterday.
++nichts
+conductor: Ins Licht, bitte. Noch haben wir welches.
+= Into the light, please. While we still have some.
+@fakt f_schalter gedanke
+# Der Hebel
+= The lever
+Huber schaltet um fünf vor eins im ganzen Zug das Licht aus und legt die Hand auf den Boden.
+= At five to one Huber will turn off the lights on the whole train and put his hand on the floor.
+@gespraech waiter wenn=ereignis:e_acht,!ereignis:e_ruck
+waiter: Es sind keine Brötchen mehr da. Ich habe zwei Kohlblätter gerollt. Für die Wahrheit.
+= There are no rolls left. I have rolled up two cabbage leaves. For the sake of the truth.
++thema decke
+# Haben Sie meine Tischdecke gewechselt?
+= Have you changed my tablecloth?
+waiter: Nein. Da steht etwas darauf. Ich wechsle keine Decke, die noch gelesen wird.
+= No. There is something written on it. I never change a tablecloth that is still being read.
++nichts
+waiter: Pst. Ich übe die Brötchen.
+= Shh. I'm rehearsing the rolls.
+@gespraech secretary wenn=ereignis:e_acht,!ereignis:e_ruck
+secretary: Das Farbband klemmt heute nicht.
+= The ribbon isn't stuck today.
++thema schwedisch
+# Könnten Sie trotzdem wieder auf Schwedisch schimpfen?
+= Could you swear in Swedish again all the same?
+secretary: Nicht auf Bestellung.
+= Not to order.
+Sie überlegt kurz und zieht das Farbband mit zwei Fingern schief. „Jetzt“, sagt sie.
+= She considers for a moment, then pulls the ribbon crooked with two fingers. “Now,” she says.
++nichts
+secretary: Ich warte auf mein Stichwort.
+= I am waiting for my cue.
+@gespraech student wenn=ereignis:e_acht,!ereignis:e_ruck
+Lukas liegt schon auf Position und atmet sich ein.
+= Lukas is already in position, doing breathing exercises.
++thema schnarchen
+# Bereit?
+= Ready?
+student: Drei Sekunden ein, zwei Sekunden aus, dann das Pfeifen. Ich habe es berechnet.
+= Three seconds in, two seconds out, then the whistle. I have calculated it.
++nichts
+student: Pst. Ich schlafe.
+= Shh. I'm asleep.
+@gespraech watchmaker wenn=ereignis:e_acht,!ereignis:e_ruck
+watchmaker: Ich stehe gleich da, wo ich stand. Ich habe mir mit Kreide zwei Füße auf den Boden gemalt.
+= In a moment I'll be standing where I stood. I have drawn two feet on the floor in chalk.
++nichts
+watchmaker: Noch elf Minuten. Bitte drängeln Sie nicht.
+= Eleven minutes to go. Please don't push.
+@gespraech singer wenn=ereignis:e_acht,!ereignis:e_ruck
+Ruby sitzt schon am Klavier. Die beiden Leuchter stehen links und rechts, blank geputzt.
+= Ruby is already sitting at the piano. The two candlesticks are standing on the left and right, polished until they shine.
++thema spielen gibt=m_bitte
+# Bitte spielen Sie genau wie gestern. Auch im Dunkeln.
+= Please play exactly as you did yesterday. In the dark, too.
+Ihre Hände liegen im Schoß. Es dauert, bis sie sie auf die Tasten legt.
+= Her hands are in her lap. It takes a while before she puts them on the keys.
+singer: Genau wie gestern. Klar, Honey. Es ist ja nur ein Lied.
+= Exactly like yesterday. Sure, honey. It's only a song.
++nichts
+singer: Ich spiele ja schon.
+= I'm playing, I'm playing.
+@fakt m_bitte gedanke amRand
+# Genau wie gestern
+= Exactly like yesterday
+Ruby spielt heute im Dunkeln weiter, weil du sie darum gebeten hast.
+= Ruby will go on playing in the dark today, because you asked her to.
+@gespraech doctor wenn=ereignis:e_acht,!ereignis:e_ruck
+Doktor Szabó sitzt auf dem Sofa, das Buch auf Seite vierhundertelf. Sie hält es verkehrt herum.
+= Doctor Szabó is sitting on the sofa, her book open at page four hundred and eleven. She is holding it upside down.
++nichts
+doctor: Um eins, bitte.
+= At one, please.
+@gespraech countess wenn=ereignis:e_acht,!ereignis:e_ruck
+countess: Ich sitze auf meinem Bett und bin eine Zeugin. Man hat mich schon Schlimmeres genannt.
+= I am sitting on my bed, being a witness. I have been called worse things.
++thema ohr
+# Hören Sie genau hin, wenn ich nebenan etwas sage.
+= Listen carefully when I say something next door.
+countess: Sagen Sie es so, wie er es sagte. Freundlich. Er war kein Mann, der Übung darin hatte.
+= Say it the way he said it. Kindly. He wasn't a man who'd had much practice at that.
++nichts
+countess: Pst. Man hört ja nichts.
+= Shh. One can't hear a thing.
+@ereignis e_platz wenn=raetsel:r_plaetze zu=im_gang
+# Auf die Plätze
+= To Your Places
+Türen klappen. Jemand sucht seine Hausschuhe. Dessert läuft einmal durch alle Wagen und zählt nach.
+= Doors bang. Somebody is looking for their slippers. Dessert runs through all the cars once and checks the numbers.
+Du gehst in den Gang vor Abteil sieben. Von hier sieht man den ganzen Zug hinunter, eine Lampe nach der anderen.
+= You go to the corridor outside Compartment Seven. From here you can see right down the train, one lamp after another.
++personen countess=11.5/11.5 watchmaker=im_uebergang secretary=neben_der_schreibmaschine conductor=im_gepaeckwagen student=24.5/3.5 doctor=am_sofa singer=am_klavier waiter=bordkueche
+
+// ---------------------------------------------------------------- Dunkel
+
+@ereignis e_ruck wenn=ereignis:e_platz,f_schalter,m_bitte zu=vor_abteil_7
+# Fünf vor eins
+= Five to One
+Du hast es gewusst, und trotzdem erschrickst du. Das Licht geht aus, Wagen für Wagen, als würde jemand Kerzen auspusten.
+= You knew it was coming, and it still makes you jump. The lights go out, car by car, as if somebody were blowing out candles.
+Im Gepäckwagen fallen zwei Kisten um. Es klingt eher höflich.
+= In the luggage car two crates fall over. It sounds rather polite.
+Dann ist es schwarz. Und aus dem Salonwagen kommt das Lied. Langsam, tief und sehr, sehr laut.
+= Then it is black. And out of the lounge car comes the song. Slow, deep and very, very loud.
+@stelle dunkel_sieben ort=6.5/11.5 wenn=ereignis:e_ruck,!ereignis:e_licht
+# Abteil sieben, im Dunkeln
+= Compartment Seven, in the dark
+Du stehst dort, wo gestern jemand gestanden hat. Du siehst nichts. Du streckst die Hand aus und fasst in kalte Luft.
+= You are standing where somebody stood yesterday. You can't see a thing. You stretch out your hand and grasp cold air.
++griff sagen gibt=m_satz
+# Mit Lindqvists Stimme sprechen
+= Speak in Lindqvist's voice
+„Sie haben es also gelesen“, sagst du, freundlich, so wie er es gesagt haben muss. Es klingt schrecklich einsam.
+= “So you have read it,” you say, kindly, the way he must have said it. It sounds terribly lonely.
+„Ja“, antwortest du dir selbst, ganz leise. Dann horchst du. Aus dem Salonwagen kommt der nächste Akkord.
+= “Yes,” you answer yourself, very quietly. Then you listen. The next chord comes from the lounge car.
++griff streichholz wenn=m_satz
+# Ein Streichholz anreißen
+= Strike a match
+Es brennt sofort. Eine Sekunde lang siehst du das ganze Abteil. Eine Sekunde. So viel hätte gestern gereicht.
+= It lights at once. For a second you can see the whole compartment. One second. Yesterday that would have been enough.
+@fakt m_satz gedanke amRand
+# Derselbe Satz noch einmal
+= The same sentence again
+Du hast in Abteil sieben laut gesagt, was Lindqvist gesagt hat, und leise mit Ja geantwortet.
+= In Compartment Seven you said aloud what Lindqvist said, and quietly answered yes.
+@gespraech countess wenn=ereignis:e_ruck,!ereignis:e_licht
+Du klopfst. Im Dunkeln siehst du nur ein helles Telegramm, das jemand festhält.
+= You knock. In the dark all you can see is a pale telegram that somebody is holding on to.
++thema verstanden wenn=m_satz gibt=f_durch_die_wand
+# Was habe ich nebenan gesagt?
+= What did I say next door?
+countess: Haben Sie denn etwas gesagt?
+= Did you say something?
+ich: Zwei Sätze. Und dann noch ein „Ja“.
+= A sentence. And after that a “Yes”.
+Sie schweigt sehr lange. Im Salonwagen spielt Ruby die Stelle, an der gestern der Hut flog.
+= She is silent for a very long time. In the lounge car Ruby is playing the part where the hat went flying yesterday.
+countess: Ich habe nur Klavier gehört. Es ist ja nicht zu überhören. Aber gestern … gestern habe ich jedes Wort verstanden.
+= I heard nothing but the piano. One can hardly miss it. But yesterday … yesterday I understood every word.
++nichts
+countess: Fragen Sie nur. Ich sitze ohnehin im Dunkeln.
+= Go ahead and ask. I'm sitting in the dark anyway.
+@fakt f_durch_die_wand aussage
+# Durch die Wand
+= Through the wall
+Spielt das Klavier, hört man in Abteil acht kein Wort von nebenan. In der Tatnacht hat die Gräfin jedes Wort verstanden, sogar ein leises Ja.
+= When the piano is playing, you can't hear a word from next door in Compartment Eight. On the night of the murder the Countess understood every word, even a quiet yes.
+@gespraech conductor wenn=ereignis:e_ruck,!ereignis:e_licht
+Huber kniet neben zwei umgeschobenen Kisten. Beide Hände liegen flach auf dem Boden.
+= Huber is kneeling next to two overturned crates. Both his hands are flat on the floor.
++thema boden gibt=f_im_boden
+# Was spüren Sie?
+= What can you feel?
+Er kann dich nicht sehen. Du nimmst seine Hand und legst sie dir ans Kinn, damit er die Frage fühlt.
+= He can't see you. You take his hand and hold it to your chin so that he can feel the question.
+conductor: Das Klavier. Es kommt durch den ganzen Zug. Bis in die Knie. So deutlich, als säße ich darauf.
+= The piano. It comes right through the train. Into my knees. As clearly as if I were sitting on it.
+ich: Und gestern?
+= And yesterday?
+conductor: Gestern war der Boden still. Ganz still. Darum habe ich mir nicht geglaubt. Da waren nur Schritte.
+= Yesterday the floor was silent. Quite silent. That's why I didn't believe myself. There were only footsteps.
++nichts
+conductor: Leise. Ich höre zu.
+= Quiet. I'm listening.
+@fakt f_im_boden aussage
+# Der Boden war still
+= The floor was silent
+Huber spürt das Klavier im ganzen Zug. In den zehn Minuten der Tatnacht spürte er nichts davon. Nur Schritte.
+= Huber can feel the piano through the whole train. During the ten minutes on the night of the murder he felt none of it. Only footsteps.
+@gespraech waiter wenn=ereignis:e_ruck,!ereignis:e_licht
+waiter: Entschuldigung. Ich habe Ihre Brötchen gegessen. Ach, Sie sind das. Herr Brändli kommt erst in einer Minute.
+= I beg your pardon. I ate your rolls. Oh, it's you. Mr Brändli isn't due for another minute.
++nichts
+waiter: Bitte nicht jetzt. Ich habe gleich meinen Einsatz.
+= Not now, please. I'm on in a moment.
+@gespraech secretary wenn=ereignis:e_ruck,!ereignis:e_licht
+Aus der Dunkelheit kommt ein einziges schwedisches Wort. Es klingt, als hätte es Ecken.
+= A single Swedish word comes out of the darkness. It sounds as if it had corners.
++nichts
+secretary: Das war es.
+= That was it.
+@gespraech student wenn=ereignis:e_ruck,!ereignis:e_licht
+Lukas schnarcht. Es ist wirklich viel besser geworden. In der Mitte ist jetzt eine kleine Melodie.
+= Lukas is snoring. It really has got much better. There is a little tune in the middle now.
++nichts
+student: Pst. Ich schlafe.
+= Shh. I'm asleep.
+@gespraech watchmaker wenn=ereignis:e_ruck,!ereignis:e_licht
+watchmaker: Drei vor eins. Entschuldigung, ich muss jetzt gegen Herrn Morel laufen.
+= Three minutes to one. Excuse me, I have to go and walk into Mr Morel now.
++nichts
+watchmaker: Ich liege vier Sekunden zurück.
+= I'm running four seconds late.
+@gespraech doctor wenn=ereignis:e_ruck,!ereignis:e_licht
+Du hörst sie atmen. Sie zählt leise mit, auf Ungarisch.
+= You can hear her breathing. She is counting along quietly, in Hungarian.
++nichts
+doctor: Noch fünf Minuten.
+= Five more minutes.
+@gespraech singer wenn=ereignis:e_ruck,!ereignis:e_licht
+Sie spielt, ohne aufzuhören. Im Dunkeln siehst du nur ihre Hände, zwei helle Flecken ganz weit links.
+= She plays without stopping. In the dark you can see only her hands, two pale patches far over on the left.
++nichts
+singer: Ich spiele doch. Hören Sie?
+= I'm playing. Can you hear?
+@ereignis e_licht wenn=f_durch_die_wand,f_im_boden zu=im_speisewagen_mitte
+# Fünf nach eins
+= Five Past One
+Eine Laterne schaukelt vorbei. Dann geht das Licht an, und alle blinzeln. Ruby spielt noch zwei Takte weiter, bevor sie es merkt.
+= A lantern sways past. Then the lights come on, and everybody blinks. Ruby plays on for two more bars before she notices.
+Du sitzt wieder an deinem Tisch. In dir ist es sehr still geworden, stiller als draußen.
+= You are back at your table. It has become very quiet inside you, quieter than outside.
+Zwei Zeugen sagen, dass gestern niemand gespielt hat. Einer sagt das Gegenteil, und dieser Zeuge hat zwei Tage lang alle davon überzeugt. Dieser Zeuge bist du.
+= Two witnesses say that nobody was playing yesterday. One says the opposite, and for two days this witness has convinced everybody. This witness is you.
+
+// ---------------------------------------------------------------- Die Tischdecke
+
+@stelle table_26_12 wenn=ereignis:e_licht
+# Deine Tischdecke
+= Your tablecloth
+Hier hast du in der Tatnacht gelegen. Die letzten zwei Wörter hast du auf den Stoff geschrieben, im Halbschlaf und bergauf.
+= This is where you were lying on the night of the murder. You wrote the last two words on the cloth, half asleep and uphill.
++griff lesen raetsel=r_decke gibt=f_klavier_spaet
+# Deine eigene Spur untersuchen
+= Examine your own trail
+Du legst den Bleistift hin. Du hast gelogen, zwei Tage lang, ohne es zu wissen. Du hast einen halben Traum gehabt und die andere Hälfte dazuerfunden.
+= You put down the pencil. For two days you have been telling a lie without knowing it. You had half a dream, and you made up the other half.
+@raetsel r_decke art=handgriff
+# Brandt gegen Brandt
+= Brandt versus Brandt
+Wann hast du „Klavier“ geschrieben? Sieh nach, was darunter liegt und was darüber.
+= When did you write “piano”? See what lies underneath it and what lies on top.
+$ handgriff: "nahaufnahme"
+$ grund: "leinen"
+$ grundfarbe: "ece7da"
++fund laterne was=zettel x=30 y=34 gross=1.1 sicht=offen
+# Das vorletzte Wort
+= The last word but one
+„Laterne“. Das war Huber, um fünf nach eins, mit seinem Rundgang.
+= “Lantern”. That was Huber on his round, at five past one.
++fund ring was=tassenrand x=58 y=48 gross=1.7 farbe=9a7b3c sicht=lampe
+# Ein Ring aus Lampenöl
+= A ring of lamp oil
+Huber hat die Laterne hier abgestellt, um dich zuzudecken. Der Ring stammt von fünf nach eins, keine Minute früher.
+= Huber put his lantern down here to tuck you in. The ring dates from five past one, not a minute earlier.
++fund klavier was=kratzer x=62 y=52 gross=1.2 dreh=-20 sicht=lupe
+# Das Wort „Klavier“
+= The word “piano”
+Es geht mitten durch den Ring. Der Bleistift ist im Öl ausgerutscht. Das Öl war also zuerst da.
+= It runs right through the ring. The pencil slipped in the oil. So the oil was there first.
++ding was=stiftstummel x=84 y=70 dreh=30
+Dein Bleistift. Er kann nichts dafür.
+= Your pencil. It isn't to blame.
+? Was oben liegt, kam später.
+= Whatever is on top came later.
+? Halt die Lampe schräg. Öl glänzt.
+= Hold the lamp at an angle. Oil shines.
+! Erst die Laterne, dann das Klavier. Du hast es gehört, als das Licht schon wieder brannte.
+= First the lantern, then the piano. You heard it when the lights were already back on.
+@fakt f_klavier_spaet ding
+# Erst Laterne, dann Klavier
+= First lantern, then piano
+Du hast „Klavier“ erst nach fünf nach eins geschrieben, als das Licht wieder an war. Dass es im Dunkeln weiterspielte, hast du dazugeträumt.
+= You didn't write “piano” until after five past one, when the lights were back on. You dreamt the part about it playing on in the dark.
+
+// ---------------------------------------------------------------- Doktor Szabó
+
+@gespraech doctor wenn=ereignis:e_licht
+Es ist eins vorbei. Sie hat ihr Buch zugeklappt und in die Tasche gesteckt. Ohne Buch weiß sie nicht, wohin mit den Händen.
+= It is past one. She has closed her book and put it in her bag. Without the book she doesn't know what to do with her hands.
++thema danach wenn=verhoer:v_doctor
+# Was werden Sie jetzt tun?
+= What will you do now?
+doctor: Neben ihr sitzen, wenn Sie es ihr sagen. Nicht als Zeugin. Als jemand, der Kopfschmerzpulver dabeihat.
+= Sit next to her when you tell her. Not as a witness. As somebody who has brought some headache powder.
++nichts
+doctor: Fragen Sie mich richtig. Dann kann ich antworten.
+= Ask me properly. Then I can answer.
+@verhoer v_doctor person=doctor wenn=f_klavier_spaet,f_im_boden,f_durch_die_wand gibt=ne_still geduld=6
+# Was genau habe ich versprochen?
+= What exactly did I promise?
++runde
+? Drei Zeugen sagen dasselbe: die Wand, der Boden und eine Tischdecke.
+= Three witnesses say the same thing: the wall, the floor and a tablecloth.
+Sie sieht dich über den Brillenrand an. Du setzt dich nicht gerade hin. Diesmal bist du zu müde dafür.
+= She looks at you over the rim of her glasses. You don't sit up straight. This time you are too tired to.
+++satz
+# Ich saß die ganze Zeit auf diesem Sofa.
+= I was sitting on this sofa the whole time.
+> doctor: Mit dem Buch auf den Knien. Lesen konnte ich im Dunkeln nicht. Ich habe die letzte Seite auswendig aufgesagt.
+= With my book on my knees. I couldn't read in the dark. I recited the last page from memory.
+++satz bricht=f_klavier_spaet,f_im_boden,f_durch_die_wand
+# Ruby hat gespielt, bis nach eins.
+= Ruby was playing, until after one.
+> doctor: Das ist wahr. Nach eins hat sie gespielt. Sehr viel sogar.
+= That is true. After one she was playing. A great deal, in fact.
+! ich: Aber nicht zwischen fünf vor eins und fünf nach eins, Doktor. Da war es still.
+= But not between five to one and five past, Doctor. It was silent then.
+++satz
+# Vor dem Ruck hat sie zwei Kerzen angezündet.
+= Before the jolt she lit two candles.
+> doctor: Es roch nach Veilchen. Ich dachte noch: wie hübsch.
+= It smelled of violets. I even thought: how pretty.
++falsch
+doctor: Das ist medizinisch nicht von Bedeutung.
+= That has no medical significance.
++falsch
+doctor: Falsche Diagnose. Noch einmal.
+= Wrong diagnosis. Try again.
++abbruch
+Sie misst dir den Puls, ohne dass du darum gebeten hast. „Zu schnell“, sagt sie. „Trinken Sie etwas. Dann fragen Sie noch einmal.“
+= She takes your pulse without being asked. “Too fast,” she says. “Drink something. Then ask again.”
++ende
+doctor: Sie haben keine Ahnung, wie sehr ich gehofft habe, dass Sie recht behalten. Mit Ihrem Klavier.
+= You have no idea how much I hoped you would turn out to be right. About your piano.
++runde
+? Im Schlafwagen hat sie zu Ruby gesagt, wozu ihr Versprechen gilt. Und wozu nicht.
+= In the sleeping car she told Ruby what her promise covered. And what it didn't.
+doctor: Ich breche keine Versprechen. Ich habe in vierzig Jahren keines gebrochen.
+= I don't break promises. In forty years I haven't broken a single one.
+++satz bricht=ne_versprechen
+# Ich habe versprochen zu schweigen. Über alles.
+= I promised to keep quiet. About everything.
+> doctor: Sie hat meine Hand gehalten. Man verspricht viel, wenn jemand so eine kalte Hand hat.
+= She was holding my hand. You promise a great deal when somebody's hand is that cold.
+! ich: Über den Pass. Nur über den Pass. Das haben Sie ihr selbst gesagt.
+= About the passport. Only about the passport. You told her so yourself.
+++satz
+# In ihrem Pass steht ein anderer Name.
+= There is a different name in her passport.
+> doctor: Mehr sage ich dazu nicht. Das ist der Teil, den ich versprochen habe.
+= I won't say any more about that. That is the part I promised.
+++satz
+# Ich habe gestern Nacht nichts gesehen.
+= I saw nothing last night.
+> doctor: Es war dunkel. Man sieht nichts im Dunkeln. Man hört nur, wie jemand aufsteht.
+= It was dark. You can't see anything in the dark. You only hear somebody getting up.
++ende
+Sie nimmt die Brille ab und lässt sie an der Kette fallen.
+= She takes off her glasses and lets them drop on their chain.
+doctor: Es ruckte. Das Klavier hörte auf, mitten im Takt. Sie nahm den linken Leuchter, die Kerze brannte noch. „Ich sehe mal nach dem Strom, Doc“, sagte sie. Dann ging sie nach hinten. Es war zehn Minuten lang still.
+= There was the jolt. The piano stopped in the middle of a bar. She took the left candlestick, the candle was still burning. “I'll go check on the lights, Doc,” she said. Then she went towards the back. For ten minutes it was silent.
+ich: Und dann?
+= And then?
+doctor: Dann kam sie wieder, ohne Licht, und spielte weiter. An derselben Stelle. Nur viel tiefer. Ich dachte: Sie friert. Am Morgen wusste ich, dass ich das nicht mehr denke.
+= Then she came back, without a light, and went on playing. From the same place. Only much lower. I thought: she's cold. By morning I knew that I no longer thought so.
+@fakt ne_still aussage bleibt
+# Das Klavier war still
+= The piano was silent
+Beim Ruck hörte Ruby auf zu spielen und ging mit dem linken Leuchter nach hinten, „nach dem Strom sehen“. Zehn Minuten lang war es still. Doktor Szabó hatte nur versprochen, über den Pass zu schweigen.
+= When the jolt came Ruby stopped playing and went towards the back with the left candlestick, “to check on the lights”. For ten minutes it was silent. Doctor Szabó had only promised to keep quiet about the passport.
+
+// ---------------------------------------------------------------- Schritte, Hergang
+
+@gespraech conductor wenn=ereignis:e_licht
+Huber hat Kreide geholt. Er malt Striche auf den Boden vom Gepäckwagen, kurze und lange.
+= Huber has fetched some chalk. He is drawing strokes on the floor of the luggage car, short ones and long ones.
++thema schritte gibt=f_takt
+# Sie haben sich gestern nicht verspürt.
+= You didn't feel wrong yesterday.
+conductor: Nein. Leider. So sind die Schritte gegangen. Sehen Sie? Eins, zwei, und dann ein leichter. Eins, zwei, und wieder ein leichter. Vom Salonwagen nach hinten, und nach ein paar Minuten zurück.
+= No. I'm sorry to say. That is how the steps went. Do you see? One, two, and then a lighter one. One, two, and a lighter one again. From the lounge car to the back, and after a few minutes back again.
+Er legt die Kreide hin und wischt sich die Hand am Mantel ab.
+= He puts down the chalk and wipes his hand on his coat.
+conductor: Auf dem Rückweg war der leichte Schritt nicht mehr da.
+= On the way back the light step was gone.
++nichts
+conductor: Ins Licht, bitte. Ja, so.
+= Into the light, please. Yes, like that.
+@fakt f_takt aussage
+# Eins, zwei und ein leichter
+= One, two and a light one
+So gingen die Schritte in der Dunkelheit, vom Salonwagen nach hinten und zurück. Auf dem Rückweg ging niemand mehr im Takt.
+= That is how the footsteps went in the dark, from the lounge car to the back and back again. On the way back nobody was walking in time any more.
+@schluss f_takt,ne_schritte gibt=ne_im_takt
+Huber hat es dir am ersten Abend beigebracht: Ruby geht im Takt, jeder dritte Schritt ist ein wenig leichter. Es waren ihre Schritte.
+= Huber taught you this on the first evening: Ruby walks in time, and every third step is a little lighter. They were her footsteps.
+@fakt ne_im_takt gedanke bleibt
+# Rubys Schritte
+= Ruby's footsteps
+In den zehn Minuten Dunkelheit ging Ruby vom Salonwagen nach hinten und wieder zurück. Huber hat ihren Takt erkannt.
+= During the ten minutes of darkness Ruby walked from the lounge car to the back and back again. Huber recognised her rhythm.
+
+@stelle fensterplatz ort=19.5/9.5 wenn=verhoer:v_doctor
+# Ein Platz am Fenster
+= A seat by the window
+Du legst vier Dinge auf das Fensterbrett: einen Knopf, eine Perle, eine Münze und ein Pfefferminz. Es sind vier Menschen. Einer davon ist nicht mehr da.
+= You put four things on the window sill: a button, a pearl, a coin and a peppermint. They are four people. One of them is no longer here.
++griff legen raetsel=r_hergang gibt=ne_hergang
+# Die zehn Minuten auslegen
+= Lay out the ten minutes
+Die Perle liegt wieder am Klavier. Du siehst sie eine Weile an. Dann steckst du sie ein, damit niemand sie dort liegen sieht.
+= The pearl is back at the piano. You look at it for a while. Then you put it in your pocket so that nobody will see it lying there.
+@raetsel r_hergang art=handgriff
+# Zehn Minuten
+= Ten minutes
+Stell nach, wer wann wo war. Wände, Böden und Tischdecken sind sich einig.
+= Reconstruct who was where, and when. Walls, floors and tablecloths all agree.
+$ handgriff: "tathergang"
+$ figuren: ["singer", "doctor", "countess", "lindqvist"]
+$ tuer: "am_salonende"
++platz klavier ort=am_klavier
+# Klavier
+= Piano
++platz sofa ort=am_sofa
+# Sofa
+= Sofa
++platz acht x=11.5 y=12.5
+# Abteil acht
+= Compartment Eight
++platz gang x=9.5 y=9.5
+# Gang
+= Corridor
++platz sieben x=6.5 y=12.5
+# Abteil sieben
+= Compartment Seven
++aussagen
+- Die Gräfin: „Um Viertel vor eins hat es geklopft. Miss Lafleur wollte zwei Kerzen.“
+= The Countess: “At a quarter to one there was a knock. Miss Lafleur wanted two candles.”
+- Doktor Szabó: „Beim Ruck hörte das Klavier auf. Dann ging sie nach hinten.“
+= Doctor Szabó: “When the jolt came the piano stopped. Then she went towards the back.”
+- Die Gräfin: „Nebenan ging die Tür. Er sagte: Sie haben es also gelesen.“
+= The Countess: “The door opened next door. He said: So you have read it.”
+- Brändli: „Eine Minute vor eins wurde es kalt.“
+= Brändli: “At one minute to one it turned cold.”
+- Die Tischdecke: Als die Laterne kam, spielte das Klavier wieder.
+= The tablecloth: when the lantern came, the piano was playing again.
++moment 0:45 singer=acht doctor=sofa countess=acht lindqvist=sieben
+Zwei Kerzen wechseln die Hand.
+= Two candles change hands.
+! singer: Da klopfte sie gerade bei der Gräfin.
+= At that moment she was knocking at the Countess's door.
+! doctor: Sie hat das Sofa die ganze Nacht nicht verlassen.
+= She didn't leave the sofa all night.
+! countess: Sie hat die Tür selbst aufgemacht.
+= She opened the door herself.
+! lindqvist: Er wartete in seinem Abteil, mit zwei Tassen.
+= He was waiting in his compartment, with two cups.
++moment 0:55 singer=klavier doctor=sofa countess=acht lindqvist=sieben
+Der Ruck. Überall geht das Licht aus.
+= The jolt. The lights go out everywhere.
+! singer: Das Klavier hörte mitten im Takt auf. Bis dahin hat sie gespielt.
+= The piano stopped in the middle of a bar. Until then she had been playing.
+! countess: Sie saß im Dunkeln auf ihrem Bett.
+= She was sitting on her bed in the dark.
++moment 0:57 singer=gang doctor=sofa countess=acht lindqvist=sieben
+Drei Tropfen Wachs fallen auf den Läufer.
+= Three drops of wax fall on the carpet.
+! singer: Das Wachs auf dem Läufer kam von ihrer Kerze.
+= The wax on the carpet came from her candle.
+! doctor: Sie blieb sitzen und sagte die letzte Seite auf.
+= She stayed where she was, reciting the last page.
++moment 0:59 singer=sieben doctor=sofa countess=acht lindqvist=sieben liegt=lindqvist
+Es wird kalt im Zug.
+= It turns cold on the train.
+! singer: Das Fenster wurde von innen geöffnet. Die Gräfin hörte zwei Stimmen.
+= The window was opened from the inside. The Countess heard two voices.
+! countess: Sie hörte alles durch die Wand. Nebenan war sie nicht.
+= She heard everything through the wall. She wasn't next door.
++moment 1:05 singer=klavier doctor=sofa countess=acht lindqvist=sieben liegt=lindqvist
+Eine Laterne kommt. Das Klavier spielt.
+= A lantern comes. The piano is playing.
+! singer: Ein Klavier spielt nicht von allein. Und du hast es gehört.
+= A piano doesn't play by itself. And you heard it.
++ende
+Fünf Augenblicke. Nichts klemmt. Du hättest gern noch einmal geniest und dabei alles umgeworfen.
+= Five moments. Nothing jams. You would have liked to sneeze once more and knock everything over.
+@fakt ne_hergang gedanke bleibt
+# Rubys Weg durch die Dunkelheit
+= Ruby's way through the dark
+Sie ging mit dem linken Leuchter in Abteil sieben, öffnete das Fenster einen Spalt und saß um fünf nach eins wieder am Klavier.
+= She went into Compartment Seven with the left candlestick, opened the window a crack and was back at the piano by five past one.
+
+// ---------------------------------------------------------------- Ruby vor der Tür
+
+@ereignis e_weg wenn=raetsel:r_hergang zu=am_salonofen
+# Ein leerer Hocker
+= An Empty Stool
+Der Hocker am Klavier ist leer. Einer der Leuchter auch. Hinten im Gang bewegt sich ein kleines Licht.
+= The piano stool is empty. So is one of the candlesticks. At the far end of the corridor a small light is moving.
++personen singer=vor_abteil_7
+@gespraech singer wenn=ereignis:e_licht
+Sie steht mit dem Rücken zu dir. Sie hört dich nicht, oder sie tut so.
+= She is standing with her back to you. She doesn't hear you, or pretends not to.
++nichts
+singer: Gute Nacht, Honey. Es ist spät.
+= Good night, honey. It's late.
+@stelle ganglicht ort=12.5/9.5 wenn=ereignis:e_weg,!ne_ruby_tuer
+# Ein Licht im Gang
+= A light in the corridor
+Ruby steht vor Abteil sieben. Sie hat eine Kerze in der Hand und die andere Hand an der Tür. Sie redet mit jemandem, der nicht mehr antwortet.
+= Ruby is standing outside Compartment Seven. She has a candle in one hand and the other on the door. She is talking to somebody who no longer answers.
++griff lauschen raetsel=l_ruby6 gibt=ne_ruby_tuer
+# Stehen bleiben
+= Stand still
+Sie bläst die Kerze aus und geht an dir vorbei, so nah, dass ihr Mantel deinen Ärmel streift. Sie sieht dich nicht. Ihre Schritte sind alle gleich schwer.
+= She blows out the candle and walks past you, so close that her coat brushes your sleeve. She doesn't see you. All her steps are equally heavy.
+@raetsel l_ruby6 art=schleichen
+# Vor Abteil sieben
+= Outside Compartment Seven
+Ruby spricht mit einer Tür. Bleib im Dunkeln.
+= Ruby is talking to a door. Stay in the dark.
+$ art: "belauschen"
+$ ort: "vor_abteil_7"
+$ leute: ["singer"]
+$ schwer: "leicht"
+$ ich: "12.5/9.5"
++saetze
+singer: Sie haben gelächelt. Warum haben Sie gelächelt, Mister?
+= You were smiling. Why were you smiling, mister?
+singer: Ich habe Ja gesagt. Ich dachte, dann ist es schneller vorbei.
+= I said yes. I thought it'd be over quicker that way.
+singer: Sie hatten etwas in der Hand. Ich sehe es immer wieder. Was hatten Sie da in der Hand?
+= You had something in your hand. I keep seeing it. What was that in your hand?
++entdeckt
+singer: Wer ist da? Ach, Sie. Ich wollte nur nachsehen, ob abgeschlossen ist.
+= Who's there? Oh, you. I was just checking if it's locked.
+! Sie weiß es nicht. Sie hat zugeschlagen, bevor er fertig war, und seit zwei Tagen fragt sie sich, was noch gekommen wäre.
+= She doesn't know. She struck before he had finished, and for two days she has been asking herself what else was to come.
+@fakt ne_ruby_tuer aussage bleibt
+# „Warum haben Sie gelächelt?“
+= “Why were you smiling?”
+Ruby war in der Dunkelheit bei Lindqvist. Er hielt ihr etwas hin, und sie weiß bis heute nicht, was es war.
+= Ruby was with Lindqvist in the dark. He was holding something out to her, and to this day she doesn't know what it was.
+
+// ---------------------------------------------------------------- Bericht, Schluss
+
+@bericht wenn=ne_ruby_tuer
+# Dienstbuch, Sonntag, zwei Uhr früh
+= Notebook, Sunday, two in the morning
+In der Tatnacht war das Klavier {dauer} lang still. Die beste Zeugin hatte {zeuge}, und ich hatte unrecht.
+= On the night of the murder the piano was silent for {dauer}. The best witness had {zeuge}, and I was wrong.
+Wer ging, ging {gang}. Er hat gelächelt und ihr {ding} hingehalten.
+= Whoever walked there walked {gang}. He was smiling and holding out {ding} to her.
+? Wer das Klavier am besten hörte, hörte es mit den Händen.
+= The person who heard the piano best heard it with his hands.
+? Lindqvist hielt es noch in der Faust, als ihr ihn gefunden habt.
+= Lindqvist still had it in his fist when you found him.
++liste zeit dauer=2
+- fünf Minuten
+= five minutes
+- zehn Minuten
+= ten minutes
+- eine Stunde
+= an hour
++liste zeugen zeuge=1
+- die Hand am Boden
+= a hand on the floor
+- das Ohr am Klavier
+= an ear to the piano
+- die Augen offen
+= both eyes open
++liste art gang=3
+- sehr klein und sehr schnell
+= in very small, very quick steps
+- langsam und mit Pausen
+= slowly, with pauses
+- im Takt eines Liedes
+= to the beat of a song
++liste sachen ding=1
+- einen Schlüssel
+= a key
+- eine Rechnung
+= a bill
+- ein Ei
+= an egg
+
+@ding kleiderschrank_schlafwagen
+Zwischen den Bademänteln steht Nagl und zieht sich trockene Socken an. „Besetzt“, sagt er würdevoll.
+= Among the dressing gowns stands Nagl, putting on dry socks. “Occupied,” he says with dignity.
+@ding cabinet_20_9
+Auf den Noten liegt ein Bogen mit Rubys Schrift. Eine einzige Zeile, siebenmal angefangen und siebenmal durchgestrichen: „Und nennt mich einer …“
+= On top of the sheet music lies a page in Ruby's handwriting. A single line, begun seven times and crossed out seven times: “And if somebody calls me …”
+@ding spuele_bordkueche
+Zwei Kohlblätter, sauber angebissen. Morel hat wirklich alles nachgestellt.
+= Two cabbage leaves, each with a neat bite taken out of it. Morel really did re-enact everything.
+@gespraech nagl
+nagl: Mich haben Sie nicht gefragt, wo ich gestern um fünf vor eins war. Auf dem Berg! Es war herrlich.
+= You didn't ask me where I was at five to one yesterday. On the mountain! It was glorious.
++thema adler
+# Was erzählt man im Tal über das Bankhaus Adler?
+= What are they saying in the valley about the Adler Bank?
+nagl: Der Direktor telegrafiert jede Stunde, ob Herr Lindqvist gut angekommen ist. Er klingt nicht besorgt. Er klingt wie einer, der wissen will, wann der Laden zumacht.
+= The director sends a telegram every hour asking whether Mr Lindqvist has arrived safely. He doesn't sound worried. He sounds like somebody who wants to know when the shop closes.
++nichts
+nagl: Zu wenig Porto.
+= Insufficient postage.
+@gespraech countess wenn=ereignis:e_licht
+countess: Ich habe ihr die Kerzen gegeben. Mit meinen eigenen Händen. Ich sagte noch: Geben Sie auf sich acht, mein Kind.
+= I gave her the candles. With my own hands. I even said: Take care of yourself, my child.
++nichts
+countess: Lassen Sie mich ein wenig sitzen.
+= Let me sit for a while.
+@gespraech waiter wenn=ereignis:e_licht
+waiter: Es war sehr lebensecht. Herr Brändli hat diesmal zuerst gegrüßt.
+= It was very true to life. This time Mr Brändli said good evening first.
++thema mude
+# Sie sollten schlafen.
+= You should get some sleep.
+waiter: Um sechs setze ich Wasser auf. Für ein Ei. Ich weiß, es ist Unsinn. Aber wenn ich es nicht tue, ist es wirklich wahr.
+= At six I put the water on. For an egg. I know it's nonsense. But if I don't, then it's really true.
++nichts
+waiter: Pst. Dessert träumt.
+= Shh. Dessert is dreaming.
+@gespraech secretary wenn=ereignis:e_licht
+Greta hat die Haube wieder über die Maschine gezogen.
+= Greta has put the cover back on her machine.
++thema klavier wenn=verhoer:v_doctor
+# Sie saßen im Speisewagen. Haben Sie gemerkt, dass das Klavier still war?
+= You were sitting in the dining car. Did you notice that the piano was silent?
+secretary: Ja.
+= Yes.
+ich: Und warum haben Sie das niemandem gesagt?
+= And why didn't you tell anyone?
+secretary: Sie haben am ersten Morgen zu Miss Lafleur gesagt, Sie hätten sie im Dunkeln spielen hören. Ich dachte, Sie wissen es besser. Sie sind der Zeuge.
+= On the first morning you told Miss Lafleur that you had heard her playing in the dark. I thought you knew better. You are the witness.
+Es stimmt. Genau das hast du gesagt. Du hast ihr das Alibi selbst geschenkt.
+= It is true. That is exactly what you said. You gave her that alibi yourself.
++nichts
+secretary: Soll ich das abtippen?
+= Shall I type that up?
+@gespraech student wenn=ereignis:e_licht
+student: Ich bin eingeschlafen! Mitten im Schnarchen! Es war ein Versehen!
+= I fell asleep! In the middle of snoring! It was an accident!
++nichts
+student: Theoretisch ja.
+= In theory, yes.
+@gespraech watchmaker wenn=ereignis:e_licht
+watchmaker: Vier Sekunden Abweichung. Gestern war ich pünktlicher.
+= Four seconds out. I was more punctual yesterday.
++nichts
+watchmaker: Moment, bitte. Ich trage es ein.
+= One moment, please. I'm writing it down.
+
+@ereignis e_warten wenn=bericht,ne_im_takt zu=am_salonende
+# Zwei Uhr
+= Two O'Clock
+Ruby sitzt auf dem Sofa, die Knie angezogen. Doktor Szabó sitzt neben ihr und liest ihr vor, die letzte Seite zuerst. Um sieben kommt die Fräse.
+= Ruby is sitting on the sofa with her knees drawn up. Doctor Szabó is sitting next to her, reading to her, last page first. The plough will come at seven.
+Du könntest es ihr jetzt sagen. Du könntest sie auch noch vier Stunden lang Ruby Lafleur sein lassen.
+= You could tell her now. You could also let her be Ruby Lafleur for four more hours.
++wahl
+# Was tust du?
+= What do you do?
+++option warten gibt=g_ne_ruby_zeit
+# Ich lasse sie schlafen. Bis sechs.
+= I let her sleep. Until six.
+Du legst ihr deine Decke über die Füße. Sie macht die Augen auf. „Sie wissen es“, sagt sie. Es ist keine Frage. „Um sechs“, sagst du. Sie nickt und macht die Augen wieder zu.
+= You put your blanket over her feet. She opens her eyes. “You know,” she says. It isn't a question. “At six,” you say. She nods and closes her eyes again.
+++option sagen gibt=g_ne_ruby_sofort
+# Ich sage ihr, dass ich es weiß.
+= I tell her that I know.
+„Das Klavier war still“, sagst du leise. Sie sieht auf ihre Hände. „Ich hab gehofft, Sie schnarchen lauter“, sagt sie. Dann: „Darf ich bis sechs warten? Ich will es nicht im Dunkeln erzählen.“
+= “The piano was silent,” you say quietly. She looks at her hands. “I was hoping you snored louder,” she says. Then: “Can I wait until six? I don't want to tell it in the dark.”
+
+@abspann
+Du setzt dich an deinen Tisch und bist hellwach, zum ersten Mal in diesem Urlaub.
+= You sit down at your table, wide awake for the first time on this holiday.
+Es gibt nur noch zwei Fragen. Was hat Ruby gelesen? Und was hat Viktor Lindqvist geglaubt, das sie gelesen hat?
+= There are only two questions left. What did Ruby read? And what did Viktor Lindqvist believe she had read?
+Im Salonwagen ist es jetzt still. So still, wie es gestern war. Nur dass es diesmal jemand merkt.
+= It is quiet in the lounge car now. As quiet as it was yesterday. Except that this time somebody notices.
