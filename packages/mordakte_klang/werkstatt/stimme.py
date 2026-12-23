@@ -32,6 +32,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from reden import ZITAT, leute, sprecher
+
 RATE = 24000
 
 # Je Sprache: Stimme und Sprachmodell. Überall erzählt dieselbe gespendete Stimme.
@@ -153,6 +155,18 @@ def kapitelzeilen(k):
     yield from zeilen('abspann', k.get('abspann'))
 
 
+def mit_umfeld(k):
+    """Wie `kapitelzeilen`, dazu wer zuletzt geredet hat und was in derselben Szene davor stand: (…, Partner, davor)."""
+    szenen = [(x.get('person'), {art: [x]}) for art in ('gespraeche', 'verhoere') for x in k.get(art, ())]
+    szenen += [(None, {'ereignisse': [x]}) for x in k.get('ereignisse', ())]
+    szenen += [(None, {a: v}) for a, v in k.items() if a in ('vorspann', 'stellen', 'raetsel', 'schluesse', 'abspann')]
+    for partner, szene in szenen:
+        davor = []
+        for wo, wer, text in kapitelzeilen(szene):
+            yield wo, wer, text, partner, davor[-6:]
+            davor.append((wer, text))
+
+
 def besetzt(kapitel, akte, wer):
     """Stimme einer Person im Kapitel: erst das Kapitel selbst, dann seine Reihe, dann die Akte, auf deren Karte es spielt, dann das Team von heute. Spielt es an einem eigenen Schauplatz wie dem Gefängnis, bleibt die Besetzung der Reihe."""
     reihe = kapitel.rsplit('_', 1)[0]
@@ -184,10 +198,22 @@ def klangstellen(plan, text):
 
 # Woraus eine Zeile kommt, wenn man sie in einem Handgriff hört.
 TECHNIK = {'band': 'band', 'anruf': 'telefon', 'probe': 'telefon'}
+# Dieses Wort haben die Bearbeiter aus einer anderen Aufnahme geholt. Man hört es: Drum herum ist ein anderes Zimmer.
+FREMDES_WORT = {'de': 'Donnerstag', 'en': 'Thursdays'}
+
+
+def rollen_der_reden(k, text, wer, partner, davor):
+    """Je Anführung im Erzähltext die Rolle, die sie spricht, oder `None` für den Erzähler. Ein Eintrag mit `wer` in kapitelzitate.json geht vor: eine Person oder `null`."""
+    personen = sprecher(text, wer, partner, davor)
+    for i, rede in enumerate(ZITAT.findall(text)):
+        for z in KAPITELZITATE.get(k['id'], ()):
+            if 'wer' in z and z['de'] in rede:
+                personen[i] = z['wer']
+    return [besetzt(k['id'], k['akte'], p) if p else None for p in personen]
 
 
 def kapitel(repo, arbeit, *nur):
-    alle, fehlt = {}, {}
+    alle, fehlt, personen = {}, {}, leute(repo)
     for f in sorted((repo / 'content/ermittlung').glob('*/*.json')):
         k = json.loads(f.read_text())
         if nur and k['id'] not in nur:
@@ -197,24 +223,28 @@ def kapitel(repo, arbeit, *nur):
         besonders = {(wer, text): rolle for name, rolle in BESETZUNG['kapitel'].get(k['id'], {}).items() if '@' in name for art in ('verhoere', 'ereignisse') for x in k.get(art, ()) if x['id'] == name.split('@')[1]
                      for _, wer, text in kapitelzeilen({art: [x]}) if wer == name.split('@')[0]}
         t = {}
-        for wo, wer, text in kapitelzeilen(k):
+        for wo, wer, text, partner, davor in mit_umfeld(k):
             if wer == 'ich' or not re.search(r'\w', text):
                 continue
+            reden = rollen_der_reden(k, text, personen[f.parent.name], partner, davor) if not wer else []
             rolle = besonders.get((wer, text)) or besetzt(k['id'], k['akte'], wer) if wer else [STIMME, 0]
             if not rolle:
                 fehlt.setdefault(k['id'], set()).add(wer)
                 continue
             if wo in TECHNIK:
-                rolle = [*rolle[:2], TECHNIK[wo]]
+                rolle = [*rolle[:2], TECHNIK[wo], *(['geklebt'] if wo == 'anruf' and 'geklebt' in rolle else [])]
             text = tafel.get(text) if tafel else text
             if text:
-                # Kennung: Stelle, Person, Nummer und die Rolle, damit `teile` sie nicht noch einmal suchen muss.
-                t[f'{wo}|{wer}|{len(t)}|{json.dumps(rolle)}'] = text
+                if any(reden) and len(ZITAT.findall(text)) != len(reden):
+                    print('Zahl der Reden weicht ab:', k['id'], text)
+                    reden = []
+                # Kennung: Stelle, Person, Nummer und die Rolle, damit `teile` sie nicht noch einmal suchen muss. Dahinter, falls im Erzähltext jemand redet, je Anführung die Rolle.
+                t['|'.join([wo, wer or '', str(len(t)), json.dumps(rolle), *(map(json.dumps, reden) if any(reden) else ())])] = text
         alle[f"kapitel/{k['id']}"] = t
     arbeit.mkdir(parents=True, exist_ok=True)
     (arbeit / 'texte.json').write_text(json.dumps(alle, ensure_ascii=False, indent=1))
-    for k, leute in fehlt.items():
-        print('ohne Stimme in', k, *sorted(leute))
+    for k, wen in fehlt.items():
+        print('ohne Stimme in', k, *sorted(wen))
     print({a.split('/')[1]: f"{len(t)} Zeilen, {sum(len(x.split()) for x in t.values())} Wörter" for a, t in alle.items()}, len(liste(arbeit)), 'Abschnitte')
 
 
@@ -280,10 +310,10 @@ def abschnitte(text, laenge=190):
 KAPITELZITATE = json.loads((Path(__file__).parent / 'kapitelzitate.json').read_text())
 
 
-def zitate(kapitel, text, rolle):
-    """Teilt [text] an den Anführungszeichen, wenn eine der Reden darin eine eigene Stimme hat: (Satz, Rolle)."""
-    stuecke = re.split(r'[„“]([^“”]*)[“”]', text)
-    eigene = [next((z['rolle'] for z in KAPITELZITATE.get(kapitel, ()) if z[KURZ] and z[KURZ] in rede), None) for rede in stuecke[1::2]]
+def zitate(kapitel, text, rolle, reden=()):
+    """Teilt [text] an den Anführungszeichen, wenn eine der Reden darin eine eigene Stimme hat: (Satz, Rolle). [reden] sind die Rollen, die `reden.py` je Anführung gefunden hat."""
+    stuecke = ZITAT.split(text)
+    eigene = [next((z['rolle'] for z in KAPITELZITATE.get(kapitel, ()) if 'rolle' in z and z[KURZ] and z[KURZ] in rede), reden[i] if i < len(reden) else None) for i, rede in enumerate(stuecke[1::2])]
     if not any(eigene):
         yield text, rolle
         return
@@ -309,9 +339,15 @@ def teile(akte, kennung, text):
         return tatmoment(text)
     if akte.startswith('kapitel/'):
         stimme, *lage = json.loads(kennung.split('|')[3])
+        if 'geklebt' in lage:
+            # Aus alten Aufnahmen zusammengesetzt: jedes Stück für sich gesprochen, das fremde Wort noch einmal extra.
+            stuecke = re.split(rf'(?<=[.!?]) |(?={FREMDES_WORT[KURZ]})', text)
+            return [(s.strip(), stimme, (*lage, 'teppich') if s.startswith(FREMDES_WORT[KURZ]) else (*lage,)) for s in stuecke]
+        reden = [json.loads(r) for r in kennung.split('|')[4:]]
         folge = []
         for stueck, klang in klangstellen(KAPITELKLANG.get(akte.split('/')[1], ()), text):
-            for satz, (wer, *wie) in zitate(akte.split('/')[1], stueck, [stimme, *lage]):
+            hier, reden = reden[:(n := len(ZITAT.findall(stueck)))], reden[n:]
+            for satz, (wer, *wie) in zitate(akte.split('/')[1], stueck, [stimme, *lage], hier):
                 folge += [(s, wer, wie[0] if len(wie) == 1 else tuple(wie)) for s in abschnitte(satz)]
             folge += [(klang, None, 0)] if klang else []
         return folge
@@ -587,12 +623,14 @@ def klangbild(x, halbtoene=None):
     ohne [halbtoene], eine Figur mit ihrer eigenen Tonlage. Dahinter kann stehen,
     woher sie kommt: `(Halbtöne, 'funk')` aus dem Radio, 'telefon', 'band' (altes
     Tonband), 'sender' (dicht am Mikrofon im Studio), 'nah' (steht leise direkt
-    neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern."""
+    neben einem), 'leise' (gefasst, langsam und so leise, dass man sich vorbeugt). 'langsam' lässt sich Zeit, 'alt' spricht langsamer und mit einem leichten Zittern. 'geklebt' ist ein
+    Satz aus Stücken: zu langsam, und niemand holt Luft; 'teppich' ist das Stück aus dem kleineren Zimmer."""
     import numpy as np
 
     halbtoene, *art = halbtoene if isinstance(halbtoene, tuple) else (halbtoene,)
 
-    laut = np.where(np.abs(x) > 0.012 * np.abs(x).max())[0]
+    # Was geklebt ist, beginnt erst mit dem Wort: Der Atem davor bleibt weg.
+    laut = np.where(np.abs(x) > (0.06 if 'geklebt' in art else 0.012) * np.abs(x).max())[0]
     x = x[max(0, laut[0] - 480):laut[-1] + 1900].copy()
     x[:240] *= np.linspace(0, 1, 240)
     x[-1200:] *= np.linspace(1, 0, 1200)
@@ -604,9 +642,11 @@ def klangbild(x, halbtoene=None):
         # Die Figur sitzt mit im Raum: eigene Tonlage, etwas Abstand, weniger Wärme als der Erzähler.
         kette = 'highpass=f=90,equalizer=f=2800:t=q:w=1:g=1.5,aecho=0.9:0.6:13|23|37:0.10|0.07|0.05'
         kette = next((HERKUNFT[a] for a in art if a in HERKUNFT), kette)
-        langsam = {'alt', 'leise', 'langsam'} & {*art}
+        langsam = {'alt', 'leise', 'langsam', 'geklebt'} & {*art}
         if halbtoene or langsam:
             kette = f'rubberband=pitch={2 ** (halbtoene / 12):.4f}:tempo={0.93 if langsam else 1}:formant=shifted,' + kette
+        if 'teppich' in art:
+            kette = 'lowpass=f=1900,aecho=0.8:0.9:5|9|14|21:0.42|0.34|0.26|0.18,' + kette
         # Beides vor der Tonlage: Hinter rubberband läuft vibrato aus dem Ruder.
         if 'band' in art:
             kette = 'vibrato=f=0.8:d=0.04,' + kette
@@ -657,7 +697,8 @@ def aufnahme(arbeit, fertig, folge, ziel, knapp=False, stellen=None):
             continue
         x, _ = sf.read(arbeit / 'roh' / f'{kennzahl(s, stimme)}_{e["bester"]}.wav')
         if zuvor:
-            ton.append(np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
+            geklebt = isinstance(halbtoene, tuple) and 'geklebt' in halbtoene
+            ton.append(np.zeros(int((0.02 if 'teppich' in halbtoene else 0.13) * RATE)) if geklebt else np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
         ton.append(klangbild(x, None if stimme == STIMME else halbtoene))
         zuvor = stimme
     ton = np.concatenate([*ton, np.zeros(int((0.12 if knapp else 0.42) * RATE))])

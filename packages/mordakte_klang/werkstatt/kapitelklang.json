@@ -33,6 +33,25 @@
   {"de": "ein Getränk.", "en": "one drink.", "klang": "szene_pausenzeichen", "laut": 0.55, "halt": 5200},
   {"de": "Vier Töne.", "en": "Four notes.", "klang": "szene_pausenzeichen", "laut": 0.22, "halt": 4600}
  ],
+ "geschichte_04": [
+  {"de": "mit einem Finger.", "en": "with one finger.", "klang": "klick", "laut": 0.6, "halt": 500},
+  {"de": "Die Tür fällt zu.", "en": "The door closes.", "klang": "tuer", "laut": 0.6, "halt": 1100},
+  {"de": "Es klingelt genau im richtigen Moment.", "en": "It rings at exactly the right moment.", "klang": "telefon", "laut": 0.6, "halt": 1700},
+  {"de": "brummt ein Motor.", "en": "An engine is humming by the courtyard gate.", "klang": "szene_motor", "laut": 0.75, "halt": 3900},
+  {"de": "pfeift die Melodie vom Nachtradio.", "en": "whistling the tune from Night Radio.", "klang": "szene_pfeifen", "laut": 0.7, "halt": 4000},
+  {"de": "Es läutet.", "en": "The bell rings.", "klang": "szene_klingel", "laut": 0.6, "halt": 1300},
+  {"de": "geht das Licht aus.", "en": "The light goes out in the stairwell.", "klang": "licht", "laut": 0.7, "halt": 900},
+  {"de": "Es geht wieder an.", "en": "It comes back on.", "klang": "licht", "laut": 0.6, "halt": 700},
+  {"de": "spannt den Schirm auf", "en": "opens her umbrella", "klang": "szene_schirm", "laut": 0.75, "halt": 1100},
+  {"de": "keinen Schritt.", "en": "a single footstep in the street.", "klang": "stille", "laut": 0, "halt": 900},
+  {"de": "Du kennst den Schritt auf der Treppe.", "en": "You know that step on the stairs.", "klang": "fern_schritte", "laut": 0.7, "halt": 2100},
+  {"de": "Das Wachs bricht.", "en": "The wax breaks.", "klang": "siegel", "laut": 0.8, "halt": 1100},
+  {"de": "Dann beginnt es zu rieseln.", "en": "Then something begins to trickle.", "klang": "szene_sand", "laut": 0.9, "halt": 3600},
+  {"de": "Er rührt im Topf.", "en": "He is stirring a pot.", "klang": "szene_ruehren", "laut": 0.6, "halt": 3500},
+  {"de": "Es klickt.", "en": "It clicks.", "klang": "szene_klick", "laut": 0.7, "halt": 700},
+  {"de": "Es rieselt noch, als längst alle sitzen.", "en": "It goes on trickling long after everyone has sat down.", "klang": "szene_sand", "laut": 0.5, "halt": 2300},
+  {"de": "Du blätterst um.", "en": "You turn the page.", "klang": "blatt", "laut": 0.7, "halt": 900}
+ ],
  "ravensmoor_01": [
   {"de": "Ein Gong schlägt", "en": "A gong sounds", "klang": "szene_gong", "laut": 0.8, "halt": 2300},
   {"de": "knarrt eine Diele", "en": "A floorboard creaks", "klang": "fern_knarz", "laut": 0.9, "halt": 900},

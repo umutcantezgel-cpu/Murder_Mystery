@@ -54,6 +54,11 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_ruder': (_ruder, -25),
   'szene_hufe': (_hufe, -23),
   'szene_ofen': (_ofen, -26),
+  'szene_motor': (_motor, -24),
+  'szene_pfeifen': (_pfeifen, -25),
+  'szene_schirm': (_schirm, -20),
+  'szene_sand': (_sand, -29),
+  'szene_ruehren': (_ruehren, -25),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -682,6 +687,114 @@ Bus _ofen(KlangZufall z) {
     _moden(p, z, t, 0.24 * math.pow(z.naechste(), 3), [(f, 1, 0.008), (f * 0.6, 0.5, 0.012)]);
   }
   return _raum(p, raum: Raum.neu(0.6, vor: 0.006, dumpf: 0.6, samen: 966), hall: 0.3, nach: 0.5);
+}
+
+/// Ein Lieferwagen im Hof: Er tuckert heran, stottert aus, die Tür fällt zu.
+Bus _motor(KlangZufall z) {
+  const aus = 2.7;
+  final p = Float64List(_n(4.6));
+  final bauch = Filter.band(88, q: 1.6), kasten = Filter.band(215, q: 1.2), blech = Filter.band(520, q: 1.4), wand = Wanderer(z, 3);
+  var ph = 0.0, zylinder = 0, druck = 0.0, schlag = 1.0;
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate;
+    // Vier Zylinder, einer davon müde. Nach dem Abstellen dreht er noch ein paar Mal nach.
+    final dreht = s < aus ? 25.0 + 7 * math.exp(-s / 0.5) + 0.8 * wand.schritt() : 25.0 * math.exp(-(s - aus) / 0.35);
+    if ((ph += dreht / musikRate) >= 1 && dreht > 5) {
+      ph -= 1;
+      zylinder = (zylinder + 1) % 4;
+      schlag = (zylinder == 2 ? 0.6 : 1.0) * (0.85 + 0.3 * z.naechste());
+      druck = schlag;
+    }
+    druck *= math.exp(-1 / (musikRate * 0.006));
+    final n = druck * (0.7 + 0.5 * z.rauschen()), nah = 0.25 + 0.75 * weich(s / 1.9);
+    p[i] = nah * weich(s / 0.25) * (bauch.schritt(n) * 1.5 + kasten.schritt(n) * 0.8 + blech.schritt(n) * 0.28 * nah);
+  }
+  _moden(p, z, 3.45, 0.05, const [(1240, 1, 0.02), (2650, 0.6, 0.015)]);
+  _stoss(p, z, 3.95, 0.5, 0.03, Filter.band(260, q: 0.7));
+  _moden(p, z, 3.95, 0.34, const [(74, 1, 0.11), (132, 0.8, 0.08), (318, 0.4, 0.05), (790, 0.14, 0.04)]);
+  return _raum(p, raum: Raum.neu(0.9, vor: 0.03, dumpf: 0.65, samen: 967), hall: 0.3, nach: 0.7);
+}
+
+/// Jemand pfeift die Melodie vom Nachtradio, gut gelaunt und nicht ganz genau.
+Bus _pfeifen(KlangZufall z) {
+  const weise = [(74, 0.5), (77, 0.5), (85, 1.0), (81, 1.0), (82, 0.5), (79, 0.5), (76, 1.0), (74, 2.2)];
+  const schlag = 0.46;
+  final p = Float64List(_n(schlag * weise.fold(0.0, (a, t) => a + t.$2) + 0.2));
+  final hauch = Filter.band(1700, q: 3), wand = Wanderer(z, 5);
+  var ab = 0.05, ph = 0.0, hoch = 85.6;
+  for (final (ton, laenge) in weise) {
+    final n = _n(laenge * schlag), i0 = _n(ab), ziel = ton + 12 + 0.14 * z.rauschen(), lang = laenge * schlag;
+    for (var i = 0; i < n && i0 + i < p.length; i++) {
+      final s = i / musikRate;
+      hoch += (ziel - hoch) * (1 - math.exp(-1 / (musikRate * 0.022)));
+      final f = frequenz(hoch + 0.09 * wand.schritt() + 0.22 * weich((s - 0.25) / 0.3) * math.sin(zweiPi * 5.6 * s));
+      if (i % 64 == 0) {
+        hauch.stimme(Filter.band(f, q: 3));
+      }
+      ph += zweiPi * f / musikRate;
+      final h = (0.35 + 0.65 * weich(s / 0.03)) * (0.25 + 0.75 * weich((lang - s) / 0.05)) * (laenge > 2 ? math.exp(-math.max(0, s - 0.55) / 0.3) : 1);
+      p[i0 + i] += h * (0.3 * math.sin(ph) + 0.012 * math.sin(2 * ph) + 0.05 * hauch.schritt(z.rauschen()));
+    }
+    ab += lang;
+  }
+  return _raum(p, raum: Raum.neu(1.4, vor: 0.035, dumpf: 0.55, samen: 968), hall: 0.4, nach: 1.2);
+}
+
+/// Ein Regenschirm springt auf: Der Schieber rastet ein, der Stoff schlägt an.
+Bus _schirm(KlangZufall z) {
+  final p = Float64List(_n(1.0));
+  final stoff = Filter.band(420, q: 0.6), seide = Filter.band(2300, q: 0.5);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, n = z.rauschen();
+    // Erst gleitet der Schieber, dann bläht sich das Dach.
+    final gleitet = weich(s / 0.09) * weich((0.24 - s) / 0.05), schlaegt = s < 0.2 ? 0.0 : weich((s - 0.2) / 0.02) * math.exp(-(s - 0.2) / 0.075);
+    p[i] = seide.schritt(n) * (0.08 * gleitet + 0.3 * schlaegt) + stoff.schritt(n) * 0.95 * schlaegt;
+  }
+  _moden(p, z, 0.215, 0.4, const [(96, 1, 0.07), (168, 0.6, 0.05)]);
+  _moden(p, z, 0.24, 0.12, const [(2380, 1, 0.03), (3910, 0.7, 0.025), (6150, 0.3, 0.015)]);
+  // Der Stoff zittert nach.
+  for (var k = 0; k < 6; k++) {
+    _stoss(p, z, 0.36 + 0.055 * k, 0.09 * math.exp(-k / 2.2), 0.012, Filter.band(900, q: 0.8));
+  }
+  return _raum(p, raum: Raum.neu(2.1, vor: 0.016, dumpf: 0.45, samen: 969), hall: 0.45, nach: 1.7);
+}
+
+/// Sand läuft aus einem Spalt: erst ein paar Körner, dann ein feiner Faden,
+/// der auf Papier fällt und nicht aufhört.
+Bus _sand(KlangZufall z) {
+  const ende = 5.2;
+  final p = Float64List(_n(ende));
+  final faden = Filter.band(5200, q: 0.6), haufen = Filter.band(1900, q: 0.8), wand = Wanderer(z, 7);
+  double fluss(double s) => math.pow(weich((s - 0.5) / 1.8), 1.5) * weich((ende - s) / 1.4);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, n = z.rauschen(), h = fluss(s) * (0.7 + 0.3 * wand.schritt());
+    p[i] = h * (0.16 * faden.schritt(n) + 0.07 * haufen.schritt(n));
+  }
+  for (var t = 0.05; t < ende - 0.5; t += 0.16 * math.exp(-1.1 * math.min(t, 2.6)) * (0.3 + 1.4 * z.naechste())) {
+    final f = 2600 + 5200 * z.naechste();
+    _moden(p, z, t, 0.11 * (0.2 + 0.8 * math.pow(z.naechste(), 2)) * weich((ende - t) / 1.4), [(f, 1, 0.004), (f * 0.47, 0.4, 0.006)]);
+  }
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.005, dumpf: 0.55, samen: 970), hall: 0.18, nach: 0.4);
+}
+
+/// Der Kochlöffel im Topf: drei Runden durch dicke Suppe, einmal abgeklopft.
+Bus _ruehren(KlangZufall z) {
+  final p = Float64List(_n(3.9));
+  final boden = Filter.band(640, q: 1.1), suppe = Filter.band(300, q: 1.4), wand = Wanderer(z, 10);
+  for (var i = 0; i < _n(3.05); i++) {
+    final s = i / musikRate, n = z.rauschen(), runde = math.sin(zweiPi * (s / 0.98) - 0.6), h = weich(s / 0.2) * weich((3.0 - s) / 0.25);
+    p[i] = h * (boden.schritt(n) * 0.2 * (0.25 + 0.75 * math.max(0, runde)) * (0.6 + 0.4 * wand.schritt()) + suppe.schritt(n) * 0.26 * (0.5 - 0.5 * runde));
+  }
+  for (var k = 0; k < 3; k++) {
+    // Einmal je Runde streift der Löffel den Rand, dazu eine Blase.
+    _moden(p, z, 0.42 + 0.98 * k, 0.07, const [(870, 1, 0.12), (1930, 0.45, 0.09), (3240, 0.2, 0.05), (240, 0.8, 0.03)]);
+    final f = 260 + 160 * z.naechste();
+    _moden(p, z, 0.8 + 0.9 * k + 0.2 * z.naechste(), 0.13, [(f, 1, 0.035), (f * 1.35, 0.6, 0.025)]);
+  }
+  for (final (t, a) in const [(3.22, 0.2), (3.4, 0.24)]) {
+    _moden(p, z, t, a, const [(410, 0.9, 0.03), (905, 1, 0.16), (1985, 0.5, 0.12), (3300, 0.22, 0.07)]);
+  }
+  return _raum(p, raum: Raum.neu(0.6, vor: 0.006, dumpf: 0.55, samen: 971), hall: 0.25, nach: 0.5);
 }
 
 /// Die Tischglocke im Speisesaal, kräftig geschüttelt.

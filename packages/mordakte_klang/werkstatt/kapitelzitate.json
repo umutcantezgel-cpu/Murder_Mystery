@@ -1,4 +1,7 @@
 {
+ "geschichte_01": [
+  {"de": "Es ist offen. Es war immer offen.", "wer": "marlies"}
+ ],
  "geschichte_03": [
   {"de": "Guten Abend, meine Damen und Herren", "en": "Good evening, ladies and gentlemen", "rolle": ["fantine", -0.5, "band"]},
   {"de": "Hier ist das Fernsehhaus Tannenhöhe", "en": "This is the Television House at Fir Hill", "rolle": ["fantine", -0.5, "band"]},
@@ -6,12 +9,65 @@
   {"de": "Es war nicht die Leitung", "en": "It wasn’t the line", "rolle": ["eve", 0, "telefon"]},
   {"de": "Ich bin Tontechnikerin", "en": "I’m a sound technician", "rolle": ["eve", 0, "telefon"]},
   {"de": "Sie waren nett", "en": "They were nice", "rolle": ["eve", 0, "telefon"]},
-  {"de": "Seit Anfang November", "en": "Since early November", "rolle": ["eve", 0, "telefon"]}
+  {"de": "Seit Anfang November", "en": "Since early November", "rolle": ["eve", 0, "telefon"]},
+  {"de": "Ein bisschen.", "wer": null},
+  {"de": "Jemand möchte, dass ich Ihnen misstraue", "wer": null}
+ ],
+ "schlosskeller_05": [
+  {"de": "Wenn das jemand fotografiert", "wer": "schneider"},
+  {"de": "bleibt das Tor bis Montag zu", "wer": "schneider"}
+ ],
+ "schlosskeller_08": [
+  {"de": "Guten Morgen", "wer": "ebert"},
+  {"de": "Schneider? Warum tragen Sie Rentiere?", "wer": "ebert"}
+ ],
+ "gewoelbe_01": [
+  {"de": "Glück auf.", "wer": "burgwart"},
+  {"de": "Da geht heute keiner mehr durch", "wer": "burgwart"},
+  {"de": "Auch kein Wagen.", "wer": "burgwart"}
+ ],
+ "gewoelbe_02": [
+  {"de": "Sie sagte: Meine Lampe ist fast leer", "wer": "elif"},
+  {"de": "Hab ich dich!", "wer": "burgwart"},
+  {"de": "Beobachten", "en": "Keep an eye on him", "rolle": ["mary", 0, "telefon"]},
+  {"de": "Alle fünfzehn Minuten wecken", "en": "Wake him every fifteen minutes", "rolle": ["mary", 0, "telefon"]}
+ ],
+ "gewoelbe_03": [
+  {"de": "Und keiner fragt mich, ob ich mitmach", "wer": "burgwart"}
+ ],
+ "gewoelbe_06": [
+  {"de": "Ich hab gesagt, ich frag nicht, wer", "wer": "burgwart"},
+  {"de": "Dann frag ich nicht, wer.", "wer": "burgwart"}
+ ],
+ "gewoelbe_07": [
+  {"de": "Noch mal. Von vorn.", "wer": "merle"},
+  {"de": "Und du hast nichts gesagt?", "wer": "merle"}
+ ],
+ "gewoelbe_08": [
+  {"de": "Viel Spaß beim Nachfeiern", "wer": "fatma"},
+  {"de": "Hier ist Post gekommen. Schwarz", "wer": "fatma"},
+  {"de": "Ich habe sie nicht aufgemacht. Doch", "wer": "fatma"},
+  {"de": "Geh ans Telefon.", "wer": "fatma"},
+  {"de": "Bitte.", "wer": "fatma"},
+  {"de": "Walter fährt mich. Er sagt", "wer": "fatma"},
+  {"de": "Ich stehe vor einem sehr großen Tor", "wer": "fatma"}
+ ],
+ "gewoelbe_09": [
+  {"de": "So. Wer macht jetzt die Kartoffeln?", "wer": "burgwart"},
+  {"de": "Drei Schrauben fehlen", "wer": "kamil"},
+  {"de": "Die sind noch hier irgendwo", "wer": "kamil"}
  ],
  "ravensmoor_09": [
   {"de": "Dreißig Jahre lang habe ich gesagt", "en": "For thirty years I have said", "rolle": ["paul", 1, "alt"]},
   {"de": "Pell ist nicht mein Sohn", "en": "Pell is not my son", "rolle": ["paul", 1, "alt"]},
   {"de": "Es war gelogen. Morgen gehört ihm alles", "en": "It was a lie. Tomorrow everything is his", "rolle": ["paul", 1, "alt"]},
-  {"de": "Falls ich es wieder nicht sage", "en": "In case I fail to say it again", "rolle": ["paul", 1, "alt"]}
+  {"de": "Falls ich es wieder nicht sage", "en": "In case I fail to say it again", "rolle": ["paul", 1, "alt"]},
+  {"de": "Ich habe nichts gesehen", "wer": "bodkin"},
+  {"de": "Das trage ich ein.", "wer": "bodkin"},
+  {"de": "Das hat der Neue gemacht", "en": "The new one did that", "rolle": ["charles", 2, "nah"]},
+  {"de": "In einer halben Stunde. Und dabei", "en": "In half an hour. Humming", "rolle": ["charles", 2, "nah"]},
+  {"de": "Es wollte mal eins werden", "en": "It looked as if it had meant to be", "rolle": ["charles", 2, "nah"]},
+  {"de": "Regel elf", "en": "Rule eleven", "rolle": ["george", -2, "nah"]},
+  {"de": "War es denn etwas Fröhliches", "en": "Was it a cheerful one", "rolle": ["george", -2, "nah"]}
  ]
 }
