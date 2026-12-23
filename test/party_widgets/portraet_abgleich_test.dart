@@ -10,7 +10,7 @@
 //   Krawatte ohne Text: Ahmet, Olli, Can, Tim, Marek, Baran, Damir, Detektiv  →  offener Kragen
 //   Schal ohne Text: Joanna, Serkan, Azra, Damir        →  ohne
 //   Frisur laut Text: Tim Locken, Azra lange Haare       →  so gezeichnet
-//   Detektivin (nur im Druck; das Spiel kennt eine Detektivfigur): Zopf verschwand unter dem Hut,
+//   Detektivin (im Spiel und im Druck): Zopf verschwand unter dem Hut,
 //   die Büste wirkte männlich  →  lange Haare unter dem Hut (siehe detektivLook)
 // Kleine Requisiten aus den Texten (Stirnlampe, Armband, Pfeife, Notizbuch …) zeichnet die Büste
 // nicht; das ist kein Widerspruch, sie fehlen nur im Bild.

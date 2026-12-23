@@ -7525,6 +7525,12 @@ abstract class L {
   /// **'Zusatzheft {name}'**
   String druck_zusatzheft_von(String name);
 
+  /// Kopf des Streifens mit Steckbriefen und PDFs auf der Fallakte, nur auf breiten Bildschirmen
+  ///
+  /// In de, this message translates to:
+  /// **'Vor dem Abend'**
+  String get detektei_akte_vorher;
+
   /// Akte: Knopf zu Steckbriefen und Charakterübersicht
   ///
   /// In de, this message translates to:

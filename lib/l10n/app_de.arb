@@ -3329,6 +3329,10 @@
       }
     }
   },
+  "detektei_akte_vorher": "Vor dem Abend",
+  "@detektei_akte_vorher": {
+    "description": "Kopf des Streifens mit Steckbriefen und PDFs auf der Fallakte, nur auf breiten Bildschirmen"
+  },
   "detektei_akte_steckbriefe": "Steckbriefe & Übersicht",
   "@detektei_akte_steckbriefe": {
     "description": "Akte: Knopf zu Steckbriefen und Charakterübersicht"

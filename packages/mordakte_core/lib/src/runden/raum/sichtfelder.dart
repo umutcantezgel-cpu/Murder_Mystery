@@ -15,6 +15,8 @@ const raumOeffentlicheSchluessel = <String>{
   'erzaehlerLiest', 'bausteinZahl',
   // Rundenuhr und Diashow (M4): Zustand der Uhr ohne Takt (`raum/uhr_modul.dart`), Nummer des Bildes (`raum/dia_modul.dart`).
   'uhr', 'dia',
+  // `w` für eine Detektivin, sonst fehlt es: am Anfang gewählt, wird in der Einleitung vorgelesen.
+  'detektivGeschlecht',
   // Fassung (M7b): nur im langen Abend, Wert `lang`; nie Pfad, Salz oder Wertung.
   'fassung',
   // Sprache der Texte des Gastgebers; nur, wenn es nicht Deutsch ist.

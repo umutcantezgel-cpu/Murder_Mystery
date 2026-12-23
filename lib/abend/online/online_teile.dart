@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show LookDef, renderLook;
 import 'package:mordakte_core/runden.dart' show Sitz;
 
+import '../../game/detektiv_look.dart';
 import '../../l10n/lookup.dart';
 import '../../party/daten.dart';
 import '../../stil/mappe/online_bausteine.dart';
@@ -19,14 +20,16 @@ const onlineWarnTinte = Color(0xFF9A5B12);
 final _aussehen = Expando<Map<String, LookDef?>>();
 
 /// Aussehen einer Figur der Akte für Fotoabzüge; `null`, wenn Akte oder Figur
-/// fehlen (dann zeigt die Karte einen Schattenriss).
-LookDef? onlineAussehen(PartyDaten? daten, String? id) {
+/// fehlen (dann zeigt die Karte einen Schattenriss). [detektiv]: Detektivin (`w`)
+/// oder Detektiv (`m`) an diesem Abend.
+LookDef? onlineAussehen(PartyDaten? daten, String? id, {String? detektiv}) {
   if (daten == null || id == null || id.isEmpty) return null;
   final cache = _aussehen[daten] ??= {};
-  return cache.putIfAbsent(id, () {
+  final istDetektiv = id == onlineDetektivId(daten);
+  return cache.putIfAbsent(istDetektiv ? '$id-$detektiv' : id, () {
     try {
       final f = daten.kanon.figur(id);
-      return f == null ? null : LookDef.fromJson(renderLook(f));
+      return f == null ? null : (istDetektiv ? detektivLook(f, detektiv) : LookDef.fromJson(renderLook(f)));
     } catch (_) {
       return null;
     }

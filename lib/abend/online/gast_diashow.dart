@@ -34,7 +34,7 @@ class GastDiashow extends StatelessWidget {
       key: const ValueKey('gast-diashow'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DiashowAnsicht(daten: daten, nr: nr, beschriftung: beschriftung),
+        DiashowAnsicht(daten: daten, nr: nr, detektiv: c.detektivGeschlecht, beschriftung: beschriftung),
         Padding(
           padding: const EdgeInsets.only(top: 4, bottom: MMass.s12),
           child: ExcludeSemantics(child: Text(beschriftung.toUpperCase(), style: c.t.marke, textAlign: TextAlign.center)),

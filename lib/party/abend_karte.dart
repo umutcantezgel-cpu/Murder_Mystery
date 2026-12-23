@@ -53,6 +53,7 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
     (double, double)? start,
     super.klasse,
     this.detektivName = '',
+    this.detektivGeschlecht,
     this.onAnkunft,
     this.onInteraktion,
   })  : _jeEbene = Map.unmodifiable(szenarien),
@@ -79,12 +80,13 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
     (double, double)? start,
     SzenenKlasse? klasse,
     String detektivName = '',
+    String? detektivGeschlecht,
     void Function(String ebene, String ort)? onAnkunft,
     void Function(String ziel)? onInteraktion,
   }) async {
     final (welt, szenarien) = await ladeWelt(bundle, daten);
     return AbendKarte(daten, welt, szenarien,
-        lage: lage, quelle: quelle, ebene: ebene, start: start, klasse: klasse, detektivName: detektivName, onAnkunft: onAnkunft, onInteraktion: onInteraktion);
+        lage: lage, quelle: quelle, ebene: ebene, start: start, klasse: klasse, detektivName: detektivName, detektivGeschlecht: detektivGeschlecht, onAnkunft: onAnkunft, onInteraktion: onInteraktion);
   }
 
   /// Welt-Ebenen und Szenarien je Ebene der Akte aus den Assets.
@@ -566,6 +568,9 @@ class AbendKarte extends WeltSzene implements SzenenEbenen, GefuehrteSzene {
   /// Name des Detektivs am Tisch (Namensschild).
   @override
   final String detektivName;
+
+  @override
+  final String? detektivGeschlecht;
 
   @override
   bool get detektivGeht => _lauf != null;
