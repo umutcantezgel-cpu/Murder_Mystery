@@ -407,9 +407,9 @@ class EinsatzKarte extends WeltSzene implements GefuehrteSzene {
       ? const []
       : [
           for (final a in offeneAufgaben)
-            if (_punkt(a.ort) case (final x, final y)) Wegzeichen(a.id, x, y, Handlungsbild.suchen),
+            if (_punkt(a.ort) case (final x, final y)) Wegzeichen(a.id, x, y, Handlungsbild.suchen, laufen: true),
           if (fertig)
-            if (_punkt(einsatz.ausgang) case (final x, final y)) Wegzeichen(_ausgang, x, y, Handlungsbild.treppe),
+            if (_punkt(einsatz.ausgang) case (final x, final y)) Wegzeichen(_ausgang, x, y, Handlungsbild.treppe, laufen: true),
         ];
 
   /// Kleinigkeiten funkeln, wenn man in der Nähe ist.

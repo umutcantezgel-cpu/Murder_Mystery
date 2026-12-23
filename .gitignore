@@ -68,3 +68,6 @@ quellen/
 
 # Steam-Screenshots (tool/steam/screenshots.mjs), immer frisch aus dem Spiel
 /steam/bilder/screenshots/
+
+# Python
+__pycache__/

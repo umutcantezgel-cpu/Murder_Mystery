@@ -1,0 +1,128 @@
+"""Leute aus den Aufträgen sechs bis zehn."""
+from bausteine import *  # noqa: F403
+from bausteine import LODEN
+
+LEUTE = [
+    mensch('lotte', 'Lotte Aumann', 'Wohnt hinter der grünen Tür in der Domgasse // Lives behind the green door in Domgasse',
+        look('#5e6f8c', hair='#cfc7ba', hat='cloche', build='normal', gender='w', kleidung='Blaugrauer Mantel, Perlenkette', merkmal='Weißes, welliges Haar', hut='#44546e'),
+        [
+            plan([FR, TAG, 'rs_tueren'], (6.6, 29.6), s((6.6, 29.6), 18, tut='tasse', blick='nord', moment='kaffeetafel'), s((6.6, 29.6), 12, tut='reden', blick='nord', moment='kaffeetafel')),
+            plan([oder(MO, MI, DO), TAG], 'tuer_west_7', s('dom_unten', 4), s((12.0, 21.8), 9, tut='reden', blick='nord'), s((16.6, 21.6), 8, tut='umsehen'), s('dom_unten', 3), traegt='korb'),
+            plan([oder(DI, FR, SO), DAEMMER], (5.8, 32.4), s((5.8, 32.4), 12, tut='umsehen'), s('kai_west', 14, tut='umsehen', blick='sued'), s('dom_unten', 6, tut='uhr')),
+        ],
+        [
+            sagt('Kommen Sie freitags. Da ist der Kaffee stärker und die Lügen sind besser. // Come on a Friday. The coffee is stronger then, and the fibs are better.', wenn=['rs_tueren']),
+            sagt('Ich war dreißig Jahre Garderobenfrau im Theater. Ich kenne die Menschen an ihren Mänteln. Ihrer sagt: Ich komme gleich wieder. // For thirty years I looked after the coats at the theatre. I know people by their coats. Yours says: I will be right back.'),
+            sagt('Drei Frauen haben jahrelang freitags die Tür aufgemacht, und jede dachte, sie sei die Einzige. Und wissen Sie, was das Schönste war, als es herauskam? Dass keine von uns enttäuscht war. // For years three women opened their doors on Fridays, and each one thought she was the only one. And do you know the best part when it came out? None of us was disappointed.', wenn=['auftrag:rosen']),
+            sagt('Pablo ruft, wenn er da war. Er ruft ganz leise. Er glaubt, das merkt keiner. // Pablo calls out when he has been. He calls very softly. He thinks nobody notices.', wenn=['auftrag:rosen']),
+            sagt('Die Katze? Komtess. Sie geht in jedes Haus und bleibt in keinem. So eine Tante hatte ich auch. // The cat? Countess. She goes into every house and stays in none. I had an aunt like that.'),
+            sagt('Herr Krug hat unten im Haus gewohnt. Er hat nie viel gesagt. Aber im Winter war immer schon gestreut, wenn ich kam. Ich dachte, das macht die Stadt. // Mr Krug lived downstairs. He never said much. But in winter the steps were always gritted before I came out. I thought the town did it.', wenn=['auftrag:rosen', 'gefallen>=3']),
+            oft('Setzen Sie den Hut gerade. Nein, schief. Ja. So hat er Charakter. // Put your hat straight. No, crooked. Yes. Now it has character.'),
+            oft('Ich habe Zeit. Ich habe sogar so viel, dass ich gern welche abgebe. // I have time. So much of it, in fact, that I like to give some away.'),
+            oft('Grüne Tür, zweimal klopfen. Beim ersten Mal denke ich immer, es war der Wind. // Green door, knock twice. The first time I always think it was the wind.'),
+        ], ab='auftrag:rosen', fremd=[
+            ['Von wem die Rose ist? Wenn ich das wüsste, müsste ich mich ja bedanken. // Who the rose is from? If I knew that, I would have to say thank you.'],
+        ]),
+    mensch('pablo', 'Pablo', 'Trägt Blumen aus // Delivers flowers',
+        look('#4f8a54', skin='#b98563', hair='#1d1512', hat='beret', build='slim', kleidung='Grüne Arbeitsjacke, Schürze', hut='#8c3a3a'),
+        [
+            plan([FR, TAG], (12.8, 21.4), s('dom_unten', 3), s((6.0, 28.6), 4, tut='geben', blick='west'), s((6.0, 20.6), 4, tut='geben', blick='west'), s((6.0, 12.6), 4, tut='geben', blick='west'), s('markt_west', 5, tut='uhr'), traegt='blumen', tempo=1.5),
+            plan([oder(MO, DI, MI, DO, SA), TAG], (10.8, 21.3), s((10.8, 21.3), 9, tut='umsehen', blick='ost'), s((20.0, 21.4), 4, tut='winken'), s('allee_nord', 4, tut='geben', blick='ost'), s((24.8, 13.8), 5, tut='uhr'), traegt='blumen', tempo=1.5),
+        ],
+        [
+            sagt('Elli sagt, ich laufe zu schnell. Die Tulpen bekommen Seitenwind. // Elli says I walk too fast. The tulips get a crosswind.'),
+            sagt('Ich kann Blumen nur gelb und rot. Bei Rosa muss ich fragen. // I can only do flowers in yellow and red. With pink I have to ask.', '> Sie sind farbenblind? // Are you colour-blind?', 'Ja. Darum riechen sie bei mir besser. // Yes. That is why they smell better to me.'),
+            sagt('Drei Türen, jeden Freitag. Ich klopfe, ich lege hin, ich laufe. Früher bin ich gerannt. Jetzt gehe ich. Falls doch einmal jemand aufmacht. // Three doors, every Friday. I knock, I put it down, I run. I used to sprint. Now I walk. In case someone does open.', wenn=['auftrag:rosen']),
+            sagt('Bei mir heißt sie Gewitter. Weil sie auf einmal da ist, laut wird, und danach riecht es nach Regen. // I call her Thunderstorm. Because suddenly she is there, gets loud, and afterwards it smells of rain.'),
+            sagt('Ich habe in meinem Leben schon elftausend Sträuße überbracht. Und noch nie einen bekommen. Nicht dass ich mich beschwere. Man bekommt ja jedes Gesicht. // I have delivered eleven thousand bouquets in my life. And never been given one. Not that I am complaining. I do get all the faces.', wenn=['gefallen>=5']),
+            oft('Keine Zeit, Nelken! // No time, carnations!'),
+            oft('Wer Blumen trägt, dem machen alle Platz. Ich trage auch welche, wenn ich nur einkaufen gehe. // Everyone makes way for someone carrying flowers. I carry some even when I am only going shopping.'),
+            oft('Riechen Sie mal. Nein, tiefer. Noch tiefer. Jetzt haben Sie Blütenstaub auf der Nase. // Smell this. No, deeper. Deeper still. Now you have pollen on your nose.'),
+            oft('Schnee, und ich mit Rosen. Wie im Film. Nur kälter. // Snow, and me with roses. Like in a film. Only colder.', wenn=[SCHNEE]),
+        ], ab='auftrag:rosen', fremd=[
+            ['Von wem? Weiß ich nicht. Darf ich nicht sagen. Weiß ich wirklich nicht. // Who from? I do not know. I am not allowed to say. I really do not know.'],
+        ]),
+    mensch('ilja', 'Ilja Baran', 'Spielt Geige // Plays the violin',
+        look('#22262e', skin='#e8c2a4', hair='#1f1814', build='slim', kleidung='Schwarzer Konzertmantel, weiße Fliege', merkmal='Lockiges Haar'),
+        [
+            plan([oder(MI, FR, SA), DAEMMER], (19.0, 15.0), s((19.0, 15.0), 14, tut='jubel', blick='sued', moment='geige'), s((19.0, 15.0), 5, tut='tanz', blick='sued', moment='geige'), s((19.0, 15.0), 4, tut='winken', blick='sued')),
+            plan([oder(MO, DI, DO), TAG], (35.8, 21.6), s((35.8, 21.6), 9, tut='uhr', blick='ost'), s((29.6, 21.3), 7, tut='umsehen'), s((27.4, 22.7), 12, tut='tasse', blick='ost'), traegt='geigenkasten'),
+            plan([SO, TAG], (42.4, 26.4), s((42.4, 26.4), 12, tut='jubel', blick='west', moment='geige'), s((41.4, 28.0), 7, tut='umsehen')),
+        ],
+        [
+            sagt('Hören Sie die Straßenbahn in der Kurve? Das ist ein Fis. Jeden Tag um vier ein bisschen zu tief. // Do you hear the tram on the bend? That is an F sharp. Every day at four, slightly flat.'),
+            sagt('Seit dem Koffer sehe ich dreimal nach. Einmal hatte ich beim Nachsehen den Bogen in der Hand und ihn dann überall gesucht. // Since the business with the case I check three times. Once I had the bow in my hand while checking and then looked for it everywhere.', wenn=['auftrag:koffer']),
+            sagt('Auf der Straße zu spielen ist schwerer als im Saal. Im Saal haben die Leute bezahlt. Hier müssen sie stehen bleiben wollen. // Playing in the street is harder than in a hall. In a hall people have paid. Here they have to want to stop.'),
+            sagt('Ich nenne sie Pause. Sie kommt immer dann, wenn man gerade nicht spielt. Und sie ist genau richtig lang. // I call her Rest. She always comes just when you are not playing. And she is exactly the right length.'),
+            sagt('Meine Geige ist hundertzwölf Jahre alt. Ich bin nur gerade der, der sie hält. // My violin is a hundred and twelve years old. I just happen to be the one holding it.'),
+            sagt('Viktor hat mir einen Text geschrieben, für zwischen den Stücken. Es kommt ein Krokodil darin vor. Das Konzerthaus hat höflich geantwortet. // Viktor wrote me some lines to say between the pieces. There is a crocodile in it. The concert hall sent a polite reply.', wenn=['auftrag:koffer', 'gefallen>=2']),
+            oft('Pssst. Hören Sie? Nichts. Das ist selten. // Shhh. Can you hear it? Nothing. That is rare.'),
+            oft('Kalte Finger spielen langsamer. Darum klingt im Winter alles trauriger. // Cold fingers play more slowly. That is why everything sounds sadder in winter.'),
+            oft('Ihr Schritt ist ein Dreiviertel. Wussten Sie das? // You walk in three-four time. Did you know?'),
+            oft('Schnee dämpft. Endlich spielt die ganze Stadt piano. // Snow muffles. At last the whole town is playing piano.', wenn=[SCHNEE]),
+        ], ab='auftrag:koffer', fremd=[
+            ['Verzeihung, ich bin in Gedanken. In h-Moll. // Excuse me, I am lost in thought. In B minor.'],
+        ]),
+    mensch('viktor', 'Viktor Lenz', 'Puppenspieler // Puppeteer',
+        look('#9a4a3a', skin='#e2b795', hair='#8f8a82', hat='beret', build='broad', kleidung='Ziegelroter Mantel, gestreifter Schal', merkmal='Buschige Augenbrauen', hut='#2f4a6b'),
+        [
+            plan([SO, TAG], (41.0, 23.6), s((41.0, 23.6), 16, tut='reden', blick='ost', moment='kasper'), s((41.0, 23.6), 6, tut='jubel', blick='ost', moment='kasper'), s((41.0, 23.6), 5, tut='winken', blick='ost')),
+            plan([oder(MO, MI, DO, SA), TAG], (28.8, 14.4), s((28.8, 14.4), 9, tut='reden', blick='sued'), s((26.4, 18.0), 8, tut='lachen'), s('markt_ost', 5, tut='umsehen'), traegt='koffer'),
+            plan([oder(FR, SA), DAEMMER], (17.6, 21.4), s((17.6, 21.4), 12, tut='lachen', blick='nord'), s((23.7, 16.0), 9, tut='reden'), traegt='koffer'),
+        ],
+        [
+            sagt('Kasper sagt, Sie sehen aus wie jemand, der gleich niest. // Punch says you look like someone who is about to sneeze.', '# Du musst niesen. // You sneeze.', 'Er hat immer recht. Es ist zum Verzweifeln. // He is always right. It drives me to despair.'),
+            sagt('Das Krokodil ist der Netteste von allen. Privat. Auf der Bühne muss es böse sein, davon bekommt es Magenschmerzen. // The crocodile is the nicest of them all. In private. On stage it has to be wicked, and that gives it a stomach ache.'),
+            sagt('Die beste Vorstellung meines Lebens? Vor einem einzigen Kind. Es hat gerufen: Kasper, hinter dir! Und alle Fenster in der Straße gingen auf. // The best show of my life? For one single child. It shouted: Punch, behind you! And every window in the street flew open.'),
+            sagt('Seppel. Die Katze heißt Seppel. Sie sitzt in jeder Vorstellung in der ersten Reihe und sieht das Krokodil an, wie man ein Butterbrot ansieht. // Joey. The cat is called Joey. She sits in the front row at every show and looks at the crocodile the way you look at a sandwich.'),
+            sagt('Seit Ilja weiß, was in meinem Koffer ist, spielt er sonntags manchmal mit. Wenn die Großmutter auftritt, spielt er etwas mit Knoblauch. // Ever since Ilja found out what is in my case, he sometimes plays along on Sundays. When Granny comes on, he plays something with garlic.', wenn=['auftrag:koffer']),
+            sagt('Ich habe meinem Vater nie gesagt, dass ich Puppenspieler bin. Er dachte, Versicherung. Als er mich einmal gesehen hat, sagte er: Du verkaufst denen ja doch etwas. // I never told my father I was a puppeteer. He thought it was insurance. When he saw me once, he said: so you are selling them something after all.', wenn=['gefallen>=5']),
+            oft('Hereinspaziert! Ach nein, es ist ja erst Dienstag. Oder welcher Tag ist heute? // Roll up, roll up! Oh no, it is only Tuesday. Or what day is it?'),
+            oft('Sonntag im Park. Bringen Sie ein Kind mit. Oder ein Gemüt. // Sunday in the park. Bring a child. Or a good heart.'),
+            oft('Die Großmutter lässt grüßen. Sie ist aus Lindenholz, aber herzlich. // Granny sends her regards. She is made of limewood, but warm-hearted.'),
+        ], ab='auftrag:koffer', fremd=[
+            ['Vorsicht mit dem Koffer! Da schläft jemand. // Careful with the case! Somebody is asleep in there.'],
+        ]),
+    mensch('konrad', 'Konrad Moos', 'Hat früher für die Detektei fotografiert // Used to take photographs for the agency',
+        LODEN,
+        [
+            plan([oder(MO, MI, FR), TAG], (24.7, 7.7), s((24.7, 7.7), 12, tut='zeitung', blick='west'), s('katze', 5, tut='umsehen'), s((22.4, 18.3), 9, tut='foto', blick='ost'), s((30.4, 15.3), 9, tut='umsehen'), s((14.4, 5.9), 8, tut='verschraenkt', blick='west')),
+            plan([SO, oder(TAG, DAEMMER), 'auftrag:bild'], (27.4, 31.8), s((27.4, 31.8), 40, tut='reden', blick='ost'), s((27.4, 31.8), 12, tut='lachen', blick='ost', moment='bank')),
+            plan([oder(DI, DO, SA), DAEMMER], (30.6, 16.6), s((30.6, 16.6), 8, tut='umsehen', blick='nord'), s((23.6, 16.6), 8, tut='foto', blick='sued'), s((15.6, 13.8), 8, tut='umsehen', blick='nord')),
+        ],
+        [
+            sagt('Sie halten die Kamera zu fest. Als wollte sie weglaufen. Es sind die Bilder, die weglaufen. // You hold the camera too tightly. As if it wanted to run away. It is the pictures that run away.'),
+            sagt('Ich bin Ihnen gefolgt, weil ich wissen wollte, ob Sie nach dem Bild noch stehen bleiben. Die meisten gehen, sobald sie es haben. // I followed you because I wanted to know whether you stay after the picture. Most people leave as soon as they have it.', '> Und? // And?', 'Sie bleiben stehen. Meistens. Bei der Katze zu lange. // You stay. Mostly. With the cat, too long.', wenn=['auftrag:schatten']),
+            sagt('Die Katze heißt bei mir Unschärfe. // I call the cat Out of Focus.'),
+            sagt('Früher habe ich gewartet, bis die Leute vergessen, dass ich da bin. Heute sage ich guten Tag und warte, bis sie es noch einmal sagen. Das Gesicht dazwischen ist das Bild. // I used to wait until people forgot I was there. Now I say good day and wait until they say it again. The face in between is the picture.', wenn=['gefallen>=3']),
+            sagt('Marlies hat mir gesagt, ich solle etwas fotografieren, das nichts beweist. Ich habe drei Stunden eine Pfütze angesehen. Es ist mein bestes Bild seit Jahren. // Marlies told me to photograph something that proves nothing. I looked at a puddle for three hours. It is my best picture in years.', wenn=['auftrag:bild']),
+            sagt('Ein Bild ist eine halbe Wahrheit mit Rand. Man muss sich immer fragen, was links daneben war. // A picture is half a truth with an edge. You always have to ask what was just to the left of it.', wenn=['auftrag:bild']),
+            sagt('Ich habe das Lichterfest elf Jahre lang fotografiert. Auf keinem Bild sieht man ein Licht. Nur die Gesichter, die hineinsehen. // I photographed the Festival of Lights for eleven years. You cannot see a light in any of the pictures. Only the faces looking into it.', wenn=['gefallen>=9']),
+            oft('Das Licht steht gut. In drei Minuten steht es besser. // The light is good. In three minutes it will be better.'),
+            oft('Näher ran. Immer noch einen Schritt näher. Außer bei Gänsen. // Get closer. Always one step closer. Except with geese.'),
+            oft('Ich bin gar nicht hier. Alte Gewohnheit. // I am not here at all. Old habit.'),
+            oft('Schnee ist schwierig. Er überstrahlt alles. Wie manche Leute. // Snow is difficult. It outshines everything. Like some people.', wenn=[SCHNEE]),
+        ], ab='auftrag:gruen', fremd=[
+            ['# Der Mann in Grün hebt kurz den Hut, dreht sich um und sieht sich mit großer Aufmerksamkeit eine Mauer an. // The man in green raises his hat briefly, turns round and studies a wall with great attention.'],
+            ['# Er sieht nach oben, zur Laterne. Du siehst auch nach oben. Als du wieder hinsiehst, ist er zehn Schritte weiter. // He looks up at the street lamp. You look up too. When you look back, he is ten steps further on.'],
+        ]),
+    mensch('irma', 'Irma Holm', 'Schnitzt Tiere für das Kinderheim // Carves animals for the children’s home',
+        look('#8c3f58', skin='#e8c2a4', hair='#c4b8aa', build='normal', gender='w', kleidung='Beerenfarbener Mantel, helles Tuch', merkmal='Graues, welliges Haar, Lachfalten'),
+        [
+            plan([oder(DI, DO, SA), TAG], (20.4, 27.7), s((20.4, 27.7), 14, tut='notiz', blick='west'), s('kai_mitte', 8, tut='umsehen', blick='sued'), s((25.4, 31.8), 10, tut='umsehen', blick='sued')),
+            plan([oder(MO, FR, SO), DAEMMER], (36.0, 30.8), s((36.0, 30.8), 9, tut='umsehen', blick='nord'), s((35.8, 24.4), 9, tut='verschraenkt', blick='ost'), s('allee_sued', 6)),
+        ],
+        [
+            sagt('Mein Bruder schnitzt Schiffe, ich schnitze Tiere. Früher haben wir beides in eine Kiste gelegt, da kam eine Arche heraus. // My brother carves ships, I carve animals. We used to put both into one box, and out came an ark.'),
+            sagt('Das Bild steht bei mir auf dem Kaminsims. Es hat mich eine Verlobung gekostet, und trotzdem ist es das schönste Bild, das ich von Jakob habe. // The picture stands on my mantelpiece. It cost me an engagement, and still it is the best picture I have of Jakob.', wenn=['gb_zurueck']),
+            sagt('Manchmal steht jemand in Grün am Kai und sieht zu mir hinauf. Er weiß nicht, dass man vom Fenster aus alles sieht. Ich winke dann nicht. Ich stelle eine zweite Tasse hin. // Sometimes someone in green stands on the quay and looks up at me. He does not know that you can see everything from the window. I do not wave. I put out a second cup.', wenn=['gb_fenster']),
+            sagt('Wissen Sie, wie man eine Giraffe schnitzt? // Do you know how to carve a giraffe?', '> Man lässt alles weg, was nicht Giraffe ist. // You leave out everything that is not giraffe.', 'Nein. Man fängt mit dem Hals an und hofft. // No. You start with the neck and hope.'),
+            sagt('Span. So heißt die Katze. Sie liegt immer genau da, wo ich gerade gefegt habe. // Shaving. That is the cat’s name. She always lies exactly where I have just swept.'),
+            sagt('Dreißig Jahre war ich böse auf einen Fotografen, den ich gar nicht kannte. Das ist sehr anstrengend. Man muss jeden Morgen neu damit anfangen. // For thirty years I was angry with a photographer I did not even know. It is very tiring. You have to start afresh every morning.', '> Und wann haben Sie aufgehört? // And when did you stop?', 'An einem Dienstag. Ich hatte verschlafen. // On a Tuesday. I had overslept.', wenn=['gefallen>=5']),
+            oft('Lindenholz riecht nach Honig, wenn man es warm macht. Halten Sie mal. // Limewood smells of honey when you warm it. Here, hold this.'),
+            oft('Ein Esel und zwei Enten bis Freitag. Die Enten sind schnell fertig. Der Esel will nicht. // One donkey and two ducks by Friday. The ducks are quick. The donkey does not want to.'),
+            oft('Vorsicht, Späne. Ich verliere sie überall. Man kann mir gut folgen, nicht wahr? // Mind the shavings. I drop them everywhere. I am easy to follow, am I not?'),
+        ], ab='auftrag:bild', fremd=[
+            ['# Sie sieht auf das Wasser, als stünde dort etwas geschrieben. // She looks at the water as if something were written there.', 'Schön, nicht wahr? Es ist jeden Tag ein anderes. // Lovely, is it not? It is a different one every day.'],
+        ]),
+]
