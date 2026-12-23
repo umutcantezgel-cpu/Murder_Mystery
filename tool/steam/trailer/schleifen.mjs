@@ -2,6 +2,7 @@
 // Grenzen von Steam (Stand 22. Dezember 2026): je Bild 5 MB, alle zusammen 15 MB.
 // Vorher: source tool/flutter_env.sh, dazu ffmpeg im Pfad.
 // Aufruf: node tool/steam/trailer/schleifen.mjs   Ergebnis: steam/bilder/beschreibung/
+// Englisch: SPRACHE=en davor, Ergebnis in steam/bilder/beschreibung/en/
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -9,8 +10,10 @@ import { promisify } from 'node:util';
 
 const lauf = promisify(execFile);
 const repo = path.resolve(import.meta.dirname, '../../..');
-const roh = path.join(repo, 'build/trailer/ohne_text');
-const ziel = path.join(repo, 'steam/bilder/beschreibung');
+const sprache = process.env.SPRACHE ?? 'de';
+const ordner = sprache === 'de' ? '' : sprache;
+const roh = path.join(repo, 'build/trailer', ordner, 'ohne_text');
+const ziel = path.join(repo, 'steam/bilder/beschreibung', ordner);
 
 /// Name: Ausschnitte [Szene, ab Sekunde, Länge], hintereinander.
 const schleifen = {
@@ -24,7 +27,7 @@ const szenen = [...new Set(Object.values(schleifen).flat().map(([s]) => s))];
 await fs.mkdir(roh, { recursive: true });
 await fs.mkdir(ziel, { recursive: true });
 if (!process.argv.includes('schnitt')) {
-  await lauf('flutter', ['test', 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SZENE: szenen.join(','), ZIEL: roh, OHNE_TEXT: '1' }, maxBuffer: 1 << 26 });
+  await lauf('flutter', ['test', `--dart-define=SPRACHE=${sprache}`, 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SZENE: szenen.join(','), ZIEL: roh, OHNE_TEXT: '1' }, maxBuffer: 1 << 26 });
 }
 
 let summe = 0;

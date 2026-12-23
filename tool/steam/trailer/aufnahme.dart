@@ -72,7 +72,7 @@ Widget _spiel(Szene s, AppState app, ValueNotifier<double> zeit) {
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildMordakteTheme(),
-      locale: const Locale('de'),
+      locale: const Locale(sprache),
       supportedLocales: L.supportedLocales,
       localizationsDelegates: const [L.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
       builder: (context, kind) => AnzeigeSkala(child: Tastatur(zurueck: () async => true, child: kind!)),
@@ -100,7 +100,7 @@ void main() {
       addTearDown(t.view.reset);
       // ignore: invalid_use_of_visible_for_testing_member
       SharedPreferences.setMockInitialValues({});
-      final app = AppState(meta: MetaStore.memory()..name = 'Ermittlerin', scenarios: const {});
+      final app = AppState(meta: MetaStore.memory()..name = sprache == 'en' ? 'Detective' : 'Ermittlerin', scenarios: const {});
       // Vor der Aufnahme negativ: Dann steht noch keine Zeile im Bild.
       final zeit = ValueNotifier<double>(-1);
       await t.runAsync(() async {

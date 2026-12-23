@@ -89,7 +89,7 @@ für Bild, und schneidet sie auf unsere Musik. Szenen, Texte und Kamerafahrten s
 `node tool/steam/trailer/bauen.mjs anklage` nimmt nur eine Szene neu auf, `… schnitt` schneidet nur. Der Täter darf nie zu
 sehen sein.
 
-**Soundtrack (freiwillig):** Ein Album mit 14 Stücken (38 Minuten) liegt fertig bereit. Steam führt es als eigene
+**Soundtrack (freiwillig):** Ein Album mit 22 Stücken (57 Minuten) liegt fertig bereit. Steam führt es als eigene
 [Soundtrack-App](https://partner.steamgames.com/doc/store/application/soundtrackapp), angelegt über das Spiel in Steamworks.
 MP3 ist Pflicht, FLAC eine freiwillige zweite Ablage, dazu das Titelbild. Zu entscheiden: kostenlos beilegen oder verkaufen.
 Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album besser.
@@ -102,6 +102,19 @@ Das Spiel selbst ist kostenlos und ohne Käufe, dazu passt ein kostenloses Album
 | Arbeitsspeicher | 4 GB | 4 GB | 4 GB |
 | Grafik | DirectX 11 | OpenGL 3.3 | Metal |
 | Speicherplatz | 300 MB | 300 MB | 300 MB |
+
+## Wenn acht Akten und die englische Fassung in `main` sind
+
+Vorher nicht umstellen: Die Shopseite darf nur versprechen, was im Build steckt.
+
+1. Texte aus `texte/acht-akten/` über die in `texte/` kopieren und den Ordner löschen. Sie nennen acht Akten, die
+   versiegelten Umschläge und im Englischen nicht mehr „in German only“.
+2. In Steamworks Englisch ankreuzen (Oberfläche und Untertitel).
+3. Screenshots je Sprache: `flutter build web --release --no-web-resources-cdn`, dann `node tool/steam/screenshots.mjs`.
+   Für Englisch beim Bauen `--dart-define=SPRACHE=en` dazu und `SPRACHE=en node tool/steam/screenshots.mjs`.
+4. Trailer und Schleifen auf Englisch: `SPRACHE=en node tool/steam/trailer/bauen.mjs`, `SPRACHE=en node
+   tool/steam/trailer/schleifen.mjs`. Der englische Erzähler liegt in `tool/steam/trailer/ton/stimme_en.ogg`.
+5. `inhaltsumfrage.md` mit den neuen Akten vergleichen.
 
 ## Builds hochladen
 
