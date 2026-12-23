@@ -261,6 +261,110 @@
           {"was": "perle", "x": 28, "y": 84}
         ]
       }
+    ],
+    "e1_1_huber": [
+      {
+        "handgriff": "befragen",
+        "person": "conductor",
+        "titel": "Die Fahrkarte, bitte",
+        "auftrag": "Huber kennt jede Vorschrift. Und jede Ausnahme.",
+        "satz": "Er nimmt die Mütze ab, was er im Dienst nie tut. „Gegen Mitternacht“, sagt er, „bin ich an Abteil 7 vorbeigekommen.“",
+        "schritte": [
+          {"art": "ton", "text": "Huber hält die Hand auf. „Die Fahrkarte, bitte.“ Du hast sie ihm heute schon dreimal gezeigt.", "miene": "ruhig", "antworten": [{"text": "Sie kennen mich doch.", "gut": 1, "antwort": "„Ich kenne viele“, sagt er. „Fahrkarten kenne ich besser.“", "miene": "ruhig"}, {"text": "Der Zug steht. Wozu eine Fahrkarte?", "gut": 0, "antwort": "„Auch ein stehender Zug ist ein Zug“, sagt er, und man hört, wie sehr ihn das trifft.", "miene": "aergerlich"}, {"text": "Hier, bitte. Sie nehmen es sehr genau. Das gefällt mir.", "gut": 2, "antwort": "Er locht sie, obwohl kaum noch Platz ist. „Dreißig Jahre“, sagt er, und die Mütze sitzt gleich gerader. „Endlich fällt es jemandem auf.“", "miene": "freundlich"}]},
+          {"art": "schweigen", "text": "„Auf meinem Gang ist alles in Ordnung“, sagt er und zieht seine Taschenuhr auf. Sie ist schon aufgezogen.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„In bester Ordnung.“", "„Von kleinen Unregelmäßigkeiten abgesehen.“"], "antwort": "„Sehr richtig“, sagt er und steckt die Uhr weg. „Alles in Ordnung.“", "satz": "„Man hört eben manches auf so einem Gang“, sagt er schließlich. „Man meldet nicht alles. Vielleicht hätte man sollen.“"}
+        ]
+      }
+    ],
+    "e1_1_lukas": [
+      {
+        "handgriff": "befragen",
+        "person": "student",
+        "titel": "Rein theoretisch",
+        "auftrag": "Lukas erklärt alles. Nur nicht, was er gesehen hat.",
+        "satz": "Er schlägt sein Reisebuch auf und legt den Finger an den Rand. „Beim Ruck“, sagt er. „Da habe ich hochgesehen.“",
+        "schritte": [
+          {"art": "ton", "text": "Lukas malt mit beiden Händen eine Kurve in die Luft. „Theoretisch kommt man bei Schnee immer durch. Praktisch sitzen wir hier.“", "miene": "freundlich", "antworten": [{"text": "Steht das auch in Ihrem Reisebuch?", "gut": 2, "antwort": "Er schiebt die Brille hoch und blättert. „Seite vierzig. Mit Zeichnung.“ Er zeigt sie dir. Der Zug darauf hat ein Gesicht.", "miene": "freundlich"}, {"text": "Und wo saßen Sie, rein praktisch?", "gut": 1, "antwort": "„Im Zug“, sagt er schnell. „Also, auf einem Sitz.“", "miene": "erschrocken"}, {"text": "Das interessiert hier niemanden.", "gut": 0, "antwort": "Die Hände sinken. Er setzt sich darauf, vielleicht auch, weil sie kalt sind.", "miene": "traurig"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Ich schreibe jeden Abend eine Seite.“", "miene": "ruhig"}, {"text": "„Im Dunkeln kann man gut schreiben. Nur nicht lesen.“", "miene": "freundlich"}, {"text": "„Mir ist heute Nacht gar nichts aufgefallen.“", "miene": "ruhig", "verrat": "erschrocken"}, {"text": "„Die Alpen sind höher, als sie im Buch aussehen.“", "miene": "freundlich"}], "antwort": "Er putzt seine Brille, damit er dich nicht ansehen muss. „Aufgefallen schon“, sagt er. „Ich wusste nur nicht, ob es zählt.“"}
+        ]
+      }
+    ],
+    "e1_2_szabo": [
+      {
+        "handgriff": "befragen",
+        "person": "doctor",
+        "titel": "Noch zwei Absätze",
+        "auftrag": "Doktor Szabó liest einfach weiter. Unterbrich sie klug.",
+        "satz": "Sie legt ein Lesezeichen ein und klappt das Buch zu. „Ich saß beim Klavier“, sagt sie. „Und ich lese nicht mit den Ohren.“",
+        "schritte": [
+          {"art": "ton", "text": "Doktor Szabó hebt den Zeigefinger, ohne aufzusehen. „Noch zwei Absätze.“ Es sind sehr lange Absätze.", "miene": "ruhig", "antworten": [{"text": "Legen Sie bitte das Buch weg.", "gut": 0, "antwort": "Sie legt es weg. Und ihre gute Laune gleich dazu.", "miene": "aergerlich"}, {"text": "Lesen Sie ruhig zu Ende. Es ist sicher spannend.", "gut": 2, "antwort": "Sie liest noch eine Zeile, dann sieht sie dich über den Brillenrand an. „Es geht um Ohrensausen“, sagt sie. „Sie sind der erste Mensch, der das spannend nennt.“", "miene": "freundlich"}, {"text": "Es ist dringend.", "gut": 1, "antwort": "„Dringend ist hohes Fieber“, sagt sie und blättert um.", "miene": "ruhig"}]},
+          {"art": "ton", "text": "„Eine Ärztin weiß immer zu viel“, sagt sie dann. „Das ist der unangenehme Teil.“", "miene": "traurig", "antworten": [{"text": "Ich behandle alles vertraulich.", "gut": 1, "antwort": "„Das sage ich auch immer“, sagt sie. „Und dann schreibe ich einen Bericht.“", "miene": "misstrauisch"}, {"text": "Bei Mord gilt keine Schweigepflicht.", "gut": 0, "antwort": "„Sie haben die Vorschrift gelesen“, sagt sie kühl. „Ich habe sie geschworen.“", "miene": "aergerlich"}, {"text": "Dann frage ich nur nach dem, was jeder hätte hören können.", "gut": 2, "antwort": "Sie lässt die Brille an der Kette fallen. „Das ist eine gute Grenze“, sagt sie. „Darauf können wir uns einigen.“", "miene": "freundlich"}]}
+        ]
+      }
+    ],
+    "e1_2_orlowa": [
+      {
+        "handgriff": "befragen",
+        "person": "countess",
+        "titel": "Eine Audienz",
+        "auftrag": "Die Gräfin verleiht nichts. Briefpapier schon gar nicht.",
+        "satz": "Sie öffnet ihre Handtasche, als wäre es eine Zeremonie. „Mein Briefblock“, sagt sie. „Sie dürfen ihn am Rand anfassen.“",
+        "schritte": [
+          {"art": "ton", "text": "Die Gräfin sieht den freien Stuhl an, dann dich, dann wieder den Stuhl. Er rückt sich nicht von allein.", "miene": "ruhig", "antworten": [{"text": "Möchten Sie sich setzen?", "gut": 1, "antwort": "„Ich möchte vieles“, sagt sie und bleibt stehen.", "miene": "ruhig"}, {"text": "Erlauben Sie, Gräfin?", "gut": 2, "antwort": "Du rückst ihr den Stuhl zurecht. Sie setzt sich, als wäre es ein Thron. „Manieren“, seufzt sie. „Es gibt sie also noch.“", "miene": "freundlich"}, {"text": "Setzen Sie sich, wir haben nicht ewig Zeit.", "gut": 0, "antwort": "„Meine Familie hatte sechshundert Jahre Zeit“, sagt sie. „Da werden Sie wohl fünf Minuten warten.“", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Auf der Schlittenfahrt trug ich Pelz bis zu den Ohren.“", "miene": "freundlich"}, {"text": "„Ich schreibe jeden Sonntag an meine Cousine.“", "miene": "ruhig"}, {"text": "„Es gibt nichts, was ich bereue.“", "miene": "ruhig", "verrat": "traurig"}, {"text": "„Veilchenwasser hält die Kälte fern.“", "miene": "freundlich"}], "antwort": "Der Schal rutscht ihr von der Schulter, und sie lässt ihn rutschen. „Niemand hat nichts zu bereuen“, sagt sie. „Nicht einmal wir.“"}
+        ]
+      }
+    ],
+    "e1_3_morel": [
+      {
+        "handgriff": "befragen",
+        "person": "waiter",
+        "titel": "Sehr wohl",
+        "auftrag": "Morel hört alles und sagt nur: Sehr wohl.",
+        "satz": "Er stellt das Tablett ab, zum ersten Mal in dieser Nacht. „Ausnahmsweise“, sagt er. „Und bitte leise.“",
+        "schritte": [
+          {"art": "ton", "text": "„Darf es noch etwas Süßes sein?“, fragt Morel. Auf dem Tablett liegt ein einziger Keks. Er sieht ihn selbst ein wenig zu lange an.", "miene": "freundlich", "antworten": [{"text": "Was kostet bei Ihnen eine Auskunft?", "gut": 0, "antwort": "Das Tablett sinkt um einen Fingerbreit. Für einen Kellner ist das ein Aufschrei.", "miene": "aergerlich"}, {"text": "Den teilen wir uns.", "gut": 2, "antwort": "Er sieht sich nach beiden Seiten um, bricht den Keks genau in der Mitte durch und kaut mit geschlossenen Augen. „Vierzehn Stunden Dienst“, sagt er danach. „Das war der erste Bissen.“", "miene": "freundlich"}, {"text": "Danke, nur eine Auskunft.", "gut": 1, "antwort": "„Auskünfte stehen leider nicht auf der Karte“, sagt er und verbeugt sich.", "miene": "ruhig"}]},
+          {"art": "schweigen", "text": "„Ein guter Kellner sieht nichts“, sagt er und poliert das Tablett. Darin spiegelt sich der ganze Wagen.", "miene": "misstrauisch", "sekunden": 5, "zeilen": ["„Und er hört auch nichts.“", "„Höchstens Schritte.“"], "antwort": "„Sehr wohl“, sagt er erleichtert. „Noch Tee?“", "satz": "Er dreht das Tablett, bis du dich selbst darin siehst. „Ein guter Kellner“, sagt er, „sieht alles. Er sagt es nur nie.“"}
+        ]
+      }
+    ],
+    "e1_3_ruby": [
+      {
+        "handgriff": "befragen",
+        "person": "singer",
+        "titel": "Aus Paris?",
+        "auftrag": "Ruby lacht viel. Frag sie trotzdem nach den Rosen.",
+        "satz": "Sie öffnet die Hutschachtel einen Spalt breit und zieht etwas heraus. „Nur das hier“, sagt sie und hält den Deckel fest. „Der Rest ist wirklich nur ein Hut.“",
+        "schritte": [
+          {"art": "ton", "text": "„Da sind Sie ja!“, ruft Ruby und trommelt auf ihre Hutschachtel. „Kennen wir uns nicht aus Paris?“ Du warst noch nie in Paris.", "miene": "freundlich", "antworten": [{"text": "Natürlich. Es hat geregnet.", "gut": 2, "antwort": "Sie lacht so laut, dass die Lampe klirrt. „Und wie es geregnet hat!“, sagt sie. „Sie gefallen mir. Sie schwindeln im Takt.“", "miene": "freundlich"}, {"text": "Ich war noch nie in Paris.", "gut": 1, "antwort": "„Dann haben wir uns dort knapp verpasst“, sagt sie.", "miene": "ruhig"}, {"text": "Sparen Sie sich die Vorstellung.", "gut": 0, "antwort": "Das Trommeln hört auf. „Schade“, sagt sie. „Es war eine kostenlose.“", "miene": "aergerlich"}]},
+          {"art": "gesicht", "saetze": [{"text": "„Blumen bekomme ich in jeder Stadt.“", "miene": "freundlich"}, {"text": "„Einmal waren sie blau. Und aus Papier.“", "miene": "freundlich"}, {"text": "„Von wem sie sind, ist mir ganz gleich.“", "miene": "freundlich", "verrat": "traurig"}], "antwort": "Sie hört auf zu summen, und erst da merkt man, dass sie die ganze Zeit gesummt hat. „Meistens“, sagt sie."}
+        ]
+      }
+    ],
+    "e3_3_huber": [
+      {
+        "handgriff": "befragen",
+        "person": "conductor",
+        "titel": "Nach Vorschrift",
+        "auftrag": "Huber hat etwas übersehen. Mit Absicht.",
+        "satz": "„Vorschrift ist Vorschrift“, sagt er. „Und ich habe eine gebrochen. Schreiben Sie es bitte klein.“",
+        "schritte": [
+          {"art": "schweigen", "text": "„Herr Brändli ist ein ruhiger Fahrgast“, sagt Huber. „Sehr ruhig. Ich habe nichts zu beanstanden.“", "miene": "ruhig", "sekunden": 7, "zeilen": ["„Sein Koffer ist auch ruhig.“", "„Schwer. Aber ruhig.“", "„Man sieht ja nicht in jeden Koffer.“"], "antwort": "„Dann wäre das ja erledigt“, sagt er und grüßt mit zwei Fingern an der Mütze.", "satz": "Er sieht auf seine Hand, als läge darin noch etwas. „Man gewöhnt sich daran“, sagt er. „Am Anfang ist es nur ein Kaffee.“"},
+          {"art": "ton", "text": "„Muss das in den Bericht?“, fragt er leise. „Die Gesellschaft liest jeden Bericht.“", "miene": "erschrocken", "antworten": [{"text": "Jedes einzelne Wort.", "gut": 0, "antwort": "Er steht stramm. So bleibt er auch, von der Mütze bis zum Mund.", "miene": "aergerlich"}, {"text": "Das entscheide ich später.", "gut": 1, "antwort": "„Später“, sagt er bitter. „Das sage ich den Fahrgästen seit vier Stunden.“", "miene": "traurig"}, {"text": "Hinein kommt nur, was mit dem Toten zu tun hat.", "gut": 2, "antwort": "Er überlegt lange. Dann locht er vor Erleichterung ein leeres Blatt.", "miene": "freundlich"}]}
+        ]
+      }
+    ],
+    "e3_3_morel": [
+      {
+        "handgriff": "befragen",
+        "person": "waiter",
+        "titel": "Im Salonwagen",
+        "auftrag": "Morel war nachts im Salonwagen. Er schweigt höflich.",
+        "satz": "Er beugt sich vor, als wollte er nachschenken. „Ich war nicht allein im Wagen“, sagt er. „Und es ging nicht um die Wärme.“",
+        "schritte": [
+          {"art": "gesicht", "saetze": [{"text": "„Gegen halb eins räume ich immer die Gläser ab.“", "miene": "ruhig"}, {"text": "„Der Ofen im Salonwagen zieht seit Zürich schlecht.“", "miene": "ruhig"}, {"text": "„Wen ich dort treffe, vergesse ich sofort.“", "miene": "freundlich", "verrat": "misstrauisch"}, {"text": "„Das gehört in unserem Beruf zum guten Ton.“", "miene": "freundlich"}], "antwort": "„Jedenfalls bis zur Tür“, sagt er. „Danach fällt es mir leider immer wieder ein.“"},
+          {"art": "ton", "text": "Er faltet sein weißes Tuch auf Kante. „Ein Gast ist ein Gast“, sagt er. „Man verpetzt keine Gäste.“", "miene": "ruhig", "antworten": [{"text": "Sie verpetzen niemanden. Sie räumen nur auf.", "gut": 2, "antwort": "„Aufräumen“, wiederholt er und streicht das Tuch glatt. „Ja. So steht es sogar in meinem Vertrag.“", "miene": "freundlich"}, {"text": "Es bleibt in diesem Zug.", "gut": 1, "antwort": "„In diesem Zug“, sagt er, „bleibt seit Stunden alles.“", "miene": "ruhig"}, {"text": "Dann nennen Sie mir den Namen.", "gut": 0, "antwort": "„Namen stehen auf der Tischkarte“, sagt er und verbeugt sich ein klein wenig zu tief.", "miene": "aergerlich"}]}
+        ]
+      }
     ]
   }
 }

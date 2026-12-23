@@ -1143,10 +1143,46 @@ class PartySitzung extends ChangeNotifier {
     return h.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
   }
 
+  /// Ist der eigene Zug an der gewählten Stelle ein Gespräch und keine Suche?
+  bool get selbstFragen => _istGespraech(zug?.option ?? zug?.abstecher);
+
+  /// Wurde bei dieser Entscheidung selbst gefragt statt gesucht?
+  bool selbstGefragt(Wurf w) => w.vonHand && _istGespraech(spiel.gewaehlt[w.id]);
+
+  bool _istGespraech(String? stelle) => stelle != null && daten.handarbeit?.roh(stelle).firstOrNull?['handgriff'] == 'befragen';
+
+  /// Wie die eigenen Gespräche ausgingen, je Entscheidung: `true`, wenn jeder Ton saß.
+  final Map<String, bool> _gefragt = {};
+
+  /// Das Gespräch mit der Person, bei der man gerade angekommen ist. Es kommt vor
+  /// ihrer Aussage und ist vorbei, wenn es geführt oder übersprungen wurde.
+  Map<String, Object?>? get gespraechsszene {
+    final z = zug;
+    if (online || z == null || z.phase != RundenZugPhase.fund || z.suche || z.wurf != null) return null;
+    if (_gefragt.containsKey(z.id) || !_istGespraech(z.option)) return null;
+    return daten.handarbeit!.roh(z.option!).first;
+  }
+
+  /// So viele Nachtminuten spart ein Gespräch, in dem jeder Ton sitzt.
+  int get gespraechGewinn => const ZugParameter().gespraechGewinn;
+
+  /// Das Gespräch ist vorbei. [gut]: Jeder Ton saß, das spart Nachtminuten.
+  /// Die Aussage danach ist immer dieselbe.
+  void gespraechGefuehrt({required bool gut}) {
+    final z = zug;
+    if (z == null || gespraechsszene == null) return;
+    _gefragt[z.id] = gut;
+    if (gut) _partie.gutGefragt();
+    _merke('gefragt', {'gut': gut});
+    _melde();
+    notifyListeners();
+  }
+
   /// Bild des wichtigsten Fundes der Stelle, an der man gerade war (Wort der
   /// Handgriffe), für das Ergebnisblatt: das gesuchte Beweisstück selbst,
   /// sonst der erste Fund der letzten Szene.
   ({String was, Color? farbe}) get handfund {
+    if (selbstFragen) return (was: 'notizbuch', farbe: null);
     final z = zug, stelle = z?.option ?? z?.abstecher;
     final szenen = stelle == null ? null : daten.handarbeit?.szenen(stelle, (f) => spiel.ermittlung.gibtEs(f, spiel.pfad));
     ({String was, Color? farbe}) bild(Map<String, Object?> f) => (was: f.text('was'), farbe: farbeAus(f.text('farbe')));
@@ -1665,6 +1701,8 @@ class PartySitzung extends ChangeNotifier {
         wuerfeln(marke: b['marke'] == true, karte: text('karte'));
       case 'hand':
         vonHand(Stufe.values.byName(text('stufe')!));
+      case 'gefragt':
+        gespraechGefuehrt(gut: b['gut'] == true);
       case 'ruf':
         tischruf(Tischruf.values.byName(text('ruf')!), karte: text('karte'));
       case 'fund':

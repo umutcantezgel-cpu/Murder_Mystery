@@ -2,7 +2,8 @@
 // Größen verschiedener Geräte. Keine Behauptungen; nur zum Ansehen.
 // Aufruf: AKTE=<id> flutter test tool/bild/karte_bogen_test.dart
 //   →  build/bild/karte_<akte>_<gerät>_<schritt>.png
-// RUNDE=<n> wählt die Ermittlungsrunde, GERAET=<name> nur eines der Geräte.
+// RUNDE=<n> wählt die Ermittlungsrunde, GERAET=<name> nur eines der Geräte,
+// WAHL=<id> die Wahl der ersten Entscheidung (etwa eine Person zum Befragen).
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -89,10 +90,11 @@ void main() {
       await lauf(0.5);
       await bild('0laeuft');
       await finger.up();
-      s.detektivSetzen.value = s.karte.ziele[s.laufendeEntscheidung!.optionen.first.id];
+      final wahl = Platform.environment['WAHL'] ?? s.laufendeEntscheidung!.optionen.first.id;
+      s.detektivSetzen.value = s.karte.ziele[wahl];
       await lauf(1.5);
       await bild('0nah');
-      s.schlageVor(s.laufendeEntscheidung!.optionen.first.id);
+      s.schlageVor(wahl);
       await lauf(0.5);
       await bild('1vorschlag');
       s.bestaetigen();
@@ -102,7 +104,14 @@ void main() {
       await bild('2aktion');
       s.aktionFertig(s.zug!.aktion);
       await lauf(1.5);
-      await bild('3wurf');
+      await bild(s.gespraechsszene == null ? '3wurf' : '3frage');
+      if (s.gespraechsszene != null) {
+        await lauf(4);
+        await bild('4frage');
+        s.gespraechGefuehrt(gut: true);
+        await lauf(2);
+        await bild('5aussage');
+      }
       if (s.handszenen.isNotEmpty) {
         s.vonHand(Stufe.erfolg);
         await lauf(1.5);
