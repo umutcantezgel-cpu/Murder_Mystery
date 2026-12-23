@@ -18,7 +18,8 @@
   "f_foto",
   "f_emine_wahr",
   "f_freitag",
-  "f_ablauf"
+  "f_ablauf",
+  "f_dunkel"
  ],
  "nimmt": [
   "f_kante",
@@ -27,7 +28,6 @@
   "f_daumen",
   "f_brot",
   "f_weich",
-  "f_dunkel",
   "f_fatma_vitrine",
   "f_beule",
   "f_fatma_olli"
@@ -1267,13 +1267,13 @@
    ],
    "plaene": [
     {
-     "text": "zurückgeben"
+     "text": "wieder zurückgeben"
     },
     {
-     "text": "verkaufen"
+     "text": "heimlich verkaufen"
     },
     {
-     "text": "verstecken"
+     "text": "besser verstecken"
     }
    ],
    "gruende": [

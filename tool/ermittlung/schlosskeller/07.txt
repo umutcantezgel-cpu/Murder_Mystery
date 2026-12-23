@@ -1,4 +1,4 @@
-@kapitel minuten=50 start=west_bogen zeit=nacht ende=bericht braucht=f_in_der_hand,f_bund,f_gurt,f_tasche,f_tatort,f_wachs,f_foto,f_emine_wahr,f_freitag,f_ablauf nimmt=f_kante,f_splitter,f_serviette,f_daumen,f_brot,f_weich,f_dunkel,f_fatma_vitrine,f_beule,f_fatma_olli
+@kapitel minuten=50 start=west_bogen zeit=nacht ende=bericht braucht=f_in_der_hand,f_bund,f_gurt,f_tasche,f_tatort,f_wachs,f_foto,f_emine_wahr,f_freitag,f_ablauf,f_dunkel nimmt=f_kante,f_splitter,f_serviette,f_daumen,f_brot,f_weich,f_fatma_vitrine,f_beule,f_fatma_olli
 # Zehn Schritte
 = Ten Steps
 * Jemand wollte etwas zurückgeben und kam zwei Minuten zu spät.
@@ -605,11 +605,11 @@ Danach steckte sie den Schlüsselbund {wohin}.
 - eine Handtasche
 = a handbag
 +liste plaene plan=1
-- zurückgeben
+- wieder zurückgeben
 = return
-- verkaufen
-= sell
-- verstecken
+- heimlich verkaufen
+= secretly sell
+- besser verstecken
 = hide
 +liste gruende grund=3
 - Can den Schalter umlegte
