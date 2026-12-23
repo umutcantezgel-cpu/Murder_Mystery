@@ -1,0 +1,836 @@
+@kapitel minuten=40 start=saalmitte zeit=abend ende=ereignis:dunkel
+# Die blinde Kuh
+= Blind Man’s Buff
+* Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.
+= A party in the cellar, and nobody will tell you why you were invited.
+
+@vorspann
+Der Auftrag kam am Mittwoch. Eine Karte mit Goldrand, dreizehn Ausrufezeichen und einem Satz: „Bitte unbedingt mit Hut kommen!“
+= The job came on Wednesday. A gilt-edged card, thirteen exclamation marks and one sentence: “Please be sure to wear a hat!”
+Marlies hat den Hut gebürstet und nichts gesagt. Nur, dass ein Auftrag ein Auftrag sei. Und dass man in Kellern besser flache Schuhe trage.
+= Marlies brushed the hat and said nothing. Only that a job was a job. And that flat shoes were better for cellars.
+Nun ist Samstag, neun Uhr am Abend. Das Schloss liegt vor der Stadt, der Wind pfeift durch die Lichtschächte, und unter dem Turm feiern zwanzig junge Leute. Du hast drei Teller gegessen und kennst schon elf Namen.
+= Now it is Saturday, nine in the evening. The castle lies outside the city, the wind whistles through the light shafts, and below the tower twenty young people are having a party. You have eaten three platefuls and already know eleven names.
+Warum du hier bist, weißt du immer noch nicht. Du willst gerade fragen, da schreit jemand.
+= You still do not know why you are here. You are just about to ask when somebody screams.
+
+@abspann
+Der Knall kam nicht aus der Musik.
+= The bang did not come from the music.
+Du ziehst die Binde herunter. Es macht keinen Unterschied. Vor deinen Augen ist es genauso schwarz wie dahinter.
+= You pull down the blindfold. It makes no difference. It is just as black in front of your eyes as behind them.
+Als das Licht wieder angeht, fehlen zwei Minuten. Und Herr Schneider steht nicht mehr da, wo er stand.
+= When the light comes back on, two minutes are missing. And Mr. Schneider is no longer standing where he stood.
+
+@personen schneider=an_anrichte tugba=an_der_wandtafel selin=an_der_ruestung fatma=13.5/12.5 emine=13.5/14.5 ahmet=vor_theke leyla=am_rechten_buffet olli=ost_tafel_kopf kaan=5.5/9.5 can=west_bank_west zeynep=west_bank_nord enes=hinter_theke_mitte tim=hinter_theke_ost meryem=am_kamin baran=ost_bank aylin=ost_tafel_west johanna=16.5/11.5 hakan=west_tafel_sued serkan=im_windfang dilara=west_bank_sued murat=am_eiskuebel
+
+// ------------------------------------------------------------- Fakten
+@fakt f_sprung ding bleibt
+# Ein Sprung in der Vitrine
+= A crack in the display case
+Sibel hielt um neun Uhr die Ritterrüstung für einen Menschen und stolperte gegen das Glas. Seitdem ist die Scheibe locker. Man könnte sie mit einem Finger anheben.
+= At nine o’clock Sibel took the suit of armour for a person and stumbled against the glass. Since then the pane has been loose. You could lift it with one finger.
+@fakt f_schatulle ding bleibt
+# Die Münzschatulle
+= The coin box
+Messing, mehrere hundert Jahre alt. Auf dem Deckel sind Münzbilder eingeprägt, so fein, dass man die Knöpfe an den Jacken zählen kann. Herr Schneider poliert sie jeden ersten Montag im Monat.
+= Brass, several hundred years old. Coin pictures are embossed on the lid, so fine that you can count the buttons on the coats. Mr. Schneider polishes it on the first Monday of every month.
+@fakt f_fatma_vitrine aussage bleibt
+# Fatma zeichnet durch das Glas
+= Fatma draws through the glass
+Sie schreibt ihre Abschlussarbeit über alte Münzbilder. Sie hätte die Schatulle gern einmal aus der Nähe gezeichnet. Gefragt hat sie Herrn Schneider heute nicht. Sie sagt: „Ich kenne die Antwort schon.“
+= She is writing her final thesis about old coin pictures. She would have loved to draw the box from close up. She did not ask Mr. Schneider today. She says: “I already know the answer.”
+@fakt f_auftrag aussage
+# Du bist die blinde Kuh
+= You are It
+Um Mitternacht soll jemand mit verbundenen Augen zur Torte in den Vorratsraum geführt werden. Am liebsten jemand mit Detektivhut. Das bist du. Dafür bist du gebucht.
+= At midnight somebody wearing a blindfold is to be led to the cake in the storeroom. Preferably somebody in a detective’s hat. That is you. That is what you were booked for.
+@fakt f_plan schrift bleibt
+# Tugbas Ablaufplan
+= Tugba’s schedule
+Neun Magnete, neun Zeiten. Tugba hat alles bedacht, sogar eine Pause fürs Aufatmen.
+= Nine magnets, nine times. Tugba has thought of everything, even a break for breathing out.
+- Neun Uhr: Nachtisch, zweiter Durchgang
+= Nine o’clock: dessert, second round
+- Zehn Uhr: Kerzen an der Anrichte, nur durch Herrn Schneider
+= Ten o’clock: candles on the sideboard, by Mr. Schneider only
+- Halb zwölf: Kamin, falls jemand friert
+= Half past eleven: fire, in case anyone is cold
+- Fünf vor zwölf: Handys in den Korb, blinde Kuh auf den Ehrenplatz
+= Five to twelve: phones in the basket, blindfold on the guest of honour
+- Zwölf Uhr: Torte im Vorratsraum
+= Twelve o’clock: cake in the storeroom
+@fakt f_kerzen ding bleibt
+# Der Messingkerzenständer
+= The brass candlestick
+Schwer wie ein kleiner Hund, drei Arme, drei rote Kerzen. Herr Schneider hat ihn heute Nachmittag selbst poliert. Es sind die einzigen echten Kerzen im ganzen Keller.
+= As heavy as a small dog, three arms, three red candles. Mr. Schneider polished it himself this afternoon. They are the only real candles in the whole cellar.
+@fakt f_tuer_schaden ding bleibt
+# Die geschrammte Bogentür
+= The scratched arched door
+In der geschnitzten Tür zum Turm ist eine frische Schramme. Jemand hat braunes Wachs hineingerieben. Das Wachs ist für Möbel, nicht für Kerzen.
+= There is a fresh scratch in the carved door to the tower. Somebody has rubbed brown wax into it. The wax is for furniture, not for candles.
+@fakt f_streit_olli aussage bleibt
+# Zweitausend Euro
+= Two thousand euros
+Um elf streiten Olli und Herr Schneider laut an der Theke. Olli hat die Bogentür beschädigt. Herr Schneider will zweitausend Euro und hat alle Tore abgeschlossen.
+= At eleven Olli and Mr. Schneider quarrel loudly by the counter. Olli damaged the arched door. Mr. Schneider wants two thousand euros and has locked all the gates.
+@fakt f_quittung schrift bleibt
+# Aylins Quittungszettel
+= Aylin’s receipt
+Sie hat hundertfünfzig Euro Miete bezahlt und wollte einen Beleg. Herr Schneider hat ihr einen geschrieben. Seitdem schaut sie Ahmet anders an.
+= She paid a hundred and fifty euros in rent and wanted a receipt. Mr. Schneider wrote her one. Since then she has been looking at Ahmet differently.
+- Miete Gewölbekeller, ein Abend
+= Rent for the vaulted cellar, one evening
+- Betrag: 0 Euro
+= Amount: 0 euros
+- Schneider, Schlossverwalter
+= Schneider, Castle Manager
+@fakt f_radio_dame aussage bleibt amRand
+# Eine Dame vom Radio
+= A lady from the radio
+Vorige Woche hat eine freundliche Dame Herrn Schneider eine Stunde lang aufgenommen, für eine Sendung über alte Häuser. Sie fand, er habe ein sehr schönes Profil. Er weiß nicht, was er davon halten soll.
+= Last week a friendly lady recorded Mr. Schneider for an hour, for a programme about old houses. She thought he had a very handsome profile. He does not know what to make of that.
+@fakt f_can_helm aussage bleibt amRand
+# Can und die Rüstung
+= Can and the suit of armour
+Can stand am Nachmittag bei der Ritterrüstung und hatte die Hand im Helm. „Nur Hallo gesagt“, meint er.
+= In the afternoon Can was standing by the suit of armour with his hand in the helmet. “Just saying hello,” he claims.
+@fakt f_eule ding bleibt amRand
+# Eine Eule auf Cans Handy
+= An owl on Can’s phone
+Auf der Hülle klebt ein runder Aufkleber: eine Eule mit weit offenem Schnabel. Denselben hatte Milo auf seinem Heft.
+= There is a round sticker on the case: an owl with its beak wide open. Milo had the same one on his exercise book.
+@fakt f_steckdose ding bleibt
+# Tims Mehrfachsteckdose
+= Tim’s power strip
+Sie ist älter als Tim. Ein Stück Kabel ist mit Klebeband umwickelt, und zwar mit weihnachtlichem. Herr Schneider hat ihn gewarnt.
+= It is older than Tim. Part of the cable is wrapped in sticky tape, Christmas tape at that. Mr. Schneider has warned him.
+@fakt f_schneider_warm aussage bleibt amRand
+# Was Herr Schneider nicht zugibt
+= What Mr. Schneider won’t admit
+Er schimpft über jeden Kratzer. Aber die kleinen Schäden bezahlt er selbst, damit die Stiftung sie nicht erfährt. Pawel hat im Sommer die Bücher gesehen.
+= He grumbles about every scratch. But he pays for the small repairs himself, so that the foundation never hears of them. Pawel saw the books last summer.
+@fakt f_brille ding
+# Herrn Schneiders Lesebrille
+= Mr. Schneider’s reading glasses
+Sie lag auf dem Schlüsselkasten im Turmgang. Ohne sie liest er Quittungen auf Armlänge und Menschen gar nicht.
+= They were on top of the key cabinet in the tower passage. Without them he reads receipts at arm’s length, and people not at all.
+@fakt f_berufe gedanke amRand
+# Zwölf Bilder auf einem Deckel
+= The pictures on the lid
+Schlüssel, Waage, Feder, Schere. Vier Zünfte haben die Schatulle einst bezahlt, und jede wollte vorn stehen. Die Schere gehörte den Schneidern. Er hat das nur nebenbei erwähnt.
+= Key, scales, quill, scissors. Four guilds once paid for the box, and each wanted to be at the front. The scissors belonged to the tailors. In German, a tailor is a Schneider. He only mentioned it in passing.
+@fakt f_essen aussage bleibt amRand
+# Zu viel Essen
+= Too much food
+Lejla hat das Buffet für zwanzig Leute geplant. Ahmet hat für vierzig bestellt. Er sagt, das sei ein Missverständnis zwischen ihm und einer Null gewesen.
+= Lejla planned the buffet for twenty people. Ahmet ordered for forty. He says it was a misunderstanding between him and a digit.
+
+// ------------------------------------------------------------- Stellen
+@stelle ruestung ort=an_der_ruestung
+# Die Ritterrüstung
+= The suit of armour
+Sie ist größer als du und hat bessere Haltung. Das Visier ist geschlossen. Aus der Nähe riecht sie nach Politur und ein wenig nach Schokolade.
+= It is taller than you and has better posture. The visor is shut. Up close it smells of polish and faintly of chocolate.
++griff visier
+# Das Visier anheben
+= Lift the visor
+Es klemmt. Herr Schneider ruft von weit weg: „Nicht anfassen!“ Du fragst dich, wie er das macht.
+= It is stuck. From far away Mr. Schneider calls: “Don’t touch!” You wonder how he does it.
++griff gruss
+# Der Rüstung die Hand geben
+= Shake hands with the armour
+Kalt, aber höflich.
+= Cold, but polite.
+
+@stelle vitrine ort=an_der_vitrine gibt=f_sprung,f_schatulle
+# Die Schauvitrine
+= The display case
+Hinter dem Glas liegt auf blauem Samt eine Schatulle aus Messing. Ein feiner Sprung läuft quer durch die Scheibe. Er ist genau drei Minuten alt.
+= Behind the glass, on blue velvet, lies a brass box. A fine crack runs right across the pane. It is exactly three minutes old.
++griff wackeln
+# Vorsichtig an der Scheibe rütteln
+= Gently wiggle the pane
+Sie gibt nach. Wer hier etwas herausnehmen wollte, bräuchte jetzt keinen Schlüssel mehr. Nur noch ein schlechtes Gewissen.
+= It gives. Anyone who wanted to take something out would no longer need a key now. Only a guilty conscience.
++griff bilder raetsel=r_bilder wenn=thema:schneider_schatulle
+# Die Bilder auf dem Deckel deuten
+= Work out the pictures on the lid
+Du liest den Deckel jetzt wie einen Satz. Herr Schneider brummt. Bei ihm ist das ein Kompliment.
+= Now you can read the lid like a sentence. Mr. Schneider grunts. Coming from him, that is a compliment.
+
+@stelle schluesselkasten ort=2.5/6.5 gibt=f_brille wenn=thema:schneider_brille
+# Der Schlüsselkasten der Stiftung
+= The foundation’s key cabinet
+Ein grauer Kasten neben der Hoftür. Obenauf liegt eine Lesebrille, mit Staub auf dem einen Glas und Zuckerguss auf dem anderen.
+= A grey box next to the yard door. On top lies a pair of reading glasses, with dust on one lens and icing on the other.
+
+@stelle bogentuer ort=vor_bogentuer gibt=f_tuer_schaden
+# Die Bogentür zum Turm
+= The arched door to the tower
+Trauben, Ranken und ein geschnitzter Vogel. Quer über den Vogel läuft eine Schramme. Jemand hat sie mit braunem Wachs gefüllt, und zwar mit viel Liebe und wenig Ahnung.
+= Grapes, vines and a carved bird. A scratch runs right across the bird. Somebody has filled it with brown wax, with much love and little skill.
++griff beschlag
+# Auf dem Boden suchen
+= Search the floor
+Ein kleiner Eisenbeschlag liegt hinter der Fußleiste. Du legst ihn aufs Fensterbrett. Irgendwann wird sich jemand freuen.
+= A small iron fitting is lying behind the skirting board. You put it on the windowsill. One day somebody will be pleased.
+
+@stelle wandtafel ort=an_der_wandtafel
+# Die Wandtafel mit dem Ablaufplan
+= The notice board with the schedule
+Neun Magnete hingen hier in einer Reihe. Jetzt liegen fünf davon auf dem Boden. Baran hat beim Tanzen gegen die Wand gelehnt.
+= Nine magnets used to hang here in a row. Now five of them are on the floor. Baran leaned against the wall while dancing.
++griff ordnen raetsel=r_plan gibt=f_plan
+# Den Ablauf wieder ordnen
+= Put the schedule back in order
+Alles hängt wieder. Tugba atmet aus. Auch das stand auf dem Plan.
+= Everything is up again. Tugba breathes out. That was on the schedule too.
+
+@stelle anrichte ort=an_anrichte wenn=ereignis:zehn gibt=f_kerzen
+# Die Anrichte mit dem Kerzenständer
+= The sideboard with the candlestick
+Das Messing glänzt, dass man sich darin sieht, wenn auch dreimal und auf dem Kopf. Die Flammen stehen fast gerade. Ab und zu neigen sie sich nach links, wenn irgendwo eine Tür aufgeht.
+= The brass shines so much that you can see yourself in it, though three times and upside down. The flames stand almost straight. Now and then they lean to the left when a door opens somewhere.
++griff heben
+# Den Kerzenständer kurz anheben
+= Lift the candlestick for a moment
+Schwer. Man braucht die ganze Hand. Herr Schneider räuspert sich, und du stellst ihn auf den Millimeter genau zurück.
+= Heavy. You need your whole hand. Mr. Schneider clears his throat, and you put it back to the exact millimetre.
+
+@stelle vorratstuer ort=vor_vorratstuer
+# Die Tür zum Vorratsraum
+= The door to the storeroom
+Sie ist nur angelehnt und quietscht in drei Tonlagen. Dahinter ist es kühl und dunkel. Es riecht nach Marzipan.
+= It is only pulled to, and it squeaks in three pitches. Behind it, it is cool and dark. It smells of marzipan.
++griff torte gibt=m_torte
+# Einen Blick hineinwerfen
+= Take a look inside
+Auf dem Regal steht die Mitternachtstorte. Drei Stockwerke, Zuckerguss und oben eine kleine Figur mit Hut. Sie trägt eine Augenbinde.
+= On the shelf stands the midnight cake. Three tiers, icing, and on top a small figure in a hat. It is wearing a blindfold.
+
+@stelle kaffeemaschine ort=hinter_theke_ost gibt=f_steckdose
+# Die Kaffeemaschine und ihre Steckdose
+= The coffee machine and its socket
+Eine graue Leiste mit sechs Plätzen, vier davon belegt. Als du näher kommst, summt sie. Das sollte sie nicht.
+= A grey strip with six slots, four of them in use. As you come closer, it hums. It should not.
++griff riechen
+# Daran riechen
+= Smell it
+Warmer Staub und ein Hauch von Abenteuer.
+= Warm dust and a whiff of adventure.
+
+@stelle teekocher ort=hinter_theke_mitte
+# Der große Teekocher
+= The big tea urn
+Er blubbert wie ein zufriedenes Tier. Damir hat ihm eine Serviette um den Hals gebunden.
+= It bubbles like a contented animal. Damir has tied a napkin around its neck.
++griff trinken
+# Ein Glas Tee nehmen
+= Take a glass of tea
+Schwarz, heiß und süßer als nötig. Damir nickt dir zu, als hättest du einen Test bestanden.
+= Black, hot and sweeter than necessary. Damir nods at you as if you had passed a test.
+
+@stelle buffet_links ort=am_linken_buffet
+# Der linke Buffettisch
+= The buffet table on the left
+Gebäck in sieben Sorten. Daneben ein großer Stoffbeutel voller Brot. Man könnte darin ein Kind verstecken, ein kleines.
+= Seven kinds of pastry. Next to them a big cloth bag full of bread. You could hide a child in it, a small one.
++griff kosten
+# Ein Stück Gebäck nehmen
+= Take a pastry
+Mandel. Du nimmst noch eins, zur Sicherheit.
+= Almond. You take another one, just to be sure.
+
+@stelle kamin ort=am_kamin
+# Die Kamin-Nische
+= The fireplace
+Kalt, sauber gefegt, bereit. Über der Öffnung sitzt ein eiserner Griff für die Klappe. Daneben liegt ein einzelner Arbeitshandschuh. Einer.
+= Cold, swept clean, ready. Above the opening is an iron handle for the damper. Beside it lies a single work glove. Just one.
++griff klappe wenn=ereignis:kamin gibt=m_klappe
+# Die Kaminklappe öffnen
+= Open the damper
+Ein Ruck, ein Schwall Ruß, dann zieht es. Im selben Moment reißt Zeynep die Klappen der Lichtschächte auf. Kalte Luft fegt durch den Kaminsaal. Alle husten, aber jetzt lachen sie dabei.
+= A jerk, a shower of soot, then it draws. At the same moment Zeynep flings open the flaps of the light shafts. Cold air sweeps through the fireplace hall. Everyone is coughing, but now they are laughing too.
+
+@stelle sicherungskasten ort=am_sicherungskasten
+# Der Sicherungskasten
+= The fuse box
+Alt, grau und mit einem Zettel in Schneiders Schrift: Finger weg. Darunter in anderer Schrift: Bitte.
+= Old, grey and with a note in Schneider’s handwriting: Hands off. Below, in a different hand: Please.
+
+@stelle garderobe ort=am_jackenstaender
+# Der Jackenständer
+= The coat stand
+Zwanzig Jacken an acht Haken. Physikalisch ist das nicht zu erklären.
+= Twenty coats on eight hooks. Physics cannot explain it.
+
+@stelle aussentor ort=am_aussentor
+# Das Außentor
+= The outer gate
+Eiche, Eisen und ein Schloss, das älter ist als die Straße davor. Abgeschlossen. Den einzigen Schlüssel trägt Herr Schneider am Gürtel.
+= Oak, iron and a lock older than the road outside. Locked. The only key hangs from Mr. Schneider’s belt.
+
+@stelle handykorb ort=am_handykorb wenn=ereignis:kurz_vor
+# Der Handykorb
+= The phone basket
+Neunzehn Handys in einem Brotkorb. Sie leuchten abwechselnd auf wie nervöse Fische. Empfang hat hier unten keines.
+= Nineteen phones in a bread basket. They light up in turn like nervous fish. None of them has a signal down here.
++griff eule gibt=f_eule
+# Die Hüllen ansehen
+= Look at the cases
+Eine Hülle ist signalgelb. Darauf klebt eine runde Eule. Du hast sie diese Woche schon einmal gesehen.
+= One case is bright yellow. A round owl is stuck on it. You have already seen it once this week.
+
+@stelle ehrenplatz ort=geburtstagsplatz wenn=ereignis:kurz_vor
+# Der Ehrenplatz
+= The seat of honour
+Ein Stuhl mit Girlande. Auf der Lehne liegt eine schwarze Augenbinde, daneben stehen Barans große Kopfhörer bereit.
+= A chair with a garland. A black blindfold lies on the armrest, and Baran’s big headphones are waiting beside it.
++griff setzen gibt=m_sitzt
+# Dich setzen und die Augen verbinden lassen
+= Sit down and let them blindfold you
+Tugba bindet den Knoten. Er ist sehr professionell. Dann kommen die Kopfhörer, und die Welt besteht nur noch aus Schlagzeug.
+= Tugba ties the knot. It is very professional. Then come the headphones, and the world consists of nothing but drums.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_plan art=reihe
+# Der Ablaufplan
+= The schedule
+Fünf Magnete liegen durcheinander. Bring sie in die richtige Reihenfolge, vom frühen Abend bis Mitternacht.
+= Five magnets are jumbled up. Put them in the right order, from early evening to midnight.
++teile
+Nachtisch, zweiter Durchgang
+= Dessert, second round
+Herr Schneider zündet die Kerzen an
+= Mr. Schneider lights the candles
+Kamin, falls jemand friert
+= Fire, in case anyone is cold
+Handys in den Korb
+= Phones in the basket
+Die blinde Kuh kommt zur Torte
+= The blindfolded guest is led to the cake
+? Die Torte ist der Höhepunkt. Sie kommt ganz zum Schluss.
+= The cake is the highlight. It comes at the very end.
+? Die Kerzen brennen schon, wenn der Kamin angemacht wird.
+= The candles are already burning when the fire is lit.
+? Erst Nachtisch, dann Kerzen, dann Kamin, dann Handys, dann Torte.
+= First dessert, then candles, then fire, then phones, then cake.
+! Tugba zählt nach. Einmal, zweimal. Dann tippt sie dir mit dem Fineliner auf den Hut: „Du bist eingestellt.“
+= Tugba counts. Once, twice. Then she taps your hat with her fineliner: “You’re hired.”
+
+@raetsel r_bilder art=zuordnen gibt=f_berufe
+# Die Zünfte auf dem Deckel
+= The guilds on the lid
+Vier Bilder, vier Zünfte. Herr Schneider hat dir die Geschichte erzählt. Wer hat welches Bild bezahlt?
+= Four pictures, four guilds. Mr. Schneider has told you the story. Who paid for which picture?
++links
+Ein Schlüssel
+= A key
+Eine Waage
+= A pair of scales
+Eine Feder
+= A quill
+Eine Schere
+= A pair of scissors
++rechts
+Die Schlosser
+= The locksmiths
+Die Kaufleute
+= The merchants
+Die Schreiber
+= The scribes
+Die Schneider
+= The tailors
+? Wer arbeitet womit? Die Kaufleute wiegen alles, sogar ihre Worte.
+= Who works with what? Merchants weigh everything, even their words.
+? Schlosser und Schlüssel, Schreiber und Feder. Der Rest ergibt sich.
+= Locksmiths and key, scribes and quill. The rest follows.
+! „Und die Schere ganz unten rechts“, sagt Herr Schneider. „Weil die Schneider am wenigsten gezahlt haben. So war das schon immer.“
+= “And the scissors right at the bottom,” says Mr. Schneider. “Because the tailors paid the least. It was ever thus.”
+
+// ------------------------------------------------------------- Gespräche
+@gespraech selin
+selin: Der hat mich angeguckt! Der Ritter! Ich schwöre, er hat mich angeguckt!
+= It looked at me! The knight! I swear it looked at me!
+selin: Ich bin rückwärts gegen das Glas. Jetzt hat es einen Sprung. Wenn Herr Schneider das sieht, werde ich selbst ausgestellt.
+= I went backwards into the glass. Now it’s cracked. If Mr. Schneider sees that, I’ll be put on display myself.
++thema beruhigen gibt=m_sibel_ruhig
+# Ganz ruhig. In der Rüstung ist niemand.
+= Easy now. There is nobody in the armour.
+selin: Woher willst du das wissen? Hast du nachgesehen?
+= How do you know? Have you looked?
+Du klopfst gegen den Brustpanzer. Es klingt hohl. Dann raschelt es leise, irgendwo weiter oben.
+= You knock on the breastplate. It sounds hollow. Then there is a faint rustle, somewhere higher up.
+selin: Ich geh hier nie wieder durch. Nie wieder!
+= I’m never walking through here again. Never!
++nichts
+selin: Zeig mir das bitte woanders. Irgendwo ohne Ritter.
+= Please show me that somewhere else. Somewhere without knights.
+
+@gespraech schneider
+schneider: Sie sind also die Überraschung. Mit Hut. Na schön. Schuhe abgeputzt?
+= So you’re the surprise. Complete with hat. Very well. Did you wipe your shoes?
+schneider: Schneider, Schlossverwalter. Ich sage alles nur einmal. Nicht rennen, nichts anfassen, um eins ist Schluss.
+= Schneider, castle manager. I say everything once. No running, no touching, and it ends at one.
++thema schatulle wenn=f_schatulle
+# Erzählen Sie mir etwas über die Schatulle?
+= Will you tell me about the box?
+Er sieht dich an, ob du es ernst meinst. Dann legt er den Lappen weg.
+= He looks at you to see whether you mean it. Then he puts down his cloth.
+schneider: Vier Zünfte haben sie bezahlt. Die Schlosser wollten einen Schlüssel drauf haben, die Schreiber eine Feder. Die Kaufleute natürlich eine Waage. Und für die Schneider blieb die Schere.
+= Four guilds paid for it. The locksmiths wanted a key on it, the scribes a quill. The merchants a pair of scales, naturally. And for the tailors there were the scissors.
+schneider: Fünfundzwanzig Jahre putze ich sie schon. Die meisten laufen vorbei. Neulich hat mal eine junge Frau eine halbe Stunde davor gestanden. Eine halbe Stunde! So jemanden würde man sich öfter wünschen.
+= I’ve been polishing it for twenty-five years. Most people walk straight past. The other day a young woman stood in front of it for half an hour. Half an hour! You’d wish for more people like that.
+Er sagt es sehr brummig. Es ist trotzdem das Freundlichste, was du heute Abend gehört hast.
+= He says it very gruffly. It is still the kindest thing you have heard all evening.
++thema brille wenn=ereignis:zehn
+# Suchen Sie etwas?
+= Are you looking for something?
+schneider: Meine Lesebrille. Ich hatte sie im Turmgang, bei den Schlüsseln. Ohne sie sehe ich alles unter einem Meter nur als Vorschlag.
+= My reading glasses. I had them in the tower passage, by the keys. Without them, anything closer than a metre is only a suggestion.
++thema fest wenn=f_kerzen
+# Sie mögen Feste, oder?
+= You like parties, don’t you?
+schneider: Ich? Nein. Der Kerzenständer war stumpf. Darum habe ich ihn poliert. Drei Stunden lang. Ohne besonderen Grund.
+= Me? No. The candlestick was dull. So I polished it. For three hours. For no particular reason.
++zeige f_brille gibt=m_brille_zurueck
+schneider: Na also. Danke. Zuckerguss ist auch drauf. Ich frage nicht, wessen.
+= There we are. Thank you. There’s icing on them too. I won’t ask whose.
+Er setzt sie auf und sieht dich zum ersten Mal richtig an.
+= He puts them on and looks at you properly for the first time.
+schneider: Sie sind gar nicht verkleidet. Sie sind echt.
+= You’re not in costume at all. You’re the real thing.
++thema profil wenn=m_brille_zurueck gibt=f_radio_dame
+# Bekommen Sie hier oft Besuch?
+= Do you get many visitors here?
+schneider: Die Leute werden immer seltsamer. Vorige Woche war eine Dame vom Radio hier. Eine Stunde hat sie mich aufgenommen, über alte Häuser. Und dann sagt sie, ich hätte ein schönes Profil.
+= People get stranger all the time. Last week there was a lady here from the radio. She recorded me for an hour, about old houses. And then she says I have a handsome profile.
+schneider: Ein schönes Profil. Fürs Radio.
+= A handsome profile. For the radio.
++zeige f_sprung
+schneider: Ich habe den Schrei gehört und das Glas gleich danach. Man lernt mit der Zeit die Reihenfolge. Die Scheibe zahle ich. Das sagen Sie aber keinem.
+= I heard the scream and then the glass. You learn the order over time. I’ll pay for the pane. But don’t you tell a soul.
++zeige f_tuer_schaden
+schneider: Möbelwachs! Auf vierhundert Jahre alte Eiche! Man schmiert doch auch keine Marmelade auf einen Knochenbruch!
+= Furniture wax! On four-hundred-year-old oak! You don’t put jam on a broken leg either!
++zeige f_steckdose
+schneider: Den Jungen habe ich gewarnt. Einmal. Mehr mache ich nicht. Wenn es knallt, weiß er wenigstens, wovon.
+= I’ve warned the boy. Once. That’s my limit. If there’s a bang, at least he’ll know why.
++nichts
+schneider: Das ist nicht Eigentum der Stiftung. Also geht es mich nichts an.
+= That is not the property of the foundation. So it’s none of my business.
+schneider: Schön. Und wohin gehört das?
+= Lovely. And where does it belong?
+
+@gespraech tugba
+tugba: Da bist du! Mit Hut! Perfekt! Ich bin Tugba, ich habe dich gebucht. Drei Punkte: Hast du gegessen, ist dir warm, hast du Angst vor Torte?
+= There you are! In a hat! Perfect! I’m Tugba, I booked you. Three points: have you eaten, are you warm, are you afraid of cake?
++thema wozu gibt=f_auftrag
+# Wozu genau habt ihr mich gebucht?
+= What exactly did you book me for?
+tugba: Für die blinde Kuh! Um Mitternacht verbinden wir dir die Augen und führen dich zur Torte. Mit Musik auf den Ohren, damit du nichts merkst. Alle rufen: Überraschung!
+= For blind man’s buff! At midnight we blindfold you and lead you to the cake. With music over your ears so that you don’t notice anything. Everyone shouts: Surprise!
+ich: Ihr habt eine Detektei gebucht, damit jemand nichts merkt.
+= You hired a detective agency so that somebody would not notice anything.
+tugba: Genau! Das ist ja der Witz! Alle finden es großartig. Also ich. Aber ich habe es allen gesagt.
+= Exactly! That’s the joke! Everyone thinks it’s brilliant. Well, I do. But I’ve told everyone.
++thema plan
+# Alles in Ordnung mit deinem Plan?
+= Is everything all right with your schedule?
+tugba: Nein! Baran hat getanzt, und jetzt liegen fünf Magnete auf dem Boden. Ohne Plan ist das hier nur ein Keller mit Leuten.
+= No! Baran was dancing, and now five magnets are on the floor. Without a schedule this is just a cellar with people in it.
++zeige f_plan
+tugba: Du hast sie sogar gerade aufgehängt. Ich könnte weinen. Das steht aber erst um halb eins auf dem Plan.
+= You even hung them straight. I could cry. But that isn’t on the schedule until half past twelve.
++nichts
+tugba: Steht das auf dem Plan? Nein? Dann nach der Torte.
+= Is that on the schedule? No? Then after the cake.
+
+@gespraech fatma
+Eine junge Frau im beerenroten Mantel zeichnet auf eine Serviette. Als du näher kommst, legt sie ein Stück Gebäck darauf.
+= A young woman in a berry-red coat is drawing on a napkin. As you come closer, she puts a pastry on top of it.
+fatma: Hallo. Du bist der Hut, oder? Fatma. Ich gucke nur.
+= Hi. You’re the hat, right? Fatma. I’m just looking.
++thema zeichnen
+# Was zeichnest du da?
+= What are you drawing?
+Sie zögert, dann schiebt sie das Gebäck zur Seite. Es ist die Schatulle, aus dem Kopf gezeichnet. Drei Bilder sind perfekt. Wo das vierte sein müsste, ist ein Fragezeichen.
+= She hesitates, then pushes the pastry aside. It is the box, drawn from memory. Three of the pictures are perfect. Where the fourth should be, there is a question mark.
+fatma: Meine Abschlussarbeit. Münzbilder. Durch das Glas spiegelt es immer genau da, wo es interessant wird.
+= My final thesis. Coin pictures. The glass always reflects in exactly the spot where it gets interesting.
++thema fragen wenn=thema:fatma_zeichnen,f_schatulle gibt=f_fatma_vitrine
+# Warum fragst du Herrn Schneider nicht, ob er sie herausnimmt?
+= Why don’t you ask Mr. Schneider to take it out?
+Ihr Lächeln geht aus wie eine Lampe.
+= Her smile goes out like a lamp.
+fatma: Ich kenne die Antwort schon.
+= I already know the answer.
+ich: Hat er Nein gesagt?
+= Did he say no?
+fatma: Nicht zu mir. Ist egal. Nimm das mit der Mandel, das ist das beste.
+= Not to me. It doesn’t matter. Have the almond one, it’s the best.
++thema tasche
+# Schwere Tasche hast du da.
+= That’s a heavy bag you have there.
+fatma: Bücher. Man weiß ja nie, wann man eins braucht.
+= Books. You never know when you’ll need one.
++zeige f_schatulle
+fatma: Siehst du die Schere, unten rechts? Der Griff hat eine kleine Kerbe. Jemand hat damit wirklich gearbeitet. Das ist sechs Millimeter groß, und jemand hat eine Kerbe hineingeprägt.
+= Do you see the scissors, bottom right? There’s a tiny notch in the handle. Somebody really worked with those. It’s six millimetres across, and somebody embossed a notch in it.
+Für einen Moment ist sie so begeistert, dass sie vergisst, traurig zu sein.
+= For a moment she is so thrilled that she forgets to be sad.
++nichts
+fatma: Schönes Papier. Mehr kann ich dazu nicht sagen.
+= Nice paper. That’s all I can say about it.
+fatma: Frag lieber Emine. Die kann besser zuhören als ich.
+= Better ask Emine. She’s a better listener than I am.
+
+@gespraech emine
+emine: Guten Abend. Möchtest du Tee? Ich habe eigenen dabei. Damir darf das nicht wissen.
+= Good evening. Would you like some tea? I brought my own. Damir mustn’t know.
++thema fatma
+# Fatma wirkt bedrückt.
+= Fatma seems upset.
+emine: Sie hat am Freitag etwas gelesen, das ihr wehgetan hat. Mehr sage ich nicht. Ich bin Lehrerin. Bei mir petzt man nicht, auch ich nicht.
+= She read something on Friday that hurt her. I won’t say more than that. I’m a teacher. There’s no telling tales in my class, and that includes me.
++nichts
+emine: Das ist bestimmt wichtig. Heb es gut auf.
+= I’m sure that’s important. Keep it safe.
+
+@gespraech ahmet
+ahmet: Willkommen, willkommen! Schmeckt es? Es ist genug da. Es ist wirklich sehr genug da.
+= Welcome, welcome! Do you like the food? There’s plenty. There really is an awful lot of plenty.
++thema keller
+# Wie bist du an diesen Keller gekommen?
+= How did you get hold of this cellar?
+ahmet: Beziehungen. Ich gestalte das Programm für den Adventsmarkt der Stiftung. Mit Can zusammen, der macht die Plakate. Dafür dürfen wir hier feiern. Also, gegen Miete. Natürlich gegen Miete.
+= Connections. I’m designing the programme for the foundation’s Christmas market. Together with Can, he does the posters. In return we get to have our party here. I mean, for rent. For rent, of course.
+Er dreht an seinem blauen Armband, einmal ganz herum.
+= He turns his blue wristband all the way around, once.
++zeige f_quittung
+ahmet: Null Euro? Das ist, also, das ist eine Abkürzung. Kannst du das bitte kurz wegstecken? Bis morgen? Danke.
+= Zero euros? That is, well, that’s an abbreviation. Could you put that away for now? Until tomorrow? Thank you.
++zeige f_essen
+ahmet: Es war eine Null. Eine einzige Null! Niemand redet davon, wie viele Zahlen ich richtig getippt habe.
+= It was one zero. A single zero! Nobody ever mentions how many digits I typed correctly.
++nichts
+ahmet: Interessant! Hast du schon die gefüllten Blätter probiert?
+= Interesting! Have you tried the stuffed leaves yet?
+
+@gespraech leyla
+leyla: Noch ein Teller? Nein ist keine Antwort. Wir haben für vierzig gekocht und sind zwanzig.
+= Another plate? No is not an answer. We’ve cooked for forty and there are twenty of us.
++thema menge gibt=f_essen
+# Warum für vierzig?
+= Why for forty?
+leyla: Weil mein Cousin Ahmet nachts bestellt. Mit einem Auge auf dem Handy. Ich hatte zwanzig geschrieben. Er hat sich vertippt und dann bestätigt.
+= Because my cousin Ahmet orders food at night. With one eye on his phone. I’d written twenty. He mistyped and then confirmed.
+leyla: Und jetzt überlegt er seit drei Tagen, wer das bezahlt. Er denkt, ich merke das nicht.
+= And for three days now he’s been wondering who’s going to pay for it. He thinks I haven’t noticed.
++nichts
+leyla: Iss erst mal. Mit vollem Bauch sieht das ganz anders aus.
+= Eat first. It’ll look quite different on a full stomach.
+
+@gespraech olli
+olli: Moin. Olli. Setz dich ruhig, der Stuhl hält. Ich hab ihn vorhin geprüft. Aus Versehen.
+= Hiya. Olli. Go on, sit down, the chair will hold. I tested it earlier. By accident.
++thema aermel
+# Du hast da Holz am Ärmel. Und Kalk.
+= You’ve got wood on your sleeve. And plaster.
+olli: Ach das. Wir haben vorhin die Kisten durch den Turm getragen. Enger Turm. Breite Kiste. Breiter Olli.
+= Oh, that. We carried the crates through the tower earlier. Narrow tower. Wide crate. Wide Olli.
+Er sieht auf seine Hände, als gehörten sie jemand anderem.
+= He looks at his hands as if they belonged to somebody else.
++zeige f_tuer_schaden
+olli: Ja. Das war ich. Erst hab ich die Tür kaputt gemacht, dann hab ich sie schlimmer gemacht. Ich klär das noch. Mit ihm. Allein.
+= Yeah. That was me. First I broke the door, then I made it worse. I’ll sort it out. With him. On my own.
++nichts
+olli: Kann ich dir das irgendwohin tragen?
+= Can I carry that somewhere for you?
+
+@gespraech kaan
+kaan: Zwei Meter vier. Die Tür. Und die Kiste war zwei Meter sechs. Das hätte man vorher messen können. Ich hatte das Maßband dabei. Es war in der anderen Hose.
+= Two metres four. The door. And the crate was two metres six. That could have been measured beforehand. I had my tape measure with me. It was in my other trousers.
++thema wachs wenn=f_tuer_schaden
+# Und das braune Wachs?
+= And the brown wax?
+kaan: Welches Wachs? Ach, das Wachs. Das ist so eine Architektensache. Reversibel. Glaube ich.
+= What wax? Oh, that wax. It’s an architecture thing. Reversible. I think.
++nichts
+kaan: Hm. Hübsche Proportionen.
+= Hm. Nice proportions.
+
+@gespraech can
+can: Der Hut! Alter, du bist ja wirklich echt! Ich dachte, Tugba bestellt so einen aus dem Internet.
+= The hat! Mate, you’re actually real! I thought Tugba was ordering one off the internet.
++thema spass
+# Du wirkst, als hättest du etwas vor.
+= You look as if you’re up to something.
+can: Ich? Immer. Aber nur Gutes. Also Lustiges. Also, ich finde es lustig.
+= Me? Always. But only good things. I mean funny things. I mean, I think it’s funny.
+Er schiebt die linke Hand tiefer in die Bauchtasche seines Pullis. Darin wölbt sich etwas.
+= He pushes his left hand deeper into the front pocket of his hoodie. Something is bulging in there.
++thema plakat
+# Du machst die Plakate für den Adventsmarkt?
+= You’re doing the posters for the Christmas market?
+can: Genau, mit Ahmet und Herrn Schneider. Wir haben sogar eine gemeinsame Gruppe. Er schreibt da rein wie auf einen Grabstein. Ganz kurz, mit Punkt.
+= Yep, with Ahmet and Mr. Schneider. We’ve even got a group chat. He writes in it like he’s carving a gravestone. Very short, with a full stop.
++thema ruestung wenn=thema:selin_beruhigen gibt=f_can_helm
+# Warst du heute schon bei der Ritterrüstung?
+= Have you been near the suit of armour today?
+Zum ersten Mal an diesem Abend steht er einen Moment lang still.
+= For the first time this evening he stands still for a moment.
+can: Nö. Also ja. Heute Nachmittag, beim Aufbauen. Nur Hallo gesagt. Hand geschüttelt. Kopf getätschelt. Warum?
+= Nope. I mean yes. This afternoon, when we were setting up. Just said hello. Shook its hand. Patted its head. Why?
++zeige f_eule
+can: Nachteule Nummer dreihundertfünf! Kennst du das Nachtradio? Das ist Kult. Die Aufgaben sind so gut. Aber sagen darf man nichts.
+= Night owl number three hundred and five! Do you know Night Radio? It’s a cult thing. The challenges are so good. But you’re not allowed to tell.
++nichts
+can: Stark. Darf ich das filmen?
+= Awesome. Can I film that?
+
+@gespraech zeynep
+zeynep: Hi. Ich steh hier nur so. Ganz normal. Man wird ja wohl noch stehen dürfen.
+= Hi. I’m just standing here. Perfectly normal. A person’s allowed to stand.
++thema stehen
+# Du stehst sehr aufmerksam.
+= You’re standing very attentively.
+zeynep: Ich bin Trainerin. Ich habe immer das ganze Feld im Blick. Berufskrankheit. Wo gehst du eigentlich um zwölf lang? Nur so.
+= I’m a coach. I always keep an eye on the whole pitch. Goes with the job. Which way are you walking at midnight, by the way? Just asking.
++nichts
+zeynep: Klarer Fall von Abseits.
+= Clearly offside.
+
+@gespraech enes
+enes: Tee? Du siehst aus wie Tee. Schwarz, zwei Stück Zucker, ein kleines bisschen Zitrone. Stimmt es?
+= Tea? You look like tea. Black, two sugars, a tiny bit of lemon. Am I right?
++thema geschirr
+# Schönes Geschirr.
+= Nice glasses.
+enes: Schlosseigentum. Ich habe gefragt, ob ich darf. Also, nachdem ich sie schon gespült hatte. Herr Schneider hat sehr lange geatmet.
+= Castle property. I asked whether I could use them. I mean, after I’d already washed them. Mr. Schneider breathed for a very long time.
++nichts
+enes: Trink erst mal einen Schluck. Dann sieht man klarer.
+= Have a sip first. Then you’ll see more clearly.
+
+@gespraech tim
+tim: Vorsicht mit dem Kabel. Das ist nur provisorisch. Seit zwei Jahren.
+= Careful with the cable. It’s only temporary. For two years now.
++thema sicher
+# Ist das sicher?
+= Is that safe?
+tim: Total. Also elektrisch gesehen ist sicher ja relativ. Herr Schneider hat gesagt, wenn ich da noch die Kaffeemaschine reinstecke, brennt mir die Mütze. Ich trage gar keine Mütze.
+= Totally. I mean, electrically speaking, safe is relative. Mr. Schneider said if I plug the coffee machine into that as well, my cap will catch fire. I’m not even wearing a cap.
++zeige f_steckdose
+tim: Das Klebeband ist von meiner Oma. Es hält seit Weihnachten. Nicht seit diesem Weihnachten.
+= The tape is my gran’s. It’s held since Christmas. Not this Christmas.
++nichts
+tim: Hat das einen Stecker? Nein? Dann kann ich dir nicht helfen.
+= Does it have a plug? No? Then I can’t help you.
+
+@gespraech meryem
+meryem: Hana. Ich mache später den Kamin an. Ich bin Försterin. Holz kann ich.
+= Hana. I’m lighting the fire later. I’m a forester. I know wood.
++thema kamin
+# Hast du schon einmal einen Kamin angemacht?
+= Have you ever lit a fireplace before?
+meryem: Hunderte Feuer! Im Wald. Im Wald ist der Schornstein allerdings immer offen.
+= Hundreds of fires! In the forest. Although in the forest the chimney is always open.
++nichts
+meryem: Buche. Nein, Moment. Das ist gar kein Holz.
+= Beech. No, wait. That isn’t wood at all.
+
+@gespraech baran
+baran: Pssst! Herr Schneider hat gesagt: leise. Das hier ist leise. Das ist schon fast gar nicht mehr da.
+= Shhh! Mr. Schneider said: quiet. This is quiet. It’s practically not there any more.
++thema musik
+# Was läuft da?
+= What’s that playing?
+baran: Etwas mit sehr viel Gefühl und sehr wenig Bass. Um Mitternacht kriegst du meine Kopfhörer. Pass auf sie auf, die waren teurer als mein Bett.
+= Something with a lot of feeling and very little bass. At midnight you get my headphones. Look after them, they cost more than my bed.
++nichts
+baran: Klingt gut. Glaube ich. Ich höre gerade nichts.
+= Sounds good. I think. I can’t hear anything right now.
+
+@gespraech aylin
+aylin: Guten Abend. Haben Sie Ihre Fahrkarte aufgehoben? Das können Sie absetzen.
+= Good evening. Did you keep your ticket? You can claim that back.
++thema miete wenn=ereignis:zehn gibt=f_quittung
+# Du hast eben mit Herrn Schneider gesprochen.
+= You were just talking to Mr. Schneider.
+aylin: Ich habe um einen Beleg für die Miete gebeten. Jeder hat hundertfünfzig Euro bezahlt. Da wird man wohl fragen dürfen.
+= I asked for a receipt for the rent. Everyone paid a hundred and fifty euros. Surely one may ask.
+Sie öffnet ihre Ledermappe und zeigt dir einen kleinen Zettel. Dann klappt sie sie wieder zu, sehr leise.
+= She opens her leather folder and shows you a small slip of paper. Then she closes it again, very quietly.
+aylin: Null Euro. Ich habe es dreimal gelesen. Ich sage heute nichts. Ich hefte nur ab.
+= Zero euros. I’ve read it three times. I won’t say anything tonight. I’m only filing it.
++nichts
+aylin: Haben Sie davon eine Kopie?
+= Do you have a copy of that?
+
+@gespraech johanna
+johanna: Bleib so! Nicht lächeln. Du lächelst wie jemand, der gleich etwas bemerkt. Perfekt.
+= Hold that! Don’t smile. You smile like somebody who’s about to notice something. Perfect.
++thema fotos
+# Fotografierst du alles?
+= Do you photograph everything?
+johanna: Alles, was morgen peinlich ist. Das wird das Album. Um kurz vor zwölf muss mein Handy leider in den Korb. Dann seid ihr sicher.
+= Everything that will be embarrassing tomorrow. That’ll be the album. Shortly before twelve my phone has to go in the basket, sadly. Then you’re all safe.
++nichts
+johanna: Schönes Licht darauf. Halt mal schräg.
+= Nice light on that. Tilt it a bit.
+
+@gespraech hakan
+hakan: Pawel. Falls es heute Streit gibt, ich schlichte. Falls es keinen gibt, trinke ich Tee.
+= Pawel. If there’s an argument tonight, I’ll mediate. If there isn’t, I’ll drink tea.
++thema schneider wenn=thema:schneider_schatulle|f_tuer_schaden gibt=f_schneider_warm
+# Kennst du Herrn Schneider näher?
+= Do you know Mr. Schneider well?
+hakan: Ich habe im Sommer bei der Stiftung gejobbt. Jeder Schaden muss gemeldet werden. Und weißt du, wie viele kleine Schäden gemeldet wurden? Keiner. Fünfundzwanzig Jahre lang.
+= I worked for the foundation last summer. Every bit of damage has to be reported. And do you know how many small ones were reported? None. In twenty-five years.
+hakan: Er bezahlt sie selbst. Darum schreit er so. Es ist sein eigenes Geld.
+= He pays for them himself. That’s why he shouts so much. It’s his own money.
++nichts
+hakan: Dazu möchte ich beide Seiten hören.
+= I’d like to hear both sides of that.
+
+@gespraech serkan
+serkan: Alles gut bei dir? Schwindel, Atemnot, Kuchenmangel? Ich bin Sanitäter und heute der Fahrdienst.
+= You all right? Dizziness, shortness of breath, lack of cake? I’m a paramedic, and tonight I’m the driver.
++thema heim
+# Wann fährst du die Ersten nach Hause?
+= When are you driving the first lot home?
+serkan: Sobald jemand das Tor aufmacht. Herr Schneider hat abgeschlossen. Wegen der Tür. Ich habe eine Liste mit Fahrzeiten und keine Fahrten. Das macht mich fertig.
+= As soon as somebody opens the gate. Mr. Schneider has locked up. Because of the door. I’ve got a list of departure times and no departures. It’s killing me.
++nichts
+serkan: Tut das weh, wenn ich da draufdrücke? Nein? Dann ist es kein Notfall.
+= Does it hurt when I press here? No? Then it isn’t an emergency.
+
+@gespraech dilara
+dilara: Azra. Kunstgeschichte und Flohmarkt. Darf ich deinen Knopf sehen? Neunzehnhundertdreißig. Schöner Knopf.
+= Azra. Art history and flea markets. May I see your button? Nineteen thirty. Nice button.
++thema schatulle wenn=f_schatulle
+# Ist die Schatulle in der Vitrine wertvoll?
+= Is the box in the display case valuable?
+dilara: In Geld? Mittel. In echt? Unbezahlbar. Ich habe Fatma davon erzählt, seitdem redet sie von nichts anderem. Ich bin quasi schuld. Also nicht schuld. Du weißt schon.
+= In money? Middling. In truth? Priceless. I told Fatma about it, and since then she’s talked about nothing else. It’s practically my fault. I mean, not my fault. You know.
++nichts
+dilara: Dafür gebe ich dir drei Euro. Vier.
+= I’ll give you three euros for that. Four.
+
+@gespraech murat
+murat: Marek, Catering. Wenn etwas kalt ist, war es so gedacht. Hast du zufällig gesehen, ob mein Lieferwagen noch im Hof steht?
+= Marek, catering. If anything’s cold, it’s meant to be. Did you happen to see whether my van is still in the courtyard?
++thema wagen
+# Warum sollte er nicht mehr dort stehen?
+= Why wouldn’t it be?
+murat: Weil er auf dem Platz von Herrn Schneider steht. Am Telefon hat eine Frau gesagt, das geht klar. Sehr nette Stimme. Jetzt will er mich abschleppen lassen.
+= Because it’s in Mr. Schneider’s space. On the phone a woman said that was fine. Lovely voice. Now he wants to have me towed.
++nichts
+murat: Kann man das warmhalten?
+= Can you keep that warm?
+
+// ------------------------------------------------------------- Ziele
+@ziel z_schrei fertig=thema:selin_beruhigen,stelle:vitrine
+# Finde heraus, wer da geschrien hat.
+= Find out who screamed.
+? Der Schrei kam aus dem Turmgang, hinter dem Kaminsaal.
+= The scream came from the tower passage, beyond the fireplace hall.
+? Geh durch den Durchgang nach links und dann durch die Bogentür. Rede mit Sibel und sieh dir die Vitrine an.
+= Go left through the passage and then through the arched door. Talk to Sibel and look at the display case.
+@ziel z_auftrag fertig=f_auftrag,f_plan
+# Frag Tugba, warum du hier bist, und rette ihren Plan.
+= Ask Tugba why you are here, and rescue her schedule.
+? Tugba steht im Ostsaal an der Wandtafel.
+= Tugba is in the east hall by the notice board.
+? Frag sie, wozu du gebucht bist. Dann ordne die Magnete an der Wandtafel.
+= Ask her what you were booked for. Then sort the magnets on the board.
+@ziel z_zehn wenn=ereignis:zehn fertig=m_brille_zurueck,f_quittung,f_kerzen
+# Sieh dich um, solange alle guter Laune sind.
+= Have a look around while everyone is in a good mood.
+? Herr Schneider sucht seine Lesebrille. Aylin hatte gerade etwas mit ihm zu besprechen.
+= Mr. Schneider is looking for his reading glasses. Aylin just had something to discuss with him.
+? Die Brille liegt im Turmgang auf dem Schlüsselkasten. Frag ihn vorher danach.
+= The glasses are in the tower passage on top of the key cabinet. Ask him about them first.
+? Bring ihm die Brille, sprich mit Aylin im Ostsaal und sieh dir den Kerzenständer an der Anrichte an.
+= Bring him the glasses, talk to Aylin in the east hall and look at the candlestick on the sideboard.
+@ziel z_kamin wenn=ereignis:kamin fertig=m_klappe
+# Der Kaminsaal ist voller Ruß. Tu etwas!
+= The fireplace hall is full of soot. Do something!
+? Hana hat etwas Wichtiges vergessen. Sieh dir die Kamin-Nische genau an.
+= Hana has forgotten something important. Take a close look at the fireplace.
+? Öffne die Kaminklappe mit dem eisernen Griff.
+= Open the damper with the iron handle.
+@ziel z_platz wenn=ereignis:kurz_vor fertig=m_sitzt
+# Setz dich auf den Ehrenplatz.
+= Take the seat of honour.
+? Er steht im Ostsaal, hinten rechts, und hat eine Girlande.
+= It is in the east hall, at the back on the right, and has a garland.
+? Vorher kannst du noch einen Blick in den Handykorb werfen.
+= Before that you can still take a look at the phone basket.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis zehn wenn=thema:selin_beruhigen,stelle:vitrine,f_auftrag,f_plan
+# Zehn Uhr
+= Ten o’clock
+Das Licht geht einen Moment lang aus, aber mit Absicht. Herr Schneider steht an der Anrichte und zündet drei rote Kerzen an, eine nach der anderen. Niemand redet.
+= The light goes out for a moment, but on purpose. Mr. Schneider stands at the sideboard and lights three red candles, one after the other. Nobody speaks.
+Dann macht jemand das Licht wieder an, und er tut sofort so, als habe er nur etwas überprüft.
+= Then somebody turns the light back on, and he immediately pretends that he was only checking something.
+schneider: So. Das sind die einzigen echten. Wer pustet, fliegt.
+= Right. Those are the only real ones. Anyone who blows gets thrown out.
+
+@ereignis elf wenn=m_brille_zurueck,f_quittung,f_kerzen gibt=f_streit_olli
+# Elf Uhr
+= Eleven o’clock
+An der Theke wird es laut. Alle Gespräche hören gleichzeitig auf, wie bei einer Schallplatte, von der jemand die Nadel nimmt.
+= It gets loud by the counter. All conversations stop at once, as if somebody had lifted the needle off a record.
+schneider: Zweitausend! Und bis das bezahlt ist, bleibt das Tor zu!
+= Two thousand! And until that’s paid, the gate stays shut!
+olli: Ich hab doch gesagt, ich repariere es! Ich hab keine zweitausend! Wer hat denn zweitausend dabei?
+= I told you I’d repair it! I haven’t got two thousand! Who walks around with two thousand?
+hakan: Vielleicht können wir uns alle einmal kurz setzen und die Positionen klären.
+= Perhaps we could all sit down for a moment and clarify our positions.
+schneider: Ich sitze nicht, und ich habe keine Position! Ich habe eine kaputte Tür!
+= I don’t sit, and I don’t have a position! I have a broken door!
+Olli geht weg, mit großen, sehr leisen Schritten. Herr Schneider bleibt stehen und wischt über die Theke, an einer Stelle, die längst sauber ist.
+= Olli walks off with large, very quiet steps. Mr. Schneider stays where he is, wiping the counter in a spot that has long been clean.
++personen schneider=hinter_theke_west olli=am_eiskuebel murat=theke_ostende hakan=vor_theke_west
+
+@ereignis kamin wenn=ereignis:elf
+# Halb zwölf
+= Half past eleven
+Im Kaminsaal ruft jemand: „Es brennt! Also, es soll ja brennen! Aber nicht so!“ Hana kniet vor dem Kamin und ist nur noch als Umriss zu erkennen.
+= In the fireplace hall somebody shouts: “It’s burning! I mean, it’s supposed to burn! But not like that!” Hana is kneeling in front of the fireplace, no more than an outline.
+Schwarze Flocken segeln auf Teller, Haare und Gebäck. Herr Schneider kommt gelaufen. Man sieht ihm an, dass er im Kopf schon Farbe kauft.
+= Black flakes drift onto plates, hair and pastries. Mr. Schneider comes running. You can see that in his mind he is already buying paint.
+schneider: Die Klappe! Wer macht denn Feuer ohne Klappe!
+= The damper! Who lights a fire without opening the damper!
++personen schneider=3.5/13.5 meryem=am_kamin
+
+@ereignis kurz_vor wenn=m_klappe zu=ost_eingang
+# Fünf vor zwölf
+= Five to twelve
+Das Feuer ist aus, der Kamin zieht, und durch den Keller geht jetzt ein leiser Wind. Tugba klatscht in die Hände.
+= The fire is out, the chimney is drawing, and a gentle wind now moves through the cellar. Tugba claps her hands.
+tugba: Alle in den Ostsaal! Handys in den Korb! Es ist so weit! Drei Punkte: Nicht kichern, nicht verraten, nicht vorher von der Torte essen, Damir!
+= Everyone into the east hall! Phones in the basket! It’s time! Three points: no giggling, no giving it away, no eating the cake beforehand, Damir!
+Es kommen erstaunlich wenige. Can fehlt. Zeynep fehlt. Fatma hattest du eben noch gesehen. Ahmet hängt seine Jacke auf und ist schon wieder weg.
+= Surprisingly few people come. Can is missing. Zeynep is missing. You saw Fatma only a moment ago. Ahmet hangs up his jacket and is gone again.
+tugba: Die kommen schon. Los, setz dich. Vertrau mir. Ich habe einen Plan.
+= They’ll come. Go on, sit down. Trust me. I have a schedule.
++personen can=- zeynep=6.5/10.5 fatma=- ahmet=- olli=- schneider=- tugba=24.5/15.5 baran=25.5/14.5 johanna=22.5/16.5 serkan=am_aussentor aylin=ost_tafel_west tim=hinter_theke_ost
+
+@ereignis dunkel wenn=m_sitzt
+# Schwarz
+= Black
+Schlagzeug. Bass. Irgendwo dahinter lachen Leute. Du sitzt auf einem Stuhl mit Girlande, trägst einen Hut und siehst nichts. So hatte sich Marlies deinen ersten Auftrag vermutlich nicht vorgestellt.
+= Drums. Bass. Somewhere behind them people are laughing. You are sitting on a chair with a garland, wearing a hat, and you cannot see a thing. This is probably not how Marlies had imagined your first job.
+Dann ein Knall. Kurz, trocken, nicht im Takt.
+= Then a bang. Short, dry, off the beat.
+Die Musik läuft weiter. Durch das Schlagzeug hörst du eine Stimme rufen: „Hab ich dich!“ Dann dieselbe Stimme, lauter: „Stehen bleiben!“
+= The music plays on. Through the drums you hear a voice shout: “Got you!” Then the same voice, louder: “Stop right there!”
+Dann scheppert etwas über Stein. Es scheppert lange. Und danach ruft niemand mehr.
+= Then something clatters across stone. It clatters for a long time. And after that nobody shouts any more.

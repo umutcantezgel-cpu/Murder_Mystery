@@ -1,1 +1,27 @@
-{"kapitel": [], "bleibende": {}}
+{
+ "kapitel": [
+  "geschichte_01",
+  "schlosskeller_01"
+ ],
+ "bleibende": {
+  "f_ausweis": "geschichte_01",
+  "f_schrank": "geschichte_01",
+  "blatt_prolog_halb": "geschichte_01",
+  "aufgabe_nachteulen": "geschichte_01",
+  "blatt_prolog_ganz": "geschichte_01",
+  "f_sprung": "schlosskeller_01",
+  "f_schatulle": "schlosskeller_01",
+  "f_fatma_vitrine": "schlosskeller_01",
+  "f_plan": "schlosskeller_01",
+  "f_kerzen": "schlosskeller_01",
+  "f_tuer_schaden": "schlosskeller_01",
+  "f_streit_olli": "schlosskeller_01",
+  "f_quittung": "schlosskeller_01",
+  "f_radio_dame": "schlosskeller_01",
+  "f_can_helm": "schlosskeller_01",
+  "f_eule": "schlosskeller_01",
+  "f_steckdose": "schlosskeller_01",
+  "f_schneider_warm": "schlosskeller_01",
+  "f_essen": "schlosskeller_01"
+ }
+}

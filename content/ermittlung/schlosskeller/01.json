@@ -1,0 +1,1689 @@
+{
+ "format": "ermittlung/1",
+ "id": "schlosskeller_01",
+ "akte": "schlosskeller",
+ "nr": 1,
+ "titel": "Die blinde Kuh",
+ "untertitel": "Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.",
+ "minuten": 40,
+ "start": "saalmitte",
+ "zeit": "abend",
+ "ende": [
+  "ereignis:dunkel"
+ ],
+ "vorspann": [
+  "Der Auftrag kam am Mittwoch. Eine Karte mit Goldrand, dreizehn Ausrufezeichen und einem Satz: „Bitte unbedingt mit Hut kommen!“",
+  "Marlies hat den Hut gebürstet und nichts gesagt. Nur, dass ein Auftrag ein Auftrag sei. Und dass man in Kellern besser flache Schuhe trage.",
+  "Nun ist Samstag, neun Uhr am Abend. Das Schloss liegt vor der Stadt, der Wind pfeift durch die Lichtschächte, und unter dem Turm feiern zwanzig junge Leute. Du hast drei Teller gegessen und kennst schon elf Namen.",
+  "Warum du hier bist, weißt du immer noch nicht. Du willst gerade fragen, da schreit jemand."
+ ],
+ "abspann": [
+  "Der Knall kam nicht aus der Musik.",
+  "Du ziehst die Binde herunter. Es macht keinen Unterschied. Vor deinen Augen ist es genauso schwarz wie dahinter.",
+  "Als das Licht wieder angeht, fehlen zwei Minuten. Und Herr Schneider steht nicht mehr da, wo er stand."
+ ],
+ "personen": {
+  "schneider": "an_anrichte",
+  "tugba": "an_der_wandtafel",
+  "selin": "an_der_ruestung",
+  "fatma": [
+   13.5,
+   12.5
+  ],
+  "emine": [
+   13.5,
+   14.5
+  ],
+  "ahmet": "vor_theke",
+  "leyla": "am_rechten_buffet",
+  "olli": "ost_tafel_kopf",
+  "kaan": [
+   5.5,
+   9.5
+  ],
+  "can": "west_bank_west",
+  "zeynep": "west_bank_nord",
+  "enes": "hinter_theke_mitte",
+  "tim": "hinter_theke_ost",
+  "meryem": "am_kamin",
+  "baran": "ost_bank",
+  "aylin": "ost_tafel_west",
+  "johanna": [
+   16.5,
+   11.5
+  ],
+  "hakan": "west_tafel_sued",
+  "serkan": "im_windfang",
+  "dilara": "west_bank_sued",
+  "murat": "am_eiskuebel"
+ },
+ "fakten": [
+  {
+   "id": "f_sprung",
+   "titel": "Ein Sprung in der Vitrine",
+   "text": "Sibel hielt um neun Uhr die Ritterrüstung für einen Menschen und stolperte gegen das Glas. Seitdem ist die Scheibe locker. Man könnte sie mit einem Finger anheben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_schatulle",
+   "titel": "Die Münzschatulle",
+   "text": "Messing, mehrere hundert Jahre alt. Auf dem Deckel sind Münzbilder eingeprägt, so fein, dass man die Knöpfe an den Jacken zählen kann. Herr Schneider poliert sie jeden ersten Montag im Monat.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_fatma_vitrine",
+   "titel": "Fatma zeichnet durch das Glas",
+   "text": "Sie schreibt ihre Abschlussarbeit über alte Münzbilder. Sie hätte die Schatulle gern einmal aus der Nähe gezeichnet. Gefragt hat sie Herrn Schneider heute nicht. Sie sagt: „Ich kenne die Antwort schon.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_auftrag",
+   "titel": "Du bist die blinde Kuh",
+   "text": "Um Mitternacht soll jemand mit verbundenen Augen zur Torte in den Vorratsraum geführt werden. Am liebsten jemand mit Detektivhut. Das bist du. Dafür bist du gebucht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_plan",
+   "titel": "Tugbas Ablaufplan",
+   "text": "Neun Magnete, neun Zeiten. Tugba hat alles bedacht, sogar eine Pause fürs Aufatmen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Neun Uhr: Nachtisch, zweiter Durchgang",
+    "Zehn Uhr: Kerzen an der Anrichte, nur durch Herrn Schneider",
+    "Halb zwölf: Kamin, falls jemand friert",
+    "Fünf vor zwölf: Handys in den Korb, blinde Kuh auf den Ehrenplatz",
+    "Zwölf Uhr: Torte im Vorratsraum"
+   ]
+  },
+  {
+   "id": "f_kerzen",
+   "titel": "Der Messingkerzenständer",
+   "text": "Schwer wie ein kleiner Hund, drei Arme, drei rote Kerzen. Herr Schneider hat ihn heute Nachmittag selbst poliert. Es sind die einzigen echten Kerzen im ganzen Keller.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_tuer_schaden",
+   "titel": "Die geschrammte Bogentür",
+   "text": "In der geschnitzten Tür zum Turm ist eine frische Schramme. Jemand hat braunes Wachs hineingerieben. Das Wachs ist für Möbel, nicht für Kerzen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_streit_olli",
+   "titel": "Zweitausend Euro",
+   "text": "Um elf streiten Olli und Herr Schneider laut an der Theke. Olli hat die Bogentür beschädigt. Herr Schneider will zweitausend Euro und hat alle Tore abgeschlossen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_quittung",
+   "titel": "Aylins Quittungszettel",
+   "text": "Sie hat hundertfünfzig Euro Miete bezahlt und wollte einen Beleg. Herr Schneider hat ihr einen geschrieben. Seitdem schaut sie Ahmet anders an.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Miete Gewölbekeller, ein Abend",
+    "Betrag: 0 Euro",
+    "Schneider, Schlossverwalter"
+   ]
+  },
+  {
+   "id": "f_radio_dame",
+   "titel": "Eine Dame vom Radio",
+   "text": "Vorige Woche hat eine freundliche Dame Herrn Schneider eine Stunde lang aufgenommen, für eine Sendung über alte Häuser. Sie fand, er habe ein sehr schönes Profil. Er weiß nicht, was er davon halten soll.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_can_helm",
+   "titel": "Can und die Rüstung",
+   "text": "Can stand am Nachmittag bei der Ritterrüstung und hatte die Hand im Helm. „Nur Hallo gesagt“, meint er.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_eule",
+   "titel": "Eine Eule auf Cans Handy",
+   "text": "Auf der Hülle klebt ein runder Aufkleber: eine Eule mit weit offenem Schnabel. Denselben hatte Milo auf seinem Heft.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_steckdose",
+   "titel": "Tims Mehrfachsteckdose",
+   "text": "Sie ist älter als Tim. Ein Stück Kabel ist mit Klebeband umwickelt, und zwar mit weihnachtlichem. Herr Schneider hat ihn gewarnt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_schneider_warm",
+   "titel": "Was Herr Schneider nicht zugibt",
+   "text": "Er schimpft über jeden Kratzer. Aber die kleinen Schäden bezahlt er selbst, damit die Stiftung sie nicht erfährt. Pawel hat im Sommer die Bücher gesehen.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_brille",
+   "titel": "Herrn Schneiders Lesebrille",
+   "text": "Sie lag auf dem Schlüsselkasten im Turmgang. Ohne sie liest er Quittungen auf Armlänge und Menschen gar nicht.",
+   "art": "ding"
+  },
+  {
+   "id": "f_berufe",
+   "titel": "Zwölf Bilder auf einem Deckel",
+   "text": "Schlüssel, Waage, Feder, Schere. Vier Zünfte haben die Schatulle einst bezahlt, und jede wollte vorn stehen. Die Schere gehörte den Schneidern. Er hat das nur nebenbei erwähnt.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "f_essen",
+   "titel": "Zu viel Essen",
+   "text": "Lejla hat das Buffet für zwanzig Leute geplant. Ahmet hat für vierzig bestellt. Er sagt, das sei ein Missverständnis zwischen ihm und einer Null gewesen.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "ruestung",
+   "ort": "an_der_ruestung",
+   "titel": "Die Ritterrüstung",
+   "text": [
+    "Sie ist größer als du und hat bessere Haltung. Das Visier ist geschlossen. Aus der Nähe riecht sie nach Politur und ein wenig nach Schokolade."
+   ],
+   "handgriffe": [
+    {
+     "id": "visier",
+     "text": "Das Visier anheben",
+     "zeilen": [
+      "Es klemmt. Herr Schneider ruft von weit weg: „Nicht anfassen!“ Du fragst dich, wie er das macht."
+     ]
+    },
+    {
+     "id": "gruss",
+     "text": "Der Rüstung die Hand geben",
+     "zeilen": [
+      "Kalt, aber höflich."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine",
+   "ort": "an_der_vitrine",
+   "titel": "Die Schauvitrine",
+   "text": [
+    "Hinter dem Glas liegt auf blauem Samt eine Schatulle aus Messing. Ein feiner Sprung läuft quer durch die Scheibe. Er ist genau drei Minuten alt."
+   ],
+   "gibt": [
+    "f_sprung",
+    "f_schatulle"
+   ],
+   "handgriffe": [
+    {
+     "id": "wackeln",
+     "text": "Vorsichtig an der Scheibe rütteln",
+     "zeilen": [
+      "Sie gibt nach. Wer hier etwas herausnehmen wollte, bräuchte jetzt keinen Schlüssel mehr. Nur noch ein schlechtes Gewissen."
+     ]
+    },
+    {
+     "id": "bilder",
+     "text": "Die Bilder auf dem Deckel deuten",
+     "zeilen": [
+      "Du liest den Deckel jetzt wie einen Satz. Herr Schneider brummt. Bei ihm ist das ein Kompliment."
+     ],
+     "wenn": [
+      "thema:schneider_schatulle"
+     ],
+     "raetsel": "r_bilder"
+    }
+   ]
+  },
+  {
+   "id": "schluesselkasten",
+   "ort": [
+    2.5,
+    6.5
+   ],
+   "titel": "Der Schlüsselkasten der Stiftung",
+   "text": [
+    "Ein grauer Kasten neben der Hoftür. Obenauf liegt eine Lesebrille, mit Staub auf dem einen Glas und Zuckerguss auf dem anderen."
+   ],
+   "gibt": [
+    "f_brille"
+   ],
+   "wenn": [
+    "thema:schneider_brille"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "bogentuer",
+   "ort": "vor_bogentuer",
+   "titel": "Die Bogentür zum Turm",
+   "text": [
+    "Trauben, Ranken und ein geschnitzter Vogel. Quer über den Vogel läuft eine Schramme. Jemand hat sie mit braunem Wachs gefüllt, und zwar mit viel Liebe und wenig Ahnung."
+   ],
+   "gibt": [
+    "f_tuer_schaden"
+   ],
+   "handgriffe": [
+    {
+     "id": "beschlag",
+     "text": "Auf dem Boden suchen",
+     "zeilen": [
+      "Ein kleiner Eisenbeschlag liegt hinter der Fußleiste. Du legst ihn aufs Fensterbrett. Irgendwann wird sich jemand freuen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wandtafel",
+   "ort": "an_der_wandtafel",
+   "titel": "Die Wandtafel mit dem Ablaufplan",
+   "text": [
+    "Neun Magnete hingen hier in einer Reihe. Jetzt liegen fünf davon auf dem Boden. Baran hat beim Tanzen gegen die Wand gelehnt."
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Den Ablauf wieder ordnen",
+     "zeilen": [
+      "Alles hängt wieder. Tugba atmet aus. Auch das stand auf dem Plan."
+     ],
+     "gibt": [
+      "f_plan"
+     ],
+     "raetsel": "r_plan"
+    }
+   ]
+  },
+  {
+   "id": "anrichte",
+   "ort": "an_anrichte",
+   "titel": "Die Anrichte mit dem Kerzenständer",
+   "text": [
+    "Das Messing glänzt, dass man sich darin sieht, wenn auch dreimal und auf dem Kopf. Die Flammen stehen fast gerade. Ab und zu neigen sie sich nach links, wenn irgendwo eine Tür aufgeht."
+   ],
+   "gibt": [
+    "f_kerzen"
+   ],
+   "wenn": [
+    "ereignis:zehn"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "Den Kerzenständer kurz anheben",
+     "zeilen": [
+      "Schwer. Man braucht die ganze Hand. Herr Schneider räuspert sich, und du stellst ihn auf den Millimeter genau zurück."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vorratstuer",
+   "ort": "vor_vorratstuer",
+   "titel": "Die Tür zum Vorratsraum",
+   "text": [
+    "Sie ist nur angelehnt und quietscht in drei Tonlagen. Dahinter ist es kühl und dunkel. Es riecht nach Marzipan."
+   ],
+   "handgriffe": [
+    {
+     "id": "torte",
+     "text": "Einen Blick hineinwerfen",
+     "zeilen": [
+      "Auf dem Regal steht die Mitternachtstorte. Drei Stockwerke, Zuckerguss und oben eine kleine Figur mit Hut. Sie trägt eine Augenbinde."
+     ],
+     "gibt": [
+      "m_torte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaffeemaschine",
+   "ort": "hinter_theke_ost",
+   "titel": "Die Kaffeemaschine und ihre Steckdose",
+   "text": [
+    "Eine graue Leiste mit sechs Plätzen, vier davon belegt. Als du näher kommst, summt sie. Das sollte sie nicht."
+   ],
+   "gibt": [
+    "f_steckdose"
+   ],
+   "handgriffe": [
+    {
+     "id": "riechen",
+     "text": "Daran riechen",
+     "zeilen": [
+      "Warmer Staub und ein Hauch von Abenteuer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teekocher",
+   "ort": "hinter_theke_mitte",
+   "titel": "Der große Teekocher",
+   "text": [
+    "Er blubbert wie ein zufriedenes Tier. Damir hat ihm eine Serviette um den Hals gebunden."
+   ],
+   "handgriffe": [
+    {
+     "id": "trinken",
+     "text": "Ein Glas Tee nehmen",
+     "zeilen": [
+      "Schwarz, heiß und süßer als nötig. Damir nickt dir zu, als hättest du einen Test bestanden."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buffet_links",
+   "ort": "am_linken_buffet",
+   "titel": "Der linke Buffettisch",
+   "text": [
+    "Gebäck in sieben Sorten. Daneben ein großer Stoffbeutel voller Brot. Man könnte darin ein Kind verstecken, ein kleines."
+   ],
+   "handgriffe": [
+    {
+     "id": "kosten",
+     "text": "Ein Stück Gebäck nehmen",
+     "zeilen": [
+      "Mandel. Du nimmst noch eins, zur Sicherheit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kamin",
+   "ort": "am_kamin",
+   "titel": "Die Kamin-Nische",
+   "text": [
+    "Kalt, sauber gefegt, bereit. Über der Öffnung sitzt ein eiserner Griff für die Klappe. Daneben liegt ein einzelner Arbeitshandschuh. Einer."
+   ],
+   "handgriffe": [
+    {
+     "id": "klappe",
+     "text": "Die Kaminklappe öffnen",
+     "zeilen": [
+      "Ein Ruck, ein Schwall Ruß, dann zieht es. Im selben Moment reißt Zeynep die Klappen der Lichtschächte auf. Kalte Luft fegt durch den Kaminsaal. Alle husten, aber jetzt lachen sie dabei."
+     ],
+     "gibt": [
+      "m_klappe"
+     ],
+     "wenn": [
+      "ereignis:kamin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sicherungskasten",
+   "ort": "am_sicherungskasten",
+   "titel": "Der Sicherungskasten",
+   "text": [
+    "Alt, grau und mit einem Zettel in Schneiders Schrift: Finger weg. Darunter in anderer Schrift: Bitte."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "garderobe",
+   "ort": "am_jackenstaender",
+   "titel": "Der Jackenständer",
+   "text": [
+    "Zwanzig Jacken an acht Haken. Physikalisch ist das nicht zu erklären."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "aussentor",
+   "ort": "am_aussentor",
+   "titel": "Das Außentor",
+   "text": [
+    "Eiche, Eisen und ein Schloss, das älter ist als die Straße davor. Abgeschlossen. Den einzigen Schlüssel trägt Herr Schneider am Gürtel."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "handykorb",
+   "ort": "am_handykorb",
+   "titel": "Der Handykorb",
+   "text": [
+    "Neunzehn Handys in einem Brotkorb. Sie leuchten abwechselnd auf wie nervöse Fische. Empfang hat hier unten keines."
+   ],
+   "wenn": [
+    "ereignis:kurz_vor"
+   ],
+   "handgriffe": [
+    {
+     "id": "eule",
+     "text": "Die Hüllen ansehen",
+     "zeilen": [
+      "Eine Hülle ist signalgelb. Darauf klebt eine runde Eule. Du hast sie diese Woche schon einmal gesehen."
+     ],
+     "gibt": [
+      "f_eule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ehrenplatz",
+   "ort": "geburtstagsplatz",
+   "titel": "Der Ehrenplatz",
+   "text": [
+    "Ein Stuhl mit Girlande. Auf der Lehne liegt eine schwarze Augenbinde, daneben stehen Barans große Kopfhörer bereit."
+   ],
+   "wenn": [
+    "ereignis:kurz_vor"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen",
+     "text": "Dich setzen und die Augen verbinden lassen",
+     "zeilen": [
+      "Tugba bindet den Knoten. Er ist sehr professionell. Dann kommen die Kopfhörer, und die Welt besteht nur noch aus Schlagzeug."
+     ],
+     "gibt": [
+      "m_sitzt"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Der hat mich angeguckt! Der Ritter! Ich schwöre, er hat mich angeguckt!"
+    },
+    {
+     "wer": "selin",
+     "text": "Ich bin rückwärts gegen das Glas. Jetzt hat es einen Sprung. Wenn Herr Schneider das sieht, werde ich selbst ausgestellt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "selin_beruhigen",
+     "frage": "Ganz ruhig. In der Rüstung ist niemand.",
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Woher willst du das wissen? Hast du nachgesehen?"
+      },
+      "Du klopfst gegen den Brustpanzer. Es klingt hohl. Dann raschelt es leise, irgendwo weiter oben.",
+      {
+       "wer": "selin",
+       "text": "Ich geh hier nie wieder durch. Nie wieder!"
+      }
+     ],
+     "gibt": [
+      "m_sibel_ruhig"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Zeig mir das bitte woanders. Irgendwo ohne Ritter."
+    }
+   ]
+  },
+  {
+   "person": "schneider",
+   "gruss": [
+    {
+     "wer": "schneider",
+     "text": "Sie sind also die Überraschung. Mit Hut. Na schön. Schuhe abgeputzt?"
+    },
+    {
+     "wer": "schneider",
+     "text": "Schneider, Schlossverwalter. Ich sage alles nur einmal. Nicht rennen, nichts anfassen, um eins ist Schluss."
+    }
+   ],
+   "themen": [
+    {
+     "id": "schneider_schatulle",
+     "frage": "Erzählen Sie mir etwas über die Schatulle?",
+     "zeilen": [
+      "Er sieht dich an, ob du es ernst meinst. Dann legt er den Lappen weg.",
+      {
+       "wer": "schneider",
+       "text": "Vier Zünfte haben sie bezahlt. Die Schlosser wollten einen Schlüssel drauf haben, die Schreiber eine Feder. Die Kaufleute natürlich eine Waage. Und für die Schneider blieb die Schere."
+      },
+      {
+       "wer": "schneider",
+       "text": "Fünfundzwanzig Jahre putze ich sie schon. Die meisten laufen vorbei. Neulich hat mal eine junge Frau eine halbe Stunde davor gestanden. Eine halbe Stunde! So jemanden würde man sich öfter wünschen."
+      },
+      "Er sagt es sehr brummig. Es ist trotzdem das Freundlichste, was du heute Abend gehört hast."
+     ],
+     "wenn": [
+      "f_schatulle"
+     ]
+    },
+    {
+     "id": "schneider_brille",
+     "frage": "Suchen Sie etwas?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Meine Lesebrille. Ich hatte sie im Turmgang, bei den Schlüsseln. Ohne sie sehe ich alles unter einem Meter nur als Vorschlag."
+      }
+     ],
+     "wenn": [
+      "ereignis:zehn"
+     ]
+    },
+    {
+     "id": "schneider_fest",
+     "frage": "Sie mögen Feste, oder?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Ich? Nein. Der Kerzenständer war stumpf. Darum habe ich ihn poliert. Drei Stunden lang. Ohne besonderen Grund."
+      }
+     ],
+     "wenn": [
+      "f_kerzen"
+     ]
+    },
+    {
+     "id": "schneider_profil",
+     "frage": "Bekommen Sie hier oft Besuch?",
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Die Leute werden immer seltsamer. Vorige Woche war eine Dame vom Radio hier. Eine Stunde hat sie mich aufgenommen, über alte Häuser. Und dann sagt sie, ich hätte ein schönes Profil."
+      },
+      {
+       "wer": "schneider",
+       "text": "Ein schönes Profil. Fürs Radio."
+      }
+     ],
+     "gibt": [
+      "f_radio_dame"
+     ],
+     "wenn": [
+      "m_brille_zurueck"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_brille"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Na also. Danke. Zuckerguss ist auch drauf. Ich frage nicht, wessen."
+      },
+      "Er setzt sie auf und sieht dich zum ersten Mal richtig an.",
+      {
+       "wer": "schneider",
+       "text": "Sie sind gar nicht verkleidet. Sie sind echt."
+      }
+     ],
+     "gibt": [
+      "m_brille_zurueck"
+     ]
+    },
+    {
+     "fakt": [
+      "f_sprung"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Ich habe den Schrei gehört und das Glas gleich danach. Man lernt mit der Zeit die Reihenfolge. Die Scheibe zahle ich. Das sagen Sie aber keinem."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_tuer_schaden"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Möbelwachs! Auf vierhundert Jahre alte Eiche! Man schmiert doch auch keine Marmelade auf einen Knochenbruch!"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_steckdose"
+     ],
+     "zeilen": [
+      {
+       "wer": "schneider",
+       "text": "Den Jungen habe ich gewarnt. Einmal. Mehr mache ich nicht. Wenn es knallt, weiß er wenigstens, wovon."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "schneider",
+     "text": "Das ist nicht Eigentum der Stiftung. Also geht es mich nichts an."
+    },
+    {
+     "wer": "schneider",
+     "text": "Schön. Und wohin gehört das?"
+    }
+   ]
+  },
+  {
+   "person": "tugba",
+   "gruss": [
+    {
+     "wer": "tugba",
+     "text": "Da bist du! Mit Hut! Perfekt! Ich bin Tugba, ich habe dich gebucht. Drei Punkte: Hast du gegessen, ist dir warm, hast du Angst vor Torte?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "tugba_wozu",
+     "frage": "Wozu genau habt ihr mich gebucht?",
+     "zeilen": [
+      {
+       "wer": "tugba",
+       "text": "Für die blinde Kuh! Um Mitternacht verbinden wir dir die Augen und führen dich zur Torte. Mit Musik auf den Ohren, damit du nichts merkst. Alle rufen: Überraschung!"
+      },
+      {
+       "wer": "ich",
+       "text": "Ihr habt eine Detektei gebucht, damit jemand nichts merkt."
+      },
+      {
+       "wer": "tugba",
+       "text": "Genau! Das ist ja der Witz! Alle finden es großartig. Also ich. Aber ich habe es allen gesagt."
+      }
+     ],
+     "gibt": [
+      "f_auftrag"
+     ]
+    },
+    {
+     "id": "tugba_plan",
+     "frage": "Alles in Ordnung mit deinem Plan?",
+     "zeilen": [
+      {
+       "wer": "tugba",
+       "text": "Nein! Baran hat getanzt, und jetzt liegen fünf Magnete auf dem Boden. Ohne Plan ist das hier nur ein Keller mit Leuten."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_plan"
+     ],
+     "zeilen": [
+      {
+       "wer": "tugba",
+       "text": "Du hast sie sogar gerade aufgehängt. Ich könnte weinen. Das steht aber erst um halb eins auf dem Plan."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tugba",
+     "text": "Steht das auf dem Plan? Nein? Dann nach der Torte."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    "Eine junge Frau im beerenroten Mantel zeichnet auf eine Serviette. Als du näher kommst, legt sie ein Stück Gebäck darauf.",
+    {
+     "wer": "fatma",
+     "text": "Hallo. Du bist der Hut, oder? Fatma. Ich gucke nur."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_zeichnen",
+     "frage": "Was zeichnest du da?",
+     "zeilen": [
+      "Sie zögert, dann schiebt sie das Gebäck zur Seite. Es ist die Schatulle, aus dem Kopf gezeichnet. Drei Bilder sind perfekt. Wo das vierte sein müsste, ist ein Fragezeichen.",
+      {
+       "wer": "fatma",
+       "text": "Meine Abschlussarbeit. Münzbilder. Durch das Glas spiegelt es immer genau da, wo es interessant wird."
+      }
+     ]
+    },
+    {
+     "id": "fatma_fragen",
+     "frage": "Warum fragst du Herrn Schneider nicht, ob er sie herausnimmt?",
+     "zeilen": [
+      "Ihr Lächeln geht aus wie eine Lampe.",
+      {
+       "wer": "fatma",
+       "text": "Ich kenne die Antwort schon."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat er Nein gesagt?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Nicht zu mir. Ist egal. Nimm das mit der Mandel, das ist das beste."
+      }
+     ],
+     "gibt": [
+      "f_fatma_vitrine"
+     ],
+     "wenn": [
+      "thema:fatma_zeichnen",
+      "f_schatulle"
+     ]
+    },
+    {
+     "id": "fatma_tasche",
+     "frage": "Schwere Tasche hast du da.",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Bücher. Man weiß ja nie, wann man eins braucht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_schatulle"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Siehst du die Schere, unten rechts? Der Griff hat eine kleine Kerbe. Jemand hat damit wirklich gearbeitet. Das ist sechs Millimeter groß, und jemand hat eine Kerbe hineingeprägt."
+      },
+      "Für einen Moment ist sie so begeistert, dass sie vergisst, traurig zu sein."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Schönes Papier. Mehr kann ich dazu nicht sagen."
+    },
+    {
+     "wer": "fatma",
+     "text": "Frag lieber Emine. Die kann besser zuhören als ich."
+    }
+   ]
+  },
+  {
+   "person": "emine",
+   "gruss": [
+    {
+     "wer": "emine",
+     "text": "Guten Abend. Möchtest du Tee? Ich habe eigenen dabei. Damir darf das nicht wissen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "emine_fatma",
+     "frage": "Fatma wirkt bedrückt.",
+     "zeilen": [
+      {
+       "wer": "emine",
+       "text": "Sie hat am Freitag etwas gelesen, das ihr wehgetan hat. Mehr sage ich nicht. Ich bin Lehrerin. Bei mir petzt man nicht, auch ich nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emine",
+     "text": "Das ist bestimmt wichtig. Heb es gut auf."
+    }
+   ]
+  },
+  {
+   "person": "ahmet",
+   "gruss": [
+    {
+     "wer": "ahmet",
+     "text": "Willkommen, willkommen! Schmeckt es? Es ist genug da. Es ist wirklich sehr genug da."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ahmet_keller",
+     "frage": "Wie bist du an diesen Keller gekommen?",
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Beziehungen. Ich gestalte das Programm für den Adventsmarkt der Stiftung. Mit Can zusammen, der macht die Plakate. Dafür dürfen wir hier feiern. Also, gegen Miete. Natürlich gegen Miete."
+      },
+      "Er dreht an seinem blauen Armband, einmal ganz herum."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_quittung"
+     ],
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Null Euro? Das ist, also, das ist eine Abkürzung. Kannst du das bitte kurz wegstecken? Bis morgen? Danke."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_essen"
+     ],
+     "zeilen": [
+      {
+       "wer": "ahmet",
+       "text": "Es war eine Null. Eine einzige Null! Niemand redet davon, wie viele Zahlen ich richtig getippt habe."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ahmet",
+     "text": "Interessant! Hast du schon die gefüllten Blätter probiert?"
+    }
+   ]
+  },
+  {
+   "person": "leyla",
+   "gruss": [
+    {
+     "wer": "leyla",
+     "text": "Noch ein Teller? Nein ist keine Antwort. Wir haben für vierzig gekocht und sind zwanzig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "leyla_menge",
+     "frage": "Warum für vierzig?",
+     "zeilen": [
+      {
+       "wer": "leyla",
+       "text": "Weil mein Cousin Ahmet nachts bestellt. Mit einem Auge auf dem Handy. Ich hatte zwanzig geschrieben. Er hat sich vertippt und dann bestätigt."
+      },
+      {
+       "wer": "leyla",
+       "text": "Und jetzt überlegt er seit drei Tagen, wer das bezahlt. Er denkt, ich merke das nicht."
+      }
+     ],
+     "gibt": [
+      "f_essen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "leyla",
+     "text": "Iss erst mal. Mit vollem Bauch sieht das ganz anders aus."
+    }
+   ]
+  },
+  {
+   "person": "olli",
+   "gruss": [
+    {
+     "wer": "olli",
+     "text": "Moin. Olli. Setz dich ruhig, der Stuhl hält. Ich hab ihn vorhin geprüft. Aus Versehen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "olli_aermel",
+     "frage": "Du hast da Holz am Ärmel. Und Kalk.",
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Ach das. Wir haben vorhin die Kisten durch den Turm getragen. Enger Turm. Breite Kiste. Breiter Olli."
+      },
+      "Er sieht auf seine Hände, als gehörten sie jemand anderem."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_tuer_schaden"
+     ],
+     "zeilen": [
+      {
+       "wer": "olli",
+       "text": "Ja. Das war ich. Erst hab ich die Tür kaputt gemacht, dann hab ich sie schlimmer gemacht. Ich klär das noch. Mit ihm. Allein."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "olli",
+     "text": "Kann ich dir das irgendwohin tragen?"
+    }
+   ]
+  },
+  {
+   "person": "kaan",
+   "gruss": [
+    {
+     "wer": "kaan",
+     "text": "Zwei Meter vier. Die Tür. Und die Kiste war zwei Meter sechs. Das hätte man vorher messen können. Ich hatte das Maßband dabei. Es war in der anderen Hose."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kaan_wachs",
+     "frage": "Und das braune Wachs?",
+     "zeilen": [
+      {
+       "wer": "kaan",
+       "text": "Welches Wachs? Ach, das Wachs. Das ist so eine Architektensache. Reversibel. Glaube ich."
+      }
+     ],
+     "wenn": [
+      "f_tuer_schaden"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kaan",
+     "text": "Hm. Hübsche Proportionen."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Der Hut! Alter, du bist ja wirklich echt! Ich dachte, Tugba bestellt so einen aus dem Internet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_spass",
+     "frage": "Du wirkst, als hättest du etwas vor.",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ich? Immer. Aber nur Gutes. Also Lustiges. Also, ich finde es lustig."
+      },
+      "Er schiebt die linke Hand tiefer in die Bauchtasche seines Pullis. Darin wölbt sich etwas."
+     ]
+    },
+    {
+     "id": "can_plakat",
+     "frage": "Du machst die Plakate für den Adventsmarkt?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Genau, mit Ahmet und Herrn Schneider. Wir haben sogar eine gemeinsame Gruppe. Er schreibt da rein wie auf einen Grabstein. Ganz kurz, mit Punkt."
+      }
+     ]
+    },
+    {
+     "id": "can_ruestung",
+     "frage": "Warst du heute schon bei der Ritterrüstung?",
+     "zeilen": [
+      "Zum ersten Mal an diesem Abend steht er einen Moment lang still.",
+      {
+       "wer": "can",
+       "text": "Nö. Also ja. Heute Nachmittag, beim Aufbauen. Nur Hallo gesagt. Hand geschüttelt. Kopf getätschelt. Warum?"
+      }
+     ],
+     "gibt": [
+      "f_can_helm"
+     ],
+     "wenn": [
+      "thema:selin_beruhigen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_eule"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Nachteule Nummer dreihundertfünf! Kennst du das Nachtradio? Das ist Kult. Die Aufgaben sind so gut. Aber sagen darf man nichts."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Stark. Darf ich das filmen?"
+    }
+   ]
+  },
+  {
+   "person": "zeynep",
+   "gruss": [
+    {
+     "wer": "zeynep",
+     "text": "Hi. Ich steh hier nur so. Ganz normal. Man wird ja wohl noch stehen dürfen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zeynep_stehen",
+     "frage": "Du stehst sehr aufmerksam.",
+     "zeilen": [
+      {
+       "wer": "zeynep",
+       "text": "Ich bin Trainerin. Ich habe immer das ganze Feld im Blick. Berufskrankheit. Wo gehst du eigentlich um zwölf lang? Nur so."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zeynep",
+     "text": "Klarer Fall von Abseits."
+    }
+   ]
+  },
+  {
+   "person": "enes",
+   "gruss": [
+    {
+     "wer": "enes",
+     "text": "Tee? Du siehst aus wie Tee. Schwarz, zwei Stück Zucker, ein kleines bisschen Zitrone. Stimmt es?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "enes_geschirr",
+     "frage": "Schönes Geschirr.",
+     "zeilen": [
+      {
+       "wer": "enes",
+       "text": "Schlosseigentum. Ich habe gefragt, ob ich darf. Also, nachdem ich sie schon gespült hatte. Herr Schneider hat sehr lange geatmet."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "enes",
+     "text": "Trink erst mal einen Schluck. Dann sieht man klarer."
+    }
+   ]
+  },
+  {
+   "person": "tim",
+   "gruss": [
+    {
+     "wer": "tim",
+     "text": "Vorsicht mit dem Kabel. Das ist nur provisorisch. Seit zwei Jahren."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tim_sicher",
+     "frage": "Ist das sicher?",
+     "zeilen": [
+      {
+       "wer": "tim",
+       "text": "Total. Also elektrisch gesehen ist sicher ja relativ. Herr Schneider hat gesagt, wenn ich da noch die Kaffeemaschine reinstecke, brennt mir die Mütze. Ich trage gar keine Mütze."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_steckdose"
+     ],
+     "zeilen": [
+      {
+       "wer": "tim",
+       "text": "Das Klebeband ist von meiner Oma. Es hält seit Weihnachten. Nicht seit diesem Weihnachten."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tim",
+     "text": "Hat das einen Stecker? Nein? Dann kann ich dir nicht helfen."
+    }
+   ]
+  },
+  {
+   "person": "meryem",
+   "gruss": [
+    {
+     "wer": "meryem",
+     "text": "Hana. Ich mache später den Kamin an. Ich bin Försterin. Holz kann ich."
+    }
+   ],
+   "themen": [
+    {
+     "id": "meryem_kamin",
+     "frage": "Hast du schon einmal einen Kamin angemacht?",
+     "zeilen": [
+      {
+       "wer": "meryem",
+       "text": "Hunderte Feuer! Im Wald. Im Wald ist der Schornstein allerdings immer offen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "meryem",
+     "text": "Buche. Nein, Moment. Das ist gar kein Holz."
+    }
+   ]
+  },
+  {
+   "person": "baran",
+   "gruss": [
+    {
+     "wer": "baran",
+     "text": "Pssst! Herr Schneider hat gesagt: leise. Das hier ist leise. Das ist schon fast gar nicht mehr da."
+    }
+   ],
+   "themen": [
+    {
+     "id": "baran_musik",
+     "frage": "Was läuft da?",
+     "zeilen": [
+      {
+       "wer": "baran",
+       "text": "Etwas mit sehr viel Gefühl und sehr wenig Bass. Um Mitternacht kriegst du meine Kopfhörer. Pass auf sie auf, die waren teurer als mein Bett."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "baran",
+     "text": "Klingt gut. Glaube ich. Ich höre gerade nichts."
+    }
+   ]
+  },
+  {
+   "person": "aylin",
+   "gruss": [
+    {
+     "wer": "aylin",
+     "text": "Guten Abend. Haben Sie Ihre Fahrkarte aufgehoben? Das können Sie absetzen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aylin_miete",
+     "frage": "Du hast eben mit Herrn Schneider gesprochen.",
+     "zeilen": [
+      {
+       "wer": "aylin",
+       "text": "Ich habe um einen Beleg für die Miete gebeten. Jeder hat hundertfünfzig Euro bezahlt. Da wird man wohl fragen dürfen."
+      },
+      "Sie öffnet ihre Ledermappe und zeigt dir einen kleinen Zettel. Dann klappt sie sie wieder zu, sehr leise.",
+      {
+       "wer": "aylin",
+       "text": "Null Euro. Ich habe es dreimal gelesen. Ich sage heute nichts. Ich hefte nur ab."
+      }
+     ],
+     "gibt": [
+      "f_quittung"
+     ],
+     "wenn": [
+      "ereignis:zehn"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "aylin",
+     "text": "Haben Sie davon eine Kopie?"
+    }
+   ]
+  },
+  {
+   "person": "johanna",
+   "gruss": [
+    {
+     "wer": "johanna",
+     "text": "Bleib so! Nicht lächeln. Du lächelst wie jemand, der gleich etwas bemerkt. Perfekt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "johanna_fotos",
+     "frage": "Fotografierst du alles?",
+     "zeilen": [
+      {
+       "wer": "johanna",
+       "text": "Alles, was morgen peinlich ist. Das wird das Album. Um kurz vor zwölf muss mein Handy leider in den Korb. Dann seid ihr sicher."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "johanna",
+     "text": "Schönes Licht darauf. Halt mal schräg."
+    }
+   ]
+  },
+  {
+   "person": "hakan",
+   "gruss": [
+    {
+     "wer": "hakan",
+     "text": "Pawel. Falls es heute Streit gibt, ich schlichte. Falls es keinen gibt, trinke ich Tee."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hakan_schneider",
+     "frage": "Kennst du Herrn Schneider näher?",
+     "zeilen": [
+      {
+       "wer": "hakan",
+       "text": "Ich habe im Sommer bei der Stiftung gejobbt. Jeder Schaden muss gemeldet werden. Und weißt du, wie viele kleine Schäden gemeldet wurden? Keiner. Fünfundzwanzig Jahre lang."
+      },
+      {
+       "wer": "hakan",
+       "text": "Er bezahlt sie selbst. Darum schreit er so. Es ist sein eigenes Geld."
+      }
+     ],
+     "gibt": [
+      "f_schneider_warm"
+     ],
+     "wenn": [
+      "thema:schneider_schatulle|f_tuer_schaden"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hakan",
+     "text": "Dazu möchte ich beide Seiten hören."
+    }
+   ]
+  },
+  {
+   "person": "serkan",
+   "gruss": [
+    {
+     "wer": "serkan",
+     "text": "Alles gut bei dir? Schwindel, Atemnot, Kuchenmangel? Ich bin Sanitäter und heute der Fahrdienst."
+    }
+   ],
+   "themen": [
+    {
+     "id": "serkan_heim",
+     "frage": "Wann fährst du die Ersten nach Hause?",
+     "zeilen": [
+      {
+       "wer": "serkan",
+       "text": "Sobald jemand das Tor aufmacht. Herr Schneider hat abgeschlossen. Wegen der Tür. Ich habe eine Liste mit Fahrzeiten und keine Fahrten. Das macht mich fertig."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "serkan",
+     "text": "Tut das weh, wenn ich da draufdrücke? Nein? Dann ist es kein Notfall."
+    }
+   ]
+  },
+  {
+   "person": "dilara",
+   "gruss": [
+    {
+     "wer": "dilara",
+     "text": "Azra. Kunstgeschichte und Flohmarkt. Darf ich deinen Knopf sehen? Neunzehnhundertdreißig. Schöner Knopf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "dilara_schatulle",
+     "frage": "Ist die Schatulle in der Vitrine wertvoll?",
+     "zeilen": [
+      {
+       "wer": "dilara",
+       "text": "In Geld? Mittel. In echt? Unbezahlbar. Ich habe Fatma davon erzählt, seitdem redet sie von nichts anderem. Ich bin quasi schuld. Also nicht schuld. Du weißt schon."
+      }
+     ],
+     "wenn": [
+      "f_schatulle"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dilara",
+     "text": "Dafür gebe ich dir drei Euro. Vier."
+    }
+   ]
+  },
+  {
+   "person": "murat",
+   "gruss": [
+    {
+     "wer": "murat",
+     "text": "Marek, Catering. Wenn etwas kalt ist, war es so gedacht. Hast du zufällig gesehen, ob mein Lieferwagen noch im Hof steht?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "murat_wagen",
+     "frage": "Warum sollte er nicht mehr dort stehen?",
+     "zeilen": [
+      {
+       "wer": "murat",
+       "text": "Weil er auf dem Platz von Herrn Schneider steht. Am Telefon hat eine Frau gesagt, das geht klar. Sehr nette Stimme. Jetzt will er mich abschleppen lassen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "murat",
+     "text": "Kann man das warmhalten?"
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_plan",
+   "art": "reihe",
+   "titel": "Der Ablaufplan",
+   "text": [
+    "Fünf Magnete liegen durcheinander. Bring sie in die richtige Reihenfolge, vom frühen Abend bis Mitternacht."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Nachtisch, zweiter Durchgang",
+    "Herr Schneider zündet die Kerzen an",
+    "Kamin, falls jemand friert",
+    "Handys in den Korb",
+    "Die blinde Kuh kommt zur Torte"
+   ]
+  },
+  {
+   "id": "r_bilder",
+   "art": "zuordnen",
+   "titel": "Die Zünfte auf dem Deckel",
+   "text": [
+    "Vier Bilder, vier Zünfte. Herr Schneider hat dir die Geschichte erzählt. Wer hat welches Bild bezahlt?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_berufe"
+   ],
+   "links": [
+    "Ein Schlüssel",
+    "Eine Waage",
+    "Eine Feder",
+    "Eine Schere"
+   ],
+   "rechts": [
+    "Die Schlosser",
+    "Die Kaufleute",
+    "Die Schreiber",
+    "Die Schneider"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_schrei",
+   "text": "Finde heraus, wer da geschrien hat.",
+   "hilfen": [
+    "Der Schrei kam aus dem Turmgang, hinter dem Kaminsaal.",
+    "Geh durch den Durchgang nach links und dann durch die Bogentür. Rede mit Sibel und sieh dir die Vitrine an."
+   ],
+   "fertig": [
+    "thema:selin_beruhigen",
+    "stelle:vitrine"
+   ]
+  },
+  {
+   "id": "z_auftrag",
+   "text": "Frag Tugba, warum du hier bist, und rette ihren Plan.",
+   "hilfen": [
+    "Tugba steht im Ostsaal an der Wandtafel.",
+    "Frag sie, wozu du gebucht bist. Dann ordne die Magnete an der Wandtafel."
+   ],
+   "fertig": [
+    "f_auftrag",
+    "f_plan"
+   ]
+  },
+  {
+   "id": "z_zehn",
+   "text": "Sieh dich um, solange alle guter Laune sind.",
+   "hilfen": [
+    "Herr Schneider sucht seine Lesebrille. Aylin hatte gerade etwas mit ihm zu besprechen.",
+    "Die Brille liegt im Turmgang auf dem Schlüsselkasten. Frag ihn vorher danach.",
+    "Bring ihm die Brille, sprich mit Aylin im Ostsaal und sieh dir den Kerzenständer an der Anrichte an."
+   ],
+   "wenn": [
+    "ereignis:zehn"
+   ],
+   "fertig": [
+    "m_brille_zurueck",
+    "f_quittung",
+    "f_kerzen"
+   ]
+  },
+  {
+   "id": "z_kamin",
+   "text": "Der Kaminsaal ist voller Ruß. Tu etwas!",
+   "hilfen": [
+    "Hana hat etwas Wichtiges vergessen. Sieh dir die Kamin-Nische genau an.",
+    "Öffne die Kaminklappe mit dem eisernen Griff."
+   ],
+   "wenn": [
+    "ereignis:kamin"
+   ],
+   "fertig": [
+    "m_klappe"
+   ]
+  },
+  {
+   "id": "z_platz",
+   "text": "Setz dich auf den Ehrenplatz.",
+   "hilfen": [
+    "Er steht im Ostsaal, hinten rechts, und hat eine Girlande.",
+    "Vorher kannst du noch einen Blick in den Handykorb werfen."
+   ],
+   "wenn": [
+    "ereignis:kurz_vor"
+   ],
+   "fertig": [
+    "m_sitzt"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "zehn",
+   "zeilen": [
+    "Das Licht geht einen Moment lang aus, aber mit Absicht. Herr Schneider steht an der Anrichte und zündet drei rote Kerzen an, eine nach der anderen. Niemand redet.",
+    "Dann macht jemand das Licht wieder an, und er tut sofort so, als habe er nur etwas überprüft.",
+    {
+     "wer": "schneider",
+     "text": "So. Das sind die einzigen echten. Wer pustet, fliegt."
+    }
+   ],
+   "wenn": [
+    "thema:selin_beruhigen",
+    "stelle:vitrine",
+    "f_auftrag",
+    "f_plan"
+   ],
+   "titel": "Zehn Uhr"
+  },
+  {
+   "id": "elf",
+   "zeilen": [
+    "An der Theke wird es laut. Alle Gespräche hören gleichzeitig auf, wie bei einer Schallplatte, von der jemand die Nadel nimmt.",
+    {
+     "wer": "schneider",
+     "text": "Zweitausend! Und bis das bezahlt ist, bleibt das Tor zu!"
+    },
+    {
+     "wer": "olli",
+     "text": "Ich hab doch gesagt, ich repariere es! Ich hab keine zweitausend! Wer hat denn zweitausend dabei?"
+    },
+    {
+     "wer": "hakan",
+     "text": "Vielleicht können wir uns alle einmal kurz setzen und die Positionen klären."
+    },
+    {
+     "wer": "schneider",
+     "text": "Ich sitze nicht, und ich habe keine Position! Ich habe eine kaputte Tür!"
+    },
+    "Olli geht weg, mit großen, sehr leisen Schritten. Herr Schneider bleibt stehen und wischt über die Theke, an einer Stelle, die längst sauber ist."
+   ],
+   "wenn": [
+    "m_brille_zurueck",
+    "f_quittung",
+    "f_kerzen"
+   ],
+   "gibt": [
+    "f_streit_olli"
+   ],
+   "titel": "Elf Uhr",
+   "personen": {
+    "schneider": "hinter_theke_west",
+    "olli": "am_eiskuebel",
+    "murat": "theke_ostende",
+    "hakan": "vor_theke_west"
+   }
+  },
+  {
+   "id": "kamin",
+   "zeilen": [
+    "Im Kaminsaal ruft jemand: „Es brennt! Also, es soll ja brennen! Aber nicht so!“ Hana kniet vor dem Kamin und ist nur noch als Umriss zu erkennen.",
+    "Schwarze Flocken segeln auf Teller, Haare und Gebäck. Herr Schneider kommt gelaufen. Man sieht ihm an, dass er im Kopf schon Farbe kauft.",
+    {
+     "wer": "schneider",
+     "text": "Die Klappe! Wer macht denn Feuer ohne Klappe!"
+    }
+   ],
+   "wenn": [
+    "ereignis:elf"
+   ],
+   "titel": "Halb zwölf",
+   "personen": {
+    "schneider": [
+     3.5,
+     13.5
+    ],
+    "meryem": "am_kamin"
+   }
+  },
+  {
+   "id": "kurz_vor",
+   "zeilen": [
+    "Das Feuer ist aus, der Kamin zieht, und durch den Keller geht jetzt ein leiser Wind. Tugba klatscht in die Hände.",
+    {
+     "wer": "tugba",
+     "text": "Alle in den Ostsaal! Handys in den Korb! Es ist so weit! Drei Punkte: Nicht kichern, nicht verraten, nicht vorher von der Torte essen, Damir!"
+    },
+    "Es kommen erstaunlich wenige. Can fehlt. Zeynep fehlt. Fatma hattest du eben noch gesehen. Ahmet hängt seine Jacke auf und ist schon wieder weg.",
+    {
+     "wer": "tugba",
+     "text": "Die kommen schon. Los, setz dich. Vertrau mir. Ich habe einen Plan."
+    }
+   ],
+   "wenn": [
+    "m_klappe"
+   ],
+   "titel": "Fünf vor zwölf",
+   "zu": "ost_eingang",
+   "personen": {
+    "can": null,
+    "zeynep": [
+     6.5,
+     10.5
+    ],
+    "fatma": null,
+    "ahmet": null,
+    "olli": null,
+    "schneider": null,
+    "tugba": [
+     24.5,
+     15.5
+    ],
+    "baran": [
+     25.5,
+     14.5
+    ],
+    "johanna": [
+     22.5,
+     16.5
+    ],
+    "serkan": "am_aussentor",
+    "aylin": "ost_tafel_west",
+    "tim": "hinter_theke_ost"
+   }
+  },
+  {
+   "id": "dunkel",
+   "zeilen": [
+    "Schlagzeug. Bass. Irgendwo dahinter lachen Leute. Du sitzt auf einem Stuhl mit Girlande, trägst einen Hut und siehst nichts. So hatte sich Marlies deinen ersten Auftrag vermutlich nicht vorgestellt.",
+    "Dann ein Knall. Kurz, trocken, nicht im Takt.",
+    "Die Musik läuft weiter. Durch das Schlagzeug hörst du eine Stimme rufen: „Hab ich dich!“ Dann dieselbe Stimme, lauter: „Stehen bleiben!“",
+    "Dann scheppert etwas über Stein. Es scheppert lange. Und danach ruft niemand mehr."
+   ],
+   "wenn": [
+    "m_sitzt"
+   ],
+   "titel": "Schwarz"
+  }
+ ]
+}
