@@ -11,6 +11,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/beweishand.dart';
+import 'package:mordakte/ermittlung/gespraech.dart';
 import 'package:mordakte/ermittlung/karte.dart';
 import 'package:mordakte/ermittlung/seite.dart';
 import 'package:mordakte/game/game_view.dart';
@@ -23,7 +24,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/schriften.dart';
 
-const _geraete = {'handy': Size(390, 844), 'pc': Size(1600, 900)};
+const _geraete = {'handy': Size(390, 844), 'pc': Size(1600, 900), 'quer': Size(844, 390), 'fenster': Size(800, 600)};
 
 void main() {
   final geraet = Platform.environment['GERAET']?.split(',');
@@ -38,7 +39,7 @@ void main() {
   });
 
   for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
-    if (geraet != null && !geraet.contains(name)) continue;
+    if (!(geraet ?? const ['handy', 'pc']).contains(name)) continue;
     testWidgets(name, (t) async {
       SharedPreferences.setMockInitialValues({});
       t.view.physicalSize = groesse;
@@ -82,6 +83,11 @@ void main() {
         ),
       ));
       await warte(12);
+      if (Platform.environment['SIEGEL'] != null) {
+        await t.tap(find.byKey(const ValueKey('siegel-wahl')));
+        await warte(6);
+        await bild('titel');
+      }
       await lies();
       await warte(24);
       final karte = t.widget<GameView>(find.byType(GameView)).session as ErmittlungsKarte;
@@ -105,9 +111,12 @@ void main() {
         await warte(4);
         await lies();
         karte.versetze(stand.personen[v.person]!);
-        karte.onZiel(person: v.person);
-        await warte(6);
-        await lies();
+        // Die Funde können erst noch ein Ereignis auslösen.
+        for (var i = 0; i < 4 && find.byType(GespraechsFenster).evaluate().isEmpty; i++) {
+          karte.onZiel(person: v.person);
+          await warte(6);
+          await lies();
+        }
         await bild('verhoer_vorher');
         await t.tap(find.byIcon(Icons.gavel_rounded).first, warnIfMissed: false);
         await warte(4);

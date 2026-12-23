@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/altstadt/faelle.dart';
+import 'package:mordakte/altstadt/fallblatt.dart';
 import 'package:mordakte/altstadt/karte.dart';
 import 'package:mordakte/altstadt/seite.dart';
 import 'package:mordakte/altstadt/stand.dart';
@@ -53,7 +55,7 @@ void main() {
     // Alle Blätter des Notizbuchs.
     p.seite.auf(Auflagenart.notizbuch);
     await p.warte();
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 5; i++) {
       await p.tippe('blatt-$i');
     }
     await p.tippe('notizbuch-zu');
@@ -97,6 +99,79 @@ void main() {
     }
     await p.schliesse();
   });
+
+  for (final (sprache, groesse_) in const [('de', Size(390, 844)), ('en', Size(844, 390)), ('de', Size(1280, 720))]) {
+    testWidgets('Ein kleiner Fall von der Detektei bis zum Ausgang ($sprache, ${groesse_.width.round()})', (t) async {
+      groesse(t, groesse_);
+      final stadt = stadtInhalt(sprache);
+      // Der zehnte Fall: Da kommt schon alles vor, was es gibt.
+      final p = await Altstadtprobe.oeffne(t, sprache: sprache, stand: bekannterStand(stadt, faelle: 9));
+      await p.hinaus();
+      p.seite.auf(Auflagenart.buero);
+      await p.tippe('fall-anhoeren');
+      await p.hoereZu();
+      await p.tippe('antwort-0');
+      await p.hoereZu();
+      final leben = p.seite.leben!, buch = leben.faelle, f = buch.fall!;
+      expect(p.seite.auflage, Auflagenart.keine);
+      expect(find.byKey(const ValueKey('auftragszeile')), findsOneWidget);
+
+      // Alle Leute sind nur zu bestimmten Zeiten da. Fragen kann der Test sie trotzdem.
+      for (final (_, h) in [...buch.fehlende]) {
+        if (h.quelle == Quelle.spur) {
+          p.seite.karte!.onTat(const Spurensuche());
+          await p.warte(4);
+          expect(p.seite.auflage, Auflagenart.handgriff);
+          buch.spurGefunden();
+          p.seite.rede(null);
+          continue;
+        }
+        p.seite.rede(buch.antworten(h.von!).first.wahl());
+        await p.warte(2);
+        if (h.quelle == Quelle.schatten) expect(find.byType(Schattenriss), findsOneWidget);
+        await p.hoereZu();
+        expect(t.takeException(), isNull);
+      }
+      expect(f.allesGehoert, isTrue);
+      for (final w in f.verdaechtige) {
+        p.seite.rede(buch.antworten(w).first.wahl());
+        await p.warte(2);
+      }
+      p.seite.rede(null);
+
+      // Im Notizbuch liegt der Fall gleich oben. Wer nicht passt, wird gestrichen.
+      p.seite.notizbuch();
+      await p.warte();
+      expect(find.byType(Fallblatt), findsOneWidget);
+      final weg = f.verdaechtige.firstWhere((w) => w != f.taeter);
+      await p.tippe('verdacht-$weg');
+      expect(f.gestrichen, {weg});
+      await p.tippe('fall-hilfe');
+      expect(f.gestrichen.length, 3);
+      expect(f.gestrichen, isNot(contains(f.taeter)));
+      expect(t.takeException(), isNull);
+      await p.tippe('notizbuch-zu');
+
+      // Erst daneben, dann richtig.
+      p.seite.rede(buch.antworten(weg).last.wahl());
+      await p.tippe('antwort-0');
+      await p.hoereZu();
+      expect(buch.fall, same(f));
+      expect(f.sterne, 1);
+      p.seite.rede(buch.antworten(f.taeter).last.wahl());
+      await p.tippe('antwort-0');
+      await p.hoereZu();
+      await p.tippe('antwort-1');
+      await p.hoereZu();
+      expect(buch.fall, isNull);
+      expect(leben.stand.geloest.length, 10);
+      expect(p.seite.auflage, Auflagenart.keine);
+      await p.warte(40);
+      expect(t.takeException(), isNull);
+      expect(Stadtstand.ausJson(p.meta.altstadt!).geloest.last.taeter, f.taeter);
+      await p.schliesse();
+    });
+  }
 
   testWidgets('Von der Übersicht der Aufträge geht es hinaus', (t) async {
     groesse(t, const Size(1280, 720));

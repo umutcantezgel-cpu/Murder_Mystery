@@ -24,7 +24,15 @@ fi
 unzip -v "$aab" | awk '
   $8 ~ /^base\/lib\// { split($8, teile, "/"); je[teile[3]] += $3; next }
   $8 ~ /^base\// { gemeinsam += $3 }
-  END { for (abi in je) printf "Download auf %s: etwa %.0f MB\n", abi, (je[abi] + gemeinsam) / 1e6 }'
+  END {
+    for (abi in je) {
+      mb = (je[abi] + gemeinsam) / 1e6
+      printf "Download auf %s: etwa %.0f MB\n", abi, mb
+      if (mb > groesste) groesste = mb
+    }
+    if (groesste > 200) { print "Über 200 MB nimmt Google Play das Paket nicht an. Musik und Stimmen sind der größte Teil, siehe pubspec.yaml." > "/dev/stderr"; exit 1 }
+    if (groesste > 190) print "::warning::Nur noch " int(200 - groesste) " MB bis zur Grenze von Google Play (200 MB)."
+  }'
 arbeit="$(mktemp -d)"
 unzip -q "$aab" 'base/lib/*' -d "$arbeit"
 readelf="$(ls "${ANDROID_HOME:-/nirgends}"/ndk/*/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf 2>/dev/null | tail -n 1 || command -v readelf)"

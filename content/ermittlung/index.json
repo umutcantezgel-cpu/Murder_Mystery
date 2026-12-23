@@ -80,7 +80,10 @@
   "abendfrieden_07",
   "abendfrieden_08",
   "abendfrieden_09",
-  "geschichte_09"
+  "geschichte_09",
+  "geschichte_10",
+  "geschichte_11",
+  "geschichte_12"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -973,6 +976,39 @@
     "en": "Wednesday, the thirtieth of December, just after ten. At Hillside House an old lady has disappeared, and everybody is trying very hard to look surprised."
    },
    "minuten": 130
+  },
+  "geschichte_10": {
+   "titel": {
+    "de": "Zeugen, lebend",
+    "en": "Witnesses, Live"
+   },
+   "untertitel": {
+    "de": "Silvester auf der Tannenhöhe. Neun Stühle, neun Blätter und eine Gondel, in die nur zwei passen.",
+    "en": "New Year’s Eve on Fir Hill. Nine chairs, nine sheets and a gondola with room for two."
+   },
+   "minuten": 145
+  },
+  "geschichte_11": {
+   "titel": {
+    "de": "Auf Sendung",
+    "en": "On the Air"
+   },
+   "untertitel": {
+    "de": "Silvester, eine Minute vor elf. Hundert Leute sind still, und eine Lampe ist noch aus.",
+    "en": "New Year’s Eve, one minute to eleven. A hundred people are quiet, and one lamp is still off."
+   },
+   "minuten": 135
+  },
+  "geschichte_12": {
+   "titel": {
+    "de": "Die andere Hälfte",
+    "en": "The Other Half"
+   },
+   "untertitel": {
+    "de": "Neujahr, neun Sekunden davor. Niemand weiß, was jetzt kommt. Das ist neu.",
+    "en": "New Year’s Day, nine seconds before. Nobody knows what comes next. That is new."
+   },
+   "minuten": 105
   }
  },
  "bleibende": {
@@ -1892,7 +1928,237 @@
   "a9_hedda_kommt": "geschichte_09",
   "a9_station_kommt": "geschichte_09",
   "a9_hundert": "geschichte_09",
-  "a9_muenzen": "geschichte_09"
+  "a9_muenzen": "geschichte_09",
+  "a10_schleife": "geschichte_10",
+  "a10_leitungen": "geschichte_10",
+  "a10_strom": "geschichte_10",
+  "a10_seilbahn": "geschichte_10",
+  "a10_telefon": "geschichte_10",
+  "a10_gaeste": "geschichte_10",
+  "a10_falls_nein": "geschichte_10",
+  "a10_automat": "geschichte_10",
+  "a10_fracht": "geschichte_10",
+  "a10_blaetter": "geschichte_10",
+  "a10_uhren": "geschichte_10",
+  "a10_zeugen": "geschichte_10",
+  "a10_rueckseite": "geschichte_10",
+  "a11_live": "geschichte_11",
+  "a11_ja": "geschichte_11",
+  "a11_sechs": "geschichte_11",
+  "a11_gefragt": "geschichte_11",
+  "a11_sender": "geschichte_11",
+  "a11_gondel": "geschichte_11",
+  "a11_gelogen": "geschichte_11",
+  "a11_schere": "geschichte_11",
+  "a11_schnitt": "geschichte_11",
+  "a11_anrufe": "geschichte_11",
+  "a11_vier_minuten": "geschichte_11",
+  "a11_frank": "geschichte_11",
+  "a11_schuld": "geschichte_11",
+  "a11_vierzig": "geschichte_11",
+  "a11_hedda": "geschichte_11",
+  "a11_hinauf": "geschichte_11",
+  "a11_da": "geschichte_11",
+  "a11_protokoll": "geschichte_11",
+  "a12_null": "geschichte_12",
+  "a12_ich": "geschichte_12",
+  "a12_elsbeth": "geschichte_12",
+  "a12_seite_zwei": "geschichte_12",
+  "a12_rojda": "geschichte_12",
+  "a12_namen": "geschichte_12",
+  "a12_ende_post": "geschichte_12",
+  "a12_ende_haus": "geschichte_12",
+  "a12_ende_radio": "geschichte_12",
+  "a12_loecher": "geschichte_12",
+  "a12_hundert": "geschichte_12",
+  "a12_scheren": "geschichte_12",
+  "a12_bank": "geschichte_12",
+  "a12_bericht": "geschichte_12"
+ },
+ "folgen": {
+  "g_af_jutta_hilft": [
+   "abendfrieden_03"
+  ],
+  "g_af_kante_gesagt": [
+   "abendfrieden_09"
+  ],
+  "g_af_swantje_mit": [
+   "abendfrieden_09"
+  ],
+  "g_ahmet_leise": [
+   "schlosskeller_09"
+  ],
+  "g_ahmet_offen": [
+   "schlosskeller_09"
+  ],
+  "g_bild_mitgegeben": [
+   "geschichte_06"
+  ],
+  "g_bp_sol_weiss": [
+   "blue_palm_08"
+  ],
+  "g_bp_tasse_steht": [
+   "blue_palm_07"
+  ],
+  "g_bp_witz_gericht": [
+   "blue_palm_09"
+  ],
+  "g_bp_witz_kollegen": [
+   "blue_palm_09"
+  ],
+  "g_bp_witz_pelikan": [
+   "blue_palm_09"
+  ],
+  "g_bund_genommen": [
+   "gewoelbe_07"
+  ],
+  "g_frage_warum": [
+   "geschichte_06"
+  ],
+  "g_frage_wer": [
+   "geschichte_06"
+  ],
+  "g_frage_wie": [
+   "geschichte_06"
+  ],
+  "g_julian_verraten": [
+   "ravensmoor_02"
+  ],
+  "g_julian_zeit": [
+   "ravensmoor_02"
+  ],
+  "g_marcy_bund": [
+   "geschichte_04"
+  ],
+  "g_marlies_gefragt": [
+   "geschichte_07"
+  ],
+  "g_marlies_gelassen": [
+   "geschichte_07"
+  ],
+  "g_marlies_offen": [
+   "geschichte_08"
+  ],
+  "g_marlies_spaeter": [
+   "geschichte_09"
+  ],
+  "g_ne_geglaubt": [
+   "nachtexpress_02"
+  ],
+  "g_ne_gezweifelt": [
+   "nachtexpress_02"
+  ],
+  "g_ne_ruby": [
+   "nachtexpress_09"
+  ],
+  "g_ne_ruth": [
+   "nachtexpress_09"
+  ],
+  "g_ne_seite_versprochen": [
+   "nachtexpress_09"
+  ],
+  "g_ne_seite_verweigert": [
+   "nachtexpress_09"
+  ],
+  "g_papier_antwort": [
+   "geschichte_05"
+  ],
+  "g_papier_behalten": [
+   "geschichte_05"
+  ],
+  "g_rm_crane_handel": [
+   "ravensmoor_09"
+  ],
+  "g_rm_crane_laut": [
+   "ravensmoor_06"
+  ],
+  "g_rm_crane_offen": [
+   "ravensmoor_09"
+  ],
+  "g_rm_crane_still": [
+   "ravensmoor_06"
+  ],
+  "g_rm_frei": [
+   "ravensmoor_03"
+  ],
+  "g_rm_julian_ganz": [
+   "ravensmoor_07"
+  ],
+  "g_rm_pell_offen": [
+   "ravensmoor_08",
+   "ravensmoor_09"
+  ],
+  "g_rm_pell_versprochen": [
+   "ravensmoor_09"
+  ],
+  "g_rm_zusammen": [
+   "ravensmoor_03"
+  ],
+  "g_sd_blaskapelle": [
+   "sendeschluss_03"
+  ],
+  "g_sd_fragen": [
+   "sendeschluss_02"
+  ],
+  "g_sd_haselmaus": [
+   "sendeschluss_03"
+  ],
+  "g_sd_moor": [
+   "sendeschluss_03"
+  ],
+  "g_sd_name_genannt": [
+   "sendeschluss_08",
+   "sendeschluss_09"
+  ],
+  "g_sd_name_verschwiegen": [
+   "sendeschluss_08",
+   "sendeschluss_09"
+  ],
+  "g_sd_rand": [
+   "sendeschluss_02"
+  ],
+  "g_sd_sieben_gezeigt": [
+   "sendeschluss_09"
+  ],
+  "g_sd_sieben_verschwiegen": [
+   "sendeschluss_09"
+  ],
+  "g_sd_warten": [
+   "sendeschluss_02"
+  ],
+  "g_si_clara_ahnt": [
+   "siegel_08"
+  ],
+  "g_si_clara_heft": [
+   "siegel_09"
+  ],
+  "g_si_clara_platte": [
+   "siegel_09"
+  ],
+  "g_si_clara_spaeter": [
+   "siegel_08"
+  ],
+  "g_si_harriet_wahr": [
+   "siegel_05"
+  ],
+  "g_si_harriet_wartet": [
+   "siegel_05"
+  ],
+  "g_tisch_gedeckt": [
+   "gewoelbe_09"
+  ],
+  "g_tomate_magda": [
+   "abendfrieden_02"
+  ],
+  "g_tomate_mensch": [
+   "abendfrieden_02"
+  ],
+  "g_tomate_moritz": [
+   "abendfrieden_02"
+  ],
+  "g_wojtek_spaeter": [
+   "schlosskeller_09"
+  ]
  },
  "orte": [
   "bahnhof",
@@ -1905,6 +2171,7 @@
   "haus",
   "museum",
   "paris",
+  "silvester",
   "tauwetter",
   "theater"
  ]

@@ -12,6 +12,9 @@ import '../game/game_view.dart';
 import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
+import '../geschichte/abzeichen.dart';
+import '../geschichte/kartei.dart';
+import '../geschichte/wege.dart';
 import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
@@ -42,6 +45,7 @@ import 'karte.dart';
 import 'laden.dart';
 import 'lampe.dart';
 import 'rueckblick.dart';
+import 'siegel.dart';
 import 'stand.dart';
 import 'verhoer.dart';
 import 'wand.dart';
@@ -115,12 +119,6 @@ class _LadenState extends State<_Laden> {
   }();
 
   /// Bilder, Farben und Titelschrift: Ein Kapitel auf einer eigenen Karte (Paris, Tauwetter) gehört weiter zu seiner Akte.
-  static String _stil(Kapitel k) {
-    if (AkteStil.fuer(k.akte).id == k.akte) return k.akte;
-    final reihe = k.id.substring(0, k.id.lastIndexOf('_'));
-    return reihe == 'geschichte' ? 'haelfte' : reihe;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -129,7 +127,7 @@ class _LadenState extends State<_Laden> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => AkteThema(akte: _stil(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
+          final g? => AkteThema(akte: kulisseZu(g.kapitel), child: MKulisse(bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
           null => MRahmen(
             aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
             child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
@@ -170,7 +168,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final j = _meta.ermittlungsStand(_platz);
     return _runde == null || (j?['runde'] as Map?)?['lauf'] == _lauf!.lauf ? j : null;
   }();
-  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _meta.merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
+
+  /// Beim zweiten Mal zählt nicht mehr, wie man sich in diesem Kapitel damals entschieden hat.
+  Set<String> get _merker => _meta.ermittlungFertig(_k.id) == null ? _meta.merker : _meta.merker.difference(_k.wahlMerker);
+  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
   late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, onZiel: _ziel, onDing: (e) {
     if (_fenster == null && _szene == null) _zeige(e);
   });
@@ -234,7 +235,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       if (_wach && !_fertig && ++_stand.sekunden % 20 == 0) _sichere();
     });
     Stimmlager.instanz
-      ..vorbereiten(_k.id, danach: widget.geladen.danach)
+      ..vorbereiten(_k.id, danach: widget.geladen.danach?.id)
       ..addListener(_holeStimme);
     unawaited(Radiofolge.laden().then((alle) => _radio = alle.where((f) => f.ab == _k.id).firstOrNull));
     final neu = _titelbild;
@@ -248,11 +249,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   /// Das Kapitel beginnt mit seinem Titel, groß wie im Kino; danach der Vorspann.
   late bool _titelbild = !_stand.weiss('m_vorspann');
 
+  /// Will man das Kapitel unter Siegel lösen? Das gibt es nur allein.
+  late bool _siegel = _stand.mitSiegel;
+
   /// Der Vorspann wartet auf seine Stimme, falls sie noch lädt.
   late final Future<void> _ersteStimme = _holeStimme();
   Future<void> _beginne() async {
     await _ersteStimme;
     if (!mounted || !_titelbild) return;
+    if (_siegel) _stand.merke(ErmittlungsStand.siegelMerkmal);
     setState(() => _titelbild = false);
     void vorspann() => _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
     final lief = _rueckblick(danach: () {
@@ -274,7 +279,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _oeffne(() => RueckblickFenster(
           titel: _k.titel,
           bilder: bilder,
-          kulisse: _LadenState._stil(_k),
+          kulisse: kulisseZu(_k),
           ziel: _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull?.text,
           ich: _ich,
           onFertig: danach,
@@ -422,7 +427,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           look: look,
           onWahl: (o) {
             _schliesse();
-            _zeige(_stand.waehle(e, o));
+            _zeige(_stand.waehle(e, o), marke: Wege.spaeter(o, widget.geladen.folgen).isEmpty ? null : L.of(context).wege_wirkt);
           },
         );
       }
@@ -464,30 +469,55 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       }
     }
     final schonGeloest = _meta.ermittlungFertig(_k.id) != null;
+    final vorher = verlieheneAbzeichen(_meta, widget.geladen.alle);
+    final (da, alle) = _stand.amRand;
     _fertig = true;
+    // Wer als Gast mitspielt und das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
+    final gast = _runde != null && !_runde!.gastgeber && schonGeloest;
+    final genommen = {for (final m in _stand.merkmale) if (m.startsWith('wahl:')) m.substring(5)};
+    final frueher = Wege.gegangen(_k, _meta);
     _meta.schliesseErmittlung(
       _k.id,
       sterne: _stand.sterne,
       minuten: (_stand.sekunden / 60).round(),
-      // Wer das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
-      merker: _runde != null && !_runde!.gastgeber && schonGeloest ? const {} : _stand.neueMerker,
+      merker: gast ? const {} : _stand.neueMerker,
+      verworfen: gast ? const {} : _k.wahlMerker.difference(_stand.neueMerker),
+      verlauf: gast ? null : _stand.verlauf,
+      wege: {...frueher, ...genommen},
       mitgenommen: [for (final f in _stand.bleibende) f.id],
+      protokoll: Kartei.mitschrift(_k, _stand.weiss),
     );
     if (_runde != null) _meta.merkeErmittlung(_platz, null);
+    for (final (tat, getan) in [
+      (Abzeichen.rand, alle > 0 && da == alle),
+      (Abzeichen.hilfe, _stand.hilfenGesamt == 0),
+      (Abzeichen.zusammen, _runde != null),
+      (Abzeichen.verhoer, _k.verhoere.any((v) => _stand.weiss('verhoer:${v.id}') && !_stand.weiss('daneben:${v.id}'))),
+      (Abzeichen.schleichen, _k.raetsel.any((r) => r.art == RaetselArt.schleichen && _stand.raetselGeloest(r.id) && !_stand.weiss('entdeckt:${r.id}'))),
+    ]) {
+      if (getan) _meta.setzeGeschichte(tat.tat);
+    }
+    if (_stand.siegelHeil) _meta.setzeGeschichte(siegelTat(_k.id));
+    _verliehen = verlieheneAbzeichen(_meta, widget.geladen.alle).difference(vorher);
   }
+
+  /// Was dieses Kapitel an Abzeichen gebracht hat.
+  Set<Abzeichen> _verliehen = const {};
 
   void _beende() {
     _abschliessen();
     void ende() {
-      final danach = widget.geladen.danach;
+      final folgt = widget.geladen.danach, danach = folgt?.id;
       final radio = _radio;
       final r = _runde;
       final leute = <String>{for (final g in _k.gespraeche) g.person, for (final v in _k.verhoere) v.person};
       _oeffne(() => EndeFenster(
             stand: _stand,
             leute: [for (final p in leute) ?_sprecher(p)],
-            kulisse: _LadenState._stil(_k),
+            kulisse: kulisseZu(_k),
             bild: 1 + _k.nr % 4,
+            folgt: folgt,
+            abzeichen: _verliehen.toList(),
             onZurueck: _raus,
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),
@@ -827,10 +857,21 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void fenster() => _oeffne(
       klang: Kapitelszene.gespraech,
       tut: 'gespraech:$p',
-      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
+      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v), onFrueher: !_ohneKarte.contains(p) && Kartei.kennt(_meta, widget.geladen.alle, _k.id, p) ? () => _frueher(p) : null),
     );
     if (_stand.gegruesst(p)) return fenster();
     _zeige(_stand.gruesse(p), danach: fenster);
+  }
+
+  /// Ältere Spielstände wissen nicht, wer wo stand: Diese Leute kamen vorher doch nicht vor.
+  final Set<String> _ohneKarte = {};
+
+  /// Die Karte aus der Kartei: was die Person in früheren Kapiteln gesagt hat.
+  Future<void> _frueher(String p) async {
+    final karte = (await Kartei.laden(_meta, Kartei.reiheVon(_k.id), person: p, vor: _k.id)).firstOrNull;
+    if (!mounted) return;
+    if (karte == null) return setState(() => _ohneKarte.add(p));
+    await zeigeKartei(context, karte);
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
@@ -995,7 +1036,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   // --- Personen ----------------------------------------------------------------
 
-  late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look))};
+  late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: sprecherAus(n)};
   late final Sprecher _ich = () {
     final d = _daten.kanon.figur((_daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
     return (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivLook(d, null));
@@ -1081,6 +1122,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             if (szene.weg case final weg?)
               Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: weg, text: l.gemeinsam_weghoeren)),
           ],
+          if (_stand.mitSiegel) SiegelWacht(stand: _stand),
           if (_runde != null && (gast != null || zettel != null))
             Positioned(
               left: breit ? 28 : MMass.s12,
@@ -1114,7 +1156,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       child: MFilmszene(
         onTippen: _beginne,
         figuren: Titelkarte(oben: l.geschichte_kapitel_zu(_k.nr), titel: Titelkarte.schrift(context, _k.titel), unten: _k.untertitel),
-        text: StimmenZeile(kapitel: _k.id),
+        text: _runde != null
+            ? StimmenZeile(kapitel: _k.id)
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SiegelWahl(an: _siegel, onWahl: (an) => setState(() => _siegel = an)),
+                  StimmenZeile(kapitel: _k.id),
+                ],
+              ),
         aktionen: [
           MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
           MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _beginne),
@@ -1169,6 +1219,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
                     _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, taste: breit ? 'O' : null, onTap: ruhig ? _orte : null),
                   ],
                 ),
+                if (_stand.mitSiegel && _gang == null) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: SiegelMarke(stand: _stand)),
                 if (r != null && _gang == null)
                   Padding(
                     padding: const EdgeInsets.only(top: MMass.s8),

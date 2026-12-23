@@ -10,6 +10,7 @@ import 'floor_painter.dart';
 import 'haeuser.dart';
 import 'kulisse.dart';
 import 'kulisse_altstadt.dart';
+import 'kulisse_hafen.dart';
 import 'lighting.dart' show FensterLicht, GlowLight, WandLicht;
 import 'palette.dart';
 import 'party_props.dart';
@@ -218,8 +219,8 @@ class StaticScene {
     };
     // Wände. Hohe Wände, die einen Raum zusätzlich nach Süden/Osten begrenzen,
     // bekommen eine niedrige Variante (Cutaway, solange der Spieler dort ist).
-    // Das Geländer der offenen Plattform ist nie hoch.
-    int gelaenderAt(int x, int y) => _zug?.gelaender(x, y) ?? 0;
+    // Das Geländer einer offenen Plattform oder am Kai ist nie hoch.
+    int gelaenderAt(int x, int y) => _zug?.gelaender(x, y) ?? _hafen?.gelaender(x, y) ?? 0;
     bool tallAt(int x, int y) => _isWall(x, y) && gelaenderAt(x, y) == 0 && (_floorLike(x, y + 1) || _floorLike(x + 1, y) || _floorLike(x + 1, y + 1));
     bool cuttable(int x, int y) => tallAt(x, y) && _backRooms(x, y).isNotEmpty;
     for (var y = 0; y < h; y++) {
@@ -293,8 +294,9 @@ class StaticScene {
         } else if (_isDoor(x, y)) {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
-          final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y), zinnen: _zinnen(x, y, tall: tall));
+          final pforte = _hafen?.pforte(x, y, alongX: alongX) ?? false;
+          final tall = !pforte && (alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1)));
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y), zinnen: _zinnen(x, y, tall: tall), pforte: pforte);
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -675,7 +677,7 @@ class StaticScene {
   }
 
   bool _istHecke(int x, int y) {
-    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof'}.contains(scenario.theme.backdrop)) return false;
+    if (!scenario.theme.hausMitGarten || const {'altstadt', 'bergbahnhof', 'hafen'}.contains(scenario.theme.backdrop)) return false;
     var garten = false;
     for (var dy = -1; dy <= 1; dy++) {
       for (var dx = -1; dx <= 1; dx++) {
@@ -853,6 +855,7 @@ class StaticScene {
   /// Räume nördlich/westlich (bzw. bei Türen: auf der Rückseite) dieser Kachel.
   /// Aufbau des Zugs (Kulisse `gleis`), sonst `null`.
   late final Zug? _zug = Zug.aus(map, scenario.theme.backdrop);
+  late final Hafen? _hafen = Hafen.aus(map, scenario.theme.backdrop, pal);
 
   Set<String> _backRooms(int x, int y, {bool door = false}) {
     final out = <String>{};

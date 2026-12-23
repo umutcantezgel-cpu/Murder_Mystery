@@ -17,6 +17,7 @@ import 'package:mordakte/game/mordakte_game.dart';
 import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/party/skript.dart';
 import 'package:mordakte/tagesfall/tagesfall.dart';
+import 'package:mordakte/stil/stil.dart' show RollFlaeche;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'store_werkbank.dart';
@@ -67,7 +68,13 @@ void main() {
       DetekteiSeite.zuletzt = 'blue_palm';
       await w.seite(Routes.start);
     });
-    motiv('geschichte', (w) => w.geschichte('gewoelbe', bis: 'gewoelbe_05'));
+    motiv('geschichte', (w) async {
+      await w.geschichte('gewoelbe', bis: 'gewoelbe_05');
+      // Bis zu den Fotos hinunter.
+      await w.t.drag(find.byType(RollFlaeche).first, Offset(0, geraet == 'handy' ? -720 : -640), warnIfMissed: false);
+      await w.laufe(const Duration(milliseconds: 600));
+    });
+    motiv('kartei', (w) => w.kartei('ravensmoor', 'koechin', bis: 'ravensmoor_04'));
     motiv('verhoer', (w) async {
       await w.verhoer('ravensmoor_01', hand: verhoerHand);
       for (var i = 0; i <= 12; i++) {

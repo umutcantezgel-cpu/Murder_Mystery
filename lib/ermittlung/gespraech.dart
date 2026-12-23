@@ -15,7 +15,7 @@ import 'stand.dart';
 /// Gespräch mit einer Person: Sie steht groß vor einem, die Fragen liegen einem auf der Zunge. Eine
 /// Frage fliegt zu ihr hinüber, die Beweise stecken griffbereit in der Tasche.
 class GespraechsFenster extends StatefulWidget {
-  const GespraechsFenster({super.key, required this.stand, required this.person, required this.sprecher, required this.onThema, required this.onZeigen, required this.onVerhoer, required this.onZu});
+  const GespraechsFenster({super.key, required this.stand, required this.person, required this.sprecher, required this.onThema, required this.onZeigen, required this.onVerhoer, required this.onZu, this.onFrueher});
   final ErmittlungsStand stand;
   final String person;
   final Sprecher sprecher;
@@ -23,6 +23,9 @@ class GespraechsFenster extends StatefulWidget {
   final VoidCallback onZeigen;
   final void Function(Verhoer v) onVerhoer;
   final VoidCallback onZu;
+
+  /// Was die Person in früheren Kapiteln gesagt hat; `null` beim ersten Treffen.
+  final VoidCallback? onFrueher;
 
   @override
   State<GespraechsFenster> createState() => _GespraechsFensterState();
@@ -201,6 +204,7 @@ class _GespraechsFensterState extends State<GespraechsFenster> with TickerProvid
             onZeigen: widget.onZeigen,
           ),
         if (verhoer != null) MKnopf(text: l.ermittlung_verhoer, art: MKnopfArt.gefahr, icon: Icons.gavel_rounded, onPressed: () => widget.onVerhoer(verhoer)),
+        if (widget.onFrueher case final f?) MKnopf(text: l.kartei_frueher, art: MKnopfArt.leise, icon: Icons.history_rounded, onPressed: f),
       ],
     );
   }

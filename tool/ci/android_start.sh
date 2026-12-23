@@ -37,7 +37,7 @@ PAUSE_BEFEHL="adb shell input keyevent 3; sleep 5; adb shell am start -W -n $pak
 # Eine Einladung aus dem Browser und das Menü am App-Symbol (lib/geraet/schnellstart.dart).
 timeout 30 adb shell am start -W -a android.intent.action.VIEW -d "mordakte://app/beitreten?raum=ABC-DEF" || true
 sleep 6
-timeout 60 adb exec-out screencap -p >"$ziel/40-einladung.png" || true
+timeout 60 adb exec-out screencap -p >"$ziel/90-einladung.png" || true
 timeout 20 adb shell dumpsys shortcut | grep -A40 "Package: $paket" >"$ziel/symbolmenue.txt" || true
 
 timeout 20 adb shell dumpsys meminfo "$paket" | grep -E 'TOTAL|Graphics|Native Heap' >"$ziel/speicher.txt" || true

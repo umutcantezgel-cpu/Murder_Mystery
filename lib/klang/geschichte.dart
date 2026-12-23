@@ -287,7 +287,7 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
   // Die sehr helle Lampe im Besuchszimmer summt, bis man sie nach Paragraf siebzehn löscht.
   'sendeschluss_09': [
     (null, {'besuch_haft': 'quelle_neon', 'telefonzelle': null}),
-    ('griff:lampe9.aus', {'besuch_haft': null}),
+    ('m_lampe9', {'besuch_haft': null}),
   ],
   // Dreimal dasselbe Lied, dann zieht Sol den Stecker.
   'blue_palm_01': [('ereignis:e_dreimal', {'jukebox': null})],

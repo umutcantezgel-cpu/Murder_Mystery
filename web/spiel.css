@@ -79,6 +79,7 @@ h1 b { display: table; margin-top: .06em; padding: .06em .3em .03em .22em; font-
 .paar .handy { width: 56%; }
 .paar .handy:first-child { margin: 5rem -9% -5rem 0; filter: brightness(.72); }
 .paar .handy:last-child { position: relative; }
+.haelfte .links { margin-top: 5rem; }
 
 /* Der Hintergrund läuft durch die Nacht: Abendrot, tiefes Blau, Morgengrauen. */
 .ablauf { background: linear-gradient(100deg, #6B1C2C, #1A1230 42%, #14234F 64%, #96502F 100%); }
@@ -115,6 +116,8 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
   .haelfte { grid-template-columns: minmax(0, 1fr); }
   .paar { max-width: 34rem; margin-inline: auto; }
   .paar .handy:first-child { margin-top: 3rem; margin-bottom: 0; }
+  /* Untereinander steht der Text vor seinen Bildern. */
+  .haelfte .links { order: 1; margin-top: 0; }
 }
 @media (max-width: 760px) {
   .held { min-height: 0; }

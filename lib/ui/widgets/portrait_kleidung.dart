@@ -135,7 +135,7 @@ extension _PortraetKleidung on PortraitPainter {
       ..cubicTo(50 + h * 0.4, y - 2 + tief, 50 + h * 0.86, y - 4 + tief, 50 + h, y - 4.4)
       ..lineTo(50 + h, y - 14)
       ..close();
-    final p = Path.combine(PathOperation.difference, rumpf, ausschnitt);
+    final p = verschneide(PathOperation.difference, rumpf, ausschnitt);
     _stueck(c, p, f);
     return p;
   }
@@ -401,7 +401,7 @@ extension _PortraetKleidung on PortraitPainter {
       ..lineTo(50 + h + 1.6, y - 5)
       ..lineTo(50 + h + 1.6, y - 14)
       ..close();
-    final p = Path.combine(PathOperation.difference, rumpf, spalt);
+    final p = verschneide(PathOperation.difference, rumpf, spalt);
     _stueck(c, p, f);
     if (a.gewand.kariert) {
       c.save();
@@ -626,7 +626,7 @@ extension _PortraetKleidung on PortraitPainter {
       ..quadraticBezierTo(50 + h * 0.6 + auf, y + tief * 0.5, 50 + h + 1.8, y - 6)
       ..lineTo(50 + h + 1.8, y - 16)
       ..close();
-    final p = Path.combine(PathOperation.difference, rumpf, spalt);
+    final p = verschneide(PathOperation.difference, rumpf, spalt);
     // Schatten der Jacke auf dem, was darunter liegt.
     c.save();
     c.clipPath(rumpf);
@@ -775,7 +775,7 @@ extension _PortraetKleidung on PortraitPainter {
         ..quadraticBezierTo(50 + h * 0.7, y + 3, 50 + h + 3.4, y - 5)
         ..lineTo(50 + h + 3.4, y - 14)
         ..close();
-      final p = Path.combine(PathOperation.difference, rumpf, spalt);
+      final p = verschneide(PathOperation.difference, rumpf, spalt);
       _stueck(c, p, f);
       _falten2(c, m, p, f);
       // Schmaler Besatz am Ausschnitt.

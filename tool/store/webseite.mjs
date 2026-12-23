@@ -17,7 +17,15 @@ const adresse = (betreiber.webadresse ?? '').trim().replace(/\/+$/, '');
 const seiten = { de: 'spiel.html', en: 'game.html' };
 
 // Handybilder der Seite: Szenen aus tool/bild/store_bild_test.dart. Kein Ende und keine Auflösung: Sie zeigen den Täter.
-const handys = ['verhoer', 'wand', 'rollen', 'burg', 'anklage'];
+const handys = ['verhoer', 'wand', 'geschichte', 'kartei', 'rollen', 'burg', 'anklage'];
+
+// Umfang der langen Geschichte, abgerundet: Die Zahlen bleiben wahr, wenn Kapitel dazukommen.
+const verzeichnis = JSON.parse(await fs.readFile(path.join(repo, 'content/ermittlung/index.json'), 'utf8'));
+const umfang = {
+  kapitel: Math.floor((verzeichnis.kapitel.length - 1) / 10) * 10,
+  stunden: Math.floor(verzeichnis.kapitel.reduce((summe, k) => summe + verzeichnis.uebersicht[k].minuten, 0) / 300) * 5,
+};
+const fuelle = (text) => text.replace('{kapitel}', umfang.kapitel).replace('{stunden}', umfang.stunden);
 
 async function bilder() {
   const { starteBrowser } = await import('../e2e/browser.mjs');
@@ -124,7 +132,7 @@ function seite(sprache) {
     <img class="raum" src="assets/assets/kulissen/haelfte_2.webp" width="1600" height="1000" alt="" loading="lazy">
     <div>
       <h2>${t.haelfteTitel}</h2>
-      <p class="vorspann">${t.haelfteText}</p>
+      <p class="vorspann">${fuelle(t.haelfteText)}</p>
       <dl>${t.haelfte.map(([w, x]) => `
         <div><dt>${w}</dt><dd>${x}</dd></div>`).join('')}
       </dl>
@@ -133,6 +141,17 @@ function seite(sprache) {
     <div class="paar">
       ${handy('wand', sprache, t.haelfteBilder[0])}
       ${handy('verhoer', sprache, t.haelfteBilder[1])}
+    </div>
+    <div class="paar links">
+      ${handy('geschichte', sprache, t.haelfteBilder[2])}
+      ${handy('kartei', sprache, t.haelfteBilder[3])}
+    </div>
+    <div>
+      <h2>${t.fadenTitel}</h2>
+      <p class="vorspann">${t.fadenText}</p>
+      <dl>${t.faden.map(([w, x]) => `
+        <div><dt>${w}</dt><dd>${x}</dd></div>`).join('')}
+      </dl>
     </div>
   </section>
   <section class="ablauf">

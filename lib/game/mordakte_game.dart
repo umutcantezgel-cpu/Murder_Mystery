@@ -17,6 +17,7 @@ import '../l10n/sprache.dart';
 import '../party/karten_aktion.dart';
 import '../session/game_session.dart';
 import '../stil/schonung.dart';
+import '../ui/pfade.dart';
 import 'iso_math.dart';
 import 'scene/belebung.dart';
 import 'scene/becken.dart';
@@ -2457,7 +2458,7 @@ class MordakteGame extends Game with KeyboardEvents {
         (x, y) => m.charAt(x, y) != TileChar.void_ && (turm || !(m.roomAt(x, y)?.outdoor ?? false)),
         flach: flach,
       );
-      _freiluft = Path.combine(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
+      _freiluft = verschneide(PathOperation.difference, Path()..addRect(scene.worldBounds.inflate(4000)), innen);
       _freiluftFuer = id;
     }
     return _freiluft!;
@@ -2484,7 +2485,7 @@ class MordakteGame extends Game with KeyboardEvents {
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'burg', 'schloss', 'gleis', 'hoehe'};
+  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'burg', 'schloss', 'gleis', 'hoehe', 'hafen'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
@@ -2496,6 +2497,7 @@ class MordakteGame extends Game with KeyboardEvents {
     scene.kulisse?.moor?.leben(c, cull, t);
     scene.kulisse?.sender?.leben(c, cull, t);
     scene.kulisse?.bergbahn?.leben(c, cull, t);
+    scene.kulisse?.hafen?.leben(c, cull, t, nacht: nacht);
     scene.kulisse?.schloss?.leben(c, cull, t, nacht: nacht);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
       c.save();

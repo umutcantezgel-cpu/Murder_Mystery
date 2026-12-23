@@ -1,0 +1,26 @@
+{
+ "settingId": "silvester",
+ "schauplatz": "Das Fernsehhaus auf der Tannenhöhe",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#07090f",
+   "floor": "#4f5358",
+   "floorAlt": "#45494e",
+   "wall": "#2f3a4a",
+   "wallTop": "#475468",
+   "trim": "#b79a63",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#0f131b"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.68,
+  "nachtLicht": 0.1,
+  "ratsraum": "foyer_tannenhoehe",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

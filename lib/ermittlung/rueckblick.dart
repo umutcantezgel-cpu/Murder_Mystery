@@ -10,6 +10,7 @@ import '../ui/widgets/portrait.dart';
 import 'bausteine.dart';
 import 'beweiskarte.dart';
 import 'kapitel.dart';
+import 'laden.dart';
 import 'wand.dart' show herkunftVon;
 
 /// Ein Bild im Rückblick: ein Fakt und wer ihn gesagt oder wo man ihn gefunden hat.
@@ -32,10 +33,38 @@ List<RueckBild> rueckblickAus(Iterable<Fakt> fakten, {Kapitel? kapitel, Sprecher
   ];
 }
 
+/// Die Akte, deren Räume und Farben zu [k] passen, auch wenn es woanders spielt.
+String kulisseZu(Kapitel k) {
+  if (AkteStil.fuer(k.akte).id == k.akte) return k.akte;
+  final reihe = k.id.substring(0, k.id.lastIndexOf('_'));
+  return reihe == 'geschichte' ? 'haelfte' : reihe;
+}
+
+/// Zeigt ein gelöstes Kapitel noch einmal als Filmstreifen, über der Seite, auf der man gerade ist.
+Future<void> zeigeRueckblick(NavigatorState navigator, String kapitel) async {
+  final g = await (await Ermittlungen.verzeichnis()).lade(kapitel, mitgenommen: const {});
+  final k = g.kapitel;
+  final bilder = rueckblickAus([for (final f in k.fakten) if (!f.amRand) f], kapitel: k, sprecher: (wer) => sprecherIn(k, g.daten, wer));
+  if (!navigator.mounted || bilder.isEmpty) return;
+  await navigator.push(PageRouteBuilder<void>(
+    transitionDuration: const Duration(milliseconds: 360),
+    pageBuilder: (seite, _, _) => AkteThema(
+      akte: kulisseZu(k),
+      child: Builder(
+        builder: (context) => Material(
+          color: MFarben.von(context).grund,
+          child: RueckblickFenster(titel: k.titel, bilder: bilder, kulisse: kulisseZu(k), schluss: L.of(context).ermittlung_schliessen, onFertig: () => Navigator.of(seite).pop()),
+        ),
+      ),
+    ),
+    transitionsBuilder: (_, auf, _, kind) => FadeTransition(opacity: auf, child: kind),
+  ));
+}
+
 /// „Was bisher geschah“: Ein Filmstreifen läuft Bild für Bild durch, zuletzt steht da, was jetzt
 /// zu tun ist. Tippen geht weiter; ohne Bewegung und mit Bildschirmleser steht alles untereinander.
 class RueckblickFenster extends StatefulWidget {
-  const RueckblickFenster({super.key, required this.titel, required this.bilder, required this.kulisse, required this.onFertig, this.ziel, this.ich});
+  const RueckblickFenster({super.key, required this.titel, required this.bilder, required this.kulisse, required this.onFertig, this.ziel, this.ich, this.schluss});
   final String titel;
   final List<RueckBild> bilder;
 
@@ -46,6 +75,9 @@ class RueckblickFenster extends StatefulWidget {
   final String? ziel;
   final Sprecher? ich;
   final VoidCallback onFertig;
+
+  /// Was auf dem letzten Knopf steht, sonst „Weiter ermitteln“.
+  final String? schluss;
 
   @override
   State<RueckblickFenster> createState() => _RueckblickFensterState();
@@ -117,7 +149,7 @@ class _RueckblickFensterState extends State<RueckblickFenster> with TickerProvid
           for (final b in widget.bilder) FaktKarte(b.fakt),
           if (widget.ziel case final z?) Padding(padding: const EdgeInsets.only(top: MMass.s20), child: Text('${l.ermittlung_rueck_jetzt}: $z', style: MSchrift.von(context).text)),
         ],
-        knoepfe: [MKnopf(text: l.ermittlung_rueck_weiter, onPressed: widget.onFertig)],
+        knoepfe: [MKnopf(text: widget.schluss ?? l.ermittlung_rueck_weiter, onPressed: widget.onFertig)],
       );
     }
     final f = MFarben.von(context), s = MSchrift.von(context);
@@ -234,7 +266,7 @@ class _RueckblickFensterState extends State<RueckblickFenster> with TickerProvid
                                 child: Text(text, maxLines: breit ? 3 : 6, overflow: TextOverflow.ellipsis, textAlign: breit ? TextAlign.center : null, style: s.erzaehler.copyWith(fontSize: b?.fakt.art == FaktArt.gedanke ? (breit ? 28 : 22) : (breit ? 23 : 18), height: 1.3, color: b?.fakt.art == FaktArt.gedanke ? f.papier : f.papierLeise)),
                               ),
                             ),
-                          if (_letztes) Padding(padding: const EdgeInsets.only(top: MMass.s20), child: MKnopf(text: l.ermittlung_rueck_weiter, icon: Icons.play_arrow_rounded, onPressed: widget.onFertig)),
+                          if (_letztes) Padding(padding: const EdgeInsets.only(top: MMass.s20), child: MKnopf(text: widget.schluss ?? l.ermittlung_rueck_weiter, icon: Icons.play_arrow_rounded, onPressed: widget.onFertig)),
                         ],
                       ),
                     ),

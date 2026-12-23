@@ -1,5 +1,6 @@
 // Spielt in der echten App einen ganzen Abend, so wie jemand, der sie zum ersten Mal öffnet: Name eintragen,
 // Schlosskeller wählen, „Sofort ermitteln“, Befragungen, Würfel, Karte, Anklage, Auflösung und zurück in die Detektei.
+// Danach ein Kapitel der langen Geschichte und eine Datei aus der Druckmappe.
 //
 // Eigener Einstieg statt `lib/main.dart`, nur zum Ausprobieren im Emulator, im Simulator oder am Rechner:
 //   flutter build apk --release --target-platform android-x64 -t tool/geraet/abend_spielen.dart
@@ -12,12 +13,21 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mordakte/ermittlung/bausteine.dart' show ZuKnopf;
+import 'package:mordakte/ermittlung/beweishand.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/ermittlung/kapitelende.dart';
+import 'package:mordakte/ermittlung/karte.dart';
+import 'package:mordakte/game/game_view.dart';
 import 'package:mordakte/handgriffe/befragen.dart';
+import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/main.dart' as app;
@@ -27,8 +37,13 @@ import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
 import 'package:mordakte/party/personenkachel.dart';
 import 'package:mordakte/stil/stil.dart';
 
+import '../../test/ermittlung/kapitel_test.dart' show spiele;
+
 const _akte = 'content/party/schlosskeller';
 const _port = 8777;
+
+/// Mit `--dart-define=KAPITEL=ravensmoor/02,siegel/01` ohne Abend gleich in diese Kapitel.
+const _nurKapitel = String.fromEnvironment('KAPITEL');
 
 Future<void> main() async {
   final spieler = _Spieler();
@@ -183,7 +198,14 @@ class _Spieler {
     });
     try {
       await _texteLaden();
-      await _abend();
+      if (_nurKapitel.isEmpty) {
+        await _abend();
+      } else {
+        await _bis(find.byType(MKnopf), 'Die App');
+        for (final k in _nurKapitel.split(',')) {
+          await _kapitel(k.split('/').first, k.split('/').last);
+        }
+      }
       _notiz('$bilder Bilder gezeichnet, bei $langsam dauerte der Aufbau länger als 16 ms');
       _bilder.add(_fehler == 0 ? 'ENDE gut' : 'ENDE fehler');
     } catch (e, st) {
@@ -305,7 +327,172 @@ class _Spieler {
     }
     await _warten(2500);
     await _bild('detektei-danach');
+    await _kapitel('ravensmoor', '01');
     await _datei();
+  }
+
+  // ---- Ein Kapitel der langen Geschichte -----------------------------------------------------
+
+  Future<void> _bis(Finder finder, String was, [int sekunden = 60]) async {
+    for (var i = 0; i < sekunden * 4 && finder.evaluate().isEmpty; i++) {
+      await _warten(250);
+    }
+    if (finder.evaluate().isEmpty) throw StateError('$was erscheint nicht');
+    await _warten(900);
+  }
+
+  Finder _schluessel(String anfang) => find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith(anfang), description: 'Schlüssel $anfang…');
+
+  /// Zurück aus einem Rätsel.
+  Finder _zurueck() {
+    final szene = find.byType(HandgriffSzene), da = szene.evaluate().firstOrNull;
+    return da == null ? szene : find.descendant(of: szene, matching: find.byTooltip(MaterialLocalizations.of(da).backButtonTooltip));
+  }
+
+  /// Liest weiter, entscheidet und schließt Fenster, bis nur noch die Spielwelt da ist.
+  Future<void> _liesAus({bool schliessen = true}) async {
+    for (var i = 0; i < 80; i++) {
+      final szene = find.byKey(const ValueKey('szene-tippen')), wahl = _schluessel('entscheidung-');
+      if (szene.evaluate().isNotEmpty) {
+        // Der Rand links ist frei, in der Mitte stehen manchmal Karten zum Antippen.
+        await _hand.tapAt(_hand.getTopLeft(szene.last) + const Offset(12, 200));
+        await _warten(450);
+      } else if (wahl.evaluate().isNotEmpty) {
+        if (_fotografiert.add('kapitel-wahl')) await _bild('kapitel-wahl');
+        await _tippen(wahl, 'entscheidung');
+      } else if (schliessen && find.byType(ZuKnopf).evaluate().isNotEmpty) {
+        await _tippen(find.byType(ZuKnopf), 'schließen');
+      } else if (schliessen && _zurueck().evaluate().isNotEmpty) {
+        await _tippen(_zurueck(), 'zurück');
+      } else {
+        await _warten(500);
+        if (szene.evaluate().isEmpty && wahl.evaluate().isEmpty) return;
+      }
+    }
+    throw StateError('Die Szene hört nicht auf');
+  }
+
+  /// Sieht sich um, fragt, rätselt und verhört wie ein Mensch. Was dann noch fehlt, löst der Spieler im Kopf.
+  Future<void> _kapitel(String akte, String nr) async {
+    _notiz('Kapitel $akte/$nr');
+    GoRouter.of(find.byType(MKnopf).evaluate().first).go('/ermittlung/$akte/$nr');
+    await _bis(find.byKey(const ValueKey('szene-tippen')), 'Der Vorspann');
+    await _bild('kapitel-anfang');
+    await _liesAus();
+    await _bis(find.byType(GameView), 'Die Spielwelt');
+    await _warten(3000);
+    await _bild('kapitel-karte');
+    final karte = _hand.widget<GameView>(find.byType(GameView)).session as ErmittlungsKarte;
+    final stand = karte.stand, k = stand.kapitel;
+
+    for (final s in stand.stellen.take(4).toList()) {
+      _notiz('Stelle ${s.id}');
+      karte.versetze(s.platz);
+      karte.onZiel(stelle: s);
+      await _warten(1500);
+      await _liesAus(schliessen: false);
+      if (_fotografiert.add('kapitel-stelle')) await _bild('kapitel-stelle');
+      if (_schluessel('griff-').evaluate().isNotEmpty) await _tippen(_schluessel('griff-'), 'griff');
+      await _liesAus();
+    }
+    for (final p in stand.personen.keys.take(3).toList()) {
+      _notiz('Person $p');
+      karte.versetze(stand.personen[p]!);
+      karte.onZiel(person: p);
+      await _warten(1500);
+      await _liesAus(schliessen: false);
+      if (_fotografiert.add('kapitel-gespraech')) await _bild('kapitel-gespraech');
+      for (var i = 0; i < 2 && _schluessel('frage-').evaluate().isNotEmpty; i++) {
+        await _tippen(_schluessel('frage-'), 'frage');
+        await _liesAus(schliessen: false);
+      }
+      await _liesAus();
+    }
+    // Von jeder Art Rätsel eins aufschlagen.
+    final arten = <RaetselArt>{RaetselArt.schleichen};
+    for (final s in k.stellen) {
+      for (final h in s.handgriffe) {
+        final r = k.raetselVon[h.raetsel];
+        final dafuer = [...s.wenn, ...h.wenn, ?h.braucht];
+        // Was erst nach einem Verhör oder Ereignis offen steht, würde es überspringen.
+        final spaeter = dafuer.any((w) => !stand.weiss(w) && const ['verhoer:', 'ereignis:', 'wahl:'].any(w.startsWith));
+        if (r == null || stand.raetselGeloest(r.id) || spaeter || !arten.add(r.art)) continue;
+        dafuer.where((w) => !w.startsWith('!')).forEach(stand.merke);
+        await _liesAus();
+        karte.versetze(s.platz);
+        karte.onZiel(stelle: s);
+        await _warten(1500);
+        await _liesAus(schliessen: false);
+        if (!await _tippen(find.byKey(ValueKey('griff-${h.id}')), 'griff ${h.id}')) continue;
+        await _warten(1500);
+        await _bild('kapitel-raetsel-${r.art.name}');
+        await _liesAus();
+      }
+    }
+    if (k.verhoere.firstOrNull case final v?) await _verhoer(karte, v);
+    spiele(stand);
+    await _warten(1000);
+    // Am Ende ist manchmal niemand mehr da, dann genügt eine Stelle.
+    final wer = stand.personen.keys.firstOrNull;
+    karte.onZiel(person: wer, stelle: wer == null ? stand.stellen.first : null);
+    await _warten(1500);
+    await _liesAus();
+    await _bis(find.byType(EndeFenster), 'Das Ende des Kapitels');
+    await _warten(4000);
+    await _bild('kapitel-ende');
+    GoRouter.of(find.byType(EndeFenster).evaluate().first).go('/');
+    await _bis(find.byType(MKnopf), 'Die Detektei');
+    await _warten(2500);
+  }
+
+  /// Zieht in jeder Runde den passenden Beweis auf den falschen Satz.
+  Future<void> _verhoer(ErmittlungsKarte karte, Verhoer v) async {
+    final stand = karte.stand;
+    [...v.wenn.where((w) => !w.startsWith('!')), for (final r in v.runden) for (final b in r.behauptungen) ...b.bricht].forEach(stand.merke);
+    // Was dadurch geschieht, soll vorbei sein, bevor das Verhör beginnt.
+    for (var i = 0; i < 6 && stand.anstehend != null; i++) {
+      karte.versetze(stand.personen[v.person]!);
+      karte.onZiel(person: v.person);
+      await _warten(1500);
+      await _liesAus();
+    }
+    await _liesAus();
+    karte.versetze(stand.personen[v.person]!);
+    karte.onZiel(person: v.person);
+    await _warten(1500);
+    await _liesAus(schliessen: false);
+    if (!await _tippen(find.byIcon(Icons.gavel_rounded), 'zur Rede stellen')) throw StateError('Kein Verhör mit ${v.person}');
+    for (final (nr, r) in v.runden.indexed) {
+      await _liesAus(schliessen: false);
+      final satz = r.behauptungen.indexWhere((b) => b.bricht.isNotEmpty), beweis = r.behauptungen[satz].bricht.firstWhere(stand.weiss);
+      final hand = find.descendant(of: find.byType(Beweishand), matching: find.byType(Scrollable));
+      // Auf langsamen Geräten kommt die Szene davor erst, wenn das Lesen schon vorbei schien.
+      for (var i = 0; i < 40 && hand.evaluate().isEmpty; i++) {
+        await _liesAus(schliessen: false);
+      }
+      await _bis(hand, 'Die Hand im Verhör');
+      final blatt = _hand.state<ScrollableState>(hand.first).position;
+      final ziel = find.byKey(ValueKey('karte-$beweis'));
+      for (blatt.jumpTo(0); ziel.evaluate().isEmpty && blatt.pixels < blatt.maxScrollExtent; blatt.jumpTo(math.min(blatt.pixels + 100, blatt.maxScrollExtent))) {
+        await _warten(60);
+      }
+      await Scrollable.ensureVisible(ziel.evaluate().first, alignment: 0.5);
+      await _warten(200);
+      final von = _hand.getTopLeft(ziel) + const Offset(40, 24), nach = _hand.getCenter(find.byKey(ValueKey('satz-$satz')));
+      final finger = await _hand.startGesture(von);
+      for (var i = 1; i <= 16; i++) {
+        final t = i / 16;
+        await finger.moveTo(Offset(von.dx + (nach.dx - von.dx) * t * t, von.dy + (nach.dy - von.dy) * t));
+        await _warten(24);
+      }
+      await _warten(300);
+      if (nr == 0) await _bild('kapitel-verhoer');
+      await finger.up();
+      await _warten(1200);
+      _notiz('Verhör, Runde ${nr + 1}: ${stand.verhoerStand(v)}');
+    }
+    if (!stand.weiss('verhoer:${v.id}')) throw StateError('Das Verhör ist nicht zu Ende');
+    await _liesAus();
   }
 
   /// Eine Datei bauen und dem System übergeben: Speichern-Dialog auf Android, Teilen-Fenster auf iOS.
