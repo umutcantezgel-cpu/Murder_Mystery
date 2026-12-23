@@ -47,6 +47,7 @@
   "nachtexpress_04",
   "nachtexpress_05",
   "nachtexpress_06",
+  "nachtexpress_07",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -574,6 +575,17 @@
     "en": "Everyone sits where they were yesterday. Really, this time. And Brandt has to question a witness who slept very badly: Brandt."
    },
    "minuten": 40
+  },
+  "nachtexpress_07": {
+   "titel": {
+    "de": "Zugabe",
+    "en": "Encore"
+   },
+   "untertitel": {
+    "de": "Um halb sechs steht der halbe Zug Schlange, um etwas zu gestehen. Leider war es keiner von ihnen. Und auf dem Klavier fehlt ein Ton.",
+    "en": "At half past five half the train is queuing up to confess. Unfortunately, none of them did it. And there is a note missing on the piano."
+   },
+   "minuten": 60
   },
   "abendfrieden_01": {
    "titel": {
@@ -1246,6 +1258,13 @@
   "ne_im_takt": "nachtexpress_06",
   "ne_hergang": "nachtexpress_06",
   "ne_ruby_tuer": "nachtexpress_06",
+  "ne_handschuh": "nachtexpress_07",
+  "ne_leuchter_wachs": "nachtexpress_07",
+  "ne_buendel": "nachtexpress_07",
+  "ne_gestaendnis": "nachtexpress_07",
+  "blatt_nachtexpress_halb": "nachtexpress_07",
+  "ne_zacken": "nachtexpress_07",
+  "ne_halbe_zeile": "nachtexpress_07",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
