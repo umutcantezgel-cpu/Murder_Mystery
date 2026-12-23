@@ -36,6 +36,8 @@ class DingPainter {
   bool paint(IsoPen pen, PropDef p, Color? farbe, {bool rueck = false}) {
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.gestalt.hashCode) & 0x7fffffff);
     switch (p.gestalt) {
+      case 'bahnlaterne':
+        _bahnlaterne(pen);
       case 'telefonzelle':
         _telefonzelle(pen, farbe ?? const Color(0xFF2FB7C9));
       case 'jukebox':
@@ -831,6 +833,27 @@ class DingPainter {
   }
 
   /// Ziehbrunnen im Burghof: Steinring, Winde, Dach, daran die Laterne.
+  /// Niedrige Laterne aus Gusseisen für die offene Plattform; das Licht sitzt
+  /// so hoch wie bei der Stehlampe.
+  void _bahnlaterne(IsoPen pen) {
+    const eisen = Color(0xFF2A2F39);
+    pen.oval(0.5, 0.5, 0, 0.17, pen.fill(withAlpha(_black, 0.35)));
+    pen.cylinder(0.5, 0.5, 0.12, 0, 0.06, eisen);
+    pen.cylinder(0.5, 0.5, 0.08, 0.06, 0.16, eisen, rTop: 0.04);
+    pen.cylinder(0.5, 0.5, 0.032, 0.16, 0.98, eisen);
+    for (final z in const [0.2, 0.56, 0.94]) {
+      pen.sphere(0.5, 0.5, z, 0.05, z == 0.56 ? _brass : eisen, squash: 0.7);
+    }
+    pen.box(0.4, 0.4, 0.6, 0.6, 0.98, 1.03, eisen);
+    pen.box(0.38, 0.38, 0.62, 0.62, 1.03, 1.29, mix(pal.light, const Color(0xFFFFE9BE), 0.5), edge: eisen);
+    for (final (u, v) in const [(0.38, 0.62), (0.62, 0.62), (0.62, 0.38), (0.5, 0.62), (0.62, 0.5)]) {
+      pen.c.drawLine(pen.p(u, v, 1.03), pen.p(u, v, 1.29), pen.stroke(eisen, u == 0.5 || v == 0.5 ? 0.8 : 1.3));
+    }
+    pen.cylinder(0.5, 0.5, 0.18, 1.29, 1.33, eisen);
+    pen.cylinder(0.5, 0.5, 0.15, 1.33, 1.42, eisen, rTop: 0.03);
+    pen.sphere(0.5, 0.5, 1.45, 0.028, _brass);
+  }
+
   void _ziehbrunnen(IsoPen pen, {bool laterne = true}) {
     const stein = Color(0xFF8A857C), holz = Color(0xFF6A4A2E);
     pen.oval(0.5, 0.5, 0, 0.5, pen.fill(withAlpha(_black, 0.3)));

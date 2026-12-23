@@ -2086,7 +2086,20 @@ class MordakteGame extends Game with KeyboardEvents {
       final sicht = _nebelSicht(p.feld.center.dx, p.feld.center.dy);
       if (sicht > 0.1) p.glanz(c, cull, t, regen: faellt, kraft: sicht * (nacht ? 1.0 : 0.6));
     }
+    // Regen und Schnee vor den Scheiben. Helle Striche nach dem Licht: So darf
+    // die Wand selbst stehen bleiben (Standbild).
+    for (final d in scene.wetterFenster) {
+      if (d.cut > 0.5 || !d.bounds.overlaps(cull) || _nebelSicht(d.x + 0.5, d.y + 1.5) < 0.5 && _nebelSicht(d.x + 1.5, d.y + 0.5) < 0.5) continue;
+      final scheibe = WallPainter.fensterFeld(d.wall!);
+      final verdeckt = _tracks.values.any((p) => p.x + p.y > d.depth && Rect.fromLTWH(Iso.sx(p.x, p.y) - 16, Iso.sy(p.x, p.y) - 58, 32, 56).overlaps(scheibe)) ||
+          (_hasPos && Rect.fromLTWH(Iso.sx(_px, _py) - 16, Iso.sy(_px, _py) - 58, 32, 56).overlaps(scheibe));
+      if (!verdeckt) scene.wallPainter.paintWindowWeather(c, d.wall!, scene.scenario.theme.weather, t, _flash);
+    }
     for (final f in _fensterLicht(scene, cull)) {
+      if (f.farbe case final farbe?) {
+        if (nacht) b.fensterHof(c, cull, f, farbe);
+        continue;
+      }
       b.fensterStaub(c, cull, f, t, nacht ? 0.55 : 0.4);
     }
     for (final a in _atmende) {
@@ -2750,13 +2763,10 @@ class MordakteGame extends Game with KeyboardEvents {
       sb.bewegt(d.feld);
     }
     _bodenFelder(scene, cv).forEach(sb.bewegt);
-    final wetter = scene.scenario.theme.weather;
-    final nass = wetter == 'rain' || wetter == 'neon' || wetter == 'snow' || _flash > 0.01;
     for (final d in scene.drawables) {
       if (!d.bounds.overlaps(sicht)) continue;
       final feld = PropPainter.bewegtesFeld(d.prop);
       if (feld != null) sb.bewegt(feld);
-      if (nass && d.cut < 0.5 && (d.wall?.hasWindowFace ?? false)) sb.bewegt(WallPainter.fensterFeld(d.wall!));
     }
     sb.abgleichen(
       stand: _standVon,
@@ -3098,10 +3108,6 @@ class MordakteGame extends Game with KeyboardEvents {
       final hoch = tuer.tall ? kDoorTop : 0.6;
       final hoehe = hoch + (0.55 - hoch) * d.cut.clamp(0.0, 1.0);
       scene.wallPainter.paintDoorLeaf(c, tuer, _tueren[Pt(d.x, d.y)]?.winkel ?? 0.32, hoehe);
-    }
-    final wall = d.wall;
-    if (!ruhig && wall != null && wall.hasWindowFace && d.cut < 0.5) {
-      scene.wallPainter.paintWindowWeather(c, wall, scene.scenario.theme.weather, _time, _flash);
     }
     if (faded) c.restore();
   }

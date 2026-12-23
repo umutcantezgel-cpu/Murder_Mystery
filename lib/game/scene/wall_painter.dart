@@ -7,28 +7,32 @@ import 'package:mordakte_core/mordakte_core.dart' show RoomDef;
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
+import 'zug.dart';
 
 const double kWallTall = 1.6;
 const double kWallLow = 0.25;
 const double kDoorTop = 1.22;
 
 /// Bauweise einer Wandseite, abgeleitet aus Akte und Raum ([wandStil]).
-enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas }
+enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas, waggon, balg, putz }
 
 /// Schmuck an einer Wandseite. Nur Darstellung, nie ein Hinweis.
-enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr, schild, geweih, leuchter, schlitz, kranz, relief }
+enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr, schild, geweih, leuchter, schlitz, kranz, relief, efeu }
 
 /// Bauweise der Wand zum Raum [r] unter der Kulisse [kulisse].
 WandStil wandStil(RoomDef? r, String kulisse) {
   if (r == null) {
     return switch (kulisse) {
       'keller' => WandStil.stein,
-      'gleis' => WandStil.metall,
+      'gleis' => WandStil.waggon,
       'wueste' => WandStil.zeltAussen,
+      'motel' => WandStil.putz,
       _ => WandStil.mauer,
     };
   }
-  if (r.outdoor) return kulisse == 'wueste' ? WandStil.zeltAussen : WandStil.mauer;
+  if (r.outdoor) {
+    return switch (kulisse) { 'wueste' => WandStil.zeltAussen, 'motel' => WandStil.putz, _ => WandStil.mauer };
+  }
   if (r.floor == 'metal') return WandStil.metall;
   if (_glashaus.hasMatch(r.id)) return WandStil.glas;
   if (kulisse == 'gleis') return WandStil.wagen;
@@ -67,6 +71,16 @@ class WallInfo {
   /// Schnee auf der Mauerkrone und Raureif an den Außenseiten.
   final bool schnee;
 
+  /// Stoßstelle zweier Eisenbahnwagen: Spalt mit Faltenbalg.
+  final bool fuge;
+
+  /// Geländer einer offenen Plattform statt einer Wand ([Zug.gelaender]).
+  final int gelaender;
+
+  /// Freistehende Mauer um einen Hof: Ihre niedrige Seite ist nicht
+  /// aufgeschnitten, sondern hat eine Abdeckung.
+  final bool hofmauer;
+
   const WallInfo({
     required this.x,
     required this.y,
@@ -83,6 +97,9 @@ class WallInfo {
     this.southDekor = WandDekor.keins,
     this.eastDekor = WandDekor.keins,
     this.schnee = false,
+    this.fuge = false,
+    this.gelaender = 0,
+    this.hofmauer = false,
   });
 
   WallInfo niedrig() => WallInfo(
@@ -98,6 +115,9 @@ class WallInfo {
         eastKante: eastKante,
         southStil: southStil,
         eastStil: eastStil,
+        fuge: fuge,
+        gelaender: gelaender,
+        hofmauer: hofmauer,
       );
 
   /// Versatz des Musters entlang der Wand (0 bis 3): Nachbarn passen aneinander.
@@ -107,14 +127,20 @@ class WallInfo {
   /// Gleicher Schlüssel, gleiches Bild (für den gemeinsamen Bildbogen).
   String get bildSchluessel => [
         tall ? 'h' : 'n',
+        if (gelaender != 0) 'g$gelaender',
+        if (fuge) 'j',
+        if (hofmauer && !tall) 'm',
         if (schnee) 'w${(x * 3 + y * 5) % 4}',
         if (window) 'f${southFloor ? 1 : 0}${eastFloor ? 1 : 0}',
         if (south) 's$southLauf${southStil.name}${southDekor.name}${southKante ? 'k' : ''}',
         if (east) 'o$eastLauf${eastStil.name}${eastDekor.name}${eastKante ? 'k' : ''}',
       ].join('|');
 
-  double get height => tall ? kWallTall : kWallLow;
+  double get height => gelaender != 0 ? kGelaenderHoch : (tall ? kWallTall : kWallLow);
   bool get hasWindowFace => window && tall && !hecke && (southFloor || eastFloor);
+
+  /// Fenster zum Innenraum: Auf der Scheibe sieht man das Wetter.
+  bool get fensterInnen => hasWindowFace && !{WandStil.mauer, WandStil.putz}.contains(southFloor ? southStil : eastStil);
 
   /// Grenze zwischen zwei Gartenflächen: eine geschnittene Hecke statt Mauer.
   bool get hecke => southStil == WandStil.hecke || eastStil == WandStil.hecke;
@@ -136,7 +162,10 @@ class DoorInfo {
   /// Schnee auf dem Sturz (Tür in einer verschneiten Hofmauer).
   final bool schnee;
 
-  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false});
+  /// Tür an der Stoßstelle zweier Eisenbahnwagen.
+  final bool fuge;
+
+  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false});
 }
 
 typedef _FaceAt = Offset Function(double u, double z);
@@ -144,7 +173,10 @@ typedef _FaceAt = Offset Function(double u, double z);
 class WallPainter {
   final ScenePalette pal;
 
-  WallPainter(this.pal);
+  WallPainter(this.pal, {this.wetter = 'none'});
+
+  final String wetter;
+  late final ZugMaler _zug = ZugMaler(pal, schnee: wetter == 'snow');
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -155,13 +187,14 @@ class WallPainter {
   void paintWall(Canvas c, WallInfo w) {
     final h = w.height;
     final x = w.x.toDouble(), y = w.y.toDouble();
+    if (w.gelaender != 0) return _zug.gelaender(c, w.x, w.y, w.gelaender);
     if (w.south) {
       _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
-          fenster: w.window && w.southFloor, hoch: w.tall);
+          fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge, hofmauer: w.hofmauer);
     }
     if (w.east) {
       _seite(c, Iso.toScreen(x + 1, y + 1), const Offset(Iso.halfW, -Iso.halfH), h, 0.24, w.eastStil, w.eastDekor, w.eastLauf,
-          fenster: w.window && w.eastFloor, hoch: w.tall);
+          fenster: w.window && w.eastFloor, hoch: w.tall, hofmauer: w.hofmauer);
     }
     _krone(c, w, x, y, h);
     if (w.schnee && w.tall) _schneehaube(c, w, x, y, h);
@@ -184,6 +217,8 @@ class WallPainter {
     final o = Iso.toScreen(x - e, y - e, h), r = Iso.toScreen(x + 1 + e, y - e, h);
     final u = Iso.toScreen(x + 1 + e, y + 1 + e, h), l = Iso.toScreen(x - e, y + 1 + e, h);
     c.drawPath(Path()..addPolygon([o, r, u, l], true), Paint()..color = w.tall ? pal.schnitt : shade(pal.schnitt, 0.05));
+    if (w.hofmauer && !w.tall) return _abdeckung(c, w, x, y, h);
+    if (w.fuge) ZugMaler.fugenkrone(c, x, y, h);
     final kante = Paint()
       ..color = withAlpha(pal.schnittKante, w.tall ? 0.95 : 0.7)
       ..strokeWidth = w.tall ? 1.5 : 1.1;
@@ -202,6 +237,29 @@ class WallPainter {
       final g = [Iso.toScreen(x + 0.2, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.42, h), Iso.toScreen(x + 0.8, y + 0.58, h), Iso.toScreen(x + 0.2, y + 0.58, h)];
       c.drawPath(Path()..addPolygon(g, true), Paint()..color = withAlpha(mix(pal.glass, _white, 0.3), 0.8));
     }
+  }
+
+  /// Abdeckplatten auf der niedrigen Mauer um einen Hof, im Winter verschneit.
+  void _abdeckung(Canvas c, WallInfo w, double x, double y, double h) {
+    final putz = {w.southStil, w.eastStil}.contains(WandStil.putz);
+    final stein = putz ? mix(const Color(0xFFE9E2E6), pal.wand, 0.12) : _kuehl(mix(pal.wand, const Color(0xFF8D8378), 0.55));
+    const e = 0.006;
+    Offset p(double u, double v) => Iso.toScreen(x + u, y + v, h);
+    void feld(double u0, double v0, double u1, double v1, Color f) => c.drawPath(Path()..addPolygon([p(u0, v0), p(u1, v0), p(u1, v1), p(u0, v1)], true), Paint()..color = f);
+    feld(-e, -e, 1 + e, 1 + e, shade(stein, 0.04));
+    final fuge = Paint()
+      ..color = withAlpha(shade(stein, -0.5), 0.6)
+      ..strokeWidth = 0.9;
+    if (w.south) c.drawLine(p(0, 0), p(0, 1), fuge);
+    if (w.east && !w.south) c.drawLine(p(0, 1), p(1, 1), fuge);
+    if (wetter == 'snow') {
+      feld(w.south ? -e : 0.14, w.south ? 0.14 : -e, w.south ? 1 + e : 0.9, w.south ? 0.9 : 1 + e, const Color(0xFFDDE6F2));
+    }
+    final licht = Paint()
+      ..color = withAlpha(shade(stein, 0.45), 0.9)
+      ..strokeWidth = 1.2;
+    if (w.south) c.drawLine(p(-e, 1), p(1 + e, 1), licht);
+    if (w.east) c.drawLine(p(1, 1 + e), p(1, -e), licht);
   }
 
   /// Schnee auf der Mauerkrone: eine weiche Decke, die über die Kante zum Hof
@@ -268,13 +326,24 @@ class WallPainter {
   }
 
   void _seite(Canvas c, Offset fuss, Offset laengs, double h, double dunkel, WandStil stil, WandDekor dekor, int lauf,
-      {required bool fenster, required bool hoch, double ab = 0}) {
+      {required bool fenster, required bool hoch, double ab = 0, bool fuge = false, bool hofmauer = false}) {
     Color d(Color col) => shade(col, -dunkel);
     _ebene(c, fuss, laengs, () {
       c.save();
       c.clipRect(Rect.fromLTRB(-_ueber, ab, 1 + _ueber, h));
       if (stil == WandStil.hecke) {
         _hecke(c, d, lauf, h, ab);
+        c.restore();
+        return;
+      }
+      if (stil == WandStil.waggon || (stil == WandStil.balg && !hoch)) {
+        stil == WandStil.balg ? ZugMaler.balg(c, h, d) : ZugMaler.aussenhaut(c, h, d, fuge: fuge, lauf: lauf, schnitt: hoch ? pal.schnitt : null);
+        c.restore();
+        return;
+      }
+      if (!hoch && hofmauer) {
+        final f = stil == WandStil.putz ? mix(const Color(0xFFE3A6B4), pal.wand, 0.22) : mix(pal.wand, const Color(0xFF7D6A5C), 0.3);
+        _flaeche(c, 0, h, d(f), d(shade(f, -0.35)));
         c.restore();
         return;
       }
@@ -299,18 +368,29 @@ class WallPainter {
           _neon(c, d, lauf);
         case WandStil.mauer:
           _mauer(c, d, lauf);
+        case WandStil.putz:
+          _putz(c, d, lauf);
         case WandStil.zelt || WandStil.zeltAussen:
           _zelt(c, d, lauf);
         case WandStil.glas:
           _glas(c, d, lauf);
-        case WandStil.hecke:
+        case WandStil.balg:
+          ZugMaler.balg(c, h, d);
+        case WandStil.hecke || WandStil.waggon:
           break;
       }
       // Umgebungsschatten am Boden und unter der Decke.
       _flaeche(c, 0, 0.3, withAlpha(_black, 0), withAlpha(_black, 0.38));
       _flaeche(c, 1.28, h, withAlpha(_black, stil == WandStil.mauer ? 0.12 : 0.26), withAlpha(_black, 0));
       if (fenster && stil != WandStil.glas) {
-        _fenster(c, d, draussen: stil == WandStil.mauer || stil == WandStil.zeltAussen, vorhang: stil == WandStil.tapete || stil == WandStil.wagen || stil == WandStil.neon);
+        switch (stil) {
+          case WandStil.wagen:
+            _wagenfenster(c, d, lauf);
+          case WandStil.putz:
+            _motelfenster(c, d);
+          default:
+            _fenster(c, d, draussen: stil == WandStil.mauer || stil == WandStil.zeltAussen, vorhang: stil == WandStil.tapete || stil == WandStil.neon);
+        }
       } else {
         _dekor(c, d, dekor, lauf);
       }
@@ -572,6 +652,111 @@ class WallPainter {
 
   static const _laub = Color(0xFF35562F);
 
+  /// Motel an der Landstraße: heller Rauputz über einem Sockel in Türkis,
+  /// oben ein weißes Gesims mit einer Leuchtröhre.
+  void _putz(Canvas c, Color Function(Color) d, int lauf) {
+    final putz = d(mix(const Color(0xFFE3A6B4), pal.wand, 0.22));
+    final sockel = d(mix(const Color(0xFF2FA3A6), pal.wand, 0.15));
+    final gesims = d(const Color(0xFFE9E2E6));
+    _flaeche(c, 0.3, 1.42, shade(putz, 0.08), shade(putz, -0.1));
+    // Rauputz: kurze, helle und dunkle Striche.
+    for (var i = 0; i < 26; i++) {
+      final u = _streu(i, lauf * 7 + 1), z = 0.38 + 0.98 * _streu(i + 40, lauf * 5 + 2);
+      c.drawRect(_r(u, math.min(1, u + 0.05), z, z + 0.012), Paint()..color = withAlpha(i.isEven ? shade(putz, 0.35) : shade(putz, -0.35), 0.35));
+    }
+    _flaeche(c, 0, 0.32, shade(sockel, 0.06), shade(sockel, -0.25));
+    if (lauf.isEven) c.drawRect(_r(0, 0.014, 0, 0.32), Paint()..color = withAlpha(_black, 0.25));
+    _leiste(c, 0.3, 0.335, gesims);
+    _leiste(c, 1.44, kWallTall, shade(gesims, -0.06));
+    // Leuchtröhre mit Hof auf dem Putz.
+    final neon = pal.accent;
+    _flaeche(c, 1.16, 1.4, withAlpha(neon, 0.5), withAlpha(neon, 0));
+    _band(c, 1.385, 1.43, withAlpha(_black, 0.4));
+    _band(c, 1.392, 1.422, shade(neon, 0.25));
+    _band(c, 1.402, 1.412, mix(neon, _white, 0.8));
+  }
+
+  /// Breites Motelfenster mit Aluminiumrahmen, dahinter Lampenlicht und eine
+  /// halb geöffnete Jalousie.
+  void _motelfenster(Canvas c, Color Function(Color) d) {
+    const u0 = 0.06, u1 = 0.94, z0 = 0.52, z1 = 1.22;
+    final alu = d(const Color(0xFFD8DEE2));
+    c.drawRect(_r(u0 - 0.04, u1 + 0.05, z0 - 0.07, z1 + 0.03), Paint()..color = withAlpha(_black, 0.3));
+    _feld(c, _r(u0 - 0.035, u1 + 0.035, z0 - 0.035, z1 + 0.035), alu, tiefe: 0.016);
+    c.drawRect(
+      _r(u0, u1, z0, z1),
+      Paint()..shader = Gradient.linear(const Offset(0, z1), const Offset(0, z0), [d(mix(pal.light, const Color(0xFFFFE3B0), 0.6)), d(const Color(0xFFE08A5A))]),
+    );
+    final lamelle = Paint()..color = withAlpha(d(const Color(0xFF6B4A52)), 0.75);
+    for (var z = 0.86; z < z1; z += 0.052) {
+      c.drawRect(_r(u0, u1, z, z + 0.017), lamelle);
+    }
+    c.drawRect(_r(u0, u1, 0.84, 0.866), Paint()..color = alu);
+    for (final u in const [0.2, 0.8]) {
+      c.drawRect(_r(u, u + 0.012, 0.86, z1), lamelle);
+    }
+    // Vorhangschals links und rechts, in der Mitte ein Steg.
+    for (final (a, b) in const [(u0, u0 + 0.1), (u1 - 0.1, u1)]) {
+      c.drawRect(_r(a, b, z0, z1), Paint()..color = withAlpha(d(pal.fabric), 0.75));
+    }
+    c.drawRect(_r(0.485, 0.515, z0, z1), Paint()..color = alu);
+    _leiste(c, z0 - 0.08, z0 - 0.035, shade(alu, -0.05));
+  }
+
+  /// Wagenfenster: eine große Scheibe mit runden Ecken im Messingrahmen,
+  /// draußen verschneite Tannen, davor geraffte Vorhänge.
+  void _wagenfenster(Canvas c, Color Function(Color) d, int lauf) {
+    const u0 = 0.1, u1 = 0.9, z0 = 0.72, z1 = 1.3;
+    final messing = d(const Color(0xFFD9B45A));
+    final lack = d(mix(const Color(0xFF7A4526), pal.wood, 0.35));
+    RRect form(double w) => RRect.fromRectAndRadius(_r(u0 - w, u1 + w, z0 - w, z1 + w), Radius.circular(0.07 + w));
+    c.drawRRect(form(0.075), Paint()..color = withAlpha(_black, 0.3));
+    c.drawRRect(form(0.06), Paint()..color = shade(lack, 0.08));
+    c.drawRRect(form(0.024), Paint()..color = messing);
+    c.drawRRect(form(0.01), Paint()..color = shade(messing, -0.45));
+    c.save();
+    c.clipRRect(form(0));
+    c.drawRect(_r(u0, u1, z0, z1), Paint()..shader = Gradient.linear(const Offset(0, z1), const Offset(0, z0), const [Color(0xFF223A66), Color(0xFF6D8CBD)]));
+    // Berghang und Tannen als Schattenrisse.
+    c.drawPath(
+      Path()
+        ..moveTo(0, 0.9)
+        ..quadraticBezierTo(0.3 + lauf * 0.1, 1.08, 0.62, 0.95)
+        ..quadraticBezierTo(0.85, 0.88, 1, 0.97)
+        ..lineTo(1, 0.6)
+        ..lineTo(0, 0.6)
+        ..close(),
+      Paint()..color = const Color(0xFF9DB3D3),
+    );
+    for (var i = 0; i < 4; i++) {
+      final u = 0.14 + i * 0.22 + 0.1 * _streu(i, lauf + 3), h = 0.2 + 0.16 * _streu(i + 5, lauf + 3);
+      const fuss = z0 - 0.02;
+      for (var k = 0; k < 3; k++) {
+        final z = fuss + h * k * 0.27, b = 0.075 * (1 - k * 0.24);
+        c.drawPath(Path()..addPolygon([Offset(u - b, z), Offset(u + b, z), Offset(u, z + h * 0.48)], true), Paint()..color = const Color(0xFF1B2B45));
+        c.drawPath(Path()..addPolygon([Offset(u - b * 0.5, z + h * 0.2), Offset(u + b * 0.25, z + h * 0.26), Offset(u, z + h * 0.48)], true), Paint()..color = const Color(0xFFC9D8EC));
+      }
+    }
+    c.drawRect(_r(u0, u1, z0 - 0.02, z0 + 0.05), Paint()..color = const Color(0xFFDCE6F4));
+    final spiegel = Paint()..color = withAlpha(_white, 0.12);
+    c.drawPath(Path()..addPolygon(const [Offset(0.2, z1), Offset(0.36, z1), Offset(0.14, 0.8), Offset(0.1, 0.8), Offset(0.1, 1.0)], true), spiegel);
+    c.restore();
+    // Geraffte Vorhänge.
+    final stoff = d(mix(pal.fabric, const Color(0xFF8C2A30), 0.5));
+    for (final links in [true, false]) {
+      final a = links ? 0.05 : 0.95, s = links ? 1.0 : -1.0;
+      final schal = Path()
+        ..moveTo(a, 1.35)
+        ..lineTo(a + s * 0.25, 1.35)
+        ..quadraticBezierTo(a + s * 0.23, 1.08, a + s * 0.08, 0.98)
+        ..quadraticBezierTo(a + s * 0.14, 0.86, a + s * 0.12, 0.7)
+        ..lineTo(a, 0.7)
+        ..close();
+      c.drawPath(schal, Paint()..shader = Gradient.linear(Offset(a, 0), Offset(a + s * 0.25, 0), [shade(stoff, 0.14), shade(stoff, -0.14), shade(stoff, 0.2)], const [0, 0.5, 1]));
+      c.drawRect(Rect.fromLTRB(math.min(a, a + s * 0.1), 0.965, math.max(a, a + s * 0.1), 0.995), Paint()..color = messing);
+    }
+  }
+
   void _blatt(Canvas c, Offset o, double w, double g, Color f) {
     c.save();
     c.translate(o.dx, o.dy);
@@ -825,6 +1010,41 @@ class WallPainter {
         _tannenkranz(c, d);
       case WandDekor.relief:
         _relief(c, d, lauf);
+      case WandDekor.efeu:
+        _efeu(c, d, lauf);
+    }
+  }
+
+  /// Efeu klettert an der Hauswand hoch: Ranken, darüber dichtes Laub.
+  void _efeu(Canvas c, Color Function(Color) d, int lauf) {
+    final gruen = d(mix(_laub, pal.fog, 0.1));
+    final ranke = Paint()
+      ..color = d(const Color(0xFF3D3022))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.018;
+    final n = lauf * 11;
+    for (var i = 0; i < 4; i++) {
+      final fuss = 0.36 + i * 0.09, ziel = 0.16 + i * 0.22 + 0.06 * _streu(i, n), hoch = 0.75 + 0.6 * _streu(i + 3, n);
+      c.drawPath(
+        Path()
+          ..moveTo(fuss, 0)
+          ..quadraticBezierTo(fuss + 0.04, hoch * 0.5, ziel, hoch),
+        ranke,
+      );
+    }
+    for (var lage = 0; lage < 3; lage++) {
+      for (var i = 0; i < 46; i++) {
+        final a = _streu(i + lage * 50, n + 5), b = _streu(i + lage * 50, n + 9);
+        // Unten schmal, nach oben breiter, der Rand franst aus.
+        final z = 0.04 + 1.36 * b * b * 0.55 + 1.36 * b * 0.45;
+        final breit = 0.22 + 0.24 * math.sin(math.min(1, z / 1.1) * math.pi * 0.62);
+        final u = 0.5 + (a - 0.5) * 2 * breit;
+        final f = shade(gruen, [-0.42, -0.12, 0.16][lage] + 0.12 * (_streu(i, n + lage) - 0.5));
+        final g = 0.09 + 0.04 * _streu(i + 7, n);
+        final o = Offset(u.clamp(0.05, 0.95), z);
+        _blatt(c, o, a * 6, g, f);
+        _blatt(c, o.translate(0.018, 0.012), a * 6 + 1.9, g * 0.8, shade(f, 0.06));
+      }
     }
   }
 
@@ -1267,7 +1487,7 @@ class WallPainter {
 
   /// Animierter Fenster-Effekt (Regen/Schnee/Blitz), pro Frame.
   void paintWindowWeather(Canvas c, WallInfo w, String weather, double t, double flash) {
-    if (!w.hasWindowFace) return;
+    if (!w.fensterInnen) return;
     final x = w.x.toDouble(), y = w.y.toDouble();
     final faces = <_FaceAt>[
       if (w.south && w.southFloor) (u, z) => Iso.toScreen(x + u, y + 1, z),
@@ -1281,7 +1501,7 @@ class WallPainter {
       }
       if (weather == 'rain' || weather == 'neon') {
         final p = Paint()
-          ..color = withAlpha(const Color(0xFFB8C8DC), 0.55)
+          ..color = withAlpha(const Color(0xFFB8C8DC), 0.34)
           ..strokeWidth = 0.9;
         for (var i = 0; i < 4; i++) {
           final u = 0.25 + ((seed * (i + 3)) % 50) / 100;
@@ -1290,7 +1510,7 @@ class WallPainter {
           c.drawLine(at(u, z), at(u + 0.01, z - 0.09), p);
         }
       } else if (weather == 'snow') {
-        final p = Paint()..color = withAlpha(_white, 0.75);
+        final p = Paint()..color = withAlpha(_white, 0.5);
         for (var i = 0; i < 4; i++) {
           final ph = ((t * (0.18 + i * 0.05) + i * 0.29 + seed * 0.01) % 1.0);
           final u = 0.26 + ((seed * (i + 5)) % 48) / 100 + 0.04 * math.sin(t * 1.5 + i);
@@ -1340,7 +1560,7 @@ class WallPainter {
       final fx = d.x.toDouble(), fy = d.y.toDouble();
       _seite(c, Iso.toScreen(fx, fy + 1), const Offset(Iso.halfW, Iso.halfH), kWallTall, 0, d.stil, WandDekor.keins, d.x % 4, fenster: false, hoch: true, ab: kDoorTop);
       _seite(c, Iso.toScreen(fx + 1, fy + 1), const Offset(Iso.halfW, -Iso.halfH), kWallTall, 0.24, d.stil, WandDekor.keins, (3 - d.y % 4) % 4, fenster: false, hoch: true, ab: kDoorTop);
-      final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil);
+      final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil, fuge: d.fuge);
       _krone(c, sturz, fx, fy, kWallTall);
       if (d.schnee) _schneehaube(c, sturz, fx, fy, kWallTall);
       // In der Hecke ein weißes Gartentor, sonst Holzzarge.

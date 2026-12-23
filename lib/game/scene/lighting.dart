@@ -45,7 +45,11 @@ class FensterLicht {
   final double x, y;
   final bool sued;
 
-  const FensterLicht(this.x, this.y, {required this.sued});
+  /// Lampenlicht, das aus dem Haus nach draußen fällt; ohne Angabe scheint
+  /// Licht von draußen herein.
+  final Color? farbe;
+
+  const FensterLicht(this.x, this.y, {required this.sued, this.farbe});
 }
 
 /// Farbiges Licht: Eine Lichtkarte (eine saveLayer pro Frame) sammelt das
@@ -354,14 +358,17 @@ class LightingRenderer {
   /// Licht von draußen: schräge Bahnen mit dem Schatten des Fensterkreuzes.
   void _fensterBahnen(Canvas c, List<FensterLicht> fenster, Color farbe, double k) {
     for (final f in fenster) {
+      final licht = f.farbe ?? farbe;
+      // Lampenlicht aus dem Haus ist kräftiger als der Mond.
+      final staerke = f.farbe == null ? k : k * 1.7;
       // Alle Fenster einer Richtung werfen dasselbe Muster.
       final s = _gerastert(
-        (f.sued, farbe.toARGB32(), k),
+        (f.sued, licht.toARGB32(), staerke),
         _fensterZiel,
-        (b) => _fensterBahn(b, FensterLicht(0, 0, sued: f.sued), farbe, k),
+        (b) => _fensterBahn(b, FensterLicht(0, 0, sued: f.sued), licht, staerke),
       );
       if (s == null) {
-        _fensterBahn(c, f, farbe, k);
+        _fensterBahn(c, f, licht, staerke);
       } else {
         _legen(c, s, 1, Iso.toScreen(f.x, f.y));
       }
