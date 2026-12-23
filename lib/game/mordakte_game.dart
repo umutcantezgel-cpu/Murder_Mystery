@@ -1702,7 +1702,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final zMax = math.min(base * 1.8, 2.6);
     final ich = punkt(_px, _py);
     final nah = Iso.toScreen(_px, _py);
-    final ziele = [if (beobachtet == null) ...(sitzung as SzenenKamera).kameraZiele else for (final f in beobachtet) Offset(f.x, f.y)]
+    final ziele = [if (beobachtet == null) ...(sitzung as SzenenKamera).kameraZiele else for (final f in beobachtet) if (f is! Waechter || _nebelSicht(f.x, f.y) > 0.5) Offset(f.x, f.y)]
       ..sort((a, b) => (Iso.toScreen(a.dx, a.dy) - nah).distanceSquared.compareTo((Iso.toScreen(b.dx, b.dy) - nah).distanceSquared));
     var box = ich;
     for (final z in ziele) {
@@ -1910,7 +1910,8 @@ class MordakteGame extends Game with KeyboardEvents {
     final scene = _scene;
     if (scene == null || _ext?.kleineEffekte != true || !_hasPos) return;
     // Seifenblasen aus der Pfeife, wenn das Geburtstagskind kurz stillsteht.
-    _stillT = _moveAmt < 0.08 ? _stillT + dt : 0;
+    // Wer nachts durchs Haus schleicht, lässt die Pfeife stecken.
+    _stillT = _moveAmt < 0.08 && _schleichen is! Nachtwache ? _stillT + dt : 0;
     if (_stillT > 1.4 && _ext?.kamera == null) {
       _blasenT -= dt;
       if (_blasenT <= 0) {
@@ -2611,19 +2612,21 @@ class MordakteGame extends Game with KeyboardEvents {
   final Map<String, ({double geduckt, double liegt})> _haltungen = {};
 
   void _updateHaltungen(double dt) {
-    final r = _vorfuehrung;
-    if (r == null) return;
+    final r = _vorfuehrung, nacht = switch (_schleichen) { final Nachtwache n => n, _ => null };
+    if (r == null && nacht == null) return;
+    // Wer nachts auf seinem Posten schläft, sitzt in der Hocke.
+    final schlafend = {for (final w in nacht?.waechter ?? const <Waechter>[]) if (!w.wach) w.id};
     double zu(double ist, bool soll, double tempo) => soll ? math.min(1, ist + dt * tempo) : math.max(0, ist - dt * tempo);
     for (final n in _world?.npcs ?? const <NpcView>[]) {
-      final h = r.haltungVon(n.id), alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: 0.0);
+      final h = r?.haltungVon(n.id) ?? (schlafend.contains(n.id) ? Koerperhaltung.geduckt : Koerperhaltung.steht), alt = _haltungen[n.id] ?? (geduckt: 0.0, liegt: 0.0);
       _haltungen[n.id] = (geduckt: zu(alt.geduckt, h == Koerperhaltung.geduckt, 4), liegt: zu(alt.liegt, h == Koerperhaltung.liegt, 3.2));
     }
   }
 
   /// Zeichnet die Figur [id] bei [o] in ihrer Haltung.
-  void _inHaltung(Canvas c, String id, Offset o, void Function() malen) {
+  void _inHaltung(Canvas c, String id, Offset o, void Function(double hocke) malen) {
     final h = _haltungen[id];
-    h == null ? malen() : RegieZeichen.inHaltung(c, o, h.geduckt, h.liegt, malen);
+    h == null ? malen(0) : RegieZeichen.inHaltung(c, o, h.liegt, () => malen(h.geduckt));
   }
 
   /// Knall, Schlag und die Sternchen über Benommenen, über der Dunkelheit.
@@ -2946,7 +2949,7 @@ class MordakteGame extends Game with KeyboardEvents {
         canvas.restore();
       }
       canvas.saveLayer(Rect.fromCenter(center: o.translate(0, -24), width: 124, height: 104), Paint()..color = Color.fromRGBO(0, 0, 0, h > 0 ? 0.92 : 0.2));
-      _inHaltung(canvas, n.id, o, () => _fig.standing(canvas, o, look, facing: tr.facing, walk: tr.walk, moveAmt: tr.move, shadow: false));
+      _inHaltung(canvas, n.id, o, (hocke) => _fig.standing(canvas, o, look, facing: tr.facing, walk: tr.walk, moveAmt: tr.move, shadow: false, hocke: hocke));
       canvas.restore();
     }
   }
@@ -3559,8 +3562,8 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: tr.x + tr.y,
         rang: 2,
         feld: liegt > 0 ? feld.inflate(26) : feld,
-        malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, () => _fig.standing(c, o, look,
-            facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede))),
+        malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _inHaltung(c, n.id, o, (hocke) => _fig.standing(c, o, look,
+            hocke: hocke, facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz, rede: rede))),
       ));
     }
     // Detektive
@@ -3585,7 +3588,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: x + y,
         rang: 2,
         feld: ghost ? figur(o).inflate(8) : figur(o),
-        malen: () => Becken.waten(c, o, ghost ? 0 : scene.wassertiefe(x, y), _time, () => RegieZeichen.inHaltung(c, o, isMe ? _geduckt * 0.45 : 0, 0, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe))),
+        malen: () => Becken.waten(c, o, ghost ? 0 : scene.wassertiefe(x, y), _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe, hocke: isMe && !ghost ? _geduckt : 0)),
       ));
     }
     // Schatten
@@ -3757,6 +3760,7 @@ class MordakteGame extends Game with KeyboardEvents {
     required bool ghost,
     required bool hidden,
     required bool isMe,
+    double hocke = 0,
   }) {
     if (isMe && !ghost && !hidden && _foto == null) {
       // dezenter Ring unter dem eigenen Detektiv
@@ -3802,7 +3806,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (hidden) {
       final rect = Rect.fromLTRB(o.dx - 30, o.dy - 80, o.dx + 30, o.dy + 10);
       c.saveLayer(rect, Paint()..color = const Color.fromRGBO(0, 0, 0, 0.32));
-      _fig.standing(c, o, look, facing: facing, walk: walk, moveAmt: 0);
+      _fig.standing(c, o, look, facing: facing, walk: walk, moveAmt: 0, hocke: hocke);
       c.restore();
       return;
     }
@@ -3824,7 +3828,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _fig.standing(c, o, look, facing: blick, walk: walk, moveAmt: move,
       suchen: pose == SzenenPose.suchen, befragen: pose == SzenenPose.befragen,
       handlungsZeit: _fuehrung?.bewegungReduziert == true ? 0 : _time,
-      taetigkeit: jubel > 0 ? Taetigkeit.jubel : Taetigkeit.keine, taetigkeitsGrad: jubel, taetigkeitsZeit: _ausgangT,
+      taetigkeit: jubel > 0 ? Taetigkeit.jubel : Taetigkeit.keine, taetigkeitsGrad: jubel, taetigkeitsZeit: _ausgangT, hocke: hocke,
     );
   }
 

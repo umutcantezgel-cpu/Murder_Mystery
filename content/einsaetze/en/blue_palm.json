@@ -1,0 +1,1126 @@
+{
+ "haus": {
+  "titel": "The song in room 7",
+  "text": "A waitress wrote a song. A man in sunglasses walked off with it. Three warm nights, one cassette and a great deal of neon."
+ },
+ "einsaetze": [
+  {
+   "titel": "Side B",
+   "untertitel": "Find the cassette nobody is supposed to own",
+   "auftrag": [
+    "Rosa waits tables at the diner and sings when she thinks nobody is listening. Yesterday somebody was. The gentleman from room 7 “just borrowed” her cassette. Today he says there never was one.",
+    "He sits by the pool until three, making calls to nobody. Search his room. He handed in his key at reception, it is lying in its slot."
+   ],
+   "start": [
+    2.5,
+    18.5
+   ],
+   "ausgang": [
+    1.5,
+    18.5
+   ],
+   "zeit": 240,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_portier",
+     "name": "The night clerk",
+     "look": {
+      "coat": "#2f6f7a",
+      "skin": "#c98f68",
+      "hair": "#1d1a1a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Türkises Hawaiihemd mit Palmen, weiße Hose",
+      "feature": "Schnurrbart, Namensschild, Schlüsselbund"
+     },
+     "start": [
+      3.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        8.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        12.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        12.5,
+        14.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        17.5,
+        14.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        12.5,
+        14.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        3.5,
+        12.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_agent",
+     "name": "The man from room 7",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#e8c7a8",
+      "hair": "#c9a24a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Sandfarbener Anzug mit hochgeschobenen Ärmeln, rosa Hemd",
+      "feature": "Sonnenbrille, auch nachts"
+     },
+     "start": [
+      18.5,
+      10.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west"
+    },
+    {
+     "id": "w_wache",
+     "name": "The guard",
+     "look": {
+      "coat": "#2a3040",
+      "skin": "#e0b596",
+      "hair": "#5a4030",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Dunkelblaue Uniform einer Wachfirma, Schirmmütze",
+      "feature": "Kaugummi, Taschenlampe am Gürtel"
+     },
+     "start": [
+      22.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        22.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        7.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "room7_pool": {
+     "schluessel": "schluessel7",
+     "text": "Locked. A sign hangs from the handle: “Artist. Do not disturb.”"
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schluessel",
+     "titel": "Get the key to room 7",
+     "name": "The key slots",
+     "ort": "empfangstheke_2",
+     "art": "nehmen",
+     "gibt": "schluessel7",
+     "gibtName": "Key to room 7",
+     "was": "schluessel",
+     "farbe": "C79A3F",
+     "text": "Slot seven. Beside the key lies a message for him: “Your record company still has not heard of you.” The clerk has added a smiley."
+    },
+    {
+     "id": "tasche",
+     "titel": "Search room 7",
+     "name": "The bedside table",
+     "ort": "nachttisch_7",
+     "art": "handgriff",
+     "nach": [
+      "schluessel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The bedside drawer",
+       "auftrag": "Nothing but cassettes. Rosa’s has the cherry stem.",
+       "grund": "schreibtisch",
+       "funde": [
+        {
+         "id": "band",
+         "was": "tonkassette",
+         "x": 62,
+         "y": 62,
+         "name": "Rosa’s cassette",
+         "text": "A cherry stem taped to the label. His own name is written over it in fresh marker.",
+         "gross": 1.3,
+         "dreh": 14,
+         "farbe": "D8586A"
+        },
+        {
+         "id": "stift",
+         "was": "bleistift",
+         "x": 30,
+         "y": 70,
+         "name": "The marker",
+         "text": "The cap is still off. He was in a hurry.",
+         "gross": 1.1,
+         "dreh": 50,
+         "farbe": "222222"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "brille",
+         "x": 60,
+         "y": 60,
+         "lose": true,
+         "ueber": "band",
+         "gross": 1.5
+        },
+        {
+         "was": "tonkassette",
+         "x": 26,
+         "y": 30,
+         "dreh": -20,
+         "farbe": "6E7B8A",
+         "text": "“My greatest hits”. The tape is blank."
+        },
+        {
+         "was": "tonkassette",
+         "x": 82,
+         "y": 32,
+         "dreh": 30,
+         "farbe": "4E6A5A",
+         "text": "“Sound of the sea, for falling asleep”."
+        },
+        {
+         "was": "kamm",
+         "x": 46,
+         "y": 84
+        },
+        {
+         "was": "muenze",
+         "x": 84,
+         "y": 80
+        },
+        {
+         "was": "streichholzschachtel",
+         "x": 48,
+         "y": 26
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "6A4632"
+      }
+     ],
+     "was": "tonkassette",
+     "farbe": "D8586A",
+     "text": "You peel off the tape with his name. Underneath, in round writing: “Rosa, side B, do not listen!” Too late."
+    },
+    {
+     "id": "tausch",
+     "titel": "Leave him another cassette",
+     "name": "The cassette shelf in the lounge",
+     "ort": "kassettenregal",
+     "art": "nehmen",
+     "nach": [
+      "tasche"
+     ],
+     "was": "tonkassette",
+     "farbe": "E2B66A",
+     "text": "“Recorder for beginners, lessons one to nine.” You swap the boxes. Tomorrow he will play it to his record company. One should encourage people."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "table_11_13",
+     "was": "eisbecher",
+     "name": "A sundae with 14 paper umbrellas",
+     "text": "Someone ordered just for the umbrellas. Under the last one is a note: “You were right, 15 do not fit.”"
+    },
+    {
+     "id": "f2",
+     "ort": "luggage_13_5",
+     "was": "brille",
+     "name": "Another pair of sunglasses",
+     "text": "Price tag on the arm: 99 cents. At the bar he said it was from Paris."
+    },
+    {
+     "id": "f3",
+     "ort": "waescheschrank",
+     "was": "socken",
+     "name": "A box of single socks",
+     "text": "Labelled: “Waiting room”. Some have been waiting for eight years.",
+     "farbe": "E07A8A"
+    }
+   ],
+   "verstecke": {
+    "telefonzelle": "In the phone booth",
+    "sofa_1_12": "Behind the sofa",
+    "muellcontainer": "Behind the bin",
+    "kleiderschrank_7": "In the wardrobe"
+   },
+   "ende": {
+    "gut": "Rosa holds the cassette tight, as if it might run away. “Did you listen to it?” You say no. She looks at you. Then she laughs and sings you the first line so that you will stop lying.",
+    "gesehen": "At breakfast the man from room 7 talks of burglars who target artists. Rosa refills his coffee and hums. It is the first line of side B."
+   },
+   "id": "blue_palm_1",
+   "nr": 1
+  },
+  {
+   "titel": "Who wrote it?",
+   "untertitel": "Prove the song was there before the thief",
+   "auftrag": [
+    "Lessons one to nine made an impression. The man in the sunglasses has apologised and now claims he wrote the real song on his first night here, at the piano. He has a witness: himself.",
+    "Rosa says she sang it two summers ago, on Lucky’s answering machine, because she wanted a job. Find the old tape. And check when he actually arrived."
+   ],
+   "start": [
+    2.5,
+    18.5
+   ],
+   "ausgang": [
+    1.5,
+    18.5
+   ],
+   "zeit": 280,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_portier",
+     "name": "The night clerk",
+     "look": {
+      "coat": "#2f6f7a",
+      "skin": "#c98f68",
+      "hair": "#1d1a1a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Türkises Hawaiihemd mit Palmen, weiße Hose",
+      "feature": "Schnurrbart, Namensschild, Schlüsselbund"
+     },
+     "start": [
+      3.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        8.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        3.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        7.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_wache",
+     "name": "The guard",
+     "look": {
+      "coat": "#2a3040",
+      "skin": "#e0b596",
+      "hair": "#5a4030",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Dunkelblaue Uniform einer Wachfirma, Schirmmütze",
+      "feature": "Kaugummi, Taschenlampe am Gürtel"
+     },
+     "start": [
+      14.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        14.5,
+        17.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        13.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        19.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        27.5,
+        11.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        19.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        10.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        13.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_koch",
+     "name": "The cook",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#8a5a3c",
+      "hair": "#22201e",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kochjacke mit Ketchupfleck, karierte Hose",
+      "feature": "Kopftuch"
+     },
+     "start": [
+      26.5,
+      2.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "west",
+     "wenn": "gewarnt"
+    }
+   ],
+   "verschlossen": {
+    "office_lobby": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "bp2_buero",
+      "titel": "The office door",
+      "auftrag": "It says “security lock”. That is more of a wish.",
+      "stifte": 3,
+      "schwer": "mittel",
+      "schloss": "messing"
+     },
+     "text": "Locked. Inside, a little red light is blinking."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "buch",
+     "titel": "Look in the register",
+     "name": "The register",
+     "ort": "empfangstheke_1",
+     "art": "ansehen",
+     "was": "buch",
+     "farbe": "2F6F7A",
+     "text": "“Arrived: last Tuesday. Occupation: legend.” The clerk has written beside it: “Pays in cheques and compliments.” Last Tuesday, then. The song is two summers old."
+    },
+    {
+     "id": "band",
+     "titel": "Find the answering machine tape",
+     "name": "The desk with the answering machine",
+     "ort": "schreibtisch_2",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Lucky’s tapes",
+       "auftrag": "Two summers back. Which tape is it?",
+       "grund": "schreibtisch",
+       "funde": [
+        {
+         "id": "alt",
+         "was": "tonkassette",
+         "x": 36,
+         "y": 58,
+         "name": "“Applications, summer before last”",
+         "text": "Marked with a heart and a question mark. Lucky has a good ear.",
+         "gross": 1.3,
+         "dreh": -8,
+         "sicht": "lampe",
+         "farbe": "C9A24A"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "papiere",
+         "x": 38,
+         "y": 56,
+         "lose": true,
+         "ueber": "alt",
+         "gross": 1.5
+        },
+        {
+         "was": "tonkassette",
+         "x": 74,
+         "y": 34,
+         "dreh": 24,
+         "farbe": "6E7B8A",
+         "text": "“Complaints”. The tape is full."
+        },
+        {
+         "was": "tonkassette",
+         "x": 76,
+         "y": 72,
+         "dreh": -30,
+         "farbe": "A85A4A",
+         "text": "“Mum”. Seventeen messages."
+        },
+        {
+         "was": "muenze",
+         "x": 20,
+         "y": 24
+        },
+        {
+         "was": "fuellfeder",
+         "x": 54,
+         "y": 82,
+         "dreh": 70
+        },
+        {
+         "was": "zettel",
+         "x": 22,
+         "y": 80,
+         "dreh": -14
+        }
+       ],
+       "licht": "dunkel",
+       "grundfarbe": "5A3B2A"
+      }
+     ],
+     "gibt": "altesband",
+     "was": "tonkassette",
+     "farbe": "C9A24A",
+     "text": "You hold the headphone to your ear. A young voice says: “I can wait tables, and I can do this too.” Then she sings. After that you hear Lucky breathing. For a long time."
+    },
+    {
+     "id": "klavier",
+     "titel": "Compare the tune at the piano",
+     "name": "The piano in the lounge",
+     "ort": "klavier",
+     "art": "handgriff",
+     "nach": [
+      "band",
+      "buch"
+     ],
+     "szenen": [
+      {
+       "handgriff": "klavier",
+       "id": "bp2_lied",
+       "titel": "Rosa’s song",
+       "auftrag": "Softly. Play back what is on the tape.",
+       "melodie": [
+        "E5",
+        "G5",
+        "A5",
+        "G5:2",
+        "E5",
+        "D5",
+        "C5:2",
+        "A4",
+        "C5",
+        "D5:2"
+       ],
+       "teile": [
+        4,
+        7,
+        10
+       ],
+       "tempo": 92,
+       "schwer": "leicht"
+      }
+     ],
+     "was": "tonkassette",
+     "farbe": "C9A24A",
+     "text": "Note for note the same. And one key sticks, the high E. Anyone who had composed here would know. The man in the sunglasses told the clerk how wonderful the high E sounds.",
+     "wahl": {
+      "frage": "Who gets the old tape?",
+      "optionen": [
+       {
+        "id": "bp_rosa",
+        "text": "Rosa. It is her song.",
+        "folge": "You slip it into her apron on the hook. What she does with it is up to her."
+       },
+       {
+        "id": "bp_lucky",
+        "text": "Lucky. He should hear it once more.",
+        "folge": "You put it on his machine and wind it back to the part where he breathes. From then on he leaves his office door open at night."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "aktenschrank_buero",
+     "was": "zettel",
+     "name": "A list: “Songs I would write”",
+     "text": "By Lucky. Every title is about a swimming pool. One of them is good."
+    },
+    {
+     "id": "f2",
+     "ort": "cabinet_6_7",
+     "was": "schluesselbund",
+     "name": "The ring of lost keys",
+     "text": "Room 13 is among them. There is no room 13 here. The clerk has painted a question mark on the tag all the same."
+    },
+    {
+     "id": "f3",
+     "ort": "buegeltisch",
+     "was": "pailletten",
+     "name": "A dress shedding sequins",
+     "text": "Rosa sews it at night. A pin in the collar holds a note: “When you are done, you will dare.”"
+    }
+   ],
+   "verstecke": {
+    "telefonzelle": "In the phone booth",
+    "sofa_1_12": "Behind the sofa",
+    "muellcontainer": "Behind the bin",
+    "lounge_sessel": "Behind the armchair"
+   },
+   "ende": {
+    "gut": "At breakfast Rosa asks the man in the sunglasses to play her the song. “Gladly,” he says, “it lives on the high E.” He presses the key. No sound comes. All over the diner, one fork after another is put down.",
+    "gesehen": "The guard saw you at the piano and said nothing. She waited until the song was over. At breakfast the man in the sunglasses presses the high E and no sound comes. She is the first to laugh."
+   },
+   "id": "blue_palm_2",
+   "nr": 2
+  },
+  {
+   "titel": "Live on air",
+   "untertitel": "Get Rosa’s song on the radio before he does",
+   "auftrag": [
+    "At five in the morning the island station plays new songs, just one a day. The man from room 7 has already signed up his: “Side B”, by himself. The station’s car is in the parking lot, the driver is asleep in the motel.",
+    "Swap the tape in the car and the name on the list. The car key hangs in Lucky’s safe, because Lucky takes good care of things."
+   ],
+   "start": [
+    27.5,
+    19.5
+   ],
+   "ausgang": [
+    27.5,
+    17.5
+   ],
+   "zeit": 240,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_portier",
+     "name": "The night clerk",
+     "look": {
+      "coat": "#2f6f7a",
+      "skin": "#c98f68",
+      "hair": "#1d1a1a",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Türkises Hawaiihemd mit Palmen, weiße Hose",
+      "feature": "Schnurrbart, Namensschild, Schlüsselbund"
+     },
+     "start": [
+      3.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        2.5,
+        8.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        3.5,
+        17.5
+       ],
+       "pause": 2.5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        3.5,
+        11.5
+       ]
+      },
+      {
+       "ort": [
+        7.5,
+        10.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        10.5,
+        11.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        7.5,
+        10.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_wache",
+     "name": "The guard",
+     "look": {
+      "coat": "#2a3040",
+      "skin": "#e0b596",
+      "hair": "#5a4030",
+      "hat": "cap",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Dunkelblaue Uniform einer Wachfirma, Schirmmütze",
+      "feature": "Kaugummi, Taschenlampe am Gürtel"
+     },
+     "start": [
+      20.5,
+      17.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        23.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        17.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        14.5,
+        13.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        17.5
+       ]
+      },
+      {
+       "ort": [
+        9.5,
+        17.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        17.5
+       ],
+       "pause": 1
+      }
+     ],
+     "tempo": 1.1
+    },
+    {
+     "id": "w_agent",
+     "name": "The man from room 7",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#e8c7a8",
+      "hair": "#c9a24a",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Sandfarbener Anzug mit hochgeschobenen Ärmeln, rosa Hemd",
+      "feature": "Sonnenbrille, auch nachts"
+     },
+     "start": [
+      18.5,
+      11.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        19.5,
+        13.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        12.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        19.5,
+        11.5
+       ],
+       "pause": 4
+      }
+     ],
+     "tempo": 0.9
+    },
+    {
+     "id": "w_koch",
+     "name": "The cook",
+     "look": {
+      "coat": "#f0ece2",
+      "skin": "#8a5a3c",
+      "hair": "#22201e",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Kochjacke mit Ketchupfleck, karierte Hose",
+      "feature": "Kopftuch"
+     },
+     "start": [
+      25.5,
+      8.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        24.5,
+        8.5
+       ],
+       "pause": 5,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        24.5,
+        11.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.9
+    }
+   ],
+   "verschlossen": {
+    "office_lobby": {
+     "wenn": "!bp_lucky",
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "bp3_buero",
+      "titel": "The office door",
+      "auftrag": "Lucky has a new lock. It gleams with pride.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "silber"
+     },
+     "text": "Locked. The lock is new."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "tresor",
+     "titel": "Open Lucky’s wall safe",
+     "name": "The wall safe",
+     "ort": "wandtresor",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "tresor",
+       "id": "bp3_tresor",
+       "titel": "Lucky’s safe",
+       "auftrag": "Turn slowly and watch the needle.",
+       "folge": [
+        7,
+        21,
+        77
+       ],
+       "inhalt": [
+        {
+         "was": "schluessel",
+         "x": 50,
+         "y": 60,
+         "farbe": "C79A3F"
+        },
+        {
+         "was": "tonkassette",
+         "x": 26,
+         "y": 66,
+         "farbe": "C9A24A"
+        },
+        {
+         "was": "muenze",
+         "x": 76,
+         "y": 70
+        }
+       ],
+       "farbe": "3F6E74",
+       "innenfarbe": "6A2E46"
+      }
+     ],
+     "gibt": "wagenschluessel",
+     "gibtName": "Key to the station car",
+     "was": "schluessel",
+     "farbe": "C79A3F",
+     "text": "The key lies on a velvet cushion. Beside it is Lucky’s only other treasure: a photo of Rosa on her first day at work, eleven plates on one arm."
+    },
+    {
+     "id": "liste",
+     "titel": "Change the name on the playlist",
+     "name": "The fax machine",
+     "ort": "faxgeraet",
+     "art": "handgriff",
+     "nach": [
+      "tresor"
+     ],
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "bp3_liste",
+       "titel": "The playlist",
+       "auftrag": "Stamp the name that belongs there.",
+       "text": [
+        "5:00 a.m. Title: “Side B”. Sung by a person who can wait tables. Written two summers ago."
+       ],
+       "optionen": [
+        "The man from room 7",
+        "Lucky and the Swimming Pools",
+        "Rosa",
+        "Unknown"
+       ],
+       "loesung": [
+        2
+       ],
+       "hilfen": [
+        "Who can wait tables?"
+       ]
+      }
+     ],
+     "was": "papiere",
+     "text": "The fax rattles into life as if it had been waiting. “Side B. Rosa.” There is no more room on the line. No more is needed."
+    },
+    {
+     "id": "wagen",
+     "titel": "Put Rosa’s tape in the station car",
+     "name": "The station car",
+     "ort": "car_24_18",
+     "art": "handgriff",
+     "nach": [
+      "liste"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "The glove compartment",
+       "auftrag": "Take out his tape. It is the one without the cherry stem.",
+       "grund": "metall",
+       "funde": [
+        {
+         "id": "seins",
+         "was": "tonkassette",
+         "x": 60,
+         "y": 46,
+         "name": "His tape",
+         "text": "“Side B, by me.” He has underlined “me”.",
+         "gross": 1.3,
+         "dreh": 10,
+         "farbe": "B8B2A6"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "karte",
+         "x": 58,
+         "y": 48,
+         "lose": true,
+         "ueber": "seins",
+         "gross": 1.5
+        },
+        {
+         "was": "handschuh",
+         "x": 26,
+         "y": 40,
+         "gross": 1.2
+        },
+        {
+         "was": "brille",
+         "x": 30,
+         "y": 74
+        },
+        {
+         "was": "stulle",
+         "x": 78,
+         "y": 76
+        },
+        {
+         "was": "muenze",
+         "x": 84,
+         "y": 26
+        },
+        {
+         "was": "muschel",
+         "x": 46,
+         "y": 82
+        }
+       ],
+       "rahmen": "schublade",
+       "grundfarbe": "2E3A44"
+      }
+     ],
+     "was": "tonkassette",
+     "farbe": "D8586A",
+     "text": "Rosa’s cassette slides into place. In two hours the whole island will be listening. Your heart is pounding, and you are not even the one singing."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "fridge_22_7",
+     "was": "zettel",
+     "name": "A note on the cake",
+     "text": "“For Rosa, if it works. For us, if it does not.” The whole diner has signed underneath."
+    },
+    {
+     "id": "f2",
+     "ort": "crate_22_4",
+     "was": "peruecke",
+     "name": "A blow-dried wig",
+     "text": "From room 7. Take away the sunglasses as well and there is not much left of the man.",
+     "farbe": "C9A24A"
+    },
+    {
+     "id": "f3",
+     "ort": "vending_17_16",
+     "was": "muenze",
+     "name": "A coin in the return slot",
+     "text": "A tiny note is stuck to it: “Good luck. The machines.” Someone here has a sense of humour."
+    }
+   ],
+   "verstecke": {
+    "telefonzelle": "In the phone booth",
+    "sofa_1_12": "Behind the sofa",
+    "muellcontainer": "Behind the bin",
+    "lounge_sessel": "Behind the armchair",
+    "bush_16_20": "Behind the bush"
+   },
+   "ende": {
+    "gut": "Five o’clock. The cook turns up the radio. Nobody says a word for three minutes. Then the phone at reception rings, and the second one, and then all of them. Rosa is carrying eleven plates. She does not drop one.",
+    "gesehen": "Five o’clock. The guard has been looking for you all night and sits down wearily at the counter. The cook turns up the radio. After the first line she takes off her cap. “All right,” she says. “For this.”"
+   },
+   "id": "blue_palm_3",
+   "nr": 3
+  }
+ ]
+}

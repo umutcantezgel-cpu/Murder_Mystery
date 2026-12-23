@@ -1,0 +1,1020 @@
+{
+ "haus": {
+  "titel": "Der Krug mit der Katze",
+  "text": "Karim trägt das Wasser im Lager und hat seiner Mutter eine hübsche Scherbe geschenkt. Leider war es die wichtigste des Jahres. Drei Nächte unter sehr vielen Sternen."
+ },
+ "einsaetze": [
+  {
+   "titel": "Eine Scherbe zu wenig",
+   "untertitel": "Leg ein Geschenk zurück, das keines sein durfte",
+   "auftrag": [
+    "Karims Mutter hatte Geburtstag. Er fand im Sand etwas Blaues mit einem Ohr darauf und schenkte es ihr. Heute hat der Professor an die Tafel geschrieben: „Gesucht: blaue Scherbe mit Ohr. Unbezahlbar.“",
+    "Seine Mutter hat sie ihm in ein Tuch gewickelt und nichts gesagt. Das war schlimmer als Schimpfen. Leg sie zurück, bevor morgen jemand nachzählt."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "lagertor",
+   "zeit": 210,
+   "nachsicht": 1.5,
+   "wachen": [
+    {
+     "id": "w_waechter",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      14.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        8.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        22.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_prof",
+     "name": "Der Professor",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Heller Leinenanzug, zerknittert",
+      "feature": "Runde Brille, zerzaustes Haar"
+     },
+     "start": [
+      4.5,
+      4.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord"
+    },
+    {
+     "id": "w_koch",
+     "name": "Der Koch",
+     "look": {
+      "coat": "#e6dfd0",
+      "skin": "#8a5a3c",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Schürze über gestreiftem Hemd",
+      "feature": "Schnurrbart"
+     },
+     "start": [
+      19.5,
+      25.5
+     ],
+     "weg": [],
+     "schlaeft": true,
+     "blick": "nord",
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "tafel",
+     "titel": "Sieh nach, wo die Scherbe hingehört",
+     "name": "Der Schrank mit den Fundlisten",
+     "ort": "listenschrank",
+     "art": "ansehen",
+     "was": "papiere",
+     "text": "„Krug Nr. 7. 61 Teile, 59 vorhanden. Liegt im Vorratszelt neben den Linsen, wegen des guten Lichts.“ Neunundfünfzig. Eine hast du in der Tasche. Und die andere?"
+    },
+    {
+     "id": "scherbe",
+     "titel": "Leg die Scherbe zu den anderen",
+     "name": "Der Tisch mit den Scherben",
+     "ort": "scherbentisch",
+     "art": "handgriff",
+     "nach": [
+      "tafel"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Krug Nummer sieben",
+       "auftrag": "Neben welche Scherbe gehört das Ohr?",
+       "grund": "leinen",
+       "funde": [
+        {
+         "id": "gesicht",
+         "was": "tonscherbe",
+         "x": 34,
+         "y": 58,
+         "name": "Eine Scherbe mit einem Auge",
+         "text": "Ein Auge und ein halber Schnurrbart. Das Ohr passt genau daran. Es ist eine Katze.",
+         "gross": 1.5,
+         "farbe": "4A7FA8",
+         "sicht": "lupe"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tonscherbe",
+         "x": 62,
+         "y": 40,
+         "gross": 1.2,
+         "farbe": "8A5A3C",
+         "dreh": 30
+        },
+        {
+         "was": "tonscherbe",
+         "x": 74,
+         "y": 64,
+         "gross": 1.3,
+         "farbe": "A86E48",
+         "dreh": -40
+        },
+        {
+         "was": "tonscherbe",
+         "x": 24,
+         "y": 28,
+         "gross": 1.1,
+         "farbe": "9A6A4A",
+         "dreh": 80
+        },
+        {
+         "was": "tonscherbe",
+         "x": 50,
+         "y": 78,
+         "gross": 1.2,
+         "farbe": "7A4E34"
+        },
+        {
+         "was": "tonscherbe",
+         "x": 84,
+         "y": 26,
+         "farbe": "B07A50",
+         "dreh": 140
+        },
+        {
+         "was": "pinsel",
+         "x": 88,
+         "y": 82,
+         "dreh": -30
+        },
+        {
+         "was": "tuch",
+         "x": 34,
+         "y": 56,
+         "lose": true,
+         "ueber": "gesicht",
+         "gross": 1.4,
+         "farbe": "D8CDB4"
+        }
+       ],
+       "grundfarbe": "E2D6BC"
+      }
+     ],
+     "was": "tonscherbe",
+     "farbe": "4A7FA8",
+     "text": "Es macht ein winziges Geräusch, als die Kanten sich berühren. Dreitausend Jahre haben sie das nicht getan."
+    },
+    {
+     "id": "geschenk",
+     "titel": "Finde ein neues Geschenk für Karims Mutter",
+     "name": "Die große Teekiste",
+     "ort": "teekiste",
+     "art": "nehmen",
+     "nach": [
+      "scherbe"
+     ],
+     "was": "teedose",
+     "text": "Unter dem guten Tee liegt eine leere Dose mit einem Kamel darauf. Du legst Geld dafür in die Kiste und nimmst sie mit. In so eine Dose passt sehr viel mehr als in eine Scherbe."
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "ersatzteilkiste",
+     "was": "dattel",
+     "name": "Datteln unter den Ersatzteilen",
+     "text": "Auf dem Zettel steht: „Kein Ersatzteil. Trotzdem lebenswichtig.“"
+    },
+    {
+     "id": "f2",
+     "ort": "grauer_kasten",
+     "was": "glocke",
+     "name": "Ein Wecker mit Turban",
+     "text": "Jemand hat ihn in Tücher gewickelt, weil er so laut ist. Er tickt beleidigt weiter."
+    },
+    {
+     "id": "f3",
+     "ort": "zeichenregal",
+     "was": "karte",
+     "name": "Eine Zeichnung vom Nachthimmel",
+     "text": "Alle Sterne sind drauf, sogar einer, den es nicht gibt. Daneben: „Der ist für mich.“"
+    }
+   ],
+   "verstecke": {
+    "packkiste": "Hinter der Packkiste",
+    "schuttwagen": "Hinter dem Schuttwagen",
+    "wasserfass": "Hinter dem Wasserfass",
+    "gassenbusch": "Hinter dem Busch",
+    "salonsofa": "Hinter dem Sofa",
+    "brunnen": "Hinter dem Brunnen",
+    "vorratssack": "Hinter den Säcken",
+    "generator": "Hinter dem Generator",
+    "steinbank": "Hinter der Steinbank"
+   },
+   "ende": {
+    "gut": "Karims Mutter stellt die Dose ins Fenster, wo vorher die Scherbe lag. „Das Kamel ist schöner“, sagt sie. Karim glaubt ihr nicht, aber es ist nett. Dann sagt er: „Sechzig sind es jetzt. Es fehlt immer noch eine.“",
+    "gesehen": "Im Lager erzählt man sich am Morgen, der Geist des Kruges habe selbst eine Scherbe zurückgebracht. Der Professor widerspricht nicht. „Sechzig“, sagt Karim. „Es fehlt immer noch eine.“"
+   },
+   "id": "siegel_1",
+   "nr": 1
+  },
+  {
+   "titel": "Die letzte Scherbe",
+   "untertitel": "Finde das Stück, auf dem etwas geschrieben steht",
+   "auftrag": [
+    "Der Krug steht wieder, nur mitten im Bauch klafft ein Loch. Ringsherum läuft eine Schrift, und genau dort, wo das Loch ist, müsste der wichtigste Teil stehen. Der Professor sucht im Sand, seit Tagen.",
+    "Karim glaubt nicht an den Sand. Er sagt: „Er verliert nie etwas draußen. Er verliert alles auf seinem Tisch.“"
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "lagertor",
+   "zeit": 200,
+   "nachsicht": 1.25,
+   "wachen": [
+    {
+     "id": "w_waechter",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      21.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        25.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        15.5,
+        12.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        18.5
+       ],
+       "pause": 1.5
+      },
+      {
+       "ort": [
+        24.5,
+        19.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        18.5
+       ]
+      },
+      {
+       "ort": [
+        15.5,
+        12.5
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w_prof",
+     "name": "Der Professor",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Heller Leinenanzug, zerknittert",
+      "feature": "Runde Brille, zerzaustes Haar"
+     },
+     "start": [
+      6.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        3.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        10.5,
+        4.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        13.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        6.5,
+        9.5
+       ],
+       "pause": 1
+      }
+     ]
+    },
+    {
+     "id": "w_koch",
+     "name": "Der Koch",
+     "look": {
+      "coat": "#e6dfd0",
+      "skin": "#8a5a3c",
+      "hair": "#1e1a18",
+      "hat": "none",
+      "build": "broad",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Weiße Schürze über gestreiftem Hemd",
+      "feature": "Schnurrbart"
+     },
+     "start": [
+      8.5,
+      18.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        8.5,
+        18.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        19.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "krug",
+     "titel": "Sieh dir das Loch im Krug an",
+     "name": "Der Krug Nummer sieben",
+     "ort": "waage",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "reihe",
+       "id": "sg2_bilder",
+       "titel": "Die Bilder auf dem Krug",
+       "auftrag": "Rundherum läuft eine Geschichte. Ordne die Bilder.",
+       "text": [
+        "Karim liest Krüge wie andere Leute Zeitung. „Fang da an, wo der Fisch noch lebt.“"
+       ],
+       "teile": [
+        "Ein Fisch schwimmt, eine Katze schaut",
+        "Die Katze springt",
+        "Die Katze ist nass, der Fisch lacht",
+        "Eine Frau gibt der Katze Brot",
+        "Die Katze schläft auf den Füßen der Frau"
+       ],
+       "hilfen": [
+        "Erst schauen, dann springen.",
+        "Am Ende schläft sie."
+       ]
+      }
+     ],
+     "was": "tonkrug",
+     "text": "Unter der schlafenden Katze ist das Loch. Dort stand, wer den Krug gemacht hat und für wen. Das Stück muss flach sein, groß wie eine Hand und leicht gewölbt. So etwas eignet sich gut als Teller."
+    },
+    {
+     "id": "tee",
+     "titel": "Durchsuch den Tisch des Professors",
+     "name": "Der Zeichentisch",
+     "ort": "zeichentisch",
+     "art": "handgriff",
+     "nach": [
+      "krug"
+     ],
+     "szenen": [
+      {
+       "handgriff": "nahaufnahme",
+       "titel": "Der Tisch des Professors",
+       "auftrag": "Er sucht sie seit Tagen. Worauf steht seine Tasse?",
+       "grund": "schreibtisch",
+       "funde": [
+        {
+         "id": "scherbe",
+         "was": "tonscherbe",
+         "x": 62,
+         "y": 60,
+         "name": "Die letzte Scherbe",
+         "text": "Ein brauner Ring von der Tasse. Darunter Schrift, dreitausend Jahre alt und ein bisschen klebrig.",
+         "gross": 1.7,
+         "farbe": "4A7FA8"
+        }
+       ],
+       "dinge": [
+        {
+         "was": "tasse",
+         "x": 62,
+         "y": 58,
+         "lose": true,
+         "ueber": "scherbe",
+         "gross": 1.5
+        },
+        {
+         "was": "papiere",
+         "x": 28,
+         "y": 34,
+         "gross": 1.3
+        },
+        {
+         "was": "kartenrolle",
+         "x": 80,
+         "y": 28,
+         "dreh": 20
+        },
+        {
+         "was": "brille",
+         "x": 24,
+         "y": 66,
+         "text": "Seine Brille. Die sucht er vermutlich auch."
+        },
+        {
+         "was": "brille",
+         "x": 44,
+         "y": 82,
+         "text": "Noch eine."
+        },
+        {
+         "was": "teeblaetter",
+         "x": 78,
+         "y": 82
+        },
+        {
+         "was": "bleistift",
+         "x": 46,
+         "y": 24,
+         "dreh": -20
+        }
+       ],
+       "grundfarbe": "7A5A3A"
+      }
+     ],
+     "gibt": "scherbe",
+     "was": "tonscherbe",
+     "farbe": "4A7FA8",
+     "text": "Du putzt sie mit dem Ärmel. Der wichtigste Fund des Jahres war eine Woche lang ein Untersetzer."
+    },
+    {
+     "id": "schrift",
+     "titel": "Übersetz die Schrift mit Claras Heften",
+     "name": "Die Hefte",
+     "ort": "hefttisch",
+     "art": "handgriff",
+     "nach": [
+      "tee"
+     ],
+     "szenen": [
+      {
+       "handgriff": "faeden",
+       "id": "sg2_schrift",
+       "titel": "Vier Zeichen",
+       "auftrag": "Verbinde jedes Zeichen mit seiner Bedeutung.",
+       "text": [
+        "Im Heft steht: „Wer isst, hält die Hand am Mund. Wer Nein sagt, breitet die Arme aus.“"
+       ],
+       "links": [
+        "Zwei ausgebreitete Arme",
+        "Ein fliegender Krug",
+        "Eine Frau mit einem Kind an der Hand",
+        "Eine kleine Gestalt mit einem Pinsel"
+       ],
+       "rechts": [
+        "Nicht",
+        "werfen",
+        "Für meine Mutter",
+        "Gemacht von mir"
+       ],
+       "hilfen": [
+        "Arme breit heißt Nein.",
+        "Wer den Pinsel hält, hat gemalt."
+       ]
+      }
+     ],
+     "was": "notizbuch",
+     "text": "„Für meine Mutter. Gemacht von mir. Nicht werfen.“ Du liest es dreimal. Vor dreitausend Jahren hat ein Kind seiner Mutter etwas Blaues geschenkt.",
+     "wahl": {
+      "frage": "Wer soll die Scherbe morgen finden?",
+      "optionen": [
+       {
+        "id": "sg_karim",
+        "text": "Karim, beim Wasserholen",
+        "folge": "Du legst sie an den Brunnen, halb in den Sand. Morgen früh wird der ganze Wächterposten zusammenlaufen, um sie zu sehen."
+       },
+       {
+        "id": "sg_prof",
+        "text": "Der Professor, unter seiner Tasse",
+        "folge": "Du stellst die Tasse daneben. Er wird es begreifen und niemals jemandem davon erzählen."
+       }
+      ]
+     }
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "konserven",
+     "was": "blechdose",
+     "name": "Eine Dose ohne Etikett",
+     "text": "Darauf mit Kreide: „Überraschung.“ Sie steht seit dem ersten Tag da. Niemand traut sich."
+    },
+    {
+     "id": "f2",
+     "ort": "hutschachtel",
+     "was": "hutschleife",
+     "name": "Eine Hutschleife mit Sand darin",
+     "text": "Aus jedem Land, in dem der Hut war, ein bisschen. Er ist weit gereist, für einen Hut."
+    },
+    {
+     "id": "f3",
+     "ort": "schachtisch",
+     "was": "schachfigur",
+     "name": "Ein Springer aus Brot",
+     "text": "Der echte ist verschwunden. Der neue ist hart geworden und gewinnt trotzdem."
+    }
+   ],
+   "verstecke": {
+    "packkiste": "Hinter der Packkiste",
+    "schuttwagen": "Hinter dem Schuttwagen",
+    "wasserfass": "Hinter dem Wasserfass",
+    "gassenbusch": "Hinter dem Busch",
+    "salonsofa": "Hinter dem Sofa",
+    "brunnen": "Hinter dem Brunnen",
+    "vorratssack": "Hinter den Säcken",
+    "generator": "Hinter dem Generator",
+    "steinbank": "Hinter der Steinbank"
+   },
+   "ende": {
+    "gut": "Karim liest die drei Zeilen vor, erst dir, dann seiner Mutter. Sie sagt lange nichts. Dann fragt sie: „Hat er sie geworfen? Die Mutter?“ Karim sieht auf den Krug, der dreitausend Jahre gehalten hat. „Nein“, sagt er.",
+    "gesehen": "„Ein Schatten war an meinem Tee“, sagt der Professor beim Frühstück. Niemand lacht, bis Karim die drei Zeilen vorliest: „Für meine Mutter. Gemacht von mir. Nicht werfen.“ Danach lacht auch der Professor, und dann muss er seine Brille putzen."
+   },
+   "id": "siegel_2",
+   "nr": 2
+  },
+  {
+   "titel": "Wer hat ihn gefunden?",
+   "untertitel": "Sorg dafür, dass die richtigen Namen in der Zeitung stehen",
+   "auftrag": [
+    "Morgen fährt der Krug nach Kairo, und um sechs geht das Telegramm an die Zeitungen. „Gefunden von einem Europäer mit Hut“, so ungefähr steht es darin. Dreiundzwanzig Leute haben gegraben. Einer hat Wasser getragen.",
+    "Karim kennt alle Namen auswendig, denn er hat jedem Wasser gebracht. Er hat sie dir aufgeschrieben. Sie gehören auf das Schild und in das Telegramm."
+   ],
+   "start": [
+    26.5,
+    3.5
+   ],
+   "ausgang": "lagertor",
+   "zeit": 330,
+   "nachsicht": 1.05,
+   "wachen": [
+    {
+     "id": "w_waechter",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      18.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        8.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ]
+      },
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        14.5,
+        9.5
+       ],
+       "pause": 1
+      },
+      {
+       "ort": [
+        15.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        15.5,
+        12.5
+       ]
+      }
+     ],
+     "tempo": 1.15,
+     "wenn": "!sg_karim"
+    },
+    {
+     "id": "w_waechter2",
+     "name": "Der Nachtwächter",
+     "look": {
+      "coat": "#3a5a7a",
+      "skin": "#a8744c",
+      "hair": "#2a2220",
+      "hat": "none",
+      "build": "tall",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Langes blaues Gewand, heller Schal",
+      "feature": "Grauer Bart"
+     },
+     "start": [
+      26.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        26.5,
+        9.5
+       ],
+       "pause": 8,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        16.5,
+        9.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      }
+     ],
+     "tempo": 0.9,
+     "wenn": "sg_karim"
+    },
+    {
+     "id": "w_reporterin",
+     "name": "Die Reporterin",
+     "look": {
+      "coat": "#7a4a3a",
+      "skin": "#e8c7a8",
+      "hair": "#8a3a24",
+      "hat": "none",
+      "build": "normal",
+      "outfit": "suit",
+      "gender": "w",
+      "clothing": "Rostrote Bluse, Reithose, Stiefel",
+      "feature": "Kurzhaarschnitt, Notizblock"
+     },
+     "start": [
+      9.5,
+      19.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        4.5,
+        19.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        23.5
+       ],
+       "pause": 3,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        4.5,
+        19.5
+       ]
+      },
+      {
+       "ort": [
+        12.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        20.5,
+        18.5
+       ],
+       "pause": 2,
+       "umdrehen": true
+      }
+     ]
+    },
+    {
+     "id": "w_prof",
+     "name": "Der Professor",
+     "look": {
+      "coat": "#c9b48a",
+      "skin": "#edcdb0",
+      "hair": "#d8d2c6",
+      "hat": "none",
+      "build": "slim",
+      "outfit": "suit",
+      "gender": "m",
+      "clothing": "Heller Leinenanzug, zerknittert",
+      "feature": "Runde Brille, zerzaustes Haar"
+     },
+     "start": [
+      5.5,
+      9.5
+     ],
+     "weg": [
+      {
+       "ort": [
+        5.5,
+        9.5
+       ],
+       "pause": 4,
+       "umdrehen": true
+      },
+      {
+       "ort": [
+        5.5,
+        14.5
+       ],
+       "pause": 6,
+       "umdrehen": true
+      }
+     ],
+     "wenn": "gewarnt",
+     "tempo": 0.8
+    }
+   ],
+   "verschlossen": {
+    "funk_tuer": {
+     "szene": {
+      "handgriff": "dietrich",
+      "id": "sg3_funk",
+      "titel": "Das Funkzelt",
+      "auftrag": "Ein Vorhängeschloss an einem Zelt. Es geht ums Prinzip.",
+      "stifte": 4,
+      "schwer": "mittel",
+      "schloss": "eisen"
+     },
+     "text": "Mit einem Vorhängeschloss gesichert. Es ist ein Zelt, aber gut."
+    }
+   },
+   "aufgaben": [
+    {
+     "id": "schild",
+     "titel": "Schreib das Schild am Krug neu",
+     "name": "Die Kiste für Kairo",
+     "ort": "fundschrank",
+     "art": "handgriff",
+     "szenen": [
+      {
+       "handgriff": "stempel",
+       "id": "sg3_schild",
+       "titel": "Das Schild",
+       "auftrag": "Was soll auf dem Schild stehen? Es ist Platz für zwei Zeilen.",
+       "text": [
+        "Krug Nr. 7. Es ist alles wahr, was hier steht. Aber nur zwei Zeilen sind wichtig."
+       ],
+       "optionen": [
+        "Gefunden in Anwesenheit eines Hutes",
+        "Gemacht von einem Kind für seine Mutter",
+        "Gefunden von dreiundzwanzig Leuten und Karim",
+        "Eine Woche lang Untersetzer gewesen"
+       ],
+       "loesung": [
+        1,
+        2
+       ],
+       "hilfen": [
+        "Wer hat ihn gemacht?",
+        "Und wer hat ihn gefunden?"
+       ]
+      }
+     ],
+     "was": "anhaenger",
+     "text": "Der Professor wird es morgen lesen, den Hut abnehmen und unterschreiben. Das weißt du, weil er unter sein eigenes Schild schon „oder so ähnlich“ geschrieben hatte."
+    },
+    {
+     "id": "entwurf",
+     "titel": "Finde den Text des Telegramms",
+     "name": "Die Schreibmaschine im Pressezelt",
+     "ort": "schreibmaschine",
+     "art": "handgriff",
+     "nach": [
+      "schild"
+     ],
+     "szenen": [
+      {
+       "handgriff": "brief",
+       "id": "sg3_telegramm",
+       "titel": "Der Entwurf",
+       "auftrag": "Die Reporterin hat ihn selbst zerrissen. Warum?",
+       "schrift": "maschine",
+       "format": "quer",
+       "teile": 8,
+       "text": "SENSATION IN DER WUESTE\nKRUG GEFUNDEN VON\nGROSSEM GELEHRTEN\nDAS STIMMT NICHT\nWER WAR ES WIRKLICH",
+       "stellen": [
+        {
+         "id": "wahr",
+         "worte": "DAS STIMMT NICHT",
+         "name": "Ein Zweifel",
+         "text": "Sie weiß es. Ihr fehlen nur die Namen."
+        }
+       ],
+       "frage": "Was denkt sie wirklich? Tippe es an."
+      }
+     ],
+     "was": "telegramm",
+     "text": "Du legst Karims Liste neben die Schreibmaschine und nimmst eine Abschrift mit. Sie wird sie finden. Sie sieht aus wie jemand, der Listen findet."
+    },
+    {
+     "id": "funk",
+     "titel": "Leg die Namen aufs Funkgerät",
+     "name": "Das Funkgerät",
+     "ort": "funkgeraet",
+     "art": "legen",
+     "nach": [
+      "entwurf"
+     ],
+     "was": "telegramm",
+     "text": "Vierundzwanzig Namen, der letzte in Kinderschrift. Darunter schreibst du: „Bitte alle senden. Auch den letzten.“"
+    }
+   ],
+   "funde": [
+    {
+     "id": "f1",
+     "ort": "teestelle",
+     "was": "tasse",
+     "name": "Eine Tasse mit der Aufschrift „Untersetzer!“",
+     "text": "Der Professor hat sie selbst beschriftet. Ein Pfeil zeigt nach unten."
+    },
+    {
+     "id": "f2",
+     "ort": "packkiste",
+     "was": "stroh",
+     "name": "Ein Katzenlager im Packstroh",
+     "text": "Noch warm. Die Lagerkatze wollte offenbar mit nach Kairo."
+    },
+    {
+     "id": "f3",
+     "ort": "werkbank",
+     "was": "draht",
+     "name": "Ein Kamel aus Draht",
+     "text": "Mit beweglichem Kopf. Am Bauch steht: „Für die Dose.“"
+    }
+   ],
+   "verstecke": {
+    "schuttwagen": "Hinter dem Schuttwagen",
+    "wasserfass": "Hinter dem Wasserfass",
+    "gassenbusch": "Hinter dem Busch",
+    "salonsofa": "Hinter dem Sofa",
+    "brunnen": "Hinter dem Brunnen",
+    "vorratssack": "Hinter den Säcken",
+    "generator": "Hinter dem Generator",
+    "steinbank": "Hinter der Steinbank"
+   },
+   "ende": {
+    "gut": "Drei Wochen später kommt eine Zeitung ins Lager, sechs Tage alt und weit gereist. Vierundzwanzig Namen, in einer Spalte untereinander. Karim liest sie laut vor, einen nach dem anderen, und jeder, der seinen hört, steht auf.",
+    "gesehen": "Die Reporterin hat dich gesehen, wie du die Liste hingelegt hast. Sie hat gewartet, bis du weg warst, und dann die ganze Nacht getippt. Drei Wochen später liest Karim die Zeitung vor. Jeder, der seinen Namen hört, steht auf."
+   },
+   "id": "siegel_3",
+   "nr": 3
+  }
+ ]
+}

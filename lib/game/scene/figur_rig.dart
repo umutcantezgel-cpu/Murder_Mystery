@@ -48,9 +48,10 @@ class FigurRig {
     double taetigkeitsGrad = 0,
     double taetigkeitsZeit = 0,
     double rede = 0,
+    double hocke = 0,
   }) {
     final p = _Pose(a, sx, sy, walk, moveAmt, ruhe, suchen, befragen, handlungsZeit,
-        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede);
+        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, hocke: hocke);
 
     c.save();
     if (suchen) {
@@ -72,6 +73,15 @@ class FigurRig {
       c.skew(-0.07 * p.vorX * p.move, 0);
       c.translate(0, -p.hueftY);
     }
+    // In der Hocke sinkt der Rumpf zwischen die Knie und lehnt sich vor; der Kopf
+    // geht mit, bleibt aber, wie er ist.
+    if (p.hocke > 0) {
+      c.save();
+      c.translate(0, p.hueftY + p.sinken);
+      c.scale(1 + 0.05 * p.hocke, 1 - _Pose._stauchen * p.hocke);
+      c.skew(-0.3 * p.vorX * p.hocke, 0);
+      c.translate(0, -p.hueftY);
+    }
     if (p.profil) _arm(c, p, p.fernSeite, hinten: true);
     // Langes Haar und Zopf liegen hinter Hals und Schultern.
     _haarHinten(c, _kopfMitte(p), _Kopf._r, p);
@@ -83,6 +93,10 @@ class FigurRig {
       _arm(c, p, 1, hinten: false);
     }
     if (!ghost && a.gewand.zier.contains(Zier.stola)) _stola(c, p);
+    if (p.hocke > 0) {
+      c.restore();
+      c.translate(p.vorX * 5.5 * p.hocke, p.sinken + (p.hueftY - p.schulterY) * _Pose._stauchen * p.hocke + math.max(0, p.vorY) * 1.6 * p.hocke);
+    }
     _kopf(c, p);
     // Beim Schluck liegt die Tasse vor dem Gesicht: den Arm noch einmal darüber.
     // Die Lupe im Jubel hält er neben den Hut.
@@ -207,7 +221,7 @@ enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
 /// Abgeleitete Pose eines Bildes: Drehung, Proportionen, Gang, Ruhe.
 class _Pose {
   _Pose(this.a, double sx, double sy, this.walk, double moveAmt, this.ruhe, this.suchen, this.befragen, this.handlungsZeit,
-      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0})
+      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0, this.hocke = 0})
       : move = moveAmt.clamp(0.0, 1.0),
         grad = (suchen || befragen || moveAmt > 0.3) ? 0.0 : grad.clamp(0.0, 1.0) {
     // Gierwinkel: 0 = zum Betrachter, ±π/2 = seitlich, π = abgewandt.
@@ -279,6 +293,14 @@ class _Pose {
   final FigurAussehen a;
   final double walk;
   final double move;
+
+  /// Wie tief die Figur in der Hocke ist (0..1).
+  final double hocke;
+
+  /// Um wie viel die Hüfte in der Hocke sinkt und der Rumpf kürzer wird.
+  double get sinken => 9.0 * hm * hocke;
+  static const _stauchen = 0.24;
+
   final double ruhe;
   final bool suchen;
   final bool befragen;

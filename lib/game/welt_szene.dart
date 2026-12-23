@@ -122,6 +122,16 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
   @protected
   Map<String, String> get zusatzHotspots => const {};
 
+  /// Steckt der Detektiv in einem Versteck? Dann bleibt er dort, bis er wieder
+  /// herauskommt (Hotspot der Art `hide`).
+  @protected
+  bool get detektivVersteckt => false;
+
+  /// So oft darf man noch auf eine Stelle der Karte zeigen (langes Drücken);
+  /// die Szene bekommt sie als [Signal]. Vorgabe: einmal, wenn [darfZeigen].
+  @protected
+  int get zeigenUebrig => darfZeigen ? 1 : 0;
+
   /// Offene Türkacheln für den Renderer (`[x, y]`); Vorgabe: keine.
   @protected
   List<List<int>> get offeneTuerKacheln => const [];
@@ -224,7 +234,7 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
       deadNpcs: const [],
       abilityCooldownMs: 0,
       abilityCharges: 0,
-      pingsLeft: darfZeigen ? 1 : 0,
+      pingsLeft: zeigenUebrig,
       ending: null,
     );
     zeigeWelt();
@@ -317,7 +327,7 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
       detectives: [
         DetectiveView(
           id: 'me', name: detektivName, cls: 'forensic', coat: detektivFarbe, hat: 'fedora', bot: false, connected: true,
-          x: detektivX, y: detektivY, facing: detektivBlick, life: LifeState.alive, hp: 3, maxHp: 3, nerves: 100, hidden: false,
+          x: detektivX, y: detektivY, facing: detektivBlick, life: LifeState.alive, hp: 3, maxHp: 3, nerves: 100, hidden: detektivVersteckt,
           moving: detektivGeht,
           channel: detektivKanal,
           effects: const [], downedLeftMs: 0,

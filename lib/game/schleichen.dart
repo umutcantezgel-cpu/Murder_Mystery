@@ -6,6 +6,8 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'scene/figur_rig.dart' show fnv32;
 import 'scene/prop_painter.dart';
 
+part 'nachtwache.dart';
+
 /// Wie ein heimlicher Gang endet.
 enum SchleichEnde { gelungen, entdeckt, verloren }
 
@@ -220,11 +222,37 @@ sealed class Schleichen extends ChangeNotifier {
       final p = Pt((ax + ex * s).floor(), (ay + ey * s).floor());
       if (p == alt) continue;
       alt = p;
-      if (raster.blocksSight(p.x, p.y)) return s;
+      if (raster.blocksSight(p.x, p.y) || _tuerZu(p)) return s;
       if (moebel && p != hier && _deckung.contains(p)) return s;
     }
     return d;
   }
+
+  /// Gerade Strecken von Ecke zu Ecke statt Kachel für Kachel.
+  List<(double, double)> _planen((double, double) von, (double, double) nach) {
+    final kacheln = raster.findPath(Pt(von.$1.floor(), von.$2.floor()), Pt(nach.$1.floor(), nach.$2.floor()));
+    if (kacheln == null) return const [];
+    final punkte = [for (final k in kacheln) (k.x + 0.5, k.y + 0.5)];
+    if (punkte.isEmpty) return [nach];
+    if (raster.canStand(nach.$1, nach.$2)) punkte.last = nach;
+    final aus = <(double, double)>[];
+    var hier = von;
+    var i = 0;
+    while (i < punkte.length) {
+      var weit = i;
+      while (weit + 1 < punkte.length && raster.freieBahn(hier.$1, hier.$2, punkte[weit + 1].$1, punkte[weit + 1].$2)) {
+        weit++;
+      }
+      hier = punkte[weit];
+      aus.add(hier);
+      i = weit + 1;
+    }
+    return aus;
+  }
+
+  /// Eine geschlossene Tür, durch die gerade niemand geht. Beim Belauschen und
+  /// Folgen stehen alle Türen offen.
+  bool _tuerZu(Pt p) => false;
 
   static double _winkel(double a, double b) {
     var d = (a - b) % (math.pi * 2);
@@ -425,28 +453,6 @@ class Verfolgen extends Schleichen {
 
   @override
   bool get nahGenug => naehe > 0.2;
-
-  /// Gerade Strecken von Ecke zu Ecke statt Kachel für Kachel.
-  List<(double, double)> _planen((double, double) von, (double, double) nach) {
-    final kacheln = raster.findPath(Pt(von.$1.floor(), von.$2.floor()), Pt(nach.$1.floor(), nach.$2.floor()));
-    if (kacheln == null) return const [];
-    final punkte = [for (final k in kacheln) (k.x + 0.5, k.y + 0.5)];
-    if (punkte.isEmpty) return [nach];
-    if (raster.canStand(nach.$1, nach.$2)) punkte.last = nach;
-    final aus = <(double, double)>[];
-    var hier = von;
-    var i = 0;
-    while (i < punkte.length) {
-      var weit = i;
-      while (weit + 1 < punkte.length && raster.freieBahn(hier.$1, hier.$2, punkte[weit + 1].$1, punkte[weit + 1].$2)) {
-        weit++;
-      }
-      hier = punkte[weit];
-      aus.add(hier);
-      i = weit + 1;
-    }
-    return aus;
-  }
 
   @override
   void _bewege(double dt, double x, double y) {

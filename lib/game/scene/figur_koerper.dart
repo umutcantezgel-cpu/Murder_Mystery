@@ -66,13 +66,13 @@ extension _Koerper on FigurRig {
     // Von der Seite liegen die Hüften hintereinander, das ferne Bein etwas höher.
     final hueftX = seite * p.hueftBreite * 0.44 * (0.12 + 0.88 * p.frontAbs * p.frontAbs);
     final tief = seite == p.fernSeite ? -0.9 * p.seiteAbs : 0.0;
-    final huefte = Offset(hueftX + p.gewicht + p.wiegen, p.hueftY + p.hm + tief - p.wippen);
+    final huefte = Offset(hueftX + p.gewicht + p.wiegen, p.hueftY + p.hm + tief - p.wippen + p.sinken);
     final phase = p.walk + (seite > 0 ? 0 : math.pi);
     final schwung = math.sin(phase) * p.move;
     // Fußziel: Schritt in Gehrichtung, in der Schwungphase angehoben, sonst am Boden.
     final heben = math.max(0.0, math.cos(phase)) * (2.8 + 1.0 * p.seiteAbs) * p.move;
     final ziel = Offset(
-      hueftX * 1.04 + schwung * 7.2 * p.vorX + (p.profil ? 0 : seite * 0.5),
+      hueftX * (1.04 + 0.45 * p.hocke) + schwung * 7.2 * p.vorX + (p.profil ? 0 : seite * 0.5) - (seite == p.fernSeite ? 3.0 * p.hocke * p.vorX : 0),
       -0.9 * p.hm + tief + schwung * 3.4 * p.vorY - heben,
     );
     final knie = _knie(huefte, ziel, p.oberschenkel, p.unterschenkel, p);

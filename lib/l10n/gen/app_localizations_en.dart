@@ -7095,6 +7095,249 @@ class LEn extends L {
   String get handgriff_tipp_scheibe_da => 'Now you can read it.';
 
   @override
+  String get einsatz_plakat => 'Sneak through the houses at night';
+
+  @override
+  String get einsatz_titel => 'Night jobs';
+
+  @override
+  String get einsatz_einleitung =>
+      'Some things you only learn while everyone is asleep. In alone, out unseen.';
+
+  @override
+  String einsatz_nacht(int nummer) {
+    return 'Night $nummer';
+  }
+
+  @override
+  String get einsatz_beginnen => 'Slip inside';
+
+  @override
+  String get einsatz_nochmal => 'Once more';
+
+  @override
+  String get einsatz_weiter => 'Continue';
+
+  @override
+  String get einsatz_naechste => 'Next night';
+
+  @override
+  String get einsatz_alle => 'All night jobs';
+
+  @override
+  String get einsatz_abbrechen => 'Give up';
+
+  @override
+  String get einsatz_abbruch_frage =>
+      'Give up this night job? What you have done so far is lost.';
+
+  @override
+  String get einsatz_dableiben => 'Keep sneaking';
+
+  @override
+  String get einsatz_ausgang => 'The way out';
+
+  @override
+  String get einsatz_hinaus => 'Slip out';
+
+  @override
+  String get einsatz_jetzt_hinaus => 'All done. Now out, unseen.';
+
+  @override
+  String get einsatz_ducken => 'Crouch';
+
+  @override
+  String get einsatz_aufrecht => 'Stand up';
+
+  @override
+  String get einsatz_muenze => 'Throw a coin';
+
+  @override
+  String einsatz_muenzen(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl coins',
+      one: 'One coin',
+      zero: 'No coins left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get einsatz_muenze_hilfe =>
+      'Press and hold the floor to throw to that exact spot.';
+
+  @override
+  String get einsatz_radio => 'Switch on the radio';
+
+  @override
+  String get einsatz_fernseher => 'Switch on the television';
+
+  @override
+  String get einsatz_klavier => 'Press a key';
+
+  @override
+  String get einsatz_uhr => 'Set it to strike';
+
+  @override
+  String get einsatz_abstellen => 'Switch off';
+
+  @override
+  String get einsatz_aufschliessen => 'Unlock';
+
+  @override
+  String get einsatz_schloss => 'Work the lock';
+
+  @override
+  String get einsatz_ruetteln => 'Rattle it';
+
+  @override
+  String get einsatz_verschlossen => 'Locked. This needs a key.';
+
+  @override
+  String get einsatz_licht_an => 'Light on';
+
+  @override
+  String get einsatz_licht_aus => 'Light out';
+
+  @override
+  String get einsatz_oeffnen => 'Open';
+
+  @override
+  String get einsatz_schliessen => 'Close';
+
+  @override
+  String get einsatz_nachsehen => 'Look inside';
+
+  @override
+  String get einsatz_nehmen => 'Take it';
+
+  @override
+  String get einsatz_legen => 'Put it down';
+
+  @override
+  String get einsatz_ansehen => 'Look at it';
+
+  @override
+  String einsatz_im_raum(String raum, String ziel) {
+    return '$ziel  ·  $raum';
+  }
+
+  @override
+  String get einsatz_erwischt => 'Caught';
+
+  @override
+  String get einsatz_erwischt_text =>
+      'They put you out on the doorstep. Luckily nobody looked in your pockets.';
+
+  @override
+  String einsatz_versuche(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: '$anzahl more tries.',
+      one: 'One more try.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get einsatz_gescheitert => 'That is it for tonight';
+
+  @override
+  String get einsatz_gescheitert_text =>
+      'Now every lamp in the house is lit and someone stands at every door. Come back another night.';
+
+  @override
+  String get einsatz_geschafft => 'Done';
+
+  @override
+  String get einsatz_stern_ungesehen => 'Nobody recognised you';
+
+  @override
+  String einsatz_stern_zeit(String zeit) {
+    return 'Under $zeit';
+  }
+
+  @override
+  String get einsatz_stern_funde => 'Every curiosity found';
+
+  @override
+  String einsatz_deine_zeit(String zeit) {
+    return 'Your time: $zeit';
+  }
+
+  @override
+  String einsatz_bestzeit(String zeit) {
+    return 'Best time $zeit';
+  }
+
+  @override
+  String get einsatz_neue_bestzeit => 'New best time';
+
+  @override
+  String einsatz_kleinigkeit(int alle, int nummer) {
+    return 'Curiosity $nummer of $alle';
+  }
+
+  @override
+  String einsatz_kleinigkeiten(int alle, int nummer) {
+    return 'Curiosities $nummer of $alle';
+  }
+
+  @override
+  String get einsatz_gewarnt =>
+      'Someone saw you last night. Tonight the house is on its guard.';
+
+  @override
+  String einsatz_verschlossen_bis(int nummer) {
+    return 'Finish night $nummer first';
+  }
+
+  @override
+  String einsatz_sterne(int alle, int anzahl) {
+    return '$anzahl of $alle stars';
+  }
+
+  @override
+  String get einsatz_hilfe_titel => 'How to stay unseen';
+
+  @override
+  String get einsatz_hilfe_ducken =>
+      'Crouching, nobody hears you. Upright you are fast, but loud on wood and gravel.';
+
+  @override
+  String get einsatz_hilfe_licht =>
+      'In the dark, guards see only half as far. Lamps can be put out.';
+
+  @override
+  String get einsatz_hilfe_laerm =>
+      'A radio, a clock or a thrown coin draws a guard away.';
+
+  @override
+  String get einsatz_hilfe_flucht =>
+      'Spotted? Run round a corner and hide. You are only caught when they reach you.';
+
+  @override
+  String get einsatz_laedt => 'The house goes dark …';
+
+  @override
+  String get einsatz_fehler => 'This night job cannot be opened right now.';
+
+  @override
+  String get einsatz_status_ruhig => 'Nobody suspects a thing';
+
+  @override
+  String get einsatz_status_sucht => 'Someone is checking';
+
+  @override
+  String get einsatz_status_jagt => 'They are after you';
+
+  @override
+  String get einsatz_status_versteckt => 'Hidden';
+
+  @override
   String get ermittlung_weiter => 'Continue';
 
   @override
