@@ -1104,3 +1104,27 @@ Mr Crane steht auf einem Stuhl. In der einen Hand hält er die Glocke. In der an
 = Mr Crane is standing on a chair. In one hand he holds the bell. In the other he holds a bottle labelled “Foxglove”.
 Meine Herrschaften, sagt er. Ich behaupte nichts. Ich halte nur etwas hoch.
 = Ladies and gentlemen, he says. I claim nothing. I am merely holding something up.
+
+// ---------------------------------------------------------------- Möbel und Lampen
+
+@ding cabinet_9_8
+Zwischen den Tischdecken liegt eine einzelne Socke. Sie sieht aus, als hätte sie Pläne.
+= Among the tablecloths lies a single sock. It looks as if it has plans.
+@ding clock_15_8
+Hinter der Glastür hängt das Pendel, ganz still. Jemand hat eine kleine Schleife daran gebunden. Damit es sich freut, wenn es wieder darf, sagt Tilly.
+= Behind the glass door hangs the pendulum, quite still. Somebody has tied a little bow to it. So that it'll be pleased when it's allowed to move again, says Tilly.
+@ding bookshelf_6_1
+Hinter den Büchern steht noch ein Buch, sehr klein: „Klavier für Anfänger“. Auf der ersten Seite steht in großen Buchstaben: „Übung eins. Niemandem sagen.“
+= Behind the books is another book, a very small one: “The Piano for Beginners”. On the first page, in large letters, it says: “Exercise one. Tell nobody.”
+@ding fridge_22_1
+Ein halber Pudding. Daran klebt ein Zettel: „Wer das isst, den höre ich.“
+= Half a pudding. A note is stuck to it: “If you eat this, I will hear you.”
+@ding sofa_7_11
+Unter dem Kissen liegen eine Spielkarte, ein Knopf und elf Kekskrümel. Die Karte ist der Karokönig. Julian sucht ihn seit Ostern.
+= Under the cushion are a playing card, a button and eleven biscuit crumbs. The card is the king of diamonds. Julian has been looking for it since Easter.
+@ding stove_18_1
+Die Asche glüht noch. Ganz hinten steht ein kleiner Teller mit einer gebackenen Birne. Daneben steht ein Zettel: „Tom“.
+= The embers are still glowing. Right at the back is a small plate with a baked pear on it. Beside it is a note: “Tom”.
+@ding wardrobe_11_13
+Ganz unten stehen Gummistiefel in acht Größen. Das größte Paar gehört Silas. Das kleinste gehört niemandem mehr, aber jemand hat es geputzt.
+= At the very bottom are boots in eight sizes. The biggest pair is Silas's. The smallest doesn't belong to anyone any more, but somebody has polished it.

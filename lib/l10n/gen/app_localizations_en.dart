@@ -6237,6 +6237,27 @@ class LEn extends L {
   String get ermittlung_sprechen => 'Talk';
 
   @override
+  String get ermittlung_ding_oeffnen => 'Open';
+
+  @override
+  String get ermittlung_ding_schliessen => 'Close';
+
+  @override
+  String get ermittlung_ding_nachsehen => 'Look inside';
+
+  @override
+  String get ermittlung_ding_aufraeumen => 'Tidy up';
+
+  @override
+  String get ermittlung_ding_licht_aus => 'Light out';
+
+  @override
+  String get ermittlung_ding_licht_an => 'Light on';
+
+  @override
+  String get ermittlung_ding_probieren => 'Rattle it';
+
+  @override
   String get ermittlung_verhoer => 'Confront';
 
   @override

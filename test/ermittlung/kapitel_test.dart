@@ -42,6 +42,11 @@ void spiele(ErmittlungsStand s, {int wahl = 0, void Function()? jeSchritt}) {
         tat();
       }
     }
+    for (final d in s.kapitel.dinge.values) {
+      if (s.weiss('ding:${d.id}') || s.verschlossen(d.id)) continue;
+      s.benutze(d.id);
+      tat();
+    }
     for (final p in s.personen.keys) {
       if (!s.gegruesst(p)) {
         s.gruesse(p);

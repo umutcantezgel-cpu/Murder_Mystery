@@ -2023,6 +2023,50 @@
    ]
   }
  ],
+ "dinge": [
+  {
+   "id": "cabinet_9_8",
+   "zeilen": [
+    "Zwischen den Tischdecken liegt eine einzelne Socke. Sie sieht aus, als hätte sie Pläne."
+   ]
+  },
+  {
+   "id": "clock_15_8",
+   "zeilen": [
+    "Hinter der Glastür hängt das Pendel, ganz still. Jemand hat eine kleine Schleife daran gebunden. Damit es sich freut, wenn es wieder darf, sagt Tilly."
+   ]
+  },
+  {
+   "id": "bookshelf_6_1",
+   "zeilen": [
+    "Hinter den Büchern steht noch ein Buch, sehr klein: „Klavier für Anfänger“. Auf der ersten Seite steht in großen Buchstaben: „Übung eins. Niemandem sagen.“"
+   ]
+  },
+  {
+   "id": "fridge_22_1",
+   "zeilen": [
+    "Ein halber Pudding. Daran klebt ein Zettel: „Wer das isst, den höre ich.“"
+   ]
+  },
+  {
+   "id": "sofa_7_11",
+   "zeilen": [
+    "Unter dem Kissen liegen eine Spielkarte, ein Knopf und elf Kekskrümel. Die Karte ist der Karokönig. Julian sucht ihn seit Ostern."
+   ]
+  },
+  {
+   "id": "stove_18_1",
+   "zeilen": [
+    "Die Asche glüht noch. Ganz hinten steht ein kleiner Teller mit einer gebackenen Birne. Daneben steht ein Zettel: „Tom“."
+   ]
+  },
+  {
+   "id": "wardrobe_11_13",
+   "zeilen": [
+    "Ganz unten stehen Gummistiefel in acht Größen. Das größte Paar gehört Silas. Das kleinste gehört niemandem mehr, aber jemand hat es geputzt."
+   ]
+  }
+ ],
  "ereignisse": [
   {
    "id": "e_wahl",

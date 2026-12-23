@@ -6261,6 +6261,27 @@ class LDe extends L {
   String get ermittlung_sprechen => 'Ansprechen';
 
   @override
+  String get ermittlung_ding_oeffnen => 'Öffnen';
+
+  @override
+  String get ermittlung_ding_schliessen => 'Schließen';
+
+  @override
+  String get ermittlung_ding_nachsehen => 'Nachsehen';
+
+  @override
+  String get ermittlung_ding_aufraeumen => 'Aufräumen';
+
+  @override
+  String get ermittlung_ding_licht_aus => 'Licht aus';
+
+  @override
+  String get ermittlung_ding_licht_an => 'Licht an';
+
+  @override
+  String get ermittlung_ding_probieren => 'Rütteln';
+
+  @override
   String get ermittlung_verhoer => 'Zur Rede stellen';
 
   @override

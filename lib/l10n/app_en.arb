@@ -1864,5 +1864,12 @@
   "handgriff_tresor_schnell": "Too fast. You cannot hear a thing.",
   "handgriff_notizen": "Notes",
   "handgriff_tipp_zahl": "Listen between {von} and {bis}.",
-  "handgriff_tipp_code": "Number {nr} is {zahl}."
+  "handgriff_tipp_code": "Number {nr} is {zahl}.",
+  "ermittlung_ding_oeffnen": "Open",
+  "ermittlung_ding_schliessen": "Close",
+  "ermittlung_ding_nachsehen": "Look inside",
+  "ermittlung_ding_aufraeumen": "Tidy up",
+  "ermittlung_ding_licht_aus": "Light out",
+  "ermittlung_ding_licht_an": "Light on",
+  "ermittlung_ding_probieren": "Rattle it"
 }

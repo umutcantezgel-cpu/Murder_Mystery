@@ -282,6 +282,14 @@ def lies(d, id_):
         aus['raetsel'].append(r)
     aus['schluesse'] = [b.nimm({'aus': liste(b.id), 'zeilen': b.zeilen()}, 'gibt') for b in d.alle('schluss')]
     aus['ziele'] = [b.nimm({'id': b.id, 'text': titel(b), 'hilfen': b.worte_text('?')}, 'wenn', 'fertig') for b in d.alle('ziel')]
+    aus['dinge'] = []
+    for b in d.alle('ding'):
+        x = b.nimm({'id': b.id, 'zeilen': b.zeilen(), 'fehlt': b.zeilen('!')}, 'zu', 'gibt')
+        for w in b.worte[1:]:
+            if w not in ('offen', 'aus'):
+                raise Fehler(f'Zeile {b.nr}: unbekannt „{w}“')
+            x['stand'] = w
+        aus['dinge'].append({n: v for n, v in x.items() if v != []})
     aus['ereignisse'] = []
     for b in d.alle('ereignis'):
         e = b.nimm({'id': b.id, 'zeilen': b.zeilen()}, 'wenn', 'gibt')
@@ -324,7 +332,7 @@ def bedingungen(o):
     """Alle Merkmale, nach denen ein Kapitel fragt."""
     if isinstance(o, dict):
         for a, b in o.items():
-            if a in ('wenn', 'fertig', 'ende') and isinstance(b, list) and all(isinstance(x, str) for x in b):
+            if a in ('wenn', 'fertig', 'ende', 'zu') and isinstance(b, list) and all(isinstance(x, str) for x in b):
                 for w in b:
                     yield from (t.lstrip('!') for t in w.split('|'))
             elif a == 'braucht' and isinstance(b, str):
@@ -336,7 +344,7 @@ def bedingungen(o):
             yield from bedingungen(x)
 
 
-def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
+def pruefe(k, orte, dinge, figuren, bleibende, ausfuehrlich):
     """Spielt das Kapitel in Gedanken durch: Ist alles erreichbar, geht es zu Ende?"""
     f = []
     fakten = {x['id']: x for x in k.get('fakten', [])}
@@ -345,6 +353,11 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
     for ort in [k['start']] + [s['ort'] for s in k.get('stellen', [])] + list(k.get('personen', {}).values()) + [o for e in k.get('ereignisse', []) for o in list(e.get('personen', {}).values()) + [e.get('zu')]]:
         if isinstance(ort, str) and ort not in orte:
             f.append(f'Ort „{ort}“ gibt es nicht')
+    for x in k.get('dinge', []):
+        if x['id'] not in dinge:
+            f.append(f'Ding „{x["id"]}“ gibt es nicht')
+        if x.get('zu') and not x.get('fehlt'):
+            f.append(f'Ding „{x["id"]}“ ist verschlossen, sagt aber nichts dazu („! “)')
     leute = set(k.get('personen', {})) | {p for e in k.get('ereignisse', []) for p in e.get('personen', {})}
     for p in leute | {g['person'] for g in k.get('gespraeche', [])} | {v['person'] for v in k.get('verhoere', [])}:
         if p not in figuren and p not in neue:
@@ -393,6 +406,9 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
                             if r := h.get('raetsel'):
                                 gib(f'raetsel:{r}', {'gibt': [*raetsel[r].get('gibt', []), *(x for l in raetsel[r].get('funde', {}).values() for x in l)]})
                             gib(m, h)
+            for x in k.get('dinge', []):
+                if f'ding:{x["id"]}' not in getan and gilt(x.get('zu'), da):
+                    gib(f'ding:{x["id"]}', x)
             for g in k.get('gespraeche', []):
                 if plaetze.get(g['person']) is None:
                     continue
@@ -451,7 +467,7 @@ def pruefe(k, orte, figuren, bleibende, ausfuehrlich):
     for x in fakten:
         if x not in da:
             f.append(f'Fakt „{x}“ ist nicht zu finden')
-    for a, praefix in (('stellen', 'stelle'), ('verhoere', 'verhoer'), ('raetsel', 'raetsel'), ('ereignisse', 'ereignis')):
+    for a, praefix in (('stellen', 'stelle'), ('verhoere', 'verhoer'), ('raetsel', 'raetsel'), ('ereignisse', 'ereignis'), ('dinge', 'ding')):
         for x in k.get(a, []):
             if f'{praefix}:{x["id"]}' not in getan:
                 f.append(f'{praefix} „{x["id"]}“ kommt nie dran')
@@ -529,10 +545,11 @@ def main():
         # Eigene Orte der großen Geschichte (die Detektei) liegen neben den Akten.
         ort = ZIEL / 'orte' / akte if (ZIEL / 'orte' / akte).is_dir() else WURZEL / 'content/party' / akte
         r = json.loads((ort / 'raeume.json').read_text(encoding='utf-8'))
-        orte = {o['id'] for o in r['orte']} | {e['id'] for e in r['einrichtung']}
+        dinge = {e['id'] for e in r['einrichtung']} | {t['id'] for t in r['tueren']}
+        orte = {o['id'] for o in r['orte']} | dinge
         figuren = json.loads((ort / 'figuren.json').read_text(encoding='utf-8'))
         kennungen = {x['id'] for x in alle_figuren(figuren)}
-        f = pruefe(k, orte, kennungen, bleibende, id_ == nur)
+        f = pruefe(k, orte, dinge, kennungen, bleibende, id_ == nur)
         ids = {x for x in texte(k) if re.fullmatch(r'[a-z0-9_:.=|!]+', x)}
         f += [f'Text „{t}“ sieht aus wie eine Kennung' for t in d.en if t in ids]
         for x in k.get('fakten', []):

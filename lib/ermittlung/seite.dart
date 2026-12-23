@@ -79,7 +79,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   late final Kapitel _k = widget.geladen.kapitel;
   PartyDaten get _daten => widget.geladen.daten;
   late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _meta.merker, mitgebracht: widget.geladen.mitgebracht, stand: _meta.ermittlungsStand(_k.id));
-  late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, onZiel: _ziel);
+  late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, onZiel: _ziel, onDing: (e) {
+    if (_fenster == null && _szene == null) _zeige(e);
+  });
   final _fokus = FocusNode(debugLabel: 'Ermittlung');
   late final Timer _uhr;
   Timer? _speichern;
@@ -439,7 +441,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       raeume: [
         // Der Raum, in dem man steht, kommt zuerst.
         for (final r in [..._daten.kanon.graph.raeume.values.where((r) => r.id == hier), ..._daten.kanon.graph.raeume.values.where((r) => r.id != hier)])
-          if (_daten.kanon.graph.orte.values.any((o) => o.raum == r.id))
+          if (_daten.kanon.graph.orte.values.any((o) => o.raum == r.id) && _karte.betretbar(r.id))
             (id: r.id, name: r.anzeigename, hier: r.id == hier, leute: leute[r.id] ?? const [], wege: wege[r.id] ?? const [], offen: offen.contains(r.id)),
       ],
     );

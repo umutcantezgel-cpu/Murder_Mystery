@@ -10591,6 +10591,48 @@ abstract class L {
   /// **'Ansprechen'**
   String get ermittlung_sprechen;
 
+  /// No description provided for @ermittlung_ding_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get ermittlung_ding_oeffnen;
+
+  /// No description provided for @ermittlung_ding_schliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get ermittlung_ding_schliessen;
+
+  /// No description provided for @ermittlung_ding_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachsehen'**
+  String get ermittlung_ding_nachsehen;
+
+  /// No description provided for @ermittlung_ding_aufraeumen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufräumen'**
+  String get ermittlung_ding_aufraeumen;
+
+  /// No description provided for @ermittlung_ding_licht_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get ermittlung_ding_licht_aus;
+
+  /// No description provided for @ermittlung_ding_licht_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht an'**
+  String get ermittlung_ding_licht_an;
+
+  /// No description provided for @ermittlung_ding_probieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Rütteln'**
+  String get ermittlung_ding_probieren;
+
   /// No description provided for @ermittlung_verhoer.
   ///
   /// In de, this message translates to:
