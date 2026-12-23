@@ -3537,6 +3537,10 @@
   "@party_intro_naechstes": {
     "description": "Diashow der Einleitung: zum nächsten Bild"
   },
+  "pinnwand_hinweis": "Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.",
+  "@pinnwand_hinweis": {
+    "description": "Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen"
+  },
   "party_intro_bild": "Bild {nr} von {anzahl}",
   "@party_intro_bild": {
     "description": "Diashow der Einleitung: Zähler und Beschriftung für den Bildschirmleser",

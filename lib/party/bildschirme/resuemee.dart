@@ -7,6 +7,7 @@ import '../../stil/stil.dart';
 import '../ersthinweis.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
+import '../pinnwand.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show EinflussResuemee;
 import 'ermittlungsbogen.dart';
@@ -117,7 +118,17 @@ class ResuemeeBildschirm extends StatelessWidget {
 
   /// Die aufgeschlagene Fallakte mit dem Kürzel der Akte als Siegel. Schmal
   /// (gemessen an der Schriftgröße) liegen die Blätter fast bis zum Rand.
-  Widget _mappe(BuildContext context, Widget kind) => LayoutBuilder(
+  Widget _mappe(BuildContext context, Widget kind) {
+    final mappe = _offen(context, kind);
+    if (!Pinnwand.zeigt(context, sitzung)) return mappe;
+    // Am PC hängt darunter die Pinnwand mit allem, was bisher gefunden wurde.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [mappe, const SizedBox(height: MMass.s16), Pinnwand(sitzung: sitzung), const SizedBox(height: MMass.s16)],
+    );
+  }
+
+  Widget _offen(BuildContext context, Widget kind) => LayoutBuilder(
         builder: (context, box) {
           final rand = schmalFuerSchrift(context, box.maxWidth) ? 4.0 : 10.0;
           return Padding(

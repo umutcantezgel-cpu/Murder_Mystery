@@ -7765,6 +7765,12 @@ abstract class L {
   /// **'Nächstes Bild'**
   String get party_intro_naechstes;
 
+  /// Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.'**
+  String get pinnwand_hinweis;
+
   /// Diashow der Einleitung: Zähler und Beschriftung für den Bildschirmleser
   ///
   /// In de, this message translates to:
