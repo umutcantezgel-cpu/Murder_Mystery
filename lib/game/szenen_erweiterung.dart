@@ -49,6 +49,14 @@ abstract interface class SzenenErweiterung {
   bool get exakteFiguren;
 }
 
+/// Optional: Die Kamera zeigt statt des Detektivs das ganze Bild, etwa das
+/// Schloss bei der Ankunft. Der Detektiv bleibt klein im Vordergrund.
+abstract interface class SzenenWeitblick {
+  /// Mitte des Ausschnitts (Welt-Bildkoordinaten) und was hineinpassen soll;
+  /// `null`: Die Kamera folgt wie sonst dem Detektiv.
+  Rect? get weitblick;
+}
+
 /// Optional: ein Gruppenfoto. Alle schauen in die Kamera, der Detektiv steht
 /// mit im Bild, und der Ausschnitt passt sich der Gruppe an.
 abstract interface class SzenenFoto {

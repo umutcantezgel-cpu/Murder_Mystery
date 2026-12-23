@@ -1421,6 +1421,17 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     if (_foto case final f?) _zoomBasis = math.min(size.x / f.ausschnitt.width, size.y / f.ausschnitt.height).clamp(0.4, 4.0);
     _zoom = _zoomBasis * user;
+    // Totale: Der Zoom gleitet zwischen Übersicht und Detektiv.
+    final sitzung = session;
+    final totale = sitzung is SzenenWeitblick && _hasPos ? (sitzung as SzenenWeitblick).weitblick : null;
+    final soll = totale == null ? 0.0 : 1.0;
+    _weit = ruhig || !_camInit ? soll : _weit + (soll - _weit) * (1 - math.exp(-dt * 1.6));
+    if (totale != null) _weitFeld = totale;
+    if (_weit > 0.002) {
+      final frei = _freierBereich();
+      final fern = math.min(frei.width / _weitFeld.width, frei.height / _weitFeld.height).clamp(0.2, 2.6) * user;
+      _zoom = math.exp(math.log(_zoom) * (1 - _weit) + math.log(fern) * _weit);
+    }
     Offset targetCam;
     if (festeKamera != null) {
       targetCam = Iso.toScreen(festeKamera.dx, festeKamera.dy, 0.6);
@@ -1434,6 +1445,9 @@ class MordakteGame extends Game with KeyboardEvents {
       final m = _scene!.map;
       final sp = m.spawn.isNotEmpty ? m.spawn.first : Pt(m.width ~/ 2, m.height ~/ 2);
       targetCam = Iso.toScreen(sp.x + 0.5, sp.y + 0.5, 0.6);
+    }
+    if (_weit > 0.002) {
+      targetCam = Offset.lerp(targetCam, _weitFeld.center - (_freierBereich().center - Offset(size.x / 2, size.y * _camY)) / _zoom, _weit)!;
     }
     final leucht = _leuchtZiel;
     if (leucht != null && !ruhig) {
@@ -2130,6 +2144,7 @@ class MordakteGame extends Game with KeyboardEvents {
     scene.kulisse?.meer?.brandung(c, cull, t);
     scene.kulisse?.moor?.leben(c, cull, t);
     scene.kulisse?.sender?.leben(c, cull, t);
+    scene.kulisse?.schloss?.leben(c, cull, t, nacht: nacht);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
       c.save();
       c.clipPath(_freiluftWelt(scene));
@@ -2398,6 +2413,10 @@ class MordakteGame extends Game with KeyboardEvents {
     if (grad <= 0) return (Taetigkeit.zuhoeren, 1, 1);
     return (f.jubel ? jubel : Taetigkeit.lachen, grad, t);
   }
+
+  /// Wie weit die Kamera in der Totale ist (0 bis 1), und deren Ausschnitt.
+  double _weit = 0;
+  Rect _weitFeld = Rect.zero;
 
   /// Zoom der Vorführung aus dem letzten Bild.
   double _regieZoom = 1;

@@ -3,6 +3,7 @@
 // Aufruf: flutter test tool/bild/ebenen_bogen_test.dart  →  build/bild/ebene_<id>_<nr>.png
 // Dazu Vorspiel und Morgen Station für Station (build/bild/rundgang_<teil>_<nr>.png).
 // TAG=1 zeigt die Ebenen im Morgenlicht.
+// AUFTAKT=1 zeigt das erste Bild vor dem Flug zum Detektiv: die ganze Ebene samt Umgebung.
 // EBENE=<id> für eine Ebene, ORT=x,y für eine Stelle, ZOOM und SKALA wie im Szenenbogen.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -73,15 +74,16 @@ Future<void> _bild(GameSession sitzung, String name) async {
     ..umgebung = const SzenenUmgebung(mitte: ui.Color(0xFF1B1A2A), rand: ui.Color(0xFF0E0D16))
     ..onGameResize(Vector2(breite, hoehe));
   game.userZoom = _zahl('ZOOM', 1);
-  for (var k = 0; k < 60; k++) {
+  final auftakt = _env('AUFTAKT') != null;
+  for (var k = 0; k < (auftakt ? 3 : 60); k++) {
     game.update(1 / 30);
     if (k == 0) await Future<void>.delayed(const Duration(milliseconds: 1));
   }
-  game.stick = const ui.Offset(0.001, 0.06);
+  if (!auftakt) game.stick = const ui.Offset(0.001, 0.06);
   game.update(1 / 60);
   game.stick = ui.Offset.zero;
   for (var k = 0; k < 40; k++) {
-    game.update(1 / 30);
+    game.update(auftakt ? 1 / 200 : 1 / 30);
     // Überblendungen laufen beim Zeichnen weiter.
     final probe = ui.PictureRecorder();
     game.render(ui.Canvas(probe));
