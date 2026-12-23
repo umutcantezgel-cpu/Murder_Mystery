@@ -57,6 +57,10 @@ abstract interface class SzenenWeitblick {
   Rect? get weitblick;
 }
 
+/// Optional: eine Bühne, der man nur zusieht. Es gibt keine eigene Figur im
+/// Bild und keinen Rundflug am Anfang, der Ausschnitt steht sofort.
+abstract interface class SzenenBuehne implements SzenenWeitblick {}
+
 /// Optional: ein Gruppenfoto. Alle schauen in die Kamera, der Detektiv steht
 /// mit im Bild, und der Ausschnitt passt sich der Gruppe an.
 abstract interface class SzenenFoto {

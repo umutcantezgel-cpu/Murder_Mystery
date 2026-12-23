@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/stil/thema.dart';
 
 /// Stellt einen Handgriff bildschirmfüllend auf.
-Future<void> zeigeHandgriff(WidgetTester t, Map<String, Object?> szene, {ValueChanged<HandgriffErgebnis>? onFertig, VoidCallback? onZurueck, Size groesse = const Size(390, 844)}) async {
+Future<void> zeigeHandgriff(WidgetTester t, Map<String, Object?> szene, {PartyDaten? daten, ValueChanged<HandgriffErgebnis>? onFertig, VoidCallback? onZurueck, Size groesse = const Size(390, 844)}) async {
   t.view.physicalSize = groesse;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -14,7 +15,7 @@ Future<void> zeigeHandgriff(WidgetTester t, Map<String, Object?> szene, {ValueCh
     locale: const Locale('de'),
     localizationsDelegates: L.localizationsDelegates,
     supportedLocales: L.supportedLocales,
-    home: Scaffold(body: HandgriffSzene(szene: szene, onFertig: onFertig ?? (_) {}, onZurueck: onZurueck ?? () {})),
+    home: Scaffold(body: HandgriffSzene(szene: szene, daten: daten, onFertig: onFertig ?? (_) {}, onZurueck: onZurueck ?? () {})),
   ));
   await t.pump(const Duration(milliseconds: 50));
 }

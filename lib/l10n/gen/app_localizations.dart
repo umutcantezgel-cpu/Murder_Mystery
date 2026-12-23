@@ -8631,6 +8631,60 @@ abstract class L {
   /// **'Diese Karte scheidet aus.'**
   String get handgriff_tipp_karte;
 
+  /// Hilfe beim Tathergang, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.'**
+  String get handgriff_tat_hilfe;
+
+  /// Knopf und Überschrift: was die Zeugen gesagt haben
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get handgriff_tat_aussagen;
+
+  /// Knopf: den Tathergang ablaufen lassen
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get handgriff_tat_los;
+
+  /// Einwand beim Abspielen, die Figur steht falsch
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war woanders.'**
+  String handgriff_tat_woanders(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur ist nicht aufgestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} fehlt noch.'**
+  String handgriff_tat_fehlt(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur gehört nicht in den Raum
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war gar nicht hier.'**
+  String handgriff_tat_nichthier(String zeit, String name);
+
+  /// Überschrift, wenn der Tathergang stimmt
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get handgriff_tat_stimmt;
+
+  /// Tipp beim Tathergang: eine Figur wird richtig hingestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gehört um diese Zeit hierher.'**
+  String handgriff_tipp_figur(String name);
+
+  /// Tipp beim Tathergang: eine Figur wird weggenommen
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war um diese Zeit nicht hier.'**
+  String handgriff_tipp_weg(String name);
+
   /// Handgriff: so viele Spuren sind gefunden
   ///
   /// In de, this message translates to:

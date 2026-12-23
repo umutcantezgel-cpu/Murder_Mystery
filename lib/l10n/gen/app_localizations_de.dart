@@ -5003,6 +5003,44 @@ class LDe extends L {
   String get handgriff_tipp_karte => 'Diese Karte scheidet aus.';
 
   @override
+  String get handgriff_tat_hilfe =>
+      'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.';
+
+  @override
+  String get handgriff_tat_aussagen => 'Aussagen';
+
+  @override
+  String get handgriff_tat_los => 'Abspielen';
+
+  @override
+  String handgriff_tat_woanders(String zeit, String name) {
+    return '$zeit: $name war woanders.';
+  }
+
+  @override
+  String handgriff_tat_fehlt(String zeit, String name) {
+    return '$zeit: $name fehlt noch.';
+  }
+
+  @override
+  String handgriff_tat_nichthier(String zeit, String name) {
+    return '$zeit: $name war gar nicht hier.';
+  }
+
+  @override
+  String get handgriff_tat_stimmt => 'So war es';
+
+  @override
+  String handgriff_tipp_figur(String name) {
+    return '$name gehört um diese Zeit hierher.';
+  }
+
+  @override
+  String handgriff_tipp_weg(String name) {
+    return '$name war um diese Zeit nicht hier.';
+  }
+
+  @override
   String handgriff_stand(int n, int m) {
     return '$n von $m';
   }

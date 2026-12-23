@@ -5,9 +5,10 @@ Szenen, in denen man selbst Hand anlegt. Es gibt eine Tür für alle:
 ```dart
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 
-HandgriffSzene(szene: szene, onFertig: (e) => …, onZurueck: () => …)
+HandgriffSzene(szene: szene, daten: daten, onFertig: (e) => …, onZurueck: () => …)
 ```
 
+`daten` sind die `PartyDaten` der Akte, nur `tathergang` braucht sie.
 `szene` ist die JSON-Beschreibung, das Feld `handgriff` nennt die Art. `onFertig`
 bekommt ein `HandgriffErgebnis`: `geschafft`, `guete` (3 ohne Hilfe, 2 mit etwas
 Hilfe, 1 mit viel Hilfe) und `gefunden` (Kennungen). Wer abbricht, löst nur
@@ -20,7 +21,8 @@ Tipp, F oder X drückt den goldenen Knopf, Escape oder B geht zurück.
 
 Plätze `x` und `y` sind Hundertstel der freien Fläche, `gross` ist ein Faktor
 (1 ist die übliche Größe), `dreh` sind Grad, Farben sechsstellig ohne `#`.
-Übersetzt werden: `titel`, `auftrag`, `frage`, `ende`, `name`, `text`, `kopf`, `gruss`, `worte`.
+Übersetzt werden: `titel`, `auftrag`, `frage`, `ende`, `name`, `text`, `kopf`, `gruss`, `worte`,
+`aussagen` und die Texte in `einwaende`.
 
 Beispiele zum Abschreiben: `test/handgriffe/szenen.dart`. Ansehen:
 `flutter test tool/bild/handgriff_bogen_test.dart` (Bilder in `build/bild/`,
@@ -91,3 +93,25 @@ kann man darin noch Stellen suchen lassen.
 
 `worte` muss auch in der Übersetzung wörtlich im übersetzten `text` stehen. Eine
 Stelle, die nicht im Text oder auf der fehlenden Hälfte steht, fällt weg.
+
+## `tathergang`: nachstellen, wer wann wo war
+
+Der echte Raum der Akte ist die Bühne. Für jede Uhrzeit zieht man die Figuren an
+ihre Plätze (oder tippt erst die Figur, dann den Platz an). „Abspielen“ lässt sie
+gehen und hält an, sobald etwas nicht stimmen kann. Eine neue Uhrzeit beginnt
+dort, wo die letzte aufhörte. Den Bildausschnitt wählt das Spiel nach den Plätzen.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `ende`, `id` | wie oben; `gefunden` meldet die `id` |
+| `figuren` | Kennungen aus dem Kanon, 2 bis 6 |
+| `plaetze` | `id`, `name` (kurz, ein bis zwei Wörter) und `ort` (Kennung eines Orts der Akte) oder `x`, `y` in Kacheln. 3 bis 7, möglichst in ein oder zwei benachbarten Räumen, mindestens drei Kacheln auseinander |
+| `tuer` | Ort, durch den Figuren kommen und gehen, wenn sie nicht im Bild sind |
+| `aussagen` | Sätze der Zeugen, jederzeit nachzulesen. Aus ihnen muss die Lösung folgen |
+| `momente` | 2 bis 5 Augenblicke, siehe unten |
+
+Ein Augenblick: `zeit` (etwa `20:40`), `text` (ein kurzer Satz), `loesung` je Figur:
+ein Platz, eine Liste erlaubter Plätze oder `-` für „nicht hier“. Wer dort fehlt,
+darf überall stehen. `einwaende` je Figur: der Satz, der beim Widerspruch erscheint
+(sonst „20:40: Tilly war woanders.“), er soll begründen und nicht die Lösung
+nennen. `haltung` je Figur: `liegt` oder `geduckt`.

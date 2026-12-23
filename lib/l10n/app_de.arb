@@ -4391,6 +4391,60 @@
   "@handgriff_tipp_karte": {
     "description": "Tipp beim Vergleich: eine falsche Karte wird durchgestrichen"
   },
+  "handgriff_tat_hilfe": "Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.",
+  "@handgriff_tat_hilfe": {
+    "description": "Hilfe beim Tathergang, am Anfang"
+  },
+  "handgriff_tat_aussagen": "Aussagen",
+  "@handgriff_tat_aussagen": {
+    "description": "Knopf und Überschrift: was die Zeugen gesagt haben"
+  },
+  "handgriff_tat_los": "Abspielen",
+  "@handgriff_tat_los": {
+    "description": "Knopf: den Tathergang ablaufen lassen"
+  },
+  "handgriff_tat_woanders": "{zeit}: {name} war woanders.",
+  "@handgriff_tat_woanders": {
+    "description": "Einwand beim Abspielen, die Figur steht falsch",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_fehlt": "{zeit}: {name} fehlt noch.",
+  "@handgriff_tat_fehlt": {
+    "description": "Einwand beim Abspielen, die Figur ist nicht aufgestellt",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_nichthier": "{zeit}: {name} war gar nicht hier.",
+  "@handgriff_tat_nichthier": {
+    "description": "Einwand beim Abspielen, die Figur gehört nicht in den Raum",
+    "placeholders": {
+      "zeit": {"type": "String"},
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tat_stimmt": "So war es",
+  "@handgriff_tat_stimmt": {
+    "description": "Überschrift, wenn der Tathergang stimmt"
+  },
+  "handgriff_tipp_figur": "{name} gehört um diese Zeit hierher.",
+  "@handgriff_tipp_figur": {
+    "description": "Tipp beim Tathergang: eine Figur wird richtig hingestellt",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "handgriff_tipp_weg": "{name} war um diese Zeit nicht hier.",
+  "@handgriff_tipp_weg": {
+    "description": "Tipp beim Tathergang: eine Figur wird weggenommen",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
   "handgriff_stand": "{n} von {m}",
   "@handgriff_stand": {
     "description": "Handgriff: so viele Spuren sind gefunden",

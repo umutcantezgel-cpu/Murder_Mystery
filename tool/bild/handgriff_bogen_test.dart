@@ -10,10 +10,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/stil/thema.dart';
 
 import '../../test/handgriffe/szenen.dart';
 import '../../test/party_widgets/hilfe.dart';
+import '../../test/party_widgets/klasse_hilfe.dart';
 
 final _rahmen = GlobalKey();
 final _pc = Platform.environment['GERAET'] == 'pc';
@@ -29,7 +31,7 @@ Future<void> bild(WidgetTester t, String name) async {
   });
 }
 
-Future<void> zeige(WidgetTester t, Map<String, Object?> szene) async {
+Future<void> zeige(WidgetTester t, Map<String, Object?> szene, {PartyDaten? daten}) async {
   t.view.physicalSize = (_pc ? const Size(1280, 720) : const Size(390, 844)) * 2;
   t.view.devicePixelRatio = 2;
   addTearDown(t.view.reset);
@@ -41,7 +43,7 @@ Future<void> zeige(WidgetTester t, Map<String, Object?> szene) async {
       locale: const Locale('de'),
       localizationsDelegates: L.localizationsDelegates,
       supportedLocales: L.supportedLocales,
-      home: Scaffold(body: HandgriffSzene(szene: szene, onFertig: (_) {}, onZurueck: () {})),
+      home: Scaffold(body: HandgriffSzene(szene: szene, daten: daten, onFertig: (_) {}, onZurueck: () {})),
     ),
   ));
   await t.pump(const Duration(milliseconds: 100));
@@ -191,6 +193,31 @@ void main() {
     await t.tap(find.byKey(const Key('abdruck-passt')));
     await ruhe(t, 26);
     await bild(t, 'glas_5_beweis');
+    await t.pumpWidget(const SizedBox());
+  });
+
+  szene('halle', (t) async {
+    await zeige(t, hallenSzene, daten: klassenDaten('ravensmoor'));
+    await ruhe(t, 40);
+    await bild(t, 'halle_1');
+    final g = await t.startGesture(t.getCenter(find.byKey(const ValueKey('tatfigur-butler'))));
+    await g.moveBy(const Offset(0, -40));
+    await g.moveTo(Offset(t.view.physicalSize.width / t.view.devicePixelRatio * 0.5, t.view.physicalSize.height / t.view.devicePixelRatio * 0.46));
+    await ruhe(t, 3);
+    await bild(t, 'halle_1b_zieht');
+    await g.up();
+    for (var i = 0; i < 8; i++) {
+      await t.tap(find.byKey(const Key('handgriff-tipp')));
+      await ruhe(t, 3);
+    }
+    await t.tap(find.byKey(const ValueKey('tatzeit-1')));
+    await ruhe(t, 20);
+    await bild(t, 'halle_2_gestellt');
+    await t.tap(find.byKey(const Key('tathergang-los')));
+    await ruhe(t, 34);
+    await bild(t, 'halle_3_spielt');
+    await ruhe(t, 400);
+    await bild(t, 'halle_4_ende');
     await t.pumpWidget(const SizedBox());
   });
 }
