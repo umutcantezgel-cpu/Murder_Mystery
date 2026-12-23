@@ -9,7 +9,10 @@ import 'package:mordakte/geschichte/nachtradio.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../schriften.dart';
+
 void main() {
+  setUpAll(ladeSchriften);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   Future<void> oeffne(WidgetTester t, String ort, MetaStore meta) async {

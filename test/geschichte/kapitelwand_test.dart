@@ -7,15 +7,22 @@ import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
 import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/geschichte/geschichte.dart';
 import 'package:mordakte/geschichte/kapitelwand.dart';
-
+import 'package:mordakte/geschichte/nachtradio.dart';
+import 'package:mordakte/geschichte/zustellung.dart';
+import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../schriften.dart';
 
 void main() {
-  setUpAll(ladeSchriften);
+  setUpAll(() async {
+    await ladeSchriften();
+    // Einmal vorab: Was in der Uhr eines Tests geladen wird, käme im nächsten nie an.
+    await (Ermittlungen.verzeichnis(), Geschichte.laden(), Radiofolge.laden(), Zustellung.laden()).wait;
+  });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('Zu jedem Kapitel gibt es ein Foto', () async {
@@ -66,4 +73,27 @@ void main() {
     await t.pumpWidget(const SizedBox.shrink());
     await t.pump(const Duration(seconds: 1));
   });
+
+  for (final (kuerzel, wort) in const [('de', 'Personenkartei'), ('en', 'Card Index')]) {
+    testWidgets('Die Kopfzeile passt in jedes Fenster: $kuerzel', (t) async {
+      t.view.devicePixelRatio = 1;
+      sprache.value = kuerzel;
+      addTearDown(t.view.reset);
+      addTearDown(() => sprache.value = 'de');
+      final meta = MetaStore.memory()..name = 'Test';
+      await t.pumpWidget(MordakteApp(app: AppState(meta: meta, scenarios: const {}), initialLocation: Routes.geschichte));
+      for (final breite in const [360.0, 900.0, 1000.0, 1080.0, 1120.0, 1280.0, 1920.0]) {
+        t.view.physicalSize = Size(breite, breite < 600 ? 760 : breite * 0.6);
+        for (var i = 0; i < 4; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
+          await t.pump(const Duration(milliseconds: 300));
+        }
+        expect(t.takeException(), isNull, reason: 'Fenster $breite');
+        expect(find.byIcon(Icons.contact_page_outlined), findsOneWidget, reason: 'Fenster $breite');
+      }
+      expect(find.text(wort), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 1));
+    });
+  }
 }
