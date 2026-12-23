@@ -6826,10 +6826,12 @@
   "ermittlung_du": "Du",
   "ermittlung_bericht_schreiben": "Bericht schreiben",
   "ermittlung_luecke": "Lücke",
-  "geschichte_eingang": "Die lange Geschichte",
-  "@geschichte_eingang": {
-    "description": "Startseite am PC: Knopf zu den langen Kapiteln"
-  },
+  "geschichte_plakat": "Der Fall ist gelöst. Etwas fehlt.",
+  "geschichte_plakat_weiter": "Weiter mit „{titel}“.",
+  "@geschichte_plakat_weiter": {"placeholders": {"titel": {"type": "String"}}},
+  "geschichte_umfang": "Geschichte in {kapitel} Kapiteln, etwa {stunden} Stunden",
+  "@geschichte_umfang": {"placeholders": {"kapitel": {"type": "int"}, "stunden": {"type": "int"}}},
+  "geschichte_alle_kapitel": "Alle Kapitel",
   "geschichte_beginnen": "Geschichte beginnen",
   "@geschichte_beginnen": {
     "description": "Große Geschichte: Knopf vor dem ersten Kapitel"

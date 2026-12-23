@@ -12391,11 +12391,29 @@ abstract class L {
   /// **'Lücke'**
   String get ermittlung_luecke;
 
-  /// Startseite am PC: Knopf zu den langen Kapiteln
+  /// No description provided for @geschichte_plakat.
   ///
   /// In de, this message translates to:
-  /// **'Die lange Geschichte'**
-  String get geschichte_eingang;
+  /// **'Der Fall ist gelöst. Etwas fehlt.'**
+  String get geschichte_plakat;
+
+  /// No description provided for @geschichte_plakat_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit „{titel}“.'**
+  String geschichte_plakat_weiter(String titel);
+
+  /// No description provided for @geschichte_umfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschichte in {kapitel} Kapiteln, etwa {stunden} Stunden'**
+  String geschichte_umfang(int kapitel, int stunden);
+
+  /// No description provided for @geschichte_alle_kapitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Kapitel'**
+  String get geschichte_alle_kapitel;
 
   /// Große Geschichte: Knopf vor dem ersten Kapitel
   ///

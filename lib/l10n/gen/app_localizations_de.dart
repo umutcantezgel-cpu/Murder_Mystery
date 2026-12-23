@@ -7340,7 +7340,20 @@ class LDe extends L {
   String get ermittlung_luecke => 'Lücke';
 
   @override
-  String get geschichte_eingang => 'Die lange Geschichte';
+  String get geschichte_plakat => 'Der Fall ist gelöst. Etwas fehlt.';
+
+  @override
+  String geschichte_plakat_weiter(String titel) {
+    return 'Weiter mit „$titel“.';
+  }
+
+  @override
+  String geschichte_umfang(int kapitel, int stunden) {
+    return 'Geschichte in $kapitel Kapiteln, etwa $stunden Stunden';
+  }
+
+  @override
+  String get geschichte_alle_kapitel => 'Alle Kapitel';
 
   @override
   String get geschichte_beginnen => 'Geschichte beginnen';

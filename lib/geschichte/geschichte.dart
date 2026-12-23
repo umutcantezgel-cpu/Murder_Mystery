@@ -77,7 +77,15 @@ class Geschichte {
     final b = inhalte(bundle ?? rootBundle);
     Future<Map<String, Object?>> lies(String p) async => jsonDecode(await b.loadString(p)) as Map<String, Object?>;
     final j = await lies(datei);
-    final alle = ((await lies(_index))['kapitel'] as List).cast<String>();
+    final index = await lies(_index);
+    final alle = (index['kapitel'] as List).cast<String>();
+    final uebersicht = (index['uebersicht'] as Map).cast<String, Object?>();
+    GeschichteKapitel kapitelVon(String id) {
+      final k = uebersicht[id] as Map;
+      String wort(String feld) => ((k[feld] as Map)[sprache.value] ?? (k[feld] as Map)['de']) as String;
+      return (id: id, titel: wort('titel'), untertitel: wort('untertitel'), minuten: k['minuten'] as int);
+    }
+
     String akteVon(String id) => id.substring(0, id.lastIndexOf('_'));
     // Einzeln genannte Kapitel gehören nur dorthin, der Rest ihrer Akte an die Stelle der Akte.
     final teile = (j['teile'] as List).cast<Map<String, Object?>>();
@@ -88,12 +96,6 @@ class Geschichte {
         for (final name in (t['kapitel'] as List).cast<String>())
           if (alle.contains(name)) name else ...alle.where((id) => akteVon(id) == name && !einzeln.contains(id)),
       ];
-      final kapitel = await Future.wait([
-        for (final id in ids)
-          lies('content/ermittlung/${akteVon(id)}/${id.substring(id.lastIndexOf('_') + 1)}.json').then(
-            (k) => (id: id, titel: k['titel'] as String, untertitel: k['untertitel'] as String, minuten: k['minuten'] as int),
-          ),
-      ]);
       aus.add(GeschichteTeil(
         id: t['id'] as String,
         titel: t['titel'] as String,
@@ -102,7 +104,7 @@ class Geschichte {
         text: t['text'] as String,
         bild: t['bild'] as String,
         akte: t['akte'] as String?,
-        kapitel: kapitel,
+        kapitel: [for (final id in ids) kapitelVon(id)],
       ));
     }
     return Geschichte(titel: j['titel'] as String, untertitel: j['untertitel'] as String, text: j['text'] as String, teile: aus);

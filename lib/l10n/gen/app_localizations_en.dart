@@ -7310,7 +7310,20 @@ class LEn extends L {
   String get ermittlung_luecke => 'Gap';
 
   @override
-  String get geschichte_eingang => 'The long story';
+  String get geschichte_plakat => 'The case is solved. Something is missing.';
+
+  @override
+  String geschichte_plakat_weiter(String titel) {
+    return 'Next up: “$titel”.';
+  }
+
+  @override
+  String geschichte_umfang(int kapitel, int stunden) {
+    return 'Story in $kapitel chapters, about $stunden hours';
+  }
+
+  @override
+  String get geschichte_alle_kapitel => 'All chapters';
 
   @override
   String get geschichte_beginnen => 'Begin the story';
