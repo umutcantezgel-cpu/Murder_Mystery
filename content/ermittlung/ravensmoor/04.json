@@ -1,0 +1,2184 @@
+{
+ "format": "ermittlung/1",
+ "id": "ravensmoor_04",
+ "akte": "ravensmoor",
+ "nr": 4,
+ "titel": "Ein Mann namens Henry",
+ "untertitel": "Doktor Marsh hat einen Kasten, der nicht aufgeht, und eine Vergangenheit, die es auch nicht tut.",
+ "minuten": 55,
+ "start": "am_lesesessel",
+ "zeit": "nacht",
+ "braucht": [
+  "f_ort_marsh",
+  "f_ort_crane",
+  "f_haushalt",
+  "rm_alibi_constance",
+  "rm_alibi_julian"
+ ],
+ "nimmt": [
+  "f_marsh_kasten",
+  "f_mappe",
+  "f_taschentuch",
+  "rm_crane_knapp",
+  "rm_crane_rechnung",
+  "f_silas_draussen",
+  "f_spitz",
+  "rm_plan"
+ ],
+ "tot": [
+  "edmund"
+ ],
+ "vorspann": [
+  "Eine Diele knarrt unter deinem Fuß. In der Bibliothek geht eine Kerze aus.",
+  "Als du eintrittst, ist der Chemiekasten zu, und Doktor Marsh kommt dir schon entgegen. Sie geht wie jemand, der es eilig hat und es nicht zeigen will.",
+  "Ich sehe nach Lady Constance, sagt sie. Das ist mein Beruf.",
+  "Das letzte Wort sagt sie sehr deutlich.",
+  "In der Bibliothek riecht es nach Karbol und nach angesengtem Papier."
+ ],
+ "abspann": [
+  "Es ist kurz vor halb fünf. Der Regen hat aufgehört, und zum ersten Mal hört man den Fluss.",
+  "Dann läutet im Speisesaal eine Glocke. Einmal, zweimal, sehr laut.",
+  "Mr Crane steht auf einem Stuhl. In der einen Hand hält er die Glocke. In der anderen hält er eine Flasche mit der Aufschrift „Fingerhut“.",
+  "Meine Herrschaften, sagt er. Ich behaupte nichts. Ich halte nur etwas hoch."
+ ],
+ "personen": {
+  "aerztin": "bei_witwe",
+  "witwe": "treffpunkt_salon",
+  "neffe": "am_kartentisch",
+  "anwalt": "an_der_anrichte",
+  "koechin": "bei_koechin",
+  "gaertner": "bei_gaertner",
+  "zofe": "bei_zofe",
+  "butler": "bei_butler",
+  "edmund": "bei_edmund"
+ },
+ "fakten": [
+  {
+   "id": "f_waerme",
+   "titel": "Kalte Hände",
+   "text": "Doktor Marsh sagt, sie habe sich an der Kerze nur die Hände gewärmt. Sie hatte dabei ein Papier darin.",
+   "art": "aussage"
+  },
+  {
+   "id": "rm_herz",
+   "titel": "Lord Edmunds schwaches Herz",
+   "text": "Doktor Marsh gab ihm seit dem Winter Tropfen. Ein paar helfen. Zu viele würden ein Herz anhalten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_marsh_tuer",
+   "titel": "Marsh sagt: Crane ging hinaus",
+   "text": "Nach dem Donner hörte sie seine Knie und dann die Tür. Als das Licht wieder anging, saß er da und atmete schnell.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_diplom",
+   "titel": "Das Diplom von Henry Marsh",
+   "text": "Es steckte im Deckel des Chemiekastens. Eine Ecke ist angesengt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Der Doktortitel wird verliehen an",
+    "Mr Henry Marsh",
+    "im Juni achtzehnhundertvierundsiebzig."
+   ]
+  },
+  {
+   "id": "rm_drohung",
+   "titel": "Lord Edmunds Zettel an Doktor Marsh",
+   "text": "Er steckte bei dem Diplom. Blauschwarze Tinte.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Doktor Marsh,",
+    "ich weiß, wer Henry war.",
+    "Morgen beim Frühstück sage ich es allen.",
+    "E. R."
+   ]
+  },
+  {
+   "id": "f_foto",
+   "titel": "Zwei Kinder und eine Arzttasche",
+   "text": "Ein Junge und ein Mädchen, sieben und acht Jahre alt. Auf der Rückseite stehen ein paar Worte in Geheimschrift.",
+   "art": "ding"
+  },
+  {
+   "id": "rm_henry",
+   "titel": "„Henry ist tot. Ich mache weiter.“",
+   "text": "Das hat Helena Marsh auf die Rückseite des Kinderfotos geschrieben, in der Geheimschrift, die nur sie und ihr Bruder kannten.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "rm_patienten",
+   "titel": "Der Patient mit den Ohren",
+   "text": "Doktor Marsh hat etwas bemerkt und nur in ihren Bericht geschrieben.",
+   "art": "schrift",
+   "amRand": true,
+   "bleibt": true,
+   "zeilen": [
+    "Schläft kaum. Klagt nie.",
+    "Hat dieselben Ohren wie der Erste.",
+    "Ich sage nichts."
+   ]
+  },
+  {
+   "id": "rm_bericht_luecke",
+   "titel": "Seite vier fehlt",
+   "text": "Der Bericht von Doktor Marsh hört um fünf nach elf mitten im Satz auf. Die Seite über den Donnerschlag ist verschwunden.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_knoepfe",
+   "titel": "Siebzehn Jahre in einem Glas",
+   "text": "Doktor Marsh nimmt von armen Leuten nur einen Knopf. Das Glas ist voll. Auf dem Deckel steht ein H.",
+   "art": "ding"
+  },
+  {
+   "id": "rm_fingerhut",
+   "titel": "Eine Flasche Fingerhut",
+   "text": "Herztropfen für Lord Edmund, in der Tasche von Doktor Marsh. Die Flasche ist halb leer.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_pell_zettel",
+   "titel": "Es gab zwei Zettel",
+   "text": "Pell brachte Doktor Marsh nach dem Dinner einen Zettel. Lord Edmund hatte zwei geschrieben. Der zweite war noch nicht trocken.",
+   "art": "aussage",
+   "amRand": true,
+   "bleibt": true
+  },
+  {
+   "id": "f_finger",
+   "titel": "Tillys Finger",
+   "text": "Doktor Marsh hat Tilly den Finger wieder angenäht und dafür nur einen Knopf genommen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_holzloeffel",
+   "titel": "Ein Holzlöffel hinter dem Vorhang",
+   "text": "Er lag im Speisesaal hinter dem Vorhang. Mehl in Ohrhöhe verrät, wie lange dort jemand stand.",
+   "art": "ding"
+  },
+  {
+   "id": "rm_crane_tuer",
+   "titel": "Crane hörte eine Tür",
+   "text": "Erst hörte er die Feder, dann nichts mehr und dann eine Tür. Wer hinausging, sagt er nicht. Er lässt dich rechnen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_spital",
+   "titel": "Fünfhundert Pfund für das Krankenhaus",
+   "text": "Im alten Testament bekommt das Krankenhaus im Dorf fünfhundert Pfund. Im neuen nichts.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "rm_hobbs_streit",
+   "titel": "„Morgen ist Schluss mit Henry“",
+   "text": "Das hat Lord Edmund beim Dinner leise zu Doktor Marsh gesagt. Mrs Hobbs stand hinter dem Vorhang. Sie sagt, er sah dabei zufrieden aus.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_grab",
+   "titel": "Reihe vier, unter der Birke",
+   "text": "Silas mäht auf dem Friedhof. Henry Marsh, Arzt, liegt dort seit siebzehn Jahren. Er wurde dreiundzwanzig.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "rm_marsh_wahr",
+   "titel": "„Ich habe die Tür aufgemacht“",
+   "text": "Henry Marsh starb einen Monat nach seinem Diplom. Seine Schwester Helena macht seit siebzehn Jahren seine Arbeit. Sie sagt, Seite vier ihres Berichts beweise, dass sie beim Donner in der Bibliothek war.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "chemiekasten",
+   "ort": "am_chemiekasten",
+   "titel": "Der Chemiekasten",
+   "text": [
+    "Ein schwarzer Kasten mit Messingecken. Auf dem Deckel steht in Gold: „H. Marsh“. Neben dem Schloss sind viele kleine Kratzer. Jemand öffnet ihn oft im Dunkeln.",
+    "Du hast sie gefragt, ob du hineinsehen darfst. Sie hat Nein gesagt. Manche Türen macht man trotzdem auf und entschuldigt sich danach."
+   ],
+   "wenn": [
+    "thema:aerztin_feuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss",
+     "text": "Das kleine Schloss mit einer Haarnadel öffnen",
+     "zeilen": [
+      "Der Deckel springt auf. Du sagst leise: Verzeihung."
+     ],
+     "raetsel": "r_schloss"
+    },
+    {
+     "id": "faecher",
+     "text": "In die Fächer sehen",
+     "zeilen": [
+      "Vier Reihen Gläser, alle beschriftet, alle voll. Ein kleiner Brenner. Eine Tüte Bonbons mit der Aufschrift „Für tapfere Leute“. Es sind nur noch zwei da."
+     ],
+     "wenn": [
+      "griff:chemiekasten.schloss"
+     ]
+    },
+    {
+     "id": "deckel",
+     "text": "Das Futter im Deckel untersuchen",
+     "zeilen": [
+      "Du legst alles vor dich hin, genau in der Reihenfolge, in der es im Deckel lag. Sie hat es oft herausgenommen. Die Ecken sind ganz weich."
+     ],
+     "gibt": [
+      "rm_diplom",
+      "rm_drohung",
+      "f_foto"
+     ],
+     "wenn": [
+      "griff:chemiekasten.schloss"
+     ],
+     "raetsel": "r_deckel"
+    }
+   ]
+  },
+  {
+   "id": "lesetisch",
+   "ort": "table_4_3",
+   "titel": "Der Lesetisch",
+   "text": [
+    "Du legst das Foto unter die Lampe. Auf der Rückseite steht in Kinderschrift: „Nur für H. und H.“ Darunter hat jemand viel später noch eine Zeile geschrieben, in derselben Geheimschrift."
+   ],
+   "wenn": [
+    "f_foto"
+   ],
+   "handgriffe": [
+    {
+     "id": "schrift",
+     "text": "Die Geheimschrift lesen",
+     "zeilen": [
+      "Die Kinderschrift ist fröhlich und schief. Die letzte Zeile ist gerade. Sie wurde sehr langsam geschrieben."
+     ],
+     "gibt": [
+      "rm_henry"
+     ],
+     "raetsel": "r_schrift"
+    }
+   ]
+  },
+  {
+   "id": "pult",
+   "ort": "desk_8_5",
+   "titel": "Das Pult in der Bibliothek",
+   "text": [
+    "Schwarze Eisentinte, eine kratzige Feder, drei beschriebene Bögen. Die Schrift sieht aus, als wäre ein sehr kluges Huhn darübergelaufen."
+   ],
+   "wenn": [
+    "thema:aerztin_feuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "patienten",
+     "text": "Die Patienten ohne Namen lesen",
+     "zeilen": [
+      "Du kennst sie alle. Sie hat keinen einzigen Namen geschrieben, und trotzdem sitzen sie da, so deutlich wie beim Dinner."
+     ],
+     "gibt": [
+      "rm_patienten"
+     ],
+     "raetsel": "r_patienten"
+    },
+    {
+     "id": "seiten",
+     "text": "Die Seiten nach der Zeit ordnen",
+     "zeilen": [
+      "Die dritte Seite hört um fünf nach elf auf, mitten im Satz. Unten rechts steht: „weiter auf Seite vier“. Eine Seite vier gibt es nicht."
+     ],
+     "gibt": [
+      "rm_bericht_luecke"
+     ],
+     "raetsel": "r_seiten"
+    }
+   ]
+  },
+  {
+   "id": "garderobe",
+   "ort": "an_der_garderobe",
+   "titel": "Die Garderobe",
+   "text": [
+    "Nasse Mäntel, trockene Mäntel und eine braune Arzttasche. Sie ist nicht abgeschlossen. Eine Ärztin muss schnell an alles herankommen."
+   ],
+   "wenn": [
+    "thema:aerztin_feuer"
+   ],
+   "handgriffe": [
+    {
+     "id": "tasche",
+     "text": "In die Arzttasche sehen",
+     "zeilen": [
+      "Verbände, ein Hörrohr, eine Stoffpuppe mit einem Arm in der Schlinge. Und eine Flasche, auf der steht: „Fingerhut. Für E. R. Nur tropfenweise.“ Sie ist halb leer."
+     ],
+     "gibt": [
+      "rm_fingerhut"
+     ]
+    },
+    {
+     "id": "knopfglas",
+     "text": "Das Glas mit den Knöpfen ansehen",
+     "zeilen": [
+      "Ganz unten in der Tasche steht ein Einmachglas voller Knöpfe. Auf dem Deckel klebt ein Schild mit einem einzigen Buchstaben: H.",
+      "Als du das Glas zurückstellst, klingt es wie leiser Applaus."
+     ],
+     "gibt": [
+      "f_knoepfe"
+     ],
+     "wenn": [
+      "griff:garderobe.tasche"
+     ],
+     "raetsel": "r_knoepfe"
+    },
+    {
+     "id": "mantel",
+     "text": "Mr Cranes Mantel abtasten",
+     "zeilen": [
+      "Leer. Sogar die Mottenkugel ist weg. Mr Crane hat seine Taschen heute Abend ausgeräumt."
+     ],
+     "wenn": [
+      "rm_crane_tuer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vorhang",
+   "ort": "an_den_leuchtern",
+   "titel": "Der Vorhang neben der Küchentür",
+   "text": [
+    "Hinter dem schweren Vorhang ist gerade genug Platz für eine Person, die nicht gesehen werden will. Auf dem Boden liegt ein Holzlöffel. Am Vorhang klebt Mehl, ungefähr in Ohrhöhe."
+   ],
+   "gibt": [
+    "f_holzloeffel"
+   ],
+   "wenn": [
+    "rm_drohung"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "aerztin",
+   "gruss": [
+    "Doktor Marsh misst Lady Constances Puls. Sie zählt länger, als ein Puls braucht.",
+    {
+     "wer": "aerztin",
+     "text": "Sie schläft. Leise, bitte."
+    }
+   ],
+   "themen": [
+    {
+     "id": "aerztin_feuer",
+     "frage": "Was wollten Sie vorhin verbrennen?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Nichts. Ich habe mir die Hände an der Kerze gewärmt."
+      },
+      {
+       "wer": "ich",
+       "text": "Dabei hatten Sie ein Papier in der Hand."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Es war ein kaltes Papier."
+      },
+      "Sie wird rot. Es steht ihr nicht, und das weiß sie."
+     ],
+     "gibt": [
+      "f_waerme"
+     ]
+    },
+    {
+     "id": "aerztin_herz",
+     "frage": "War Lord Edmund krank?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Sein Herz war schwach. Schon seit dem Winter. Ich habe ihm Tropfen gegeben und ihm Treppen verboten."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat er sich daran gehalten?"
+      },
+      {
+       "wer": "aerztin",
+       "text": "Er hat seitdem jeden Tag zwei Treppen mehr genommen. Um mir zu zeigen, wer hier der Herr ist."
+      }
+     ],
+     "gibt": [
+      "rm_herz"
+     ],
+     "wenn": [
+      "thema:aerztin_feuer"
+     ]
+    },
+    {
+     "id": "aerztin_bericht",
+     "frage": "Sie haben beim Donner an einem Bericht geschrieben?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Er liegt auf dem Pult in der Bibliothek. Lesen Sie ihn. Falls Sie es können."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Es stehen Patienten darin. Ich habe die Namen weggelassen. Das macht man so."
+      }
+     ],
+     "wenn": [
+      "thema:aerztin_feuer"
+     ]
+    },
+    {
+     "id": "aerztin_moor",
+     "frage": "Warum sind Sie ausgerechnet hierhergekommen?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Weil der alte Arzt gestorben war und kein neuer kommen wollte. Es regnet. Die Wege sind schlecht. Die Leute bezahlen mit Rüben."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Wo niemand hinwill, fragt auch niemand nach."
+      },
+      "Den zweiten Satz hätte sie gern zurück. Man sieht es an ihrem Kinn."
+     ],
+     "wenn": [
+      "thema:aerztin_herz"
+     ]
+    },
+    {
+     "id": "aerztin_seite",
+     "frage": "In Ihrem Bericht fehlt die letzte Seite.",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Das kann nicht sein. Es sind vier. Ich nummeriere sie."
+      },
+      {
+       "wer": "ich",
+       "text": "Es sind drei."
+      },
+      "Zum ersten Mal heute Nacht sieht sie wirklich erschrocken aus.",
+      {
+       "wer": "aerztin",
+       "text": "Sie lag obenauf. Als Pell rief, lag sie obenauf."
+      }
+     ],
+     "wenn": [
+      "rm_bericht_luecke"
+     ]
+    },
+    {
+     "id": "aerztin_tuer",
+     "frage": "Mr Crane hat nach dem Donner eine Tür gehört.",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Natürlich hat er sie gehört. Er ist ja hindurchgegangen. Erst knackten seine Knie und dann die Klinke."
+      },
+      {
+       "wer": "ich",
+       "text": "Er tut so, als wären Sie es gewesen."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Ich habe geschrieben. Im Dunkeln. Man wird darin sehr gut, wenn man nachts gerufen wird."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Ich dachte, er sucht eine Lampe. Als das Licht wieder anging, saß er da wie vorher. Nur atmete er schneller."
+      }
+     ],
+     "gibt": [
+      "rm_marsh_tuer"
+     ],
+     "wenn": [
+      "rm_crane_tuer"
+     ]
+    },
+    {
+     "id": "aerztin_henry",
+     "frage": "Haben Sie einen Bruder?",
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "In Schottland. Er schreibt selten."
+      },
+      "Sie hat das schon oft gesagt. Es ist ganz glatt vom vielen Benutzen."
+     ],
+     "wenn": [
+      "rm_diplom|rm_grab"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_fingerhut"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Das sind die Tropfen für sein Herz. Ein paar am Morgen helfen ihm. Zu viele würden es anhalten."
+      },
+      {
+       "wer": "ich",
+       "text": "Die Flasche ist halb leer."
+      },
+      {
+       "wer": "aerztin",
+       "text": "Sie ist halb voll. Er hatte sie seit dem Winter."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_knoepfe"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Den gelben hat mir ein Vierjähriger gegeben. Er hat ihn vorher selbst abgebissen. Als Anzahlung."
+      },
+      "Zum ersten Mal lächelt sie. Es dauert ungefähr so lange wie ein Pulsschlag."
+     ]
+    },
+    {
+     "fakt": [
+      "f_foto"
+     ],
+     "zeilen": [
+      "Sie streicht mit dem Daumen über die beiden Mützen.",
+      {
+       "wer": "aerztin",
+       "text": "Woher haben Sie das?"
+      },
+      "Ihre Stimme ist ganz leise. Du würdest jetzt gern etwas anderes in der Hand halten."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_patienten"
+     ],
+     "zeilen": [
+      "Sie nimmt dir den Bericht aus der Hand.",
+      {
+       "wer": "aerztin",
+       "text": "Das mit den Ohren hätte ich nicht aufschreiben sollen."
+      },
+      {
+       "wer": "ich",
+       "text": "Was bedeutet es?"
+      },
+      {
+       "wer": "aerztin",
+       "text": "Vielleicht nichts. Ohren sind nur Ohren. Fragen Sie die Leute, denen sie gehören."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_haushalt"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Zehn Pfund im Monat. Davon habe ich Decken gekauft und einen Ofen und einmal eine Geige. Der Junge hatte sonst nichts, wofür es sich lohnte, gesund zu werden."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_taschentuch"
+     ],
+     "zeilen": [
+      {
+       "wer": "aerztin",
+       "text": "Das hatten wir schon. Tee. Und scharf gebügelt. Ich bügle nie."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "aerztin",
+     "text": "Das kann ich Ihnen nicht erklären. Und das liegt diesmal nicht an der Diskretion."
+    },
+    {
+     "wer": "aerztin",
+     "text": "Bitte leiser. Sie hat endlich aufgehört zu träumen."
+    }
+   ]
+  },
+  {
+   "person": "butler",
+   "gruss": [
+    "Pell steht neben der Standuhr. Er sieht nicht aus, als würde er warten. Er sieht aus, als wäre er dort aufgestellt worden.",
+    {
+     "wer": "butler",
+     "text": "Darf ich Ihnen etwas bringen? Ich würde sehr gern etwas bringen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "butler_marsh",
+     "frage": "Wie standen Lord Edmund und Doktor Marsh zueinander?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Sie stritten jeden ersten Montag. Über Treppen. Danach verlangte Seine Lordschaft immer ein zweites Ei."
+      },
+      {
+       "wer": "ich",
+       "text": "Er mochte sie also."
+      },
+      {
+       "wer": "butler",
+       "text": "Er hatte in solchen Fällen immer Appetit."
+      }
+     ],
+     "wenn": [
+      "thema:aerztin_feuer"
+     ]
+    },
+    {
+     "id": "butler_zettel",
+     "frage": "Haben Sie Doktor Marsh gestern einen Zettel gebracht?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Nach dem Dinner. Auf dem kleinen Tablett. Sie las ihn im Stehen."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "butler",
+       "text": "Dann fragte sie, ob das alles sei. Ich sagte, Seine Lordschaft habe von zwei Zetteln gesprochen. Der andere sei noch nicht trocken."
+      }
+     ],
+     "gibt": [
+      "f_pell_zettel"
+     ],
+     "wenn": [
+      "rm_drohung"
+     ]
+    },
+    {
+     "id": "butler_knopf",
+     "frage": "In Doktor Marshs Glas liegt ein Knopf von Ihnen.",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Eine Erkältung. Im Jahr achtundachtzig. Ich hatte sie im Dienst nicht erwähnt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und sie hat es trotzdem gemerkt?"
+      },
+      {
+       "wer": "butler",
+       "text": "Ich hatte beim Servieren geniest. In die Serviette, selbstverständlich. Seine Lordschaft ließ mich daraufhin drei Tage ins Bett legen. Er brachte mir selbst die Suppe."
+      },
+      "Er sieht auf seine Hände.",
+      {
+       "wer": "butler",
+       "text": "Er hat sie verschüttet. Auf der ganzen Treppe. Ich habe es nie wieder ganz herausbekommen."
+      }
+     ],
+     "wenn": [
+      "f_knoepfe"
+     ]
+    },
+    {
+     "id": "butler_schlaf",
+     "frage": "Schlafen Sie eigentlich nie?",
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Selten. Ich höre immer auf die Glocke. Auch wenn sie nicht läutet."
+      },
+      "Er hört auch jetzt. Man sieht es an der Art, wie er den Kopf hält. Lord Edmund hat den Kopf auch so gehalten."
+     ],
+     "wenn": [
+      "rm_patienten"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_fingerhut"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Drei Tropfen, jeden Morgen, in den Tee. Ich habe mitgezählt. Es waren immer drei."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_crane_tuer"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "In der Halle war es dunkel, Mylord. Verzeihung. Es war dunkel, wollte ich sagen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_grab"
+     ],
+     "zeilen": [
+      {
+       "wer": "butler",
+       "text": "Silas erzählt nicht viel. Wenn er etwas erzählt, sollte man es glauben."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "butler",
+     "text": "Ich bringe Ihnen gern eine Decke. Dazu eine Antwort habe ich nicht."
+    },
+    {
+     "wer": "butler",
+     "text": "Verzeihung. Ich war mit den Gedanken bei der Glocke."
+    }
+   ]
+  },
+  {
+   "person": "zofe",
+   "gruss": [
+    "Tilly steht vor dem Spiegel in der Halle und übt ein ernstes Gesicht.",
+    {
+     "wer": "zofe",
+     "text": "Für die Polizei. Geht das so? Oder sehe ich schuldig aus?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofe_marsh",
+     "frage": "Kennen Sie Doktor Marsh gut?",
+     "zeilen": [
+      "Sie hält einen Finger hoch. Quer darüber läuft eine Narbe, fein wie ein Haar.",
+      {
+       "wer": "zofe",
+       "text": "Den hat sie mir wieder angenäht. Letztes Jahr, nach der Sache mit der Mangel. Sie hat dabei Gedichte aufgesagt, damit ich nicht hinsehe."
+      },
+      {
+       "wer": "zofe",
+       "text": "Sie hat nichts dafür genommen. Nur einen Knopf. Sie sagt, sie sammelt Knöpfe von Leuten, die wieder gesund sind."
+      }
+     ],
+     "gibt": [
+      "f_finger"
+     ],
+     "wenn": [
+      "thema:aerztin_feuer"
+     ]
+    },
+    {
+     "id": "zofe_nadel",
+     "frage": "Danke für die Haarnadel.",
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Gern. Ging es um eine Tür oder um einen Kasten? Nein, sagen Sie es nicht. Doch. Nein."
+      }
+     ],
+     "wenn": [
+      "griff:chemiekasten.schloss"
+     ]
+    },
+    {
+     "id": "zofe_schere",
+     "frage": "Schneiden Sie noch Schattenbilder?",
+     "zeilen": [
+      "Sie zieht ein Stück schwarzes Papier aus der Schürze. Es soll Mrs Hobbs sein. Es ist eindeutig ein Kürbis.",
+      {
+       "wer": "zofe",
+       "text": "Mr Crane sagt, ich habe eine ruhige Hand. Er sagt, das kann man in London brauchen."
+      }
+     ],
+     "wenn": [
+      "gruss:zofe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_diplom"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Mr Henry? Aber auf dem Knopfglas steht doch auch H. Ich dachte immer, das heißt Hoffentlich."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_fingerhut"
+     ],
+     "zeilen": [
+      {
+       "wer": "zofe",
+       "text": "Das sind die Blumen hinten an der Hecke! Silas sagt, die sind giftig und hübsch, wie meine Tante."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zofe",
+     "text": "Ich mache jetzt ein Gesicht, als wüsste ich es. Aber ich weiß es nicht."
+    },
+    {
+     "wer": "zofe",
+     "text": "Keine Ahnung. Darf man das der Polizei sagen?"
+    }
+   ]
+  },
+  {
+   "person": "anwalt",
+   "gruss": [
+    "Mr Crane sitzt an der Anrichte und isst kalten Pudding. Er tut es mit Messer und Gabel.",
+    {
+     "wer": "anwalt",
+     "text": "Trauer macht hungrig. Streng genommen ist das wissenschaftlich noch nicht bewiesen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "anwalt_dunkel",
+     "frage": "Was haben Sie in der Bibliothek gehört, als es dunkel war?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Erst die Feder. Dann nichts mehr. Dann eine Tür."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer ging hinaus?"
+      },
+      {
+       "wer": "anwalt",
+       "text": "Es war dunkel. Ich schwöre grundsätzlich nur bei Licht. Aber rechnen Sie selbst. Zwei Personen waren im Raum. Eine davon bin ich."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie meinen, es war Doktor Marsh?"
+      },
+      {
+       "wer": "anwalt",
+       "text": "Das haben Sie gesagt. Ich habe nur gerechnet."
+      },
+      "Er schneidet dem Pudding eine Ecke ab, sehr gerade."
+     ],
+     "gibt": [
+      "rm_crane_tuer"
+     ],
+     "wenn": [
+      "rm_bericht_luecke"
+     ]
+    },
+    {
+     "id": "anwalt_recht",
+     "frage": "Was geschieht mit jemandem, der ohne Diplom behandelt?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Zwanzig Pfund Strafe. Streng genommen jedes Mal, wenn jemand Doktor sagt. Wer nicht zahlen kann, geht ins Gefängnis."
+      },
+      {
+       "wer": "ich",
+       "text": "Auch wenn sie damit Kinder rettet?"
+      },
+      "Er legt das Messer hin.",
+      {
+       "wer": "anwalt",
+       "text": "Sie. Sieh an."
+      },
+      "Erst als er schon weiterisst, merkst du, was du da gesagt hast."
+     ],
+     "wenn": [
+      "rm_diplom"
+     ]
+    },
+    {
+     "id": "anwalt_spital",
+     "frage": "Was bekommt das Krankenhaus im alten Testament?",
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Fünfhundert Pfund. Im neuen: nichts. Ich ziehe daraus keinen Schluss. Ich lasse ihn nur offen herumliegen."
+      }
+     ],
+     "gibt": [
+      "f_spital"
+     ],
+     "wenn": [
+      "thema:anwalt_dunkel"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_mappe"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ja, der Satz geht weiter. Bis ich mit Doktor Marsh gesprochen habe. Sätze tun das manchmal."
+      },
+      {
+       "wer": "ich",
+       "text": "Das hatten Sie eben nicht erwähnt."
+      },
+      {
+       "wer": "anwalt",
+       "text": "Sie hatten nicht gefragt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_bericht_luecke"
+     ],
+     "zeilen": [
+      "Er kaut. Er kaut sehr gründlich.",
+      {
+       "wer": "anwalt",
+       "text": "Papier verschwindet. Das ist seine Natur. Es will zurück in den Wald."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_marsh_tuer"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ich? Meine Knie knacken auch im Sitzen. Bitte sehr."
+      },
+      "Er führt es vor. Es knackt tatsächlich."
+     ]
+    },
+    {
+     "fakt": [
+      "rm_drohung"
+     ],
+     "zeilen": [
+      "Er liest den Zettel und lächelt zum ersten Mal in dieser Nacht. Es sieht ungeübt aus.",
+      {
+       "wer": "anwalt",
+       "text": "„Morgen beim Frühstück sage ich es allen.“ Nun, das hat sich erledigt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_fingerhut"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Fingerhut. Hochinteressant. Halb leer, sagen Sie?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_holzloeffel"
+     ],
+     "zeilen": [
+      {
+       "wer": "anwalt",
+       "text": "Ein Löffel. Er gehört vermutlich zur Suppe."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "anwalt",
+     "text": "Kein Kommentar. Den sage ich sehr gern."
+    },
+    {
+     "wer": "anwalt",
+     "text": "Dafür müsste ich den Pudding abstellen."
+    }
+   ]
+  },
+  {
+   "person": "koechin",
+   "gruss": [
+    "Kartoffeln, Möhren, Zwiebeln. Mrs Hobbs hat das ganze Gemüse des Hauses geschält. Jetzt sieht sie die Äpfel an.",
+    {
+     "wer": "koechin",
+     "text": "Das gibt eine Suppe, da kann das ganze Moor von essen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "koechin_marsh",
+     "frage": "Was halten Sie von Doktor Marsh?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Die hat im Winter drei Nächte im Dorf gesessen, beim kleinen Tom. Ohne zu schlafen. Der Tom läuft jetzt wieder und klaut mir die Birnen."
+      },
+      {
+       "wer": "koechin",
+       "text": "Wer so was macht, der darf bei mir in der Küche sitzen. Das darf sonst nur die Katze."
+      }
+     ],
+     "wenn": [
+      "thema:aerztin_feuer"
+     ]
+    },
+    {
+     "id": "koechin_loeffel",
+     "frage": "Vermissen Sie einen Löffel?",
+     "zeilen": [
+      "Sie fasst an ihr Schürzenband. Da steckt nichts.",
+      {
+       "wer": "koechin",
+       "text": "Der ist in der Wäsche."
+      }
+     ],
+     "wenn": [
+      "f_holzloeffel"
+     ]
+    },
+    {
+     "id": "koechin_neffe",
+     "frage": "Schläft Julian endlich?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Wie ein Stein. Mit dem Gesicht in den Karten. Das hat er schon mit fünf gemacht, nur war es da Grießbrei."
+      },
+      {
+       "wer": "koechin",
+       "text": "Ich hab ihm eine Decke gebracht. Als er wach war, hätte er sie nicht genommen."
+      }
+     ],
+     "wenn": [
+      "gruss:koechin"
+     ]
+    },
+    {
+     "id": "koechin_silas",
+     "frage": "Hat Silas etwas gesagt?",
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Einmal „Danke“. Da hab ich mir gleich Sorgen gemacht."
+      }
+     ],
+     "wenn": [
+      "gruss:koechin"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_diplom"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Henry. Soso."
+      },
+      "Sie legt das Messer hin und wischt sich die Hände ab.",
+      {
+       "wer": "koechin",
+       "text": "Wissen Sie, was ich glaube? Ein Husten liest kein Diplom."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_fingerhut"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Die Tropfen kamen immer in den Morgentee. Abends nie. Er hat sonst Herzklopfen gekriegt und das ganze Haus umgeräumt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_crane_knapp"
+     ],
+     "zeilen": [
+      {
+       "wer": "koechin",
+       "text": "Kaum noch was da? Er hat mir im August eine neue Kupferpfanne gekauft. Die hat mehr gekostet als mein Bett."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "koechin",
+     "text": "Das können Sie da hinlegen. Neben die Schalen."
+    },
+    {
+     "wer": "koechin",
+     "text": "Sagt mir nichts. Apfel?"
+    }
+   ]
+  },
+  {
+   "person": "gaertner",
+   "gruss": [
+    "Silas sitzt auf der Küchenbank, eine Decke um die Schultern. Jemand hat ihm eine Tasse in die Hand gegeben. Er sieht sie an, als müsste er sie einpflanzen.",
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gaertner_henry",
+     "frage": "Sagt Ihnen der Name Henry Marsh etwas?",
+     "zeilen": [
+      "Er trinkt einen Schluck. Er stellt die Tasse ab. Er richtet sie gerade.",
+      {
+       "wer": "gaertner",
+       "text": "Reihe vier. Unter der Birke. Mäh ich jeden Samstag."
+      },
+      {
+       "wer": "ich",
+       "text": "Auf dem Friedhof?"
+      },
+      {
+       "wer": "gaertner",
+       "text": "„Henry Marsh, Arzt. Dreiundzwanzig Jahre.“ Steht drauf. Seit siebzehn Sommern."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Sie haben nie etwas gesagt?"
+      },
+      {
+       "wer": "gaertner",
+       "text": "Hat keiner gefragt."
+      }
+     ],
+     "gibt": [
+      "rm_grab"
+     ],
+     "wenn": [
+      "rm_henry"
+     ]
+    },
+    {
+     "id": "gaertner_fuss",
+     "frage": "Was war mit Ihrem Fuß?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Heugabel."
+      },
+      "Er überlegt, ob das genügt. Er findet, ja. Dann überlegt er noch einmal.",
+      {
+       "wer": "gaertner",
+       "text": "Der Doktor aus der Stadt wollte ihn abnehmen. Sie hat gesagt: Der bleibt dran. Und hat sechs Nächte danebengesessen. Hat geschimpft mit dem Fuß."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Hat gehorcht."
+      }
+     ],
+     "wenn": [
+      "f_knoepfe"
+     ]
+    },
+    {
+     "id": "gaertner_blumen",
+     "frage": "Besucht jemand das Grab?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Sie. Sonntags. Früh, wenn keiner da ist. Bringt einen Knopf mit. Legt ihn hin. Geht."
+      },
+      {
+       "wer": "gaertner",
+       "text": "Sind schon viele Knöpfe."
+      }
+     ],
+     "wenn": [
+      "rm_grab"
+     ]
+    },
+    {
+     "id": "gaertner_denken",
+     "frage": "Und Ihre zwei Dinge?",
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Eins davon hab ich bald."
+      },
+      "Er sieht zu dem Platz am Tisch, an dem Pell sonst das Silber putzt. Dort liegt ein gefaltetes Tuch, ganz trocken."
+     ],
+     "wenn": [
+      "gruss:gaertner"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "rm_fingerhut"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Wächst an der Hecke. Lass ich stehen. Sie braucht ihn."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "rm_diplom"
+     ],
+     "zeilen": [
+      {
+       "wer": "gaertner",
+       "text": "Sie hat mir den Fuß gerettet. Papier hat das nicht gekonnt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gaertner",
+     "text": "Hm."
+    },
+    {
+     "wer": "gaertner",
+     "text": "Kalt, der Tee."
+    }
+   ]
+  },
+  {
+   "person": "witwe",
+   "gruss": [
+    "Lady Constance schläft auf dem grünen Sofa, ganz gerade, wie jemand, der gleich auf die Bühne muss."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    "Sie murmelt etwas im Schlaf. Es könnte „Takt zwölf“ heißen.",
+    "Du lässt sie schlafen."
+   ]
+  },
+  {
+   "person": "neffe",
+   "gruss": [
+    "Julian ist über seinen Karten eingeschlafen. Der Herzbube klebt an seiner Wange."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "neffe",
+     "text": "Noch fünf Minuten, Hobbsy."
+    },
+    "Er dreht das Gesicht zur anderen Seite. Jetzt klebt dort die Kreuzsieben."
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_hobbs",
+   "person": "koechin",
+   "titel": "Der Löffel hinter dem Vorhang",
+   "geduld": 4,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Mrs Hobbs, wo waren Sie beim Dinner?"
+      },
+      {
+       "wer": "koechin",
+       "text": "Wo soll ich schon gewesen sein?"
+      }
+     ],
+     "hilfe": "Der Löffel lag dort, wo man alles hört.",
+     "behauptungen": [
+      {
+       "text": "Ich hab den Braten hineingeschickt und den Pudding vorbereitet.",
+       "mehr": [
+        {
+         "wer": "koechin",
+         "text": "Beides pünktlich. Fragen Sie Pell, der hat die Uhr im Bauch."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich war die ganze Zeit in der Küche. Gehört hab ich nichts.",
+       "mehr": [
+        {
+         "wer": "koechin",
+         "text": "Die Türen hier sind dick. Dicker als mein Schwager."
+        }
+       ],
+       "bruch": [
+        "Du legst den Holzlöffel auf den Tisch. Mitten zwischen die Apfelschalen.",
+        {
+         "wer": "ich",
+         "text": "Er lag hinter dem Vorhang im Speisesaal. Und daneben war Mehl. In Ohrhöhe."
+        },
+        {
+         "wer": "koechin",
+         "text": "Ach, du liebes bisschen."
+        }
+       ],
+       "bricht": [
+        "f_holzloeffel"
+       ]
+      },
+      {
+       "text": "Den Pudding haben alle gelobt.",
+       "mehr": [
+        {
+         "wer": "koechin",
+         "text": "Sogar Mr Crane. Und der lobt sonst nur Unterschriften."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_holzloeffel"
+   ],
+   "gibt": [
+    "rm_hobbs_streit"
+   ],
+   "falsch": [
+    {
+     "wer": "koechin",
+     "text": "Was soll ich damit? Das kann man nicht mal reiben."
+    },
+    {
+     "wer": "koechin",
+     "text": "Nein. Und jetzt gehen Sie mir aus dem Licht."
+    }
+   ],
+   "abbruch": [
+    "Mrs Hobbs schickt dich vor die Tür, bis das Wasser kocht. Als du wieder hereindarfst, fängst du von vorn an."
+   ],
+   "ende": [
+    {
+     "wer": "koechin",
+     "text": "Also gut. Ich hab gelauscht. Ich mach das nicht gern. Ich mach es nur oft."
+    },
+    {
+     "wer": "koechin",
+     "text": "Erst hat er mit dem Jungen geschrien. Wegen dem Geld. Das kennt man ja. Aber dann, als der Junge draußen war, hat er zur Doktorin gesagt:"
+    },
+    {
+     "wer": "koechin",
+     "text": "„Morgen ist Schluss mit Henry, Doktor.“ Ganz leise. Und sie ist weiß geworden wie mein Tischtuch."
+    },
+    {
+     "wer": "ich",
+     "text": "Wie hat er dabei ausgesehen?"
+    },
+    "Sie denkt nach. Sie ist eine gründliche Lauscherin.",
+    {
+     "wer": "koechin",
+     "text": "Das ist ja das Komische. Zufrieden. Wie wenn er einem ein Paket hinstellt."
+    }
+   ]
+  },
+  {
+   "id": "v_marsh",
+   "person": "aerztin",
+   "titel": "Doktor Marsh und Henry",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Doktor Marsh, ich habe Ihren Kasten geöffnet. Das war nicht richtig."
+      },
+      "Sie lässt Lady Constances Hand los, sehr sanft, und führt dich ans Fenster.",
+      {
+       "wer": "aerztin",
+       "text": "Nein. Das war es nicht. Fragen Sie."
+      }
+     ],
+     "hilfe": "Auf dem Diplom steht ein ganzer Name, nicht nur ein Buchstabe.",
+     "behauptungen": [
+      {
+       "text": "Ich habe Medizin gelernt. Jede Seite, jeden Knochen.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Fragen Sie mich nach einem Knochen. Irgendeinem."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Das Diplom im Kasten gehört mir. H wie Helena.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Man spart eben Tinte. Ein Buchstabe genügt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Dort steht nicht nur ein H. Dort steht: Mr Henry Marsh."
+        },
+        "Sie sieht zu dem schwarzen Fenster. Ihr Spiegelbild sieht müde aus.",
+        {
+         "wer": "aerztin",
+         "text": "Ja. Das steht dort."
+        }
+       ],
+       "bricht": [
+        "rm_diplom"
+       ]
+      },
+      {
+       "text": "Ich habe in siebzehn Jahren keinen einzigen Patienten weggeschickt.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Einmal ein Pferd. Und dann bin ich doch hingegangen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Wo ist Ihr Bruder heute?"
+      }
+     ],
+     "hilfe": "Silas mäht auf dem Friedhof. Reihe vier.",
+     "behauptungen": [
+      {
+       "text": "Henry praktiziert in Schottland. Er hat mir das Papier geliehen.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "In einem Dorf mit sehr vielen Schafen. Man bekommt dort kaum Post."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Reihe vier. Unter der Birke."
+        },
+        "Es ist so still, dass man Julian atmen hört.",
+        {
+         "wer": "aerztin",
+         "text": "Silas. Natürlich. Er richtet immer den Stein gerade. Ich dachte, das sei der Frost."
+        }
+       ],
+       "bricht": [
+        "rm_grab",
+        "rm_henry"
+       ]
+      },
+      {
+       "text": "Wir haben zusammen gelernt. Er hat laut gelesen, ich habe zugehört.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Abends hat er mir erzählt, was sie in den Hörsälen gezeigt haben. Und ich habe ihm gesagt, was sie falsch gemacht haben."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er war der bessere Arzt von uns beiden.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Er konnte Leute zum Lachen bringen, während er nähte. Ich sage nur Gedichte auf."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Lord Edmund wusste davon."
+      }
+     ],
+     "hilfe": "Lord Edmund hat ihr einen Zettel geschrieben. Und Mrs Hobbs hat etwas gehört.",
+     "behauptungen": [
+      {
+       "text": "Ohne mich gibt es im Umkreis von zwanzig Meilen keinen Arzt.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Vier Kinder husten. Ich müsste jetzt dort sein und nicht hier."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Er und ich haben beim Dinner nur über Keuchhusten gesprochen.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Er war sehr am Keuchhusten interessiert. Man glaubt es kaum."
+        }
+       ],
+       "bruch": [
+        "Du gibst ihr den Zettel. Sie muss ihn nicht lesen.",
+        {
+         "wer": "aerztin",
+         "text": "„Morgen beim Frühstück sage ich es allen.“ Ich habe heute Abend jedes Wort davon behandelt wie eine Wunde. Es hört nicht auf."
+        }
+       ],
+       "bricht": [
+        "rm_drohung",
+        "rm_hobbs_streit"
+       ]
+      },
+      {
+       "text": "Ich habe Lord Edmund nicht getötet.",
+       "mehr": [
+        {
+         "wer": "aerztin",
+         "text": "Ich hätte ihn gern geschüttelt. Das ist etwas anderes."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "rm_diplom",
+    "rm_grab",
+    "rm_drohung",
+    "rm_hobbs_streit"
+   ],
+   "gibt": [
+    "rm_marsh_wahr"
+   ],
+   "falsch": [
+    {
+     "wer": "aerztin",
+     "text": "Sie stellen die falsche Diagnose."
+    },
+    {
+     "wer": "aerztin",
+     "text": "Das ist ein Symptom, aber von einer anderen Krankheit."
+    }
+   ],
+   "abbruch": [
+    "Doktor Marsh geht zu Lady Constance zurück und misst noch einmal den Puls. Diesmal ihren eigenen. Dann fängst du von vorn an."
+   ],
+   "ende": [
+    {
+     "wer": "aerztin",
+     "text": "Er bekam das Diplom im Juni. Im Juli bekam er Scharlach. Er hatte genau elf Patienten."
+    },
+    {
+     "wer": "aerztin",
+     "text": "Zwei Tage nach der Beerdigung klopfte es. Eine Frau mit einem Kind auf dem Arm. Sie fragte nach Doktor H. Marsh."
+    },
+    {
+     "wer": "ich",
+     "text": "Und Sie?"
+    },
+    {
+     "wer": "aerztin",
+     "text": "Ich habe die Tür aufgemacht."
+    },
+    "Draußen wird der Regen dünner. Keiner von euch sagt etwas, bis er wieder dichter wird.",
+    {
+     "wer": "aerztin",
+     "text": "Ich habe geschrieben, als es donnerte. Ich habe weitergeschrieben, als es dunkel war. Auf Seite vier. Finden Sie Seite vier."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_schloss",
+   "art": "handgriff",
+   "titel": "Das Schloss am Kasten",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Das Schloss am Kasten",
+    "auftrag": "Hebe einen Stift nach dem anderen, bis es klickt.",
+    "handgriff": "dietrich",
+    "stifte": 4,
+    "schwer": "leicht",
+    "schloss": "messing",
+    "ende": "Ein leises Klicken. Tilly hat dir die Haarnadel geliehen und nicht gefragt, wofür.",
+    "id": "r_schloss"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_deckel",
+   "art": "handgriff",
+   "titel": "Das Futter im Deckel",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Das Futter im Deckel",
+    "auftrag": "Der Samt ist an einer Ecke lose. Was steckt darunter?",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "4a2230",
+    "rahmen": "koffer",
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 36,
+      "y": 40,
+      "gross": 1.4,
+      "sicht": "offen",
+      "id": "diplom",
+      "name": "Ein Diplom mit Siegel",
+      "text": "„Der Doktortitel wird verliehen an Mr Henry Marsh.“ Eine Ecke ist frisch angesengt."
+     },
+     {
+      "was": "foto",
+      "x": 70,
+      "y": 34,
+      "gross": 1.2,
+      "dreh": 8,
+      "sicht": "offen",
+      "id": "foto",
+      "name": "Zwei Kinder mit einer Arzttasche",
+      "text": "Ein Junge und ein Mädchen. Die Tasche ist größer als beide zusammen. Auf den Mützen stehen Zahlen, eine Sieben und eine Acht."
+     },
+     {
+      "was": "zettel",
+      "x": 62,
+      "y": 72,
+      "gross": 1.2,
+      "dreh": -6,
+      "sicht": "offen",
+      "id": "zettel",
+      "name": "Ein Zettel, zweimal gefaltet",
+      "text": "Blauschwarze Tinte, große Buchstaben. Diese Schrift kennst du inzwischen besser als deine eigene."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "lose": true,
+      "ueber": "diplom",
+      "gross": 1.3,
+      "farbe": "6d2f40"
+     },
+     {
+      "was": "stofffetzen",
+      "lose": true,
+      "ueber": "zettel",
+      "gross": 1.2,
+      "farbe": "6d2f40"
+     },
+     {
+      "was": "nadel",
+      "x": 18,
+      "y": 76,
+      "text": "Eine Nähnadel mit rotem Faden. Sie näht das Futter jedes Mal wieder zu."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schrift",
+   "art": "scheibe",
+   "titel": "Nur für H. und H.",
+   "text": [
+    "Zwei Kinder haben sich eine Schrift ausgedacht. Jeder Buchstabe rückt um so viele Plätze weiter, wie das ältere Kind Jahre zählt."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "schluessel": 8,
+   "klartext": "HENRY IST TOT ICH MACHE WEITER HELENA"
+  },
+  {
+   "id": "r_patienten",
+   "art": "zuordnen",
+   "titel": "Patienten auf Ravensmoor",
+   "text": [
+    "Doktor Marsh hat die Namen weggelassen. Wer ist wer?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "„Herz schwach. Soll keine Treppen steigen. Steigt Treppen.“",
+    "„Migräne, wenn es zu still ist.“",
+    "„Husten seit September. Sagt, der Regen sei schuld. Steht im Regen.“",
+    "„Magenweh vor jedem Rennen. Danach auch.“",
+    "„Verbrennung am Daumen. Behandelt sie selbst mit Butter. Leider.“",
+    "„Schläft kaum. Klagt nie. Hat dieselben Ohren wie der Erste. Ich sage nichts.“"
+   ],
+   "rechts": [
+    "Lord Edmund",
+    "Lady Constance",
+    "Silas",
+    "Julian",
+    "Mrs Hobbs",
+    "Pell"
+   ]
+  },
+  {
+   "id": "r_seiten",
+   "art": "reihe",
+   "titel": "Ein Bericht in Stücken",
+   "text": [
+    "Jemand hat die Bögen durcheinandergebracht. Ordne die Absätze nach der Zeit."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Zehn vor elf. Beginn. Mr Crane sitzt am Fenster und seufzt.",
+    "Elf Uhr. Vier neue Fälle von Keuchhusten im Dorf. Alle unter sechs Jahren.",
+    "Zwei Minuten nach elf. Wind. Mr Crane seufzt immer noch.",
+    "Fünf nach elf. Wir brauchen mehr Betten und vor allem ein"
+   ]
+  },
+  {
+   "id": "r_knoepfe",
+   "art": "handgriff",
+   "titel": "Das Knopfglas",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Das Knopfglas",
+    "auftrag": "Wer gesund wird, bezahlt Doktor Marsh mit einem Knopf. Vier davon stammen aus diesem Haus. Findest du sie?",
+    "handgriff": "nahaufnahme",
+    "grund": "holz",
+    "grundfarbe": "3a2a1e",
+    "rahmen": "ohne",
+    "funde": [
+     {
+      "was": "knopf",
+      "x": 26,
+      "y": 34,
+      "gross": 0.8,
+      "farbe": "f4efe4",
+      "sicht": "offen",
+      "id": "weiss",
+      "name": "Ein kleiner weißer Schürzenknopf",
+      "text": "Daran hängt ein Faden vom selben Blau wie Tillys Haube. Ein Finger, wieder angenäht."
+     },
+     {
+      "was": "knopf",
+      "x": 66,
+      "y": 62,
+      "gross": 1.1,
+      "farbe": "6b4a2b",
+      "sicht": "offen",
+      "id": "horn",
+      "name": "Ein Hornknopf mit Erde darin",
+      "text": "In den Löchern klebt Moorerde. Silas und sein Fuß."
+     },
+     {
+      "was": "knopf",
+      "x": 74,
+      "y": 28,
+      "gross": 0.9,
+      "farbe": "c9ced3",
+      "sicht": "offen",
+      "id": "silber",
+      "name": "Ein blank polierter Silberknopf",
+      "text": "Er glänzt mehr als alle anderen zusammen. Es gibt nur einen Menschen, der sogar seinen Dank poliert."
+     },
+     {
+      "was": "knopf",
+      "x": 40,
+      "y": 70,
+      "gross": 1.2,
+      "farbe": "c79a3a",
+      "sicht": "offen",
+      "id": "gold",
+      "name": "Ein goldener Knopf mit einem R",
+      "text": "Lord Edmund hat bezahlt, obwohl er nicht gesund war. Vielleicht wollte er ihr Mut machen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "knopf",
+      "x": 14,
+      "y": 58,
+      "gross": 0.7,
+      "farbe": "2f5d50",
+      "text": "Grün, sehr klein. Von einem Kindermantel."
+     },
+     {
+      "was": "knopf",
+      "x": 52,
+      "y": 22,
+      "gross": 0.8,
+      "farbe": "8c2f39",
+      "text": "Rot, mit einem Bissabdruck."
+     },
+     {
+      "was": "knopf",
+      "x": 88,
+      "y": 48,
+      "gross": 0.7,
+      "farbe": "2b2f3a",
+      "text": "Schwarz. So einen hat jeder Mantel im Dorf."
+     },
+     {
+      "was": "knopf",
+      "x": 54,
+      "y": 48,
+      "gross": 0.6,
+      "farbe": "d8c27a",
+      "text": "Gelb, in Form einer Ente. Darüber wird nicht diskutiert."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_marsh",
+   "text": "Frag Doktor Marsh, was sie gerade verbrennen wollte.",
+   "hilfen": [
+    "Sie ist im Salon bei Lady Constance."
+   ],
+   "fertig": [
+    "thema:aerztin_feuer"
+   ]
+  },
+  {
+   "id": "z_kasten",
+   "text": "Finde heraus, was im Chemiekasten liegt.",
+   "hilfen": [
+    "Der Kasten steht in der Bibliothek auf dem Lesetisch. Er hat ein kleines, altes Schloss.",
+    "Ein Schloss ist nur eine Frage, die man mit den Fingern stellt. Heb einen Stift nach dem anderen.",
+    "Sieh dir danach das Futter im Deckel genauer an."
+   ],
+   "wenn": [
+    "thema:aerztin_feuer"
+   ],
+   "fertig": [
+    "rm_diplom",
+    "rm_drohung"
+   ]
+  },
+  {
+   "id": "z_henry",
+   "text": "Wer ist Henry Marsh?",
+   "hilfen": [
+    "Im Deckel klemmte ein Foto. Auf der Rückseite steht etwas in Geheimschrift.",
+    "Die beiden Kinder auf dem Bild tragen Zahlen auf den Mützen. Das eine ist acht.",
+    "Drehe die Scheibe um acht Buchstaben."
+   ],
+   "wenn": [
+    "rm_diplom"
+   ],
+   "fertig": [
+    "rm_henry"
+   ]
+  },
+  {
+   "id": "z_grab",
+   "text": "Kennt hier jemand Henry Marsh?",
+   "hilfen": [
+    "Einer im Haus pflegt nicht nur die Rosen. Er mäht auch auf dem Friedhof.",
+    "Frag Silas in der Küche."
+   ],
+   "wenn": [
+    "rm_henry"
+   ],
+   "fertig": [
+    "rm_grab"
+   ]
+  },
+  {
+   "id": "z_bericht_marsh",
+   "text": "Doktor Marsh sagt, sie habe geschrieben. Lies ihren Bericht.",
+   "hilfen": [
+    "Er liegt auf dem Pult in der Bibliothek.",
+    "Lege die Seiten nach der Uhrzeit. Dann siehst du, was fehlt."
+   ],
+   "wenn": [
+    "thema:aerztin_feuer"
+   ],
+   "fertig": [
+    "rm_bericht_luecke"
+   ]
+  },
+  {
+   "id": "z_crane",
+   "text": "Mr Crane war auch in der Bibliothek. Vergleiche, was beide sagen.",
+   "hilfen": [
+    "Frag Mr Crane im Speisesaal, was er im Dunkeln gehört hat. Danach frag Doktor Marsh."
+   ],
+   "wenn": [
+    "rm_bericht_luecke"
+   ],
+   "fertig": [
+    "rm_crane_tuer",
+    "rm_marsh_tuer"
+   ]
+  },
+  {
+   "id": "z_hobbs",
+   "text": "Hat beim Dinner jemand gehört, was Lord Edmund zu Doktor Marsh gesagt hat?",
+   "hilfen": [
+    "Mrs Hobbs will vom Dinner nichts gehört haben. Neben der Tür zum Speisesaal liegt aber etwas, das ihr gehört.",
+    "Sieh hinter den Vorhang im Speisesaal. Danach kannst du Mrs Hobbs zur Rede stellen."
+   ],
+   "wenn": [
+    "rm_drohung"
+   ],
+   "fertig": [
+    "verhoer:v_hobbs"
+   ]
+  },
+  {
+   "id": "z_reden",
+   "text": "Sprich mit Doktor Marsh über Henry.",
+   "hilfen": [
+    "Du hast das Diplom, das Grab und den Zettel von Lord Edmund. Mehr braucht es nicht."
+   ],
+   "wenn": [
+    "rm_diplom",
+    "rm_grab",
+    "rm_drohung",
+    "rm_hobbs_streit"
+   ],
+   "fertig": [
+    "verhoer:v_marsh"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Halte fest, was du über Doktor Marsh weißt.",
+   "hilfen": [
+    "Das Dienstbuch wartet. Schreib es so, dass auch Henry es lesen dürfte.",
+    "Diplom, Grab, Zettel, Bericht: Für jede Lücke gibt es ein Blatt."
+   ],
+   "wenn": [
+    "wahl:e_wahl=still|wahl:e_wahl=protokoll"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_wahl",
+   "zeilen": [
+    "Du hältst das Diplom in der Hand. Es ist nur ein Blatt Papier. Doktor Marsh sieht es an, als wäre es Henry.",
+    "Sie bittet dich um nichts. Das macht es nicht leichter."
+   ],
+   "wenn": [
+    "verhoer:v_marsh",
+    "rm_marsh_tuer"
+   ],
+   "titel": "Das Diplom",
+   "wahl": {
+    "frage": "Was geschieht mit Henrys Diplom?",
+    "optionen": [
+     {
+      "id": "still",
+      "text": "Du legst es zurück in den Deckel und nähst das Futter zu.",
+      "zeilen": [
+       "Du kannst nicht nähen. Man sieht es. Aber der rote Faden hält.",
+       {
+        "wer": "aerztin",
+        "text": "Das ist die schlechteste Naht, die ich je gesehen habe."
+       },
+       "Sie sagt es wie einen Dank."
+      ],
+      "gibt": [
+       "g_rm_marsh_still"
+      ]
+     },
+     {
+      "id": "protokoll",
+      "text": "Du nimmst es zu den Beweisen. In einem Mordfall darf nichts verschwinden.",
+      "zeilen": [
+       {
+        "wer": "aerztin",
+        "text": "Das ist richtig so. Ich würde es auch aufschreiben."
+       },
+       "Sie sagt es ruhig. Danach zieht sie zum ersten Mal in dieser Nacht die weißen Ärmel herunter und knöpft sie zu, als wäre die Sprechstunde vorbei."
+      ],
+      "gibt": [
+       "g_rm_marsh_protokoll"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dein Dienstbuch, vierter Eintrag",
+  "saetze": [
+   "Das Diplom gehörte {wem}. Er ist seit {wann} tot.",
+   "Seine Schwester {name} hat seine Arbeit weitergeführt.",
+   "Lord Edmund wollte es {frist} allen sagen. Gehört hat das {ohr} hinter {ort}.",
+   "Nach dem Donner verließ jemand {raum}. Doktor Marsh sagt, es war {crane}. Er lässt mich glauben, sie war es.",
+   "Den Beweis liefert {beweis}, und genau die fehlt."
+  ],
+  "hilfen": [
+   "Silas kennt die Jahre, Mrs Hobbs kennt die Worte.",
+   "Wort gegen Wort: Marsh und Crane. Dazwischen liegt ein Blatt Papier."
+  ],
+  "luecken": {
+   "wem": {
+    "liste": "leute",
+    "wort": 0
+   },
+   "ohr": {
+    "liste": "leute",
+    "wort": 2
+   },
+   "crane": {
+    "liste": "leute",
+    "wort": 3
+   },
+   "name": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "wann": {
+    "liste": "zeiten",
+    "wort": 1
+   },
+   "frist": {
+    "liste": "zeiten",
+    "wort": 2
+   },
+   "ort": {
+    "liste": "orte",
+    "wort": 0
+   },
+   "raum": {
+    "liste": "orte",
+    "wort": 1
+   },
+   "beweis": {
+    "liste": "blaetter",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "leute": [
+    {
+     "text": "Henry Marsh"
+    },
+    {
+     "text": "Helena"
+    },
+    {
+     "text": "Mrs Hobbs"
+    },
+    {
+     "text": "Mr Crane"
+    },
+    {
+     "text": "Silas"
+    }
+   ],
+   "zeiten": [
+    {
+     "text": "drei Tagen"
+    },
+    {
+     "text": "siebzehn Jahren"
+    },
+    {
+     "text": "beim Frühstück"
+    },
+    {
+     "text": "beim Pudding"
+    }
+   ],
+   "orte": [
+    {
+     "text": "dem Vorhang"
+    },
+    {
+     "text": "die Bibliothek"
+    },
+    {
+     "text": "den Keller"
+    }
+   ],
+   "blaetter": [
+    {
+     "text": "ein Holzlöffel"
+    },
+    {
+     "text": "Seite vier"
+    },
+    {
+     "text": "die Kreuzsieben"
+    }
+   ]
+  },
+  "wenn": [
+   "wahl:e_wahl=still|wahl:e_wahl=protokoll"
+  ]
+ }
+}
