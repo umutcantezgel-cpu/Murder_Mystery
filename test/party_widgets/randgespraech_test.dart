@@ -168,13 +168,11 @@ void main() {
       expect(find.text(w.text), findsOneWidget);
     }
     final erste = lauf.wahlen.first;
-    await tester.tap(find.text(erste.text));
-    await tester.pump();
+    await antippen(tester, find.text(erste.text));
     expect(find.text('${_de.gespraech_ich}: ${erste.text}'), findsOneWidget);
     expect(find.text(s.gespraech!.knoten.text, findRichText: true), findsOneWidget);
-    while (!s.gespraech!.fertig) {
-      await tester.tap(find.text(s.gespraech!.wahlen.first.text));
-      await tester.pump();
+    for (var i = 0; i < 40 && !s.gespraech!.fertig; i++) {
+      await antippen(tester, find.text(s.gespraech!.wahlen.first.text));
     }
     expect(find.text(_de.gespraech_beenden), findsOneWidget);
     await tester.tap(find.text(_de.gespraech_beenden));
@@ -198,6 +196,7 @@ void main() {
     final satz = s.nachspiel.firstWhere((e) => e.figur == 'gaertner');
     await tester.pumpWidget(_bild(AufloesungBildschirm(sitzung: s), rollen: false));
     await tester.pump();
+    await alleAufloesen(tester);
     expect(find.text(_de.nachspiel_titel), findsOneWidget);
     expect(find.text(satz.text), findsOneWidget);
   });

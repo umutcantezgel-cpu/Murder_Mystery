@@ -222,7 +222,8 @@ void main() {
     expect(browser.angeboten, isEmpty);
     expect(laden, findsOneWidget);
     expect(teilen, findsOneWidget);
-    expect(t.getTopLeft(laden).dx, lessThan(t.getTopLeft(teilen).dx));
+    final a = t.getTopLeft(laden), b = t.getTopLeft(teilen);
+    expect(a.dy < b.dy || (a.dy == b.dy && a.dx < b.dx), isTrue, reason: 'Herunterladen steht vor Teilen');
 
     await t.tap(teilen);
     await t.pump();
@@ -264,7 +265,8 @@ void main() {
     expect(android.angeboten, isEmpty);
     expect(laden, findsOneWidget);
     expect(teilen, findsOneWidget);
-    expect(t.getTopLeft(laden).dx, lessThan(t.getTopLeft(teilen).dx));
+    final a = t.getTopLeft(laden), b = t.getTopLeft(teilen);
+    expect(a.dy < b.dy || (a.dy == b.dy && a.dx < b.dx), isTrue, reason: 'Herunterladen steht vor Teilen');
 
     await t.tap(laden);
     await t.pump();

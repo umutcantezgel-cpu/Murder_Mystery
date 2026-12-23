@@ -66,7 +66,7 @@ void main() {
     final s = _abend(PartyPhase.resuemee, runde: 1, kombinieren: true);
     await t.pumpWidget(rahmen(ResuemeeBildschirm(sitzung: s)));
     await t.pump(const Duration(seconds: 1));
-    expect(find.text(_de.resuemee_selbst('nein')), findsOneWidget);
+    expect(find.textContaining(_de.resuemee_selbst('nein')), findsOneWidget);
     await t.ensureVisible(find.byType(ErmittlungsbogenKnopf));
     await t.tap(find.byType(ErmittlungsbogenKnopf));
     await t.pumpAndSettle();

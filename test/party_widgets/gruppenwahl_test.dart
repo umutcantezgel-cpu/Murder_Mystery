@@ -100,12 +100,12 @@ void main() {
     await _zeigeHer(t, s, 'ahmet');
     expect(s.verdeckt, 'ahmet');
     expect(find.text(s.spielerName('ahmet')), findsOneWidget);
-    expect(find.text(s.rundenName.toUpperCase()), findsOneWidget);
+    expect(find.text(s.rundenName), findsOneWidget);
     expect(find.text(s.ui('ui.gruppenwahl.frage')), findsOneWidget);
   });
 
-  testWidgets('verdeckt: beide Wahlkarten sichtbar, A steht oben', (t) async {
-    final s = await _aufbau(t);
+  testWidgets('verdeckt: beide Wahlkarten sichtbar, A steht zuerst', (t) async {
+    final s = await _aufbau(t, groesse: _hoch);
     await _zeigeHer(t, s, 'ahmet');
     final w = s.wahl('ahmet');
     expect(find.text(w.a), findsOneWidget);
@@ -139,8 +139,8 @@ void main() {
     expect(s.verdeckt, isNull);
     expect(find.text(s.ui('ui.verdeckt.neutral')), findsOneWidget);
     expect(find.text(s.ui('ui.verdeckt.weitergeben', {'name': s.spielerName('fatma')})), findsOneWidget);
-    expect(_symbolBei('ahmet', Icons.check), findsOneWidget);
-    expect(_symbolBei('fatma', Icons.radio_button_unchecked), findsOneWidget);
+    expect(_symbolBei('ahmet', Icons.check_circle_rounded), findsOneWidget);
+    expect(_symbolBei('fatma', Icons.circle_outlined), findsOneWidget);
   });
 
   testWidgets('Zudecken ohne Wahl zählt nicht als Stimme', (t) async {
@@ -149,7 +149,7 @@ void main() {
     await _tippe(t, find.text(s.ui('ui.verdeckt.schliessen')));
     expect(s.verdeckt, isNull);
     expect(s.offeneWaehler.first, 'ahmet');
-    expect(_symbolBei('ahmet', Icons.radio_button_unchecked), findsOneWidget);
+    expect(_symbolBei('ahmet', Icons.circle_outlined), findsOneWidget);
   });
 
   testWidgets('„Das ist meine Wahl“ ist erst aktiv, wenn eine Karte angetippt ist', (t) async {
@@ -176,7 +176,7 @@ void main() {
 
   testWidgets('keine Ziffer außer der Rundenanzeige; Wahltexte aus dem Kanon sind die einzige Ausnahme', (t) async {
     final s = await _aufbau(t);
-    final runde = s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}).toUpperCase();
+    final runde = s.ui('ui.allgemein.runde', {'nr': '${s.runde}'});
     expect(_ziffernFremd(t, {runde}), isEmpty, reason: 'neutrale Ansicht');
     await _zeigeHer(t, s, 'ahmet');
     final w = s.wahl('ahmet');

@@ -45,7 +45,7 @@ void main() {
   testWidgets('der Schalter setzt sitzung.stimmeAn auf an', (t) async {
     final s = neueSitzung();
     await t.pumpWidget(_feld(s, ['intro.start']));
-    await t.tap(find.byType(MSchalter));
+    await t.tap(find.byKey(const ValueKey('stimme-schalter')));
     await t.pump();
     expect(s.stimmeAn, isTrue);
   });
@@ -53,7 +53,7 @@ void main() {
   testWidgets('der Schalter setzt sitzung.stimmeAn auf aus', (t) async {
     final s = neueSitzung()..stimmeAn = true;
     await t.pumpWidget(_feld(s, ['intro.start']));
-    await t.tap(find.byType(MSchalter));
+    await t.tap(find.byKey(const ValueKey('stimme-schalter')));
     await t.pump();
     expect(s.stimmeAn, isFalse);
   });

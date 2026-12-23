@@ -141,20 +141,21 @@ void main() {
     expect(s.pultOffen, isFalse);
     expect(s.einflussTafel, isNull);
     await t.pumpWidget(rahmen(PartyAblauf(sitzung: s)));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(find.byType(RundeBildschirm), findsOneWidget);
     expect(find.byType(ZugTafelAnsicht), findsNothing, reason: 'Wer das Gerät als Nächste bekommt, sieht keine Züge');
     // Schon die Zwischenstufe der Liste deckt das Pult zu.
+    await erzaehlerVorbei(t);
     s.pultZeigen();
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(find.byType(ZugTafelAnsicht), findsOneWidget);
     await t.ensureVisible(find.byKey(const ValueKey('moment-olli')));
     await t.tap(find.byKey(const ValueKey('moment-olli')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(s.pultOffen, isFalse);
     expect(find.byType(ZugTafelAnsicht), findsNothing);
     await t.tap(find.text(momentTexte(t.element(find.byType(RundeBildschirm))).moment_zurueck));
-    await t.pumpAndSettle();
+    await ruhe(t);
     // Erneut aufgedeckt steht Fatmas Zug wieder da.
     s.pultZeigen();
     expect([for (final z in s.einflussTafel!.zuege) (z.rolle, z.art)], [('fatma', ZugArt.helfen)]);
@@ -327,6 +328,8 @@ void main() {
     final offen = s.nachfragenOffen;
     expect(offen, greaterThan(0), reason: 'Bestes Spiel lässt Nachtminuten für Nachfragen übrig');
     await t.pumpWidget(rahmen(AnklageBildschirm(sitzung: s)));
+    await zurAnklage(t);
+    await antippen(t, find.byKey(const ValueKey('anklage-nachfragen')));
     final o = s.nachfrageOptionen.first;
     expect(find.byKey(ValueKey('nachfrage-$o')), findsOneWidget);
     await t.ensureVisible(find.byKey(ValueKey('nachfrage-$o')));
@@ -387,6 +390,8 @@ void main() {
     expect(nasenText, contains(' Fatma, Olli und Can.'));
     await t.pumpWidget(rahmen(AufloesungBildschirm(sitzung: s)));
     await t.pump();
+    // Der Erzähler geht die Leute einzeln durch; „Alle auf einen Blick“ zeigt die ganze Übersicht.
+    await alleAufloesen(t);
     expect(find.text(nasenText), findsOneWidget);
     expect(find.byKey(const ValueKey('einfluss-aufloesung')), findsOneWidget);
     for (final r in s.besetzt) {
@@ -442,14 +447,15 @@ void main() {
     final s = einflussSitzung();
     einflussBis(s, PartyPhase.gespraeche);
     await t.pumpWidget(rahmen(PartyAblauf(sitzung: s)));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(find.byType(RundeBildschirm), findsOneWidget);
+    await erzaehlerVorbei(t);
     expect(find.byKey(const ValueKey('moment-liste')), findsOneWidget);
     await t.ensureVisible(find.byKey(const ValueKey('moment-ahmet')));
     await t.tap(find.byKey(const ValueKey('moment-ahmet')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     await t.tap(find.byKey(const ValueKey('moment-zeig-her')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(s.momentAnsicht, 'ahmet');
     expect(find.byType(MomentBildschirm), findsOneWidget);
     await t.ensureVisible(find.byKey(const ValueKey('zug-helfen')));
@@ -457,7 +463,7 @@ void main() {
     await t.pump();
     await t.ensureVisible(find.byKey(const ValueKey('moment-bestaetigen')));
     await t.tap(find.byKey(const ValueKey('moment-bestaetigen')));
-    await t.pumpAndSettle();
+    await ruhe(t);
     expect(s.momentGezogen('ahmet'), isTrue);
     expect(s.verdeckt, isNull);
     expect(find.byType(MomentBildschirm), findsNothing);

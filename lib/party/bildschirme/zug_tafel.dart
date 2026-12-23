@@ -13,6 +13,7 @@ import '../../stil/stil.dart';
 import '../aufloesungsblatt.dart' show Urteilsbalken;
 import '../ersthinweis.dart';
 import '../karten_figur.dart';
+import '../karten_teile.dart' show KartenStand;
 import '../party_stil.dart';
 import '../runden_texte.dart';
 import '../sitzung.dart';
@@ -479,6 +480,8 @@ class TischrufTafel extends StatelessWidget {
             const SizedBox(height: MMass.s8),
             // „Dein Moment“ (Finale §3.4): Die Spur verwischt; der Tisch ruft nochmal oder einen Umweg.
             Text(s.ui(verwischt ? 'einfluss.verwischt' : 'ui.zug.pech_szene'), style: t.text),
+            // Pech bringt eine Marke: Wer sie hat, soll es hier sehen, nicht erst beim nächsten Wurf.
+            if (s.marken > 0) ...[const SizedBox(height: MMass.s8), KartenStand(icon: Icons.toll_rounded, text: s.ui('ui.zug.marken', {'zahl': '${s.marken}'}))],
             if (s.einfluss) ...[
               const SizedBox(height: MMass.s8),
               Text(s.ui('einfluss.tischruf.nochmal'), style: t.leise),

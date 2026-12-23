@@ -69,7 +69,7 @@ Future<void> _zeige(WidgetTester t, PartySitzung s) async {
           listenable: s,
           builder: (_, _) => switch (s.zug!.phase) {
             RundenZugPhase.wurf => WuerfelTafel(sitzung: s),
-            _ => WurfErgebnis(sitzung: s, wurf: s.zug!.wurf!),
+            _ => Wurfwort(sitzung: s, wurf: s.zug!.wurf!),
           },
         ),
       ),

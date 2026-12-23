@@ -1,7 +1,6 @@
-// M2 Abend in Mappen: Rundenuhr als Taschenuhr, Vernehmungsprotokolle,
-// Stimmzettel im Umschlag und das Resümee als gestempelter Bericht. Geprüft
-// werden die Gestalt (gleich für alle Rollen, E-041), das Fehlen von
-// Wertungsstempeln und schmale Bildschirme mit großer Schrift.
+// Die Seiten des Abends: Rundenuhr, Befragungen und die verdeckte Wahl. Geprüft
+// werden die Gestalt (gleich für alle Rollen, E-041), was der Bildschirmleser
+// erfährt, und schmale Bildschirme mit großer Schrift.
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,8 +12,10 @@ import 'package:mordakte/party/bildschirme/resuemee.dart';
 import 'package:mordakte/party/bildschirme/runde.dart';
 import 'package:mordakte/party/bildschirme/solo_gespraeche.dart';
 import 'package:mordakte/party/bildschirme/titel.dart';
+import 'package:mordakte/party/gespraechsbuehne.dart' show Antwortbalken;
+import 'package:mordakte/party/party_stil.dart' show PartySzene;
+import 'package:mordakte/party/personenkachel.dart' show Personentafel;
 import 'package:mordakte/party/sitzung.dart';
-import 'package:mordakte/stil/mappe/abend1_bausteine.dart';
 import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart' show FesterWuerfel;
@@ -50,16 +51,16 @@ void main() {
     spieleBis(s, PartyPhase.gruppenwahl);
     await _zeige(t, GruppenwahlBildschirm(sitzung: s));
     s.zeigeVerdeckt('ahmet');
-    await t.pump(const Duration(milliseconds: 500));
-    final unschuldig = _gestalt(t, find.byType(MUmschlag));
-    expect(unschuldig, contains(MBlatt));
+    await ruhe(t);
+    final unschuldig = _gestalt(t, find.byType(PartySzene));
+    expect(unschuldig, isNotEmpty);
     expect(find.text(s.ui('ui.rollen.wahl_a')), findsOneWidget);
     expect(find.text(s.ui('ui.rollen.wahl_b')), findsOneWidget);
     s.verdecken();
     await t.pump();
     s.zeigeVerdeckt('can');
-    await t.pump(const Duration(milliseconds: 500));
-    final taeter = _gestalt(t, find.byType(MUmschlag));
+    await ruhe(t);
+    final taeter = _gestalt(t, find.byType(PartySzene));
     expect(find.text(partyDaten.texte.sammlung.wahlen['gw_can_1']!.sabotage!), findsOneWidget);
     expect(find.text(s.ui('ui.rollen.wahl_b')), findsOneWidget);
     expect(find.text(s.ui('ui.rollen.wahl_sabotage')), findsNothing);
@@ -74,8 +75,7 @@ void main() {
     s.zeigeVerdeckt('ahmet');
     await t.pump();
     final w = s.wahl('ahmet');
-    await t.tap(find.text(w.b));
-    await t.pump();
+    await antippen(t, find.text(w.b));
     expect(t.getSemantics(find.text(w.b)), isSemantics(isChecked: true, isInMutuallyExclusiveGroup: true, isButton: true));
     expect(t.getSemantics(find.text(w.a)), isSemantics(isChecked: false, isInMutuallyExclusiveGroup: true, isButton: true));
     // Der Name bleibt der Wortlaut der Wahl; die gedruckte Kennung „Option A/B“ liest niemand mit.
@@ -147,18 +147,19 @@ void main() {
     expect(groesse * wort.length + 3 * wort.length, lessThanOrEqualTo(210));
   });
 
-  testWidgets('Rundenuhr: die Restzeit steht im Fenster der Taschenuhr, Stempel erst bei null', (t) async {
+  testWidgets('Rundenuhr: die Restzeit steht groß da, erst bei null steht „Die Zeit ist um“', (t) async {
     final s = neueSitzung(rollen: 7);
     spieleBis(s, PartyPhase.gespraeche);
     s.rundendauer = const Duration(seconds: 2);
     testAbendzeit(t, s);
     await _zeige(t, RundeBildschirm(sitzung: s));
-    expect(find.descendant(of: find.byType(MTaschenuhr), matching: find.text('00:02')), findsOneWidget);
-    expect(find.byType(MStempelZeile), findsNothing);
+    await erzaehlerVorbei(t);
+    expect(t.widget<Text>(find.byKey(const ValueKey('rundenuhr-zeit'))).data, '00:02');
+    expect(find.text(s.ui('ui.runde.zeit_um')), findsNothing);
     await t.ensureVisible(find.byTooltip(s.ui('ui.runde.start')));
     await t.tap(find.byTooltip(s.ui('ui.runde.start')));
     await t.pump(const Duration(seconds: 3));
-    expect(find.descendant(of: find.byType(MTaschenuhr), matching: find.text(s.ui('ui.runde.zeit_um'))), findsOneWidget);
+    expect(find.text(s.ui('ui.runde.zeit_um')), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
@@ -168,6 +169,7 @@ void main() {
     s.rundendauer = const Duration(seconds: 2);
     testAbendzeit(t, s);
     await _zeige(t, RundeBildschirm(sitzung: s), ruhig: true);
+    await erzaehlerVorbei(t);
     await t.ensureVisible(find.byTooltip(s.ui('ui.runde.start')));
     await t.tap(find.byTooltip(s.ui('ui.runde.start')));
     await t.pump(const Duration(seconds: 1));
@@ -184,59 +186,49 @@ void main() {
       ..einrichten(rollen: 4, detektiv: 'w', solo: solo, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
   }
 
-  testWidgets('Vernehmungsplan (Altakte): jede Rolle als Fotoabzug, Gespräche mit dem Abzug der Gesprächsperson', (t) async {
+  testWidgets('Vernehmungsplan (Altakte): jede Rolle groß im Bild, Gespräche mit dem Bild der Gesprächsperson', (t) async {
     final s = gewoelbe();
     spieleBis(s, PartyPhase.gespraeche);
     await _zeige(t, RundeBildschirm(sitzung: s));
-    for (final z in s.gespraeche(s.runde)) {
-      expect(find.descendant(of: find.byKey(ValueKey(z.gespraech.id)), matching: find.byType(MFotoabzug)), findsOneWidget, reason: z.gespraech.id);
+    await erzaehlerVorbei(t);
+    expect(find.byType(Personentafel), findsNWidgets(4));
+    for (final z in s.gespraeche(s.runde).where((z) => s.kanon.figur(z.partner) != null)) {
+      expect(find.descendant(of: find.byKey(ValueKey(z.gespraech.id)), matching: find.byType(MPortrait)), findsOneWidget, reason: z.gespraech.id);
     }
   });
 
-  testWidgets('Befragungskarte: Fotoabzug, Thema, Fragen als Knöpfe; nach der Frage die Antwort in Kursive', (t) async {
+  testWidgets('Befragungskarte: Person, Thema, Fragen als Knöpfe; nach der Frage die Antwort in Kursive', (t) async {
     final s = neueSitzung(rollen: 4, solo: true);
     spieleBis(s, PartyPhase.gespraeche);
     final k = s.befragungen.firstWhere((k) => k.pflicht);
     Widget karte() => SingleChildScrollView(child: BefragungsKarte(sitzung: s, karte: s.befragungVon(k.rolle)!, onFrage: (f) => s.befragen(k.id, f)));
     await _zeige(t, karte());
     final blatt = find.byType(BefragungsKarte);
-    expect(find.descendant(of: blatt, matching: find.byType(MFotoabzug)), findsOneWidget);
+    expect(find.descendant(of: blatt, matching: find.byType(Personentafel)), findsOneWidget);
     expect(find.descendant(of: blatt, matching: find.text(k.thema)), findsOneWidget);
-    expect(find.descendant(of: blatt, matching: find.byType(MKnopf)), findsNWidgets(k.fragen.length));
+    expect(find.descendant(of: blatt, matching: find.byType(Antwortbalken)), findsNWidgets(k.fragen.length));
     s.befragen(k.id, 0);
     await _zeige(t, karte());
-    expect(find.descendant(of: blatt, matching: find.byType(MKnopf)), findsNothing, reason: 'Nach der Frage keine Knöpfe mehr');
+    expect(find.descendant(of: blatt, matching: find.byType(Antwortbalken)), findsNothing, reason: 'Nach der Frage keine Knöpfe mehr');
     final antwort = s.befragungVon(k.rolle)!.antwort!;
     expect(t.widget<Text>(find.text(antwort.first)).style, MPapierSchrift.kursiv);
-    expect(find.byWidgetPredicate((w) => w is MStempel && w.text == s.ui('ui.befragung.erledigt')), findsOneWidget);
+    expect(find.text(s.ui('ui.befragung.erledigt')), findsOneWidget);
   });
 
-  testWidgets('Vernehmungsprotokoll (Altakte): Fotoabzug, Thema als Formularfeld, Aussage in Kursive', (t) async {
+  testWidgets('Aussage im Notizbuch (Altakte): Person, Thema, Aussage in Kursive', (t) async {
     final s = gewoelbe(solo: true);
     spieleBis(s, PartyPhase.gespraeche);
     final g = s.soloGespraeche.first;
     await _zeige(t, SingleChildScrollView(child: BotSprechblase(sitzung: s, gespraech: g)));
     final blase = find.byType(BotSprechblase);
-    expect(find.descendant(of: blase, matching: find.byType(MFotoabzug)), findsOneWidget);
-    expect(find.descendant(of: blase, matching: find.text(s.ui('ui.rollen.gespraech_thema'))), findsOneWidget);
-    expect(find.descendant(of: blase, matching: find.text(g.thema)), findsOneWidget);
+    expect(find.descendant(of: blase, matching: find.byType(MPortrait)), findsOneWidget);
+    expect(find.descendant(of: blase, matching: find.text(g.thema.toUpperCase())), findsOneWidget);
     expect(t.widget<Text>(find.text(g.text)).style, MPapierSchrift.kursiv);
-  });
-
-  testWidgets('Resümee: die Fachköpfe sind Stempelabdrücke, sonst gibt es keinen Stempel', (t) async {
-    final s = neueSitzung();
-    spieleBis(s, PartyPhase.resuemee, runde: 1);
-    await _zeige(t, ResuemeeBildschirm(sitzung: s));
-    final koepfe = t.widgetList<MStempelZeile>(find.byType(MStempelZeile)).map((k) => k.text).toList();
-    expect(koepfe, [for (final k in ['ui.resuemee.fach_gruppe', 'ui.resuemee.fach_rest', 'ui.resuemee.fach_lage']) s.ui(k)]);
-    expect(find.byType(MStempel), findsNothing);
-    // Nur ein Erzählerschalter liest alle drei Fächer vor.
-    expect(find.byType(MSchalter), findsOneWidget);
   });
 
   for (final breite in [320.0, 390.0]) {
     for (final schrift in [1.0, 2.0]) {
-      testWidgets('Mappen des Abends ohne Überlauf bei $breite px und Schrift $schrift', (t) async {
+      testWidgets('Seiten des Abends ohne Überlauf bei $breite px und Schrift $schrift', (t) async {
         final s = neueSitzung();
         await _zeige(t, TitelBildschirm(sitzung: s), breite: breite, schrift: schrift);
         expect(t.takeException(), isNull, reason: 'Titel');
@@ -245,6 +237,8 @@ void main() {
         expect(t.takeException(), isNull, reason: 'Intro');
         spieleBis(s, PartyPhase.gespraeche);
         await _zeige(t, RundeBildschirm(sitzung: s), breite: breite, schrift: schrift);
+        expect(t.takeException(), isNull, reason: 'Rundenbeginn');
+        await erzaehlerVorbei(t);
         expect(t.takeException(), isNull, reason: 'Runde');
         spieleBis(s, PartyPhase.gruppenwahl);
         await _zeige(t, GruppenwahlBildschirm(sitzung: s), breite: breite, schrift: schrift);

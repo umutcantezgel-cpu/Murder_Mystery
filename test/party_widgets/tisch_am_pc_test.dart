@@ -1,14 +1,14 @@
-// Breite Seiten am PC: In der Gruppenwahl liegt je Person ein Umschlag auf dem Tisch, der nach der
-// Wahl versiegelt ist. In der Auflösung trägt jedes Blatt einer verdächtigen Person einen Stempel.
+// Haben alle gewählt, liegt je Person ein versiegelter Umschlag auf dem Tisch. In der Auflösung
+// steht bei jeder verdächtigen Person ein Urteil.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/party/aufloesungsblatt.dart' show Urteilsbalken;
 import 'package:mordakte/party/bildschirme/aufloesung.dart';
 import 'package:mordakte/party/bildschirme/gruppenwahl.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/stil/mappe/abend1_bausteine.dart';
-import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'hilfe.dart';
@@ -28,22 +28,24 @@ void main() {
     expect(t.takeException(), isNull);
   }
 
-  testWidgets('Gruppenwahl: ein Umschlag je Person, versiegelt nach der Wahl', (t) async {
+  testWidgets('Gruppenwahl: ein versiegelter Umschlag je Person, sobald alle gewählt haben', (t) async {
     await t.runAsync(() async => d = await PartyDaten.laden(rootBundle));
     for (final rollen in [5, 12, 20]) {
       final s = PartySitzung(d)..einrichten(rollen: rollen, detektiv: 'w');
       spieleBis(s, PartyPhase.gruppenwahl);
-      final erste = s.offeneWaehler.first;
-      s.zeigeVerdeckt(erste);
-      s.stimme(erste, kooperativ: true);
-      for (final schrift in [1.0, 1.6]) {
-        await zeige(t, GruppenwahlBildschirm(sitzung: s), const Size(1280, 800), schrift: schrift);
-        final umschlaege = t.widgetList<MUmschlag>(find.byType(MUmschlag, skipOffstage: false));
-        expect(umschlaege.where((u) => u.offen), hasLength(s.offeneWaehler.length));
-        expect(umschlaege.where((u) => !u.offen), hasLength(1));
+      await zeige(t, GruppenwahlBildschirm(sitzung: s), const Size(1280, 800));
+      expect(find.byType(MUmschlag), findsNothing, reason: 'Noch wählt jemand');
+      while (s.offeneWaehler.isNotEmpty) {
+        final r = s.offeneWaehler.first;
+        s.zeigeVerdeckt(r);
+        s.stimme(r, kooperativ: true);
       }
-      await zeige(t, GruppenwahlBildschirm(sitzung: s), const Size(390, 844));
-      expect(find.byType(MUmschlag), findsNothing);
+      for (final (g, schrift) in const [(Size(1280, 800), 1.0), (Size(1280, 800), 1.6), (Size(390, 844), 1.0)]) {
+        await zeige(t, GruppenwahlBildschirm(sitzung: s), g, schrift: schrift);
+        final umschlaege = t.widgetList<MUmschlag>(find.byType(MUmschlag, skipOffstage: false));
+        expect(umschlaege, hasLength(rollen));
+        expect(umschlaege.where((u) => u.offen), isEmpty);
+      }
     }
   });
 
@@ -56,7 +58,8 @@ void main() {
       spieleBis(s, PartyPhase.aufloesung);
       for (final g in const [Size(1920, 1080), Size(1280, 800), Size(390, 844)]) {
         await zeige(t, AufloesungBildschirm(sitzung: s), g);
-        Finder stempel(String text) => find.byWidgetPredicate((w) => w is MStempel && w.text == text, skipOffstage: false);
+        await alleAufloesen(t);
+        Finder stempel(String text) => find.byWidgetPredicate((w) => w is Urteilsbalken && w.text == text, skipOffstage: false);
         expect(stempel('Entlastet'), findsNWidgets(s.kernverdaechtige.length - 1));
         expect(stempel('Überführt'), richtig ? findsOneWidget : findsNothing);
         expect(stempel('Übersehen'), richtig ? findsNothing : findsOneWidget);

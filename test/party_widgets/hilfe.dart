@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart' show WidgetTester;
+import 'package:flutter_test/flutter_test.dart' show Finder, WidgetTester, expect, find, findsOneWidget;
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
@@ -170,6 +170,60 @@ void spieleZug(PartySitzung s, {bool lesen = true}) {
     }
   }
   throw StateError('Zug nicht beendet');
+}
+
+Finder _taste(Set<String> namen) => find.byWidgetPredicate((w) => w.key is ValueKey<String> && namen.contains((w.key! as ValueKey<String>).value));
+
+/// Lässt Übergänge ablaufen. Die Leute im Bild atmen und blinzeln immer weiter, deshalb kein `pumpAndSettle`.
+Future<void> ruhe(WidgetTester t, {int mal = 8}) async {
+  for (var i = 0; i < mal; i++) {
+    await t.pump(const Duration(milliseconds: 150));
+  }
+}
+
+/// Tippt [f] an und zeichnet neu; vorher in den Blick geholt.
+Future<void> antippen(WidgetTester t, Finder f) async {
+  await t.ensureVisible(f);
+  await t.pump();
+  await t.tap(f);
+  await t.pump();
+}
+
+/// Lässt den Erzähler, der eine Runde eröffnet, zu Ende sprechen: Danach steht die Seite selbst da.
+Future<void> erzaehlerVorbei(WidgetTester t) async {
+  for (var i = 0; i < 60; i++) {
+    final ende = _taste(const {'tisch-gleich', 'tisch-beginnen', 'solo-beginnen'});
+    final f = ende.evaluate().isNotEmpty ? ende : _taste(const {'erzaehler-weiter'});
+    if (f.evaluate().isEmpty) return;
+    await antippen(t, f);
+  }
+}
+
+/// Vor der Anklage spricht der Erzähler; danach stehen die Verdächtigen nebeneinander.
+Future<void> zurAnklage(WidgetTester t) async {
+  for (var i = 0; i < 20 && _taste(const {'erzaehler-weiter'}).evaluate().isNotEmpty; i++) {
+    await antippen(t, _taste(const {'erzaehler-weiter'}));
+  }
+  final vor = _taste(const {'anklage-vortreten'});
+  if (vor.evaluate().isNotEmpty) await antippen(t, vor);
+}
+
+/// Die Auflösung geht die Leute einzeln durch; dieser Weg führt gleich zur Übersicht aller.
+Future<void> alleAufloesen(WidgetTester t) async {
+  final alle = _taste(const {'aufloesung-alle'});
+  for (var i = 0; i < 60 && alle.evaluate().isEmpty; i++) {
+    await antippen(t, _taste(const {'erzaehler-weiter'}));
+  }
+  await antippen(t, alle);
+}
+
+/// Der Erzähler spricht [texte] nacheinander, je Bild einen, wortgleich.
+Future<void> erzaehlerSpricht(WidgetTester t, Iterable<String> texte) async {
+  final alle = texte.toList();
+  for (final (i, text) in alle.indexed) {
+    expect(find.text(text), findsOneWidget, reason: text);
+    if (i < alle.length - 1) await antippen(t, _taste(const {'erzaehler-weiter'}));
+  }
 }
 
 /// Bildschirm in einer MaterialApp mit festem Format (Querformat 1280 × 800).

@@ -105,9 +105,7 @@ void main() {
     expect(s.erzaehler, ['runde.1.start', 'npc.emine.1', 'npc.dilara.1', 'npc.enes.1']);
     await zeigen(t, bildschirm(s), 390, 1);
     expect(find.byType(BefragungBildschirm), findsOneWidget);
-    for (final k in s.erzaehler) {
-      expect(find.text(s.text(k)), findsOneWidget, reason: k);
-    }
+    await erzaehlerSpricht(t, s.erzaehler.map(s.text));
     await t.pumpWidget(const SizedBox());
     s.dispose();
   });
@@ -172,7 +170,7 @@ void main() {
     await tippen(t, s.ui('ui.solo.solo'));
     expect(find.byKey(const ValueKey('name-ahmet')), findsNothing);
     expect(find.text(s.ui('ui.einrichtung.spiel_druck')), findsNothing);
-    expect(find.text(s.ui('ui.solo.name').toUpperCase()), findsOneWidget);
+    expect(find.text(s.ui('ui.solo.name')), findsOneWidget);
     await tippen(t, s.ui('ui.einrichtung.start'));
     expect(s.solo, isTrue);
     expect(s.phase, PartyPhase.rollen);
@@ -203,22 +201,22 @@ void main() {
         await zeigen(t, bildschirm(s), breite, schrift);
         expect(find.byType(BefragungBildschirm), findsOneWidget);
         expect(find.byType(SoloGespraecheBildschirm), findsNothing);
+        await erzaehlerVorbei(t);
+        expect(t.takeException(), isNull);
         final karten = s.befragungen;
         final antworten = {
           for (final k in karten)
             for (final a in botAntwort(partyDaten.texte, partyDaten.texte.sammlung.befragungen[k.id]!)) a,
         };
-        // Feste Befragungen als volle Karten, freie als schmale Zeilen zur Wahl.
+        // Alle Befragten stehen mit Bild und Thema zur Wahl; ein Tipp holt sie groß ins Bild.
         final plan = Befragungsplan(partyDaten.texte).fuer(20, 1);
         for (final k in karten) {
-          expect(find.byKey(ValueKey(k.pflicht ? k.id : 'wahl-${k.id}')), findsOneWidget, reason: k.id);
+          final kachel = find.byKey(ValueKey('wahl-${k.id}'));
+          expect(kachel, findsOneWidget, reason: k.id);
+          expect(find.descendant(of: kachel, matching: find.text(k.thema)), findsOneWidget, reason: k.id);
+          expect(find.byKey(ValueKey(k.id)), findsNothing, reason: 'Zur Wahl nur Name und Thema: ${k.id}');
         }
-        expect(find.byType(BefragungsKarte), findsNWidgets(plan.pflicht.length));
-        for (final k in karten.where((k) => !k.pflicht)) {
-          final zeile = find.byKey(ValueKey('wahl-${k.id}'));
-          expect(find.descendant(of: zeile, matching: find.text(k.thema)), findsOneWidget, reason: k.id);
-          expect(find.descendant(of: zeile, matching: find.text(k.fragen.first)), findsNothing, reason: 'Zur Wahl nur Name und Thema: ${k.id}');
-        }
+        expect(find.byType(VerhoerSzene), findsNothing);
         for (final a in antworten) {
           expect(find.text(a), findsNothing, reason: 'Vor der Frage keine Antwort: $a');
         }
@@ -233,38 +231,32 @@ void main() {
           }
         }
         Future<void> frage(BefragungKarte k) async {
-          if (!k.pflicht) {
-            // Ein Tipp klappt die freie Befragung auf.
-            final zeile = find.byKey(ValueKey('wahl-${k.id}'));
-            await t.ensureVisible(zeile);
-            await t.tap(zeile);
-            await t.pump();
-          }
-          final f = find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.text(k.fragen.first));
-          await t.ensureVisible(f);
-          await t.tap(f);
-          await t.pump();
+          await antippen(t, find.byKey(ValueKey('wahl-${k.id}')));
+          expect(find.byType(VerhoerSzene), findsOneWidget);
+          await antippen(t, find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.text(k.fragen.first)));
           expect(t.takeException(), isNull);
         }
+        Future<void> zurueck() => antippen(t, find.text(s.ui('ui.allgemein.zurueck')));
         for (final k in karten.where((k) => k.pflicht)) {
           await frage(k);
           final antwort = s.befragungVon(k.rolle)!.antwort!;
           expect(antwort, isNotEmpty);
           expect(find.descendant(of: find.byKey(ValueKey(k.id)), matching: find.text(antwort.first)), findsOneWidget, reason: k.id);
+          await zurueck();
         }
         expect(plan.freiWahlen, inInclusiveRange(1, 2));
         for (final k in karten.where((k) => !k.pflicht).take(plan.freiWahlen)) {
           await frage(k);
+          await zurueck();
         }
         expect(s.befragungenFertig, isTrue);
         await t.pump();
         expect(find.text(s.ui('ui.befragung.fertig')), findsOneWidget);
         expect(find.text(s.ui('ui.runde.weiter')), findsOneWidget);
         expect(s.befragungsNotizen, hasLength(plan.gesamt));
-        // Am Ende stehen drei bis fünf Karten da, keine Zeile mehr zur Wahl.
-        expect(find.byType(BefragungsKarte), findsNWidgets(plan.gesamt));
+        // Am Ende stehen nur noch die drei bis fünf Befragten da.
         expect(plan.gesamt, inInclusiveRange(3, 5));
-        expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('wahl-')), findsNothing);
+        expect(find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('wahl-')), findsNWidgets(plan.gesamt));
         await t.pumpWidget(const SizedBox());
         spieleBis(s, PartyPhase.gruppenwahl);
         expect(s.alleGestimmt, isTrue);
@@ -284,21 +276,22 @@ void main() {
     final s = neueSitzung(rollen: 7, solo: true);
     spieleBis(s, PartyPhase.gespraeche);
     await zeigen(t, bildschirm(s), 390, 1);
+    await erzaehlerVorbei(t);
     final pflicht = s.befragungen.firstWhere((k) => k.pflicht);
     final frei = s.befragungen.firstWhere((k) => !k.pflicht);
-    await t.ensureVisible(find.byKey(ValueKey(pflicht.id)));
+    await t.ensureVisible(find.byKey(ValueKey('wahl-${frei.id}')));
+    expect(find.bySemanticsIdentifier('befragung-waehlen-${frei.id}'), findsOneWidget);
+    await antippen(t, find.byKey(ValueKey('wahl-${pflicht.id}')));
     expect(find.bySemanticsIdentifier('befragung-${pflicht.id}'), findsOneWidget);
     for (var i = 0; i < pflicht.fragen.length; i++) {
       expect(find.bySemanticsIdentifier('befragung-frage-${pflicht.id}-$i'), findsOneWidget, reason: '$i');
     }
-    await t.ensureVisible(find.byKey(ValueKey('wahl-${frei.id}')));
-    expect(find.bySemanticsIdentifier('befragung-waehlen-${frei.id}'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     semantik.dispose();
     s.dispose();
   });
 
-  testWidgets('Altakte (Modell legacy): Solo-Sprechblasen wie bisher, dann die Karte', (t) async {
+  testWidgets('Altakte (Modell legacy): ein Gespräch nach dem anderen, dann die Karte', (t) async {
     final d = akteDaten('gewoelbe');
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
@@ -307,7 +300,8 @@ void main() {
     expect(s.befragungen, isEmpty);
     await zeigen(t, bildschirm(s), 390, 1);
     expect(find.byType(SoloGespraecheBildschirm), findsOneWidget);
-    expect(find.text('Gespräch 1 von ${s.soloPflicht.length}'), findsOneWidget);
+    await erzaehlerVorbei(t);
+    expect(find.textContaining('Gespräch 1 von ${s.soloPflicht.length}'), findsOneWidget);
     for (final _ in s.soloPflicht) {
       await tippen(t, s.ui('ui.solo.gehoert'));
     }
@@ -337,7 +331,7 @@ void main() {
     }
   });
 
-  testWidgets('Allein: Ein Gespräch am Rande klappt auf und steht danach im Notizbuch', (t) async {
+  testWidgets('Allein: Ein Gespräch am Rande läuft als Szene und steht danach im Notizbuch', (t) async {
     final d = akteDaten('gewoelbe');
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 7, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
@@ -348,10 +342,10 @@ void main() {
     for (final breite in [320.0, 1280.0]) {
       final g = s.soloAmRande[breite < 600 ? 0 : 1];
       await zeigen(t, bildschirm(s), breite, breite < 600 ? 2 : 1);
-      expect(find.byType(BotSprechblase), findsNothing);
+      expect(find.byType(GespraechsAnsicht), findsNothing);
       expect(s.soloNotizen.any((n) => n.id == g.id), isFalse);
-      await tippen(t, g.thema);
-      expect(find.byType(BotSprechblase), findsOneWidget);
+      await antippen(t, find.byKey(ValueKey('rand-${g.id}')));
+      expect(find.byType(GespraechsAnsicht), findsOneWidget);
       expect(find.text(g.text), findsOneWidget);
       expect(s.soloNotizen.any((n) => n.id == g.id), isTrue);
       expect(t.takeException(), isNull);
@@ -360,28 +354,23 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('Altakte am PC: mehrere Gespräche liegen auf einmal auf dem Tisch, fortgesetzt wird beim ersten ungehörten', (t) async {
+  testWidgets('Altakte: Ein fortgesetzter Abend beginnt beim ersten ungehörten Gespräch', (t) async {
     final d = akteDaten('gewoelbe');
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
     spieleBis(s, PartyPhase.gespraeche);
     final alle = s.soloPflicht.length;
     await zeigen(t, bildschirm(s), 1280, 1);
-    expect(find.text('Gespräche 1 bis 2 von $alle'), findsOneWidget);
-    await tippen(t, s.ui('ui.solo.gehoert_mehrere'));
+    await erzaehlerVorbei(t);
+    await tippen(t, s.ui('ui.solo.gehoert'));
+    await tippen(t, s.ui('ui.solo.gehoert'));
     expect(s.soloNotizen, hasLength(2));
-    expect(find.byType(BotSprechblase), findsNWidgets(4));
-    await tippen(t, s.ui('ui.solo.vorherige'));
-    expect(find.text('Gespräche 1 bis 2 von $alle'), findsOneWidget);
+    await tippen(t, s.ui('ui.solo.vorheriges'));
+    expect(find.textContaining('Gespräch 2 von $alle'), findsOneWidget);
 
     await t.pumpWidget(const SizedBox());
     await zeigen(t, bildschirm(s), 1280, 1);
-    expect(find.text('Gespräche 3 bis 6 von $alle'), findsOneWidget);
-    for (var i = 2; i < alle; i += 4) {
-      await tippen(t, s.ui('ui.solo.gehoert_mehrere'));
-    }
-    expect(s.soloNotizen, hasLength(alle));
-    expect(find.text(s.ui('ui.runde.weiter')), findsOneWidget);
+    expect(find.textContaining('Gespräch 3 von $alle'), findsOneWidget);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
     s.dispose();
@@ -391,7 +380,7 @@ void main() {
     final s = neueSitzung(rollen: 4, solo: true);
     spieleBis(s, PartyPhase.entscheidungen);
     await zeigen(t, KartenBildschirm(sitzung: s), 390, 1);
-    await tippen(t, s.ui('ui.karte.notizbuch'));
+    await antippen(t, find.byTooltip(s.ui('ui.karte.notizbuch')));
     expect(s.befragungsNotizen, isNotEmpty);
     expect(find.byType(BefragungsKarte), findsNWidgets(s.befragungsNotizen.length));
     expect(find.text(s.ui('ui.befragung.notizen')), findsOneWidget);
@@ -446,7 +435,7 @@ void main() {
     final gesprochen = [for (final k in s.spiel.bausteine) if (k.startsWith('npc.')) k];
     expect(gesprochen, containsAll(['npc.emine.1', 'npc.dilara.1', 'npc.enes.1']));
     await zeigen(t, KartenBildschirm(sitzung: s), 390, 1);
-    await tippen(t, s.ui('ui.karte.notizbuch'));
+    await antippen(t, find.byTooltip(s.ui('ui.karte.notizbuch')));
     expect(find.text(s.ui('ui.befragung.erzaehler_notizen')), findsOneWidget);
     for (final k in gesprochen) {
       expect(find.text(s.text(k)), findsOneWidget, reason: k);
