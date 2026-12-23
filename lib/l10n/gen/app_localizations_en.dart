@@ -3871,6 +3871,18 @@ class LEn extends L {
       'regung_gans': 'Something honks inside the case',
       'regung_summen': 'Somebody hums two notes',
       'regung_stoppuhr': 'A stopwatch clicks',
+      'fern_turm': 'The church tower strikes',
+      'quelle_geige': 'Somewhere someone is playing the violin',
+      'quelle_fegen': 'Someone is sweeping and whistling',
+      'quelle_kasper': 'A slapstick cracks, children shout',
+      'quelle_walzerschritte': 'Someone is quietly counting to three',
+      'quelle_kinder': 'Children are hopping over chalk lines',
+      'quelle_tippen': 'Further back, someone is typing',
+      'quelle_gans': 'Something is honking inside a case',
+      'quelle_klavier': 'Someone is playing the piano next door',
+      'quelle_klaviertief':
+          'Someone is playing the piano very softly next door',
+      'quelle_schnarchen': 'Someone is snoring',
       'other': '',
     });
     return '$_temp0';

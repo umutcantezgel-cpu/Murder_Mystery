@@ -20,6 +20,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
 | Fall des Tages | `stimme/tagesfall/*.ogg`, `stimme/en/tagesfall/*.ogg` | Kurzfälle aus `content/tagesfall/faelle.json`, gesprochen mit `werkstatt/stimme.py`; wer wen spricht, steht unter `tagesfall` in `werkstatt/besetzung.json` |
 | Kapitel der langen Geschichte | `stimme/<akte>_<nr>/zeilen.band`, ebenso unter `stimme/en/` | Kapiteltexte aus `content/ermittlung`, gesprochen mit `werkstatt/stimme.py`, alle Zeilen eines Kapitels in einer Datei; Besetzung unter `kapitel` in `werkstatt/besetzung.json`, Geräusche in `werkstatt/kapitelklang.json` |
+| Vorgelesene Zustellungen | `stimme/post_<akte>/zeilen.band`, ebenso unter `stimme/en/` | Texte aus `content/geschichte/zustellungen.json`, gesprochen mit `werkstatt/stimme.py post`; Besetzung unter `post` |
 | Wachen der Nachteinsätze | `stimme/wachen_<haus>/zeilen.band`, ebenso unter `stimme/en/` | Sätze aus `assets/klang/wachrufe.json`, gesprochen mit `werkstatt/stimme.py wachen`; Besetzung unter `wachen` |
 | Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |
 | Tonprobe und Zeitansagen | `stimme/*_de.ogg`, `stimme/*_en.ogg` | Texte in `werkstatt/ansagen.json`, gesprochen vom Erzähler, zusammengestellt mit `werkstatt/ansagen.py` |
@@ -218,3 +219,19 @@ d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt
 
 Das Soundtrack-Album (22 Stücke zum Durchhören als MP3 und FLAC) baut
 `werkstatt/album.py` aus denselben Dateien; es liegt nicht im Spiel.
+
+## Die freie Altstadt
+
+Musik (`stuecke/altstadt.dart`): `altstadt` (Linie drei, G-Dur, ein Spaziergang), `altstadt_abend`
+(Zweiundzwanzig Laternen, d-Moll, langsamer Walzer; die Celesta spielt am Anfang und am Ende
+Lichter an), `altstadt_regen` (Ein Schirm zu viel, F-Dur, nur PC und Web), `lichterfest` (Wer
+fängt an?, C-Dur) und `beschattung` (Dreißig Schritte Abstand, c-Moll, zwei Spuren). Das Lied vom
+Lichterfest ist eine eigene Melodie; dieselben Töne spielt man im Spiel auf dem Klavier im Café
+nach, und Gustl pfeift sie beim Fegen (`quelle_fegen`). Iljas Stück in h-Moll (`quelle_geige`)
+ist ebenfalls neu.
+
+Atmosphären und Orte (`stadt.dart`): `atmo_altstadt`, `atmo_altstadt_abend`, `atmo_altstadt_regen`,
+`atmo_altstadt_schnee`, `atmo_lichterfest`, `atmo_buchladen`; `quelle_marktbrunnen`, `quelle_marktstand`,
+`quelle_teich`, `quelle_kanal`, `quelle_haltestelle`, `quelle_geige`, `quelle_fegen`,
+`quelle_walzerschritte`, `quelle_kasper`, `quelle_kinder`. Die Stimmen darin sind Sägezahn und zwei
+Formanten, niemand hat etwas gesagt. Der Kirchturm heißt `fern_turm`.

@@ -5,8 +5,10 @@ import '../zufall.dart';
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
+import 'stuecke/altstadt.dart' show iljasGeige;
 
 part 'orte.dart';
+part 'stadt.dart';
 
 /// Atmosphären der Akten: nahtlose Stereo-Schleifen, lang genug, dass sich
 /// kein Muster einprägt (Dateiname ohne Endung → Erzeuger).
@@ -58,6 +60,13 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   // Die Birnen sind herausgedreht.
   'atmo_dunkelmaske': () => atmoSpiegel(dunkel: true),
   'atmo_lautlos': atmoLautlos,
+  // Die freie Altstadt
+  'atmo_altstadt': atmoAltstadt,
+  'atmo_altstadt_abend': () => atmoAltstadt(abend: true),
+  'atmo_altstadt_regen': () => atmoAltstadt(regen: true),
+  'atmo_altstadt_schnee': () => atmoAltstadt(schnee: true),
+  'atmo_lichterfest': atmoLichterfest,
+  'atmo_buchladen': atmoBuchladen,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

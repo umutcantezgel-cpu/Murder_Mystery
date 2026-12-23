@@ -1,5 +1,6 @@
 import 'partitur.dart';
 import 'stuecke/abendfrieden.dart';
+import 'stuecke/altstadt.dart';
 import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
@@ -105,6 +106,12 @@ final Map<String, Partitur Function()> musikKatalog = {
   'finale': finale,
   'aufloesung': aufloesungHell,
   'aufloesung_dunkel': aufloesungDunkel,
+  // Die freie Altstadt und die Beschattungen
+  'altstadt': altstadt,
+  'altstadt_abend': altstadtAbend,
+  'altstadt_regen': altstadtRegen,
+  'lichterfest': lichterfest,
+  'beschattung': beschattung,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

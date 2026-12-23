@@ -56,7 +56,7 @@ class Klangquellen {
 
   /// Schleifen, die selbst Musik sind. Wer davorsteht, hört sie statt der
   /// Filmmusik, siehe [Klang.ortsklaenge].
-  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel'};
+  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel', 'quelle_geige'};
 
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
@@ -119,6 +119,8 @@ class Klangquellen {
     'pforte_haft': 'atmo_gefaengnis',
     'zelle_haft': 'atmo_gefaengnis',
     'konditorei': 'atmo_cafe',
+    // Die freie Altstadt: Zwei Türen stehen offen.
+    'buchladen': 'atmo_buchladen',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
@@ -128,7 +130,8 @@ class Klangquellen {
   /// dunklen Zug so laut, dass es bis in den Gepäckwagen kommt. Wer in der
   /// Passage steht, hört hinten jemanden tippen und kann dem Geräusch nachgehen.
   /// Auf dem Bergbahnhof summt es durch die Wand, und in der Küche schnattert es.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0};
+  /// In der Altstadt findet man Ilja und den Kasper mit den Ohren.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0};
 
   /// Was hinter einer Wand noch ankommt.
   static const hinterWand = 0.28;

@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve;
+import 'atmosphaeren.dart' show RingKurve, quelleFegen, quelleGeige, quelleHaltestelle, quelleKanal, quelleKasper, quelleKinder, quelleMarktbrunnen, quelleMarktstand, quelleTeich, quelleWalzerschritte;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
@@ -48,6 +48,17 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_seilrad': seilradSummt,
   'quelle_gans': gansImKasten,
   'quelle_bahnhofsuhr': bahnhofsuhr,
+  // Die freie Altstadt: Orte, und Leute, die man hört, bevor man sie sieht.
+  'quelle_marktbrunnen': quelleMarktbrunnen,
+  'quelle_marktstand': quelleMarktstand,
+  'quelle_teich': quelleTeich,
+  'quelle_kanal': quelleKanal,
+  'quelle_haltestelle': quelleHaltestelle,
+  'quelle_geige': quelleGeige,
+  'quelle_fegen': quelleFegen,
+  'quelle_walzerschritte': quelleWalzerschritte,
+  'quelle_kasper': quelleKasper,
+  'quelle_kinder': quelleKinder,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

@@ -64,10 +64,16 @@ class FerneLaute {
     // Vor vierzehn Millionen darf höchstens die Heizung etwas sagen.
     'atmo_lautlos': ['heizung'],
     'atmo_bahnhof': ['laden', 'knarz', 'kauz'],
+    'atmo_altstadt': ['turm', 'hund', 'bahn', 'laden'],
+    'atmo_altstadt_abend': ['turm', 'hund', 'bahn', 'tuer', 'kauz'],
+    'atmo_altstadt_regen': ['turm', 'laden', 'bahn'],
+    'atmo_altstadt_schnee': ['turm', 'hund'],
+    'atmo_lichterfest': ['turm', 'bahn'],
+    'atmo_buchladen': ['bahn', 'schritte'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.
-  static const vonDraussen = {'kauz', 'hund', 'auto', 'bahn', 'windspiel', 'kamel', 'laden', 'gueterzug', 'brandung', 'palme', 'seil', 'eis'};
+  static const vonDraussen = {'kauz', 'hund', 'auto', 'bahn', 'windspiel', 'kamel', 'laden', 'gueterzug', 'brandung', 'palme', 'seil', 'eis', 'turm'};
 
   /// Bis zum nächsten Laut: eine halbe bis anderthalb Minuten.
   Duration pause() => Duration(milliseconds: 32000 + _zufall.nextInt(58000));

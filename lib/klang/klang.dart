@@ -221,6 +221,16 @@ class Klang {
     if (alsText.value && klangtexte.contains(name)) zuLesen.value = (name: name, nr: (zuLesen.value?.nr ?? 0) + 1);
   }
 
+  /// Wer in Hörweite kommt, steht einmal da und dann eine Weile nicht wieder,
+  /// auch wenn man am Rand der Hörweite hin und her geht.
+  final Map<String, DateTime> _gelesen = {};
+  void _schreibeOrt(String name) {
+    final jetzt = DateTime.now(), zuletzt = _gelesen[name];
+    if (zuletzt != null && jetzt.difference(zuletzt) < const Duration(minutes: 2)) return;
+    _gelesen[name] = jetzt;
+    _schreibe(name);
+  }
+
   static const _geraet = MethodChannel('mordakte/geraet');
   final Set<Object> _trotzStumm = {};
 
@@ -455,6 +465,9 @@ class Klang {
   /// Richtung). Was fehlt, verklingt. [draussen] öffnet Wetter und Nacht.
   void ortsklaenge(Map<String, Ortsklang> neu, {required bool draussen}) {
     const weich = Duration(milliseconds: 260);
+    for (final name in neu.keys) {
+      if (!_orte.containsKey(name) && klangtexte.contains(name)) _schreibeOrt(name);
+    }
     _orte = neu;
     _orteStellen(weich);
     // Vor der Jukebox tritt die Filmmusik zurück, sonst spielten zwei Kapellen.

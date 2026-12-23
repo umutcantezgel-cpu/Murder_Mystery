@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'klang.dart';
 import 'quellen.dart';
 import 'regie.dart';
+import 'stadtklang.dart';
 
 /// Was in einem Kapitel der großen Geschichte gerade geschieht. Danach richtet
 /// sich die Musik ([kapitelKlang]).
@@ -356,7 +357,12 @@ const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'nachtex
 ///
 /// Spielt ein Kapitel an einem eigenen Schauplatz (`gefaengnis`), bleibt die
 /// Musik bei der Akte, zu der es gehört.
+///
+/// `altstadt` und `beschattung` sind keine Akten: Dort steht in [kapitel] die
+/// Lage der Stadt, siehe [Stadtklang.lage].
 Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double druck = 0, bool tag = false, String? wende, String? verhoer}) {
+  if (akte == 'altstadt') return Stadtklang.bild(kapitel, s);
+  if (akte == 'beschattung' && s == Kapitelszene.schleichen) return Stadtklang.folgen(kapitel, druck);
   final reihe = kapitel?.replaceFirst(RegExp(r'_\d+$'), '');
   final genau = wende ?? kapitelOrt[kapitel] ?? schauplatz[akte] ?? (tag ? tagOrt[akte] : null) ?? kapitelGrund[akte];
   final hier = _handy ? null : ortMusik[akte];

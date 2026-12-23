@@ -3890,6 +3890,17 @@ class LDe extends L {
       'regung_gans': 'Im Kasten schnattert es',
       'regung_summen': 'Zwei Töne lang wird gesummt',
       'regung_stoppuhr': 'Eine Stoppuhr klickt',
+      'fern_turm': 'Vom Kirchturm schlägt es',
+      'quelle_geige': 'Irgendwo spielt jemand Geige',
+      'quelle_fegen': 'Jemand fegt und pfeift dazu',
+      'quelle_kasper': 'Eine Klatsche knallt, Kinder rufen',
+      'quelle_walzerschritte': 'Jemand zählt leise bis drei',
+      'quelle_kinder': 'Kinder hüpfen über Kreidestriche',
+      'quelle_tippen': 'Weiter hinten tippt jemand',
+      'quelle_gans': 'Aus einem Kasten schnattert es',
+      'quelle_klavier': 'Nebenan spielt jemand Klavier',
+      'quelle_klaviertief': 'Nebenan spielt jemand sehr leise Klavier',
+      'quelle_schnarchen': 'Jemand schnarcht',
       'other': '',
     });
     return '$_temp0';
