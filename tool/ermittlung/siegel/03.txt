@@ -1,0 +1,936 @@
+// Das rote Siegel 1927, Kapitel 3: Vanille. Konrads Kasten, Yusufs Nächte, ein halber Bericht.
+@kapitel minuten=55 start=11.5/4.5 zeit=nacht trocken tot=morgenroth ende=ereignis:e_sonne braucht=si_schuldsatz,si_klingel,si_alibis,si_siegel_neu nimmt=si_zahltag
+# Vanille
+= Vanilla
+* Freitag, drei Uhr früh. Jemand isst mitten in der Wüste etwas Kaltes.
+= Friday, three in the morning. In the middle of the desert somebody is eating something cold.
+
+@vorspann
+Es gibt Gerüche, die nicht in eine Wüste gehören. Schnee zum Beispiel. Oder frisch gemähter Rasen. Oder das hier.
+= There are smells that don't belong in a desert. Snow, for instance. Or a freshly mown lawn. Or this one.
+Vanille. Süß, weich und vollkommen unschuldig. Du stehst vor dem Grab, hebst deine rote Nase in den Wind und traust ihr nicht.
+= Vanilla. Sweet, soft and utterly innocent. You stand outside the tomb, raise your red nose to the breeze and don't trust it.
+Es ist drei Uhr früh am Freitag. Um diese Zeit wollte der Professor von seiner Königin träumen. Stattdessen liegt eine Decke über ihm, und vor der Tür steht Idris’ Lampe.
+= It is three o'clock on Friday morning. At this hour the Professor meant to be dreaming of his queen. Instead a blanket is lying over him, and Idris's lamp is standing outside the door.
+In neun Jahren hast du gelernt: Wer nachts isst, kann nicht schlafen. Und wer nicht schlafen kann, hat einen Grund.
+= In nine years you have learnt this: people who eat at night can't sleep. And people who can't sleep have a reason.
+
+@personen konrad=am_grauen_kasten yusuf=14.5/21.5 nadia=im_magazin_mitte idris=vor_dem_grab clara=4.5/22.5 harriet=an_der_schreibmaschine pip=auf_dem_lagerplatz
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_duft fertig=raetsel:l_eis
+# Folge dem Duft.
+= Follow the scent.
+? Auf der Zeltgasse ist er am stärksten. Und da brummt auch etwas.
+= It is strongest in the tent lane. And something is humming there too.
+? Stell dich auf der Zeltgasse vor das Generatorzelt und horche.
+= Stand in the tent lane outside the generator tent and listen.
+@ziel z_kasten wenn=raetsel:l_eis fertig=raetsel:r_kasten
+# Öffne den grauen Kasten unter dem Tuch.
+= Open the grey box under the cloth.
+? Am Kasten hängt ein Schloss mit vier Zahlen. Konrad merkt sich Zahlen nicht, er schreibt sie an.
+= There is a four-digit lock on the box. Konrad doesn't remember numbers, he writes them down.
+? An der Werkbank steht mit Bleistift, was man über den Kasten wissen muss.
+= Everything you need to know about the box is written in pencil at the workbench.
+? Drei Sorten, zwei Liter, null Grad, ein Freund.
+= Three flavours, two litres, zero degrees, one friend.
+@ziel z_zahl wenn=raetsel:l_eis fertig=si_nichts_fehlt
+# Nadia hat Licht im Magazin. Es ist die Nacht auf Freitag.
+= Nadia has a light on in the store. It is Thursday night.
+? In dieser Nacht verschwindet sonst immer etwas.
+= This is the night when something always disappears.
+? Frage Nadia, wie viele Funde es sind.
+= Ask Nadia how many finds there are.
+@ziel z_nacht wenn=raetsel:r_kasten fertig=raetsel:r_nachtbuch
+# Yusuf führt ein zweites Buch, nur für die Nächte.
+= Yusuf keeps a second book, only for the nights.
+? Er hat es bei den Tanzschuhen versteckt.
+= He has hidden it with the dancing shoes.
+? Sieh im Funkzelt in den Schrank mit den Batterien. Die Geheimschrift ist im Walzertakt verschoben.
+= Look in the cabinet with the batteries in the radio tent. The secret writing is shifted in waltz time.
+? Ein Walzer hat drei Schläge. Drehe die Scheibe auf drei.
+= A waltz has three beats. Turn the disc to three.
+@ziel z_sued wenn=raetsel:r_kasten fertig=f_sued
+# Was ist im Februar im Südschacht geschehen?
+= What happened in the south shaft in February?
+? Idris war dabei. Er hält vor dem Grab Wache.
+= Idris was there. He is keeping watch outside the tomb.
+? Frage Idris nach dem Südschacht.
+= Ask Idris about the south shaft.
+@ziel z_konrad wenn=f_sued,raetsel:r_nachtbuch fertig=verhoer:v_konrad
+# Rede mit Konrad über das, was in seiner Tasche knistert.
+= Talk to Konrad about what is crackling in his pocket.
+? Wähle „Zur Rede stellen“. Er wird erst vom Benzin reden, dann vom Vergessen, dann von einer Stückliste.
+= Choose “Confront”. First he will talk about petrol, then about forgetting, then about a parts list.
+? Du brauchst die Benzinliste vom Motor und das, was Yusuf über Konrads Nächte weiß.
+= You need the petrol list from the engine and what Yusuf knows about Konrad's nights.
+@ziel z_bericht wenn=verhoer:v_konrad fertig=raetsel:r_bericht
+# Setze den zerrissenen Bericht zusammen.
+= Put the torn report back together.
+? Konrad hat dir die Schnipsel gegeben. An der Werkbank ist genug Licht.
+= Konrad has given you the scraps. There is enough light at the workbench.
+? Beginne mit den Rändern. Unten ist die Kante ganz gerade.
+= Start with the edges. The one at the bottom is perfectly straight.
+@ziel z_plaene wenn=raetsel:r_bericht fertig=si_satz_fehlt
+# Konrad sagt, er habe gewarnt. Finde den Beweis.
+= Konrad says he gave a warning. Find the proof.
+? Im Magazin steht eine Kiste mit der Aufschrift „Ersatzteile“. Diesmal stimmt es sogar.
+= In the store there is a crate labelled “Spare Parts”. This time it is even true.
+? Hast du die Pläne, dann lege sie im Notizbuch neben den Bericht.
+= Once you have the plans, put them beside the report in your notebook.
+@ziel z_schreiben wenn=ereignis:e_eis fertig=bericht
+# Halte fest, was du in dieser Nacht erfahren hast.
+= Write down what you have learnt tonight.
+? Oben auf dem Bild wartet dein Dienstbuch.
+= Your notebook is waiting at the top of the screen.
+? Der Kasten macht Eis. Das Benzin ist vom Lager. Und der Bericht endet, wo er nicht enden darf.
+= The box makes ice cream. The petrol is the camp's. And the report ends where it mustn't end.
+
+// ---------------------------------------------------------------- Zeltgasse, Lauschen
+
+@stelle lauschen ort=auf_der_zeltgasse wenn=!raetsel:l_eis
+# Vor dem Generatorzelt
+= Outside the generator tent
+Der Motor ist kaputt. Trotzdem brummt hier etwas. Durch den Spalt fällt Kerzenlicht, und es riecht nach dem Geburtstag eines Kindes.
+= The engine is broken. And yet something is humming in here. Candlelight falls through the gap, and it smells like a child's birthday.
++griff horchen raetsel=l_eis gibt=f_knistern
+# Hineinschlüpfen und zuhören
+= Slip inside and listen
+Zwei Männer, zwei Löffel. Du wartest, bis der Kleinere den Kopf hebt. Dann trittst du ins Licht.
+= Two men, two spoons. You wait until the shorter one raises his head. Then you step into the light.
+@raetsel l_eis art=schleichen
+# Zwei Löffel im Dunkeln
+= Two spoons in the dark
+Konrad und Yusuf sitzen am grauen Kasten und reden leise. Bleib hinter den Benzinkanistern.
+= Konrad and Yusuf are sitting by the grey box, talking quietly. Stay behind the petrol cans.
+$ art: "belauschen"
+$ ort: "am_grauen_kasten"
+$ leute: ["konrad", "yusuf"]
+$ schwer: "leicht"
+$ ich: "14.5/25.5"
++saetze
+yusuf: Acht Wochen, und er hat es nie gemerkt.
+= Eight weeks, and he never noticed.
+konrad: Zwei Liter jede Nacht. Wenn das herauskommt, bin ich erledigt.
+= Two litres every night. If that gets out, I'm finished.
+yusuf: Er ist tot, Konrad. Wir müssen es sagen.
+= He's dead, Konrad. We have to tell them.
+konrad: Den Kasten vielleicht. Das andere nicht.
+= The box, perhaps. Not the other thing.
+yusuf: Das andere steckt seit Montag in deiner Tasche. Man hört es knistern, wenn du atmest.
+= The other thing has been in your pocket since Monday. It crackles when you breathe.
++entdeckt
+konrad: Wer ist da? Ich habe einen Schraubenschlüssel, und diesmal weiß ich, wo er ist!
+= Who's there? I have a spanner, and this time I know where it is!
+! Acht Wochen, zwei Liter und etwas, das knistert. So reden Mörder. So reden allerdings auch Leute, die Kekse geklaut haben.
+= Eight weeks, two litres and something that crackles. That is how murderers talk. Mind you, it is also how people talk who have stolen biscuits.
+@fakt f_knistern aussage
+# Etwas knistert in Konrads Tasche
+= Something is crackling in Konrad's pocket
+Seit Montag. Yusuf weiß davon. Konrad will auf keinen Fall, dass es jemand erfährt.
+= Since Monday. Yusuf knows about it. Konrad doesn't want anyone to find out, whatever happens.
+
+@ereignis e_licht wenn=raetsel:l_eis
+# Ertappt
+= Caught
+Yusuf steht auf, salutiert mit dem Löffel und verschwindet durch die Seitenklappe. Das macht er so elegant, dass man fast klatscht.
+= Yusuf stands up, salutes with his spoon and vanishes through the side flap. He does it so elegantly that you almost clap.
+Konrad wirft das Tuch über den Kasten. Dann setzt er sich darauf. Dann merkt er, dass ihm Eis vom Kinn tropft.
+= Konrad throws the cloth over the box. Then he sits down on it. Then he notices that something white is dripping from his chin.
++personen yusuf=am_funkgeraet
+
+// ---------------------------------------------------------------- Generatorzelt
+
+@stelle generator ort=an_der_kurbel wenn=raetsel:l_eis gibt=f_liter
+# Der Motor
+= The engine
+Halb auseinandergenommen. Neben der Kurbel hängt eine Benzinliste, mit Bleistift geführt, sehr genau. Zu genau für jemanden, der nichts zu verbergen hat.
+= Half taken apart. Beside the crank hangs a petrol list, kept in pencil, very precise. Too precise for somebody with nothing to hide.
++griff kurbel gibt=f_griff
+# Die Handkurbel ansehen
+= Look at the hand crank
+Der Holzgriff ist dunkel vor Nässe und an zwei Stellen blank gerieben. Du drehst ihn dreimal. Dein Arm bittet um Urlaub.
+= The wooden handle is dark with damp and rubbed shiny in two places. You turn it three times. Your arm asks for a holiday.
+@fakt f_liter schrift
+# Konrads Benzinliste
+= Konrad's petrol list
+Er schreibt jeden Liter auf, auch die, die er lieber nicht aufschreiben würde.
+= He writes down every litre, including the ones he would rather not write down.
+- Licht im Lager: acht Liter am Tag.
+= Lights in the camp: eight litres a day.
+- Funkgerät: ein Liter am Tag.
+= Radio: one litre a day.
+- Verdunstung: zwei Liter in der Nacht.
+= Evaporation: two litres a night.
+- Reserve bis Ende Mai: reicht. Knapp.
+= Reserve until the end of May: enough. Just.
++pruefung zeilen=3 gibt=f_liter_fehlt
+# Welche Zeile kann nicht stimmen?
+= Which line can't be right?
+Nachts ist es kalt. Da verdunstet nichts. Wohl aber nachts isst jemand Vanilleeis.
+= It is cold at night. Nothing evaporates then. But at night somebody eats vanilla ice cream.
+@fakt f_liter_fehlt gedanke
+# Zwei Liter Benzin in jeder Nacht
+= Two litres of petrol every night
+Konrad nennt es Verdunstung. Es läuft in den grauen Kasten. Benzin ist hier knapper als Wasser.
+= Konrad calls it evaporation. It goes into the grey box. Petrol is scarcer than water here.
+@fakt f_griff ding amRand
+# Ein blank geriebener Griff
+= A handle rubbed shiny
+Der Holzgriff der Kurbel ist feucht und an zwei Stellen blank. Daran hat jemand lange und fest gezogen.
+= The wooden handle of the crank is damp and shiny in two places. Somebody has been pulling on it hard for a long time.
+
+@stelle werkbank ort=15.5/24.5 wenn=raetsel:l_eis
+# Konrads Werkbank
+= Konrad's workbench
+Der Schraubenschlüssel liegt wieder in seiner Kontur, daneben steht ein Teeglas, sicherheitshalber angekettet. An die Wand hat Konrad mit Bleistift geschrieben.
+= The spanner is back inside its outline. Beside it is a tea glass, chained up to be on the safe side. Konrad has written on the wall in pencil.
++griff wand gibt=f_wand
+# Die Bleistiftschrift lesen
+= Read the pencil writing
+Vier Zeilen, sehr ordentlich. Sie klingen wie ein Rezept oder wie ein Gedicht von jemandem, der keine Gedichte mag.
+= Four lines, very neat. They sound like a recipe, or like a poem by somebody who doesn't like poems.
++griff kleben raetsel=r_bericht wenn=verhoer:v_konrad gibt=si_bericht_halb
+# Die Schnipsel zusammenlegen
+= Put the scraps together
+Konrad dreht dir den Rücken zu und zählt Schrauben. Er zählt immer dieselben sechs.
+= Konrad turns his back on you and counts screws. He keeps counting the same six.
+@fakt f_wand schrift
+# Vier Zeilen an der Wand
+= Four lines on the wall
+Mit Bleistift neben die Werkbank geschrieben, in Konrads eckiger Schrift.
+= Written in pencil beside the workbench, in Konrad's angular handwriting.
+- Sorten: drei.
+= Flavours: three.
+- Liter in der Nacht: zwei.
+= Litres a night: two.
+- Grad: null.
+= Degrees: zero.
+- Freunde, die davon wissen: einer.
+= Friends who know about it: one.
+
+@stelle grauer_kasten ort=am_grauen_kasten wenn=raetsel:l_eis
+# Der graue Kasten
+= The grey box
+So groß wie ein Schrank, aus Blech, unter einem karierten Tuch. Das Tuch ist kalt. Auf der Seite steht: „Ersatzteile. Nicht öffnen. Bitte.“
+= As big as a wardrobe, made of tin, beneath a checked cloth. The cloth is cold. On the side it says: “Spare parts. Do not open. Please.”
++griff schloss raetsel=r_kasten gibt=f_eis
+# Das Zahlenschloss öffnen
+= Open the combination lock
+Der Deckel geht auf, und eine kleine weiße Wolke rollt heraus. Darin stehen drei Blechdosen, bis zum Rand voll. Weiß, braun und gelb.
+= The lid opens, and a little white cloud rolls out. Inside are three tins, full to the brim. White, brown and yellow.
+Du steckst einen Finger in das Weiße. In deinem ganzen Leben hat dir noch kein Beweisstück so gut geschmeckt.
+= You stick a finger into the white one. Never in your life has a piece of evidence tasted so good.
+@raetsel r_kasten art=schloss
+# Vier Zahlen
+= Four numbers
+Ein Schloss mit vier Rädchen, sehr gut geölt. Was muss man über diesen Kasten wissen?
+= A lock with four little wheels, very well oiled. What do you need to know about this box?
+$ loesung: "3201"
+? Konrad schreibt sich alles an die Wand, auch das, was er vergessen will.
+= Konrad writes everything on the wall, even the things he wants to forget.
+? Neben der Werkbank stehen vier Zeilen. Jede enthält eine Zahl.
+= There are four lines beside the workbench. Each contains a number.
+? Drei, zwei, null, eins.
+= Three, two, zero, one.
+! Es klickt vierfach. Konrad hält sich die Augen zu.
+= It clicks four times. Konrad covers his eyes.
+@fakt f_eis ding
+# Eine Eismaschine
+= An ice cream machine
+Im grauen Kasten macht Konrad Eis: Vanille, Dattel und Zitrone. Mitten in der Wüste, mit dem Benzin des Lagers.
+= In the grey box Konrad makes ice cream: vanilla, date and lemon. In the middle of the desert, with the camp's petrol.
+
+@gespraech konrad wenn=raetsel:l_eis,!ereignis:e_eis
+konrad: Ich kann das erklären. Nein. Kann ich nicht.
+= I can explain that. No. I can't.
++thema kasten_nacht
+# Was ist in dem Kasten?
+= What is in the box?
+konrad: Ersatzteile.
+= Spare parts.
+ich: Sie haben Ersatzteile am Kinn.
+= You have spare parts on your chin.
++thema warum wenn=raetsel:r_kasten
+# Warum baut man in der Wüste eine Eismaschine?
+= Why would anyone build an ice cream machine in the desert?
+Er klopft gegen das Blech, zweimal, und horcht. Es klingt gesund.
+= He knocks on the tin, twice, and listens. It sounds healthy.
+konrad: Nach dem Südschacht konnte ich nicht schlafen. Ich wollte etwas bauen, das nicht einstürzen kann. Eis fällt höchstens herunter.
+= After the south shaft I couldn't sleep. I wanted to build something that couldn't collapse. The worst ice cream can do is fall on the floor.
++thema sorten wenn=raetsel:r_kasten
+# Welche Sorte ist die beste?
+= Which flavour is the best?
+konrad: Vanille. Dattel mag Yusuf. Zitrone ist für Pip, der weiß es nur nicht. Er glaubt, er träumt das.
+= Vanilla. Yusuf likes date. Lemon is for Pip, he just doesn't know it. He thinks he dreams it.
++thema haende wenn=thema:konrad_warum gibt=si_blasen
+# Zeigen Sie mir Ihre Hände.
+= Show me your hands.
+Er dreht sie um, wie ein Kind vor dem Essen. In jeder Handfläche sitzen drei Blasen, frisch, genau dort, wo man eine Kurbel hält.
+= He turns them over like a child before supper. There are three blisters on each palm, fresh, exactly where you hold a crank.
+konrad: Zwanzig Minuten. Es ist nicht der Arm. Es ist die Haut. Beim nächsten Sturm nehme ich Handschuhe.
+= Twenty minutes. It isn't the arm. It's the skin. I'll wear gloves for the next storm.
++thema professor_wusste wenn=raetsel:r_kasten
+# Wusste der Professor davon?
+= Did the Professor know about it?
+konrad: Nein. Er hat einmal gesagt, das Lager rieche nach seiner Hochzeit. Dann ging er wieder graben.
+= No. He once said the camp smelled of his wedding. Then he went back to his digging.
++zeige si_schuldsatz wenn=raetsel:r_bericht
+konrad: Er hat es dem Funkgerät gesagt. Mir nicht.
+= He told the radio. He didn't tell me.
++zeige si_klingel
+konrad: Ein Pinsel. Und ich saß drei Zelte weiter und habe Licht gemacht. Damit jemand es hören kann.
+= A brush. And I sat three tents away, making electricity. So that somebody could hear it.
++zeige si_siegel_neu
+konrad: Sauber gestrichen. So sauber bin ich nicht. Sehen Sie sich meine Daumen an.
+= Neatly painted. I'm not that neat. Look at my thumbs.
++nichts
+konrad: Kosten Sie. Dann muss ich nicht reden.
+= Have a taste. Then I don't have to talk.
+konrad: Das steht nicht im Handbuch.
+= That isn't in the manual.
+
+@gespraech konrad wenn=ereignis:e_eis
+konrad: Der Kasten bleibt offen. Ich habe es satt, den Deckel zuzuhalten.
+= The box stays open. I'm tired of holding the lid down.
++nichts
+konrad: Wir sehen uns bei Sonnenaufgang. Ich repariere jetzt den Motor. Richtig herum.
+= I'll see you at sunrise. I'm going to repair the engine now. The right way round.
+
+// ---------------------------------------------------------------- Magazin
+
+@gespraech nadia
+Sie steht zwischen den Regalen, eine Lampe in der einen Hand, die Liste in der anderen. Sie zählt zum dritten Mal.
+= She is standing between the shelves, a lamp in one hand and the list in the other. She is counting for the third time.
+nadia: Bitte nicht reden. Vierhundertsechsundzwanzig. Vierhundertsiebenundzwanzig.
+= Please don't talk. Four hundred and twenty-six. Four hundred and twenty-seven.
++thema zahl_nacht gibt=si_nichts_fehlt
+# Und? Fehlt etwas?
+= Well? Is anything missing?
+nadia: Vierhundertachtundzwanzig. Genau wie gestern Abend.
+= Four hundred and twenty-eight. Exactly as it was yesterday evening.
+Sie senkt die Liste.
+= She lowers the list.
+nadia: Es ist die Nacht auf Freitag. Und zum ersten Mal seit acht Wochen fehlt nichts.
+= It is Thursday night. And for the first time in eight weeks nothing is missing.
++thema warum_nicht wenn=si_nichts_fehlt
+# Warum ausgerechnet heute nicht?
+= Why not tonight, of all nights?
+nadia: Weil der Dieb heute Nacht nicht konnte. Oder nicht mehr kann.
+= Because the thief couldn't tonight. Or can't any more.
+Ihr seht euch an. Keiner von euch sagt es zu Ende. Es scheint in diesem Lager ansteckend zu sein.
+= You look at each other. Neither of you finishes the thought. It seems to be catching in this camp.
++thema benzin wenn=f_liter_fehlt
+# Fällt Benzin auch unter Ihre Zuständigkeit?
+= Does petrol fall within your remit?
+nadia: Nur, wenn es älter ist als hundert Jahre.
+= Only if it is more than a hundred years old.
++zeige f_eis
+Sie schließt die Augen. Zum ersten Mal siehst du, wie müde sie ist.
+= She closes her eyes. For the first time you see how tired she is.
+nadia: Vanille? Also habe ich mir das nicht eingebildet. Ich habe im März ein Gesundheitsformular ausgefüllt. Wegen Geruchsstörungen.
+= Vanilla? So I didn't imagine it. In March I filled in a health form. On account of a disturbed sense of smell.
++zeige si_zahltag
+nadia: Funde gehen, Lohn kommt. Ja. Das habe ich auch schon nebeneinandergeschrieben. Und dann das Blatt umgedreht.
+= Finds go, wages come. Yes. I have written those side by side too. And then turned the page over.
++nichts
+nadia: Ich zähle. Danach denke ich.
+= I am counting. After that I shall think.
+nadia: Das ist keine Fundnummer.
+= That isn't a find number.
+@fakt si_nichts_fehlt aussage bleibt
+# In dieser Nacht fehlt nichts
+= Nothing is missing tonight
+Seit acht Wochen verschwinden immer in der Nacht auf Freitag Funde. In der Nacht nach dem Tod des Professors fehlt keiner.
+= For eight weeks finds have always disappeared on Thursday nights. On the night after the Professor's death, none is missing.
+
+@stelle ersatzteilkiste ort=an_der_ersatzteilkiste wenn=raetsel:r_bericht
+# Die Kiste mit den Ersatzteilen
+= The crate of spare parts
+So schwer wie ein Klavier. Du hebst den Deckel, und dir kommt ein Geruch von Öl und altem Papier entgegen.
+= As heavy as a piano. You lift the lid, and a smell of oil and old paper rises to meet you.
++griff wuehlen raetsel=r_kiste gibt=f_gesehen
+# Zwischen den Zahnrädern suchen
+= Search among the cogs
+Drei Pläne, dreimal derselbe Schacht, dreimal mehr Balken. Und dreimal dieselbe kleine Notiz am Rand.
+= Three plans, the same shaft three times over, with more beams each time. And the same little note in the margin, three times over.
+@raetsel r_kiste art=handgriff
+# Ersatzteile, diesmal wirklich
+= Spare parts, really this time
+Hat Konrad vor dem Einsturz gewarnt? Räum das Eisen beiseite.
+= Did Konrad give a warning before the collapse? Clear away the iron.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ rahmen: "kiste"
++fund plan_a was=papiere x=28 y=34 gross=1.4 dreh=-8 sicht=offen
+# Der erste Plan, Anfang Januar
+= The first plan, early January
+„Südschacht: braucht sechs Balken mehr. Eisenmann.“ Am Rand in anderer Schrift: „Gesehen. Später. M.“
+= “South shaft: needs six more beams. Eisenmann.” In the margin, in another hand: “Seen. Later. M.”
++fund plan_b was=papiere x=66 y=30 gross=1.4 dreh=10 sicht=offen
+# Der zweite Plan, Ende Januar
+= The second plan, late January
+„Südschacht: braucht zehn Balken. Dringend! Eisenmann.“ Am Rand: „Gesehen. Bald. M.“
+= “South shaft: needs ten beams. Urgent! Eisenmann.” In the margin: “Seen. Soon. M.”
++fund plan_c was=papiere x=48 y=72 gross=1.4 dreh=-3 sicht=offen
+# Der dritte Plan, drei Tage vor dem Einsturz
+= The third plan, three days before the collapse
+„Bitte niemanden mehr hinunterschicken. Bitte. Eisenmann.“ Am Rand: „Gesehen. Morgen reden wir. M.“
+= “Please don't send anyone else down. Please. Eisenmann.” In the margin: “Seen. We'll talk tomorrow. M.”
++ding was=zahnrad lose=ja ueber=plan_a gross=1.5
++ding was=zahnrad lose=ja ueber=plan_c gross=1.7 dreh=20
++ding was=draht lose=ja ueber=plan_b gross=1.4
++ding was=schraube x=84 y=60
+Eine Schraube. Sie passt nirgends. Konrad hat sie trotzdem aufgehoben, man kann ja nie wissen.
+= A screw. It doesn't fit anything. Konrad kept it all the same, you never know.
++ding was=gluehbirne x=14 y=76
+Durchgebrannt und sauber beschriftet: „War gut.“
+= Burnt out and neatly labelled: “Was good.”
+? Schieb die Zahnräder beiseite. Darunter liegt Papier.
+= Push the cogs aside. There is paper underneath.
+! Dreimal gewarnt. Dreimal gesehen. Und dreimal später, bald, morgen.
+= Warned three times. Seen three times. And three times later, soon, tomorrow.
+@fakt f_gesehen schrift
+# Drei Warnungen von Konrad
+= Three warnings from Konrad
+Pläne für den Südschacht, alle vor dem Einsturz gezeichnet. Der Professor hat sie gelesen.
+= Plans for the south shaft, all drawn before the collapse. The Professor read them.
+- Braucht sechs Balken mehr. Gesehen. Später. M.
+= Needs six more beams. Seen. Later. M.
+- Braucht zehn Balken. Dringend! Gesehen. Bald. M.
+= Needs ten beams. Urgent! Seen. Soon. M.
+- Bitte niemanden mehr hinunterschicken. Gesehen. Morgen reden wir. M.
+= Please don't send anyone else down. Seen. We'll talk tomorrow. M.
+
+@ding fundschrank
+Der sehr alte Schuh steht noch da. Jemand hat ihm eine Kerze danebengestellt. Du weißt nicht, wer, aber du bist froh darüber.
+= The very old shoe is still there. Somebody has put a candle beside it. You don't know who, but you are glad.
+
+// ---------------------------------------------------------------- Funkzelt
+
+@gespraech yusuf wenn=ereignis:e_licht,!ereignis:e_eis
+yusuf: Ich war die ganze Zeit hier.
+= I've been here the whole time.
+In seinem Mundwinkel sitzt ein Tupfen Dattel-Eis.
+= There is a dab of date ice cream in the corner of his mouth.
++thema freund
+# Sie decken Konrad.
+= You are covering for Konrad.
+yusuf: Er hat mir aus einem kaputten Schuttwagen einen Lautsprecher gebaut. Für so jemanden sagt man nichts. Auch nicht das Falsche.
+= He built me a loudspeaker out of a broken rubble cart. For somebody like that you say nothing. Not even the wrong thing.
++thema lampe gibt=si_lampe
+# Woher wissen Sie, dass er zwanzig Minuten gekurbelt hat?
+= How do you know he cranked for twenty minutes?
+yusuf: Meine Funklampe hängt an seiner Kurbel. Dreht er schneller, wird sie heller. Lässt er los, ist es dunkel.
+= My radio lamp is hooked up to his crank. If he turns faster, it gets brighter. If he lets go, it's dark.
+yusuf: Sie hat geflackert, sie hat geseufzt. Aber sie ging nie aus.
+= It flickered, it sighed. But it never went out.
++thema naechte wenn=raetsel:r_nachtbuch gibt=f_albtraum
+# Was macht Konrad nachts, wenn er nicht Eis macht?
+= What does Konrad do at night when he isn't making ice cream?
+yusuf: Er schläft. Und dann ruft er. Immer dasselbe Wort: „Raus!“ Jede Nacht seit Februar.
+= He sleeps. And then he shouts. Always the same word: “Out!” Every night since February.
+yusuf: Darum die Musik. Wenn er ruft, drehe ich lauter. Dann glaubt er, es ist das Orchester.
+= That's why I have the music. When he shouts, I turn it up. Then he thinks it's the orchestra.
++thema maerz wenn=raetsel:r_nachtbuch
+# Hat die Musik schon einmal etwas übertönt?
+= Has the music ever drowned anything out?
+Er putzt seine Schuhe. Sie sind schon sauber.
+= He polishes his shoes. They are clean already.
+yusuf: Im März. Eine Meldung, sechs Stunden zu spät. Zum Glück ging es nur um Pfirsiche. Aber ich wusste es erst, als ich sie gelesen hatte.
+= In March. A message, six hours late. Luckily it was only about peaches. But I didn't know that until I'd read it.
++zeige f_knistern
+yusuf: Fragen Sie ihn selbst. Und fragen Sie bitte freundlich. Er zerlegt sich sonst.
+= Ask him yourself. And please ask kindly. Otherwise he'll take himself to pieces.
++zeige si_klingel
+yusuf: Ich höre es immer noch. Wenn ich die Augen zumache, streicht es weiter.
+= I can still hear it. When I close my eyes, the brushing goes on.
++nichts
+yusuf: Das ist kein Tanz, den ich kenne.
+= That isn't a dance I know.
+yusuf: Rauschen. Echtes, diesmal.
+= Static. Real static, this time.
+@fakt si_lampe aussage bleibt
+# Yusufs Lampe ging nie aus
+= Yusuf's lamp never went out
+Im Sturm hing die Funklampe an Konrads Handkurbel. Sie brannte zwanzig Minuten lang ohne Pause.
+= During the storm the radio lamp was hooked up to Konrad's hand crank. It stayed on for twenty minutes without a break.
+@fakt si_blasen ding bleibt
+# Blasen an Konrads Händen
+= Blisters on Konrad's hands
+Drei in jeder Handfläche, frisch, genau dort, wo man eine Kurbel hält.
+= Three on each palm, fresh, exactly where you hold a crank.
+@fakt f_albtraum aussage
+# „Raus!“
+= “Out!”
+Seit dem Einsturz ruft Konrad jede Nacht im Schlaf. Yusuf dreht dann die Musik lauter.
+= Ever since the collapse Konrad has shouted in his sleep every night. Yusuf then turns up the music.
+
+@stelle funkschrank ort=8.5/22.5 wenn=raetsel:r_kasten
+# Der Schrank mit den Batterien
+= The cabinet with the batteries
+Ganz unten stehen die Tanzschuhe in ihrem Seidenpapier. Im linken steckt ein schmales Buch.
+= Right at the bottom are the dancing shoes in their tissue paper. There is a slim book inside the left one.
++griff buch raetsel=r_nachtbuch gibt=f_musik
+# Das Buch der Nächte lesen
+= Read the book of the nights
+yusuf: Das ist dienstlich!
+= That's official!
+ich: Es steckt in einem Tanzschuh.
+= It was in a dancing shoe.
+yusuf: Dienstlich im Dreivierteltakt.
+= Official, in three-four time.
++griff schuhe wenn=raetsel:r_nachtbuch
+# Zwei Takte tanzen
+= Dance two bars
+Er dreht am Knopf. Aus dem Lautsprecher kommt ein Orchester, tausend Kilometer weit weg und trotzdem mitten im Zelt.
+= He turns the knob. An orchestra comes out of the loudspeaker, hundreds of miles away and yet right in the middle of the tent.
+Du hast seit neun Jahren nicht getanzt. Deine Stiefel quietschen auf jeder Zwei. Yusuf sagt, das sei Synkope und in Kairo sehr modern.
+= You haven't danced for nine years. Your boots squeak on every second beat. Yusuf says that is syncopation and very fashionable in Cairo.
+Danach ist es eine Weile leichter.
+= After that things are easier for a while.
+@raetsel r_nachtbuch art=scheibe
+# Das Funkbuch der Nächte
+= The radio log of the nights
+Vorn steht: „Schlüssel: so viele Plätze, wie ein Walzer Schläge hat.“ Drehe die Scheibe, bis Wörter daraus werden.
+= On the first page it says: “Key: as many places as a waltz has beats.” Turn the disc until it makes words.
+$ schluessel: 3
++klartext
+HOTEL NILBLICK TANZMUSIK AB ELF
+= HOTEL NILE VIEW DANCE MUSIC FROM ELEVEN
+? Zähle mit dem Fuß mit: Eins, zwei, drei. Eins, zwei, drei.
+= Count along with your foot: one, two, three. One, two, three.
+? Drei Plätze weiter.
+= Three places along.
+! Seite um Seite: Rumba, Walzer, Foxtrott. Und an jedem Dienstag ein kleiner Stern mit dem Wort „Dattel“.
+= Page after page: rumba, waltz, foxtrot. And every Tuesday a little star with the word “date”.
+@fakt f_musik schrift amRand
+# Yusufs Nächte
+= Yusuf's nights
+Nachts hört er am Dienstfunk Tanzmusik aus einem Hotel in Kairo. Dienstags gibt es Dattel-Eis dazu.
+= At night he listens to dance music from a Cairo hotel on the official radio. On Tuesdays there is date ice cream to go with it.
+- Hotel Nilblick, Tanzmusik ab elf.
+= Hotel Nile View, dance music from eleven.
+- Dienstag: Dattel.
+= Tuesday: date.
+
+// ---------------------------------------------------------------- Wachende
+
+@gespraech idris wenn=!ereignis:e_eis
+Er sitzt auf einem Stein vor dem Grab, eine Decke um die Schultern. Neben ihm stehen eine Lampe und zwei Gläser.
+= He is sitting on a stone outside the tomb, a blanket round his shoulders. Beside him are a lamp and two glasses.
+idris: Bei uns lässt man einen Toten nicht allein. Die Lampe ist für ihn. Der Tee ist für den, der vorbeikommt.
+= Where I come from we don't leave the dead alone. The lamp is for him. The tea is for whoever comes by.
++thema suedschacht wenn=raetsel:r_kasten gibt=f_sued
+# Was ist im Februar im Südschacht geschehen?
+= What happened in the south shaft in February?
+idris: Zwölf Männer waren unten. Es knackte. Konrad ist hineingelaufen, wo jeder andere hinausläuft.
+= Twelve men were down there. There was a crack. Konrad ran in where anybody else would run out.
+idris: Er kam als Letzter wieder heraus, eine Handbreit vor den Steinen. Dann hat er gezählt. Bis zwölf. Und noch einmal bis zwölf. Er hat bis zum Morgen gezählt.
+= He was the last to come out, a hand's breadth ahead of the stones. Then he counted. Up to twelve. And up to twelve again. He went on counting until morning.
+ich: Es wurde niemand verletzt?
+= Was nobody hurt?
+idris: Ein Mann hat einen Schuh verloren. Und Konrad etwas anderes.
+= One man lost a shoe. And Konrad lost something else.
++thema wache_leer wenn=f_sued
+# Und der Professor?
+= And the Professor?
+idris: Er stand daneben und sagte kein Wort. Ein Professor ohne Worte ist wie ein Brunnen ohne Wasser. Ich hätte fragen sollen, was darin liegt.
+= He stood beside him and didn't say a word. A professor without words is like a well without water. I should have asked what was lying at the bottom.
++zeige si_siegel_neu
+idris: Es hat niemand gewusst, wie die Tür läuft, außer dem Professor. Und denen, die gefragt haben.
+= Nobody knew how the door runs except the Professor. And those who asked.
++zeige f_eis
+idris: Seit acht Wochen tue ich so, als röche ich es nicht. Es war sehr anstrengend.
+= For eight weeks I have pretended not to smell it. It was very tiring.
++nichts
+idris: Die Nacht ist noch lang. Wir haben Zeit für bessere Fragen.
+= The night is still long. We have time for better questions.
+idris: Hören Sie? Das Kleine schläft endlich.
+= Do you hear? The little one is asleep at last.
+@fakt f_sued aussage
+# Der Einsturz im Südschacht
+= The collapse of the south shaft
+Im Februar, zwölf Männer unten. Konrad lief hinein und holte sie heraus. Verletzt wurde niemand.
+= In February, with twelve men down there. Konrad ran in and got them out. Nobody was hurt.
+
+@gespraech clara wenn=!ereignis:e_eis
+Sie sitzt bei Harriet im Pressezelt, eine Tasse Tee in beiden Händen. Die Ärmel sind noch immer hochgekrempelt, obwohl es kalt ist.
+= She is sitting with Harriet in the press tent, a cup of tea in both hands. Her sleeves are still rolled up, although it is cold.
+clara: Wir können beide nicht schlafen. Dann trinken wir Tee und schweigen. Das haben wir schon vorher gemacht.
+= Neither of us can sleep. So we drink tea and say nothing. We used to do that before, too.
++thema lied
+# Wollen Sie nicht etwas Musik auflegen?
+= Wouldn't you like to put on some music?
+clara: Nein.
+= No.
+Es kommt sehr schnell. Dann lächelt sie.
+= It comes very quickly. Then she smiles.
+clara: Der Trichter ist voller Sand.
+= The horn is full of sand.
++zeige f_eis
+clara: Eis? Hier? Deshalb riecht mein Papier seit März nach Kuchen!
+= Ice cream? Here? So that's why my paper has smelt of cake since March!
++nichts
+clara: Morgen. Heute sehe ich alles doppelt.
+= Tomorrow. Tonight I'm seeing everything double.
+@gespraech harriet wenn=!ereignis:e_eis
+harriet: Drei Uhr früh. Um diese Zeit schreiben sich die besten Sätze. Und die dümmsten. Man merkt es erst beim Frühstück.
+= Three in the morning. The best sentences get written at this hour. And the silliest. You only find out at breakfast.
++thema clara_nacht
+# Trinken Sie oft nachts Tee zusammen?
+= Do you often have tea together at night?
+harriet: Seit Clara nicht mehr schläft. Früher war das ein-, zweimal in der Woche. Heute Nacht hat sie noch kein Wort gesagt. Ich auch nicht viel.
+= Ever since Clara stopped sleeping. It used to be once or twice a week. Tonight she hasn't said a word. Nor have I, much.
++zeige f_eis
+harriet: „Eiszeit in der Wüste“. Das ist die erste gute Überschrift seit Tagen, und ich darf sie nicht drucken. Oder?
+= “Ice Age in the Desert”. That's the first good headline in days, and I can't print it. Can I?
++nichts
+harriet: Ich bin zu müde, um neugierig zu sein. Rufen Sie einen Arzt.
+= I'm too tired to be curious. Call a doctor.
+@gespraech pip wenn=!ereignis:e_eis
+Er sitzt am Sieb und siebt. Um drei Uhr früh. Der Sand läuft durch, und er schüttet ihn wieder oben hinein.
+= He is sitting at the sieve, sifting. At three in the morning. The sand runs through, and he pours it back in at the top.
+pip: Er hat mich angestellt, obwohl ich beim Vorstellen auf seine Brille getreten bin. Er sagte, er habe noch zwei.
+= He hired me even though I trod on his spectacles at the interview. He said he had two more pairs.
++thema traum
+# Träumen Sie manchmal von Zitroneneis?
+= Do you ever dream of lemon ice cream?
+pip: Woher wissen Sie das? Jeden Donnerstag! Es ist so echt, dass ich morgens klebrige Finger habe!
+= How do you know that? Every Thursday! It's so real that my fingers are sticky in the morning!
++nichts
+pip: Ich siebe noch ein bisschen. Vielleicht kommt ja etwas.
+= I'll sift a bit longer. Perhaps something will turn up.
+
+@ding presselampe aus
+Kein Strom. Harriet schreibt bei einer Kerze, die in einer Pfirsichdose steht. Es sieht sehr romantisch aus und tropft auf ihren Schlusssatz.
+= No power. Harriet is writing by the light of a candle in a peach tin. It looks very romantic and is dripping on her last line.
+@ding listenschrank
+„Der Kapitän sah ihr tief in die Augen. Vierhundertsieben: Krug, blau, ohne Henkel.“ Du schließt den Schrank sehr leise.
+= “The captain gazed deep into her eyes. Four hundred and seven: jug, blue, no handle.” You close the cabinet very quietly.
+
+// ---------------------------------------------------------------- Verhör Konrad
+
+@verhoer v_konrad person=konrad wenn=f_liter_fehlt,f_albtraum,f_knistern,f_sued gibt=f_schnipsel geduld=5
+# Was in der Tasche knistert
+= What Is Crackling in the Pocket
++runde
+? Er tut, als wäre das Benzin in Ordnung. Seine eigene Liste hat eine Zeile zu viel.
+= He pretends the petrol is all in order. His own list has one line too many.
+konrad: Es ist nur Eis. Man wird doch noch Eis machen dürfen.
+= It's only ice cream. Surely a man can make ice cream.
+++satz
+# Es schadet keinem.
+= It doesn't harm anyone.
+> konrad: Es tut sogar gut. Fragen Sie Yusufs Laune.
+= It even does some good. Ask Yusuf's temper.
+++satz bricht=f_liter_fehlt
+# Mit dem Benzin stimmt alles bis auf den letzten Tropfen.
+= The petrol is accounted for, down to the last drop.
+> konrad: Alles aufgeschrieben. Liter für Liter. Verdunstung ist Physik.
+= All written down. Litre by litre. Evaporation is physics.
+! konrad: Nachts verdunstet nichts. Ja. Ich habe gehofft, das merkt nur ein Ingenieur.
+= Nothing evaporates at night. True. I was hoping only an engineer would notice.
+++satz
+# Ich wollte es immer sagen.
+= I always meant to say so.
+> konrad: Im März. Dann im April. Ich bin nicht gut im Sagen.
+= In March. Then in April. I'm not good at saying.
++falsch
+konrad: Das hat nichts mit Benzin zu tun. Riechen Sie daran.
+= That has nothing to do with petrol. Smell it.
++abbruch
+Er drückt dir eine Schale Zitroneneis in die Hand. Man kann niemanden verhören, während man schleckt.
+= He presses a bowl of lemon ice cream into your hand. You can't interrogate anyone while licking a spoon.
++ende
+konrad: Zwei Liter jede Nacht. Ich zahle es zurück. Ich habe schon angefangen, meine Uhr zu verkaufen. Stück für Stück.
+= Two litres every night. I'll pay it back. I've already started selling my watch. Piece by piece.
++runde
+? Er behauptet, den Südschacht habe er hinter sich. Yusuf hört nachts etwas anderes.
+= He claims he has put the south shaft behind him. At night, Yusuf hears something else.
+ich: Reden wir über den Südschacht.
+= Let's talk about the south shaft.
+++satz
+# Es wurde niemand verletzt.
+= Nobody was hurt.
+> konrad: Zwölf hinein, zwölf hinaus. Ich habe gezählt.
+= Twelve in, twelve out. I counted.
+++satz bricht=f_albtraum
+# Der Südschacht ist längst vergessen.
+= The south shaft is long forgotten.
+> konrad: Ein Loch. Zugeschüttet. Fertig.
+= A hole. Filled in. Done.
+! konrad: Er hört das? Jede Nacht? Und ich dachte, das Orchester spielt so laut.
+= He can hear that? Every night? And I thought the orchestra was just very loud.
+++satz
+# Man muss nach vorn sehen.
+= You have to look ahead.
+> konrad: Nach vorn und nach oben. Vor allem nach oben.
+= Ahead and up. Especially up.
++falsch
+konrad: Das hält nicht. Versuchen Sie einen anderen Balken.
+= That won't hold. Try a different beam.
++abbruch
+Er steht auf und klopft jeden Zeltpfosten ab, alle acht. Danach setzt er sich wieder, und ihr beginnt von vorn.
+= He gets up and knocks on every tent pole, all eight of them. Then he sits down again, and you start from the beginning.
++ende
+konrad: Ich habe es gesehen, wissen Sie. Wochen vorher. Ich habe es gezeichnet und hingelegt. Man legt es hin und denkt, nun ist es gesagt.
+= I saw it coming, you know. Weeks before. I drew it and put it on the desk. You put it there and think, now it's been said.
++runde
+? Er sagt, in der Tasche sei eine Stückliste. Du hast etwas anderes gehört.
+= He says there is a parts list in his pocket. You heard something different.
+Seine Hand liegt wieder auf der Brusttasche.
+= His hand is on his breast pocket again.
+++satz bricht=f_knistern
+# Das ist nur eine Stückliste.
+= It's only a parts list.
+> konrad: Schrauben. Muttern. Unterlegscheiben. Sehr langweilig.
+= Screws. Nuts. Washers. Very boring.
+! ich: Seit Montag. Und Yusuf hört sie, wenn Sie atmen.
+= Since Monday. And Yusuf can hear it when you breathe.
+++satz
+# Der Professor und ich haben uns gut verstanden.
+= The Professor and I got on well.
+> konrad: Bis Montag.
+= Until Monday.
+++satz
+# Ich habe ihm nichts getan.
+= I did nothing to him.
+> konrad: Ich habe Licht gemacht. Mehr nicht.
+= I made light. Nothing else.
++falsch
+konrad: Falsches Teil. Passt nicht.
+= Wrong part. Doesn't fit.
++abbruch
+Er knöpft die Tasche zu. Der Knopf ist sehr fest angenäht. Du holst Luft und fragst noch einmal.
+= He buttons up the pocket. The button has been sewn on very firmly. You take a breath and ask again.
++ende
+Er macht die Tasche auf. Darin ist kein Blatt. Darin sind acht Schnipsel, weich vom Tragen.
+= He opens the pocket. There is no sheet of paper in it. There are eight scraps, soft from being carried.
+konrad: Ich habe ihn am Montag gefunden, in meiner Schublade mit den Dichtungen. Ich habe ihn gelesen und zerrissen. Dann habe ich die Stücke behalten. Man wirft nichts weg.
+= I found it on Monday, in my drawer with the gaskets. I read it and tore it up. Then I kept the pieces. You don't throw things away.
+ich: Haben Sie ihn gefragt?
+= Did you ask him?
+konrad: Es steht doch da. Schwarz auf weiß. Was soll man da noch fragen?
+= It says so, doesn't it? In black and white. What is there left to ask?
+@fakt f_schnipsel ding
+# Acht Schnipsel eines Berichts
+= Eight scraps of a report
+Konrad hat ihn am Montag gefunden, gelesen und zerrissen. Die Stücke trägt er seitdem über dem Herzen.
+= Konrad found it on Monday, read it and tore it up. He has carried the pieces over his heart ever since.
+
+@raetsel r_bericht art=handgriff
+# Der Bericht über den Südschacht
+= The report on the south shaft
+Lege die acht Schnipsel zusammen.
+= Put the eight scraps together.
+$ handgriff: "brief"
+$ teile: 8
+$ schrift: "maschine"
++kopf
+An die Verwaltung in Kairo
+= To the authorities in Cairo
++text
+Der Südschacht ist am zwölften Februar eingestürzt.
+= The south shaft collapsed on the twelfth of February.
+Zwölf Männer waren darin. Alle leben.
+= Twelve men were inside. All are alive.
+Gestützt war er mit acht Balken. Nötig waren achtzehn.
+= It was supported by eight beams. Eighteen were needed.
+Schuld: Eisenmann
+= Blame: Eisenmann
++stelle schuld gibt=f_ende_gerade
+# Das letzte Wort
+= The last word
+Danach kommt nichts mehr. Kein Punkt, keine Unterschrift, kein Gruß. Der Rand darunter ist nicht gerissen, sondern gerade.
+= Nothing comes after it. No full stop, no signature, no greeting. The edge below isn't torn but straight.
+- Schuld: Eisenmann
+= Blame: Eisenmann
++ende
+Ein Bericht ohne Unterschrift, ohne Punkt und mit einer sehr geraden Kante. Du hast tausend Berichte geschrieben. So hört keiner auf.
+= A report without a signature, without a full stop and with a very straight edge. You have written a thousand reports. None of them ends like that.
+@fakt f_ende_gerade ding amRand
+# Eine gerade Kante
+= A straight edge
+Der Bericht wurde von Konrad zerrissen. Aber unten endet er mit einer geraden, sauberen Kante.
+= Konrad tore up the report. But at the bottom it ends in a straight, clean edge.
+@fakt si_bericht_halb schrift bleibt
+# „Schuld: Eisenmann“
+= “Blame: Eisenmann”
+Ein Bericht des Professors über den Südschacht, auf der Maschine geschrieben. Konrad fand ihn am Montag in seiner Schublade. Er hört nach dem Namen auf.
+= A report by the Professor on the south shaft, written on a typewriter. Konrad found it in his drawer on Monday. It stops after the name.
+- Zwölf Männer waren darin. Alle leben.
+= Twelve men were inside. All are alive.
+- Gestützt war er mit acht Balken. Nötig waren achtzehn.
+= It was supported by eight beams. Eighteen were needed.
+- Schuld: Eisenmann
+= Blame: Eisenmann
+@schluss si_bericht_halb,f_gesehen gibt=si_satz_fehlt
+Drei Warnungen, und auf jeder steht „Gesehen“. Der Professor wusste, wer schuld war. Er hat es gestern Abend sogar gesagt, laut, nach Kairo: Allein bei mir. Dieser Bericht kann so nicht enden. Es fehlt etwas.
+= Three warnings, and each one says “Seen”. The Professor knew who was to blame. He even said so yesterday evening, out loud, to Cairo: With me alone. This report can't end like that. Something is missing.
+@fakt si_satz_fehlt gedanke bleibt
+# Der Satz geht weiter
+= The sentence goes on
+Der Professor gab sich selbst die Schuld am Südschacht. Hinter „Eisenmann“ muss noch etwas gestanden haben.
+= The Professor blamed himself for the south shaft. There must have been something else after “Eisenmann”.
+
+// ---------------------------------------------------------------- Entscheidung, Eis
+
+@ereignis e_sagen wenn=si_satz_fehlt
+# Acht Schnipsel
+= Eight Scraps
+Konrad hat aufgehört, Schrauben zu zählen. Er sieht auf das Papier und dann auf dich, wie jemand, der unter einem Balken steht und horcht.
+= Konrad has stopped counting screws. He looks at the paper and then at you, like someone standing beneath a beam and listening.
++wahl
+# Was sagst du ihm?
+= What do you tell him?
+++option jetzt gibt=g_si_konrad_gesagt
+# Dieser Satz ist nicht zu Ende, Konrad. Er meinte nicht Sie.
+= That sentence isn't finished, Konrad. He didn't mean you.
+Er setzt die Schutzbrille auf. Man sieht seine Augen jetzt nicht mehr. Das ist wohl der Sinn der Sache.
+= He puts on his goggles. You can no longer see his eyes. That is probably the point.
+konrad: Können Sie das beweisen?
+= Can you prove it?
+ich: Noch nicht.
+= Not yet.
+konrad: Dann schreibe ich „vorläufig“ darüber.
+= Then I'll write “provisional” across the top.
+Er tut es wirklich, mit Bleistift. Danach atmet er einmal aus, und es knistert nicht.
+= He actually does it, in pencil. Then he breathes out once, and nothing crackles.
+++option spaeter gibt=g_si_konrad_offen
+# Ich sage Ihnen, was hier steht, wenn ich es sicher weiß.
+= I'll tell you what this says when I know for certain.
+Er nickt. Er ist Ingenieur. Mit „wenn ich es sicher weiß“ kann er etwas anfangen.
+= He nods. He is an engineer. “When I know for certain” is something he can work with.
+konrad: Bis dahin trage ich es weiter.
+= I'll go on carrying it until then.
+@ereignis e_eis wenn=ereignis:e_sagen
+# Neun Schalen
+= Nine Bowls
+Es ist Konrads Idee, und er sagt sie zu seinen Schuhen. Das Eis hält nicht bis morgen. Der Motor steht ja.
+= It is Konrad's idea, and he tells it to his shoes. The ice cream won't last until tomorrow. The engine has stopped, after all.
+Also sitzen um vier Uhr früh neun Leute an der langen Tafel und löffeln Vanilleeis aus Blechtassen. Niemand fragt, woher es kommt. Es ist kalt und süß, und über euch stehen mehr Sterne, als man braucht.
+= And so at four in the morning nine people sit at the long table and spoon vanilla ice cream out of tin mugs. Nobody asks where it comes from. It is cold and sweet, and above you are more stars than anyone needs.
+Pip sieht in seine Tasse. Dann sieht er Konrad an. „Donnerstags ist es Zitrone“, sagt er langsam.
+= Pip looks into his mug. Then he looks at Konrad. “On Thursdays it's lemon,” he says slowly.
+Und da lacht jemand. Es ist Idris, ganz tief unten. Dann lachen alle, viel zu lange, und Adelheid wischt sich mit einem Spitzenhandschuh die Augen.
+= And then somebody laughs. It is Idris, from very deep down. Then they all laugh, for much too long, and Adelheid wipes her eyes with a lace glove.
+Am Kopfende steht eine zehnte Tasse. Es rührt sie keiner an. Sie schmilzt ganz langsam.
+= At the head of the table stands a tenth mug. Nobody touches it. It melts very slowly.
++personen idris=15.5/12.5 konrad=17.5/12.5 clara=16.5/12.5 adelheid=18.5/14.5 nadia=14.5/12.5 pip=17.5/15.5 yusuf=18.5/12.5 harriet=15.5/15.5
+
+@gespraech yusuf wenn=ereignis:e_eis
+yusuf: Vanille. Ich werde untreu. Sagen Sie es der Dattel nicht.
+= Vanilla. I'm being unfaithful. Don't tell the date.
++nichts
+yusuf: Pause. Bitte nicht senden.
+= Break. Please do not transmit.
+@gespraech idris wenn=ereignis:e_eis
+idris: Er hätte dazu Guten Morgen gesagt.
+= He would have said good morning to it.
++nichts
+idris: Essen Sie. Es wartet nicht.
+= Eat. It won't wait.
+@gespraech nadia wenn=ereignis:e_eis
+nadia: Ich werde das nicht melden. Es ist kein Fund. Es ist gleich fort.
+= I shall not report this. It isn't a find. It will be gone in a moment.
++nichts
+nadia: Dienstschluss.
+= I'm off duty.
+@gespraech pip wenn=ereignis:e_eis
+pip: Ich dachte die ganze Zeit, ich träume so gut!
+= All this time I thought I was just good at dreaming!
++nichts
+pip: Mmmh.
+= Mmmh.
+@gespraech adelheid wenn=ereignis:e_eis
+adelheid: In besseren Kreisen reicht man dazu eine Waffel. Dies hier ist besser.
+= In better circles one serves it with a wafer. This is better.
++nichts
+adelheid: Sprechen Sie nicht. Es schmilzt.
+= Don't speak. It's melting.
+@gespraech clara wenn=ereignis:e_eis
+Sie hält die Tasse in beiden Händen und isst nicht. Das Eis läuft ihr über die Finger. Sie merkt es nicht.
+= She is holding the mug in both hands and not eating. The ice cream is running over her fingers. She doesn't notice.
+clara: Er mochte Vanille.
+= He liked vanilla.
++nichts
+clara: Ich bin so müde.
+= I am so tired.
+@gespraech harriet wenn=ereignis:e_eis
+harriet: Das hier schreibe ich nicht auf. Manches gehört einfach nur gegessen.
+= I'm not writing this down. Some things are just meant to be eaten.
++nichts
+harriet: Haben Sie noch etwas?
+= Is there any more?
+
+@bericht wenn=ereignis:e_eis
+# Dienstbuch, Freitag, vier Uhr
+= Notebook, Friday, four o'clock
+Im grauen Kasten ist {kasten}. Es läuft mit {benzin}.
+= In the grey box there is {kasten}. It runs on {benzin}.
+Konrads Hände haben {haende}, und Yusufs Lampe {lampe}.
+= Konrad's hands have {haende}, and Yusuf's lamp {lampe}.
+Der Bericht über den Südschacht endet mit {ende}. Das glaube ich nicht.
+= The report on the south shaft ends with {ende}. I don't believe it.
+? Drei Sorten sind in dem Kasten, und alle drei sind kalt.
+= There are three flavours in the box, and all three are cold.
+? Blasen vom Kurbeln, und die Lampe hing daran.
+= Blisters from cranking, and the lamp was hooked up to it.
++liste kasten kasten=2
+- eine Kiste Gold
+= a chest of gold
+- eine Eismaschine
+= an ice cream machine
+- ein zweites Funkgerät
+= a second radio
++liste benzin benzin=3
+- Zitronenwasser
+= lemon water
+- guten Worten
+= kind words
+- dem Benzin des Lagers
+= the camp's petrol
++liste haende haende=1
+- frische Blasen
+= fresh blisters
+- rote Farbe
+= red paint
+- einen Sonnenbrand
+= sunburn
++liste lampe lampe=2
+- ging nach zwei Minuten aus
+= went out after two minutes
+- ging nie aus
+= never went out
+- war gestohlen
+= was stolen
++liste ende ende=3
+- einem Gruß
+= a greeting
+- einer Unterschrift
+= a signature
+- einem Namen ohne Punkt
+= a name without a full stop
+
+@ereignis e_sonne wenn=bericht zeit=tag zu=auf_dem_lagerplatz
+# Sonnenaufgang
+= Sunrise
+Die Sonne kommt über den Fels, als wäre nichts gewesen. Yusuf rennt aus dem Funkzelt, den Kopfhörer noch auf.
+= The sun comes up over the rock as if nothing had happened. Yusuf runs out of the radio tent, his headphones still on.
+yusuf: Kairo! Der Lastwagen ist losgefahren. Der Lastwagen steckt fest. Er steckt so fest, dass jetzt ein zweiter Lastwagen kommt, um ihn auszugraben.
+= Cairo! The lorry has set off. The lorry is stuck. It is so stuck that a second lorry is now coming to dig it out.
+yusuf: Sie sagen: Sonntag früh. Vielleicht.
+= They say: Sunday morning. Perhaps.
+Zwei Tage. Du nickst. Zwei Tage hattest du ohnehin noch Urlaub. Eigentlich acht.
+= Two days. You nod. You had two days of holiday left anyway. Eight, actually.
++personen konrad=an_der_kurbel yusuf=am_funkgeraet clara=am_zeichentisch adelheid=an_den_koffern nadia=am_amtstisch pip=an_den_scherben harriet=an_der_schreibmaschine idris=vor_dem_grab
+
+@abspann
+Aus dem Salonzelt kommt ein Krach, als fiele ein Schrank um. Dann noch einer. Dann eine Stimme, die Wörter sagt, die eine Baronin nicht kennt.
+= From the salon tent comes a crash, as if a wardrobe had fallen over. Then another. Then a voice saying words that a baroness doesn't know.
+Du siehst um die Ecke. Vierzehn Koffer sind umgekippt, und einer ist aufgesprungen. Quer durch das Zelt rollt etwas Kleines, Rundes auf dich zu und fällt vor deinem Stiefel um.
+= You look round the corner. Fourteen suitcases have toppled over, and one of them has burst open. Something small and round rolls right across the tent towards you and tips over in front of your boot.
+Es ist ein Knopf.
+= It is a button.

@@ -1,0 +1,1901 @@
+{
+ "format": "ermittlung/1",
+ "id": "siegel_03",
+ "akte": "siegel",
+ "nr": 3,
+ "titel": "Vanille",
+ "untertitel": "Freitag, drei Uhr früh. Jemand isst mitten in der Wüste etwas Kaltes.",
+ "minuten": 55,
+ "start": [
+  11.5,
+  4.5
+ ],
+ "zeit": "nacht",
+ "wetter": false,
+ "braucht": [
+  "si_schuldsatz",
+  "si_klingel",
+  "si_alibis",
+  "si_siegel_neu"
+ ],
+ "nimmt": [
+  "si_zahltag"
+ ],
+ "ende": [
+  "ereignis:e_sonne"
+ ],
+ "tot": [
+  "morgenroth"
+ ],
+ "vorspann": [
+  "Es gibt Gerüche, die nicht in eine Wüste gehören. Schnee zum Beispiel. Oder frisch gemähter Rasen. Oder das hier.",
+  "Vanille. Süß, weich und vollkommen unschuldig. Du stehst vor dem Grab, hebst deine rote Nase in den Wind und traust ihr nicht.",
+  "Es ist drei Uhr früh am Freitag. Um diese Zeit wollte der Professor von seiner Königin träumen. Stattdessen liegt eine Decke über ihm, und vor der Tür steht Idris’ Lampe.",
+  "In neun Jahren hast du gelernt: Wer nachts isst, kann nicht schlafen. Und wer nicht schlafen kann, hat einen Grund."
+ ],
+ "abspann": [
+  "Aus dem Salonzelt kommt ein Krach, als fiele ein Schrank um. Dann noch einer. Dann eine Stimme, die Wörter sagt, die eine Baronin nicht kennt.",
+  "Du siehst um die Ecke. Vierzehn Koffer sind umgekippt, und einer ist aufgesprungen. Quer durch das Zelt rollt etwas Kleines, Rundes auf dich zu und fällt vor deinem Stiefel um.",
+  "Es ist ein Knopf."
+ ],
+ "personen": {
+  "konrad": "am_grauen_kasten",
+  "yusuf": [
+   14.5,
+   21.5
+  ],
+  "nadia": "im_magazin_mitte",
+  "idris": "vor_dem_grab",
+  "clara": [
+   4.5,
+   22.5
+  ],
+  "harriet": "an_der_schreibmaschine",
+  "pip": "auf_dem_lagerplatz"
+ },
+ "fakten": [
+  {
+   "id": "f_knistern",
+   "titel": "Etwas knistert in Konrads Tasche",
+   "text": "Seit Montag. Yusuf weiß davon. Konrad will auf keinen Fall, dass es jemand erfährt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_liter",
+   "titel": "Konrads Benzinliste",
+   "text": "Er schreibt jeden Liter auf, auch die, die er lieber nicht aufschreiben würde.",
+   "art": "schrift",
+   "zeilen": [
+    "Licht im Lager: acht Liter am Tag.",
+    "Funkgerät: ein Liter am Tag.",
+    "Verdunstung: zwei Liter in der Nacht.",
+    "Reserve bis Ende Mai: reicht. Knapp."
+   ],
+   "pruefung": {
+    "frage": "Welche Zeile kann nicht stimmen?",
+    "loesung": [
+     2
+    ],
+    "text": "Nachts ist es kalt. Da verdunstet nichts. Wohl aber nachts isst jemand Vanilleeis.",
+    "gibt": [
+     "f_liter_fehlt"
+    ]
+   }
+  },
+  {
+   "id": "f_liter_fehlt",
+   "titel": "Zwei Liter Benzin in jeder Nacht",
+   "text": "Konrad nennt es Verdunstung. Es läuft in den grauen Kasten. Benzin ist hier knapper als Wasser.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_griff",
+   "titel": "Ein blank geriebener Griff",
+   "text": "Der Holzgriff der Kurbel ist feucht und an zwei Stellen blank. Daran hat jemand lange und fest gezogen.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_wand",
+   "titel": "Vier Zeilen an der Wand",
+   "text": "Mit Bleistift neben die Werkbank geschrieben, in Konrads eckiger Schrift.",
+   "art": "schrift",
+   "zeilen": [
+    "Sorten: drei.",
+    "Liter in der Nacht: zwei.",
+    "Grad: null.",
+    "Freunde, die davon wissen: einer."
+   ]
+  },
+  {
+   "id": "f_eis",
+   "titel": "Eine Eismaschine",
+   "text": "Im grauen Kasten macht Konrad Eis: Vanille, Dattel und Zitrone. Mitten in der Wüste, mit dem Benzin des Lagers.",
+   "art": "ding"
+  },
+  {
+   "id": "si_nichts_fehlt",
+   "titel": "In dieser Nacht fehlt nichts",
+   "text": "Seit acht Wochen verschwinden immer in der Nacht auf Freitag Funde. In der Nacht nach dem Tod des Professors fehlt keiner.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_gesehen",
+   "titel": "Drei Warnungen von Konrad",
+   "text": "Pläne für den Südschacht, alle vor dem Einsturz gezeichnet. Der Professor hat sie gelesen.",
+   "art": "schrift",
+   "zeilen": [
+    "Braucht sechs Balken mehr. Gesehen. Später. M.",
+    "Braucht zehn Balken. Dringend! Gesehen. Bald. M.",
+    "Bitte niemanden mehr hinunterschicken. Gesehen. Morgen reden wir. M."
+   ]
+  },
+  {
+   "id": "si_lampe",
+   "titel": "Yusufs Lampe ging nie aus",
+   "text": "Im Sturm hing die Funklampe an Konrads Handkurbel. Sie brannte zwanzig Minuten lang ohne Pause.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "si_blasen",
+   "titel": "Blasen an Konrads Händen",
+   "text": "Drei in jeder Handfläche, frisch, genau dort, wo man eine Kurbel hält.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_albtraum",
+   "titel": "„Raus!“",
+   "text": "Seit dem Einsturz ruft Konrad jede Nacht im Schlaf. Yusuf dreht dann die Musik lauter.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_musik",
+   "titel": "Yusufs Nächte",
+   "text": "Nachts hört er am Dienstfunk Tanzmusik aus einem Hotel in Kairo. Dienstags gibt es Dattel-Eis dazu.",
+   "art": "schrift",
+   "amRand": true,
+   "zeilen": [
+    "Hotel Nilblick, Tanzmusik ab elf.",
+    "Dienstag: Dattel."
+   ]
+  },
+  {
+   "id": "f_sued",
+   "titel": "Der Einsturz im Südschacht",
+   "text": "Im Februar, zwölf Männer unten. Konrad lief hinein und holte sie heraus. Verletzt wurde niemand.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_schnipsel",
+   "titel": "Acht Schnipsel eines Berichts",
+   "text": "Konrad hat ihn am Montag gefunden, gelesen und zerrissen. Die Stücke trägt er seitdem über dem Herzen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_ende_gerade",
+   "titel": "Eine gerade Kante",
+   "text": "Der Bericht wurde von Konrad zerrissen. Aber unten endet er mit einer geraden, sauberen Kante.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "si_bericht_halb",
+   "titel": "„Schuld: Eisenmann“",
+   "text": "Ein Bericht des Professors über den Südschacht, auf der Maschine geschrieben. Konrad fand ihn am Montag in seiner Schublade. Er hört nach dem Namen auf.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zwölf Männer waren darin. Alle leben.",
+    "Gestützt war er mit acht Balken. Nötig waren achtzehn.",
+    "Schuld: Eisenmann"
+   ]
+  },
+  {
+   "id": "si_satz_fehlt",
+   "titel": "Der Satz geht weiter",
+   "text": "Der Professor gab sich selbst die Schuld am Südschacht. Hinter „Eisenmann“ muss noch etwas gestanden haben.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "lauschen",
+   "ort": "auf_der_zeltgasse",
+   "titel": "Vor dem Generatorzelt",
+   "text": [
+    "Der Motor ist kaputt. Trotzdem brummt hier etwas. Durch den Spalt fällt Kerzenlicht, und es riecht nach dem Geburtstag eines Kindes."
+   ],
+   "wenn": [
+    "!raetsel:l_eis"
+   ],
+   "handgriffe": [
+    {
+     "id": "horchen",
+     "text": "Hineinschlüpfen und zuhören",
+     "zeilen": [
+      "Zwei Männer, zwei Löffel. Du wartest, bis der Kleinere den Kopf hebt. Dann trittst du ins Licht."
+     ],
+     "gibt": [
+      "f_knistern"
+     ],
+     "raetsel": "l_eis"
+    }
+   ]
+  },
+  {
+   "id": "generator",
+   "ort": "an_der_kurbel",
+   "titel": "Der Motor",
+   "text": [
+    "Halb auseinandergenommen. Neben der Kurbel hängt eine Benzinliste, mit Bleistift geführt, sehr genau. Zu genau für jemanden, der nichts zu verbergen hat."
+   ],
+   "gibt": [
+    "f_liter"
+   ],
+   "wenn": [
+    "raetsel:l_eis"
+   ],
+   "handgriffe": [
+    {
+     "id": "kurbel",
+     "text": "Die Handkurbel ansehen",
+     "zeilen": [
+      "Der Holzgriff ist dunkel vor Nässe und an zwei Stellen blank gerieben. Du drehst ihn dreimal. Dein Arm bittet um Urlaub."
+     ],
+     "gibt": [
+      "f_griff"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "werkbank",
+   "ort": [
+    15.5,
+    24.5
+   ],
+   "titel": "Konrads Werkbank",
+   "text": [
+    "Der Schraubenschlüssel liegt wieder in seiner Kontur, daneben steht ein Teeglas, sicherheitshalber angekettet. An die Wand hat Konrad mit Bleistift geschrieben."
+   ],
+   "wenn": [
+    "raetsel:l_eis"
+   ],
+   "handgriffe": [
+    {
+     "id": "wand",
+     "text": "Die Bleistiftschrift lesen",
+     "zeilen": [
+      "Vier Zeilen, sehr ordentlich. Sie klingen wie ein Rezept oder wie ein Gedicht von jemandem, der keine Gedichte mag."
+     ],
+     "gibt": [
+      "f_wand"
+     ]
+    },
+    {
+     "id": "kleben",
+     "text": "Die Schnipsel zusammenlegen",
+     "zeilen": [
+      "Konrad dreht dir den Rücken zu und zählt Schrauben. Er zählt immer dieselben sechs."
+     ],
+     "gibt": [
+      "si_bericht_halb"
+     ],
+     "wenn": [
+      "verhoer:v_konrad"
+     ],
+     "raetsel": "r_bericht"
+    }
+   ]
+  },
+  {
+   "id": "grauer_kasten",
+   "ort": "am_grauen_kasten",
+   "titel": "Der graue Kasten",
+   "text": [
+    "So groß wie ein Schrank, aus Blech, unter einem karierten Tuch. Das Tuch ist kalt. Auf der Seite steht: „Ersatzteile. Nicht öffnen. Bitte.“"
+   ],
+   "wenn": [
+    "raetsel:l_eis"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss",
+     "text": "Das Zahlenschloss öffnen",
+     "zeilen": [
+      "Der Deckel geht auf, und eine kleine weiße Wolke rollt heraus. Darin stehen drei Blechdosen, bis zum Rand voll. Weiß, braun und gelb.",
+      "Du steckst einen Finger in das Weiße. In deinem ganzen Leben hat dir noch kein Beweisstück so gut geschmeckt."
+     ],
+     "gibt": [
+      "f_eis"
+     ],
+     "raetsel": "r_kasten"
+    }
+   ]
+  },
+  {
+   "id": "ersatzteilkiste",
+   "ort": "an_der_ersatzteilkiste",
+   "titel": "Die Kiste mit den Ersatzteilen",
+   "text": [
+    "So schwer wie ein Klavier. Du hebst den Deckel, und dir kommt ein Geruch von Öl und altem Papier entgegen."
+   ],
+   "wenn": [
+    "raetsel:r_bericht"
+   ],
+   "handgriffe": [
+    {
+     "id": "wuehlen",
+     "text": "Zwischen den Zahnrädern suchen",
+     "zeilen": [
+      "Drei Pläne, dreimal derselbe Schacht, dreimal mehr Balken. Und dreimal dieselbe kleine Notiz am Rand."
+     ],
+     "gibt": [
+      "f_gesehen"
+     ],
+     "raetsel": "r_kiste"
+    }
+   ]
+  },
+  {
+   "id": "funkschrank",
+   "ort": [
+    8.5,
+    22.5
+   ],
+   "titel": "Der Schrank mit den Batterien",
+   "text": [
+    "Ganz unten stehen die Tanzschuhe in ihrem Seidenpapier. Im linken steckt ein schmales Buch."
+   ],
+   "wenn": [
+    "raetsel:r_kasten"
+   ],
+   "handgriffe": [
+    {
+     "id": "buch",
+     "text": "Das Buch der Nächte lesen",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Das ist dienstlich!"
+      },
+      {
+       "wer": "ich",
+       "text": "Es steckt in einem Tanzschuh."
+      },
+      {
+       "wer": "yusuf",
+       "text": "Dienstlich im Dreivierteltakt."
+      }
+     ],
+     "gibt": [
+      "f_musik"
+     ],
+     "raetsel": "r_nachtbuch"
+    },
+    {
+     "id": "schuhe",
+     "text": "Zwei Takte tanzen",
+     "zeilen": [
+      "Er dreht am Knopf. Aus dem Lautsprecher kommt ein Orchester, tausend Kilometer weit weg und trotzdem mitten im Zelt.",
+      "Du hast seit neun Jahren nicht getanzt. Deine Stiefel quietschen auf jeder Zwei. Yusuf sagt, das sei Synkope und in Kairo sehr modern.",
+      "Danach ist es eine Weile leichter."
+     ],
+     "wenn": [
+      "raetsel:r_nachtbuch"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Ich kann das erklären. Nein. Kann ich nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "konrad_kasten_nacht",
+     "frage": "Was ist in dem Kasten?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Ersatzteile."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie haben Ersatzteile am Kinn."
+      }
+     ]
+    },
+    {
+     "id": "konrad_warum",
+     "frage": "Warum baut man in der Wüste eine Eismaschine?",
+     "zeilen": [
+      "Er klopft gegen das Blech, zweimal, und horcht. Es klingt gesund.",
+      {
+       "wer": "konrad",
+       "text": "Nach dem Südschacht konnte ich nicht schlafen. Ich wollte etwas bauen, das nicht einstürzen kann. Eis fällt höchstens herunter."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_kasten"
+     ]
+    },
+    {
+     "id": "konrad_sorten",
+     "frage": "Welche Sorte ist die beste?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Vanille. Dattel mag Yusuf. Zitrone ist für Pip, der weiß es nur nicht. Er glaubt, er träumt das."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_kasten"
+     ]
+    },
+    {
+     "id": "konrad_haende",
+     "frage": "Zeigen Sie mir Ihre Hände.",
+     "zeilen": [
+      "Er dreht sie um, wie ein Kind vor dem Essen. In jeder Handfläche sitzen drei Blasen, frisch, genau dort, wo man eine Kurbel hält.",
+      {
+       "wer": "konrad",
+       "text": "Zwanzig Minuten. Es ist nicht der Arm. Es ist die Haut. Beim nächsten Sturm nehme ich Handschuhe."
+      }
+     ],
+     "gibt": [
+      "si_blasen"
+     ],
+     "wenn": [
+      "thema:konrad_warum"
+     ]
+    },
+    {
+     "id": "konrad_professor_wusste",
+     "frage": "Wusste der Professor davon?",
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Nein. Er hat einmal gesagt, das Lager rieche nach seiner Hochzeit. Dann ging er wieder graben."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_kasten"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_schuldsatz"
+     ],
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Er hat es dem Funkgerät gesagt. Mir nicht."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_bericht"
+     ]
+    },
+    {
+     "fakt": [
+      "si_klingel"
+     ],
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Ein Pinsel. Und ich saß drei Zelte weiter und habe Licht gemacht. Damit jemand es hören kann."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_siegel_neu"
+     ],
+     "zeilen": [
+      {
+       "wer": "konrad",
+       "text": "Sauber gestrichen. So sauber bin ich nicht. Sehen Sie sich meine Daumen an."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Kosten Sie. Dann muss ich nicht reden."
+    },
+    {
+     "wer": "konrad",
+     "text": "Das steht nicht im Handbuch."
+    }
+   ],
+   "wenn": [
+    "raetsel:l_eis",
+    "!ereignis:e_eis"
+   ]
+  },
+  {
+   "person": "konrad",
+   "gruss": [
+    {
+     "wer": "konrad",
+     "text": "Der Kasten bleibt offen. Ich habe es satt, den Deckel zuzuhalten."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "konrad",
+     "text": "Wir sehen uns bei Sonnenaufgang. Ich repariere jetzt den Motor. Richtig herum."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "id": "konrad#2"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    "Sie steht zwischen den Regalen, eine Lampe in der einen Hand, die Liste in der anderen. Sie zählt zum dritten Mal.",
+    {
+     "wer": "nadia",
+     "text": "Bitte nicht reden. Vierhundertsechsundzwanzig. Vierhundertsiebenundzwanzig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nadia_zahl_nacht",
+     "frage": "Und? Fehlt etwas?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Vierhundertachtundzwanzig. Genau wie gestern Abend."
+      },
+      "Sie senkt die Liste.",
+      {
+       "wer": "nadia",
+       "text": "Es ist die Nacht auf Freitag. Und zum ersten Mal seit acht Wochen fehlt nichts."
+      }
+     ],
+     "gibt": [
+      "si_nichts_fehlt"
+     ]
+    },
+    {
+     "id": "nadia_warum_nicht",
+     "frage": "Warum ausgerechnet heute nicht?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Weil der Dieb heute Nacht nicht konnte. Oder nicht mehr kann."
+      },
+      "Ihr seht euch an. Keiner von euch sagt es zu Ende. Es scheint in diesem Lager ansteckend zu sein."
+     ],
+     "wenn": [
+      "si_nichts_fehlt"
+     ]
+    },
+    {
+     "id": "nadia_benzin",
+     "frage": "Fällt Benzin auch unter Ihre Zuständigkeit?",
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Nur, wenn es älter ist als hundert Jahre."
+      }
+     ],
+     "wenn": [
+      "f_liter_fehlt"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_eis"
+     ],
+     "zeilen": [
+      "Sie schließt die Augen. Zum ersten Mal siehst du, wie müde sie ist.",
+      {
+       "wer": "nadia",
+       "text": "Vanille? Also habe ich mir das nicht eingebildet. Ich habe im März ein Gesundheitsformular ausgefüllt. Wegen Geruchsstörungen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_zahltag"
+     ],
+     "zeilen": [
+      {
+       "wer": "nadia",
+       "text": "Funde gehen, Lohn kommt. Ja. Das habe ich auch schon nebeneinandergeschrieben. Und dann das Blatt umgedreht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Ich zähle. Danach denke ich."
+    },
+    {
+     "wer": "nadia",
+     "text": "Das ist keine Fundnummer."
+    }
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Ich war die ganze Zeit hier."
+    },
+    "In seinem Mundwinkel sitzt ein Tupfen Dattel-Eis."
+   ],
+   "themen": [
+    {
+     "id": "yusuf_freund",
+     "frage": "Sie decken Konrad.",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Er hat mir aus einem kaputten Schuttwagen einen Lautsprecher gebaut. Für so jemanden sagt man nichts. Auch nicht das Falsche."
+      }
+     ]
+    },
+    {
+     "id": "yusuf_lampe",
+     "frage": "Woher wissen Sie, dass er zwanzig Minuten gekurbelt hat?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Meine Funklampe hängt an seiner Kurbel. Dreht er schneller, wird sie heller. Lässt er los, ist es dunkel."
+      },
+      {
+       "wer": "yusuf",
+       "text": "Sie hat geflackert, sie hat geseufzt. Aber sie ging nie aus."
+      }
+     ],
+     "gibt": [
+      "si_lampe"
+     ]
+    },
+    {
+     "id": "yusuf_naechte",
+     "frage": "Was macht Konrad nachts, wenn er nicht Eis macht?",
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Er schläft. Und dann ruft er. Immer dasselbe Wort: „Raus!“ Jede Nacht seit Februar."
+      },
+      {
+       "wer": "yusuf",
+       "text": "Darum die Musik. Wenn er ruft, drehe ich lauter. Dann glaubt er, es ist das Orchester."
+      }
+     ],
+     "gibt": [
+      "f_albtraum"
+     ],
+     "wenn": [
+      "raetsel:r_nachtbuch"
+     ]
+    },
+    {
+     "id": "yusuf_maerz",
+     "frage": "Hat die Musik schon einmal etwas übertönt?",
+     "zeilen": [
+      "Er putzt seine Schuhe. Sie sind schon sauber.",
+      {
+       "wer": "yusuf",
+       "text": "Im März. Eine Meldung, sechs Stunden zu spät. Zum Glück ging es nur um Pfirsiche. Aber ich wusste es erst, als ich sie gelesen hatte."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_nachtbuch"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_knistern"
+     ],
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Fragen Sie ihn selbst. Und fragen Sie bitte freundlich. Er zerlegt sich sonst."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "si_klingel"
+     ],
+     "zeilen": [
+      {
+       "wer": "yusuf",
+       "text": "Ich höre es immer noch. Wenn ich die Augen zumache, streicht es weiter."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Das ist kein Tanz, den ich kenne."
+    },
+    {
+     "wer": "yusuf",
+     "text": "Rauschen. Echtes, diesmal."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_licht",
+    "!ereignis:e_eis"
+   ]
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    "Er sitzt auf einem Stein vor dem Grab, eine Decke um die Schultern. Neben ihm stehen eine Lampe und zwei Gläser.",
+    {
+     "wer": "idris",
+     "text": "Bei uns lässt man einen Toten nicht allein. Die Lampe ist für ihn. Der Tee ist für den, der vorbeikommt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "idris_suedschacht",
+     "frage": "Was ist im Februar im Südschacht geschehen?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Zwölf Männer waren unten. Es knackte. Konrad ist hineingelaufen, wo jeder andere hinausläuft."
+      },
+      {
+       "wer": "idris",
+       "text": "Er kam als Letzter wieder heraus, eine Handbreit vor den Steinen. Dann hat er gezählt. Bis zwölf. Und noch einmal bis zwölf. Er hat bis zum Morgen gezählt."
+      },
+      {
+       "wer": "ich",
+       "text": "Es wurde niemand verletzt?"
+      },
+      {
+       "wer": "idris",
+       "text": "Ein Mann hat einen Schuh verloren. Und Konrad etwas anderes."
+      }
+     ],
+     "gibt": [
+      "f_sued"
+     ],
+     "wenn": [
+      "raetsel:r_kasten"
+     ]
+    },
+    {
+     "id": "idris_wache_leer",
+     "frage": "Und der Professor?",
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Er stand daneben und sagte kein Wort. Ein Professor ohne Worte ist wie ein Brunnen ohne Wasser. Ich hätte fragen sollen, was darin liegt."
+      }
+     ],
+     "wenn": [
+      "f_sued"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "si_siegel_neu"
+     ],
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Es hat niemand gewusst, wie die Tür läuft, außer dem Professor. Und denen, die gefragt haben."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_eis"
+     ],
+     "zeilen": [
+      {
+       "wer": "idris",
+       "text": "Seit acht Wochen tue ich so, als röche ich es nicht. Es war sehr anstrengend."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Die Nacht ist noch lang. Wir haben Zeit für bessere Fragen."
+    },
+    {
+     "wer": "idris",
+     "text": "Hören Sie? Das Kleine schläft endlich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_eis"
+   ]
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Sie sitzt bei Harriet im Pressezelt, eine Tasse Tee in beiden Händen. Die Ärmel sind noch immer hochgekrempelt, obwohl es kalt ist.",
+    {
+     "wer": "clara",
+     "text": "Wir können beide nicht schlafen. Dann trinken wir Tee und schweigen. Das haben wir schon vorher gemacht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "clara_lied",
+     "frage": "Wollen Sie nicht etwas Musik auflegen?",
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Nein."
+      },
+      "Es kommt sehr schnell. Dann lächelt sie.",
+      {
+       "wer": "clara",
+       "text": "Der Trichter ist voller Sand."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_eis"
+     ],
+     "zeilen": [
+      {
+       "wer": "clara",
+       "text": "Eis? Hier? Deshalb riecht mein Papier seit März nach Kuchen!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Morgen. Heute sehe ich alles doppelt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_eis"
+   ]
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "Drei Uhr früh. Um diese Zeit schreiben sich die besten Sätze. Und die dümmsten. Man merkt es erst beim Frühstück."
+    }
+   ],
+   "themen": [
+    {
+     "id": "harriet_clara_nacht",
+     "frage": "Trinken Sie oft nachts Tee zusammen?",
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "Seit Clara nicht mehr schläft. Früher war das ein-, zweimal in der Woche. Heute Nacht hat sie noch kein Wort gesagt. Ich auch nicht viel."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_eis"
+     ],
+     "zeilen": [
+      {
+       "wer": "harriet",
+       "text": "„Eiszeit in der Wüste“. Das ist die erste gute Überschrift seit Tagen, und ich darf sie nicht drucken. Oder?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Ich bin zu müde, um neugierig zu sein. Rufen Sie einen Arzt."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_eis"
+   ]
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    "Er sitzt am Sieb und siebt. Um drei Uhr früh. Der Sand läuft durch, und er schüttet ihn wieder oben hinein.",
+    {
+     "wer": "pip",
+     "text": "Er hat mich angestellt, obwohl ich beim Vorstellen auf seine Brille getreten bin. Er sagte, er habe noch zwei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "pip_traum",
+     "frage": "Träumen Sie manchmal von Zitroneneis?",
+     "zeilen": [
+      {
+       "wer": "pip",
+       "text": "Woher wissen Sie das? Jeden Donnerstag! Es ist so echt, dass ich morgens klebrige Finger habe!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Ich siebe noch ein bisschen. Vielleicht kommt ja etwas."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_eis"
+   ]
+  },
+  {
+   "person": "yusuf",
+   "gruss": [
+    {
+     "wer": "yusuf",
+     "text": "Vanille. Ich werde untreu. Sagen Sie es der Dattel nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yusuf",
+     "text": "Pause. Bitte nicht senden."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "id": "yusuf#2"
+  },
+  {
+   "person": "idris",
+   "gruss": [
+    {
+     "wer": "idris",
+     "text": "Er hätte dazu Guten Morgen gesagt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "idris",
+     "text": "Essen Sie. Es wartet nicht."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "id": "idris#2"
+  },
+  {
+   "person": "nadia",
+   "gruss": [
+    {
+     "wer": "nadia",
+     "text": "Ich werde das nicht melden. Es ist kein Fund. Es ist gleich fort."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nadia",
+     "text": "Dienstschluss."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "id": "nadia#2"
+  },
+  {
+   "person": "pip",
+   "gruss": [
+    {
+     "wer": "pip",
+     "text": "Ich dachte die ganze Zeit, ich träume so gut!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "pip",
+     "text": "Mmmh."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "id": "pip#2"
+  },
+  {
+   "person": "adelheid",
+   "gruss": [
+    {
+     "wer": "adelheid",
+     "text": "In besseren Kreisen reicht man dazu eine Waffel. Dies hier ist besser."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adelheid",
+     "text": "Sprechen Sie nicht. Es schmilzt."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ]
+  },
+  {
+   "person": "clara",
+   "gruss": [
+    "Sie hält die Tasse in beiden Händen und isst nicht. Das Eis läuft ihr über die Finger. Sie merkt es nicht.",
+    {
+     "wer": "clara",
+     "text": "Er mochte Vanille."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "clara",
+     "text": "Ich bin so müde."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "id": "clara#2"
+  },
+  {
+   "person": "harriet",
+   "gruss": [
+    {
+     "wer": "harriet",
+     "text": "Das hier schreibe ich nicht auf. Manches gehört einfach nur gegessen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "harriet",
+     "text": "Haben Sie noch etwas?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "id": "harriet#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_konrad",
+   "person": "konrad",
+   "titel": "Was in der Tasche knistert",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "konrad",
+       "text": "Es ist nur Eis. Man wird doch noch Eis machen dürfen."
+      }
+     ],
+     "hilfe": "Er tut, als wäre das Benzin in Ordnung. Seine eigene Liste hat eine Zeile zu viel.",
+     "behauptungen": [
+      {
+       "text": "Es schadet keinem.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Es tut sogar gut. Fragen Sie Yusufs Laune."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Mit dem Benzin stimmt alles bis auf den letzten Tropfen.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Alles aufgeschrieben. Liter für Liter. Verdunstung ist Physik."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "konrad",
+         "text": "Nachts verdunstet nichts. Ja. Ich habe gehofft, das merkt nur ein Ingenieur."
+        }
+       ],
+       "bricht": [
+        "f_liter_fehlt"
+       ]
+      },
+      {
+       "text": "Ich wollte es immer sagen.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Im März. Dann im April. Ich bin nicht gut im Sagen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Reden wir über den Südschacht."
+      }
+     ],
+     "hilfe": "Er behauptet, den Südschacht habe er hinter sich. Yusuf hört nachts etwas anderes.",
+     "behauptungen": [
+      {
+       "text": "Es wurde niemand verletzt.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Zwölf hinein, zwölf hinaus. Ich habe gezählt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Der Südschacht ist längst vergessen.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Ein Loch. Zugeschüttet. Fertig."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "konrad",
+         "text": "Er hört das? Jede Nacht? Und ich dachte, das Orchester spielt so laut."
+        }
+       ],
+       "bricht": [
+        "f_albtraum"
+       ]
+      },
+      {
+       "text": "Man muss nach vorn sehen.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Nach vorn und nach oben. Vor allem nach oben."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      "Seine Hand liegt wieder auf der Brusttasche."
+     ],
+     "hilfe": "Er sagt, in der Tasche sei eine Stückliste. Du hast etwas anderes gehört.",
+     "behauptungen": [
+      {
+       "text": "Das ist nur eine Stückliste.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Schrauben. Muttern. Unterlegscheiben. Sehr langweilig."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Seit Montag. Und Yusuf hört sie, wenn Sie atmen."
+        }
+       ],
+       "bricht": [
+        "f_knistern"
+       ]
+      },
+      {
+       "text": "Der Professor und ich haben uns gut verstanden.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Bis Montag."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe ihm nichts getan.",
+       "mehr": [
+        {
+         "wer": "konrad",
+         "text": "Ich habe Licht gemacht. Mehr nicht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_liter_fehlt",
+    "f_albtraum",
+    "f_knistern",
+    "f_sued"
+   ],
+   "gibt": [
+    "f_schnipsel"
+   ],
+   "falsch": [
+    {
+     "wer": "konrad",
+     "text": "Falsches Teil. Passt nicht."
+    }
+   ],
+   "abbruch": [
+    "Er knöpft die Tasche zu. Der Knopf ist sehr fest angenäht. Du holst Luft und fragst noch einmal."
+   ],
+   "ende": [
+    "Er macht die Tasche auf. Darin ist kein Blatt. Darin sind acht Schnipsel, weich vom Tragen.",
+    {
+     "wer": "konrad",
+     "text": "Ich habe ihn am Montag gefunden, in meiner Schublade mit den Dichtungen. Ich habe ihn gelesen und zerrissen. Dann habe ich die Stücke behalten. Man wirft nichts weg."
+    },
+    {
+     "wer": "ich",
+     "text": "Haben Sie ihn gefragt?"
+    },
+    {
+     "wer": "konrad",
+     "text": "Es steht doch da. Schwarz auf weiß. Was soll man da noch fragen?"
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "l_eis",
+   "titel": "Zwei Löffel im Dunkeln",
+   "text": [
+    "Konrad und Yusuf sitzen am grauen Kasten und reden leise. Bleib hinter den Benzinkanistern."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "belauschen",
+    "ort": "am_grauen_kasten",
+    "leute": [
+     "konrad",
+     "yusuf"
+    ],
+    "schwer": "leicht",
+    "ich": "14.5/25.5",
+    "saetze": [
+     {
+      "wer": "yusuf",
+      "text": "Acht Wochen, und er hat es nie gemerkt."
+     },
+     {
+      "wer": "konrad",
+      "text": "Zwei Liter jede Nacht. Wenn das herauskommt, bin ich erledigt."
+     },
+     {
+      "wer": "yusuf",
+      "text": "Er ist tot, Konrad. Wir müssen es sagen."
+     },
+     {
+      "wer": "konrad",
+      "text": "Den Kasten vielleicht. Das andere nicht."
+     },
+     {
+      "wer": "yusuf",
+      "text": "Das andere steckt seit Montag in deiner Tasche. Man hört es knistern, wenn du atmest."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "konrad",
+     "text": "Wer ist da? Ich habe einen Schraubenschlüssel, und diesmal weiß ich, wo er ist!"
+    }
+   ]
+  },
+  {
+   "id": "r_kasten",
+   "art": "schloss",
+   "titel": "Vier Zahlen",
+   "text": [
+    "Ein Schloss mit vier Rädchen, sehr gut geölt. Was muss man über diesen Kasten wissen?"
+   ],
+   "hilfen": [
+    "Konrad schreibt sich alles an die Wand, auch das, was er vergessen will.",
+    "Neben der Werkbank stehen vier Zeilen. Jede enthält eine Zahl.",
+    "Drei, zwei, null, eins."
+   ],
+   "geloest": [
+    "Es klickt vierfach. Konrad hält sich die Augen zu."
+   ],
+   "loesung": "3201"
+  },
+  {
+   "id": "r_kiste",
+   "art": "handgriff",
+   "titel": "Ersatzteile, diesmal wirklich",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Ersatzteile, diesmal wirklich",
+    "auftrag": "Hat Konrad vor dem Einsturz gewarnt? Räum das Eisen beiseite.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 28,
+      "y": 34,
+      "gross": 1.4,
+      "dreh": -8,
+      "sicht": "offen",
+      "id": "plan_a",
+      "name": "Der erste Plan, Anfang Januar",
+      "text": "„Südschacht: braucht sechs Balken mehr. Eisenmann.“ Am Rand in anderer Schrift: „Gesehen. Später. M.“"
+     },
+     {
+      "was": "papiere",
+      "x": 66,
+      "y": 30,
+      "gross": 1.4,
+      "dreh": 10,
+      "sicht": "offen",
+      "id": "plan_b",
+      "name": "Der zweite Plan, Ende Januar",
+      "text": "„Südschacht: braucht zehn Balken. Dringend! Eisenmann.“ Am Rand: „Gesehen. Bald. M.“"
+     },
+     {
+      "was": "papiere",
+      "x": 48,
+      "y": 72,
+      "gross": 1.4,
+      "dreh": -3,
+      "sicht": "offen",
+      "id": "plan_c",
+      "name": "Der dritte Plan, drei Tage vor dem Einsturz",
+      "text": "„Bitte niemanden mehr hinunterschicken. Bitte. Eisenmann.“ Am Rand: „Gesehen. Morgen reden wir. M.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "zahnrad",
+      "lose": true,
+      "ueber": "plan_a",
+      "gross": 1.5
+     },
+     {
+      "was": "zahnrad",
+      "lose": true,
+      "ueber": "plan_c",
+      "gross": 1.7,
+      "dreh": 20
+     },
+     {
+      "was": "draht",
+      "lose": true,
+      "ueber": "plan_b",
+      "gross": 1.4
+     },
+     {
+      "was": "schraube",
+      "x": 84,
+      "y": 60,
+      "text": "Eine Schraube. Sie passt nirgends. Konrad hat sie trotzdem aufgehoben, man kann ja nie wissen."
+     },
+     {
+      "was": "gluehbirne",
+      "x": 14,
+      "y": 76,
+      "text": "Durchgebrannt und sauber beschriftet: „War gut.“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_nachtbuch",
+   "art": "scheibe",
+   "titel": "Das Funkbuch der Nächte",
+   "text": [
+    "Vorn steht: „Schlüssel: so viele Plätze, wie ein Walzer Schläge hat.“ Drehe die Scheibe, bis Wörter daraus werden."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "schluessel": 3,
+   "klartext": "HOTEL NILBLICK TANZMUSIK AB ELF"
+  },
+  {
+   "id": "r_bericht",
+   "art": "handgriff",
+   "titel": "Der Bericht über den Südschacht",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Bericht über den Südschacht",
+    "auftrag": "Lege die acht Schnipsel zusammen.",
+    "handgriff": "brief",
+    "teile": 8,
+    "schrift": "maschine",
+    "kopf": "An die Verwaltung in Kairo",
+    "text": "Der Südschacht ist am zwölften Februar eingestürzt.\nZwölf Männer waren darin. Alle leben.\nGestützt war er mit acht Balken. Nötig waren achtzehn.\nSchuld: Eisenmann",
+    "stellen": [
+     {
+      "id": "schuld",
+      "name": "Das letzte Wort",
+      "text": "Danach kommt nichts mehr. Kein Punkt, keine Unterschrift, kein Gruß. Der Rand darunter ist nicht gerissen, sondern gerade.",
+      "worte": "Schuld: Eisenmann"
+     }
+    ],
+    "ende": "Ein Bericht ohne Unterschrift, ohne Punkt und mit einer sehr geraden Kante. Du hast tausend Berichte geschrieben. So hört keiner auf."
+   },
+   "funde": {
+    "schuld": [
+     "f_ende_gerade"
+    ]
+   }
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "si_bericht_halb",
+    "f_gesehen"
+   ],
+   "zeilen": [
+    "Drei Warnungen, und auf jeder steht „Gesehen“. Der Professor wusste, wer schuld war. Er hat es gestern Abend sogar gesagt, laut, nach Kairo: Allein bei mir. Dieser Bericht kann so nicht enden. Es fehlt etwas."
+   ],
+   "gibt": [
+    "si_satz_fehlt"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_duft",
+   "text": "Folge dem Duft.",
+   "hilfen": [
+    "Auf der Zeltgasse ist er am stärksten. Und da brummt auch etwas.",
+    "Stell dich auf der Zeltgasse vor das Generatorzelt und horche."
+   ],
+   "fertig": [
+    "raetsel:l_eis"
+   ]
+  },
+  {
+   "id": "z_kasten",
+   "text": "Öffne den grauen Kasten unter dem Tuch.",
+   "hilfen": [
+    "Am Kasten hängt ein Schloss mit vier Zahlen. Konrad merkt sich Zahlen nicht, er schreibt sie an.",
+    "An der Werkbank steht mit Bleistift, was man über den Kasten wissen muss.",
+    "Drei Sorten, zwei Liter, null Grad, ein Freund."
+   ],
+   "wenn": [
+    "raetsel:l_eis"
+   ],
+   "fertig": [
+    "raetsel:r_kasten"
+   ]
+  },
+  {
+   "id": "z_zahl",
+   "text": "Nadia hat Licht im Magazin. Es ist die Nacht auf Freitag.",
+   "hilfen": [
+    "In dieser Nacht verschwindet sonst immer etwas.",
+    "Frage Nadia, wie viele Funde es sind."
+   ],
+   "wenn": [
+    "raetsel:l_eis"
+   ],
+   "fertig": [
+    "si_nichts_fehlt"
+   ]
+  },
+  {
+   "id": "z_nacht",
+   "text": "Yusuf führt ein zweites Buch, nur für die Nächte.",
+   "hilfen": [
+    "Er hat es bei den Tanzschuhen versteckt.",
+    "Sieh im Funkzelt in den Schrank mit den Batterien. Die Geheimschrift ist im Walzertakt verschoben.",
+    "Ein Walzer hat drei Schläge. Drehe die Scheibe auf drei."
+   ],
+   "wenn": [
+    "raetsel:r_kasten"
+   ],
+   "fertig": [
+    "raetsel:r_nachtbuch"
+   ]
+  },
+  {
+   "id": "z_sued",
+   "text": "Was ist im Februar im Südschacht geschehen?",
+   "hilfen": [
+    "Idris war dabei. Er hält vor dem Grab Wache.",
+    "Frage Idris nach dem Südschacht."
+   ],
+   "wenn": [
+    "raetsel:r_kasten"
+   ],
+   "fertig": [
+    "f_sued"
+   ]
+  },
+  {
+   "id": "z_konrad",
+   "text": "Rede mit Konrad über das, was in seiner Tasche knistert.",
+   "hilfen": [
+    "Wähle „Zur Rede stellen“. Er wird erst vom Benzin reden, dann vom Vergessen, dann von einer Stückliste.",
+    "Du brauchst die Benzinliste vom Motor und das, was Yusuf über Konrads Nächte weiß."
+   ],
+   "wenn": [
+    "f_sued",
+    "raetsel:r_nachtbuch"
+   ],
+   "fertig": [
+    "verhoer:v_konrad"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Setze den zerrissenen Bericht zusammen.",
+   "hilfen": [
+    "Konrad hat dir die Schnipsel gegeben. An der Werkbank ist genug Licht.",
+    "Beginne mit den Rändern. Unten ist die Kante ganz gerade."
+   ],
+   "wenn": [
+    "verhoer:v_konrad"
+   ],
+   "fertig": [
+    "raetsel:r_bericht"
+   ]
+  },
+  {
+   "id": "z_plaene",
+   "text": "Konrad sagt, er habe gewarnt. Finde den Beweis.",
+   "hilfen": [
+    "Im Magazin steht eine Kiste mit der Aufschrift „Ersatzteile“. Diesmal stimmt es sogar.",
+    "Hast du die Pläne, dann lege sie im Notizbuch neben den Bericht."
+   ],
+   "wenn": [
+    "raetsel:r_bericht"
+   ],
+   "fertig": [
+    "si_satz_fehlt"
+   ]
+  },
+  {
+   "id": "z_schreiben",
+   "text": "Halte fest, was du in dieser Nacht erfahren hast.",
+   "hilfen": [
+    "Oben auf dem Bild wartet dein Dienstbuch.",
+    "Der Kasten macht Eis. Das Benzin ist vom Lager. Und der Bericht endet, wo er nicht enden darf."
+   ],
+   "wenn": [
+    "ereignis:e_eis"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "fundschrank",
+   "zeilen": [
+    "Der sehr alte Schuh steht noch da. Jemand hat ihm eine Kerze danebengestellt. Du weißt nicht, wer, aber du bist froh darüber."
+   ]
+  },
+  {
+   "id": "presselampe",
+   "zeilen": [
+    "Kein Strom. Harriet schreibt bei einer Kerze, die in einer Pfirsichdose steht. Es sieht sehr romantisch aus und tropft auf ihren Schlusssatz."
+   ],
+   "stand": "aus"
+  },
+  {
+   "id": "listenschrank",
+   "zeilen": [
+    "„Der Kapitän sah ihr tief in die Augen. Vierhundertsieben: Krug, blau, ohne Henkel.“ Du schließt den Schrank sehr leise."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_licht",
+   "zeilen": [
+    "Yusuf steht auf, salutiert mit dem Löffel und verschwindet durch die Seitenklappe. Das macht er so elegant, dass man fast klatscht.",
+    "Konrad wirft das Tuch über den Kasten. Dann setzt er sich darauf. Dann merkt er, dass ihm Eis vom Kinn tropft."
+   ],
+   "wenn": [
+    "raetsel:l_eis"
+   ],
+   "titel": "Ertappt",
+   "personen": {
+    "yusuf": "am_funkgeraet"
+   }
+  },
+  {
+   "id": "e_sagen",
+   "zeilen": [
+    "Konrad hat aufgehört, Schrauben zu zählen. Er sieht auf das Papier und dann auf dich, wie jemand, der unter einem Balken steht und horcht."
+   ],
+   "wenn": [
+    "si_satz_fehlt"
+   ],
+   "titel": "Acht Schnipsel",
+   "wahl": {
+    "frage": "Was sagst du ihm?",
+    "optionen": [
+     {
+      "id": "jetzt",
+      "text": "Dieser Satz ist nicht zu Ende, Konrad. Er meinte nicht Sie.",
+      "zeilen": [
+       "Er setzt die Schutzbrille auf. Man sieht seine Augen jetzt nicht mehr. Das ist wohl der Sinn der Sache.",
+       {
+        "wer": "konrad",
+        "text": "Können Sie das beweisen?"
+       },
+       {
+        "wer": "ich",
+        "text": "Noch nicht."
+       },
+       {
+        "wer": "konrad",
+        "text": "Dann schreibe ich „vorläufig“ darüber."
+       },
+       "Er tut es wirklich, mit Bleistift. Danach atmet er einmal aus, und es knistert nicht."
+      ],
+      "gibt": [
+       "g_si_konrad_gesagt"
+      ]
+     },
+     {
+      "id": "spaeter",
+      "text": "Ich sage Ihnen, was hier steht, wenn ich es sicher weiß.",
+      "zeilen": [
+       "Er nickt. Er ist Ingenieur. Mit „wenn ich es sicher weiß“ kann er etwas anfangen.",
+       {
+        "wer": "konrad",
+        "text": "Bis dahin trage ich es weiter."
+       }
+      ],
+      "gibt": [
+       "g_si_konrad_offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_eis",
+   "zeilen": [
+    "Es ist Konrads Idee, und er sagt sie zu seinen Schuhen. Das Eis hält nicht bis morgen. Der Motor steht ja.",
+    "Also sitzen um vier Uhr früh neun Leute an der langen Tafel und löffeln Vanilleeis aus Blechtassen. Niemand fragt, woher es kommt. Es ist kalt und süß, und über euch stehen mehr Sterne, als man braucht.",
+    "Pip sieht in seine Tasse. Dann sieht er Konrad an. „Donnerstags ist es Zitrone“, sagt er langsam.",
+    "Und da lacht jemand. Es ist Idris, ganz tief unten. Dann lachen alle, viel zu lange, und Adelheid wischt sich mit einem Spitzenhandschuh die Augen.",
+    "Am Kopfende steht eine zehnte Tasse. Es rührt sie keiner an. Sie schmilzt ganz langsam."
+   ],
+   "wenn": [
+    "ereignis:e_sagen"
+   ],
+   "titel": "Neun Schalen",
+   "personen": {
+    "idris": [
+     15.5,
+     12.5
+    ],
+    "konrad": [
+     17.5,
+     12.5
+    ],
+    "clara": [
+     16.5,
+     12.5
+    ],
+    "adelheid": [
+     18.5,
+     14.5
+    ],
+    "nadia": [
+     14.5,
+     12.5
+    ],
+    "pip": [
+     17.5,
+     15.5
+    ],
+    "yusuf": [
+     18.5,
+     12.5
+    ],
+    "harriet": [
+     15.5,
+     15.5
+    ]
+   }
+  },
+  {
+   "id": "e_sonne",
+   "zeilen": [
+    "Die Sonne kommt über den Fels, als wäre nichts gewesen. Yusuf rennt aus dem Funkzelt, den Kopfhörer noch auf.",
+    {
+     "wer": "yusuf",
+     "text": "Kairo! Der Lastwagen ist losgefahren. Der Lastwagen steckt fest. Er steckt so fest, dass jetzt ein zweiter Lastwagen kommt, um ihn auszugraben."
+    },
+    {
+     "wer": "yusuf",
+     "text": "Sie sagen: Sonntag früh. Vielleicht."
+    },
+    "Zwei Tage. Du nickst. Zwei Tage hattest du ohnehin noch Urlaub. Eigentlich acht."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "titel": "Sonnenaufgang",
+   "zeit": "tag",
+   "zu": "auf_dem_lagerplatz",
+   "personen": {
+    "konrad": "an_der_kurbel",
+    "yusuf": "am_funkgeraet",
+    "clara": "am_zeichentisch",
+    "adelheid": "an_den_koffern",
+    "nadia": "am_amtstisch",
+    "pip": "an_den_scherben",
+    "harriet": "an_der_schreibmaschine",
+    "idris": "vor_dem_grab"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Dienstbuch, Freitag, vier Uhr",
+  "saetze": [
+   "Im grauen Kasten ist {kasten}. Es läuft mit {benzin}.",
+   "Konrads Hände haben {haende}, und Yusufs Lampe {lampe}.",
+   "Der Bericht über den Südschacht endet mit {ende}. Das glaube ich nicht."
+  ],
+  "hilfen": [
+   "Drei Sorten sind in dem Kasten, und alle drei sind kalt.",
+   "Blasen vom Kurbeln, und die Lampe hing daran."
+  ],
+  "luecken": {
+   "kasten": {
+    "liste": "kasten",
+    "wort": 1
+   },
+   "benzin": {
+    "liste": "benzin",
+    "wort": 2
+   },
+   "haende": {
+    "liste": "haende",
+    "wort": 0
+   },
+   "lampe": {
+    "liste": "lampe",
+    "wort": 1
+   },
+   "ende": {
+    "liste": "ende",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "kasten": [
+    {
+     "text": "eine Kiste Gold"
+    },
+    {
+     "text": "eine Eismaschine"
+    },
+    {
+     "text": "ein zweites Funkgerät"
+    }
+   ],
+   "benzin": [
+    {
+     "text": "Zitronenwasser"
+    },
+    {
+     "text": "guten Worten"
+    },
+    {
+     "text": "dem Benzin des Lagers"
+    }
+   ],
+   "haende": [
+    {
+     "text": "frische Blasen"
+    },
+    {
+     "text": "rote Farbe"
+    },
+    {
+     "text": "einen Sonnenbrand"
+    }
+   ],
+   "lampe": [
+    {
+     "text": "ging nach zwei Minuten aus"
+    },
+    {
+     "text": "ging nie aus"
+    },
+    {
+     "text": "war gestohlen"
+    }
+   ],
+   "ende": [
+    {
+     "text": "einem Gruß"
+    },
+    {
+     "text": "einer Unterschrift"
+    },
+    {
+     "text": "einem Namen ohne Punkt"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:e_eis"
+  ]
+ }
+}
