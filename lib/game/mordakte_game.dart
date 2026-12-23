@@ -19,6 +19,7 @@ import 'scene/fussspuren.dart';
 import 'scene/gruppen.dart';
 import 'scene/klassen_ebene.dart';
 import 'scene/lighting.dart';
+import 'schleichen.dart';
 import 'szenen_erweiterung.dart';
 import 'scene/markers.dart';
 import 'scene/morgensonne.dart';
@@ -28,6 +29,7 @@ import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
 import 'scene/regie_zeichen.dart';
+import 'scene/schleich_zeichen.dart';
 import 'scene/ding_oeffnung.dart';
 import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
@@ -439,7 +441,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     final ext = _ext;
     for (final n in _world?.npcs ?? const <NpcView>[]) {
-      if (!n.alive || (ext != null && ext.npcAktion(n.id) == null)) continue;
+      if (!n.alive || (ext != null && ext.npcAktion(n.id) == null) || _heimlich(n.id) != null) continue;
       final tr = _tracks['n:${n.id}'];
       final nx = tr?.x ?? n.x, ny = tr?.y ?? n.y;
       if (_nebelSicht(nx, ny) < 0.5) continue;
@@ -942,6 +944,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateHaltungen(frameDt);
     _updateTueren(dt);
     _updateDinge(dt);
+    _updateSchleichen(frameDt);
     _updateHinlenken(frameDt);
     _schrittKlang();
     if (_donnerIn >= 0) {
@@ -954,6 +957,7 @@ class MordakteGame extends Game with KeyboardEvents {
         (_zoom - vorher.$2).abs() <= 0.09 * frameDt &&
         (_camY - vorher.$3).abs() <= 0.05 * frameDt &&
         _moveAmt < 0.02 &&
+        _schleichen == null &&
         _blende <= 0 &&
         _flash <= 0.01 &&
         _donnerIn < 0 &&
@@ -1418,7 +1422,7 @@ class MordakteGame extends Game with KeyboardEvents {
       if (dl > 1e-6) {
         // Geister sind wie in der Engine (PlayerState.speedMul) 10 % schneller.
         // Laufschritt der Detektivklasse (A-055): nur das Tempo der eigenen Figur.
-        final speed = Tuning.playerSpeed * (me.life == LifeState.ghost ? 1.1 : _effectMul(me, (m) => m.speed)) * _tempo * (_klasse?.tempoFaktor ?? 1);
+        final speed = Tuning.playerSpeed * (me.life == LifeState.ghost ? 1.1 : _effectMul(me, (m) => m.speed)) * _tempo * (_schleichen?.leise == true ? 0.66 : _klasse?.tempoFaktor ?? 1);
         final step = speed * dt;
         final (nx, ny) = weg != null ? _folgeWeg(grid, weg, step) : _gehe(grid, dir.dx / dl * step, dir.dy / dl * step);
         moved = dist(nx, ny, _px, _py);
@@ -1508,9 +1512,11 @@ class MordakteGame extends Game with KeyboardEvents {
     final rt = _time - 0.12;
     for (final e in _tracks.entries) {
       final isNpc = e.key.startsWith('n:');
-      final genau = exakt && isNpc;
-      e.value.step(genau ? _time : rt, dt, useReportedFacing: !isNpc && e.key != 'shadow', teleport: !genau);
-      if (isNpc && e.value.move < 0.3) {
+      final heimlich = isNpc ? _heimlich(e.key.substring(2)) : null;
+      if (heimlich != null) e.value.setze(_time, heimlich.x, heimlich.y, heimlich.blick);
+      final genau = exakt && isNpc || heimlich != null;
+      e.value.step(genau ? _time : rt, dt, useReportedFacing: heimlich != null || !isNpc && e.key != 'shadow', teleport: !genau);
+      if (isNpc && heimlich == null && e.value.move < 0.3) {
         // NPCs schauen Spieler in der Nähe an, sonst zu denen, mit denen sie
         // zusammenstehen, oder ungefähr in die Kamera.
         final t = e.value;
@@ -1819,7 +1825,7 @@ class MordakteGame extends Game with KeyboardEvents {
         }
         final ext = _ext;
         final aktion = ext == null ? 'Befragen' : ext.npcAktion(n.id);
-        if (aktion == null) continue;
+        if (aktion == null || _heimlich(n.id) != null) continue;
         final tr = _tracks['n:${n.id}'];
         final nx = tr?.x ?? n.x, ny = tr?.y ?? n.y;
         final sus = s.suspectById[n.id];
@@ -2194,6 +2200,16 @@ class MordakteGame extends Game with KeyboardEvents {
       final glanz = session is SzenenGlanz ? (session as SzenenGlanz).glanzpunkte : const <SzenenGlanzPunkt>[];
       _klassenEbene?.boden(canvas, k, scene: scene, fall: cv, glanz: glanz, ich: Offset(_px, _py), offen: _openDoors, cull: cull, t: t,
           ruhig: _fuehrung?.bewegungReduziert == true);
+    }
+
+    if (_schleichen case final s?) {
+      SchleichZeichen.boden(canvas, s, _time, sicht: _nebelSicht, ruhig: _ruhigeZeichen);
+      for (final f in s.figuren) {
+        final tr = _tracks['n:${f.id}'];
+        if (tr == null || _nebelSicht(tr.x, tr.y) < 0.4) continue;
+        SchleichZeichen.kopf(canvas, Iso.toScreen(tr.x, tr.y).translate(0, -68), s, f, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
+      }
+      if (_hasPos) SchleichZeichen.ich(canvas, Iso.toScreen(_px, _py).translate(0, -66 + 6 * _geduckt), s, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
     }
 
     // 5) Über der Dunkelheit: Augen, Pings, Notsignale
@@ -2618,6 +2634,46 @@ class MordakteGame extends Game with KeyboardEvents {
     if (w == null) return;
     final o = RegieZeichen.ort(w.ort);
     w.funken ? RegieZeichen.funken(c, o, w.alter) : RegieZeichen.schlag(c, o, w.alter);
+  }
+
+  // --- Belauschen und Folgen -----------------------------------------------------
+
+  Schleichen? _schleichen;
+
+  /// Wie weit sich der Detektiv duckt (0 bis 1).
+  double _geduckt = 0;
+  bool _unruhig = false;
+
+  /// Zeichen über den Köpfen bleiben auch weit herausgezoomt lesbar.
+  double get _zeichenMass => (1.15 / _zoom).clamp(0.8, 1.7);
+
+  SchleichFigur? _heimlich(String id) => _schleichen?.figuren.where((f) => f.id == id).firstOrNull;
+
+  void _updateSchleichen(double dt) {
+    final sitzung = session;
+    final s = sitzung is SzenenSchleichen ? (sitzung as SzenenSchleichen).schleichen : null;
+    if (!identical(s, _schleichen)) {
+      _schleichen = s;
+      _unruhig = false;
+      s?.helligkeit = _helligkeitBei;
+    }
+    _geduckt += ((s?.leise == true ? 1 : 0) - _geduckt) * math.min(1, dt * 7);
+    if (s == null || !_hasPos || _fuehrung?.eingabeGesperrt == true || s.ende != null) return;
+    s.schritt(dt, _px, _py);
+    final unruhig = s.figuren.any((f) => f.unruhe > 0);
+    if (unruhig && !_unruhig) Klang.instanz.spiele('blatt', laut: 0.35, tonhoehe: 1.3);
+    _unruhig = unruhig;
+    if (s.ende == SchleichEnde.gelungen) Klang.instanz.spiele('erfolg', laut: 0.7);
+    if (s.ende == SchleichEnde.entdeckt || s.ende == SchleichEnde.verloren) Klang.instanz.spiele('pech', laut: 0.7);
+  }
+
+  /// Sind in einem Zimmer alle Lampen aus, sieht man dort schlechter.
+  double _helligkeitBei(double x, double y) {
+    final scene = _scene, licht = _ext?.licht;
+    if (scene == null || licht == null || licht.tag) return 1;
+    final raum = scene.map.roomAt(x.floor(), y.floor());
+    if (raum == null || licht.helleRaeume.contains(raum.id)) return 1;
+    return _lampenIn(scene, raum.id).isEmpty ? 0.15 : 1;
   }
 
   SzenenWahl? get _wahlSzene {
@@ -3523,7 +3579,7 @@ class MordakteGame extends Game with KeyboardEvents {
         tiefe: x + y,
         rang: 2,
         feld: ghost ? figur(o).inflate(8) : figur(o),
-        malen: () => Becken.waten(c, o, ghost ? 0 : scene.wassertiefe(x, y), _time, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe)),
+        malen: () => Becken.waten(c, o, ghost ? 0 : scene.wassertiefe(x, y), _time, () => RegieZeichen.inHaltung(c, o, isMe ? _geduckt * 0.45 : 0, 0, () => _drawDetective(c, o, look, facing, walk, move, ghost: ghost, hidden: d.hidden, isMe: isMe))),
       ));
     }
     // Schatten

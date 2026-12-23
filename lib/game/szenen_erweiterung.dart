@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:mordakte_core/mordakte_core.dart';
 
+import 'schleichen.dart';
+
 /// Optionale Erweiterung einer `GameSession` für Szenen ohne Mordakte-Engine
 /// (Partymodus, E-030). [MordakteGame] prüft `session is SzenenErweiterung`;
 /// ohne sie bleibt alles wie bisher (Bestandsschutz).
@@ -204,6 +206,14 @@ abstract interface class SzenenDinge {
 
   /// Der Detektiv steht davor und benutzt das Ding auf ([x], [y]).
   void benutzeDing(int x, int y);
+}
+
+/// Optional: Der Detektiv belauscht ein Gespräch oder folgt jemandem. Der
+/// Renderer führt den Gang ([Schleichen.schritt]), stellt die Beteiligten hin
+/// und zeigt Blickfelder und Verdacht. Wie es ausging, erfährt die Szene über
+/// `onEnde` des Gangs; danach nimmt sie ihn weg.
+abstract interface class SzenenSchleichen {
+  Schleichen? get schleichen;
 }
 
 /// Optional (M1.5, noch ohne Nutzer): Die Szene übernimmt das Tippen zum

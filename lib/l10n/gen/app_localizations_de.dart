@@ -5105,4 +5105,47 @@ class LDe extends L {
   String handgriff_stand(int n, int m) {
     return '$n von $m';
   }
+
+  @override
+  String get schleichen_lauschen_naeher =>
+      'Geh näher heran, aber bleib aus den gelben Blickfeldern.';
+
+  @override
+  String get schleichen_lauschen_weiter =>
+      'Du verstehst jedes Wort. Bleib, wo du bist.';
+
+  @override
+  String get schleichen_gleich => 'Gleich dreht sich jemand um!';
+
+  @override
+  String get schleichen_gesehen => 'Weg aus dem Blickfeld, schnell!';
+
+  @override
+  String get schleichen_folgen_weiter => 'Bleib dran, aber nicht zu dicht.';
+
+  @override
+  String schleichen_folgen_naeher(String name) {
+    return 'Beeil dich, sonst ist $name weg.';
+  }
+
+  @override
+  String schleichen_folgen_kalt(String name) {
+    return 'Du verlierst $name. Folge den Fußspuren!';
+  }
+
+  @override
+  String get schleichen_belauscht => 'Du hast alles gehört.';
+
+  @override
+  String schleichen_gefolgt(String name) {
+    return 'Du weißt jetzt, wohin $name wollte.';
+  }
+
+  @override
+  String get schleichen_entdeckt => 'Man hat dich bemerkt.';
+
+  @override
+  String schleichen_verloren(String name) {
+    return '$name ist verschwunden.';
+  }
 }

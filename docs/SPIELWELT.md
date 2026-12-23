@@ -34,3 +34,60 @@ Möbels oder der Tür als Schlüssel:
 - Im Abend öffnet sich von selbst, was durchsucht wird, und bleibt offen.
 - Ein ganzes Zimmer vorher und nachher:
   `AKTE=<id> ORT=x,y flutter test tool/bild/dinge_bogen_test.dart`.
+
+## Belauschen und Folgen (`Schleichen`)
+
+Jemand redet, und der Detektiv hört heimlich zu. Oder jemand geht fort, und er
+folgt. Beides ist ein Gang (`lib/game/schleichen.dart`), den die Szene beginnt
+und der sich meldet, wenn er vorbei ist. Der Renderer führt ihn und zeigt alles
+Nötige: Blickfelder am Boden, wie weit die Stimmen tragen, Fußspuren, ein
+Fragezeichen, bevor sich jemand umdreht, und ein Auge, das den Verdacht zeigt.
+
+```dart
+final gang = SchleichPlan.fromJson(json).baue(szene, onNah: …, onEnde: (e) {
+  // gelungen, entdeckt oder verloren
+  szene.schleiche(null);
+});
+szene.schleiche(gang);
+// Untertitel über der GameView:
+Positioned.fill(child: LauschTafel(gang, nameVon: …))
+```
+
+`onNah` kommt einmal, sobald man nah genug und dabei ungesehen ist, `onEnde`
+genau einmal. Wer mitmacht, muss in der Szene stehen (`figurenAnsicht`); während
+des Gangs gelten seine Plätze, danach wieder die der Szene. Beteiligte sind
+solange nicht ansprechbar. Steht `eingabeGesperrt`, ruht der Gang.
+
+So sehen und hören die Leute:
+
+- Ein Blick reicht knapp fünf Kacheln, im Zimmer ohne Licht kaum drei. Wer die
+  Lampe vorher ausmacht, hat es leichter.
+- Wände und alles, hinter dem man sich ducken kann (Sofa, Sessel, Schreibtisch,
+  Schrank, Statue), verdecken. Stühle, Tische und Lampen nicht.
+- In ihrer Nähe geht der Detektiv von selbst geduckt und langsamer.
+- Verdacht wächst, solange man gesehen wird, aus der Nähe schneller, und legt
+  sich danach langsam. Ein kurzer Blick allein schadet nicht.
+- Ein belauschtes Gespräch geht nur weiter, solange man nah genug ist. Es
+  entgeht einem also nichts.
+
+### `"art": "belauschen"`
+
+| Feld | Bedeutung |
+|---|---|
+| `leute` | Kennungen aus dem Kanon, 1 bis 5. Statt der Kennung auch `{"wer": …, "ort": …}` |
+| `ort` | wo sie zusammenstehen: Ort, Möbel oder Tür des Kanons, oder `[x, y]`. Sie bekommen freie Plätze darum herum |
+| `saetze` | `[{"wer": …, "text": …}]`, der Reihe nach. `text` ist übersetzbar |
+| `schwer` | `leicht`, `mittel` (sonst), `schwer` |
+| `hoerweite` | in Kacheln, sonst 3,8 |
+
+### `"art": "folgen"`
+
+| Feld | Bedeutung |
+|---|---|
+| `wer`, `start` | wer geht, und von wo |
+| `weg` | Stationen: ein Ort oder `{"ort": …, "pause": 2, "umdrehen": true}`. Dazwischen schaut sie sich auch von selbst um |
+| `tempo` | Kacheln in der Sekunde, sonst 1,55 |
+| `schwer` | wie oben |
+
+Bilder: `flutter test tool/bild/schleich_bogen_test.dart` (nur die Szene) und
+`lausch_bogen_test.dart` (mit Untertiteln, Handy und PC).

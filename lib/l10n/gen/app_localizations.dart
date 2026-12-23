@@ -8792,6 +8792,72 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{n} von {m}'**
   String handgriff_stand(int n, int m);
+
+  /// Belauschen: noch zu weit weg, man versteht nichts
+  ///
+  /// In de, this message translates to:
+  /// **'Geh näher heran, aber bleib aus den gelben Blickfeldern.'**
+  String get schleichen_lauschen_naeher;
+
+  /// Belauschen: nah genug, bevor das erste Wort fällt
+  ///
+  /// In de, this message translates to:
+  /// **'Du verstehst jedes Wort. Bleib, wo du bist.'**
+  String get schleichen_lauschen_weiter;
+
+  /// Belauschen und Folgen: Warnung kurz vor einem Blick
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich dreht sich jemand um!'**
+  String get schleichen_gleich;
+
+  /// Belauschen und Folgen: Der Detektiv wird gerade gesehen
+  ///
+  /// In de, this message translates to:
+  /// **'Weg aus dem Blickfeld, schnell!'**
+  String get schleichen_gesehen;
+
+  /// Folgen: alles in Ordnung
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib dran, aber nicht zu dicht.'**
+  String get schleichen_folgen_weiter;
+
+  /// Folgen: Die Person ist weit voraus
+  ///
+  /// In de, this message translates to:
+  /// **'Beeil dich, sonst ist {name} weg.'**
+  String schleichen_folgen_naeher(String name);
+
+  /// Folgen: Die Person ist fast außer Reichweite
+  ///
+  /// In de, this message translates to:
+  /// **'Du verlierst {name}. Folge den Fußspuren!'**
+  String schleichen_folgen_kalt(String name);
+
+  /// Belauschen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast alles gehört.'**
+  String get schleichen_belauscht;
+
+  /// Folgen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du weißt jetzt, wohin {name} wollte.'**
+  String schleichen_gefolgt(String name);
+
+  /// Belauschen und Folgen: Ende, entdeckt
+  ///
+  /// In de, this message translates to:
+  /// **'Man hat dich bemerkt.'**
+  String get schleichen_entdeckt;
+
+  /// Folgen: Ende, Spur verloren
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist verschwunden.'**
+  String schleichen_verloren(String name);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
