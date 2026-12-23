@@ -1,15 +1,22 @@
 package de.codayweb.mordakte
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.database.Cursor
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
+import android.view.Surface
 import android.view.WindowManager
 import android.widget.Toast
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
@@ -53,6 +60,7 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL_NEIGUNG).setStreamHandler(Neigungssensor())
     }
 
     private fun speichern(call: MethodCall, result: MethodChannel.Result) {
@@ -180,9 +188,43 @@ class MainActivity : FlutterActivity() {
         gespeichert = null
     }
 
+    // Wie das Gerät gehalten wird (`lib/geraet/neigung.dart`): Schwerkraft in g, bezogen auf den Bildschirm, wie er
+    // gerade steht. Der Sensor läuft nur, solange die App zuhört, und braucht keine Berechtigung.
+    private inner class Neigungssensor : EventChannel.StreamHandler, SensorEventListener {
+        private val sensoren by lazy { getSystemService(Context.SENSOR_SERVICE) as SensorManager }
+        private var empfaenger: EventChannel.EventSink? = null
+
+        override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
+            val sensor = sensoren.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: sensoren.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+            if (sensor == null) return events.error("neigung", "Kein Lagesensor", null)
+            empfaenger = events
+            sensoren.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)
+        }
+
+        override fun onCancel(arguments: Any?) {
+            sensoren.unregisterListener(this)
+            empfaenger = null
+        }
+
+        override fun onSensorChanged(ereignis: SensorEvent) {
+            val (x, y, z) = ereignis.values.map { (it / SensorManager.GRAVITY_EARTH).toDouble() }
+            @Suppress("DEPRECATION") // `Context.display` gibt es erst ab Android 11.
+            val (quer, hoch) = when (windowManager.defaultDisplay.rotation) {
+                Surface.ROTATION_90 -> -y to x
+                Surface.ROTATION_180 -> -x to -y
+                Surface.ROTATION_270 -> y to -x
+                else -> x to y
+            }
+            empfaenger?.success(listOf(quer, hoch, z))
+        }
+
+        override fun onAccuracyChanged(sensor: Sensor?, genauigkeit: Int) = Unit
+    }
+
     private companion object {
         const val KANAL = "mordakte/datei"
         const val KANAL_GERAET = "mordakte/geraet"
+        const val KANAL_NEIGUNG = "mordakte/neigung"
 
         // Eigene Nummer für den Speichern-Dialog, neben denen der Plugins.
         const val ANFRAGE = 0x4d44

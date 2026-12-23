@@ -73,6 +73,8 @@
 	<array>
 		<string>de</string>
 	</array>
+	<key>NSMotionUsageDescription</key>
+	<string>Kippst du das Gerät, bekommen die Bilder Tiefe.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Damit du die Karte deines gelösten Falls in deinen Fotos sichern kannst.</string>
 </dict>
