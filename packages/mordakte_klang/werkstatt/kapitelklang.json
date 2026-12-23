@@ -7613,13 +7613,6 @@
    "halt": 2200
   },
   {
-   "de": "rufen alle auf einmal in den Schnee hinaus:",
-   "en": "all call out into the snow at once:",
-   "klang": "lied:marcy",
-   "laut": 1,
-   "halt": 0
-  },
-  {
    "de": "Es gibt einen Ruck.",
    "en": "There is a jolt.",
    "klang": "szene_ruckrampe",
@@ -7660,13 +7653,6 @@
    "klang": "szene_allemikrofone",
    "laut": 1,
    "halt": 9600
-  },
-  {
-   "de": "die Stadt und das Haus und der ganze Berg:",
-   "en": "the city and the house and the whole mountain:",
-   "klang": "lied:zehn",
-   "laut": 1,
-   "halt": 0
   }
  ],
  "geschichte_12": [

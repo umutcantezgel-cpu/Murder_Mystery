@@ -207,11 +207,11 @@ FREMDES_WORT = {'de': 'Donnerstag', 'en': 'Thursdays'}
 
 
 def rollen_der_reden(k, text, wer, partner, davor):
-    """Je Anführung im Erzähltext die Rolle, die sie spricht, oder `None` für den Erzähler. Ein Eintrag mit `wer` in kapitelzitate.json geht vor: eine Person oder `null`."""
+    """Je Anführung im Erzähltext die Rolle, die sie spricht, oder `None` für den Erzähler. Ein Eintrag mit `wer` in kapitelzitate.json geht vor: eine Person oder `null`, mit `im` nur dort, wo auch das im Text steht."""
     personen = sprecher(text, wer, partner, davor)
     for i, rede in enumerate(ZITAT.findall(text)):
         for z in KAPITELZITATE.get(k['id'], ()):
-            if 'wer' in z and z['de'] in rede:
+            if 'wer' in z and z['de'] in rede and z.get('im', '') in text:
                 personen[i] = z['wer']
     return [besetzt(k['id'], k['akte'], p) if p else None for p in personen]
 

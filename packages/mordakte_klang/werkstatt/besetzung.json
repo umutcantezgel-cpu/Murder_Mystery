@@ -138,6 +138,21 @@
    "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "rosi": ["jane", -3, "telefon"],
    "quast": ["michael", 1, "band"], "falk": ["mary", -2.5, "band"], "hedda@r_band9": ["anna", 0, "band"], "marlies@r_band9": ["fantine", 0, "band"], "hedda@elf9": ["anna", -3, "funk"], "habicht@v_habicht9": ["paul", -2, "nah"]
   },
+  "geschichte_10": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "sacht": ["mary", 0, "leise"], "rosi": ["jane", -3, "alt"],
+   "yilmaz": ["vera", 0.5], "fahrer": ["michael", 2, "telefon"], "enzo@enzo_ruft10": ["george", -1.5, "telefon"], "enzo@bereit10": ["george", -1.5, "telefon"], "enzo@dunkel10": ["george", -1.5, "telefon"], "enzo_telefon": ["george", -1.5, "telefon"]
+  },
+  "geschichte_11": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "chor": ["michael", 3], "rosi": ["jane", -3, "alt"],
+   "yilmaz": ["vera", 0.5], "nachtweih": ["paul", -1, "telefon"], "jutta": ["jane", -1.5, "telefon"], "rojda": ["eve", 0, "telefon"], "gast11": ["eve", -2], "marcy@dran11": ["vera", -1, "telefon"],
+   "marcy@vier11": ["vera", -1, "telefon"], "marcy@frank_s11": ["vera", -1, "telefon"], "marcy@lohn11": ["vera", -1, "telefon"], "marcy@satz11": ["vera", -1, "telefon"], "marcy@vierzig11": ["vera", -1, "telefon"], "marcy@donnerstag11": ["vera", -1, "telefon"],
+   "marcy@hinauf11": ["vera", -1, "telefon"]
+  },
+  "geschichte_12": {
+   "wachsmuth": ["michael", -1], "brenner": ["jane", 0], "habicht": ["paul", -2, "alt"], "nothnagel": ["eponine", -2.5, "alt"], "wenk": ["charles", 0.5, "alt"], "chor": ["michael", 3], "rosi": ["jane", -3, "alt"],
+   "yilmaz": ["vera", 0.5], "jutta": ["jane", -1.5, "telefon"], "rojda@sturm12": ["eve", 0, "telefon"], "wache12": ["paul", 0.5, "telefon"], "kranz": ["mary", -3, "telefon"], "gast11": ["eve", -2],
+   "gast12": ["michael", 1.5], "hedda@l_bank12": ["anna", -3, "alt", "leise"], "marcy@l_bank12": ["vera", -1, "leise"], "rojda_telefon": ["eve", 0, "telefon"], "gast_morgen": ["charles", 2.5, "telefon"]
+  },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
   "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},
