@@ -1,0 +1,96 @@
+{
+  "settingId": "blue_palm_motel",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Detektiv ein Kostümtipp, Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "viv",
+      "kostuem": "Pinkes Glitzerkleid, blonde Locken, Pumps",
+      "auftritt": [
+        "Such dir immer das beste Licht",
+        "Summ zwischen zwei Sätzen",
+        "Verbeug dich nach jeder Antwort"
+      ],
+      "satz": "Schätzchen, das war erst die Probe."
+    },
+    {
+      "figur": "dale",
+      "kostuem": "Mintgrüner Anzug, Cowboystiefel, breite Krawatte",
+      "auftritt": [
+        "Schüttle jede Hand zu lange",
+        "Verteile selbst gemalte Visitenkarten",
+        "Warne vor Rasenmähern und Bananenschalen"
+      ],
+      "satz": "Unterschreiben Sie hier, ganz ohne Eile."
+    },
+    {
+      "figur": "sol",
+      "kostuem": "Dunkles Kleid, Dutt, violettes Tuch, aufgemalte Rose",
+      "auftritt": [
+        "Poliere ständig irgendein Glas",
+        "Gib jedem einen Spitznamen",
+        "Heb bei Ausreden die Augenbraue"
+      ],
+      "satz": "Kaffee ist frei, Ausreden kosten extra."
+    },
+    {
+      "figur": "frank",
+      "kostuem": "Beige Windjacke, helles Hemd, Cowboystiefel, Sonnenbrille",
+      "auftritt": [
+        "Kau langsam Kaugummi",
+        "Setz dich mit Blick zur Tür",
+        "Antworte mit möglichst wenig Wörtern"
+      ],
+      "satz": "Ich sitze hier nur."
+    },
+    {
+      "figur": "toby",
+      "kostuem": "Türkise Jacke, Mütze, Kopfhörer, Turnschuhe",
+      "auftritt": [
+        "Wippe immer mit einem Fuß",
+        "Nimm zum Antworten den Kopfhörer ab",
+        "Spiel Luftgitarre, wenn es spannend wird"
+      ],
+      "satz": "Moment, gleich kommt das Solo."
+    },
+    {
+      "figur": "marcy",
+      "kostuem": "Rote Regenjacke, Jeans, Kuli am Ohr, Mikrofon",
+      "auftritt": [
+        "Halte jedem ein Mikrofon hin",
+        "Sprich in Schlagzeilen",
+        "Lauf los, bevor jemand antwortet"
+      ],
+      "satz": "Und wie fühlt sich das an?"
+    },
+    {
+      "figur": "gus",
+      "kostuem": "Grüne Latzhose, Schirmmütze, Gummistiefel, Vollbart",
+      "auftritt": [
+        "Klopf prüfend auf jedes Holz",
+        "Sprich Schrauben mit Vornamen an",
+        "Lach als Erster über deine Witze"
+      ],
+      "satz": "Das wackelt nicht, das tanzt."
+    },
+    {
+      "figur": "dottie",
+      "kostuem": "Gelber Kittel, Haarnetz, bequeme Schuhe, Staubwedel",
+      "auftritt": [
+        "Falte alles, was herumliegt",
+        "Wisch unter fremden Ellenbogen",
+        "Sag oft „ach“ und dann nichts"
+      ],
+      "satz": "Ich sage ja nichts, ich putze nur."
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Blauer Regenmantel, Filzhut, Marke am Gürtel, Taschenlampe",
+      "auftritt": [
+        "Schüttle dir Regen vom Mantel",
+        "Tippe beim Denken an den Hut",
+        "Bleib freundlich und hartnäckig"
+      ],
+      "satz": "Ich habe Zeit, die Brücke ist zu."
+    }
+  ]
+}

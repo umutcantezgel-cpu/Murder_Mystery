@@ -27,7 +27,12 @@
       "ton": "spuk",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
-      "inhalt": "3878445e7aa298f7"
+      "faehigkeiten": [
+        "steckbriefe",
+        "klassen",
+        "einstimmung"
+      ],
+      "inhalt": "6a109f88399a9a24"
     },
     {
       "id": "ravensmoor",
@@ -36,7 +41,12 @@
       "ton": "noir",
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
-      "inhalt": "a6ab482a1de496df"
+      "faehigkeiten": [
+        "steckbriefe",
+        "klassen",
+        "einstimmung"
+      ],
+      "inhalt": "c4f3f237424c2d9b"
     },
     {
       "id": "nachtexpress",
@@ -45,7 +55,12 @@
       "ton": "noir",
       "freiAb": 0,
       "vorlage": "content/scenarios/nachtexpress.json",
-      "inhalt": "f5d7d78780ac60ce"
+      "faehigkeiten": [
+        "steckbriefe",
+        "klassen",
+        "einstimmung"
+      ],
+      "inhalt": "e7b6542e01c8e00c"
     },
     {
       "id": "blue_palm",
@@ -54,7 +69,12 @@
       "ton": "noir",
       "freiAb": 0,
       "vorlage": "content/scenarios/blue_palm.json",
-      "inhalt": "c777d2d08aec33f8"
+      "faehigkeiten": [
+        "steckbriefe",
+        "klassen",
+        "einstimmung"
+      ],
+      "inhalt": "410e38c8fe1beceb"
     },
     {
       "id": "sendeschluss",

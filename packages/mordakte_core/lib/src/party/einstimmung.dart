@@ -376,7 +376,7 @@ List<String> pruefeEinstimmung(Einstimmung e, Texte texte, {List<NetzKante> netz
 
   // Wörter
   final opfer = ((kanon.figurenJson['opfer'] as Map)['name'] as String).split(' ').last.toLowerCase();
-  final personen = [opfer, for (final x in kanon.figuren) (x['name'] as String).toLowerCase()];
+  final personen = [opfer, for (final x in kanon.figuren) ...(x['name'] as String).toLowerCase().split(' ')];
   final sperren = <RegExp>[
     for (final s in spoilerWoerter)
       if (!s.startsWith(opfer)) _anfang(s),
@@ -400,7 +400,7 @@ List<String> pruefeEinstimmung(Einstimmung e, Texte texte, {List<NetzKante> netz
         f.add('$k: „${m.group(0)}“ gehört nicht in die Vorgeschichte (öffentliche Keller-Fassung)');
       }
     }
-    if (x.toLowerCase().contains('geburtstag')) f.add('$k: Geburtstag (A-061)');
+    if (!kanon.feiertGeburtstag && x.toLowerCase().contains('geburtstag')) f.add('$k: Geburtstag (A-061)');
     if (_ziffer.firstMatch(x) case final m?) f.add('$k: Ziffern („${m.group(0)}“) verraten Zeiten oder Mengen');
   }
 

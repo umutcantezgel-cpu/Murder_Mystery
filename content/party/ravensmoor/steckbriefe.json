@@ -1,0 +1,96 @@
+{
+  "settingId": "ravensmoor",
+  "hinweis": "Steckbriefe für die Zeit vor dem Abend (K3, A-059): je Figur und für den Detektiv ein Kostümtipp, Stichpunkte zum Auftritt und ein typischer Satz. Kartenformat R17. Ohne Fallbezug: keine Uhrzeit, kein Gegenstand der Ermittlung, kein Name einer Figur. Der Satz steht ohne Anführungszeichen; die Steckbriefe setzen sie.",
+  "eintraege": [
+    {
+      "figur": "witwe",
+      "kostuem": "Langes dunkles Kleid, kleiner Hut, Seidentuch",
+      "auftritt": [
+        "Untermale jedes Wort mit den Händen",
+        "Lausche ab und zu dem Regen",
+        "Lächle erst nach kurzem Zögern"
+      ],
+      "satz": "Man gewöhnt sich an alles, nur nicht an Nebel."
+    },
+    {
+      "figur": "neffe",
+      "kostuem": "Rote Jacke, helle Weste, Fliege, Zylinder",
+      "auftritt": [
+        "Wippe auf den Zehen",
+        "Biete ständig kleine Wetten an",
+        "Grüß jeden wie einen alten Freund"
+      ],
+      "satz": "Ich setze auf das Pferd mit den traurigen Augen."
+    },
+    {
+      "figur": "butler",
+      "kostuem": "Schwarzer Anzug, gerader Scheitel, Tuch überm Arm",
+      "auftritt": [
+        "Geh leise und sehr aufrecht",
+        "Heb eine Augenbraue, statt zu antworten",
+        "Kündige jeden an, der hereinkommt"
+      ],
+      "satz": "Sehr wohl, wenn auch nicht sehr gern."
+    },
+    {
+      "figur": "aerztin",
+      "kostuem": "Blaues Kleid oder Mantel, strenger Zopf, Ledertasche",
+      "auftritt": [
+        "Fühl anderen ungefragt den Puls",
+        "Sprich kurz und ohne Umschweife",
+        "Schau allen fest ins Gesicht"
+      ],
+      "satz": "Das heilt von selbst, wenn man es lässt."
+    },
+    {
+      "figur": "gaertner",
+      "kostuem": "Grüne Jacke, Schirmmütze, schwere Stiefel, weißer Bart",
+      "auftritt": [
+        "Brumm, bevor du antwortest",
+        "Geh gebeugt und gemütlich",
+        "Sag allen das Wetter voraus"
+      ],
+      "satz": "Morgen regnet es, heute übrigens auch."
+    },
+    {
+      "figur": "koechin",
+      "kostuem": "Weiße Haube, große Schürze, braunes Kleid, Holzlöffel",
+      "auftritt": [
+        "Zeig mit dem Löffel auf alles",
+        "Frag jeden, ob er satt ist",
+        "Schimpf freundlich und summ dabei"
+      ],
+      "satz": "Erst wird gegessen, dann wird gejammert."
+    },
+    {
+      "figur": "zofe",
+      "kostuem": "Hellblaues Kleid, weiße Schürze, Häubchen",
+      "auftritt": [
+        "Mach kleine, schnelle Schritte",
+        "Knicks vor allen, auch vor Stühlen",
+        "Flüstere Neuigkeiten in die Hand"
+      ],
+      "satz": "Ich sage nichts, aber hören Sie mal."
+    },
+    {
+      "figur": "anwalt",
+      "kostuem": "Grüngoldene Jacke, dunkle Weste, Zwicker, Aktenmappe",
+      "auftritt": [
+        "Rück vor jedem Satz die Brille",
+        "Antworte nie nur mit Ja",
+        "Blättere würdevoll in Papieren"
+      ],
+      "satz": "Das kommt darauf an, und zwar auf vieles."
+    },
+    {
+      "figur": "detective",
+      "kostuem": "Heller Mantel, karierte Mütze, feste Stiefel, Notizbuch",
+      "auftritt": [
+        "Hör mit schiefem Kopf zu",
+        "Schreib auch Nebensachen auf",
+        "Bleib höflich, auch bei Ausreden"
+      ],
+      "satz": "Nur noch eine kleine Frage, dann bin ich still."
+    }
+  ]
+}

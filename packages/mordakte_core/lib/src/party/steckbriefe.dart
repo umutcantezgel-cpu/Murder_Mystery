@@ -92,7 +92,7 @@ List<String> pruefeSteckbriefe(Steckbriefe s, Kanon kanon, {Textpruefer? ton, Ma
       final n = stichpunktWoerter(text);
       if (n > hoechstens) f.add('$wo.$feld: $n Wörter statt höchstens $hoechstens (R17): $text');
       if (_ziffer.hasMatch(text)) f.add('$wo.$feld: Ziffern verraten Zeiten oder Mengen: $text');
-      if (text.toLowerCase().contains('geburtstag')) f.add('$wo.$feld: Geburtstag (A-061): $text');
+      if (!kanon.feiertGeburtstag && text.toLowerCase().contains('geburtstag')) f.add('$wo.$feld: Geburtstag (A-061): $text');
       for (final name in namen) {
         if (RegExp('(?<!\\p{L})${RegExp.escape(name)}(?!\\p{L})', unicode: true).hasMatch(text)) f.add('$wo.$feld: nennt $name');
       }

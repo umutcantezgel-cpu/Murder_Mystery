@@ -1,0 +1,35 @@
+{
+  "settingId": "blue_palm_motel",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.kueste",
+      "text": "Macht es euch bequem und stellt euch vor, es wäre sehr, sehr warm. Wir sind in Florida, an der Golfküste, im Sommer neunzehnhundertsechsundachtzig. Die Frisuren sind groß, die Schulterpolster noch größer, und aus jedem Auto kommt ein anderes Lied. Eine lange Brücke führt hinaus auf eine schmale Insel. Links ist Wasser, rechts ist Wasser, und in der Mitte überholt euch ein Pelikan. Nach der dritten Palme steht ein Schild. Es ist rosa, es summt, und zwei Buchstaben leuchten nur, wenn sie Lust haben. „Blue Palm Motel“ steht darauf. An schlechten Tagen steht dort nur: „Blue Pa“."
+    },
+    {
+      "id": "vorgeschichte.motel",
+      "text": "Das Blue Palm hat einen Pool, eine Theke und genau eine Palme, und die ist grün. Es hat Betten, die auf Knopfdruck zwei Minuten lang zittern. Danach zittert man von allein weiter. Im Pool schwimmt seit Ostern eine Luftmatratze, die niemand je gekauft hat. Die Eismaschine macht nachts Geräusche wie ein Seehund mit Schnupfen. Wer eine Nacht bleibt, beschwert sich über alles. Wer zwei Nächte bleibt, beschwert sich über nichts mehr. Und wer eine Woche bleibt, gießt plötzlich die Palme. Frühstück gibt es hier den ganzen Tag. Pancakes gibt es notfalls auch um drei Uhr früh."
+    },
+    {
+      "id": "vorgeschichte.lucky",
+      "text": "Das alles gehört Ray Delgado, und den nennen alle nur Lucky. Er ist vierundfünfzig, trägt helles Leinen und dazu einen Hut, den er nicht einmal beim Schwimmen abnimmt. Lucky hat für jeden ein Versprechen. Dem einen verspricht er einen Abendhimmel mit Delfin, dem anderen ein neues Dach. Geliefert hat er bisher vor allem Abendhimmel. Böse sein kann man ihm trotzdem schlecht. Kommt ein Unwetter und steht jemand ohne Bett vor der Tür, dann lässt er ihn herein und fragt nicht lange. Sol sagt, einmal war es sogar eine Kuh. Frank sagt, er hat die Kuh gesehen."
+    },
+    {
+      "id": "vorgeschichte.theke",
+      "text": "Ein Motel lebt von Leuten, die nur kurz bleiben, und von Leuten, die das auch einmal vorhatten. Sol gießt an der Theke Kaffee nach, bevor man danach fragt. Viv singt freitags, und freitags kommen sogar die Angler mit gekämmten Haaren. Dale verkauft Versicherungen und schüttelt jede Hand zweimal, einmal zur Begrüßung und einmal zur Sicherheit. Frank sitzt am liebsten in seinem Wagen und schaut aufs Wasser. Fragt man ihn, worauf er wartet, dann sagt er: auf nichts. Darin ist er sehr geduldig. Und spät am Abend sitzen dann doch alle nebeneinander und streiten über die letzte Portion Pommes."
+    },
+    {
+      "id": "vorgeschichte.hitze",
+      "text": "Ein Tag hier beginnt damit, dass es schon heiß ist. Mittags legen sich sogar die Eidechsen auf die Eiswürfel. Am Nachmittag fällt zehn Minuten lang ein Regen, so dick wie ein Vorhang, und danach glänzt die Straße. Dale trägt trotzdem jeden Tag einen Anzug in Mint. Er sagt, das kühle von innen. Viv übt in der Hitze Tonleitern, und irgendwo antwortet ein Hund. Im Fernsehen läuft eine Gameshow, die keiner versteht und alle zu Ende schauen. Gegen Abend wird der Himmel rosa, genau wie das Schild. Lucky erzählt jedem Gast, das habe er so bestellt."
+    },
+    {
+      "id": "vorgeschichte.delia",
+      "text": "Seit drei Tagen reden nun alle über eine gewisse Delia. Das ist keine Verwandte, sondern ein Hurrikan. Im Radio klingt sie jeden Morgen ein wenig näher. Der Supermarkt auf dem Festland hat kein Brot mehr, dafür noch sehr viel Rosenkohl. Die Nachbarn nageln Bretter vor alles, was aus Glas ist. Auf einem Brett steht: „Delia, wir sind nicht da.“ Sol hat Wasser in jeden Topf gefüllt und danach in alle Vasen. Frank schaut den Möwen nach, denn die fliegen alle in dieselbe Richtung, nämlich weg. Und im Pool dreht sich die Luftmatratze langsam im Kreis, als würde sie überlegen."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute ist Freitag, und draußen biegen sich die Bäume, als wollten sie sich die Schuhe binden. Wer jetzt noch im Blue Palm ist, der bleibt auch. Die Pfannen sind warm, die Taschenlampen haben frische Batterien, und auf der Theke türmen sich Sandwiches. Viv trägt ihr Kleid mit den Pailletten, denn abgesagt wird hier nichts. Dale hat schon jedem etwas gegen nasse Füße verkauft. Sol verteilt Limonade, und Frank hat zum ersten Mal seit Wochen sein Auto verlassen. Das Neonschild summt lauter als sonst. Kommt herein und tretet euch die Füße ab. Für euch ist noch ein Zimmer frei."
+    }
+  ]
+}

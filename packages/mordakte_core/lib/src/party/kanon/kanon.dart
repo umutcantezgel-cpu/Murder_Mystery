@@ -86,6 +86,10 @@ class Kanon {
 
   /// Folgt auf die Vorgeschichte die Vorstellungsrunde (`setting.vorstellung`)?
   bool get vorstellung => json['setting.json']!['vorstellung'] == true;
+
+  /// Feiert die Runde einen Geburtstag (`setting.anlass`)? Nur dann darf die
+  /// Einstimmung ihn nennen (A-061 gilt für den Schlosskeller).
+  bool get feiertGeburtstag => '${json['setting.json']!['anlass'] ?? ''}'.startsWith('Geburtstag');
   Map<String, Object?> get figurenJson => json['figuren.json']!;
   Map<String, Object?> get gegenstaendeJson => json['gegenstaende.json']!;
   Map<String, Object?> get beobachtungenJson => json['beobachtungen.json']!;

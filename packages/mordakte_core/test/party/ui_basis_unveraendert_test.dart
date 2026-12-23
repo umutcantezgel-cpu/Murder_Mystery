@@ -9,11 +9,15 @@ import 'package:test/test.dart';
 
 import 'kanon_hilfe.dart' show leseJson, repoWurzel;
 
-/// Prüfsumme über alle `ui.*`-Bausteine, sortiert nach Kennung.
+/// Texte der Einstimmung und der Steckbriefe, die später dazukamen (eigene Dateien
+/// `ui-einstimmung.json` und `ui-druck-steckbrief.json`).
+const _neu = ['ui.einstimmung.', 'ui.druck.steckbrief.', 'ui.druck.uebersicht.', 'ui.druck.datei.uebersicht', 'ui.druck.datei.steckbriefe', 'ui.druck.datei.alles'];
+
+/// Prüfsumme über alle `ui.*`-Bausteine außer [_neu], sortiert nach Kennung.
 String uiPruefsumme(String akte) {
   final sammlung = Textsammlung.lade((f) => leseJson('$repoWurzel/content/party/$akte/$f'));
   sammlung.ergaenzeUi(Textsammlung.lade((f) => leseJson('$repoWurzel/content/party/basis-ui/$f')));
-  final ui = sammlung.bausteine.entries.where((e) => e.key.startsWith('ui.')).toList()
+  final ui = sammlung.bausteine.entries.where((e) => e.key.startsWith('ui.') && !_neu.any(e.key.startsWith)).toList()
     ..sort((a, b) => a.key.compareTo(b.key));
   return sha256.convert(utf8.encode(jsonEncode({for (final e in ui) e.key: e.value}))).toString();
 }

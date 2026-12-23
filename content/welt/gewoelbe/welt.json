@@ -7,5 +7,6 @@
     "wehrgang"
   ],
   "wetter": "snow",
-  "kulisse": "burg"
+  "kulisse": "burg",
+  "geruechte": "geruechte.json"
 }

@@ -229,7 +229,8 @@ class _Dienstakte extends StatelessWidget {
 
 /// Wo die Fähigkeiten der Klassen wirken: nur in Akten mit dem Zusatz
 /// `klassen` (`AkteInfo.hat('klassen')`, A-055), mit ihren Titeln aus der
-/// Kampagne. Solange sie lädt oder wenn sie fehlt, steht der Satz ohne Titel.
+/// Kampagne. Solange sie lädt oder wenn sie fehlt, steht der Satz ohne Titel;
+/// haben alle Akten den Zusatz, entfällt er.
 class _KlassenAkten extends StatefulWidget {
   const _KlassenAkten({super.key});
 
@@ -246,7 +247,9 @@ class _KlassenAktenState extends State<_KlassenAkten> {
     return FutureBuilder<List<AkteInfo>>(
       future: _akten,
       builder: (context, snap) {
-        final titel = [for (final a in snap.data ?? const <AkteInfo>[]) if (a.hat('klassen')) a.titel];
+        final akten = snap.data ?? const <AkteInfo>[];
+        final titel = [for (final a in akten) if (a.hat('klassen')) a.titel];
+        if (akten.isNotEmpty && titel.length == akten.length) return const SizedBox.shrink();
         return Text(
           titel.isEmpty ? l.profil_klasse_akten_allgemein : l.profil_klasse_akten(titel.join(', ')),
           style: MPapierSchrift.text.copyWith(fontSize: 15, height: 1.45, color: MRoh.tinteLeise),

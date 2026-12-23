@@ -6,5 +6,6 @@
     "pool",
     "parking"
   ],
-  "kulisse": "motel"
+  "kulisse": "motel",
+  "geruechte": "geruechte.json"
 }

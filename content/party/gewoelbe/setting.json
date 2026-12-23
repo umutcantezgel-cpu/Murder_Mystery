@@ -52,6 +52,16 @@
     }
   ],
   "ton": "Gemütlicher Grusel mit Humor: quietschende Türen, Wind, Kerzenflackern und verpatzte Streiche. Der Burgwart überlebt immer; der Schlag ist nur Schatten und Geräusch.",
+  "vorgeschichte": [
+    "berg",
+    "wart",
+    "freunde",
+    "plan",
+    "liste",
+    "spuk",
+    "heute"
+  ],
+  "vorstellung": true,
   "darstellung": {
     "palette": {
       "background": "#0b1014",

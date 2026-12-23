@@ -1,0 +1,35 @@
+{
+  "settingId": "spuk_im_gewoelbe",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil eins (A-063): die Vorgeschichte in sieben Teilen, vor dem Intro vorgelesen. Pfadfrei und ohne Fallwissen.",
+  "eintraege": [
+    {
+      "id": "vorgeschichte.berg",
+      "text": "Zieht euch eine dicke Jacke an, denn jetzt geht es bergauf. Wir fahren in den Harz, vorbei an Tannen, noch mehr Tannen und einem Reh, das den Kopf schüttelt. Unten im Tal liegt Silberhau, ein Städtchen mit steilen Gassen und sehr kräftigen Waden. Früher hat man hier nach Silber gegraben. Heute gräbt man höchstens noch nach einem Parkplatz. Und hoch darüber, auf einem Felsen, steht Burg Schartenfels. Sie hat Ritter überstanden, Stürme und eine Klassenfahrt. Von der Klassenfahrt redet man im Ort bis heute. Der Turm soll sich damals kurz weggedreht haben."
+    },
+    {
+      "id": "vorgeschichte.wart",
+      "text": "Auf so eine Burg muss jemand aufpassen, und das macht der Burgwart, seit neunzehnhundertvierundneunzig. Er ist einundsiebzig, hat Augenbrauen wie zwei kleine Besen und grüßt jeden mit „Glück auf“, sogar die Krähen. Gäste duzt er sofort. Das ist keine Freundlichkeit, es spart nur Zeit. Zu seinen Mauern ist er netter. Er klopft ihnen im Vorbeigehen auf die Schulter und fragt, wie die Nacht war. Wer auf eine Zinne klettert, bekommt eine Ansprache. Wer gut zuhört, bekommt einen Tee. Und wer beides macht, bekommt zuerst die Ansprache."
+    },
+    {
+      "id": "vorgeschichte.freunde",
+      "text": "Und nun zu einer Runde von Freunden, die eigentlich nie gemeinsam Zeit haben. Sie wohnen verstreut, arbeiten zu viel und schreiben sich jeden Tag ungefähr neunzig Nachrichten. Achtzig davon sind Katzenbilder. Adnan baut Bühnen auf und repariert nebenbei alles, was ihm unter die Finger kommt. Rojda macht Radio und sammelt Geräusche, so wie andere Leute Muscheln. Merle wird Lehrerin und weiß zu jeder alten Treppe eine Geschichte. Jonas plant. Was genau, ist fast egal. Es gibt dafür eine Tabelle, und in der Tabelle steckt eine zweite Tabelle für den Notfall."
+    },
+    {
+      "id": "vorgeschichte.plan",
+      "text": "Angefangen hat alles im Sommer, mit einer kleinen Frage im Gruppenchat: Wo feiern wir dieses Jahr? Danach war es drei Wochen lang laut. Jemand wollte zelten, jemand wollte auf keinen Fall zelten, und jemand warb zum vierten Mal für Minigolf. Dann schrieb Adnan einen einzigen Satz. „Ich kenne da eine Burg.“ Zehn Sekunden lang war es vollkommen still. Dann kamen so viele Ausrufezeichen, dass ein Telefon neu starten musste. Merle schickte elf Bilder von Schießscharten. Rojda fragte, wie es dort klingt. Und Jonas legte eine Tabelle an."
+    },
+    {
+      "id": "vorgeschichte.liste",
+      "text": "Seitdem wird vorbereitet. Die Liste mit den Mitbringseln hat vier Seiten, und auf jeder steht Kartoffelsalat. Jonas hat eine Uhrzeit für die Ankunft festgelegt, eine für das Essen und eine für das Staunen. Rojda hat zur Probe in eine leere Regentonne gesungen, und das klang schon sehr nach Burg. Adnan hat seinen Transporter so vollgeladen, dass sogar die Hupe etwas gequetscht klingt. Merle hat ein Buch über Gewölbe gelesen, fünfhundert Seiten, und würde gern davon erzählen. Bisher hat noch niemand gefragt. Sie ist trotzdem zuversichtlich, denn der Weg hinauf ist lang."
+    },
+    {
+      "id": "vorgeschichte.spuk",
+      "text": "Natürlich spukt es auf so einer Burg. Das sagt jedenfalls jeder in Silberhau, der dort etwas verkauft. Im Andenkenladen gibt es den Burggeist als Tasse, als Socke und als Seife in drei Duftrichtungen. Manche hören nachts Ketten, das ist meistens die Fahnenstange. Andere sehen oben ein bleiches Gesicht, das ist meistens der Mond. Der Burgwart wurde einmal gefragt, ob er selbst an Geister glaubt. Er hat lange nachgedacht. Nein, hat er dann gesagt, aber sie grüßen immer so nett. Seitdem fragt ihn keiner mehr. Und alle gehen auf der Treppe ein wenig schneller."
+    },
+    {
+      "id": "vorgeschichte.heute",
+      "text": "Heute ist Samstag, und heute ist es so weit. Es ist November, der Himmel ist blank geputzt, und im Tal liegt der Nebel wie warme Milch. Die letzten Autos sind gerade den Berg heraufgeschnauft. Oben duftet es nach Fladenbrot, Zimt und altem Stein. Jonas steht am Eingang und zeigt auf seine Armbanduhr. Adnan verlegt noch schnell ein Kabel, Merle zählt Stufen, und Rojda horcht an einer Wand. Jemand wird heute ein Jahr älter und ahnt nicht, wie lang dieser Abend wird. Die Tür ist schwer, und sie quietscht. Kommt herein und passt auf eure Köpfe auf."
+    }
+  ]
+}

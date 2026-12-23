@@ -129,12 +129,11 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Das Profil sagt, in welchen Akten die Fähigkeiten wirken (M6)', (tester) async {
+  testWidgets('Alle Akten haben Klassen: Das Profil nennt keine Ausnahmen (M6)', (tester) async {
     final (state, _) = await oeffnen(tester);
     final akten = await tester.runAsync(AktenKatalog.laden);
-    final mit = [for (final a in akten!) if (a.hat('klassen')) a.titel];
-    expect(mit, ['Spuk im Schlosskeller', 'Sendeschluss 1961', 'Mord im Abendfrieden', 'Das rote Siegel']);
-    expect(find.text('Wirkt nur in diesen Akten: ${mit.join(', ')}.', skipOffstage: false), findsOneWidget);
+    expect([for (final a in akten!) if (!a.hat('klassen')) a.titel], isEmpty);
+    expect(find.textContaining('Wirkt nur in', skipOffstage: false), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();

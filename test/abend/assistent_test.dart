@@ -615,17 +615,17 @@ void main() {
       ohne.dispose();
     });
 
-    testWidgets('Altakte (Gewölbe): keine Fassungswahl, keine Schätzung, Rundendauer wie bisher', (tester) async {
+    testWidgets('Altakte (Gewölbe): Einstimmung, aber keine Fassungswahl, keine Schätzung, Rundendauer wie bisher', (tester) async {
       final state = await oeffnen(tester);
       await tippen(tester, 'Spuk im Gewölbe');
       await tippen(tester, 'Weiter');
       await tippen(tester, 'Ein Gerät reihum');
       await tippen(tester, 'Weiter');
       expect(find.byType(FassungAbschnitt), findsNothing);
-      expect(find.byType(EinstimmungAbschnitt), findsNothing, reason: 'Ohne Einstimmung kein Schalter');
+      expect(find.byType(EinstimmungAbschnitt), findsOneWidget);
       final werte = tester.widget<EinrichtungsAbschnitte>(find.byType(EinrichtungsAbschnitte)).werte;
       expect([werte.langfassung, werte.minuten, werte.minutenOptionen, werte.abendMinutenCa], [false, 30, [20, 30, 45, 60], null]);
-      expect([werte.hatEinstimmung, werte.einstimmungAn], [false, false]);
+      expect([werte.hatEinstimmung, werte.einstimmungAn], [true, true]);
       await tester.ensureVisible(find.text('60 Minuten'));
       for (final m in [20, 30, 45, 60]) {
         expect(find.text('$m Minuten'), findsOneWidget);
@@ -690,13 +690,13 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('Gewölbe kennt keine Klassen auf der Karte: nur Karten und Belohnung', (tester) async {
+  testWidgets('Gewölbe: Die Klassen wirken auch hier auf der Karte', (tester) async {
     final state = await oeffnen(tester);
     await tippen(tester, 'Spuk im Gewölbe');
     await bisZumStart(tester, 'Solo mit Bots');
     await tester.ensureVisible(find.text('Profiler'));
-    expect(find.textContaining('Spurenblick'), findsNothing);
-    expect(find.text('Diese Fähigkeit ändert nie Fakten, Punkte oder Würfel.'), findsNothing);
+    expect(find.textContaining('Spurenblick'), findsOneWidget);
+    expect(find.text('Diese Fähigkeit ändert nie Fakten, Punkte oder Würfel.'), findsOneWidget);
     expect(_inKlasse(find.textContaining('Forensik-Köfferchen', findRichText: true)), findsOneWidget);
     expect(find.text('Dein Abend bringt dir immer eine Sammelkarte deiner Klasse.'), findsOneWidget);
     expect(tester.takeException(), isNull);

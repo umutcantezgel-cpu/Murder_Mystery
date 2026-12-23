@@ -59,8 +59,8 @@ danach je Gerät:
 - **Browser** (auch Safari am iPhone): zweiter Tipp. **Herunterladen** legt die Datei in den Download-Ordner; kann
   der Browser teilen, steht daneben **Teilen**.
 
-Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbriefe & Übersicht** (Schlosskeller,
-Sendeschluss 1961, Mord im Abendfrieden und Das rote Siegel).
+Steckbriefe und Charakterübersicht liegen auf der Akte-Seite unter **Steckbriefe & Übersicht**, bei jeder
+Akte.
 
 ### 2. Starten
 
@@ -127,18 +127,18 @@ je Täter einen Umschlag, und ein neuer Abend mit Zufalls-Code bringt meistens j
 | Akte | Ton | Rollen | Besonderes |
 | --- | --- | --- | --- |
 | **Spuk im Schlosskeller** · Das Buffet hinter dicken Mauern | Spuk | 4 bis 20 | Erzähler-Platz, kurzer und langer Abend, Einstimmung mit Erzählerakte, „Dein Moment“, Druckspiel „Kammerspiel“ (6 bis 20 Personen) |
-| **Spuk im Gewölbe** · Ein Geburtstag auf Burg Schartenfels | Spuk | 4 bis 20 | feste Lösung |
-| **Ravensmoor** · Ein Gewitter. Ein Herrenhaus. Ein Toter, der zu viele Geheimnisse kannte. | Noir | 4 bis 8 | – |
-| **Nachtexpress 1931** · Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann. | Noir | 4 bis 8 | – |
-| **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | – |
+| **Spuk im Gewölbe** · Ein Geburtstag auf Burg Schartenfels | Spuk | 4 bis 20 | feste Lösung, Einstimmung, Steckbriefe, Detektivklassen |
+| **Ravensmoor** · Ein Gewitter. Ein Herrenhaus. Ein Toter, der zu viele Geheimnisse kannte. | Noir | 4 bis 8 | Einstimmung, Steckbriefe, Detektivklassen |
+| **Nachtexpress 1931** · Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann. | Noir | 4 bis 8 | Einstimmung, Steckbriefe, Detektivklassen |
+| **Blue Palm Motel** · Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7 | Noir | 4 bis 8 | Einstimmung, Steckbriefe, Detektivklassen |
 | **Sendeschluss 1961** · Das ganze Land sah den Toten. Keiner merkte, dass er echt war. | Noir | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 | **Mord im Abendfrieden** · Zehn Minuten lang durfte niemand einen Laut machen. Einer hielt sich zu gut daran. | Humor | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 | **Das rote Siegel** · Seit dreitausend Jahren war niemand in dieser Kammer. Jetzt sitzt dort der Professor. | Abenteuer | 4 bis 8 | Einstimmung, Steckbriefe, Diashow, Detektivklassen |
 
-Die Einstimmung gibt es im Schlosskeller, in Sendeschluss 1961, in Mord im Abendfrieden und in Das rote Siegel,
+Einstimmung, Steckbriefe und Detektivklassen gibt es in jeder Akte,
 Erzählerakte und „Dein Moment“ nur im Schlosskeller (Fähigkeiten `einstimmung`, `erzaehlerakte`, `einfluss` in
-`content/party/akten.json`). Gewölbe, Ravensmoor, Nachtexpress und Blue Palm laufen
-bitgleich wie vorher; das prüft `einfluss_gating_test` gegen einen Schnappschuss von vor dem Finale. Die Reihenfolge steht in
+`content/party/akten.json`). Texte und Runden von Gewölbe, Ravensmoor, Nachtexpress und Blue Palm
+sind sonst bitgleich wie vorher; das prüft `einfluss_gating_test` gegen einen Schnappschuss von vor dem Finale. Die Reihenfolge steht in
 `content/party/akten.json`. Die Druckfassung des Schlosskellers, das Kammerspiel (Fähigkeit `druckspiel`), beschreibt
 [docs/partykrimi/ANLEITUNG.md](docs/partykrimi/ANLEITUNG.md). Ihr Inhalt liegt mit eigenem Schema unter
 `content/kammerspiel/schlosskeller/` (`SCHEMA.md`); nur der Druck liest ihn. Per Befehl im Ordner

@@ -1,0 +1,55 @@
+{
+  "settingId": "blue_palm_motel",
+  "bereich": "erzaehler",
+  "hinweis": "Einstimmung, Teil zwei (A-063): die Vorstellung der besetzten Figuren. Nur Öffentliches, nie ein Geheimnis.",
+  "eintraege": [
+    {
+      "id": "vorstellung.start",
+      "text": "Im Blue Palm fragt niemand nach dem Ausweis, aber alle nach dem Namen. Wer genannt wird, hebt sein Limonadenglas. Die anderen tun bitte so, als hätten sie ihn noch nie gesehen."
+    },
+    {
+      "id": "vorstellung.viv",
+      "text": "Macht das Licht ein wenig dunkler, denn jetzt kommt Viv. Sie ist sechsundvierzig, trägt Magenta mit sehr vielen Pailletten und findet in jedem Raum sofort die Mitte. Wenn sie einen Ton hält, vergisst sogar der Ventilator, sich zu drehen. Nach dem letzten Lied zieht sie die Schuhe aus und bestellt Pommes. Dann ist sie am nettesten, und dann erzählt sie auch."
+    },
+    {
+      "id": "vorstellung.dale",
+      "text": "Dale hat euch schon die Hand geschüttelt, ihr habt es nur noch nicht bemerkt. Er ist einundvierzig, kommt aus Texas und verkauft Versicherungen, am liebsten an Leute, die gerade an nichts Schlimmes denken. Danach denken sie daran. Sein Anzug hat die Farbe von Pfefferminzeis, und sein Lächeln macht Überstunden. Zu jedem Unglück kennt er eine Geschichte. Die meisten handeln von einem Rasenmäher."
+    },
+    {
+      "id": "vorstellung.sol",
+      "text": "Was ihr trinken wollt, weiß Sol, bevor ihr sitzt. Sie ist achtunddreißig und kommt aus Kuba, und an ihrem Handgelenk blüht eine Rose, die nie verwelkt. Ausreden sammelt sie wie andere Leute Muscheln. Die schönste stammt von einem Mann, dem ein Alligator die Brieftasche gefressen hat. Er bekam seinen Kaffee trotzdem. Den Alligator hat sie bis heute auf der Rechnung."
+    },
+    {
+      "id": "vorstellung.frank",
+      "text": "Falls ihr das Gefühl habt, dass euch jemand anschaut, dann ist das Frank. Er ist fünfundvierzig, groß und müde um die Augen, und er trug lange eine Marke in Miami. Zurzeit hat er frei, und zwar mehr, als ihm lieb ist. Er kaut Kaugummi, als hätte es etwas angestellt. Witze versteht er gut. Er lacht nur erst am nächsten Tag."
+    },
+    {
+      "id": "vorstellung.toby",
+      "text": "„Willkommen im Blue Palm“, sagt Toby, und dann nimmt er einen Kopfhörer vom Ohr. Er ist neunzehn und der Nachtportier, in einer türkisen Jacke, die auf Zuwachs gekauft wurde. Sein Fuß wippt immer, auch beim Telefonieren. Schlafen will er erst, wenn er berühmt ist. Wer ein Lied über sein Auto braucht, fragt am besten ihn. Es wird sicher traurig, aber es reimt sich."
+    },
+    {
+      "id": "vorstellung.marcy",
+      "text": "Sie werden gleich vorgestellt, wie fühlt sich das an? So fragt Marcy, und sie meint es ernst. Sie ist neunundzwanzig und Reporterin bei einem kleinen Sender, mit einem Kuli am Ohr und Turnschuhen für alle Fälle. Über einen Rohrbruch berichtet sie so, dass man eine Gänsehaut bekommt. Auf die ganz große Geschichte wartet sie noch. Bis dahin interviewt sie auch Pelikane."
+    },
+    {
+      "id": "vorstellung.gus",
+      "text": "Etwas hat aufgehört zu quietschen? Dann war Gus da. Er ist siebenundvierzig, bärtig wie ein Kapitän und der Hausmeister. Die Schraube über der Eingangstür heißt Theodora, und sie macht ihm Sorgen. Reparieren kann er alles außer Gefühlen, sagt er. Beim Arbeiten erzählt er Witze aus Griechenland. Auf halber Strecke muss er selbst so lachen, dass niemand je das Ende erfährt."
+    },
+    {
+      "id": "vorstellung.dottie",
+      "text": "Habt ihr euer Bett heute früh selbst gemacht? Dann seid ihr Dottie sofort sympathisch. Sie ist achtundfünfzig, klein und rund, und ihr Kittel ist so gelb wie eine ganze Kiste Zitronen. Handtücher faltet sie zu Schwänen. An schlechten Tagen werden es eher Enten. Was die Leute liegen lassen, hebt sie auf: Kämme, Krimis und einmal ein Gebiss. Es wurde lächelnd abgeholt."
+    },
+    {
+      "id": "vorstellung.npc",
+      "text": "Ein paar Leute sind gerade woanders, bei den Handtüchern, beim Werkzeug oder an der Eismaschine. In diesem Motel ist niemand weit weg. Es fühlt sich nur manchmal so an."
+    },
+    {
+      "id": "vorstellung.detektiv.m",
+      "text": "Und dann ist da noch der Gast im blauen Regenmantel. Er ist Inspektor bei der Staatspolizei und wollte nur eine Nacht bleiben, wegen des Regens. Jetzt bleibt er wegen der Brücke. Am Gürtel steckt seine Marke, sein Hut tropft, und zum Abendessen gab es einen Pancake in der Form von Florida. Miami hat er sich bis zum Schluss aufgehoben. Er ist ein geduldiger Mensch."
+    },
+    {
+      "id": "vorstellung.detektiv.w",
+      "text": "Und dann ist da noch der Gast im blauen Regenmantel. Sie ist Inspektorin bei der Staatspolizei und wollte nur eine Nacht bleiben, wegen des Regens. Jetzt bleibt sie wegen der Brücke. Am Gürtel steckt ihre Marke, ihr Hut tropft, und zum Abendessen gab es einen Pancake in der Form von Florida. Miami hat sie sich bis zum Schluss aufgehoben. Sie ist ein geduldiger Mensch."
+    }
+  ]
+}
