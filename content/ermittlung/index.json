@@ -40,7 +40,8 @@
   "abendfrieden_04",
   "abendfrieden_05",
   "abendfrieden_06",
-  "abendfrieden_07"
+  "abendfrieden_07",
+  "abendfrieden_08"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -596,10 +597,21 @@
   "blatt_abendfrieden_halb": "abendfrieden_07",
   "af_heft": "abendfrieden_07",
   "af_letzte_seite": "abendfrieden_07",
-  "af_dreizehn": "abendfrieden_07"
+  "af_dreizehn": "abendfrieden_07",
+  "af_schnitt": "abendfrieden_08",
+  "af_hoererin": "abendfrieden_08",
+  "af_dame_kasten": "abendfrieden_08",
+  "af_pausenzeichen": "abendfrieden_08",
+  "af_neunundsiebzig": "abendfrieden_08",
+  "af_hilde_bote": "abendfrieden_08",
+  "af_weg_blatt": "abendfrieden_08",
+  "af_alle_geschwiegen": "abendfrieden_08",
+  "af_kopie": "abendfrieden_08",
+  "af_auf_nachfrage": "abendfrieden_08"
  },
  "orte": [
   "detektei",
+  "garten_winter",
   "gefaengnis"
  ]
 }

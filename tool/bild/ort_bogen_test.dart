@@ -19,16 +19,16 @@ void main() {
     final g = RaumGraph.fromJson(lies('content/ermittlung/orte/$ort/raeume.json'));
     final d = lies('content/ermittlung/orte/$ort/setting.json')['darstellung'] as Map<String, dynamic>;
     final j = lies(d['vorlage'] as String);
-    j['theme'] = {'palette': d['palette'], 'weather': 'none', 'lightning': false, 'backdrop': 'none', 'dayAmbient': d['tagLicht'], 'nightAmbient': d['nachtLicht']};
+    j['theme'] = {'palette': d['palette'], 'weather': d['wetter'] == 'snow' ? 'snow' : 'none', 'lightning': false, 'backdrop': 'none', 'dayAmbient': d['tagLicht'], 'nightAmbient': d['nachtLicht']};
     j['map'] = {
       'rows': g.karte.rows,
       'rooms': [
         for (final r in g.raeume.values)
-          {'id': r.id, 'name': {'de': r.anzeigename}, 'x': r.x, 'y': r.y, 'w': r.b, 'h': r.l, 'floor': r.boden, if (r.boden == 'gravel') 'outdoor': true},
+          {'id': r.id, 'name': {'de': r.anzeigename}, 'x': r.x, 'y': r.y, 'w': r.b, 'h': r.l, 'floor': r.boden, if (r.boden == 'gravel' || r.boden == 'snow') 'outdoor': true},
       ],
       'props': [
         for (final e in g.einrichtung.values)
-          if (e.blockiert || e.typ == 'rug') {'type': e.id == 'garderobe' ? 'party_jackenstaender' : e.typ, 'x': e.x, 'y': e.y, 'gestalt': ?gestaltNach(typ: e.typ, id: e.id, name: e.urname)},
+          if (e.blockiert || e.typ == 'rug' || e.typ == 'puddle') {'type': e.id == 'garderobe' ? 'party_jackenstaender' : e.id.startsWith(RegExp('becken|grube')) ? 'becken' : e.typ, 'x': e.x, 'y': e.y, 'gestalt': ?gestaltNach(typ: e.typ, id: e.id, name: e.urname)},
       ],
       'spawn': [
         [5, 5],
@@ -39,7 +39,7 @@ void main() {
     j['items'] = <Object>[];
     // Alle Orte müssen vom Start aus erreichbar sein.
     for (final o in g.orte.keys) {
-      if (g.weg('vor_deinem_tisch', o) == null) fail('Kein Weg zu $o');
+      if (g.weg(g.orte.keys.first, o) == null) fail('Kein Weg zu $o');
     }
     final scene = StaticScene.build(ScenarioDef.fromJson(j));
     final welt = scene.worldBounds;

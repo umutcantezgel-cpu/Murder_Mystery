@@ -12,6 +12,8 @@ extension _Garten on DingPainter {
         _bienenkasten(pen, farbe ?? const [Color(0xFFD9B34A), Color(0xFF6F9AB5), Color(0xFFD8D3C2)][(p.x + p.y) % 3]);
       case 'zwergenregal':
         _zwergenregal(pen, rng);
+      case 'zwergensockel':
+        _zwergensockel(pen);
       case 'topfregal':
         _topfregal(pen, rng);
       case 'rasenmaeher':
@@ -102,6 +104,34 @@ extension _Garten on DingPainter {
         c.drawPath(Path()..addPolygon([Offset(u - 0.055 * s, z + 0.18 * s), Offset(u + 0.055 * s, z + 0.18 * s), Offset(u, z + 0.06 * s)], true), Paint()..color = const Color(0xFFF1EEE6));
         c.drawPath(Path()..addPolygon([Offset(u - 0.06 * s, z + 0.205 * s), Offset(u + 0.06 * s, z + 0.205 * s), Offset(u + 0.012, z + 0.37 * s)], true), Paint()..color = km);
       }
+    });
+  }
+
+  /// Ein einzelner Gartenzwerg mit Laterne auf einem Baumstumpf.
+  void _zwergensockel(IsoPen pen) {
+    pen.cylinder(0.5, 0.5, 0.33, 0, 0.3, shade(pal.wood, -0.1));
+    pen.onFront(0.62, () {
+      final c = pen.c;
+      void farbe(Path q, Color f) => c.drawPath(q, Paint()..color = f);
+      const z = 0.3, u = 0.5;
+      // Stiefel, Kittel, Gürtel.
+      c.drawRRect(_rund(u - 0.13, z, u - 0.01, z + 0.08, 0.03), Paint()..color = DingPainter._dunkel);
+      c.drawRRect(_rund(u + 0.01, z, u + 0.13, z + 0.08, 0.03), Paint()..color = DingPainter._dunkel);
+      c.drawRRect(_rund(u - 0.15, z + 0.06, u + 0.15, z + 0.36, 0.07),
+          Paint()..shader = Gradient.linear(const Offset(u - 0.15, 0), const Offset(u + 0.15, 0), [shade(const Color(0xFF3B5F8F), 0.15), shade(const Color(0xFF3B5F8F), -0.25)]));
+      c.drawRect(const Rect.fromLTRB(u - 0.15, z + 0.13, u + 0.15, z + 0.17), Paint()..color = DingPainter._dunkel);
+      // Gesicht, Bart, Mütze.
+      c.drawCircle(const Offset(u, z + 0.41), 0.1, Paint()..color = const Color(0xFFE6B594));
+      farbe(Path()..addPolygon(const [Offset(u - 0.11, z + 0.4), Offset(u + 0.11, z + 0.4), Offset(u + 0.05, z + 0.22), Offset(u, z + 0.15), Offset(u - 0.05, z + 0.22)], true), const Color(0xFFF4F1EA));
+      c.drawCircle(const Offset(u, z + 0.415), 0.028, Paint()..color = const Color(0xFFD98E72));
+      farbe(Path()..addPolygon(const [Offset(u - 0.125, z + 0.45), Offset(u + 0.125, z + 0.45), Offset(u + 0.03, z + 0.8)], true), const Color(0xFFC23A32));
+      c.drawLine(const Offset(u - 0.12, z + 0.46), const Offset(u + 0.12, z + 0.46), _strich(shade(const Color(0xFFC23A32), -0.3), 0.03));
+      // Arm mit Laterne.
+      c.drawLine(const Offset(u + 0.12, z + 0.3), const Offset(u + 0.25, z + 0.33), _strich(shade(const Color(0xFF3B5F8F), -0.1), 0.06));
+      c.drawCircle(const Offset(u + 0.26, z + 0.21), 0.17, Paint()..color = const Color(0x40FFD98A));
+      c.drawRRect(_rund(u + 0.21, z + 0.13, u + 0.31, z + 0.28, 0.02), Paint()..color = const Color(0xFFFFE3A0));
+      c.drawRect(const Rect.fromLTRB(u + 0.2, z + 0.27, u + 0.32, z + 0.3), Paint()..color = DingPainter._dunkel);
+      c.drawRect(const Rect.fromLTRB(u + 0.2, z + 0.11, u + 0.32, z + 0.135), Paint()..color = DingPainter._dunkel);
     });
   }
 

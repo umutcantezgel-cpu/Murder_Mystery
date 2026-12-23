@@ -518,3 +518,368 @@ an der Bank im Hof
 = by the bench in the yard
 Laternen im ganzen Haus
 = Lanterns throughout the building
+
+// Der Kleingarten im Schnee (content/ermittlung/orte/garten_winter)
+@ort garten_winter
+Ein warmer Kachelofen
+= A warm tiled stove
+Der Ofen bullert. Auf allen Stühlen trocknen Handschuhe.
+= The stove is roaring. There are gloves drying on all the chairs.
+Eine Dusche mit Namensschild
+= A shower with a name tag
+Das Wasser ist abgestellt. Nur an der Dusche hängt ein frisches Handtuch.
+= The water has been turned off. There is just a fresh towel hanging by the shower.
+Leeres Zwergenregal
+= Empty gnome shelf
+Das Regal mit den eingezogenen Zwergen ist leer. Sie stehen jetzt alle draußen.
+= The shelf for confiscated gnomes is empty. They are all outside now.
+Ein altes Auto unter Schnee
+= An old car under the snow
+Das Tor ist geölt. Eine Schneeschaufel lehnt daran, an ihr hängt ein Dienstplan.
+= The gate has been oiled. A snow shovel is leaning against it with a duty roster hanging from it.
+Frisch gestreute Asche
+= Freshly scattered ash
+Eine Spur ist freigeschaufelt, so gerade wie mit dem Lineal gezogen.
+= A path has been cleared, as straight as if drawn with a ruler.
+Rosen im Wollmantel
+= Roses in woollen coats
+Rosenbank unter Schnee
+= Rose bench under the snow
+Jede Rose trägt einen rosa Strickmantel. Der Birnbaum steht noch.
+= Every rose is wearing a pink knitted coat. The pear tree is still standing.
+Kasimir auf seinem Sockel
+= Kasimir on his pedestal
+Tisch mit Suppentöpfen
+= Table with soup pots
+Lichterketten
+= Fairy lights
+Mitten im Schnee steht ein Zwerg mit roter Mütze und leuchtet.
+= In the middle of the snow stands a gnome in a red cap, glowing.
+Kübelpflanzen im Winterquartier
+= Potted plants in winter quarters
+Hier überwintert alles, was friert. Im Korbsessel liegt eine Decke für jeden, der sich setzt.
+= Everything that feels the cold spends the winter here. There is a blanket in the wicker chair for anyone who sits down.
+Vor jedem Gartentor ist der Schnee weg. Vor deinem auch.
+= The snow has been cleared outside every garden gate. Outside yours as well.
+Eine Hecke mit Schneehaube
+= A hedge with a cap of snow
+Die Hecke trägt eine Haube aus Schnee, überall gleich hoch. Walter hat nachgemessen.
+= The hedge is wearing a cap of snow, the same height all the way along. Walter has measured it.
+Kräuterbeete unter Stroh
+= Herb beds under straw
+Der Lehmofen ist noch warm. Im Schnee davor sind viele Fußspuren.
+= The clay oven is still warm. There are a lot of footprints in the snow in front of it.
+Ein blaues Becken
+= A blue pool
+Liegestuhl mit Schneehaube
+= Deckchair with a cap of snow
+Am Becken steht ein Schild: „Löschwasserteich. Genehmigt.“ Darunter klein: „Baden sinngemäß erlaubt.“
+= There is a sign by the pool: “Fire pond. Approved.” Below it, in small letters: “Bathing permitted accordingly.”
+Eine dichte Tür
+= A proper door
+An der Tür hängt eine Hausnummer. Drinnen steht ein Weihnachtsbaum aus Draht.
+= There is a house number on the door. Inside there is a Christmas tree made of wire.
+Bienenkästen mit Schneemütze
+= Beehives in snow caps
+Eine Grube, die ein Teich wird
+= A pit that is going to be a pond
+Wo der Teich war, ist wieder eine Grube. Ein Schild sagt: „Heinz kommt im Mai.“
+= There is a pit again where the pond used to be. A sign says: “Heinz is coming in May.”
+Dusche mit Namensschild
+= Shower with a name tag
+Altes Auto unter Schnee
+= Old car under the snow
+Leeres Regal für Zwerge
+= Empty shelf for gnomes
+Strauch im Wollmantel
+= Shrub in a woollen coat
+Großer Kübel im Wollmantel
+= Large tub in a woollen coat
+Mast mit Lichterkette
+= Post with fairy lights
+Imbiss von Hannes
+= Hannes’ snack table
+Kochplatte mit Suppentöpfen
+= Hotplate with soup pots
+Bank am Imbiss
+= Bench by the snack table
+Kübelpflanze im Winterquartier
+= Potted plant in winter quarters
+Topfpalme im Winterquartier
+= Potted palm in winter quarters
+Eimer mit Setzlingen
+= Bucket of seedlings
+Beet unter Tannenzweigen
+= Bed under fir branches
+Minze unter Packstroh
+= Mint under packing straw
+Thymian unter Packstroh
+= Thyme under packing straw
+Koriander unter Packstroh
+= Coriander under packing straw
+Teichgrube
+= Pond pit
+Löschwasserteich
+= Fire pond
+auf der verschneiten Festwiese
+= on the snowy party lawn
+an Halms Korbsessel
+= by Halm’s wicker chair
+an der Kochplatte
+= at the hotplate
+am Löschwasserteich
+= by the fire pond
+an der Teichgrube
+= by the pond pit
+an der Bank vor dem Imbiss
+= by the bench in front of the snack table
+hinter dem Imbiss
+= behind the snack table
+bei Kasimir
+= next to Kasimir
+am leeren Zwergenregal
+= by the empty gnome shelf
+Laternen und Lichterketten in der ganzen Anlage
+= Lanterns and fairy lights all over the gardens
+Vorsitzende, vorläufig
+= The chair, for the time being
+Der Koch mit dem Imbiss
+= The cook with the snack stand
+Der Platzwart
+= The groundsman
+Briefträger im Ruhestand
+= Retired postman
+Kleingartenanlage Abendfrieden im Winter
+= Evenrest Gardens in winter
+Vereinsheim
+= Clubhouse
+Pokalschrank
+= Trophy cabinet
+Schreibtisch am Fenster
+= Desk by the window
+Waschhaus
+= Washhouse
+Zwei Waschbecken
+= Two washbasins
+Kernseife an einer Schnur
+= Soap on a string
+Geräteschuppen
+= Tool shed
+Kiste mit der Aufschrift „Belege“
+= Crate marked “Receipts”
+Gestapelte Stühle
+= Stacked chairs
+Torplatz
+= Gate square
+Eisernes Vereinstor
+= The society's iron gate
+Hauptweg
+= Main path
+Schaukasten
+= Display case
+Rosengarten
+= Rose garden
+Ein alter Birnbaum
+= An old pear tree
+Festwiese
+= Party lawn
+Gewächshaus
+= Greenhouse
+Pflanztisch
+= Potting table
+Halms Korbsessel
+= Halm's wicker armchair
+Nebenweg
+= Side path
+Niedrige Gartentore
+= Low garden gates
+Walters Klappstuhl
+= Walter's folding chair
+Heckengarten
+= Hedge garden
+Ein alter gelber Briefkasten
+= An old yellow letter box
+Gartentisch
+= Garden table
+Kräutergarten
+= Herb garden
+Lehmofen
+= Clay oven
+Regal mit Einmachgläsern
+= Shelf of preserving jars
+Liegewiese
+= Sunbathing lawn
+Laube
+= Cabin
+Schmales Bett
+= Narrow bed
+Kleiderschrank
+= Wardrobe
+Teichgarten
+= Pond garden
+Tür zum Vereinsheim
+= Door to the clubhouse
+Tür zum Waschhaus
+= Door to the washhouse
+Tür zum Geräteschuppen
+= Door to the tool shed
+Zugang zum Torplatz
+= Way to the gate square
+Rosentor
+= Rose gate
+Lücke zur Festwiese
+= Gap to the party lawn
+Tor zur Festwiese
+= Gate to the party lawn
+Vordere Glastür
+= Front glass door
+Hintere Glastür
+= Back glass door
+Hinteres Tor der Festwiese
+= Back gate of the party lawn
+Walters Gartentor
+= Walter's garden gate
+Hannes’ Gartentor
+= Hannes's garden gate
+Juttas Gartentor
+= Jutta's garden gate
+Laubentür
+= Cabin door
+Tor zum Teichgarten
+= Gate to the pond garden
+Seitentür der Laube
+= Side door of the cabin
+Regal mit Protokollen
+= Shelf of minutes
+Ausgabe mit Tassen
+= Serving counter with cups
+Kaffeemaschine
+= Coffee machine
+Uhr, die vorgeht
+= Clock that is fast
+Lampe im Vereinsheim
+= Lamp in the clubhouse
+Zähltisch
+= Counting table
+Sofa
+= Sofa
+Waschbecken
+= Washbasin
+Holzbank
+= Wooden bench
+Regal mit Blumentöpfen
+= Shelf of flowerpots
+Schrank mit Werkzeug
+= Cupboard of tools
+Lampe im Geräteschuppen
+= Lamp in the tool shed
+Rasenmäher unter einer Decke
+= Lawnmower under a blanket
+Vereinstor
+= The society's gate
+Bank am Hauptweg
+= Bench on the main path
+Laterne im Rosengarten
+= Lantern in the rose garden
+Birnbaum
+= Pear tree
+Rosenbank
+= Rose bench
+Lampe im Gewächshaus
+= Lamp in the greenhouse
+Ständer mit Geräten
+= Rack of tools
+Busch
+= Bush
+Walters Hecke
+= Walter's hedge
+Alter gelber Briefkasten
+= Old yellow letter box
+Kochplatte
+= Hotplate
+Korbstuhl
+= Wicker chair
+Laterne im Kräutergarten
+= Lantern in the herb garden
+Lampe mit Muscheln
+= Lamp with seashells
+Rüdigers Kleiderschrank
+= Rüdiger's wardrobe
+Lampe in der Laube
+= Lamp in the cabin
+Bienenkasten
+= Beehive
+am Pokalschrank
+= by the trophy cabinet
+am Zähltisch
+= at the counting table
+am Schreibtisch am Fenster
+= at the desk by the window
+im Waschhaus
+= in the washhouse
+in der Mitte des Geräteschuppens
+= in the middle of the tool shed
+an der Kiste mit den Belegen
+= by the crate of receipts
+am Vereinstor
+= by the society's gate
+am Schaukasten
+= by the display case
+an der Bank am Hauptweg
+= by the bench on the main path
+vor dem Gewächshaus
+= in front of the greenhouse
+an der Rosenbank
+= by the rose bench
+unter dem Birnbaum
+= under the pear tree
+am Pflanztisch
+= at the potting table
+am Ständer mit den Geräten
+= by the rack of tools
+an Walters Klappstuhl
+= by Walter's folding chair
+im Heckengarten
+= in the hedge garden
+am alten gelben Briefkasten
+= by the old yellow letter box
+am Regal mit den Einmachgläsern
+= by the shelf of preserving jars
+am Lehmofen
+= by the clay oven
+am Korbstuhl
+= by the wicker chair
+am Liegestuhl
+= by the deckchair
+an Rüdigers Kleiderschrank
+= by Rüdiger's wardrobe
+an den Bienenkästen
+= by the beehives
+Der Kommissar / Die Kommissarin
+= The Inspector
+Hannes
+= Hannes
+Hannes Löffler
+= Hannes Löffler
+Rüdiger
+= Rüdiger
+Rüdiger Hecht
+= Rüdiger Hecht
+Gisela
+= Gisela
+Gisela Dorn
+= Gisela Dorn
+Die Rosenkönigin
+= The queen of roses
+Hilde
+= Hilde
+Hildegard Morgenstern
+= Hildegard Morgenstern
+Das älteste Mitglied
+= The oldest member
+Tarek
+= Tarek
+Tarek Haddad
+= Tarek Haddad
+Der Imker
+= The beekeeper

@@ -117,6 +117,7 @@ flutter:
     - content/ermittlung/gewoelbe/
     - content/ermittlung/orte/detektei/
     - content/ermittlung/orte/gefaengnis/
+    - content/ermittlung/orte/garten_winter/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/abendfrieden/
     - content/ermittlung/schlosskeller/
