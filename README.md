@@ -82,6 +82,8 @@ Jeder Abend: Rollen lesen, **3 Runden** (Gespräche, drei Ermittlungsentscheidun
 Karte, Würfel mit angezeigten Chancen, Funde, geheime Gruppenwahl, Resümee), Anklage, Finale, Auflösung.
 Das Ende ist **Meister, Teilerfolg, Justizirrtum oder Eskalation**. Dazu gibt es Karten und Erfahrung.
 Optional kannst du **erkunden** (Abstecher): Das kostet Nachtminuten und kann Karten bringen.
+Wer gern knobelt, wählt beim Einrichten **Wir kombinieren selbst**: Dann nennt das Resümee keine Verdächtigen, und der
+Tisch füllt den **Ermittlungsbogen** von Hand aus.
 
 **Neu im Schlosskeller** (beides im Assistenten an, je Abend abschaltbar):
 

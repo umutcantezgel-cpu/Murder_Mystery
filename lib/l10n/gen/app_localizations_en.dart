@@ -2011,6 +2011,68 @@ class LEn extends L {
   }
 
   @override
+  String get kombinieren_titel => 'Who draws the conclusions?';
+
+  @override
+  String get kombinieren_hilfe => 'The summary helps';
+
+  @override
+  String get kombinieren_hilfe_hinweis =>
+      'After each round the summary says who is still under suspicion.';
+
+  @override
+  String kombinieren_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'I\'ll work it out myself',
+      'other': 'We\'ll work it out ourselves',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String kombinieren_selbst_hinweis(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'For people who like a puzzle. The summary names no suspects, and you fill in the investigation sheet yourself.',
+      'other': 'For people who like a puzzle. The summary names no suspects, and you fill in the investigation sheet yourselves.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String resuemee_selbst(String solo) {
+    String _temp0 = intl.Intl.selectLogic(solo, {
+      'ja': 'This time nobody tells you who is still under suspicion. Check your notebook and fill in the investigation sheet.',
+      'other': 'This time nobody tells you who is still under suspicion. Check the notebook and fill in the investigation sheet together.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String bogen_hinweis(String solo) {
+    return 'The crosses come from what you have found. Tap a name to strike it out.';
+  }
+
+  @override
+  String bogen_hinweis_selbst(String solo) {
+    return 'If a find fits a person, tick the box here. Tap a name to strike it out.';
+  }
+
+  @override
+  String bogen_feld(String name, String art) {
+    return '$name, $art';
+  }
+
+  @override
+  String bogen_streichen(String name) {
+    return 'Strike out $name';
+  }
+
+  @override
+  String bogen_gestrichen(String name) {
+    return '$name, struck out';
+  }
+
+  @override
   String get druckspiel_hinweis =>
       'How it works:\n1. Set the number of people and the detective.\n2. Tap “Everything in one file”.\n3. Print single-sided without reading along.\nThe host booklet guides you through the evening.';
 

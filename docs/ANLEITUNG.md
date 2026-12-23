@@ -434,7 +434,8 @@ Jede Runde hat fünf Schritte. Mit „Dein Moment“ läuft sie etwas anders (n�
 2. **Ermittlung auf der Karte.** Der Detektiv trifft pro Runde **drei Entscheidungen**, insgesamt neun.
 3. **Gruppenwahl.** Jede Rolle wählt geheim. Der Detektiv wählt nicht mit.
 4. **Bonus-Hinweis.** Die Runde flüstert dem Detektiv etwas zu. Ob der Hinweis stimmt, sagt niemand.
-5. **Zwischenresümee.** Es zeigt das Gruppenergebnis, den Stand der Verdächtigen und die Lage.
+5. **Zwischenresümee.** Es zeigt das Gruppenergebnis, den Stand der Verdächtigen und die Lage. Wer selbst kombiniert
+   (siehe **Der Ermittlungsbogen**), bekommt nur das Gruppenergebnis.
 
 ### Eine Entscheidung treffen
 
@@ -457,6 +458,22 @@ Jede Runde hat fünf Schritte. Mit „Dein Moment“ läuft sie etwas anders (n�
 
 Der Würfel steuert nur, *wie schnell* du an einen Fund kommst und wie viel Nachtzeit das kostet. Er ändert nie
 einen Fakt, nie die Punkte und nie, ob der Fall lösbar ist.
+
+### Der Ermittlungsbogen
+
+Der **Ermittlungsbogen** liegt im Notizbuch, im Zwischenresümee und bei der Anklage bereit, wie sein Vorbild auf
+Papier: oben die vier Verdächtigen, darunter je Art von Fund eine Zeile und die Regel, wer ausscheidet. Ein Tipp auf einen
+Namen streicht die Person durch, ein zweiter nimmt sie wieder auf. Der Bogen sagt nie, ob ihr richtig liegt, und zählt
+nicht für die Wertung.
+
+Beim Einrichten wählt ihr unter **Wer zieht die Schlüsse?**:
+
+- **Das Resümee hilft** (Vorgabe): Nach jeder Runde steht im Resümee, wer noch verdächtig ist. Die Kreuze auf dem
+  Bogen setzt die App aus euren Funden.
+- **Wir kombinieren selbst:** Das Resümee nennt niemanden, und der Bogen beginnt leer. Ihr kreuzt selbst an, was zu wem
+  passt. Das ist die schwerere Spielweise für alle, die gern knobeln.
+
+Im Online-Abend liegt der Bogen auf dem Gerät, das ermittelt. Beim Spiel auf Papier ist er immer dabei.
 
 ### Erkunden (Abstecher)
 
@@ -569,7 +586,7 @@ Randnotiz, die noch fehlt, etwa nach einem Umweg.
 ### Anklage, Finale, Auflösung
 
 - **Anklage.** Der Detektiv klagt eine der vier Verdächtigen an. Das ist endgültig. Vorher könnt ihr noch einmal im
-  **Notizbuch** nachschlagen.
+  **Notizbuch** und auf dem **Ermittlungsbogen** nachschlagen.
 - **Finale.** Eine Rückblende spielt die Nacht nach. Danach liest der Erzähler den Schluss. Mit „Dein Moment“
   liest er vorher einen Satz zum Tischbonus, wenn es einen gibt (Abschnitt 7).
 - **Auflösung.** Zu jeder Rolle steht, was sie wirklich getan hat. Mit „Dein Moment“ kommt mehr dazu

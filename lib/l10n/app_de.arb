@@ -1228,6 +1228,84 @@
       }
     }
   },
+  "kombinieren_titel": "Wer zieht die Schlüsse?",
+  "kombinieren_hilfe": "Das Resümee hilft",
+  "kombinieren_hilfe_hinweis": "Nach jeder Runde steht im Resümee, wer noch verdächtig ist.",
+  "kombinieren_selbst": "{solo, select, ja{Ich kombiniere selbst} other{Wir kombinieren selbst}}",
+  "@kombinieren_selbst": {
+    "description": "Einrichtung: zweite Wahl unter „Wer zieht die Schlüsse?“",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "kombinieren_selbst_hinweis": "{solo, select, ja{Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllst du selbst aus.} other{Für Leute, die gern knobeln. Das Resümee nennt keine Verdächtigen, und den Ermittlungsbogen füllt ihr selbst aus.}}",
+  "@kombinieren_selbst_hinweis": {
+    "description": "Unter der Wahl, wenn „kombinieren selbst“ angekreuzt ist",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "resuemee_selbst": "{solo, select, ja{Wer noch verdächtig ist, sagt dir diesmal niemand. Lies im Notizbuch nach und füll den Ermittlungsbogen aus.} other{Wer noch verdächtig ist, sagt euch diesmal niemand. Lest im Notizbuch nach und füllt den Ermittlungsbogen aus.}}",
+  "@resuemee_selbst": {
+    "description": "Resümee, wenn der Tisch selbst kombiniert, an der Stelle der Restverdächtigen",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_hinweis": "{solo, select, ja{Die Kreuze kommen aus deinen Funden. Tippe auf einen Namen, um ihn durchzustreichen.} other{Die Kreuze kommen aus euren Funden. Tippt auf einen Namen, um ihn durchzustreichen.}}",
+  "@bogen_hinweis": {
+    "description": "Ermittlungsbogen, Kreuze setzt die App",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_hinweis_selbst": "{solo, select, ja{Passt ein Fund zu einer Person, kreuzt du hier das Kästchen an. Tippe auf einen Namen, um ihn durchzustreichen.} other{Passt ein Fund zu einer Person, kreuzt ihr hier das Kästchen an. Tippt auf einen Namen, um ihn durchzustreichen.}}",
+  "@bogen_hinweis_selbst": {
+    "description": "Ermittlungsbogen, Kreuze setzt der Tisch",
+    "placeholders": {
+      "solo": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_feld": "{name}, {art}",
+  "@bogen_feld": {
+    "description": "Bildschirmleser: ein Kästchen des Bogens, etwa „Idris, Alibi“",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "art": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_streichen": "{name} durchstreichen",
+  "@bogen_streichen": {
+    "description": "Bildschirmleser: Kopf einer Spalte",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bogen_gestrichen": "{name}, durchgestrichen",
+  "@bogen_gestrichen": {
+    "description": "Bildschirmleser: Kopf einer durchgestrichenen Spalte",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "druckspiel_hinweis": "So geht’s:\n1. Personen und Ermittler einstellen.\n2. „Alles in einer Datei“ antippen.\n3. Einseitig ausdrucken, ohne mitzulesen.\nDas Spielleitungsheft führt durch den Abend.",
   "@druckspiel_hinweis": {
     "description": "Anleitung auf dem Deckel der Druckmappe einer Akte mit freiem Fall. „Alles in einer Datei“ ist der Knopf darunter."

@@ -5,6 +5,7 @@ import '../../stil/stil.dart';
 import '../sitzung.dart';
 import 'befragung.dart';
 import 'einfluss_teile.dart';
+import 'ermittlungsbogen.dart';
 import 'moment.dart' show EinflussDarstellung, MomentKopf, momentTexte;
 import 'solo_gespraeche.dart';
 
@@ -75,7 +76,10 @@ Future<void> zeigeNotizbuch(BuildContext context, PartySitzung s) => showDialog<
             ],
           ],
         ),
-        aktionen: [MKnopf(text: s.ui('ui.allgemein.zurueck'), art: MKnopfArt.zweit, onPressed: () => Navigator.of(c).pop())],
+        aktionen: [
+          ErmittlungsbogenKnopf(sitzung: s),
+          MKnopf(text: s.ui('ui.allgemein.zurueck'), art: MKnopfArt.zweit, onPressed: () => Navigator.of(c).pop()),
+        ],
       ),
     );
 

@@ -10,6 +10,7 @@ import '../../karten/widgets/karten_ansicht.dart' show KartenTexte;
 import '../../meta/meta_store.dart';
 import '../../party/bildschirme/befragung.dart' show BefragungsKarte, BefragungsListe;
 import '../../party/bildschirme/detektiv_karte.dart' show DetektivKarteEintrag;
+import '../../party/bildschirme/ermittlungsbogen.dart' show ErmittlungsbogenKnopf;
 import '../../party/ersthinweis.dart' show Ersthinweis;
 import '../../party/klasse_wirkung.dart';
 import '../../party/stand/befragung_stand.dart' show BefragungKarte;
@@ -532,10 +533,39 @@ class _GastAnklageState extends State<GastAnklage> {
   }
 }
 
+/// Zwischenresümee am Handy des Detektivs: Zeit für den Ermittlungsbogen. Zieht der Tisch die
+/// Schlüsse selbst, steht dabei, dass diesmal niemand die Verdächtigen nennt.
+class GastResuemeeBogen extends StatelessWidget {
+  const GastResuemeeBogen({super.key, required this.kontext});
+
+  final GastKontext kontext;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = GastLeseSitzung.fuer(kontext);
+    if (s == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (s.kombinieren) ...[
+            Text(kontext.l.resuemee_selbst('nein'), style: MSchrift.von(context).text),
+            const SizedBox(height: MMass.s12),
+          ],
+          ErmittlungsbogenKnopf(sitzung: s, art: MKnopfArt.zweit),
+        ],
+      ),
+    );
+  }
+}
+
 /// Das Notizbuch des Gast-Detektivs: die Antworten der App aus seinen
 /// Befragungen (wie das Notizbuch am Tisch, A-051), Funde der Runden
 /// (öffentlich) und was der Erzähler über ungespielte Gäste sprach (privat,
 /// E-044). Eine Befragung, die oben noch als Karte steht, kommt nicht doppelt.
+/// Darunter liegt der Ermittlungsbogen.
 class _Notizbuch extends StatelessWidget {
   const _Notizbuch({required this.kontext});
 
@@ -545,7 +575,18 @@ class _Notizbuch extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = GastLeseSitzung.fuer(kontext);
     // Das Notizbuch aus der Ablage (nach dem Neuladen) kommt nach dem ersten Bild.
-    return s == null ? _inhalt(null) : ListenableBuilder(listenable: s, builder: (_, _) => _inhalt(s));
+    if (s == null) return _inhalt(null);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListenableBuilder(listenable: s, builder: (_, _) => _inhalt(s)),
+        Padding(
+          padding: const EdgeInsets.only(bottom: MMass.s16),
+          child: Align(alignment: Alignment.centerLeft, child: ErmittlungsbogenKnopf(sitzung: s, art: MKnopfArt.zweit)),
+        ),
+      ],
+    );
   }
 
   Widget _inhalt(GastLeseSitzung? s) {

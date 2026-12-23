@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend1_bausteine.dart';
 import '../../stil/stil.dart';
 import '../ersthinweis.dart';
@@ -8,6 +9,7 @@ import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
 import 'einfluss_teile.dart' show EinflussResuemee;
+import 'ermittlungsbogen.dart';
 import 'erzaehlerpult.dart' show ErzaehlerpultZudecken;
 
 /// Bonus-Hinweis (Phase bonus) und Zwischenresümee (Phase resuemee), Master 7.6
@@ -73,7 +75,8 @@ class ResuemeeBildschirm extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ErstHinweis(Ersthinweis.resuemee, solo: sitzung.solo, rand: const EdgeInsets.fromLTRB(6, 8, 6, 20)),
+            // Der Zettel erklärt die Liste der Verdächtigen; wer selbst kombiniert, bekommt keine.
+            if (!sitzung.kombinieren) ErstHinweis(Ersthinweis.resuemee, solo: sitzung.solo, rand: const EdgeInsets.fromLTRB(6, 8, 6, 20)),
             // „Gelesen, zudecken“ gehört unter den Bericht, nicht über ihn.
             ErzaehlerFeld(sitzung: sitzung, kennungen: kennungen, verborgen: kennungen.toSet(), zudecken: false),
             // Der Bericht ist Erzähltext: Ihn sieht nur, wer vorliest (Vorleser-Sitz, M3).
@@ -89,6 +92,13 @@ class ResuemeeBildschirm extends StatelessWidget {
                   MBlattKopf(zeile: sitzung.rundenName),
                   for (final k in wieder) Padding(padding: const EdgeInsets.only(bottom: 20), child: Text(sitzung.text(k), style: MPapierSchrift.erzaehler)),
                   for (var i = 0; i < faecher.length; i++) _fach(i, faecher[i].$1, faecher[i].$2),
+                  if (sitzung.kombinieren)
+                    _selbst()
+                  else if (sitzung.detektivAmGeraet)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Align(alignment: Alignment.centerLeft, child: ErmittlungsbogenKnopf(sitzung: sitzung)),
+                    ),
                 ],
               ),
             ),
@@ -140,6 +150,24 @@ class ResuemeeBildschirm extends StatelessWidget {
                     return Text(text, style: stil.copyWith(fontSize: ganzeWorteGroesse(context, text, stil, box.maxWidth, minimum: 15)));
                   },
                 ),
+          ],
+        ),
+      );
+
+  /// Wer selbst kombiniert, findet hier statt der Restverdächtigen den Weg zum Bogen.
+  Widget _selbst() => Padding(
+        padding: const EdgeInsets.only(bottom: 20),
+        child: Column(
+          key: const ValueKey('resuemee-selbst'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MStempelZeile(sitzung.ui('ui.resuemee.fach_rest'), winkel: 0.018, aufschlagen: true),
+            const SizedBox(height: 12),
+            Text(oberflaeche.resuemee_selbst(sitzung.solo ? 'ja' : 'nein'), style: MPapierSchrift.erzaehler),
+            if (sitzung.detektivAmGeraet) ...[
+              const SizedBox(height: 12),
+              ErmittlungsbogenKnopf(sitzung: sitzung, art: MKnopfArt.zweit),
+            ],
           ],
         ),
       );

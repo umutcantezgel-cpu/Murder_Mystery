@@ -1573,5 +1573,16 @@
   "druckspiel_fall_neu": "Draw a new case",
   "abend_druck_papier_hinweis": "You play this evening entirely on paper; the app doesn't accompany it. Set the number of people and the detective in the print folder, where the PDFs are made.",
   "ermittler_er": "{titel} (he)",
-  "ermittler_sie": "{titel} (she)"
+  "ermittler_sie": "{titel} (she)",
+  "kombinieren_titel": "Who draws the conclusions?",
+  "kombinieren_hilfe": "The summary helps",
+  "kombinieren_hilfe_hinweis": "After each round the summary says who is still under suspicion.",
+  "kombinieren_selbst": "{solo, select, ja{I'll work it out myself} other{We'll work it out ourselves}}",
+  "kombinieren_selbst_hinweis": "{solo, select, ja{For people who like a puzzle. The summary names no suspects, and you fill in the investigation sheet yourself.} other{For people who like a puzzle. The summary names no suspects, and you fill in the investigation sheet yourselves.}}",
+  "resuemee_selbst": "{solo, select, ja{This time nobody tells you who is still under suspicion. Check your notebook and fill in the investigation sheet.} other{This time nobody tells you who is still under suspicion. Check the notebook and fill in the investigation sheet together.}}",
+  "bogen_hinweis": "The crosses come from what you have found. Tap a name to strike it out.",
+  "bogen_hinweis_selbst": "If a find fits a person, tick the box here. Tap a name to strike it out.",
+  "bogen_feld": "{name}, {art}",
+  "bogen_streichen": "Strike out {name}",
+  "bogen_gestrichen": "{name}, struck out"
 }

@@ -277,6 +277,14 @@ class EinrichtungsWerte extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Zieht der Tisch die Schlüsse selbst? Sonst nennt das Resümee, wer noch verdächtig ist.
+  bool kombinieren = false;
+
+  void setzeKombinieren(bool wert) {
+    kombinieren = wert;
+    notifyListeners();
+  }
+
   /// Richtet den Abend ein und setzt danach Erzählerstimme und Erzähltiefe.
   /// [druckErzwingen] stellt eine Druckfassung ein. Früher nutzte das die
   /// Druckmappe; seit dem Kammerspiel (B1) hat der Schalter keinen Aufrufer mehr.
@@ -304,6 +312,7 @@ class EinrichtungsWerte extends ChangeNotifier {
       fassung: langfassung && !druck && !druckErzwingen ? fassung : Abendfassung.kurz,
       einstimmung: einstimmungAn,
       einfluss: einflussAn && !druckErzwingen,
+      kombinieren: kombinieren,
     );
     s.stimmeAn = stimme;
     s.erzaehltiefe = erzaehltiefe;
@@ -433,6 +442,8 @@ class EinrichtungsAbschnitte extends StatelessWidget {
                   if (werte.hatEinstimmung) EinstimmungAbschnitt(werte: werte),
                   // „Dein Moment“ (Finale §3): nur Akten mit Regeln, nie im Druckspiel.
                   if (werte.einflussMoeglich && !werte.druck) MomentAbschnitt(werte: werte),
+                  // Selbst kombinieren statt der Liste im Resümee; auf Papier führt der Bogen ohnehin der Detektiv.
+                  if (!werte.druck) KombinierAbschnitt(werte: werte),
                   if (!werte.solo) DauerAbschnitt(werte: werte),
                   // Online richtet der Raum den Abend ein; dort gilt die Vorgabe.
                   if (werte.hatGespraeche && !online) ErzaehltiefeAbschnitt(werte: werte),
@@ -947,6 +958,30 @@ class EinstimmungAbschnitt extends _Abschnitt {
             style: MPapierSchrift.leise,
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Wer zieht die Schlüsse: das Resümee nach jeder Runde oder der Tisch mit dem
+/// Ermittlungsbogen ([PartySitzung.kombinieren]).
+class KombinierAbschnitt extends _Abschnitt {
+  const KombinierAbschnitt({super.key, required super.werte});
+
+  @override
+  Widget baue(BuildContext context) {
+    final l = _texte(context);
+    final wer = werte.solo ? 'ja' : 'nein';
+    return EinrichtungsTafel(
+      ueberschrift: l.kombinieren_titel,
+      kinder: [
+        MAnkreuzWahl<bool>(
+          optionen: [(false, l.kombinieren_hilfe), (true, l.kombinieren_selbst(wer))],
+          gewaehlt: werte.kombinieren,
+          onWahl: werte.setzeKombinieren,
+        ),
+        const SizedBox(height: MMass.s4),
+        Text(werte.kombinieren ? l.kombinieren_selbst_hinweis(wer) : l.kombinieren_hilfe_hinweis, key: const ValueKey('kombinieren-hinweis'), style: MPapierSchrift.leise),
       ],
     );
   }
