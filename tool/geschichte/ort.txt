@@ -1,0 +1,134 @@
+// Namen der Räume, Möbel und Plätze in der Detektei (content/ermittlung/orte/detektei/raeume.json).
+@ort detektei
+Alte Seekiste
+= Old sea chest
+Altpapier
+= Waste paper
+Archiv
+= Archive
+Bank unter der Kastanie
+= Bench under the chestnut tree
+Bord mit siebzehn Tassen
+= Shelf with seventeen mugs
+Buchsbaum
+= Box hedge
+Büro
+= Office
+Büste von Vale
+= Bust of Vale
+Eingangstür der Detektei
+= Front door of the agency
+Empfang mit dem Telefon
+= Reception with the telephone
+Fahrstuhl, außer Betrieb
+= Lift, out of order
+Farn
+= Fern
+Grünes Sofa
+= Green sofa
+Heizkessel
+= Boiler
+Hinterhof
+= Back courtyard
+Hoflaterne
+= Courtyard lamp
+Hoftor
+= Courtyard gate
+Kachelofen
+= Tiled stove
+Kastanie
+= Chestnut tree
+Kellertreppe
+= Cellar stairs
+Kommode mit dem Radio
+= Chest of drawers with the radio
+Küchenstuhl
+= Kitchen chair
+Kühlschrank mit Zetteln
+= Fridge with notes
+Lampen im ganzen Haus
+= Lamps throughout the building
+Leselampe
+= Reading lamp
+Marlies’ Schreibtisch
+= Marlies’s desk
+Regal 1891
+= Shelf 1891
+Regal 1927
+= Shelf 1927
+Regal 1931
+= Shelf 1931
+Regal 1961
+= Shelf 1961
+Regal 1986
+= Shelf 1986
+Regal mit Nachschlagewerken
+= Shelf of reference books
+Teeküche
+= Kitchenette
+Tisch mit dem Tonbandgerät
+= Table with the tape recorder
+Treppenhaus
+= Stairwell
+Umzugskisten
+= Moving boxes
+Vales Schrank mit fünf Siegeln
+= Vale’s cabinet with five seals
+Vorzimmer
+= Waiting room
+Wartebank
+= Waiting bench
+am Bücherregal
+= by the bookshelf
+am Empfang
+= at reception
+am Fahrstuhl
+= by the lift
+am Fuß der Kellertreppe
+= at the foot of the cellar stairs
+am Heizkessel
+= by the boiler
+am Hoftor
+= at the courtyard gate
+am Kachelofen
+= by the tiled stove
+am Küchenfenster
+= at the kitchen window
+am Kühlschrank
+= by the fridge
+am Lesetisch
+= at the reading table
+am Radio
+= by the radio
+am Sofa
+= by the sofa
+am Tonbandgerät
+= by the tape recorder
+an Marlies’ Schreibtisch
+= at Marlies’s desk
+an deinem Schreibtisch
+= at your desk
+an den Umzugskisten
+= by the moving boxes
+an der Laterne
+= by the lamp
+an der Wartebank
+= by the waiting bench
+hinter dem Empfang
+= behind reception
+im Vorzimmer
+= in the waiting room
+mitten im Büro
+= in the middle of the office
+mitten im Hof
+= in the middle of the courtyard
+unter der Kastanie
+= under the chestnut tree
+vor Marlies’ Schreibtisch
+= in front of Marlies’s desk
+vor dem verschlossenen Schrank
+= in front of the locked cabinet
+vor der Büste
+= in front of the bust
+zwischen den Regalen
+= between the shelves
