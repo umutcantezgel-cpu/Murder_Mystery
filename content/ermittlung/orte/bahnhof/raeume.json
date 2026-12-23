@@ -1,0 +1,1302 @@
+{
+ "settingId": "bahnhof",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 36,
+  "hoehe": 22
+ },
+ "rooms": [
+  {
+   "id": "fundbuero",
+   "name": "Fundbüro",
+   "anzeigename": "Fundbüro",
+   "widthMeters": 8,
+   "rechteck": {
+    "x": 1,
+    "y": 1,
+    "b": 8,
+    "l": 6
+   },
+   "boden": "planks",
+   "features": [
+    "Regale mit Schirmen",
+    "das Fundbuch",
+    "ein Schaukelpferd"
+   ],
+   "beschreibung": "Vierzig Schirme, elf einzelne Handschuhe und ein Schaukelpferd. Alles hat einen Zettel, und auf jedem Zettel steht ein Datum."
+  },
+  {
+   "id": "kueche",
+   "name": "Bahnhofsküche",
+   "anzeigename": "Bahnhofsküche",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 10,
+    "y": 1,
+    "b": 9,
+    "l": 6
+   },
+   "boden": "tiles",
+   "features": [
+    "Herd",
+    "Durchreiche",
+    "langer Tisch"
+   ],
+   "beschreibung": "Früher gab es hier Erbsensuppe für ganze Züge. Heute steht noch ein Topf auf dem Herd, und der ist riesig."
+  },
+  {
+   "id": "seilkammer",
+   "name": "Seilkammer",
+   "anzeigename": "Seilkammer",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 24,
+    "y": 1,
+    "b": 11,
+    "l": 6
+   },
+   "boden": "stone",
+   "features": [
+    "ein mannshohes Rad",
+    "zwei Seile",
+    "eine Gondel aus Blech"
+   ],
+   "beschreibung": "Ein Rad, so hoch wie ein Mensch, zwei armdicke Seile und ein Loch in der Nordwand. Dahinter ist nichts als Schnee und Nacht."
+  },
+  {
+   "id": "dienst",
+   "name": "Dienstraum",
+   "anzeigename": "Dienstraum",
+   "widthMeters": 9,
+   "rechteck": {
+    "x": 1,
+    "y": 8,
+    "b": 9,
+    "l": 7
+   },
+   "boden": "linoleum",
+   "features": [
+    "Hebelbank",
+    "Streckentelefon",
+    "Bahnhofsuhr"
+   ],
+   "beschreibung": "Acht Hebel, ein Telefon und eine Uhr, nach der sich früher das ganze Tal gerichtet hat. An den Wänden stehen Umzugskisten."
+  },
+  {
+   "id": "wartesaal",
+   "name": "Wartesaal",
+   "anzeigename": "Wartesaal",
+   "widthMeters": 11,
+   "rechteck": {
+    "x": 11,
+    "y": 8,
+    "b": 11,
+    "l": 7
+   },
+   "boden": "planks",
+   "features": [
+    "Eisenofen",
+    "Wartebänke",
+    "Streckenplan an der Wand"
+   ],
+   "beschreibung": "Holzbänke, ein bollernder Ofen und ein Streckenplan, der oben sehr gerade aufhört. Es riecht nach nassen Mänteln und Orangen."
+  },
+  {
+   "id": "schuppen",
+   "name": "Güterschuppen",
+   "anzeigename": "Güterschuppen",
+   "widthMeters": 6,
+   "rechteck": {
+    "x": 23,
+    "y": 8,
+    "b": 6,
+    "l": 7
+   },
+   "boden": "concrete",
+   "features": [
+    "Waage",
+    "Stapel leerer Kisten",
+    "Rolltor"
+   ],
+   "beschreibung": "Eine Waage, groß genug für ein Klavier, und Kisten, in denen schon lange nichts mehr verreist ist."
+  },
+  {
+   "id": "rampe",
+   "name": "Laderampe zwei",
+   "anzeigename": "Laderampe zwei",
+   "widthMeters": 5,
+   "rechteck": {
+    "x": 30,
+    "y": 8,
+    "b": 5,
+    "l": 7
+   },
+   "boden": "snow",
+   "features": [
+    "Rollenbahn",
+    "Blechtor ohne Griff",
+    "Lampe"
+   ],
+   "beschreibung": "Eine Rampe, eine Lampe und eine schiefe Rollenbahn, die an einer Klappe in der Mauer endet. Das Blechtor daneben hat keinen Griff."
+  },
+  {
+   "id": "bahnsteig",
+   "name": "Bahnsteig",
+   "anzeigename": "Bahnsteig",
+   "widthMeters": 34,
+   "rechteck": {
+    "x": 1,
+    "y": 16,
+    "b": 34,
+    "l": 5
+   },
+   "boden": "snow",
+   "features": [
+    "Bank unter dem Vordach",
+    "Anschlagtafel",
+    "Lautsprecher"
+   ],
+   "beschreibung": "Frischer Schnee, vier Laternen und ein Lautsprecher, aus dem seit Jahren niemand mehr gesprochen hat."
+  }
+ ],
+ "tueren": [
+  {
+   "id": "fund_tuer",
+   "name": "Tür zum Fundbüro",
+   "von": "dienst",
+   "nach": "fundbuero",
+   "kacheln": [
+    [
+     4,
+     7
+    ]
+   ],
+   "art": "Tür mit Klappe",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "kuechen_tuer",
+   "name": "Schwingtür zur Küche",
+   "von": "wartesaal",
+   "nach": "kueche",
+   "kacheln": [
+    [
+     14,
+     7
+    ]
+   ],
+   "art": "Schwingtür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "dienst_tuer",
+   "name": "Tür zum Dienstraum",
+   "von": "wartesaal",
+   "nach": "dienst",
+   "kacheln": [
+    [
+     10,
+     11
+    ]
+   ],
+   "art": "Tür mit der Aufschrift Kein Zutritt",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "schuppen_tuer",
+   "name": "Schiebetür zum Schuppen",
+   "von": "wartesaal",
+   "nach": "schuppen",
+   "kacheln": [
+    [
+     22,
+     11
+    ]
+   ],
+   "art": "breite Schiebetür",
+   "zustand": "offen",
+   "quietscht": true
+  },
+  {
+   "id": "rampen_tuer",
+   "name": "Rolltor zur Laderampe",
+   "von": "schuppen",
+   "nach": "rampe",
+   "kacheln": [
+    [
+     29,
+     11
+    ]
+   ],
+   "art": "breites Rolltor",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "strom_tuer",
+   "name": "Tür mit der Aufschrift Strom",
+   "von": "schuppen",
+   "nach": "seilkammer",
+   "kacheln": [
+    [
+     26,
+     7
+    ]
+   ],
+   "art": "graue Tür mit Blitz",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "blechtor",
+   "name": "Blechtor ohne Griff",
+   "von": "rampe",
+   "nach": "seilkammer",
+   "kacheln": [
+    [
+     31,
+     7
+    ]
+   ],
+   "art": "graues Blechtor",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "dienst_bahnsteig",
+   "name": "Diensttür zum Bahnsteig",
+   "von": "dienst",
+   "nach": "bahnsteig",
+   "kacheln": [
+    [
+     5,
+     15
+    ]
+   ],
+   "art": "Tür mit Riegel",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "saal_tuer",
+   "name": "Flügeltür zum Bahnsteig",
+   "von": "wartesaal",
+   "nach": "bahnsteig",
+   "kacheln": [
+    [
+     16,
+     15
+    ]
+   ],
+   "art": "hohe Flügeltür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "rampen_gatter",
+   "name": "Gatter zum Bahnsteig",
+   "von": "rampe",
+   "nach": "bahnsteig",
+   "kacheln": [
+    [
+     32,
+     15
+    ]
+   ],
+   "art": "niedriges Gatter",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "schirmregal",
+   "name": "Regal mit vierzig Schirmen",
+   "typ": "bookshelf",
+   "x": 1,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "handschuhregal",
+   "name": "Regal mit einzelnen Handschuhen",
+   "typ": "bookshelf",
+   "x": 2,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "hutregal",
+   "name": "Regal mit vergessenen Hüten",
+   "typ": "bookshelf",
+   "x": 3,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "koffer_fund",
+   "name": "Schrankkoffer ohne Besitzer",
+   "typ": "luggage",
+   "x": 5,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "ueberseekoffer",
+   "name": "Überseekoffer mit Aufklebern",
+   "typ": "luggage",
+   "x": 6,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "fundtruhe",
+   "name": "Truhe mit Kleinkram",
+   "typ": "party_truhe",
+   "x": 8,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "fundtheke",
+   "name": "Theke mit dem Fundbuch",
+   "typ": "counter",
+   "x": 6,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "fundtheke_2",
+   "name": "Theke mit der Klingel",
+   "typ": "counter",
+   "x": 7,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "schaukelpferd",
+   "name": "Schaukelpferd unter einem Tuch",
+   "typ": "crate",
+   "x": 1,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "fundlampe",
+   "name": "Lampe mit grünem Schirm",
+   "typ": "lamp",
+   "x": 8,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "postsack",
+   "name": "Sack mit alter Post",
+   "typ": "crate",
+   "x": 1,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenherd",
+   "name": "Großer Kohleherd",
+   "typ": "stove",
+   "x": 10,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "spuele",
+   "name": "Spülstein",
+   "typ": "sink",
+   "x": 11,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "vorrat",
+   "name": "Regal mit Einmachgläsern",
+   "typ": "bookshelf",
+   "x": 13,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "eisschrank",
+   "name": "Alter Eisschrank",
+   "typ": "fridge",
+   "x": 15,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kuechentisch",
+   "name": "Langer Küchentisch",
+   "typ": "table",
+   "x": 13,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kuechentisch_2",
+   "name": "Langer Küchentisch",
+   "typ": "table",
+   "x": 14,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_1",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 12,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenstuhl_2",
+   "name": "Küchenstuhl",
+   "typ": "chair",
+   "x": 15,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "kasten",
+   "name": "Großer Instrumentenkasten",
+   "typ": "luggage",
+   "x": 18,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kohlen",
+   "name": "Eimer mit Kohlen",
+   "typ": "crate",
+   "x": 10,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "kuechenlampe",
+   "name": "Küchenlampe",
+   "typ": "lamp",
+   "x": 18,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "seilrad",
+   "name": "Seilrad",
+   "typ": "cabinet",
+   "x": 28,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "gondel",
+   "name": "Gondel aus Blech",
+   "typ": "crate",
+   "x": 29,
+   "y": 3,
+   "blockiert": true
+  },
+  {
+   "id": "steuerpult",
+   "name": "Schaltpult mit der Bremse",
+   "typ": "desk",
+   "x": 25,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "seilwerkbank",
+   "name": "Werkbank mit Ölkanne",
+   "typ": "table",
+   "x": 31,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "frachtregal",
+   "name": "Regal mit Frachtbüchern",
+   "typ": "bookshelf",
+   "x": 33,
+   "y": 1,
+   "blockiert": true
+  },
+  {
+   "id": "kabeltrommel",
+   "name": "Kabeltrommel mit Ersatzseil",
+   "typ": "crate",
+   "x": 24,
+   "y": 5,
+   "blockiert": true
+  },
+  {
+   "id": "enzos_sessel",
+   "name": "Sessel mit Flickendecke",
+   "typ": "armchair",
+   "x": 33,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "seillampe",
+   "name": "Lampe über dem Rad",
+   "typ": "lamp",
+   "x": 34,
+   "y": 2,
+   "blockiert": true
+  },
+  {
+   "id": "kiste_leer",
+   "name": "Leere Kisten mit Zettel",
+   "typ": "crate",
+   "x": 34,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "hebelbank",
+   "name": "Hebelbank mit acht Hebeln",
+   "typ": "counter",
+   "x": 2,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "hebelbank_2",
+   "name": "Hebelbank mit acht Hebeln",
+   "typ": "counter",
+   "x": 3,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "streckentelefon",
+   "name": "Tisch mit dem Telefon",
+   "typ": "desk",
+   "x": 6,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "ansage",
+   "name": "Pult mit dem Mikrofon",
+   "typ": "desk",
+   "x": 8,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "bahnhofsuhr",
+   "name": "Bahnhofsuhr",
+   "typ": "clock",
+   "x": 1,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "schreibtisch",
+   "name": "Schreibtisch der Fahrdienstleiterin",
+   "typ": "desk",
+   "x": 3,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "dienststuhl",
+   "name": "Dienststuhl",
+   "typ": "chair",
+   "x": 4,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "umzug_1",
+   "name": "Umzugskiste mit Fahrplänen",
+   "typ": "crate",
+   "x": 8,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "umzug_2",
+   "name": "Umzugskiste mit Tassen",
+   "typ": "crate",
+   "x": 7,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "umzug_3",
+   "name": "Umzugskiste mit Pokalen",
+   "typ": "crate",
+   "x": 9,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "spind",
+   "name": "Schrank mit Uniform",
+   "typ": "wardrobe",
+   "x": 1,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "dienstlampe",
+   "name": "Dienstlampe",
+   "typ": "lamp",
+   "x": 1,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "gummibaum",
+   "name": "Gummibaum mit Schaffnermütze",
+   "typ": "plant",
+   "x": 9,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "eisenofen",
+   "name": "Eisenofen",
+   "typ": "fireplace",
+   "x": 11,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "streckenplan",
+   "name": "Schaukasten mit dem Streckenplan",
+   "typ": "cabinet",
+   "x": 17,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "fahrkarten",
+   "name": "Schalter für Fahrkarten",
+   "typ": "counter",
+   "x": 19,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "fahrkarten_2",
+   "name": "Schalter für Fahrkarten",
+   "typ": "counter",
+   "x": 20,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "wartebank_1",
+   "name": "Wartebank am Ofen",
+   "typ": "sofa",
+   "x": 12,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "wartebank_2",
+   "name": "Lange Wartebank",
+   "typ": "sofa",
+   "x": 15,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "wartebank_3",
+   "name": "Lange Wartebank",
+   "typ": "sofa",
+   "x": 16,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "wartetisch",
+   "name": "Tisch mit Brettspiel",
+   "typ": "table",
+   "x": 19,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "wartestuhl_1",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 18,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "wartestuhl_2",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 20,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "automat",
+   "name": "Automat mit Schokolade",
+   "typ": "vending",
+   "x": 21,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "saallampe_1",
+   "name": "Lampe am Schalter",
+   "typ": "lamp",
+   "x": 21,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "saallampe_2",
+   "name": "Lampe am Ofen",
+   "typ": "lamp",
+   "x": 11,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "christbaum",
+   "name": "Tannenbaum mit Fahrkarten",
+   "typ": "tree",
+   "x": 13,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "waage",
+   "name": "Große Waage",
+   "typ": "table",
+   "x": 25,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "leerkiste_1",
+   "name": "Stapel leerer Kisten",
+   "typ": "crate",
+   "x": 23,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "leerkiste_2",
+   "name": "Leere Obstkiste",
+   "typ": "crate",
+   "x": 23,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "leerkiste_3",
+   "name": "Kiste mit Glocken",
+   "typ": "crate",
+   "x": 24,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "sackkarre",
+   "name": "Schubkarre für Koffer",
+   "typ": "crate",
+   "x": 27,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stroh",
+   "name": "Ballen Packstroh",
+   "typ": "crate",
+   "x": 28,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "frachtpult",
+   "name": "Stehpult mit den Frachtscheinen",
+   "typ": "desk",
+   "x": 27,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "schuppenlampe",
+   "name": "Schuppenlampe",
+   "typ": "lamp",
+   "x": 28,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "rollenbahn",
+   "name": "Rollenbahn",
+   "typ": "crate",
+   "x": 32,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "rollenbahn_2",
+   "name": "Rollenbahn",
+   "typ": "crate",
+   "x": 32,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "rampenlampe",
+   "name": "Lampe über der Rampe",
+   "typ": "party_laterne",
+   "x": 34,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "streusand",
+   "name": "Kiste mit Streusand",
+   "typ": "crate",
+   "x": 30,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "prellbock",
+   "name": "Prellbock",
+   "typ": "crate",
+   "x": 34,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_1",
+   "name": "Bahnsteiglaterne",
+   "typ": "party_laterne",
+   "x": 3,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_2",
+   "name": "Bahnsteiglaterne",
+   "typ": "party_laterne",
+   "x": 12,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_3",
+   "name": "Bahnsteiglaterne",
+   "typ": "party_laterne",
+   "x": 21,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "laterne_4",
+   "name": "Bahnsteiglaterne",
+   "typ": "party_laterne",
+   "x": 29,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "bahnsteigbank",
+   "name": "Bank unter dem Vordach",
+   "typ": "party_bank",
+   "x": 18,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "bahnsteigbank_2",
+   "name": "Bank unter dem Vordach",
+   "typ": "party_bank",
+   "x": 8,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "anschlag",
+   "name": "Schaukasten mit dem Fahrplan",
+   "typ": "cabinet",
+   "x": 13,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "gepaeckwagen",
+   "name": "Gepäckwagen",
+   "typ": "crate",
+   "x": 24,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "briefkasten",
+   "name": "Gelber Briefkasten",
+   "typ": "cabinet",
+   "x": 10,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "schneeschaufel",
+   "name": "Ständer mit Geräten für den Schnee",
+   "typ": "cabinet",
+   "x": 26,
+   "y": 16,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "am_fundbuch",
+   "raum": "fundbuero",
+   "x": 6.5,
+   "y": 5.5,
+   "name": "am Fundbuch"
+  },
+  {
+   "id": "hinter_der_fundtheke",
+   "raum": "fundbuero",
+   "x": 6.5,
+   "y": 3.5,
+   "name": "hinter der Theke"
+  },
+  {
+   "id": "an_den_schirmen",
+   "raum": "fundbuero",
+   "x": 2.5,
+   "y": 2.5,
+   "name": "an den Schirmen"
+  },
+  {
+   "id": "am_pferd",
+   "raum": "fundbuero",
+   "x": 2.5,
+   "y": 4.5,
+   "name": "am Schaukelpferd"
+  },
+  {
+   "id": "am_herd",
+   "raum": "kueche",
+   "x": 10.5,
+   "y": 2.5,
+   "name": "am Herd"
+  },
+  {
+   "id": "am_kuechentisch",
+   "raum": "kueche",
+   "x": 13.5,
+   "y": 5.5,
+   "name": "am langen Tisch"
+  },
+  {
+   "id": "am_kasten",
+   "raum": "kueche",
+   "x": 17.5,
+   "y": 2.5,
+   "name": "am Instrumentenkasten"
+  },
+  {
+   "id": "kuechenmitte",
+   "raum": "kueche",
+   "x": 16.5,
+   "y": 5.5,
+   "name": "in der Bahnhofsküche"
+  },
+  {
+   "id": "am_rad",
+   "raum": "seilkammer",
+   "x": 27.5,
+   "y": 3.5,
+   "name": "vor dem großen Rad"
+  },
+  {
+   "id": "am_steuerpult",
+   "raum": "seilkammer",
+   "x": 25.5,
+   "y": 2.5,
+   "name": "am Schaltpult"
+  },
+  {
+   "id": "an_der_gondel",
+   "raum": "seilkammer",
+   "x": 30.5,
+   "y": 3.5,
+   "name": "an der Gondel"
+  },
+  {
+   "id": "an_den_frachtbuechern",
+   "raum": "seilkammer",
+   "x": 32.5,
+   "y": 2.5,
+   "name": "an den Frachtbüchern"
+  },
+  {
+   "id": "kammermitte",
+   "raum": "seilkammer",
+   "x": 30.5,
+   "y": 5.5,
+   "name": "mitten in der Seilkammer"
+  },
+  {
+   "id": "am_kammertor",
+   "raum": "seilkammer",
+   "x": 31.5,
+   "y": 6.5,
+   "name": "hinter dem Blechtor"
+  },
+  {
+   "id": "an_der_hebelbank",
+   "raum": "dienst",
+   "x": 2.5,
+   "y": 9.5,
+   "name": "an der Hebelbank"
+  },
+  {
+   "id": "am_telefon",
+   "raum": "dienst",
+   "x": 6.5,
+   "y": 9.5,
+   "name": "am Telefon"
+  },
+  {
+   "id": "am_mikrofon",
+   "raum": "dienst",
+   "x": 8.5,
+   "y": 9.5,
+   "name": "am Mikrofon"
+  },
+  {
+   "id": "am_dienstpult",
+   "raum": "dienst",
+   "x": 3.5,
+   "y": 13.5,
+   "name": "am Schreibtisch"
+  },
+  {
+   "id": "dienstmitte",
+   "raum": "dienst",
+   "x": 6.5,
+   "y": 11.5,
+   "name": "mitten im Dienstraum"
+  },
+  {
+   "id": "am_ofen",
+   "raum": "wartesaal",
+   "x": 12.5,
+   "y": 9.5,
+   "name": "am Eisenofen"
+  },
+  {
+   "id": "am_streckenplan",
+   "raum": "wartesaal",
+   "x": 17.5,
+   "y": 9.5,
+   "name": "am Streckenplan"
+  },
+  {
+   "id": "am_schalter",
+   "raum": "wartesaal",
+   "x": 19.5,
+   "y": 9.5,
+   "name": "am Schalter"
+  },
+  {
+   "id": "auf_der_bank",
+   "raum": "wartesaal",
+   "x": 14.5,
+   "y": 12.5,
+   "name": "an der langen Bank"
+  },
+  {
+   "id": "saalmitte",
+   "raum": "wartesaal",
+   "x": 17.5,
+   "y": 13.5,
+   "name": "mitten im Wartesaal"
+  },
+  {
+   "id": "am_brettspiel",
+   "raum": "wartesaal",
+   "x": 19.5,
+   "y": 13.5,
+   "name": "am Brettspiel"
+  },
+  {
+   "id": "am_christbaum",
+   "raum": "wartesaal",
+   "x": 14.5,
+   "y": 13.5,
+   "name": "am Tannenbaum"
+  },
+  {
+   "id": "an_der_waage",
+   "raum": "schuppen",
+   "x": 25.5,
+   "y": 10.5,
+   "name": "an der Waage"
+  },
+  {
+   "id": "am_frachtpult",
+   "raum": "schuppen",
+   "x": 27.5,
+   "y": 9.5,
+   "name": "am Frachtpult"
+  },
+  {
+   "id": "am_rolltor",
+   "raum": "schuppen",
+   "x": 28.5,
+   "y": 11.5,
+   "name": "am Rolltor"
+  },
+  {
+   "id": "schuppenmitte",
+   "raum": "schuppen",
+   "x": 26.5,
+   "y": 12.5,
+   "name": "mitten im Güterschuppen"
+  },
+  {
+   "id": "an_der_rollenbahn",
+   "raum": "rampe",
+   "x": 32.5,
+   "y": 10.5,
+   "name": "an der Rollenbahn"
+  },
+  {
+   "id": "am_blechtor",
+   "raum": "rampe",
+   "x": 31.5,
+   "y": 8.5,
+   "name": "vor dem Blechtor"
+  },
+  {
+   "id": "rampenmitte",
+   "raum": "rampe",
+   "x": 31.5,
+   "y": 12.5,
+   "name": "auf der Laderampe zwei"
+  },
+  {
+   "id": "am_gleis",
+   "raum": "bahnsteig",
+   "x": 16.5,
+   "y": 19.5,
+   "name": "am Gleis"
+  },
+  {
+   "id": "unter_dem_vordach",
+   "raum": "bahnsteig",
+   "x": 16.5,
+   "y": 17.5,
+   "name": "unter dem Vordach"
+  },
+  {
+   "id": "am_fahrplan",
+   "raum": "bahnsteig",
+   "x": 13.5,
+   "y": 17.5,
+   "name": "am Fahrplan"
+  },
+  {
+   "id": "am_bahnsteigende",
+   "raum": "bahnsteig",
+   "x": 33.5,
+   "y": 18.5,
+   "name": "am Ende des Bahnsteigs"
+  },
+  {
+   "id": "am_bahnsteiganfang",
+   "raum": "bahnsteig",
+   "x": 2.5,
+   "y": 19.5,
+   "name": "am Anfang des Bahnsteigs"
+  }
+ ],
+ "lichtquellen": [
+  {
+   "id": "licht_bahnhof",
+   "art": "elektrisch",
+   "name": "Lampen im ganzen Bahnhof",
+   "raeume": [
+    "fundbuero",
+    "kueche",
+    "seilkammer",
+    "dienst",
+    "wartesaal",
+    "schuppen",
+    "rampe",
+    "bahnsteig"
+   ],
+   "an": [
+    [
+     "00:00",
+     "23:59:59"
+    ]
+   ]
+  }
+ ],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "Durch offene Türen hört man sich.",
+  "nachbarn": [
+   [
+    "dienst",
+    "fundbuero"
+   ],
+   [
+    "wartesaal",
+    "kueche"
+   ],
+   [
+    "wartesaal",
+    "dienst"
+   ],
+   [
+    "wartesaal",
+    "schuppen"
+   ],
+   [
+    "schuppen",
+    "rampe"
+   ],
+   [
+    "schuppen",
+    "seilkammer"
+   ],
+   [
+    "rampe",
+    "seilkammer"
+   ],
+   [
+    "dienst",
+    "bahnsteig"
+   ],
+   [
+    "wartesaal",
+    "bahnsteig"
+   ],
+   [
+    "rampe",
+    "bahnsteig"
+   ]
+  ],
+  "geschlossen": []
+ }
+}
