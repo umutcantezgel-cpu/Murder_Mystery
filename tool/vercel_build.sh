@@ -29,7 +29,7 @@ cat > "$ausgabe/config.json" <<'JSON'
       "continue": true
     },
     { "handle": "filesystem" },
-    { "src": "/[^.]*", "dest": "/index.html" }
+    { "src": "^/[^.]*$", "dest": "/index.html" }
   ]
 }
 JSON
