@@ -6,7 +6,7 @@ import 'package:mordakte_klang/mordakte_klang.dart' show liederMitWorten, musikN
 
 import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../l10n/lookup.dart';
-import '../meta/meta_store.dart' show AkteStand;
+import '../meta/meta_store.dart' show AkteStand, MetaStore;
 import '../stil/stil.dart';
 import 'klang.dart';
 import 'regie.dart';
@@ -25,7 +25,8 @@ class Platte {
   /// Ein Ende, das in irgendeiner Akte erreicht sein muss.
   final String? ende;
 
-  /// Kapitel der langen Geschichte, das zu Ende gespielt sein muss.
+  /// Kapitel der langen Geschichte, das zu Ende gespielt sein muss, oder etwas
+  /// anderes, das man geschafft hat; siehe [geschafft].
   final String? kapitel;
 
   /// Titel der B-Seite: die ruhige Fassung aus den Gesprächsrunden.
@@ -45,8 +46,10 @@ class Platte {
   String get zugabemusik => zugabestueck ?? '${musik}_spur';
 
   /// Handys haben die großen Stücke nicht dabei, dort fehlt die Platte ganz.
-  bool get dabei =>
-      kIsWeb || defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS || !musikNurGross.contains(musik) && !liederMitWorten.contains(musik);
+  bool get dabei => _aufDemGeraet(musik) && (_gross || !liederMitWorten.contains(musik));
+
+  static bool get _gross => kIsWeb || defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS;
+  static bool _aufDemGeraet(String stueck) => _gross || !musikNurGross.contains(stueck);
 
   /// Titel dessen, was von dieser Platte gerade läuft; sonst der der A-Seite.
   String titelZu(String auf) => (auf == rueckmusik ? rueckseite : auf == zugabemusik ? zugabe : null) ?? titel;
@@ -57,7 +60,7 @@ class Platte {
   /// dann die B-Seite und ihre Zugabe, dann wieder die Titelmusik (`null`).
   String? naechste(String auf) => switch (auf) {
         _ when auf == musik => rueckseite == null ? null : rueckmusik,
-        _ when auf == rueckmusik => zugabe == null ? null : zugabemusik,
+        _ when auf == rueckmusik => zugabe == null || !_aufDemGeraet(zugabemusik) ? null : zugabemusik,
         _ when auf == zugabemusik => null,
         _ => musik == 'detektei' ? null : musik,
       };
@@ -69,6 +72,16 @@ class Platte {
         _ => true,
       };
 }
+
+/// Ob [was] geschafft ist, was eine Platte aus der langen Geschichte verlangt: ein
+/// Kapitel, `altstadt` (jemandem einen Gefallen getan), `lichterfest` (gefeiert)
+/// oder `beschattung:<id>` (ein Auftrag erledigt).
+bool geschafft(MetaStore meta, String was) => switch (was) {
+      'altstadt' => (meta.altstadt?['erledigt'] as List?)?.isNotEmpty ?? false,
+      'lichterfest' => (meta.altstadt?['merker'] as List?)?.contains('lichterfest') ?? false,
+      _ when was.startsWith('beschattung:') => meta.beschattungErledigt(was.substring(12)),
+      _ => meta.ermittlungFertig(was) != null,
+    };
 
 /// Alle Platten in der Reihenfolge der Kiste. Titel wie in
 /// `packages/mordakte_klang/HERKUNFT.md`.
@@ -91,6 +104,10 @@ const platten = [
   Platte('paris', 'Dreißig Schritte Schnee', Color(0xFF9FB6CF), kapitel: 'nachtexpress_09'),
   Platte('frag_mich_nicht', 'Frag mich nicht', Color(0xFFE77C8E), kapitel: 'blue_palm_09'),
   Platte('bahnhof', 'Zwanzig Uhr vier', Color(0xFF7E9B6A), kapitel: 'geschichte_06'),
+  // Aus der Altstadt.
+  Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
+  Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),
+  Platte('lichterfest', 'Wer fängt an?', Color(0xFFF0B27A), kapitel: 'lichterfest'),
 ];
 
 /// Plattenkiste im Profil: die Musik der gespielten Akten zum Auflegen. Was noch

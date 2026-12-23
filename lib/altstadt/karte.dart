@@ -11,6 +11,8 @@ import '../game/scene/palette.dart' show parseHex;
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart';
 import '../klang/klang.dart';
+import '../klang/quellen.dart';
+import '../klang/stadtklang.dart';
 import '../l10n/sprache.dart';
 import 'leben.dart';
 import 'stadt.dart';
@@ -79,6 +81,7 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
     leben.addListener(_neuBesetzen);
     schleiche(gang);
     zeigeFall();
+    Klangquellen.instanz.lebendes = _laute;
     szenenSchritt(0);
   }
 
@@ -611,8 +614,22 @@ class StadtKarte extends Strassenszene implements SzenenKleines {
   @override
   Future<void> dispose() {
     leben.removeListener(_neuBesetzen);
+    // Beim Wechsel des Lichts steht die nächste Karte schon.
+    if (Klangquellen.instanz.lebendes == _laute) Klangquellen.instanz.lebendes = null;
     return super.dispose();
   }
+
+  // --- Was man hört ---------------------------------------------------------------------
+
+  /// Brunnen, Kanal und Stände, dazu Leute, denen man nachhören kann.
+  Iterable<(String, double, double)> _laute() => Stadtklang.laute(
+    [
+      for (final l in leute.values)
+        if (l.zuSehen) (id: l.id, x: l.x, y: l.y, geht: l.geht, tut: l.tut, moment: l.moment),
+    ],
+    x: detektivX,
+    lage: leben.lage,
+  );
 }
 
 class _Tier {

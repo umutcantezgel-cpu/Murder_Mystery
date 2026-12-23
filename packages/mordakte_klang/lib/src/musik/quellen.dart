@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleFegen, quelleGeige, quelleHaltestelle, quelleKanal, quelleKasper, quelleKinder, quelleMarktbrunnen, quelleMarktstand, quelleTeich, quelleWalzerschritte;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBleche, quelleBrummer, quelleFahrstuhl, quelleFegen, quelleGeige, quelleHaltestelle, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleRadiokind, quelleSchluesselbein, quelleTeich, quelleWalzerschritte;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
 import 'rubylied.dart';
-import 'szenen.dart' show bahnhofsuhr, gansImKasten, grammophonSeite, seilradSummt;
+import 'szenen.dart' show bahnhofsuhr, gansImKasten, grammophonSeite, hauskonzert, marliesSummt, seilradSummt, viertakt;
 
 /// Klänge mit einem Ort auf der Karte: Kamin, Standuhr, Fernseher … Nahtlose
 /// Schleifen in Mono, ohne Raum und ohne Hintergrund, denn Nähe und Richtung
@@ -59,6 +59,19 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_walzerschritte': quelleWalzerschritte,
   'quelle_kasper': quelleKasper,
   'quelle_kinder': quelleKinder,
+  // Das Haus an Heiligabend: fünf Wohnungen und ein Fahrstuhl, dann eine Tafel
+  'quelle_bleche': quelleBleche,
+  'quelle_viertakt': viertakt,
+  'quelle_schluesselbein': quelleSchluesselbein,
+  'quelle_radiokind': quelleRadiokind,
+  'quelle_brummer': quelleBrummer,
+  'quelle_summen': marliesSummt,
+  'quelle_kessel': quelleKessel,
+  'quelle_loeffel': quelleLoeffel,
+  'quelle_hauskonzert': hauskonzert,
+  'quelle_fahrstuhl': quelleFahrstuhl,
+  // Das Haus am Hang
+  'quelle_aquarium': quelleAquarium,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

@@ -7,6 +7,7 @@ import 'instrumente.dart';
 import 'pult.dart';
 import 'stuecke/altstadt.dart' show iljasGeige;
 
+part 'haus.dart';
 part 'orte.dart';
 part 'stadt.dart';
 
@@ -67,6 +68,9 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_altstadt_schnee': () => atmoAltstadt(schnee: true),
   'atmo_lichterfest': atmoLichterfest,
   'atmo_buchladen': atmoBuchladen,
+  // Heiligabend und das Haus am Hang
+  'atmo_haus': atmoHaus,
+  'atmo_hanghaus': atmoHanghaus,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

@@ -325,8 +325,9 @@ class AltstadtSeiteState extends State<AltstadtSeite> with WidgetsBindingObserve
         if (!didPop) _zurueck();
       },
       child: KapitelMusik(
-        akte: 'haelfte',
+        akte: 'altstadt',
         szene: auflage == Auflagenart.gespraech ? Kapitelszene.gespraech : Kapitelszene.erkunden,
+        kapitel: leben?.lage,
         tag: leben?.zeit == 'tag',
         child: Builder(builder: _seite),
       ),

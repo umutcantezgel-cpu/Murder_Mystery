@@ -125,6 +125,24 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_09/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_01/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_02/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_03/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_04/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_05/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_06/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/nachtexpress_09/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_02/
@@ -140,6 +158,26 @@ flutter:
     - path: assets/klang/stimme/nachtradio_07/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_funken/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_gleis_drei/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/post_siegel/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ravensmoor_01/
       platforms: [web, windows, linux, macos]

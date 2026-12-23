@@ -9,6 +9,7 @@ import 'pult.dart';
 import 'rubylied.dart';
 
 part 'szenen_bahnhof.dart';
+part 'szenen_haus.dart';
 part 'szenen_motel.dart';
 part 'szenen_reise.dart';
 part 'szenen_sendung.dart';
@@ -244,6 +245,22 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_kaffeemaschine': (_kaffeemaschine, -19),
   'szene_lasterpfuetze': (_lasterpfuetze, -21),
   'szene_viertassen': (_viertassen, -25),
+  'szene_ping': (_ping, -24),
+  'szene_fahrstuhl': (_fahrstuhlPing, -25),
+  'szene_klavierfaehrt': (_klavierfaehrt, -24),
+  'szene_fahrstuhlwacht': (_fahrstuhlwacht, -27),
+  'szene_viertakt': (_viertakt, -25),
+  'szene_dreihaende': (_dreihaende, -23),
+  'szene_allesingen': (_allesingen, -22),
+  'szene_heiligabendglocken': (_heiligabendglocken, -23),
+  'szene_loeffelradio': (_loeffelradio, -28),
+  'szene_klingelradio': (_klingelradio, -26),
+  'szene_milotreppe': (_milotreppe, -23),
+  'szene_briefschlitz': (_briefschlitz, -27),
+  'szene_schnabel': (_schnabel, -28),
+  'szene_bushalt': (_bushalt, -25),
+  'szene_vieleloeffel': (_vieleloeffel, -28),
+  'szene_skelett': (_skelett, -29),
 };
 
 int _n(double s) => (s * musikRate).round();

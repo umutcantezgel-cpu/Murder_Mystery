@@ -49,6 +49,8 @@ class Klangquellen {
     'telefonzelle': 'quelle_neon',
     'uebertragungswagen': 'quelle_brummen',
     'ofen': 'quelle_kamin',
+    'kachelofen': 'quelle_kamin',
+    'heizkessel': 'quelle_kessel',
     'kamera': null,
     'party_kamin': null,
     'ziehbrunnen': null,
@@ -56,7 +58,7 @@ class Klangquellen {
 
   /// Schleifen, die selbst Musik sind. Wer davorsteht, hört sie statt der
   /// Filmmusik, siehe [Klang.ortsklaenge].
-  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel', 'quelle_geige'};
+  static const musik = {'quelle_jukebox', 'quelle_grammophon', 'quelle_klavier', 'quelle_klaviertief', 'quelle_klavierdunkel', 'quelle_geige', 'quelle_viertakt', 'quelle_hauskonzert'};
 
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
@@ -66,6 +68,8 @@ class Klangquellen {
     // Das Museum am Markt: der Saal der vierzig Uhren, und beim Wächter läuft das Radio.
     'uhren': 'quelle_uhren',
     'wache': 'quelle_nachtradio',
+    // Im Haus am Hang gehört der Tagesraum nachts elf Fischen.
+    'tagesraum': 'quelle_aquarium',
   };
 
   /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
@@ -121,6 +125,9 @@ class Klangquellen {
     'konditorei': 'atmo_cafe',
     // Die freie Altstadt: Zwei Türen stehen offen.
     'buchladen': 'atmo_buchladen',
+    // Höfe gibt es viele. Dieser gehört zum Haus der Detektei (`<erster Raum>/<Raum>`).
+    'petersen/hof': 'atmo_altstadt_schnee',
+    'terrasse': 'atmo_schnee',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
@@ -131,7 +138,11 @@ class Klangquellen {
   /// Passage steht, hört hinten jemanden tippen und kann dem Geräusch nachgehen.
   /// Auf dem Bergbahnhof summt es durch die Wand, und in der Küche schnattert es.
   /// In der Altstadt findet man Ilja und den Kasper mit den Ohren.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0};
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0};
+
+  /// Was im Fahrstuhlschacht zusammenkommt, wenn es irgendwo im Haus klingt, und
+  /// auf welcher Seite man es hört. Alle Stockwerke auf einmal, siehe [_imSchacht].
+  static const imSchacht = {'quelle_bleche': -0.65, 'quelle_viertakt': 0.3, 'quelle_schluesselbein': -0.3, 'quelle_radiokind': 0.65};
 
   /// Was hinter einer Wand noch ankommt.
   static const hinterWand = 0.28;
@@ -168,7 +179,7 @@ class Klangquellen {
     if (raum != null) {
       _treu = raum.id == _raum ? _treu + 1 : 0;
       _raum = raum.id;
-      if (_treu == 2) Klang.instanz.raumAtmosphaere(raumklang[_raum]);
+      if (_treu == 2) Klang.instanz.raumAtmosphaere(raumklang['${karte.map.rooms.first.id}/$_raum'] ?? raumklang[_raum]);
     }
     Klang.instanz.ortsklaenge(anStelle(karte, [..._orte, ...?lebendes?.call()], x, y), draussen: raum?.outdoor ?? true);
   }
@@ -205,6 +216,20 @@ class Klangquellen {
       // Rechts auf dem Schirm liegt, was nach x wächst und nach y fällt.
       erg[name] = (laut: laut, lage: ((dx - dy) / 7).clamp(-0.7, 0.7));
     }
+    _horcheAmSchacht(erg, karte, orte, x, y);
     return erg;
+  }
+
+  /// Wer am Fahrstuhl steht, hört durch den Schacht, was in allen Wohnungen vor sich geht.
+  static void _horcheAmSchacht(Map<String, Ortsklang> erg, TileGrid karte, List<(String, double, double)> orte, double x, double y) {
+    for (final (name, _, _) in orte) {
+      final lage = imSchacht[name];
+      if (lage == null) continue;
+      for (final p in karte.map.props) {
+        if (p.gestalt != 'fahrstuhl') continue;
+        final dx = p.x + 0.5 - x, dy = p.y + 0.5 - y, laut = 0.5 * (1 - math.sqrt(dx * dx + dy * dy) / 4.5);
+        if (laut > (erg[name]?.laut ?? 0.02) && karte.lineOfSight(x, y, p.x + 0.5, p.y + 0.5)) erg[name] = (laut: laut, lage: lage);
+      }
+    }
   }
 }

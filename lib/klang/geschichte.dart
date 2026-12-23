@@ -93,6 +93,8 @@ const Map<String, String> kapitelVerhoer = {
   'nachtexpress_09': 'verhoer_wren',
   'geschichte_06/v_enzo': 'verhoer_enzo',
   'geschichte_06/v_zirngibl': 'verhoer_zirngibl',
+  // Herr Kubin ist gar nicht im Fahrstuhl.
+  'geschichte_08': 'verhoer_fahrstuhl',
   'sendeschluss_03': 'verhoer_hedda',
   'sendeschluss_04': 'verhoer_voss',
   // Karl war es noch nie, Poldi hat etwas versprochen, Vera sitzt im Dunkeln, und Frau Falk sagt nur wahre Sätze.
@@ -110,7 +112,7 @@ const Map<String, String> kapitelVerhoer = {
 const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
 
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -197,6 +199,8 @@ const Map<String, List<(String, String?)>> kapitelWende = {
     ('thema:oschmann_lassen', null),
     ('griff:tuer9.brief9', null),
   ],
+  // Um sechs saß noch niemand da. Um elf sind alle still, denn das Radio ist live.
+  'geschichte_08': [('ereignis:suppe8', 'atmo_tafel'), ('ereignis:live8', null)],
   // Erst Möwen, dann das summende Schild, dann singt Viv gegen den Wind.
   'blue_palm_01': [('ereignis:e_bruecke', 'atmo_neon'), ('ereignis:e_beifall', 'atmo_hurrikan')],
   // Der Regen kommt zurück, und Frank und die zweite Tasse sitzen im Wagen.
@@ -276,6 +280,25 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     ('verhoer:v_zirngibl', {'basskasten': null}),
     ('ereignis:mitternacht6', {'seilrad': null}),
   ],
+  // Fünf Wohnungen, und jeder redet mit etwas, das nicht antwortet. Wer am
+  // Fahrstuhl horcht, hört sie alle ([Klangquellen.imSchacht]) und einen, der
+  // viel zu nah ist. Wer dazukommt, ist oben nicht mehr zu hören. Am Ende
+  // singt das ganze Haus, und danach fährt der Fahrstuhl, sehr oft hintereinander.
+  'geschichte_08': [
+    (null, {'petersen': 'quelle_bleche', 'sommerfeld': 'quelle_viertakt', 'yilmaz': 'quelle_schluesselbein', 'milo': 'quelle_radiokind', 'fahrstuhl': 'quelle_brummer', 'kueche': 'quelle_summen'}),
+    ('ereignis:sechs8', {'kueche': null}),
+    ('ereignis:muetze8', {'fahrstuhl': null}),
+    ('ereignis:gewendet8', {'kueche': 'quelle_summen'}),
+    ('ereignis:petersen_kommt8', {'petersen': null}),
+    ('ereignis:sommerfeld_kommt8', {'sommerfeld': null}),
+    ('ereignis:hoftor8', {'yilmaz': null}),
+    ('ereignis:milo_kommt8', {'milo': null}),
+    ('ereignis:suppe8', {'kueche': null, 'buero': 'quelle_loeffel'}),
+    ('ereignis:bescherung8', {'buero': 'quelle_hauskonzert'}),
+    ('ereignis:tamme8', {'buero': 'quelle_loeffel'}),
+    ('ereignis:live8', {'buero': null}),
+    ('ereignis:mitternacht8', {'fahrstuhl': 'quelle_fahrstuhl'}),
+  ],
   // In der Eingangshalle tippt eine Dame, bis es halb vier schlägt. Draußen
   // summt die Seilbahn, bis sie vereist.
   'sendeschluss_01': [
@@ -291,7 +314,7 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
   // Die sehr helle Lampe im Besuchszimmer summt, bis man sie nach Paragraf siebzehn löscht.
   'sendeschluss_09': [
     (null, {'besuch_haft': 'quelle_neon', 'telefonzelle': null}),
-    ('griff:lampe9.aus', {'besuch_haft': null}),
+    ('m_lampe9', {'besuch_haft': null}),
   ],
   // Dreimal dasselbe Lied, dann zieht Sol den Stecker.
   'blue_palm_01': [('ereignis:e_dreimal', {'jukebox': null})],
@@ -342,11 +365,13 @@ const Map<String, String> schauplatz = {
   'paris': 'atmo_paris',
   'bahnhof': 'atmo_bahnhof',
   'tauwetter': 'atmo_tauwetter',
+  'haus': 'atmo_haus',
+  'hanghaus': 'atmo_hanghaus',
 };
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
-const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_08': 'einer_mehr', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er

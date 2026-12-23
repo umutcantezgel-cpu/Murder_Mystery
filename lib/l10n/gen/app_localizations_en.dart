@@ -3883,6 +3883,16 @@ class LEn extends L {
       'quelle_klaviertief':
           'Someone is playing the piano very softly next door',
       'quelle_schnarchen': 'Someone is snoring',
+      'quelle_bleche':
+          'A baking tray rattles, and someone counts under their breath',
+      'quelle_viertakt': 'Four bars of piano, then a pause',
+      'quelle_schluesselbein':
+          'Someone explains something very politely and gets no answer',
+      'quelle_radiokind': 'A radio talks, and someone says “yes”',
+      'quelle_brummer': 'Someone hums, then lists tools',
+      'quelle_summen': 'Someone hums while stirring',
+      'quelle_hauskonzert': 'Three hands, one accordion, and everybody sings',
+      'quelle_fahrstuhl': 'The lift is moving. “Ping.”',
       'other': '',
     });
     return '$_temp0';

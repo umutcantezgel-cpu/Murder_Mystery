@@ -3901,6 +3901,15 @@ class LDe extends L {
       'quelle_klavier': 'Nebenan spielt jemand Klavier',
       'quelle_klaviertief': 'Nebenan spielt jemand sehr leise Klavier',
       'quelle_schnarchen': 'Jemand schnarcht',
+      'quelle_bleche': 'Ein Blech klappert, und jemand zählt leise',
+      'quelle_viertakt': 'Vier Takte Klavier, dann eine Pause',
+      'quelle_schluesselbein':
+          'Jemand erklärt etwas sehr höflich und bekommt keine Antwort',
+      'quelle_radiokind': 'Ein Radio redet, und jemand sagt „ja“',
+      'quelle_brummer': 'Jemand brummt und zählt dann Werkzeuge auf',
+      'quelle_summen': 'Jemand summt beim Rühren',
+      'quelle_hauskonzert': 'Drei Hände, ein Akkordeon, und alle singen',
+      'quelle_fahrstuhl': 'Der Fahrstuhl fährt. „Ping.“',
       'other': '',
     });
     return '$_temp0';

@@ -7,6 +7,7 @@ import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
 import 'stuecke/geschichte.dart';
 import 'stuecke/gewoelbe.dart';
+import 'stuecke/haus.dart';
 import 'stuecke/kapitel.dart';
 import 'stuecke/lied.dart';
 import 'stuecke/motel.dart';
@@ -112,6 +113,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   'altstadt_regen': altstadtRegen,
   'lichterfest': lichterfest,
   'beschattung': beschattung,
+  // Heiligabend im Haus der Detektei
+  'einer_mehr': einerMehr,
+  'verhoer_fahrstuhl': verhoerFahrstuhl,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

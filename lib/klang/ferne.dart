@@ -70,6 +70,8 @@ class FerneLaute {
     'atmo_altstadt_schnee': ['turm', 'hund'],
     'atmo_lichterfest': ['turm', 'bahn'],
     'atmo_buchladen': ['bahn', 'schritte'],
+    'atmo_haus': ['turm', 'tuer', 'schritte', 'heizung', 'knarz'],
+    'atmo_hanghaus': ['schritte', 'tuer', 'heizung', 'kauz'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.
