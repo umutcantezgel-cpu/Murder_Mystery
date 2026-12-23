@@ -194,6 +194,7 @@
    "titel": "Pell hebt jede Quittung auf",
    "text": "Dreißig Jahre Quittungen, nach Monaten sortiert. Mr Crane findet das sehr anstrengend.",
    "art": "aussage",
+   "amRand": true,
    "bleibt": true
   },
   {
