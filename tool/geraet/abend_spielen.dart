@@ -414,8 +414,9 @@ class _Spieler {
       for (final h in s.handgriffe) {
         final r = k.raetselVon[h.raetsel];
         final dafuer = [...s.wenn, ...h.wenn, ?h.braucht];
-        // Was erst nach dem Verhör offen steht, würde es überspringen.
-        if (r == null || stand.raetselGeloest(r.id) || dafuer.any((w) => w.startsWith('verhoer:')) || !arten.add(r.art)) continue;
+        // Was erst nach einem Verhör oder Ereignis offen steht, würde es überspringen.
+        final spaeter = dafuer.any((w) => !stand.weiss(w) && const ['verhoer:', 'ereignis:', 'wahl:'].any(w.startsWith));
+        if (r == null || stand.raetselGeloest(r.id) || spaeter || !arten.add(r.art)) continue;
         dafuer.where((w) => !w.startsWith('!')).forEach(stand.merke);
         await _liesAus();
         karte.versetze(s.platz);

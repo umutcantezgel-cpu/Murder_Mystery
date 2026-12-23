@@ -7096,6 +7096,163 @@
   "@abzeichen_siegelkranz_text": {
     "description": "Abzeichen der langen Geschichte"
   },
+  "asservate_titel": "Asservatenkammer",
+  "@asservate_titel": {
+    "description": "Sammlung aller Fundstücke der langen Geschichte"
+  },
+  "asservate_zahl": "{n} von {alle} Stücken gefunden",
+  "@asservate_zahl": {
+    "description": "Fortschritt der Sammlung",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "asservate_leer": "Noch steht hier nichts. Was du aus einem Kapitel mitbringst, landet in diesem Regal.",
+  "@asservate_leer": {
+    "description": "Leere Sammlung"
+  },
+  "asservate_unbekannt": "Noch leer",
+  "@asservate_unbekannt": {
+    "description": "Schild eines leeren Kastens"
+  },
+  "asservate_kapitel": "Kapitel {nr}: {titel}",
+  "@asservate_kapitel": {
+    "description": "Herkunft eines Fundstücks",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      },
+      "titel": {
+        "type": "String"
+      }
+    }
+  },
+  "asservate_fehlt": "Hier fehlt noch etwas",
+  "@asservate_fehlt": {
+    "description": "Platzhalter für ein nicht gefundenes Stück"
+  },
+  "asservate_ort": "Gefunden: {wo}",
+  "@asservate_ort": {
+    "description": "Fundort",
+    "placeholders": {
+      "wo": {
+        "type": "String"
+      }
+    }
+  },
+  "asservate_person": "Von {wer}",
+  "@asservate_person": {
+    "description": "Wer es gesagt hat",
+    "placeholders": {
+      "wer": {
+        "type": "String"
+      }
+    }
+  },
+  "ablage_titel": "Die Ablage",
+  "@ablage_titel": {
+    "description": "Sortierspiel mit Fundstücken"
+  },
+  "ablage_text": "Alles durcheinander. Wohin gehört das?",
+  "@ablage_text": {
+    "description": "Aufforderung im Sortierspiel"
+  },
+  "ablage_akten": "Nach Akten sortieren",
+  "@ablage_akten": {
+    "description": "Knopf in der Asservatenkammer"
+  },
+  "ablage_kapitel": "Nach Kapiteln sortieren",
+  "@ablage_kapitel": {
+    "description": "Knopf in der Asservatenkammer"
+  },
+  "ablage_gehoert": "Das gehört zu: {kasten}",
+  "@ablage_gehoert": {
+    "description": "Nach einem falschen Wurf",
+    "placeholders": {
+      "kasten": {
+        "type": "String"
+      }
+    }
+  },
+  "ablage_serie": "{n} in Folge",
+  "@ablage_serie": {
+    "description": "Richtige hintereinander",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ablage_leer": "Dafür brauchst du mehr Fundstücke.",
+  "@ablage_leer": {
+    "description": "Zu wenig zu sortieren"
+  },
+  "ablage_ergebnis": "{n} von {alle} richtig",
+  "@ablage_ergebnis": {
+    "description": "Ergebnis einer Runde",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
+    }
+  },
+  "ablage_gut": "Jedes Stück liegt, wo es hingehört.",
+  "@ablage_gut": {
+    "description": "Ergebnis ohne Fehler"
+  },
+  "ablage_mittel": "Fast. Der Rest findet sich wieder.",
+  "@ablage_mittel": {
+    "description": "Ergebnis mit wenigen Fehlern"
+  },
+  "ablage_schlecht": "Es ist lange her. Schau ruhig noch einmal in die Kästen.",
+  "@ablage_schlecht": {
+    "description": "Ergebnis mit vielen Fehlern"
+  },
+  "ablage_beste": "Längste Serie: {n}.",
+  "@ablage_beste": {
+    "description": "Bestwert",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ablage_daneben": "Im falschen Kasten gelandet",
+  "@ablage_daneben": {
+    "description": "Überschrift über den Fehlern"
+  },
+  "ablage_nochmal": "Neu mischen",
+  "@ablage_nochmal": {
+    "description": "Noch eine Runde"
+  },
+  "ablage_regal": "Zurück ans Regal",
+  "@ablage_regal": {
+    "description": "Ablage verlassen"
+  },
+  "abzeichen_kammer": "Volle Regale",
+  "@abzeichen_kammer": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_kammer_text": "Bringe dreihundert Stücke in die Asservatenkammer.",
+  "@abzeichen_kammer_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ablage": "Ordnung im Kopf",
+  "@abzeichen_ablage": {
+    "description": "Abzeichen der langen Geschichte"
+  },
+  "abzeichen_ablage_text": "Sortiere zwölf Fundstücke ohne Fehler ein.",
+  "@abzeichen_ablage_text": {
+    "description": "Abzeichen der langen Geschichte"
+  },
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

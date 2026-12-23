@@ -32,6 +32,7 @@ import '../einsatz/uebersicht.dart';
 import '../party/skript.dart';
 import '../stil/tokens.dart';
 import '../geschichte/abzeichen.dart';
+import '../geschichte/asservate.dart';
 import '../geschichte/geschichte_seite.dart';
 import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
@@ -112,6 +113,7 @@ abstract final class Routes {
   static const geschichte = '/geschichte';
   static const geschichteAbzeichen = '/geschichte/abzeichen';
   static const geschichteKartei = '/geschichte/kartei';
+  static const geschichteAsservate = '/geschichte/asservate';
 
   /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
   static const gemeinsam = '/gemeinsam';
@@ -288,6 +290,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.geschichteAbzeichen,
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, const AbzeichenSeite())),
+    ),
+    GoRoute(
+      path: Routes.geschichteAsservate,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, AsservatenSeite(reihe: s.uri.queryParameters['reihe']))),
     ),
     GoRoute(
       path: Routes.geschichteKartei,

@@ -12,13 +12,13 @@ typedef GeladenesKapitel = ({Kapitel kapitel, PartyDaten daten, Map<String, Fakt
 
 /// Die Kapitel des Spiels in Reihenfolge (`content/ermittlung/index.json`).
 class Ermittlungen {
-  Ermittlungen._(this.kapitel, this._bleibende, this._uebersicht);
+  Ermittlungen._(this.kapitel, this.bleibende, this._uebersicht);
 
   /// Kennungen (`ravensmoor_01`) in der Reihenfolge der Geschichte.
   final List<String> kapitel;
 
   /// Fakt, der mitkommt → Kapitel, in dem er steht.
-  final Map<String, String> _bleibende;
+  final Map<String, String> bleibende;
 
   /// Kapitel → Titel, Untertitel und Dauer.
   final Map<String, Object?> _uebersicht;
@@ -57,7 +57,7 @@ class Ermittlungen {
     final mit = <String, Fakt>{};
     final quellen = <String, Kapitel>{};
     for (final f in [...k.braucht, ...k.nimmt.where(mitgenommen.contains)]) {
-      final quelle = _bleibende[f]!;
+      final quelle = bleibende[f]!;
       mit[f] = (quellen[quelle] ??= await _lies(b, quelle)).faktVon[f]!;
     }
     return (kapitel: k, daten: await _ort(b, k.akte), mitgebracht: mit, danach: switch (danach(id)) { null => null, final n => (id: n, titel: titel(n)) }, alle: kapitel);

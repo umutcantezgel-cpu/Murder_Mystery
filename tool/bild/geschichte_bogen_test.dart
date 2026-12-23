@@ -4,6 +4,7 @@
 //   NUR=verhoer,wahl GERAET=handy SPRACHE=en flutter test …
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -26,7 +27,9 @@ import 'package:mordakte/ermittlung/stand.dart';
 import 'package:mordakte/ermittlung/verhoer.dart';
 import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/detektiv_look.dart';
+import 'package:mordakte/geschichte/ablage.dart';
 import 'package:mordakte/geschichte/abzeichen.dart';
+import 'package:mordakte/geschichte/asservate.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
@@ -405,6 +408,46 @@ void main() {
       for (final a in [Abzeichen.verhoer, Abzeichen.hilfe, Abzeichen.schleichen]) {
         meta.setzeGeschichte(a.tat);
       }
+      // Asservatenkammer: aus den gelösten Kapiteln fehlt hier und da ein Stück.
+      Future<void> bis(Finder f) async {
+        for (var i = 0; i < 60 && f.evaluate().isEmpty; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await t.pump(const Duration(milliseconds: 60));
+        }
+        await t.pump(const Duration(seconds: 1));
+      }
+
+      final bestand = Asservate.bestand(v);
+      meta.schliesseErmittlung('schlosskeller_01', sterne: 2, minuten: 50, mitgenommen: [for (final k in bestand.keys) if (meta.ermittlungFertig(k) != null || k == 'schlosskeller_01') for (final (i, x) in bestand[k]!.indexed) if (i % 5 != 3) x]);
+      await t.runAsync(() => Asservate.laden([for (final k in bestand.keys) if (meta.ermittlungFertig(k) != null) k]));
+      await bild('asservate', (_) => const AsservatenSeite(), vorher: () => bis(find.byType(Archivkasten)));
+      await bild('asservate_kasten', (_) => const AsservatenSeite(reihe: 'schlosskeller'), vorher: () => bis(find.byType(Stueckbild)));
+      for (final akten in const [true, false]) {
+        final name = akten ? 'ablage_akten' : 'ablage_kapitel';
+        await bild(name, (_) => AblageSeite(meta: meta, nachAkten: akten, zufall: math.Random(7), onZu: () {}), vorher: () async {
+          await bis(find.byKey(const ValueKey('ablage-karte')));
+          if (akten) return;
+          await bildJetzt('${name}_ruhe');
+          for (var i = 0; i < 4; i++) {
+            await t.tap(find.byKey(const ValueKey('ablage-1')));
+            await t.pump(const Duration(milliseconds: 16));
+            await t.pump(const Duration(milliseconds: 700));
+            if (i == 1) await bildJetzt('${name}_wurf');
+            await t.pump(const Duration(seconds: 1));
+            await t.pump(const Duration(milliseconds: 100));
+          }
+        });
+      }
+      await bild('ablage_ende', (_) => AblageSeite(meta: meta, nachAkten: false, zufall: math.Random(7), onZu: () {}), vorher: () async {
+        await bis(find.byKey(const ValueKey('ablage-karte')));
+        for (var i = 0; i < Sortierspiel.laenge; i++) {
+          await t.tap(find.byKey(ValueKey('ablage-${i % 3}')));
+          await t.pump(const Duration(milliseconds: 16));
+          await t.pump(const Duration(seconds: 2));
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        await t.pump(const Duration(seconds: 1));
+      });
       await bild('abzeichen', (_) => const AbzeichenSeite());
       await bild('abzeichen_unten', (_) => const AbzeichenSeite(), rollen: groesse.width < 600 ? 700 : 400);
       // Vor der Seite laden: Was die Uhr des Tests einmal holt, kommt außerhalb nicht mehr an.

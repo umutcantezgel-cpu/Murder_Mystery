@@ -12985,6 +12985,168 @@ abstract class L {
   /// **'Löse zwanzig Kapitel unter goldenem Siegel.'**
   String get abzeichen_siegelkranz_text;
 
+  /// Sammlung aller Fundstücke der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Asservatenkammer'**
+  String get asservate_titel;
+
+  /// Fortschritt der Sammlung
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} Stücken gefunden'**
+  String asservate_zahl(int n, int alle);
+
+  /// Leere Sammlung
+  ///
+  /// In de, this message translates to:
+  /// **'Noch steht hier nichts. Was du aus einem Kapitel mitbringst, landet in diesem Regal.'**
+  String get asservate_leer;
+
+  /// Schild eines leeren Kastens
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer'**
+  String get asservate_unbekannt;
+
+  /// Herkunft eines Fundstücks
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}: {titel}'**
+  String asservate_kapitel(int nr, String titel);
+
+  /// Platzhalter für ein nicht gefundenes Stück
+  ///
+  /// In de, this message translates to:
+  /// **'Hier fehlt noch etwas'**
+  String get asservate_fehlt;
+
+  /// Fundort
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden: {wo}'**
+  String asservate_ort(String wo);
+
+  /// Wer es gesagt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Von {wer}'**
+  String asservate_person(String wer);
+
+  /// Sortierspiel mit Fundstücken
+  ///
+  /// In de, this message translates to:
+  /// **'Die Ablage'**
+  String get ablage_titel;
+
+  /// Aufforderung im Sortierspiel
+  ///
+  /// In de, this message translates to:
+  /// **'Alles durcheinander. Wohin gehört das?'**
+  String get ablage_text;
+
+  /// Knopf in der Asservatenkammer
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Akten sortieren'**
+  String get ablage_akten;
+
+  /// Knopf in der Asservatenkammer
+  ///
+  /// In de, this message translates to:
+  /// **'Nach Kapiteln sortieren'**
+  String get ablage_kapitel;
+
+  /// Nach einem falschen Wurf
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört zu: {kasten}'**
+  String ablage_gehoert(String kasten);
+
+  /// Richtige hintereinander
+  ///
+  /// In de, this message translates to:
+  /// **'{n} in Folge'**
+  String ablage_serie(int n);
+
+  /// Zu wenig zu sortieren
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür brauchst du mehr Fundstücke.'**
+  String get ablage_leer;
+
+  /// Ergebnis einer Runde
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle} richtig'**
+  String ablage_ergebnis(int n, int alle);
+
+  /// Ergebnis ohne Fehler
+  ///
+  /// In de, this message translates to:
+  /// **'Jedes Stück liegt, wo es hingehört.'**
+  String get ablage_gut;
+
+  /// Ergebnis mit wenigen Fehlern
+  ///
+  /// In de, this message translates to:
+  /// **'Fast. Der Rest findet sich wieder.'**
+  String get ablage_mittel;
+
+  /// Ergebnis mit vielen Fehlern
+  ///
+  /// In de, this message translates to:
+  /// **'Es ist lange her. Schau ruhig noch einmal in die Kästen.'**
+  String get ablage_schlecht;
+
+  /// Bestwert
+  ///
+  /// In de, this message translates to:
+  /// **'Längste Serie: {n}.'**
+  String ablage_beste(int n);
+
+  /// Überschrift über den Fehlern
+  ///
+  /// In de, this message translates to:
+  /// **'Im falschen Kasten gelandet'**
+  String get ablage_daneben;
+
+  /// Noch eine Runde
+  ///
+  /// In de, this message translates to:
+  /// **'Neu mischen'**
+  String get ablage_nochmal;
+
+  /// Ablage verlassen
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück ans Regal'**
+  String get ablage_regal;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Volle Regale'**
+  String get abzeichen_kammer;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Bringe dreihundert Stücke in die Asservatenkammer.'**
+  String get abzeichen_kammer_text;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Ordnung im Kopf'**
+  String get abzeichen_ablage;
+
+  /// Abzeichen der langen Geschichte
+  ///
+  /// In de, this message translates to:
+  /// **'Sortiere zwölf Fundstücke ohne Fehler ein.'**
+  String get abzeichen_ablage_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:

@@ -153,11 +153,12 @@ class _Leinwand extends StatelessWidget {
                     const Spacer(),
                     for (final (text, zeichen, wohin) in [
                       (l.kartei_titel, Icons.contact_page_outlined, Routes.geschichteKartei),
+                      (l.asservate_titel, Icons.inventory_2_outlined, Routes.geschichteAsservate),
                       (l.abzeichen_seite, Icons.military_tech_outlined, Routes.geschichteAbzeichen),
                       (l.gemeinsam_titel, Icons.group_outlined, Routes.gemeinsam),
                     ])
                       // Im schmalen Fenster und bei großer Schrift genügt das Zeichen.
-                      MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) >= 1080
+                      MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) >= 1260
                           ? MKnopf(text: text, art: MKnopfArt.leise, icon: zeichen, onPressed: () => context.go(wohin))
                           : IconButton(tooltip: text, icon: Icon(zeichen, color: f.papier), onPressed: () => context.go(wohin)),
                     MTonSchalter(an: l.ton_an, aus: l.ton_aus),
@@ -256,6 +257,7 @@ class _Handzettel extends StatelessWidget {
                       _zurueck(context),
                       const Spacer(),
                       IconButton(tooltip: l.kartei_titel, icon: Icon(Icons.contact_page_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteKartei)),
+                      IconButton(tooltip: l.asservate_titel, icon: Icon(Icons.inventory_2_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteAsservate)),
                       IconButton(tooltip: l.abzeichen_seite, icon: Icon(Icons.military_tech_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteAbzeichen)),
                       MTonSchalter(an: l.ton_an, aus: l.ton_aus)]),
                   ),

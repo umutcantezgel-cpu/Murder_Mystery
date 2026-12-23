@@ -10,6 +10,7 @@ import '../klang/geschichte.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../stil/stil.dart';
+import 'asservate.dart';
 import 'geschichte.dart';
 import 'nachtradio.dart';
 import 'zustellung.dart';
@@ -34,7 +35,9 @@ enum Abzeichen {
   post(Icons.local_post_office_rounded),
   radio(Icons.radio_rounded),
   siegel(Icons.verified_rounded),
-  siegelkranz(Icons.workspace_premium_rounded);
+  siegelkranz(Icons.workspace_premium_rounded),
+  kammer(Icons.inventory_2_rounded),
+  ablage(Icons.all_inbox_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -59,6 +62,8 @@ enum Abzeichen {
         radio => l.abzeichen_radio,
         siegel => l.abzeichen_siegel,
         siegelkranz => l.abzeichen_siegelkranz,
+        kammer => l.abzeichen_kammer,
+        ablage => l.abzeichen_ablage,
       };
 
   String text(L l) => switch (this) {
@@ -77,6 +82,8 @@ enum Abzeichen {
         radio => l.abzeichen_radio_text,
         siegel => l.abzeichen_siegel_text,
         siegelkranz => l.abzeichen_siegelkranz_text,
+        kammer => l.abzeichen_kammer_text,
+        ablage => l.abzeichen_ablage_text,
       };
 }
 
@@ -112,6 +119,7 @@ Map<Abzeichen, ({int da, int von})> abzeichenStand(MetaStore m, {required List<S
         Abzeichen.radio => zahl(folgen.where(m.geschichteGetan).length, math.max(1, folgen.length)),
         Abzeichen.siegel => zahl(gesiegelt, 1),
         Abzeichen.siegelkranz => zahl(gesiegelt, 20),
+        Abzeichen.kammer => zahl(Asservate.gefunden(m), 300),
         _ => tat(a),
       },
   };

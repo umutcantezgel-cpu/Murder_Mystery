@@ -7672,6 +7672,106 @@ class LEn extends L {
       'Solve twenty chapters under the golden seal.';
 
   @override
+  String get asservate_titel => 'Evidence Room';
+
+  @override
+  String asservate_zahl(int n, int alle) {
+    return '$n of $alle pieces found';
+  }
+
+  @override
+  String get asservate_leer =>
+      'Nothing here yet. Whatever you bring back from a chapter ends up on these shelves.';
+
+  @override
+  String get asservate_unbekannt => 'Still empty';
+
+  @override
+  String asservate_kapitel(int nr, String titel) {
+    return 'Chapter $nr: $titel';
+  }
+
+  @override
+  String get asservate_fehlt => 'Something is still missing here';
+
+  @override
+  String asservate_ort(String wo) {
+    return 'Found: $wo';
+  }
+
+  @override
+  String asservate_person(String wer) {
+    return 'From $wer';
+  }
+
+  @override
+  String get ablage_titel => 'Filing';
+
+  @override
+  String get ablage_text => 'Everything is mixed up. Where does this belong?';
+
+  @override
+  String get ablage_akten => 'Sort by case';
+
+  @override
+  String get ablage_kapitel => 'Sort by chapter';
+
+  @override
+  String ablage_gehoert(String kasten) {
+    return 'That belongs to: $kasten';
+  }
+
+  @override
+  String ablage_serie(int n) {
+    return '$n in a row';
+  }
+
+  @override
+  String get ablage_leer => 'You need more pieces for that.';
+
+  @override
+  String ablage_ergebnis(int n, int alle) {
+    return '$n of $alle correct';
+  }
+
+  @override
+  String get ablage_gut => 'Every piece is where it belongs.';
+
+  @override
+  String get ablage_mittel => 'Nearly. The rest will turn up.';
+
+  @override
+  String get ablage_schlecht =>
+      'It has been a while. Have another look in the boxes.';
+
+  @override
+  String ablage_beste(int n) {
+    return 'Longest streak: $n.';
+  }
+
+  @override
+  String get ablage_daneben => 'Ended up in the wrong box';
+
+  @override
+  String get ablage_nochmal => 'Shuffle again';
+
+  @override
+  String get ablage_regal => 'Back to the shelves';
+
+  @override
+  String get abzeichen_kammer => 'Full Shelves';
+
+  @override
+  String get abzeichen_kammer_text =>
+      'Bring three hundred pieces to the evidence room.';
+
+  @override
+  String get abzeichen_ablage => 'A Tidy Mind';
+
+  @override
+  String get abzeichen_ablage_text => 'File twelve pieces without a mistake.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }

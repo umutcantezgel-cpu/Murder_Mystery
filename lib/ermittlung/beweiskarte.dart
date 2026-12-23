@@ -14,6 +14,17 @@ const _tinte = Color(0xFF211B17), _tinteLeise = Color(0xFF5B5047);
 
 // Ohne geerbte Abstände, damit die Karten genau so hoch werden wie vorher gemessen.
 TextStyle get _titelStil => TextStyle(inherit: false, textBaseline: TextBaseline.alphabetic, fontFamily: MSchriftFamilie.maschine, fontSize: 15.5, height: 1.16, fontWeight: FontWeight.w700, color: _tinte);
+/// Der Titel wird so klein, dass kein Wort in der Mitte bricht.
+TextStyle _titel(String text, double weit, TextScaler skala) {
+  var breit = 0.0;
+  for (final wort in text.split(' ')) {
+    final p = TextPainter(text: TextSpan(text: wort, style: _titelStil), textDirection: TextDirection.ltr, textScaler: skala)..layout();
+    if (p.width > breit) breit = p.width;
+    p.dispose();
+  }
+  return breit <= weit ? _titelStil : _titelStil.copyWith(fontSize: (_titelStil.fontSize! * weit / breit - 0.2).clamp(9.5, _titelStil.fontSize!));
+}
+
 TextStyle get _textStil => TextStyle(inherit: false, textBaseline: TextBaseline.alphabetic, fontFamily: MSchriftFamilie.maschine, fontSize: 13, height: 1.2, fontWeight: FontWeight.w500, color: _tinteLeise);
 TextStyle get _unterStil => _textStil.copyWith(fontSize: 12);
 
@@ -67,8 +78,8 @@ class Beweiskarte extends StatelessWidget {
       return h;
     }
 
-    final innen = breite - 24;
-    final titel = text(f.titel, _titelStil, f.art == FaktArt.gedanke ? innen - 12 : innen, 4);
+    final innen = breite - 24, platz = f.art == FaktArt.gedanke ? innen - 12 : innen;
+    final titel = text(f.titel, _titel(f.titel, platz, skala), platz, 4);
     if (f.id.startsWith('riss_') && schattenrisse.containsKey(f.id.substring(5))) return 150 + titel + 16;
     return 24 +
         titel +
@@ -84,16 +95,17 @@ class Beweiskarte extends StatelessWidget {
   Widget build(BuildContext context) {
     final x = fakt;
     final riss = x.id.startsWith('riss_') ? x.id.substring(5) : null;
+    final titel = _titel(x.titel, breite - (x.art == FaktArt.gedanke ? 36 : 24), MediaQuery.textScalerOf(context));
     if (schattenrisse.containsKey(riss)) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(12, 14, 12, 8),
-        child: Column(children: [Schattenriss(wer: riss!, breite: 98), const SizedBox(height: 8), Text(x.titel, maxLines: 4, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: _titelStil)]),
+        child: Column(children: [Schattenriss(wer: riss!, breite: 98), const SizedBox(height: 8), Text(x.titel, maxLines: 4, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: titel)]),
       );
     }
     return switch (x.art) {
       FaktArt.gedanke => Padding(
         padding: const EdgeInsets.fromLTRB(13, 10, 23, 18),
-        child: Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil.copyWith(color: MFarben.von(context).signalAuf)),
+        child: Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: titel.copyWith(color: MFarben.von(context).signalAuf)),
       ),
       FaktArt.aussage => Stack(
         children: [
@@ -103,7 +115,7 @@ class Beweiskarte extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil),
+                Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: titel),
                 if (x.text.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 5), child: Text(x.text, maxLines: 3, overflow: TextOverflow.ellipsis, style: _textStil)),
               ],
             ),
@@ -115,7 +127,7 @@ class Beweiskarte extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil),
+            Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: titel),
             const SizedBox(height: 7),
             Expanded(
               child: ClipRect(
@@ -148,7 +160,7 @@ class Beweiskarte extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 7),
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: _titelStil)),
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(x.titel, maxLines: 4, overflow: TextOverflow.ellipsis, style: titel)),
             if (unter case final u?) Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: Text(u, maxLines: 1, overflow: TextOverflow.ellipsis, style: _unterStil)),
           ],
         ),

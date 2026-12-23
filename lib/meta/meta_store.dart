@@ -541,6 +541,12 @@ class MetaStore extends ChangeNotifier {
   bool geschichteGetan(String was) => _geschichte.contains(was);
   Set<String> get geschichte => Set.unmodifiable(_geschichte);
 
+  /// Längste fehlerfreie Serie in der Ablage der Asservatenkammer.
+  int get ablageSerie => int.tryParse(_get('ablage') ?? '') ?? 0;
+  void merkeAblage({required int serie}) {
+    if (serie > ablageSerie) _put('ablage', '$serie');
+  }
+
   void setzeGeschichte(String was) {
     if (!_geschichte.add(was)) return;
     _put('geschichte', jsonEncode(_geschichte.toList()));

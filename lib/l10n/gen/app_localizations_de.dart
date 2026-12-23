@@ -7703,6 +7703,107 @@ class LDe extends L {
       'Löse zwanzig Kapitel unter goldenem Siegel.';
 
   @override
+  String get asservate_titel => 'Asservatenkammer';
+
+  @override
+  String asservate_zahl(int n, int alle) {
+    return '$n von $alle Stücken gefunden';
+  }
+
+  @override
+  String get asservate_leer =>
+      'Noch steht hier nichts. Was du aus einem Kapitel mitbringst, landet in diesem Regal.';
+
+  @override
+  String get asservate_unbekannt => 'Noch leer';
+
+  @override
+  String asservate_kapitel(int nr, String titel) {
+    return 'Kapitel $nr: $titel';
+  }
+
+  @override
+  String get asservate_fehlt => 'Hier fehlt noch etwas';
+
+  @override
+  String asservate_ort(String wo) {
+    return 'Gefunden: $wo';
+  }
+
+  @override
+  String asservate_person(String wer) {
+    return 'Von $wer';
+  }
+
+  @override
+  String get ablage_titel => 'Die Ablage';
+
+  @override
+  String get ablage_text => 'Alles durcheinander. Wohin gehört das?';
+
+  @override
+  String get ablage_akten => 'Nach Akten sortieren';
+
+  @override
+  String get ablage_kapitel => 'Nach Kapiteln sortieren';
+
+  @override
+  String ablage_gehoert(String kasten) {
+    return 'Das gehört zu: $kasten';
+  }
+
+  @override
+  String ablage_serie(int n) {
+    return '$n in Folge';
+  }
+
+  @override
+  String get ablage_leer => 'Dafür brauchst du mehr Fundstücke.';
+
+  @override
+  String ablage_ergebnis(int n, int alle) {
+    return '$n von $alle richtig';
+  }
+
+  @override
+  String get ablage_gut => 'Jedes Stück liegt, wo es hingehört.';
+
+  @override
+  String get ablage_mittel => 'Fast. Der Rest findet sich wieder.';
+
+  @override
+  String get ablage_schlecht =>
+      'Es ist lange her. Schau ruhig noch einmal in die Kästen.';
+
+  @override
+  String ablage_beste(int n) {
+    return 'Längste Serie: $n.';
+  }
+
+  @override
+  String get ablage_daneben => 'Im falschen Kasten gelandet';
+
+  @override
+  String get ablage_nochmal => 'Neu mischen';
+
+  @override
+  String get ablage_regal => 'Zurück ans Regal';
+
+  @override
+  String get abzeichen_kammer => 'Volle Regale';
+
+  @override
+  String get abzeichen_kammer_text =>
+      'Bringe dreihundert Stücke in die Asservatenkammer.';
+
+  @override
+  String get abzeichen_ablage => 'Ordnung im Kopf';
+
+  @override
+  String get abzeichen_ablage_text =>
+      'Sortiere zwölf Fundstücke ohne Fehler ein.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }
