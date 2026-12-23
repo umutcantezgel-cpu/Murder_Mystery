@@ -230,10 +230,24 @@ void main() {
   testWidgets('Profil: 320 px, doppelte Schrift, kein Wort geteilt (Klassen, Hüte, Erfolge)', (tester) async {
     // Mit Erfahrung, damit die Hüte ihre Namen tragen (gesperrte nennen den Rang).
     final state = await oeffnen(tester, Routes.profile, xp: 1450);
-    for (final text in ['Forensikerin', 'Melone', 'Stammkundschaft']) {
+    Future<void> pruefe(String text, [Key? fach]) async {
+      if (fach != null) {
+        await tester.ensureVisible(find.byKey(fach));
+        await tester.tap(find.byKey(fach));
+        await tester.pump(const Duration(milliseconds: 600));
+      }
       expect(find.text(text, skipOffstage: false), findsWidgets, reason: text);
+      keinWortGeteilt(tester, find.byType(RollFlaeche));
     }
-    keinWortGeteilt(tester, find.byType(RollFlaeche));
+
+    await pruefe('Melone');
+    for (final (i, text) in ['Zopf', 'Forensikerin'].indexed) {
+      await pruefe(text, ValueKey('fach-${i + 2}'));
+    }
+    await tester.ensureVisible(find.text('Erfolge'));
+    await tester.tap(find.text('Erfolge'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await pruefe('Stammkundschaft');
     await schliessen(tester, state);
   });
 
