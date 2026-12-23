@@ -210,6 +210,7 @@ class MetaStore extends ChangeNotifier {
   // Hinweise für den ersten Abend (lib/party/ersthinweis.dart): an oder aus, und welche schon gelesen sind.
   bool _hinweiseAn = true;
   final Set<String> _hinweise = {};
+  final Map<String, String> _druckCodes = {};
 
   /// Wie viele gebuchte Abende sich das Gerät für die Doppelbuchungssperre merkt.
   static const abendeMerken = 50;
@@ -268,6 +269,9 @@ class MetaStore extends ChangeNotifier {
 
   /// Gästeliste der Akte [akte] (leer, wenn es keine gibt).
   GaesteListe gaesteliste(String akte) => _gaeste[akte] ?? const GaesteListe();
+
+  /// Fall-Code der Druckmappe von [akte], solange kein neuer Fall gezogen wird.
+  String? druckCode(String akte) => _druckCodes[akte];
 
   /// Zeigt der nächste Abend Hinweise für Neulinge? Am Anfang ja, nach dem ersten gebuchten Abend nicht mehr.
   bool get hinweiseAn => _hinweiseAn;
@@ -330,6 +334,13 @@ class MetaStore extends ChangeNotifier {
   }
 
   void _schreibeHinweise() => _put('hinweise', jsonEncode({'an': _hinweiseAn, 'gelesen': _hinweise.toList()}));
+
+  /// Merkt sich den Fall-Code der Druckmappe. Still, weil nur sie ihn zeigt.
+  void setzeDruckCode(String akte, String code) {
+    if (_druckCodes[akte] == code) return;
+    _druckCodes[akte] = code;
+    _put('druckcodes', jsonEncode(_druckCodes));
+  }
 
   /// Legt die Gästeliste der Akte [akte] ab; eine leere Liste löscht sie.
   void setzeGaesteliste(String akte, GaesteListe liste) {
@@ -629,6 +640,7 @@ class MetaStore extends ChangeNotifier {
     _leseKarten();
     _leseGaeste();
     _leseHinweise();
+    _leseDruckCodes();
     try {
       final n = _get('name');
       _name = (n == null || n.isEmpty) ? null : n;
@@ -759,6 +771,16 @@ class MetaStore extends ChangeNotifier {
       _hinweise.addAll((j['gelesen'] as List? ?? const []).cast<String>());
     } catch (e) {
       debugPrint('Meta: Hinweise nicht lesbar ($e)');
+    }
+  }
+
+  void _leseDruckCodes() {
+    try {
+      final raw = _get('druckcodes');
+      if (raw == null || raw.isEmpty) return;
+      _druckCodes.addAll((jsonDecode(raw) as Map).cast<String, String>());
+    } catch (e) {
+      debugPrint('Meta: Druckmappen nicht lesbar ($e)');
     }
   }
 

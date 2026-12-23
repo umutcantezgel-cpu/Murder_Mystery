@@ -109,6 +109,10 @@
     {
       "datei": "ui-druck-steckbrief.json",
       "bereich": "ui"
+    },
+    {
+      "datei": "ui-druckspiel.json",
+      "bereich": "ui"
     }
   ]
 }

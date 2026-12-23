@@ -99,13 +99,21 @@ Beim Start öffnet sich die **Detektei**. Beim allerersten Start fragt sie nach 
 - **Kampagne**: Die acht Akten in Reihenfolge. Tippe eine Akte an, dann auf **Diese Akte spielen**.
 - **PDFs zum Ausdrucken**: Der Knopf steht ganz oben, gleich unter dem Schriftzug **MORDAKTE** und vor deinem
   Dienstausweis, also ohne Rollen im ersten Bildschirm. Er öffnet die **Druckmappe** des Schlosskellers mit dem
-  Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht auch unter der Mappe jeder Akte mit
-  Druckfassung (bisher nur der Schlosskeller) und unten auf der Seite der Akte. In der Druckmappe stellst du unter
+  Druckspiel, dem **Kammerspiel** für 6 bis 20 Personen. Derselbe Knopf steht auch unter der Mappe des
+  Schlosskellers und unten auf der Seite jeder Akte. In der Druckmappe des Schlosskellers stellst du unter
   **Personen am Tisch** die Zahl ein (Rollen, Detektiv und Erzähler zusammen) und unter **Wer ermittelt?**
   **Detektiv** oder **Detektivin**. Einen Fall wählst du nicht, das Kammerspiel hat einen festen Fall. Dann tippst du
   unten auf **Druckmappe vorbereiten**. Die Tafel **Kammerspiel** bietet **Alles in einer Datei**, einen Knopf je
   Teil und unter **Rollenhefte einzeln senden** je Rolle **Senden an …**. Eine Erzählerakte gibt es dort nicht
   (Abschnitt 5.4). Dabei entsteht kein Abend.
+
+  Die **anderen sieben Akten** haben ihre Druckmappe auf der Seite der Akte. Dort gibt es kein Kammerspiel, sondern
+  den Abend der App auf Papier, für 6 bis 10 Personen, im Gewölbe bis 22. Du stellst Personen und Ermittler ein,
+  darunter stehen gleich die Dateien. Der **Fall-Code** bestimmt, wer es war. Die App merkt ihn sich je Akte, damit ein
+  nachgedrucktes Heft zu den anderen passt. **Neuen Fall ziehen** mischt für den nächsten Abend neu, dann druckst du
+  alle Teile noch einmal. Das Gewölbe hat eine feste Lösung und darum diesen Knopf nicht. Das **Spielleitungsheft**
+  erklärt Vorbereitung und Ablauf und verrät die Lösung nicht.
+
   Jede Datei entsteht erst beim Tipp, das dauert einen Moment. Danach hängt es vom Gerät ab:
   - *Android-App:* Du tippst ein zweites Mal. **Herunterladen** öffnet den Speichern-Dialog des Systems: Ort wählen
     (meist „Downloads“), dann speichern; die App meldet „Gespeichert: …“. **Teilen** öffnet wie bisher das Teilen des
@@ -144,12 +152,12 @@ Tippe auf **Neuer Abend**. Der Assistent hat vier Schritte.
      keinen Erzähler-Platz; dort ermittelst du am Gastgeber-Gerät.
    - *Der Fall*: **Zufall** oder **Code eingeben**. Mit demselben fünfstelligen Fall-Code spielt ihr denselben
      Fall noch einmal.
-   - *Wie spielt ihr?* (Schlosskeller, nur bei „Ein Gerät reihum“): **Am Bildschirm** oder **Zum Drucken**.
-     **Zum Drucken** führt zur Druckmappe (Abschnitt 3). Das Druckspiel, das Kammerspiel für 6 bis 20 Personen, läuft
-     ganz auf Papier; die App erstellt nur die PDFs und begleitet den Abend nicht
-     ([Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md)). Wählst du **Zum Drucken**, verschwinden alle anderen
+   - *Wie spielt ihr?* (nur bei „Ein Gerät reihum“): **Am Bildschirm** oder **Zum Drucken**.
+     **Zum Drucken** führt zur Druckmappe der Akte (Abschnitt 3). Das Druckspiel läuft ganz auf Papier, im
+     Schlosskeller als Kammerspiel für 6 bis 20 Personen ([Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md)); die App
+     erstellt nur die PDFs und begleitet den Abend nicht. Wählst du **Zum Drucken**, verschwinden alle anderen
      Einstellungen: Personen und Detektiv stellst du in der Druckmappe ein. Dieselbe Druckmappe öffnet **PDFs zum
-     Ausdrucken** ganz oben in der Detektei.
+     Ausdrucken** auf der Seite der Akte.
    - *Länge des Abends* (Schlosskeller): **Kurzer Abend** oder **Langer Abend**. Der lange Abend ist ein
      Streifzug durch Schloss, Hof und Garten, mit Vorspiel am Anfang und Morgen am Ende.
    - *Einstimmung*: der Schalter **Vorgeschichte und Vorstellung**. Er ist anfangs an. Dann liest der Erzähler vor dem Auftakt eine kurze Vorgeschichte und stellt
@@ -701,7 +709,8 @@ Tippe eine Karte an, um sie ins Deck zu legen. Eine Karte gleicher Art ersetzt d
   **Kommissarin**. So heißt auch der Platz in Lobby, Tisch und „Wer macht was?“.
 - Bei der Rollenzahl zählen die Rollen ohne den Detektiv. Alle weiteren Figuren der Akte spielt das Spiel als Gäste ohne Spieler.
 - Jede Akte hat **Erkundungsorte** (Schlosskeller 8, Gewölbe 7, die sechs anderen je 6).
-- Den Schlosskeller gibt es auch als **Druckspiel** auf Papier, das **Kammerspiel** für 6 bis 20 Personen mit festem
+- Jede Akte lässt sich auch ganz auf Papier spielen (**PDFs zum Ausdrucken** auf der Seite der Akte, Abschnitt 3).
+- Der Schlosskeller hat dafür ein eigenes **Druckspiel**, das **Kammerspiel** für 6 bis 20 Personen mit festem
   Fall: **PDFs zum Ausdrucken** ganz oben in der Detektei, unter seiner Mappe oder auf der Seite der Akte öffnet die
   **Druckmappe** (Abschnitt 3, dort auch Herunterladen und Teilen je Gerät; siehe
   [Druckspiel Schlosskeller](partykrimi/ANLEITUNG.md)).

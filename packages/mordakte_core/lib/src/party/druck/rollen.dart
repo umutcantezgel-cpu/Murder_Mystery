@@ -55,22 +55,31 @@ Future<DruckDatei> rollenheftDatei(DruckKontext k, String rolle) => setzeDatei(
 /// Jede Fassung hat genau vier Seiten mit denselben Überschriften (E-036):
 /// Außenseite, Inhalt, Rundenwahl mit den Streifen A und B (E-039), Notizen. Eine Schriftgröße
 /// für alle vier bringt die längste Fassung auf ihre Seite; so verrät weder
-/// Seitenzahl noch Aufbau, welche Fassung die Täterfassung ist.
+/// Seitenzahl noch Aufbau, welche Fassung die Täterfassung ist. Ist eine Fassung
+/// auch in der kleinsten Schrift zu lang für eine Seite, steht „Was ich
+/// verberge“ in allen vier auf einer eigenen Seite und die Notizseite entfällt:
+/// Es bleiben vier Blätter, wie das Heft der Spielleitung sie zählt.
 void fassungen(pw.Document doc, DruckKontext k) {
   final fs = k.satz.fassungen;
   final hoehe = DruckStil.format.height - DruckStil.rand.top - DruckStil.rand.bottom - _fussRaum;
   double gemeinsam(pw.Widget Function(Fassung f, double g) bauen, double platz, String wo) => [
         for (final f in fs) k.stil.passendeGroesse((g) => bauen(f, g), DruckStil.breite, platz, wo: '$wo ${f.code}'),
       ].reduce(min);
-  final gInhalt = gemeinsam((f, g) => _fassungInhalt(k, f, g), hoehe, 'fassung');
+  final geteilt = fs.any((f) => k.stil.hoehe(_fassungInhalt(k, f, DruckStil.minGroesse), DruckStil.breite) > hoehe);
+  final inhalt = [
+    if (!geteilt) _fassungInhalt else ...[_fassungWissen, _fassungGeheim],
+  ];
+  final gInhalt = [for (final teil in inhalt) gemeinsam((f, g) => teil(k, f, g), hoehe, 'fassung')].reduce(min);
   final gWahl = gemeinsam((f, g) => _fassungWahl(k, f, g), hoehe - 2 * _streifenReiheHoehe - 6, 'rundenwahl');
   for (final f in fs) {
     doc.addPage(pw.Page(pageFormat: DruckStil.format, margin: DruckStil.rand, build: (c) => _fassungAussen(k, f)));
-    doc.addPage(pw.Page(
-      pageFormat: DruckStil.format,
-      margin: DruckStil.rand,
-      build: (c) => pw.Column(children: [_fassungInhalt(k, f, gInhalt), pw.Spacer(), k.stil.fuss(c, k.fallTitel)]),
-    ));
+    for (final teil in inhalt) {
+      doc.addPage(pw.Page(
+        pageFormat: DruckStil.format,
+        margin: DruckStil.rand,
+        build: (c) => pw.Column(children: [teil(k, f, gInhalt), pw.Spacer(), k.stil.fuss(c, k.fallTitel)]),
+      ));
+    }
     doc.addPage(pw.Page(
       pageFormat: DruckStil.format,
       margin: DruckStil.rand,
@@ -84,7 +93,7 @@ void fassungen(pw.Document doc, DruckKontext k) {
         k.stil.fuss(c, k.fallTitel),
       ]),
     ));
-    doc.addPage(_notizen(k));
+    if (!geteilt) doc.addPage(_notizen(k));
   }
 }
 
@@ -373,31 +382,40 @@ pw.Widget _fassungAussen(DruckKontext k, Fassung f) => pw.Column(
 /// eigene Überschrift; ihre Tat und Tarnung stehen unter „Was ich verberge“ (E-036).
 /// Jede Fassung beginnt und endet dort mit einem Satz an der gleichen Stelle; die
 /// Unschuldigen haben ihre Nacht als Chronik, damit die Seiten ähnlich dicht sind (E-039).
-pw.Widget _fassungInhalt(DruckKontext k, Fassung f, double g) {
+pw.Widget _fassungInhalt(DruckKontext k, Fassung f, double g) =>
+    _fassungSeite(k, f, [..._wissen(k, f, g), _geheim(k, f, g)]);
+
+/// Erste und zweite Hälfte einer langen Fassung (siehe [fassungen]).
+pw.Widget _fassungWissen(DruckKontext k, Fassung f, double g) => _fassungSeite(k, f, _wissen(k, f, g));
+pw.Widget _fassungGeheim(DruckKontext k, Fassung f, double g) => _fassungSeite(k, f, [_geheim(k, f, g)]);
+
+pw.Widget _fassungSeite(DruckKontext k, Fassung f, List<pw.Widget> abschnitte) => pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [k.stil.kopf(k.ui('ui.druck.fassung.marke'), k.figurName(f.rolle)), ...abschnitte],
+    );
+
+List<pw.Widget> _wissen(DruckKontext k, Fassung f, double g) => [
+      k.stil.abschnitt(k.ui('ui.druck.rollen.ziel'), [f.dossier.ziel], groesse: g),
+      k.stil.abschnitt(k.ui('ui.druck.rollen.weiss'), [for (final z in f.dossier.weiss) z.text], groesse: g),
+    ];
+
+pw.Widget _geheim(DruckKontext k, Fassung f, double g) {
   final d = f.dossier;
-  return pw.Column(
-    crossAxisAlignment: pw.CrossAxisAlignment.start,
-    children: [
-      k.stil.kopf(k.ui('ui.druck.fassung.marke'), k.figurName(f.rolle)),
-      k.stil.abschnitt(k.ui('ui.druck.rollen.ziel'), [d.ziel], groesse: g),
-      k.stil.abschnitt(k.ui('ui.druck.rollen.weiss'), [for (final z in d.weiss) z.text], groesse: g),
-      k.stil.abschnitt(
-        k.ui('ui.druck.rollen.verberge'),
-        [
-          k.ui(d.taeter ? 'ui.druck.fassung.taeter' : 'ui.druck.fassung.unschuldig'),
-          for (final z in d.tatwissen) z.text,
-          if (d.tarnung != null) d.tarnung!,
-          for (final z in d.verbirgt)
-            if (z.behauptung != null) ...[
-              k.ui('ui.druck.rollen.behauptet', {'behauptung': z.behauptung!}),
-              k.ui('ui.druck.rollen.wahrheit', {'wahrheit': z.text}),
-            ] else
-              z.text,
-          k.ui(d.taeter ? 'ui.druck.fassung.sabotage' : 'ui.druck.fassung.tipp'),
-        ],
-        groesse: g,
-      ),
+  return k.stil.abschnitt(
+    k.ui('ui.druck.rollen.verberge'),
+    [
+      k.ui(d.taeter ? 'ui.druck.fassung.taeter' : 'ui.druck.fassung.unschuldig'),
+      for (final z in d.tatwissen) z.text,
+      if (d.tarnung != null) d.tarnung!,
+      for (final z in d.verbirgt)
+        if (z.behauptung != null) ...[
+          k.ui('ui.druck.rollen.behauptet', {'behauptung': z.behauptung!}),
+          k.ui('ui.druck.rollen.wahrheit', {'wahrheit': z.text}),
+        ] else
+          z.text,
+      k.ui(d.taeter ? 'ui.druck.fassung.sabotage' : 'ui.druck.fassung.tipp'),
     ],
+    groesse: g,
   );
 }
 

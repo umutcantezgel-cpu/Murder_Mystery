@@ -20,8 +20,8 @@ L get _de => oberflaeche;
 /// Mit [druckspiel]: der Hinweis mit dem Fall-Code, „Alles in einer Datei“, die
 /// acht Teile (Dateinamen nur mit Nummer und Teil) und je Person ein Rollenheft
 /// zum Senden. Das ist das alte Druckspiel des Kernpfads `Spiel(druck: true)`:
-/// Die Rollenvergabe eines solchen Abends zeigt es; die Druckmappe der Akte
-/// bietet stattdessen das Kammerspiel an (B1, `KammerTafel`). Ohne
+/// Die Rollenvergabe eines solchen Abends zeigt es und die Druckmappe jeder Akte
+/// ohne Kammerspiel (sonst `KammerTafel`, B1). Ohne
 /// [druckspiel] (Abend am Bildschirm, reihum): nur das Erzählerheft mit
 /// Vorlesetexten und Tisch, ohne Fall-Code-Hinweis.
 ///
@@ -152,7 +152,7 @@ class _DruckTafelState extends State<DruckTafel> {
 
   /// Nur das Erzählerheft: Vorlesen und Tisch für einen Abend am Bildschirm.
   List<Widget> _erzaehlerheft() => [
-        Text(_de.druck_erzaehlerheft_hinweis, style: MPapierSchrift.text.copyWith(fontSize: 15)),
+        Text(s.befragungsmodell ? _de.druck_erzaehlerheft_hinweis : _de.druck_spielleitungsheft_hinweis, style: MPapierSchrift.text.copyWith(fontSize: 15)),
         const SizedBox(height: 14),
         Align(
           alignment: Alignment.centerLeft,

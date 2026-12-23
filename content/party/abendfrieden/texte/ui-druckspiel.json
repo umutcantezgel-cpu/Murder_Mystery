@@ -1,0 +1,55 @@
+{
+  "settingId": "abendfrieden",
+  "bereich": "ui",
+  "hinweis": "Bausteine des Abends auf Papier, die das gemeinsame Druckwerk (basis-ui) noch nicht kennt: Einstimmung und Erzählerheft.",
+  "eintraege": [
+    {
+      "id": "ui.druck.spielleitung.vorgeschichte",
+      "text": "Vorgeschichte"
+    },
+    {
+      "id": "ui.druck.spielleitung.vorgeschichte.hinweis",
+      "text": "Lies die Teile nacheinander vor. Die Kapiteltitel sind nur für dich."
+    },
+    {
+      "id": "ui.druck.spielleitung.vorstellung",
+      "text": "Vorstellung"
+    },
+    {
+      "id": "ui.druck.spielleitung.vorstellung.hinweis",
+      "text": "Lies jede Vorstellung vor und trag ein, wer die Figur spielt."
+    },
+    {
+      "id": "ui.druck.spielleitung.gespielt",
+      "text": "gespielt von:"
+    },
+    {
+      "id": "ui.druck.spielleitung.vorstellung.npc",
+      "text": "Für alle Figuren ohne Spieler"
+    },
+    {
+      "id": "ui.druck.spielleitung.vorstellung.detektiv",
+      "text": "Zum Schluss der Kommissar"
+    },
+    {
+      "id": "ui.druck.erzaehler.tisch",
+      "text": "Am Tisch"
+    },
+    {
+      "id": "ui.druck.erzaehler.tisch_zeile",
+      "text": "{sprecher} mit {partner}: {thema}"
+    },
+    {
+      "id": "ui.druck.erzaehler.dia",
+      "text": "Dia {nr}"
+    },
+    {
+      "id": "ui.druck.erzaehler.app",
+      "text": "Die App führt durch den Abend. Mit diesem Heft liest du vor und behältst den Tisch im Blick."
+    },
+    {
+      "id": "ui.druck.erzaehler.app_rest",
+      "text": "Entscheidungen, Gruppenwahl, Hinweis und Resümee zeigt die App. Den Hinweis siehst du dort nur kurz."
+    }
+  ]
+}

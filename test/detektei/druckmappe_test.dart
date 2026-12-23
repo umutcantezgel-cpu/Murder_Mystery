@@ -4,8 +4,8 @@
 // Personenzahl vor (an den Grenzen 6 und 20) und die Namen auf „Senden an …“. „Druckmappe
 // vorbereiten“ zeigt die KammerTafel für die eingestellten Werte, nie die alte
 // Druckfassung und nie die Erzählerakte. „Zurück“ führt dorthin, woher man kam. Eine
-// Akte ohne Kammerspiel hat keine Druckmappe. Inhalt und Schriften kommen aus dem
-// Bündel, wie im Browser.
+// Akte ohne Kammerspiel zeigt stattdessen ihr Druckspiel mit freiem Fall. Inhalt und
+// Schriften kommen aus dem Bündel, wie im Browser.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,7 +19,6 @@ import 'package:mordakte/party/datei_knopf.dart';
 import 'package:mordakte/party/druck_tafel.dart';
 import 'package:mordakte/party/kammer_laden.dart';
 import 'package:mordakte/party/kammer_tafel.dart';
-import 'package:mordakte/stil/stil.dart';
 import 'package:mordakte_core/kammer_io.dart' show ladeKammerInhalt;
 import 'package:mordakte_core/party_druck.dart' show kammerTeile;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,13 +29,13 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   /// Öffnet [ort] auf einem Handy (390 px) und wartet, bis [bereit] da ist.
-  Future<AppState> oeffnen(WidgetTester t, String ort, {Finder? bereit, GaesteListe? gaeste}) async {
+  Future<AppState> oeffnen(WidgetTester t, String ort, {Finder? bereit, GaesteListe? gaeste, String akte = 'schlosskeller'}) async {
     t.view.physicalSize = const Size(390, 844);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
     final meta = MetaStore.memory()..name = 'Test';
-    if (gaeste != null) meta.setzeGaesteliste('schlosskeller', gaeste);
+    if (gaeste != null) meta.setzeGaesteliste(akte, gaeste);
     final state = AppState(meta: meta, scenarios: const {});
     await t.runAsync(() async {
       await AktenKatalog.laden();
@@ -236,15 +235,40 @@ void main() {
     await schliessen(t, state);
   });
 
-  testWidgets('Eine Akte ohne Kammerspiel hat keine Druckmappe', (t) async {
-    final state = await oeffnen(t, Routes.druckmappeVon('blue_palm'), bereit: find.text(_de.detektei_druck_keine));
-    expect(find.text(_de.detektei_druck_keine), findsOneWidget);
+  testWidgets('Eine Akte ohne Kammerspiel zeigt ihr Druckspiel: Rollen, Detektiv und ein Fall, der gemerkt bleibt', (t) async {
+    final gaeste = GaesteListe.ausJson({
+      'personen': 5,
+      'gaeste': [{'name': 'Ayla', 'figur': 'viv'}],
+    });
+    final state = await oeffnen(t, Routes.druckmappeVon('blue_palm'), bereit: find.byType(DruckTafel), gaeste: gaeste, akte: 'blue_palm');
+    DruckTafel tafel() => t.widget<DruckTafel>(find.byType(DruckTafel));
+    expect(find.text(_de.druckspiel_hinweis), findsOneWidget, reason: 'Der Deckel nennt die Schritte dieser Mappe');
     expect(vorbereiten, findsNothing);
     expect(find.byType(KammerTafel), findsNothing);
-    expect(find.byType(DruckTafel), findsNothing);
-    expect(find.byType(MAktenmappe), findsOneWidget, reason: 'Der Deckel bleibt');
+
+    // Die Gästeliste gibt die Rollenzahl vor.
+    expect(find.text(_de.detektei_druck_personen_anzahl('7')), findsOneWidget);
+    expect(tafel().sitzung.einstellungen.rollen, 5);
+    expect(tafel().druckspiel, isTrue);
+    expect(find.text(_de.druck_senden_an('Ayla')), findsOneWidget);
+
+    // Andere Einstellungen ändern den Fall nicht, sonst passten nachgedruckte Hefte nicht mehr.
+    final code = tafel().sitzung.fallCode.code;
+    expect(state.meta.druckCode('blue_palm'), code);
+    await tippe(t, find.byTooltip(_de.detektei_druck_personen_mehr));
+    expect(tafel().sitzung.einstellungen.rollen, 6);
+    await tippe(t, find.text('Inspektor'));
+    expect(tafel().sitzung.einstellungen.detektiv, 'm');
+    expect(tafel().sitzung.fallCode.code, code);
+    expect(find.text(_de.druckspiel_fall_hinweis(code)), findsOneWidget);
+
+    await tippe(t, find.text(_de.druckspiel_fall_neu));
+    final neu = tafel().sitzung.fallCode.code;
+    expect(neu, isNot(code));
+    expect(state.meta.druckCode('blue_palm'), neu);
     await schliessen(t, state);
   });
+
 }
 
 /// Rollt [f] in die Mitte (über die Fußleiste) und tippt darauf.

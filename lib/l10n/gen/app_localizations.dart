@@ -3541,11 +3541,47 @@ abstract class L {
   /// **'Detektivin'**
   String get detektei_druck_detektiv_w;
 
-  /// Druckmappe einer Akte ohne Kammerspiel (nur über eine eingetippte Adresse erreichbar)
+  /// Nur in Sprachen mit einem Wort für beide, etwa „Inspector (he)“.
   ///
   /// In de, this message translates to:
-  /// **'Zu dieser Akte gibt es keine Druckmappe.'**
-  String get detektei_druck_keine;
+  /// **'{titel} (er)'**
+  String ermittler_er(String titel);
+
+  /// Gegenstück zu ermittler_er.
+  ///
+  /// In de, this message translates to:
+  /// **'{titel} (sie)'**
+  String ermittler_sie(String titel);
+
+  /// Anleitung auf dem Deckel der Druckmappe einer Akte mit freiem Fall. „Alles in einer Datei“ ist der Knopf darunter.
+  ///
+  /// In de, this message translates to:
+  /// **'So geht’s:\n1. Personen und Ermittler einstellen.\n2. „Alles in einer Datei“ antippen.\n3. Einseitig ausdrucken, ohne mitzulesen.\nDas Spielleitungsheft führt durch den Abend.'**
+  String get druckspiel_hinweis;
+
+  /// Unter der Personenzahl. detektiv: wie die Akte die Person nennt, die ermittelt, etwa Kommissar.
+  ///
+  /// In de, this message translates to:
+  /// **'{rollen} Rollen, {detektiv} und Spielleitung'**
+  String druckspiel_personen(String rollen, String detektiv);
+
+  /// Überschrift über Fall-Code und „Neuen Fall ziehen“.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall'**
+  String get druckspiel_fall;
+
+  /// No description provided for @druckspiel_fall_hinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Fall-Code {code}. Er bestimmt, wer es war, und bleibt gemerkt. So passt ein nachgedrucktes Heft zu den anderen.'**
+  String druckspiel_fall_hinweis(String code);
+
+  /// Knopf: andere Lösung für den nächsten Abend, alle Hefte müssen dann neu gedruckt werden.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuen Fall ziehen'**
+  String get druckspiel_fall_neu;
 
   /// No description provided for @abend_schritt.
   ///
@@ -3984,6 +4020,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Das Kammerspiel spielt ihr ganz auf Papier, die App begleitet den Abend nicht. Personen und Detektiv stellst du in der Druckmappe ein, dort entstehen die PDFs.'**
   String get abend_druck_mappe_hinweis;
+
+  /// Wie abend_druck_mappe_hinweis, für Akten ohne Kammerspiel
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Abend spielt ihr ganz auf Papier, die App begleitet ihn nicht. Personen und Detektiv stellst du in der Druckmappe ein, dort entstehen die PDFs.'**
+  String get abend_druck_papier_hinweis;
 
   /// Assistent, Untertitel der Einstellungen, solange „Zum Drucken“ gewählt ist (E17): Die übrigen Abschnitte entfallen, die Druckmappe stellt Personen und Detektiv ein
   ///
@@ -7242,6 +7284,12 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Für den Erzähler: alle Texte zum Vorlesen, der Tisch und die Antworten der Befragungen. Der Detektiv liest es nicht.'**
   String get druck_erzaehlerheft_hinweis;
+
+  /// Hinweis über dem Spielleitungsheft eines Abends am Bildschirm, in Akten ohne Befragungen.
+  ///
+  /// In de, this message translates to:
+  /// **'Für die Person, die vorliest: alle Texte zum Vorlesen und der Ablauf am Tisch. Die Lösung steht nicht darin.'**
+  String get druck_spielleitungsheft_hinweis;
 
   /// DruckTafel mit dem Schalter erzaehlerakte: Hinweis zur Erzählerakte (A-063), nur für die Person, die erzählt. Die Druckmappe setzt diese Tafel seit dem Kammerspiel nicht mehr ein (E16)
   ///

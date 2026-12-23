@@ -10,6 +10,8 @@ import '../../l10n/lookup.dart';
 import '../../l10n/sprache.dart';
 import '../../meta/gaesteliste.dart';
 import '../../meta/meta_store.dart' show MetaStore;
+import '../../party/ermittler_wahl.dart';
+import '../../party/kammer_laden.dart' show hatKammerspiel;
 import '../../party/sitzung.dart';
 import '../../stil/mappe/assistent_formular.dart';
 import '../../stil/stil.dart';
@@ -385,7 +387,7 @@ abstract class _Abschnitt extends StatelessWidget {
 /// Hinweis den Fall-Code.
 ///
 /// Im Assistenten ([zurDruckmappe], E17) führt „Zum Drucken“ zur Druckmappe der
-/// Akte: Die App begleitet das Kammerspiel nicht, und Personen und Detektiv
+/// Akte: Die App begleitet den Abend auf Papier nicht, und Personen und Detektiv
 /// stellt die Druckmappe selbst ein. Ist „Zum Drucken“ gewählt, bleibt darum nur
 /// die Wahl der Spielart mit ihrem Hinweis; alle Abschnitte eines Abends in der
 /// App entfallen. Der alte Einrichtungsbildschirm (`/party`) richtet die
@@ -728,7 +730,7 @@ class DetektivAbschnitt extends _Abschnitt {
         ueberschrift: s.ui('ui.einrichtung.detektiv'),
         kinder: [
           MAnkreuzWahl<String>(
-            optionen: [('m', s.ui('ui.einrichtung.detektiv_m')), ('w', s.ui('ui.einrichtung.detektiv_w'))],
+            optionen: ermittlerWahl(s.ui),
             gewaehlt: werte.detektiv,
             onWahl: werte.setzeDetektiv,
           ),
@@ -833,7 +835,7 @@ class SpielartAbschnitt extends _Abschnitt {
           if (werte.spielart == Spielart.druck) ...[
             const SizedBox(height: MMass.s8),
             if (zurDruckmappe)
-              Text(_texte(context).abend_druck_mappe_hinweis, key: const ValueKey('druck-mappe-hinweis'), style: MPapierSchrift.leise)
+              Text(hatKammerspiel(s.daten.fall) ? _texte(context).abend_druck_mappe_hinweis : _texte(context).abend_druck_papier_hinweis, key: const ValueKey('druck-mappe-hinweis'), style: MPapierSchrift.leise)
             else ...[
               Text(s.ui('ui.einrichtung.druck_hinweis'), style: MPapierSchrift.leise),
               const SizedBox(height: MMass.s4),

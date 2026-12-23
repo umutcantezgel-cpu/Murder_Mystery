@@ -9,9 +9,20 @@ import 'package:test/test.dart';
 
 import 'kanon_hilfe.dart' show leseJson, repoWurzel;
 
-/// Texte der Einstimmung und der Steckbriefe, die später dazukamen (eigene Dateien
-/// `ui-einstimmung.json` und `ui-druck-steckbrief.json`).
-const _neu = ['ui.einstimmung.', 'ui.druck.steckbrief.', 'ui.druck.uebersicht.', 'ui.druck.datei.uebersicht', 'ui.druck.datei.steckbriefe', 'ui.druck.datei.alles'];
+/// Texte der Einstimmung, der Steckbriefe und der Druckmappe, die später dazukamen (eigene
+/// Dateien `ui-einstimmung.json`, `ui-druck-steckbrief.json` und `ui-druckspiel.json`).
+const _neu = [
+  'ui.druck.erzaehler.',
+  'ui.druck.spielleitung.vorgeschichte',
+  'ui.druck.spielleitung.vorstellung',
+  'ui.druck.spielleitung.gespielt',
+  'ui.einstimmung.',
+  'ui.druck.steckbrief.',
+  'ui.druck.uebersicht.',
+  'ui.druck.datei.uebersicht',
+  'ui.druck.datei.steckbriefe',
+  'ui.druck.datei.alles',
+];
 
 /// Prüfsumme über alle `ui.*`-Bausteine außer [_neu], sortiert nach Kennung.
 String uiPruefsumme(String akte) {
@@ -32,8 +43,11 @@ const _soll = {
 void main() {
   for (final e in _soll.entries) {
     test('ui-Texte von ${e.key} sind unverändert (A-061)', () {
-      expect(uiPruefsumme(e.key), e.value,
-          reason: 'Die ui-Texte der übrigen Akten bleiben bytegleich. Neue Texte gehören in die ARB oder in neue Dateien.');
+      expect(
+        uiPruefsumme(e.key),
+        e.value,
+        reason: 'Die ui-Texte der übrigen Akten bleiben bytegleich. Neue Texte gehören in die ARB oder in neue Dateien.',
+      );
     });
   }
 }

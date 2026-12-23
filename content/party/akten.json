@@ -28,11 +28,12 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
+        "druckspiel",
         "steckbriefe",
         "klassen",
         "einstimmung"
       ],
-      "inhalt": "6a109f88399a9a24"
+      "inhalt": "a38b0b5d58761dfd"
     },
     {
       "id": "ravensmoor",
@@ -42,11 +43,12 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
+        "druckspiel",
         "steckbriefe",
         "klassen",
         "einstimmung"
       ],
-      "inhalt": "c4f3f237424c2d9b"
+      "inhalt": "deb2f228223ee43b"
     },
     {
       "id": "nachtexpress",
@@ -56,11 +58,12 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/nachtexpress.json",
       "faehigkeiten": [
+        "druckspiel",
         "steckbriefe",
         "klassen",
         "einstimmung"
       ],
-      "inhalt": "e7b6542e01c8e00c"
+      "inhalt": "7804177b229a663a"
     },
     {
       "id": "blue_palm",
@@ -70,11 +73,12 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/blue_palm.json",
       "faehigkeiten": [
+        "druckspiel",
         "steckbriefe",
         "klassen",
         "einstimmung"
       ],
-      "inhalt": "410e38c8fe1beceb"
+      "inhalt": "b1261cefda9aa513"
     },
     {
       "id": "sendeschluss",
@@ -84,12 +88,13 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
+        "druckspiel",
         "steckbriefe",
         "klassen",
         "diashow",
         "einstimmung"
       ],
-      "inhalt": "6d11bf7aa0ca6d0b"
+      "inhalt": "49ecb8653da02cec"
     },
     {
       "id": "abendfrieden",
@@ -99,12 +104,13 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
+        "druckspiel",
         "steckbriefe",
         "klassen",
         "diashow",
         "einstimmung"
       ],
-      "inhalt": "bbc3a14d467ddb9b"
+      "inhalt": "eb7c93b7ec9c0a53"
     },
     {
       "id": "siegel",
@@ -114,12 +120,13 @@
       "freiAb": 0,
       "vorlage": "content/scenarios/ravensmoor.json",
       "faehigkeiten": [
+        "druckspiel",
         "steckbriefe",
         "klassen",
         "diashow",
         "einstimmung"
       ],
-      "inhalt": "29aa5954d787260d"
+      "inhalt": "603afdd3ed5ae8aa"
     }
   ]
 }
