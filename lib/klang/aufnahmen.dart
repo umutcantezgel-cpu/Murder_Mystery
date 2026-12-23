@@ -7,6 +7,12 @@ import 'package:flutter/services.dart' show rootBundle;
 /// [klang] ([mal]-mal), der Erzähler schweigt dafür [halt] Millisekunden.
 typedef Einsatz = ({int ms, String klang, double laut, int halt, int mal});
 
+/// Liest einen [Einsatz], wie ihn die Werkstatt schreibt: `[ms, klang, laut, halt, mal]`.
+Einsatz einsatzAus(Object? roh) => switch (roh) {
+  [int ms, String klang, num laut, int halt, int mal] => (ms: ms, klang: klang, laut: laut.toDouble(), halt: halt, mal: mal),
+  _ => throw FormatException('Einsatz erwartet: $roh'),
+};
+
 /// Aufnahmen der Erzählerstimme: welche Bausteine welcher Akte eingesprochen
 /// sind. Gebacken von `packages/mordakte_klang/werkstatt/stimme.py` nach
 /// `assets/klang/stimme/<akte>/`, dazu ein Verzeichnis mit einer Prüfsumme je
@@ -63,9 +69,7 @@ class Aufnahmen {
       for (final MapEntry(key: platz, value: texte) in (jsonDecode(json) as Map<String, dynamic>).entries)
         for (final MapEntry(key: kennung, value: Map szene) in (texte as Map<String, dynamic>).entries)
           if (_verzeichnis[platz]?[kennung] == szene['p'])
-            '$_ordner/$platz/${_name(kennung)}.ogg': [
-              for (final [int ms, String klang, num laut, int halt, int mal] in szene['e'] as List) (ms: ms, klang: klang, laut: laut.toDouble(), halt: halt, mal: mal),
-            ],
+            '$_ordner/$platz/${_name(kennung)}.ogg': [...(szene['e'] as List).map(einsatzAus)],
     };
   }
 

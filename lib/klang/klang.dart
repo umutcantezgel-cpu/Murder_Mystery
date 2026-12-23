@@ -3,10 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart' show MethodChannel;
+import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -157,6 +157,7 @@ class Klang {
     if (wert && _gestartet) unawaited(_hochfahren());
     _atmoStellen();
     _musikStellen();
+    dauertoene(_dauer);
     if (!wert) {
       _stichStoppen();
       aufnahmeStopp();
@@ -239,8 +240,8 @@ class Klang {
     if (_verborgen == ja) return;
     _verborgen = ja;
     if (!_bereit) return;
-    for (final h in [_atmoGriff, ..._ortGriffe.values, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
-      if (h != null) _versuche((s) => s.setPause(h, ja));
+    for (final h in [_atmoGriff, ..._ortGriffe.values, ..._dauerGriffe.values, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
+      if (h != null) _versuche((s) => s.setPause(h, ja || h == _aufnahmeGriff && _angehalten));
     }
   }
 
@@ -287,6 +288,13 @@ class Klang {
       final hoehe = _musikalisch.contains(name) ? tonhoehe * math.pow(2, tonart / 12) : tonhoehe * (1 + (_zufall.nextDouble() * 2 - 1) * streuung);
       if ((hoehe - 1).abs() > 0.001) s.setRelativePlaySpeed(h, hoehe.toDouble());
     });
+  }
+
+  /// Eine Taste anschlagen: [midi] ist der Ton (69 ist A4), [art] `klavier`
+  /// oder `spieluhr`. Gut zwischen 54 und 90.
+  void taste(int midi, {String art = 'klavier', double laut = 1}) {
+    final mitte = tastenMitte.reduce((a, b) => (midi - a).abs() <= (midi - b).abs() ? a : b);
+    spiele('taste_${art}_$mitte', laut: laut, streuung: 0, tonhoehe: math.pow(2, (midi - mitte) / 12).toDouble(), spuerbar: false);
   }
 
   // --- Atmosphäre --------------------------------------------------------------------
@@ -435,6 +443,44 @@ class Klang {
     }
   }
 
+  // --- Dauertöne einer Szene ------------------------------------------------------------------
+
+  Map<String, ({double laut, double tonhoehe})> _dauer = const {};
+  final Map<String, SoundHandle> _dauerGriffe = {};
+
+  /// Schleifen, die eine Szene selbst steuert (`quelle_band`, `quelle_brummen`
+  /// …), jede mit Lautstärke und Tonhöhe. Was fehlt, verklingt; ohne Angabe
+  /// verklingt alles.
+  void dauertoene([Map<String, ({double laut, double tonhoehe})> neu = const {}]) {
+    _dauer = neu;
+    if (!_bereit) return;
+    const weich = Duration(milliseconds: 90);
+    final soll = an.value ? neu : const <String, ({double laut, double tonhoehe})>{};
+    for (final name in [..._dauerGriffe.keys]) {
+      if (!soll.containsKey(name)) _ausblenden(_dauerGriffe.remove(name)!, const Duration(milliseconds: 220));
+    }
+    for (final MapEntry(key: name, value: (:laut, :tonhoehe)) in soll.entries) {
+      final h = _dauerGriffe[name];
+      if (h != null) {
+        _versuche((s) {
+          s.fadeVolume(h, laut * effekte, weich);
+          s.setRelativePlaySpeed(h, tonhoehe);
+        });
+        continue;
+      }
+      unawaited(_hole(name).then((q) {
+        final jetzt = _dauer[name];
+        if (q == null || jetzt == null || !an.value || _dauerGriffe.containsKey(name)) return;
+        _versuche((s) {
+          final h = _dauerGriffe[name] = s.play(q, volume: 0, looping: true, paused: _verborgen);
+          s.setProtectVoice(h, true);
+          s.setRelativePlaySpeed(h, jetzt.tonhoehe);
+          s.fadeVolume(h, jetzt.laut * effekte, const Duration(milliseconds: 160));
+        });
+      }));
+    }
+  }
+
   // --- Musik -------------------------------------------------------------------------------
 
   _Lauf? _lauf;
@@ -473,19 +519,20 @@ class Klang {
   Timer? _stimmePause;
 
   /// Die Vorlesestimme beginnt oder endet: Musik und Atmosphäre machen Platz.
-  /// Zwischen zwei Texten bleiben sie leise, damit sie nicht aufwogen.
-  void stimmeSpricht(bool ja) {
+  /// Zwischen zwei Texten bleiben sie leise, damit sie nicht aufwogen. [allein]:
+  /// Die Aufnahme bringt ihre eigene Musik mit, alles andere schweigt.
+  void stimmeSpricht(bool ja, {bool allein = false}) {
     _stimmePause?.cancel();
     _stimmePause = null;
     if (ja) {
-      _unterStimmePegeln(true);
+      _unterStimmePegeln(true, allein: allein);
     } else if (_unterStimme < 1) {
       _stimmePause = Timer(const Duration(milliseconds: 700), () => _unterStimmePegeln(false));
     }
   }
 
-  void _unterStimmePegeln(bool ja) {
-    final neu = ja ? 0.35 : 1.0;
+  void _unterStimmePegeln(bool ja, {bool allein = false}) {
+    final neu = !ja ? 1.0 : allein ? 0.0 : 0.35;
     if (neu == _unterStimme) return;
     _unterStimme = neu;
     final dauer = Duration(milliseconds: ja ? 350 : 1400);
@@ -549,25 +596,44 @@ class Klang {
   // --- Erzählerstimme -------------------------------------------------------------------
 
   SoundHandle? _aufnahmeGriff;
+  bool _angehalten = false;
   int _aufnahmeNummer = 0;
 
   /// Spielt die Aufnahme [datei] der Erzählerstimme. `true`, wenn sie bis zum
   /// Ende lief; `false` nach [aufnahmeStopp], ohne Ton und bei Fehlern.
-  Future<bool> sprichAufnahme(String datei) async {
+  Future<bool> sprichAufnahme(String datei) {
+    final ort = Aufnahmen.instanz.ort?.call(datei);
+    return _sprich(datei, Aufnahmen.instanz.einsaetze(datei), (s) => ort == null ? s.loadAsset(datei, mode: LoadMode.disk) : s.loadFile(ort, mode: LoadMode.disk));
+  }
+
+  /// Dasselbe für eine Aufnahme aus dem Speicher (Zeile eines Kapitelbands).
+  /// [name] unterscheidet sie von anderen.
+  /// [ab] beginnt mittendrin.
+  Future<bool> sprichDaten(String name, Uint8List daten, {List<Einsatz> einsaetze = const [], Duration ab = Duration.zero}) => _sprich(name, einsaetze, (s) => s.loadMem(name, daten, mode: LoadMode.disk), ab: ab);
+
+  /// Inhalt einer Datei aus der App oder, wenn sie nachgeladen wurde, vom Gerät.
+  Future<Uint8List> rohdaten(String datei) async {
+    final ort = Aufnahmen.instanz.ort?.call(datei);
+    return ort == null ? Uint8List.sublistView(await rootBundle.load(datei)) : dateiLesen(ort);
+  }
+
+  Future<bool> _sprich(String datei, List<Einsatz> einsaetze, Future<AudioSource> Function(SoLoud s) laden, {Duration ab = Duration.zero}) async {
     if (!_bereit || !an.value) return false;
     aufnahmeStopp();
+    _angehalten = false;
     final nummer = _aufnahmeNummer;
     if (protokoll) debugPrint('KLANG stimme=$datei');
     AudioSource? quelle;
     try {
       final s = SoLoud.instance;
-      final ort = Aufnahmen.instanz.ort?.call(datei);
-      quelle = ort == null ? await s.loadAsset(datei, mode: LoadMode.disk) : await s.loadFile(ort, mode: LoadMode.disk);
+      quelle = await laden(s);
       if (nummer != _aufnahmeNummer) return false;
       final ende = quelle.allInstancesFinished.first;
-      final h = _aufnahmeGriff = s.play(quelle, volume: stimme, paused: _verborgen);
+      final h = _aufnahmeGriff = s.play(quelle, volume: stimme * _aufnahmePegel, paused: _verborgen || _angehalten);
       s.setProtectVoice(h, true);
-      _szeneBeginnen(h, Aufnahmen.instanz.einsaetze(datei));
+      if (_tempo != 1) s.setRelativePlaySpeed(h, _tempo);
+      if (ab > Duration.zero) s.seek(h, ab);
+      _szeneBeginnen(h, einsaetze);
       await ende;
       if (nummer != _aufnahmeNummer) return false;
       _aufnahmeGriff = null;
@@ -580,6 +646,44 @@ class Klang {
       final q = quelle;
       if (q != null) unawaited(SoLoud.instance.disposeSource(q).catchError((_) {}));
     }
+  }
+
+  double _tempo = 1, _aufnahmePegel = 1;
+
+  /// Wie schnell diese und jede weitere Aufnahme läuft: 1 ist richtig, 0.5 halb
+  /// so schnell und eine Oktave tiefer, wie bei einem Tonband. [pegel] nimmt sie
+  /// zurück. Wer das verstellt, stellt es wieder auf 1.
+  void aufnahmeTempo(double tempo, {double pegel = 1}) {
+    _tempo = tempo.clamp(0.25, 4);
+    _aufnahmePegel = pegel;
+    final h = _aufnahmeGriff;
+    if (h == null) return;
+    _versuche((s) {
+      s.setRelativePlaySpeed(h, _tempo);
+      s.setVolume(h, stimme * pegel);
+    });
+  }
+
+  /// Hält die laufende Aufnahme an oder lässt sie weiterlaufen.
+  void aufnahmeRuht(bool ja) {
+    _angehalten = ja;
+    final h = _aufnahmeGriff;
+    if (h != null) _versuche((s) => s.setPause(h, ja || _verborgen));
+  }
+
+  /// Wo die laufende Aufnahme gerade ist, oder `null`, wenn keine läuft.
+  Duration? get aufnahmeStelle {
+    final h = _aufnahmeGriff;
+    if (h == null) return null;
+    Duration? stelle;
+    _versuche((s) => stelle = s.getPosition(h));
+    return stelle;
+  }
+
+  /// Springt in der laufenden Aufnahme, etwa im Mitlesetext einer Sendung.
+  void aufnahmeSpringt(Duration stelle) {
+    final h = _aufnahmeGriff;
+    if (h != null) _versuche((s) => s.seek(h, stelle));
   }
 
   /// Kurzer Satz des Erzählers zwischendurch ([Aufnahmen.ansage]). Liest

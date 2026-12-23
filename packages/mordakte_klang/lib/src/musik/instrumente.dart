@@ -836,6 +836,30 @@ Probe randschlag(double f0, double dauer, double v, KlangZufall z) {
   return q;
 }
 
+/// Papierschere: Die Klingen gleiten kurz aneinander, dann schnappen sie zu.
+/// [f0] färbt das Schnappen (höher: kleinere Schere), [dauer] über einem halben
+/// Schlag zieht den Schnitt in die Länge.
+Probe schere(double f0, double dauer, double v, KlangZufall z) {
+  final zug = dauer > 0.5 ? 0.16 : 0.042;
+  final p = Probe.neu(zug + 0.3), n = (zug * musikRate).round(), g = f0 / 440;
+  for (final (k, x) in [p.l, p.r].indexed) {
+    final hell = Filter.band(5200, q: 0.9), stahl = Filter.band(8300, q: 2.2);
+    for (var i = 0; i < n; i++) {
+      final t = i / n, r = z.rauschen();
+      // Die Klingen reiben ungleichmäßig, zum Ende hin schneller und heller.
+      final reiben = 0.55 + 0.45 * math.sin(zweiPi * (9 + 16 * t) * t + k * 0.6);
+      x[i] += (hell.schritt(r) * 0.15 * (1 - 0.4 * t) + stahl.schritt(r) * 0.2 * t) * reiben * v * math.min(1, t * 5);
+    }
+    final ab = Float64List.sublistView(x, n);
+    for (final (f, a, t60) in [(2380.0, 0.2, 0.07), (3710.0, 0.17, 0.09), (5230.0, 0.12, 0.06), (7640.0, 0.08, 0.05)]) {
+      mode(ab, f * g * (1 + 0.004 * k), a * v, t60);
+    }
+    _geraeusch(ab, z, 0.34 * v, 0.0025, () => Filter.hoch(2600));
+  }
+  kanten(p, ein: 0.002, aus: 0.03);
+  return p;
+}
+
 /// Weiche große Trommel.
 Probe grossetrommel(double f0, double dauer, double v, KlangZufall z) {
   final p = Float64List((0.9 * musikRate).round());

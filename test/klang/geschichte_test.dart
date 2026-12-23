@@ -1,0 +1,46 @@
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/klang/geschichte.dart';
+import 'package:mordakte/klang/regie.dart';
+
+void main() {
+  test('Zu jeder Szene eines Kapitels gibt es Musik und Atmosphäre, in jeder Akte und ohne', () {
+    bool da(String name) => File('assets/klang/musik/$name.ogg').existsSync();
+    for (final akte in [...akteKlang.keys, null, 'noch_ohne_musik']) {
+      for (final s in Kapitelszene.values) {
+        final b = kapitelKlang(akte, s, druck: 1);
+        expect(da('musik_${b.musik}'), isTrue, reason: '$akte $s');
+        if (b.zweispurig) expect(da('musik_${b.musik}_spannung'), isTrue, reason: '$akte $s');
+        for (final w in b.wechsel) {
+          expect(da('musik_$w'), isTrue, reason: '$akte $s');
+        }
+        if (b.atmosphaere != null) expect(da(b.atmosphaere!), isTrue, reason: '$akte $s');
+      }
+    }
+    for (final nr in ['', for (var i = 1; i <= 8; i++) '$i']) {
+      expect(da('stich_radio$nr'), isTrue);
+    }
+  });
+
+  testWidgets('Der Druck im Verhör blendet die zweite Spur ein, ein Rätsel darüber gibt die Musik zurück', (t) async {
+    final r = Musikregie.instanz..beginnen();
+    Widget bild({double druck = 0, bool raetsel = false}) => Column(
+          children: [
+            KapitelMusik(akte: 'ravensmoor', szene: Kapitelszene.verhoer, druck: druck, child: const SizedBox()),
+            if (raetsel) const KapitelMusik(akte: 'ravensmoor', szene: Kapitelszene.raetsel, child: SizedBox()),
+          ],
+        );
+    await t.pumpWidget(bild());
+    expect((r.bild.musik, r.bild.spannung), ('verhoer_schloss', 0));
+    await t.pumpWidget(bild(druck: 0.8));
+    expect((r.bild.musik, r.bild.spannung), ('verhoer_schloss', 0.8));
+    await t.pumpWidget(bild(druck: 0.8, raetsel: true));
+    expect(r.bild.musik, 'raetsel');
+    await t.pumpWidget(bild(druck: 0.9));
+    expect((r.bild.musik, r.bild.spannung), ('verhoer_schloss', 0.9));
+    await t.pumpWidget(const SizedBox());
+    expect(r.bild.musik, 'detektei');
+  });
+}

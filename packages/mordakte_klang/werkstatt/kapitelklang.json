@@ -1,0 +1,188 @@
+{
+ "geschichte_01": [
+  {"de": "Du läutest zweimal", "en": "You ring twice", "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "knallt unten eine Tür", "en": "a door slams downstairs", "klang": "fern_tuer", "laut": 1, "halt": 700},
+  {"de": "klingelt es am Empfang", "en": "the telephone at the front desk rings", "klang": "telefon", "laut": 0.6, "halt": 1700},
+  {"de": "Erst rauscht es", "en": "First there is a hiss", "klang": "szene_funk", "laut": 0.5, "halt": 1200},
+  {"de": "Es klickt", "en": "It clicks", "klang": "szene_klick", "laut": 0.9, "halt": 500},
+  {"de": "schwingen beide Flügel auf", "en": "both wings swing open", "klang": "szene_quietschen", "laut": 0.7, "halt": 900}
+ ],
+ "geschichte_02": [
+  {"de": "Dann läutet es noch einmal.", "en": "Then it rings again.", "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "Die Tür geht auf. Can", "en": "The door opens. Can", "klang": "tuer", "laut": 0.6, "halt": 900},
+  {"de": "Es klopft. Einmal, sehr leise.", "en": "There is a knock. Just one, very soft.", "klang": "klopfen", "laut": 0.4, "halt": 900},
+  {"de": "als es wieder zweimal läutet.", "en": "when the bell rings twice again.", "klang": "szene_klingel", "laut": 0.7, "halt": 1900},
+  {"de": "Es läutet elfmal.", "en": "It rings eleven times.", "klang": "telefon", "laut": 0.4, "halt": 1700},
+  {"de": "Er legt auf.", "en": "He hangs up.", "klang": "szene_klick", "laut": 0.7, "halt": 600},
+  {"de": "läutet es bei dir.", "en": "your own phone rings.", "klang": "telefon", "laut": 0.6, "halt": 1700}
+ ],
+ "ravensmoor_01": [
+  {"de": "Ein Gong schlägt", "en": "A gong sounds", "klang": "szene_gong", "laut": 0.8, "halt": 2300},
+  {"de": "knarrt eine Diele", "en": "A floorboard creaks", "klang": "fern_knarz", "laut": 0.9, "halt": 900},
+  {"de": "klopft mit der Gabel an sein Wasserglas", "en": "taps his water glass with a fork", "klang": "szene_glas", "laut": 0.7, "halt": 1100},
+  {"de": "hört man nur Löffel", "en": "nothing to be heard but spoons", "klang": "szene_klimpern", "laut": 0.5, "halt": 1000},
+  {"de": "hat seine Schere hervorgeholt", "en": "has taken out his scissors", "klang": "szene_schere", "laut": 0.8, "halt": 1000},
+  {"de": "Dann kommt ein Donner", "en": "Then comes thunder", "klang": "donner", "laut": 1, "halt": 1900},
+  {"de": "klirrt leise eine Tasse", "en": "a cup gives a soft clink", "klang": "szene_klirren", "laut": 0.6, "halt": 500},
+  {"de": "Eine Flasche klirrt", "en": "One bottle clinks", "klang": "szene_klirren", "laut": 0.9, "halt": 600},
+  {"de": "Die vierte Stufe knarrt", "en": "The fourth step creaks", "klang": "fern_knarz", "laut": 0.8, "halt": 700},
+  {"de": "Klick.", "en": "Click.", "klang": "szene_klick", "laut": 0.9, "halt": 500},
+  {"de": "schwarzes Papier mit deinem Gesicht", "en": "black paper with your face on it", "klang": "donner", "laut": 0.5, "halt": 1300}
+ ],
+ "ravensmoor_02": [
+  {"de": "Die Treppe knarrt auf der siebten Stufe und auf der vierten.", "en": "The stairs creak on the seventh step and on the fourth.", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "und eine Diele knarrt.", "en": "and a floorboard creaks.", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "Die Schere in seiner Westentasche klickt.", "en": "The scissors in his waistcoat pocket give a click.", "klang": "szene_schere", "laut": 0.3, "halt": 700},
+  {"de": "Und sehr, sehr gut.", "en": "And very, very well.", "klang": "szene_gesang", "laut": 0.6, "halt": 6500}
+ ],
+ "ravensmoor_03": [
+  {"de": "mitten im Moor ein Fenster aufgemacht.", "en": "opened a window in the middle of the moor.", "klang": "szene_gesang_hoch", "laut": 0.6, "halt": 6300},
+  {"de": "bis oben eine Tür klappt.", "en": "until a door bangs upstairs.", "klang": "fern_tuer", "laut": 0.9, "halt": 900},
+  {"de": "klappt Doktor Marsh ihren Chemiekasten zu.", "en": "Doctor Marsh snaps her chemistry case shut.", "klang": "stiftsitz", "laut": 0.9, "halt": 600}
+ ],
+ "ravensmoor_04": [
+  {"de": "Eine Diele knarrt unter deinem Fuß.", "en": "A floorboard creaks beneath your foot.", "klang": "fern_knarz", "laut": 1, "halt": 800},
+  {"de": "Der Deckel springt auf.", "en": "The lid springs open.", "klang": "stiftsitz", "laut": 0.8, "halt": 500},
+  {"de": "klingt es wie leiser Applaus.", "en": "it sounds like quiet applause.", "klang": "szene_klimpern", "laut": 0.5, "halt": 900},
+  {"de": "läutet im Speisesaal eine Glocke.", "en": "a bell rings in the dining room.", "klang": "szene_tischglocke", "laut": 0.6, "halt": 1500}
+ ],
+ "ravensmoor_05": [
+  {"de": "Du läutest die Tischglocke.", "en": "You ring the dinner bell.", "klang": "szene_tischglocke", "laut": 0.8, "halt": 1700},
+  {"de": "klopft mit dem Löffel an die Tasse.", "en": "taps her cup with her spoon.", "klang": "szene_glas", "laut": 0.6, "halt": 1000},
+  {"de": "Eine Weile hörst du nur Papier.", "en": "For a while you hear nothing but paper.", "klang": "blatt", "laut": 0.8, "halt": 900}
+ ],
+ "ravensmoor_06": [
+  {"de": "Dann ist es schwarz. Türen gehen, Dielen knarren.", "en": "Then it is black. Doors open and close, boards creak.", "klang": "fern_tuer", "laut": 0.8, "halt": 1100},
+  {"de": "Im Speisesaal klirrt Geschirr.", "en": "Dishes clink in the dining room.", "klang": "szene_klirren", "laut": 0.6, "halt": 700},
+  {"de": "Sie schlägt eine Taste an, ganz leise.", "en": "She strikes a key, very softly.", "klang": "taste_klavier_63", "laut": 0.5, "halt": 1500},
+  {"de": "Sie weint ein bisschen.", "en": "It cries a little.", "klang": "szene_quietschen", "laut": 0.35, "halt": 900},
+  {"de": "In der Halle knarrt genau eine Diele", "en": "Exactly one board creaks in the hall", "klang": "fern_knarz", "laut": 0.9, "halt": 800}
+ ],
+ "ravensmoor_07": [
+  {"de": "Es plätschert, es klappert, es plätschert.", "en": "A splash, a clink, a splash.", "klang": "szene_klimpern", "laut": 0.5, "halt": 900},
+  {"de": "Es klopft am Portal.", "en": "There is a knock at the front door.", "klang": "klopfen", "laut": 0.7, "halt": 1000},
+  {"de": "Es weint kaum noch.", "en": "The baby hardly cries at all.", "klang": "szene_quietschen", "laut": 0.16, "halt": 700},
+  {"de": "„Süße Lerche“, sehr langsam.", "en": "“Sweet Lark”, very slowly.", "klang": "szene_lerche", "laut": 0.7, "halt": 7500},
+  {"de": "Du hörst ein leises Klicken, wie von Metall auf Stein.", "en": "You hear a faint click, like metal on stone.", "klang": "stiftsitz", "laut": 0.5, "halt": 700},
+  {"de": "Dann kam der Donner.", "en": "Then came the thunder.", "klang": "donner", "laut": 0.6, "halt": 2000}
+ ],
+ "ravensmoor_08": [
+  {"de": "Sie singt sogar.", "en": "She even sings.", "klang": "szene_kuechenlied", "laut": 0.7, "halt": 4600},
+  {"de": "Irgendwo tropft es.", "en": "Something is dripping somewhere.", "klang": "szene_tropfen", "laut": 0.7, "halt": 1700},
+  {"de": "Lady Constance bricht das Siegel.", "en": "Lady Constance breaks the seal.", "klang": "siegel", "laut": 0.7, "halt": 700},
+  {"de": "Die Standuhr macht ein Geräusch.", "en": "The longcase clock makes a sound.", "klang": "szene_gong", "laut": 0.45, "halt": 1500},
+  {"de": "Es ist sehr still.", "en": "It is very quiet.", "klang": "stille", "laut": 0, "halt": 1400},
+  {"de": "Er schreibt einen Scheck.", "en": "He writes a cheque.", "klang": "feder", "laut": 0.6, "halt": 900},
+  {"de": "Mit einer kleinen Glocke!", "en": "With a little bell!", "klang": "szene_tischglocke", "laut": 0.3, "halt": 900},
+  {"de": "Tilly trägt Pells Schlüsselring am Gürtel.", "en": "Tilly is wearing Pell's key ring on her belt.", "klang": "szene_klimpern", "laut": 0.6, "halt": 700},
+  {"de": "Oben singt Mrs Hobbs eine neue Strophe.", "en": "Up above, Mrs Hobbs sings another verse.", "klang": "szene_kuechenlied", "laut": 0.45, "halt": 4600},
+  {"de": "Das Schloss schnappt zu.", "en": "The catch snaps shut.", "klang": "riegel", "laut": 0.7, "halt": 500},
+  {"de": "Nach einer Weile klirrt es, und Tilly setzt sich neben dich.", "en": "After a while there is a jingling, and Tilly sits down beside you.", "klang": "szene_klimpern", "laut": 0.45, "halt": 600},
+  {"de": "Kalte Luft kommt heraus, und dann fühlst du Papier.", "en": "Cold air comes out of it, and then you feel paper.", "klang": "blatt", "laut": 0.6, "halt": 500},
+  {"de": "Es knackt zweimal.", "en": "There are two cracks.", "klang": "stiftfall", "laut": 0.45, "halt": 700},
+  {"de": "Dieses hier drehst du nicht einmal um.", "en": "This one you don't even turn over.", "klang": "stille", "laut": 0, "halt": 1800}
+ ],
+ "gewoelbe_01": [
+  {"de": "Jonas kracht gegen Kunibert,", "en": "Jonas crashes into Kunibert,", "klang": "scheppern", "laut": 0.8, "halt": 2100},
+  {"de": "Es klappert wie ein Topfdeckel.", "en": "It clatters like a saucepan lid.", "klang": "szene_klirren", "laut": 0.7, "halt": 800}
+ ],
+ "gewoelbe_02": [
+  {"de": "Aus der Nische neben dir heult Wind.", "en": "Wind howls from the niche next to you.", "klang": "szene_wind", "laut": 0.7, "halt": 1400},
+  {"de": "Dann knallt es.", "en": "Then there is a bang.", "klang": "knall", "laut": 0.9, "halt": 1500},
+  {"de": "Hinter der Eichentür quietscht etwas.", "en": "Something squeaks behind the oak door.", "klang": "szene_quietschen", "laut": 0.6, "halt": 900},
+  {"de": "Dann klimpert es, hell, wie Silber auf Blech.", "en": "Then there is a clink, bright, like silver on tin.", "klang": "szene_klimpern", "laut": 0.7, "halt": 900},
+  {"de": "Ein Schlag.", "en": "A thud.", "klang": "szene_poltern", "laut": 0.8, "halt": 1300},
+  {"de": "Dann rasseln in der Nische die Ketten, und du hörst nichts mehr als Blech.", "en": "Then the chains start rattling in the niche, and all you can hear is metal.", "klang": "fern_kette", "laut": 1, "halt": 1600},
+  {"de": "und in der Nische rasseln Ketten.", "en": "and in the niche chains start to rattle.", "klang": "fern_kette", "laut": 0.9, "halt": 1300},
+  {"de": "Es schreit lang und hoch und direkt neben deinem Ohr.", "en": "It is long and high and right next to your ear.", "klang": "szene_geist", "laut": 0.8, "halt": 2900},
+  {"de": "Du hämmerst gegen die Tür.", "en": "You hammer on the door.", "klang": "klopfen", "laut": 1, "halt": 800},
+  {"de": "Die Eisentür quietscht wie eine Katze im Keller.", "en": "The iron door squeaks like a cat in a cellar.", "klang": "szene_quietschen", "laut": 1, "halt": 1100}
+ ],
+ "gewoelbe_03": [
+  {"de": "Diyars Handy piept.", "en": "Diyar’s phone beeps.", "klang": "szene_handy", "laut": 0.5, "halt": 700},
+  {"de": "Der Deckel knarrt, sobald du ihn nur ansiehst.", "en": "The lid creaks if you so much as look at it.", "klang": "fern_knarz", "laut": 0.8, "halt": 800},
+  {"de": "Die Lichterkette blinkt einmal, überlegt und bleibt an.", "en": "The fairy lights flicker once, think about it and stay on.", "klang": "szene_flackern", "laut": 0.4, "halt": 800}
+ ],
+ "gewoelbe_04": [
+  {"de": "Die Turmtür fällt zu.", "en": "The tower door falls shut.", "klang": "fern_tuer", "laut": 1, "halt": 1000},
+  {"de": "Diyars Handy piept.", "en": "Diyar’s phone beeps.", "klang": "szene_handy", "laut": 0.5, "halt": 700},
+  {"de": "dass seine große Uhr klappert.", "en": "that his big watch is rattling.", "klang": "szene_klimpern", "laut": 0.25, "halt": 700}
+ ],
+ "gewoelbe_05": [
+  {"de": "In deiner Tasche knistert ein Zettel.", "en": "A slip of paper rustles in your pocket.", "klang": "blatt", "laut": 0.5, "halt": 600}
+ ],
+ "gewoelbe_06": [
+  {"de": "Es klingt wie ein Topfdeckel.", "en": "It sounds like a saucepan lid.", "klang": "szene_klirren", "laut": 0.7, "halt": 700},
+  {"de": "Es quietscht.", "en": "It squeaks.", "klang": "szene_quietschen", "laut": 0.6, "halt": 900},
+  {"de": "Sie knarrt, und sie klirrt, und das alles um drei Uhr nachts.", "en": "The chest creaks and the cups clink, and all that at three in the morning.", "klang": "fern_knarz", "laut": 0.9, "halt": 900}
+ ],
+ "gewoelbe_07": [
+  {"de": "Pieps.", "en": "Beep.", "klang": "szene_piep", "laut": 0.6, "halt": 900}
+ ],
+ "gewoelbe_09": [
+  {"de": "Drei Sekunden lang ist in diesem Raum nur dieser eine Satz.", "en": "For three seconds there is nothing in this room but that one sentence.", "klang": "stille", "laut": 1, "halt": 3000},
+  {"de": "wird in Unterschartental ein Anrufbeantworter abgehört.", "en": "somebody in Unterschartental will listen to an answering machine.", "klang": "szene_piep", "laut": 0.3, "halt": 900},
+  {"de": "Es klopft am Kellerhals.", "en": "There is a knock at the cellar door.", "klang": "klopfen", "laut": 0.5, "halt": 900},
+  {"de": "Papier raschelt.", "en": "Paper rustles.", "klang": "blatt", "laut": 0.7, "halt": 700},
+  {"de": "Klick.", "en": "Click.", "klang": "szene_klick", "laut": 0.8, "halt": 600}
+ ],
+ "schlosskeller_01": [
+  {"de": "Das Licht geht einen Moment lang aus", "en": "The light goes out for a moment", "klang": "licht", "laut": 0.7, "halt": 700},
+  {"de": "zündet drei rote Kerzen an", "en": "lights three red candles", "klang": "streichholz", "laut": 0.7, "halt": 1200},
+  {"de": "von der jemand die Nadel nimmt", "en": "lifted the needle off", "klang": "nadel", "laut": 0.6, "halt": 800},
+  {"de": "geht jetzt ein leiser Wind", "en": "gentle wind now moves", "klang": "szene_wind", "laut": 0.5, "halt": 1300},
+  {"de": "Dann ein Knall.", "en": "Then a bang.", "klang": "knall", "laut": 0.8, "halt": 1400},
+  {"de": "Dann scheppert etwas über Stein", "en": "Then something clatters across stone", "klang": "scheppern", "laut": 0.9, "halt": 2200},
+  {"de": "Du klopfst gegen den Brustpanzer", "en": "You knock on the breastplate", "klang": "klopfen", "laut": 0.6, "halt": 700},
+  {"de": "raschelt es leise", "en": "a faint rustle", "klang": "blatt", "laut": 0.6, "halt": 700},
+  {"de": "Es klemmt", "en": "It is stuck", "klang": "szene_quietschen", "laut": 0.4, "halt": 700},
+  {"de": "quietscht in drei Tonlagen", "en": "squeaks in three pitches", "klang": "szene_quietschen", "laut": 0.8, "halt": 1000},
+  {"de": "Kalte Luft fegt durch", "en": "Cold air sweeps through", "klang": "szene_wind", "laut": 0.7, "halt": 1400}
+ ],
+ "schlosskeller_02": [
+  {"de": "Klick.", "en": "Click.", "klang": "licht", "laut": 0.8, "halt": 600},
+  {"de": "Die Bank sinkt", "en": "sinks to the floor", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "pfeift durch das Schlüsselloch", "en": "whistles through the keyhole", "klang": "szene_wind", "laut": 0.6, "halt": 1300},
+  {"de": "hustet hinter dir die Ritterrüstung", "en": "the suit of armour coughs", "klang": "szene_klimpern", "laut": 0.6, "halt": 900},
+  {"de": "Eine echte.", "en": "A real one.", "klang": "fern_kauz", "laut": 1, "halt": 1700},
+  {"de": "dann klimpert es davon", "en": "then it jingles away", "klang": "szene_klimpern", "laut": 0.5, "halt": 900}
+ ],
+ "schlosskeller_03": [
+  {"de": "Licht aus.", "en": "Lights out.", "klang": "licht", "laut": 0.8, "halt": 600},
+  {"de": "Die Bank knarrt", "en": "The bench creaks", "klang": "fern_knarz", "laut": 0.9, "halt": 900},
+  {"de": "Klick.", "en": "Click.", "klang": "szene_klick", "laut": 0.9, "halt": 600},
+  {"de": "Das Schloss springt auf", "en": "The lock springs open", "klang": "szene_klick", "laut": 0.9, "halt": 600},
+  {"de": "Es zieht.", "en": "There is a draught.", "klang": "szene_wind", "laut": 0.5, "halt": 1200},
+  {"de": "Es klemmt noch", "en": "It is still stuck", "klang": "szene_quietschen", "laut": 0.4, "halt": 700}
+ ],
+ "schlosskeller_04": [
+  {"de": "Neunzehn Löffel klappern", "en": "Nineteen spoons are clattering", "klang": "szene_klimpern", "laut": 0.6, "halt": 1100}
+ ],
+ "schlosskeller_05": [
+  {"de": "Er hebt die lose Scheibe an", "en": "He lifts the loose pane", "klang": "szene_glas", "laut": 0.35, "halt": 700},
+  {"de": "Pawel läutet mit einem Löffel an ein Glas.", "en": "Pawel taps a glass with a spoon.", "klang": "szene_glas", "laut": 0.9, "halt": 1000},
+  {"de": "eine Glasglocke darübergestellt", "en": "put a glass dome over it", "klang": "szene_glas", "laut": 0.4, "halt": 700}
+ ],
+ "schlosskeller_06": [
+  {"de": "Stühle rücken.", "en": "Chairs scrape.", "klang": "fern_knarz", "laut": 0.8, "halt": 900},
+  {"de": "einen winzigen Ton von sich.", "en": "they make a tiny sound.", "klang": "szene_klimpern", "laut": 0.35, "halt": 800},
+  {"de": "zieht ein kalter Hauch durch den Kaminsaal.", "en": "drifts through the fireplace hall from the tower passage.", "klang": "szene_wind", "laut": 0.6, "halt": 1300},
+  {"de": "Der dritte passt.", "en": "The third one fits.", "klang": "szene_klick", "laut": 0.9, "halt": 600},
+  {"de": "Das Tor geht eine Handbreit auf", "en": "The gate opens by a hand’s breadth", "klang": "szene_quietschen", "laut": 0.5, "halt": 900}
+ ],
+ "schlosskeller_07": [
+  {"de": "Man hört einen Bleistift.", "en": "You can hear a pencil.", "klang": "feder", "laut": 0.9, "halt": 1000}
+ ],
+ "schlosskeller_08": [
+  {"de": "Draußen knirscht der Streuwagen vorbei.", "en": "Outside, the gritting lorry crunches past.", "klang": "fern_auto", "laut": 1, "halt": 1800},
+  {"de": "Es klopft.", "en": "There is a knock.", "klang": "klopfen", "laut": 0.6, "halt": 1000},
+  {"de": "Das Außentor schwingt auf.", "en": "The outer gate swings open.", "klang": "szene_quietschen", "laut": 0.6, "halt": 1100},
+  {"de": "Es klickt, es knarrt", "en": "It clicks, it creaks", "klang": "szene_klick", "laut": 0.9, "halt": 700},
+  {"de": "Es rauscht nur, hier unten.", "en": "Down here it only hisses.", "klang": "szene_funk", "laut": 0.35, "halt": 1300},
+  {"de": "Neunzehn Handys klingeln, brummen und singen durcheinander.", "en": "Nineteen phones ring, buzz and sing all at once.", "klang": "szene_klingel", "laut": 0.5, "halt": 1500}
+ ],
+ "schlosskeller_09": [
+  {"de": "Dein Handy klingelt.", "en": "Your phone rings.", "klang": "telefon", "laut": 0.4, "halt": 1700},
+  {"de": "wie von einer Schere.", "en": "like scissors.", "klang": "szene_schere", "laut": 0.3, "halt": 1000}
+ ]
+}
