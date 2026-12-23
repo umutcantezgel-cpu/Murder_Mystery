@@ -55,5 +55,8 @@ String? beitrittsLink(String code, [Uri? seite]) {
   return '$basis#/beitreten?raum=$code';
 }
 
+/// Einladung zu „Gemeinsam ermitteln“: wie [beitrittsLink], führt aber zur Runde.
+String? rundenLink(String code, [Uri? seite]) => beitrittsLink(code, seite)?.replaceFirst('#/beitreten?', '#/gemeinsam?');
+
 /// Raumcode zum Anzeigen: `ABC-DEF`.
 String raumCodeAnzeige(String code) => code.length == 6 ? '${code.substring(0, 3)}-${code.substring(3)}' : code;

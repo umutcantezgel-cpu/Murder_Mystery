@@ -4,6 +4,8 @@ Quickest way to see the game: enter any name on first launch, then tap "Investig
 
 Online play needs a second device: on the first, tap "New evening", choose a case, then "Everyone on their own device" and "Open room". On the second, tap "Join" and enter the room code. There is no matchmaking, no chat and no user-generated content visible to strangers; the only free text is a player name shown to people who were given the room code.
 
+The long story: tap its banner on the start page ("Die andere Hälfte" in German). When a chapter is opened, the app downloads the voice recordings for that chapter from our own web server. These are audio files only, never code, and the chapter is fully playable without them. "Investigate together" lets up to four people play a chapter with a room code; they can send each other a few fixed phrases, no free text.
+
 The game does not generate any content with AI at runtime; bots follow fixed rules. Texts, artwork, music and voices were made beforehand with the help of AI tools and are part of the app.
 
 The privacy policy is also in the app: Profil, then "Datenschutz und Impressum".

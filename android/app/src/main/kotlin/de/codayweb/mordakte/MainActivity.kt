@@ -79,6 +79,7 @@ class MainActivity : FlutterActivity() {
         menue.dynamicShortcuts = liste.mapIndexed { rang, s ->
             val bild = when (s["id"]) {
                 "weiter" -> R.drawable.sprung_weiter
+                "geschichte" -> R.drawable.sprung_geschichte
                 "tag" -> R.drawable.sprung_tag
                 "mitspielen" -> R.drawable.sprung_mitspielen
                 else -> R.drawable.sprung_abend

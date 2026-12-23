@@ -59,11 +59,23 @@ class ErmittlungsStand extends ChangeNotifier {
   /// Fakten, die in spätere Kapitel mitkommen.
   List<Fakt> get bleibende => [for (final f in kapitel.fakten) if (f.bleibt && weiss(f.id)) f];
 
-  Ertrag _gib(List<String> gibt, List<Zeile> zeilen, {String? dazu}) {
+  /// Meldet jede gelesene Szene (Kennungen in `gemeinsam/szenen.dart`), damit
+  /// andere in der Runde mitlesen können.
+  void Function(String szene)? beiSzene;
+
+  Ertrag _gib(List<String> gibt, List<Zeile> zeilen, {String? dazu, String? szene}) {
     final neu = <Fakt>[];
     if (dazu != null) _merkmale.add(dazu);
+    // Was die anderen schon erlebt haben, bringt auch hier noch seine Funde mit.
+    final nachgeholt = _verpasst.remove(dazu);
+    if (zeilen.isNotEmpty) {
+      if (szene ?? dazu case final s?) beiSzene?.call(s);
+    }
     for (final g in gibt) {
-      if (!_merkmale.add(g)) continue;
+      if (!_merkmale.add(g)) {
+        if (nachgeholt && _ungelesen.contains(g)) neu.add(kapitel.faktVon[g]!);
+        continue;
+      }
       if (kapitel.faktVon[g] case final f?) {
         neu.add(f);
         _ungelesen.add(g);
@@ -71,6 +83,100 @@ class ErmittlungsStand extends ChangeNotifier {
     }
     notifyListeners();
     return (zeilen: zeilen, neu: neu);
+  }
+
+  // --- Gemeinsam ermitteln -----------------------------------------------------
+
+  /// Szenen, die nur die anderen gesehen haben.
+  final Set<String> _verpasst = {};
+
+  /// Ereignisse, die bei den anderen schon geschehen sind, in deren Reihenfolge.
+  final List<String> _angekuendigt = [];
+
+  Set<String> get merkmale => Set.unmodifiable(_merkmale);
+  bool verpasst(String merkmal) => _verpasst.contains(merkmal);
+  Iterable<String> get verpasste => _verpasst;
+
+  /// Die Szene wurde nun auch hier gelesen.
+  void gesehen(String merkmal) {
+    if (_verpasst.remove(merkmal)) notifyListeners();
+  }
+
+  /// Übernimmt, was die anderen herausgefunden haben. Ein Ereignis gilt erst,
+  /// wenn es auch hier gezeigt wurde. Zurück kommen neue Fakten, die nicht ohnehin
+  /// gleich in einer Szene auftauchen.
+  List<Fakt> uebernimm(Iterable<String> merkmale) {
+    final neu = <Fakt>[], spaeter = <String>{};
+    for (final m in merkmale) {
+      if (m.startsWith('ereignis:')) {
+        final e = kapitel.ereignisse.where((e) => 'ereignis:${e.id}' == m).firstOrNull;
+        if (e == null || weiss(m) || _angekuendigt.contains(e.id)) continue;
+        _angekuendigt.add(e.id);
+        _verpasst.add(m);
+        spaeter.addAll(e.gibt);
+      } else if (_merkmale.add(m)) {
+        if (kapitel.faktVon[m] case final f?) {
+          neu.add(f);
+          _ungelesen.add(m);
+        }
+        if (_istSzene(m)) _verpasst.add(m);
+        if (_wahlZu(m) case (_, final o)?) spaeter.addAll(o.gibt);
+      }
+    }
+    notifyListeners();
+    return [for (final f in neu) if (!spaeter.contains(f.id)) f];
+  }
+
+  static bool _istSzene(String m) => const ['stelle:', 'griff:', 'ding:', 'gruss:', 'thema:', 'verhoer:', 'raetsel:', 'schluss:', 'geprueft:', 'wahl:'].any(m.startsWith);
+
+  (Ereignis, WahlOption)? _wahlZu(String m) {
+    if (!m.startsWith('wahl:')) return null;
+    for (final e in kapitel.ereignisse) {
+      for (final o in e.wahl?.optionen ?? const <WahlOption>[]) {
+        if (m == 'wahl:${e.id}=${o.id}') return (e, o);
+      }
+    }
+    return null;
+  }
+
+  /// Eine Entscheidung, die gefallen ist, deren Folgen man hier aber noch nicht gesehen hat.
+  (Ereignis, WahlOption)? get entschieden {
+    for (final m in _verpasst) {
+      if (_wahlZu(m) case (final e, final o)? when weiss('ereignis:${e.id}')) return (e, o);
+    }
+    return null;
+  }
+
+  /// Was sich hin und her ändern kann: Verhör, Rätsel, Bericht, Möbel, Hilfen.
+  Map<String, Object?> get wechselndes => {
+        for (final e in _verhoer.entries) 'v:${e.key}': [e.value.runde, e.value.geduld, ...e.value.gehoert.toList()..sort()],
+        for (final e in _raetsel.entries) 'r:${e.key}': e.value,
+        for (final e in _bericht.entries) 'b:${e.key}': e.value,
+        for (final d in _umgelegt) 'd:$d': true,
+        for (final e in _hilfen.entries) 'h:${e.key}': e.value,
+      };
+
+  /// Setzt einen Eintrag aus [wechselndes]; `null` nimmt ihn weg.
+  void setze(String eintrag, Object? wert) {
+    final k = eintrag.substring(2);
+    switch (eintrag.substring(0, 2)) {
+      case 'v:':
+        final v = kapitel.verhoere.where((v) => v.id == k).firstOrNull;
+        if (wert is List && v != null && (wert[0] as int) < v.runden.length) {
+          _verhoer[k] = (runde: wert[0] as int, geduld: wert[1] as int, gehoert: {...wert.skip(2).cast<int>()});
+        } else {
+          _verhoer.remove(k);
+        }
+      case 'r:':
+        wert == null ? _raetsel.remove(k) : _raetsel[k] = wert;
+      case 'b:':
+        wert is int ? _bericht[k] = wert : _bericht.remove(k);
+      case 'd:':
+        wert == true ? _umgelegt.add(k) : _umgelegt.remove(k);
+      case 'h:':
+        if (wert is int) _hilfen[k] = math.max(wert, _hilfen[k] ?? 0);
+    }
+    notifyListeners();
   }
 
   /// Setzt ein Merkmal des Ablaufs (Vorspann gelesen).
@@ -145,7 +251,7 @@ class ErmittlungsStand extends ChangeNotifier {
 
   bool gefragt(Thema t) => weiss('thema:${t.id}');
 
-  bool gegruesst(String person) => weiss('gruss:${gespraechMit(person)?.id ?? person}');
+  bool gegruesst(String person) => switch ('gruss:${gespraechMit(person)?.id ?? person}') { final g => weiss(g) && !verpasst(g) };
 
   Ertrag gruesse(String person) => _gib(const [], gespraechMit(person)?.gruss ?? const [], dazu: 'gruss:${gespraechMit(person)?.id ?? person}');
 
@@ -158,11 +264,11 @@ class ErmittlungsStand extends ChangeNotifier {
   Ertrag zeige(String person, String faktId) {
     final g = gespraechMit(person);
     if (g == null) return (zeilen: const [], neu: const []);
-    for (final r in g.reaktionen) {
-      if (r.fakten.contains(faktId) && _gilt(r.wenn)) return _gib(r.gibt, r.zeilen, dazu: 'gezeigt:$person:$faktId');
+    for (final (i, r) in g.reaktionen.indexed) {
+      if (r.fakten.contains(faktId) && _gilt(r.wenn)) return _gib(r.gibt, r.zeilen, dazu: 'gezeigt:$person:$faktId', szene: 'reaktion:${g.id}:$i:$faktId');
     }
     final n = _nichts[person] = (_nichts[person] ?? -1) + 1;
-    return _gib(const [], g.nichts.isEmpty ? const [] : [g.nichts[n % g.nichts.length]], dazu: 'gezeigt:$person:$faktId');
+    return _gib(const [], g.nichts.isEmpty ? const [] : [g.nichts[n % g.nichts.length]], dazu: 'gezeigt:$person:$faktId', szene: 'nichts:${g.id}:${g.nichts.isEmpty ? 0 : n % g.nichts.length}:$faktId');
   }
 
   bool gezeigt(String person, String faktId) => weiss('gezeigt:$person:$faktId');
@@ -178,7 +284,7 @@ class ErmittlungsStand extends ChangeNotifier {
     final st = verhoerStand(v);
     final b = v.runden[st.runde].behauptungen[satz];
     _verhoer[v.id] = (runde: st.runde, geduld: st.geduld, gehoert: {...st.gehoert, satz});
-    return _gib(b.gibt, b.mehr);
+    return _gib(b.gibt, b.mehr, szene: 'mehr:${v.id}:${st.runde}:$satz');
   }
 
   /// Hält der Person den Fakt gegen ihren Satz. `gebrochen`: Die Runde ist gewonnen,
@@ -190,19 +296,19 @@ class ErmittlungsStand extends ChangeNotifier {
       final fertig = st.runde + 1 >= v.runden.length;
       if (fertig) {
         _verhoer.remove(v.id);
-        return (ertrag: _gib([...b.gibt, ...v.gibt], [...b.bruch, ...v.ende], dazu: 'verhoer:${v.id}'), gebrochen: true, fertig: true, abbruch: false);
+        return (ertrag: _gib([...b.gibt, ...v.gibt], [...b.bruch, ...v.ende], dazu: 'verhoer:${v.id}', szene: 'bruch:${v.id}:${st.runde}:$satz'), gebrochen: true, fertig: true, abbruch: false);
       }
       _verhoer[v.id] = (runde: st.runde + 1, geduld: math.min(v.geduld, st.geduld + 1), gehoert: const {});
-      return (ertrag: _gib(b.gibt, b.bruch), gebrochen: true, fertig: false, abbruch: false);
+      return (ertrag: _gib(b.gibt, b.bruch, szene: 'bruch:${v.id}:${st.runde}:$satz'), gebrochen: true, fertig: false, abbruch: false);
     }
     fehler++;
     final geduld = st.geduld - 1;
     if (geduld <= 0) {
       _verhoer[v.id] = (runde: st.runde, geduld: v.geduld, gehoert: st.gehoert);
-      return (ertrag: _gib(const [], v.abbruch), gebrochen: false, fertig: false, abbruch: true);
+      return (ertrag: _gib(const [], v.abbruch, szene: 'abbruch:${v.id}'), gebrochen: false, fertig: false, abbruch: true);
     }
     _verhoer[v.id] = (runde: st.runde, geduld: geduld, gehoert: st.gehoert);
-    return (ertrag: _gib(const [], v.falsch.isEmpty ? const [] : [v.falsch[fehler % v.falsch.length]]), gebrochen: false, fertig: false, abbruch: false);
+    return (ertrag: _gib(const [], v.falsch.isEmpty ? const [] : [v.falsch[fehler % v.falsch.length]], szene: 'falsch:${v.id}:${v.falsch.isEmpty ? 0 : fehler % v.falsch.length}'), gebrochen: false, fertig: false, abbruch: false);
   }
 
   // --- Schriftstücke, Rätsel, Schlüsse -----------------------------------------
@@ -250,6 +356,9 @@ class ErmittlungsStand extends ChangeNotifier {
     return null;
   }
 
+  /// Gehören die [fakten] zu einem Schluss, dem noch etwas fehlt?
+  bool fehltNoch(Set<String> fakten) => kapitel.schluesse.any((s) => !verbunden(s) && s.aus.length > fakten.length && s.aus.containsAll(fakten));
+
   static String _schluessel(Schluss s) => (s.aus.toList()..sort()).join('+');
   bool verbunden(Schluss s) => weiss('schluss:${_schluessel(s)}');
 
@@ -282,9 +391,13 @@ class ErmittlungsStand extends ChangeNotifier {
   // --- Ereignisse, Bericht, Ende -----------------------------------------------
 
   /// Was als Nächstes geschieht.
-  Ereignis? get anstehend => kapitel.ereignisse.where((e) => !weiss('ereignis:${e.id}') && _gilt(e.wenn)).firstOrNull;
+  Ereignis? get anstehend =>
+      _angekuendigt.isNotEmpty ? kapitel.ereignisse.where((e) => e.id == _angekuendigt.first).first : kapitel.ereignisse.where((e) => !weiss('ereignis:${e.id}') && _gilt(e.wenn)).firstOrNull;
 
-  Ertrag geschieht(Ereignis e) => _gib(e.gibt, e.zeilen, dazu: 'ereignis:${e.id}');
+  Ertrag geschieht(Ereignis e) {
+    _angekuendigt.remove(e.id);
+    return _gib(e.gibt, e.zeilen, dazu: 'ereignis:${e.id}');
+  }
 
   Ertrag waehle(Ereignis e, WahlOption o) => _gib(o.gibt, o.zeilen, dazu: 'wahl:${e.id}=${o.id}');
 
@@ -324,7 +437,10 @@ class ErmittlungsStand extends ChangeNotifier {
     return falsch;
   }
 
-  bool get zuEnde => _gilt(kapitel.ende.isEmpty ? const ['bericht'] : kapitel.ende) && anstehend == null && offeneWahl == null;
+  /// Der Fall des Kapitels ist gelöst; vielleicht geschieht danach noch etwas.
+  bool get geschafft => _gilt(kapitel.ende.isEmpty ? const ['bericht'] : kapitel.ende);
+
+  bool get zuEnde => geschafft && anstehend == null && offeneWahl == null && entschieden == null;
 
   /// Fakten am Rand: gefunden und gesamt.
   (int, int) get amRand => (kapitel.fakten.where((f) => f.amRand && weiss(f.id)).length, kapitel.fakten.where((f) => f.amRand).length);
@@ -340,6 +456,8 @@ class ErmittlungsStand extends ChangeNotifier {
   Json alsJson() => {
         'merkmale': _merkmale.toList(),
         if (_ungelesen.isNotEmpty) 'ungelesen': _ungelesen.toList(),
+        if (_verpasst.isNotEmpty) 'verpasst': _verpasst.toList(),
+        if (_angekuendigt.isNotEmpty) 'angekuendigt': _angekuendigt,
         if (_verhoer.isNotEmpty) 'verhoer': {for (final e in _verhoer.entries) e.key: [e.value.runde, e.value.geduld, ...e.value.gehoert]},
         if (_hilfen.isNotEmpty) 'hilfen': _hilfen,
         if (_raetsel.isNotEmpty) 'raetsel': _raetsel,
@@ -353,6 +471,8 @@ class ErmittlungsStand extends ChangeNotifier {
   void _lies(Json j) {
     _merkmale.addAll((j['merkmale'] as List? ?? const []).cast<String>());
     _ungelesen.addAll((j['ungelesen'] as List? ?? const []).cast<String>());
+    _verpasst.addAll((j['verpasst'] as List? ?? const []).cast<String>());
+    _angekuendigt.addAll((j['angekuendigt'] as List? ?? const []).cast<String>().where((id) => kapitel.ereignisse.any((e) => e.id == id)));
     _umgelegt.addAll((j['dinge'] as List? ?? const []).cast<String>());
     for (final e in ((j['verhoer'] as Map?) ?? const {}).entries) {
       final l = (e.value as List).cast<int>();

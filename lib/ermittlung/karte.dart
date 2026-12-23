@@ -11,6 +11,7 @@ import '../game/welt_szene.dart';
 import '../l10n/sprache.dart';
 import '../party/daten.dart';
 import '../party/karten_quelle.dart';
+import 'gemeinsam/runde.dart';
 import 'kapitel.dart';
 import 'stand.dart';
 
@@ -18,7 +19,7 @@ import 'stand.dart';
 /// Personen des Kapitels. Laufen, Antippen, Tasten und Controller erledigt der
 /// Renderer; wer angesprochen oder untersucht wird, meldet [onZiel].
 class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
-  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing}) : super(daten, const _KeinAbend()) {
+  ErmittlungsKarte(PartyDaten daten, this.stand, {required this.onZiel, this.onDing, this.runde}) : super(daten, const _KeinAbend()) {
     _welt = _baue();
     final (x, y) = stand.stelle ?? platz(stand.kapitel.start) ?? (detektivX, detektivY);
     stelleDetektiv(x, y);
@@ -28,6 +29,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   }
 
   final ErmittlungsStand stand;
+
+  /// Andere, die dasselbe Kapitel gerade mitspielen.
+  final Ermittlungsrunde? runde;
 
   /// Eine Stelle oder Person ist erreicht (Kennung im Kapitel).
   final void Function({Stelle? stelle, String? person}) onZiel;
@@ -113,12 +117,16 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     }
   }
 
+  /// Zeigt den anderen in der Runde, wo man steht, ohne auf den ersten Schritt zu warten.
+  void meldePlatz() => runde?.bewegt(detektivX, detektivY, detektivBlick, raumHier);
+
   void versetze(Platz p) {
     final z = platz(p);
     if (z == null) return;
     final frei = _daneben(z);
     stelleDetektiv(frei.$1, frei.$2);
     stand.stelle = frei;
+    runde?.bewegt(frei.$1, frei.$2, detektivBlick, raumHier);
   }
 
   /// Steht dort schon jemand, stellt man sich davor statt darauf.
@@ -289,10 +297,12 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     detektivY = y;
     detektivBlick = facing;
     stand.stelle = (x, y);
+    runde?.bewegt(x, y, facing, raumHier);
   }
 
   @override
   void send(Command command) {
+    if (command case Signal(kind: 'ping', :final x?, :final y?)) return runde?.zeige(x, y);
     if (_still || entsorgt || schleichen != null || command is! Interact) return;
     if (stand.stellen.where((s) => s.id == command.target).firstOrNull case final s?) return onZiel(stelle: s);
     final person = _person(command.target);
@@ -326,8 +336,108 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
           },
       };
 
+  /// Die anderen laufen zwischen zwei Meldungen flüssig weiter. Sie melden sich
+  /// nur alle paar hundert Millisekunden, damit das Relais wenig zu tun hat.
   @override
-  void szenenSchritt(double sekunden) {}
+  void szenenSchritt(double sekunden) {
+    if (runde == null || entsorgt) return;
+    var bewegt = false;
+    for (final m in runde!.anwesend) {
+      final wo = m.kapitel == null || m.kapitel == stand.kapitel.id ? m.wo : null;
+      if (wo == null) {
+        bewegt |= _gaenge.remove(m.id) != null;
+        continue;
+      }
+      final g = _gaenge[m.id];
+      if (g == null) {
+        _gaenge[m.id] = _Gang(wo.$1, wo.$2, wo.$3);
+        bewegt = true;
+        continue;
+      }
+      final weit = dist(g.x, g.y, wo.$1, wo.$2), ging = g.geht;
+      g.geht = weit > 0.03;
+      if (weit > 7) {
+        g
+          ..x = wo.$1
+          ..y = wo.$2;
+      } else if (g.geht) {
+        final schritt = math.min(1, sekunden * math.max(3.2, weit / 0.6) / weit);
+        g
+          ..x += (wo.$1 - g.x) * schritt
+          ..y += (wo.$2 - g.y) * schritt
+          ..blick = math.atan2(wo.$2 - g.y, wo.$1 - g.x);
+      } else {
+        g.blick = wo.$3;
+      }
+      bewegt |= g.geht || ging;
+    }
+    _seitBild += sekunden;
+    if (bewegt && _seitBild >= 0.08) {
+      _seitBild = 0;
+      zeigeWelt();
+    }
+  }
+
+  final Map<String, _Gang> _gaenge = {};
+  double _seitBild = 0;
+
+  @override
+  List<DetectiveView> get mitDetektive => [
+        for (final m in runde?.anwesend ?? const <Mitspieler>[])
+          if (_gaenge[m.id] case final g?)
+            DetectiveView(
+              id: m.id, name: m.name, cls: 'forensic', coat: m.farbe, hat: m.look.hat, bot: false, connected: true,
+              x: g.x, y: g.y, facing: g.blick, life: LifeState.alive, hp: 3, maxHp: 3, nerves: 100, hidden: false,
+              moving: g.geht,
+              channel: switch (m.tut) {
+                final t? when t.startsWith('verhoer:') || t.startsWith('gespraech:') => const ChannelView(kind: 'talk', target: '', progress: 1),
+                final t? when t.startsWith('raetsel:') || t == 'liest' => const ChannelView(kind: 'search', target: '', progress: 1),
+                _ => null,
+              },
+              effects: const [], downedLeftMs: 0,
+            ),
+      ];
+
+  @override
+  LookDef? aussehenVon(String detektiv) => runde?.wer(detektiv)?.look;
+
+  @override
+  LookDef? get detektivAussehen => runde?.ichLook ?? super.detektivAussehen;
+
+  @override
+  int get detektivFarbe => runde?.farbe ?? 0;
+
+  @override
+  bool get darfZeigen => runde != null;
+
+  static const _zurufBild = {Zuruf.schau: 'danger', Zuruf.komm: 'come_here', Zuruf.gefunden: 'found_clue', Zuruf.luegt: 'suspect', Zuruf.warte: 'stay_together', Zuruf.gut: 'thanks'};
+
+  @override
+  List<SignalView> get zeichen {
+    final r = runde;
+    if (r == null) return const [];
+    final jetzt = DateTime.now();
+    int alter(DateTime t) => jetzt.difference(t).inMilliseconds;
+    return [
+      for (final z in r.gezeigt)
+        if (alter(z.seit) < Tuning.signalLifetimeMs) SignalView(by: z.von == r.ich ? 'me' : z.von, kind: 'ping', value: 'look', x: z.x, y: z.y, ageMs: alter(z.seit)),
+      for (final m in r.anwesend)
+        if (m.zuruf case final z? when alter(m.zurufSeit) < Tuning.signalLifetimeMs) SignalView(by: m.id, kind: 'quick', value: _zurufBild[z]!, ageMs: alter(m.zurufSeit)),
+      if (r.eigenerZuruf case final z? when alter(r.eigenerZurufSeit) < Tuning.signalLifetimeMs) SignalView(by: 'me', kind: 'quick', value: _zurufBild[z]!, ageMs: alter(r.eigenerZurufSeit)),
+    ];
+  }
+
+  /// Stellt sich neben jemanden aus der Runde.
+  void geheZu(Mitspieler m) {
+    if (m.wo case (final x, final y, _)?) versetze(_neben(x, y));
+  }
+
+  Platz _neben(double x, double y) {
+    for (final (dx, dy) in const [(0.9, 0.0), (0.0, 0.9), (-0.9, 0.0), (0.0, -0.9), (0.7, 0.7)]) {
+      if (raster.canStand(x + dx, y + dy, Tuning.playerRadius)) return Platz.kachel(x + dx, y + dy);
+    }
+    return Platz.kachel(x, y);
+  }
 
   @override
   Future<void> dispose() async {
@@ -336,6 +446,13 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     stand.removeListener(_neu);
     await super.dispose();
   }
+}
+
+/// Wo jemand aus der Runde gerade gezeichnet wird.
+class _Gang {
+  _Gang(this.x, this.y, this.blick);
+  double x, y, blick;
+  bool geht = false;
 }
 
 /// Kein Abend: keine Runde, keine Entscheidung, kein Zug.
