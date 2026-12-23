@@ -59,6 +59,7 @@
   "sendeschluss_06",
   "sendeschluss_07",
   "sendeschluss_08",
+  "sendeschluss_09",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -716,6 +717,17 @@
    "untertitel": {
     "de": "Der Fall ist gelöst, und das ganze Haus schläft. Fast. Ein Blatt ist zu kurz, eine Liste ist zu kurz, und auf einem Tonband stolpert eine Uhr. Heute Nachmittag war jemand hier, den keiner aufgeschrieben hat.",
     "en": "The case is solved, and the whole building is asleep. Almost. A page is too short, a list is too short, and on a tape a clock stumbles. Somebody was here this afternoon, and nobody wrote it down."
+   },
+   "minuten": 50
+  },
+  "sendeschluss_09": {
+   "titel": {
+    "de": "Das ist lauter",
+    "en": "That Is Louder"
+   },
+   "untertitel": {
+    "de": "„Kommen Sie, wenn es taut“, hat Vera gesagt. Jetzt tropft es von jedem Dach. In deiner Tasche liegt ein ganzes Blatt, und auf der anderen Straßenseite packt jemand seine Scheren ein.",
+    "en": "“Come when it thaws,” Vera said. Now every roof is dripping. In your pocket is a whole page, and on the other side of the street somebody is packing up their scissors."
    },
    "minuten": 50
   },
@@ -1497,6 +1509,12 @@
   "sd_ausschnitte": "sendeschluss_08",
   "sd_falk": "sendeschluss_08",
   "sd_schere": "sendeschluss_08",
+  "riss_sendeschluss": "sendeschluss_09",
+  "sd_brandt": "sendeschluss_09",
+  "sd_raender": "sendeschluss_09",
+  "sd_falk_ja": "sendeschluss_09",
+  "sd_verzeihung": "sendeschluss_09",
+  "buch_lenz": "sendeschluss_09",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
@@ -1622,6 +1640,7 @@
   "gefaengnis_heute",
   "gefaengnis_kairo",
   "museum",
-  "paris"
+  "paris",
+  "tauwetter"
  ]
 }

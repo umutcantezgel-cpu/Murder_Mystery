@@ -2018,3 +2018,210 @@ Stapel Zeitungen
 = Stack of newspapers
 Lampen und Laternen
 = Lamps and lanterns
+
+// Tauwetter (content/ermittlung/orte/tauwetter)
+@ort tauwetter
+Frau Falk
+= Mrs Falk
+Ausschnittbüro, noch bis heute Abend
+= Cuttings bureau, until this evening
+Sehr feine Schuhe, sehr gerade Haltung. Beantwortet jede Frage, wenn man sie nur stellt.
+= Very fine shoes, very straight back. Answers every question, if only you ask it.
+Frau Oschmann
+= Mrs Oschmann
+Irmgard Oschmann
+= Irmgard Oschmann
+Hat an der Pforte Dienst
+= On duty at the gatehouse
+Kennt die Hausordnung auswendig und jede Folge von „Nebel über Dover“ noch besser.
+= Knows the house rules by heart, and every episode of “Fog over Dover” even better.
+Karl
+= Karl
+Karl Kessel
+= Karl Kessel
+Brunos Bruder. Hat jetzt eine Rolle
+= Bruno’s brother. Has a part now
+Vierzig, breit und leise. Kauft jeden Morgen Brötchen, auch wenn noch welche da sind.
+= Forty, broad and quiet. Buys rolls every morning, even if there are some left.
+Vera
+= Vera
+Vera Sandow
+= Vera Sandow
+WE-ra
+= VAIR-a
+Zelle vier
+= Cell four
+Thea
+= Thea
+Thea Winkel
+= Thea Winkel
+TE-a
+= TAY-a
+Bringt Creme und Trost
+= Brings cream and comfort
+MAR-lies
+= MAR-leess
+Wartet auf nichts Bestimmtes
+= Waiting for nothing in particular
+Hedda
+= Hedda
+Hedda Seidel
+= Hedda Seidel
+HED-da
+= HED-da
+Telefoniert
+= On the telephone
+Voss
+= Voss
+Henning Voss
+= Henning Voss
+FOSS
+= FOSS
+Schreibt
+= Writing
+Bruno Kessel
+= Bruno Kessel
+BRU-no
+= BROO-no
+Isst Kuchen
+= Eating cake
+EN-zo
+= EN-zo
+Holt noch Sahne
+= Fetching more cream
+Poldi
+= Poldi
+Leopold „Poldi“ Navratil
+= Leopold “Poldi” Navratil
+POL-di
+= POL-dee
+Hört Dachrinnen zu
+= Listening to gutters
+Ausschnittbüro Falk
+= Falk Cuttings Bureau
+Überseekoffer
+= Steamer trunk
+Ein Laden, der gerade aufhört, einer zu sein. Die Schubladen stehen offen und sind leer. Nur der Tresen wird noch abgewischt.
+= A shop that is just ceasing to be one. The drawers are open and empty. Only the counter is still being wiped.
+Schneideraum
+= Cutting room
+leere Regale
+= empty shelves
+Ein langer Tisch unter einem Fenster zum Hof. Auf dem Holz sieht man dreißig Jahre gerade Schnitte.
+= A long table below a window onto the yard. On the wood you can see thirty years of straight cuts.
+Detektei
+= Detective agency
+Briefe auf dem Boden
+= Letters on the floor
+Eine Tür mit Milchglas und einem Namen darauf. Dahinter liegt die Post von vier Monaten. Sie liegt sehr geduldig.
+= A frosted glass door with a name on it. Behind it lies four months’ worth of post. It is lying there very patiently.
+Büro der Detektei
+= The agency’s office
+Fenster zur Straße
+= Window onto the street
+Ein Schreibtisch, ein Ofen und ein Fenster, von dem aus man die ganze Straße sieht. Das ist vermutlich der Sinn.
+= A desk, a stove and a window from which you can see the whole street. That is probably the point.
+Pfützen
+= Puddles
+Dachrinnen
+= Gutters
+Eine schmale Straße im März. Der Schnee ist grau geworden und geht. Aus jeder Dachrinne tropft es, jede in einem anderen Takt.
+= A narrow street in March. The snow has turned grey and is leaving. Every gutter is dripping, each to a different beat.
+Säcke mit Post
+= Sacks of post
+Ein Pult, eine Bank und vier Säcke mit Briefen. Drei davon sind für dieselbe Person.
+= A desk, a bench and four sacks of letters. Three of them are for the same person.
+Vorhang
+= Curtain
+Ein Tisch, zwei Stühle und eine sehr helle Lampe. Vor dem Fenster hängt ein Vorhang, den noch nie jemand gebraucht hat.
+= A table, two chairs and a very bright lamp. At the window hangs a curtain that nobody has ever needed.
+kleiner Tisch
+= small table
+Briefe
+= Letters
+Eine Pritsche, ein Tisch und sehr viele Briefe. Sie sind nach Städten sortiert.
+= A bunk, a table and a great many letters. They are sorted by town.
+Konditorei
+= Cake shop
+runde Tische
+= round tables
+Fernsehgerät
+= Television set
+Sechs Sorten Kuchen und ein Fernsehgerät, das auf einem Regal thront. Seit dem Winter ist hier mittwochs kein Platz mehr frei.
+= Six kinds of cake and a television set enthroned on a shelf. Since the winter there hasn’t been a free seat in here on Wednesdays.
+Dachrinne
+= Gutter
+Ein kleiner Hof hinter der Konditorei. Hier tropft es am schönsten. Das sagt jedenfalls Poldi.
+= A little yard behind the cake shop. This is where it drips most beautifully. At least that is what Poldi says.
+Tür mit Milchglas
+= Frosted glass door
+Tür zum Büro
+= Door to the office
+Tür von Zelle vier
+= Door of cell four
+Tür zur Konditorei
+= Door to the cake shop
+Leere Schubladen
+= Empty drawers
+Überseekoffer mit Schild
+= Steamer trunk with a label
+Umzugskiste
+= Packing case
+Brett mit Haken
+= Board with hooks
+Leeres Regal
+= Empty shelves
+Vertrocknete Palme
+= Dried-up palm
+Vitrine mit drei Papierstreifen
+= Display case with three strips of paper
+Stuhl für Gäste
+= Visitors’ chair
+Regal mit Dienstbüchern
+= Shelf of notebooks
+Anrichte mit Kaffeekanne
+= Sideboard with a coffee pot
+Bank vor der Detektei
+= Bench outside the agency
+Telefonzelle
+= Telephone box
+Kahle Linde
+= Bare lime tree
+Säcke mit Briefen
+= Sacks of letters
+Sehr helle Lampe
+= Very bright lamp
+Vorhang am Fenster
+= Curtain at the window
+Tisch mit Briefen
+= Table with letters
+Bank mit Tassen
+= Bench with cups
+vor der Vitrine
+= in front of the display case
+vor dem Schreibtisch
+= in front of the desk
+vor den Dienstbüchern
+= in front of the notebooks
+vor der Detektei
+= outside the agency
+an der Telefonzelle
+= at the telephone box
+vor der Konditorei
+= outside the cake shop
+bei den Säcken mit der Post
+= by the sacks of post
+am Vorhang
+= at the curtain
+in Zelle vier
+= in cell four
+vor dem Fernsehgerät
+= in front of the television set
+hinten am runden Tisch
+= at the back of the round table
+unter der Dachrinne
+= under the gutter
+an der Kastanie
+= at the chestnut tree
+Brückenstraße
+= Bridge Street
