@@ -3053,10 +3053,10 @@
     "titel": "Noch nicht ganz Schnee",
     "auftrag": "Leg die Karte wieder zusammen.",
     "handgriff": "brief",
-    "teile": 8,
+    "teile": 7,
     "schrift": "hand",
     "format": "quer",
-    "text": "Heute um zehn\nnehme ich die Maske ab.\nDann wissen Sie, wer ich bin.\nDer Mond",
+    "text": "Heute um zehn nehme ich\ndie Maske ab. Dann wissen\nSie, wer ich bin. Der Mond",
     "stellen": [
      {
       "id": "mond_m",
@@ -3087,6 +3087,7 @@
     "funde": [
      {
       "was": "einmachglas",
+      "farbe": "eef4f8",
       "x": 22,
       "y": 30,
       "id": "vier",
@@ -3095,6 +3096,7 @@
      },
      {
       "was": "einmachglas",
+      "farbe": "eef4f8",
       "x": 52,
       "y": 66,
       "id": "sieben",
@@ -3103,6 +3105,7 @@
      },
      {
       "was": "einmachglas",
+      "farbe": "eef4f8",
       "x": 80,
       "y": 36,
       "id": "zwoelf",

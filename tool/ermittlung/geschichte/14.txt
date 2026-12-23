@@ -1240,18 +1240,16 @@ Als der Mond auf die Bühne kam, erschrak oben jemand und riss am Schneesack. Er
 Leg die Karte wieder zusammen.
 = Put the card back together.
 $ handgriff: "brief"
-$ teile: 8
+$ teile: 7
 $ schrift: "hand"
 $ format: "quer"
 +text
-Heute um zehn
-= At ten tonight
-nehme ich die Maske ab.
-= I shall take off my mask.
-Dann wissen Sie, wer ich bin.
-= Then you will know who I am.
-Der Mond
-= The Moon
+Heute um zehn nehme ich
+= At ten tonight I shall take
+die Maske ab. Dann wissen
+= off my mask. Then you will
+Sie, wer ich bin. Der Mond
+= know who I am. The Moon
 +stelle mond_m
 # Das große M
 = The big M
@@ -1409,17 +1407,17 @@ Such das Glas, von dem er nicht spricht.
 $ handgriff: "nahaufnahme"
 $ grund: "dielen"
 $ licht: "dunkel"
-+fund vier was=einmachglas x=22 y=30
++fund vier was=einmachglas farbe=eef4f8 x=22 y=30
 # Nummer vier
 = Number four
 „Fällt langsam und sieht teuer aus. Nur für Schlüsse, die gut ausgehen.“ Es ist noch fast voll.
 = “Falls slowly and looks expensive. Only for endings that turn out well.” It is still almost full.
-+fund sieben was=einmachglas x=52 y=66
++fund sieben was=einmachglas farbe=eef4f8 x=52 y=66
 # Nummer sieben
 = Number seven
 „Verboten.“ Mehr steht nicht darauf. Man hört es ganz leise knistern.
 = “Forbidden.” That is all it says. You can hear it crackling very softly.
-+fund zwoelf was=einmachglas x=80 y=36 gibt=f_streifen14
++fund zwoelf was=einmachglas farbe=eef4f8 x=80 y=36 gibt=f_streifen14
 # Nummer zwölf
 = Number twelve
 „Nicht streuen.“ Darin liegt nur ein einziger Streifen Papier, zusammengerollt wie eine Schnecke. Eine Seite ist gezahnt.
