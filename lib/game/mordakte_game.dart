@@ -1026,7 +1026,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (_moveAmt < 0.4 || !_hasPos) return;
     final raum = _grid?.roomAtPos(_px, _py);
     final aussen = raum?.outdoor ?? false;
-    final boden = raum?.floor ?? 'stone';
+    final boden = _scene?.aufTeppich(_px, _py) ?? false ? 'carpet' : raum?.floor ?? 'stone';
     final wetter = _scene?.scenario.theme.weather;
     final (name, laut) = switch (boden) {
       'snow' => ('schritt_schnee', 0.35),

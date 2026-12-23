@@ -128,6 +128,10 @@ class StaticScene {
   Set<Pt> _openDoors = {};
   late final Rect worldBounds;
 
+  /// Teppiche auf dem Boden, mit eigener Farbe oder `null` für die der Akte.
+  List<(Rect, Color?)> teppiche = const [];
+  bool aufTeppich(double x, double y) => teppiche.any((t) => t.$1.contains(Offset(x, y)));
+
   /// Schwimmbecken der Karte.
   late final List<Becken> becken = Becken.aus(map.props);
 
@@ -431,6 +435,32 @@ class StaticScene {
     }
   }
 
+  /// Unter den gedeckten Tafeln eines Festsaals liegt ein großer Teppich, je
+  /// Saal in einer anderen Farbe. Vor Türen bleibt der Steinboden frei.
+  Iterable<(Rect, Color)> _festteppiche() sync* {
+    const farben = [Color(0xFF6E2430), Color(0xFF22405F), Color(0xFF264D3E)];
+    for (final (i, id) in _festsaele.indexed) {
+      final tische = [for (final p in map.props) if (map.roomAt(p.x, p.y)?.id == id) p];
+      var tafeln = Becken.felder(tische, 'party_tafel');
+      if (tafeln.isEmpty) tafeln = Becken.felder(tische, 'party_buffet');
+      for (final t in tafeln) {
+        if (t.width * t.height < 2) continue;
+        var l = t.left, o = t.top, r = t.right, u = t.bottom;
+        bool frei(Iterable<Pt> reihe) => reihe.every((p) => map.charAt(p.x, p.y) == TileChar.floor && map.roomAt(p.x, p.y)?.id == id && !_naheTuer(p) && !tafeln.any((a) => a != t && a.inflate(0.4).contains(Offset(p.x + 0.5, p.y + 0.5))));
+        Iterable<Pt> spalte(double x) => [for (var y = o; y < u; y++) Pt(x.toInt(), y.toInt())];
+        Iterable<Pt> zeile(double y) => [for (var x = l; x < r; x++) Pt(x.toInt(), y.toInt())];
+        if (frei(spalte(l - 1))) l--;
+        if (frei(spalte(r))) r++;
+        if (frei(zeile(o - 1))) o--;
+        if (frei(zeile(u))) u++;
+        yield (Rect.fromLTRB(l, o, r, u).deflate(0.15), farben[i % farben.length]);
+      }
+    }
+  }
+
+  /// Steht man auf der Kachel [p] unmittelbar vor einer Tür?
+  bool _naheTuer(Pt p) => const [(0, -1), (1, 0), (0, 1), (-1, 0)].any((r) => _isDoor(p.x + r.$1, p.y + r.$2));
+
   /// Trittsteine über den Rasen: von Tür zu Tür und zu Bänken und Statuen, auf
   /// dem kürzesten freien Weg und möglichst mit Abstand zur Mauer. Sie sind nur
   /// gezeichnet und liegen allein dort, wo man ohnehin gehen kann.
@@ -597,7 +627,8 @@ class StaticScene {
     }
     if (_fensterlos.hasMatch(zimmer.id)) return false;
     final stil = _stil(zimmer.x, zimmer.y);
-    if (stil != WandStil.tapete && stil != WandStil.wagen && stil != WandStil.neon && stil != WandStil.kacheln) return false;
+    final bewohnt = stil == WandStil.stein && zimmer.floor != 'stone';
+    if (!bewohnt && stil != WandStil.tapete && stil != WandStil.wagen && stil != WandStil.neon && stil != WandStil.kacheln) return false;
     final ding = _dinge[davor];
     if (ding != null && (ding.hoehe > 0.62 || ding.type == 'sink')) return false;
     final lang = sued ? zimmer.w : zimmer.h, ort = sued ? x - zimmer.x : y - zimmer.y;
@@ -635,15 +666,19 @@ class StaticScene {
     // Jede dritte Kachel der Wand kommt in Frage, Lampen und Bilder im Wechsel.
     final l = sued ? x : y;
     final quer = sued ? y : x;
+    final stil = _stil(davor.x, davor.y);
+    if (stil == WandStil.stein && raum.floor != 'stone') {
+      // Bewohnte Räume in der Burg sind dichter behängt.
+      return const [WandDekor.leuchter, WandDekor.regal, WandDekor.keins, WandDekor.bild, WandDekor.keins, WandDekor.geweih][(l + quer) % 6];
+    }
+    if (_festsaele.contains(raum.id) && (l + quer * 2) % 6 == 1) return WandDekor.ballons;
     if ((l + quer * 2) % 3 != 0) return WandDekor.keins;
     final wahl = ((l + quer * 2) ~/ 3 + quer) % 4;
-    return switch (_stil(davor.x, davor.y)) {
+    return switch (stil) {
       WandStil.tapete => const [WandDekor.bild, WandDekor.wandlampe, WandDekor.bild, WandDekor.wandlampe][wahl],
-      // Wohnräume der Burg (Dielen, Parkett, Teppich) und die steinernen Säle.
-      WandStil.stein when raum.floor != 'stone' => const [WandDekor.bild, WandDekor.geweih, WandDekor.leuchter, WandDekor.regal][wahl],
       WandStil.stein when scenario.theme.backdrop == 'wueste' => const [WandDekor.relief, WandDekor.relief, WandDekor.nische, WandDekor.relief][wahl],
       WandStil.stein when scenario.theme.hausMitGarten => const [WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schlitz][wahl],
-      WandStil.stein => const [WandDekor.wandteppich, WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.leuchter, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
+      WandStil.stein => const [WandDekor.wandteppich, WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.wandteppich, WandDekor.leuchter, WandDekor.schild, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
       WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
@@ -784,7 +819,7 @@ class StaticScene {
     }
     final painter = FloorPainter(pal, kulisse: scenario.theme.backdrop, wetter: scenario.theme.weather);
     final propMap = {for (final p in map.props) Pt(p.x, p.y): p};
-    final teppiche = [...Becken.felder(map.props, 'rug'), ..._stubenteppiche(groups.values)];
+    teppiche = [for (final f in [...Becken.felder(map.props, 'rug'), ..._stubenteppiche(groups.values)]) (f, null), ..._festteppiche()];
     for (final p in map.props) {
       final licht = propPainter.light(p);
       final g = groups[map.roomAt(p.x, p.y)?.id];
@@ -811,9 +846,16 @@ class StaticScene {
       Iso.applyGround(c);
       painter.paintGroup(c, g, props: propMap, isWall: _isWall);
       painter.trittsteine(c, _gartenwege(g));
-      for (final f in teppiche) {
-        if (tileSet.contains(Pt(f.left.floor(), f.top.floor()))) painter.teppich(c, f);
+      for (final (f, farbe) in teppiche) {
+        if (tileSet.contains(Pt(f.left.floor(), f.top.floor()))) painter.teppich(c, f, farbe);
       }
+      for (final t in g.tiles) {
+        if (g.outdoor || g.style == 'carpet' || _isDoor(t.x, t.y) || _dinge.containsKey(t)) continue;
+        for (final (dx, dy) in const [(0, -1), (1, 0), (0, 1), (-1, 0)]) {
+          if (_isDoor(t.x + dx, t.y + dy) && (map.roomAt(t.x + dx * 2, t.y + dy * 2)?.outdoor ?? false)) painter.fussmatte(c, t, dx, dy);
+        }
+      }
+      if (_festsaele.contains(g.key)) painter.konfetti(c, [for (final t in g.tiles) if (!_isDoor(t.x, t.y) && !_naheTuer(t)) t], Rng(g.key.length * 97 + 11));
       for (final b in becken) {
         if (tileSet.contains(Pt(b.feld.left.floor(), b.feld.top.floor()))) b.boden(c, pal);
       }

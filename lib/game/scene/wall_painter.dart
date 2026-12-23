@@ -18,7 +18,7 @@ const double kDoorTop = 1.22;
 enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas, waggon, balg, putz }
 
 /// Schmuck an einer Wandseite. Nur Darstellung, nie ein Hinweis.
-enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr, schild, geweih, leuchter, schlitz, kranz, relief, efeu }
+enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr, schild, geweih, leuchter, schlitz, kranz, relief, efeu, ballons }
 
 /// Bauweise der Wand zum Raum [r] unter der Kulisse [kulisse].
 WandStil wandStil(RoomDef? r, String kulisse) {
@@ -602,6 +602,30 @@ class WallPainter {
     _lagen(c, shade(s, -0.1), shade(s, -0.58), lauf + 1, von: 0, bis: 0.24, hoehe: 0.24, jeKachel: 1, streuung: 0.12);
     _leiste(c, 0.235, 0.265, shade(s, 0.04));
     _leiste(c, 1.47, kWallTall, shade(s, 0.06));
+    // Alle vier Kacheln ein Wandpfeiler, je zur Hälfte auf zwei Nachbarn.
+    if (lauf == 0) _pfeiler(c, d, 0);
+    if (lauf == 3) _pfeiler(c, d, 1);
+  }
+
+  /// Wandpfeiler um [m]: Fuß, Schaft aus Quadern und ausladendes Kapitell.
+  void _pfeiler(Canvas c, Color Function(Color) d, double m) {
+    final s = d(mix(_naturstein, const Color(0xFFB79F7C), 0.4));
+    void block(double halb, double z0, double z1, double ton) {
+      final f = shade(s, ton);
+      c.drawRect(_r(m - halb, m + halb, z0, z1), Paint()..shader = Gradient.linear(Offset(m - halb, 0), Offset(m + halb, 0), [shade(f, 0.2), shade(f, 0.04), shade(f, -0.3)], const [0, 0.45, 1]));
+      c.drawRect(_r(m - halb, m + halb, z1 - 0.014, z1), Paint()..color = withAlpha(shade(f, 0.5), 0.5));
+      c.drawRect(_r(m - halb, m + halb, z0, z0 + 0.012), Paint()..color = withAlpha(_black, 0.35));
+    }
+
+    c.drawRect(_r(m - 0.11, m + 0.2, 0, 1.5), Paint()..color = withAlpha(_black, 0.3));
+    for (var i = 0; i < 4; i++) {
+      block(0.12, 0.26 + i * 0.25, 0.51 + i * 0.25, 0.07 * (_streu(i, 3) - 0.5));
+    }
+    block(0.17, 0, 0.2, -0.06);
+    block(0.145, 0.2, 0.27, 0.04);
+    block(0.145, 1.24, 1.3, 0.02);
+    block(0.17, 1.3, 1.38, 0.06);
+    block(0.2, 1.38, 1.5, 0.1);
   }
 
   /// Küche und Bad: glänzende Kacheln bis Brusthöhe, darüber Putz.
@@ -1083,7 +1107,42 @@ class WallPainter {
         _relief(c, d, lauf);
       case WandDekor.efeu:
         _efeu(c, d, lauf);
+      case WandDekor.ballons:
+        _ballons(c, d, lauf);
     }
+  }
+
+  /// Traube aus Luftballons für das Fest, mit gekräuselten Bändern.
+  void _ballons(Canvas c, Color Function(Color) d, int lauf) {
+    const farben = [Color(0xFFC4473F), Color(0xFFE3B24A), Color(0xFF3F8F88), Color(0xFF7A62AE), Color(0xFFE9DCC2)];
+    const knoten = Offset(0.5, 0.74);
+    const orte = [(0.31, 1.13, 0.125), (0.69, 1.12, 0.125), (0.5, 1.21, 0.13), (0.4, 0.98, 0.115), (0.61, 0.97, 0.115)];
+    final faden = Paint()
+      ..color = d(const Color(0xFFD8CDB8))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.009;
+    for (final (u, z, r) in orte) {
+      c.drawLine(Offset(u, z - r * 1.2), knoten, faden);
+    }
+    for (final (i, s) in const [(0, -1.0), (1, 1.0)]) {
+      final band = Path()..moveTo(knoten.dx, knoten.dy);
+      for (var k = 1; k <= 3; k++) {
+        band.quadraticBezierTo(0.5 + s * (k.isOdd ? 0.12 : -0.01), 0.74 - k * 0.09 + 0.05, 0.5 + s * 0.05, 0.74 - k * 0.09);
+      }
+      c.drawPath(band, Paint()
+        ..color = d(farben[(lauf + i * 2) % farben.length])
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.022);
+    }
+    for (final (i, (u, z, r)) in orte.indexed) {
+      final f = d(farben[(lauf + i) % farben.length]);
+      Rect oval(double du, double dz) => Rect.fromCenter(center: Offset(u + du, z + dz), width: r * 2, height: r * 2.35);
+      c.drawOval(oval(0.03, -0.035), Paint()..color = withAlpha(_black, 0.28));
+      c.drawPath(Path()..addPolygon([Offset(u - 0.022, z - r * 1.27), Offset(u + 0.022, z - r * 1.27), Offset(u, z - r * 1.1)], true), Paint()..color = shade(f, -0.25));
+      c.drawOval(oval(0, 0), Paint()..shader = Gradient.radial(Offset(u - r * 0.35, z + r * 0.5), r * 1.9, [shade(f, 0.3), f, shade(f, -0.38)], const [0, 0.45, 1]));
+      c.drawOval(Rect.fromCenter(center: Offset(u - r * 0.38, z + r * 0.55), width: r * 0.42, height: r * 0.62), Paint()..color = withAlpha(_white, 0.5));
+    }
+    c.drawCircle(knoten, 0.03, Paint()..color = d(const Color(0xFFD9B45A)));
   }
 
   /// Bunte Papierwimpel und kleine Birnen an einer Schnur, ein Bogen je
@@ -1448,52 +1507,99 @@ class WallPainter {
 
   /// Wandteppich mit Wappen an einer Stange.
   void _wandteppich(Canvas c, Color Function(Color) d, int lauf) {
-    final tuch = d(lauf.isEven ? mix(const Color(0xFF6E2230), pal.fabric, 0.3) : const Color(0xFF26405A));
-    final gold = d(const Color(0xFFC9A24C));
-    final form = Path()
-      ..moveTo(0.27, 1.38)
-      ..lineTo(0.73, 1.38)
-      ..lineTo(0.73, 0.62)
-      ..lineTo(0.5, 0.48)
-      ..lineTo(0.27, 0.62)
+    // Vier Tücher im Wechsel: Grund, zweite Farbe, Stickerei.
+    final (grund, zweit, garn) = const [
+      (Color(0xFF8E2A33), Color(0xFF5E1822), Color(0xFFDDB65C)),
+      (Color(0xFF2B4F78), Color(0xFF1B3352), Color(0xFFE3D9BE)),
+      (Color(0xFF2F6149), Color(0xFF1D4232), Color(0xFFDDB65C)),
+      (Color(0xFFB07A2C), Color(0xFF7C2A2C), Color(0xFFF0E2BE)),
+    ][lauf];
+    final tuch = d(grund), dunkel = d(zweit), gold = d(garn);
+    const l = 0.14, r = 0.86, oben = 1.4, unten = 0.44, spitze = 0.3;
+    Path form(double rand) => Path()
+      ..moveTo(l + rand, oben - rand)
+      ..lineTo(r - rand, oben - rand)
+      ..lineTo(r - rand, unten + rand * 0.4)
+      ..lineTo(0.68, spitze + rand * 1.3)
+      ..lineTo(0.5, unten + rand * 0.4)
+      ..lineTo(0.32, spitze + rand * 1.3)
+      ..lineTo(l + rand, unten + rand * 0.4)
       ..close();
-    c.drawPath(form.shift(const Offset(0.03, -0.03)), Paint()..color = withAlpha(_black, 0.4));
-    c.drawPath(form, Paint()..shader = Gradient.linear(const Offset(0.27, 0), const Offset(0.73, 0), [shade(tuch, 0.14), shade(tuch, -0.1), shade(tuch, 0.1), shade(tuch, -0.2)], const [0, 0.35, 0.6, 1]));
-    c.drawPath(
-      Path()
-        ..moveTo(0.31, 1.34)
-        ..lineTo(0.69, 1.34)
-        ..lineTo(0.69, 0.645)
-        ..lineTo(0.5, 0.53)
-        ..lineTo(0.31, 0.645)
-        ..close(),
-      Paint()
-        ..color = gold
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.016,
-    );
-    // Wappen: Schild mit Sparren.
-    final schild = Path()
-      ..moveTo(0.4, 1.16)
-      ..lineTo(0.6, 1.16)
-      ..lineTo(0.6, 0.98)
-      ..quadraticBezierTo(0.59, 0.86, 0.5, 0.8)
-      ..quadraticBezierTo(0.41, 0.86, 0.4, 0.98)
-      ..close();
-    c.drawPath(schild, Paint()..color = gold);
-    c.drawPath(
-      Path()
-        ..moveTo(0.42, 0.94)
-        ..lineTo(0.5, 1.05)
-        ..lineTo(0.58, 0.94),
-      Paint()
-        ..color = shade(tuch, -0.2)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.035,
-    );
-    c.drawRect(_r(0.22, 0.78, 1.37, 1.4), Paint()..color = d(shade(pal.wood, 0.15)));
-    for (final u in const [0.21, 0.79]) {
-      c.drawCircle(Offset(u, 1.385), 0.026, Paint()..color = gold);
+    c.drawPath(form(0).shift(const Offset(0.035, -0.035)), Paint()..color = withAlpha(_black, 0.42));
+    c.drawPath(form(0), Paint()..color = dunkel);
+    c.save();
+    c.clipPath(form(0.045));
+    c.drawRect(_r(l, r, spitze, oben), Paint()..color = tuch);
+    final hell = Paint()..color = gold, tief = Paint()..color = dunkel;
+    switch (lauf) {
+      case 0: // Geviert mit Tanne
+        c.drawRect(_r(l, 0.5, 0.9, oben), tief);
+        c.drawRect(_r(0.5, r, spitze, 0.9), tief);
+      case 1: // Balken
+        for (final z in const [0.58, 1.18]) {
+          c.drawRect(_r(l, r, z, z + 0.07), hell);
+        }
+      case 2: // Rautenmuster
+        for (var i = 0; i < 5; i++) {
+          for (var k = 0; k < 7; k++) {
+            final m = Offset(l + 0.06 + i * 0.15 + (k.isOdd ? 0.075 : 0), 0.4 + k * 0.155);
+            c.drawPath(Path()..addPolygon([m.translate(0, 0.055), m.translate(0.04, 0), m.translate(0, -0.055), m.translate(-0.04, 0)], true), tief);
+          }
+        }
+      default: // Sparren
+        for (final z in const [0.5, 0.84, 1.18]) {
+          c.drawPath(Path()..addPolygon([Offset(l, z - 0.12), Offset(0.5, z + 0.1), Offset(r, z - 0.12), Offset(r, z - 0.01), Offset(0.5, z + 0.21), Offset(l, z - 0.01)], true), tief);
+        }
+    }
+    // Großes Motiv in der Mitte: Turm, Sonne, Baum oder Stern.
+    switch (lauf) {
+      case 0:
+        c.drawRect(_r(0.36, 0.64, 0.7, 1.02), hell);
+        c.drawRect(_r(0.32, 0.68, 0.64, 0.7), hell);
+        for (final u in const [0.33, 0.46, 0.59]) {
+          c.drawRect(_r(u, u + 0.08, 1.02, 1.13), hell);
+        }
+        c.drawPath(Path()..addRRect(RRect.fromRectAndCorners(_r(0.455, 0.545, 0.7, 0.88), bottomLeft: const Radius.circular(0.045), bottomRight: const Radius.circular(0.045))), Paint()..color = tuch);
+      case 1:
+        for (var i = 0; i < 12; i++) {
+          final w = i * math.pi / 6, q = Offset(math.cos(w), math.sin(w)), n = Offset(-q.dy, q.dx) * 0.034;
+          const m = Offset(0.5, 0.915);
+          c.drawPath(Path()..addPolygon([m + q * 0.12 + n, m + q * (i.isEven ? 0.225 : 0.18), m + q * 0.12 - n], true), hell);
+        }
+        c.drawCircle(const Offset(0.5, 0.915), 0.11, hell);
+        c.drawCircle(const Offset(0.5, 0.915), 0.07, Paint()..color = tuch);
+      case 2:
+        c.drawRect(_r(0.47, 0.53, 0.58, 0.9), hell);
+        for (final (u, z, g) in const [(0.5, 1.12, 0.12), (0.37, 0.98, 0.1), (0.63, 0.98, 0.1), (0.5, 0.94, 0.1)]) {
+          c.drawCircle(Offset(u, z), g, hell);
+          c.drawCircle(Offset(u, z), g * 0.5, Paint()..color = withAlpha(dunkel, 0.45));
+        }
+      default:
+        final stern = Path();
+        for (var i = 0; i < 16; i++) {
+          final w = i * math.pi / 8 + math.pi / 2, q = i.isEven ? (i % 4 == 0 ? 0.24 : 0.16) : 0.075;
+          final o = Offset(0.5 + math.cos(w) * q, 0.9 + math.sin(w) * q * 1.15);
+          i == 0 ? stern.moveTo(o.dx, o.dy) : stern.lineTo(o.dx, o.dy);
+        }
+        c.drawPath(stern..close(), hell);
+        c.drawCircle(const Offset(0.5, 0.9), 0.05, Paint()..color = dunkel);
+    }
+    c.restore();
+    c.drawPath(form(0.045), Paint()
+      ..color = gold
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.016);
+    // Falten: Das Tuch hängt in leichten Wellen.
+    c.drawPath(form(0), Paint()
+      ..shader = Gradient.linear(const Offset(l, 0), const Offset(r, 0), [withAlpha(_white, 0.16), withAlpha(_black, 0.2), withAlpha(_white, 0.12), withAlpha(_black, 0.16), withAlpha(_white, 0.1), withAlpha(_black, 0.34)],
+          const [0.05, 0.24, 0.42, 0.62, 0.78, 1]));
+    for (final u in const [0.32, 0.68]) {
+      c.drawCircle(Offset(u, spitze - 0.02), 0.026, Paint()..color = gold);
+      c.drawRect(_r(u - 0.014, u + 0.014, spitze - 0.09, spitze - 0.03), Paint()..color = gold);
+    }
+    c.drawRect(_r(l - 0.05, r + 0.05, oben - 0.02, oben + 0.015), Paint()..color = d(shade(pal.wood, 0.15)));
+    for (final u in const [l - 0.06, r + 0.06]) {
+      c.drawCircle(Offset(u, oben - 0.002), 0.028, Paint()..color = gold);
     }
   }
 
