@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/klang/geschichte.dart';
 import 'package:mordakte/klang/quellen.dart';
 import 'package:mordakte_core/mordakte_core.dart' show TileGrid;
 
@@ -8,7 +9,8 @@ import '../party_widgets/hilfe.dart';
 
 void main() {
   test('Jede Klangquelle ist gebacken', () {
-    for (final name in [...Klangquellen.dinge.values, ...Klangquellen.raeume.values]) {
+    final geraete = [for (final k in kapitelGeraete.values) for (final (_, g) in k) ...g.values];
+    for (final name in {...Klangquellen.dinge.values, ...Klangquellen.gestalten.values, ...Klangquellen.raeume.values, ...Klangquellen.musik, ...geraete}.nonNulls) {
       expect(File('assets/klang/musik/$name.ogg').existsSync(), isTrue, reason: name);
     }
   });
@@ -43,5 +45,32 @@ void main() {
     expect(neon.length, greaterThan(1));
     final (_, x, y) = neon.first;
     expect(Klangquellen.anStelle(karte, neon, x, y), {'quelle_neon': (laut: 1.0, lage: 0.0)});
+  });
+
+  test('Die Gestalt geht der Art vor: Jukebox statt Kühlung, die Kamera schweigt', () {
+    Set<String> klingt(String akte, [Map<String, String?> geraete = const {}]) => {for (final (name, _, _) in Klangquellen.orte(TileGrid(akteDaten(akte).szenario.map), geraete)) name};
+    expect(klingt('blue_palm'), containsAll(['quelle_jukebox', 'quelle_waschmaschine', 'quelle_trockner']));
+    final studio = TileGrid(akteDaten('sendeschluss').szenario.map), laut = {for (final (_, x, y) in Klangquellen.orte(studio)) (x, y)};
+    final kameras = studio.map.props.where((p) => p.gestalt == 'kamera');
+    expect(kameras, isNotEmpty);
+    expect(kameras.where((p) => laut.contains((p.x + 0.5, p.y + 0.5))), isEmpty);
+    expect(klingt('abendfrieden'), containsAll(['quelle_bienen', 'quelle_regentonne']));
+    expect(klingt('siegel'), contains('quelle_generator'));
+    expect(klingt('siegel'), isNot(contains('quelle_grammophon')));
+  });
+
+  test('Im Kapitel laufen die Geräte, wie die Geschichte es erzählt', () {
+    Set<String> klingt(String kapitel, [Set<String> weiss = const {}]) => {for (final (name, _, _) in Klangquellen.orte(TileGrid(akteDaten('siegel').szenario.map), geraeteStand(kapitel, weiss.contains))) name};
+    expect(klingt('siegel_02'), isNot(contains('quelle_generator')));
+    expect(klingt('siegel_06', {'ereignis:e_sturm2', 'ereignis:e_wind'}), containsAll(['quelle_grammophon', 'quelle_kurbel']));
+    expect(klingt('siegel_06', {'ereignis:e_sturm2', 'ereignis:e_wind', 'ereignis:e_ruhe'}), isNot(contains('quelle_grammophon')));
+    // Jedes Merkmal gibt es im Kapitel.
+    for (final MapEntry(key: kapitel, value: liste) in kapitelGeraete.entries) {
+      final [akte, nr] = kapitel.split('_');
+      final text = File('content/ermittlung/$akte/$nr.json').readAsStringSync();
+      for (final (merkmal, _) in liste) {
+        if (merkmal != null) expect(text, contains('"${merkmal.replaceFirst('ereignis:', '')}"'), reason: '$kapitel $merkmal');
+      }
+    }
   });
 }

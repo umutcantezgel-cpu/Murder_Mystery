@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:mordakte_core/mordakte_core.dart' show TileGrid;
+import 'package:flutter/foundation.dart' show mapEquals;
+import 'package:mordakte_core/mordakte_core.dart' show PropDef, TileGrid;
 
 import 'klang.dart';
 
@@ -18,8 +19,7 @@ class Klangquellen {
   Klangquellen._();
   static final Klangquellen instanz = Klangquellen._();
 
-  /// Gegenstand der Karte → Schleife (`assets/klang/musik/<name>.ogg`). Der
-  /// Kamin im Schloss (`party_kamin`) ist kalt und schweigt.
+  /// Art des Gegenstands → Schleife (`assets/klang/musik/<name>.ogg`).
   static const dinge = {
     'fireplace': 'quelle_kamin',
     'clock': 'quelle_standuhr',
@@ -34,9 +34,44 @@ class Klangquellen {
     'party_brunnen': 'quelle_brunnen',
   };
 
+  /// Gestalt des Gegenstands → Schleife. Sie geht der Art vor, denn eine Jukebox
+  /// ist auf der Karte ein Automat und eine Kamera ein Fernseher. `null` heißt:
+  /// Dieses Ding schweigt, auch wenn seine Art sonst klingt. Der Kamin im
+  /// Schloss (`party_kamin`) ist kalt, im Ziehbrunnen steht das Wasser still.
+  static const gestalten = <String, String?>{
+    'jukebox': 'quelle_jukebox',
+    'waschmaschine': 'quelle_waschmaschine',
+    'trockner': 'quelle_trockner',
+    'bienenkasten': 'quelle_bienen',
+    'regentonne': 'quelle_regentonne',
+    'brunnen_geleucht': 'quelle_brunnen',
+    'sicherungskasten': 'quelle_brummen',
+    'telefonzelle': 'quelle_neon',
+    'uebertragungswagen': 'quelle_brummen',
+    'ofen': 'quelle_kamin',
+    'kamera': null,
+    'party_kamin': null,
+    'ziehbrunnen': null,
+  };
+
+  /// Schleifen, die selbst Musik sind. Wer davorsteht, hört sie statt der
+  /// Filmmusik, siehe [Klang.ortsklaenge].
+  static const musik = {'quelle_jukebox', 'quelle_grammophon'};
+
   /// Räume, in denen selbst etwas läuft, auch wenn kein Gegenstand dafür auf
   /// der Karte steht. Es klingt aus ihrer Mitte.
   static const raeume = {'generatorzelt': 'quelle_generator', 'funkzelt': 'quelle_funk'};
+
+  /// Was gerade anders läuft als sonst: Gestalt oder Raum → Schleife, `null`
+  /// steht still. In den Kapiteln fällt der Motor aus, und jemand legt eine
+  /// Platte auf, siehe `kapitelGeraete` in geschichte.dart.
+  Map<String, String?> get geraete => _geraete;
+  Map<String, String?> _geraete = const {};
+  set geraete(Map<String, String?> neu) {
+    if (mapEquals(neu, _geraete)) return;
+    _geraete = neu;
+    if (_karte case final k?) _orte = orte(k, neu);
+  }
 
   /// Räume, die anders klingen als das Haus um sie herum: Unter der Erde
   /// verstummt das Lager, in der Regie brummen die Röhren. Raum der Karte →
@@ -80,7 +115,7 @@ class Klangquellen {
     _seit = 0;
     if (!identical(karte, _karte)) {
       _karte = karte;
-      _orte = orte(karte);
+      _orte = orte(karte, _geraete);
       _raum = null;
       _treu = 0;
     }
@@ -94,12 +129,21 @@ class Klangquellen {
   }
 
   /// Alle klingenden Dinge und Räume von [karte] mit ihrer Mitte.
-  static List<(String, double, double)> orte(TileGrid karte) => [
+  static List<(String, double, double)> orte(TileGrid karte, [Map<String, String?> geraete = const {}]) => [
         for (final p in karte.map.props)
-          if (dinge[p.type] case final name?) (name, p.x + 0.5, p.y + 0.5),
+          if (_schleife(p, geraete) case final name?) (name, p.x + 0.5, p.y + 0.5),
         for (final r in karte.map.rooms)
-          if (raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
+          if (geraete.containsKey(r.id) ? geraete[r.id] : raeume[r.id] case final name?) (name, r.x + r.w / 2, r.y + r.h / 2),
       ];
+
+  static String? _schleife(PropDef p, Map<String, String?> geraete) {
+    // Beim Kamin im Schloss steht die Gestalt schon in der Art.
+    for (final g in [p.gestalt, p.type]) {
+      if (geraete.containsKey(g)) return geraete[g];
+      if (gestalten.containsKey(g)) return gestalten[g];
+    }
+    return dinge[p.type];
+  }
 
   /// Je Schleife die lauteste Quelle an der Stelle ([x], [y]). Gleiche Dinge
   /// klingen nie doppelt, sonst löschten sie sich gegenseitig aus.

@@ -451,6 +451,15 @@ class Klang {
     const weich = Duration(milliseconds: 260);
     _orte = neu;
     _orteStellen(weich);
+    // Vor der Jukebox tritt die Filmmusik zurück, sonst spielten zwei Kapellen.
+    var kapelle = 0.0;
+    for (final name in Klangquellen.musik) {
+      kapelle = math.max(kapelle, neu[name]?.laut ?? 0);
+    }
+    if ((kapelle - _kapelle).abs() > 0.02 || kapelle == 0 && _kapelle > 0) {
+      _kapelle = kapelle;
+      _musikPegeln(const Duration(milliseconds: 500));
+    }
     final haus = draussen ? 1.0 : Klangquellen.imHaus;
     if (haus == _imHaus) return;
     _imHaus = haus;
@@ -557,7 +566,10 @@ class Klang {
   /// Unter der Vorlesestimme ist alles leiser.
   double _unterStimme = 1;
 
-  double get _laut => musik * _musikPegel * _musikWeicht * _unterStimme;
+  /// Wie nah die eigene Figur an einer Musik auf der Karte steht, 0 bis 1.
+  double _kapelle = 0;
+
+  double get _laut => musik * _musikPegel * _musikWeicht * _unterStimme * (1 - 0.92 * math.min(1, 1.6 * _kapelle));
 
   Timer? _stimmePause;
 

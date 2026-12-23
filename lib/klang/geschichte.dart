@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'klang.dart';
+import 'quellen.dart';
 import 'regie.dart';
 
 /// Was in einem Kapitel der großen Geschichte gerade geschieht. Danach richtet
@@ -109,6 +110,34 @@ String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
   return ort;
 }
 
+/// Geräte auf der Karte, die in einem Kapitel anders laufen als am Spieleabend:
+/// Merkmal (`null` gilt von Anfang an) und was dann aus Gestalt oder Raum
+/// klingt, siehe [Klangquellen.geraete]. Spätere Einträge gehen vor.
+const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
+  'siegel_01': [
+    ('ereignis:e_sturm', {'grammophon': 'quelle_grammophon', 'generatorzelt': 'quelle_kurbel'}),
+  ],
+  // Sand in der Leitung: Bis Yusuf ihn repariert hat, steht der Motor.
+  'siegel_02': [(null, {'generatorzelt': null})],
+  // Wer nachts davor horcht, hört den Eisschrank statt des Motors.
+  'siegel_03': [(null, {'generatorzelt': 'quelle_kuehlung'})],
+  'siegel_04': [(null, {'generatorzelt': null})],
+  'siegel_05': [(null, {'generatorzelt': null})],
+  // Der Sturm wird nachgestellt, mit Kurbel und Platte.
+  'siegel_06': [
+    ('ereignis:e_sturm2', {'grammophon': 'quelle_grammophon'}),
+    ('ereignis:e_wind', {'generatorzelt': 'quelle_kurbel'}),
+    ('ereignis:e_ruhe', {'grammophon': null, 'generatorzelt': 'quelle_generator'}),
+    ('ereignis:e_guten_morgen', {'grammophon': 'quelle_grammophon'}),
+  ],
+};
+
+/// Was nach allem, was [weiss] kennt, in [kapitel] anders läuft.
+Map<String, String?> geraeteStand(String? kapitel, bool Function(String merkmal)? weiss) => {
+      for (final (merkmal, geraete) in kapitelGeraete[kapitel] ?? const <(String?, Map<String, String?>)>[])
+        if (merkmal == null || (weiss?.call(merkmal) ?? false)) ...geraete,
+    };
+
 /// Akten, deren Kapitel meistens anders klingen als ihr Abend.
 const Map<String, String> kapitelGrund = {'nachtexpress': 'atmo_schneezug'};
 
@@ -212,12 +241,15 @@ class _KapitelMusikState extends State<KapitelMusik> {
 
   late String? _wende = wendeOrt(widget.kapitel, widget.weiss);
 
+  void _geraeteStellen() => Klangquellen.instanz.geraete = geraeteStand(widget.kapitel, widget.weiss);
+
   void _stellen() => Musikregie.instanz.kapitel(_offen, kapitelKlang(widget.akte, widget.szene, kapitel: widget.kapitel, tag: widget.tag, wende: _wende, druck: widget.druck.clamp(0.0, 1.0)));
 
   @override
   void initState() {
     super.initState();
     _offen.add(this);
+    _geraeteStellen();
     _stellen();
   }
 
@@ -226,6 +258,7 @@ class _KapitelMusikState extends State<KapitelMusik> {
     super.didUpdateWidget(alt);
     final vorher = _wende;
     _wende = wendeOrt(widget.kapitel, widget.weiss);
+    if (identical(_offen.last, this)) _geraeteStellen();
     if (vorher == _wende && alt.akte == widget.akte && alt.szene == widget.szene && alt.kapitel == widget.kapitel && alt.tag == widget.tag && alt.druck == widget.druck) return;
     if (identical(_offen.last, this)) _stellen();
   }
@@ -236,7 +269,9 @@ class _KapitelMusikState extends State<KapitelMusik> {
     _offen.remove(this);
     if (_offen.isEmpty) {
       Musikregie.instanz.verlassen(_offen);
+      Klangquellen.instanz.geraete = const {};
     } else if (oben) {
+      _offen.last._geraeteStellen();
       _offen.last._stellen();
     }
     super.dispose();

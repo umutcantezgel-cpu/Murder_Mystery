@@ -956,29 +956,66 @@ const _mondSchlag = 0.46;
 /// „Der Mond zieht seine Runde“: ein langsamer Walzer in Des, die Schallplatte
 /// aus dem Zeichenzelt. Gesungen wird eine Zeile, die Geige antwortet mit dem
 /// Motiv des Spiels.
-Float64List _mondlied(KlangZufall z) {
+Float64List _mondlied(KlangZufall z, {int strophen = 1}) {
   const s = _mondSchlag;
-  final b = Bus(_n(29 * s), ring: false);
+  final b = Bus(_n((24 * strophen + 5) * s), ring: false);
   double hz(int midi) => 440 * math.pow(2, (midi - 69) / 12).toDouble();
   // Takt für Takt: Bass auf eins, Akkord auf zwei und drei.
   const takte = [(42, [58, 61, 66]), (41, [56, 61, 65]), (44, [54, 60, 63]), (37, [56, 61, 65]), (46, [58, 61, 65]), (41, [57, 60, 63]), (46, [58, 61, 65]), (41, [57, 60, 63])];
-  for (final (i, (bass, griff)) in takte.indexed) {
-    final t = (1 + 3 * i) * s;
-    b.mische(kontrabass(hz(bass), s * 1.5, 0.8, z), _n(t), g: 0.9);
-    for (final schlag in const [1, 2]) {
-      for (final m in griff) {
-        b.mische(barklavier(hz(m), s * 0.42, 0.45, z), _n(t + schlag * s + 0.008 * z.naechste()), g: 0.34);
-        b.mische(akkordeon(hz(m), s * 0.5, 0.4, z), _n(t + schlag * s), g: 0.12);
+  for (var strophe = 0; strophe < strophen; strophe++) {
+    final ab = 24 * strophe * s;
+    for (final (i, (bass, griff)) in takte.indexed) {
+      final t = ab + (1 + 3 * i) * s;
+      b.mische(kontrabass(hz(bass), s * 1.5, 0.8, z), _n(t), g: 0.9);
+      for (final schlag in const [1, 2]) {
+        for (final m in griff) {
+          b.mische(barklavier(hz(m), s * 0.42, 0.45, z), _n(t + schlag * s + 0.008 * z.naechste()), g: 0.34);
+          b.mische(akkordeon(hz(m), s * 0.5, 0.4, z), _n(t + schlag * s), g: 0.12);
+        }
       }
     }
+    // Die zweite Strophe spielt die Geige allein, eine Oktave höher.
+    if (strophe.isEven) {
+      const lied = [(65, 0.9, 'e'), (70, 0.2, 'm'), (70, 1.42, 'o'), (70, 0.38, 'm'), (68, 1.0, 'i'), (66, 2.0, 'a'), (65, 1.0, 'e'), (63, 2.75, 'u'), (63, 0.25, 'm'), (61, 2.4, 'e')];
+      b.mische(Probe.mono(_stimme(z, lied, s, tuer: 5200)), _n(ab), g: 2.6);
+    } else {
+      b.mische(linie([for (final (t, dauer, midi) in const [(0.0, 1.0, 77), (1.0, 2.0, 82), (3.0, 1.0, 80), (4.0, 2.0, 78), (6.0, 1.0, 77), (7.0, 3.0, 75), (10.0, 2.6, 73)]) LinienTon(t * s, dauer * s * 0.98, hz(midi), 0.75)], LinienArt.geige, z), _n(ab), g: 0.7);
+    }
+    b.mische(linie([for (final (t, dauer, midi) in const [(13.0, 2.0, 70), (15.0, 1.0, 73), (16.0, 3.0, 69), (19.0, 1.0, 65), (20.0, 1.0, 70), (21.0, 1.0, 73), (22.0, 1.9, 72)]) LinienTon(t * s, dauer * s * 0.98, hz(midi), 0.8)], LinienArt.geige, z), _n(ab), g: 0.75);
   }
-  const lied = [(65, 0.9, 'e'), (70, 0.2, 'm'), (70, 1.42, 'o'), (70, 0.38, 'm'), (68, 1.0, 'i'), (66, 2.0, 'a'), (65, 1.0, 'e'), (63, 2.75, 'u'), (63, 0.25, 'm'), (61, 2.4, 'e')];
-  b.mische(Probe.mono(_stimme(z, lied, s, tuer: 5200)), 0, g: 2.6);
-  final geige = <LinienTon>[
-    for (final (ab, dauer, midi) in const [(13.0, 2.0, 70), (15.0, 1.0, 73), (16.0, 3.0, 69), (19.0, 1.0, 65), (20.0, 1.0, 70), (21.0, 1.0, 73), (22.0, 3.0, 72)]) LinienTon(ab * s, dauer * s * 0.98, hz(midi), 0.8),
-  ];
-  b.mische(linie(geige, LinienArt.geige, z), 0, g: 0.75);
+  if (strophen > 1) {
+    // Schluss: noch einmal der Grundton, alle zusammen.
+    final t = (1 + 24 * strophen) * s;
+    for (final m in const [46, 53, 58, 61, 65]) {
+      b.mische(barklavier(hz(m), s * 3, 0.55, z), _n(t), g: 0.5);
+    }
+    b.mische(linie([LinienTon(t, s * 2.6, hz(70), 0.8)], LinienArt.geige, z), 0, g: 0.75);
+  }
   return Float64List.fromList([for (var i = 0; i < b.l.length; i++) 0.5 * (b.l[i] + b.r[i])]);
+}
+
+/// Eine ganze Seite der Platte und was danach kommt: Auslaufrille, Nadel hoch,
+/// kurbeln, Nadel auf. Beginnt und endet in der Stille, für [quelleGrammophon].
+Bus grammophonSeite(KlangZufall z, double dauer) {
+  final lied = _mondlied(z, strophen: 3), spielt = (24 * 3 + 5) * _mondSchlag;
+  final klang = _trichter(z, lied, spielt + 2.2, _eiert, aus: 0.05);
+  final b = Bus(_n(dauer), ring: false)..mische(Probe(klang.l, klang.r), 0);
+  final p = Float64List(_n(dauer) - _n(spielt) - 1);
+  // Der Arm hebt ab, und nach dem Kurbeln setzt eine neue Nadel auf.
+  _stoss(p, z, 2.2, 0.09, 0.003, Filter.band(1500, q: 0.9));
+  _moden(p, z, 2.23, 0.03, const [(520, 1, 0.03), (1340, 0.6, 0.02)]);
+  var t = 3.6;
+  for (var k = 0; k < 44; k++) {
+    _moden(p, z, t, 0.022 * (0.7 + 0.3 * math.sin(zweiPi * k / 11)), const [(1650, 1, 0.008), (2900, 0.6, 0.006), (430, 0.6, 0.014)]);
+    t += 0.045;
+  }
+  final ende = p.length / musikRate;
+  _stoss(p, z, ende - 0.7, 0.12, 0.004, Filter.band(1300, q: 0.8));
+  final rausch = Filter.band(2900, q: 0.5);
+  for (var i = _n(ende - 0.66); i < p.length; i++) {
+    p[i] += 0.010 * rausch.schritt(z.rauschen()) * weich((ende - i / musikRate) / 0.03);
+  }
+  return b..mische(Probe.mono(p), _n(spielt));
 }
 
 /// Aus dem Trichter: schmal, blechern, mit Knistern. [stelle] sagt, wo in der
