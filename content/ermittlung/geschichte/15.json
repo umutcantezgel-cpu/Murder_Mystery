@@ -668,6 +668,7 @@
     "Die Mitte ist ein wenig ausgetreten. Es passt genau ein Kind hinein."
    ],
    "wenn": [
+    "ereignis:neun15",
     "f_brehm15",
     "!raetsel:r_rieke15"
    ],
@@ -3700,6 +3701,7 @@
     "Neben ihr auf der dritten Stufe ist noch Platz."
    ],
    "wenn": [
+    "ereignis:neun15",
     "f_brehm15"
    ],
    "fertig": [

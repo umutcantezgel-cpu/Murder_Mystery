@@ -1441,7 +1441,7 @@ Familie Brehm ist verzogen, vor fünfundzwanzig Jahren. Eine davon ist zurückge
 Der halbe Brief in Walters Tasche gehört ihr. Walter hätte nur über die Straße gehen müssen.
 = The half letter in Walter’s bag belongs to her. All Walter had to do was cross the street.
 
-@ziel z_fragen15 wenn=f_brehm15 fertig=raetsel:r_rieke15
+@ziel z_fragen15 wenn=ereignis:neun15,f_brehm15 fertig=raetsel:r_rieke15
 # Setz dich zu Rieke auf die Treppe. Frag sie nach damals.
 = Sit down with Rieke on the stairs. Ask her about back then.
 ? Neben ihr auf der dritten Stufe ist noch Platz.
@@ -1452,7 +1452,7 @@ Sie sitzt auf der dritten Stufe. Sie rückt ein Stück, ohne aufzusehen.
 +nichts
 rieke: Später. Setzen Sie sich lieber.
 = Later. Why don’t you sit down.
-@stelle stufe15 ort=an_den_kaesten_neun wenn=f_brehm15,!raetsel:r_rieke15
+@stelle stufe15 ort=an_den_kaesten_neun wenn=ereignis:neun15,f_brehm15,!raetsel:r_rieke15
 # Die dritte Stufe
 = The third step
 Die Mitte ist ein wenig ausgetreten. Es passt genau ein Kind hinein.
