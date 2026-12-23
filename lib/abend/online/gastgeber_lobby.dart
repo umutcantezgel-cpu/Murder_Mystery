@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,29 +9,31 @@ import 'package:mordakte_netz/mordakte_netz.dart' show AbendFehler;
 import 'package:provider/provider.dart';
 
 import '../../app/router.dart';
+import '../../detektei/filmplakat.dart' show MAktentitel;
 import '../../geraet/wach_bleiben.dart';
 import '../../karten/widgets/deck_zeile.dart';
 import '../../klang/klang.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../netz/relay_einstellung.dart';
-import '../../stil/mappe/online_bausteine.dart';
 import '../../stil/stil.dart';
 import '../abend_halter.dart';
 import '../einrichtung/abschnitte.dart' show FesteLoesungHinweis;
 import '../rollen_uebersicht.dart';
 import 'ansicht.dart';
 import 'einladung.dart';
+import 'gast_lobby.dart' show Plakatleute;
 import 'gastgeber_dienst.dart';
 import 'gastgeber_sitzung.dart';
 import 'lobby_besetzung.dart';
+import 'nacht_seite.dart';
 import 'online_fehler.dart';
 import 'online_halter.dart';
 import 'online_teile.dart';
 import 'qr_bild.dart';
 
-/// Die Lobby des Gastgebers (Route `/abend/lobby`): zeigt den Raumcode groß und
-/// als QR-Code, wer schon am Tisch sitzt und ob alle bereit sind, und lässt die
+/// Die Lobby des Gastgebers (Route `/abend/lobby`): das Plakat des Abends, der Raumcode groß und
+/// als QR-Code (ein Tipp zeigt ihn bildschirmfüllend), alle am Tisch als Figuren. Sie lässt die
 /// Sitze (wer ermittelt, wer vorliest), die Zahl der Rollen, die Figuren und
 /// den Tischvorrat festlegen (Langer Abend M3, [LobbyTisch]). Rollenzahl und
 /// Zuteilung liegen im Raum, alle sehen sie. „Abend starten“ meldet den
@@ -250,27 +253,37 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> with WachBlei
     if (d == null) return Scaffold(backgroundColor: f.grund);
     return AkteThema(
       akte: d.akteId,
-      child: Builder(
-        builder: (context) => Scaffold(
-          backgroundColor: MFarben.von(context).grund,
-          body: MRahmen(
-            marke: l.online_lobby_marke,
-            titel: l.online_lobby_titel,
-            untertitel: l.online_lobby_untertitel,
-            aktionen: [
-              MKnopf(text: l.common_cancel, art: MKnopfArt.zweit, onPressed: _abbrechen),
-              MKnopf(
-                text: l.online_abend_starten,
-                icon: Icons.play_arrow_rounded,
-                onPressed: d.offen && d.verbunden && !_startet && _alleBereit && _stand(d).sitzeKlar && !_stand(d).rollenNachziehen ? _starten : null,
+      child: MKulisse(
+        akte: d.akteId,
+        bild: 2,
+        offen: 0.7,
+        child: Builder(
+          builder: (context) {
+            final breit = MRahmen.doppelseite(context);
+            final titel = d.daten.kanon.fall['titel'];
+            return Scaffold(
+              backgroundColor: MFarben.von(context).grund,
+              body: NachtSeite(
+                marke: l.online_lobby_marke,
+                titel: l.online_lobby_titel,
+                schriftzug: titel is String ? MAktentitel(akte: d.akteId, titel: titel, groesse: breit ? 66 : 50, fugen: false) : null,
+                figur: Plakatleute(akte: d.akteId),
+                figurAmPc: false,
+                hoehe: 0.3,
+                aktionen: [
+                  MKnopf(text: l.common_cancel, art: MKnopfArt.zweit, onPressed: _abbrechen),
+                  MKnopf(
+                    text: l.online_abend_starten,
+                    icon: Icons.play_arrow_rounded,
+                    onPressed: d.offen && d.verbunden && !_startet && _alleBereit && _stand(d).sitzeKlar && !_stand(d).rollenNachziehen ? _starten : null,
+                  ),
+                ],
+                // Am PC und Fernseher bleibt der QR-Code links stehen, während sich rechts der Tisch füllt.
+                linkeSpalte: breit && _raumOffen(d) ? OnlineQrKarte(code: d.raumCode, link: beitrittsLink(d.raumCode), groesse: 250, mitText: true) : null,
+                child: _inhalt(context, d),
               ),
-            ],
-            // Am PC und Fernseher bleibt der QR-Code links stehen, während sich rechts der Tisch füllt.
-            linkeSpalte: MRahmen.doppelseite(context) && _raumOffen(d)
-                ? OnlineQrKarte(code: d.raumCode, link: beitrittsLink(d.raumCode), sigel: AkteStil.fuer(d.akteId).sigel, groesse: 264)
-                : null,
-            child: _inhalt(context, d),
-          ),
+            );
+          },
         ),
       ),
     );
@@ -309,7 +322,7 @@ class _GastgeberLobbySeiteState extends State<GastgeberLobbySeite> with WachBlei
           const _GetrenntHinweis(),
           const SizedBox(height: MMass.s16),
         ],
-        OnlineCodeTafel(code: code, link: link, sigel: AkteStil.fuer(d.akteId).sigel, mitQr: !MRahmen.doppelseite(context)),
+        OnlineCodeTafel(code: code, link: link, mitQr: !MRahmen.doppelseite(context)),
         const SizedBox(height: MMass.s32),
         LobbyTisch(
           stand: stand,
@@ -393,18 +406,14 @@ class _GetrenntHinweis extends StatelessWidget {
       );
 }
 
-/// Der Raumcode als getipptes Telegramm, daneben (oder darunter) die
-/// Platzkarte mit dem gedruckten QR-Code und dem Siegel der Akte.
+/// Der Raumcode als sechs große Kacheln, darunter der QR-Code und die Knöpfe zum Weitergeben.
 class OnlineCodeTafel extends StatelessWidget {
-  const OnlineCodeTafel({super.key, required this.code, required this.link, required this.sigel, this.mitQr = true});
+  const OnlineCodeTafel({super.key, required this.code, required this.link, this.mitQr = true});
 
   final String code;
 
   /// Beitrittsadresse oder `null` (dann enthält der QR-Code nur den Code).
   final String? link;
-
-  /// Kürzel der Akte für das Siegel der Platzkarte.
-  final String sigel;
 
   /// `false`, wenn die [OnlineQrKarte] schon woanders auf der Seite steht.
   final bool mitQr;
@@ -420,129 +429,125 @@ class OnlineCodeTafel extends StatelessWidget {
     final l = L.of(context);
     final anzeige = raumCodeAnzeige(code);
     final adresse = link;
-    final raumcode = Semantics(
-      label: l.online_code_semantik(anzeige),
-      excludeSemantics: true,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(
-          anzeige,
-          key: const ValueKey('raumcode'),
-          style: MPapierSchrift.maschine.copyWith(fontSize: mitQr ? 40 : 64, height: 1.15, letterSpacing: 6),
-        ),
-      ),
-    );
+    final hinweis = Text(adresse == null ? l.online_qr_hinweis : l.online_qr_hinweis_web, style: MPapierSchrift.leise);
+    final art = mitQr ? MKnopfArt.leise : MKnopfArt.zweit;
     final knoepfe = [
-      MKnopf(text: l.online_code_kopieren, art: MKnopfArt.zweit, icon: Icons.copy_rounded, onPressed: () => _kopieren(context, anzeige)),
-      if (adresse != null)
-        MKnopf(text: l.online_link_kopieren, art: MKnopfArt.zweit, icon: Icons.link_rounded, onPressed: () => _kopieren(context, adresse)),
+      MKnopf(text: l.online_code_kopieren, art: art, icon: Icons.copy_rounded, onPressed: () => _kopieren(context, anzeige)),
+      if (adresse != null) MKnopf(text: l.online_link_kopieren, art: art, icon: Icons.link_rounded, onPressed: () => _kopieren(context, adresse)),
     ];
-    final telegramm = Padding(
-      padding: const EdgeInsets.only(top: MMass.s12),
-      child: MBlatt(
-        art: PapierArt.telegramm,
-        klebestreifen: true,
-        neigung: -0.006,
-        samen: 17,
-        padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l.online_code_titel, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-            const SizedBox(height: 4),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-            const SizedBox(height: MMass.s16),
-            // Neben dem QR-Code ist hier Platz: Die Knöpfe stehen neben dem Code, darunter passt eine Reihe Gäste mehr.
-            if (!mitQr)
-              Row(
-                children: [
-                  Expanded(child: raumcode),
-                  const SizedBox(width: MMass.s24),
-                  IntrinsicWidth(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final (i, k) in knoepfe.indexed) ...[if (i > 0) const SizedBox(height: MMass.s8), k],
-                      ],
-                    ),
-                  ),
-                ],
-              )
-            else ...[
-              raumcode,
-              const SizedBox(height: MMass.s16),
-              Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: knoepfe),
-            ],
-          ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(l.online_code_titel, style: MPapierSchrift.marke),
+        const SizedBox(height: MMass.s8),
+        Semantics(
+          key: const ValueKey('raumcode'),
+          label: l.online_code_semantik(anzeige),
+          child: CodeKacheln(zeichen: code.replaceAll('-', '').toUpperCase(), groesste: mitQr ? 84 : 104),
         ),
-      ),
-    );
-    if (!mitQr) return telegramm;
-    final karte = OnlineQrKarte(code: code, link: adresse, sigel: sigel);
-    return LayoutBuilder(
-      builder: (context, b) {
-        if (b.maxWidth >= 600) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 3, child: telegramm),
-              const SizedBox(width: MMass.s24),
-              Expanded(
-                flex: 2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [karte, if (adresse != null && einladungTeilbar) EinladungKnopf(link: adresse, code: anzeige)],
-                ),
-              ),
-            ],
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            telegramm,
-            if (adresse != null && einladungTeilbar) EinladungKnopf(link: adresse, code: anzeige),
-            const SizedBox(height: MMass.s24),
-            Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 300), child: karte)),
-          ],
-        );
-      },
+        const SizedBox(height: MMass.s16),
+        if (!mitQr)
+          Wrap(spacing: MMass.s8, runSpacing: MMass.s8, children: knoepfe)
+        else
+          LayoutBuilder(
+            builder: (context, box) {
+              final karte = OnlineQrKarte(code: code, link: adresse, groesse: 148);
+              final daneben = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  hinweis,
+                  if (adresse != null && einladungTeilbar) EinladungKnopf(link: adresse, code: anzeige),
+                ],
+              );
+              // Mit großer Schrift bricht der Hinweis neben dem Bild zu oft um.
+              if (box.maxWidth < 320 * MediaQuery.textScalerOf(context).scale(1)) {
+                return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [karte, const SizedBox(height: MMass.s12), daneben]);
+              }
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [karte, const SizedBox(width: MMass.s16), Expanded(child: daneben)],
+              );
+            },
+          ),
+        if (mitQr) Wrap(children: knoepfe),
+      ],
     );
   }
 }
 
-/// Die Platzkarte mit dem gedruckten QR-Code und dem Siegel der Akte.
+/// Der QR-Code auf weißem Grund. Ein Tipp zeigt ihn bildschirmfüllend, damit ihn alle am Tisch scannen können.
 class OnlineQrKarte extends StatelessWidget {
-  const OnlineQrKarte({super.key, required this.code, required this.link, required this.sigel, this.groesse = 200});
+  const OnlineQrKarte({super.key, required this.code, required this.link, this.groesse = 200, this.mitText = false});
 
   final String code;
 
   /// Beitrittsadresse oder `null` (dann enthält der QR-Code nur den Code).
   final String? link;
-  final String sigel;
   final double groesse;
+
+  /// Mit dem Satz, wie man beitritt, darunter.
+  final bool mitText;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final adresse = link;
-    return MOnlineTicket(
-      abschnitt: Row(
-        children: [
-          MSiegel(kuerzel: sigel, groesse: 34),
-          const SizedBox(width: MMass.s12),
-          Expanded(child: Text('Nr. ${raumCodeAnzeige(code)}', style: MPapierSchrift.maschine.copyWith(letterSpacing: 1.5))),
-        ],
+    final bild = MTipp(
+      onTap: () => _gross(context),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: QrBild(daten: adresse ?? code, semantik: l.online_qr_semantik, groesse: groesse),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          QrBild(daten: adresse ?? code, semantik: l.online_qr_semantik, groesse: groesse),
-          const SizedBox(height: MMass.s12),
-          Text(adresse == null ? l.online_qr_hinweis : l.online_qr_hinweis_web, textAlign: TextAlign.center, style: MPapierSchrift.leise),
-        ],
+    );
+    if (!mitText) return SizedBox(width: groesse, child: bild);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(width: groesse, child: bild),
+        const SizedBox(height: MMass.s12),
+        Text(adresse == null ? l.online_qr_hinweis : l.online_qr_hinweis_web, style: MPapierSchrift.leise),
+      ],
+    );
+  }
+
+  Future<void> _gross(BuildContext context) {
+    final l = L.of(context);
+    return showDialog<void>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.94),
+      builder: (c) => Semantics(
+        scopesRoute: true,
+        namesRoute: true,
+        explicitChildNodes: true,
+        label: l.online_qr_semantik,
+        child: GestureDetector(
+          key: const ValueKey('qr-gross'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => Navigator.of(c).pop(),
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final seite = math.min(box.maxWidth - 2 * MMass.s24, box.maxHeight * 0.72).clamp(120.0, 900.0);
+                return Center(
+                  child: SizedBox(
+                    width: seite,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ClipRRect(borderRadius: BorderRadius.circular(6), child: QrBild(daten: link ?? code, semantik: l.online_qr_semantik, groesse: seite)),
+                        const SizedBox(height: MMass.s24),
+                        CodeKacheln(zeichen: code.replaceAll('-', '').toUpperCase(), groesste: 140),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -202,6 +202,190 @@ class OnlinePlatzKarte extends StatelessWidget {
   }
 }
 
+/// Wie weit jemand am Tisch ist: Wer fertig ist, steht im Licht.
+enum PlatzZustand { offen, fertig, getrennt }
+
+/// Ein Platz am Tisch als Bild: die Figur groß im Licht ihrer Farbe, darunter Name und Rolle.
+/// Wer noch nicht fertig ist, steht halb im Dunkel; wer neu dazukommt, tritt auf.
+class PlatzKachel extends StatelessWidget {
+  const PlatzKachel({
+    super.key,
+    required this.name,
+    this.unter,
+    this.look,
+    this.farbe,
+    this.zustand,
+    this.zustandText = '',
+    this.icon = Icons.person_rounded,
+  });
+
+  final String name;
+  final String? unter;
+  final LookDef? look;
+  final Color? farbe;
+
+  /// `null`: Hier gibt es nichts abzuwarten (der Gastgeber selbst).
+  final PlatzZustand? zustand;
+  final String zustandText;
+
+  /// Steht statt eines Gesichts da.
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final licht = plakatLicht(farbe ?? Color.lerp(f.flaecheHoch, f.akzent, 0.35)!, f.akzent);
+    final dunkel = switch (zustand) {
+      PlatzZustand.offen => 0.42,
+      PlatzZustand.getrennt => 0.72,
+      _ => 0.0,
+    };
+    final marke = switch (zustand) {
+      PlatzZustand.fertig => onlineStempel(zustandText),
+      PlatzZustand.offen => MChip(zustandText, icon: Icons.hourglass_empty_rounded, farbe: f.papierLeise),
+      PlatzZustand.getrennt => MChip(zustandText, icon: Icons.wifi_off_rounded, farbe: onlineWarnTinte),
+      null => null,
+    };
+    final bild = AspectRatio(
+      aspectRatio: 1,
+      child: AnimatedContainer(
+        duration: MBewegung.langsam(context),
+        foregroundDecoration: BoxDecoration(
+          color: f.grund.withValues(alpha: dunkel),
+          border: Border(bottom: BorderSide(color: zustand == PlatzZustand.fertig ? MRoh.erfolg : licht, width: 4)),
+        ),
+        decoration: BoxDecoration(
+          gradient: RadialGradient(center: const Alignment(0, -0.2), radius: 0.95, colors: [Color.lerp(licht, Colors.white, 0.1)!, Color.lerp(licht, Colors.black, 0.78)!]),
+        ),
+        child: LayoutBuilder(
+          builder: (context, box) => ClipRect(
+            child: look == null
+                ? Icon(icon, size: box.maxWidth * 0.5, color: f.papier.withValues(alpha: 0.55))
+                : OverflowBox(
+                    maxWidth: box.maxWidth * 1.12,
+                    maxHeight: box.maxWidth * 1.12,
+                    alignment: const Alignment(0, -0.2),
+                    child: Portrait(look: look!, size: box.maxWidth * 1.12, background: false),
+                  ),
+          ),
+        ),
+      ),
+    );
+    final kachel = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ExcludeSemantics(child: bild),
+        const SizedBox(height: 6),
+        MGanzeWorte(name, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 21, height: 1.1), minimum: 11),
+        if (unter case final u? when u.isNotEmpty) MGanzeWorte(u, stil: MPapierSchrift.leise.copyWith(fontSize: 15), minimum: 8),
+        if (marke != null) ...[const SizedBox(height: 4), Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: marke))],
+      ],
+    );
+    if (MBewegung.ruhig(context)) return kachel;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      curve: Curves.easeOutCubic,
+      builder: (context, v, kind) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 26 * (1 - v)), child: kind)),
+      child: kachel,
+    );
+  }
+}
+
+/// Dunkle und graue Farben einer Figur bekommen Licht, sonst stünde jemand vor schwarzer Wand.
+Color plakatLicht(Color farbe, Color akzent) {
+  final ton = HSLColor.fromColor(HSLColor.fromColor(farbe).saturation < 0.18 ? Color.lerp(farbe, akzent, 0.3)! : farbe);
+  return ton.withLightness(ton.lightness.clamp(0.3, 0.48)).toColor();
+}
+
+/// Plätze ([PlatzKachel]) nebeneinander: am Handy zwei, am Fernseher so viele, dass alle im Bild sind.
+class PlatzReihe extends StatelessWidget {
+  const PlatzReihe({super.key, required this.kinder});
+
+  final List<Widget> kinder;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          const abstand = MMass.s12;
+          final w = box.maxWidth, n = kinder.length;
+          final spalten = w < 420 ? 2 : (w < 700 ? 3 : (n <= 4 ? 4 : (n <= 10 ? 5 : 6)));
+          final breite = ((w - abstand * (spalten - 1)) / spalten).floorToDouble();
+          return Wrap(spacing: abstand, runSpacing: MMass.s16, children: [for (final k in kinder) SizedBox(width: breite, child: k)]);
+        },
+      );
+}
+
+/// Der Raumcode als sechs große Kacheln mit Trennstrich. Nur Bild; vorgelesen wird, was drumherum steht.
+class CodeKacheln extends StatelessWidget {
+  const CodeKacheln({super.key, required this.zeichen, this.dran, this.groesste = 84});
+
+  /// Bis zu sechs Zeichen ohne Trennstrich.
+  final String zeichen;
+
+  /// Hier landet das nächste Zeichen (beim Tippen).
+  final int? dran;
+
+  /// Größte Breite einer Kachel.
+  final double groesste;
+
+  static const _luecke = 6.0, _strich = 22.0;
+
+  static double hoeheBei(double platz, {double groesste = 84}) => _breiteBei(platz, groesste) * 1.28;
+  static double _breiteBei(double platz, double groesste) => ((platz - _luecke * 4 - _strich) / 6).clamp(30.0, groesste);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          final breite = _breiteBei(box.maxWidth, groesste);
+          return ExcludeSemantics(
+            child: Row(
+              children: [
+                for (var i = 0; i < 6; i++) ...[
+                  if (i == 3)
+                    SizedBox(width: _strich, child: Center(child: Container(width: 10, height: 3, color: MFarben.von(context).papierLeise)))
+                  else if (i > 0)
+                    const SizedBox(width: _luecke),
+                  _CodeKachel(breite: breite, hoehe: breite * 1.28, zeichen: i < zeichen.length ? zeichen[i] : '', dran: i == dran),
+                ],
+              ],
+            ),
+          );
+        },
+      );
+}
+
+class _CodeKachel extends StatelessWidget {
+  const _CodeKachel({required this.breite, required this.hoehe, required this.zeichen, required this.dran});
+
+  final double breite, hoehe;
+  final String zeichen;
+  final bool dran;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final voll = zeichen.isNotEmpty;
+    // Nur die Farbe geht über; die Größe gilt sofort, sonst passt die Reihe beim Drehen des Handys kurz nicht.
+    return SizedBox(
+      width: breite,
+      height: hoehe,
+      child: AnimatedContainer(
+        duration: MBewegung.schnell(context),
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          color: voll ? f.akzent : f.flaeche.withValues(alpha: 0.85),
+          shape: MSchraege(schraege: breite * 0.14, side: BorderSide(color: dran ? f.akzentHell : (voll ? f.akzent : f.linieStark), width: dran ? 3 : 1.4)),
+        ),
+        child: MediaQuery.withNoTextScaling(
+          child: Text(zeichen, style: MRohSchrift.titel.copyWith(fontSize: breite * 0.82, height: 1, color: f.akzentAuf)),
+        ),
+      ),
+    );
+  }
+}
+
 /// Reihe von Bots: Köpfe mit Namen und dem Vermerk [stempel], nebeneinander und umbrechend.
 class OnlineBotReihe extends StatelessWidget {
   const OnlineBotReihe({super.key, required this.bots, required this.stempel});

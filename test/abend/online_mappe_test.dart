@@ -89,7 +89,7 @@ void main() {
     // (noch ohne Figur) ein leeres. Darunter liegt die Wahl des eigenen Wunschs (M3).
     await zeigeImThema(tester, (c) => gastSeite(c, ansichten['lobby']!));
     final tisch = find.byType(LobbyTisch);
-    final koepfe = tester.widgetList<OnlineKopf>(find.descendant(of: tisch, matching: find.byType(OnlineKopf)));
+    final koepfe = tester.widgetList<PlatzKachel>(find.descendant(of: tisch, matching: find.byType(PlatzKachel)));
     expect([for (final k in koepfe) k.look != null], [true, false, false], reason: 'Nur der Detektiv hat vor dem Start ein Bild');
     expect(find.byKey(const ValueKey('wunsch')), findsOneWidget);
     expect(find.text('Ben · (${l.common_you})'), findsOneWidget, reason: 'Der eigene Platz bleibt „Name · (Du)“');
@@ -169,8 +169,8 @@ void main() {
       expect(find.bySemanticsLabel(l.online_code_semantik('ABC-DEF')), findsOneWidget);
       expect(find.text(l.online_rollen_anzahl(7)), findsOneWidget);
       expect(find.byTooltip(l.online_rollen_weniger), findsOneWidget);
-      // Vier Rollen bleiben ohne Gast: vier Bots.
-      expect(find.text(l.online_bot_stempel), findsNWidgets(4), reason: 'Bots bei $grund');
+      // Vier Rollen bleiben ohne Gast. Welche, entscheidet erst der Start, darum steht hier nur die Zahl.
+      expect(find.text(l.online_rollen_bots(4)), findsOneWidget, reason: 'Bots bei $grund');
 
       await zeigeImThema(tester, (c) => const BeitretenSeite(raum: 'abcdef'), groesse: groesse, schrift: schrift, huelle: anbieter());
       expect(tester.takeException(), isNull, reason: 'Beitritt bei $grund');
@@ -180,7 +180,7 @@ void main() {
       expect(tester.takeException(), isNull, reason: 'Rollen bei $grund');
       expect(find.text(l.online_rollen_warten(1, 2)), findsOneWidget);
       expect(etiketten(tester, l.online_rollen_gelesen), 1, reason: 'Ben hat gelesen: ein Etikett');
-      expect(find.byType(OnlinePlatzKarte), findsNWidgets(2));
+      expect(find.byType(PlatzKachel), findsNWidgets(2));
       expect(find.text(l.online_bot_stempel), findsNWidgets(2), reason: 'Zwei Rollen spielen Bots');
 
       await zeigeImThema(tester, (c) => Scaffold(body: GastgeberGruppenwahl(sitzung: wahl)), groesse: groesse, schrift: schrift);

@@ -212,27 +212,15 @@ class _CodeFeldState extends State<_CodeFeld> {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, box) {
-          const luecke = 6.0, strich = 22.0;
-          final breite = ((box.maxWidth - luecke * 4 - strich) / 6).clamp(30.0, 84.0);
-          final hoehe = breite * 1.28;
           return SizedBox(
-            height: hoehe,
+            height: CodeKacheln.hoeheBei(box.maxWidth),
             child: Stack(
               children: [
                 ListenableBuilder(
                   listenable: Listenable.merge([widget.controller, _fokus]),
                   builder: (context, _) {
                     final zeichen = widget.controller.text.replaceAll('-', '');
-                    return ExcludeSemantics(
-                      child: Row(
-                        children: [
-                          for (var i = 0; i < 6; i++) ...[
-                            if (i == 3) SizedBox(width: strich, child: Center(child: Container(width: 10, height: 3, color: MFarben.von(context).papierLeise))) else if (i > 0) const SizedBox(width: luecke),
-                            _Kachel(breite: breite, hoehe: hoehe, zeichen: i < zeichen.length ? zeichen[i] : '', dran: _fokus.hasFocus && i == zeichen.length.clamp(0, 5)),
-                          ],
-                        ],
-                      ),
-                    );
+                    return CodeKacheln(zeichen: zeichen, dran: _fokus.hasFocus ? zeichen.length.clamp(0, 5) : null);
                   },
                 ),
                 Positioned.fill(
@@ -263,35 +251,6 @@ class _CodeFeldState extends State<_CodeFeld> {
           );
         },
       );
-}
-
-class _Kachel extends StatelessWidget {
-  const _Kachel({required this.breite, required this.hoehe, required this.zeichen, required this.dran});
-
-  final double breite, hoehe;
-  final String zeichen;
-
-  /// Hier landet das nächste Zeichen.
-  final bool dran;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    final voll = zeichen.isNotEmpty;
-    return AnimatedContainer(
-      duration: MBewegung.schnell(context),
-      width: breite,
-      height: hoehe,
-      alignment: Alignment.center,
-      decoration: ShapeDecoration(
-        color: voll ? f.akzent : f.flaeche.withValues(alpha: 0.85),
-        shape: MSchraege(schraege: breite * 0.14, side: BorderSide(color: dran ? f.akzentHell : (voll ? f.akzent : f.linieStark), width: dran ? 3 : 1.4)),
-      ),
-      child: MediaQuery.withNoTextScaling(
-        child: Text(zeichen, style: MRohSchrift.titel.copyWith(fontSize: breite * 0.82, height: 1, color: f.akzentAuf)),
-      ),
-    );
-  }
 }
 
 /// Raumcode so, wie er angezeigt wird (`ABC-DEF`); alles Ungültige fällt weg.

@@ -30,8 +30,8 @@ GastSeiteninhalt gastLobby(GastKontext c, String marke) {
   return GastSeiteninhalt(
     marke: marke,
     titel: l.online_gast_lobby_titel,
-    schriftzug: titel is String ? MAktentitel(akte: daten!.fall, titel: titel, groesse: MRahmen.doppelseite(c.context) ? 74 : 58) : null,
-    auftritt: daten == null ? null : GastAuftritt(figur: _Plakatleute(akte: daten.fall), hoehe: 0.46, amPc: true),
+    schriftzug: titel is String ? MAktentitel(akte: daten!.fall, titel: titel, groesse: MRahmen.doppelseite(c.context) ? 66 : 54, fugen: false) : null,
+    auftritt: daten == null ? null : GastAuftritt(figur: Plakatleute(akte: daten.fall), hoehe: 0.46, amPc: true),
     kinder: [
       _Bereitschaft(spieler: c.spieler),
       if (stand != null) ...[
@@ -76,8 +76,8 @@ GastSeiteninhalt gastLobby(GastKontext c, String marke) {
 }
 
 /// Die Leute vom Plakat, so groß, dass die äußeren halb aus dem Bild laufen.
-class _Plakatleute extends StatelessWidget {
-  const _Plakatleute({required this.akte});
+class Plakatleute extends StatelessWidget {
+  const Plakatleute({super.key, required this.akte});
 
   final String akte;
 
