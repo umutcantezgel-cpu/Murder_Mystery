@@ -30,50 +30,50 @@ extension _Koerper on FigurRig {
     );
   }
 
-  /// Schlauch über drei Punkte (Hüfte, Knie, Knöchel) mit eigener Weite.
+  /// Schlauch über drei Punkte (Hüfte, Knie, Knöchel) mit eigener Weite: zwei
+  /// Glieder mit rundem Gelenk, damit auch ein spitzer Winkel sauber bleibt.
   void _schlauch(Canvas c, Offset a, Offset m, Offset b, double wa, double wm, double wb, Color f) {
     Offset quer(Offset p, Offset q) {
       final d = q - p;
       final l = d.distance;
-      if (l < 1e-6) return const Offset(1, 0);
-      final n = Offset(-d.dy / l, d.dx / l);
-      return n.dx > 0 ? n : -n;
+      return l < 1e-6 ? const Offset(0, 1) : Offset(-d.dy / l, d.dx / l);
     }
 
+    // Alle Teilflächen laufen im Uhrzeigersinn: So bleibt die Summe ohne Löcher.
+    Path glied(Offset p, Offset q, Offset n, double w1, double w2, double r) => Path()
+      ..addPolygon([p - n * (w1 / 2), q - n * (w2 / 2), q + n * (w2 / 2), p + n * (w1 / 2)], true)
+      ..addOval(Rect.fromCircle(center: p, radius: r));
     final n1 = quer(a, m), n2 = quer(m, b);
-    var nm = n1 + n2;
-    nm = nm.distance < 1e-6 ? n1 : nm / nm.distance;
-    final form = Path()
-      ..moveTo(a.dx - n1.dx * wa / 2, a.dy - n1.dy * wa / 2)
-      ..quadraticBezierTo(m.dx - nm.dx * wm * 0.54, m.dy - nm.dy * wm * 0.54 - 1.2, m.dx - nm.dx * wm / 2, m.dy - nm.dy * wm / 2)
-      ..lineTo(b.dx - n2.dx * wb / 2, b.dy - n2.dy * wb / 2)
-      ..lineTo(b.dx + n2.dx * wb / 2, b.dy + n2.dy * wb / 2)
-      ..lineTo(m.dx + nm.dx * wm / 2, m.dy + nm.dy * wm / 2)
-      ..quadraticBezierTo(m.dx + nm.dx * wm * 0.54, m.dy + nm.dy * wm * 0.54 - 1.2, a.dx + n1.dx * wa / 2, a.dy + n1.dy * wa / 2)
-      ..close();
-    final rund = Path()..addOval(Rect.fromCircle(center: a, radius: wa / 2));
+    final oben = glied(a, m, n1, wa, wm, wa / 2), unten = glied(m, b, n2, wm, wb, wm / 2);
     final rand = _linie(_rand(f), 1.5);
-    c.drawPath(form, rand);
-    c.drawPath(rund, rand);
-    final licht = Paint()
-      ..shader = Gradient.linear(m - nm * (wm * 0.6), m + nm * (wm * 0.6), [shade(f, 0.18), f, shade(f, -0.34)], const [0, 0.4, 1]);
-    c.drawPath(rund, licht);
-    c.drawPath(form, licht);
+    c.drawPath(oben, rand);
+    c.drawPath(unten, rand);
+    // Licht von links oben, für jedes Glied quer zu seiner Richtung.
+    Paint licht(Offset p, Offset q, Offset n) {
+      final v = n.dx + n.dy * 0.6 < 0 ? -n : n;
+      final o = (p + q) / 2;
+      return Paint()..shader = Gradient.linear(o - v * (wm * 0.6), o + v * (wm * 0.6), [shade(f, 0.18), f, shade(f, -0.34)], const [0, 0.4, 1]);
+    }
+
+    c.drawPath(oben, licht(a, m, n1));
+    c.drawPath(unten, licht(m, b, n2));
   }
 
   // --- Beine -----------------------------------------------------------------
 
   void _bein(Canvas c, _Pose p, double seite) {
     final a = p.a, g = a.gewand;
-    final hueftX = seite * p.hueftBreite * 0.44 * (0.42 + 0.58 * p.frontAbs);
-    final huefte = Offset(hueftX, p.hueftY + 1);
+    // Von der Seite liegen die Hüften hintereinander, das ferne Bein etwas höher.
+    final hueftX = seite * p.hueftBreite * 0.44 * (0.12 + 0.88 * p.frontAbs * p.frontAbs);
+    final tief = seite == p.fernSeite ? -0.9 * p.seiteAbs : 0.0;
+    final huefte = Offset(hueftX + p.gewicht + p.wiegen, p.hueftY + p.hm + tief - p.wippen);
     final phase = p.walk + (seite > 0 ? 0 : math.pi);
     final schwung = math.sin(phase) * p.move;
     // Fußziel: Schritt in Gehrichtung, in der Schwungphase angehoben, sonst am Boden.
-    final heben = math.max(0.0, math.cos(phase)) * 2.8 * p.move;
+    final heben = math.max(0.0, math.cos(phase)) * (2.8 + 1.0 * p.seiteAbs) * p.move;
     final ziel = Offset(
-      hueftX * 1.04 + schwung * 6.4 * p.vorX + (p.profil ? 0 : seite * 0.5),
-      -0.9 + schwung * 2.6 * p.vorY - heben,
+      hueftX * 1.04 + schwung * 7.2 * p.vorX + (p.profil ? 0 : seite * 0.5),
+      -0.9 * p.hm + tief + schwung * 3.4 * p.vorY - heben,
     );
     final knie = _knie(huefte, ziel, p.oberschenkel, p.unterschenkel, p);
     final fern = p.profil && seite == p.fernSeite;
@@ -169,6 +169,10 @@ extension _Koerper on FigurRig {
     if (ziel != null) {
       hand = Offset.lerp(hand, ziel, p.grad)!;
       ell = _ellbogen(schulter, hand, lo, lu, p, seite);
+      // Zum Mund gehoben zeigt der Oberarm nach vorn: Der Ellbogen bleibt unten.
+      if (p.taetigkeit == Taetigkeit.tasse && seite == gestenSeite) {
+        ell = Offset.lerp(ell, schulter + Offset(p.profil ? p.vorX * 3.4 : seite * 2.0, 5.2), p.schluck * p.grad)!;
+      }
       final d = hand - ell;
       unterarmRichtung = d.distance < 1e-6 ? unterarmRichtung : d / d.distance;
     }

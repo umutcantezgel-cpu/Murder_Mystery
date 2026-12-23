@@ -72,7 +72,17 @@ class LightingRenderer {
   static bool kleineKarte = !kIsWeb;
   static const _karteRes = 0.5;
 
+  /// Die letzte Lichtkarte und wofür sie galt: Steht alles still, flackert das
+  /// Licht nur, und dafür reichen zwanzig Bilder in der Sekunde.
+  Image? _karte;
+  List<Object?> _karteFuer = const [];
+  double _karteSeit = 0;
+  Rect _karteFeld = Rect.zero;
+  static const _karteTakt = 0.05;
+
   void dispose() {
+    _karte?.dispose();
+    _karte = null;
     for (final s in _scheine.values) {
       s?.bild.dispose();
     }
@@ -83,7 +93,7 @@ class LightingRenderer {
   _Schein? _gerastert(Object schluessel, Rect ziel, void Function(Canvas c) malen) {
     if (_scheine.containsKey(schluessel)) return _scheine[schluessel];
     if (_scheine.length > 240) dispose();
-    final bild = _rastern(ziel, _scheinRes, malen);
+    final bild = rastern(ziel, _scheinRes, malen);
     return _scheine[schluessel] = bild == null ? null : _Schein(bild, ziel);
   }
 
@@ -135,9 +145,9 @@ class LightingRenderer {
       _glows(c, glows, 0.35);
       return;
     }
-    void licht(Canvas c) => _lichtkarte(
+    void licht(Canvas c, Rect feld) => _lichtkarte(
       c,
-      view,
+      feld,
       mode: mode,
       grund: mix(umgebungslicht(mode, darkness), const Color(0xFFE6EEFF), flash * 0.75),
       lights: lights,
@@ -148,23 +158,37 @@ class LightingRenderer {
       fensterFarbe: fensterFarbe,
       aussen: aussen,
     );
-    final karte = kleineKarte ? _rastern(view, _karteRes, licht) : null;
+    final karte = kleineKarte ? _aktuelleKarte(view, zeit, [mode, darkness, flash, fensterFarbe, for (final l in lights) ...[l.x, l.y, l.radius, l.cone, l.farbe], for (final r in litRooms) r.id], licht) : null;
     if (karte != null) {
       c.drawImageRect(
         karte,
         Rect.fromLTWH(0, 0, karte.width.toDouble(), karte.height.toDouble()),
-        Rect.fromLTWH(view.left, view.top, karte.width / _karteRes, karte.height / _karteRes),
+        Rect.fromLTWH(_karteFeld.left, _karteFeld.top, karte.width / _karteRes, karte.height / _karteRes),
         Paint()
           ..blendMode = BlendMode.multiply
           ..filterQuality = FilterQuality.low,
       );
-      karte.dispose();
     } else {
       c.saveLayer(view, Paint()..blendMode = BlendMode.multiply);
-      licht(c);
+      licht(c, view);
       c.restore();
     }
     _glows(c, glows, mode == LightMode.night ? 1.0 : 0.7);
+  }
+
+  Image? _aktuelleKarte(Rect view, double zeit, List<Object?> fuer, void Function(Canvas c, Rect feld) licht) {
+    final alter = zeit - _karteSeit;
+    var gleich = _karte != null && _karteFeld.contains(view.topLeft) && _karteFeld.contains(view.bottomRight) && alter >= 0 && alter < _karteTakt && fuer.length == _karteFuer.length;
+    for (var i = 0; gleich && i < fuer.length; i++) {
+      gleich = fuer[i] == _karteFuer[i];
+    }
+    if (gleich) return _karte;
+    _karte?.dispose();
+    _karteFuer = fuer;
+    _karteSeit = zeit;
+    // Größer als der Ausschnitt: Die Kamera schwenkt meist noch ein Stück.
+    final feld = _karteFeld = view.inflate(24);
+    return _karte = rastern(feld, _karteRes, (c) => licht(c, feld));
   }
 
   /// Alles Licht des Ausschnitts [view]; das Spielbild wird damit multipliziert.
@@ -208,7 +232,7 @@ class LightingRenderer {
 
   /// [malen] im Ausschnitt [ziel] als Bild mit [res] Bildpunkten je
   /// Welt-Bildpunkt; `null`, wenn Rastern nicht geht.
-  static Image? _rastern(Rect ziel, double res, void Function(Canvas c) malen) {
+  static Image? rastern(Rect ziel, double res, void Function(Canvas c) malen) {
     final rec = PictureRecorder();
     malen(
       Canvas(rec)

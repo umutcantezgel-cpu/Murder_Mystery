@@ -508,7 +508,8 @@ class StaticScene {
     final raum = map.roomAt(davor.x, davor.y);
     if (raum == null || raum.outdoor || !freieWand(0) || !freieWand(-1) || !freieWand(1)) return WandDekor.keins;
     final ding = _dinge[davor];
-    if (ding != null && ding.hoehe > 0.62) return WandDekor.keins;
+    // Über dem Waschbecken hängt schon ein Spiegel.
+    if (ding != null && (ding.hoehe > 0.62 || ding.type == 'sink')) return WandDekor.keins;
     // Jede dritte Kachel der Wand kommt in Frage, Lampen und Bilder im Wechsel.
     final l = sued ? x : y;
     final quer = sued ? y : x;

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../iso_math.dart';
 import 'palette.dart';
 
 /// Eine Lampe, wie der Schattenwurf sie sieht: Ort auf dem Boden (Kacheln),
@@ -84,6 +85,19 @@ void figurSchatten(Canvas c, double x, double y, Wurf w, double breite) {
   c.scale(1.05, 1.35);
   c.drawPath(_figurForm, p);
   c.restore();
+}
+
+/// Bildschirmrechtecke, die [figurSchatten] zusammen ganz bedecken: drei kurze
+/// Stücke statt eines großen, denn der Schatten liegt meist schräg.
+Iterable<Rect> wurfFelder(double x, double y, Wurf w, double breite) sync* {
+  const stuecke = 3;
+  final quer = Offset(-w.dy, w.dx) * (breite * 1.4), laengs = Offset(w.dx, w.dy) * w.laenge;
+  final fuss = Offset(x, y);
+  Offset s(Offset p) => Iso.toScreen(p.dx, p.dy);
+  for (var i = 0; i < stuecke; i++) {
+    final a = fuss + laengs * (-0.08 + 1.16 * i / stuecke), b = fuss + laengs * (-0.08 + 1.16 * (i + 1) / stuecke);
+    yield Rect.fromPoints(s(a - quer), s(a + quer)).expandToInclude(Rect.fromPoints(s(b - quer), s(b + quer))).inflate(2);
+  }
 }
 
 /// Ein stehender Kasten, der Schatten wirft (Grundfläche und Höhe).

@@ -676,6 +676,9 @@ class MordakteGame extends Game with KeyboardEvents {
     _standbild = null;
     _nebelBild?.dispose();
     _nebelBild = null;
+    _aussenBild?.dispose();
+    _aussenBild = null;
+    _aussenSzene = null;
     _lighting?.dispose();
     _text.dispose();
     target.dispose();
@@ -733,11 +736,15 @@ class MordakteGame extends Game with KeyboardEvents {
     final frameDt = dt.clamp(0.0, 0.25);
     dt = math.min(frameDt, 0.05);
     _lastDt = dt;
+    _takteBilder();
+    final vorher = (_cam, _zoom, _camY);
     _time += frameDt;
     _syncScenario();
     if (_scene == null) return;
     if (_blende > 0) _blende = math.max(0, _blende - frameDt);
-    _fuehrung?.szenenSchritt(frameDt);
+    // Beim Einhängen ruft die Engine update(0) mitten im Aufbau der Oberfläche:
+    // Dort darf sich nichts melden, das nächste Bild holt es nach.
+    if (frameDt > 0) _fuehrung?.szenenSchritt(frameDt);
     _ingestWorld();
     _syncCase();
     var rem = frameDt;
@@ -749,7 +756,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateTracks(dt);
     _updateCamera(dt);
     _updateNebel(frameDt);
-    _updateTarget();
+    if (frameDt > 0) _updateTarget();
     _updateEffects(dt);
     _updateTueren(dt);
     _updateHinlenken(frameDt);
@@ -758,6 +765,44 @@ class MordakteGame extends Game with KeyboardEvents {
       _donnerIn -= frameDt;
       if (_donnerIn < 0) Klang.instanz.spiele('donner', laut: 0.75, streuung: 0.1);
     }
+    final sicht = Rect.fromCenter(center: _cam, width: size.x / _zoom, height: size.y / _zoom * 1.5).inflate(40);
+    // Die Kamera darf langsam treiben (Bildpunkte und Zoom je Sekunde).
+    _stillstand = (_cam - vorher.$1).distance * _zoom <= 45 * frameDt &&
+        (_zoom - vorher.$2).abs() <= 0.09 * frameDt &&
+        (_camY - vorher.$3).abs() <= 0.05 * frameDt &&
+        _moveAmt < 0.02 &&
+        _blende <= 0 &&
+        _flash <= 0.01 &&
+        _donnerIn < 0 &&
+        _tracks.values.every((t) => t.move < 0.02 || !sicht.contains(Iso.toScreen(t.x, t.y)) || _nebelSicht(t.x, t.y) < 0.02) &&
+        _tueren.values.every((t) => t.tempo == 0) &&
+        _nebel.values.every((n) => n.sicht == (n.offen ? 1.0 : 0.0));
+  }
+
+  /// Gezeichnete Bilder (Tests, Messung).
+  int gezeichnet = 0;
+
+  /// Nichts läuft, schwenkt oder blendet: Es regen sich nur noch Atem,
+  /// Flammen und Wetter.
+  bool _stillstand = false;
+  Object? _getaktet;
+  double _gespart = 0;
+
+  /// Schont auf dem Handy den Akku: höchstens rund 60 Bilder in der Sekunde,
+  /// im Stillstand 30. Die Zeit läuft dabei unverändert weiter.
+  void _takteBilder() {
+    if (kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) || !isAttached) return;
+    final schleife = renderBox.gameLoop;
+    if (schleife == null || identical(schleife, _getaktet)) return;
+    _getaktet = schleife;
+    _gespart = 0;
+    schleife.callback = (dt) {
+      _gespart += dt;
+      if (_gespart < (_stillstand ? 0.03 : 0.0105)) return;
+      final gesamt = _gespart;
+      _gespart = 0;
+      renderBox.gameLoopCallback(gesamt);
+    };
   }
 
   // Schwingende Türen (M4): Unverschlossene Türen stehen einen Spalt offen,
@@ -1780,6 +1825,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   @override
   void render(Canvas canvas) {
+    gezeichnet++;
     final scene = _scene;
     final viewSize = Size(size.x, size.y);
     if (scene == null || viewSize.isEmpty) return;
@@ -1828,7 +1874,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
 
     // 4) Licht
-    void aussen(Canvas c) => _lichtAussen(c, scene, view.inflate(8), cull);
+    void aussen(Canvas c) => _lichtAussen(c, scene, view.inflate(32), cull);
     if (szLicht != null) {
       _renderSzenenLicht(canvas, view, scene, szLicht, cull, t, umgUnten ? aussen : null);
     } else {
@@ -2037,8 +2083,40 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Außerhalb der Karte rechnet die Lichtkarte nicht: Dort bleibt sie weiß.
   /// Am weichen Rand der Kulisse gilt noch das Licht, sonst schiene er zu hell.
-  void _lichtAussen(Canvas c, StaticScene scene, Rect view, Rect cull) =>
-      _ausserhalb(c, scene, view, cull, Paint()..color = const Color(0xFFFFFFFF), schaerfe: 3);
+  void _lichtAussen(Canvas c, StaticScene scene, Rect view, Rect cull) {
+    final weiss = Paint()..color = const Color(0xFFFFFFFF);
+    if (!identical(_aussenSzene, scene)) {
+      _aussenSzene = scene;
+      _aussenBild?.dispose();
+      final feld = _aussenFeld = _kartenUmriss(scene).getBounds().expandToInclude(scene.kulisse?.grenzen ?? Rect.zero).inflate(8);
+      _aussenBild = LightingRenderer.rastern(feld, _aussenRes, (b) => _ausserhalb(b, scene, feld, feld, weiss, schaerfe: 3));
+    }
+    final bild = _aussenBild, feld = _aussenFeld;
+    if (bild == null) return _ausserhalb(c, scene, view, cull, weiss, schaerfe: 3);
+    final (w, h) = (bild.width / _aussenRes, bild.height / _aussenRes);
+    c.drawImageRect(
+      bild,
+      Rect.fromLTWH(0, 0, bild.width.toDouble(), bild.height.toDouble()),
+      Rect.fromLTWH(feld.left, feld.top, w, h),
+      Paint()..filterQuality = FilterQuality.low,
+    );
+    // Rund um das Bild ist alles weiß.
+    final innen = feld.deflate(2);
+    for (final r in [
+      Rect.fromLTRB(view.left, view.top, view.right, innen.top),
+      Rect.fromLTRB(view.left, innen.bottom, view.right, view.bottom),
+      Rect.fromLTRB(view.left, view.top, innen.left, view.bottom),
+      Rect.fromLTRB(innen.right, view.top, view.right, view.bottom),
+    ]) {
+      if (r.width > 0 && r.height > 0) c.drawRect(r, weiss);
+    }
+  }
+
+  /// [_lichtAussen] für die ganze Szene, einmal gerastert.
+  Image? _aussenBild;
+  StaticScene? _aussenSzene;
+  Rect _aussenFeld = Rect.zero;
+  static const _aussenRes = 0.5;
 
   /// Füllt alles außerhalb der Karte mit [farbe]. Die Kulisse bleibt frei und
   /// läuft weich in die Füllung aus.
@@ -2543,7 +2621,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Kulisse jenseits der Karte (Gelände, Bäume, Gleise …) und Böden.
   void _maleGrund(Canvas c, StaticScene scene, Rect feld, [bool Function(Rect)? beruehrt]) {
-    scene.kulisse?.zeichne(c, feld, _grundPaint);
+    scene.kulisse?.zeichne(c, feld, _grundPaint, beruehrt);
     for (final f in scene.floors) {
       if (!f.dst.overlaps(feld) || (beruehrt != null && !beruehrt(f.dst))) continue;
       final img = f.image;
@@ -2639,8 +2717,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (tp != null) yield _bodenFeld(tp.dx, tp.dy, 0.75);
     for (final f in _schatten) {
       for (final w in f.wuerfe) {
-        final l = w.laenge / 2;
-        yield _bodenFeld(f.x + w.dx * l, f.y + w.dy * l, l * 1.1 + f.breite);
+        yield* wurfFelder(f.x, f.y, w, f.breite);
       }
     }
   }
@@ -2679,8 +2756,8 @@ class MordakteGame extends Game with KeyboardEvents {
     final items = <_Ding>[];
     _schatten.clear();
     _atmende.clear();
-    // Figur samt Schatten, Ring und ausgestreckten Armen
-    Rect figur(Offset o) => Rect.fromLTRB(o.dx - 32, o.dy - 92, o.dx + 32, o.dy + 20);
+    // Figur samt Fußschatten; mit [weit] auch Ring, ausgestreckte Arme und Wellen
+    Rect figur(Offset o, {bool weit = true}) => weit ? Rect.fromLTRB(o.dx - 36, o.dy - 80, o.dx + 36, o.dy + 14) : Rect.fromLTRB(o.dx - 24, o.dy - 80, o.dx + 24, o.dy + 10);
     Rect zeichen(Offset o) => Rect.fromCircle(center: o, radius: 26);
     // Hotspots
     for (final e in cv?.hotspots.entries ?? const <MapEntry<String, String>>[]) {
@@ -2756,7 +2833,7 @@ class MordakteGame extends Game with KeyboardEvents {
       items.add((
         tiefe: tr.x + tr.y,
         rang: 2,
-        feld: figur(o),
+        feld: figur(o, weit: scene.wassertiefe(tr.x, tr.y) > 0),
         malen: () => Becken.waten(c, o, scene.wassertiefe(tr.x, tr.y), _time, () => _fig.standing(c, o, look,
             facing: blick, walk: tr.walk, moveAmt: tr.move, ruhe: ruhe, taetigkeit: tat, taetigkeitsGrad: grad, taetigkeitsZeit: tz)),
       ));
@@ -2796,7 +2873,7 @@ class MordakteGame extends Game with KeyboardEvents {
         items.add((
           tiefe: st.x + st.y,
           rang: 2,
-          feld: _smoke.fold(figur(o), (r, q) => r.expandToInclude(Rect.fromCircle(center: Offset(q.x, q.y), radius: q.r))),
+          feld: _smoke.fold(figur(o).inflate(12), (r, q) => r.expandToInclude(Rect.fromCircle(center: Offset(q.x, q.y), radius: q.r))),
           malen: () {
             _drawSmoke(c, alpha);
             _fig.shadowFigure(c, o, _time, facing: st.facing, mode: sh.mode, alpha: alpha);
