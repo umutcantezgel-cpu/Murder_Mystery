@@ -147,7 +147,8 @@ class ThemeDef {
   /// `gleis`, `motel`, `schloss` (Ebenen des langen Abends), `wueste`,
   /// `kleingarten` (Nachbargärten am Bahndamm), `tannenhoehe` (vereister Hügel
   /// mit Sendemast über der Stadt), `altstadt` (Häuserzeilen am Markt) oder
-  /// `bergbahnhof` (Gleise, verschneiter Wald und eine Seilbahn).
+  /// `bergbahnhof` (Gleise, verschneiter Wald und eine Seilbahn), `hafen`
+  /// (Kaimauer, Hafenbecken, Speicher, Kräne und ein Frachter).
   final String backdrop;
 
   /// Helligkeit bei Tag (0..1) und Restlicht in der Nacht (0..1).
@@ -160,13 +161,13 @@ class ThemeDef {
   ];
 
   static const weathers = {'rain', 'snow', 'neon', 'dust', 'none'};
-  static const backdrops = {'none', 'keller', 'burg', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof'};
+  static const backdrops = {'none', 'keller', 'burg', 'garten', 'moor', 'gleis', 'motel', 'schloss', 'hoehe', 'wueste', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen'};
 
   /// Liegt draußen Schnee oder Eis? Auf der Tannenhöhe auch bei Eisregen.
   bool get verschneit => weather == 'snow' || backdrop == 'tannenhoehe';
 
   /// Haus mit Garten, gleich in welcher Umgebung.
-  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof'}.contains(backdrop);
+  bool get hausMitGarten => const {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'hafen'}.contains(backdrop);
 
   ThemeDef({
     required this.palette,

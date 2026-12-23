@@ -7,6 +7,7 @@ import 'package:mordakte_core/mordakte_core.dart' show RoomDef, Rng;
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'kulisse_burg.dart' show burgstein;
+import 'kulisse_hafen.dart' show Hafen;
 import 'palette.dart';
 import 'zug.dart';
 
@@ -92,7 +93,8 @@ class WallInfo {
   /// Stoßstelle zweier Eisenbahnwagen: Spalt mit Faltenbalg.
   final bool fuge;
 
-  /// Geländer einer offenen Plattform statt einer Wand ([Zug.gelaender]).
+  /// Geländer statt einer Wand: an einer offenen Plattform ([Zug.gelaender])
+  /// oder am Kai ([Hafen.gelaender]).
   final int gelaender;
 
   /// Freistehende Mauer um einen Hof: Ihre niedrige Seite ist nicht
@@ -216,7 +218,10 @@ class DoorInfo {
   /// Zinnen über dem Burgtor, siehe [WallInfo.zinnen].
   final int zinnen;
 
-  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false, this.girlande = false, this.zinnen = 0});
+  /// Niedrige Pforte in einem Geländer am Kai statt einer Tür.
+  final bool pforte;
+
+  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false, this.girlande = false, this.zinnen = 0, this.pforte = false});
 }
 
 typedef _FaceAt = Offset Function(double u, double z);
@@ -244,7 +249,7 @@ class WallPainter {
   void paintWall(Canvas c, WallInfo w) {
     final h = w.height;
     final x = w.x.toDouble(), y = w.y.toDouble();
-    if (w.gelaender != 0) return _zug.gelaender(c, w.x, w.y, w.gelaender);
+    if (w.gelaender != 0) return kulisse == 'hafen' ? Hafen.maleGelaender(c, w.x, w.y, w.gelaender) : _zug.gelaender(c, w.x, w.y, w.gelaender);
     if (w.south) {
       _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
           fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge, hofmauer: w.hofmauer, girlande: w.girlande && w.southFloor);
@@ -1905,6 +1910,11 @@ class WallPainter {
   // --- Türen ---------------------------------------------------------------
 
   void paintDoor(Canvas c, DoorInfo d, {required bool open}) {
+    if (d.pforte) {
+      Hafen.malePforte(c, d.x, d.y, alongX: d.alongX);
+      if (d.locked) Hafen.malePfortenblatt(c, d.x, d.y, alongX: d.alongX, winkel: open ? 1.3 : 0);
+      return;
+    }
     final pen = IsoPen(c, d.x.toDouble(), d.y.toDouble());
     final x0 = d.alongX ? 0.0 : 0.0, x1 = 1.0, y0 = 0.0, y1 = 1.0;
     final wood = mix(pal.wood, pal.trim, 0.08);
@@ -1975,6 +1985,7 @@ class WallPainter {
   /// geschlossen, π/2 = ganz offen nach Süden bzw. Osten). Höhe [hoehe].
   /// Mit [schloss] hängt ein Schloss daran: abgeschlossen.
   void paintDoorLeaf(Canvas c, DoorInfo d, double winkel, double hoehe, {bool schloss = false}) {
+    if (d.pforte) return Hafen.malePfortenblatt(c, d.x, d.y, alongX: d.alongX, winkel: winkel);
     final ox = d.x.toDouble(), oy = d.y.toDouble();
     Offset w(double x, double y, double z) => Iso.toScreen(ox + x, oy + y, z);
     final angel = d.alongX ? const Offset(0.08, 0.5) : const Offset(0.5, 0.08);
