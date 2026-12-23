@@ -194,6 +194,17 @@ class _Spieler {
     }
   }
 
+  /// Antworten, die noch zur Wahl stehen, auch wenn man für sie erst rollen muss.
+  final _antwort = find.byElementPredicate((e) {
+    if (e.widget is! Antwortbalken) return false;
+    var frei = true;
+    e.visitAncestorElements((a) {
+      if (a.widget case IgnorePointer(ignoring: true)) frei = false;
+      return frei && a.widget is! Befragen;
+    });
+    return frei;
+  });
+
   /// Hält den Finger auf dem Knopf, bis die Person von selbst weiterredet.
   Future<void> _schweigen() async {
     final knopf = find.byKey(const Key('befragen-halten')).hitTestable();
@@ -243,7 +254,7 @@ class _Spieler {
       ('gespraech-zuhoeren', () => find.byKey(const Key('befragen-zuhoeren')), null),
       ('gespraech-weiter', () => find.byKey(const Key('befragen-weiter')), null),
       ('gespraech-schweigen', () => find.byKey(const Key('befragen-halten')), _schweigen),
-      ('gespraech-antwort', () => find.descendant(of: find.byType(Befragen), matching: find.byType(Antwortbalken)).hitTestable(), null),
+      ('gespraech-antwort', () => find.descendant(of: find.byType(Befragen), matching: _antwort), null),
       ('befragung-wahl', () => _kachel('wahl-', (k) => !k.erledigt), null),
       ('folgen', () => _knopf(_l.einfluss_folgen_weiter), null),
       ('wuerfel', () => _knopf(_l.party_zug_werfen), null),
