@@ -7,7 +7,7 @@ import '../iso_math.dart';
 import 'becken.dart';
 import 'floor_painter.dart';
 import 'kulisse.dart';
-import 'lighting.dart' show FensterLicht;
+import 'lighting.dart' show FensterLicht, WandLicht;
 import 'palette.dart';
 import 'party_props.dart';
 import 'prop_painter.dart';
@@ -116,6 +116,9 @@ class StaticScene {
   /// Fenster, die in einen Innenraum schauen (Licht von draußen).
   final List<FensterLicht> fensterLichter = [];
 
+  /// Wandlampen und Lichterketten; sie brennen, solange Strom da ist.
+  final List<FensterLicht> wandLichter = [];
+
   /// Wände mit einem Fenster zum Innenraum: Dahinter sieht man das Wetter.
   final List<StaticDrawable> wetterFenster = [];
 
@@ -215,6 +218,7 @@ class StaticScene {
             fuge: _zug?.fuge(x, y) ?? false,
             gelaender: gelaenderAt(x, y),
             hofmauer: _hofmauer(x, y),
+            girlande: tall && _festlich(x, y),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
@@ -236,6 +240,14 @@ class StaticScene {
             }
           }
           drawables.add(d);
+          for (final sued in [if (info.south && info.southFloor) true, if (info.east && info.eastFloor) false]) {
+            if (!tall || info.hasWindowFace) continue;
+            final lx = sued ? x + 0.5 : x + 1.0, ly = sued ? y + 1.0 : y + 0.5;
+            if (const {WandDekor.wandlampe, WandDekor.leuchter}.contains(sued ? info.southDekor : info.eastDekor)) {
+              wandLichter.add(FensterLicht(lx, ly, sued: sued, farbe: _lampenlicht, art: WandLicht.lampe));
+            }
+            if (info.girlande && (sued ? x : y).isEven) wandLichter.add(FensterLicht(lx, ly, sued: sued, farbe: _lampenlicht, art: WandLicht.kette));
+          }
           if (info.fensterInnen) wetterFenster.add(d);
           if (info.hasWindowFace) {
             // Zum Innenraum fällt Licht von draußen, nach draußen Lampenlicht.
@@ -249,7 +261,7 @@ class StaticScene {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false);
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false, girlande: _festlich(x, y));
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -489,6 +501,19 @@ class StaticScene {
     return false;
   }
 
+  late final Color _lampenlicht = mix(pal.light, const Color(0xFFFFB870), 0.55);
+
+  /// Festsäle im Keller und in der Burg: Räume mit gedeckten Tafeln.
+  late final Set<String> _festsaele = {
+    if (scenario.theme.backdrop == 'keller' || scenario.theme.backdrop == 'burg')
+      for (final r in map.rooms)
+        if (!r.outdoor && map.props.where((p) => (p.type == 'party_tafel' || p.type == 'party_buffet') && map.roomAt(p.x, p.y)?.id == r.id).length >= 3) r.id,
+  };
+
+  /// Schaut die Wand bei ([x], [y]) in einen Festsaal? Dort hängen Wimpel und
+  /// eine Lichterkette.
+  bool _festlich(int x, int y) => _festsaele.isNotEmpty && [map.roomAt(x, y + 1), map.roomAt(x + 1, y)].any((r) => r != null && _festsaele.contains(r.id));
+
   /// Wandkachel, die nur an Höfe und Plätze grenzt, nicht an ein Zimmer.
   bool _hofmauer(int x, int y) {
     var hof = false;
@@ -605,7 +630,7 @@ class StaticScene {
       WandStil.stein when raum.floor != 'stone' => const [WandDekor.bild, WandDekor.geweih, WandDekor.leuchter, WandDekor.regal][wahl],
       WandStil.stein when scenario.theme.backdrop == 'wueste' => const [WandDekor.relief, WandDekor.relief, WandDekor.nische, WandDekor.relief][wahl],
       WandStil.stein when scenario.theme.backdrop == 'garten' => const [WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schlitz][wahl],
-      WandStil.stein => const [WandDekor.wandteppich, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.schlitz, WandDekor.wandteppich, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
+      WandStil.stein => const [WandDekor.wandteppich, WandDekor.leuchter, WandDekor.nische, WandDekor.leuchter, WandDekor.schild, WandDekor.leuchter, WandDekor.geweih, WandDekor.leuchter][((l + quer * 2) ~/ 3 + quer) % 8],
       WandStil.kacheln => const [WandDekor.regal, WandDekor.keins, WandDekor.regal, WandDekor.uhr][wahl],
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],

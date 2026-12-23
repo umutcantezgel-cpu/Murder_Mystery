@@ -2103,6 +2103,11 @@ class MordakteGame extends Game with KeyboardEvents {
           (_hasPos && Rect.fromLTWH(Iso.sx(_px, _py) - 16, Iso.sy(_px, _py) - 58, 32, 56).overlaps(scheibe));
       if (!verdeckt) scene.wallPainter.paintWindowWeather(c, d.wall!, scene.scenario.theme.weather, t, _flash);
     }
+    if (nacht && (_ext?.licht?.wandlampen ?? false)) {
+      for (final f in _wandLicht(scene, cull)) {
+        if (f.art == WandLicht.lampe) b.lampenHof(c, cull, f);
+      }
+    }
     for (final f in _fensterLicht(scene, cull)) {
       if (f.farbe case final farbe?) {
         if (nacht) b.fensterHof(c, cull, f, farbe);
@@ -2274,6 +2279,12 @@ class MordakteGame extends Game with KeyboardEvents {
           if (cull.inflate(60).contains(Iso.toScreen(f.x, f.y)) && _nebelSicht(f.x, f.y) > 0.5) f,
       ];
 
+  /// Wandlampen und Lichterketten im Sichtbereich.
+  List<FensterLicht> _wandLicht(StaticScene scene, Rect cull) => [
+        for (final f in scene.wandLichter)
+          if (cull.inflate(70).contains(Iso.toScreen(f.x, f.y)) && _nebelSicht(f.x, f.y) > 0.5) f,
+      ];
+
   /// Farbe des Lichts von draußen: Mond, Neonreklame oder Tag.
   Color _fensterFarbe(StaticScene scene, {required bool tag}) {
     if (tag) return const Color(0xFFFFE9C4);
@@ -2368,7 +2379,7 @@ class MordakteGame extends Game with KeyboardEvents {
       flash: 0,
       dayTint: modus.dayTint,
       raeume: scene.scenario.map.rooms,
-      fenster: _fensterLicht(scene, cull),
+      fenster: [..._fensterLicht(scene, cull), if (l.wandlampen && !l.tag) ..._wandLicht(scene, cull)],
       fensterFarbe: _fensterFarbe(scene, tag: l.tag),
       zeit: t,
       aussen: aussen,

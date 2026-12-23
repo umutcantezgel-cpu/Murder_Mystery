@@ -176,7 +176,10 @@ class SzenenLicht {
   /// Nacht; sie bleibt, wie sie war.
   final bool tag;
 
-  const SzenenLicht({required this.dunkel, this.punkte = const [], this.taschenlampe = true, this.helleRaeume = const {}, this.tag = false});
+  /// Wandlampen und Lichterketten brennen; bei Stromausfall aus.
+  final bool wandlampen;
+
+  const SzenenLicht({required this.dunkel, this.punkte = const [], this.taschenlampe = true, this.helleRaeume = const {}, this.tag = false, this.wandlampen = true});
 }
 
 /// Szene mit mehreren Ebenen (langer Abend, M7a): Ihre Szenarien sind die

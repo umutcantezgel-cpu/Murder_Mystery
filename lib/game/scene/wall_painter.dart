@@ -81,6 +81,9 @@ class WallInfo {
   /// aufgeschnitten, sondern hat eine Abdeckung.
   final bool hofmauer;
 
+  /// Wimpel und Lichterkette unter der Decke (Festsaal).
+  final bool girlande;
+
   const WallInfo({
     required this.x,
     required this.y,
@@ -100,6 +103,7 @@ class WallInfo {
     this.fuge = false,
     this.gelaender = 0,
     this.hofmauer = false,
+    this.girlande = false,
   });
 
   WallInfo niedrig() => WallInfo(
@@ -130,6 +134,7 @@ class WallInfo {
         if (gelaender != 0) 'g$gelaender',
         if (fuge) 'j',
         if (hofmauer && !tall) 'm',
+        if (girlande) 'l',
         if (schnee) 'w${(x * 3 + y * 5) % 4}',
         if (window) 'f${southFloor ? 1 : 0}${eastFloor ? 1 : 0}',
         if (south) 's$southLauf${southStil.name}${southDekor.name}${southKante ? 'k' : ''}',
@@ -165,7 +170,10 @@ class DoorInfo {
   /// Tür an der Stoßstelle zweier Eisenbahnwagen.
   final bool fuge;
 
-  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false});
+  /// Wimpel und Lichterkette laufen über den Sturz weiter.
+  final bool girlande;
+
+  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false, this.girlande = false});
 }
 
 typedef _FaceAt = Offset Function(double u, double z);
@@ -190,11 +198,11 @@ class WallPainter {
     if (w.gelaender != 0) return _zug.gelaender(c, w.x, w.y, w.gelaender);
     if (w.south) {
       _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
-          fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge, hofmauer: w.hofmauer);
+          fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge, hofmauer: w.hofmauer, girlande: w.girlande && w.southFloor);
     }
     if (w.east) {
       _seite(c, Iso.toScreen(x + 1, y + 1), const Offset(Iso.halfW, -Iso.halfH), h, 0.24, w.eastStil, w.eastDekor, w.eastLauf,
-          fenster: w.window && w.eastFloor, hoch: w.tall, hofmauer: w.hofmauer);
+          fenster: w.window && w.eastFloor, hoch: w.tall, hofmauer: w.hofmauer, girlande: w.girlande && w.eastFloor);
     }
     _krone(c, w, x, y, h);
     if (w.schnee && w.tall) _schneehaube(c, w, x, y, h);
@@ -326,7 +334,7 @@ class WallPainter {
   }
 
   void _seite(Canvas c, Offset fuss, Offset laengs, double h, double dunkel, WandStil stil, WandDekor dekor, int lauf,
-      {required bool fenster, required bool hoch, double ab = 0, bool fuge = false, bool hofmauer = false}) {
+      {required bool fenster, required bool hoch, double ab = 0, bool fuge = false, bool hofmauer = false, bool girlande = false}) {
     Color d(Color col) => shade(col, -dunkel);
     _ebene(c, fuss, laengs, () {
       c.save();
@@ -394,6 +402,7 @@ class WallPainter {
       } else {
         _dekor(c, d, dekor, lauf);
       }
+      if (girlande) _wimpelkette(c, d, lauf);
       c.restore();
     });
   }
@@ -1015,6 +1024,39 @@ class WallPainter {
     }
   }
 
+  /// Bunte Papierwimpel und kleine Birnen an einer Schnur, ein Bogen je
+  /// Kachel, an den Rändern gleich hoch.
+  void _wimpelkette(Canvas c, Color Function(Color) d, int lauf) {
+    const farben = [Color(0xFFB8453F), Color(0xFFE0B04C), Color(0xFF3F8C86), Color(0xFFEFE4CC), Color(0xFF6D5AA0)];
+    double z(double u) => 1.49 - 0.13 * math.sin(u * math.pi);
+    Path schnur(double tiefer) {
+      final p = Path()..moveTo(-_ueber, z(0) - tiefer);
+      for (var i = 1; i <= 10; i++) {
+        p.lineTo(i / 10, z(i / 10) - tiefer);
+      }
+      return p;
+    }
+
+    final faden = Paint()
+      ..color = d(const Color(0xFF2A2322))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.013;
+    for (var i = 0; i < 4; i++) {
+      final u = (i + 0.5) / 4, o = z(u), f = d(farben[(lauf * 4 + i) % farben.length]);
+      final w = [Offset(u - 0.075, z(u - 0.075)), Offset(u + 0.075, z(u + 0.075)), Offset(u, o - 0.17)];
+      c.drawPath(Path()..addPolygon([for (final p in w) p.translate(0.018, -0.022)], true), Paint()..color = withAlpha(_black, 0.3));
+      c.drawPath(Path()..addPolygon(w, true), Paint()..shader = Gradient.linear(Offset(u - 0.07, 0), Offset(u + 0.07, 0), [shade(f, 0.18), shade(f, -0.16)]));
+    }
+    c.drawPath(schnur(0), faden);
+    // Lichterkette darüber: warme Birnchen mit kleinem Hof.
+    for (var i = 0; i < 5; i++) {
+      final u = i / 5 + 0.02;
+      final o = Offset(u, z(u) + 0.022);
+      c.drawCircle(o, 0.05, Paint()..color = withAlpha(const Color(0xFFFFC670), 0.28));
+      c.drawCircle(o, 0.022, Paint()..color = const Color(0xFFFFF0CC));
+    }
+  }
+
   /// Efeu klettert an der Hauswand hoch: Ranken, darüber dichtes Laub.
   void _efeu(Canvas c, Color Function(Color) d, int lauf) {
     final gruen = d(mix(_laub, pal.fog, 0.1));
@@ -1558,8 +1600,8 @@ class WallPainter {
     if (d.tall) {
       // Sturz über der Tür.
       final fx = d.x.toDouble(), fy = d.y.toDouble();
-      _seite(c, Iso.toScreen(fx, fy + 1), const Offset(Iso.halfW, Iso.halfH), kWallTall, 0, d.stil, WandDekor.keins, d.x % 4, fenster: false, hoch: true, ab: kDoorTop);
-      _seite(c, Iso.toScreen(fx + 1, fy + 1), const Offset(Iso.halfW, -Iso.halfH), kWallTall, 0.24, d.stil, WandDekor.keins, (3 - d.y % 4) % 4, fenster: false, hoch: true, ab: kDoorTop);
+      _seite(c, Iso.toScreen(fx, fy + 1), const Offset(Iso.halfW, Iso.halfH), kWallTall, 0, d.stil, WandDekor.keins, d.x % 4, fenster: false, hoch: true, ab: kDoorTop, girlande: d.girlande && d.alongX);
+      _seite(c, Iso.toScreen(fx + 1, fy + 1), const Offset(Iso.halfW, -Iso.halfH), kWallTall, 0.24, d.stil, WandDekor.keins, (3 - d.y % 4) % 4, fenster: false, hoch: true, ab: kDoorTop, girlande: d.girlande && !d.alongX);
       final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil, fuge: d.fuge);
       _krone(c, sturz, fx, fy, kWallTall);
       if (d.schnee) _schneehaube(c, sturz, fx, fy, kWallTall);

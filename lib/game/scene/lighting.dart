@@ -39,8 +39,12 @@ class GlowLight {
   const GlowLight(this.x, this.y, this.z, this.radius, this.color, this.strength, {double? grundRadius}) : grundRadius = grundRadius ?? radius;
 }
 
-/// Fenster an der Innenseite einer Wand: Mitte der Unterkante bei ([x], [y]),
-/// Blick nach Süden ([sued]) oder Osten.
+/// Was an einer Wand leuchtet: ein Fenster, eine Wandlampe oder ein Stück
+/// Lichterkette.
+enum WandLicht { fenster, lampe, kette }
+
+/// Fenster oder Lampe an der Innenseite einer Wand: Mitte der Unterkante bei
+/// ([x], [y]), Blick nach Süden ([sued]) oder Osten.
 class FensterLicht {
   final double x, y;
   final bool sued;
@@ -49,7 +53,9 @@ class FensterLicht {
   /// Licht von draußen herein.
   final Color? farbe;
 
-  const FensterLicht(this.x, this.y, {required this.sued, this.farbe});
+  final WandLicht art;
+
+  const FensterLicht(this.x, this.y, {required this.sued, this.farbe, this.art = WandLicht.fenster});
 }
 
 /// Farbiges Licht: Eine Lichtkarte (eine saveLayer pro Frame) sammelt das
@@ -351,7 +357,9 @@ class LightingRenderer {
   }
 
   /// Platz eines Fensters bei (0, 0) samt Bahn auf dem Boden, für beide Richtungen.
-  static final _fensterZiel = Rect.fromCircle(center: Iso.toScreen(0, 0, 0.98), radius: 56)
+  static final _fensterZiel = Rect.fromCircle(center: Iso.toScreen(0, 0, 1.1), radius: 72)
+      .expandToInclude(Rect.fromCenter(center: Iso.toScreen(0, 0.75), width: 126, height: 64))
+      .expandToInclude(Rect.fromCenter(center: Iso.toScreen(0.75, 0), width: 126, height: 64))
       .expandToInclude(Rect.fromPoints(Iso.toScreen(-0.4, 2.6), Iso.toScreen(2.6, -0.4)))
       .expandToInclude(Rect.fromPoints(Iso.toScreen(0, 0), Iso.toScreen(2.6, 2.6)));
 
@@ -360,12 +368,12 @@ class LightingRenderer {
     for (final f in fenster) {
       final licht = f.farbe ?? farbe;
       // Lampenlicht aus dem Haus ist kräftiger als der Mond.
-      final staerke = f.farbe == null ? k : k * 1.7;
+      final staerke = switch (f.art) { WandLicht.lampe => k * 1.8, WandLicht.kette => k * 0.85, _ => f.farbe == null ? k : k * 1.7 };
       // Alle Fenster einer Richtung werfen dasselbe Muster.
       final s = _gerastert(
-        (f.sued, licht.toARGB32(), staerke),
+        (f.sued, f.art, licht.toARGB32(), staerke),
         _fensterZiel,
-        (b) => _fensterBahn(b, FensterLicht(0, 0, sued: f.sued), licht, staerke),
+        (b) => _fensterBahn(b, FensterLicht(0, 0, sued: f.sued, art: f.art), licht, staerke),
       );
       if (s == null) {
         _fensterBahn(c, f, licht, staerke);
@@ -377,6 +385,21 @@ class LightingRenderer {
 
   void _fensterBahn(Canvas c, FensterLicht f, Color farbe, double k) {
     final p = Paint()..blendMode = BlendMode.plus;
+    if (f.art != WandLicht.fenster) {
+      // Hof an der Wand, darunter ein weicher Fleck auf dem Boden.
+      final lampe = f.art == WandLicht.lampe;
+      final m = Iso.toScreen(f.x, f.y, lampe ? 1.06 : 1.34), r = lampe ? 66.0 : 50.0;
+      p.shader = Gradient.radial(m, r, [withAlpha(farbe, k), withAlpha(farbe, k * 0.42), withAlpha(farbe, k * 0.1), withAlpha(farbe, 0)], const [0, 0.35, 0.72, 1]);
+      c.drawCircle(m, r, p);
+      final b = f.sued ? Iso.toScreen(f.x, f.y + 0.75) : Iso.toScreen(f.x + 0.75, f.y), rb = lampe ? 62.0 : 48.0;
+      c.save();
+      c.translate(b.dx, b.dy);
+      c.scale(1, 0.5);
+      p.shader = Gradient.radial(Offset.zero, rb, [withAlpha(farbe, k * 0.62), withAlpha(farbe, k * 0.26), withAlpha(farbe, 0)], const [0, 0.5, 1]);
+      c.drawCircle(Offset.zero, rb, p);
+      c.restore();
+      return;
+    }
     Offset s(double laengs, double tief) =>
         f.sued ? Iso.toScreen(f.x + laengs + tief * 0.42, f.y + tief) : Iso.toScreen(f.x + tief, f.y + laengs + tief * 0.42);
     p.shader = Gradient.linear(
