@@ -82,6 +82,19 @@ void main() {
     expect(g('desk', 'Lesepult'), 'lesepult');
   });
 
+  test('Am Hafen', () {
+    String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
+    expect(g('cabinet', 'Rettungsring am Ständer'), 'rettungsring');
+    expect(g('desk', 'Steuerrad der Barkasse'), 'steuerrad');
+    expect(g('crate', 'Poller mit Tau'), 'hafenpoller');
+    expect(g('crate', 'Fischkiste'), 'fischkiste');
+    expect(g('crate', 'Kisten mit frischem Fisch'), 'fischkiste');
+    expect(g('cabinet', 'Schiffsglocke'), 'schiffsglocke');
+    expect(g('crate', 'Teppichstapel'), 'teppichstapel');
+    expect(g('crate', 'Stapel alter Teppiche'), 'teppichstapel');
+    expect(g('crate', 'Gerollter Teppich'), 'teppichrolle');
+  });
+
   test('Schränke zeigen, was sie hüten', () {
     String? g(String typ, String name) => gestaltNach(typ: typ, id: 'ding', name: name);
     for (final n in ['Schlüsselschrank', 'Schlüsselbrett', 'Schrank mit Schlüsseln', 'Pinnwand mit den Schlüsseln']) {

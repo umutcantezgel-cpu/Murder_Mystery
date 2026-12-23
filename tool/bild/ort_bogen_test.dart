@@ -3,6 +3,7 @@
 // Aufruf: ORT=detektei flutter test tool/bild/ort_bogen_test.dart  →  build/bild/ort_<ort>.png
 // Mit UMGEBUNG=1 samt der Kulisse ringsum, mit SKALA=1.2 größer. Orte außerhalb der Geschichte: BASIS=content/beschattung.
 // OFFEN=1 zeigt die Häuser einer Stadtkarte aufgeschnitten.
+// LEBEN=<Sekunde> zeichnet dazu, was sich in der Kulisse bewegt (Brandung, Möwen).
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -74,6 +75,10 @@ void main() {
       if (bild != null) c.drawPicture(bild);
       final t = dr.door;
       if (t != null && !t.locked) scene.wallPainter.paintDoorLeaf(c, t, 0.32, t.tall ? kDoorTop : 0.6);
+    }
+    if (double.tryParse(Platform.environment['LEBEN'] ?? '') case final t?) {
+      scene.kulisse?.meer?.brandung(c, feld, t);
+      scene.kulisse?.hafen?.leben(c, feld, t);
     }
     final bild = await rec.endRecording().toImage((feld.width * skala).round(), (feld.height * skala).round());
     final png = await bild.toByteData(format: ui.ImageByteFormat.png);

@@ -2367,7 +2367,7 @@ class MordakteGame extends Game with KeyboardEvents {
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'burg', 'schloss', 'gleis', 'hoehe'};
+  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'burg', 'schloss', 'gleis', 'hoehe', 'hafen'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
@@ -2379,6 +2379,7 @@ class MordakteGame extends Game with KeyboardEvents {
     scene.kulisse?.moor?.leben(c, cull, t);
     scene.kulisse?.sender?.leben(c, cull, t);
     scene.kulisse?.bergbahn?.leben(c, cull, t);
+    scene.kulisse?.hafen?.leben(c, cull, t, nacht: nacht);
     scene.kulisse?.schloss?.leben(c, cull, t, nacht: nacht);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
       c.save();

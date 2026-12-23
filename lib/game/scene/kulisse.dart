@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
+import 'hafen_bauten.dart';
 import 'iso_pen.dart';
 import 'kulisse_alpen.dart';
 import 'kulisse_altstadt.dart';
@@ -13,6 +14,7 @@ import 'kulisse_burg.dart';
 import 'kulisse_fels.dart';
 import 'kulisse_hoehe.dart';
 import 'kulisse_kolonie.dart';
+import 'kulisse_hafen.dart';
 import 'kulisse_meer.dart';
 import 'kulisse_moor.dart';
 import 'kulisse_schloss.dart';
@@ -45,7 +47,7 @@ class KulissenStueck {
 ///   sie keine Figur und keinen Fundort.
 /// - Alles hängt nur von der Karte ab, nie vom Spielstand oder vom Täterpfad.
 class Kulisse {
-  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender, this.bergbahn, this.schloss);
+  Kulisse._(this.stuecke, this.lichter, this.baeume, this.meer, this.moor, this.sender, this.bergbahn, this.schloss, this.hafen);
 
   final List<KulissenStueck> stuecke;
 
@@ -66,6 +68,9 @@ class Kulisse {
 
   /// Lichter hoch über dem Bahnhof (Kulisse `bergbahnhof`).
   final Bergbahn? bergbahn;
+
+  /// Glitzerndes Wasser und Möwen (Kulisse `hafen`).
+  final Hafen? hafen;
 
   /// Das Schloss hinter dem Parkplatz (Kulisse `schloss`, nur vor dem Tor).
   final Schloss? schloss;
@@ -123,8 +128,8 @@ class _Ding {
 
   Rect get grenzen {
     final f = fuss;
-    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'seile' => 720.0, 'gueterwagen' => 260.0, 'seilstuetze' => 70.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
-    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
+    final breit = switch (art) { 'palme' => 52.0, 'auto' || 'neonpalme' => 66.0, 'kutsche' => 100.0, 'laster' => 110.0, 'felsgrab' => 230.0, 'laube' || 'unterfuehrung' => 120.0, 'damm' || 'sendemast' => 150.0, 'technikhaus' => 80.0, 'telegrafenmast' => 250.0, 'seile' => 720.0, 'gueterwagen' => 260.0, 'seilstuetze' => 70.0, 'moorbaum' => 60.0, 'duene' => 96.0, 'rundturm' => 82.0, 'stadthaus' => 260.0, 'kirchturm' || 'brunnen' => 100.0, 'marktstand' || 'bank' => 90.0, 'speicher' => 330.0, 'hafenkran' => 340.0, 'frachter' => 620.0, 'schute' => 230.0, 'schlepper' => 190.0, 'poller' || 'raeder' => 60.0, _ => 40.0 } * groesse;
+    return Rect.fromLTRB(f.dx - breit, f.dy - (hoehe * Iso.unitZ + 30) * groesse, f.dx + breit, f.dy + (switch (art) { 'stadthaus' => 100, 'speicher' => 150, 'frachter' => 380, 'schute' || 'schlepper' => 130, 'hafenkran' => 90, 'dalben' || 'boje' => 60, 'brunnen' || 'marktstand' || 'kirchturm' => 46, _ => 22 }) * groesse);
   }
 }
 
@@ -137,10 +142,10 @@ class _Plan {
   final PropPainter props;
   final String wetter;
 
-  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
+  late final int reichweite = switch (art) { 'hoehe' => 13, 'keller' => 12, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' => 16, 'motel' || 'moor' || 'gleis' || 'wueste' => 15, _ => 11 };
 
   /// Bis zu diesem Abstand ist die Kulisse voll deckend.
-  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
+  late final double dicht = switch (art) { 'keller' => 4, 'hoehe' => 5, 'kleingarten' || 'tannenhoehe' || 'altstadt' || 'bergbahnhof' || 'hafen' => 9, 'motel' || 'moor' || 'gleis' || 'wueste' => 6.5, _ => 3.5 };
 
   /// Blick vom Turm hinab (Kulisse `hoehe`).
   late final Hoehenblick? blick = art == 'hoehe' ? Hoehenblick(w, h, karte, pal) : null;
@@ -170,6 +175,10 @@ class _Plan {
     final platz = map.rooms.where((r) => r.floor == 'asphalt').firstOrNull;
     return platz == null ? null : Schloss(platz.x - 14.0, platz.y - 6.0, pal);
   }();
+
+  /// Hafenbecken, Fleet und Kaimauer, dazu alles, was dort steht.
+  late final Hafen? hafen = Hafen.aus(map, art, pal, reichweite: reichweite, deckkraft: deckkraft);
+  late final HafenBauten bauten = HafenBauten(pal);
 
   /// Strand und Meer um das Motel.
   late final Meer? meer = art == 'motel' ? Meer(w, h, reichweite, pal, deckkraft) : null;
@@ -203,8 +212,8 @@ class _Plan {
   /// Landschaft im Bild nach unten.
   late final double versatz = tiefer * Iso.unitZ / (2 * Iso.halfH);
 
-  /// Kacheln der Karte; durch das Geländer der Plattform sieht man hindurch.
-  bool karte(int x, int y) => map.charAt(x, y) != TileChar.void_ && (zug?.gelaender(x, y) ?? 0) == 0;
+  /// Kacheln der Karte; durch ein Geländer (Plattform, Kai) sieht man hindurch.
+  bool karte(int x, int y) => map.charAt(x, y) != TileChar.void_ && (zug?.gelaender(x, y) ?? hafen?.gelaender(x, y) ?? 0) == 0;
   bool wand(int x, int y) {
     final c = map.charAt(x, y);
     return c == TileChar.wall || c == TileChar.window;
@@ -236,6 +245,8 @@ class _Plan {
         'tannenhoehe' => sender!.hang(t.x + 0.5, t.y + 0.5) > 0.4 ? 'tiefe' : 'schnee',
         'kleingarten' when schnee => 'schnee',
         'bergbahnhof' => 'schnee',
+        'hafen' when hafen!.nass(t.x, t.y) => 'becken',
+        'hafen' => 'kopfstein',
         _ => 'rasen',
       };
     }
@@ -264,6 +275,8 @@ class _Plan {
         _altstadt(Rng(0x616c74));
       case 'bergbahnhof':
         _bergbahnhof(Rng(0x626572));
+      case 'hafen':
+        _hafen(Rng(0x686166));
     }
   }
 
@@ -331,12 +344,12 @@ class _Plan {
     return true;
   }
 
-  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'seile': 9.0, 'seilstuetze': 5.2, 'gueterwagen': 1.6, 'lichtsignal': 1.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72};
+  static const _hoehen = {'baum': 2.1, 'tanne': 2.4, 'palme': 2.9, 'laterne': 2.8, 'neonpalme': 3.4, 'busch': 0.7, 'fels': 0.45, 'felsblock': 4.6, 'felswand': 6.5, 'felsgrab': 4.4, 'saeule': 1.3, 'laster': 1.35, 'laube': 1.75, 'hecke': 0.5, 'zaun': 0.48, 'beet': 0.5, 'sonnenblumen': 1.0, 'tonne': 0.65, 'damm': 4.2, 'unterfuehrung': 1.9, 'sendemast': 9.8, 'technikhaus': 1.35, 'stange': 0.95, 'absperrung': 0.7, 'auto': 0.95, 'mauer': 0.9, 'dornbusch': 0.6, 'duene': 1.2, 'wipfel': 0.4, 'haus': 0.4, 'sperre': 0.7, 'rettungsturm': 1.5, 'rundturm': 5.6, 'schilf': 0.95, 'bult': 0.5, 'moorbaum': 2.3, 'bruestung': 0.6, 'pfeiler': 1.7, 'kutsche': 1.25, 'telegrafenmast': 3.1, 'signal': 3.1, 'seile': 9.0, 'seilstuetze': 5.2, 'gueterwagen': 1.6, 'lichtsignal': 1.6, 'surfbretter': 1.1, 'sonnenschirm': 1.15, 'stadthaus': 6.6, 'kirchturm': 11.2, 'litfass': 1.8, 'kandelaber': 1.95, 'brunnen': 1.65, 'marktstand': 1.4, 'bank': 0.66, 'poller': 0.6, 'kuebel': 0.95, 'raeder': 0.78, 'telefonzelle': 1.72, 'speicher': 7.4, 'hafenkran': 8.4, 'frachter': 9.0, 'schute': 0.3, 'schlepper': 0.9, 'dalben': 0.75, 'boje': 0.4, 'ladung': 0.9, 'hafenpoller': 0.45};
 
   static const _imMoor = {'schilf', 'bult', 'moorbaum', 'bruestung', 'pfeiler'};
 
   /// Höhere Dinge, die mit genug Abstand auch vor der Karte stehen dürfen.
-  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber', 'gueterwagen', 'lichtsignal'};
+  static const _schlank = {'rettungsturm', 'surfbretter', 'sonnenschirm', 'pfeiler', 'moorbaum', 'kutsche', 'saeule', 'laster', 'laube', 'sonnenblumen', 'litfass', 'brunnen', 'marktstand', 'telefonzelle', 'kandelaber', 'gueterwagen', 'lichtsignal', 'schlepper'};
 
   /// Setzt ein Ding, wenn die Kachel zur Kulisse gehört, frei ist und es
   /// nichts von der Karte verdeckt.
@@ -885,6 +898,80 @@ class _Plan {
     }
   }
 
+  /// Kai mit Kränen und Frachter hinter der Karte, Speicher im Norden und am
+  /// Fleet; im Becken davor liegt nur, was niedrig ist.
+  void _hafen(Rng rng) {
+    final f = hafen!, r = reichweite, ost = f.kaiOst, sued = f.kaiSued;
+    _flaeche('platten', Hafen.fleetOst, -2, ost - 1, -1);
+    _flaeche('platten', Hafen.fleetOst, h, ost - 1, sued - 1);
+    _flaeche('platten', ost - 6, -r, ost - 1, -1);
+    // Gleise der Hafenbahn und der Kräne, ins Pflaster eingelassen.
+    zeichen.add((c) {
+      _rillen(c, Offset(-r.toDouble(), -4.6), Offset(ost - 6.5, -4.6), 0.5);
+      _rillen(c, Offset(ost - 3.0, -r.toDouble()), Offset(ost - 3.0, -1.4), 1.5);
+    });
+    dinge.add(_Ding('frachter', f.schiffX.floor(), Hafen.schiffY.floor() + 1, 1, 9, rng.nextUint32()));
+    for (final (x, y, last) in [(ost - 5, -7, 1), (ost - 5, -13, 0)]) {
+      if (!setze('hafenkran', x, y, rng, farbe: '$last')) continue;
+      belegt.addAll([for (var dy = -1; dy < 4; dy++) for (var dx = -1; dx < 5; dx++) Pt(x + dx, y + dy)]);
+    }
+    const breiten = [6, 5, 7, 5, 6, 7];
+    final nord = <(int, int)>[];
+    for (var x = -14, i = 0; x + breiten[i % 6] <= ost - 7; i++) {
+      nord.add((x, breiten[i % 6]));
+      x += breiten[i % 6];
+    }
+    for (final (i, (x, b)) in nord.indexed) {
+      setze('speicher', x, -8, rng, farbe: 's$b${i == nord.length - 1 ? 'e' : ''}');
+    }
+    for (var y = Hafen.fleetNord, i = 2; y < f.zeileBis; i++) {
+      final b = breiten[i % 6];
+      setze('speicher', Hafen.fleetWest - 1, y, rng, farbe: 'w$b${y + b >= f.zeileBis ? 'e' : ''}');
+      y += b;
+    }
+    for (var x = 2; x < ost - 7; x += 7) {
+      setze('laterne', x, -2, rng);
+    }
+    for (var y = 3; y < sued - 1; y += 7) {
+      setze('laterne', Hafen.fleetOst + 1, y, rng);
+    }
+    for (var x = 1; x < ost - 1 && f.streifenSued; x += 5) {
+      setze('hafenpoller', x, sued - 1, rng);
+    }
+    for (var y = -9; y < (f.streifenOst ? sued - 1 : 0); y += 5) {
+      setze('hafenpoller', ost - 1, y, rng, farbe: 'o');
+    }
+    // Im Becken: Kahn an der Mauer, Schlepper auf Fahrt, Dalben und Tonnen.
+    if (!_schwimmtBei(3, sued, 8)) setze('schute', 3, sued, rng);
+    setze('schlepper', (w * 0.45).round(), math.max(h, sued) + 6, rng, rand: 1);
+    for (final (x, y) in [((w * 0.2).round(), math.max(h, sued) + 3), ((w * 0.72).round(), math.max(h, sued) + 3), (math.max(w, ost) + 3, (h * 0.5).round()), (math.max(w, ost) + 3, h - 1), (-2, sued + 4)]) {
+      setze('dalben', x, y, rng, rand: 1);
+    }
+    for (final (x, y) in [((w * 0.9).round(), math.max(h, sued) + 6), (math.max(w, ost) + 6, (h * 0.75).round()), ((w * 0.1).round(), math.max(h, sued) + 7)]) {
+      setze('boje', x, y, rng, rand: 1);
+    }
+    for (final t in _ringGeordnet) {
+      if (boden[t] == 'becken' || t.y > -2 && t.x > -2 || t.y < -7 || t.y == -5 || t.x < Hafen.fleetOst && t.y > Hafen.fleetNord - 2) continue;
+      if (rng.chance(0.07)) setze('ladung', t.x, t.y, rng, groesse: 0.9 + rng.nextDouble() * 0.2);
+    }
+  }
+
+  /// Liegt ab Kachel ([x], [y]) auf [breit] Kacheln schon ein Raum der Karte?
+  bool _schwimmtBei(int x, int y, int breit) => [for (var i = -1; i <= breit; i++) for (var j = 0; j < 4; j++) map.charAt(x + i, y + j)].any((z) => z != TileChar.void_);
+
+  /// Zwei Schienen, bündig im Pflaster, von [a] nach [b]; [spur] ist der halbe Abstand.
+  void _rillen(Canvas c, Offset a, Offset b, double spur) {
+    final quer = (b - a).dx.abs() > (b - a).dy.abs() ? Offset(0, spur) : Offset(spur, 0);
+    for (final s in const [-1.0, 1.0]) {
+      final o = quer * s;
+      for (final (f, d) in const [(Color(0xCC1A1B1F), 0.17), (Color(0xFF6E757D), 0.075), (Color(0xCCD3DCE4), 0.024)]) {
+        c.drawLine(a + o, b + o, Paint()
+          ..color = f
+          ..strokeWidth = d);
+      }
+    }
+  }
+
   void _wueste(Rng rng) {
     final t0 = tal!;
     zeichen.add(t0.male);
@@ -996,7 +1083,7 @@ class _Plan {
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
         if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
-    ], meer, moor, sender, bergbahn, schloss);
+    ], meer, moor, sender, bergbahn, schloss, hafen);
   }
 
   Picture _versetzt(Picture welt) {
@@ -1049,6 +1136,7 @@ class _Plan {
     if (blick == null && zug == null) _kontaktschatten(c, tiles);
     meer?.male(c, tiles);
     moor?.male(c, tiles);
+    hafen?.male(c, tiles);
     // Gleise und Straßen enden innerhalb der Ausblendmaske.
     c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
@@ -1072,8 +1160,12 @@ class _Plan {
     // keine Baumspitze über dem Dunkel hängen. Ferne Dinge werden Schattenriss.
     for (final d in ds) {
       // Beim Eckhaus zählt die Ecke, die der Karte am nächsten steht.
-      final nah = d.art == 'stadthaus' && d.farbe!.endsWith('e') ? int.parse(d.farbe![1]) - 1 : 0;
+      final nah = (d.art == 'stadthaus' || d.art == 'speicher') && d.farbe!.endsWith('e') ? int.parse(d.farbe![1]) - 1 : 0;
       final a = deckkraft(abstand[Pt(d.x + nah, d.y)]!);
+      if (d.art == 'frachter') {
+        _schiff(c, d);
+        continue;
+      }
       if (a >= 0.995) {
         _ding(c, d);
         continue;
@@ -1094,6 +1186,23 @@ class _Plan {
       b.mauer(c);
       b.schleier(c, abstand.keys.toList(), (t) => deckkraft(abstand[t]! + 2));
     }
+  }
+
+  /// Der Frachter ist länger als die Kulisse breit: Er verblasst zum Heck hin.
+  void _schiff(Canvas c, _Ding d) {
+    final g = d.grenzen;
+    c.saveLayer(g, Paint());
+    _ding(c, d);
+    final x = hafen!.schiffX;
+    final a = Iso.toScreen(x, Hafen.schiffY + 9), b = Iso.toScreen(x, Hafen.schiffY + 0.5);
+    double fern(double v) => deckkraft(-(Hafen.schiffY + v) + 0.5);
+    c.drawRect(
+      g,
+      Paint()
+        ..blendMode = BlendMode.dstIn
+        ..shader = Gradient.linear(a, b, [for (final v in const [9.0, 6.0, 4.0, 2.0, 0.5]) Color.fromRGBO(0, 0, 0, fern(v))], const [0, 0.35, 0.59, 0.82, 1]),
+    );
+    c.restore();
   }
 
   /// Nimmt dem Boden zum Rand hin die Deckkraft.
@@ -1136,6 +1245,7 @@ class _Plan {
       'platten' => (mix(const Color(0xFF7F7B74), f, 0.14), mix(const Color(0xFF5F5C58), f, 0.14)),
       'asphalt' => (mix(const Color(0xFF303237), f, 0.08), mix(const Color(0xFF222428), f, 0.08)),
       'fels' => (mix(const Color(0xFF4B4641), f, 0.3), mix(const Color(0xFF2B2825), f, 0.3)),
+      'becken' => (const Color(0xFF2C474D), const Color(0xFF1F3C44)),
       'beton' => (mix(const Color(0xFF85827A), f, 0.15), mix(const Color(0xFF65625C), f, 0.15)),
       'sand' => (mix(const Color(0xFFB59C70), f, 0.22), mix(const Color(0xFF8C7752), f, 0.22)),
       'tiefe' => (mix(const Color(0xFF22352B), f, 0.3), mix(const Color(0xFF131F1C), f, 0.3)),
@@ -1476,6 +1586,30 @@ class _Plan {
       case 'stadthaus':
         final f = d.farbe!, ost = f.startsWith('o');
         stadt!.stadthaus(ost ? IsoPen(c, d.x.toDouble(), d.y.toDouble(), east: true) : pen, rng, d.samen, breit: int.parse(f[1]), ecke: f.endsWith('e'));
+      case 'speicher':
+        final k = d.farbe!, west = k.startsWith('w');
+        bauten.speicher(west ? IsoPen(c, d.x.toDouble(), d.y.toDouble(), east: true) : pen, rng, d.samen, breit: int.parse(k[1]), ecke: k.endsWith('e'), amWasser: west);
+      case 'hafenkran':
+        bauten.kran(pen, rng, last: d.farbe == '1');
+      case 'hafenpoller':
+        bauten.poller(pen, rng, ost: d.farbe == 'o');
+      case 'ladung':
+        bauten.ladung(pen, rng);
+      case 'frachter' || 'schute' || 'schlepper' || 'dalben' || 'boje':
+        // Was schwimmt, steht auf dem Wasserspiegel.
+        c.translate(0, Hafen.tief * Iso.unitZ);
+        switch (d.art) {
+          case 'frachter':
+            bauten.frachter(IsoPen(c, hafen!.schiffX, Hafen.schiffY), rng);
+          case 'schute':
+            bauten.schute(IsoPen(c, d.x.toDouble(), d.y + 0.3), rng);
+          case 'schlepper':
+            bauten.schlepper(pen, rng);
+          case 'dalben':
+            bauten.dalben(pen, rng);
+          default:
+            bauten.boje(pen, rng);
+        }
       case 'kirchturm':
         stadt!.kirchturm(pen, rng);
       case 'litfass':
