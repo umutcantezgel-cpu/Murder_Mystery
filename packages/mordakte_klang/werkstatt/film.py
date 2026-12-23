@@ -3,6 +3,8 @@
     dart run bin/backen.dart trailer --wav=<arbeit>        Musik rendern (musik_trailer.wav)
     python film.py sprechen <arbeit>                       drei Fassungen je Zeile (pocket-tts wie in stimme.py)
     python film.py mischen  <arbeit> <ziel>                trailer_musik.wav und trailer_stimme.wav, 48 kHz, 59 s
+
+Mit --sprache=en spricht er Englisch, die Sprecherspur heißt dann trailer_stimme_en.wav.
 """
 import subprocess
 import sys
@@ -12,13 +14,27 @@ LAENGE, RATE = 59.0, 48000
 
 # Kurze Rufe klingen allein gesprochen abgehackt, darum Gruppen: je Zeile der Einsatz im Film.
 GRUPPEN = {
-    'haus': ('Ein Gewitter. Ein Herrenhaus. Ein Toter.', [0.55, 2.95, 5.6]),
-    'regeln': ('Befrage Verdächtige. Würfele um jede Spur. Sammle Beweise.', [8.5, 14.5, 20.0]),
-    'orte': ('Ein Nachtzug im Schnee. Ein Motel im Neonlicht. Ein Fernsehstudio, nach Sendeschluss.', [24.35, 28.35, 32.35]),
-    'runde': ('Allein, reihum, oder online. Und wer war es?', [36.45, 41.6]),
-    'titel': ('Jede Akte, ein neuer Fall. Mordakte. Der Krimi-Abend, für ein bis zwanzig Leute.', [46.45, 52.0, 53.5]),
+    'de': {
+        'haus': ('Ein Gewitter. Ein Herrenhaus. Ein Toter.', [0.55, 2.95, 5.6]),
+        'regeln': ('Befrage Verdächtige. Würfele um jede Spur. Sammle Beweise.', [8.5, 14.5, 20.0]),
+        'orte': ('Ein Nachtzug im Schnee. Ein Motel im Neonlicht. Ein Fernsehstudio, nach Sendeschluss.', [24.35, 28.35, 32.35]),
+        'runde': ('Allein, reihum, oder online. Und wer war es?', [36.45, 41.6]),
+        'titel': ('Jede Akte, ein neuer Fall. Mordakte. Der Krimi-Abend, für ein bis zwanzig Leute.', [46.45, 52.0, 53.5]),
+    },
+    'en': {
+        'haus': ('A thunderstorm. A manor house. A dead man.', [0.55, 2.95, 5.6]),
+        'regeln': ('Question the suspects. Roll for every clue. Gather the evidence.', [8.5, 14.5, 20.0]),
+        'orte': ('A night train in the snow. A motel in neon light. A television studio, after sign-off.', [24.35, 28.35, 32.35]),
+        'runde': ('Alone, in turns, or online. So who did it?', [36.45, 41.6]),
+        'titel': ('Every file, a new case. Mordakte. The crime evening, for one to twenty people.', [46.45, 52.0, 53.5]),
+    },
 }
-WAHL = {'haus': 0, 'regeln': 2, 'orte': 2, 'runde': 1, 'titel': 2}
+WAHL = {
+    'de': {'haus': 0, 'regeln': 2, 'orte': 2, 'runde': 1, 'titel': 2},
+    'en': {'haus': 0, 'regeln': 0, 'orte': 0, 'runde': 0, 'titel': 0},
+}
+SPRACHE = 'en' if '--sprache=en' in sys.argv else 'de'
+ANHANG = '' if SPRACHE == 'de' else f'_{SPRACHE}'
 
 # Verlauf der Musik in dB: leise beginnen, beim Titel am lautesten.
 VERLAUF = [(0, -6), (5.3, -5), (5.5, -3), (7.9, -2), (8, -4.5), (14, -3), (19, -1.5), (23.9, -0.5), (24, -1), (36, 0), (39.9, 2), (40.4, -5), (45.9, -2), (46, -4.5), (50, -3), (50.9, 0), (51, 3.5), (55, 1.5), (59, 0)]
@@ -29,12 +45,12 @@ def sprechen(arbeit):
     import torch
     from pocket_tts import TTSModel
 
-    modell = TTSModel.load_model(language='german')
+    modell = TTSModel.load_model(language={'de': 'german', 'en': 'english'}[SPRACHE])
     stimme = modell.get_state_for_audio_prompt('javert')
-    for name, (text, _) in GRUPPEN.items():
+    for name, (text, _) in GRUPPEN[SPRACHE].items():
         for i in range(3):
             torch.manual_seed(11 + 31 * i)
-            sf.write(arbeit / f'{name}_{i}.wav', modell.generate_audio(stimme, text).numpy(), 24000)
+            sf.write(arbeit / f'{name}{ANHANG}_{i}.wav', modell.generate_audio(stimme, text).numpy(), 24000)
 
 
 def teile(x, sr, zahl):
@@ -65,16 +81,20 @@ def mischen(arbeit, ziel):
     ende = np.clip((LAENGE - zeit) / 1.2, 0, 1)[:, None]
     sf.write(arbeit / 'verlauf.wav', x * ende, sr, subtype='FLOAT')
     spur = np.zeros(int(LAENGE * 24000))
-    for name, (_, zeiten) in GRUPPEN.items():
-        y, r = sf.read(arbeit / f'{name}_{WAHL[name]}.wav')
-        for t, stueck in zip(zeiten, teile(y, r, len(zeiten))):
+    for name, (_, zeiten) in GRUPPEN[SPRACHE].items():
+        y, r = sf.read(arbeit / f'{name}{ANHANG}_{WAHL[SPRACHE][name]}.wav')
+        stuecke = list(teile(y, r, len(zeiten)))
+        if name == 'titel' and SPRACHE != 'de':
+            # Den Namen des Spiels spricht er auch auf Englisch deutsch aus.
+            stuecke[1] = list(teile(sf.read(arbeit / f"titel_{WAHL['de']['titel']}.wav")[0], r, len(zeiten)))[1]
+        for t, stueck in zip(zeiten, stuecke):
             stueck = stueck * 0.12 / np.sqrt((stueck**2).mean())
             spur[int(t * r):int(t * r) + len(stueck)] += stueck
             print(f'{name} {t:.2f}–{t + len(stueck) / r:.2f} s')
     sf.write(arbeit / 'stimme_roh.wav', spur, 24000, subtype='FLOAT')
     wege = [
         ('verlauf.wav', 'trailer_musik.wav', 'volume=4dB,alimiter=limit=0.84:level=0'),
-        ('stimme_roh.wav', 'trailer_stimme.wav', 'highpass=f=65,equalizer=f=150:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=140:makeup=2,'
+        ('stimme_roh.wav', f'trailer_stimme{ANHANG}.wav', 'highpass=f=65,equalizer=f=150:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3:attack=6:release=140:makeup=2,'
                                                   'aecho=0.9:0.25:38|61:0.10|0.06,volume=16dB,alimiter=limit=0.84:level=0'),
     ]
     for ein, aus, kette in wege:
@@ -82,4 +102,4 @@ def mischen(arbeit, ziel):
 
 
 if __name__ == '__main__':
-    {'sprechen': sprechen, 'mischen': mischen}[sys.argv[1]](*map(Path, sys.argv[2:]))
+    {'sprechen': sprechen, 'mischen': mischen}[sys.argv[1]](*(Path(x) for x in sys.argv[2:] if not x.startswith('--')))
