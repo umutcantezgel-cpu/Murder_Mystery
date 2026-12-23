@@ -7662,8 +7662,11 @@ class LEn extends L {
 
   @override
   String geschichte_schritt(int nr, int alle) {
-    return 'Question $nr of $alle';
+    return 'Step $nr of $alle';
   }
+
+  @override
+  String get geschichte_anfassen => 'Do it with your own hands';
 
   @override
   String get geschichte_zustellen => 'Send Walter off';

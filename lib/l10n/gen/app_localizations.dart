@@ -12958,8 +12958,14 @@ abstract class L {
   /// Zustellung: Zähler über der Frage
   ///
   /// In de, this message translates to:
-  /// **'Frage {nr} von {alle}'**
+  /// **'Schritt {nr} von {alle}'**
   String geschichte_schritt(int nr, int alle);
+
+  /// Zustellung: Knopf in eine Aufgabe für die Hände
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst Hand anlegen'**
+  String get geschichte_anfassen;
 
   /// Zustellung: Knopf, das ganze Blatt wird zugestellt
   ///

@@ -1478,7 +1478,9 @@
    "art": "handgriff",
    "titel": "Blaue Pfoten",
    "text": [],
-   "hilfen": [],
+   "hilfen": [
+    "Die Spur geht schräg über die Fliesen, von links unten nach rechts oben."
+   ],
    "geloest": [],
    "szene": {
     "titel": "Blaue Pfoten",
@@ -1558,8 +1560,12 @@
    "art": "handgriff",
    "titel": "Das alte Paar",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Tinte und der linke Handschuh fallen gleich auf. Für den Rest brauchst du die Lupe."
+   ],
+   "geloest": [
+    "Tinte, Tee und Wachs. Die ganze Nacht steckt in einem Paar Handschuhe."
+   ],
    "szene": {
     "titel": "Das alte Paar",
     "auftrag": "Was verraten die Handschuhe? Finde vier Spuren.",
@@ -1631,7 +1637,9 @@
    "text": [
     "Er hört fast alles. Bleib zurück, wenn er stehen bleibt."
    ],
-   "hilfen": [],
+   "hilfen": [
+    "Er bleibt an der Garderobe stehen und an der Standuhr. Dort dreht er sich um."
+   ],
    "geloest": [],
    "gang": {
     "art": "folgen",
@@ -1701,8 +1709,12 @@
    "art": "handgriff",
    "titel": "Silber zu Silber",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Eine Klinge glänzt mehr als die anderen. Und unter dem Tuch ist noch etwas."
+   ],
+   "geloest": [
+    "Blank poliert. Alles in diesem Kasten hat seinen Platz. Nur nicht seine Ruhe."
+   ],
    "szene": {
     "titel": "Silber zu Silber",
     "auftrag": "Zwei Dinge gehören nicht in diesen Kasten. Und eins war schon wieder fort.",
@@ -1790,8 +1802,13 @@
    "text": [
     "Was tat Pell wirklich, und wann? Bring die Zeilen in die richtige Reihenfolge."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Den Tee brachte er um zehn. Geklopft hat er um zwanzig vor zwölf.",
+    "Erst die Löffel, dann die Halle, dann der Donner. Danach die Lampen, das Silber, das Kissen."
+   ],
+   "geloest": [
+    "Acht Zeilen. Bei der vierten ist deine Schrift schlechter als bei den anderen."
+   ],
    "teile": [
     "Tee ins Arbeitszimmer. Ein Stück Zucker, keine Milch.",
     "Zwölf Löffel bereitlegen. Nicht polieren.",

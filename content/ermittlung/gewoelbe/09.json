@@ -1386,7 +1386,7 @@
        "text": "Dann zum Schlag. Das ist kein Kinderspiel, so ein Kerzenständer."
       }
      ],
-     "hilfe": "Er lässt etwas aus. Wer hat zuerst zugepackt?",
+     "hilfe": "Er lässt etwas aus. Wer hat zuerst zugepackt? Elif hat dir erklärt, warum man den Anfang mitsagen muss.",
      "behauptungen": [
       {
        "text": "Die Frau schlägt den Mann. Mehr muss ich gar nicht wissen.",
@@ -1437,7 +1437,7 @@
      "auftakt": [
       "Moser nimmt etwas vom Tisch. Einen kleinen Zettel, dicker Bleistift. Merle hält die Luft an."
      ],
-     "hilfe": "Er hat den obersten Zettel vom Tisch genommen. Er macht denselben Fehler wie Merle.",
+     "hilfe": "Er hat den obersten Zettel vom Tisch genommen. Er macht denselben Fehler wie Merle. Leg den zweiten Zettel darunter.",
      "behauptungen": [
       {
        "text": "Das ist deine Schrift, Eckehard. Das kenn ich noch von der Tafel.",
@@ -1522,8 +1522,14 @@
    "text": [
     "„Ein Haus voller guter Sätze. Man möchte sie alle zu Ende lesen. M. E.“ Was kannst du mit Sicherheit sagen?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Schwarze Tinte, sehr gerade. Wo hast du das vor einer Woche gesehen?",
+    "„Gute Sätze“, die man zu Ende lesen möchte. Wo hängen hier halbe Sätze?",
+    "Zwei Buchstaben beweisen noch keinen Namen."
+   ],
+   "geloest": [
+    "Sie hat nicht gelogen. Sie wollte sie wirklich zu Ende lesen. Sie wollte nur nicht, dass es jemand anderes tut."
+   ],
    "loesung": [
     1,
     2
@@ -1632,8 +1638,14 @@
    "text": [
     "Mosers Formular hat ein Kästchen, in das genau ein halber Satz passt. Fatma schiebt ihm ein großes Blatt hin. In welcher Reihenfolge diktierst du?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Erst verschwindet etwas, dann stellt jemand eine Dose hin.",
+    "Der halbe Satz kam um zwölf nach elf, der Taler kam zwei vor zwölf zurück.",
+    "Gelächter, Versprechen, halber Satz, Taler zurück, Griff im Dunkeln, ganzer Satz."
+   ],
+   "geloest": [
+    "Moser liest es noch einmal durch. Dann setzt er einen Punkt. Man hört ihn bis zum Kamin."
+   ],
    "teile": [
     "Beim großen Gelächter verschwand der Taler aus Versehen in einer Strickjacke.",
     "Der Burgwart versprach, nicht zu fragen, wer ihn bis Mitternacht zurückbringt.",
@@ -1650,8 +1662,14 @@
    "text": [
     "Berfin hat eine Regel erfunden: Wer frühstücken will, sagt einen Satz zu Ende. Sechs trauen sich als Erste. Welches Ende gehört wohin?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Wer kündigt, sucht etwas Neues. Und wer Stühle hat, braucht noch Leute.",
+    "Zu welchem Satz gehört eine Briefmarke? Zu einem Brief, der nie abgeschickt wurde.",
+    "Paulina sucht, Selin fehlt jemand, Lejla wohnt mit Ameisen, Elif ohne Marke, Emre hört nicht den Regen, Jonas hat einen echten Termin."
+   ],
+   "geloest": [
+    "Paulina sieht Selin an. Selin sieht Paulina an. „Auch einmal unordentlich?“, fragt Selin. „Zwölf Stühle“, sagt Paulina. „Elf ist keine Zahl.“"
+   ],
    "links": [
     "Paulina: „Ich habe vor drei Wochen gekündigt …“",
     "Selin: „Ich habe schon elf Stühle …“",

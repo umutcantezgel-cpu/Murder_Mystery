@@ -54,15 +54,15 @@ def texte(akte):
         pfad = datei.relative_to(WURZEL).as_posix()
         gesperrt = {f for o, fs in FELDER['ausnahmen'].items() if pfad.startswith(o) for f in fs}
         erlaubt = set(FELDER['felder']) - gesperrt
-        # Im Kammerspiel trägt jedes Feld Text, außer es steht eine Kennung darin.
-        alle = pfad.startswith('content/kammerspiel/')
+        # Im Kammerspiel und in der großen Geschichte trägt jedes Feld Text, außer es steht eine Kennung darin.
+        alle = pfad.startswith(('content/kammerspiel/', 'content/geschichte/'))
 
         def gehe(knoten, feld, stelle):
             if isinstance(knoten, str):
                 # Kein Text: Kennungen aus Kleinbuchstaben (figur, ort), Farben und Verweise wie „raeume.json#…“.
                 # Im Kammerspiel sehen nur drei Beschriftungen wie eine Kennung aus.
                 if ((alle or feld in erlaubt) and re.search(r'[^\W\d_]', knoten) and ((alle and knoten in ('alle', 'vorher', 'danach')) or not re.fullmatch(r'[a-z0-9_]+|#[0-9a-fA-F]+|\S+\.json#\S+', knoten))
-                        and not (alle and re.fullmatch(r'z\d+|I-\d\.\d+|R-\d+|[A-Z]{1,2}\d+|U4YRK|[a-z]+([A-Z][a-z]+)+|\S+\.json', knoten))):
+                        and not (alle and re.fullmatch(r'z\d+|I-\d\.\d+|R-\d+|[A-Z]{1,2}\d+|U4YRK|[a-z]+([A-Z][a-z]+)+|\S+\.json|[a-z]+/\d+|[A-G][#b]?\d(:\d)?', knoten))):
                     gefunden.setdefault(knoten, f'{pfad}#{stelle}')
             elif isinstance(knoten, dict):
                 kennung = knoten.get('id') or knoten.get('rolle') or stelle

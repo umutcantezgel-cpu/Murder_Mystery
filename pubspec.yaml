@@ -173,10 +173,12 @@ flutter:
     - content/ermittlung/orte/garten_winter/
     - content/ermittlung/orte/gefaengnis_heute/
     - content/ermittlung/orte/gefaengnis_kairo/
+    - content/ermittlung/orte/museum/
     - content/ermittlung/ravensmoor/
     - content/ermittlung/abendfrieden/
     - content/ermittlung/schlosskeller/
     - content/ermittlung/siegel/
+    - content/ermittlung/nachtexpress/
     - content/party/zusatz/schlosskeller/
     - content/party/zusatz/gewoelbe/
     - content/party/zusatz/ravensmoor/

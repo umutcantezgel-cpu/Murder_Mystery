@@ -1348,8 +1348,14 @@
    "text": [
     "Annika, Azad und Kamil haben jeder ein Stück gesehen. In welcher Reihenfolge gingen sie durch die Tür?"
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Azads Kamera blitzte acht vor zwölf und sieben vor zwölf. Kamil sah vier vor zwölf jemanden.",
+    "Tomasz war schon um zehn vor zwölf an der Eisentür.",
+    "Tomasz, Merle, Jonas, Rojda."
+   ],
+   "geloest": [
+    "„Drei fehlen“, sagt Azad leise. „Als es dunkel wurde, haben drei gefehlt, und ich habe die Torte fotografiert.“"
+   ],
    "teile": [
     "Tomasz holt die Torte und kommt ohne Torte zurück",
     "Merle geht mit der großen Tasche aufs Klo",

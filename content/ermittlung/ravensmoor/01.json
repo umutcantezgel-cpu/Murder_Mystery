@@ -2200,8 +2200,12 @@
    "art": "handgriff",
    "titel": "Der zerrissene Brief",
    "text": [],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Fang mit den Ecken an. Ein Tippen dreht ein Stück."
+   ],
+   "geloest": [
+    "Du streichst das Papier glatt. Vierzig Pfund. Eine goldene Uhr ist mehr wert."
+   ],
    "szene": {
     "titel": "Der zerrissene Brief",
     "auftrag": "Lege die Schnipsel zusammen und finde heraus, warum es eilt.",
@@ -2236,8 +2240,14 @@
    "text": [
     "Sechs Plätze am langen Tisch. An jedem Ende einer, an jeder Längsseite zwei. Die Fensterseite liegt der Kaminseite gegenüber, Platz eins dem Platz eins und Platz zwei dem Platz zwei."
    ],
-   "hilfen": [],
-   "geloest": [],
+   "hilfen": [
+    "Kopfende und Fußende sind schnell vergeben: Lord Edmund und du.",
+    "Lady Constance sitzt neben ihrem Mann und nicht am Kamin. Also Fensterseite, Platz eins.",
+    "Crane gegenüber am Kamin, Platz eins. Julian am Fenster, Platz zwei, und Doktor Marsh ihm gegenüber."
+   ],
+   "geloest": [
+    "Du liest die Regeln noch einmal. Bei jedem Platz hat Lord Edmund an jemanden gedacht. Er hat es nur niemandem gesagt."
+   ],
    "links": [
     "Lord Edmund",
     "Lady Constance",
