@@ -760,8 +760,8 @@ ich: Sie haben niemandem etwas gesagt?
 clara: Es fragt mich ja keiner.
 = Well, nobody asks me.
 +zeige si_alibis
-clara: Ich war hier und habe die Kurbel gedreht. Im Kreis, bis mir der Arm eingeschlafen ist. Das sagte ich schon. Oder nicht?
-= I was here, turning the hand crank. Round and round until my arm went to sleep. I've already told you that. Haven't I?
+clara: Ich war hier und habe die Platte umgedreht. Alle drei Minuten, bis ich das Lied nicht mehr hören konnte. Das sagte ich schon. Oder nicht?
+= I was here, turning the record over. Every three minutes, until I couldn't stand the song any more. I've already told you that. Haven't I?
 +zeige si_abende
 Ihr Bleistift bricht ab. Sie holt einen neuen, und es dauert etwas zu lange, bis sie ihn gefunden hat.
 = Her pencil breaks. She fetches a new one, and it takes her a little too long to find it.

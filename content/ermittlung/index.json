@@ -34,7 +34,8 @@
   "siegel_01",
   "siegel_02",
   "siegel_03",
-  "siegel_04"
+  "siegel_04",
+  "siegel_05"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -503,7 +504,15 @@
   "si_striche": "siegel_04",
   "si_seil_fest": "siegel_04",
   "si_ausgehorcht": "siegel_04",
-  "si_telegramm_halb": "siegel_04"
+  "si_telegramm_halb": "siegel_04",
+  "si_vertrag_halb": "siegel_05",
+  "si_fallen": "siegel_05",
+  "si_idris_frei": "siegel_05",
+  "si_idris_jahr": "siegel_05",
+  "si_fluch_rezept": "siegel_05",
+  "si_wusste_alles": "siegel_05",
+  "si_seite_eins": "siegel_05",
+  "si_bestellt": "siegel_05"
  },
  "orte": [
   "detektei",
