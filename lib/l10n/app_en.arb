@@ -1711,7 +1711,13 @@
   "start_spielen": "Play",
   "start_ansehen": "View case",
   "start_akte_nummer": "Case {n}",
-  "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
+  "@start_akte_nummer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "start_eigener_abend": "Plan your own evening",
   "handgriff_hand": "Hand",
   "handgriff_lupe": "Magnifier",
@@ -1760,14 +1766,6 @@
   "handgriff_tipp_figur": "{name} belongs here at this time.",
   "handgriff_tipp_weg": "{name} wasn't here at this time.",
   "handgriff_stand": "{n} of {m}",
-  "@start_akte_nummer": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
-  "start_eigener_abend": "Plan your own evening",
   "stimmen_titel": "Voices",
   "stimmen_hinweis": "When you open a case or a chapter, the app downloads its voices. If one is missing, your device's own voice reads instead.",
   "stimmen_von_selbst": "Download voices automatically",
@@ -1977,6 +1975,25 @@
   "notizbuch_filter": "Tap a face to read only what that person says or what concerns them.",
   "notizbuch_nichts": "Nothing about {name} here yet.",
   "tagesfall_markieren": "Tap a sentence to highlight it.",
+  "handgriff_reihe_hilfe": "Drag the notes into the right order.",
+  "handgriff_faeden_hilfe": "Use threads to connect what belongs together.",
+  "handgriff_stempel_hilfe": "{anzahl, plural, =1{Stamp the one answer that fits.} =2{Stamp the two answers that fit.} other{Stamp the {anzahl} answers that fit.}}",
+  "handgriff_stempel_voll": "Take one stamp mark off first. Tap it to do that.",
+  "handgriff_stempel_an": "{text}, stamped",
+  "handgriff_faden_an": "{karte}, connected to: {andere}",
+  "handgriff_wand_pruefen": "Check",
+  "handgriff_wand_nicht": "Something does not fit yet.",
+  "handgriff_tipp_reihe": "Everything with a golden pin is right.",
+  "handgriff_tipp_faden": "The thread with the golden pins is right.",
+  "handgriff_tipp_faellt": "A wrong note has fallen off.",
+  "handgriff_raedchen_hilfe": "Turn the wheels, then press the hasp.",
+  "handgriff_raedchen": "Wheel {n}",
+  "handgriff_oeffnen": "Open",
+  "handgriff_tipp_raedchen": "The wheel with the golden rim is right.",
+  "handgriff_scheibe_hilfe": "Turn the inner disc until you can read the text.",
+  "handgriff_scheibe": "Cipher disc",
+  "handgriff_tipp_scheibe": "The first word begins with {buchstabe}.",
+  "handgriff_tipp_scheibe_da": "Now you can read it.",
   "handgriff_funk_hilfe": "Turn the dial. When the green eye closes, someone is there.",
   "@handgriff_funk_hilfe": {
     "description": "Funkgerät: erste Hilfe"

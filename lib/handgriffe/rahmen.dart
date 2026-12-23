@@ -200,18 +200,31 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                     ),
                   ),
                   const Spacer(),
-                  AnimatedSwitcher(
-                    duration: MBewegung.schnell(context),
-                    child: widget.meldung == null
-                        ? const SizedBox(height: 30)
-                        : Padding(
-                            key: ValueKey(widget.meldung),
-                            padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
-                              child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
+                  // Was unter der Meldung liegt, bleibt greifbar.
+                  IgnorePointer(
+                    child: AnimatedSwitcher(
+                      duration: MBewegung.schnell(context),
+                      child: widget.meldung == null
+                          ? const SizedBox(height: 30)
+                          : Padding(
+                              key: ValueKey(widget.meldung),
+                              padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
+                                child: DecoratedBox(
+                                  decoration: const BoxDecoration(color: Color(0xA607060A), borderRadius: BorderRadius.all(Radius.circular(12))),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: MMass.s16, vertical: 5),
+                                    child: Semantics(
+                                      container: true,
+                                      liveRegion: true,
+                                      child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
+                    ),
                   ),
                   const SizedBox(height: MMass.s8),
                   ?widget.leiste,
@@ -254,16 +267,20 @@ class _Werkzeug extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context), farbe = w.gewaehlt ? f.akzentHell : f.papier;
+    void tippe() {
+      Klang.instanz.spiele('knopf', laut: 0.5);
+      w.onTap();
+    }
+
     return Semantics(
+      container: true,
       button: true,
       selected: w.gewaehlt,
       label: w.name,
+      onTap: tippe,
       excludeSemantics: true,
       child: InkResponse(
-        onTap: () {
-          Klang.instanz.spiele('knopf', laut: 0.5);
-          w.onTap();
-        },
+        onTap: tippe,
         radius: 38,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 62, minHeight: 58),

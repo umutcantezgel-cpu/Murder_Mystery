@@ -57,7 +57,22 @@ enum HandgriffArt {
   wand,
 
   /// Herausfinden, womit die Geräusche auf einem Band gemacht sind.
-  geraeusche;
+  geraeusche,
+
+  /// Zettel an der Wand in die richtige Reihenfolge hängen.
+  reihe,
+
+  /// Wollfäden zwischen Karten spannen, die zusammengehören.
+  faeden,
+
+  /// Den Stempel auf die Aussagen drücken, die stimmen.
+  stempel,
+
+  /// Ein Schloss mit Rädchen aufdrehen.
+  zahlenschloss,
+
+  /// Eine Geheimschrift mit zwei Pappscheiben lesen.
+  scheibe;
 
   static HandgriffArt? von(Object? wort) {
     for (final a in values) {

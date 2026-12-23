@@ -1879,8 +1879,12 @@
   "@online_bereit_stand": {
     "description": "Lobby: wie viele Gäste „Bereit“ getippt haben.",
     "placeholders": {
-      "bereit": {"type": "int"},
-      "alle": {"type": "int"}
+      "bereit": {
+        "type": "int"
+      },
+      "alle": {
+        "type": "int"
+      }
     }
   },
   "online_nicht_bereit": "Nicht bereit",
@@ -5637,7 +5641,13 @@
   "start_spielen": "Spielen",
   "start_ansehen": "Akte ansehen",
   "start_akte_nummer": "Akte {n}",
-  "@start_akte_nummer": { "placeholders": { "n": { "type": "String" } } },
+  "@start_akte_nummer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "start_eigener_abend": "Eigenen Abend planen",
   "handgriff_hand": "Hand",
   "@handgriff_hand": {
@@ -5803,24 +5813,36 @@
   "@handgriff_tat_woanders": {
     "description": "Einwand beim Abspielen, die Figur steht falsch",
     "placeholders": {
-      "zeit": {"type": "String"},
-      "name": {"type": "String"}
+      "zeit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tat_fehlt": "{zeit}: {name} fehlt noch.",
   "@handgriff_tat_fehlt": {
     "description": "Einwand beim Abspielen, die Figur ist nicht aufgestellt",
     "placeholders": {
-      "zeit": {"type": "String"},
-      "name": {"type": "String"}
+      "zeit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tat_nichthier": "{zeit}: {name} war gar nicht hier.",
   "@handgriff_tat_nichthier": {
     "description": "Einwand beim Abspielen, die Figur gehört nicht in den Raum",
     "placeholders": {
-      "zeit": {"type": "String"},
-      "name": {"type": "String"}
+      "zeit": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tat_stimmt": "So war es",
@@ -5831,22 +5853,30 @@
   "@handgriff_tipp_figur": {
     "description": "Tipp beim Tathergang: eine Figur wird richtig hingestellt",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_tipp_weg": "{name} war um diese Zeit nicht hier.",
   "@handgriff_tipp_weg": {
     "description": "Tipp beim Tathergang: eine Figur wird weggenommen",
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "handgriff_stand": "{n} von {m}",
   "@handgriff_stand": {
     "description": "Handgriff: so viele Spuren sind gefunden",
     "placeholders": {
-      "n": {"type": "int"},
-      "m": {"type": "int"}
+      "n": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
     }
   },
   "zettel_titel": "Unter dem Tisch",
@@ -6587,6 +6617,110 @@
   "tagesfall_markieren": "Tippe auf einen Satz, um ihn anzustreichen.",
   "@tagesfall_markieren": {
     "description": "Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen."
+  },
+  "handgriff_reihe_hilfe": "Zieh die Zettel in die richtige Reihenfolge.",
+  "@handgriff_reihe_hilfe": {
+    "description": "Reihe legen: Auftrag"
+  },
+  "handgriff_faeden_hilfe": "Verbinde mit Fäden, was zusammengehört.",
+  "@handgriff_faeden_hilfe": {
+    "description": "Fäden spannen: Auftrag"
+  },
+  "handgriff_stempel_hilfe": "{anzahl, plural, =1{Stemple die eine Antwort, die passt.} =2{Stemple die zwei Antworten, die passen.} other{Stemple die {anzahl} Antworten, die passen.}}",
+  "@handgriff_stempel_hilfe": {
+    "description": "Stempeln: Auftrag",
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_stempel_voll": "Nimm erst einen Abdruck weg. Tippe ihn dazu an.",
+  "@handgriff_stempel_voll": {
+    "description": "Stempeln: Es sind schon alle Abdrücke vergeben"
+  },
+  "handgriff_stempel_an": "{text}, gestempelt",
+  "@handgriff_stempel_an": {
+    "description": "Stempeln: Vorlesetext für einen Zettel mit Abdruck",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_faden_an": "{karte}, verbunden mit: {andere}",
+  "@handgriff_faden_an": {
+    "description": "Fäden spannen: Vorlesetext für eine verbundene Karte",
+    "placeholders": {
+      "karte": {
+        "type": "String"
+      },
+      "andere": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_wand_pruefen": "Prüfen",
+  "@handgriff_wand_pruefen": {
+    "description": "Pinnwand: Knopf, wenn alles hängt"
+  },
+  "handgriff_wand_nicht": "Da passt noch etwas nicht.",
+  "@handgriff_wand_nicht": {
+    "description": "Pinnwand: Die Lösung stimmt noch nicht"
+  },
+  "handgriff_tipp_reihe": "Alles mit goldener Nadel stimmt.",
+  "@handgriff_tipp_reihe": {
+    "description": "Reihe legen: Tipp"
+  },
+  "handgriff_tipp_faden": "Der Faden mit den goldenen Nadeln stimmt.",
+  "@handgriff_tipp_faden": {
+    "description": "Fäden spannen: Tipp"
+  },
+  "handgriff_tipp_faellt": "Ein falscher Zettel ist abgefallen.",
+  "@handgriff_tipp_faellt": {
+    "description": "Stempeln: Tipp"
+  },
+  "handgriff_raedchen_hilfe": "Dreh die Rädchen und drück dann auf den Bügel.",
+  "@handgriff_raedchen_hilfe": {
+    "description": "Zahlenschloss: Auftrag"
+  },
+  "handgriff_raedchen": "Rädchen {n}",
+  "@handgriff_raedchen": {
+    "description": "Zahlenschloss: Vorlesetext für ein Rädchen",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "handgriff_oeffnen": "Öffnen",
+  "@handgriff_oeffnen": {
+    "description": "Zahlenschloss: Knopf"
+  },
+  "handgriff_tipp_raedchen": "Das Rädchen mit dem goldenen Rand stimmt.",
+  "@handgriff_tipp_raedchen": {
+    "description": "Zahlenschloss: Tipp"
+  },
+  "handgriff_scheibe_hilfe": "Dreh die innere Scheibe, bis man den Text lesen kann.",
+  "@handgriff_scheibe_hilfe": {
+    "description": "Geheimscheibe: Auftrag"
+  },
+  "handgriff_scheibe": "Geheimscheibe",
+  "@handgriff_scheibe": {
+    "description": "Geheimscheibe: Vorlesetext, der Wert ist der entzifferte Text"
+  },
+  "handgriff_tipp_scheibe": "Das erste Wort beginnt mit {buchstabe}.",
+  "@handgriff_tipp_scheibe": {
+    "description": "Geheimscheibe: erster Tipp",
+    "placeholders": {
+      "buchstabe": {
+        "type": "String"
+      }
+    }
+  },
+  "handgriff_tipp_scheibe_da": "So lässt es sich lesen.",
+  "@handgriff_tipp_scheibe_da": {
+    "description": "Geheimscheibe: zweiter Tipp, die Scheibe steht richtig"
   },
   "handgriff_funk_hilfe": "Dreh am Knopf. Schließt sich das grüne Auge, ist da jemand.",
   "@handgriff_funk_hilfe": {

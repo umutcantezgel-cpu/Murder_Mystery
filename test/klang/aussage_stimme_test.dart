@@ -52,12 +52,18 @@ void main() {
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
     spieleBis(s, PartyPhase.gespraeche);
-    final [eins, zwei, drei, ...] = s.soloGespraeche;
+    final [eins, zwei, drei, ...] = s.soloPflicht;
     Aufnahmen.instanz.verzeichnis = {
       'ravensmoor': {for (final g in [eins, zwei]) g.id: Aufnahmen.pruefsumme(g.text)},
     };
     s.stimmeAn = true;
     await t.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: SoloGespraecheBildschirm(sitzung: s))));
+    await t.pump();
+    // Erst der Erzähler, dann die Leute.
+    expect(ablauf, isEmpty);
+    await t.ensureVisible(find.byKey(const ValueKey('solo-beginnen')));
+    await t.tap(find.byKey(const ValueKey('solo-beginnen')));
+    await t.pump();
     await t.pump();
     expect(ablauf, ['ravensmoor/${eins.id}']);
 
@@ -86,10 +92,7 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('Am breiten Bildschirm sprechen die Protokolle in Leserichtung nacheinander', (t) async {
-    t.view.physicalSize = const Size(1280, 800);
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.reset);
+  testWidgets('Ein fortgesetzter Abend beginnt mit der ersten ungehörten Aussage, ohne Erzähler', (t) async {
     final ablauf = <String>[];
     Stimme.testStimme = () => _Stimme(ablauf);
     addTearDown(() => Stimme.testStimme = null);
@@ -98,7 +101,7 @@ void main() {
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
     spieleBis(s, PartyPhase.gespraeche);
-    final liste = s.soloGespraeche.toList();
+    final liste = s.soloPflicht;
     Aufnahmen.instanz.verzeichnis = {
       'ravensmoor': {for (final g in liste) g.id: Aufnahmen.pruefsumme(g.text)},
     };
@@ -108,7 +111,7 @@ void main() {
     await t.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: SoloGespraecheBildschirm(sitzung: s))));
     await t.pump();
     await t.pump(const Duration(milliseconds: 200));
-    expect(ablauf, [for (final g in liste.skip(2).take(4)) 'ravensmoor/${g.id}']);
+    expect(ablauf, ['ravensmoor/${liste[2].id}']);
     await t.pumpWidget(const SizedBox());
     s.dispose();
   });
