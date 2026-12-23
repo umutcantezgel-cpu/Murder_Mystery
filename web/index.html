@@ -90,14 +90,14 @@
       var laden = document.getElementById('laden'), text = document.getElementById('laden-text'), balken = laden.querySelector('i');
       var raum = /[?&]raum=([A-Za-z0-9]{3})-?([A-Za-z0-9]{3})(?![A-Za-z0-9])/.exec(location.href);
       if (raum) text.textContent = 'Raum ' + (raum[1] + '-' + raum[2]).toUpperCase() + ': Dein Platz am Tisch wird vorbereitet.';
-      // Die drei großen Dateien bestimmen, wie weit der Balken läuft.
+      // Die zwei großen Dateien bestimmen, wie weit der Balken läuft.
       var stand = 0.3;
       function zeigen() { balken.style.transform = 'scaleX(' + Math.min(stand, 0.96) + ')'; }
       requestAnimationFrame(function () { requestAnimationFrame(zeigen); });
       if (window.PerformanceObserver) {
         new PerformanceObserver(function (liste) {
           liste.getEntries().forEach(function (e) {
-            if (/main\.dart\.(js|wasm)|canvaskit\.wasm|skwasm(_heavy)?\.wasm|soloud_plugin(_mt)?\.wasm/.test(e.name)) stand += 0.24;
+            if (/main\.dart\.(js|wasm)|canvaskit\.wasm|skwasm(_heavy)?\.wasm/.test(e.name)) stand += 0.34;
           });
           zeigen();
         }).observe({ type: 'resource', buffered: true });
@@ -160,8 +160,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <!-- Ton (flutter_soloud): lädt das WASM-Modul vor dem Start der App. -->
-  <script src="assets/packages/flutter_soloud/web/init_soloud.js" defer></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
