@@ -24,7 +24,7 @@ Noch neun Sekunden. Es ist genug Zeit. Es war, wenn man es genau nimmt, immer ge
 = Nine seconds left. It is time enough. Strictly speaking, it was always time enough.
 
 // ------------------------------------------------------------- Personen
-@personen marcy=hinter_dem_mikrofon hedda=am_regiepult milo=an_den_leitungen can=an_der_tonbandmaschine marlies=an_den_baendern schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=an_der_hebelbank walter=studiotuer rosi=in_reihe_eins petersen=in_reihe_zwei_foyer brenner=am_kuchen_foyer kubin=an_der_foyeruhr nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio sommerfeld=3.5/9.5 wachsmuth=am_empfang_foyer wenk=ganz_hinten
+@personen marcy=hinter_dem_mikrofon hedda=am_regiepult milo=an_den_leitungen can=an_der_tonbandmaschine marlies=an_den_baendern schneider=hinter_stuhl_zwei fatma=hinter_stuhl_drei burgwart=hinter_stuhl_vier merle=hinter_stuhl_fuenf frank=hinter_stuhl_sechs swantje=hinter_stuhl_sieben enzo=an_der_hebelbank walter=studiotuer rosi=in_reihe_eins petersen=in_reihe_zwei_foyer brenner=am_kuchen_foyer kubin=an_der_foyeruhr nothnagel=im_gang yilmaz=hinten_links habicht=am_klavier_studio sommerfeld=3.5/8.5 wachsmuth=am_empfang_foyer wenk=ganz_hinten
 @neu nachtradio coat=#2a2540 hair=#6b4a3a hat=none build=slim outfit=dress gender=w
 # Marcys Stimme vom Band
 = Marcy’s voice on tape
