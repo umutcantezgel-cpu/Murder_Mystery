@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:mordakte/stil/stil.dart';
 
+/// Sprache des Trailers, dieselbe Angabe wie im Spiel: `--dart-define=SPRACHE=en`.
+const sprache = String.fromEnvironment('SPRACHE', defaultValue: 'de');
+
 /// Eine Zeile des Trailers, die über dem Spiel steht: (von, bis) in Sekunden der Szene.
 class Zeile {
-  const Zeile(this.text, {this.von = 0.4, this.bis = 99, this.rechts = false});
+  const Zeile(this.de, this.en, {this.von = 0.4, this.bis = 99, this.rechts = false});
 
-  final String text;
+  final String de;
+
+  /// So, wie der englische Sprecher sie sagt.
+  final String en;
+  String get text => sprache == 'en' ? en : de;
+
   final double von;
   final double bis;
 
@@ -178,7 +186,7 @@ class Schlussbild extends StatelessWidget {
                     alignment: const Alignment(0, 0.8),
                     child: Opacity(
                       opacity: unter,
-                      child: const Text('Der Krimi-Abend für 1 bis 20 Leute', style: TextStyle(fontFamily: 'Playfair', fontSize: 52, fontWeight: FontWeight.w600, color: Color(0xFFF6EEDC), decoration: TextDecoration.none)),
+                      child: const Text(sprache == 'en' ? 'The crime evening for 1 to 20 people' : 'Der Krimi-Abend für 1 bis 20 Leute', style: TextStyle(fontFamily: 'Playfair', fontSize: 52, fontWeight: FontWeight.w600, color: Color(0xFFF6EEDC), decoration: TextDecoration.none)),
                     ),
                   ),
                 ],

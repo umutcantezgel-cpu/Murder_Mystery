@@ -1,13 +1,15 @@
 // Screenshots für die Steam-Seite: 1920 × 1080, nur echtes Spiel, keine Auflösung (Täter!).
 // Vorher: flutter build web --release --no-web-resources-cdn
 // Aufruf: node tool/steam/screenshots.mjs [name …]   Ergebnis: steam/bilder/screenshots/
+// Englisch: beim Bauen `--dart-define=SPRACHE=en` dazu, hier SPRACHE=en davor. Ergebnis in steam/bilder/screenshots/en/
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { starteBrowser } from '../e2e/browser.mjs';
 import { starteServer } from '../e2e/server.mjs';
 
 const repo = path.resolve(import.meta.dirname, '../..');
-const ziel = path.join(repo, 'steam/bilder/screenshots');
+const sprache = process.env.SPRACHE ?? 'de';
+const ziel = path.join(repo, 'steam/bilder/screenshots', sprache === 'de' ? '' : sprache);
 const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${extra}#/party`;
 // Intro, Probewurf und Auftrag wegdrücken, bis die Karte frei liegt.
 const karte = ['Enter', 'Enter', 2500, 'Enter', 'Enter', 2500, 'Enter', 'Enter', 3000];
@@ -38,8 +40,8 @@ const fehler = [];
 async function reihe() {
   for (let a; (a = offen.shift()); ) {
     const [name, route, warte, schritte] = a;
-    const context = await browser.newContext({ locale: 'de-DE', viewport: { width: 1920, height: 1080 } });
-    await context.addInitScript(() => localStorage.setItem('flutter.mordakte.name', JSON.stringify('Ermittlerin')));
+    const context = await browser.newContext({ locale: sprache === 'de' ? 'de-DE' : sprache, viewport: { width: 1920, height: 1080 } });
+    await context.addInitScript((n) => localStorage.setItem('flutter.mordakte.name', JSON.stringify(n)), sprache === 'en' ? 'Detective' : 'Ermittlerin');
     const seite = await context.newPage();
     seite.on('pageerror', (e) => fehler.push(`${name}: ${e.message}`));
     await seite.goto(base + route, { waitUntil: 'load' });
