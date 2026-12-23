@@ -236,6 +236,13 @@ Widget rahmen(Widget kind) => MaterialApp(
       home: Scaffold(body: kind),
     );
 
+/// Die Symbole aus dem Flutter-Paket; ohne sie stehen in Bildern leere Kästchen.
+Future<void> echteSymbole() async {
+  final datei = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (!datei.existsSync()) return;
+  await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(datei.readAsBytesSync())))).load();
+}
+
 /// Lädt die echten Schriften der App (statt der Testschrift Ahem), damit Breiten
 /// und Bilder wie auf dem Gerät ausfallen. Einmal je Testdatei in `setUpAll`.
 Future<void> echteSchriften() => ladeSchriften();

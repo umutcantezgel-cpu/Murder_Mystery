@@ -8,7 +8,7 @@ import 'stift.dart';
 /// [groesse] ist die Fläche in Einheiten der Szene.
 const untergruende = [
   'schreibtisch', 'dielen', 'parkett', 'teppich', 'laeufer', 'erde', 'gras', 'stein', 'pflaster', 'fliesen', 'sand', 'schnee', //
-  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork',
+  'asphalt', 'samt', 'leinen', 'metall', 'papier', 'kork', 'wasser',
 ];
 
 /// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, eine Grube.
@@ -64,6 +64,8 @@ class Untergrund {
         _papier(farbe ?? const Color(0xFFE9DEC2));
       case 'kork':
         _koernig(farbe ?? const Color(0xFF9C6B3E), 5200, 0.34);
+      case 'wasser':
+        _wasser(farbe ?? const Color(0xFF3FA3BE));
       default:
         _schreibtisch(farbe ?? const Color(0xFF5A351D));
     }
@@ -350,6 +352,34 @@ class Untergrund {
         c.restore();
       }
     }
+  }
+
+  /// Becken von oben: helle Fliesen am Grund, darüber tanzendes Licht.
+  void _wasser(Color f) {
+    c.drawRect(alles, Paint()..color = ton(f, -0.25));
+    const k = 13.0;
+    for (var y = 0.0; y < h; y += k) {
+      for (var x = 0.0; x < b; x += k) {
+        c.drawRect(Rect.fromLTWH(x + 0.35, y + 0.35, k - 0.7, k - 0.7), Paint()..color = ton(f, z.zwischen(-0.06, 0.1)));
+      }
+    }
+    // Lichtnetz: verschobene Gitterpunkte, weich verbunden.
+    const n = 11.0;
+    final zeilen = (h / n).ceil() + 2, spalten = (b / n).ceil() + 2;
+    final o = [for (var j = 0; j < zeilen; j++) [for (var i = 0; i < spalten; i++) Offset((i - 0.5) * n + z.zwischen(-4, 4), (j - 0.5) * n + z.zwischen(-4, 4))]];
+    void bogen(Offset a, Offset e) {
+      final m = (a + e) / 2 + Offset(z.zwischen(-1.8, 1.8), z.zwischen(-1.8, 1.8)), p = Path()..moveTo(a.dx, a.dy)..quadraticBezierTo(m.dx, m.dy, e.dx, e.dy);
+      c.drawPath(p, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.7..color = const Color(0x30E8FFFF)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8));
+      s.linie(p, const Color(0x66F2FFFF), z.zwischen(0.2, 0.5));
+    }
+
+    for (var j = 0; j < zeilen; j++) {
+      for (var i = 0; i < spalten; i++) {
+        if (i + 1 < spalten) bogen(o[j][i], o[j][i + 1]);
+        if (j + 1 < zeilen && (i + j).isEven) bogen(o[j][i], o[j + 1][i]);
+      }
+    }
+    c.drawRect(alles, _verlauf(f.withValues(alpha: 0.24)));
   }
 
   void _sand(Color f) {

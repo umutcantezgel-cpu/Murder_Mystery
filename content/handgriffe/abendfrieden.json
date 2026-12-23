@@ -1,0 +1,302 @@
+{
+  "stellen": {
+    "e2_1_schrank": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Rüdigers Kleiderschrank",
+        "auftrag": "Für eine Laube ist das viel. Räum die Socken weg.",
+        "grund": "dielen",
+        "rahmen": "schublade",
+        "funde": [
+          {"id": "baum", "was": "drahtbaum", "x": 32, "y": 38, "gross": 1.4, "dreh": -14, "name": "Ein Weihnachtsbaum aus Draht", "text": "Er lag unter einem Wintermantel."},
+          {"id": "rechnung", "was": "zettel", "x": 68, "y": 66, "fakt": "f_z_ruediger", "gross": 1.2, "dreh": 6, "name": "Eine Rechnung", "text": "Über vier Fuhren Erde. Halm hat etwas daruntergeschrieben."},
+          {"id": "foto", "was": "foto", "x": 68, "y": 66, "ohne": "f_z_ruediger", "gross": 0.8, "dreh": 6, "name": "Ein Foto", "text": "Ein sehr großer Karpfen."}
+        ],
+        "dinge": [
+          {"was": "pelz", "lose": true, "ueber": "baum", "gross": 1.25, "farbe": "4B5548"},
+          {"was": "socken", "lose": true, "x": 65, "y": 63, "gross": 1.15},
+          {"was": "socken", "lose": true, "x": 73, "y": 70, "gross": 1.1, "farbe": "8A4A3A", "dreh": 30},
+          {"was": "socken", "lose": true, "x": 30, "y": 80, "farbe": "6E7A4A", "dreh": -20},
+          {"was": "socken", "lose": true, "x": 80, "y": 26, "farbe": "B08A3A", "dreh": 70},
+          {"was": "socken", "lose": true, "x": 54, "y": 18, "farbe": "7A5A80", "dreh": 10}
+        ]
+      }
+    ],
+    "e2_1_regal": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Hannes’ Einmachgläser",
+        "auftrag": "Kürbis, Birne, Bohne. Schieb die Gläser beiseite.",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "funde": [
+          {"id": "preis", "was": "anhaenger", "x": 32, "y": 40, "gross": 1.2, "dreh": -12, "name": "Ein loses Etikett", "text": "Auf der Rückseite steht ein Preis."},
+          {"id": "brief", "was": "halbblatt", "x": 68, "y": 62, "fakt": "f_z_hannes", "gross": 1, "dreh": 7, "name": "Die Abschrift eines Briefes", "text": "An das Ordnungsamt. Der Rest ist nass geworden."},
+          {"id": "einkauf", "was": "zettel", "x": 68, "y": 62, "ohne": "f_z_hannes", "gross": 1.1, "dreh": 7, "name": "Eine Einkaufsliste", "text": "Alles darauf wurde vergessen."}
+        ],
+        "dinge": [
+          {"was": "einmachglas", "lose": true, "x": 32, "y": 38, "gross": 1.5},
+          {"was": "einmachglas", "lose": true, "x": 66, "y": 60, "gross": 1.5, "farbe": "9AA04A"},
+          {"was": "einmachglas", "lose": true, "x": 76, "y": 66, "gross": 1.4, "farbe": "B8872E"},
+          {"was": "einmachglas", "x": 50, "y": 18, "gross": 1.3, "farbe": "7A2F4A"},
+          {"was": "einmachglas", "x": 84, "y": 22, "gross": 1.3, "farbe": "C79A3F"},
+          {"was": "einmachglas", "x": 22, "y": 84, "gross": 1.3, "farbe": "5F7A3A"}
+        ]
+      }
+    ],
+    "e2_2_rosen": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die hinterste Rosenreihe",
+        "auftrag": "Heb die Töpfe an. Einer ist auffällig sauber.",
+        "grund": "erde",
+        "funde": [
+          {"id": "preis", "was": "preisschild", "x": 34, "y": 36, "gross": 1.1, "dreh": 10, "name": "Ein Preisschild", "text": "Vom Gartencenter: „Drei zum Preis von zwei“."},
+          {"id": "zettel", "was": "zettel", "x": 68, "y": 66, "fakt": "f_z_gisela", "gross": 1, "dreh": -9, "name": "Ein Zettel von Halm", "text": "„Montag kommt die Säge.“"},
+          {"id": "kompott", "was": "zettel", "x": 68, "y": 66, "ohne": "f_z_gisela", "gross": 1, "dreh": -9, "name": "Ein Rezept", "text": "Für Birnenkompott."}
+        ],
+        "dinge": [
+          {"was": "blumentopf", "lose": true, "x": 34, "y": 35, "gross": 1.4},
+          {"was": "blumentopf", "lose": true, "x": 66, "y": 64, "gross": 1.4},
+          {"was": "rose", "x": 74, "y": 26, "gross": 1.5},
+          {"was": "rose", "x": 20, "y": 70, "gross": 1.4, "farbe": "E9D9C4"},
+          {"was": "rose", "x": 46, "y": 84, "gross": 1.3, "farbe": "E0A040"},
+          {"was": "laub", "x": 86, "y": 84}
+        ]
+      }
+    ],
+    "e2_2_tor": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Vereinstor",
+        "auftrag": "Leuchte zwischen die beiden Torflügel.",
+        "grund": "dielen",
+        "licht": "dunkel",
+        "grundfarbe": "4A5A44",
+        "funde": [
+          {"id": "netz", "was": "spinnwebe", "x": 50, "y": 46, "sicht": "lampe", "gross": 1.9, "name": "Ein großes Spinnennetz", "text": "Kein einziger Riss. Hier ging niemand durch."}
+        ],
+        "dinge": [
+          {"was": "schraube", "x": 16, "y": 20},
+          {"was": "schraube", "x": 84, "y": 20, "dreh": 50},
+          {"was": "blatt", "x": 24, "y": 80},
+          {"was": "ahornblatt", "x": 80, "y": 78, "dreh": 30}
+        ]
+      }
+    ],
+    "e2_3_spaten": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Zwischen den Harken",
+        "auftrag": "Ein Spaten hier ist nicht wie die anderen.",
+        "grund": "dielen",
+        "funde": [
+          {"id": "spaten", "was": "spaten", "x": 50, "y": 50, "gross": 1.7, "dreh": -14, "farbe": "D9A93C", "name": "Der Goldene Spaten", "text": "Sauber abgewischt."}
+        ],
+        "dinge": [
+          {"was": "sack", "lose": true, "x": 36, "y": 52, "gross": 1.35, "dreh": -8},
+          {"was": "sack", "lose": true, "x": 66, "y": 47, "gross": 1.35, "dreh": 6},
+          {"was": "spaten", "x": 46, "y": 20, "gross": 1.4, "dreh": 6},
+          {"was": "spaten", "x": 52, "y": 82, "gross": 1.4, "dreh": -4, "farbe": "7C6A5A"},
+          {"was": "garnrolle", "x": 16, "y": 54},
+          {"was": "erdklumpen", "x": 86, "y": 66}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Pokalschrank",
+        "auftrag": "Er ist nie abgeschlossen. Leuchte über den Staub.",
+        "grund": "samt",
+        "licht": "dunkel",
+        "grundfarbe": "2F4A3A",
+        "funde": [
+          {"id": "luecke", "was": "staubrand", "x": 54, "y": 60, "sicht": "lampe", "gross": 1.7, "dreh": -6, "name": "Eine Lücke im Staub", "text": "Hier lag der Spaten."}
+        ],
+        "dinge": [
+          {"was": "pokal", "x": 22, "y": 26, "gross": 1.3},
+          {"was": "pokal", "x": 52, "y": 20, "gross": 1.1, "farbe": "C4C8CC"},
+          {"was": "pokal", "x": 82, "y": 28, "gross": 1.2}
+        ]
+      }
+    ],
+    "e2_3_plane": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Unter der blauen Plane",
+        "auftrag": "Zieh sie weg. Darunter plätschert es.",
+        "grund": "wasser",
+        "funde": [
+          {"id": "licht", "was": "gluehbirne", "x": 58, "y": 60, "gross": 1.4, "dreh": 30, "name": "Eine Lampe unter Wasser", "text": "Das Becken hat sogar Beleuchtung."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "x": 58, "y": 58, "gross": 2.4, "farbe": "2F6FB0"},
+          {"was": "tuch", "lose": true, "x": 30, "y": 34, "gross": 2.2, "farbe": "2F6FB0"},
+          {"was": "tuch", "lose": true, "x": 74, "y": 26, "gross": 1.9, "farbe": "3A78B8"},
+          {"was": "blatt", "x": 22, "y": 74},
+          {"was": "bluete", "x": 84, "y": 84}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Juttas Liegestuhl",
+        "auftrag": "Da steckt etwas zwischen Stoff und Holz.",
+        "grund": "leinen",
+        "rahmen": "kiste",
+        "grundfarbe": "D9B44A",
+        "funde": [
+          {"id": "wahl", "was": "zettel", "x": 56, "y": 60, "fakt": "f_z_jutta", "gross": 1.3, "dreh": -8, "name": "Der Wahlzettel für morgen", "text": "Am Rand steht: „Jutta: nein.“"},
+          {"id": "heft", "was": "buch", "x": 56, "y": 60, "ohne": "f_z_jutta", "gross": 0.9, "dreh": -8, "farbe": "3A86A8", "name": "Ein Heft", "text": "Über Kreuzfahrten."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "x": 56, "y": 58, "gross": 1.5, "farbe": "E9E4DA"},
+          {"was": "brille", "x": 26, "y": 26, "dreh": 12},
+          {"was": "flaeschchen", "x": 82, "y": 24, "farbe": "E0A040"}
+        ]
+      }
+    ],
+    "e3_1_rosen": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Rosenkübel",
+        "auftrag": "Die Erde ist frisch. Pinsel sie weg.",
+        "grund": "erde",
+        "rahmen": "grube",
+        "belag": "erde",
+        "funde": [
+          {"id": "kasimir", "was": "gartenzwerg", "x": 50, "y": 52, "fakt": "f_fundort_gisela", "sicht": "pinsel", "gross": 1.4, "dreh": 8, "name": "Der Gartenzwerg Kasimir", "text": "Bis zur Mütze in der Erde. Er lächelt trotzdem."},
+          {"id": "wurzel", "was": "wurzel", "x": 50, "y": 52, "ohne": "f_fundort_gisela", "sicht": "pinsel", "gross": 1.7, "name": "Eine sehr dicke Wurzel", "text": "Sonst nur Erde."}
+        ],
+        "dinge": [
+          {"was": "rose", "x": 20, "y": 20, "gross": 1.3},
+          {"was": "rose", "x": 82, "y": 24, "gross": 1.2, "farbe": "E9D9C4"},
+          {"was": "bluete", "x": 24, "y": 82},
+          {"was": "kiesel", "x": 80, "y": 80}
+        ]
+      }
+    ],
+    "e3_1_schuppen": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Die alten Belege",
+        "auftrag": "Zehn Jahre Papier. Grab dich hindurch.",
+        "grund": "dielen",
+        "rahmen": "kiste",
+        "funde": [
+          {"id": "kasimir", "was": "gartenzwerg", "x": 52, "y": 54, "fakt": "f_fundort_jutta", "gross": 1.15, "dreh": 80, "name": "Der Gartenzwerg Kasimir", "text": "In eine Steuererklärung gewickelt."},
+          {"id": "belege", "was": "buendel", "x": 52, "y": 54, "ohne": "f_fundort_jutta", "gross": 1, "name": "Noch ältere Belege", "text": "Sauber gebündelt."}
+        ],
+        "dinge": [
+          {"was": "papiere", "lose": true, "x": 48, "y": 50, "gross": 1.25, "dreh": -6},
+          {"was": "papiere", "lose": true, "x": 58, "y": 60, "gross": 1.2, "dreh": 11},
+          {"was": "papiere", "lose": true, "x": 30, "y": 30, "gross": 1, "dreh": 20},
+          {"was": "papiere", "lose": true, "x": 74, "y": 28, "gross": 1, "dreh": -16},
+          {"was": "papiere", "lose": true, "x": 30, "y": 80, "gross": 0.95, "dreh": -9}
+        ]
+      },
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Das Zwergenregal",
+        "auftrag": "Jeder hat ein Schild. Oder doch nicht?",
+        "grund": "dielen",
+        "funde": [
+          {"id": "kasimir", "was": "gartenzwerg", "x": 31, "y": 48, "fakt": "f_fundort_ruediger", "gross": 0.72, "name": "Ein Zwerg ohne Schild", "text": "Die Mütze ist frisch gestrichen. Es ist Kasimir."},
+          {"id": "schild", "was": "anhaenger", "x": 50, "y": 87, "ohne": "f_fundort_ruediger", "sicht": "lupe", "gross": 0.52, "name": "Ein Schild", "text": "„Angelt ohne Erlaubnis“."}
+        ],
+        "dinge": [
+          {"was": "gartenzwerg", "x": 12, "y": 19, "farbe": "A8483A", "gross": 0.72},
+          {"was": "anhaenger", "x": 12, "y": 29, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 31, "y": 19, "farbe": "3F6FA0", "gross": 0.72},
+          {"was": "anhaenger", "x": 31, "y": 29, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 69, "y": 19, "farbe": "C79A3F", "gross": 0.72},
+          {"was": "anhaenger", "x": 69, "y": 29, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 88, "y": 19, "farbe": "5F8A4A", "gross": 0.72},
+          {"was": "anhaenger", "x": 88, "y": 29, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 12, "y": 48, "farbe": "7A5A90", "gross": 0.72},
+          {"was": "anhaenger", "x": 12, "y": 58, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 50, "y": 48, "farbe": "A8483A", "gross": 0.72},
+          {"was": "anhaenger", "x": 50, "y": 58, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 69, "y": 48, "farbe": "3F8A86", "gross": 0.72},
+          {"was": "anhaenger", "x": 69, "y": 58, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 88, "y": 48, "farbe": "C79A3F", "gross": 0.72},
+          {"was": "anhaenger", "x": 88, "y": 58, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 12, "y": 77, "farbe": "5F8A4A", "gross": 0.72},
+          {"was": "anhaenger", "x": 12, "y": 87, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 31, "y": 77, "farbe": "C77A3F", "gross": 0.72},
+          {"was": "anhaenger", "x": 31, "y": 87, "gross": 0.52},
+          {"was": "gartenzwerg", "x": 50, "y": 77, "farbe": "3F6FA0", "gross": 0.72},
+          {"was": "anhaenger", "x": 50, "y": 87, "fakt": "f_fundort_ruediger", "gross": 0.52},
+          {"was": "gartenzwerg", "x": 88, "y": 77, "farbe": "7A5A90", "gross": 0.72},
+          {"was": "anhaenger", "x": 88, "y": 87, "gross": 0.52}
+        ]
+      }
+    ],
+    "e3_1_ofen": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Lehmofen",
+        "auftrag": "Kalt und dunkel. Leuchte hinter die Klappe.",
+        "grund": "stein",
+        "licht": "dunkel",
+        "rahmen": "grube",
+        "grundfarbe": "7A5A42",
+        "funde": [
+          {"id": "kasimir", "was": "gartenzwerg", "x": 52, "y": 54, "fakt": "f_fundort_hannes", "gross": 1.35, "dreh": -6, "name": "Der Gartenzwerg Kasimir", "text": "Auf seinem Bart ist etwas Mehl."},
+          {"id": "brote", "was": "brot", "x": 52, "y": 54, "ohne": "f_fundort_hannes", "gross": 1.3, "name": "Drei Brote", "text": "Hannes wollte sie vor dem Regen retten."}
+        ],
+        "dinge": [
+          {"was": "brot", "x": 34, "y": 36, "ohne": "f_fundort_hannes", "gross": 1.2, "dreh": 20},
+          {"was": "brot", "x": 72, "y": 38, "ohne": "f_fundort_hannes", "gross": 1.2, "dreh": -15},
+          {"was": "scheit", "lose": true, "x": 50, "y": 52, "gross": 1.7, "dreh": 12},
+          {"was": "scheit", "lose": true, "x": 54, "y": 64, "gross": 1.6, "dreh": -10},
+          {"was": "scheit", "x": 24, "y": 82, "gross": 1.2, "dreh": 30},
+          {"was": "kohle", "x": 82, "y": 80},
+          {"was": "kohle", "x": 86, "y": 70, "gross": 0.8}
+        ]
+      }
+    ],
+    "e3_2_tisch": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Der Pflanztisch",
+        "auftrag": "Oben, unten, dazwischen. Hier liegt einiges.",
+        "grund": "dielen",
+        "grundfarbe": "8A7A5C",
+        "funde": [
+          {"id": "glocke", "was": "glocke", "x": 28, "y": 72, "gross": 1.3, "dreh": -20, "name": "Halms Glocke", "text": "In ein Geschirrtuch gewickelt."},
+          {"id": "hut", "was": "fingerhut", "x": 74, "y": 72, "fakt": "f_k_jutta", "gross": 1.1, "dreh": 12, "name": "Ein roter Gummifingerhut", "text": "Zum Geldzählen. Er steckte in der Erde."},
+          {"id": "schild", "was": "pflanzschild", "x": 74, "y": 72, "ohne": "f_k_jutta", "gross": 1, "name": "Ein Schildchen", "text": "„Tomate Horst“."},
+          {"id": "gelb", "was": "fingerabdruck", "x": 36, "y": 28, "fakt": "f_k_hannes", "sicht": "lupe", "gross": 1.1, "farbe": "E8A81E", "name": "Gelbe Fingerabdrücke", "text": "Es ist Kurkuma."},
+          {"id": "erde", "was": "fleck", "x": 36, "y": 28, "ohne": "f_k_hannes", "sicht": "lupe", "gross": 0.6, "farbe": "4A3424", "name": "Ein wenig Erde", "text": "Am Griff der Gießkanne."},
+          {"id": "fliege", "was": "angelfliege", "x": 76, "y": 26, "fakt": "f_k_ruediger", "sicht": "lupe", "gross": 1, "name": "Eine bunte Angelfliege", "text": "Selbst gebunden."},
+          {"id": "tomaten", "was": "tomate", "x": 76, "y": 26, "ohne": "f_k_ruediger", "gross": 1.1, "name": "Nur Tomaten", "text": "Streng nach Größe geordnet."}
+        ],
+        "dinge": [
+          {"was": "tuch", "lose": true, "ueber": "glocke", "gross": 1.5, "farbe": "C9D2DC"},
+          {"was": "blumentopf", "x": 74, "y": 72, "gross": 1.5},
+          {"was": "giesskanne", "x": 28, "y": 26, "gross": 1.6},
+          {"was": "tomate", "x": 88, "y": 26, "gross": 0.8},
+          {"was": "tomate", "x": 66, "y": 18, "gross": 0.9},
+          {"was": "garnrolle", "x": 52, "y": 88}
+        ]
+      }
+    ],
+    "e3_2_handschuhe": [
+      {
+        "handgriff": "nahaufnahme",
+        "titel": "Giselas weiße Handschuhe",
+        "auftrag": "Sieh mit der Lupe zwischen die Finger.",
+        "grund": "gras",
+        "funde": [
+          {"id": "farbe", "was": "farbstrich", "x": 40, "y": 46, "fakt": "f_k_gisela", "sicht": "lupe", "gross": 0.5, "dreh": -24, "name": "Frische rote Farbe", "text": "Sie klebt in den Falten."},
+          {"id": "pollen", "was": "pulver", "x": 40, "y": 46, "ohne": "f_k_gisela", "sicht": "lupe", "gross": 0.6, "farbe": "E9C44A", "name": "Blütenstaub", "text": "Nur ein wenig, in den Falten."}
+        ],
+        "dinge": [
+          {"was": "handschuh", "x": 36, "y": 50, "gross": 1.9, "farbe": "F4F1EA"},
+          {"was": "handschuh", "x": 68, "y": 56, "gross": 1.9, "farbe": "F4F1EA", "dreh": 24},
+          {"was": "rose", "x": 82, "y": 20},
+          {"was": "schere", "x": 20, "y": 86, "dreh": 20}
+        ]
+      }
+    ]
+  }
+}

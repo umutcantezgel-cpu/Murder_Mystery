@@ -92,7 +92,9 @@ Future<void> _finde(WidgetTester t, double x, double y) async {
 }
 
 void main() {
-  final akten = (_lies('content/handgriffe/index.json')['akten']! as List).cast<String>();
+  // Szenen dürfen vor ihrer Akte da sein; geprüft wird, was man spielen kann.
+  final spielbar = {for (final a in _lies('content/party/akten.json')['akten']! as List) (a as Map)['id']};
+  final akten = (_lies('content/handgriffe/index.json')['akten']! as List).cast<String>().where(spielbar.contains);
 
   for (final akte in akten) {
     test('$akte: Szenen passen zu Suchen, Fakten und Zeichnungen', () {

@@ -74,7 +74,8 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
       aktionen: [
         if (darf) ...[
           // Gibt es hier etwas zum Anfassen, geht es auch ganz ohne Würfel.
-          if (handarbeit) MKnopf(key: const Key('selbst-suchen'), text: oberflaeche.selbst_knopf, icon: Icons.search_rounded, gross: true, onPressed: () => selbstSuchen(context, s)),
+          if (handarbeit)
+            MKnopf(key: const Key('selbst-suchen'), text: oberflaeche.selbst_knopf, icon: Icons.search_rounded, gross: true, onPressed: () => selbstSuchen(context, s)),
           MKnopf(text: s.ui('ui.zug.werfen'), gross: !handarbeit, art: handarbeit ? MKnopfArt.zweit : MKnopfArt.haupt, onPressed: wirf),
         ] else
           Text(oberflaeche.online_wuerfelt(s.wuerfelPate), key: const ValueKey('wuerfelt-gerade'), style: t.ueberschrift),
@@ -83,9 +84,16 @@ class _WuerfelTafelState extends State<WuerfelTafel> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ErstHinweis(Ersthinweis.wuerfel, solo: s.solo, rand: const EdgeInsets.only(bottom: MMass.s16)),
+          ErstHinweis(
+            Ersthinweis.wuerfel,
+            solo: s.solo,
+            rand: const EdgeInsets.only(bottom: MMass.s16),
+          ),
           // Allein und online geht das Gerät nicht herum.
-          if (!s.solo && !s.online) ...[Text(s.ui('ui.zug.pate', {'name': s.wuerfelPate}), style: t.text), const SizedBox(height: MMass.s12)],
+          if (!s.solo && !s.online) ...[
+            Text(s.ui('ui.zug.pate', {'name': s.wuerfelPate}), style: t.text),
+            const SizedBox(height: MMass.s12),
+          ],
           Chancenbalken(prozent: v.prozent),
           // „Dein Moment“ (Finale §3.4): Zeile „Tisch“ mit dem Tischwert und dem Bonus nach einem Umweg.
           if (s.tischVorschau case final tisch? when tisch.tisch != 0 || tisch.umweg != 0)
@@ -192,7 +200,9 @@ class Chancenbalken extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 3),
                     child: (prozent[stufe] ?? 0) == 0
                         ? null
-                        : DecoratedBox(decoration: ShapeDecoration(color: stufenFarben(context, stufe).$1, shape: const MSchraege(schraege: 9, links: true))),
+                        : DecoratedBox(
+                            decoration: ShapeDecoration(color: stufenFarben(context, stufe).$1, shape: const MSchraege(schraege: 9, links: true)),
+                          ),
                   ),
               ],
             ),
@@ -202,7 +212,10 @@ class Chancenbalken extends StatelessWidget {
         if (eng)
           for (final stufe in Stufe.values) eintrag(stufe)
         else
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final stufe in Stufe.values) Expanded(child: eintrag(stufe))]),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [for (final stufe in Stufe.values) Expanded(child: eintrag(stufe))],
+          ),
       ],
     );
   }
@@ -223,7 +236,7 @@ class Wuerfelbuehne extends StatefulWidget {
   final Wurf? wurf;
 
   /// Was in der Hand liegt, wenn jemand selbst gesucht statt gewürfelt hat ([Wurf.vonHand]).
-  final String? fund;
+  final ({String was, Color? farbe})? fund;
   final VoidCallback? onWurf;
   final bool klein;
 
@@ -246,22 +259,22 @@ class _WuerfelbuehneState extends State<Wuerfelbuehne> {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) {
-          final breit = MRahmen.doppelseite(context);
-          // Der untere Streifen liegt hinter dem Text.
-          final hoch = box.maxHeight - MFilmszene.ueberlappung * 0.8;
-          final kante = widget.klein ? (breit ? 74.0 : 44.0) : math.min(hoch * 0.42, box.maxWidth * (breit ? 0.13 : 0.27)).clamp(34.0, 172.0);
-          final wurf = widget.wurf;
-          final paar = wurf == null ? _hand(kante) : _fall(context, wurf, kante, hoch);
-          return Align(
-            alignment: widget.klein ? Alignment.topRight : Alignment.topCenter,
-            child: SizedBox(
-              height: widget.klein ? kante * MWuerfel.platz : math.max(hoch, kante * MWuerfel.platz),
-              child: FittedBox(fit: BoxFit.scaleDown, child: paar),
-            ),
-          );
-        },
+    builder: (context, box) {
+      final breit = MRahmen.doppelseite(context);
+      // Der untere Streifen liegt hinter dem Text.
+      final hoch = box.maxHeight - MFilmszene.ueberlappung * 0.8;
+      final kante = widget.klein ? (breit ? 74.0 : 44.0) : math.min(hoch * 0.42, box.maxWidth * (breit ? 0.13 : 0.27)).clamp(34.0, 172.0);
+      final wurf = widget.wurf;
+      final paar = wurf == null ? _hand(kante) : _fall(context, wurf, kante, hoch);
+      return Align(
+        alignment: widget.klein ? Alignment.topRight : Alignment.topCenter,
+        child: SizedBox(
+          height: widget.klein ? kante * MWuerfel.platz : math.max(hoch, kante * MWuerfel.platz),
+          child: FittedBox(fit: BoxFit.scaleDown, child: paar),
+        ),
       );
+    },
+  );
 
   Widget _hand(double kante) {
     final paar = Transform.translate(
@@ -327,26 +340,36 @@ class _WuerfelbuehneState extends State<Wuerfelbuehne> {
             if (_geklungen[wurf] == true) return;
             _geklungen[wurf] = true;
             switch (wurf.stufe) {
-              case Stufe.erfolg: Klang.instanz.spiele('erfolg', laut: 0.8);
-              case Stufe.teilerfolg: Klang.instanz.spiele('erfolg', laut: 0.45, tonhoehe: 0.84);
-              case Stufe.pech: Klang.instanz.spiele('pech', laut: 0.7);
+              case Stufe.erfolg:
+                Klang.instanz.spiele('erfolg', laut: 0.8);
+              case Stufe.teilerfolg:
+                Klang.instanz.spiele('erfolg', laut: 0.45, tonhoehe: 0.84);
+              case Stufe.pech:
+                Klang.instanz.spiele('pech', laut: 0.7);
             }
           },
           builder: (context, wert, _) {
             final t = ruhig || _geklungen[wurf] == true ? 1.0 : wert;
             final rest = math.pow(1 - t, 2).toDouble();
             Widget fliegt(int i, int augen, double drall) => Transform.translate(
-                  offset: Offset((i == 0 ? -1.5 : 1.1) * rest * kante * 1.7, rest * hoch * 0.5),
-                  child: MWuerfel(
-                    groesse: kante,
-                    hoehe: _sprung(t),
-                    lage: WuerfelLage.um(x: rest * (i == 0 ? 15 : 12), y: rest * (i == 0 ? -7 : 9), z: rest * 4) * WuerfelLage.liegt(augen, drall: drall),
-                  ),
-                );
+              offset: Offset((i == 0 ? -1.5 : 1.1) * rest * kante * 1.7, rest * hoch * 0.5),
+              child: MWuerfel(
+                groesse: kante,
+                hoehe: _sprung(t),
+                lage: WuerfelLage.um(x: rest * (i == 0 ? 15 : 12), y: rest * (i == 0 ? -7 : 9), z: rest * 4) * WuerfelLage.liegt(augen, drall: drall),
+              ),
+            );
             if (wurf.vonHand) {
               return Opacity(
                 opacity: t,
-                child: Transform.scale(scale: 0.86 + 0.14 * t, child: SizedBox(width: kante * 3, height: kante * 1.9, child: FundBild(widget.fund ?? '', 7))),
+                child: Transform.scale(
+                  scale: 0.86 + 0.14 * t,
+                  child: SizedBox(
+                    width: kante * 3,
+                    height: kante * 1.9,
+                    child: FundBild(widget.fund?.was ?? '', 7, farbe: widget.fund?.farbe),
+                  ),
+                ),
               );
             }
             return Row(mainAxisSize: MainAxisSize.min, children: [fliegt(0, wurf.a, 0.6), fliegt(1, wurf.b, 0.28)]);
@@ -371,7 +394,10 @@ class NachDemWurf extends StatelessWidget {
       tween: Tween(begin: 0, end: 1),
       duration: sofort ? Duration.zero : _flug + const Duration(milliseconds: 350),
       curve: const Interval(0.72, 1, curve: Curves.easeOutCubic),
-      builder: (context, t, kind) => Opacity(opacity: t, child: Transform.translate(offset: Offset(0, 18 * (1 - t)), child: kind)),
+      builder: (context, t, kind) => Opacity(
+        opacity: t,
+        child: Transform.translate(offset: Offset(0, 18 * (1 - t)), child: kind),
+      ),
       child: child,
     );
   }
@@ -412,7 +438,11 @@ class Wurfwort extends StatelessWidget {
             ),
           ],
         ),
-        if (wurf.garantie) Padding(padding: const EdgeInsets.only(top: MMass.s4), child: Text(s.ui('ui.zug.garantie'), style: t.leise)),
+        if (wurf.garantie)
+          Padding(
+            padding: const EdgeInsets.only(top: MMass.s4),
+            child: Text(s.ui('ui.zug.garantie'), style: t.leise),
+          ),
         if (folge) ...[
           const SizedBox(height: MMass.s8),
           Text(
@@ -437,13 +467,16 @@ class ProbewurfSzene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MFilmszene(
-        durchsichtig: true,
-        marke: sitzung.ui('ui.zug.auftakt'),
-        titel: sitzung.ui('ui.zug.wuerfel'),
-        figuren: Wuerfelbuehne(wurf: wurf, fund: sitzung.handfund),
-        text: NachDemWurf(wurf: wurf, child: Wurfwort(sitzung: sitzung, wurf: wurf, gross: true)),
-        aktionen: [MKnopf(text: sitzung.ui('ui.zug.auftakt_weiter'), onPressed: onWeiter)],
-      );
+    durchsichtig: true,
+    marke: sitzung.ui('ui.zug.auftakt'),
+    titel: sitzung.ui('ui.zug.wuerfel'),
+    figuren: Wuerfelbuehne(wurf: wurf, fund: sitzung.handfund),
+    text: NachDemWurf(
+      wurf: wurf,
+      child: Wurfwort(sitzung: sitzung, wurf: wurf, gross: true),
+    ),
+    aktionen: [MKnopf(text: sitzung.ui('ui.zug.auftakt_weiter'), onPressed: onWeiter)],
+  );
 }
 
 /// Tischruf nach Pech: die gefallenen Würfel, darunter die Frage an den Tisch mit
@@ -481,12 +514,11 @@ class TischrufTafel extends StatelessWidget {
             // „Dein Moment“ (Finale §3.4): Die Spur verwischt; der Tisch ruft nochmal oder einen Umweg.
             Text(s.ui(verwischt ? 'einfluss.verwischt' : 'ui.zug.pech_szene'), style: t.text),
             // Pech bringt eine Marke: Wer sie hat, soll es hier sehen, nicht erst beim nächsten Wurf.
-            if (s.marken > 0) ...[const SizedBox(height: MMass.s8), KartenStand(icon: Icons.toll_rounded, text: s.ui('ui.zug.marken', {'zahl': '${s.marken}'}))],
-            if (s.einfluss) ...[
+            if (s.marken > 0) ...[
               const SizedBox(height: MMass.s8),
-              Text(s.ui('einfluss.tischruf.nochmal'), style: t.leise),
-              Text(s.ui('einfluss.tischruf.umweg'), style: t.leise),
+              KartenStand(icon: Icons.toll_rounded, text: s.ui('ui.zug.marken', {'zahl': '${s.marken}'})),
             ],
+            if (s.einfluss) ...[const SizedBox(height: MMass.s8), Text(s.ui('einfluss.tischruf.nochmal'), style: t.leise), Text(s.ui('einfluss.tischruf.umweg'), style: t.leise)],
             if (s.hatKarten) ...[
               const SizedBox(height: MMass.s16),
               KartenHand(
@@ -521,7 +553,10 @@ class StufenSymbol extends StatelessWidget {
     return switch (stufe) {
       Stufe.erfolg => Icon(Icons.search_rounded, color: f.akzentHell, size: groesse),
       Stufe.teilerfolg => Icon(Icons.lightbulb_outline_rounded, color: f.papier, size: groesse),
-      Stufe.pech => CustomPaint(size: Size.square(groesse), painter: _Gespenst(koerper: f.papier, augen: f.grund)),
+      Stufe.pech => CustomPaint(
+        size: Size.square(groesse),
+        painter: _Gespenst(koerper: f.papier, augen: f.grund),
+      ),
     };
   }
 }
@@ -536,9 +571,15 @@ class _Gespenst extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 24, size.height / 24);
-    final pfad = Path()..moveTo(4, 21)..lineTo(4, 10)
-      ..cubicTo(4, -1, 20, -1, 20, 10)..lineTo(20, 21)
-      ..lineTo(16, 18)..lineTo(12, 21)..lineTo(8, 18)..close();
+    final pfad = Path()
+      ..moveTo(4, 21)
+      ..lineTo(4, 10)
+      ..cubicTo(4, -1, 20, -1, 20, 10)
+      ..lineTo(20, 21)
+      ..lineTo(16, 18)
+      ..lineTo(12, 21)
+      ..lineTo(8, 18)
+      ..close();
     canvas.drawPath(pfad, Paint()..color = koerper);
     final auge = Paint()..color = augen;
     canvas.drawOval(const Rect.fromLTWH(8, 8, 2.5, 4), auge);
