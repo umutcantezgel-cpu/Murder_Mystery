@@ -1973,7 +1973,8 @@ class WallPainter {
 
   /// Türblatt einer unverschlossenen Tür, um die Angel gedreht ([winkel] 0 =
   /// geschlossen, π/2 = ganz offen nach Süden bzw. Osten). Höhe [hoehe].
-  void paintDoorLeaf(Canvas c, DoorInfo d, double winkel, double hoehe) {
+  /// Mit [schloss] hängt ein Schloss daran: abgeschlossen.
+  void paintDoorLeaf(Canvas c, DoorInfo d, double winkel, double hoehe, {bool schloss = false}) {
     final ox = d.x.toDouble(), oy = d.y.toDouble();
     Offset w(double x, double y, double z) => Iso.toScreen(ox + x, oy + y, z);
     final angel = d.alongX ? const Offset(0.08, 0.5) : const Offset(0.5, 0.08);
@@ -2001,6 +2002,7 @@ class WallPainter {
     }
 
     if (hoehe > 0.5) _tuerblatt(c, at, hoehe, 0.0, 1.0, flaeche, d);
+    if (schloss) return _lock(c, at, 0.8, hoehe * 0.48);
     final knauf = at(0.86, hoehe * 0.48);
     c.drawCircle(knauf, 1.6, Paint()..color = const Color(0xFFC8A24A));
     c.drawCircle(knauf.translate(-0.4, -0.4), 0.6, Paint()..color = withAlpha(const Color(0xFFFFFFFF), 0.6));

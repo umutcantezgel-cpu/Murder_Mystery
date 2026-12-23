@@ -10,6 +10,7 @@ import '../party/daten.dart';
 import '../party/karten_quelle.dart';
 import '../session/game_session.dart';
 import 'detektiv_look.dart';
+import 'scene/ding_oeffnung.dart';
 import 'szenen_erweiterung.dart';
 
 /// Gemeinsame Grundlage der Szenen auf der Karte einer Partyakte (M1.5).
@@ -21,7 +22,7 @@ import 'szenen_erweiterung.dart';
 /// Wahl und Zug liest sie nur aus der
 /// [KartenQuelle]. Geführte Wege, Vorschläge, Gespräche und die Rückblende
 /// gehören den Unterklassen (am Tisch: `PartyKartenSession`).
-abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen {
+abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz, SzenenKamera, SzenenKlasse, SzenenWahl, SzenenWegzeichen, SzenenDinge {
   WeltSzene(this.daten, this.quelle, {this.klasse}) {
     final kanon = daten.kanon;
     final d = kanon.figur((kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
@@ -139,8 +140,10 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     final ziele = <Offset>[];
     final wahl = <String, ZielArt>{};
     _merkeAusgang();
+    _durchsucht = const {};
     if (zeigtErmittlung && mitKellerFall) {
       final z = kartenZustand;
+      _durchsucht = {for (final h in z.erledigt) ?_dingBei(h)};
       for (final h in z.erledigt) {
         hotspots[h] = HotspotState.searched;
       }
@@ -348,6 +351,52 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenGlanz,
     }
     return aus;
   }
+
+  // ---------------------------------------------------------------------------
+  // SzenenDinge: Was durchsucht wurde, bleibt offen stehen
+
+  final Map<String, (int, int)?> _dingAmOrt = {};
+  Set<(int, int)> _durchsucht = const {};
+
+  /// Kachel des Möbels, das man an einem Suchort öffnet: das am Ort selbst,
+  /// sonst eins direkt daneben, am liebsten das, nach dem der Ort heißt.
+  (int, int)? _dingBei(String hotspot) => _dingAmOrt.putIfAbsent(hotspot, () {
+        final h = daten.szenario.hotspotById[hotspot];
+        if (h == null) return null;
+        PropDef? besser;
+        var wert = 0;
+        for (final p in daten.szenario.map.props) {
+          final weit = (p.x - h.x).abs() + (p.y - h.y).abs();
+          if (weit > 1 || !DingOeffnung.kann(p)) continue;
+          final w = (weit == 0 ? 4 : 1) + (hotspot.contains(p.gestalt ?? '-') ? 2 : 0);
+          if (w > wert) {
+            wert = w;
+            besser = p;
+          }
+        }
+        return besser == null ? null : (besser.x, besser.y);
+      });
+
+  @override
+  Map<(int, int), DingStand> get dinge {
+    if (_entsorgt || !zeigtErmittlung || !mitKellerFall) return const {};
+    final aus = {for (final d in _durchsucht) d: DingStand.offen};
+    // Beim Suchen geht es auf, sobald der Detektiv davor steht.
+    final ich = this;
+    if (ich is GefuehrteSzene && (ich as GefuehrteSzene).figurenPose == SzenenPose.suchen) {
+      final ziel = daten.karte.ziele[quelle.zug?.option];
+      if (ziel != null && ziel.person == null) {
+        if (_dingBei(ziel.hotspot) case final d?) aus[d] = DingStand.offen;
+      }
+    }
+    return aus;
+  }
+
+  @override
+  ({String name, String aktion})? dingAktion(int x, int y) => null;
+
+  @override
+  void benutzeDing(int x, int y) {}
 
   // ---------------------------------------------------------------------------
   // GameSession

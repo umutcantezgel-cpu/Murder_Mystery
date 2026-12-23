@@ -91,7 +91,7 @@ class Standbild {
           final feld = Rect.fromLTWH(x * kante, y * kante, kante, kante);
           final dinge = [
             for (final d in scene.drawables)
-              if (d.bounds.overlaps(feld)) d,
+              if (d.feld.overlaps(feld)) d,
           ]..sort((a, b) => a.depth.compareTo(b.depth));
           return _Stueck(feld, dinge);
         });
@@ -116,7 +116,7 @@ class Standbild {
         _sichtbar.add(s);
         for (var i = 0; i < s.dinge.length; i++) {
           final d = s.dinge[i];
-          if (d.alpha < 0.99 || stand(d) != s.gemalt[i]) bewegt(d.bounds.intersect(s.feld));
+          if (d.alpha < 0.99 || stand(d) != s.gemalt[i]) bewegt(d.feld.intersect(s.feld));
         }
       }
     }

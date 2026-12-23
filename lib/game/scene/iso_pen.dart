@@ -94,10 +94,12 @@ class IsoPen {
   /// Wie [onFront], aber auf der sichtbaren Seitenfläche bei [u]: (v, z).
   void onSide(double u, void Function() draw) => _onPlane(p(u, 0, 0), p(u, 1, 0), p(u, 0, 1), draw);
 
+  /// Matrix einer Ebene mit Ursprung [o] und den Richtungen [u] und [z].
+  static Float64List ebene(Offset o, Offset u, Offset z) => Float64List.fromList([u.dx, u.dy, 0, 0, z.dx, z.dy, 0, 0, 0, 0, 1, 0, o.dx, o.dy, 0, 1]);
+
   void _onPlane(Offset o, Offset ua, Offset za, void Function() draw) {
-    final u = ua - o, z = za - o;
     c.save();
-    c.transform(Float64List.fromList([u.dx, u.dy, 0, 0, z.dx, z.dy, 0, 0, 0, 0, 1, 0, o.dx, o.dy, 0, 1]));
+    c.transform(ebene(o, ua - o, za - o));
     draw();
     c.restore();
   }
