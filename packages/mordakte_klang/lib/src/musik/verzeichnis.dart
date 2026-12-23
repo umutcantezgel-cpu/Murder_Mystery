@@ -1,24 +1,26 @@
 import 'partitur.dart';
 import 'stuecke/abendfrieden.dart';
+import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
 import 'stuecke/geschichte.dart';
-import 'stuecke/kapitel.dart';
 import 'stuecke/gewoelbe.dart';
+import 'stuecke/kapitel.dart';
 import 'stuecke/museum.dart';
 import 'stuecke/nacht.dart';
 import 'stuecke/nachtexpress.dart';
 import 'stuecke/ravensmoor.dart';
 import 'stuecke/reise.dart';
-import 'stuecke/schleichen.dart';
 import 'stuecke/ruhig.dart';
+import 'stuecke/schleichen.dart';
 import 'stuecke/schlosskeller.dart';
 import 'stuecke/sendeschluss.dart';
 import 'stuecke/siegel.dart';
 import 'stuecke/silvester.dart';
 import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
+import 'stuecke/studio.dart';
 import 'stuecke/trailer.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
@@ -75,6 +77,11 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_greta': verhoerGreta,
   'verhoer_wren': verhoerWren,
   'paris': paris,
+  'bahnhof': bahnhof,
+  'verhoer_enzo': verhoerEnzo,
+  'verhoer_zirngibl': verhoerZirngibl,
+  'verhoer_hedda': verhoerHedda,
+  'verhoer_voss': verhoerVoss,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,

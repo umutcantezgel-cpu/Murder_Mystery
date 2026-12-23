@@ -119,6 +119,11 @@
    "nachtradio@mitternacht5": ["vera", -1, "funk"],
    "fahrer": ["michael", 2]
   },
+  "geschichte_06": {
+   "achleitner": ["jane", -1], "zirngibl": ["paul", 1.5], "moser": ["charles", -2.5, "langsam"], "fahrer": ["michael", 2],
+   "nachtradio": ["vera", -1, "nah"], "nachtradio@mitternacht6": ["vera", -1, "funk"],
+   "marlies@anruf6": ["fantine", -3, "telefon"], "marlies@ansage6": ["fantine", -3, "telefon"], "zirngibl@v_zirngibl": ["paul", 1.5, "nah"]
+  },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
   "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},
@@ -135,7 +140,9 @@
   "nachtexpress_07": {"singer@v_singer": ["azelma", 0, "nah"], "singer@e_name": ["azelma", 0, "leise"]},
   "nachtexpress_08": {"secretary@v_greta": ["mary", 0, "nah"], "singer@e_paris": ["azelma", 0, "leise"]},
   "nachtexpress_09": {"wren@v_wren": ["estelle", -3, "nah"], "singer@e_frei": ["azelma", 0, "nah"], "singer@e_lied": ["azelma", 0, "leise"], "secretary@e_schnitt": ["mary", 0, "leise"]},
-  "sendeschluss": {"greta": ["mary", -2.5]},
+  "sendeschluss": {"greta": ["mary", -2.5], "quast": ["michael", 1], "falk": ["mary", -2.5, "langsam"], "pfoertner": ["george", -3], "brieftraeger": ["paul", -1.5, "leise"], "karl": ["paul", -1.5, "leise"], "chef": ["charles", -2.5, "telefon"], "kasselerin": ["eponine", 1.5, "telefon", "langsam"], "baeckerin": ["jane", -0.5, "telefon"]},
+  "sendeschluss_03": {"voss@e_zeitung": ["charles", 0, "teppich"], "thea@r_kanaele": ["eve", -1, "funk"], "bruno@r_kanaele": ["paul", 0, "funk"], "vera@r_kanaele": ["mary", 0, "funk"], "hedda@v_hedda": ["anna", 0, "nah"]},
+  "sendeschluss_04": {"voss@v_voss": ["charles", 0, "nah"]},
   "blue_palm": {"hedda": ["anna", -1.5]}
  },
  "wachen": {

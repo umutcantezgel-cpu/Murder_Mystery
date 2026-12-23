@@ -3868,6 +3868,9 @@ class LEn extends L {
       'regung_taste': 'A typewriter key clacks',
       'regung_schere': 'A small pair of scissors snaps shut',
       'regung_glas': 'A glass is nudged aside',
+      'regung_gans': 'Something honks inside the case',
+      'regung_summen': 'Somebody hums two notes',
+      'regung_stoppuhr': 'A stopwatch clicks',
       'other': '',
     });
     return '$_temp0';
