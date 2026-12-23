@@ -8,6 +8,8 @@ import 'instrumente.dart';
 import 'partitur.dart';
 import 'pult.dart';
 
+part 'griffe.dart';
+
 /// Fassung [v] (ab 1) des Geräuschs [name], auf seinen Pegel gebracht. Alles
 /// sind kleine physikalische Modelle: ein Anstoß (Rauschen, Klick) trifft auf
 /// Körper aus gedämpften Schwingungen (Moden), dazu ein wenig Raum.
@@ -53,6 +55,7 @@ final Map<String, (Bus Function(int v), double)> _katalog = {
   'wecker': (_wecker, -18.5),
   'erfolg': (_erfolg, -14.5),
   'pech': (_pech, -14.5),
+  ..._griffe,
 };
 
 typedef _Moden = List<(double f, double a, double t60)>;
