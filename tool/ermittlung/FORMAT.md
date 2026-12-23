@@ -276,6 +276,9 @@ Was man daran versteht.
 - Tathergang: `$ figuren: ["butler","zofe"]`, `+aussagen` mit einer `- `-Zeile je Satz und je Uhrzeit ein `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, darin der Satz zum Augenblick und Einwände mit `! butler: …`. `-` heißt „nicht hier“, wer fehlt, darf überall stehen.
 
 - Schloss: `$ handgriff: "dietrich"`, `$ stifte: 5`. Tresor: `$ handgriff: "tresor"`, `$ folge: [72, 18, 45]`, `+notizen` mit `- `-Zeilen, `+inhalt was=brief x=… y=…`.
+- Tonband: `$ handgriff: "tonband"`, je Satz `+satz greta schnitt=ja` (auch `knackt=ja`, `pause=1`) mit `# Name` und dem Satz, je Schnipsel `+schnipsel greta nach=2` (Nummer des Satzes davor, ab 0; ohne `nach` ist er falsch) mit `# Name`, Satz und `! ` (warum es der nicht ist).
+- Klavier: `$ handgriff: "klavier"`, `$ melodie: ["D5","F5:2"]` (6 bis 12 Töne), `$ schwer: "mittel"`, `$ stumm: ["A5"]`, `+versteck brief was=brief gibt=f_x` mit `# Name` und Text.
+- Stimmprobe: `$ handgriff: "stimmprobe"`, `$ tempo: 0.72`, `+anruf greta` mit `# Unbekannt` und dem Satz, je Person `+person thea` mit `# Name`, einem Satz und `! ` (warum nicht). Alle drei kommen ohne Ton aus. Wer sprechen soll, braucht im Kapitel eine Stimme.
 
 ## Tote, frühere Kapitel, Sprache
 - `tot=edmund` im Kopf: Die Figur liegt auf der Karte und spricht nicht mehr.

@@ -135,7 +135,11 @@ def wert(v):
     return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if '.' in v else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
-def handgriff(d, b, felder):
+# Szenen zum Hören: `+satz greta schnitt=ja` + `# Name` + Text, `! ` sagt, warum es das nicht ist.
+HOEREN = {'satz': 'saetze', 'schnipsel': 'schnipsel', 'person': 'personen', 'anruf': 'anruf', 'versteck': 'versteck'}
+
+
+def handgriff(d, b, felder, kapitel):
     """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
     listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze', 'inhalt': 'inhalt'}
     szene = {'titel': titel(b), 'auftrag': ' '.join(b.worte_text('')), **felder}
@@ -159,6 +163,19 @@ def handgriff(d, b, felder):
                 m['einwaende'] = ein
             szene.setdefault('momente', []).append(m)
             continue
+        if t.typ in HOEREN:
+            e = {k: wert(v) for k, v in t.werte.items() if k != 'gibt'} | {'name': titel(t), 'text': ' '.join(zeilen)}
+            e['id' if t.typ in ('person', 'versteck') else 'wer'] = t.id
+            d.en.setdefault(e['text'], ' '.join(d.en[z] for z in zeilen))
+            if w := t.worte_text('!'):
+                e['warum'] = w[0]
+            if t.typ in ('anruf', 'versteck'):
+                szene[t.typ] = e
+            else:
+                szene.setdefault(HOEREN[t.typ], []).append(e)
+            if 'gibt' in t.werte:
+                funde[t.id] = liste(t.werte['gibt'])
+            continue
         if t.typ not in listen:
             # Text mit mehreren Zeilen: `+text`, `+kopf`, `+gruss`, `+ende`, `+frage`
             szene[t.typ] = '\n'.join(zeilen)
@@ -178,8 +195,10 @@ def handgriff(d, b, felder):
         if 'was' in e and e['was'] not in BILDER:
             raise Fehler(f'Zeile {t.nr}: „was={e["was"]}“ kann keine Szene zeichnen')
         szene.setdefault(listen[t.typ], []).append(e)
-    if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor'):
+    if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor', 'tonband', 'klavier', 'stimmprobe'):
         szene.setdefault('id', b.id)
+    if szene['handgriff'] in ('tonband', 'stimmprobe'):
+        szene['kapitel'] = kapitel
     if 'momente' in szene:
         plaetze = {p['id'] for p in szene['plaetze']} | {'-'}
         for m in szene['momente']:
@@ -277,7 +296,7 @@ def lies(d, id_):
             if z == '$':
                 r[wer] = json.loads(t)
         if art == 'handgriff':
-            r['szene'], r['funde'] = handgriff(d, b, {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']})
+            r['szene'], r['funde'] = handgriff(d, b, {f: r.pop(f) for f in [w for z, w, _ in b.texte if z == '$']}, id_)
             r['text'] = []
             aus['raetsel'].append(r)
             continue
