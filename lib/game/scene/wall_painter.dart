@@ -7,13 +7,14 @@ import 'package:mordakte_core/mordakte_core.dart' show RoomDef;
 import '../iso_math.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
+import 'zug.dart';
 
 const double kWallTall = 1.6;
 const double kWallLow = 0.25;
 const double kDoorTop = 1.22;
 
 /// Bauweise einer Wandseite, abgeleitet aus Akte und Raum ([wandStil]).
-enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas }
+enum WandStil { tapete, stein, kacheln, metall, wagen, neon, mauer, zelt, zeltAussen, hecke, glas, waggon, balg }
 
 /// Schmuck an einer Wandseite. Nur Darstellung, nie ein Hinweis.
 enum WandDekor { keins, bild, wandteppich, nische, wandlampe, regal, plakat, netz, uhr, schild, geweih, leuchter, schlitz, kranz, relief }
@@ -23,7 +24,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   if (r == null) {
     return switch (kulisse) {
       'keller' => WandStil.stein,
-      'gleis' => WandStil.metall,
+      'gleis' => WandStil.waggon,
       'wueste' => WandStil.zeltAussen,
       _ => WandStil.mauer,
     };
@@ -67,6 +68,12 @@ class WallInfo {
   /// Schnee auf der Mauerkrone und Raureif an den Außenseiten.
   final bool schnee;
 
+  /// Stoßstelle zweier Eisenbahnwagen: Spalt mit Faltenbalg.
+  final bool fuge;
+
+  /// Geländer einer offenen Plattform statt einer Wand ([Zug.gelaender]).
+  final int gelaender;
+
   const WallInfo({
     required this.x,
     required this.y,
@@ -83,6 +90,8 @@ class WallInfo {
     this.southDekor = WandDekor.keins,
     this.eastDekor = WandDekor.keins,
     this.schnee = false,
+    this.fuge = false,
+    this.gelaender = 0,
   });
 
   WallInfo niedrig() => WallInfo(
@@ -98,6 +107,8 @@ class WallInfo {
         eastKante: eastKante,
         southStil: southStil,
         eastStil: eastStil,
+        fuge: fuge,
+        gelaender: gelaender,
       );
 
   /// Versatz des Musters entlang der Wand (0 bis 3): Nachbarn passen aneinander.
@@ -107,13 +118,15 @@ class WallInfo {
   /// Gleicher Schlüssel, gleiches Bild (für den gemeinsamen Bildbogen).
   String get bildSchluessel => [
         tall ? 'h' : 'n',
+        if (gelaender != 0) 'g$gelaender',
+        if (fuge) 'j',
         if (schnee) 'w${(x * 3 + y * 5) % 4}',
         if (window) 'f${southFloor ? 1 : 0}${eastFloor ? 1 : 0}',
         if (south) 's$southLauf${southStil.name}${southDekor.name}${southKante ? 'k' : ''}',
         if (east) 'o$eastLauf${eastStil.name}${eastDekor.name}${eastKante ? 'k' : ''}',
       ].join('|');
 
-  double get height => tall ? kWallTall : kWallLow;
+  double get height => gelaender != 0 ? kGelaenderHoch : (tall ? kWallTall : kWallLow);
   bool get hasWindowFace => window && tall && !hecke && (southFloor || eastFloor);
 
   /// Grenze zwischen zwei Gartenflächen: eine geschnittene Hecke statt Mauer.
@@ -136,7 +149,10 @@ class DoorInfo {
   /// Schnee auf dem Sturz (Tür in einer verschneiten Hofmauer).
   final bool schnee;
 
-  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false});
+  /// Tür an der Stoßstelle zweier Eisenbahnwagen.
+  final bool fuge;
+
+  const DoorInfo({required this.x, required this.y, required this.alongX, required this.tall, required this.locked, this.stil = WandStil.tapete, this.schnee = false, this.fuge = false});
 }
 
 typedef _FaceAt = Offset Function(double u, double z);
@@ -144,7 +160,10 @@ typedef _FaceAt = Offset Function(double u, double z);
 class WallPainter {
   final ScenePalette pal;
 
-  WallPainter(this.pal);
+  WallPainter(this.pal, {this.wetter = 'none'});
+
+  final String wetter;
+  late final ZugMaler _zug = ZugMaler(pal, schnee: wetter == 'snow');
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -155,9 +174,10 @@ class WallPainter {
   void paintWall(Canvas c, WallInfo w) {
     final h = w.height;
     final x = w.x.toDouble(), y = w.y.toDouble();
+    if (w.gelaender != 0) return _zug.gelaender(c, w.x, w.y, w.gelaender);
     if (w.south) {
       _seite(c, Iso.toScreen(x, y + 1), const Offset(Iso.halfW, Iso.halfH), h, 0, w.southStil, w.southDekor, w.southLauf,
-          fenster: w.window && w.southFloor, hoch: w.tall);
+          fenster: w.window && w.southFloor, hoch: w.tall, fuge: w.fuge);
     }
     if (w.east) {
       _seite(c, Iso.toScreen(x + 1, y + 1), const Offset(Iso.halfW, -Iso.halfH), h, 0.24, w.eastStil, w.eastDekor, w.eastLauf,
@@ -184,6 +204,7 @@ class WallPainter {
     final o = Iso.toScreen(x - e, y - e, h), r = Iso.toScreen(x + 1 + e, y - e, h);
     final u = Iso.toScreen(x + 1 + e, y + 1 + e, h), l = Iso.toScreen(x - e, y + 1 + e, h);
     c.drawPath(Path()..addPolygon([o, r, u, l], true), Paint()..color = w.tall ? pal.schnitt : shade(pal.schnitt, 0.05));
+    if (w.fuge) ZugMaler.fugenkrone(c, x, y, h);
     final kante = Paint()
       ..color = withAlpha(pal.schnittKante, w.tall ? 0.95 : 0.7)
       ..strokeWidth = w.tall ? 1.5 : 1.1;
@@ -268,13 +289,18 @@ class WallPainter {
   }
 
   void _seite(Canvas c, Offset fuss, Offset laengs, double h, double dunkel, WandStil stil, WandDekor dekor, int lauf,
-      {required bool fenster, required bool hoch, double ab = 0}) {
+      {required bool fenster, required bool hoch, double ab = 0, bool fuge = false}) {
     Color d(Color col) => shade(col, -dunkel);
     _ebene(c, fuss, laengs, () {
       c.save();
       c.clipRect(Rect.fromLTRB(-_ueber, ab, 1 + _ueber, h));
       if (stil == WandStil.hecke) {
         _hecke(c, d, lauf, h, ab);
+        c.restore();
+        return;
+      }
+      if (stil == WandStil.waggon || (stil == WandStil.balg && !hoch)) {
+        stil == WandStil.balg ? ZugMaler.balg(c, h, d) : ZugMaler.aussenhaut(c, h, d, fuge: fuge, lauf: lauf, schnitt: hoch ? pal.schnitt : null);
         c.restore();
         return;
       }
@@ -303,7 +329,9 @@ class WallPainter {
           _zelt(c, d, lauf);
         case WandStil.glas:
           _glas(c, d, lauf);
-        case WandStil.hecke:
+        case WandStil.balg:
+          ZugMaler.balg(c, h, d);
+        case WandStil.hecke || WandStil.waggon:
           break;
       }
       // Umgebungsschatten am Boden und unter der Decke.
@@ -1340,7 +1368,7 @@ class WallPainter {
       final fx = d.x.toDouble(), fy = d.y.toDouble();
       _seite(c, Iso.toScreen(fx, fy + 1), const Offset(Iso.halfW, Iso.halfH), kWallTall, 0, d.stil, WandDekor.keins, d.x % 4, fenster: false, hoch: true, ab: kDoorTop);
       _seite(c, Iso.toScreen(fx + 1, fy + 1), const Offset(Iso.halfW, -Iso.halfH), kWallTall, 0.24, d.stil, WandDekor.keins, (3 - d.y % 4) % 4, fenster: false, hoch: true, ab: kDoorTop);
-      final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil);
+      final sturz = WallInfo(x: d.x, y: d.y, tall: true, window: false, south: d.alongX, east: !d.alongX, southFloor: false, eastFloor: false, southStil: d.stil, eastStil: d.stil, fuge: d.fuge);
       _krone(c, sturz, fx, fy, kWallTall);
       if (d.schnee) _schneehaube(c, sturz, fx, fy, kWallTall);
       // In der Hecke ein weißes Gartentor, sonst Holzzarge.

@@ -11,6 +11,7 @@ import 'lighting.dart';
 import 'palette.dart';
 import 'palme.dart';
 import 'prop_painter.dart';
+import 'zug.dart';
 
 /// Ein gebackenes Bildstück der Kulisse in Welt-Bildkoordinaten. Das Bild ist
 /// rundum etwas größer als [dst] ([quelle] ist der Ausschnitt darin): So
@@ -125,12 +126,23 @@ class _Plan {
   final List<void Function(Canvas)> zeichen = [];
   final List<GlowLight> lichter = [];
   final Set<Pt> belegt = {};
+  final List<Offset> schlusslaternen = [];
   final Map<int, int> _minTiefe = {}, _maxTiefe = {};
 
   int get w => map.width;
   int get h => map.height;
 
-  bool karte(int x, int y) => map.charAt(x, y) != TileChar.void_;
+  /// Der Zug (Kulisse `gleis`). Er steht erhöht: Die ganze Landschaft liegt
+  /// um [kWagenHoch] tiefer als der Wagenboden.
+  late final Zug? zug = Zug.aus(map, art);
+  late final double tiefer = zug == null ? 0 : kWagenHoch;
+
+  /// Um so viele Kacheln (in x und y) rutscht ein Punkt der tiefer liegenden
+  /// Landschaft im Bild nach unten.
+  late final double versatz = tiefer * Iso.unitZ / (2 * Iso.halfH);
+
+  /// Kacheln der Karte; durch das Geländer der Plattform sieht man hindurch.
+  bool karte(int x, int y) => map.charAt(x, y) != TileChar.void_ && (zug?.gelaender(x, y) ?? 0) == 0;
   bool wand(int x, int y) {
     final c = map.charAt(x, y);
     return c == TileChar.wall || c == TileChar.window;
@@ -257,7 +269,7 @@ class _Plan {
     belegt.add(t);
     dinge.add(_Ding(a, x, y, groesse, _hoehen[a] ?? 1, rng.nextUint32(), farbe: farbe));
     if (a == 'laterne') {
-      lichter.add(GlowLight(x + 0.5, y + 0.5, 2.55, 2.9, mix(pal.light, const Color(0xFFFFE2A8), 0.3), 1.0));
+      lichter.add(GlowLight(x + 0.5 + versatz, y + 0.5 + versatz, 2.55, 2.9, mix(pal.light, const Color(0xFFFFE2A8), 0.3), 1.0));
     }
     return true;
   }
@@ -338,11 +350,29 @@ class _Plan {
     final r = reichweite;
     // Gleisbetten: unter beiden Wagenreihen, ein Nachbargleis im Norden und
     // eines im Süden; dazwischen ein Bahnsteig an der Nordseite.
-    final gleise = <double>[3.0, 11.0, -5.0, h + 3.0];
+    final gleise = <double>[3.0, 11.0, -6.0, h + 4.0];
     for (final yc in gleise) {
       _flaeche('schotter', -r, yc.floor() - 2, w + r, yc.floor() + 1);
     }
     _flaeche('schotter', -r, 6, w + r, 7);
+    if (zug case final z?) {
+      for (final room in map.rooms) {
+        // Rote Schlusslaterne außen am Geländer der Plattform.
+        if (!room.outdoor || z.gelaender(room.x - 1, room.y + 1) == 0) continue;
+        schlusslaternen.add(Offset(room.x - 0.3, room.y + room.h - 0.5));
+      }
+    }
+    // Aus den Wagen fällt warmes Licht auf den Schnee.
+    for (final f in zug?.fronten ?? const <({double kante, double von, double bis, List<double> fugen, bool plattform})>[]) {
+      if (f.plattform || f.kante < h) continue;
+      final teile = [f.von, ...f.fugen, f.bis];
+      for (var i = 0; i + 1 < teile.length; i++) {
+        lichter.add(GlowLight((teile[i] + teile[i + 1]) / 2, f.kante + 0.7, 0, 3.6, mix(pal.light, const Color(0xFFFFC98A), 0.4), 0.55));
+      }
+    }
+    for (final l in schlusslaternen) {
+      lichter.add(GlowLight(l.dx, l.dy, 0.4, 1.7, const Color(0xFFFF5A3C), 0.8));
+    }
     _flaeche('beton', -r, -2, w + r, -1);
     zeichen.add((c) {
       for (final yc in gleise) {
@@ -476,8 +506,9 @@ class _Plan {
       }
     }
 
+    // Vor dem Zug ragen Fahrwerk und Wagenkasten über die Bodenkacheln auf.
     for (final t in ring) {
-      eintragen(kacheln, Iso.tileBounds(t.x, t.y, 0, 36), t);
+      eintragen(kacheln, Iso.tileBounds(t.x, t.y, tiefer * 2, 36), t);
     }
     for (final d in dinge) {
       eintragen(dingeJe, d.grenzen, d);
@@ -489,7 +520,7 @@ class _Plan {
       final rect = Rect.fromLTWH(k.$1 * zelle, k.$2 * zelle, zelle, zelle);
       final tiles = kacheln[k] ?? const <Pt>[];
       final ds = dingeJe[k] ?? const <_Ding>[];
-      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, 0).overlaps(rect)) && ds.isEmpty) continue;
+      if (!tiles.any((t) => Iso.tileBounds(t.x, t.y, tiefer * 2).overlaps(rect)) && ds.isEmpty) continue;
       // In Weltkoordinaten aufnehmen, dann gerastert backen.
       final rec = PictureRecorder();
       final c = Canvas(rec);
@@ -513,18 +544,27 @@ class _Plan {
         bild = null;
       }
       final quelle = Rect.fromLTWH(rand * res, rand * res, zelle * res, zelle * res);
+      final ziel = rect.translate(0, tiefer * Iso.unitZ);
       if (bild != null) {
         welt.dispose();
-        stuecke.add(KulissenStueck(rect, quelle, bild, null));
+        stuecke.add(KulissenStueck(ziel, quelle, bild, null));
       } else {
-        stuecke.add(KulissenStueck(rect, quelle, null, welt));
+        stuecke.add(KulissenStueck(ziel, quelle, null, tiefer == 0 ? welt : _versetzt(welt)));
       }
     }
     maske?.dispose();
     return Kulisse._(stuecke, lichter, [
       for (final d in dinge)
-        if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5, y: d.y + 0.5, groesse: d.groesse),
+        if ((d.art == 'baum' || d.art == 'tanne') && deckkraft(abstand[Pt(d.x, d.y)]! + 2) > 0.95) (x: d.x + 0.5 + versatz, y: d.y + 0.5 + versatz, groesse: d.groesse),
     ]);
+  }
+
+  Picture _versetzt(Picture welt) {
+    final rec = PictureRecorder();
+    Canvas(rec)
+      ..translate(0, tiefer * Iso.unitZ)
+      ..drawPicture(welt);
+    return rec.endRecording();
   }
 
   /// Ausblendmaske: ein Bildpunkt je Kachel (0 = Kulisse bleibt, 1 = weg),
@@ -566,7 +606,7 @@ class _Plan {
     for (final t in tiles) {
       _uebergang(c, t);
     }
-    if (blick == null) _kontaktschatten(c, tiles);
+    if (blick == null && zug == null) _kontaktschatten(c, tiles);
     // Gleise und Straßen enden innerhalb der Ausblendmaske.
     c.clipRect(Rect.fromLTRB(-reichweite + 0.7, -reichweite + 0.7, w + reichweite - 0.7, h + reichweite - 0.7));
     for (final z in zeichen) {
@@ -574,6 +614,16 @@ class _Plan {
     }
     c.restore();
     _ausblenden(c, tiles, maske);
+    if (zug case final z?) {
+      final maler = ZugMaler(pal, schnee: schnee)..untenrum(c, z);
+      for (final l in schlusslaternen) {
+        // Die Laterne hängt am Geländer, also in Höhe des Wagenbodens.
+        c.save();
+        c.translate(0, -tiefer * Iso.unitZ);
+        maler.schlusslaterne(c, l.dx, l.dy);
+        c.restore();
+      }
+    }
     // Dinge blenden als Ganzes aus, nach dem Abstand ihres Fußes: So bleibt
     // keine Baumspitze über dem Dunkel hängen. Ferne Dinge werden Schattenriss.
     for (final d in ds) {

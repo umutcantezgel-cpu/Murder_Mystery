@@ -13,6 +13,7 @@ import 'party_props.dart';
 import 'prop_painter.dart';
 import 'schatten.dart';
 import 'wall_painter.dart';
+import 'zug.dart';
 
 enum StaticKind { wall, door, prop }
 
@@ -146,7 +147,7 @@ class StaticScene {
   /// (0 lässt sie als Pictures, etwa für den Druck).
   factory StaticScene.build(ScenarioDef s, {double resolution = 1.6, double bogenAufloesung = 2.0}) {
     final pal = ScenePalette.fromTheme(s.theme);
-    final scene = StaticScene._(s, pal, WallPainter(pal), PropPainter(pal, weather: s.theme.weather, kulisse: s.theme.backdrop));
+    final scene = StaticScene._(s, pal, WallPainter(pal, wetter: s.theme.weather), PropPainter(pal, weather: s.theme.weather, kulisse: s.theme.backdrop));
     scene._build(resolution);
     if (bogenAufloesung > 0) scene._backeBoegen(bogenAufloesung);
     return scene;
@@ -181,7 +182,9 @@ class StaticScene {
     kulisse = Kulisse.baue(scenario, pal, propPainter);
     // Wände. Hohe Wände, die einen Raum zusätzlich nach Süden/Osten begrenzen,
     // bekommen eine niedrige Variante (Cutaway, solange der Spieler dort ist).
-    bool tallAt(int x, int y) => _isWall(x, y) && (_floorLike(x, y + 1) || _floorLike(x + 1, y) || _floorLike(x + 1, y + 1));
+    // Das Geländer der offenen Plattform ist nie hoch.
+    int gelaenderAt(int x, int y) => _zug?.gelaender(x, y) ?? 0;
+    bool tallAt(int x, int y) => _isWall(x, y) && gelaenderAt(x, y) == 0 && (_floorLike(x, y + 1) || _floorLike(x + 1, y) || _floorLike(x + 1, y + 1));
     bool cuttable(int x, int y) => tallAt(x, y) && _backRooms(x, y).isNotEmpty;
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
@@ -206,6 +209,8 @@ class StaticScene {
             southDekor: tall ? _dekor(x, y, sued: true) : WandDekor.keins,
             eastDekor: tall ? _dekor(x, y, sued: false) : WandDekor.keins,
             schnee: tall && _amHof(x, y),
+            fuge: _zug?.fuge(x, y) ?? false,
+            gelaender: gelaenderAt(x, y),
           );
           final d = StaticDrawable(
             kind: StaticKind.wall,
@@ -235,7 +240,7 @@ class StaticScene {
           final alongX = _isWall(x - 1, y) || _isWall(x + 1, y) || !(_isWall(x, y - 1) || _isWall(x, y + 1));
           bool tallAt(int ax, int ay) => _isWall(ax, ay) && (_floorLike(ax, ay + 1) || _floorLike(ax + 1, ay) || _floorLike(ax + 1, ay + 1));
           final tall = alongX ? (tallAt(x - 1, y) || tallAt(x + 1, y)) : (tallAt(x, y - 1) || tallAt(x, y + 1));
-          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y));
+          final info = DoorInfo(x: x, y: y, alongX: alongX, tall: tall, locked: map.charAt(x, y) == TileChar.lockedDoor, stil: alongX ? _wandStil(x, y, 0, 1) : _wandStil(x, y, 1, 0), schnee: _amHof(x, y), fuge: _zug?.fuge(x, y) ?? false);
           final d = StaticDrawable(
             kind: StaticKind.door,
             x: x,
@@ -296,7 +301,13 @@ class StaticScene {
       );
       // Polstersitze im Freien werden zur Gartenbank.
       final garten = (p.gestalt == null || p.gestalt == 'schemel') && (p.type == 'seat' || p.type == 'armchair') && (map.roomAt(p.x, p.y)?.outdoor ?? false);
-      final bild = garten ? PropDef(type: 'party_bank', x: p.x, y: p.y) : p;
+      // Auf der offenen Plattform steht keine Stehlampe, sondern eine Laterne.
+      final laterne = p.type == 'lamp' && p.gestalt == null && _zug != null && (map.roomAt(p.x, p.y)?.outdoor ?? false);
+      final bild = garten
+          ? PropDef(type: 'party_bank', x: p.x, y: p.y)
+          : laterne
+              ? PropDef(type: 'lamp', gestalt: 'bahnlaterne', x: p.x, y: p.y)
+              : p;
       d.picture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, rueck: rueck && !garten, reihe: reihe));
       drawables.add(d);
       propAt[Pt(p.x, p.y)] = d;
@@ -378,7 +389,10 @@ class StaticScene {
 
   DoorInfo _lowDoor(DoorInfo d) => DoorInfo(x: d.x, y: d.y, alongX: d.alongX, tall: false, locked: d.locked, stil: d.stil);
 
-  WandStil _stil(int x, int y) => wandStil(map.roomAt(x, y), scenario.theme.backdrop);
+  WandStil _stil(int x, int y) {
+    final r = map.roomAt(x, y);
+    return (_zug?.balg(r) ?? false) ? WandStil.balg : wandStil(r, scenario.theme.backdrop);
+  }
 
   /// Leere Wohnräume mit Holzboden bekommen einen Teppich in die Mitte. Er ist
   /// nur gezeichnet: Gehen kann man dort wie zuvor.
@@ -471,6 +485,8 @@ class StaticScene {
   /// ist auch von außen aus Glas.
   WandStil _wandStil(int x, int y, int dx, int dy) {
     if (_istHecke(x, y)) return WandStil.hecke;
+    // Der Übergang zwischen zwei Wagen ist auch von außen ein Faltenbalg.
+    if (_zug case final z? when map.roomAt(x + dx, y + dy) == null && z.balg(map.roomAt(x - dx, y - dy))) return WandStil.balg;
     final s = _stil(x + dx, y + dy);
     final frei = s == WandStil.mauer || map.roomAt(x + dx, y + dy) == null;
     bool haus(int ax, int ay) => map.roomAt(ax, ay) != null && _stil(ax, ay) == WandStil.glas;
@@ -526,7 +542,7 @@ class StaticScene {
       WandStil.wagen => const [WandDekor.wandlampe, WandDekor.netz, WandDekor.wandlampe, WandDekor.plakat][wahl],
       WandStil.neon => const [WandDekor.plakat, WandDekor.keins, WandDekor.plakat, WandDekor.uhr][wahl],
       WandStil.zelt => const [WandDekor.wandlampe, WandDekor.keins, WandDekor.keins, WandDekor.netz][wahl],
-      WandStil.metall || WandStil.mauer || WandStil.zeltAussen || WandStil.hecke || WandStil.glas => WandDekor.keins,
+      WandStil.metall || WandStil.mauer || WandStil.zeltAussen || WandStil.hecke || WandStil.glas || WandStil.waggon || WandStil.balg => WandDekor.keins,
     };
   }
 
@@ -604,6 +620,9 @@ class StaticScene {
   }
 
   /// Räume nördlich/westlich (bzw. bei Türen: auf der Rückseite) dieser Kachel.
+  /// Aufbau des Zugs (Kulisse `gleis`), sonst `null`.
+  late final Zug? _zug = Zug.aus(map, scenario.theme.backdrop);
+
   Set<String> _backRooms(int x, int y, {bool door = false}) {
     final out = <String>{};
     final cand = door
