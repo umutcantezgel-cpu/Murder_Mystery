@@ -1,0 +1,672 @@
+// Mord im Abendfrieden, Kapitel 6: halb vier bis halb sechs. Der Fehler liegt beim Detektiv.
+@kapitel minuten=60 start=6.5/4.5 zeit=nacht trocken tot=halm ende=ereignis:e_kasimir braucht=af_streifen,af_zacken,af_sieben,af_protokoll,af_muenze,af_zwei_cent,af_jutta_frei,af_spaten,af_spaten_falsch,af_schrank_leer,af_vorsitz_jutta,af_sturm,af_inventar,af_nein,af_anderer_halm,af_plaetze nimmt=af_zweites_blatt,af_jutta_sicher
+# Zwei Töne
+= Two Sounds
+* Acht Leute, acht Haken, und trotzdem ist jemand tot. Dann muss man den Menschen befragen, der die Haken gemacht hat.
+= Eight people, eight ticks, and still somebody is dead. Then you have to question the person who made the ticks.
+
+@vorspann
+Halb vier. Alle schlafen. Es klingt, als hätte jemand acht verschiedene Kaffeemaschinen angestellt.
+= Half past three. Everyone is asleep. It sounds as if somebody had switched on eight different coffee machines.
+An dieser Stelle fehlt in deinem Bericht eine Seite. Marlies hat es sofort bemerkt. „Sie haben hier etwas ausgelassen“, sagt sie. „Seite neun. Danach kommt elf.“
+= At this point there is a page missing from your report. Marlies noticed straight away. “You’ve left something out here,” she says. “Page nine. After that comes eleven.”
+„Es war nicht wichtig“, sagst du.
+= “It wasn’t important,” you say.
+Marlies sieht dich an, wie nur Marlies es kann. Also erzählst du es ihr.
+= Marlies looks at you as only Marlies can. So you tell her.
+Zwei Töne. Vier nach zehn, ein Zacken auf dem Papier. Sieben nach zehn, ein dumpfer Schlag auf dem Band. Dein Streifen hat den zweiten nicht gehört. Und das Band kennt den ersten nicht.
+= Two sounds. Four minutes past ten, a spike on the paper. Seven minutes past ten, a dull thud on the tape. Your strip didn’t hear the second one. And the tape knows nothing of the first.
+
+@abspann
+Kasimir lächelt. Er hat Papierfusseln im Bart und eine Steuererklärung um den Bauch wie einen Schal.
+= Kasimir is smiling. He has paper fluff in his beard and a tax return around his tummy like a scarf.
+Du hebst ihn heraus. Er ist schwer. In seinem Inneren klappert etwas Flaches.
+= You lift him out. He is heavy. Something flat is rattling around inside him.
+Draußen singt der erste Vogel. Jemand steigt aus dem Wasser und wickelt sich in ein Handtuch.
+= Outside the first bird is singing. Somebody is climbing out of the water and wrapping a towel around herself.
+
+@personen halm=bei_halm jutta=9.5/9.5 swantje=am_schreibtisch_swantje gisela=5.5/6.5 walter=3.5/6.5 hannes=8.5/6.5 hilde=9.5/6.5 ruediger=2.5/5.5 tarek=2.5/4.5
+
+// ------------------------------------------------------------- Fakten
+@fakt af_taub gedanke bleibt
+# Der Streifen war taub
+= The strip was deaf
+Nach fünf nach zehn hat jemand geschnieft, ein Bleistift lag plötzlich auf dem Tisch, und jemand hat sich geräuspert. Ich habe es selbst gehört. Auf dem Streifen steht davon nichts. Er war nicht glatt, weil es still war. Er war glatt, weil die Feder nicht mehr schreiben konnte.
+= After five past ten somebody sniffed, a pencil was put down on a table, and somebody cleared their throat. I heard it myself. There is nothing about it on the strip. It wasn’t smooth because it was quiet. It was smooth because the pen could no longer write.
+@fakt af_hut ding bleibt
+# Mein Strohhut
+= My straw hat
+Auf der Krempe ist ein feiner blauer Strich. Es ist die Tinte aus dem Messgerät. Ich habe den Hut um fünf nach zehn auf den Tisch gelegt, und zwar mitten auf die Feder. Der einzige Zeuge des Abends hatte meinen Hut auf dem Kopf.
+= There is a fine blue line on the brim. It is the ink from the meter. At five past ten I put my hat down on the table, right on top of the pen. The only witness of the evening was wearing my hat.
+@fakt af_versuch gedanke bleibt
+# Der Versuch mit der Münze
+= The experiment with the coin
+Eine kleine Münze fällt im Vereinsheim auf die Dielen, das Fenster ist offen. Auf dem Papier entsteht ein einziger spitzer Zacken. Es ist genau derselbe.
+= A small coin falls onto the floorboards in the clubhouse with the window open. On the paper there is one single sharp spike. It is exactly the same.
+@fakt af_liegt_noch ding bleibt
+# Zwei Cent unter dem Pokalschrank
+= Two cents under the trophy cabinet
+Sie liegen ganz hinten an der Fußleiste, sauber und ohne Staub. Seit gestern Abend also. Und niemand hat sie aufgehoben.
+= They are lying right at the back against the skirting board, clean and free of dust. So since last night. And nobody has picked them up.
+@fakt af_zwei_rollen ding bleibt
+# Zwei Münzrollen
+= Two rolls of coins
+In zehn Minuten schafft Jutta zwölf. In der Kasse liegen zwei. Der Rest ist loses Kleingeld.
+= Jutta can do twelve in ten minutes. There are two in the cash box. The rest is loose change.
+@fakt af_swantje_zwei aussage bleibt
+# Swantje hat danach nichts mehr gehört
+= Swantje heard nothing more after that
+Zwei Rollen, dann die Münze, dann nichts. Kurz vor dem Ende saß Jutta wieder hinter ihr und war außer Atem.
+= Two rolls, then the coin, then nothing. Shortly before the end Jutta was sitting behind her again and was out of breath.
+@fakt af_sieben_wahr gedanke bleibt
+# Es war um sieben nach zehn
+= It was at seven minutes past ten
+Der Zacken war eine Münze. Der dumpfe Ton war der Schlag. Ich habe allen die falsche Minute abgefragt.
+= The spike was a coin. The dull sound was the blow. I questioned everybody about the wrong minute.
+@fakt af_liegen_lassen gedanke bleibt
+# Sie hat sie liegen lassen
+= She left them lying there
+Drei Nächte hat Jutta einmal nach zwei Cent gesucht. Diese hier hat sie fallen hören und nicht aufgehoben. Da war sie schon aufgestanden. Und sie hatte etwas in der Hand.
+= Jutta once spent three nights looking for two cents. She heard these ones fall and didn’t pick them up. She had already stood up. And she had something in her hand.
+@fakt af_weg gedanke bleibt
+# Fünf Minuten
+= Five minutes
+Vom Zähltisch zum Pokalschrank sind es drei Schritte. Von dort über den Hauptweg zur vorderen Glastür eine Minute, wenn man leise geht. Ich saß auf der Festwiese, mit dem Rücken dazu, und wischte mir den Schweiß aus den Augen.
+= From the counting table to the trophy cabinet it is three steps. From there along the main path to the front glass door it is one minute if you walk quietly. I was sitting on the party lawn with my back to it, wiping the sweat out of my eyes.
+@fakt af_kasimir_da ding bleibt
+# Kasimir in der Kiste
+= Kasimir in the crate
+Unter zehn Jahren Steuererklärungen, sorgfältig eingewickelt. Sogar im schlimmsten Augenblick ihres Lebens hat sie ihn gepolstert.
+= Under ten years of tax returns, carefully wrapped. Even in the worst moment of her life she made sure he was padded.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_streifen6 fertig=raetsel:r_fehlt
+# Leg den Streifen neben das Band. Was passt nicht?
+= Put the strip next to the tape. What doesn’t fit?
+? Beides liegt auf dem Zähltisch.
+= They are both on the counting table.
+? Was hast du nach dem Zacken noch gehört? Steht es auf dem Papier?
+= What else did you hear after the spike? Is it on the paper?
+@ziel z_hut wenn=raetsel:r_fehlt fertig=af_hut
+# Warum hat das Gerät nichts mehr aufgeschrieben? Geh zu deinem Platz.
+= Why did the meter stop recording? Go to where you were sitting.
+? Es ist dein Klappstuhl auf der Festwiese. Was lag da noch?
+= It’s your folding chair on the party lawn. What else was lying there?
+? Vergleiche das Messgerät mit deinem Hut.
+= Compare the meter with your hat.
+@ziel z_versuch wenn=af_hut fertig=af_versuch
+# Wenn der Zacken nicht der Schlag war, was war er dann? Mach einen Versuch.
+= If the spike wasn’t the blow, what was it? Do an experiment.
+? Jemand muss im Vereinsheim etwas fallen lassen, während du auf die Feder siehst.
+= Somebody has to drop something in the clubhouse while you watch the pen.
+? Jutta ist wach. Sie sitzt vor dem Vereinsheim am Schaukasten. Frag sie.
+= Jutta is awake. She is sitting outside the clubhouse by the noticeboard. Ask her.
+@ziel z_cent wenn=af_versuch fertig=raetsel:r_unten
+# Eine Münze ist gefallen. Wo ist sie geblieben?
+= A coin fell. What became of it?
+? Münzen rollen. Und sie bleiben dort liegen, wo niemand hinsieht.
+= Coins roll. And they stop where nobody looks.
+? Leuchte unter den Pokalschrank im Vereinsheim.
+= Shine a light under the trophy cabinet in the clubhouse.
+@ziel z_rollen wenn=af_versuch fertig=af_zwei_rollen
+# Wie viele Rollen hat Jutta wirklich geschafft?
+= How many rolls did Jutta really manage?
+? Sieh in die Kasse auf dem Schreibtisch neben der Kaffeemaschine.
+= Look in the cash box next to the coffee machine.
+@ziel z_swantje6 wenn=raetsel:r_unten,af_zwei_rollen fertig=af_swantje_zwei
+# Swantje tut nur so, als ob sie schläft. Weck sie leise.
+= Swantje is only pretending to be asleep. Wake her gently.
+? Sie sitzt an ihrer Schreibmaschine. Halte ihr das Protokoll und die Rollen vor.
+= She is sitting at her typewriter. Confront her with the minutes and the rolls.
+@ziel z_weg wenn=af_swantje_zwei,af_sieben_wahr fertig=raetsel:r_weg
+# Geh den Weg nach. Von zehn bis zehn nach zehn.
+= Retrace the route. From ten to ten past ten.
+? Stell dich auf den Hauptweg vor das Vereinsheim und stell die Minuten nach.
+= Stand on the main path outside the clubhouse and reconstruct the minutes.
+? Bei vier nach zehn steht sie am Pokalschrank. Bei sieben am Pflanztisch.
+= At four minutes past ten she is at the trophy cabinet. At seven minutes past she is at the potting table.
+@ziel z_kiste wenn=raetsel:r_weg fertig=af_kasimir_da
+# Vier Verstecke gab es beim Gewitter. In drei hast du nachgesehen.
+= There were four hiding places in the storm. You have looked in three.
+? Rosenkübel, Lehmofen, Zwergenregal. Und?
+= Rose tub, clay oven, shelf of gnomes. And?
+? Die Kiste mit den Belegen im Geräteschuppen. Ganz nach unten greifen.
+= The crate of receipts in the tool shed. Reach right down to the bottom.
+
+// ------------------------------------------------------------- Stellen
+@stelle tisch6 ort=zaehltisch
+# Streifen und Band
+= Strip and tape
+Links der Papierstreifen, glatt und stolz. Rechts Tareks Gerät mit der nassen Socke. Dazwischen dein Notizbuch. Du liest noch einmal, was du selbst aufgeschrieben hast. „Jemand räuspert sich“, steht da. „Elf nach zehn.“
+= On the left the strip of paper, smooth and proud. On the right Tarek’s machine with the wet sock. Between them your notebook. You read once more what you wrote down yourself. “Somebody clears their throat,” it says. “Eleven minutes past ten.”
++griff fehlt6 raetsel=r_fehlt gibt=af_taub
+# Beides Minute für Minute vergleichen
+= Compare the two minute by minute
+Es ist nicht so, dass alle still waren. Niemand ist zehn Minuten lang still. Es hat nur keiner mehr mitgeschrieben.
+= It isn’t true that everyone was quiet. Nobody is quiet for ten minutes. It’s just that nobody was writing it down any more.
+
+@stelle platz6 ort=messgeraet wenn=raetsel:r_fehlt
+# Dein Platz auf der Festwiese
+= Your place on the party lawn
+Du setzt dich wieder hin, genau wie gestern Abend. Die Hände auf die Knie. Dir läuft der Schweiß in die Augen, auch das stimmt noch. Du nimmst den Hut ab, wischst dir die Stirn und legst ihn vor dich auf den Tisch.
+= You sit down again, just like last night. Hands on your knees. The sweat runs into your eyes, that hasn’t changed either. You take off your hat, wipe your forehead and put it down on the table in front of you.
+Dann siehst du nach unten.
+= Then you look down.
++griff hut6 raetsel=r_hut gibt=af_hut
+# Den Hut ganz langsam wieder hochheben
+= Lift the hat again, very slowly
+Elf Jahre Warteliste, und am ersten Tag setzt du dem einzigen Zeugen deinen Hut auf. Du bleibst eine Weile sitzen. Es ist niemand da, dem du es erzählen könntest.
+= Eleven years on the waiting list, and on the very first day you put your hat on the only witness. You stay sitting there for a while. There is nobody you could tell.
+
+@stelle unten6 ort=am_pokalschrank wenn=af_versuch
+# Der Spalt unter dem Pokalschrank
+= The gap under the trophy cabinet
+Zwei Finger breit. Du legst dich auf den Bauch, mitten zwischen die Schlafenden. Walter murmelt eine Postleitzahl.
+= Two fingers wide. You lie down on your stomach, right among the sleepers. Walter mumbles a postcode.
++griff leuchten6 raetsel=r_unten gibt=af_liegt_noch
+# Hineinleuchten
+= Shine a light in
+Zwei Cent. Du lässt sie liegen, wo sie sind. So etwas fasst man nicht an, bevor man weiß, was es bedeutet.
+= Two cents. You leave them where they are. You don’t touch a thing like that before you know what it means.
+
+@stelle kasse6 ort=5.5/3.5 wenn=af_versuch
+# Die Kasse
+= The cash box
+Sie ist nicht abgeschlossen. Jutta hat gestern etwas hineingeräumt, sehr schnell, als wäre es peinlich. Loses Kleingeld, ein ganzer Berg. Und dazwischen die Rollen.
+= It isn’t locked. Jutta cleared something into it last night, very quickly, as if it were embarrassing. Loose change, a whole heap of it. And in among it the rolls.
++griff zaehlen6 raetsel=r_rollen gibt=af_zwei_rollen
+# Die Rollen zählen
+= Count the rolls
+Eins. Zwei. Du suchst weiter, weil du möchtest, dass es mehr sind.
+= One. Two. You go on searching, because you would like there to be more.
+
+@stelle weg6 ort=6.5/8.5 wenn=af_swantje_zwei,af_sieben_wahr
+# Vor der Tür des Vereinsheims
+= Outside the clubhouse door
+Rechts der Hauptweg. Kies am Rand, aber in der Mitte Platten, damit niemand knirscht. Halm hat sie selbst verlegt, für die Ruheprobe. Am Ende schimmert die vordere Glastür.
+= To the right, the main path. Gravel at the edges but slabs in the middle, so that nobody makes a crunching sound. Halm laid them himself, for the silence. At the end the front glass door is glimmering.
++griff nach6 raetsel=r_weg gibt=af_weg
+# Die zehn Minuten nachstellen
+= Reconstruct the ten minutes
+Es geht. Es geht sogar ganz leicht. Das ist das Schlimmste daran.
+= It works. It even works quite easily. That’s the worst thing about it.
+
+@stelle kiste6 ort=belegkiste wenn=raetsel:r_weg gibt=af_kasimir_da
+# Die Kiste mit den Belegen
+= The crate of receipts
+Obenauf die zerknitterte Steuererklärung. Darunter Jahrgang um Jahrgang, sauber gelocht. Du greifst bis zum Ellbogen hinein, dann bis zur Schulter. Unten ist etwas Kaltes, Rundes. Es hat einen Bart.
+= On top is the crumpled tax return. Under it year after year, neatly hole-punched. You reach in up to the elbow, then up to the shoulder. At the bottom is something cold and round. It has a beard.
+
+@stelle ruhig6 ort=korbsessel_halm wenn=af_hut
+# Halm
+= Halm
+Du setzt dich auf einen umgedrehten Eimer zu ihm. „Ich habe das Gerät zugedeckt“, sagst du. „Aus Versehen. Mit dem Hut.“ Er hätte jetzt sein Heft geholt. Du hättest ihm sogar den Stift gegeben.
+= You sit down beside him on an upturned bucket. “I covered up the meter,” you say. “By accident. With my hat.” He would have got out his notebook now. You would even have handed him the pencil.
+
+@stelle pflanzen6 ort=20.5/8.5
+# Der Weg zu Parzelle dreizehn
+= The path to plot thirteen
+Der Regen hat die Brennnesseln umgelegt. Zum ersten Mal kannst du in deinen Garten sehen. In der Mitte steht, was niemand erwähnt hat: ein Bänkchen, frisch gestrichen. Darauf ein Schild: „Trocknet noch. S. H.“
+= The rain has flattened the nettles. For the first time you can see into your garden. In the middle stands something nobody mentioned: a little bench, freshly painted. On it is a sign: “Wet paint. S. H.”
+
+@stelle topf6 ort=9.5/5.5
+# Der kleine Topf
+= The little pot
+Die Blätter hängen. Die Erde ist seit gestern Abend ganz fest geworden. Du denkst: gleich. Du hast zwei Töne im Kopf und keine Hand frei.
+= The leaves are drooping. The soil has become quite hard since last night. You think: in a minute. You have two sounds in your head and no hand free.
+
+@stelle licht6 ort=am_buffettisch
+# Das Büfett
+= The buffet
+Neun Kuchen, vom Regen aufgeweicht. Acht davon hat etwas mit kleinen Händen probiert. Der neunte ist unberührt. Es ist der von Jutta.
+= Nine cakes, gone soggy in the rain. Something with small hands has tried eight of them. The ninth is untouched. It is Jutta’s.
+
+// ------------------------------------------------------------- Kleinkram
+@ding heimsofa
+Tarek und Rüdiger teilen sich ein Kissen. Beide summen. In D.
+= Tarek and Rüdiger are sharing a cushion. They are both humming. In D.
+@ding vereinsuhr
+Viertel vor vier, sagt sie. Also sechs nach halb. Du ziehst inzwischen ganz von selbst elf Minuten ab. So schnell gewöhnt man sich an einen Verein.
+= A quarter to four, it says. So it’s twenty-six minutes to. You now subtract eleven minutes without even thinking. That’s how quickly you get used to a club.
+@ding tomatenreihe_1
+Harald hat über Nacht eine Tomate bekommen. Sie ist klein und noch grün und sehr gerade.
+= Harald has produced a tomato overnight. It is small and still green and very straight.
+@ding wegbank
+Auf der Bank liegt ein nasses Kreuzworträtsel. Sieben waagerecht: „Was man überhört, wenn man zu laut denkt.“ Hilde hat es leer gelassen.
+= There is a wet crossword on the bench. Seven across: “What you don’t hear if you think too loudly.” Hilde has left it blank.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_fehlt art=auswahl
+# Was auf dem Streifen fehlt
+= What is missing from the strip
+Fünf Geräusche von gestern Abend. Welche drei müssten hinter dem Zacken stehen und tun es nicht?
+= Five sounds from last night. Which three ought to come after the spike but don’t?
+$ loesung: [2, 3, 5]
++optionen
+Die Glocke um zehn Uhr
+= The bell at ten o’clock
+Swantje legt ihren Bleistift hin, sieben nach zehn
+= Swantje puts down her pencil, seven minutes past ten
+Hannes zieht die Nase hoch, etwa acht nach zehn
+= Hannes sniffs, about eight minutes past ten
+Der Löffel im Suppentopf, gleich zu Beginn
+= The spoon in the soup pot, right at the start
+Jemand räuspert sich und erschrickt, elf nach zehn
+= Somebody clears their throat and is startled, eleven minutes past ten
+? Die Glocke und der Löffel kamen vor dem Zacken. Sie sind auf dem Papier zu sehen.
+= The bell and the spoon came before the spike. You can see them on the paper.
+? Drei Geräusche kamen später als fünf nach zehn.
+= Three sounds came later than five past ten.
+! Ein Bleistift, eine Nase, ein Räuspern. Das Gerät hört jedes Flüstern. Diese drei hat es nicht gehört. Und einen Schlag also auch nicht.
+= A pencil, a nose, a throat. The meter hears every whisper. It didn’t hear these three. And so it wouldn’t have heard a blow either.
+
+@raetsel r_hut art=handgriff
+# Der Hut und die Feder
+= The hat and the pen
+Sieh dir an, was der Hut auf dem Gerät hinterlassen hat. Und das Gerät auf dem Hut.
+= Look at what the hat left on the meter. And what the meter left on the hat.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ grundfarbe: "8d8f88"
+$ licht: "dunkel"
++ding was=papiere x=60 y=60 gross=1.0
++ding was=zahnrad x=80 y=26 gross=0.9
++fund strich was=fuellfeder x=34 y=36 gross=1.0 sicht=offen
+# Die Feder
+= The pen
+Sie ist ein wenig verbogen, genau in der Mitte. Ein Strohhut wiegt nicht viel. Für eine Feder reicht es.
+= It is slightly bent, right in the middle. A straw hat doesn’t weigh much. For a pen it is enough.
++fund stroh was=faden x=66 y=46 gross=0.8 farbe=D9C27A sicht=lupe
+# Ein Strohhalm
+= A piece of straw
+Er klemmt unter der Feder. Er ist neu und goldgelb und riecht nach Kaufhaus.
+= It is wedged under the pen. It is new and golden yellow and smells of department store.
++fund tinte was=fleck x=44 y=74 gross=0.8 farbe=2D4C8A sicht=uv
+# Blaue Tinte
+= Blue ink
+Derselbe Strich wie auf deiner Hutkrempe. Sie passen aneinander wie zwei Hälften.
+= The same line as on the brim of your hat. They fit together like two halves.
++ende
+Fünf nach zehn: Hut auf der Feder. Vierzehn nach zehn: Hut wieder auf dem Kopf. Dazwischen neun Minuten, die du selbst zugedeckt hast.
+= Five past ten: hat on the pen. Fourteen minutes past ten: hat back on your head. In between, nine minutes that you covered up yourself.
+
+@raetsel r_unten art=handgriff
+# Unter dem Pokalschrank
+= Under the trophy cabinet
+Leuchte ganz nach hinten.
+= Shine your torch right to the back.
+$ handgriff: "nahaufnahme"
+$ grund: "dielen"
+$ licht: "dunkel"
+$ belag: "staub"
+$ streu: ["haar", "faden", "zweig"]
+$ menge: 12
++ding was=knopf x=20 y=60 gross=0.7
++fund cent was=muenze x=72 y=30 gross=0.7 farbe=B8743C sicht=lampe
+# Zwei Cent
+= Two cents
+Blank, kein Stäubchen darauf. Ringsum liegt der Staub von Jahren. Sie ist also gestern hierhergerollt.
+= Shiny, not a speck of dust on it. All around it lies the dust of years. So it rolled here yesterday.
++fund spur was=schleifspur x=46 y=52 gross=1.1 sicht=pinsel
+# Eine schmale Spur im Staub
+= A narrow track in the dust
+Sie kommt vom Zähltisch her, macht einen Bogen und endet an der Fußleiste. Man sieht noch, wie sie zum Schluss getaumelt ist.
+= It comes from the direction of the counting table, makes a curve and ends at the skirting board. You can still see how the coin wobbled at the end.
++fund staub was=staubrand x=30 y=30 gross=1.0 sicht=lampe noetig=nein
+# Kein Handabdruck
+= No handprint
+Niemand hat hier hineingegriffen. Niemand hat auch nur versucht, sie herauszuholen.
+= Nobody has reached in here. Nobody has even tried to get it out.
++ende
+Zwei Cent. Jutta hat sie fallen hören, Swantje hat sie fallen hören. Und da liegen sie immer noch.
+= Two cents. Jutta heard them fall, Swantje heard them fall. And there they still are.
+
+@raetsel r_rollen art=schloss
+# Wie lange braucht man für eine Rolle?
+= How long does a roll take?
+„Fünfzig Sekunden für eine Rolle“, hat Jutta gestern stolz gesagt, als du ihr beim Zählen zugesehen hast. Wie viele müssten es nach zehn Minuten sein?
+= “Fifty seconds for one roll,” Jutta said proudly yesterday when you were watching her count. How many should there be after ten minutes?
+$ loesung: "12"
+? Zehn Minuten sind sechshundert Sekunden.
+= Ten minutes are six hundred seconds.
+? Sechshundert geteilt durch fünfzig.
+= Six hundred divided by fifty.
+? Zwölf.
+= Twelve.
+! Zwölf müssten es sein. Zwei sind es. Es fehlen also zehn Rollen oder acht Minuten und ein bisschen.
+= There should be twelve. There are two. So ten rolls are missing, or eight minutes and a bit.
+
+@raetsel r_weg art=handgriff
+# Von zehn bis zehn nach zehn
+= From ten to ten past ten
+Stell die drei an ihre Plätze, Minute für Minute.
+= Put the three of them in their places, minute by minute.
+$ handgriff: "tathergang"
+$ figuren: ["jutta", "swantje", "halm"]
++platz tisch ort=am_zaehltisch
+# Zähltisch
+= Counting table
++platz schrank ort=am_pokalschrank
+# Pokalschrank
+= Trophy cabinet
++platz fenster ort=am_schreibtisch_swantje
+# Fenster
+= Window
++platz weg x=15.5 y=8.5
+# Hauptweg
+= Main path
++platz pflanztisch ort=am_pflanztisch
+# Pflanztisch
+= Potting table
++platz sessel ort=bei_halm
+# Korbsessel
+= Wicker armchair
++aussagen
+- Swantje: „Ich saß die ganze Zeit am Fenster. Zwei Rollen, dann die Münze.“
+= Swantje: “I was sitting by the window the whole time. Two rolls, then the coin.”
+- Der Streifen: Um vier nach zehn fällt im Vereinsheim eine Münze. Sie rollt unter den Pokalschrank.
+= The strip: At four minutes past ten a coin falls in the clubhouse. It rolls under the trophy cabinet.
+- Das Band: Um sieben nach zehn ein dumpfer Schlag im Gewächshaus.
+= The tape: At seven minutes past ten a dull thud in the greenhouse.
+- Halm saß im Korbsessel, als Gisela ihn fand. Er ist nicht mehr aufgestanden.
+= Halm was sitting in the wicker armchair when Gisela found him. He never got up again.
+- Swantje: „Kurz vor dem Ende war Jutta wieder da und ganz außer Atem.“
+= Swantje: “Shortly before the end Jutta was back, and quite out of breath.”
++moment 22:01 jutta=tisch swantje=fenster halm=sessel
+Papier raschelt um eine Münzrolle. Alles ist, wie es sein soll.
+= Paper rustles around a roll of coins. Everything is as it should be.
+! jutta: Die ersten beiden Rollen hat Swantje deutlich gehört.
+= Swantje clearly heard the first two rolls.
+! halm: Er ist aus seinem Sessel nicht mehr aufgestanden.
+= He never got up from his chair again.
+! swantje: Sie saß die ganze Zeit am Fenster.
+= She was sitting by the window the whole time.
++moment 22:04 jutta=schrank swantje=fenster halm=sessel
+Pling.
+= Ping.
+! jutta: Die Münze rollte unter den Pokalschrank. Dort stand sie gerade.
+= The coin rolled under the trophy cabinet. That’s where she was standing.
+! halm: Er ist aus seinem Sessel nicht mehr aufgestanden.
+= He never got up from his chair again.
+! swantje: Sie hat sich nicht umgedreht und nicht bewegt.
+= She didn’t turn round and she didn’t move.
++moment 22:05 jutta=weg swantje=fenster halm=sessel
+Auf der Festwiese nimmt jemand einen Hut ab.
+= On the party lawn somebody takes off a hat.
+! jutta: Um sieben nach zehn ist sie im Gewächshaus. Jetzt muss sie unterwegs sein.
+= At seven minutes past ten she is in the greenhouse. So she must be on her way now.
+! halm: Er ist aus seinem Sessel nicht mehr aufgestanden.
+= He never got up from his chair again.
+! swantje: Sie schreibt: „Es ist sehr still.“
+= She is writing: “It is very quiet.”
++moment 22:07 jutta=pflanztisch swantje=fenster halm=sessel liegt=halm
+Ein dumpfer Ton. Rüdiger fragt im Schlaf, was das war.
+= A dull sound. In his sleep Rüdiger asks what that was.
+! jutta: Der Schlag kam aus dem Gewächshaus.
+= The blow came from the greenhouse.
+! halm: Er saß im Korbsessel, als Gisela ihn fand.
+= He was sitting in the wicker armchair when Gisela found him.
+! swantje: Sie legt gerade ihren Bleistift hin.
+= She is just putting down her pencil.
++moment 22:09 jutta=tisch swantje=fenster halm=sessel liegt=halm
+Hinter Swantje atmet jemand sehr schnell.
+= Behind Swantje somebody is breathing very fast.
+! jutta: Kurz vor dem Ende war sie wieder da.
+= Shortly before the end she was back.
+! halm: Er ist nicht mehr aufgestanden.
+= He never got up again.
+! swantje: Sie sitzt noch immer am Fenster.
+= She is still sitting by the window.
++ende
+Es dauert fünf Minuten. Danach hat sie ein Handtuch verteilt, Tee gekocht und drei Spalten gezogen.
+= It takes five minutes. After that she handed out towels, made tea and ruled three columns.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech jutta
+Sie sitzt vor dem Schaukasten auf einer umgedrehten Kiste, in eine Decke gewickelt. Sie sieht zu, wie es hinter dem Bahndamm hell wird.
+= She is sitting on an upturned crate in front of the noticeboard, wrapped in a blanket. She is watching it get light behind the railway embankment.
++thema wach6
+# Du kannst auch nicht schlafen.
+= You can’t sleep either.
+jutta: Ich rechne. Nachts rechne ich immer. Schafe zählen andere.
+= I’m doing sums. I always do sums at night. Counting sheep is for other people.
+ich: Und? Geht es auf?
+= And? Does it add up?
+jutta: Nein.
+= No.
++thema versuch6 wenn=af_hut
+# Kannst du mir bei einem Versuch helfen?
+= Can you help me with an experiment?
+jutta: Natürlich. Was brauchst du?
+= Of course. What do you need?
+ich: Dass du drinnen etwas fallen lässt. Eine Münze. Ich sehe so lange auf die Feder.
+= I need you to drop something indoors. A coin. I’ll watch the pen in the meantime.
+Sie sieht dich lange an. Dann steht sie auf und faltet die Decke zusammen, Kante auf Kante.
+= She looks at you for a long time. Then she stands up and folds the blanket, edge to edge.
+jutta: Was für eine Münze?
+= What sort of coin?
+ich: Eine kleine.
+= A small one.
++thema zucker6 wenn=af_versuch
+# Danke für die Hilfe.
+= Thank you for your help.
+jutta: Es muss ja stimmen.
+= It has to be right, doesn’t it?
++thema leise6 wenn=af_kasimir_da
+# Jutta …
+= Jutta …
+jutta: Nachher. Wenn alle wach sind. Bitte.
+= Later. When everybody’s awake. Please.
++nichts
+jutta: Zeig es mir, wenn es hell ist.
+= Show me when it’s light.
+
+@gespraech swantje
+Swantje liegt mit dem Kopf auf der Schreibmaschine. Auf ihrer Wange steht spiegelverkehrt „asdf“. Ihre Augen sind fest geschlossen. Zu fest.
+= Swantje is lying with her head on the typewriter. On her cheek it says “asdf”, back to front. Her eyes are shut tight. Too tight.
++thema schlaf6
+# Swantje. Du schläfst gar nicht.
+= Swantje. You’re not asleep.
+swantje: Doch. Ich träume gerade, dass du mich etwas fragst. Es ist kein schöner Traum.
+= Yes, I am. I’m dreaming that you’re asking me something. It isn’t a nice dream.
++nichts
+swantje: Ich schlafe.
+= I’m asleep.
+
+@gespraech gisela
+Gisela schläft im Sitzen, mit geradem Rücken. Der rechte Handschuh fehlt. Ihre Hand liegt auf Walters Ärmel.
+= Gisela is asleep sitting up, with a straight back. Her right glove is missing. Her hand is resting on Walter’s sleeve.
++nichts
+gisela: Nicht so viel Wasser, Alfred.
+= Not so much water, Alfred.
+
+@gespraech walter
+Walter schläft mit offenen Augen. Das hat er im Dienst gelernt.
+= Walter is asleep with his eyes open. He learnt that on duty.
++nichts
+walter: Vorsicht, bissiger Hund.
+= Beware of the dog.
+
+@gespraech hannes
+hannes: Ich bin wach. Jemand muss ja die Brötchen denken. Was machst du für ein Gesicht?
+= I’m awake. Somebody has to think about the rolls. What’s that face for?
++thema nase6
+# Hast du in der Ruheprobe die Nase hochgezogen?
+= Did you sniff during the silence?
+hannes: Zweimal. Ist das strafbar?
+= Twice. Is that a crime?
+ich: Nein. Aber es steht nirgends.
+= No. But it isn’t written down anywhere.
+hannes: Dann ist doch gut.
+= Then that’s all right.
+ich: Nein. Dann ist es gar nicht gut.
+= No. Then it isn’t all right at all.
++nichts
+hannes: Nicht vor dem Frühstück.
+= Not before breakfast.
+
+@gespraech hilde
+hilde: Ich schlafe seit zehn Jahren nicht mehr, Kindchen. Ich ruhe nur die Augen aus.
+= I haven’t slept for ten years, dear. I just rest my eyes.
++thema jutta6 wenn=af_zwei_rollen
+# Hilde, was hältst du von Jutta?
+= Hilde, what do you think of Jutta?
+Sie denkt lange nach. Diesmal bietet sie dir kein Bonbon an.
+= She thinks for a long time. This time she doesn’t offer you a sweet.
+hilde: Alle fragen sie immer, wie es der Kasse geht. Ich auch. Vierzehn Jahre lang. Ich schäme mich ein bisschen.
+= Everybody always asks her how the cash is doing. So do I. For fourteen years. I’m a little ashamed of that.
++nichts
+hilde: Leg es hin. Es wird ja gleich hell.
+= Put it down. It’ll be light in a minute.
+
+@gespraech ruediger
+Rüdiger schläft und lächelt. Er hält den Zwerg mit der Angel im Arm.
+= Rüdiger is asleep and smiling. He has the gnome with the fishing rod in his arms.
++nichts
+ruediger: Nicht so gierig, Heinz.
+= Not so greedy, Heinz.
+
+@gespraech tarek
+tarek: Ist es wegen der sieben Minuten?
+= Is it about the seven minutes?
++thema sieben6
+# Kann dein Gerät sich irren?
+= Can your machine be wrong?
+tarek: Es tickt seit zwei Jahren. Die Bienen stehen danach auf. Nein.
+= It has been ticking for two years. The bees get up by it. No.
+Er richtet sich auf. „Und deins?“, fragt er.
+= He sits up. “And yours?” he asks.
++nichts
+tarek: Ich höre es. Aber ich verstehe es noch nicht.
+= I can hear it. But I don’t understand it yet.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_swantje6 person=swantje wenn=af_zwei_rollen,af_liegt_noch gibt=af_swantje_zwei geduld=5
+# Swantje, noch einmal
+= Swantje, once again
++runde
+? Sie hat die Münze gehört. Was hat sie danach gehört?
+= She heard the coin. What did she hear after that?
+swantje: Musst du mich das fragen?
+= Do you have to ask me that?
+++satz
+# Ich habe gehört, wie sie rollte.
+= I heard her rolling the coins.
+> swantje: Es klang wie Regen auf einem Puppenhaus. Das ist ein guter Satz.
+= It sounded like rain on a doll’s house. That’s a good sentence.
+++satz bricht=af_protokoll
+# Sie hat die ganze Zeit gerollt.
+= She was rolling the whole time.
+> swantje: Eine Rolle nach der anderen. Zehn Minuten lang.
+= One roll after the other. For ten minutes.
+! ich: Du hast geschrieben: „Es ist sehr still.“ Fünfmal. Alle fünf nach dem Pling.
+= You wrote: “It is very quiet.” Five times. All five after the ping.
+! swantje: Ich schreibe eben genau. Das ist mein Fehler. Ich schreibe immer genau, und dann lese ich es und verstehe es erst.
+= I’m precise when I write. That’s my trouble. I always write precisely, and only when I read it do I understand.
+++satz
+# Ich habe mich nicht umgedreht.
+= I didn’t turn round.
+> swantje: Das weißt du doch schon.
+= You already know that.
++runde
+? Nach der Münze war es still. Wie viele Rollen waren es vorher?
+= After the coin it was quiet. How many rolls were there before that?
+swantje: Vielleicht hat sie nur nachgedacht. Man kann ja auch still nachdenken.
+= Perhaps she was just thinking. One can think quietly, after all.
+++satz bricht=af_zwei_rollen
+# Es waren bestimmt zehn oder zwölf Rollen.
+= I’m sure it was ten or twelve rolls.
+> swantje: Sie schafft immer zwölf. Jedes Jahr.
+= She always manages twelve. Every year.
+! ich: In der Kasse liegen zwei.
+= There are two in the cash box.
+! swantje: Zwei. Ja. Ich habe zwei gehört. Ich habe mitgezählt, ich zähle immer mit.
+= Two. Yes. I heard two. I was counting along, I always count along.
+++satz
+# Sie hatte doch gar keinen Grund!
+= But she had no reason at all!
+> swantje: Er wollte ihr alles geben! Den Vorsitz, den Schlüssel, alles! Du hast es selbst gesagt!
+= He wanted to give her everything! The chair, the key, everything! You said so yourself!
+++satz
+# Ich habe Angst vor meinem eigenen Protokoll.
+= I’m afraid of my own minutes.
+> swantje: Darum liege ich darauf.
+= That’s why I’m lying on them.
++falsch
+swantje: Nein. Das ist ein anderer Absatz.
+= No. That’s a different paragraph.
+swantje: Bitte. Such woanders.
+= Please. Look somewhere else.
++abbruch
+Swantje hält sich die Ohren zu und sagt ein Gedicht auf. Es handelt von Schilf. Du wartest, bis die letzte Strophe vorbei ist.
+= Swantje covers her ears and recites a poem. It is about reeds. You wait until the last verse is over.
++ende
+swantje: Zwei Rollen. Dann das Pling. Dann nichts, ganz lange. Und kurz vor dem Ende war sie wieder da und hat geatmet, als wäre sie gerannt.
+= Two rolls. Then the ping. Then nothing for a very long time. And shortly before the end she was back, breathing as if she’d been running.
+ich: Warum hast du mir das nicht gesagt?
+= Why didn’t you tell me?
+swantje: Du hast nach der Münze gefragt. Und als ich von der Münze erzählt habe, da hast du so erleichtert ausgesehen.
+= You asked about the coin. And when I told you about the coin, you looked so relieved.
+Das stimmt. Du hattest einen Haken gemacht.
+= That’s true. You had made a tick.
+
+// ------------------------------------------------------------- Schlüsse und Ereignisse
+@schluss af_versuch,af_sieben gibt=af_sieben_wahr
+Der Zacken war eine Münze. Dann bleibt für den Schlag nur der andere Ton. Sieben Minuten nach zehn, als dein Hut auf der Feder lag.
+= The spike was a coin. That leaves only the other sound for the blow. Seven minutes past ten, when your hat was lying on the pen.
+Du hast acht Leute nach der falschen Minute gefragt. Und eine von ihnen hat gemerkt, dass es die falsche war. „Dann ist das ja einfach“, hat sie gesagt.
+= You asked eight people about the wrong minute. And one of them noticed that it was the wrong one. “Then it’s simple,” she said.
+
+@schluss af_zwei_cent,af_liegt_noch gibt=af_liegen_lassen
+Sie kann kein Geldstück liegen lassen. Nicht einmal ein fremdes. Das ist wie Schluckauf, hat sie gesagt.
+= She can’t leave a coin lying about. Not even somebody else’s. It’s like hiccups, she said.
+Dieses hat sie liegen lassen. Neun Stunden lang, drei Schritte von ihrem Stuhl. Und sie hat niemandem davon erzählt.
+= She left this one. All night long, three steps from her chair. And she told nobody about it.
+
+@ereignis e_muenzwurf wenn=thema:jutta_versuch6 zu=am_messgeraet gibt=af_versuch
+# Der Versuch
+= The experiment
+Sie geht hinein. Durch das offene Fenster siehst du ihren Umriss. Dann ist es still, so still wie gestern um zehn.
+= She goes inside. Through the open window you can see her outline. Then it is quiet, as quiet as at ten last night.
+Pling.
+= Ping.
+Die Feder zuckt. Ein einziger spitzer Zacken. Du legst den alten Streifen daneben. Sie sehen aus wie Zwillinge.
+= The pen jerks. One single sharp spike. You put the old strip next to it. They look like twins.
+Jutta kommt heraus. In der Hand hält sie die Münze. Diesmal hat sie sie aufgehoben.
+= Jutta comes out. She is holding the coin in her hand. This time she has picked it up.
+jutta: Und? Stimmt es?
+= Well? Does it match?
+ich: Ja. Es stimmt.
+= Yes. It matches.
+Sie nickt. Sie legt die Münze in deine Hand und schließt deine Finger darum. „Dann schreib es auf“, sagt sie.
+= She nods. She puts the coin in your hand and closes your fingers around it. “Then write it down,” she says.
+
+@ereignis e_bahnen wenn=raetsel:r_weg zeit=abend
+# Drei Bahnen
+= Three lengths
+Fünf Uhr. Der Himmel ist rosa wie Giselas Wolle. Auf der Liegewiese plätschert es leise. Du gehst näher, bis zum Gartentor.
+= Five o’clock. The sky is as pink as Gisela’s wool. There is a quiet splashing from the sunbathing lawn. You go closer, as far as the garden gate.
+Jutta schwimmt. Sie schwimmt sehr ordentlich, Zug um Zug, das Kinn über dem Wasser. An der Wand dreht sie um. Das war die erste.
+= Jutta is swimming. She swims very neatly, stroke by stroke, her chin above the water. At the wall she turns. That was the first.
++wahl
+# Was machst du?
+= What do you do?
+++option lassen gibt=g_af_drei_bahnen
+# Ich lasse sie zu Ende schwimmen.
+= I let her finish.
+Du lehnst dich an Walters Hecke, bis es quietscht. Zwei. Drei. Danach bleibt sie im Wasser stehen, mit geschlossenen Augen. Niemand fragt sie nach einem Beleg.
+= You lean against Walter’s hedge until it squeaks. Two. Three. After that she stands still in the water with her eyes closed. Nobody asks her for a receipt.
+++option rufen
+# Ich rufe leise ihren Namen.
+= I quietly call her name.
+Sie hört auf zu schwimmen. „Noch eine“, sagt sie. „Es sind immer drei.“ Du nickst. Es wäre dir auch falsch vorgekommen, bei zwei aufzuhören.
+= She stops swimming. “One more,” she says. “It’s always three.” You nod. It would have felt wrong to you too, stopping at two.
++personen jutta=am_liegestuhl
+
+@ereignis e_kasimir wenn=af_kasimir_da,af_liegen_lassen,ereignis:e_bahnen
+# Warum?
+= Why?
+Du weißt jetzt, wer. Du weißt, wann und wie und auf welchen Platten. Nur eines weißt du nicht.
+= You now know who. You know when and how and on which slabs. There is only one thing you don’t know.
+Halm wollte ihr alles geben. Warum erschlägt man einen Menschen, der einem gerade alles schenken will?
+= Halm wanted to give her everything. Why would you kill a person who is just about to give you everything?

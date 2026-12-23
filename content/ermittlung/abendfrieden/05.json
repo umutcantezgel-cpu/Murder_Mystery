@@ -1,0 +1,1440 @@
+{
+ "format": "ermittlung/1",
+ "id": "abendfrieden_05",
+ "akte": "abendfrieden",
+ "nr": 5,
+ "titel": "Der dreizehnte Zwerg",
+ "untertitel": "Ein Geständnis ist das Beste, was einem Detektiv passieren kann. Dieses hier passt nirgends.",
+ "minuten": 60,
+ "start": [
+  7.5,
+  4.5
+ ],
+ "zeit": "nacht",
+ "wetter": false,
+ "braucht": [
+  "af_wohnt",
+  "af_rechnung",
+  "af_ruediger_nah",
+  "af_tarek_schweigt",
+  "af_spaten_falsch",
+  "af_zacken",
+  "af_kasimir_weg",
+  "af_jutta_frei",
+  "af_frei_gw",
+  "af_frei_hh",
+  "af_muetze",
+  "af_saege",
+  "af_teich"
+ ],
+ "nimmt": [
+  "af_zweites_blatt"
+ ],
+ "ende": [
+  "ereignis:e_alle_frei"
+ ],
+ "tot": [
+  "halm"
+ ],
+ "vorspann": [
+  "Zwei Uhr nachts. Auf der Theke im Vereinsheim steht ein Zwerg mit roter Mütze. Neben ihm sitzt Rüdiger. Beide sehen geradeaus.",
+  "„Ich war’s“, sagt Rüdiger.",
+  "Niemand rührt sich. In zwanzig Dienstjahren haben dir drei Leute einen Mord gestanden. Alle drei haben danach geweint oder geschimpft. Rüdiger nimmt sich eine Gurke.",
+  "„Schreib auf“, sagt er. „Dann ist Ruhe.“",
+  "Du schreibst es auf. Es sieht falsch aus. Du weißt nur noch nicht, wo."
+ ],
+ "abspann": [
+  "Vier Minuten nach zehn, sagt dein Streifen. Sieben Minuten nach zehn, sagen die Bienen.",
+  "Du legst beides nebeinander auf den Tisch. Draußen wird der Himmel hinter dem Bahndamm eine Spur heller.",
+  "Eines von beiden lügt. Und Bienen lügen nicht."
+ ],
+ "personen": {
+  "halm": "bei_halm",
+  "ruediger": [
+   7.5,
+   2.5
+  ],
+  "gisela": [
+   5.5,
+   6.5
+  ],
+  "walter": [
+   3.5,
+   6.5
+  ],
+  "swantje": "am_schreibtisch_swantje",
+  "hannes": [
+   8.5,
+   6.5
+  ],
+  "hilde": [
+   9.5,
+   6.5
+  ],
+  "jutta": "am_zaehltisch",
+  "tarek": [
+   2.5,
+   5.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "af_fuenf_alibis",
+   "titel": "Fünf Zeugen, fünf Orte",
+   "text": "Auf einmal hat jeder Rüdiger in der Ruheprobe gesehen. Bei den Rosen, am Topf, auf dem Nebenweg, im Heckengarten und im Vereinsheim. Keiner von ihnen lügt gut. Alle lügen für ihn.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_inventar",
+   "titel": "Juttas Inventarliste",
+   "text": "Vierhundert Posten, vom Rasenmäher bis zum Teelöffel. Unter K wie Kasimir steht:",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Zwerg, Ton. Achtunddreißig Zentimeter mit Mütze. Laterne in der linken Hand.“",
+    "„Mütze abschraubbar. Inhalt: geht mich nichts an.“"
+   ]
+  },
+  {
+   "id": "af_nicht_kasimir",
+   "titel": "Der Dreizehnte ist nicht Kasimir",
+   "text": "Einunddreißig Zentimeter, zweimal gemessen. Und in der Hand hält er keine Laterne. Es ist eine Angel.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_schild",
+   "titel": "„Angelt ohne Erlaubnis“",
+   "text": "Das steht vorn auf dem Schild des dreizehnten Zwergs, in Halms Schrift. Die Rückseite klebt mit frischer roter Farbe am Bauch fest.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "af_heinz_lebt",
+   "titel": "Die Rückseite des Schildes",
+   "text": "„Für Rüdiger. Heinz lässt grüßen. Er wohnt jetzt im Stadtpark, hinterer Teich, und wird dick. Ich bringe ihm sonntags Brot. S. H.“",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "af_anderer_halm",
+   "titel": "Dann stimmt an Halm etwas nicht",
+   "text": "Er hat den Karpfen gerettet und kein Wort gesagt. Jeder hier kennt nur die vordere Seite seiner Zettel. Was steht auf den anderen Rückseiten?",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_falsch_gestanden",
+   "titel": "Rüdiger war es nicht",
+   "text": "Er kennt die Waffe nicht, er kennt die Zeit nicht, und er weiß nicht, wo Kasimir ist. Er wollte nur nicht, dass die anderen weiter Angst haben. Und er dachte, im Gefängnis habe man wenigstens eine Adresse.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_band",
+   "titel": "Tareks Aufnahme",
+   "text": "Zehn Minuten Bienen. Dazu Rüdiger, der schnarcht und im Schlaf mit einem Karpfen spricht. Er lag die ganze Zeit in der Hängematte.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_sieben",
+   "titel": "Sieben Minuten nach zehn",
+   "text": "Das Gerät tickt jede Minute einmal. Nach dem siebten Ticken kommt aus der Ferne ein dumpfer Ton. Rüdiger hört kurz auf zu schnarchen und fragt im Schlaf: „Was war das, Heinz?“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_jutta_sicher",
+   "titel": "Jutta war sich sofort sicher",
+   "text": "Als alle den Zwerg anstarrten, sagte sie als Erste: „Das ist nicht Kasimir.“ Da stand er noch mit dem Rücken zu ihr.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "af_rueckseite",
+   "titel": "Die Rückseite der Rechnung",
+   "text": "„Umzug H.: eine Wanne, zwei Eimer, ein Taxi. Der Fahrer war nicht begeistert. Bezahlt: S. Halm. Grund für den Teich: Am Ufer war die Böschung unterspült. Er sitzt doch jeden Abend dort.“",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "af_quittungen",
+   "titel": "Acht Quittungen",
+   "text": "In Halms Schublade, mit einer Wäscheklammer zusammengehalten. Jede ist für einen anderen Garten. Er hat alles gewusst, und er hat alles bezahlt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Linsen, Staubwedel, Zuckersirup, Katzenfutter",
+    "Farbband, Chlortabletten, Fischfutter, Rosendünger"
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "zwerg5",
+   "ort": "vereinstheke",
+   "titel": "Der Dreizehnte",
+   "text": [
+    "Er lächelt, aber anders als Kasimir. Eher wie jemand, der gleich einen Witz erzählt. Um den Hals trägt er ein Schild: „Angelt ohne Erlaubnis.“"
+   ],
+   "gibt": [
+    "af_schild"
+   ],
+   "handgriffe": [
+    {
+     "id": "messen5",
+     "text": "Mit dem Zollstock nachmessen",
+     "zeilen": [
+      "Du hast Halms Zollstock geholt. Jetzt klappst du ihn auf und misst. Dann misst du noch einmal. Einunddreißig, beide Male. „Endlich macht es jemand richtig“, sagt Gisela, und ihre Stimme kippt."
+     ],
+     "gibt": [
+      "af_nicht_kasimir"
+     ],
+     "braucht": "af_inventar"
+    },
+    {
+     "id": "loesen5",
+     "text": "Das Schild vorsichtig ablösen",
+     "zeilen": [
+      "Du liest die Rückseite einmal. Dann liest du sie noch einmal, weil etwas Netteres herausgekommen ist."
+     ],
+     "wenn": [
+      "af_falsch_gestanden"
+     ],
+     "raetsel": "r_schild"
+    }
+   ]
+  },
+  {
+   "id": "ordner5",
+   "ort": "ordnerregal",
+   "titel": "Das Ordnerregal",
+   "text": [
+    "Zwischen „Heckenstreit, Band drei“ und „Kaffee, offene Fragen“ steht ein grüner Ordner: „Inventar. Alles, was uns gehört.“ Unter J steht auch: „Jutta, leihweise.“ Das ist nicht ihre Schrift."
+   ],
+   "gibt": [
+    "af_inventar"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "tisch5",
+   "ort": [
+    5.5,
+    4.5
+   ],
+   "titel": "Fünf Aussagen",
+   "text": [
+    "Du legst Halms Lageplan auf den Tisch und nimmst fünf Angelfliegen aus Rüdigers Hut. Er lässt es geschehen."
+   ],
+   "wenn": [
+    "thema:gisela_sah",
+    "thema:walter_sah",
+    "thema:hannes_sah",
+    "thema:hilde_sah",
+    "thema:swantje_sah"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen5",
+     "text": "Rüdigers Aufenthaltsorte eintragen",
+     "zeilen": [
+      "Fünf Orte zur selben Zeit. „Dann war ich ja fleißig“, sagt Rüdiger. Er sieht die fünf an, einen nach dem anderen, und zieht den Hut ins Gesicht."
+     ],
+     "gibt": [
+      "af_fuenf_alibis"
+     ],
+     "raetsel": "r_alibi"
+    }
+   ]
+  },
+  {
+   "id": "geraet5",
+   "ort": "am_teichbeet",
+   "titel": "Das Gerät auf dem gelben Kasten",
+   "text": [
+    "Die Socke ist nass, das rote Lämpchen aus. Der Sturm hat das Band aus der Spule gerissen. In der Geranie hängen drei Stücke, die alle gleich aussehen."
+   ],
+   "wenn": [
+    "thema:tarek_darf"
+   ],
+   "handgriffe": [
+    {
+     "id": "band5",
+     "text": "Das Band abhören",
+     "zeilen": [
+      "Ihr hört es dreimal. Beim dritten Mal zählt Tarek mit den Fingern mit. Sieben, sagt seine Hand."
+     ],
+     "gibt": [
+      "af_band",
+      "af_sieben"
+     ],
+     "raetsel": "r_band"
+    }
+   ]
+  },
+  {
+   "id": "matte5",
+   "ort": "haengematte",
+   "titel": "Die Hängematte",
+   "text": [
+    "Du legst dich hinein, dienstlich. Nach einer Minute verstehst du, warum hier jemand schläft. Nach zwei Minuten schläfst du fast selbst."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "regal5",
+   "ort": "am_zwergenregal",
+   "titel": "Das Zwergenregal",
+   "text": [
+    "Zwölf. Du hast den Dreizehnten mitgenommen, und die anderen sehen beleidigt aus. Hinten am Brett ist ein Kringel aus roter Farbe. Dort hat Halm ihn am Nachmittag zum Trocknen hingestellt, ganz allein, und die Tür zugemacht."
+   ],
+   "handgriffe": [
+    {
+     "id": "topf5",
+     "text": "Den kleinen Farbtopf öffnen",
+     "zeilen": [
+      "Der Pinsel steckt noch darin. Auf dem Deckel steht: „Mützenrot. Für zwei.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kiste5",
+   "ort": "belegkiste",
+   "titel": "Die Kiste mit den Belegen",
+   "text": [
+    "Du legst die Hand auf den Deckel. „Da ist nichts“, sagt jemand hinter dir. Es ist Jutta, mit einer Tasse Tee für dich. Du nimmst den Tee."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schrank5",
+   "ort": "am_kleiderschrank",
+   "titel": "Die Rechnung im Schrank",
+   "text": [
+    "Rüdiger hält den Wasserkessel darunter, bis der Kleber weich wird. Es dauert so lange, wie es dauert. Dann dreht er das Blatt um und liest. Er liest langsam, und er liest es dir vor. Danach setzt er sich auf sein Bett."
+   ],
+   "gibt": [
+    "af_rueckseite"
+   ],
+   "wenn": [
+    "ereignis:e_heinz"
+   ],
+   "handgriffe": [
+    {
+     "id": "sagen5",
+     "text": "Neben ihm sitzen bleiben",
+     "zeilen": [
+      "„Ein Taxi“, sagt er nach einer Weile. „Mit Heinz.“ Und dann lacht er. Es ist ein sehr rostiges Lachen, und es hört erst auf, als es keines mehr ist."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lade5",
+   "ort": "pflanztisch",
+   "titel": "Die Schublade im Pflanztisch",
+   "text": [
+    "Bindfaden, nach Länge sortiert. Namensschilder ohne Namen. Und ganz hinten acht Quittungen an einer Wäscheklammer. Alle auf denselben Namen, und alle sorgfältig geglättet."
+   ],
+   "wenn": [
+    "af_anderer_halm"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen6",
+     "text": "Herausfinden, für wen er eingekauft hat",
+     "zeilen": [
+      "Du sitzt eine Weile neben dem leeren Platz am Tisch. Dann sagst du: „Du hättest ja mal was sagen können.“ Ludwig, die größte Tomate, nickt im Luftzug."
+     ],
+     "gibt": [
+      "af_quittungen"
+     ],
+     "raetsel": "r_quittung"
+    }
+   ]
+  },
+  {
+   "id": "steg5",
+   "ort": [
+    26.5,
+    22.5
+   ],
+   "titel": "Die drei Steine",
+   "text": [
+    "Du trittst auf den mittleren. Er gibt nach. Darunter ist es hohl, und Wasser gluckst. Wer hier jeden Abend saß, saß auf einem Loch."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "birne5",
+   "ort": "birnbaum",
+   "titel": "Alfreds Birnbaum",
+   "text": [
+    "Am Freitag hat Halm zweimal gemessen, hat Aha gesagt und etwas aufgeschrieben. Du siehst nach oben. Was, wenn das gar kein böses Aha war?"
+   ],
+   "wenn": [
+    "ereignis:e_heinz"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "ruediger",
+   "gruss": [
+    {
+     "wer": "ruediger",
+     "text": "Ich war’s. Hab ich doch gesagt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ruediger_wieso5",
+     "frage": "Warum bist du heute Nacht zu den Zwergen gegangen?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Beim Stühletragen habe ich ihn gesehen. Mit der nassen Mütze. Ich dachte, das ist Kasimir. Und ich dachte: Jemand will, dass es der Angler war."
+      },
+      {
+       "wer": "ruediger",
+       "text": "„Angelt ohne Erlaubnis.“ Das bin ja ich."
+      }
+     ]
+    },
+    {
+     "id": "ruediger_angst5",
+     "frage": "Hast du Angst?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Die anderen haben Angst. Sieh sie dir an. Seit zehn sitzen sie da und fürchten sich voreinander. Das muss aufhören."
+      },
+      "Es ist das meiste, was er seit März an einem Stück gesagt hat."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Schreib’s auf. Ich war’s."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_heinz"
+   ]
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Er hält den Zwerg auf dem Schoß wie ein Kind, das man gerade abgeholt hat."
+   ],
+   "themen": [
+    {
+     "id": "ruediger_sonntag5",
+     "frage": "Morgen ist Sonntag.",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Heute."
+      },
+      "Er sieht auf die Uhr. „Heute ist Sonntag“, sagt er. „Und keiner bringt ihm Brot.“"
+     ]
+    },
+    {
+     "id": "ruediger_fragen5",
+     "frage": "Warum habt ihr nie miteinander geredet?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Ich dachte, er sagt es von selbst. Er dachte wohl, ich frage."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Gleich. Ich denke noch an ihn. An beide."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_heinz"
+   ],
+   "id": "ruediger#2"
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    {
+     "wer": "gisela",
+     "text": "Er war es nicht! So ein Unsinn. Er kann ja nicht einmal eine Schnecke wegtragen, ohne sich zu entschuldigen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "gisela_sah",
+     "frage": "Woher willst du das wissen?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Weil … weil er bei mir war! Bei den Rosen. Er hat daran gerochen. Zehn Minuten lang. Sehr gründlich."
+      },
+      "Hinter ihr macht Walter die Augen zu."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_heinz_lebt"
+     ],
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Im Taxi? Halm fährt doch nie Taxi. Er sagt immer, das sei unvernünftig."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_quittungen"
+     ],
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Rosendünger. Für Rosen, die keine sind. Er hat ihn mir jeden März an den Zaun gestellt. „Schadet ja nichts“, stand darauf."
+      },
+      "Sie rechnet. „Dann wusste er es ja“, sagt sie. „Und hat mir trotzdem jedes Jahr den Spaten gegeben.“"
+     ],
+     "gibt": [
+      "m_q_gisela"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Das ändert gar nichts. Er war es nicht."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Eine Falschzustellung. Das passiert den Besten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_sah",
+     "frage": "Hast du Rüdiger in der Ruheprobe gesehen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Jawohl. Auf dem Nebenweg. Mit einer Laterne. Er hat gegrüßt."
+      },
+      {
+       "wer": "ich",
+       "text": "Du knietest bei den Rosen, Walter."
+      },
+      {
+       "wer": "walter",
+       "text": "Dann muss es eine sehr helle Laterne gewesen sein."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_quittungen"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "„Extra weich.“ Der lag im Mai in meinem alten Briefkasten. Ich dachte, den hat meine Frau noch bestellt."
+      },
+      {
+       "wer": "walter",
+       "text": "Neun Jahre leere ich diesen Kasten. Es war doch einmal etwas drin. Und ich habe nicht auf den Absender geachtet. Ich!"
+      }
+     ],
+     "gibt": [
+      "m_q_walter"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Unzustellbar."
+    }
+   ]
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    {
+     "wer": "hannes",
+     "text": "Der? Der tut keinem was. Der bedankt sich bei der Suppe."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hannes_sah",
+     "frage": "Und wo war er in der Ruheprobe?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Bei mir am Topf! Hat abgeschmeckt. „Hm“, hat er gesagt. Ganz deutlich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_nicht_kasimir"
+     ],
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Achtunddreißig, einunddreißig, ist doch egal! Hauptsache, er war’s nicht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "af_quittungen"
+     ],
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Vierzig Kilo. Rote Berglinsen. Das sind genau die guten. Ich habe immer gedacht, das ist der Verein der Freunde der Suppe oder so etwas."
+      },
+      "Er hält die Quittung ins Licht, damit keiner sein Gesicht sieht. „Und ich hab ihm Zitrone reingetan“, sagt er. „Extra viel.“"
+     ],
+     "gibt": [
+      "m_q_hannes"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Iss was. Dann siehst du es auch."
+    }
+   ]
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Ich habe ihn gesehen, Kindchen. Mit meinen eigenen schlechten Augen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_sah",
+     "frage": "Wo denn?",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Er hat Minka die Pfoten abgetrocknet. Eine nach der anderen. Er hat ein Händchen für Katzen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_quittungen"
+     ],
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "„Für sehr große Katzen.“ Was für ein taktvoller Junge."
+      }
+     ],
+     "gibt": [
+      "m_q_hilde"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Das ist ein sehr schönes Beweisstück. Magst du ein Bonbon dazu?"
+    }
+   ]
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    {
+     "wer": "swantje",
+     "text": "Er hat gestanden? Rüdiger? In einem Hauptsatz?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "swantje_sah",
+     "frage": "Hast du ihn etwa auch gesehen?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Er saß draußen unter meinem Fenster. Er hat ein Gedicht aufgesagt. Ganz leise. Etwas über Schilf."
+      },
+      {
+       "wer": "ich",
+       "text": "Rüdiger."
+      },
+      {
+       "wer": "swantje",
+       "text": "Es war sehr kurz."
+      }
+     ]
+    },
+    {
+     "id": "swantje_ton5",
+     "frage": "Hast du um sieben nach zehn einen dumpfen Ton gehört?",
+     "zeilen": [
+      "Sie blättert in ihren Notizen, vor und zurück. „Ich dachte, das war mein Bleistift“, sagt sie. „Ich habe ihn da gerade weggelegt. Das ist doch zu dumm.“"
+     ],
+     "wenn": [
+      "af_sieben"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_quittungen"
+     ],
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Er hat mir das Farbband auf die Maschine gelegt und gesagt: „Für das Protokoll.“ Und hat dabei gehustet. Er hat jede Ausgabe gelesen. Er hatte ein Abonnement!"
+      }
+     ],
+     "gibt": [
+      "m_q_swantje"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Dafür habe ich noch keine Überschrift."
+    }
+   ]
+  },
+  {
+   "person": "jutta",
+   "gruss": [
+    {
+     "wer": "jutta",
+     "text": "Das ist nicht Kasimir."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jutta_sicher5",
+     "frage": "Du bist dir sehr sicher.",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Ich habe ihn inventarisiert. Kasimir ist größer. Und er hält eine Laterne. Links! Schau in den Ordner!"
+      },
+      "Sie ist laut geworden. Sie merkt es und wird ganz klein.",
+      {
+       "wer": "jutta",
+       "text": "Man kann doch keinen aufschreiben, der es nicht war. Das stimmt dann ja nie wieder."
+      }
+     ],
+     "gibt": [
+      "af_jutta_sicher"
+     ]
+    },
+    {
+     "id": "jutta_kasimir5",
+     "frage": "Und wo ist dann der echte Kasimir?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Das weiß ich doch nicht."
+      },
+      "Sie rührt in ihrem Tee. Es ist gar kein Zucker darin."
+     ],
+     "wenn": [
+      "af_nicht_kasimir"
+     ]
+    },
+    {
+     "id": "jutta_rueck5",
+     "frage": "Halm hat den Karpfen gerettet. Hättest du das gedacht?",
+     "zeilen": [
+      "Jutta liest das Schild, vorn und hinten. Sie dreht es noch einmal um. Und noch einmal.",
+      {
+       "wer": "jutta",
+       "text": "Es stand hinten."
+      },
+      {
+       "wer": "ich",
+       "text": "Ja."
+      },
+      {
+       "wer": "jutta",
+       "text": "Es stand die ganze Zeit hinten."
+      },
+      "Sie steht auf und geht hinaus, um nach dem Becken zu sehen. Ihr Tee bleibt stehen und wird kalt."
+     ],
+     "wenn": [
+      "af_heinz_lebt"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_quittungen"
+     ],
+     "zeilen": [
+      "Jutta nimmt die Quittung. Sie prüft das Datum, die Summe, den Stempel. Dann legt sie sie hin und richtet die Kante am Tisch aus.",
+      {
+       "wer": "jutta",
+       "text": "Neunzehn Euro achtzig. Das hat er nie eingereicht."
+      },
+      {
+       "wer": "ich",
+       "text": "Geht es dir gut?"
+      },
+      {
+       "wer": "jutta",
+       "text": "Das muss man doch einreichen. So etwas muss man doch sagen!"
+      },
+      "Sie weint, und du legst ihr die Hand auf die Schulter. Du denkst, du weißt, warum."
+     ],
+     "gibt": [
+      "m_q_jutta"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Bitte erst Rüdiger. Alles andere hat Zeit."
+    }
+   ]
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Er war es nicht. Aber das darf ich nur sagen, wenn er nickt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tarek_darf",
+     "frage": "Er hat genickt.",
+     "zeilen": [
+      "Tarek sieht zu Rüdiger. Rüdiger nickt noch einmal, so langsam, dass man eine Mütze dabei stricken könnte.",
+      {
+       "wer": "tarek",
+       "text": "Er hat geschlafen. Ich saß daneben. Er schnarcht in D, genau wie der gelbe Kasten. Deswegen stelle ich das Gerät immer dorthin."
+      },
+      {
+       "wer": "ich",
+       "text": "Du hast es aufgenommen?"
+      },
+      {
+       "wer": "tarek",
+       "text": "Jede Nacht. Komm mit. Aber geh leise."
+      }
+     ],
+     "wenn": [
+      "af_falsch_gestanden"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_quittungen"
+     ],
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Vier Portionen. Er hat „drei“ gesagt und vier gekauft."
+      },
+      "Er legt die Quittung unter den Blumenkasten, als Unterlage. „Damit sie es auch wissen“, sagt er."
+     ],
+     "gibt": [
+      "m_q_tarek"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Das summt nicht."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_falsch",
+   "person": "ruediger",
+   "titel": "Ein Geständnis, das nicht passt",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ruediger",
+       "text": "Frag."
+      }
+     ],
+     "hilfe": "Er will es gewesen sein. Dann muss er auch wissen, wie.",
+     "behauptungen": [
+      {
+       "text": "Ich bin aufgestanden und hingegangen.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Leise. Ich kann leise."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe eine von den Harken genommen.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Die da standen. Irgendeine."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Es war keine Harke. Es war der Goldene Spaten. Und der stand vorher in diesem Schrank dort."
+        },
+        {
+         "wer": "ruediger",
+         "text": "Der schöne? Den hätte ich doch nie angefasst."
+        }
+       ],
+       "bricht": [
+        "af_spaten_falsch"
+       ]
+      },
+      {
+       "text": "Er hat gerade eine Tomate umgetopft.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Das hat er mir am Nachmittag erzählt. Also nicht mir. Der Tomate."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ruediger",
+       "text": "Dann eben Spaten."
+      }
+     ],
+     "hilfe": "Die Waffe stimmt nicht. Was sagt er zu Kasimir?",
+     "behauptungen": [
+      {
+       "text": "Kasimir habe ich ins Regal gestellt.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Nach hinten. Damit ihn keiner sieht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Das da ist nicht Kasimir. Einunddreißig Zentimeter. Und dreh ihn einmal um, Rüdiger. Er hat eine Angel in der Hand."
+        },
+        "Rüdiger sieht den Zwerg zum ersten Mal richtig an. Dann nimmt er vorsichtig die kleine Angel zwischen zwei Finger. „Die ist gut gebunden“, sagt er."
+       ],
+       "bricht": [
+        "af_nicht_kasimir"
+       ]
+      },
+      {
+       "text": "Im Gefängnis ist es warm.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Und man hat eine Adresse. Die steht dann auf den Briefen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Die anderen sollen schlafen gehen.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Sieh doch. Hilde kann kaum noch sitzen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "raetsel:r_alibi",
+    "af_nicht_kasimir"
+   ],
+   "gibt": [
+    "af_falsch_gestanden"
+   ],
+   "falsch": [
+    {
+     "wer": "ruediger",
+     "text": "Doch. Ich war’s."
+    },
+    "Er sagt es, als hättest du ihm etwas wegnehmen wollen."
+   ],
+   "abbruch": [
+    "Rüdiger nickt zu allem, was du sagst. So kann man niemanden befragen. Du trinkst einen Schluck Tee und fängst von vorn an."
+   ],
+   "ende": [
+    {
+     "wer": "ich",
+     "text": "Du warst es nicht, Rüdiger."
+    },
+    {
+     "wer": "ruediger",
+     "text": "Nein?"
+    },
+    "Er überlegt. Dann atmet er aus, sehr lange, wie jemand, der einen Schrank abstellt. „Schade um die Adresse“, sagt er.",
+    {
+     "wer": "hannes",
+     "text": "Du hast doch eine. Bei uns."
+    },
+    "Fünf Leute nicken. Und dann reden alle auf einmal, und keiner hat je an einer Regel gezweifelt, die es ihm verbietet."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_alibi",
+   "art": "gitter",
+   "titel": "Wo war Rüdiger?",
+   "text": [
+    "Fünf Leute wollen ihn gesehen haben, jeder woanders. Ordne zu, wer was behauptet."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Gisela",
+    "Walter",
+    "Hannes",
+    "Hilde",
+    "Swantje"
+   ],
+   "rechts": [
+    "Er hat an den Rosen gerochen",
+    "Er ging mit einer Laterne den Nebenweg entlang",
+    "Er stand am Topf und hat abgeschmeckt",
+    "Er hat der Katze die Pfoten abgetrocknet",
+    "Er saß vor dem Fenster und hat ein Gedicht aufgesagt"
+   ],
+   "hinweise": [
+    "Jeder erfindet das, was ihm selbst am liebsten wäre.",
+    "Wer vierzig Jahre lang Post ausgetragen hat, sieht überall Leute auf Wegen.",
+    "Nur eine im Raum glaubt fest an diese Katze.",
+    "Die Dichterin merkt nicht einmal, wie unwahrscheinlich ein Gedicht von Rüdiger ist."
+   ]
+  },
+  {
+   "id": "r_schild",
+   "art": "handgriff",
+   "titel": "Das Schild am Bauch",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "af_heinz_lebt"
+   ],
+   "szene": {
+    "titel": "Das Schild am Bauch",
+    "auftrag": "Löse die Farbe und lies, was dahintersteht.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "8a4b3a",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "fleck",
+      "x": 50,
+      "y": 30,
+      "gross": 1.4,
+      "farbe": "B3261E"
+     },
+     {
+      "was": "faden",
+      "x": 30,
+      "y": 22,
+      "gross": 1.2
+     }
+    ],
+    "funde": [
+     {
+      "was": "fleck",
+      "x": 34,
+      "y": 46,
+      "gross": 0.8,
+      "farbe": "B3261E",
+      "sicht": "lampe",
+      "id": "farbe",
+      "name": "Mützenrot",
+      "text": "Dieselbe Farbe wie bei Kasimir. Unter der warmen Lampe wird sie weich."
+     },
+     {
+      "was": "draht",
+      "x": 74,
+      "y": 44,
+      "gross": 1.0,
+      "sicht": "offen",
+      "id": "angel",
+      "name": "Eine kleine Angel",
+      "text": "Aus Draht und einem Stück Schnur gebastelt, sehr gerade. Am Haken hängt ein winziger Karpfen aus Blech. Er winkt."
+     },
+     {
+      "was": "zettel",
+      "x": 54,
+      "y": 70,
+      "gross": 1.2,
+      "sicht": "lupe",
+      "id": "schrift",
+      "name": "Die Rückseite",
+      "text": "„Für Rüdiger. Heinz lässt grüßen. Er wohnt jetzt im Stadtpark, hinterer Teich, und wird dick. Ich bringe ihm sonntags Brot. S. H.“"
+     }
+    ],
+    "ende": "Halm wollte es ihm schenken. Morgen früh, vor allen. Er hatte nur vergessen, dass die Leute immer zuerst die Vorderseite lesen."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_quittung",
+   "art": "gitter",
+   "titel": "Einkaufen für andere",
+   "text": [
+    "Fischfutter und Rosendünger sind leicht. Aber für wen ist der Rest?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Vierzig Kilo Linsen",
+    "Ein Staubwedel, extra weich",
+    "Zuckersirup, vier Portionen",
+    "Katzenfutter, für sehr große Katzen",
+    "Ein Farbband für Schreibmaschinen",
+    "Chlortabletten, Aufschrift „Rindenmulchpflege“"
+   ],
+   "rechts": [
+    "Hannes",
+    "Walter",
+    "Tarek",
+    "Hilde",
+    "Swantje",
+    "Jutta"
+   ],
+   "hinweise": [
+    "Vier Portionen für drei erlaubte Völker. Halm konnte zählen.",
+    "Ein Verein braucht im Jahr zwei Farbbänder. Eine „Blattlaus“ braucht mehr.",
+    "Eine echte Hecke schneidet man. Man wischt sie nicht ab.",
+    "Mulch muss man nicht pflegen. Wasser schon."
+   ]
+  },
+  {
+   "id": "r_band",
+   "art": "handgriff",
+   "titel": "Zehn Minuten Bienen",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Zehn Minuten Bienen",
+    "auftrag": "Das Gerät tickt jede Minute. Wo stolpert es? Setz das fehlende Stück ein.",
+    "handgriff": "tonband",
+    "saetze": [
+     {
+      "name": "Tarek",
+      "text": "Samstag, zehn Uhr abends. Gelber Kasten. Ich bin jetzt still, sie sind es auch.",
+      "wer": "tarek"
+     },
+     {
+      "name": "Rüdiger, im Schlaf",
+      "text": "Nicht an den Haken, Heinz. Nur gucken.",
+      "wer": "ruediger"
+     },
+     {
+      "knackt": true,
+      "name": "Rüdiger, im Schlaf",
+      "text": "Braver Fisch. Du hast wieder zugenommen.",
+      "wer": "ruediger"
+     },
+     {
+      "schnitt": true,
+      "name": "Rüdiger, im Schlaf",
+      "text": "Weißt du noch, wie das Wasser im April gerochen hat?",
+      "wer": "ruediger"
+     },
+     {
+      "name": "Rüdiger, im Schlaf",
+      "text": "Ist schon gut. Schwimm weiter.",
+      "wer": "ruediger"
+     },
+     {
+      "name": "Tarek",
+      "text": "Es hat nicht geläutet. Es müsste doch längst geläutet haben.",
+      "wer": "tarek"
+     }
+    ],
+    "schnipsel": [
+     {
+      "nach": 3,
+      "name": "Das Stück mit dem dumpfen Ton",
+      "text": "Was war das, Heinz? Hast du das auch gehört?",
+      "wer": "ruediger"
+     },
+     {
+      "name": "Ein trockenes Stück",
+      "text": "Zieh dir was an, Heinz. Es schneit.",
+      "wer": "ruediger",
+      "warum": "Das ist vom Januar. Im August schneit es auch in Rüdigers Träumen nicht."
+     },
+     {
+      "name": "Ein kurzes Stück",
+      "text": "Guten Morgen, ihr. Habt ihr gut geschlafen?",
+      "wer": "tarek",
+      "warum": "Da ist es schon hell. Man hört die Straßenbahn."
+     }
+    ],
+    "ende": "Im Schlaf redet Rüdiger ganze Sätze. Und nach dem siebten Ticken fällt weit weg etwas Schweres auf etwas Weiches. Tarek schaltet das Gerät aus. „Das habe ich vorher gar nicht gehört“, sagt er leise.",
+    "id": "r_band",
+    "kapitel": "abendfrieden_05"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "af_heinz_lebt",
+    "af_rechnung"
+   ],
+   "zeilen": [
+    "„Teich zu. Heinz ist weg.“ Drei Wörter, und Rüdiger hat daraus einen Mörder gemacht. Und auf der Rückseite stand ein Taxi.",
+    "Du denkst an die Säge. An den Imbiss. An die Tür von der Laube. Wenn Halm bei diesem einen Zettel zu wenig gesagt hat, dann vielleicht bei allen."
+   ],
+   "gibt": [
+    "af_anderer_halm"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_zeugen",
+   "text": "Rüdiger hat gestanden. Und plötzlich haben alle etwas gesehen. Hör sie an.",
+   "hilfen": [
+    "Sprich mit Gisela, Walter, Hannes, Hilde und Swantje.",
+    "Danach schreib auf dem Zähltisch auf, wer Rüdiger wo gesehen haben will."
+   ],
+   "fertig": [
+    "raetsel:r_alibi"
+   ]
+  },
+  {
+   "id": "z_zwerg",
+   "text": "Ist das wirklich Kasimir? Miss nach.",
+   "hilfen": [
+    "Der Zwerg steht auf der Theke. Zum Vergleichen brauchst du eine Beschreibung.",
+    "Jutta hat alles inventarisiert. Die Liste steht im Ordnerregal."
+   ],
+   "fertig": [
+    "af_nicht_kasimir"
+   ]
+  },
+  {
+   "id": "z_gestehen",
+   "text": "Verhöre Rüdiger noch einmal. Diesmal, um ihm zu beweisen, dass er es nicht war.",
+   "hilfen": [
+    "Er weiß nicht, was wirklich geschehen ist. Lass ihn erzählen und halte die Tatsachen dagegen.",
+    "Die Waffe war der Spaten. Der Zwerg ist nicht Kasimir."
+   ],
+   "wenn": [
+    "raetsel:r_alibi",
+    "af_nicht_kasimir"
+   ],
+   "fertig": [
+    "af_falsch_gestanden"
+   ]
+  },
+  {
+   "id": "z_schild",
+   "text": "Wer hat dem Zwerg das Schild umgehängt? Sieh es dir genau an.",
+   "hilfen": [
+    "Das Schild klebt am Bauch. Eine warme Lampe hilft.",
+    "Tippe den Zwerg auf der Theke noch einmal an."
+   ],
+   "wenn": [
+    "af_falsch_gestanden"
+   ],
+   "fertig": [
+    "raetsel:r_schild"
+   ]
+  },
+  {
+   "id": "z_band",
+   "text": "Rüdiger erlaubt Tarek zu reden. Hör dir die Bienen an.",
+   "hilfen": [
+    "Sprich erst mit Tarek. Dann geh zu den Bienenkästen, dort steht das Gerät.",
+    "Der Sturm hat das Band zerrissen. Finde die Stelle, an der etwas fehlt."
+   ],
+   "wenn": [
+    "af_falsch_gestanden"
+   ],
+   "fertig": [
+    "raetsel:r_band"
+   ]
+  },
+  {
+   "id": "z_rueck",
+   "text": "Die Rechnung im Schrank hat auch eine Rückseite.",
+   "hilfen": [
+    "Geh in die Laube und öffne den Kleiderschrank."
+   ],
+   "wenn": [
+    "ereignis:e_heinz"
+   ],
+   "fertig": [
+    "af_rueckseite"
+   ]
+  },
+  {
+   "id": "z_schublade",
+   "text": "Was hat Halm noch verschwiegen? Durchsuche seine Schublade.",
+   "hilfen": [
+    "Der Pflanztisch im Gewächshaus hat eine Schublade.",
+    "Acht Quittungen, acht Gärten. Überlege, wer was heimlich braucht."
+   ],
+   "wenn": [
+    "af_anderer_halm"
+   ],
+   "fertig": [
+    "af_quittungen"
+   ]
+  },
+  {
+   "id": "z_zeigen",
+   "text": "Zeig die Quittungen herum.",
+   "hilfen": [
+    "Mindestens drei Leute sollten sie sehen. Hannes, Walter und Jutta zum Beispiel."
+   ],
+   "wenn": [
+    "af_quittungen"
+   ],
+   "fertig": [
+    "ereignis:e_alle_frei"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "waschbank",
+   "zeilen": [
+    "Darauf liegt ein Handtuch, zusammengefaltet, mit einem Zettel: „Für den, der hier nie duscht.“ Es ist weich und riecht nach Kernseife. Der Zettel ist gerade ausgerichtet."
+   ]
+  },
+  {
+   "id": "laubenbett",
+   "zeilen": [
+    "Unter dem Kissen liegt eine Postkarte vom Stadtpark. Rüdiger hat sie im Mai gekauft und nie gewusst, warum."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_heinz",
+   "zeilen": [
+    "Du hältst das Schild in der Hand. Rüdiger steht am Fenster und bindet eine Fliege fest, die sich gelöst hat. Er hat nichts gemerkt."
+   ],
+   "wenn": [
+    "raetsel:r_schild"
+   ],
+   "titel": "Heinz lässt grüßen",
+   "wahl": {
+    "frage": "Was machst du?",
+    "optionen": [
+     {
+      "id": "geben",
+      "text": "Ich gebe es ihm. Er soll es selbst lesen.",
+      "zeilen": [
+       "Er liest die Vorderseite und nickt. Du sagst: „Andere Seite.“ Er dreht es um. Dann nimmt er den Hut ab, mit allen Fliegen, und setzt ihn nicht wieder auf."
+      ],
+      "gibt": [
+       "g_af_heinz_selbst"
+      ]
+     },
+     {
+      "id": "lesen",
+      "text": "Ich lese es allen vor.",
+      "zeilen": [
+       "Bei „wird dick“ lacht Hilde. Bei „sonntags Brot“ lacht keiner mehr. Rüdiger streckt die Hand aus, und Tarek legt das Schild hinein, so behutsam wie eine Biene."
+      ],
+      "gibt": [
+       "g_af_heinz_vor"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_alle_frei",
+   "zeilen": [
+    "Halb vier. Sie sind eingeschlafen, einer nach dem anderen, in Stühlen und auf dem Sofa. Hilde liegt unter Halms karierter Decke. Rüdiger hat das Handtuch von der Waschbank unter dem Kopf.",
+    "Du gehst die Liste durch. Gisela, Walter, Hannes, Hilde. Rüdiger, Tarek. Swantje, Jutta. Acht Namen, acht Haken. Keiner war es.",
+    "Dann stimmt etwas nicht. Nicht bei ihnen. Bei dir."
+   ],
+   "wenn": [
+    "af_band",
+    "af_sieben",
+    "af_anderer_halm",
+    "af_rueckseite",
+    "af_quittungen",
+    "m_q_jutta",
+    "m_q_hannes",
+    "m_q_walter"
+   ],
+   "titel": "Acht Haken"
+  }
+ ]
+}

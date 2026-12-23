@@ -1,0 +1,26 @@
+{
+ "settingId": "garten_winter",
+ "schauplatz": "Kleingartenanlage Abendfrieden im Winter",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0a0f16",
+   "floor": "#8f9aa6",
+   "floorAlt": "#7f8a97",
+   "wall": "#2c4a2b",
+   "wallTop": "#3f6b38",
+   "trim": "#a9b87a",
+   "accent": "#e0a04a",
+   "light": "#ffdca0",
+   "danger": "#c9432f",
+   "text": "#f3f1e4",
+   "fog": "#1a222c"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.8,
+  "nachtLicht": 0.12,
+  "ratsraum": "festwiese",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

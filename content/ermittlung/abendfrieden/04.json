@@ -1,0 +1,1462 @@
+{
+ "format": "ermittlung/1",
+ "id": "abendfrieden_04",
+ "akte": "abendfrieden",
+ "nr": 4,
+ "titel": "Was unter der Plane ist",
+ "untertitel": "Vier Namen stehen noch auf der Liste. Drei davon haben etwas zu verbergen, und eine gibt es sofort zu.",
+ "minuten": 60,
+ "start": [
+  15.5,
+  22.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "af_belege",
+  "af_o_ruediger",
+  "af_muenze",
+  "af_zacken",
+  "af_teich",
+  "af_vorsitz",
+  "af_protokoll",
+  "af_saege",
+  "af_frei_gw",
+  "af_frei_hh",
+  "af_kasimir_weg",
+  "af_sturm"
+ ],
+ "nimmt": [
+  "af_umschlag",
+  "af_bild",
+  "af_halm_brav"
+ ],
+ "ende": [
+  "ereignis:e_dreizehn"
+ ],
+ "tot": [
+  "halm"
+ ],
+ "vorspann": [
+  "Der Regen hört auf, als hätte jemand den Hahn zugedreht. Nur die Bäume tropfen noch nach, und die Hecke von Walter tropft nicht.",
+  "Auf der Liegewiese steht ein Schwimmbecken. Es ist himmelblau und so groß wie dein Wohnzimmer. Am Rand sind kleine Lampen, und unten auf dem Boden lächelt ein Delfin aus Mosaik.",
+  "Seit fünf Wochen ist Gießverbot. In dieser Anlage hat man Salat vertrocknen sehen und ihm dabei die Hand gehalten.",
+  "Neun Leute stehen am Fenster. Eine davon geht hinaus. Sie geht sehr aufrecht, wie zum Vorlesen an die Tafel."
+ ],
+ "abspann": [
+  "Zwölf Zwerge. Du hast sie heute Nachmittag gezählt, weil du alles zählst, wenn du nervös bist. Zwölf.",
+  "Jetzt zählst du noch einmal. Der letzte in der hinteren Reihe hat eine rote Mütze. Sie glänzt."
+ ],
+ "personen": {
+  "halm": "bei_halm",
+  "gisela": [
+   5.5,
+   6.5
+  ],
+  "walter": [
+   3.5,
+   6.5
+  ],
+  "swantje": "am_schreibtisch_swantje",
+  "hannes": [
+   7.5,
+   6.5
+  ],
+  "hilde": [
+   9.5,
+   6.5
+  ],
+  "jutta": [
+   16.5,
+   25.5
+  ],
+  "ruediger": [
+   16.5,
+   24.5
+  ],
+  "tarek": "an_den_bienenkaesten"
+ },
+ "fakten": [
+  {
+   "id": "af_becken",
+   "titel": "Das Schwimmbecken",
+   "text": "Zwölfhundert Gießkannen Vereinswasser, mitten im Gießverbot. Jutta hat es sofort zugegeben und jede einzelne Kanne aufgeschrieben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_wasserheft",
+   "titel": "Rindenmulch, flüssig",
+   "text": "Ein Heftchen unter dem Sitzkissen. Jutta hat das Wasser selbst bezahlt, jeden Monat, in Scheinen in die Kasse.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "„Rindenmulch, flüssig, zwölfhundert Kannen.“",
+    "„Bezahlt von: J. P. Grund: Weil ich auch einmal etwas will.“"
+   ]
+  },
+  {
+   "id": "af_nein",
+   "titel": "Ein schwarzer Umschlag, und darin ein Wort",
+   "text": "Er lag unter dem Liegestuhl, leer und feucht. „An die Kasse.“ Innen hat Tinte abgefärbt, spiegelverkehrt und in gerader Schrift. Lesbar sind nur vier Buchstaben und ein Komma: „nein,“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_zweites_blatt",
+   "titel": "In dem Umschlag war noch etwas",
+   "text": "Jutta hat nur das schwarze Bild abgeheftet. Ein Bild färbt aber kein Wort ab. Es lag noch ein Blatt dabei. Davon hat sie mir nichts gesagt.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "af_e_springt",
+   "titel": "Das kleine e springt",
+   "text": "Die „Blattlaus“ und das Protokoll kommen aus derselben Schreibmaschine. Das kleine e steht höher als alle anderen Buchstaben, als wolle es etwas sagen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_blattlaus",
+   "titel": "Swantje schreibt die „Blattlaus“",
+   "text": "Jede Ausgabe, jede Zeile. Über Juttas Becken hatte sie schon eine Überschrift. Sie hat sie wieder gestrichen, weil man über Freunde nicht mit Ausrufezeichen schreibt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_vorsitz_jutta",
+   "titel": "Die Überraschung",
+   "text": "Halm wollte morgen Jutta als neue Vorsitzende vorschlagen. Auf den neu gedruckten Wahlzetteln steht ihr Name. Nur Halm und Swantje wussten davon. Jutta weiß es bis heute nicht.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_jutta_frei",
+   "titel": "Jutta hatte keinen Grund",
+   "text": "Swantje hat sie gehört. Und Halm wollte ihr genau das geben, was sie sich zwölfmal nicht zu wünschen traute. Wer so beschenkt wird, erschlägt niemanden.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "af_schrank_socken",
+   "titel": "Zwölf Paar dicke Socken",
+   "text": "In Rüdigers Laube hängen drei Wintermäntel. Daneben liegen zwölf Paar dicke Socken und ein Weihnachtsbaum aus Draht. Niemand braucht im August einen Weihnachtsbaum.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "af_rechnung",
+   "titel": "Die Rechnung über vier Fuhren Erde",
+   "text": "Sie klebt innen an der Schranktür. Quer darüber steht in Halms Schrift: „Teich zu. Heinz ist weg.“",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "af_wohnt",
+   "titel": "Rüdiger wohnt hier",
+   "text": "Seit zwei Jahren, Sommer wie Winter. Eine andere Adresse hat er nicht. Vorige Woche stand Halm vor der Laube und maß die Tür. Rüdiger dachte: Jetzt bin ich dran.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_vier_voelker",
+   "titel": "Der Blumenkasten summt",
+   "text": "Tarek hat vier Bienenvölker. Erlaubt sind drei. Das vierte wohnt unter den Geranien und hat eine eigene kleine Fahne.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "af_tarek_schweigt",
+   "titel": "Tarek weiß etwas",
+   "text": "Er will nicht sagen, ob Rüdiger in der Hängematte lag. „Wenn ich dir sage, was ich gehört habe, dann fragst du, warum er dort so gut schläft.“",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "af_ruediger_nah",
+   "titel": "Zwei Stühle und das Zwergenregal",
+   "text": "Rüdiger war beim Gewitter lange im Geräteschuppen, ganz allein mit den Zwergen. „Hab sie zurechtgerückt“, sagt er. Mehr nicht.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "rand4",
+   "ort": [
+    17.5,
+    22.5
+   ],
+   "titel": "Der Beckenrand",
+   "text": [
+    "Die halbe Plane hängt noch fest. Auf dem Wasser schwimmen drei Rosenblätter, ein Maiskolben und eine gelbe Badeente. Der Maiskolben ist abgenagt."
+   ],
+   "handgriffe": [
+    {
+     "id": "finger4",
+     "text": "Die Hand hineinhalten",
+     "zeilen": [
+      "Warm. Du denkst an deine Brennnesseln und an den August. Dann ziehst du die Hand sehr dienstlich wieder heraus."
+     ]
+    },
+    {
+     "id": "rechnen4",
+     "text": "Das Wasser ausrechnen",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Zwölfhundert. Auf die Kanne genau. Darf ich es selbst eintragen? Ich schreibe schöner als du."
+      }
+     ],
+     "gibt": [
+      "af_becken"
+     ],
+     "wenn": [
+      "thema:jutta_pool"
+     ],
+     "raetsel": "r_wasser"
+    }
+   ]
+  },
+  {
+   "id": "liege4",
+   "ort": "liegestuhl",
+   "titel": "Der Liegestuhl",
+   "text": [
+    "Neben dem Kissen steckt ein Heft über Kreuzfahrten. Norwegen, Madeira, einmal rund um alles. An jedem Preis steht mit Bleistift, wie viele Jahre Jutta dafür sparen müsste. Unter dem Kissen steckt noch ein Heft."
+   ],
+   "gibt": [
+    "af_wasserheft"
+   ],
+   "wenn": [
+    "af_becken"
+   ],
+   "handgriffe": [
+    {
+     "id": "unten4",
+     "text": "Unter den Liegestuhl leuchten",
+     "zeilen": [
+      "Vier Buchstaben und ein Komma. Du wendest den Umschlag hin und her. Dann ruft dich jemand, und du steckst ihn ein."
+     ],
+     "gibt": [
+      "af_nein"
+     ],
+     "raetsel": "r_liege"
+    }
+   ]
+  },
+  {
+   "id": "zweistuhl4",
+   "ort": [
+    17.5,
+    24.5
+   ],
+   "titel": "Ein zweiter Stuhl",
+   "text": [
+    "Neben dem Liegestuhl steht ein Angelhocker. Er steht schon länger da, denn das Gras darunter ist gelb. Auf dem Sitz liegt ein Zettel: „Für R. Man muss ja nicht baden. J.“"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schuhe4",
+   "ort": [
+    15.5,
+    24.5
+   ],
+   "titel": "Ein Paar nasse Schuhe",
+   "text": [
+    "Rüdiger hat sie ausgezogen und hält die Füße ins Wasser. Er sieht den Delfin an. Es ist das erste Mal seit März, dass er lächelt. Dann sieht er dich, und das Lächeln steigt aus."
+   ],
+   "wenn": [
+    "af_becken"
+   ],
+   "handgriffe": [
+    {
+     "id": "nach4",
+     "text": "Ihm folgen, als er geht",
+     "zeilen": [
+      "Er öffnet die Laube mit einem Schlüssel, den er um den Hals trägt. Er zieht Hausschuhe an und hängt die Weste auf einen Bügel. So kommt niemand in ein Gartenhäuschen. So kommt man heim."
+     ],
+     "gibt": [
+      "m_hausschuhe"
+     ],
+     "raetsel": "l_ruediger"
+    }
+   ]
+  },
+  {
+   "id": "bett4",
+   "ort": "laubenbett",
+   "titel": "Ein sehr ordentliches Bett",
+   "text": [
+    "Die Decke ist glatt gestrichen. Auf dem Nachttisch liegen eine Brille, ein Buch über Karpfen und ein Wecker. Er steht auf fünf, damit Rüdiger wach ist, bevor die anderen kommen."
+   ],
+   "wenn": [
+    "m_hausschuhe"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "platte4",
+   "ort": "laubenplatte",
+   "titel": "Die Kochplatte",
+   "text": [
+    "Ein Topf, ein Teller, eine Gabel. Und zwei Tassen. In der zweiten liegt Staub. Dann siehst du genauer hin: Es ist kein Staub. Es ist Fischfutter."
+   ],
+   "wenn": [
+    "m_hausschuhe"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "schrank4",
+   "ort": "am_kleiderschrank",
+   "titel": "Der Kleiderschrank",
+   "text": [
+    "Er ist so groß, dass man die Laube darum herumgebaut haben muss. Drinnen riecht es nach Wolle und Dezember."
+   ],
+   "gibt": [
+    "af_schrank_socken"
+   ],
+   "wenn": [
+    "m_hausschuhe"
+   ],
+   "handgriffe": [
+    {
+     "id": "tuer4",
+     "text": "Die Innenseite der Tür ansehen",
+     "zeilen": [
+      "Ein Foto von einem sehr großen Karpfen. Er blickt etwas streng. Darunter klebt eine Rechnung, mit viel zu viel Klebstoff, als sollte sie nie wieder jemand umdrehen."
+     ],
+     "gibt": [
+      "af_rechnung"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blume4",
+   "ort": "bienenkasten_3",
+   "titel": "Die Bienenkästen",
+   "text": [
+    "Gelb, blau, grün, zugedeckt mit Halms karierter Decke. Der Blumenkasten daneben hat seine eigene Decke. Sie ist kleiner und hat eine Schleife."
+   ],
+   "gibt": [
+    "af_vier_voelker"
+   ],
+   "handgriffe": [
+    {
+     "id": "horchen4",
+     "text": "Das Ohr an den gelben Kasten legen",
+     "zeilen": [
+      "Ein tiefes, gleichmäßiges Summen. Obendrauf steht das kleine Gerät mit der Socke. Ein rotes Lämpchen leuchtet. Es läuft immer noch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haengt4",
+   "ort": "haengematte",
+   "titel": "Die Hängematte",
+   "text": [
+    "Tropfnass. Sie hat eine Mulde, die genau so lang ist wie Rüdiger. So eine Mulde bekommt man nicht an einem Wochenende."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kasten4",
+   "ort": "schaukasten",
+   "titel": "Der Schaukasten",
+   "text": [
+    "Hinter der beschlagenen Scheibe hängt die „Blattlaus“. „Wer hat heimlich gegossen?“ Der Artikel ist fertig geschrieben und mit einem einzigen dicken Strich wieder gelöscht."
+   ],
+   "wenn": [
+    "af_becken"
+   ],
+   "handgriffe": [
+    {
+     "id": "vergleich4",
+     "text": "Die Schrift mit dem Protokoll vergleichen",
+     "zeilen": [
+      "Du nimmst das Blatt mit. „Entnahme nur mit Formular“, steht auf der Scheibe. Du sagst leise Entschuldigung. Zu wem, weißt du auch nicht."
+     ],
+     "gibt": [
+      "af_e_springt"
+     ],
+     "raetsel": "r_schrift"
+    }
+   ]
+  },
+  {
+   "id": "zettel4",
+   "ort": [
+    9.5,
+    3.5
+   ],
+   "titel": "Ein Stapel Wahlzettel",
+   "text": [
+    "Dreißig Stück, noch mit einer Banderole. „Wahl des Vorsitzes. Zur Wahl steht: Jutta Pfennig.“ Darunter hat Swantje ein winziges Sternchen getippt, nur zum Spaß."
+   ],
+   "wenn": [
+    "thema:swantje_wahl"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "zwerg4",
+   "ort": "am_zwergenregal",
+   "titel": "Das Zwergenregal",
+   "text": [
+    "Der dritte Zwerg im Garten. Das unerlaubte Winken. Die ausgestreckte Zunge. Du leuchtest sie ab, einen nach dem anderen, und zählst dabei halblaut mit."
+   ],
+   "gibt": [
+    "m_zwerg"
+   ],
+   "wenn": [
+    "af_jutta_frei",
+    "af_tarek_schweigt"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "bank4",
+   "ort": "an_der_belegkiste",
+   "titel": "Die Kiste mit den Belegen",
+   "text": [
+    "Du hebst den Deckel an. Steuererklärungen, zehn Jahrgänge, obenauf eine frisch zerknitterte. Jutta war heute Nacht also schon wieder hier und hat nach Belegen für ihr Wasser gesucht. Du klappst den Deckel zu. Niemand sieht da freiwillig hinein."
+   ],
+   "wenn": [
+    "af_becken"
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "jutta",
+   "gruss": [
+    {
+     "wer": "jutta",
+     "text": "Schreib es auf. Zwölf Uhr einunddreißig, geständig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jutta_pool",
+     "frage": "Das ist kein Rindenmulch, Jutta.",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Nein. Das ist ein Schwimmbecken. Mit Vereinswasser. Mitten im Gießverbot. Ich habe es drei Wochen lang jede Nacht gefüllt, eine Stunde lang, ganz leise."
+      },
+      "Sie sagt es so schnell, dass du gar keine Frage dazu findest. So hat noch nie jemand vor dir gestanden.",
+      {
+       "wer": "jutta",
+       "text": "Und jetzt rechnen wir es aus. Ich will nicht, dass da „viel“ steht. „Viel“ ist keine Zahl."
+      }
+     ]
+    },
+    {
+     "id": "jutta_warum4",
+     "frage": "Warum hast du es gebaut?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Ich habe vierzehn Jahre lang für alle anderen gerechnet. Da wollte ich einmal etwas haben, das sich nicht rechnet."
+      },
+      {
+       "wer": "jutta",
+       "text": "Morgens um fünf schwimme ich drei Bahnen. Da fragt mich keiner nach einem Beleg."
+      }
+     ],
+     "wenn": [
+      "af_becken"
+     ]
+    },
+    {
+     "id": "jutta_halm4",
+     "frage": "Wusste Halm davon?",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Er hat die Plane vermessen. Zweimal. Und dann gesagt: „Rindenmulch. Soso.“"
+      },
+      {
+       "wer": "jutta",
+       "text": "Ich dachte, er sagt es morgen. Vor allen. Mit dem Zwerg unterm Arm. Davor hatte ich Angst, das gebe ich zu. Das kannst du auch aufschreiben."
+      },
+      "Du schreibst es auf. Du bist fast dankbar. Endlich sagt hier jemand die Wahrheit, ohne dass man daran ziehen muss."
+     ],
+     "wenn": [
+      "af_becken"
+     ]
+    },
+    {
+     "id": "jutta_umschlag4",
+     "frage": "In dem schwarzen Umschlag war noch etwas, oder?",
+     "zeilen": [
+      "Sie sieht den Umschlag an und dann ihre Hände.",
+      {
+       "wer": "jutta",
+       "text": "Nur das Bild. Beleg vierhundertzwölf. Warum?"
+      },
+      {
+       "wer": "ich",
+       "text": "Innen steht ein Wort."
+      },
+      {
+       "wer": "jutta",
+       "text": "Dann war der schon gebraucht. Die Leute sind so sparsam geworden."
+      },
+      "Es ist eine gute Antwort. Du schreibst sie auf und denkst nicht weiter darüber nach."
+     ],
+     "wenn": [
+      "af_nein",
+      "af_belege"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_nein",
+      "af_belege"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Es ist spät. Können wir das morgen abheften?"
+      },
+      "Zum ersten Mal in dieser Nacht will sie etwas verschieben."
+     ],
+     "gibt": [
+      "af_zweites_blatt"
+     ]
+    },
+    {
+     "fakt": [
+      "af_wasserheft"
+     ],
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Den letzten Satz musst du nicht vorlesen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "jutta",
+     "text": "Das gehört nicht zum Wasser."
+    }
+   ]
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    {
+     "wer": "swantje",
+     "text": "Es schwimmt eine Ente darin. Hast du die Ente gesehen? So etwas kann man nicht erfinden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "swantje_wusste4",
+     "frage": "Du wusstest von dem Becken.",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Ich wusste, dass Mulch keine Wellen macht. Mehr nicht."
+      },
+      "Sie rückt die „Blattlaus“ von gestern unter eine Tasse. Zu spät."
+     ],
+     "wenn": [
+      "af_becken"
+     ]
+    },
+    {
+     "id": "swantje_laus4",
+     "frage": "Dein kleines e springt, Swantje.",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Das ist ein Skandal."
+      },
+      {
+       "wer": "ich",
+       "text": "Swantje."
+      },
+      {
+       "wer": "swantje",
+       "text": "Gut geschrieben, oder?"
+      },
+      "Sie zieht einen Kugelschreiber aus dem Haar und legt ihn vor dich hin wie eine Dienstwaffe. „Seit sechs Jahren“, sagt sie. „Einer musste ja schreiben, was hier alle wissen. Aber das Becken habe ich gestrichen. Die Überschrift war gut. Jutta ist besser.“"
+     ],
+     "gibt": [
+      "af_blattlaus"
+     ],
+     "wenn": [
+      "af_e_springt"
+     ]
+    },
+    {
+     "id": "swantje_wahl",
+     "frage": "Und die neuen Wahlzettel? Was ist die Überraschung?",
+     "zeilen": [
+      "Sie sieht sich um. Dann flüstert sie, und ihre Augen werden nass.",
+      {
+       "wer": "swantje",
+       "text": "Er wollte aufhören. Nach zweiundzwanzig Jahren. Auf dem Zettel steht nur noch ein Name, und es ist ihrer. Jutta. „Sie kann es besser“, hat er gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Weiß sie das?"
+      },
+      {
+       "wer": "swantje",
+       "text": "Niemand weiß es. Nur er und ich. Es sollte morgen früh eine Überraschung sein."
+      },
+      "Durch das Fenster sieht man Jutta am Becken stehen. Sie zieht mit einem Netz Rosenblätter aus dem Wasser, eines nach dem anderen.",
+      {
+       "wer": "swantje",
+       "text": "Soll ich es ihr sagen?"
+      }
+     ],
+     "gibt": [
+      "af_vorsitz_jutta"
+     ],
+     "wenn": [
+      "af_blattlaus"
+     ]
+    },
+    {
+     "id": "swantje_raetsel4",
+     "frage": "Du hattest daraus ein Rätsel gemacht, hast du gesagt.",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Ach, das. Für ein Nachtradio, das wir beide hören, Jutta und ich. Da schickt man Rätsel ein, und sie lesen sie vor. Ich habe seinen Zettel hingeschickt. Damit sie es am Radio erraten kann, verstehst du? Es kam nie etwas zurück."
+      },
+      "Du nickst. Es klingt nett. Radio ist nicht dein Fach."
+     ],
+     "wenn": [
+      "af_vorsitz_jutta"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_becken"
+     ],
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "„Tiefe Wasser im Rindenmulch.“ Das war die Überschrift. Ich trauere ihr immer noch nach."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Dazu schreibt die „Blattlaus“ nichts."
+    }
+   ]
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    {
+     "wer": "ruediger",
+     "text": "Wasser."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ruediger_wasser4",
+     "frage": "Du wusstest es auch?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Seit drei Wochen. Man riecht das. Ich habe nachts daneben gesessen. Dann stand da auf einmal ein Hocker."
+      },
+      {
+       "wer": "ruediger",
+       "text": "Wir haben nie darüber geredet."
+      }
+     ]
+    },
+    {
+     "id": "ruediger_schlaf4",
+     "frage": "Und in der Ruheprobe?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Geschlafen. Ich schlafe da gut. Besser als drinnen."
+      },
+      {
+       "wer": "ich",
+       "text": "Kann das jemand bezeugen?"
+      },
+      {
+       "wer": "ruediger",
+       "text": "Tarek. Aber der sagt es nicht. Der ist ein Freund."
+      }
+     ],
+     "wenn": [
+      "af_wohnt"
+     ]
+    },
+    {
+     "id": "ruediger_zwerge4",
+     "frage": "Du warst beim Gewitter lange im Geräteschuppen.",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Zwei Stühle. Und die Zwerge. Hab sie zurechtgerückt."
+      },
+      "Er sieht dabei zur Seite. Bis jetzt hat er dir beim Schweigen immer in die Augen gesehen."
+     ],
+     "gibt": [
+      "af_ruediger_nah"
+     ],
+     "wenn": [
+      "af_wohnt"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "af_rechnung"
+     ],
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Nicht umdrehen. Vorn reicht."
+      }
+     ],
+     "wenn": [
+      "af_wohnt"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm."
+    }
+   ]
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Sie haben sich beruhigt. Hörst du? Sie summen wieder in einem Ton."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tarek_kasten4",
+     "frage": "Der Blumenkasten hat eine eigene Decke.",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Das vierte Volk. Ich konnte sie nicht wegschicken. Sie waren schon müde, als sie kamen."
+      },
+      {
+       "wer": "tarek",
+       "text": "Halm war einmal hier und hat gezählt. „Drei“, hat er gesagt und dabei genau auf den Blumenkasten gesehen. Ich verstehe das bis heute nicht."
+      }
+     ],
+     "wenn": [
+      "af_vier_voelker"
+     ]
+    },
+    {
+     "id": "tarek_matte4",
+     "frage": "Lag Rüdiger in der Ruheprobe hier?",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Wenn ich dir sage, was ich gehört habe, dann fragst du, warum er dort so gut schläft. Und dann fragst du, wo er sonst schläft."
+      },
+      {
+       "wer": "ich",
+       "text": "Das weiß ich schon."
+      },
+      {
+       "wer": "tarek",
+       "text": "Von ihm?"
+      },
+      {
+       "wer": "ich",
+       "text": "Von seinem Schrank."
+      },
+      "Tarek schüttelt langsam den Kopf. „Dann sage ich es erst, wenn er es mir erlaubt“, sagt er. „Bienen verraten auch keinen.“"
+     ],
+     "gibt": [
+      "af_tarek_schweigt"
+     ],
+     "wenn": [
+      "af_wohnt"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Leiser, bitte."
+    }
+   ]
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    {
+     "wer": "gisela",
+     "text": "Ein Becken! Und ich habe meine Petunien mit Spülwasser gegossen!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "gisela_bad4",
+     "frage": "Bist du ihr böse?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Ja. Nein. Meinst du, man darf einmal hinein?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Morgen. Haltung geht nur bis Mitternacht."
+    }
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Ich habe ihr die Kacheln geliefert. Hundertzwölf Pakete. „Bücher“, stand darauf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_ruf4",
+     "frage": "Und du hast nichts gesagt?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Es stand Bücher darauf."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Zurück an Absender."
+    }
+   ]
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    {
+     "wer": "hannes",
+     "text": "Jetzt noch jemand einen Teller? Wasser macht hungrig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hannes_fisch4",
+     "frage": "Was weißt du über Rüdiger?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Der isst jeden Abend bei mir. Auch im Januar. Ich habe mich nie gefragt, wo er im Januar herkommt. Komisch, oder?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Erst mal eine Gurke."
+    }
+   ]
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Ich habe es natürlich gesehen, Kindchen. Den Delfin auch. Er hat ein bisschen Ähnlichkeit mit meinem zweiten Mann."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_licht4",
+     "frage": "Was siehst du nachts noch von deinem Fenster aus?",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Licht in der Laube vom Rüdiger. Jeden Abend. Und Halm, der auf dem Weg steht und wartet, bis es ausgeht. Dann ging er heim."
+      },
+      "Sie lutscht eine Weile. „Ich dachte immer, er überwacht ihn“, sagt sie. „Aber so sieht man niemanden an, den man überwacht.“"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Das ist schön, Kindchen. Leg es zu den anderen."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_ruediger",
+   "person": "ruediger",
+   "titel": "Rüdiger und das lange Schweigen",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ruediger",
+       "text": "Hm."
+      },
+      "Das war die Eröffnung."
+     ],
+     "hilfe": "Er sagt, er sei nur am Wochenende hier. Was sagt der Schrank?",
+     "behauptungen": [
+      {
+       "text": "Ich angle.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Früher. Jetzt sitze ich nur noch."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich bin nur am Wochenende hier.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Und mittwochs. Und dazwischen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Drei Wintermäntel, zwölf Paar Socken. Und ein Weihnachtsbaum, Rüdiger."
+        },
+        "Er sagt lange nichts. Dann sagt er: „Mit Beleuchtung.“ Und dann: „Zwei Jahre.“"
+       ],
+       "bricht": [
+        "af_schrank_socken"
+       ]
+      },
+      {
+       "text": "Die Tür quietscht.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Absichtlich. Dann hört man, wer kommt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ruediger",
+       "text": "Meine Schwester hat das Haus verkauft. Ich hatte den Garten. Mehr war nicht."
+      }
+     ],
+     "hilfe": "Er hat keine andere Adresse. Und Halm hat vorige Woche die Tür gemessen.",
+     "behauptungen": [
+      {
+       "text": "Die Sache mit dem Teich ist vergessen.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Erde drauf."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Du hast die Rechnung in den Schrank geklebt. Du siehst sie jeden Morgen, bevor du die Socken nimmst."
+        },
+        {
+         "wer": "ruediger",
+         "text": "„Heinz ist weg.“ Drei Wörter. Er hat ihn nicht einmal begraben lassen. Er hat einfach zugemacht."
+        }
+       ],
+       "bricht": [
+        "af_rechnung"
+       ]
+      },
+      {
+       "text": "Halm stand vorige Woche an meiner Tür.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Mit dem Zollstock. Zweimal."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe ihm Dünger gebracht.",
+       "mehr": [
+        {
+         "wer": "ruediger",
+         "text": "Hingestellt. Das habe ich schon gesagt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "af_schrank_socken",
+    "af_rechnung"
+   ],
+   "gibt": [
+    "af_wohnt"
+   ],
+   "falsch": [
+    "Rüdiger sieht dich an, als hättest du einen Stein ins Wasser geworfen.",
+    {
+     "wer": "ruediger",
+     "text": "Nein."
+    }
+   ],
+   "abbruch": [
+    "Er steht auf und bindet eine Angelfliege. Es dauert zwanzig Minuten. Danach setzt er sich wieder hin und nickt. Ihr dürft noch einmal."
+   ],
+   "ende": [
+    {
+     "wer": "ruediger",
+     "text": "Ich habe gedacht: Morgen sagt er es allen. Und dann stehe ich mit dem Schrank auf der Straße."
+    },
+    {
+     "wer": "ich",
+     "text": "Und dann?"
+    },
+    {
+     "wer": "ruediger",
+     "text": "Dann bin ich eingeschlafen."
+    },
+    "Es ist das schlechteste Alibi, das du je gehört hast. Du würdest es ihm gern glauben."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_wasser",
+   "art": "schloss",
+   "titel": "Wie viel Rindenmulch ist das?",
+   "text": [
+    "Vier Meter lang, zweieinhalb Meter breit und eins zwanzig tief. Eine Gießkanne fasst zehn Liter, und in einen Kubikmeter passen hundert davon. Wie viele Gießkannen sind im Becken?"
+   ],
+   "hilfen": [
+    "Vier mal zweieinhalb sind zehn. Und das mal eins Komma zwei.",
+    "Zwölf Kubikmeter, und jeder hat hundert Kannen.",
+    "Zwölfhundert."
+   ],
+   "geloest": [
+    "Jutta schreibt die Zahl auf, unterstreicht sie zweimal und atmet aus. Sie sieht zehn Jahre jünger aus. Wer eine kleine Schuld loswird, kann eine große besser tragen. Den Gedanken schreibst du auf und weißt nicht, wohin damit."
+   ],
+   "loesung": "1200"
+  },
+  {
+   "id": "r_liege",
+   "art": "handgriff",
+   "titel": "Unter dem Liegestuhl",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "m_liege"
+   ],
+   "szene": {
+    "titel": "Unter dem Liegestuhl",
+    "auftrag": "Der Sturm hat hier einiges zusammengeschoben.",
+    "handgriff": "nahaufnahme",
+    "grund": "gras",
+    "licht": "dunkel",
+    "streu": [
+     "laub",
+     "zweig",
+     "bluete"
+    ],
+    "menge": 16,
+    "dinge": [
+     {
+      "was": "muschel",
+      "x": 20,
+      "y": 30,
+      "gross": 0.9
+     },
+     {
+      "was": "laub",
+      "x": 60,
+      "y": 44,
+      "gross": 1.3,
+      "lose": true,
+      "ueber": "umschlag"
+     }
+    ],
+    "funde": [
+     {
+      "was": "umschlag",
+      "x": 60,
+      "y": 44,
+      "gross": 1.2,
+      "farbe": "1E1E22",
+      "sicht": "offen",
+      "id": "umschlag",
+      "name": "Ein schwarzer Umschlag",
+      "text": "Leer. Vorn steht in hellen Druckbuchstaben: „An die Kasse.“"
+     },
+     {
+      "was": "fleck",
+      "x": 30,
+      "y": 70,
+      "gross": 0.8,
+      "sicht": "uv",
+      "id": "abdruck",
+      "name": "Abgefärbte Tinte",
+      "text": "Du klappst den Umschlag auf und hältst ihn unter das blaue Licht. Spiegelverkehrt steht da: „nein,“ mit einem Komma."
+     },
+     {
+      "was": "muenze",
+      "x": 78,
+      "y": 26,
+      "gross": 0.6,
+      "sicht": "lampe",
+      "noetig": false,
+      "id": "sterne",
+      "name": "Ein Zehncentstück",
+      "text": "Es klebt auf einem Zettel: „Gefunden am Dienstag. Gehört wem?“ Jutta hebt sogar fremdes Geld auf und fragt danach."
+     }
+    ],
+    "ende": "Ein leerer Umschlag und ein Wort, das nicht zu dem schwarzen Bild gehört."
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_ruediger",
+   "titel": "Wohin geht Rüdiger?",
+   "text": [
+    "Er geht langsam, und er hört gut. Wer jahrelang auf Fische gewartet hat, bemerkt jede Welle."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "ruediger",
+    "start": "an_der_plane",
+    "schwer": "leicht",
+    "ich": [
+     15.5,
+     22.5
+    ],
+    "weg": [
+     {
+      "ort": "liege_tor",
+      "pause": 2
+     },
+     [
+      18.5,
+      18.5
+     ],
+     {
+      "ort": "lauben_tuer",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_kleiderschrank",
+      "pause": 3
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "ruediger",
+     "text": "Nein."
+    },
+    "Er setzt sich wieder ans Becken und hält die Füße hinein. Ihr schweigt eine Weile zusammen. Dann steht er noch einmal auf."
+   ],
+   "verloren": [
+    "Der Nebenweg ist leer. Irgendwo quietscht eine Tür, und irgendwo quietscht eine Hecke. Du gehst zurück und wartest, bis er seine Schuhe holt."
+   ]
+  },
+  {
+   "id": "r_schrift",
+   "art": "auswahl",
+   "titel": "Zwei Blätter, eine Maschine",
+   "text": [
+    "Links die „Blattlaus“, rechts das Protokoll. Welche beiden Merkmale haben sie gemeinsam?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    1,
+    3
+   ],
+   "optionen": [
+    "Beide sind auf kariertem Papier getippt.",
+    "Das kleine e steht ein Stück höher als alle anderen Buchstaben.",
+    "Der Rand ist bei beiden mit dem Lineal gezogen.",
+    "Hinter jedem dritten Satz steht ein Punkt, der ein kleines Loch ins Papier schlägt.",
+    "Beide sind mit „Eine Freundin der Wahrheit“ unterschrieben."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "af_vorsitz_jutta",
+    "af_muenze"
+   ],
+   "zeilen": [
+    "Jutta hat ein Alibi, das man hören konnte. Und Halm wollte ihr morgen den ganzen Verein schenken.",
+    "Du siehst sie draußen am Becken stehen. Sie hat heute einen Freund verloren und weiß noch nicht einmal, was für einen. Du streichst ihren Namen durch. Du bist erleichtert, denn du magst sie."
+   ],
+   "gibt": [
+    "af_jutta_frei"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_becken",
+   "text": "Sprich mit Jutta. Sie wartet am Becken.",
+   "hilfen": [
+    "Sie steht an ihrem Liegestuhl und hat schon einen Kugelschreiber in der Hand.",
+    "Frag sie nach dem Becken und rechne dann mit ihr das Wasser aus."
+   ],
+   "fertig": [
+    "af_becken"
+   ]
+  },
+  {
+   "id": "z_liege",
+   "text": "Sieh dir die Stelle unter dem Liegestuhl an.",
+   "hilfen": [
+    "Der Wind hat dort alles Mögliche hingeweht. Nimm die Lampe mit dem blauen Licht."
+   ],
+   "wenn": [
+    "af_becken"
+   ],
+   "fertig": [
+    "raetsel:r_liege"
+   ]
+  },
+  {
+   "id": "z_folgen",
+   "text": "Rüdiger sieht ins Wasser. Gleich wird er gehen. Folge ihm.",
+   "hilfen": [
+    "Tippe Rüdigers Schuhe an, die am Beckenrand stehen, und halte Abstand.",
+    "Wenn er stehen bleibt, bleib auch stehen. Er dreht sich um, bevor er eine Tür öffnet."
+   ],
+   "wenn": [
+    "af_becken"
+   ],
+   "fertig": [
+    "raetsel:l_ruediger"
+   ]
+  },
+  {
+   "id": "z_laube",
+   "text": "Rüdiger hat Hausschuhe angezogen. Sieh dich in der Laube um.",
+   "hilfen": [
+    "Ein so kleines Haus und ein so großer Schrank.",
+    "Öffne den Kleiderschrank. Sieh dir auch die Innenseite der Tür an."
+   ],
+   "wenn": [
+    "raetsel:l_ruediger"
+   ],
+   "fertig": [
+    "af_schrank_socken",
+    "af_rechnung"
+   ]
+  },
+  {
+   "id": "z_ruediger",
+   "text": "Befrage Rüdiger. Langsam.",
+   "hilfen": [
+    "Halte ihm die Socken vor und danach die Rechnung."
+   ],
+   "wenn": [
+    "af_schrank_socken",
+    "af_rechnung"
+   ],
+   "fertig": [
+    "af_wohnt"
+   ]
+  },
+  {
+   "id": "z_tarek",
+   "text": "Rüdiger sagt, er habe geschlafen. Frag Tarek.",
+   "hilfen": [
+    "Tarek ist im Teichgarten bei seinen Bienen."
+   ],
+   "wenn": [
+    "af_wohnt"
+   ],
+   "fertig": [
+    "af_tarek_schweigt"
+   ]
+  },
+  {
+   "id": "z_laus",
+   "text": "Swantje wusste vom Becken. Woher weiß die „Blattlaus“ eigentlich immer alles?",
+   "hilfen": [
+    "Im Schaukasten am Hauptweg hängt die neueste Ausgabe. Vergleiche die Schrift."
+   ],
+   "wenn": [
+    "af_becken"
+   ],
+   "fertig": [
+    "raetsel:r_schrift"
+   ]
+  },
+  {
+   "id": "z_swantje4",
+   "text": "Das kleine e springt. Sprich mit Swantje.",
+   "hilfen": [
+    "Sie sitzt im Vereinsheim an der Schreibmaschine. Zeig ihr die beiden Blätter.",
+    "Danach frag sie nach den neuen Wahlzetteln. Sie platzt fast."
+   ],
+   "wenn": [
+    "raetsel:r_schrift"
+   ],
+   "fertig": [
+    "af_vorsitz_jutta"
+   ]
+  },
+  {
+   "id": "z_schuppen",
+   "text": "Rüdiger war beim Gewitter lange bei den Zwergen. Warum?",
+   "hilfen": [
+    "Geh in den Geräteschuppen und zähl nach."
+   ],
+   "wenn": [
+    "af_jutta_frei",
+    "af_tarek_schweigt"
+   ],
+   "fertig": [
+    "ereignis:e_dreizehn"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "imkerstuhl",
+   "zeilen": [
+    "Auf der Lehne hängt eine Geige in einem Wachstuch. Sie ist trocken. Tarek ist es nicht."
+   ]
+  },
+  {
+   "id": "regentonne",
+   "zeilen": [
+    "Bis zum Rand voll, zum ersten Mal seit fünf Wochen. Jemand hat ein Schiffchen aus einem Formular gefaltet und schwimmen lassen."
+   ]
+  },
+  {
+   "id": "wegbank",
+   "zeilen": [
+    "Auf der Lehne steht: „Gestiftet von einem Mitglied, das nicht genannt werden will.“ Die Schrift ist mit dem Lineal gezogen."
+   ]
+  },
+  {
+   "id": "stuhlstapel",
+   "zeilen": [
+    "Vier nasse Stühle und obenauf ein Handtuch. Jutta hat sogar den Stühlen eins gegeben."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_sagen",
+   "zeilen": [
+    "Swantje hält dir einen Wahlzettel hin. Juttas Name steht in der Mitte, umrahmt wie ein Geburtstag."
+   ],
+   "wenn": [
+    "af_vorsitz_jutta"
+   ],
+   "titel": "Soll sie es wissen?",
+   "wahl": {
+    "frage": "Was machst du?",
+    "optionen": [
+     {
+      "id": "warten",
+      "text": "Noch nicht. Nicht in dieser Nacht.",
+      "zeilen": [
+       "„Du hast recht“, sagt Swantje. „Es würde ihr das Herz brechen.“ Sie legt den Stapel in die Schublade und schließt zweimal ab."
+      ],
+      "gibt": [
+       "g_af_jutta_warten"
+      ]
+     },
+     {
+      "id": "selbst",
+      "text": "Ich frage sie, ob sie den Vorsitz je gewollt hätte.",
+      "zeilen": [
+       "Du gehst zu ihr ans Becken und fragst. Sie fischt weiter nach Rosenblättern. „Ich?“, sagt sie. „Nein. Das hat er schon richtig gesehen.“ Du wunderst dich über den Satz. Dann denkst du an Rüdiger."
+      ],
+      "gibt": [
+       "g_af_jutta_ahnt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "e_dreizehn",
+   "zeilen": [
+    "Elf. Zwölf. Dreizehn.",
+    "Der letzte steht ganz hinten, halb hinter dem mit der Zunge. Er ist aus Ton, hat eine Laterne oder etwas Ähnliches in der Hand und eine Mütze in frischem Rot. Als du sie berührst, bleibt etwas an deinem Finger kleben.",
+    "Hinter dir knarrt die Tür. „Ich kann das erklären“, sagt Rüdiger. Es ist der längste Satz, den er heute freiwillig gesagt hat."
+   ],
+   "wenn": [
+    "m_zwerg"
+   ],
+   "titel": "Dreizehn",
+   "personen": {
+    "ruediger": [
+     19.5,
+     5.5
+    ]
+   }
+  }
+ ]
+}
