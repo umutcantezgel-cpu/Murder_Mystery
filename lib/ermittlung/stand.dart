@@ -437,7 +437,10 @@ class ErmittlungsStand extends ChangeNotifier {
     return falsch;
   }
 
-  bool get zuEnde => _gilt(kapitel.ende.isEmpty ? const ['bericht'] : kapitel.ende) && anstehend == null && offeneWahl == null && entschieden == null;
+  /// Der Fall des Kapitels ist gelöst; vielleicht geschieht danach noch etwas.
+  bool get geschafft => _gilt(kapitel.ende.isEmpty ? const ['bericht'] : kapitel.ende);
+
+  bool get zuEnde => geschafft && anstehend == null && offeneWahl == null && entschieden == null;
 
   /// Fakten am Rand: gefunden und gesamt.
   (int, int) get amRand => (kapitel.fakten.where((f) => f.amRand && weiss(f.id)).length, kapitel.fakten.where((f) => f.amRand).length);

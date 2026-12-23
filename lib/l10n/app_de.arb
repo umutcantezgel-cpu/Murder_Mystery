@@ -7136,5 +7136,13 @@
   "ermittlung_faden": "Was gehört zusammen?",
   "@ermittlung_faden": {},
   "ermittlung_leerer_platz": "Notiz hierher",
-  "@ermittlung_leerer_platz": {}
+  "@ermittlung_leerer_platz": {},
+  "gemeinsam_tut_liest": "hört gerade zu",
+  "@gemeinsam_tut_liest": {"description": "Gemeinsam ermitteln"},
+  "gemeinsam_weghoeren": "Nicht zuhören",
+  "@gemeinsam_weghoeren": {"description": "Gemeinsam ermitteln"},
+  "gemeinsam_zurueck_runde": "Zu eurer Runde",
+  "@gemeinsam_zurueck_runde": {"description": "Gemeinsam ermitteln"},
+  "gemeinsam_weiter_kapitel": "Weiterspielen: {titel}",
+  "@gemeinsam_weiter_kapitel": {"description": "Gemeinsam ermitteln", "placeholders": {"titel": {"type": "String"}}}
 }

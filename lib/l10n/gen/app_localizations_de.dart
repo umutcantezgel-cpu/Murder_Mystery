@@ -7624,4 +7624,18 @@ class LDe extends L {
 
   @override
   String get ermittlung_leerer_platz => 'Notiz hierher';
+
+  @override
+  String get gemeinsam_tut_liest => 'hört gerade zu';
+
+  @override
+  String get gemeinsam_weghoeren => 'Nicht zuhören';
+
+  @override
+  String get gemeinsam_zurueck_runde => 'Zu eurer Runde';
+
+  @override
+  String gemeinsam_weiter_kapitel(String titel) {
+    return 'Weiterspielen: $titel';
+  }
 }

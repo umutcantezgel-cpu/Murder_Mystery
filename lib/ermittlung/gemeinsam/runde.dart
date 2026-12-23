@@ -10,12 +10,22 @@ import '../kapitel.dart';
 import '../stand.dart';
 import 'abgleich.dart';
 
+/// Unter dieser Kennung liegt der Stand, den eine Runde in [kapitel] hat.
+String rundenPlatz(String kapitel) => '$kapitel@runde';
+
 /// Kurze Zurufe, wenn man nicht nebenbei telefoniert.
 enum Zuruf { schau, komm, gefunden, luegt, warte, gut }
 
 /// Jemand anderes in der Runde, so wie dieses Gerät ihn sieht.
 class Mitspieler {
   Mitspieler(this.id);
+
+  /// Name und Aussehen aus einem Profil, das von außen kommt.
+  static (String, LookDef) profil(Map<String, Object?> p) => (
+        switch (p['name']) { final String n when n.trim().isNotEmpty => String.fromCharCodes(n.trim().runes.take(24)), _ => '?' },
+        switch (p['look']) { final Map<Object?, Object?> j => LookDef.fromJson(j.cast<String, dynamic>()), _ => const LookDef() },
+      );
+
   final String id;
   String name = '';
   LookDef look = const LookDef();
@@ -99,6 +109,15 @@ class Ermittlungsrunde extends ChangeNotifier {
   bool get gastgeber => gruppe.gastgeber;
   List<Mitspieler> get mitspieler => List.unmodifiable(_mit.values);
   List<Mitspieler> get anwesend => [for (final m in _mit.values) if (m.da) m];
+
+  /// Wer gerade im selben Kapitel ist; nur sie stimmen mit ab.
+  List<Mitspieler> get imKapitel => [for (final m in anwesend) if (m.kapitel != null && m.kapitel == kapitel?.id) m];
+
+  /// Raumcode zum Vorlesen: `ABC-DEF`.
+  String get codeSchoen => gruppe.code.length == 6 ? '${gruppe.code.substring(0, 3)}-${gruppe.code.substring(3)}' : gruppe.code;
+
+  /// Wer die Runde eröffnet hat, sofern schon bekannt.
+  String get gastgeberName => gastgeber ? ichName : wer(_gastgeberId ?? '')?.name ?? '';
   Mitspieler? wer(String id) => _mit[id];
   String nameVon(String id) => id == ich ? ichName : _mit[id]?.name ?? '';
 
@@ -111,12 +130,13 @@ class Ermittlungsrunde extends ChangeNotifier {
     for (final m in l) {
       final x = _mit[m.id] ??= Mitspieler(m.id);
       final neuDa = m.da && !x.da;
+      final (name, look) = Mitspieler.profil(m.profil);
       x
-        ..da = m.da
-        ..name = switch (m.profil['name']) { final String n when n.trim().isNotEmpty => n.trim().length > 24 ? n.trim().substring(0, 24) : n.trim(), _ => '?' }
-        ..look = switch (m.profil['look']) { final Map<Object?, Object?> j => LookDef.fromJson(j.cast<String, dynamic>()), _ => const LookDef() };
+        ..name = name
+        ..look = look;
       if (!m.da) x.stimme = null;
-      if (neuDa) beiKommen?.call(x);
+      if (x.da != m.da) (m.da ? beiKommen : beiGehen)?.call(x);
+      x.da = m.da;
       if (neuDa && gastgeber && kapitel != null) _sende({'los': kapitel!.alsJson()});
     }
     _mit.removeWhere((id, _) => !l.any((m) => m.id == id));
@@ -130,7 +150,7 @@ class Ermittlungsrunde extends ChangeNotifier {
     notifyListeners();
   }
 
-  void Function(Mitspieler m)? beiKommen;
+  void Function(Mitspieler m)? beiKommen, beiGehen;
 
   void _sende(Json m) => gruppe.sende(m);
 
@@ -165,6 +185,9 @@ class Ermittlungsrunde extends ChangeNotifier {
   final List<Nachricht> verlauf = [];
   void Function(Nachricht n)? beiNachricht;
 
+  /// Der Stand hat sich durch andere geändert.
+  void Function()? beiStand;
+
   /// Verbindet den Stand dieses Geräts mit den anderen.
   void verbinde(ErmittlungsStand stand, {Json? gespeichert}) {
     _abgleich?.schliessen();
@@ -184,7 +207,18 @@ class Ermittlungsrunde extends ChangeNotifier {
     _sende({'l': kapitel?.lauf, 'd': _abgleich!.alles(), 'antwort': 1});
   }
 
-  void trenne() {
+  /// Verlässt das Kapitel. Mit [von] nur, wenn dieser Stand noch der verbundene
+  /// ist: Eine neue Seite meldet sich an, bevor die alte geht.
+  void trenne([ErmittlungsStand? von]) {
+    if (_abgleich == null || (von != null && _abgleich!.stand != von)) return;
+    _sende({'weg': 1});
+    beiNachricht = null;
+    beiStand = null;
+    beiEntscheidung = null;
+    beiKommen = null;
+    beiGehen = null;
+    beiZuruf = null;
+    _frage = null;
     _abgleich?.schliessen();
     _abgleich = null;
     _wo = null;
@@ -194,6 +228,7 @@ class Ermittlungsrunde extends ChangeNotifier {
   }
 
   Json? get abgleichStand => _abgleich?.alsJson();
+  bool verbundenMit(ErmittlungsStand stand) => _abgleich?.stand == stand;
 
   // --- Wo und was ----------------------------------------------------------------
 
@@ -274,12 +309,12 @@ class Ermittlungsrunde extends ChangeNotifier {
   /// Wer für welche Option ist.
   Map<String, String> stimmen(Ereignis e) => {
         if (_stimme case (final f, final o)? when f == e.id) ich: o,
-        for (final m in anwesend)
+        for (final m in imKapitel)
           if (m.stimme case (final f, final o)? when f == e.id) m.id: o,
       };
 
   /// Wer noch nicht gewählt hat.
-  List<Mitspieler> fehlen(Ereignis e) => [for (final m in anwesend) if (m.stimme?.$1 != e.id) m];
+  List<Mitspieler> fehlen(Ereignis e) => [for (final m in imKapitel) if (m.stimme?.$1 != e.id) m];
 
   /// Die Entscheidung ist gefallen; nur das leitende Gerät hört das, die anderen
   /// erfahren es über den Stand.
@@ -300,8 +335,9 @@ class Ermittlungsrunde extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Führt das Protokoll der Abstimmung: der Gastgeber, sonst die kleinste Kennung.
-  bool get _leitet => gastgeber || (!anwesend.any((m) => _istGastgeber(m.id)) && anwesend.every((m) => ich.compareTo(m.id) < 0));
+  /// Führt das Protokoll der Abstimmung: der Gastgeber, sofern er mitspielt, sonst
+  /// die kleinste Kennung.
+  bool get _leitet => _abgleich != null && (gastgeber || (!imKapitel.any((m) => _istGastgeber(m.id)) && imKapitel.every((m) => ich.compareTo(m.id) < 0)));
   String? _gastgeberId;
   bool _istGastgeber(String id) => id == _gastgeberId;
 
@@ -380,8 +416,25 @@ class Ermittlungsrunde extends ChangeNotifier {
       _gastgeberId = von;
       _losgeht(k.cast<String, Object?>());
     }
+    if (p['weg'] != null) {
+      if (_mit[von] case final m?) {
+        m
+          ..kapitel = null
+          ..wo = null
+          ..raum = null
+          ..tut = null
+          ..stimme = null;
+        _pruefeStimmen();
+        notifyListeners();
+      }
+      return;
+    }
     if (p['d'] case final Map<Object?, Object?> d when p['l'] == kapitel?.lauf && _abgleich != null) {
+      final m = _mit[von], neu = m != null && m.kapitel != kapitel!.id;
+      if (neu) m.kapitel = kapitel!.id;
       _abgleich!.empfange(von, d.cast<String, Object?>());
+      beiStand?.call();
+      if (neu) notifyListeners();
       if (p['antwort'] != null) _sende({'l': kapitel!.lauf, 'd': _abgleich!.alles()});
     }
     if (p['wuerfle'] case final String e when _leitet && _frage?.id == e) _wuerfle(_frage!);
@@ -430,8 +483,8 @@ class Ermittlungsrunde extends ChangeNotifier {
   Future<void> verlassen() async {
     if (_zu) return;
     _zu = true;
-    if (laufend.value == this) laufend.value = null;
     trenne();
+    if (laufend.value == this) laufend.value = null;
     _woSpaeter?.cancel();
     for (final a in _abos) {
       await a.cancel();

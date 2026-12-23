@@ -7592,4 +7592,18 @@ class LEn extends L {
 
   @override
   String get ermittlung_leerer_platz => 'Drop a note here';
+
+  @override
+  String get gemeinsam_tut_liest => 'is listening';
+
+  @override
+  String get gemeinsam_weghoeren => 'Stop listening';
+
+  @override
+  String get gemeinsam_zurueck_runde => 'Back to your group';
+
+  @override
+  String gemeinsam_weiter_kapitel(String titel) {
+    return 'Continue: $titel';
+  }
 }

@@ -198,8 +198,9 @@ class ErmittlungsFenster extends StatelessWidget {
 
 /// Schließt ein Fenster.
 class ZuKnopf extends StatelessWidget {
-  const ZuKnopf({super.key, required this.onZu});
+  const ZuKnopf({super.key, required this.onZu, this.text});
   final VoidCallback onZu;
+  final String? text;
 
   @override
   Widget build(BuildContext context) {
@@ -207,7 +208,7 @@ class ZuKnopf extends StatelessWidget {
     return IconButton(
       onPressed: onZu,
       icon: const Icon(Icons.close_rounded, size: 28),
-      tooltip: L.of(context).ermittlung_schliessen,
+      tooltip: text ?? L.of(context).ermittlung_schliessen,
       style: IconButton.styleFrom(foregroundColor: f.papier, backgroundColor: f.grund.withValues(alpha: 0.6), minimumSize: const Size.square(MMass.tippflaeche)),
     );
   }

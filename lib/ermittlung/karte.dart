@@ -117,6 +117,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
     }
   }
 
+  /// Zeigt den anderen in der Runde, wo man steht, ohne auf den ersten Schritt zu warten.
+  void meldePlatz() => runde?.bewegt(detektivX, detektivY, detektivBlick, raumHier);
+
   void versetze(Platz p) {
     final z = platz(p);
     if (z == null) return;

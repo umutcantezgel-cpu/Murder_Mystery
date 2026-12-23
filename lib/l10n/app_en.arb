@@ -2137,5 +2137,9 @@
   "ermittlung_ziehen": "Drag one note onto another if together they tell you something new.",
   "ermittlung_dazu": "Use for connecting",
   "ermittlung_faden": "What belongs together?",
-  "ermittlung_leerer_platz": "Drop a note here"
+  "ermittlung_leerer_platz": "Drop a note here",
+  "gemeinsam_tut_liest": "is listening",
+  "gemeinsam_weghoeren": "Stop listening",
+  "gemeinsam_zurueck_runde": "Back to your group",
+  "gemeinsam_weiter_kapitel": "Continue: {titel}"
 }

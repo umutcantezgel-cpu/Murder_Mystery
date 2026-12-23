@@ -17,12 +17,12 @@ Future<ShareResult> Function(ShareParams) einladungUeber = (p) => SharePlus.inst
 
 /// Schickt Link und Raumcode an eine Person oder Gruppe. [context] ist der Knopf:
 /// Das iPad hängt das Fenster an seinen Ort.
-Future<void> einladungTeilen(BuildContext context, String link, String code) async {
+Future<void> einladungTeilen(BuildContext context, String link, String code, {String? text}) async {
   final l = L.of(context);
   final kasten = context.findRenderObject() as RenderBox?;
   try {
     await einladungUeber(ShareParams(
-      text: l.online_einladung_text(link, code),
+      text: text ?? l.online_einladung_text(link, code),
       subject: l.online_einladung_betreff,
       sharePositionOrigin: kasten == null ? null : kasten.localToGlobal(Offset.zero) & kasten.size,
     ));

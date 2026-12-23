@@ -12882,6 +12882,30 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Notiz hierher'**
   String get ermittlung_leerer_platz;
+
+  /// Gemeinsam ermitteln
+  ///
+  /// In de, this message translates to:
+  /// **'hört gerade zu'**
+  String get gemeinsam_tut_liest;
+
+  /// Gemeinsam ermitteln
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht zuhören'**
+  String get gemeinsam_weghoeren;
+
+  /// Gemeinsam ermitteln
+  ///
+  /// In de, this message translates to:
+  /// **'Zu eurer Runde'**
+  String get gemeinsam_zurueck_runde;
+
+  /// Gemeinsam ermitteln
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen: {titel}'**
+  String gemeinsam_weiter_kapitel(String titel);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

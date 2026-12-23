@@ -193,6 +193,7 @@ class Gruppe {
 
   /// Nur Gastgeber: wer hereinmöchte.
   Stream<List<GruppenMitglied>> get klopfende => _klopfende.strom;
+  List<GruppenMitglied> get klopfendeJetzt => _klopfende.wert!;
 
   /// Wen der Gastgeber schon hereingelassen hat.
   Set<String> get bekannt => Set.unmodifiable(_bekannt);

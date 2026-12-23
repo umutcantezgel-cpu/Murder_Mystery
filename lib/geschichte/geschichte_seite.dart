@@ -445,7 +445,7 @@ class _TeilreiheState extends State<_Teilreihe> {
                   height: 34,
                   child: Center(
                     child: fertig
-                        ? Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.check_rounded, size: 18, color: f.akzentHell), const SizedBox(width: 4), Text(l.geschichte_geloest, style: MPapierSchrift.leise.copyWith(fontSize: 14, color: f.akzentHell))])
+                        ? Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.check_rounded, size: 18, color: f.akzentHell), const SizedBox(width: 4), Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(l.geschichte_geloest, style: MPapierSchrift.leise.copyWith(fontSize: 14, color: f.akzentHell))))])
                         : Text(offen ? '${t.geschafft(s.meta)} / ${t.kapitel.length}' : (t.kapitel.isEmpty ? '…' : ''), style: MPapierSchrift.leise.copyWith(fontSize: 14, color: an ? f.papier : null)),
                   ),
                 ),

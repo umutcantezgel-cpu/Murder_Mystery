@@ -678,8 +678,11 @@ class OrteFenster extends StatelessWidget {
 
 /// Eine Entscheidung. Schließen gibt es nicht: Die Geschichte wartet.
 class WahlFenster extends StatelessWidget {
-  const WahlFenster({super.key, required this.wahl, required this.onWahl, this.look, this.gewaehlt, this.hinten, this.unten = const [], this.aktionen = const []});
+  const WahlFenster({super.key, required this.wahl, required this.onWahl, this.marke, this.look, this.gewaehlt, this.hinten, this.unten = const [], this.aktionen = const []});
   final Wahl wahl;
+
+  /// Kleine Zeile über der Frage; ohne Angabe „Deine Entscheidung“.
+  final String? marke;
 
   /// Wer auf die Antwort wartet.
   final LookDef? look;
@@ -702,7 +705,7 @@ class WahlFenster extends StatelessWidget {
           IgnorePointer(child: ColoredBox(color: f.grund.withValues(alpha: 0.62))),
           MFilmszene(
             durchsichtig: true,
-            marke: L.of(context).ermittlung_entscheidung,
+            marke: marke ?? L.of(context).ermittlung_entscheidung,
             titel: wahl.frage,
             textBreite: 1100,
             aktionen: aktionen,

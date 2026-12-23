@@ -22,9 +22,15 @@ import '../klang/kapitelstimme.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
 import '../party/daten.dart';
+import '../party/erzaehler_szene.dart' show Titelkarte;
 import '../stil/stil.dart';
+import '../ui/widgets/portrait.dart' show PortraitStimmung;
 import 'bausteine.dart';
 import 'fenster.dart';
+import 'gemeinsam/abgleich.dart' show Nachricht;
+import 'gemeinsam/runde.dart';
+import 'gemeinsam/szenen.dart';
+import 'gemeinsam/teile.dart';
 import 'kapitel.dart';
 import 'karte.dart';
 import 'laden.dart';
@@ -43,10 +49,64 @@ class ErmittlungSeite extends StatefulWidget {
 }
 
 class _ErmittlungSeiteState extends State<ErmittlungSeite> {
+  /// Die Runde, mit der diese Seite spielt, und ihr Anfang; `null`, wenn man allein ist.
+  Ermittlungsrunde? _runde;
+  String? _lauf;
+
+  @override
+  void initState() {
+    super.initState();
+    Ermittlungsrunde.laufend.addListener(_wechsel);
+    _wechsel();
+  }
+
+  @override
+  void dispose() {
+    Ermittlungsrunde.laufend.removeListener(_wechsel);
+    _hoertAuf?.removeListener(_pruefe);
+    super.dispose();
+  }
+
+  Ermittlungsrunde? _hoertAuf;
+  void _wechsel() {
+    _hoertAuf?.removeListener(_pruefe);
+    _hoertAuf = Ermittlungsrunde.laufend.value?..addListener(_pruefe);
+    _pruefe();
+  }
+
+  /// Fängt die Runde dieses Kapitel neu an, lädt die Seite neu. Schlägt sie ein anderes
+  /// auf, bleibt hier alles stehen, bis die Seite gewechselt hat.
+  void _pruefe() {
+    final r = Ermittlungsrunde.laufend.value;
+    if (r != null && r.kapitel?.id != widget.kapitel && _runde == r) return;
+    final mit = r?.kapitel?.id == widget.kapitel ? r : null;
+    if (mit == _runde && mit?.kapitel?.lauf == _lauf) return;
+    _runde = mit;
+    _lauf = mit?.kapitel?.lauf;
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) => _Laden(key: ValueKey(_lauf), kapitel: widget.kapitel, runde: _runde);
+}
+
+class _Laden extends StatefulWidget {
+  const _Laden({super.key, required this.kapitel, required this.runde});
+  final String kapitel;
+  final Ermittlungsrunde? runde;
+
+  @override
+  State<_Laden> createState() => _LadenState();
+}
+
+class _LadenState extends State<_Laden> {
   late final Future<GeladenesKapitel> _geladen = () async {
-    final mitgenommen = context.read<MetaStore>().mitgenommen;
+    final mitgenommen = widget.runde?.kapitel?.mitgenommen ?? context.read<MetaStore>().mitgenommen;
     return (await Ermittlungen.verzeichnis()).lade(widget.kapitel, mitgenommen: mitgenommen);
   }();
+
+  /// Nur Akten haben eigene Bilder; die Orte der Geschichte bekommen die Bibliothek.
+  static String _kulisse(String akte) => AkteStil.fuer(akte).id == akte ? akte : '';
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +116,7 @@ class _ErmittlungSeiteState extends State<ErmittlungSeite> {
       body: FutureBuilder(
         future: _geladen,
         builder: (context, snap) => switch (snap.data) {
-          final g? => _Spiel(g),
+          final g? => AkteThema(akte: g.kapitel.akte, child: MKulisse(akte: _kulisse(g.kapitel.akte), bild: 1 + g.kapitel.nr % 4, child: _Spiel(g, runde: widget.runde))),
           null => MRahmen(
             aktionen: [MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.detektei))],
             child: Text(snap.hasError ? l.ermittlung_fehler : l.abend_laedt, style: MSchrift.von(context).leise),
@@ -68,11 +128,17 @@ class _ErmittlungSeiteState extends State<ErmittlungSeite> {
 }
 
 /// Was gerade zu lesen ist und was danach geschieht.
-typedef _Szene = ({String? titel, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach});
+typedef _Szene = ({String? titel, String? marke, List<Zeile> zeilen, List<Fakt> neu, VoidCallback? danach, Mitspieler? von, VoidCallback? weg});
+
+/// Eine Szene, die jemand anderes gerade erlebt, zum Mithören.
+typedef _Mitgehoert = ({Mitspieler von, GelesenSzene szene, String titel, List<Fakt> neu});
 
 class _Spiel extends StatefulWidget {
-  const _Spiel(this.geladen);
+  const _Spiel(this.geladen, {this.runde});
   final GeladenesKapitel geladen;
+
+  /// Wer das Kapitel mitspielt; `null`, wenn man allein ermittelt.
+  final Ermittlungsrunde? runde;
 
   @override
   State<_Spiel> createState() => _SpielState();
@@ -82,8 +148,17 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   late final MetaStore _meta = context.read<MetaStore>();
   late final Kapitel _k = widget.geladen.kapitel;
   PartyDaten get _daten => widget.geladen.daten;
-  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _meta.merker, mitgebracht: widget.geladen.mitgebracht, stand: _meta.ermittlungsStand(_k.id));
-  late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, onZiel: _ziel, onDing: (e) {
+  late final Ermittlungsrunde? _runde = widget.runde;
+  late final RundenKapitel? _lauf = _runde?.kapitel;
+
+  /// Der Stand der Runde liegt neben dem eigenen, damit keiner den anderen überschreibt.
+  late final String _platz = _runde == null ? _k.id : rundenPlatz(_k.id);
+  late final Json? _gespeichert = () {
+    final j = _meta.ermittlungsStand(_platz);
+    return _runde == null || (j?['runde'] as Map?)?['lauf'] == _lauf!.lauf ? j : null;
+  }();
+  late final ErmittlungsStand _stand = ErmittlungsStand(_k, gemeinsam: _lauf?.merker ?? _meta.merker, mitgebracht: widget.geladen.mitgebracht, stand: _gespeichert);
+  late final ErmittlungsKarte _karte = ErmittlungsKarte(_daten, _stand, runde: _runde, onZiel: _ziel, onDing: (e) {
     if (_fenster == null && _szene == null) _zeige(e);
   });
   final _fokus = FocusNode(debugLabel: 'Ermittlung');
@@ -101,7 +176,21 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   _Szene? _szene;
   int _szenenNr = 0;
   String? _spricht;
+
+  /// Mit wem man zuletzt gesprochen hat; wartet bei einer Entscheidung auf die Antwort.
+  String? _zuletzt;
   bool _fertig = false;
+
+  /// Was man gerade tut (siehe [Mitspieler.tut]).
+  String? _tut;
+
+  /// Gespräche der anderen in Hörweite, der Reihe nach.
+  final List<_Mitgehoert> _mitgehoert = [];
+
+  /// Kurze Nachricht aus der Runde.
+  ({String text, LookDef? look, int farbe, IconData? icon})? _zettel;
+  Timer? _zettelZeit;
+  bool _nochImBild = true;
 
   /// Die Folge des Nachtradios, die nach diesem Kapitel läuft.
   Radiofolge? _radio;
@@ -115,6 +204,19 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _stand.addListener(_geaendert);
+    if (_runde case final r?) {
+      r
+        ..addListener(_rundeNeu)
+        ..verbinde(_stand, gespeichert: (_gespeichert?['runde'] as Map?)?.cast<String, Object?>())
+        ..beiNachricht = _nachricht
+        ..beiStand = _vonAnderen
+        ..beiEntscheidung = _entschieden
+        ..beiKommen = ((m) => _melde(L.of(context).gemeinsam_da(m.name), von: m))
+        ..beiGehen = ((m) => _melde(L.of(context).gemeinsam_gegangen(m.name), von: m))
+        ..beiZuruf = ((m, z) => _melde('${m.name}: ${zurufText(L.of(context), z)}', von: m));
+      // Der eigene Platz soll sofort zu sehen sein, nicht erst beim ersten Schritt.
+      _karte.meldePlatz();
+    }
     _uhr = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_wach && !_fertig && ++_stand.sekunden % 20 == 0) _sichere();
     });
@@ -127,8 +229,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       if (!mounted) return;
       if (_stand.weiss('m_vorspann')) return _weiter();
       Kapitelton.kapitel();
-      _zeige((zeilen: _k.vorspann, neu: const []), titel: _k.titel, danach: () => _stand.merke('m_vorspann'));
+      setState(() => _titelbild = true);
     });
+  }
+
+  /// Das Kapitel beginnt mit seinem Titel, groß wie im Kino; danach der Vorspann.
+  bool _titelbild = false;
+  void _beginne() {
+    setState(() => _titelbild = false);
+    _zeige((zeilen: _k.vorspann, neu: const []), danach: () => _stand.merke('m_vorspann'));
   }
 
   bool _holt = false;
@@ -164,6 +273,15 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _uhr.cancel();
     _speichern?.cancel();
     _gangEnde?.cancel();
+    _zettelZeit?.cancel();
+    _nochImBild = false;
+    if (_runde case final r?) {
+      // Schlägt der Gastgeber schon das nächste Kapitel auf, gilt dieses hier als gelöst.
+      if (_stand.geschafft) _abschliessen();
+      r.removeListener(_rundeNeu);
+      _sichere();
+      r.trenne(_stand);
+    }
     _sichere();
     _stand.removeListener(_geaendert);
     _karte.dispose();
@@ -181,21 +299,27 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   void _sichere() {
-    if (!_fertig) _meta.merkeErmittlung(_k.id, _stand.alsJson());
+    if (_fertig) return;
+    final r = _runde;
+    if (r == null) return _meta.merkeErmittlung(_platz, _stand.alsJson());
+    if (r.abgleichStand case final a? when r.verbundenMit(_stand)) _meta.merkeErmittlung(_platz, {..._stand.alsJson(), 'runde': {...a, 'lauf': _lauf!.lauf}});
   }
 
   // --- Ablauf ------------------------------------------------------------------
 
-  void _halte() => _karte.halte(still: _fenster != null || _szene != null, spricht: _spricht);
+  void _halte() {
+    _karte.halte(still: _fenster != null || _szene != null || _titelbild, spricht: _spricht);
+    _runde?.tut(_fenster != null ? _tut : (_szene != null ? 'liest' : null));
+  }
 
-  void _zeige(Ertrag e, {String? titel, VoidCallback? danach}) {
+  void _zeige(Ertrag e, {String? titel, String? marke, VoidCallback? danach, Mitspieler? von, VoidCallback? weg}) {
     if (e.zeilen.isEmpty && e.neu.isEmpty) {
       danach?.call();
       return _weiter();
     }
     setState(() {
       _szenenNr++;
-      _szene = (titel: titel, zeilen: e.zeilen, neu: e.neu, danach: danach);
+      _szene = (titel: titel, marke: marke, zeilen: e.zeilen, neu: e.neu, danach: danach, von: von, weg: weg);
     });
     _halte();
   }
@@ -209,6 +333,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   /// Nach jedem Schritt: Geschieht etwas, steht eine Wahl an, ist das Kapitel zu Ende?
   void _weiter() {
+    if (_mitgehoert.isNotEmpty && (_fenster == null || _passt(_mitgehoert.first))) return _hoere();
     if (_stand.anstehend case final e?) {
       final umzug = e.personen.isNotEmpty || e.zu != null || e.zeit != null || e.wahl != null;
       if (umzug) _schliesse();
@@ -220,18 +345,11 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
         },
       );
     }
-    if (_stand.offeneWahl case final e?) {
-      _oeffne(
-        () => WahlFenster(
-          wahl: e.wahl!,
-          onWahl: (o) {
-            _schliesse();
-            _zeige(_stand.waehle(e, o));
-          },
-        ),
-      );
-      return;
+    if (_stand.entschieden case (final e, final o)?) {
+      _schliesse();
+      return _zeige(_stand.waehle(e, o), marke: _runde == null ? null : L.of(context).gemeinsam_entschieden(o.text));
     }
+    if (_stand.offeneWahl case final e?) return _waehle(e);
     if (_stand.zuEnde && !_fertig) {
       _schliesse();
       return _beende();
@@ -240,31 +358,108 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_fenster == null) _fokus.requestFocus();
   }
 
+  /// Eine Entscheidung im Kapitel. Allein zählt der erste Tipp, in der Runde stimmen alle ab.
+  void _waehle(Ereignis e) {
+    final look = _zuletzt == null ? null : _sprecher(_zuletzt!)?.look;
+    final r = _runde;
+    r?.frage(e);
+    _oeffne(tut: 'wahl', () {
+      if (r == null) {
+        return WahlFenster(
+          wahl: e.wahl!,
+          look: look,
+          onWahl: (o) {
+            _schliesse();
+            _zeige(_stand.waehle(e, o));
+          },
+        );
+      }
+      final l = L.of(context), s = MSchrift.von(context);
+      final meine = r.stimmeZu(e), fehlen = r.fehlen(e), einig = r.stimmen(e).values.toSet().length < 2;
+      final wurf = r.wurf?.ereignis == e.id;
+      Widget satz(String t) => Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: s.text.copyWith(fontSize: 18)));
+      return WahlFenster(
+        wahl: e.wahl!,
+        look: look,
+        marke: l.gemeinsam_wahl,
+        gewaehlt: meine,
+        onWahl: wurf ? (_) {} : (o) => r.stimme(e, o),
+        hinten: (o) => StimmenBilder(runde: r, ereignis: e, option: o),
+        unten: [
+          if (wurf)
+            satz(l.gemeinsam_wurf)
+          else if (meine != null && fehlen.isNotEmpty)
+            satz(l.gemeinsam_fehlt([for (final m in fehlen) m.name].join(', ')))
+          else if (meine != null && !einig)
+            satz(l.gemeinsam_uneinig),
+        ],
+        aktionen: [
+          if (!wurf && meine != null && fehlen.isNotEmpty) MKnopf(text: l.gemeinsam_ohne, art: MKnopfArt.zweit, onPressed: () => r.wuerfle(e)),
+          if (!wurf && meine != null && fehlen.isEmpty && !einig) MKnopf(text: l.gemeinsam_wuerfeln, icon: Icons.casino_rounded, onPressed: () => r.wuerfle(e)),
+        ],
+      );
+    });
+  }
+
+  /// Trägt das Kapitel als gelöst ein. Am Ende einer Runde kann das auch geschehen,
+  /// während die Seite schon wechselt.
+  void _abschliessen() {
+    if (_fertig) return;
+    // Was sich nach der Lösung noch ereignet hätte, bringt trotzdem seine Merker mit.
+    if (!_nochImBild) {
+      for (var i = 0; i < 20; i++) {
+        if (_stand.anstehend case final e?) _stand.geschieht(e);
+      }
+    }
+    final schonGeloest = _meta.ermittlungFertig(_k.id) != null;
+    _fertig = true;
+    _meta.schliesseErmittlung(
+      _k.id,
+      sterne: _stand.sterne,
+      minuten: (_stand.sekunden / 60).round(),
+      // Wer das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
+      merker: _runde != null && !_runde!.gastgeber && schonGeloest ? const {} : _stand.neueMerker,
+      mitgenommen: [for (final f in _stand.bleibende) f.id],
+    );
+    if (_runde != null) _meta.merkeErmittlung(_platz, null);
+  }
+
   void _beende() {
+    _abschliessen();
     void ende() {
-      _fertig = true;
-      _meta.schliesseErmittlung(_k.id, sterne: _stand.sterne, minuten: (_stand.sekunden / 60).round(), merker: _stand.neueMerker, mitgenommen: [for (final f in _stand.bleibende) f.id]);
       final danach = widget.geladen.danach;
       final radio = _radio;
+      final r = _runde;
       _oeffne(() => EndeFenster(
             stand: _stand,
             onZurueck: _raus,
-            onWeiter: danach == null ? null : () => context.go(Routes.ermittlungVon(danach)),
-            onRadio: radio == null || _meta.geschichteGetan(radio.gehoert) ? null : () => context.go(Routes.geschichteRadio(radio.nr)),
+            hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
+            onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),
+            onRadio: r != null || radio == null || _meta.geschichteGetan(radio.gehoert) ? null : () => context.go(Routes.geschichteRadio(radio.nr)),
           ));
     }
 
     if (_k.abspann.isEmpty) return ende();
     setState(() {
       _szenenNr++;
-      _szene = (titel: null, zeilen: _k.abspann, neu: const [], danach: ende);
+      _szene = (titel: null, marke: null, zeilen: _k.abspann, neu: const [], danach: ende, von: null, weg: null);
     });
     _halte();
   }
 
-  void _oeffne(Widget Function() f, {Kapitelszene klang = Kapitelszene.erkunden, double druck = 0}) {
+  /// Der Gastgeber schlägt für alle das nächste Kapitel auf. Was die Runde bis hier
+  /// gemeinsam gefunden und entschieden hat, kommt mit.
+  void _naechstes(String kapitel) => _runde!.beginne(RundenKapitel(
+        id: kapitel,
+        lauf: Ermittlungsrunde.neuerLauf(),
+        mitgenommen: {..._lauf!.mitgenommen, for (final f in _stand.bleibende) f.id},
+        merker: {..._lauf!.merker, ..._stand.neueMerker},
+      ));
+
+  void _oeffne(Widget Function() f, {Kapitelszene klang = Kapitelszene.erkunden, double druck = 0, String? tut}) {
     setState(() {
       _fenster = f;
+      _tut = tut;
       _klang = klang;
       _druck = druck;
     });
@@ -275,6 +470,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (_fenster == null) return;
     setState(() {
       _fenster = null;
+      _tut = null;
       _spricht = null;
       _klang = Kapitelszene.erkunden;
       _druck = 0;
@@ -287,7 +483,191 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     _weiter();
   }
 
-  void _raus() => context.canPop() ? context.pop() : context.go(Routes.akteVon(_k.akte));
+  void _raus() => _runde != null ? context.go(Routes.gemeinsam) : (context.canPop() ? context.pop() : context.go(Routes.geschichte));
+
+  // --- Runde -------------------------------------------------------------------
+
+  void _rundeNeu() {
+    if (mounted) setState(() {});
+  }
+
+  void _melde(String text, {Mitspieler? von, IconData? icon}) {
+    if (!mounted) return;
+    setState(() => _zettel = (text: text, look: von?.look, farbe: von?.farbe ?? 0, icon: icon));
+    _zettelZeit?.cancel();
+    _zettelZeit = Timer(Duration(milliseconds: 3200 + text.length * 45), () => setState(() => _zettel = null));
+  }
+
+  /// Was jemand anderes gerade erlebt hat. Gespräche im selben Raum hört man mit,
+  /// alles andere steht im Notizbuch und unter „Was du verpasst hast“.
+  void _nachricht(Nachricht n) {
+    final von = _runde!.wer(n.von);
+    if (von == null || !mounted) return;
+    final l = L.of(context);
+    final hoere = <_Mitgehoert>[];
+    for (final k in n.szenen) {
+      final s = szeneZu(_stand, k);
+      if (s == null) continue;
+      final hier = von.raum != null && von.raum == _karte.raumHier;
+      final knobelt = _tut?.startsWith('raetsel:') ?? false;
+      final geloest = knobelt && k.startsWith('griff:') && _stand.raetselGeloest(_tut!.substring(8));
+      if (!geloest && (s.person == null || !(hier || _tut == 'gespraech:${s.person}' || (_tut?.startsWith('verhoer:') ?? false)))) continue;
+      final titel = switch (k.split(':').first) {
+        'thema' => l.gemeinsam_fragt(von.name, s.titel ?? ''),
+        'reaktion' || 'nichts' => l.gemeinsam_zeigt(von.name, s.titel ?? ''),
+        'mehr' => l.gemeinsam_hakt_nach(von.name),
+        'bruch' || 'falsch' || 'abbruch' => l.gemeinsam_widerspricht(von.name),
+        'griff' => l.gemeinsam_geloest(von.name),
+        _ => von.name,
+      };
+      hoere.add((von: von, szene: s, titel: titel, neu: const []));
+    }
+    if (hoere.isNotEmpty) {
+      // Was dabei herauskam, steht am Ende der Szene.
+      final letzte = hoere.removeLast();
+      _mitgehoert.addAll([...hoere, (von: von, szene: letzte.szene, titel: letzte.titel, neu: n.fakten)]);
+      if (_mitgehoert.length > 3) _mitgehoert.removeRange(0, _mitgehoert.length - 3);
+    } else if (n.fakten.isNotEmpty) {
+      _melde(n.fakten.length > 3 ? l.gemeinsam_neu_mehr(von.name, n.fakten.length) : l.gemeinsam_neu_fakt(von.name, [for (final f in n.fakten) f.titel].join(', ')), von: von);
+    }
+  }
+
+  /// Steht das offene Fenster dem Zuhören nicht im Weg?
+  bool _passt(_Mitgehoert m) => _tut != null && (_tut == 'gespraech:${m.szene.person}' || _tut!.startsWith('verhoer:') || _tut!.startsWith('raetsel:'));
+
+  void _hoere() {
+    final m = _mitgehoert.removeAt(0);
+    void gesehen() {
+      if (m.szene.merkmal case final x?) _stand.gesehen(x);
+    }
+
+    if (_tut?.startsWith('raetsel:') ?? false) _schliesse();
+    _zeige(
+      (zeilen: m.szene.zeilen, neu: m.neu),
+      titel: m.titel,
+      von: m.von,
+      danach: gesehen,
+      // Wer weghört, findet die Szene später zum Nachlesen.
+      weg: () {
+        _mitgehoert.clear();
+        setState(() => _szene = null);
+        _weiter();
+      },
+    );
+  }
+
+  /// Der Stand hat sich durch andere geändert: Fenster schließen, die sich erledigt
+  /// haben, und weitermachen, wenn hier gerade nichts läuft.
+  void _vonAnderen() {
+    if (!mounted || _fertig || _titelbild || !_stand.weiss('m_vorspann')) return;
+    if (_tut case final t? when _szene == null) {
+      final teile = t.split(':');
+      final fertig = switch (teile.first) {
+        'verhoer' => _stand.weiss('verhoer:${teile.last}'),
+        'raetsel' => _stand.raetselGeloest(teile.last),
+        'bericht' => !_stand.berichtOffen,
+        'wahl' => _stand.offeneWahl == null || _stand.entschieden != null,
+        _ => false,
+      };
+      if (fertig && _mitgehoert.isEmpty) _schliesse();
+      if (fertig || _mitgehoert.isNotEmpty) return _weiter();
+    }
+    if (_szene == null && _fenster == null && _gang == null) _weiter();
+  }
+
+  void _entschieden(Ereignis e, WahlOption o) {
+    _stand.uebernimm(['wahl:${e.id}=${o.id}']);
+    if (_szene == null) _weiter();
+  }
+
+  String? _satz(Mitspieler m) => m.kapitel != null && m.kapitel != _k.id
+      ? null
+      : tutSatz(L.of(context), m.tut, (p) => _sprecher(p)?.name ?? '', personVon: (v) => _k.verhoere.where((x) => x.id == v).firstOrNull?.person ?? '');
+
+  String? _personBei(Mitspieler m) => switch (m.tut?.split(':')) {
+        ['gespraech', final p] => p,
+        ['verhoer', final v] => _k.verhoere.where((x) => x.id == v).firstOrNull?.person,
+        _ => null,
+      };
+
+  /// Alles, was die anderen erlebt haben und hier noch niemand gelesen hat.
+  Map<String, GelesenSzene> get _nachzulesen => {
+        for (final n in _runde!.verlauf)
+          for (final k in n.szenen)
+            if (szeneZu(_stand, k) case final s? when s.merkmal != null && _stand.verpasst(s.merkmal!)) s.merkmal!: s,
+        for (final k in _stand.verpasste)
+          if (szeneZu(_stand, k) case final s?) k: s,
+      };
+
+  void _rundenFenster() => _oeffne(() {
+        final r = _runde!;
+        final alles = _nachzulesen;
+        final von = {
+          for (final n in r.verlauf)
+            for (final k in n.szenen)
+              ?szeneZu(_stand, k)?.merkmal: n.von,
+        };
+        void lies(List<String> liste) {
+          if (liste.isEmpty) return _rundenFenster();
+          final k = liste.first, s = alles[k];
+          if (s == null) return lies(liste.sublist(1));
+          _zeige(
+            (zeilen: s.zeilen, neu: const []),
+            titel: s.titel ?? _sprecher(s.person ?? '')?.name,
+            marke: L.of(context).gemeinsam_mitlesen,
+            von: r.wer(von[k] ?? ''),
+            danach: () {
+              _stand.gesehen(k);
+              lies(liste.sublist(1));
+            },
+            weg: () {
+              setState(() => _szene = null);
+              _rundenFenster();
+            },
+          );
+        }
+
+        return RundenFenster(
+          runde: r,
+          satz: _satz,
+          raum: (m) => m.raum == null ? null : _daten.kanon.graph.raeume[m.raum]?.anzeigename,
+          onHin: (m) {
+            _karte.geheZu(m);
+            _zu();
+          },
+          dazu: (m) => switch (_personBei(m)) { null => false, final p => _stand.gespraechMit(p) != null || _stand.verhoerMit(p) != null },
+          onDazu: (m) {
+            final p = _personBei(m)!;
+            _karte.geheZu(m);
+            _schliesse();
+            final v = _stand.verhoerMit(p);
+            m.tut!.startsWith('verhoer:') && v != null ? _verhoer(v) : _person(p);
+          },
+          nachlesen: [
+            for (final e in alles.entries)
+              (
+                kennung: e.key,
+                titel: e.value.titel ?? _sprecher(e.value.person ?? '')?.name ?? '',
+                unter: [r.nameVon(von[e.key] ?? ''), if (e.value.titel != null) _sprecher(e.value.person ?? '')?.name ?? ''].where((t) => t.isNotEmpty).join(' · '),
+                icon: e.value.person != null ? Icons.chat_bubble_outline_rounded : Icons.search_rounded,
+              ),
+          ],
+          onLies: (k) => lies([k]),
+          onAlles: () => lies(alles.keys.toList()),
+          onVerlassen: _verlasseRunde,
+          onZu: _zu,
+        );
+      });
+
+  /// Allein weiter: Der gemeinsame Stand wird zum eigenen, wenn er weiter ist.
+  Future<void> _verlasseRunde() async {
+    final r = _runde!;
+    final eigen = (_meta.ermittlungsStand(_k.id)?['merkmale'] as List?)?.length ?? 0;
+    if (!_fertig && _stand.merkmale.length >= eigen) _meta.merkeErmittlung(_k.id, _stand.alsJson());
+    if (!_fertig) _meta.merkeErmittlung(_platz, null);
+    _fertig = true;
+    await r.verlassen();
+  }
 
   // --- Handlungen --------------------------------------------------------------
 
@@ -315,7 +695,8 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (r == null || !frei || _stand.raetselGeloest(r)) return _zeige(_stand.greife(s, h));
     final raetsel = _k.raetselVon[r]!;
     final zurueck = _fenster;
-    void zu() => _oeffne(zurueck!);
+    // Hat inzwischen jemand anderes das Rätsel gelöst, gibt es kein Zurück ins alte Fenster.
+    void zu() => zurueck == null ? _schliesse() : _oeffne(zurueck);
     void geloest([Set<String> gefunden = const {}]) {
       final a = _stand.loese(raetsel, gefunden: gefunden);
       final b = _stand.greife(s, h);
@@ -326,6 +707,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (raetsel.art == RaetselArt.schleichen) return _schleiche(raetsel, geloest);
     _oeffne(
       klang: Kapitelszene.raetsel,
+      tut: 'raetsel:$r',
       () => raetsel.art == RaetselArt.handgriff
           ? ColoredBox(
               key: ValueKey('handgriff-$r'),
@@ -380,9 +762,10 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   void _person(String p) {
-    _spricht = p;
+    _spricht = _zuletzt = p;
     void fenster() => _oeffne(
       klang: Kapitelszene.gespraech,
+      tut: 'gespraech:$p',
       () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t)), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
     );
     if (_stand.gegruesst(p)) return fenster();
@@ -390,17 +773,20 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
-  void _waehleFakt(String frage, void Function(String fakt) dann) {
+  void _waehleFakt(String frage, void Function(String fakt) dann, {required String wer, PortraitStimmung stimmung = PortraitStimmung.ruhig}) {
     final zurueck = _fenster!;
-    final (klang, druck) = (_klang, _druck);
-    void wieder() => _oeffne(zurueck, klang: klang, druck: druck);
+    final (klang, druck, tut) = (_klang, _druck, _tut);
+    void wieder() => _oeffne(zurueck, klang: klang, druck: druck, tut: tut);
     _oeffne(
       klang: klang,
       druck: druck,
+      tut: tut,
       () => NotizbuchFenster(
         key: const ValueKey('vorlegen'),
         stand: _stand,
         frage: frage,
+        look: _sprecher(wer)?.look,
+        stimmung: stimmung,
         onErtrag: (_) {},
         onZu: wieder,
         onWahl: (f) {
@@ -411,7 +797,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     );
   }
 
-  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)));
+  void _vorlegen(String p) => _waehleFakt(L.of(context).ermittlung_vorlegen(_sprecher(p)!.name), (f) => _zeige(_stand.zeige(p, f)), wer: p);
 
   void _verhoer(Verhoer v) {
     // Je weiter das Verhör und je dünner die Geduld, desto enger wird die Musik.
@@ -423,6 +809,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void fenster() => _oeffne(
       klang: Kapitelszene.verhoer,
       druck: druck(),
+      tut: 'verhoer:${v.id}',
       () => VerhoerFenster(
         key: ValueKey('verhoer-${v.id}-${_stand.verhoerStand(v).runde}'),
         stand: _stand,
@@ -441,7 +828,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
               if (e.gebrochen && !e.fertig) _auftakt(v, fenster);
             },
           );
-        }),
+        }, wer: v.person, stimmung: verhoerStimmung(_stand, v)),
       ),
     );
     _auftakt(v, fenster);
@@ -449,9 +836,9 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _auftakt(Verhoer v, VoidCallback fenster) => _zeige((zeilen: v.runden[_stand.verhoerStand(v).runde].auftakt, neu: const []), titel: v.titel, danach: fenster);
 
-  void _notizbuch() => _oeffne(() => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, onZu: _zu, onErtrag: _zeige));
+  void _notizbuch() => _oeffne(tut: 'notizbuch', () => NotizbuchFenster(key: const ValueKey('notizbuch'), stand: _stand, onZu: _zu, onErtrag: _zeige));
   void _ziele() => _oeffne(() => ZieleFenster(stand: _stand, onZu: _zu));
-  void _bericht() => _oeffne(() => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
+  void _bericht() => _oeffne(tut: 'bericht', () => BerichtFenster(stand: _stand, onZu: _zu, onRichtig: _zu));
 
   void _orte() => _oeffne(() {
     final hier = _karte.raumHier;
@@ -507,7 +894,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look))};
   late final Sprecher _ich = () {
     final d = _daten.kanon.figur((_daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
-    return (name: L.of(context).ermittlung_du, rolle: '', look: detektivLook(d, null));
+    return (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivLook(d, null));
   }();
 
   Sprecher? _sprecher(String wer) {
@@ -527,115 +914,207 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     final breit = MRahmen.doppelseite(context);
     final rand = MediaQuery.paddingOf(context);
     final szene = _szene;
-    final frei = _fenster == null && szene == null, ruhig = frei && _gang == null;
-    final ziel = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
+    final frei = _fenster == null && szene == null && !_titelbild, ruhig = frei && _gang == null;
+    // Über einer Szene oder am Handy über einem Fenster stünde die Nachricht auf dem Titel.
+    final zettel = frei || (breit && szene == null && !_titelbild) ? _zettel : null;
+    final gast = _runde?.gastgeber ?? false ? _runde!.gruppe.klopfendeJetzt.firstOrNull : null;
     return CallbackShortcuts(
       bindings: ruhig
-          ? {const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch, const SingleActivator(LogicalKeyboardKey.keyO): _orte, const SingleActivator(LogicalKeyboardKey.keyZ): _ziele}
+          ? {
+              const SingleActivator(LogicalKeyboardKey.keyN): _notizbuch,
+              const SingleActivator(LogicalKeyboardKey.keyO): _orte,
+              const SingleActivator(LogicalKeyboardKey.keyZ): _ziele,
+              if (_runde != null) const SingleActivator(LogicalKeyboardKey.keyR): _rundenFenster,
+            }
           : const {},
       child: Stack(
+        fit: StackFit.expand,
         children: [
-          Positioned.fill(
-            child: GameView(
-              session: _karte,
-              fokus: _fokus,
-              steuerung: frei,
-              kameraPassend: true,
-              sichtRand: SzenenRand(
-                oben: rand.top + 72,
-                unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)),
-                rechts: breit && _fenster != null && szene == null ? 560 : 0,
-              ),
-              umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+          GameView(
+            session: _karte,
+            fokus: _fokus,
+            steuerung: frei,
+            kameraPassend: true,
+            sichtRand: SzenenRand(
+              oben: rand.top + 72,
+              unten: rand.bottom + (frei ? 40 : MediaQuery.sizeOf(context).height * (breit ? 0.1 : 0.45)),
+              rechts: breit && _fenster != null && szene == null ? 620 : 0,
             ),
+            umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
           ),
-          if (_stand.weiss('m_vorspann'))
+          if (_gang case final g? when frei) LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id),
+          if (frei) _kopf(context, breit: breit, ruhig: ruhig),
+          if (_fenster case final w? when szene == null) w(),
+          if (_titelbild) _titelseite(context),
+          if (szene != null) ...[
+            Lesung(
+              key: ValueKey('szene-$_szenenNr'),
+              titel: szene.titel,
+              marke: szene.marke,
+              zeilen: szene.zeilen,
+              neu: szene.neu,
+              stimme: _stimme,
+              kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id),
+              sprecher: _sprecher,
+              ich: switch (szene.von) { null => _ich, final m => (name: m.name, rolle: '', look: m.look) },
+              onFertig: _szeneFertig,
+            ),
+            if (szene.weg case final weg?)
+              Positioned(top: rand.top + (breit ? MMass.s20 : MMass.s8), right: breit ? MMass.s20 : MMass.s8, child: ZuKnopf(onZu: weg, text: l.gemeinsam_weghoeren)),
+          ],
+          if (_runde != null && (gast != null || zettel != null))
             Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(MMass.s8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _gang == null ? _raus : _gangAus),
-                      const SizedBox(width: MMass.s8),
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.topLeft,
-                          child: _gang != null || (ziel == null && !_stand.berichtOffen)
-                              ? const SizedBox.shrink()
-                              : ConstrainedBox(
-                                  constraints: const BoxConstraints(maxWidth: 520),
-                                  child: _stand.berichtOffen
-                                      ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: frei ? _bericht : null)
-                                      : _ZielZettel(ziel!.text, onTap: frei ? _ziele : null),
-                                ),
-                        ),
+              left: breit ? 28 : MMass.s12,
+              right: breit ? null : 64,
+              top: rand.top + (frei ? (breit ? 152 : 136) : MMass.s12),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 460),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (gast != null) KlopfZettel(runde: _runde!, gast: gast),
+                    if (zettel case final z?)
+                      Padding(
+                        padding: EdgeInsets.only(top: gast == null ? 0 : MMass.s8),
+                        child: IgnorePointer(child: RundenZettel(key: ValueKey(z), text: z.text, look: z.look, farbe: z.farbe, icon: z.icon)),
                       ),
-                      const SizedBox(width: MMass.s8),
-                      _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, zahl: _stand.ungelesen, onTap: ruhig ? _notizbuch : null),
-                      const SizedBox(width: MMass.s8),
-                      _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, onTap: ruhig ? _orte : null),
-                    ],
-                  ),
+                  ],
                 ),
-              ),
-            ),
-          if (_gang case final g? when frei) Positioned.fill(child: LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id)),
-          if (!frei)
-            const Positioned.fill(
-              child: IgnorePointer(child: ColoredBox(color: Color(0x55000000))),
-            ),
-          if (_fenster case final w? when szene == null) Positioned.fill(child: w()),
-          if (szene != null)
-            Positioned.fill(
-              child: Lesung(
-                key: ValueKey('szene-$_szenenNr'),
-                titel: szene.titel,
-                zeilen: szene.zeilen,
-                neu: szene.neu,
-                stimme: _stimme,
-                kopf: _stand.weiss('m_vorspann') ? null : StimmenZeile(kapitel: _k.id),
-                sprecher: _sprecher,
-                ich: _ich,
-                onFertig: _szeneFertig,
               ),
             ),
         ],
       ),
     );
   }
+
+  Widget _titelseite(BuildContext context) {
+    final l = L.of(context);
+    return MFokusFang(
+      onZurueck: _raus,
+      child: MFilmszene(
+        onTippen: _beginne,
+        figuren: Titelkarte(oben: l.geschichte_kapitel_zu(_k.nr), titel: Titelkarte.schrift(context, _k.titel), unten: _k.untertitel),
+        text: StimmenZeile(kapitel: _k.id),
+        aktionen: [
+          MKnopf(text: l.common_back, art: MKnopfArt.leise, onPressed: _raus),
+          MKnopf(text: l.ermittlung_weiter, icon: Icons.chevron_right_rounded, onPressed: _beginne),
+        ],
+      ),
+    );
+  }
+
+  /// Oben über der Karte: hinaus, was zu tun ist, Notizbuch und Orte; darunter die Runde.
+  Widget _kopf(BuildContext context, {required bool breit, required bool ruhig}) {
+    final l = L.of(context);
+    final f = MFarben.von(context);
+    final ziel = _stand.ziele.where((z) => !_stand.erreicht(z)).firstOrNull;
+    final r = _runde;
+    return Align(
+      alignment: Alignment.topCenter,
+      child: DecoratedBox(
+        decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.grund.withValues(alpha: 0.72), f.grund.withValues(alpha: 0)])),
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(breit ? 28 : MMass.s8, breit ? MMass.s20 : MMass.s8, breit ? 28 : MMass.s8, MMass.s24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _KopfKnopf(icon: Icons.arrow_back_rounded, text: l.common_back, onTap: _gang == null ? _raus : _gangAus),
+                    const SizedBox(width: MMass.s8),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: _gang != null || (ziel == null && !_stand.berichtOffen)
+                            ? const SizedBox.shrink()
+                            : ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 560),
+                                child: _stand.berichtOffen ? MKnopf(text: l.ermittlung_bericht_schreiben, icon: Icons.edit_note_rounded, onPressed: _bericht) : _ZielZettel(ziel!.text, onTap: _ziele),
+                              ),
+                      ),
+                    ),
+                    const SizedBox(width: MMass.s8),
+                    _KopfKnopf(icon: Icons.menu_book_rounded, text: l.ermittlung_notizbuch, taste: breit ? 'N' : null, zahl: _stand.ungelesen, onTap: ruhig ? _notizbuch : null),
+                    const SizedBox(width: MMass.s8),
+                    _KopfKnopf(icon: Icons.map_outlined, text: l.ermittlung_wohin, taste: breit ? 'O' : null, onTap: ruhig ? _orte : null),
+                  ],
+                ),
+                if (r != null && _gang == null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: MMass.s8),
+                    child: RundenLeiste(runde: r, satz: _satz, verpasst: _nachzulesen.length, onTap: _rundenFenster),
+                  ),
+                if (r != null && !r.verbunden)
+                  Padding(padding: const EdgeInsets.only(top: MMass.s8), child: RundenZettel(text: l.gemeinsam_getrennt, icon: Icons.cloud_off_rounded)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-/// Runder Knopf im Kopf der Spielwelt.
+/// Schräger Knopf im Kopf der Spielwelt; am PC mit Wort und Taste.
 class _KopfKnopf extends StatelessWidget {
-  const _KopfKnopf({required this.icon, required this.text, required this.onTap, this.zahl = 0});
+  const _KopfKnopf({required this.icon, required this.text, required this.onTap, this.zahl = 0, this.taste});
   final IconData icon;
   final String text;
   final VoidCallback? onTap;
   final int zahl;
+  final String? taste;
 
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
-    return Badge(
-      isLabelVisible: zahl > 0,
-      label: Text('$zahl'),
-      backgroundColor: f.akzent,
-      textColor: f.akzentAuf,
-      child: IconButton.filled(
-        onPressed: onTap,
-        tooltip: text,
-        icon: Icon(icon),
-        style: IconButton.styleFrom(
-          backgroundColor: f.flaeche.withValues(alpha: 0.92),
-          foregroundColor: f.papier,
-          disabledBackgroundColor: f.flaeche.withValues(alpha: 0.5),
-          minimumSize: const Size(MMass.tippflaeche, MMass.tippflaeche),
-          side: BorderSide(color: f.linieStark),
+    final s = MSchrift.von(context);
+    return Opacity(
+      opacity: onTap == null ? 0.5 : 1,
+      child: Badge(
+        isLabelVisible: zahl > 0,
+        label: Text('$zahl'),
+        backgroundColor: f.akzent,
+        textColor: f.akzentAuf,
+        child: Tooltip(
+          message: text,
+          child: Semantics(
+            button: true,
+            label: text,
+            enabled: onTap != null,
+            excludeSemantics: true,
+            onTap: onTap,
+            child: Material(
+              color: f.grund.withValues(alpha: 0.78),
+              shape: MSchraege(schraege: 10, side: BorderSide(color: Colors.white.withValues(alpha: 0.2))),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onTap,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+                  child: taste == null
+                      ? Icon(icon, color: f.papier, size: 26)
+                      : Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 22, 0),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(icon, color: f.papier, size: 24),
+                              const SizedBox(width: 10),
+                              Text(text, style: s.marke.copyWith(color: f.papier, fontSize: 18)),
+                              const SizedBox(width: 10),
+                              Text(taste!, style: s.marke.copyWith(color: f.akzent, fontSize: 18)),
+                            ],
+                          ),
+                        ),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -651,29 +1130,32 @@ class _ZielZettel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
+    final breit = MRahmen.doppelseite(context);
     return Material(
-      color: f.flaeche.withValues(alpha: 0.92),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(MMass.r10),
-        side: BorderSide(color: f.linieStark),
-      ),
+      color: f.grund.withValues(alpha: 0.78),
+      shape: const MSchraege(schraege: 14),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.flag_outlined, size: 20, color: f.akzentHell),
-                const SizedBox(width: MMass.s8),
-                Flexible(
-                  child: Text(text, style: MSchrift.von(context).text.copyWith(fontSize: 15), maxLines: 3, overflow: TextOverflow.ellipsis),
+        child: IntrinsicHeight(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ColoredBox(color: f.signal, child: const SizedBox(width: 5)),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 52),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 6, 24, 6),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(text, style: MSchrift.von(context).text.copyWith(fontSize: breit ? 19 : 16, height: 1.2), maxLines: 3, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
