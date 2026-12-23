@@ -42,7 +42,7 @@ WandStil wandStil(RoomDef? r, String kulisse) {
   if (kulisse == 'wueste' && r.floor != 'stone') return WandStil.zelt;
   // Im Haus mit Garten ist nur der Keller gemauert; eine Halle mit Steinboden
   // ist tapeziert wie die anderen Zimmer.
-  if ((kulisse == 'garten' || kulisse == 'moor') && !_keller.hasMatch(r.id)) return WandStil.tapete;
+  if (const {'garten', 'moor', 'kleingarten', 'tannenhoehe'}.contains(kulisse) && !_keller.hasMatch(r.id)) return WandStil.tapete;
   if (kulisse == 'keller' || kulisse == 'burg' || kulisse == 'schloss' || kulisse == 'hoehe' || r.floor == 'stone') return WandStil.stein;
   return WandStil.tapete;
 }
@@ -191,10 +191,13 @@ typedef _FaceAt = Offset Function(double u, double z);
 class WallPainter {
   final ScenePalette pal;
 
-  WallPainter(this.pal, {this.wetter = 'none'});
+  WallPainter(this.pal, {this.wetter = 'none', this.schnee = false});
 
   final String wetter;
-  late final ZugMaler _zug = ZugMaler(pal, schnee: wetter == 'snow');
+
+  /// Draußen liegt Schnee oder Eis.
+  final bool schnee;
+  late final ZugMaler _zug = ZugMaler(pal, schnee: schnee);
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -233,7 +236,6 @@ class WallPainter {
   void _zinnenkranz(Canvas c, int wx, int wy, double h, int seiten, double hoch) {
     final pen = IsoPen(c, wx.toDouble(), wy.toDouble());
     final stein = burgstein(pal);
-    final schnee = wetter == 'snow';
     const dick = 0.3, weiss = Color(0xFFDDE6F2);
     void block(double u0, double v0, double u1, double v1, double z0, double z1, int nr) {
       pen.box(u0, v0, u1, v1, z0, z1, stein, top: shade(stein, 0.16));
@@ -292,7 +294,7 @@ class WallPainter {
       ..strokeWidth = 0.9;
     if (w.south) c.drawLine(p(0, 0), p(0, 1), fuge);
     if (w.east && !w.south) c.drawLine(p(0, 1), p(1, 1), fuge);
-    if (wetter == 'snow') {
+    if (schnee) {
       feld(w.south ? -e : 0.14, w.south ? 0.14 : -e, w.south ? 1 + e : 0.9, w.south ? 0.9 : 1 + e, const Color(0xFFDDE6F2));
     }
     final licht = Paint()

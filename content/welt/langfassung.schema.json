@@ -306,7 +306,9 @@
             "gleis",
             "motel",
             "schloss",
-            "wueste"
+            "wueste",
+            "kleingarten",
+            "tannenhoehe"
           ]
         },
         "wetter": {
