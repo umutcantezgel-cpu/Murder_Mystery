@@ -2,10 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/handgriffe/funk_spiel.dart';
 import 'package:mordakte/handgriffe/geraeusche_spiel.dart';
 import 'package:mordakte/handgriffe/klavier_spiel.dart';
+import 'package:mordakte/handgriffe/schritte_spiel.dart';
 import 'package:mordakte/handgriffe/stimmprobe_spiel.dart';
 import 'package:mordakte/handgriffe/tonband_spiel.dart';
 import 'package:mordakte/handgriffe/wand_spiel.dart';
 import 'package:mordakte/klang/huellen.dart';
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschNamen;
 
 import 'hoer_szenen.dart';
 
@@ -143,5 +145,29 @@ void main() {
     for (final k in [for (final b in s.band) b.klang, for (final d in s.dinge) d.klang]) {
       expect(huellen, contains(k));
     }
+  });
+
+  test('Schritte: Die Spur bleibt stehen, soweit sie stimmt, und nur ein Weg klingt so', () {
+    final s = SchritteSpiel(schritteSzene);
+    expect(s.gleiche(), [s.weg]);
+    expect(s.gehe('kueche'), isFalse, reason: 'vom Bad führt keine Tür in die Küche');
+    for (final r in ['flur', 'salon', 'kueche', 'flur', 'hof']) {
+      expect(s.gehe(r), isTrue);
+    }
+    expect(s.pruefe(), 2);
+    expect(s.spur, ['bad', 'flur']);
+    expect(s.zurueck(), isFalse, reason: 'was stimmt, bleibt stehen');
+    for (final r in ['kueche', 'salon', 'hof', 'schuppen']) {
+      s.gehe(r);
+    }
+    expect(s.pruefe(), isNull);
+    s.waehle(0);
+    expect(s.schliesse(), isTrue);
+    expect(s.ergebnis.gefunden, {'nachtweg'});
+    // Links klingt links, und nichts fällt gleichzeitig.
+    final l = s.laute(s.weg);
+    expect(l.firstWhere((e) => e.stueck == 2).lage, lessThan(-0.3));
+    expect(l.map((e) => e.zeit), orderedEquals(l.map((e) => e.zeit).toList()..sort()));
+    expect(geraeuschNamen.keys, containsAll({for (final e in l) e.klang}));
   });
 }

@@ -280,6 +280,7 @@ class Ereignis {
         gibt = _worte(j['gibt']),
         personen = plaetze(j['personen']),
         zeit = j['zeit'] == null ? null : Tageszeit.values.byName(j['zeit'] as String),
+        wetter = j['wetter'] as bool?,
         zu = j['zu'] == null ? null : Platz.aus(j['zu']),
         wahl = j['wahl'] == null ? null : Wahl((j['wahl'] as Map).cast<String, Object?>());
   final String id;
@@ -290,6 +291,9 @@ class Ereignis {
   /// Neue Plätze; `null` heißt, die Person ist nicht mehr da.
   final Map<String, Platz?> personen;
   final Tageszeit? zeit;
+
+  /// `true`: Regen, Schnee oder Staub setzen ein; `false`: Sie hören auf.
+  final bool? wetter;
 
   /// Der Detektiv steht danach hier.
   final Platz? zu;
@@ -407,7 +411,7 @@ class Kapitel {
   final Platz start;
   final Tageszeit zeit;
 
-  /// Regen, Schnee oder Staub der Akte; `false`: trocken und klar.
+  /// Regen, Schnee oder Staub der Akte zu Beginn; `false`: trocken und klar.
   final bool wetter;
   final List<NeuePerson> neue;
   final Map<String, Platz?> personen;

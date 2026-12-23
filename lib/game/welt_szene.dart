@@ -449,6 +449,9 @@ abstract class WeltSzene implements GameSession, SzenenErweiterung, SzenenMitspi
   @override
   Schleichen? get schleichen => _schleichen;
 
+  @override
+  String? satzVon(String id) => null;
+
   /// Beginnt einen heimlichen Gang ([Belauschen], [Verfolgen] auf dem
   /// [raster] der Szene) oder nimmt ihn mit `null` weg. Alle Beteiligten müssen
   /// in [figurenAnsicht] stehen; danach gelten wieder deren Plätze.

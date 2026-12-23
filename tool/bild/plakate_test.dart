@@ -8,7 +8,7 @@ import 'package:mordakte/ui/widgets/portrait.dart';
 import 'package:mordakte_core/mordakte_core.dart';
 
 /// Malt die Figuren der Filmplakate, freigestellt: `build/plakate/<akte>.png` (1200 × 800).
-/// Mit AKTE=<id> nur eines. Danach `tool/bild/plakate.sh` für `assets/plakate/`. Neu laufen lassen, wenn sich die Büsten ändern.
+/// Mit `AKTE=<id>` nur eines. Danach `tool/bild/plakate.sh` für `assets/plakate/`. Neu laufen lassen, wenn sich die Büsten ändern.
 ///
 /// Auf dem Plakat stehen drei Leute der Besetzung. Die Auswahl sagt nichts über Täter.
 const _besetzung = {

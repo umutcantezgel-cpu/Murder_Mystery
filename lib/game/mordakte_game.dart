@@ -1174,14 +1174,19 @@ class MordakteGame extends Game with KeyboardEvents {
   double _donnerIn = -1;
   int _letzterSchrittKlang = 0;
 
+  /// Das Wetter der Akte macht Pause ([SzenenLicht.windstill]).
+  bool get _windstill => _ext?.licht?.windstill ?? false;
+  bool _warWindstill = false;
+
   /// Atmosphäre der Akte nach Kulisse, sonst nach Wetter.
   String? get _atmosphaere {
     final t = _scene?.scenario.theme;
-    if (t == null) return null;
+    if (t == null || _windstill) return null;
     return switch (t.backdrop) {
       'keller' => 'atmo_keller',
       'burg' || 'schloss' || 'hoehe' => 'atmo_wind',
       'wueste' => 'atmo_wueste',
+      'kleingarten' || 'altstadt' when t.weather == 'snow' => 'atmo_wind',
       'garten' || 'moor' || 'kleingarten' || 'tannenhoehe' || 'altstadt' => 'atmo_regen',
       'gleis' => 'atmo_zug',
       'motel' => 'atmo_neon',
@@ -2071,7 +2076,7 @@ class MordakteGame extends Game with KeyboardEvents {
     }
     // Blitze
     final theme = _scene!.scenario.theme;
-    if (theme.lightning && _phase == Phase.night) {
+    if (theme.lightning && !_windstill && _phase == Phase.night) {
       _nextFlash -= dt;
       if (_nextFlash <= 0) {
         _flashT = 0;
@@ -2099,7 +2104,12 @@ class MordakteGame extends Game with KeyboardEvents {
     final room = _hasPos ? _grid?.roomAtPos(_px, _py) : null;
     final outdoor = room?.outdoor ?? false;
     final wk = _weather?.kind ?? 'none';
-    final want = wetterZiel(wk, draussen: outdoor, tag: _weather != null && (_ext?.licht?.tag ?? false));
+    final ruht = _windstill;
+    if (ruht != _warWindstill) {
+      _warWindstill = ruht;
+      if (_angemeldet) Klang.instanz.atmosphaereSpielen(_atmosphaere);
+    }
+    final want = ruht ? 0.0 : wetterZiel(wk, draussen: outdoor, tag: _weather != null && (_ext?.licht?.tag ?? false));
     final camBefore = _lastCamForWeather;
     _lastCamForWeather = _cam;
     final pan = camBefore == null ? Offset.zero : (_cam - camBefore) * _zoom;
@@ -2110,6 +2120,12 @@ class MordakteGame extends Game with KeyboardEvents {
 
   // ---------------------------------------------------------------------------
   // Render
+
+  /// Was zwischen den Leisten der Oberfläche zu sehen ist, in den Maßen der Szene.
+  Rect get _freiesBild {
+    Offset zurueck(double x, double y) => (Offset(x, y) - Offset(size.x / 2, size.y * _camY)) / _zoom + _cam;
+    return Rect.fromPoints(zurueck(sichtRand.links + 8, sichtRand.oben + 4), zurueck(size.x - sichtRand.rechts - 8, size.y - 8));
+  }
 
   Offset _toView(Offset worldScreen) => (worldScreen - _cam) * _zoom + Offset(size.x / 2, size.y * _camY);
 
@@ -2207,8 +2223,10 @@ class MordakteGame extends Game with KeyboardEvents {
       SchleichZeichen.boden(canvas, s, _time, sicht: _nebelSicht, ruhig: _ruhigeZeichen);
       for (final f in s.figuren) {
         final tr = _tracks['n:${f.id}'];
-        if (tr == null || _nebelSicht(tr.x, tr.y) < 0.4) continue;
-        SchleichZeichen.kopf(canvas, Iso.toScreen(tr.x, tr.y).translate(0, -68), s, f, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
+        if (tr == null) continue;
+        final kopf = Iso.toScreen(tr.x, tr.y).translate(0, -68), zuSehen = _nebelSicht(tr.x, tr.y) >= 0.4;
+        if (zuSehen) SchleichZeichen.kopf(canvas, kopf, s, f, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
+        if ((session as SzenenSchleichen).satzVon(f.id) case final satz?) SchleichZeichen.satz(canvas, kopf, satz, _text, massstab: _zeichenMass, gehoert: !zuSehen, platz: _freiesBild);
       }
       if (_hasPos) SchleichZeichen.ich(canvas, Iso.toScreen(_px, _py).translate(0, -66 + 6 * _geduckt), s, _time, massstab: _zeichenMass, ruhig: _ruhigeZeichen);
     }
@@ -2286,7 +2304,7 @@ class MordakteGame extends Game with KeyboardEvents {
   /// wenn das Wetter der Akte nicht vom Himmel fällt.
   Path? _wetterFlaeche(StaticScene scene) {
     final wetter = _weather;
-    if (wetter == null || !wetter.faellt || wetter.intensity >= 0.98) return null;
+    if (wetter == null || !wetter.faellt || _windstill || wetter.intensity >= 0.98) return null;
     return _freiluftWelt(scene).transform(Float64List.fromList([
       _zoom, 0, 0, 0, //
       0, _zoom, 0, 0, //
@@ -2336,17 +2354,18 @@ class MordakteGame extends Game with KeyboardEvents {
   final List<Atmender> _atmende = [];
 
   /// Kulissen mit feuchtem Boden: Nachts zieht dort Nebel.
-  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'burg', 'schloss', 'gleis', 'hoehe'};
+  static const _nebelKulissen = {'garten', 'moor', 'kleingarten', 'tannenhoehe', 'altstadt', 'bergbahnhof', 'burg', 'schloss', 'gleis', 'hoehe'};
 
   /// Kleine Bewegungen in der Luft, nach dem Licht und unter dem Schleier.
   void _renderBelebung(Canvas c, StaticScene scene, Rect cull, double t, {required bool nacht}) {
     final b = _belebung;
     if (b == null) return;
     final map = scene.map;
-    final faellt = _weather?.faellt ?? false;
+    final faellt = !_windstill && (_weather?.faellt ?? false);
     scene.kulisse?.meer?.brandung(c, cull, t);
     scene.kulisse?.moor?.leben(c, cull, t);
     scene.kulisse?.sender?.leben(c, cull, t);
+    scene.kulisse?.bergbahn?.leben(c, cull, t);
     scene.kulisse?.schloss?.leben(c, cull, t, nacht: nacht);
     if (nacht && _nebelKulissen.contains(scene.scenario.theme.backdrop)) {
       c.save();
@@ -2387,7 +2406,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final scheibe = WallPainter.fensterFeld(d.wall!);
       final verdeckt = _tracks.values.any((p) => p.x + p.y > d.depth && Rect.fromLTWH(Iso.sx(p.x, p.y) - 16, Iso.sy(p.x, p.y) - 58, 32, 56).overlaps(scheibe)) ||
           (_hasPos && Rect.fromLTWH(Iso.sx(_px, _py) - 16, Iso.sy(_px, _py) - 58, 32, 56).overlaps(scheibe));
-      if (!verdeckt) scene.wallPainter.paintWindowWeather(c, d.wall!, scene.scenario.theme.weather, t, _flash);
+      if (!verdeckt) scene.wallPainter.paintWindowWeather(c, d.wall!, _windstill ? 'none' : scene.scenario.theme.weather, t, _flash);
     }
     if (nacht && (_ext?.licht?.wandlampen ?? false)) {
       for (final f in _wandLicht(scene, cull)) {
@@ -2705,9 +2724,11 @@ class MordakteGame extends Game with KeyboardEvents {
     _geduckt += ((s?.leise == true ? 1 : 0) - _geduckt) * math.min(1, dt * 7);
     if (s == null || !_hasPos || _fuehrung?.eingabeGesperrt == true && !s.laeuftWeiter || s.ende != null) return;
     s.schritt(dt, _px, _py);
-    final unruhig = s.figuren.any((f) => f.unruhe > 0);
+    final unruhig = s is! Nachtwache && s.figuren.any((f) => f.unruhe > 0);
     if (unruhig && !_unruhig) Klang.instanz.spiele('blatt', laut: 0.35, tonhoehe: 1.3);
     _unruhig = unruhig;
+    // Die Nachtwache hat dafür eigene Einsätze (`Einsatzton`).
+    if (s is Nachtwache) return;
     if (s.ende == SchleichEnde.gelungen) Klang.instanz.spiele('erfolg', laut: 0.7);
     if (s.ende == SchleichEnde.entdeckt || s.ende == SchleichEnde.verloren) Klang.instanz.spiele('pech', laut: 0.7);
   }

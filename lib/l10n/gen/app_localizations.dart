@@ -6604,7 +6604,7 @@ abstract class L {
   /// Untertitel für Geräusche, kurz, ohne Punkt
   ///
   /// In de, this message translates to:
-  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} other{}}'**
+  /// **'{name, select, donner{Donner grollt} klopfen{Es klopft} telefon{Das Telefon klingelt} turmglocke{Die Turmuhr schlägt} streichholz{Ein Streichholz zischt} wecker{Der Wecker klingelt} fern_kauz{Ein Käuzchen ruft} fern_hund{In der Ferne bellt ein Hund} fern_knarz{Holz knarrt} fern_schritte{Schritte im Stock darüber} fern_tuer{Irgendwo fällt eine Tür ins Schloss} fern_kette{Eine Kette rasselt} fern_laden{Ein Fensterladen klappert} fern_heizung{Die Heizung klopft} fern_auto{Draußen fährt ein Wagen vorbei} fern_bahn{Die Straßenbahn klingelt} fern_pfiff{Die Lokomotive pfeift} fern_weiche{Der Zug poltert über eine Weiche} fern_windspiel{Ein Windspiel klingt} fern_kamel{Ein Kamel beschwert sich} fern_gueterzug{Auf dem Bahndamm fährt ein Güterzug vorbei} fern_brandung{Eine Welle bricht am Strand} fern_palme{Eine Bö fährt in die Palmen} fern_seil{Die Seile am Sendemast singen} fern_eis{Eis fällt vom Sendemast} regung_stuhl{Ein Stuhl knarrt} regung_stoff{Ein Ärmel wird glatt gestrichen} regung_finger{Finger trommeln auf den Tisch} regung_ring{Ein Ring schlägt an die Tischkante} regung_fuss{Ein Schuh scharrt unter dem Tisch} regung_uhr{Eine Taschenuhr tickt} regung_geschirr{Geschirr klappert} regung_seide{Seide raschelt} regung_taste{Eine Schreibmaschine klackt} regung_schere{Eine kleine Schere klappt zu} regung_glas{Ein Glas wird verschoben} other{}}'**
   String klangtext(String name);
 
   /// Einrichtung: Abschnitt Erzähltiefe
@@ -13555,6 +13555,48 @@ abstract class L {
   /// **'Notiz hierher'**
   String get ermittlung_leerer_platz;
 
+  /// No description provided for @ermittlung_liste.
+  ///
+  /// In de, this message translates to:
+  /// **'Liste'**
+  String get ermittlung_liste;
+
+  /// No description provided for @ermittlung_wand_gedanken.
+  ///
+  /// In de, this message translates to:
+  /// **'Was du daraus schließt'**
+  String get ermittlung_wand_gedanken;
+
+  /// No description provided for @ermittlung_wand_funde.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefunden'**
+  String get ermittlung_wand_funde;
+
+  /// No description provided for @ermittlung_wand_frueher.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus früheren Kapiteln'**
+  String get ermittlung_wand_frueher;
+
+  /// No description provided for @ermittlung_wand_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh einen Faden von Nadel zu Nadel, wenn zwei Dinge zusammen etwas Neues ergeben.'**
+  String get ermittlung_wand_hilfe;
+
+  /// No description provided for @ermittlung_faden_spannen.
+  ///
+  /// In de, this message translates to:
+  /// **'Faden spannen'**
+  String get ermittlung_faden_spannen;
+
+  /// No description provided for @ermittlung_faden_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin führt der Faden? Tipp die zweite Karte an.'**
+  String get ermittlung_faden_wohin;
+
   /// Gemeinsam ermitteln
   ///
   /// In de, this message translates to:
@@ -14136,6 +14178,83 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Er verliert dich'**
   String get beschattung_lage_verliert;
+
+  /// Schritte in der Nacht: Hilfe am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Er beginnt hier: {raum}. Hör zu und tippe dann die Räume an, durch die er geht.'**
+  String handgriff_schritte_hilfe(String raum);
+
+  /// Schritte in der Nacht: Knopf, spielt den Gang ab
+  ///
+  /// In de, this message translates to:
+  /// **'Zuhören'**
+  String get handgriff_schritte_hoeren;
+
+  /// Schritte in der Nacht: Knopf, hält an
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get handgriff_schritte_halt;
+
+  /// Schritte in der Nacht: Knopf, spielt den selbst gezeichneten Weg ab
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Spur'**
+  String get handgriff_schritte_spur;
+
+  /// Schritte in der Nacht: Knopf, zeigt Böden und Türen als Bild und Text
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschrift'**
+  String get handgriff_schritte_mitschrift;
+
+  /// Schritte in der Nacht: Knopf, wenn der Weg vollständig ist
+  ///
+  /// In de, this message translates to:
+  /// **'Das war sein Weg'**
+  String get handgriff_schritte_vergleich;
+
+  /// Schritte in der Nacht: falscher Raum angetippt
+  ///
+  /// In de, this message translates to:
+  /// **'Von hier führt keine Tür dorthin.'**
+  String get handgriff_schritte_kein_weg;
+
+  /// Schritte in der Nacht: Der Weg stimmt nur bis zu diesem Raum
+  ///
+  /// In de, this message translates to:
+  /// **'Bis hierher stimmt es: {raum}. Danach klang es anders.'**
+  String handgriff_schritte_falsch(String raum);
+
+  /// Schritte in der Nacht: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Der nächste Raum war: {raum}.'**
+  String handgriff_schritte_tipp(String raum);
+
+  /// Schritte in der Nacht: Name des Bodens
+  ///
+  /// In de, this message translates to:
+  /// **'{boden, select, holz{Holz} stein{Stein} teppich{Teppich} kies{Kies} gras{Gras} schnee{Schnee} other{Sand}}'**
+  String handgriff_schritte_boden(String boden);
+
+  /// Schritte in der Nacht: ein Raum in der Mitschrift, n sind Schritte
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{1 Schritt} other{{n} Schritte}} auf {boden}, {seite, select, links{links} rechts{rechts} other{Mitte}}, {nah, select, nah{nah} other{fern}}'**
+  String handgriff_schritte_zeile(
+    int n,
+    String boden,
+    String seite,
+    String nah,
+  );
+
+  /// Schritte in der Nacht: was man beim Weitergehen hört
+  ///
+  /// In de, this message translates to:
+  /// **'{art, select, tuer{Tür} glas{Glastür} gitter{Gitter} vorhang{Vorhang} treppe{{stufen} Stufen} schwelle{Diele knarrt} other{kein Laut}}'**
+  String handgriff_schritte_durch(String art, int stufen);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

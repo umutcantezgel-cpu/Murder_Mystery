@@ -150,7 +150,7 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
 
   ScenarioDef _baue() {
     final k = stand.kapitel;
-    final w = k.wetter ? daten.szenario : daten.szenario.ohneWetter();
+    final w = k.wetter || k.ereignisse.any((e) => e.wetter == true) ? daten.szenario : daten.szenario.ohneWetter();
     return w.mit(
       hotspots: [
         for (final s in k.stellen)
@@ -212,7 +212,9 @@ class ErmittlungsKarte extends WeltSzene implements GefuehrteSzene {
   String get detektivName => '';
 
   @override
-  SzenenLicht? get licht => switch (stand.zeit) {
+  SzenenLicht? get licht => stand.wetter ? _licht : _licht?.still();
+
+  SzenenLicht? get _licht => switch (stand.zeit) {
         Tageszeit.nacht => super.licht,
         Tageszeit.tag => const SzenenLicht(dunkel: 0, tag: true, taschenlampe: false),
         Tageszeit.abend => SzenenLicht(

@@ -1,6 +1,7 @@
 // Bildwerkstatt: ein Nachteinsatz mit seiner echten Oberfläche.
 // Aufruf: EINSATZ=ravensmoor_1,… [GERAET=pc] flutter test tool/bild/einsatz_bogen_test.dart
 //   →  build/bild/einsatz_<id>_<gerät>_<schritt>.png
+// RUF=<Sekunden> macht neben dem Detektiv Lärm und zeigt danach, was die Wachen dazu sagen.
 // ORT=x,y stellt den Detektiv dorthin, ORT=auto neben jede Aufgabe, WARTE=<Sekunden> lässt vorher Zeit vergehen.
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -90,6 +91,15 @@ void main() {
           karte.setzeDetektiv(o[0], o[1]);
           await laufe(o.length > 2 ? o[2] : 1.6);
           await bild('ort$i');
+        }
+        if (Platform.environment['RUF'] case final s?) {
+          await t.runAsync(karte.rufe.laden);
+          final (x, y) = karte.detektivOrt;
+          karte.wache.laerm(x, y, 30);
+          for (final teil in s.split(',')) {
+            await laufe(double.parse(teil));
+            await bild('ruf_$teil');
+          }
         }
         if (Platform.environment['MELDUNG'] != null) {
           karte.erledige(karte.offeneAufgaben.first);

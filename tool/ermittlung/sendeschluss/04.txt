@@ -1,0 +1,875 @@
+// Sendeschluss 1961, Kapitel 4: Halb elf. Voss, Thea und Bruno haben jeder einen Grund. Und ein Bügel ist einer zu viel.
+@kapitel minuten=60 start=am_monitor zeit=nacht tot=quast ende=ereignis:e_uniform braucht=sd_anruf,sd_mikrofone,sd_drei,sd_alibis,sd_im_schrei,sd_zettel_birne,sd_kanaele,sd_tuer nimmt=sd_drohung
+# Sieben leere Bügel
+= Seven Empty Hangers
+* Jeder in diesem Haus hat eine Hälfte von etwas gelesen und die andere dazugedacht. Lenz sammelt Hälften. Und im Fundus fehlt eine Uniform.
+= Everybody in this building has read one half of something and made up the other. Lenz collects halves. And a uniform is missing from the costume store.
+
+@vorspann
+Halb elf. Du stehst in der Regie, eine Armlänge hinter Voss. Er weiß noch nicht, dass du weißt.
+= Half past ten. You are standing in the control room, an arm's length behind Voss. He doesn't know yet that you know.
+Fünfhundert Mark für den Namen des Mörders. Und dann der Satz: Der erfährt nichts mehr davon. Zwei Stunden später war Quast tot.
+= Five hundred marks for the name of the murderer. And then that sentence: He won't be hearing about it. Two hours later Quast was dead.
+Es passt so gut zusammen, dass es dir nicht gefällt. In deinem Beruf passt selten etwas gut zusammen. Meistens drückt man.
+= It fits together so well that you don't like it. In your profession things rarely fit together well. Mostly you have to push.
+Außerdem hast du vorhin im Fundus acht leere Bügel gesehen und dann nur noch sieben. Du hast noch nie gehört, dass sich ein Bügel selbst aufräumt.
+= Besides, a while ago you saw eight empty hangers in the costume store and then only seven. You have never heard of a hanger tidying itself away.
+
+@personen voss=am_regiepult hedda=am_mischpult thea=im_fundus bruno=am_kamerakoffer enzo=am_lichtpult poldi=am_geraeuschetisch vera=am_papierfarn marlies=am_frisierstuhl
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_archiv fertig=sd_handschrift
+# Voss sagt, Quast habe jede Zeile selbst geschrieben. Sieh in die alten Drehbücher.
+= Voss says Quast wrote every line himself. Look at the old scripts.
+? Das Regal mit den Drehbüchern steht im Filmarchiv.
+= The shelf of scripts is in the film archive.
+? Quast schreibt mit blauer Tinte. Wer schreibt mit Rot?
+= Quast writes in blue ink. Who writes in red?
+@ziel z_entwurf fertig=sd_entwurf
+# Im Autorenzimmer liegt zerknülltes Papier. Glätte es.
+= There is crumpled paper in the writer's room. Smooth it out.
+? Es liegt auf dem Boden, unten links.
+= It is on the floor, at the bottom left.
+@ziel z_voss wenn=sd_handschrift,sd_entwurf fertig=verhoer:v_voss
+# Rede mit Voss. Über das Telefon und über die Folgen drei bis fünf.
+= Talk to Voss. About the phone call and about episodes three to five.
+? Er sitzt am Regiepult. Leg ihm sein eigenes Telefongespräch hin.
+= He is at the control desk. Show him his own phone call.
+@ziel z_kabel wenn=verhoer:v_voss fertig=sd_voss_frei
+# Zählen kann man auch im Gehen. Oder?
+= You can count while walking. Can't you?
+? Sein Kopfhörer hängt an einem Kabel. Miss es.
+= His headphones are on a cable. Measure it.
+@ziel z_buegel fertig=raetsel:r_buegel
+# Zähl die Bügel im Fundus.
+= Count the hangers in the costume store.
+? Die Kleiderstange steht oben, zwischen den Schränken.
+= The clothes rail is at the top, between the wardrobes.
+? In der Tasche eines Mantels steckt eine Quittung.
+= There is a receipt in the pocket of one of the coats.
+@ziel z_thea wenn=raetsel:r_buegel fertig=sd_thea_briefe
+# Im Fundus hängt ein Mantel mit einem Brief darin. Frag Thea, wem er gehört.
+= In the costume store there is a coat with a letter in it. Ask Thea whose it is.
+? Der Schrank mit den Mänteln. Lies erst, dann frag.
+= The wardrobe of coats. Read first, then ask.
+@ziel z_bruno fertig=sd_karl
+# Bruno sitzt auf seinem Koffer. Bring ihn dazu, aufzustehen.
+= Bruno is sitting on his case. Get him to stand up.
+? Die Zahl für das Schloss trägt er am Ärmel.
+= He wears the number for the lock on his sleeve.
+? Vielleicht hilft es, wenn du ihm von Enzo und den Hochzeiten erzählst.
+= It might help to tell him about Enzo and the weddings.
+
+@ziel z_haelften wenn=sd_voss_presse,sd_thea_briefe,sd_karl fertig=raetsel:r_haelften
+# Drei Leute, drei halbe Blätter. Leg sie auf der Flurbank nebeneinander.
+= Three people, three half pages. Lay them side by side on the bench in the corridor.
+? Die Bank steht im Flur. Dein Dienstbuch ist groß genug dafür.
+= The bench is in the corridor. Your notebook is big enough for it.
+? Jeder von ihnen hat etwas gelesen und etwas dazugedacht.
+= Each of them read something and made up something else.
+@ziel z_spur wenn=sd_fremder fertig=m_spur
+# Neben dem Gummibaum im Flur ist es nass.
+= It is wet next to the rubber plant in the corridor.
+? Sieh nach, wohin der Abdruck zeigt.
+= See which way the print is pointing.
+
+// ---------------------------------------------------------------- Die alten Drehbücher
+
+@stelle drehbuecher ort=drehbuchregal
+# Das Regal mit Drehbüchern
+= The shelf of scripts
+Fünf dicke Ordner, einer für jede Folge. Auf jedem steht: „Von Leopold Quast.“ Der Name ist gestempelt. Der Stempel war vermutlich billiger als die Zeit.
+= Five fat folders, one for each episode. Each says: “By Leopold Quast.” The name has been stamped. The stamp was probably cheaper than the time.
++griff zwei
+# Folge zwei aufschlagen
+= Open episode two
+Blaue Tinte, Tortenkrümel, Pfeile in alle Richtungen. Am Rand steht: „Hier vielleicht ein Gewitter? Oder Kuchen.“
+= Blue ink, cake crumbs, arrows in all directions. In the margin it says: “A thunderstorm here perhaps? Or cake.”
++griff vier raetsel=r_folge4 gibt=sd_handschrift
+# Folge vier aufschlagen
+= Open episode four
+Du blätterst weiter. Drei, vier und fünf sind alle so. Sehr sauber, sehr klug und ohne einen einzigen Krümel.
+= You leaf on. Three, four and five are all like that. Very neat, very clever, and without a single crumb.
+@raetsel r_folge4 art=handgriff
+# Folge vier, erste Fassung
+= Episode four, first draft
+Quast schreibt blau, krümelt und reißt. Und wer hat das hier geschrieben?
+= Quast writes in blue, drops crumbs and tears things. So who wrote this?
+$ handgriff: "nahaufnahme"
+$ grund: "schreibtisch"
++fund strich was=farbstrich x=36 y=36 gross=1.2 farbe=b8322a sicht=offen
+# Rotstift
+= Red pencil
+Jede Zeile, von der ersten bis zur letzten. Die Buchstaben stehen gerade wie Stühle.
+= Every line, from first to last. The letters stand as straight as chairs.
++fund zahl was=zettel x=68 y=30 gross=1.0 sicht=lupe
+# Zahlen am Rand
+= Numbers in the margin
+Neben jedem Satz steht, wie lange er dauert. „Vier Sekunden. Sieben Sekunden. Weinen: elf.“
+= Beside every sentence it says how long it takes. “Four seconds. Seven seconds. Crying: eleven.”
++fund biss was=stiftstummel x=60 y=72 gross=1.0 dreh=40 sicht=offen
+# Ein Stummel als Lesezeichen
+= A stub as a bookmark
+Rot, sehr kurz und auf einer Seite bis zum Holz zerkaut.
+= Red, very short and chewed down to the wood on one side.
++ding was=papiere x=44 y=54 gross=1.9
+Einundsiebzig Seiten. Auf der ersten hat jemand mit blauer Tinte einen Stempel gedrückt.
+= Seventy-one pages. On the first one somebody has pressed a stamp in blue ink.
+? Wer kaut in diesem Haus auf roten Stiften?
+= Who in this building chews red pencils?
+@fakt sd_handschrift schrift bleibt
+# Die Folgen drei, vier und fünf
+= Episodes three, four and five
+Geschrieben mit Rotstift, jede Zeile mit Sekunden. Das ist die Schrift von Voss. Auf dem Deckel steht nur ein Name, und es ist nicht seiner.
+= Written in red pencil, with the seconds beside every line. That is Voss's handwriting. There is only one name on the cover, and it isn't his.
+
+@stelle papiere ort=papiere_quast
+# Zerknülltes Papier
+= Crumpled paper
+Rund um den Papierkorb liegt alles, was Quast nicht gut genug fand. Es ist sehr viel, und es ist sehr rund. Eine Kugel hat jemand schon einmal geglättet und wieder zerknüllt.
+= Around the waste-paper basket lies everything that Quast didn't think good enough. There is a great deal of it, and it is very round. One ball has already been smoothed out by somebody and crumpled up again.
++griff glaetten raetsel=r_entwurf gibt=sd_entwurf
+# Diese Kugel glätten
+= Smooth out that ball
+Du drehst das Blatt um. In der Ecke hat jemand mit Rotstift ein einziges Fragezeichen gemacht, so fest, dass das Papier gerissen ist.
+= You turn the sheet over. In the corner somebody has made a single question mark in red pencil, so hard that the paper has torn.
+@raetsel r_entwurf art=handgriff
+# Der Abspann, dritter Entwurf
+= The closing credits, third draft
+Zerrissen, zerknüllt und verworfen. Setz ihn zusammen.
+= Torn up, crumpled and thrown out. Put it together.
+$ handgriff: "brief"
+$ schrift: "hand"
+$ teile: 9
++kopf
+Dritter Entwurf
+= Third draft
++text
+Musik: das Pausenzeichen
+= Music: the interval signal
+Licht: Enzo Rinaldi, der es siebzehnmal konnte
+= Lights: Enzo Rinaldi, who could do it seventeen times
+Geräusche: der andere Leopold
+= Sounds: the other Leopold
+Kamera: Bruno Kessel
+= Camera: Bruno Kessel
+Buch: Leopold Quast
+= Written by Leopold Quast
+und Henning Voss, durchgestrichen
+= and Henning Voss, crossed out
+Viel zu klein!
+= Much too small!
++stelle strich gibt=f_gestrichen
+# Der durchgestrichene Name
+= The name that is crossed out
+Der Name stand schon da, neben seinem eigenen. Dann hat Quast ihn durchgestrichen. Wer nur das sieht, der erschrickt.
+= The name was already there, next to his own. Then Quast crossed it out. If that is all you see, you get a fright.
+- und Henning Voss, durchgestrichen
+= and Henning Voss, crossed out
++stelle klein gibt=f_zu_klein
+# Zwei Wörter am untersten Rand
+= A few words at the very bottom
+Damit meint er nicht den Mann. Er meint die Schrift. Der Name war ihm zu klein geschrieben, also fing er noch einmal an.
+= He doesn't mean the man. He means the lettering. The name was written too small for his liking, so he started again.
+- Viel zu klein!
+= Much too small!
+? Die unterste Zeile steht auf einem Schnipsel ganz für sich.
+= The bottom line is on a scrap all by itself.
+@fakt sd_entwurf schrift bleibt
+# Der verworfene Abspann
+= The rejected credits
+Quast hat den Namen Voss durchgestrichen. Ganz unten steht, warum: „Viel zu klein!“ Er wollte ihn größer schreiben. Jemand hat das Blatt vor dir gefunden und nur die Hälfte gelesen.
+= Quast crossed out the name Voss. Right at the bottom it says why: “Much too small!” He wanted to write it bigger. Somebody found the sheet before you did and read only half of it.
+@fakt f_gestrichen gedanke amRand
+# Voss, durchgestrichen
+= Voss, crossed out
+Wer nur diese Zeile sieht, glaubt, Quast wollte ihn aus dem Abspann werfen.
+= If you see only this line, you think Quast wanted to throw him out of the credits.
+@fakt f_zu_klein gedanke amRand
+# Zu klein, nicht zu viel
+= Too small, not too much
+Quast ärgerte sich über seine eigene Schrift und nicht über Voss.
+= Quast was annoyed with his own lettering and not with Voss.
+
+@stelle kalender ort=krimiregal
+# Der Wandkalender
+= The wall calendar
+Zwischen zweihundert Krimis hängt ein Kalender von einer Bäckerei. Quast hat ihn sehr ernst genommen. Jeder Tag hat einen Kuchen.
+= Among two hundred crime novels hangs a calendar from a bakery. Quast took it very seriously. Every day has a cake.
++griff heute gibt=sd_kalender
+# Den heutigen Mittwoch lesen
+= Read today's entry
+„Pflaume. Voss sagen!! Thea fragen. Wie? Karl: Vordertür.“ Hinter jedem Namen steht ein Kästchen zum Abhaken. Alle drei sind leer.
+= “Plum. Tell Voss!! Ask Thea. How? Karl: front door.” After every name there is a little box to tick. All three are empty.
++griff morgen
+# Den Donnerstag lesen
+= Read Thursday
+Dort klebt ein Stern aus Goldpapier. Darunter steht dein Name. Du hast morgen Geburtstag. Du hattest es vergessen, und er nicht.
+= There is a gold paper star stuck to it. Beneath it is your name. It is your birthday tomorrow. You had forgotten, and he hadn't.
+@fakt sd_kalender schrift bleibt
+# Drei Kästchen für heute
+= Three boxes for today
+Quast wollte heute mit drei Leuten reden: mit Voss, mit Thea und mit einem Karl. Abgehakt hat er keinen. Dazu das Wort „Vordertür“.
+= Quast meant to talk to three people today: to Voss, to Thea and to somebody called Karl. He didn't tick off any of them. Next to it, the words “front door”.
+@stelle regal ort=krimiregal
+# Zweihundert Krimis
+= Two hundred crime novels
+In jedem steckt ein Lesezeichen, immer auf der vorletzten Seite. Weiter hat er sich nicht getraut. „Dann ist es ja vorbei“, hat er einmal zu dir gesagt.
+= There is a bookmark in every one of them, always on the last page but one. He didn't dare go further. “Because then it's over,” he once told you.
+
+// ---------------------------------------------------------------- Voss
+
+@gespraech voss wenn=!verhoer:v_voss
+Voss hat drei Uhren vor sich liegen und sieht auf keine davon.
+= Voss has three clocks in front of him and isn't looking at any of them.
+voss: Wenn Sie nicht den Umschlag haben, haben Sie dreißig Sekunden.
+= If you don't have the envelope, you have thirty seconds.
++thema umschlag
+# Warum brauchen Sie ihn so dringend?
+= Why do you need it so badly?
+voss: Um Mitternacht ist Sendeschluss. Dann geht im ganzen Land das Bild aus. Ich möchte nicht, dass das Letzte, was sie sehen, das Wort Warten ist.
+= We sign off at midnight. Then the picture goes off all over the country. I don't want the last thing they see to be the word wait.
++thema eins
+# Hat Quast eigentlich alles selbst geschrieben?
+= Did Quast actually write all of it himself?
+voss: Jede Zeile. Steht auf dem Deckel.
+= Every line. It says so on the cover.
+Er sagt es zu schnell. Er merkt es und sieht auf die Stoppuhr, als könnte er es zurückdrehen.
+= He says it too quickly. He notices, and looks at the stopwatch as if he could wind it back.
++nichts
+voss: Noch neunzehn Sekunden.
+= Nineteen seconds left.
+@verhoer v_voss person=voss wenn=sd_handschrift,sd_entwurf gibt=sd_voss_presse geduld=5
+# Voss und die Wahrheit in Sekunden
+= Voss and the truth in seconds
++runde
+? Er redet nicht mit der Presse. Hedda hat ein Band, auf dem er es tut.
+= He doesn't talk to the press. Hedda has a tape on which he does.
+voss: Eine Befragung. Gut. Ich gebe Ihnen vier Minuten.
+= An interview. Very well. I'll give you four minutes.
+++satz bricht=sd_anruf
+# Mit der Presse rede ich nicht. Grundsätzlich.
+= I do not talk to the press. On principle.
+> voss: Das können Sie so aufschreiben. Mit Komma.
+= You may write that down like that. With the full stop.
+! voss: Wer hat das aufgenommen? Nein. Sagen Sie es nicht. Ich habe ihr das Pult selbst gegeben.
+= Who recorded that? No. Don't tell me. I gave her the desk myself.
+++satz
+# Um Viertel vor sieben war ich in der Regie.
+= At quarter to seven I was in the control room.
+> voss: Das ist richtig. Ich bin fast immer in der Regie. Meine Wohnung kenne ich vom Hörensagen.
+= That is correct. I am nearly always in the control room. I know my flat only by hearsay.
+++satz
+# Ich habe Quast den ganzen Tag um das letzte Blatt gebeten.
+= I asked Quast for the last page all day long.
+> voss: Vierzehnmal. Er suchte jedes Mal seine Brille.
+= Fourteen times. Each time he looked for his glasses.
++falsch
+voss: Das ist kein Beweis, das ist Beleuchtung.
+= That is not evidence, that is lighting.
++runde
+? Jetzt geht es um die Folgen drei bis fünf. Wessen Schrift war das?
+= Now it is about episodes three to five. Whose handwriting was that?
+voss: Fünfhundert Mark. Ja. Und wissen Sie, was ich ihnen verkauft habe? Geraten habe ich. Ich kenne den Mörder nicht. Ich habe „der Gärtner“ gesagt.
+= Five hundred marks. Yes. And do you know what I sold them? A guess. I don't know who the murderer is. I said “the gardener”.
+++satz
+# Ich wollte das Geld für neue Stiefel. Es ist Januar.
+= I wanted the money for new boots. It's January.
+> voss: Ein Regisseur mit nassen Füßen verliert an Schärfe.
+= A director with wet feet loses his focus.
+++satz bricht=sd_handschrift
+# Quast hat jede Zeile dieser Serie selbst geschrieben.
+= Quast wrote every line of this series himself.
+> voss: Steht vorne drauf. Gestempelt.
+= It says so on the front. Stamped.
+! voss: Drei. Vier. Und fünf. Er saß vor dem leeren Blatt und weinte, und die Sendung war am Mittwoch. Irgendwer musste ja.
+= Three. Four. And five. He was sitting in front of a blank sheet in tears, and the broadcast was on Wednesday. Somebody had to.
+++satz
+# „Der erfährt nichts mehr davon.“ Das hieß: vor morgen früh nicht.
+= “He won't be hearing about it.” That meant: not before tomorrow morning.
+> voss: Er schläft nach jeder Folge bis Mittag. Die Zeitung hätte ich vorher verschwinden lassen. Es klang auf dem Band schlimmer, als es war. Das tut es immer.
+= He sleeps until noon after every episode. I would have made the newspaper disappear before that. It sounded worse on tape than it was. It always does.
++falsch
+voss: Schneiden. Das gehört nicht in diese Szene.
+= Cut. That doesn't belong in this scene.
++runde
+? Er glaubt, Quast habe ihn aus dem Abspann gestrichen. Du hast das ganze Blatt.
+= He believes Quast cut him from the credits. You have the whole sheet.
+voss: Und dann wollte er meinen Namen dazusetzen. Hat er gesagt. Bleiben Sie bis zum letzten Wort auf Sendung, Voss, es lohnt sich.
+= And then he was going to add my name. So he said. Stay on the air until the last word, Voss, it will be worth your while.
+++satz
+# Heute Nachmittag war ich kurz in seinem Zimmer.
+= I was in his room for a moment this afternoon.
+> voss: Die Tür stand offen. Der Papierkorb auch.
+= The door was open. So was the waste-paper basket.
+++satz bricht=sd_entwurf
+# Er hat meinen Namen durchgestrichen. Mehr stand da nicht.
+= He crossed out my name. That was all it said.
+> voss: Ich kann lesen. Es ist praktisch mein Beruf.
+= I can read. It's practically my profession.
+! voss: Da steht noch etwas. „Viel zu klein.“ Zu klein. Das heißt …
+= There's something else. “Much too small.” Too small. That means …
+++satz
+# Danach habe ich die Zeitung angerufen.
+= After that I rang the newspaper.
+> voss: Aus Rache. Es ist kein guter Satz, aber er ist kurz.
+= Out of revenge. It isn't a good sentence, but it's short.
++falsch
+voss: Sie verlieren gerade den Faden, Lenz. Ich habe ihn noch.
+= You're losing the thread, Lenz. I've still got it.
++abbruch
+Voss drückt auf die Stoppuhr. „Zeit“, sagt er. Dann stellt er sie auf null, und ihr fangt von vorn an.
+= Voss presses the stopwatch. “Time,” he says. Then he resets it to zero, and you start again.
++ende
+Er liest die zwei Wörter noch einmal. Dann legt er das Blatt hin und streicht es glatt, von der Mitte nach außen. Er braucht dafür viel länger als elf Sekunden.
+= He reads the words once more. Then he puts the sheet down and smooths it flat, from the middle outwards. It takes him much longer than eleven seconds.
+voss: Ich habe ihn den ganzen Abend gehasst. Ich habe ihn gezählt, von eins bis sechzig, und bei vierzig habe ich mich verschluckt vor Wut. Und er hatte sich nur über seine Schrift geärgert.
+= I hated him all evening. I counted him down, from one to sixty, and at forty I choked with rage. And all he was cross about was his own lettering.
+@fakt sd_voss_presse aussage bleibt
+# Voss hat geraten
+= Voss was guessing
+Er schrieb die Folgen drei bis fünf. Er fand den Entwurf mit seinem durchgestrichenen Namen und verkaufte aus Wut einer Zeitung den Namen des Mörders. Er kennt ihn gar nicht. Er hat „der Gärtner“ gesagt.
+= He wrote episodes three to five. He found the draft with his name crossed out and, in a rage, sold a newspaper the name of the murderer. He doesn't even know it. He said “the gardener”.
+@gespraech voss wenn=verhoer:v_voss
+Er hat den glatt gestrichenen Zettel an den Bildschirm geklebt. Er deckt das Wort „Warten“ genau zu.
+= He has stuck the smoothed-out sheet to the screen. It covers the word “stand by” exactly.
++thema gaertner
+# Warum der Gärtner?
+= Why the gardener?
+voss: Weil jeder den Gärtner nimmt. Er heißt in der Serie Karl und sieht traurig aus. Das genügt den Leuten.
+= Because everybody picks the gardener. In the series his name is Karl and he looks sad. That's enough for people.
++zeige sd_kalender
+Er liest es zweimal. „Voss sagen“, liest er vor. „Mit zwei Ausrufezeichen.“
+= He reads it twice. “Tell Voss,” he reads aloud. “With two exclamation marks.”
+voss: Eines hätte gereicht. Eines wäre schneller gewesen.
+= One would have been enough. One would have been quicker.
++thema zweiter
+# Kommt Ihr Name jetzt in den Abspann?
+= Will your name be in the credits now?
+voss: Wenn es noch einen gibt. Bisher haben wir nur einen Anfang, einen Toten und eine Tafel.
+= If there are any. So far all we have is a beginning, a dead man and a card.
++thema anrufen
+# Rufen Sie die Zeitung an. Ziehen Sie es zurück.
+= Ring the newspaper. Take it back.
+voss: Habe ich eben. Sie haben gelacht. Es ist schon gedruckt.
+= I just did. They laughed. It has already been printed.
++nichts
+voss: Ich habe heute keine Regie mehr.
+= I'm not directing any more today.
+@stelle kopfhoerer ort=regiepult wenn=verhoer:v_voss
+# Sein Kopfhörer
+= His headphones
+Er zählte über dieses Mikrofon. Wenn er dabei gegangen wäre, hätte er es mitnehmen müssen.
+= He was counting into this microphone. If he had been walking at the time, he would have had to take it with him.
++griff messen gibt=sd_voss_frei
+# Das Kabel messen
+= Measure the cable
+Du ziehst. Nach anderthalb Metern ist Schluss, dann hebt sich das ganze Pult. Bis zum Ohrensessel sind es neunzehn. Hedda hat ihn ohne Pause gehört, laut und klar. Voss saß hier.
+= You pull. After a metre and a half that is that, and the whole desk lifts. It is nineteen metres to the wing chair. Hedda heard him without a break, loud and clear. Voss was sitting here.
+@fakt sd_voss_frei gedanke bleibt
+# Voss saß am Pult
+= Voss was at his desk
+Sein Mikrofon hängt an anderthalb Metern Kabel. Er zählte ohne Pause bis sechzig. Er kann nicht am Sessel gewesen sein.
+= His microphone is on a metre and a half of cable. He counted to sixty without a break. He can't have been at the chair.
+
+// ---------------------------------------------------------------- Der Fundus
+
+@stelle stange ort=kleiderstange
+# Die Kleiderstange
+= The clothes rail
+Sieben leere Bügel. An jedem hängt noch das Schildchen vom Kostüm. Ein achtes Schildchen liegt auf dem Boden, darunter ist kein Bügel mehr.
+= Seven empty hangers. The little tag of the costume is still hanging from each. An eighth tag is lying on the floor, and its hanger has gone.
++griff quittung gibt=f_quittung
+# In die Taschen daneben greifen
+= Reach into the pockets next to it
+In einem Bademantel steckt eine Quittung mit einem lachenden Pilz darauf. „Faschingsverein Frohe Pilze.“
+= In a bathrobe there is a receipt with a laughing mushroom on it. “Merry Mushrooms Carnival Club.”
++griff zaehlen raetsel=r_buegel wenn=f_quittung,!raetsel:r_buegel gibt=sd_achter
+# Schildchen und Quittung vergleichen
+= Compare the tags with the receipt
+Der Verein hat sieben Kostüme geliehen. Aber acht sind fort. Jemand hat sich heute Abend selbst bedient und den Bügel gleich mitgenommen.
+= The club borrowed seven costumes. But eight are gone. Somebody helped themselves this evening and took the hanger along as well.
+@fakt f_quittung schrift
+# Quittung vom Faschingsverein
+= Receipt from the carnival club
+Sieben Kostüme, geliehen bis Aschermittwoch, gleich bezahlt. Unterschrieben hat Thea.
+= Seven costumes, on loan until Ash Wednesday, paid in cash. Signed by Thea.
+- Ein Pirat, ein Bischof, zwei Musketiere
+= One pirate, one bishop, two musketeers
+- Ein Koch, ein Froschkönig, ein Schornsteinfeger
+= One cook, one Frog Prince, one chimney sweep
+- Dankend erhalten. T. Winkel. Bitte keine Suppe auf den Bischof.
+= Received with thanks. T. Winkel. Please, no soup on the bishop.
+@raetsel r_buegel art=auswahl
+# Acht Schildchen, sieben Kostüme
+= Eight tags, seven costumes
+Welches Kostüm steht nicht auf der Quittung?
+= Which costume isn't on the receipt?
+$ loesung: [4]
++optionen
+Schornsteinfeger
+= Chimney sweep
+Froschkönig
+= Frog Prince
+Musketier
+= Musketeer
+Briefträger
+= Postman
+Bischof
+= Bishop
+? Lies die Quittung noch einmal. Alle anderen stehen darauf.
+= Read the receipt again. All the others are on it.
+@fakt sd_achter ding bleibt
+# Die Uniform des Briefträgers fehlt
+= The postman's uniform is missing
+Sieben Kostüme sind verliehen, das achte hat jemand heute Abend genommen, samt Bügel: Mütze, Jacke, Tasche eines Briefträgers.
+= Seven costumes are on loan, and somebody took the eighth this evening, hanger and all: the cap, jacket and bag of a postman.
+
+@stelle maentel ort=kostuemschrank_2 wenn=raetsel:r_buegel
+# Der Schrank mit den Mänteln
+= The wardrobe of coats
+Zwölf Mäntel aus sechs Jahrhunderten. Der Reisemantel von Lady Evelyn hängt ein wenig schwerer als die anderen.
+= Twelve coats from six centuries. Lady Evelyn's travelling coat hangs a little heavier than the others.
++griff brief gibt=sd_brief_t
+# In den Reisemantel greifen
+= Reach into the travelling coat
+Ein Brief, viermal gefaltet. Er ist an Quast gerichtet. Eine Zeile ist mit blauer Tinte angestrichen, und du kennst sie. Vierzehn Millionen kennen sie.
+= A letter, folded four times. It is addressed to Quast. One line is marked in blue ink, and you know it. Fourteen million people know it.
+@fakt sd_brief_t schrift bleibt
+# Ein Brief an Quast, unterschrieben mit T.
+= A letter to Quast, signed T.
+Eine Zeile ist mit blauer Tinte angestrichen. Lady Evelyn hat sie in Folge drei gesprochen, Wort für Wort.
+= One line is marked in blue ink. Lady Evelyn spoke it in episode three, word for word.
+- Lieber Herr Quast, ich weiß nicht, warum ich Ihnen schreibe. Man sieht so viele Gesichter und erzählt keinem davon.
+= Dear Mr Quast, I don't know why I am writing to you. One sees so many faces and never tells anyone about them.
+- Man schreibt Briefe, damit einer sie nicht beantwortet.
+= One writes letters so that somebody will not answer them.
+- Sie müssen auch nicht. Es ist schön, dass jemand da ist, der nicht antwortet. T.
+= You don't have to, either. It is nice that somebody is there who doesn't answer. T.
+
+@gespraech thea
+Thea sitzt auf einer Hutkiste und isst ein Schnittchen, ohne hinzusehen. Es ist das erste Mal, dass du sie sitzen siehst.
+= Thea is sitting on a hat box, eating a sandwich without looking at it. It is the first time you have seen her sit down.
+thea: Wenn Sie wieder zählen wollen: Ich weiß, wie viele es sind.
+= If you've come to count again: I know how many there are.
++zeige f_quittung gibt=m_thea_kost
+thea: Na schön. Die Frohen Pilze. Siebzig Mark. Unsereins kriegt im Januar kein Weihnachtsgeld mehr, und die Kostüme hängen hier nur rum und denken nach.
+= All right then. The Merry Mushrooms. Seventy marks. The likes of us don't get a Christmas bonus in January, and the costumes just hang around here thinking.
++zeige sd_achter
+thea: Der Briefträger? Den hab ich nicht rausgegeben! Heute um sechs hing der noch. Wer nimmt denn einen Briefträger?
+= The postman? I didn't lend that one out! It was still hanging there at six today. Who takes a postman?
++zeige sd_brief_t gibt=sd_thea_briefe
+Sie hört auf zu kauen. Dann nimmt sie dir den Brief aus der Hand, sehr vorsichtig, an zwei Ecken.
+= She stops chewing. Then she takes the letter out of your hand, very carefully, by two corners.
+thea: Ein Jahr lang. Jeden Sonntag einen. Ich wollte gar nichts von ihm. Ich wollte nur mal was sagen, das keiner abpudert.
+= For a year. One every Sunday. I didn't want anything from him. I just wanted to say something for once that nobody would powder over.
+thea: Und dann sitz ich hier vor dem Kasten, und die Evelyn sagt es. Meinen Satz. Und beim Bäcker sprechen sie ihn nach und lachen.
+= And then I'm sitting here in front of the box, and Evelyn says it. My sentence. And at the baker's they repeat it and laugh.
+ich: Haben Sie ihn gefragt?
+= Did you ask him?
+thea: Was hätt ich denn fragen sollen? „Verzeihung, sind Sie das in meinem Herzen?“
+= What was I supposed to ask? “Excuse me, is that you in my heart?”
++thema heute wenn=sd_thea_briefe
+# Und heute Abend?
+= And tonight?
+thea: Heute sollte der letzte kommen. Der, wo ich geschrieben hab, dass ich aufhöre. Ich hab gedacht, wenn die Evelyn den sagt, dann geh ich raus und komm nicht wieder. Aber umgebracht hätt ich ihn nicht. Ich hätt ihn schlecht geschminkt.
+= Tonight the last one was due. The one where I wrote that I'm stopping. I thought: if Evelyn says that one, I'll walk out and not come back. But I wouldn't have killed him. I'd have given him bad make-up.
++zeige sd_kalender gibt=m_thea_wie
+thea: „Thea fragen. Wie?“ Ja, wie denn wohl! Mit dem Mund, du alter …
+= “Ask Thea. How?” Well, how do you think! With your mouth, you silly old …
+Sie sucht ein Wort und findet keins, das jetzt noch passt. Dann putzt sie sich die Nase mit einem Musketierhandschuh.
+= She looks for a word and can't find one that still fits. Then she blows her nose on a musketeer's glove.
++thema weg wenn=sd_thea_briefe
+# Aus der Maske sind es zehn Schritte. Auf dem Band sind es sechs.
+= From the make-up room it's ten footsteps. On the tape there are six.
+Es dauert einen Moment. Dann atmet sie aus, und eine Wolke Puder steigt von ihrem Kittel auf.
+= It takes a moment. Then she breathes out, and a cloud of powder rises from her work coat.
+thea: Sagen Sie doch gleich, dass Sie wissen, dass ich es nicht war. Ich sitz hier seit einer Stunde und esse vor Angst Gurke.
+= Why didn't you say straight away that you know it wasn't me? I've been sitting here for an hour, so scared I'm eating cucumber.
++nichts
+thea: Das wäscht sich raus. Glauben Sie mir.
+= That'll wash out. Believe me.
+@fakt sd_thea_briefe aussage bleibt
+# Theas Briefe
+= Thea's letters
+Ein Jahr lang schrieb sie Quast jeden Sonntag. Er antwortete nie. Dafür sprach Lady Evelyn ihre Sätze im Fernsehen. Heute fürchtete sie den letzten.
+= For a year she wrote to Quast every Sunday. He never answered. Instead Lady Evelyn spoke her sentences on television. Tonight she was dreading the last one.
+@ereignis e_brief wenn=sd_thea_briefe
+# Der Brief
+= The Letter
+Thea hält ihn noch immer an zwei Ecken. „Muss der in Ihre Akte?“, fragt sie. „Da lesen den ja noch mal welche.“
+= Thea is still holding it by two corners. “Does it have to go in your file?” she asks. “Then even more people will read it.”
++wahl
+# Was machst du mit dem Brief?
+= What do you do with the letter?
+++option zurueck gibt=g_sd_brief_thea
+# Ich brauche nur zu wissen, dass es ihn gibt.
+= I only need to know that it exists.
+Sie faltet ihn fünfmal, sechsmal, bis er in die Puderdose passt. Dann macht sie den Deckel zu und muss lachen, weil er klemmt.
+= She folds it five times, six times, until it fits in the powder compact. Then she closes the lid and has to laugh because it sticks.
+++option akte gibt=g_sd_brief_akte
+# Er muss in die Akte. Aber ich klebe den Umschlag zu.
+= It has to go in the file. But I'll seal the envelope.
+Du klebst ihn zu, vor ihren Augen, und schreibst darauf: „Nicht angesehen.“ Es ist gelogen. Sie nickt trotzdem. „Schöne Schrift haben Sie nicht“, sagt sie. „Aber ein Gesicht.“
+= You seal it in front of her and write on it: “Not looked at.” It is a lie. She nods all the same. “Your handwriting isn't pretty,” she says. “But you've got a face.”
+
+// ---------------------------------------------------------------- Brunos Koffer
+
+@gespraech bruno wenn=!griff:koffer.zahl
+Bruno sitzt auf dem Koffer. Du setzt dich auf den Boden daneben. Du hast Kaffee dabei. Du sagst nichts.
+= Bruno is sitting on the case. You sit down on the floor next to him. You have brought coffee. You say nothing.
+Bruno sagt auch nichts. Er ist darin viel besser als du.
+= Bruno says nothing either. He is much better at it than you are.
++thema schweigen
+# Weiter schweigen
+= Go on saying nothing
+Drei Minuten. Vier. Du hörst die Scheinwerfer abkühlen. Du hörst dein Knie. Nach fünf Minuten sagst du: „Na gut.“ Bruno nickt. Er hat das schon mit ganz anderen gemacht.
+= Three minutes. Four. You hear the spotlights cooling down. You hear your knee. After five minutes you say: “All right, then.” Bruno nods. He has done this to tougher people than you.
++thema enzo gibt=m_bruno_auf
+# Enzo hat mir von den Hochzeiten erzählt.
+= Enzo told me about the weddings.
+Bruno sieht zum Lichtpult. Enzo winkt ihm, sehr klein, mit einem Handschuh.
+= Bruno looks over at the lighting desk. Enzo waves at him, very small, with one glove.
+bruno: Dann wissen Sie's ja.
+= Then you know.
+Er steht auf. Die Knie knacken, seine und die vom Koffer.
+= He stands up. His knees creak, and so does the case.
+bruno: Zahl steht am Ärmel.
+= Number's on my sleeve.
+Am linken Ärmel kleben drei weiße Streifen. Auf jedem steht etwas.
+= There are three white strips on his left sleeve. Something is written on each.
++thema bruder
+# Haben Sie Geschwister?
+= Do you have any brothers or sisters?
+bruno: Nein.
+= No.
+Es ist das schnellste Wort, das du je von ihm gehört hast.
+= It is the fastest word you have ever heard from him.
++nichts
+bruno: Kein Bild. Kein Ton.
+= No picture. No sound.
+@stelle koffer ort=kamerakoffer wenn=m_bruno_auf
+# Brunos Kamerakoffer
+= Bruno's camera case
+Schwarz, flach, zwei Schlösser. Das linke ist kaputt. Das rechte hat drei Rädchen.
+= Black, flat, two locks. The left one is broken. The right one has three little wheels.
++griff zahl raetsel=r_koffer
+# Das Schloss einstellen
+= Set the lock
+Es klickt. Bruno sieht weg, wie man wegsieht, wenn jemand anderes die eigenen Schubladen aufmacht.
+= It clicks. Bruno looks away, the way you look away when somebody else opens your drawers.
++griff hinein raetsel=r_inhalt wenn=raetsel:r_koffer gibt=sd_karl
+# In den Koffer sehen
+= Look into the case
+Bruno nimmt das Foto. Er wischt mit dem Daumen über das Glas, obwohl keins darauf ist.
+= Bruno takes the photograph. He wipes his thumb over the glass, although there isn't any.
+bruno: Karl. Vier Jahre älter.
+= Karl. Four years older than me.
+Dann redet er. Du zählst nicht mit, aber es sind bestimmt mehr als zwölf Wörter.
+= Then he talks. You don't count, but it is certainly more than twelve words.
+bruno: Er hat drei Jahre gesessen. Für eine Kinokasse, die er nie angefasst hat. Im Herbst haben sie den Richtigen gefunden. Entschuldigung, haben sie gesagt. Und ich Rindvieh erzähl's dem Quast, nachts in der Kantine.
+= He did three years. For a cinema till he never laid a finger on. In the autumn they found the right man. Sorry, they said. And fool that I am, I go and tell Quast, one night in the canteen.
+bruno: Und dann heißt der Gärtner Karl. Und sieht aus wie er. Und beim Bäcker kriegt mein Bruder kein Brot, weil alle denken, er war's. Im Fernsehen. Verstehen Sie? Im Fernsehen!
+= And then the gardener is called Karl. And looks like him. And at the baker's they won't sell my brother any bread, because everybody thinks he did it. On television. Do you understand? On television!
+@raetsel r_koffer art=schloss
+# Drei Streifen am Ärmel
+= Three strips on a sleeve
+„Kamera zwei“, „Meter vier“, „Blende acht“. Mehr steht da nicht. Es ist, für Bruno, schon fast ein Tagebuch.
+= “Camera two”, “metres four”, “aperture eight”. That is all it says. For Bruno it is almost a diary.
+$ loesung: "248"
+? Von oben nach unten, wie sie am Ärmel kleben.
+= From top to bottom, the way they are stuck on the sleeve.
+@raetsel r_inhalt art=handgriff
+# Keine Objektive
+= No lenses
+Was trägt ein Mann mit sich herum, der nie etwas erzählt?
+= What does a man carry around with him who never talks?
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "2b2723"
+$ rahmen: "koffer"
++fund kamera was=filmkamera x=34 y=42 gross=1.7 sicht=offen
+# Eine kleine Filmkamera
+= A small film camera
+„Eigentum der Tannenhöhe“. An der Kurbel klebt Zuckerguss.
+= “Property of Fir Hill”. There is icing on the crank.
++fund foto was=foto x=68 y=60 gross=1.4 dreh=-8 sicht=offen
+# Ein Foto
+= A photograph
+Ein Mann mit Brunos Schultern und einem Koffer in der Hand vor einem großen Tor. Hinten steht in Quasts Schrift: „Der Gärtner?“
+= A man with Bruno's shoulders and a suitcase in his hand, in front of a big gate. On the back, in Quast's handwriting: “The gardener?”
++ding was=filmdose x=30 y=74 gross=1.2
+„Hochzeit Lüders. Tante fällt in Torte.“ Die Dose ist leer. Sie haben den Film offenbar oft bestellt.
+= “Lüders wedding. Aunt falls into cake.” The can is empty. Evidently they ordered plenty of copies.
++ding was=brautstrauss x=74 y=26 gross=1.1
+Er hat ihn gefangen. Aus Versehen, vermutlich mit dem Stativ.
+= He caught it. By accident, probably with the tripod.
+? Das Wichtigste liegt nicht unter der Kamera, sondern daneben.
+= The most important thing isn't under the camera but next to it.
+@fakt sd_karl aussage bleibt
+# Brunos Bruder Karl
+= Bruno's brother Karl
+Er saß drei Jahre unschuldig in Haft. Quast machte den Gärtner der Serie aus ihm, mit Namen und Gesicht. Seitdem hält ihn das halbe Land für einen Mörder.
+= He spent three years in prison for something he didn't do. Quast turned him into the gardener in the series, name, face and all. Since then half the country has taken him for a murderer.
+@gespraech bruno wenn=griff:koffer.hinein
+Bruno hat den Koffer offen stehen lassen. Er sieht erleichtert aus und ein bisschen heiser.
+= Bruno has left the case open. He looks relieved and a little hoarse.
++thema wo gibt=m_bruno_karl
+# Wo ist Karl heute Abend?
+= Where is Karl tonight?
+Pause. Eine sehr lange, auch für Bruno.
+= A pause. A very long one, even for Bruno.
+bruno: Zu Hause. Denk ich.
+= At home. I think.
++zeige sd_kalender
+Bruno sieht das Wort lange an. „Vordertür“, sagt er. „Was soll das heißen?“
+= Bruno looks at the words for a long time. “Front door,” he says. “What's that supposed to mean?”
+ich: Ich hatte gehofft, Sie wissen es.
+= I was hoping you would know.
+Er schüttelt den Kopf. Aber er sieht dabei zur Hoftür.
+= He shakes his head. But he is looking at the courtyard door as he does so.
++thema mond
+# Enzo hat Ihr Gesicht im Sucher gesehen, die ganze Minute.
+= Enzo saw your face in the viewfinder for the whole minute.
+bruno: Dann war ich's nicht.
+= Then it wasn't me.
+Er denkt nach. „Hätt ich aber verstanden“, sagt er.
+= He thinks. “I'd have understood it, though,” he says.
++zeige sd_voss_presse
+Bruno liest es. Dann liest er es noch einmal. Der Gärtner. Morgen früh, auf der ersten Seite. Er sagt kein Wort. Es ist ein ganz anderes Schweigen als vorhin.
+= Bruno reads it. Then he reads it again. The gardener. Tomorrow morning, on the front page. He doesn't say a word. It is quite a different silence from before.
++nichts
+bruno: Akku leer.
+= Battery's flat.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech hedda
+hedda: Sie waren gut zu Voss. Ich habe nicht zugehört. Man hört es ihm an.
+= You were good to Voss. I wasn't listening. You can tell from the sound of him.
++zeige sd_entwurf
+hedda: „Musik: das Pausenzeichen.“ Er hat mein Pausenzeichen in den Abspann geschrieben? Vier Töne. Das ist noch nie jemandem eingefallen.
+= “Music: the interval signal.” He put my interval signal in the credits? Four notes. Nobody has ever thought of that.
++thema geige
+# Was tun Sie, wenn das hier vorbei ist?
+= What will you do when this is over?
+hedda: Schlafen. Dann sortieren. Alles nach Datum, und die schönen Stellen extra. Irgendwer wird einmal wissen wollen, wie wir geklungen haben.
+= Sleep. Then sort. Everything by date, and the lovely bits separately. One day somebody will want to know what we sounded like.
++thema hof
+# Was ist mit dem Hof?
+= What about the courtyard?
+hedda: Still. Aber es ist nicht die Stille von einem leeren Hof. Es ist die von jemandem, der die Luft anhält.
+= Quiet. But it isn't the quiet of an empty courtyard. It is the quiet of somebody holding their breath.
++thema voss
+# Hat Voss mit Ihnen gesprochen?
+= Has Voss talked to you?
+hedda: Er stand in der Tür und sagte: „Gute Aufnahme.“ Dann ging er wieder. Ich glaube, das war eine Umarmung.
+= He stood in the doorway and said: “Good recording.” Then he left again. I think it was a hug.
++nichts
+hedda: Zwei Handbreit näher, bitte.
+= Two hand's breadths closer, please.
+@gespraech enzo
+Enzo hat die Lampe über dem Tischchen zum dritten Mal gewechselt.
+= Enzo has changed the lamp above the little table for the third time.
++thema bruno
+# Soll ich Bruno etwas ausrichten?
+= Shall I give Bruno a message?
+enzo: Sagen Sie ihm, ich habe nichts gesagt. Nur den Reis. Den Reis habe ich gesagt.
+= Tell him I didn't say anything. Only the rice. I did mention the rice.
++zeige sd_kalender
+enzo: Karl! Das ist der Gärtner. Vielleicht wollte er eine Tür gießen.
+= Karl! That's the gardener. Perhaps he wanted to water a door.
+Er denkt ernsthaft darüber nach. „Nein“, sagt er dann.
+= He considers it seriously. “No,” he says at last.
++thema briefkorb
+# Der Zettel an Ihrem Pult. Wer kam da vorbei?
+= The note on your desk. Who came past?
+enzo: Alle. Um acht geht hier jeder vorbei, der ins Studio will. Sogar die Maus.
+= Everybody. At eight everybody who wants to get into the studio comes past here. Even the mouse.
++nichts
+enzo: In welchem Film?
+= In which film?
+@gespraech poldi
+Poldi ölt eine Türklinke und horcht daran.
+= Poldi is oiling a door handle and listening to it.
++thema neun
+# Haben Sie im Dunkeln wirklich nichts gemerkt?
+= Did you really not notice anything in the dark?
+Er stellt die Klinke hin. Sie wippt noch ein paarmal nach.
+= He puts the handle down. It bobs a few more times.
+poldi: Neben mir war's kalt. Links. Sonst ist es da warm. Mehr sag ich nicht.
+= It was cold beside me. On the left. It's usually warm there. I'm not saying any more than that.
++zeige sd_handschrift
+poldi: Das weiß doch jeder, der Ohren hat. Der Leopold schreibt „Es regnet“. Der Voss schreibt „Regen, vier Sekunden, mittelstark“. Für mich war's eine schöne Zeit.
+= Anybody with ears knows that. Leopold writes “It is raining”. Voss writes “Rain, four seconds, medium”. It was a lovely time for me.
++thema klinke
+# Woher ist die?
+= Where is that one from?
+poldi: Bremen, Amtsgericht. Hören Sie? Die klingt nach drei Jahren auf Bewährung.
+= Bremen, the magistrates' court. Hear that? It sounds like three years suspended.
++nichts
+poldi: Da fehlt der Hall.
+= It needs more echo.
+@gespraech vera
+Vera hat drei Briefe fertig. Sie liegen in einer Reihe auf der Sofalehne, mit der Anschrift nach oben.
+= Vera has finished three letters. They are lying in a row on the arm of the sofa, addresses upwards.
++thema evelyn
+# Wussten Sie, dass Evelyns Sätze nicht von Quast sind?
+= Did you know that Evelyn's sentences aren't Quast's?
+vera: Ich spreche seit zwanzig Jahren Sätze, die nicht von mir sind. Man fragt nicht, wem sie gehören. Man hofft, dass niemand sie zurückhaben will.
+= I have been speaking sentences that aren't mine for twenty years. One doesn't ask who they belong to. One hopes that nobody wants them back.
++zeige sd_haelften gibt=m_vera_haelften
+Sie liest langsam, mit den Lippen, wie eine Rolle. Bei der dritten Zeile hört sie auf.
+= She reads slowly, moving her lips, as if it were a part. At the third line she stops.
+vera: Wie dumm von ihnen.
+= How silly of them.
+Dann, sehr leise: „Er hätte es ihnen doch sagen können.“ Sie zieht die Stola fester. Du denkst, dass ihr kalt ist.
+= Then, very quietly: “He could simply have told them.” She pulls her stole tighter. You think that she is cold.
++thema post
+# Der Waschkorb. Steht der den ganzen Tag im Studio?
+= The laundry basket. Is it in the studio all day?
+vera: Seit heute Mittag. Jeder darf hineinsehen. Es ist ja nur Liebe.
+= Since noon today. Anybody may look inside. It is only love, after all.
++nichts
+vera: Ich habe gerade kein Gesicht dafür.
+= I don't have a face for that just now.
+@gespraech marlies
+Marlies sitzt im Frisierstuhl und hat den Koffer neben sich stehen. Er ist klein und sehr ordentlich gepackt.
+= Marlies is sitting in the hairdresser's chair with her suitcase beside her. It is small and very tidily packed.
++thema koffer
+# Sie haben gepackt.
+= You've packed.
+marlies: Heute Nachmittag schon. Da wusste ich noch nicht, was man für eine Beerdigung braucht.
+= This afternoon already. I didn't know then what one needs for a funeral.
++thema zug
+# Wann fährt Ihr Zug?
+= When does your train leave?
+marlies: Morgen früh um sieben. Falls die Seilbahn bis dahin will.
+= Tomorrow morning at seven. If the cable car feels like it by then.
+ich: Und wollen Sie?
+= And do you feel like it?
+Sie macht den Mund auf wie vor einer Durchsage. Dann macht sie ihn wieder zu.
+= She opens her mouth as if to make an announcement. Then she closes it again.
++thema karl wenn=sd_karl
+# Haben Sie heute einen Fremden im Haus gesehen?
+= Have you seen a stranger in the building today?
+marlies: Den Mann vom Faschingsverein. Er trug drei Kisten hinaus. Er hatte einen Helfer dabei, groß, mit hängenden Schultern. Hinausgegangen ist nur der eine.
+= The man from the carnival club. He carried three crates out. He had a helper with him, tall, with drooping shoulders. Only one of them left again.
+ich: Und das sagen Sie jetzt?
+= And you are only telling me now?
+marlies: Sie haben gefragt, wer in der Maske war.
+= You asked who was in the make-up room.
++nichts
+marlies: Bitte bleiben Sie am Apparat.
+= Please stay on the line.
+
+// ---------------------------------------------------------------- Drei halbe Blätter
+
+@stelle bank ort=flurbank wenn=sd_voss_presse,sd_thea_briefe,sd_karl
+# Die Flurbank
+= The bench in the corridor
+Du setzt dich und schlägst dein Dienstbuch auf. Drei Gespräche, drei Seiten. Beim Schreiben merkst du, dass du dreimal dasselbe geschrieben hast.
+= You sit down and open your notebook. Three conversations, three pages. As you write you notice that you have written the same thing three times.
++griff ordnen raetsel=r_haelften wenn=!raetsel:r_haelften gibt=sd_haelften
+# Die drei Seiten nebeneinanderlegen
+= Lay the three pages side by side
+Du siehst sie eine Weile an. Drei Leute haben den ganzen Abend Angst vor dem letzten Blatt gehabt. Keiner hatte es gelesen. Und er hatte sich für alle drei etwas Schönes ausgedacht.
+= You look at them for a while. Three people spent the whole evening being afraid of the last page. None of them had read it. And he had thought up something lovely for all three.
+@raetsel r_haelften art=zuordnen
+# Was sie lasen und was dahinterstand
+= What they read and what was behind it
+Links steht, was jemand gesehen hat. Rechts steht, was Quast vermutlich vorhatte.
+= On the left is what somebody saw. On the right is what Quast was probably planning.
++links
+Voss sah seinen Namen, durchgestrichen
+= Voss saw his name, crossed out
+Thea hörte ihre Sätze im Fernsehen
+= Thea heard her sentences on television
+Bruno sah seinen Bruder als Gärtner
+= Bruno saw his brother as the gardener
++rechts
+Er wollte ihn größer schreiben
+= He wanted to write it bigger
+Er wollte fragen und wusste nicht, wie
+= He wanted to ask and didn't know how
+Er schrieb auf seinen Kalender: Vordertür
+= He wrote on his calendar: front door
+? Ganz unten auf dem verworfenen Abspann steht etwas in sehr kleiner Schrift.
+= At the very bottom of the rejected credits there is something in very small writing.
+? Der Kalender hängt im Autorenzimmer, über den Krimis.
+= The calendar is in the writer's room, above the crime novels.
+! Dreimal ein halbes Blatt. Dreimal hat jemand die andere Hälfte selbst dazugeschrieben, und jedes Mal wurde sie böse.
+= Half a page, three times over. Three times somebody wrote the other half themselves, and every time it turned nasty.
+@fakt sd_haelften gedanke bleibt
+# Drei halbe Blätter
+= Three half pages
+Voss, Thea und Bruno hatten Angst vor Quasts Ende. Keiner kannte es. Jeder hatte nur ein Stück gesehen und sich den Rest ausgedacht. Vielleicht gibt es noch ein viertes Stück.
+= Voss, Thea and Bruno were afraid of Quast's ending. None of them knew it. Each had seen only a piece and imagined the rest. Perhaps there is a fourth piece.
+@stelle telefon ort=schwarzes_brett
+# Das Telefon im Flur
+= The telephone in the corridor
+Es klingelt. Voss ist nicht da. Du könntest es klingeln lassen. Andererseits hast du noch nie ein Telefon klingeln lassen.
+= It rings. Voss isn't here. You could let it ring. On the other hand, you have never once let a telephone ring.
++griff abheben
+# Abheben
+= Pick it up
+„Hier ist die Bäckerei Pohl“, sagt eine Frau. „War es jetzt der Karl oder nicht? Ich muss es wissen. Der wohnt nämlich bei uns um die Ecke, und ich hab ihm gestern keine Brötchen gegeben.“
+= “This is Pohl's bakery,” says a woman. “Was it Karl now, or wasn't it? I need to know. He lives round the corner from us, you see, and yesterday I wouldn't give him any rolls.”
+„Geben Sie ihm Brötchen“, sagst du. „Und eine Entschuldigung.“ Lange Pause. „Mit Mohn?“, fragt sie.
+= “Give him some rolls,” you say. “And an apology.” A long pause. “Poppy seed?” she asks.
+
+// ---------------------------------------------------------------- Der achte Bügel
+
+@schluss sd_achter,sd_kanaele gibt=sd_fremder
+Im Hof isst jemand. Im Fundus fehlt eine Uniform. Niemand kam, niemand ging, das hast du vom Eis abgelesen. Aber das Eis weiß nur, was seit fünf Uhr geschah. Wer vorher kam, ist noch hier.
+= Somebody is eating in the courtyard. A uniform is missing from the costume store. Nobody came, nobody left, you read that from the ice. But the ice only knows what has happened since five o'clock. Whoever came before that is still here.
+@fakt sd_fremder gedanke bleibt
+# Es ist noch jemand im Haus
+= There is somebody else in the building
+Jemand kam vor dem Eis und ist nie gegangen. Er trägt die Uniform eines Briefträgers.
+= Somebody came before the ice and never left. They are wearing a postman's uniform.
+@stelle bild_hof ort=flurpflanze wenn=sd_fremder
+# Ein nasser Fleck im Flur
+= A wet patch in the corridor
+Neben dem Gummibaum steht Schmelzwasser, in der Form einer Sohle. Darin liegt ein Brotkrümel. Der Abdruck zeigt zur Tür des Autorenzimmers.
+= Next to the rubber plant there is some meltwater in the shape of a sole. In it lies a breadcrumb. The print is pointing at the door of the writer's room.
++griff folgen gibt=m_spur
+# Dem Abdruck nachsehen
+= See where it leads
+Ein zweiter, ein dritter, dann werden sie blasser. Hier ist jemand gegangen, der geübt hat, leise zu sein. Oder dem man es beigebracht hat, drei Jahre lang.
+= A second, a third, then they fade. Somebody has walked here who has practised being quiet. Or who was taught to be, for three years.
+@ereignis e_uniform wenn=sd_fremder,m_spur,sd_haelften,sd_voss_frei,sd_thea_briefe,sd_karl zu=am_schwarzen_brett
+# Post
+= Mail
+Du richtest dich auf. Am anderen Ende des Flurs, unter dem Rotlicht, steht ein Briefträger.
+= You straighten up. At the other end of the corridor, under the red light, stands a postman.
+Er hat die Tasche über der Schulter und die Mütze tief im Gesicht. Er sieht dich. Du siehst ihn. Es ist viertel vor elf in einem eingeschneiten Fernsehhaus, und einen Augenblick lang denkst du ernsthaft: So spät noch.
+= He has his bag over his shoulder and his cap pulled down low. He sees you. You see him. It is quarter to eleven in an ice-bound television building, and for a moment you seriously think: At this hour.
+Dann geht das Rotlicht aus. Als es wieder angeht, schwingt nur noch die Hoftür.
+= Then the red light goes out. When it comes back on, only the courtyard door is still swinging.
+
+// ---------------------------------------------------------------- Kleine Überraschungen
+
+@ding hutkiste
+Ein Hut fehlt. An seiner Stelle liegt eine Mark in Groschen und ein Zettel: „Für die Mütze. Komme wieder.“
+= One hat is missing. In its place is a mark in small change and a note: “For the cap. I'll be back.”
+@ding reisekoffer_fundus
+Voller Steine. In Folge zwei sollte er schwer aussehen. Vera hat ihn damals getragen, ohne eine Miene zu verziehen.
+= Full of stones. In episode two it was supposed to look heavy. Vera carried it back then without turning a hair.
+@ding filmregal
+Alle Dosen stehen nach dem Alphabet. Zwischen Känguru und Krokodil steht: „Karl, Probeaufnahme.“ Sie ist leer.
+= All the cans are in alphabetical order. Between Jungle and Lobster stands: “Karl, screen test.” It is empty.
+@ding kostuemschrank_3
+Ballkleider. In einem steckt noch eine Tanzkarte. Alle zehn Tänze sind vergeben, und alle an denselben: „H. V.“
+= Ball gowns. There is still a dance card in one of them. All ten dances are taken, and all by the same person: “H. V.”
+
+@abspann
+Du läufst zur Hoftür. Draußen liegt Eis, glatt wie ein Teller, und kein Mensch ist zu sehen.
+= You run to the courtyard door. Outside there is ice, as smooth as a plate, and not a soul in sight.
+In deinem Dienstbuch stehen jetzt drei Leute mit gutem Grund und gutem Alibi. Jeder hatte die Hälfte von etwas gelesen. Jeder hatte die andere Hälfte selbst dazugeschrieben, und jedes Mal war sie schlimmer als die echte.
+= In your notebook there are now three people with a good reason and a good alibi. Each of them had read half of something. Each had written the other half themselves, and every time it was worse than the real one.
+Du unterstreichst das. Du weißt nicht, warum.
+= You underline that. You don't know why.
+Hinter dir im Flur ruft Bruno einen Namen. Er ruft ihn leise, und er ruft ihn hinaus in den Hof.
+= Behind you in the corridor Bruno is calling a name. He calls it softly, and he is calling it out into the courtyard.

@@ -10,7 +10,7 @@ const browser = await starteBrowser();
 const seite = await browser.newPage();
 const alsBild = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
-/// Ein Quadrat [px]. Auf kleinen Größen rückt die Lupe näher, damit sie lesbar bleibt.
+/// Ein Quadrat [px]. Auf kleinen Größen rückt das Gesicht näher, damit es lesbar bleibt.
 /// [rand] ist der durchsichtige Rand (macOS: 100 von 1024), [ecke] der Eckradius je Kachel.
 async function bild(px, { rand = 0, ecke = 0.2, nah = 1 } = {}) {
   const kachel = px * (1 - 2 * rand);
@@ -18,7 +18,7 @@ async function bild(px, { rand = 0, ecke = 0.2, nah = 1 } = {}) {
   await seite.setContent(`<style>html,body{margin:0;overflow:hidden}
     .k{position:absolute;left:${px * rand}px;top:${px * rand}px;width:${kachel}px;height:${kachel}px;border-radius:${kachel * ecke}px;overflow:hidden;
       ${rand ? `box-shadow:0 ${px * 0.012}px ${px * 0.022}px rgba(0,0,0,.35)` : ''}}
-    img{display:block;width:100%;height:100%;transform:scale(${nah});transform-origin:47% 46%}</style>
+    img{display:block;width:100%;height:100%;transform:scale(${nah});transform-origin:52% 52%}</style>
     <div class="k"><img src="${alsBild(zeichen.voll())}"></div>`);
   await seite.waitForFunction(() => document.querySelector('img').complete);
   return seite.screenshot({ omitBackground: true });

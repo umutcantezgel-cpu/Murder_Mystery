@@ -82,7 +82,7 @@ void main() {
     for (final (seite, sprache) in [('spiel.html', 'de'), ('game.html', 'en')]) {
       final text = File('web/$seite').readAsStringSync();
       for (final titel in _titel(sprache)) {
-        expect(text, contains('>$titel</h3>'), reason: '$seite (tool/store/webseite_texte.mjs)');
+        expect(text, contains('aria-label="$titel"'), reason: '$seite (tool/store/webseite_texte.mjs)');
       }
     }
   });

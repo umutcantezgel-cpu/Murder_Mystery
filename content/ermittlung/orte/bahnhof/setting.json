@@ -1,0 +1,26 @@
+{
+ "settingId": "bahnhof",
+ "schauplatz": "Bahnhof Unterschartental im Schnee",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#070a11",
+   "floor": "#6a4d36",
+   "floorAlt": "#5c422e",
+   "wall": "#2c3f3a",
+   "wallTop": "#48605a",
+   "trim": "#b3915a",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#121a26"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.74,
+  "nachtLicht": 0.12,
+  "ratsraum": "wartesaal",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

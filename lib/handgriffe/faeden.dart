@@ -156,7 +156,7 @@ class _FadenSpannenState extends PinnwandZustand<FadenSpannen> {
     });
     stoss = 0;
     Haptics.medium();
-    Klang.instanz.spiele('nadel', laut: 0.7);
+    Klang.instanz.spiele('nadelstich');
   }
 
   void _loese(int links) {

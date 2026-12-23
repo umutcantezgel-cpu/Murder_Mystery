@@ -26,7 +26,18 @@ erzählen. Adresse `/einsaetze`, Eingang auf der Startseite.
   passt besser auf. Entscheidungen setzen eigene Merker, die spätere Nächte ändern.
 
 Die Musik ist zweispurig: Je mehr Verdacht eine Wache schöpft, desto lauter die zweite
-Spur (`KapitelMusik` in `einsatz_seite.dart`).
+Spur (`KapitelMusik` in `einsatz_seite.dart`, Szene `schleichen`; welches Stück zu welchem
+Haus gehört, steht in `lib/klang/geschichte.dart`).
+
+Die Wachen reden: Sie brummen auf der Runde, horchen, rufen, geben auf, und wer schläft,
+schnarcht. Man hört sie von der Seite, auf der sie gehen, und durch die Wand leiser; der Satz
+steht auf einem Zettel über ihnen. Eine neue Wache braucht Sätze in
+`assets/klang/wachrufe.json` (Haus, Kennung, dann je Anlass `runde`, `horcht`, `sucht`,
+`nichts`, `halt`, `weg`, `hab`, für Schläfer `schlaf`, jeder Satz deutsch und englisch, keine
+Ziffern). `wie` übernimmt Stimme und Sätze einer anderen Wache, wenn es dieselbe Person in
+einer anderen Nacht ist. Stimme und Tonlage stehen in
+`packages/mordakte_klang/werkstatt/besetzung.json` unter `wachen`; solange die Aufnahme
+fehlt, steht der Satz nur da.
 
 ## Dateien
 

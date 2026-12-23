@@ -113,10 +113,39 @@
   "ravensmoor_07": {"butler@v_gestaendnis": ["charles", 0, "leise"], "butler@e_wahl": ["charles", 0, "leise"]},
   "ravensmoor_09": {"bodkin": ["michael", -2.5, "langsam"], "nib": ["michael", 2.5, "nah"], "butler@e_ganz": ["charles", 0, "leise"], "butler@e_lesen": ["charles", 0, "leise"]},
   "geschichte_04": {"nachtradio": ["vera", -1, "nah"], "hedda": ["anna", -1.5, "geklebt"], "fahrer": ["michael", 2]},
+  "geschichte_05": {
+   "nachtweih": ["paul", -1],
+   "nachtradio": ["vera", -1, "nah"],
+   "nachtradio@mitternacht5": ["vera", -1, "funk"],
+   "fahrer": ["michael", 2]
+  },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
-  "siegel": {"miss_wren": ["estelle", -2]},
-  "nachtexpress": {"miss_wren": ["estelle", -3, "alt"]},
+  "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
+  "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},
+  "abendfrieden_07": {"jutta@v_jutta": ["eponine", -1, "leise"]},
+  "abendfrieden_08": {"jutta": ["eponine", -1, "telefon"]},
+  "siegel": {"miss_wren": ["estelle", -2], "morgenroth": ["george", -2], "hassan": ["paul", -3.5, "langsam"]},
+  "siegel_06": {"yusuf@feldtelefon_grab": ["paul", 1, "telefon"], "clara@e_guten_morgen": ["anna", 0, "leise"]},
+  "siegel_07": {"clara@v_clara": ["anna", 0, "leise"], "clara@e_umschlag": ["anna", 0, "leise"]},
+  "siegel_09": {"hosni": ["jane", -2], "colette": ["fantine", -1, "alt"], "dame": ["estelle", -2, "leise"], "clara@zellentuer": ["anna", 0, "leise"], "clara@besuchstisch_b": ["anna", 0, "nah"], "clara@e_drei_woerter": ["anna", 0, "leise"]},
+  "nachtexpress": {"miss_wren": ["estelle", -3, "alt"], "lindqvist": ["paul", -3.5, "alt"], "nagl": ["michael", 2], "wren": ["estelle", -3], "odile": ["eve", -2], "aljoscha": ["charles", 2], "gendarm": ["charles", 3], "staatsanwalt": ["michael", -3]},
+  "nachtexpress_01": {"miss_wren": ["estelle", -3], "lindqvist": ["paul", -3.5]},
+  "nachtexpress_05": {"countess@countess#2": ["vera", -1.5, "leise"], "countess@e_aljoscha": ["vera", -1.5, "leise"], "nagl@e_nagl": ["michael", 2, "nah"]},
+  "nachtexpress_06": {"singer@l_ruby6": ["azelma", 0, "leise"], "singer@e_warten": ["azelma", 0, "leise"]},
+  "nachtexpress_07": {"singer@v_singer": ["azelma", 0, "nah"], "singer@e_name": ["azelma", 0, "leise"]},
+  "nachtexpress_08": {"secretary@v_greta": ["mary", 0, "nah"], "singer@e_paris": ["azelma", 0, "leise"]},
+  "nachtexpress_09": {"wren@v_wren": ["estelle", -3, "nah"], "singer@e_frei": ["azelma", 0, "nah"], "singer@e_lied": ["azelma", 0, "leise"], "secretary@e_schnitt": ["mary", 0, "leise"]},
   "sendeschluss": {"greta": ["mary", -2.5]},
   "blue_palm": {"hedda": ["anna", -1.5]}
+ },
+ "wachen": {
+  "schlosskeller": {"w_wirt": ["michael", -1.5], "w_putz": ["eve", -1], "w_makler": ["paul", 0]},
+  "gewoelbe": {"w_kastellan": ["george", -2.5], "w_student": ["charles", 1], "w_fuehrerin": ["azelma", 0], "w_dame": ["vera", -1.5]},
+  "ravensmoor": {"w_diener": ["paul", -2], "w_knecht": ["michael", -3], "w_haus": ["jane", -2.5]},
+  "nachtexpress": {"w_schaffner": ["charles", -1], "w_post": ["george", 1], "w_kellner": ["paul", 1], "w_zoll": ["mary", -1.5]},
+  "blue_palm": {"w_portier": ["michael", 0.5], "w_agent": ["charles", -2.5], "w_wache": ["eponine", -1], "w_koch": ["george", -1]},
+  "sendeschluss": {"w_pfoertner": ["george", -3], "w_technik": ["anna", 0], "w_koechin": ["fantine", -2], "w_loescher": ["paul", -0.5]},
+  "abendfrieden": {"w_wart": ["michael", -2], "w_igel": ["fantine", 0.5], "w_jung": ["charles", 3], "w_giesser": ["george", -1.5]},
+  "siegel": {"w_waechter": ["michael", -3.5], "w_prof": ["george", -2], "w_koch": ["charles", -0.5], "w_reporterin": ["mary", 0]}
  }
 }

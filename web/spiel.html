@@ -6,7 +6,7 @@
 <title>Mordakte: Einer von euch war es</title>
 <!-- Erzeugt von tool/store/webseite.mjs, nicht von Hand ändern. -->
 <meta name="description" content="Mordakte macht aus eurem Abend einen Krimi. Acht lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.">
-<meta name="theme-color" content="#140806">
+<meta name="theme-color" content="#17060D">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mordakte: Einer von euch war es">
 <meta property="og:description" content="Mordakte macht aus eurem Abend einen Krimi. Acht lösbare Akten für 4 bis 20 Personen, allein mit Bots, mit einem Handy für alle oder jeder am eigenen Gerät.">
@@ -24,119 +24,141 @@
 </head>
 <body>
 <header class="held">
+  <img class="raum" src="assets/assets/kulissen/ravensmoor_2.webp" width="1600" height="1000" alt="">
+  <img class="leute" src="assets/assets/plakate/ravensmoor.webp" width="1200" height="800" alt="Eine Witwe, eine Zofe und ein Neffe aus der Akte Ravensmoor">
   <nav>
     <strong>MORDAKTE</strong>
     <a href="game.html" lang="en" hreflang="en">English</a>
   </nav>
   <div class="held-text">
-    <h1>Einer von euch<br>war es.</h1>
+    <h1>Einer von euch <b>war es.</b></h1>
     <p>Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und bis zum Morgen muss die Wahrheit auf dem Tisch liegen.</p>
     <a class="knopf" href="./">Im Browser spielen</a>
     <p class="bald">Für Android, iPhone, iPad und Steam in Vorbereitung.</p>
-  </div>
-  <div class="held-bild">
-    <video width="540" height="1170" poster="bilder/spiel-de.webp" autoplay muted loop playsinline aria-label="Aufnahme aus dem Spiel: Ermitteln in vier Akten, eine Zeugin befragen, würfeln und anklagen">
-      <source src="bilder/spiel-de.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-    </video>
-    <button type="button" aria-label="Film anhalten" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
   </div>
 </header>
 <main>
   <section class="akten">
     <h2>Acht Akten, jede lösbar</h2>
     <p class="vorspann">Sieben der acht Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.</p>
-    <ul class="mappen">
-    <li class="mappe" style="--reiter: 4%">
-      <span class="reiter">Akte 1</span>
-      <div class="deckel">
-        <img src="bilder/akte-schlosskeller.webp" width="720" height="480" alt="Szene aus Spuk im Schlosskeller">
-        <h3>Spuk im Schlosskeller</h3>
-        <p>Ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel.</p>
-      </div>
+    <ul>
+    <li>
+      <a class="plakat schlosskeller" href="./#/akte/schlosskeller" aria-label="Spuk im Schlosskeller">
+        <img class="raum" src="assets/assets/kulissen/schlosskeller_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/schlosskeller.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true" class="drei">Spuk im<br>Schloss<br>keller</span>
+      </a>
+      <p>Ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel.</p>
     </li>
-    <li class="mappe" style="--reiter: 34%">
-      <span class="reiter">Akte 2</span>
-      <div class="deckel">
-        <img src="bilder/akte-gewoelbe.webp" width="720" height="480" alt="Szene aus Spuk im Gewölbe">
-        <h3>Spuk im Gewölbe</h3>
-        <p>Ein Geburtstag auf Burg Schartenfels, und im Keller geht jemand um.</p>
-      </div>
+    <li>
+      <a class="plakat gewoelbe" href="./#/akte/gewoelbe" aria-label="Spuk im Gewölbe">
+        <img class="raum" src="assets/assets/kulissen/gewoelbe_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/gewoelbe.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true">Spuk im<br>Gewölbe</span>
+      </a>
+      <p>Ein Geburtstag auf Burg Schartenfels, und im Keller geht jemand um.</p>
     </li>
-    <li class="mappe" style="--reiter: 62%">
-      <span class="reiter">Akte 3</span>
-      <div class="deckel">
-        <img src="bilder/akte-ravensmoor.webp" width="720" height="480" alt="Szene aus Ravensmoor">
-        <h3>Ravensmoor</h3>
-        <p>Ein Gewitter, ein Herrenhaus, ein Toter mit zu vielen Geheimnissen.</p>
-      </div>
+    <li>
+      <a class="plakat ravensmoor" href="./#/akte/ravensmoor" aria-label="Ravensmoor">
+        <img class="raum" src="assets/assets/kulissen/ravensmoor_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/ravensmoor.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true">Ravensmoor</span>
+      </a>
+      <p>Ein Gewitter, ein Herrenhaus, ein Toter mit zu vielen Geheimnissen.</p>
     </li>
-    <li class="mappe" style="--reiter: 4%">
-      <span class="reiter">Akte 4</span>
-      <div class="deckel">
-        <img src="bilder/akte-nachtexpress.webp" width="720" height="480" alt="Szene aus Nachtexpress 1931" loading="lazy">
-        <h3>Nachtexpress 1931</h3>
-        <p>Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann.</p>
-      </div>
+    <li>
+      <a class="plakat nachtexpress" href="./#/akte/nachtexpress" aria-label="Nachtexpress 1931">
+        <img class="raum" src="assets/assets/kulissen/nachtexpress_1.webp" width="1600" height="1000" alt="">
+        <img class="leute" src="assets/assets/plakate/nachtexpress.webp" width="1200" height="800" alt="">
+        <span aria-hidden="true" class="drei">Nacht<br>express<br>1931</span>
+      </a>
+      <p>Ein Toter im Schlafwagen. Ein Zug, den niemand verlassen kann.</p>
     </li>
-    <li class="mappe" style="--reiter: 34%">
-      <span class="reiter">Akte 5</span>
-      <div class="deckel">
-        <img src="bilder/akte-blue_palm.webp" width="720" height="480" alt="Szene aus Blue Palm Motel" loading="lazy">
-        <h3>Blue Palm Motel</h3>
-        <p>Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7.</p>
-      </div>
+    <li>
+      <a class="plakat blue_palm" href="./#/akte/blue_palm" aria-label="Blue Palm Motel">
+        <img class="raum" src="assets/assets/kulissen/blue_palm_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/blue_palm.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true">Blue Palm<br>Motel</span>
+      </a>
+      <p>Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7.</p>
     </li>
-    <li class="mappe" style="--reiter: 62%">
-      <span class="reiter">Akte 6</span>
-      <div class="deckel">
-        <img src="bilder/akte-sendeschluss.webp" width="720" height="480" alt="Szene aus Sendeschluss 1961" loading="lazy">
-        <h3>Sendeschluss 1961</h3>
-        <p>Das ganze Land sah den Toten im Fernsehen. Keiner merkte, dass er echt war.</p>
-      </div>
+    <li>
+      <a class="plakat sendeschluss" href="./#/akte/sendeschluss" aria-label="Sendeschluss 1961">
+        <img class="raum" src="assets/assets/kulissen/sendeschluss_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/sendeschluss.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true" class="drei">Sende<br>schluss<br>1961</span>
+      </a>
+      <p>Das ganze Land sah den Toten im Fernsehen. Keiner merkte, dass er echt war.</p>
     </li>
-    <li class="mappe" style="--reiter: 4%">
-      <span class="reiter">Akte 7</span>
-      <div class="deckel">
-        <img src="bilder/akte-abendfrieden.webp" width="720" height="480" alt="Szene aus Mord im Abendfrieden" loading="lazy">
-        <h3>Mord im Abendfrieden</h3>
-        <p>Ein Sommerfest, zehn Minuten Stille, und einer bleibt für immer still.</p>
-      </div>
+    <li>
+      <a class="plakat abendfrieden" href="./#/akte/abendfrieden" aria-label="Mord im Abendfrieden">
+        <img class="raum" src="assets/assets/kulissen/abendfrieden_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/abendfrieden.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true" class="drei">Mord im<br>Abend<br>frieden</span>
+      </a>
+      <p>Ein Sommerfest, zehn Minuten Stille, und einer bleibt für immer still.</p>
     </li>
-    <li class="mappe" style="--reiter: 34%">
-      <span class="reiter">Akte 8</span>
-      <div class="deckel">
-        <img src="bilder/akte-siegel.webp" width="720" height="480" alt="Szene aus Das rote Siegel" loading="lazy">
-        <h3>Das rote Siegel</h3>
-        <p>Ägypten 1927. Ein Toter in einer Kammer, die seit dreitausend Jahren versiegelt ist.</p>
-      </div>
+    <li>
+      <a class="plakat siegel" href="./#/akte/siegel" aria-label="Das rote Siegel">
+        <img class="raum" src="assets/assets/kulissen/siegel_1.webp" width="1600" height="1000" alt="" loading="lazy">
+        <img class="leute" src="assets/assets/plakate/siegel.webp" width="1200" height="800" alt="" loading="lazy">
+        <span aria-hidden="true">Das rote<br>Siegel</span>
+      </a>
+      <p>Ägypten 1927. Ein Toter in einer Kammer, die seit dreitausend Jahren versiegelt ist.</p>
     </li>
     </ul>
+  </section>
+  <section class="haelfte">
+    <img class="raum" src="assets/assets/kulissen/haelfte_2.webp" width="1600" height="1000" alt="" loading="lazy">
+    <div>
+      <h2>Die andere Hälfte</h2>
+      <p class="vorspann">Hinter den acht Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Über 40 Stunden, und es kommen laufend neue Kapitel dazu.</p>
+      <dl>
+        <div><dt>Verhören</dt><dd>Hör dir jeden Satz an und sieh der Person ins Gesicht. Einer ist gelogen. Leg das Beweisstück auf den Tisch, das ihn widerlegt.</dd></div>
+        <div><dt>Alles an die Wand hängen</dt><dd>Fotos, Funde und Briefe hängen an deiner Fallwand. Zieh einen Faden zwischen zwei Dingen, die zusammengehören, und du weißt mehr als vorher.</dd></div>
+        <div><dt>Selbst Hand anlegen</dt><dd>Dreh Zahlenschlösser, entziffere Geheimschriften, setz zerrissene Briefe zusammen.</dd></div>
+        <div><dt>Gemeinsam ermitteln</dt><dd>Zu zweit bis zu viert im selben Kapitel, jeder am eigenen Gerät. Was eine Person findet, steht bei allen im Notizbuch.</dd></div>
+      </dl>
+      <a class="knopf" href="./#/geschichte">Geschichte beginnen</a>
+    </div>
+    <div class="paar">
+      <img class="handy" src="bilder/handy-wand-de.webp" width="540" height="1173" alt="Die Fallwand: Fotos, Funde und Notizen, mit roten Fäden verbunden" loading="lazy">
+      <img class="handy" src="bilder/handy-verhoer-de.webp" width="540" height="1173" alt="Verhör: drei Sätze, einer davon ist gelogen" loading="lazy">
+    </div>
   </section>
   <section class="ablauf">
     <h2>Von der Dämmerung bis zum Morgen</h2>
     <ol>
     <li>
-      <img src="bilder/handy-rollen-de.webp" width="540" height="1105" alt="Verdeckte Rollenvergabe: Das Handy geht reihum" loading="lazy">
+      <img class="handy" src="bilder/handy-rollen-de.webp" width="540" height="1173" alt="Verdeckte Rollenvergabe: Das Handy geht reihum" loading="lazy">
       <div><p class="zeit">Am Abend</p><h3>Rollen verteilen</h3><p>Jede Person liest ihre Rolle verdeckt: wer sie ist, was sie weiß und was sie lieber für sich behält.</p></div>
     </li>
     <li>
-      <img src="bilder/handy-gespraech-de.webp" width="540" height="1105" alt="Gespräch mit einer Zeugin und zwei Antworten zur Auswahl" loading="lazy">
+      <img class="handy" src="bilder/handy-burg-de.webp" width="540" height="1173" alt="Der verschneite Burghof von oben, mit Leuten zum Ansprechen und Stellen zum Untersuchen" loading="lazy">
       <div><p class="zeit">In der Nacht</p><h3>Fragen und suchen</h3><p>Durchsucht Räume, sichert Fundstücke und redet mit Zeugen: freundlich, drängend oder mit einem Bluff.</p></div>
     </li>
     <li>
-      <img src="bilder/handy-anklage-de.webp" width="540" height="1105" alt="Anklage: Fotos der Verdächtigen an der Pinnwand" loading="lazy">
+      <img class="handy" src="bilder/handy-anklage-de.webp" width="540" height="1173" alt="Anklage: Die vier Verdächtigen stehen nebeneinander" loading="lazy">
       <div><p class="zeit">Am Morgen</p><h3>Anklagen</h3><p>Eine Person, ein Name, eine Begründung. Danach zeigt die Auflösung, wer es war und warum.</p></div>
     </li>
     </ol>
   </section>
   <section class="weisen">
-    <h2>So viele, wie ihr seid</h2>
-    <dl>
-      <div><dt>Allein</dt><dd>Du ermittelst, Bots übernehmen die Gäste. Geht ohne Internet.</dd></div>
-      <div><dt>Mit einem Handy für alle</dt><dd>Das Gerät geht am Tisch von Hand zu Hand. Geht ohne Internet.</dd></div>
-      <div><dt>Jeder am eigenen Gerät</dt><dd>Eine Person lädt ein, die anderen scannen den QR-Code und spielen im Browser mit. Installieren muss niemand etwas.</dd></div>
-      <div><dt>Auf Papier</dt><dd>Für den Schlosskeller druckst du ein ganzes Krimi-Spiel mit Rollenheften für 6 bis 20 Personen.</dd></div>
-    </dl>
+    <div>
+      <h2>So viele, wie ihr seid</h2>
+      <dl>
+        <div><dt>Allein</dt><dd>Du ermittelst, Bots übernehmen die Gäste. Geht ohne Internet.</dd></div>
+        <div><dt>Mit einem Handy für alle</dt><dd>Das Gerät geht am Tisch von Hand zu Hand. Geht ohne Internet.</dd></div>
+        <div><dt>Jeder am eigenen Gerät</dt><dd>Eine Person lädt ein, die anderen scannen den QR-Code und spielen im Browser mit. Installieren muss niemand etwas.</dd></div>
+        <div><dt>Auf Papier</dt><dd>Für den Schlosskeller druckst du ein ganzes Krimi-Spiel mit Rollenheften für 6 bis 20 Personen.</dd></div>
+      </dl>
+    </div>
+    <div class="film">
+      <video width="540" height="1066" poster="bilder/spiel-de.webp" autoplay muted loop playsinline preload="none" aria-label="Aufnahme aus dem Spiel: den Tatort durchsuchen, jemanden verhören, ein Rätsel lösen">
+        <source src="bilder/spiel-de.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+      </video>
+      <button type="button" aria-label="Film anhalten" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
+    </div>
   </section>
   <section class="hilfe" id="hilfe">
     <h2>Hilfe</h2>

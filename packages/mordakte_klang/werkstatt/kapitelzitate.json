@@ -69,5 +69,117 @@
   {"de": "Es wollte mal eins werden", "en": "It looked as if it had meant to be", "rolle": ["charles", 2, "nah"]},
   {"de": "Regel elf", "en": "Rule eleven", "rolle": ["george", -2, "nah"]},
   {"de": "War es denn etwas Fröhliches", "en": "Was it a cheerful one", "rolle": ["george", -2, "nah"]}
- ]
+ ],
+ "siegel_01": [
+  {"de": "Ein Löffel, Pip", "wer": "morgenroth"},
+  {"de": "Hier Funkzelt. Falls es um Datteln geht", "en": "Radio tent here. If this is about dates", "rolle": ["paul", 1, "telefon"]}
+ ],
+ "siegel_02": [
+  {"de": "Zählen!", "wer": "idris"}
+ ],
+ "siegel_03": [
+  {"de": "Donnerstags ist es Zitrone", "wer": "pip"}
+ ],
+ "siegel_04": [
+  {"de": "Guten Morgen.", "en": "Guten Morgen.", "rolle": ["azelma", 1.5]}
+ ],
+ "siegel_05": [
+  {"de": "Guten Morgen.", "en": "Good morning.", "rolle": ["george", -2, "alt"]}
+ ],
+ "siegel_07": [
+  {"de": "Aufgegeben in London", "wer": "yusuf"},
+  {"de": "Am Donnerstag. Um vier Uhr nachmittags.", "wer": "yusuf"}
+ ],
+ "siegel_08": [
+  {"de": "Achtzehn Balken, Clara. Immer achtzehn", "wer": "konrad"},
+  {"de": "Für Freitag. Vier schöne Dinge", "wer": "morgenroth"},
+  {"de": "Liebe Freunde. Zuerst das Hässliche", "wer": "morgenroth"},
+  {"de": "Im Februar hat Berlin", "wer": "morgenroth"},
+  {"de": "Dreiundzwanzig Stücke.", "wer": "morgenroth"},
+  {"de": "Konrad. Der Bericht nach Kairo", "wer": "morgenroth"},
+  {"de": "Verehrte Baronin!", "wer": "morgenroth"},
+  {"de": "Idris. Ich weiß, dass Sie", "wer": "morgenroth"},
+  {"de": "Das Museum nehmen Sie an.", "wer": "morgenroth"},
+  {"de": "Und nun Clara.", "wer": "morgenroth"},
+  {"de": "Lieber Brandt!", "wer": "morgenroth"}
+ ],
+ "siegel_09": [
+  {"de": "Haben Sie es eilig?", "wer": "dame"},
+  {"de": "Ihren bekommen Sie später, Herr Professor.", "wer": "dame"},
+  {"de": "Für Albrecht Morgenroth, der mir", "wer": "clara"}
+ ],
+ "abendfrieden_01": [
+  {"de": "Gutes Gespräch", "wer": "ruediger"},
+  {"de": "Um den Teich ist es nicht schade", "wer": "ruediger"},
+  {"de": "Meine.", "wer": "ruediger"}
+ ],
+ "abendfrieden_02": [
+  {"de": "Siegfried?", "wer": "gisela"},
+  {"de": "Sie haben heute frei", "wer": "chefin"},
+  {"de": "Warum rufen Sie mich an", "wer": "chefin"},
+  {"de": "Die Unterführung steht unter Wasser", "wer": "chefin"},
+  {"de": "Bis über die Türgriffe", "wer": "chefin"},
+  {"de": "Dann haben Sie bis neun Uhr Zeit", "wer": "chefin"},
+  {"de": "Es tut mir leid um Ihren Garten", "wer": "chefin"},
+  {"de": "Krone und Stamm, Baumpflege", "wer": "baumpflege"}
+ ],
+ "abendfrieden_05": [
+  {"de": "Da ist nichts", "wer": "jutta"}
+ ],
+ "abendfrieden_06": [
+  {"de": "Dann ist das ja einfach", "wer": "jutta"}
+ ],
+ "abendfrieden_07": [
+  {"de": "Fragen Sie nicht", "wer": "chefin"},
+  {"de": "Er hätte es mir nur sagen müssen", "wer": "jutta"},
+  {"de": "Und ich hätte nur fragen müssen", "wer": "jutta"},
+  {"de": "Der taucht auf", "wer": "jutta"},
+  {"de": "Der taucht immer auf", "wer": "jutta"},
+  {"de": "Krone und Stamm", "wer": "baumpflege"},
+  {"de": "Sie haben heute Nacht angerufen", "wer": "baumpflege"},
+  {"de": "Er hat gesagt, vier Meter", "wer": "baumpflege"},
+  {"de": "Man habe nur bisher falsch gemessen", "wer": "baumpflege"}
+ ],
+ "abendfrieden_08": [
+  {"de": "Vier.", "wer": "ruediger"},
+  {"de": "Den schreibst du selbst.", "wer": "walter"},
+  {"de": "Darf ich morgen mit?", "wer": "swantje"},
+  {"de": "Gib ihr den.", "wer": "swantje"},
+  {"de": "Du hast Beleg vierhundertzwölf", "wer": "jutta"},
+  {"de": "Morgen um zwei ist Besuchszeit", "wer": "jutta"},
+  {"de": "Bring zwei Cent mit", "wer": "jutta"}
+ ],
+ "abendfrieden_09": [
+  {"de": "Sie hat im Juli meine Quittung", "wer": "adeyemi"},
+  {"de": "Ich habe etwas weggelassen", "wer": "swantje"},
+  {"de": "Zweimal. Einmal für das Radio", "wer": "swantje"},
+  {"de": "Es tut mir leid. Punkt.", "wer": "swantje"},
+  {"de": "Weil ich zwölf Jahre lang", "wer": "adeyemi"},
+  {"de": "Jetzt steht es da, und ich", "wer": "adeyemi"},
+  {"de": "Der Novak", "wer": "bruno"},
+  {"de": "Der liest doch nur", "wer": "bruno"}
+ ],
+ "geschichte_05": [
+  {"de": "Wollen wir noch einmal anfangen", "wer": "nachtweih"},
+  {"de": "Ich war gerade so aufgeregt", "wer": "nachtweih"},
+  {"de": "Bitte leise. Die Scherben", "wer": "nachtweih"},
+  {"de": "Dann hat sie meine Tasse", "wer": "nachtweih"},
+  {"de": "Das ist gut. Den Rest", "wer": "nachtweih"},
+  {"de": "Jederzeit", "wer": "nachtweih"},
+  {"de": "Das ist ein schönes Wort", "wer": "nachtweih"},
+  {"de": "Detektei! Detektei!", "wer": "can"},
+  {"de": "Das ist sehr viel", "wer": "nachtweih"},
+  {"de": "Hält für immer", "wer": "nachtweih"},
+  {"de": "Ich habe es mir vorher", "wer": "nachtweih"},
+  {"de": "Ich komme ja sonst nie vor", "wer": "nachtweih"}
+ ],
+ "nachtexpress_01": [{"de": "Danke", "wer": "student"}, {"de": "Entschuldigung", "wer": "student"}, {"de": "Lukas Hartmann. Ich kann", "wer": "student"}, {"de": "Ich hole Hilfe", "wer": "nagl"}, {"de": "Gesundheit", "wer": "miss_wren"}],
+ "nachtexpress_02": [{"de": "Sagen Sie es morgen noch", "wer": "lindqvist"}, {"de": "Genau eins", "wer": null}, {"de": "Montag. Die graue", "wer": "lindqvist"}, {"de": "Alter Mann, Hafenstraße", "wer": "lindqvist"}, {"de": "Guten Morgen. Ich möchte", "wer": "lindqvist"}, {"de": "Nicht lachen", "wer": "lindqvist"}],
+ "nachtexpress_03": [{"de": "Nicht sagen", "wer": "lindqvist"}, {"de": "Mach schnell, Dessert", "wer": "waiter"}],
+ "nachtexpress_04": [{"de": "Es war nicht der Lehrling", "wer": "lindqvist"}],
+ "nachtexpress_05": [{"de": "Es hat schon Fürsten", "wer": "countess"}, {"de": "Kommen Sie. Mein Herz", "wer": "countess"}, {"de": "Wo ist Herr Lindqvist?", "wer": "nagl"}, {"de": "Alle meine Briefe kamen zurück. Ich dachte", "wer": "countess"}],
+ "nachtexpress_06": [{"de": "Muss ich die Brötchen", "wer": "waiter"}],
+ "nachtexpress_07": [{"de": "Einer muss es ja wissen", "wer": "singer"}, {"de": "Grüß Gott", "wer": "gendarm"}, {"de": "Man hat uns einen Toten", "wer": "gendarm"}, {"de": "Name?", "wer": "gendarm"}, {"de": "Und damit Sie es mir auch glauben", "wer": "lindqvist"}, {"de": "Pfeifen dürfen Sie", "wer": "conductor"}],
+ "nachtexpress_08": [{"de": "Sie ist unterwegs. So wie er", "wer": "watchmaker"}, {"de": "Gnädige Frau, Ihr Hund", "wer": "lindqvist"}, {"de": "Achtundvierzig Uhren. Zu verzollen", "wer": "lindqvist"}, {"de": "Ein Zimmer mit zwei Betten", "wer": "lindqvist"}, {"de": "Ich habe gesagt, ich trage", "wer": "nagl"}, {"de": "Die ist nicht für uns", "wer": "staatsanwalt"}, {"de": "Kennen Sie eine Greta", "wer": "staatsanwalt"}, {"de": "Für Miss Kowalski", "wer": "secretary"}],
+ "nachtexpress_09": [{"de": "Sie sind ihr nachgelaufen", "wer": "wren"}, {"de": "Eine Quittung ist", "wer": "wren"}, {"de": "Es soll nur stimmen", "wer": "wren"}, {"de": "Eine haben Sie noch", "wer": "wren"}, {"de": "Mittwoch", "wer": "odile"}, {"de": "Für Sie habe ich nichts", "wer": "lindqvist"}, {"de": "Das war ein sehr gerader", "wer": "wren"}, {"de": "Und nennt mich einer", "wer": "singer"}]
 }

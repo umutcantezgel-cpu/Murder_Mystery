@@ -37,8 +37,20 @@ class FerneLaute {
     'atmo_pool': ['auto', 'brandung', 'palme'],
     'atmo_hurrikan': ['palme', 'laden', 'knarz'],
     'atmo_sonntag': ['gueterzug', 'hund', 'windspiel'],
+    'atmo_sandsturm': ['kamel', 'knarz'],
+    'atmo_kairo': ['tuer', 'schritte', 'kette'],
+    'atmo_gartenfest': ['windspiel', 'hund', 'gueterzug'],
+    'atmo_gartennacht': ['windspiel', 'kauz', 'hund'],
+    'atmo_gartenfrueh': ['gueterzug', 'windspiel'],
     'atmo_fest': ['tuer', 'schritte'],
     'atmo_tafel': ['knarz', 'schritte', 'tuer'],
+    'atmo_museum': ['heizung', 'knarz', 'schritte'],
+    'atmo_depot': ['heizung', 'knarz'],
+    'atmo_zugdunkel': ['knarz'],
+    'atmo_paris': ['hund', 'bahn'],
+    'atmo_parisabend': ['hund'],
+    'atmo_passage': ['tuer', 'schritte'],
+    'atmo_cafe': ['tuer'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.
