@@ -37,6 +37,7 @@ void main() {
   setUpAll(() async {
     await echteSchriften();
     await echteSymbole();
+    // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({});
     sprache.value = _umgebung['SPRACHE'] ?? 'de';
   });
