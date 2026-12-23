@@ -485,6 +485,10 @@ class _TatortMaler extends CustomPainter {
         _motel(canvas, w, h, z);
       case 'sendeschluss':
         _fernsehstudio(canvas, w, h);
+      case 'abendfrieden':
+        _kleingarten(canvas, w, h, z);
+      case 'siegel':
+        _wuestengrab(canvas, w, h, z);
       default:
         _praegung(canvas, w, h);
     }
@@ -775,6 +779,271 @@ class _TatortMaler extends CustomPainter {
       final x = z.naechste() * w * 1.2, y = z.naechste() * h;
       canvas.drawLine(Offset(x, y), Offset(x - h * 0.06, y + h * 0.13), regen);
     }
+  }
+
+  /// Abendfrieden: Parzelle mit Laube und schnurgerader Hecke, Lampions, hinten das Gewitter.
+  void _kleingarten(Canvas canvas, double w, double h, MaterialZufall z) {
+    final m = math.min(w, h);
+    final laterne = stil.akzent2 ?? _licht;
+    // Wetterleuchten hinter dem Bahndamm.
+    _schein(canvas, Offset(w * 0.8, h * 0.2), m * 0.6, const Color(0xFFB9CBE8), 0.34);
+    for (final (x, y, r) in const [(0.68, 0.08, 0.3), (0.82, 0.02, 0.36), (0.97, 0.08, 0.32), (0.55, 0.0, 0.26)]) {
+      _schein(canvas, Offset(w * x, h * y), m * r, _schatten, 0.8);
+    }
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.84, 0)
+        ..lineTo(w * 0.81, h * 0.11)
+        ..lineTo(w * 0.85, h * 0.12)
+        ..lineTo(w * 0.8, h * 0.28)
+        ..lineTo(w * 0.83, h * 0.29)
+        ..lineTo(w * 0.8, h * 0.42),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1, m * 0.009)
+        ..strokeJoin = StrokeJoin.round
+        ..color = Colors.white.withValues(alpha: 0.75),
+    );
+    final dunkel = Paint()..color = _schatten;
+    // Der Bahndamm und die Hecke, oben wie mit dem Lineal geschnitten.
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, h * 0.5)
+        ..quadraticBezierTo(w * 0.5, h * 0.45, w, h * 0.5)
+        ..lineTo(w, h * 0.7)
+        ..lineTo(0, h * 0.7)
+        ..close(),
+      Paint()..color = _schatten.withValues(alpha: 0.6),
+    );
+    final hecke = Rect.fromLTRB(0, h * 0.56, w, h * 0.78);
+    final gruen = Color.lerp(_schatten, stil.akzent, 0.26)!;
+    canvas.drawRect(hecke, Paint()..color = gruen);
+    final blatt = Paint();
+    final blaetter = (w * h * 0.22 / (m * m * 0.0007)).clamp(80, 900).toInt();
+    for (var i = 0; i < blaetter; i++) {
+      final y = z.zwischen(hecke.top + m * 0.012, hecke.bottom);
+      blatt.color = Color.lerp(gruen, z.naechste() < 0.35 ? stil.akzent : _schatten, z.zwischen(0.1, 0.45))!;
+      canvas.drawCircle(Offset(z.naechste() * w, y), m * z.zwischen(0.007, 0.014), blatt);
+    }
+    canvas.drawRect(Rect.fromLTWH(0, hecke.top, w, m * 0.01), Paint()..color = Color.lerp(gruen, stil.akzentHell, 0.35)!);
+    // Rasen und Kiesweg zur Laube.
+    canvas.drawRect(
+      Rect.fromLTRB(0, h * 0.78, w, h),
+      Paint()..shader = ui.Gradient.linear(Offset(0, h * 0.78), Offset(0, h), [Color.lerp(_schatten, stil.akzent, 0.17)!, _schatten]),
+    );
+    final laube = Offset(w * 0.5 - m * 0.16, h * 0.8);
+    canvas.drawPath(
+      Path()
+        ..moveTo(laube.dx - m * 0.05, laube.dy)
+        ..lineTo(laube.dx + m * 0.06, laube.dy)
+        ..quadraticBezierTo(laube.dx + m * 0.12, h * 0.9, laube.dx + m * 0.34, h)
+        ..lineTo(laube.dx, h)
+        ..quadraticBezierTo(laube.dx - m * 0.04, h * 0.9, laube.dx - m * 0.05, laube.dy)
+        ..close(),
+      Paint()..color = Color.lerp(_schatten, laterne, 0.24)!,
+    );
+    // Die Laube mit Vordach, Tür und warmem Fenster.
+    final wand = Rect.fromLTRB(laube.dx - m * 0.27, laube.dy - m * 0.3, laube.dx + m * 0.27, laube.dy);
+    canvas.drawRect(wand, Paint()..color = Color.lerp(_schatten, const Color(0xFF7A5236), 0.42)!);
+    final fuge = Paint()
+      ..strokeWidth = math.max(0.5, m * 0.004)
+      ..color = Colors.black.withValues(alpha: 0.4);
+    for (var y = wand.top + m * 0.04; y < wand.bottom; y += m * 0.04) {
+      canvas.drawLine(Offset(wand.left, y), Offset(wand.right, y), fuge);
+    }
+    canvas.drawPath(
+      Path()
+        ..moveTo(wand.left - m * 0.06, wand.top + m * 0.02)
+        ..lineTo(laube.dx, wand.top - m * 0.19)
+        ..lineTo(wand.right + m * 0.06, wand.top + m * 0.02)
+        ..close(),
+      dunkel,
+    );
+    final warm = Color.lerp(laterne, Colors.white, 0.35)!;
+    final fenster = Rect.fromLTWH(laube.dx + m * 0.09, wand.top + m * 0.08, m * 0.12, m * 0.1);
+    _schein(canvas, fenster.center, m * 0.26, laterne, 0.6);
+    canvas.drawRect(fenster, Paint()..color = warm);
+    canvas.drawLine(fenster.topCenter, fenster.bottomCenter, fuge..strokeWidth = math.max(1, m * 0.009));
+    canvas.drawLine(fenster.centerLeft, fenster.centerRight, fuge);
+    canvas.drawRect(Rect.fromLTRB(laube.dx - m * 0.05, wand.top + m * 0.08, laube.dx + m * 0.05, laube.dy), dunkel);
+    // Die Glocke, die stumm blieb, am Pfosten vor dem Weg.
+    final pfosten = Offset(w * 0.5 + m * 0.3, h * 0.88);
+    final holz = Paint()
+      ..strokeWidth = m * 0.024
+      ..strokeCap = StrokeCap.round
+      ..color = Colors.black.withValues(alpha: 0.9);
+    canvas.drawLine(pfosten, pfosten.translate(0, -m * 0.42), holz);
+    canvas.drawLine(pfosten.translate(0, -m * 0.4), pfosten.translate(-m * 0.13, -m * 0.4), holz);
+    final glocke = pfosten.translate(-m * 0.1, -m * 0.36);
+    _schein(canvas, glocke.translate(0, m * 0.04), m * 0.16, laterne, 0.35);
+    canvas.drawPath(
+      Path()
+        ..moveTo(glocke.dx - m * 0.022, glocke.dy)
+        ..quadraticBezierTo(glocke.dx - m * 0.034, glocke.dy + m * 0.07, glocke.dx - m * 0.06, glocke.dy + m * 0.095)
+        ..lineTo(glocke.dx + m * 0.06, glocke.dy + m * 0.095)
+        ..quadraticBezierTo(glocke.dx + m * 0.034, glocke.dy + m * 0.07, glocke.dx + m * 0.022, glocke.dy)
+        ..close(),
+      Paint()..color = Color.lerp(laterne, _schatten, 0.22)!,
+    );
+    canvas.drawCircle(glocke.translate(0, m * 0.105), m * 0.015, Paint()..color = Color.lerp(laterne, _schatten, 0.4)!);
+    // Zwei Schnüre mit Lampions quer über den Garten.
+    final schnur = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(0.7, m * 0.005)
+      ..color = Colors.black.withValues(alpha: 0.75);
+    const farben = [Color(0xFFF2A14A), Color(0xFFE2695A), Color(0xFFF4D58A), Color(0xFF9CC479)];
+    for (final (links, tief, rechts, anzahl, dicke) in [(0.1, 0.36, 0.2, 6, 0.036), (0.3, 0.5, 0.28, 3, 0.052)]) {
+      final a = Offset(-w * 0.02, h * links), c = Offset(w * 0.5, h * tief), b = Offset(w * 1.02, h * rechts);
+      canvas.drawPath(
+        Path()
+          ..moveTo(a.dx, a.dy)
+          ..quadraticBezierTo(c.dx, c.dy, b.dx, b.dy),
+        schnur,
+      );
+      for (var i = 0; i < anzahl; i++) {
+        final t = (i + 0.5) / anzahl;
+        final p = a * ((1 - t) * (1 - t)) + c * (2 * t * (1 - t)) + b * (t * t);
+        final mitte = p.translate(0, m * dicke * 1.3), farbe = farben[(i + anzahl) % farben.length];
+        _schein(canvas, mitte, m * dicke * 3.4, farbe, 0.5);
+        canvas.drawOval(Rect.fromCenter(center: mitte, width: m * dicke * 1.9, height: m * dicke * 2.2), Paint()..color = Color.lerp(farbe, Colors.white, 0.18)!);
+        final rippe = Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(0.4, m * 0.003)
+          ..color = Colors.black.withValues(alpha: 0.28);
+        for (final s in const [-0.55, 0.0, 0.55]) {
+          final y = mitte.dy + s * m * dicke;
+          final halb = m * dicke * 0.95 * math.sqrt(1 - s * s * 0.8);
+          canvas.drawLine(Offset(mitte.dx - halb, y), Offset(mitte.dx + halb, y), rippe);
+        }
+        canvas.drawRect(Rect.fromCenter(center: mitte.translate(0, -m * dicke * 1.1), width: m * dicke * 0.7, height: m * dicke * 0.25), dunkel);
+      }
+    }
+  }
+
+  /// Das rote Siegel: Lager im Tal des Mondes, im Fels die Grabtür mit dem heilen Siegel.
+  void _wuestengrab(Canvas canvas, double w, double h, MaterialZufall z) {
+    final m = math.min(w, h);
+    final sand = stil.akzent2 ?? stil.akzentHell;
+    // Sterne und der große Mond.
+    final stern = Paint();
+    for (var i = 0; i < 46; i++) {
+      stern.color = Colors.white.withValues(alpha: z.zwischen(0.25, 0.8));
+      canvas.drawCircle(Offset(z.naechste() * w, z.naechste() * h * 0.46), m * z.zwischen(0.0018, 0.005), stern);
+    }
+    final mond = Offset(w * 0.5 - m * 0.3, h * 0.2);
+    _schein(canvas, mond, m * 0.55, sand, 0.4);
+    canvas.drawCircle(mond, m * 0.1, Paint()..color = Color.lerp(sand, Colors.white, 0.6)!);
+    // Ferne Dünen.
+    void duene(double links, double hoch, double rechts, Color farbe) => canvas.drawPath(
+          Path()
+            ..moveTo(0, h * links)
+            ..cubicTo(w * 0.25, h * hoch, w * 0.45, h * (hoch + 0.1), w, h * rechts)
+            ..lineTo(w, h)
+            ..lineTo(0, h)
+            ..close(),
+          Paint()..color = farbe,
+        );
+    duene(0.56, 0.44, 0.6, Color.lerp(_schatten, sand, 0.2)!);
+    duene(0.7, 0.6, 0.66, Color.lerp(_schatten, sand, 0.3)!);
+    // Der Fels mit der Grabtür.
+    final fuss = h * 0.84, tuer = Offset(w * 0.5 + m * 0.24, fuss);
+    canvas.drawPath(
+      Path()
+        ..moveTo(tuer.dx - m * 0.4, fuss)
+        ..lineTo(tuer.dx - m * 0.33, fuss - m * 0.3)
+        ..lineTo(tuer.dx - m * 0.22, fuss - m * 0.4)
+        ..lineTo(tuer.dx - m * 0.16, fuss - m * 0.6)
+        ..lineTo(tuer.dx + m * 0.08, fuss - m * 0.66)
+        ..lineTo(tuer.dx + m * 0.2, fuss - m * 0.58)
+        ..lineTo(math.max(w, tuer.dx + m * 0.3), fuss - m * 0.7)
+        ..lineTo(math.max(w, tuer.dx + m * 0.3), fuss)
+        ..close(),
+      Paint()..color = Color.lerp(_schatten, const Color(0xFF8A5A3A), 0.26)!,
+    );
+    final riss = Paint()
+      ..strokeWidth = math.max(0.6, m * 0.005)
+      ..color = Colors.black.withValues(alpha: 0.4);
+    for (final (x, y, dx, dy) in const [(-0.28, 0.3, 0.04, 0.12), (-0.15, 0.55, 0.05, 0.1), (0.2, 0.54, -0.03, 0.14), (0.24, 0.3, 0.02, 0.16)]) {
+      canvas.drawLine(tuer.translate(m * x, -m * y), tuer.translate(m * (x + dx), -m * (y - dy)), riss);
+    }
+    // Türrahmen aus hellem Stein, darin die versiegelte Platte.
+    _schein(canvas, tuer.translate(0, -m * 0.2), m * 0.42, sand, 0.42);
+    final stein = Paint()..color = Color.lerp(_schatten, sand, 0.62)!;
+    canvas.drawPath(
+      Path()
+        ..moveTo(tuer.dx - m * 0.17, fuss)
+        ..lineTo(tuer.dx - m * 0.145, fuss - m * 0.4)
+        ..lineTo(tuer.dx + m * 0.145, fuss - m * 0.4)
+        ..lineTo(tuer.dx + m * 0.17, fuss)
+        ..close(),
+      stein,
+    );
+    canvas.drawRect(Rect.fromLTRB(tuer.dx - m * 0.185, fuss - m * 0.45, tuer.dx + m * 0.185, fuss - m * 0.395), Paint()..color = Color.lerp(_schatten, sand, 0.78)!);
+    final platte = Rect.fromLTRB(tuer.dx - m * 0.1, fuss - m * 0.345, tuer.dx + m * 0.1, fuss);
+    canvas.drawRect(platte, Paint()..color = Color.lerp(_schatten, sand, 0.32)!);
+    canvas.drawLine(platte.topCenter, platte.bottomCenter, riss);
+    // Geflügelte Sonne im Sturz.
+    final sonne = Offset(tuer.dx, fuss - m * 0.422);
+    canvas.drawOval(Rect.fromCenter(center: sonne, width: m * 0.24, height: m * 0.018), Paint()..color = _schatten.withValues(alpha: 0.6));
+    canvas.drawCircle(sonne, m * 0.018, Paint()..color = stil.akzent);
+    // Kordel und das rote Siegel.
+    final siegelMitte = Offset(tuer.dx, fuss - m * 0.19);
+    canvas.drawLine(
+      Offset(platte.left, siegelMitte.dy),
+      Offset(platte.right, siegelMitte.dy),
+      Paint()
+        ..strokeWidth = math.max(1, m * 0.012)
+        ..color = Color.lerp(sand, Colors.white, 0.2)!,
+    );
+    _schein(canvas, siegelMitte, m * 0.15, stil.akzent, 0.7);
+    canvas.drawCircle(siegelMitte, m * 0.05, Paint()..color = const Color(0xFFB8321F));
+    canvas.drawCircle(
+      siegelMitte,
+      m * 0.034,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(0.7, m * 0.007)
+        ..color = const Color(0xFF6E1710),
+    );
+    // Vordergrund aus Sand.
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, h * 0.84)
+        ..quadraticBezierTo(w * 0.5, h * 0.8, w, h * 0.85)
+        ..lineTo(w, h)
+        ..lineTo(0, h)
+        ..close(),
+      Paint()..shader = ui.Gradient.linear(Offset(0, h * 0.8), Offset(0, h), [Color.lerp(_schatten, sand, 0.42)!, Color.lerp(_schatten, sand, 0.1)!]),
+    );
+    // Zwei Zelte, von innen beleuchtet.
+    void zelt(Offset fuss, double g) {
+      _schein(canvas, fuss.translate(0, -g * 0.3), g * 1.0, _licht, 0.45);
+      canvas.drawPath(
+        Path()
+          ..moveTo(fuss.dx - g * 0.62, fuss.dy)
+          ..quadraticBezierTo(fuss.dx - g * 0.18, fuss.dy - g * 0.34, fuss.dx, fuss.dy - g * 0.8)
+          ..quadraticBezierTo(fuss.dx + g * 0.18, fuss.dy - g * 0.34, fuss.dx + g * 0.62, fuss.dy)
+          ..close(),
+        Paint()..shader = ui.Gradient.radial(fuss.translate(0, -g * 0.12), g * 0.8, [Color.lerp(_licht, Colors.white, 0.35)!, Color.lerp(sand, _schatten, 0.42)!]),
+      );
+      canvas.drawPath(
+        Path()
+          ..moveTo(fuss.dx - g * 0.13, fuss.dy)
+          ..lineTo(fuss.dx, fuss.dy - g * 0.52)
+          ..lineTo(fuss.dx + g * 0.13, fuss.dy)
+          ..close(),
+        Paint()..color = _schatten.withValues(alpha: 0.85),
+      );
+    }
+
+    zelt(Offset(w * 0.5 - m * 0.24, h * 0.79), m * 0.26);
+    zelt(Offset(w * 0.5 - m * 0.46, h * 0.86), m * 0.36);
+    // Eine elektrische Lampe auf dem Weg zum Grab.
+    final lampe = Offset(w * 0.5 - m * 0.02, h * 0.9);
+    _schein(canvas, lampe.translate(0, -m * 0.05), m * 0.22, _licht, 0.55);
+    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: lampe.translate(0, -m * 0.035), width: m * 0.036, height: m * 0.06), Radius.circular(m * 0.012)), Paint()..color = Color.lerp(_licht, Colors.white, 0.5)!);
+    canvas.drawRect(Rect.fromCenter(center: lampe, width: m * 0.055, height: m * 0.016), Paint()..color = _schatten);
+    canvas.drawRect(Rect.fromCenter(center: lampe.translate(0, -m * 0.07), width: m * 0.045, height: m * 0.014), Paint()..color = _schatten);
   }
 
   /// Sendeschluss: der Fernseher mit dem Testbild im dunklen Studio, davor ein

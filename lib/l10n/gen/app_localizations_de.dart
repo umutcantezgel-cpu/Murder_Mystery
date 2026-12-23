@@ -143,6 +143,17 @@ class LDe extends L {
   String get party_solo_vorheriges => 'Vorheriges Gespräch';
 
   @override
+  String party_solo_fortschritt_mehrere(Object bis, Object gesamt, Object von) {
+    return 'Gespräche $von bis $bis von $gesamt';
+  }
+
+  @override
+  String get party_solo_gehoert_mehrere => 'Gehört – nächste Gespräche';
+
+  @override
+  String get party_solo_vorherige => 'Vorherige Gespräche';
+
+  @override
   String get party_solo_fertig =>
       'Alle Aussagen gehört. Jetzt entscheidest du auf der Karte.';
 

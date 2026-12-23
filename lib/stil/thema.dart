@@ -203,6 +203,26 @@ class AkteStil {
     sigel: 'SE',
   );
 
+  /// Abendfrieden: Heckengrün und das Orange der Lampions.
+  static const abendfrieden = AkteStil(
+    id: 'abendfrieden',
+    akzent: Color(0xFFA3C56C),
+    akzentHell: Color(0xFFD0E5A8),
+    hintergrund: Color(0xFF131C15),
+    akzent2: Color(0xFFF2A14A),
+    sigel: 'AF',
+  );
+
+  /// Das rote Siegel: Siegelwachs und Wüstensand.
+  static const siegel = AkteStil(
+    id: 'siegel',
+    akzent: Color(0xFFE0705A),
+    akzentHell: Color(0xFFF2AC98),
+    hintergrund: Color(0xFF1F1512),
+    akzent2: Color(0xFFE3BE7E),
+    sigel: 'RS',
+  );
+
   /// Stil einer Akte nach Kennung; unbekannte Akten bekommen Kerzenmessing.
   static AkteStil fuer(String akteId) => switch (akteId) {
         'schlosskeller' => schlosskeller,
@@ -211,6 +231,8 @@ class AkteStil {
         'nachtexpress' => nachtexpress,
         'blue_palm' => blauePalme,
         'sendeschluss' => sendeschluss,
+        'abendfrieden' => abendfrieden,
+        'siegel' => siegel,
         _ => kerzenmessing,
       };
 

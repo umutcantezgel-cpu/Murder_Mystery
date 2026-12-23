@@ -321,6 +321,24 @@ abstract class L {
   /// **'Vorheriges Gespräch'**
   String get party_solo_vorheriges;
 
+  /// No description provided for @party_solo_fortschritt_mehrere.
+  ///
+  /// In de, this message translates to:
+  /// **'Gespräche {von} bis {bis} von {gesamt}'**
+  String party_solo_fortschritt_mehrere(Object bis, Object gesamt, Object von);
+
+  /// No description provided for @party_solo_gehoert_mehrere.
+  ///
+  /// In de, this message translates to:
+  /// **'Gehört – nächste Gespräche'**
+  String get party_solo_gehoert_mehrere;
+
+  /// No description provided for @party_solo_vorherige.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorherige Gespräche'**
+  String get party_solo_vorherige;
+
   /// No description provided for @party_solo_fertig.
   ///
   /// In de, this message translates to:
