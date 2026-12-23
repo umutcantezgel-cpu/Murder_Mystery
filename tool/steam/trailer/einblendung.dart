@@ -249,7 +249,7 @@ class Schlussbild extends StatelessWidget {
                             padding: const EdgeInsets.fromLTRB(38, 12, 46, 9),
                             decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 18, links: true)),
                             child: Text(
-                              sprache == 'en' ? 'THE CRIME EVENING FOR 1 TO 20 PEOPLE' : 'DER KRIMI-ABEND FÜR 1 BIS 20 LEUTE',
+                              sprache == 'en' ? 'A MURDER MYSTERY NIGHT FOR 1 TO 20' : 'DER KRIMI-ABEND FÜR 1 BIS 20 LEUTE',
                               maxLines: 1,
                               softWrap: false,
                               style: TextStyle(
