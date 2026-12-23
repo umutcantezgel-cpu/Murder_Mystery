@@ -1,5 +1,5 @@
-// Echter App-Start ohne Entwicklerroute: die Detektei als Start des einen Spiels,
-// die Akte als Knopf, keine alten Menütexte mehr, mobile Bildschirmfotos.
+// Echter App-Start ohne Entwicklerroute: die Detektei als Start des einen Spiels, die lange Geschichte
+// groß im Bild, jede Akte als Plakat, keine alten Menütexte mehr, mobile Bildschirmfotos.
 // Aufruf: node tool/e2e/start.mjs. Ausgabe unter tool/e2e/fotos/start/.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -37,10 +37,10 @@ try {
     const semantics = page.locator('flt-semantics-placeholder');
     await semantics.waitFor({ state: 'attached', timeout: 30000 });
     await semantics.evaluate((element) => element.click());
-    await page.getByRole('button', { name: 'Neuer Abend', exact: true }).waitFor({ timeout: 30000 });
+    await page.getByRole('button', { name: 'Geschichte beginnen', exact: true }).waitFor({ timeout: 30000 });
     const akte = page.getByRole('button', { name: /Spuk im Schlosskeller/ });
-    await akte.waitFor({ timeout: 30000 });
-    assert.equal(await akte.count(), 1, 'Die Akte ist genau einmal als Knopf da');
+    await akte.waitFor({ state: 'attached', timeout: 30000 });
+    assert.equal(await akte.count(), 1, 'Die Akte ist genau einmal als Plakat da');
     for (const text of altesMenue) {
       assert.equal(await page.getByRole('button', { name: text }).count(), 0, `Altes Menü sichtbar: ${text}`);
       const gefunden = await page.evaluate((t) => [...document.querySelectorAll('flt-semantics')]
@@ -50,7 +50,7 @@ try {
     const filename = `detektei-start-${width}.png`;
     await page.screenshot({ path: path.join(output, filename) });
     pictures.push({ filename, label: `Detektei · ${width} × 844` });
-    console.log(`START OK · ${width} px · Detektei mit Akte „Spuk im Schlosskeller“, ohne alte Menütexte`);
+    console.log(`START OK · ${width} px · Detektei mit der langen Geschichte und dem Plakat „Spuk im Schlosskeller“, ohne alte Menütexte`);
     await page.close();
   }
   assert.equal(errors.length, 0, errors.join('; '));

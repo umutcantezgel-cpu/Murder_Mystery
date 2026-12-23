@@ -1,135 +1,202 @@
+import 'dart:math' as math;
+
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/detektei/detektei_seite.dart';
+import 'package:mordakte/detektei/filmplakat.dart';
+import 'package:mordakte/ermittlung/kapitel.dart' show RaetselArt;
+import 'package:mordakte/game/mordakte_game.dart';
+import 'package:mordakte/party/skript.dart';
+import 'package:mordakte_core/mordakte_core.dart';
 
+import '../../bild/store_werkbank.dart';
 import 'einblendung.dart';
 
-typedef Handgriff = Future<void> Function(Regie r);
-
-/// Bedient das Spiel wie eine Person am PC.
-class Regie {
-  Regie(this.t);
-
-  final WidgetTester t;
-
-  Future<void> taste(LogicalKeyboardKey k) async => t.sendKeyEvent(k);
-  Future<void> halte(LogicalKeyboardKey k) async => t.sendKeyDownEvent(k);
-  Future<void> loslassen(LogicalKeyboardKey k) async => t.sendKeyUpEvent(k);
-
-  /// Gibt der Karte die Tasten, wie ein Klick in die Szene.
-  Future<void> karteFassen() async {
-    for (final k in FocusManager.instance.rootScope.descendants) {
-      if (k.debugLabel == 'MordakteScene') k.requestFocus();
-    }
-    await t.pump();
-  }
-
-  Future<void> tippe(String text) async {
-    final f = find.textContaining(text);
-    if (f.evaluate().isEmpty) {
-      debugPrint('REGIE „$text“ nicht gefunden');
-      return;
-    }
-    await t.tap(f.first, warnIfMissed: false);
-  }
-
-  /// Rollt den Inhalt sanft, je Bild ein Stück.
-  Future<void> rolle(double weg, double sekunden) async {
-    final s = t.stateList<ScrollableState>(find.byType(Scrollable)).where((s) => s.position.maxScrollExtent > 40 && s.position.axis == Axis.vertical).toList();
-    if (s.isEmpty) return;
-    s.last.position.animateTo((s.last.position.pixels + weg).clamp(0, s.last.position.maxScrollExtent),
-        duration: Duration(milliseconds: (sekunden * 1000).round()), curve: Curves.easeInOut);
-  }
-}
+/// Was in jedem Bild geschieht; bekommt die Sekunde der Szene.
+typedef Ablauf = Future<void> Function(double s);
 
 class Szene {
-  const Szene(this.name, {this.abend, this.ort, required this.dauer, this.vorlauf = 6, this.vorher = const [], this.ablauf = const [], this.zeilen = const [], this.fahrt = const [], this.schluss = false});
+  const Szene(this.name, {required this.akte, required this.dauer, this.faktor = 1, this.tun, this.zeilen = const [], this.fahrt = const []});
 
   final String name;
 
-  /// Parameter wie bei `?party=…`.
-  final Map<String, String>? abend;
-
-  /// Oder ein Ort im Spiel.
-  final String? ort;
-
+  /// Farben der Zeilen.
+  final String akte;
   final double dauer;
-  final double vorlauf;
-  final List<Handgriff> vorher;
 
-  /// Handgriffe während der Aufnahme: (Sekunde, was).
-  final List<(double, Handgriff)> ablauf;
+  /// Pixel je Punkt: 1 für ganze Seiten, die sich selbst vergrößern, 1,5 für einzelne Fenster.
+  final double faktor;
+
+  /// Baut die Szene auf, ohne aufzunehmen. Ohne [tun] ist es das Schlussbild.
+  final Future<Ablauf> Function(Werkbank w)? tun;
 
   /// Texte über dem Bild.
   final List<Zeile> zeilen;
 
   /// Kamerafahrt; leer zeigt das ganze Bild.
   final List<Blick> fahrt;
-
-  /// Kein Spiel, sondern das Schlussbild mit Schriftzug.
-  final bool schluss;
 }
 
-Handgriff taste(LogicalKeyboardKey k) => (r) => r.taste(k);
-Handgriff halte(LogicalKeyboardKey k) => (r) => r.halte(k);
-Handgriff los(LogicalKeyboardKey k) => (r) => r.loslassen(k);
-/// Vor der Aufnahme: einen Schritt lang nur zusehen.
-Future<void> warte(Regie r) async {}
+const _links = LogicalKeyboardKey.arrowLeft, _rechts = LogicalKeyboardKey.arrowRight, _rauf = LogicalKeyboardKey.arrowUp, _runter = LogicalKeyboardKey.arrowDown;
 
-/// Klick auf eine Stelle des Bildes, in Pixeln der Aufnahme.
-Handgriff klick(double x, double y) => (r) => r.t.tapAt(Offset(x, y), kind: PointerDeviceKind.mouse);
-Handgriff tippe(String s) => (r) => r.tippe(s);
+/// Ruft jede Sache einmal auf, sobald ihre Sekunde erreicht ist.
+Ablauf _dann(List<(double, Future<void> Function())> sachen) {
+  final offen = [...sachen];
+  return (s) async {
+    while (offen.isNotEmpty && offen.first.$1 <= s) {
+      await offen.removeAt(0).$2();
+    }
+  };
+}
 
-const _eingabe = LogicalKeyboardKey.enter;
+/// Läuft auf der Karte: In jeder Strecke hält man die Tasten, bis die nächste beginnt.
+Ablauf _laufe(WidgetTester t, List<(double, List<LogicalKeyboardKey>)> strecken) {
+  var gehalten = <LogicalKeyboardKey>[];
+  return _dann([
+    for (final (ab, tasten) in strecken)
+      (
+        ab,
+        () async {
+          for (final k in gehalten.where((k) => !tasten.contains(k))) {
+            await t.sendKeyUpEvent(k);
+          }
+          for (final k in tasten.where((k) => !gehalten.contains(k))) {
+            await t.sendKeyDownEvent(k);
+          }
+          gehalten = tasten;
+        },
+      ),
+  ]);
+}
 
-/// Immer derselbe Abend: Mit festem Salz zeigt jede Aufnahme dieselben Würfel.
-Map<String, String> _abend(String akte, String bis, [Map<String, String> mehr = const {}]) => {'party': akte, 'n': '6', 'bis': bis, 'salz': 't1', ...mehr};
+Ablauf _zugleich(List<Ablauf> alle) => (s) async {
+  for (final a in alle) {
+    await a(s);
+  }
+};
 
-/// Bis die Karte frei liegt: Einstimmung, Probewurf und Auftrag wegdrücken.
-final List<Handgriff> _zurKarte = [for (var i = 0; i < 6; i++) taste(_eingabe), (r) => r.karteFassen()];
+/// Gibt der Karte die Tasten, wie ein Klick in die Szene.
+Future<void> _karteFassen(WidgetTester t) async {
+  for (final k in FocusManager.instance.rootScope.descendants) {
+    if (k.debugLabel == 'MordakteScene') k.requestFocus();
+  }
+  await t.pump();
+}
 
-/// Geht zu Tilly und stellt die erste Entscheidung.
-final List<Handgriff> _tillyBefragen = [..._zurKarte, klick(1598, 750), warte, warte, warte, taste(_eingabe), taste(_eingabe)];
+/// Die Karte eines Kapitels nach dem Vorspann; der Detektiv steht an [stelle] oder am Anfang.
+Future<Ablauf> _karte(Werkbank w, String kapitel, List<(double, List<LogicalKeyboardKey>)> strecken, {double zoom = 1.3, (double, double)? stelle}) async {
+  MordakteGame.debugInitialZoom = zoom;
+  await w.seite(Routes.ermittlungVon(kapitel), vorher: (meta) async {
+    if (stelle case (final x, final y)) meta.merkeErmittlung(kapitel, {'merkmale': ['m_vorspann'], 'fehler': 0, 'sekunden': 60, 'stelle': [x, y]});
+  });
+  await w.weiter();
+  await _karteFassen(w.t);
+  // Bis die Kamera beim Detektiv angekommen ist.
+  await w.laufe(const Duration(seconds: 3));
+  return _laufe(w.t, strecken);
+}
 
-/// Alle Szenen in der Reihenfolge des Trailers; die Dauer sind volle Sekunden, denn die Musik hat
-/// 60 Schläge je Minute. Nie die Auflösung zeigen (Täter!).
+/// Der Pinsel wischt den Sand in Schlangenlinien weg.
+Future<Ablauf> _pinseln(Werkbank w) async {
+  await w.raetsel('siegel_01', RaetselArt.handgriff);
+  final t = w.t;
+  final feld = t.getRect(find.byKey(const Key('nahaufnahme-flaeche')));
+  await t.tap(find.text(w.sprache == 'en' ? 'Brush' : 'Pinsel'), warnIfMissed: false);
+  await w.warte(2);
+  Offset punkt(double s) => feld.center + Offset(math.sin(s * 5.2) * feld.width * 0.2, (s / 4.9 - 0.5) * feld.height * 0.62);
+  TestGesture? hand;
+  return (s) async {
+    if (s < 0.4) return;
+    hand ??= await t.startGesture(punkt(0), kind: PointerDeviceKind.mouse);
+    if (s <= 5.4) await hand!.moveTo(punkt(s - 0.4));
+  };
+}
+
+/// Alle Szenen in der Reihenfolge des Trailers, zusammen 59 Sekunden wie Musik und Sprecher. Ab dem Verhör
+/// sind es volle Sekunden, denn die Musik hat 60 Schläge je Minute. Nie die Auflösung zeigen (Täter!).
 final szenen = {
   for (final s in [
-    Szene('01_ravensmoor', abend: _abend('ravensmoor', 'entscheidungen'), vorlauf: 20, vorher: _zurKarte, dauer: 8,
-        zeilen: const [Zeile('Ein Gewitter.', 'A thunderstorm.', von: 0.5, bis: 2.8), Zeile('Ein Herrenhaus.', 'A manor house.', von: 2.9, bis: 5.3), Zeile('Ein Toter.', 'A dead man.', von: 5.4)],
-        ablauf: [(0.4, klick(1720, 640)), (4.6, klick(1500, 790))]),
-    Szene('02_gespraech', abend: _abend('ravensmoor', 'entscheidungen', {'pfad': 'butler', 'gespraech': 'zofe,1', 'at': '14,12.5'}), vorlauf: 24, dauer: 6,
-        zeilen: const [Zeile('Befrage Verdächtige.', 'Question the suspects.', von: 0.4, rechts: true)],
-        fahrt: const [Blick(0, 640, 560, 1.05), Blick(6.4, 600, 560, 1.22)],
-        ablauf: [(2, klick(250, 850))]),
-    Szene('03_wuerfel', abend: _abend('ravensmoor', 'entscheidungen'), vorlauf: 20, vorher: [taste(_eingabe)], dauer: 5,
-        zeilen: const [Zeile('Würfle um jede Spur.', 'Roll for every clue.', von: 0.4)],
-        fahrt: const [Blick(0, 960, 560, 1.3), Blick(5.4, 960, 560, 1.7)],
-        ablauf: [(0.5, taste(_eingabe)), (0.8, taste(_eingabe))]),
-    Szene('04_beweis', abend: _abend('ravensmoor', 'entscheidungen', {'pfad': 'butler'}), vorlauf: 20, vorher: [..._tillyBefragen, warte, warte], dauer: 5,
-        zeilen: const [Zeile('Sammle Beweise.', 'Gather the evidence.', von: 0.9)],
-        fahrt: const [Blick(0, 960, 560, 1.15), Blick(5.4, 960, 620, 1.6)]),
-    Szene('05_nachtexpress', abend: _abend('nachtexpress', 'entscheidungen'), vorlauf: 20, vorher: _zurKarte, dauer: 4,
-        zeilen: const [Zeile('Ein Nachtzug im Schnee.', 'A night train in the snow.', von: 0.3)], ablauf: [(0.1, klick(390, 640))]),
-    Szene('06_blue_palm', abend: _abend('blue_palm', 'entscheidungen'), vorlauf: 22, vorher: _zurKarte, dauer: 4,
-        zeilen: const [Zeile('Ein Motel im Neonlicht.', 'A motel in neon light.', von: 0.3)], ablauf: [(0.1, klick(1180, 800))]),
-    Szene('07_sendeschluss', abend: _abend('sendeschluss', 'entscheidungen'), vorlauf: 20, vorher: _zurKarte, dauer: 4,
-        zeilen: const [Zeile('Ein Fernsehstudio nach Sendeschluss.', 'A television studio after sign-off.', von: 0.3)], ablauf: [(0.1, klick(1256, 777))]),
-    Szene('08_rollen', abend: _abend('blue_palm', 'rollen'), vorlauf: 9, dauer: 4,
-        zeilen: const [Zeile('Allein, reihum oder online.', 'Alone, in turns or online.', von: 0.4)],
-        fahrt: const [Blick(0, 960, 300, 1), Blick(4.4, 1000, 380, 1.14)]),
-    Szene('09_anklage', abend: _abend('nachtexpress', 'anklage'), vorlauf: 10, dauer: 6,
-        zeilen: const [Zeile('Und wer war es?', 'So who did it?', von: 1.5)],
-        fahrt: const [Blick(0, 960, 540, 1), Blick(2.6, 1226, 600, 1.45), Blick(6.4, 1226, 610, 1.52)],
-        // Von den Verdächtigen hinunter zu den Zetteln der ersten Runde. Weiter unten stünden die Geheimnisse.
-        ablauf: [(0.8, (r) => r.rolle(230, 1.8))]),
-    Szene('10_detektei', ort: Routes.start, vorlauf: 4, dauer: 5,
-        zeilen: const [Zeile('Jede Akte ein neuer Fall.', 'Every file, a new case.', von: 0.4, bis: 3.4)],
-        fahrt: const [Blick(0, 1100, 200, 1.12), Blick(1, 1100, 200, 1.12), Blick(4, 1160, 900, 1.14), Blick(5.4, 1160, 900, 1.16)],
-        ablauf: [(0.7, (r) => r.rolle(620, 3))]),
-    Szene('11_schluss', dauer: 8, vorlauf: 1, schluss: true),
+    Szene('01_gewitter', akte: 'ravensmoor', dauer: 2.8,
+        zeilen: const [Zeile('Ein|Gewitter.', 'A|thunderstorm.', von: 0.5)], tun: (w) => _karte(w, 'ravensmoor_02', [(0, [_rechts, _runter])], stelle: (6.5, 17.5), zoom: 1.15)),
+    Szene('02_herrenhaus', akte: 'ravensmoor', dauer: 2.7,
+        zeilen: const [Zeile('Ein|Herrenhaus.', 'A|manor house.', von: 0.15)], tun: (w) => _karte(w, 'ravensmoor_01', [(0, [_rauf, _rechts])], stelle: (14.5, 15.5))),
+    Szene('03_toter', akte: 'ravensmoor', dauer: 2.5,
+        zeilen: const [Zeile('Ein|Toter.', 'A|dead man.', von: 0.1)],
+        fahrt: const [Blick(0, 960, 520, 1), Blick(2.9, 960, 500, 1.25)],
+        tun: (w) => _karte(w, 'ravensmoor_02', [(0, [_links]), (0.5, [])], stelle: (13.5, 5.5), zoom: 1.5)),
+    Szene('04_verhoer', akte: 'ravensmoor', dauer: 6, faktor: 1.5,
+        zeilen: const [Zeile('Finde|die Lüge.', 'Find|the lie.', von: 0.4)],
+        fahrt: const [Blick(0, 960, 540, 1), Blick(6.4, 1080, 520, 1.12)],
+        tun: (w) async {
+          await w.verhoer('ravensmoor_01');
+          return _dann([(1.0, () => w.t.tap(w.gelogen, warnIfMissed: false))]);
+        }),
+    Szene('05_spuren', akte: 'siegel', dauer: 5, faktor: 1.5,
+        zeilen: const [Zeile('Such|mit eigenen Händen.', 'Search|with your own hands.', von: 0.4)], tun: _pinseln),
+    Szene('06_fallwand', akte: 'nachtexpress', dauer: 5, faktor: 1.5,
+        zeilen: const [Zeile('Zieh die Fäden|zusammen.', 'Pull the threads|together.', von: 0.9)],
+        tun: (w) async {
+          await w.wand('nachtexpress_02', 'f_bett', 'f_holz', mitte: 'f_bett', blick: 1.05, ohne: const {'ne_leuchter', 'f_laterne', 'f_gong', 'f_gewicht', 'f_passt_nicht', 'f_mappe', 'f_strom'});
+          return _dann([(1.4, () => w.faden!.up())]);
+        }),
+    Szene('07_nachtexpress', akte: 'nachtexpress', dauer: 4,
+        zeilen: const [Zeile('Ein Nachtzug|im Schnee.', 'A night train|in the snow.', von: 0.3)], 
+        fahrt: const [Blick(0, 960, 540, 1), Blick(4.4, 960, 500, 1.1)],
+        tun: (w) => _karte(w, 'nachtexpress_01', [(0.1, [_links, _rauf])], stelle: (7.5, 9.5))),
+    Szene('08_blue_palm', akte: 'blue_palm', dauer: 4,
+        zeilen: const [Zeile('Ein Motel|im Neonlicht.', 'A motel|in neon light.', von: 0.3)],
+        tun: (w) async {
+          MordakteGame.debugInitialZoom = 1.2;
+          await w.seite(Routes.einsatzVon('blue_palm_1'));
+          for (var i = 0; i < 3; i++) {
+            await w.t.sendKeyEvent(LogicalKeyboardKey.enter);
+            await w.warte(6);
+          }
+          await _karteFassen(w.t);
+          await w.laufe(const Duration(seconds: 3));
+          return _laufe(w.t, [(0.1, [_links, _runter]), (1.1, [_rechts, _runter])]);
+        }),
+    Szene('09_sendeschluss', akte: 'sendeschluss', dauer: 4,
+        zeilen: const [Zeile('Ein Fernsehstudio|nach Sendeschluss.', 'A television studio|after sign-off.', von: 0.3)], tun: (w) => _karte(w, 'sendeschluss_01', [(0.1, [_rechts, _runter])])),
+    Szene('10_gemeinsam', akte: 'haelfte', dauer: 4,
+        zeilen: const [Zeile('Allein, reihum|oder online.', 'Alone, in turns|or online.', von: 0.4)],
+        tun: (w) async {
+          MordakteGame.debugInitialZoom = 1.3;
+          final r = await zuDritt(w, 'geschichte_03');
+          await _karteFassen(w.t);
+          return _zugleich([
+            _laufe(w.t, [(0.4, [_links]), (1.4, [_links, _runter]), (2.6, [])]),
+            (s) async {
+              r.mira.bewegt(r.x - 1.8 + s * 0.3, r.y + 1.2 - s * 0.5, 3, r.raum);
+              r.ole.bewegt(r.x + 1.6 - s * 0.3, r.y + 0.4 + s * 0.5, 2, r.raum);
+            },
+          ]);
+        }),
+    Szene('11_anklage', akte: 'nachtexpress', dauer: 6,
+        zeilen: const [Zeile('Und|wer war es?', 'So|who did it?', von: 1.5)],
+        fahrt: const [Blick(0, 960, 540, 1), Blick(1.4, 960, 540, 1.04), Blick(6.4, 960, 480, 1.22)],
+        tun: (w) async {
+          await w.abend(const PartyDev(fall: 'nachtexpress', rollen: 6, bis: PartyPhase.anklage, salz: 't1'));
+          return (s) async {};
+        }),
+    // Jede halbe Sekunde ein anderer Film, zuletzt die lange Geschichte.
+    Szene('12_akten', akte: 'haelfte', dauer: 5,
+        zeilen: const [Zeile('Acht|Akten.', 'Eight|cases.', von: 0.4, bis: 2.0), Zeile('Eine große|Geschichte.', 'One long|story.', von: 2.1)],
+        tun: (w) async {
+          DetekteiSeite.zuletzt = 'schlosskeller';
+          await w.seite(Routes.start);
+          Future<void> waehle(int i) async => w.t.widget<Plakatreihe>(find.byType(Plakatreihe)).onWahl(i);
+          final titel = w.t.widget<Plakatreihe>(find.byType(Plakatreihe)).titel;
+          int wo(String akte) => titel.indexWhere((f) => f.id == akte);
+          return _dann([
+            for (final (i, akte) in ['siegel', 'abendfrieden', 'gewoelbe'].indexed) (0.4 + i * 0.5, () => waehle(wo(akte))),
+            (1.95, () => waehle(0)),
+          ]);
+        }),
+    const Szene('13_schluss', akte: 'ravensmoor', dauer: 8),
   ])
     s.name: s,
 };

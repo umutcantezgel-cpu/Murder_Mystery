@@ -15,10 +15,10 @@ const anhang = sprache === 'de' ? '' : `_${sprache}`;
 const ziel = path.join(repo, 'build/trailer', sprache === 'de' ? '' : sprache);
 const klang = path.join(repo, 'assets/klang');
 const blende = 0.3;
-const ueberhang = 12 / 30;
 
 const quelle = await fs.readFile(path.join(import.meta.dirname, 'szenen.dart'), 'utf8');
-const namen = [...quelle.matchAll(/Szene\('(\d\d_\w+)'/g)].map((m) => m[1]);
+const laengen = Object.fromEntries([...quelle.matchAll(/Szene\('(\d\d_\w+)', akte: '\w+', dauer: ([\d.]+)/g)].map((m) => [m[1], Number(m[2])]));
+const namen = Object.keys(laengen).sort();
 const nur = process.argv.slice(2);
 const offen = nur.length ? namen.filter((n) => nur.some((x) => n.includes(x))) : [...namen];
 
@@ -29,17 +29,16 @@ await Promise.all([0, 1, 2].map(async (k) => {
   const teil = offen.filter((_, i) => i % 3 === k);
   if (!teil.length) return;
   await warte(k * 12);
-  await lauf('flutter', ['test', `--dart-define=SPRACHE=${sprache}`, 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SZENE: teil.join(','), ZIEL: ziel }, maxBuffer: 1 << 26 });
+  await lauf('flutter', ['test', '--no-pub', 'tool/steam/trailer/aufnahme.dart'], { cwd: repo, env: { ...process.env, SPRACHE: sprache, SZENE: teil.join(','), ZIEL: ziel }, maxBuffer: 1 << 26 });
   console.log(teil.join(' '));
 }));
 
 // Beginn jeder Szene im fertigen Film.
-const dauer = async (datei) => Number((await lauf('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', datei])).stdout);
 const beginn = {};
 let gesamt = 0;
 for (const n of namen) {
   beginn[n.slice(3)] = gesamt;
-  gesamt += Math.round((await dauer(path.join(ziel, `${n}.mp4`))) - ueberhang);
+  gesamt += laengen[n];
 }
 
 /// [Datei, Beginn, Lautstärke, ab hier in der Datei, Länge, Einblenden, Ausblenden]
@@ -51,9 +50,9 @@ const gibtEs = async (datei) => (await fs.stat(datei).catch(() => null)) != null
 const [musik, stimme] = await Promise.all(['musik.ogg', `stimme${anhang}.ogg`].map(async (d) => ((await gibtEs(path.join(eigen, d))) ? path.join(eigen, d) : null)));
 const ersatzmusik = [
   ['musik/musik_ravensmoor', 0, 0.95, 8, ende + 0.3, 0.6, 0.5],
-  ['musik/musik_ravensmoor_spannung', beginn.wuerfel, 0.9, 8 + beginn.wuerfel, ende + 0.3 - beginn.wuerfel, 5, 0.5],
+  ['musik/musik_ravensmoor_spannung', beginn.spuren, 0.9, 8 + beginn.spuren, ende + 0.3 - beginn.spuren, 5, 0.5],
   ['musik/stich_enthuellung', ende, 1.1],
-  ['musik/stich_fund', beginn.beweis + 0.2, 0.45],
+  ['musik/stich_fund', beginn.fallwand + 0.2, 0.45],
 ];
 const spuren = [
   ...(musik ? [] : ersatzmusik),
@@ -63,19 +62,19 @@ const spuren = [
   ['musik/atmo_studio', beginn.sendeschluss, 0.7, 0, 4.2, 0.2, 0.4],
   ['donner1', 0, 0.6],
   ['donner2', ende - 0.1, 0.3],
-  // Schritte, solange der Detektiv in der ersten Szene läuft: Teppich und Stein.
-  ...[1, 2, 3, 4, 5, 1, 2].map((i, n) => [`schritt_holz${i}`, 0.7 + n * 0.38, 0.35]),
-  ...[1, 2, 3, 4, 5, 1, 2].map((i, n) => [`schritt_stein${i}`, 4.9 + n * 0.38, 0.35]),
-  ['knopf1', beginn.gespraech + 2, 0.6],
-  ...[1, 2, 3, 4, 5, 6, 2, 4, 1, 3, 5, 6].map((i, n) => [`tippen${i}`, beginn.gespraech + 2.3 + n * 0.16, 0.3]),
-  ['wuerfel1', beginn.wuerfel + 0.8, 0.9],
-  ['blatt1', beginn.beweis, 0.7],
+  // Schritte, solange der Detektiv läuft: im Garten, in der Halle, im Studio.
+  ...[1, 2, 3, 4, 5, 1, 2].map((i, n) => [`schritt_kies${i}`, 0.2 + n * 0.36, 0.3]),
+  ...[1, 2, 3].map((i, n) => [`schritt_stein${i}`, beginn.herrenhaus + 0.2 + n * 0.36, 0.35]),
+  ...[1, 2, 3, 4, 5, 1, 2, 3].map((i, n) => [`schritt_holz${i}`, beginn.sendeschluss + 0.2 + n * 0.36, 0.35]),
+  ['knopf1', beginn.verhoer + 1, 0.6],
+  ...[0, 1, 2, 3].map((n) => [`pinsel${n + 1}`, beginn.spuren + 0.5 + n * 1.1, 0.5]),
+  ['stempel1', beginn.fallwand + 1.4, 0.7],
   ['dia1', beginn.nachtexpress - 0.1, 0.7],
   ['dia2', beginn.blue_palm - 0.1, 0.7],
   ['dia3', beginn.sendeschluss - 0.1, 0.7],
-  ['karte1', beginn.rollen, 0.6],
+  ['karte1', beginn.gemeinsam, 0.6],
   ['blatt2', beginn.anklage, 0.6],
-  ['blatt3', beginn.detektei, 0.6],
+  ...[0.4, 0.9, 1.4, 1.95].map((t, n) => [`karte${(n % 3) + 1}`, beginn.akten + t, 0.6]),
   ['stempel1', ende + 0.6, 0.9],
 ];
 

@@ -185,9 +185,10 @@ class _WahlzeileState extends State<Wahlzeile> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(widget.text, style: context.schrift.text.copyWith(fontSize: 18, height: 1.25, color: _nah ? f.signalAuf : f.papier)),
+                        // Steht schon im Namen der Zeile; sonst liest der Bildschirmleser es zweimal.
+                        ExcludeSemantics(child: Text(widget.text, style: context.schrift.text.copyWith(fontSize: 18, height: 1.25, color: _nah ? f.signalAuf : f.papier))),
                         if (widget.unter case final u? when u.isNotEmpty)
-                          Text(u, style: context.schrift.leise.copyWith(height: 1.2, color: _nah ? f.signalAuf.withValues(alpha: 0.82) : null)),
+                          ExcludeSemantics(child: Text(u, style: context.schrift.leise.copyWith(height: 1.2, color: _nah ? f.signalAuf.withValues(alpha: 0.82) : null))),
                         if (widget.abzeichen case final a?) Padding(padding: const EdgeInsets.only(top: 4), child: a),
                       ],
                     ),

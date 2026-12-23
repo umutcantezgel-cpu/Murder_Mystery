@@ -74,7 +74,7 @@ Future<void> werkbankEinrichten(String sprache) async {
 
 /// Ein Gerät mit [faktor] Pixeln je Punkt, das die App in einem Motiv zeigt.
 class Werkbank {
-  Werkbank(this.t, this.sprache, {required Size groesse, required this.faktor, required double oben, required double unten}) {
+  Werkbank(this.t, this.sprache, {required Size groesse, required this.faktor, double oben = 0, double unten = 0, this.huelle}) {
     // Was ein früheres Motiv noch lud, kommt in dessen Zeit nie mehr an.
     rootBundle.clear();
     t.view
@@ -88,6 +88,10 @@ class Werkbank {
   final double faktor;
   final String sprache;
   final rahmen = GlobalKey();
+
+  /// Was noch über das Bild gehört, etwa die Zeilen im Steam-Trailer.
+  final Widget Function(Widget kind)? huelle;
+  Widget _eingerahmt(Widget kind) => RepaintBoundary(key: rahmen, child: huelle?.call(kind) ?? kind);
   final meta = MetaStore.memory()..name = 'Ben';
 
   Future<ui.Image> foto() => (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: faktor);
@@ -135,15 +139,14 @@ class Werkbank {
       await Geschichte.laden();
       await kartenBereit(meta);
       await vorher?.call(meta);
-      await t.pumpWidget(RepaintBoundary(key: rahmen, child: MordakteApp(app: state, initialLocation: ort)));
+      await t.pumpWidget(_eingerahmt(MordakteApp(app: state, initialLocation: ort)));
     });
     await warte(14);
   }
 
   Future<void> zeige(Widget kind, {int dauer = 8}) async {
-    await t.pumpWidget(RepaintBoundary(
-      key: rahmen,
-      child: ChangeNotifierProvider<MetaStore>.value(
+    await t.pumpWidget(_eingerahmt(
+      ChangeNotifierProvider<MetaStore>.value(
         value: meta,
         child: MaterialApp(debugShowCheckedModeBanner: false, theme: buildMordakteTheme(), locale: Locale(sprache), supportedLocales: L.supportedLocales, localizationsDelegates: L.localizationsDelegates, home: kind),
       ),
@@ -186,6 +189,9 @@ class Werkbank {
     return los;
   }
 
+  /// Der Finger, der an der Fallwand den Faden hält; losgelassen rastet er ein.
+  TestGesture? faden;
+
   /// Die Fallwand eines Kapitels, kurz bevor der Faden von [von] nach [bis] einrastet. Im Bild steht [mitte], [ohne] lässt weg, was zu viel verrät.
   Future<void> wand(String id, String von, String bis, {required String mitte, double blick = 0.8, Set<String> ohne = const {}}) async {
     final k = await kapitel(id);
@@ -204,16 +210,17 @@ class Werkbank {
     final wand = t.state<FallwandState>(find.byType(Fallwand));
     wand.zeige(mitte);
     await laufe(const Duration(milliseconds: 700));
-    final finger = await t.startGesture(wand.nadel(von));
+    final finger = faden = await t.startGesture(wand.nadel(von));
     await finger.moveTo(wand.nadel(bis) + const Offset(30, 40));
     await finger.moveTo(wand.nadel(bis) + const Offset(6, 10));
     await laufe(const Duration(milliseconds: 600));
   }
 
-  Future<void> raetsel(String id, RaetselArt art) async {
+  /// Das Rätsel [art] eines Kapitels, das [nr]-te davon.
+  Future<void> raetsel(String id, RaetselArt art, [int nr = 0]) async {
     final k = await kapitel(id);
-    final r = k.kapitel.raetselVon.values.firstWhere((r) => r.art == art);
-    await fenster(k, (_) => HandgriffSzene(szene: raetselSzene(r.art.name, r.daten)!, daten: k.daten, onZurueck: () {}, onFertig: (_) {}));
+    final r = k.kapitel.raetselVon.values.where((r) => r.art == art).elementAt(nr);
+    await fenster(k, (_) => HandgriffSzene(szene: raetselSzene(r.art.name, r.daten) ?? r.daten['szene']! as Map<String, Object?>, daten: k.daten, onZurueck: () {}, onFertig: (_) {}));
   }
 
   /// Die Karte eines Kapitels, sobald der Vorspann vorbei ist.
