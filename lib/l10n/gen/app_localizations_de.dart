@@ -7220,11 +7220,11 @@ class LDe extends L {
 
   @override
   String get ermittlung_reihe_anleitung =>
-      'Tippe eine Zeile an, dann die Stelle, an die sie gehört.';
+      'Zieh die Zeilen an ihren Platz, oder tippe erst die Zeile an und dann die Stelle.';
 
   @override
   String get ermittlung_zuordnen_anleitung =>
-      'Tippe eine Zeile an und wähle darunter das passende Kärtchen.';
+      'Zieh die Kärtchen auf ihre Zeile, oder tippe eine Zeile an und wähle darunter.';
 
   @override
   String get ermittlung_zurueckdrehen => 'Zurückdrehen';
@@ -7607,4 +7607,21 @@ class LDe extends L {
   String gemeinsam_neu_mehr(String name, int zahl) {
     return '$name hat $zahl Dinge gefunden';
   }
+
+  @override
+  String get ermittlung_fehlt_noch =>
+      'Das passt zusammen, aber etwas fehlt noch.';
+
+  @override
+  String get ermittlung_ziehen =>
+      'Zieh eine Notiz auf eine andere, wenn beide zusammen etwas Neues ergeben.';
+
+  @override
+  String get ermittlung_dazu => 'Zum Verbinden nehmen';
+
+  @override
+  String get ermittlung_faden => 'Was gehört zusammen?';
+
+  @override
+  String get ermittlung_leerer_platz => 'Notiz hierher';
 }

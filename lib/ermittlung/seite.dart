@@ -455,12 +455,12 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   void _orte() => _oeffne(() {
     final hier = _karte.raumHier;
-    final leute = <String, List<String>>{};
+    final leute = <String, List<Sprecher>>{};
     final offen = <String>{};
     _stand.personen.forEach((p, o) {
       final r = _karte.raumVon(o);
       if (r == null) return;
-      if (!_k.tot.contains(p)) (leute[r] ??= []).add(_sprecher(p)?.name ?? p);
+      if (_sprecher(p) case final wer? when !_k.tot.contains(p)) (leute[r] ??= []).add(wer);
       if (_stand.hatNeues(p)) offen.add(r);
     });
     // Wer nicht auf die Karte tippen kann, erreicht hier alles; sonst führt ein

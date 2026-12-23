@@ -1,0 +1,202 @@
+// Bildwerkstatt: alle Seiten und Fenster der langen Geschichte auf Handy und PC.
+// Keine Behauptungen; nur zum Ansehen. Aufruf:
+//   flutter test tool/bild/geschichte_bogen_test.dart  →  build/bild/geschichte/<gerät>_<seite>.png
+//   NUR=verhoer,wahl GERAET=handy SPRACHE=en flutter test …
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mordakte/ermittlung/bausteine.dart';
+import 'package:mordakte/ermittlung/fenster.dart';
+import 'package:mordakte/ermittlung/kapitel.dart';
+import 'package:mordakte/ermittlung/laden.dart';
+import 'package:mordakte/ermittlung/raetsel.dart';
+import 'package:mordakte/ermittlung/seite.dart';
+import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte/game/detektiv_look.dart';
+import 'package:mordakte/geschichte/geschichte_seite.dart';
+import 'package:mordakte/geschichte/nachtradio.dart';
+import 'package:mordakte/geschichte/zustellung.dart';
+import 'package:mordakte/meta/meta_store.dart';
+import 'package:mordakte/stil/stil.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../test/abend/online_hilfe.dart' show zeigeImThema;
+import '../../test/ermittlung/kapitel_test.dart' show spiele;
+import '../../test/schriften.dart';
+
+const _geraete = {'handy': Size(390, 844), 'pc': Size(1600, 900)};
+
+void main() {
+  final nur = Platform.environment['NUR']?.split(',');
+  final geraet = Platform.environment['GERAET']?.split(',');
+  bool will(String name) => nur == null || nur.any(name.startsWith);
+
+  setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    await ladeSchriften();
+    final symbole = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+    await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(symbole.readAsBytesSync())))).load();
+  });
+
+  for (final MapEntry(key: name, value: groesse) in _geraete.entries) {
+    if (geraet != null && !geraet.contains(name)) continue;
+    testWidgets(name, (t) async {
+      final rahmen = GlobalKey();
+      final meta = MetaStore.memory()..name = 'Ben';
+
+      Future<void> bild(String seite, WidgetBuilder bauer, {double rollen = 0, Future<void> Function()? vorher}) async {
+        if (!will(seite)) return;
+        await t.pumpWidget(const SizedBox.shrink());
+        await zeigeImThema(
+          t,
+          bauer,
+          groesse: groesse,
+          huelle: (kind) => RepaintBoundary(key: rahmen, child: ChangeNotifierProvider<MetaStore>.value(value: meta, child: kind)),
+        );
+        for (var i = 0; i < 8; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await t.pump(const Duration(milliseconds: 250));
+        }
+        await vorher?.call();
+        if (rollen > 0) {
+          await t.drag(find.byType(RollFlaeche).last, Offset(0, -rollen), warnIfMissed: false);
+        }
+        await t.pump(const Duration(milliseconds: 400));
+        await t.runAsync(() async {
+          final b = await (rahmen.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+          final png = await b.toByteData(format: ui.ImageByteFormat.png);
+          File('build/bild/geschichte/${name}_$seite.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(png!.buffer.asUint8List());
+          b.dispose();
+        });
+        for (Object? f = t.takeException(); f != null; f = t.takeException()) {
+          debugPrint('$name $seite: $f');
+        }
+      }
+
+      late final Ermittlungen v;
+      final kapitel = <String, GeladenesKapitel>{};
+      await t.runAsync(() async {
+        v = await Ermittlungen.verzeichnis();
+        for (final id in ['siegel_03', 'ravensmoor_01', 'schlosskeller_03', 'schlosskeller_06', 'geschichte_03', 'ravensmoor_04']) {
+          kapitel[id] = await v.lade(id, mitgenommen: const {});
+        }
+      });
+
+      ErmittlungsStand stand(String id, {bool ganz = true}) {
+        final g = kapitel[id]!;
+        final s = ErmittlungsStand(g.kapitel, gemeinsam: const {}, mitgebracht: g.mitgebracht);
+        if (ganz) spiele(s);
+        return s;
+      }
+
+      Sprecher? sprecher(String id, String wer) {
+        final g = kapitel[id]!;
+        for (final n in g.kapitel.neue) {
+          if (n.id == wer) return (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look));
+        }
+        final s = g.daten.szenario.suspectById[g.daten.npcKennung[wer] ?? wer];
+        return s == null ? null : (name: s.name.resolve(), rolle: s.role.resolve(), look: s.look);
+      }
+
+      Sprecher ich(String id) {
+        final d = kapitel[id]!.daten.kanon.figur((kapitel[id]!.daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
+        return (name: 'Du', rolle: '', look: detektivLook(d, null));
+      }
+
+      /// Ein Fenster vor dem Raum der Akte.
+      WidgetBuilder vor(String id, Widget Function(BuildContext context) fenster) => (_) => AkteThema(
+            akte: kapitel[id]!.kapitel.akte,
+            child: Builder(
+              builder: (context) => Scaffold(
+                body: Stack(fit: StackFit.expand, children: [Kulissenbild(akte: kapitel[id]!.kapitel.akte, bild: 2), fenster(context)]),
+              ),
+            ),
+          );
+
+      Widget lesung(String id, List<Zeile> zeilen, {String? titel, List<Fakt> neu = const []}) =>
+          Lesung(titel: titel, zeilen: zeilen, neu: neu, sprecher: (w) => sprecher(id, w), ich: ich(id), onFertig: () {});
+
+      Future<void> tippe(int mal) async {
+        for (var i = 0; i < mal; i++) {
+          await t.tap(find.byKey(const ValueKey('szene-tippen')), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 500));
+        }
+      }
+
+      final siegel = kapitel['siegel_03']!.kapitel;
+      final gespraech = siegel.gespraeche.first;
+      final thema = gespraech.themen.reduce((a, b) => a.zeilen.length > b.zeilen.length ? a : b);
+      final voll = stand('siegel_03');
+
+      await bild('vorspann', vor('siegel_03', (_) => lesung('siegel_03', siegel.vorspann, titel: siegel.titel)));
+      await bild('lesung1', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(1));
+      await bild('lesung2', vor('siegel_03', (_) => lesung('siegel_03', thema.zeilen)), vorher: () => tippe(2));
+      await bild('funde', vor('siegel_03', (_) => lesung('siegel_03', const [], neu: voll.notizbuch.take(3).toList())));
+      await bild('gespraech', vor('siegel_03', (_) => GespraechsFenster(stand: voll, person: gespraech.person, sprecher: sprecher('siegel_03', gespraech.person)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {})));
+      for (final id in kapitel.keys) {
+        final v = kapitel[id]!.kapitel.verhoere.firstOrNull;
+        if (v == null) continue;
+        await bild('verhoer_$id', vor(id, (_) => VerhoerFenster(stand: stand(id, ganz: false), verhoer: v, sprecher: sprecher(id, v.person)!, onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {})), vorher: () async {
+          await t.tap(find.byType(WahlZeile).at(1), warnIfMissed: false);
+          await t.pump(const Duration(milliseconds: 300));
+        });
+      }
+      await bild('notizbuch', vor('ravensmoor_01', (_) => NotizbuchFenster(stand: stand('ravensmoor_01'), onZu: () {}, onErtrag: (_) {})));
+      await bild('blatt', vor('ravensmoor_01', (_) => NotizbuchFenster(stand: stand('ravensmoor_01'), onZu: () {}, onErtrag: (_) {})), vorher: () async {
+        final s = stand('ravensmoor_01').notizbuch.where((f) => f.zeilen.isNotEmpty).firstOrNull;
+        if (s != null) await t.ensureVisible(find.byKey(ValueKey('fakt-${s.id}')));
+        if (s != null) await t.tap(find.byKey(ValueKey('fakt-${s.id}')), warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 300));
+      });
+      await bild('vorlegen', vor('siegel_03', (_) => NotizbuchFenster(stand: voll, frage: 'Was zeigst du ${sprecher('siegel_03', gespraech.person)!.name}?', look: sprecher('siegel_03', gespraech.person)!.look, onWahl: (_) {}, onZu: () {}, onErtrag: (_) {})));
+      await bild('ziele', vor('siegel_03', (_) => ZieleFenster(stand: stand('siegel_03', ganz: false)..merke('m_vorspann'), onZu: () {})));
+      final wahl = kapitel.values.expand((g) => g.kapitel.ereignisse.map((e) => (g.kapitel.id, e.wahl))).where((e) => e.$2 != null).firstOrNull;
+      if (wahl != null) await bild('wahl', vor(wahl.$1, (_) => WahlFenster(wahl: wahl.$2!, onWahl: (_) {})));
+      await bild('bericht', vor('ravensmoor_01', (_) => BerichtFenster(stand: stand('ravensmoor_01'), onRichtig: () {}, onZu: () {})));
+      await bild('ende', vor('siegel_03', (_) => EndeFenster(stand: voll, onWeiter: () {}, onZurueck: () {})));
+      await bild('orte', vor('siegel_03', (_) => OrteFenster(onZu: () {}, onGeh: (_) {}, raeume: [
+            for (final (i, r) in kapitel['siegel_03']!.daten.kanon.graph.raeume.values.indexed)
+              (id: r.id, name: r.anzeigename, hier: i == 0, leute: [if (i.isEven) for (final g in siegel.gespraeche.skip(i ~/ 2).take(1)) sprecher('siegel_03', g.person)!], wege: const [], offen: i % 3 == 1),
+          ])));
+      for (final id in kapitel.keys) {
+        for (final r in kapitel[id]!.kapitel.raetselVon.values) {
+          if (r.art == RaetselArt.handgriff || r.art == RaetselArt.schleichen) continue;
+          await bild('raetsel_${r.art.name}_$id', vor(id, (_) => RaetselFenster(stand: stand(id, ganz: false), raetsel: r, onGeloest: () {}, onZu: () {})));
+        }
+      }
+
+      // Die Seiten: erst ganz neu, dann mitten in der Geschichte.
+      await bild('uebersicht_neu', (_) => const GeschichteSeite());
+      await t.runAsync(() async {
+        for (final k in v.kapitel.takeWhile((k) => k != 'ravensmoor_05')) {
+          meta.schliesseErmittlung(k, sterne: 1 + k.length % 3, minuten: 48);
+        }
+      });
+      await bild('uebersicht_mitte', (_) => const GeschichteSeite());
+      await bild('uebersicht_keller', (_) => const GeschichteSeite(teil: 'schlosskeller'), rollen: groesse.width < 600 ? 1100 : 600);
+      await bild('uebersicht_zu', (_) => const GeschichteSeite(teil: 'blue_palm'));
+      await bild('radio_bereit', (_) => const NachtradioSeite(nr: 3));
+      meta.setzeGeschichte('folge_1');
+      await bild('radio_nachher', (_) => const NachtradioSeite(nr: 1));
+      await bild('post_neu', (_) => const ZustellungSeite(id: 'schluckauf'), vorher: () async {
+        await t.tap(find.byKey(const ValueKey('spur-0')), warnIfMissed: false);
+        await t.pump(const Duration(milliseconds: 400));
+      });
+      meta.setzeGeschichte('post_schluckauf_0');
+      await bild('post_fragen', (_) => const ZustellungSeite(id: 'schluckauf'), rollen: groesse.width < 600 ? 900 : 300);
+      meta.setzeGeschichte('post_schluckauf');
+      await bild('post_fertig', (_) => const ZustellungSeite(id: 'schluckauf'));
+      await bild('kapitel', (_) => const ErmittlungSeite(kapitel: 'siegel_03'));
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 2));
+    });
+  }
+}

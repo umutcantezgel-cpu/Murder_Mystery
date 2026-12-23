@@ -12214,13 +12214,13 @@ abstract class L {
   /// No description provided for @ermittlung_reihe_anleitung.
   ///
   /// In de, this message translates to:
-  /// **'Tippe eine Zeile an, dann die Stelle, an die sie gehört.'**
+  /// **'Zieh die Zeilen an ihren Platz, oder tippe erst die Zeile an und dann die Stelle.'**
   String get ermittlung_reihe_anleitung;
 
   /// No description provided for @ermittlung_zuordnen_anleitung.
   ///
   /// In de, this message translates to:
-  /// **'Tippe eine Zeile an und wähle darunter das passende Kärtchen.'**
+  /// **'Zieh die Kärtchen auf ihre Zeile, oder tippe eine Zeile an und wähle darunter.'**
   String get ermittlung_zuordnen_anleitung;
 
   /// No description provided for @ermittlung_zurueckdrehen.
@@ -12852,6 +12852,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'{name} hat {zahl} Dinge gefunden'**
   String gemeinsam_neu_mehr(String name, int zahl);
+
+  /// No description provided for @ermittlung_fehlt_noch.
+  ///
+  /// In de, this message translates to:
+  /// **'Das passt zusammen, aber etwas fehlt noch.'**
+  String get ermittlung_fehlt_noch;
+
+  /// No description provided for @ermittlung_ziehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh eine Notiz auf eine andere, wenn beide zusammen etwas Neues ergeben.'**
+  String get ermittlung_ziehen;
+
+  /// No description provided for @ermittlung_dazu.
+  ///
+  /// In de, this message translates to:
+  /// **'Zum Verbinden nehmen'**
+  String get ermittlung_dazu;
+
+  /// No description provided for @ermittlung_faden.
+  ///
+  /// In de, this message translates to:
+  /// **'Was gehört zusammen?'**
+  String get ermittlung_faden;
+
+  /// No description provided for @ermittlung_leerer_platz.
+  ///
+  /// In de, this message translates to:
+  /// **'Notiz hierher'**
+  String get ermittlung_leerer_platz;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -356,6 +356,9 @@ class ErmittlungsStand extends ChangeNotifier {
     return null;
   }
 
+  /// Gehören die [fakten] zu einem Schluss, dem noch etwas fehlt?
+  bool fehltNoch(Set<String> fakten) => kapitel.schluesse.any((s) => !verbunden(s) && s.aus.length > fakten.length && s.aus.containsAll(fakten));
+
   static String _schluessel(Schluss s) => (s.aus.toList()..sort()).join('+');
   bool verbunden(Schluss s) => weiss('schluss:${_schluessel(s)}');
 

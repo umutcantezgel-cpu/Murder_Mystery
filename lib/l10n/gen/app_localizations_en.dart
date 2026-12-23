@@ -7192,11 +7192,11 @@ class LEn extends L {
 
   @override
   String get ermittlung_reihe_anleitung =>
-      'Tap a line, then the place where it belongs.';
+      'Drag the lines into place, or tap a line and then the spot where it belongs.';
 
   @override
   String get ermittlung_zuordnen_anleitung =>
-      'Tap a line, then choose the matching card below it.';
+      'Drag each card onto its line, or tap a line and choose below it.';
 
   @override
   String get ermittlung_zurueckdrehen => 'Turn back';
@@ -7575,4 +7575,21 @@ class LEn extends L {
   String gemeinsam_neu_mehr(String name, int zahl) {
     return '$name found $zahl things';
   }
+
+  @override
+  String get ermittlung_fehlt_noch =>
+      'These belong together, but something is still missing.';
+
+  @override
+  String get ermittlung_ziehen =>
+      'Drag one note onto another if together they tell you something new.';
+
+  @override
+  String get ermittlung_dazu => 'Use for connecting';
+
+  @override
+  String get ermittlung_faden => 'What belongs together?';
+
+  @override
+  String get ermittlung_leerer_platz => 'Drop a note here';
 }

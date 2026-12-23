@@ -91,6 +91,10 @@ abstract final class Routes {
 
   /// Die große Geschichte: Übersicht, eine Folge des Nachtradios, eine Zustellung.
   static const geschichte = '/geschichte';
+
+  /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
+  static const gemeinsam = '/gemeinsam';
+  static String gemeinsamMit(String code) => '/gemeinsam?raum=$code';
   static String geschichteTeil(String id) => '/geschichte?teil=$id';
   static String geschichteRadio(int nr) => '/geschichte/radio/$nr';
   static String geschichtePost(String id) => '/geschichte/post/$id';

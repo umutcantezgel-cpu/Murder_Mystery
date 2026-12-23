@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:math';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -73,8 +73,6 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
   /// Das Kapitel nach der Akte.
   String? _danach;
   bool _fertigGeladen = false;
-  final _aktuell = GlobalKey();
-  int _zuletzt = -1;
 
   @override
   void initState() {
@@ -107,23 +105,7 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
   void _weiter() {
     final s = _sendung!;
     if (s.zuEnde) context.read<MetaStore>().setzeGeschichte(_folge!.gehoert);
-    if (s.zeile != _zuletzt) {
-      _zuletzt = s.zeile;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _zeigen());
-    }
     setState(() {});
-  }
-
-  /// Hält die gesprochene Zeile im Bild.
-  void _zeigen() {
-    final hier = _aktuell.currentContext;
-    if (hier == null || !hier.mounted) return;
-    Scrollable.ensureVisible(
-      hier,
-      alignment: 0.6,
-      duration: MediaQuery.disableAnimationsOf(hier) ? Duration.zero : const Duration(milliseconds: 400),
-      curve: Curves.easeOut,
-    );
   }
 
   /// Lieber lesen: die ganze Mitschrift auf einmal.
@@ -152,94 +134,198 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
     );
   }
 
+  /// Während der Sendung ist die Seite eine Filmszene in den Räumen, von denen Marcy erzählt; danach
+  /// liegt die Mitschrift da, und Marlies stellt ihre Frage.
   Widget _seite(L l, MetaStore meta, Radiofolge f, Nachtradio s) {
     final gehoert = meta.geschichteGetan(f.gehoert);
-    final bis = gehoert ? f.zeilen.length : s.zeile + 1;
-    final frage = f.frage, danach = _danach;
-    return MRahmen(
-      aktionen: [
-        MKnopf(
-          text: s.laeuft ? l.stimmen_anhalten : (s.stelle > Duration.zero && !s.zuEnde ? l.geschichte_weiterhoeren : l.geschichte_einschalten),
-          icon: s.laeuft ? Icons.pause_rounded : Icons.play_arrow_rounded,
-          onPressed: s.laeuft ? s.anhalten : s.abspielen,
+    final bild = 1 + (math.max(0, s.zeile) * 4 ~/ f.zeilen.length).clamp(0, 3);
+    return AkteThema(
+      akte: f.nach,
+      child: Builder(
+        builder: (context) => ColoredBox(
+          color: MFarben.von(context).grund,
+          child: MKulisse(akte: f.nach, bild: bild, offen: 0.55, child: gehoert && !s.laeuft ? _nachher(context, l, meta, f, s) : _sendungLaeuft(context, l, meta, f, s)),
         ),
-        if (gehoert && danach != null && meta.ermittlungFertig(f.ab) != null && meta.ermittlungFertig(danach) == null)
-          MKnopf(text: l.ermittlung_naechstes, icon: Icons.chevron_right_rounded, onPressed: () => context.go(Routes.ermittlungVon(danach))),
-        if (!gehoert) MKnopf(text: l.geschichte_lieber_lesen, art: MKnopfArt.zweit, icon: Icons.notes_rounded, onPressed: _lesen),
-        _zurueck(l),
-      ],
-      linkeSpalte: _geraet(l, f, laeuft: s.laeuft),
+      ),
+    );
+  }
+
+  List<Widget> _knoepfe(L l, MetaStore meta, Radiofolge f, Nachtradio s, {required bool gehoert}) {
+    final danach = _danach;
+    final weiter = gehoert && danach != null && meta.ermittlungFertig(f.ab) != null && meta.ermittlungFertig(danach) == null;
+    return [
+      if (!gehoert) MKnopf(text: l.geschichte_lieber_lesen, art: MKnopfArt.leise, icon: Icons.notes_rounded, onPressed: _lesen),
+      _zurueck(l),
+      MKnopf(
+        text: s.laeuft ? l.stimmen_anhalten : (s.stelle > Duration.zero && !s.zuEnde ? l.geschichte_weiterhoeren : l.geschichte_einschalten),
+        icon: s.laeuft ? Icons.pause_rounded : Icons.play_arrow_rounded,
+        art: weiter ? MKnopfArt.zweit : MKnopfArt.haupt,
+        onPressed: s.laeuft ? s.anhalten : s.abspielen,
+      ),
+      if (weiter) MKnopf(text: l.ermittlung_naechstes, icon: Icons.chevron_right_rounded, onPressed: () => context.go(Routes.ermittlungVon(danach))),
+    ];
+  }
+
+  Widget _sendungLaeuft(BuildContext context, L l, MetaStore meta, Radiofolge f, Nachtradio s) {
+    final t = MSchrift.von(context);
+    final breit = MRahmen.doppelseite(context);
+    final jetzt = s.zeile;
+    final gross = t.erzaehler.copyWith(fontSize: breit ? 29 : 21, height: 1.36, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)]);
+    return MFilmszene(
+      marke: '${l.geschichte_nachtradio}  ·  ${l.geschichte_folge(f.nr)}',
+      titel: f.titel,
+      oben: Padding(padding: const EdgeInsets.only(top: MMass.s8), child: _Laempchen(ohne: f.nr)),
+      figuren: _Sender(laeuft: s.laeuft),
+      aktionen: _knoepfe(l, meta, f, s, gehoert: meta.geschichteGetan(f.gehoert)),
+      text: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (jetzt < 0) ...[
+            Text(f.untertitel, style: gross),
+            const SizedBox(height: MMass.s8),
+            Text(l.geschichte_radio_bereit, style: t.leise.copyWith(fontSize: 17)),
+          ] else ...[
+            if (jetzt > 0) _zeile(context, s, jetzt - 1, f.zeilen[jetzt - 1], t.leise.copyWith(fontSize: breit ? 18 : 16), knapp: true),
+            AnimatedSwitcher(
+              duration: MBewegung.normal(context),
+              layoutBuilder: (kind, frueher) => Stack(alignment: Alignment.topLeft, children: [?kind]),
+              child: KeyedSubtree(key: ValueKey(jetzt), child: _zeile(context, s, jetzt, f.zeilen[jetzt], gross)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _nachher(BuildContext context, L l, MetaStore meta, Radiofolge f, Nachtradio s) {
+    final t = MSchrift.von(context);
+    return MRahmen(
+      aktionen: _knoepfe(l, meta, f, s, gehoert: true),
+      marke: '${l.geschichte_nachtradio}  ·  ${l.geschichte_folge(f.nr)}',
+      titel: f.titel,
+      untertitel: f.untertitel,
+      linkeSpalte: Padding(
+        padding: const EdgeInsets.symmetric(vertical: MMass.s16),
+        child: Column(children: [const EulenZeichen(groesse: 150), const SizedBox(height: MMass.s12), _Laempchen(ohne: f.nr)]),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MBlatt(
-            kopfLinie: 7,
-            samen: 90 + f.nr,
-            padding: const EdgeInsets.fromLTRB(20, 30, 20, 22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l.geschichte_mitschrift, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 14)),
-                if (bis == 0) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Text(l.geschichte_radio_bereit, style: MPapierSchrift.text)),
-                for (final (i, z) in f.zeilen.take(bis).indexed) _zeile(s, i, z),
-              ],
-            ),
-          ),
-          if (gehoert && frage != null) ...[
-            const SizedBox(height: MMass.s24),
-            FragenBlatt(
-              frage: frage,
-              marke: l.geschichte_marlies_fragt,
-              geloest: meta.geschichteGetan(f.luecke),
-              samen: 100 + f.nr,
-              onRichtig: (_) => meta.setzeGeschichte(f.luecke),
-            ),
+          if (f.frage case final frage?) ...[
+            FragenBlatt(frage: frage, marke: l.geschichte_marlies_fragt, geloest: meta.geschichteGetan(f.luecke), onRichtig: (_) => meta.setzeGeschichte(f.luecke)),
+            const SizedBox(height: MMass.s32),
           ],
+          Text(l.geschichte_mitschrift, style: t.marke),
+          for (final (i, z) in f.zeilen.indexed) _zeile(context, s, i, z, t.text.copyWith(fontSize: 18)),
           const SizedBox(height: MMass.s16),
         ],
       ),
     );
   }
 
-  Widget _zeile(Nachtradio s, int i, String z) {
-    final dran = s.laeuft && i == s.zeile;
-    return InkWell(
-      key: dran ? _aktuell : null,
-      onTap: () => s.abZeile(i),
-      child: Container(
-        margin: const EdgeInsets.only(top: MMass.s8),
-        padding: const EdgeInsets.fromLTRB(10, 3, 4, 3),
-        decoration: BoxDecoration(border: Border(left: BorderSide(width: 3, color: dran ? MRoh.stempelRot : Colors.transparent))),
-        child: Text(z, style: MPapierSchrift.text),
-      ),
-    );
+  /// Eine Zeile der Sendung; angetippt läuft sie noch einmal ab hier.
+  Widget _zeile(BuildContext context, Nachtradio s, int i, String z, TextStyle stil, {bool knapp = false}) => Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => s.abZeile(i),
+          splashFactory: NoSplash.splashFactory,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: Text(z, style: stil, maxLines: knapp ? 1 : null, overflow: knapp ? TextOverflow.ellipsis : null),
+          ),
+        ),
+      );
+
+  Widget _zurueck(L l) => MKnopf(text: l.common_back, art: MKnopfArt.leise, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.geschichte));
+}
+
+/// Das Zeichen der Sendung auf Sendung: Von der Eule laufen Wellen in den Raum, darunter schlägt
+/// die Stimme aus.
+class _Sender extends StatefulWidget {
+  const _Sender({required this.laeuft});
+
+  final bool laeuft;
+
+  @override
+  State<_Sender> createState() => _SenderState();
+}
+
+class _SenderState extends State<_Sender> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 5));
+
+  void _stelle() {
+    final an = widget.laeuft && !MBewegung.ruhig(context);
+    if (an && !_c.isAnimating) _c.repeat();
+    if (!an) _c.stop();
   }
 
-  Widget _zurueck(L l) => MKnopf(text: l.common_back, art: MKnopfArt.zweit, icon: Icons.arrow_back_rounded, onPressed: () => context.go(Routes.geschichte));
-
-  Widget _geraet(L l, Radiofolge f, {required bool laeuft}) {
-    final t = MSchrift.von(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s24),
-      child: Column(
-        children: [
-          const EulenZeichen(groesse: 132),
-          const SizedBox(height: MMass.s12),
-          Text(l.geschichte_nachtradio, style: t.titel, textAlign: TextAlign.center),
-          const SizedBox(height: MMass.s8),
-          _Laempchen(ohne: f.nr),
-          const SizedBox(height: MMass.s4),
-          Text(l.geschichte_folge(f.nr), style: t.leise, textAlign: TextAlign.center),
-          const SizedBox(height: MMass.s12),
-          _Pegel(laeuft: laeuft),
-          const SizedBox(height: MMass.s12),
-          Semantics(header: true, child: Text(f.titel, style: t.ueberschrift, textAlign: TextAlign.center)),
-          const SizedBox(height: MMass.s4),
-          Text(f.untertitel, style: t.leise, textAlign: TextAlign.center),
-        ],
-      ),
-    );
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _stelle();
   }
+
+  @override
+  void didUpdateWidget(_Sender alt) {
+    super.didUpdateWidget(alt);
+    _stelle();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final g = math.min(box.maxHeight * 0.52, box.maxWidth * 0.5).clamp(70.0, 320.0);
+            return Padding(
+              padding: const EdgeInsets.only(bottom: MFilmszene.ueberlappung * 0.7),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomPaint(painter: _Wellen(_c, widget.laeuft, MFarben.von(context).akzentHell), child: EulenZeichen(groesse: g)),
+                  const SizedBox(height: MMass.s16),
+                  _Pegel(laeuft: widget.laeuft),
+                ],
+              ),
+            );
+          },
+        ),
+      );
+}
+
+class _Wellen extends CustomPainter {
+  _Wellen(this.t, this.laeuft, this.farbe) : super(repaint: t);
+
+  final Animation<double> t;
+  final bool laeuft;
+  final Color farbe;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final m = size.center(Offset.zero), r = size.width / 2;
+    canvas.drawCircle(m, r * 1.5, Paint()..shader = RadialGradient(colors: [farbe.withValues(alpha: 0.28), farbe.withValues(alpha: 0)], stops: const [0.5, 1]).createShader(Rect.fromCircle(center: m, radius: r * 1.5)));
+    if (!laeuft) return;
+    for (var i = 0; i < 4; i++) {
+      final w = (t.value + i / 4) % 1;
+      canvas.drawCircle(
+        m,
+        r * (1 + w * 1.5),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..color = farbe.withValues(alpha: 0.42 * (1 - w)),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Wellen alt) => alt.laeuft != laeuft || alt.farbe != farbe;
 }
 
 /// Acht Lämpchen zur Erkennungsmelodie, eines je Akte. Der Ton, der fehlt, bleibt auch dunkel:
@@ -359,8 +445,8 @@ class _PegelMaler extends CustomPainter {
     for (var i = 0; i < n; i++) {
       final x = size.width * (i + 0.5) / n;
       // Drei Wellen ganzer Zahl je Durchlauf, damit die Schleife nicht springt.
-      final w = t.value * 2 * pi;
-      final h = laeuft ? (0.2 + 0.8 * ((sin(w * 2 + i * 0.9) + sin(w * 5 + i * 2.1) + sin(w * 3 - i * 1.3)) / 3).abs()) : 0.08;
+      final w = t.value * 2 * math.pi;
+      final h = laeuft ? (0.2 + 0.8 * ((math.sin(w * 2 + i * 0.9) + math.sin(w * 5 + i * 2.1) + math.sin(w * 3 - i * 1.3)) / 3).abs()) : 0.08;
       canvas.drawLine(Offset(x, size.height / 2 * (1 - h)), Offset(x, size.height / 2 * (1 + h)), p);
     }
   }

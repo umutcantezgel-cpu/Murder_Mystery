@@ -2018,8 +2018,8 @@
   "ermittlung_naechstes": "Next chapter",
   "ermittlung_noch_nicht": "It doesn't work out like this yet.",
   "ermittlung_pruefen": "Check",
-  "ermittlung_reihe_anleitung": "Tap a line, then the place where it belongs.",
-  "ermittlung_zuordnen_anleitung": "Tap a line, then choose the matching card below it.",
+  "ermittlung_reihe_anleitung": "Drag the lines into place, or tap a line and then the spot where it belongs.",
+  "ermittlung_zuordnen_anleitung": "Drag each card onto its line, or tap a line and choose below it.",
   "ermittlung_zurueckdrehen": "Turn back",
   "ermittlung_weiterdrehen": "Turn on",
   "ermittlung_fehler": "This chapter can't be opened right now.",
@@ -2132,5 +2132,10 @@
   "gemeinsam_naechstes": "{name} opens the next chapter.",
   "gemeinsam_einladung": "Will you investigate with me in Mordakte? {link}\nGroup code: {code}",
   "gemeinsam_neu_fakt": "{name} found: {text}",
-  "gemeinsam_neu_mehr": "{name} found {zahl} things"
+  "gemeinsam_neu_mehr": "{name} found {zahl} things",
+  "ermittlung_fehlt_noch": "These belong together, but something is still missing.",
+  "ermittlung_ziehen": "Drag one note onto another if together they tell you something new.",
+  "ermittlung_dazu": "Use for connecting",
+  "ermittlung_faden": "What belongs together?",
+  "ermittlung_leerer_platz": "Drop a note here"
 }
