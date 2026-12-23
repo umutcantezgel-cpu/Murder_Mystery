@@ -55,21 +55,21 @@ EINRICHTUNG = [
     ding('sessel_falk', 'Sessel am Fenster', 'armchair', 7, 5), ding('stehlampe_falk', 'Stehlampe', 'lamp', 7, 1),
     # Schneideraum
     ding('linealtisch_falk_a', 'Langer Tisch mit Linealen', 'desk', 11, 3), ding('linealtisch_falk_b', 'Langer Tisch mit Linealen', 'desk', 12, 3), ding('linealtisch_falk_c', 'Langer Tisch mit Linealen', 'desk', 13, 3),
-    ding('hocker_falk', 'Hocker', 'chair', 12, 2), ding('scherenbrett_falk', 'Brett mit Haken', 'cabinet', 11, 1), ding('schnipselkorb_falk', 'Korb mit Schnipseln', 'barrel', 15, 5), ding('zeitungen_falk', 'Stapel Zeitungen', 'crate', 9, 5), ding('regal_falk', 'Regal mit Telefonbüchern', 'bookshelf', 14, 1),
+    ding('hocker_falk', 'Hocker', 'chair', 12, 2), ding('scherenbrett_falk', 'Pinnwand mit Haken', 'cabinet', 11, 1), ding('schnipselkorb_falk', 'Korb mit Schnipseln', 'barrel', 15, 5), ding('zeitungen_falk', 'Stapel Zeitungen', 'crate', 9, 5), ding('regal_falk', 'Regal mit Telefonbüchern', 'bookshelf', 14, 1),
     # Detektei
     ding('empfang_tau', 'Empfang', 'desk', 19, 2), ding('wartebank_tau', 'Wartebank', 'party_bank', 22, 5), ding('garderobe_tau', 'Garderobe', 'jackenstaender', 23, 1, darstellung='wardrobe'), ding('palme_tau', 'Vertrocknete Palme', 'plant', 17, 5), ding('uhr_tau', 'Wanduhr', 'clock', 17, 1), ding('vitrine_tau', 'Vitrine mit drei Papierstreifen', 'cabinet', 21, 1),
     ding('schreibtisch_tau', 'Schreibtisch', 'desk', 27, 3), ding('stuhl_tau', 'Stuhl', 'chair', 27, 2), ding('stuhl_tau_gast', 'Stuhl für Gäste', 'chair', 27, 4), ding('aktenschrank_tau', 'Aktenschrank', 'cabinet', 25, 1), ding('dienstbuecher_tau', 'Regal mit Dienstbüchern', 'bookshelf', 28, 1), ding('ofen_tau', 'Ofen', 'fireplace', 29, 5), ding('kaffeetisch_tau', 'Anrichte mit Kaffeekanne', 'cabinet', 25, 5),
     # Straße
-    ding('laterne_tau_a', 'Straßenlaterne', 'party_laterne', 9, 7), ding('laterne_tau_b', 'Straßenlaterne', 'party_laterne', 28, 10), ding('bank_tau', 'Bank vor der Detektei', 'party_bank', 22, 7), ding('zeitungen_tau', 'Stapel Zeitungen', 'crate', 12, 7), ding('telefonzelle_tau', 'Telefonzelle', 'cabinet', 16, 7), ding('baum_tau', 'Kahle Linde', 'tree', 8, 10), ding('baum_tau_b', 'Kahle Linde', 'tree', 15, 10),
+    ding('laterne_tau_a', 'Straßenlaterne', 'party_laterne', 9, 7), ding('laterne_tau_b', 'Straßenlaterne', 'party_laterne', 28, 10), ding('bank_tau', 'Bank vor der Detektei', 'party_bank', 22, 7), ding('zeitungen_tau', 'Stapel Zeitungen', 'crate', 12, 7), ding('telefonzelle_tau', 'Telefonzelle', 'cabinet', 16, 7), ding('baum_tau', 'Alte Eibe', 'tree', 8, 10), ding('baum_tau_b', 'Alte Eibe', 'tree', 15, 10),
     ding('pfuetze_tau_a', 'Pfütze', 'puddle', 11, 9), ding('pfuetze_tau_b', 'Pfütze', 'puddle', 23, 9),
     # Gefängnis
-    ding('pult_haft', 'Pult', 'desk', 3, 13), ding('schluessel_haft', 'Schlüsselbrett', 'cabinet', 1, 12), ding('postsaecke', 'Säcke mit Briefen', 'crate', 1, 14), ding('postsaecke_b', 'Säcke mit Briefen', 'crate', 1, 15), ding('bank_haft', 'Wartebank', 'party_bank', 5, 16), ding('hausordnung_haft', 'Hausordnung', 'bookshelf', 5, 12),
-    ding('tisch_haft', 'Tisch', 'table', 10, 14), ding('stuhl_vera', 'Stuhl', 'chair', 10, 13), ding('stuhl_lenz', 'Stuhl', 'chair', 10, 15), ding('lampe_haft', 'Sehr helle Lampe', 'lamp', 7, 12), ding('vorhang_haft', 'Vorhang am Fenster', 'wardrobe', 9, 12),
+    ding('pult_haft', 'Pult', 'desk', 3, 13), ding('schluessel_haft', 'Aktenschrank mit den Schlüsseln', 'cabinet', 1, 12), ding('postsaecke', 'Säcke mit Briefen', 'crate', 1, 14), ding('postsaecke_b', 'Säcke mit Briefen', 'crate', 1, 15), ding('bank_haft', 'Wartebank', 'party_bank', 5, 16), ding('hausordnung_haft', 'Pinnwand mit der Hausordnung', 'bookshelf', 5, 12),
+    ding('tisch_haft', 'Tisch', 'table', 10, 14), ding('stuhl_vera', 'Stuhl', 'chair', 10, 13), ding('stuhl_lenz', 'Stuhl', 'chair', 10, 15), ding('lampe_haft', 'Sehr helle Lampe', 'lamp', 7, 12), ding('vorhang_haft', 'Alter Bühnenvorhang', 'wardrobe', 9, 12),
     ding('pritsche_vier', 'Pritsche', 'bed', 17, 12), ding('tisch_vier', 'Tisch mit Briefen', 'table', 15, 12), ding('schuessel_vier', 'Waschschüssel', 'sink', 14, 16),
     # Konditorei
     ding('theke_tau_a', 'Theke mit Kuchen', 'counter', 23, 12), ding('theke_tau_b', 'Theke', 'counter', 24, 12), ding('fernseher_tau', 'Fernsehgerät', 'tv', 29, 12), ding('kuchentisch_a', 'Runder Tisch', 'table', 27, 14), ding('kuchenstuhl_a', 'Stuhl', 'chair', 28, 14), ding('kuchenstuhl_b', 'Stuhl', 'chair', 27, 15), ding('kuchentisch_b', 'Tisch am Fenster', 'table', 23, 15), ding('kuchenstuhl_c', 'Stuhl', 'chair', 22, 15),
     # Hinterhof
-    ding('regentonne', 'Regentonne', 'barrel', 23, 18), ding('kastanie_tau', 'Kastanie', 'tree', 28, 20), ding('tassenbank', 'Bank mit Tassen', 'party_bank', 25, 18), ding('hofkiste_tau', 'Leere Obstkiste', 'crate', 22, 21),
+    ding('regentonne', 'Regentonne', 'barrel', 23, 18), ding('kastanie_tau', 'Alte Eibe', 'tree', 28, 20), ding('tassenbank', 'Bank mit Tassen', 'party_bank', 25, 18), ding('hofkiste_tau', 'Leere Obstkiste', 'crate', 22, 21),
 ]
 
 ORTE = [
