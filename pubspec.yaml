@@ -83,6 +83,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_02/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_03/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/nachtradio_02/
@@ -112,6 +114,10 @@ flutter:
     - path: assets/klang/stimme/ravensmoor_06/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/ravensmoor_07/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_08/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/ravensmoor_09/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/schlosskeller_01/
       platforms: [web, windows, linux, macos]

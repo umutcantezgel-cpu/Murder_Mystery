@@ -230,7 +230,7 @@ davon an.
 | `gespraech` | 3 bis 8 Sätze: `wer`, `name` (was auf dem Block steht, etwa „Frau“), `text`, `wichtig` (muss verstanden sein, 2 bis 4 davon) |
 | `gespraech.wo`, `gespraech.bis` | Platz an der Wand am Anfang und am Ende des Satzes, `[quer, hoch]` je 0 bis 1. Ohne Angabe gehen die Leute von selbst ein wenig umher |
 | `gespraech.laut` | unter 0.75 wird geflüstert, man muss näher heran (nicht unter 0.5) |
-| `gespraech.stoerung` | Geräusch darüber, etwa `fern_bahn1` oder `scheppern1` |
+| `gespraech.stoerung` | Geräusch darüber, etwa `fern_bahn1` oder `scheppern` |
 | `frage`, `antworten` | wie bei `funk` |
 
 ## `geraeusche`: ein Band als Hörspiel entlarven
@@ -252,7 +252,7 @@ Nummer (`donner2`). Ein Ding passt, wenn `klang` und `tonhoehe` dieselben sind w
 Eigene Bilder für den Tisch: `kokosnuss` (`szene_hufe`), `donnerblech` (`donner1` bis `donner3`),
 `erbsensieb` (`szene_regen`), `windmaschine` (`szene_wind`), `zellophan` (`szene_ofen`),
 `handschuh` (`szene_fluegel`), `staerkebeutel` (`szene_schneeschritte`), `tuerchen` (`tuer1`),
-`kieskiste` (`schritt_kies1`), `lineal` (`knall1`), `wasserschuessel` (`szene_tropfen`).
+`kieskiste` (`schritt_kies1`), `lineal` (`knall`), `wasserschuessel` (`szene_tropfen`).
 
 Alle drei gehen auch ohne Ton: Auge und Papierstreifen, das Wort über dem Glas und die beiden
 Wellen auf dem Schirm zeigen, was zu hören ist.
