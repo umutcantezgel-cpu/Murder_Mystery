@@ -225,7 +225,7 @@ class _TeilBlatt extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = L.of(context);
     final fertig = teil.fertig(meta);
-    final folge = alles.radio.where((f) => f.nach == teil.id).firstOrNull;
+    final folge = alles.radio.where((f) => f.nach == teil.id && meta.ermittlungFertig(f.ab) != null).firstOrNull;
     final post = alles.post.where((z) => z.nach == teil.id).toList();
     return MBlatt(
       key: ValueKey('blatt-${teil.id}'),
@@ -246,16 +246,10 @@ class _TeilBlatt extends StatelessWidget {
           if (teil.kapitel.isEmpty)
             Text(l.geschichte_kommt_noch, style: MPapierSchrift.hand.copyWith(fontSize: 20))
           else
-            for (final (i, k) in teil.kapitel.indexed) _kapitel(context, l, i, k),
-          if (folge != null && fertig)
-            _zeile(
-              context,
-              schluessel: 'radio-${folge.nr}',
-              zeichen: const EulenZeichen(groesse: 30),
-              titel: '${l.geschichte_nachtradio}: ${folge.titel}',
-              unten: meta.geschichteGetan(folge.luecke) ? l.geschichte_luecke_bemerkt : l.geschichte_radio_neu,
-              onTap: () => context.go(Routes.geschichteRadio(folge.nr)),
-            ),
+            for (final (i, k) in teil.kapitel.indexed) ...[
+              _kapitel(context, l, i, k),
+              if (folge != null && k.id == folge.ab) _radio(context, l, folge),
+            ],
           if (post.isNotEmpty && fertig) ...[
             const SizedBox(height: MMass.s16),
             Text(l.geschichte_zustellungen, style: MPapierSchrift.ueberschrift),
@@ -274,6 +268,15 @@ class _TeilBlatt extends StatelessWidget {
       ),
     );
   }
+
+  Widget _radio(BuildContext context, L l, Radiofolge folge) => _zeile(
+        context,
+        schluessel: 'radio-${folge.nr}',
+        zeichen: const EulenZeichen(groesse: 30),
+        titel: '${l.geschichte_nachtradio}: ${folge.titel}',
+        unten: meta.geschichteGetan(folge.luecke) ? l.geschichte_luecke_bemerkt : l.geschichte_radio_neu,
+        onTap: () => context.go(Routes.geschichteRadio(folge.nr)),
+      );
 
   Widget _kapitel(BuildContext context, L l, int i, GeschichteKapitel k) {
     final stand = meta.ermittlungFertig(k.id);

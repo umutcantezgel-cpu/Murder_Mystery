@@ -474,11 +474,14 @@ class _BerichtFensterState extends State<BerichtFenster> {
 
 /// Das Kapitel ist geschafft: Sterne, Zeit, was am Rand noch lag.
 class EndeFenster extends StatelessWidget {
-  const EndeFenster({super.key, required this.stand, required this.onWeiter, required this.onZurueck});
+  const EndeFenster({super.key, required this.stand, required this.onWeiter, required this.onZurueck, this.onRadio});
   final ErmittlungsStand stand;
 
   /// Nächstes Kapitel; `null`, wenn es keines gibt.
   final VoidCallback? onWeiter;
+
+  /// Nach einer Akte läuft erst das Nachtradio, dann geht es weiter.
+  final VoidCallback? onRadio;
   final VoidCallback onZurueck;
 
   @override
@@ -499,8 +502,11 @@ class EndeFenster extends StatelessWidget {
         if (alle > 0) Text(l.ermittlung_am_rand(da, alle), style: s.text),
       ],
       knoepfe: [
-        MKnopf(text: l.ermittlung_zur_uebersicht, art: onWeiter == null ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: onZurueck),
-        if (onWeiter != null) MKnopf(text: l.ermittlung_naechstes, icon: Icons.chevron_right_rounded, onPressed: onWeiter),
+        MKnopf(text: l.ermittlung_zur_uebersicht, art: onWeiter == null && onRadio == null ? MKnopfArt.haupt : MKnopfArt.zweit, onPressed: onZurueck),
+        if (onRadio != null)
+          MKnopf(text: l.geschichte_einschalten, icon: Icons.radio_rounded, onPressed: onRadio)
+        else if (onWeiter != null)
+          MKnopf(text: l.ermittlung_naechstes, icon: Icons.chevron_right_rounded, onPressed: onWeiter),
       ],
     );
   }

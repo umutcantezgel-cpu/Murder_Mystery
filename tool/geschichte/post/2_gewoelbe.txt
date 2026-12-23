@@ -134,7 +134,7 @@ Am Donnerstag war ich wieder beim Kegeln. Es gab eine Suppe ohne. Alle haben sie
 
 @post adam nach=gewoelbe
 # Frau Adam muss raus
-= Mrs. Adam Has to Go
+= Mrs. Adam has to go
 * Zweiter Karton, ein Aushang mit vier Löchern von Reißzwecken
 = Second box, a notice with four drawing-pin holes
 Der Zettel hing im Treppenhaus der Lindenstraße sieben. Neun Leute haben unterschrieben, quer am Rand. Darum sind die Unterschriften noch da.
@@ -259,7 +259,7 @@ Die Kartons haben die Kinder bekommen. Sie haben eine Burg daraus gebaut. Über 
 
 @post tandem nach=gewoelbe
 # Nie mein Freund
-= Never My Friend
+= Never my friend
 * Zweiter Karton, auf der Rückseite einer Startnummer
 = Second box, on the back of a race number
 Startnummer vierzehn, mit Löchern von Sicherheitsnadeln. Hinten steht: „Aufgabe dreiunddreißig. Lag im Vereinsheim, in einem Fahrradhelm.“
@@ -368,7 +368,7 @@ Egon sitzt jetzt vorn. Er sagt, das mit der Aussicht hätte ich ihm ruhig frühe
 
 @post fussball nach=gewoelbe
 # Weniger als Fußball
-= Less Than Football
+= Less than football
 * Zweiter Karton, vom Rand einer Stadionzeitung
 = Second box, from the margin of a match programme
 Geschrieben mit einem Kugelschreiber, der am Ende war. Hinten steht: „Aufgabe vierundvierzig. Klebte bei meinem Nachbarn am Badezimmerspiegel.“
@@ -602,7 +602,7 @@ Herr Ruck kommt sonntags zum Aufziehen. Seine Frau ist wieder zu Hause. Jetzt ka
 
 @post traudl nach=gewoelbe
 # Komm auf keinen Fall
-= Whatever You Do, Don’t Come
+= Whatever you do, don’t come
 * Dritter Karton, ganz unten, auf Büttenpapier
 = Third box, right at the bottom, on handmade paper
 Marlies hat die Schrift schon von der Tür aus erkannt. Sie ist in die Küche gegangen und hat Wasser aufgesetzt. Das ist zwei Stunden her. Es kocht noch immer.
