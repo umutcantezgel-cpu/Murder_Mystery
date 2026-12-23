@@ -5,6 +5,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 import '../iso_math.dart';
 import 'becken.dart';
+import 'ding_oeffnung.dart';
 import 'floor_painter.dart';
 import 'kulisse.dart';
 import 'lighting.dart' show FensterLicht, WandLicht;
@@ -65,7 +66,14 @@ class StaticDrawable {
     this.wall,
     this.door,
     this.picture,
-  });
+    Rect? feld,
+  }) : feld = feld ?? bounds;
+
+  /// Bildfeld samt allem, was dazukommen kann: aufschwingende Türen, Deckel.
+  final Rect feld;
+
+  /// Unterlage für das geöffnete Möbel, wenn auf dem geschlossenen etwas steht.
+  Picture? offenPicture;
 
   /// Grober Silhouetten-Test gegen ein Bildschirm-Rechteck (Spielerfigur).
   bool occludes(Rect r) {
@@ -333,6 +341,7 @@ class StaticScene {
         tall: spec.tall,
         prop: p,
         east: east,
+        feld: DingOeffnung.kann(p) ? DingOeffnung.feld(p) : null,
       );
       // Polstersitze im Freien werden zur Gartenbank.
       final garten = (p.gestalt == null || p.gestalt == 'schemel') && (p.type == 'seat' || p.type == 'armchair') && (map.roomAt(p.x, p.y)?.outdoor ?? false);
@@ -344,6 +353,9 @@ class StaticScene {
               ? PropDef(type: 'lamp', gestalt: 'bahnlaterne', x: p.x, y: p.y)
               : p;
       d.picture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, rueck: rueck && !garten, reihe: reihe));
+      if (const {'geraetekiste', 'gemaelde', 'piano'}.contains(p.gestalt ?? p.type)) {
+        d.offenPicture = _record(d.bounds, (c) => propPainter.paint(c, bild, east: east, reihe: reihe, offen: true));
+      }
       drawables.add(d);
       propAt[Pt(p.x, p.y)] = d;
       if (spec.light) lightProps.add(p);
@@ -975,6 +987,7 @@ class StaticScene {
     for (final d in drawables) {
       d.picture?.dispose();
       d.lowPicture?.dispose();
+      d.offenPicture?.dispose();
     }
   }
 }

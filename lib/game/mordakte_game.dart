@@ -28,6 +28,7 @@ import 'scene/party_props.dart';
 import 'scene/prop_painter.dart';
 import 'scene/schatten.dart';
 import 'scene/regie_zeichen.dart';
+import 'scene/ding_oeffnung.dart';
 import 'scene/standbild.dart';
 import 'scene/static_scene.dart';
 import 'scene/wahl_zeichen.dart';
@@ -166,6 +167,12 @@ typedef _Ding = ({double tiefe, int rang, Rect feld, void Function() malen});
 class _Tuer {
   double winkel = 0.32, tempo = 0;
   bool offen = false, neu = true;
+}
+
+/// Wie weit ein Möbel gerade offen steht (0 zu, 1 offen).
+class _DingGang {
+  double grad = 0;
+  bool offen = false, aus = false;
 }
 
 class _Nebel {
@@ -370,7 +377,13 @@ class MordakteGame extends Game with KeyboardEvents {
       // Aktuelle Position zuerst senden, sonst startet der Server den Kanal an
       // einer veralteten Stelle und bricht ihn beim nächsten Move sofort ab.
       _flushPose();
-      session.send(Interact(t.id));
+      final ding = t.kind == 'ding' ? _dingVon(t.id) : null;
+      if (ding == null) {
+        session.send(Interact(t.id));
+      } else {
+        if (_dingStand[(ding.x, ding.y)] == DingStand.verschlossen) _ruettle(ding);
+        _dingSzene?.benutzeDing(ding.x, ding.y);
+      }
     }
     _actionPulse = 1;
   }
@@ -451,7 +464,123 @@ class MordakteGame extends Game with KeyboardEvents {
         best = (h.id, Offset(h.x + 0.5, h.y + 0.5));
       }
     }
+    if (best != null) return best;
+    // Freie Möbel und Türen: nur, wer den Körper trifft, meint das Ding und
+    // nicht den Boden davor. Was weiter vorn steht, gewinnt.
+    final dinge = _dingSzene;
+    final welt = _scene;
+    var vorn = -1.0;
+    for (final d in dinge == null || welt == null ? const <StaticDrawable>[] : [...welt.propAt.values, ...welt.doors]) {
+      final p = Pt(d.x, d.y);
+      if (d.depth <= vorn || dinge!.dingAktion(p.x, p.y) == null || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
+      final m = bild(p.x + 0.5, p.y + 0.5), oben = _dingHoehe(d) * Iso.unitZ * _zoom;
+      final seite = (local.dx - m.dx).abs();
+      if (seite > Iso.halfW * 0.8 * _zoom || local.dy > m.dy + (Iso.halfH * _zoom - seite * 0.5) || local.dy < m.dy - oben - (Iso.halfH * _zoom - seite * 0.5)) continue;
+      vorn = d.depth;
+      best = (_dingKennung(p.x, p.y), Offset(p.x + 0.5, p.y + 0.5));
+    }
     return best;
+  }
+
+  /// Höhe eines Möbels oder einer Tür (die aufgeschnitten niedriger ist).
+  static double _dingHoehe(StaticDrawable d) => d.prop != null ? PropPainter.topZ(d.prop!) : d.door?.tall == true && d.cut < 0.5 ? kDoorTop : 0.6;
+
+  static String _dingKennung(int x, int y) => 'ding:$x,$y';
+
+  static Pt? _dingVon(String id) {
+    if (!id.startsWith('ding:')) return null;
+    final k = id.substring(5).split(',');
+    return Pt(int.parse(k[0]), int.parse(k[1]));
+  }
+
+  SzenenDinge? get _dingSzene {
+    final s = session;
+    return s is SzenenDinge ? s as SzenenDinge : null;
+  }
+
+  /// Möbel, die offen stehen, auf- oder zugehen, und Lampen, die aus sind.
+  final Map<Pt, _DingGang> _dingGaenge = {};
+
+  /// Der erste Stand einer Szene gilt sofort, erst danach bewegt sich etwas.
+  bool _dingeNeu = true;
+
+  static const _dingDauer = 0.75;
+
+  /// Der Stand, den die Szene in diesem Bild meldet.
+  Map<(int, int), DingStand> _dingStand = const {};
+
+  /// Wie weit das Möbel auf ([x], [y]) gerade offen steht (Tests).
+  @visibleForTesting
+  double dingGrad(int x, int y) => _dingGaenge[Pt(x, y)]?.grad ?? 0;
+
+  /// Zimmertüren, die die Szene aufgeschlossen oder abgeschlossen hat.
+  Set<Pt> _tuerenAuf = const {}, _tuerenZu = const {};
+
+  /// Woran gerade vergeblich gerüttelt wird, und wie lange noch.
+  Pt? _ruettelOrt;
+  double _ruettelT = 0;
+
+  void _ruettle(Pt ort) {
+    _ruettelOrt = ort;
+    _ruettelT = 0.45;
+    Klang.instanz.spiele('knopf', laut: 0.6, tonhoehe: 0.6);
+  }
+
+  /// Ausschlag des Rüttelns an ([x], [y]), -1 bis 1.
+  double _ruettelnBei(int x, int y) => _ruettelT <= 0 || _ruettelOrt != Pt(x, y) ? 0 : math.sin(_ruettelT * 55) * (_ruettelT / 0.45);
+
+  void _updateTuerStand(StaticScene scene) {
+    Set<Pt> mit(DingStand s, bool imPlanZu) => {
+          for (final d in scene.doors)
+            if (d.door!.locked == imPlanZu && _dingStand[(d.x, d.y)] == s) Pt(d.x, d.y),
+        };
+    final auf = _dingStand.isEmpty ? const <Pt>{} : mit(DingStand.offen, true);
+    final zu = _dingStand.isEmpty ? const <Pt>{} : mit(DingStand.verschlossen, false);
+    if (!setEquals(zu, _tuerenZu)) {
+      _tuerenZu = zu;
+      if (!_dingeNeu) Klang.instanz.spiele('knopf', laut: 0.45, tonhoehe: 0.7);
+      _grid?.setGesperrt(zu);
+    }
+    if (!setEquals(auf, _tuerenAuf)) {
+      _tuerenAuf = auf;
+      _setzeOffeneTueren();
+    }
+  }
+
+  void _setzeOffeneTueren() {
+    final alle = {..._openDoors, ..._tuerenAuf};
+    _grid?.setOpenDoors(alle);
+    _scene?.setOpenDoors(alle);
+  }
+
+  void _updateDinge(double dt) {
+    final scene = _scene, stand = _dingSzene?.dinge;
+    if (_ruettelT > 0) _ruettelT -= dt;
+    _dingStand = stand ?? const {};
+    if (scene != null) _updateTuerStand(scene);
+    if (scene == null || stand == null || (stand.isEmpty && _dingGaenge.isEmpty)) {
+      _dingeNeu = _dingeNeu && scene == null;
+      return;
+    }
+    final sofort = _dingeNeu || _fuehrung?.bewegungReduziert == true;
+    for (final MapEntry(key: (x, y), value: s) in stand.entries) {
+      if (s != DingStand.verschlossen && scene.propAt.containsKey(Pt(x, y))) _dingGaenge.putIfAbsent(Pt(x, y), _DingGang.new);
+    }
+    for (final e in _dingGaenge.entries) {
+      final g = e.value, soll = stand[(e.key.x, e.key.y)];
+      final offen = soll == DingStand.offen && DingOeffnung.kann(scene.propAt[e.key]!.prop!), aus = soll == DingStand.aus;
+      if (!sofort && (offen != g.offen || aus != g.aus) && _hasPos) {
+        final weit = dist(_px, _py, e.key.x + 0.5, e.key.y + 0.5);
+        if (weit < 7) aus != g.aus ? Klang.instanz.spiele('knopf', laut: 0.4 * (1 - weit / 8), tonhoehe: 0.8) : Klang.instanz.spiele('tuer', laut: 0.5 * (1 - weit / 8), streuung: 0.12, tonhoehe: offen ? 1.3 : 1.55);
+      }
+      if (aus != g.aus) _lampenJeRaum = null;
+      g.offen = offen;
+      g.aus = aus;
+      final ziel = offen ? 1.0 : 0.0;
+      g.grad = sofort ? ziel : (g.grad < ziel ? math.min(ziel, g.grad + dt / _dingDauer) : math.max(ziel, g.grad - dt / _dingDauer));
+    }
+    _dingGaenge.removeWhere((_, g) => !g.offen && !g.aus && g.grad == 0);
+    _dingeNeu = false;
   }
 
   /// Kennung des Ziels der laufenden Wahl unter dem Finger (Anstecker, Figur
@@ -812,6 +941,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateWahl(frameDt);
     _updateHaltungen(frameDt);
     _updateTueren(dt);
+    _updateDinge(dt);
     _updateHinlenken(frameDt);
     _schrittKlang();
     if (_donnerIn >= 0) {
@@ -829,6 +959,7 @@ class MordakteGame extends Game with KeyboardEvents {
         _donnerIn < 0 &&
         _tracks.values.every((t) => t.move < 0.02 || !sicht.contains(Iso.toScreen(t.x, t.y)) || _nebelSicht(t.x, t.y) < 0.02) &&
         _tueren.values.every((t) => t.tempo == 0) &&
+        _dingGaenge.values.every((g) => g.grad == (g.offen ? 1.0 : 0.0)) &&
         _nebel.values.every((n) => n.sicht == (n.offen ? 1.0 : 0.0));
   }
 
@@ -875,8 +1006,9 @@ class MordakteGame extends Game with KeyboardEvents {
       if (info.locked) continue;
       final t = _tueren.putIfAbsent(Pt(d.x, d.y), _Tuer.new);
       final cx = d.x + 0.5, cy = d.y + 0.5;
-      final nah = leute.any((p) => (p.dx - cx).abs() < 1.2 && (p.dy - cy).abs() < 1.2);
-      final ziel = nah ? 1.5 : 0.32;
+      final stand = _dingStand[(d.x, d.y)];
+      final nah = stand != DingStand.verschlossen && (stand == DingStand.offen || leute.any((p) => (p.dx - cx).abs() < 1.2 && (p.dy - cy).abs() < 1.2));
+      final ziel = nah ? 1.5 : stand == DingStand.verschlossen ? 0.0 : 0.32;
       if (nah && !t.offen && !t.neu && _hasPos && dist(_px, _py, cx, cy) < 7) {
         Klang.instanz.spiele('tuer', laut: 0.45 * (1 - dist(_px, _py, cx, cy) / 8), streuung: 0.12);
       }
@@ -939,6 +1071,10 @@ class MordakteGame extends Game with KeyboardEvents {
     _pal = _scene!.pal;
     _grid = TileGrid(s.map);
     _openDoors = {};
+    _dingGaenge.clear();
+    _dingeNeu = true;
+    _tuerenAuf = _tuerenZu = const {};
+    _oeffnung = null;
     _caseVersion = -1;
     _markers = MarkerPainter(_pal, _text);
     _klassenEbene = KlassenEbene(_pal, _text);
@@ -1156,8 +1292,7 @@ class MordakteGame extends Game with KeyboardEvents {
     };
     if (open.length != _openDoors.length || !open.containsAll(_openDoors)) {
       _openDoors = open;
-      _grid?.setOpenDoors(open);
-      _scene?.setOpenDoors(open);
+      _setzeOffeneTueren();
     }
   }
 
@@ -1732,7 +1867,36 @@ class MordakteGame extends Game with KeyboardEvents {
         }
       }
     }
+    // Freie Möbel und Türen nur, wenn sonst nichts in Reichweite ist.
+    if (_dingSzene case final dinge? when best == null && me.life == LifeState.alive) {
+      final gewollt = _bevorzugtesZiel == null ? null : _dingVon(_bevorzugtesZiel!);
+      for (var y = _py.floor() - 1; y <= _py.floor() + 1; y++) {
+        for (var x = _px.floor() - 1; x <= _px.floor() + 1; x++) {
+          final d = _scene?.propAt[Pt(x, y)] ?? _tuerAn(x, y);
+          final aktion = d == null ? null : dinge.dingAktion(x, y);
+          if (aktion == null) continue;
+          // Wovor der Detektiv steht und wohin er schaut, das meint er.
+          final hin = math.cos(math.atan2(y + 0.5 - _py, x + 0.5 - _px) - _pf);
+          consider(
+            ActionTarget(id: _dingKennung(x, y), label: aktion.aktion, kind: 'ding', x: x + 0.5, y: y + 0.5, z: _dingHoehe(d!), name: aktion.name),
+            dist(_px, _py, x + 0.5, y + 0.5),
+            gewollt == Pt(x, y) ? -2 : -0.3 * hin,
+          );
+        }
+      }
+    }
     return best;
+  }
+
+  /// Tür mit einem Blatt, das schwingt (anders als die im Plan verschlossenen).
+  static bool _schwingt(StaticDrawable d) => d.door != null && !d.door!.locked;
+
+  StaticDrawable? _tuerAn(int x, int y) {
+    if (!_isDoorTile(x + 0.5, y + 0.5)) return null;
+    for (final d in _scene?.doors ?? const <StaticDrawable>[]) {
+      if (d.x == x && d.y == y) return d;
+    }
+    return null;
   }
 
   // --- kleine Effekte (Partymodus) ---
@@ -2162,7 +2326,7 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     for (final p in scene.lightProps) {
-      if (p.type != 'fireplace' || p.gestalt != null || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
+      if (p.type != 'fireplace' || p.gestalt != null || _dingGaenge[Pt(p.x, p.y)]?.aus == true || _nebelSicht(p.x + 0.5, p.y + 0.5) < 0.5) continue;
       final ost = scene.propAt[Pt(p.x, p.y)]?.east ?? false;
       b.funken(c, cull, p.x + (ost ? 0.6 : 0.5), p.y + (ost ? 0.5 : 0.6), t);
     }
@@ -3054,8 +3218,8 @@ class MordakteGame extends Game with KeyboardEvents {
     final items = [
       ...dinge,
       for (final d in scene.drawables)
-        if (d.bounds.overlaps(cull) && (beruehrt == null || beruehrt(d.bounds)))
-          (tiefe: d.depth, rang: 0, feld: d.bounds, malen: () => _drawStatic(c, d, scene)),
+        if (d.feld.overlaps(cull) && (beruehrt == null || beruehrt(d.feld)))
+          (tiefe: d.depth, rang: 0, feld: d.feld, malen: () => _drawStatic(c, d, scene)),
     ];
     items.sort((a, b) {
       final r = a.tiefe.compareTo(b.tiefe);
@@ -3065,6 +3229,9 @@ class MordakteGame extends Game with KeyboardEvents {
       it.malen();
     }
   }
+
+  DingOeffnung? _oeffnung;
+  static double _sanft(double t) => t * t * (3 - 2 * t);
 
   static final Paint _grundPaint = Paint()..filterQuality = FilterQuality.medium;
 
@@ -3109,6 +3276,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   /// Zustand eines Objekts im Standbild; `null`, solange er sich ändert.
   int? _standVon(StaticDrawable d) {
+    if (_ruettelnBei(d.x, d.y) != 0) return null;
     var stand = 0;
     if (d.lowPicture != null) {
       if (d.cut > 0 && d.cut < 1) return null;
@@ -3117,11 +3285,18 @@ class MordakteGame extends Game with KeyboardEvents {
     final tuer = d.door;
     if (tuer != null) {
       if (tuer.locked) {
-        if (_openDoors.contains(Pt(d.x, d.y))) stand |= 2;
+        if (_openDoors.contains(Pt(d.x, d.y)) || _tuerenAuf.contains(Pt(d.x, d.y))) stand |= 2;
       } else {
         final t = _tueren[Pt(d.x, d.y)];
         if (t != null && t.tempo != 0) return null;
         stand |= ((t?.winkel ?? 0.32) * 100).round() << 2;
+        if (_tuerenZu.contains(Pt(d.x, d.y))) stand |= 1 << 14;
+      }
+    }
+    if (d.prop != null) {
+      if (_dingGaenge[Pt(d.x, d.y)] case final g?) {
+        if (g.grad > 0 && g.grad < 1) return null;
+        stand |= (g.grad == 1 ? 1 << 12 : 0) | (g.aus ? 1 << 13 : 0);
       }
     }
     return stand;
@@ -3379,17 +3554,18 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Schatten eingeblendet ist: An der Tür wechselt er weich.
   final Map<String, ({String? raum, double grad})> _schattenRaum = {};
 
-  /// Lampen je Raum (feste Requisiten), einmal je Szene gesammelt.
+  /// Lampen je Raum (feste Requisiten), einmal je Szene gesammelt und neu,
+  /// sobald eine an- oder ausgeht.
   Map<String?, List<Lampe>>? _lampenJeRaum;
   StaticScene? _lampenSzene;
 
   List<Lampe> _lampenIn(StaticScene scene, String? raum) {
-    if (!identical(_lampenSzene, scene)) {
+    if (_lampenJeRaum == null || !identical(_lampenSzene, scene)) {
       _lampenSzene = scene;
       final je = _lampenJeRaum = {};
       for (final p in scene.lightProps) {
         final l = scene.propPainter.light(p);
-        if (l != null) (je[scene.map.roomAt(p.x, p.y)?.id] ??= []).add(Lampe(p.x + 0.5, p.y + 0.5, l.radius));
+        if (l != null && _dingGaenge[Pt(p.x, p.y)]?.aus != true) (je[scene.map.roomAt(p.x, p.y)?.id] ??= []).add(Lampe(p.x + 0.5, p.y + 0.5, l.radius));
       }
     }
     final fest = _lampenJeRaum![raum] ?? const <Lampe>[];
@@ -3439,7 +3615,17 @@ class MordakteGame extends Game with KeyboardEvents {
   static final Paint _bogenPaint = Paint()..filterQuality = FilterQuality.medium;
 
   /// Bild eines statischen Objekts: vom Bildbogen, sonst als Picture.
-  void _statischesBild(Canvas c, StaticDrawable d, {bool tief = false}) {
+  void _statischesBild(Canvas c, StaticDrawable d, {bool tief = false, bool offen = false, bool aus = false}) {
+    if (aus) {
+      c.saveLayer(d.bounds, Paint()..colorFilter = _ohneLicht);
+      _statischesBild(c, d, tief: tief, offen: offen);
+      c.restore();
+      return;
+    }
+    if (offen && d.offenPicture != null) {
+      c.drawPicture(d.offenPicture!);
+      return;
+    }
     final b = tief ? d.lowBild : d.bild;
     if (b != null) {
       c.drawImageRect(b.bogen, b.quelle, d.bounds, _bogenPaint);
@@ -3449,13 +3635,28 @@ class MordakteGame extends Game with KeyboardEvents {
     if (p != null) c.drawPicture(p);
   }
 
+  /// Eine ausgeschaltete Lampe: dunkler und fast ohne Farbe.
+  static const _ohneLicht = ColorFilter.matrix([
+    0.42, 0.14, 0.05, 0, 0, //
+    0.10, 0.44, 0.05, 0, 0,
+    0.10, 0.14, 0.40, 0, 4,
+    0, 0, 0, 1, 0,
+  ]);
+
   /// [ruhig]: fürs Standbild, ohne Verblassen und ohne alles, was sich regt.
   void _drawStatic(Canvas c, StaticDrawable d, StaticScene scene, {bool ruhig = false}) {
     if (d.picture == null) return;
     final faded = !ruhig && d.alpha < 0.99;
     if (faded) {
-      c.saveLayer(d.bounds, Paint()..color = Color.fromRGBO(0, 0, 0, d.alpha));
+      c.saveLayer(d.feld, Paint()..color = Color.fromRGBO(0, 0, 0, d.alpha));
     }
+    // Verschlossen: Das Ding wackelt, wenn jemand daran rüttelt.
+    final ruck = _schwingt(d) ? 0.0 : _ruettelnBei(d.x, d.y);
+    if (ruck != 0) {
+      c.save();
+      c.translate(ruck * 0.9, 0);
+    }
+    final gang = d.prop == null ? null : _dingGaenge[Pt(d.x, d.y)];
     final low = d.lowPicture;
     if (low != null && d.cut > 0.01) {
       _statischesBild(c, d, tief: true);
@@ -3465,18 +3666,22 @@ class MordakteGame extends Game with KeyboardEvents {
         c.restore();
       }
     } else {
-      _statischesBild(c, d);
+      _statischesBild(c, d, offen: gang != null && gang.grad > 0, aus: gang?.aus ?? false);
     }
     final p = d.prop;
-    if (p != null && PropPainter.regung(p) != null && !(ruhig && PropPainter.bewegtesFeld(p) != null)) {
+    if (gang != null && gang.grad > 0) {
+      (_oeffnung ??= DingOeffnung(_pal, kulisse: scene.scenario.theme.backdrop)).male(c, p!, _sanft(gang.grad), east: d.east);
+    }
+    if (p != null && gang?.aus != true && PropPainter.regung(p) != null && !(ruhig && PropPainter.bewegtesFeld(p) != null)) {
       scene.propPainter.paintDynamic(c, p, _time, east: d.east, night: _phase == Phase.night ? 1 : 0);
     }
     final tuer = d.door;
-    if (tuer != null && !tuer.locked) {
+    if (tuer != null && _schwingt(d)) {
       final hoch = tuer.tall ? kDoorTop : 0.6;
       final hoehe = hoch + (0.55 - hoch) * d.cut.clamp(0.0, 1.0);
-      scene.wallPainter.paintDoorLeaf(c, tuer, _tueren[Pt(d.x, d.y)]?.winkel ?? 0.32, hoehe);
+      scene.wallPainter.paintDoorLeaf(c, tuer, (_tueren[Pt(d.x, d.y)]?.winkel ?? 0.32) + _ruettelnBei(d.x, d.y).abs() * 0.05, hoehe, schloss: _tuerenZu.contains(Pt(d.x, d.y)));
     }
+    if (ruck != 0) c.restore();
     if (faded) c.restore();
   }
 
@@ -3611,7 +3816,7 @@ class MordakteGame extends Game with KeyboardEvents {
       final o = Iso.toScreen(p.x + 0.5, p.y + 0.5);
       if (!cull.inflate(200).contains(o)) continue;
       final l = scene.propPainter.light(p);
-      if (l == null) continue;
+      if (l == null || _dingGaenge[Pt(p.x, p.y)]?.aus == true) continue;
       final seed = p.x * 3 + p.y * 7;
       final fl = 1 - l.flicker * 0.25 * (0.5 + 0.5 * math.sin(t * 9 + seed) * math.sin(t * 5.3 + seed * 2));
       out.add(GlowLight(p.x + 0.5, p.y + 0.5, l.z, l.radius * fl, l.color, fl, grundRadius: l.radius));

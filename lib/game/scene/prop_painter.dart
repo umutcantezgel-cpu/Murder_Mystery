@@ -141,12 +141,13 @@ class PropPainter {
   };
 
   /// [rueck]: Sitzmöbel von hinten, die Lehne zum Betrachter (Blick nach
-  /// Norden, mit [east] nach Westen).
-  void paint(Canvas c, PropDef p, {bool east = false, bool rueck = false, Anschluss reihe = Anschluss.allein}) {
+  /// Norden, mit [east] nach Westen). [offen]: Unterlage für ein geöffnetes
+  /// Möbel (`DingOeffnung`), ohne das, was auf dem Deckel steht.
+  void paint(Canvas c, PropDef p, {bool east = false, bool rueck = false, Anschluss reihe = Anschluss.allein, bool offen = false}) {
     final pen = IsoPen(c, p.x.toDouble(), p.y.toDouble(), east: east)..maserung = _holz.contains(p.type);
     final custom = parseHex(p.color);
     final rng = Rng((p.x * 7919 + p.y * 104729 + p.type.hashCode) & 0x7fffffff);
-    if (p.gestalt != null && _gestalt(pen, p, custom, rng, rueck: rueck)) return;
+    if (p.gestalt != null && _gestalt(pen, p, custom, rng, rueck: rueck, offen: offen)) return;
     if (p.type.startsWith('party_') && _party.paint(pen, p, reihe: reihe)) return;
     switch (p.type) {
       case 'table':
@@ -172,7 +173,7 @@ class PropPainter {
       case 'wardrobe':
         _wardrobe(pen, custom);
       case 'piano':
-        _piano(pen, custom);
+        _piano(pen, custom, kerzen: !offen);
       case 'fireplace':
         _fireplace(pen, custom);
       case 'plant':
@@ -233,7 +234,7 @@ class PropPainter {
   }
 
   /// Zeichnet [p] so, wie es heißt; `false`, wenn die Art genügt.
-  bool _gestalt(IsoPen pen, PropDef p, Color? custom, Rng rng, {bool rueck = false}) {
+  bool _gestalt(IsoPen pen, PropDef p, Color? custom, Rng rng, {bool rueck = false, bool offen = false}) {
     final g = p.gestalt!;
     if (g.startsWith('party_')) return _party.paint(pen, PropDef(type: g, x: p.x, y: p.y));
     switch (g) {
@@ -248,7 +249,7 @@ class PropPainter {
         _dinge.rekorder(pen);
       default:
         pen.maserung = !_blech.contains(g);
-        return _dinge.paint(pen, p, custom, rueck: rueck);
+        return _dinge.paint(pen, p, custom, rueck: rueck, offen: offen);
     }
     return true;
   }
@@ -712,7 +713,7 @@ class PropPainter {
     pen.box(-0.01, 0.02, 1.01, 0.7, 1.66, 1.73, shade(wood, 0.12), edge: withAlpha(pal.trim, 0.35));
   }
 
-  void _piano(IsoPen pen, Color? custom) {
+  void _piano(IsoPen pen, Color? custom, {bool kerzen = true}) {
     final black = custom ?? const Color(0xFF17151A);
     pen.part(0.1, 0.6, () => pen.box(0.08, 0.52, 0.14, 0.7, 0, 0.42, black));
     pen.part(0.9, 0.6, () => pen.box(0.86, 0.52, 0.92, 0.7, 0, 0.42, black));
@@ -740,7 +741,7 @@ class PropPainter {
       final u = 0.1 + i * 0.051;
       pen.topRect(u, 0.54, u + 0.026, 0.63, 0.492, k);
     }
-    for (final u in [0.14, 0.86]) {
+    for (final u in kerzen ? const [0.14, 0.86] : const <double>[]) {
       pen.cylinder(u, 0.3, 0.03, 0.82, 0.86, _brass);
       pen.cylinder(u, 0.3, 0.018, 0.86, 0.98, const Color(0xFFEDE3C8));
     }
