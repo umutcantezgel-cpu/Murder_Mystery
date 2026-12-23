@@ -29,7 +29,7 @@ export const texte = {
     aktenTitel: 'Acht Akten, jede lösbar',
     aktenText: 'Sieben der acht Akten haben vier mögliche Täter. Ein neuer Abend bringt meistens jemand anderen, und die Spuren bleiben fair.',
     haelfteTitel: 'Die andere Hälfte',
-    haelfteText: 'Hinter den acht Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Über 30 Stunden, und es kommen laufend neue Kapitel dazu.',
+    haelfteText: 'Hinter den acht Akten steckt eine lange Geschichte, die du Kapitel für Kapitel aufdeckst. Über 40 Stunden, und es kommen laufend neue Kapitel dazu.',
     haelfte: [
       ['Verhören', 'Hör dir jeden Satz an und sieh der Person ins Gesicht. Einer ist gelogen. Leg das Beweisstück auf den Tisch, das ihn widerlegt.'],
       ['Selbst Hand anlegen', 'Dreh Zahlenschlösser, entziffere Geheimschriften, spann Fäden zwischen den Funden.'],
@@ -80,7 +80,7 @@ export const texte = {
     aktenTitel: 'Eight cases, all of them solvable',
     aktenText: 'Seven of the eight cases have four possible culprits. A new evening usually brings a different one, and the clues stay fair.',
     haelfteTitel: 'The Other Half',
-    haelfteText: 'Behind the eight cases lies one long story that you uncover chapter by chapter. Over 30 hours, with new chapters still arriving.',
+    haelfteText: 'Behind the eight cases lies one long story that you uncover chapter by chapter. Over 40 hours, with new chapters still arriving.',
     haelfte: [
       ['Question suspects', 'Listen to every line and watch the face. One of them is a lie. Put down the piece of evidence that breaks it.'],
       ['Get your hands on it', 'Turn combination locks, read secret writing, run threads between the finds.'],

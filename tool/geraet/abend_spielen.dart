@@ -20,7 +20,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/main.dart' as app;
+import 'package:mordakte/party/bildschirme/befragung.dart';
 import 'package:mordakte/party/datei_knopf.dart';
+import 'package:mordakte/party/personenkachel.dart';
 import 'package:mordakte/stil/stil.dart';
 
 const _akte = 'content/party/schlosskeller';
@@ -214,12 +216,16 @@ class _Spieler {
       ('vorstellung', () => _knopf(_l.einstimmung_ueberspringen_vorstellung), null),
       ('diashow', () => _knopf(_l.party_intro_naechstes), null),
       ('einleitung', () => _knopf(_text('ui.intro.weiter')), null),
+      ('erzaehler', () => _knopf(_l.einstimmung_weiter), null),
       ('zur-ermittlung', () => _knopf(_text('ui.runde.weiter')), null),
+      // Erste Hinweise liegen über allem anderen.
+      ('hinweis', () => find.text(_l.tipp_verstanden), null),
       // Einmal in die Pause und zurück, wie jemand, der kurz zur Tür muss. Sie steht über allem, darum zuerst suchen.
       ('pause', () => _knopf(_l.abend_abbrechen_nein), null),
       ('pause-oeffnen', () => pausiert || _knopf(_l.party_zug_werfen).evaluate().isEmpty ? _nichts : _pauseKnopf(), () async => pausiert = true),
       ('befragung', () => _kennung('befragung-frage-', '-0'), null),
-      ('befragung-wahl', () => _kennung('befragung-waehlen-'), null),
+      ('befragung-antwort', () => find.byType(VerhoerSzene).evaluate().isEmpty ? _nichts : _knopf(_text('ui.allgemein.zurueck')), null),
+      ('befragung-wahl', () => find.byWidgetPredicate((w) => w is PersonenKachel && !w.erledigt), null),
       ('folgen', () => _knopf(_l.einfluss_folgen_weiter), null),
       ('wuerfel', () => _knopf(_l.party_zug_werfen), null),
       ('wurf', () => _knopf(_l.party_zug_auftakt_weiter), null),
