@@ -125,7 +125,7 @@ class Drehbuch:
         if b is teil or b.typ not in ('raetsel', 'bericht') or zeichen not in ('?', '!'):
             return teil
         if zeichen == '!' and not teil.worte_text('!') and (
-                teil.typ in ('schnipsel', 'person', 'antwort') or teil.typ == 'moment' and wer
+                teil.typ in ('schnipsel', 'person', 'antwort', 'schweigen') or teil.typ == 'moment' and wer
                 or teil.typ == 'ding' and any(w == 'handgriff' and 'geraeusche' in t for _, w, t in b.texte)):
             return teil
         return teil if teil.typ == 'moment' and wer else b
@@ -170,6 +170,25 @@ def wert(v):
 HOEREN = {'satz': 'saetze', 'schnipsel': 'schnipsel', 'person': 'personen', 'anruf': 'anruf', 'versteck': 'versteck', 'sender': 'sender', 'rede': 'gespraech'}
 
 
+def gespraechsschritt(d, t):
+    """Ein Schritt von `befragen`: `+ton`, `+gesicht` oder `+schweigen`, siehe docs/HANDGRIFFE.md."""
+    s = {'art': t.typ} | {k: wert(v) for k, v in t.werte.items()}
+    if text := t.worte_text(''):
+        s['text'] = text[0]
+    if t.typ == 'ton':
+        s['antworten'] = [{k: wert(v) for k, v in a.werte.items()} | {'text': titel(a), 'antwort': a.worte_text('')[0]} for a in t.kinder]
+        if not any(a['gut'] == 2 for a in s['antworten']):
+            raise Fehler(f'Zeile {t.nr}: eine `++antwort` braucht gut=2')
+    elif t.typ == 'gesicht':
+        s['saetze'] = [{k: wert(v) for k, v in a.werte.items()} | {'text': a.worte_text('')[0]} for a in t.kinder]
+        s['antwort'] = (t.worte_text('!') or t.kinder[-1].worte_text('!'))[0]
+        if sum('verrat' in a for a in s['saetze']) != 1:
+            raise Fehler(f'Zeile {t.nr}: genau ein `++satz` braucht verrat=')
+    else:
+        s |= {'zeilen': t.worte_text('-'), 'antwort': t.worte_text('!')[0], 'satz': t.worte_text('>')[0]}
+    return s
+
+
 def handgriff(d, b, felder, kapitel):
     """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
     listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze', 'inhalt': 'inhalt'}
@@ -181,6 +200,9 @@ def handgriff(d, b, felder, kapitel):
         zeilen = t.worte_text('')
         if t.typ in ('aussagen', 'notizen'):
             szene[t.typ] = t.worte_text('-')
+            continue
+        if t.typ in ('ton', 'gesicht', 'schweigen'):
+            szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
             continue
         if t.typ == 'moment':
             # `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, Text, `! butler: Einwand`
@@ -258,6 +280,9 @@ def handgriff(d, b, felder, kapitel):
         szene.setdefault('id', b.id)
     if szene['handgriff'] in ('tonband', 'stimmprobe', 'funk', 'wand'):
         szene['kapitel'] = kapitel
+    if szene['handgriff'] == 'befragen':
+        # Womit die Person zu erzählen anfängt.
+        szene['satz'] = szene.pop('ende')
     if 'antworten' in szene and sum(x.get('richtig', False) for x in szene['antworten']) != 1:
         raise Fehler(f'Zeile {b.nr}: genau eine `+antwort` braucht richtig=ja')
     if 'momente' in szene:

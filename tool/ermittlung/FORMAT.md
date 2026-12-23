@@ -272,6 +272,7 @@ Was man daran versteht.
 - Der Text des Blocks ist der Auftrag (auf dem Handy zwei Zeilen, also kurz). `$ feld: json` setzt jedes andere Feld der Szene.
 - Mehrzeilige Felder sind Teile: `+text`, `+kopf`, `+gruss`, `+ende`, `+frage`.
 - Listen: `+fund id was=… x=… y=… sicht=… noetig=nein gibt=f_x`, `+ding was=… lose=ja ueber=id`, `+zier …`, `+stelle id` (die Zeile mit `- ` muss wörtlich im deutschen und im englischen Text stehen), `+abdruck id x=… y=… person=butler`, `+karte butler`, `+platz id ort=…`. `# ` ist der Name, eine Zeile ohne Zeichen der Text.
+- Bilder, die anders aussehen, als sie heißen: `blatt` ist ein Laubblatt (Papier: `brief`, `zettel`, `papiere`), `karte` ist eine Spielkarte, `wasser` als Grund ein gekacheltes Becken, `foto` zeigt immer drei Leute. Als Grund gilt `dielen`, nicht `holz`. Alle Bilder auf einem Bogen: `flutter test tool/bild/fundstuecke_bogen_test.dart`.
 - `gibt=` an einem Fund, einer Stelle oder einem Abdruck gilt nur, wenn man genau das gefunden hat; `gibt=` am Rätsel gilt immer.
 - Tathergang: `$ figuren: ["butler","zofe"]`, `+aussagen` mit einer `- `-Zeile je Satz und je Uhrzeit ein `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, darin der Satz zum Augenblick und Einwände mit `! butler: …`. `-` heißt „nicht hier“, wer fehlt, darf überall stehen.
 

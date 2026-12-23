@@ -136,9 +136,13 @@ void main() {
     return laufe(w.t, [(0, [rauf, rechts]), (1.6, [])]);
   });
   szene('verhoer', 4.2, (w) async {
-    await w.verhoer('ravensmoor_01');
+    await w.verhoer('ravensmoor_01', hand: verhoerHand);
     await w.t.runAsync(() => _stimmeDazu(sprache, 'ravensmoor_01'));
-    return dann([(0.5, () => w.t.tap(w.gelogen, warnIfMissed: false))]);
+    final tippe = dann([(0.5, () => w.t.tap(w.gelogen, warnIfMissed: false)), (3.95, w.lasseBeweisLos)]);
+    return (s) async {
+      if (s >= 2.3 && s < 3.95) await w.zieheBeweis('f_stiefel', Curves.easeInOutCubic.transform(((s - 2.3) / 1.35).clamp(0.0, 1.0)));
+      await tippe(s);
+    };
   });
   szene('widerlegt', 2.8, (w) async {
     final los = await w.widerlegt('schlosskeller_03');

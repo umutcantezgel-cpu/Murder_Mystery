@@ -1,12 +1,17 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/ermittlung/gemeinsam/abgleich.dart';
+import 'package:mordakte/ermittlung/gemeinsam/runde.dart';
 import 'package:mordakte/ermittlung/gemeinsam/szenen.dart';
 import 'package:mordakte/ermittlung/kapitel.dart';
 import 'package:mordakte/ermittlung/laden.dart';
 import 'package:mordakte/ermittlung/stand.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+import 'package:mordakte_netz/io.dart';
+import 'package:mordakte_netz/mordakte_netz.dart';
 
 /// Alles, was an diesem Stand gerade etwas Neues bringt.
 List<void Function()> zuege(ErmittlungsStand s, Set<String> gezeigt) {
@@ -147,5 +152,36 @@ void main() {
         wieder.dispose();
       }
     }
+  });
+
+  test('Im Verhör sehen die anderen, welche Karte man über welchen Satz hält', () async {
+    HttpOverrides.global = null;
+    final relais = await PhoenixAttrappe.starten();
+    final relay = RelayParameter(url: relais.url, schluessel: relais.schluessel);
+    Future<void> bis(bool Function() da) async {
+      for (var i = 0; i < 100 && !da(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(da(), isTrue);
+    }
+
+    final ben = Ermittlungsrunde(await Gruppe.oeffnen(relay: relay, geheim: neuesGruppenGeheimnis(), profil: Ermittlungsrunde.profil('Ben', const LookDef())), name: 'Ben', look: const LookDef());
+    final mira = Ermittlungsrunde(await Gruppe.beitreten(ben.gruppe.code, relay: relay, geheim: neuesGruppenGeheimnis(), profil: Ermittlungsrunde.profil('Mira', const LookDef())), name: 'Mira', look: const LookDef());
+    await bis(() => ben.gruppe.klopfendeJetzt.isNotEmpty);
+    ben.gruppe.aufnehmen(ben.gruppe.klopfendeJetzt.first.id);
+    await bis(() => ben.anwesend.isNotEmpty && mira.anwesend.isNotEmpty);
+    Mitspieler m() => ben.anwesend.single;
+    mira
+      ..tut('verhoer:v')
+      ..halte('f_stiefel');
+    await bis(() => m().karte == (fakt: 'f_stiefel', satz: null));
+    mira.halte('f_stiefel', 2);
+    await bis(() => m().karte == (fakt: 'f_stiefel', satz: 2));
+    // Wer das Verhör verlässt, hält nichts mehr hoch.
+    mira.tut(null);
+    await bis(() => m().tut == null && m().karte == null);
+    await mira.verlassen();
+    await ben.verlassen();
+    await relais.schliessen();
   });
 }

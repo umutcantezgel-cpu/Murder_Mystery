@@ -2121,7 +2121,7 @@
   "ermittlung_bericht_falsch": "{n, plural, one{One gap isn't right yet.} other{{n} gaps aren't right yet.}}",
   "ermittlung_so_entschieden": "What you decided",
   "ermittlung_geschafft": "“{titel}” is complete",
-  "ermittlung_sterne": "{n} of three stars",
+  "ermittlung_sterne": "{n} of 3 stars",
   "ermittlung_dauer": "Time played: {minuten} minutes",
   "ermittlung_zur_uebersicht": "To the case",
   "ermittlung_naechstes": "Next chapter",
@@ -2443,7 +2443,7 @@
   "beschattung_lage_vorn": "He is following you",
   "beschattung_lage_umgedreht": "Do not look back!",
   "beschattung_lage_verliert": "He is losing you",
-  "handgriff_schritte_hilfe": "He starts here: {raum}. Listen, then tap the rooms he walks through.",
+  "handgriff_schritte_hilfe": "The footsteps start here: {raum}. Listen, then tap the rooms they pass through.",
   "@handgriff_schritte_hilfe": {
     "description": "Schritte in der Nacht: Hilfe am Anfang",
     "placeholders": {

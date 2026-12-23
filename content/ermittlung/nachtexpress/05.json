@@ -1276,10 +1276,10 @@
       "text": "Blank wie am ersten Tag. Sie hat seit Wien kein Papier berührt."
      },
      {
-      "was": "blatt",
-      "x": 52,
-      "y": 74,
-      "gross": 1.3,
+      "was": "papiere",
+      "x": 50,
+      "y": 68,
+      "gross": 0.9,
       "dreh": 4,
       "sicht": "lupe",
       "id": "papier",

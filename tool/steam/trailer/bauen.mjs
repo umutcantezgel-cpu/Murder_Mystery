@@ -66,7 +66,11 @@ const spuren = [
   ...[1, 2, 3, 4, 5, 1, 2].map((i, n) => [`schritt_kies${i}`, 0.2 + n * 0.36, 0.3]),
   ...[1, 2, 3].map((i, n) => [`schritt_stein${i}`, beginn.herrenhaus + 0.2 + n * 0.36, 0.35]),
   ...[1, 2, 3, 4, 5, 1, 2, 3].map((i, n) => [`schritt_holz${i}`, beginn.sendeschluss + 0.2 + n * 0.36, 0.35]),
-  ['knopf1', beginn.verhoer + 1, 0.6],
+  // Satz anhören, Karte ziehen, auf den Satz schlagen, widerlegt.
+  ['knopf1', beginn.verhoer + 0.7, 0.6],
+  ['karte2', beginn.verhoer + 1.95, 0.6],
+  ['karte1', beginn.verhoer + 3.3, 0.8],
+  ['stempel2', beginn.verhoer + 4.3, 0.9],
   ...[0, 1, 2, 3].map((n) => [`pinsel${n + 1}`, beginn.spuren + 0.5 + n * 1.1, 0.5]),
   ['stempel1', beginn.fallwand + 1.4, 0.7],
   ['dia1', beginn.nachtexpress - 0.1, 0.7],
