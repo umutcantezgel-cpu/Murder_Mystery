@@ -231,3 +231,15 @@ Future<void> abendTeilen(BuildContext context, PartySitzung s, {Rect? ursprung})
     _teiltGerade = false;
   }
 }
+
+/// Teilt [text] über das Teilen des Systems. `false`, wenn das Gerät oder der Browser keines hat;
+/// ein Abbruch ist kein Fehler.
+Future<bool> nachrichtTeilen(String text, {required String betreff, Rect? ursprung}) async {
+  try {
+    final r = await teilenUeber(ShareParams(text: text, subject: betreff, sharePositionOrigin: ursprung));
+    return r.status != ShareResultStatus.unavailable;
+  } catch (e) {
+    debugPrint('TEILEN nachricht fehler $e');
+    return false;
+  }
+}

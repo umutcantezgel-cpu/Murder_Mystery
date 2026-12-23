@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Postkarte",
+  "text": "Viele Grüße von der Golfküste! Der Pool leuchtet blau, das Schild leuchtet rosa, und der Kuchen im Diner ist besser als sein Ruf. Im Radio reden sie von einem Sturm. Hier glaubt noch keiner so recht daran.",
+  "satz": "Es ist noch ein Zimmer frei."
+ }
 }

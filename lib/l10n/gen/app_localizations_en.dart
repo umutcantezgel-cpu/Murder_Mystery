@@ -5678,4 +5678,62 @@ class LEn extends L {
 
   @override
   String get gastgeber_drucken => 'Everything as a sheet to print';
+
+  @override
+  String get gastkarte_titel => 'Invitation card';
+
+  @override
+  String get gastkarte_hinweis =>
+      'Fill in when and where you\'re meeting. The card updates as you type and gives nothing away about the case.';
+
+  @override
+  String get gastkarte_wann => 'When';
+
+  @override
+  String get gastkarte_wann_beispiel => 'Saturday, 7 pm';
+
+  @override
+  String get gastkarte_wo => 'Where';
+
+  @override
+  String get gastkarte_wo_beispiel => 'My living room';
+
+  @override
+  String get gastkarte_kleidung => 'Dress code';
+
+  @override
+  String get gastkarte_kleidung_beispiel => 'Come as you are';
+
+  @override
+  String get gastkarte_dazu => 'Anything else';
+
+  @override
+  String get gastkarte_dazu_beispiel => 'Come hungry!';
+
+  @override
+  String get gastkarte_worum =>
+      'A murder mystery evening with Mordakte: we solve a case together. Everyone plays a role, no experience needed.';
+
+  @override
+  String get gastkarte_bild => 'Card as a picture';
+
+  @override
+  String get gastkarte_nachricht => 'Share as a message';
+
+  @override
+  String get gastkarte_kopieren => 'Copy as text';
+
+  @override
+  String get gastkarte_kopiert => 'The invitation is on your clipboard.';
+
+  @override
+  String get gastkarte_vorschau => 'Preview of the invitation card';
+
+  @override
+  String get gastkarte_schreiben => 'Write an invitation';
+
+  @override
+  String gastkarte_betreff(String titel) {
+    return 'Invitation: $titel';
+  }
 }

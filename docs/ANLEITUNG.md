@@ -91,6 +91,11 @@ Kleidung, Licht und Klang, eine schnelle Fassung für alle mit wenig Zeit und ei
 erledigt ist, hakst du ab; die App merkt es sich je Akte auf diesem Gerät. Unten gibt es alles als PDF. Der Zettel
 verrät nichts über den Fall.
 
+Mit **Einladung schreiben** machst du eine Einladungskarte im Stil der Akte, vom Telegramm bis zur Fahrkarte. Trag
+Zeit, Ort und Kleidung ein, dann verschickst du sie mit **Karte als Bild** oder **Als Nachricht teilen**. Am Rechner
+heißt der zweite Knopf **Als Text kopieren**. Lässt du Zeit und Ort leer, bleiben auf der Karte Linien zum Ausfüllen
+von Hand.
+
 **Prüfen (optional):** Lade `SHA256SUMS.txt` in denselben Ordner und führe `sha256sum -c SHA256SUMS.txt` aus.
 
 ---

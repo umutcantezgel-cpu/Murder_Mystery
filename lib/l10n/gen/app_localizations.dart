@@ -9756,6 +9756,114 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Alles als Blatt zum Ausdrucken'**
   String get gastgeber_drucken;
+
+  /// Seite einer Akte: Überschrift und Dateiname der Einladungskarte
+  ///
+  /// In de, this message translates to:
+  /// **'Einladungskarte'**
+  String get gastkarte_titel;
+
+  /// Einladungskarte: Erklärung über den Feldern
+  ///
+  /// In de, this message translates to:
+  /// **'Trag ein, wann und wo ihr euch trefft. Die Karte füllt sich gleich mit und verrät nichts über den Fall.'**
+  String get gastkarte_hinweis;
+
+  /// Einladungskarte: Feld und Zeile für Tag und Uhrzeit
+  ///
+  /// In de, this message translates to:
+  /// **'Wann'**
+  String get gastkarte_wann;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Wann“
+  ///
+  /// In de, this message translates to:
+  /// **'Samstag, 19 Uhr'**
+  String get gastkarte_wann_beispiel;
+
+  /// Einladungskarte: Feld und Zeile für den Ort
+  ///
+  /// In de, this message translates to:
+  /// **'Wo'**
+  String get gastkarte_wo;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Wo“
+  ///
+  /// In de, this message translates to:
+  /// **'Bei mir im Wohnzimmer'**
+  String get gastkarte_wo_beispiel;
+
+  /// Einladungskarte: Feld und Zeile für die Kleidung
+  ///
+  /// In de, this message translates to:
+  /// **'Kleidung'**
+  String get gastkarte_kleidung;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Kleidung“
+  ///
+  /// In de, this message translates to:
+  /// **'Komm, wie du magst'**
+  String get gastkarte_kleidung_beispiel;
+
+  /// Einladungskarte: freies Feld für einen eigenen Satz
+  ///
+  /// In de, this message translates to:
+  /// **'Noch etwas'**
+  String get gastkarte_dazu;
+
+  /// Einladungskarte: Beispiel im leeren Feld „Noch etwas“
+  ///
+  /// In de, this message translates to:
+  /// **'Bring Hunger mit!'**
+  String get gastkarte_dazu_beispiel;
+
+  /// Einladungskarte: Fußzeile und Schluss der Nachricht, erklärt den Gästen den Abend
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Krimi-Abend mit Mordakte: Wir lösen zusammen einen Fall. Jeder spielt eine Rolle, Vorwissen brauchst du nicht.'**
+  String get gastkarte_worum;
+
+  /// Einladungskarte: Knopf, der die Karte als Bild erzeugt
+  ///
+  /// In de, this message translates to:
+  /// **'Karte als Bild'**
+  String get gastkarte_bild;
+
+  /// Einladungskarte: Knopf, der die Einladung als Text über das Teilen des Systems verschickt
+  ///
+  /// In de, this message translates to:
+  /// **'Als Nachricht teilen'**
+  String get gastkarte_nachricht;
+
+  /// Einladungskarte am Rechner: Knopf, der die Einladung in die Zwischenablage legt
+  ///
+  /// In de, this message translates to:
+  /// **'Als Text kopieren'**
+  String get gastkarte_kopieren;
+
+  /// Meldung nach „Als Text kopieren“
+  ///
+  /// In de, this message translates to:
+  /// **'Die Einladung liegt in der Zwischenablage.'**
+  String get gastkarte_kopiert;
+
+  /// Bildschirmleser: Name der Vorschau, danach folgt der Text der Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschau der Einladungskarte'**
+  String get gastkarte_vorschau;
+
+  /// Knopf auf der Akte-Seite und im Zeitplan, führt zur Einladungskarte
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung schreiben'**
+  String get gastkarte_schreiben;
+
+  /// Betreff der geteilten Einladung
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung: {titel}'**
+  String gastkarte_betreff(String titel);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

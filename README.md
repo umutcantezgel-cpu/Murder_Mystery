@@ -66,6 +66,9 @@ Der Zettel **Ideen für euren Abend** auf der Akte-Seite nennt passendes Essen, 
 schnelle Fassung und einen Zeitplan zum Abhaken, auch als PDF. Die Texte stehen je Akte in
 `content/party/zusatz/<akte>/gastgeber.json`.
 
+**Einladung schreiben** daneben öffnet eine Einladungskarte im Stil der Akte: Zeit, Ort und Kleidung eintragen und als
+Bild oder als Nachricht verschicken.
+
 ### 2. Starten
 
 Die App startet in der **Detektei**: **Neuer Abend**, **Beitreten**, die Kampagne aus acht Akten, die

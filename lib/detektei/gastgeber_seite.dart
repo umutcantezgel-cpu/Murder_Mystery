@@ -17,12 +17,19 @@ import 'akte_bausteine.dart';
 import 'akten.dart';
 import 'schreibtisch.dart' show GanzeWorte;
 
+/// Text der Einladungskarte: Art der Karte („Fahrkarte“), Einladung im Ton der Akte und ein
+/// Schlusssatz von Hand. Nennt niemanden aus dem Fall.
+typedef Einladungstext = ({String art, String text, String schluss});
+
 /// Ideen für die Person, die einlädt, aus `content/party/zusatz/<akte>/gastgeber.json`:
 /// Essen, Deko, Kleidung, Licht und Klang, passend zur Akte und ohne Spoiler.
 class Gastgeberzettel {
-  const Gastgeberzettel({required this.einleitung, required this.teile});
+  const Gastgeberzettel({required this.einleitung, required this.teile, this.einladung});
 
   final String einleitung;
+
+  /// Text der Einladungskarte; fehlt er, gibt es keine Karte.
+  final Einladungstext? einladung;
 
   /// Ideen je Abschnitt (`essen`, `deko`, `kleidung`, `klang`, `einfach`).
   final Map<String, List<({String name, String text})>> teile;
@@ -37,6 +44,10 @@ class Gastgeberzettel {
             t['id'] as String: [
               for (final p in (t['punkte'] as List).cast<Map<String, Object?>>()) (name: p['name'] as String, text: p['text'] as String),
             ],
+        },
+        einladung: switch (j['einladung']) {
+          final Map<String, Object?> e => (art: e['name'] as String, text: e['text'] as String, schluss: e['satz'] as String),
+          _ => null,
         },
       );
 
@@ -249,11 +260,35 @@ class _Plan extends StatelessWidget {
                   ),
                 ),
               ),
+            if (i == 0)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: MMass.s4),
+                  child: _EinladungKnopf(akte: akte),
+                ),
+              ),
           ],
         ],
       ),
     );
   }
+}
+
+/// Führt zur Einladungskarte der Akte.
+class _EinladungKnopf extends StatelessWidget {
+  const _EinladungKnopf({required this.akte});
+
+  final String akte;
+
+  @override
+  Widget build(BuildContext context) => MKnopf(
+        text: L.of(context).gastkarte_schreiben,
+        art: MKnopfArt.zweit,
+        icon: Icons.mail_outline_rounded,
+        ganzeWorte: true,
+        onPressed: () => context.push(Routes.einladungVon(akte)),
+      );
 }
 
 /// Mappe mit Falltitel, Seitentitel und dem Satz zur Stimmung des Abends.
@@ -328,15 +363,19 @@ class _GastgeberZettelState extends State<GastgeberZettel> {
                   MBlattKopf(zeile: l.gastgeber_titel),
                   Text(l.gastgeber_zettel, style: MPapierSchrift.text),
                   const SizedBox(height: MMass.s12),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: MKnopf(
-                      text: l.gastgeber_ansehen,
-                      art: MKnopfArt.zweit,
-                      icon: Icons.restaurant_rounded,
-                      ganzeWorte: true,
-                      onPressed: () => context.go(Routes.ideenVon(widget.akte)),
-                    ),
+                  Wrap(
+                    spacing: MMass.s8,
+                    runSpacing: MMass.s8,
+                    children: [
+                      MKnopf(
+                        text: l.gastgeber_ansehen,
+                        art: MKnopfArt.zweit,
+                        icon: Icons.restaurant_rounded,
+                        ganzeWorte: true,
+                        onPressed: () => context.go(Routes.ideenVon(widget.akte)),
+                      ),
+                      if (snap.data!.einladung != null) _EinladungKnopf(akte: widget.akte),
+                    ],
                   ),
                 ],
               ),

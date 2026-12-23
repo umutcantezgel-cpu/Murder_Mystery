@@ -69,5 +69,10 @@
     }
    ]
   }
- ]
+ ],
+ "einladung": {
+  "name": "Fahrkarte",
+  "text": "Von Wien nach Paris, eine Nacht, ein Platz im Schlafwagen. Der Speisewagen ist geöffnet, und um dein Gepäck kümmert sich jemand. In den Alpen ist Schnee gemeldet. Mit einer pünktlichen Ankunft rechnet hier niemand.",
+  "satz": "Einsteigen ist leicht. Aussteigen nicht."
+ }
 }
