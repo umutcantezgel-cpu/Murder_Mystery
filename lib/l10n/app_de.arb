@@ -7328,6 +7328,90 @@
   },
   "abzeichen_kreuzung": "Beide Wege",
   "abzeichen_kreuzung_text": "Geh an zehn Weggabelungen mehr als einen Weg.",
+  "phantom_titel": "Phantombild",
+  "@phantom_titel": {
+    "description": "Spiel: ein Gesicht aus vier Papierstreifen zusammensetzen"
+  },
+  "phantom_frage": "Wie sah {name} aus?",
+  "@phantom_frage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phantom_text": "Schieb die Streifen, bis das Gesicht stimmt.",
+  "phantom_pruefen": "So war das Gesicht",
+  "@phantom_pruefen": {
+    "description": "Knopf: das zusammengesetzte Gesicht prüfen"
+  },
+  "phantom_blick": "Spicken kostet einen Streifen",
+  "@phantom_blick": {
+    "description": "Knopf: zeigt das Gesicht einen Augenblick, kostet einen Punkt"
+  },
+  "phantom_geblickt": "Schon gespickt",
+  "phantom_treffer": "{n} von 4 Streifen richtig",
+  "@phantom_treffer": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_weiter": "Nächstes Gesicht",
+  "phantom_auswerten": "Zur Auswertung",
+  "phantom_ergebnis": "{n} von {von} Streifen",
+  "@phantom_ergebnis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_gut": "Kein Streifen lag daneben. Dieses Auge entgeht man nicht.",
+  "phantom_mittel": "Die meisten hättest du auf der Straße wiedererkannt.",
+  "phantom_schlecht": "Mit diesen Bildern sucht die halbe Stadt nach Leuten, die es nicht gibt.",
+  "phantom_beste": "Deine beste Runde: {n}.",
+  "@phantom_beste": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_dein": "Dein Bild",
+  "phantom_echt": "Das Gesicht",
+  "phantom_nochmal": "Noch fünf Gesichter",
+  "phantom_kartei": "Zurück zur Kartei",
+  "phantom_wenig": "Dafür musst du erst mehr Leute kennenlernen.",
+  "phantom_streifen": "Streifen {i} von 4, Bild {n} von {von}",
+  "@phantom_streifen": {
+    "description": "Für Bildschirmleser",
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "von": {
+        "type": "int"
+      }
+    }
+  },
+  "phantom_vor": "Nächstes Bild",
+  "@phantom_vor": {
+    "description": "Für Bildschirmleser: Streifen weiterschieben"
+  },
+  "phantom_rueck": "Voriges Bild",
+  "@phantom_rueck": {
+    "description": "Für Bildschirmleser: Streifen zurückschieben"
+  },
+  "abzeichen_phantom": "Gutes Auge",
+  "abzeichen_phantom_text": "Setze in einer Runde alle fünf Gesichter richtig zusammen.",
   "abzeichen_zahl": "{n} von {alle} verliehen",
   "@abzeichen_zahl": {
     "description": "Wie viele Abzeichen es schon sind",

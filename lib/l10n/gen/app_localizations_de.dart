@@ -7881,6 +7881,92 @@ class LDe extends L {
       'Geh an zehn Weggabelungen mehr als einen Weg.';
 
   @override
+  String get phantom_titel => 'Phantombild';
+
+  @override
+  String phantom_frage(String name) {
+    return 'Wie sah $name aus?';
+  }
+
+  @override
+  String get phantom_text => 'Schieb die Streifen, bis das Gesicht stimmt.';
+
+  @override
+  String get phantom_pruefen => 'So war das Gesicht';
+
+  @override
+  String get phantom_blick => 'Spicken kostet einen Streifen';
+
+  @override
+  String get phantom_geblickt => 'Schon gespickt';
+
+  @override
+  String phantom_treffer(int n) {
+    return '$n von 4 Streifen richtig';
+  }
+
+  @override
+  String get phantom_weiter => 'Nächstes Gesicht';
+
+  @override
+  String get phantom_auswerten => 'Zur Auswertung';
+
+  @override
+  String phantom_ergebnis(int n, int von) {
+    return '$n von $von Streifen';
+  }
+
+  @override
+  String get phantom_gut =>
+      'Kein Streifen lag daneben. Dieses Auge entgeht man nicht.';
+
+  @override
+  String get phantom_mittel =>
+      'Die meisten hättest du auf der Straße wiedererkannt.';
+
+  @override
+  String get phantom_schlecht =>
+      'Mit diesen Bildern sucht die halbe Stadt nach Leuten, die es nicht gibt.';
+
+  @override
+  String phantom_beste(int n) {
+    return 'Deine beste Runde: $n.';
+  }
+
+  @override
+  String get phantom_dein => 'Dein Bild';
+
+  @override
+  String get phantom_echt => 'Das Gesicht';
+
+  @override
+  String get phantom_nochmal => 'Noch fünf Gesichter';
+
+  @override
+  String get phantom_kartei => 'Zurück zur Kartei';
+
+  @override
+  String get phantom_wenig => 'Dafür musst du erst mehr Leute kennenlernen.';
+
+  @override
+  String phantom_streifen(int i, int n, int von) {
+    return 'Streifen $i von 4, Bild $n von $von';
+  }
+
+  @override
+  String get phantom_vor => 'Nächstes Bild';
+
+  @override
+  String get phantom_rueck => 'Voriges Bild';
+
+  @override
+  String get abzeichen_phantom => 'Gutes Auge';
+
+  @override
+  String get abzeichen_phantom_text =>
+      'Setze in einer Runde alle fünf Gesichter richtig zusammen.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n von $alle verliehen';
   }

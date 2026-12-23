@@ -13279,6 +13279,150 @@ abstract class L {
   /// **'Geh an zehn Weggabelungen mehr als einen Weg.'**
   String get abzeichen_kreuzung_text;
 
+  /// Spiel: ein Gesicht aus vier Papierstreifen zusammensetzen
+  ///
+  /// In de, this message translates to:
+  /// **'Phantombild'**
+  String get phantom_titel;
+
+  /// No description provided for @phantom_frage.
+  ///
+  /// In de, this message translates to:
+  /// **'Wie sah {name} aus?'**
+  String phantom_frage(String name);
+
+  /// No description provided for @phantom_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Schieb die Streifen, bis das Gesicht stimmt.'**
+  String get phantom_text;
+
+  /// Knopf: das zusammengesetzte Gesicht prüfen
+  ///
+  /// In de, this message translates to:
+  /// **'So war das Gesicht'**
+  String get phantom_pruefen;
+
+  /// Knopf: zeigt das Gesicht einen Augenblick, kostet einen Punkt
+  ///
+  /// In de, this message translates to:
+  /// **'Spicken kostet einen Streifen'**
+  String get phantom_blick;
+
+  /// No description provided for @phantom_geblickt.
+  ///
+  /// In de, this message translates to:
+  /// **'Schon gespickt'**
+  String get phantom_geblickt;
+
+  /// No description provided for @phantom_treffer.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von 4 Streifen richtig'**
+  String phantom_treffer(int n);
+
+  /// No description provided for @phantom_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Gesicht'**
+  String get phantom_weiter;
+
+  /// No description provided for @phantom_auswerten.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Auswertung'**
+  String get phantom_auswerten;
+
+  /// No description provided for @phantom_ergebnis.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {von} Streifen'**
+  String phantom_ergebnis(int n, int von);
+
+  /// No description provided for @phantom_gut.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Streifen lag daneben. Dieses Auge entgeht man nicht.'**
+  String get phantom_gut;
+
+  /// No description provided for @phantom_mittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die meisten hättest du auf der Straße wiedererkannt.'**
+  String get phantom_mittel;
+
+  /// No description provided for @phantom_schlecht.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit diesen Bildern sucht die halbe Stadt nach Leuten, die es nicht gibt.'**
+  String get phantom_schlecht;
+
+  /// No description provided for @phantom_beste.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine beste Runde: {n}.'**
+  String phantom_beste(int n);
+
+  /// No description provided for @phantom_dein.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Bild'**
+  String get phantom_dein;
+
+  /// No description provided for @phantom_echt.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Gesicht'**
+  String get phantom_echt;
+
+  /// No description provided for @phantom_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch fünf Gesichter'**
+  String get phantom_nochmal;
+
+  /// No description provided for @phantom_kartei.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück zur Kartei'**
+  String get phantom_kartei;
+
+  /// No description provided for @phantom_wenig.
+  ///
+  /// In de, this message translates to:
+  /// **'Dafür musst du erst mehr Leute kennenlernen.'**
+  String get phantom_wenig;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Streifen {i} von 4, Bild {n} von {von}'**
+  String phantom_streifen(int i, int n, int von);
+
+  /// Für Bildschirmleser: Streifen weiterschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Bild'**
+  String get phantom_vor;
+
+  /// Für Bildschirmleser: Streifen zurückschieben
+  ///
+  /// In de, this message translates to:
+  /// **'Voriges Bild'**
+  String get phantom_rueck;
+
+  /// No description provided for @abzeichen_phantom.
+  ///
+  /// In de, this message translates to:
+  /// **'Gutes Auge'**
+  String get abzeichen_phantom;
+
+  /// No description provided for @abzeichen_phantom_text.
+  ///
+  /// In de, this message translates to:
+  /// **'Setze in einer Runde alle fünf Gesichter richtig zusammen.'**
+  String get abzeichen_phantom_text;
+
   /// Wie viele Abzeichen es schon sind
   ///
   /// In de, this message translates to:

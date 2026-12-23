@@ -33,6 +33,7 @@ import 'package:mordakte/geschichte/asservate.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
 import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
+import 'package:mordakte/geschichte/phantombild.dart';
 import 'package:mordakte/geschichte/postkarte.dart';
 import 'package:mordakte/geschichte/wege.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
@@ -443,6 +444,38 @@ void main() {
         await t.pump(const Duration(milliseconds: 800));
       });
       await bild('wege_ziel', (_) => const WegeSeite(kapitel: 'blue_palm_02'), vorher: () => bis(zettel()));
+
+      await t.runAsync(() => Phantombild.mische(meta, 'ravensmoor'));
+      final pruefen = find.byKey(const ValueKey('phantom-pruefen')), weiter = find.byKey(const ValueKey('phantom-weiter'));
+      Future<void> warte(int ms) async {
+        for (var i = 0; i < ms; i += 50) {
+          await t.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      await bild('phantom', (_) => PhantombildSeite(meta: meta, reihe: 'ravensmoor', zufall: math.Random(4), onZu: () {}), vorher: () async {
+        await bis(pruefen);
+        await t.tap(find.byKey(const ValueKey('schieb-1-rechts')));
+        await warte(120);
+        await bildJetzt('phantom_schub');
+        await warte(600);
+      });
+      await bild('phantom_geprueft', (_) => PhantombildSeite(meta: meta, reihe: 'ravensmoor', zufall: math.Random(4), onZu: () {}), vorher: () async {
+        await bis(pruefen);
+        await t.tap(pruefen);
+        await warte(4200);
+      });
+      await bild('phantom_ende', (_) => PhantombildSeite(meta: meta, reihe: 'ravensmoor', zufall: math.Random(4), onZu: () {}), vorher: () async {
+        for (var i = 0; i < Phantombild.gesichter; i++) {
+          await bis(pruefen);
+          await t.tap(find.byKey(ValueKey('schieb-${i % 4}-links')));
+          await warte(400);
+          await t.tap(pruefen);
+          await warte(4200);
+          await t.tap(weiter);
+          await warte(600);
+        }
+      });
 
       final bestand = Asservate.bestand(v);
       meta.schliesseErmittlung('schlosskeller_01', sterne: 2, minuten: 50, mitgenommen: [for (final k in bestand.keys) if (meta.ermittlungFertig(k) != null || k == 'schlosskeller_01') for (final (i, x) in bestand[k]!.indexed) if (i % 5 != 3) x]);

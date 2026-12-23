@@ -7849,6 +7849,91 @@ class LEn extends L {
       'Take more than one path at ten forks in the road.';
 
   @override
+  String get phantom_titel => 'Identikit';
+
+  @override
+  String phantom_frage(String name) {
+    return 'What did $name look like?';
+  }
+
+  @override
+  String get phantom_text => 'Slide the strips until the face is right.';
+
+  @override
+  String get phantom_pruefen => 'That was the face';
+
+  @override
+  String get phantom_blick => 'Peeking costs one strip';
+
+  @override
+  String get phantom_geblickt => 'Already peeked';
+
+  @override
+  String phantom_treffer(int n) {
+    return '$n of 4 strips right';
+  }
+
+  @override
+  String get phantom_weiter => 'Next face';
+
+  @override
+  String get phantom_auswerten => 'See the results';
+
+  @override
+  String phantom_ergebnis(int n, int von) {
+    return '$n of $von strips';
+  }
+
+  @override
+  String get phantom_gut => 'Not one strip was off. Nobody gets past that eye.';
+
+  @override
+  String get phantom_mittel =>
+      'You would have recognised most of them in the street.';
+
+  @override
+  String get phantom_schlecht =>
+      'With these pictures, half the town would be looking for people who do not exist.';
+
+  @override
+  String phantom_beste(int n) {
+    return 'Your best round: $n.';
+  }
+
+  @override
+  String get phantom_dein => 'Your picture';
+
+  @override
+  String get phantom_echt => 'The face';
+
+  @override
+  String get phantom_nochmal => 'Five more faces';
+
+  @override
+  String get phantom_kartei => 'Back to the cards';
+
+  @override
+  String get phantom_wenig => 'You need to meet more people first.';
+
+  @override
+  String phantom_streifen(int i, int n, int von) {
+    return 'Strip $i of 4, picture $n of $von';
+  }
+
+  @override
+  String get phantom_vor => 'Next picture';
+
+  @override
+  String get phantom_rueck => 'Previous picture';
+
+  @override
+  String get abzeichen_phantom => 'Good eye';
+
+  @override
+  String get abzeichen_phantom_text =>
+      'Put all five faces together correctly in one round.';
+
+  @override
   String abzeichen_zahl(int n, int alle) {
     return '$n of $alle earned';
   }

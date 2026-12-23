@@ -38,7 +38,8 @@ enum Abzeichen {
   siegelkranz(Icons.workspace_premium_rounded),
   kammer(Icons.inventory_2_rounded),
   ablage(Icons.all_inbox_rounded),
-  kreuzung(Icons.alt_route_rounded);
+  kreuzung(Icons.alt_route_rounded),
+  phantom(Icons.face_retouching_natural_rounded);
 
   const Abzeichen(this.zeichen);
 
@@ -66,6 +67,7 @@ enum Abzeichen {
         kammer => l.abzeichen_kammer,
         ablage => l.abzeichen_ablage,
         kreuzung => l.abzeichen_kreuzung,
+        phantom => l.abzeichen_phantom,
       };
 
   String text(L l) => switch (this) {
@@ -87,6 +89,7 @@ enum Abzeichen {
         kammer => l.abzeichen_kammer_text,
         ablage => l.abzeichen_ablage_text,
         kreuzung => l.abzeichen_kreuzung_text,
+        phantom => l.abzeichen_phantom_text,
       };
 }
 

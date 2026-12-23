@@ -197,8 +197,8 @@ class PortraitPainter extends CustomPainter {
     );
   }
 
-  /// Die Figur ohne Hintergrund, in Hundertsteln der Bildbreite.
-  void _bueste(Canvas canvas, FigurAussehen a, _Masse m, Size size, [Set<_Teil> teile = const {..._Teil.values}]) {
+  /// Wohin die Mitte der Büste rückt und wie groß sie wird, in Hundertsteln der Bildbreite.
+  (double, double) _lage(FigurAussehen a, Size size) {
     // Statur im Bild: Kleine stehen tiefer, Große höher; Hüte brauchen Luft.
     final (faktor, tiefer) = switch (a.statur) { 'small' => (0.95, 4.0), 'child' => (0.94, 8.0), 'tall' => (1.05, -0.5), 'broad' => (1.06, 0.0), _ => (1.06, 0.0) };
     final (hf, ht) = switch (a.hut) { 'top' => (0.9, 6.5), 'fedora' || 'bowler' || 'strohhut' || 'tropenhut' => (0.95, 3.0), 'bun' => (0.98, 1.5), _ => (1.0, 0.0) };
@@ -206,8 +206,22 @@ class PortraitPainter extends CustomPainter {
     // Große Bilder rücken so nah, dass die Schultern den Rand erreichen.
     final gross = _fein ? ((size.width - 240) / 240).clamp(0.0, 1.0) : 0.0;
     final nah = size.width < 64 ? 1.16 : 1 + (a.hut == 'top' ? 0.0 : (hf < 1 ? 0.07 : 0.13)) * gross;
-    canvas.translate(50, 48 + tiefer + ht + (size.width < 64 ? 2.5 : (a.hut == 'top' ? 0 : 1.5) * gross));
-    canvas.scale(faktor * hf * nah);
+    return (48 + tiefer + ht + (size.width < 64 ? 2.5 : (a.hut == 'top' ? 0 : 1.5) * gross), faktor * hf * nah);
+  }
+
+  /// Wie hoch im Bild von [breite] Pixeln die Augen sitzen, als Anteil der Breite: Daran lassen sich
+  /// Köpfe ausrichten.
+  double augenhoehe(double breite) {
+    final (a, m) = _bereit(Size.square(breite));
+    final (y, mass) = _lage(a, Size.square(breite));
+    return (y + (m.augenY - 50) * mass) / 100;
+  }
+
+  /// Die Figur ohne Hintergrund, in Hundertsteln der Bildbreite.
+  void _bueste(Canvas canvas, FigurAussehen a, _Masse m, Size size, [Set<_Teil> teile = const {..._Teil.values}]) {
+    final (y, mass) = _lage(a, size);
+    canvas.translate(50, y);
+    canvas.scale(mass);
     canvas.translate(-50, -50);
     if (teile.contains(_Teil.hinten)) {
       _haarHinten(canvas, a, m);

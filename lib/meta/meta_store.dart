@@ -574,6 +574,12 @@ class MetaStore extends ChangeNotifier {
     if (serie > ablageSerie) _put('ablage', '$serie');
   }
 
+  /// Beste Runde Phantombilder: richtige Streifen von zwanzig.
+  int get phantomBeste => int.tryParse(_get('phantom') ?? '') ?? 0;
+  void merkePhantom(int streifen) {
+    if (streifen > phantomBeste) _put('phantom', '$streifen');
+  }
+
   void setzeGeschichte(String was) {
     if (!_geschichte.add(was)) return;
     _put('geschichte', jsonEncode(_geschichte.toList()));
