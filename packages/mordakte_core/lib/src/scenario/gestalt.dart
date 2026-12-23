@@ -180,6 +180,16 @@ const gestaltHoehen = <String, double>{
   'seilrad': 1.68,
   'gondel': 1.56,
   'mikrofonpult': 0.95,
+  // Theater
+  'theatersitze': 0.82,
+  'theatervorhang': 2.18,
+  'himmelwand': 2.04,
+  'souffleurkasten': 0.66,
+  'schneemaschine': 1.24,
+  'pausengong': 1.3,
+  'kassenhaus': 1.7,
+  'hollebett': 1.0,
+  'lesepult': 1.44,
   // Studio-Requisite
   'kieskiste': 0.24,
   'geraeuschtisch': 1.02,
@@ -192,6 +202,16 @@ const gestaltHoehen = <String, double>{
 typedef _Regel = ({String muster, String gestalt, Set<String>? arten});
 
 const _regeln = <_Regel>[
+  // Theater
+  (muster: 'reihe .*(samt|sitze)', gestalt: 'theatersitze', arten: {'seat'}),
+  (muster: 'bühnenvorhang', gestalt: 'theatervorhang', arten: null),
+  (muster: 'gemalter himmel', gestalt: 'himmelwand', arten: null),
+  (muster: 'souffleurkasten', gestalt: 'souffleurkasten', arten: null),
+  (muster: 'schneemaschine', gestalt: 'schneemaschine', arten: null),
+  (muster: 'pausengong', gestalt: 'pausengong', arten: null),
+  (muster: 'kassenhäuschen', gestalt: 'kassenhaus', arten: null),
+  (muster: 'lesepult', gestalt: 'lesepult', arten: {'desk'}),
+  (muster: 'bett der frau holle', gestalt: 'hollebett', arten: {'bed'}),
   // Bergbahnhof
   (muster: 'hebelbank', gestalt: 'hebelbank', arten: {'counter'}),
   (muster: 'rollenbahn', gestalt: 'rollenbahn', arten: {'crate', 'table'}),

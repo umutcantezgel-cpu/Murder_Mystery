@@ -1,7 +1,7 @@
 // Bildwerkstatt: zeichnet einen Ort der großen Geschichte (content/ermittlung/orte/<ort>) als PNG,
 // ohne Licht. Keine Behauptungen.
 // Aufruf: ORT=detektei flutter test tool/bild/ort_bogen_test.dart  →  build/bild/ort_<ort>.png
-// Mit UMGEBUNG=1 samt der Kulisse ringsum. Orte außerhalb der Geschichte: BASIS=content/beschattung.
+// Mit UMGEBUNG=1 samt der Kulisse ringsum, mit SKALA=1.2 größer. Orte außerhalb der Geschichte: BASIS=content/beschattung.
 // OFFEN=1 zeigt die Häuser einer Stadtkarte aufgeschnitten.
 import 'dart:convert';
 import 'dart:io';
@@ -54,7 +54,7 @@ void main() {
     for (final s in scene.kulisse?.stuecke ?? const []) {
       feld = feld.expandToInclude(s.dst);
     }
-    final skala = umgebung ? 0.4 : 0.6;
+    final skala = double.tryParse(Platform.environment['SKALA'] ?? '') ?? (umgebung ? 0.4 : 0.6);
     final rec = ui.PictureRecorder();
     final c = Canvas(rec);
     c.drawRect(Rect.fromLTWH(0, 0, feld.width * skala, feld.height * skala), Paint()..color = scene.pal.background);
