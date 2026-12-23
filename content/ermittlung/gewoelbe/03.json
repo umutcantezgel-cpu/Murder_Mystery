@@ -1,0 +1,1829 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_03",
+ "akte": "gewoelbe",
+ "nr": 3,
+ "titel": "Geisterstunde",
+ "untertitel": "Alle haben ein Alibi für den Schrei. Nur leider hat niemand geschrien.",
+ "minuten": 45,
+ "start": "an_der_festtafel",
+ "zeit": "nacht",
+ "braucht": [
+  "gw_geraeusche",
+  "gw_rojda_kasten",
+  "gw_lampe"
+ ],
+ "nimmt": [
+  "gw_verlaufen",
+  "gw_rojda_aufgabe",
+  "gw_name_gefluestert",
+  "gw_nagelbrett",
+  "gw_namen"
+ ],
+ "ende": [
+  "ereignis:welche_miete"
+ ],
+ "vorspann": [
+  "Halb eins. Der Strom ist weg, das Tor ist zu, und zwanzig Leute sitzen in Decken um einen Kamin, der inzwischen doch brennt. Er tut so, als sei er immer schon so gewesen.",
+  "Der Burgwart thront im einzigen Sessel, die Füße auf einer Kiste, den Beutel Erbsen auf dem Kopf. Diyar hat sein Handy auf fünfzehn Minuten gestellt.",
+  "Alle reden leise. Und jedes Mal, wenn du in die Nähe kommst, hören sie damit auf. Daran erkennt man, dass man ermittelt."
+ ],
+ "abspann": [
+  "Früher am Abend haben bei diesen zwei Worten alle gelacht.",
+  "Jetzt lacht niemand. Zwanzig Köpfe drehen sich zu Jonas. Er steht auf, setzt sich, steht wieder auf und hält seine große Uhr fest, als wäre sie ein Geländer.",
+  "„Leute“, sagt er. Das zweite und das dritte „Leute“ kommen nicht."
+ ],
+ "personen": {
+  "burgwart": [
+   3.5,
+   16.5
+  ],
+  "diyar": [
+   4.5,
+   15.5
+  ],
+  "adnan": "am_punschkessel",
+  "kamil": [
+   13.5,
+   12.5
+  ],
+  "rojda": "an_der_nische",
+  "emre": [
+   12.5,
+   18.5
+  ],
+  "merle": [
+   6.5,
+   18.5
+  ],
+  "lejla": "platz_lejla",
+  "jonas": [
+   8.5,
+   15.5
+  ],
+  "paulina": "an_der_festtafel",
+  "tomasz": [
+   13.5,
+   16.5
+  ],
+  "annika": [
+   14.5,
+   13.5
+  ],
+  "elif": [
+   9.5,
+   17.5
+  ],
+  "zofia": [
+   5.5,
+   14.5
+  ],
+  "henrik": [
+   6.5,
+   13.5
+  ],
+  "berfin": [
+   10.5,
+   12.5
+  ],
+  "dino": [
+   15.5,
+   18.5
+  ],
+  "selin": "platz_selin",
+  "derya": "platz_derya",
+  "amar": "platz_amar",
+  "azad": "an_der_fotowand"
+ },
+ "fakten": [
+  {
+   "id": "gw_alibiliste",
+   "titel": "Paulinas Liste",
+   "text": "Zwanzig Namen, zwanzig Unterschriften, alle für Punkt Mitternacht. Paulina hat sie in zwölf Minuten eingesammelt. Bei „Schrei“ steht überall ein Häkchen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_track",
+   "titel": "Die Karte zum Track „Geisterstunde“",
+   "text": "Emre schreibt jedes Stück auf ein Kärtchen: erst Wind, nach anderthalb Minuten Ketten, nach drei Minuten ein langer Schrei. Gemischt von Emre, aufgenommen von Rojda.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_schrei_box",
+   "titel": "Der Schrei kam aus der Box",
+   "text": "Um Mitternacht hat kein Mensch geschrien. Es war das Ende von Emres Stück. Wer für den Schrei ein Alibi hat, hat ein Alibi für ein Kästchen aus Plastik.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_tatzeit",
+   "titel": "Eine halbe Minute",
+   "text": "Klimpern, Ruf und Schlag kamen nach dem Knall und vor den Ketten. Also kurz nach zwei vor zwölf. In dieser halben Minute war es überall dunkel, und niemand hat auf die Uhr gesehen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_codezettel",
+   "titel": "Der Zettel unter dem Sicherungskasten",
+   "text": "Vorn steht in Adnans Schrift der Code. Und eine Warnung: Erst Kessel und Heizstrahler aus, sonst knallt es. Beide waren an.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_ablauf",
+   "titel": "Die Rückseite des Zettels",
+   "text": "Runde, eilige Buchstaben. Ein Plan für einen Geburtstagsstreich: Track, Hebel, Gespenst wartet unten, Schrei, Licht, Torte. Neben „Gespenst“ ist ein kleines Herz gemalt.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_adnan_code",
+   "titel": "Adnan hat den Code verraten",
+   "text": "Er hat ihn für einen Streich aufgeschrieben und seine Lampe dazugelegt. Wem, wollte er erst nicht sagen. Seine Warnung stand deutlich da. Gelesen hat sie niemand.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_rojda_streich",
+   "titel": "Rojda hat das Licht ausgemacht",
+   "text": "Es war dein Geburtstagsstreich. Sie hat den Track gestartet und den Hebel gezogen. Dass der Kessel noch lief, wusste sie nicht. Sie hat nur die Rückseite des Zettels im Kopf gehabt, die eigene.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_gespenst",
+   "titel": "Das Gespenst an der Eisentür",
+   "text": "Vor dem Knall stand jemand im Laken neben der Holztruhe und hob den Daumen. Rojda hat kein Gesicht gesehen. Als sie nach dem Knall flüsterte, antwortete niemand mehr.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_zweiter_zettel",
+   "titel": "Ein Zettel ohne Anfang",
+   "text": "Er hängt ganz oben am Nagelbrett: „nicht. Die bringt ihn von selbst zurück, die ist in Ordnung.“ Der Zettel davor fehlt. Übrig ist nur ein Fetzen Papier am Nagel.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_jonas_hof",
+   "titel": "Jonas sagt, er war im Hof",
+   "text": "„Frische Luft, beim Brunnen, die ganze Zeit.“ Er sagt es sehr schnell. Zofia stand an der Schießscharte und hat dort niemanden gesehen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_kamil_sah",
+   "titel": "Kamil hat Rojda gesehen",
+   "text": "Vier vor zwölf ging Rojda allein mit Handylicht durch die Turmtür. Kamil hat es keinem gesagt. Er sagt es dir auch nur, weil du gefragt hast.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_nur_einer",
+   "titel": "Nur ein Mensch kennt den Namen",
+   "text": "„Eckehard“ heißt der Burgwart. Den Namen hat er an diesem Abend nur einem einzigen Menschen gesagt. Wem, sagt er nicht. „Ein Dieb ruft keinen beim Namen.“",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "gw_rojda_erledigt",
+   "titel": "Rojdas zweite Aufgabe",
+   "text": "„Die andere hab ich längst erledigt. Die war ganz klein. Nur ein Stück Papier.“ Dann fing sie wieder an zu weinen, wegen des Hebels.",
+   "art": "aussage",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "liste3",
+   "ort": [
+    11.5,
+    15.5
+   ],
+   "titel": "Paulinas Klemmbrett",
+   "text": [
+    "Paulina hat ein Klemmbrett dabei. Auf einer Geburtstagsfeier. In ihrer Welt ist das Handgepäck."
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen3",
+     "text": "Die Liste durchsehen",
+     "zeilen": [
+      "Alle waren irgendwo. Alle haben unterschrieben. Amar hat ein kleines Haus neben seinen Namen gemalt."
+     ],
+     "gibt": [
+      "gw_alibiliste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "box3",
+   "ort": [
+    13.5,
+    17.5
+   ],
+   "titel": "Die Box in der Nische",
+   "text": [
+    "Klein, grau, ein Wackelkontakt mit Lautsprecher. Darunter klemmt ein Kärtchen in Emres Schönschrift."
+   ],
+   "handgriffe": [
+    {
+     "id": "karte3",
+     "text": "Das Kärtchen lesen",
+     "zeilen": [
+      "„Geisterstunde. Für ein besonderes Geburtstagskind.“ Du liest es noch einmal. Dann liest du die Zeiten."
+     ],
+     "gibt": [
+      "gw_track"
+     ]
+    },
+    {
+     "id": "ordnen3",
+     "text": "Den Track mit deinen Geräuschen vergleichen",
+     "zeilen": [
+      "Du siehst zu Paulinas Klemmbrett hinüber. Zwanzig Unterschriften für die falsche Uhrzeit."
+     ],
+     "gibt": [
+      "gw_schrei_box"
+     ],
+     "braucht": "gw_track",
+     "raetsel": "r_box"
+    }
+   ]
+  },
+  {
+   "id": "kasten3",
+   "ort": "am_sicherungskasten",
+   "titel": "Der Sicherungskasten",
+   "text": [
+    "Der Hebel hängt müde nach unten. Adnan hat ein Schild daran geklebt. „Nicht anfassen. Ich meine es ernst. Alle.“"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "zettel3",
+   "ort": "unter_dem_sicherungskasten",
+   "titel": "Papier auf dem Boden",
+   "text": [
+    "Unter dem Kasten klebt etwas Kariertes auf dem nassen Stein. Heute Nacht sind viele Leute darübergelaufen. Es ist in lauter Stücke gegangen."
+   ],
+   "handgriffe": [
+    {
+     "id": "legen3",
+     "text": "Die Stücke zusammenlegen",
+     "zeilen": [
+      "Adnans Schrift. Du kennst sie von jedem Karton, der dir je beim Umzug auf den Fuß gefallen ist."
+     ],
+     "gibt": [
+      "gw_codezettel"
+     ],
+     "raetsel": "r_code"
+    },
+    {
+     "id": "wenden3",
+     "text": "Den Zettel umdrehen",
+     "zeilen": [
+      "Hinten steht noch etwas, in einer anderen Schrift. „Track. Hebel. Gespenst wartet unten. Schrei. Licht. Torte. Alle lachen.“ Das letzte Wort ist unterstrichen."
+     ],
+     "gibt": [
+      "gw_ablauf"
+     ],
+     "braucht": "gw_codezettel"
+    }
+   ]
+  },
+  {
+   "id": "nagel3",
+   "ort": "am_kellerhals",
+   "titel": "Das Nagelbrett",
+   "text": [
+    "Der Stapel ist dünner geworden. Der Wind blättert darin wie jemand, der nur die Bilder ansieht."
+   ],
+   "handgriffe": [
+    {
+     "id": "oberster3",
+     "text": "Den obersten Zettel lesen",
+     "zeilen": [
+      "„nicht. Die bringt ihn von selbst zurück, die ist in Ordnung.“ Darunter: „Honig bezahlen“. Darunter: „leider.“ Du suchst auf dem Boden nach dem Anfang. Da ist nur Reif."
+     ],
+     "gibt": [
+      "gw_zweiter_zettel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strom3",
+   "ort": [
+    20.5,
+    12.5
+   ],
+   "titel": "Adnans Notlösung",
+   "text": [
+    "Adnan hat eine alte Ersatzsicherung in der Jacke gefunden, linke Tasche, unter den Kabelbindern. Sie hält ungefähr so viel aus wie ein Regenschirm."
+   ],
+   "wenn": [
+    "raetsel:r_code"
+   ],
+   "handgriffe": [
+    {
+     "id": "an3",
+     "text": "Entscheiden, was wieder Strom bekommt",
+     "zeilen": [
+      "Die Lichterkette blinkt einmal, überlegt und bleibt an. Aus dem Gewölbe kommt ein Seufzer, zwanzigstimmig."
+     ],
+     "gibt": [
+      "m_licht_an"
+     ],
+     "raetsel": "r_strom"
+    }
+   ]
+  },
+  {
+   "id": "truhe3",
+   "ort": "an_der_holztruhe",
+   "titel": "Die Holztruhe",
+   "text": [
+    "Der Deckel knarrt, sobald du ihn nur ansiehst. Auf dem Deckel liegt ein Tablett mit elf Punschbechern. Selin hat sie dort abgestellt. „Gestapelt“, sagt sie, „nicht abgestellt.“"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "foto3",
+   "ort": [
+    8.5,
+    11.5
+   ],
+   "titel": "Neue Bilder an der Fotowand",
+   "text": [
+    "Azad hängt trotzdem weiter Bilder auf. „Irgendwann wollt ihr sie sehen“, sagt er. „Nur nicht heute.“ Auf dem neuesten seid ihr alle von hinten zu sehen, am Kamin, unter Decken. Es ist das schönste."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "burgwart",
+   "gruss": [
+    {
+     "wer": "burgwart",
+     "text": "Geburtstag. Setz dich. Der Kerl mit dem Halstuch weckt mich, bevor ich eingeschlafen bin."
+    },
+    {
+     "wer": "diyar",
+     "text": "Alle fünfzehn Minuten. Wie heißt du?"
+    },
+    {
+     "wer": "burgwart",
+     "text": "Burgwart."
+    },
+    {
+     "wer": "diyar",
+     "text": "Und richtig?"
+    },
+    {
+     "wer": "burgwart",
+     "text": "Den geb ich nicht jedem."
+    },
+    "Diyar macht einen Haken. „Orientiert“, murmelt er. „Und stur.“"
+   ],
+   "themen": [
+    {
+     "id": "burgwart_auftrag3",
+     "frage": "Soll ich herausfinden, wer es war?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Du sollst rausfinden, was es war. Wer ist nur ein Name. Was ist eine Geschichte."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn du es schon weißt?"
+      },
+      "Er rückt die Erbsen zurecht. Es ist die längste Pause, die man mit Erbsen machen kann.",
+      {
+       "wer": "burgwart",
+       "text": "Dann würd ich warten. Unter Tage wartest du auch. Manche brauchen länger bis nach oben."
+      }
+     ],
+     "gibt": [
+      "m_auftrag"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_zweiter_zettel"
+     ],
+     "zeilen": [
+      "Er nimmt den Zettel, hält ihn weit weg und dann noch weiter.",
+      {
+       "wer": "burgwart",
+       "text": "Meine Schrift. Da fehlt der Anfang. Den obersten holt immer der Wind."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer ist „die“? Die ist in Ordnung?"
+      },
+      {
+       "wer": "burgwart",
+       "text": "Kann auch die Imkerin sein. Die bringt den Honigeimer immer zurück. Leider voll."
+      },
+      "Kann auch. Du schreibst dir die zwei Wörter auf."
+     ]
+    },
+    {
+     "fakt": [
+      "gw_name_gefluestert"
+     ],
+     "zeilen": [
+      {
+       "wer": "ich",
+       "text": "Heißt du Eckehard?"
+      },
+      "Der Kamin knackt. Der Burgwart nimmt die Erbsen vom Kopf und legt sie in seinen Schoß, wie einen Hut in der Kirche.",
+      {
+       "wer": "burgwart",
+       "text": "Wer hat dir den gegeben?"
+      },
+      {
+       "wer": "ich",
+       "text": "Jemand hat ihn geflüstert. Hinter der Tür. Nach dem Schlag."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Nach dem Schlag. So."
+      },
+      "Er schweigt lange. Dann nickt er dem Feuer zu.",
+      {
+       "wer": "burgwart",
+       "text": "Den hab ich heut Abend genau einem Menschen gesagt. Und jetzt weißt du ihn auch, und damit ist Schluss. Ein Dieb ruft keinen beim Namen, Geburtstag. Merk dir das."
+      }
+     ],
+     "gibt": [
+      "gw_nur_einer"
+     ]
+    },
+    {
+     "fakt": [
+      "gw_ablauf"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Ein Streich? Mit Gespenst? In meinem Gewölbe?"
+      },
+      "Seine Augenbrauen gehen hoch, so weit es die Beule erlaubt. „Und keiner fragt mich, ob ich mitmach.“"
+     ]
+    },
+    {
+     "fakt": [
+      "gw_adnan_code"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Neunzehnelf. Das weiß doch jeder. Den Code hab ich so gewählt, damit ich ihn nicht vergess. Aber die Lampe hätt er sich merken können."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Gib’s dem Kerl mit dem Halstuch. Der schreibt alles auf."
+    }
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Er heißt Burgwart, es ist Winter, und der Bundeskanzler ist ihm egal. Medizinisch bin ich sehr zufrieden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "diyar_kamin3",
+     "frage": "Wer war vor Mitternacht am Kamin?",
+     "zeilen": [
+      {
+       "wer": "diyar",
+       "text": "Adnan. Ab zwölf vor zwölf, die ganze Zeit. Ich habe neben ihm gekniet und gewedelt, mir tut jetzt noch der Arm weh. Nur einmal ist er kurz hoch und hat die Tür aufgerissen."
+      },
+      {
+       "wer": "diyar",
+       "text": "Und ganz zum Schluss kam Merle. Von der Turmtür her. Eiskalte Hände. Ich wollte ihr noch eine Decke geben, und dann kam der Schrei."
+      }
+     ]
+    },
+    {
+     "id": "diyar_schlag3",
+     "frage": "Wie fest war der Schlag?",
+     "zeilen": [
+      {
+       "wer": "diyar",
+       "text": "Nicht fest. Der Ständer war schwer. Das ist etwas anderes. Wer wirklich zuschlagen will, holt aus. Das hier war eher … Weg da. Lass mich los."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Sauber. Das muss nicht verbunden werden."
+    }
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    {
+     "wer": "emre",
+     "text": "Ich habe eine Frage, und bitte sei ehrlich. War er gut? Der Schrei?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ich habe gegen eine Tür gehämmert, Emre."
+    },
+    {
+     "wer": "emre",
+     "text": "Also ja."
+    },
+    "Er strahlt. Dann fällt ihm wieder ein, was passiert ist, und das Strahlen geht aus wie die Lichterkette."
+   ],
+   "themen": [
+    {
+     "id": "emre_band3",
+     "frage": "Hast du den Track gemacht?",
+     "zeilen": [
+      {
+       "wer": "emre",
+       "text": "Gemischt. Rojda hat aufgenommen. Den Wind auf ihrem Balkon, die Ketten sind mein Fahrradschloss, und der Schrei … Der Schrei bin ich. In einer Tiefgarage. Ein Mann hat die Feuerwehr gerufen."
+      }
+     ]
+    },
+    {
+     "id": "emre_echt3",
+     "frage": "Hast du noch etwas gehört, das nicht drauf ist?",
+     "zeilen": [
+      {
+       "wer": "emre",
+       "text": "Ja. Gleich nach dem Knall. Eine tiefe Stimme und Gepolter. Ich dachte: Wer spielt denn da rein? Das ist nicht abgesprochen! Ich war ein bisschen beleidigt. Und jetzt schäme ich mich."
+      }
+     ],
+     "wenn": [
+      "gw_track"
+     ]
+    },
+    {
+     "id": "emre_rojda3",
+     "frage": "Du siehst dauernd zu Rojda hinüber.",
+     "zeilen": [
+      {
+       "wer": "emre",
+       "text": "Sie hört Sachen, die sonst keiner hört. Einmal hat sie mir einen Regen geschenkt. Eine Aufnahme. Siebenundvierzig Minuten. Ich habe sie auf meinem Handy und höre sie, wenn ich nicht schlafen kann."
+      },
+      {
+       "wer": "ich",
+       "text": "Weiß sie das?"
+      },
+      {
+       "wer": "emre",
+       "text": "Das kommt im zweiten Akt."
+      }
+     ],
+     "wenn": [
+      "gw_rojda_streich"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Kein Text. Kein Einsatz."
+    }
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Hauptsicherung. Durch. Verschmort. Die ist älter als meine Mutter, und die habe ich auch noch nie so erlebt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "adnan_wer_code3",
+     "frage": "Wer kommt an den Sicherungskasten?",
+     "zeilen": [
+      {
+       "wer": "adnan",
+       "text": "Den Code kennen nur der Burgwart und ich. Nur wir zwei. Also. Ja. Nur wir."
+      },
+      "Er putzt einen Schraubenzieher, der schon sauber ist."
+     ],
+     "gibt": [
+      "m_adnan_luege"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Kann man reparieren. Alles kann man reparieren. Fast alles."
+    }
+   ]
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Na ja. Ich halte die Taschenlampe. Einer muss sie ja halten."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kamil_kamil_sah",
+     "frage": "Ist dir vor Mitternacht etwas aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Hm."
+      },
+      "Du wartest. Bei Kamil muss man warten. Er hobelt jeden Satz erst einmal glatt.",
+      {
+       "wer": "kamil",
+       "text": "Rojda. Vier vor zwölf. Mit dem Handylicht durch die Turmtür. Allein. Sie hat gegrinst. Ich dachte: Schön, die freut sich auf was. Mehr dachte ich nicht."
+      }
+     ],
+     "gibt": [
+      "gw_kamil_sah"
+     ]
+    },
+    {
+     "id": "kamil_eisen3",
+     "frage": "Kann man die Eisentür leise öffnen?",
+     "zeilen": [
+      {
+       "wer": "kamil",
+       "text": "Nein. Die Angel ist trocken. Zwei Tropfen Öl, und sie würde schweigen. Aber der Burgwart will das nicht. Er sagt, er hört dann, wer kommt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Na ja."
+    }
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    "Rojda sitzt neben der Nische auf dem Boden. Die großen Kopfhörer hängen ihr um den Hals wie ein Rettungsring.",
+    {
+     "wer": "rojda",
+     "text": "Fragt er nach mir? Der Burgwart? Ist er böse?"
+    },
+    {
+     "wer": "ich",
+     "text": "Er fragt nach seinen Erbsen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "rojda_licht3",
+     "frage": "Was hast du am Sicherungskasten gemacht?",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Das Licht wieder an. Also, ich wollte. Ich war unten, weil … weil man da den Wind besser hört. Und dann war es dunkel. Und dann wollte ich es wieder hell."
+      },
+      "Sie sieht dabei auf ihre Turnschuhe. An der linken Sohle klebt ein winziges Stück kariertes Papier."
+     ],
+     "gibt": [
+      "m_rojda_luege"
+     ]
+    },
+    {
+     "id": "rojda_danach3",
+     "frage": "Du hattest heute zwei Aufgaben, hast du gesagt.",
+     "zeilen": [
+      {
+       "wer": "rojda",
+       "text": "Die eine war das hier. Die andere hab ich längst erledigt. Die war ganz klein. Nur ein Stück Papier. Die ist gar nicht wichtig."
+      },
+      "Sie wischt sich mit dem Ärmel über das Gesicht. „Der Hebel ist wichtig.“"
+     ],
+     "gibt": [
+      "gw_rojda_erledigt"
+     ],
+     "wenn": [
+      "gw_rojda_streich"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Ich weiß nicht, was das ist. Es klingt nach nichts."
+    }
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle hat ihr Heft auf den Knien. Sie zeichnet darin eine Treppe. Sie zeichnet sie immer wieder von vorn.",
+    {
+     "wer": "merle",
+     "text": "Wie geht es ihm?"
+    },
+    {
+     "wer": "ich",
+     "text": "Das fragst du mich zum fünften Mal."
+    },
+    {
+     "wer": "merle",
+     "text": "Und wie geht es ihm zum fünften Mal?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_geist3",
+     "frage": "Glaubst du an das Burggespenst?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Die weiße Frau von Schartenfels? Erfunden. Achtzehnhundertzweiundneunzig, vom Verkehrsverein. Vorher hatte die Burg gar keinen Geist. Sie hatte nur ein sehr undichtes Dach."
+      },
+      "Für einen Augenblick ist sie wieder ganz Merle. Dann sieht sie auf ihre Hände, und es ist vorbei."
+     ]
+    },
+    {
+     "id": "merle_weg3",
+     "frage": "Erzähl mir noch einmal deinen Weg.",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Klo, kein Schalter, Jonas’ Licht, ganz nach oben, erschrocken, wieder runter. Dann der Knall. Ich stand auf der Treppe und habe gezählt. Damit es aufhört, dunkel zu sein."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_ablauf"
+     ],
+     "zeilen": [
+      "Sie liest die Rückseite. Bei „Alle lachen“ schließt sie die Augen.",
+      {
+       "wer": "merle",
+       "text": "Das wäre so schön geworden."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Dazu weiß ich nichts. Und ich weiß sonst zu allem etwas."
+    }
+   ]
+  },
+  {
+   "person": "jonas",
+   "gruss": [
+    {
+     "wer": "jonas",
+     "text": "Also! Punkt eins: Alle leben. Punkt zwei: Es gibt noch Torte. Punkt drei …"
+    },
+    "Er sieht auf seinen dritten Finger. Er klappt ihn wieder ein."
+   ],
+   "themen": [
+    {
+     "id": "jonas_hof3",
+     "frage": "Wo warst du, als es knallte?",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Im Hof! Frische Luft. Beim Brunnen. Die ganze Zeit. Sehr frisch, die Luft."
+      },
+      {
+       "wer": "ich",
+       "text": "Es waren minus vier Grad. Du hast keine Jacke an."
+      },
+      {
+       "wer": "jonas",
+       "text": "Eben! Frisch!"
+      }
+     ],
+     "gibt": [
+      "gw_jonas_hof"
+     ]
+    },
+    {
+     "id": "jonas_netz3",
+     "frage": "Woher weißt du, wo man hier Netz hat?",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Das … hat mir jemand gesagt. Glaube ich. Einer sagt ja immer so was."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Das ist nicht mein Punkt."
+    }
+   ]
+  },
+  {
+   "person": "paulina",
+   "gruss": [
+    {
+     "wer": "paulina",
+     "text": "Ich habe alle Alibis. Schriftlich. Für Punkt Mitternacht. Du brauchst nur noch zu unterschreiben, dass du sie bekommen hast."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_alibiliste"
+     ],
+     "zeilen": [
+      {
+       "wer": "paulina",
+       "text": "Zwölf Minuten. Persönliche Bestzeit. Auffällig ist nur einer, Jonas. Er hat „Hof“ geschrieben und das Wort dreimal nachgezogen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "gw_schrei_box"
+     ],
+     "zeilen": [
+      {
+       "wer": "ich",
+       "text": "Der Schrei kam aus der Box. Es ist zwei Minuten vorher passiert."
+      },
+      "Paulina sieht auf ihre Liste. Zwanzig Unterschriften. Sie klemmt sie ab, faltet sie einmal in der Mitte und wirft sie ins Feuer.",
+      {
+       "wer": "paulina",
+       "text": "Falscher Stichtag. Das kommt vor. Ich habe noch ein Formular."
+      }
+     ],
+     "gibt": [
+      "m_paulina_neu"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "paulina",
+     "text": "Ohne Datum kann ich damit nichts anfangen."
+    }
+   ]
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    {
+     "wer": "zofia",
+     "text": "Man sagt, die weiße Frau von Schartenfels geht um, wenn ein Versprechen gebrochen wird. Sie trägt kein Gesicht. Sie trägt nur …"
+    },
+    "Sie macht eine Pause. Berfin rückt näher an Dino.",
+    {
+     "wer": "zofia",
+     "text": "… kalte Füße. Keine Angst, das ist nur Physik."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zofia_hof3b",
+     "frage": "Du standest an der Schießscharte. Wen hast du gesehen?",
+     "zeilen": [
+      {
+       "wer": "zofia",
+       "text": "Niemanden. Ab acht vor zwölf nicht. Das Geleucht brennt am Brunnen, man sieht dort jede Maus. Ich hätte einen Menschen gesehen. Ich hätte sogar Jonas gesehen, und den hört man vorher."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Leise. Du verscheuchst die Geschichte."
+    }
+   ]
+  },
+  {
+   "person": "berfin",
+   "gruss": [
+    {
+     "wer": "berfin",
+     "text": "Ich war oben und habe die Sterne gezählt, und auf einmal waren es doppelt so viele. Die ganze Burg war aus. Nicht nur ihr. Alles. Es war das Schönste, was ich je gesehen habe, und jetzt habe ich ein schlechtes Gewissen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "berfin_allein3",
+     "frage": "Warst du allein auf dem Wehrgang?",
+     "zeilen": [
+      "Sie sieht kurz zu Jonas. Er schüttelt den Kopf, kaum sichtbar.",
+      {
+       "wer": "berfin",
+       "text": "Die Sterne waren da. Und noch jemand. Frag nicht mich, ja? Frag die Person."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "berfin",
+     "text": "Aus der Nähe ist alles nur Staub."
+    }
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    {
+     "wer": "annika",
+     "text": "Es war genau so: orange, silber, dunkelblau, schwarz, grau. Quietschen, Klimpern, die Stimme, der Schlag, und dann lauter graue Dosen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "annika_wo3",
+     "frage": "Von wo hast du das gehört?",
+     "zeilen": [
+      {
+       "wer": "annika",
+       "text": "Von der Säule neben der Turmtür. Ich habe da … gewartet. Auf jemanden. Es ist nicht wichtig, auf wen. Er kam dann auch gar nicht, weil das Licht ausging."
+      },
+      "Tomasz lässt am anderen Ende des Raums einen Löffel fallen."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Beige. Leider."
+    }
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    {
+     "wer": "tomasz",
+     "text": "Ich koche Suppe. Auf dem Kamin. Wie im Mittelalter. Wenn ich nichts rühre, denke ich nach, und das wollen wir alle nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Nicht in die Suppe damit."
+    }
+   ]
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Als deine Freundin sage ich: Alle sollen reden. Als Juristin sage ich: Niemand muss. Ich habe gerade ein Problem mit mir selbst."
+    }
+   ],
+   "themen": [
+    {
+     "id": "elif_pflicht3",
+     "frage": "Was passiert der Person, die es war?",
+     "zeilen": [
+      {
+       "wer": "elif",
+       "text": "Das kommt darauf an, warum. Und was danach kam. Weglaufen ist schlecht. Stehen bleiben ist besser. Selbst etwas sagen ist am besten. Aber dafür gibt es keine Uhr."
+      },
+      "Sie spricht zu dir. Aber sie sagt es so laut, dass es alle hören können."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Dazu mache ich keine Angaben."
+    }
+   ]
+  },
+  {
+   "person": "lejla",
+   "gruss": [
+    {
+     "wer": "lejla",
+     "text": "Fledermäuse schreien die ganze Zeit. Wir hören es nur nicht. Ich finde das heute besonders unangenehm."
+    }
+   ],
+   "themen": [
+    {
+     "id": "lejla_sorge3",
+     "frage": "Um wen machst du dir Sorgen?",
+     "zeilen": [
+      {
+       "wer": "lejla",
+       "text": "Um alle. Ein bisschen mehr um eine. Aber die hat mich gebeten, nichts zu sagen, und ich will eine gute Freundin sein. Frag mich später noch mal. Bitte frag mich später noch mal."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lejla",
+     "text": "Das ist tot. Seit etwa zweihundert Jahren."
+    }
+   ]
+  },
+  {
+   "person": "dino",
+   "gruss": [
+    {
+     "wer": "dino",
+     "text": "Eins achtzig dick, kein Fenster, ein Lüftungsschacht wie eine Hand. In die Speisekammer kommt man durch zwei Türen oder gar nicht. Ich habe nachgemessen. Zweimal. Es beruhigt mich."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dino",
+     "text": "Hält nichts aus. Weitergehen."
+    }
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Wenn ein Bienenvolk erschrickt, rückt es zusammen. Sieh sie dir an. Nur zwei sitzen am Rand."
+    },
+    "Er meint Rojda neben der Nische. Und er meint Merle auf ihrem Kissen, drei Meter vom nächsten Menschen entfernt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Riecht nach Keller. Mehr nicht."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Wenn wir hier bis sieben festsitzen, sind das sechseinhalb Stunden. Geteilt durch elf Becher Punsch. Ich habe schon rationiert."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Kein Gegenwert."
+    }
+   ]
+  },
+  {
+   "person": "derya",
+   "gruss": [
+    {
+     "wer": "derya",
+     "text": "Versicherungstechnisch ist ein Gespenst höhere Gewalt. Ein Mensch im Laken nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "derya",
+     "text": "Unter der Selbstbeteiligung."
+    }
+   ]
+  },
+  {
+   "person": "amar",
+   "gruss": [
+    {
+     "wer": "amar",
+     "text": "Ein Tatort mindert den Wert um etwa zehn Prozent. Ein Gespenst erhöht ihn um zwanzig. Unterm Strich ist heute ein guter Tag für die Burg."
+    },
+    "Er hört sich selbst zu und wird rot. „Entschuldigung. Ich rede, wenn ich Angst habe.“"
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "amar",
+     "text": "Kein Stellplatz, kein Balkon."
+    }
+   ]
+  },
+  {
+   "person": "azad",
+   "gruss": [
+    {
+     "wer": "azad",
+     "text": "Ich habe heute zweihundert Bilder gemacht. Auf jedem lacht jemand. Und ich weiß genau, auf einem davon ist es schon zu sehen, und ich habe nur auf das Licht geachtet."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "azad",
+     "text": "Zu dunkel. Wie alles hier."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_adnan3",
+   "person": "adnan",
+   "titel": "Adnan und der Code",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "adnan",
+       "text": "Noch mal? Gut. Noch mal. Aber nicht so laut."
+      }
+     ],
+     "hilfe": "Er sagt, nur er und der Burgwart kennen den Code. Aber wozu schreibt man sich etwas auf, das man auswendig weiß?",
+     "behauptungen": [
+      {
+       "text": "Ich habe den Kasten um halb fünf eingerichtet.",
+       "mehr": [
+        {
+         "wer": "adnan",
+         "text": "Mit dem Burgwart zusammen. Er hat mir Kunibert vorgestellt. Ich habe ihm die Hand gegeben. Kunibert, meine ich."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Code kennen nur der Burgwart und ich.",
+       "mehr": [
+        {
+         "wer": "adnan",
+         "text": "Zwei Leute. Eins, zwei. Fertig."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Der Zettel lag unter dem Kasten. Das ist deine Schrift, Adnan. Sogar dein A."
+        },
+        {
+         "wer": "adnan",
+         "text": "Mist. Ich habe sogar unterschrieben. Wer unterschreibt denn so was?"
+        }
+       ],
+       "bricht": [
+        "gw_codezettel"
+       ]
+      },
+      {
+       "text": "Ich war die ganze Zeit am Kamin.",
+       "mehr": [
+        {
+         "wer": "adnan",
+         "text": "Frag Diyar. Frag Selin. Frag meine Lunge."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "adnan",
+       "text": "Ich hab ihn für jemanden geschrieben. Mehr sage ich nicht. Es war ein guter Zweck."
+      }
+     ],
+     "hilfe": "Er hat jemandem den Zettel gegeben und will nicht sagen, wem. Vielleicht verrät ihn die Lampe.",
+     "behauptungen": [
+      {
+       "text": "Ich habe extra eine Warnung draufgeschrieben.",
+       "mehr": [
+        {
+         "wer": "adnan",
+         "text": "Dreimal unterstrichen! Kessel aus, Strahler aus. Wenn man das macht, geht nur das Licht aus, und keiner merkt was."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Sonst habe ich niemandem etwas gegeben.",
+       "mehr": [
+        {
+         "wer": "adnan",
+         "text": "Nur Papier. Papier ist harmlos. Papier kann nicht durchbrennen. Na ja."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Doch. Deine Lampe mit der Nummer drei. Sie lag neben dem Burgwart."
+        },
+        {
+         "wer": "adnan",
+         "text": "Neben … Nein. Nein, nein. Die war doch nur für die Treppe. Damit sie nicht fällt."
+        }
+       ],
+       "bricht": [
+        "gw_lampe"
+       ]
+      },
+      {
+       "text": "Ich verrate keine Freunde.",
+       "mehr": [
+        {
+         "wer": "adnan",
+         "text": "Da kannst du fragen, bis die Sicherung nachwächst."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "m_adnan_luege",
+    "gw_codezettel"
+   ],
+   "gibt": [
+    "gw_adnan_code"
+   ],
+   "falsch": [
+    {
+     "wer": "adnan",
+     "text": "Das hat damit nichts zu tun. Locker bleiben."
+    },
+    {
+     "wer": "adnan",
+     "text": "Falsches Kabel."
+    }
+   ],
+   "abbruch": [
+    "Adnan erklärt dir sehr ausführlich den Unterschied zwischen Strom und Spannung. Als er fertig ist, hast du deine Frage vergessen. Also noch einmal."
+   ],
+   "ende": [
+    {
+     "wer": "adnan",
+     "text": "Ich wollte, dass du lachst. Mehr war das nicht. Wir haben drei Wochen lang überlegt, wie du mal wieder so richtig lachst."
+    }
+   ]
+  },
+  {
+   "id": "v_rojda3",
+   "person": "rojda",
+   "titel": "Rojda und der Hebel",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "rojda",
+       "text": "Okay. Ich rede. Aber wenn meine Stimme zittert, dann schneiden wir das raus."
+      }
+     ],
+     "hilfe": "Sie sagt, sie sei nur zufällig unten gewesen. Kamil hat gesehen, wie sie losging.",
+     "behauptungen": [
+      {
+       "text": "Ich war nur zufällig im Turm.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "Wegen des Windes. Der Wind ist dort … windiger."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Kamil hat dich gesehen. Vier vor zwölf, allein, mit Handylicht. Du hast gegrinst."
+        },
+        {
+         "wer": "rojda",
+         "text": "Kamil sagt sonst nie was! Warum sagt Kamil heute was?"
+        }
+       ],
+       "bricht": [
+        "gw_kamil_sah"
+       ]
+      },
+      {
+       "text": "Ich habe dich zur Eichentür geschickt.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "Damit du nah an der Box stehst. Akustisch war das der beste Platz im ganzen Haus."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Als es dunkel wurde, wollte ich nur helfen.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "Licht wieder an. Das ist doch hilfsbereit."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Auf der Rückseite steht ein Plan. Track, Hebel, Schrei, Torte. Und du malst zu jedem G so einen kleinen Kringel."
+        },
+        {
+         "wer": "rojda",
+         "text": "Der Kringel. Meine Grundschullehrerin hat mich gewarnt."
+        }
+       ],
+       "bricht": [
+        "gw_ablauf"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "rojda",
+       "text": "Es war ein Streich. Dein Streich. Wind, Dunkelheit, Schrei, und dann wäre das Gespenst mit der Torte gekommen. Alle hätten gelacht. Du am meisten."
+      }
+     ],
+     "hilfe": "Sie gibt den Streich zu. Aber sie glaubt, sie hätte alles richtig gemacht. Zeig ihr die Vorderseite.",
+     "behauptungen": [
+      {
+       "text": "Ich habe alles genau so gemacht, wie es auf dem Zettel steht.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "Schritt für Schritt. Track, Hebel. Ich hatte es auswendig."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Auf der Rückseite, ja. Vorn steht: Erst Kessel und Heizstrahler aus. Sonst knallt es."
+        },
+        {
+         "wer": "rojda",
+         "text": "Vorn … Ich hab vorn nur den Code gelesen. Ich hab den Rest nicht … Ich hab nur die Hälfte gelesen."
+        }
+       ],
+       "bricht": [
+        "gw_codezettel"
+       ]
+      },
+      {
+       "text": "Ich hatte Angst vor dem Knall.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "So laut war noch nie etwas, das ich gemacht habe. Und dann war es so still, und dann war es überhaupt nicht still."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Unten war niemand außer mir.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "Niemand. Also niemand mit Gesicht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "rojda",
+       "text": "Bitte. Das ist das Einzige, was ich versprochen habe."
+      }
+     ],
+     "hilfe": "„Niemand mit Gesicht.“ Auf der Rückseite steht, wer unten warten sollte.",
+     "behauptungen": [
+      {
+       "text": "Ich war ganz allein am Sicherungskasten.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "Ich und mein Herzklopfen. Hundertvierzig Schläge. Ich hab es aufgenommen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Gespenst wartet unten.“ Rojda, wer war das Gespenst?"
+        },
+        {
+         "wer": "rojda",
+         "text": "Es stand schon da. Neben der Truhe, im Laken. Es hat den Daumen gehoben. Ich habe kein Gesicht gesehen, das ist wahr, das ist wirklich wahr."
+        },
+        {
+         "wer": "ich",
+         "text": "Aber du weißt, wer es sein sollte."
+        },
+        {
+         "wer": "rojda",
+         "text": "Ich weiß, wer es sein sollte. Und die Person hat mir gesagt, sie hat gekniffen. Ich hab versprochen, dass ich nichts sage. Ich hab heute schon so viel kaputt gemacht. Lass mir das eine."
+        }
+       ],
+       "bricht": [
+        "gw_ablauf"
+       ]
+      },
+      {
+       "text": "Nach dem Knall habe ich geflüstert.",
+       "mehr": [
+        {
+         "wer": "rojda",
+         "text": "Einen Namen. Es hat keiner geantwortet. Da ist nur jemand die Treppe hinauf, ganz schnell und ganz schief."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "m_rojda_luege",
+    "gw_ablauf",
+    "gw_kamil_sah"
+   ],
+   "gibt": [
+    "gw_rojda_streich",
+    "gw_gespenst"
+   ],
+   "falsch": [
+    {
+     "wer": "rojda",
+     "text": "Das höre ich da nicht raus. Tut mir leid."
+    },
+    {
+     "wer": "rojda",
+     "text": "Nein. Das klingt schief."
+    }
+   ],
+   "abbruch": [
+    "Rojda setzt die Kopfhörer auf. Es läuft nichts darauf. Du setzt dich neben sie, bis sie sie wieder abnimmt. Dann fangt ihr von vorn an."
+   ],
+   "ende": [
+    {
+     "wer": "rojda",
+     "text": "Ich hab den Hebel gezogen. Wenn ich ihn nicht gezogen hätte, säße er jetzt oben und würde schnarchen. In As."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_box",
+   "art": "zuordnen",
+   "titel": "Echt oder aus der Box?",
+   "text": [
+    "Du kennst jetzt den Track und du kennst deine Ohren. Woher kam welches Geräusch?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Ein Klimpern wie Silber auf Blech",
+    "Das Rasseln der Ketten",
+    "„Hab ich dich!“",
+    "Der lange Schrei"
+   ],
+   "rechts": [
+    "Echt, aus der Kaffeedose",
+    "Aus der Box, nach anderthalb Minuten",
+    "Echt, vom Burgwart",
+    "Aus der Box, nach drei Minuten"
+   ]
+  },
+  {
+   "id": "r_code",
+   "art": "handgriff",
+   "titel": "Ein Zettel in Stücken",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Ein Zettel in Stücken",
+    "auftrag": "Leg den Zettel zusammen.",
+    "handgriff": "brief",
+    "teile": 9,
+    "rand": "gerissen",
+    "format": "quer",
+    "tinte": "2a2a30",
+    "text": "Kasten: Kuniberts Todesjahr.\nVorher Kessel und Heizstrahler aus,\nsonst knallt es!\nLampe zurückgeben.",
+    "gruss": "A.",
+    "stellen": [
+     {
+      "id": "warnung",
+      "name": "Die Warnung",
+      "text": "Dreimal unterstrichen. Wer den Hebel zog, hat sie nicht gelesen. Der Kessel blubberte bis zuletzt.",
+      "worte": "sonst knallt es!"
+     },
+     {
+      "id": "lampe",
+      "name": "Die Lampe",
+      "text": "Adnan hat also auch seine Lampe verliehen. Dann hatte sie jemand anderes, und danach lag sie unter dem Regal.",
+      "worte": "Lampe zurückgeben."
+     }
+    ],
+    "ende": "Der Burgwart hat es heute Abend jedem erzählt: Kunibert ist seit neunzehnhundertelf tot. Geheim ist anders.",
+    "frage": "Welche zwei Stellen sind für die Nacht wichtig?"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_strom",
+   "art": "auswahl",
+   "titel": "Zehn und nicht mehr",
+   "text": [
+    "Die alte Sicherung schafft zehn. Alles darüber, und es knallt wieder. Welche vier Dinge dürfen an?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "optionen": [
+    "Die Lichterkette im Gewölbe braucht eins",
+    "Der Punschkessel braucht sieben",
+    "Der Kühlschrank mit den Erbsen braucht drei",
+    "Die Lampen auf der Treppe brauchen vier",
+    "Die Heizstrahler brauchen acht",
+    "Emres Verstärker braucht zwei"
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "gw_schrei_box",
+    "gw_geraeusche"
+   ],
+   "zeilen": [
+    "Der Knall, das Klimpern, der Ruf, der Schlag. Dann erst die Ketten. Du rechnest rückwärts von Mitternacht, und es bleibt eine halbe Minute übrig."
+   ],
+   "gibt": [
+    "gw_tatzeit"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_auftrag3",
+   "text": "Frag den Burgwart, was er von dir will.",
+   "hilfen": [
+    "Er sitzt am Kamin, mit Erbsen auf dem Kopf."
+   ],
+   "fertig": [
+    "m_auftrag"
+   ]
+  },
+  {
+   "id": "z_schrei3",
+   "text": "Finde heraus, wer um Mitternacht geschrien hat.",
+   "hilfen": [
+    "Der Schrei kam aus der Nische neben der Eichentür. Sieh dir die Box und das Kärtchen an.",
+    "Vergleiche den Track mit dem, was du gehört hast. Verbinde dann den Schrei mit den Geräuschen aus dem Dunkeln.",
+    "Zeig Paulina, dass ihre Liste für die falsche Uhrzeit gilt."
+   ],
+   "wenn": [
+    "m_auftrag"
+   ],
+   "fertig": [
+    "gw_tatzeit",
+    "m_paulina_neu"
+   ]
+  },
+  {
+   "id": "z_licht3",
+   "text": "Wer hat das Licht ausgemacht? Und wie geht es wieder an?",
+   "hilfen": [
+    "Unter dem Sicherungskasten am Turm-Fuß klebt Papier auf dem Boden.",
+    "Frag Adnan nach dem Code. Dann nimm ihn dir mit dem Zettel vor.",
+    "Neben dem Kasten liegt Adnans Ersatzsicherung."
+   ],
+   "wenn": [
+    "m_auftrag"
+   ],
+   "fertig": [
+    "gw_adnan_code",
+    "m_licht_an"
+   ]
+  },
+  {
+   "id": "z_rojda3",
+   "text": "Dreh den Zettel um.",
+   "hilfen": [
+    "Auf der Rückseite steht ein Plan in einer anderen Schrift.",
+    "Frag Rojda, was sie am Kasten wollte. Und frag Kamil, was er gesehen hat."
+   ],
+   "wenn": [
+    "gw_codezettel"
+   ],
+   "fertig": [
+    "gw_rojda_streich",
+    "gw_gespenst"
+   ]
+  },
+  {
+   "id": "z_rund3",
+   "text": "Hör dich um.",
+   "hilfen": [
+    "Frag Jonas, wo er beim Knall war.",
+    "Am Kellerhals hängt das Nagelbrett des Burgwarts."
+   ],
+   "wenn": [
+    "m_auftrag"
+   ],
+   "fertig": [
+    "gw_zweiter_zettel",
+    "gw_jonas_hof"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "wecken3",
+   "zeilen": [
+    "Diyars Handy piept.",
+    {
+     "wer": "diyar",
+     "text": "Aufwachen! Welcher Tag ist heute?"
+    },
+    {
+     "wer": "burgwart",
+     "text": "Der, an dem mich keiner schlafen lässt."
+    },
+    {
+     "wer": "diyar",
+     "text": "Orientiert."
+    },
+    {
+     "wer": "burgwart",
+     "text": "Und du? Weißt du, welcher Tag ist?"
+    },
+    "Diyar denkt nach. Es ist nach Mitternacht. Er sieht auf sein Handy, heimlich. „Sonntag“, sagt er dann, und der Burgwart macht mit dem Finger einen Haken in die Luft."
+   ],
+   "wenn": [
+    "gw_schrei_box"
+   ],
+   "titel": "Fünfzehn Minuten"
+  },
+  {
+   "id": "hell3",
+   "zeilen": [
+    "Im Gewölbe wird es hell. Nicht sehr, aber genug. Zwanzig Gesichter blinzeln einander an und sehen gleich ein wenig weniger verdächtig aus.",
+    "Nur der Punschkessel bleibt kalt. Tomasz nimmt die Mütze ab und hält sie kurz vor die Brust."
+   ],
+   "wenn": [
+    "m_licht_an"
+   ],
+   "titel": "Es werde Lichterkette",
+   "zeit": "abend"
+  },
+  {
+   "id": "beichte3",
+   "zeilen": [
+    "Rojda und Adnan stehen vor dir wie zwei Kinder vor einer kaputten Lampe. Es ist ja auch eine kaputte Lampe.",
+    {
+     "wer": "adnan",
+     "text": "Sie wollte es nicht. Ich auch nicht. Sagst du es ihm? Oder müssen wir?"
+    }
+   ],
+   "wenn": [
+    "gw_rojda_streich",
+    "gw_adnan_code"
+   ],
+   "titel": "Wer sagt es ihm?",
+   "wahl": {
+    "frage": "Was rätst du ihnen?",
+    "optionen": [
+     {
+      "id": "offen",
+      "text": "„Sagt es ihm selbst. Jetzt. Ich komme mit.“",
+      "zeilen": [
+       "Es dauert sechs Sätze. Rojda sagt vier davon, Adnan zwei. Der Burgwart hört zu und kaut auf seinem Schnurrbart, den er gar nicht hat.",
+       {
+        "wer": "burgwart",
+        "text": "Du hast also den Hebel gezogen, Radio."
+       },
+       {
+        "wer": "rojda",
+        "text": "Ja."
+       },
+       {
+        "wer": "burgwart",
+        "text": "Und du hast es mir gesagt. Das wiegt mehr. Setz dich her. Kannst mir vorspielen, was du heut aufgenommen hast. Aber nicht das mit dem Knall."
+       },
+       "Jemand am Rand des Kreises hat sehr genau zugehört. Merle hat aufgehört zu zeichnen."
+      ],
+      "gibt": [
+       "g_rojda_offen"
+      ]
+     },
+     {
+      "id": "still",
+      "text": "„Noch nicht. Erst will ich wissen, wer das Gespenst war.“",
+      "zeilen": [
+       "Beide nicken. Erleichtert sehen sie nicht aus. Rojda geht zurück zu ihrer Nische und nimmt den Umweg, damit sie nicht am Sessel vorbeimuss.",
+       "Am Rand des Kreises hat Merle aufgehört zu zeichnen. Dann zeichnet sie weiter."
+      ],
+      "gibt": [
+       "g_rojda_still"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "welche_miete",
+   "zeilen": [
+    "Es ist Viertel nach eins. Paulina hat ein neues Formular ausgeteilt. Alle füllen es aus, bis auf den Burgwart, der ein Haus vom Nikolaus darauf malt.",
+    {
+     "wer": "amar",
+     "text": "Zugesperrt, kein Strom für den Kessel, ein Gespenst. Und dafür haben wir auch noch Miete bezahlt."
+    },
+    "Der Bleistift des Burgwarts bleibt stehen, mitten im Dach.",
+    {
+     "wer": "burgwart",
+     "text": "Welche Miete?"
+    }
+   ],
+   "wenn": [
+    "ereignis:beichte3",
+    "gw_tatzeit",
+    "m_paulina_neu",
+    "m_licht_an",
+    "gw_gespenst",
+    "gw_zweiter_zettel",
+    "gw_jonas_hof",
+    "ereignis:hell3"
+   ],
+   "titel": "Eine einfache Frage",
+   "zu": "an_der_festtafel",
+   "personen": {
+    "jonas": [
+     11.5,
+     14.5
+    ],
+    "burgwart": [
+     4.5,
+     17.5
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,716 @@
+@kapitel minuten=40 start=an_der_festtafel zeit=nacht ende=ereignis:gruen_war_es braucht=gw_welche_miete,gw_reif,gw_jonas_hof nimmt=gw_tomasz_licht,gw_kamil_sah,gw_klo,gw_jonas_raus,gw_tatzeit,gw_gespenst
+# Welche Miete?
+= What rent?
+* Neunzehn Leute haben bezahlt. Nur nicht für diesen Keller.
+= Nineteen people paid. Just not for this cellar.
+
+@vorspann
+„Der Keller“, sagt der Burgwart, „hat nichts gekostet. Keinen Cent. Der Kabel macht mir dafür im Sommer die Lampen fürs Burgfest. So haben wir’s besprochen, mit Handschlag.“
+= “The cellar,” says the warden, “didn’t cost anything. Not a cent. Cables here is doing the lights for my castle fête in the summer. That’s what we agreed, on a handshake.”
+Man hört das Feuer. Man hört, wie Paulina ihren Kugelschreiber aufdrückt.
+= You can hear the fire. You can hear Paulina click her pen.
+Jonas sagt: „Das ist … da gibt es einen ganz einfachen …“ Dann dreht er sich um und geht. Nicht schnell. So, wie man aus einem Raum geht, in dem man gerade etwas zerbrochen hat.
+= Jonas says: “That’s … there’s a very simple …” Then he turns round and leaves. Not fast. The way you leave a room when you have just broken something in it.
+Die Turmtür fällt zu. Und dann reden alle auf einmal.
+= The tower door falls shut. And then everybody talks at once.
+
+@abspann
+Es ist kurz vor zwei. Jonas steht im Turmbogen, blau vor Kälte, und keiner macht ihm Platz am Feuer.
+= It is just before two. Jonas is standing in the tower archway, blue with cold, and nobody makes room for him by the fire.
+Er trägt einen dicken Pullover aus Wolle. Er hat ihn den ganzen Abend getragen. Zum ersten Mal sehen alle, welche Farbe er hat.
+= He is wearing a thick woollen jumper. He has been wearing it all evening. For the first time everybody notices what colour it is.
+
+@personen burgwart=3.5/16.5 diyar=4.5/15.5 adnan=am_punschkessel kamil=15.5/18.5 rojda=an_der_nische emre=12.5/18.5 merle=6.5/18.5 lejla=5.5/18.5 jonas=an_der_dritten_zinne paulina=an_der_festtafel tomasz=12.5/14.5 annika=14.5/13.5 elif=9.5/17.5 zofia=5.5/14.5 henrik=6.5/13.5 berfin=10.5/12.5 dino=platz_dino selin=10.5/15.5 derya=platz_derya amar=9.5/14.5 azad=an_der_fotowand
+
+// ------------------------------------------------------------- Fakten
+@fakt gw_summe schrift bleibt
+# Eintausendfünfundvierzig Euro
+= One thousand and forty-five euros
+Neunzehn Leute, je fünfundfünfzig Euro, überwiesen an Jonas. Du hast nichts bezahlt, du hattest ja Geburtstag. Niemand hat eine Quittung bekommen.
+= Nineteen people, fifty-five euros each, transferred to Jonas. You didn’t pay anything, it was your birthday after all. Nobody got a receipt.
+@fakt gw_berfin_hoerte aussage bleibt
+# „Dreitausend, bis Monatsende“
+= “Three thousand, by the end of the month”
+Berfin war oben bei den Sternen. An der dritten Zinne telefonierte Jonas, von vier vor zwölf an. Sie hörte nur Fetzen. Es ging um Geld, und die andere Seite sagte nein.
+= Berfin was up there with the stars. At the third merlon Jonas was on the phone, from four minutes to twelve on. She only heard snatches. It was about money, and the other person said no.
+@fakt gw_amar_nein aussage bleibt
+# Amar hat auch nein gesagt
+= Amar said no as well
+Nach der Führung wollte Jonas dreitausend Euro von ihm leihen, bis Monatsende. Amar hielt es für einen Scherz und lachte. Jetzt lacht er nicht mehr.
+= After the tour Jonas asked to borrow three thousand euros from him, until the end of the month. Amar took it for a joke and laughed. He isn’t laughing now.
+@fakt gw_selin_leihe aussage bleibt
+# Achthundert Euro seit dem Sommer
+= Eight hundred euros since the summer
+Selin hat sie Jonas geliehen. Zurück kam nichts. Es war der Anfang von etwas, das sie noch niemandem erzählt hat, mit einer Theke und elf Stühlen.
+= Selin lent them to Jonas. Nothing came back. The money was the beginning of something she hasn’t told anybody about yet, with a counter and eleven chairs.
+@fakt gw_freibad aussage bleibt
+# Dienstagvormittag im Freibad
+= Tuesday morning at the open-air pool
+Im September sah Selin Jonas dort auf einer Bank sitzen. Im Anzug, mit Aktentasche. Er aß ein Brot und sah auf die Uhr.
+= In September Selin saw Jonas sitting on a bench there. In a suit, with a briefcase. He was eating a sandwich and looking at his watch.
+@fakt gw_planer schrift bleibt
+# Jonas’ Terminplaner
+= Jonas’s diary
+Seit Juni steht an jedem Werktag „Kundentermin“. Darunter, ganz klein mit Bleistift, steht, wo er wirklich war: Bücherei. Freibad. Parkhaus, oberstes Deck.
+= Since June every working day says “client meeting”. Below it, very small and in pencil, is where he really was: Library. Pool. Car park, top level.
+@fakt gw_seit_juni aussage bleibt
+# Seit Juni
+= Since June
+Jonas hat seine Arbeit verloren. Er ging trotzdem jeden Morgen los, damit es niemand merkt. Die tausend Euro waren für die Miete. Für seine.
+= Jonas lost his job. He still left home every morning so that nobody would notice. The thousand euros were for the rent. His own.
+@fakt gw_jonas_zinne aussage bleibt
+# Jonas war an der dritten Zinne
+= Jonas was at the third merlon
+Nicht im Hof. Er hat dort oben telefoniert, als die Burg dunkel wurde. Mit wem, will er nicht sagen. Er hat den Knall von oben gehört, sagt er, und sich an der Mauer festgehalten.
+= Not in the courtyard. He was up there on the phone when the castle went dark. He won’t say with whom. He heard the bang from above, he says, and held on to the wall.
+@fakt gw_merle_oben aussage bleibt
+# Merle hat Jonas erschreckt
+= Merle gave Jonas a fright
+Sechs vor zwölf stand sie plötzlich hinter ihm auf dem Wehrgang. „Das Klo ist eins tiefer!“, rief er. Dann ging sie wieder hinunter, die große Tasche über der Schulter.
+= At six minutes to twelve she was suddenly standing behind him on the battlements. “The loo’s one floor down!” he shouted. Then she went back down, her big bag over her shoulder.
+@fakt gw_drohung aussage bleibt
+# „Beim Frühstück red ich“
+= “At breakfast I’ll talk”
+Der Burgwart hat Jonas um kurz nach halb zwölf gesagt: Bis zum Frühstück hat er Zeit, es selbst zu erzählen. Danach erzählt es der Burgwart.
+= Shortly after half past eleven the warden told Jonas he had until breakfast to tell the others himself. After that the warden would.
+@fakt gw_turmtuer gedanke bleibt
+# Wer durch die Turmtür ging
+= Who went through the tower door
+Erst Tomasz, hin und zurück. Dann Merle mit der Tasche, dann Jonas mit dem Handy, zuletzt Rojda. Beim Knall waren also drei von euch im Turm und nicht im Gewölbe.
+= First Tomasz, there and back. Then Merle with her bag, then Jonas with his phone, and last of all Rojda. So when it went bang three of you were in the tower and not in the vault.
+@fakt gw_wolle aussage bleibt
+# Jemand streifte an Annika vorbei
+= Somebody brushed past Annika
+Kurz vor dem Schrei, im Dunkeln, an der Säule neben der Turmtür. Eine eiskalte Hand, ein Ärmel aus Wolle. Und es roch nach ausgeblasener Kerze.
+= Just before the scream, in the dark, by the pillar next to the tower door. An ice-cold hand, a woollen sleeve. And there was a smell of blown-out candle.
+@fakt gw_ring ding bleibt amRand
+# Eine kleine blaue Schachtel
+= A small blue box
+Sie lag hinter der Säule und gehört Annika und Tomasz. Du hast nichts gesehen. Du hast wirklich gar nichts gesehen, und du freust dich sehr.
+= It was behind the pillar and belongs to Annika and Tomasz. You saw nothing. You saw nothing at all, and you are very happy.
+
+// ------------------------------------------------------------- Stellen
+@stelle konto4 ort=11.5/15.5
+# Paulinas Kassenbuch
+= Paulina’s cash book
+Sie hat auf der Rückseite der Speisekarte angefangen. Neunzehn Namen, daneben neunzehnmal dieselbe Zahl.
+= She has started on the back of the menu. Nineteen names, and next to them the same number nineteen times.
++griff rechnen4 raetsel=r_summe gibt=gw_summe
+# Die Summe ausrechnen
+= Work out the total
+Du schreibst die Zahl unter den Strich. Jetzt hat sie jeder gesehen. Sie sieht größer aus als vorhin.
+= You write the number below the line. Now everybody has seen it. It looks bigger than it did before.
+
+@stelle mappe4 ort=platz_jonas
+# Jonas’ Platz
+= Jonas’s seat
+Auf dem Stuhl hängt seine Jacke. Er ist ohne Jacke hinausgegangen. Auf dem Tisch liegt die Mappe mit dem Abendplan, laminiert, mit Registern.
+= His jacket is hanging over the chair. He went out without a jacket. On the table lies the folder with the plan for the evening, laminated, with dividers.
++griff planer4 raetsel=r_planer gibt=gw_planer braucht=gw_freibad
+# In der Mappe nachsehen
+= Look in the folder
+Du klappst sie zu und legst die Jacke darüber. Manche Sachen will man gefunden haben, ohne sie gelesen zu haben.
+= You close it and put the jacket on top. There are things you want to have found without having read them.
++griff jacke4 gibt=m_jacke
+# Die Jacke mitnehmen
+= Take the jacket with you
+Sie ist dick und gefüttert. Oben sind es minus vier Grad.
+= It is thick and lined. It is four below zero up there.
+
+@stelle saeule4 ort=15.5/13.5 wenn=thema:annika_ring
+# Die Säule neben der Turmtür
+= The pillar next to the tower door
+Zwischen Säule und Wand ist eine Lücke, gerade breit genug für eine Hand oder für ein Geheimnis.
+= Between the pillar and the wall is a gap, just wide enough for a hand or for a secret.
++griff suchen4 raetsel=r_ring gibt=gw_ring
+# In der Lücke suchen
+= Search the gap
+Du steckst die Schachtel in die Manteltasche, gleich neben Marlies’ Zettel. Heute nicht arbeiten. Heute nur Ringe retten.
+= You put the box in your coat pocket, right next to Marlies’s note. No work today. Only rescuing rings.
+
+@stelle turmtuer4 ort=16.5/12.5
+# Die Turmtür
+= The tower door
+Alle, die gestern Abend irgendwohin wollten, mussten hier durch. Der Boden ist voller Fußspuren aus Ruß, Punsch und Mehl.
+= Anybody who wanted to go anywhere last night had to come through here. The floor is covered in footprints made of soot, punch and flour.
++griff reihen4 raetsel=r_tuer gibt=gw_turmtuer
+# Aufschreiben, wer wann hindurchging
+= Write down who went through and when
+Vier Namen untereinander. Bei dreien fehlt der Rückweg.
+= Four names, one below the other. For three of them there is no way back.
+
+@stelle zinne4 ort=22.5/2.5
+# Die dritte Zinne
+= The third merlon
+Unten im Tal liegt der Nebel wie ein schlafender See. Hier oben gibt es Sterne, Wind und zwei Balken Empfang.
+= Down in the valley the fog lies like a sleeping lake. Up here there are stars, wind and two bars of signal.
+
+@stelle fuenfte4 ort=20.5/1.5
+# Die fünfte Zinne
+= The fifth merlon
+Jemand hat hier lange gestanden. In einer Ritze steckt ein kleines gefaltetes Papier. „Vierhundert Jahre unterwegs“, steht darauf, „und dann sieht dich einer.“ Es reimt sich nicht. Es ist sehr schön. Du steckst es zurück.
+= Somebody stood here for a long time. In a crack is a small folded piece of paper. “Four hundred years on the road,” it says, “and then somebody sees you.” It doesn’t rhyme. It is very beautiful. You put it back.
+
+@stelle kunibert4 ort=an_kunibert
+# Kunibert
+= Kunibert
+Er steht auf seinem Absatz und hält die Hand auf. Im Moment würden ihm viele Leute gern etwas hineinlegen. Tausendfünfundvierzig Euro zum Beispiel.
+= He is standing on his landing, holding out his hand. Just now a lot of people would like to put something in it. One thousand and forty-five euros, for example.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_summe art=schloss
+# Unter dem Strich
+= The bottom line
+Neunzehn Gäste haben bezahlt, jeder fünfundfünfzig Euro. Wie viel ist das zusammen?
+= Nineteen guests paid, fifty-five euros each. How much is that altogether?
+$ loesung: "1045"
+? Rechne erst mit zwanzig Gästen. Dann zieh einen wieder ab.
+= Do the sum for twenty guests first. Then take one away again.
+? Zwanzig mal fünfundfünfzig sind elfhundert.
+= Twenty times fifty-five makes eleven hundred.
+? Elfhundert weniger fünfundfünfzig: eintausendfünfundvierzig.
+= Eleven hundred minus fifty-five: one thousand and forty-five.
+! Paulina nickt. „Stimmt. Ich hatte gehofft, du kommst auf etwas anderes.“
+= Paulina nods. “Correct. I was hoping you’d come up with something else.”
+
+@raetsel r_planer art=handgriff
+# Sechs Monate Kundentermine
+= Six months of client meetings
+Was steht da so klein mit Bleistift?
+= What is that tiny pencil writing?
+$ handgriff: "nahaufnahme"
+$ grund: "schreibtisch"
++ding was=mappe x=50 y=50 gross=3.4
++ding was=stift x=88 y=70 gross=0.9 dreh=30
++fund juni was=zettel x=32 y=36 gross=0.6 sicht=lupe
+# Ein Montag im Juni
+= A Monday in June
+„Kundentermin, neun Uhr.“ Darunter ganz klein: „Bücherei. Tisch am Fenster.“
+= “Client meeting, nine o’clock.” Below it, tiny: “Library. Table by the window.”
++fund september was=zettel x=52 y=56 gross=0.6 sicht=lupe
+# Ein Dienstag im September
+= A Tuesday in September
+„Kundentermin, zehn Uhr.“ Darunter: „Freibad. Bank im Schatten.“
+= “Client meeting, ten o’clock.” Below it: “Pool. Bench in the shade.”
++fund november was=zettel x=70 y=34 gross=0.6 sicht=lupe
+# Der heutige Tag
+= Today
+„Burg.“ Und darunter, ohne Bleistift, mit richtiger Tinte: „Alle da.“
+= “Castle.” And below it, not in pencil but in real ink: “Everybody’s here.”
++ende
+Ein halbes Jahr lang jeden Tag ein Ort, an dem einen niemand fragt. Und heute der einzige, an dem er sein wollte.
+= For half a year, every day a place where nobody asks. And today, the only one where he wanted to be.
+
+@raetsel r_ring art=handgriff
+# Hinter der Säule
+= Behind the pillar
+Leuchte in die Lücke. Annika hält die Luft an.
+= Shine your light into the gap. Annika is holding her breath.
+$ handgriff: "nahaufnahme"
+$ grund: "stein"
+$ licht: "dunkel"
+$ belag: "staub"
++ding was=stein x=20 y=30 gross=1.2
++ding was=stein x=78 y=66 gross=1.4 dreh=40
++fund loeffel was=loeffel x=30 y=66 gross=0.8 sicht=lampe
+# Ein Teelöffel
+= A teaspoon
+Älter als ihr alle zusammen. Merle würde ihn sofort datieren. Heute fragst du sie lieber nicht.
+= Older than all of you put together. Merle would date it at once. Better not to ask her today.
++fund feder was=feder x=62 y=28 gross=0.7 sicht=lampe
+# Die Feder einer Dohle
+= A jackdaw’s feather
+Schwarz mit blauem Glanz. Die Dohlen wohnen im Turm und zahlen auch keine Miete.
+= Black with a blue sheen. The jackdaws live in the tower and don’t pay any rent, either.
++fund ring was=ring x=50 y=74 gross=0.8 sicht=pinsel
+# Eine Schachtel, halb offen
+= A box, half open
+Sie ist beim Knall heruntergerutscht. Innen funkelt etwas, so klein und so entschlossen wie Annika.
+= It slipped down when it went bang. Something is sparkling inside, as small and as determined as Annika.
++ende
+„Du hast nichts gesehen“, flüstert Annika. „Eine Schachtel“, sagst du. „Vermutlich Reißzwecken.“
+= “You didn’t see anything,” whispers Annika. “A box,” you say. “Drawing pins, probably.”
+
+@raetsel r_tuer art=reihe
+# Vier gehen, einer kommt zurück
+= Four go, one comes back
+Annika, Azad und Kamil haben jeder ein Stück gesehen. In welcher Reihenfolge gingen sie durch die Tür?
+= Annika, Azad and Kamil each saw a bit of it. In what order did they go through the door?
++teile
+Tomasz holt die Torte und kommt ohne Torte zurück
+= Tomasz goes to fetch the cake and comes back without it
+Merle geht mit der großen Tasche aufs Klo
+= Merle goes to the loo with her big bag
+Jonas geht mit erhobenem Handy hinaus
+= Jonas goes out holding up his phone
+Rojda geht mit Handylicht und einem Grinsen
+= Rojda goes, with her phone light and a grin
+? Azads Kamera blitzte acht vor zwölf und sieben vor zwölf. Kamil sah vier vor zwölf jemanden.
+= Azad’s camera flashed at eight minutes and seven minutes to twelve. Kamil saw somebody at four minutes to twelve.
+? Tomasz war schon um zehn vor zwölf an der Eisentür.
+= Tomasz was at the iron door as early as ten to twelve.
+? Tomasz, Merle, Jonas, Rojda.
+= Tomasz, Merle, Jonas, Rojda.
+! „Drei fehlen“, sagt Azad leise. „Als es dunkel wurde, haben drei gefehlt, und ich habe die Torte fotografiert.“
+= “Three missing,” says Azad quietly. “When it went dark there were three people missing, and I was taking a picture of the cake.”
+
+// ------------------------------------------------------------- Gespräche
+@gespraech paulina
+paulina: Neunzehn mal fünfundfünfzig. Ich habe ihn nach der Quittung gefragt. Dreimal. Er sagte: „Kommt noch.“ Das sagt man, wenn nichts mehr kommt.
+= Nineteen times fifty-five. I asked him for the receipt. Three times. He said: “It’s on its way.” That’s what people say when nothing’s on its way.
++thema stiftung4
+# Wusstest du, dass der Keller umsonst war?
+= Did you know the cellar was free?
+paulina: Ich wusste, dass er im November gar nicht vermietet wird. Das steht auf der Seite der Stiftung. Ich dachte, Jonas hätte eine Ausnahme verhandelt. Ich war sogar stolz auf ihn.
+= I knew it isn’t let at all in November. It says so on the foundation’s website. I thought Jonas had negotiated an exception. I was even proud of him.
++thema sanft4 wenn=gw_planer gibt=m_paulina_mild
+# Du bist gar nicht wütend.
+= You’re not even angry.
+Paulina nimmt die Brille ab. Ohne Brille sieht sie aus wie jemand, der gern einmal unordentlich wäre.
+= Paulina takes off her glasses. Without them she looks like somebody who would quite like to be untidy for once.
+paulina: Ich habe gekündigt. Vor drei Wochen. Meine Eltern denken, ich bin noch da. Jeden Sonntag fragt mein Vater, wie es dem Chef geht, und ich sage: gut. Ihm geht es ja gut.
+= I’ve handed in my notice. Three weeks ago. My parents think I’m still there. Every Sunday my father asks how the boss is, and I say: fine. And he is fine.
+paulina: Ich weiß, wie das ist, Jonas zu sein. Nur mit Belegen.
+= I know what it’s like to be Jonas. Only with receipts.
++nichts
+paulina: Das buche ich unter Sonstiges.
+= I’ll enter that under miscellaneous.
+
+@gespraech selin
+selin: Ich habe nichts gesagt. An deinem Geburtstag wollte ich nichts sagen. Jetzt haben alle etwas gesagt, und ich stehe da wie jemand, der es gewusst hat.
+= I didn’t say anything. I didn’t want to, not on your birthday. Now everybody else has, and I’m standing here like somebody who knew.
++thema leihe4 gibt=gw_selin_leihe
+# Was hast du gewusst?
+= What did you know?
+selin: Er schuldet mir achthundert Euro. Seit dem Sommer. Er sagte, eine Woche. Ich habe ihm keinen Vertrag gemacht. Ich! Keinen Vertrag!
+= He owes me eight hundred euros. Since the summer. He said one week. I didn’t draw up a contract. Me! No contract!
+ich: Wofür war das Geld gedacht? Vorher?
+= What was the money for? Originally?
+Sie sieht sich um. Dann flüstert sie, und ihr ganzes Gesicht wird jünger.
+= She looks round. Then she whispers, and her whole face grows younger.
+selin: Für ein Café. Elf Stühle. Keiner passt zum anderen. Wenn du das meinen Eltern erzählst, kündige ich dir die Freundschaft. Fristlos.
+= For a café. Eleven chairs. None of them matching. If you tell my parents, I’ll terminate our friendship. Without notice.
++thema bad4 gibt=gw_freibad
+# Ist dir an Jonas sonst etwas aufgefallen?
+= Have you noticed anything else about Jonas?
+selin: Einmal. Im September, ein Dienstag, vormittags. Ich hatte frei. Er saß im Freibad auf einer Bank. Im Anzug. Neben ihm hüpften Kinder ins Wasser, und er aß ein Brot und sah auf die Uhr, als hätte er gleich einen Termin.
+= Once. In September, a Tuesday, in the morning. I had the day off. He was sitting on a bench at the open-air pool. In a suit. Children were jumping into the water next to him, and he was eating a sandwich and looking at his watch as if he had an appointment in a minute.
+selin: Ich bin hintenherum gegangen, damit er mich nicht sieht. Das war falsch, oder?
+= I went round the back so that he wouldn’t see me. That was wrong, wasn’t it?
++nichts
+selin: Das ändert nichts an der Bilanz.
+= That doesn’t change the balance.
+
+@gespraech amar
+amar: Ich rede jetzt einmal nicht über Immobilien. Ist dir das aufgefallen?
+= For once I’m not talking about property. Have you noticed?
++thema dreitausend4 gibt=gw_amar_nein
+# Hat Jonas dich auch gefragt?
+= Did Jonas ask you as well?
+amar: Nach der Führung. Dreitausend, bis Monatsende. Er hat gegrinst dabei. Und ich habe gesagt: „Dafür kriegst du nicht einmal einen Stellplatz.“ Ich fand mich lustig.
+= After the tour. Three thousand, by the end of the month. He was grinning as he said it. And I said: “You wouldn’t even get a parking space for that.” I thought I was funny.
+Er dreht an einem Manschettenknopf. „Er hat mitgelacht. Er ist wirklich sehr höflich.“
+= He fiddles with a cufflink. “He laughed along. He’s really very polite.”
++nichts
+amar: Zeig mir das bei Tageslicht.
+= Show me in daylight.
+
+@gespraech adnan
+adnan: Ich hab’s gewusst. Also nicht gewusst. Als er das mit der Miete ins Mikrofon gerufen hat, da hat es bei mir geklingelt. Ich hab ihn angesehen, und er hat weggesehen.
+= I knew. I mean, I didn’t know. When he shouted that about the rent into the microphone, it rang a bell with me. I looked at him, and he looked away.
+adnan: Und ich hab nichts gesagt. Weil es dein Geburtstag war. Weißt du, wie viele Leute heute nichts gesagt haben, weil dein Geburtstag war?
+= And I didn’t say anything. Because it was your birthday. Do you know how many people didn’t say anything today because it was your birthday?
++nichts
+adnan: Jonas fragen. Nicht mich. Und nimm ihm die Jacke mit.
+= Ask Jonas. Not me. And take him his jacket.
+
+@gespraech burgwart
+burgwart: Hab ich was Falsches gefragt?
+= Did I ask something wrong?
++thema fruehstueck4 gibt=gw_drohung
+# Du hast es schon vorher gewusst.
+= You already knew.
+burgwart: Seit halb neun. Der Kabel hat’s mir erklärt, was die da klatschen. Ich hab den Zeitplan beiseitegenommen, unten am Kellerhals. Hab gesagt: Bis zum Frühstück erzählst du’s ihnen. Sonst red ich.
+= Since half past eight. Cables explained to me what they were all clapping about. I took Schedule aside, down by the cellar steps. I said: You tell them by breakfast. Or I will.
+ich: Das ist eine Drohung.
+= That’s a threat.
+burgwart: Das ist eine Frist. Manche brauchen eine. Ich hab auch mal eine gebraucht.
+= That’s a deadline. Some people need one. I needed one once.
+Er sagt nicht, wofür. Die Erbsen knistern.
+= He doesn’t say what for. The peas crackle.
++thema schlag4
+# Kann es Jonas gewesen sein, in der Speisekammer?
+= Could it have been Jonas, in the pantry?
+burgwart: Kann. Kann. Kann auch der Weihnachtsmann gewesen sein. Ich hab ein Handgelenk gehabt, keinen Ausweis.
+= Could. Could. Could have been Father Christmas. I had hold of a wrist, not an identity card.
++zeige gw_seit_juni
+burgwart: Seit Juni. Und jeden Morgen los mit der Tasche. So.
+= Since June. And off every morning with his bag. I see.
+burgwart: Wie sie die Grube zugemacht haben, bin ich noch drei Wochen jeden Morgen um fünf runter zum Schacht. Da war gar nichts mehr. Nur ein Zaun. Hab ich auch keinem erzählt. Bis grad.
+= When they shut the mine I still went down to the shaft at five every morning for three weeks. There was nothing there any more. Just a fence. I never told anybody, either. Until now.
++nichts
+burgwart: Weg damit. Ich werd gleich wieder geweckt.
+= Take it away. I’m about to be woken up again.
+
+@gespraech diyar
+diyar: Auf einer Skala von eins bis zehn: Wie wütend sind alle? Ich frage beruflich.
+= On a scale from one to ten: how angry is everyone? I’m asking professionally.
++nichts
+diyar: Kein Notfall. Aber draußen sind minus vier Grad, und da oben steht einer ohne Jacke. Das ist einer.
+= Not an emergency. But it’s four below zero outside, and there’s somebody up there without a jacket. That is one.
+
+@gespraech berfin
+berfin: Er friert da oben. Ich habe ihm meine Handschuhe angeboten. Er sagte: „Danke, ich bin im Zeitplan.“
+= He’s freezing up there. I offered him my gloves. He said: “Thanks, I’m on schedule.”
++thema gehoert4 gibt=gw_berfin_hoerte
+# Du warst vor Mitternacht auch oben. Was hast du gehört?
+= You were up there before midnight, too. What did you hear?
+berfin: Eigentlich darf ich gar nicht dort gewesen sein. Der Burgwart hat es verboten. Aber der Himmel hat es erlaubt.
+= I’m not really supposed to have been there. The warden said no. But the sky said yes.
+berfin: Jonas hat telefoniert. „Dreitausend“, hat er gesagt. „Bis Monatsende.“ Dann lange nichts. Dann: „Nein, schon gut. Schon gut, Kleiner.“ So hat er mit noch keinem von uns geredet.
+= Jonas was on the phone. “Three thousand,” he said. “By the end of the month.” Then nothing for a long time. Then: “No, it’s all right. It’s all right, little one.” He’s never talked to any of us like that.
++thema zettel4 wenn=stelle:fuenfte4
+# An der fünften Zinne steckt ein Zettel.
+= There’s a slip of paper at the fifth merlon.
+Berfin wird so rot, dass man damit Schiffe warnen könnte.
+= Berfin turns so red you could warn ships with it.
+berfin: Das ist … Altpapier. Astronomisches Altpapier.
+= That’s … waste paper. Astronomical waste paper.
+ich: Es ist das schönste Geschenk, das ich heute nicht bekommen habe.
+= It’s the nicest present I didn’t get today.
+Sie sagt nichts. Aber sie leuchtet noch eine ganze Weile nach.
+= She says nothing. But she goes on glowing for quite some time.
++nichts
+berfin: Das ist mir zu irdisch.
+= That’s too earthly for me.
+
+@gespraech annika
+Annika steht mit dem Rücken an der Säule. Sie lächelt, als würde sie gleich fotografiert, und tastet hinter sich mit einer Hand die Wand ab.
+= Annika is standing with her back to the pillar. She is smiling as if she were about to have her picture taken, and feeling along the wall behind her with one hand.
++thema ring
+# Suchst du etwas?
+= Are you looking for something?
+annika: Nein! Ja. Eine Schachtel. Klein. Blau. Also wirklich blau, nicht so ein halbes Blau. Ich habe sie hinter die Säule gestellt, und jetzt ist sie weg, und wenn ein gewisser Koch das erfährt, zählt er bis minus tausend.
+= No! Yes. A box. Small. Blue. Really blue, not one of those half-hearted blues. I put it behind the pillar, and now it’s gone, and if a certain cook finds out he’ll count to minus a thousand.
+ich: Was ist drin?
+= What’s in it?
+annika: Reißzwecken.
+= Drawing pins.
++zeige gw_ring gibt=gw_wolle
+Du drückst ihr die Schachtel in die Hand, ohne hinzusehen. Sie hält sie fest, und dann hält sie dich fest.
+= You press the box into her hand without looking. She holds it tight, and then she holds you tight.
+annika: Du bekommst auch etwas. Ich habe es bis eben nicht wichtig gefunden. Kurz vor dem Schrei ist hier jemand vorbei. Ganz dicht. Ich habe keine Farbe gesehen, es war ja schwarz.
+= You’re getting something in return. I didn’t think it was important until just now. Just before the scream somebody came past here. Really close. I didn’t see a colour, it was black after all.
+annika: Aber die Hand war eiskalt. Und der Ärmel war aus Wolle, so ein dickes Muster. Und es roch wie an Geburtstagen. Direkt nach dem Pusten.
+= But the hand was ice-cold. And the sleeve was woollen, a thick pattern. And it smelled like birthdays. Right after the candles have been blown out.
++nichts
+annika: Das ist nicht die Farbe, die ich suche.
+= That’s not the colour I’m looking for.
+
+@gespraech tomasz
+tomasz: Es gibt Suppe. Linsen. Wer wütend ist, soll erst essen. Das hat meine Oma gesagt, und die war sehr oft wütend.
+= There’s soup. Lentil. If you’re angry you should eat first. That’s what my gran used to say, and she was angry a lot.
++thema weg4
+# Wann warst du an der Eisentür?
+= When were you at the iron door?
+tomasz: Zehn vor zwölf. Hin, Psst, zurück. Danach stand ich hier und habe Kerzen gezählt. Frag Annika. Also, frag sie nicht. Sie hat mich nur zufällig angesehen. Die ganze Zeit.
+= Ten to twelve. There, shh, back. After that I stood here counting candles. Ask Annika. I mean, don’t. She just happened to be looking at me. The whole time.
++nichts
+tomasz: Fehlt da noch Salz, ganz ehrlich?
+= Honestly, does it need more salt?
+
+@gespraech azad
+azad: Hier. Acht vor zwölf: Merle, von hinten, mit der Tasche. Sieben vor zwölf: Jonas, von hinten, mit dem Handy. Dann habe ich die Torte im Kopf gehabt und die Kamera weggelegt.
+= Here. Eight minutes to twelve: Merle, from behind, with the bag. Seven minutes to twelve: Jonas, from behind, with the phone. Then I had the cake on my mind and put the camera down.
++thema blick4
+# Wie sah Jonas aus?
+= How did Jonas look?
+azad: Von hinten sehen alle gleich aus. Aber er hat die Schultern hochgezogen. So steht man nicht, wenn man frische Luft will. So steht man vor einer Prüfung.
+= From behind everybody looks the same. But he had his shoulders hunched. You don’t stand like that if you want fresh air. You stand like that before an exam.
++nichts
+azad: Unscharf. Leider.
+= Out of focus. Sorry.
+
+@gespraech kamil
+kamil: Na ja. Eintausendfünfundvierzig. Dafür baue ich einen Tisch. Einen guten. An dem kann man dann darüber reden.
+= Well, yeah. One thousand and forty-five. I could build a table for that. A good one. Then you could sit at it and talk about all this.
++nichts
+kamil: Hm. Kiefer.
+= Hm. Pine.
+
+@gespraech elif
+elif: Rechtlich heißt das Betrug. Menschlich heißt das wahrscheinlich etwas anderes. Hör ihn an, bevor du dich entscheidest. Und nimm keine Aussage von jemandem mit blauen Lippen auf.
+= Legally that’s called fraud. In human terms it’s probably called something else. Hear him out before you make up your mind. And don’t take a statement from anybody with blue lips.
++nichts
+elif: Nicht zur Sache.
+= Not relevant.
+
+@gespraech derya
+derya: Ich habe die Deko bezahlt. Und die Suppe. Und den Kessel. Es macht nichts. Ich sage es dir nur, weil gerade alle rechnen, und in der Rechnung fehlt etwas.
+= I paid for the decorations. And the soup. And the urn. It doesn’t matter. I’m only telling you because everybody’s doing sums just now, and there’s something missing from the sum.
+ich: Wie viel hast du ausgegeben?
+= How much did you spend?
+derya: Das ist abgedeckt.
+= It’s covered.
++nichts
+derya: Ich habe gerade eine andere Schadensmeldung.
+= I’m dealing with another claim just now.
+
+@gespraech lejla
+lejla: Es gibt Vögel, die tun so, als wäre ihr Flügel gebrochen. Damit niemand das Nest findet. Ich glaube, Jonas ist so ein Vogel.
+= There are birds that pretend to have a broken wing. So that nobody finds the nest. I think Jonas is that kind of bird.
++nichts
+lejla: Das ist kein Tier. Das ist nur ein Ding.
+= That isn’t an animal. It’s just a thing.
+
+@gespraech merle
+Merle hat ihr Heft zugeklappt. Sie sieht zur Turmtür.
+= Merle has closed her notebook. She is looking at the tower door.
+merle: Er hätte es doch einfach sagen können. Warum hat er nicht einfach …
+= He could just have said so. Why didn’t he just …
+Sie hört mitten im Satz auf. Sie sieht aus, als hätte sie sich selbst reden gehört.
+= She stops in mid-sentence. She looks as if she had heard herself speak.
++zeige gw_merle_oben
+merle: Ja. Ich habe ihn erschreckt. Er hat mich auch erschreckt. Danach bin ich gleich wieder hinunter. Frag ihn. Ich war oben.
+= Yes. I gave him a fright. He gave me one, too. Then I went straight back down. Ask him. I was up there.
+Bis eben hatte sie den Wehrgang nicht erwähnt. Sie sagt es wie jemand, der einen Stempel zeigt.
+= She says it like somebody showing a stamp.
++nichts
+merle: Später, ja? Bitte später.
+= Later, all right? Please, later.
+
+@gespraech rojda
+rojda: Hörst du das? Neunzehn Leute sind wütend, und keiner sagt es. Das klingt wie ein Kühlschrank.
+= Can you hear that? Nineteen people are angry, and nobody’s saying so. It sounds like a fridge.
++nichts
+rojda: Stumm. Tut mir leid.
+= Mute. Sorry.
+
+@gespraech emre
+emre: Dieser Auftritt. „Leute.“ Und dann nichts. Das war die ehrlichste Szene des Abends, und ausgerechnet die hat er nicht geprobt.
+= What an entrance. “People.” And then nothing. That was the most honest scene of the whole evening, and it’s the only one he didn’t rehearse.
++nichts
+emre: Gestrichen.
+= Cut.
+
+@gespraech henrik
+henrik: Eine Biene, die nichts mehr trägt, fliegt trotzdem jeden Morgen aus. Sie weiß nicht, wie man damit aufhört.
+= A bee that has nothing left to carry still flies out every morning. It doesn’t know how to stop.
++nichts
+henrik: Nadelholz. Uninteressant.
+= Softwood. Not interesting.
+
+@gespraech dino
+dino: Ich gehe da nicht hinauf. Nicht wegen Jonas. Wegen … der Statik. Der Statik in meinen Knien.
+= I’m not going up there. Not because of Jonas. Because of … the statics. The statics in my knees.
++nichts
+dino: Wackelt.
+= Wobbly.
+
+@gespraech zofia
+zofia: Manche Tiere gehen weg, wenn sie krank sind. Damit es die anderen nicht merken. Man darf ihnen nicht hinterherrufen. Man muss sich nur danebensetzen.
+= Some animals go away when they’re ill. So that the others won’t notice. You mustn’t call after them. You just have to go and sit next to them.
++nichts
+zofia: Keine Fährte.
+= Not a trail.
+
+@gespraech jonas
+Jonas lehnt an der dritten Zinne. Er zittert so sehr, dass seine große Uhr klappert.
+= Jonas is leaning against the third merlon. He is shivering so hard that his big watch is rattling.
+jonas: Zwei Minuten. Ich brauche nur zwei Minuten. Ich habe gleich einen Plan.
+= Two minutes. I just need two minutes. I’ll have a plan in a moment.
++thema kalt4 wenn=m_jacke gibt=m_jonas_warm
+# Ihm die Jacke umlegen
+= Put the jacket round his shoulders
+Er lässt es geschehen. Dann zieht er den Reißverschluss bis ganz nach oben, bis über das Kinn, als könnte man sich darin verstecken.
+= He lets you. Then he pulls the zip right up to the top, over his chin, as if it were possible to hide in there.
+jonas: Danke. Das stand nicht auf dem Plan.
+= Thanks. That wasn’t on the plan.
++nichts
+jonas: Nicht das. Bitte. Alles, nur nicht noch das.
+= Not that. Please. Anything, just not that as well.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_jonas4 person=jonas wenn=m_jonas_warm,gw_berfin_hoerte,gw_planer,gw_summe gibt=gw_seit_juni,gw_jonas_zinne,gw_merle_oben geduld=5
+# An der dritten Zinne
+= At the third merlon
++runde
+? Er sagt immer noch, er sei im Hof gewesen. Der Reif weiß es besser.
+= He still says he was in the courtyard. The frost knows better.
+jonas: Also gut. Punkt eins. Ich war frische Luft schnappen.
+= All right. Point one. I was getting some fresh air.
+++satz bricht=gw_reif
+# Als es knallte, war ich unten im Hof, beim Brunnen.
+= When it went bang I was down in the courtyard, by the well.
+> jonas: Beim Brunnen. Sehr schöner Brunnen. Solide.
+= By the well. Very nice well. Solid.
+! ich: Auf dem Hof liegt Reif. Darin sind die Spuren des Burgwarts. Sonst keine.
+= There’s frost in the courtyard. The warden’s tracks are in it. Nobody else’s.
+! jonas: Ich hätte einmal durchlaufen sollen. Daran habe ich nicht gedacht. Ich denke sonst an alles.
+= I should have walked across it once. I didn’t think of that. I usually think of everything.
+++satz
+# Merle kann bezeugen, dass ich draußen war.
+= Merle can confirm I was outside.
+> jonas: Sie stand plötzlich hinter mir. Sechs vor zwölf. Ich hätte fast das Handy ins Tal geworfen. „Das Klo ist eins tiefer!“, habe ich gerufen. Da ist sie wieder runter, mit ihrer Riesentasche.
+= She was suddenly standing behind me. Six minutes to twelve. I nearly threw my phone into the valley. “The loo’s one floor down!” I shouted. So she went back down, with that giant bag of hers.
+++satz
+# Ich bin gegen Kunibert gelaufen, nicht gegen den Burgwart.
+= I ran into Kunibert, not into the warden.
+> jonas: Vor allen Leuten! Mit Schrei! Das war die einzige Rüstung, der ich heute etwas getan habe.
+= In front of everybody! With a scream! That’s the only thing I hit today.
++runde
+? Hier oben gibt es Netz. Und Berfin hat gute Ohren.
+= There is a signal up here. And Berfin has good ears.
+jonas: Gut. Ich war hier. Ich wollte allein sein.
+= Fine. I was here. I wanted to be alone.
+++satz bricht=gw_berfin_hoerte
+# Ich habe nur in den Himmel geschaut.
+= I was only looking at the sky.
+> jonas: Sterne. Es gibt sehr viele. Ich wollte sie einmal durchzählen.
+= Stars. There are an awful lot of them. I wanted to do a count.
+! ich: „Dreitausend. Bis Monatsende.“ Und dann: „Schon gut, Kleiner.“
+= “Three thousand. By the end of the month.” And then: “It’s all right, little one.”
+! jonas: Ich habe telefoniert. Ja. Bis es dunkel wurde. Mit wem, sage ich nicht. Der hat genug eigene Sorgen, und er soll nicht auch noch in deinem Notizbuch stehen.
+= I was on the phone. Yes. Until it went dark. I’m not saying who with. They’ve got enough worries of their own, and I don’t want them ending up in your notebook on top of that.
+++satz
+# Den Knall habe ich gehört.
+= I heard the bang.
+> jonas: Von oben klingt es, als würde die Burg niesen. Und dann war alles weg. Ich habe mich an die Mauer gehalten und gewartet, dass jemand sagt: Das gehört zum Programm.
+= From up here it sounds as if the castle had sneezed. And then everything was gone. I held on to the wall and waited for somebody to say: That’s part of the programme.
+++satz
+# Den Taler habe ich nicht genommen.
+= I didn’t take the thaler.
+> jonas: Ich habe viel falsch gemacht. Aber ich beklaue keinen alten Mann.
+= I’ve done a lot of things wrong. But I don’t steal from an old man.
++runde
+? Er sagt, das Geld sei bloß durcheinandergeraten. Sein Planer sagt etwas anderes.
+= He says the money just got mixed up. His diary says something else.
+jonas: Und das mit der Miete klärt sich. Am Montag. Ich habe Montag einen Kundentermin, danach überweise ich alles zurück.
+= And that business with the rent will sort itself out. On Monday. I’ve got a client meeting on Monday, and after that I’ll pay everything back.
+++satz bricht=gw_planer,gw_freibad
+# Am Montag habe ich einen Kundentermin.
+= I’ve got a client meeting on Monday.
+> jonas: In Göttingen. Großes Krankenhaus. Sehr interessiert.
+= In Göttingen. Big hospital. Very interested.
+! ich: In der Bücherei? Oder im Freibad? Das hat aber schon zu, Jonas.
+= At the library? Or at the pool? That’s closed for the winter, Jonas.
+! jonas: Du hast in meinen Planer gesehen.
+= You looked in my diary.
+! ich: Ja. Es tut mir leid.
+= Yes. I’m sorry.
+! jonas: Nein. Gut. Gut, dass es einer gelesen hat. Ich kann das Wort nämlich nicht sagen. Ich übe es seit Juni.
+= No. Good. I’m glad somebody’s read it. You see, I can’t say the word. I’ve been practising since June.
+++satz
+# In der Rede habe ich nicht gelogen.
+= I didn’t lie in my speech.
+> jonas: Ich habe gerufen: „Die Miete ist bezahlt.“ Das stimmt. Sie ist bezahlt. Nur nicht diese.
+= I shouted: “The rent is paid.” That’s true. It is paid. Just not this one.
+++satz bricht=gw_summe
+# Es waren nur ein paar Euro.
+= It was only a few euros.
+> jonas: Peanuts. Rundungsfehler.
+= Peanuts. A rounding error.
+! ich: Eintausendfünfundvierzig. Welche Miete war das, Jonas?
+= One thousand and forty-five. What rent was that, Jonas?
+! jonas: Meine.
+= Mine.
++falsch
+jonas: Das passt nicht in den Ablauf.
+= That doesn’t fit the schedule.
+jonas: Nein. Falscher Punkt auf der Liste.
+= No. Wrong item on the list.
++abbruch
+Jonas sagt, er müsse kurz etwas nachsehen, und starrt auf seine Uhr. Sie ist stehen geblieben. Du wartest, bis er es selbst merkt. Dann fangt ihr noch einmal an.
+= Jonas says he just has to check something, and stares at his watch. It has stopped. You wait until he notices for himself. Then you start again.
++ende
+jonas: Sie haben im Juni die ganze Abteilung zugemacht. Freitags. Mit Kuchen. Und am Montag bin ich aufgestanden und losgegangen, wie immer. Ich wollte es euch am Dienstag sagen. Und dann war schon wieder Montag.
+= They closed the whole department in June. On a Friday. With cake. And on the Monday I got up and left the house as always. I was going to tell you on the Tuesday. And then it was Monday again.
+jonas: Ihr ruft mich an, wenn ihr einen Plan braucht. Wenn ich keinen mehr habe, wofür ruft ihr dann an?
+= You all ring me when you need a plan. If I haven’t got one any more, what will you ring me for?
+
+// ------------------------------------------------------------- Ziele
+@ziel z_geld4 fertig=gw_summe
+# Finde heraus, worüber hier alle so wütend sind.
+= Find out what everybody is so angry about.
+? Paulina rechnet an der Festtafel. Hilf ihr mit der Summe.
+= Paulina is doing sums at the banquet table. Help her with the total.
+@ziel z_jonas4 fertig=gw_berfin_hoerte,gw_planer,m_jacke
+# Finde heraus, was mit Jonas los ist.
+= Find out what is going on with Jonas.
+? Frag Selin und Amar. Berfin war in der Nacht auch auf dem Wehrgang.
+= Ask Selin and Amar. Berfin was on the battlements that night, too.
+? Selin hat Jonas an einem Dienstag gesehen. Danach lohnt sich ein Blick in die Mappe an seinem Platz.
+= Selin saw Jonas on a Tuesday. After that the folder at his seat is worth a look.
+? Und nimm ihm seine Jacke mit.
+= And take him his jacket.
+@ziel z_zinne4 wenn=gw_berfin_hoerte,gw_planer,m_jacke,gw_summe fertig=gw_seit_juni
+# Geh zu Jonas hinauf.
+= Go up to Jonas.
+? Durch den Turm bis ganz nach oben, zur dritten Zinne. Gib ihm zuerst die Jacke.
+= Through the tower all the way to the top, to the third merlon. Give him the jacket first.
+@ziel z_tuer4 fertig=gw_turmtuer
+# Halte fest, wer vor Mitternacht das Gewölbe verlassen hat.
+= Make a note of who left the vault before midnight.
+? Sieh dir die Turmtür an. Azad und Kamil haben etwas gesehen.
+= Look at the tower door. Azad and Kamil saw something.
+@ziel z_annika4 fertig=gw_wolle
+# Hilf Annika. Frag nicht, wobei.
+= Help Annika. Don’t ask what with.
+? Sie steht an der Säule neben der Turmtür und sucht etwas Kleines, Blaues.
+= She is standing by the pillar next to the tower door, looking for something small and blue.
+? Gib ihr, was du hinter der Säule gefunden hast.
+= Give her what you found behind the pillar.
+@ziel z_frist4 fertig=gw_drohung
+# Frag den Burgwart, seit wann er es weiß.
+= Ask the warden how long he has known.
+? Er sitzt am Kamin.
+= He is sitting by the fire.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis was_sagen wenn=gw_seit_juni
+# Zwei Balken Empfang
+= Two bars of signal
+Ihr steht nebeneinander und seht ins Tal. Irgendwo unter dem Nebel schläft eine Stadt, und niemand dort weiß, dass Jonas keinen Plan hat.
+= You stand side by side and look down into the valley. Somewhere under the fog a town is asleep, and nobody there knows that Jonas hasn’t got a plan.
+jonas: Die da unten werden fragen. Was sagst du ihnen?
+= The others will ask. What are you going to tell them?
++wahl
+# Was sagst du Jonas?
+= What do you say to Jonas?
+++option offen gibt=g_jonas_offen
+# „Wir sagen es ihnen jetzt. Du redest, ich stehe daneben.“
+= “We’ll tell them now. You talk, I’ll stand next to you.”
+jonas: Und wenn mir das Wort nicht einfällt?
+= And if I can’t get the word out?
+ich: Dann sage ich es. Es ist kein schlimmes Wort, Jonas. Es hat nur zu lange im Schrank gelegen.
+= Then I’ll say it. It isn’t a terrible word, Jonas. It’s just been in the cupboard for too long.
+Er nickt. Dann stellt er seine Uhr. Zum ersten Mal in dieser Nacht nicht vor, sondern zurück.
+= He nods. Then he sets his watch. For the first time that night not forwards, but back.
+++option still gibt=g_jonas_still
+# „Dass du einen Grund hast. Und dass du ihn selbst erzählst. Beim Frühstück.“
+= “That you had a reason. And that you’ll tell them yourself. At breakfast.”
+jonas: Das wird ihnen nicht reichen.
+= That won’t be enough for them.
+ich: Nein. Aber mir reicht es.
+= No. But it’s enough for me.
+Er sieht dich an, als hättest du ihm etwas geliehen und keine Frist dazu gesagt.
+= He looks at you as if you had lent him something and not mentioned a deadline.
+
+@ereignis gruen_war_es wenn=ereignis:was_sagen,gw_turmtuer,gw_wolle,gw_drohung,gw_merle_oben zu=an_der_festtafel
+# Der Burgwart spricht im Schlaf
+= The warden talks in his sleep
+Diyars Handy piept. Der Burgwart blinzelt nicht einmal.
+= Diyar’s phone beeps. The warden doesn’t even blink.
+diyar: Aufwachen. Was ist deine Lieblingsfarbe?
+= Wake up. What’s your favourite colour?
+burgwart: Grün.
+= Green.
+Er brummt es, ganz weit unten aus dem Halbschlaf heraus. „Grün war’s. Wolle. Unter dem Laken.“
+= He mutters it from deep down in his half-sleep. “Green it was. Wool. Under the sheet.”
+Dann schlägt er die Augen auf. Er sieht, dass zwanzig Leute ihn ansehen. Und er sieht aus wie jemand, der gerade seinen Hausschlüssel in einen Brunnen geworfen hat.
+= Then he opens his eyes. He sees twenty people looking at him. And he looks like somebody who has just dropped his house key into a well.
+burgwart: Hab ich was gesagt?
+= Did I say something?
+Hinter dir geht die Turmtür auf.
+= Behind you the tower door opens.
++personen jonas=16.5/13.5

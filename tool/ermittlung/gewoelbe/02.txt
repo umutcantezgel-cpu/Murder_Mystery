@@ -224,7 +224,7 @@ Du gehst am Rand entlang, damit du nichts zertrittst. Auf halbem Weg fällt dir 
 @stelle tor2 ort=11.5/6.5 wenn=ereignis:wach gibt=m_tor_zu
 # Das Burgtor
 = The castle gate
-Zu. Du rüttelst daran, und es rüttelt höflich zurück. Von innen geht es auch nur mit dem Schlüssel. Das hat er dir schon heute Mittag erklärt, sehr stolz.
+Zu. Du rüttelst daran, und es rüttelt höflich zurück. Von innen geht es auch nur mit dem Schlüssel. Das hat er dir schon am Nachmittag erklärt, sehr stolz.
 = Locked. You rattle it, and it politely rattles back. It won’t open from the inside without the key, either. He told you so himself this afternoon, very proudly.
 
 @stelle haus2 ort=vor_torhaus wenn=ereignis:wach

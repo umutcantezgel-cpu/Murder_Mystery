@@ -1,0 +1,1527 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_04",
+ "akte": "gewoelbe",
+ "nr": 4,
+ "titel": "Welche Miete?",
+ "untertitel": "Neunzehn Leute haben bezahlt. Nur nicht für diesen Keller.",
+ "minuten": 40,
+ "start": "an_der_festtafel",
+ "zeit": "nacht",
+ "braucht": [
+  "gw_welche_miete",
+  "gw_reif",
+  "gw_jonas_hof"
+ ],
+ "nimmt": [
+  "gw_tomasz_licht",
+  "gw_kamil_sah",
+  "gw_klo",
+  "gw_jonas_raus",
+  "gw_tatzeit",
+  "gw_gespenst"
+ ],
+ "ende": [
+  "ereignis:gruen_war_es"
+ ],
+ "vorspann": [
+  "„Der Keller“, sagt der Burgwart, „hat nichts gekostet. Keinen Cent. Der Kabel macht mir dafür im Sommer die Lampen fürs Burgfest. So haben wir’s besprochen, mit Handschlag.“",
+  "Man hört das Feuer. Man hört, wie Paulina ihren Kugelschreiber aufdrückt.",
+  "Jonas sagt: „Das ist … da gibt es einen ganz einfachen …“ Dann dreht er sich um und geht. Nicht schnell. So, wie man aus einem Raum geht, in dem man gerade etwas zerbrochen hat.",
+  "Die Turmtür fällt zu. Und dann reden alle auf einmal."
+ ],
+ "abspann": [
+  "Es ist kurz vor zwei. Jonas steht im Turmbogen, blau vor Kälte, und keiner macht ihm Platz am Feuer.",
+  "Er trägt einen dicken Pullover aus Wolle. Er hat ihn den ganzen Abend getragen. Zum ersten Mal sehen alle, welche Farbe er hat."
+ ],
+ "personen": {
+  "burgwart": [
+   3.5,
+   16.5
+  ],
+  "diyar": [
+   4.5,
+   15.5
+  ],
+  "adnan": "am_punschkessel",
+  "kamil": [
+   15.5,
+   18.5
+  ],
+  "rojda": "an_der_nische",
+  "emre": [
+   12.5,
+   18.5
+  ],
+  "merle": [
+   6.5,
+   18.5
+  ],
+  "lejla": [
+   5.5,
+   18.5
+  ],
+  "jonas": "an_der_dritten_zinne",
+  "paulina": "an_der_festtafel",
+  "tomasz": [
+   12.5,
+   14.5
+  ],
+  "annika": [
+   14.5,
+   13.5
+  ],
+  "elif": [
+   9.5,
+   17.5
+  ],
+  "zofia": [
+   5.5,
+   14.5
+  ],
+  "henrik": [
+   6.5,
+   13.5
+  ],
+  "berfin": [
+   10.5,
+   12.5
+  ],
+  "dino": "platz_dino",
+  "selin": [
+   10.5,
+   15.5
+  ],
+  "derya": "platz_derya",
+  "amar": [
+   9.5,
+   14.5
+  ],
+  "azad": "an_der_fotowand"
+ },
+ "fakten": [
+  {
+   "id": "gw_summe",
+   "titel": "Eintausendfünfundvierzig Euro",
+   "text": "Neunzehn Leute, je fünfundfünfzig Euro, überwiesen an Jonas. Du hast nichts bezahlt, du hattest ja Geburtstag. Niemand hat eine Quittung bekommen.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_berfin_hoerte",
+   "titel": "„Dreitausend, bis Monatsende“",
+   "text": "Berfin war oben bei den Sternen. An der dritten Zinne telefonierte Jonas, von vier vor zwölf an. Sie hörte nur Fetzen. Es ging um Geld, und die andere Seite sagte nein.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_amar_nein",
+   "titel": "Amar hat auch nein gesagt",
+   "text": "Nach der Führung wollte Jonas dreitausend Euro von ihm leihen, bis Monatsende. Amar hielt es für einen Scherz und lachte. Jetzt lacht er nicht mehr.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_selin_leihe",
+   "titel": "Achthundert Euro seit dem Sommer",
+   "text": "Selin hat sie Jonas geliehen. Zurück kam nichts. Es war der Anfang von etwas, das sie noch niemandem erzählt hat, mit einer Theke und elf Stühlen.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_freibad",
+   "titel": "Dienstagvormittag im Freibad",
+   "text": "Im September sah Selin Jonas dort auf einer Bank sitzen. Im Anzug, mit Aktentasche. Er aß ein Brot und sah auf die Uhr.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_planer",
+   "titel": "Jonas’ Terminplaner",
+   "text": "Seit Juni steht an jedem Werktag „Kundentermin“. Darunter, ganz klein mit Bleistift, steht, wo er wirklich war: Bücherei. Freibad. Parkhaus, oberstes Deck.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_seit_juni",
+   "titel": "Seit Juni",
+   "text": "Jonas hat seine Arbeit verloren. Er ging trotzdem jeden Morgen los, damit es niemand merkt. Die tausend Euro waren für die Miete. Für seine.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_jonas_zinne",
+   "titel": "Jonas war an der dritten Zinne",
+   "text": "Nicht im Hof. Er hat dort oben telefoniert, als die Burg dunkel wurde. Mit wem, will er nicht sagen. Er hat den Knall von oben gehört, sagt er, und sich an der Mauer festgehalten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_merle_oben",
+   "titel": "Merle hat Jonas erschreckt",
+   "text": "Sechs vor zwölf stand sie plötzlich hinter ihm auf dem Wehrgang. „Das Klo ist eins tiefer!“, rief er. Dann ging sie wieder hinunter, die große Tasche über der Schulter.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_drohung",
+   "titel": "„Beim Frühstück red ich“",
+   "text": "Der Burgwart hat Jonas um kurz nach halb zwölf gesagt: Bis zum Frühstück hat er Zeit, es selbst zu erzählen. Danach erzählt es der Burgwart.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_turmtuer",
+   "titel": "Wer durch die Turmtür ging",
+   "text": "Erst Tomasz, hin und zurück. Dann Merle mit der Tasche, dann Jonas mit dem Handy, zuletzt Rojda. Beim Knall waren also drei von euch im Turm und nicht im Gewölbe.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_wolle",
+   "titel": "Jemand streifte an Annika vorbei",
+   "text": "Kurz vor dem Schrei, im Dunkeln, an der Säule neben der Turmtür. Eine eiskalte Hand, ein Ärmel aus Wolle. Und es roch nach ausgeblasener Kerze.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_ring",
+   "titel": "Eine kleine blaue Schachtel",
+   "text": "Sie lag hinter der Säule und gehört Annika und Tomasz. Du hast nichts gesehen. Du hast wirklich gar nichts gesehen, und du freust dich sehr.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "konto4",
+   "ort": [
+    11.5,
+    15.5
+   ],
+   "titel": "Paulinas Kassenbuch",
+   "text": [
+    "Sie hat auf der Rückseite der Speisekarte angefangen. Neunzehn Namen, daneben neunzehnmal dieselbe Zahl."
+   ],
+   "handgriffe": [
+    {
+     "id": "rechnen4",
+     "text": "Die Summe ausrechnen",
+     "zeilen": [
+      "Du schreibst die Zahl unter den Strich. Jetzt hat sie jeder gesehen. Sie sieht größer aus als vorhin."
+     ],
+     "gibt": [
+      "gw_summe"
+     ],
+     "raetsel": "r_summe"
+    }
+   ]
+  },
+  {
+   "id": "mappe4",
+   "ort": "platz_jonas",
+   "titel": "Jonas’ Platz",
+   "text": [
+    "Auf dem Stuhl hängt seine Jacke. Er ist ohne Jacke hinausgegangen. Auf dem Tisch liegt die Mappe mit dem Abendplan, laminiert, mit Registern."
+   ],
+   "handgriffe": [
+    {
+     "id": "planer4",
+     "text": "In der Mappe nachsehen",
+     "zeilen": [
+      "Du klappst sie zu und legst die Jacke darüber. Manche Sachen will man gefunden haben, ohne sie gelesen zu haben."
+     ],
+     "gibt": [
+      "gw_planer"
+     ],
+     "braucht": "gw_freibad",
+     "raetsel": "r_planer"
+    },
+    {
+     "id": "jacke4",
+     "text": "Die Jacke mitnehmen",
+     "zeilen": [
+      "Sie ist dick und gefüttert. Oben sind es minus vier Grad."
+     ],
+     "gibt": [
+      "m_jacke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saeule4",
+   "ort": [
+    15.5,
+    13.5
+   ],
+   "titel": "Die Säule neben der Turmtür",
+   "text": [
+    "Zwischen Säule und Wand ist eine Lücke, gerade breit genug für eine Hand oder für ein Geheimnis."
+   ],
+   "wenn": [
+    "thema:annika_ring"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen4",
+     "text": "In der Lücke suchen",
+     "zeilen": [
+      "Du steckst die Schachtel in die Manteltasche, gleich neben Marlies’ Zettel. Heute nicht arbeiten. Heute nur Ringe retten."
+     ],
+     "gibt": [
+      "gw_ring"
+     ],
+     "raetsel": "r_ring"
+    }
+   ]
+  },
+  {
+   "id": "turmtuer4",
+   "ort": [
+    16.5,
+    12.5
+   ],
+   "titel": "Die Turmtür",
+   "text": [
+    "Alle, die gestern Abend irgendwohin wollten, mussten hier durch. Der Boden ist voller Fußspuren aus Ruß, Punsch und Mehl."
+   ],
+   "handgriffe": [
+    {
+     "id": "reihen4",
+     "text": "Aufschreiben, wer wann hindurchging",
+     "zeilen": [
+      "Vier Namen untereinander. Bei dreien fehlt der Rückweg."
+     ],
+     "gibt": [
+      "gw_turmtuer"
+     ],
+     "raetsel": "r_tuer"
+    }
+   ]
+  },
+  {
+   "id": "zinne4",
+   "ort": [
+    22.5,
+    2.5
+   ],
+   "titel": "Die dritte Zinne",
+   "text": [
+    "Unten im Tal liegt der Nebel wie ein schlafender See. Hier oben gibt es Sterne, Wind und zwei Balken Empfang."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "fuenfte4",
+   "ort": [
+    20.5,
+    1.5
+   ],
+   "titel": "Die fünfte Zinne",
+   "text": [
+    "Jemand hat hier lange gestanden. In einer Ritze steckt ein kleines gefaltetes Papier. „Vierhundert Jahre unterwegs“, steht darauf, „und dann sieht dich einer.“ Es reimt sich nicht. Es ist sehr schön. Du steckst es zurück."
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "kunibert4",
+   "ort": "an_kunibert",
+   "titel": "Kunibert",
+   "text": [
+    "Er steht auf seinem Absatz und hält die Hand auf. Im Moment würden ihm viele Leute gern etwas hineinlegen. Tausendfünfundvierzig Euro zum Beispiel."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "paulina",
+   "gruss": [
+    {
+     "wer": "paulina",
+     "text": "Neunzehn mal fünfundfünfzig. Ich habe ihn nach der Quittung gefragt. Dreimal. Er sagte: „Kommt noch.“ Das sagt man, wenn nichts mehr kommt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "paulina_stiftung4",
+     "frage": "Wusstest du, dass der Keller umsonst war?",
+     "zeilen": [
+      {
+       "wer": "paulina",
+       "text": "Ich wusste, dass er im November gar nicht vermietet wird. Das steht auf der Seite der Stiftung. Ich dachte, Jonas hätte eine Ausnahme verhandelt. Ich war sogar stolz auf ihn."
+      }
+     ]
+    },
+    {
+     "id": "paulina_sanft4",
+     "frage": "Du bist gar nicht wütend.",
+     "zeilen": [
+      "Paulina nimmt die Brille ab. Ohne Brille sieht sie aus wie jemand, der gern einmal unordentlich wäre.",
+      {
+       "wer": "paulina",
+       "text": "Ich habe gekündigt. Vor drei Wochen. Meine Eltern denken, ich bin noch da. Jeden Sonntag fragt mein Vater, wie es dem Chef geht, und ich sage: gut. Ihm geht es ja gut."
+      },
+      {
+       "wer": "paulina",
+       "text": "Ich weiß, wie das ist, Jonas zu sein. Nur mit Belegen."
+      }
+     ],
+     "gibt": [
+      "m_paulina_mild"
+     ],
+     "wenn": [
+      "gw_planer"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "paulina",
+     "text": "Das buche ich unter Sonstiges."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Ich habe nichts gesagt. An deinem Geburtstag wollte ich nichts sagen. Jetzt haben alle etwas gesagt, und ich stehe da wie jemand, der es gewusst hat."
+    }
+   ],
+   "themen": [
+    {
+     "id": "selin_leihe4",
+     "frage": "Was hast du gewusst?",
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Er schuldet mir achthundert Euro. Seit dem Sommer. Er sagte, eine Woche. Ich habe ihm keinen Vertrag gemacht. Ich! Keinen Vertrag!"
+      },
+      {
+       "wer": "ich",
+       "text": "Wofür war das Geld gedacht? Vorher?"
+      },
+      "Sie sieht sich um. Dann flüstert sie, und ihr ganzes Gesicht wird jünger.",
+      {
+       "wer": "selin",
+       "text": "Für ein Café. Elf Stühle. Keiner passt zum anderen. Wenn du das meinen Eltern erzählst, kündige ich dir die Freundschaft. Fristlos."
+      }
+     ],
+     "gibt": [
+      "gw_selin_leihe"
+     ]
+    },
+    {
+     "id": "selin_bad4",
+     "frage": "Ist dir an Jonas sonst etwas aufgefallen?",
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Einmal. Im September, ein Dienstag, vormittags. Ich hatte frei. Er saß im Freibad auf einer Bank. Im Anzug. Neben ihm hüpften Kinder ins Wasser, und er aß ein Brot und sah auf die Uhr, als hätte er gleich einen Termin."
+      },
+      {
+       "wer": "selin",
+       "text": "Ich bin hintenherum gegangen, damit er mich nicht sieht. Das war falsch, oder?"
+      }
+     ],
+     "gibt": [
+      "gw_freibad"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Das ändert nichts an der Bilanz."
+    }
+   ]
+  },
+  {
+   "person": "amar",
+   "gruss": [
+    {
+     "wer": "amar",
+     "text": "Ich rede jetzt einmal nicht über Immobilien. Ist dir das aufgefallen?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "amar_dreitausend4",
+     "frage": "Hat Jonas dich auch gefragt?",
+     "zeilen": [
+      {
+       "wer": "amar",
+       "text": "Nach der Führung. Dreitausend, bis Monatsende. Er hat gegrinst dabei. Und ich habe gesagt: „Dafür kriegst du nicht einmal einen Stellplatz.“ Ich fand mich lustig."
+      },
+      "Er dreht an einem Manschettenknopf. „Er hat mitgelacht. Er ist wirklich sehr höflich.“"
+     ],
+     "gibt": [
+      "gw_amar_nein"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "amar",
+     "text": "Zeig mir das bei Tageslicht."
+    }
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Ich hab’s gewusst. Also nicht gewusst. Als er das mit der Miete ins Mikrofon gerufen hat, da hat es bei mir geklingelt. Ich hab ihn angesehen, und er hat weggesehen."
+    },
+    {
+     "wer": "adnan",
+     "text": "Und ich hab nichts gesagt. Weil es dein Geburtstag war. Weißt du, wie viele Leute heute nichts gesagt haben, weil dein Geburtstag war?"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Jonas fragen. Nicht mich. Und nimm ihm die Jacke mit."
+    }
+   ]
+  },
+  {
+   "person": "burgwart",
+   "gruss": [
+    {
+     "wer": "burgwart",
+     "text": "Hab ich was Falsches gefragt?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "burgwart_fruehstueck4",
+     "frage": "Du hast es schon vorher gewusst.",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Seit halb neun. Der Kabel hat’s mir erklärt, was die da klatschen. Ich hab den Zeitplan beiseitegenommen, unten am Kellerhals. Hab gesagt: Bis zum Frühstück erzählst du’s ihnen. Sonst red ich."
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist eine Drohung."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Das ist eine Frist. Manche brauchen eine. Ich hab auch mal eine gebraucht."
+      },
+      "Er sagt nicht, wofür. Die Erbsen knistern."
+     ],
+     "gibt": [
+      "gw_drohung"
+     ]
+    },
+    {
+     "id": "burgwart_schlag4",
+     "frage": "Kann es Jonas gewesen sein, in der Speisekammer?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Kann. Kann. Kann auch der Weihnachtsmann gewesen sein. Ich hab ein Handgelenk gehabt, keinen Ausweis."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_seit_juni"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Seit Juni. Und jeden Morgen los mit der Tasche. So."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Wie sie die Grube zugemacht haben, bin ich noch drei Wochen jeden Morgen um fünf runter zum Schacht. Da war gar nichts mehr. Nur ein Zaun. Hab ich auch keinem erzählt. Bis grad."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Weg damit. Ich werd gleich wieder geweckt."
+    }
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Auf einer Skala von eins bis zehn: Wie wütend sind alle? Ich frage beruflich."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Kein Notfall. Aber draußen sind minus vier Grad, und da oben steht einer ohne Jacke. Das ist einer."
+    }
+   ]
+  },
+  {
+   "person": "berfin",
+   "gruss": [
+    {
+     "wer": "berfin",
+     "text": "Er friert da oben. Ich habe ihm meine Handschuhe angeboten. Er sagte: „Danke, ich bin im Zeitplan.“"
+    }
+   ],
+   "themen": [
+    {
+     "id": "berfin_gehoert4",
+     "frage": "Du warst vor Mitternacht auch oben. Was hast du gehört?",
+     "zeilen": [
+      {
+       "wer": "berfin",
+       "text": "Eigentlich darf ich gar nicht dort gewesen sein. Der Burgwart hat es verboten. Aber der Himmel hat es erlaubt."
+      },
+      {
+       "wer": "berfin",
+       "text": "Jonas hat telefoniert. „Dreitausend“, hat er gesagt. „Bis Monatsende.“ Dann lange nichts. Dann: „Nein, schon gut. Schon gut, Kleiner.“ So hat er mit noch keinem von uns geredet."
+      }
+     ],
+     "gibt": [
+      "gw_berfin_hoerte"
+     ]
+    },
+    {
+     "id": "berfin_zettel4",
+     "frage": "An der fünften Zinne steckt ein Zettel.",
+     "zeilen": [
+      "Berfin wird so rot, dass man damit Schiffe warnen könnte.",
+      {
+       "wer": "berfin",
+       "text": "Das ist … Altpapier. Astronomisches Altpapier."
+      },
+      {
+       "wer": "ich",
+       "text": "Es ist das schönste Geschenk, das ich heute nicht bekommen habe."
+      },
+      "Sie sagt nichts. Aber sie leuchtet noch eine ganze Weile nach."
+     ],
+     "wenn": [
+      "stelle:fuenfte4"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "berfin",
+     "text": "Das ist mir zu irdisch."
+    }
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    "Annika steht mit dem Rücken an der Säule. Sie lächelt, als würde sie gleich fotografiert, und tastet hinter sich mit einer Hand die Wand ab."
+   ],
+   "themen": [
+    {
+     "id": "annika_ring",
+     "frage": "Suchst du etwas?",
+     "zeilen": [
+      {
+       "wer": "annika",
+       "text": "Nein! Ja. Eine Schachtel. Klein. Blau. Also wirklich blau, nicht so ein halbes Blau. Ich habe sie hinter die Säule gestellt, und jetzt ist sie weg, und wenn ein gewisser Koch das erfährt, zählt er bis minus tausend."
+      },
+      {
+       "wer": "ich",
+       "text": "Was ist drin?"
+      },
+      {
+       "wer": "annika",
+       "text": "Reißzwecken."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_ring"
+     ],
+     "zeilen": [
+      "Du drückst ihr die Schachtel in die Hand, ohne hinzusehen. Sie hält sie fest, und dann hält sie dich fest.",
+      {
+       "wer": "annika",
+       "text": "Du bekommst auch etwas. Ich habe es bis eben nicht wichtig gefunden. Kurz vor dem Schrei ist hier jemand vorbei. Ganz dicht. Ich habe keine Farbe gesehen, es war ja schwarz."
+      },
+      {
+       "wer": "annika",
+       "text": "Aber die Hand war eiskalt. Und der Ärmel war aus Wolle, so ein dickes Muster. Und es roch wie an Geburtstagen. Direkt nach dem Pusten."
+      }
+     ],
+     "gibt": [
+      "gw_wolle"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Das ist nicht die Farbe, die ich suche."
+    }
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    {
+     "wer": "tomasz",
+     "text": "Es gibt Suppe. Linsen. Wer wütend ist, soll erst essen. Das hat meine Oma gesagt, und die war sehr oft wütend."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tomasz_weg4",
+     "frage": "Wann warst du an der Eisentür?",
+     "zeilen": [
+      {
+       "wer": "tomasz",
+       "text": "Zehn vor zwölf. Hin, Psst, zurück. Danach stand ich hier und habe Kerzen gezählt. Frag Annika. Also, frag sie nicht. Sie hat mich nur zufällig angesehen. Die ganze Zeit."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Fehlt da noch Salz, ganz ehrlich?"
+    }
+   ]
+  },
+  {
+   "person": "azad",
+   "gruss": [
+    {
+     "wer": "azad",
+     "text": "Hier. Acht vor zwölf: Merle, von hinten, mit der Tasche. Sieben vor zwölf: Jonas, von hinten, mit dem Handy. Dann habe ich die Torte im Kopf gehabt und die Kamera weggelegt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "azad_blick4",
+     "frage": "Wie sah Jonas aus?",
+     "zeilen": [
+      {
+       "wer": "azad",
+       "text": "Von hinten sehen alle gleich aus. Aber er hat die Schultern hochgezogen. So steht man nicht, wenn man frische Luft will. So steht man vor einer Prüfung."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "azad",
+     "text": "Unscharf. Leider."
+    }
+   ]
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Na ja. Eintausendfünfundvierzig. Dafür baue ich einen Tisch. Einen guten. An dem kann man dann darüber reden."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Hm. Kiefer."
+    }
+   ]
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Rechtlich heißt das Betrug. Menschlich heißt das wahrscheinlich etwas anderes. Hör ihn an, bevor du dich entscheidest. Und nimm keine Aussage von jemandem mit blauen Lippen auf."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Nicht zur Sache."
+    }
+   ]
+  },
+  {
+   "person": "derya",
+   "gruss": [
+    {
+     "wer": "derya",
+     "text": "Ich habe die Deko bezahlt. Und die Suppe. Und den Kessel. Es macht nichts. Ich sage es dir nur, weil gerade alle rechnen, und in der Rechnung fehlt etwas."
+    },
+    {
+     "wer": "ich",
+     "text": "Wie viel hast du ausgegeben?"
+    },
+    {
+     "wer": "derya",
+     "text": "Das ist abgedeckt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "derya",
+     "text": "Ich habe gerade eine andere Schadensmeldung."
+    }
+   ]
+  },
+  {
+   "person": "lejla",
+   "gruss": [
+    {
+     "wer": "lejla",
+     "text": "Es gibt Vögel, die tun so, als wäre ihr Flügel gebrochen. Damit niemand das Nest findet. Ich glaube, Jonas ist so ein Vogel."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lejla",
+     "text": "Das ist kein Tier. Das ist nur ein Ding."
+    }
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle hat ihr Heft zugeklappt. Sie sieht zur Turmtür.",
+    {
+     "wer": "merle",
+     "text": "Er hätte es doch einfach sagen können. Warum hat er nicht einfach …"
+    },
+    "Sie hört mitten im Satz auf. Sie sieht aus, als hätte sie sich selbst reden gehört."
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_merle_oben"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Ja. Ich habe ihn erschreckt. Er hat mich auch erschreckt. Danach bin ich gleich wieder hinunter. Frag ihn. Ich war oben."
+      },
+      "Bis eben hatte sie den Wehrgang nicht erwähnt. Sie sagt es wie jemand, der einen Stempel zeigt."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Später, ja? Bitte später."
+    }
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Hörst du das? Neunzehn Leute sind wütend, und keiner sagt es. Das klingt wie ein Kühlschrank."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Stumm. Tut mir leid."
+    }
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    {
+     "wer": "emre",
+     "text": "Dieser Auftritt. „Leute.“ Und dann nichts. Das war die ehrlichste Szene des Abends, und ausgerechnet die hat er nicht geprobt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Gestrichen."
+    }
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Eine Biene, die nichts mehr trägt, fliegt trotzdem jeden Morgen aus. Sie weiß nicht, wie man damit aufhört."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Nadelholz. Uninteressant."
+    }
+   ]
+  },
+  {
+   "person": "dino",
+   "gruss": [
+    {
+     "wer": "dino",
+     "text": "Ich gehe da nicht hinauf. Nicht wegen Jonas. Wegen … der Statik. Der Statik in meinen Knien."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dino",
+     "text": "Wackelt."
+    }
+   ]
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    {
+     "wer": "zofia",
+     "text": "Manche Tiere gehen weg, wenn sie krank sind. Damit es die anderen nicht merken. Man darf ihnen nicht hinterherrufen. Man muss sich nur danebensetzen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Keine Fährte."
+    }
+   ]
+  },
+  {
+   "person": "jonas",
+   "gruss": [
+    "Jonas lehnt an der dritten Zinne. Er zittert so sehr, dass seine große Uhr klappert.",
+    {
+     "wer": "jonas",
+     "text": "Zwei Minuten. Ich brauche nur zwei Minuten. Ich habe gleich einen Plan."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jonas_kalt4",
+     "frage": "Ihm die Jacke umlegen",
+     "zeilen": [
+      "Er lässt es geschehen. Dann zieht er den Reißverschluss bis ganz nach oben, bis über das Kinn, als könnte man sich darin verstecken.",
+      {
+       "wer": "jonas",
+       "text": "Danke. Das stand nicht auf dem Plan."
+      }
+     ],
+     "gibt": [
+      "m_jonas_warm"
+     ],
+     "wenn": [
+      "m_jacke"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Nicht das. Bitte. Alles, nur nicht noch das."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_jonas4",
+   "person": "jonas",
+   "titel": "An der dritten Zinne",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "jonas",
+       "text": "Also gut. Punkt eins. Ich war frische Luft schnappen."
+      }
+     ],
+     "hilfe": "Er sagt immer noch, er sei im Hof gewesen. Der Reif weiß es besser.",
+     "behauptungen": [
+      {
+       "text": "Als es knallte, war ich unten im Hof, beim Brunnen.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Beim Brunnen. Sehr schöner Brunnen. Solide."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Auf dem Hof liegt Reif. Darin sind die Spuren des Burgwarts. Sonst keine."
+        },
+        {
+         "wer": "jonas",
+         "text": "Ich hätte einmal durchlaufen sollen. Daran habe ich nicht gedacht. Ich denke sonst an alles."
+        }
+       ],
+       "bricht": [
+        "gw_reif"
+       ]
+      },
+      {
+       "text": "Merle kann bezeugen, dass ich draußen war.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Sie stand plötzlich hinter mir. Sechs vor zwölf. Ich hätte fast das Handy ins Tal geworfen. „Das Klo ist eins tiefer!“, habe ich gerufen. Da ist sie wieder runter, mit ihrer Riesentasche."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich bin gegen Kunibert gelaufen, nicht gegen den Burgwart.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Vor allen Leuten! Mit Schrei! Das war die einzige Rüstung, der ich heute etwas getan habe."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "jonas",
+       "text": "Gut. Ich war hier. Ich wollte allein sein."
+      }
+     ],
+     "hilfe": "Hier oben gibt es Netz. Und Berfin hat gute Ohren.",
+     "behauptungen": [
+      {
+       "text": "Ich habe nur in den Himmel geschaut.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Sterne. Es gibt sehr viele. Ich wollte sie einmal durchzählen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Dreitausend. Bis Monatsende.“ Und dann: „Schon gut, Kleiner.“"
+        },
+        {
+         "wer": "jonas",
+         "text": "Ich habe telefoniert. Ja. Bis es dunkel wurde. Mit wem, sage ich nicht. Der hat genug eigene Sorgen, und er soll nicht auch noch in deinem Notizbuch stehen."
+        }
+       ],
+       "bricht": [
+        "gw_berfin_hoerte"
+       ]
+      },
+      {
+       "text": "Den Knall habe ich gehört.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Von oben klingt es, als würde die Burg niesen. Und dann war alles weg. Ich habe mich an die Mauer gehalten und gewartet, dass jemand sagt: Das gehört zum Programm."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Taler habe ich nicht genommen.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Ich habe viel falsch gemacht. Aber ich beklaue keinen alten Mann."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "jonas",
+       "text": "Und das mit der Miete klärt sich. Am Montag. Ich habe Montag einen Kundentermin, danach überweise ich alles zurück."
+      }
+     ],
+     "hilfe": "Er sagt, das Geld sei bloß durcheinandergeraten. Sein Planer sagt etwas anderes.",
+     "behauptungen": [
+      {
+       "text": "Am Montag habe ich einen Kundentermin.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "In Göttingen. Großes Krankenhaus. Sehr interessiert."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "In der Bücherei? Oder im Freibad? Das hat aber schon zu, Jonas."
+        },
+        {
+         "wer": "jonas",
+         "text": "Du hast in meinen Planer gesehen."
+        },
+        {
+         "wer": "ich",
+         "text": "Ja. Es tut mir leid."
+        },
+        {
+         "wer": "jonas",
+         "text": "Nein. Gut. Gut, dass es einer gelesen hat. Ich kann das Wort nämlich nicht sagen. Ich übe es seit Juni."
+        }
+       ],
+       "bricht": [
+        "gw_planer",
+        "gw_freibad"
+       ]
+      },
+      {
+       "text": "In der Rede habe ich nicht gelogen.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Ich habe gerufen: „Die Miete ist bezahlt.“ Das stimmt. Sie ist bezahlt. Nur nicht diese."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es waren nur ein paar Euro.",
+       "mehr": [
+        {
+         "wer": "jonas",
+         "text": "Peanuts. Rundungsfehler."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Eintausendfünfundvierzig. Welche Miete war das, Jonas?"
+        },
+        {
+         "wer": "jonas",
+         "text": "Meine."
+        }
+       ],
+       "bricht": [
+        "gw_summe"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "m_jonas_warm",
+    "gw_berfin_hoerte",
+    "gw_planer",
+    "gw_summe"
+   ],
+   "gibt": [
+    "gw_seit_juni",
+    "gw_jonas_zinne",
+    "gw_merle_oben"
+   ],
+   "falsch": [
+    {
+     "wer": "jonas",
+     "text": "Das passt nicht in den Ablauf."
+    },
+    {
+     "wer": "jonas",
+     "text": "Nein. Falscher Punkt auf der Liste."
+    }
+   ],
+   "abbruch": [
+    "Jonas sagt, er müsse kurz etwas nachsehen, und starrt auf seine Uhr. Sie ist stehen geblieben. Du wartest, bis er es selbst merkt. Dann fangt ihr noch einmal an."
+   ],
+   "ende": [
+    {
+     "wer": "jonas",
+     "text": "Sie haben im Juni die ganze Abteilung zugemacht. Freitags. Mit Kuchen. Und am Montag bin ich aufgestanden und losgegangen, wie immer. Ich wollte es euch am Dienstag sagen. Und dann war schon wieder Montag."
+    },
+    {
+     "wer": "jonas",
+     "text": "Ihr ruft mich an, wenn ihr einen Plan braucht. Wenn ich keinen mehr habe, wofür ruft ihr dann an?"
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_summe",
+   "art": "schloss",
+   "titel": "Unter dem Strich",
+   "text": [
+    "Neunzehn Gäste haben bezahlt, jeder fünfundfünfzig Euro. Wie viel ist das zusammen?"
+   ],
+   "hilfen": [
+    "Rechne erst mit zwanzig Gästen. Dann zieh einen wieder ab.",
+    "Zwanzig mal fünfundfünfzig sind elfhundert.",
+    "Elfhundert weniger fünfundfünfzig: eintausendfünfundvierzig."
+   ],
+   "geloest": [
+    "Paulina nickt. „Stimmt. Ich hatte gehofft, du kommst auf etwas anderes.“"
+   ],
+   "loesung": "1045"
+  },
+  {
+   "id": "r_planer",
+   "art": "handgriff",
+   "titel": "Sechs Monate Kundentermine",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Sechs Monate Kundentermine",
+    "auftrag": "Was steht da so klein mit Bleistift?",
+    "handgriff": "nahaufnahme",
+    "grund": "schreibtisch",
+    "dinge": [
+     {
+      "was": "mappe",
+      "x": 50,
+      "y": 50,
+      "gross": 3.4
+     },
+     {
+      "was": "stift",
+      "x": 88,
+      "y": 70,
+      "gross": 0.9,
+      "dreh": 30
+     }
+    ],
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 32,
+      "y": 36,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "juni",
+      "name": "Ein Montag im Juni",
+      "text": "„Kundentermin, neun Uhr.“ Darunter ganz klein: „Bücherei. Tisch am Fenster.“"
+     },
+     {
+      "was": "zettel",
+      "x": 52,
+      "y": 56,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "september",
+      "name": "Ein Dienstag im September",
+      "text": "„Kundentermin, zehn Uhr.“ Darunter: „Freibad. Bank im Schatten.“"
+     },
+     {
+      "was": "zettel",
+      "x": 70,
+      "y": 34,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "november",
+      "name": "Der heutige Tag",
+      "text": "„Burg.“ Und darunter, ohne Bleistift, mit richtiger Tinte: „Alle da.“"
+     }
+    ],
+    "ende": "Ein halbes Jahr lang jeden Tag ein Ort, an dem einen niemand fragt. Und heute der einzige, an dem er sein wollte."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_ring",
+   "art": "handgriff",
+   "titel": "Hinter der Säule",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Hinter der Säule",
+    "auftrag": "Leuchte in die Lücke. Annika hält die Luft an.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "licht": "dunkel",
+    "belag": "staub",
+    "dinge": [
+     {
+      "was": "stein",
+      "x": 20,
+      "y": 30,
+      "gross": 1.2
+     },
+     {
+      "was": "stein",
+      "x": 78,
+      "y": 66,
+      "gross": 1.4,
+      "dreh": 40
+     }
+    ],
+    "funde": [
+     {
+      "was": "loeffel",
+      "x": 30,
+      "y": 66,
+      "gross": 0.8,
+      "sicht": "lampe",
+      "id": "loeffel",
+      "name": "Ein Teelöffel",
+      "text": "Älter als ihr alle zusammen. Merle würde ihn sofort datieren. Heute fragst du sie lieber nicht."
+     },
+     {
+      "was": "feder",
+      "x": 62,
+      "y": 28,
+      "gross": 0.7,
+      "sicht": "lampe",
+      "id": "feder",
+      "name": "Die Feder einer Dohle",
+      "text": "Schwarz mit blauem Glanz. Die Dohlen wohnen im Turm und zahlen auch keine Miete."
+     },
+     {
+      "was": "ring",
+      "x": 50,
+      "y": 74,
+      "gross": 0.8,
+      "sicht": "pinsel",
+      "id": "ring",
+      "name": "Eine Schachtel, halb offen",
+      "text": "Sie ist beim Knall heruntergerutscht. Innen funkelt etwas, so klein und so entschlossen wie Annika."
+     }
+    ],
+    "ende": "„Du hast nichts gesehen“, flüstert Annika. „Eine Schachtel“, sagst du. „Vermutlich Reißzwecken.“"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tuer",
+   "art": "reihe",
+   "titel": "Vier gehen, einer kommt zurück",
+   "text": [
+    "Annika, Azad und Kamil haben jeder ein Stück gesehen. In welcher Reihenfolge gingen sie durch die Tür?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "teile": [
+    "Tomasz holt die Torte und kommt ohne Torte zurück",
+    "Merle geht mit der großen Tasche aufs Klo",
+    "Jonas geht mit erhobenem Handy hinaus",
+    "Rojda geht mit Handylicht und einem Grinsen"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_geld4",
+   "text": "Finde heraus, worüber hier alle so wütend sind.",
+   "hilfen": [
+    "Paulina rechnet an der Festtafel. Hilf ihr mit der Summe."
+   ],
+   "fertig": [
+    "gw_summe"
+   ]
+  },
+  {
+   "id": "z_jonas4",
+   "text": "Finde heraus, was mit Jonas los ist.",
+   "hilfen": [
+    "Frag Selin und Amar. Berfin war in der Nacht auch auf dem Wehrgang.",
+    "Selin hat Jonas an einem Dienstag gesehen. Danach lohnt sich ein Blick in die Mappe an seinem Platz.",
+    "Und nimm ihm seine Jacke mit."
+   ],
+   "fertig": [
+    "gw_berfin_hoerte",
+    "gw_planer",
+    "m_jacke"
+   ]
+  },
+  {
+   "id": "z_zinne4",
+   "text": "Geh zu Jonas hinauf.",
+   "hilfen": [
+    "Durch den Turm bis ganz nach oben, zur dritten Zinne. Gib ihm zuerst die Jacke."
+   ],
+   "wenn": [
+    "gw_berfin_hoerte",
+    "gw_planer",
+    "m_jacke",
+    "gw_summe"
+   ],
+   "fertig": [
+    "gw_seit_juni"
+   ]
+  },
+  {
+   "id": "z_tuer4",
+   "text": "Halte fest, wer vor Mitternacht das Gewölbe verlassen hat.",
+   "hilfen": [
+    "Sieh dir die Turmtür an. Azad und Kamil haben etwas gesehen."
+   ],
+   "fertig": [
+    "gw_turmtuer"
+   ]
+  },
+  {
+   "id": "z_annika4",
+   "text": "Hilf Annika. Frag nicht, wobei.",
+   "hilfen": [
+    "Sie steht an der Säule neben der Turmtür und sucht etwas Kleines, Blaues.",
+    "Gib ihr, was du hinter der Säule gefunden hast."
+   ],
+   "fertig": [
+    "gw_wolle"
+   ]
+  },
+  {
+   "id": "z_frist4",
+   "text": "Frag den Burgwart, seit wann er es weiß.",
+   "hilfen": [
+    "Er sitzt am Kamin."
+   ],
+   "fertig": [
+    "gw_drohung"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "was_sagen",
+   "zeilen": [
+    "Ihr steht nebeneinander und seht ins Tal. Irgendwo unter dem Nebel schläft eine Stadt, und niemand dort weiß, dass Jonas keinen Plan hat.",
+    {
+     "wer": "jonas",
+     "text": "Die da unten werden fragen. Was sagst du ihnen?"
+    }
+   ],
+   "wenn": [
+    "gw_seit_juni"
+   ],
+   "titel": "Zwei Balken Empfang",
+   "wahl": {
+    "frage": "Was sagst du Jonas?",
+    "optionen": [
+     {
+      "id": "offen",
+      "text": "„Wir sagen es ihnen jetzt. Du redest, ich stehe daneben.“",
+      "zeilen": [
+       {
+        "wer": "jonas",
+        "text": "Und wenn mir das Wort nicht einfällt?"
+       },
+       {
+        "wer": "ich",
+        "text": "Dann sage ich es. Es ist kein schlimmes Wort, Jonas. Es hat nur zu lange im Schrank gelegen."
+       },
+       "Er nickt. Dann stellt er seine Uhr. Zum ersten Mal in dieser Nacht nicht vor, sondern zurück."
+      ],
+      "gibt": [
+       "g_jonas_offen"
+      ]
+     },
+     {
+      "id": "still",
+      "text": "„Dass du einen Grund hast. Und dass du ihn selbst erzählst. Beim Frühstück.“",
+      "zeilen": [
+       {
+        "wer": "jonas",
+        "text": "Das wird ihnen nicht reichen."
+       },
+       {
+        "wer": "ich",
+        "text": "Nein. Aber mir reicht es."
+       },
+       "Er sieht dich an, als hättest du ihm etwas geliehen und keine Frist dazu gesagt."
+      ],
+      "gibt": [
+       "g_jonas_still"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gruen_war_es",
+   "zeilen": [
+    "Diyars Handy piept. Der Burgwart blinzelt nicht einmal.",
+    {
+     "wer": "diyar",
+     "text": "Aufwachen. Was ist deine Lieblingsfarbe?"
+    },
+    {
+     "wer": "burgwart",
+     "text": "Grün."
+    },
+    "Er brummt es, ganz weit unten aus dem Halbschlaf heraus. „Grün war’s. Wolle. Unter dem Laken.“",
+    "Dann schlägt er die Augen auf. Er sieht, dass zwanzig Leute ihn ansehen. Und er sieht aus wie jemand, der gerade seinen Hausschlüssel in einen Brunnen geworfen hat.",
+    {
+     "wer": "burgwart",
+     "text": "Hab ich was gesagt?"
+    },
+    "Hinter dir geht die Turmtür auf."
+   ],
+   "wenn": [
+    "ereignis:was_sagen",
+    "gw_turmtuer",
+    "gw_wolle",
+    "gw_drohung",
+    "gw_merle_oben"
+   ],
+   "titel": "Der Burgwart spricht im Schlaf",
+   "zu": "an_der_festtafel",
+   "personen": {
+    "jonas": [
+     16.5,
+     13.5
+    ]
+   }
+  }
+ ]
+}
