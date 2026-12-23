@@ -1,0 +1,1416 @@
+// Archivkapitel fünf, nach dem roten Siegel: eine Nacht im Museum, ein Tag, den jemand herausgerissen hat, und eine Antwort hinter einem Bild.
+@kapitel minuten=80 start=am_eingang zeit=nacht akte=museum ende=ereignis:morgen5 braucht=riss_siegel,buch_brandt,si_brandt_riss,si_tilly,si_zacken,a3_nicht_live,a3_silvester,a4_stuhl,a4_lieferung,a4_tannenhoehe,a4_wahlspruch nimmt=si_schade,si_formular,a4_tilly
+# Der fehlende Donnerstag
+= The Missing Thursday
+* Ein Museum bei Nacht, vierzig Uhren und ein Wächter, der alles grüßt.
+= A museum at night, forty clocks, and a guard who says good evening to everything.
+
+@vorspann
+Samstag, kurz nach zehn. Morgen ist Nikolaus, und es schneit seit dem Nachmittag, als hätte jemand etwas gutzumachen.
+= Saturday, just after ten. Tomorrow is St. Nicholas’ Day, and it has been snowing since the afternoon as if somebody had something to make up for.
+Am Mittwoch hat im Nachtradio ein Mann angerufen. Er arbeitet nachts in einem Museum, und in seinem Keller hängt ein schwarzes Bild.
+= On Wednesday a man rang up Night Radio. He works nights in a museum, and there is a black picture hanging in his basement.
+Marcy Ellison hat gesagt, er soll es wieder aufhängen, mit dem Gesicht nach vorn. Die Rückseite interessiert ja keinen.
+= Marcy Ellison told him to hang it up again, face to the front. Nobody is interested in the back.
+Ihr habt euch in der Teeküche angesehen. Vier Leute, ein Gedanke. Es war der Gedanke: Doch.
+= You all looked at each other in the kitchen. Four people, one thought. The thought was: oh yes, they are.
+Das Museum liegt drei Straßen weiter am Markt. Marlies kam nicht mit. Aber sie hat euch ein Paket mitgegeben, in Zeitung gewickelt, und dabei sehr lange auf ihre Schuhe gesehen.
+= The museum is three streets away, on the market square. Marlies didn’t come. But she gave you a parcel to take along, wrapped in newspaper, and she looked at her shoes for a very long time while she did it.
+
+@abspann
+Sonntagmorgen. Vor der Tür der Detektei stehen acht Schuhe und ein Paar Hausschuhe von Herrn Kubin. In jedem steckt eine Mandarine. Niemand will es gewesen sein.
+= Sunday morning. Outside the agency door stand eight shoes and a pair of Mr. Kubin’s slippers. There is a tangerine in every one of them. Nobody will admit to it.
+Milo hat seine Zeichnung wieder. Er hat das kleine Loch von der Reißzwecke gefunden und hält es gegen das Licht. „Sie hat mich aufgehängt“, sagt er. „In einem Museum!“
+= Milo has his drawing back. He has found the little hole from the drawing pin and is holding it up to the light. “She put me up on the wall,” he says. “In a museum!”
+Marlies reicht dir das Buttermesser. Die dritte Mappe ist kalt, als hätte sie draußen gelegen. Darauf steht: „Nachtexpress.“ Und darunter, in Brandts schräger Schrift: „Zehn Tage Urlaub. Diesmal mit der Bahn.“
+= Marlies hands you the butter knife. The third folder is cold, as if it had been lying outside. It says: “Night Express.” And below that, in Brandt’s sloping handwriting: “Ten days’ holiday. By rail this time.”
+„Wien, elfter Dezember neunzehnhunderteinunddreißig“, liest du. „Es schneit. Auf dem Bahnsteig sagt eine Dame Gesundheit zu mir.“
+= “Vienna, the eleventh of December, nineteen thirty-one,” you read. “It is snowing. On the platform a lady says bless you to me.”
+Du liest den Satz zweimal. Dann liest du ihn laut. Und in der Teeküche hört man, wie jemand seine Tasse abstellt.
+= You read the sentence twice. Then you read it aloud. And in the kitchen you can hear somebody putting down their mug.
+
+// ------------------------------------------------------------- Personen
+@neu merle coat=#1F5A3A skin=#efd0b4 hair=#8a6a45 hat=none build=normal outfit=suit gender=w
+# Merle
+= Merle
+* Hat Taschenlampen für alle mitgebracht
+= Has brought torches for everyone
+@neu nachtradio coat=#2a2540 hair=#6b4a3a hat=none build=slim outfit=dress gender=w
+# Marcy Ellison
+= Marcy Ellison
+* Die Stimme aus dem Hörer
+= The voice in the handset
+@neu fahrer coat=#C9A227 skin=#e8c4a0 hair=#c9a15a hat=cap build=tall outfit=suit gender=m
+# Tamme
+= Tamme
+* Fährt noch immer nachts, noch immer allein
+= Still drives at night, still alone
+
+@personen nachtweih=an_der_kasse merle=hallenmitte fatma=am_zeichentisch can=an_der_hofbank
+
+// ------------------------------------------------------------- Möbel
+@ding depot_tuer zu=m_depot
+! Abgeschlossen. Am Türblatt klebt ein Zettel: „Erst grüßen. Dann fragen. Dann öffnen. N.“
+= Locked. A note is stuck to the door: “First say good evening. Then ask. Then open. N.”
+@ding rampe_tuer zu=m_depot
+! Das Rolltor ist von innen verriegelt. Durch den Spalt riecht es nach Stroh und altem Papier.
+= The roller gate is bolted from the inside. A smell of straw and old paper comes through the gap.
+@ding pinnwand_leih
+Leihgaben. Ein Gebiss, ein Hufeisen, eine Haarlocke. Über dem letzten Rahmen hängt ein Geschirrtuch. „Kommt noch“, steht auf einem Zettel.
+= Loans. A set of teeth, a horseshoe, a lock of hair. A tea towel hangs over the last frame. “Coming soon,” says a note.
+@ding garderobe
+Dreißig Haken und ein einziger Mantel. In der Tasche steckt ein Fundzettel. Der Mantel hängt seit elf Jahren hier. Herr Nachtweih bürstet ihn sonntags.
+= Thirty hooks and one single coat. There is a lost property slip in the pocket. The coat has been here for eleven years. Mr. Nachtweih brushes it on Sundays.
+@ding kasse
+Ein Brötchen, ein Kreuzworträtsel und die Einnahmen von heute. Es sind vier Euro. Drei davon hat ein Kind in Knöpfen bezahlt.
+= A roll, a crossword, and today’s takings. They come to four euros. A child paid three of them in buttons.
+@ding leimregal
+Vierzehn Sorten Leim. Auf der letzten Dose steht: „Hält für immer. Bitte vorher überlegen.“
+= Fourteen kinds of glue. The last tin says: “Holds for ever. Please think first.”
+@ding tuch_1
+Unter dem Tuch steht ein Kamel aus Pappe. Es trägt ein Schild um den Hals. „Fräulein Schulze, Kopie.“
+= Under the cloth stands a cardboard camel. It has a sign round its neck. “Fräulein Schulze, copy.”
+@ding tuch_2
+Unter dem kleinen Tuch steht ein kleines Kamel aus Pappe. Auf seinem Schild steht nur: „Ihres.“
+= Under the small cloth stands a small cardboard camel. Its sign just says: “Hers.”
+@ding schluesselschrank
+Sechzig Schlüssel an sechzig Haken. An Haken neununddreißig hängt ein Teebeutel. Er trocknet.
+= Sixty keys on sixty hooks. A tea bag is hanging from hook thirty-nine. It is drying.
+@ding grammophon
+Auf dem Teller liegt eine Platte. Sie hat einen Kratzer, genau in der Mitte vom Wort „Mond“. Du weißt, wer sie einmal umgedreht hat.
+= There is a record on the turntable. It has a scratch, right in the middle of the word “moon”. You know who once turned it over.
+
+// ------------------------------------------------------------- Fakten
+@fakt a5_paket ding
+# Ein Paket von Marlies
+= A parcel from Marlies
+In der Zeitung steckt ein Brett mit einer Kerbe am Ende. Dabei liegt ein Leihschein, achtunddreißig Jahre alt: „Nummer siebzehn. Nur bis Montag. M. Engel.“
+= Inside the newspaper is a board with a notch at one end. With it is a loan slip, thirty-eight years old: “Number seventeen. Only until Monday. M. Engel.”
+@fakt a5_anruf aussage bleibt
+# Was im Radio fehlte
+= What was missing on the radio
+Herr Nachtweih hat am Telefon mehr gesagt, als in der Sendung zu hören war. Unter „Tal des Mondes“ steht noch ein Satz. Marcy Ellison hat ihn herausgeschnitten, in fünf Sekunden, bei laufender Sendung.
+= Mr. Nachtweih said more on the phone than was heard on the show. Below “Valley of the Moon” there is another sentence. Marcy Ellison cut it out, in five seconds, with the show running.
+@fakt a5_bild ding bleibt
+# Der Mann mit dem Sonnenhut
+= The man in the sun hat
+Ein Schattenriss des Professors, ganz ohne Scharte geschnitten. Er redet gerade. Man sieht es am Kinn. Auf der Rückseite stehen zwei Zeilen in einer sehr kleinen Schrift.
+= A silhouette of the professor, cut without any nick at all. He is talking. You can tell by the chin. On the back are two lines in very small handwriting.
+- Tal des Mondes
+= Valley of the Moon
+- Er wollte noch etwas sagen. C.
+= He was going to say something else. C.
+@fakt a5_umriss ding
+# Ein heller Fleck
+= A pale patch
+Zwischen Bild und Pappe ist das Papier heller, so groß wie ein gefalteter Brief. Dort hat jahrzehntelang etwas gelegen. Der Staub am Rand ist frisch verwischt.
+= Between the picture and the backing the paper is paler, in the shape of a folded letter. Something lay there for decades. The dust at the edge has been smudged quite recently.
+@fakt a5_karte schrift bleibt
+# Eine Karte in Claras Schublade
+= A card in Clara’s drawer
+Neunzehn Jahre lang hat Clara Winterfeld an diesem Tisch gearbeitet. Die Karte lag ganz vorn. Man muss nur die Schublade aufziehen.
+= Clara Winterfeld worked at this desk for nineteen years. The card was right at the front. All you have to do is pull open the drawer.
+- Falls mich jemand fragt:
+= In case anybody asks me:
+- Ja, ich habe ihr geschrieben. Und ja, sie hat geantwortet.
+= Yes, I wrote to her. And yes, she answered.
+- Es hängt hinter ihm.
+= It hangs behind him.
+- Clara Winterfeld
+= Clara Winterfeld
+@fakt a5_von_clara gedanke bleibt
+# Nicht vom Kontor
+= Not from the Counting House
+Die Schere von Miss Wren hatte eine Scharte. Dieser Schnitt ist glatt. Clara hat ihren Professor selbst geschnitten, später, aus dem Gedächtnis. Es ist keine Quittung. Es ist ein Andenken.
+= Miss Wren’s scissors had a nick. This cut is smooth. Clara cut her professor herself, later, from memory. It is not a receipt. It is a keepsake.
+@fakt a5_brief_fehlt gedanke
+# Hinter ihm hängt nichts mehr
+= There is nothing behind him any more
+Hinter dem Bild lag eine Antwort von Tilly Wren. Bis vor ein paar Tagen. Jemand ist nach dem Anruf im Radio hergekommen und hat sich doch für die Rückseite interessiert.
+= An answer from Tilly Wren lay behind the picture. Until a few days ago. After the call on the radio somebody came here and was interested in the back after all.
+@fakt a5_tassen ding
+# Zwei Tassen
+= Two cups
+Am Teekessel stehen zwei gespülte Tassen. Die eine hat innen einen braunen Rand, so alt wie das Museum. Die andere ist die gute, mit Goldrand. Sie war seit Jahren nicht im Gebrauch, denn im Schrank ist noch der Kreis aus Staub, auf dem sie stand.
+= By the kettle stand two washed cups. One has a brown ring inside it, as old as the museum. The other is the good one, with the gold rim. It hadn’t been used for years. In the cupboard you can still see the circle in the dust where it stood.
+@fakt a5_fuenfzehn ding amRand
+# Fünfzehn Sachen, vierzehn Schilder
+= Fifteen things, fourteen labels
+In der Glasvitrine liegt ein Ding mehr, als Schilder da sind. Jemand hat etwas dazugelegt. Sonst nimmt man in Museen eher etwas heraus.
+= There is one more thing in the glass case than there are labels. Somebody has added something. In museums people usually take things out.
+@fakt a5_seite ding
+# Wachbuch, Dezember
+= Guard’s logbook, December
+Auf Mittwoch folgt Freitag. Dazwischen steht im Falz ein schmaler, ausgefranster Rand. Hier hat keine Schere gearbeitet, sondern eine sehr nervöse Hand.
+= Wednesday is followed by Friday. Between them a thin, ragged edge is standing up in the fold. That wasn’t done by scissors but by a very nervous hand.
+@fakt a5_rillen schrift
+# Was der Donnerstag durchgedrückt hat
+= What Thursday pressed through
+Im schrägen Licht steht auf der Seite vom Freitag noch einmal, was auf der Seite davor stand. Nicht alles. Aber das, wobei Herr Nachtweih fest aufgedrückt hat.
+= In slanting light, Friday’s page shows once more what was on the page before it. Not everything. But the bits where Mr. Nachtweih pressed hard.
+- Zehn Uhr. Abgeschlossen. Alles da.
+= Ten o’clock. Locked up. All present.
+- Elf Uhr. Es hat geklopft.
+= Eleven o’clock. Somebody knocked.
+- Sie hat gefragt, wie es mir geht.
+= She asked how I was.
+- Zwölf Uhr. Nachtradio. Wir haben zugehört, alle beide.
+= Twelve o’clock. Night Radio. We listened, the two of us.
+@fakt a5_runde gedanke
+# Die Runde, die es nicht gab
+= The round that never was
+Um elf ging Herr Nachtweih gar nicht los, denn da hat es geklopft. Um eins zeigt der Streifen der Wächteruhr nur eine einzige Station: die Vier, das Depot. Er ging geradeaus. Und er ging nicht allein.
+= At eleven Mr. Nachtweih never set out, because that was when somebody knocked. At one, the tape from the watchman’s clock shows only one single station: number four, the store room. He went straight there. And he didn’t go alone.
+@fakt a5_besucher schrift
+# Besucherbuch, Donnerstag
+= Visitors’ book, Thursday
+Der letzte Eintrag. Schwarze Tinte, sehr gerade Schrift. Das Museum schließt um fünf. Dieser Eintrag ist die einzige Zeile ohne Uhrzeit.
+= The last entry. Black ink, very straight handwriting. The museum closes at five. This is the only line without a time.
+- Ein Haus, in dem nichts weggeworfen wird. Davon könnte ich lernen. M. E.
+= A house where nothing gets thrown away. I could learn from that. M. E.
+@fakt a5_fuenf gedanke bleibt
+# Fünf Sekunden
+= Five seconds
+Herr Nachtweih stellt seine Uhren nach dem Nachtradio. Seit Anfang November gehen alle vierzig genau fünf Sekunden nach. So lang ist Marcys Schere. Und nur an Silvester müssen die Uhren stimmen.
+= Mr. Nachtweih sets his clocks by Night Radio. Since the beginning of November all forty have been exactly five seconds slow. That is how long Marcy’s scissors are. And only on New Year’s Eve do the clocks have to be right.
+@fakt a5_besuch aussage bleibt
+# Was am Donnerstag geschah
+= What happened on Thursday
+Marcy Ellison hat um elf an die Tür geklopft. Um Mitternacht saß sie im Ohrensessel und trank Tee. Danach wollte sie das Bild sehen. Den Brief dahinter hat sie dreimal gelesen. Dann hat sie ihn nicht eingesteckt. Sie hat ihn ausgestellt.
+= At eleven Marcy Ellison knocked at the door. At midnight she was sitting in the wing chair, drinking tea. After that she wanted to see the picture. She read the letter behind it three times. Then she didn’t put it in her pocket. She put it on display.
+@fakt a5_vom_band gedanke bleibt
+# Eine Sendung ohne Sprecherin
+= A show with nobody in it
+Am Donnerstag um Mitternacht lief das Nachtradio wie immer. Und Marcy saß im Museum und hörte sich selbst zu. Die ganze Sendung war ein Band. Ob jemand im Studio sitzt, merkt nur, wer anruft.
+= On Thursday at midnight Night Radio was on as always. And Marcy was sitting in the museum, listening to herself. The whole show was a tape. The only person who can tell whether anybody is in the studio is somebody who rings up.
+@fakt a5_luecke ding
+# Rundgang mit Lücke
+= A tour with a gap
+Der Hörer kennt vier Nummern: eins null eins, eins null zwei, eins null drei, eins null fünf. Auf dem Plan ist zwischen Uhren und Dingen ein kleiner Fleck, wo einmal eine Ziffer stand.
+= The handset knows four numbers: one oh one, one oh two, one oh three, one oh five. On the plan, between Clocks and Things, there is a small smudge where a figure once stood.
+@fakt a5_vier aussage bleibt
+# Nummer eins null vier
+= Number one oh four
+Marcy Ellison erzählt den Donnerstag, den sie im Radio ausgelassen hat. Beim Essen hat Miss Wren acht Leute gefragt, ob jemand eine Frage an sie hat. Niemand hatte eine. Am Freitag früh ist sie abgereist.
+= Marcy Ellison tells the story of the Thursday she left out on the radio. At dinner Miss Wren asked eight people whether anybody had a question for her. Nobody had one. Early on Friday she left.
+@fakt a5_frage schrift bleibt
+# Claras Frage
+= Clara’s question
+Ein Blatt aus dem Gefängnis in Kairo. Clara hat lange gewartet, bis sie es abgeschickt hat. Die Schrift ist sehr klein, nur der Name ist groß.
+= A sheet from the prison in Cairo. Clara waited a long time before she sent it. The handwriting is very small. Only the name is large.
+- Sehr geehrte Miss Wren,
+= Dear Miss Wren,
+- an jenem Donnerstag haben Sie gefragt, ob jemand eine Frage hat. Ich hatte eine. Ich habe mich nur nicht getraut.
+= That Thursday you asked whether anybody had a question. I had one. I just didn’t dare.
+- Haben Sie gewusst, was ich tun würde?
+= Did you know what I would do?
+- CLARA WINTERFELD
+= CLARA WINTERFELD
+@fakt a5_antwort schrift bleibt
+# Tillys Antwort
+= Tilly’s answer
+Auf der Rückseite, in einer schönen, müden Schrift. November neunzehnhunderteinunddreißig. Kein Wort ist abgeschnitten.
+= On the back, in a beautiful, tired hand. November, nineteen thirty-one. Not a word has been cut off.
+- Ich wusste, dass es wehtun würde. Ich wusste nicht, wem.
+= I knew that it would hurt. I didn’t know whom.
+- Das ist keine Entschuldigung. Es ist nur die ganze Antwort.
+= That is not an excuse. It is only the whole answer.
+- Mit neunzehn habe ich zum ersten Mal einen Schnitt gesehen. Ich habe gewartet, dass mich jemand fragt. Es kam aber nur eine gute Stelle.
+= At nineteen I saw a cut for the first time. I waited for somebody to ask me. But all that came was a good position.
+- Seitdem frage ich am letzten Abend immer alle, ob sie etwas wissen möchten. Vierzig Jahre lang. Sie sind die Erste.
+= Ever since, on my last evening, I have always asked everybody whether there is anything they would like to know. For forty years. You are the first.
+- Im Dezember fahre ich noch einmal mit dem Nachtzug nach Westen. Es wird jemand mitfahren, der alles sieht und nie etwas fragt. Danach lege ich die Schere hin.
+= In December I am taking the night train west once more. There will be somebody on it who sees everything and never asks anything. After that I shall put the scissors down.
+- Falls dort jemand sitzt, der mich fragt, sage ich alles. T. Wren
+= If there is somebody there who asks me, I shall tell them everything. T. Wren
+@fakt a5_gefragt gedanke bleibt
+# Es wartet
+= It is waiting
+Tilly wollte gefragt werden. Clara wollte gefragt werden. Und jetzt stellt Marcy den ganzen Donnerstag hinter eine Nummer, die auf keinem Plan steht. So macht man das, wenn man gefunden werden will und es nicht sagen kann.
+= Tilly wanted to be asked. Clara wanted to be asked. And now Marcy has put the whole of Thursday behind a number that isn’t on any plan. That is what you do when you want to be found and can’t say so.
+@fakt a5_milo_bild ding bleibt
+# Sechs Stühle, Leihgabe
+= Six chairs, on loan
+Milos Zeichnung hängt im Museum, gerahmt, zwischen einem Hufeisen und einem Gebiss. Darunter klebt ein Schild in schwarzer, sehr gerader Schrift. Hinten steht noch etwas.
+= Milo’s drawing is hanging in the museum, framed, between a horseshoe and a set of teeth. Below it is a label in black, very straight handwriting. There is more on the back.
+- Sechs Stühle. Buntstift. Von Milo, zwölf Jahre. Er kann zählen.
+= Six chairs. Crayon. By Milo, aged twelve. He can count.
+- Hinten: Zurück an den Künstler. Ganz, wie versprochen. Ich brauche übrigens neun.
+= On the back: Return to the artist. Whole, as promised. I need nine, by the way.
+@fakt a5_auftrag schrift bleibt
+# Ein Auftrag mit hängendem e
+= An order with a drooping e
+Er lag im Wagen, unter der Matte, wie immer. Diesmal liegt ein richtiger Leihschein dabei, unterschrieben von der Direktorin. Sie unterschreibt alles, wenn der Stift schon offen ist.
+= It was in the van, under the mat, as always. This time there is a proper loan form with it, signed by the director. She signs anything if the pen is already open.
+- Museum am Markt, Rampe, drei Uhr
+= Museum on the market square, loading bay, three o’clock
+- Ein Bild, schwarz, Mann mit Sonnenhut. Stück vier von acht. Nicht knicken.
+= One picture, black, man in a sun hat. Item four of eight. Do not fold.
+- Zweck: Jahresschau, Tannenhöhe. Rückgabe am zweiten Januar.
+= Purpose: the Year in Review, Fir Hill. To be returned on the second of January.
+@fakt a5_acht_bilder gedanke bleibt
+# Stück vier von acht
+= Item four of eight
+Acht Schattenrisse liegen in eurer Detektei, zwei aus diesem Herbst und sechs aus Vales Schrank. Das weiß Marcy. Also sammelt sie für Silvester acht andere. Nicht die Quittungen, sondern Bilder, die jemand behalten wollte.
+= There are eight silhouettes at your agency, two from this autumn and six from Vale’s cabinet. Marcy knows that. So for New Year’s Eve she is collecting eight others. Not the receipts, but pictures that somebody wanted to keep.
+
+@schluss si_zacken,a5_bild gibt=a5_von_clara
+Du hältst das Bild gegen die Lampe und suchst den kleinen Hopser. Er ist nicht da. Nirgends.
+= You hold the picture up to the lamp and look for the little hop. It isn’t there. Anywhere.
+@schluss a5_umriss,a5_karte gibt=a5_brief_fehlt
+Ein Fleck in der Größe eines Briefs und eine Karte, die sagt, wo der Brief ist. Es fehlt nur der Brief.
+= A patch the size of a letter, and a card that says where the letter is. All that is missing is the letter.
+@schluss a5_vier,a5_antwort gibt=a5_gefragt
+Zwei Frauen, fast hundert Jahre auseinander, und beide sagen am letzten Abend denselben Satz: Möchte jemand etwas wissen?
+= Two women, nearly a hundred years apart, and on the last evening both of them say the same thing: would anybody like to know anything?
+@schluss a5_rillen,a5_besuch gibt=a5_vom_band
+„Zwölf Uhr. Wir haben zugehört, alle beide.“ Du liest es noch einmal. Dann merkst du, wer da wem zugehört hat.
+= “Twelve o’clock. We listened, the two of us.” You read it again. Then you realise who was listening to whom.
+@schluss a5_auftrag,riss_siegel gibt=a5_acht_bilder
+Stück vier. Der Professor ist auch bei euch die Nummer vier. Nur liegt eurer im Schrank, und auf seiner Rückseite klebt ein Stück Bogen.
+= Item four. The professor is number four at your place, too. Only yours is in the cabinet, and there is a piece of the old sheet glued to its back.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_nacht fertig=gruss:nachtweih
+# Sag Herrn Nachtweih guten Abend.
+= Say good evening to Mr. Nachtweih.
+? Er steht an der Kasse und grüßt sie gerade.
+= He is standing by the till, greeting it.
+@ziel z_paket5 fertig=a5_paket
+# Merle trägt das Paket von Marlies. Sieh nach, was darin ist.
+= Merle is carrying the parcel from Marlies. See what is in it.
+? Merle steht mitten in der Halle und leuchtet die Decke ab.
+= Merle is standing in the middle of the hall, shining a torch at the ceiling.
+? Frag sie nach dem Paket.
+= Ask her about the parcel.
+@ziel z_siebzehn wenn=a5_paket fertig=m_depot
+# Mach Saal fünf wieder vollzählig. Vorher geht der Keller nicht auf.
+= Make Room Five complete again. The basement won’t be opened before that.
+? Saal fünf liegt ganz rechts, hinter den Uhren. Dort liegt ein leeres Samtkissen.
+= Room Five is on the far right, behind the clocks. There is an empty velvet cushion there.
+? Leg das Brett auf Kissen Nummer siebzehn. Dann sieh dir die Vitrinen an.
+= Put the board on cushion number seventeen. Then look at the glass cases.
+? Fünf Dinge, fünf Namen. Herr Nachtweih rät seit einunddreißig Jahren.
+= Five things, five names. Mr. Nachtweih has been guessing for thirty-one years.
+@ziel z_bild5 wenn=m_depot fertig=a5_bild,a5_umriss
+# Sieh dir das schwarze Bild im Keller an. Auch von hinten.
+= Look at the black picture in the basement. The back as well.
+? Durch die Werkstatt geht es hinunter ins Depot.
+= The way down to the store room is through the workshop.
+? Es hängt rechts hinten an der Wand.
+= It hangs on the wall at the back on the right.
+@ziel z_hinter5 wenn=a5_umriss fertig=a5_brief_fehlt
+# Hinter dem Bild lag etwas. Finde heraus, was.
+= Something lay behind the picture. Find out what.
+? Unten im Depot steht ein kleiner Schreibtisch. Er hat einmal jemandem gehört, den du kennst.
+= Down in the store room there is a small desk. It once belonged to somebody you know.
+? Zieh die Schublade auf. Dann leg im Notizbuch den hellen Fleck und die Karte zusammen.
+= Pull open the drawer. Then put the pale patch and the card together in your notebook.
+@ziel z_wer5 wenn=a5_brief_fehlt fertig=a5_tassen,a5_runde,a5_rillen
+# Am Donnerstag war jemand hier. Sieh dich in der Wächterstube um.
+= Somebody was here on Thursday. Have a look round the guard’s room.
+? Sieh nach dem Teekessel, nach der Wächteruhr am Schlüsselschrank und nach dem Wachbuch.
+= Look at the kettle, at the watchman’s clock by the key cabinet, and at the logbook.
+? Im Wachbuch fehlt eine Seite. Leuchte schräg auf die nächste.
+= There is a page missing from the logbook. Shine your light sideways across the next one.
+@ziel z_uhren5 wenn=ereignis:mitternacht5 fertig=a5_fuenf
+# Vierzig Uhren schlagen, und alle kommen zu spät. Warum?
+= Forty clocks strike, and all of them are late. Why?
+? Sieh dir die Uhr aus dem Rathaus an. Nach wem richtet sie sich?
+= Look at the clock from the town hall. What is it set by?
+? Herr Nachtweih hat dir gesagt, wonach er seine Uhren stellt.
+= Mr. Nachtweih has told you what he sets his clocks by.
+@ziel z_reden5 wenn=a5_tassen,a5_runde,a5_rillen fertig=verhoer:v_nachtweih
+# Sprich mit Herrn Nachtweih über den Donnerstag. Sei nett zu ihm.
+= Talk to Mr. Nachtweih about Thursday. Be kind to him.
+? Er steht bei seinen Uhren und stellt eine, die gar nicht falsch geht.
+= He is with his clocks, setting one that isn’t even wrong.
+? Zwei Tassen, eine Station und eine Seite, die durchgedrückt hat. Mehr brauchst du nicht.
+= Two cups, one station and a page that pressed through. That is all you need.
+@ziel z_brief5 wenn=ereignis:erzaehlt5 fertig=a5_frage,a5_antwort
+# Der Brief liegt in der Glasvitrine. Lies beide Seiten.
+= The letter is in the glass case. Read both sides.
+? Saal zwei, neben dem halben Zelt.
+= Room Two, next to the half tent.
+? Die Vorderseite liest man von oben. Für die Rückseite liegt etwas unter dem Papier.
+= You can read the front from above. For the back, there is something lying under the paper.
+@ziel z_vier5 wenn=ereignis:erzaehlt5 fertig=a5_vier
+# „Vier hat gefehlt.“ Finde heraus, was sie nachgereicht hat.
+= “Four was missing.” Find out what she handed in afterwards.
+? Nimm in der Eingangshalle einen Hörer aus dem Regal und sieh auf den Plan.
+= Take a handset from the rack in the entrance hall and look at the plan.
+? Eins null eins, eins null zwei, eins null drei. Und dann?
+= One oh one, one oh two, one oh three. And then?
+@ziel z_leihgabe5 wenn=ereignis:erzaehlt5 fertig=a5_milo_bild
+# In Saal fünf hängt etwas unter einem Geschirrtuch. Sieh nach.
+= Something is hanging under a tea towel in Room Five. Take a look.
+? Es ist der letzte Rahmen an der Pinnwand.
+= It is the last frame on the pinboard.
+@ziel z_rampe5 wenn=ereignis:rampe5 fertig=a5_acht_bilder
+# Um drei steht ein goldener Wagen an der Rampe. Frag Tamme, was er holen soll.
+= At three o’clock there is a golden van at the loading bay. Ask Tamme what he is here for.
+? Er steht mitten im Lieferhof und bewundert den Schnee.
+= He is standing in the middle of the yard, admiring the snow.
+? Stück vier von acht. Leg den Auftrag im Notizbuch neben den Schattenriss aus eurem Schrank.
+= Item four of eight. In your notebook, put the order next to the silhouette from your own cabinet.
+@ziel z_bericht5 wenn=ereignis:frage5 fertig=bericht
+# Hilf Herrn Nachtweih, seinen Donnerstag wieder hineinzuschreiben.
+= Help Mr. Nachtweih write his Thursday back in.
+? Im Wachbuch ist noch Platz. Es fehlt ja eine Seite.
+= There is room in the logbook. After all, there is a page missing.
+
+// ------------------------------------------------------------- Schauplätze
+@stelle pult5 ort=besucherbuch
+# Das Besucherbuch
+= The visitors’ book
+Heute waren sechs Leute da. Vier haben sich gewärmt. „Sehr schön warm“, steht da viermal.
+= Six people came today. Four of them were warming themselves. “Lovely and warm,” it says, four times.
++griff zurueck5 gibt=a5_besucher
+# Ein paar Tage zurückblättern
+= Turn back a few days
+Freitag, „warm“. Und davor ein Eintrag in einer Schrift, für die man ein Lineal bräuchte. Die Schreiberin brauchte keins.
+= Friday, “warm”. And before that an entry in handwriting you would need a ruler for. The writer didn’t need one.
+
+@stelle hoerer5 ort=hoererregal
+# Die Hörer für den Rundgang
+= The handsets for the tour
+Zwanzig schwarze Hörer in einem Regal. Man hält sie ans Ohr wie ein Telefon und tippt eine Nummer ein. Dann redet jemand mit einem. Und wartet nie auf eine Antwort.
+= Twenty black handsets in a rack. You hold them to your ear like a telephone and key in a number. Then somebody talks to you. And never waits for an answer.
++griff plan5 gibt=a5_luecke
+# Auf den Plan sehen
+= Look at the plan
+Eingangshalle, Tal des Mondes, Uhren, Dinge ohne Namen. Du zählst die Nummern an den Fingern ab. Ein Finger bleibt übrig.
+= Entrance hall, Valley of the Moon, Clocks, Things Without Names. You count off the numbers on your fingers. There is one finger left over.
++griff eins5
+# Eins null eins eintippen
+= Key in one oh one
+nachtradio: Guten Tag. Schön, dass Sie da sind. Hängen Sie Ihren Mantel auf. Er wird bewacht.
+= Good afternoon. How nice that you are here. Do hang up your coat. It will be guarded.
+Die Stimme ist so nah, dass du dich umdrehst. Du kennst sie. Du hast sie nur noch nie bei Licht gehört.
+= The voice is so close that you turn round. You know it. You have just never heard it with the lights on.
++griff zwei5
+# Eins null zwei eintippen
+= Key in one oh two
+nachtradio: Das Tal des Mondes. In diesem Zelt wurde drei Jahre lang gezeichnet. Dienstags gab es Datteleis. Am Mittwoch eine Rede. Am Freitag fuhr ein Lastwagen ab.
+= The Valley of the Moon. For three years somebody drew in this tent. On Tuesdays there was date ice cream. On Wednesday there was a speech. On Friday a lorry left.
+nachtradio: Falls Sie finden, dass hier etwas fehlt: Das finden die wenigsten. Bitte gehen Sie weiter.
+= If you feel that something is missing here: very few people do. Please move along.
++griff vier5 wenn=ereignis:erzaehlt5 raetsel=r_nummer
+# Eine Nummer eintippen, die nicht auf dem Plan steht
+= Key in a number that isn’t on the plan
+
+@raetsel r_nummer art=schloss gibt=a5_vier
+# Der Hörer wartet
+= The handset is waiting
+Es rauscht leise. Drei Ziffern hat jede Nummer auf dem Plan. „Vier hat gefehlt“, hat sie zu Herrn Nachtweih gesagt.
+= A faint hiss. Every number on the plan has three figures. “Four was missing,” she told Mr. Nachtweih.
+$ loesung: "104"
+? Eins null eins, eins null zwei, eins null drei. Danach springt der Plan auf eins null fünf.
+= One oh one, one oh two, one oh three. Then the plan jumps to one oh five.
+? Eins, null, vier.
+= One, oh, four.
+! nachtradio: Eins null vier. Sie haben gemerkt, dass etwas fehlt. Das tut sonst niemand.
+= One oh four. You noticed that something was missing. Nobody else does that.
+! nachtradio: Donnerstag, siebter April neunzehnhundertsiebenundzwanzig. Miss Wren schneidet acht Bilder, zwölf Minuten für jedes. Alle reden dabei. Man redet gern, wenn man stillhalten muss.
+= Thursday, the seventh of April, nineteen twenty-seven. Miss Wren cuts eight pictures, twelve minutes each. Everybody talks while she does it. People like to talk when they have to keep still.
+! nachtradio: Abends gibt es Linsen. Morgen fährt sie ab. Sie legt den Löffel hin und sagt: „Ich habe Sie alle so viel gefragt. Möchte jemand von Ihnen auch etwas von mir wissen?“
+= In the evening there are lentils. She is leaving tomorrow. She puts down her spoon and says: “I have asked you all so much. Is there anything any of you would like to know about me?”
+! nachtradio: Der Jüngste hebt die Hand. Dann kratzt er sich damit am Ohr. Eine Zeichnerin holt Luft. Dann bittet sie um das Salz.
+= The youngest puts his hand up. Then he scratches his ear with it. A draughtswoman takes a breath. Then she asks for the salt.
+! nachtradio: „Es war ein sehr schöner Abend“, steht im Lagerbuch. „Miss Wren hat auf etwas gewartet, vermutlich auf den Nachtisch.“
+= “It was a lovely evening,” says the camp book. “Miss Wren was waiting for something, presumably dessert.”
+! nachtradio: Das ist der Donnerstag. Ich habe ihn neulich im Radio weggelassen. Dann habe ich gewartet, ob jemand anruft. Es hat niemand angerufen.
+= That is Thursday. I left it out on the radio the other night. Then I waited to see whether anybody would ring up. Nobody rang.
+! nachtradio: Wenn Sie jetzt eine Frage haben, stellen Sie sie ruhig. Ich bin allerdings nur ein Band.
+= If you have a question now, do go ahead and ask it. Although I am only a tape.
+! Es rauscht. Du stehst mit dem Hörer in der leeren Halle. Ihr habt es gemerkt, alle vier. Marlies hat das Wort sogar aufgeschrieben. Angerufen hat keiner von euch.
+= A hiss. You are standing in the empty hall, holding the handset. You did notice, all of you. Marlies even wrote the word down. Not one of you rang up.
+
+@stelle kissen5 ort=am_kissen
+# Nummer siebzehn
+= Number seventeen
+Ein rotes Samtkissen, ein sauberes Schild, sonst nichts. Der Samt ist an einer Stelle blank. Dort wird offenbar jeden Abend etwas gestreichelt, das nicht da ist.
+= A red velvet cushion, a clean label, nothing else. The velvet is worn shiny in one spot. Evidently something that isn’t there gets stroked here every evening.
++griff legen5 braucht=a5_paket gibt=m_siebzehn
+# Das Brett auf das Kissen legen
+= Put the board on the cushion
+! Du hast nichts, was hierher gehört. Merle trägt noch das Paket von Marlies.
+= You have nothing that belongs here. Merle is still carrying the parcel from Marlies.
+Es passt genau in die blanke Stelle. Die Kerbe zeigt zur Tür. Von irgendwo hinter der Tapete kommt ein Geräusch, als hätte jemand die Hände vor den Mund geschlagen.
+= It fits the shiny spot exactly. The notch is pointing at the door. From somewhere behind the wallpaper comes a sound, as if somebody had clapped both hands over their mouth.
+
+@stelle namen5 ort=an_den_dingen wenn=m_siebzehn
+# Fünf Dinge ohne Namen
+= Five things without names
+Auf den Schildern stehen nur Zahlen. Daneben liegt ein Schulheft: „Was es sein könnte. Vermutungen, J. Nachtweih.“ Es ist Heft Nummer sechs.
+= The labels only have numbers on them. Next to them lies an exercise book: “What it might be. Guesses, J. Nachtweih.” It is book number six.
++griff benennen5 raetsel=r_dinge
+# Den Dingen ihre Namen geben
+= Give the things their names
+
+@raetsel r_dinge art=zuordnen
+# Was ist das?
+= What is that?
+Merle flüstert, Fatma ruft aus der Werkstatt, und du denkst an deine Großmutter. Zusammen müsste es gehen.
+= Merle whispers, Fatma calls out from the workshop, and you think of your grandmother. Between you it ought to work.
++links
+Eine Tasse mit einem kleinen Dach am Rand
+= A cup with a little roof along the rim
+Eine Schere mit einem Kästchen auf der Klinge
+= A pair of scissors with a tiny box on the blade
+Ein Pilz aus Holz, sehr glatt gerieben
+= A wooden mushroom, rubbed very smooth
+Eine Zange, die aufgeht, wenn man sie zudrückt
+= Tongs that open when you squeeze them
+Ein Brett mit einer Kerbe am Ende
+= A board with a notch at one end
++rechts
+Damit der Schnurrbart trocken bleibt
+= To keep a moustache dry
+Für Kerzendochte. Sie fängt auf, was sie abschneidet
+= For candle wicks. It catches whatever it cuts off
+Für Löcher in Socken
+= For holes in socks
+Damit enge Handschuhe wieder passen
+= To make tight gloves fit again
+Für Stiefel. Es hält fest, damit man loskommt
+= For boots. It holds on tight so that you can get away
+? Fang mit dem Brett an. Marlies hatte es achtunddreißig Jahre lang unter dem Schreibtisch, bei ihren nassen Schuhen.
+= Start with the board. Marlies had it under her desk for thirty-eight years, next to her wet shoes.
+? Den Pilz steckt man in etwas hinein, das man sonst am Fuß trägt.
+= You put the mushroom inside something you usually wear on your foot.
+? Das Dach schützt nicht den Tee, sondern den, der ihn trinkt.
+= The roof doesn’t protect the tea, but the person drinking it.
+! Schnurrbarttasse, Dochtschere, Stopfpilz, Handschuhweiter, Stiefelknecht. Du sagst die Namen laut, einen nach dem anderen. Es klingt wie eine sehr alte Familie, die sich vorstellt.
+= Moustache cup, wick trimmer, darning mushroom, glove stretcher, boot jack. You say the names aloud, one after another. It sounds like a very old family introducing itself.
+
+@stelle zelt5 ort=im_zelt
+# Das halbe Zelt
+= The half tent
+Ein Feldbett, eine Lampe und ein Zeichentisch. „Hier arbeitete C. Winterfeld“, steht auf dem Schild. Der Bleistift daneben ist drei Zentimeter lang.
+= A camp bed, a lamp, and a drawing table. “C. Winterfeld worked here,” says the label. The pencil next to it is an inch long.
++griff stuhl5
+# Dich auf den Klappstuhl des Professors setzen
+= Sit down on the professor’s folding chair
+„Bitte nicht setzen“, steht auf einem Schild. Darunter hat jemand mit sehr kleiner Schrift geschrieben: „Ach was. Er hätte Sie längst eingeladen.“ Du sitzt einen Augenblick lang im Sand von neunzehnhundertsiebenundzwanzig.
+= “Please do not sit,” says a sign. Below it somebody has written in very small handwriting: “Nonsense. He would have invited you ages ago.” For a moment you sit in the sand of nineteen twenty-seven.
+
+@stelle bild5 ort=am_haken wenn=m_depot
+# Ein schwarzes Bild
+= A black picture
+Es hängt an einem Nagel zwischen zwei Regalen, genau in Augenhöhe. Der Hut ist zu groß, das Kinn ist oben, der Mund steht ein wenig offen. Man möchte ihm einen Stuhl hinstellen.
+= It hangs from a nail between two shelves, exactly at eye level. The hat is too big, the chin is up, the mouth is slightly open. It makes you want to fetch him a chair.
++griff abnehmen5 raetsel=r_bild
+# Es abnehmen und von allen Seiten ansehen
+= Take it down and look at it from all sides
+
+@raetsel r_bild art=handgriff gibt=a5_bild
+# Der Mann mit dem Sonnenhut
+= The man in the sun hat
+Sieh dir den Rand an, die Rückseite und die Pappe.
+= Look at the edge, the back, and the cardboard.
+$ handgriff: "nahaufnahme"
+$ grund: "holz"
++ding was=nadel x=86 y=20 gross=0.9
+Der Nagel. Er ist älter als die Wand.
+= The nail. It is older than the wall.
++ding was=bleistift x=14 y=82 gross=1.0 dreh=24
+Drei Zentimeter lang. Es muss davon einmal eine ganze Schachtel gegeben haben.
+= An inch long. There must once have been a whole box of them.
++fund rand5 was=schattenriss x=34 y=36 gross=1.7 sicht=lupe
+# Der Rand
+= The edge
+Kein Hopser und kein Zacken. Nur am Mund hat die Schere dreimal angesetzt. Wer das geschnitten hat, konnte sich nicht entscheiden, ob er ihn zumachen soll.
+= No hop and no nick. Only at the mouth did the scissors start three times. Whoever cut this couldn’t decide whether to close it.
++fund zeile5 was=zettel x=66 y=34 gross=1.2 dreh=-4 sicht=offen
+# Zwei Zeilen auf der Rückseite
+= Two lines on the back
+„Tal des Mondes“, steht da. Und darunter, so klein, dass man es für Staub halten könnte: „Er wollte noch etwas sagen. C.“
+= “Valley of the Moon,” it says. And below that, so small that you might take it for dust: “He was going to say something else. C.”
++fund fleck5 was=blatt x=60 y=72 gross=1.3 dreh=3 sicht=lampe gibt=a5_umriss
+# Die Pappe dahinter
+= The cardboard behind it
+Im Streiflicht siehst du ein helles Rechteck. Hier lag einmal ein gefalteter Brief. Der Staub drumherum hat ihn noch nicht vergessen.
+= In the slanting light you see a pale rectangle. A folded letter once lay here. The dust around it hasn’t forgotten it yet.
++ende
+Die Rückseite interessiert ja keinen. Du hängst das Bild wieder an seinen Nagel. Mit dem Gesicht nach vorn, aber nur aus Höflichkeit.
+= Nobody is interested in the back. You hang the picture on its nail again. Face to the front, but only to be polite.
+
+@stelle tisch5 ort=am_kleinen_tisch wenn=m_depot
+# Der kleine Schreibtisch
+= The small desk
+Ein Tisch, ein Stuhl mit Kissen, eine Lampe. An der Wand hängt ein alter Dienstplan. „Scherben, Zeichnerin: Winterfeld.“ Jede Woche, neunzehn Jahre lang.
+= A desk, a chair with a cushion, a lamp. An old rota hangs on the wall. “Potsherds, draughtswoman: Winterfeld.” Every week, for nineteen years.
++griff lade5 gibt=a5_karte
+# Die Schublade aufziehen
+= Pull open the drawer
+Sie klemmt nicht. Sie ist nicht abgeschlossen. Ganz vorn liegt eine Karte, so hingelegt, dass man sie einfach lesen muss. In all den Jahren hat es nur niemand getan.
+= It doesn’t stick. It isn’t locked. Right at the front lies a card, placed so that you simply have to read it. In all those years nobody did, that’s all.
+
+@stelle band5 ort=mitschnitt wenn=thema:nachtweih_anruf5
+# Zwei Bänder
+= Two tapes
+Auf dem einen Band steht „Radio“, auf dem anderen „Telefon“. Herr Nachtweih hat am Mittwoch beides aufgenommen. „Ich komme ja sonst nie vor“, steht auf der Schachtel.
+= One tape says “Radio”, the other says “Telephone”. Mr. Nachtweih recorded both of them on Wednesday. “I’m never in anything, normally,” it says on the box.
++griff hoeren5 raetsel=r_anruf
+# Beide Bänder vergleichen
+= Compare the two tapes
+
+@raetsel r_anruf art=handgriff gibt=a5_anruf
+# Der Anruf vom Mittwoch
+= Wednesday’s call
+Finde die Stelle, an der die Uhr stolpert, und setz ein, was fehlt.
+= Find the spot where the clock stumbles and put back what is missing.
+$ handgriff: "tonband"
++satz nachtweih
+# Herr Nachtweih
+= Mr. Nachtweih
+Guten Abend. Ich arbeite nachts in einem Museum. Bei uns im Keller hängt so ein schwarzes Bild.
+= Good evening. I work nights in a museum. There’s a black picture hanging in our basement.
++satz nachtweih knackt=ja
+# Herr Nachtweih
+= Mr. Nachtweih
+Ein Mann mit einem Sonnenhut, von der Seite.
+= A man in a sun hat, from the side.
++satz nachtweih schnitt=ja
+# Herr Nachtweih
+= Mr. Nachtweih
+Auf der Rückseite steht: Tal des Mondes.
+= On the back it says: Valley of the Moon.
++satz nachtradio
+# Marcy Ellison
+= Marcy Ellison
+Wie hübsch. Hängen Sie es ruhig wieder auf. Mit dem Gesicht nach vorn, bitte.
+= How pretty. Do hang it up again. Face to the front, please.
++satz nachtradio
+# Marcy Ellison
+= Marcy Ellison
+Die Rückseite interessiert ja keinen.
+= Nobody is interested in the back, after all.
++schnipsel nachtweih nach=2
+# Herr Nachtweih
+= Mr. Nachtweih
+Und darunter steht noch etwas, ganz klein. Er wollte noch etwas sagen.
+= And there’s something else below that, very small. He was going to say something else.
++schnipsel nachtweih
+# Herr Nachtweih
+= Mr. Nachtweih
+Ich stelle übrigens alle meine Uhren nach Ihnen.
+= By the way, I set all my clocks by you.
+! Das hat er wirklich gesagt. Aber da hatte sie schon aufgelegt.
+= He really did say that. But by then she had hung up.
++schnipsel nachtradio
+# Marcy Ellison
+= Marcy Ellison
+Wie war doch gleich Ihr Name?
+= What was your name again?
+! Das hat sie ihn gefragt, bevor er in die Sendung kam. Und wo das Museum ist, hat sie auch gefragt.
+= She asked him that before he went on air. And she also asked him where the museum was.
++ende
+Tick. Tack. Und dann ein Sprung, so lang wie ein Satz. Es war der wichtigste. Sie hat ihn für sich behalten.
+= Tick. Tock. And then a skip, as long as a sentence. It was the most important one. She kept it for herself.
+
+@stelle kessel5 ort=kochplatte wenn=a5_brief_fehlt gibt=a5_tassen
+# Am Teekessel
+= By the kettle
+Herr Nachtweih trinkt seit einunddreißig Jahren allein Tee. Er hat eine Tasse, einen Löffel und einen Untersetzer mit einem Igel. Heute stehen zwei Tassen zum Trocknen.
+= Mr. Nachtweih has been drinking tea alone for thirty-one years. He has one cup, one spoon, and a coaster with a hedgehog on it. Today there are two cups drying.
+
+@stelle streifen5 ort=am_schluesselschrank wenn=a5_brief_fehlt
+# Die Wächteruhr
+= The watchman’s clock
+Eine schwere Uhr am Lederriemen. An jeder Station im Haus hängt ein kleiner Schlüssel. Steckt man ihn in die Uhr, drückt sie eine Zahl auf den Streifen. Sie kann nicht lügen, sagt die Gebrauchsanweisung. Sie kann nur schweigen.
+= A heavy clock on a leather strap. At every station in the building there hangs a little key. If you put it into the clock, it presses a number onto the tape. It cannot lie, say the instructions. It can only keep quiet.
++griff lesen5 raetsel=r_streifen
+# Den Streifen vom Donnerstag lesen
+= Read the tape from Thursday
+
+@raetsel r_streifen art=gitter gibt=a5_runde
+# Vier Runden am Donnerstag
+= Four rounds on Thursday
+Vorgeschrieben sind vier Runden durch fünf Stationen. Auf dem Streifen sieht jede anders aus.
+= The rules call for four rounds through five stations. On the tape, each one looks different.
++links
+Die Runde um elf
+= The round at eleven
+Die Runde um eins
+= The round at one
+Die Runde um drei
+= The round at three
+Die Runde um fünf
+= The round at five
++rechts
+Keine einzige Station
+= Not a single station
+Nur Station vier
+= Station four only
+Eins, zwei, drei, vier, fünf
+= One, two, three, four, five
+Fünf, vier, drei, zwei, eins
+= Five, four, three, two, one
++hinweise
+Fatma sagt: Rückwärts geht man nur, wenn einem etwas leidtut. Und am meisten leid tut es einem kurz vor dem Morgen.
+= Fatma says: you only walk backwards when you are sorry about something. And you are sorriest just before morning.
+An der Kellertür hängt ein Schild: Depot, Station vier.
+= There is a sign on the basement door: Store room, station four.
+Wer gerade Besuch bekommt, geht nicht los.
+= If a visitor has just turned up, you don’t set out.
+Im Dienstplan steht: Nach Mitternacht hört Herr Nachtweih bis halb eins Radio. Danach geht er sonst immer zuerst zur Eins.
+= The rota says: after midnight Mr. Nachtweih listens to the radio until half past. After that he normally always goes to number one first.
+? Fang mit der Runde an, die gar keine war. Um elf stand jemand vor der Tür.
+= Start with the round that wasn’t one. At eleven somebody was at the door.
+? Erst Tee und Radio. Dann wollte jemand geradewegs in den Keller.
+= First tea and the radio. Then somebody wanted to go straight to the basement.
+? Um drei hielt er sich streng an die Vorschrift. Um fünf tat ihm alles leid.
+= At three he stuck strictly to the rules. At five he was sorry about everything.
+! Du siehst ihn richtig vor dir. Um fünf Uhr früh, rückwärts durch vierzig Uhren, damit es vielleicht noch einmal Donnerstag wird.
+= You can just picture him. At five in the morning, backwards through forty clocks, so that perhaps it might be Thursday again.
+
+@stelle wachbuch5 ort=wachtisch wenn=a5_brief_fehlt
+# Das Wachbuch
+= The guard’s logbook
+Jede Nacht eine Seite. „Alles da. Alles ruhig. Fräulein Schulze gegrüßt.“ So geht es seit einunddreißig Jahren. Es ist das längste Buch, das du kennst, in dem nichts geschieht.
+= One page for every night. “All present. All quiet. Greeted Fräulein Schulze.” It has gone on like that for thirty-one years. It is the longest book you know in which nothing happens.
++griff blaettern5 gibt=a5_seite
+# Zum Donnerstag blättern
+= Turn to Thursday
+Mittwoch. „Im Radio gewesen!!!“ Drei Ausrufezeichen, dann ein Fleck. Du blätterst um. Freitag. Du blätterst zurück. Es bleibt Freitag.
+= Wednesday. “Was on the radio!!!” Three exclamation marks, then a smudge. You turn the page. Friday. You turn back. It is still Friday.
++griff leuchten5 braucht=a5_seite raetsel=r_rillen
+# Schräg über den Freitag leuchten
+= Shine a light sideways across Friday
+! Erst müsstest du die richtige Seite aufschlagen.
+= First you would have to open the right page.
+
+@raetsel r_rillen art=handgriff gibt=a5_rillen
+# Der Freitag weiß etwas
+= Friday knows something
+Herr Nachtweih drückt fest auf. Such die Rillen vom Donnerstag.
+= Mr. Nachtweih presses hard. Look for the grooves left by Thursday.
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ licht: "dunkel"
++ding was=tasse x=86 y=22 gross=1.0
+Noch lauwarm. Er kommt also gleich wieder.
+= Still lukewarm. So he will be back in a moment.
++ding was=bleistift x=14 y=74 gross=1.1 dreh=62
+Angekaut, aber sehr ordentlich.
+= Chewed, but very neatly.
++fund zehn5 was=durchdruck x=36 y=22 gross=1.2 sicht=lampe
+# Zehn Uhr
+= Ten o’clock
+„Abgeschlossen. Alles da.“ Der Satz steht hier jede Nacht. Er hat bestimmt schon eine eigene Rille im Tisch.
+= “Locked up. All present.” That sentence is here every night. It must have its own groove in the table by now.
++fund elf5 was=durchdruck x=60 y=40 gross=1.2 sicht=lampe
+# Elf Uhr
+= Eleven o’clock
+„Es hat geklopft.“ Und dann, viel tiefer in das Papier gedrückt: „Sie hat gefragt, wie es mir geht.“
+= “Somebody knocked.” And then, pressed far deeper into the paper: “She asked how I was.”
++fund zwoelf5 was=durchdruck x=38 y=60 gross=1.2 sicht=lampe
+# Zwölf Uhr
+= Twelve o’clock
+„Nachtradio. Wir haben zugehört, alle beide.“ Das Wort „beide“ ist unterstrichen. Zweimal, eins für jeden.
+= “Night Radio. We listened, the two of us.” The word “two” is underlined. Twice, once for each of them.
++fund letzte5 was=durchdruck x=62 y=80 gross=1.0 sicht=lampe noetig=nein
+# Ganz unten
+= Right at the bottom
+„Besondere Vorkommnisse“, steht vorgedruckt auf jeder Seite. Dahinter schreibt er sonst: „Keine.“ Am Donnerstag schrieb er: „Ja.“
+= “Special occurrences” is printed on every page. After it he normally writes: “None.” On Thursday he wrote: “Yes.”
++ende
+Niemand reißt so eine Seite heraus, weil sie falsch ist. So eine Seite reißt man heraus, weil sie stimmt.
+= Nobody tears out a page like that because it is wrong. You tear out a page like that because it is true.
+
+@stelle uhren5 ort=an_der_rathausuhr wenn=ereignis:mitternacht5
+# Die Uhr aus dem Rathaus
+= The clock from the town hall
+Sie hat hundert Jahre lang im Rathaus gestanden. Dann kam eine neue, auf der jetzt eine Eule wohnt. Diese hier geht wenigstens. Aber wie alle anderen kam sie zu spät zu Mitternacht.
+= It stood in the town hall for a hundred years. Then came a new one, which now has an owl living in it. This one at least still goes. But like all the others it was late for midnight.
++griff denken5 raetsel=r_uhren
+# Nachdenken, warum alle gleich spät dran sind
+= Think about why they are all late by the same amount
+
+@raetsel r_uhren art=auswahl gibt=a5_fuenf
+# Vierzig Uhren, ein Fehler
+= Forty clocks, one mistake
+Erst schlug die Kirche. Fünf Sekunden danach schlugen alle vierzig, auf die Sekunde gleichzeitig. Merles Telefon gibt der Kirche recht. Welche zwei Aussagen erklären das?
+= First the church struck. Five seconds later all forty of them struck, on exactly the same second. Merle’s phone agrees with the church. Which two statements explain that?
+$ loesung: [2, 4]
++optionen
+Alte Uhren gehen im Winter langsamer
+= Old clocks run slower in winter
+Alle vierzig werden nach demselben Zeichen gestellt
+= All forty are set by the same signal
+Herr Nachtweih ist zu langsam auf den Beinen
+= Mr. Nachtweih is too slow on his feet
+Das Zeichen selbst kommt fünf Sekunden zu spät
+= The signal itself comes five seconds late
+Die Eule im Rathaus sitzt auf dem Zeiger
+= The owl in the town hall is sitting on the hand
+? Vierzig alte Uhren machen vierzig verschiedene Fehler. Hier machen alle denselben.
+= Forty old clocks make forty different mistakes. Here they all make the same one.
+? „Es ist Mitternacht. Ihr hört das Nachtradio.“ Wer sagt das, und wann kommt es an?
+= “It is midnight. You’re listening to Night Radio.” Who says that, and when does it arrive?
+? Eine gemeinsame Ursache und eine gemeinsame Verspätung.
+= One shared cause and one shared delay.
+! Es ist gar nicht die Zeit, die hier an der Wand hängt. Es ist Marcys Zeit. Fünf Sekunden, in denen noch niemand etwas gehört hat und sie schon alles.
+= It isn’t the time at all that is hanging on the wall here. It is Marcy’s time. Five seconds in which nobody has heard a thing yet, and she has heard it all.
+
+@stelle vitrine_vorher5 ort=briefvitrine wenn=!ereignis:erzaehlt5
+# Eine Vitrine im Tal des Mondes
+= A glass case in the Valley of the Moon
+Knöpfe, ein Kochlöffel, eine Dose mit der Aufschrift „Donnerstag“ und viel beschriebenes Papier. Ganz hinten steckt ein kleiner Spiegel. Vermutlich, damit es nach mehr aussieht.
+= Buttons, a cooking spoon, a tin marked “Thursday”, and a lot of paper with writing on it. Right at the back there is a small mirror. Presumably to make it look like more.
++griff zaehlen5 gibt=a5_fuenfzehn
+# Die Schilder zählen
+= Count the labels
+Vierzehn. Und dann zählst du die Sachen, aus reiner Gewohnheit. Seit Milo zählst du alles zweimal.
+= Fourteen. And then you count the things, purely out of habit. Since Milo, you count everything twice.
+
+@stelle vitrine5 ort=briefvitrine wenn=ereignis:erzaehlt5
+# Der Brief in der Vitrine
+= The letter in the glass case
+Jetzt siehst du ihn. Ein einzelnes Blatt, zweimal gefaltet und wieder glatt gestrichen. Darunter liegt schräg ein kleiner Spiegel. Auf einem Kärtchen steht in sehr gerader Schrift: „Bitte beide Seiten lesen.“
+= Now you see it. A single sheet, folded twice and smoothed out again. A small mirror lies under it at an angle. On a little card it says, in very straight handwriting: “Please read both sides.”
++griff vorn5 gibt=a5_frage
+# Die Vorderseite lesen
+= Read the front
+Du erkennst die Schrift. Sie ist noch kleiner geworden. Fatma hält die Lampe, Merle liest leise mit, und bei der einen Frage hören beide auf.
+= You recognise the handwriting. It has become even smaller. Fatma is holding the lamp, Merle is reading along under her breath, and at the one question both of them stop.
++griff hinten5 braucht=a5_frage raetsel=r_spiegel
+# Die Rückseite im Spiegel lesen
+= Read the back in the mirror
+! Erst die Frage, dann die Antwort. Sonst machst du es wie das Kontor.
+= First the question, then the answer. Otherwise you’d be doing it the Counting House’s way.
+
+@raetsel r_spiegel art=handgriff gibt=a5_antwort
+# Die Antwort liegt unten
+= The answer is underneath
+Leuchte in den Spiegel und lies Zeile für Zeile.
+= Shine a light into the mirror and read it line by line.
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ licht: "dunkel"
++ding was=knopf x=12 y=22 gross=1.0
+Einer von vierhundert. Er glänzt, als hätte er heute noch etwas vor.
+= One of four hundred. It is gleaming as if it had plans for tonight.
++ding was=loeffel x=88 y=78 gross=1.2 dreh=40
+„Kochlöffel, verschwunden und wieder aufgetaucht.“ Mehr steht nicht auf dem Schild.
+= “Cooking spoon, disappeared and turned up again.” That is all the label says.
++fund eins_s was=papiere x=36 y=24 gross=1.2 dreh=-3 sicht=lampe
+# „Ich wusste, dass es wehtun würde.“
+= “I knew that it would hurt.”
+„Ich wusste nicht, wem.“ Merle liest es zweimal. „Das ist keine Entschuldigung. Es ist nur die ganze Antwort.“
+= “I didn’t know whom.” Merle reads it twice. “That is not an excuse. It is only the whole answer.”
++fund zwei_s was=papiere x=66 y=42 gross=1.2 dreh=4 sicht=lampe
+# „Mit neunzehn“
+= “At nineteen”
+Sie hat gewartet, dass jemand sie fragt. „Es kam aber nur eine gute Stelle.“ Fatma lässt die Lampe sinken und hebt sie dann schnell wieder.
+= She waited for somebody to ask her. “But all that came was a good position.” Fatma lets the lamp sink, and then quickly raises it again.
++fund drei_s was=papiere x=34 y=64 gross=1.2 dreh=2 sicht=lampe
+# „Vierzig Jahre lang. Sie sind die Erste.“
+= “For forty years. You are the first.”
+Vierzig letzte Abende. Vierzigmal dieselbe Frage. Du denkst an ein halbes Jahrhundert voller Leute, die um das Salz gebeten haben.
+= Forty last evenings. The same question forty times. You think of half a century full of people asking for the salt.
++fund vier_s was=papiere x=66 y=82 gross=1.2 dreh=-5 sicht=lampe
+# „Im Dezember fahre ich noch einmal“
+= “In December I am going once more”
+Ein Nachtzug nach Westen. „Falls dort jemand sitzt, der mich fragt, sage ich alles.“ In deinem Kopf legt jemand eine dritte Mappe auf den Tisch.
+= A night train west. “If there is somebody there who asks me, I shall tell them everything.” In your mind, somebody puts a third folder on the desk.
++ende
+Clara hat sie nie verraten. Sie hat den Brief hinter ihren Professor gehängt und eine Karte in die Schublade gelegt. Dann hat sie gewartet, neunzehn Jahre lang. Genau wie Tilly.
+= Clara never gave her away. She hung the letter behind her professor and put a card in the drawer. Then she waited, for nineteen years. Exactly like Tilly.
+
+@stelle leihgabe5 ort=an_der_pinnwand wenn=ereignis:erzaehlt5
+# Der letzte Rahmen
+= The last frame
+Unter dem Geschirrtuch steht ein Zettel hoch: „Kommt noch.“ Herr Nachtweih hat ihn am Freitag geschrieben. Er wusste nicht, wie er erklären soll, woher das Bild kommt.
+= A note is sticking out from under the tea towel: “Coming soon.” Mr. Nachtweih wrote it on Friday. He didn’t know how to explain where the picture came from.
++griff abdecken5 gibt=a5_milo_bild
+# Das Tuch abnehmen
+= Take off the towel
+Ein Tisch, sechs Stühle, zwölf Gabeln für jeden. Du kennst jeden Strich. Milos Zeichnung hängt in einem Museum. Sie hat einen Rahmen aus Nussbaum und eine Nummer. Geknickt ist sie nicht.
+= A table, six chairs, twelve forks for each. You know every line. Milo’s drawing is hanging in a museum. It has a walnut frame and a number. It isn’t creased.
+
+@stelle schuh5 ort=an_der_hintertuer
+# Ein Hausschuh vor der Tür
+= A slipper by the door
+Er ist blank geputzt, obwohl er aus Filz ist. Darin steckt ein Zettel: „Für den Nikolaus. Falls Zeit ist.“
+= It has been polished, although it is made of felt. There is a note in it: “For St. Nicholas. If there is time.”
+Daneben steht ein Strich an der Wand für jedes Jahr. Es sind einunddreißig. Ein Haken ist nirgends.
+= Next to it there is a mark on the wall for every year. There are thirty-one. Not one of them has been ticked.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech nachtweih wenn=!ereignis:erzaehlt5
+nachtweih: Einen Moment, bitte. Guten Abend, Kasse. Guten Abend, Garderobe. Guten Abend, Tannenbaum. Morgen packen wir dich aus.
+= One moment, please. Good evening, till. Good evening, cloakroom. Good evening, Christmas tree. We’ll unwrap you tomorrow.
+Dann dreht er sich um, nimmt die Mütze ab und verbeugt sich ein wenig.
+= Then he turns round, takes off his cap, and gives a little bow.
+nachtweih: Und guten Abend, Besuch. Nachtweih mein Name. Ich heiße wirklich so.
+= And good evening, visitors. My name is Nachtweih, as in night watch. It really is my name.
++thema anruf5
+# Sie haben beim Nachtradio angerufen.
+= You rang up Night Radio.
+nachtweih: Haben Sie es gehört? Ich habe es aufgenommen! Einmal vom Radio und einmal vom Telefon. Damit ich beide Seiten habe.
+= Did you hear it? I recorded it! Once off the radio and once off the telephone. So that I’d have both sides.
+nachtweih: Die Bänder liegen in meiner Stube. Hören Sie ruhig hinein. Ich finde ja, ich klinge ein bisschen wie ein Schrank.
+= The tapes are in my room. Do have a listen. I do think I sound a bit like a wardrobe.
++thema gruessen5
+# Grüßen Sie hier jeden?
+= Do you say good evening to everybody here?
+nachtweih: Alle elfhundertsechs. Das dauert von zehn bis elf. Wer den ganzen Tag angesehen wird, möchte abends auch einmal gegrüßt werden.
+= All eleven hundred and six. It takes from ten to eleven. If you get looked at all day long, you’d like somebody to say good evening to you, too.
+ich: Und grüßt jemand Sie?
+= And does anybody say it to you?
+Er überlegt, als wäre das eine sehr schwere Frage aus seinem Kreuzworträtsel.
+= He thinks about it, as if it were a very hard clue in his crossword.
+nachtweih: Die Heizung knackt um elf. Das nehme ich persönlich.
+= The heating creaks at eleven. I take that personally.
++thema stimme5
+# Wie stellen Sie eigentlich so viele Uhren?
+= How do you actually set so many clocks?
+nachtweih: Nach ihr! Wenn sie sagt, es ist Mitternacht, dann ist Mitternacht. Seit November muss ich jede ein winziges Stück zurückstellen. Ich dachte schon, ich werde alt.
+= By her! When she says it is midnight, then it is midnight. Since November I’ve had to put every one of them back a tiny bit. I was beginning to think I was getting old.
+nachtweih: Und tagsüber ist sie auch hier, in den Hörern. Eins null eins bis eins null fünf. Manchmal höre ich mir die Garderobe an. Nur so.
+= And during the day she is here as well, in the handsets. One oh one to one oh five. Sometimes I listen to the cloakroom. Just because.
++thema bild5
+# Dürfen wir das schwarze Bild sehen?
+= May we see the black picture?
+nachtweih: Gern. Aber in den Keller gehe ich erst, wenn oben alles gegrüßt ist. Und oben wird nie alles gegrüßt. In Saal fünf fehlt nämlich Nummer siebzehn. Seit achtunddreißig Jahren!
+= Gladly. But I don’t go down to the basement until everything upstairs has been greeted. And upstairs never gets finished. Number seventeen is missing from Room Five, you see. It has been for thirty-eight years!
+nachtweih: Ausgeliehen, von einer Dame aus Ihrer Straße. „Nur bis Montag.“ Ich habe den Zettel von meinem Vorgänger übernommen. Montags sehe ich immer noch zur Tür.
+= Borrowed, by a lady from your street. “Only until Monday.” I inherited the slip from the man before me. On Mondays I still look at the door.
++zeige a5_paket
+nachtweih: Ist das … Nein. Sagen Sie nichts. Legen Sie es hin, wo es hingehört. Ich drehe mich so lange um.
+= Is that … No. Don’t say anything. Put it where it belongs. I’ll turn round in the meantime.
++zeige a5_besucher
+Herr Nachtweih rückt an seiner Mütze. Sie sitzt schon richtig.
+= Mr. Nachtweih straightens his cap. It is already straight.
+nachtweih: Ein Eintrag. Ja. Die Leute schreiben ja viel.
+= An entry. Yes. People do write a lot.
++zeige a5_anruf
+nachtweih: Meinen Satz hat sie weggelassen? Ach, das macht nichts. Er war bestimmt zu lang. Ich rede ja sonst nur mit Schränken.
+= She left my sentence out? Oh, that doesn’t matter. It must have been too long. I normally only talk to cupboards, you see.
++zeige a5_fuenf
+nachtweih: Dann gehen gar nicht alle anderen vor? Sondern wir gehen nach? Alle vierzig? Bitte sagen Sie es nicht der Rathausuhr. Sie ist sehr stolz.
+= So it isn’t that all the others are fast? We are the ones who are slow? All forty? Please don’t tell the town hall clock. It is very proud.
++zeige a5_karte
+Er liest die Karte, dann setzt er sich auf Claras Kissen und steht sofort wieder auf.
+= He reads the card, then he sits down on Clara’s cushion and gets straight up again.
+nachtweih: Den Tisch grüße ich seit einunddreißig Jahren. In die Schublade habe ich nie gesehen. Ich dachte, das gehört sich nicht.
+= I have been saying good evening to that desk for thirty-one years. I never looked in the drawer. I thought it wasn’t polite.
++nichts
+nachtweih: Da muss ich im Heft nachsehen. Es steht aber bestimmt nicht drin.
+= I’d have to look that up in my book. But I’m sure it isn’t in there.
+nachtweih: Das hat mich in einunddreißig Jahren noch niemand gefragt. Lassen Sie mir ein bisschen Zeit.
+= In thirty-one years nobody has ever asked me that. Do give me a little time.
+
+@gespraech nachtweih wenn=ereignis:erzaehlt5
+nachtweih: Guten Abend. Ich weiß, das habe ich schon gesagt. Aber jetzt meine ich es anders.
+= Good evening. I know, I’ve said that already. But now I mean it differently.
++thema gesagt5
+# Was hat sie noch gesagt, bevor sie ging?
+= What else did she say before she left?
+nachtweih: Sie hat ein kleines Band in den Kasten mit den Hörern gelegt. Dann sagte sie: „Vier hat gefehlt. Ich habe es nachgereicht.“ Ich dachte, sie meint den Keller. Station vier. Aber da war sie ja schon.
+= She put a little tape into the box with the handsets. Then she said: “Four was missing. I’ve handed it in.” I thought she meant the basement. Station four. But she had been there already.
++thema clara5n
+# Haben Sie Clara Winterfeld noch gekannt?
+= Did you ever know Clara Winterfeld?
+nachtweih: Nein. Mein Vorgänger schon. Er hat sie jeden Abend gegrüßt. Sie hat jeden Abend gesagt: „Möchten Sie etwas wissen?“ Und er hat gesagt: „Nein, nein, bleiben Sie ruhig sitzen.“
+= No. The man before me did. He said good evening to her every night. And every night she said: “Would you like to know anything?” And he said: “No, no, don’t get up.”
+nachtweih: Er fand sie sehr höflich.
+= He thought she was very polite.
++thema seite5
+# Warum haben Sie die Seite herausgerissen?
+= Why did you tear out the page?
+nachtweih: Im Radio hieß es: Reißt einen Tag heraus, er fehlt niemandem. Da dachte ich, das passt gut. Dann muss die Direktorin es nicht lesen, und keiner bekommt Ärger.
+= On the radio they said: tear out one day, nobody will miss it. I thought, that suits me nicely. Then the director won’t have to read it, and nobody gets into trouble.
+Er sieht auf seine Hände. Es sind sehr saubere Hände.
+= He looks at his hands. They are very clean hands.
+nachtweih: Er fehlt mir aber doch. Schon seit Freitag.
+= But I do miss it. I have since Friday.
++zeige a5_antwort
+nachtweih: Mir hat sie den Brief nicht vorgelesen. Sie hat nur gesagt: „Das kannte ich auch nicht.“ Und dann hat sie gefragt, ob ich einen kleinen Spiegel habe.
+= She didn’t read the letter out to me. She just said: “I didn’t know that one either.” And then she asked whether I had a small mirror.
++zeige a5_vier
+nachtweih: Eins null vier! Das ist ja die schönste von allen. Und ich hätte sie nie gehört. Ich halte mich doch immer an den Plan.
+= One oh four! That’s the loveliest of them all. And I’d never have heard it. I always stick to the plan, you see.
++zeige a5_milo_bild
+nachtweih: Das hat sie selbst aufgehängt. Mit meiner Wasserwaage. Sie hat es dreimal nachgemessen und dann noch lange davorgestanden. Die Decke um die Schultern, wie ein Kind im Theater.
+= She hung that up herself. With my spirit level. She measured it three times, and then she stood in front of it for a long while. With the blanket round her shoulders, like a child at the theatre.
++zeige a5_auftrag
+nachtweih: Unterschrieben ist es. Die Direktorin unterschreibt alles. Einmal hat sie die Speisekarte vom Italiener unterschrieben.
+= It has been signed. The director signs everything. She once signed the menu at the Italian restaurant.
++nichts
+nachtweih: Das frage ich morgen Fräulein Schulze. Sie weiß es auch nicht, aber sie hört gut zu.
+= I’ll ask Fräulein Schulze about that tomorrow. She won’t know either, but she is a good listener.
+nachtweih: Fragen Sie ruhig weiter. Ich finde es gerade sehr gemütlich.
+= Do go on asking. I’m finding it all rather cosy.
+
+@gespraech merle
+merle: Vier Taschenlampen, vier Paar Socken und ein Butterbrot. Ich war noch nie nachts in einem Museum. Also, nicht mit Erlaubnis.
+= Four torches, four pairs of socks, and a sandwich. I’ve never been in a museum at night before. Not with permission, I mean.
++thema paket5 gibt=a5_paket
+# Was ist in dem Paket von Marlies?
+= What’s in the parcel from Marlies?
+merle: Ein Brett. Und ein Leihschein, der älter ist als ich. „Nur bis Montag“, steht darauf. Marlies sagt, sie habe nur noch auf den richtigen Montag gewartet.
+= A board. And a loan slip that’s older than I am. It says “Only until Monday”. Marlies says she was just waiting for the right Monday.
+merle: Es gehört nach Saal fünf. Da steht alles, von dem niemand mehr weiß, wozu es gut war. Ich finde, wir sollten da alle einmal hin.
+= It belongs in Room Five. That’s where they keep everything nobody remembers the use of. I think we should all pay a visit there.
++thema clara5m wenn=a5_karte
+# Clara Winterfeld hat hier gearbeitet?
+= Clara Winterfeld worked here?
+merle: Steht im Personalbogen, der hängt im Depot am Regal. „Winterfeld, Clara. Zeichnerin. Vorher: Gefängnis in Kairo.“ Sie hat es selbst hingeschrieben. Ganz deutlich!
+= It’s in her staff file, it’s hanging on the shelf in the store room. “Winterfeld, Clara. Draughtswoman. Previously: prison in Cairo.” She wrote it down herself. Quite clearly!
+ich: Und niemand hat etwas gesagt?
+= And nobody said anything?
+merle: Darunter hat jemand gestempelt: „Gelesen.“ Mit einem Stempel kann man das ja einfach so behaupten.
+= Somebody stamped “Read” below it. With a stamp you can just claim that sort of thing.
++thema me5 wenn=a5_besucher
+# „M. E.“ Am Donnerstag war Marlies wieder fort.
+= “M. E.” Marlies was out again on Thursday.
+merle: Daran habe ich auch gedacht. Etwa so lange, wie man braucht, um sich zu schämen. Marlies schreibt himmelblau, und sie macht nie eine Zeile ohne Ausrufezeichen.
+= I thought of that, too. For about as long as it takes to feel ashamed. Marlies writes in sky blue, and she never does a line without an exclamation mark.
+merle: Und merkst du was? Es zeigt wieder auf sie. Das Kontor kennt wirklich nur diesen einen Witz.
+= And have you noticed? It’s pointing at her again. The Counting House really only knows the one joke.
++thema bei5 wenn=a5_brief_fehlt
+# Wer interessiert sich für die Rückseite?
+= Who is interested in the back?
+merle: Jemand, der am Mittwoch gesagt hat, dass sie keinen interessiert. Das ist fast schon eine Unterschrift.
+= Somebody who said on Wednesday that nobody is. That’s practically a signature.
++zeige a5_vier
+merle: Wir haben es gemerkt. Wir haben es sogar aufgeschrieben und an die Wand gehängt. Und dann haben wir Suppe gegessen.
+= We did notice. We even wrote it down and put it up on the wall. And then we had soup.
+merle: Tilly hätte uns gefragt, ob wir das Salz haben möchten.
+= Tilly would have asked us whether we wanted the salt.
++zeige a5_antwort
+merle: Vor hundertdreißig Jahren saß sie bei uns im Vorzimmer und hat gewartet. Und dann noch vierzig Jahre lang in jedem Haus, in das sie kam. Ich glaube, ich muss mich kurz mit dem Kamel unterhalten.
+= A hundred and thirty years ago she sat in our waiting room and waited. And then for another forty years in every house she came to. I think I need a quick word with the camel.
++zeige a5_milo_bild
+merle: „Ich brauche übrigens neun.“ Neun Stühle? Für wen denn? Wir kennen sechs, höchstens.
+= “I need nine, by the way.” Nine chairs? Who for? We know of six, at most.
++zeige a5_acht_bilder
+merle: Sie sammelt keine Beweise. Sie sammelt Andenken. Das ist … Darf man das traurig finden, wenn man wütend ist?
+= She isn’t collecting evidence. She’s collecting keepsakes. That’s … Are you allowed to find that sad when you’re angry?
++nichts
+merle: Das weiß ich nicht. Aber ich schreibe es auf. Zwei Zettel, einen für die Tasche und einen fürs Verlieren.
+= I don’t know. But I’ll write it down. Two notes, one for my pocket and one for losing.
+merle: Frag mich das morgen noch einmal. Dann habe ich geschlafen oder nachgesehen.
+= Ask me again tomorrow. By then I’ll have slept or looked it up.
+
+@gespraech fatma
+fatma: Hast du dieses Leimregal gesehen? Vierzehn Sorten! Ich ziehe hier ein. Du kannst mir meine Post nachschicken.
+= Have you seen this shelf of glue? Fourteen kinds! I’m moving in here. You can forward my post.
++thema schnitt5 wenn=a5_bild
+# Kannst du dir einen Schnitt ansehen?
+= Can you look at a cut for me?
+fatma: Das ist nicht die Schere aus unserem Schrank. Die hat einen Hopser. Hier läuft alles in einem Zug. Nur am Mund, da hat sie dreimal angesetzt.
+= That isn’t the pair of scissors from our cabinet. Those have a hop. Here it all runs in one go. Only at the mouth, she started three times there.
+fatma: Weißt du, was das heißt? Die konnte das. Sie hat bei Miss Wren zugesehen, zwölf Minuten lang. Und dann hat sie es besser gemacht.
+= Do you know what that means? She could do it. She watched Miss Wren, for twelve minutes. And then she did it better.
++thema fleck5 wenn=a5_umriss
+# Wie lange lag dort etwas?
+= How long did something lie there?
+fatma: Jahrzehnte. Pappe wird braun, außer da, wo etwas draufliegt. Und siehst du den Rand? Da hat jemand den Staub verwischt, mit einem sehr feinen Handschuh. Diese Woche.
+= Decades. Cardboard goes brown, except where something is lying on it. And see the edge? Somebody smudged the dust there, with a very fine glove. This week.
++thema tee5 wenn=a5_tassen
+# Was sagst du zu den zwei Tassen?
+= What do you make of the two cups?
+fatma: Dass er die gute genommen hat. Weißt du, wer bei uns zu Hause die gute Tasse bekommt? Leute, bei denen man möchte, dass sie wiederkommen.
+= That he took the good one. Do you know who gets the good cup at our house? People you want to come back.
++zeige a5_seite
+fatma: Gerissen, von oben nach unten, mit einer Pause in der Mitte. Da hat er überlegt. Und dann hat er es leider zu Ende gemacht.
+= Torn, from top to bottom, with a pause in the middle. That’s where he thought about it. And then unfortunately he finished it.
++zeige a5_frage
+fatma: Nur der Name ist groß. Er hat gesagt, sie soll ihn groß schreiben. Sie hat es wirklich gemacht.
+= Only the name is large. He said she should write it large. She really did it.
++zeige a5_milo_bild
+fatma: Nussbaum. Entspiegeltes Glas. Die hat dafür richtig Geld ausgegeben! Ich will böse auf sie sein, und sie macht es mir so schwer.
+= Walnut. Non-reflective glass. She spent proper money on that! I want to be cross with her, and she’s making it so hard.
++zeige a5_auftrag
+fatma: Das hängende e. Es ist schon wie ein alter Bekannter. Einer, den man nicht einlädt.
+= The drooping e. It’s like an old acquaintance by now. One you don’t invite.
++nichts
+fatma: Dazu fällt mir nichts ein. Zu Leim fällt mir gerade sehr viel ein.
+= I can’t think of anything about that. I can think of a great deal about glue just now.
+fatma: Frag Merle. Merle weiß so etwas und entschuldigt sich dann dafür.
+= Ask Merle. Merle knows that sort of thing and then apologises for it.
+
+@gespraech can
+can: Ich passe hier draußen auf. Bisher kamen drei Katzen und ein Schneepflug. Alle unverdächtig.
+= I’m keeping watch out here. So far there have been three cats and a snowplough. None of them suspicious.
++thema kalt5
+# Ist dir nicht kalt?
+= Aren’t you cold?
+can: Doch! Aber Marlies hat gesagt, einer muss draußen stehen, wie im Film. Ich hab Tee, ich hab zwei Mützen. Detektei! Entschuldigung. Das ist wegen der Zähne.
+= I am! But Marlies said somebody has to stand outside, like in a film. I’ve got tea, I’ve got two hats. Agency! Sorry. That’s my teeth chattering.
++thema nikolaus5
+# Hast du deine Schuhe schon rausgestellt?
+= Have you put your shoes out yet?
+can: Ich bin fünfundzwanzig. Natürlich hab ich sie rausgestellt. Alle! Auch die Gummistiefel von Marlies. Man weiß ja nie, womit der rechnet.
+= I’m twenty-five. Of course I’ve put them out. All of them! Marlies’s wellingtons, too. You never know how he does his sums.
++thema donnerstag5 wenn=a5_rillen
+# Wie war die Sendung am Donnerstag?
+= What was the show like on Thursday?
+can: Komisch, dass du fragst. Ganz ruhig. Keine Anrufe, kein einziger. Sonst ruft immer einer an. Ich hab’s auf Band, das war Folge siebenhundertzweiundzwanzig.
+= Funny you should ask. Very quiet. No calls, not a single one. Somebody always rings up normally. I’ve got it on tape, that was episode seven hundred and twenty-two.
+can: Und einmal hat sie „bis gleich“ gesagt. Das sagt sie sonst nie. Zu wem denn?
+= And once she said “see you in a moment”. She never says that. Who to?
++zeige a5_vom_band
+can: Moment. Dann saß sie hier, mit Tee? Und ich saß zu Hause und hab gedacht, sie redet mit mir?
+= Hang on. So she was sitting here, with a cup of tea? And I was sitting at home thinking she was talking to me?
+Er zieht die zweite Mütze ab und setzt sie wieder auf.
+= He takes off the second hat and puts it back on.
+can: Ich ruf jetzt immer an. Jede Nacht. Dann merk ich’s.
+= I’m going to ring up every time now. Every night. Then I’ll know.
++zeige a5_milo_bild
+can: In einem Museum? Milo? Der wird zwei Meter groß, wenn er das hört!
+= In a museum? Milo? He’ll be seven feet tall when he hears that!
++nichts
+can: Keine Ahnung. Aber ich hab’s gern gesehen.
+= No idea. But I enjoyed looking at it.
+can: Frag die Katze da. Die sitzt seit einer Stunde so da, als wüsste sie was.
+= Ask that cat over there. It’s been sitting there for an hour as if it knew something.
+
+@gespraech fahrer wenn=ereignis:rampe5
+fahrer: Ach, Sie sind das! Ich hab schon gedacht: Wer steht denn um drei im Schnee und winkt? Mir winkt doch sonst keiner.
+= Oh, it’s you! I was thinking, who’s that standing in the snow at three o’clock, waving? Nobody ever waves at me.
++thema auftrag5 gibt=a5_auftrag
+# Was sollen Sie hier holen?
+= What have you come to collect?
+fahrer: Ein Bild. Ganz offiziell, mit Leihschein. Lag unter der Matte. Ich hab ihn diesmal gelesen. Beide Seiten. Das mache ich jetzt so.
+= A picture. All official, with a loan form. It was under the mat. I read it this time. Both sides. That’s how I do it now.
++thema antwort5 wenn=g_papier_antwort,thema:fahrer_auftrag5
+# Hat jemand auf unser Blatt geantwortet?
+= Did anybody answer our sheet of paper?
+fahrer: „Wir lesen beide Seiten.“ Ja! Am nächsten Donnerstag lag es wieder im Wagen. Jemand hat daruntergeschrieben, mit schwarzer Tinte: „Dann fangen Sie an.“
+= “We read both sides.” Yes! The next Thursday it was back in the van. Somebody had written underneath, in black ink: “Then do begin.”
+Du denkst an ein Kärtchen in einer Vitrine. „Bitte beide Seiten lesen.“ Es war kein Hinweis für Besucher. Es war eine Antwort.
+= You think of a little card in a glass case. “Please read both sides.” It wasn’t a note for visitors. It was an answer.
++thema walter5 wenn=g_papier_behalten,thema:fahrer_auftrag5
+# Ich dachte, Sie fahren nicht mehr für Blattgold.
+= I thought you didn’t drive for Goldleaf any more.
+fahrer: Tu ich auch nicht. Ich fahre jetzt nachmittags mit Walter, Hälften austragen. Aber heute stand der Wagen vor meiner Tür. Vollgetankt. Mit einem Kissen auf dem Beifahrersitz.
+= I don’t. I go out with Walter in the afternoons now, delivering halves. But today the van was outside my door. Full tank. With a cushion on the passenger seat.
+fahrer: Ich dachte, bevor ich Ja sage oder Nein, frage ich euch. Das mache ich jetzt immer so.
+= I thought, before I say yes or no, I’ll ask you. That’s what I always do now.
++thema andere5 wenn=thema:fahrer_auftrag5
+# Stück vier von acht. Was waren die ersten drei?
+= Item four of eight. What were the first three?
+fahrer: Bilder, alle schwarz. Ein Bräutigam aus einem Altersheim. Ein Hund. Der war sehr gut getroffen. Und ein Großvater, den eine Schulklasse gemacht hat. Ich hab alle angeschnallt.
+= Pictures, all black. A bridegroom from an old people’s home. A dog. It was a very good likeness. And a grandfather, made by a school class. I put a seat belt on every one of them.
++zeige a5_bild
+fahrer: Der redet ja! Darf der vorne sitzen?
+= He’s talking! Can he sit in the front?
++zeige a5_antwort
+fahrer: Vierzig Jahre. Und ich hab gedacht, ich fahre viel allein.
+= Forty years. And I thought I drove on my own a lot.
++nichts
+fahrer: Steht nicht auf dem Schein. Aber hübsch.
+= It isn’t on the form. But it’s pretty.
+fahrer: Davon verstehe ich nichts. Ich kann nur gut festzurren.
+= I don’t know about that sort of thing. I’m just good at strapping things down.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_nachtweih person=nachtweih wenn=a5_tassen,a5_runde,a5_rillen gibt=a5_besuch geduld=6
+# Ein Mann, der nicht lügen kann
+= A man who can’t lie
++runde
+? Wie viele Tassen braucht man für einen Tee?
+= How many cups do you need for one cup of tea?
+ich: Herr Nachtweih, darf ich Sie nach dem Donnerstag fragen?
+= Mr. Nachtweih, may I ask you about Thursday?
+nachtweih: Nach welchem denn? Ach so. Nach dem. Da war gar nichts. Also genau wie sonst.
+= Which one? Oh, I see. That one. Nothing happened at all. So exactly the same as usual.
+++satz
+# Um zehn habe ich abgeschlossen.
+= I locked up at ten.
+> nachtweih: Von innen, wie es sich gehört. Dreimal geprüft. Das steht auch im … Das steht nirgends.
+= From the inside, as one should. Checked three times. It’s in the … It isn’t anywhere.
+++satz bricht=a5_tassen
+# Um elf habe ich mir einen Tee gemacht. Einen.
+= At eleven I made myself a cup of tea. One.
+> nachtweih: Mit Zitrone. Allein.
+= With lemon. On my own.
+! ich: Am Kessel stehen zwei Tassen. Eine davon ist die gute.
+= There are two cups by the kettle. One of them is the good one.
+! nachtweih: Die musste einmal ausgespült werden. Nach all den Jahren.
+= It needed rinsing out. After all these years.
+! Er wird rot, vom Kragen bis unter die Mütze. Ein Wecker tickt ihm zu Hilfe, aber es nützt nichts.
+= He goes red, from his collar right up to his cap. An alarm clock ticks to help him out, but it is no use.
+! nachtweih: Sie hatte kalte Hände. Das sieht man auch durch Handschuhe.
+= She had cold hands. You can see that through gloves, too.
+++satz
+# Es war sehr still.
+= It was very quiet.
+> nachtweih: Es ist ein Museum. Still ist hier ein Beruf.
+= It’s a museum. Quiet is an occupation here.
++runde
+? Der Streifen in der Wächteruhr kann nicht lügen. Er kann nur schweigen.
+= The tape in the watchman’s clock cannot lie. It can only keep quiet.
+ich: Und danach?
+= And after that?
+nachtweih: Danach habe ich meine Arbeit gemacht. Dafür bekomme ich ja Geld. Nicht viel, aber pünktlich.
+= After that I did my work. That’s what they pay me for. Not much, but on time.
+++satz
+# Aus dem Depot ist nichts weggekommen.
+= Nothing has gone missing from the store room.
+> nachtweih: Nichts! Darauf lege ich Wert. Es ist alles noch im Haus. Jedes Blatt.
+= Nothing! I must insist on that. It is all still in the building. Every sheet.
+++satz bricht=a5_runde
+# Ich bin jede Runde gegangen, wie es im Plan steht.
+= I did every round, just as it says on the rota.
+> nachtweih: Eins, zwei, drei, vier, fünf. Ich träume in dieser Reihenfolge.
+= One, two, three, four, five. I dream in that order.
+! ich: Um eins waren Sie nur an der Vier. Und um fünf sind Sie rückwärts gegangen.
+= At one you were only at number four. And at five you walked backwards.
+! nachtweih: Ich habe es extra leise gemacht.
+= I did it very quietly on purpose.
+! ich: Warum denn rückwärts?
+= But why backwards?
+! nachtweih: Man denkt ja manchmal, es hilft.
+= You sometimes think it might help.
+++satz
+# Die Uhren habe ich auch gestellt.
+= I set the clocks, too.
+> nachtweih: Alle vierzig. Ihr hat die mit dem Mond am besten gefallen. Also, der Uhr. Der Uhr hat das Stellen gefallen.
+= All forty. She liked the one with the moon best. The clock, I mean. The clock liked being set.
++runde
+? Er hat fest aufgedrückt. Der Freitag weiß noch alles.
+= He pressed down hard. Friday still remembers everything.
+ich: In Ihrem Wachbuch kommt nach dem Mittwoch gleich der Freitag.
+= In your logbook, Wednesday is followed straight away by Friday.
+++satz
+# Das Papier ist alt. Da löst sich manchmal etwas.
+= The paper is old. Things come loose sometimes.
+> nachtweih: Vor allem, wenn man daran zieht.
+= Especially if you pull at them.
+++satz
+# Donnerstage sind nichts Besonderes.
+= Thursdays are nothing special.
+> nachtweih: Im Radio hieß es, sie fehlen niemandem.
+= On the radio they said nobody misses them.
+++satz bricht=a5_rillen
+# Es ist nichts geschehen, was jemand wissen müsste.
+= Nothing happened that anybody would need to know.
+> nachtweih: Es geht wirklich niemanden etwas an, wer hier im Sessel sitzt.
+= It really is nobody’s business who sits in the armchair here.
+! ich: „Sie hat gefragt, wie es mir geht.“ Das haben Sie so fest geschrieben, dass es auf dem Freitag noch steht.
+= “She asked how I was.” You wrote that so hard that it is still there on Friday.
+! Herr Nachtweih setzt sich. Er setzt sich auf den Sessel für Leute mit Zeit, den er sonst nur abstaubt.
+= Mr. Nachtweih sits down. He sits down in the armchair for people with time to spare, which he normally only dusts.
+! nachtweih: In einunddreißig Jahren hat mich das hier drin keiner gefragt. Ich wusste erst gar nicht, was man da sagt.
+= In thirty-one years nobody in here has ever asked me that. At first I didn’t even know what you’re supposed to say.
++falsch
+nachtweih: Das stimmt ja auch. Alles, was ich sage, stimmt. Ich sage nur gerade sehr wenig.
+= But that’s true. Everything I say is true. I’m just not saying very much at the moment.
+nachtweih: Da haben Sie etwas verwechselt. Das macht aber gar nichts.
+= You’ve mixed something up there. But it doesn’t matter at all.
++abbruch
+Herr Nachtweih muss kurz die Heizung prüfen. Als er wiederkommt, hat er dir einen Tee mitgebracht. „Wollen wir noch einmal anfangen?“, fragt er. „Ich war gerade so aufgeregt.“
+= Mr. Nachtweih has to go and check the heating for a moment. When he comes back he has brought you a cup of tea. “Shall we start again?” he asks. “I was so nervous just now.”
++ende
+nachtweih: Es hat geklopft, um elf. Hier klopft nie jemand. Ich mache auf, und sie sagt: „Guten Abend, Sie haben mich angerufen.“ Ich kannte die Stimme ja. Nur das Gesicht war neu.
+= There was a knock, at eleven. Nobody ever knocks here. I open the door, and she says: “Good evening, you rang me up.” I knew the voice, of course. Only the face was new.
+nachtweih: Um Mitternacht haben wir sie zusammen gehört. Sie saß im Ohrensessel und hat zugehört, als wäre es jemand anders. Einmal sagte sie: „Da hätte ich atmen müssen.“
+= At midnight we listened to her together. She sat in the wing chair and listened as if it were somebody else. Once she said: “I should have taken a breath there.”
+nachtweih: Dann wollte sie das Bild sehen. Dahinter lag ein Brief. Sie hat ihn gelesen, dreimal, und dann war sie eine Weile gar nicht mehr aus dem Radio. Nur eine Frau mit kalten Händen.
+= Then she wanted to see the picture. There was a letter behind it. She read it, three times, and then for a while she wasn’t from the radio at all. Just a woman with cold hands.
+ich: Und den Brief hat sie mitgenommen.
+= And she took the letter with her.
+nachtweih: Aber nein! Sie hat ihn ausgestellt. In Saal zwei, bei den Knöpfen. Es ist alles noch im Haus. Das sage ich doch die ganze Zeit.
+= Oh no! She put it on display. In Room Two, next to the buttons. It’s all still in the building. That’s what I’ve been saying the whole time.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis vollzaehlig5 wenn=m_siebzehn,raetsel:r_dinge gibt=m_depot zu=an_den_dingen
+# Vollzählig
+= All present
+Eine Tapetentür geht auf, die du für Tapete gehalten hast. Herr Nachtweih kommt heraus. Er hat die Mütze in der Hand und sein Schulheft unter dem Arm.
+= A door opens in the wallpaper that you had taken for wallpaper. Mr. Nachtweih comes out. He has his cap in his hand and his exercise book under his arm.
+nachtweih: Guten Abend, Schnurrbarttasse. Guten Abend, Dochtschere. Guten Abend, Stopfpilz. Guten Abend, Handschuhweiter.
+= Good evening, moustache cup. Good evening, wick trimmer. Good evening, darning mushroom. Good evening, glove stretcher.
+Vor dem roten Kissen bleibt er stehen. Er muss sich erst räuspern.
+= He stops in front of the red cushion. He has to clear his throat first.
+nachtweih: Guten Abend, Stiefelknecht. Schön, dass Sie wieder da sind.
+= Good evening, boot jack. How nice to have you back.
+Dann stellt er das Brett auf den Boden, tritt mit dem einen Fuß darauf und zieht mit dem anderen. Es macht plopp. Er sieht seinen Stiefel an wie einen alten Freund.
+= Then he puts the board on the floor, steps on it with one foot, and pulls with the other. It goes pop. He looks at his boot as if at an old friend.
+nachtweih: Die bekam ich nie allein herunter. Darum stand da immer nur der Hausschuh. Jetzt kann ich richtige Stiefel hinausstellen!
+= I could never get these off on my own. That’s why it was only ever the slipper. Now I can put proper boots out!
+Er läuft auf Socken davon. In der Tür fällt ihm noch etwas ein, und er drückt dir einen Schlüssel in die Hand. „Depot“, steht darauf. „Bitte leise. Die Scherben schlafen.“
+= He runs off in his socks. In the doorway he remembers something and presses a key into your hand. “Store room,” it says. “Quietly, please. The potsherds are asleep.”
++personen nachtweih=an_der_hintertuer merle=am_kissen
+
+@ereignis mitternacht5 wenn=a5_brief_fehlt zu=uhrenmitte
+# Vierzigmal Mitternacht
+= Midnight, forty times
+Du bist auf halbem Weg, da schlägt draußen die Kirche. Zwölf Schläge, dumpf vom Schnee. Beim ersten bleibt Merle stehen.
+= You are halfway there when the church strikes outside. Twelve strokes, muffled by the snow. At the first one Merle stops.
+Dann schlagen die Uhren. Alle. Vierzig Gongs, Glocken und ein Kuckuck, auf die Sekunde genau zusammen. Man spürt es in den Zähnen. Danach ist es so still, dass die Stille ein Geräusch macht.
+= Then the clocks strike. All of them. Forty gongs, bells and one cuckoo, together to the very second. You can feel it in your teeth. Afterwards it is so quiet that the quiet makes a noise.
+Aus der Wächterstube kommt eine Stimme.
+= A voice comes from the guard’s room.
+nachtradio: Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Heute lese ich euch das Wetter für Igel vor.
+= It is midnight. You’re listening to Night Radio, and I’m Marcy Ellison. Tonight I shall read you the weather forecast for hedgehogs.
+merle: Die Kirche war früher dran. Hast du das auch gehört?
+= The church was earlier. Did you hear that, too?
+nachtweih: Die Kirche geht vor. Seit November. Ich habe dem Pfarrer schon geschrieben.
+= The church is fast. Has been since November. I’ve written to the vicar about it.
++personen nachtweih=an_den_weckern merle=am_uhrensessel fatma=am_zeichentisch
+
+@ereignis erzaehlt5 wenn=verhoer:v_nachtweih
+# Was man ihm sagt
+= What to tell him
+Herr Nachtweih dreht die Mütze in den Händen, immer rundherum, wie ein Zifferblatt.
+= Mr. Nachtweih turns his cap in his hands, round and round, like a clock face.
+nachtweih: Sie war so nett. War das falsch, dass ich sie hereingelassen habe?
+= She was so nice. Was it wrong of me to let her in?
+Du kennst diese Frage. Ein Junge hat sie dir im Treppenhaus gestellt, mit denselben Schuhen im Blick.
+= You know that question. A boy asked you the same thing in the stairwell, looking down at his shoes in just the same way.
++wahl
+# Was sagst du ihm?
+= What do you tell him?
+++option weiss gibt=g_nachtweih_weiss
+# „Sie schneidet Sätze ab. Ihren auch. Und sie war trotzdem gern hier.“
+= “She cuts sentences short. Yours as well. And she enjoyed being here all the same.”
+Du erzählst ihm vom Kontor, das ganze Blatt, beide Seiten. Er hört zu wie einem Wetterbericht, der noch umschlagen kann. „Dann hat sie meine Tasse also nicht erfunden“, sagt er am Ende. „Das ist gut. Den Rest muss ich mir überlegen.“
+= You tell him about the Counting House, the whole sheet, both sides. He listens as if to a weather forecast that might still change. “So she didn’t make up my cup, then,” he says at the end. “That’s good. I’ll have to think about the rest.”
+++option ruhe gibt=g_nachtweih_ruhe
+# „Falsch war nur, dass Sie den Tag herausgerissen haben.“
+= “The only thing that was wrong was tearing out the day.”
+Er nickt sehr lange. Vom Kontor sagst du noch nichts. Aber du sagst ihm, dass du etwas weglässt, und dass er dich jederzeit danach fragen kann. „Jederzeit“, sagt er. „Das ist ein schönes Wort für jemanden mit vierzig Uhren.“
+= He nods for a very long time. You don’t say anything about the Counting House yet. But you tell him that you are leaving something out and that he can ask you about it any time. “Any time,” he says. “That’s a lovely phrase for somebody with forty clocks.”
++personen nachtweih=an_der_kasse merle=talmitte fatma=im_zelt
+
+@ereignis rampe5 wenn=a5_gefragt,a5_milo_bild,a5_fuenf zeit=nacht zu=an_der_rampe
+# Drei Uhr
+= Three o’clock
+Die Kirche schlägt drei. Fünf Sekunden später schlagen die Uhren. Und noch bevor die letzte fertig ist, hört man Can rufen. Er ruft „Detektei! Detektei!“, und das heißt bei ihm alles Mögliche.
+= The church strikes three. Five seconds later the clocks strike. And before the last one has finished, you hear Can shouting. He is shouting “Agency! Agency!”, which with him can mean all kinds of things.
+Durch das Hoftor rollt ein goldener Wagen, ganz leise, mit Schnee auf dem Dach. Auf der Seite steht: „Wir holen, was Sie weglassen.“
+= A golden van comes rolling through the yard gate, very quietly, with snow on its roof. On the side it says: “We collect what you leave out.”
++personen fahrer=hofmitte can=am_hoftor nachtweih=14.5/19.5 merle=16.5/17.5 fatma=17.5/18.5
+
+@ereignis bild_wahl5 wenn=a5_acht_bilder
+# Der Professor soll verreisen
+= The professor is supposed to go on a journey
+Herr Nachtweih hat das Bild aus dem Keller geholt. Er hält es mit beiden Armen, und den Schal hat er ihm auch schon umgelegt.
+= Mr. Nachtweih has fetched the picture from the basement. He is holding it in both arms, and he has already wrapped his scarf round it.
+nachtweih: Der Schein ist gültig. Aber ich habe noch nie jemanden allein weggeschickt. Was meinen Sie?
+= The form is valid. But I’ve never sent anybody off on their own. What do you think?
++wahl
+# Fährt das Bild auf die Tannenhöhe?
+= Is the picture going to Fir Hill?
+++option mit gibt=g_bild_mitgegeben
+# „Er fährt mit. Aber mit der Rückseite nach vorn.“
+= “He’s going. But with his back to the front.”
+Fatma dreht das Bild im Rahmen um. Jetzt sieht man Claras kleine Schrift zuerst. „Er wollte noch etwas sagen.“ Tamme schnallt den Professor auf dem Beifahrersitz an und stellt ihm die Heizung wärmer.
+= Fatma turns the picture round in its frame. Now you see Clara’s small handwriting first. “He was going to say something else.” Tamme straps the professor into the passenger seat and turns the heating up for him.
+++option bleibt gibt=g_bild_behalten
+# „Er bleibt. Er hat hier endlich Gesellschaft.“
+= “He’s staying. He finally has company here.”
+Der Professor kommt hinauf in Saal zwei, neben den Klappstuhl, gleich gegenüber von Claras Brief. Tamme schreibt auf den Schein: „Der Herr möchte nicht verreisen.“ Er setzt den Stempel darunter. Leer fahren kann er inzwischen gut.
+= The professor is taken up to Room Two, next to the folding chair, right opposite Clara’s letter. On the form Tamme writes: “The gentleman does not wish to travel.” He puts the stamp underneath. He has got quite good at driving empty.
+
+@ereignis frage5 wenn=wahl:bild_wahl5=mit|wahl:bild_wahl5=bleibt
+# Eine Frage für unterwegs
+= A question for the road
+Auf dem Leihschein ist unten noch Platz. „Bemerkungen“, steht dort. Niemand schreibt je etwas unter „Bemerkungen“.
+= There is still some room at the bottom of the loan form. “Remarks,” it says there. Nobody ever writes anything under “Remarks”.
+Du denkst an acht Leute und das Salz. Merle hält dir einen Stift hin. Fatma hält das Licht. Can hält die Luft an.
+= You think of eight people and the salt. Merle holds out a pen to you. Fatma holds the light. Can holds his breath.
++wahl
+# Was fragst du Marcy Ellison?
+= What do you ask Marcy Ellison?
+++option wer gibt=g_frage_wer
+# „Wer hätte Sie fragen sollen?“
+= “Who should have asked you?”
+Du schreibst es so gerade, wie du kannst. Merle liest es und sagt nichts. Sie entschuldigt sich nicht einmal.
+= You write it as straight as you can. Merle reads it and says nothing. She doesn’t even apologise.
+++option warum gibt=g_frage_warum
+# „Warum haben Sie den Brief nicht behalten?“
+= “Why didn’t you keep the letter?”
+Fatma nickt. „Das will ich auch wissen“, sagt sie. „Seit einer Stunde will ich nichts anderes wissen.“
+= Fatma nods. “I want to know that, too,” she says. “For an hour I haven’t wanted to know anything else.”
+++option wie gibt=g_frage_wie
+# „Wie geht es Ihnen?“
+= “How are you?”
+Can sieht dich an, dann den Zettel, dann wieder dich. „Das ist alles?“, fragt er. Herr Nachtweih schüttelt den Kopf. „Das ist sehr viel“, sagt er.
+= Can looks at you, then at the form, then at you again. “Is that all?” he asks. Mr. Nachtweih shakes his head. “That is a great deal,” he says.
+
+@bericht wenn=wahl:frage5=wer|wahl:frage5=warum|wahl:frage5=wie
+# Wachbuch, Donnerstag, zweiter Versuch
+= Guard’s logbook, Thursday, second attempt
+Um elf hat {wer} geklopft. Um Mitternacht hörten wir Radio, und dabei saß sie {wo}.
+= At eleven {wer} knocked. At midnight we listened to the radio, and all the while she was sitting {wo}.
+Hinter dem Bild lag {was}. Mitgenommen hat sie {nahm}.
+= Behind the picture lay {was}. What she took with her was {nahm}.
+Besondere Vorkommnisse: {urteil}.
+= Special occurrences: {urteil}.
+? Sie hat sich mit den Worten vorgestellt: Sie haben mich angerufen.
+= She introduced herself with the words: you rang me up.
+? Es liegt jetzt in Saal zwei, und es hat zwei Seiten.
+= It is in Room Two now, and it has two sides.
+? Aus dem Haus ist nichts weggekommen. Darauf legt er Wert.
+= Nothing has gone missing from the building. He insists on that.
++liste leute wer=3
+- die Direktorin
+= the director
+- Marlies Engel
+= Marlies Engel
+- Marcy Ellison
+= Marcy Ellison
++liste orte wo=1
+- in meinem Ohrensessel
+= in my wing chair
+- in ihrem Studio
+= in her studio
+- auf dem Klappstuhl des Professors
+= on the professor’s folding chair
++liste dinge was=2 nahm=4
+- ein halbes Blatt
+= half a sheet of paper
+- ein Brief mit Antwort
+= a letter with an answer
+- der Kochlöffel
+= the cooking spoon
+- gar nichts
+= nothing at all
++liste urteile urteil=3
+- keine, wie immer
+= none, as always
+- ein Versehen
+= an oversight
+- ein schöner Abend
+= a lovely evening
+
+@ereignis stiefel5 wenn=bericht gibt=m_stiefel zu=an_der_hintertuer
+# Zwei Stiefel vor der Tür
+= Two boots by the door
+Herr Nachtweih klebt die Seite ein, mit Leim Nummer vierzehn. „Hält für immer“, sagt er. „Ich habe es mir vorher überlegt.“
+= Mr. Nachtweih glues the page in, with glue number fourteen. “Holds for ever,” he says. “I did think first.”
+Dann sieht er zur Hintertür. Dort stehen seine Stiefel. Sie stehen ein wenig schief, denn sie sind voll.
+= Then he looks at the back door. There are his boots. They are standing a little crooked, because they are full.
+Im linken stecken ein Butterbrot, eine Mütze und ein Schattenriss von Herrn Nachtweih, der eine Uhr grüßt. Niemand sagt etwas. Fatma wischt sich schwarze Papierflusen vom Ärmel, und Can hat plötzlich nur noch eine Mütze.
+= In the left one there are a sandwich, a hat, and a silhouette of Mr. Nachtweih saying good evening to a clock. Nobody says anything. Fatma brushes black paper fluff off her sleeve, and Can suddenly has only one hat left.
+fahrer: Und das hier soll in den rechten. Lag auch unter der Matte. „Für den Schuh“, steht drauf. Mehr nicht.
+= And this is meant for the right one. That was under the mat, too. “For the shoe,” it says. Nothing else.
+Es ist ein kleiner schwarzer Umschlag. Darin steckt ein Untersetzer mit einem zweiten Igel. Auf der Rückseite steht: „Danke für den Tee. M. E.“
+= It is a small black envelope. In it is a coaster with a second hedgehog. On the back it says: “Thank you for the tea. M. E.”
+Herr Nachtweih geht zur Wand und macht einen Haken. Es ist der erste in einunddreißig Jahren. Er muss ihn zweimal nachziehen, weil er nicht mehr so gut sieht.
+= Mr. Nachtweih goes to the wall and ticks a mark. It is the first tick in thirty-one years. He has to go over it twice, because he can’t see too well just now.
++personen nachtweih=26.5/12.5 merle=24.5/13.5 fatma=27.5/12.5 can=28.5/13.5 fahrer=27.5/13.5
+
+@ereignis morgen5 wenn=m_stiefel zu=uhrenmitte
+# Sechs Uhr, und zwar genau
+= Six o’clock, precisely
+Vor dem Heimweg helft ihr ihm noch bei den Uhren. Zu fünft geht es schnell. Jede bekommt fünf Sekunden zurück.
+= Before you go home, you help him with the clocks. With five of you it doesn’t take long. Each one is given back five seconds.
+nachtweih: Ich höre sie trotzdem weiter. Um Mitternacht, und fünf Sekunden später auch. Dann weiß ich wenigstens, wann ich ihr einen Tee hinstellen müsste.
+= I’ll go on listening to her all the same. At midnight, and five seconds after midnight as well. At least then I’ll know when I ought to be putting a cup of tea out for her.
+Draußen schlägt die Kirche sechs. Und im selben Augenblick, nicht vorher und nicht danach, schlagen vierzig Uhren mit.
+= Outside, the church strikes six. And at the very same moment, not before and not after, forty clocks strike with it.
+Merle nimmt deine Hand. Can zählt mit. Und du denkst an eine einzige Nacht im Jahr, in der es überall so klingen muss.
+= Merle takes your hand. Can counts along. And you think of the one single night of the year when it has to sound like this everywhere.
+nachtweih: Guten Morgen, Detektei.
+= Good morning, agency.
++personen nachtweih=an_den_weckern merle=16.5/5.5 can=18.5/5.5 fatma=16.5/6.5 fahrer=am_uhrensessel

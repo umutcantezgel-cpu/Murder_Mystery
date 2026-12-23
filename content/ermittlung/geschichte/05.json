@@ -1,0 +1,2743 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_05",
+ "akte": "museum",
+ "nr": 5,
+ "titel": "Der fehlende Donnerstag",
+ "untertitel": "Ein Museum bei Nacht, vierzig Uhren und ein Wächter, der alles grüßt.",
+ "minuten": 80,
+ "start": "am_eingang",
+ "zeit": "nacht",
+ "braucht": [
+  "riss_siegel",
+  "buch_brandt",
+  "si_brandt_riss",
+  "si_tilly",
+  "si_zacken",
+  "a3_nicht_live",
+  "a3_silvester",
+  "a4_stuhl",
+  "a4_lieferung",
+  "a4_tannenhoehe",
+  "a4_wahlspruch"
+ ],
+ "nimmt": [
+  "si_schade",
+  "si_formular",
+  "a4_tilly"
+ ],
+ "ende": [
+  "ereignis:morgen5"
+ ],
+ "vorspann": [
+  "Samstag, kurz nach zehn. Morgen ist Nikolaus, und es schneit seit dem Nachmittag, als hätte jemand etwas gutzumachen.",
+  "Am Mittwoch hat im Nachtradio ein Mann angerufen. Er arbeitet nachts in einem Museum, und in seinem Keller hängt ein schwarzes Bild.",
+  "Marcy Ellison hat gesagt, er soll es wieder aufhängen, mit dem Gesicht nach vorn. Die Rückseite interessiert ja keinen.",
+  "Ihr habt euch in der Teeküche angesehen. Vier Leute, ein Gedanke. Es war der Gedanke: Doch.",
+  "Das Museum liegt drei Straßen weiter am Markt. Marlies kam nicht mit. Aber sie hat euch ein Paket mitgegeben, in Zeitung gewickelt, und dabei sehr lange auf ihre Schuhe gesehen."
+ ],
+ "abspann": [
+  "Sonntagmorgen. Vor der Tür der Detektei stehen acht Schuhe und ein Paar Hausschuhe von Herrn Kubin. In jedem steckt eine Mandarine. Niemand will es gewesen sein.",
+  "Milo hat seine Zeichnung wieder. Er hat das kleine Loch von der Reißzwecke gefunden und hält es gegen das Licht. „Sie hat mich aufgehängt“, sagt er. „In einem Museum!“",
+  "Marlies reicht dir das Buttermesser. Die dritte Mappe ist kalt, als hätte sie draußen gelegen. Darauf steht: „Nachtexpress.“ Und darunter, in Brandts schräger Schrift: „Zehn Tage Urlaub. Diesmal mit der Bahn.“",
+  "„Wien, elfter Dezember neunzehnhunderteinunddreißig“, liest du. „Es schneit. Auf dem Bahnsteig sagt eine Dame Gesundheit zu mir.“",
+  "Du liest den Satz zweimal. Dann liest du ihn laut. Und in der Teeküche hört man, wie jemand seine Tasse abstellt."
+ ],
+ "neue": [
+  {
+   "id": "merle",
+   "name": "Merle",
+   "titel": "Hat Taschenlampen für alle mitgebracht",
+   "look": {
+    "coat": "#1F5A3A",
+    "skin": "#efd0b4",
+    "hair": "#8a6a45",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "nachtradio",
+   "name": "Marcy Ellison",
+   "titel": "Die Stimme aus dem Hörer",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "fahrer",
+   "name": "Tamme",
+   "titel": "Fährt noch immer nachts, noch immer allein",
+   "look": {
+    "coat": "#C9A227",
+    "skin": "#e8c4a0",
+    "hair": "#c9a15a",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "nachtweih": "an_der_kasse",
+  "merle": "hallenmitte",
+  "fatma": "am_zeichentisch",
+  "can": "an_der_hofbank"
+ },
+ "fakten": [
+  {
+   "id": "a5_paket",
+   "titel": "Ein Paket von Marlies",
+   "text": "In der Zeitung steckt ein Brett mit einer Kerbe am Ende. Dabei liegt ein Leihschein, achtunddreißig Jahre alt: „Nummer siebzehn. Nur bis Montag. M. Engel.“",
+   "art": "ding"
+  },
+  {
+   "id": "a5_anruf",
+   "titel": "Was im Radio fehlte",
+   "text": "Herr Nachtweih hat am Telefon mehr gesagt, als in der Sendung zu hören war. Unter „Tal des Mondes“ steht noch ein Satz. Marcy Ellison hat ihn herausgeschnitten, in fünf Sekunden, bei laufender Sendung.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a5_bild",
+   "titel": "Der Mann mit dem Sonnenhut",
+   "text": "Ein Schattenriss des Professors, ganz ohne Scharte geschnitten. Er redet gerade. Man sieht es am Kinn. Auf der Rückseite stehen zwei Zeilen in einer sehr kleinen Schrift.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "Tal des Mondes",
+    "Er wollte noch etwas sagen. C."
+   ]
+  },
+  {
+   "id": "a5_umriss",
+   "titel": "Ein heller Fleck",
+   "text": "Zwischen Bild und Pappe ist das Papier heller, so groß wie ein gefalteter Brief. Dort hat jahrzehntelang etwas gelegen. Der Staub am Rand ist frisch verwischt.",
+   "art": "ding"
+  },
+  {
+   "id": "a5_karte",
+   "titel": "Eine Karte in Claras Schublade",
+   "text": "Neunzehn Jahre lang hat Clara Winterfeld an diesem Tisch gearbeitet. Die Karte lag ganz vorn. Man muss nur die Schublade aufziehen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Falls mich jemand fragt:",
+    "Ja, ich habe ihr geschrieben. Und ja, sie hat geantwortet.",
+    "Es hängt hinter ihm.",
+    "Clara Winterfeld"
+   ]
+  },
+  {
+   "id": "a5_von_clara",
+   "titel": "Nicht vom Kontor",
+   "text": "Die Schere von Miss Wren hatte eine Scharte. Dieser Schnitt ist glatt. Clara hat ihren Professor selbst geschnitten, später, aus dem Gedächtnis. Es ist keine Quittung. Es ist ein Andenken.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a5_brief_fehlt",
+   "titel": "Hinter ihm hängt nichts mehr",
+   "text": "Hinter dem Bild lag eine Antwort von Tilly Wren. Bis vor ein paar Tagen. Jemand ist nach dem Anruf im Radio hergekommen und hat sich doch für die Rückseite interessiert.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a5_tassen",
+   "titel": "Zwei Tassen",
+   "text": "Am Teekessel stehen zwei gespülte Tassen. Die eine hat innen einen braunen Rand, so alt wie das Museum. Die andere ist die gute, mit Goldrand. Sie war seit Jahren nicht im Gebrauch, denn im Schrank ist noch der Kreis aus Staub, auf dem sie stand.",
+   "art": "ding"
+  },
+  {
+   "id": "a5_fuenfzehn",
+   "titel": "Fünfzehn Sachen, vierzehn Schilder",
+   "text": "In der Glasvitrine liegt ein Ding mehr, als Schilder da sind. Jemand hat etwas dazugelegt. Sonst nimmt man in Museen eher etwas heraus.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "a5_seite",
+   "titel": "Wachbuch, Dezember",
+   "text": "Auf Mittwoch folgt Freitag. Dazwischen steht im Falz ein schmaler, ausgefranster Rand. Hier hat keine Schere gearbeitet, sondern eine sehr nervöse Hand.",
+   "art": "ding"
+  },
+  {
+   "id": "a5_rillen",
+   "titel": "Was der Donnerstag durchgedrückt hat",
+   "text": "Im schrägen Licht steht auf der Seite vom Freitag noch einmal, was auf der Seite davor stand. Nicht alles. Aber das, wobei Herr Nachtweih fest aufgedrückt hat.",
+   "art": "schrift",
+   "zeilen": [
+    "Zehn Uhr. Abgeschlossen. Alles da.",
+    "Elf Uhr. Es hat geklopft.",
+    "Sie hat gefragt, wie es mir geht.",
+    "Zwölf Uhr. Nachtradio. Wir haben zugehört, alle beide."
+   ]
+  },
+  {
+   "id": "a5_runde",
+   "titel": "Die Runde, die es nicht gab",
+   "text": "Um elf ging Herr Nachtweih gar nicht los, denn da hat es geklopft. Um eins zeigt der Streifen der Wächteruhr nur eine einzige Station: die Vier, das Depot. Er ging geradeaus. Und er ging nicht allein.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a5_besucher",
+   "titel": "Besucherbuch, Donnerstag",
+   "text": "Der letzte Eintrag. Schwarze Tinte, sehr gerade Schrift. Das Museum schließt um fünf. Dieser Eintrag ist die einzige Zeile ohne Uhrzeit.",
+   "art": "schrift",
+   "zeilen": [
+    "Ein Haus, in dem nichts weggeworfen wird. Davon könnte ich lernen. M. E."
+   ]
+  },
+  {
+   "id": "a5_fuenf",
+   "titel": "Fünf Sekunden",
+   "text": "Herr Nachtweih stellt seine Uhren nach dem Nachtradio. Seit Anfang November gehen alle vierzig genau fünf Sekunden nach. So lang ist Marcys Schere. Und nur an Silvester müssen die Uhren stimmen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a5_besuch",
+   "titel": "Was am Donnerstag geschah",
+   "text": "Marcy Ellison hat um elf an die Tür geklopft. Um Mitternacht saß sie im Ohrensessel und trank Tee. Danach wollte sie das Bild sehen. Den Brief dahinter hat sie dreimal gelesen. Dann hat sie ihn nicht eingesteckt. Sie hat ihn ausgestellt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a5_vom_band",
+   "titel": "Eine Sendung ohne Sprecherin",
+   "text": "Am Donnerstag um Mitternacht lief das Nachtradio wie immer. Und Marcy saß im Museum und hörte sich selbst zu. Die ganze Sendung war ein Band. Ob jemand im Studio sitzt, merkt nur, wer anruft.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a5_luecke",
+   "titel": "Rundgang mit Lücke",
+   "text": "Der Hörer kennt vier Nummern: eins null eins, eins null zwei, eins null drei, eins null fünf. Auf dem Plan ist zwischen Uhren und Dingen ein kleiner Fleck, wo einmal eine Ziffer stand.",
+   "art": "ding"
+  },
+  {
+   "id": "a5_vier",
+   "titel": "Nummer eins null vier",
+   "text": "Marcy Ellison erzählt den Donnerstag, den sie im Radio ausgelassen hat. Beim Essen hat Miss Wren acht Leute gefragt, ob jemand eine Frage an sie hat. Niemand hatte eine. Am Freitag früh ist sie abgereist.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a5_frage",
+   "titel": "Claras Frage",
+   "text": "Ein Blatt aus dem Gefängnis in Kairo. Clara hat lange gewartet, bis sie es abgeschickt hat. Die Schrift ist sehr klein, nur der Name ist groß.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Sehr geehrte Miss Wren,",
+    "an jenem Donnerstag haben Sie gefragt, ob jemand eine Frage hat. Ich hatte eine. Ich habe mich nur nicht getraut.",
+    "Haben Sie gewusst, was ich tun würde?",
+    "CLARA WINTERFELD"
+   ]
+  },
+  {
+   "id": "a5_antwort",
+   "titel": "Tillys Antwort",
+   "text": "Auf der Rückseite, in einer schönen, müden Schrift. November neunzehnhunderteinunddreißig. Kein Wort ist abgeschnitten.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Ich wusste, dass es wehtun würde. Ich wusste nicht, wem.",
+    "Das ist keine Entschuldigung. Es ist nur die ganze Antwort.",
+    "Mit neunzehn habe ich zum ersten Mal einen Schnitt gesehen. Ich habe gewartet, dass mich jemand fragt. Es kam aber nur eine gute Stelle.",
+    "Seitdem frage ich am letzten Abend immer alle, ob sie etwas wissen möchten. Vierzig Jahre lang. Sie sind die Erste.",
+    "Im Dezember fahre ich noch einmal mit dem Nachtzug nach Westen. Es wird jemand mitfahren, der alles sieht und nie etwas fragt. Danach lege ich die Schere hin.",
+    "Falls dort jemand sitzt, der mich fragt, sage ich alles. T. Wren"
+   ]
+  },
+  {
+   "id": "a5_gefragt",
+   "titel": "Es wartet",
+   "text": "Tilly wollte gefragt werden. Clara wollte gefragt werden. Und jetzt stellt Marcy den ganzen Donnerstag hinter eine Nummer, die auf keinem Plan steht. So macht man das, wenn man gefunden werden will und es nicht sagen kann.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a5_milo_bild",
+   "titel": "Sechs Stühle, Leihgabe",
+   "text": "Milos Zeichnung hängt im Museum, gerahmt, zwischen einem Hufeisen und einem Gebiss. Darunter klebt ein Schild in schwarzer, sehr gerader Schrift. Hinten steht noch etwas.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "Sechs Stühle. Buntstift. Von Milo, zwölf Jahre. Er kann zählen.",
+    "Hinten: Zurück an den Künstler. Ganz, wie versprochen. Ich brauche übrigens neun."
+   ]
+  },
+  {
+   "id": "a5_auftrag",
+   "titel": "Ein Auftrag mit hängendem e",
+   "text": "Er lag im Wagen, unter der Matte, wie immer. Diesmal liegt ein richtiger Leihschein dabei, unterschrieben von der Direktorin. Sie unterschreibt alles, wenn der Stift schon offen ist.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Museum am Markt, Rampe, drei Uhr",
+    "Ein Bild, schwarz, Mann mit Sonnenhut. Stück vier von acht. Nicht knicken.",
+    "Zweck: Jahresschau, Tannenhöhe. Rückgabe am zweiten Januar."
+   ]
+  },
+  {
+   "id": "a5_acht_bilder",
+   "titel": "Stück vier von acht",
+   "text": "Acht Schattenrisse liegen in eurer Detektei, zwei aus diesem Herbst und sechs aus Vales Schrank. Das weiß Marcy. Also sammelt sie für Silvester acht andere. Nicht die Quittungen, sondern Bilder, die jemand behalten wollte.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "pult5",
+   "ort": "besucherbuch",
+   "titel": "Das Besucherbuch",
+   "text": [
+    "Heute waren sechs Leute da. Vier haben sich gewärmt. „Sehr schön warm“, steht da viermal."
+   ],
+   "handgriffe": [
+    {
+     "id": "zurueck5",
+     "text": "Ein paar Tage zurückblättern",
+     "zeilen": [
+      "Freitag, „warm“. Und davor ein Eintrag in einer Schrift, für die man ein Lineal bräuchte. Die Schreiberin brauchte keins."
+     ],
+     "gibt": [
+      "a5_besucher"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hoerer5",
+   "ort": "hoererregal",
+   "titel": "Die Hörer für den Rundgang",
+   "text": [
+    "Zwanzig schwarze Hörer in einem Regal. Man hält sie ans Ohr wie ein Telefon und tippt eine Nummer ein. Dann redet jemand mit einem. Und wartet nie auf eine Antwort."
+   ],
+   "handgriffe": [
+    {
+     "id": "plan5",
+     "text": "Auf den Plan sehen",
+     "zeilen": [
+      "Eingangshalle, Tal des Mondes, Uhren, Dinge ohne Namen. Du zählst die Nummern an den Fingern ab. Ein Finger bleibt übrig."
+     ],
+     "gibt": [
+      "a5_luecke"
+     ]
+    },
+    {
+     "id": "eins5",
+     "text": "Eins null eins eintippen",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Guten Tag. Schön, dass Sie da sind. Hängen Sie Ihren Mantel auf. Er wird bewacht."
+      },
+      "Die Stimme ist so nah, dass du dich umdrehst. Du kennst sie. Du hast sie nur noch nie bei Licht gehört."
+     ]
+    },
+    {
+     "id": "zwei5",
+     "text": "Eins null zwei eintippen",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Das Tal des Mondes. In diesem Zelt wurde drei Jahre lang gezeichnet. Dienstags gab es Datteleis. Am Mittwoch eine Rede. Am Freitag fuhr ein Lastwagen ab."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Falls Sie finden, dass hier etwas fehlt: Das finden die wenigsten. Bitte gehen Sie weiter."
+      }
+     ]
+    },
+    {
+     "id": "vier5",
+     "text": "Eine Nummer eintippen, die nicht auf dem Plan steht",
+     "zeilen": [],
+     "wenn": [
+      "ereignis:erzaehlt5"
+     ],
+     "raetsel": "r_nummer"
+    }
+   ]
+  },
+  {
+   "id": "kissen5",
+   "ort": "am_kissen",
+   "titel": "Nummer siebzehn",
+   "text": [
+    "Ein rotes Samtkissen, ein sauberes Schild, sonst nichts. Der Samt ist an einer Stelle blank. Dort wird offenbar jeden Abend etwas gestreichelt, das nicht da ist."
+   ],
+   "handgriffe": [
+    {
+     "id": "legen5",
+     "text": "Das Brett auf das Kissen legen",
+     "zeilen": [
+      "Es passt genau in die blanke Stelle. Die Kerbe zeigt zur Tür. Von irgendwo hinter der Tapete kommt ein Geräusch, als hätte jemand die Hände vor den Mund geschlagen."
+     ],
+     "gibt": [
+      "m_siebzehn"
+     ],
+     "braucht": "a5_paket",
+     "fehlt": "Du hast nichts, was hierher gehört. Merle trägt noch das Paket von Marlies."
+    }
+   ]
+  },
+  {
+   "id": "namen5",
+   "ort": "an_den_dingen",
+   "titel": "Fünf Dinge ohne Namen",
+   "text": [
+    "Auf den Schildern stehen nur Zahlen. Daneben liegt ein Schulheft: „Was es sein könnte. Vermutungen, J. Nachtweih.“ Es ist Heft Nummer sechs."
+   ],
+   "wenn": [
+    "m_siebzehn"
+   ],
+   "handgriffe": [
+    {
+     "id": "benennen5",
+     "text": "Den Dingen ihre Namen geben",
+     "zeilen": [],
+     "raetsel": "r_dinge"
+    }
+   ]
+  },
+  {
+   "id": "zelt5",
+   "ort": "im_zelt",
+   "titel": "Das halbe Zelt",
+   "text": [
+    "Ein Feldbett, eine Lampe und ein Zeichentisch. „Hier arbeitete C. Winterfeld“, steht auf dem Schild. Der Bleistift daneben ist drei Zentimeter lang."
+   ],
+   "handgriffe": [
+    {
+     "id": "stuhl5",
+     "text": "Dich auf den Klappstuhl des Professors setzen",
+     "zeilen": [
+      "„Bitte nicht setzen“, steht auf einem Schild. Darunter hat jemand mit sehr kleiner Schrift geschrieben: „Ach was. Er hätte Sie längst eingeladen.“ Du sitzt einen Augenblick lang im Sand von neunzehnhundertsiebenundzwanzig."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bild5",
+   "ort": "am_haken",
+   "titel": "Ein schwarzes Bild",
+   "text": [
+    "Es hängt an einem Nagel zwischen zwei Regalen, genau in Augenhöhe. Der Hut ist zu groß, das Kinn ist oben, der Mund steht ein wenig offen. Man möchte ihm einen Stuhl hinstellen."
+   ],
+   "wenn": [
+    "m_depot"
+   ],
+   "handgriffe": [
+    {
+     "id": "abnehmen5",
+     "text": "Es abnehmen und von allen Seiten ansehen",
+     "zeilen": [],
+     "raetsel": "r_bild"
+    }
+   ]
+  },
+  {
+   "id": "tisch5",
+   "ort": "am_kleinen_tisch",
+   "titel": "Der kleine Schreibtisch",
+   "text": [
+    "Ein Tisch, ein Stuhl mit Kissen, eine Lampe. An der Wand hängt ein alter Dienstplan. „Scherben, Zeichnerin: Winterfeld.“ Jede Woche, neunzehn Jahre lang."
+   ],
+   "wenn": [
+    "m_depot"
+   ],
+   "handgriffe": [
+    {
+     "id": "lade5",
+     "text": "Die Schublade aufziehen",
+     "zeilen": [
+      "Sie klemmt nicht. Sie ist nicht abgeschlossen. Ganz vorn liegt eine Karte, so hingelegt, dass man sie einfach lesen muss. In all den Jahren hat es nur niemand getan."
+     ],
+     "gibt": [
+      "a5_karte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band5",
+   "ort": "mitschnitt",
+   "titel": "Zwei Bänder",
+   "text": [
+    "Auf dem einen Band steht „Radio“, auf dem anderen „Telefon“. Herr Nachtweih hat am Mittwoch beides aufgenommen. „Ich komme ja sonst nie vor“, steht auf der Schachtel."
+   ],
+   "wenn": [
+    "thema:nachtweih_anruf5"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren5",
+     "text": "Beide Bänder vergleichen",
+     "zeilen": [],
+     "raetsel": "r_anruf"
+    }
+   ]
+  },
+  {
+   "id": "kessel5",
+   "ort": "kochplatte",
+   "titel": "Am Teekessel",
+   "text": [
+    "Herr Nachtweih trinkt seit einunddreißig Jahren allein Tee. Er hat eine Tasse, einen Löffel und einen Untersetzer mit einem Igel. Heute stehen zwei Tassen zum Trocknen."
+   ],
+   "gibt": [
+    "a5_tassen"
+   ],
+   "wenn": [
+    "a5_brief_fehlt"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "streifen5",
+   "ort": "am_schluesselschrank",
+   "titel": "Die Wächteruhr",
+   "text": [
+    "Eine schwere Uhr am Lederriemen. An jeder Station im Haus hängt ein kleiner Schlüssel. Steckt man ihn in die Uhr, drückt sie eine Zahl auf den Streifen. Sie kann nicht lügen, sagt die Gebrauchsanweisung. Sie kann nur schweigen."
+   ],
+   "wenn": [
+    "a5_brief_fehlt"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen5",
+     "text": "Den Streifen vom Donnerstag lesen",
+     "zeilen": [],
+     "raetsel": "r_streifen"
+    }
+   ]
+  },
+  {
+   "id": "wachbuch5",
+   "ort": "wachtisch",
+   "titel": "Das Wachbuch",
+   "text": [
+    "Jede Nacht eine Seite. „Alles da. Alles ruhig. Fräulein Schulze gegrüßt.“ So geht es seit einunddreißig Jahren. Es ist das längste Buch, das du kennst, in dem nichts geschieht."
+   ],
+   "wenn": [
+    "a5_brief_fehlt"
+   ],
+   "handgriffe": [
+    {
+     "id": "blaettern5",
+     "text": "Zum Donnerstag blättern",
+     "zeilen": [
+      "Mittwoch. „Im Radio gewesen!!!“ Drei Ausrufezeichen, dann ein Fleck. Du blätterst um. Freitag. Du blätterst zurück. Es bleibt Freitag."
+     ],
+     "gibt": [
+      "a5_seite"
+     ]
+    },
+    {
+     "id": "leuchten5",
+     "text": "Schräg über den Freitag leuchten",
+     "zeilen": [],
+     "braucht": "a5_seite",
+     "raetsel": "r_rillen",
+     "fehlt": "Erst müsstest du die richtige Seite aufschlagen."
+    }
+   ]
+  },
+  {
+   "id": "uhren5",
+   "ort": "an_der_rathausuhr",
+   "titel": "Die Uhr aus dem Rathaus",
+   "text": [
+    "Sie hat hundert Jahre lang im Rathaus gestanden. Dann kam eine neue, auf der jetzt eine Eule wohnt. Diese hier geht wenigstens. Aber wie alle anderen kam sie zu spät zu Mitternacht."
+   ],
+   "wenn": [
+    "ereignis:mitternacht5"
+   ],
+   "handgriffe": [
+    {
+     "id": "denken5",
+     "text": "Nachdenken, warum alle gleich spät dran sind",
+     "zeilen": [],
+     "raetsel": "r_uhren"
+    }
+   ]
+  },
+  {
+   "id": "vitrine_vorher5",
+   "ort": "briefvitrine",
+   "titel": "Eine Vitrine im Tal des Mondes",
+   "text": [
+    "Knöpfe, ein Kochlöffel, eine Dose mit der Aufschrift „Donnerstag“ und viel beschriebenes Papier. Ganz hinten steckt ein kleiner Spiegel. Vermutlich, damit es nach mehr aussieht."
+   ],
+   "wenn": [
+    "!ereignis:erzaehlt5"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen5",
+     "text": "Die Schilder zählen",
+     "zeilen": [
+      "Vierzehn. Und dann zählst du die Sachen, aus reiner Gewohnheit. Seit Milo zählst du alles zweimal."
+     ],
+     "gibt": [
+      "a5_fuenfzehn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vitrine5",
+   "ort": "briefvitrine",
+   "titel": "Der Brief in der Vitrine",
+   "text": [
+    "Jetzt siehst du ihn. Ein einzelnes Blatt, zweimal gefaltet und wieder glatt gestrichen. Darunter liegt schräg ein kleiner Spiegel. Auf einem Kärtchen steht in sehr gerader Schrift: „Bitte beide Seiten lesen.“"
+   ],
+   "wenn": [
+    "ereignis:erzaehlt5"
+   ],
+   "handgriffe": [
+    {
+     "id": "vorn5",
+     "text": "Die Vorderseite lesen",
+     "zeilen": [
+      "Du erkennst die Schrift. Sie ist noch kleiner geworden. Fatma hält die Lampe, Merle liest leise mit, und bei der einen Frage hören beide auf."
+     ],
+     "gibt": [
+      "a5_frage"
+     ]
+    },
+    {
+     "id": "hinten5",
+     "text": "Die Rückseite im Spiegel lesen",
+     "zeilen": [],
+     "braucht": "a5_frage",
+     "raetsel": "r_spiegel",
+     "fehlt": "Erst die Frage, dann die Antwort. Sonst machst du es wie das Kontor."
+    }
+   ]
+  },
+  {
+   "id": "leihgabe5",
+   "ort": "an_der_pinnwand",
+   "titel": "Der letzte Rahmen",
+   "text": [
+    "Unter dem Geschirrtuch steht ein Zettel hoch: „Kommt noch.“ Herr Nachtweih hat ihn am Freitag geschrieben. Er wusste nicht, wie er erklären soll, woher das Bild kommt."
+   ],
+   "wenn": [
+    "ereignis:erzaehlt5"
+   ],
+   "handgriffe": [
+    {
+     "id": "abdecken5",
+     "text": "Das Tuch abnehmen",
+     "zeilen": [
+      "Ein Tisch, sechs Stühle, zwölf Gabeln für jeden. Du kennst jeden Strich. Milos Zeichnung hängt in einem Museum. Sie hat einen Rahmen aus Nussbaum und eine Nummer. Geknickt ist sie nicht."
+     ],
+     "gibt": [
+      "a5_milo_bild"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schuh5",
+   "ort": "an_der_hintertuer",
+   "titel": "Ein Hausschuh vor der Tür",
+   "text": [
+    "Er ist blank geputzt, obwohl er aus Filz ist. Darin steckt ein Zettel: „Für den Nikolaus. Falls Zeit ist.“",
+    "Daneben steht ein Strich an der Wand für jedes Jahr. Es sind einunddreißig. Ein Haken ist nirgends."
+   ],
+   "handgriffe": []
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "nachtweih",
+   "gruss": [
+    {
+     "wer": "nachtweih",
+     "text": "Einen Moment, bitte. Guten Abend, Kasse. Guten Abend, Garderobe. Guten Abend, Tannenbaum. Morgen packen wir dich aus."
+    },
+    "Dann dreht er sich um, nimmt die Mütze ab und verbeugt sich ein wenig.",
+    {
+     "wer": "nachtweih",
+     "text": "Und guten Abend, Besuch. Nachtweih mein Name. Ich heiße wirklich so."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nachtweih_anruf5",
+     "frage": "Sie haben beim Nachtradio angerufen.",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Haben Sie es gehört? Ich habe es aufgenommen! Einmal vom Radio und einmal vom Telefon. Damit ich beide Seiten habe."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Die Bänder liegen in meiner Stube. Hören Sie ruhig hinein. Ich finde ja, ich klinge ein bisschen wie ein Schrank."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_gruessen5",
+     "frage": "Grüßen Sie hier jeden?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Alle elfhundertsechs. Das dauert von zehn bis elf. Wer den ganzen Tag angesehen wird, möchte abends auch einmal gegrüßt werden."
+      },
+      {
+       "wer": "ich",
+       "text": "Und grüßt jemand Sie?"
+      },
+      "Er überlegt, als wäre das eine sehr schwere Frage aus seinem Kreuzworträtsel.",
+      {
+       "wer": "nachtweih",
+       "text": "Die Heizung knackt um elf. Das nehme ich persönlich."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_stimme5",
+     "frage": "Wie stellen Sie eigentlich so viele Uhren?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Nach ihr! Wenn sie sagt, es ist Mitternacht, dann ist Mitternacht. Seit November muss ich jede ein winziges Stück zurückstellen. Ich dachte schon, ich werde alt."
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Und tagsüber ist sie auch hier, in den Hörern. Eins null eins bis eins null fünf. Manchmal höre ich mir die Garderobe an. Nur so."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_bild5",
+     "frage": "Dürfen wir das schwarze Bild sehen?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Gern. Aber in den Keller gehe ich erst, wenn oben alles gegrüßt ist. Und oben wird nie alles gegrüßt. In Saal fünf fehlt nämlich Nummer siebzehn. Seit achtunddreißig Jahren!"
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Ausgeliehen, von einer Dame aus Ihrer Straße. „Nur bis Montag.“ Ich habe den Zettel von meinem Vorgänger übernommen. Montags sehe ich immer noch zur Tür."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a5_paket"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Ist das … Nein. Sagen Sie nichts. Legen Sie es hin, wo es hingehört. Ich drehe mich so lange um."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_besucher"
+     ],
+     "zeilen": [
+      "Herr Nachtweih rückt an seiner Mütze. Sie sitzt schon richtig.",
+      {
+       "wer": "nachtweih",
+       "text": "Ein Eintrag. Ja. Die Leute schreiben ja viel."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_anruf"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Meinen Satz hat sie weggelassen? Ach, das macht nichts. Er war bestimmt zu lang. Ich rede ja sonst nur mit Schränken."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_fuenf"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Dann gehen gar nicht alle anderen vor? Sondern wir gehen nach? Alle vierzig? Bitte sagen Sie es nicht der Rathausuhr. Sie ist sehr stolz."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_karte"
+     ],
+     "zeilen": [
+      "Er liest die Karte, dann setzt er sich auf Claras Kissen und steht sofort wieder auf.",
+      {
+       "wer": "nachtweih",
+       "text": "Den Tisch grüße ich seit einunddreißig Jahren. In die Schublade habe ich nie gesehen. Ich dachte, das gehört sich nicht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nachtweih",
+     "text": "Da muss ich im Heft nachsehen. Es steht aber bestimmt nicht drin."
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Das hat mich in einunddreißig Jahren noch niemand gefragt. Lassen Sie mir ein bisschen Zeit."
+    }
+   ],
+   "wenn": [
+    "!ereignis:erzaehlt5"
+   ]
+  },
+  {
+   "person": "nachtweih",
+   "gruss": [
+    {
+     "wer": "nachtweih",
+     "text": "Guten Abend. Ich weiß, das habe ich schon gesagt. Aber jetzt meine ich es anders."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nachtweih_gesagt5",
+     "frage": "Was hat sie noch gesagt, bevor sie ging?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Sie hat ein kleines Band in den Kasten mit den Hörern gelegt. Dann sagte sie: „Vier hat gefehlt. Ich habe es nachgereicht.“ Ich dachte, sie meint den Keller. Station vier. Aber da war sie ja schon."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_clara5n",
+     "frage": "Haben Sie Clara Winterfeld noch gekannt?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Nein. Mein Vorgänger schon. Er hat sie jeden Abend gegrüßt. Sie hat jeden Abend gesagt: „Möchten Sie etwas wissen?“ Und er hat gesagt: „Nein, nein, bleiben Sie ruhig sitzen.“"
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Er fand sie sehr höflich."
+      }
+     ]
+    },
+    {
+     "id": "nachtweih_seite5",
+     "frage": "Warum haben Sie die Seite herausgerissen?",
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Im Radio hieß es: Reißt einen Tag heraus, er fehlt niemandem. Da dachte ich, das passt gut. Dann muss die Direktorin es nicht lesen, und keiner bekommt Ärger."
+      },
+      "Er sieht auf seine Hände. Es sind sehr saubere Hände.",
+      {
+       "wer": "nachtweih",
+       "text": "Er fehlt mir aber doch. Schon seit Freitag."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a5_antwort"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Mir hat sie den Brief nicht vorgelesen. Sie hat nur gesagt: „Das kannte ich auch nicht.“ Und dann hat sie gefragt, ob ich einen kleinen Spiegel habe."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_vier"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Eins null vier! Das ist ja die schönste von allen. Und ich hätte sie nie gehört. Ich halte mich doch immer an den Plan."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_milo_bild"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Das hat sie selbst aufgehängt. Mit meiner Wasserwaage. Sie hat es dreimal nachgemessen und dann noch lange davorgestanden. Die Decke um die Schultern, wie ein Kind im Theater."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_auftrag"
+     ],
+     "zeilen": [
+      {
+       "wer": "nachtweih",
+       "text": "Unterschrieben ist es. Die Direktorin unterschreibt alles. Einmal hat sie die Speisekarte vom Italiener unterschrieben."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "nachtweih",
+     "text": "Das frage ich morgen Fräulein Schulze. Sie weiß es auch nicht, aber sie hört gut zu."
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Fragen Sie ruhig weiter. Ich finde es gerade sehr gemütlich."
+    }
+   ],
+   "wenn": [
+    "ereignis:erzaehlt5"
+   ],
+   "id": "nachtweih#2"
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Vier Taschenlampen, vier Paar Socken und ein Butterbrot. Ich war noch nie nachts in einem Museum. Also, nicht mit Erlaubnis."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_paket5",
+     "frage": "Was ist in dem Paket von Marlies?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Ein Brett. Und ein Leihschein, der älter ist als ich. „Nur bis Montag“, steht darauf. Marlies sagt, sie habe nur noch auf den richtigen Montag gewartet."
+      },
+      {
+       "wer": "merle",
+       "text": "Es gehört nach Saal fünf. Da steht alles, von dem niemand mehr weiß, wozu es gut war. Ich finde, wir sollten da alle einmal hin."
+      }
+     ],
+     "gibt": [
+      "a5_paket"
+     ]
+    },
+    {
+     "id": "merle_clara5m",
+     "frage": "Clara Winterfeld hat hier gearbeitet?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Steht im Personalbogen, der hängt im Depot am Regal. „Winterfeld, Clara. Zeichnerin. Vorher: Gefängnis in Kairo.“ Sie hat es selbst hingeschrieben. Ganz deutlich!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und niemand hat etwas gesagt?"
+      },
+      {
+       "wer": "merle",
+       "text": "Darunter hat jemand gestempelt: „Gelesen.“ Mit einem Stempel kann man das ja einfach so behaupten."
+      }
+     ],
+     "wenn": [
+      "a5_karte"
+     ]
+    },
+    {
+     "id": "merle_me5",
+     "frage": "„M. E.“ Am Donnerstag war Marlies wieder fort.",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Daran habe ich auch gedacht. Etwa so lange, wie man braucht, um sich zu schämen. Marlies schreibt himmelblau, und sie macht nie eine Zeile ohne Ausrufezeichen."
+      },
+      {
+       "wer": "merle",
+       "text": "Und merkst du was? Es zeigt wieder auf sie. Das Kontor kennt wirklich nur diesen einen Witz."
+      }
+     ],
+     "wenn": [
+      "a5_besucher"
+     ]
+    },
+    {
+     "id": "merle_bei5",
+     "frage": "Wer interessiert sich für die Rückseite?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Jemand, der am Mittwoch gesagt hat, dass sie keinen interessiert. Das ist fast schon eine Unterschrift."
+      }
+     ],
+     "wenn": [
+      "a5_brief_fehlt"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a5_vier"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Wir haben es gemerkt. Wir haben es sogar aufgeschrieben und an die Wand gehängt. Und dann haben wir Suppe gegessen."
+      },
+      {
+       "wer": "merle",
+       "text": "Tilly hätte uns gefragt, ob wir das Salz haben möchten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_antwort"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Vor hundertdreißig Jahren saß sie bei uns im Vorzimmer und hat gewartet. Und dann noch vierzig Jahre lang in jedem Haus, in das sie kam. Ich glaube, ich muss mich kurz mit dem Kamel unterhalten."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_milo_bild"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "„Ich brauche übrigens neun.“ Neun Stühle? Für wen denn? Wir kennen sechs, höchstens."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_acht_bilder"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Sie sammelt keine Beweise. Sie sammelt Andenken. Das ist … Darf man das traurig finden, wenn man wütend ist?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Das weiß ich nicht. Aber ich schreibe es auf. Zwei Zettel, einen für die Tasche und einen fürs Verlieren."
+    },
+    {
+     "wer": "merle",
+     "text": "Frag mich das morgen noch einmal. Dann habe ich geschlafen oder nachgesehen."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Hast du dieses Leimregal gesehen? Vierzehn Sorten! Ich ziehe hier ein. Du kannst mir meine Post nachschicken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_schnitt5",
+     "frage": "Kannst du dir einen Schnitt ansehen?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das ist nicht die Schere aus unserem Schrank. Die hat einen Hopser. Hier läuft alles in einem Zug. Nur am Mund, da hat sie dreimal angesetzt."
+      },
+      {
+       "wer": "fatma",
+       "text": "Weißt du, was das heißt? Die konnte das. Sie hat bei Miss Wren zugesehen, zwölf Minuten lang. Und dann hat sie es besser gemacht."
+      }
+     ],
+     "wenn": [
+      "a5_bild"
+     ]
+    },
+    {
+     "id": "fatma_fleck5",
+     "frage": "Wie lange lag dort etwas?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Jahrzehnte. Pappe wird braun, außer da, wo etwas draufliegt. Und siehst du den Rand? Da hat jemand den Staub verwischt, mit einem sehr feinen Handschuh. Diese Woche."
+      }
+     ],
+     "wenn": [
+      "a5_umriss"
+     ]
+    },
+    {
+     "id": "fatma_tee5",
+     "frage": "Was sagst du zu den zwei Tassen?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Dass er die gute genommen hat. Weißt du, wer bei uns zu Hause die gute Tasse bekommt? Leute, bei denen man möchte, dass sie wiederkommen."
+      }
+     ],
+     "wenn": [
+      "a5_tassen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a5_seite"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Gerissen, von oben nach unten, mit einer Pause in der Mitte. Da hat er überlegt. Und dann hat er es leider zu Ende gemacht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_frage"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Nur der Name ist groß. Er hat gesagt, sie soll ihn groß schreiben. Sie hat es wirklich gemacht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_milo_bild"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Nussbaum. Entspiegeltes Glas. Die hat dafür richtig Geld ausgegeben! Ich will böse auf sie sein, und sie macht es mir so schwer."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_auftrag"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das hängende e. Es ist schon wie ein alter Bekannter. Einer, den man nicht einlädt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Dazu fällt mir nichts ein. Zu Leim fällt mir gerade sehr viel ein."
+    },
+    {
+     "wer": "fatma",
+     "text": "Frag Merle. Merle weiß so etwas und entschuldigt sich dann dafür."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Ich passe hier draußen auf. Bisher kamen drei Katzen und ein Schneepflug. Alle unverdächtig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_kalt5",
+     "frage": "Ist dir nicht kalt?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Doch! Aber Marlies hat gesagt, einer muss draußen stehen, wie im Film. Ich hab Tee, ich hab zwei Mützen. Detektei! Entschuldigung. Das ist wegen der Zähne."
+      }
+     ]
+    },
+    {
+     "id": "can_nikolaus5",
+     "frage": "Hast du deine Schuhe schon rausgestellt?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Ich bin fünfundzwanzig. Natürlich hab ich sie rausgestellt. Alle! Auch die Gummistiefel von Marlies. Man weiß ja nie, womit der rechnet."
+      }
+     ]
+    },
+    {
+     "id": "can_donnerstag5",
+     "frage": "Wie war die Sendung am Donnerstag?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Komisch, dass du fragst. Ganz ruhig. Keine Anrufe, kein einziger. Sonst ruft immer einer an. Ich hab’s auf Band, das war Folge siebenhundertzweiundzwanzig."
+      },
+      {
+       "wer": "can",
+       "text": "Und einmal hat sie „bis gleich“ gesagt. Das sagt sie sonst nie. Zu wem denn?"
+      }
+     ],
+     "wenn": [
+      "a5_rillen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a5_vom_band"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Moment. Dann saß sie hier, mit Tee? Und ich saß zu Hause und hab gedacht, sie redet mit mir?"
+      },
+      "Er zieht die zweite Mütze ab und setzt sie wieder auf.",
+      {
+       "wer": "can",
+       "text": "Ich ruf jetzt immer an. Jede Nacht. Dann merk ich’s."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_milo_bild"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "In einem Museum? Milo? Der wird zwei Meter groß, wenn er das hört!"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Keine Ahnung. Aber ich hab’s gern gesehen."
+    },
+    {
+     "wer": "can",
+     "text": "Frag die Katze da. Die sitzt seit einer Stunde so da, als wüsste sie was."
+    }
+   ]
+  },
+  {
+   "person": "fahrer",
+   "gruss": [
+    {
+     "wer": "fahrer",
+     "text": "Ach, Sie sind das! Ich hab schon gedacht: Wer steht denn um drei im Schnee und winkt? Mir winkt doch sonst keiner."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fahrer_auftrag5",
+     "frage": "Was sollen Sie hier holen?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Ein Bild. Ganz offiziell, mit Leihschein. Lag unter der Matte. Ich hab ihn diesmal gelesen. Beide Seiten. Das mache ich jetzt so."
+      }
+     ],
+     "gibt": [
+      "a5_auftrag"
+     ]
+    },
+    {
+     "id": "fahrer_antwort5",
+     "frage": "Hat jemand auf unser Blatt geantwortet?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "„Wir lesen beide Seiten.“ Ja! Am nächsten Donnerstag lag es wieder im Wagen. Jemand hat daruntergeschrieben, mit schwarzer Tinte: „Dann fangen Sie an.“"
+      },
+      "Du denkst an ein Kärtchen in einer Vitrine. „Bitte beide Seiten lesen.“ Es war kein Hinweis für Besucher. Es war eine Antwort."
+     ],
+     "wenn": [
+      "g_papier_antwort",
+      "thema:fahrer_auftrag5"
+     ]
+    },
+    {
+     "id": "fahrer_walter5",
+     "frage": "Ich dachte, Sie fahren nicht mehr für Blattgold.",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Tu ich auch nicht. Ich fahre jetzt nachmittags mit Walter, Hälften austragen. Aber heute stand der Wagen vor meiner Tür. Vollgetankt. Mit einem Kissen auf dem Beifahrersitz."
+      },
+      {
+       "wer": "fahrer",
+       "text": "Ich dachte, bevor ich Ja sage oder Nein, frage ich euch. Das mache ich jetzt immer so."
+      }
+     ],
+     "wenn": [
+      "g_papier_behalten",
+      "thema:fahrer_auftrag5"
+     ]
+    },
+    {
+     "id": "fahrer_andere5",
+     "frage": "Stück vier von acht. Was waren die ersten drei?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Bilder, alle schwarz. Ein Bräutigam aus einem Altersheim. Ein Hund. Der war sehr gut getroffen. Und ein Großvater, den eine Schulklasse gemacht hat. Ich hab alle angeschnallt."
+      }
+     ],
+     "wenn": [
+      "thema:fahrer_auftrag5"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a5_bild"
+     ],
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Der redet ja! Darf der vorne sitzen?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a5_antwort"
+     ],
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Vierzig Jahre. Und ich hab gedacht, ich fahre viel allein."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fahrer",
+     "text": "Steht nicht auf dem Schein. Aber hübsch."
+    },
+    {
+     "wer": "fahrer",
+     "text": "Davon verstehe ich nichts. Ich kann nur gut festzurren."
+    }
+   ],
+   "wenn": [
+    "ereignis:rampe5"
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_nachtweih",
+   "person": "nachtweih",
+   "titel": "Ein Mann, der nicht lügen kann",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Herr Nachtweih, darf ich Sie nach dem Donnerstag fragen?"
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Nach welchem denn? Ach so. Nach dem. Da war gar nichts. Also genau wie sonst."
+      }
+     ],
+     "hilfe": "Wie viele Tassen braucht man für einen Tee?",
+     "behauptungen": [
+      {
+       "text": "Um zehn habe ich abgeschlossen.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Von innen, wie es sich gehört. Dreimal geprüft. Das steht auch im … Das steht nirgends."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Um elf habe ich mir einen Tee gemacht. Einen.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Mit Zitrone. Allein."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Am Kessel stehen zwei Tassen. Eine davon ist die gute."
+        },
+        {
+         "wer": "nachtweih",
+         "text": "Die musste einmal ausgespült werden. Nach all den Jahren."
+        },
+        "Er wird rot, vom Kragen bis unter die Mütze. Ein Wecker tickt ihm zu Hilfe, aber es nützt nichts.",
+        {
+         "wer": "nachtweih",
+         "text": "Sie hatte kalte Hände. Das sieht man auch durch Handschuhe."
+        }
+       ],
+       "bricht": [
+        "a5_tassen"
+       ]
+      },
+      {
+       "text": "Es war sehr still.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Es ist ein Museum. Still ist hier ein Beruf."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Und danach?"
+      },
+      {
+       "wer": "nachtweih",
+       "text": "Danach habe ich meine Arbeit gemacht. Dafür bekomme ich ja Geld. Nicht viel, aber pünktlich."
+      }
+     ],
+     "hilfe": "Der Streifen in der Wächteruhr kann nicht lügen. Er kann nur schweigen.",
+     "behauptungen": [
+      {
+       "text": "Aus dem Depot ist nichts weggekommen.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Nichts! Darauf lege ich Wert. Es ist alles noch im Haus. Jedes Blatt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich bin jede Runde gegangen, wie es im Plan steht.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Eins, zwei, drei, vier, fünf. Ich träume in dieser Reihenfolge."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Um eins waren Sie nur an der Vier. Und um fünf sind Sie rückwärts gegangen."
+        },
+        {
+         "wer": "nachtweih",
+         "text": "Ich habe es extra leise gemacht."
+        },
+        {
+         "wer": "ich",
+         "text": "Warum denn rückwärts?"
+        },
+        {
+         "wer": "nachtweih",
+         "text": "Man denkt ja manchmal, es hilft."
+        }
+       ],
+       "bricht": [
+        "a5_runde"
+       ]
+      },
+      {
+       "text": "Die Uhren habe ich auch gestellt.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Alle vierzig. Ihr hat die mit dem Mond am besten gefallen. Also, der Uhr. Der Uhr hat das Stellen gefallen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "In Ihrem Wachbuch kommt nach dem Mittwoch gleich der Freitag."
+      }
+     ],
+     "hilfe": "Er hat fest aufgedrückt. Der Freitag weiß noch alles.",
+     "behauptungen": [
+      {
+       "text": "Das Papier ist alt. Da löst sich manchmal etwas.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Vor allem, wenn man daran zieht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Donnerstage sind nichts Besonderes.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Im Radio hieß es, sie fehlen niemandem."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es ist nichts geschehen, was jemand wissen müsste.",
+       "mehr": [
+        {
+         "wer": "nachtweih",
+         "text": "Es geht wirklich niemanden etwas an, wer hier im Sessel sitzt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Sie hat gefragt, wie es mir geht.“ Das haben Sie so fest geschrieben, dass es auf dem Freitag noch steht."
+        },
+        "Herr Nachtweih setzt sich. Er setzt sich auf den Sessel für Leute mit Zeit, den er sonst nur abstaubt.",
+        {
+         "wer": "nachtweih",
+         "text": "In einunddreißig Jahren hat mich das hier drin keiner gefragt. Ich wusste erst gar nicht, was man da sagt."
+        }
+       ],
+       "bricht": [
+        "a5_rillen"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "a5_tassen",
+    "a5_runde",
+    "a5_rillen"
+   ],
+   "gibt": [
+    "a5_besuch"
+   ],
+   "falsch": [
+    {
+     "wer": "nachtweih",
+     "text": "Das stimmt ja auch. Alles, was ich sage, stimmt. Ich sage nur gerade sehr wenig."
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Da haben Sie etwas verwechselt. Das macht aber gar nichts."
+    }
+   ],
+   "abbruch": [
+    "Herr Nachtweih muss kurz die Heizung prüfen. Als er wiederkommt, hat er dir einen Tee mitgebracht. „Wollen wir noch einmal anfangen?“, fragt er. „Ich war gerade so aufgeregt.“"
+   ],
+   "ende": [
+    {
+     "wer": "nachtweih",
+     "text": "Es hat geklopft, um elf. Hier klopft nie jemand. Ich mache auf, und sie sagt: „Guten Abend, Sie haben mich angerufen.“ Ich kannte die Stimme ja. Nur das Gesicht war neu."
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Um Mitternacht haben wir sie zusammen gehört. Sie saß im Ohrensessel und hat zugehört, als wäre es jemand anders. Einmal sagte sie: „Da hätte ich atmen müssen.“"
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Dann wollte sie das Bild sehen. Dahinter lag ein Brief. Sie hat ihn gelesen, dreimal, und dann war sie eine Weile gar nicht mehr aus dem Radio. Nur eine Frau mit kalten Händen."
+    },
+    {
+     "wer": "ich",
+     "text": "Und den Brief hat sie mitgenommen."
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Aber nein! Sie hat ihn ausgestellt. In Saal zwei, bei den Knöpfen. Es ist alles noch im Haus. Das sage ich doch die ganze Zeit."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_nummer",
+   "art": "schloss",
+   "titel": "Der Hörer wartet",
+   "text": [
+    "Es rauscht leise. Drei Ziffern hat jede Nummer auf dem Plan. „Vier hat gefehlt“, hat sie zu Herrn Nachtweih gesagt."
+   ],
+   "hilfen": [
+    "Eins null eins, eins null zwei, eins null drei. Danach springt der Plan auf eins null fünf.",
+    "Eins, null, vier."
+   ],
+   "geloest": [
+    {
+     "wer": "nachtradio",
+     "text": "Eins null vier. Sie haben gemerkt, dass etwas fehlt. Das tut sonst niemand."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Donnerstag, siebter April neunzehnhundertsiebenundzwanzig. Miss Wren schneidet acht Bilder, zwölf Minuten für jedes. Alle reden dabei. Man redet gern, wenn man stillhalten muss."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Abends gibt es Linsen. Morgen fährt sie ab. Sie legt den Löffel hin und sagt: „Ich habe Sie alle so viel gefragt. Möchte jemand von Ihnen auch etwas von mir wissen?“"
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Der Jüngste hebt die Hand. Dann kratzt er sich damit am Ohr. Eine Zeichnerin holt Luft. Dann bittet sie um das Salz."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "„Es war ein sehr schöner Abend“, steht im Lagerbuch. „Miss Wren hat auf etwas gewartet, vermutlich auf den Nachtisch.“"
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Das ist der Donnerstag. Ich habe ihn neulich im Radio weggelassen. Dann habe ich gewartet, ob jemand anruft. Es hat niemand angerufen."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Wenn Sie jetzt eine Frage haben, stellen Sie sie ruhig. Ich bin allerdings nur ein Band."
+    },
+    "Es rauscht. Du stehst mit dem Hörer in der leeren Halle. Ihr habt es gemerkt, alle vier. Marlies hat das Wort sogar aufgeschrieben. Angerufen hat keiner von euch."
+   ],
+   "gibt": [
+    "a5_vier"
+   ],
+   "loesung": "104"
+  },
+  {
+   "id": "r_dinge",
+   "art": "zuordnen",
+   "titel": "Was ist das?",
+   "text": [
+    "Merle flüstert, Fatma ruft aus der Werkstatt, und du denkst an deine Großmutter. Zusammen müsste es gehen."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Eine Tasse mit einem kleinen Dach am Rand",
+    "Eine Schere mit einem Kästchen auf der Klinge",
+    "Ein Pilz aus Holz, sehr glatt gerieben",
+    "Eine Zange, die aufgeht, wenn man sie zudrückt",
+    "Ein Brett mit einer Kerbe am Ende"
+   ],
+   "rechts": [
+    "Damit der Schnurrbart trocken bleibt",
+    "Für Kerzendochte. Sie fängt auf, was sie abschneidet",
+    "Für Löcher in Socken",
+    "Damit enge Handschuhe wieder passen",
+    "Für Stiefel. Es hält fest, damit man loskommt"
+   ]
+  },
+  {
+   "id": "r_bild",
+   "art": "handgriff",
+   "titel": "Der Mann mit dem Sonnenhut",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a5_bild"
+   ],
+   "szene": {
+    "titel": "Der Mann mit dem Sonnenhut",
+    "auftrag": "Sieh dir den Rand an, die Rückseite und die Pappe.",
+    "handgriff": "nahaufnahme",
+    "grund": "holz",
+    "dinge": [
+     {
+      "was": "nadel",
+      "x": 86,
+      "y": 20,
+      "gross": 0.9,
+      "text": "Der Nagel. Er ist älter als die Wand."
+     },
+     {
+      "was": "bleistift",
+      "x": 14,
+      "y": 82,
+      "gross": 1.0,
+      "dreh": 24,
+      "text": "Drei Zentimeter lang. Es muss davon einmal eine ganze Schachtel gegeben haben."
+     }
+    ],
+    "funde": [
+     {
+      "was": "schattenriss",
+      "x": 34,
+      "y": 36,
+      "gross": 1.7,
+      "sicht": "lupe",
+      "id": "rand5",
+      "name": "Der Rand",
+      "text": "Kein Hopser und kein Zacken. Nur am Mund hat die Schere dreimal angesetzt. Wer das geschnitten hat, konnte sich nicht entscheiden, ob er ihn zumachen soll."
+     },
+     {
+      "was": "zettel",
+      "x": 66,
+      "y": 34,
+      "gross": 1.2,
+      "dreh": -4,
+      "sicht": "offen",
+      "id": "zeile5",
+      "name": "Zwei Zeilen auf der Rückseite",
+      "text": "„Tal des Mondes“, steht da. Und darunter, so klein, dass man es für Staub halten könnte: „Er wollte noch etwas sagen. C.“"
+     },
+     {
+      "was": "blatt",
+      "x": 60,
+      "y": 72,
+      "gross": 1.3,
+      "dreh": 3,
+      "sicht": "lampe",
+      "id": "fleck5",
+      "name": "Die Pappe dahinter",
+      "text": "Im Streiflicht siehst du ein helles Rechteck. Hier lag einmal ein gefalteter Brief. Der Staub drumherum hat ihn noch nicht vergessen."
+     }
+    ],
+    "ende": "Die Rückseite interessiert ja keinen. Du hängst das Bild wieder an seinen Nagel. Mit dem Gesicht nach vorn, aber nur aus Höflichkeit."
+   },
+   "funde": {
+    "fleck5": [
+     "a5_umriss"
+    ]
+   }
+  },
+  {
+   "id": "r_anruf",
+   "art": "handgriff",
+   "titel": "Der Anruf vom Mittwoch",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a5_anruf"
+   ],
+   "szene": {
+    "titel": "Der Anruf vom Mittwoch",
+    "auftrag": "Finde die Stelle, an der die Uhr stolpert, und setz ein, was fehlt.",
+    "handgriff": "tonband",
+    "saetze": [
+     {
+      "name": "Herr Nachtweih",
+      "text": "Guten Abend. Ich arbeite nachts in einem Museum. Bei uns im Keller hängt so ein schwarzes Bild.",
+      "wer": "nachtweih"
+     },
+     {
+      "knackt": true,
+      "name": "Herr Nachtweih",
+      "text": "Ein Mann mit einem Sonnenhut, von der Seite.",
+      "wer": "nachtweih"
+     },
+     {
+      "schnitt": true,
+      "name": "Herr Nachtweih",
+      "text": "Auf der Rückseite steht: Tal des Mondes.",
+      "wer": "nachtweih"
+     },
+     {
+      "name": "Marcy Ellison",
+      "text": "Wie hübsch. Hängen Sie es ruhig wieder auf. Mit dem Gesicht nach vorn, bitte.",
+      "wer": "nachtradio"
+     },
+     {
+      "name": "Marcy Ellison",
+      "text": "Die Rückseite interessiert ja keinen.",
+      "wer": "nachtradio"
+     }
+    ],
+    "schnipsel": [
+     {
+      "nach": 2,
+      "name": "Herr Nachtweih",
+      "text": "Und darunter steht noch etwas, ganz klein. Er wollte noch etwas sagen.",
+      "wer": "nachtweih"
+     },
+     {
+      "name": "Herr Nachtweih",
+      "text": "Ich stelle übrigens alle meine Uhren nach Ihnen.",
+      "wer": "nachtweih",
+      "warum": "Das hat er wirklich gesagt. Aber da hatte sie schon aufgelegt."
+     },
+     {
+      "name": "Marcy Ellison",
+      "text": "Wie war doch gleich Ihr Name?",
+      "wer": "nachtradio",
+      "warum": "Das hat sie ihn gefragt, bevor er in die Sendung kam. Und wo das Museum ist, hat sie auch gefragt."
+     }
+    ],
+    "ende": "Tick. Tack. Und dann ein Sprung, so lang wie ein Satz. Es war der wichtigste. Sie hat ihn für sich behalten.",
+    "id": "r_anruf",
+    "kapitel": "geschichte_05"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_streifen",
+   "art": "gitter",
+   "titel": "Vier Runden am Donnerstag",
+   "text": [
+    "Vorgeschrieben sind vier Runden durch fünf Stationen. Auf dem Streifen sieht jede anders aus."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a5_runde"
+   ],
+   "links": [
+    "Die Runde um elf",
+    "Die Runde um eins",
+    "Die Runde um drei",
+    "Die Runde um fünf"
+   ],
+   "rechts": [
+    "Keine einzige Station",
+    "Nur Station vier",
+    "Eins, zwei, drei, vier, fünf",
+    "Fünf, vier, drei, zwei, eins"
+   ],
+   "hinweise": [
+    "Fatma sagt: Rückwärts geht man nur, wenn einem etwas leidtut. Und am meisten leid tut es einem kurz vor dem Morgen.",
+    "An der Kellertür hängt ein Schild: Depot, Station vier.",
+    "Wer gerade Besuch bekommt, geht nicht los.",
+    "Im Dienstplan steht: Nach Mitternacht hört Herr Nachtweih bis halb eins Radio. Danach geht er sonst immer zuerst zur Eins."
+   ]
+  },
+  {
+   "id": "r_rillen",
+   "art": "handgriff",
+   "titel": "Der Freitag weiß etwas",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a5_rillen"
+   ],
+   "szene": {
+    "titel": "Der Freitag weiß etwas",
+    "auftrag": "Herr Nachtweih drückt fest auf. Such die Rillen vom Donnerstag.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "tasse",
+      "x": 86,
+      "y": 22,
+      "gross": 1.0,
+      "text": "Noch lauwarm. Er kommt also gleich wieder."
+     },
+     {
+      "was": "bleistift",
+      "x": 14,
+      "y": 74,
+      "gross": 1.1,
+      "dreh": 62,
+      "text": "Angekaut, aber sehr ordentlich."
+     }
+    ],
+    "funde": [
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 22,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "zehn5",
+      "name": "Zehn Uhr",
+      "text": "„Abgeschlossen. Alles da.“ Der Satz steht hier jede Nacht. Er hat bestimmt schon eine eigene Rille im Tisch."
+     },
+     {
+      "was": "durchdruck",
+      "x": 60,
+      "y": 40,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "elf5",
+      "name": "Elf Uhr",
+      "text": "„Es hat geklopft.“ Und dann, viel tiefer in das Papier gedrückt: „Sie hat gefragt, wie es mir geht.“"
+     },
+     {
+      "was": "durchdruck",
+      "x": 38,
+      "y": 60,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "zwoelf5",
+      "name": "Zwölf Uhr",
+      "text": "„Nachtradio. Wir haben zugehört, alle beide.“ Das Wort „beide“ ist unterstrichen. Zweimal, eins für jeden."
+     },
+     {
+      "was": "durchdruck",
+      "x": 62,
+      "y": 80,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "noetig": false,
+      "id": "letzte5",
+      "name": "Ganz unten",
+      "text": "„Besondere Vorkommnisse“, steht vorgedruckt auf jeder Seite. Dahinter schreibt er sonst: „Keine.“ Am Donnerstag schrieb er: „Ja.“"
+     }
+    ],
+    "ende": "Niemand reißt so eine Seite heraus, weil sie falsch ist. So eine Seite reißt man heraus, weil sie stimmt."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_uhren",
+   "art": "auswahl",
+   "titel": "Vierzig Uhren, ein Fehler",
+   "text": [
+    "Erst schlug die Kirche. Fünf Sekunden danach schlugen alle vierzig, auf die Sekunde gleichzeitig. Merles Telefon gibt der Kirche recht. Welche zwei Aussagen erklären das?"
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a5_fuenf"
+   ],
+   "loesung": [
+    1,
+    3
+   ],
+   "optionen": [
+    "Alte Uhren gehen im Winter langsamer",
+    "Alle vierzig werden nach demselben Zeichen gestellt",
+    "Herr Nachtweih ist zu langsam auf den Beinen",
+    "Das Zeichen selbst kommt fünf Sekunden zu spät",
+    "Die Eule im Rathaus sitzt auf dem Zeiger"
+   ]
+  },
+  {
+   "id": "r_spiegel",
+   "art": "handgriff",
+   "titel": "Die Antwort liegt unten",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a5_antwort"
+   ],
+   "szene": {
+    "titel": "Die Antwort liegt unten",
+    "auftrag": "Leuchte in den Spiegel und lies Zeile für Zeile.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "knopf",
+      "x": 12,
+      "y": 22,
+      "gross": 1.0,
+      "text": "Einer von vierhundert. Er glänzt, als hätte er heute noch etwas vor."
+     },
+     {
+      "was": "loeffel",
+      "x": 88,
+      "y": 78,
+      "gross": 1.2,
+      "dreh": 40,
+      "text": "„Kochlöffel, verschwunden und wieder aufgetaucht.“ Mehr steht nicht auf dem Schild."
+     }
+    ],
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 36,
+      "y": 24,
+      "gross": 1.2,
+      "dreh": -3,
+      "sicht": "lampe",
+      "id": "eins_s",
+      "name": "„Ich wusste, dass es wehtun würde.“",
+      "text": "„Ich wusste nicht, wem.“ Merle liest es zweimal. „Das ist keine Entschuldigung. Es ist nur die ganze Antwort.“"
+     },
+     {
+      "was": "papiere",
+      "x": 66,
+      "y": 42,
+      "gross": 1.2,
+      "dreh": 4,
+      "sicht": "lampe",
+      "id": "zwei_s",
+      "name": "„Mit neunzehn“",
+      "text": "Sie hat gewartet, dass jemand sie fragt. „Es kam aber nur eine gute Stelle.“ Fatma lässt die Lampe sinken und hebt sie dann schnell wieder."
+     },
+     {
+      "was": "papiere",
+      "x": 34,
+      "y": 64,
+      "gross": 1.2,
+      "dreh": 2,
+      "sicht": "lampe",
+      "id": "drei_s",
+      "name": "„Vierzig Jahre lang. Sie sind die Erste.“",
+      "text": "Vierzig letzte Abende. Vierzigmal dieselbe Frage. Du denkst an ein halbes Jahrhundert voller Leute, die um das Salz gebeten haben."
+     },
+     {
+      "was": "papiere",
+      "x": 66,
+      "y": 82,
+      "gross": 1.2,
+      "dreh": -5,
+      "sicht": "lampe",
+      "id": "vier_s",
+      "name": "„Im Dezember fahre ich noch einmal“",
+      "text": "Ein Nachtzug nach Westen. „Falls dort jemand sitzt, der mich fragt, sage ich alles.“ In deinem Kopf legt jemand eine dritte Mappe auf den Tisch."
+     }
+    ],
+    "ende": "Clara hat sie nie verraten. Sie hat den Brief hinter ihren Professor gehängt und eine Karte in die Schublade gelegt. Dann hat sie gewartet, neunzehn Jahre lang. Genau wie Tilly."
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "si_zacken",
+    "a5_bild"
+   ],
+   "zeilen": [
+    "Du hältst das Bild gegen die Lampe und suchst den kleinen Hopser. Er ist nicht da. Nirgends."
+   ],
+   "gibt": [
+    "a5_von_clara"
+   ]
+  },
+  {
+   "aus": [
+    "a5_umriss",
+    "a5_karte"
+   ],
+   "zeilen": [
+    "Ein Fleck in der Größe eines Briefs und eine Karte, die sagt, wo der Brief ist. Es fehlt nur der Brief."
+   ],
+   "gibt": [
+    "a5_brief_fehlt"
+   ]
+  },
+  {
+   "aus": [
+    "a5_vier",
+    "a5_antwort"
+   ],
+   "zeilen": [
+    "Zwei Frauen, fast hundert Jahre auseinander, und beide sagen am letzten Abend denselben Satz: Möchte jemand etwas wissen?"
+   ],
+   "gibt": [
+    "a5_gefragt"
+   ]
+  },
+  {
+   "aus": [
+    "a5_rillen",
+    "a5_besuch"
+   ],
+   "zeilen": [
+    "„Zwölf Uhr. Wir haben zugehört, alle beide.“ Du liest es noch einmal. Dann merkst du, wer da wem zugehört hat."
+   ],
+   "gibt": [
+    "a5_vom_band"
+   ]
+  },
+  {
+   "aus": [
+    "a5_auftrag",
+    "riss_siegel"
+   ],
+   "zeilen": [
+    "Stück vier. Der Professor ist auch bei euch die Nummer vier. Nur liegt eurer im Schrank, und auf seiner Rückseite klebt ein Stück Bogen."
+   ],
+   "gibt": [
+    "a5_acht_bilder"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_nacht",
+   "text": "Sag Herrn Nachtweih guten Abend.",
+   "hilfen": [
+    "Er steht an der Kasse und grüßt sie gerade."
+   ],
+   "fertig": [
+    "gruss:nachtweih"
+   ]
+  },
+  {
+   "id": "z_paket5",
+   "text": "Merle trägt das Paket von Marlies. Sieh nach, was darin ist.",
+   "hilfen": [
+    "Merle steht mitten in der Halle und leuchtet die Decke ab.",
+    "Frag sie nach dem Paket."
+   ],
+   "fertig": [
+    "a5_paket"
+   ]
+  },
+  {
+   "id": "z_siebzehn",
+   "text": "Mach Saal fünf wieder vollzählig. Vorher geht der Keller nicht auf.",
+   "hilfen": [
+    "Saal fünf liegt ganz rechts, hinter den Uhren. Dort liegt ein leeres Samtkissen.",
+    "Leg das Brett auf Kissen Nummer siebzehn. Dann sieh dir die Vitrinen an.",
+    "Fünf Dinge, fünf Namen. Herr Nachtweih rät seit einunddreißig Jahren."
+   ],
+   "wenn": [
+    "a5_paket"
+   ],
+   "fertig": [
+    "m_depot"
+   ]
+  },
+  {
+   "id": "z_bild5",
+   "text": "Sieh dir das schwarze Bild im Keller an. Auch von hinten.",
+   "hilfen": [
+    "Durch die Werkstatt geht es hinunter ins Depot.",
+    "Es hängt rechts hinten an der Wand."
+   ],
+   "wenn": [
+    "m_depot"
+   ],
+   "fertig": [
+    "a5_bild",
+    "a5_umriss"
+   ]
+  },
+  {
+   "id": "z_hinter5",
+   "text": "Hinter dem Bild lag etwas. Finde heraus, was.",
+   "hilfen": [
+    "Unten im Depot steht ein kleiner Schreibtisch. Er hat einmal jemandem gehört, den du kennst.",
+    "Zieh die Schublade auf. Dann leg im Notizbuch den hellen Fleck und die Karte zusammen."
+   ],
+   "wenn": [
+    "a5_umriss"
+   ],
+   "fertig": [
+    "a5_brief_fehlt"
+   ]
+  },
+  {
+   "id": "z_wer5",
+   "text": "Am Donnerstag war jemand hier. Sieh dich in der Wächterstube um.",
+   "hilfen": [
+    "Sieh nach dem Teekessel, nach der Wächteruhr am Schlüsselschrank und nach dem Wachbuch.",
+    "Im Wachbuch fehlt eine Seite. Leuchte schräg auf die nächste."
+   ],
+   "wenn": [
+    "a5_brief_fehlt"
+   ],
+   "fertig": [
+    "a5_tassen",
+    "a5_runde",
+    "a5_rillen"
+   ]
+  },
+  {
+   "id": "z_uhren5",
+   "text": "Vierzig Uhren schlagen, und alle kommen zu spät. Warum?",
+   "hilfen": [
+    "Sieh dir die Uhr aus dem Rathaus an. Nach wem richtet sie sich?",
+    "Herr Nachtweih hat dir gesagt, wonach er seine Uhren stellt."
+   ],
+   "wenn": [
+    "ereignis:mitternacht5"
+   ],
+   "fertig": [
+    "a5_fuenf"
+   ]
+  },
+  {
+   "id": "z_reden5",
+   "text": "Sprich mit Herrn Nachtweih über den Donnerstag. Sei nett zu ihm.",
+   "hilfen": [
+    "Er steht bei seinen Uhren und stellt eine, die gar nicht falsch geht.",
+    "Zwei Tassen, eine Station und eine Seite, die durchgedrückt hat. Mehr brauchst du nicht."
+   ],
+   "wenn": [
+    "a5_tassen",
+    "a5_runde",
+    "a5_rillen"
+   ],
+   "fertig": [
+    "verhoer:v_nachtweih"
+   ]
+  },
+  {
+   "id": "z_brief5",
+   "text": "Der Brief liegt in der Glasvitrine. Lies beide Seiten.",
+   "hilfen": [
+    "Saal zwei, neben dem halben Zelt.",
+    "Die Vorderseite liest man von oben. Für die Rückseite liegt etwas unter dem Papier."
+   ],
+   "wenn": [
+    "ereignis:erzaehlt5"
+   ],
+   "fertig": [
+    "a5_frage",
+    "a5_antwort"
+   ]
+  },
+  {
+   "id": "z_vier5",
+   "text": "„Vier hat gefehlt.“ Finde heraus, was sie nachgereicht hat.",
+   "hilfen": [
+    "Nimm in der Eingangshalle einen Hörer aus dem Regal und sieh auf den Plan.",
+    "Eins null eins, eins null zwei, eins null drei. Und dann?"
+   ],
+   "wenn": [
+    "ereignis:erzaehlt5"
+   ],
+   "fertig": [
+    "a5_vier"
+   ]
+  },
+  {
+   "id": "z_leihgabe5",
+   "text": "In Saal fünf hängt etwas unter einem Geschirrtuch. Sieh nach.",
+   "hilfen": [
+    "Es ist der letzte Rahmen an der Pinnwand."
+   ],
+   "wenn": [
+    "ereignis:erzaehlt5"
+   ],
+   "fertig": [
+    "a5_milo_bild"
+   ]
+  },
+  {
+   "id": "z_rampe5",
+   "text": "Um drei steht ein goldener Wagen an der Rampe. Frag Tamme, was er holen soll.",
+   "hilfen": [
+    "Er steht mitten im Lieferhof und bewundert den Schnee.",
+    "Stück vier von acht. Leg den Auftrag im Notizbuch neben den Schattenriss aus eurem Schrank."
+   ],
+   "wenn": [
+    "ereignis:rampe5"
+   ],
+   "fertig": [
+    "a5_acht_bilder"
+   ]
+  },
+  {
+   "id": "z_bericht5",
+   "text": "Hilf Herrn Nachtweih, seinen Donnerstag wieder hineinzuschreiben.",
+   "hilfen": [
+    "Im Wachbuch ist noch Platz. Es fehlt ja eine Seite."
+   ],
+   "wenn": [
+    "ereignis:frage5"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "depot_tuer",
+   "fehlt": [
+    "Abgeschlossen. Am Türblatt klebt ein Zettel: „Erst grüßen. Dann fragen. Dann öffnen. N.“"
+   ],
+   "zu": [
+    "m_depot"
+   ]
+  },
+  {
+   "id": "rampe_tuer",
+   "fehlt": [
+    "Das Rolltor ist von innen verriegelt. Durch den Spalt riecht es nach Stroh und altem Papier."
+   ],
+   "zu": [
+    "m_depot"
+   ]
+  },
+  {
+   "id": "pinnwand_leih",
+   "zeilen": [
+    "Leihgaben. Ein Gebiss, ein Hufeisen, eine Haarlocke. Über dem letzten Rahmen hängt ein Geschirrtuch. „Kommt noch“, steht auf einem Zettel."
+   ]
+  },
+  {
+   "id": "garderobe",
+   "zeilen": [
+    "Dreißig Haken und ein einziger Mantel. In der Tasche steckt ein Fundzettel. Der Mantel hängt seit elf Jahren hier. Herr Nachtweih bürstet ihn sonntags."
+   ]
+  },
+  {
+   "id": "kasse",
+   "zeilen": [
+    "Ein Brötchen, ein Kreuzworträtsel und die Einnahmen von heute. Es sind vier Euro. Drei davon hat ein Kind in Knöpfen bezahlt."
+   ]
+  },
+  {
+   "id": "leimregal",
+   "zeilen": [
+    "Vierzehn Sorten Leim. Auf der letzten Dose steht: „Hält für immer. Bitte vorher überlegen.“"
+   ]
+  },
+  {
+   "id": "tuch_1",
+   "zeilen": [
+    "Unter dem Tuch steht ein Kamel aus Pappe. Es trägt ein Schild um den Hals. „Fräulein Schulze, Kopie.“"
+   ]
+  },
+  {
+   "id": "tuch_2",
+   "zeilen": [
+    "Unter dem kleinen Tuch steht ein kleines Kamel aus Pappe. Auf seinem Schild steht nur: „Ihres.“"
+   ]
+  },
+  {
+   "id": "schluesselschrank",
+   "zeilen": [
+    "Sechzig Schlüssel an sechzig Haken. An Haken neununddreißig hängt ein Teebeutel. Er trocknet."
+   ]
+  },
+  {
+   "id": "grammophon",
+   "zeilen": [
+    "Auf dem Teller liegt eine Platte. Sie hat einen Kratzer, genau in der Mitte vom Wort „Mond“. Du weißt, wer sie einmal umgedreht hat."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "vollzaehlig5",
+   "zeilen": [
+    "Eine Tapetentür geht auf, die du für Tapete gehalten hast. Herr Nachtweih kommt heraus. Er hat die Mütze in der Hand und sein Schulheft unter dem Arm.",
+    {
+     "wer": "nachtweih",
+     "text": "Guten Abend, Schnurrbarttasse. Guten Abend, Dochtschere. Guten Abend, Stopfpilz. Guten Abend, Handschuhweiter."
+    },
+    "Vor dem roten Kissen bleibt er stehen. Er muss sich erst räuspern.",
+    {
+     "wer": "nachtweih",
+     "text": "Guten Abend, Stiefelknecht. Schön, dass Sie wieder da sind."
+    },
+    "Dann stellt er das Brett auf den Boden, tritt mit dem einen Fuß darauf und zieht mit dem anderen. Es macht plopp. Er sieht seinen Stiefel an wie einen alten Freund.",
+    {
+     "wer": "nachtweih",
+     "text": "Die bekam ich nie allein herunter. Darum stand da immer nur der Hausschuh. Jetzt kann ich richtige Stiefel hinausstellen!"
+    },
+    "Er läuft auf Socken davon. In der Tür fällt ihm noch etwas ein, und er drückt dir einen Schlüssel in die Hand. „Depot“, steht darauf. „Bitte leise. Die Scherben schlafen.“"
+   ],
+   "wenn": [
+    "m_siebzehn",
+    "raetsel:r_dinge"
+   ],
+   "gibt": [
+    "m_depot"
+   ],
+   "titel": "Vollzählig",
+   "zu": "an_den_dingen",
+   "personen": {
+    "nachtweih": "an_der_hintertuer",
+    "merle": "am_kissen"
+   }
+  },
+  {
+   "id": "mitternacht5",
+   "zeilen": [
+    "Du bist auf halbem Weg, da schlägt draußen die Kirche. Zwölf Schläge, dumpf vom Schnee. Beim ersten bleibt Merle stehen.",
+    "Dann schlagen die Uhren. Alle. Vierzig Gongs, Glocken und ein Kuckuck, auf die Sekunde genau zusammen. Man spürt es in den Zähnen. Danach ist es so still, dass die Stille ein Geräusch macht.",
+    "Aus der Wächterstube kommt eine Stimme.",
+    {
+     "wer": "nachtradio",
+     "text": "Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Heute lese ich euch das Wetter für Igel vor."
+    },
+    {
+     "wer": "merle",
+     "text": "Die Kirche war früher dran. Hast du das auch gehört?"
+    },
+    {
+     "wer": "nachtweih",
+     "text": "Die Kirche geht vor. Seit November. Ich habe dem Pfarrer schon geschrieben."
+    }
+   ],
+   "wenn": [
+    "a5_brief_fehlt"
+   ],
+   "titel": "Vierzigmal Mitternacht",
+   "zu": "uhrenmitte",
+   "personen": {
+    "nachtweih": "an_den_weckern",
+    "merle": "am_uhrensessel",
+    "fatma": "am_zeichentisch"
+   }
+  },
+  {
+   "id": "erzaehlt5",
+   "zeilen": [
+    "Herr Nachtweih dreht die Mütze in den Händen, immer rundherum, wie ein Zifferblatt.",
+    {
+     "wer": "nachtweih",
+     "text": "Sie war so nett. War das falsch, dass ich sie hereingelassen habe?"
+    },
+    "Du kennst diese Frage. Ein Junge hat sie dir im Treppenhaus gestellt, mit denselben Schuhen im Blick."
+   ],
+   "wenn": [
+    "verhoer:v_nachtweih"
+   ],
+   "titel": "Was man ihm sagt",
+   "wahl": {
+    "frage": "Was sagst du ihm?",
+    "optionen": [
+     {
+      "id": "weiss",
+      "text": "„Sie schneidet Sätze ab. Ihren auch. Und sie war trotzdem gern hier.“",
+      "zeilen": [
+       "Du erzählst ihm vom Kontor, das ganze Blatt, beide Seiten. Er hört zu wie einem Wetterbericht, der noch umschlagen kann. „Dann hat sie meine Tasse also nicht erfunden“, sagt er am Ende. „Das ist gut. Den Rest muss ich mir überlegen.“"
+      ],
+      "gibt": [
+       "g_nachtweih_weiss"
+      ]
+     },
+     {
+      "id": "ruhe",
+      "text": "„Falsch war nur, dass Sie den Tag herausgerissen haben.“",
+      "zeilen": [
+       "Er nickt sehr lange. Vom Kontor sagst du noch nichts. Aber du sagst ihm, dass du etwas weglässt, und dass er dich jederzeit danach fragen kann. „Jederzeit“, sagt er. „Das ist ein schönes Wort für jemanden mit vierzig Uhren.“"
+      ],
+      "gibt": [
+       "g_nachtweih_ruhe"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "nachtweih": "an_der_kasse",
+    "merle": "talmitte",
+    "fatma": "im_zelt"
+   }
+  },
+  {
+   "id": "rampe5",
+   "zeilen": [
+    "Die Kirche schlägt drei. Fünf Sekunden später schlagen die Uhren. Und noch bevor die letzte fertig ist, hört man Can rufen. Er ruft „Detektei! Detektei!“, und das heißt bei ihm alles Mögliche.",
+    "Durch das Hoftor rollt ein goldener Wagen, ganz leise, mit Schnee auf dem Dach. Auf der Seite steht: „Wir holen, was Sie weglassen.“"
+   ],
+   "wenn": [
+    "a5_gefragt",
+    "a5_milo_bild",
+    "a5_fuenf"
+   ],
+   "titel": "Drei Uhr",
+   "zeit": "nacht",
+   "zu": "an_der_rampe",
+   "personen": {
+    "fahrer": "hofmitte",
+    "can": "am_hoftor",
+    "nachtweih": [
+     14.5,
+     19.5
+    ],
+    "merle": [
+     16.5,
+     17.5
+    ],
+    "fatma": [
+     17.5,
+     18.5
+    ]
+   }
+  },
+  {
+   "id": "bild_wahl5",
+   "zeilen": [
+    "Herr Nachtweih hat das Bild aus dem Keller geholt. Er hält es mit beiden Armen, und den Schal hat er ihm auch schon umgelegt.",
+    {
+     "wer": "nachtweih",
+     "text": "Der Schein ist gültig. Aber ich habe noch nie jemanden allein weggeschickt. Was meinen Sie?"
+    }
+   ],
+   "wenn": [
+    "a5_acht_bilder"
+   ],
+   "titel": "Der Professor soll verreisen",
+   "wahl": {
+    "frage": "Fährt das Bild auf die Tannenhöhe?",
+    "optionen": [
+     {
+      "id": "mit",
+      "text": "„Er fährt mit. Aber mit der Rückseite nach vorn.“",
+      "zeilen": [
+       "Fatma dreht das Bild im Rahmen um. Jetzt sieht man Claras kleine Schrift zuerst. „Er wollte noch etwas sagen.“ Tamme schnallt den Professor auf dem Beifahrersitz an und stellt ihm die Heizung wärmer."
+      ],
+      "gibt": [
+       "g_bild_mitgegeben"
+      ]
+     },
+     {
+      "id": "bleibt",
+      "text": "„Er bleibt. Er hat hier endlich Gesellschaft.“",
+      "zeilen": [
+       "Der Professor kommt hinauf in Saal zwei, neben den Klappstuhl, gleich gegenüber von Claras Brief. Tamme schreibt auf den Schein: „Der Herr möchte nicht verreisen.“ Er setzt den Stempel darunter. Leer fahren kann er inzwischen gut."
+      ],
+      "gibt": [
+       "g_bild_behalten"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "frage5",
+   "zeilen": [
+    "Auf dem Leihschein ist unten noch Platz. „Bemerkungen“, steht dort. Niemand schreibt je etwas unter „Bemerkungen“.",
+    "Du denkst an acht Leute und das Salz. Merle hält dir einen Stift hin. Fatma hält das Licht. Can hält die Luft an."
+   ],
+   "wenn": [
+    "wahl:bild_wahl5=mit|wahl:bild_wahl5=bleibt"
+   ],
+   "titel": "Eine Frage für unterwegs",
+   "wahl": {
+    "frage": "Was fragst du Marcy Ellison?",
+    "optionen": [
+     {
+      "id": "wer",
+      "text": "„Wer hätte Sie fragen sollen?“",
+      "zeilen": [
+       "Du schreibst es so gerade, wie du kannst. Merle liest es und sagt nichts. Sie entschuldigt sich nicht einmal."
+      ],
+      "gibt": [
+       "g_frage_wer"
+      ]
+     },
+     {
+      "id": "warum",
+      "text": "„Warum haben Sie den Brief nicht behalten?“",
+      "zeilen": [
+       "Fatma nickt. „Das will ich auch wissen“, sagt sie. „Seit einer Stunde will ich nichts anderes wissen.“"
+      ],
+      "gibt": [
+       "g_frage_warum"
+      ]
+     },
+     {
+      "id": "wie",
+      "text": "„Wie geht es Ihnen?“",
+      "zeilen": [
+       "Can sieht dich an, dann den Zettel, dann wieder dich. „Das ist alles?“, fragt er. Herr Nachtweih schüttelt den Kopf. „Das ist sehr viel“, sagt er."
+      ],
+      "gibt": [
+       "g_frage_wie"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stiefel5",
+   "zeilen": [
+    "Herr Nachtweih klebt die Seite ein, mit Leim Nummer vierzehn. „Hält für immer“, sagt er. „Ich habe es mir vorher überlegt.“",
+    "Dann sieht er zur Hintertür. Dort stehen seine Stiefel. Sie stehen ein wenig schief, denn sie sind voll.",
+    "Im linken stecken ein Butterbrot, eine Mütze und ein Schattenriss von Herrn Nachtweih, der eine Uhr grüßt. Niemand sagt etwas. Fatma wischt sich schwarze Papierflusen vom Ärmel, und Can hat plötzlich nur noch eine Mütze.",
+    {
+     "wer": "fahrer",
+     "text": "Und das hier soll in den rechten. Lag auch unter der Matte. „Für den Schuh“, steht drauf. Mehr nicht."
+    },
+    "Es ist ein kleiner schwarzer Umschlag. Darin steckt ein Untersetzer mit einem zweiten Igel. Auf der Rückseite steht: „Danke für den Tee. M. E.“",
+    "Herr Nachtweih geht zur Wand und macht einen Haken. Es ist der erste in einunddreißig Jahren. Er muss ihn zweimal nachziehen, weil er nicht mehr so gut sieht."
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "gibt": [
+    "m_stiefel"
+   ],
+   "titel": "Zwei Stiefel vor der Tür",
+   "zu": "an_der_hintertuer",
+   "personen": {
+    "nachtweih": [
+     26.5,
+     12.5
+    ],
+    "merle": [
+     24.5,
+     13.5
+    ],
+    "fatma": [
+     27.5,
+     12.5
+    ],
+    "can": [
+     28.5,
+     13.5
+    ],
+    "fahrer": [
+     27.5,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "morgen5",
+   "zeilen": [
+    "Vor dem Heimweg helft ihr ihm noch bei den Uhren. Zu fünft geht es schnell. Jede bekommt fünf Sekunden zurück.",
+    {
+     "wer": "nachtweih",
+     "text": "Ich höre sie trotzdem weiter. Um Mitternacht, und fünf Sekunden später auch. Dann weiß ich wenigstens, wann ich ihr einen Tee hinstellen müsste."
+    },
+    "Draußen schlägt die Kirche sechs. Und im selben Augenblick, nicht vorher und nicht danach, schlagen vierzig Uhren mit.",
+    "Merle nimmt deine Hand. Can zählt mit. Und du denkst an eine einzige Nacht im Jahr, in der es überall so klingen muss.",
+    {
+     "wer": "nachtweih",
+     "text": "Guten Morgen, Detektei."
+    }
+   ],
+   "wenn": [
+    "m_stiefel"
+   ],
+   "titel": "Sechs Uhr, und zwar genau",
+   "zu": "uhrenmitte",
+   "personen": {
+    "nachtweih": "an_den_weckern",
+    "merle": [
+     16.5,
+     5.5
+    ],
+    "can": [
+     18.5,
+     5.5
+    ],
+    "fatma": [
+     16.5,
+     6.5
+    ],
+    "fahrer": "am_uhrensessel"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Wachbuch, Donnerstag, zweiter Versuch",
+  "saetze": [
+   "Um elf hat {wer} geklopft. Um Mitternacht hörten wir Radio, und dabei saß sie {wo}.",
+   "Hinter dem Bild lag {was}. Mitgenommen hat sie {nahm}.",
+   "Besondere Vorkommnisse: {urteil}."
+  ],
+  "hilfen": [
+   "Sie hat sich mit den Worten vorgestellt: Sie haben mich angerufen.",
+   "Es liegt jetzt in Saal zwei, und es hat zwei Seiten.",
+   "Aus dem Haus ist nichts weggekommen. Darauf legt er Wert."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "leute",
+    "wort": 2
+   },
+   "wo": {
+    "liste": "orte",
+    "wort": 0
+   },
+   "was": {
+    "liste": "dinge",
+    "wort": 1
+   },
+   "nahm": {
+    "liste": "dinge",
+    "wort": 3
+   },
+   "urteil": {
+    "liste": "urteile",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "leute": [
+    {
+     "text": "die Direktorin"
+    },
+    {
+     "text": "Marlies Engel"
+    },
+    {
+     "text": "Marcy Ellison"
+    }
+   ],
+   "orte": [
+    {
+     "text": "in meinem Ohrensessel"
+    },
+    {
+     "text": "in ihrem Studio"
+    },
+    {
+     "text": "auf dem Klappstuhl des Professors"
+    }
+   ],
+   "dinge": [
+    {
+     "text": "ein halbes Blatt"
+    },
+    {
+     "text": "ein Brief mit Antwort"
+    },
+    {
+     "text": "der Kochlöffel"
+    },
+    {
+     "text": "gar nichts"
+    }
+   ],
+   "urteile": [
+    {
+     "text": "keine, wie immer"
+    },
+    {
+     "text": "ein Versehen"
+    },
+    {
+     "text": "ein schöner Abend"
+    }
+   ]
+  },
+  "wenn": [
+   "wahl:frage5=wer|wahl:frage5=warum|wahl:frage5=wie"
+  ]
+ }
+}

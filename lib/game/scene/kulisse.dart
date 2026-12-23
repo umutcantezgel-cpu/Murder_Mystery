@@ -151,7 +151,7 @@ class _Plan {
   late final Kolonie? kolonie = art == 'kleingarten' ? Kolonie(w, h, pal, schnee: schnee) : null;
 
   /// Häuserzeilen und Marktplatz der Kulisse `altstadt`.
-  late final Altstadt? stadt = art == 'altstadt' ? Altstadt(w, h, pal) : null;
+  late final Altstadt? stadt = art == 'altstadt' ? Altstadt(w, h, pal, schnee: schnee) : null;
 
   /// Hang, Sendemast und Stadt um das Fernsehhaus.
   late final Sendehoehe? sender = art == 'tannenhoehe' ? Sendehoehe(w, h, pal, deckkraft) : null;
@@ -223,6 +223,8 @@ class _Plan {
         'motel' => 'sand',
         'wueste' => 'wuestensand',
         'hoehe' => 'tiefe',
+        // Auf dem Markt bleibt der Schnee liegen, die Gassen sind geräumt.
+        'altstadt' when schnee && math.min(t.x, t.y) >= Altstadt.gehweg && (t.x >= w || t.y >= h) => 'schnee',
         'altstadt' => 'kopfstein',
         'tannenhoehe' => sender!.hang(t.x + 0.5, t.y + 0.5) > 0.4 ? 'tiefe' : 'schnee',
         'kleingarten' when schnee => 'schnee',
