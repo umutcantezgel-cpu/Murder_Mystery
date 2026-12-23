@@ -734,11 +734,15 @@ class MordakteGame extends Game with KeyboardEvents {
     final frameDt = dt.clamp(0.0, 0.25);
     dt = math.min(frameDt, 0.05);
     _lastDt = dt;
+    _takteBilder();
+    final vorher = (_cam, _zoom, _camY);
     _time += frameDt;
     _syncScenario();
     if (_scene == null) return;
     if (_blende > 0) _blende = math.max(0, _blende - frameDt);
-    _fuehrung?.szenenSchritt(frameDt);
+    // Beim Einhängen ruft die Engine update(0) mitten im Aufbau der Oberfläche:
+    // Dort darf sich nichts melden, das nächste Bild holt es nach.
+    if (frameDt > 0) _fuehrung?.szenenSchritt(frameDt);
     _ingestWorld();
     _syncCase();
     var rem = frameDt;
@@ -750,7 +754,7 @@ class MordakteGame extends Game with KeyboardEvents {
     _updateTracks(dt);
     _updateCamera(dt);
     _updateNebel(frameDt);
-    _updateTarget();
+    if (frameDt > 0) _updateTarget();
     _updateEffects(dt);
     _updateTueren(dt);
     _updateHinlenken(frameDt);
@@ -759,6 +763,44 @@ class MordakteGame extends Game with KeyboardEvents {
       _donnerIn -= frameDt;
       if (_donnerIn < 0) Klang.instanz.spiele('donner', laut: 0.75, streuung: 0.1);
     }
+    final sicht = Rect.fromCenter(center: _cam, width: size.x / _zoom, height: size.y / _zoom * 1.5).inflate(40);
+    // Die Kamera darf langsam treiben (Bildpunkte und Zoom je Sekunde).
+    _stillstand = (_cam - vorher.$1).distance * _zoom <= 45 * frameDt &&
+        (_zoom - vorher.$2).abs() <= 0.09 * frameDt &&
+        (_camY - vorher.$3).abs() <= 0.05 * frameDt &&
+        _moveAmt < 0.02 &&
+        _blende <= 0 &&
+        _flash <= 0.01 &&
+        _donnerIn < 0 &&
+        _tracks.values.every((t) => t.move < 0.02 || !sicht.contains(Iso.toScreen(t.x, t.y)) || _nebelSicht(t.x, t.y) < 0.02) &&
+        _tueren.values.every((t) => t.tempo == 0) &&
+        _nebel.values.every((n) => n.sicht == (n.offen ? 1.0 : 0.0));
+  }
+
+  /// Gezeichnete Bilder (Tests, Messung).
+  int gezeichnet = 0;
+
+  /// Nichts läuft, schwenkt oder blendet: Es regen sich nur noch Atem,
+  /// Flammen und Wetter.
+  bool _stillstand = false;
+  Object? _getaktet;
+  double _gespart = 0;
+
+  /// Schont auf dem Handy den Akku: höchstens rund 60 Bilder in der Sekunde,
+  /// im Stillstand 30. Die Zeit läuft dabei unverändert weiter.
+  void _takteBilder() {
+    if (kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS) || !isAttached) return;
+    final schleife = renderBox.gameLoop;
+    if (schleife == null || identical(schleife, _getaktet)) return;
+    _getaktet = schleife;
+    _gespart = 0;
+    schleife.callback = (dt) {
+      _gespart += dt;
+      if (_gespart < (_stillstand ? 0.03 : 0.0105)) return;
+      final gesamt = _gespart;
+      _gespart = 0;
+      renderBox.gameLoopCallback(gesamt);
+    };
   }
 
   // Schwingende Türen (M4): Unverschlossene Türen stehen einen Spalt offen,
@@ -1793,6 +1835,7 @@ class MordakteGame extends Game with KeyboardEvents {
 
   @override
   void render(Canvas canvas) {
+    gezeichnet++;
     final scene = _scene;
     final viewSize = Size(size.x, size.y);
     if (scene == null || viewSize.isEmpty) return;
