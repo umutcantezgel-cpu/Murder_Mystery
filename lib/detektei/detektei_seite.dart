@@ -9,7 +9,7 @@ import '../abend/abend_rueckkehr.dart';
 import '../abend/online/rueckkehr.dart';
 import '../app/rechner.dart';
 import '../app/router.dart';
-import '../geschichte/geschichte_seite.dart' show GeschichteEingang;
+import '../geschichte/geschichte.dart';
 import '../karten/katalog_laden.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -39,7 +39,16 @@ class DetekteiSeite extends StatefulWidget {
 }
 
 class _DetekteiSeiteState extends State<DetekteiSeite> {
-  late Future<List<AkteInfo>> _akten = AktenKatalog.laden();
+  late Future<(List<AkteInfo>, Geschichte?)> _programm = _laden();
+
+  /// Alle Akten und die lange Geschichte. Ist sie nicht zu lesen, stehen die Akten allein da.
+  static Future<(List<AkteInfo>, Geschichte?)> _laden() async {
+    final geschichte = Geschichte.laden().then<Geschichte?>((g) => g).catchError((Object e) {
+      debugPrint('DETEKTEI geschichte fehler $e');
+      return null;
+    });
+    return (await AktenKatalog.laden(), await geschichte);
+  }
 
   /// Katalog der Sammelkarten für den Fortschritt der Sammlung.
   KartenKatalog? _katalog;
@@ -68,7 +77,25 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
     if (ja) await Rechner.instanz.beenden();
   }
 
-  List<Filmtitel> _filme(L l, List<AkteInfo> akten, MetaStore meta) => [
+  /// Die lange Geschichte als erster Film: weiter im nächsten Kapitel, alle Kapitel auf ihrer Seite.
+  Filmtitel _geschichte(L l, Geschichte g, MetaStore meta) {
+    final fertig = g.kapitel.where((k) => meta.ermittlungFertig(k.id) != null).length;
+    final weiter = g.naechstes(meta);
+    return Filmtitel(
+      id: 'haelfte',
+      titel: g.titel,
+      zeile: fertig == 0 || weiter == null ? l.geschichte_plakat : l.geschichte_plakat_weiter(weiter.titel),
+      marke: l.geschichte_umfang(g.kapitel.length, (g.minuten / 60).round()),
+      spielen: () => context.go(weiter == null ? Routes.geschichte : Routes.ermittlungVon(weiter.id)),
+      spielenText: fertig == 0 ? l.geschichte_beginnen : l.geschichte_weiter,
+      ansehen: () => context.go(Routes.geschichte),
+      ansehenText: l.geschichte_alle_kapitel,
+      vermerk: fertig == 0 ? null : l.geschichte_fortschritt(fertig, g.kapitel.length),
+    );
+  }
+
+  List<Filmtitel> _filme(L l, List<AkteInfo> akten, Geschichte? g, MetaStore meta) => [
+    if (g != null && g.kapitel.isNotEmpty) _geschichte(l, g, meta),
     for (final (i, a) in akten.indexed)
       Filmtitel(
         id: a.id,
@@ -86,13 +113,13 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
   ];
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<AkteInfo>>(
-    future: _akten,
+  Widget build(BuildContext context) => FutureBuilder<(List<AkteInfo>, Geschichte?)>(
+    future: _programm,
     builder: (context, snap) {
       final l = L.of(context);
       final meta = context.watch<MetaStore>();
-      final akten = snap.data ?? const <AkteInfo>[];
-      final filme = _filme(l, akten, meta);
+      final (akten, geschichte) = snap.data ?? (const <AkteInfo>[], null);
+      final filme = _filme(l, akten, geschichte, meta);
       final stelle = filme.indexWhere((f) => f.id == DetekteiSeite.zuletzt);
       final wahl = stelle < 0 ? 0 : stelle;
       final film = filme.isEmpty ? null : filme[wahl];
@@ -108,7 +135,7 @@ class _DetekteiSeiteState extends State<DetekteiSeite> {
         karten: katalog == null ? null : (katalog.alle.where((k) => meta.besitztKarte(k.id)).length, katalog.alle.length),
         neueste: katalog == null || meta.neuesteKarte == null ? null : katalog[meta.neuesteKarte!]?.titel,
         beenden: Rechner.aktiv ? _beenden : null,
-        fehler: snap.hasError ? () => setState(() => _akten = AktenKatalog.laden()) : null,
+        fehler: snap.hasError ? () => setState(() => _programm = _laden()) : null,
       );
       final g = MediaQuery.sizeOf(context);
       final breit = g.width >= 900 && g.height >= 560 && g.width > g.height;
@@ -184,7 +211,6 @@ class _Leinwand extends StatelessWidget {
             alignment: WrapAlignment.end,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              MKnopf(text: l.geschichte_eingang, art: MKnopfArt.zweit, icon: Icons.menu_book_rounded, onPressed: () => context.go(Routes.geschichte)),
               if (s.druck != null) MKnopf(text: l.detektei_druck_pdfs, art: MKnopfArt.leise, onPressed: s.druck),
               MKnopf(text: l.tagesfall_titel, art: MKnopfArt.leise, onPressed: () => context.go(Routes.tagesfall)),
               MKnopf(text: l.detektei_sammlung, art: MKnopfArt.leise, onPressed: () => context.go(Routes.sammlung)),
@@ -245,11 +271,6 @@ class _Leinwand extends StatelessWidget {
                               const SizedBox(height: MMass.s20),
                               const _Rueckkehr(),
                               ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film)),
-                              // Auf niedrigen Bildschirmen führt der Knopf in der Leiste oben dorthin.
-                              if (g.height >= 980) ...[
-                                const SizedBox(height: MMass.s24),
-                                ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: const GeschichteEingang()),
-                              ],
                             ],
                           ],
                         ),
@@ -296,7 +317,14 @@ class _Handzettel extends StatelessWidget {
           const Expanded(
             child: Align(alignment: Alignment.centerLeft, child: MordakteWortmarke(groesse: 27)),
           ),
-          if (s.druck != null) IconButton(tooltip: l.detektei_druck_pdfs, color: f.papier, icon: const Icon(Icons.print_rounded), constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche), onPressed: s.druck),
+          if (s.druck != null)
+            IconButton(
+              tooltip: l.detektei_druck_pdfs,
+              color: f.papier,
+              icon: const Icon(Icons.print_rounded),
+              constraints: const BoxConstraints(minWidth: MMass.tippflaeche, minHeight: MMass.tippflaeche),
+              onPressed: s.druck,
+            ),
           MTonSchalter(an: l.ton_an, aus: l.ton_aus),
         ],
       ),
@@ -391,8 +419,6 @@ class _Handzettel extends StatelessWidget {
                         const SizedBox(height: MMass.s16),
                         const _Rueckkehr(),
                         ErsterFall(gewaehlt: film.id, sonst: _Knoepfe(film, breit: true)),
-                        const SizedBox(height: MMass.s24),
-                        const GeschichteEingang(),
                       ],
                     ],
                   ),
@@ -451,7 +477,7 @@ class _Auftritt extends StatelessWidget {
     layoutBuilder: (jetzt, frueher) => Stack(
       alignment: Alignment.bottomLeft,
       children: [
-        for (final k in frueher)
+        for (final k in mVorher(jetzt, frueher))
           Positioned.fill(
             child: OverflowBox(
               alignment: Alignment.bottomLeft,
@@ -535,8 +561,8 @@ class _Knoepfe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final spielen = MKnopf(text: l.start_spielen, icon: Icons.play_arrow_rounded, gross: true, breit: breit, onPressed: film.spielen);
-    final ansehen = MKnopf(text: l.start_ansehen, art: MKnopfArt.zweit, breit: breit, ganzeWorte: true, onPressed: film.ansehen);
+    final spielen = MKnopf(text: film.spielenText ?? l.start_spielen, icon: Icons.play_arrow_rounded, gross: true, breit: breit, ganzeWorte: true, onPressed: film.spielen);
+    final ansehen = MKnopf(text: film.ansehenText ?? l.start_ansehen, art: MKnopfArt.zweit, breit: breit, ganzeWorte: true, onPressed: film.ansehen);
     final beitreten = MKnopf(
       text: l.detektei_beitreten,
       art: breit ? MKnopfArt.zweit : MKnopfArt.leise,

@@ -38,6 +38,415 @@
   "siegel_05",
   "siegel_06"
  ],
+ "uebersicht": {
+  "geschichte_01": {
+   "titel": {
+    "de": "Der verschlossene Schrank",
+    "en": "The Locked Cabinet"
+   },
+   "untertitel": {
+    "de": "Dein erster Tag in der Detektei beginnt mit einem Baum.",
+    "en": "Your first day at the agency begins with a tree."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_01": {
+   "titel": {
+    "de": "Die blinde Kuh",
+    "en": "Blind Man’s Buff"
+   },
+   "untertitel": {
+    "de": "Ein Fest im Keller, und niemand sagt dir, warum du eingeladen bist.",
+    "en": "A party in the cellar, and nobody will tell you why you were invited."
+   },
+   "minuten": 40
+  },
+  "schlosskeller_02": {
+   "titel": {
+    "de": "Zwei Minuten",
+    "en": "Two Minutes"
+   },
+   "untertitel": {
+    "de": "Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.",
+    "en": "Nineteen guests, one blow, and nobody saw a thing."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_03": {
+   "titel": {
+    "de": "Leuchtfarbe und Möbelwachs",
+    "en": "Glow Paint and Furniture Wax"
+   },
+   "untertitel": {
+    "de": "Zwei Geheimnisse, vier Freunde und ein Gespenst in Turnschuhen.",
+    "en": "Two secrets, four friends and a ghost in trainers."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_04": {
+   "titel": {
+    "de": "Miete: null Euro",
+    "en": "Rent: Zero Euros"
+   },
+   "untertitel": {
+    "de": "Eine Vier zu viel, eine Null auf dem Zettel und ein Umschlag in der Asche.",
+    "en": "One four too many, one zero on a receipt and an envelope in the ashes."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_05": {
+   "titel": {
+    "de": "Der Falsche",
+    "en": "The Wrong One"
+   },
+   "untertitel": {
+    "de": "Alle sind sich einig. Das ist selten ein gutes Zeichen.",
+    "en": "Everyone agrees. That is rarely a good sign."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_06": {
+   "titel": {
+    "de": "Das zwölfte Brot",
+    "en": "The Twelfth Loaf"
+   },
+   "untertitel": {
+    "de": "Wer etwas wegnimmt und etwas hinlegt, hat ein Gewissen. Und Brot.",
+    "en": "Anyone who takes something away and puts something in its place has a conscience. And some bread."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_07": {
+   "titel": {
+    "de": "Zehn Schritte",
+    "en": "Ten Steps"
+   },
+   "untertitel": {
+    "de": "Jemand wollte etwas zurückgeben und kam zwei Minuten zu spät.",
+    "en": "Somebody wanted to give something back and was two minutes too late."
+   },
+   "minuten": 50
+  },
+  "schlosskeller_08": {
+   "titel": {
+    "de": "Etwas fehlt",
+    "en": "Something Is Missing"
+   },
+   "untertitel": {
+    "de": "Wer hat geschnitten, und wohin gehört der Rest?",
+    "en": "Who did the cutting, and where does the rest belong?"
+   },
+   "minuten": 50
+  },
+  "schlosskeller_09": {
+   "titel": {
+    "de": "Die andere Hälfte",
+    "en": "The Other Half"
+   },
+   "untertitel": {
+    "de": "Eine Nachricht kommt an, sieben Stunden zu spät und doch noch rechtzeitig.",
+    "en": "A message arrives, seven hours too late and yet just in time."
+   },
+   "minuten": 50
+  },
+  "geschichte_02": {
+   "titel": {
+    "de": "Die Stimme im Vorzimmer",
+    "en": "The Voice in the Waiting Room"
+   },
+   "untertitel": {
+    "de": "Eine Kundin, die nie lügt, und eine Schreibmaschine, die es besser weiß.",
+    "en": "A client who never lies, and a typewriter that knows better."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_01": {
+   "titel": {
+    "de": "Ein Taler geht herum",
+    "en": "A Thaler Goes Round"
+   },
+   "untertitel": {
+    "de": "Dein Geburtstag, deine Freunde und ein Mann, der Namen nicht verschenkt.",
+    "en": "Your birthday, your friends and a man who doesn’t give names away."
+   },
+   "minuten": 40
+  },
+  "gewoelbe_02": {
+   "titel": {
+    "de": "Gleich spukt’s",
+    "en": "Any Minute Now, Ghosts"
+   },
+   "untertitel": {
+    "de": "Zwei vor zwölf geht das Licht aus. Um zwölf schreit jemand. Dazwischen liegt alles.",
+    "en": "At two minutes to twelve the lights go out. At twelve somebody screams. Everything lies in between."
+   },
+   "minuten": 45
+  },
+  "gewoelbe_03": {
+   "titel": {
+    "de": "Geisterstunde",
+    "en": "The Witching Hour"
+   },
+   "untertitel": {
+    "de": "Alle haben ein Alibi für den Schrei. Nur leider hat niemand geschrien.",
+    "en": "Everybody has an alibi for the scream. The trouble is, nobody screamed."
+   },
+   "minuten": 45
+  },
+  "gewoelbe_04": {
+   "titel": {
+    "de": "Welche Miete?",
+    "en": "What rent?"
+   },
+   "untertitel": {
+    "de": "Neunzehn Leute haben bezahlt. Nur nicht für diesen Keller.",
+    "en": "Nineteen people paid. Just not for this cellar."
+   },
+   "minuten": 40
+  },
+  "gewoelbe_05": {
+   "titel": {
+    "de": "Etwas Grünes",
+    "en": "Something green"
+   },
+   "untertitel": {
+    "de": "Alles zeigt auf Jonas. Das ist das Problem: wirklich alles.",
+    "en": "Everything points to Jonas. That is the trouble: absolutely everything."
+   },
+   "minuten": 36
+  },
+  "gewoelbe_06": {
+   "titel": {
+    "de": "Zwei vor zwölf",
+    "en": "Two minutes to twelve"
+   },
+   "untertitel": {
+    "de": "Du weißt, wer es war. Jetzt musst du herausfinden, was es war.",
+    "en": "You know who it was. Now you have to find out what it was."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_07": {
+   "titel": {
+    "de": "Der linke Stiefel",
+    "en": "The Left Boot"
+   },
+   "untertitel": {
+    "de": "Vier Uhr früh. Im Schnee fehlt an jedem zweiten Schritt dasselbe Stück.",
+    "en": "Four in the morning. In the snow the same piece is missing from every other step."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_08": {
+   "titel": {
+    "de": "Der zweite Zettel",
+    "en": "The Second Slip"
+   },
+   "untertitel": {
+    "de": "Du suchst eine Schere. Du findest einen Nagel.",
+    "en": "You are looking for a pair of scissors. You find a nail."
+   },
+   "minuten": 50
+  },
+  "gewoelbe_09": {
+   "titel": {
+    "de": "Die ist in Ordnung",
+    "en": "She’s All Right"
+   },
+   "untertitel": {
+    "de": "Elf Wörter, sieben Uhr, zwanzig Teller.",
+    "en": "Eleven words, seven o’clock, twenty plates."
+   },
+   "minuten": 55
+  },
+  "geschichte_03": {
+   "titel": {
+    "de": "Drei Schlösser",
+    "en": "Three Locks"
+   },
+   "untertitel": {
+    "de": "Vale, Brandt und Lenz haben jeder eines hinterlassen. Keines davon hat ein Schlüsselloch.",
+    "en": "Vale, Brandt and Lenz each left one behind. None of them has a keyhole."
+   },
+   "minuten": 75
+  },
+  "ravensmoor_01": {
+   "titel": {
+    "de": "Ein Platz am langen Tisch",
+    "en": "A Seat at the Long Table"
+   },
+   "untertitel": {
+    "de": "Oktober 1891. Du bist nur zum Essen hier. Dann bittet dich der Hausherr um einen Gefallen.",
+    "en": "October 1891. You are only here for dinner. Then the master of the house asks you a favour."
+   },
+   "minuten": 50
+  },
+  "ravensmoor_02": {
+   "titel": {
+    "de": "Zehn nach elf",
+    "en": "Ten past Eleven"
+   },
+   "untertitel": {
+    "de": "Ein Donnerschlag, zehn Minuten Dunkelheit, und Lord Edmund steht nicht mehr auf.",
+    "en": "A clap of thunder, ten minutes of darkness, and Lord Edmund does not get up again."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_03": {
+   "titel": {
+    "de": "Constance Duval",
+    "en": "Constance Duval"
+   },
+   "untertitel": {
+    "de": "Um ein Uhr nachts bekommt das Haus eine Stimme. Und Lord Edmund bekommt eine zweite Seite.",
+    "en": "At one in the morning the house finds its voice. And Lord Edmund turns out to have a second side."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_04": {
+   "titel": {
+    "de": "Ein Mann namens Henry",
+    "en": "A Man Called Henry"
+   },
+   "untertitel": {
+    "de": "Doktor Marsh hat einen Kasten, der nicht aufgeht, und eine Vergangenheit, die es auch nicht tut.",
+    "en": "Doctor Marsh has a case that won't open, and a past that won't either."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_05": {
+   "titel": {
+    "de": "Halb leer",
+    "en": "Half Empty"
+   },
+   "untertitel": {
+    "de": "Mr Crane behauptet nichts. Er hält nur eine Flasche hoch. Mehr braucht es manchmal nicht.",
+    "en": "Mr Crane claims nothing. He merely holds up a bottle. Sometimes that is all it takes."
+   },
+   "minuten": 55
+  },
+  "ravensmoor_06": {
+   "titel": {
+    "de": "Das Haus im Dunkeln",
+    "en": "The House in the Dark"
+   },
+   "untertitel": {
+    "de": "Zehn Minuten lang sah in diesem Haus niemand etwas. Also muss man alle fragen, was fehlte.",
+    "en": "For ten minutes nobody in this house saw anything. So you have to ask everyone what was missing."
+   },
+   "minuten": 65
+  },
+  "ravensmoor_07": {
+   "titel": {
+    "de": "Blank poliert",
+    "en": "Polished Bright"
+   },
+   "untertitel": {
+    "de": "Ein Nein ist noch kein Geständnis. Und in diesem Haus überlebt kein Beweisstück den Abwasch.",
+    "en": "A no is not yet a confession. And in this house no piece of evidence survives the washing-up."
+   },
+   "minuten": 60
+  },
+  "ravensmoor_08": {
+   "titel": {
+    "de": "Gerade Kanten",
+    "en": "Straight Edges"
+   },
+   "untertitel": {
+    "de": "Fünf Wörter, von Lord Edmunds eigener Hand. Alle echt. Nur der Rand stimmt nicht.",
+    "en": "Five words in Lord Edmund's own hand. All of them genuine. Only the edge is wrong."
+   },
+   "minuten": 60
+  },
+  "ravensmoor_09": {
+   "titel": {
+    "de": "Die andere Hälfte",
+    "en": "The Other Half"
+   },
+   "untertitel": {
+    "de": "Ein Brief ist ganz geblieben. Nun muss er nur noch an einer Schere vorbei.",
+    "en": "One letter has stayed whole. Now it only has to get past a pair of scissors."
+   },
+   "minuten": 60
+  },
+  "geschichte_04": {
+   "titel": {
+    "de": "Es hat mich keiner gefragt",
+    "en": "Nobody Asked Me"
+   },
+   "untertitel": {
+    "de": "Ein Schreibtisch zu wenig, ein Haken zu viel und jemand, der sehr gut zuhört.",
+    "en": "One desk too few, one hook too many, and somebody who is a very good listener."
+   },
+   "minuten": 75
+  },
+  "siegel_01": {
+   "titel": {
+    "de": "Guten Morgen, Scherbe",
+    "en": "Good Morning, Potsherd"
+   },
+   "untertitel": {
+    "de": "April 1927. Du hast Urlaub und siebst Sand. Dann bittet dich ein Professor, einen Eimer umzurühren.",
+    "en": "April 1927. You are on holiday, sifting sand. Then a professor asks you to stir a bucket."
+   },
+   "minuten": 60
+  },
+  "siegel_02": {
+   "titel": {
+    "de": "Zwanzig Minuten Wind",
+    "en": "Twenty Minutes of Wind"
+   },
+   "untertitel": {
+    "de": "Der Sturm ist vorbei. Jetzt zählt man, ob noch alle da sind.",
+    "en": "The storm is over. Now you count to see if everyone is still there."
+   },
+   "minuten": 60
+  },
+  "siegel_03": {
+   "titel": {
+    "de": "Vanille",
+    "en": "Vanilla"
+   },
+   "untertitel": {
+    "de": "Freitag, drei Uhr früh. Jemand isst mitten in der Wüste etwas Kaltes.",
+    "en": "Friday, three in the morning. In the middle of the desert somebody is eating something cold."
+   },
+   "minuten": 55
+  },
+  "siegel_04": {
+   "titel": {
+    "de": "Knöpfe aller Art",
+    "en": "Buttons of Every Kind"
+   },
+   "untertitel": {
+    "de": "Freitag früh. Vierzehn Koffer sind umgefallen, und vor dem Tor warten sechzig Leute auf ihren Lohn.",
+    "en": "Friday morning. Fourteen suitcases have fallen over, and sixty people are waiting at the gate for their wages."
+   },
+   "minuten": 60
+  },
+  "siegel_05": {
+   "titel": {
+    "de": "Der Fluch",
+    "en": "The Curse"
+   },
+   "untertitel": {
+    "de": "Freitagmittag. Ein Mann kannte das Grab, bevor es gefunden wurde. Und eine Wand sagt etwas anderes, als in der Zeitung steht.",
+    "en": "Friday noon. One man knew the tomb before it was found. And a wall says something different from what is in the newspaper."
+   },
+   "minuten": 65
+  },
+  "siegel_06": {
+   "titel": {
+    "de": "Einmal in der Minute",
+    "en": "Once a Minute"
+   },
+   "untertitel": {
+    "de": "Freitagabend. Der Himmel ist wieder gelb. Diesmal sollen alle genau das tun, was sie am Donnerstag getan haben.",
+    "en": "Friday evening. The sky is yellow again. This time everyone is to do exactly what they did on Thursday."
+   },
+   "minuten": 60
+  }
+ },
  "bleibende": {
   "f_ausweis": "geschichte_01",
   "f_schrank": "geschichte_01",

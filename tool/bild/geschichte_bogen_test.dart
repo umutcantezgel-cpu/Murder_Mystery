@@ -199,7 +199,6 @@ void main() {
       }
 
       // Die Seiten: erst ganz neu, dann mitten in der Geschichte.
-      await bild('eingang', (_) => const Scaffold(body: Center(child: Padding(padding: EdgeInsets.all(20), child: SizedBox(width: 560, child: GeschichteEingang())))));
       await bild('uebersicht_neu', (_) => const GeschichteSeite());
       await t.runAsync(() async {
         for (final k in v.kapitel.takeWhile((k) => k != 'ravensmoor_05')) {

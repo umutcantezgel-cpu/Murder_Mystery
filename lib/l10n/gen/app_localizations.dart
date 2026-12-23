@@ -502,25 +502,25 @@ abstract class L {
   /// No description provided for @name_prompt_hint.
   ///
   /// In de, this message translates to:
-  /// **'Name'**
+  /// **'Dein Name'**
   String get name_prompt_hint;
 
   /// No description provided for @name_prompt_title_du.
   ///
   /// In de, this message translates to:
-  /// **'Wie heißt du, Detektiv?'**
+  /// **'Wer ermittelt?'**
   String get name_prompt_title_du;
 
   /// No description provided for @name_prompt_text_du.
   ///
   /// In de, this message translates to:
-  /// **'Dein Name steht ab sofort auf deiner Dienstmarke.'**
+  /// **'Such dir ein Gesicht aus. Hut, Mantel und alles andere änderst du später im Profil.'**
   String get name_prompt_text_du;
 
   /// No description provided for @name_prompt_confirm.
   ///
   /// In de, this message translates to:
-  /// **'Dienstmarke ausstellen'**
+  /// **'Los geht’s'**
   String get name_prompt_confirm;
 
   /// No description provided for @name_edit.
@@ -12991,11 +12991,41 @@ abstract class L {
   /// **'So lässt es sich lesen.'**
   String get handgriff_tipp_scheibe_da;
 
-  /// Startseite am PC: Knopf zu den langen Kapiteln
+  /// No description provided for @name_prompt_marke.
   ///
   /// In de, this message translates to:
-  /// **'Die lange Geschichte'**
-  String get geschichte_eingang;
+  /// **'Deine erste Nacht'**
+  String get name_prompt_marke;
+
+  /// No description provided for @name_prompt_gesicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesicht {nummer}'**
+  String name_prompt_gesicht(int nummer);
+
+  /// No description provided for @geschichte_plakat.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall ist gelöst. Etwas fehlt.'**
+  String get geschichte_plakat;
+
+  /// No description provided for @geschichte_plakat_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit „{titel}“.'**
+  String geschichte_plakat_weiter(String titel);
+
+  /// No description provided for @geschichte_umfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschichte in {kapitel} Kapiteln, etwa {stunden} Stunden'**
+  String geschichte_umfang(int kapitel, int stunden);
+
+  /// No description provided for @geschichte_alle_kapitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Kapitel'**
+  String get geschichte_alle_kapitel;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

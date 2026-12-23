@@ -17,7 +17,7 @@ import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 import 'package:mordakte_netz/mordakte_netz.dart' show Ablage, LokaleVerbindung, SpeicherAblage;
 
-import '../party_widgets/hilfe.dart' show partyDaten, rahmen;
+import '../party_widgets/hilfe.dart' show erzaehlerVorbei, partyDaten, rahmen;
 import 'online_hilfe.dart';
 
 /// Der Gastgeberplatz im Raum; schreibt jeden Befehl mit.
@@ -283,6 +283,7 @@ void main() {
     addTearDown(t.view.resetDevicePixelRatio);
     final (raum: _, verb: _, :s, rollen: _) = _abend();
     await t.pumpWidget(rahmen(ListenableBuilder(listenable: s, builder: (_, _) => RundeBildschirm(sitzung: s))));
+    await erzaehlerVorbei(t);
     expect(find.text(s.ui('ui.befragung.titel')), findsOneWidget);
     expect(find.text(s.ui('ui.befragung.spickzettel')), findsNothing, reason: 'Online hat jede Person ihr eigenes Gerät');
     final mensch = s.befragungen.firstWhere((k) => k.mensch && k.pflicht, orElse: () => s.befragungen.firstWhere((k) => k.mensch));

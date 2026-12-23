@@ -255,17 +255,17 @@ class LDe extends L {
   String get name_prompt_text => 'Er steht ab sofort auf Ihrer Dienstmarke.';
 
   @override
-  String get name_prompt_hint => 'Name';
+  String get name_prompt_hint => 'Dein Name';
 
   @override
-  String get name_prompt_title_du => 'Wie heißt du, Detektiv?';
+  String get name_prompt_title_du => 'Wer ermittelt?';
 
   @override
   String get name_prompt_text_du =>
-      'Dein Name steht ab sofort auf deiner Dienstmarke.';
+      'Such dir ein Gesicht aus. Hut, Mantel und alles andere änderst du später im Profil.';
 
   @override
-  String get name_prompt_confirm => 'Dienstmarke ausstellen';
+  String get name_prompt_confirm => 'Los geht’s';
 
   @override
   String get name_edit => 'Name ändern';
@@ -7704,5 +7704,26 @@ class LDe extends L {
   String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
 
   @override
-  String get geschichte_eingang => 'Die lange Geschichte';
+  String get name_prompt_marke => 'Deine erste Nacht';
+
+  @override
+  String name_prompt_gesicht(int nummer) {
+    return 'Gesicht $nummer';
+  }
+
+  @override
+  String get geschichte_plakat => 'Der Fall ist gelöst. Etwas fehlt.';
+
+  @override
+  String geschichte_plakat_weiter(String titel) {
+    return 'Weiter mit „$titel“.';
+  }
+
+  @override
+  String geschichte_umfang(int kapitel, int stunden) {
+    return 'Geschichte in $kapitel Kapiteln, etwa $stunden Stunden';
+  }
+
+  @override
+  String get geschichte_alle_kapitel => 'Alle Kapitel';
 }

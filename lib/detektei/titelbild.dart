@@ -144,11 +144,15 @@ class _Vorschau extends StatelessWidget {
                 width: math.min(g.width * 0.72, g.height * 1.26),
                 height: g.height * 0.86,
                 child: AnimatedSwitcher(
+                  layoutBuilder: mBlendstapel,
                   duration: MBewegung.ruhig(context) ? Duration.zero : const Duration(milliseconds: 800),
                   child: KeyedSubtree(
                     key: ValueKey(a.id),
                     // Die Leute rücken langsam näher.
-                    child: _Naeher(uhr: uhr, child: Plakatfiguren(akte: a.id)),
+                    child: _Naeher(
+                      uhr: uhr,
+                      child: Plakatfiguren(akte: a.id),
+                    ),
                   ),
                 ),
               ),
@@ -159,7 +163,12 @@ class _Vorschau extends StatelessWidget {
               height: g.height * 0.52,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.86), f.grund], stops: const [0, 0.55, 0.78]),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [f.grund.withValues(alpha: 0), f.grund.withValues(alpha: 0.86), f.grund],
+                    stops: const [0, 0.55, 0.78],
+                  ),
                 ),
               ),
             ),
@@ -168,6 +177,7 @@ class _Vorschau extends StatelessWidget {
                 left: rand,
                 top: g.height * 0.07,
                 child: AnimatedSwitcher(
+                  layoutBuilder: mBlendstapel,
                   duration: MBewegung.normal(context),
                   child: MAktentitel(key: ValueKey(a.id), akte: a.id, titel: a.titel, groesse: g.height * 0.052, fugen: false, farbe: f.akzentHell),
                 ),
@@ -185,7 +195,9 @@ class _Vorschau extends StatelessWidget {
                     SizedBox(height: g.height * 0.014),
                     Row(
                       children: [
-                        Expanded(child: Text(l.appSubtitle, style: MRohSchrift.erzaehler.copyWith(fontSize: g.height * 0.034))),
+                        Expanded(
+                          child: Text(l.appSubtitle, style: MRohSchrift.erzaehler.copyWith(fontSize: g.height * 0.034)),
+                        ),
                         AnimatedBuilder(
                           animation: uhr,
                           builder: (context, kind) => Opacity(opacity: 0.72 + 0.28 * math.cos(uhr.value * math.pi * 4), child: kind),
@@ -193,7 +205,10 @@ class _Vorschau extends StatelessWidget {
                             children: [
                               MSignalstrich(breite: g.height * 0.05, hoehe: g.height * 0.011),
                               SizedBox(width: g.height * 0.018),
-                              Text(l.titel_taste, style: MRohSchrift.knopf.copyWith(fontSize: g.height * 0.034, color: f.papier)),
+                              Text(
+                                l.titel_taste,
+                                style: MRohSchrift.knopf.copyWith(fontSize: g.height * 0.034, color: f.papier),
+                              ),
                             ],
                           ),
                         ),
@@ -219,8 +234,8 @@ class _Naeher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: uhr,
-        child: child,
-        builder: (context, kind) => Transform.scale(scale: 1 + 0.035 * uhr.value, alignment: Alignment.bottomCenter, child: kind),
-      );
+    animation: uhr,
+    child: child,
+    builder: (context, kind) => Transform.scale(scale: 1 + 0.035 * uhr.value, alignment: Alignment.bottomCenter, child: kind),
+  );
 }

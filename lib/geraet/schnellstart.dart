@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 
 /// Zeichen eines Eintrags im Menü am App-Symbol. Die Bilder dazu liegen auf Android in `res/drawable/sprung_*.xml`,
 /// auf dem iPhone kommen sie vom System (`AppDelegate.swift`).
-enum SprungBild { weiter, abend, tag, mitspielen }
+enum SprungBild { weiter, abend, geschichte, tag, mitspielen }
 
 /// Ein Eintrag im Menü, das ein langer Druck auf das App-Symbol öffnet. [ziel] ist eine Route des Spiels.
 @immutable
@@ -44,9 +44,12 @@ class Schnellstart {
   @visibleForTesting
   void vergessen() => _zuletzt = null;
 
+  /// Nur Android und iPhone haben dieses Menü.
+  static bool get gibtEs => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
+
   /// Höchstens vier, die wichtigsten zuerst: Mehr zeigen beide Systeme nicht sicher an.
   void setzen(List<Sprung> spruenge) {
-    if (kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS)) return;
+    if (!gibtEs) return;
     final liste = spruenge.take(4).toList();
     if (listEquals(liste, _zuletzt)) return;
     _zuletzt = liste;

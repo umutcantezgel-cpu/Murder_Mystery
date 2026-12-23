@@ -210,12 +210,12 @@ void main() {
     for (final x in texte) {
       expect(find.textContaining(x.substring(0, 30)), findsNothing);
     }
-    expect(find.text(l.party_intro_bild('1', '6').toUpperCase()), findsOneWidget);
+    expect(find.text(l.party_intro_bild('1', '6')), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('dia-naechstes')));
     await tester.tap(find.byKey(const ValueKey('dia-naechstes')));
     await tester.pump(const Duration(milliseconds: 700));
     expect(s.dia, 1);
-    expect(find.text(l.party_intro_bild('2', '6').toUpperCase()), findsOneWidget);
+    expect(find.text(l.party_intro_bild('2', '6')), findsOneWidget);
 
     // Das Handy: dasselbe Bild mit dem Text dazu; der Erzähler schaltet selbst weiter.
     await zeigeImThema(tester, (c) => gastSeiteLive(mia));
@@ -232,7 +232,7 @@ void main() {
 
     // Zurück am Gerät: Es zeigt das Bild, das der Erzähler gewählt hat.
     await geraet();
-    expect(find.text(l.party_intro_bild('3', '6').toUpperCase()), findsOneWidget);
+    expect(find.text(l.party_intro_bild('3', '6')), findsOneWidget);
     s.begleitung = null;
     await tester.pumpWidget(const SizedBox.shrink());
   });

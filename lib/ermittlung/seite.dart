@@ -597,7 +597,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
           for (final k in n.szenen)
             if (szeneZu(_stand, k) case final s? when s.merkmal != null && _stand.verpasst(s.merkmal!)) s.merkmal!: s,
         for (final k in _stand.verpasste)
-          if (szeneZu(_stand, k) case final s?) k: s,
+          k: ?szeneZu(_stand, k),
       };
 
   void _rundenFenster() => _oeffne(() {

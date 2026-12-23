@@ -11,12 +11,17 @@ import '../sitzung.dart';
 Future<void> selbstSuchen(BuildContext context, PartySitzung s) async {
   final szenen = s.handszenen, stelle = s.zug?.aktion;
   if (szenen.isEmpty) return;
-  final guete = await Navigator.of(context).push<int>(PageRouteBuilder(
-    transitionDuration: MBewegung.langsam(context),
-    reverseTransitionDuration: MBewegung.normal(context),
-    pageBuilder: (_, _, _) => SelbstSuchen(szenen: szenen, sitzung: s),
-    transitionsBuilder: (_, a, _, kind) => FadeTransition(opacity: CurvedAnimation(parent: a, curve: Curves.easeInOut), child: kind),
-  ));
+  final guete = await Navigator.of(context).push<int>(
+    PageRouteBuilder(
+      transitionDuration: MBewegung.langsam(context),
+      reverseTransitionDuration: MBewegung.normal(context),
+      pageBuilder: (_, _, _) => SelbstSuchen(szenen: szenen, sitzung: s),
+      transitionsBuilder: (_, a, _, kind) => FadeTransition(
+        opacity: CurvedAnimation(parent: a, curve: Curves.easeInOut),
+        child: kind,
+      ),
+    ),
+  );
   // Nur, wenn noch derselbe Wurf ansteht.
   if (guete == null || s.zug?.aktion != stelle || s.zug?.phase != RundenZugPhase.wurf) return;
   s.vonHand(guete >= (s.gruendlich ? 2 : 3) ? Stufe.erfolg : Stufe.teilerfolg);
@@ -49,16 +54,11 @@ class _SelbstSuchenState extends State<SelbstSuchen> {
   Widget build(BuildContext context) => ColoredBox(
     color: const Color(0xFF07060A),
     child: AnimatedSwitcher(
+      layoutBuilder: mBlendstapel,
       duration: MBewegung.langsam(context),
       switchInCurve: const Interval(0.5, 1),
       switchOutCurve: const Interval(0.5, 1),
-      child: HandgriffSzene(
-        key: ValueKey(_i),
-        szene: widget.szenen[_i],
-        daten: widget.sitzung.daten,
-        onFertig: _fertig,
-        onZurueck: () => Navigator.of(context).pop(),
-      ),
+      child: HandgriffSzene(key: ValueKey(_i), szene: widget.szenen[_i], daten: widget.sitzung.daten, onFertig: _fertig, onZurueck: () => Navigator.of(context).pop()),
     ),
   );
 }

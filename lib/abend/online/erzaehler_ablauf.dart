@@ -76,86 +76,89 @@ class _ErzaehlerPultOnlineState extends State<ErzaehlerPultOnline> {
         ..bewegungReduziert = MediaQuery.disableAnimationsOf(context);
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: s,
-    builder: (context, _) {
-      final l = L.of(context);
-      final anklage = s.phase == PartyPhase.anklage;
-      final privat = jMap(s.dienst.ansicht['privat']);
-      final paket = privat['erzaehlerPaket'] is Map ? jMap(privat['erzaehlerPaket']) : null;
-      final befragungen = jMaps(s.dienst.ansicht['befragungen']);
-      // „Dein Moment“: Sind die Befragungen durch, fehlen nur noch Züge; dann steht der Moment-Kasten allein.
-      final nurMoment = s.einfluss && befragungen.every((b) => b['erledigt'] == true);
-      // Langer Abend (M7b): Der Erzähler sieht den Streifzug des Detektivs, nur lesend.
-      final weg = s.dienst.ansicht['streifzug'];
-      final streifzug = weg is Map
-          ? StreifzugZuschauer(daten: s.daten, weg: jMap(weg), uhrzeit: s.rundenUhrzeit, person: s.personAmTisch, detektivGeschlecht: s.einstellungen.detektiv)
-          : null;
-      return MKulisse(
-        bild: anklage ? 4 : 1 + s.runde % 4,
-        offen: 0.5,
-        child: PartyRahmen(
-          marke: anklage ? s.ui('ui.anklage.marke') : s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
-          titel: anklage ? s.ui('ui.anklage.titel') : s.rundenName,
-          untertitel: l.erzaehler_pult_marke,
-          aktionen: [PartyKnopf(key: const ValueKey('pult-weiter'), text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
-              const SizedBox(height: MMass.s16),
-              // Die Erzählerakte (A-063) liegt am Pult des Erzähler-Sitzes bereit.
-              if (s.erzaehlerakteSichtbar) ...[
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: ErzaehlerakteKnopf(sitzung: s),
-                ),
+  Widget build(BuildContext context) => Material(
+    type: MaterialType.transparency,
+    child: ListenableBuilder(
+      listenable: s,
+      builder: (context, _) {
+        final l = L.of(context);
+        final anklage = s.phase == PartyPhase.anklage;
+        final privat = jMap(s.dienst.ansicht['privat']);
+        final paket = privat['erzaehlerPaket'] is Map ? jMap(privat['erzaehlerPaket']) : null;
+        final befragungen = jMaps(s.dienst.ansicht['befragungen']);
+        // „Dein Moment“: Sind die Befragungen durch, fehlen nur noch Züge; dann steht der Moment-Kasten allein.
+        final nurMoment = s.einfluss && befragungen.every((b) => b['erledigt'] == true);
+        // Langer Abend (M7b): Der Erzähler sieht den Streifzug des Detektivs, nur lesend.
+        final weg = s.dienst.ansicht['streifzug'];
+        final streifzug = weg is Map
+            ? StreifzugZuschauer(daten: s.daten, weg: jMap(weg), uhrzeit: s.rundenUhrzeit, person: s.personAmTisch, detektivGeschlecht: s.einstellungen.detektiv)
+            : null;
+        return MKulisse(
+          bild: anklage ? 4 : 1 + s.runde % 4,
+          offen: 0.5,
+          child: PartyRahmen(
+            marke: anklage ? s.ui('ui.anklage.marke') : s.ui('ui.allgemein.runde', {'nr': '${s.runde}'}),
+            titel: anklage ? s.ui('ui.anklage.titel') : s.rundenName,
+            untertitel: l.erzaehler_pult_marke,
+            aktionen: [PartyKnopf(key: const ValueKey('pult-weiter'), text: s.ui('ui.allgemein.weiter'), onPressed: s.kannWeiter ? s.weiter : null)],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ErzaehlerFeld(sitzung: s, kennungen: s.erzaehler),
                 const SizedBox(height: MMass.s16),
-              ],
-              ...switch (s.phase) {
-                PartyPhase.gespraeche => [
-                  // Die gemeinsame Rundenuhr (M4): Wer leitet, stellt sie hier.
-                  SitzungsUhr(sitzung: s),
-                  const SizedBox(height: MMass.s24),
-                  if (s.abschnittFertig) _status(l.erzaehler_detektiv_fertig) else if (!nurMoment) _status(l.erzaehler_befragt),
-                  // „Dein Moment“ (Finale §3): wer noch zieht, und der letzte Aufruf.
-                  if (s.einfluss) ...[MomentAufruf(sitzung: s), const SizedBox(height: MMass.s16)],
-                  ?streifzug,
-                  if (befragungen.isNotEmpty) BefragungsStand(befragungen: befragungen, person: s.personAmTisch, erledigtText: l.party_befragung_erledigt),
+                // Die Erzählerakte (A-063) liegt am Pult des Erzähler-Sitzes bereit.
+                if (s.erzaehlerakteSichtbar) ...[
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: ErzaehlerakteKnopf(sitzung: s),
+                  ),
+                  const SizedBox(height: MMass.s16),
                 ],
-                // Zwischen den Entscheidungen der Streifzug, während eines Zugs die Karte im Keller.
-                PartyPhase.entscheidungen when streifzug != null && s.zug == null => [streifzug, _status(_ermittlung(l))],
-                PartyPhase.entscheidungen => [
-                  OnlineRegisterKopf(l.erzaehler_zuschauer_titel.toUpperCase()),
-                  ClipRect(
-                    child: SizedBox(
-                      height: MRahmen.doppelseite(context) ? 420 : 300,
-                      child: IgnorePointer(
-                        child: GameView(key: const ValueKey('zuschauerkarte'), session: _zuschauer(), steuerung: false, kameraPassend: true, umgebung: onlineUmgebung(context)),
+                ...switch (s.phase) {
+                  PartyPhase.gespraeche => [
+                    // Die gemeinsame Rundenuhr (M4): Wer leitet, stellt sie hier.
+                    SitzungsUhr(sitzung: s),
+                    const SizedBox(height: MMass.s24),
+                    if (s.abschnittFertig) _status(l.erzaehler_detektiv_fertig) else if (!nurMoment) _status(l.erzaehler_befragt),
+                    // „Dein Moment“ (Finale §3): wer noch zieht, und der letzte Aufruf.
+                    if (s.einfluss) ...[MomentAufruf(sitzung: s), const SizedBox(height: MMass.s16)],
+                    ?streifzug,
+                    if (befragungen.isNotEmpty) BefragungsStand(befragungen: befragungen, person: s.personAmTisch, erledigtText: l.party_befragung_erledigt),
+                  ],
+                  // Zwischen den Entscheidungen der Streifzug, während eines Zugs die Karte im Keller.
+                  PartyPhase.entscheidungen when streifzug != null && s.zug == null => [streifzug, _status(_ermittlung(l))],
+                  PartyPhase.entscheidungen => [
+                    OnlineRegisterKopf(l.erzaehler_zuschauer_titel.toUpperCase()),
+                    ClipRect(
+                      child: SizedBox(
+                        height: MRahmen.doppelseite(context) ? 420 : 300,
+                        child: IgnorePointer(
+                          child: GameView(key: const ValueKey('zuschauerkarte'), session: _zuschauer(), steuerung: false, kameraPassend: true, umgebung: onlineUmgebung(context)),
+                        ),
                       ),
                     ),
+                    const SizedBox(height: MMass.s12),
+                    _status(_ermittlung(l)),
+                  ],
+                  PartyPhase.anklage => [_status(s.angeklagt == null ? l.erzaehler_anklage_wartet : l.erzaehler_angeklagt(s.figurName(s.angeklagt!)))],
+                  _ => const <Widget>[],
+                },
+                // „Dein Moment“ (Finale §3.12): Die Zug-Tafel der Runde sieht nur der Erzähler.
+                if (s.einflussTafel case final t?) ...[ZugTafelAnsicht(tafel: t, darstellung: EinflussDarstellung.sitzung(s)), const SizedBox(height: MMass.s16)],
+                if (paket != null && !anklage)
+                  ErzaehlerPaketAnsicht(
+                    key: ValueKey('pult-paket-${s.runde}'),
+                    paket: paket,
+                    person: s.personAmTisch,
+                    aussehen: (id) => onlineAussehen(s.daten, id, detektiv: s.einstellungen.detektiv),
+                    offen: s.phase == PartyPhase.gespraeche,
                   ),
-                  const SizedBox(height: MMass.s12),
-                  _status(_ermittlung(l)),
-                ],
-                PartyPhase.anklage => [_status(s.angeklagt == null ? l.erzaehler_anklage_wartet : l.erzaehler_angeklagt(s.figurName(s.angeklagt!)))],
-                _ => const <Widget>[],
-              },
-              // „Dein Moment“ (Finale §3.12): Die Zug-Tafel der Runde sieht nur der Erzähler.
-              if (s.einflussTafel case final t?) ...[ZugTafelAnsicht(tafel: t, darstellung: EinflussDarstellung.sitzung(s)), const SizedBox(height: MMass.s16)],
-              if (paket != null && !anklage)
-                ErzaehlerPaketAnsicht(
-                  key: ValueKey('pult-paket-${s.runde}'),
-                  paket: paket,
-                  person: s.personAmTisch,
-                  aussehen: (id) => onlineAussehen(s.daten, id, detektiv: s.einstellungen.detektiv),
-                  offen: s.phase == PartyPhase.gespraeche,
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-      );
-    },
+        );
+      },
+    ),
   );
 
   /// Was der Detektiv gerade tut, in einem Satz: Frage, Weg, Würfel, Fund.

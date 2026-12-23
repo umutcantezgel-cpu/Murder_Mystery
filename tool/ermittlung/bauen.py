@@ -583,7 +583,7 @@ def main():
                 return folge.index(name), i
         raise Fehler(f'{i}: Die Akte fehlt in reihenfolge.json')
     kapitel = sorted(da, key=rang)
-    bleibende, tafeln, schlecht = {}, {}, 0
+    bleibende, tafeln, uebersicht, schlecht = {}, {}, {}, 0
     summe = 0
     for id_ in kapitel:
         d = Drehbuch(da[id_])
@@ -614,6 +614,8 @@ def main():
             tafel[t] = e
         w, m = minuten(k, d.en)
         summe += m
+        # Titel und Dauer stehen im Verzeichnis, damit die Startseite nicht jedes Kapitel lesen muss.
+        uebersicht[id_] = {x: {'de': k[x], 'en': d.en.get(k[x], k[x])} for x in ('titel', 'untertitel')} | {'minuten': k['minuten']}
         if nur in (None, id_):
             print(f'{id_}: {w} Wörter, etwa {m} Minuten' + (f', {len(f)} Fehler' if f else ''))
             for x in f:
@@ -624,7 +626,7 @@ def main():
         ziel.write_text(json.dumps(k, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     for a, t in tafeln.items():
         (TAFELN / f'ermittlung_{a}.json').write_text(json.dumps({'format': 'sprachtafel/1', 'sprache': 'en', 'akte': f'ermittlung_{a}', 'texte': dict(sorted(t.items()))}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'bleibende': bleibende, 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ZIEL / 'index.json').write_text(json.dumps({'kapitel': kapitel, 'uebersicht': uebersicht, 'bleibende': bleibende, 'orte': sorted(o.name for o in (ZIEL / 'orte').glob('*') if o.is_dir())}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(kapitel)} Kapitel, etwa {summe / 60:.1f} Stunden')
     sys.exit(1 if schlecht else 0)
 
