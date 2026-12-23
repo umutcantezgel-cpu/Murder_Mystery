@@ -71,7 +71,19 @@ const Map<String, int> geraeuschNamen = {
   'taste_spieluhr_75': 1,
   'taste_spieluhr_81': 1,
   'taste_spieluhr_87': 1,
+  // Gespannter Faden, dieselben Tonhöhen
+  'taste_faden_57': 1,
+  'taste_faden_63': 1,
+  'taste_faden_69': 1,
+  'taste_faden_75': 1,
+  'taste_faden_81': 1,
+  'taste_faden_87': 1,
   'taste_stumm': 1,
+  // Die Wand mit den roten Fäden
+  'nadelstich': 3,
+  'zettel': 3,
+  'faden_ab': 2,
+  'faden_reisst': 2,
   // Regungen im Verhör
   'regung_stuhl': 2,
   'regung_stoff': 2,
@@ -98,7 +110,7 @@ const Map<String, int> geraeuschNamen = {
   'pech': 1,
 };
 
-/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`).
+/// Aufgenommene Tonhöhen der Tasten (`taste_klavier_<n>`, `taste_spieluhr_<n>`, `taste_faden_<n>`).
 const List<int> tastenMitte = [57, 63, 69, 75, 81, 87];
 
 /// Dateinamen (ohne Endung) aller Fassungen von [name].

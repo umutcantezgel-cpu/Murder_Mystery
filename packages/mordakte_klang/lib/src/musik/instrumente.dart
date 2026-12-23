@@ -99,6 +99,19 @@ Float64List _saite(double f0, double laenge, KlangZufall z, {required double zup
   return p;
 }
 
+/// Roter Faden zwischen zwei Nadeln, gezupft: weich und kurz wie eine Harfe mit
+/// Wollhandschuhen, und an der Nadel schnarrt es einen Augenblick mit.
+Probe zwirn(double f0, double dauer, double v, KlangZufall z) {
+  final p = _saite(f0, dauer + 0.4, z, zupf: 0.27, hell: 1.35 - 0.3 * v, t60: 1.5, daempf: 1500, dehnung: 1.6e-4, gleiten: 0.012, a: 0.42 * (0.5 + 0.5 * v), fMax: 7000);
+  final schnarr = Filter.band(3100, q: 1.2);
+  for (var i = 0; i < p.length; i++) {
+    final t = i / musikRate;
+    p[i] += schnarr.schritt(p[i] > 0.05 ? p[i] - 0.05 : 0) * 1.6 * math.exp(-t / 0.05);
+  }
+  _geraeusch(p, z, 0.05 * v, 0.004, () => Filter.band(1900, q: 0.8));
+  return Probe.mono(p);
+}
+
 /// Kontrabass, gezupft: runder Grundton, hölzerner Körper, Fingergeräusch.
 Probe kontrabass(double f0, double dauer, double v, KlangZufall z) {
   final p = _saite(f0, dauer + 0.5, z, zupf: 0.19, hell: 1.15 - 0.25 * v, t60: 3.4, daempf: 420, dehnung: 9e-5, gleiten: 0.006, a: 0.5 * (0.5 + 0.5 * v), fMax: 4200);

@@ -44,6 +44,7 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_regentonne': quelleRegentonne,
   'quelle_kurbel': quelleKurbel,
   'quelle_puls': quellePuls,
+  'quelle_faden': quelleFaden,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };
@@ -160,6 +161,27 @@ Bus quelleTaschenuhren() {
   // Der Sack und der schwarze Kasten schlucken den Glanz.
   b.filtere([() => Filter.tief(4200), () => Filter.glocke(620, 5, q: 1.1)]);
   return b..pegele(-27, decke: 0.8);
+}
+
+/// Ein Faden, an dem jemand zieht: Er summt auf d, ganz leise, und die Wolle
+/// schabt. Die App stimmt ihn höher, je weiter man zieht.
+Bus quelleFaden() {
+  final z = KlangZufall(5231), b = Bus(_n(6));
+  // Ganze Schwingungen je Schleife, damit sie nahtlos bleibt.
+  final f0 = (146.83 * 6).round() / 6;
+  for (final (k, a) in const [(1, 1.0), (2, 0.55), (3, 0.42), (4, 0.2), (5, 0.16), (7, 0.07)]) {
+    final ph = zweiPi * z.naechste(), schweb = 1 + k % 3, dreh = zweiPi * z.naechste();
+    for (var i = 0; i < b.n; i++) {
+      final t = i / b.n;
+      final x = a * math.sin(zweiPi * f0 * k * i / musikRate + ph) * (0.72 + 0.28 * math.sin(zweiPi * schweb * t + dreh));
+      b.l[i] += x;
+      b.r[i] += x;
+    }
+  }
+  final wolle = Bus(b.n);
+  _bett(wolle, z, [() => Filter.band(1500, q: 0.8), () => Filter.tief(3800)], (i) => 0.5 + 0.5 * math.sin(zweiPi * 11 * i / b.n) * math.sin(zweiPi * 3 * i / b.n));
+  b.addiere(wolle, 1.1);
+  return b..pegele(-31, decke: 0.6);
 }
 
 /// Jemand tippt ab, mit zehn Fingern, sehr gleichmäßig, Zeile für Zeile. Nur

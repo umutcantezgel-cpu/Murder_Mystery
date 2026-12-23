@@ -196,7 +196,7 @@ class _ReiheLegenState extends PinnwandZustand<ReiheLegen> {
 
   void _stecke() {
     Haptics.medium();
-    Klang.instanz.spiele('nadel', laut: 0.7);
+    Klang.instanz.spiele('nadelstich');
     stoss = math.max(stoss, 0.55);
   }
 
@@ -258,7 +258,7 @@ class _ReiheLegenState extends PinnwandZustand<ReiheLegen> {
       }
       marke = _folge[math.min(bis + 1, _folge.length - 1)];
     });
-    Klang.instanz.spiele('nadel', laut: 0.7);
+    Klang.instanz.spiele('nadelstich');
     return l.handgriff_tipp_reihe;
   }
 }
