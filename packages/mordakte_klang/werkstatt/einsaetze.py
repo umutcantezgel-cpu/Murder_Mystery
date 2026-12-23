@@ -7,7 +7,8 @@ in der fertigen Aufnahme, das Geräusch fällt in die Pause dahinter. Ergebnis:
 assets/klang/stimme/einsaetze.json mit der Prüfsumme des Textes; ist sie
 veraltet, liest die App ohne Geräusche weiter.
 
-Aufruf: python einsaetze.py <Repo> [Akte …]    (braucht faster-whisper und ffmpeg)
+Aufruf: python einsaetze.py <Repo> [Akte …] [--alle]    (braucht faster-whisper und ffmpeg)
+Schon gemessene Aufnahmen lässt es aus, `--alle` misst sie neu (nötig, wenn sich nur `laut` oder `halt` ändert).
 """
 import difflib
 import json
@@ -65,7 +66,7 @@ def pause(ton, t):
     return (c + int(pegel[c:c + 25].argmin())) / 100, False
 
 
-def main(repo, *nur):
+def main(repo, *nur, neu=False):
     from faster_whisper import WhisperModel
     ordner = repo / 'assets/klang/stimme'
     plan, index = json.loads((HIER / 'einsaetze.json').read_text()), json.loads((ordner / 'index.json').read_text())
@@ -87,7 +88,18 @@ def main(repo, *nur):
             folge.append([round(ab * 1000), e['klang'], laut if still else round(laut * 0.6, 2), halt if still else 0, e.get('mal', 1)])
         return platz, kennung, {'p': index[platz][kennung], 'e': sorted(folge)}
 
-    auftraege = [(a, k, s, e) for a, t in plan.items() if not nur or a in nur for k, e in t.items() for s in ('de', 'en')]
+    auftraege = []
+    for akte, texte in plan.items():
+        for sprache in ('de', 'en') if not nur or akte in nur else ():
+            platz = akte if sprache == 'de' else f'{sprache}/{akte}'
+            for muster, stellen in texte.items():
+                # `…@*` steht für denselben Text mit jeder Figur.
+                for kennung in [k for k in index[platz] if k.startswith(muster[:-1])] if muster.endswith('@*') else [muster]:
+                    alt = alle.get(platz, {}).get(kennung)
+                    # Schon gemessen, und Aufnahme und Geräusche sind noch dieselben.
+                    if not neu and alt and alt['p'] == index[platz][kennung] and sorted(e[1] for e in alt['e']) == sorted(e['klang'] for e in stellen):
+                        continue
+                    auftraege.append((akte, kennung, sprache, stellen))
     with ThreadPoolExecutor(4) as werkbank:
         for platz, kennung, e in werkbank.map(eine, auftraege):
             alle.setdefault(platz, {})[kennung] = e
@@ -96,4 +108,4 @@ def main(repo, *nur):
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1]), *sys.argv[2:])
+    main(Path(sys.argv[1]), *(a for a in sys.argv[2:] if a != '--alle'), neu='--alle' in sys.argv)
