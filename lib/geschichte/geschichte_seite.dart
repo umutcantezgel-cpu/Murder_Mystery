@@ -109,7 +109,7 @@ class _GeschichteSeiteState extends State<GeschichteSeite> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(3),
-                    child: LinearProgressIndicator(value: fertig / alle, minHeight: 6, color: MRoh.stempelRot, backgroundColor: MFarben.von(context).akzentSchwach),
+                    child: LinearProgressIndicator(value: fertig / alle, minHeight: 6, color: MFarben.von(context).signal, backgroundColor: MFarben.von(context).akzentSchwach),
                   ),
                   const SizedBox(height: MMass.s4),
                   Text(l.geschichte_fortschritt(fertig, alle), style: t.leise),
@@ -129,7 +129,7 @@ class _GeschichteSeiteState extends State<GeschichteSeite> {
   }
 }
 
-/// Die Korkwand mit zehn Schattenrissen. Was noch nicht dran war, ist eine leere Karte.
+/// Die Wand mit zehn Schattenrissen, verbunden mit einem roten Faden. Was noch nicht dran war, ist eine leere Karte.
 class _Wand extends StatelessWidget {
   const _Wand({required this.geschichte, required this.meta, required this.gewaehlt, required this.onWahl});
 
@@ -151,26 +151,24 @@ class _Wand extends StatelessWidget {
             final zeile = i ~/ spalten, s = i % spalten;
             // Jede zweite Reihe läuft zurück: So bleibt der Faden kurz und kreuzt nichts.
             final spalte = zeile.isEven ? s : spalten - 1 - s;
-            final y = (12 + zeile * feld + 40 + (i.isEven ? 0 : 8)) / hoehe;
-            return Offset((spalte + 0.5) / spalten, y);
+            return Offset((spalte + 0.5) / spalten * b.maxWidth, 12 + zeile * feld + (i.isEven ? 0 : 8));
           }
 
-          return MKorkwand(
-            hoehe: hoehe,
-            faeden: [
-              for (var i = 1; i < teile.length; i++)
-                if (geschichte.teilOffen(meta, teile[i])) Faden(teile[i - 1].id, teile[i].id),
-            ],
-            zettel: [
-              for (final (i, t) in teile.indexed)
-                Pinnzettel(
-                  id: t.id,
-                  lage: lage(i),
-                  neigung: const [-0.03, 0.02, -0.015, 0.03, -0.02][i % 5],
-                  breite: breite,
-                  kind: _karte(context, t, breite),
+          return SizedBox(
+            height: hoehe,
+            child: Stack(children: [
+              Positioned.fill(
+                child: ExcludeSemantics(
+                  child: CustomPaint(
+                    painter: _FadenMaler([
+                      for (var i = 1; i < teile.length; i++)
+                        if (geschichte.teilOffen(meta, teile[i])) (lage(i - 1) + Offset(0, breite * 0.6), lage(i) + Offset(0, breite * 0.6)),
+                    ], MFarben.von(context).signal),
+                  ),
                 ),
-            ],
+              ),
+              for (final (i, t) in teile.indexed) Positioned(left: lage(i).dx - breite / 2, top: lage(i).dy, width: breite, child: _karte(context, t, breite)),
+            ]),
           );
         },
       );
@@ -196,14 +194,13 @@ class _Wand extends StatelessWidget {
             children: [
               DecoratedBox(
                 position: DecorationPosition.foreground,
-                decoration: BoxDecoration(border: gewaehlt == t.id ? Border.all(color: MRoh.stempelRot, width: 3) : null, borderRadius: BorderRadius.circular(4)),
+                decoration: BoxDecoration(border: gewaehlt == t.id ? Border.all(color: MFarben.von(context).signal, width: 3) : null, borderRadius: BorderRadius.circular(4)),
                 child: Schattenriss(wer: t.bild, breite: breite, offen: !offen, halb: offen && !fertig),
               ),
               Container(
                 width: breite,
-                color: const Color(0xFFF3EAD4),
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
-                child: MGanzeWorte(t.titel, stil: MPapierSchrift.hand.copyWith(fontSize: 17, height: 1.05), minimum: 11, textAlign: TextAlign.center),
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+                child: MGanzeWorte(t.titel, stil: MPapierSchrift.text.copyWith(fontSize: 17, height: 1.05), minimum: 11, textAlign: TextAlign.center),
               ),
             ],
           ),
@@ -230,16 +227,15 @@ class _TeilBlatt extends StatelessWidget {
     return MBlatt(
       key: ValueKey('blatt-${teil.id}'),
       kopfLinie: 7,
-      samen: 140 + teil.id.length,
       stempel: fertig ? l.geschichte_geloest : null,
       padding: const EdgeInsets.fromLTRB(20, 30, 20, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(teil.datum, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 14)),
+          Text(teil.datum, style: MPapierSchrift.marke),
           const SizedBox(height: MMass.s4),
           Semantics(header: true, child: MGanzeWorte(teil.titel, stil: MPapierSchrift.titel, minimum: 18)),
-          Text(teil.untertitel, style: MPapierSchrift.maschine.copyWith(fontSize: 15, color: MRoh.tinteLeise)),
+          Text(teil.untertitel, style: MPapierSchrift.maschine.copyWith(fontSize: 15, color: MRoh.papierLeise)),
           const SizedBox(height: MMass.s12),
           Text(teil.text, style: MPapierSchrift.text),
           const SizedBox(height: MMass.s12),
@@ -258,7 +254,7 @@ class _TeilBlatt extends StatelessWidget {
               _zeile(
                 context,
                 schluessel: 'post-${z.id}',
-                zeichen: Icon(meta.geschichteGetan(z.zugestellt) ? Icons.mark_email_read_rounded : Icons.content_cut_rounded, color: MRoh.tinteLeise),
+                zeichen: Icon(meta.geschichteGetan(z.zugestellt) ? Icons.mark_email_read_rounded : Icons.content_cut_rounded, color: MRoh.papierLeise),
                 titel: z.titel,
                 unten: meta.geschichteGetan(z.zugestellt) ? l.geschichte_zugestellt : z.fundort,
                 onTap: () => context.go(Routes.geschichtePost(z.id)),
@@ -284,7 +280,7 @@ class _TeilBlatt extends StatelessWidget {
     return _zeile(
       context,
       schluessel: 'kapitel-${k.id}',
-      zeichen: Icon(stand != null ? Icons.done_rounded : (offen ? Icons.play_arrow_rounded : Icons.lock_outline_rounded), color: offen ? MRoh.stempelRot : MRoh.tinteLeise),
+      zeichen: Icon(stand != null ? Icons.done_rounded : (offen ? Icons.play_arrow_rounded : Icons.lock_outline_rounded), color: offen ? MRoh.stempelRot : MRoh.papierLeise),
       titel: offen ? l.geschichte_kapitel(i + 1, k.titel) : l.geschichte_kapitel_zu(i + 1),
       unten: offen ? '${k.untertitel} ${l.geschichte_minuten(k.minuten)}' : l.geschichte_versiegelt,
       sterne: stand?.sterne,
@@ -327,70 +323,30 @@ class _TeilBlatt extends StatelessWidget {
       );
 }
 
-/// Der große Eingang auf dem Schreibtisch: hier geht die Geschichte los oder weiter.
-/// Solange kein Kapitel geschrieben ist, bleibt er weg.
-class GeschichteEingang extends StatefulWidget {
-  const GeschichteEingang({super.key});
+/// Der rote Faden von einem Schattenriss zum nächsten.
+class _FadenMaler extends CustomPainter {
+  const _FadenMaler(this.strecken, this.farbe);
+
+  final List<(Offset, Offset)> strecken;
+  final Color farbe;
 
   @override
-  State<GeschichteEingang> createState() => _GeschichteEingangState();
-}
-
-class _GeschichteEingangState extends State<GeschichteEingang> {
-  late final Future<Geschichte> _g = Geschichte.laden();
-
-  @override
-  Widget build(BuildContext context) => FutureBuilder(
-        future: _g,
-        builder: (context, snap) {
-          final g = snap.data;
-          if (g == null || g.kapitel.isEmpty) return const SizedBox.shrink();
-          final l = L.of(context);
-          final meta = context.watch<MetaStore>();
-          final weiter = g.naechstes(meta);
-          final teil = g.teile.where((t) => t.kapitel.any((k) => k.id == weiter?.id)).firstOrNull ?? g.teile.last;
-          final neu = meta.ermittlungFertig(g.kapitel.first.id) == null;
-          return Padding(
-            padding: const EdgeInsets.only(bottom: MMass.s24),
-            child: MBlatt(
-              key: const ValueKey('geschichte-eingang'),
-              art: PapierArt.akte,
-              klammer: true,
-              samen: 151,
-              padding: const EdgeInsets.fromLTRB(16, 26, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Schattenriss(wer: teil.bild, breite: 84, halb: true, neigung: -0.03),
-                      const SizedBox(width: MMass.s16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(g.untertitel, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 13)),
-                            MGanzeWorte(g.titel, stil: MPapierSchrift.titel, minimum: 18),
-                            const SizedBox(height: MMass.s4),
-                            Text(neu || weiter == null ? g.text : '${teil.titel}: ${weiter.titel}', style: MPapierSchrift.text),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: MMass.s12),
-                  MKnopf(
-                    text: neu ? l.geschichte_beginnen : l.geschichte_weiter,
-                    icon: Icons.menu_book_rounded,
-                    breit: true,
-                    gross: true,
-                    onPressed: () => context.go(Routes.geschichte),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
+  void paint(Canvas canvas, Size size) {
+    for (final (a, b) in strecken) {
+      final mitte = Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2 + 14);
+      final faden = Path()
+        ..moveTo(a.dx, a.dy)
+        ..quadraticBezierTo(mitte.dx, mitte.dy, b.dx, b.dy);
+      canvas.drawPath(
+        faden,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..color = farbe,
       );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FadenMaler alt) => alt.farbe != farbe || alt.strecken.length != strecken.length || !alt.strecken.every(strecken.contains);
 }

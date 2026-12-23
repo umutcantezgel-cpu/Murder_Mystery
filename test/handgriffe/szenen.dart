@@ -172,3 +172,65 @@ const tresorSzene = <String, Object?>{
     {'was': 'schluessel', 'x': 48, 'y': 70, 'dreh': 30},
   ],
 };
+
+/// Zettel in die richtige Reihenfolge hängen.
+const reiheSzene = <String, Object?>{
+  'handgriff': 'reihe',
+  'id': 'abend_im_gasthof',
+  'titel': 'Der Abend im Gasthof',
+  'text': ['Vier Leute erzählen vom selben Abend. Jeder kennt nur ein Stück. In welcher Reihenfolge geschah es?'],
+  'teile': [
+    'Der Koch stellt die Suppe warm und schließt die Küche ab.',
+    'Im Gang fällt die Lampe aus.',
+    'Jemand rüttelt an der Küchentür.',
+    'Der Hund schlägt an, aber nur ein einziges Mal.',
+    'Um halb zwölf steht die Küchentür offen, und die Suppe ist kalt.',
+  ],
+};
+
+/// Fäden zwischen Karten, mit Hinweisen zum Durchstreichen.
+const faedenSzene = <String, Object?>{
+  'handgriff': 'faeden',
+  'id': 'vier_zimmer',
+  'titel': 'Vier Zimmer, vier Gäste',
+  'text': ['Wer wohnt wo? Die Wirtin hat das Gästebuch verloren, aber sie erinnert sich an einiges.'],
+  'links': ['Die Pianistin', 'Der Vertreter für Knöpfe', 'Der pensionierte Lotse', 'Die Schwester des Wirts'],
+  'rechts': ['Zimmer eins, mit dem Balkon', 'Zimmer zwei, neben der Treppe', 'Zimmer drei, das nie jemand will', 'Die Kammer unter dem Dach'],
+  'hinweise': ['Wer Klavier spielt, bekommt immer das Zimmer mit dem Balkon.', 'Der Lotse will von niemandem etwas geschenkt und nimmt, was keiner will.', 'Die Familie schläft oben.'],
+};
+
+/// Zwei von fünf Aussagen stimmen.
+const stempelSzene = <String, Object?>{
+  'handgriff': 'stempel',
+  'id': 'nasser_mantel',
+  'titel': 'Der nasse Mantel',
+  'text': ['An der Garderobe hängt ein Mantel. Die Schultern sind nass, der Saum ist trocken. In der Tasche steckt eine Fahrkarte von heute früh. Was ist damit bewiesen?'],
+  'optionen': [
+    'Der Mantel war heute im Regen.',
+    'Sein Besitzer ist durch eine Pfütze gelaufen.',
+    'Jemand hat heute früh eine Fahrkarte gekauft.',
+    'Der Besitzer ist mit dem Zug gekommen.',
+    'Der Mantel gehört dem Lotsen.',
+  ],
+  'loesung': [0, 2],
+};
+
+/// Vier Rädchen mit Buchstaben, erst Hilfen, dann hilft der Tipp selbst.
+const zahlenschlossSzene = <String, Object?>{
+  'handgriff': 'zahlenschloss',
+  'id': 'kassette',
+  'titel': 'Die kleine Kassette',
+  'text': ['Vier Rädchen, blank gegriffen. Auf dem Deckel klebt ein Zettel: So viele Tage hat ein Jahr, und davor eine Null.'],
+  'hilfen': ['Ein gewöhnliches Jahr, kein Schaltjahr.', 'Null, drei, sechs, fünf.'],
+  'loesung': '0365',
+};
+
+/// Ein Satz, um fünf Buchstaben verschoben.
+const scheibeSzene = <String, Object?>{
+  'handgriff': 'scheibe',
+  'id': 'zettel_im_schuh',
+  'titel': 'Der Zettel im Schuh',
+  'text': ['Zwei Scheiben aus Pappe, eine Musterklammer und ein Satz, den niemand lesen soll.'],
+  'schluessel': 5,
+  'klartext': 'DER SCHLUESSEL LIEGT UNTER DER DRITTEN STUFE',
+};

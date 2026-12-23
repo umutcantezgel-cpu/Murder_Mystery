@@ -25,13 +25,12 @@ class MChip extends StatelessWidget {
     final f = MFarben.von(context);
     final c = farbe ?? f.akzent;
     final auf = gefuellt ? f.akzentAuf : c;
-    final stil = TextStyle(fontFamily: MRohSchrift.maschine, fontSize: 13, height: 1.2, letterSpacing: 0.5, color: auf);
+    final stil = MRohSchrift.marke.copyWith(fontSize: 15, letterSpacing: 0.8, height: 1.15, color: auf);
     return Container(
-      padding: const EdgeInsets.fromLTRB(8, 4, 9, 3),
+      padding: const EdgeInsets.fromLTRB(9, 4, 9, 4),
       decoration: BoxDecoration(
-        color: gefuellt ? c : c.withValues(alpha: 0.10),
+        color: gefuellt ? c : c.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(2),
-        border: Border.all(color: c.withValues(alpha: gefuellt ? 1 : 0.7), width: 1.2),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

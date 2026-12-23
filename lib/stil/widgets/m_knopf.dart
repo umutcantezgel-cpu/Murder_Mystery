@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 
 import '../../klang/klang.dart';
-import '../mappe/material.dart';
+import '../kino.dart';
 import '../tokens.dart';
 import 'm_ganze_worte.dart';
 import 'm_rahmen.dart' show RahmenKnopf;
 
 /// Art eines Knopfs:
-/// - [haupt]: Messingschild mit eingravierter Schrift.
-/// - [zweit]: Aktenetikett (auf dem Schreibtisch hell, auf Papier mit Tintenrahmen).
-/// - [leise]: unterstrichene Tintenzeile.
-/// - [gefahr]: rotes Stempelschild.
+/// - [haupt]: Fläche im Signalton der Akte, rechts schräg angeschnitten.
+/// - [zweit]: dieselbe Form als Umriss.
+/// - [leise]: nur Schrift, unterstrichen.
+/// - [gefahr]: dunkelrote Fläche.
 enum MKnopfArt { haupt, zweit, leise, gefahr }
 
 /// Knopf des Spiels, mindestens 48 × 48 Pixel. Ohne [onPressed] ist er gesperrt.
@@ -59,15 +59,15 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
   static const _minimum = 11.0;
 
   /// Waagrechtes Polster je Seite.
-  static const _seite = 22.0;
+  static const _seite = 24.0;
 
   /// Symbol mit seinem Abstand zur Beschriftung.
-  static const _symbol = 20.0 + MMass.s8;
+  static const _symbol = 22.0 + MMass.s8;
 
-  /// Schrift der Beschriftung: eingraviert auf dem Schild, Schreibmaschine auf Etikett und Tintenzeile.
+  /// Schrift der Beschriftung.
   static TextStyle _schrift(MKnopfArt art, bool gross) => switch (art) {
-        MKnopfArt.haupt || MKnopfArt.gefahr => MRohSchrift.knopf.copyWith(fontSize: gross ? 19 : 17),
-        MKnopfArt.zweit || MKnopfArt.leise => MRohSchrift.schreibmaschine.copyWith(fontSize: gross ? 17 : 15, letterSpacing: 0.6),
+        MKnopfArt.haupt || MKnopfArt.gefahr => MRohSchrift.knopf.copyWith(fontSize: gross ? 26 : 21),
+        MKnopfArt.zweit || MKnopfArt.leise => MRohSchrift.knopf.copyWith(fontSize: gross ? 23 : 19),
       };
 
   /// Passt jedes Wort von [text] auf einen Knopf der Art [art], der höchstens
@@ -78,7 +78,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
       // Im Knopf gilt allein seine Schrift, nicht die der Umgebung.
       ganzeWortePassen(context, text, _schrift(art, gross).copyWith(inherit: false), breite - 2 * _seite, minimum: _minimum);
 
-  /// Mit Klang: Messingschild klickt, Etikett raschelt, Tintenlink bleibt still.
+  /// Mit Klang: Der Hauptknopf klickt, der zweite raschelt, der leise bleibt still.
   VoidCallback? get _gedrueckt {
     final aktion = onPressed;
     if (aktion == null) return null;
@@ -100,13 +100,11 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context);
-    final aufPapier = MFlaeche.hellVon(context);
     final onPressed = _gedrueckt;
-    final form = RoundedRectangleBorder(borderRadius: BorderRadius.circular(4));
+    const form = MSchraege();
     const mindest = Size(MMass.tippflaeche, MMass.tippflaeche);
-    final polster = EdgeInsets.symmetric(horizontal: _seite, vertical: gross ? 19 : 13);
-    final schild = _schrift(MKnopfArt.haupt, gross);
-    final etikett = _schrift(MKnopfArt.zweit, gross);
+    final polster = EdgeInsets.fromLTRB(_seite - 2, gross ? 17 : 13, _seite + 2, gross ? 17 : 13);
+    final schrift = _schrift(art, gross);
     // Gemessen wird im Knopf: Dort gilt seine Schrift (DefaultTextStyle).
     final Widget beschriftung = ganzeWorte
         ? LayoutBuilder(
@@ -120,7 +118,7 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
     Widget mitSymbol(IconData icon) => Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [Icon(icon, size: 20), const SizedBox(width: MMass.s8), Flexible(child: beschriftung)],
+          children: [Icon(icon, size: 22), const SizedBox(width: MMass.s8), Flexible(child: beschriftung)],
         );
     final symbol = icon;
     final Widget inhalt = symbol == null
@@ -133,28 +131,29 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
                     : beschriftung,
               )
             : mitSymbol(symbol);
+    final grund = art == MKnopfArt.gefahr ? const Color(0xFF9C1B2E) : f.signal;
+    final auf = art == MKnopfArt.gefahr ? Colors.white : f.signalAuf;
+    bool hat(Set<WidgetState> z, WidgetState w) => z.contains(w);
     final Widget knopf = switch (art) {
       MKnopfArt.haupt || MKnopfArt.gefahr => FilledButton(
           onPressed: onPressed,
           style: ButtonStyle(
             minimumSize: const WidgetStatePropertyAll(mindest),
             padding: WidgetStatePropertyAll(polster),
-            shape: WidgetStatePropertyAll(form),
-            textStyle: WidgetStatePropertyAll(schild),
-            backgroundColor: const WidgetStatePropertyAll(Colors.transparent),
-            overlayColor: WidgetStatePropertyAll(Colors.white.withValues(alpha: 0.08)),
+            shape: const WidgetStatePropertyAll(form),
+            textStyle: WidgetStatePropertyAll(schrift),
             elevation: const WidgetStatePropertyAll(0),
-            foregroundColor: WidgetStateProperty.resolveWith(
-              (z) => z.contains(WidgetState.disabled)
-                  ? (art == MKnopfArt.gefahr ? const Color(0x99F2EBDD) : const Color(0x995A4220))
-                  : (art == MKnopfArt.gefahr ? MRoh.blatt : const Color(0xFF2A1A06)),
+            overlayColor: WidgetStatePropertyAll(Colors.white.withValues(alpha: 0.12)),
+            backgroundColor: WidgetStateProperty.resolveWith(
+              (z) => hat(z, WidgetState.disabled)
+                  ? f.papier.withValues(alpha: 0.12)
+                  : hat(z, WidgetState.pressed)
+                      ? Color.lerp(grund, Colors.black, 0.2)
+                      : hat(z, WidgetState.hovered)
+                          ? Color.lerp(grund, Colors.white, 0.1)
+                          : grund,
             ),
-            backgroundBuilder: (context, zustaende, kind) => _Schild(
-              gefahr: art == MKnopfArt.gefahr,
-              gedrueckt: zustaende.contains(WidgetState.pressed),
-              gesperrt: zustaende.contains(WidgetState.disabled),
-              child: kind,
-            ),
+            foregroundColor: WidgetStateProperty.resolveWith((z) => hat(z, WidgetState.disabled) ? f.papier.withValues(alpha: 0.5) : auf),
           ),
           child: inhalt,
         ),
@@ -163,21 +162,12 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
           style: ButtonStyle(
             minimumSize: const WidgetStatePropertyAll(mindest),
             padding: WidgetStatePropertyAll(polster),
-            shape: WidgetStatePropertyAll(form),
-            textStyle: WidgetStatePropertyAll(etikett),
+            shape: const WidgetStatePropertyAll(form),
+            textStyle: WidgetStatePropertyAll(schrift),
             overlayColor: WidgetStatePropertyAll(f.akzentSchwach),
-            foregroundColor: WidgetStateProperty.resolveWith(
-              (z) => z.contains(WidgetState.disabled) ? MRoh.tinteLeise.withValues(alpha: 0.7) : MRoh.tinte,
-            ),
-            side: WidgetStateProperty.resolveWith(
-              (z) => BorderSide(color: MRoh.tinte.withValues(alpha: z.contains(WidgetState.disabled) ? 0.2 : (aufPapier ? 0.55 : 0.0))),
-            ),
-            backgroundBuilder: (context, zustaende, kind) => _Etikett(
-              aufPapier: aufPapier,
-              gesperrt: zustaende.contains(WidgetState.disabled),
-              gedrueckt: zustaende.contains(WidgetState.pressed),
-              child: kind,
-            ),
+            backgroundColor: WidgetStateProperty.resolveWith((z) => hat(z, WidgetState.hovered) ? f.flaecheHoch : f.flaeche.withValues(alpha: 0.72)),
+            foregroundColor: WidgetStateProperty.resolveWith((z) => f.papier.withValues(alpha: hat(z, WidgetState.disabled) ? 0.45 : 1)),
+            side: WidgetStateProperty.resolveWith((z) => BorderSide(color: f.linieStark.withValues(alpha: hat(z, WidgetState.disabled) ? 0.18 : 0.42), width: 1.4)),
           ),
           child: inhalt,
         ),
@@ -185,10 +175,10 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
           onPressed: onPressed,
           style: TextButton.styleFrom(
             foregroundColor: f.akzentHell,
-            disabledForegroundColor: f.papierLeise,
+            disabledForegroundColor: f.papierLeise.withValues(alpha: 0.6),
             minimumSize: mindest,
             padding: polster,
-            textStyle: etikett.copyWith(decoration: TextDecoration.underline, decorationThickness: 1.2),
+            textStyle: schrift.copyWith(decoration: TextDecoration.underline, decorationThickness: 1, decorationColor: f.akzentHell.withValues(alpha: 0.5)),
             shape: form,
           ),
           child: inhalt,
@@ -203,111 +193,6 @@ class MKnopf extends StatelessWidget implements RahmenKnopf {
       onTap: onPressed,
       excludeSemantics: true,
       child: breitKnopf,
-    );
-  }
-}
-
-/// Messingschild (oder rotes Stempelschild) mit Schrauben in den Ecken.
-class _Schild extends StatelessWidget {
-  const _Schild({required this.gefahr, required this.gedrueckt, required this.gesperrt, this.child});
-
-  final bool gefahr;
-  final bool gedrueckt;
-  final bool gesperrt;
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    final verlauf = gefahr
-        ? LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: gedrueckt ? const [Color(0xFF7E1B24), Color(0xFF9A2530)] : const [Color(0xFFC0384A), MRoh.stempelRot, Color(0xFF7E1B24)],
-          )
-        : messingVerlauf(gedrueckt: gedrueckt);
-    Widget schild = DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: verlauf,
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: gefahr ? const Color(0xFF5E1219) : MRoh.messingDunkel, width: 1.2),
-        boxShadow: gedrueckt
-            ? const [BoxShadow(color: Color(0x66000000), blurRadius: 2, offset: Offset(0, 1))]
-            : const [
-                BoxShadow(color: Color(0x88000000), blurRadius: 8, offset: Offset(0, 4)),
-                BoxShadow(color: Color(0x33FFE7A8), blurRadius: 0, spreadRadius: -1, offset: Offset(0, -1)),
-              ],
-      ),
-      child: Stack(
-        fit: StackFit.passthrough,
-        children: [
-          if (!gefahr) const Positioned.fill(child: CustomPaint(painter: BuerstungMaler())),
-          const Positioned(left: 5, top: 5, child: _Schraube()),
-          const Positioned(right: 5, top: 5, child: _Schraube()),
-          const Positioned(left: 5, bottom: 5, child: _Schraube()),
-          const Positioned(right: 5, bottom: 5, child: _Schraube()),
-          ?child,
-        ],
-      ),
-    );
-    if (gesperrt) schild = Opacity(opacity: 0.45, child: ColorFiltered(colorFilter: const ColorFilter.matrix(_grau), child: schild));
-    return AnimatedScale(scale: gedrueckt ? 0.97 : 1, duration: const Duration(milliseconds: 90), child: schild);
-  }
-}
-
-const _grau = <double>[
-  0.5, 0.4, 0.1, 0, 0, //
-  0.4, 0.5, 0.1, 0, 0,
-  0.3, 0.4, 0.3, 0, 0,
-  0, 0, 0, 1, 0,
-];
-
-class _Schraube extends StatelessWidget {
-  const _Schraube();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: 4,
-        height: 4,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(center: Alignment(-0.4, -0.4), colors: [Color(0xFFFFF0C4), Color(0xFF6E4A10)]),
-        ),
-      );
-}
-
-/// Aktenetikett: helles Kartonetikett auf dem Schreibtisch, auf Papier ein
-/// Tintenrahmen mit leichtem Ton.
-class _Etikett extends StatelessWidget {
-  const _Etikett({required this.aufPapier, required this.gesperrt, required this.gedrueckt, this.child});
-
-  final bool aufPapier;
-  final bool gesperrt;
-  final bool gedrueckt;
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    if (aufPapier) {
-      return DecoratedBox(
-        decoration: BoxDecoration(
-          color: gedrueckt ? MRoh.tinte.withValues(alpha: 0.10) : MRoh.tinte.withValues(alpha: gesperrt ? 0.02 : 0.05),
-          borderRadius: BorderRadius.circular(4),
-        ),
-        child: child,
-      );
-    }
-    return Opacity(
-      opacity: gesperrt ? 0.5 : 1,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4),
-          boxShadow: gedrueckt ? null : const [BoxShadow(color: Color(0x88000000), blurRadius: 6, offset: Offset(0, 3))],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: CustomPaint(painter: const PapierMaler(art: PapierArt.karteikarte, flecken: false, zeilenAbstand: 400, kopf: 4), child: child),
-        ),
-      ),
     );
   }
 }

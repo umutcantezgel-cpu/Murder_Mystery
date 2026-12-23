@@ -20,6 +20,7 @@ class MSchreibmaschine extends StatefulWidget {
     this.zeichenProSekunde = 55,
     this.textAlign = TextAlign.start,
     this.onFertig,
+    this.still = false,
   });
 
   final String text;
@@ -27,6 +28,9 @@ class MSchreibmaschine extends StatefulWidget {
   final double zeichenProSekunde;
   final TextAlign textAlign;
   final VoidCallback? onFertig;
+
+  /// Ohne Anschläge: Jemand spricht, niemand tippt.
+  final bool still;
 
   @override
   State<MSchreibmaschine> createState() => _MSchreibmaschineState();
@@ -68,14 +72,18 @@ class _MSchreibmaschineState extends State<MSchreibmaschine> with SingleTickerPr
     if (soll <= _sichtbar) return;
     final alt = _sichtbar;
     setState(() => _sichtbar = soll);
+    if (!widget.still) _klinge(alt, soll, laenge);
+    if (soll >= laenge) {
+      _takt.stop();
+      widget.onFertig?.call();
+    }
+  }
+
+  void _klinge(int alt, int soll, int laenge) {
     // Jede zweite Taste klingt, höchstens ein Anschlag je Bild; Leerzeichen sind still.
     final taste = soll.isEven ? soll : soll - 1;
     if (taste > alt && taste > 0 && taste < laenge && widget.text[taste - 1] != ' ') {
       Klang.instanz.spiele('tippen', varianten: 3, laut: 0.45, streuung: 0.06);
-    }
-    if (soll >= laenge) {
-      _takt.stop();
-      widget.onFertig?.call();
     }
   }
 

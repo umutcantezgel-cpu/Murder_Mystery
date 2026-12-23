@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show WidgetsBinding;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../geraet/stimmlager.dart';
 import '../klang/aufnahmen.dart';
 import '../l10n/sprache.dart';
 
@@ -33,7 +34,10 @@ abstract final class Sprachwahl {
   }
 
   /// Aufnahmen gibt es je Sprache. Fehlen sie, bleibt der Erzähler still, statt deutsch zu sprechen.
-  static void _stimmeFolgt() => Aufnahmen.instanz.sprache = sprache.value;
+  static void _stimmeFolgt() {
+    Aufnahmen.instanz.sprache = sprache.value;
+    Stimmlager.instanz.sprache = sprache.value;
+  }
 
   /// Die erste Sprache aus der Rangliste des Geräts, die das Spiel spricht, sonst Englisch.
   static String fuerGeraet(List<Locale> liste) =>

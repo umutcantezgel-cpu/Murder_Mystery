@@ -187,7 +187,8 @@ void schritt(SchlosskellerRaum raum, Ermittlung erm, String pfad, {void Function
 /// lang und [erkundung] läuft der Streifzug (M7b), mit [rundgang] dazu Vorspiel
 /// und Morgen. Mit [einstimmung] beginnt die Einleitung mit Vorgeschichte und
 /// Vorstellung (A-063). Mit [einfluss] spielt der Raum „Dein Moment“ (Finale §3).
-/// Mit [kombinieren] zieht der Tisch die Schlüsse selbst.
+/// Mit [kombinieren] zieht der Tisch die Schlüsse selbst, mit [zettel] stecken
+/// sich die Plätze Zettel zu und rufen dazwischen.
 ///
 /// Mit [ohneFigur] sitzen 23 Geräte am Tisch und spielen alle zwanzig Rollen;
 /// das letzte Gerät, Greta (`g22`), bleibt ohne Figur (Assistenz).
@@ -204,6 +205,7 @@ SchlosskellerRaum sitzRaum({
   Einstimmung? einstimmung,
   EinflussRegeln? einfluss,
   bool kombinieren = false,
+  bool zettel = false,
 }) {
   final d = daten ?? akteDaten('schlosskeller');
   final raum = SchlosskellerRaum(
@@ -222,6 +224,7 @@ SchlosskellerRaum sitzRaum({
     einstimmung: einstimmung,
     einfluss: einfluss,
     kombinieren: kombinieren,
+    zettel: zettel,
   );
   final plaetze = [
     ('gastgeber', 'Anna'), ('g1', 'Ben'), ('g2', 'Cleo'), ('g3', 'Dora'),

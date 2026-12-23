@@ -1,86 +1,48 @@
-import 'dart:math' show min;
-
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show PartyPhase;
 
-import '../l10n/sprache.dart';
-import '../detektei/akte_bausteine.dart' show AkteTatortfoto;
-import '../detektei/akten.dart';
+import '../detektei/filmplakat.dart';
 import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'sitzung.dart';
 
-/// Beilage der linken Spalte am breiten Bildschirm: das Tatortfoto der Akte und
-/// ein Notizzettel mit dem Verlauf der Nacht. Erledigte Stationen sind
-/// durchgestrichen, die aktuelle ist rot eingekreist.
+/// Beilage der linken Spalte am breiten Bildschirm: der Schriftzug der Akte und das Programm der
+/// Nacht. Was vorbei ist, trägt einen Haken; die aktuelle Station steht groß auf dem Signalton.
 ///
 /// Zeigt nur, was am Tisch ohnehin alle wissen: nie Funde, Rollen oder den Täter.
-class FallBeilage extends StatefulWidget {
+class FallBeilage extends StatelessWidget {
   const FallBeilage({super.key, required this.sitzung});
 
   final PartySitzung sitzung;
 
   @override
-  State<FallBeilage> createState() => _FallBeilageState();
-}
-
-class _FallBeilageState extends State<FallBeilage> {
-  /// Schon gelesene Akten je Sprache: Beim Wechsel des Abschnitts steht das Foto sofort da.
-  static final Map<(String, String), AkteInfo> _gelesen = {};
-
-  late final Future<AkteInfo?> _akte = AktenKatalog.laden().then<AkteInfo?>((akten) {
-    for (final a in akten) {
-      _gelesen[(sprache.value, a.id)] = a;
-    }
-    return _gelesen[(sprache.value, widget.sitzung.daten.fall)];
-  }).catchError((Object _) => null);
-
-  /// Was Rand, Schrift und Abstand des Fotos zusätzlich zum Bild an Höhe brauchen.
-  static const _fotoRest = 74.0;
-
-  @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) {
-          final zeilen = MediaQuery.textScalerOf(context).scale(22) * 1.25 + 2;
-          final verlauf = 7 * zeilen + 56;
-          // Bei wenig Höhe wird erst das Foto kleiner, dann fällt es weg.
-          final bild = min((box.maxWidth - MMass.s12 - MMass.s24 - 16) / 1.6, box.maxHeight - verlauf - _fotoRest);
-          return ListenableBuilder(
-            listenable: widget.sitzung,
-            builder: (context, _) => Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (bild >= 84)
-                  FutureBuilder<AkteInfo?>(
-                    future: _akte,
-                    initialData: _gelesen[(sprache.value, widget.sitzung.daten.fall)],
-                    builder: (context, snap) => switch (snap.data) {
-                      null => const SizedBox.shrink(),
-                      final akte => Padding(
-                          padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s12, MMass.s24, MMass.s8 + MMass.s16),
-                          child: AkteTatortfoto(
-                            akte: akte,
-                            seitenverhaeltnis: (box.maxWidth - MMass.s12 - MMass.s24 - 16) / bild,
-                            neigung: -0.022,
-                            klammer: true,
-                            beschriftung: akte.titel,
-                          ),
-                        ),
-                    },
-                  ),
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.topCenter,
-                    child: SizedBox(width: box.maxWidth, child: _Verlauf(phase: widget.sitzung.phase, runde: widget.sitzung.runde)),
-                  ),
+    builder: (context, box) => ListenableBuilder(
+      listenable: sitzung,
+      builder: (context, _) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: box.maxWidth,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Bei wenig Höhe bleibt nur das Programm.
+              if (box.maxHeight >= 380) ...[
+                ExcludeSemantics(
+                  child: MAktentitel(akte: sitzung.daten.fall, titel: sitzung.kanon.fall['titel'] as String? ?? '', groesse: 34, fugen: false),
                 ),
+                const SizedBox(height: MMass.s16),
               ],
-            ),
-          );
-        },
-      );
+              _Verlauf(phase: sitzung.phase, runde: sitzung.runde),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Verlauf extends StatelessWidget {
@@ -91,92 +53,102 @@ class _Verlauf extends StatelessWidget {
 
   /// Platz der aktuellen Station in der Liste.
   int get _jetzt => switch (phase) {
-        PartyPhase.titel || PartyPhase.einrichtung || PartyPhase.rollen => 0,
-        PartyPhase.intro => 1,
-        PartyPhase.gespraeche || PartyPhase.entscheidungen || PartyPhase.gruppenwahl || PartyPhase.bonus || PartyPhase.resuemee => 1 + runde.clamp(1, 3),
-        PartyPhase.anklage || PartyPhase.finale => 5,
-        PartyPhase.aufloesung => 6,
-        // Alles durchgestrichen.
-        PartyPhase.ende => 7,
-      };
+    PartyPhase.titel || PartyPhase.einrichtung || PartyPhase.rollen => 0,
+    PartyPhase.intro => 1,
+    PartyPhase.gespraeche || PartyPhase.entscheidungen || PartyPhase.gruppenwahl || PartyPhase.bonus || PartyPhase.resuemee => 1 + runde.clamp(1, 3),
+    PartyPhase.anklage || PartyPhase.finale => 5,
+    PartyPhase.aufloesung => 6,
+    // Alles abgehakt.
+    PartyPhase.ende => 7,
+  };
+
+  List<String> stationen(L l) => [l.verlauf_rollen, l.verlauf_auftakt, for (var r = 1; r <= 3; r++) l.verlauf_runde(r), l.verlauf_anklage, l.verlauf_aufloesung];
 
   @override
   Widget build(BuildContext context) {
-    final l = L.of(context);
-    final stationen = [l.verlauf_rollen, l.verlauf_auftakt, for (var r = 1; r <= 3; r++) l.verlauf_runde(r), l.verlauf_anklage, l.verlauf_aufloesung];
+    final l = oberflaeche;
+    final f = MFarben.von(context);
+    final stationen = this.stationen(l);
     final jetzt = _jetzt;
-    return ExcludeFocus(
-      child: MBlatt(
-        art: PapierArt.notiz,
-        linien: false,
-        neigung: 0.012,
-        samen: 211,
-        padding: const EdgeInsets.fromLTRB(40, 14, 16, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l.verlauf_titel, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.stempelRot, letterSpacing: 1)),
-            const SizedBox(height: MMass.s4),
-            for (final (i, name) in stationen.indexed)
-              CustomPaint(
-                painter: _StationMaler(erledigt: i < jetzt, aktuell: i == jetzt, samen: i),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 1),
-                  child: Text(
-                    name,
-                    style: MPapierSchrift.hand.copyWith(
-                      fontSize: 22,
-                      height: 1.25,
-                      color: i > jetzt ? MRoh.tinteLeise.withValues(alpha: 0.75) : (i == jetzt ? MRoh.tinte : MRoh.tinteBlau),
-                    ),
+    return Semantics(
+      container: true,
+      label: l.verlauf_titel,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, name) in stationen.indexed)
+            if (i == jetzt)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 12)),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 5, 28, 6),
+                    child: Text(name.toUpperCase(), style: MRohSchrift.knopf.copyWith(fontSize: 24, color: f.signalAuf)),
                   ),
                 ),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      width: 30,
+                      child: i < jetzt
+                          ? Icon(Icons.check_rounded, size: 19, color: f.akzent)
+                          : Center(child: Container(width: 6, height: 6, color: Colors.white.withValues(alpha: 0.4))),
+                    ),
+                    Text(name.toUpperCase(), style: MRohSchrift.knopf.copyWith(fontSize: 18, color: i < jetzt ? f.papierLeise : f.papier.withValues(alpha: 0.72))),
+                  ],
+                ),
               ),
-          ],
-        ),
+        ],
       ),
     );
   }
 }
 
-/// Durchgestrichen (erledigt) oder mit rotem Stift eingekreist (aktuell).
-class _StationMaler extends CustomPainter {
-  const _StationMaler({required this.erledigt, required this.aktuell, required this.samen});
+/// Der Verlauf der Nacht als schmaler Filmstreifen, für Szenen ohne linke Spalte und fürs Handy:
+/// je Station ein schräges Feld, die aktuelle breit mit ihrem Namen.
+class VerlaufStreifen extends StatelessWidget {
+  const VerlaufStreifen({super.key, required this.sitzung});
 
-  final bool erledigt;
-  final bool aktuell;
-  final int samen;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stift = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    if (erledigt) {
-      final y = size.height * 0.55, d = samen.isEven ? 1.6 : -1.4;
-      canvas.drawPath(
-        Path()
-          ..moveTo(8, y + d)
-          ..quadraticBezierTo(size.width * 0.5, y - d * 1.6, size.width - 8, y - d),
-        stift
-          ..strokeWidth = 1.6
-          ..color = MRoh.tinteBlau.withValues(alpha: 0.7),
-      );
-    } else if (aktuell) {
-      final r = Rect.fromLTRB(1, 0, size.width - 1, size.height);
-      canvas.drawPath(
-        Path()
-          ..moveTo(r.left + r.width * 0.2, r.top + 2)
-          ..cubicTo(r.right * 0.7, r.top - 5, r.right + 6, r.top + 4, r.right, r.center.dy)
-          ..cubicTo(r.right - 4, r.bottom + 5, r.left + 10, r.bottom + 6, r.left, r.center.dy + 2)
-          ..cubicTo(r.left - 3, r.top + 6, r.left + r.width * 0.2, r.top - 3, r.left + r.width * 0.42, r.top),
-        stift
-          ..strokeWidth = 2
-          ..color = MRoh.stempelRot,
-      );
-    }
-  }
+  final PartySitzung sitzung;
 
   @override
-  bool shouldRepaint(_StationMaler alt) => alt.erledigt != erledigt || alt.aktuell != aktuell;
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: sitzung,
+        builder: (context, _) {
+          final l = oberflaeche;
+          final f = MFarben.von(context);
+          final breit = MRahmen.doppelseite(context);
+          final verlauf = _Verlauf(phase: sitzung.phase, runde: sitzung.runde);
+          final namen = verlauf.stationen(l), jetzt = verlauf._jetzt;
+          Widget feld(int i) => DecoratedBox(
+                decoration: ShapeDecoration(color: i < jetzt ? f.akzent : Colors.white.withValues(alpha: 0.26), shape: const MSchraege(schraege: 5, links: true)),
+                child: SizedBox(height: 7, width: breit ? 34 : null),
+              );
+          final felder = [
+            for (var i = 0; i < namen.length; i++)
+              if (i == jetzt)
+                DecoratedBox(
+                  decoration: ShapeDecoration(color: f.signal, shape: const MSchraege(schraege: 9, links: true)),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 2, 16, 3),
+                    child: Text(namen[i].toUpperCase(), maxLines: 1, style: MRohSchrift.knopf.copyWith(fontSize: breit ? 18 : 14, color: f.signalAuf)),
+                  ),
+                )
+              else
+                breit ? feld(i) : Expanded(child: feld(i)),
+          ];
+          return Semantics(
+            container: true,
+            label: '${l.verlauf_titel}: ${jetzt < namen.length ? namen[jetzt] : namen.last}',
+            excludeSemantics: true,
+            child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: Row(mainAxisSize: breit ? MainAxisSize.min : MainAxisSize.max, spacing: 4, children: felder)),
+          );
+        },
+      );
 }

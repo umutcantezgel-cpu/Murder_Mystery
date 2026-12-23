@@ -30,12 +30,12 @@ AkteInfo akteAusKatalog(String fall, {Set<String> ohne = const {}}) {
 
 final _daten = <String, PartyDaten>{};
 
-/// Einmal geladene Daten einer Akte wie in der App: Gespräche mit Wahl,
-/// Gerüchte und Zusätze aus akten.json. Mit [ohneKlassen] fehlen der Zusatz
-/// `klassen` und die Gerüchte, wie bei einer Akte, die beides nicht mitbringt.
 /// Andere Umgebung zur Ansicht (Bildwerkstatt, `KULISSE=<name>`).
 String? probeKulisse;
 
+/// Einmal geladene Daten einer Akte wie in der App: Gespräche mit Wahl,
+/// Gerüchte und Zusätze aus akten.json. Mit [ohneKlassen] fehlen der Zusatz
+/// `klassen` und die Gerüchte, wie bei einer Akte, die beides nicht mitbringt.
 PartyDaten klassenDaten([String fall = 'schlosskeller', bool ohneKlassen = false]) => _daten['$fall $ohneKlassen'] ??= () {
       final erzaehlung = File('content/erzaehlung/$fall/gespraeche.json');
       final welt = File('content/welt/$fall/welt.json');

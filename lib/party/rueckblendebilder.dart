@@ -248,11 +248,17 @@ Diashow? rueckblendebilder(PartyDaten daten, String pfad) {
 /// Die Rückblende als ablaufende Bilder: Sie wechseln von selbst, das letzte
 /// bleibt stehen. Antippen oder der Knopf oben zeigt das nächste, am Ende
 /// beginnt es von vorn. Mit „Bewegung reduzieren“ wechselt nichts von selbst.
+/// So setzt ein Bildschirm die Rückblende selbst zusammen: das laufende Bild und seine Bedienung.
+typedef RueckblendeRahmen = Widget Function(BuildContext context, Widget bild, Widget bedienung);
+
 class RueckblendeBilder extends StatefulWidget {
-  const RueckblendeBilder({super.key, required this.daten, required this.show});
+  const RueckblendeBilder({super.key, required this.daten, required this.show, this.rahmen});
 
   final PartyDaten daten;
   final Diashow show;
+
+  /// Ohne Angabe steht die Bedienung über dem Bild.
+  final RueckblendeRahmen? rahmen;
 
   /// So lange steht ein Bild.
   static const dauer = Duration(seconds: 9);
@@ -301,54 +307,64 @@ class _RueckblendeBilderState extends State<RueckblendeBilder> {
     final graph = widget.daten.kanon.graph;
     final raum = graph.raeume[graph.orte[dias[_nr].kamera.ort]?.raum]?.anzeigename ?? '';
     final zaehler = ui('ui.intro.bild').replaceAll('{nr}', '${_nr + 1}').replaceAll('{anzahl}', '${dias.length}');
-    return MFlaeche.dunkel(
-      child: ColoredBox(
-        color: const Color(0xFF0B0A0E),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
-              child: Row(
-                children: [
-                  Expanded(
-                    // Die Zeile liegt im festen Bildkasten und wächst mit der Schrift nur begrenzt.
-                    child: MediaQuery.withClampedTextScaling(
-                      maxScaleFactor: 1.4,
-                      child: Text(
-                        raum.isEmpty ? zaehler : '$raum · $zaehler',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: MRohSchrift.schreibmaschine.copyWith(color: MRoh.blatt),
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    key: const ValueKey('rueckblende-naechstes'),
-                    tooltip: ui(_letztes ? 'ui.rueckblende.nochmal' : 'ui.intro.naechstes'),
-                    onPressed: _weiter,
-                    style: IconButton.styleFrom(
-                      backgroundColor: MRoh.messingMitte,
-                      foregroundColor: const Color(0xFF2A1A06),
-                      side: const BorderSide(color: MRoh.messingDunkel),
-                    ),
-                    icon: Icon(_letztes ? Icons.replay : Icons.skip_next_rounded),
-                  ),
-                ],
-              ),
+    final bedienung = Row(
+      children: [
+        Expanded(
+          // Die Zeile liegt im festen Bildkasten und wächst mit der Schrift nur begrenzt.
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 1.4,
+            child: Text(
+              raum.isEmpty ? zaehler : '$raum · $zaehler',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: MRohSchrift.knopf.copyWith(fontSize: 18, color: MRoh.papier, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)]),
             ),
-            Expanded(
-              child: GestureDetector(
-                excludeFromSemantics: true,
-                onTap: _weiter,
-                child: DiashowAnsicht(daten: widget.daten, show: widget.show, nr: _nr, abzug: false, beschriftung: zaehler),
-              ),
-            ),
-          ],
+          ),
         ),
+        FilmTaste(
+          key: const ValueKey('rueckblende-naechstes'),
+          text: ui(_letztes ? 'ui.rueckblende.nochmal' : 'ui.intro.naechstes'),
+          icon: _letztes ? Icons.replay_rounded : Icons.skip_next_rounded,
+          onTap: _weiter,
+        ),
+      ],
+    );
+    final bild = GestureDetector(
+      excludeFromSemantics: true,
+      onTap: _weiter,
+      child: DiashowAnsicht(daten: widget.daten, show: widget.show, nr: _nr, abzug: false, beschriftung: zaehler),
+    );
+    if (widget.rahmen case final r?) return r(context, bild, bedienung);
+    return ColoredBox(
+      color: const Color(0xFF0B0A0E),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [Padding(padding: const EdgeInsets.fromLTRB(12, 2, 6, 2), child: bedienung), Expanded(child: bild)],
       ),
     );
   }
+}
+
+/// Runde Taste über einem Film: nächstes Bild, noch einmal.
+class FilmTaste extends StatelessWidget {
+  const FilmTaste({super.key, required this.text, required this.icon, required this.onTap});
+
+  final String text;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: text,
+        onPressed: onTap,
+        style: IconButton.styleFrom(
+          backgroundColor: MFarben.von(context).grund.withValues(alpha: 0.7),
+          foregroundColor: MFarben.von(context).akzent,
+          side: BorderSide(color: MFarben.von(context).akzent, width: 1.5),
+          minimumSize: const Size.square(MMass.tippflaeche),
+        ),
+        icon: Icon(icon),
+      );
 }
 
 /// Die Rückblende als Pressefoto: schmaler schwarzer Rand, darunter die
@@ -373,7 +389,7 @@ class RueckblendeFoto extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(4),
               child: SizedBox(
-                height: math.max(268.0, MediaQuery.sizeOf(context).height * (MRahmen.doppelseite(context) ? 0.45 : 0.41)),
+                height: math.max(MediaQuery.textScalerOf(context).scale(170).clamp(240.0, 340.0), MediaQuery.sizeOf(context).height * (MRahmen.doppelseite(context) ? 0.45 : 0.38)),
                 // Eigene Ebene: Die Szene malt in jedem Bild neu, das Papier nicht.
                 child: RepaintBoundary(child: child),
               ),

@@ -74,15 +74,24 @@ class _KlangUntertitelState extends State<KlangUntertitel> {
               child: ExcludeSemantics(
                 child: Center(
                   child: AnimatedSwitcher(
+                    layoutBuilder: mBlendstapel,
                     duration: const Duration(milliseconds: 260),
                     child: text.isEmpty
                         ? const SizedBox.shrink()
                         : DecoratedBox(
                             key: ValueKey(name),
-                            decoration: BoxDecoration(color: const Color(0xD9100D12), borderRadius: BorderRadius.circular(4), border: Border.all(color: MRoh.karteikarte.withValues(alpha: 0.25))),
+                            decoration: BoxDecoration(
+                              color: const Color(0xD9100D12),
+                              borderRadius: BorderRadius.circular(4),
+                              border: Border.all(color: MRoh.karteikarte.withValues(alpha: 0.25)),
+                            ),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                              child: Text('[ $text ]', textAlign: TextAlign.center, style: MPapierSchrift.maschine.copyWith(color: MRoh.karteikarte, decoration: TextDecoration.none)),
+                              child: Text(
+                                '[ $text ]',
+                                textAlign: TextAlign.center,
+                                style: MPapierSchrift.maschine.copyWith(color: MRoh.karteikarte, decoration: TextDecoration.none),
+                              ),
                             ),
                           ),
                   ),
@@ -106,17 +115,13 @@ class KlangtextSchalter extends StatelessWidget {
     final k = Klang.instanz;
     return ValueListenableBuilder(
       valueListenable: k.alsText,
-      builder: (context, an, _) => Row(
-        children: [
-          Expanded(child: ExcludeSemantics(child: Text(l.ton_als_text, style: MPapierSchrift.text))),
-          MSchalter(
-            wert: an,
-            onChanged: (w) => unawaited(k.setzeAlsText(w)),
-            semantik: l.ton_als_text,
-            symbolAn: Icons.closed_caption_rounded,
-            symbolAus: Icons.closed_caption_disabled_rounded,
-          ),
-        ],
+      builder: (context, an, _) => MSchalterZeile(
+        text: l.ton_als_text,
+        wert: an,
+        onChanged: (w) => unawaited(k.setzeAlsText(w)),
+        semantik: l.ton_als_text,
+        symbolAn: Icons.closed_caption_rounded,
+        symbolAus: Icons.closed_caption_disabled_rounded,
       ),
     );
   }

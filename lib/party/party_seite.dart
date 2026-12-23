@@ -136,6 +136,7 @@ class PartyAblauf extends StatelessWidget {
             // Am breiten Bildschirm liegen links die Akte und der Verlauf der Nacht.
             child: MRahmenBeilage(
               beilage: FallBeilage(sitzung: s),
+              streifen: VerlaufStreifen(sitzung: s),
               child: ersatz?.call(s) ?? bildschirm(s, menu: menu, onEnde: onEnde),
             ),
           ),

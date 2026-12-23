@@ -226,7 +226,7 @@ class Verhoer {
 
 enum RaetselArt { schloss, reihe, zuordnen, scheibe, gitter, auswahl, handgriff, schleichen }
 
-/// Ein Rätsel; die Felder je Art liest `raetsel.dart` aus [daten].
+/// Ein Rätsel; die Felder je Art übersetzt `raetselSzene` (lib/handgriffe/raetsel_szene.dart) aus [daten].
 class Raetsel {
   Raetsel(this.daten)
       : id = daten['id'] as String,

@@ -502,26 +502,38 @@ abstract class L {
   /// No description provided for @name_prompt_hint.
   ///
   /// In de, this message translates to:
-  /// **'Name'**
+  /// **'Dein Name'**
   String get name_prompt_hint;
 
   /// No description provided for @name_prompt_title_du.
   ///
   /// In de, this message translates to:
-  /// **'Wie heißt du, Detektiv?'**
+  /// **'Wer ermittelt?'**
   String get name_prompt_title_du;
 
   /// No description provided for @name_prompt_text_du.
   ///
   /// In de, this message translates to:
-  /// **'Dein Name steht ab sofort auf deiner Dienstmarke.'**
+  /// **'Such dir ein Gesicht aus. Hut, Mantel und alles andere änderst du später im Profil.'**
   String get name_prompt_text_du;
 
   /// No description provided for @name_prompt_confirm.
   ///
   /// In de, this message translates to:
-  /// **'Dienstmarke ausstellen'**
+  /// **'Los geht’s'**
   String get name_prompt_confirm;
+
+  /// No description provided for @name_prompt_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine erste Nacht'**
+  String get name_prompt_marke;
+
+  /// No description provided for @name_prompt_gesicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesicht {nummer}'**
+  String name_prompt_gesicht(int nummer);
 
   /// No description provided for @name_edit.
   ///
@@ -3742,7 +3754,7 @@ abstract class L {
   /// No description provided for @stimmen_hinweis.
   ///
   /// In de, this message translates to:
-  /// **'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.'**
+  /// **'Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.'**
   String get stimmen_hinweis;
 
   /// Schalter in der Karte „Stimmen der Geschichte“
@@ -3766,7 +3778,7 @@ abstract class L {
   /// No description provided for @stimmen_fehlen.
   ///
   /// In de, this message translates to:
-  /// **'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.'**
+  /// **'Die Stimmen dazu sind noch nicht auf dem Gerät.'**
   String get stimmen_fehlen;
 
   /// No description provided for @stimmen_kein_netz.
@@ -5263,6 +5275,12 @@ abstract class L {
   /// **'Bereit'**
   String get online_bereit;
 
+  /// Lobby: wie viele Gäste „Bereit“ getippt haben.
+  ///
+  /// In de, this message translates to:
+  /// **'{bereit} von {alle} bereit'**
+  String online_bereit_stand(int bereit, int alle);
+
   /// No description provided for @online_nicht_bereit.
   ///
   /// In de, this message translates to:
@@ -5784,6 +5802,18 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Besetzung'**
   String get online_dossier_besetzung;
+
+  /// No description provided for @online_dossier_aufdecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufdecken'**
+  String get online_dossier_aufdecken;
+
+  /// No description provided for @online_dossier_zudecken.
+  ///
+  /// In de, this message translates to:
+  /// **'Wieder zudecken'**
+  String get online_dossier_zudecken;
 
   /// No description provided for @online_dossier_stempel.
   ///
@@ -8077,6 +8107,54 @@ abstract class L {
   /// **'Nächstes Bild'**
   String get party_intro_naechstes;
 
+  /// No description provided for @fallwand.
+  ///
+  /// In de, this message translates to:
+  /// **'Fallwand'**
+  String get fallwand;
+
+  /// No description provided for @fallwand_titel.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Fallwand'**
+  String get fallwand_titel;
+
+  /// No description provided for @fallwand_tipp.
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Person, dann stehen nur die Funde über sie im Licht.'**
+  String get fallwand_tipp;
+
+  /// No description provided for @anklage_vortreten.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Verdächtigen ansehen'**
+  String get anklage_vortreten;
+
+  /// No description provided for @aufloesung_alle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle auf einen Blick'**
+  String get aufloesung_alle;
+
+  /// No description provided for @wand_zurueck.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get wand_zurueck;
+
+  /// No description provided for @runde_an_den_tisch.
+  ///
+  /// In de, this message translates to:
+  /// **'An den Tisch'**
+  String get runde_an_den_tisch;
+
+  /// No description provided for @runde_erzaehler_nochmal.
+  ///
+  /// In de, this message translates to:
+  /// **'Erzähler nochmal'**
+  String get runde_erzaehler_nochmal;
+
   /// Pinnwand mit den Funden (PC): Hinweis zu den roten Fäden zwischen Zetteln und Verdächtigen
   ///
   /// In de, this message translates to:
@@ -9055,6 +9133,30 @@ abstract class L {
   /// **'Erzähler und Uhr'**
   String get streifzug_rundenstart_unter;
 
+  /// Überschrift über den Treffen der Runde im Streifzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen triffst du?'**
+  String get streifzug_abschnitt_treffen;
+
+  /// Überschrift über den Orten zum Erkunden im Streifzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Was siehst du dir an?'**
+  String get streifzug_abschnitt_orte;
+
+  /// Vorlesetext des Knopfs, der die Rundenuhr im Streifzug startet.
+  ///
+  /// In de, this message translates to:
+  /// **'Rundenuhr starten'**
+  String get streifzug_uhr_start;
+
+  /// Titel der Seite mit der großen Rundenuhr im Streifzug.
+  ///
+  /// In de, this message translates to:
+  /// **'Rundenuhr'**
+  String get streifzug_uhr_titel;
+
   /// Streifzug (M7b): Impulskarte bei einer Befragung: worüber die Figur am Tisch spricht
   ///
   /// In de, this message translates to:
@@ -9370,7 +9472,7 @@ abstract class L {
   /// Noch keine Wahrheit gelöst
   ///
   /// In de, this message translates to:
-  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.'**
+  /// **'In dieser Akte könnten es {n, select, 4{vier Leute} other{{n} Leute}} gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden gibt es hier ein eigenes Nachspiel. Es öffnet sich, sobald die Anklage stimmt.'**
   String wahrheit_hinweis_start(String n);
 
   /// Einige, aber nicht alle Wahrheiten gelöst
@@ -9382,19 +9484,19 @@ abstract class L {
   /// Alle Wahrheiten gelöst
   ///
   /// In de, this message translates to:
-  /// **'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.'**
+  /// **'Alle Nachspiele sind offen. Mehr weiß niemand über diese Akte.'**
   String get wahrheit_hinweis_alle;
 
   /// Akte mit nur einem Täter, noch nicht gelöst
   ///
   /// In de, this message translates to:
-  /// **'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.'**
+  /// **'Hier steht, wie es danach weiterging. Das Nachspiel öffnet sich, sobald die Anklage stimmt.'**
   String get wahrheit_hinweis_eine;
 
   /// Akte mit nur einem Täter, gelöst
   ///
   /// In de, this message translates to:
-  /// **'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.'**
+  /// **'Das Nachspiel ist offen. Tippe auf das Bild, um es zu lesen.'**
   String get wahrheit_hinweis_eine_offen;
 
   /// Gelöste Wahrheiten einer Akte
@@ -9424,13 +9526,13 @@ abstract class L {
   /// Unter einem offenen Umschlag, dessen Nachspiel gerade daliegt
   ///
   /// In de, this message translates to:
-  /// **'Weglegen'**
+  /// **'Schließen'**
   String get wahrheit_weglegen;
 
   /// Für Bildschirmleser
   ///
   /// In de, this message translates to:
-  /// **'Offener Umschlag: {name}'**
+  /// **'Nachspiel: {name}'**
   String wahrheit_umschlag_offen(String name);
 
   /// Belohnungsseite: Kopf über dem Nachspiel
@@ -10519,6 +10621,18 @@ abstract class L {
   /// **'{tage, plural, one{1 Tag} other{{tage} Tage}} in Folge gelöst'**
   String tagesfall_serie(int tage);
 
+  /// Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter
+  ///
+  /// In de, this message translates to:
+  /// **'Drück eine Taste'**
+  String get titel_taste;
+
+  /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
+  ///
+  /// In de, this message translates to:
+  /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
+  String detektei_akte_stand(int abende, int punkte);
+
   /// No description provided for @solo_genug_gehoert.
   ///
   /// In de, this message translates to:
@@ -10560,6 +10674,1368 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Fürs Notizbuch'**
   String get solo_notiert;
+
+  /// No description provided for @start_spielen.
+  ///
+  /// In de, this message translates to:
+  /// **'Spielen'**
+  String get start_spielen;
+
+  /// No description provided for @start_ansehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Akte ansehen'**
+  String get start_ansehen;
+
+  /// No description provided for @start_akte_nummer.
+  ///
+  /// In de, this message translates to:
+  /// **'Akte {n}'**
+  String start_akte_nummer(String n);
+
+  /// No description provided for @start_eigener_abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigenen Abend planen'**
+  String get start_eigener_abend;
+
+  /// Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt
+  ///
+  /// In de, this message translates to:
+  /// **'Hand'**
+  String get handgriff_hand;
+
+  /// Nahaufnahme: Werkzeug
+  ///
+  /// In de, this message translates to:
+  /// **'Lupe'**
+  String get handgriff_lupe;
+
+  /// Nahaufnahme: Werkzeug, eine Taschenlampe
+  ///
+  /// In de, this message translates to:
+  /// **'Lampe'**
+  String get handgriff_lampe;
+
+  /// Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht
+  ///
+  /// In de, this message translates to:
+  /// **'UV-Licht'**
+  String get handgriff_uv;
+
+  /// Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt
+  ///
+  /// In de, this message translates to:
+  /// **'Pinsel'**
+  String get handgriff_pinsel;
+
+  /// Handgriff: Knopf für eine kleine Hilfe
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp'**
+  String get handgriff_tipp;
+
+  /// Handgriff: Szene verlassen, ohne sie zu lösen
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get handgriff_zurueck;
+
+  /// Handgriff: gefundene Spur einpacken
+  ///
+  /// In de, this message translates to:
+  /// **'Sichern'**
+  String get handgriff_sichern;
+
+  /// Handgriff: Szene ist geschafft
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get handgriff_weiter;
+
+  /// Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get handgriff_genug;
+
+  /// Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind
+  ///
+  /// In de, this message translates to:
+  /// **'Alles gesichert'**
+  String get handgriff_alles;
+
+  /// Handgriff: Überschrift am Ende
+  ///
+  /// In de, this message translates to:
+  /// **'Geschafft'**
+  String get handgriff_geschafft;
+
+  /// Tipp der Nahaufnahme: Die Spur liegt offen da
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh hier genauer hin.'**
+  String get handgriff_tipp_offen;
+
+  /// Tipp der Nahaufnahme: Etwas verdeckt die Spur
+  ///
+  /// In de, this message translates to:
+  /// **'Hier liegt etwas darunter.'**
+  String get handgriff_tipp_unter;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist winzig. Nimm die Lupe.'**
+  String get handgriff_tipp_lupe;
+
+  /// Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Lampe schräg daneben.'**
+  String get handgriff_tipp_lampe;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.'**
+  String get handgriff_tipp_uv;
+
+  /// Tipp der Nahaufnahme
+  ///
+  /// In de, this message translates to:
+  /// **'Wisch hier vorsichtig frei.'**
+  String get handgriff_tipp_pinsel;
+
+  /// Hilfe beim zerrissenen Brief, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Stücke zusammen. Antippen dreht sie.'**
+  String get handgriff_brief_hilfe;
+
+  /// Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Stelle verrät etwas? Tippe sie an.'**
+  String get handgriff_brief_lesen;
+
+  /// Antwort auf eine falsche Stelle im Brief
+  ///
+  /// In de, this message translates to:
+  /// **'Daran ist nichts Auffälliges.'**
+  String get handgriff_brief_nichts;
+
+  /// Tipp beim zerrissenen Brief: ein Stück wird angelegt
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Stück gehört hierher.'**
+  String get handgriff_tipp_lege;
+
+  /// Tipp beim Lesen des Briefs
+  ///
+  /// In de, this message translates to:
+  /// **'Lies diese Stelle noch einmal.'**
+  String get handgriff_tipp_lies;
+
+  /// Hilfe beim Fingerabdruck, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.'**
+  String get handgriff_abdruck_hilfe;
+
+  /// Antippen eines unbrauchbaren Fingerabdrucks
+  ///
+  /// In de, this message translates to:
+  /// **'Verwischt. Damit lässt sich nichts anfangen.'**
+  String get handgriff_abdruck_verwischt;
+
+  /// Auftrag beim Vergleich mit der Kartei
+  ///
+  /// In de, this message translates to:
+  /// **'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.'**
+  String get handgriff_abdruck_vergleichen;
+
+  /// Falsche Karte gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Rillen laufen anders. Das ist ein anderer Finger.'**
+  String get handgriff_abdruck_falsch;
+
+  /// Zu früh gesagt, dass keine Karte passt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh genauer hin. Eine Karte passt.'**
+  String get handgriff_abdruck_doch;
+
+  /// Knopf: diese Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Passt'**
+  String get handgriff_abdruck_passt;
+
+  /// Knopf: keine Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Keine passt'**
+  String get handgriff_abdruck_keiner;
+
+  /// Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht in der Kartei'**
+  String get handgriff_abdruck_fremd;
+
+  /// Beschriftung der Karte mit dem gefundenen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Tatort'**
+  String get handgriff_abdruck_tatort;
+
+  /// Knopf: vorige Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorige'**
+  String get handgriff_vorige;
+
+  /// Knopf: nächste Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste'**
+  String get handgriff_naechste;
+
+  /// Tipp beim Fingerabdruck: hier ist einer
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube hier.'**
+  String get handgriff_tipp_staub;
+
+  /// Tipp beim Fingerabdruck: diesen abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser ist klar genug. Tippe ihn an.'**
+  String get handgriff_tipp_abziehen;
+
+  /// Tipp beim Vergleich: eine falsche Karte wird durchgestrichen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte scheidet aus.'**
+  String get handgriff_tipp_karte;
+
+  /// Hilfe beim Tathergang, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.'**
+  String get handgriff_tat_hilfe;
+
+  /// Knopf und Überschrift: was die Zeugen gesagt haben
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get handgriff_tat_aussagen;
+
+  /// Knopf: den Tathergang ablaufen lassen
+  ///
+  /// In de, this message translates to:
+  /// **'Abspielen'**
+  String get handgriff_tat_los;
+
+  /// Einwand beim Abspielen, die Figur steht falsch
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war woanders.'**
+  String handgriff_tat_woanders(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur ist nicht aufgestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} fehlt noch.'**
+  String handgriff_tat_fehlt(String zeit, String name);
+
+  /// Einwand beim Abspielen, die Figur gehört nicht in den Raum
+  ///
+  /// In de, this message translates to:
+  /// **'{zeit}: {name} war gar nicht hier.'**
+  String handgriff_tat_nichthier(String zeit, String name);
+
+  /// Überschrift, wenn der Tathergang stimmt
+  ///
+  /// In de, this message translates to:
+  /// **'So war es'**
+  String get handgriff_tat_stimmt;
+
+  /// Tipp beim Tathergang: eine Figur wird richtig hingestellt
+  ///
+  /// In de, this message translates to:
+  /// **'{name} gehört um diese Zeit hierher.'**
+  String handgriff_tipp_figur(String name);
+
+  /// Tipp beim Tathergang: eine Figur wird weggenommen
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war um diese Zeit nicht hier.'**
+  String handgriff_tipp_weg(String name);
+
+  /// Handgriff: so viele Spuren sind gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {m}'**
+  String handgriff_stand(int n, int m);
+
+  /// Fenster für heimliche Zettel und Zwischenrufe im Online-Abend.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Tisch'**
+  String get zettel_titel;
+
+  /// Beschriftung des Knopfes, der die Zettel öffnet.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel und Zwischenrufe'**
+  String get zettel_knopf;
+
+  /// Papierecke am Bildrand, wenn ungelesene Zettel da sind.
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =1{Ein Zettel für dich} other{{zahl} Zettel für dich}}'**
+  String zettel_fuer_dich(int zahl);
+
+  /// Kurze Meldung für alle, wenn jemand jemandem heimlich etwas zusteckt.
+  ///
+  /// In de, this message translates to:
+  /// **'Unter dem Tisch wandert ein Zettel.'**
+  String get zettel_unterwegs;
+
+  /// Papierecke in der Auflösung: Jetzt sehen alle jeden Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Zettel liegen offen'**
+  String get zettel_alle_offen;
+
+  /// Titel des Fensters in der Auflösung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zettel des Abends'**
+  String get zettel_alle_titel;
+
+  /// In der Auflösung, wenn niemand einen Zettel geschrieben hat.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute Abend blieb alles über dem Tisch.'**
+  String get zettel_alle_keine;
+
+  /// Überschrift über den erhaltenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'Für dich'**
+  String get zettel_post;
+
+  /// Ansage für Vorleseprogramme auf einem zugefalteten Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel auffalten'**
+  String get zettel_auffalten;
+
+  /// Überschrift über dem Schreiben eines Zettels.
+  ///
+  /// In de, this message translates to:
+  /// **'Zettel zustecken'**
+  String get zettel_schreiben;
+
+  /// Regel unter der Überschrift.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.'**
+  String get zettel_hinweis;
+
+  /// Wie viele Zettel dieser Platz noch schreiben darf.
+  ///
+  /// In de, this message translates to:
+  /// **'{zahl, plural, =0{Kein Zettel mehr in dieser Runde} =1{Noch ein Zettel in dieser Runde} other{Noch {zahl} Zettel in dieser Runde}}'**
+  String zettel_rest(int zahl);
+
+  /// Auswahl des Empfängers.
+  ///
+  /// In de, this message translates to:
+  /// **'An wen?'**
+  String get zettel_an;
+
+  /// Auswahl des Satzes.
+  ///
+  /// In de, this message translates to:
+  /// **'Was steht darauf?'**
+  String get zettel_was;
+
+  /// Auswahl der Figur im Satz.
+  ///
+  /// In de, this message translates to:
+  /// **'Wen meinst du?'**
+  String get zettel_wer;
+
+  /// Auswahl des Raums im Satz.
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Ort?'**
+  String get zettel_wo;
+
+  /// Schalter: Der Empfänger erfährt, von wem der Zettel ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit deinem Namen unterschreiben'**
+  String get zettel_unterschreiben;
+
+  /// Knopf, der den Zettel abschickt.
+  ///
+  /// In de, this message translates to:
+  /// **'Zustecken'**
+  String get zettel_zustecken;
+
+  /// Kurze Meldung nach dem Abschicken.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugesteckt.'**
+  String get zettel_zugesteckt;
+
+  /// Unter einem Zettel, dessen Absender geheim ist.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Unterschrift'**
+  String get zettel_ohne_namen;
+
+  /// Wann ein Zettel zugesteckt wurde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {runde}'**
+  String zettel_runde(int runde);
+
+  /// Absender und Empfänger in der Auflösung.
+  ///
+  /// In de, this message translates to:
+  /// **'{von} an {an}'**
+  String zettel_von_an(String von, String an);
+
+  /// Unter den eigenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat deinen Zettel gelesen'**
+  String zettel_an_gelesen(String name);
+
+  /// Unter den eigenen Zetteln.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} hat deinen Zettel noch nicht gelesen'**
+  String zettel_an_ungelesen(String name);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich weiß, was du getan hast.'**
+  String get zettel_satz_weissWas;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du lügst.'**
+  String get zettel_satz_luegst;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich sage nichts. Noch nicht.'**
+  String get zettel_satz_schweige;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe einen Vorschlag für dich.'**
+  String get zettel_satz_angebot;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Hilf mir, dann helfe ich dir.'**
+  String get zettel_satz_hilfe;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Lass uns zusammenhalten.'**
+  String get zettel_satz_zusammen;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wirst beobachtet.'**
+  String get zettel_satz_beobachtet;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Lenk die anderen ab.'**
+  String get zettel_satz_ablenken;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Es tut mir leid.'**
+  String get zettel_satz_verzeih;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Danke. Das vergesse ich dir nicht.'**
+  String get zettel_satz_danke;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ja.'**
+  String get zettel_satz_ja;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nein.'**
+  String get zettel_satz_nein;
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Trau {figur} nicht.'**
+  String zettel_satz_traueNicht(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur} lügt.'**
+  String zettel_satz_luegt(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich habe {figur} gesehen.'**
+  String zettel_satz_gesehen(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Frag {figur} noch einmal.'**
+  String zettel_satz_fragNoch(String figur);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Treffpunkt: {ort}.'**
+  String zettel_satz_treffen(String ort);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Schau noch einmal nach. Ort: {ort}.'**
+  String zettel_satz_schauNach(String ort);
+
+  /// Satz auf einem Zettel.
+  ///
+  /// In de, this message translates to:
+  /// **'{figur} war dort. Ort: {ort}.'**
+  String zettel_satz_warDort(String figur, String ort);
+
+  /// Überschrift über den Zwischenrufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dazwischenrufen'**
+  String get ruf_titel;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Oho!'**
+  String get ruf_oh;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Verdächtig!'**
+  String get ruf_verdacht;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Unsinn!'**
+  String get ruf_unsinn;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Bravo!'**
+  String get ruf_bravo;
+
+  /// Zwischenruf.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruhe!'**
+  String get ruf_ruhe;
+
+  /// Meldung, wenn die Zettel der Runde verbraucht sind.
+  ///
+  /// In de, this message translates to:
+  /// **'In dieser Runde hast du keinen Zettel mehr.'**
+  String get online_fehler_zettel_leer;
+
+  /// Meldung bei zu schnellen Zwischenrufen.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen Moment, gleich darfst du wieder rufen.'**
+  String get online_fehler_zu_schnell;
+
+  /// Reiter im Profil: Kleidung und Klasse.
+  ///
+  /// In de, this message translates to:
+  /// **'Detektiv'**
+  String get profil_reiter_detektiv;
+
+  /// Reiter im Profil: die Plattenkiste.
+  ///
+  /// In de, this message translates to:
+  /// **'Musik'**
+  String get profil_reiter_musik;
+
+  /// Reiter im Profil: Sprache, Ton, Bildschirm, Spielstand.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstellungen'**
+  String get profil_reiter_einstellungen;
+
+  /// Überschrift über den Erfolgen im Profil.
+  ///
+  /// In de, this message translates to:
+  /// **'Medaillen'**
+  String get profil_medaillen;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kleidung'**
+  String get profil_fach_kleidung;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesicht'**
+  String get profil_fach_gesicht;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Haare'**
+  String get profil_fach_haare;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussehen auswürfeln'**
+  String get profil_wuerfeln;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Schal'**
+  String get profil_schal;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Züge'**
+  String get profil_zuege;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Markant'**
+  String get profil_zuege_markant;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Weich'**
+  String get profil_zuege_weich;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Hautton'**
+  String get profil_haut;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Bart'**
+  String get profil_bart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne'**
+  String get profil_bart_ohne;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnurrbart'**
+  String get profil_bart_schnurrbart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Vollbart'**
+  String get profil_bart_vollbart;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Brille'**
+  String get profil_brille;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Frisur'**
+  String get profil_frisur;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Haarfarbe'**
+  String get profil_haarfarbe;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurz'**
+  String get profil_frisur_kurz;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Scheitel'**
+  String get profil_frisur_seitenscheitel;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Gekämmt'**
+  String get profil_frisur_zurueck;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Locken'**
+  String get profil_frisur_locken;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Lang'**
+  String get profil_frisur_lang;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Zopf'**
+  String get profil_frisur_zopf;
+
+  /// Profil, Aussehen des eigenen Detektivs.
+  ///
+  /// In de, this message translates to:
+  /// **'Glatze'**
+  String get profil_frisur_glatze;
+
+  /// Farbfeld für Haut oder Haar, nur für Vorleseprogramme.
+  ///
+  /// In de, this message translates to:
+  /// **'Ton {n}'**
+  String profil_ton(int n);
+
+  /// No description provided for @karten_blatt_vorige.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorige Karte'**
+  String get karten_blatt_vorige;
+
+  /// No description provided for @karten_blatt_naechste.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste Karte'**
+  String get karten_blatt_naechste;
+
+  /// Hilfe beim Schlossknacken, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Halte einen Stift gedrückt und schieb ihn langsam hoch.'**
+  String get handgriff_dietrich_hilfe;
+
+  /// Schlossknacken: dieser Stift ist noch nicht dran
+  ///
+  /// In de, this message translates to:
+  /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
+  String get handgriff_dietrich_locker;
+
+  /// Schlossknacken: der Stift ist hoch genug
+  ///
+  /// In de, this message translates to:
+  /// **'Klick. Jetzt loslassen.'**
+  String get handgriff_dietrich_klick;
+
+  /// Schlossknacken: der Stift wurde zu hoch gedrückt
+  ///
+  /// In de, this message translates to:
+  /// **'Zu weit. Ein Stift ist wieder gefallen.'**
+  String get handgriff_dietrich_zuweit;
+
+  /// Tipp beim Schlossknacken
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Stift klemmt. Schieb ihn bis zur Linie.'**
+  String get handgriff_tipp_stift;
+
+  /// Hilfe am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh langsam und achte auf den lauten Klick.'**
+  String get handgriff_tresor_hilfe;
+
+  /// Hilfe am Tresor, wenn man die Zahlen kennt
+  ///
+  /// In de, this message translates to:
+  /// **'Stell die Zahlen nacheinander ein.'**
+  String get handgriff_tresor_code;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach rechts drehen'**
+  String get handgriff_tresor_rechts;
+
+  /// Drehrichtung am Tresorrad
+  ///
+  /// In de, this message translates to:
+  /// **'Nach links drehen'**
+  String get handgriff_tresor_links;
+
+  /// Knopf am Tresor: diese Zahl gilt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier'**
+  String get handgriff_tresor_nehmen;
+
+  /// Tresor: eine Zahl ist gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zahl sitzt. Jetzt andersherum.'**
+  String get handgriff_tresor_sitzt;
+
+  /// Tresor: das war nicht die richtige Stelle
+  ///
+  /// In de, this message translates to:
+  /// **'Hier klickt nichts. Such weiter.'**
+  String get handgriff_tresor_nichts;
+
+  /// Tresor: die Zahlenfolge stimmt nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Der Griff sitzt fest. Noch einmal von vorn.'**
+  String get handgriff_tresor_falsch;
+
+  /// Tresor: das Rad wird zu schnell gedreht
+  ///
+  /// In de, this message translates to:
+  /// **'Zu schnell. So hörst du nichts.'**
+  String get handgriff_tresor_schnell;
+
+  /// Knopf und Überschrift: was man schon weiß
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen'**
+  String get handgriff_notizen;
+
+  /// Tipp am Tresor beim Lauschen
+  ///
+  /// In de, this message translates to:
+  /// **'Lausch zwischen {von} und {bis}.'**
+  String handgriff_tipp_zahl(String von, String bis);
+
+  /// Tipp am Tresor, wenn man die Zahlen kennen kann
+  ///
+  /// In de, this message translates to:
+  /// **'Die {nr}. Zahl ist {zahl}.'**
+  String handgriff_tipp_code(String nr, String zahl);
+
+  /// Belauschen: noch zu weit weg, man versteht nichts
+  ///
+  /// In de, this message translates to:
+  /// **'Geh näher heran, aber bleib aus den gelben Blickfeldern.'**
+  String get schleichen_lauschen_naeher;
+
+  /// Belauschen: nah genug, bevor das erste Wort fällt
+  ///
+  /// In de, this message translates to:
+  /// **'Du verstehst jedes Wort. Bleib, wo du bist.'**
+  String get schleichen_lauschen_weiter;
+
+  /// Belauschen und Folgen: Warnung kurz vor einem Blick
+  ///
+  /// In de, this message translates to:
+  /// **'Gleich dreht sich jemand um!'**
+  String get schleichen_gleich;
+
+  /// Belauschen und Folgen: Der Detektiv wird gerade gesehen
+  ///
+  /// In de, this message translates to:
+  /// **'Weg aus dem Blickfeld, schnell!'**
+  String get schleichen_gesehen;
+
+  /// Folgen: alles in Ordnung
+  ///
+  /// In de, this message translates to:
+  /// **'Bleib dran, aber nicht zu dicht.'**
+  String get schleichen_folgen_weiter;
+
+  /// Folgen: Die Person ist weit voraus
+  ///
+  /// In de, this message translates to:
+  /// **'Beeil dich, sonst ist {name} weg.'**
+  String schleichen_folgen_naeher(String name);
+
+  /// Folgen: Die Person ist fast außer Reichweite
+  ///
+  /// In de, this message translates to:
+  /// **'Du verlierst {name}. Folge den Fußspuren!'**
+  String schleichen_folgen_kalt(String name);
+
+  /// Belauschen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast alles gehört.'**
+  String get schleichen_belauscht;
+
+  /// Folgen: Ende, gelungen
+  ///
+  /// In de, this message translates to:
+  /// **'Du weißt jetzt, wohin {name} wollte.'**
+  String schleichen_gefolgt(String name);
+
+  /// Belauschen und Folgen: Ende, entdeckt
+  ///
+  /// In de, this message translates to:
+  /// **'Man hat dich bemerkt.'**
+  String get schleichen_entdeckt;
+
+  /// Folgen: Ende, Spur verloren
+  ///
+  /// In de, this message translates to:
+  /// **'{name} ist verschwunden.'**
+  String schleichen_verloren(String name);
+
+  /// Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst nachsehen'**
+  String get selbst_knopf;
+
+  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'**
+  String get selbst_folge;
+
+  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“, wenn gründlich gesucht wird
+  ///
+  /// In de, this message translates to:
+  /// **'Du suchst gründlich: Ein Tipp ist frei.'**
+  String get selbst_folge_gruendlich;
+
+  /// Ergebnis nach dem Selbstsuchen: Erfolg
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefunden, ganz ohne Hilfe'**
+  String get selbst_gefunden;
+
+  /// Ergebnis nach dem Selbstsuchen: Teilerfolg
+  ///
+  /// In de, this message translates to:
+  /// **'Selbst gefunden, mit etwas Hilfe'**
+  String get selbst_mit_hilfe;
+
+  /// Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)
+  ///
+  /// In de, this message translates to:
+  /// **'selbst nachgesehen'**
+  String get selbst_protokoll;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.'**
+  String get handgriff_band_hilfe;
+
+  /// Handgriff Tonband: goldener Knopf, hier wurde geschnitten
+  ///
+  /// In de, this message translates to:
+  /// **'Schnitt'**
+  String get handgriff_band_schnitt;
+
+  /// Handgriff Tonband: an dieser Stelle ist kein Schnitt
+  ///
+  /// In de, this message translates to:
+  /// **'Hier läuft die Uhr gleichmäßig. Such weiter.'**
+  String get handgriff_band_nichts;
+
+  /// Handgriff Tonband: Schnitt gefunden
+  ///
+  /// In de, this message translates to:
+  /// **'Ja. Hier hat jemand geschnitten.'**
+  String get handgriff_band_gefunden;
+
+  /// Handgriff Tonband: zweite Aufgabe
+  ///
+  /// In de, this message translates to:
+  /// **'Welcher Schnipsel passt? Hör auf die Uhr.'**
+  String get handgriff_band_schnipsel;
+
+  /// Handgriff Tonband: goldener Knopf, Schnipsel festkleben
+  ///
+  /// In de, this message translates to:
+  /// **'Einkleben'**
+  String get handgriff_band_kleben;
+
+  /// Handgriff Tonband: falscher Schnipsel
+  ///
+  /// In de, this message translates to:
+  /// **'Die Uhr stolpert noch immer. Es ist ein anderer.'**
+  String get handgriff_band_falsch;
+
+  /// Handgriff Tonband: halbes Tempo
+  ///
+  /// In de, this message translates to:
+  /// **'Langsam'**
+  String get handgriff_band_langsam;
+
+  /// Handgriff Tonband: Tipp zur Schnittstelle
+  ///
+  /// In de, this message translates to:
+  /// **'Irgendwo in diesem hellen Stück.'**
+  String get handgriff_band_tipp;
+
+  /// Handgriff Tonband: Tipp zum richtigen Schnipsel
+  ///
+  /// In de, this message translates to:
+  /// **'Hör dir diesen noch einmal an.'**
+  String get handgriff_band_tipp_teil;
+
+  /// Handgriff Tonband: das vollständige Band läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt alles, ohne Lücke.'**
+  String get handgriff_band_ganz;
+
+  /// Handgriff Klavier: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.'**
+  String get handgriff_klavier_hilfe;
+
+  /// Handgriff Klavier: goldener Knopf, Melodie vorspielen
+  ///
+  /// In de, this message translates to:
+  /// **'Anhören'**
+  String get handgriff_klavier_hoeren;
+
+  /// Handgriff Klavier: goldener Knopf, Melodie wieder vorspielen
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal'**
+  String get handgriff_klavier_nochmal;
+
+  /// Handgriff Klavier: man ist an der Reihe
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt du.'**
+  String get handgriff_klavier_du;
+
+  /// Handgriff Klavier: falscher Ton
+  ///
+  /// In de, this message translates to:
+  /// **'Knapp daneben. Hör noch einmal hin.'**
+  String get handgriff_klavier_falsch;
+
+  /// Handgriff Klavier: Runde geschafft
+  ///
+  /// In de, this message translates to:
+  /// **'Gut. Und weiter.'**
+  String get handgriff_klavier_weiter;
+
+  /// Handgriff Klavier: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Taste kommt als Nächste.'**
+  String get handgriff_klavier_tipp;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.'**
+  String get handgriff_stimme_hilfe;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Tempo'**
+  String get handgriff_stimme_tempo;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Rauschen'**
+  String get handgriff_stimme_rauschen;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Brummen'**
+  String get handgriff_stimme_brummen;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt ist die Stimme klar.'**
+  String get handgriff_stimme_klar;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleichen'**
+  String get handgriff_stimme_weiter;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Wer ist das am Telefon?'**
+  String get handgriff_stimme_frage;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.'**
+  String get handgriff_stimme_vergleich;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Anruf'**
+  String get handgriff_stimme_anruf;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Keine davon'**
+  String get handgriff_stimme_keine;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist die Stimme'**
+  String get handgriff_stimme_wahl;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Nein. An der Naht passt nichts zusammen.'**
+  String get handgriff_stimme_falsch;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh am Tempo bis zu dem goldenen Punkt.'**
+  String get handgriff_stimme_tipp_tempo;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh diesen Knopf bis zu dem goldenen Punkt.'**
+  String get handgriff_stimme_tipp_regler;
+
+  /// Handgriff Tonband: erste Anleitung
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Stimme kannst du streichen.'**
+  String get handgriff_stimme_tipp_weg;
+
+  /// Klangpult: Reiter mit den Schritten des Abends
+  ///
+  /// In de, this message translates to:
+  /// **'Ablauf'**
+  String get pult_reiter_ablauf;
+
+  /// Klangpult: Knopf, der zum nächsten Schritt des Abends springt
+  ///
+  /// In de, this message translates to:
+  /// **'Nächster Schritt'**
+  String get pult_naechster;
+
+  /// Notizbuch: Filter über alle Personen
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get notizbuch_alle;
+
+  /// Notizbuch: Reiter mit den Antworten und Aussagen
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get notizbuch_aussagen;
+
+  /// Notizbuch: Reiter mit den Funden
+  ///
+  /// In de, this message translates to:
+  /// **'Funde'**
+  String get notizbuch_funde;
+
+  /// Notizbuch: Reiter mit dem Würfelprotokoll
+  ///
+  /// In de, this message translates to:
+  /// **'Würfe'**
+  String get notizbuch_wuerfe;
+
+  /// Notizbuch: Hinweis über den Gesichtern zum Filtern
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.'**
+  String get notizbuch_filter;
+
+  /// Notizbuch: Mit gewählter Person gibt es in diesem Teil keinen Eintrag
+  ///
+  /// In de, this message translates to:
+  /// **'Zu {name} steht hier noch nichts.'**
+  String notizbuch_nichts(String name);
+
+  /// Fall des Tages, unter dem Absatz: Sätze lassen sich mit dem Textmarker anstreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf einen Satz, um ihn anzustreichen.'**
+  String get tagesfall_markieren;
+
+  /// Reihe legen: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Zettel in die richtige Reihenfolge.'**
+  String get handgriff_reihe_hilfe;
+
+  /// Fäden spannen: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinde mit Fäden, was zusammengehört.'**
+  String get handgriff_faeden_hilfe;
+
+  /// Stempeln: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl, plural, =1{Stemple die eine Antwort, die passt.} =2{Stemple die zwei Antworten, die passen.} other{Stemple die {anzahl} Antworten, die passen.}}'**
+  String handgriff_stempel_hilfe(int anzahl);
+
+  /// Stempeln: Es sind schon alle Abdrücke vergeben
+  ///
+  /// In de, this message translates to:
+  /// **'Nimm erst einen Abdruck weg. Tippe ihn dazu an.'**
+  String get handgriff_stempel_voll;
+
+  /// Stempeln: Vorlesetext für einen Zettel mit Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'{text}, gestempelt'**
+  String handgriff_stempel_an(String text);
+
+  /// Fäden spannen: Vorlesetext für eine verbundene Karte
+  ///
+  /// In de, this message translates to:
+  /// **'{karte}, verbunden mit: {andere}'**
+  String handgriff_faden_an(String karte, String andere);
+
+  /// Pinnwand: Knopf, wenn alles hängt
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfen'**
+  String get handgriff_wand_pruefen;
+
+  /// Pinnwand: Die Lösung stimmt noch nicht
+  ///
+  /// In de, this message translates to:
+  /// **'Da passt noch etwas nicht.'**
+  String get handgriff_wand_nicht;
+
+  /// Reihe legen: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Alles mit goldener Nadel stimmt.'**
+  String get handgriff_tipp_reihe;
+
+  /// Fäden spannen: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Der Faden mit den goldenen Nadeln stimmt.'**
+  String get handgriff_tipp_faden;
+
+  /// Stempeln: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Ein falscher Zettel ist abgefallen.'**
+  String get handgriff_tipp_faellt;
+
+  /// Zahlenschloss: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die Rädchen und drück dann auf den Bügel.'**
+  String get handgriff_raedchen_hilfe;
+
+  /// Zahlenschloss: Vorlesetext für ein Rädchen
+  ///
+  /// In de, this message translates to:
+  /// **'Rädchen {n}'**
+  String handgriff_raedchen(int n);
+
+  /// Zahlenschloss: Knopf
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get handgriff_oeffnen;
+
+  /// Zahlenschloss: Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Das Rädchen mit dem goldenen Rand stimmt.'**
+  String get handgriff_tipp_raedchen;
+
+  /// Geheimscheibe: Auftrag
+  ///
+  /// In de, this message translates to:
+  /// **'Dreh die innere Scheibe, bis man den Text lesen kann.'**
+  String get handgriff_scheibe_hilfe;
+
+  /// Geheimscheibe: Vorlesetext, der Wert ist der entzifferte Text
+  ///
+  /// In de, this message translates to:
+  /// **'Geheimscheibe'**
+  String get handgriff_scheibe;
+
+  /// Geheimscheibe: erster Tipp
+  ///
+  /// In de, this message translates to:
+  /// **'Das erste Wort beginnt mit {buchstabe}.'**
+  String handgriff_tipp_scheibe(String buchstabe);
+
+  /// Geheimscheibe: zweiter Tipp, die Scheibe steht richtig
+  ///
+  /// In de, this message translates to:
+  /// **'So lässt es sich lesen.'**
+  String get handgriff_tipp_scheibe_da;
 
   /// No description provided for @ermittlung_weiter.
   ///
@@ -10909,491 +12385,35 @@ abstract class L {
   /// **'Bericht schreiben'**
   String get ermittlung_bericht_schreiben;
 
-  /// Kampagnenliste, handschriftlich auf der Mappe einer schon gespielten Akte
-  ///
-  /// In de, this message translates to:
-  /// **'{abende, plural, one{{punkte} von 9 Punkten} other{am besten {punkte} von 9}}'**
-  String detektei_akte_stand(int abende, int punkte);
-
-  /// Titelbild am PC: jede Taste, jeder Controllerknopf und jeder Klick geht weiter
-  ///
-  /// In de, this message translates to:
-  /// **'Drück eine Taste'**
-  String get titel_taste;
-
-  /// No description provided for @titel_wer.
-  ///
-  /// In de, this message translates to:
-  /// **'Wer?'**
-  String get titel_wer;
-
-  /// No description provided for @titel_warum.
-  ///
-  /// In de, this message translates to:
-  /// **'Warum?'**
-  String get titel_warum;
-
-  /// No description provided for @titel_womit.
-  ///
-  /// In de, this message translates to:
-  /// **'Womit?'**
-  String get titel_womit;
-
-  /// Nahaufnahme: Werkzeug, mit dem man Dinge wegschiebt und aufhebt
-  ///
-  /// In de, this message translates to:
-  /// **'Hand'**
-  String get handgriff_hand;
-
-  /// Nahaufnahme: Werkzeug
-  ///
-  /// In de, this message translates to:
-  /// **'Lupe'**
-  String get handgriff_lupe;
-
-  /// Nahaufnahme: Werkzeug, eine Taschenlampe
-  ///
-  /// In de, this message translates to:
-  /// **'Lampe'**
-  String get handgriff_lampe;
-
-  /// Nahaufnahme: Werkzeug, eine Lampe mit unsichtbarem Licht
-  ///
-  /// In de, this message translates to:
-  /// **'UV-Licht'**
-  String get handgriff_uv;
-
-  /// Nahaufnahme: Werkzeug, mit dem man Staub, Sand oder Schnee wegwischt
-  ///
-  /// In de, this message translates to:
-  /// **'Pinsel'**
-  String get handgriff_pinsel;
-
-  /// Handgriff: Knopf für eine kleine Hilfe
-  ///
-  /// In de, this message translates to:
-  /// **'Tipp'**
-  String get handgriff_tipp;
-
-  /// Handgriff: Szene verlassen, ohne sie zu lösen
-  ///
-  /// In de, this message translates to:
-  /// **'Zurück'**
-  String get handgriff_zurueck;
-
-  /// Handgriff: gefundene Spur einpacken
-  ///
-  /// In de, this message translates to:
-  /// **'Sichern'**
-  String get handgriff_sichern;
-
-  /// Handgriff: Szene ist geschafft
-  ///
-  /// In de, this message translates to:
-  /// **'Weiter'**
-  String get handgriff_weiter;
-
-  /// Nahaufnahme: Das Wichtige ist gefunden, man darf aufhören oder weitersuchen
-  ///
-  /// In de, this message translates to:
-  /// **'Fertig'**
-  String get handgriff_genug;
-
-  /// Nahaufnahme: Überschrift, wenn alle Spuren gefunden sind
-  ///
-  /// In de, this message translates to:
-  /// **'Alles gesichert'**
-  String get handgriff_alles;
-
-  /// Handgriff: Überschrift am Ende
-  ///
-  /// In de, this message translates to:
-  /// **'Geschafft'**
-  String get handgriff_geschafft;
-
-  /// Tipp der Nahaufnahme: Die Spur liegt offen da
-  ///
-  /// In de, this message translates to:
-  /// **'Sieh hier genauer hin.'**
-  String get handgriff_tipp_offen;
-
-  /// Tipp der Nahaufnahme: Etwas verdeckt die Spur
-  ///
-  /// In de, this message translates to:
-  /// **'Hier liegt etwas darunter.'**
-  String get handgriff_tipp_unter;
-
-  /// Tipp der Nahaufnahme
-  ///
-  /// In de, this message translates to:
-  /// **'Das ist winzig. Nimm die Lupe.'**
-  String get handgriff_tipp_lupe;
-
-  /// Tipp der Nahaufnahme: Vertiefungen sieht man nur im seitlichen Licht
-  ///
-  /// In de, this message translates to:
-  /// **'Halte die Lampe schräg daneben.'**
-  String get handgriff_tipp_lampe;
-
-  /// Tipp der Nahaufnahme
-  ///
-  /// In de, this message translates to:
-  /// **'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.'**
-  String get handgriff_tipp_uv;
-
-  /// Tipp der Nahaufnahme
-  ///
-  /// In de, this message translates to:
-  /// **'Wisch hier vorsichtig frei.'**
-  String get handgriff_tipp_pinsel;
-
-  /// Hilfe beim zerrissenen Brief, am Anfang
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh die Stücke zusammen. Antippen dreht sie.'**
-  String get handgriff_brief_hilfe;
-
-  /// Auftrag, sobald der Brief zusammengelegt ist und Stellen gesucht werden
-  ///
-  /// In de, this message translates to:
-  /// **'Welche Stelle verrät etwas? Tippe sie an.'**
-  String get handgriff_brief_lesen;
-
-  /// Antwort auf eine falsche Stelle im Brief
-  ///
-  /// In de, this message translates to:
-  /// **'Daran ist nichts Auffälliges.'**
-  String get handgriff_brief_nichts;
-
-  /// Tipp beim zerrissenen Brief: ein Stück wird angelegt
-  ///
-  /// In de, this message translates to:
-  /// **'Dieses Stück gehört hierher.'**
-  String get handgriff_tipp_lege;
-
-  /// Tipp beim Lesen des Briefs
-  ///
-  /// In de, this message translates to:
-  /// **'Lies diese Stelle noch einmal.'**
-  String get handgriff_tipp_lies;
-
-  /// Hilfe beim Fingerabdruck, am Anfang
-  ///
-  /// In de, this message translates to:
-  /// **'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.'**
-  String get handgriff_abdruck_hilfe;
-
-  /// Antippen eines unbrauchbaren Fingerabdrucks
-  ///
-  /// In de, this message translates to:
-  /// **'Verwischt. Damit lässt sich nichts anfangen.'**
-  String get handgriff_abdruck_verwischt;
-
-  /// Auftrag beim Vergleich mit der Kartei
-  ///
-  /// In de, this message translates to:
-  /// **'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.'**
-  String get handgriff_abdruck_vergleichen;
-
-  /// Falsche Karte gewählt
-  ///
-  /// In de, this message translates to:
-  /// **'Die Rillen laufen anders. Das ist ein anderer Finger.'**
-  String get handgriff_abdruck_falsch;
-
-  /// Zu früh gesagt, dass keine Karte passt
-  ///
-  /// In de, this message translates to:
-  /// **'Sieh genauer hin. Eine Karte passt.'**
-  String get handgriff_abdruck_doch;
-
-  /// Knopf: diese Karteikarte passt zum Abdruck
-  ///
-  /// In de, this message translates to:
-  /// **'Passt'**
-  String get handgriff_abdruck_passt;
-
-  /// Knopf: keine Karteikarte passt zum Abdruck
-  ///
-  /// In de, this message translates to:
-  /// **'Keine passt'**
-  String get handgriff_abdruck_keiner;
-
-  /// Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört
-  ///
-  /// In de, this message translates to:
-  /// **'Nicht in der Kartei'**
-  String get handgriff_abdruck_fremd;
-
-  /// Beschriftung der Karte mit dem gefundenen Abdruck
-  ///
-  /// In de, this message translates to:
-  /// **'Vom Tatort'**
-  String get handgriff_abdruck_tatort;
-
-  /// Knopf: vorige Karte
-  ///
-  /// In de, this message translates to:
-  /// **'Vorige'**
-  String get handgriff_vorige;
-
-  /// Knopf: nächste Karte
-  ///
-  /// In de, this message translates to:
-  /// **'Nächste'**
-  String get handgriff_naechste;
-
-  /// Tipp beim Fingerabdruck: hier ist einer
-  ///
-  /// In de, this message translates to:
-  /// **'Stäube hier.'**
-  String get handgriff_tipp_staub;
-
-  /// Tipp beim Fingerabdruck: diesen abziehen
-  ///
-  /// In de, this message translates to:
-  /// **'Dieser ist klar genug. Tippe ihn an.'**
-  String get handgriff_tipp_abziehen;
-
-  /// Tipp beim Vergleich: eine falsche Karte wird durchgestrichen
-  ///
-  /// In de, this message translates to:
-  /// **'Diese Karte scheidet aus.'**
-  String get handgriff_tipp_karte;
-
-  /// Hilfe beim Tathergang, am Anfang
-  ///
-  /// In de, this message translates to:
-  /// **'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.'**
-  String get handgriff_tat_hilfe;
-
-  /// Knopf und Überschrift: was die Zeugen gesagt haben
-  ///
-  /// In de, this message translates to:
-  /// **'Aussagen'**
-  String get handgriff_tat_aussagen;
-
-  /// Knopf: den Tathergang ablaufen lassen
-  ///
-  /// In de, this message translates to:
-  /// **'Abspielen'**
-  String get handgriff_tat_los;
-
-  /// Einwand beim Abspielen, die Figur steht falsch
-  ///
-  /// In de, this message translates to:
-  /// **'{zeit}: {name} war woanders.'**
-  String handgriff_tat_woanders(String zeit, String name);
-
-  /// Einwand beim Abspielen, die Figur ist nicht aufgestellt
-  ///
-  /// In de, this message translates to:
-  /// **'{zeit}: {name} fehlt noch.'**
-  String handgriff_tat_fehlt(String zeit, String name);
-
-  /// Einwand beim Abspielen, die Figur gehört nicht in den Raum
-  ///
-  /// In de, this message translates to:
-  /// **'{zeit}: {name} war gar nicht hier.'**
-  String handgriff_tat_nichthier(String zeit, String name);
-
-  /// Überschrift, wenn der Tathergang stimmt
-  ///
-  /// In de, this message translates to:
-  /// **'So war es'**
-  String get handgriff_tat_stimmt;
-
-  /// Tipp beim Tathergang: eine Figur wird richtig hingestellt
-  ///
-  /// In de, this message translates to:
-  /// **'{name} gehört um diese Zeit hierher.'**
-  String handgriff_tipp_figur(String name);
-
-  /// Tipp beim Tathergang: eine Figur wird weggenommen
-  ///
-  /// In de, this message translates to:
-  /// **'{name} war um diese Zeit nicht hier.'**
-  String handgriff_tipp_weg(String name);
-
-  /// Hilfe beim Schlossknacken, am Anfang
-  ///
-  /// In de, this message translates to:
-  /// **'Halte einen Stift gedrückt und schieb ihn langsam hoch.'**
-  String get handgriff_dietrich_hilfe;
-
-  /// Schlossknacken: dieser Stift ist noch nicht dran
-  ///
-  /// In de, this message translates to:
-  /// **'Der ist noch locker. Ein anderer Stift klemmt.'**
-  String get handgriff_dietrich_locker;
-
-  /// Schlossknacken: der Stift ist hoch genug
-  ///
-  /// In de, this message translates to:
-  /// **'Klick. Jetzt loslassen.'**
-  String get handgriff_dietrich_klick;
-
-  /// Schlossknacken: der Stift wurde zu hoch gedrückt
-  ///
-  /// In de, this message translates to:
-  /// **'Zu weit. Ein Stift ist wieder gefallen.'**
-  String get handgriff_dietrich_zuweit;
-
-  /// Tipp beim Schlossknacken
-  ///
-  /// In de, this message translates to:
-  /// **'Dieser Stift klemmt. Schieb ihn bis zur Linie.'**
-  String get handgriff_tipp_stift;
-
-  /// Hilfe am Tresor beim Lauschen
-  ///
-  /// In de, this message translates to:
-  /// **'Dreh langsam und achte auf den lauten Klick.'**
-  String get handgriff_tresor_hilfe;
-
-  /// Hilfe am Tresor, wenn man die Zahlen kennt
-  ///
-  /// In de, this message translates to:
-  /// **'Stell die Zahlen nacheinander ein.'**
-  String get handgriff_tresor_code;
-
-  /// Drehrichtung am Tresorrad
-  ///
-  /// In de, this message translates to:
-  /// **'Nach rechts drehen'**
-  String get handgriff_tresor_rechts;
-
-  /// Drehrichtung am Tresorrad
-  ///
-  /// In de, this message translates to:
-  /// **'Nach links drehen'**
-  String get handgriff_tresor_links;
-
-  /// Knopf am Tresor: diese Zahl gilt
-  ///
-  /// In de, this message translates to:
-  /// **'Hier'**
-  String get handgriff_tresor_nehmen;
-
-  /// Tresor: eine Zahl ist gefunden
-  ///
-  /// In de, this message translates to:
-  /// **'Die Zahl sitzt. Jetzt andersherum.'**
-  String get handgriff_tresor_sitzt;
-
-  /// Tresor: das war nicht die richtige Stelle
-  ///
-  /// In de, this message translates to:
-  /// **'Hier klickt nichts. Such weiter.'**
-  String get handgriff_tresor_nichts;
-
-  /// Tresor: die Zahlenfolge stimmt nicht
-  ///
-  /// In de, this message translates to:
-  /// **'Der Griff sitzt fest. Noch einmal von vorn.'**
-  String get handgriff_tresor_falsch;
-
-  /// Tresor: das Rad wird zu schnell gedreht
-  ///
-  /// In de, this message translates to:
-  /// **'Zu schnell. So hörst du nichts.'**
-  String get handgriff_tresor_schnell;
-
-  /// Knopf und Überschrift: was man schon weiß
-  ///
-  /// In de, this message translates to:
-  /// **'Notizen'**
-  String get handgriff_notizen;
-
-  /// Tipp am Tresor beim Lauschen
-  ///
-  /// In de, this message translates to:
-  /// **'Lausch zwischen {von} und {bis}.'**
-  String handgriff_tipp_zahl(String von, String bis);
-
-  /// Tipp am Tresor, wenn man die Zahlen kennen kann
-  ///
-  /// In de, this message translates to:
-  /// **'Die {nr}. Zahl ist {zahl}.'**
-  String handgriff_tipp_code(String nr, String zahl);
-
-  /// Handgriff: so viele Spuren sind gefunden
-  ///
-  /// In de, this message translates to:
-  /// **'{n} von {m}'**
-  String handgriff_stand(int n, int m);
-
   /// No description provided for @ermittlung_luecke.
   ///
   /// In de, this message translates to:
   /// **'Lücke'**
   String get ermittlung_luecke;
 
-  /// Belauschen: noch zu weit weg, man versteht nichts
+  /// No description provided for @geschichte_plakat.
   ///
   /// In de, this message translates to:
-  /// **'Geh näher heran, aber bleib aus den gelben Blickfeldern.'**
-  String get schleichen_lauschen_naeher;
+  /// **'Der Fall ist gelöst. Etwas fehlt.'**
+  String get geschichte_plakat;
 
-  /// Belauschen: nah genug, bevor das erste Wort fällt
+  /// No description provided for @geschichte_plakat_weiter.
   ///
   /// In de, this message translates to:
-  /// **'Du verstehst jedes Wort. Bleib, wo du bist.'**
-  String get schleichen_lauschen_weiter;
+  /// **'Weiter mit „{titel}“.'**
+  String geschichte_plakat_weiter(String titel);
 
-  /// Belauschen und Folgen: Warnung kurz vor einem Blick
+  /// No description provided for @geschichte_umfang.
   ///
   /// In de, this message translates to:
-  /// **'Gleich dreht sich jemand um!'**
-  String get schleichen_gleich;
+  /// **'Geschichte in {kapitel} Kapiteln, etwa {stunden} Stunden'**
+  String geschichte_umfang(int kapitel, int stunden);
 
-  /// Belauschen und Folgen: Der Detektiv wird gerade gesehen
+  /// No description provided for @geschichte_alle_kapitel.
   ///
   /// In de, this message translates to:
-  /// **'Weg aus dem Blickfeld, schnell!'**
-  String get schleichen_gesehen;
-
-  /// Folgen: alles in Ordnung
-  ///
-  /// In de, this message translates to:
-  /// **'Bleib dran, aber nicht zu dicht.'**
-  String get schleichen_folgen_weiter;
-
-  /// Folgen: Die Person ist weit voraus
-  ///
-  /// In de, this message translates to:
-  /// **'Beeil dich, sonst ist {name} weg.'**
-  String schleichen_folgen_naeher(String name);
-
-  /// Folgen: Die Person ist fast außer Reichweite
-  ///
-  /// In de, this message translates to:
-  /// **'Du verlierst {name}. Folge den Fußspuren!'**
-  String schleichen_folgen_kalt(String name);
-
-  /// Belauschen: Ende, gelungen
-  ///
-  /// In de, this message translates to:
-  /// **'Du hast alles gehört.'**
-  String get schleichen_belauscht;
-
-  /// Folgen: Ende, gelungen
-  ///
-  /// In de, this message translates to:
-  /// **'Du weißt jetzt, wohin {name} wollte.'**
-  String schleichen_gefolgt(String name);
-
-  /// Belauschen und Folgen: Ende, entdeckt
-  ///
-  /// In de, this message translates to:
-  /// **'Man hat dich bemerkt.'**
-  String get schleichen_entdeckt;
-
-  /// Folgen: Ende, Spur verloren
-  ///
-  /// In de, this message translates to:
-  /// **'{name} ist verschwunden.'**
-  String schleichen_verloren(String name);
+  /// **'Alle Kapitel'**
+  String get geschichte_alle_kapitel;
 
   /// Große Geschichte: Knopf vor dem ersten Kapitel
   ///
@@ -11598,240 +12618,6 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Antwort von {name}'**
   String geschichte_antwort_von(String name);
-
-  /// Würfeltafel: Statt zu würfeln sucht man die gewählte Stelle selbst ab
-  ///
-  /// In de, this message translates to:
-  /// **'Selbst nachsehen'**
-  String get selbst_knopf;
-
-  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“
-  ///
-  /// In de, this message translates to:
-  /// **'Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.'**
-  String get selbst_folge;
-
-  /// Würfeltafel: unter dem Knopf „Selbst nachsehen“, wenn gründlich gesucht wird
-  ///
-  /// In de, this message translates to:
-  /// **'Du suchst gründlich: Ein Tipp ist frei.'**
-  String get selbst_folge_gruendlich;
-
-  /// Ergebnis nach dem Selbstsuchen: Erfolg
-  ///
-  /// In de, this message translates to:
-  /// **'Selbst gefunden, ganz ohne Hilfe'**
-  String get selbst_gefunden;
-
-  /// Ergebnis nach dem Selbstsuchen: Teilerfolg
-  ///
-  /// In de, this message translates to:
-  /// **'Selbst gefunden, mit etwas Hilfe'**
-  String get selbst_mit_hilfe;
-
-  /// Protokoll der Würfe: Diese Stelle wurde selbst abgesucht (klein, nach einem Punkt)
-  ///
-  /// In de, this message translates to:
-  /// **'selbst nachgesehen'**
-  String get selbst_protokoll;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.'**
-  String get handgriff_band_hilfe;
-
-  /// Handgriff Tonband: goldener Knopf, hier wurde geschnitten
-  ///
-  /// In de, this message translates to:
-  /// **'Schnitt'**
-  String get handgriff_band_schnitt;
-
-  /// Handgriff Tonband: an dieser Stelle ist kein Schnitt
-  ///
-  /// In de, this message translates to:
-  /// **'Hier läuft die Uhr gleichmäßig. Such weiter.'**
-  String get handgriff_band_nichts;
-
-  /// Handgriff Tonband: Schnitt gefunden
-  ///
-  /// In de, this message translates to:
-  /// **'Ja. Hier hat jemand geschnitten.'**
-  String get handgriff_band_gefunden;
-
-  /// Handgriff Tonband: zweite Aufgabe
-  ///
-  /// In de, this message translates to:
-  /// **'Welcher Schnipsel passt? Hör auf die Uhr.'**
-  String get handgriff_band_schnipsel;
-
-  /// Handgriff Tonband: goldener Knopf, Schnipsel festkleben
-  ///
-  /// In de, this message translates to:
-  /// **'Einkleben'**
-  String get handgriff_band_kleben;
-
-  /// Handgriff Tonband: falscher Schnipsel
-  ///
-  /// In de, this message translates to:
-  /// **'Die Uhr stolpert noch immer. Es ist ein anderer.'**
-  String get handgriff_band_falsch;
-
-  /// Handgriff Tonband: halbes Tempo
-  ///
-  /// In de, this message translates to:
-  /// **'Langsam'**
-  String get handgriff_band_langsam;
-
-  /// Handgriff Tonband: Tipp zur Schnittstelle
-  ///
-  /// In de, this message translates to:
-  /// **'Irgendwo in diesem hellen Stück.'**
-  String get handgriff_band_tipp;
-
-  /// Handgriff Tonband: Tipp zum richtigen Schnipsel
-  ///
-  /// In de, this message translates to:
-  /// **'Hör dir diesen noch einmal an.'**
-  String get handgriff_band_tipp_teil;
-
-  /// Handgriff Tonband: das vollständige Band läuft
-  ///
-  /// In de, this message translates to:
-  /// **'Und jetzt alles, ohne Lücke.'**
-  String get handgriff_band_ganz;
-
-  /// Handgriff Klavier: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.'**
-  String get handgriff_klavier_hilfe;
-
-  /// Handgriff Klavier: goldener Knopf, Melodie vorspielen
-  ///
-  /// In de, this message translates to:
-  /// **'Anhören'**
-  String get handgriff_klavier_hoeren;
-
-  /// Handgriff Klavier: goldener Knopf, Melodie wieder vorspielen
-  ///
-  /// In de, this message translates to:
-  /// **'Noch einmal'**
-  String get handgriff_klavier_nochmal;
-
-  /// Handgriff Klavier: man ist an der Reihe
-  ///
-  /// In de, this message translates to:
-  /// **'Jetzt du.'**
-  String get handgriff_klavier_du;
-
-  /// Handgriff Klavier: falscher Ton
-  ///
-  /// In de, this message translates to:
-  /// **'Knapp daneben. Hör noch einmal hin.'**
-  String get handgriff_klavier_falsch;
-
-  /// Handgriff Klavier: Runde geschafft
-  ///
-  /// In de, this message translates to:
-  /// **'Gut. Und weiter.'**
-  String get handgriff_klavier_weiter;
-
-  /// Handgriff Klavier: Tipp
-  ///
-  /// In de, this message translates to:
-  /// **'Diese Taste kommt als Nächste.'**
-  String get handgriff_klavier_tipp;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.'**
-  String get handgriff_stimme_hilfe;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Tempo'**
-  String get handgriff_stimme_tempo;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Rauschen'**
-  String get handgriff_stimme_rauschen;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Brummen'**
-  String get handgriff_stimme_brummen;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Jetzt ist die Stimme klar.'**
-  String get handgriff_stimme_klar;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Vergleichen'**
-  String get handgriff_stimme_weiter;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Wer ist das am Telefon?'**
-  String get handgriff_stimme_frage;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.'**
-  String get handgriff_stimme_vergleich;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Anruf'**
-  String get handgriff_stimme_anruf;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Keine davon'**
-  String get handgriff_stimme_keine;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Das ist die Stimme'**
-  String get handgriff_stimme_wahl;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Nein. An der Naht passt nichts zusammen.'**
-  String get handgriff_stimme_falsch;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Dreh am Tempo bis zu dem goldenen Punkt.'**
-  String get handgriff_stimme_tipp_tempo;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Dreh diesen Knopf bis zu dem goldenen Punkt.'**
-  String get handgriff_stimme_tipp_regler;
-
-  /// Handgriff Tonband: erste Anleitung
-  ///
-  /// In de, this message translates to:
-  /// **'Eine Stimme kannst du streichen.'**
-  String get handgriff_stimme_tipp_weg;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

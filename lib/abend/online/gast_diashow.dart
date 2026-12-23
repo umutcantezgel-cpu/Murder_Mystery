@@ -44,9 +44,6 @@ class GastDiashow extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: MMass.s16),
             child: MBlatt(
               key: ValueKey('gast-dia-text-$nr'),
-              klammer: true,
-              samen: nr + 3,
-              neigung: nr.isEven ? -0.004 : 0.005,
               padding: const EdgeInsets.fromLTRB(22, 34, 22, 22),
               child: MGanzeWorte(text, stil: MPapierSchrift.erzaehler, minimum: 14),
             ),

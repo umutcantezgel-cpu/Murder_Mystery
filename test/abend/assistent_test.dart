@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mordakte/abend/abend_halter.dart';
 import 'package:mordakte/abend/abend_seite.dart';
 import 'package:mordakte/abend/abend_speicher.dart';
+import 'package:mordakte/abend/pause.dart' show PauseBild;
 import 'package:mordakte/abend/einrichtung/abend_neu_seite.dart';
 import 'package:mordakte/abend/einrichtung/abschnitte.dart';
 import 'package:mordakte/abend/einrichtung/klasse_zeile.dart';
@@ -85,6 +86,8 @@ Future<void> warten(WidgetTester tester, {Finder? bis}) async {
 
 /// Tippt auf den Text und wartet den Schritt ab.
 Future<void> tippen(WidgetTester tester, String text) async {
+  await tester.ensureVisible(find.text(text));
+  await tester.pump();
   await tester.tap(find.text(text));
   await warten(tester);
 }
@@ -115,7 +118,7 @@ Future<void> bisZumStart(WidgetTester tester, String weise) async {
 void main() {
   testWidgets('Weiter bleibt ohne Spielweise gesperrt', (tester) async {
     final state = await oeffnen(tester);
-    expect(find.text('SCHRITT 1 VON 4'), findsOneWidget);
+    expect(find.text('Schritt 1 von 4'), findsOneWidget);
     expect(find.text('Welche Akte spielt ihr?'), findsOneWidget);
     expect(knopf(tester, 'Weiter').onPressed, isNotNull, reason: 'Die Akte ist vorgewählt');
     await tippen(tester, 'Weiter');
@@ -328,11 +331,11 @@ void main() {
       await spielart(tester, druck);
       await tester.tap(find.text('Weiter'));
       await warten(tester, bis: find.text('Bereit?'));
-      expect(find.text('SCHRITT 4 VON 4'), findsOneWidget);
+      expect(find.text('Schritt 4 von 4'), findsOneWidget);
       expect(find.text(_de.abend_start_druck_hinweis), findsOneWidget);
       expect(find.text(_de.abend_start_hinweis), findsNothing, reason: 'Es beginnt keine Rollenverteilung');
-      expect(find.byWidgetPredicate((w) => w is MFeld && w.name == _de.abend_start_spielweise && w.wert == druck), findsOneWidget);
-      expect(find.byType(MFeld), findsOneWidget, reason: 'Personen, Dauer und Fassung stellt die Druckmappe ein oder gibt es nicht');
+      expect(find.descendant(of: find.byKey(ValueKey('bereit-${_de.abend_start_spielweise}')), matching: find.text(druck)), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => '${w.key}'.contains('bereit-')), findsOneWidget, reason: 'Personen, Dauer und Fassung stellt die Druckmappe ein oder gibt es nicht');
       expect(find.byType(KlasseZeile), findsNothing, reason: 'Klasse und Belohnung gehören zu einem Abend in der App');
       expect(find.byType(DeckZeile), findsNothing);
       expect(find.text(_de.abend_start), findsNothing);
@@ -457,7 +460,7 @@ void main() {
       await tippen(tester, 'Weiter');
       final werte = tester.widget<EinrichtungsAbschnitte>(find.byType(EinrichtungsAbschnitte)).werte;
       await spielart(tester, werte.sitzung.ui('ui.einrichtung.spiel_druck'));
-      expect(find.text(werte.sitzung.ui('ui.einrichtung.spiel_druck')).hitTestable(), findsOneWidget, reason: 'Die Wahl bleibt im Bild');
+      expect(find.text(werte.sitzung.ui('ui.einrichtung.spiel')).hitTestable(), findsOneWidget, reason: 'Die Wahl bleibt im Bild');
       expect(find.byKey(const ValueKey('druck-mappe-hinweis')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'Einstellungen zum Drucken');
       await tester.tap(find.text('Weiter'));
@@ -496,7 +499,7 @@ void main() {
       await tippen(tester, beschriftung);
     }
 
-    bool feld(String name, String wert) => find.byWidgetPredicate((w) => w is MFeld && w.name == name && w.wert == wert).evaluate().isNotEmpty;
+    bool feld(String name, String wert) => find.descendant(of: find.byKey(ValueKey('bereit-$name')), matching: find.text(wert)).evaluate().isNotEmpty;
 
     testWidgets('Schlosskeller: kurz ca. 100 Min. (Vorgabe 15), lang ca. 120 Min. (Vorgabe 20); jede lange Schätzung über jeder kurzen', (tester) async {
       final state = await oeffnen(tester);
@@ -559,7 +562,7 @@ void main() {
       await tester.tap(find.text('Weiter'));
       await warten(tester, bis: find.text('Bereit?'));
       expect(feld('Abend', 'Kurzer Abend'), isTrue);
-      expect(find.byWidgetPredicate((w) => w is MFeld && w.name == 'Länge'), findsNothing);
+      expect(find.byKey(const ValueKey('bereit-Länge')), findsNothing);
       await tippen(tester, 'Abend beginnen');
       final s = tester.element(find.byType(AbendSeite)).read<AbendHalter>().sitzung!;
       expect(s.fassung, Abendfassung.kurz);
@@ -659,7 +662,7 @@ void main() {
       expect(werte.fassung, Abendfassung.kurz, reason: 'Ohne Langfassung bleibt der Abend kurz');
       await tester.tap(find.text('Weiter'));
       await warten(tester, bis: find.text('Bereit?'));
-      expect(find.byWidgetPredicate((w) => w is MFeld && (w.name == 'Abend' || w.name == 'Länge')), findsNothing);
+      expect(find.byWidgetPredicate((w) => w.key == const ValueKey('bereit-Abend') || w.key == const ValueKey('bereit-Länge')), findsNothing);
       expect(feld('Rundendauer', '30 Min.'), isTrue);
       await tester.pumpWidget(const SizedBox.shrink());
       state.dispose();
@@ -703,7 +706,7 @@ void main() {
     final fair = find.text('Diese Fähigkeit ändert nie Fakten, Punkte oder Würfel.');
     await tester.ensureVisible(fair);
     expect(fair, findsOneWidget, reason: 'Der Satz nennt die Fähigkeit auf der Karte, nicht die Sammelkarten');
-    expect(_inKlasse(find.text('SAMMELKARTEN DIESER KLASSE')), findsOneWidget);
+    expect(_inKlasse(find.text('Sammelkarten dieser Klasse')), findsOneWidget);
     expect(find.text('DEINE DREI KLASSENKARTEN'), findsNothing, reason: 'Nicht jede Karte der Klasse ist schon deine');
     // Das Köfferchen gehört zum Startset; Abdruck und Lupe bringt erst ein Abend.
     expect(_inKlasse(find.textContaining('in deiner Sammlung', findRichText: true)), findsOneWidget);
@@ -740,14 +743,14 @@ void main() {
     await tippen(tester, 'Weiter');
     await tippen(tester, 'Solo mit Bots');
     await tippen(tester, 'Weiter');
-    expect(find.text('SCHRITT 3 VON 4'), findsOneWidget);
+    expect(find.text('Schritt 3 von 4'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await warten(tester);
-    expect(find.text('SCHRITT 2 VON 4'), findsOneWidget, reason: 'Ein Schritt zurück: zur Spielweise');
+    expect(find.text('Schritt 2 von 4'), findsOneWidget, reason: 'Ein Schritt zurück: zur Spielweise');
     expect(find.text('Wie spielt ihr?'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await warten(tester);
-    expect(find.text('SCHRITT 1 VON 4'), findsOneWidget, reason: 'Ein weiterer Schritt: zur Akte');
+    expect(find.text('Schritt 1 von 4'), findsOneWidget, reason: 'Ein weiterer Schritt: zur Akte');
     expect(find.byType(DetekteiSeite), findsNothing);
     await tester.binding.handlePopRoute();
     await warten(tester, bis: find.byType(DetekteiSeite));
@@ -777,12 +780,12 @@ void main() {
     expect(halter.laeuft, isTrue);
 
     await tester.tap(find.byKey(const ValueKey('abend-pause')));
-    await warten(tester, bis: find.byType(MKarteikartenDialog));
-    expect(find.text('Später weiterspielen'), findsOneWidget, reason: 'Die Pausenkarte');
+    await warten(tester, bis: find.byType(PauseBild));
+    expect(find.text('Später weiterspielen'), findsOneWidget, reason: 'Die Pause');
     expect(find.byType(AbendSeite), findsOneWidget, reason: 'Vor der Antwort bleibt der Abend stehen');
 
     await tippen(tester, 'Weiterspielen');
-    expect(find.byType(MKarteikartenDialog), findsNothing);
+    expect(find.byType(PauseBild), findsNothing);
     expect(find.byType(AbendSeite), findsOneWidget);
     expect(halter.laeuft, isTrue, reason: 'Weiterspielen lässt den Abend unberührt');
     expect(
@@ -792,7 +795,7 @@ void main() {
     );
 
     await tester.tap(find.byKey(const ValueKey('abend-pause')));
-    await warten(tester, bis: find.byType(MKarteikartenDialog));
+    await warten(tester, bis: find.byType(PauseBild));
     await tester.tap(find.text('Abend abbrechen'));
     await warten(tester, bis: find.text('Abend abbrechen?'));
     await tester.tap(find.text('Abend abbrechen').last);
@@ -832,7 +835,7 @@ void main() {
     await bisZumStart(tester, 'Solo mit Bots');
     await tippen(tester, 'Abend beginnen');
     await tester.binding.handlePopRoute();
-    await warten(tester, bis: find.byType(MKarteikartenDialog));
+    await warten(tester, bis: find.byType(PauseBild));
     expect(find.text('Später weiterspielen'), findsOneWidget);
     await tippen(tester, 'Weiterspielen');
     expect(find.byType(AbendSeite), findsOneWidget, reason: 'Die App bleibt auf dem Abend');

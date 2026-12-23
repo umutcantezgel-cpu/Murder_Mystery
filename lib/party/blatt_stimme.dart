@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../klang/aufnahmen.dart';
 import '../klang/klang.dart';
-import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'stimme.dart';
 
@@ -73,14 +73,14 @@ class _BlattStimmeState extends State<BlattStimme> {
   @override
   Widget build(BuildContext context) {
     if (!_da) return const SizedBox.shrink();
-    final l = L.of(context);
+    final l = oberflaeche;
     return Align(
       alignment: Alignment.centerLeft,
       child: TextButton.icon(
         onPressed: _druecken,
-        style: TextButton.styleFrom(foregroundColor: MRoh.stempelRot, padding: const EdgeInsets.symmetric(horizontal: MMass.s8), minimumSize: const Size(48, 48)),
+        style: TextButton.styleFrom(foregroundColor: MFarben.von(context).akzentHell, padding: const EdgeInsets.symmetric(horizontal: MMass.s8), minimumSize: const Size(48, 48)),
         icon: Icon(_spricht ? Icons.stop_rounded : Icons.volume_up_rounded),
-        label: Text(_spricht ? l.aussage_halt : l.vorleser_titel, style: MPapierSchrift.maschine.copyWith(color: MRoh.stempelRot)),
+        label: Text(_spricht ? l.aussage_halt : l.vorleser_titel, style: MSchrift.von(context).marke),
       ),
     );
   }

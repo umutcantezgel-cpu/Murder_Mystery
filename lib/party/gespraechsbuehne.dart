@@ -1,0 +1,444 @@
+import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LookDef;
+
+import '../stil/stil.dart';
+import '../ui/widgets/portrait.dart';
+import 'aussage_stimme.dart';
+import 'party_stil.dart';
+import 'sitzung.dart';
+
+/// Wie jemand aussieht, der [text] sagt. Liest nur, was alle hören; verrät nie mehr als der Satz.
+PortraitStimmung stimmungZu(String text) {
+  final t = text.toLowerCase();
+  bool hat(List<String> worte) => worte.any(t.contains);
+  if (hat(const ['angst', 'erschr', 'schrei', 'plötzlich', 'scared', 'afraid', 'scream', 'suddenly'])) return PortraitStimmung.erschrocken;
+  if (hat(const ['leider', 'traurig', 'vermiss', 'schade', 'tut mir leid', 'sadly', 'sorry', 'miss him'])) return PortraitStimmung.traurig;
+  if (t.trimRight().endsWith('!') || hat(const ['unverschämt', 'frechheit', 'wütend', 'streit', 'angry', 'nonsense', 'how dare'])) return PortraitStimmung.aergerlich;
+  if (t.trimRight().endsWith('?')) return PortraitStimmung.misstrauisch;
+  if (hat(const ['gern', 'natürlich', 'lach', 'freu', 'danke', 'of course', 'glad', 'laugh', 'thank'])) return PortraitStimmung.freundlich;
+  return PortraitStimmung.ruhig;
+}
+
+/// Zwei Leute im Gespräch, groß im Bild: links, wer spricht, rechts im Halbdunkel, wer zuhört.
+/// Gehört hinter den Text einer [PartySzene].
+class Gespraechsbuehne extends StatelessWidget {
+  const Gespraechsbuehne({super.key, required this.sprecher, this.farbe, this.partner, this.partnerFarbe, this.stimmung = PortraitStimmung.ruhig, this.spricht = false});
+
+  final LookDef sprecher;
+  final Color? farbe;
+  final LookDef? partner;
+  final Color? partnerFarbe;
+  final PortraitStimmung stimmung;
+  final bool spricht;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final breit = MRahmen.doppelseite(context);
+        final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
+        final klein = gross * 0.8;
+        final akzent = context.farben.akzent;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            if (partner case final p?)
+              Positioned(
+                right: breit ? 0 : -klein * 0.3,
+                bottom: 0,
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.mode(Color.lerp(context.farben.grund, Colors.white, 0.42)!, BlendMode.modulate),
+                  child: Transform.flip(
+                    flipX: true,
+                    child: LebendesPortrait(key: ValueKey('hoert-${p.hashCode}'), look: p, size: klein, kante: partnerFarbe, accent: partnerFarbe ?? akzent),
+                  ),
+                ),
+              ),
+            Positioned(
+              left: partner == null && !breit ? (box.maxWidth - gross) / 2 : (breit ? box.maxWidth * 0.03 : -gross * 0.1),
+              bottom: 0,
+              child: AnimatedSwitcher(
+                layoutBuilder: mBlendstapel,
+                duration: MBewegung.schnell(context),
+                child: LebendesPortrait(
+                  key: ValueKey('spricht-${sprecher.hashCode}'),
+                  look: sprecher,
+                  size: gross,
+                  stimmung: stimmung,
+                  spricht: spricht,
+                  kante: farbe,
+                  accent: farbe ?? akzent,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+/// Mehrere Leute nebeneinander, groß im Bild. Wer nicht [hell] ist, steht im Dunkeln.
+class Personenreihe extends StatelessWidget {
+  const Personenreihe({super.key, required this.leute});
+
+  final List<({LookDef look, Color? farbe, bool hell})> leute;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final n = leute.length;
+        if (n == 0) return const SizedBox.shrink();
+        // Wo es hoch und schmal ist, stehen sie in zwei Reihen, die hintere höher.
+        final zwei = n > 3 && box.maxHeight > box.maxWidth * 0.8;
+        final hinten = zwei ? (n / 2).ceil() : 0;
+        final gross = <double>[];
+        final stellen = <Offset>[];
+        void reihe(int zahl, double hoehe, double unten) {
+          // Die Schultern überlappen sich um ein gutes Drittel.
+          final g = hoehe.clamp(40.0, box.maxWidth / (0.62 * (zahl - 1) + 1) * (zahl > 5 ? 1.25 : 1.08));
+          final schritt = zahl == 1 ? 0.0 : ((box.maxWidth - g) / (zahl - 1)).clamp(0.0, g * 0.74);
+          final links = (box.maxWidth - g - schritt * (zahl - 1)) / 2;
+          for (var i = 0; i < zahl; i++) {
+            gross.add(g);
+            stellen.add(Offset(links + schritt * i, unten + (i.isEven ? 0 : g * 0.05)));
+          }
+        }
+
+        if (zwei) {
+          reihe(hinten, box.maxHeight * 0.52, 0);
+          // Die vordere Reihe steht so tief, dass die Gesichter dahinter frei bleiben.
+          final g = gross.first;
+          for (var i = 0; i < hinten; i++) {
+            stellen[i] += Offset(0, g * 0.78);
+          }
+          reihe(n - hinten, box.maxHeight * 0.54, 0);
+        } else {
+          reihe(n, box.maxHeight * 0.92, 0);
+        }
+        // Erst die hintere Reihe, dann von außen nach innen: Die Mitte steht vorn.
+        double abstand(int i) => zwei ? (i < hinten ? (i - (hinten - 1) / 2).abs() + 100 : (i - hinten - (n - hinten - 1) / 2).abs()) : (i - (n - 1) / 2).abs();
+        final folge = [for (var i = 0; i < n; i++) i]..sort((a, b) => abstand(b).compareTo(abstand(a)));
+        final dunkel = Color.lerp(context.farben.grund, Colors.white, 0.2)!;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            for (final i in folge)
+              Positioned(
+                left: stellen[i].dx,
+                bottom: stellen[i].dy,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: leute[i].hell ? 1 : 0),
+                  duration: MBewegung.normal(context),
+                  builder: (context, t, kind) => ColorFiltered(colorFilter: ColorFilter.mode(Color.lerp(dunkel, Colors.white, t)!, BlendMode.modulate), child: kind),
+                  child: LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent),
+                ),
+              ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+/// Der Name wie eine Bauchbinde: schräger Balken mit der Farbe der Figur, daneben leise [dazu].
+class Bauchbinde extends StatelessWidget {
+  const Bauchbinde({super.key, required this.name, this.farbe, this.dazu});
+
+  final String name;
+  final Color? farbe;
+  final String? dazu;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = context.farben;
+    final breit = MRahmen.doppelseite(context);
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: MMass.s12,
+      runSpacing: 2,
+      children: [
+        DecoratedBox(
+          decoration: ShapeDecoration(color: f.papier, shape: const MSchraege(schraege: 12)),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (farbe case final g?)
+                ColoredBox(
+                  color: g,
+                  child: SizedBox(width: 10, height: breit ? 40 : 32),
+                ),
+              Flexible(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(12, 3, breit ? 28 : 22, 4),
+                  child: Text(
+                    name,
+                    style: MRohSchrift.knopf.copyWith(fontSize: breit ? 27 : 21, color: f.grund),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (dazu case final d?)
+          Text(
+            d,
+            style: context.schrift.leise.copyWith(
+              fontSize: breit ? 18 : 15,
+              shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Eine gesprochene Aussage: Sie erscheint im Sprechtempo, ein Tipp zeigt sofort alles. Meldet
+/// über [onSpricht], ob gerade jemand redet (Aufnahme oder laufender Text). Rechts der Hörknopf.
+class Gesprochenes extends StatefulWidget {
+  const Gesprochenes({super.key, required this.sitzung, required this.kennung, required this.text, this.onSpricht, this.hoerbar = true, this.groesse});
+
+  final PartySitzung sitzung;
+  final String kennung;
+  final String text;
+  final ValueChanged<bool>? onSpricht;
+
+  /// Gibt es zu dieser Aussage eine Aufnahme?
+  final bool hoerbar;
+  final double? groesse;
+
+  @override
+  State<Gesprochenes> createState() => _GesprochenesState();
+}
+
+class _GesprochenesState extends State<Gesprochenes> {
+  bool _laeuft = true, _ton = false;
+
+  void _melde() => widget.onSpricht?.call(_laeuft || _ton);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (MBewegung.ruhig(context)) _laeuft = false;
+      _melde();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final breit = MRahmen.doppelseite(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: MSchreibmaschine(
+            widget.text,
+            still: true,
+            zeichenProSekunde: 75,
+            stil: MRohSchrift.erzaehler.copyWith(
+              fontSize: widget.groesse ?? (breit ? 28 : 21),
+              height: 1.36,
+              fontStyle: MKlareSchrift.kursive,
+              shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)],
+            ),
+            onFertig: () {
+              _laeuft = false;
+              _melde();
+            },
+          ),
+        ),
+        if (widget.hoerbar)
+          AussageStimme(
+            sitzung: widget.sitzung,
+            kennung: widget.kennung,
+            text: widget.text,
+            vonSelbst: 0,
+            onSpricht: (an) {
+              _ton = an;
+              _melde();
+            },
+          ),
+      ],
+    );
+  }
+}
+
+/// Was von einer Aussage im Notizbuch landet: Stift und Satz.
+class Merksatz extends StatelessWidget {
+  const Merksatz(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: MMass.s8),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 3, right: 10),
+          child: Icon(Icons.edit_rounded, size: 17, color: context.farben.akzent),
+        ),
+        Expanded(
+          child: Text(text, style: context.schrift.text.copyWith(color: context.farben.akzentHell)),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Eine Person zum Antippen: Porträt, Name und eine Zeile dazu.
+class PersonenZeile extends StatelessWidget {
+  const PersonenZeile({super.key, required this.look, this.farbe, required this.name, this.dazu, this.erledigt = false, this.onTap, this.symbol = Icons.chevron_right_rounded});
+
+  final LookDef look;
+  final Color? farbe;
+  final String name;
+  final String? dazu;
+  final bool erledigt;
+  final VoidCallback? onTap;
+  final IconData symbol;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    button: onTap != null,
+    child: MBlatt(
+      randFarbe: farbe,
+      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+      onTap: onTap,
+      child: Row(
+        children: [
+          ExcludeSemantics(
+            child: MPortrait(look: look, groesse: 62, akzent: farbe),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                MGanzeWorte(name, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 19)),
+                if (dazu case final d? when d.isNotEmpty) MGanzeWorte(d, stil: MPapierSchrift.leise.copyWith(fontSize: 16)),
+              ],
+            ),
+          ),
+          if (onTap != null || erledigt) Icon(erledigt ? Icons.check_rounded : symbol, size: 24, color: erledigt ? context.farben.akzent : context.farben.papierLeise),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Reihum wandert das Gerät: Die Figur steht groß da, der Satz sagt, wer es bekommt, und erst
+/// der Knopf dieser Person zeigt, was nur sie sehen darf.
+class GeraetAn extends StatelessWidget {
+  const GeraetAn({
+    super.key,
+    required this.sitzung,
+    required this.rolle,
+    this.marke,
+    required this.text,
+    required this.zeigen,
+    this.zeigenKey,
+    required this.onZeigen,
+    required this.onZurueck,
+  });
+
+  final PartySitzung sitzung;
+  final String rolle;
+  final String? marke;
+  final String text;
+  final String zeigen;
+  final Key? zeigenKey;
+  final VoidCallback onZeigen;
+  final VoidCallback onZurueck;
+
+  @override
+  Widget build(BuildContext context) => PartySzene(
+    kulisse: 3,
+    offen: 0.75,
+    marke: marke,
+    figuren: Gespraechsbuehne(sprecher: sitzung.figurAussehen(rolle), farbe: sitzung.figurFarbe(rolle), stimmung: PortraitStimmung.freundlich),
+    aktionen: [
+      PartyKnopf(text: sitzung.ui('ui.allgemein.zurueck'), haupt: false, onPressed: onZurueck),
+      PartyKnopf(key: zeigenKey, text: zeigen, icon: Icons.visibility_rounded, onPressed: onZeigen),
+    ],
+    text: MGanzeWorte(text, stil: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 58 : 34, height: 1.02)),
+  );
+}
+
+/// Was du sagen kannst: ein schräger Balken mit dem ganzen Satz, auf Wunsch mit Zeichen und
+/// kleiner Zeile darüber ([haltung]).
+class Antwortbalken extends StatefulWidget {
+  const Antwortbalken({super.key, required this.text, this.haltung, this.icon, required this.onTap});
+
+  final String text;
+  final String? haltung;
+  final IconData? icon;
+  final VoidCallback onTap;
+
+  @override
+  State<Antwortbalken> createState() => _AntwortbalkenState();
+}
+
+class _AntwortbalkenState extends State<Antwortbalken> {
+  bool _nah = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = context.farben;
+    final breit = MRahmen.doppelseite(context);
+    final auf = _nah ? f.signalAuf : f.papier;
+    return Semantics(
+      container: true,
+      button: true,
+      label: widget.haltung == null ? widget.text : '${widget.haltung}: ${widget.text}',
+      onTap: widget.onTap,
+      excludeSemantics: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: widget.onTap,
+          onHover: (an) => setState(() => _nah = an),
+          onFocusChange: (an) => setState(() => _nah = an),
+          splashFactory: NoSplash.splashFactory,
+          hoverColor: Colors.transparent,
+          focusColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          child: AnimatedContainer(
+            duration: MBewegung.schnell(context),
+            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+            decoration: ShapeDecoration(
+              color: _nah ? f.signal : f.flaeche.withValues(alpha: 0.9),
+              shape: MSchraege(schraege: 16, side: BorderSide(color: _nah ? f.signal : Colors.white.withValues(alpha: 0.3))),
+            ),
+            padding: const EdgeInsets.fromLTRB(16, 9, 30, 10),
+            child: Row(
+              children: [
+                Icon(widget.icon ?? Icons.chat_bubble_outline_rounded, size: 21, color: _nah ? f.signalAuf : f.akzent),
+                const SizedBox(width: MMass.s12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (widget.haltung case final h?) Text(h, style: MRohSchrift.knopf.copyWith(fontSize: 14, color: _nah ? f.signalAuf : f.akzent)),
+                      Text(
+                        widget.text,
+                        style: context.schrift.text.copyWith(fontSize: breit ? 19 : 17, height: 1.25, color: auf),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

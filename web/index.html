@@ -19,7 +19,7 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0D0C11">
+  <meta name="theme-color" content="#140806">
   <!-- teilen: gesetzt von tool/store/webseite.mjs, denn Einladungen führen auf diese Seite -->
   <meta name="description" content="Ein Krimi-Abend für 4 bis 20 Personen. Öffnen, Namen eintragen, mitspielen. Ohne Installation.">
   <meta property="og:type" content="website">
@@ -46,20 +46,19 @@
 </head>
 <body>
   <style>
-    @font-face { font-family: Playfair; src: url(assets/assets/fonts/PlayfairDisplay-Variabel.ttf); font-weight: 400 900; font-display: swap; }
-    @font-face { font-family: Maschine; src: url(assets/assets/fonts/SpecialElite-Regular.ttf); font-display: swap; }
-    body { margin: 0; background: #0D0C11; }
-    #laden { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; text-align: center; color: #F2EBDD; font: 17px/1.5 Maschine, Georgia, serif;
-      background: conic-gradient(from 160deg at 50% -8%, transparent 0 3deg, rgba(243, 213, 140, .15) 9deg 31deg, transparent 37deg), radial-gradient(ellipse 120% 80% at 50% 26%, #3A1620, #1D1727 55%, #0D0C11); }
-    #laden img { width: 150px; height: 150px; }
-    #laden strong { margin: 6px 0 14px; font: 800 34px/1.2 Playfair, Georgia, serif; letter-spacing: .14em; margin-right: -.14em; color: #F3D58C; }
+    @font-face { font-family: Plakat; src: url(assets/assets/fonts/Plakat.ttf); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: Alegreya; src: url(assets/assets/fonts/Alegreya.ttf); font-display: swap; }
+    body { margin: 0; background: #140806; }
+    #laden { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 0 max(24px, 4vw) max(48px, 9vh); color: #E6D9CC; font: 20px/1.45 Alegreya, Georgia, serif;
+      background: radial-gradient(ellipse 70% 60% at 72% 30%, #4A1D0E, transparent), linear-gradient(180deg, #210E08, #140806); }
+    #laden strong { font: 800 clamp(64px, 13vw, 168px)/.95 Plakat, "Arial Narrow", Impact, sans-serif; color: #FFF; }
+    #laden strong::before { content: ""; display: inline-block; width: .16em; height: .62em; margin-right: .16em; background: #D94A12; transform: skewX(-14deg); }
     #laden p { margin: 0; min-height: 3em; }
-    #laden a { color: #F3D58C; }
-    #balken { width: min(240px, 70vw); height: 3px; margin: 10px 0 22px; background: rgba(243, 213, 140, .2); overflow: hidden; }
-    #balken i { display: block; height: 100%; background: #F3D58C; transform-origin: 0 0; transform: scaleX(0); transition: transform 7s cubic-bezier(.1, .7, .3, 1); }
+    #laden a { color: #FFB36B; }
+    #balken { width: min(420px, 80vw); height: 8px; margin: 18px 0 18px; background: rgba(255, 179, 107, .18); clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+    #balken i { display: block; height: 100%; background: #D94A12; transform-origin: 0 0; transform: scaleX(0); transition: transform 7s cubic-bezier(.1, .7, .3, 1); }
   </style>
   <div id="laden" role="status">
-    <img src="icons/lupe.svg" alt="">
     <strong>MORDAKTE</strong>
     <div id="balken"><i></i></div>
     <p id="laden-text">Die Akten werden geholt.</p>

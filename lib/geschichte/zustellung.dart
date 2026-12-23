@@ -134,7 +134,6 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
                             frage: s,
                             marke: l.geschichte_schritt(i + 1, z.schritte.length),
                             geloest: i < geschafft,
-                            samen: 110 + i,
                             onRichtig: (_) {
                               meta.setzeGeschichte(z.schritt(i));
                               i == z.schritte.length - 1 ? Kapitelton.haelfte() : Kapitelton.fund();
@@ -188,9 +187,8 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
       padding: const EdgeInsets.only(bottom: MMass.s12),
       child: MBlatt(
         key: ValueKey('spur-$i'),
-        art: i.isEven ? PapierArt.notiz : PapierArt.akte,
+        echt: true,
         samen: 120 + i,
-        neigung: auf ? 0 : (i.isEven ? -0.004 : 0.004),
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -206,20 +204,20 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(s.titel, style: MPapierSchrift.ueberschrift),
-                          Text(s.art, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise)),
+                          Text(s.titel, style: MDruckSchrift.ueberschrift),
+                          Text(s.art, style: MDruckSchrift.maschine.copyWith(fontSize: 13, color: MDruck.tinteLeise)),
                         ],
                       ),
                     ),
-                    Icon(auf ? Icons.expand_less_rounded : (_gelesen.contains(i) ? Icons.done_rounded : Icons.expand_more_rounded), color: MRoh.tinteLeise),
+                    Icon(auf ? Icons.expand_less_rounded : (_gelesen.contains(i) ? Icons.done_rounded : Icons.expand_more_rounded), color: MDruck.tinteLeise),
                   ],
                 ),
               ),
             ),
             if (auf) ...[
-              for (final t in s.text) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MPapierSchrift.text)),
+              for (final t in s.text) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MDruckSchrift.text)),
               if (s.liste.isNotEmpty) const SizedBox(height: MMass.s8),
-              for (final t in s.liste) Padding(padding: const EdgeInsets.only(top: 2), child: Text(t, style: MPapierSchrift.maschine.copyWith(fontSize: 15))),
+              for (final t in s.liste) Padding(padding: const EdgeInsets.only(top: 2), child: Text(t, style: MDruckSchrift.maschine.copyWith(fontSize: 15))),
             ],
           ],
         ),
@@ -229,17 +227,14 @@ class _ZustellungSeiteState extends State<ZustellungSeite> {
 
   Widget _antwort(L l, Zustellung z) => MBlatt(
         key: const ValueKey('post-antwort'),
-        art: PapierArt.notiz,
-        klebestreifen: true,
-        samen: 131,
-        neigung: -0.004,
+        echt: true,
         stempel: l.geschichte_zugestellt,
         padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.geschichte_antwort_von(z.absender), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 14)),
-            for (final t in z.antwort) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MPapierSchrift.hand.copyWith(fontSize: 21))),
+            Text(l.geschichte_antwort_von(z.absender), style: MDruckSchrift.leise),
+            for (final t in z.antwort) Padding(padding: const EdgeInsets.only(top: MMass.s8), child: Text(t, style: MDruckSchrift.hand.copyWith(fontSize: 21))),
           ],
         ),
       );
@@ -270,7 +265,7 @@ class HalbesBlatt extends StatelessWidget {
               for (final z in ganz ? zeilen : halb)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Text(z, style: MPapierSchrift.hand.copyWith(fontSize: 23, color: ganz && !halb.contains(z) ? MRoh.stempelRot : null)),
+                  child: Text(z, style: MDruckSchrift.hand.copyWith(fontSize: 23, color: ganz && !halb.contains(z) ? MRoh.signal : null)),
                 ),
             ],
           ),

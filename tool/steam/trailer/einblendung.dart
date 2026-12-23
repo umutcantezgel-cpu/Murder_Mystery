@@ -118,7 +118,7 @@ class Einblendung extends StatelessWidget {
                   Text(
                     z.text,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontFamily: 'Playfair', fontSize: 66, height: 1.15, fontWeight: FontWeight.w700, color: Color(0xFFF6EEDC), decoration: TextDecoration.none, shadows: [Shadow(blurRadius: 18, color: Color(0xCC000000))]),
+                    style: const TextStyle(fontFamily: 'Plakat', fontSize: 66, height: 1.15, fontWeight: FontWeight.w700, color: Color(0xFFF6EEDC), decoration: TextDecoration.none, shadows: [Shadow(blurRadius: 18, color: Color(0xCC000000))]),
                   ),
                   const SizedBox(height: 18),
                   Container(width: 240 * auf, height: 4, color: MRoh.akzent),
@@ -177,7 +177,7 @@ class Schlussbild extends StatelessWidget {
                         scale: 1.06 - 0.06 * zug,
                         child: ShaderMask(
                           shaderCallback: (r) => const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [MRoh.akzentHell, MRoh.akzent, Color(0xFFB87416)]).createShader(r),
-                          child: const Text('MORDAKTE', style: TextStyle(fontFamily: 'Playfair', fontSize: 190, height: 1, letterSpacing: 24, fontWeight: FontWeight.w800, color: Colors.white, decoration: TextDecoration.none)),
+                          child: const Text('MORDAKTE', style: TextStyle(fontFamily: 'Plakat', fontSize: 190, height: 1, letterSpacing: 24, fontWeight: FontWeight.w800, color: Colors.white, decoration: TextDecoration.none)),
                         ),
                       ),
                     ),
@@ -186,7 +186,7 @@ class Schlussbild extends StatelessWidget {
                     alignment: const Alignment(0, 0.8),
                     child: Opacity(
                       opacity: unter,
-                      child: const Text(sprache == 'en' ? 'The crime evening for 1 to 20 people' : 'Der Krimi-Abend für 1 bis 20 Leute', style: TextStyle(fontFamily: 'Playfair', fontSize: 52, fontWeight: FontWeight.w600, color: Color(0xFFF6EEDC), decoration: TextDecoration.none)),
+                      child: const Text(sprache == 'en' ? 'The crime evening for 1 to 20 people' : 'Der Krimi-Abend für 1 bis 20 Leute', style: TextStyle(fontFamily: 'Plakat', fontSize: 52, fontWeight: FontWeight.w600, color: Color(0xFFF6EEDC), decoration: TextDecoration.none)),
                     ),
                   ),
                 ],

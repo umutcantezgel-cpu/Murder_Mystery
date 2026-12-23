@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:mordakte_core/mordakte_core.dart' show DetectiveClass, detectiveClasses;
 import 'package:mordakte_core/runden.dart' show KartenKatalog;
@@ -8,7 +6,6 @@ import 'package:provider/provider.dart';
 import '../../l10n/lookup.dart';
 import '../../meta/meta_store.dart';
 import '../../stil/mappe/assistent_formular.dart' show MFormkopf;
-import '../../stil/mappe/material.dart' show MaterialZufall;
 import '../../stil/stil.dart';
 import '../../ui/icons.dart';
 
@@ -61,44 +58,41 @@ class KlasseZeile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MFormkopf(l.abend_klasse_titel.toUpperCase()),
-          const SizedBox(height: MMass.s4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
+          MFormkopf(l.abend_klasse_titel),
           const SizedBox(height: MMass.s12),
           Wrap(
             spacing: MMass.s12,
             runSpacing: MMass.s12,
             children: [
-              for (final c in klassenNachRang())
-                _KlasseKapsel(
-                  klasse: c,
-                  gewaehlt: c.id == gewaehlt,
-                  gesperrt: !meta.classUnlocked(c.id),
-                  onTap: () => _waehle(meta, c.id),
-                ),
+              for (final c in klassenNachRang()) _KlasseKapsel(klasse: c, gewaehlt: c.id == gewaehlt, gesperrt: !meta.classUnlocked(c.id), onTap: () => _waehle(meta, c.id)),
             ],
           ),
           if (karte) ...[
             const SizedBox(height: MMass.s16),
-            Text(l.abend_klasse_karte_titel.toUpperCase(), style: MPapierSchrift.marke),
+            Text(l.abend_klasse_karte_titel, style: MPapierSchrift.marke),
             const SizedBox(height: MMass.s4),
             Text('${l.klasseFaehigkeitName(gewaehlt)}: ${l.klasseFaehigkeit(gewaehlt)}', style: MPapierSchrift.text.copyWith(fontSize: 15)),
             Text(l.abend_klasse_fair, style: MPapierSchrift.leise),
           ],
           if (katalog?.vonFigur('mordakte', 'klasse:$gewaehlt') case final karten? when karten.isNotEmpty) ...[
             const SizedBox(height: MMass.s16),
-            Text(l.abend_klasse_karten_titel.toUpperCase(), style: MPapierSchrift.marke),
+            Text(l.abend_klasse_karten_titel, style: MPapierSchrift.marke),
             const SizedBox(height: MMass.s4),
             for (final k in karten)
               Padding(
                 padding: const EdgeInsets.only(bottom: MMass.s4),
                 child: Text.rich(
-                  TextSpan(children: [
-                    TextSpan(text: k.titel, style: MPapierSchrift.maschine.copyWith(fontSize: 14)),
-                    TextSpan(text: ' · ${k.text}', style: MPapierSchrift.leise),
-                    if (meta.besitztKarte(k.id))
-                      TextSpan(text: ' · ${l.abend_klasse_karte_besessen}', style: MPapierSchrift.leise.copyWith(color: MRoh.tinteBlau)),
-                  ]),
+                  TextSpan(
+                    children: [
+                      TextSpan(text: k.titel, style: MPapierSchrift.maschine.copyWith(fontSize: 14)),
+                      TextSpan(text: ' · ${k.text}', style: MPapierSchrift.leise),
+                      if (meta.besitztKarte(k.id))
+                        TextSpan(
+                          text: ' · ${l.abend_klasse_karte_besessen}',
+                          style: MPapierSchrift.leise.copyWith(color: MRoh.tinteBlau),
+                        ),
+                    ],
+                  ),
                 ),
               ),
           ],
@@ -113,12 +107,12 @@ class KlasseZeile extends StatelessWidget {
   static void _waehle(MetaStore meta, String id) {
     final lo = meta.loadout;
     if (lo.cls == id || !meta.classUnlocked(id)) return;
-    meta.loadout = Loadout(cls: id, coat: lo.coat, hat: lo.hat);
+    meta.loadout = lo.mit(cls: id);
   }
 }
 
 /// Eine Klasse zur Wahl: ein Etikett mit Symbol und Namen, bei gesperrten der
-/// nötige Rang. Die gewählte Klasse ist mit Füllertinte umkringelt.
+/// nötige Rang. Die gewählte Klasse steht im Signalton.
 class _KlasseKapsel extends StatelessWidget {
   const _KlasseKapsel({required this.klasse, required this.gewaehlt, required this.gesperrt, required this.onTap});
 
@@ -132,7 +126,12 @@ class _KlasseKapsel extends StatelessWidget {
     final l = L.of(context);
     final name = l.className(klasse.id);
     final rang = l.common_unlock_at(l.rankName(klasse.unlockRank));
-    final tinte = gesperrt ? MRoh.tinteLeise : MRoh.tinte;
+    final f = MFarben.von(context);
+    final tinte = gesperrt
+        ? MRoh.tinteLeise
+        : gewaehlt
+        ? f.signalAuf
+        : MRoh.tinte;
     return Semantics(
       button: true,
       selected: gewaehlt,
@@ -142,79 +141,38 @@ class _KlasseKapsel extends StatelessWidget {
       onTap: gesperrt ? null : onTap,
       child: MTipp(
         onTap: gesperrt ? null : onTap,
-        child: CustomPaint(
-          foregroundPainter: gewaehlt ? _Umkringelt(samen: klasse.id.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0xffff)) : null,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-            padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s8, 14, MMass.s8),
-            decoration: BoxDecoration(
-              color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.06) : Colors.transparent,
-              borderRadius: BorderRadius.circular(3),
-              border: Border.all(color: MRoh.tinte.withValues(alpha: gesperrt ? 0.25 : 0.45), width: 1.2),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(gesperrt ? Icons.lock_rounded : GameIcons.cls(klasse.id), size: 18, color: gesperrt ? MRoh.tinteLeise : MRoh.tinteBlau),
-                const SizedBox(width: MMass.s8),
-                Flexible(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Ein Wort: lieber etwas kleiner als mitten im Wort getrennt.
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(name, maxLines: 1, style: MPapierSchrift.maschine.copyWith(fontSize: 15, color: tinte)),
-                      ),
-                      if (gesperrt) Text(rang, style: MPapierSchrift.leise.copyWith(fontSize: 12)),
-                    ],
-                  ),
+        child: AnimatedContainer(
+          duration: MBewegung.schnell(context),
+          constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+          padding: const EdgeInsets.fromLTRB(MMass.s12, MMass.s8, 20, MMass.s8),
+          decoration: ShapeDecoration(
+            color: gewaehlt ? f.signal : f.flaecheHoch.withValues(alpha: gesperrt ? 0.3 : 1),
+            shape: const MSchraege(schraege: 10),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(gesperrt ? Icons.lock_rounded : GameIcons.cls(klasse.id), size: 18, color: tinte),
+              const SizedBox(width: MMass.s8),
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Ein Wort: lieber etwas kleiner als mitten im Wort getrennt.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(name, maxLines: 1, style: MPapierSchrift.maschine.copyWith(fontSize: 15, color: tinte)),
+                    ),
+                    if (gesperrt) Text(rang, style: MPapierSchrift.leise.copyWith(fontSize: 12)),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
-}
-
-/// Ein schneller Kringel in Füllertinte um das gewählte Etikett: eine etwas
-/// unruhige Ellipse, deren Enden sich überkreuzen.
-class _Umkringelt extends CustomPainter {
-  _Umkringelt({required this.samen});
-
-  final int samen;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final z = MaterialZufall(samen);
-    final m = size.center(Offset.zero);
-    final rx = size.width / 2 + 7;
-    final ry = size.height / 2 + 6;
-    final start = -2.4 + z.zwischen(-0.2, 0.2);
-    final pfad = Path();
-    const schritte = 40;
-    for (var i = 0; i <= schritte; i++) {
-      // Etwas mehr als eine Runde, damit sich Anfang und Ende überkreuzen.
-      final w = start + i / schritte * (math.pi * 2 + 0.5);
-      final wackel = 1 + 0.03 * math.sin(w * 3 + z.zwischen(0, 6));
-      final p = m + Offset(math.cos(w) * rx * wackel, math.sin(w) * ry * wackel + (i / schritte) * 3);
-      i == 0 ? pfad.moveTo(p.dx, p.dy) : pfad.lineTo(p.dx, p.dy);
-    }
-    canvas.drawPath(
-      pfad,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.2
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round
-        ..color = MRoh.tinteBlau.withValues(alpha: 0.9),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _Umkringelt alt) => alt.samen != samen;
 }

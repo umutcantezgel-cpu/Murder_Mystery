@@ -174,12 +174,11 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
         children: [
           MBlatt(
             kopfLinie: 7,
-            samen: 90 + f.nr,
             padding: const EdgeInsets.fromLTRB(20, 30, 20, 22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l.geschichte_mitschrift, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 14)),
+                Text(l.geschichte_mitschrift, style: MPapierSchrift.marke),
                 if (bis == 0) Padding(padding: const EdgeInsets.only(top: MMass.s12), child: Text(l.geschichte_radio_bereit, style: MPapierSchrift.text)),
                 for (final (i, z) in f.zeilen.take(bis).indexed) _zeile(s, i, z),
               ],
@@ -191,7 +190,6 @@ class _NachtradioSeiteState extends State<NachtradioSeite> {
               frage: frage,
               marke: l.geschichte_marlies_fragt,
               geloest: meta.geschichteGetan(f.luecke),
-              samen: 100 + f.nr,
               onRichtig: (_) => meta.setzeGeschichte(f.luecke),
             ),
           ],

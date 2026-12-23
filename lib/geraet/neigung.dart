@@ -17,8 +17,6 @@ class Neigung extends ChangeNotifier implements ValueListenable<Offset> {
 
   static final Neigung instanz = Neigung();
 
-  static const kanal = EventChannel('mordakte/neigung');
-
   /// So weit muss man für den vollen Ausschlag kippen (Bogenmaß, rund 14 Grad).
   static const _voll = 0.25;
 
@@ -57,10 +55,46 @@ class Neigung extends ChangeNotifier implements ValueListenable<Offset> {
     _halt();
   }
 
-  void _los() => _lauf ??= (_sensor ?? kanal.receiveBroadcastStream()).listen(_messung, onError: (Object e) {
+  void _los() => _lauf ??= (_sensor ?? _vomGeraet()).listen(_messung, onError: (Object e) {
         // Kein Sensor im Gerät: Das Bild steht still.
         debugPrint('NEIGUNG $e');
       });
+
+  /// Wie [EventChannel.receiveBroadcastStream]; fehlt die Gegenstelle (Tests), bleibt es still,
+  /// statt dass Flutter einen Fehler meldet.
+  Stream<Object?> _vomGeraet() {
+    const technik = MethodChannel('mordakte/neigung');
+    late final StreamController<Object?> strom;
+    Future<void> rufe(String was) async {
+      try {
+        await technik.invokeMethod<void>(was);
+      } on MissingPluginException {
+        // Kein Sensor auf dieser Plattform.
+      } on PlatformException catch (e) {
+        if (!strom.isClosed) strom.addError(e);
+      }
+    }
+
+    strom = StreamController<Object?>(
+      onListen: () {
+        ServicesBinding.instance.defaultBinaryMessenger.setMessageHandler(technik.name, (nachricht) async {
+          if (nachricht == null) return null;
+          try {
+            strom.add(technik.codec.decodeEnvelope(nachricht));
+          } on PlatformException catch (e) {
+            strom.addError(e);
+          }
+          return null;
+        });
+        unawaited(rufe('listen'));
+      },
+      onCancel: () {
+        ServicesBinding.instance.defaultBinaryMessenger.setMessageHandler(technik.name, null);
+        unawaited(rufe('cancel'));
+      },
+    );
+    return strom.stream;
+  }
 
   void _halt() {
     unawaited(_lauf?.cancel());

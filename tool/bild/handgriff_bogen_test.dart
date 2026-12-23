@@ -66,7 +66,10 @@ Future<void> ruhe(WidgetTester t, [int n = 12]) async {
 }
 
 void main() {
-  setUpAll(echteSchriften);
+  setUpAll(() async {
+    await echteSchriften();
+    await echteSymbole();
+  });
   final nur = Platform.environment['NUR'];
   void szene(String name, Future<void> Function(WidgetTester t) lauf) {
     if (nur == null || nur == name) testWidgets(name, lauf);

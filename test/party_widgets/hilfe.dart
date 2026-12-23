@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart' show WidgetTester;
+import 'package:flutter_test/flutter_test.dart' show Finder, WidgetTester, expect, find, findsOneWidget;
 import 'package:mordakte_core/mordakte_core.dart';
 import 'package:mordakte_core/runden.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
@@ -14,6 +14,8 @@ import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/ebenen_vorschau.dart';
 import 'package:mordakte/party/sitzung.dart';
 import 'package:mordakte/party/skript.dart';
+
+import '../schriften.dart';
 
 PartyDaten? _daten;
 
@@ -171,6 +173,65 @@ void spieleZug(PartySitzung s, {bool lesen = true}) {
   throw StateError('Zug nicht beendet');
 }
 
+Finder _taste(Set<String> namen) => find.byWidgetPredicate((w) => w.key is ValueKey<String> && namen.contains((w.key! as ValueKey<String>).value));
+
+/// Lässt Übergänge ablaufen. Die Leute im Bild atmen und blinzeln immer weiter, deshalb kein `pumpAndSettle`.
+Future<void> ruhe(WidgetTester t, {int mal = 8}) async {
+  for (var i = 0; i < mal; i++) {
+    await t.pump(const Duration(milliseconds: 150));
+  }
+}
+
+/// Tippt [f] an und zeichnet neu; vorher in den Blick geholt.
+Future<void> antippen(WidgetTester t, Finder f) async {
+  await t.ensureVisible(f);
+  await t.pump();
+  await t.tap(f);
+  await t.pump();
+}
+
+/// Lässt den Erzähler, der eine Runde eröffnet, zu Ende sprechen: Danach steht die Seite selbst da.
+Future<void> erzaehlerVorbei(WidgetTester t) async {
+  for (var i = 0; i < 60; i++) {
+    final ende = _taste(const {'tisch-gleich', 'tisch-beginnen', 'solo-beginnen'});
+    final f = ende.evaluate().isNotEmpty ? ende : _taste(const {'erzaehler-weiter'});
+    if (f.evaluate().isEmpty) return;
+    await antippen(t, f);
+  }
+}
+
+/// Tippt weiter, solange der Erzähler noch Sätze hat; die Seite selbst beginnt dadurch nicht.
+Future<void> erzaehlerZuEnde(WidgetTester t) async {
+  for (var i = 0; i < 40 && _taste(const {'erzaehler-weiter'}).evaluate().isNotEmpty; i++) {
+    await antippen(t, _taste(const {'erzaehler-weiter'}));
+  }
+}
+
+/// Vor der Anklage spricht der Erzähler; danach stehen die Verdächtigen nebeneinander.
+Future<void> zurAnklage(WidgetTester t) async {
+  await erzaehlerZuEnde(t);
+  final vor = _taste(const {'anklage-vortreten'});
+  if (vor.evaluate().isNotEmpty) await antippen(t, vor);
+}
+
+/// Die Auflösung geht die Leute einzeln durch; dieser Weg führt gleich zur Übersicht aller.
+Future<void> alleAufloesen(WidgetTester t) async {
+  final alle = _taste(const {'aufloesung-alle'});
+  for (var i = 0; i < 60 && alle.evaluate().isEmpty; i++) {
+    await antippen(t, _taste(const {'erzaehler-weiter'}));
+  }
+  await antippen(t, alle);
+}
+
+/// Der Erzähler spricht [texte] nacheinander, je Bild einen, wortgleich.
+Future<void> erzaehlerSpricht(WidgetTester t, Iterable<String> texte) async {
+  final alle = texte.toList();
+  for (final (i, text) in alle.indexed) {
+    expect(find.text(text), findsOneWidget, reason: text);
+    if (i < alle.length - 1) await antippen(t, _taste(const {'erzaehler-weiter'}));
+  }
+}
+
 /// Bildschirm in einer MaterialApp mit festem Format (Querformat 1280 × 800).
 Widget rahmen(Widget kind) => MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -181,22 +242,13 @@ Widget rahmen(Widget kind) => MaterialApp(
       home: Scaffold(body: kind),
     );
 
+/// Die Symbole aus dem Flutter-Paket; ohne sie stehen in Bildern leere Kästchen.
+Future<void> echteSymbole() async {
+  final datei = File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (!datei.existsSync()) return;
+  await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(datei.readAsBytesSync())))).load();
+}
+
 /// Lädt die echten Schriften der App (statt der Testschrift Ahem), damit Breiten
 /// und Bilder wie auf dem Gerät ausfallen. Einmal je Testdatei in `setUpAll`.
-Future<void> echteSchriften() async {
-  final schriften = {
-    'SpecialElite': ['SpecialElite-Regular.ttf'],
-    'Inter': ['Inter-Regular.ttf', 'Inter-SemiBold.ttf', 'Inter-Bold.ttf'],
-    'Playfair': ['PlayfairDisplay-Variabel.ttf'],
-    'Lora': ['Lora-Variabel.ttf', 'Lora-Kursiv-Variabel.ttf'],
-    'CourierPrime': ['CourierPrime-Regular.ttf'],
-    'Caveat': ['Caveat-Variabel.ttf'],
-  };
-  for (final e in schriften.entries) {
-    final l = FontLoader(e.key);
-    for (final d in e.value) {
-      l.addFont(rootBundle.load('assets/fonts/$d'));
-    }
-    await l.load();
-  }
-}
+Future<void> echteSchriften() => ladeSchriften();

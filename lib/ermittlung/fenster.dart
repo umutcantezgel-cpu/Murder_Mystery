@@ -224,8 +224,8 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
         if (x.zeilen.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: MMass.s12),
-            child: MTafel(
-              papier: true,
+            child: MBlatt(
+              echt: true,
               padding: const EdgeInsets.all(MMass.s16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 for (final (i, z) in x.zeilen.indexed) _schriftzeile(i, z, pruefbar, p),
@@ -269,8 +269,8 @@ class _NotizbuchFensterState extends State<NotizbuchFenster> {
           child: Align(
             alignment: Alignment.centerLeft,
             child: DecoratedBox(
-              decoration: BoxDecoration(color: angestrichen ? MRoh.stempelRot.withValues(alpha: 0.16) : null, border: angestrichen ? const Border(left: BorderSide(color: MRoh.stempelRot, width: 3)) : null),
-              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3), child: Text(z, style: MPapierSchrift.maschine)),
+              decoration: BoxDecoration(color: angestrichen ? MRoh.signal.withValues(alpha: 0.16) : null, border: angestrichen ? const Border(left: BorderSide(color: MRoh.signal, width: 3)) : null),
+              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3), child: Text(z, style: MDruckSchrift.maschine)),
             ),
           ),
         ),

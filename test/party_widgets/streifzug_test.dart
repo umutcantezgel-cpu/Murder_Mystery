@@ -119,7 +119,8 @@ void main() {
     // Rundenstart: Erzähltext und Uhr, dann los.
     expect(s.streifzug.offen, streifzugStart);
     expect(find.text(s.text('runde.1.start')), findsOneWidget);
-    expect(find.text(s.ui('ui.allgemein.uhrzeit', {'uhrzeit': '00:30'})), findsOneWidget);
+    expect(find.textContaining('00:30'), findsWidgets);
+    await erzaehlerZuEnde(t);
     await _tippe(t, find.byKey(const ValueKey('streifzug-los')));
     expect(s.streifzug.offen, isNull);
 
@@ -129,12 +130,15 @@ void main() {
     expect(s.streifzugTreffpunkte(e), {for (final x in treff.entries) x.key: x.value.id});
     final pflicht = s.befragungen.firstWhere((k) => k.pflicht);
     final tp = treff[pflicht.id]!;
-    expect(find.text('Triff ${s.personAmTisch(pflicht.rolle)} ${tp.anzeige}'), findsOneWidget);
+    final ziel = find.byKey(ValueKey('streifzug-treff:${pflicht.id}'));
+    for (final wort in [s.personAmTisch(pflicht.rolle), tp.anzeige]) {
+      expect(find.descendant(of: ziel, matching: find.text(wort)), findsOneWidget, reason: wort);
+    }
 
     // Antippen: Der Detektiv läuft hin; erst bei der Ankunft öffnet sich die Befragung.
     await _tippe(t, find.byKey(ValueKey('streifzug-treff:${pflicht.id}')));
     expect(s.streifzug.unterwegs, 'treff:${pflicht.id}');
-    expect(find.byType(BefragungsKarte), findsNothing);
+    expect(find.byType(VerhoerSzene), findsNothing);
     // Er läuft sichtbar (Bild für Bild), kein Sprung.
     final karte = t.widget<GameView>(find.byType(GameView)).session as StreifzugKarte;
     final start = karte.position;
@@ -150,17 +154,16 @@ void main() {
     final ort = streifzugWelt.welt.ebenen[tp.ebene]!.graph.orte[tp.ort]!;
     expect(dist(pos.x, pos.y, ort.x, ort.y), lessThanOrEqualTo(1.0), reason: 'Der Detektiv steht am Treffpunkt');
     await t.pump();
-    expect(find.byType(BefragungsKarte), findsOneWidget);
+    expect(find.byType(VerhoerSzene), findsOneWidget);
     // Impulskarte: was die Figur gerade am Tisch bespricht, nur Paarung und Thema.
     expect(find.byKey(const ValueKey('streifzug-impuls')), findsOneWidget);
     for (final p in s.tisch(1).where((p) => p.rolle == pflicht.rolle || p.partner == pflicht.rolle).take(3)) {
-      expect(find.text(p.thema), findsWidgets);
+      expect(find.textContaining(p.thema, findRichText: true), findsWidgets);
     }
     // Dieselbe Befragung wie kurz: erst die Frage, dann die Antwort.
-    expect(find.byType(AussageKarte), findsNothing);
     await _tippe(t, find.text(pflicht.fragen.first));
     expect(s.befragungen.firstWhere((k) => k.id == pflicht.id).erledigt, isTrue);
-    expect(find.byType(AussageKarte), findsWidgets);
+    expect(find.byKey(const ValueKey('streifzug-impuls')), findsNothing, reason: 'jetzt spricht die Person');
     await _tippe(t, find.byKey(const ValueKey('streifzug-schliessen')));
     expect(find.byKey(ValueKey('streifzug-treff:${pflicht.id}')), findsNothing, reason: 'erledigt: kein Treffpunkt mehr');
 

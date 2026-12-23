@@ -86,7 +86,7 @@ abstract final class Noir {
   static const dangerGlass = Color(0xEE3A0E10);
   static const paperGlass = Color(0xEEE8E0D0);
   static const barSoft = Color(0xCC07080F);
-  static const deep = Color(0xFF0B0C16);
+  static const deep = Color(0xFF140806);
   static const deepest = Color(0xFF05060B);
   static const dusk = Color(0xFF262B4A);
   static const nightEdge = Color(0x55050818);
@@ -134,12 +134,8 @@ abstract final class Noir {
   static TextStyle title(double size, {Color color = cream, double spacing = 1.5}) =>
       TextStyle(fontFamily: display, fontSize: size, color: color, letterSpacing: spacing, height: 1.15);
 
-  static TextStyle label(
-    double size, {
-    Color color = smoke,
-    FontWeight weight = FontWeight.w600,
-    double spacing = 1.2,
-  }) => TextStyle(fontFamily: body, fontSize: size, color: color, fontWeight: weight, letterSpacing: spacing);
+  static TextStyle label(double size, {Color color = smoke, FontWeight weight = FontWeight.w600, double spacing = 1.2}) =>
+      TextStyle(fontFamily: body, fontSize: size, color: color, fontWeight: weight, letterSpacing: spacing);
 
   static TextStyle text(double size, {Color color = cream, FontWeight weight = FontWeight.w400, double height = 1.4}) =>
       TextStyle(fontFamily: body, fontSize: size, color: color, fontWeight: weight, height: height);

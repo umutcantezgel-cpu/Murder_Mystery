@@ -59,12 +59,11 @@ class _FragenBlattState extends State<FragenBlatt> {
       art: PapierArt.karteikarte,
       linien: false,
       kopfLinie: 7,
-      samen: widget.samen,
       padding: const EdgeInsets.fromLTRB(16, 28, 16, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (widget.marke case final m?) Text(m, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 13)),
+          if (widget.marke case final m?) Text(m, style: MPapierSchrift.marke),
           Semantics(header: true, child: Text(f.frage, style: MPapierSchrift.ueberschrift)),
           const SizedBox(height: MMass.s8),
           for (final (i, a) in f.antworten.indexed) _antwort(i, a),
@@ -124,11 +123,11 @@ class _FragenBlattState extends State<FragenBlatt> {
                 Expanded(
                   child: Text(
                     text,
-                    style: falsch ? MPapierSchrift.text.copyWith(decoration: TextDecoration.lineThrough, color: MRoh.tinteLeise) : MPapierSchrift.text,
+                    style: falsch ? MPapierSchrift.text.copyWith(decoration: TextDecoration.lineThrough, color: MRoh.papierLeise) : MPapierSchrift.text,
                   ),
                 ),
                 const SizedBox(width: MMass.s8),
-                if (frei || richtig) MKaestchen(gewaehlt: gewaehlt || richtig, samen: 40 + i),
+                if (frei || richtig) MKaestchen(gewaehlt: gewaehlt || richtig),
               ],
             ),
           ),

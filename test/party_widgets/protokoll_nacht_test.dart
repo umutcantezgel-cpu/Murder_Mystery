@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/party/bildschirme/einfluss_teile.dart';
 import 'package:mordakte/party/bildschirme/moment.dart';
-import 'package:mordakte/stil/mappe/foto.dart';
+import 'package:mordakte/stil/stil.dart' show MPortrait;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import 'einfluss_hilfe.dart';
@@ -63,7 +63,7 @@ void main() {
           final z = t.getRect(zeile);
           final name = t.getRect(find.descendant(of: zeile, matching: find.text(d.name(rolle))));
           final symbole = _rechtecke(t, find.descendant(of: zeile, matching: find.byType(Icon)));
-          final fotos = _rechtecke(t, find.descendant(of: zeile, matching: find.byType(MFotoabzug)));
+          final fotos = _rechtecke(t, find.descendant(of: zeile, matching: find.byType(MPortrait)));
           expect(symbole, hasLength(a.protokoll.length), reason: '$rolle: ein Sinnbild je Runde');
           fotos.isEmpty ? ohneFoto++ : mitFoto++;
           // Zeilen liegen untereinander, ohne sich zu schneiden.

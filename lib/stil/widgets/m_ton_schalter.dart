@@ -38,17 +38,8 @@ class MTonSchalter extends StatelessWidget implements RahmenNebensache {
               child: Container(
                 width: 36,
                 height: 36,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [MRoh.messingHell, MRoh.messingMitte, MRoh.messingDunkel],
-                  ),
-                  boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.45), blurRadius: 6, offset: const Offset(0, 2))],
-                  border: Border.all(color: f.linieStark.withValues(alpha: 0.6)),
-                ),
-                child: Icon(ein ? Icons.volume_up_rounded : Icons.volume_off_rounded, size: 20, color: const Color(0xFF2A1A06)),
+                decoration: BoxDecoration(color: f.flaeche.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(MMass.r6), border: Border.all(color: f.linie)),
+                child: Icon(ein ? Icons.volume_up_rounded : Icons.volume_off_rounded, size: 21, color: f.papier),
               ),
             ),
           ),

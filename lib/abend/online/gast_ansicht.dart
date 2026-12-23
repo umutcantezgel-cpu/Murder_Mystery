@@ -1,11 +1,13 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Besetzung, Einstimmung, Enden, EndeRegel, LookDef;
 import 'package:mordakte_core/runden.dart' show KartenArt, Sitz, Stufe;
 import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 
 import '../../karten/widgets/karten_ansicht.dart' show KartenTexte;
 import '../../l10n/lookup.dart';
-import '../../l10n/sprache.dart';
 import '../../netz/relay_einstellung.dart';
 import '../../party/bildschirme/erzaehlerpult.dart' show VorleserKarte;
 import '../../party/aufloesungsblatt.dart';
@@ -32,6 +34,7 @@ import 'gast_moment.dart';
 import 'gast_rundgang.dart';
 import 'gast_streifzug.dart';
 import 'gast_uhr.dart';
+import 'nacht_seite.dart';
 import 'online_teile.dart';
 
 /// Schickt eine Raumnachricht; Ablehnungen zeigt die Seite selbst als Meldung.
@@ -41,13 +44,59 @@ typedef GastBefehl = Future<void> Function(Map<String, Object?> nachricht);
 /// Aktionsleiste. Alles stammt aus der Ansicht des Raums ([GastDienst.ansicht]),
 /// der Positivliste für dieses Gerät, nie aus eigenem Wissen über den Fall.
 class GastSeiteninhalt {
-  const GastSeiteninhalt({this.marke, this.titel, this.untertitel, this.kinder = const [], this.aktionen = const []});
+  const GastSeiteninhalt({this.marke, this.titel, this.schriftzug, this.untertitel, this.auftritt, this.kinder = const [], this.aktionen = const []});
 
   final String? marke;
   final String? titel;
+
+  /// Statt [titel] der Schriftzug der Akte (Lobby).
+  final Widget? schriftzug;
   final String? untertitel;
+
+  /// Wer groß im Raum steht; `null`, wenn der Inhalt selbst das Bild ist.
+  final GastAuftritt? auftritt;
   final List<Widget> kinder;
   final List<Widget> aktionen;
+
+  GastSeiteninhalt mitAuftritt(GastAuftritt? a) =>
+      GastSeiteninhalt(marke: marke, titel: titel, schriftzug: schriftzug, untertitel: untertitel, auftritt: a, kinder: kinder, aktionen: aktionen);
+}
+
+/// Die große Figur eines Abschnitts: wie viel Höhe sie hochkant bekommt und ob am PC neben dem
+/// Inhalt Platz für sie bleibt.
+class GastAuftritt {
+  const GastAuftritt({required this.figur, this.hoehe = 0.3, this.amPc = false});
+
+  final Widget figur;
+  final double hoehe;
+  final bool amPc;
+}
+
+/// Wer im laufenden Abschnitt groß im Raum steht: in der Rolle und den stillen Abschnitten du selbst,
+/// in den Gesprächen dein Gegenüber, bei der Ermittlung der Detektiv, in der Auflösung der Täter.
+/// Wer gerade vorliest oder ermittelt, braucht den Platz für den Text.
+GastAuftritt? _auftritt(GastKontext c) {
+  final id = c.rolle ?? (c.ermittelt ? c.detektivId : null);
+  GastAuftritt? buesten(Iterable<String?> wer, {double hoehe = 0.3, bool amPc = false}) {
+    final looks = [for (final w in wer) ?c.aussehen(w)];
+    return looks.isEmpty ? null : GastAuftritt(figur: Buesten(looks, key: ValueKey(wer.join(','))), hoehe: hoehe, amPc: amPc);
+  }
+
+  final still = c.ermittelt || c.erzaehlerTexte.isNotEmpty;
+  return switch (c.phase) {
+    'rollen' => buesten([id], hoehe: 0.44, amPc: true),
+    'intro' when !still && gastEinstimmungSchritt(c) == null && gastRundgang(c) == null && !gastMitDiashow(c) => buesten([id]),
+    'gespraeche' when !still => buesten({for (final g in jMaps(c.privat['gespraeche'])) jText(g['partner'])}.take(3).toList().nichtLeerOder([id]), hoehe: 0.34, amPc: true),
+    'entscheidungen' when !still => buesten([c.detektivId], hoehe: 0.26),
+    'gruppenwahl' when !still => buesten([id], hoehe: 0.34, amPc: true),
+    'bonus' || 'resuemee' when !still => buesten([id], hoehe: 0.26),
+    'aufloesung' => buesten([jText(jMap(c.v['aufloesung'])['pfad'])], hoehe: 0.42),
+    _ => null,
+  };
+}
+
+extension on List<String?> {
+  List<String?> nichtLeerOder(List<String?> sonst) => isEmpty ? sonst : this;
 }
 
 /// Ein Teil der Gastseite, der am breiten Bildschirm in die linke Spalte wandert (die Runde am Tisch).
@@ -229,6 +278,11 @@ class GastKontext {
 
 /// Baut den Inhalt für den aktuellen Abschnitt der Ansicht.
 GastSeiteninhalt baueGastSeite(GastKontext c) {
+  final inhalt = _inhalt(c);
+  return inhalt.auftritt != null ? inhalt : inhalt.mitAuftritt(_auftritt(c));
+}
+
+GastSeiteninhalt _inhalt(GastKontext c) {
   final l = c.l;
   final marke = l.online_gast_marke(raumCodeAnzeige(c.dienst.raumCode));
   final phase = c.phase;
@@ -301,86 +355,44 @@ GastSeiteninhalt baueGastSeite(GastKontext c) {
 Widget gastHinweis(Ersthinweis hinweis) =>
     ErstHinweis(hinweis, key: ValueKey('gast-hinweis-${hinweis.name}'), solo: true, rand: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s20));
 
-/// Formularkopf eines Blatts: Schreibmaschinenzeile in Stempelrot über einer
-/// Tintenlinie.
-List<Widget> _formkopf(String titel) => [
-      Text(titel, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-      const SizedBox(height: 4),
-      Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-      const SizedBox(height: MMass.s12),
-    ];
-
-/// Samen aus den Zeichen eines Textes (gleicher Text, gleiches Blatt).
-int _samen(String text, [int start = 5]) => text.codeUnits.fold(start, (a, b) => (a * 31 + b) & 0xffff);
-
-/// Ein Blatt der Gastansicht mit Kapitälchen-Formularkopf. Art, Klammer,
-/// Klebestreifen und Reißnagel geben jedem Dokument seine Gestalt.
+/// Ein Abschnitt des Inhalts mit Überschrift. Nur was gerade zählt ([hervorgehoben]) liegt auf einer
+/// Tafel, alles andere steht frei auf dem Raum.
 class _Block extends StatelessWidget {
-  const _Block({
-    required this.titel,
-    required this.kinder,
-    this.hervorgehoben = false,
-    this.art = PapierArt.akte,
-    this.klammer = false,
-    this.klebestreifen = false,
-    this.reissnagel = false,
-  });
+  const _Block({required this.titel, required this.kinder, this.hervorgehoben = false});
 
   final String? titel;
   final List<Widget> kinder;
   final bool hervorgehoben;
-  final PapierArt art;
-  final bool klammer;
-  final bool klebestreifen;
-  final bool reissnagel;
 
   @override
   Widget build(BuildContext context) {
     final kopf = titel;
-    final samen = _samen(kopf ?? '', art.index * 7 + 5);
-    final oben = klebestreifen || reissnagel;
+    final spalte = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (kopf != null) OnlineRegisterKopf(kopf.toUpperCase()),
+        ...kinder,
+      ],
+    );
     return Padding(
-      padding: EdgeInsets.only(bottom: MMass.s16, top: klammer || oben ? MMass.s12 : 0),
-      child: MBlatt(
-        art: art,
-        hervorgehoben: hervorgehoben,
-        klammer: klammer,
-        klebestreifen: klebestreifen,
-        reissnagel: reissnagel,
-        kopfLinie: art == PapierArt.karteikarte ? 7 : null,
-        linien: art != PapierArt.karteikarte,
-        neigung: samen.isEven ? -0.004 : 0.004,
-        samen: samen,
-        // Unter der Büroklammer beginnt der Kopf erst, wo sie endet.
-        padding: EdgeInsets.fromLTRB(20, oben ? 24 : (klammer ? 34 : 18), 20, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (kopf != null) ..._formkopf(kopf.toUpperCase()),
-            ...kinder,
-          ],
-        ),
-      ),
+      padding: EdgeInsets.only(bottom: hervorgehoben ? MMass.s20 : MMass.s24),
+      child: hervorgehoben ? MBlatt(hervorgehoben: true, child: spalte) : spalte,
     );
   }
 }
 
-/// Wartezettel mit Taschenuhr und Abstand nach unten.
+/// Zeile zum Warten mit Abstand nach unten.
 Widget _notiz(String text, {Key? textKey, String? titel, String? stempel, bool gross = false, bool uhr = true}) => Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s16),
-      child: OnlineWarteNotiz(text: text, textKey: textKey, titel: titel, stempel: stempel, gross: gross, uhr: uhr, samen: _samen(text)),
+      padding: const EdgeInsets.only(bottom: MMass.s20),
+      child: OnlineWarteNotiz(text: text, textKey: textKey, titel: titel, stempel: stempel, gross: gross, uhr: uhr),
     );
 
-/// Fotoabzug einer Figur, sonst ein Schattenriss.
-Widget _foto(GastKontext c, String? id, {double groesse = 52, double neigung = -0.04, bool klammer = false}) {
-  final look = c.aussehen(id);
-  if (look == null) return MOnlineSilhouette(groesse: groesse, neigung: neigung, samen: _samen(id ?? ''));
-  return MFotoabzug(look: look, groesse: groesse, neigung: neigung, klammer: klammer, akzent: c.figurFarbe(id));
-}
+/// Kopf einer Figur in einer Liste.
+Widget _foto(GastKontext c, String? id, {double groesse = 56}) => OnlineKopf(look: c.aussehen(id), groesse: groesse, farbe: c.figurFarbe(id));
 
-/// Erzählertext (fertige Texte aus der Ansicht) als getippte Berichtsblätter,
-/// leicht versetzt gestapelt. Vor dem Finale hat ihn nur der Vorleser-Sitz.
+/// Erzähltext (fertige Texte aus der Ansicht) frei auf dem Raum, der erste Satz im Licht. Vor dem
+/// Finale hat ihn nur der Vorleser-Sitz.
 Widget _erzaehler(GastKontext c, {bool nebeneinander = false}) {
   final bloecke = c.erzaehlerTexte;
   if (bloecke.isEmpty) return const SizedBox.shrink();
@@ -388,46 +400,40 @@ Widget _erzaehler(GastKontext c, {bool nebeneinander = false}) {
   final blaetter = [
     for (var i = 0; i < bloecke.length; i++)
       Padding(
-        padding: EdgeInsets.only(top: i == 0 || spalten ? MMass.s12 : 0, bottom: MMass.s16),
-        child: MBlatt(
-          neigung: i.isEven ? -0.004 : 0.005,
-          klammer: i == 0,
-          samen: _samen(bloecke[i], 0),
-          padding: EdgeInsets.fromLTRB(22, i == 0 ? 34 : 20, 22, 22),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (i == 0) ..._formkopf(c.l.online_erzaehler_titel.toUpperCase()),
-              // Schmal und mit großer Schrift bricht kein Wort mitten durch (wie am Tisch).
-              MGanzeWorte(bloecke[i], stil: spalten ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14),
-            ],
-          ),
+        padding: const EdgeInsets.only(bottom: MMass.s20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (i == 0) OnlineRegisterKopf(c.l.online_erzaehler_titel.toUpperCase()),
+            // Schmal und mit großer Schrift bricht kein Wort mitten durch (wie am Tisch).
+            MGanzeWorte(bloecke[i], stil: spalten ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14),
+          ],
         ),
       ),
   ];
   return spalten ? MSpalten(ab: 0, kinder: blaetter) : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: blaetter);
 }
 
-/// Eine Zeile Text mit Tintenpunkt (auf Papier).
+/// Eine Zeile Text mit kleinem Keil davor.
 Widget _punkt(String text) => Padding(
       padding: const EdgeInsets.only(bottom: MMass.s8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 10, right: 10),
-            child: Container(width: 6, height: 6, decoration: BoxDecoration(color: MRoh.stempelRot.withValues(alpha: 0.8), shape: BoxShape.circle)),
+          const Padding(
+            padding: EdgeInsets.only(top: 9, right: 10),
+            child: MSignalstrich(breite: 11, hoehe: 7),
           ),
           Expanded(child: Text(text, style: MPapierSchrift.text)),
         ],
       ),
     );
 
-/// Die Plätze am Tisch als Gästeregister: je Platz eine Karteikarte mit
-/// Fotoabzug der Figur (Schattenriss, solange die Rolle unbekannt ist).
-Widget _tisch(GastKontext c, {bool mitFiguren = true}) {
+/// Alle am Tisch: am Handy eine Reihe zum Wischen, am PC eine Liste in der linken Spalte.
+Widget _tisch(GastKontext c) {
   final spieler = c.spieler;
+  final breit = MRahmen.doppelseite(c.context);
   return GastRand(
     child: Padding(
       padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s16),
@@ -435,49 +441,82 @@ Widget _tisch(GastKontext c, {bool mitFiguren = true}) {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           OnlineRegisterKopf(c.l.online_tisch_titel.toUpperCase()),
-          for (var i = 0; i < spieler.length; i++) _platz(c, spieler[i], i, mitFiguren: mitFiguren),
+          if (breit)
+            for (var i = 0; i < spieler.length; i++) _platz(c, spieler[i], i)
+          else
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [for (final (i, s) in spieler.indexed) Padding(padding: EdgeInsets.only(left: i == 0 ? 0 : 14), child: _platzKachel(c, s))],
+              ),
+            ),
         ],
       ),
     ),
   );
 }
 
-Widget _platz(GastKontext c, SpielerInfo s, int nr, {required bool mitFiguren}) {
+/// Was unter dem Namen eines Platzes steht: Sitz, sonst Figur; dazu das Zeichen ohne Gesicht.
+({String text, IconData icon}) _platzAngabe(GastKontext c, SpielerInfo s) {
   final l = c.l;
-  final rolle = mitFiguren ? s.rolle : null;
-  final figur = rolle == null ? '' : c.figurName(rolle);
-  // Der Detektiv-Sitz spielt den Detektiv: sein Abzug zeigt ihn schon in der
-  // Lobby, wie auf dem Gerät des Gastgebers.
-  final bild = rolle ?? (s.sitz == Sitz.detektiv ? c.detektivId : null);
-  // Sitze (M3): Detektiv und Erzähler tragen ihr Etikett, der Gastgeber nur, wenn er keinen Sitz hat.
-  final Widget? zustand = !s.online
-      ? MChip(l.online_getrennt, icon: Icons.wifi_off_rounded, farbe: onlineWarnTinte)
-      : c.phase == 'lobby'
-          ? (s.istGastgeber
-              ? MChip(l.online_spielleitung, icon: Icons.star_rounded)
-              : s.bereit
-                  ? onlineStempel(l.online_bereit)
-                  : MChip(l.online_nicht_bereit, icon: Icons.hourglass_empty_rounded, farbe: MRoh.tinteLeise))
-          : switch (s.sitz) {
-              Sitz.erzaehler => MChip(l.abend_platz_erzaehler, icon: Icons.menu_book_rounded, farbe: MRoh.tinteLeise),
-              Sitz.detektiv => MChip(c.detektivWort, icon: Icons.search_rounded, farbe: MRoh.tinteLeise),
-              _ when s.istGastgeber => MChip(l.online_spielleitung, icon: Icons.star_rounded),
-              Sitz.assistenz => MChip(l.online_assistenz, icon: Icons.visibility_outlined, farbe: MRoh.tinteLeise),
-              _ => s.rolle == null ? MChip(l.online_assistenz, icon: Icons.visibility_outlined, farbe: MRoh.tinteLeise) : null,
-            };
+  final figur = s.rolle == null ? '' : c.figurName(s.rolle);
+  return switch (s.sitz) {
+    Sitz.erzaehler => (text: l.abend_platz_erzaehler, icon: Icons.menu_book_rounded),
+    Sitz.detektiv => (text: c.detektivWort, icon: Icons.search_rounded),
+    _ when s.istGastgeber => (text: l.online_spielleitung, icon: Icons.star_rounded),
+    Sitz.assistenz => (text: l.online_assistenz, icon: Icons.visibility_outlined),
+    _ when s.rolle == null => (text: l.online_assistenz, icon: Icons.visibility_outlined),
+    _ => (text: figur == s.name ? '' : figur, icon: Icons.person_rounded),
+  };
+}
+
+/// Der Detektiv-Sitz spielt den Detektiv: Sein Bild zeigt ihn, auch wenn er keine Rolle hat.
+String? _platzFigur(GastKontext c, SpielerInfo s) => s.rolle ?? (s.sitz == Sitz.detektiv ? c.detektivId : null);
+
+Widget _platzKachel(GastKontext c, SpielerInfo s) {
+  final l = c.l;
+  final (:text, :icon) = _platzAngabe(c, s);
+  final figur = _platzFigur(c, s);
+  final ich = s.id == c.ichId;
+  return SizedBox(
+    width: 88,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        OnlineKopf(look: c.aussehen(figur), groesse: 84, farbe: c.figurFarbe(figur), blass: !s.online, icon: icon),
+        const SizedBox(height: 6),
+        MGanzeWorte(s.name, textAlign: TextAlign.center, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 17, color: ich ? c.f.akzentHell : null), minimum: 10),
+        MGanzeWorte(
+          s.online ? [if (ich) l.common_you, if (text.isNotEmpty) text].join(' · ') : l.online_getrennt,
+          textAlign: TextAlign.center,
+          stil: MPapierSchrift.leise.copyWith(fontSize: 13, color: s.online ? null : onlineWarnTinte),
+          minimum: 8,
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _platz(GastKontext c, SpielerInfo s, int nr) {
+  final l = c.l;
+  final (:text, :icon) = _platzAngabe(c, s);
+  final figur = _platzFigur(c, s);
   return OnlinePlatzKarte(
     name: s.name,
-    // Der eigene Platz trägt „(Du)“ als Randnotiz in Füllertinte.
     notiz: s.id == c.ichId ? '(${l.common_you})' : null,
-    unter: figur != s.name ? figur : null,
-    look: c.aussehen(bild),
-    farbe: rolle == null ? null : c.figurFarbe(rolle),
-    zustand: zustand,
+    unter: text,
+    look: c.aussehen(figur),
+    farbe: c.figurFarbe(figur),
+    zustand: s.online ? null : MChip(l.online_getrennt, icon: Icons.wifi_off_rounded, farbe: onlineWarnTinte),
+    blass: !s.online,
+    icon: icon,
     nr: nr,
   );
 }
 
-/// „Meine Rolle“ als geschlossener Aktendeckel; ein Tipp schlägt ihn auf und
+/// „Meine Rolle“ als geschlossene Tafel; ein Tipp öffnet sie und
 /// zeigt das Dossier (während des Abends nachlesbar).
 Widget _meineRolle(GastKontext c) {
   if (c.dossier == null) return const SizedBox.shrink();
@@ -509,19 +548,20 @@ class _MeineRolleState extends State<_MeineRolle> {
           onTap: () => setState(() => _offen = !_offen),
           splashFactory: NoSplash.splashFactory,
           highlightColor: Colors.transparent,
-          child: MOnlineAktendeckel(
-            reiter: oberflaeche.common_nummer(c.platzNr),
-            farbe: c.figurFarbe(rolle),
-            neigung: _offen ? 0 : -0.004,
-            child: Row(
-              children: [
-                // Der Abzug ist Zierde: Der Knopf heißt nur „Meine Rolle: …“.
-                ExcludeSemantics(child: _foto(c, rolle, groesse: 40, neigung: -0.05)),
-                const SizedBox(width: MMass.s12),
-                Expanded(child: Text(c.l.online_meine_rolle(c.figurName(rolle)), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20))),
-                const SizedBox(width: MMass.s8),
-                Icon(_offen ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: MRoh.tinte),
-              ],
+          child: MTafelGrund(
+            gewaehlt: _offen,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+              child: Row(
+                children: [
+                  // Das Bild ist Zierde: Der Knopf heißt nur „Meine Rolle: …“.
+                  ExcludeSemantics(child: _foto(c, rolle, groesse: 52)),
+                  const SizedBox(width: MMass.s12),
+                  Expanded(child: Text(c.l.online_meine_rolle(c.figurName(rolle)), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 21))),
+                  const SizedBox(width: MMass.s8),
+                  Icon(_offen ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: c.f.akzentHell),
+                ],
+              ),
             ),
           ),
         ),
@@ -538,7 +578,7 @@ class _MeineRolleState extends State<_MeineRolle> {
             curve: Curves.easeOutCubic,
             alignment: Alignment.topCenter,
             child: _offen
-                ? Padding(padding: const EdgeInsets.only(top: MMass.s16), child: DossierAnsicht(kontext: c))
+                ? Padding(padding: const EdgeInsets.only(top: MMass.s16), child: DossierAnsicht(kontext: c, verdeckt: true))
                 : const SizedBox(width: double.infinity),
           ),
         ],
@@ -671,16 +711,16 @@ GastSeiteninhalt _rollen(GastKontext c) {
   );
 }
 
-/// Das eigene Dossier als Aktenmappe wie beim Spiel an einem Gerät: Reiter mit
-/// der Platznummer, Band in der Farbe der Figur, Fotoabzug mit Büroklammer und
-/// die Abschnitte als Formularköpfe. Tarnung und Tatwissen stehen nur für
-/// Täterin oder Täter da, aber ohne eigenen Kopf unter „Was ich verberge“: Ein
-/// Blick über die Schulter sieht dieselben Blätter, Stempel und Köpfe in
-/// derselben Folge (K-22, E-041).
+/// Das eigene Dossier: wer du bist, dein Ziel, was du weißt und was du verbirgst. Tarnung und
+/// Tatwissen stehen nur für Täterin oder Täter da, aber ohne eigene Überschrift unter „Was ich
+/// verberge“: Ein Blick über die Schulter sieht dieselben Abschnitte in derselben Folge (K-22,
+/// E-041). [verdeckt] macht das Geheime unscharf, bis man es antippt: für den Tisch, an dem andere
+/// mitschauen könnten.
 class DossierAnsicht extends StatelessWidget {
-  const DossierAnsicht({super.key, required this.kontext});
+  const DossierAnsicht({super.key, required this.kontext, this.verdeckt = false});
 
   final GastKontext kontext;
+  final bool verdeckt;
 
   @override
   Widget build(BuildContext context) {
@@ -688,85 +728,103 @@ class DossierAnsicht extends StatelessWidget {
     final l = c.l;
     final d = c.dossier;
     if (d == null) return const SizedBox.shrink();
-    final rolle = c.rolle;
     final tarnung = jText(d['tarnung']);
     final tatwissen = jTexte(d['tatwissen']);
     final besetzung = jText(d['besetzung']);
-    return MAktenmappe(
-      key: const ValueKey('dossier'),
-      reiter: oberflaeche.common_nummer(c.platzNr),
-      farbe: c.figurFarbe(rolle),
-      stempel: l.online_dossier_stempel,
-      blaetter: 3,
-      // Oben bleibt Platz für den Stempel, damit er keine Zeile verdeckt.
-      padding: const EdgeInsets.fromLTRB(18, 54, 18, 22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Fotoabzug neben „Wer ich bin“; wird es schmal oder die Schrift groß, darüber.
-          LayoutBuilder(
-            builder: (context, b) {
-              final foto = _foto(c, rolle, groesse: 76, klammer: true);
-              final wer = _dossierInhalt(l.online_dossier_wer, [Text(jText(d['wer']), style: MPapierSchrift.text)]);
-              final skala = MediaQuery.textScalerOf(context).scale(10) / 10;
-              if ((b.maxWidth - 108) / skala < 170) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [Align(alignment: Alignment.centerLeft, child: foto), const SizedBox(height: MMass.s20), wer],
-                );
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  foto,
-                  const SizedBox(width: MMass.s16),
-                  Expanded(child: Padding(padding: const EdgeInsets.only(top: 6), child: wer)),
-                ],
-              );
-            },
-          ),
-          _dossierAbschnitt(l.online_dossier_ziel, [Text(jText(d['ziel']), style: MPapierSchrift.text)]),
-          // „Dein Moment“ (Finale §3.9): die zwei Sterne und eine kurze Erklärung.
-          if (gastZiele(c) case final z?) _dossierAbschnitt(l.moment_ziele, [z]),
-          _dossierAbschnitt(l.online_dossier_weiss, _zeilen(jTexte(d['weiss']))),
-          _dossierAbschnitt(l.online_dossier_verbirgt, [
-            if (tarnung.isNotEmpty) ...[
-              Text(l.online_dossier_tarnung, style: MPapierSchrift.leise),
-              Text(tarnung, style: MPapierSchrift.text),
-              const SizedBox(height: 10),
-            ],
-            if (tatwissen.isNotEmpty) ...[
-              Text(l.online_dossier_tatwissen, style: MPapierSchrift.leise),
-              ..._zeilen(tatwissen),
-            ],
-            ..._zeilen(jTexte(d['verbirgt'])),
-          ]),
-          if (besetzung.isNotEmpty) _dossierAbschnitt(l.online_dossier_besetzung, [Text(besetzung, style: MPapierSchrift.leise)]),
+    final geheim = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (tarnung.isNotEmpty) ...[
+          Text(l.online_dossier_tarnung, style: MPapierSchrift.leise),
+          Text(tarnung, style: MPapierSchrift.text),
+          const SizedBox(height: 10),
         ],
-      ),
+        if (tatwissen.isNotEmpty) ...[
+          Text(l.online_dossier_tatwissen, style: MPapierSchrift.leise),
+          ..._zeilen(tatwissen),
+        ],
+        ..._zeilen(jTexte(d['verbirgt'])),
+      ],
+    );
+    return Column(
+      key: const ValueKey('dossier'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(alignment: Alignment.centerLeft, child: MChip(l.online_dossier_stempel, icon: Icons.lock_rounded, gefuellt: true)),
+        const SizedBox(height: MMass.s16),
+        _abschnitt(l.online_dossier_wer, [MGanzeWorte(jText(d['wer']), stil: MPapierSchrift.erzaehler, minimum: 14)]),
+        Padding(
+          padding: const EdgeInsets.only(bottom: MMass.s24),
+          child: MBlatt(
+            randFarbe: c.figurFarbe(c.rolle),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                OnlineRegisterKopf(l.online_dossier_ziel),
+                Text(jText(d['ziel']), style: MPapierSchrift.erzaehler),
+                // „Dein Moment“ (Finale §3.9): die zwei Sterne und eine kurze Erklärung.
+                if (gastZiele(c) case final z?) ...[const SizedBox(height: MMass.s20), OnlineRegisterKopf(l.moment_ziele), z],
+              ],
+            ),
+          ),
+        ),
+        _abschnitt(l.online_dossier_weiss, _zeilen(jTexte(d['weiss']))),
+        _abschnitt(l.online_dossier_verbirgt, [verdeckt ? _Verdeckt(child: geheim) : geheim]),
+        if (besetzung.isNotEmpty) _abschnitt(l.online_dossier_besetzung, [Text(besetzung, style: MPapierSchrift.leise)]),
+      ],
     );
   }
 
-  Widget _dossierAbschnitt(String titel, List<Widget> kinder) => Padding(
-        padding: const EdgeInsets.only(top: 22),
-        child: _dossierInhalt(titel, kinder),
+  Widget _abschnitt(String titel, List<Widget> kinder) => Padding(
+        padding: const EdgeInsets.only(bottom: MMass.s24),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [OnlineRegisterKopf(titel), ...kinder]),
       );
 
-  Widget _dossierInhalt(String titel, List<Widget> kinder) => Column(
+  List<Widget> _zeilen(List<String> zeilen) => [for (final z in zeilen) _punkt(z)];
+}
+
+/// Geheimes am offenen Tisch: unscharf, bis man es antippt; ein zweiter Tipp deckt es wieder zu.
+class _Verdeckt extends StatefulWidget {
+  const _Verdeckt({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_Verdeckt> createState() => _VerdecktState();
+}
+
+class _VerdecktState extends State<_Verdeckt> {
+  bool _offen = false;
+
+  void _tippen() {
+    HapticFeedback.selectionClick();
+    setState(() => _offen = !_offen);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final knopf = MKnopf(
+      key: const ValueKey('dossier-aufdecken'),
+      text: _offen ? l.online_dossier_zudecken : l.online_dossier_aufdecken,
+      icon: _offen ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+      art: _offen ? MKnopfArt.leise : MKnopfArt.zweit,
+      onPressed: _tippen,
+    );
+    if (_offen) {
+      return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(titel, style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot, fontSize: 15)),
-          const SizedBox(height: 4),
-          Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-          const SizedBox(height: 10),
-          ...kinder,
-        ],
+        children: [widget.child, Align(alignment: Alignment.centerLeft, child: knopf)],
       );
-
-  List<Widget> _zeilen(List<String> zeilen) => [
-        for (final z in zeilen) Padding(padding: const EdgeInsets.only(bottom: 10), child: Text(z, style: MPapierSchrift.text)),
-      ];
+    }
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        ExcludeSemantics(child: ClipRect(child: ImageFiltered(imageFilter: ui.ImageFilter.blur(sigmaX: 9, sigmaY: 9), child: widget.child))),
+        knopf,
+      ],
+    );
+  }
 }
 
 // ---------------------------------------------------------------- Gespräche
@@ -786,46 +844,38 @@ Widget _gespraeche(GastKontext c) {
         OnlineRegisterKopf(l.online_gespraeche_titel.toUpperCase()),
         if (eigene.isEmpty) _notiz(l.online_gespraeche_keine, uhr: false),
         for (var i = 0; i < eigene.length; i++)
-          Padding(padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s16), child: _Gespraech(c: c, g: eigene[i], nr: i)),
+          Padding(padding: const EdgeInsets.only(top: MMass.s8, bottom: MMass.s16), child: _Gespraech(c: c, g: eigene[i])),
       ],
       if (bots.isNotEmpty) ...[
         const SizedBox(height: MMass.s8),
         OnlineRegisterKopf(l.online_bots_titel.toUpperCase()),
-        for (var i = 0; i < bots.length; i++) Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: _BotBlase(c: c, g: bots[i], nr: i)),
+        for (var i = 0; i < bots.length; i++) Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: _BotBlase(c: c, g: bots[i])),
       ],
     ],
   );
 }
 
-/// Ein Pflichtgespräch dieses Geräts als Karteikarte: Fotoabzug des Gegenübers,
-/// mit wem, Thema, Ziel und Eröffnungssatz.
+/// Ein Pflichtgespräch dieses Geräts: das Gegenüber, Thema, Ziel und der erste Satz.
 class _Gespraech extends StatelessWidget {
-  const _Gespraech({required this.c, required this.g, required this.nr});
+  const _Gespraech({required this.c, required this.g});
 
   final GastKontext c;
   final Map<String, Object?> g;
-  final int nr;
 
   @override
   Widget build(BuildContext context) {
     final l = c.l;
     final partner = jText(g['partner']);
     return MBlatt(
-      art: PapierArt.karteikarte,
-      kopfLinie: 7,
-      linien: false,
-      klammer: true,
       randFarbe: c.figurFarbe(partner),
-      neigung: nr.isEven ? -0.004 : 0.004,
-      samen: 40 + nr,
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
           MOnlineBildZeile(
-            bild: _foto(c, partner, groesse: 56, neigung: nr.isEven ? 0.04 : -0.04),
-            text: Text(l.online_gespraech_mit(c.personAmTisch(partner)), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
+            bild: _foto(c, partner, groesse: 64),
+            text: Text(l.online_gespraech_mit(c.personAmTisch(partner)), style: MPapierSchrift.ueberschrift),
           ),
           const SizedBox(height: MMass.s16),
           MFeld(name: l.online_gespraech_thema, wert: jText(g['thema'])),
@@ -837,14 +887,13 @@ class _Gespraech extends StatelessWidget {
   }
 }
 
-/// Öffentlicher Wortwechsel, den ein Bot führt, als Protokollstreifen: wer mit
-/// wem spricht, das Thema, der Satz und was dabei herauskommt (als Randnotiz).
+/// Öffentlicher Wortwechsel, den ein Bot führt: wer mit wem spricht, das Thema,
+/// der Satz und was dabei herauskommt.
 class _BotBlase extends StatelessWidget {
-  const _BotBlase({required this.c, required this.g, required this.nr});
+  const _BotBlase({required this.c, required this.g});
 
   final GastKontext c;
   final Map<String, Object?> g;
-  final int nr;
 
   @override
   Widget build(BuildContext context) {
@@ -853,8 +902,6 @@ class _BotBlase extends StatelessWidget {
     final thema = jText(g['thema']);
     final preis = jMaps(g['preisgaben']);
     return MOnlineProtokoll(
-      samen: 60 + nr,
-      neigung: nr.isEven ? 0.003 : -0.003,
       randFarbe: c.figurFarbe(rolle),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -862,7 +909,7 @@ class _BotBlase extends StatelessWidget {
         children: [
           MOnlineBildZeile(
             abstand: MMass.s12,
-            bild: _foto(c, rolle, groesse: 44, neigung: -0.05),
+            bild: _foto(c, rolle, groesse: 48),
             text: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -878,7 +925,7 @@ class _BotBlase extends StatelessWidget {
             if (!schonGesagt(jText(g['text']), jText(p['text'])))
               Padding(
                 padding: const EdgeInsets.only(top: MMass.s8),
-                child: Text('${l.online_preisgabe}: ${jText(p['text'])}', style: MPapierSchrift.hand.copyWith(fontSize: 22)),
+                child: Text('${l.online_preisgabe}: ${jText(p['text'])}', style: MPapierSchrift.text.copyWith(color: c.f.akzentHell)),
               ),
         ],
       ),
@@ -905,7 +952,6 @@ Widget? _notizbuch(GastKontext c) {
   if (funde.isEmpty && ausgepackt == null) return null;
   return _Block(
     titel: c.l.online_notizbuch_titel,
-    art: PapierArt.notiz,
     kinder: [
       for (final eintrag in funde.entries)
         Padding(
@@ -943,7 +989,7 @@ Widget? _funde(GastKontext c, {bool eigenesNotizbuch = false}) {
     mainAxisSize: MainAxisSize.min,
     children: [
       Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: Pinnwand(inhalt: inhalt)),
-      if (ausgepackt != null) _Block(titel: c.l.online_notizbuch_titel, art: PapierArt.notiz, kinder: [ausgepackt]),
+      if (ausgepackt != null) _Block(titel: c.l.online_notizbuch_titel, kinder: [ausgepackt]),
     ],
   );
 }
@@ -994,8 +1040,6 @@ Widget _ermittlung(GastKontext c) {
     kinder.add(_Block(
       titel: l.online_frage_titel,
       hervorgehoben: true,
-      art: PapierArt.karteikarte,
-      klammer: true,
       kinder: [
         if (frage.isNotEmpty) Text(frage, style: MPapierSchrift.ueberschrift),
         if (gewaehlt.isNotEmpty) ...[
@@ -1005,7 +1049,7 @@ Widget _ermittlung(GastKontext c) {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(padding: EdgeInsets.only(top: 4, right: MMass.s8), child: Icon(Icons.check_rounded, size: 20, color: MRoh.tinteBlau)),
+              const Padding(padding: EdgeInsets.only(top: 4, right: MMass.s8), child: Icon(Icons.check_rounded, size: 20, color: MRoh.erfolg)),
               Expanded(child: Text(gewaehlt, style: MPapierSchrift.text)),
             ],
           ),
@@ -1027,8 +1071,6 @@ Widget _ermittlung(GastKontext c) {
         if (funde.isNotEmpty || neben.isNotEmpty) {
           kinder.add(_Block(
             titel: l.online_fund_titel,
-            art: PapierArt.karteikarte,
-            reissnagel: true,
             // „Dein Moment“: Randnotizen und Ertappt sind öffentlich.
             kinder: [for (final f in funde) _punkt(f), if (neben.isNotEmpty) Text(neben, style: MPapierSchrift.text), ?gastFundZusatz(c, z)],
           ));
@@ -1041,8 +1083,6 @@ Widget _ermittlung(GastKontext c) {
     kinder.add(_Block(
       titel: l.online_frage_titel,
       hervorgehoben: true,
-      art: PapierArt.karteikarte,
-      klammer: true,
       kinder: [
         Text(jText(e['frage']), style: MPapierSchrift.ueberschrift),
         const SizedBox(height: MMass.s12),
@@ -1068,7 +1108,6 @@ Widget _ermittlung(GastKontext c) {
   if (wuerfe.isNotEmpty) {
     kinder.add(_Block(
       titel: l.online_wuerfe_titel,
-      art: PapierArt.telegramm,
       kinder: [
         for (final w in wuerfe)
           Padding(
@@ -1168,7 +1207,6 @@ class _GastWuerfelState extends State<GastWuerfel> {
     return _Block(
       titel: l.online_wuerfel_titel,
       hervorgehoben: true,
-      klammer: true,
       kinder: [
         Text(_meinWurf ? l.online_wuerfel_du : l.online_wuerfelt(pate), key: const ValueKey('wuerfel-pate'), style: MPapierSchrift.ueberschrift),
         const SizedBox(height: MMass.s12),
@@ -1228,7 +1266,7 @@ class _GastWuerfelState extends State<GastWuerfel> {
 
 // -------------------------------------------------------------- Gruppenwahl
 
-/// Die eigene Rundenwahl als Stimmzettel: zwei Zeilen mit Kreis, A oder B;
+/// Die eigene Rundenwahl: zwei Antworten, A oder B;
 /// niemand sieht, was man wählt.
 class GastGruppenwahl extends StatefulWidget {
   const GastGruppenwahl({super.key, required this.kontext});
@@ -1279,7 +1317,6 @@ class _GastGruppenwahlState extends State<GastGruppenwahl> {
     final zettel = _Block(
       titel: l.online_wahl_titel,
       hervorgehoben: true,
-      klebestreifen: true,
       kinder: [
         Text(l.online_wahl_geheim, style: MPapierSchrift.leise),
         const SizedBox(height: MMass.s16),
@@ -1298,8 +1335,7 @@ class _GastGruppenwahlState extends State<GastGruppenwahl> {
   }
 }
 
-/// Eine Zeile des Stimmzettels: Kreis zum Ankreuzen und die Antwort. Die
-/// gewählte Zeile trägt ein Kreuz in Füllertinte und einen blauen Rahmen.
+/// Eine der beiden Antworten: Tippen wählt sie, dann steht sie im Licht.
 class _WahlKarte extends StatelessWidget {
   const _WahlKarte({super.key, required this.text, required this.gewaehlt, required this.onTippen});
 
@@ -1308,45 +1344,44 @@ class _WahlKarte extends StatelessWidget {
   final VoidCallback onTippen;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-        button: true,
-        selected: gewaehlt,
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final form = MSchraege(schraege: 16, side: BorderSide(color: gewaehlt ? f.akzent : f.linieStark, width: gewaehlt ? 2.4 : 1.2));
+    return Semantics(
+      button: true,
+      selected: gewaehlt,
+      child: AnimatedContainer(
+        duration: MBewegung.schnell(context),
+        decoration: ShapeDecoration(color: gewaehlt ? f.akzent : f.flaeche.withValues(alpha: 0.85), shape: form),
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
-            onTap: onTippen,
-            borderRadius: BorderRadius.circular(3),
+            onTap: () {
+              HapticFeedback.selectionClick();
+              onTippen();
+            },
+            customBorder: form,
             splashFactory: NoSplash.splashFactory,
-            highlightColor: MRoh.tinte.withValues(alpha: 0.06),
-            child: AnimatedContainer(
-              duration: MBewegung.schnell(context),
-              constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-              padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
-              decoration: BoxDecoration(
-                color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.06) : Colors.transparent,
-                borderRadius: BorderRadius.circular(3),
-                border: Border.all(
-                  color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.8) : MRoh.tinte.withValues(alpha: 0.35),
-                  width: gewaehlt ? 1.8 : 1.1,
-                ),
-              ),
+            highlightColor: f.akzent.withValues(alpha: 0.12),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 18, 26, 18),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  MOnlineStimmkreis(angekreuzt: gewaehlt),
-                  const SizedBox(width: 14),
-                  Expanded(child: Padding(padding: const EdgeInsets.only(top: 3), child: Text(text, style: MPapierSchrift.text))),
+                  Expanded(child: Text(text, style: MPapierSchrift.text.copyWith(fontSize: 19, color: gewaehlt ? f.akzentAuf : null))),
+                  AnimatedOpacity(opacity: gewaehlt ? 1 : 0, duration: MBewegung.schnell(context), child: Icon(Icons.check_rounded, color: f.akzentAuf)),
                 ],
               ),
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 // ------------------------------------------------- Anklage und Auflösung
 
-/// Die Verdächtigen als Reihe von Fotoabzügen, alle gleich gesetzt: kein
+/// Die Verdächtigen groß nebeneinander, alle gleich gesetzt: kein
 /// Ausgrauen, keine Reihenfolge nach Verdacht. Am breiten Bildschirm hängen sie
 /// über den Funden an der Pinnwand.
 List<Widget> _anklage(GastKontext c) {
@@ -1357,28 +1392,49 @@ List<Widget> _anklage(GastKontext c) {
   if (funde != null && MRahmen.doppelseite(c.context) && c.daten != null) return [_notiz(wartet), funde];
   final liste = _Block(
     titel: l.online_verdaechtige_titel,
-    reissnagel: true,
     kinder: [
       Text(wartet, style: MPapierSchrift.leise),
       const SizedBox(height: MMass.s16),
-      for (var i = 0; i < verdaechtige.length; i++)
-        Padding(
-          padding: const EdgeInsets.only(bottom: MMass.s12),
-          child: MOnlineBildZeile(
-            bild: _foto(c, verdaechtige[i], groesse: 52, neigung: i.isEven ? -0.04 : 0.035),
-            text: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(c.figurName(verdaechtige[i]), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
-                if (c.figurTitel(verdaechtige[i]).isNotEmpty) Text(c.figurTitel(verdaechtige[i]), style: MPapierSchrift.leise),
-              ],
-            ),
-          ),
-        ),
+      _Gegenueberstellung(c: c, figuren: verdaechtige),
     ],
   );
   return [liste, ?funde];
+}
+
+/// Alle Verdächtigen in einer Reihe wie auf der Wache, jede Person gleich groß.
+class _Gegenueberstellung extends StatelessWidget {
+  const _Gegenueberstellung({required this.c, required this.figuren});
+
+  final GastKontext c;
+  final List<String> figuren;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          const luecke = 14.0;
+          final spalten = (box.maxWidth / 190).ceil().clamp(2, 4);
+          final breite = (box.maxWidth - luecke * (spalten - 1)) / spalten;
+          return Wrap(
+            spacing: luecke,
+            runSpacing: MMass.s20,
+            children: [
+              for (final f in figuren)
+                SizedBox(
+                  width: breite,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _foto(c, f, groesse: breite),
+                      const SizedBox(height: MMass.s8),
+                      MGanzeWorte(c.figurName(f), stil: MPapierSchrift.ueberschrift),
+                      if (c.figurTitel(f).isNotEmpty) Text(c.figurTitel(f), style: MPapierSchrift.leise),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        },
+      );
 }
 
 /// Im Finale zeigt jedes Gerät die Rückblende: als Zeitraffer, bei einer Akte
@@ -1392,7 +1448,6 @@ Widget? _rueckblende(GastKontext c) {
   return Padding(
     padding: const EdgeInsets.only(bottom: MMass.s16),
     child: MBlatt(
-      samen: 57,
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
       child: RueckblendeFoto(
         unterschrift: daten.texte.baustein('ui.finale.rueckblende'),
@@ -1402,7 +1457,7 @@ Widget? _rueckblende(GastKontext c) {
   );
 }
 
-/// Die Auflösung als Blätter: zuerst der Satz zur Gruppe, dann je Person Foto,
+/// Die Auflösung: zuerst der Satz zur Gruppe, dann je Person Bild,
 /// Name, Stempel und Text. Der Raum schickt nur die Texte; zu wem einer gehört,
 /// steht in der Akte. Solange sie lädt, stehen die Texte für sich.
 List<Widget> _aufloesungsBlaetter(GastKontext c) {
@@ -1420,33 +1475,30 @@ List<Widget> _aufloesungsBlaetter(GastKontext c) {
   Widget blatt(int i, String text) {
     final rolle = figuren[text];
     final look = rolle == null ? null : c.aussehen(rolle);
+    final satz = MGanzeWorte(text, stil: breit ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14);
     return Padding(
-      padding: EdgeInsets.only(top: i == 0 ? MMass.s12 : 0, bottom: MMass.s12),
-      child: MBlatt(
-        neigung: i.isEven ? -0.004 : 0.005,
-        klammer: i == 0,
-        samen: _samen(text, 0),
-        padding: EdgeInsets.fromLTRB(22, i == 0 ? 34 : 20, 22, 22),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (i == 0) ..._formkopf(c.l.online_erzaehler_titel.toUpperCase()),
-            if (rolle != null && look != null) ...[
-              AufloesungsKopf(
-                look: look,
-                farbe: c.figurFarbe(rolle),
-                name: c.personAmTisch(rolle),
-                unter: c.personAmTisch(rolle) == c.figurName(rolle) ? null : c.figurName(rolle),
-                urteil: AufloesungsUrteil.fuer(daten.kanon, rolle, pfad: pfad, richtig: richtig),
-                nr: i,
+      padding: const EdgeInsets.only(bottom: MMass.s16),
+      child: rolle == null || look == null
+          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [if (i == 0) OnlineRegisterKopf(c.l.online_erzaehler_titel.toUpperCase()), satz])
+          : MBlatt(
+              randFarbe: c.figurFarbe(rolle),
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AufloesungsKopf(
+                    look: look,
+                    farbe: c.figurFarbe(rolle),
+                    name: c.personAmTisch(rolle),
+                    unter: c.personAmTisch(rolle) == c.figurName(rolle) ? null : c.figurName(rolle),
+                    urteil: AufloesungsUrteil.fuer(daten.kanon, rolle, pfad: pfad, richtig: richtig),
+                  ),
+                  const SizedBox(height: 14),
+                  satz,
+                ],
               ),
-              const SizedBox(height: 14),
-            ],
-            MGanzeWorte(text, stil: breit ? MPapierSchrift.erzaehler.copyWith(fontSize: 18) : MPapierSchrift.erzaehler, minimum: 14),
-          ],
-        ),
-      ),
+            ),
     );
   }
 
@@ -1495,7 +1547,6 @@ Widget _aufloesung(GastKontext c) {
   return _Block(
     titel: l.online_aufloesung_titel,
     hervorgehoben: true,
-    klammer: true,
     kinder: breit
         ? [
             // Aufgeschlagen wie beim Gastgeber: links das große Foto, rechts die Zahlen.
@@ -1515,9 +1566,9 @@ Widget _aufloesung(GastKontext c) {
             ),
           ]
         : [
-            MOnlineBildZeile(bild: _foto(c, pfad, groesse: 76), text: wert(l.online_aufloesung_taeter, c.figurName(pfad))),
+            MOnlineBildZeile(bild: _foto(c, pfad, groesse: 96), text: wert(l.online_aufloesung_taeter, c.figurName(pfad), stil: MPapierSchrift.titel.copyWith(fontSize: 40))),
             const SizedBox(height: MMass.s8),
-            ...werte,
+            Wrap(spacing: 36, children: werte),
             stempel(15),
           ],
   );

@@ -58,6 +58,7 @@ void main() {
     };
     s.stimmeAn = true;
     await t.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: SoloGespraecheBildschirm(sitzung: s))));
+    await erzaehlerVorbei(t);
     await t.pump();
     expect(ablauf, ['ravensmoor/${eins.id}']);
 
@@ -86,7 +87,7 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('Am breiten Bildschirm sprechen die Protokolle in Leserichtung nacheinander', (t) async {
+  testWidgets('Am breiten Bildschirm spricht nur, wer gerade dran ist, und die nächste Person folgt auf „Gehört“', (t) async {
     t.view.physicalSize = const Size(1280, 800);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -106,9 +107,13 @@ void main() {
     s.soloGespraechGelesen(liste[0].id);
     s.soloGespraechGelesen(liste[1].id);
     await t.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: SoloGespraecheBildschirm(sitzung: s))));
+    await erzaehlerVorbei(t);
+    await t.pump(const Duration(milliseconds: 200));
+    expect(ablauf, ['ravensmoor/${liste[2].id}']);
+    await t.tap(find.text(s.ui('ui.solo.gehoert')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 200));
-    expect(ablauf, [for (final g in liste.skip(2).take(4)) 'ravensmoor/${g.id}']);
+    expect(ablauf, ['ravensmoor/${liste[2].id}', 'still', 'ravensmoor/${liste[3].id}']);
     await t.pumpWidget(const SizedBox());
     s.dispose();
   });

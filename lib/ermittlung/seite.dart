@@ -16,6 +16,7 @@ import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
 import '../handgriffe/handgriff_szene.dart';
+import '../handgriffe/raetsel_szene.dart';
 import '../handgriffe/lausch_tafel.dart';
 import '../klang/geschichte.dart';
 import '../klang/kapitelstimme.dart';
@@ -28,7 +29,6 @@ import 'fenster.dart';
 import 'kapitel.dart';
 import 'karte.dart';
 import 'laden.dart';
-import 'raetsel.dart';
 import 'stand.dart';
 
 /// Ein langes Ermittlungskapitel (Route `/ermittlung/<akte>/<nr>`).
@@ -326,21 +326,21 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     if (raetsel.art == RaetselArt.schleichen) return _schleiche(raetsel, geloest);
     _oeffne(
       klang: Kapitelszene.raetsel,
-      () => raetsel.art == RaetselArt.handgriff
-          ? ColoredBox(
-              key: ValueKey('handgriff-$r'),
-              color: MFarben.von(context).grund,
-              child: HandgriffSzene(
-                szene: raetsel.daten['szene'] as Json,
-                daten: _daten,
-                onZurueck: zu,
-                onFertig: (e) {
-                  if (e.guete < 2) _stand.fehler++;
-                  geloest(e.gefunden);
-                },
-              ),
-            )
-          : RaetselFenster(key: ValueKey('raetsel-$r'), stand: _stand, raetsel: raetsel, onZu: zu, onGeloest: geloest),
+      () => ColoredBox(
+        key: ValueKey('handgriff-$r'),
+        color: MFarben.von(context).grund,
+        child: HandgriffSzene(
+          szene: raetselSzene(raetsel.art.name, raetsel.daten) ?? raetsel.daten['szene'] as Json,
+          daten: _daten,
+          stand: _stand.raetselStand(r),
+          onStand: (w) => _stand.merkeRaetsel(r, w),
+          onZurueck: zu,
+          onFertig: (e) {
+            if (e.guete < 2) _stand.fehler++;
+            geloest(e.gefunden);
+          },
+        ),
+      ),
     );
   }
 

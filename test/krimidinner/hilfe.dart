@@ -7,7 +7,6 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:krimidinner_kanon/krimidinner_kanon.dart';
 import 'package:mordakte/app/app.dart';
@@ -17,6 +16,8 @@ import 'package:mordakte/krimidinner/gewoelbe_seite.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte_core/mordakte_core.dart' show ScenarioDef, sampleScenarioJson;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../schriften.dart';
 
 const kanonPfad = 'krimidinner/spuk-im-gewoelbe/10_kanon';
 
@@ -60,22 +61,7 @@ bool _schriften = false;
 Future<void> schriftenLaden() async {
   if (_schriften) return;
   _schriften = true;
-  Future<ByteData> datei(String name) async =>
-      ByteData.sublistView(Uint8List.fromList(File('assets/fonts/$name').readAsBytesSync()));
-  final inter = FontLoader('Inter')
-    ..addFont(datei('Inter-Regular.ttf'))
-    ..addFont(datei('Inter-SemiBold.ttf'))
-    ..addFont(datei('Inter-Bold.ttf'));
-  final elite = FontLoader('SpecialElite')..addFont(datei('SpecialElite-Regular.ttf'));
-  final playfair = FontLoader('Playfair')..addFont(datei('PlayfairDisplay-Variabel.ttf'));
-  final lora = FontLoader('Lora')
-    ..addFont(datei('Lora-Variabel.ttf'))
-    ..addFont(datei('Lora-Kursiv-Variabel.ttf'));
-  final courier = FontLoader('CourierPrime')..addFont(datei('CourierPrime-Regular.ttf'));
-  final caveat = FontLoader('Caveat')..addFont(datei('Caveat-Variabel.ttf'));
-  for (final l in [inter, elite, playfair, lora, courier, caveat]) {
-    await l.load();
-  }
+  await ladeSchriften();
 }
 
 /// Bildschirmgröße in logischen Pixeln setzen (wird nach dem Test zurückgesetzt).

@@ -255,17 +255,25 @@ class LDe extends L {
   String get name_prompt_text => 'Er steht ab sofort auf Ihrer Dienstmarke.';
 
   @override
-  String get name_prompt_hint => 'Name';
+  String get name_prompt_hint => 'Dein Name';
 
   @override
-  String get name_prompt_title_du => 'Wie heißt du, Detektiv?';
+  String get name_prompt_title_du => 'Wer ermittelt?';
 
   @override
   String get name_prompt_text_du =>
-      'Dein Name steht ab sofort auf deiner Dienstmarke.';
+      'Such dir ein Gesicht aus. Hut, Mantel und alles andere änderst du später im Profil.';
 
   @override
-  String get name_prompt_confirm => 'Dienstmarke ausstellen';
+  String get name_prompt_confirm => 'Los geht’s';
+
+  @override
+  String get name_prompt_marke => 'Deine erste Nacht';
+
+  @override
+  String name_prompt_gesicht(int nummer) {
+    return 'Gesicht $nummer';
+  }
 
   @override
   String get name_edit => 'Name ändern';
@@ -2130,7 +2138,7 @@ class LDe extends L {
 
   @override
   String get stimmen_hinweis =>
-      'Beim Öffnen eines Kapitels lädt die App seine Stimmen und die des nächsten. Fehlt eine, liest die Stimme deines Geräts.';
+      'Beim Öffnen einer Akte oder eines Kapitels lädt die App die Stimmen dazu. Fehlt eine, liest die Stimme deines Geräts.';
 
   @override
   String get stimmen_von_selbst => 'Stimmen von selbst laden';
@@ -2173,7 +2181,7 @@ class LDe extends L {
 
   @override
   String get stimmen_fehlen =>
-      'Die Stimmen dieses Kapitels sind noch nicht auf dem Gerät.';
+      'Die Stimmen dazu sind noch nicht auf dem Gerät.';
 
   @override
   String get stimmen_kein_netz =>
@@ -3070,6 +3078,11 @@ class LDe extends L {
   String get online_bereit => 'Bereit';
 
   @override
+  String online_bereit_stand(int bereit, int alle) {
+    return '$bereit von $alle bereit';
+  }
+
+  @override
   String get online_nicht_bereit => 'Nicht bereit';
 
   @override
@@ -3380,6 +3393,12 @@ class LDe extends L {
 
   @override
   String get online_dossier_besetzung => 'Besetzung';
+
+  @override
+  String get online_dossier_aufdecken => 'Aufdecken';
+
+  @override
+  String get online_dossier_zudecken => 'Wieder zudecken';
 
   @override
   String get online_dossier_stempel => 'Geheim';
@@ -4741,6 +4760,31 @@ class LDe extends L {
   String get party_intro_naechstes => 'Nächstes Bild';
 
   @override
+  String get fallwand => 'Fallwand';
+
+  @override
+  String get fallwand_titel => 'Die Fallwand';
+
+  @override
+  String get fallwand_tipp =>
+      'Tipp auf eine Person, dann stehen nur die Funde über sie im Licht.';
+
+  @override
+  String get anklage_vortreten => 'Die Verdächtigen ansehen';
+
+  @override
+  String get aufloesung_alle => 'Alle auf einen Blick';
+
+  @override
+  String get wand_zurueck => 'Zurück';
+
+  @override
+  String get runde_an_den_tisch => 'An den Tisch';
+
+  @override
+  String get runde_erzaehler_nochmal => 'Erzähler nochmal';
+
+  @override
   String get pinnwand_hinweis =>
       'Ein Faden führt zu allen, die auf dem Zettel stehen. Er ist kein Urteil.';
 
@@ -5308,6 +5352,18 @@ class LDe extends L {
   String get streifzug_rundenstart_unter => 'Erzähler und Uhr';
 
   @override
+  String get streifzug_abschnitt_treffen => 'Wen triffst du?';
+
+  @override
+  String get streifzug_abschnitt_orte => 'Was siehst du dir an?';
+
+  @override
+  String get streifzug_uhr_start => 'Rundenuhr starten';
+
+  @override
+  String get streifzug_uhr_titel => 'Rundenuhr';
+
+  @override
   String get streifzug_impuls_titel => 'Am Tisch jetzt';
 
   @override
@@ -5491,7 +5547,7 @@ class LDe extends L {
       '4': 'vier Leute',
       'other': '$n Leute',
     });
-    return 'In dieser Akte könnten es $_temp0 gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden liegt hier ein Umschlag mit dem Nachspiel. Er geht auf, sobald die Anklage stimmt.';
+    return 'In dieser Akte könnten es $_temp0 gewesen sein. Wer es war, wechselt von Abend zu Abend. Für jeden gibt es hier ein eigenes Nachspiel. Es öffnet sich, sobald die Anklage stimmt.';
   }
 
   @override
@@ -5500,15 +5556,15 @@ class LDe extends L {
 
   @override
   String get wahrheit_hinweis_alle =>
-      'Alle Umschläge sind offen. Mehr weiß niemand über diese Akte.';
+      'Alle Nachspiele sind offen. Mehr weiß niemand über diese Akte.';
 
   @override
   String get wahrheit_hinweis_eine =>
-      'In diesem Umschlag steht, wie es danach weiterging. Er geht auf, sobald die Anklage stimmt.';
+      'Hier steht, wie es danach weiterging. Das Nachspiel öffnet sich, sobald die Anklage stimmt.';
 
   @override
   String get wahrheit_hinweis_eine_offen =>
-      'Der Umschlag ist offen. Ein Tipp darauf, und der Brief liegt auf dem Tisch.';
+      'Das Nachspiel ist offen. Tippe auf das Bild, um es zu lesen.';
 
   @override
   String wahrheit_stand(int geloest, int n) {
@@ -5525,11 +5581,11 @@ class LDe extends L {
   String get wahrheit_lesen => 'Lesen';
 
   @override
-  String get wahrheit_weglegen => 'Weglegen';
+  String get wahrheit_weglegen => 'Schließen';
 
   @override
   String wahrheit_umschlag_offen(String name) {
-    return 'Offener Umschlag: $name';
+    return 'Nachspiel: $name';
   }
 
   @override
@@ -6214,6 +6270,20 @@ class LDe extends L {
   }
 
   @override
+  String get titel_taste => 'Drück eine Taste';
+
+  @override
+  String detektei_akte_stand(int abende, int punkte) {
+    String _temp0 = intl.Intl.pluralLogic(
+      abende,
+      locale: localeName,
+      other: 'am besten $punkte von 9',
+      one: '$punkte von 9 Punkten',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get solo_genug_gehoert =>
       'Das Wichtigste ist gesagt. Jetzt entscheidest du auf der Karte.';
 
@@ -6244,6 +6314,813 @@ class LDe extends L {
 
   @override
   String get solo_notiert => 'Fürs Notizbuch';
+
+  @override
+  String get start_spielen => 'Spielen';
+
+  @override
+  String get start_ansehen => 'Akte ansehen';
+
+  @override
+  String start_akte_nummer(String n) {
+    return 'Akte $n';
+  }
+
+  @override
+  String get start_eigener_abend => 'Eigenen Abend planen';
+
+  @override
+  String get handgriff_hand => 'Hand';
+
+  @override
+  String get handgriff_lupe => 'Lupe';
+
+  @override
+  String get handgriff_lampe => 'Lampe';
+
+  @override
+  String get handgriff_uv => 'UV-Licht';
+
+  @override
+  String get handgriff_pinsel => 'Pinsel';
+
+  @override
+  String get handgriff_tipp => 'Tipp';
+
+  @override
+  String get handgriff_zurueck => 'Zurück';
+
+  @override
+  String get handgriff_sichern => 'Sichern';
+
+  @override
+  String get handgriff_weiter => 'Weiter';
+
+  @override
+  String get handgriff_genug => 'Fertig';
+
+  @override
+  String get handgriff_alles => 'Alles gesichert';
+
+  @override
+  String get handgriff_geschafft => 'Geschafft';
+
+  @override
+  String get handgriff_tipp_offen => 'Sieh hier genauer hin.';
+
+  @override
+  String get handgriff_tipp_unter => 'Hier liegt etwas darunter.';
+
+  @override
+  String get handgriff_tipp_lupe => 'Das ist winzig. Nimm die Lupe.';
+
+  @override
+  String get handgriff_tipp_lampe => 'Halte die Lampe schräg daneben.';
+
+  @override
+  String get handgriff_tipp_uv =>
+      'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.';
+
+  @override
+  String get handgriff_tipp_pinsel => 'Wisch hier vorsichtig frei.';
+
+  @override
+  String get handgriff_brief_hilfe =>
+      'Zieh die Stücke zusammen. Antippen dreht sie.';
+
+  @override
+  String get handgriff_brief_lesen =>
+      'Welche Stelle verrät etwas? Tippe sie an.';
+
+  @override
+  String get handgriff_brief_nichts => 'Daran ist nichts Auffälliges.';
+
+  @override
+  String get handgriff_tipp_lege => 'Dieses Stück gehört hierher.';
+
+  @override
+  String get handgriff_tipp_lies => 'Lies diese Stelle noch einmal.';
+
+  @override
+  String get handgriff_abdruck_hilfe =>
+      'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.';
+
+  @override
+  String get handgriff_abdruck_verwischt =>
+      'Verwischt. Damit lässt sich nichts anfangen.';
+
+  @override
+  String get handgriff_abdruck_vergleichen =>
+      'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.';
+
+  @override
+  String get handgriff_abdruck_falsch =>
+      'Die Rillen laufen anders. Das ist ein anderer Finger.';
+
+  @override
+  String get handgriff_abdruck_doch => 'Sieh genauer hin. Eine Karte passt.';
+
+  @override
+  String get handgriff_abdruck_passt => 'Passt';
+
+  @override
+  String get handgriff_abdruck_keiner => 'Keine passt';
+
+  @override
+  String get handgriff_abdruck_fremd => 'Nicht in der Kartei';
+
+  @override
+  String get handgriff_abdruck_tatort => 'Vom Tatort';
+
+  @override
+  String get handgriff_vorige => 'Vorige';
+
+  @override
+  String get handgriff_naechste => 'Nächste';
+
+  @override
+  String get handgriff_tipp_staub => 'Stäube hier.';
+
+  @override
+  String get handgriff_tipp_abziehen => 'Dieser ist klar genug. Tippe ihn an.';
+
+  @override
+  String get handgriff_tipp_karte => 'Diese Karte scheidet aus.';
+
+  @override
+  String get handgriff_tat_hilfe =>
+      'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.';
+
+  @override
+  String get handgriff_tat_aussagen => 'Aussagen';
+
+  @override
+  String get handgriff_tat_los => 'Abspielen';
+
+  @override
+  String handgriff_tat_woanders(String zeit, String name) {
+    return '$zeit: $name war woanders.';
+  }
+
+  @override
+  String handgriff_tat_fehlt(String zeit, String name) {
+    return '$zeit: $name fehlt noch.';
+  }
+
+  @override
+  String handgriff_tat_nichthier(String zeit, String name) {
+    return '$zeit: $name war gar nicht hier.';
+  }
+
+  @override
+  String get handgriff_tat_stimmt => 'So war es';
+
+  @override
+  String handgriff_tipp_figur(String name) {
+    return '$name gehört um diese Zeit hierher.';
+  }
+
+  @override
+  String handgriff_tipp_weg(String name) {
+    return '$name war um diese Zeit nicht hier.';
+  }
+
+  @override
+  String handgriff_stand(int n, int m) {
+    return '$n von $m';
+  }
+
+  @override
+  String get zettel_titel => 'Unter dem Tisch';
+
+  @override
+  String get zettel_knopf => 'Zettel und Zwischenrufe';
+
+  @override
+  String zettel_fuer_dich(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: '$zahl Zettel für dich',
+      one: 'Ein Zettel für dich',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_unterwegs => 'Unter dem Tisch wandert ein Zettel.';
+
+  @override
+  String get zettel_alle_offen => 'Alle Zettel liegen offen';
+
+  @override
+  String get zettel_alle_titel => 'Die Zettel des Abends';
+
+  @override
+  String get zettel_alle_keine => 'Heute Abend blieb alles über dem Tisch.';
+
+  @override
+  String get zettel_post => 'Für dich';
+
+  @override
+  String get zettel_auffalten => 'Zettel auffalten';
+
+  @override
+  String get zettel_schreiben => 'Zettel zustecken';
+
+  @override
+  String get zettel_hinweis =>
+      'Der Tisch sieht nur, dass ein Zettel unterwegs ist. Zettel dürfen lügen.';
+
+  @override
+  String zettel_rest(int zahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      zahl,
+      locale: localeName,
+      other: 'Noch $zahl Zettel in dieser Runde',
+      one: 'Noch ein Zettel in dieser Runde',
+      zero: 'Kein Zettel mehr in dieser Runde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get zettel_an => 'An wen?';
+
+  @override
+  String get zettel_was => 'Was steht darauf?';
+
+  @override
+  String get zettel_wer => 'Wen meinst du?';
+
+  @override
+  String get zettel_wo => 'Welcher Ort?';
+
+  @override
+  String get zettel_unterschreiben => 'Mit deinem Namen unterschreiben';
+
+  @override
+  String get zettel_zustecken => 'Zustecken';
+
+  @override
+  String get zettel_zugesteckt => 'Zugesteckt.';
+
+  @override
+  String get zettel_ohne_namen => 'Ohne Unterschrift';
+
+  @override
+  String zettel_runde(int runde) {
+    return 'Runde $runde';
+  }
+
+  @override
+  String zettel_von_an(String von, String an) {
+    return '$von an $an';
+  }
+
+  @override
+  String zettel_an_gelesen(String name) {
+    return '$name hat deinen Zettel gelesen';
+  }
+
+  @override
+  String zettel_an_ungelesen(String name) {
+    return '$name hat deinen Zettel noch nicht gelesen';
+  }
+
+  @override
+  String get zettel_satz_weissWas => 'Ich weiß, was du getan hast.';
+
+  @override
+  String get zettel_satz_luegst => 'Du lügst.';
+
+  @override
+  String get zettel_satz_schweige => 'Ich sage nichts. Noch nicht.';
+
+  @override
+  String get zettel_satz_angebot => 'Ich habe einen Vorschlag für dich.';
+
+  @override
+  String get zettel_satz_hilfe => 'Hilf mir, dann helfe ich dir.';
+
+  @override
+  String get zettel_satz_zusammen => 'Lass uns zusammenhalten.';
+
+  @override
+  String get zettel_satz_beobachtet => 'Du wirst beobachtet.';
+
+  @override
+  String get zettel_satz_ablenken => 'Lenk die anderen ab.';
+
+  @override
+  String get zettel_satz_verzeih => 'Es tut mir leid.';
+
+  @override
+  String get zettel_satz_danke => 'Danke. Das vergesse ich dir nicht.';
+
+  @override
+  String get zettel_satz_ja => 'Ja.';
+
+  @override
+  String get zettel_satz_nein => 'Nein.';
+
+  @override
+  String zettel_satz_traueNicht(String figur) {
+    return 'Trau $figur nicht.';
+  }
+
+  @override
+  String zettel_satz_luegt(String figur) {
+    return '$figur lügt.';
+  }
+
+  @override
+  String zettel_satz_gesehen(String figur) {
+    return 'Ich habe $figur gesehen.';
+  }
+
+  @override
+  String zettel_satz_fragNoch(String figur) {
+    return 'Frag $figur noch einmal.';
+  }
+
+  @override
+  String zettel_satz_treffen(String ort) {
+    return 'Treffpunkt: $ort.';
+  }
+
+  @override
+  String zettel_satz_schauNach(String ort) {
+    return 'Schau noch einmal nach. Ort: $ort.';
+  }
+
+  @override
+  String zettel_satz_warDort(String figur, String ort) {
+    return '$figur war dort. Ort: $ort.';
+  }
+
+  @override
+  String get ruf_titel => 'Dazwischenrufen';
+
+  @override
+  String get ruf_oh => 'Oho!';
+
+  @override
+  String get ruf_verdacht => 'Verdächtig!';
+
+  @override
+  String get ruf_unsinn => 'Unsinn!';
+
+  @override
+  String get ruf_bravo => 'Bravo!';
+
+  @override
+  String get ruf_ruhe => 'Ruhe!';
+
+  @override
+  String get online_fehler_zettel_leer =>
+      'In dieser Runde hast du keinen Zettel mehr.';
+
+  @override
+  String get online_fehler_zu_schnell =>
+      'Einen Moment, gleich darfst du wieder rufen.';
+
+  @override
+  String get profil_reiter_detektiv => 'Detektiv';
+
+  @override
+  String get profil_reiter_musik => 'Musik';
+
+  @override
+  String get profil_reiter_einstellungen => 'Einstellungen';
+
+  @override
+  String get profil_medaillen => 'Medaillen';
+
+  @override
+  String get profil_fach_kleidung => 'Kleidung';
+
+  @override
+  String get profil_fach_gesicht => 'Gesicht';
+
+  @override
+  String get profil_fach_haare => 'Haare';
+
+  @override
+  String get profil_wuerfeln => 'Aussehen auswürfeln';
+
+  @override
+  String get profil_schal => 'Schal';
+
+  @override
+  String get profil_zuege => 'Züge';
+
+  @override
+  String get profil_zuege_markant => 'Markant';
+
+  @override
+  String get profil_zuege_weich => 'Weich';
+
+  @override
+  String get profil_haut => 'Hautton';
+
+  @override
+  String get profil_bart => 'Bart';
+
+  @override
+  String get profil_bart_ohne => 'Ohne';
+
+  @override
+  String get profil_bart_schnurrbart => 'Schnurrbart';
+
+  @override
+  String get profil_bart_vollbart => 'Vollbart';
+
+  @override
+  String get profil_brille => 'Brille';
+
+  @override
+  String get profil_frisur => 'Frisur';
+
+  @override
+  String get profil_haarfarbe => 'Haarfarbe';
+
+  @override
+  String get profil_frisur_kurz => 'Kurz';
+
+  @override
+  String get profil_frisur_seitenscheitel => 'Scheitel';
+
+  @override
+  String get profil_frisur_zurueck => 'Gekämmt';
+
+  @override
+  String get profil_frisur_locken => 'Locken';
+
+  @override
+  String get profil_frisur_lang => 'Lang';
+
+  @override
+  String get profil_frisur_zopf => 'Zopf';
+
+  @override
+  String get profil_frisur_glatze => 'Glatze';
+
+  @override
+  String profil_ton(int n) {
+    return 'Ton $n';
+  }
+
+  @override
+  String get karten_blatt_vorige => 'Vorige Karte';
+
+  @override
+  String get karten_blatt_naechste => 'Nächste Karte';
+
+  @override
+  String get handgriff_dietrich_hilfe =>
+      'Halte einen Stift gedrückt und schieb ihn langsam hoch.';
+
+  @override
+  String get handgriff_dietrich_locker =>
+      'Der ist noch locker. Ein anderer Stift klemmt.';
+
+  @override
+  String get handgriff_dietrich_klick => 'Klick. Jetzt loslassen.';
+
+  @override
+  String get handgriff_dietrich_zuweit =>
+      'Zu weit. Ein Stift ist wieder gefallen.';
+
+  @override
+  String get handgriff_tipp_stift =>
+      'Dieser Stift klemmt. Schieb ihn bis zur Linie.';
+
+  @override
+  String get handgriff_tresor_hilfe =>
+      'Dreh langsam und achte auf den lauten Klick.';
+
+  @override
+  String get handgriff_tresor_code => 'Stell die Zahlen nacheinander ein.';
+
+  @override
+  String get handgriff_tresor_rechts => 'Nach rechts drehen';
+
+  @override
+  String get handgriff_tresor_links => 'Nach links drehen';
+
+  @override
+  String get handgriff_tresor_nehmen => 'Hier';
+
+  @override
+  String get handgriff_tresor_sitzt => 'Die Zahl sitzt. Jetzt andersherum.';
+
+  @override
+  String get handgriff_tresor_nichts => 'Hier klickt nichts. Such weiter.';
+
+  @override
+  String get handgriff_tresor_falsch =>
+      'Der Griff sitzt fest. Noch einmal von vorn.';
+
+  @override
+  String get handgriff_tresor_schnell => 'Zu schnell. So hörst du nichts.';
+
+  @override
+  String get handgriff_notizen => 'Notizen';
+
+  @override
+  String handgriff_tipp_zahl(String von, String bis) {
+    return 'Lausch zwischen $von und $bis.';
+  }
+
+  @override
+  String handgriff_tipp_code(String nr, String zahl) {
+    return 'Die $nr. Zahl ist $zahl.';
+  }
+
+  @override
+  String get schleichen_lauschen_naeher =>
+      'Geh näher heran, aber bleib aus den gelben Blickfeldern.';
+
+  @override
+  String get schleichen_lauschen_weiter =>
+      'Du verstehst jedes Wort. Bleib, wo du bist.';
+
+  @override
+  String get schleichen_gleich => 'Gleich dreht sich jemand um!';
+
+  @override
+  String get schleichen_gesehen => 'Weg aus dem Blickfeld, schnell!';
+
+  @override
+  String get schleichen_folgen_weiter => 'Bleib dran, aber nicht zu dicht.';
+
+  @override
+  String schleichen_folgen_naeher(String name) {
+    return 'Beeil dich, sonst ist $name weg.';
+  }
+
+  @override
+  String schleichen_folgen_kalt(String name) {
+    return 'Du verlierst $name. Folge den Fußspuren!';
+  }
+
+  @override
+  String get schleichen_belauscht => 'Du hast alles gehört.';
+
+  @override
+  String schleichen_gefolgt(String name) {
+    return 'Du weißt jetzt, wohin $name wollte.';
+  }
+
+  @override
+  String get schleichen_entdeckt => 'Man hat dich bemerkt.';
+
+  @override
+  String schleichen_verloren(String name) {
+    return '$name ist verschwunden.';
+  }
+
+  @override
+  String get selbst_knopf => 'Selbst nachsehen';
+
+  @override
+  String get selbst_folge =>
+      'Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.';
+
+  @override
+  String get selbst_folge_gruendlich =>
+      'Du suchst gründlich: Ein Tipp ist frei.';
+
+  @override
+  String get selbst_gefunden => 'Selbst gefunden, ganz ohne Hilfe';
+
+  @override
+  String get selbst_mit_hilfe => 'Selbst gefunden, mit etwas Hilfe';
+
+  @override
+  String get selbst_protokoll => 'selbst nachgesehen';
+
+  @override
+  String get handgriff_band_hilfe =>
+      'Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.';
+
+  @override
+  String get handgriff_band_schnitt => 'Schnitt';
+
+  @override
+  String get handgriff_band_nichts =>
+      'Hier läuft die Uhr gleichmäßig. Such weiter.';
+
+  @override
+  String get handgriff_band_gefunden => 'Ja. Hier hat jemand geschnitten.';
+
+  @override
+  String get handgriff_band_schnipsel =>
+      'Welcher Schnipsel passt? Hör auf die Uhr.';
+
+  @override
+  String get handgriff_band_kleben => 'Einkleben';
+
+  @override
+  String get handgriff_band_falsch =>
+      'Die Uhr stolpert noch immer. Es ist ein anderer.';
+
+  @override
+  String get handgriff_band_langsam => 'Langsam';
+
+  @override
+  String get handgriff_band_tipp => 'Irgendwo in diesem hellen Stück.';
+
+  @override
+  String get handgriff_band_tipp_teil => 'Hör dir diesen noch einmal an.';
+
+  @override
+  String get handgriff_band_ganz => 'Und jetzt alles, ohne Lücke.';
+
+  @override
+  String get handgriff_klavier_hilfe =>
+      'Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.';
+
+  @override
+  String get handgriff_klavier_hoeren => 'Anhören';
+
+  @override
+  String get handgriff_klavier_nochmal => 'Noch einmal';
+
+  @override
+  String get handgriff_klavier_du => 'Jetzt du.';
+
+  @override
+  String get handgriff_klavier_falsch => 'Knapp daneben. Hör noch einmal hin.';
+
+  @override
+  String get handgriff_klavier_weiter => 'Gut. Und weiter.';
+
+  @override
+  String get handgriff_klavier_tipp => 'Diese Taste kommt als Nächste.';
+
+  @override
+  String get handgriff_stimme_hilfe =>
+      'Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.';
+
+  @override
+  String get handgriff_stimme_tempo => 'Tempo';
+
+  @override
+  String get handgriff_stimme_rauschen => 'Rauschen';
+
+  @override
+  String get handgriff_stimme_brummen => 'Brummen';
+
+  @override
+  String get handgriff_stimme_klar => 'Jetzt ist die Stimme klar.';
+
+  @override
+  String get handgriff_stimme_weiter => 'Vergleichen';
+
+  @override
+  String get handgriff_stimme_frage => 'Wer ist das am Telefon?';
+
+  @override
+  String get handgriff_stimme_vergleich =>
+      'Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.';
+
+  @override
+  String get handgriff_stimme_anruf => 'Anruf';
+
+  @override
+  String get handgriff_stimme_keine => 'Keine davon';
+
+  @override
+  String get handgriff_stimme_wahl => 'Das ist die Stimme';
+
+  @override
+  String get handgriff_stimme_falsch =>
+      'Nein. An der Naht passt nichts zusammen.';
+
+  @override
+  String get handgriff_stimme_tipp_tempo =>
+      'Dreh am Tempo bis zu dem goldenen Punkt.';
+
+  @override
+  String get handgriff_stimme_tipp_regler =>
+      'Dreh diesen Knopf bis zu dem goldenen Punkt.';
+
+  @override
+  String get handgriff_stimme_tipp_weg => 'Eine Stimme kannst du streichen.';
+
+  @override
+  String get pult_reiter_ablauf => 'Ablauf';
+
+  @override
+  String get pult_naechster => 'Nächster Schritt';
+
+  @override
+  String get notizbuch_alle => 'Alle';
+
+  @override
+  String get notizbuch_aussagen => 'Aussagen';
+
+  @override
+  String get notizbuch_funde => 'Funde';
+
+  @override
+  String get notizbuch_wuerfe => 'Würfe';
+
+  @override
+  String get notizbuch_filter =>
+      'Tippe auf ein Gesicht, um nur zu lesen, was diese Person sagt oder was sie betrifft.';
+
+  @override
+  String notizbuch_nichts(String name) {
+    return 'Zu $name steht hier noch nichts.';
+  }
+
+  @override
+  String get tagesfall_markieren =>
+      'Tippe auf einen Satz, um ihn anzustreichen.';
+
+  @override
+  String get handgriff_reihe_hilfe =>
+      'Zieh die Zettel in die richtige Reihenfolge.';
+
+  @override
+  String get handgriff_faeden_hilfe =>
+      'Verbinde mit Fäden, was zusammengehört.';
+
+  @override
+  String handgriff_stempel_hilfe(int anzahl) {
+    String _temp0 = intl.Intl.pluralLogic(
+      anzahl,
+      locale: localeName,
+      other: 'Stemple die $anzahl Antworten, die passen.',
+      two: 'Stemple die zwei Antworten, die passen.',
+      one: 'Stemple die eine Antwort, die passt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handgriff_stempel_voll =>
+      'Nimm erst einen Abdruck weg. Tippe ihn dazu an.';
+
+  @override
+  String handgriff_stempel_an(String text) {
+    return '$text, gestempelt';
+  }
+
+  @override
+  String handgriff_faden_an(String karte, String andere) {
+    return '$karte, verbunden mit: $andere';
+  }
+
+  @override
+  String get handgriff_wand_pruefen => 'Prüfen';
+
+  @override
+  String get handgriff_wand_nicht => 'Da passt noch etwas nicht.';
+
+  @override
+  String get handgriff_tipp_reihe => 'Alles mit goldener Nadel stimmt.';
+
+  @override
+  String get handgriff_tipp_faden =>
+      'Der Faden mit den goldenen Nadeln stimmt.';
+
+  @override
+  String get handgriff_tipp_faellt => 'Ein falscher Zettel ist abgefallen.';
+
+  @override
+  String get handgriff_raedchen_hilfe =>
+      'Dreh die Rädchen und drück dann auf den Bügel.';
+
+  @override
+  String handgriff_raedchen(int n) {
+    return 'Rädchen $n';
+  }
+
+  @override
+  String get handgriff_oeffnen => 'Öffnen';
+
+  @override
+  String get handgriff_tipp_raedchen =>
+      'Das Rädchen mit dem goldenen Rand stimmt.';
+
+  @override
+  String get handgriff_scheibe_hilfe =>
+      'Dreh die innere Scheibe, bis man den Text lesen kann.';
+
+  @override
+  String get handgriff_scheibe => 'Geheimscheibe';
+
+  @override
+  String handgriff_tipp_scheibe(String buchstabe) {
+    return 'Das erste Wort beginnt mit $buchstabe.';
+  }
+
+  @override
+  String get handgriff_tipp_scheibe_da => 'So lässt es sich lesen.';
 
   @override
   String get ermittlung_weiter => 'Weiter';
@@ -6460,295 +7337,23 @@ class LDe extends L {
   String get ermittlung_bericht_schreiben => 'Bericht schreiben';
 
   @override
-  String detektei_akte_stand(int abende, int punkte) {
-    String _temp0 = intl.Intl.pluralLogic(
-      abende,
-      locale: localeName,
-      other: 'am besten $punkte von 9',
-      one: '$punkte von 9 Punkten',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get titel_taste => 'Drück eine Taste';
-
-  @override
-  String get titel_wer => 'Wer?';
-
-  @override
-  String get titel_warum => 'Warum?';
-
-  @override
-  String get titel_womit => 'Womit?';
-
-  @override
-  String get handgriff_hand => 'Hand';
-
-  @override
-  String get handgriff_lupe => 'Lupe';
-
-  @override
-  String get handgriff_lampe => 'Lampe';
-
-  @override
-  String get handgriff_uv => 'UV-Licht';
-
-  @override
-  String get handgriff_pinsel => 'Pinsel';
-
-  @override
-  String get handgriff_tipp => 'Tipp';
-
-  @override
-  String get handgriff_zurueck => 'Zurück';
-
-  @override
-  String get handgriff_sichern => 'Sichern';
-
-  @override
-  String get handgriff_weiter => 'Weiter';
-
-  @override
-  String get handgriff_genug => 'Fertig';
-
-  @override
-  String get handgriff_alles => 'Alles gesichert';
-
-  @override
-  String get handgriff_geschafft => 'Geschafft';
-
-  @override
-  String get handgriff_tipp_offen => 'Sieh hier genauer hin.';
-
-  @override
-  String get handgriff_tipp_unter => 'Hier liegt etwas darunter.';
-
-  @override
-  String get handgriff_tipp_lupe => 'Das ist winzig. Nimm die Lupe.';
-
-  @override
-  String get handgriff_tipp_lampe => 'Halte die Lampe schräg daneben.';
-
-  @override
-  String get handgriff_tipp_uv =>
-      'Mit bloßem Auge siehst du hier nichts. Nimm das UV-Licht.';
-
-  @override
-  String get handgriff_tipp_pinsel => 'Wisch hier vorsichtig frei.';
-
-  @override
-  String get handgriff_brief_hilfe =>
-      'Zieh die Stücke zusammen. Antippen dreht sie.';
-
-  @override
-  String get handgriff_brief_lesen =>
-      'Welche Stelle verrät etwas? Tippe sie an.';
-
-  @override
-  String get handgriff_brief_nichts => 'Daran ist nichts Auffälliges.';
-
-  @override
-  String get handgriff_tipp_lege => 'Dieses Stück gehört hierher.';
-
-  @override
-  String get handgriff_tipp_lies => 'Lies diese Stelle noch einmal.';
-
-  @override
-  String get handgriff_abdruck_hilfe =>
-      'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.';
-
-  @override
-  String get handgriff_abdruck_verwischt =>
-      'Verwischt. Damit lässt sich nichts anfangen.';
-
-  @override
-  String get handgriff_abdruck_vergleichen =>
-      'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.';
-
-  @override
-  String get handgriff_abdruck_falsch =>
-      'Die Rillen laufen anders. Das ist ein anderer Finger.';
-
-  @override
-  String get handgriff_abdruck_doch => 'Sieh genauer hin. Eine Karte passt.';
-
-  @override
-  String get handgriff_abdruck_passt => 'Passt';
-
-  @override
-  String get handgriff_abdruck_keiner => 'Keine passt';
-
-  @override
-  String get handgriff_abdruck_fremd => 'Nicht in der Kartei';
-
-  @override
-  String get handgriff_abdruck_tatort => 'Vom Tatort';
-
-  @override
-  String get handgriff_vorige => 'Vorige';
-
-  @override
-  String get handgriff_naechste => 'Nächste';
-
-  @override
-  String get handgriff_tipp_staub => 'Stäube hier.';
-
-  @override
-  String get handgriff_tipp_abziehen => 'Dieser ist klar genug. Tippe ihn an.';
-
-  @override
-  String get handgriff_tipp_karte => 'Diese Karte scheidet aus.';
-
-  @override
-  String get handgriff_tat_hilfe =>
-      'Zieh jede Figur an ihren Platz, Uhrzeit für Uhrzeit.';
-
-  @override
-  String get handgriff_tat_aussagen => 'Aussagen';
-
-  @override
-  String get handgriff_tat_los => 'Abspielen';
-
-  @override
-  String handgriff_tat_woanders(String zeit, String name) {
-    return '$zeit: $name war woanders.';
-  }
-
-  @override
-  String handgriff_tat_fehlt(String zeit, String name) {
-    return '$zeit: $name fehlt noch.';
-  }
-
-  @override
-  String handgriff_tat_nichthier(String zeit, String name) {
-    return '$zeit: $name war gar nicht hier.';
-  }
-
-  @override
-  String get handgriff_tat_stimmt => 'So war es';
-
-  @override
-  String handgriff_tipp_figur(String name) {
-    return '$name gehört um diese Zeit hierher.';
-  }
-
-  @override
-  String handgriff_tipp_weg(String name) {
-    return '$name war um diese Zeit nicht hier.';
-  }
-
-  @override
-  String get handgriff_dietrich_hilfe =>
-      'Halte einen Stift gedrückt und schieb ihn langsam hoch.';
-
-  @override
-  String get handgriff_dietrich_locker =>
-      'Der ist noch locker. Ein anderer Stift klemmt.';
-
-  @override
-  String get handgriff_dietrich_klick => 'Klick. Jetzt loslassen.';
-
-  @override
-  String get handgriff_dietrich_zuweit =>
-      'Zu weit. Ein Stift ist wieder gefallen.';
-
-  @override
-  String get handgriff_tipp_stift =>
-      'Dieser Stift klemmt. Schieb ihn bis zur Linie.';
-
-  @override
-  String get handgriff_tresor_hilfe =>
-      'Dreh langsam und achte auf den lauten Klick.';
-
-  @override
-  String get handgriff_tresor_code => 'Stell die Zahlen nacheinander ein.';
-
-  @override
-  String get handgriff_tresor_rechts => 'Nach rechts drehen';
-
-  @override
-  String get handgriff_tresor_links => 'Nach links drehen';
-
-  @override
-  String get handgriff_tresor_nehmen => 'Hier';
-
-  @override
-  String get handgriff_tresor_sitzt => 'Die Zahl sitzt. Jetzt andersherum.';
-
-  @override
-  String get handgriff_tresor_nichts => 'Hier klickt nichts. Such weiter.';
-
-  @override
-  String get handgriff_tresor_falsch =>
-      'Der Griff sitzt fest. Noch einmal von vorn.';
-
-  @override
-  String get handgriff_tresor_schnell => 'Zu schnell. So hörst du nichts.';
-
-  @override
-  String get handgriff_notizen => 'Notizen';
-
-  @override
-  String handgriff_tipp_zahl(String von, String bis) {
-    return 'Lausch zwischen $von und $bis.';
-  }
-
-  @override
-  String handgriff_tipp_code(String nr, String zahl) {
-    return 'Die $nr. Zahl ist $zahl.';
-  }
-
-  @override
-  String handgriff_stand(int n, int m) {
-    return '$n von $m';
-  }
-
-  @override
   String get ermittlung_luecke => 'Lücke';
 
   @override
-  String get schleichen_lauschen_naeher =>
-      'Geh näher heran, aber bleib aus den gelben Blickfeldern.';
+  String get geschichte_plakat => 'Der Fall ist gelöst. Etwas fehlt.';
 
   @override
-  String get schleichen_lauschen_weiter =>
-      'Du verstehst jedes Wort. Bleib, wo du bist.';
-
-  @override
-  String get schleichen_gleich => 'Gleich dreht sich jemand um!';
-
-  @override
-  String get schleichen_gesehen => 'Weg aus dem Blickfeld, schnell!';
-
-  @override
-  String get schleichen_folgen_weiter => 'Bleib dran, aber nicht zu dicht.';
-
-  @override
-  String schleichen_folgen_naeher(String name) {
-    return 'Beeil dich, sonst ist $name weg.';
+  String geschichte_plakat_weiter(String titel) {
+    return 'Weiter mit „$titel“.';
   }
 
   @override
-  String schleichen_folgen_kalt(String name) {
-    return 'Du verlierst $name. Folge den Fußspuren!';
+  String geschichte_umfang(int kapitel, int stunden) {
+    return 'Geschichte in $kapitel Kapiteln, etwa $stunden Stunden';
   }
 
   @override
-  String get schleichen_belauscht => 'Du hast alles gehört.';
-
-  @override
-  String schleichen_gefolgt(String name) {
-    return 'Du weißt jetzt, wohin $name wollte.';
-  }
-
-  @override
-  String get schleichen_entdeckt => 'Man hat dich bemerkt.';
-
-  @override
-  String schleichen_verloren(String name) {
-    return '$name ist verschwunden.';
-  }
+  String get geschichte_alle_kapitel => 'Alle Kapitel';
 
   @override
   String get geschichte_beginnen => 'Geschichte beginnen';
@@ -6869,133 +7474,4 @@ class LDe extends L {
   String geschichte_antwort_von(String name) {
     return 'Antwort von $name';
   }
-
-  @override
-  String get selbst_knopf => 'Selbst nachsehen';
-
-  @override
-  String get selbst_folge =>
-      'Ohne Tipp wird es ein Erfolg, mit Tipp ein Teilerfolg.';
-
-  @override
-  String get selbst_folge_gruendlich =>
-      'Du suchst gründlich: Ein Tipp ist frei.';
-
-  @override
-  String get selbst_gefunden => 'Selbst gefunden, ganz ohne Hilfe';
-
-  @override
-  String get selbst_mit_hilfe => 'Selbst gefunden, mit etwas Hilfe';
-
-  @override
-  String get selbst_protokoll => 'selbst nachgesehen';
-
-  @override
-  String get handgriff_band_hilfe =>
-      'Im Hintergrund tickt eine Uhr. Wo sie stolpert, fehlt ein Stück Band.';
-
-  @override
-  String get handgriff_band_schnitt => 'Schnitt';
-
-  @override
-  String get handgriff_band_nichts =>
-      'Hier läuft die Uhr gleichmäßig. Such weiter.';
-
-  @override
-  String get handgriff_band_gefunden => 'Ja. Hier hat jemand geschnitten.';
-
-  @override
-  String get handgriff_band_schnipsel =>
-      'Welcher Schnipsel passt? Hör auf die Uhr.';
-
-  @override
-  String get handgriff_band_kleben => 'Einkleben';
-
-  @override
-  String get handgriff_band_falsch =>
-      'Die Uhr stolpert noch immer. Es ist ein anderer.';
-
-  @override
-  String get handgriff_band_langsam => 'Langsam';
-
-  @override
-  String get handgriff_band_tipp => 'Irgendwo in diesem hellen Stück.';
-
-  @override
-  String get handgriff_band_tipp_teil => 'Hör dir diesen noch einmal an.';
-
-  @override
-  String get handgriff_band_ganz => 'Und jetzt alles, ohne Lücke.';
-
-  @override
-  String get handgriff_klavier_hilfe =>
-      'Hör zu und spiel nach. Es wird jedes Mal ein Stück länger.';
-
-  @override
-  String get handgriff_klavier_hoeren => 'Anhören';
-
-  @override
-  String get handgriff_klavier_nochmal => 'Noch einmal';
-
-  @override
-  String get handgriff_klavier_du => 'Jetzt du.';
-
-  @override
-  String get handgriff_klavier_falsch => 'Knapp daneben. Hör noch einmal hin.';
-
-  @override
-  String get handgriff_klavier_weiter => 'Gut. Und weiter.';
-
-  @override
-  String get handgriff_klavier_tipp => 'Diese Taste kommt als Nächste.';
-
-  @override
-  String get handgriff_stimme_hilfe =>
-      'Dreh, bis alle Lampen grün sind. Beim Tempo müssen beide Wellen aufeinanderliegen.';
-
-  @override
-  String get handgriff_stimme_tempo => 'Tempo';
-
-  @override
-  String get handgriff_stimme_rauschen => 'Rauschen';
-
-  @override
-  String get handgriff_stimme_brummen => 'Brummen';
-
-  @override
-  String get handgriff_stimme_klar => 'Jetzt ist die Stimme klar.';
-
-  @override
-  String get handgriff_stimme_weiter => 'Vergleichen';
-
-  @override
-  String get handgriff_stimme_frage => 'Wer ist das am Telefon?';
-
-  @override
-  String get handgriff_stimme_vergleich =>
-      'Wähl eine Stimme. Laufen die Linien über die Naht weiter, ist es dieselbe Person.';
-
-  @override
-  String get handgriff_stimme_anruf => 'Anruf';
-
-  @override
-  String get handgriff_stimme_keine => 'Keine davon';
-
-  @override
-  String get handgriff_stimme_wahl => 'Das ist die Stimme';
-
-  @override
-  String get handgriff_stimme_falsch =>
-      'Nein. An der Naht passt nichts zusammen.';
-
-  @override
-  String get handgriff_stimme_tipp_tempo =>
-      'Dreh am Tempo bis zu dem goldenen Punkt.';
-
-  @override
-  String get handgriff_stimme_tipp_regler =>
-      'Dreh diesen Knopf bis zu dem goldenen Punkt.';
-
-  @override
-  String get handgriff_stimme_tipp_weg => 'Eine Stimme kannst du streichen.';
 }

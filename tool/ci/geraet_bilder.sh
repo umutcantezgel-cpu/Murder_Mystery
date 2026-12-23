@@ -16,7 +16,9 @@ for _ in $(seq 60); do
 done
 ergebnis=abgebrochen
 while true; do
-  name="$(curl -fs --max-time 150 "$adresse/bild")" || break
+  # Zwischen zwei Bildern können Minuten liegen, etwa wenn die Würfel lange kein Glück bringen.
+  name="$(curl -fs --max-time 60 "$adresse/bild")" || break
+  if [ "$name" = WARTE ]; then continue; fi
   if [[ "$name" == ENDE* ]]; then
     ergebnis="$name"
     break

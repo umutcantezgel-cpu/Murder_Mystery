@@ -6,6 +6,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../l10n/sprache.dart';
 import '../stil/stil.dart';
 import 'datei_knopf.dart';
+import 'druck_auftrag.dart';
 import 'erzaehlerakte_druck.dart';
 import 'party_stil.dart';
 import 'sitzung.dart';
@@ -33,8 +34,7 @@ L get _de => oberflaeche;
 /// bis zur Abnahme erreichbar (A-2); die Erzählerakte selbst gibt es weiter am
 /// Erzählerplatz eines Abends am Bildschirm und als Release-Datei.
 ///
-/// Die Tafel ist ein Druckauftrag auf Aktenpapier: Kopf mit Druckersymbol, der
-/// Hinweis, darunter die Dateien als Knöpfe.
+/// Der Aufbau kommt aus [DruckAuftrag].
 class DruckTafel extends StatefulWidget {
   const DruckTafel({super.key, required this.sitzung, this.druckspiel = true, this.erzaehlerakte = false});
 
@@ -121,90 +121,47 @@ class _DruckTafelState extends State<DruckTafel> {
       );
 
   @override
-  Widget build(BuildContext context) => MBlatt(
-        klammer: true,
-        samen: 61,
-        neigung: -0.003,
-        randFarbe: context.farben.akzent,
-        padding: const EdgeInsets.fromLTRB(20, 30, 20, 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                const Icon(Icons.print_outlined, color: MRoh.tinte, size: 24),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: MGanzeWorte(
-                    s.ui(widget.druckspiel ? 'ui.druck.app.titel' : 'ui.druck.datei.spielleitung'),
-                    stil: MPapierSchrift.ueberschrift,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-            const SizedBox(height: 10),
-            if (widget.druckspiel) ..._druckspiel() else ..._erzaehlerheft(),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) => widget.druckspiel ? _druckspiel() : _erzaehlerheft();
 
   /// Nur das Erzählerheft: Vorlesen und Tisch für einen Abend am Bildschirm.
-  List<Widget> _erzaehlerheft() => [
-        Text(s.befragungsmodell ? _de.druck_erzaehlerheft_hinweis : _de.druck_spielleitungsheft_hinweis, style: MPapierSchrift.text.copyWith(fontSize: 15)),
-        const SizedBox(height: 14),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: _knopf(s.ui('ui.druck.datei.spielleitung'), (k) => erzaehlerheftDatei(k, druckspiel: false)),
-        ),
-      ];
+  Widget _erzaehlerheft() => DruckAuftrag(
+        titel: s.ui('ui.druck.datei.spielleitung'),
+        hinweis: s.befragungsmodell ? _de.druck_erzaehlerheft_hinweis : _de.druck_spielleitungsheft_hinweis,
+        alles: _knopf(s.ui('ui.druck.datei.spielleitung'), (k) => erzaehlerheftDatei(k, druckspiel: false)),
+      );
 
   /// Das Druckspiel: Fall-Code, alles in einer Datei, die acht Teile, die Hefte je Person.
-  List<Widget> _druckspiel() => [
-        Text(s.ui('ui.druck.app.hinweis', {'code': s.fallCode.code}), style: MPapierSchrift.text.copyWith(fontSize: 15)),
-        const SizedBox(height: 14),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: _knopf(s.ui('ui.druck.datei.alles'), druckAlles, haupt: true, icon: Icons.picture_as_pdf_rounded),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final t in druckTeile) _knopf(s.ui(t.titel), (k) => teilDatei(k, t)),
-          ],
-        ),
-        const SizedBox(height: 18),
-        MGanzeWorte(_de.druck_je_person, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
-        const SizedBox(height: 4),
-        Text(_de.druck_je_person_hinweis, style: MPapierSchrift.leise),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final r in s.besetzt)
-              _knopf(
+  Widget _druckspiel() => DruckAuftrag(
+        titel: s.ui('ui.druck.app.titel'),
+        hinweis: s.ui('ui.druck.app.hinweis', {'code': s.fallCode.code}),
+        alles: _knopf(s.ui('ui.druck.datei.alles'), druckAlles, haupt: true, icon: Icons.picture_as_pdf_rounded),
+        teile: [for (final t in druckTeile) _knopf(s.ui(t.titel), (k) => teilDatei(k, t))],
+        jePerson: _de.druck_je_person,
+        jePersonHinweis: _de.druck_je_person_hinweis,
+        hefte: [
+          for (final r in s.besetzt)
+            (
+              look: s.figurAussehen(r),
+              farbe: s.figurFarbe(r),
+              knopf: _knopf(
                 _de.druck_senden_an(s.spielerName(r)),
                 (k) => rollenheftDatei(k, r),
                 icon: Icons.send_rounded,
                 // Nach dem Bauen „Herunterladen: Rollenheft Ayla“, nicht „Herunterladen: Senden an Ayla“.
                 datei: _de.druck_rollenheft_von(s.spielerName(r)),
               ),
-          ],
-        ),
-        if (_mitErzaehlerakte) ..._erzaehlerakte(),
-      ];
+            ),
+        ],
+        dazu: [if (_mitErzaehlerakte) ..._erzaehlerakte()],
+      );
 
   /// Die Erzählerakte (A-063) als eigener Abschnitt: nur für die Person, die erzählt.
   List<Widget> _erzaehlerakte() => [
-        const SizedBox(height: 18),
-        MGanzeWorte(s.ui('ui.druck.paket.dateien.ordner4'), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
-        const SizedBox(height: 4),
-        Text(_de.druck_erzaehlerakte_hinweis, style: MPapierSchrift.leise),
-        const SizedBox(height: 10),
+        const SizedBox(height: MMass.s32),
+        MGanzeWorte(s.ui('ui.druck.paket.dateien.ordner4'), stil: context.schrift.zwischentitel.copyWith(fontSize: 23)),
+        const SizedBox(height: MMass.s4),
+        Text(_de.druck_erzaehlerakte_hinweis, style: context.schrift.leise),
+        const SizedBox(height: MMass.s12),
         Align(
           alignment: Alignment.centerLeft,
           child: DateiKnopf(

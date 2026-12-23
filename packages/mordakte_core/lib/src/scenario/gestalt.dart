@@ -144,7 +144,10 @@ const gestaltHoehen = <String, double>{
   'dusche': 1.62,
   // Detektei
   'siegelschrank': 1.86,
+  'valeschrank': 1.75,
   'bueste': 1.86,
+  'bueste_schal': 1.86,
+  'bueste_nasenlos': 1.86,
   'tonbandtisch': 0.94,
   'radiokommode': 1.12,
   'seekiste': 0.64,
@@ -168,7 +171,10 @@ typedef _Regel = ({String muster, String gestalt, Set<String>? arten});
 
 const _regeln = <_Regel>[
   // Detektei; vor den allgemeineren Wörtern (Schrank, Ofen, Empfang)
+  (muster: 'vales .*schrank|schrank mit fünf siegeln', gestalt: 'valeschrank', arten: {'wardrobe', 'cabinet'}),
   (muster: '(verschlossene|versiegelte)r? schrank', gestalt: 'siegelschrank', arten: {'wardrobe', 'cabinet'}),
+  (muster: 'büste .*ohne nase', gestalt: 'bueste_nasenlos', arten: {'statue'}),
+  (muster: 'büste .*schal', gestalt: 'bueste_schal', arten: {'statue'}),
   (muster: 'büste (von|mit hut)', gestalt: 'bueste', arten: {'statue'}),
   (muster: 'tonbandgerät', gestalt: 'tonbandtisch', arten: {'desk', 'table'}),
   (muster: 'mit dem radio|radiokommode', gestalt: 'radiokommode', arten: {'cabinet', 'desk', 'table'}),

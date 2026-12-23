@@ -61,6 +61,7 @@ void main() {
         final s = neueSitzung();
         spieleBis(s, phase);
         await _zeige(t, s, stand, groesse: groesse, schrift: schrift);
+        if (phase == PartyPhase.gespraeche) await erzaehlerVorbei(t);
         expect(_zettel(hinweis), findsOneWidget);
         expect(t.takeException(), isNull);
         final knopf = find.text(_l.tipp_verstanden);
@@ -71,6 +72,7 @@ void main() {
         expect(stand.hinweisOffen(hinweis.name), isFalse);
         await t.pumpWidget(const SizedBox());
         await _zeige(t, s, stand, groesse: groesse, schrift: schrift);
+        if (phase == PartyPhase.gespraeche) await erzaehlerVorbei(t);
         expect(_zettel(hinweis), findsNothing);
         await t.pumpWidget(const SizedBox());
       });

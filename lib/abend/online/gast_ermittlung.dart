@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:mordakte_core/mordakte_core.dart' show KlassenFaehigkeit, LookDef;
+import 'package:mordakte_core/mordakte_core.dart' show KlassenFaehigkeit;
 import 'package:mordakte_core/runden.dart' show KartenArt;
 import 'package:provider/provider.dart';
 
@@ -22,6 +22,7 @@ import 'gast_befragung.dart';
 import 'gast_karte_session.dart';
 import 'gast_lese_sitzung.dart';
 import 'gast_moment.dart';
+import 'gegenueberstellung.dart';
 import 'online_teile.dart';
 
 /// Der Gast auf dem Detektiv-Sitz (Langer Abend M3): ermittelt am eigenen
@@ -39,7 +40,12 @@ import 'online_teile.dart';
 List<Widget> gastDetektivRollen(GastKontext c) {
   final s = GastLeseSitzung.fuer(c);
   if (s == null) return const [];
-  return [Padding(padding: const EdgeInsets.only(bottom: MMass.s16), child: DetektivKarteEintrag(sitzung: s))];
+  return [
+    Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s16),
+      child: DetektivKarteEintrag(sitzung: s),
+    ),
+  ];
 }
 
 /// Die Befragungen des Gast-Detektivs in den Gesprächen (A-051): feste und frei
@@ -72,7 +78,11 @@ Widget gastDetektivGespraeche(GastKontext c) {
           ],
         ),
       ),
-      if (!fertig) Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: Text(s.ui('ui.befragung.offen'), style: MSchrift.von(c.context).text)),
+      if (!fertig)
+        Padding(
+          padding: const EdgeInsets.only(bottom: MMass.s12),
+          child: Text(s.ui('ui.befragung.offen'), style: MSchrift.von(c.context).text),
+        ),
       GastBefragung(c: c),
       _Notizbuch(kontext: c),
     ],
@@ -138,9 +148,9 @@ class _GastErmittlungState extends State<GastErmittlung> {
 
   /// Karten des Tisches einer Art mit Ladung.
   List<Map<String, Object?>> _karten(Set<KartenArt> arten) => [
-        for (final k in _vorrat)
-          if (arten.any((a) => a.name == k['art']) && jZahl(k['rest']) > 0) k,
-      ];
+    for (final k in _vorrat)
+      if (arten.any((a) => a.name == k['art']) && jZahl(k['rest']) > 0) k,
+  ];
 
   String _titel(Map<String, Object?> karte) => c.dienst.katalog?[jText(karte['id'])]?.titel ?? KartenTexte.art(KartenArt.aus(jText(karte['art'])));
 
@@ -154,16 +164,14 @@ class _GastErmittlungState extends State<GastErmittlung> {
       final f = KlassenFaehigkeit.vonKlasse(klasse);
       final menschen = {for (final p in c.spieler) ?p.rolle};
       return GastKarteSession(
-        daten,
-        quelle,
-        name: () => c.nameVon(c.ichId),
-        detektivGeschlecht: c.detektivGeschlecht,
-        // Die eigene Meldung kommt still: War der Gastgeber schneller, ist sie veraltet.
-        onAktionFertig: (nr) => unawaited(widget.kontext.dienst.befehl({'typ': 'aktionFertig', 'aktion': nr})),
-        klasse: f == null || !daten.hat('klassen')
-            ? null
-            : KlasseWirkung(faehigkeit: f, daten: daten, quelle: quelle, appSprichtFuer: (figur) => !menschen.contains(figur)),
-      )
+          daten,
+          quelle,
+          name: () => c.nameVon(c.ichId),
+          detektivGeschlecht: c.detektivGeschlecht,
+          // Die eigene Meldung kommt still: War der Gastgeber schneller, ist sie veraltet.
+          onAktionFertig: (nr) => unawaited(widget.kontext.dienst.befehl({'typ': 'aktionFertig', 'aktion': nr})),
+          klasse: f == null || !daten.hat('klassen') ? null : KlasseWirkung(faehigkeit: f, daten: daten, quelle: quelle, appSprichtFuer: (figur) => !menschen.contains(figur)),
+        )
         ..markiert = _option
         ..bewegungReduziert = MediaQuery.disableAnimationsOf(context);
     }();
@@ -226,7 +234,11 @@ class _GastErmittlungState extends State<GastErmittlung> {
           runSpacing: MMass.s8,
           children: [
             for (final (text, icon) in [(l.online_nachtzeit(jZahl(c.v['restMinuten'])), Icons.nightlight_round), (l.online_marken(jZahl(c.v['marken'])), Icons.sell_outlined)])
-              FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: MChip(text, icon: icon, passend: true)),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: MChip(text, icon: icon, passend: true),
+              ),
           ],
         ),
         const SizedBox(height: MMass.s16),
@@ -253,73 +265,64 @@ class _GastErmittlungState extends State<GastErmittlung> {
     final sofort = _karten({KartenArt.zeit, KartenArt.marke, KartenArt.erinnerung});
     final abstecher = jMaps(c.v['abstecher']);
     return [
-      _blatt(
-        jText(e['frage']),
-        [
-          Text(l.detektiv_gast_optionen, style: MPapierSchrift.leise),
-          const SizedBox(height: MMass.s8),
-          for (final o in optionen) ...[
-            _Wahl(
-              key: ValueKey('option-${o['id']}'),
-              text: jText(o['text']),
-              gewaehlt: _option == o['id'],
-              onTap: () => setState(() {
-                _option = jText(o['id']);
-                _karte?.markiert = _option;
+      _blatt(jText(e['frage']), [
+        Text(l.detektiv_gast_optionen, style: MPapierSchrift.leise),
+        const SizedBox(height: MMass.s8),
+        for (final o in optionen) ...[
+          _Wahl(
+            key: ValueKey('option-${o['id']}'),
+            text: jText(o['text']),
+            gewaehlt: _option == o['id'],
+            onTap: () => setState(() {
+              _option = jText(o['id']);
+              _karte?.markiert = _option;
+            }),
+          ),
+          // „Dein Moment“ (Finale §3.3): Tischwert als Abzeichen an der Option.
+          ?gastAbzeichen(c, jText(o['id'])),
+        ],
+        if (_option != null) ...[
+          const SizedBox(height: MMass.s12),
+          Text(s.ui('ui.karte.endgueltig'), style: MPapierSchrift.text),
+          Text(s.ui('ui.zug.wahl_bindung'), style: MPapierSchrift.leise),
+          if (suche)
+            MHaken(
+              key: const ValueKey('gruendlich'),
+              wert: _gruendlich,
+              text: s.ui('ui.zug.gruendlich'),
+              onChanged: (v) => setState(() {
+                _gruendlich = v;
+                if (!v) _gruendlichKarte = null;
               }),
             ),
-            // „Dein Moment“ (Finale §3.3): Tischwert als Abzeichen an der Option.
-            ?gastAbzeichen(c, jText(o['id'])),
-          ],
-          if (_option != null) ...[
-            const SizedBox(height: MMass.s12),
-            Text(s.ui('ui.karte.endgueltig'), style: MPapierSchrift.text),
-            Text(s.ui('ui.zug.wahl_bindung'), style: MPapierSchrift.leise),
-            if (suche)
+          if (suche)
+            for (final k in gruendlichKarten)
               MHaken(
-                key: const ValueKey('gruendlich'),
-                wert: _gruendlich,
-                text: s.ui('ui.zug.gruendlich'),
+                key: ValueKey('gruendlich-${k['id']}'),
+                wert: _gruendlichKarte == k['id'],
+                text: l.detektiv_gast_karte_gruendlich(_titel(k)),
                 onChanged: (v) => setState(() {
-                  _gruendlich = v;
-                  if (!v) _gruendlichKarte = null;
+                  _gruendlichKarte = v ? jText(k['id']) : null;
+                  _gruendlich = v || _gruendlich;
                 }),
               ),
-            if (suche)
-              for (final k in gruendlichKarten)
-                MHaken(
-                  key: ValueKey('gruendlich-${k['id']}'),
-                  wert: _gruendlichKarte == k['id'],
-                  text: l.detektiv_gast_karte_gruendlich(_titel(k)),
-                  onChanged: (v) => setState(() {
-                    _gruendlichKarte = v ? jText(k['id']) : null;
-                    _gruendlich = v || _gruendlich;
-                  }),
-                ),
-            const SizedBox(height: MMass.s12),
-            Wrap(
-              spacing: MMass.s8,
-              runSpacing: MMass.s8,
-              children: [
-                MKnopf(text: s.ui('ui.karte.nein'), art: MKnopfArt.zweit, onPressed: () => setState(() => _option = null)),
-                MKnopf(
-                  key: const ValueKey('option-bestaetigen'),
-                  text: s.ui('ui.karte.ja'),
-                  onPressed: offen
-                      ? () => _senden({
-                            'typ': 'wahl',
-                            'option': _option,
-                            if (suche && _gruendlich) 'gruendlich': true,
-                            if (suche && _gruendlich) 'karte': ?_gruendlichKarte,
-                          })
-                      : null,
-                ),
-              ],
-            ),
-          ],
+          const SizedBox(height: MMass.s12),
+          Wrap(
+            spacing: MMass.s8,
+            runSpacing: MMass.s8,
+            children: [
+              MKnopf(text: s.ui('ui.karte.nein'), art: MKnopfArt.zweit, onPressed: () => setState(() => _option = null)),
+              MKnopf(
+                key: const ValueKey('option-bestaetigen'),
+                text: s.ui('ui.karte.ja'),
+                onPressed: offen
+                    ? () => _senden({'typ': 'wahl', 'option': _option, if (suche && _gruendlich) 'gruendlich': true, if (suche && _gruendlich) 'karte': ?_gruendlichKarte})
+                    : null,
+              ),
+            ],
+          ),
         ],
-        hervorgehoben: true,
-      ),
+      ], hervorgehoben: true),
       if (sofort.isNotEmpty)
         _blatt(KartenTexte.handTitel, [
           for (final k in sofort)
@@ -362,11 +365,7 @@ class _GastErmittlungState extends State<GastErmittlung> {
           Text(jText(gewaehlt['name']), style: MPapierSchrift.ueberschrift),
           Text(KartenTexte.erkundenText, style: MPapierSchrift.text),
           for (final k in karten)
-            MHaken(
-              wert: _abstecherKarte == k['id'],
-              text: KartenTexte.erkundenKarte(_titel(k)),
-              onChanged: (v) => setState(() => _abstecherKarte = v ? jText(k['id']) : null),
-            ),
+            MHaken(wert: _abstecherKarte == k['id'], text: KartenTexte.erkundenKarte(_titel(k)), onChanged: (v) => setState(() => _abstecherKarte = v ? jText(k['id']) : null)),
           const SizedBox(height: MMass.s8),
           Wrap(
             spacing: MMass.s8,
@@ -468,10 +467,7 @@ class _GastErmittlungState extends State<GastErmittlung> {
 
   List<Widget> _fertig(bool offen) {
     final s = this.s;
-    return [
-      if (s != null) _notiz(s.ui('ui.karte.fertig'), uhr: false),
-      ..._erkunden(jMaps(c.v['abstecher']), offen),
-    ];
+    return [if (s != null) _notiz(s.ui('ui.karte.fertig'), uhr: false), ..._erkunden(jMaps(c.v['abstecher']), offen)];
   }
 
   // ------------------------------------------------------------- Bausteine
@@ -486,8 +482,8 @@ class _GastErmittlungState extends State<GastErmittlung> {
   }
 }
 
-/// Die Anklage des Gast-Detektivs: die Kernverdächtigen als gleich gesetzte
-/// Fotoabzüge; einer wird markiert, dann „Das ist endgültig“. Danach steht nur
+/// Die Anklage des Gast-Detektivs: die Kernverdächtigen groß in der [Gegenueberstellung]; einer
+/// wird markiert, dann „Das ist endgültig“. Danach steht nur
 /// noch, wen er angeklagt hat; weiter führt, wer leitet.
 class GastAnklage extends StatefulWidget {
   const GastAnklage({super.key, required this.kontext});
@@ -503,7 +499,19 @@ class _GastAnklageState extends State<GastAnklage> {
   bool _laeuft = false;
   bool _gesendet = false;
 
+  final _knopf = GlobalKey();
+
   GastKontext get c => widget.kontext;
+
+  /// Markiert eine Person und rollt nur so weit, dass der Knopf darunter zu sehen ist.
+  void _markiere(String person) {
+    setState(() => _markiert = person);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final knopf = _knopf.currentContext;
+      if (knopf == null || !knopf.mounted) return;
+      Scrollable.ensureVisible(knopf, alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd, duration: MBewegung.normal(knopf), curve: Curves.easeInOutCubic);
+    });
+  }
 
   Future<void> _anklagen(String person) async {
     setState(() => _laeuft = true);
@@ -524,35 +532,46 @@ class _GastAnklageState extends State<GastAnklage> {
     final markiert = _markiert;
     // „Dein Moment“ (Finale §3.5): Nachfragen nach Runde drei, vor der Anklage.
     final nachfragen = gastNachfragen(c, offen: !fertig);
-    final anklage = _blatt(c.l.detektiv_gast_anklage, [
-      Text(s.ui(fertig && markiert != null ? 'ui.anklage.angeklagt' : 'ui.anklage.hinweis', {'name': markiert == null ? '' : c.figurName(markiert)}),
-          style: MPapierSchrift.leise),
-      const SizedBox(height: MMass.s12),
-      for (final v in verdaechtige)
-        _Wahl(
-          key: ValueKey('verdaechtig-$v'),
-          text: c.figurName(v),
-          unter: c.figurTitel(v),
-          look: c.aussehen(v),
-          gewaehlt: markiert == v,
-          onTap: fertig ? null : () => setState(() => _markiert = v),
-        ),
-      if (!fertig && markiert != null) ...[
-        const SizedBox(height: MMass.s8),
-        Text(s.ui('ui.anklage.endgueltig'), style: MPapierSchrift.text),
-        const SizedBox(height: MMass.s8),
-        MKnopf(
-          key: const ValueKey('anklagen'),
-          text: s.ui('ui.anklage.anklagen'),
-          onPressed: c.verbunden && !_laeuft ? () => _anklagen(markiert) : null,
-        ),
-      ],
-    ], hervorgehoben: true);
+    final anklage = Padding(
+      padding: const EdgeInsets.only(bottom: MMass.s24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(c.l.detektiv_gast_anklage, style: MPapierSchrift.ueberschrift),
+          const SizedBox(height: MMass.s4),
+          Text(
+            s.ui(fertig && markiert != null ? 'ui.anklage.angeklagt' : 'ui.anklage.hinweis', {'name': markiert == null ? '' : c.figurName(markiert)}),
+            style: MPapierSchrift.leise,
+          ),
+          const SizedBox(height: MMass.s12),
+          Gegenueberstellung(
+            personen: [for (final v in verdaechtige) (id: v, name: c.figurName(v), titel: c.figurTitel(v), look: c.aussehen(v), farbe: c.figurFarbe(v) ?? MRoh.signal)],
+            gewaehlt: markiert,
+            onWahl: fertig ? null : _markiere,
+          ),
+          if (!fertig && markiert != null) ...[
+            const SizedBox(height: MMass.s16),
+            Text(s.ui('ui.anklage.endgueltig'), style: MPapierSchrift.text),
+            const SizedBox(height: MMass.s8),
+            KeyedSubtree(
+              key: _knopf,
+              child: MKnopf(key: const ValueKey('anklagen'), text: s.ui('ui.anklage.anklagen'), onPressed: c.verbunden && !_laeuft ? () => _anklagen(markiert) : null),
+            ),
+          ],
+        ],
+      ),
+    );
     // Vor der Anklage lässt sich nachschlagen, was gefunden und gesagt wurde.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: [if (!fertig) gastHinweis(Ersthinweis.anklage), ?nachfragen, anklage, _Notizbuch(kontext: c)],
+      children: [
+        if (!fertig) gastHinweis(Ersthinweis.anklage),
+        ?nachfragen,
+        anklage,
+        _Notizbuch(kontext: c),
+      ],
     );
   }
 }
@@ -574,10 +593,7 @@ class GastResuemeeBogen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (s.kombinieren) ...[
-            Text(kontext.l.resuemee_selbst('nein'), style: MSchrift.von(context).text),
-            const SizedBox(height: MMass.s12),
-          ],
+          if (s.kombinieren) ...[Text(kontext.l.resuemee_selbst('nein'), style: MSchrift.von(context).text), const SizedBox(height: MMass.s12)],
           ErmittlungsbogenKnopf(sitzung: s, art: MKnopfArt.zweit),
         ],
       ),
@@ -607,7 +623,10 @@ class _Notizbuch extends StatelessWidget {
         ListenableBuilder(listenable: s, builder: (_, _) => _inhalt(s)),
         Padding(
           padding: const EdgeInsets.only(bottom: MMass.s16),
-          child: Align(alignment: Alignment.centerLeft, child: ErmittlungsbogenKnopf(sitzung: s, art: MKnopfArt.zweit)),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: ErmittlungsbogenKnopf(sitzung: s, art: MKnopfArt.zweit),
+          ),
         ),
       ],
     );
@@ -618,7 +637,10 @@ class _Notizbuch extends StatelessWidget {
     final funde = jMap(c.v['notizbuch']);
     final npc = jTexte(c.privat['erzaehlerNotizen']);
     final oben = {for (final k in s?.befragungen ?? const <BefragungKarte>[]) k.id};
-    final antworten = [for (final k in s?.befragungsNotizen ?? const <BefragungKarte>[]) if (!oben.contains(k.id)) k];
+    final antworten = [
+      for (final k in s?.befragungsNotizen ?? const <BefragungKarte>[])
+        if (!oben.contains(k.id)) k,
+    ];
     final ausgepackt = gastAusgepackt(c);
     if (funde.isEmpty && npc.isEmpty && antworten.isEmpty && ausgepackt == null) return const SizedBox.shrink();
     String frage(String id) {
@@ -633,8 +655,11 @@ class _Notizbuch extends StatelessWidget {
       if (s != null && antworten.isNotEmpty) ...[
         MGanzeWorte(s.ui('ui.befragung.notizen'), stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 17), minimum: 12),
         const SizedBox(height: MMass.s8),
-        for (final (i, k) in antworten.indexed)
-          Padding(padding: const EdgeInsets.only(bottom: MMass.s12), child: BefragungsKarte(sitzung: s, karte: k, nr: i)),
+        for (final k in antworten)
+          Padding(
+            padding: const EdgeInsets.only(bottom: MMass.s12),
+            child: BefragungsKarte(sitzung: s, karte: k),
+          ),
       ],
       for (final e in funde.entries) ...[
         if (frage(e.key).isNotEmpty) Text(frage(e.key), style: MPapierSchrift.leise),
@@ -643,110 +668,81 @@ class _Notizbuch extends StatelessWidget {
       ],
       // „Dein Moment“: ausgepackte Fakten zählen wie ein Fund (§3.6).
       ?ausgepackt,
-      for (final n in npc) Padding(padding: const EdgeInsets.only(bottom: MMass.s8), child: MGanzeWorte(n, stil: MPapierSchrift.kursiv, minimum: 10)),
-    ], art: PapierArt.notiz);
+      for (final n in npc)
+        Padding(
+          padding: const EdgeInsets.only(bottom: MMass.s8),
+          child: MGanzeWorte(n, stil: MPapierSchrift.kursiv, minimum: 10),
+        ),
+    ]);
   }
 }
 
-/// Eine Möglichkeit zum Antippen: Kreis zum Ankreuzen, optional Abzug, Text.
+/// Eine Möglichkeit zum Antippen: Kreis zum Ankreuzen und Text.
 class _Wahl extends StatelessWidget {
-  const _Wahl({super.key, required this.text, required this.gewaehlt, required this.onTap, this.unter = '', this.look});
+  const _Wahl({super.key, required this.text, required this.gewaehlt, required this.onTap});
 
   final String text;
-  final String unter;
-  final LookDef? look;
   final bool gewaehlt;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: MMass.s8),
-        child: Semantics(
-          button: true,
-          selected: gewaehlt,
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: onTap,
+    padding: const EdgeInsets.only(bottom: MMass.s8),
+    child: Semantics(
+      button: true,
+      selected: gewaehlt,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(3),
+          splashFactory: NoSplash.splashFactory,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
+            padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: gewaehlt ? MRoh.akzent.withValues(alpha: 0.16) : Colors.transparent,
               borderRadius: BorderRadius.circular(3),
-              splashFactory: NoSplash.splashFactory,
-              child: Container(
-                constraints: const BoxConstraints(minHeight: MMass.tippflaeche),
-                padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
-                decoration: BoxDecoration(
-                  color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.06) : Colors.transparent,
-                  borderRadius: BorderRadius.circular(3),
-                  border: Border.all(color: gewaehlt ? MRoh.tinteBlau.withValues(alpha: 0.8) : MRoh.tinte.withValues(alpha: 0.3), width: gewaehlt ? 1.8 : 1),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MOnlineStimmkreis(angekreuzt: gewaehlt),
-                    const SizedBox(width: 12),
-                    if (look case final bild?) ...[
-                      MFotoabzug(look: bild, groesse: 44, neigung: -0.04),
-                      const SizedBox(width: 12),
-                    ],
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          MGanzeWorte(text, stil: MPapierSchrift.text, minimum: 12),
-                          if (unter.isNotEmpty) MGanzeWorte(unter, stil: MPapierSchrift.leise, minimum: 10),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              border: Border.all(color: gewaehlt ? MRoh.akzent : MRoh.linieStark, width: gewaehlt ? 1.8 : 1),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MOnlineStimmkreis(angekreuzt: gewaehlt),
+                const SizedBox(width: 12),
+                Expanded(child: MGanzeWorte(text, stil: MPapierSchrift.text, minimum: 12)),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Ein Blatt mit Formularkopf in Stempelrot.
-Widget _blatt(String titel, List<Widget> kinder, {bool hervorgehoben = false, PapierArt art = PapierArt.karteikarte}) => Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s16),
-      child: MBlatt(
-        art: art,
-        hervorgehoben: hervorgehoben,
-        kopfLinie: art == PapierArt.karteikarte ? 7 : null,
-        linien: art != PapierArt.karteikarte,
-        neigung: titel.length.isEven ? -0.003 : 0.003,
-        samen: titel.length + 11,
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(titel.toUpperCase(), style: MPapierSchrift.zwischentitel.copyWith(color: MRoh.stempelRot)),
-            const SizedBox(height: 4),
-            Container(height: 1, color: MRoh.tinte.withValues(alpha: 0.3)),
-            const SizedBox(height: MMass.s12),
-            ...kinder,
-          ],
-        ),
-      ),
-    );
+Widget _blatt(String titel, List<Widget> kinder, {bool hervorgehoben = false}) => Padding(
+  padding: const EdgeInsets.only(bottom: MMass.s16),
+  child: MBlatt(
+    hervorgehoben: hervorgehoben,
+    padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [OnlineRegisterKopf(titel.toUpperCase()), ...kinder]),
+  ),
+);
 
 Widget _notiz(String text, {bool uhr = true, String? schluessel}) => Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s16),
-      child: OnlineWarteNotiz(text: text, uhr: uhr, textKey: schluessel == null ? null : ValueKey(schluessel)),
-    );
+  padding: const EdgeInsets.only(bottom: MMass.s16),
+  child: OnlineWarteNotiz(text: text, uhr: uhr, textKey: schluessel == null ? null : ValueKey(schluessel)),
+);
 
 Widget _punkt(String text) => Padding(
-      padding: const EdgeInsets.only(bottom: MMass.s8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 10, right: 10),
-            child: Container(width: 6, height: 6, decoration: BoxDecoration(color: MRoh.stempelRot.withValues(alpha: 0.8), shape: BoxShape.circle)),
-          ),
-          // Lange Wörter der Funde („Mehrfachsteckdose“) passen schmal erst kleiner.
-          Expanded(child: MGanzeWorte(text, stil: MPapierSchrift.text, minimum: 10)),
-        ],
-      ),
-    );
+  padding: const EdgeInsets.only(bottom: MMass.s8),
+  child: Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(padding: const EdgeInsets.only(top: 9, right: 10), child: const MSignalstrich(breite: 11, hoehe: 7)),
+      // Lange Wörter der Funde („Mehrfachsteckdose“) passen schmal erst kleiner.
+      Expanded(child: MGanzeWorte(text, stil: MPapierSchrift.text, minimum: 10)),
+    ],
+  ),
+);

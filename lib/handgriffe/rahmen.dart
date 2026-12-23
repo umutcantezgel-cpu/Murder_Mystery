@@ -147,9 +147,18 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(widget.titel, maxLines: 1, style: schrift.ueberschrift.copyWith(shadows: schatten))),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(widget.titel, maxLines: 1, style: schrift.ueberschrift.copyWith(shadows: schatten)),
+          ),
           const SizedBox(height: MMass.s4),
-          Text(widget.auftrag, maxLines: 2, overflow: TextOverflow.ellipsis, style: schrift.leise.copyWith(color: f.papier, shadows: schatten)),
+          Text(
+            widget.auftrag,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: schrift.leise.copyWith(color: f.papier, shadows: schatten),
+          ),
         ],
       ),
     );
@@ -190,28 +199,47 @@ class _HandgriffRahmenState extends State<HandgriffRahmen> {
                           icon: Icon(Icons.arrow_back_rounded, color: f.papier, shadows: schatten),
                         ),
                         const SizedBox(width: MMass.s4),
-                        Expanded(child: Padding(padding: const EdgeInsets.only(top: 9), child: kopf)),
+                        Expanded(
+                          child: Padding(padding: const EdgeInsets.only(top: 9), child: kopf),
+                        ),
                         if (widget.stand != null)
                           Padding(
                             padding: const EdgeInsets.only(left: MMass.s12, top: 12),
-                            child: Text(widget.stand!, style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten)),
+                            child: Text(
+                              widget.stand!,
+                              style: schrift.marke.copyWith(fontSize: 15, color: f.akzentHell, shadows: schatten),
+                            ),
                           ),
                       ],
                     ),
                   ),
                   const Spacer(),
-                  AnimatedSwitcher(
-                    duration: MBewegung.schnell(context),
-                    child: widget.meldung == null
-                        ? const SizedBox(height: 30)
-                        : Padding(
-                            key: ValueKey(widget.meldung),
-                            padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
-                              child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
+                  // Was unter der Meldung liegt, bleibt greifbar.
+                  IgnorePointer(
+                    child: AnimatedSwitcher(
+                      layoutBuilder: mBlendstapel,
+                      duration: MBewegung.schnell(context),
+                      child: widget.meldung == null
+                          ? const SizedBox(height: 30)
+                          : Padding(
+                              key: ValueKey(widget.meldung),
+                              padding: const EdgeInsets.symmetric(horizontal: MMass.s16),
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(minHeight: 30, maxWidth: 560),
+                                child: DecoratedBox(
+                                  decoration: const BoxDecoration(color: Color(0xA607060A), borderRadius: BorderRadius.all(Radius.circular(12))),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: MMass.s16, vertical: 5),
+                                    child: Semantics(
+                                      container: true,
+                                      liveRegion: true,
+                                      child: Text(widget.meldung!, textAlign: TextAlign.center, style: schrift.text.copyWith(shadows: schatten)),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
+                    ),
                   ),
                   const SizedBox(height: MMass.s8),
                   ?widget.leiste,
@@ -254,16 +282,20 @@ class _Werkzeug extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = MFarben.von(context), farbe = w.gewaehlt ? f.akzentHell : f.papier;
+    void tippe() {
+      Klang.instanz.spiele('knopf', laut: 0.5);
+      w.onTap();
+    }
+
     return Semantics(
+      container: true,
       button: true,
       selected: w.gewaehlt,
       label: w.name,
+      onTap: tippe,
       excludeSemantics: true,
       child: InkResponse(
-        onTap: () {
-          Klang.instanz.spiele('knopf', laut: 0.5);
-          w.onTap();
-        },
+        onTap: tippe,
         radius: 38,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 62, minHeight: 58),
@@ -273,7 +305,11 @@ class _Werkzeug extends StatelessWidget {
             children: [
               Icon(w.icon, size: 27, color: farbe),
               const SizedBox(height: 3),
-              Text(w.name, maxLines: 1, style: MSchrift.von(context).leise.copyWith(fontSize: 12, color: farbe, fontWeight: w.gewaehlt ? FontWeight.w600 : null)),
+              Text(
+                w.name,
+                maxLines: 1,
+                style: MSchrift.von(context).leise.copyWith(fontSize: 12, color: farbe, fontWeight: w.gewaehlt ? FontWeight.w600 : null),
+              ),
               const SizedBox(height: 3),
               AnimatedContainer(duration: MBewegung.schnell(context), height: 2.5, width: w.gewaehlt ? 26 : 0, color: f.akzent),
             ],
@@ -356,7 +392,10 @@ class _HandgriffAuflageState extends State<HandgriffAuflage> {
         curve: Curves.easeOutCubic,
         builder: (context, t, kind) => ColoredBox(
           color: Color.fromRGBO(7, 6, 10, 0.84 * t),
-          child: Opacity(opacity: t, child: Transform.translate(offset: Offset(0, 24 * (1 - t)), child: kind)),
+          child: Opacity(
+            opacity: t,
+            child: Transform.translate(offset: Offset(0, 24 * (1 - t)), child: kind),
+          ),
         ),
         child: FocusScope(
           node: _fokus,
@@ -399,7 +438,8 @@ class _FundMaler extends CustomPainter {
     canvas.drawCircle(
       m,
       r,
-      Paint()..shader = const RadialGradient(colors: [Color(0xFF8A7355), Color(0xFF4A3B2C), Color(0x00201812)], stops: [0, 0.55, 1]).createShader(Rect.fromCircle(center: m, radius: r)),
+      Paint()
+        ..shader = const RadialGradient(colors: [Color(0xFF8A7355), Color(0xFF4A3B2C), Color(0x00201812)], stops: [0, 0.55, 1]).createShader(Rect.fromCircle(center: m, radius: r)),
     );
     final s = fundstuecke[was] ?? fundstuecke['knopf']!;
     final k = math.min(size.width * 0.8 / s.breite, size.height * 0.74 / s.hoehe);

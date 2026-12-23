@@ -194,7 +194,7 @@ void main() {
   testWidgets('Scheitert der erste Tipp, steht der Fehler da, und der nächste Tipp baut neu und teilt die Datei', (t) async {
     final angefragt = mitErsatzPortraets();
     final geteilt = _zeuge();
-    _einmalOhne(t, 'assets/fonts/PlayfairDisplay-Variabel.ttf');
+    _einmalOhne(t, 'assets/fonts/Plakat-Druck.ttf');
     final s = _sitzung(rollen: 5);
     await _zeige(t, _mappe(s));
     await _tippeUndWarte(t, _knopf, () => find.text(_de.druck_datei_fehler).evaluate().isNotEmpty);
