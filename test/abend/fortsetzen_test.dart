@@ -241,7 +241,7 @@ void main() {
   testWidgets('„Später weiterspielen“ behält den Stand, die Detektei setzt ihn fort', (tester) async {
     final state = await _oeffnen(tester, Routes.abendNeu);
     await _soloAbend(tester);
-    await tester.tap(find.text('Pause'));
+    await tester.tap(find.byKey(const ValueKey('abend-pause')));
     await _warten(tester, bis: find.byType(MKarteikartenDialog));
     await tester.tap(find.text('Später weiterspielen'));
     await _warten(tester, bis: find.byType(DetekteiSeite));
@@ -257,7 +257,7 @@ void main() {
     var state = await _oeffnen(tester, Routes.abendNeu);
     await _soloAbend(tester);
     expect(await _ablage(tester), isNotNull);
-    await tester.tap(find.text('Pause'));
+    await tester.tap(find.byKey(const ValueKey('abend-pause')));
     await _warten(tester, bis: find.byType(MKarteikartenDialog));
     await tester.tap(find.text('Abend abbrechen'));
     await _warten(tester, bis: find.text('Abend abbrechen?'));
