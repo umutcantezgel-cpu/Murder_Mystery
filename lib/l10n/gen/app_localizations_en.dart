@@ -1607,49 +1607,49 @@ class LEn extends L {
   String get stat_karten => 'Cards';
 
   @override
-  String get ach_geloest3 => 'Three for Three';
+  String get ach_geloest3 => 'Three for three';
 
   @override
   String get ach_geloest3_desc => 'Accuse the right person on three evenings.';
 
   @override
-  String get ach_justizirrtum => 'Even Inspectors Make Mistakes';
+  String get ach_justizirrtum => 'Even inspectors make mistakes';
 
   @override
   String get ach_justizirrtum_desc => 'Accuse the wrong person.';
 
   @override
-  String get ach_abstecher => 'Worth the Detour';
+  String get ach_abstecher => 'Worth the detour';
 
   @override
   String get ach_abstecher_desc => 'Bring something back from a side trip.';
 
   @override
-  String get ach_solo => 'Lone Wolf';
+  String get ach_solo => 'Lone wolf';
 
   @override
   String get ach_solo_desc => 'Finish an evening all on your own.';
 
   @override
-  String get ach_lang => 'Long Night';
+  String get ach_lang => 'Long night';
 
   @override
   String get ach_lang_desc => 'Play a long evening to the very end.';
 
   @override
-  String get ach_alle_enden => 'Every Which Way';
+  String get ach_alle_enden => 'Every which way';
 
   @override
   String get ach_alle_enden_desc => 'Reach all four endings in one case.';
 
   @override
-  String get ach_karten25 => 'Bulging Album';
+  String get ach_karten25 => 'Bulging album';
 
   @override
   String get ach_karten25_desc => 'Collect 25 different cards.';
 
   @override
-  String get ach_abende10 => 'Regular Customer';
+  String get ach_abende10 => 'Regular customer';
 
   @override
   String get ach_abende10_desc => 'Finish ten evenings.';
@@ -2691,7 +2691,7 @@ class LEn extends L {
   }
 
   @override
-  String get abend_belohnung_erfolge => 'New Achievements';
+  String get abend_belohnung_erfolge => 'New achievements';
 
   @override
   String abend_belohnung_garderobe(String sachen) {
