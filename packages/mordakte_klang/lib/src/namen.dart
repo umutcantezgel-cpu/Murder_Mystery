@@ -169,10 +169,15 @@ const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor',
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
 const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'verhoer_museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'live', 'ohne_schnitt', 'schleichen', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
 
+/// Lieder mit Worten: `musik_<name>_<sprache>.ogg`. Gesungen und gemischt werden sie in
+/// der Werkstatt (`lied.py`), darum stehen sie nicht im Verzeichnis der Partituren.
+const Set<String> liederMitWorten = {'frag_mich_nicht'};
+const List<String> liedSprachen = ['de', 'en'];
+
 /// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
 /// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
 /// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon'};
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe', 'verhoer_museum', 'museum', 'verhoer_ruby', 'verhoer_greta', 'verhoer_wren', 'paris', 'bahnhof', 'verhoer_enzo', 'verhoer_zirngibl', 'verhoer_hedda', 'verhoer_voss', 'verhoer_frank', 'verhoer_viv', 'verhoer_dale', 'verhoer_karl', 'verhoer_poldi', 'verhoer_vera', 'verhoer_falk', 'schleichen_haus', 'schleichen_sand', 'schleichen_neon', for (final l in liederMitWorten) ...[for (final s in liedSprachen) '${l}_$s']};
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
 /// Atmosphären.

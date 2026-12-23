@@ -491,7 +491,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             hinweis: r == null || r.gastgeber || danach == null ? null : L.of(context).gemeinsam_naechstes(r.gastgeberName),
             onWeiter: danach == null || (r != null && !r.gastgeber) ? null : () => r == null ? context.go(Routes.ermittlungVon(danach)) : _naechstes(danach),
             onRadio: r != null || radio == null || _meta.geschichteGetan(radio.gehoert) ? null : () => context.go(Routes.geschichteRadio(radio.nr)),
-          ));
+          ), klang: Kapitelszene.abspann);
     }
 
     if (_k.abspann.isEmpty) return ende();

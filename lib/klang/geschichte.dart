@@ -51,6 +51,9 @@ enum Kapitelszene {
   /// Kontors, zum ersten Mal ohne Schnitte. `druck` wie im Verhör.
   ohneSchnitt,
 
+  /// Das Filmplakat am Ende eines Kapitels: Es ist geschafft, der Regen lässt nach.
+  abspann,
+
   /// Bei Nacht in einem fremden Haus. `druck` steht für die Wachen: 0 ahnungslos,
   /// 0,4 misstrauisch, 1 hinter einem her.
   schleichen,
@@ -340,6 +343,10 @@ const Map<String, String> schauplatz = {
   'tauwetter': 'atmo_tauwetter',
 };
 
+/// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
+/// alle das Lied zu Ende, um das es neun Kapitel lang ging.
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
+
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
 /// für den Ernst der Lage. Kapitel ohne Akte (Prolog, Archiv) nennen `null`.
@@ -375,6 +382,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
     Kapitelszene.anklage => fest('anklage', 0.9),
     Kapitelszene.tat => fest('finale', 0.8),
     Kapitelszene.gestaendnis => fest('gestaendnis', 0.75),
+    Kapitelszene.abspann => fest((_handy ? null : kapitelAbspann[kapitel]) ?? 'aufloesung', 0.8),
     Kapitelszene.live => Klangbild(musik: 'live', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),
     Kapitelszene.schleichen => Klangbild(musik: _schleichen(akte), zweispurig: true, pegel: 0.65, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.ohneSchnitt => Klangbild(musik: 'ohne_schnitt', zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: null),

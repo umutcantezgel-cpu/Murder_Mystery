@@ -45,6 +45,7 @@ void main() {
       for (final e in fernNamen.entries) ...[for (var v = 1; v <= e.value; v++) 'musik/fern_${e.key}$v.ogg'],
       for (final n in musikKatalog.keys) musikDatei('musik_$n'),
       for (final n in musikZweispurig) musikDatei('musik_${n}_spannung'),
+      for (final n in liederMitWorten) ...[for (final s in liedSprachen) musikDatei('musik_${n}_$s')],
     };
     expect(da, soll);
   });

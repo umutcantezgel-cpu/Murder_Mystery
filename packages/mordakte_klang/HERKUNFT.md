@@ -205,8 +205,10 @@ Registrierkasse, Standuhr, Pelikan, Möwe und drei Wagen, alles gerechnet, dazu 
 
 Das Lied „Frag mich nicht“ gibt es auch mit Worten, Deutsch und Englisch. Text und
 Melodie sind für das Spiel geschrieben, die Kapelle steht in `stuecke/lied.dart`.
-Gesungen wird es von denselben Stimmen wie oben: `werkstatt/lied.py` lässt sie die
-Zeilen sprechen und legt sie mit `werkstatt/singen.py` auf die Melodie. Dafür dienen
+Die fertige Aufnahme mit Kapelle und Chor liegt nur PC und Web bei
+(`musik_frag_mich_nicht_de`, `musik_frag_mich_nicht_en`). Gesungen wird es von denselben
+Stimmen wie oben: `werkstatt/lied.py` lässt sie die Zeilen sprechen und legt sie mit
+`werkstatt/singen.py` auf die Melodie. Dafür dienen
 WORLD (geänderte BSD-Lizenz) und pyworld (MIT) als Werkzeug; beide liegen dem Spiel
 nicht bei und stellen keine Ansprüche an das Ergebnis.
 

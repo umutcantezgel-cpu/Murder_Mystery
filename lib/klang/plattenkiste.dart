@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:mordakte_klang/mordakte_klang.dart' show liederMitWorten, musikNurGross;
 
 import '../detektei/schreibtisch.dart' show GanzeWorte;
 import '../l10n/lookup.dart';
@@ -11,7 +13,7 @@ import 'regie.dart';
 
 /// Eine Schallplatte: Stück, Titel und die Akte, die sie mitbringt.
 class Platte {
-  const Platte(this.musik, this.titel, this.farbe, {this.akte, this.ende, this.rueckseite, this.zugabe, this.rueck = 'ruhig'});
+  const Platte(this.musik, this.titel, this.farbe, {this.akte, this.ende, this.kapitel, this.rueckseite, this.zugabe, this.rueck = 'ruhig', this.rueckstueck, this.zugabestueck});
 
   final String musik;
   final String titel;
@@ -23,6 +25,9 @@ class Platte {
   /// Ein Ende, das in irgendeiner Akte erreicht sein muss.
   final String? ende;
 
+  /// Kapitel der langen Geschichte, das zu Ende gespielt sein muss.
+  final String? kapitel;
+
   /// Titel der B-Seite: die ruhige Fassung aus den Gesprächsrunden.
   final String? rueckseite;
 
@@ -32,9 +37,16 @@ class Platte {
   /// Welche Fassung auf der B-Seite liegt.
   final String rueck;
 
+  /// Eigene Stücke für B-Seite und Zugabe, wenn sie anders heißen als die A-Seite.
+  final String? rueckstueck, zugabestueck;
+
   /// Musik der B-Seite.
-  String get rueckmusik => '${musik}_$rueck';
-  String get zugabemusik => '${musik}_spur';
+  String get rueckmusik => rueckstueck ?? '${musik}_$rueck';
+  String get zugabemusik => zugabestueck ?? '${musik}_spur';
+
+  /// Handys haben die großen Stücke nicht dabei, dort fehlt die Platte ganz.
+  bool get dabei =>
+      kIsWeb || defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS || !musikNurGross.contains(musik) && !liederMitWorten.contains(musik);
 
   /// Titel dessen, was von dieser Platte gerade läuft; sonst der der A-Seite.
   String titelZu(String auf) => (auf == rueckmusik ? rueckseite : auf == zugabemusik ? zugabe : null) ?? titel;
@@ -50,9 +62,10 @@ class Platte {
         _ => musik == 'detektei' ? null : musik,
       };
 
-  bool frei(Map<String, AkteStand> akten) => switch ((akte, ende)) {
-        (final a?, _) => (akten[a]?.gespielt ?? 0) > 0,
-        (_, final e?) => akten.values.any((s) => s.enden.contains(e)),
+  bool frei(Map<String, AkteStand> akten, [bool Function(String kapitel)? fertig]) => switch ((akte, ende, kapitel)) {
+        (final a?, _, _) => (akten[a]?.gespielt ?? 0) > 0,
+        (_, final e?, _) => akten.values.any((s) => s.enden.contains(e)),
+        (_, _, final k?) => fertig?.call(k) ?? false,
         _ => true,
       };
 }
@@ -71,21 +84,32 @@ const platten = [
   Platte('siegel', 'Tal des Mondes', Color(0xFFD9583B), akte: 'siegel', rueckseite: 'Glut', zugabe: 'Quadrat C, Fund vier'),
   Platte('aufloesung', 'Der Regen lässt nach', Color(0xFFF6C77E), ende: 'ende_meister'),
   Platte('aufloesung_dunkel', 'Zu spät', Color(0xFF9AA0A8), ende: 'ende_justizirrtum'),
+  // Aus der langen Geschichte.
+  Platte('geschichte', 'Die andere Hälfte', Color(0xFFB7A58C), kapitel: 'geschichte_01', rueckseite: 'Fünf Dienstbücher', rueckstueck: 'archiv', zugabe: 'Kopf über Papier', zugabestueck: 'raetsel'),
+  Platte('kontor', 'Wir schneiden nur', Color(0xFF6B7F8C), kapitel: 'geschichte_03', rueckseite: 'Das ganze Blatt', rueckstueck: 'gestaendnis'),
+  Platte('museum', 'Guten Abend, Stopfpilz', Color(0xFFD8B24A), kapitel: 'geschichte_05'),
+  Platte('paris', 'Dreißig Schritte Schnee', Color(0xFF9FB6CF), kapitel: 'nachtexpress_09'),
+  Platte('frag_mich_nicht', 'Frag mich nicht', Color(0xFFE77C8E), kapitel: 'blue_palm_09'),
+  Platte('bahnhof', 'Zwanzig Uhr vier', Color(0xFF7E9B6A), kapitel: 'geschichte_06'),
 ];
 
 /// Plattenkiste im Profil: die Musik der gespielten Akten zum Auflegen. Was noch
 /// fehlt, steht als eine einzige leere Hülle da, damit niemand vorab erfährt,
 /// welche Akten und Enden es gibt.
 class Plattenkiste extends StatelessWidget {
-  const Plattenkiste({super.key, required this.akten});
+  const Plattenkiste({super.key, required this.akten, this.fertig});
 
   final Map<String, AkteStand> akten;
+
+  /// Ob ein Kapitel der langen Geschichte zu Ende gespielt ist.
+  final bool Function(String kapitel)? fertig;
 
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
     final regie = Musikregie.instanz;
-    final da = [for (final p in platten) if (p.frei(akten)) p];
+    final alle = [for (final p in platten) if (p.dabei) p];
+    final da = [for (final p in alle) if (p.frei(akten, fertig)) p];
     return ListenableBuilder(
       listenable: Listenable.merge([regie.platte, Klang.instanz.an]),
       builder: (context, _) {
@@ -116,7 +140,7 @@ class Plattenkiste extends StatelessWidget {
                       titel: p.titelZu(auf),
                       onTap: () => regie.auflegen(p.naechste(auf)),
                     ),
-                  if (da.length < platten.length) const _Huelle(key: ValueKey('platte-leer')),
+                  if (da.length < alle.length) const _Huelle(key: ValueKey('platte-leer')),
                 ],
               ),
             ],

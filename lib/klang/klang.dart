@@ -6,7 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_soloud/flutter_soloud.dart';
-import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, musikDatei, tastenMitte;
+import 'package:mordakte_klang/mordakte_klang.dart' show geraeuschDateien, geraeuschNamen, liederMitWorten, musikDatei, tastenMitte;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'aufnahmen.dart';
@@ -139,8 +139,13 @@ class Klang {
     }
   }
 
+  /// Ein Lied mit Worten singt in der Sprache des Spiels.
+  static String _gesungen(String name) => liederMitWorten.contains(name.replaceFirst('musik_', '')) ? '${name}_${Aufnahmen.instanz.sprache}' : name;
+
   /// Lädt Musik, Einsatz oder Atmosphäre [name] einmal; `null` bei Fehlern.
-  Future<AudioSource?> _hole(String name) => _laedt[name] ??= () async {
+  Future<AudioSource?> _hole(String name) => _lade(_gesungen(name));
+
+  Future<AudioSource?> _lade(String name) => _laedt[name] ??= () async {
         try {
           return await SoLoud.instance.loadAsset('assets/klang/${musikDatei(name)}', mode: LoadMode.disk);
         } catch (e) {
