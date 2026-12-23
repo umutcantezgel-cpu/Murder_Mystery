@@ -105,6 +105,7 @@ class MFilmszene extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, box) {
               final rand = breit ? (box.maxWidth * 0.035).clamp(MMass.s32, 72.0) : MMass.s20;
+              if (!breit && (box.maxHeight < 560 || MediaQuery.textScalerOf(context).scale(10) > 14)) return _eng(f, kopf, rand, box.maxHeight);
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -138,6 +139,40 @@ class MFilmszene extends StatelessWidget {
       builder: (context, box) => box.hasBoundedHeight ? flaeche : SizedBox(height: MediaQuery.sizeOf(context).height, child: flaeche),
     );
   }
+
+  /// Flache Seiten und sehr große Schrift: Kopf, Figuren und Text rollen zusammen, damit alles zu
+  /// erreichen ist. Die Knöpfe bleiben unten stehen.
+  Widget _eng(MFarben f, Widget? kopf, double rand, double hoehe) => ColoredBox(
+        color: f.grund.withValues(alpha: 0.6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: RollFlaeche(
+                padding: EdgeInsets.fromLTRB(rand, MMass.s16, rand, MMass.s16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ?kopf,
+                    const SizedBox(height: MMass.s12),
+                    if (figuren != null) SizedBox(height: (hoehe * 0.4).clamp(150.0, 260.0), child: IgnorePointer(ignoring: !figurenTippbar, child: ClipRect(child: figuren))),
+                    text,
+                  ],
+                ),
+              ),
+            ),
+            if (aktionen.isNotEmpty)
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: hoehe * 0.45),
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(rand, MMass.s4, rand, MMass.s16),
+                  child: MFussleiste(children: aktionen),
+                ),
+              ),
+          ],
+        ),
+      );
 
   Widget? _kopf(BuildContext context, bool breit) {
     final s = MSchrift.von(context);

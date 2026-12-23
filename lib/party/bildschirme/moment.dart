@@ -303,8 +303,8 @@ class _FigurenWahl extends StatelessWidget {
     abstand: MMass.s8,
     bauen: (context, i, breite) {
       final f = figuren[i];
-      final look = darstellung.look(f);
-      return look == null || f == tippKeiner
+      final look = f == tippKeiner ? null : darstellung.look(f);
+      return look == null
           ? ZeichenKachel(
               key: ValueKey('$praefix-$f'),
               name: beschriftung(f),
