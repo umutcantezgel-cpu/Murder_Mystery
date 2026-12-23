@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/karten/katalog_laden.dart';
 import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/party/daten.dart';
+import 'package:mordakte/session/scenario_repository.dart';
 import 'package:mordakte_core/sprache.dart';
 
 /// Vollständig übersetzte Akten je Sprache.
@@ -25,6 +26,27 @@ void main() {
     expect(Sprachtafel.akteVon('content/party/zusatz/ravensmoor/abstecher.json'), 'ravensmoor');
     expect(Sprachtafel.akteVon('content/party/basis-ui/texte/ui-finale.json'), Sprachtafel.gemeinsam);
     expect(Sprachtafel.akteVon('content/karten/mordakte.json'), Sprachtafel.gemeinsam);
+  });
+
+  test('klassische Fälle: jeder Text ist auf Englisch da und folgt der Sprache der App', () async {
+    final faelle = (await ScenarioRepository.load()).scenarios;
+    expect(faelle.keys, unorderedEquals(['ravensmoor', 'nachtexpress', 'blue_palm']));
+    for (final id in faelle.keys) {
+      final roh = jsonDecode(await rootBundle.loadString('content/scenarios/$id.json')) as Map<String, Object?>;
+      final ohne = <String>[];
+      void suche(Object? j) {
+        if (j case {'de': final String de} when de.isNotEmpty && j['en'] == null) ohne.add('$id: $de');
+        if (j is Map) j.values.forEach(suche);
+        if (j is List) j.forEach(suche);
+      }
+
+      suche(await mitUebersetzungen(roh, rootBundle));
+      expect(ohne, isEmpty);
+    }
+    final ort = faelle['ravensmoor']!.map.rooms.first.name;
+    expect(ort.resolve(), 'Bibliothek');
+    sprache.value = 'en';
+    expect(ort.resolve(), 'Library');
   });
 
   for (final MapEntry(key: kuerzel, value: akten) in fertig.entries) {

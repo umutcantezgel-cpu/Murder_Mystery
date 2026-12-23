@@ -4,6 +4,7 @@ import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:mordakte_core/mordakte_core.dart' show LText;
 import 'package:mordakte_core/sprache.dart';
 
 import 'gen/app_localizations.dart';
@@ -12,7 +13,15 @@ import 'gen/app_localizations.dart';
 ///
 /// Voreingestellt ist Deutsch, bis eine andere Sprache vollständig ist. Zum Ausprobieren:
 /// `flutter run --dart-define=SPRACHE=en`.
-final ValueNotifier<String> sprache = ValueNotifier(const String.fromEnvironment('SPRACHE', defaultValue: 'de'));
+final ValueNotifier<String> sprache = _sprache();
+
+/// Die klassischen Fälle tragen ihre Sprachen in [LText]; sie folgen der Sprache der App.
+ValueNotifier<String> _sprache() {
+  final s = ValueNotifier(const String.fromEnvironment('SPRACHE', defaultValue: 'de'));
+  void folge() => LText.sprache = s.value;
+  folge();
+  return s..addListener(folge);
+}
 
 /// Oberflächentexte in der Sprache der App, für Stellen ohne `BuildContext` und für Bildschirme,
 /// die auch ohne Lokalisierung im Baum laufen.
@@ -28,6 +37,20 @@ AssetBundle inhalte(AssetBundle bundle) {
 }
 
 final Expando<Map<String, SprachBuendel>> _buendel = Expando();
+
+/// Der klassische Fall [fall] (`content/scenarios/`) mit allen Sprachen, in die er übersetzt ist.
+/// Anders als die Akten wird er einmal beim Start geladen und kennt darum alle zugleich.
+Future<Map<String, Object?>> mitUebersetzungen(Map<String, Object?> fall, AssetBundle bundle) async {
+  final felder = Sprachfelder.ausJson(jsonDecode(await bundle.loadString('${SprachBuendel.ordner}/felder.json')) as Map<String, Object?>);
+  final akte = Sprachtafel.klassik(fall['id'] as String);
+  var ergebnis = fall;
+  for (final MapEntry(key: kuerzel, value: tafeln) in felder.tafeln.entries) {
+    if (!tafeln.contains(akte)) continue;
+    final tafel = await SprachBuendel(bundle, kuerzel)._tafel(akte);
+    ergebnis = tafel!.ergaenze(ergebnis, kuerzel) as Map<String, Object?>;
+  }
+  return ergebnis;
+}
 
 /// Ein Bündel, das die Texte unter `content/` beim Lesen übersetzt.
 class SprachBuendel extends AssetBundle {

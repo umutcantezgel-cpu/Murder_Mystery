@@ -9,6 +9,8 @@ import 'package:flutter/widgets.dart' show FocusNode, KeyEventResult;
 import 'package:mordakte_core/mordakte_core.dart';
 
 import '../klang/klang.dart';
+import '../l10n/lookup.dart';
+import '../l10n/sprache.dart';
 import '../session/game_session.dart';
 import 'iso_math.dart';
 import 'scene/figure_painter.dart';
@@ -1378,16 +1380,6 @@ class MordakteGame extends Game with KeyboardEvents {
     return (zoom: zoom, mitte: mitte);
   }
 
-  static const _itemNames = {
-    'coffee': 'Kaffee',
-    'battery': 'Batterie',
-    'salts': 'Riechsalz',
-    'antidote': 'Gegengift',
-    'medkit': 'Verbandskasten',
-    'flare': 'Leuchtfackel',
-    'trace': 'Spur des Schattens',
-  };
-
   void _updateTarget() {
     final prog = _me?.channel?.progress ?? 0.0;
     if ((prog - channelProgress.value).abs() > 0.005) channelProgress.value = prog;
@@ -1416,7 +1408,7 @@ class MordakteGame extends Game with KeyboardEvents {
     if (!_actionPhase) return null;
     final ch = me.channel;
     if (ch != null) {
-      return ActionTarget(id: '', label: 'Abbrechen', kind: 'cancel', x: _px, y: _py, name: '');
+      return ActionTarget(id: '', label: oberflaeche.common_cancel, kind: 'cancel', x: _px, y: _py, name: '');
     }
     if (me.life == LifeState.downed) return null;
     const range = Tuning.interactRange;
@@ -1439,12 +1431,10 @@ class MordakteGame extends Game with KeyboardEvents {
       if (e.value == HotspotState.searched && h.kind != HotspotKind.lab && h.kind != HotspotKind.hide) continue;
       if (_nebelSicht(h.x + 0.5, h.y + 0.5) < 0.5) continue;
       final label = _ext?.hotspotAktion(h.id) ?? switch (h.kind) {
-        HotspotKind.search => 'Durchsuchen',
-        HotspotKind.lab => 'Analysieren',
-        HotspotKind.hide => me.hidden ? 'Rauskommen' : 'Verstecken',
-        HotspotKind.body => 'Untersuchen',
-        HotspotKind.blood => 'Untersuchen',
-        _ => 'Untersuchen',
+        HotspotKind.search => oberflaeche.ziel_durchsuchen,
+        HotspotKind.lab => oberflaeche.ziel_analysieren,
+        HotspotKind.hide => me.hidden ? oberflaeche.ziel_rauskommen : oberflaeche.ziel_verstecken,
+        _ => oberflaeche.ziel_untersuchen,
       };
       final prop = _scene?.propAt[Pt(h.x, h.y)]?.prop;
       final z = prop != null ? PropPainter.topZ(prop) : 0.0;
@@ -1471,7 +1461,7 @@ class MordakteGame extends Game with KeyboardEvents {
           consider(
             ActionTarget(
               id: n.id,
-              label: 'Durchsuchen',
+              label: oberflaeche.ziel_durchsuchen,
               kind: 'search',
               x: nx,
               y: ny,
@@ -1483,7 +1473,7 @@ class MordakteGame extends Game with KeyboardEvents {
           continue;
         }
         final ext = _ext;
-        final aktion = ext == null ? 'Befragen' : ext.npcAktion(n.id);
+        final aktion = ext == null ? oberflaeche.dialogue_topics : ext.npcAktion(n.id);
         if (aktion == null) continue;
         final tr = _tracks['n:${n.id}'];
         final nx = tr?.x ?? n.x, ny = tr?.y ?? n.y;
@@ -1509,12 +1499,12 @@ class MordakteGame extends Game with KeyboardEvents {
         consider(
           ActionTarget(
             id: it.id,
-            label: isTrace ? 'Spur untersuchen' : 'Aufheben',
+            label: isTrace ? oberflaeche.ziel_spur : oberflaeche.ziel_aufheben,
             kind: isTrace ? 'trace' : 'item',
             x: it.x,
             y: it.y,
             z: isTrace ? 0.1 : 0.5,
-            name: _itemNames[it.type] ?? it.type,
+            name: oberflaeche.itemName(it.type),
           ),
           dist(_px, _py, it.x, it.y),
         );
@@ -1525,7 +1515,7 @@ class MordakteGame extends Game with KeyboardEvents {
           final tr = _tracks['d:${d.id}'];
           final dx = tr?.x ?? d.x, dy = tr?.y ?? d.y;
           consider(
-            ActionTarget(id: d.id, label: 'Wiederbeleben', kind: 'revive', x: dx, y: dy, z: 0.4, name: d.name),
+            ActionTarget(id: d.id, label: oberflaeche.ziel_wiederbeleben, kind: 'revive', x: dx, y: dy, z: 0.4, name: d.name),
             dist(_px, _py, dx, dy),
             -0.3,
           );

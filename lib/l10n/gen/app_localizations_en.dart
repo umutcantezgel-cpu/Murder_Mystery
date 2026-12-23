@@ -1218,6 +1218,30 @@ class LEn extends L {
   String get dialogue_topics => 'Question';
 
   @override
+  String get ziel_durchsuchen => 'Search';
+
+  @override
+  String get ziel_analysieren => 'Analyse';
+
+  @override
+  String get ziel_verstecken => 'Hide';
+
+  @override
+  String get ziel_rauskommen => 'Come out';
+
+  @override
+  String get ziel_untersuchen => 'Examine';
+
+  @override
+  String get ziel_spur => 'Examine the trace';
+
+  @override
+  String get ziel_aufheben => 'Pick up';
+
+  @override
+  String get ziel_wiederbeleben => 'Revive';
+
+  @override
   String get topic_alibi => 'Where were you at the time of the crime?';
 
   @override

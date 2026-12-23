@@ -10,6 +10,7 @@ passt die Zeile nicht mehr, und das Spiel zeigt dort wieder Deutsch, bis die Taf
   python3 tool/sprache.py pruefen                  alle Tafeln prüfen (Lücken, veraltete Zeilen, Platzhalter)
 
 Der Name „gemeinsam“ steht für die Texte aller Akten: Oberfläche, Verzeichnis der Akten, Klassenkarten.
+„klassik_ravensmoor“ und so weiter sind die klassischen Fälle aus content/scenarios.
 """
 import json
 import re
@@ -29,6 +30,8 @@ def dateien(akte):
     if akte == 'gemeinsam':
         return [WURZEL / 'content/party/akten.json', WURZEL / 'content/karten/mordakte.json',
                 *sorted((WURZEL / 'content/party/basis-ui').rglob('*.json'))]
+    if akte.startswith('klassik_'):
+        return [WURZEL / f'content/scenarios/{akte.removeprefix("klassik_")}.json']
     ordner = [f'content/party/{akte}', f'content/party/zusatz/{akte}', f'content/welt/{akte}', f'content/erzaehlung/{akte}']
     liste = [d for o in ordner for d in sorted((WURZEL / o).rglob('*.json')) if '_autor' not in d.parts and d.name not in OHNE_TEXT]
     return liste + [WURZEL / f'content/karten/{akte}.json']

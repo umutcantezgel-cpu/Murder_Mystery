@@ -73,6 +73,18 @@ class Sprachtafel {
         _ => wert,
       };
 
+  /// Kopie eines klassischen Falls (`content/scenarios/`), in der neben jedem `de` die Übersetzung
+  /// unter [kuerzel] steht. Diese Fälle tragen ihre Sprachen in jedem Text selbst.
+  Object? ergaenze(Object? json, String kuerzel) => switch (json) {
+        {'de': final String de} => <String, Object?>{for (final e in json.entries) e.key as String: e.value, kuerzel: ?texte[de]},
+        final Map<Object?, Object?> m => <String, Object?>{for (final e in m.entries) e.key as String: ergaenze(e.value, kuerzel)},
+        final List<Object?> l => <Object?>[for (final w in l) ergaenze(w, kuerzel)],
+        _ => json,
+      };
+
+  /// Die Tafel des klassischen Falls [id].
+  static String klassik(String id) => 'klassik_$id';
+
   static final RegExp _akte = RegExp(r'^content/(?:party/zusatz|party|welt|erzaehlung)/([a-z0-9_]+)/|^content/karten/([a-z0-9_]+)\.json$');
 
   /// Die Akte, zu der die Inhaltsdatei [pfad] gehört; [gemeinsam] für Texte aller Akten,
