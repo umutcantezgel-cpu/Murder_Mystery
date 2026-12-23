@@ -8,12 +8,14 @@ Tafel content/sprachen/en/geschichte.json.
     python3 tool/geschichte/bauen.py
 
 nachtradio.txt:  @folge <nr> nach=<teil>, `# ` Titel, `* ` Untertitel, Zeilen der Sendung,
+                 `$ zeiten: [0, 6.2, …]` und `$ zeiten_en: […]` (Sekunde, in der jede Zeile beginnt),
                  +frage loesung=<nr> mit `# ` Frage, `- ` Antworten, `? ` Tipp, `! ` Auflösung.
 post/*.txt:      @post <id> nach=<teil>, `# ` Titel, `* ` Fundort, Einleitung, `- ` Zeilen des halben Blatts,
                  +spur (`# ` Titel, `* ` was es ist, Text, `- ` Zeilen), +schritt loesung=<nr> (wie +frage),
                  +ganz (`- ` Zeilen des ganzen Blatts), +antwort (`# ` Absender, Text).
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -92,9 +94,15 @@ def main():
     if (p := QUELLEN / 'nachtradio.txt').exists():
         d = lies(p)
         for b in d.alle('folge'):
-            f = {'id': f'folge_{b.id}', 'nr': int(b.id), 'nach': b.werte['nach'], 'titel': titel(b), 'untertitel': eins(b, '*'), 'zeilen': b.worte_text('')}
+            # Die Folge läuft nach dem ganzen Teil, auch wenn dort das letzte Kapitel der Akte steht.
+            f = {'id': f'folge_{b.id}', 'nr': int(b.id), 'nach': re.sub(r'_\d+$', '', b.werte['nach']), 'titel': titel(b), 'untertitel': eins(b, '*'), 'zeilen': b.worte_text('')}
             if b.kinder:
                 f |= frage(b.kinder[0])
+            for zeichen, name, z in b.texte:
+                if zeichen == '$':
+                    f[name] = json.loads(z)
+                    if len(f[name]) != len(f['zeilen']):
+                        raise Fehler(f'Folge {b.id}: „{name}“ hat {len(f[name])} Zeiten für {len(f["zeilen"])} Zeilen')
             folgen.append(f)
         merke(d)
     schreibe('nachtradio.json', {'format': 'nachtradio/1', 'folgen': folgen})

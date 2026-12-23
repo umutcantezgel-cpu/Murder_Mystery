@@ -207,7 +207,9 @@ def main():
         f = next(x for x in alle(j) if x['id'] == id_)
         figuren.append({k: f[k] for k in ('id', 'name', 'vollerName', 'age', 'geschlecht', 'colorCode', 'farbname', 'look') if k in f}
                        | {'roleTitle': rolle, 'isPotentialKiller': False, 'ermittlungsOrt': ort})
-    detektiv = json.loads((WURZEL / 'content/party/abendfrieden/figuren.json').read_text(encoding='utf-8'))['detektiv']
+    # November: Mantel und Detektivhut wie auf der Burg, nicht der Strohhut aus dem Sommer.
+    detektiv = json.loads((WURZEL / 'content/party/gewoelbe/figuren.json').read_text(encoding='utf-8'))['detektiv']
+    detektiv |= {'title': 'Der Detektiv / Die Detektivin', 'tatnacht': '', 'auftrag': ''}
     schreibe('figuren.json', {'settingId': 'detektei', 'detektiv': detektiv | {'startRoom': 'buero', 'ermittlungsOrt': 'vor_deinem_tisch', 'coordinates': {'x': 5.5, 'y': 5.5}}, 'figuren': figuren})
     schreibe('welt.json', {'format': 'welt/1', 'akte': 'detektei', 'hinweis': 'Altes Stadthaus mit Hinterhof.', 'aussen': ['hinterhof'], 'kulisse': 'garten'})
     schreibe('setting.json', {'settingId': 'detektei', 'schauplatz': 'Die Detektei', 'datum': 'heute', 'darstellung': {

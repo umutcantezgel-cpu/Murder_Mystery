@@ -145,7 +145,7 @@ class _Wand extends StatelessWidget {
           final teile = geschichte.teile;
           final zeilen = (teile.length / spalten).ceil();
           final breite = ((b.maxWidth - 16) / spalten - 14).clamp(72.0, 128.0);
-          final feld = breite * 1.32 + 46;
+          final feld = breite * 1.32 + 64;
           final hoehe = zeilen * feld + 24;
           Offset lage(int i) {
             final zeile = i ~/ spalten, s = i % spalten;
