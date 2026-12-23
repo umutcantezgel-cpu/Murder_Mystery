@@ -177,7 +177,7 @@ void main() {
     final karte = TileGrid((await v.lade('sendeschluss_09', mitgenommen: const {}, bundle: b)).daten.szenario.map);
     Set<String> laeuft(Set<String> weiss) => {for (final (name, _, _) in Klangquellen.orte(karte, geraeteStand('sendeschluss_09', weiss.contains))) name};
     expect(laeuft({}), containsAll(['quelle_neon', 'quelle_kamin', 'quelle_regentonne']));
-    expect(laeuft({'griff:lampe9.aus'}), isNot(contains('quelle_neon')));
+    expect(laeuft({'m_lampe9'}), isNot(contains('quelle_neon')));
   });
 
   test('Über dem Motel kommt der Sturm, hält um vier den Atem an und geht um sieben', () async {
