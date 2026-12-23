@@ -711,8 +711,14 @@ def aufnahme(arbeit, fertig, folge, ziel, knapp=False, stellen=None):
     beste = [fertig.get(kennzahl(s, stimme), {}) if stimme else None for s, stimme, _ in folge]
     if any(e is not None and (e.get('bester') is None or e['wert'] < 0.85) for e in beste):
         return None
-    ton, zuvor, effekte = [np.zeros(int(0.12 * RATE))], None, []
+    ton, zuvor, effekte, gesungen = [np.zeros(int(0.12 * RATE))], None, [], False
     for (s, stimme, halbtoene), e in zip(folge, beste):
+        if isinstance(s, dict) and s['klang'].startswith('lied:'):
+            # Ein Stück Lied, in dieser Sprache gesungen (`lied.py szenen`): Es gehört in die Aufnahme, nicht zu den Geräuschen.
+            x, _ = sf.read(arbeit / 'roh' / f"{s['klang'].replace(':', '_')}.wav")
+            ton += [np.zeros(int(0.35 * RATE)), x * s['laut'], np.zeros(int(0.45 * RATE))]
+            zuvor, gesungen = None, True
+            continue
         if isinstance(s, dict):
             stellen.append([round(1000 * (sum(map(len, ton)) / RATE + 0.12)), s['klang'], s['laut'], s['halt'], s.get('mal', 1)])
             ton.append(np.zeros(int(0.3 * RATE)))
@@ -726,15 +732,17 @@ def aufnahme(arbeit, fertig, folge, ziel, knapp=False, stellen=None):
         if zuvor:
             geklebt = isinstance(halbtoene, tuple) and 'geklebt' in halbtoene
             ton.append(np.zeros(int((0.02 if 'teppich' in halbtoene else 0.13) * RATE)) if geklebt else np.zeros(int((0.42 if zuvor == stimme else 0.24) * RATE)))
-        ton.append(klangbild(x, None if stimme == STIMME else halbtoene))
+        gesungen |= e.get('gesungen', False)
+        ton.append(x if e.get('gesungen') else klangbild(x, None if stimme == STIMME else halbtoene))
         zuvor = stimme
     ton = np.concatenate([*ton, np.zeros(int((0.12 if knapp else 0.42) * RATE))])
     if effekte:
         return hoerspiel(ton, effekte, ziel)
     # Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik. 16 kbit/s haben
-    # dieselbe Bandbreite wie die 20 der ersten Aufnahmen und halten die App unter 180 MB.
+    # dieselbe Bandbreite wie die 20 der ersten Aufnahmen und halten die App unter 180 MB. Ein Lied braucht mehr.
+    guete = ['-b:a', '44k', '-application', 'audio'] if gesungen else ['-b:a', '16k', '-application', 'voip']
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', FEIN_ZEILE if knapp else FEIN,
-                    '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '16k', '-application', 'voip', ziel], input=ton.astype('f4').tobytes(), check=True)
+                    '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1', '-c:a', 'libopus', *guete, ziel], input=ton.astype('f4').tobytes(), check=True)
     return len(ton) / RATE
 
 
