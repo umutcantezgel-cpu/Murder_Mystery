@@ -11,7 +11,8 @@ Diese Seite behält nur das **Druckspiel**: den Schlosskeller-Abend mit Papier. 
 ## Das Kammerspiel
 
 Das Kammerspiel ist ein Krimi zum Ausdrucken für **6 bis 20 Personen**. Am Tisch läuft es ganz ohne Bildschirm:
-Die App erstellt nur die PDFs und begleitet den Abend nicht.
+Die App erstellt die PDFs. Wer mag, legt sie danach als **Klangpult** auf den Tisch, für Musik, Geräusche und zum
+Vorlesen ([Abschnitt 11 der Anleitung](../ANLEITUNG.md#11-musik-klang-und-stimmen)). Nötig ist sie nicht.
 
 - **Wer mitspielt:** Personen = Rollen + Detektiv + Erzähler. Bei 6 Personen gibt es 4 Rollen, bei 20 Personen 18.
   Erzähler und Detektiv sind immer zwei verschiedene Personen.

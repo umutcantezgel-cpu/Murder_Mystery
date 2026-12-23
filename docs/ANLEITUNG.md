@@ -17,6 +17,7 @@ Gewölbe und die klassischen Fälle. Die Druckfassung des Schlosskellers, das Ka
 8. [Karten, Deck und Erkunden](#8-karten-deck-und-erkunden)
 9. [Die acht Akten](#9-die-acht-akten)
 10. [Wenn etwas hakt](#10-wenn-etwas-hakt)
+11. [Musik, Klang und Stimmen](#11-musik-klang-und-stimmen)
 
 ---
 
@@ -756,3 +757,34 @@ Signiere die IPA mit AltStore oder Sideloadly neu.
 **Keine Stimme.** Ist im Profil unter „Ton“ der Regler **Erzähler** auf null, bleibt es still. Der Text steht
 immer auch auf dem Bildschirm.
 Mit **Noch einmal vorlesen** liest der Erzähler erneut.
+
+---
+
+## 11. Musik, Klang und Stimmen
+
+Jede Akte hat eigene Musik, dazu Regen, Kaminfeuer oder Zuggeräusche. Alles liegt in der App, du brauchst dafür kein
+Netz.
+
+- **Am Tisch:** Es klingt nur das Gerät, das den Abend führt. Dreh es laut oder verbinde es mit einem Lautsprecher.
+  Die Musik wird von Runde zu Runde gespannter und verrät nie, wer es war.
+- **Aus der Ferne:** Trefft ihr euch per Telefon oder Video, tippst du als Gast unten auf **Musik hier abspielen**.
+  Dann begleitet die Musik den Abend auch auf deinem Gerät.
+- **Vorlesen:** Eine Erzählerstimme liest alle Erzähltexte. Allein gespielt antworten die Verdächtigen mit eigener
+  Stimme, wenn du bei einer Aussage auf **Aussage anhören** tippst. Auf dem iPhone ist das Vorlesen am Tisch auch bei
+  stumm geschaltetem Telefon zu hören.
+- **Kostprobe:** Auf dem Deckblatt jeder Akte spielt **Kostprobe anhören** ein kurzes Hörspiel. Es verrät keine Spur.
+- **Auf der Karte:** Kamin, Standuhr, Fernseher und andere Dinge klingen umso lauter, je näher du ihnen kommst.
+- **Plattenkiste:** Jede gespielte Akte legt ihre Musik ins Profil. Tippe eine Platte an, dann läuft sie in der
+  Detektei.
+- **Lautstärke:** Im Profil unter **Ton** stellst du Musik, Erzähler, Geräusche und Atmosphäre einzeln ein. Der
+  Schalter daneben macht alles still. Dann läuft auch deine eigene Musik aus einer anderen App weiter.
+
+### Klangpult für den Abend auf Papier
+
+Das Kammerspiel läuft auf Papier, die App kann aber den Ton dazu liefern. Öffne die **Druckmappe** und tippe auf
+**Klangpult öffnen**. Leg das Gerät laut gedreht auf den Tisch.
+
+- Tippe den Schritt an, bei dem ihr gerade seid. Die Musik passt sich an.
+- Mit **Vorlesen** übernimmt die App den Text aus dem Erzählerheft. Den Tat-Moment spielt sie als kleines Hörspiel.
+- Zwölf **Geräusche** liegen als Knöpfe bereit, zum Beispiel Donner, Klopfen und Schritte im Stock darüber.
+- Die Auflösung liest die App nicht vor. Sie bleibt beim Erzähler.

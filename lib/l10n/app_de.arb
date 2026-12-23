@@ -1995,6 +1995,18 @@
   "online_aufloesung_punkte": "Richtige Entscheidungen",
   "online_aufloesung_ende": "Ende",
   "online_aufloesung_code": "Fall-Code",
+  "online_musik_an": "Musik hier abspielen",
+  "@online_musik_an": {
+    "description": "Gast im Online-Abend: Knopf, der die Musik des Abends auch auf dem eigenen Gerät spielt"
+  },
+  "online_musik_aus": "Musik hier ausschalten",
+  "@online_musik_aus": {
+    "description": "Gast im Online-Abend: Knopf, der die Musik auf dem eigenen Gerät wieder ausschaltet"
+  },
+  "online_musik_hinweis": "Die Musik läuft jetzt auch hier. Sitzt ihr am selben Tisch, schaltet sie besser wieder aus.",
+  "@online_musik_hinweis": {
+    "description": "Gast im Online-Abend: Meldung nach dem Einschalten der Musik auf dem eigenen Gerät"
+  },
   "online_verlassen": "Abend verlassen",
   "online_verlassen_titel": "Abend verlassen?",
   "online_verlassen_text": "Du verlierst deinen Platz und deine Rolle in diesem Abend.",

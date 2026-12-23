@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Enden;
+import 'package:mordakte_core/mordakte_core.dart' show Abendfassung, Enden, PartyPhase, RundgangTeil;
 import 'package:mordakte_core/runden.dart' show AbendErgebnis, EinflussErfahrung, Sitz;
 import 'package:mordakte_netz/mordakte_netz.dart' show VerbindungsStatus;
 import 'package:provider/provider.dart';
@@ -64,9 +64,29 @@ class _GastSeiteState extends State<GastSeite> {
     } else {
       d.addListener(_sitzPruefen);
       _sitzPruefen();
-      // Die Musik des Abends spielt das Gerät des Gastgebers.
-      Musikregie.instanz.gast(this);
+      d.addListener(_musik);
+      Musikregie.instanz.gastHoert.addListener(_musik);
+      _musik();
     }
+  }
+
+  Augenblick? _vorher;
+
+  /// Die Musik des Abends spielt das Gerät des Gastgebers. Wer nicht mit am
+  /// Tisch sitzt, lässt sie hier laufen, nach dem, was der Raum allen zeigt.
+  void _musik() {
+    final d = _dienst;
+    if (d == null || !mounted) return;
+    final v = d.ansicht;
+    final phase = PartyPhase.values.asNameMap()[jText(v['phase'])] ?? PartyPhase.einrichtung;
+    final runde = jZahl(v['runde']);
+    final teil = RundgangTeil.lesen(jMap(v['rundgang'])['teil']);
+    final ende = phase.index >= PartyPhase.aufloesung.index ? jText(jMap(v['aufloesung'])['ende']) : '';
+    final r = Musikregie.instanz;
+    r.gast(this, AbendLage(akte: jText(v['akte']), phase: phase, runde: runde, teil: teil, ende: ende.isEmpty ? null : ende));
+    final jetzt = Augenblick(phase: phase, runde: runde, teil: teil);
+    if (r.gastHoert.value && _vorher != null) r.augenblick(_vorher, jetzt);
+    _vorher = jetzt;
   }
 
   /// Vergibt der Gastgeber den Detektiv-Sitz neu (Nachschliff M3), wechselt
@@ -101,10 +121,12 @@ class _GastSeiteState extends State<GastSeite> {
 
   @override
   void dispose() {
+    Musikregie.instanz.gastHoert.removeListener(_musik);
     Musikregie.instanz.verlassen(this);
     final d = _dienst;
     if (d != null) {
       d.removeListener(_sitzPruefen);
+      d.removeListener(_musik);
       _halter.vergissGast(d);
       // Wer die Seite nur verlässt, behält seinen Platz und kann zurückkehren.
       unawaited(_aufgeben || d.geschlossen ? d.verlassen() : d.trennen());
@@ -261,8 +283,33 @@ class GastFuss extends StatelessWidget {
             onPressed: () => zeigeDetektivKarte(context, karte),
           ),
         RollenUebersichtKnopf(hervorheben: c.ich?.sitz, mitErzaehler: c.mitErzaehlerSitz, detektivWort: c.detektivWort, einfluss: c.v['einfluss'] is Map),
+        const _MusikKnopf(),
         MKnopf(text: l.online_verlassen, art: MKnopfArt.leise, icon: Icons.logout_rounded, onPressed: onVerlassen),
       ],
+    );
+  }
+}
+
+/// Musik auf diesem Gerät, für Gäste, die nicht mit am Tisch sitzen.
+class _MusikKnopf extends StatelessWidget {
+  const _MusikKnopf();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final hoert = Musikregie.instanz.gastHoert;
+    return ValueListenableBuilder(
+      valueListenable: hoert,
+      builder: (context, an, _) => MKnopf(
+        key: const ValueKey('gast-musik'),
+        text: an ? l.online_musik_aus : l.online_musik_an,
+        art: MKnopfArt.leise,
+        icon: an ? Icons.music_off_rounded : Icons.music_note_rounded,
+        onPressed: () {
+          hoert.value = !an;
+          if (!an) ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(l.online_musik_hinweis)));
+        },
+      ),
     );
   }
 }

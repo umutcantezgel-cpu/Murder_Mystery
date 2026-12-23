@@ -6,6 +6,7 @@ import 'package:mordakte_core/party_druck.dart' show KammerErzaehlerheft;
 
 import '../l10n/lookup.dart';
 import '../party/stimme.dart';
+import '../stil/mappe/assistent_formular.dart';
 import '../stil/stil.dart';
 import 'aufnahmen.dart';
 import 'klang.dart';
@@ -176,7 +177,9 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
                   Semantics(header: true, child: Text(l.pult_titel, style: MPapierSchrift.titel)),
                   const SizedBox(height: MMass.s8),
                   Text(l.pult_hinweis, style: MPapierSchrift.text),
-                  const SizedBox(height: MMass.s12),
+                  const SizedBox(height: MMass.s8),
+                  const _Musikregler(),
+                  const SizedBox(height: MMass.s8),
                   for (final (i, s) in schritte.indexed)
                     _Zeile(
                       key: ValueKey('pult-schritt-$i'),
@@ -199,6 +202,49 @@ class _KlangpultSeiteState extends State<KlangpultSeite> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Ton an und aus und die Musik lauter oder leiser, ohne den Weg über das Profil.
+class _Musikregler extends StatelessWidget {
+  const _Musikregler();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final k = Klang.instanz;
+    return ListenableBuilder(
+      listenable: Listenable.merge([k.an, k.musikLautstaerke]),
+      builder: (context, _) {
+        final an = k.an.value;
+        return Row(
+          children: [
+            MSchalter(
+              wert: an,
+              onChanged: (w) => unawaited(k.schalten(w)),
+              semantik: an ? l.ton_an : l.ton_aus,
+              symbolAn: Icons.volume_up_rounded,
+              symbolAus: Icons.volume_off_rounded,
+            ),
+            const SizedBox(width: MMass.s12),
+            Text(l.ton_musik, style: MPapierSchrift.text.copyWith(color: an ? MRoh.tinte : MRoh.tinteLeise)),
+            Expanded(
+              child: Semantics(
+                label: l.ton_musik,
+                child: MPapierRegler(
+                  child: Slider(
+                    value: k.musikLautstaerke.value,
+                    onChanged: an ? (v) => k.setzeLautstaerke(musik: v) : null,
+                    onChangeEnd: an ? (_) => k.setzeLautstaerke(speichern: true) : null,
+                    semanticFormatterCallback: (v) => '${(v * 100).round()} %',
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

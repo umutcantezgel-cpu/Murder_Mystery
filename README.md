@@ -100,7 +100,14 @@ Mehr dazu in [docs/ANLEITUNG.md](docs/ANLEITUNG.md), Abschnitte 4 bis 7.
 **Alle Geräte aktualisieren.** Mit „Dein Moment“ gilt das Online-Protokoll 5. Geräte mit älterer App kommen nicht
 mehr in einen Raum. Abende, die ein Gerät von vorher abgelegt hat, setzt es ohne „Dein Moment“ fort.
 
-### 4. Karten
+### 4. Musik und Stimmen
+
+Jede Akte hat eigene Musik und Atmosphäre, ein Erzähler liest vor, und allein gespielt antworten die Verdächtigen mit
+eigener Stimme. Für das Druckspiel gibt es das **Klangpult** in der Druckmappe: Musik zum Schritt, Geräusche auf
+Knopfdruck, der Tat-Moment als Hörspiel. Alles ist für das Spiel erzeugt, der Nachweis steht in
+[packages/mordakte_klang/HERKUNFT.md](packages/mordakte_klang/HERKUNFT.md).
+
+### 5. Karten
 
 Jede Figur jeder Akte und fünf Detektivklassen haben **Sammelkarten**. Sie bleiben dauerhaft auf dem Gerät.
 Dein **Deck** hat bis zu 3 Karten. Auf dem Tisch liegen höchstens 3 Karten, je Art eine, mit zusammen höchstens
