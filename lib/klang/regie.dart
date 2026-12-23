@@ -163,7 +163,8 @@ class Musikregie {
   /// Beginnt ein Abend, übernimmt seine Musik; danach läuft sie weiter.
   void auflegen(String? name) {
     platte.value = name;
-    Klang.instanz.spiele('karte', laut: 0.6);
+    // Die Nadel setzt auf; ohne Platte kommt nur die Hülle zurück in die Kiste.
+    Klang.instanz.spiele(name == null ? 'karte' : 'nadel', laut: name == null ? 0.6 : 0.8, streuung: 0.02);
     if (_besitzer == null) _stelle(_zuhause);
   }
 
