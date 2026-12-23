@@ -883,3 +883,158 @@ Tarek Haddad
 = Tarek Haddad
 Der Imker
 = The beekeeper
+
+// Das Gefängnis heute (content/ermittlung/orte/gefaengnis_heute)
+@ort gefaengnis_heute
+Zimmer elf
+= Room eleven
+Zwölf Ordner
+= Twelve files
+ein Tisch
+= a table
+Zwölf Ordner mit gleichen Etiketten. Vor dem Tisch stehen zwei Stühle, und einer davon ist frei.
+= Twelve files with identical labels. There are two chairs at the table, and one of them is free.
+Bücherstube
+= Book room
+Regal mit Krimis
+= Shelf of crime novels
+Ein Regal voller Krimis. Auf jedem klebte ein Zettel, wer es war. Jemand hat sie alle wieder abgemacht.
+= A shelf full of crime novels. Every one had a note on it saying who did it. Somebody has taken them all off again.
+Werkstatt
+= Workshop
+Werkbank
+= Workbench
+Farbeimer
+= Paint buckets
+Hier werden Vogelhäuser gebaut. Sie haben alle eine Tür, die sich von innen öffnen lässt.
+= They build birdhouses in here. All of them have a door that opens from the inside.
+Küche
+= Kitchen
+ein großer Suppenkessel
+= a large soup kettle
+Ausgabe
+= Serving counter
+Kühlschrank
+= Fridge
+Ein Kessel, so groß wie eine Badewanne. Darüber hängt ein Plan, in dem jede Kartoffel eine Zeile hat.
+= A kettle the size of a bathtub. Above it hangs a chart in which every potato has its own line.
+Flur
+= Corridor
+Türen mit Namensschildern
+= Doors with name plates
+Lampen
+= Lamps
+Aushang
+= Notice
+Ein langer Flur. An jeder Tür steht ein Name statt einer Nummer.
+= A long corridor. Every door has a name on it instead of a number.
+Dienstzimmer
+= Staff room
+Ordner
+= Files
+Heizofen
+= Heater
+Ein Schreibtisch, eine Kanne Tee und ein Stapel Post. Kein Brief hat ein Loch.
+= A desk, a pot of tea and a pile of post. None of the letters has a hole in it.
+Schließfächer
+= Lockers
+Ein Pult, eine Bank und sehr viele kleine Schließfächer. Es riecht nach Bohnerwachs und Suppe.
+= A desk, a bench and a great many small lockers. It smells of floor polish and soup.
+Topfpflanze
+= Potted plant
+Ein langer Tisch ohne Leiste. Man darf sich die Hand geben. Es steht sogar auf einem Schild.
+= A long table with no bar across it. You are allowed to shake hands. There is even a sign that says so.
+Regale mit Kartons
+= Shelves of boxes
+Regale voller Kartons. In einem liegt ein roter Fingerhut. Er ist nur ausgeliehen.
+= Shelves full of boxes. In one of them there is a red thimble. It is only on loan.
+Ein eisernes Tor, eine Laterne und eine Bank. Jemand hat den Schnee davon gewischt.
+= An iron gate, a lantern and a bench. Somebody has wiped the snow off it.
+Hof
+= Yard
+Rundweg im Schnee
+= Circular path in the snow
+Ein Rundweg, in den Schnee getreten. In der Mitte steht ein Busch, und er trägt einen rosa Wollmantel.
+= A circular path trodden into the snow. In the middle stands a bush, and it is wearing a pink woollen coat.
+Bett mit glatter Decke
+= Bed with a smooth blanket
+Tisch mit zwölf Ordnern
+= Table with twelve files
+Papierkorb
+= Waste-paper basket
+Werkbank mit Vogelhäusern
+= Workbench with birdhouses
+Eimer mit Farbe
+= Bucket of paint
+Kochplatte mit Suppenkessel
+= Hotplate with soup kettle
+Arbeitsplatte mit Teig
+= Worktop with dough
+Ausgabe mit Tabletts
+= Counter with trays
+Kiste mit Kartoffeln
+= Crate of potatoes
+Kiste mit Zwiebeln
+= Crate of onions
+Lampe
+= Lamp
+Kiste mit Spielen
+= Box of games
+Regal mit Ordnern
+= Shelf of files
+Buchsbaum im Schnee
+= Box tree in the snow
+Busch im Wollmantel
+= Bush in a woollen coat
+Pult mit dem Küchenbuch
+= Desk with the kitchen ledger
+Zweiter Stuhl
+= Second chair
+an den Schließfächern
+= by the lockers
+am Regal mit den Ordnern
+= by the shelf of files
+im Flur
+= in the corridor
+vor der Bücherstube
+= outside the book room
+vor dem Aushang
+= in front of the notice
+hinten im Flur
+= at the far end of the corridor
+an der Bank im Flur
+= by the bench in the corridor
+in Zimmer elf
+= in room eleven
+am Tisch in Zimmer elf
+= at the table in room eleven
+in der Bücherstube
+= in the book room
+in der Werkstatt
+= in the workshop
+am Suppenkessel
+= by the soup kettle
+an der Ausgabe
+= at the serving counter
+auf dem Hocker am Fenster
+= on the stool by the window
+Frau Adeyemi
+= Ms. Adeyemi
+Grace Adeyemi
+= Grace Adeyemi
+Hat heute Dienst
+= On duty today
+Bruno
+= Bruno
+Bruno Zuckmantel
+= Bruno Zuckmantel
+Der Koch, noch elf Monate
+= The cook, eleven months to go
+Jutta
+= Jutta
+Jutta Pfennig
+= Jutta Pfennig
+Führt das Küchenbuch
+= Keeps the kitchen ledger
+Die Haftanstalt am Stadtrand
+= The prison on the edge of town

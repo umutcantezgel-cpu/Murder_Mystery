@@ -84,7 +84,8 @@ def main():
     behalten = ('id', 'name', 'vollerName', 'aussprache', 'age', 'geschlecht', 'colorCode', 'farbname', 'look')
     leute = {x['id']: {k: x[k] for k in behalten if k in x} for x in f['figuren']}
     figuren = [{**leute[i], 'roleTitle': rolle, 'ermittlungsOrt': platz, 'isPotentialKiller': False} for i, (rolle, platz) in LEUTE.items()]
-    detektiv = {k: v for k, v in f['detektiv'].items() if k not in ('tatnacht', 'auftrag')} | {'startRoom': 'torplatz', 'ermittlungsOrt': 'am_vereinstor', 'coordinates': {'x': 26.5, 'y': 3.5}}
+    # Im Winter der Mantel aus der Detektei statt des Sommerhemds.
+    detektiv = json.loads((ZIEL.parent / 'detektei/figuren.json').read_text(encoding='utf-8'))['detektiv'] | {'startRoom': 'torplatz', 'ermittlungsOrt': 'am_vereinstor', 'coordinates': {'x': 26.5, 'y': 3.5}}
     s = json.loads((SOMMER / 'setting.json').read_text(encoding='utf-8'))['darstellung']
     s['palette'] |= {'background': '#0a0f16', 'floor': '#8f9aa6', 'floorAlt': '#7f8a97', 'accent': '#e0a04a', 'light': '#ffdca0', 'fog': '#1a222c'}
     ZIEL.mkdir(parents=True, exist_ok=True)

@@ -419,7 +419,7 @@
    "ort": "pokalschrank",
    "titel": "Der Pokalschrank",
    "text": [
-    "Der Goldene Spaten ist nicht mehr darin. Sie haben ihn einschmelzen lassen, es war nur Farbe. An seinem Platz liegt ein brauner Umschlag."
+    "Der Goldene Spaten ist nicht mehr darin. Den hat die Polizei, und niemand hat ihn zurückverlangt. An seinem Platz liegt ein brauner Umschlag."
    ],
    "wenn": [
     "ereignis:e_alle"

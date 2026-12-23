@@ -41,7 +41,8 @@
   "abendfrieden_05",
   "abendfrieden_06",
   "abendfrieden_07",
-  "abendfrieden_08"
+  "abendfrieden_08",
+  "abendfrieden_09"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -607,11 +608,22 @@
   "af_weg_blatt": "abendfrieden_08",
   "af_alle_geschwiegen": "abendfrieden_08",
   "af_kopie": "abendfrieden_08",
-  "af_auf_nachfrage": "abendfrieden_08"
+  "af_auf_nachfrage": "abendfrieden_08",
+  "af_paket": "abendfrieden_09",
+  "af_haus_am_hang": "abendfrieden_09",
+  "af_neunter_stuhl": "abendfrieden_09",
+  "riss_abendfrieden": "abendfrieden_09",
+  "af_unterschriften": "abendfrieden_09",
+  "af_zeile_frei": "abendfrieden_09",
+  "af_urkunde": "abendfrieden_09",
+  "af_gemeint": "abendfrieden_09",
+  "blatt_abendfrieden_ganz": "abendfrieden_09",
+  "af_frage_plan": "abendfrieden_09"
  },
  "orte": [
   "detektei",
   "garten_winter",
-  "gefaengnis"
+  "gefaengnis",
+  "gefaengnis_heute"
  ]
 }

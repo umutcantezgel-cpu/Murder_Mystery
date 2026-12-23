@@ -2,13 +2,13 @@
  "settingId": "garten_winter",
  "detektiv": {
   "id": "detective",
-  "title": "Der Kommissar / Die Kommissarin",
+  "title": "Der Detektiv / Die Detektivin",
   "selectableGenders": [
    "m",
    "w"
   ],
-  "colorCode": "#D8C27A",
-  "farbname": "Strohgelb",
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
   "startRoom": "torplatz",
   "ermittlungsOrt": "am_vereinstor",
   "coordinates": {
@@ -16,21 +16,23 @@
    "y": 3.5
   },
   "visualSpecs": {
-   "silhouette": "Mittelgroß, müde Schultern, Hände voller Erde",
-   "baseOutfit": "Kurzärmeliges Hemd, helle Leinenhose, nagelneue Gummistiefel",
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Heller sandbeiger Trenchcoat über Alltagskleidung, schwarze Jeans, dunkle Turnschuhe",
    "accessories": [
-    "Strohhut mit breiter Krempe",
-    "Notizblock mit Blumensamen-Werbung",
-    "Preisschild am linken Stiefel"
+    "Markante Brille",
+    "Braun karierter Detektivhut",
+    "Unangezündete Pfeife, aus der Seifenblasen steigen"
    ],
-   "interactiveTool": "Taschenlampe",
-   "idleAnimation": "Nimmt den Strohhut ab, wischt sich die Stirn und schreibt eine Zeile auf"
+   "interactiveTool": "Handy in der Hand mit Taschenlampen-Lichtkegel",
+   "idleAnimation": "Bläst mit der Pfeife ein paar Seifenblasen und tippt aufs Handy"
   },
+  "tatnacht": "",
+  "auftrag": "",
   "nieVerdaechtig": true,
   "look": {
-   "haut": "#dcae8b",
-   "haar": "#3b2a1e",
-   "kopf": "fedora",
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
    "statur": "normal",
    "schnitt": "suit"
   }
