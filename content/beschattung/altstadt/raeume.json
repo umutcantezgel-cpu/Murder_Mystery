@@ -1,0 +1,1950 @@
+{
+ "settingId": "altstadt",
+ "massstab": "1 Kachel = 1 Meter; x nach Osten, y nach Süden.",
+ "raster": {
+  "breite": 50,
+  "hoehe": 36
+ },
+ "rooms": [
+  {
+   "id": "faerbergasse",
+   "name": "Färbergasse",
+   "anzeigename": "Färbergasse",
+   "widthMeters": 44,
+   "rechteck": {
+    "x": 4,
+    "y": 4,
+    "b": 44,
+    "l": 4
+   },
+   "boden": "gasse",
+   "features": [
+    "Läden",
+    "Laternen"
+   ],
+   "beschreibung": "Eine lange Gasse mit Läden auf der einen und Hinterhäusern auf der anderen Seite."
+  },
+  {
+   "id": "domgasse",
+   "name": "Domgasse",
+   "anzeigename": "Domgasse",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 4,
+    "y": 8,
+    "b": 4,
+    "l": 26
+   },
+   "boden": "gasse",
+   "features": [
+    "schmale Häuser",
+    "Schaukästen"
+   ],
+   "beschreibung": "Schmale Häuser, die sich aneinander festhalten. Vom Dom sieht man hier nur den Schatten."
+  },
+  {
+   "id": "katzengasse",
+   "name": "Katzengasse",
+   "anzeigename": "Katzengasse",
+   "widthMeters": 2,
+   "rechteck": {
+    "x": 20,
+    "y": 8,
+    "b": 2,
+    "l": 4
+   },
+   "boden": "gasse",
+   "features": [
+    "zwei Kacheln breit"
+   ],
+   "beschreibung": "So schmal, dass man grüßen muss. Meistens grüßt eine Katze."
+  },
+  {
+   "id": "markt",
+   "name": "Markt",
+   "anzeigename": "Markt",
+   "widthMeters": 26,
+   "rechteck": {
+    "x": 8,
+    "y": 12,
+    "b": 26,
+    "l": 12
+   },
+   "boden": "gasse",
+   "features": [
+    "Brunnen",
+    "Marktstände",
+    "Plakatsäule"
+   ],
+   "beschreibung": "Der Brunnen, sechs Stände und immer jemand, der einen kennt."
+  },
+  {
+   "id": "lindenallee",
+   "name": "Lindenallee",
+   "anzeigename": "Lindenallee",
+   "widthMeters": 4,
+   "rechteck": {
+    "x": 34,
+    "y": 8,
+    "b": 4,
+    "l": 26
+   },
+   "boden": "gasse",
+   "features": [
+    "Haltestelle",
+    "Linden"
+   ],
+   "beschreibung": "Hier hält die Straßenbahn. Auf der einen Seite der Markt, auf der anderen der Park."
+  },
+  {
+   "id": "park",
+   "name": "Stadtpark",
+   "anzeigename": "Stadtpark",
+   "widthMeters": 10,
+   "rechteck": {
+    "x": 38,
+    "y": 8,
+    "b": 10,
+    "l": 26
+   },
+   "boden": "grass",
+   "features": [
+    "Teich",
+    "Pavillon",
+    "Hecken"
+   ],
+   "beschreibung": "Hecken, Bänke und ein Teich, auf dem die Enten das Sagen haben."
+  },
+  {
+   "id": "kai",
+   "name": "Am Kanal",
+   "anzeigename": "Am Kanal",
+   "widthMeters": 26,
+   "rechteck": {
+    "x": 8,
+    "y": 30,
+    "b": 26,
+    "l": 4
+   },
+   "boden": "gasse",
+   "features": [
+    "Bänke am Wasser",
+    "Bootssteg"
+   ],
+   "beschreibung": "Das Wasser riecht nach Regen. Auf den Bänken sitzt, wer Zeit hat oder so tut."
+  },
+  {
+   "id": "buchgasse",
+   "name": "Buchgässchen",
+   "anzeigename": "Buchgässchen",
+   "widthMeters": 2,
+   "rechteck": {
+    "x": 17,
+    "y": 24,
+    "b": 2,
+    "l": 6
+   },
+   "boden": "gasse",
+   "features": [
+    "Bücherkarren"
+   ],
+   "beschreibung": "Vor der Buchhandlung steht der Karren mit den billigen Büchern."
+  },
+  {
+   "id": "buchladen",
+   "name": "Buchhandlung Amsel",
+   "anzeigename": "Buchhandlung Amsel",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 9,
+    "y": 25,
+    "b": 7,
+    "l": 4
+   },
+   "boden": "planks",
+   "features": [
+    "volle Regale",
+    "Leiter"
+   ],
+   "beschreibung": "Regale bis unter die Decke. Wer hier etwas sucht, findet etwas anderes."
+  },
+  {
+   "id": "cafe",
+   "name": "Café Krone",
+   "anzeigename": "Café Krone",
+   "widthMeters": 7,
+   "rechteck": {
+    "x": 20,
+    "y": 25,
+    "b": 7,
+    "l": 4
+   },
+   "boden": "checker",
+   "features": [
+    "sechs Tische",
+    "Kuchentheke"
+   ],
+   "beschreibung": "Sechs Tische, eine Kuchentheke und Fenster zum Markt und zum Wasser."
+  }
+ ],
+ "bauten": [
+  {
+   "id": "haus_1",
+   "x": 0,
+   "y": 0,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 4170,
+   "ecke": false
+  },
+  {
+   "id": "haus_2",
+   "x": 4,
+   "y": 0,
+   "b": 5,
+   "l": 4,
+   "ost": false,
+   "samen": 16,
+   "ecke": false
+  },
+  {
+   "id": "haus_3",
+   "x": 9,
+   "y": 0,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 105,
+   "ecke": false
+  },
+  {
+   "id": "haus_4",
+   "x": 13,
+   "y": 0,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 4254,
+   "ecke": false
+  },
+  {
+   "id": "haus_5",
+   "x": 17,
+   "y": 0,
+   "b": 5,
+   "l": 4,
+   "ost": false,
+   "samen": 4315,
+   "ecke": false
+  },
+  {
+   "id": "haus_6",
+   "x": 22,
+   "y": 0,
+   "b": 3,
+   "l": 4,
+   "ost": false,
+   "samen": 260,
+   "ecke": false
+  },
+  {
+   "id": "haus_7",
+   "x": 25,
+   "y": 0,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 69,
+   "ecke": false
+  },
+  {
+   "id": "haus_8",
+   "x": 29,
+   "y": 0,
+   "b": 5,
+   "l": 4,
+   "ost": false,
+   "samen": 4162,
+   "ecke": false
+  },
+  {
+   "id": "haus_9",
+   "x": 34,
+   "y": 0,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 4111,
+   "ecke": false
+  },
+  {
+   "id": "haus_10",
+   "x": 38,
+   "y": 0,
+   "b": 5,
+   "l": 4,
+   "ost": false,
+   "samen": 140,
+   "ecke": false
+  },
+  {
+   "id": "haus_11",
+   "x": 43,
+   "y": 0,
+   "b": 5,
+   "l": 4,
+   "ost": false,
+   "samen": 61,
+   "ecke": false
+  },
+  {
+   "id": "haus_12",
+   "x": 0,
+   "y": 4,
+   "b": 4,
+   "l": 4,
+   "ost": true,
+   "samen": 4623,
+   "ecke": false
+  },
+  {
+   "id": "haus_13",
+   "x": 0,
+   "y": 8,
+   "b": 4,
+   "l": 5,
+   "ost": true,
+   "samen": 596,
+   "ecke": false
+  },
+  {
+   "id": "haus_14",
+   "x": 0,
+   "y": 13,
+   "b": 4,
+   "l": 4,
+   "ost": true,
+   "samen": 181,
+   "ecke": false
+  },
+  {
+   "id": "haus_15",
+   "x": 0,
+   "y": 17,
+   "b": 4,
+   "l": 3,
+   "ost": true,
+   "samen": 4246,
+   "ecke": false
+  },
+  {
+   "id": "haus_16",
+   "x": 0,
+   "y": 20,
+   "b": 4,
+   "l": 5,
+   "ost": true,
+   "samen": 4447,
+   "ecke": false
+  },
+  {
+   "id": "haus_17",
+   "x": 0,
+   "y": 25,
+   "b": 4,
+   "l": 4,
+   "ost": true,
+   "samen": 476,
+   "ecke": false
+  },
+  {
+   "id": "haus_18",
+   "x": 0,
+   "y": 29,
+   "b": 4,
+   "l": 5,
+   "ost": true,
+   "samen": 89,
+   "ecke": false
+  },
+  {
+   "id": "haus_19",
+   "x": 8,
+   "y": 8,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 441,
+   "ecke": false
+  },
+  {
+   "id": "haus_20",
+   "x": 12,
+   "y": 8,
+   "b": 5,
+   "l": 4,
+   "ost": false,
+   "samen": 4366,
+   "ecke": false
+  },
+  {
+   "id": "haus_21",
+   "x": 17,
+   "y": 8,
+   "b": 3,
+   "l": 4,
+   "ost": false,
+   "samen": 4959,
+   "ecke": true
+  },
+  {
+   "id": "haus_22",
+   "x": 22,
+   "y": 8,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 209,
+   "ecke": false
+  },
+  {
+   "id": "haus_23",
+   "x": 26,
+   "y": 8,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 4358,
+   "ecke": false
+  },
+  {
+   "id": "haus_24",
+   "x": 30,
+   "y": 8,
+   "b": 4,
+   "l": 4,
+   "ost": false,
+   "samen": 4587,
+   "ecke": true
+  },
+  {
+   "id": "haus_25",
+   "x": 28,
+   "y": 24,
+   "b": 3,
+   "l": 6,
+   "ost": false,
+   "samen": 616,
+   "ecke": false
+  },
+  {
+   "id": "haus_26",
+   "x": 31,
+   "y": 24,
+   "b": 3,
+   "l": 6,
+   "ost": false,
+   "samen": 173,
+   "ecke": true
+  }
+ ],
+ "tueren": [
+  {
+   "id": "laden_markt",
+   "name": "Ladentür der Buchhandlung",
+   "von": "markt",
+   "nach": "buchladen",
+   "kacheln": [
+    [
+     12,
+     24
+    ]
+   ],
+   "art": "Ladentür mit Glocke",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "laden_kai",
+   "name": "Hintertür der Buchhandlung",
+   "von": "buchladen",
+   "nach": "kai",
+   "kacheln": [
+    [
+     10,
+     29
+    ]
+   ],
+   "art": "schmale Hintertür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "cafe_markt",
+   "name": "Tür zum Café",
+   "von": "markt",
+   "nach": "cafe",
+   "kacheln": [
+    [
+     23,
+     24
+    ]
+   ],
+   "art": "Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  },
+  {
+   "id": "cafe_kai",
+   "name": "Terrassentür des Cafés",
+   "von": "cafe",
+   "nach": "kai",
+   "kacheln": [
+    [
+     25,
+     29
+    ]
+   ],
+   "art": "Glastür",
+   "zustand": "offen",
+   "quietscht": false
+  }
+ ],
+ "einrichtung": [
+  {
+   "id": "stadt_brunnen",
+   "name": "Marktbrunnen",
+   "typ": "crate",
+   "x": 21,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_brunnen_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 20,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_brunnen_1",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 22,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_brunnen_2",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 21,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_brunnen_3",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 21,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_stand_1",
+   "name": "Stand mit Äpfeln",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_stand1_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 10,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_stand_2",
+   "name": "Stand mit Honig",
+   "typ": "cabinet",
+   "x": 14,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_stand2_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 13,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_stand_3",
+   "name": "Stand mit Käse",
+   "typ": "cabinet",
+   "x": 17,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_stand3_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 16,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_stand_4",
+   "name": "Blumenstand",
+   "typ": "cabinet",
+   "x": 11,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_stand4_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 10,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_stand_5",
+   "name": "Stand mit Töpfen",
+   "typ": "cabinet",
+   "x": 14,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_stand5_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 13,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_stand_6",
+   "name": "Stand mit Brot",
+   "typ": "cabinet",
+   "x": 29,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_stand6_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 28,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_litfass_markt",
+   "name": "Plakatsäule am Markt",
+   "typ": "cabinet",
+   "x": 30,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_litfass_dom",
+   "name": "Plakatsäule an der Domgasse",
+   "typ": "cabinet",
+   "x": 9,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_brunnen_1",
+   "name": "Bank am Brunnen",
+   "typ": "party_bank",
+   "x": 24,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_brunnen_2",
+   "name": "Bank am Brunnen",
+   "typ": "party_bank",
+   "x": 18,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_markt",
+   "name": "Bank unter der Linde",
+   "typ": "party_bank",
+   "x": 27,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "linde_markt_1",
+   "name": "Linde",
+   "typ": "tree",
+   "x": 26,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "linde_markt_2",
+   "name": "Linde",
+   "typ": "tree",
+   "x": 25,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "linde_markt_3",
+   "name": "Linde",
+   "typ": "tree",
+   "x": 18,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "telefonzelle_markt",
+   "name": "Telefonzelle",
+   "typ": "cabinet",
+   "x": 32,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_raeder_1",
+   "name": "Fahrräder",
+   "typ": "party_bank",
+   "x": 14,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_1",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 21,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_2",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 25,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_3",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 10,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_litfass_faerber",
+   "name": "Plakatsäule in der Färbergasse",
+   "typ": "cabinet",
+   "x": 25,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_4",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 14,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_5",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 31,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_raeder_2",
+   "name": "Fahrräder",
+   "typ": "party_bank",
+   "x": 16,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "lieferwagen_faerber",
+   "name": "Lieferwagen",
+   "typ": "car",
+   "x": 30,
+   "y": 6,
+   "blockiert": true
+  },
+  {
+   "id": "briefkasten_gelb_1",
+   "name": "Gelber Briefkasten",
+   "typ": "cabinet",
+   "x": 36,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_faerber",
+   "name": "Bank vor der Färberei",
+   "typ": "party_bank",
+   "x": 42,
+   "y": 4,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_dom",
+   "name": "Bank in der Domgasse",
+   "typ": "party_bank",
+   "x": 4,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_6",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 4,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_7",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 4,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_raeder_3",
+   "name": "Fahrräder",
+   "typ": "party_bank",
+   "x": 7,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_litfass_kai",
+   "name": "Plakatsäule am Kanal",
+   "typ": "cabinet",
+   "x": 7,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "linde_1",
+   "name": "Linde",
+   "typ": "tree",
+   "x": 37,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "linde_2",
+   "name": "Linde",
+   "typ": "tree",
+   "x": 37,
+   "y": 15,
+   "blockiert": true
+  },
+  {
+   "id": "linde_3",
+   "name": "Linde",
+   "typ": "tree",
+   "x": 37,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "linde_4",
+   "name": "Linde",
+   "typ": "tree",
+   "x": 37,
+   "y": 31,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_halt",
+   "name": "Haltestelle der Straßenbahn",
+   "typ": "party_bank",
+   "x": 34,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kiosk",
+   "name": "Zeitungskiosk",
+   "typ": "cabinet",
+   "x": 34,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_0",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 8,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_1",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_2",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 12,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_3",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_4",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_5",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_6",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_7",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_8",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_9",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_10",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 29,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_11",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_12",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 38,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_13",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 42,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_14",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 43,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_15",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 44,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_16",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 41,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_17",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 42,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_18",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 45,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "hecke_19",
+   "name": "Hecke",
+   "typ": "party_hecke",
+   "x": 46,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "baum_park_1",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 41,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "baum_park_2",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 46,
+   "y": 11,
+   "blockiert": true
+  },
+  {
+   "id": "baum_park_3",
+   "name": "Buche",
+   "typ": "tree",
+   "x": 40,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "baum_park_4",
+   "name": "Buche",
+   "typ": "tree",
+   "x": 46,
+   "y": 22,
+   "blockiert": true
+  },
+  {
+   "id": "baum_park_5",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 41,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "baum_park_6",
+   "name": "Kastanie",
+   "typ": "tree",
+   "x": 46,
+   "y": 32,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_park_1",
+   "name": "Parkbank",
+   "typ": "party_bank",
+   "x": 44,
+   "y": 9,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_park_2",
+   "name": "Parkbank am Teich",
+   "typ": "party_bank",
+   "x": 42,
+   "y": 16,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_park_3",
+   "name": "Parkbank am Teich",
+   "typ": "party_bank",
+   "x": 45,
+   "y": 21,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_park_4",
+   "name": "Parkbank",
+   "typ": "party_bank",
+   "x": 43,
+   "y": 29,
+   "blockiert": true
+  },
+  {
+   "id": "denkmal",
+   "name": "Denkmal einer Dichterin",
+   "typ": "statue",
+   "x": 43,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_teich",
+   "name": "Teich",
+   "typ": "crate",
+   "x": 44,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_0",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 43,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_1",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 44,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_2",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 45,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_3",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 42,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_4",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 43,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_5",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 45,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_6",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 46,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_7",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 43,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_8",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 44,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_leer_teich_9",
+   "name": "Rand",
+   "typ": "crate",
+   "x": 45,
+   "y": 20,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_kai_1",
+   "name": "Bank am Wasser",
+   "typ": "party_bank",
+   "x": 12,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_kai_2",
+   "name": "Bank am Wasser",
+   "typ": "party_bank",
+   "x": 19,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_bank_kai_3",
+   "name": "Bank am Wasser",
+   "typ": "party_bank",
+   "x": 30,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_8",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 22,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kuebel_9",
+   "name": "Buchs im Kübel",
+   "typ": "plant",
+   "x": 27,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_raeder_4",
+   "name": "Fahrräder",
+   "typ": "party_bank",
+   "x": 15,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "faesser_kai",
+   "name": "Fässer",
+   "typ": "barrel",
+   "x": 8,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "kisten_kai",
+   "name": "Kisten",
+   "typ": "crate",
+   "x": 33,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_poller_1",
+   "name": "Poller",
+   "typ": "party_laterne",
+   "x": 24,
+   "y": 33,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_karren",
+   "name": "Bücherkarren",
+   "typ": "cabinet",
+   "x": 18,
+   "y": 26,
+   "blockiert": true
+  },
+  {
+   "id": "regal_buch_1",
+   "name": "Regal mit Romanen",
+   "typ": "bookshelf",
+   "x": 9,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "regal_buch_2",
+   "name": "Regal mit Reisebüchern",
+   "typ": "bookshelf",
+   "x": 10,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "regal_buch_3",
+   "name": "Regal mit Gedichten",
+   "typ": "bookshelf",
+   "x": 14,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "regal_buch_4",
+   "name": "Regal mit Kochbüchern",
+   "typ": "bookshelf",
+   "x": 15,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "ladentisch",
+   "name": "Ladentisch mit Kasse",
+   "typ": "desk",
+   "x": 15,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "lesesessel",
+   "name": "Lesesessel",
+   "typ": "armchair",
+   "x": 9,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "buechertisch",
+   "name": "Tisch mit Neuheiten",
+   "typ": "table",
+   "x": 12,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentheke",
+   "name": "Kuchentheke",
+   "typ": "counter",
+   "x": 20,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "kuchentheke_2",
+   "name": "Kuchentheke",
+   "typ": "counter",
+   "x": 21,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "cafe_tisch_1",
+   "name": "Tisch am Fenster",
+   "typ": "table",
+   "x": 25,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "cafe_tisch_2",
+   "name": "Tisch in der Ecke",
+   "typ": "table",
+   "x": 21,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "cafe_tisch_3",
+   "name": "Tisch an der Terrassentür",
+   "typ": "table",
+   "x": 24,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "cafe_stuhl_1",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 26,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "cafe_stuhl_2",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 20,
+   "y": 28,
+   "blockiert": true
+  },
+  {
+   "id": "cafe_stuhl_3",
+   "name": "Stuhl",
+   "typ": "chair",
+   "x": 23,
+   "y": 27,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_0",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 9,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_1",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 20,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_2",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 29,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_3",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 37,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_4",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 45,
+   "y": 7,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_5",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 7,
+   "y": 10,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_6",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 7,
+   "y": 18,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_7",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 7,
+   "y": 25,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_8",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 16,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_9",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 24,
+   "y": 19,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_10",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 31,
+   "y": 17,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_11",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 15,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_12",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 27,
+   "y": 23,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_13",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 33,
+   "y": 13,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_14",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 34,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_15",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 34,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_16",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 13,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_17",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 18,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_18",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 30,
+   "y": 30,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_19",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 40,
+   "y": 14,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_20",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 45,
+   "y": 24,
+   "blockiert": true
+  },
+  {
+   "id": "stadt_kandelaber_21",
+   "name": "Laterne",
+   "typ": "lamp",
+   "x": 40,
+   "y": 26,
+   "blockiert": true
+  }
+ ],
+ "orte": [
+  {
+   "id": "west_ende",
+   "raum": "faerbergasse",
+   "x": 5.5,
+   "y": 5.5,
+   "name": "am Anfang der Färbergasse"
+  },
+  {
+   "id": "faerber_mitte",
+   "raum": "faerbergasse",
+   "x": 22.5,
+   "y": 5.5,
+   "name": "mitten in der Färbergasse"
+  },
+  {
+   "id": "faerber_ost",
+   "raum": "faerbergasse",
+   "x": 40.5,
+   "y": 5.5,
+   "name": "am Ende der Färbergasse"
+  },
+  {
+   "id": "katze",
+   "raum": "katzengasse",
+   "x": 20.8,
+   "y": 10.5,
+   "name": "in der Katzengasse"
+  },
+  {
+   "id": "dom_oben",
+   "raum": "domgasse",
+   "x": 5.8,
+   "y": 13.5,
+   "name": "oben in der Domgasse"
+  },
+  {
+   "id": "dom_unten",
+   "raum": "domgasse",
+   "x": 5.8,
+   "y": 29.5,
+   "name": "unten in der Domgasse"
+  },
+  {
+   "id": "markt_west",
+   "raum": "markt",
+   "x": 10.5,
+   "y": 17.5,
+   "name": "am Westrand des Markts"
+  },
+  {
+   "id": "brunnen",
+   "raum": "markt",
+   "x": 21.5,
+   "y": 19.8,
+   "name": "am Brunnen"
+  },
+  {
+   "id": "markt_ost",
+   "raum": "markt",
+   "x": 31.5,
+   "y": 18.5,
+   "name": "am Ostrand des Markts"
+  },
+  {
+   "id": "halt",
+   "raum": "lindenallee",
+   "x": 35.6,
+   "y": 18.5,
+   "name": "an der Haltestelle"
+  },
+  {
+   "id": "allee_nord",
+   "raum": "lindenallee",
+   "x": 35.5,
+   "y": 9.5,
+   "name": "oben in der Lindenallee"
+  },
+  {
+   "id": "allee_sued",
+   "raum": "lindenallee",
+   "x": 35.5,
+   "y": 31.5,
+   "name": "unten in der Lindenallee"
+  },
+  {
+   "id": "park_tor",
+   "raum": "park",
+   "x": 39.5,
+   "y": 15.5,
+   "name": "am Eingang des Parks"
+  },
+  {
+   "id": "teich",
+   "raum": "park",
+   "x": 42.5,
+   "y": 17.5,
+   "name": "am Teich"
+  },
+  {
+   "id": "denkmal_platz",
+   "raum": "park",
+   "x": 43.5,
+   "y": 27.5,
+   "name": "am Denkmal"
+  },
+  {
+   "id": "park_nord",
+   "raum": "park",
+   "x": 43.5,
+   "y": 10.5,
+   "name": "bei den Kastanien"
+  },
+  {
+   "id": "kai_west",
+   "raum": "kai",
+   "x": 12.5,
+   "y": 31.5,
+   "name": "am Kanal"
+  },
+  {
+   "id": "kai_mitte",
+   "raum": "kai",
+   "x": 21.5,
+   "y": 31.5,
+   "name": "vor dem Café am Kanal"
+  },
+  {
+   "id": "kai_ost",
+   "raum": "kai",
+   "x": 30.5,
+   "y": 31.5,
+   "name": "am Kanal bei den Kisten"
+  },
+  {
+   "id": "buchgasse_mitte",
+   "raum": "buchgasse",
+   "x": 17.6,
+   "y": 27.5,
+   "name": "im Buchgässchen"
+  },
+  {
+   "id": "im_laden",
+   "raum": "buchladen",
+   "x": 12.5,
+   "y": 26.4,
+   "name": "in der Buchhandlung"
+  },
+  {
+   "id": "im_cafe",
+   "raum": "cafe",
+   "x": 23.5,
+   "y": 26.2,
+   "name": "im Café"
+  },
+  {
+   "id": "tuer_nord_1",
+   "raum": "faerbergasse",
+   "x": 4.62,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_2",
+   "raum": "faerbergasse",
+   "x": 9.62,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_3",
+   "raum": "faerbergasse",
+   "x": 16.38,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_4",
+   "raum": "faerbergasse",
+   "x": 21.38,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_5",
+   "raum": "faerbergasse",
+   "x": 22.62,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_6",
+   "raum": "faerbergasse",
+   "x": 25.62,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_7",
+   "raum": "faerbergasse",
+   "x": 33.38,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_8",
+   "raum": "faerbergasse",
+   "x": 37.38,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_9",
+   "raum": "faerbergasse",
+   "x": 38.62,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_nord_10",
+   "raum": "faerbergasse",
+   "x": 43.62,
+   "y": 4.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_west_1",
+   "raum": "faerbergasse",
+   "x": 4.5,
+   "y": 4.62,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_west_2",
+   "raum": "domgasse",
+   "x": 4.5,
+   "y": 12.38,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_west_3",
+   "raum": "domgasse",
+   "x": 4.5,
+   "y": 16.38,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_west_4",
+   "raum": "domgasse",
+   "x": 4.5,
+   "y": 17.62,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_west_5",
+   "raum": "domgasse",
+   "x": 4.5,
+   "y": 20.62,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_west_6",
+   "raum": "domgasse",
+   "x": 4.5,
+   "y": 28.38,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_west_7",
+   "raum": "domgasse",
+   "x": 4.5,
+   "y": 33.38,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_mitte_1",
+   "raum": "markt",
+   "x": 8.62,
+   "y": 12.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_mitte_2",
+   "raum": "markt",
+   "x": 16.38,
+   "y": 12.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_mitte_3",
+   "raum": "markt",
+   "x": 19.38,
+   "y": 12.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_ost_1",
+   "raum": "markt",
+   "x": 22.62,
+   "y": 12.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_ost_2",
+   "raum": "markt",
+   "x": 29.38,
+   "y": 12.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_ost_3",
+   "raum": "markt",
+   "x": 33.38,
+   "y": 12.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_sued_1",
+   "raum": "kai",
+   "x": 28.62,
+   "y": 30.5,
+   "name": "vor einer Haustür"
+  },
+  {
+   "id": "tuer_sued_2",
+   "raum": "kai",
+   "x": 31.62,
+   "y": 30.5,
+   "name": "vor einer Haustür"
+  }
+ ],
+ "lichtquellen": [],
+ "luftzug": [],
+ "geraeusch": {
+  "regel": "",
+  "nachbarn": [],
+  "geschlossen": []
+ }
+}

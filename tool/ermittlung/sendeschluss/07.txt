@@ -60,7 +60,7 @@ Du kennst die Methode aus dem Lehrgang. Hinstellen, hinsetzen, Mund halten. In z
 
 // ---------------------------------------------------------------- Zwei Tassen
 
-@stelle tassen ort=24.5/11.5
+@stelle tassen ort=26.5/11.5
 # Das Tischchen neben dem Stuhl
 = The little table next to the chair
 Ein Kamm, eine Puderdose, ein Glas Wasser mit Lippenstift am Rand. Dazwischen passen genau zwei Tassen.
@@ -708,8 +708,14 @@ Sie holt Luft. „Er hat gern Pflaumenkuchen gegessen“, sagt sie. „Falls Sie
 = One Minute to Twelve
 marlies: Das war unser Programm. Bitte vergessen Sie nicht, Ihr Gerät auszuschalten. Und wenn jemand bei Ihnen sitzt, sagen Sie ihm etwas Nettes. Es könnte sein, dass er etwas Falsches denkt.
 = That was our programme. Please don't forget to switch off your set. And if there is somebody sitting with you, say something nice to them. They might be thinking the wrong thing.
-Voss' Stimme zählt nicht. Er sagt nur: „Jetzt, Lenz.“
-= Voss's voice isn't counting. All he says is: “Now, Lenz.”
+Sie geht aus dem Bild. Und dann nimmt Bruno dich bei den Schultern und schiebt dich vor die Kamera, ganz sanft, wie einen Schrank.
+= She steps out of the picture. And then Bruno takes you by the shoulders and pushes you in front of the camera, very gently, like a wardrobe.
+Aus dem Lautsprecher kommt es heiser: „Einmal noch, Lenz. Alles am Stück. Einer muss es ganz lesen.“
+= From the loudspeaker comes a hoarse voice: “One more time, Lenz. All of it in one go. Somebody has to read the whole thing.”
+Also liest du. Es ist eine Minute vor zwölf, und das Rotlicht brennt. Du liest vom Toten, der aufsteht, bis zu Evelyn, die nicht schreit. Du liest es, wie man einem Kind vorliest, das schon schläft.
+= So you read. It is one minute to twelve, and the red light is on. You read from the dead man who gets up to Evelyn who doesn't scream. You read it the way you read to a child who is already asleep.
+Danach zählt niemand rückwärts. Voss sagt nur: „Jetzt.“
+= Afterwards nobody counts down. All Voss says is: “Now.”
 Du drehst die Kurbel. Vier Töne. Dann noch einmal, ganz langsam. Du denkst an deine Wohnung und daran, dass dort kein Apparat steht. Es sitzt niemand davor. Du spielst trotzdem auch für dort.
 = You turn the crank. Four notes. Then once more, very slowly. You think of your flat, and that there is no set in it. Nobody is sitting in front of it. You play for there, too, all the same.
 Dann ist das Bild weg. Auf allen Dächern, in allen Städten, an der ganzen Küste.

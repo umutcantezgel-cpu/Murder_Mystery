@@ -1,0 +1,1674 @@
+{
+ "format": "ermittlung/1",
+ "id": "blue_palm_04",
+ "akte": "blue_palm",
+ "nr": 4,
+ "titel": "Schwäne zählen",
+ "untertitel": "Vierzig Schwäne schwimmen. Einer hat mitgezählt, und niemand hat es gemerkt.",
+ "minuten": 60,
+ "start": [
+  24.5,
+  3.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "bp_kaffee",
+  "bp_drei",
+  "bp_halb_toby",
+  "bp_halb_dottie",
+  "bp_fax_oben",
+  "bp_prospekt",
+  "bp_absatz"
+ ],
+ "ende": [
+  "bericht"
+ ],
+ "vorspann": [
+  "Halb drei. Dottie steht auf der Waschmaschine, die Schuhe in der Hand. Unter ihr schwimmen vierzig gefaltete Schwäne im Kreis, sehr würdevoll.",
+  "„Das ist das erste Mal, dass sie schwimmen“, sagt Dottie. „Ich weiß gar nicht, ob ich weinen soll.“",
+  "Mitten unter ihnen treibt eine Reisetasche. Sie ist aufgegangen. Oben auf liegt ein Heft, und die Tinte läuft heraus wie ein Refrain."
+ ],
+ "abspann": [
+  "Fünf nach drei. Ein Name ist durchgestrichen, und einer ist unterstrichen. Dale Whitmore, Houston.",
+  "In der Lounge probiert Dale gerade die Tür zum Parkplatz. Er hat seinen Aktenkoffer unter dem Arm und einen zweiten Koffer in der Hand. Aus dem zweiten schaut ein Stiefelschaft.",
+  {
+   "wer": "dale",
+   "text": "Ich wollte nur kurz nachsehen, ob die Brücke noch da ist!"
+  },
+  "Der Wind drückt die Tür wieder zu. Er macht das fast höflich. Dale bleibt mit dem Rücken daran stehen und gibt dir die Hand."
+ ],
+ "personen": {
+  "dottie": [
+   23.5,
+   2.5
+  ],
+  "gus": [
+   26.5,
+   4.5
+  ],
+  "toby": "an_der_vermittlung",
+  "frank": "am_beckenrand",
+  "sol": "hinter_der_theke",
+  "viv": "an_der_buehne",
+  "marcy": "am_kassettenregal",
+  "dale": "am_lounge_tisch"
+ },
+ "fakten": [
+  {
+   "id": "bp_fax_klumpen",
+   "titel": "Zerrissenes Faxpapier",
+   "text": "Es steckte im Abfluss der Waschküche, nicht weit von Tobys Reisetasche.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_vierzig",
+   "titel": "Vierzig Dollar in einer Kassettenhülle",
+   "text": "Zwei gefaltete Zwanziger in Tobys Reisetasche. Der Bus nach Nashville kostet neununddreißig.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_kleb_ihn",
+   "titel": "Man reißt keine Zettel durch",
+   "text": "Toby hat die untere Hälfte vom Fax abgerissen, weil Franks Name daraufsteht. Frank hat gesagt, er soll sie dir geben.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "bp_fax_unten",
+   "titel": "Das Fax aus Miami, untere Hälfte",
+   "text": "Lucky sollte am Montag um neun aussagen. Es ging um Frank.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "in der Sache gegen Kowalski, Frank",
+    "Es geht um Umschläge.",
+    "Alle Aufzeichnungen, vom ersten bis zum letzten Blatt."
+   ]
+  },
+  {
+   "id": "bp_vermittlung",
+   "titel": "Die Zettel der Vermittlung",
+   "text": "Das Gerät lügt nicht. Es weiß gar nicht, wie das geht.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Neunzehn vor zwölf: Zimmer drei, Houston.",
+    "Siebzehn vor zwölf: Leitung tot.",
+    "Acht nach zwölf: Zimmer drei klingelt. Niemand hebt ab.",
+    "Drei nach halb eins: Zimmer drei wählt noch einmal."
+   ]
+  },
+  {
+   "id": "bp_toby_stiefel",
+   "titel": "Zwei nasse Stiefel",
+   "text": "Um zehn nach zwölf stand jemand mit nassen Cowboystiefeln vor Zimmer sieben. Toby hat sie im Blitz gesehen. Nur die Stiefel.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_gus_schlaf",
+   "titel": "Gus hat geschlafen",
+   "text": "Darum waren die Läden um Mitternacht noch offen, und darum saß niemand bei Lucky.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_falk",
+   "titel": "Miss Falk aus Zimmer sieben",
+   "text": "Sie wohnte sechs Jahre dort und starb im April, mit dreiundneunzig. Freitags saß sie zwei Tische neben Frank und sagte nichts.",
+   "art": "aussage"
+  },
+  {
+   "id": "bp_zimmer_drei",
+   "titel": "Was Dottie in Zimmer drei gesehen hat",
+   "text": "Um zehn Uhr abends, ohne zu klopfen. Eine Police mit Luckys Namen, ohne Stempel, und daneben ein Bündel Scheine.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_fundkiste",
+   "titel": "Dotties Fundkiste",
+   "text": "Von Miss Falk liegt auch noch etwas darin.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_farbband",
+   "titel": "Miss Falks Farbband",
+   "text": "Im März getippt, auf Deutsch. In der Mitte ist das Band gerissen. Im Prospekt stand nur die erste Zeile.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zimmer sieben hat den schönsten Blick.",
+    "Man sieht von dort einen Mann, dem ich etwas schulde.",
+    "… bringen Sie ihn mit."
+   ]
+  },
+  {
+   "id": "bp_ganz_dottie",
+   "titel": "Der erste ganze Satz",
+   "text": "„Deine Schwäne sind gezählt.“ Es war keine Drohung. Lucky hat achtzehn Jahre lang mitgezählt. Es sind neuntausendneunhundertsechsundneunzig.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_frank_fax",
+   "titel": "Frank gibt es zu",
+   "text": "Er hat früher Umschläge genommen, zwölf Stück. Er wusste seit Dienstag, dass Lucky am Montag aussagen sollte.",
+   "art": "aussage"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "abfluss",
+   "ort": [
+    25.5,
+    3.5
+   ],
+   "titel": "Der Abfluss",
+   "text": [
+    "Es gluckert. Darüber dreht sich ein sehr langsamer Strudel, und in dem Strudel dreht sich ein Schwan."
+   ],
+   "wenn": [
+    "!bp_fax_klumpen"
+   ],
+   "handgriffe": [
+    {
+     "id": "frei",
+     "text": "Den Abfluss freimachen",
+     "zeilen": [
+      "Es schmatzt. Dann sinken vierzig Schwäne ganz langsam auf die Fliesen, alle gleichzeitig, wie auf ein Zeichen."
+     ],
+     "gibt": [
+      "bp_fax_klumpen"
+     ],
+     "raetsel": "r_abfluss"
+    }
+   ]
+  },
+  {
+   "id": "tasche4",
+   "ort": [
+    26.5,
+    2.5
+   ],
+   "titel": "Tobys Reisetasche",
+   "text": [
+    "Man macht fremde Taschen nicht auf. Diese hier ist von allein aufgegangen. Das ist etwas anderes."
+   ],
+   "wenn": [
+    "!bp_vierzig"
+   ],
+   "handgriffe": [
+    {
+     "id": "retten",
+     "text": "Alles herausheben und auf die Leine hängen",
+     "zeilen": [
+      "Zwei Hemden. Ein Kamm. Ein Heft voller Reime. „Nashville“ reimt sich dort auf „stad still“ und auf „was ich will“.",
+      "In einer Kassettenhülle, ganz trocken, liegen zwei Zwanziger. Sie sind so oft gefaltet worden, dass sie sich schämen.",
+      "Ganz unten liegt ein Foto vom Busbahnhof. Ein Junge mit Rucksack, und daneben auf der Bank ein breiter Mann mit Hut. Beide warten."
+     ],
+     "gibt": [
+      "bp_vierzig"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schrank4",
+   "ort": [
+    6.5,
+    8.5
+   ],
+   "titel": "Hinter dem Schrank",
+   "text": [
+    "Langsam kennst du diesen Schrank ganz gut. Er riecht nach Badekappen."
+   ],
+   "wenn": [
+    "ereignis:e_trocken",
+    "!raetsel:l_toby"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Stehen bleiben",
+     "zeilen": [],
+     "gibt": [
+      "bp_kleb_ihn"
+     ],
+     "raetsel": "l_toby"
+    }
+   ]
+  },
+  {
+   "id": "trockner4",
+   "ort": "am_trockner",
+   "titel": "Der Trockner",
+   "text": [
+    "Er brummt vor sich hin. Oben auf ist er so warm wie ein Hund."
+   ],
+   "wenn": [
+    "bp_fax_klumpen",
+    "!bp_fax_unten"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen",
+     "text": "Das Papier trocknen und zusammenlegen",
+     "zeilen": [],
+     "gibt": [
+      "bp_fax_unten"
+     ],
+     "raetsel": "r_fax"
+    }
+   ]
+  },
+  {
+   "id": "zettelnagel",
+   "ort": [
+    4.5,
+    8.5
+   ],
+   "titel": "Die Zettel der Vermittlung",
+   "text": [
+    "Das Gerät druckt für jede Verbindung einen kleinen Zettel. Jemand hat sie vom Nagel gerissen und in der falschen Reihenfolge wieder aufgespießt."
+   ],
+   "wenn": [
+    "raetsel:l_toby"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen",
+     "text": "Die Zettel ordnen",
+     "zeilen": [],
+     "gibt": [
+      "bp_vermittlung"
+     ],
+     "raetsel": "r_rolle"
+    }
+   ]
+  },
+  {
+   "id": "kiste4",
+   "ort": "crate_22_4",
+   "titel": "Die Fundkiste",
+   "text": [
+    "„Gefunden“, steht darauf. Und darunter: „Noch nicht vermisst.“"
+   ],
+   "wenn": [
+    "f_fundkiste"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "In der Kiste suchen",
+     "zeilen": [],
+     "gibt": [
+      "bp_farbband"
+     ],
+     "raetsel": "r_kiste"
+    }
+   ]
+  },
+  {
+   "id": "schrank_zahlen",
+   "ort": "waescheschrank",
+   "titel": "Die Tür vom Wäscheschrank",
+   "text": [
+    "Lauter Striche in Fünferbündeln, von oben bis unten. Darunter eine große, vergnügte Schrift. Sie gehört nicht Dottie."
+   ],
+   "wenn": [
+    "ereignis:e_farbband"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen",
+     "text": "Nachrechnen",
+     "zeilen": [],
+     "gibt": [
+      "bp_ganz_dottie"
+     ],
+     "raetsel": "r_schwaene"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby sieht auf deine nassen Schuhe. „Ist etwas mit der Waschküche?“, fragt er, viel zu schnell."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "Ich war hier. Ich bin hier. Ich werde hier gewesen sein. Das reimt sich fast."
+    },
+    {
+     "wer": "toby",
+     "text": "Fragen Sie mich etwas, worauf ich eine Strophe habe."
+    }
+   ],
+   "wenn": [
+    "!raetsel:l_toby"
+   ]
+  },
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby hat beide Hände auf dem Schaltbrett. Es sind sehr junge Hände. An den Fingerkuppen sieht man die Saiten."
+   ],
+   "themen": [
+    {
+     "id": "toby_lied4",
+     "frage": "Du legst ihm sein Heft hin. Es ist fast trocken.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "„Nashville, da stehn die Uhren still.“ Das ist schlecht, oder? Onkel Ray hat jede Strophe auswendig gekonnt. Auch die schlechten. Die schlechten am besten."
+      }
+     ],
+     "wenn": [
+      "verhoer:v_toby"
+     ]
+    },
+    {
+     "id": "toby_frank4",
+     "frage": "Du siehst zur Glastür hinaus.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Mister Kowalski hat mir auf dem Parkplatz das Fahren beigebracht. In seinem Wagen. Ich habe zweimal die Telefonzelle erwischt. Er hat nur gesagt: „Die steht da ungünstig.“"
+      }
+     ],
+     "wenn": [
+      "raetsel:l_toby"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "Darauf reimt sich „leider“."
+    },
+    {
+     "wer": "toby",
+     "text": "Kann ich erst die Milch austrinken?"
+    }
+   ],
+   "wenn": [
+    "raetsel:l_toby"
+   ],
+   "id": "toby#2"
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus schöpft mit einer Kapitänsmütze. Es ist die falsche Größe für ein Meer."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Erst der Abfluss! Dann die Gefühle!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_trocken"
+   ]
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus hält noch immer den Eimer. Es ist nichts darin. Er sieht hinein, als müsste gleich etwas kommen."
+   ],
+   "themen": [
+    {
+     "id": "gus_kaffee4",
+     "frage": "Du stellst eine Tasse in den Eimer. Jetzt ist etwas darin.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Ich habe geschlafen."
+      },
+      "Er sagt es zum Eimer. Der Eimer nimmt es gut auf.",
+      {
+       "wer": "gus",
+       "text": "Am Nachmittag. In der Hängematte hinter dem Schild. Ich sollte die Läden zumachen, alle, bis sechs. Und ich habe geschlafen bis Viertel vor sieben. Darum haben Sol und ich um Mitternacht gehämmert."
+      },
+      {
+       "wer": "gus",
+       "text": "Wenn ich nicht geschlafen hätte, dann hätten wir alle zusammengesessen. Und Lucky mittendrin. Und das Haus wäre dicht gewesen. Verstehst du? Ein Nickerchen!"
+      }
+     ],
+     "gibt": [
+      "f_gus_schlaf"
+     ]
+    },
+    {
+     "id": "gus_zwoelf",
+     "frage": "Du wartest. Da ist noch etwas.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Beim Hämmern habe ich mit der Lampe einmal über den Parkplatz geleuchtet. Alle Wagen da, nichts umgekippt. In Franks Wagen Licht. Nur …"
+      },
+      "In der Ferne hustet etwas. Dann wird es dunkel, dann wieder hell.",
+      {
+       "wer": "gus",
+       "text": "Helena! Ich komme, mein Mädchen!"
+      },
+      "Weg ist er. Das „Nur“ hängt noch in der Waschküche, zwischen den Schwänen."
+     ],
+     "wenn": [
+      "thema:gus_kaffee4"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Frag das den Eimer."
+    },
+    {
+     "wer": "gus",
+     "text": "Ich repariere heute alles, was man reparieren kann. Es ist nur leider so wenig."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_trocken"
+   ],
+   "id": "gus#2"
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    {
+     "wer": "dottie",
+     "text": "Neununddreißig. Einer fehlt. Kindchen, sehen Sie mal in den Strudel!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Ich komme hier erst herunter, wenn ich den Boden sehe."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_trocken"
+   ]
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie bringt ihre Schwäne in eine Reihe. Sie tropfen alle nach links."
+   ],
+   "themen": [
+    {
+     "id": "dottie_falk",
+     "frage": "Du stellst ihr Kaffee hin und siehst in Richtung Zimmer sieben.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Mister Ray hat da erst seit April geschlafen. Vorher war es sechs Jahre lang Miss Falks Zimmer. So klein war die. So gerade. Dreiundneunzig ist sie geworden."
+      },
+      {
+       "wer": "dottie",
+       "text": "Jeden Freitag saß sie in der Lounge, zwei Tische neben Mister Kowalski. Mit einer Limonade. Sie hat ihn angesehen und nie etwas gesagt. Ich habe gedacht: Na, die Miss Falk, in dem Alter!"
+      }
+     ],
+     "gibt": [
+      "f_falk"
+     ]
+    },
+    {
+     "id": "dottie_klopfen",
+     "frage": "Sie kennen jedes Zimmer hier.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Weil ich klopfe, Kindchen. Ich klopfe immer. Außer gestern Abend um zehn, da hatte ich zwei Schwäne in jeder Hand."
+      },
+      "Sie sieht auf ihre Schuhe. Dann schüttelt sie den Kopf, als hätte sie jemand ermahnt, und sieht dich an.",
+      {
+       "wer": "dottie",
+       "text": "Zimmer drei. Mister Whitmore. Auf seinem Bett lag eine Police mit Mister Rays Namen, ohne Stempel. Und daneben ein Bündel Scheine. Er hat die Decke darübergezogen, als wäre ich seine Mutter."
+      }
+     ],
+     "gibt": [
+      "bp_zimmer_drei"
+     ],
+     "wenn": [
+      "thema:dottie_falk"
+     ]
+    },
+    {
+     "id": "dottie_kiste4",
+     "frage": "Du siehst zu der Kiste neben dem Schrank.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Meine Fundsachen. Ich werfe nichts weg. Von Miss Falk liegt auch noch etwas darin. Den großen Koffer hat Mister Ray geerbt. Ein Ungetüm! Ich weiß gar nicht, wo er den hingestellt hat."
+      },
+      "Sie stützt sich auf den Bügeltisch. Er ist wirklich sehr stabil."
+     ],
+     "gibt": [
+      "f_fundkiste"
+     ],
+     "wenn": [
+      "thema:dottie_falk"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Danach fragt man eine Dame nicht, Kindchen. Und einen Schwan auch nicht."
+    },
+    {
+     "wer": "dottie",
+     "text": "Das weiß ich nicht. Und wenn ich es nicht weiß, war es auch nicht da."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_trocken"
+   ],
+   "id": "dottie#2"
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    {
+     "wer": "frank",
+     "text": "Nasse Füße?"
+    },
+    "Du nickst."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Gehen Sie zu dem Jungen. Der braucht jemanden."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_foyer"
+   ]
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank steht am Becken. Er hat auf dich gewartet. Man sieht es daran, dass er eine leere Tasse in der Hand hält."
+   ],
+   "themen": [
+    {
+     "id": "frank_fax4",
+     "frage": "Du gießt ihm ein. Du legst das ganze Fax auf das Geländer.",
+     "zeilen": [
+      "Er liest es nicht. Er kennt es schon.",
+      {
+       "wer": "frank",
+       "text": "Montag um neun. Ray hat es mir am Dienstag gesagt. Er hat dabei gelacht."
+      },
+      {
+       "wer": "frank",
+       "text": "Es stimmt. Es gab Umschläge. Früher. Zwölf Stück. Ich habe weggesehen, wenn er freitags Karten gespielt hat."
+      },
+      "Er redet mehr als in den zwei Tagen davor. Der Regen läuft ihm über das Gesicht, und er wischt ihn nicht weg.",
+      {
+       "wer": "frank",
+       "text": "Fragen Sie mich, Lenz. Jetzt. Ich antworte Ihnen."
+      },
+      "Du siehst auf deinen Block. Zwei Minuten Houston. Eine Police ohne Stempel. Nasse Cowboystiefel. Du denkst: Wer lügt, der kommt zuerst. Wer redet, hat Zeit.",
+      {
+       "wer": "ich",
+       "text": "Erst der Texaner. Dann Sie."
+      },
+      "Frank nickt. Er trinkt aus. „Später“, sagt er. Er sagt es für dich."
+     ],
+     "gibt": [
+      "f_frank_fax"
+     ],
+     "wenn": [
+      "bp_fax_unten",
+      "verhoer:v_toby"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Ich laufe nicht weg."
+    },
+    {
+     "wer": "frank",
+     "text": "Die Brücke ist zu."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_foyer"
+   ],
+   "id": "frank#2"
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv sitzt auf der Bühnenkante und singt ganz leise. Es ist Lied Nummer elf. Wenn jemand hinsieht, wird es der Hit."
+   ],
+   "themen": [
+    {
+     "id": "viv_falk4",
+     "frage": "Zwei Tische neben Frank saß früher eine Dame.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Miss Falk! Mein treuestes Publikum. Bei der Strophe hat sie immer mitgesprochen. Und danach hat sie weitergesprochen, ohne Ton. Ich dachte, sie betet."
+      }
+     ],
+     "wenn": [
+      "f_falk"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Nicht jetzt, Schätzchen. Ich glaube, mir fällt gerade etwas ein."
+    },
+    {
+     "wer": "viv",
+     "text": "Frag mich, wo ich morgen sing. Das weiß ich nämlich auch nicht."
+    }
+   ]
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    "Sol hat Rührei für neun gemacht. Dann hat sie einen Teller wieder in den Schrank gestellt."
+   ],
+   "themen": [
+    {
+     "id": "sol_trinkgeld",
+     "frage": "Du siehst zum Trinkgeldglas.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Vierzig fehlen. Ich weiß. Es ist Tobys Trinkgeld. Er weiß nicht, dass es seins ist. Lucky wollte es ihm …"
+      },
+      "Sie hält inne. „Montag“, sagt sie. Dann lacht sie, ganz kurz, und wischt sich mit dem Handrücken über die Augen."
+     ],
+     "wenn": [
+      "bp_vierzig"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Iss das. Dann reden wir."
+    }
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy sortiert Kassetten nach Farben. Sie braucht etwas für die Hände."
+   ],
+   "themen": [
+    {
+     "id": "marcy_falk5",
+     "frage": "Kannten Sie die alte Dame aus Zimmer sieben?",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Beim zweiten Besuch habe ich neben ihr gesessen. Sie hat meinen Rekorder angesehen, sehr lange. „Wer alles aufnimmt, muss auch alles senden“, hat sie gesagt."
+      },
+      {
+       "wer": "marcy",
+       "text": "Ich dachte, das ist ein Scherz. Sie hat aber gar nicht gelacht."
+      }
+     ],
+     "wenn": [
+      "f_falk"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Ich überlege noch."
+    },
+    {
+     "wer": "marcy",
+     "text": "Fragen Sie mich, wie sich das anfühlt. Das fragt mich nämlich nie jemand."
+    },
+    "Du fragst nicht. Du schreibst es auch nicht auf. Es fällt dir erst auf, als du schon weitergegangen bist."
+   ]
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale zählt an den Fingern etwas ab und verrechnet sich."
+   ],
+   "themen": [
+    {
+     "id": "dale_houston4",
+     "frage": "Du gibst ihm die Hand. Nur einmal.",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Eine Stunde! Fast! Mein Chef redet wirklich gern! Wir haben über … über Rasenmäher geredet!"
+      },
+      "Er schwitzt Pfefferminz. Du sagst nichts. Er kommt als Nächster dran, und er weiß es."
+     ],
+     "wenn": [
+      "bp_vermittlung"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Das ist mein gutes Recht! Glaube ich!"
+    },
+    {
+     "wer": "dale",
+     "text": "Kennen Sie sich mit Hausbooten aus? Nein? Gut!"
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_toby",
+   "person": "toby",
+   "titel": "Keine Sekunde weg",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Toby rührt in der Milch. Es ist nichts darin, was man rühren müsste."
+     ],
+     "hilfe": "Um acht nach zwölf hat es geklingelt. Wer hätte abheben müssen?",
+     "behauptungen": [
+      {
+       "text": "Das Fax kam um acht vor zwölf.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Da war ich noch da. Also, da war ich da. Wie immer."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich war die ganze Nacht hier. Keine Sekunde weg.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Wirklich nicht. Ich schwöre es bei meiner Gitarre."
+        }
+       ],
+       "bruch": [
+        "Du legst den vierten Zettel neben das Glas. „Zimmer drei klingelt. Niemand hebt ab.“",
+        {
+         "wer": "toby",
+         "text": "Oh. Das druckt der? Das druckt der ja wirklich. Alles."
+        }
+       ],
+       "bricht": [
+        "bp_vermittlung"
+       ]
+      },
+      {
+       "text": "Zimmer drei hat mit Houston telefoniert.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Ich habe ihn verbunden. Mehr weiß ich nicht, ich höre nie mit. Nur aus Versehen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "toby",
+       "text": "Gut. Ich war weg. Eine Viertelstunde. Von fünf nach zwölf bis zwanzig nach. Ich dachte, bei dem Wetter ruft sowieso keiner an."
+      },
+      {
+       "wer": "toby",
+       "text": "Mir war warm. Ich wollte Luft."
+      }
+     ],
+     "hilfe": "Was lag trocken in der Tasche, als alles andere nass war?",
+     "behauptungen": [
+      {
+       "text": "Ich bin über das Pooldeck gelaufen und wieder zurück.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Gelaufen, geflogen. Es ist schwer zu sagen bei dem Wind."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Meine Reisetasche steht immer in der Waschküche.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Gepackt. Seit April. Dottie wäscht einmal im Monat alles durch und packt es wieder ein."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe nur nachgesehen, ob sie trocken steht.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Ehrlich. Ich habe nur geguckt."
+        }
+       ],
+       "bruch": [
+        "Du legst die Kassettenhülle auf das Schaltbrett. Sie klappert. Toby sieht sie an, als wäre sie ein Gedicht, das er selbst geschrieben hat.",
+        {
+         "wer": "toby",
+         "text": "Aus dem Trinkgeldglas. Vierzig Dollar. Ich wollte um sechs den Bus nehmen, sobald die Brücke aufgeht. Weil er doch gesagt hat, dass ich ihn vergessen kann."
+        }
+       ],
+       "bricht": [
+        "bp_vierzig"
+       ]
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "toby",
+       "text": "Und dann hat er dagelegen. Und ich hatte das Geld schon in der Tasche. Wissen Sie, wie sich das anfühlt? Ich habe vierzig Dollar von jemandem gestohlen, der mir seinen Mantel geschenkt hätte."
+      },
+      "Toby will die Milch wegschieben. Du schiebst sie zurück."
+     ],
+     "hilfe": "Er war um zehn nach zwölf auf dem Pooldeck. Und dann hört er auf zu reden.",
+     "behauptungen": [
+      {
+       "text": "Ich bin am Becken entlang, unter den Palmen.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Immer von Baum zu Baum. Wie ein Eichhörnchen mit Schulden."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und vor Zimmer sieben war … nichts. Da war nichts.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Es war dunkel. Es hat geblitzt. Ich habe nichts gesehen."
+        }
+       ],
+       "bruch": [
+        "Du stellst ihm deine eigene Tasse hin. Er trinkt sonst keinen Kaffee. Er nimmt einen Schluck und verzieht das Gesicht, und dann redet er.",
+        {
+         "wer": "toby",
+         "text": "Es hat geblitzt, und da standen zwei Stiefel. Unter dem Vordach. Schwarz und nass, mit so einem schrägen Absatz. Der Rest war dunkel. Ich dachte: Schön, da ist noch einer wach."
+        }
+       ],
+       "bricht": [
+        "bp_kaffee"
+       ]
+      },
+      {
+       "text": "Zurück bin ich durch die Rezeption gerannt.",
+       "mehr": [
+        {
+         "wer": "toby",
+         "text": "Um zwanzig nach. Da lag das Fax noch da. Ich habe es eine halbe Stunde lang angesehen. Dann habe ich es zerrissen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "bp_vermittlung",
+    "bp_vierzig"
+   ],
+   "gibt": [
+    "bp_toby_stiefel"
+   ],
+   "falsch": [
+    {
+     "wer": "toby",
+     "text": "Das ist eine andere Strophe."
+    },
+    {
+     "wer": "toby",
+     "text": "Das klingt gut, aber es stimmt nicht."
+    },
+    {
+     "wer": "toby",
+     "text": "Nein. Es war etwas anderes. Es war weiter unten."
+    }
+   ],
+   "abbruch": [
+    "Toby setzt den Kopfhörer auf und wippt mit dem Fuß, ganz ohne Takt. Du trinkst den Rest der Milch selbst. Dann holst du neue."
+   ],
+   "ende": [
+    {
+     "wer": "toby",
+     "text": "Ich habe nicht gefragt, wer da steht. Ich hätte nur „Hallo“ sagen müssen."
+    },
+    "Du kennst diesen Satz. Du hast ihn heute Nacht schon selbst gedacht, an der Theke, neben einer kalten Tasse."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_abfluss",
+   "art": "handgriff",
+   "titel": "Was im Sieb steckt",
+   "text": [],
+   "hilfen": [
+    "Der große Schwan in der Mitte liegt genau über dem Sieb. Zieh ihn weg."
+   ],
+   "geloest": [
+    "Das Wasser läuft ab. In deiner Hand liegt ein nasser Klumpen Papier."
+   ],
+   "szene": {
+    "titel": "Was im Sieb steckt",
+    "auftrag": "Zieh weg, was auf dem Abfluss liegt, und sieh nach, was ihn verstopft.",
+    "handgriff": "nahaufnahme",
+    "grund": "wasser",
+    "grundfarbe": "7fb0b8",
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 50,
+      "y": 50,
+      "gross": 1.1,
+      "dreh": 12,
+      "farbe": "f2efe6",
+      "id": "klumpen",
+      "name": "Ein Klumpen aus dünnem Papier",
+      "text": "Es glänzt auf einer Seite. So glänzt nur Faxpapier. Jemand hat es zerrissen und zusammengeknüllt, und dann hat es aufgegeben."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 50,
+      "y": 47,
+      "gross": 1.9,
+      "dreh": -8,
+      "farbe": "f7f4ec",
+      "lose": true,
+      "ueber": "klumpen",
+      "text": "Ein Schwan. Aufgeweicht sieht er aus wie ein Mensch, der die Arme hängen lässt."
+     },
+     {
+      "was": "socken",
+      "x": 24,
+      "y": 32,
+      "gross": 1.0,
+      "dreh": 20,
+      "farbe": "c06a4a",
+      "lose": true,
+      "text": "Eine Socke mit Noten darauf. In der Socke steckt ein Plektrum."
+     },
+     {
+      "was": "knopf",
+      "x": 76,
+      "y": 70,
+      "gross": 0.7,
+      "dreh": 0,
+      "farbe": "e9d25a",
+      "text": "Ein gelber Knopf von Dotties Kittel. Er sucht sie seit dem Frühjahr."
+     },
+     {
+      "was": "bleistift",
+      "x": 74,
+      "y": 28,
+      "gross": 1.0,
+      "dreh": 60,
+      "lose": true,
+      "text": "Ein Bleistift, an beiden Enden angekaut. So kaut man bei der zweiten Strophe."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_toby",
+   "titel": "Man reißt keine Zettel durch",
+   "text": [
+    "Toby und Frank stehen im Foyer. Toby flüstert. Frank redet so leise wie immer."
+   ],
+   "hilfen": [
+    "Der Schrank steht links neben der Glastür. Bleib dahinter.",
+    "Beweg dich nur, wenn draußen etwas scheppert."
+   ],
+   "geloest": [
+    "Frank legt Toby kurz die Hand auf den Kopf, wie man einen Hut zurechtrückt. Dann geht er wieder hinaus in den Regen."
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "im_foyer",
+    "leute": [
+     "toby",
+     "frank"
+    ],
+    "schwer": "mittel",
+    "ich": "6.5/8.5",
+    "saetze": [
+     {
+      "wer": "toby",
+      "text": "Ich habe den unteren Teil abgerissen, Mister Kowalski. Weil Ihr Name draufsteht."
+     },
+     {
+      "wer": "frank",
+      "text": "Wo ist er?"
+     },
+     {
+      "wer": "toby",
+      "text": "In meiner Tasche. Bei den Socken. Und dann kam das Wasser."
+     },
+     {
+      "wer": "frank",
+      "text": "Dann hol ihn heraus und gib ihn Lenz."
+     },
+     {
+      "wer": "toby",
+      "text": "Aber dann denken alle, dass Sie … Sie haben mir das Fahren beigebracht!"
+     },
+     {
+      "wer": "frank",
+      "text": "Dann denken sie das. Man reißt keine Zettel durch, Toby. Das geht nie gut aus."
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "frank",
+     "text": "Kommen Sie ruhig heraus, Lenz. Der Schrank ist zu schmal für uns alle."
+    }
+   ]
+  },
+  {
+   "id": "r_fax",
+   "art": "handgriff",
+   "titel": "Die untere Hälfte",
+   "text": [],
+   "hilfen": [
+    "Fang mit den Rändern an. Oben ist die Kante schief gerissen.",
+    "Antippen dreht einen Schnipsel."
+   ],
+   "geloest": [
+    "„Kowalski, Frank.“ Der Name, den Toby nicht zeigen wollte."
+   ],
+   "szene": {
+    "titel": "Die untere Hälfte",
+    "auftrag": "Leg die Schnipsel zusammen. Vorsicht, das Papier wird an der Wärme grau.",
+    "handgriff": "brief",
+    "teile": 9,
+    "rand": "gerissen",
+    "tinte": "2a2a30",
+    "text": "in der Sache gegen Kowalski, Frank.\nEr ist seit März vom Dienst beurlaubt.\nEs geht um Umschläge.\nBringen Sie alle Aufzeichnungen mit,\nvom ersten bis zum letzten Blatt.",
+    "gruss": "Dienstaufsicht Miami",
+    "stellen": [
+     {
+      "id": "blatt",
+      "name": "Bis zum letzten Blatt",
+      "text": "Sie wollten alles lesen, von vorn bis hinten. Du unterstreichst es. Du weißt noch nicht, warum.",
+      "worte": "vom ersten bis zum letzten Blatt."
+     }
+    ],
+    "frage": "In welcher Zeile steht, wie viel sie lesen wollten?",
+    "ende": "Die Risse passen an die obere Hälfte wie ein Schlüssel. Jetzt ist es ein ganzes Fax. Es ist das erste ganze Blatt heute Nacht."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_rolle",
+   "art": "reihe",
+   "titel": "Eine Nacht auf Zetteln",
+   "text": [
+    "Die Uhrzeiten sind verwischt. Was kam zuerst?"
+   ],
+   "hilfen": [
+    "Um neunzehn vor zwölf fing Dale an zu telefonieren. Das Fax kam um acht vor zwölf.",
+    "Das Gespräch dauerte nur zwei Minuten. Danach war es schon vorbei.",
+    "Um Viertel nach zwölf flackerte das Licht. Kurz davor hat es geklingelt, und niemand kam."
+   ],
+   "geloest": [
+    "Zwei Dinge stehen auf diesen Zetteln. Dale hat keine Stunde telefoniert, sondern zwei Minuten. Und um acht nach zwölf saß niemand an der Vermittlung."
+   ],
+   "teile": [
+    "Zimmer drei verlangt Houston. Verbunden.",
+    "Houston ist weg. Leitung tot.",
+    "Fax für Büro. Dringend.",
+    "Zimmer drei klingelt. Niemand hebt ab.",
+    "Strom weg, Strom da, dreimal.",
+    "Zimmer drei wählt noch einmal Houston."
+   ]
+  },
+  {
+   "id": "r_kiste",
+   "art": "handgriff",
+   "titel": "Noch nicht vermisst",
+   "text": [],
+   "hilfen": [
+    "Unter dem rosa Badetuch liegt etwas Rundes.",
+    "Die Handschuhe sind klein und grau. Links."
+   ],
+   "geloest": [
+    "Du ziehst das Farbband ein Stück von der Spule und hältst es gegen die Lampe. Kleine helle Buchstaben, einer nach dem anderen.",
+    "„Zimmer sieben hat den schönsten Blick.“ Den Satz kennst du. So stand er im Prospekt. Nur geht er hier weiter."
+   ],
+   "szene": {
+    "titel": "Noch nicht vermisst",
+    "auftrag": "Such, was Miss Falk gehört hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "b7a88c",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "handschuh",
+      "x": 20,
+      "y": 60,
+      "gross": 1.2,
+      "dreh": -14,
+      "farbe": "8a8a90",
+      "id": "handschuhe",
+      "name": "Graue Handschuhe",
+      "text": "Sehr klein, aus Wolle. Innen steht mit Tinte: „G. F.“ Der rechte Zeigefinger ist innen ganz glatt. So wird ein Handschuh, wenn man oft eine Schere hält."
+     },
+     {
+      "was": "farbband",
+      "x": 66,
+      "y": 62,
+      "gross": 1.4,
+      "dreh": 18,
+      "id": "band",
+      "name": "Ein altes Farbband",
+      "text": "Für eine deutsche Reiseschreibmaschine. Es ist nur einmal benutzt worden. Darum kann man noch lesen, was darauf getippt wurde."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 66,
+      "y": 58,
+      "gross": 1.7,
+      "dreh": 6,
+      "farbe": "e7a7b9",
+      "lose": true,
+      "ueber": "band",
+      "text": "Ein rosa Badetuch: „Gestohlen im Hotel Fontana.“ Hier wurde es verloren. Es gibt eine Gerechtigkeit."
+     },
+     {
+      "was": "brille",
+      "x": 26,
+      "y": 26,
+      "gross": 1.0,
+      "dreh": -10,
+      "lose": true,
+      "text": "Eine Lesebrille. Dottie hat sie aufprobiert und seitdem in Gebrauch, nur montags."
+     },
+     {
+      "was": "schachfigur",
+      "x": 80,
+      "y": 26,
+      "gross": 0.9,
+      "dreh": 70,
+      "text": "Ein weißes Pferd. In Zimmer zwei spielt seit neunzehnhundertvierundachtzig jemand mit einem Salzstreuer weiter."
+     },
+     {
+      "was": "ohrring",
+      "x": 50,
+      "y": 32,
+      "gross": 0.8,
+      "dreh": 0,
+      "text": "Ein Ohrring. Der zweite liegt in einer anderen Kiste in einem anderen Motel. Dottie ist sich da sicher."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schwaene",
+   "art": "schloss",
+   "titel": "Wie viele sind es?",
+   "text": [
+    "„Schwäne, Stand Ostern: neuntausendachthundert. Seitdem fünfzehn Wochen, jede Woche zwölf. Diese Woche schon sechzehn, wegen Delia!“"
+   ],
+   "hilfen": [
+    "Fünfzehn mal zwölf sind hundertachtzig.",
+    "Neuntausendachthundert und hundertachtzig. Dann noch sechzehn."
+   ],
+   "geloest": [
+    "Neuntausendneunhundertsechsundneunzig. Du siehst lange auf diese Zahl. Dann auf Dottie.",
+    {
+     "wer": "ich",
+     "text": "„Dottie, deine Schwäne sind gezählt.“"
+    },
+    {
+     "wer": "dottie",
+     "text": "Ja, das hat er gesagt. Warum … Oh."
+    },
+    "Sie nimmt die Brille für montags heraus und setzt sie auf. Sie fährt mit dem Finger über die Striche. Achtzehn Jahre.",
+    {
+     "wer": "dottie",
+     "text": "Er hat sie gezählt. Kindchen, er hat sie alle gezählt!"
+    }
+   ],
+   "loesung": "9996"
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_wasser",
+   "text": "Das Wasser muss weg, bevor Dottie schwimmen lernt.",
+   "hilfen": [
+    "In der Mitte vom Boden ist ein Abfluss. Er ist verstopft.",
+    "Zieh alles zur Seite, was darauf liegt."
+   ],
+   "fertig": [
+    "bp_fax_klumpen"
+   ]
+  },
+  {
+   "id": "z_tasche",
+   "text": "Rette Tobys Reisetasche.",
+   "hilfen": [
+    "Sie treibt vor den Spülbecken, rechts in der Waschküche."
+   ],
+   "fertig": [
+    "bp_vierzig"
+   ]
+  },
+  {
+   "id": "z_foyer",
+   "text": "Toby redet in der Rezeption mit jemandem. Sehr leise.",
+   "hilfen": [
+    "Geh über das Pooldeck und bleib hinter dem Schrank neben der Glastür."
+   ],
+   "wenn": [
+    "ereignis:e_trocken"
+   ],
+   "fertig": [
+    "raetsel:l_toby"
+   ]
+  },
+  {
+   "id": "z_fax",
+   "text": "Trockne das Papier aus dem Abfluss und leg es zusammen.",
+   "hilfen": [
+    "Der Trockner in der Waschküche ist warm."
+   ],
+   "wenn": [
+    "bp_fax_klumpen"
+   ],
+   "fertig": [
+    "bp_fax_unten"
+   ]
+  },
+  {
+   "id": "z_rolle",
+   "text": "Die Vermittlung schreibt jede Verbindung mit. Bring die Zettel in Ordnung.",
+   "hilfen": [
+    "Toby sitzt davor. Die Zettel hängen an einem Nagel daneben.",
+    "Das Fax kam um acht vor zwölf. Geflackert hat es um Viertel nach."
+   ],
+   "wenn": [
+    "raetsel:l_toby"
+   ],
+   "fertig": [
+    "bp_vermittlung"
+   ]
+  },
+  {
+   "id": "z_toby",
+   "text": "Setz dich zu Toby. Bring Milch mit.",
+   "hilfen": [
+    "„Keine Sekunde weg“, hat er gesagt. Leg die Zettel daneben."
+   ],
+   "wenn": [
+    "bp_vermittlung",
+    "bp_vierzig"
+   ],
+   "fertig": [
+    "verhoer:v_toby"
+   ]
+  },
+  {
+   "id": "z_kiste",
+   "text": "Dottie hebt alles auf. Sieh dir ihre Fundkiste an.",
+   "hilfen": [
+    "Erst fragt man höflich nach Zimmer sieben. Oder man stellt Kaffee hin.",
+    "In der Kiste liegt ein altes Farbband. Darauf kann man lesen."
+   ],
+   "wenn": [
+    "ereignis:e_trocken"
+   ],
+   "fertig": [
+    "bp_farbband"
+   ]
+  },
+  {
+   "id": "z_schwaene",
+   "text": "An der Tür vom Wäscheschrank stehen Zahlen. Es ist nicht Dotties Schrift.",
+   "hilfen": [
+    "Neuntausendachthundert waren es an Ostern. Dann jede Woche zwölf dazu.",
+    "Rechne zuerst fünfzehn mal zwölf."
+   ],
+   "wenn": [
+    "bp_farbband"
+   ],
+   "fertig": [
+    "bp_ganz_dottie"
+   ]
+  },
+  {
+   "id": "z_frank4",
+   "text": "Auf dem Fax steht ein Name. Stell ihm eine Tasse hin.",
+   "hilfen": [
+    "Frank ist wieder draußen am Becken."
+   ],
+   "wenn": [
+    "bp_fax_unten",
+    "verhoer:v_toby"
+   ],
+   "fertig": [
+    "f_frank_fax"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib Seite drei.",
+   "hilfen": [
+    "Oben auf dem Bild liegt dein Notizbuch."
+   ],
+   "wenn": [
+    "verhoer:v_toby",
+    "bp_ganz_dottie",
+    "f_frank_fax",
+    "f_gus_schlaf"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "z_gus",
+   "text": "Gus sieht dich nicht an. Setz dich zu ihm.",
+   "hilfen": [
+    "Er steht noch in der Waschküche, mit einem Eimer, den niemand mehr braucht."
+   ],
+   "wenn": [
+    "ereignis:e_trocken"
+   ],
+   "fertig": [
+    "f_gus_schlaf"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "room7_pool",
+   "fehlt": [
+    "Abgeschlossen. Der Wind hat Luckys Hut von innen gegen die Tür geweht. Man hört ihn leise klopfen."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "room6_pool",
+   "fehlt": [
+    "Zimmer sechs ist abgeschlossen. Frank hat den Knauf mit einem Gummiband gesichert. Das macht er überall."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "waschmaschine",
+   "zeilen": [
+    "Sie steht im Wasser und wäscht zum ersten Mal sich selbst."
+   ]
+  },
+  {
+   "id": "buegeltisch",
+   "zeilen": [
+    "Er steht auf vier Eimern. Dottie sieht dich an. Du bist nass. Du gehst einen Schritt zurück."
+   ]
+  },
+  {
+   "id": "limoautomat",
+   "zeilen": [
+    "Du drückst auf Limone. Es kommt Limone. Du siehst dich um, aber niemand hat es gesehen."
+   ]
+  },
+  {
+   "id": "sofa_1_12",
+   "zeilen": [
+    "Zwischen den Polstern steckt wieder eine Badekappe. Es ist eine andere."
+   ]
+  },
+  {
+   "id": "fridge_22_7",
+   "zeilen": [
+    "Die weiße Schachtel ist noch da. Jemand hat ein Ohr daran gehalten, man sieht den Abdruck im Reif."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_trocken",
+   "zeilen": [
+    "Dottie steigt von der Waschmaschine. Sie hebt einen Schwan auf, wringt ihn aus und setzt ihn auf den Trockner. Dann den nächsten.",
+    {
+     "wer": "gus",
+     "text": "Der Abfluss heißt Kostas. Er ist sonst sehr zuverlässig."
+    },
+    "Durch die offene Tür siehst du Toby. Er sitzt nicht mehr an der Vermittlung. Er steht im Foyer, und vor ihm steht jemand, der einen Kopf größer ist."
+   ],
+   "wenn": [
+    "bp_fax_klumpen",
+    "bp_vierzig"
+   ],
+   "titel": "Nach der Flut",
+   "zu": [
+    24.5,
+    3.5
+   ],
+   "personen": {
+    "toby": [
+     4.5,
+     11.5
+    ],
+    "frank": [
+     3.5,
+     11.5
+    ],
+    "gus": [
+     26.5,
+     4.5
+    ]
+   }
+  },
+  {
+   "id": "e_foyer",
+   "zeilen": [
+    "Toby setzt sich an die Vermittlung und setzt den Kopfhörer auf. Dann setzt er ihn wieder ab. Er sieht, dass deine Hosenbeine nass sind, und wird rot."
+   ],
+   "wenn": [
+    "raetsel:l_toby"
+   ],
+   "titel": "Milch",
+   "personen": {
+    "toby": "an_der_vermittlung",
+    "frank": "am_beckenrand"
+   }
+  },
+  {
+   "id": "e_farbband",
+   "zeilen": [
+    "Im März lag ein Prospekt in deinem Briefkasten, mit einem einzigen Satz. Du hast ihn für Werbung gehalten. Es war der Anfang von einem Brief.",
+    "Jemand hat den Rest abgeschnitten. Und du hast nicht gefragt. Du hast vier Monate gewartet und einen Badeanzug gekauft.",
+    {
+     "wer": "dottie",
+     "text": "Kindchen? Sie sehen aus, als hätten Sie Post bekommen."
+    },
+    "Sie macht den Wäscheschrank auf, um dir ein trockenes Handtuch zu geben. Innen an der Tür steht etwas mit Bleistift."
+   ],
+   "wenn": [
+    "bp_farbband"
+   ],
+   "titel": "Ein Brief, kein Prospekt"
+  },
+  {
+   "id": "e_gezaehlt",
+   "zeilen": [
+    "Dottie setzt sich auf die Kiste. Dann steht sie wieder auf und nimmt ein Handtuch vom Stapel. Sie faltet sehr langsam.",
+    {
+     "wer": "dottie",
+     "text": "Und was ist bei zehntausend?"
+    },
+    {
+     "wer": "ich",
+     "text": "Das hat er nicht mehr gesagt."
+    },
+    "In deinem Notizbuch stehen noch sechs solcher Sätze. Du hast sie alle für böse gehalten. Du bist auf einmal nicht mehr sicher."
+   ],
+   "wenn": [
+    "bp_ganz_dottie"
+   ],
+   "titel": "Vier noch"
+  }
+ ],
+ "bericht": {
+  "titel": "Seite drei",
+  "saetze": [
+   "Toby war von fünf nach zwölf bis {bis} nicht an der Vermittlung. Er brachte {geld} in seine Tasche.",
+   "Vor Zimmer sieben sah er im Blitz {gesehen}. Dale hat {houston} mit Houston telefoniert.",
+   "„Deine Schwäne sind gezählt“ war {satz}."
+  ],
+  "hilfen": [
+   "Toby hat dir gesagt, wie lange er fort war.",
+   "Die Zettel sagen, wann die Leitung nach Houston tot war.",
+   "Lucky hat wirklich gezählt. Mit Bleistift."
+  ],
+  "luecken": {
+   "bis": {
+    "liste": "bis4",
+    "wort": 1
+   },
+   "geld": {
+    "liste": "geld4",
+    "wort": 0
+   },
+   "gesehen": {
+    "liste": "gesehen4",
+    "wort": 2
+   },
+   "houston": {
+    "liste": "houston4",
+    "wort": 0
+   },
+   "satz": {
+    "liste": "satz4",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "bis4": [
+    {
+     "text": "zehn nach zwölf"
+    },
+    {
+     "text": "zwanzig nach zwölf"
+    },
+    {
+     "text": "halb eins"
+    }
+   ],
+   "geld4": [
+    {
+     "text": "vierzig Dollar"
+    },
+    {
+     "text": "dreihundert Dollar"
+    },
+    {
+     "text": "das Notizbuch"
+    }
+   ],
+   "gesehen4": [
+    {
+     "text": "einen hellen Anzug"
+    },
+    {
+     "text": "eine Taschenlampe"
+    },
+    {
+     "text": "nasse Cowboystiefel"
+    }
+   ],
+   "houston4": [
+    {
+     "text": "zwei Minuten"
+    },
+    {
+     "text": "eine knappe Stunde"
+    },
+    {
+     "text": "keine Sekunde"
+    }
+   ],
+   "satz4": [
+    {
+     "text": "eine Kündigung"
+    },
+    {
+     "text": "eine Zählung"
+    },
+    {
+     "text": "eine Drohung"
+    }
+   ]
+  },
+  "wenn": [
+   "verhoer:v_toby",
+   "bp_ganz_dottie",
+   "f_frank_fax",
+   "f_gus_schlaf"
+  ]
+ }
+}

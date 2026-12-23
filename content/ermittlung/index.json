@@ -58,6 +58,17 @@
   "sendeschluss_05",
   "sendeschluss_06",
   "sendeschluss_07",
+  "sendeschluss_08",
+  "sendeschluss_09",
+  "blue_palm_01",
+  "blue_palm_02",
+  "blue_palm_03",
+  "blue_palm_04",
+  "blue_palm_05",
+  "blue_palm_06",
+  "blue_palm_07",
+  "blue_palm_08",
+  "blue_palm_09",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -706,6 +717,127 @@
     "en": "Lenz puts down two cups and says nothing. In twenty-five minutes the picture will go off all over the country. By then somebody should have told the truth, and somebody should have the courage to read it out."
    },
    "minuten": 45
+  },
+  "sendeschluss_08": {
+   "titel": {
+    "de": "Der Abspann",
+    "en": "The End Credits"
+   },
+   "untertitel": {
+    "de": "Der Fall ist gelöst, und das ganze Haus schläft. Fast. Ein Blatt ist zu kurz, eine Liste ist zu kurz, und auf einem Tonband stolpert eine Uhr. Heute Nachmittag war jemand hier, den keiner aufgeschrieben hat.",
+    "en": "The case is solved, and the whole building is asleep. Almost. A page is too short, a list is too short, and on a tape a clock stumbles. Somebody was here this afternoon, and nobody wrote it down."
+   },
+   "minuten": 50
+  },
+  "sendeschluss_09": {
+   "titel": {
+    "de": "Das ist lauter",
+    "en": "That Is Louder"
+   },
+   "untertitel": {
+    "de": "„Kommen Sie, wenn es taut“, hat Vera gesagt. Jetzt tropft es von jedem Dach. In deiner Tasche liegt ein ganzes Blatt, und auf der anderen Straßenseite packt jemand seine Scheren ein.",
+    "en": "“Come when it thaws,” Vera said. Now every roof is dripping. In your pocket is a whole page, and on the other side of the street somebody is packing up their scissors."
+   },
+   "minuten": 50
+  },
+  "blue_palm_01": {
+   "titel": {
+    "de": "Blue Pa",
+    "en": "Blue Pa"
+   },
+   "untertitel": {
+    "de": "Lenz macht Urlaub. Nicht arbeiten, nicht fragen, viel Wasser. Das Wasser kommt heute Abend.",
+    "en": "Lenz is on holiday. No work, no questions, plenty of water. The water is due tonight."
+   },
+   "minuten": 45
+  },
+  "blue_palm_02": {
+   "titel": {
+    "de": "Zimmer sieben",
+    "en": "Room Seven"
+   },
+   "untertitel": {
+    "de": "Es hat gepoltert, und du hast gewartet. Jetzt wartet jemand auf dich.",
+    "en": "There was a thud, and you waited. Now somebody is waiting for you."
+   },
+   "minuten": 45
+  },
+  "blue_palm_03": {
+   "titel": {
+    "de": "Eine Strophe zu wenig",
+    "en": "One Verse Short"
+   },
+   "untertitel": {
+    "de": "Zwei haben mit Lucky gestritten. Eine hat etwas genommen, und einer wurde etwas genommen.",
+    "en": "Two of them quarrelled with Lucky. One took something, and one had something taken."
+   },
+   "minuten": 60
+  },
+  "blue_palm_04": {
+   "titel": {
+    "de": "Schwäne zählen",
+    "en": "Counting Swans"
+   },
+   "untertitel": {
+    "de": "Vierzig Schwäne schwimmen. Einer hat mitgezählt, und niemand hat es gemerkt.",
+    "en": "Forty swans are swimming. Somebody has been keeping count, and nobody noticed."
+   },
+   "minuten": 50
+  },
+  "blue_palm_05": {
+   "titel": {
+    "de": "Pfefferminz",
+    "en": "Peppermint"
+   },
+   "untertitel": {
+    "de": "Er hat gelogen, er hat Stiefel, und er wollte weg. Es fehlt nur noch, dass er es war.",
+    "en": "He lied, he has boots, and he tried to leave. The only thing missing is that he did it."
+   },
+   "minuten": 45
+  },
+  "blue_palm_06": {
+   "titel": {
+    "de": "Das Auge",
+    "en": "The Eye"
+   },
+   "untertitel": {
+    "de": "Fünfunddreißig Minuten ohne Wind. Danach kommt die andere Hälfte.",
+    "en": "Thirty-five minutes without wind. After that comes the other half."
+   },
+   "minuten": 45
+  },
+  "blue_palm_07": {
+   "titel": {
+    "de": "Bis drei",
+    "en": "Up to Three"
+   },
+   "untertitel": {
+    "de": "Frank lügt nicht. Er sagt nur Sätze, hinter denen noch einer steht.",
+    "en": "Frank doesn’t lie. He only says sentences with another one standing behind them."
+   },
+   "minuten": 40
+  },
+  "blue_palm_08": {
+   "titel": {
+    "de": "Und jetzt kommt das Beste",
+    "en": "And Here Comes the Best Part"
+   },
+   "untertitel": {
+    "de": "Acht Leute hast du heute Nacht zum Reden gebracht. Jetzt bist du an der Reihe.",
+    "en": "Tonight you got eight people to talk. Now it is your turn."
+   },
+   "minuten": 55
+  },
+  "blue_palm_09": {
+   "titel": {
+    "de": "Bis neun",
+    "en": "Until Nine"
+   },
+   "untertitel": {
+    "de": "Die Brücke ist unten, der Himmel ist gewaschen, und am Beckenrand wartet jemand. Sie hat gesagt, bis wann.",
+    "en": "The bridge is down, the sky has been washed, and somebody is waiting by the pool. She has said until when."
+   },
+   "minuten": 50
   },
   "abendfrieden_01": {
    "titel": {
@@ -1477,6 +1609,104 @@
   "sd_streifen": "sendeschluss_07",
   "sd_gestaendnis": "sendeschluss_07",
   "blatt_sendeschluss_halb": "sendeschluss_07",
+  "sd_kante": "sendeschluss_08",
+  "sd_sechs": "sendeschluss_08",
+  "sd_weg": "sendeschluss_08",
+  "sd_tonband": "sendeschluss_08",
+  "blatt_sendeschluss_ganz": "sendeschluss_08",
+  "sd_ausschnitte": "sendeschluss_08",
+  "sd_falk": "sendeschluss_08",
+  "sd_schere": "sendeschluss_08",
+  "riss_sendeschluss": "sendeschluss_09",
+  "sd_brandt": "sendeschluss_09",
+  "sd_raender": "sendeschluss_09",
+  "sd_falk_ja": "sendeschluss_09",
+  "sd_verzeihung": "sendeschluss_09",
+  "buch_lenz": "sendeschluss_09",
+  "bp_prospekt": "blue_palm_01",
+  "bp_halb_ich": "blue_palm_01",
+  "bp_halb_toby": "blue_palm_01",
+  "bp_notizbuch": "blue_palm_01",
+  "bp_drei": "blue_palm_01",
+  "bp_rotes_licht": "blue_palm_01",
+  "bp_halb_dottie": "blue_palm_01",
+  "bp_kaffee": "blue_palm_01",
+  "bp_halb_gus": "blue_palm_01",
+  "bp_halb_marcy": "blue_palm_01",
+  "bp_aufnahme": "blue_palm_01",
+  "bp_handtuch": "blue_palm_01",
+  "bp_umschlag": "blue_palm_01",
+  "bp_zwei_finger": "blue_palm_02",
+  "bp_buch_weg": "blue_palm_02",
+  "bp_flamingo_weg": "blue_palm_02",
+  "bp_ring": "blue_palm_02",
+  "bp_absatz": "blue_palm_02",
+  "bp_teppich": "blue_palm_02",
+  "bp_vier_fuesse": "blue_palm_02",
+  "bp_alle_alibi": "blue_palm_02",
+  "bp_kalender": "blue_palm_02",
+  "bp_schachteln": "blue_palm_02",
+  "bp_licht_wagen": "blue_palm_02",
+  "bp_fax_oben": "blue_palm_02",
+  "bp_halb_sol": "blue_palm_02",
+  "bp_etikett": "blue_palm_03",
+  "bp_zwei_leere": "blue_palm_03",
+  "bp_viv_band": "blue_palm_03",
+  "bp_band_eins": "blue_palm_03",
+  "bp_halb_viv": "blue_palm_03",
+  "bp_schuldschein": "blue_palm_03",
+  "bp_ausreden": "blue_palm_03",
+  "bp_nagel": "blue_palm_03",
+  "bp_sol_behalt": "blue_palm_03",
+  "bp_ruths_sohn": "blue_palm_03",
+  "bp_fax_klumpen": "blue_palm_04",
+  "bp_vierzig": "blue_palm_04",
+  "bp_kleb_ihn": "blue_palm_04",
+  "bp_fax_unten": "blue_palm_04",
+  "bp_vermittlung": "blue_palm_04",
+  "bp_toby_stiefel": "blue_palm_04",
+  "bp_zimmer_drei": "blue_palm_04",
+  "bp_farbband": "blue_palm_04",
+  "bp_ganz_dottie": "blue_palm_04",
+  "bp_geburtstag": "blue_palm_05",
+  "bp_preisschild": "blue_palm_05",
+  "bp_dale_papiere": "blue_palm_05",
+  "bp_halb_dale": "blue_palm_05",
+  "bp_dale_wahr": "blue_palm_05",
+  "bp_frank_satz": "blue_palm_05",
+  "bp_dale_frei": "blue_palm_05",
+  "bp_hocker": "blue_palm_05",
+  "bp_leerer_sitz": "blue_palm_06",
+  "bp_flamingo": "blue_palm_06",
+  "bp_sieben_zu": "blue_palm_06",
+  "blatt_blue_palm_halb": "blue_palm_06",
+  "bp_wetter_stumm": "blue_palm_06",
+  "bp_funkbuch": "blue_palm_06",
+  "bp_buch_nass": "blue_palm_06",
+  "bp_foto_ruth": "blue_palm_06",
+  "bp_mitternacht": "blue_palm_06",
+  "bp_frank_vier": "blue_palm_07",
+  "bp_gestaendnis": "blue_palm_07",
+  "bp_bericht": "blue_palm_07",
+  "bp_kleines_e": "blue_palm_07",
+  "bp_jede_seite": "blue_palm_08",
+  "bp_liste": "blue_palm_08",
+  "bp_paket": "blue_palm_08",
+  "bp_ganze_saetze": "blue_palm_08",
+  "bp_schnitt": "blue_palm_08",
+  "bp_vier_minuten": "blue_palm_08",
+  "riss_blue_palm": "blue_palm_08",
+  "bp_zwei_finger_oben": "blue_palm_08",
+  "bp_archiv": "blue_palm_08",
+  "bp_brief_greta": "blue_palm_08",
+  "bp_seite_ganz": "blue_palm_08",
+  "bp_sechs_seiten": "blue_palm_09",
+  "blatt_blue_palm_ganz": "blue_palm_09",
+  "bp_brandts_brief": "blue_palm_09",
+  "bp_nachtrag": "blue_palm_09",
+  "bp_koffer_weg": "blue_palm_09",
+  "bp_seite_marcy": "blue_palm_09",
+  "buch_lenz_zwei": "blue_palm_09",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
@@ -1602,6 +1832,7 @@
   "gefaengnis_heute",
   "gefaengnis_kairo",
   "museum",
-  "paris"
+  "paris",
+  "tauwetter"
  ]
 }

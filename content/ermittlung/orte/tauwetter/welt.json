@@ -1,0 +1,10 @@
+{
+ "format": "welt/1",
+ "akte": "tauwetter",
+ "hinweis": "Eine schmale Straße im März. Es taut.",
+ "aussen": [
+  "strasse_tau",
+  "hinterhof_tau"
+ ],
+ "kulisse": "altstadt"
+}

@@ -1,0 +1,1465 @@
+{
+ "format": "ermittlung/1",
+ "id": "blue_palm_06",
+ "akte": "blue_palm",
+ "nr": 6,
+ "titel": "Das Auge",
+ "untertitel": "Fünfunddreißig Minuten ohne Wind. Danach kommt die andere Hälfte.",
+ "minuten": 60,
+ "start": [
+  20.5,
+  12.5
+ ],
+ "zeit": "nacht",
+ "wetter": false,
+ "braucht": [
+  "bp_kaffee",
+  "bp_umschlag",
+  "bp_toby_stiefel",
+  "bp_frank_satz",
+  "bp_hocker",
+  "bp_flamingo_weg",
+  "bp_buch_weg",
+  "bp_licht_wagen",
+  "bp_ruths_sohn"
+ ],
+ "ende": [
+  "bericht"
+ ],
+ "vorspann": [
+  "Viertel vor vier. Kein Wind. Kein Regen. Über dem Pool stehen Sterne, sehr viele, und alle sehen frisch gewaschen aus.",
+  "Einer nach dem anderen kommen sie heraus. Niemand sagt etwas. Viv hat noch das Handtuch um den Kopf. Gus hat die Mütze abgenommen.",
+  "„Das ist nur die Mitte“, sagt Frank. Er steht am Fensterladen, mit einem Hammer. „In einer halben Stunde kommt sie von der anderen Seite.“"
+ ],
+ "abspann": [
+  "Zwanzig nach vier. Du klappst das Notizbuch zu. In der Lounge zählt jemand leise Tassen.",
+  "Du nimmst zwei. Du hast sie die ganze Nacht für andere eingegossen, eine für dich und eine für den, der sich neben dich setzt. Diesmal bist du es, der sich dazusetzt.",
+  "Als du am Wagen bist, fällt der erste Tropfen in den Kaffee."
+ ],
+ "personen": {
+  "frank": [
+   20.5,
+   10.5
+  ],
+  "gus": [
+   18.5,
+   14.5
+  ],
+  "viv": [
+   14.5,
+   12.5
+  ],
+  "sol": [
+   11.5,
+   14.5
+  ],
+  "dottie": [
+   10.5,
+   7.5
+  ],
+  "toby": "an_der_telefonzelle",
+  "marcy": "am_beckenrand",
+  "dale": [
+   11.5,
+   11.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "bp_leerer_sitz",
+   "titel": "Nur saß keiner drin",
+   "text": "In Franks Wagen brannte um Viertel nach zwölf Licht. Gus hat hineingeleuchtet. Der Sitz war leer.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_wagen_offen",
+   "titel": "Der Wagen ist offen",
+   "text": "Frank hat es selbst gesagt. Er macht erst die Läden fertig, damit den anderen nichts passiert.",
+   "art": "aussage"
+  },
+  {
+   "id": "bp_flamingo",
+   "titel": "Der Flamingo lag im Becken",
+   "text": "Er hat eine zweite, neue Delle am Sockel. Jemand hat ihn nach der Tat ins tiefe Ende geworfen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_sieben_zu",
+   "titel": "Sieben Umschläge, alle zu",
+   "text": "Sie liegen in Franks Handschuhfach. Sechs sind von früher, der siebte ist von gestern Abend und sehr dick. Frank hat keinen davon je geöffnet.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "blatt_blue_palm_halb",
+   "titel": "Die Kassette in Franks Wagen",
+   "text": "Luckys Stimme. Auf dem Etikett steht mit Schreibmaschine: „Bitte gleich anhören. L.“",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Kowalski steht im Buch, von der ersten bis zur letzten Seite.",
+    "Montag gebe ich es ab."
+   ]
+  },
+  {
+   "id": "bp_wetter_stumm",
+   "titel": "Der Sender war stumm",
+   "text": "Der Mast vom Wetterdienst ist um zwei vor zwölf gebrochen. Bis halb vier konnte niemand etwas hören.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "bp_funkbuch",
+   "titel": "Drei erfundene Zeilen",
+   "text": "In Franks Funkbuch stehen Einträge von zehn, fünfzehn und zwanzig nach zwölf. Da war der Sender schon stumm.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_sechs_offen",
+   "titel": "Zimmer sechs ist offen",
+   "text": "Frank hat gestern Abend ein neues Schloss eingebaut.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "bp_buch_nass",
+   "titel": "Das Notizbuch lag in Zimmer sechs",
+   "text": "Nass und verklebt, unter einer Wolldecke in Franks Schrank. Auf der ersten und auf der letzten Seite steht „Kowalski“. Der Rest lässt sich nicht öffnen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_foto_ruth",
+   "titel": "Ruth und Frankie",
+   "text": "Ein Foto vom März achtundvierzig. Der kleine Junge hält drei Finger hoch.",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "bp_mitternacht",
+   "titel": "So war es",
+   "text": "Um zwei vor zwölf hört Frank die Kassette. Um zehn nach steht er vor Zimmer sieben. Danach wirft er den Flamingo ins Becken und versteckt das Buch bei sich. Das Licht im Wagen lässt er an.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_wartet",
+   "titel": "Er wartet",
+   "text": "Frank sitzt in seinem Wagen. Die Beifahrertür steht offen.",
+   "art": "gedanke",
+   "amRand": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "becken6",
+   "ort": "am_skimmer",
+   "titel": "Das Becken",
+   "text": [
+    "Sechs Liegen, ein Sonnenschirm und die gesamte Zimmerpflanze aus dem Foyer. Darunter, sehr tief, schimmert es rosa."
+   ],
+   "wenn": [
+    "!bp_flamingo"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "Hinunterleuchten",
+     "zeilen": [
+      "Gus holt ihn mit dem Kescher heraus. Es dauert, und er redet die ganze Zeit mit ihm. „Perikles“, sagt er. „Mein Guter. Was haben sie mit dir gemacht?“"
+     ],
+     "gibt": [
+      "bp_flamingo"
+     ],
+     "raetsel": "r_becken"
+    }
+   ]
+  },
+  {
+   "id": "wagen6",
+   "ort": "franks_wagen",
+   "titel": "Franks Wagen",
+   "text": [
+    "Die Fahrertür ist nur angelehnt. Auf dem Beifahrersitz liegt ein Kissen. Lucky hat es ihm geschenkt, man sieht es an der Aufschrift: „Das Haus gewinnt.“"
+   ],
+   "wenn": [
+    "f_wagen_offen"
+   ],
+   "handgriffe": [
+    {
+     "id": "fach",
+     "text": "Das Handschuhfach öffnen",
+     "zeilen": [],
+     "gibt": [
+      "bp_sieben_zu"
+     ],
+     "raetsel": "r_fach"
+    },
+    {
+     "id": "funk",
+     "text": "Das Funkgerät einschalten",
+     "zeilen": [
+      "Du hörst den Satz zweimal. Zwei vor zwölf. Danach war bis halb vier nichts als Rauschen."
+     ],
+     "gibt": [
+      "bp_wetter_stumm"
+     ],
+     "raetsel": "r_funk6"
+    },
+    {
+     "id": "buch",
+     "text": "Franks Heft aufschlagen",
+     "zeilen": [],
+     "gibt": [
+      "bp_funkbuch"
+     ],
+     "wenn": [
+      "bp_wetter_stumm"
+     ],
+     "raetsel": "r_funkbuch"
+    },
+    {
+     "id": "radio",
+     "text": "Die Kassette im Autoradio abspielen",
+     "zeilen": [
+      "Sie steckt noch halb darin. Darauf klebt ein Etikett, sauber mit der Maschine getippt: „Bitte gleich anhören. L.“",
+      "Es rauscht. Dann ist Lucky im Wagen. So nah, dass du dich umdrehst.",
+      {
+       "wer": "lucky",
+       "text": "Kowalski steht im Buch, von der ersten bis zur letzten Seite. Montag gebe ich es ab."
+      },
+      "Klick. Mehr ist nicht darauf. Keine Pause, kein „und jetzt kommt das Beste“. Es klingt fertig.",
+      "Du spielst es noch einmal. Es ist der erste Satz von Lucky, der ein Ende hat. Du schreibst ihn auf. Dass dir daran etwas fehlt, schreibst du nicht auf."
+     ],
+     "gibt": [
+      "blatt_blue_palm_halb"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schloss6",
+   "ort": [
+    11.5,
+    7.5
+   ],
+   "titel": "Die Tür von Zimmer sechs",
+   "text": [
+    "Ein neues Schloss. Fünf Stifte. Du hast zwei Haarklammern und eine schlechte Meinung von dir selbst."
+   ],
+   "wenn": [
+    "bp_sieben_zu",
+    "!raetsel:r_schloss"
+   ],
+   "handgriffe": [
+    {
+     "id": "knacken",
+     "text": "Das Schloss öffnen",
+     "zeilen": [],
+     "gibt": [
+      "f_sechs_offen"
+     ],
+     "raetsel": "r_schloss"
+    }
+   ]
+  },
+  {
+   "id": "schrank6",
+   "ort": "am_kleiderschrank_6",
+   "titel": "Der Kleiderschrank",
+   "text": [
+    "Drei Hemden, eine Jacke, alles auf Abstand. Unten liegt eine graue Wolldecke, viel zu ordentlich gefaltet."
+   ],
+   "wenn": [
+    "raetsel:r_schloss"
+   ],
+   "handgriffe": [
+    {
+     "id": "decke",
+     "text": "Unter die Decke sehen",
+     "zeilen": [],
+     "gibt": [
+      "bp_buch_nass"
+     ],
+     "raetsel": "r_schrank6"
+    }
+   ]
+  },
+  {
+   "id": "liege6",
+   "ort": "an_der_sonnenliege",
+   "titel": "Die Liege mit dem Handtuch",
+   "text": [
+    "Von hier aus sieht man alles. Zimmer sechs und sieben, das Becken, den Parkplatz. Wer hier seit Mai gelegen hat, dem ist nichts entgangen. Der Gedanke ist neu. Du legst ihn beiseite."
+   ],
+   "wenn": [
+    "bp_funkbuch",
+    "bp_leerer_sitz",
+    "bp_flamingo",
+    "bp_buch_nass"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen",
+     "text": "Drei Salzstreuer aufstellen",
+     "zeilen": [
+      "Der letzte Salzstreuer steht wieder dort, wo er angefangen hat. Fünf vor halb eins. Das Licht im Wagen hat die ganze Zeit gebrannt."
+     ],
+     "gibt": [
+      "bp_mitternacht"
+     ],
+     "raetsel": "r_nacht"
+    }
+   ]
+  },
+  {
+   "id": "nachgehen6",
+   "ort": [
+    20.5,
+    14.5
+   ],
+   "titel": "Schritte",
+   "text": [
+    "Er geht nicht zur Lounge. Er geht zum Parkplatz."
+   ],
+   "wenn": [
+    "ereignis:e_hammer",
+    "!raetsel:l_frank"
+   ],
+   "handgriffe": [
+    {
+     "id": "nach",
+     "text": "Frank nachgehen",
+     "zeilen": [],
+     "gibt": [
+      "f_wartet"
+     ],
+     "raetsel": "l_frank"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus dreht den Kopf von einer Seite zur anderen, wie jemand, der seinen eigenen Garten sucht."
+   ],
+   "themen": [
+    {
+     "id": "gus_nur",
+     "frage": "Du stellst dich neben ihn und siehst in dieselbe Richtung.",
+     "zeilen": [
+      "Die Wagen stehen da. In einem brennt noch immer Licht. Niemand ruft nach Gus. Nichts kracht. Es gibt keinen Grund mehr, nicht weiterzureden.",
+      {
+       "wer": "gus",
+       "text": "In Franks Wagen war Licht. Um Viertel nach zwölf. Ich habe mit der Lampe draufgehalten."
+      },
+      {
+       "wer": "gus",
+       "text": "Nur saß keiner drin."
+      },
+      "Er sagt es ganz leise, als könnte es dann noch zurück. „Ich habe gedacht, er ist mal kurz austreten“, sagt er. „Bei dem Regen. Das habe ich mir den ganzen Abend gesagt.“"
+     ],
+     "gibt": [
+      "bp_leerer_sitz"
+     ]
+    },
+    {
+     "id": "gus_schild6",
+     "frage": "Er setzt die Mütze wieder auf.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Der hat mir an Ostern die Sicherung geschenkt. Für das Schild. In einer Kaugummihülle. „Damit du wieder mit ihm redest“, hat er gesagt."
+      }
+     ],
+     "wenn": [
+      "thema:gus_nur"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Sag mir lieber, was ich reparieren soll."
+    },
+    {
+     "wer": "gus",
+     "text": "Ein Witz? Jetzt? Ich weiß einen. Aber er ist nicht lustig."
+    }
+   ]
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank schlägt Nägel ein. Jeder braucht genau zwei Schläge. Er sieht dich kommen und nimmt den nächsten Nagel aus dem Mund."
+   ],
+   "themen": [
+    {
+     "id": "frank_wagen6",
+     "frage": "Du stehst da. Du hast keine Tasse dabei.",
+     "zeilen": [
+      "Er schlägt noch einen ein. Dann lässt er den Hammer sinken.",
+      {
+       "wer": "frank",
+       "text": "Der Wagen ist offen."
+      },
+      {
+       "wer": "ich",
+       "text": "Ich weiß."
+      },
+      {
+       "wer": "frank",
+       "text": "Sehen Sie nach. Ich mache hier fertig. Sonst fliegt denen nachher das Glas um die Ohren."
+      },
+      "Du gehst. Nach zehn Schritten drehst du dich um. Er sieht dir nicht nach. Er schlägt wieder Nägel ein. Zwei Schläge für jeden."
+     ],
+     "gibt": [
+      "f_wagen_offen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Zwanzig Minuten noch."
+    },
+    {
+     "wer": "frank",
+     "text": "Gehen Sie. Solange es still ist."
+    }
+   ],
+   "wenn": [
+    "!raetsel:l_frank"
+   ]
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv steht mit dem Kopf im Nacken da und singt einen einzigen Ton. Er geht hinauf und kommt nicht zurück."
+   ],
+   "themen": [
+    {
+     "id": "viv_stern",
+     "frage": "Du siehst auch hinauf.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Hörst du? Keine Wand. Ich habe seit sieben Jahren nicht mehr ohne Wand gesungen. Man klingt ganz klein. Das ist herrlich, Schätzchen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Pst. Der Himmel macht gerade eine Pause."
+    }
+   ]
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    "Sol trägt ein Tablett mit Tassen um das Becken. Neun Tassen. Sie hat es wieder vergessen."
+   ],
+   "themen": [
+    {
+     "id": "sol_neun",
+     "frage": "Du nimmst zwei.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Danke. Dann stimmt es wieder."
+      }
+     ]
+    },
+    {
+     "id": "sol_haus6",
+     "frage": "Sie sieht am Haus hinauf.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Das Dach hat gehalten. Vier Jahre Trinkgeld. Ich habe gerade zum ersten Mal gedacht: gut, dass ich es hineingesteckt habe. Ganz egal, wem es gehört."
+      }
+     ],
+     "wenn": [
+      "thema:sol_neun"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Trink. Es ist gerade so schön still."
+    }
+   ]
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie hat eine Leine zwischen zwei Palmen gespannt und hängt Laken auf."
+   ],
+   "themen": [
+    {
+     "id": "dottie_waesche6",
+     "frage": "In einer halben Stunde kommt der Sturm zurück.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Eben, Kindchen. Eine halbe Stunde Trockenwetter! Die lässt man nicht liegen."
+      }
+     ]
+    },
+    {
+     "id": "dottie_schild_sechs",
+     "frage": "Die zwei Schwäne sitzen auf seinem Kopfkissen.",
+     "zeilen": [
+      "Dottie hängt ein Laken auf, das schon hängt.",
+      {
+       "wer": "dottie",
+       "text": "So einer ist das. Der holt einen Schwan aus dem Regen. Kindchen, sagen Sie mir bitte, dass er es nicht war."
+      },
+      "Du sagst es nicht. Du reichst ihr eine Wäscheklammer."
+     ],
+     "wenn": [
+      "bp_buch_nass"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Halten Sie mal die andere Ecke."
+    }
+   ]
+  },
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby steht in der offenen Telefonzelle und sieht hinauf. Er wippt mit dem Fuß. Man hört es über den ganzen Parkplatz."
+   ],
+   "themen": [
+    {
+     "id": "toby_reim6",
+     "frage": "Schöne Nacht.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "„Das Auge schaut auf uns herab und fragt sich, was es übersehen hat.“ Das reimt sich gar nicht. Aber es stimmt."
+      }
+     ]
+    },
+    {
+     "id": "toby_schluessel6",
+     "frage": "Ich brauche den Schlüssel zu Zimmer sechs.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Der passt nicht mehr. Mister Kowalski hat gestern Abend das Schloss ausgetauscht. „Damit es nicht klappert“, hat er gesagt."
+      },
+      "Er zieht zwei Haarklammern aus der Jackentasche und legt sie dir in die Hand. „Die sind von Viv“, sagt er. „Ich habe nichts gesehen.“"
+     ],
+     "wenn": [
+      "bp_sieben_zu"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "Psst. Ich zähle Sterne. Bei zehntausend gibt es bestimmt auch etwas."
+    }
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy steht an der leeren Liege und hält ihr Mikrofon in die Luft. Sie nimmt gar nichts auf. Sie nimmt es sehr sorgfältig auf."
+   ],
+   "themen": [
+    {
+     "id": "marcy_stille",
+     "frage": "Du bist auch still.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Vierzig Sekunden. Kein Wind, keine Maschine, niemand sagt etwas. So etwas bekommt man nie wieder. Das sende ich eines Tages. Nachts, wenn alle zuhören."
+      }
+     ]
+    },
+    {
+     "id": "marcy_liege6",
+     "frage": "Sie sieht auf das Handtuch.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Sie hat gesagt, ich darf mir etwas wünschen, wenn ich fertig bin. „Fertig womit?“, habe ich gefragt. Da hat sie gelacht. „Mit dem Fragen“, hat sie gesagt."
+      }
+     ],
+     "wenn": [
+      "thema:marcy_stille"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Noch zehn Sekunden, bitte."
+    },
+    {
+     "wer": "marcy",
+     "text": "Jetzt haben Sie auf das Band geatmet. Das macht nichts. Das lasse ich drin."
+    }
+   ]
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale steht barfuß im Gras. Die Wildlederschuhe hält er in der Hand."
+   ],
+   "themen": [
+    {
+     "id": "dale_barfuss",
+     "frage": "Du siehst auf seine Füße.",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Das wollte ich immer schon machen. Es ist nass! Es ist wirklich sehr nass! Man kann sich gegen gar nichts versichern, wissen Sie das?"
+      },
+      "Er sieht aus wie jemand, dem gerade eine sehr schwere Tasche abgenommen wurde."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Einmal zur Begrüßung. Das reicht heute."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_becken",
+   "art": "handgriff",
+   "titel": "Auf dem Grund",
+   "text": [],
+   "hilfen": [
+    "Der gelbe Schirm in der Mitte verdeckt das meiste.",
+    "Danach die Lampe. Rosa sieht man unter Wasser nur, wenn man es anleuchtet."
+   ],
+   "geloest": [
+    "Man wirft keinen Flamingo ins Wasser. Es sei denn, man will nicht, dass ihn jemand ansieht."
+   ],
+   "szene": {
+    "titel": "Auf dem Grund",
+    "auftrag": "Schieb weg, was schwimmt, und leuchte bis zum Boden.",
+    "handgriff": "nahaufnahme",
+    "grund": "wasser",
+    "grundfarbe": "2f6f86",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "anhaenger",
+      "x": 56,
+      "y": 60,
+      "gross": 2.0,
+      "dreh": 24,
+      "farbe": "F08AA8",
+      "sicht": "lampe",
+      "id": "vogel",
+      "name": "Der Messingflamingo",
+      "text": "Er liegt auf der Seite, mit dem Kopf unter dem Flügel, als schliefe er. Am Sockel ist eine zweite Delle. Die ist neu."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 54,
+      "y": 56,
+      "gross": 2.1,
+      "dreh": 10,
+      "farbe": "f2c14e",
+      "lose": true,
+      "ueber": "vogel",
+      "text": "Der Sonnenschirm. Er hat es sich anders überlegt."
+     },
+     {
+      "was": "ahornblatt",
+      "x": 24,
+      "y": 30,
+      "gross": 1.3,
+      "dreh": -30,
+      "farbe": "5f8f4a",
+      "lose": true,
+      "text": "Ein Blatt von der Zimmerpflanze. Sie wollte immer schon einmal ans Wasser."
+     },
+     {
+      "was": "socken",
+      "x": 78,
+      "y": 34,
+      "gross": 1.0,
+      "dreh": 12,
+      "farbe": "d9553f",
+      "lose": true,
+      "text": "Die zweite Socke mit Noten. Sie war offenbar auf Tournee."
+     },
+     {
+      "was": "muenze",
+      "x": 30,
+      "y": 76,
+      "gross": 0.8,
+      "dreh": 0,
+      "text": "Ein Vierteldollar. Jemand hat sich etwas gewünscht. Du fragst dich, was."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_fach",
+   "art": "handgriff",
+   "titel": "Das Handschuhfach",
+   "text": [],
+   "hilfen": [
+    "Das Bündel liegt links, der dicke Umschlag rechts davon.",
+    "Der Faden hängt oben am Griff. Dafür brauchst du die Lupe."
+   ],
+   "geloest": [
+    "Sieben Umschläge, alle zu. Du hältst sie eine Weile in der Hand. Wer nimmt Geld und sieht nie nach, wie viel es ist?",
+    "Fremde Post macht man nicht auf. Du legst sie zurück."
+   ],
+   "szene": {
+    "titel": "Das Handschuhfach",
+    "auftrag": "Sieh nach, was Lucky ihm all die Freitage gegeben hat.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "4a4038",
+    "rahmen": "schublade",
+    "funde": [
+     {
+      "was": "buendel",
+      "x": 36,
+      "y": 50,
+      "gross": 1.7,
+      "dreh": -6,
+      "farbe": "efe4c6",
+      "id": "sechs",
+      "name": "Sechs Umschläge mit einem Gummiband",
+      "text": "Auf jedem steht ein Datum, in Luckys Schrift. Der älteste ist fast zwei Jahre alt. Alle sind zugeklebt. Alle sechs. Bis heute."
+     },
+     {
+      "was": "kuvert",
+      "x": 66,
+      "y": 58,
+      "gross": 1.4,
+      "dreh": 9,
+      "farbe": "f6edd2",
+      "id": "sieben",
+      "name": "Der siebte Umschlag",
+      "text": "Von gestern Abend, zehn nach zehn. Er ist viel dicker als die anderen. Auch er ist zu."
+     },
+     {
+      "was": "faden",
+      "x": 78,
+      "y": 26,
+      "gross": 0.8,
+      "dreh": -20,
+      "farbe": "8A4FC0",
+      "sicht": "lupe",
+      "id": "faser",
+      "name": "Ein violetter Faden an der Klappe",
+      "text": "Er hängt am Griff vom Handschuhfach. Seit heute Nacht hat hier jemand hineingesehen, der vorher auf einem violetten Teppich stand."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "karte",
+      "x": 24,
+      "y": 24,
+      "gross": 1.0,
+      "dreh": 12,
+      "text": "Ein Herzass, von den Kartenabenden früher. Er hat es behalten und nie ausgespielt."
+     },
+     {
+      "was": "foto",
+      "x": 54,
+      "y": 26,
+      "gross": 1.0,
+      "dreh": -8,
+      "text": "Lucky und eine Kuh. Frank ist nicht im Bild. Er hat es aufgenommen."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_funk6",
+   "art": "handgriff",
+   "titel": "Wieder auf Sendung",
+   "text": [],
+   "hilfen": [
+    "Dreh langsam, der Wettersender wandert.",
+    "Hör auf die Uhrzeit, wann der Mast gebrochen ist."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Wieder auf Sendung",
+    "auftrag": "Such den Wettersender. Hör ihm bis zum Ende zu.",
+    "handgriff": "funk",
+    "sender": [
+     {
+      "bei": 18,
+      "name": "Supermarkt, Festland",
+      "text": "Liebe Kunden, der Rosenkohl ist aus. Wir können es selbst kaum glauben."
+     },
+     {
+      "bei": 44,
+      "wandert": 2,
+      "name": "Wetterdienst",
+      "text": "Hier ist wieder der Wetterdienst. Unser Mast ist um zwei vor zwölf gebrochen. Seitdem hat uns niemand gehört. Seit halb vier senden wir vom Dach aus."
+     },
+     {
+      "bei": 72,
+      "wandert": 1,
+      "name": "Küstenwache",
+      "text": "Das Auge zieht mit zwölf Meilen in der Stunde. Wer jetzt spazieren geht, soll bitte umkehren."
+     }
+    ],
+    "frage": "Was konnte man um Viertel nach zwölf vom Wetterdienst hören?",
+    "antworten": [
+     {
+      "richtig": true,
+      "text": "Nichts. Der Mast lag seit zwei vor zwölf am Boden."
+     },
+     {
+      "text": "Windstärke zwölf aus Nordwest.",
+      "warum": "Das steht in Franks Heft. Aber wer soll es ihm gesagt haben?"
+     },
+     {
+      "text": "Dass das Auge kommt.",
+      "warum": "Das sagen sie erst seit halb vier wieder."
+     }
+    ],
+    "id": "r_funk6",
+    "kapitel": "blue_palm_06"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_funkbuch",
+   "art": "auswahl",
+   "titel": "Alte Gewohnheit",
+   "text": [
+    "Frank schreibt den Wetterfunk mit, alle paar Minuten. Eine saubere Schrift. Welche drei Zeilen kann er gar nicht gehört haben?"
+   ],
+   "hilfen": [
+    "Wann ist der Mast gebrochen, und wann haben sie wieder gesendet?",
+    "Alles dazwischen hat er sich ausgedacht."
+   ],
+   "geloest": [
+    "Zehn, fünfzehn und zwanzig nach zwölf. Die Schrift ist dieselbe. Nur der Stift hat fester aufgedrückt.",
+    "Er hat gelogen, als er allein war. In ein Heft, das niemand liest. So lügt einer, der es nicht gewohnt ist."
+   ],
+   "loesung": [
+    2,
+    3,
+    4
+   ],
+   "optionen": [
+    "Zwanzig vor zwölf: Nordwind, Stärke zehn.",
+    "Fünf vor zwölf: Stärke elf, dreht nach Westen.",
+    "Zehn nach zwölf: Nordwest, Stärke elf.",
+    "Viertel nach zwölf: Nordwest, Stärke zwölf.",
+    "Zwanzig nach zwölf: unverändert.",
+    "Halb vier: Sender wieder da. Auge kommt."
+   ]
+  },
+  {
+   "id": "r_schloss",
+   "art": "handgriff",
+   "titel": "Damit es nicht klappert",
+   "text": [],
+   "hilfen": [
+    "Einer nach dem anderen, ganz langsam.",
+    "Wenn es klickt, lass los."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Damit es nicht klappert",
+    "auftrag": "Heb jeden Stift, bis er klickt. Es ist so still, dass du es hören kannst.",
+    "handgriff": "dietrich",
+    "stifte": 5,
+    "schwer": "mittel",
+    "schloss": "messing",
+    "ende": "Die Tür geht auf, ohne einen Laut. Er hat sogar die Angeln geölt.",
+    "id": "r_schloss"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schrank6",
+   "art": "handgriff",
+   "titel": "Unter der Decke",
+   "text": [],
+   "hilfen": [
+    "Zieh die Decke zur Seite.",
+    "Darunter liegt etwas Schwarzes."
+   ],
+   "geloest": [
+    "Die Seiten kleben aneinander wie Blätterteig. Nur die erste und die letzte lassen sich einen Spalt anheben. Auf der ersten steht: „Kowalski.“ Auf der letzten steht: „Kowalski.“",
+    "Von der ersten bis zur letzten Seite. Es stimmt also, Wort für Wort. Du klappst es zu und merkst, dass du gehofft hast, es stimmt nicht."
+   ],
+   "szene": {
+    "titel": "Unter der Decke",
+    "auftrag": "Heb sie hoch.",
+    "handgriff": "nahaufnahme",
+    "grund": "holz",
+    "grundfarbe": "6b4a33",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "notizbuch",
+      "x": 52,
+      "y": 54,
+      "gross": 1.6,
+      "dreh": -7,
+      "farbe": "1c1a1c",
+      "id": "buch",
+      "name": "Luckys Notizbuch",
+      "text": "Nass bis in den Rücken. Er hat es in ein Unterhemd gewickelt, damit es trocknet. Er hat es nicht weggeworfen. Er hat es versteckt und zugedeckt."
+     },
+     {
+      "was": "foto",
+      "x": 78,
+      "y": 74,
+      "gross": 1.1,
+      "dreh": 14,
+      "noetig": false,
+      "id": "foto",
+      "name": "Ein altes Foto",
+      "text": "Eine Frau vor einem Mikrofon, daneben auf einer Kiste ein kleiner Junge. Er hat drei Finger in der Luft. Auf der Rückseite steht: „Ruth und Frankie, März achtundvierzig.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 50,
+      "y": 52,
+      "gross": 2.4,
+      "dreh": 4,
+      "farbe": "8d9096",
+      "lose": true,
+      "ueber": "buch",
+      "text": "Die Wolldecke. Sie ist an einer Seite feucht."
+     },
+     {
+      "was": "streichholzschachtel",
+      "x": 22,
+      "y": 28,
+      "gross": 0.9,
+      "dreh": -15,
+      "text": "Eine Streichholzschachtel vom Blue Palm. Darin liegt ein Milchzahn. Du machst sie schnell wieder zu."
+     }
+    ]
+   },
+   "funde": {
+    "foto": [
+     "bp_foto_ruth"
+    ]
+   }
+  },
+  {
+   "id": "r_nacht",
+   "art": "handgriff",
+   "titel": "Zwei vor zwölf bis zwanzig nach",
+   "text": [],
+   "hilfen": [
+    "Fang mit Lucky an. Er bleibt die ganze Zeit an einem Platz.",
+    "Der Flamingo ist schwer, das Buch ist leicht. Was wird man zuerst los?"
+   ],
+   "geloest": [
+    "Du siehst die Salzstreuer an. Es passt alles. Es hat noch nie jemandem so wenig Freude gemacht, dass alles passt."
+   ],
+   "szene": {
+    "titel": "Zwei vor zwölf bis zwanzig nach",
+    "auftrag": "Wer war wo? Zieh die Figuren an ihren Platz und lass die Nacht laufen.",
+    "handgriff": "tathergang",
+    "figuren": [
+     "frank",
+     "lucky",
+     "toby"
+    ],
+    "plaetze": [
+     {
+      "ort": "beim_wagen",
+      "id": "wagen",
+      "name": "Franks Wagen"
+     },
+     {
+      "x": 10.5,
+      "y": 7.5,
+      "id": "palme",
+      "name": "Palme"
+     },
+     {
+      "x": 18.5,
+      "y": 7.5,
+      "id": "vordach",
+      "name": "Vordach"
+     },
+     {
+      "ort": "am_toten",
+      "id": "sieben",
+      "name": "Zimmer sieben"
+     },
+     {
+      "ort": "am_beckenrand_sued",
+      "id": "becken",
+      "name": "Tiefes Ende"
+     },
+     {
+      "x": 11.5,
+      "y": 4.5,
+      "id": "sechs",
+      "name": "Zimmer sechs"
+     }
+    ],
+    "aussagen": [
+     "Lucky hat sein Zimmer nach Viertel vor zwölf nicht mehr verlassen.",
+     "Das Heft: Bis fünf vor zwölf hat Frank im Wagen wirklich mitgeschrieben. Dann schwieg der Sender.",
+     "Toby: „Um zehn nach zwölf standen zwei Stiefel unter dem Vordach.“ Er selbst stand hinter der Palme.",
+     "Gus: „In Franks Wagen war Licht. Nur saß keiner drin.“ Da war es Viertel nach zwölf.",
+     "Der Flamingo lag im tiefen Ende, das Notizbuch in Zimmer sechs. Das Schwere wird man zuerst los."
+    ],
+    "momente": [
+     {
+      "zeit": "23:58",
+      "text": "Das Funkgerät verstummt. Jemand drückt auf den Knopf vom Autoradio.",
+      "loesung": {
+       "frank": "wagen",
+       "lucky": "sieben"
+      },
+      "einwaende": {
+       "frank": "Er hat bis fünf vor zwölf mitgeschrieben. Mit Funkgerät geht man nicht spazieren.",
+       "lucky": "Lucky war seit Viertel vor zwölf in seinem Zimmer."
+      }
+     },
+     {
+      "zeit": "00:10",
+      "text": "Ein Blitz. Zwei Stiefel.",
+      "loesung": {
+       "frank": "vordach",
+       "toby": "palme",
+       "lucky": "sieben"
+      },
+      "einwaende": {
+       "frank": "Zwei Stiefel, nass, mit einem schrägen Absatz. Wo hat Toby sie gesehen?",
+       "toby": "Er lief von Baum zu Baum, wie ein Eichhörnchen mit Schulden.",
+       "lucky": "Lucky war in seinem Zimmer. Er hat aufgemacht."
+      }
+     },
+     {
+      "zeit": "00:15",
+      "text": "Eins. Zwei. Die Lampen flackern dreimal.",
+      "loesung": {
+       "frank": "sieben",
+       "lucky": "sieben"
+      },
+      "haltung": {
+       "lucky": "liegt"
+      },
+      "einwaende": {
+       "frank": "Der Wagen war leer. Und das Licht flackerte dort, wo der Flamingo stand.",
+       "lucky": "Er hat sein Zimmer nicht mehr verlassen."
+      }
+     },
+     {
+      "zeit": "00:18",
+      "text": "Etwas Schweres fällt ins Wasser. Bei diesem Regen hört man es nicht.",
+      "loesung": {
+       "frank": "becken"
+      },
+      "einwaende": {
+       "frank": "Er hat noch etwas Schweres in der Hand. Das muss zuerst weg."
+      }
+     },
+     {
+      "zeit": "00:20",
+      "text": "Eine Decke wird gefaltet. Viel zu ordentlich.",
+      "loesung": {
+       "frank": "sechs"
+      },
+      "einwaende": {
+       "frank": "Das Notizbuch wirft er nicht weg. Er legt es dorthin, wo es trocken ist."
+      }
+     }
+    ],
+    "id": "r_nacht"
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_frank",
+   "titel": "So leise war es noch nie",
+   "text": [
+    "Frank geht zu seinem Wagen. Geh ihm nach. Heute trägt kein Wind deine Schritte fort."
+   ],
+   "hilfen": [
+    "Die Telefonzelle und die Büsche geben dir Deckung.",
+    "Geh, wenn er geht. Steh, wenn er steht."
+   ],
+   "geloest": [
+    "Er setzt sich ans Steuer. Er beugt sich hinüber und macht die Beifahrertür auf. Dann legt er beide Hände auf das Lenkrad und wartet."
+   ],
+   "gang": {
+    "art": "folgen",
+    "wer": "frank",
+    "start": "am_beckenrand_sued",
+    "schwer": "mittel",
+    "ich": "20.5/13.5",
+    "weg": [
+     {
+      "ort": "an_der_telefonzelle",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "car_13_19",
+      "pause": 1
+     },
+     "beim_wagen"
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    "Er bleibt stehen. Er dreht sich nicht um. „Lassen Sie sich Zeit“, sagt er. Dann geht er weiter, ein bisschen langsamer."
+   ],
+   "verloren": [
+    "Du hörst seine Schritte nicht mehr. Du gehst zurück zur Palme. Da hustet er, einmal, höflich, damit du weißt, wo er ist."
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_gus6",
+   "text": "Gus hat dreimal „Nur“ gesagt und dreimal nicht weitergeredet. Jetzt ist es still.",
+   "hilfen": [
+    "Er steht am unteren Ende vom Becken und sieht zum Parkplatz hinüber."
+   ],
+   "fertig": [
+    "bp_leerer_sitz"
+   ]
+  },
+  {
+   "id": "z_becken",
+   "text": "Im Becken schimmert etwas Rosafarbenes.",
+   "hilfen": [
+    "Beug dich am Skimmer über den Rand. Sechs Liegen schwimmen dir im Weg.",
+    "Zieh zur Seite, was schwimmt, und leuchte nach unten."
+   ],
+   "fertig": [
+    "bp_flamingo"
+   ]
+  },
+  {
+   "id": "z_erlaubnis",
+   "text": "Bevor du fremde Türen aufmachst: Geh zu Frank.",
+   "hilfen": [
+    "Er steht am Fensterladen neben der Seitentür."
+   ],
+   "fertig": [
+    "f_wagen_offen"
+   ]
+  },
+  {
+   "id": "z_wagen",
+   "text": "Franks Wagen steht offen. Sieh hinein.",
+   "hilfen": [
+    "Er steht auf dem Parkplatz, ganz unten. Das Licht brennt noch.",
+    "Es gibt ein Handschuhfach, ein Funkgerät und ein Autoradio."
+   ],
+   "wenn": [
+    "f_wagen_offen"
+   ],
+   "fertig": [
+    "bp_sieben_zu",
+    "bp_wetter_stumm",
+    "blatt_blue_palm_halb"
+   ]
+  },
+  {
+   "id": "z_funkbuch",
+   "text": "In Franks Heft stehen Zeiten. Vergleich sie mit dem, was der Sender sagt.",
+   "hilfen": [
+    "Was hat man zwischen zwei vor zwölf und halb vier im Funk gehört?"
+   ],
+   "wenn": [
+    "bp_wetter_stumm"
+   ],
+   "fertig": [
+    "bp_funkbuch"
+   ]
+  },
+  {
+   "id": "z_sechs",
+   "text": "Zimmer sechs. Seit gestern hängt „Bitte nicht stören“ davor.",
+   "hilfen": [
+    "Toby hat für jedes Zimmer einen Schlüssel. Für dieses nicht mehr.",
+    "Im Kleiderschrank liegt eine Wolldecke. In Florida, im Juli."
+   ],
+   "wenn": [
+    "bp_sieben_zu"
+   ],
+   "fertig": [
+    "bp_buch_nass"
+   ]
+  },
+  {
+   "id": "z_nacht",
+   "text": "Stell die Nacht noch einmal nach, mit Salzstreuern auf dem Beckenrand.",
+   "hilfen": [
+    "Die Liege mit dem Handtuch ist der beste Platz. Von dort sieht man alles."
+   ],
+   "wenn": [
+    "bp_funkbuch",
+    "bp_leerer_sitz",
+    "bp_flamingo",
+    "bp_buch_nass"
+   ],
+   "fertig": [
+    "bp_mitternacht"
+   ]
+  },
+  {
+   "id": "z_folgen6",
+   "text": "Der Hammer hat aufgehört. Frank geht zu seinem Wagen.",
+   "hilfen": [
+    "In dieser Stille hört man jeden Schritt. Auch deinen."
+   ],
+   "wenn": [
+    "bp_mitternacht"
+   ],
+   "fertig": [
+    "raetsel:l_frank"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib Seite fünf. Der Stift ist schwer.",
+   "hilfen": [
+    "Oben auf dem Bild liegt dein Notizbuch."
+   ],
+   "wenn": [
+    "raetsel:l_frank"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "room7_pool",
+   "fehlt": [
+    "Abgeschlossen. Jetzt, wo es still ist, hört man drinnen den Fernseher rauschen."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "room6_pool",
+   "fehlt": [
+    "„Bitte nicht stören.“ Das Schloss ist neu. Er hat es selbst eingebaut, sehr sauber."
+   ],
+   "zu": [
+    "raetsel:r_schloss"
+   ]
+  },
+  {
+   "id": "tree_20_7",
+   "zeilen": [
+    "Die Palme steht noch. Sie sieht aus wie jemand, der gerade von einer sehr langen Party kommt."
+   ]
+  },
+  {
+   "id": "bett_6",
+   "zeilen": [
+    "Auf dem Kopfkissen sitzen zwei Schwäne, trocken und ganz gerade. Er hat sie hereingeholt, bevor der Regen kam."
+   ]
+  },
+  {
+   "id": "tv_8_3",
+   "zeilen": [
+    "Auf dem Fernseher liegt ein Buch: „Lachen lernen in dreißig Tagen.“ Das Lesezeichen steckt bei Tag vier."
+   ]
+  },
+  {
+   "id": "luggage_13_5",
+   "zeilen": [
+    "Ein Koffer, fertig gepackt. Obenauf liegt ein weißes Hemd mit einem Zettel: „Montag.“"
+   ]
+  },
+  {
+   "id": "muellcontainer",
+   "zeilen": [
+    "Die Möwe hat das Schlimmste verschlafen. Sie sieht dich an, als wärst du zu laut."
+   ]
+  },
+  {
+   "id": "car_3_18",
+   "zeilen": [
+    "Die Plane ist weg. Der kleine blaue Wagen hat eine rosa Schleife. Sie ist so groß wie ein Lenkrad. Du bindest die Plane wieder fest und hast nichts gesehen."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_hammer",
+   "zeilen": [
+    "Zwei Schläge. Dann keiner mehr. Frank legt den Hammer auf die Fensterbank, ganz gerade, mit dem Stiel zur Wand.",
+    {
+     "wer": "frank",
+     "text": "Alles zu. Gehen Sie rein, Leute. Fünf Minuten noch."
+    },
+    "Sie gehen hinein, einer nach dem anderen. Viv singt noch einen Ton. Dann sind nur noch die Sterne da und das Geräusch von Stiefeln."
+   ],
+   "wenn": [
+    "bp_mitternacht"
+   ],
+   "titel": "Der letzte Nagel",
+   "zu": [
+    20.5,
+    13.5
+   ],
+   "personen": {
+    "gus": [
+     26.5,
+     11.5
+    ],
+    "viv": "am_lounge_tisch",
+    "sol": "hinter_der_theke",
+    "dottie": [
+     26.5,
+     8.5
+    ],
+    "toby": [
+     25.5,
+     11.5
+    ],
+    "marcy": "am_kassettenregal",
+    "dale": "an_der_jukebox",
+    "frank": "am_beckenrand_sued"
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Seite fünf",
+  "saetze": [
+   "Um zwei vor zwölf hörte Frank {kassette}. Um Viertel nach zwölf war sein Wagen {leer}.",
+   "Den Flamingo fand ich {flamingo}, das Notizbuch {buch}.",
+   "Eines verstehe ich nicht. Alle sieben Umschläge sind {umschlaege}."
+  ],
+  "hilfen": [
+   "Was steckte im Autoradio?",
+   "Gus hat seinen Satz zu Ende gesagt.",
+   "Fremde Post hast du nicht aufgemacht. Frank auch nicht."
+  ],
+  "luecken": {
+   "kassette": {
+    "liste": "kassette6",
+    "wort": 1
+   },
+   "leer": {
+    "liste": "leer6",
+    "wort": 0
+   },
+   "flamingo": {
+    "liste": "flamingo6",
+    "wort": 2
+   },
+   "buch": {
+    "liste": "buch6",
+    "wort": 1
+   },
+   "umschlaege": {
+    "liste": "umschlaege6",
+    "wort": 2
+   }
+  },
+  "listen": {
+   "kassette6": [
+    {
+     "text": "den Wetterdienst"
+    },
+    {
+     "text": "eine Kassette mit Luckys Stimme"
+    },
+    {
+     "text": "das Lied seiner Mutter"
+    }
+   ],
+   "leer6": [
+    {
+     "text": "hell, aber leer"
+    },
+    {
+     "text": "dunkel und leer"
+    },
+    {
+     "text": "voller Leute"
+    }
+   ],
+   "flamingo6": [
+    {
+     "text": "auf dem Dach"
+    },
+    {
+     "text": "im Müllcontainer"
+    },
+    {
+     "text": "im tiefen Ende"
+    }
+   ],
+   "buch6": [
+    {
+     "text": "im Klavier"
+    },
+    {
+     "text": "in Zimmer sechs"
+    },
+    {
+     "text": "bei Dale"
+    }
+   ],
+   "umschlaege6": [
+    {
+     "text": "schon ganz leer"
+    },
+    {
+     "text": "aus der Kasse"
+    },
+    {
+     "text": "noch immer zugeklebt"
+    }
+   ]
+  },
+  "wenn": [
+   "raetsel:l_frank"
+  ]
+ }
+}

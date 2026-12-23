@@ -1,0 +1,2155 @@
+{
+ "format": "ermittlung/1",
+ "id": "blue_palm_03",
+ "akte": "blue_palm",
+ "nr": 3,
+ "titel": "Eine Strophe zu wenig",
+ "untertitel": "Zwei haben mit Lucky gestritten. Eine hat etwas genommen, und einer wurde etwas genommen.",
+ "minuten": 60,
+ "start": [
+  24.5,
+  11.5
+ ],
+ "zeit": "nacht",
+ "braucht": [
+  "bp_kaffee",
+  "bp_drei",
+  "bp_schachteln",
+  "bp_halb_sol",
+  "bp_ring",
+  "bp_alle_alibi"
+ ],
+ "ende": [
+  "bericht"
+ ],
+ "vorspann": [
+  "Viertel vor zwei. Der Wind hat eine neue Tonart gefunden. Sie passt zu keinem der Lieder in der Jukebox.",
+  "Draußen unter dem Vordach hat eben jemand gesungen. Jetzt nicht mehr. Auf deiner Serviette stehen zwei Namen, die du eingekreist hast: Viv und Sol.",
+  "Sol zählt die Kasse. Sie zählt sie zum dritten Mal. Viv sitzt am Klavier und spielt nicht."
+ ],
+ "abspann": [
+  "Halb drei. Zwei Namen sind durchgestrichen. Sie waren es nicht. Es fühlt sich an, als hättest du ihnen trotzdem etwas weggenommen.",
+  "In deiner Tasche liegt die Spule. Du denkst an Frank, und dass du es ihm nachher sagst. Sobald es ruhig ist. Es ist seltsam, wie vergnügt einen so etwas macht.",
+  "Dann schreit jemand in der Waschküche. „Meine Schwäne!“",
+  "Das Wasser steht einen Finger hoch zwischen den Maschinen, und vierzig Schwäne schwimmen darauf. Mitten unter ihnen schwimmt eine Reisetasche. An ihrem Henkel hängt ein Schild: „Nashville“."
+ ],
+ "neue": [
+  {
+   "id": "ruth_band",
+   "name": "Die Stimme",
+   "titel": "Auf dem Band",
+   "look": {
+    "coat": "#5E7F5A",
+    "skin": "#e8c8ae",
+    "hair": "#6b3f2a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "kind_band",
+   "name": "Ein Kind",
+   "titel": "Auf dem Band",
+   "look": {
+    "coat": "#7A8FA6",
+    "skin": "#eccbab",
+    "hair": "#8a6a45",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "shirt",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "sol": "hinter_der_theke",
+  "viv": "am_klavier",
+  "marcy": [
+   24.5,
+   14.5
+  ],
+  "gus": [
+   22.5,
+   10.5
+  ],
+  "frank": "am_beckenrand",
+  "dale": "an_der_jukebox",
+  "dottie": "bei_der_waesche",
+  "toby": "an_der_vermittlung"
+ },
+ "fakten": [
+  {
+   "id": "f_viv_melodie",
+   "titel": "Eine Melodie, die du nicht kennst",
+   "text": "Viv hat sie gesummt. Sie sagt nicht, von wem sie ist.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_etikett",
+   "titel": "Ein Etikett: R. K.",
+   "text": "Es klemmte unter einer Klaviertaste. Jemand hat es von einer Schachtel gerissen.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "R. K. Band eins.",
+    "Nicht wegwerfen! L."
+   ]
+  },
+  {
+   "id": "bp_zwei_leere",
+   "titel": "Zwei leere Schachteln",
+   "text": "Sie lagen im Klavier. Band eins ist gerade erst herausgenommen worden. In der Schachtel von Band zwei lag nur ein Zettel.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "Die zwei ist schon eingepackt. Montag! L."
+   ]
+  },
+  {
+   "id": "f_nachgegangen",
+   "titel": "Viv ging hinaus in den Sturm",
+   "text": "Barfuß, im Bühnenkleid, mit etwas Flachem unter dem Arm.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_viv_band",
+   "titel": "Die Spule aus Schachtel eins",
+   "text": "Viv wollte sie wegwerfen und konnte es nicht. „Man wirft doch keine Stimme weg.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_band_eins",
+   "titel": "Band eins, März neunzehnhundertachtundvierzig",
+   "text": "Eine Frau namens Ruth singt die erste Strophe von „Frag mich nicht“. Ein Kind soll bis drei zählen. Bei zwei ist das Band zu Ende.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_marcy_uhr",
+   "titel": "Was die Dame vom Pool Marcy beigebracht hat",
+   "text": "Beim Schneiden auf das hören, was keiner sagt. Und vor dem letzten Wort atmen.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_eigene",
+   "titel": "Vierzehn Lieder auf Servietten",
+   "text": "Viv schreibt selbst. Lucky wollte die Lieder hören. Sie hat immer „später“ gesagt.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "bp_halb_viv",
+   "titel": "Was Lucky zu Viv sagte",
+   "text": "„Viv, mit dem Lied ist Schluss. Montag.“ Dann drei Finger. Das Ende hat sie nicht gehört, sie hat sich die Ohren zugehalten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "f_heft",
+   "titel": "Sols Heft",
+   "text": "Neben dem Herd. Lauter Ausreden, aber alle wirklich gesagt.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_schuldschein",
+   "titel": "Ein Zettel in der Kasse",
+   "text": "Er lag unter dem Einsatz für die Münzen. Freitag, Viertel nach acht.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Sol! Dreihundert geliehen. Nicht böse sein.",
+    "Kommt Montag zurück, tausendfach. L."
+   ]
+  },
+  {
+   "id": "bp_ausreden",
+   "titel": "Aus Sols Heft",
+   "text": "Jeder hier hat schon einmal eine Ausrede gebraucht. Frank nicht. Er zahlt immer.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Frank: Früher mit einem Hunderter, nie Wechselgeld.",
+    "Seit zwei Jahren mit Münzen, genau abgezählt."
+   ]
+  },
+  {
+   "id": "bp_nagel",
+   "titel": "Der siebte Nagel ist krumm",
+   "text": "Als das Licht um Viertel nach zwölf flackerte, hat Sol ihren Daumen getroffen. Gus stand daneben. Beide waren am Fensterladen.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_sol_behalt",
+   "titel": "Sols letzter Satz",
+   "text": "„Behalt es.“ Lucky wollte ihr etwas sagen, und sie wollte es nicht hören. Er hat es behalten.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "bp_ruths_sohn",
+   "titel": "Frank war das Kind auf dem Band",
+   "text": "Seine Mutter hieß Ruth. Er glaubt, die Stimme in der Jukebox klinge nur zufällig wie sie. Du weißt es besser. Du hast es ihm noch nicht gesagt.",
+   "art": "gedanke",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "klavier3",
+   "ort": [
+    26.5,
+    11.5
+   ],
+   "titel": "Das Klavier",
+   "text": [
+    "Die fehlende Taste ist noch immer ein Dominostein. Die Schale mit den Erdnüssen ist seit gestern voller geworden."
+   ],
+   "wenn": [
+    "f_viv_melodie"
+   ],
+   "handgriffe": [
+    {
+     "id": "spielen",
+     "text": "Viv etwas vorspielen",
+     "zeilen": [
+      "Alle in der Lounge haben aufgehört zu reden. Es ist eine gute Melodie. Man merkt es daran, dass man sofort die nächste Zeile hören will.",
+      {
+       "wer": "viv",
+       "text": "Vergiss es, Schätzchen. Das ist von niemandem."
+      }
+     ],
+     "gibt": [
+      "bp_etikett"
+     ],
+     "raetsel": "r_eigenes"
+    },
+    {
+     "id": "deckel",
+     "text": "Den Deckel aufklappen",
+     "zeilen": [],
+     "gibt": [
+      "bp_zwei_leere"
+     ],
+     "wenn": [
+      "bp_etikett"
+     ],
+     "raetsel": "r_deckel"
+    }
+   ]
+  },
+  {
+   "id": "seitentuer",
+   "ort": "pool_diner",
+   "titel": "Die Seitentür",
+   "text": [
+    "Ein nasser Fußabdruck auf den Fliesen, dann noch einer. Barfuß, sehr schnell und auf Zehenspitzen."
+   ],
+   "wenn": [
+    "ereignis:e_dunkel",
+    "!raetsel:l_viv"
+   ],
+   "handgriffe": [
+    {
+     "id": "nach",
+     "text": "Viv nachgehen",
+     "zeilen": [],
+     "gibt": [
+      "f_nachgegangen"
+     ],
+     "raetsel": "l_viv"
+    }
+   ]
+  },
+  {
+   "id": "bandgeraet",
+   "ort": "kassettenregal",
+   "titel": "Das alte Bandgerät",
+   "text": [
+    "Es steht hinter den Weihnachtsliedern und ist so groß wie ein Reisekoffer. Lucky hat ein Schild darangeklebt: „Nur für ganz besondere Stimmen.“",
+    "Marcy steht schon davor. Sie hat die Spule in deiner Hand gesehen, bevor du sie gesehen hast.",
+    {
+     "wer": "marcy",
+     "text": "Da fehlt etwas, gleich am Anfang. Hören Sie? In der Schale mit den Erdnüssen liegen Schnipsel. Ich dachte, das wäre Lametta."
+    }
+   ],
+   "wenn": [
+    "bp_viv_band"
+   ],
+   "handgriffe": [
+    {
+     "id": "einlegen",
+     "text": "Das Band einlegen",
+     "zeilen": [
+      "Es wird ganz still in der Lounge. Dann hört man einen Raum, der sehr weit weg ist. Eine Uhr tickt darin. Jemand holt Luft."
+     ],
+     "gibt": [
+      "bp_band_eins"
+     ],
+     "raetsel": "r_band"
+    }
+   ]
+  },
+  {
+   "id": "kasse3",
+   "ort": "diner_theke_4",
+   "titel": "Die Kasse",
+   "text": [
+    "Ein altes Ding aus Messing, mit einer Glocke. Die Schublade steht offen. Sol tut so, als sähe sie nicht, dass du hinsiehst."
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "In die Schublade sehen",
+     "zeilen": [],
+     "gibt": [
+      "bp_schuldschein"
+     ],
+     "raetsel": "r_kasse"
+    }
+   ]
+  },
+  {
+   "id": "heft3",
+   "ort": "stove_23_7",
+   "titel": "Sols Heft",
+   "text": [
+    "Zwischen „Pfannkuchen“ und „Pfirsichkuchen“ steckt ein Schulheft: „Ausreden. Nur echte.“"
+   ],
+   "wenn": [
+    "f_heft"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Darin blättern",
+     "zeilen": [],
+     "gibt": [
+      "bp_ausreden"
+     ],
+     "raetsel": "r_ausreden"
+    }
+   ]
+  },
+  {
+   "id": "laden3",
+   "ort": [
+    28.5,
+    11.5
+   ],
+   "titel": "Der Fensterladen neben dem Klavier",
+   "text": [
+    "Bretter, von außen vernagelt. Die Spitzen der Nägel sehen nach innen. Es sind achtzehn, in zwei sehr geraden Reihen. Fast."
+   ],
+   "wenn": [
+    "bp_schuldschein"
+   ],
+   "handgriffe": [
+    {
+     "id": "suchen",
+     "text": "Die Nägel ansehen",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Der da! Genau da hat das Licht gezuckt. Dreimal! Ich leuchte, sie haut, es zuckt, und sie haut auf den Daumen. Sie hat nicht einmal geschrien. Ich habe geschrien."
+      }
+     ],
+     "gibt": [
+      "bp_nagel"
+     ],
+     "raetsel": "r_laden"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv sitzt auf der Klavierbank, die Schuhe neben sich. Ihre Hände liegen auf dem Deckel, als müssten sie ihn zuhalten."
+   ],
+   "themen": [
+    {
+     "id": "viv_spiel",
+     "frage": "Du setzt dich daneben.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Spiel was, Schätzchen. Ohne Musik höre ich mich nachdenken."
+      },
+      "Sie summt dir etwas vor. Es ist nicht der Hit. Es ist langsamer und ein wenig schief, wie ein Bild, das jemand selbst aufgehängt hat."
+     ],
+     "gibt": [
+      "f_viv_melodie"
+     ]
+    },
+    {
+     "id": "viv_ring",
+     "frage": "Du siehst auf ihre rechte Hand.",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Der Ring? Von der Plattenfirma. Zum Dank für elf Wochen. Später stand er auf meiner Rechnung."
+      },
+      "Gold, sehr breit. Sie legt die Hand flat auf den Deckel. Der Abdruck am Vorhang war doppelt so groß."
+     ],
+     "wenn": [
+      "bp_ring"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Frag mich nicht. Du fragst ja auch nicht. Du bist wirklich sehr angenehm."
+    },
+    {
+     "wer": "viv",
+     "text": "Nicht den Deckel, Schätzchen. Da zieht es."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_dunkel"
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy hat ihren Stuhl so gestellt, dass sie alle sehen kann. Dich auch."
+   ],
+   "themen": [
+    {
+     "id": "marcy_frage",
+     "frage": "Du setzt dich an den Nebentisch.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Ich habe sie auf der Bühne gefragt, vor allen Leuten. Mitten im Lied. Das war eine gute Frage und ein schlechter Mensch."
+      },
+      "Sie sagt das ohne Mitleid mit sich selbst. Eher, als hätte sie etwas Interessantes unter dem Mikroskop."
+     ]
+    },
+    {
+     "id": "marcy_woher",
+     "frage": "Du wartest. Sie hält es gut aus.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Sie wollen wissen, woher ich es wusste. Man hört es. Auf der Platte holt jemand vor dem Refrain Luft. Viv holt sie danach."
+      }
+     ],
+     "wenn": [
+      "thema:marcy_frage"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Ich höre lieber zu."
+    },
+    {
+     "wer": "marcy",
+     "text": "Schreiben Sie das auf? Dann schreibe ich es auch auf."
+    }
+   ],
+   "wenn": [
+    "!bp_band_eins"
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy sieht das alte Gerät an wie andere Leute ein Fohlen."
+   ],
+   "themen": [
+    {
+     "id": "marcy_uhr",
+     "frage": "Du siehst sie an, dann die Uhr auf dem Band.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Mit der Uhr? Das hat mir die Dame vom Pool gezeigt. Wer schneidet, sagt sie, soll zuerst auf das hören, was keiner sagt. Eine Uhr. Einen Ventilator. Das verrät einen."
+      },
+      {
+       "wer": "marcy",
+       "text": "Und atmen soll ich. Vor dem letzten Wort, nicht danach. „Dann glauben sie es Ihnen“, hat sie gesagt."
+      },
+      "Vor dem letzten Wort. Das hast du gestern schon einmal gehört, über einen ganzen Ozean hinweg. Du trinkst einen Schluck Kaffee."
+     ],
+     "gibt": [
+      "f_marcy_uhr"
+     ]
+    },
+    {
+     "id": "marcy_tasche",
+     "frage": "Unter dem Tisch steht ihre Tasche.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Da ist mein Rekorder drin. Den nehme ich überallhin mit."
+      },
+      "Es ist ein ganzer, wahrer Satz. Trotzdem klingt er, als wäre noch einer dahinter gewesen."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Dazu sage ich nachher etwas. Wenn ich weiß, was es heißt."
+    }
+   ],
+   "wenn": [
+    "bp_band_eins"
+   ],
+   "id": "marcy#2"
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv hat ein Handtuch um den Kopf. Dottie hat ihr einen Schwan daraus gemacht. Er steht ihr.",
+    {
+     "wer": "viv",
+     "text": "Erst anhören. Ich halte mir so lange die Ohren zu. Das mache ich seit sieben Jahren."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Erst das Band, Schätzchen."
+    },
+    {
+     "wer": "viv",
+     "text": "Ich höre nichts. Ich habe einen Schwan auf den Ohren."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_container",
+    "!bp_band_eins"
+   ],
+   "id": "viv#2"
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv hat die Hände wieder von den Ohren genommen. Sie sieht müde aus, und ein bisschen leichter."
+   ],
+   "themen": [
+    {
+     "id": "viv_lieder",
+     "frage": "Du legst eine Serviette auf den Tisch. „Lied Nummer elf.“",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "Du hast ins Klavier gesehen. Natürlich hast du das. Vierzehn Stück, Schätzchen. Alle von mir. Alle auf Servietten. Sol denkt, ich kleckere."
+      },
+      {
+       "wer": "viv",
+       "text": "Ich hätte sie Lucky vorspielen sollen. Er hat ja danach gefragt. Jeden Freitag. Ich habe gesagt: später."
+      }
+     ],
+     "gibt": [
+      "f_eigene"
+     ],
+     "wenn": [
+      "verhoer:v_viv"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Ich habe nichts mehr in den Taschen, Schätzchen. Ich habe nicht einmal Taschen."
+    },
+    {
+     "wer": "viv",
+     "text": "Frag mich nicht. Nein, warte. Frag mich ruhig. Es ist jetzt auch egal."
+    }
+   ],
+   "wenn": [
+    "bp_band_eins"
+   ],
+   "id": "viv#3"
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    "Sol zählt Vierteldollar in kleine Türme. Beim siebten Turm fängt sie von vorn an."
+   ],
+   "themen": [
+    {
+     "id": "sol_zaehlen",
+     "frage": "Du schiebst ihr einen Turm hinüber, der umgefallen ist.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Danke. Ich zähle, wenn ich nicht denken will. Andere trinken. Ich zähle."
+      }
+     ]
+    },
+    {
+     "id": "sol_heft",
+     "frage": "Du siehst zum Herd hinüber.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Mein Heft? Nimm es ruhig. Es ist das Einzige hier, in dem nur die Wahrheit steht. Lauter Ausreden, aber alle wirklich gesagt."
+      }
+     ],
+     "gibt": [
+      "f_heft"
+     ],
+     "wenn": [
+      "bp_schuldschein"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Diese Ausrede hatte ich schon. Von einem Zahnarzt."
+    },
+    {
+     "wer": "sol",
+     "text": "Frag mich das, wenn ich fertig gezählt habe."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_sol"
+   ]
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    {
+     "wer": "sol",
+     "text": "Ich mache Rührei. Es hilft nicht. Aber dann hat man Rührei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "sol_kerze",
+     "frage": "Sie hat die Kerzen sehr schnell gefunden.",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Unter der Theke, links, neben dem Verbandskasten. Ich weiß in diesem Haus, wo alles ist. Nur nicht, wem es gehört."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_dunkel"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Iss."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_sol"
+   ],
+   "id": "sol#2"
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank steht am Becken und zählt die Liegen, die darin schwimmen. Es sind jetzt sechs. Gestern waren es vier."
+   ],
+   "themen": [
+    {
+     "id": "frank_helfen",
+     "frage": "Du nickst. Er nickt.",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Der Laden ist dicht. Die Wagen stehen noch. Zwei Türen klappern, die habe ich festgebunden. Gibt es noch etwas zu tun?"
+      },
+      "Er fragt es wie jemand, der hofft, dass man Ja sagt."
+     ]
+    },
+    {
+     "id": "frank_heft",
+     "frage": "Sol sagt, Sie zahlen immer.",
+     "zeilen": [
+      {
+       "wer": "frank",
+       "text": "Früher war es leichter."
+      },
+      "Er sieht auf seine Hände. „Jetzt ist es besser“, sagt er. Mehr kommt nicht. Es ist schade, dass du nicht wartest."
+     ],
+     "wenn": [
+      "bp_ausreden"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Kann sein."
+    },
+    {
+     "wer": "frank",
+     "text": "Das müssen Sie selbst herausfinden."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_viv"
+   ]
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Frank steht unter dem Vordach. Der Regen läuft ihm in den Kragen. Er merkt es offenbar nicht."
+   ],
+   "themen": [
+    {
+     "id": "frank_lied",
+     "frage": "Du stellst zwei Tassen auf das Geländer. Du summst ein paar Töne.",
+     "zeilen": [
+      "Es dauert eine halbe Tasse. Dann summt er mit. Er summt weiter, wo du aufhörst.",
+      {
+       "wer": "frank",
+       "text": "Hat man das drinnen gehört?"
+      },
+      {
+       "wer": "ich",
+       "text": "Vier Wörter."
+      },
+      {
+       "wer": "frank",
+       "text": "„Einer bei meinem Namen.“ Das ist aus der zweiten Strophe. Die gibt es nicht. Die hat meine Mutter erfunden, damit der Abwasch länger dauert."
+      },
+      "Er kaut eine Weile. Du trinkst. Er redet weiter, weil es so schön still ist, abgesehen vom Hurrikan.",
+      {
+       "wer": "frank",
+       "text": "Sie ist seit elf Jahren tot. Und dann komme ich hier vorbei, auf Streife, und die Jukebox singt ihr Lied. Seitdem komme ich freitags. Die auf der Platte klingt ein bisschen wie sie. Das bildet man sich ein."
+      },
+      {
+       "wer": "frank",
+       "text": "Ruth hieß sie. Wenn sie sang, Ruby."
+      },
+      "In deiner Manteltasche liegt eine Spule. R. K. Ein Kind darauf zählt bis zwei. Du rechnest. Er war damals sieben.",
+      "Es ist eine gute Nachricht. Es ist vielleicht die beste, die du je in der Tasche hattest. So etwas sagt man nicht zwischen zwei Böen, vor einer Tür, hinter der ein Toter liegt. So etwas hebt man sich auf.",
+      {
+       "wer": "frank",
+       "text": "Wollen Sie mich etwas fragen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nein. Ich will Ihnen etwas sagen. Später."
+      },
+      "Er sieht dich an. Einen Augenblick lang sieht er aus, als hätte ihm jemand mit einem Hammer auf den Daumen gehauen. „Das hat Ray auch gesagt“, sagt er."
+     ],
+     "gibt": [
+      "bp_ruths_sohn"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Später. Ich weiß."
+    },
+    {
+     "wer": "frank",
+     "text": "Gehen Sie rein. Sie werden nass."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_viv"
+   ],
+   "id": "frank#2"
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus hält sich an der Theke fest, obwohl das Haus nur ganz wenig schwankt."
+   ],
+   "themen": [
+    {
+     "id": "gus_theo",
+     "frage": "Wer ist eigentlich Theodora?",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Die Schraube über der Tür. Achtzehn Zentimeter, verzinkt. Alles hier hängt an Theodora. Das Schild, das Dach, ich. Wenn sie sich dreht, sage ich Bescheid."
+      }
+     ]
+    },
+    {
+     "id": "gus_helena",
+     "frage": "Und Helena?",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Das Notstromgerät. Helena ist schwierig. Sie läuft vier Stunden, und dann will sie, dass man sie lobt."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_container"
+     ]
+    },
+    {
+     "id": "gus_frank_licht",
+     "frage": "Draußen ist jetzt alles dunkel.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Nicht alles. In Franks Wagen brennt immer noch Licht. Die arme Batterie. Ich habe um Viertel nach zwölf noch gedacht: Der sitzt im Trockenen, der Glückliche. Und dann habe ich gedacht …"
+      },
+      "Es kracht im Dach. Gus rennt los. Den Gedanken lässt er liegen."
+     ],
+     "wenn": [
+      "ereignis:e_container"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Kommt ein Ziegenhirt zum … nein. Heute nicht. Ich fange ihn an, und dann ist keiner da, der sagt: Gus, hör auf."
+    },
+    {
+     "wer": "gus",
+     "text": "Halt mal die Lampe."
+    }
+   ]
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale hat seinen Koffer auf den Knien und beide Arme darum gelegt. Er lächelt, sobald du hinsiehst."
+   ],
+   "themen": [
+    {
+     "id": "dale_sturm3",
+     "frage": "Eine lange Nacht.",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Sturmschäden sind übrigens gedeckt. Außer durch Wind. Und Wasser."
+      }
+     ]
+    },
+    {
+     "id": "dale_leitung",
+     "frage": "Um Viertel nach zwölf hat das Licht geflackert.",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Ja! Nein! Bei mir im Zimmer … Doch. Dreimal! Mein Chef hat noch gesagt: Dale, was war das?"
+      },
+      "Das Flackern hört man nicht am Telefon. Das weißt du. Er weiß es jetzt auch. Es wird warm in dem Anzug."
+     ],
+     "wenn": [
+      "bp_nagel"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Dagegen gibt es eine Zusatzklausel!"
+    },
+    {
+     "wer": "dale",
+     "text": "Ich hatte einen Kunden in Lubbock … nein. Der lebt noch. Der passt nicht."
+    }
+   ]
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie faltet für Viv einen trockenen Schwan. Es wird eine Gans."
+   ],
+   "themen": [
+    {
+     "id": "dottie_viv3",
+     "frage": "Viv war draußen im Regen.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Ich habe es gesehen, Kindchen. Durch das Bullauge vom Trockner sieht man mehr, als man denkt. Barfuß! Ich habe ihr zwei Paar Socken hingelegt. Man muss ja nicht wissen, warum jemand friert."
+      }
+     ],
+     "wenn": [
+      "ereignis:e_container"
+     ]
+    },
+    {
+     "id": "dottie_tisch3",
+     "frage": "Der Boden ist feucht.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Das ist das Kondenswasser. Hoffe ich. Den Bügeltisch habe ich auf vier Eimer gestellt. „Nichts Nasses, Dottie.“ Einem Toten widerspricht man nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Fragen Sie mich morgen. Morgen sind es vielleicht wieder Schwäne."
+    },
+    {
+     "wer": "dottie",
+     "text": "Das habe ich gesehen, aber ich sage Ihnen nicht, bei wem."
+    }
+   ]
+  },
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby bastelt an der Vermittlung. Er steckt Kabel um, eins nach dem anderen, und hört in jede Leitung hinein. Überall ist Stille."
+   ],
+   "themen": [
+    {
+     "id": "toby_leitung3",
+     "frage": "Du stellst ihm frische Milch hin.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Wenn das Telefon wieder geht, muss ich jemanden anrufen. Ich weiß nur nicht, wen. Er hatte ja nur uns."
+      }
+     ]
+    },
+    {
+     "id": "toby_onkel3",
+     "frage": "Du bleibst noch.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Er war gar nicht mein richtiger Onkel. Er hat mich mit elf am Busbahnhof gefunden. Ich habe gesagt, ich warte auf jemanden. Da hat er gesagt: Dann warte ich mit."
+      },
+      "Sein Fuß wippt nicht. „Das war an einem Montag“, sagt er."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "Auf so etwas reimt sich nur Quatsch."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_viv",
+   "person": "viv",
+   "titel": "Elf Wochen lang",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Viv dreht ihr Limonadenglas. Der Schwan auf ihrem Kopf nickt dazu.",
+      {
+       "wer": "viv",
+       "text": "Schönes Band, nicht wahr? So habe ich angefangen. Ganz klein."
+      }
+     ],
+     "hilfe": "Auf dem Band nennt jemand das Jahr. Rechne nach, wie alt Viv da war.",
+     "behauptungen": [
+      {
+       "text": "Das auf dem Band bin ich. Nur jünger.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Etwas jünger. Und mit Schnupfen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "März neunzehnhundertachtundvierzig."
+        },
+        {
+         "wer": "viv",
+         "text": "Da war ich acht, Schätzchen. Du kannst ja rechnen. Das ist gemein."
+        }
+       ],
+       "bricht": [
+        "bp_band_eins"
+       ]
+      },
+      {
+       "text": "Neunundsiebzig war mein bestes Jahr.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Elf Wochen. Danach hat keiner mehr angerufen, nur noch der Mann wegen der Rechnung für den Ring."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich stand seitdem jeden Freitag hier auf der Bühne.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Dreihundertzwanzigmal. Immer dieselbe Strophe. Hast du gemerkt, dass keiner fragt, wo die zweite bleibt?"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "viv",
+       "text": "Eine Firma hatte ein altes Band und einen neuen Takt. Sie brauchten nur noch jemanden mit Beinen. Ich hatte Beine. Ich habe den Mund bewegt, und Amerika hat die Schultern bewegt."
+      },
+      {
+       "wer": "viv",
+       "text": "Elf Wochen lang haben alle zu einer Frau getanzt, die ich nie getroffen habe. Ich weiß nur, dass sie Ruth hieß. Ich habe es heute Nachmittag herausgeschnitten. Mit der Nagelschere."
+      },
+      {
+       "wer": "viv",
+       "text": "Lucky hat damals die Lieferwagen gefahren für die Firma. Statt Lohn hat er die Bänder bekommen. Er hat es immer gewusst."
+      }
+     ],
+     "hilfe": "Sie hört mitten im Satz auf. Du weißt, was dann hilft.",
+     "behauptungen": [
+      {
+       "text": "Er hat Geld dafür genommen, dass er schweigt.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Zwanzig Dollar im Monat. Er hat sie in ein Einmachglas gesteckt. „Fürs Klavier“, hat er gesagt. Es wurde nie gestimmt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und am Donnerstag sagt er zu mir … ach, sing du mal gegen so etwas an.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Lass es, Schätzchen. Ich habe heute schon einmal geweint, und da war Regen."
+        }
+       ],
+       "bruch": [
+        "Die Tasse steht zwischen euch. Viv nimmt den Zucker, alle vier Stück. Sie rührt sehr lange.",
+        {
+         "wer": "viv",
+         "text": "„Viv“, sagt er, „mit dem Lied ist Schluss. Montag.“ Einfach so. Beim Abwasch."
+        }
+       ],
+       "bricht": [
+        "bp_kaffee"
+       ]
+      },
+      {
+       "text": "Ich habe die Bänder genommen, damit er mich nicht verraten kann.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Um halb fünf, als alle am Pool waren. Ich habe sie unter dem Bademantel herausgetragen. Es war mein bester Auftritt seit Jahren."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "viv",
+       "text": "Ich habe gedacht: Jetzt nimmt er mir das Einzige weg. Dabei gehört es mir gar nicht. Verstehst du? Ich war wütend auf ihn wegen etwas, das ich gestohlen habe."
+      },
+      {
+       "wer": "viv",
+       "text": "Schluss mit dem Lied. Und dann hebt er auch noch die Finger, als wäre es ein Spiel."
+      }
+     ],
+     "hilfe": "Was macht Lucky vor dem Ende von jedem Satz? Und wer macht es auf dem Band?",
+     "behauptungen": [
+      {
+       "text": "Mehr hat er nicht gesagt.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Drei Finger. Mehr kam nicht."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Dann kam das Ende noch."
+        },
+        {
+         "wer": "viv",
+         "text": "Das Zählen, ja. Das hat er von dem Band. Seit neunundsiebzig zählt er so. Er hat es sich hundertmal angehört, nur wegen dem Kind. „Hör mal, Viv“, hat er gesagt. „Der Kleine wartet immer noch.“"
+        }
+       ],
+       "bricht": [
+        "bp_drei"
+       ]
+      },
+      {
+       "text": "Ich habe mir die Ohren zugehalten und weitergespült.",
+       "mehr": [
+        {
+         "wer": "viv",
+         "text": "Mit nassen Händen. Ich hatte zwei Tage lang Seife im Ohr."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "bp_band_eins"
+   ],
+   "gibt": [
+    "bp_halb_viv"
+   ],
+   "falsch": [
+    {
+     "wer": "viv",
+     "text": "Das glänzt ja nicht einmal, Schätzchen. Leg etwas hin, das glänzt."
+    },
+    {
+     "wer": "viv",
+     "text": "Das hat doch mit Donnerstag nichts zu tun."
+    },
+    {
+     "wer": "viv",
+     "text": "Du klopfst an die falsche Garderobe, Schätzchen."
+    }
+   ],
+   "abbruch": [
+    "Viv singt dir eine halbe Zeile vor und geht sich die Haare trocknen. Der Schwan bleibt sitzen. Du wartest, bis sie zurückkommt."
+   ],
+   "ende": [
+    {
+     "wer": "viv",
+     "text": "Ich weiß also nicht, wie der Satz ausgeht. Und jetzt kann ich ihn nicht mehr fragen."
+    },
+    "Ihr seht beide die Spule an. Sie dreht sich noch ein kleines Stück, ganz von allein."
+   ]
+  },
+  {
+   "id": "v_sol",
+   "person": "sol",
+   "titel": "Eine Ausrede für dich",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Sol gießt dir ein, bevor du sitzt. Dann stellt sie sich so hin, dass die Kasse hinter ihr verschwindet."
+     ],
+     "hilfe": "Der Zettel lag ganz unten in der Schublade. Sie hat ihn längst gelesen.",
+     "behauptungen": [
+      {
+       "text": "Ich habe von zwölf bis halb eins gehämmert.",
+       "mehr": [
+        {
+         "wer": "sol",
+         "text": "Achtzehn Nägel. Siebzehn davon gerade. Erwähn den anderen nicht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In der Kasse fehlt nichts.",
+       "mehr": [
+        {
+         "wer": "sol",
+         "text": "Ich zähle zum Spaß. Andere Leute legen Puzzle."
+        }
+       ],
+       "bruch": [
+        "Du legst den Zettel auf die Theke. Sol sieht ihn an wie jemanden, den sie eigentlich nicht mehr hereinlassen wollte.",
+        {
+         "wer": "sol",
+         "text": "Dreihundert Dollar. Damit wollte ich den Klempner bezahlen. Er nimmt sie, lacht und schreibt „nicht böse sein“."
+        }
+       ],
+       "bricht": [
+        "bp_schuldschein"
+       ]
+      },
+      {
+       "text": "Lucky hat mir den Laden dreimal versprochen.",
+       "mehr": [
+        {
+         "wer": "sol",
+         "text": "Einmal nüchtern, einmal auf dem Dach und einmal zu Ostern. Auf Papier nie."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "sol",
+       "text": "Vier Jahre lang habe ich mein Trinkgeld in dieses Haus gesteckt. Und er leiht sich noch die Nägel dafür. Ja, ich war wütend. Ich war so wütend, dass ich die Teller leise hingestellt habe."
+      },
+      {
+       "wer": "sol",
+       "text": "Wir haben uns um halb sieben gestritten. Du hast hinter dem Schrank gestanden. Man sieht deinen Hut."
+      }
+     ],
+     "hilfe": "Sie hört auf, kurz bevor es wehtut. Stell etwas dorthin.",
+     "behauptungen": [
+      {
+       "text": "Er wollte mir etwas sagen, und ich wollte es nicht hören.",
+       "mehr": [
+        {
+         "wer": "sol",
+         "text": "Montag, Montag, Montag. Weißt du, wie oft in vier Jahren Montag ist?"
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Und das Letzte, was ich zu ihm gesagt habe … Trink deinen Kaffee.",
+       "mehr": [
+        {
+         "wer": "sol",
+         "text": "Trink. Er wird kalt."
+        }
+       ],
+       "bruch": [
+        "Du drehst die Tasse um, sodass der Henkel zu ihr zeigt. Sie hat das in zehn Jahren bei tausend Leuten gemacht. Bei ihr hat es noch nie jemand gemacht.",
+        {
+         "wer": "sol",
+         "text": "„Behalt es.“ Das habe ich gesagt. „Weißt du was? Behalt es.“ Das war das Letzte."
+        }
+       ],
+       "bricht": [
+        "bp_kaffee"
+       ]
+      },
+      {
+       "text": "Danach habe ich zwanzig Sandwiches gemacht.",
+       "mehr": [
+        {
+         "wer": "sol",
+         "text": "Mit Rand. Er mag sie ohne Rand. Ich habe sie mit Rand gemacht."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "bp_ausreden",
+    "bp_nagel"
+   ],
+   "gibt": [
+    "bp_sol_behalt"
+   ],
+   "falsch": [
+    {
+     "wer": "sol",
+     "text": "Auf die Rechnung damit. Das zählt nicht."
+    },
+    {
+     "wer": "sol",
+     "text": "Darum geht es nicht. Du weißt genau, dass es darum nicht geht."
+    }
+   ],
+   "abbruch": [
+    "Sol nimmt dir die Tasse weg, wischt darunter und stellt sie wieder hin. Es ist eine Pause. Ihr beide wisst, dass es eine ist."
+   ],
+   "ende": [
+    {
+     "wer": "sol",
+     "text": "Und er hat es behalten. Er hält sich sonst nie an etwas, und daran hält er sich."
+    },
+    "Sie trinkt deinen Kaffee. Schwarz, ohne Zucker, und sie redet nicht."
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_eigenes",
+   "art": "handgriff",
+   "titel": "Eine Melodie von niemandem",
+   "text": [],
+   "hilfen": [
+    "Eine Taste gibt keinen Ton. Drück sie trotzdem.",
+    "Beim Vorspielen leuchten die Tasten. Es wird jede Runde ein Stück länger."
+   ],
+   "geloest": [
+    "Du spielst weiter, als hättest du nichts bemerkt. Viv spielt mit, als hätte sie nicht gemerkt, dass du es bemerkt hast."
+   ],
+   "szene": {
+    "titel": "Eine Melodie von niemandem",
+    "auftrag": "Viv summt, du spielst. Sie sieht dabei nicht dich an, sondern eine bestimmte Taste.",
+    "handgriff": "klavier",
+    "melodie": [
+     "C5",
+     "E5",
+     "G5",
+     "A5:2",
+     "G5",
+     "E5",
+     "D5",
+     "C5:2"
+    ],
+    "tempo": 88,
+    "stumm": [
+     "A5"
+    ],
+    "versteck": {
+     "was": "zettel",
+     "farbe": "e8dcc0",
+     "name": "Ein abgerissenes Etikett",
+     "text": "Es klemmt unter der stummen Taste. Schreibmaschine, sehr alt: „R. K. Band eins.“ Darunter frisch mit Filzstift: „Nicht wegwerfen! L.“",
+     "id": "etikett"
+    },
+    "ende": "Eine Taste bleibt stumm, und Viv hustet genau an dieser Stelle. Sie macht das sehr musikalisch.",
+    "id": "r_eigenes"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_deckel",
+   "art": "handgriff",
+   "titel": "Im Bauch vom Klavier",
+   "text": [],
+   "hilfen": [
+    "Es sind zwei Schachteln. Beide liegen quer über den Saiten.",
+    "Fahr mit der Lampe langsam von links nach rechts."
+   ],
+   "geloest": [
+    "Zwei Schachteln, beide leer. Ein Band trägt Viv bei sich. Das andere hatte sie nie."
+   ],
+   "szene": {
+    "titel": "Im Bauch vom Klavier",
+    "auftrag": "Such, was auf den Saiten liegt.",
+    "handgriff": "nahaufnahme",
+    "grund": "holz",
+    "grundfarbe": "3a2a20",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "schachtel",
+      "x": 34,
+      "y": 40,
+      "gross": 1.5,
+      "dreh": -7,
+      "farbe": "c9b48a",
+      "sicht": "lampe",
+      "id": "eins",
+      "name": "Schachtel eins",
+      "text": "Flach, aus Pappe. Das Etikett ist abgerissen. Darin liegt der Abdruck einer Spule, aber keine Spule. Die Pappe ist noch warm."
+     },
+     {
+      "was": "schachtel",
+      "x": 68,
+      "y": 52,
+      "gross": 1.5,
+      "dreh": 9,
+      "farbe": "c9b48a",
+      "sicht": "lampe",
+      "id": "zwei",
+      "name": "Schachtel zwei",
+      "text": "„R. K. Band zwei.“ Auch leer. Statt der Spule liegt ein Zettel darin: „Die zwei ist schon eingepackt. Montag! L.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "muenze",
+      "x": 20,
+      "y": 74,
+      "gross": 0.8,
+      "dreh": 0,
+      "text": "Ein Vierteldollar. Jemand hat das Klavier für die Jukebox gehalten."
+     },
+     {
+      "was": "zettel",
+      "x": 82,
+      "y": 24,
+      "gross": 1.0,
+      "dreh": -14,
+      "farbe": "f4efe2",
+      "text": "Eine Papierserviette, voll beschrieben, sehr klein. Ganz oben steht: „Lied Nummer elf.“ Du legst sie zurück. Sie ist nicht für dich."
+     },
+     {
+      "was": "feder",
+      "x": 52,
+      "y": 78,
+      "gross": 0.9,
+      "dreh": 25,
+      "text": "Die Möwe war offenbar schon einmal hier drin. Man fragt sich, bei welchem Lied."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "l_viv",
+   "titel": "Barfuß durch Delia",
+   "text": [
+    "Viv läuft durch den Regen und hält etwas Flaches an sich gedrückt. Geh ihr nach, aber lass ihr den Vorsprung."
+   ],
+   "hilfen": [
+    "Am Becken geben dir die Palmen Deckung, auf dem Parkplatz die Autos.",
+    "Bleib stehen, sobald sie stehen bleibt."
+   ],
+   "geloest": [
+    "Sie will zum Müllcontainer, ganz hinten in der Ecke. Bei diesem Wetter bringt niemand den Müll hinaus. Außer, es eilt."
+   ],
+   "gang": {
+    "art": "folgen",
+    "wer": "viv",
+    "start": "am_beckenrand_sued",
+    "schwer": "leicht",
+    "ich": "20.5/12.5",
+    "weg": [
+     {
+      "ort": "am_pool_west",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "an_der_telefonzelle",
+      "pause": 1
+     },
+     {
+      "ort": "beim_wagen",
+      "pause": 2,
+      "umdrehen": true
+     },
+     "am_muellcontainer"
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "viv",
+     "text": "Schätzchen, geh ins Haus! Du holst dir ja den Tod! Oh. Entschuldige. Das sagt man heute nicht."
+    },
+    "Sie wartet, bis du wieder hinter der Palme stehst. Dann läuft sie weiter. Ein bisschen will sie wohl, dass jemand mitkommt."
+   ],
+   "verloren": [
+    "Der Regen macht eine Wand daraus. Du gehst zurück unter das Vordach. Kurz darauf huscht etwas Magentafarbenes noch einmal los."
+   ]
+  },
+  {
+   "id": "r_band",
+   "art": "handgriff",
+   "titel": "Band eins",
+   "text": [],
+   "hilfen": [
+    "Hör nur auf die Uhr. Ein Knacken ist harmlos, ein Stolpern nicht.",
+    "Es ist gleich am Anfang. Dort, wo jemand gesagt hätte, wer singt."
+   ],
+   "geloest": [
+    "„Eins“, zählt das Kind. „Zwei.“ Dann ist das Band zu Ende. Die Spule dreht sich weiter und schlägt mit dem losen Ende gegen das Gehäuse. Niemand sagt drei."
+   ],
+   "szene": {
+    "titel": "Band eins",
+    "auftrag": "Such die Stelle, an der die Uhr stolpert.",
+    "handgriff": "tonband",
+    "saetze": [
+     {
+      "schnitt": true,
+      "name": "Die Stimme",
+      "text": "Band eins, erste Strophe. Wir haben März neunzehnhundertachtundvierzig, und draußen schneit es.",
+      "wer": "ruth_band"
+     },
+     {
+      "name": "Die Stimme",
+      "text": "Nicht an den roten Knopf, mein Herz. Der ist für die Erwachsenen.",
+      "wer": "ruth_band"
+     },
+     {
+      "knackt": true,
+      "name": "Ein Kind",
+      "text": "Singst du jetzt?",
+      "wer": "kind_band"
+     },
+     {
+      "name": "Die Stimme",
+      "text": "„Frag mich nicht, woher ich komme! Frag mich, wo ich morgen sing!“",
+      "wer": "ruth_band"
+     },
+     {
+      "name": "Ein Kind",
+      "text": "Und weiter?",
+      "wer": "kind_band"
+     },
+     {
+      "knackt": true,
+      "name": "Die Stimme",
+      "text": "Die zweite Strophe kommt auf das andere Band. Die ist für später.",
+      "wer": "ruth_band"
+     },
+     {
+      "name": "Ein Kind",
+      "text": "Wie lange ist später?",
+      "wer": "kind_band"
+     },
+     {
+      "name": "Die Stimme",
+      "text": "Zähl bis drei.",
+      "wer": "ruth_band"
+     },
+     {
+      "name": "Ein Kind",
+      "text": "Eins. Zwei.",
+      "wer": "kind_band"
+     }
+    ],
+    "schnipsel": [
+     {
+      "nach": 0,
+      "name": "Ein Stück, an dem Salz klebt",
+      "text": "Es singt Ruth. Einfach Ruth. Der Nachname steht auf der Rechnung.",
+      "wer": "ruth_band"
+     },
+     {
+      "name": "Ein Stück mit Krümeln",
+      "text": "Es singt heute niemand. Der Pianist hat sich den Finger geklemmt.",
+      "wer": "ruth_band",
+      "warum": "Auf diesem Stück tickt keine Uhr. Es kommt von einem anderen Tag."
+     },
+     {
+      "name": "Ein sehr kurzes Stück",
+      "text": "Ich habe gar nicht gedrückt!",
+      "wer": "kind_band",
+      "warum": "Das Kind antwortet hier auf etwas. Es gehört nicht an den Anfang."
+     }
+    ],
+    "id": "r_band",
+    "kapitel": "blue_palm_03"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kasse",
+   "art": "handgriff",
+   "titel": "Dreimal gezählt",
+   "text": [],
+   "hilfen": [
+    "Der Einsatz mit den Münzen lässt sich herausnehmen. Zieh ihn zur Seite.",
+    "Der Zettel liegt in der Mitte, ganz unten."
+   ],
+   "geloest": [
+    "Dreihundert Dollar fehlen. Sol hat nicht gezählt, weil sie es nicht wusste. Sie hat gezählt, weil sie es nicht glauben wollte."
+   ],
+   "szene": {
+    "titel": "Dreimal gezählt",
+    "auftrag": "Räum die Schublade aus, bis auf den Boden.",
+    "handgriff": "nahaufnahme",
+    "grund": "holz",
+    "grundfarbe": "5b3a26",
+    "rahmen": "schublade",
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 52,
+      "y": 48,
+      "gross": 1.3,
+      "dreh": -8,
+      "farbe": "f3e9c8",
+      "id": "schein",
+      "name": "Ein Zettel mit einem L",
+      "text": "Er lag ganz unten, unter dem Einsatz. Große, vergnügte Schrift. Sie hat ihn schon gelesen. Das Papier ist an einer Ecke ganz weich."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "schachtel",
+      "x": 52,
+      "y": 46,
+      "gross": 2.2,
+      "dreh": -3,
+      "farbe": "8a6a45",
+      "lose": true,
+      "ueber": "schein",
+      "text": "Der Einsatz für die Münzen. Er klemmt nur ein wenig."
+     },
+     {
+      "was": "geldschein",
+      "x": 24,
+      "y": 30,
+      "gross": 1.1,
+      "dreh": 14,
+      "lose": true,
+      "text": "Ein einsamer Zwanziger. Er liegt ganz gerade, als wolle er einen guten Eindruck machen."
+     },
+     {
+      "was": "muenze",
+      "x": 78,
+      "y": 70,
+      "gross": 0.9,
+      "dreh": 0,
+      "lose": true,
+      "text": "Ein kanadischer Vierteldollar. Sol hebt ihn auf für Leute, die sie nicht leiden kann."
+     },
+     {
+      "was": "pille",
+      "x": 26,
+      "y": 74,
+      "gross": 0.8,
+      "dreh": 0,
+      "text": "Ein Pfefferminz. Es klebt. Es klebt seit neunzehnhundertzweiundachtzig."
+     },
+     {
+      "was": "foto",
+      "x": 80,
+      "y": 26,
+      "gross": 1.0,
+      "dreh": -10,
+      "text": "Ein Foto: Sol und Lucky auf dem Dach, beide mit einem Hammer. Auf der Rückseite steht: „Dach dicht! Fast!“"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_ausreden",
+   "art": "zuordnen",
+   "titel": "Ausreden, nur echte",
+   "text": [
+    "Sol hat die Namen auf die Rückseite geschrieben. Wer hat was gesagt, als es ans Bezahlen ging?"
+   ],
+   "hilfen": [
+    "Fang mit der Ziege an. Von Ziegen erzählt hier nur einer.",
+    "Der Letzte braucht keine Ausrede. Er redet nur nicht gern."
+   ],
+   "geloest": [
+    "Bei Frank hat Sol etwas dazugeschrieben: „Früher immer mit einem Hunderter, und nie das Wechselgeld genommen. Seit zwei Jahren mit Münzen, genau abgezählt. Ich habe nicht gefragt.“"
+   ],
+   "links": [
+    "„Meine Schuhe haben keine Taschen.“",
+    "„Ich wollte gerade, aber die Ziege …“",
+    "„Ich schreibe ein Lied über dich.“",
+    "„Gegen Rechnungen bin ich versichert.“",
+    "„Ein Schwan hat das Geld gefaltet.“",
+    "„Hier. Stimmt so.“"
+   ],
+   "rechts": [
+    "Viv",
+    "Gus",
+    "Toby",
+    "Dale",
+    "Dottie",
+    "Frank"
+   ]
+  },
+  {
+   "id": "r_laden",
+   "art": "handgriff",
+   "titel": "Achtzehn Nägel",
+   "text": [],
+   "hilfen": [
+    "Die obere Reihe, etwas rechts von der Mitte. Halt die Lampe schräg.",
+    "Unten zwischen den Brettern steckt noch etwas Kleines."
+   ],
+   "geloest": [
+    "Als in Zimmer sieben die Lampen flackerten, traf Sol ihren Daumen. Man kann nicht an zwei Orten zugleich danebenschlagen."
+   ],
+   "szene": {
+    "titel": "Achtzehn Nägel",
+    "auftrag": "Such den Nagel, bei dem etwas passiert ist.",
+    "handgriff": "nahaufnahme",
+    "grund": "dielen",
+    "grundfarbe": "7b5b3c",
+    "licht": "dunkel",
+    "funde": [
+     {
+      "was": "schraube",
+      "x": 62,
+      "y": 36,
+      "gross": 1.2,
+      "dreh": 64,
+      "sicht": "lampe",
+      "id": "krumm",
+      "name": "Der krumme Nagel",
+      "text": "Der siebte in der oberen Reihe. Er ist zur Seite weggeknickt. Alle davor und alle danach sind schnurgerade."
+     },
+     {
+      "was": "stofffetzen",
+      "x": 42,
+      "y": 66,
+      "gross": 0.9,
+      "dreh": -18,
+      "farbe": "e6c8a4",
+      "sicht": "lupe",
+      "id": "pflaster",
+      "name": "Ein Streifen Heftpflaster",
+      "text": "Er klemmt zwischen zwei Brettern. Außen steht mit Kugelschreiber: „AU.“ So etwas schreibt nur Gus."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "schraube",
+      "x": 22,
+      "y": 36,
+      "gross": 0.9,
+      "dreh": 0,
+      "text": "Gerade."
+     },
+     {
+      "was": "schraube",
+      "x": 36,
+      "y": 36,
+      "gross": 0.9,
+      "dreh": 2,
+      "text": "Auch gerade. Sol nimmt Nägel persönlich."
+     },
+     {
+      "was": "schraube",
+      "x": 80,
+      "y": 37,
+      "gross": 0.9,
+      "dreh": -2,
+      "text": "Wieder gerade. Sie hat also weitergemacht, sofort."
+     }
+    ]
+   },
+   "funde": {}
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_klavier",
+   "text": "Setz dich zu Viv ans Klavier.",
+   "hilfen": [
+    "Das Klavier steht in der Lounge, rechts neben der Bühne.",
+    "Sie bittet dich, etwas zu spielen. Eine Taste macht dabei nicht mit."
+   ],
+   "fertig": [
+    "raetsel:r_eigenes"
+   ]
+  },
+  {
+   "id": "z_deckel",
+   "text": "Eine Taste ist stumm. Sieh nach, warum.",
+   "hilfen": [
+    "Klapp den Deckel vom Klavier hoch.",
+    "Da drin ist es dunkel. Nimm die Lampe."
+   ],
+   "wenn": [
+    "bp_etikett"
+   ],
+   "fertig": [
+    "bp_zwei_leere"
+   ]
+  },
+  {
+   "id": "z_folgen",
+   "text": "Das Licht ist aus, und Viv ist fort. Geh ihr nach.",
+   "hilfen": [
+    "Die Seitentür der Lounge schlägt im Wind.",
+    "Bleib weit genug zurück. Sie dreht sich um, wenn der Donner aufhört."
+   ],
+   "wenn": [
+    "ereignis:e_dunkel"
+   ],
+   "fertig": [
+    "ereignis:e_container"
+   ]
+  },
+  {
+   "id": "z_band",
+   "text": "Hör dir das Band an. Lucky hat ein Gerät dafür.",
+   "hilfen": [
+    "Es steht unten im Kassettenregal, hinter den Weihnachtsliedern.",
+    "Hinter einer Stelle stolpert die Uhr. Das richtige Stück liegt bei den Erdnüssen."
+   ],
+   "wenn": [
+    "ereignis:e_container"
+   ],
+   "fertig": [
+    "bp_band_eins"
+   ]
+  },
+  {
+   "id": "z_viv",
+   "text": "Setz dich zu Viv. Diesmal hört sie nicht mitten im Satz auf.",
+   "hilfen": [
+    "Auf dem Band spricht eine Frau. Sie sagt, welches Jahr es ist.",
+    "Wo Viv stockt, gehört eine Tasse Kaffee hin."
+   ],
+   "wenn": [
+    "bp_band_eins"
+   ],
+   "fertig": [
+    "verhoer:v_viv"
+   ]
+  },
+  {
+   "id": "z_kasse",
+   "text": "Sol hat dreimal gezählt. Irgendetwas stimmt nicht mit der Kasse.",
+   "hilfen": [
+    "Die Kasse steht auf der Theke, ganz rechts.",
+    "Unter dem Einsatz für die Münzen ist noch Platz."
+   ],
+   "fertig": [
+    "bp_schuldschein"
+   ]
+  },
+  {
+   "id": "z_buch",
+   "text": "Sol sammelt Ausreden. Sieh dir ihr Heft an.",
+   "hilfen": [
+    "Es liegt neben dem Herd, zwischen den Rezepten.",
+    "Fang mit den Leuten an, die man an einem Wort erkennt."
+   ],
+   "wenn": [
+    "bp_schuldschein"
+   ],
+   "fertig": [
+    "bp_ausreden"
+   ]
+  },
+  {
+   "id": "z_laden",
+   "text": "Sieh nach, ob Sol um Viertel nach zwölf wirklich gehämmert hat.",
+   "hilfen": [
+    "Von innen sieht man die Läden am Fenster neben dem Klavier.",
+    "Achtzehn Nägel. Such den, der anders ist."
+   ],
+   "wenn": [
+    "bp_schuldschein"
+   ],
+   "fertig": [
+    "bp_nagel"
+   ]
+  },
+  {
+   "id": "z_sol",
+   "text": "Setz dich zu Sol an die Theke.",
+   "hilfen": [
+    "Leg ihr den Zettel hin, der unter den Münzen lag.",
+    "Beim zweiten Mal reicht eine Tasse."
+   ],
+   "wenn": [
+    "bp_ausreden",
+    "bp_nagel"
+   ],
+   "fertig": [
+    "verhoer:v_sol"
+   ]
+  },
+  {
+   "id": "z_frank",
+   "text": "Jemand hat unter dem Vordach gesungen. Stell zwei Tassen auf das Geländer.",
+   "hilfen": [
+    "Frank steht am Becken, vor Zimmer sieben."
+   ],
+   "wenn": [
+    "verhoer:v_viv"
+   ],
+   "fertig": [
+    "bp_ruths_sohn"
+   ]
+  },
+  {
+   "id": "z_bericht",
+   "text": "Schreib Seite zwei.",
+   "hilfen": [
+    "Oben auf dem Bild liegt dein Notizbuch."
+   ],
+   "wenn": [
+    "verhoer:v_viv",
+    "ereignis:e_sol",
+    "bp_ruths_sohn"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "room7_pool",
+   "fehlt": [
+    "Abgeschlossen. Toby hat den Schlüssel. Durch den Vorhang sieht man nichts, und das ist gut so."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "room6_pool",
+   "fehlt": [
+    "Zimmer sechs. Hier wohnt Frank, wenn er freitags bleibt. Er hat abgeschlossen. Alte Gewohnheit."
+   ],
+   "zu": [
+    "bericht"
+   ]
+  },
+  {
+   "id": "stove_23_7",
+   "zeilen": [
+    "Auf dem Herd liegt ein Zettel: „Nicht anfassen, heiß.“ Er ist kalt. Der Zettel liegt da seit dem letzten Koch."
+   ]
+  },
+  {
+   "id": "fridge_22_7",
+   "zeilen": [
+    "Die weiße Schachtel mit der Paketschnur steht noch da. „Finger weg! Montag! L.“ Du nimmst die Finger weg."
+   ]
+  },
+  {
+   "id": "jukebox",
+   "zeilen": [
+    "Ohne Strom ist sie nur ein sehr buntes Möbelstück. Auf Knopf B vier steht: „Frag mich nicht.“ Der Knopf ist ganz blank."
+   ]
+  },
+  {
+   "id": "vending_17_16",
+   "zeilen": [
+    "Der Automat hat dir gerade ohne Münze eine Limonade geschenkt. Es ist Kirsche."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_dunkel",
+   "zeilen": [
+    "Es kracht. Alle Lampen gehen aus. Eine Sekunde lang hört man neun Leute atmen. Nein, acht.",
+    {
+     "wer": "gus",
+     "text": "Alles in Ordnung! Das war nur der Strom! Theodora hält!"
+    },
+    {
+     "wer": "dale",
+     "text": "Gegen Dunkelheit kann man sich versichern! Hat jemand ein Streichholz?"
+    },
+    "Sol zündet eine Kerze an. Dann noch eine. Die Klavierbank ist leer. Vivs Schuhe stehen noch davor. Die Seitentür schlägt."
+   ],
+   "wenn": [
+    "bp_zwei_leere"
+   ],
+   "titel": "Theodora hält",
+   "zu": [
+    26.5,
+    11.5
+   ],
+   "personen": {
+    "viv": [
+     22.5,
+     13.5
+    ],
+    "gus": [
+     26.5,
+     8.5
+    ],
+    "dale": [
+     23.5,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "e_container",
+   "zeilen": [
+    "Viv steht vor dem Container. Der Deckel ist offen, dafür hat Delia gesorgt. Sie hält eine flache Spule darüber, mit gestrecktem Arm. Zehn Sekunden. Zwanzig.",
+    "Die Möwe sitzt im Container und sieht zu ihr hinauf. Sie hat das Beste schon gegessen. Sie hat Zeit.",
+    "Dann zieht Viv den Arm wieder ein. Sie sieht dich hinter dem Wagen stehen. Sie ist nicht einmal überrascht.",
+    {
+     "wer": "viv",
+     "text": "Ich kann es nicht. Man wirft doch keine Stimme weg."
+    },
+    "Sie drückt dir die Spule in die Hand. „Hör es dir an, Schätzchen. Dann weißt du alles und musst nicht fragen. Du fragst ja sowieso nicht.“",
+    "Drinnen gibt es wieder Licht. Gus hat ein Notstromgerät. Es heißt Helena, und es ist das Lauteste, was heute Nacht noch gefehlt hat."
+   ],
+   "wenn": [
+    "f_nachgegangen"
+   ],
+   "gibt": [
+    "bp_viv_band"
+   ],
+   "titel": "Was man nicht wegwerfen kann",
+   "zu": "am_klavier",
+   "personen": {
+    "viv": "am_lounge_tisch",
+    "gus": [
+     22.5,
+     10.5
+    ],
+    "dale": "an_der_jukebox",
+    "marcy": [
+     26.5,
+     11.5
+    ]
+   }
+  },
+  {
+   "id": "e_sol",
+   "zeilen": [
+    "In deinem Notizbuch steht, was Dottie an der Bürotür gehört hat. „Sol bekommt keinen Cent.“ Danach eine Pause. Danach ein quietschender Wagen."
+   ],
+   "wenn": [
+    "verhoer:v_sol"
+   ],
+   "titel": "Ein halber Satz für Sol",
+   "wahl": {
+    "frage": "Sol sieht dich an. Sie merkt, dass du etwas weißt.",
+    "optionen": [
+     {
+      "id": "sagen",
+      "text": "Du sagst es ihr. Alles, auch die Pause.",
+      "zeilen": [
+       {
+        "wer": "sol",
+        "text": "Keinen Cent. Na, das passt ja. Und was kam nach der Pause?"
+       },
+       {
+        "wer": "ich",
+        "text": "Das hat niemand gehört."
+       },
+       {
+        "wer": "sol",
+        "text": "Dann ist es eine halbe Ausrede. Halbe nehme ich nicht an."
+       },
+       "Sie wischt die Theke. Diesmal ist sie wirklich nass."
+      ],
+      "gibt": [
+       "g_bp_sol_weiss"
+      ]
+     },
+     {
+      "id": "warten",
+      "text": "Du sagst ihr, dass es nur ein halber Satz ist, und dass du die andere Hälfte suchst.",
+      "zeilen": [
+       {
+        "wer": "sol",
+        "text": "Dann sag ihn mir, wenn er ganz ist. Bis dahin behalt …"
+       },
+       "Sie hört sich selbst zu. Sie legt den Lappen hin. „Bis dahin heb ihn auf“, sagt sie."
+      ],
+      "gibt": [
+       "g_bp_sol_wartet"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Seite zwei",
+  "saetze": [
+   "Viv hat die Bänder genommen, weil sie Angst vor {angst} hatte. Auf Band eins singt {wer}.",
+   "Die dreihundert Dollar hat {dieb} genommen. Als das Licht flackerte, traf Sol {treffer}.",
+   "Beide haben mit Lucky gestritten. Beide haben von ihm nur {rest} gehört."
+  ],
+  "hilfen": [
+   "Sie hat sieben Jahre lang den Mund zu einer fremden Stimme bewegt.",
+   "Den Zettel in der Kasse hat jemand unterschrieben. Mit einem Buchstaben.",
+   "Der siebte Nagel sagt dir, was Sol getroffen hat."
+  ],
+  "luecken": {
+   "angst": {
+    "liste": "angst3",
+    "wort": 0
+   },
+   "wer": {
+    "liste": "wer3",
+    "wort": 1
+   },
+   "dieb": {
+    "liste": "dieb3",
+    "wort": 1
+   },
+   "treffer": {
+    "liste": "treffer3",
+    "wort": 2
+   },
+   "rest": {
+    "liste": "rest3",
+    "wort": 0
+   }
+  },
+  "listen": {
+   "angst3": [
+    {
+     "text": "der Wahrheit über ihren Hit"
+    },
+    {
+     "text": "der nächsten Rechnung"
+    },
+    {
+     "text": "dem Hurrikan"
+    }
+   ],
+   "wer3": [
+    {
+     "text": "Viv, nur jünger"
+    },
+    {
+     "text": "eine Frau namens Ruth"
+    },
+    {
+     "text": "Dotties Großtante"
+    }
+   ],
+   "dieb3": [
+    {
+     "text": "Toby, für den Bus"
+    },
+    {
+     "text": "Lucky selbst"
+    },
+    {
+     "text": "die Möwe"
+    }
+   ],
+   "treffer3": [
+    {
+     "text": "Lucky von hinten"
+    },
+    {
+     "text": "den siebten Nagel gerade"
+    },
+    {
+     "text": "ihren eigenen Daumen"
+    }
+   ],
+   "rest3": [
+    {
+     "text": "einen halben Satz"
+    },
+    {
+     "text": "eine Entschuldigung"
+    },
+    {
+     "text": "einen Witz"
+    }
+   ]
+  },
+  "wenn": [
+   "verhoer:v_viv",
+   "ereignis:e_sol",
+   "bp_ruths_sohn"
+  ]
+ }
+}

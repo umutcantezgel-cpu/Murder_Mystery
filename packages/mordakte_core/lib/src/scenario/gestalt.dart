@@ -158,6 +158,20 @@ const gestaltHoehen = <String, double>{
   'umzugskisten': 0.76,
   'tassenbord': 1.36,
   'zettelkuehlschrank': 1.5,
+  // Stadt (Kennung `stadt_<gestalt>_…`)
+  'stadt_leer': 0.3,
+  'stadt_litfass': 1.76,
+  'stadt_brunnen': 0.46,
+  'stadt_stand': 1.36,
+  'stadt_bank': 0.44,
+  'stadt_kuebel': 0.9,
+  'stadt_raeder': 0.42,
+  'stadt_kandelaber': 1.7,
+  'stadt_poller': 0.42,
+  'stadt_teich': 0.02,
+  'stadt_halt': 0.45,
+  'stadt_kiosk': 1.5,
+  'stadt_karren': 0.86,
   // Bergbahnhof
   'hebelbank': 1.06,
   'rollenbahn': 0.46,
@@ -354,6 +368,8 @@ const _regeln = <_Regel>[
 /// `null`, wenn die Art allein genügt. Die eigenen Arten des Partymodus
 /// (`party_…`) sind schon genau; sie ändert nur eine Regel, die sie nennt.
 String? gestaltNach({required String typ, required String id, required String name}) {
+  // Stadtmöbel sagen in der Kennung, was sie sind: `stadt_litfass_markt`.
+  if (RegExp('^stadt_[a-z]+').stringMatch(id) case final g? when gestaltHoehen.containsKey(g)) return g;
   final text = '${id.replaceAll('_', ' ')} $name '.toLowerCase();
   for (final r in _regeln) {
     if (r.arten == null ? typ.startsWith('party_') : !r.arten!.contains(typ)) continue;

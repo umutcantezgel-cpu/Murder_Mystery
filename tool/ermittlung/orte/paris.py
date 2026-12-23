@@ -57,7 +57,7 @@ EINRICHTUNG = [
     ding('sessel_wirtin', 'Sessel am Fenster', 'armchair', 7, 3), ding('teetischchen', 'Teetischchen', 'table', 7, 4), ding('sessel_gast', 'Sessel für Gäste', 'armchair', 7, 5),
     ding('schaufenster_bureau', 'Schaukasten mit schwarzen Bildern', 'cabinet', 2, 5), ding('stehlampe_bureau', 'Stehlampe', 'lamp', 1, 4),
     # Schneidezimmer
-    *[ding(f'schneidetisch_{i}', 'Langer Schneidetisch', 'table', x, 3) for i, x in enumerate(range(12, 17), 1)],
+    *[ding(f'linealtisch_{i}', 'Langer Tisch mit Linealen', 'desk', x, 3) for i, x in enumerate(range(12, 17), 1)],
     ding('hocker_1', 'Hocker', 'chair', 12, 2), ding('hocker_2', 'Hocker', 'chair', 14, 2), ding('hocker_3', 'Hocker', 'chair', 16, 2), ding('hocker_4', 'Hocker', 'chair', 13, 4), ding('hocker_5', 'Hocker', 'chair', 15, 4),
     ding('scherenbrett', 'Brett mit Scheren', 'cabinet', 14, 1), ding('zeitungen_a', 'Stapel Zeitungen', 'crate', 10, 5), ding('zeitungen_b', 'Stapel Zeitungen', 'crate', 11, 5),
     ding('schnipselkorb', 'Korb mit Schnipseln', 'barrel', 18, 5), ding('schneidelampe_a', 'Lampe', 'lamp', 10, 1), ding('schneidelampe_b', 'Lampe', 'lamp', 18, 1),

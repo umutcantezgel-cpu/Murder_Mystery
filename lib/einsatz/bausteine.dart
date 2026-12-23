@@ -174,3 +174,63 @@ class _DuckBild extends CustomPainter {
   @override
   bool shouldRepaint(_DuckBild alt) => alt.look != look;
 }
+
+/// Ein Knopf mit seiner Taste daneben (PC).
+class MitTaste extends StatelessWidget {
+  const MitTaste({super.key, required this.child, this.taste});
+  final Widget child;
+  final Widget? taste;
+
+  @override
+  Widget build(BuildContext context) => taste == null
+      ? child
+      : Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IgnorePointer(child: taste),
+            const SizedBox(width: MMass.s8),
+            child,
+          ],
+        );
+}
+
+/// Runder Knopf über der Szene. Er nimmt nie die Tasten an sich, die gehören dem Laufen.
+class RundKnopf extends StatelessWidget {
+  const RundKnopf({super.key, this.icon, this.bild, required this.text, required this.onTap, this.gross = false, this.riesig = false, this.an = false, this.zahl});
+  final IconData? icon;
+  final Widget? bild;
+  final String text;
+  final VoidCallback? onTap;
+  final bool gross, riesig, an;
+  final int? zahl;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = MFarben.von(context);
+    final g = riesig ? 88.0 : gross ? 68.0 : MMass.tippflaeche;
+    return ExcludeFocus(
+      child: Badge(
+        isLabelVisible: zahl != null,
+        offset: const Offset(-6, 4),
+        label: Text('${zahl ?? ''}'),
+        backgroundColor: f.akzent,
+        textColor: f.akzentAuf,
+        child: IconButton.filled(
+          onPressed: onTap,
+          tooltip: text,
+          isSelected: gross && zahl == null ? an : null,
+          icon: bild ?? Icon(icon, size: riesig ? 44 : gross ? 34 : 24),
+          padding: EdgeInsets.zero,
+          style: IconButton.styleFrom(
+            backgroundColor: an ? f.akzent : f.flaeche.withValues(alpha: 0.9),
+            foregroundColor: an ? f.akzentAuf : f.papier,
+            disabledBackgroundColor: f.flaeche.withValues(alpha: 0.45),
+            disabledForegroundColor: f.papierLeise.withValues(alpha: 0.6),
+            minimumSize: Size(g, g),
+            side: BorderSide(color: an ? f.akzentHell : f.linieStark),
+          ),
+        ),
+      ),
+    );
+  }
+}

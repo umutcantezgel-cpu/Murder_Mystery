@@ -182,6 +182,17 @@ class AkteStil {
     sigel: 'DH',
   );
 
+  /// Beschattungen: nasses Pflaster, Laternen und ein Schwarzweißfilm in der Kamera.
+  static const strasse = AkteStil(
+    id: 'strasse',
+    akzent: Color(0xFFE8AE4A),
+    akzentHell: Color(0xFFFFD58A),
+    hintergrund: Color(0xFF2B3B40),
+    nacht: Color(0xFF0A1013),
+    signal: Color(0xFFE0533F),
+    sigel: 'BS',
+  );
+
   /// Nachteinsätze: Mondblau, und irgendwo brennt noch Licht.
   static const nachteinsatz = AkteStil(
     id: 'nacht',
@@ -302,6 +313,7 @@ class AkteStil {
         'siegel' => siegel,
         'haelfte' => haelfte,
         'nacht' => nachteinsatz,
+        'strasse' => strasse,
         _ => kerzenmessing,
       };
 

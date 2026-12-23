@@ -8,6 +8,7 @@ import 'ding_painter.dart';
 import 'iso_pen.dart';
 import 'palette.dart';
 import 'party_props.dart';
+import 'stadtmoebel.dart';
 
 /// Lichtquelle eines Props.
 class PropLight {
@@ -31,13 +32,14 @@ class PropPainter {
   /// sonst ein Sessel.
   final String kulisse;
 
-  PropPainter(this.pal, {this.weather = 'none', this.schnee = false, this.kulisse = 'gleis'}) : _party = PartyProps(pal), _dinge = DingPainter(pal);
+  PropPainter(this.pal, {this.weather = 'none', this.schnee = false, this.kulisse = 'gleis'}) : _party = PartyProps(pal), _dinge = DingPainter(pal), _stadt = Stadtmoebel(pal, schnee: schnee);
 
   /// Draußen liegt Schnee oder Eis.
   final bool schnee;
 
   final PartyProps _party;
   final DingPainter _dinge;
+  final Stadtmoebel _stadt;
 
   static const _black = Color(0xFF000000);
   static const _white = Color(0xFFFFFFFF);
@@ -106,6 +108,8 @@ class PropPainter {
         return const PropLight(0.5, Color(0xFFFF8A3A), 2.6, flicker: 0.4);
       case 'jukebox':
         return const PropLight(0.9, Color(0xFFFF9CCB), 2.4, flicker: 0.12);
+      case 'stadt_kandelaber':
+        return PropLight(Stadtmoebel.lampenhoehe, mix(pal.light, const Color(0xFFFFE2A8), 0.4), 4.0, flicker: 0.03);
       case 'scheinwerfer':
         return const PropLight(1.27, Color(0xFFFFF0CC), 3.2, flicker: 0.02);
       case 'brunnen_geleucht':
@@ -209,7 +213,8 @@ class PropPainter {
       case 'luggage':
         _luggage(pen, custom);
       case 'statue':
-        _statue(pen, custom);
+        // Auf dem Platz steht Sandstein, kein weißer Marmor.
+        _statue(pen, custom ?? (kulisse == 'altstadt' ? const Color(0xFF938F83) : null));
       case 'vending':
         _vending(pen, custom, rng);
       case 'neon_sign':
@@ -236,6 +241,7 @@ class PropPainter {
   /// Zeichnet [p] so, wie es heißt; `false`, wenn die Art genügt.
   bool _gestalt(IsoPen pen, PropDef p, Color? custom, Rng rng, {bool rueck = false, bool offen = false}) {
     final g = p.gestalt!;
+    if (g.startsWith('stadt_')) return _stadt.paint(pen, g, rng);
     if (g.startsWith('party_')) return _party.paint(pen, PropDef(type: g, x: p.x, y: p.y));
     switch (g) {
       case 'rosen':

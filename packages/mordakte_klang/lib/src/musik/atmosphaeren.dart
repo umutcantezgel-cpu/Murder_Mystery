@@ -41,6 +41,9 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_gartennacht': atmoGartennacht,
   'atmo_gartenfrueh': atmoGartenfrueh,
   'atmo_museum': atmoMuseum,
+  'atmo_bahnhof': atmoBahnhof,
+  'atmo_sendepause': atmoSendepause,
+  'atmo_probe': atmoProbe,
   'atmo_depot': atmoDepot,
   'atmo_paris': atmoParis,
   'atmo_parisabend': () => atmoParis(abend: true),
@@ -903,6 +906,54 @@ Bus atmoMuseum() {
   return _fertig(b, -30);
 }
 
+/// Der Wartesaal im Schnee: ein Eisenofen, der bollert, Wind an der Tür, und
+/// draußen am Vordach klappert ein Schild. Fahrplan hängt hier keiner mehr.
+Bus atmoBahnhof() {
+  final n = _n(42), z = KlangZufall(1451);
+  final boe = RingKurve(z, n, 8), zug = RingKurve(z, n, 26);
+  // Wind um ein Haus, das allein steht. Er kommt durch jede Ritze.
+  final b = _bett(n, z, [() => Filter.tief(320), () => Filter.hoch(50)], gleich: 0.4, huelle: (i) => 0.24 * (0.55 + 0.6 * boe.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.band(690, q: 2.2)], gleich: 0.2, huelle: (i) => 0.1 * math.pow(boe.bei(i), 2.6)));
+  // Der Ofen zieht: tiefes Bollern, das im Rohr hochgeht.
+  final ofen = _bett(n, z, [() => Filter.tief(150), () => Filter.glocke(74, 6, q: 2.2), () => Filter.hoch(40)], gleich: 0.8, huelle: (i) => 0.3 * (0.4 + 0.6 * zug.bei(i)));
+  var t = 0.2;
+  while (t < 41.5) {
+    final p = Float64List(_n(0.12)), f = 700 + 2600 * z.naechste(), a = math.pow(z.naechste(), 3);
+    mode(p, f, 0.5 * a, 0.01);
+    // Es knackt im Eisen, nicht im Holz.
+    if (z.naechste() < 0.12) {
+      mode(p, 1130 + 500 * z.naechste(), 0.35, 0.06);
+      mode(p, 2740, 0.14, 0.04);
+    }
+    p[0] += 0.3 * a;
+    final q = Probe.mono(p);
+    kanten(q, ein: 0.0002, aus: 0.02);
+    ofen.mische(q, _n(t), g: 0.42, lage: -0.35 + 0.1 * z.rauschen());
+    t += 0.05 + 0.9 * math.pow(z.naechste(), 2);
+  }
+  b.addiere(ofen, 0.9);
+  final fern = Bus(n);
+  // Das Schild an zwei Ketten, wenn eine Bö kommt.
+  for (final (ab, zahl) in const [(7.8, 4), (21.6, 3), (33.9, 5)]) {
+    for (var k = 0; k < zahl; k++) {
+      final p = Float64List(_n(0.5)), f = 540 + 30 * z.rauschen();
+      mode(p, f, 0.4, 0.14);
+      mode(p, f * 2.31, 0.24, 0.09);
+      mode(p, f * 4.2, 0.1, 0.05);
+      final q = Probe.mono(p);
+      kanten(q, ein: 0.0006, aus: 0.05);
+      fern.mische(q, _n(ab + 0.56 * k + 0.09 * z.naechste()), g: 0.22 * (1 - 0.13 * k), lage: 0.6);
+    }
+  }
+  fern.mische(_knarren(z, 1.2, 180), _n(14.4), g: 0.09, lage: 0.2);
+  fern.mische(_knarren(z, 0.9, 240), _n(29.2), g: 0.08, lage: -0.6);
+  fern.filtere([() => Filter.tief(1700)]);
+  b.addiere(fern, 0.8);
+  b.addiere(Raum.saal().hall(fern), 0.9);
+  b.addiere(Raum.zimmer().hall(ofen), 0.3);
+  return _fertig(b, -29);
+}
+
 /// Das Depot im Keller: Eine alte Röhre summt über den Regalen, ein Rohr
 /// gluckert, und oben gehen vierzig Uhren durch die Decke.
 Bus atmoDepot() {
@@ -944,4 +995,131 @@ Bus atmoDepot() {
   b.addiere(nass, 0.4);
   b.addiere(Raum.zimmer().hall(nass), 0.7);
   return _fertig(b, -31);
+}
+
+/// Sendepause: Auf jedem Bildschirm im Haus steht „Bitte warten“, und aus jedem
+/// Lautsprecher kommen alle elf Sekunden dieselben vier Töne. Jeder Apparat ist
+/// ein wenig anders verstimmt. Oben kühlen die Scheinwerfer ab.
+Bus atmoSendepause() {
+  final n = _n(44), z = KlangZufall(1457);
+  final wind = RingKurve(z, n, 6);
+  final b = _bett(n, z, [() => Filter.tief(380), () => Filter.hoch(55)], gleich: 0.35, huelle: (i) => 0.17 * (0.8 + 0.3 * wind.bei(i)));
+  // Die Apparate selbst: Netz und Zeilenton, ganze Schwingungen je Schleife.
+  for (final (f, a, lage) in const [(50.0, 0.016, -0.2), (100.0, 0.02, 0.3), (200.0, 0.009, 0.4), (300.0, 0.006, -0.4), (450.0, 0.003, 0.2)]) {
+    final w = zweiPi * (f * n / musikRate).round() / n;
+    for (var i = 0; i < n; i++) {
+      final x = a * math.sin(w * i);
+      b.l[i] += x * (1 - lage);
+      b.r[i] += x * (1 + lage);
+    }
+  }
+  final apparate = Bus(n);
+  for (final (verzug, stimmung, laut, lage) in const [(0.0, 1.0, 1.0, -0.15), (0.045, 0.997, 0.5, 0.6), (0.12, 1.004, 0.32, -0.7)]) {
+    for (var runde = 0; runde < 4; runde++) {
+      for (final (k, midi) in const [72, 81, 77, 76].indexed) {
+        final f = 440 * math.pow(2, (midi - 69) / 12) * stimmung;
+        apparate.mische(spieluhr(f.toDouble(), 1.6, 0.42, z), _n(1.2 + 11.0 * runde + 0.78 * k + verzug), g: 0.5 * laut, lage: lage);
+      }
+    }
+  }
+  // Aus kleinen Lautsprechern hinter Holz und Stoff.
+  apparate.filtere([() => Filter.hoch(340), () => Filter.tief(2600, q: 0.7), () => Filter.glocke(1150, 5, q: 1.5)]);
+  b.addiere(apparate, 0.42);
+  final blech = Bus(n);
+  for (final (ab, f0, lage) in const [(8.2, 1180.0, 0.5), (18.9, 1540.0, -0.3), (29.7, 1010.0, 0.7), (40.4, 1370.0, 0.1)]) {
+    var t = ab, d = 0.35;
+    for (var k = 0; k < 4; k++) {
+      final p = Float64List(_n(0.25)), a = 0.4 + 0.6 * z.naechste();
+      for (final (r, st, t60) in const [(1.0, 0.5, 0.09), (1.83, 0.4, 0.07), (2.94, 0.3, 0.05)]) {
+        mode(p, f0 * r * (1 + 0.02 * z.rauschen()), st * a, t60);
+      }
+      final q = Probe.mono(p);
+      kanten(q, ein: 0.0002, aus: 0.02);
+      blech.mische(q, _n(t), g: 0.13, lage: lage);
+      t += d * (0.7 + 0.6 * z.naechste());
+      d *= 1.5;
+    }
+  }
+  b.addiere(blech);
+  b.addiere(Raum.saal().hall(blech..addiere(apparate, 0.4)), 0.4);
+  return _fertig(b, -30);
+}
+
+/// Probe im Fernsehstudio, am Tag: Hundert Glühbirnen summen, hinten nagelt
+/// jemand England zusammen, ein Kamerawagen rollt, und auf der Leiter pfeift
+/// einer eine Filmmusik, die es nicht gibt.
+Bus atmoProbe() {
+  final n = _n(46), z = KlangZufall(1461);
+  final haus = RingKurve(z, n, 7), rede = RingKurve(z, n, 150), wer = RingKurve(z, n, 11);
+  final b = _bett(n, z, [() => Filter.tief(430), () => Filter.hoch(55)], gleich: 0.35, huelle: (i) => 0.18 * (0.8 + 0.3 * haus.bei(i)));
+  for (final (f, a, lage) in const [(100.0, 0.020, 0.1), (200.0, 0.012, -0.3), (300.0, 0.010, 0.3), (400.0, 0.006, -0.1), (600.0, 0.004, 0.4), (900.0, 0.002, -0.4)]) {
+    final w = zweiPi * (f * n / musikRate).round() / n;
+    for (var i = 0; i < n; i++) {
+      final x = a * math.sin(w * i);
+      b.l[i] += x * (1 - lage);
+      b.r[i] += x * (1 + lage);
+    }
+  }
+  final leute = Bus(n);
+  // Leute reden, zu weit weg für Wörter.
+  leute.addiere(_bett(n, z, [() => Filter.band(520, q: 2.4), () => Filter.tief(1300)], gleich: 0.5, huelle: (i) => 0.42 * math.pow(rede.bei(i).clamp(0, 1), 1.6) * math.pow(wer.bei(i).clamp(0, 1), 1.5)));
+  // Vier Schläge und einer zur Sicherheit.
+  for (final (ab, zahl, lage) in const [(2.4, 5, -0.6), (11.6, 4, -0.6), (13.9, 3, -0.6), (27.2, 5, -0.55), (38.8, 4, -0.6)]) {
+    for (var k = 0; k < zahl; k++) {
+      final p = Float64List(_n(0.3)), h = 0.7 + 0.3 * z.naechste();
+      for (final (f, g, t60) in [(212.0, 0.5, 0.09), (430.0 + 14 * k, 0.45, 0.07), (1020.0 + 30 * k, 0.35, 0.045), (2360.0, 0.2, 0.03)]) {
+        mode(p, f, g * h, t60);
+      }
+      for (var i = 0; i < 160; i++) {
+        p[i] += z.rauschen() * 0.4 * h * math.exp(-i / 34);
+      }
+      leute.mische(Probe.mono(p), _n(ab + 0.43 * k + 0.02 * z.rauschen()), g: 0.5, lage: lage);
+    }
+  }
+  // Der Kamerawagen: Gummi auf Linoleum, von rechts nach links.
+  for (final (ab, dauer) in const [(7.2, 3.4), (32.6, 2.8)]) {
+    final p = Float64List(_n(dauer)), tief = Filter.band(240, q: 0.8), gummi = Filter.band(1450, q: 3);
+    for (var i = 0; i < p.length; i++) {
+      final u = i / p.length;
+      p[i] = math.sin(math.pi * u) * (0.8 * tief.schritt(z.rauschen()) + 0.10 * gummi.schritt(z.rauschen()));
+    }
+    leute.mische(Probe.mono(p), _n(ab), g: 0.45, lage: 0.35);
+  }
+  // Einer auf der Leiter pfeift.
+  final pfiff = Bus(n), luft = Filter.band(1900, q: 1.5);
+  for (final (ab, lied) in const [
+    (17.4, [(0.42, 74), (0.21, 77), (0.21, 79), (0.84, 81), (0.42, 79), (0.42, 77), (0.84, 74), (0.21, 72), (0.21, 74), (1.2, 77)]),
+    (41.0, [(0.42, 74), (0.21, 77), (0.21, 79), (0.84, 81), (0.21, 82), (0.21, 81), (1.0, 79)]),
+  ]) {
+    final dauer = lied.fold(0.0, (s, t) => s + t.$1), p = Float64List(_n(dauer + 0.2));
+    var ph = 0.0, hoehe = lied.first.$2 - 1.0, t = 0.0;
+    for (final (d, midi) in lied) {
+      for (var i = 0; i < _n(d) && _n(t) + i < p.length; i++) {
+        final s = i / musikRate;
+        hoehe += (midi - hoehe) * (1 - math.exp(-1 / (0.022 * musikRate)));
+        final f = 440 * math.pow(2, (hoehe - 69 + 0.22 * math.sin(zweiPi * 5.6 * (t + s)) * math.min(1, s / 0.3)) / 12);
+        ph += f / musikRate;
+        final h = math.min(1.0, s / 0.03) * math.min(1.0, (d - s) / 0.05 + 0.25);
+        p[_n(t) + i] = h * (0.30 * math.sin(zweiPi * ph) + 0.05 * luft.schritt(z.rauschen()));
+      }
+      t += d;
+    }
+    final q = Probe.mono(p);
+    kanten(q, ein: 0.01, aus: 0.08);
+    pfiff.mische(q, _n(ab), g: 0.2, lage: 0.5);
+  }
+  leute.addiere(pfiff);
+  // Ein Schalter, eine Kiste, noch ein Schalter.
+  for (final (t, f, g, lage) in const [(5.5, 1500.0, 0.2, 0.4), (15.2, 180.0, 0.5, -0.2), (24.6, 1500.0, 0.2, 0.4), (25.1, 1420.0, 0.16, 0.4), (36.9, 160.0, 0.4, 0.1)]) {
+    final p = Float64List(_n(0.25));
+    mode(p, f, 0.5, 0.05);
+    mode(p, f * 2.4, 0.3, 0.035);
+    for (var i = 0; i < 90; i++) {
+      p[i] += z.rauschen() * 0.4 * math.exp(-i / 18);
+    }
+    leute.mische(Probe.mono(p), _n(t), g: g, lage: lage);
+  }
+  b.addiere(leute, 0.4);
+  b.addiere(Raum.saal().hall(leute), 0.45);
+  return _fertig(b, -29);
 }

@@ -41,7 +41,7 @@ class DingPainter {
       case 'bahnlaterne':
         _bahnlaterne(pen);
       case 'telefonzelle':
-        _telefonzelle(pen, farbe ?? const Color(0xFF2FB7C9));
+        _telefonzelle(pen, farbe ?? const Color(0xFFD9A92C));
       case 'jukebox':
         _jukebox(pen);
       case 'sonnenliege':

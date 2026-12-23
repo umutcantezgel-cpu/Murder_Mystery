@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
 import 'package:mordakte/app/router.dart';
+import 'package:mordakte/beschattung/auftrag.dart';
 import 'package:mordakte/detektei/akte_bausteine.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
@@ -33,6 +34,7 @@ void main() {
     await t.runAsync(AktenKatalog.laden);
     await t.runAsync(Geschichte.laden);
     await t.runAsync(Einsaetze.kennungen);
+    await t.runAsync(Beschattungen.kennungen);
     await t.pumpWidget(const SizedBox.shrink());
     await t.pumpWidget(
       MordakteApp(

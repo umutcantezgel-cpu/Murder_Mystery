@@ -1,0 +1,2025 @@
+{
+ "format": "ermittlung/1",
+ "id": "blue_palm_08",
+ "akte": "blue_palm",
+ "nr": 8,
+ "titel": "Und jetzt kommt das Beste",
+ "untertitel": "Acht Leute hast du heute Nacht zum Reden gebracht. Jetzt bist du an der Reihe.",
+ "minuten": 60,
+ "start": "am_schreibtisch",
+ "zeit": "nacht",
+ "braucht": [
+  "bp_buch_nass",
+  "bp_kleines_e",
+  "bp_gestaendnis",
+  "bp_drei",
+  "bp_halb_sol",
+  "bp_halb_viv",
+  "bp_halb_toby",
+  "bp_halb_gus",
+  "bp_halb_dale",
+  "bp_ganz_dottie",
+  "bp_halb_marcy",
+  "bp_halb_ich",
+  "bp_farbband",
+  "bp_prospekt",
+  "bp_handtuch",
+  "blatt_blue_palm_halb",
+  "bp_schuldschein",
+  "bp_umschlag",
+  "bp_sieben_zu",
+  "ne_streifen"
+ ],
+ "ende": [
+  "ereignis:e_sieben"
+ ],
+ "vorspann": [
+  "Halb sechs. Der Sturm hat die ganze Nacht geschrien. Jetzt ist er heiser und flüstert nur noch um die Ecken.",
+  "Vor dir liegt dein Bericht. Er ist ordentlich, er ist vollständig, und jedes kleine e fehlt.",
+  "Dann klopft es. Dottie steht in der Tür. Sie hält ein schwarzes Buch vor sich wie ein Kind, das gerade gebadet hat. „Das trocknen wir jetzt“, sagt sie."
+ ],
+ "abspann": [
+  "Alle haben jetzt ihre zweite Hälfte. Alle bis auf drei.",
+  "Eine liegt in einem Briefkasten, eine in einem Handschuhfach. Und eine hört gerade am Beckenrand, wie die Brücke kommt, und wartet."
+ ],
+ "personen": {
+  "dottie": "am_buegeltisch",
+  "gus": [
+   24.5,
+   3.5
+  ],
+  "toby": "an_der_vermittlung",
+  "sol": "hinter_der_theke",
+  "viv": "an_der_buehne",
+  "dale": "am_lounge_tisch",
+  "marcy": "am_kassettenregal",
+  "frank": [
+   23.5,
+   10.5
+  ]
+ },
+ "fakten": [
+  {
+   "id": "f_darf",
+   "titel": "Lauwarm, mit Tuch",
+   "text": "So trocknet Dottie Bücher.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_jede_seite",
+   "titel": "Auf jeder Seite Kowalski",
+   "text": "Lucky hat aufgeschrieben, wem er geholfen hat. Frank war jedes Mal dabei. Darum steht er im Buch, von der ersten bis zur letzten Seite. Vorn sind sechs Seiten herausgetrennt.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "bp_liste",
+   "titel": "Für Montag",
+   "text": "Die letzte Seite in Luckys Notizbuch. Neun Zeilen, neun Leute.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Sol: Tresor.",
+    "Viv: Fax.",
+    "Toby: vorn links.",
+    "Gus: hinter dem Trockner.",
+    "Dottie: Kühlschrank.",
+    "Dale: Telefon.",
+    "Die Kleine aus Tampa: Briefkasten.",
+    "Der Gast: Bügeltisch.",
+    "Kowalski: siehe Umschlag. Das Beste zum Schluss."
+   ]
+  },
+  {
+   "id": "f_schenkung",
+   "titel": "Die Urkunde im Tresor",
+   "text": "Montag, elf Uhr, Notariat. Nur die Unterschrift fehlt.",
+   "art": "schrift",
+   "zeilen": [
+    "Hiermit geht das Blue Palm an meine Partnerin Sol Rivera. Als Geschenk.",
+    "Sie bezahlt dafür keinen Cent.",
+    "Dach, Pool, Palme und Dottie inbegriffen."
+   ]
+  },
+  {
+   "id": "bp_paket",
+   "titel": "Ein Paket für Frankie",
+   "text": "Flach und rund, mit einer violetten Schleife. Es wiegt so viel wie eine Spule. „Die zwei ist schon eingepackt.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "f_studio",
+   "titel": "Ein Fax aus Tampa",
+   "text": "Das Tonstudio bestätigt Luckys Bestellung.",
+   "art": "schrift",
+   "zeilen": [
+    "Drei Tage ab Montag, zwölf Uhr. Künstlerin: Viv.",
+    "Nur eigene Lieder. Das alte bitte nicht, darauf besteht der Auftraggeber.",
+    "Zahlbar bei Ankunft, dreihundert Dollar."
+   ]
+  },
+  {
+   "id": "f_wagen8",
+   "titel": "Die Karte im blauen Wagen",
+   "text": "Der Tank ist voll. Im Handschuhfach liegen zwei Dosen Pfirsiche für unterwegs.",
+   "art": "schrift",
+   "zeilen": [
+    "Toby! Der Bus hält überall, und immer da, wo es dir nicht passt.",
+    "Der hier hält, wo du willst. Und er kann auch umdrehen."
+   ]
+  },
+  {
+   "id": "f_angeln",
+   "titel": "Der Zettel an den Angeln",
+   "text": "Er hing an der längeren.",
+   "art": "schrift",
+   "zeilen": [
+    "Gus! Eine Woche Urlaub. Bezahlt. Danach brauche ich dich mehr als vorher, die Palme wackelt.",
+    "Die zweite Angel ist für einen, der dir zuhört."
+   ]
+  },
+  {
+   "id": "f_torte8",
+   "titel": "Eine Torte mit Badekappe",
+   "text": "Für den zehntausendsten Schwan. Dottie hat noch vier zu falten. Die Sahne hält bis zum Vormittag.",
+   "art": "ding"
+  },
+  {
+   "id": "f_karte8",
+   "titel": "Eine Karte für Mrs. Whitmore",
+   "text": "Luckys Anruf für Montag, Wort für Wort aufgeschrieben.",
+   "art": "schrift",
+   "zeilen": [
+    "Alles Gute zum Fünfundsiebzigsten! Hier ist ein Kunde von Ihrem Sohn.",
+    "Seine Policen taugen nichts, und das weiß ich, seit er da ist.",
+    "Er hat Dotties Wagen über den Kies geschoben und sich danach bei dem Wagen bedankt.",
+    "Auf so einen wäre ich stolz."
+   ]
+  },
+  {
+   "id": "bp_ganze_saetze",
+   "titel": "Was nach der Pause kam",
+   "text": "Sol bekommt das Haus. Viv bekommt ein Studio. Toby bekommt einen Wagen, Gus eine Woche am Wasser. Und Dales Mutter bekommt einen Anruf. Lucky wollte alle am Montag überraschen.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "f_sol_liest",
+   "titel": "Sols ganzer Satz",
+   "text": "Sie weiß jetzt, was nach der Pause kam.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "bp_schnitt",
+   "titel": "Ein Satz ohne Pause",
+   "text": "Zwischen den beiden Sätzen auf Franks Kassette fehlt etwas. Lucky holt Luft, dann stolpert der Wecker. Jemand hat das Ende herausgeschnitten.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_vier_minuten",
+   "titel": "Vier Minuten",
+   "text": "Auf Marcys erster Kassette fehlen vier Minuten vom Freitagnachmittag. Sie hat sie selbst herausgeschnitten. Gesagt hat sie es dir nicht. Gefragt hast du auch nicht.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "riss_blue_palm",
+   "titel": "Lucky in schwarzem Papier",
+   "text": "Sein Schattenriss, kaum größer als eine Streichholzschachtel. Haartolle, Kragen, eine Hand in der Luft. An der Hand stehen zwei Finger. Hinten klebt ein Streifen altes Papier.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "… from those who saw …"
+   ]
+  },
+  {
+   "id": "bp_zwei_finger_oben",
+   "titel": "Bei zwei",
+   "text": "Der Schattenriss war fertig, bevor etwas geschehen war. Wer ihn geschnitten hat, wusste, dass Frank nicht bis drei wartet.",
+   "art": "gedanke",
+   "bleibt": true,
+   "amRand": true
+  },
+  {
+   "id": "f_durchschlag",
+   "titel": "Ein Durchschlag vom März",
+   "text": "Er beginnt mit dem Satz aus dem Prospekt. Er geht noch weiter. Er ist nur sehr zerbröselt.",
+   "art": "ding"
+  },
+  {
+   "id": "bp_archiv",
+   "titel": "Gretas Koffer",
+   "text": "Durchschläge aus dreißig Jahren: was bestellt wurde, was weggelassen wurde, und jeder Satz noch einmal ganz. Eingewickelt in ein Handtuch mit „T. H.“, wie das am Pool.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "bp_brief_greta",
+   "titel": "Gretas Brief, ganz",
+   "text": "Der Durchschlag vom März. Bei dir kam nur der erste Satz an.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Man sieht von dort einen Mann, dem ich etwas schulde. Er ist Rubys Sohn.",
+    "Kommen Sie bald und fragen Sie mich.",
+    "Falls Sie den Streifen noch haben, bringen Sie ihn mit. G. Lundin."
+   ]
+  },
+  {
+   "id": "bp_seite_ganz",
+   "titel": "Die dreiundzwanzigste Seite, ganz",
+   "text": "Lindqvists letzte Seite für Greta. Sie lag in ihrer Bibel, der Streifen lag bei Brandt. Du hast beides zusammengebracht, drei Monate zu spät.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Für Sie habe ich nichts gefunden, was groß genug wäre.",
+    "Ich wollte Sie fragen, was es sein könnte. V. L."
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "buegeln8",
+   "ort": "buegeltisch",
+   "titel": "Luckys Notizbuch, frisch gebügelt",
+   "text": [
+    "Es liegt offen auf dem weißen Tuch und duftet nach Wäschestärke. Zwölf Jahre Versprechen."
+   ],
+   "wenn": [
+    "f_darf",
+    "!bp_liste"
+   ],
+   "handgriffe": [
+    {
+     "id": "blaettern",
+     "text": "Seite für Seite umblättern",
+     "zeilen": [],
+     "gibt": [
+      "bp_liste",
+      "bp_jede_seite"
+     ],
+     "raetsel": "r_buegeln"
+    }
+   ]
+  },
+  {
+   "id": "tresor8",
+   "ort": "wandtresor",
+   "titel": "Der Wandtresor",
+   "text": [
+    "Neben der Kuh klebt ein kleiner Zettel: „Wer bis drei zählen kann, kommt hinein. Frankie, das gilt auch für dich.“"
+   ],
+   "wenn": [
+    "bp_liste",
+    "!f_schenkung"
+   ],
+   "handgriffe": [
+    {
+     "id": "drehen",
+     "text": "Am Rad drehen",
+     "zeilen": [],
+     "gibt": [
+      "f_schenkung",
+      "bp_paket"
+     ],
+     "raetsel": "r_tresor8"
+    }
+   ]
+  },
+  {
+   "id": "fax8",
+   "ort": "faxgeraet",
+   "titel": "Das Faxgerät",
+   "text": [
+    "Unter dem Bohnenrezept liegt ein zweites Blatt. Es ist trocken und noch ein bisschen gerollt."
+   ],
+   "wenn": [
+    "bp_liste",
+    "!f_studio"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Das Blatt glatt streichen",
+     "zeilen": [
+      "Du liest es zweimal. Beim zweiten Mal hörst du dazu eine Stimme aus der Lounge. Viv summt. Es ist keins von den alten Liedern."
+     ],
+     "gibt": [
+      "f_studio"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wagen8",
+   "ort": "car_3_18",
+   "titel": "Der blaue Wagen",
+   "text": [
+    "Der Sturm hat die Plane geholt und die Schleife dagelassen. Sie klebt an der Scheibe wie ein nasser rosa Kohlkopf. „Nicht nachsehen! L.“"
+   ],
+   "wenn": [
+    "bp_liste",
+    "!f_wagen8"
+   ],
+   "handgriffe": [
+    {
+     "id": "nachsehen",
+     "text": "Nachsehen",
+     "zeilen": [
+      "Die Tür ist offen. Auf dem Fahrersitz liegt der Schlüssel, auf dem Beifahrersitz ein dickes Buch: „Reime für jede Gelegenheit.“ Darin steckt eine Karte.",
+      "Du wischst die Schleife trocken, so gut es geht. Sie wird davon nicht schöner. Aber größer."
+     ],
+     "gibt": [
+      "f_wagen8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trockner8",
+   "ort": "trockner",
+   "titel": "Hinter dem Trockner",
+   "text": [
+    "Zwischen der Rückwand und der Mauer steckt etwas Langes, in Zeitung gewickelt. Es ist seit Mai niemandem aufgefallen."
+   ],
+   "wenn": [
+    "bp_liste",
+    "!f_angeln"
+   ],
+   "handgriffe": [
+    {
+     "id": "ziehen",
+     "text": "Es herausziehen",
+     "zeilen": [
+      "Zwei Angeln, nagelneu. Dazu ein Strohhut, so groß wie ein Wagenrad, und ein Umschlag mit einem Wochenlohn.",
+      "Gus hat dir den Rücken zugedreht. Er zählt laut Schrauben, damit er nichts hört."
+     ],
+     "gibt": [
+      "f_angeln"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kuehl8",
+   "ort": "fridge_22_7",
+   "titel": "Der Kühlschrank",
+   "text": [
+    "Er ist seit Mitternacht aus. Die große weiße Schachtel steht noch darin. „Finger weg! Montag! L.“"
+   ],
+   "wenn": [
+    "bp_liste",
+    "!f_torte8"
+   ],
+   "handgriffe": [
+    {
+     "id": "heben",
+     "text": "Den Deckel einen Finger breit anheben",
+     "zeilen": [
+      "Drei Stockwerke Sahne. Ganz oben sitzt ein Schwan aus Marzipan. Er hat eine Badekappe auf. Darunter steht in Zuckerguss: „Zehntausend!“",
+      "Du machst den Deckel wieder zu. Das ist kein Weglassen, denkst du. Das ist eine Überraschung. Der Unterschied ist, dass man es am Ende sagt.",
+      "Dann fällt dir ein, dass Lucky das auch gedacht hat."
+     ],
+     "gibt": [
+      "f_torte8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zelle8",
+   "ort": "telefonzelle",
+   "titel": "Die Telefonzelle",
+   "text": [
+    "Sie steht jetzt schräg zum Meer, aber sie steht. Unter dem Brett klebt eine Papiertüte. Sie klappert."
+   ],
+   "wenn": [
+    "bp_liste",
+    "!f_karte8"
+   ],
+   "handgriffe": [
+    {
+     "id": "tuete",
+     "text": "Die Tüte losmachen",
+     "zeilen": [
+      "Vierteldollar, abgezählt für eine Stunde Houston. Und eine Geburtstagskarte mit einer Katze. Lucky hat hineingeschrieben, was er am Montag sagen wollte. Er hat es geübt. Zwei Zeilen sind durchgestrichen."
+     ],
+     "gibt": [
+      "f_karte8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heft8",
+   "ort": "lounge_tisch",
+   "titel": "Dein Notizbuch",
+   "text": [
+    "Fünf halbe Sätze, alle in deiner Schrift. Unter jeden hast du gestern einen Strich gemacht. Als wäre er fertig."
+   ],
+   "wenn": [
+    "f_schenkung",
+    "f_studio",
+    "f_wagen8",
+    "f_angeln",
+    "f_karte8",
+    "!bp_ganze_saetze"
+   ],
+   "handgriffe": [
+    {
+     "id": "ergaenzen",
+     "text": "Die zweiten Hälften dazuschreiben",
+     "zeilen": [],
+     "gibt": [
+      "bp_ganze_saetze"
+     ],
+     "raetsel": "r_haelften"
+    }
+   ]
+  },
+  {
+   "id": "rekorder8",
+   "ort": "kassettenregal",
+   "titel": "Marcys Rekorder",
+   "text": [
+    "Sie hat alles hintereinandergelegt: drei Sätze von Lucky aus ihren eigenen Aufnahmen und dahinter die Kassette aus Franks Wagen. „Damit man weiß, wie er klingt, wenn er echt ist“, sagt sie."
+   ],
+   "wenn": [
+    "thema:marcy_dame8",
+    "!bp_schnitt"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren",
+     "text": "Zu zweit hören",
+     "zeilen": [],
+     "gibt": [
+      "bp_schnitt"
+     ],
+     "raetsel": "r_schnitt8"
+    }
+   ]
+  },
+  {
+   "id": "kassette8",
+   "ort": "kassettenregal",
+   "titel": "Der Rekorder läuft leer",
+   "text": [
+    "Das Band ist durch, und die Spule flattert. Du drückst auf Stopp. Dahinter liegt noch eine Kassette, die du nicht kennst: „Freitag, Pool, bis Viertel vor sechs.“",
+    "Dir hat sie die Kassette ab Viertel vor sechs gegeben. Genau so hat sie es gesagt."
+   ],
+   "wenn": [
+    "ereignis:e_marcy_weg",
+    "!bp_vier_minuten"
+   ],
+   "handgriffe": [
+    {
+     "id": "ansehen",
+     "text": "Sie ins Licht halten",
+     "zeilen": [],
+     "gibt": [
+      "bp_vier_minuten"
+     ],
+     "raetsel": "r_kassette8"
+    }
+   ]
+  },
+  {
+   "id": "koffer8",
+   "ort": "buegeltisch",
+   "titel": "Der Überseekoffer",
+   "text": [
+    "Vier Rädchen aus Messing. Daneben klebt ein getipptes Schild: „Das Jahr, in dem ich zum ersten Mal etwas weggelassen habe.“"
+   ],
+   "wenn": [
+    "ereignis:e_koffer",
+    "!bp_brief_greta"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss",
+     "text": "Das Jahr einstellen",
+     "zeilen": [],
+     "raetsel": "r_jahr"
+    },
+    {
+     "id": "kramen",
+     "text": "Hineinsehen",
+     "zeilen": [],
+     "gibt": [
+      "bp_archiv",
+      "f_durchschlag"
+     ],
+     "braucht": "raetsel:r_jahr",
+     "raetsel": "r_koffer8",
+     "fehlt": "Erst muss das Schloss auf."
+    },
+    {
+     "id": "brief",
+     "text": "Den Durchschlag zusammenlegen",
+     "zeilen": [],
+     "gibt": [
+      "bp_brief_greta"
+     ],
+     "braucht": "f_durchschlag",
+     "raetsel": "r_brief8",
+     "fehlt": "Der Brief liegt noch irgendwo im Koffer."
+    }
+   ]
+  },
+  {
+   "id": "bibel8",
+   "ort": "crate_22_4",
+   "titel": "Miss Falks Bibel",
+   "text": [
+    "Du setzt dich damit auf die Fundkiste. Hinten liegt das gefaltete Blatt. Gestern hast du es liegen lassen, aus Höflichkeit."
+   ],
+   "wenn": [
+    "bp_brief_greta",
+    "!bp_seite_ganz"
+   ],
+   "handgriffe": [
+    {
+     "id": "anlegen",
+     "text": "Den Streifen aus Brandts Dienstbuch darunterlegen",
+     "zeilen": [
+      "Das Blatt ist an den Falten ganz weich. Sie muss es tausendmal aufgemacht haben. Es hört auf mit: „Für Sie habe ich nichts gefunden.“",
+      "Du nimmst den Streifen aus dem Dienstbuch. Er ist so lang wie dein Zeigefinger. Du schiebst ihn an die Kante. Er passt auf ein Haar.",
+      "„Für Sie habe ich nichts gefunden, was groß genug wäre. Ich wollte Sie fragen, was es sein könnte.“",
+      "Fünfundfünfzig Jahre hat sie gewusst, wie der Satz weitergeht. Sie hat ihn ja selbst abgetippt. Sie wollte ihn nur noch einmal sehen.",
+      "Du klebst ihn mit Dotties Bügelband fest und legst das Blatt zurück. Jetzt ist es ganz. Es liest nur keiner mehr."
+     ],
+     "gibt": [
+      "bp_seite_ganz"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "dottie",
+   "gruss": [
+    "Das Bügeleisen zischt schon. Helena brummt draußen im Schuppen. „Eine Stunde macht sie noch“, sagt Dottie. „Danach braucht sie Urlaub.“"
+   ],
+   "themen": [
+    {
+     "id": "dottie_beweis8",
+     "frage": "Das ist ein Beweisstück.",
+     "zeilen": [
+      {
+       "wer": "dottie",
+       "text": "Das ist ein nasses Buch. Nasse Bücher bügelt man, Kindchen. Lauwarm, ein Tuch dazwischen. Und man redet nicht dabei."
+      },
+      "Du siehst ihr zu. Sie bügelt die erste Seite wie einen Kragen. Darunter kommt Schrift hervor, blau und sehr groß."
+     ],
+     "gibt": [
+      "f_darf"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Erst die Ecken. Immer erst die Ecken."
+    },
+    {
+     "wer": "dottie",
+     "text": "Nicht pusten! Pusten hilft nie."
+    }
+   ],
+   "wenn": [
+    "!bp_liste"
+   ]
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie faltet das Bügeltuch zusammen, einmal, zweimal. Sie sieht die letzte Seite nicht an. „Mein Name steht da auch“, sagt sie. „Sagen Sie nichts.“"
+   ],
+   "themen": [
+    {
+     "id": "dottie_briefkasten8",
+     "frage": "Der Briefkasten. Wo ist der?",
+     "zeilen": [
+      "Es ist dir herausgerutscht. Sie merkt es und strahlt.",
+      {
+       "wer": "dottie",
+       "text": "Eine Frage! Na bitte, Kindchen! Der steht oben an der Straße, vor der Brücke. Da kommt keiner hin, bevor das Wasser weg ist."
+      },
+      "„Die Kleine aus Tampa.“ Du siehst durch die Tür zu Marcy hinüber. Wenn das Wasser weg ist, denkst du. Später."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Gehen Sie nur. Ich halte hier den Tisch fest."
+    },
+    {
+     "wer": "dottie",
+     "text": "Neuntausendneunhundertsechsundneunzig. Ich habe es nicht vergessen."
+    }
+   ],
+   "wenn": [
+    "bp_liste",
+    "!ereignis:e_koffer"
+   ],
+   "id": "dottie#2"
+  },
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby hat das Faxgerät mit einem sehr langen Kabel an Helena angeschlossen. Er hat Klebeband im Haar."
+   ],
+   "themen": [
+    {
+     "id": "toby_fax8",
+     "frage": "Das Fax lebt.",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Seit zehn Minuten! Zuerst kam ein Rezept für Bohnen. Dann etwas für Viv. Ich habe nicht hingesehen. Onkel Ray hat gesagt, Hinsehen ist Vertrauenssache."
+      }
+     ]
+    },
+    {
+     "id": "toby_zeile8",
+     "frage": "Du zeigst ihm die Zeile „vorn links“.",
+     "zeilen": [
+      "Er liest sie dreimal. Dann sieht er durch die Scheibe zum Parkplatz und schnell wieder weg.",
+      {
+       "wer": "toby",
+       "text": "Da steht „Nicht nachsehen“. Ich habe sechs Wochen lang nicht nachgesehen. Machen Sie das bitte?"
+      }
+     ],
+     "wenn": [
+      "bp_liste"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "Helena mag mich. Ich habe ihr etwas vorgesungen."
+    },
+    {
+     "wer": "toby",
+     "text": "Auf „Fax“ reimt sich gar nichts. Außer „Lachs“."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vorlesen"
+   ]
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus sitzt vor dem Trockner und trocknet Schrauben, eine nach der anderen. Er spricht leise mit ihnen."
+   ],
+   "themen": [
+    {
+     "id": "gus_schrauben8",
+     "frage": "Du setzt dich vor den Trockner.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "„Keinen Hausmeister.“ Weißt du, was mir daran gefällt? Nichts. Ich sage das nur, weil Lucky immer wollte, dass man etwas Gutes findet."
+      }
+     ]
+    },
+    {
+     "id": "gus_hinten8",
+     "frage": "„Hinter dem Trockner“, steht hier.",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Da ist nichts. Da ist nur der Staub und die Wand und … Ich habe da seit Mai nicht mehr geputzt. Sag das nicht Dottie."
+      }
+     ],
+     "wenn": [
+      "bp_liste"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Treffen sich zwei Schrauben. Sagt die eine … nein. Heute nicht."
+    },
+    {
+     "wer": "gus",
+     "text": "Die hier heißt Beatrice. Die ist empfindlich."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vorlesen"
+   ]
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    "Sol hat die Gabel weggelegt. Sie putzt jetzt den Löffel, der daneben lag. Er kann nichts dafür."
+   ],
+   "themen": [
+    {
+     "id": "sol_suchen8",
+     "frage": "„Sol: Tresor.“",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Den Tresor kriegt keiner auf. Ich habe es mit seinem Geburtstag probiert, mit meinem und mit dem von der Kuh."
+      }
+     ],
+     "wenn": [
+      "bp_liste"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Frag mich etwas Leichtes. Wie viele Löffel wir haben."
+    },
+    {
+     "wer": "sol",
+     "text": "Einundsechzig."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vorlesen"
+   ]
+  },
+  {
+   "person": "sol",
+   "gruss": [
+    "Die Urkunde liegt auf der Theke. Sol hat einen Kreis darum gewischt, ohne sie zu berühren."
+   ],
+   "themen": [
+    {
+     "id": "sol_haus8",
+     "frage": "„Das war die halbe Ausrede. Hier ist der Rest.“",
+     "zeilen": [
+      {
+       "wer": "sol",
+       "text": "Keinen Cent. Weil man für ein Geschenk nichts bezahlt. Du dummer, alter …"
+      },
+      "Sie dreht sich um und zählt Löffel. Man hört, dass sie nicht zählt.",
+      {
+       "wer": "sol",
+       "text": "Weißt du, was ich zu ihm gesagt habe, als Letztes? „Behalt es.“ Und er hat gelacht, als hätte ich ihm die Pointe verdorben."
+      }
+     ],
+     "gibt": [
+      "f_sol_liest"
+     ],
+     "wenn": [
+      "g_bp_sol_weiss"
+     ]
+    },
+    {
+     "id": "sol_aufheben8",
+     "frage": "„Ich sollte ihn aufheben, bis er ganz ist. Er ist jetzt ganz.“",
+     "zeilen": [
+      "Sie liest. Ihre Lippen bewegen sich dabei. Beim Wort „Geschenk“ hören sie damit auf.",
+      {
+       "wer": "sol",
+       "text": "Ich habe gesagt: „Behalt es.“ Und er wollte es mir gerade geben."
+      },
+      "Sie schlägt das Heft mit den Ausreden auf, ganz hinten, und schreibt lange. Dann streicht sie die ganze Seite durch."
+     ],
+     "gibt": [
+      "f_sol_liest"
+     ],
+     "wenn": [
+      "!g_bp_sol_weiss"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sol",
+     "text": "Die Dreihundert waren für Viv. Er hat mich ein Geschenk bezahlen lassen und es mir nicht gesagt. Typisch."
+    },
+    {
+     "wer": "sol",
+     "text": "Tausendfach, hat er geschrieben. Ich habe es nachgerechnet. Das Haus ist mehr wert."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "id": "sol#2"
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv summt etwas, hört auf, streicht auf einer Serviette ein Wort durch und summt es noch einmal."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Es soll gar nicht traurig werden. Es wird nur dauernd traurig."
+    },
+    {
+     "wer": "viv",
+     "text": "Gleich, Schätzchen. Ich habe da einen Reim am Wickel."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vorlesen"
+   ]
+  },
+  {
+   "person": "viv",
+   "gruss": [
+    "Viv hält das Fax mit beiden Händen fest, obwohl hier drinnen gar kein Wind geht."
+   ],
+   "themen": [
+    {
+     "id": "viv_eigene8",
+     "frage": "„Nur eigene Lieder. Darauf besteht der Auftraggeber.“",
+     "zeilen": [
+      {
+       "wer": "viv",
+       "text": "„Mit dem Lied ist Schluss.“ Und ich habe mir die Ohren zugehalten! Ich, Schätzchen! Mit diesem Gehör!"
+      },
+      {
+       "wer": "viv",
+       "text": "Dabei wollte er seit Mai meine hören. „Später“, habe ich gesagt. Ich dachte, sie sind noch nicht gut genug."
+      },
+      "Sie legt die vierzehn Servietten nebeneinander auf den Bühnenrand. Dann nimmt sie eine fünfzehnte."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "viv",
+     "text": "Die hier heißt „Montag“."
+    },
+    {
+     "wer": "viv",
+     "text": "Drei Tage Studio. Was zieht man da an? Frag mich nicht. Ich frage mich selbst."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "id": "viv#2"
+  },
+  {
+   "person": "toby",
+   "gruss": [
+    "Toby hält den Autoschlüssel in der flachen Hand, als könnte er wegfliegen."
+   ],
+   "themen": [
+    {
+     "id": "toby_fahren8",
+     "frage": "„Und er kann auch umdrehen.“",
+     "zeilen": [
+      {
+       "wer": "toby",
+       "text": "Ich dachte, er glaubt nicht daran. An mich und Nashville. Ich war so böse auf ihn, dass ich vierzig Dollar versteckt habe. Mein eigenes Geld! Im eigenen Gepäck!"
+      },
+      {
+       "wer": "toby",
+       "text": "Er wollte, dass ich losfahre. Und er wollte, dass ich wiederkomme. Beides in einem Wagen."
+      },
+      "Er wischt sich mit dem zu langen Ärmel über das Gesicht. Der Ärmel ist dafür genau richtig."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "toby",
+     "text": "„Er gab mir einen Wagen und keinen Rat. Er hat gesagt, was er zu sagen hat.“ Das ist gut, oder?"
+    },
+    {
+     "wer": "toby",
+     "text": "Ich fahre am Montag. Es muss Montag sein."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "id": "toby#2"
+  },
+  {
+   "person": "gus",
+   "gruss": [
+    "Gus hat den Strohhut auf. Er passt. Es ist wahrscheinlich der einzige Hut in Florida, der ihm passt."
+   ],
+   "themen": [
+    {
+     "id": "gus_woche8",
+     "frage": "„Danach brauche ich dich mehr als vorher.“",
+     "zeilen": [
+      {
+       "wer": "gus",
+       "text": "Der hätte doch einfach sagen können: „Gus, geh angeln!“ Drei Wörter!"
+      },
+      {
+       "wer": "gus",
+       "text": "Nein. Hätte er nicht. Dann wäre er nicht Lucky gewesen. Dann wäre er einer von denen gewesen, die einfach alles sagen."
+      },
+      "Er hält dir die zweite Angel hin. Du weißt nicht, wie man eine hält. Du nimmst sie trotzdem."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gus",
+     "text": "Man muss dabei nichts sagen. Das liegt dir."
+    },
+    {
+     "wer": "gus",
+     "text": "Theodora kommt mit. Die war noch nie am Wasser."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "id": "gus#2"
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Dale hat einen Stapel Formulare vor sich und faltet aus dem obersten einen Schwan. Es wird eher eine Ente."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Zum ersten Mal ist eins davon zu etwas gut."
+    },
+    {
+     "wer": "dale",
+     "text": "Nehmen Sie eine Ente. Ohne Unterschrift!"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_vorlesen"
+   ]
+  },
+  {
+   "person": "dale",
+   "gruss": [
+    "Die Karte mit der Katze steht aufgeklappt vor ihm. Er liest immer wieder dieselbe Zeile."
+   ],
+   "themen": [
+    {
+     "id": "dale_karte8",
+     "frage": "„Seine Policen taugen nichts, und das weiß ich.“",
+     "zeilen": [
+      {
+       "wer": "dale",
+       "text": "Er hat es gewusst. Er hat eine gekauft, und er hat es gewusst. Und dann hat er noch aufgerundet!"
+      },
+      {
+       "wer": "dale",
+       "text": "Bei zwei war ich schon weg. Ich laufe immer bei zwei weg. Wissen Sie, wie viele Leute bei drei vielleicht etwas Nettes sagen wollten?"
+      },
+      "Er steckt die Karte in die Brusttasche, zu den Stiften. „Die liest ihr einer vor“, sagt er. „Ich.“"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dale",
+     "text": "Er hat gesehen, dass ich mich bei dem Wagen bedankt habe! Ich dachte, da war niemand!"
+    },
+    {
+     "wer": "dale",
+     "text": "Eine Stunde Houston. In Vierteldollar."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "id": "dale#2"
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy hat den Kopfhörer um den Hals. Das rote Licht ist noch immer aus. „Welche Kassette?“, sagt sie, bevor du etwas sagen kannst. „Das hat er gesagt. Ich muss sie hören. Bitte.“"
+   ],
+   "themen": [
+    {
+     "id": "marcy_dame8",
+     "frage": "Du legst sie ihr hin.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Wer schneidet, soll auf das hören, was keiner sagt. Das hat mir jemand beigebracht. Hier."
+      },
+      "Sie gibt dir die eine Hälfte vom Kopfhörer. Die andere hält sie an ihr eigenes Ohr. Ihre Hand ist eiskalt."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Nicht auf ihn. Hinter ihm."
+    },
+    {
+     "wer": "marcy",
+     "text": "Hören Sie den Wecker? Der steht in Zimmer sieben."
+    }
+   ],
+   "wenn": [
+    "!bp_schnitt"
+   ]
+  },
+  {
+   "person": "marcy",
+   "gruss": [
+    "Marcy sitzt am Beckenrand, die Füße im Wasser, mit Schuhen. Im Becken schwimmen zwei Kokosnüsse und ein Hocker."
+   ],
+   "themen": [
+    {
+     "id": "marcy_wasser8",
+     "frage": "Du setzt dich daneben.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Man müsste das alles erzählen. Den Leuten. Damit sie nachts daran denken, dass man fragen muss. Das wäre eine Sendung."
+      },
+      "Sie sieht dich nicht an. Sie sieht zu, wie ihre Schnürsenkel im Wasser aufgehen."
+     ]
+    },
+    {
+     "id": "marcy_sechsundzwanzig",
+     "frage": "„Sechsundzwanzig Minuten“, sagst du.",
+     "zeilen": [
+      {
+       "wer": "marcy",
+       "text": "Ja."
+      },
+      "Sie wartet. Du wartest auch. Zwischen euch liegt genug Platz für eine ganze Frage.",
+      "Dann ruft Dottie nach dir, quer über das Deck, sehr laut. „Der Tisch!“, ruft sie. „Kindchen, der Tisch!“ Du stehst auf. „Später“, sagst du."
+     ],
+     "wenn": [
+      "bp_vier_minuten",
+      "bp_ganze_saetze",
+      "riss_blue_palm"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "marcy",
+     "text": "Ich bin noch eine Weile hier."
+    },
+    {
+     "wer": "marcy",
+     "text": "Nehmen Sie sich ruhig Zeit."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_marcy_weg"
+   ],
+   "id": "marcy#2"
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Er sitzt auf seinem Hocker. Jemand hat ihm Socken hingelegt, trockene, gelb, mit Enten. Er hat sie angezogen."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Von Gus. Er redet nicht mit mir. Er hat sie nur hingelegt."
+    },
+    {
+     "wer": "frank",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "!bp_schnitt"
+   ]
+  },
+  {
+   "person": "frank",
+   "gruss": [
+    "Er sieht erst dich an und dann das Buch unter deinem Arm. Es ist trocken. Es ist doppelt so dick wie vorher."
+   ],
+   "themen": [
+    {
+     "id": "frank_schnitt8",
+     "frage": "Das Etikett ist nicht von ihm. Und der Satz ist nicht ganz.",
+     "zeilen": [
+      "Du erzählst es ihm. Vom kleinen e, vom Wecker, vom Luftholen. Du redest länger als in den letzten drei Jahren zusammen.",
+      {
+       "wer": "frank",
+       "text": "„Welche Kassette?“, hat er gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Er wusste es wirklich nicht."
+      },
+      "Frank greift in die Hemdtasche. Es ist die Hülle der Kassette. „Da war noch etwas drin“, sagt er. „Ich dachte, das hat er für mich gemacht.“"
+     ],
+     "gibt": [
+      "riss_blue_palm"
+     ]
+    },
+    {
+     "id": "frank_lesen8",
+     "frage": "Du schlägst ihm das Buch auf. Seite eins.",
+     "zeilen": [
+      "Er liest langsam. „Er singt ihr etwas vor“, liest er. Er wird rot. Dann blättert er um. Und wieder um.",
+      {
+       "wer": "frank",
+       "text": "Von der ersten bis zur letzten Seite."
+      },
+      {
+       "wer": "ich",
+       "text": "Ja."
+      },
+      {
+       "wer": "frank",
+       "text": "Ich habe gedacht, das ist eine Liste."
+      },
+      "Auf der letzten Seite legt er den Finger auf seine Zeile. „Siehe Umschlag“, sagt er. „Es sind sieben. Welcher?“ Du weißt es nicht. Ihr seht beide zur Tür, hinaus zum Wagen."
+     ],
+     "wenn": [
+      "riss_blue_palm",
+      "bp_jede_seite"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "frank",
+     "text": "Nicht jetzt. Ich bin erst beim Dach."
+    },
+    {
+     "wer": "frank",
+     "text": "Machen Sie erst Ihres fertig. Die Umschläge laufen nicht weg."
+    }
+   ],
+   "wenn": [
+    "bp_schnitt"
+   ],
+   "id": "frank#2"
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie hält das Bügeleisen im Arm wie eine Katze. „Drei Monate habe ich darauf gebügelt!“, sagt sie. „Auf Miss Falk!“"
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Vier kleine Rädchen mit Zahlen. Mister Ray hat gesagt, das ist ein Jahr. Mehr wusste er auch nicht."
+    },
+    {
+     "wer": "dottie",
+     "text": "Machen Sie schon, Kindchen! Ich sehe hin. In unserer Familie sieht man hin."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_koffer",
+    "!bp_brief_greta"
+   ],
+   "id": "dottie#3"
+  },
+  {
+   "person": "dottie",
+   "gruss": [
+    "Dottie hat das Bügeleisen ausgemacht. Sie drückt dir eine Bibel in die Hand, mit einem sehr dünnen Rücken. „Die habe ich mitgenommen, als ich Mister Ray zugedeckt habe“, sagt sie. „Die ist ja nicht von ihm.“"
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dottie",
+     "text": "Da liegt etwas drin. Ich habe es gesehen. Gelesen habe ich es nicht."
+    },
+    {
+     "wer": "dottie",
+     "text": "Vier noch, Kindchen. Ich fange jetzt an."
+    }
+   ],
+   "wenn": [
+    "bp_brief_greta"
+   ],
+   "id": "dottie#4"
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_buegeln",
+   "art": "handgriff",
+   "titel": "Von der ersten bis zur letzten Seite",
+   "text": [],
+   "hilfen": [
+    "Die Tücher lassen sich wegziehen. Darunter ist es noch warm.",
+    "Unten rechts sieht man etwas nur mit der Lupe."
+   ],
+   "geloest": [
+    "Kowalski steht auf der ersten Seite. Er steht auf der letzten. Er steht auf jeder Seite dazwischen. Es stimmt also wirklich, Wort für Wort.",
+    "Es ist nur kein Buch über Geheimnisse. Es ist ein Buch über Leute, denen geholfen wurde. Und immer hält einer die Leiter."
+   ],
+   "szene": {
+    "titel": "Von der ersten bis zur letzten Seite",
+    "auftrag": "Nimm die Tücher weg und lies, was trocken ist.",
+    "handgriff": "nahaufnahme",
+    "grund": "leinen",
+    "grundfarbe": "e9e4d6",
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 27,
+      "y": 32,
+      "gross": 1.3,
+      "dreh": -5,
+      "sicht": "offen",
+      "id": "kuh",
+      "name": "Die erste Seite",
+      "text": "„Kuh vom Highway geholt. Kowalski hält sie fest, bis es hell wird. Er singt ihr etwas vor!“"
+     },
+     {
+      "was": "zettel",
+      "x": 72,
+      "y": 30,
+      "gross": 1.3,
+      "dreh": 4,
+      "sicht": "offen",
+      "id": "graben",
+      "name": "Eine Seite aus der Mitte",
+      "text": "„Vier Kinder, Wohnanhänger, Graben. Kowalski schiebt. Ich lenke. Er sagt, das ist die leichtere Arbeit.“"
+     },
+     {
+      "was": "zettel",
+      "x": 26,
+      "y": 72,
+      "gross": 1.3,
+      "dreh": 6,
+      "sicht": "offen",
+      "id": "dach",
+      "name": "Noch eine",
+      "text": "„Dach dicht. Kowalski, drei Tage, eine Leiter. Will kein Geld. Muss mir etwas einfallen lassen.“"
+     },
+     {
+      "was": "halbblatt",
+      "x": 78,
+      "y": 74,
+      "gross": 1.0,
+      "dreh": -8,
+      "sicht": "lupe",
+      "id": "kanten",
+      "name": "Sechs schmale Ränder",
+      "text": "Ganz vorn fehlen Seiten. Jemand hat sie herausgetrennt, sehr ordentlich, am Lineal. Es sind sechs."
+     },
+     {
+      "was": "zettel",
+      "x": 50,
+      "y": 54,
+      "gross": 1.6,
+      "dreh": -2,
+      "sicht": "offen",
+      "id": "montag",
+      "name": "Die letzte Seite",
+      "text": "„Für Montag.“ Doppelt unterstrichen. Darunter stehen neun Zeilen. Die letzte beginnt mit „Kowalski“."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuch",
+      "x": 28,
+      "y": 34,
+      "gross": 1.7,
+      "lose": true,
+      "ueber": "kuh",
+      "farbe": "f6f3ea"
+     },
+     {
+      "was": "tuch",
+      "x": 50,
+      "y": 54,
+      "gross": 2.0,
+      "dreh": 14,
+      "lose": true,
+      "ueber": "montag",
+      "farbe": "f1ede0"
+     },
+     {
+      "was": "taschentuch",
+      "x": 74,
+      "y": 34,
+      "gross": 1.6,
+      "dreh": -12,
+      "lose": true,
+      "ueber": "graben"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tresor8",
+   "art": "handgriff",
+   "titel": "Luckys Zahlen",
+   "text": [],
+   "hilfen": [],
+   "geloest": [
+    "Drei. Es klickt, und die Tür kommt dir entgegen, als hätte sie die ganze Nacht darauf gewartet.",
+    "Eine Urkunde. Ein Kuvert mit dreihundert Dollar: „Für das Studio, von Sol. Sie weiß es noch nicht!“ Und ein flaches Paket mit einer violetten Schleife: „Für Frankie. Montag!“"
+   ],
+   "szene": {
+    "titel": "Luckys Zahlen",
+    "auftrag": "Stell ein, was immer kam, bevor das Beste kam.",
+    "handgriff": "tresor",
+    "folge": [
+     1,
+     2,
+     3
+    ],
+    "gehoer": false,
+    "farbe": "5a6b78",
+    "notizen": [
+     "Er klappt vor dem Ende jedes Satzes drei Finger ein.",
+     "Frank hat bis zwei gewartet.",
+     "Es ist wirklich so einfach."
+    ],
+    "inhalt": [
+     {
+      "was": "papiere",
+      "x": 36,
+      "y": 52,
+      "gross": 1.3,
+      "dreh": -6
+     },
+     {
+      "was": "schachtel",
+      "x": 66,
+      "y": 50,
+      "gross": 1.3,
+      "dreh": 8,
+      "farbe": "7b5aa6"
+     },
+     {
+      "was": "kuvert",
+      "x": 50,
+      "y": 78,
+      "gross": 1.0,
+      "dreh": 3
+     }
+    ],
+    "ende": "Bei eins geschieht nichts. Bei zwei geschieht auch nichts. Du hältst einen Augenblick lang die Luft an. Dann drehst du noch einen Strich weiter.",
+    "id": "r_tresor8"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_haelften",
+   "art": "zuordnen",
+   "titel": "Nach der Pause",
+   "text": [
+    "Eins. Zwei. Drei. Was kam danach?"
+   ],
+   "hilfen": [
+    "Fang mit dem Tresor an. „Sie bezahlt dafür keinen Cent.“",
+    "Der Bus und der blaue Wagen gehören zusammen. Die Angeln standen hinter dem Trockner."
+   ],
+   "geloest": [
+    "Fünf Leute haben ihn gestern gehasst, jeder wegen einer Pause. In jeder Pause steckte ein Geschenk.",
+    "Nachgefragt hat keiner. Du liest es noch einmal. Du zählst dich mit. Sechs."
+   ],
+   "links": [
+    "„Sol bekommt keinen Cent …“",
+    "„Mit dem Lied ist Schluss …“",
+    "„Den Bus nach Nashville kannst du vergessen …“",
+    "„Nächste Woche brauche ich keinen Hausmeister …“",
+    "„Montag rufe ich in Houston an …“"
+   ],
+   "rechts": [
+    "„… sie bekommt das ganze Haus.“",
+    "„… ab jetzt singt sie ihre eigenen.“",
+    "„… vorn links steht etwas Besseres.“",
+    "„… du gehst nämlich angeln.“",
+    "„… und sage ihr, was für einen Sohn sie hat.“"
+   ]
+  },
+  {
+   "id": "r_schnitt8",
+   "art": "handgriff",
+   "titel": "Was keiner sagt",
+   "text": [],
+   "hilfen": [
+    "Beim Schild knackt nur der Strom. Der Wecker tickt dort weiter.",
+    "Lucky macht vor dem Ende immer eine Pause. An einer Stelle macht er keine."
+   ],
+   "geloest": [
+    "„Er holt Luft“, sagt Marcy. „Hören Sie? Er holt Luft für das Wichtigste. Und dann ist es weg.“",
+    "Der Schnitt ist schräg und sehr sauber. Man lernt das nicht in einem Motel."
+   ],
+   "szene": {
+    "titel": "Was keiner sagt",
+    "auftrag": "Hinter ihm tickt ein Wecker. Wo stolpert er?",
+    "handgriff": "tonband",
+    "farbe": "2d3a4a",
+    "saetze": [
+     {
+      "pause": 1,
+      "name": "Lucky, Freitag am Pool",
+      "text": "Heute Abend singt Viv. Und jetzt kommt das Beste …",
+      "wer": "lucky"
+     },
+     {
+      "knackt": true,
+      "pause": 1,
+      "name": "Lucky, Freitag in der Lounge",
+      "text": "Das Schild ist so gut wie repariert. Montag!",
+      "wer": "lucky"
+     },
+     {
+      "schnitt": true,
+      "name": "Lucky, Kassette aus dem Wagen",
+      "text": "Kowalski steht im Buch, von der ersten bis zur letzten Seite.",
+      "wer": "lucky"
+     },
+     {
+      "name": "Lucky, gleich danach",
+      "text": "Montag gebe ich es ab.",
+      "wer": "lucky"
+     }
+    ],
+    "ende": "Hinter „Seite“ macht der Wecker einen Hopser. Nur einen, so kurz wie ein Wimpernschlag. Dazwischen fehlt ein Stück Nachmittag.",
+    "id": "r_schnitt8",
+    "kapitel": "blue_palm_08"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_kassette8",
+   "art": "handgriff",
+   "titel": "Bis Viertel vor sechs",
+   "text": [],
+   "hilfen": [
+    "Zuerst das Etikett. Dann mit der Lupe an den Rand und auf das Band.",
+    "Rechne nach: Dreißig weniger sechsundzwanzig."
+   ],
+   "geloest": [
+    "Vier Minuten. Ihr Rekorder stand am Freitag unter der Liege, ein paar Schritte vor dem Fenster von Zimmer sieben. Was in diesen vier Minuten war, hat nur eine gehört.",
+    "Sie hat nicht gelogen. Sie hat gesagt: Das ist die Kassette ab Viertel vor sechs. Und du hast genickt."
+   ],
+   "szene": {
+    "titel": "Bis Viertel vor sechs",
+    "auftrag": "Sieh dir die Kassette genau an. Nicht abspielen, nur ansehen.",
+    "handgriff": "nahaufnahme",
+    "grund": "holz",
+    "dinge": [
+     {
+      "was": "tonkassette",
+      "x": 48,
+      "y": 44,
+      "gross": 2.6,
+      "dreh": -3
+     },
+     {
+      "was": "bleistift",
+      "x": 80,
+      "y": 30,
+      "gross": 1.2,
+      "dreh": 60
+     },
+     {
+      "was": "schere",
+      "x": 80,
+      "y": 74,
+      "gross": 1.1,
+      "dreh": -20
+     }
+    ],
+    "funde": [
+     {
+      "was": "zettel",
+      "x": 46,
+      "y": 34,
+      "gross": 0.9,
+      "dreh": -3,
+      "sicht": "offen",
+      "id": "etikett",
+      "name": "Marcys Schrift",
+      "text": "„Freitag, Pool, bis Viertel vor sechs. Dreißig Minuten.“ Die Dreißig ist durchgestrichen. Daneben steht: „Sechsundzwanzig.“"
+     },
+     {
+      "was": "klebeband",
+      "x": 60,
+      "y": 62,
+      "gross": 0.7,
+      "dreh": 40,
+      "sicht": "lupe",
+      "id": "klebestelle",
+      "name": "Eine Klebestelle",
+      "text": "Mitten im Band, schräg, kaum zu sehen. Derselbe Winkel wie bei Franks Kassette. Dieselbe Schule."
+     },
+     {
+      "was": "schraube",
+      "x": 24,
+      "y": 66,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "schraube",
+      "name": "Eine frische Schraube",
+      "text": "Am Rand glänzt ein Kratzer. Jemand hat das Gehäuse gestern Nacht aufgemacht. So gegen elf, als sie sagte, sie müsse noch etwas abhören."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_jahr",
+   "art": "schloss",
+   "titel": "Vier Rädchen",
+   "text": [
+    "Greta saß in einem Zug, und draußen schneite es. Brandt hatte Schnupfen. In welchem Jahr war das?"
+   ],
+   "hilfen": [
+    "In Brandts Dienstbuch steht es auf der ersten Seite. Du liest es im Urlaub statt eines Romans.",
+    "Es ist fünfundfünfzig Jahre her. Heute ist Sommer sechsundachtzig."
+   ],
+   "geloest": [
+    "Der Deckel geht auf, und es riecht nach Farbband und nach Lavendel. Der Koffer ist bis oben hin voll. Papier, dünn wie Zwiebelhaut."
+   ],
+   "loesung": "1931"
+  },
+  {
+   "id": "r_koffer8",
+   "art": "handgriff",
+   "titel": "„In meinem Koffer liegt alles.“",
+   "text": [],
+   "hilfen": [
+    "Die Bündel lassen sich zur Seite legen. Unter jedem liegt etwas.",
+    "Unter dem rechten Bündel brauchst du die Lupe."
+   ],
+   "geloest": [
+    "Dreißig Jahre lang hat Greta weggelassen, was andere bestellten. Und von allem hat sie einen Durchschlag behalten. Von jedem ganzen Satz."
+   ],
+   "szene": {
+    "titel": "„In meinem Koffer liegt alles.“",
+    "auftrag": "Heb die Bündel vorsichtig heraus. Es ist mehr als ein Leben.",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "5b2f3a",
+    "rahmen": "koffer",
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 28,
+      "y": 36,
+      "gross": 1.5,
+      "dreh": -5,
+      "sicht": "offen",
+      "id": "listen",
+      "name": "Durchschläge, Jahr für Jahr",
+      "text": "„Bestellt: vier Blätter. Geliefert: vier.“ Darunter ein Ort und ein Name. Tal der Könige. Der Zug. Immer so weiter, bis neunzehnhunderteinundsechzig: „Tannenhöhe. Bestellt: eins.“"
+     },
+     {
+      "was": "tuch",
+      "x": 74,
+      "y": 34,
+      "gross": 1.5,
+      "dreh": 8,
+      "farbe": "eef1f4",
+      "sicht": "offen",
+      "id": "tuch8",
+      "name": "Ein Handtuch",
+      "text": "Darin war eine Schere eingewickelt. In der Ecke steht mit blauem Garn: „T. H.“ So eines hängt seit gestern über einer Liege am Pool."
+     },
+     {
+      "was": "schere",
+      "x": 72,
+      "y": 68,
+      "gross": 1.4,
+      "dreh": -25,
+      "sicht": "lupe",
+      "id": "schnabel",
+      "name": "Eine Schere wie ein Vogel",
+      "text": "Die Griffe sind Flügel. Auf der Klinge steht: „T. W. für G. L.“ Sie ist vollkommen stumpf. Jemand hat sie an einem Stein stumpf geschliffen, mit Absicht."
+     },
+     {
+      "was": "brief",
+      "x": 36,
+      "y": 72,
+      "gross": 1.2,
+      "dreh": 6,
+      "sicht": "offen",
+      "id": "brief8",
+      "name": "Ganz obenauf, vom März",
+      "text": "Ein Durchschlag, zerbröselt wie Blätterteig. Die erste Zeile kennst du. Sie steht auf deinem Prospekt."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "papiere",
+      "x": 36,
+      "y": 70,
+      "gross": 1.7,
+      "dreh": 9,
+      "lose": true,
+      "ueber": "brief8"
+     },
+     {
+      "was": "papiere",
+      "x": 70,
+      "y": 66,
+      "gross": 1.7,
+      "dreh": -12,
+      "lose": true,
+      "ueber": "schnabel"
+     },
+     {
+      "was": "seidenpapier",
+      "x": 30,
+      "y": 38,
+      "gross": 1.7,
+      "dreh": -10,
+      "lose": true,
+      "ueber": "listen"
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_brief8",
+   "art": "handgriff",
+   "titel": "Der Brief, der im März kam",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Der Brief, der im März kam",
+    "auftrag": "Leg die Stücke zusammen. Dein Prospekt war nur die erste Zeile.",
+    "handgriff": "brief",
+    "teile": 12,
+    "rand": "gerissen",
+    "schrift": "maschine",
+    "tinte": "2b2f6b",
+    "text": "Zimmer sieben hat den schönsten Blick.\nMan sieht von dort einen Mann, dem ich etwas schulde.\nEr ist Rubys Sohn. Er weiß nicht, wer da singt.\nIch sitze jeden Freitag zwei Tische weiter und finde den Anfang nicht.\nIch bin dreiundneunzig, und in meinem Koffer liegt alles.\nKommen Sie bald und fragen Sie mich.\nFalls Sie den Streifen noch haben, bringen Sie ihn mit.",
+    "gruss": "G. Lundin",
+    "stellen": [
+     {
+      "id": "fragen",
+      "name": "Ein Satz, der nie ankam",
+      "text": "Im März hast du einen Prospekt bekommen. Jemand hat diesen Brief zur Post gebracht und vorher eine Zeile übrig gelassen.",
+      "worte": "Kommen Sie bald und fragen Sie mich."
+     }
+    ],
+    "frage": "Was hätte sie von dir gebraucht?",
+    "ende": "Sie ist im April gestorben. Du bist im Juli gekommen, zur Erholung. Du hast nach Zimmer sieben nicht einmal gefragt."
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "riss_blue_palm",
+    "bp_drei"
+   ],
+   "zeilen": [
+    "Er hätte drei hochgehalten. Er hat immer bis drei gezählt. Auf diesem Bild ist er bei zwei. Es lag schon in der Hülle, als er noch auf der Bühne stand. Jemand wusste, wie weit er kommen würde."
+   ],
+   "gibt": [
+    "bp_zwei_finger_oben"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_buch",
+   "text": "Dottie will das Notizbuch bügeln. Lass sie.",
+   "hilfen": [
+    "Sie steht in der Waschküche. Man kommt nur durch die Lounge hinein.",
+    "Red erst mit ihr. Dann geh an den Bügeltisch."
+   ],
+   "fertig": [
+    "bp_liste"
+   ]
+  },
+  {
+   "id": "z_orte",
+   "text": "„Für Montag.“ Sieh an jedem Ort auf Luckys Liste nach.",
+   "hilfen": [
+    "Tresor im Büro, Faxgerät in der Lobby, Kühlschrank hinter der Theke, Trockner in der Waschküche.",
+    "Vorn links auf dem Parkplatz steht der blaue Wagen mit der Schleife. Daneben ist die Telefonzelle."
+   ],
+   "wenn": [
+    "bp_liste"
+   ],
+   "fertig": [
+    "f_schenkung",
+    "f_studio",
+    "f_wagen8",
+    "f_angeln",
+    "f_torte8",
+    "f_karte8"
+   ]
+  },
+  {
+   "id": "z_ganz",
+   "text": "Setz die zweiten Hälften an die ersten. In deinem Notizbuch.",
+   "hilfen": [
+    "Es liegt auf dem Tisch in der Lounge."
+   ],
+   "wenn": [
+    "f_schenkung",
+    "f_studio",
+    "f_wagen8",
+    "f_angeln",
+    "f_karte8"
+   ],
+   "fertig": [
+    "bp_ganze_saetze"
+   ]
+  },
+  {
+   "id": "z_sagen",
+   "text": "Sag es ihnen. Jedem seine Hälfte.",
+   "hilfen": [
+    "Sol, Viv, Toby, Gus und Dale. Es dauert nicht lange, und es ist sehr schwer."
+   ],
+   "wenn": [
+    "ereignis:e_vorlesen"
+   ],
+   "fertig": [
+    "f_sol_liest",
+    "thema:viv_eigene8",
+    "thema:toby_fahren8",
+    "thema:gus_woche8",
+    "thema:dale_karte8"
+   ]
+  },
+  {
+   "id": "z_band",
+   "text": "Marcy will die Kassette aus Franks Wagen noch einmal hören.",
+   "hilfen": [
+    "Ihr Rekorder steht am Kassettenregal in der Lounge.",
+    "Achte nicht auf Lucky. Achte auf den Wecker hinter ihm."
+   ],
+   "fertig": [
+    "bp_schnitt"
+   ]
+  },
+  {
+   "id": "z_frank8",
+   "text": "Frank muss wissen, dass dieser Satz nicht so aufgehört hat.",
+   "hilfen": [
+    "Er sitzt noch immer auf seinem Hocker, in Socken."
+   ],
+   "wenn": [
+    "bp_schnitt",
+    "bp_liste"
+   ],
+   "fertig": [
+    "riss_blue_palm",
+    "thema:frank_lesen8"
+   ]
+  },
+  {
+   "id": "z_vier",
+   "text": "Marcy ist hinausgegangen. Ihr Rekorder läuft noch.",
+   "hilfen": [
+    "Schalte ihn aus, bevor das Band reißt. Dann sieh dir an, was darin liegt."
+   ],
+   "wenn": [
+    "ereignis:e_marcy_weg"
+   ],
+   "fertig": [
+    "bp_vier_minuten"
+   ]
+  },
+  {
+   "id": "z_marcy8",
+   "text": "Marcy sitzt noch immer am Wasser. Sag ihr, was du gesehen hast.",
+   "hilfen": [
+    "Am unteren Rand vom Becken. Setz dich daneben."
+   ],
+   "wenn": [
+    "bp_vier_minuten",
+    "bp_ganze_saetze",
+    "riss_blue_palm"
+   ],
+   "fertig": [
+    "thema:marcy_sechsundzwanzig"
+   ]
+  },
+  {
+   "id": "z_koffer8",
+   "text": "Eine Zeile ist noch übrig: „Der Gast: Bügeltisch.“",
+   "hilfen": [
+    "Der Gast bist du. Dottie bügelt seit April auf einem sehr stabilen Tisch.",
+    "Das Schloss will ein Jahr. In dem Jahr blieb ein Zug im Schnee stecken."
+   ],
+   "wenn": [
+    "ereignis:e_koffer"
+   ],
+   "fertig": [
+    "bp_brief_greta"
+   ]
+  },
+  {
+   "id": "z_streifen",
+   "text": "„Falls Sie den Streifen noch haben, bringen Sie ihn mit.“ Du hast ihn mit.",
+   "hilfen": [
+    "Miss Falk hat ein gefaltetes Blatt in ihrer Bibel gelassen. Dottie hat die Bibel in Sicherheit gebracht."
+   ],
+   "wenn": [
+    "bp_brief_greta"
+   ],
+   "fertig": [
+    "bp_seite_ganz"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "room7_pool",
+   "fehlt": [
+    "Dottie hat Lucky zugedeckt, mit dem besten Laken, das sie hat. Dann hat sie abgeschlossen und den Fernseher ausgemacht. Sie war die Einzige, die sich getraut hat."
+   ],
+   "zu": [
+    "ereignis:e_sieben"
+   ]
+  },
+  {
+   "id": "room6_pool",
+   "zeilen": [
+    "Die zwei Schwäne sitzen noch auf dem Kopfkissen. Daneben liegt der Koffer mit dem weißen Hemd. „Montag.“"
+   ]
+  },
+  {
+   "id": "kleiderschrank_6",
+   "zeilen": [
+    "Unter der Wolldecke ist jetzt nur noch Wolldecke."
+   ]
+  },
+  {
+   "id": "standuhr_buero",
+   "zeilen": [
+    "Sie geht vor. Lucky hat sie immer vorgestellt, damit der Montag schneller kommt."
+   ]
+  },
+  {
+   "id": "limoautomat",
+   "zeilen": [
+    "Er hat die Nacht überstanden. Er brummt, obwohl er keinen Strom hat. Du fragst lieber nicht."
+   ]
+  },
+  {
+   "id": "waescheschrank",
+   "zeilen": [
+    "Laken, Handtücher, ein sehr vorsichtiger Turm aus Waschlappen. Dottie lässt nichts liegen."
+   ]
+  },
+  {
+   "id": "neon_sign_7_16",
+   "zeilen": [
+    "„Blue Pa.“ Das m und das l hängen noch dran. Sie leuchten nur nicht. Sie warten auf Gus."
+   ]
+  },
+  {
+   "id": "car_9_19",
+   "zeilen": [
+    "Auf der Haube sitzt eine Möwe und tut so, als wäre nichts gewesen."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_vorlesen",
+   "zeilen": [
+    "Sie sehen alle zu dir herüber. Du hast es ihnen angesehen, die ganze Nacht: Sie haben geredet, und du hast genickt. Nun hast du etwas, und sie warten."
+   ],
+   "wenn": [
+    "bp_ganze_saetze"
+   ],
+   "titel": "Jetzt du",
+   "wahl": {
+    "frage": "Wie sagt man so etwas?",
+    "optionen": [
+     {
+      "id": "laut",
+      "text": "Du stellst dich auf die Bühne und liest es vor.",
+      "zeilen": [
+       "Das Mikrofon hat keinen Strom. Du liest trotzdem hinein. Deine Stimme ist nach jedem Namen ein bisschen kleiner. Am Ende sagst du: „Das war alles. Diesmal wirklich.“"
+      ],
+      "gibt": [
+       "g_bp_laut"
+      ]
+     },
+     {
+      "id": "leise",
+      "text": "Du gehst von Platz zu Platz und legst jedem seine Hälfte hin.",
+      "zeilen": [
+       "Kein Kaffee diesmal. Nur Papier. Du hättest nie gedacht, dass Papier so laut sein kann."
+      ],
+      "gibt": [
+       "g_bp_leise"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "gus": [
+     22.5,
+     13.5
+    ],
+    "toby": [
+     25.5,
+     11.5
+    ],
+    "dale": "am_lounge_tisch",
+    "viv": "an_der_buehne",
+    "sol": "hinter_der_theke"
+   }
+  },
+  {
+   "id": "e_marcy_weg",
+   "zeilen": [
+    {
+     "wer": "marcy",
+     "text": "„Vor dem letzten Wort atmen.“ Sie hat mich das stundenlang üben lassen. Ich dachte, für das Radio."
+    },
+    "Marcy ist so weiß wie Dotties Laken. Sie zieht den Kopfhörer ab und legt ihn sehr vorsichtig hin. „Ich muss einmal kurz ans Wasser“, sagt sie.",
+    "Sie lässt die Tasche stehen. Sie hat sie noch nie irgendwo stehen gelassen."
+   ],
+   "wenn": [
+    "bp_schnitt"
+   ],
+   "titel": "Vor dem letzten Wort atmen",
+   "personen": {
+    "marcy": "am_beckenrand_sued"
+   }
+  },
+  {
+   "id": "e_koffer",
+   "zeilen": [
+    "Dottie steht neben ihrem Bügeltisch. Sie hat das Tuch heruntergenommen, zum ersten Mal seit April. „Er hat gesagt, das ist ein praktischer Tisch“, sagt sie.",
+    "Es ist kein Tisch. Es ist ein Überseekoffer, schwarz, mit Messingecken. Auf dem Deckel kleben alte Schilder: Göteborg, Paris, Bremerhaven. Und ein Zug.",
+    "„G. F.“, steht darauf. Das F ist mit der Hand übermalt. Darunter war es einmal ein L."
+   ],
+   "wenn": [
+    "bp_ganze_saetze",
+    "riss_blue_palm",
+    "bp_vier_minuten",
+    "thema:marcy_sechsundzwanzig"
+   ],
+   "titel": "Der Gast: Bügeltisch",
+   "personen": {
+    "dottie": [
+     26.5,
+     3.5
+    ]
+   }
+  },
+  {
+   "id": "e_sieben",
+   "zeilen": [
+    "Auf einmal ist es still, und diesmal bleibt es so. Durch das Fenster der Waschküche fällt ein Streifen Sonne. Er ist genau so breit wie der in deiner Hand.",
+    "Dann heult weit weg eine Sirene, zweimal kurz. Toby reißt die Tür auf. „Die Brücke!“, ruft er. „Die Brücke geht herunter!“"
+   ],
+   "wenn": [
+    "bp_seite_ganz",
+    "f_sol_liest",
+    "thema:viv_eigene8",
+    "thema:toby_fahren8",
+    "thema:gus_woche8",
+    "thema:dale_karte8",
+    "thema:frank_lesen8"
+   ],
+   "titel": "Sieben Uhr",
+   "zeit": "tag",
+   "wetter": false
+  }
+ ]
+}

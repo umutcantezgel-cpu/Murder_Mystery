@@ -49,9 +49,10 @@ class FigurRig {
     double taetigkeitsZeit = 0,
     double rede = 0,
     double hocke = 0,
+    Last? traegt,
   }) {
     final p = _Pose(a, sx, sy, walk, moveAmt, ruhe, suchen, befragen, handlungsZeit,
-        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, hocke: hocke);
+        taetigkeit: taetigkeit, grad: taetigkeitsGrad, tz: taetigkeitsZeit, rede: rede, hocke: hocke, traegt: traegt);
 
     c.save();
     if (suchen) {
@@ -98,6 +99,7 @@ class FigurRig {
       c.translate(p.vorX * 5.5 * p.hocke, p.sinken + (p.hueftY - p.schulterY) * _Pose._stauchen * p.hocke + math.max(0, p.vorY) * 1.6 * p.hocke);
     }
     _kopf(c, p);
+    if (p.schirm) _schirm(c, p);
     // Beim Schluck liegt die Tasse vor dem Gesicht: den Arm noch einmal darüber.
     // Die Lupe im Jubel hält er neben den Hut.
     if ((p.schluck > 0.35 || p.taetigkeit == Taetigkeit.jubel) && p.grad > 0.4) {
@@ -213,7 +215,7 @@ int fnv32(String s) {
 }
 
 /// Ruhige Tätigkeit einer stehenden Figur (NPC-Leben, nur Darstellung).
-enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra }
+enum Taetigkeit { keine, uhr, notiz, tasse, verschraenkt, umsehen, reden, zuhoeren, lachen, jubel, hurra, zeitung, geben, winken, foto, tanz }
 
 /// Frisuren des Rigs (aus dem Aussehen abgeleitet).
 enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
@@ -221,7 +223,7 @@ enum Frisur { kurz, seitenscheitel, zurueck, locken, lang, zopf, glatze }
 /// Abgeleitete Pose eines Bildes: Drehung, Proportionen, Gang, Ruhe.
 class _Pose {
   _Pose(this.a, double sx, double sy, this.walk, double moveAmt, this.ruhe, this.suchen, this.befragen, this.handlungsZeit,
-      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0, this.hocke = 0})
+      {this.taetigkeit = Taetigkeit.keine, double grad = 0, this.tz = 0, double rede = 0, this.hocke = 0, this.traegt})
       : move = moveAmt.clamp(0.0, 1.0),
         grad = (suchen || befragen || moveAmt > 0.3) ? 0.0 : grad.clamp(0.0, 1.0) {
     // Gierwinkel: 0 = zum Betrachter, ±π/2 = seitlich, π = abgewandt.
@@ -257,6 +259,7 @@ class _Pose {
     schluck = taetigkeit == Taetigkeit.tasse ? roh * roh * (3 - 2 * roh) : 0.0;
     blickRunter = switch (taetigkeit) {
           Taetigkeit.uhr || Taetigkeit.notiz => 1.0,
+          Taetigkeit.zeitung => 0.7,
           Taetigkeit.tasse => 0.35 * (1 - schluck),
           _ => 0.0,
         } *
@@ -293,6 +296,10 @@ class _Pose {
   final FigurAussehen a;
   final double walk;
   final double move;
+
+  /// Was sie gerade trägt, statt dessen, was zur Kleidung gehört.
+  final Last? traegt;
+  bool get schirm => traegt == Last.schirm;
 
   /// Wie tief die Figur in der Hocke ist (0..1).
   final double hocke;
