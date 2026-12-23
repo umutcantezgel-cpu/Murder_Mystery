@@ -89,7 +89,10 @@ const Map<String, String> kapitelOrt = {
   'siegel_09': 'atmo_kairo',
   // Noch leben alle, und jemand spielt Akkordeon.
   'abendfrieden_01': 'atmo_gartenfest',
-  'abendfrieden_08': 'atmo_schnee',
+  // Das Gewitter ist vorbei, es tropft noch, und hinter der Hecke brummt der Rindenmulch.
+  'abendfrieden_04': 'atmo_gartennacht',
+  'abendfrieden_05': 'atmo_gartennacht',
+  'abendfrieden_06': 'atmo_gartennacht',
   // Noch fährt er. Danach steht er im Schnee, siehe [kapitelGrund].
   'nachtexpress_01': 'atmo_zug',
 };
@@ -98,6 +101,8 @@ const Map<String, String> kapitelOrt = {
 /// klingt der Ort so. Das letzte erreichte gilt, `null` heißt wieder wie sonst.
 const Map<String, List<(String, String?)>> kapitelWende = {
   'siegel_06': [('ereignis:e_wind', 'atmo_sandsturm'), ('ereignis:e_ruhe', null)],
+  // Fünf Uhr, der Himmel ist rosa.
+  'abendfrieden_06': [('ereignis:e_bahnen', 'atmo_gartenfrueh')],
 };
 
 /// Der Ort nach der letzten Wende, die [weiss] kennt.
@@ -149,7 +154,12 @@ const Map<String, String> tagOrt = {'siegel': 'atmo_grabung', 'blue_palm': 'atmo
 
 /// Orte mit eigener Karte, die zu keiner Akte allein gehören
 /// (`content/ermittlung/orte`), und wie es dort klingt.
-const Map<String, String> schauplatz = {'gefaengnis': 'atmo_gefaengnis'};
+const Map<String, String> schauplatz = {
+  'gefaengnis': 'atmo_gefaengnis',
+  'gefaengnis_heute': 'atmo_gefaengnis',
+  'gefaengnis_kairo': 'atmo_kairo',
+  'garten_winter': 'atmo_schnee',
+};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er

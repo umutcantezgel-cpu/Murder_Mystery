@@ -40,6 +40,8 @@ class FerneLaute {
     'atmo_sandsturm': ['kamel', 'knarz'],
     'atmo_kairo': ['tuer', 'schritte', 'kette'],
     'atmo_gartenfest': ['windspiel', 'hund', 'gueterzug'],
+    'atmo_gartennacht': ['windspiel', 'kauz', 'hund'],
+    'atmo_gartenfrueh': ['gueterzug', 'windspiel'],
     'atmo_fest': ['tuer', 'schritte'],
     'atmo_tafel': ['knarz', 'schritte', 'tuer'],
   };

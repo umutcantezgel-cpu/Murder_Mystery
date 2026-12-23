@@ -90,6 +90,18 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_schluessel': (_schluessel, -23),
   'szene_taube': (_taube, -25),
   'szene_kreide': (_kreide, -27),
+  'szene_hecke': (_hecke, -23),
+  'szene_stiefel': (_stiefel, -25),
+  'szene_waschbaer': (_waschbaer, -25),
+  'szene_regenende': (_regenende, -26),
+  'szene_plane': (_plane, -23),
+  'szene_schnarchen': (_schnarchen, -27),
+  'szene_bienenband': (_bienenband, -25),
+  'szene_schwimmen': (_schwimmen, -27),
+  'szene_muenze': (_muenze, -28),
+  'szene_schaufel': (_schaufel, -26),
+  'szene_summt': (_summt, -26),
+  'szene_hupehoeflich': (_hupehoeflich, -26),
 };
 
 int _n(double s) => (s * musikRate).round();
@@ -1606,4 +1618,232 @@ Bus _kreide(KlangZufall z) {
     }
   }
   return _raum(p, raum: Raum.neu(1.0, vor: 0.01, dumpf: 0.5, samen: 999), hall: 0.22, nach: 0.8);
+}
+
+/// Walters Hecke bekommt einen Fußball ab. Sie raschelt nicht, sie quietscht,
+/// und dann kippt sie um, im Ganzen.
+Bus _hecke(KlangZufall z) {
+  final p = Float64List(_n(2.7));
+  _stoss(p, z, 0.02, 0.8, 0.02, Filter.band(210, q: 0.8));
+  _moden(p, z, 0.02, 0.35, const [(168, 1, 0.12), (331, 0.5, 0.08)]);
+  // Kunststoff auf Kunststoff: ein Quietschen, das sich nicht entscheiden kann.
+  final s1 = Schwinger(0), wand = Wanderer(z, 7), kunst = Filter.band(1500, q: 1.4), matt = Filter.band(2900, q: 0.8);
+  for (final (ab, lang, von, bis, a) in const [(0.12, 0.32, 760.0, 1180.0, 0.7), (0.62, 0.75, 1240.0, 540.0, 1.0)]) {
+    for (var i = 0; i < _n(lang); i++) {
+      final u = i / _n(lang), f = (von + (bis - von) * u) * (1 + 0.05 * wand.schritt());
+      p[_n(ab) + i] += 0.30 * a * math.pow(math.sin(math.pi * u), 0.8) * (kunst.schritt(s1.saege(f)) + 0.25 * matt.schritt(z.rauschen()));
+    }
+  }
+  _stoss(p, z, 1.45, 0.9, 0.05, Filter.band(140, q: 0.7));
+  _stoss(p, z, 1.45, 0.4, 0.05, Filter.band(1900, q: 0.5));
+  _stoss(p, z, 1.62, 0.3, 0.04, Filter.band(260, q: 0.7));
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.02, dumpf: 0.6, samen: 1001), hall: 0.12, nach: 0.4);
+}
+
+/// Neue Gummistiefel, nass: Bei jedem Schritt quietscht das Preisschild mit.
+Bus _stiefel(KlangZufall z) {
+  final p = Float64List(_n(2.5)), s1 = Schwinger(0), hals = Filter.band(980, q: 3), matsch = Filter.band(620, q: 0.7);
+  for (var k = 0; k < 5; k++) {
+    final ab = 0.05 + 0.46 * k, tief = k.isOdd ? 0.86 : 1.0;
+    _stoss(p, z, ab, 0.35, 0.02, Filter.band(170, q: 0.8));
+    for (var i = 0; i < _n(0.12); i++) {
+      final u = i / _n(0.12);
+      p[_n(ab) + i] += 0.22 * matsch.schritt(z.rauschen()) * math.sin(math.pi * u);
+    }
+    for (var i = 0; i < _n(0.15); i++) {
+      final u = i / _n(0.15), f = tief * (640 + 520 * math.pow(u, 1.5));
+      p[_n(ab + 0.14) + i] += 0.24 * hals.schritt(s1.saege(f)) * math.pow(math.sin(math.pi * u), 0.7) * (0.7 + 0.3 * math.sin(zweiPi * 47 * i / musikRate));
+    }
+  }
+  return _raum(p, raum: Raum.neu(0.4, vor: 0.008, dumpf: 0.7, samen: 1002), hall: 0.10, nach: 0.3);
+}
+
+/// Eine ganz normale Katze: Minka schimpft leise und nimmt sich einen Maiskolben.
+Bus _waschbaer(KlangZufall z) {
+  final p = Float64List(_n(2.3)), s1 = Schwinger(0), mund = Filter.band(1350, q: 1.8), nase = Filter.band(2900, q: 1.5), wand = Wanderer(z, 11);
+  // Ein Trillern: viele kurze Rufe, jeder fällt ein wenig.
+  for (final (ab, zahl, hoch, a) in const [(0.05, 9, 620.0, 0.9), (1.05, 6, 540.0, 0.7)]) {
+    for (var k = 0; k < zahl; k++) {
+      final t = ab + k * 0.072, lang = 0.052;
+      for (var i = 0; i < _n(lang); i++) {
+        final u = i / _n(lang), f = hoch * (1.12 - 0.22 * u) * (1 + 0.04 * wand.schritt()) * (1 + 0.012 * k);
+        final x = s1.saege(f) + 0.3 * z.rauschen();
+        p[_n(t) + i] += 0.35 * a * math.sin(math.pi * u) * (mund.schritt(x) + 0.5 * nase.schritt(x));
+      }
+    }
+  }
+  // Der Teller, auf dem der Kuchen stand.
+  for (final (t, a) in const [(0.86, 0.7), (1.72, 1.0), (1.80, 0.5)]) {
+    _moden(p, z, t, 0.08 * a, const [(1420, 1, 0.09), (2830, 0.7, 0.07), (4460, 0.4, 0.04)]);
+  }
+  return _raum(p, raum: Raum.neu(0.4, vor: 0.012, dumpf: 0.65, samen: 1003), hall: 0.12, nach: 0.3);
+}
+
+/// Der Regen hört auf, als hätte jemand den Hahn zugedreht. Die Bäume
+/// tropfen noch.
+Bus _regenende(KlangZufall z) {
+  const zu = 2.3;
+  final p = Float64List(_n(6.2)), dach = Filter.band(900, q: 0.4), blatt = Filter.hoch(2600);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, h = weich(s / 0.5) * weich((zu - s) / 0.45);
+    if (h > 0) p[i] = h * (0.34 * dach.schritt(z.rauschen()) + 0.13 * blatt.schritt(z.rauschen()));
+  }
+  void tropfen(double t, double a) {
+    if (t > 5.9) return;
+    final f = 620 + 900 * z.naechste();
+    var ph = 0.0;
+    for (var i = 0; i < _n(0.06); i++) {
+      final s = i / musikRate;
+      ph += f * (1 + 2.2 * s / 0.06) / musikRate;
+      p[_n(t) + i] += a * math.sin(zweiPi * ph) * weich(s / 0.002) * math.exp(-s / 0.012);
+    }
+    _stoss(p, z, t, 0.4 * a, 0.003, Filter.band(2600, q: 0.7));
+  }
+
+  var pause = 0.10;
+  for (var t = zu - 0.1; t < 5.8; t += pause * (0.5 + z.naechste())) {
+    tropfen(t, 0.20 * (0.4 + 0.6 * z.naechste()));
+    pause *= 1.10;
+  }
+  return _raum(p, raum: Raum.neu(0.8, vor: 0.012, dumpf: 0.6, samen: 1004), hall: 0.14, nach: 0.7);
+}
+
+/// Eine Bö holt sich die große blaue Plane: Es knallt wie ein Segel, dann
+/// fliegt sie davon.
+Bus _plane(KlangZufall z) {
+  final p = Float64List(_n(4.2)), wind = Filter.band(420, q: 0.6), haut = Filter.band(1100, q: 0.5), r = RosaRauschen(z), boe = Wanderer(z, 2);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, h = weich(s / 0.9) * weich((4.2 - s) / 1.8);
+    p[i] = 0.32 * h * (0.8 + 0.4 * boe.schritt()) * wind.schritt(r.schritt());
+  }
+  _stoss(p, z, 0.95, 1.0, 0.018, Filter.band(300, q: 0.5));
+  _stoss(p, z, 0.95, 0.7, 0.008, Filter.band(1700, q: 0.4));
+  // Flattern, das sich entfernt.
+  var t = 1.12, pause = 0.075;
+  for (var k = 0; t < 3.4; k++) {
+    final a = math.exp(-(t - 1.1) / 0.9);
+    for (var i = 0; i < _n(0.05); i++) {
+      final u = i / _n(0.05);
+      p[_n(t) + i] += 1.1 * a * haut.schritt(z.rauschen()) * math.pow(1 - u, 2) * weich(u / 0.05);
+    }
+    t += pause * (0.75 + 0.5 * z.naechste());
+    pause *= 1.02;
+  }
+  return _raum(p, raum: Raum.neu(0.9, vor: 0.03, dumpf: 0.6, samen: 1005), hall: 0.16, nach: 0.8);
+}
+
+/// Acht Leute schlafen, und jeder klingt wie eine andere Kaffeemaschine.
+Bus _schnarchen(KlangZufall z) {
+  const dauer = 8.4;
+  final b = Bus(_n(dauer), ring: false);
+  for (final (nr, (takt, ab, f, rau, a)) in const [
+    (3.6, 0.1, 62.0, 1.0, 1.0), (2.9, 0.8, 88.0, 0.7, 0.6), (3.2, 1.5, 128.0, 0.4, 0.42), (4.1, 0.4, 52.0, 1.0, 0.75), //
+    (2.4, 1.1, 170.0, 0.2, 0.28), (3.0, 1.9, 104.0, 0.6, 0.45), (3.8, 1.3, 210.0, 0.0, 0.22), (2.7, 0.3, 74.0, 0.8, 0.5),
+  ].indexed) {
+    final p = Float64List(_n(dauer)), s1 = Schwinger(0), gaumen = Filter.band(280 + 60.0 * nr, q: 1.2), nase = Filter.band(900 + 170.0 * nr, q: 1.0), wand = Wanderer(z, 9);
+    for (var t = ab; t < dauer - 2.0; t += takt) {
+      for (var i = 0; i < _n(takt * 0.36); i++) {
+        final u = i / _n(takt * 0.36), x = s1.saege(f * (1 + 0.25 * u + 0.10 * rau * wand.schritt()));
+        p[_n(t) + i] += math.pow(math.sin(math.pi * u), 1.2) * (rau * gaumen.schritt(x) + (0.5 + 0.5 * (1 - rau)) * nase.schritt(z.rauschen() * (0.6 + 0.4 * x)));
+      }
+      // Ausatmen; einer pfeift dabei.
+      for (var i = 0; i < _n(takt * 0.3); i++) {
+        final u = i / _n(takt * 0.3), j = _n(t + takt * 0.45) + i;
+        if (j < p.length) p[j] += math.sin(math.pi * u) * (0.12 * nase.schritt(z.rauschen()) + (nr == 6 ? 0.10 * math.sin(zweiPi * (1480 - 260 * u) * i / musikRate) : 0));
+      }
+    }
+    b.mische(Probe.mono(p), 0, g: a, lage: -0.7 + 0.2 * nr);
+  }
+  final raum = Raum.neu(0.6, vor: 0.012, dumpf: 0.65, samen: 1006);
+  return (b..addiere(raum.hall(b), 0.18))..blende(ein: 0.05, aus: 1.4);
+}
+
+/// Tareks Aufnahme aus der Nacht: Die Bienen summen im Schlaf. Dann ein
+/// dumpfer Schlag, und einen Herzschlag lang sind sie still.
+Bus _bienenband(KlangZufall z) {
+  const dauer = 5.4, schlag = 2.3;
+  final p = Float64List(_n(dauer));
+  for (var k = 0; k < 12; k++) {
+    final f = 218 + 34 * z.naechste(), wand = Wanderer(z, 3);
+    var ph = z.naechste();
+    for (var i = 0; i < p.length; i++) {
+      final s = i / musikRate, still = s < schlag ? 1.0 : 1 - math.exp(-math.max(0, s - schlag - 0.7) / 0.5);
+      ph += f * (1 + 0.02 * wand.schritt()) / musikRate;
+      final w = zweiPi * ph;
+      p[i] += 0.030 * still * (math.sin(w) + 0.5 * math.sin(2 * w) + 0.25 * math.sin(3 * w));
+    }
+  }
+  _stoss(p, z, schlag, 0.75, 0.04, Filter.tief(170));
+  _moden(p, z, schlag, 0.30, const [(92, 1, 0.22), (147, 0.6, 0.16)]);
+  // Durch die Socke und auf Band.
+  final band = Filter.tief(2600, q: 0.6), rausch = Filter.band(4200, q: 0.4);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate;
+    p[i] = (band.schritt(math.atan(1.5 * p[i])) + 0.020 * rausch.schritt(z.rauschen())) * weich(s / 0.05) * weich((dauer - s) / 0.7);
+  }
+  return _raum(p, raum: Raum.neu(0.2, vor: 0.003, dumpf: 0.8, samen: 1007), hall: 0.06, nach: 0.2);
+}
+
+/// Jutta schwimmt, sehr ordentlich, Zug um Zug. Das Becken ist so groß wie
+/// ein Wohnzimmer.
+Bus _schwimmen(KlangZufall z) {
+  final p = Float64List(_n(6.6)), welle = Filter.band(520, q: 0.6), gischt = Filter.band(1800, q: 0.6);
+  for (var k = 0; k < 4; k++) {
+    final ab = 0.15 + 1.45 * k;
+    for (var i = 0; i < _n(1.15); i++) {
+      final u = i / _n(1.15), h = math.pow(math.sin(math.pi * math.pow(u, 0.6)), 2);
+      p[_n(ab) + i] += h * (0.30 * welle.schritt(z.rauschen()) + 0.05 * gischt.schritt(z.rauschen()));
+    }
+    for (var j = 0; j < 9; j++) {
+      final t = ab + 0.25 + 0.8 * z.naechste(), f = 330 + 480 * z.naechste(), a = 0.22 * (0.3 + 0.7 * z.naechste());
+      var ph = 0.0;
+      for (var i = 0; i < _n(0.07); i++) {
+        final s = i / musikRate;
+        ph += f * (1 + 1.4 * s / 0.07) / musikRate;
+        p[_n(t) + i] += a * math.sin(zweiPi * ph) * weich(s / 0.003) * math.exp(-s / 0.018);
+      }
+    }
+  }
+  return _raum(p, raum: Raum.neu(0.7, vor: 0.014, dumpf: 0.55, samen: 1008), hall: 0.16, nach: 0.7);
+}
+
+/// Zwei Cent fallen in eine Büchse. Es klingt sehr klein.
+Bus _muenze(KlangZufall z) {
+  final p = Float64List(_n(1.3));
+  for (final (t, a) in const [(0.02, 1.0), (0.16, 0.55), (0.26, 0.34), (0.33, 0.22), (0.38, 0.15), (0.42, 0.10), (0.45, 0.07)]) {
+    _moden(p, z, t, 0.12 * a, const [(5210, 1, 0.10), (7830, 0.6, 0.07), (3120, 0.3, 0.05)]);
+    _moden(p, z, t, 0.07 * a, const [(690, 1, 0.06), (1430, 0.6, 0.05)]);
+  }
+  return _raum(p, raum: Raum.neu(0.3, vor: 0.004, dumpf: 0.6, samen: 1009), hall: 0.12, nach: 0.3);
+}
+
+/// Rüdiger schaufelt Schnee: hinein, hoch, zur Seite.
+Bus _schaufel(KlangZufall z) {
+  final p = Float64List(_n(4.4)), schnee = Filter.band(2200, q: 0.5), wurf = Filter.band(1100, q: 0.6);
+  for (final ab in const [0.1, 2.15]) {
+    for (var i = 0; i < _n(0.55); i++) {
+      final u = i / _n(0.55);
+      p[_n(ab) + i] += 0.40 * schnee.schritt(z.rauschen()) * weich(u / 0.15) * math.pow(1 - u, 0.8) * (0.7 + 0.5 * z.naechste());
+    }
+    _moden(p, z, ab, 0.05, const [(910, 1, 0.12), (1730, 0.7, 0.09), (2890, 0.4, 0.06)]);
+    for (var i = 0; i < _n(0.5); i++) {
+      final u = i / _n(0.5);
+      p[_n(ab + 1.05) + i] += 0.26 * wurf.schritt(z.rauschen()) * math.pow(math.sin(math.pi * u), 1.5);
+    }
+    _stoss(p, z, ab + 1.42, 0.45, 0.05, Filter.band(170, q: 0.6));
+  }
+  return _raum(p, raum: Raum.neu(0.3, vor: 0.01, dumpf: 0.85, samen: 1010), hall: 0.06, nach: 0.3);
+}
+
+/// Hilde summt vor, wie es ging: das Pausenzeichen, vier Töne, immer dieselben.
+Bus _summt(KlangZufall z) => _singt(z, const [(60, 1.4, 'm'), (69, 1.4, 'm'), (65, 1.4, 'm'), (64, 3.2, 'm')], 0.42, tuer: 1500);
+
+/// Einmal und höflich.
+Bus _hupehoeflich(KlangZufall z) {
+  final p = Float64List(_n(0.9)), s1 = Schwinger(0), s2 = Schwinger(0.4), hals = Filter.band(900, q: 1.2);
+  for (var i = 0; i < _n(0.26); i++) {
+    final s = i / musikRate, h = weich(s / 0.012) * weich((0.26 - s) / 0.03);
+    p[_n(0.04) + i] = h * hals.schritt(math.atan(2.2 * (s1.saege(415) + 0.8 * s2.saege(494))));
+  }
+  return _raum(p, raum: Raum.neu(0.9, vor: 0.04, dumpf: 0.6, samen: 1011), hall: 0.26, nach: 0.9);
 }

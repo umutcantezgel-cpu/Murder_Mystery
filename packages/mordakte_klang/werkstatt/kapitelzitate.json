@@ -107,5 +107,56 @@
   {"de": "Haben Sie es eilig?", "wer": "dame"},
   {"de": "Ihren bekommen Sie später, Herr Professor.", "wer": "dame"},
   {"de": "Für Albrecht Morgenroth, der mir", "wer": "clara"}
+ ],
+ "abendfrieden_01": [
+  {"de": "Gutes Gespräch", "wer": "ruediger"},
+  {"de": "Um den Teich ist es nicht schade", "wer": "ruediger"},
+  {"de": "Meine.", "wer": "ruediger"}
+ ],
+ "abendfrieden_02": [
+  {"de": "Siegfried?", "wer": "gisela"},
+  {"de": "Sie haben heute frei", "wer": "chefin"},
+  {"de": "Warum rufen Sie mich an", "wer": "chefin"},
+  {"de": "Die Unterführung steht unter Wasser", "wer": "chefin"},
+  {"de": "Bis über die Türgriffe", "wer": "chefin"},
+  {"de": "Dann haben Sie bis neun Uhr Zeit", "wer": "chefin"},
+  {"de": "Es tut mir leid um Ihren Garten", "wer": "chefin"},
+  {"de": "Krone und Stamm, Baumpflege", "wer": "baumpflege"}
+ ],
+ "abendfrieden_05": [
+  {"de": "Da ist nichts", "wer": "jutta"}
+ ],
+ "abendfrieden_06": [
+  {"de": "Dann ist das ja einfach", "wer": "jutta"}
+ ],
+ "abendfrieden_07": [
+  {"de": "Fragen Sie nicht", "wer": "chefin"},
+  {"de": "Er hätte es mir nur sagen müssen", "wer": "jutta"},
+  {"de": "Und ich hätte nur fragen müssen", "wer": "jutta"},
+  {"de": "Der taucht auf", "wer": "jutta"},
+  {"de": "Der taucht immer auf", "wer": "jutta"},
+  {"de": "Krone und Stamm", "wer": "baumpflege"},
+  {"de": "Sie haben heute Nacht angerufen", "wer": "baumpflege"},
+  {"de": "Er hat gesagt, vier Meter", "wer": "baumpflege"},
+  {"de": "Man habe nur bisher falsch gemessen", "wer": "baumpflege"}
+ ],
+ "abendfrieden_08": [
+  {"de": "Vier.", "wer": "ruediger"},
+  {"de": "Den schreibst du selbst.", "wer": "walter"},
+  {"de": "Darf ich morgen mit?", "wer": "swantje"},
+  {"de": "Gib ihr den.", "wer": "swantje"},
+  {"de": "Du hast Beleg vierhundertzwölf", "wer": "jutta"},
+  {"de": "Morgen um zwei ist Besuchszeit", "wer": "jutta"},
+  {"de": "Bring zwei Cent mit", "wer": "jutta"}
+ ],
+ "abendfrieden_09": [
+  {"de": "Sie hat im Juli meine Quittung", "wer": "adeyemi"},
+  {"de": "Ich habe etwas weggelassen", "wer": "swantje"},
+  {"de": "Zweimal. Einmal für das Radio", "wer": "swantje"},
+  {"de": "Es tut mir leid. Punkt.", "wer": "swantje"},
+  {"de": "Weil ich zwölf Jahre lang", "wer": "adeyemi"},
+  {"de": "Jetzt steht es da, und ich", "wer": "adeyemi"},
+  {"de": "Der Novak", "wer": "bruno"},
+  {"de": "Der liest doch nur", "wer": "bruno"}
  ]
 }

@@ -717,3 +717,99 @@ Bus atmoGartenfest() {
   b.addiere(Raum.saal().hall(fern..addiere(leute, 0.3)), 0.5);
   return _fertig(b, -28);
 }
+
+/// Grillen im nassen Gras: jede in ihrer Tonhöhe, ihrem Takt und ihrer Laune.
+void _grillen(Bus b, KlangZufall z, double dauer, List<(double, double, double, double)> tiere) {
+  for (final (f, takt, lage, g) in tiere) {
+    final mal = (dauer / takt).round(), mut = RingKurve(z, b.n, 7);
+    for (var k = 0; k < mal; k++) {
+      final ab = k * b.n ~/ mal, m = mut.bei(ab);
+      if (m < 0.25) continue;
+      final p = Float64List(_n(0.15));
+      for (var i = 0; i < p.length; i++) {
+        final s = i / musikRate, h = math.sin(math.pi * klemme((s % 0.05) / 0.034, 0, 1));
+        p[i] = h * h * math.sin(zweiPi * f * s);
+      }
+      b.mische(Probe.mono(p), ab, g: g * m, lage: lage);
+    }
+  }
+}
+
+/// Tropfen, die nach dem Regen von den Blättern fallen, in Pfützen und auf Holz.
+void _nachtropfen(Bus b, KlangZufall z, double dauer, double abstand, double g) {
+  for (final t in _zeiten(z, 0.2, dauer - 0.4, abstand, streuung: 0.8)) {
+    b.mische(_pfuetze(z), _n(t), g: g * (0.35 + 0.65 * z.naechste()), lage: 0.8 * z.rauschen());
+  }
+}
+
+/// Kleingarten nach dem Gewitter: Es tropft aus den Bäumen, die Grillen fangen
+/// vorsichtig wieder an, und hinter der Hecke läuft eine Pumpe, von der
+/// niemand etwas weiß. Einmal fährt oben ein Zug vorbei.
+Bus atmoGartennacht() {
+  const dauer = 43.0;
+  final n = _n(dauer), z = KlangZufall(1481), hauch = RingKurve(z, n, 7);
+  final b = _bett(n, z, [() => Filter.tief(700), () => Filter.hoch(120)], gleich: 0.25, huelle: (i) => 0.10 * (0.35 + 0.8 * hauch.bei(i)));
+  final nass = Bus(n);
+  _nachtropfen(nass, z, dauer, 0.62, 0.10);
+  b.addiere(nass);
+  b.addiere(Raum.saal().hall(nass), 0.25);
+  _grillen(b, z, dauer, const [(4280.0, 0.66, -0.75, 0.022), (4650.0, 0.81, 0.6, 0.017), (4020.0, 0.94, 0.15, 0.010)]);
+  // Die Pumpe: Rindenmulch brummt nicht. Dieser schon.
+  final pumpe = Float64List(n), kasten = Filter.band(196, q: 2), an = RingKurve(z, n, 4);
+  final f = (49 * dauer).round() / dauer;
+  for (var i = 0; i < n; i++) {
+    final w = zweiPi * f * i / musikRate;
+    pumpe[i] = (0.6 + 0.4 * an.bei(i)) * (0.5 * math.sin(2 * w) + 0.3 * math.sin(4 * w) + 0.15 * math.sin(6 * w) + 0.5 * kasten.schritt(z.rauschen()));
+  }
+  b.mische(Probe.mono(pumpe), 0, g: 0.010, lage: 0.5);
+  // Ein Güterzug auf dem Damm, weit hinter der Unterführung.
+  final zug = Probe.neu(13.0), tief = Filter.tief(240), r = RosaRauschen(z);
+  for (var i = 0; i < zug.l.length; i++) {
+    final s = i / musikRate, u = s / 13.0, stoss = 0.6 + 0.4 * math.pow(math.sin(math.pi * ((s / 0.74) % 1)), 6);
+    final x = tief.schritt(r.schritt()) * math.pow(math.sin(math.pi * u), 1.6) * stoss, lage = -0.7 + 1.3 * u;
+    zug.l[i] = x * math.sqrt(0.5 - 0.48 * lage);
+    zug.r[i] = x * math.sqrt(0.5 + 0.48 * lage);
+  }
+  b.mische(zug, _n(24.5), g: 0.13);
+  // Etwas mit kleinen Händen untersucht einen Teller.
+  for (final (t, a) in const [(17.2, 1.0), (17.42, 0.5), (18.3, 0.7), (18.36, 0.4)]) {
+    b.mische(_schlag(0.2, const [(1420, 1, 0.09), (2830, 0.7, 0.07)]), _n(t), g: 0.020 * a, lage: -0.45);
+  }
+  return _fertig(b, -29);
+}
+
+/// Fünf Uhr früh nach dem Gewitter: eine Amsel auf dem Vereinsheim, eine zweite
+/// hinter dem Damm. Noch zirpt eine Grille, und es tropft kaum mehr.
+Bus atmoGartenfrueh() {
+  const dauer = 45.0;
+  final n = _n(dauer), z = KlangZufall(1487), hauch = RingKurve(z, n, 6);
+  final b = _bett(n, z, [() => Filter.tief(900), () => Filter.hoch(150)], gleich: 0.25, huelle: (i) => 0.08 * (0.35 + 0.8 * hauch.bei(i)));
+  _nachtropfen(b, z, dauer, 1.7, 0.06);
+  _grillen(b, z, dauer, const [(4280.0, 0.78, -0.75, 0.010)]);
+  // Amseln flöten tief und rund, ziehen die Töne und kratzen am Ende.
+  final voegel = Bus(n);
+  void amsel(double ab, double g, double lage, double hoehe) {
+    var t = ab;
+    final toene = 3 + (3 * z.naechste()).floor();
+    for (var k = 0; k < toene; k++) {
+      final f = hoehe * const [1.0, 1.125, 1.25, 1.5, 0.84][(5 * z.naechste()).floor()], lang = 0.16 + 0.2 * z.naechste();
+      voegel.mische(_pfiff(lang, f * (0.94 + 0.1 * z.naechste()), f * (0.95 + 0.12 * z.naechste()), triller: 7, hub: 0.012, a: 0.7 + 0.3 * z.naechste()), _n(t), g: g, lage: lage);
+      t += lang + 0.02 + 0.05 * z.naechste();
+    }
+    for (var k = 0; k < 5; k++) {
+      final f = hoehe * (2.1 + 0.9 * z.naechste());
+      voegel.mische(_pfiff(0.03 + 0.02 * z.naechste(), f * 1.15, f * 0.85, a: 0.4), _n(t), g: g, lage: lage);
+      t += 0.045;
+    }
+  }
+
+  for (final ab in const [1.2, 6.9, 12.1, 18.8, 23.9, 30.2, 35.1, 40.8]) {
+    amsel(ab + 0.6 * z.naechste(), 0.060, -0.35, 1950);
+  }
+  for (final ab in const [4.0, 9.6, 15.6, 21.4, 27.3, 33.0, 38.3]) {
+    amsel(ab + 0.6 * z.naechste(), 0.022, 0.7, 2150);
+  }
+  b.addiere(voegel);
+  b.addiere(Raum.saal().hall(voegel), 0.30);
+  return _fertig(b, -29);
+}

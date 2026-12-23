@@ -355,5 +355,74 @@
   {"de": "Drinnen fällt ein Bleistift auf den Boden.", "en": "Inside, a pencil falls to the floor.", "klang": "szene_bleistift", "laut": 0.8, "halt": 1500},
   {"de": "Draußen im Gang tropft ein Eimer, einmal, zweimal.", "en": "Out in the corridor a bucket is dripping, once, twice.", "klang": "szene_tropfen", "laut": 0.6, "halt": 2200},
   {"de": "Drinnen schlägt die Standuhr halb elf.", "en": "Inside, the clock strikes half past ten.", "klang": "szene_gong", "laut": 0.5, "halt": 2600}
+ ],
+ "abendfrieden_01": [
+  {"de": "Halm sieht auf die Uhr.", "en": "Halm looks at his watch.", "klang": "ticken", "laut": 0.4, "halt": 500},
+  {"de": "Oben fährt ein Zug vorbei, und Tarek winkt.", "en": "A train goes by up on the embankment, and Tarek waves.", "klang": "fern_bahn", "laut": 1, "halt": 2600},
+  {"de": "Dann kippt sie um, und zwar im Ganzen.", "en": "Then it falls over, all in one piece.", "klang": "szene_hecke", "laut": 1, "halt": 2700},
+  {"de": "Dann klatscht Hilde, weil sie dachte, es sei vorbei.", "en": "Then Hilde claps because she thought it was over.", "klang": "szene_beifall", "laut": 0.4, "halt": 1700},
+  {"de": "Er trägt eine schwarze Maske und hat sehr geschickte Hände.", "en": "He is wearing a black mask and has very clever hands.", "klang": "szene_waschbaer", "laut": 0.9, "halt": 2100},
+  {"de": "Jetzt geht er mit einer kleinen Glocke von Tisch zu Tisch.", "en": "Now he goes from table to table with a small bell.", "klang": "szene_tischglocke", "laut": 0.7, "halt": 1500},
+  {"de": "Ein einziger spitzer Zacken auf dem Papier.", "en": "One single sharp spike on the paper.", "klang": "stift", "laut": 0.5, "halt": 800},
+  {"de": "Irgendwo zieht jemand die Nase hoch und schämt sich.", "en": "Somewhere someone sniffs and is ashamed of it.", "klang": "stille", "laut": 1, "halt": 1200},
+  {"de": "Man hört, wie alle warten.", "en": "You can hear everyone waiting.", "klang": "stille", "laut": 1, "halt": 1800},
+  {"de": "Du bekommst einen Teller, einen Löffel und noch einen Teller.", "en": "You get a plate, a spoon and another plate.", "klang": "szene_glas", "laut": 0.5, "halt": 600},
+  {"de": "Er legt auf.", "en": "He puts down the receiver.", "klang": "szene_klick", "laut": 0.7, "halt": 600},
+  {"de": "Dann zuckt die Feder.", "en": "Then the pen jerks.", "klang": "stift", "laut": 0.8, "halt": 900},
+  {"de": "Über der Stadt wird es kurz hell.", "en": "There is a brief flash of light over the town.", "klang": "donner", "laut": 0.3, "halt": 2200},
+  {"de": "Sie klopft an das Glas.", "en": "She knocks on the glass.", "klang": "klopfen", "laut": 0.6, "halt": 1100}
+ ],
+ "abendfrieden_02": [
+  {"de": "Gisela klopft an die Glastür.", "en": "Gisela knocks on the glass door.", "klang": "klopfen", "laut": 0.6, "halt": 900},
+  {"de": "Dann gehst du über die Wiese, und die Stiefel quietschen bei jedem Schritt.", "en": "Then you walk across the grass, and your boots squeak with every step.", "klang": "szene_stiefel", "laut": 0.9, "halt": 2300},
+  {"de": "Es knackt. Acht", "en": "There is a click.", "klang": "szene_klick", "laut": 0.7, "halt": 500},
+  {"de": "Der Regen trommelt auf das Dach des Vereinsheims,", "en": "The rain is drumming on the roof of the clubhouse,", "klang": "szene_regen", "laut": 0.6, "halt": 2200},
+  {"de": "Es klingelt nur einmal.", "en": "It only rings once.", "klang": "telefon", "laut": 0.4, "halt": 1700},
+  {"de": "Es knackt in der Leitung.", "en": "There is a crackle on the line.", "klang": "szene_klick", "laut": 0.8, "halt": 500}
+ ],
+ "abendfrieden_03": [
+  {"de": "Der Regen fällt senkrecht.", "en": "The rain is coming straight down.", "klang": "szene_regen", "laut": 0.7, "halt": 2400},
+  {"de": "Es knallt wie ein Segel.", "en": "There is a crack like a sail.", "klang": "szene_plane", "laut": 1, "halt": 3400},
+  {"de": "Die Hecke quietscht.", "en": "The hedge squeaks.", "klang": "szene_hecke", "laut": 0.4, "halt": 900},
+  {"de": "Er erschrickt so, dass alle zwölf klirren.", "en": "He gets such a fright that all twelve of them clink.", "klang": "szene_klirren", "laut": 0.6, "halt": 900}
+ ],
+ "abendfrieden_04": [
+  {"de": "Der Regen hört auf, als hätte jemand den Hahn zugedreht.", "en": "The rain stops as if somebody had turned off a tap.", "klang": "szene_regenende", "laut": 1, "halt": 5400},
+  {"de": "Sie legt den Stapel in die Schublade und schließt zweimal ab.", "en": "She puts the stack in the drawer and turns the key twice.", "klang": "schublade", "laut": 0.8, "halt": 700},
+  {"de": "Hinter dir knarrt die Tür.", "en": "Behind you the door creaks.", "klang": "fern_knarz", "laut": 0.8, "halt": 1000}
+ ],
+ "abendfrieden_05": [
+  {"de": "Ihr hört es dreimal.", "en": "You listen to it three times.", "klang": "szene_bienenband", "laut": 1, "halt": 5200},
+  {"de": "Darunter ist es hohl, und Wasser gluckst.", "en": "It is hollow underneath, and water gurgles.", "klang": "szene_brunnen", "laut": 0.4, "halt": 1300}
+ ],
+ "abendfrieden_06": [
+  {"de": "Alle schlafen.", "en": "Everyone is asleep.", "klang": "szene_schnarchen", "laut": 0.8, "halt": 4600},
+  {"de": "Sieben nach zehn, ein dumpfer Schlag auf dem Band.", "en": "Seven minutes past ten, a dull thud on the tape.", "klang": "szene_bienenband", "laut": 0.9, "halt": 4200},
+  {"de": "Auf der Liegewiese plätschert es leise.", "en": "There is a quiet splashing from the sunbathing lawn.", "klang": "szene_schwimmen", "laut": 0.6, "halt": 3200},
+  {"de": "Jutta schwimmt.", "en": "Jutta is swimming.", "klang": "szene_schwimmen", "laut": 0.8, "halt": 4600},
+  {"de": "In seinem Inneren klappert etwas Flaches.", "en": "Something flat is rattling around inside him.", "klang": "szene_klick", "laut": 0.5, "halt": 500},
+  {"de": "Draußen singt der erste Vogel.", "en": "Outside the first bird is singing.", "klang": "szene_lerche", "laut": 0.7, "halt": 3200}
+ ],
+ "abendfrieden_07": [
+  {"de": "und irgendwann läutet Tarek die kleine Glocke.", "en": "and at some point Tarek rings the little bell.", "klang": "szene_tischglocke", "laut": 0.8, "halt": 2200},
+  {"de": "Am Tor hupt jemand, einmal und höflich.", "en": "Somebody hoots at the gate, once and politely.", "klang": "szene_hupehoeflich", "laut": 0.8, "halt": 1500},
+  {"de": "Es knirscht, dann löst sie sich.", "en": "It grinds, then it comes off.", "klang": "szene_quietschen", "laut": 0.4, "halt": 900},
+  {"de": "Es ist sehr still an der Tafel,", "en": "It is very quiet at the table,", "klang": "stille", "laut": 1, "halt": 1200}
+ ],
+ "abendfrieden_08": [
+  {"de": "Die Straßenbahn fährt leer hinaus,", "en": "The tram runs out of town empty,", "klang": "szene_tram", "laut": 0.7, "halt": 2800},
+  {"de": "Es klingelt genau zwölfmal.", "en": "It rings exactly twelve times.", "klang": "telefon", "laut": 0.6, "halt": 1900},
+  {"de": "Eine Weile hört man nur, wie jemand im Hintergrund Teller zählt.", "en": "For a while all you can hear is somebody in the background counting plates.", "klang": "szene_glas", "laut": 0.3, "halt": 1100},
+  {"de": "Sie zieht eine Schublade auf und holt einen Briefumschlag heraus.", "en": "She opens a drawer and takes out an envelope.", "klang": "schublade", "laut": 0.8, "halt": 600},
+  {"de": "Sie strickt, ohne hinzusehen.", "en": "She is knitting without looking.", "klang": "szene_nadeln", "laut": 0.8, "halt": 1800},
+  {"de": "Rüdiger schaufelt. Hinter ihm ist der Weg so gerade, dass Halm sich gefreut hätte.", "en": "The path behind him is so straight that Halm would have been delighted.", "klang": "szene_schaufel", "laut": 0.8, "halt": 3900},
+  {"de": "sagt sie und summt.", "en": "she says and hums.", "klang": "szene_summt", "laut": 1, "halt": 5200},
+  {"de": "Dann war die Leitung still.", "en": "Then the line went quiet.", "klang": "szene_klick", "laut": 0.5, "halt": 900}
+ ],
+ "abendfrieden_09": [
+  {"de": "Dann stempelt sie ihn:", "en": "Then she stamps it:", "klang": "stempel", "laut": 0.8, "halt": 500},
+  {"de": "Sie stempelt jedes Ding einzeln, sogar die Suppe.", "en": "She stamps every item separately, even the soup.", "klang": "stempel", "laut": 0.7, "halt": 600},
+  {"de": "Die Münze fällt in die Büchse.", "en": "The coin drops into the tin.", "klang": "szene_muenze", "laut": 0.9, "halt": 1200},
+  {"de": "Dann knackt es im Lautsprecher,", "en": "Then the loudspeaker crackles,", "klang": "szene_funk", "laut": 0.6, "halt": 1900}
  ]
 }
