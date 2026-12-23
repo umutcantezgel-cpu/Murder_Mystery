@@ -7,6 +7,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../l10n/sprache.dart';
 import '../../stil/mappe/abend2_bausteine.dart';
 import '../../stil/stil.dart';
+import '../aufloesungsblatt.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
@@ -52,7 +53,14 @@ class AufloesungBildschirm extends StatelessWidget {
                 null => null,
               },
               kopfImBlatt: (k) => switch (_rolle(k)) {
-                final r? => _RolleImBlatt(sitzung: s, rolle: r),
+                final r? => AufloesungsKopf(
+                    look: s.figurAussehen(r),
+                    farbe: s.figurFarbe(r),
+                    name: s.spielerName(r),
+                    unter: s.figurName(r) == s.spielerName(r) ? null : s.ui('ui.aufloesung.figur', {'name': s.figurName(r)}),
+                    urteil: _urteil(s, r),
+                    nr: s.besetzt.indexOf(r),
+                  ),
                 null => null,
               },
             ),
@@ -216,6 +224,8 @@ class AufloesungBildschirm extends StatelessWidget {
       );
 }
 
+AufloesungsUrteil? _urteil(PartySitzung s, String rolle) => AufloesungsUrteil.fuer(s.kanon, rolle, pfad: s.pfad, richtig: s.ende.richtig);
+
 /// Rolle einer Kennung `aufloesung.<rolle>` oder `aufloesung.<rolle>.<taeter|unschuldig>`.
 /// Die Gruppenzeile `aufloesung.gruppe.<n>` hat keine Rolle.
 String? _rolle(String kennung) {
@@ -258,11 +268,8 @@ class _Rolle extends StatelessWidget {
                 children: [
                   MGanzwortText(spieler, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 20)),
                   if (figur != spieler) Text(sitzung.ui('ui.aufloesung.figur', {'name': figur}), style: MPapierSchrift.leise),
-                  if (_urteil(sitzung, rolle) case (final text, final farbe)?)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: RepaintBoundary(child: MStempel(text: text, farbe: farbe, groesse: 13, winkel: nr.isEven ? -0.05 : 0.04)),
-                    ),
+                  if (_urteil(sitzung, rolle) case final u?)
+                    Padding(padding: const EdgeInsets.only(top: 8), child: UrteilStempel(urteil: u, groesse: 13, nr: nr)),
                 ],
               ),
             ),
@@ -271,55 +278,6 @@ class _Rolle extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Dieselbe Karte auf dem PC: Foto und Name stehen auf dem Blatt der Person, das Foto ist größer.
-class _RolleImBlatt extends StatelessWidget {
-  const _RolleImBlatt({required this.sitzung, required this.rolle});
-
-  final PartySitzung sitzung;
-  final String rolle;
-
-  @override
-  Widget build(BuildContext context) {
-    final spieler = sitzung.spielerName(rolle);
-    final figur = sitzung.figurName(rolle);
-    final nr = sitzung.besetzt.indexOf(rolle);
-    final foto = ExcludeSemantics(
-      child: MFotoabzug(look: sitzung.figurAussehen(rolle), groesse: 96, neigung: nr.isEven ? -0.04 : 0.03, akzent: sitzung.figurFarbe(rolle)),
-    );
-    final stempel = switch (_urteil(sitzung, rolle)) {
-      (final text, final farbe) => RepaintBoundary(child: MStempel(text: text, farbe: farbe, groesse: 14, winkel: nr.isEven ? -0.05 : 0.04)),
-      null => null,
-    };
-    return LayoutBuilder(
-      builder: (context, box) {
-        // Drei schmale Spalten: Der Name steht unter dem Foto, der Stempel darunter.
-        final eng = box.maxWidth < 310;
-        final namen = Column(
-          crossAxisAlignment: eng ? CrossAxisAlignment.center : CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            MGanzwortText(spieler, style: MPapierSchrift.ueberschrift.copyWith(fontSize: 22), textAlign: eng ? TextAlign.center : TextAlign.start),
-            if (figur != spieler)
-              Text(sitzung.ui('ui.aufloesung.figur', {'name': figur}), style: MPapierSchrift.leise, textAlign: eng ? TextAlign.center : TextAlign.start),
-            if (stempel != null) ...[const SizedBox(height: 10), stempel],
-          ],
-        );
-        return eng
-            ? Column(mainAxisSize: MainAxisSize.min, children: [foto, const SizedBox(height: 12), namen])
-            : Row(children: [foto, const SizedBox(width: 16), Expanded(child: namen)]);
-      },
-    );
-  }
-}
-
-/// Stempel einer verdächtigen Person in der Auflösung: entlastet, überführt
-/// oder, nach einer falschen Anklage, übersehen. Wer nie verdächtig war, bekommt keinen.
-(String, Color)? _urteil(PartySitzung s, String rolle) {
-  if (!s.kernverdaechtige.contains(rolle)) return null;
-  if (rolle != s.pfad) return (s.ui('ui.aufloesung.entlastet'), const Color(0xFF2F6B37));
-  return (s.ui(s.ende.richtig ? 'ui.aufloesung.ueberfuehrt' : 'ui.aufloesung.uebersehen'), MRoh.stempelRot);
 }
 
 /// Nachspiel der Randgespräche (M6): ein Notizblatt, je Zeuge ein Satz in

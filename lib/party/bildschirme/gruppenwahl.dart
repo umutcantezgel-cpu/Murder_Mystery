@@ -3,11 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../stil/mappe/abend1_bausteine.dart';
-import '../../stil/mappe/abend2_bausteine.dart' show MGanzwortText;
 import '../../stil/stil.dart';
 import '../ersthinweis.dart';
 import '../party_stil.dart';
 import '../sitzung.dart';
+import '../tischumschlaege.dart';
 
 /// Gruppenwahl reihum und verdeckt (F4-BAUMEISTER-04, Master 7.8, E-025).
 /// Jede besetzte Rolle wählt geheim zwischen zwei Handlungen; das
@@ -143,34 +143,20 @@ class _GruppenwahlBildschirmState extends State<GruppenwahlBildschirm> {
       );
 
   /// Die Umschläge der Runde nebeneinander, in der Reihenfolge am Tisch.
-  Widget _umschlaege(List<String> offen) => LayoutBuilder(
-        builder: (context, box) {
-          const abstand = 22.0;
-          final n = s.besetzt.length;
-          final platz = ((box.maxWidth + abstand) / (150 + abstand)).floor().clamp(2, 6);
-          // Zwei gleich volle Reihen sehen ruhiger aus als eine volle und ein Rest.
-          final spalten = n <= platz ? math.max(n, 4) : math.min(platz, (n / (n / platz).ceil()).ceil());
-          final breite = math.min(210.0, (box.maxWidth - abstand * (spalten - 1)) / spalten);
-          return Wrap(
-            alignment: WrapAlignment.center,
-            spacing: abstand,
-            runSpacing: 20,
-            children: [
-              for (final r in s.besetzt)
-                SizedBox(
-                  key: ValueKey(r),
-                  width: breite,
-                  child: _TischUmschlag(
-                    sitzung: s,
-                    rolle: r,
-                    gewaehlt: !offen.contains(r),
-                    dran: offen.isNotEmpty && offen.first == r,
-                    siegel: _sigel,
-                  ),
-                ),
-            ],
-          );
-        },
+  Widget _umschlaege(List<String> offen) => Tischumschlaege(
+        siegel: _sigel,
+        umschlaege: [
+          for (final r in s.besetzt)
+            Tischumschlag(
+              rolle: r,
+              name: s.spielerName(r),
+              look: s.figurAussehen(r),
+              farbe: s.figurFarbe(r),
+              zu: !offen.contains(r),
+              dran: offen.isNotEmpty && offen.first == r,
+              zustand: s.ui(offen.contains(r) ? 'ui.gruppenwahl.offen' : 'ui.gruppenwahl.hat_gewaehlt'),
+            ),
+        ],
       );
 
   /// Wählerverzeichnis auf einer Karteikarte: wer schon gewählt hat und wer noch offen ist.
@@ -495,76 +481,6 @@ class _KreuzMaler extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _KreuzMaler alt) => alt.t != t;
-}
-
-/// Ein Umschlag auf dem Tisch (PC): Solange die Wahl offen ist, steckt das Foto
-/// der Person darin; nach der Wahl ist er zu und versiegelt. Was gewählt wurde,
-/// sieht man ihm nicht an.
-class _TischUmschlag extends StatelessWidget {
-  const _TischUmschlag({required this.sitzung, required this.rolle, required this.gewaehlt, required this.dran, required this.siegel});
-
-  final PartySitzung sitzung;
-  final String rolle;
-  final bool gewaehlt;
-
-  /// Diese Person ist als Nächste dran.
-  final bool dran;
-  final String siegel;
-
-  static const _hoehe = 186.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final nr = sitzung.besetzt.indexOf(rolle);
-    final name = MGanzwortText(sitzung.spielerName(rolle), style: MPapierSchrift.hand.copyWith(fontSize: 21), textAlign: TextAlign.center);
-    return Semantics(
-      container: true,
-      label: '${sitzung.spielerName(rolle)}, ${sitzung.ui(gewaehlt ? 'ui.gruppenwahl.hat_gewaehlt' : 'ui.gruppenwahl.offen')}',
-      excludeSemantics: true,
-      child: Transform.rotate(
-        angle: const [-0.02, 0.014, -0.008, 0.022, 0.006][nr % 5],
-        child: AnimatedSwitcher(
-          duration: MBewegung.normal(context),
-          child: gewaehlt
-              ? SizedBox(
-                  key: const ValueKey(true),
-                  width: double.infinity,
-                  height: _hoehe,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      MUmschlag(offen: false, siegel: siegel, siegelFarbe: context.farben.gefahr, child: SizedBox(width: double.infinity, child: name)),
-                    ],
-                  ),
-                )
-              : SizedBox(
-                  key: const ValueKey(false),
-                  width: double.infinity,
-                  height: _hoehe,
-                  child: Stack(
-                    alignment: Alignment.bottomCenter,
-                    children: [
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: MUmschlag(
-                          einstecken: 22,
-                          farbe: dran ? const Color(0xFFE2C48C) : const Color(0xFFCDB284),
-                          child: Center(
-                            child: MFotoabzug(look: sitzung.figurAussehen(rolle), groesse: 96, neigung: nr.isEven ? -0.05 : 0.04, akzent: sitzung.figurFarbe(rolle)),
-                          ),
-                        ),
-                      ),
-                      Positioned(left: 14, right: 14, bottom: 14, child: MFlaeche.papier(child: name)),
-                    ],
-                  ),
-                ),
-        ),
-      ),
-    );
-  }
 }
 
 /// Ein Name am Tisch im Wählerverzeichnis: kleiner Fotoabzug, Name und ein
