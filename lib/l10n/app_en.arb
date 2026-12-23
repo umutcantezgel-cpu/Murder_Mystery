@@ -1610,5 +1610,6 @@
   "bogen_hinweis_selbst": "If a find fits a person, tick the box here. Tap a name to strike it out.",
   "bogen_feld": "{name}, {art}",
   "bogen_streichen": "Strike out {name}",
-  "bogen_gestrichen": "{name}, struck out"
+  "bogen_gestrichen": "{name}, struck out",
+  "detektei_akte_vorher": "Before the evening"
 }
