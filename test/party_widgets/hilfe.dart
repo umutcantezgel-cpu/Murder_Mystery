@@ -200,11 +200,16 @@ Future<void> erzaehlerVorbei(WidgetTester t) async {
   }
 }
 
-/// Vor der Anklage spricht der Erzähler; danach stehen die Verdächtigen nebeneinander.
-Future<void> zurAnklage(WidgetTester t) async {
-  for (var i = 0; i < 20 && _taste(const {'erzaehler-weiter'}).evaluate().isNotEmpty; i++) {
+/// Tippt weiter, solange der Erzähler noch Sätze hat; die Seite selbst beginnt dadurch nicht.
+Future<void> erzaehlerZuEnde(WidgetTester t) async {
+  for (var i = 0; i < 40 && _taste(const {'erzaehler-weiter'}).evaluate().isNotEmpty; i++) {
     await antippen(t, _taste(const {'erzaehler-weiter'}));
   }
+}
+
+/// Vor der Anklage spricht der Erzähler; danach stehen die Verdächtigen nebeneinander.
+Future<void> zurAnklage(WidgetTester t) async {
+  await erzaehlerZuEnde(t);
   final vor = _taste(const {'anklage-vortreten'});
   if (vor.evaluate().isNotEmpty) await antippen(t, vor);
 }

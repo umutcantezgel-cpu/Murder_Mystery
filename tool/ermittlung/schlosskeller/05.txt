@@ -1,0 +1,805 @@
+@kapitel minuten=50 start=saalmitte zeit=nacht ende=ereignis:brot braucht=f_tatort,f_streit_olli,f_wojtek_wahr,f_olli_satz,f_ablauf,f_weich nimmt=f_wachsdose,f_handschuh,f_wachs,f_samt,f_foto,f_splitter,f_radio_dame,f_guertel
+# Der Falsche
+= The Wrong One
+* Alle sind sich einig. Das ist selten ein gutes Zeichen.
+= Everyone agrees. That is rarely a good sign.
+
+@vorspann
+Drei Uhr nachts. Der Handschuh liegt auf der Theke, auf einem sauberen Teller. Jemand hat eine Serviette darunter gefaltet. Es sieht aus, als könnte man ihn bestellen.
+= Three o’clock in the morning. The glove is lying on the counter, on a clean plate. Somebody has folded a napkin under it. It looks as if you could order it.
+Pawel hat Stühle in einen Halbkreis gestellt. Er nennt es eine Aussprache. Es sieht aus wie ein Gericht.
+= Pawel has arranged chairs in a semicircle. He calls it a discussion. It looks like a court.
+In der Mitte steht Olli. Er hat gefragt, ob er sich setzen darf, und niemand hat geantwortet. Also steht er.
+= In the middle stands Olli. He asked whether he might sit down, and nobody answered. So he is standing.
+
+@abspann
+Es ist schwer, sich bei jemandem zu entschuldigen, der sofort sagt, dass es nichts macht. Neunzehn Leute versuchen es trotzdem.
+= It is hard to apologise to somebody who immediately says it doesn’t matter. Nineteen people try anyway.
+Aber dafür ist jetzt keine Zeit. In der Vitrine der Stiftung liegt ein Brot. Und irgendwo in diesem Keller liegt etwas, das dort liegen sollte.
+= But there is no time for that now. There is a loaf of bread in the foundation’s display case. And somewhere in this cellar is the thing that ought to be there.
+
+@personen olli=14.5/13.5 hakan=vor_theke baran=13.5/11.5 tugba=15.5/11.5 murat=theke_ostende leyla=16.5/12.5 dilara=am_rechten_buffet kaan=16.5/14.5 schneider=hinter_theke_west serkan=11.5/10.5 enes=hinter_theke_mitte fatma=13.5/14.5 emine=13.5/15.5 ahmet=vor_theke_west aylin=16.5/15.5 johanna=16.5/11.5 can=unter_notausgang zeynep=15.5/17.5 selin=15.5/15.5 tim=hinter_theke_ost meryem=am_kamin
+
+// ------------------------------------------------------------- Fakten
+@fakt f_handschuh_rechts ding bleibt
+# Der rechte Arbeitshandschuh
+= The right work glove
+Er fiel aus Ollis Weste. An den Fingerkuppen klebt Wachs. Alle haben Wachs gesagt. Niemand hat gesagt, welche Farbe es hat.
+= It fell out of Olli’s waistcoat. There is wax on the fingertips. Everyone said wax. Nobody said what colour it is.
+@fakt f_wachsprobe gedanke bleibt
+# Wachs ist nicht gleich Wachs
+= Not all wax is the same
+Das Wachs am Handschuh ist braun, weich und riecht nach Terpentin. Das Wachs am Tatort ist rot, hart und riecht nach Honig. Der Handschuh war an der Tür, nicht am Kerzenständer.
+= The wax on the glove is brown, soft and smells of turpentine. The wax at the scene is red, hard and smells of honey. The glove was at the door, not on the candlestick.
+@fakt f_eiskuebel ding
+# Eine Lücke im Eiskübel
+= A gap in the ice bucket
+Die Zange liegt daneben auf dem Boden. Jemand hat mit der bloßen Hand hineingegriffen. Mit einer sehr großen.
+= The tongs are lying on the floor beside it. Somebody reached in with their bare hand. A very big one.
+@fakt f_pfuetze ding bleibt
+# Zwei Abdrücke in einer Pfütze
+= Two prints in a puddle
+Hinter dem rechten Buffettisch ist Eis geschmolzen. Im nassen Staub haben zwei Leute gekniet, dicht nebeneinander. Ein großes Knie und ein kleines mit einem Muster aus Cord.
+= Ice has melted behind the buffet table on the right. Two people knelt in the wet dust, close together. One large knee and one small one with a corduroy pattern.
+@fakt f_marek_eis aussage bleibt
+# Olli am Eiskübel
+= Olli at the ice bucket
+Marek hat Olli drei Minuten vor zwölf am Eiskübel gesehen. Herr Schneider raunzte ihn dort an: „Zweitausend, bis zwölf.“ Olli hat nichts gesagt. Er hat nur Eis genommen.
+= Marek saw Olli at the ice bucket at three minutes to twelve. Mr. Schneider snapped at him there: “Two thousand, by twelve.” Olli said nothing. He only took some ice.
+@fakt f_kein_kaminsaal aussage bleibt
+# Olli war nicht im Kaminsaal
+= Olli was not in the fireplace hall
+Hana kniete die ganze Zeit am Kamin. Auf der Bank an der Südwand saß niemand. Olli hat dir um eins etwas Falsches gesagt.
+= Hana was kneeling by the fireplace the whole time. Nobody was sitting on the bench along the south wall. At one o’clock Olli told you something that wasn’t true.
+@fakt f_azra aussage bleibt
+# Eine Hand im Dunkeln
+= A hand in the dark
+Beim Knall kroch Olli vom Eiskübel zu Azra hinter das rechte Buffet. Sie hatte Angst und nahm seine Hand. Als es schepperte, hielt sie sie noch immer. Sie war eiskalt und tropfte.
+= When it banged, Olli crawled from the ice bucket to Azra behind the buffet table on the right. She was frightened and took his hand. When it clattered she was still holding it. It was ice-cold and dripping.
+@fakt f_olli_weg gedanke
+# Ollis acht Minuten
+= Olli’s eight minutes
+Bogentür, Eiskübel, rechtes Buffet, Kaminsaal. Olli war nie auf der linken Seite der Theke. Dort aber beginnt die Wachsspur.
+= Arched door, ice bucket, right-hand buffet, fireplace hall. Olli was never on the left side of the counter. But that is where the wax trail begins.
+@fakt f_olli_wahr aussage bleibt
+# Warum Olli gelogen hat
+= Why Olli lied
+Hätte er vom Eis erzählt, hätten alle nach Wojteks Finger gefragt. Dann nach der Tür. Dann nach den zwei Zentimetern. Also hat er lieber gar kein Alibi gehabt.
+= If he had mentioned the ice, everyone would have asked about Wojtek’s finger. Then about the door. Then about the two centimetres. So he preferred to have no alibi at all.
+@fakt f_olli_frei gedanke bleibt
+# Olli hat nicht zugeschlagen
+= Olli did not strike the blow
+Beim Scheppern hielt Azra seine Hand, und das Wachs an seinem Handschuh ist Möbelwachs. Er hat den Streit, den Handschuh und die Lüge. Aber er hat es nicht getan.
+= When it clattered, Azra was holding his hand, and the wax on his glove is furniture wax. He has the quarrel, the glove and the lie. But he didn’t do it.
+@fakt f_gurt aussage bleibt
+# Ein gewebter Gurt
+= A woven strap
+Mit verbundenen Augen erkannte Herr Schneider, was er in der Hand gehabt hatte: einen breiten, gewebten Gurt. Wie von einer Umhängetasche. Er hat daran gezogen, und jemand hat zurückgezogen.
+= Blindfolded, Mr. Schneider recognised what he had been holding: a broad, woven strap. Like that of a shoulder bag. He pulled on it, and somebody pulled back.
+@fakt f_gaestebuch schrift bleibt amRand
+# Das Gästebuch der Stiftung
+= The foundation’s visitors’ book
+Der letzte Eintrag ist von voriger Woche. Schwarze Tinte, sehr gerade Schrift. Ein Datum, ein Satz, zwei Buchstaben.
+= The last entry is from last week. Black ink, very upright handwriting. A date, a sentence, two letters.
+- Ein Haus mit Profil. Und sein Verwalter erst recht.
+= A house with a fine profile. And its manager even more so.
+- M. E.
+= M. E.
+@fakt f_fatma_olli aussage bleibt amRand
+# „Er war es nicht“
+= “It wasn’t him”
+Fatma war die Einzige, die für Olli aufgestanden ist, bevor es Beweise gab. Emine hat sie am Ärmel wieder auf den Stuhl gezogen.
+= Fatma was the only one who stood up for Olli before there was any proof. Emine pulled her back onto her chair by the sleeve.
+@fakt f_brot ding bleibt
+# Ein Kastenbrot unter Samt
+= A tin loaf under velvet
+In der Vitrine liegt keine Schatulle. Unter dem blauen Tuch lag ein Brot, genau so groß wie die Schatulle. Jemand hat es dort zugedeckt, damit niemand etwas vermisst.
+= There is no box in the display case. Under the blue cloth lay a loaf of bread, exactly the size of the box. Somebody covered it up so that nobody would miss anything.
+
+// ------------------------------------------------------------- Stellen
+@stelle teller ort=14.5/10.5 gibt=f_handschuh_rechts
+# Der Handschuh auf dem Teller
+= The glove on the plate
+Größe elf, innen ein O. Alle machen einen Bogen darum. Damir hat vorsichtshalber eine Glasglocke darübergestellt, die für Käse.
+= Size eleven, an O inside. Everybody gives it a wide berth. Damir has put a glass dome over it just in case, the one for cheese.
++griff schnuppern
+# Die Glasglocke anheben und riechen
+= Lift the glass dome and sniff
+Es riecht nach Möbelhaus. Und ein wenig nach Käse, aber das ist die Glocke.
+= It smells of furniture shop. And a little of cheese, but that is the dome.
+
+@stelle wachstisch ort=an_anrichte wenn=f_handschuh_rechts
+# Zwei Wachse nebeneinander
+= Two waxes side by side
+Du legst eine rote Scherbe vom Kerzenständer neben die Fingerkuppe des Handschuhs. Azra gibt dir ungefragt eine Lupe. Natürlich hat sie eine Lupe.
+= You place a red chip from the candlestick next to the fingertip of the glove. Without being asked, Azra hands you a magnifying glass. Of course she has a magnifying glass.
++griff vergleichen5 raetsel=r_wachs
+# Die beiden Wachse vergleichen
+= Compare the two waxes
+Du drehst dich zum Halbkreis um. „Hat eigentlich jemand hingesehen?“, fragst du. Es hat niemand hingesehen.
+= You turn to the semicircle. “Did anyone actually look?” you ask. Nobody did.
+
+@stelle eis ort=17.5/11.5 gibt=f_eiskuebel
+# Der Eiskübel
+= The ice bucket
+Blech, beschlagen, halb leer. In der Mitte ist ein Krater. Die Zange liegt unter dem Tisch.
+= Tin, misted over, half empty. There is a crater in the middle. The tongs are under the table.
++griff hand
+# Deine Hand in den Krater halten
+= Hold your hand in the crater
+Sie passt zweimal hinein. Danach fühlst du deine Finger eine Weile nicht.
+= It fits in twice. After that you cannot feel your fingers for a while.
+
+@stelle hinter_buffet ort=hinter_rechtem_buffet gibt=f_pfuetze
+# Hinter dem rechten Buffettisch
+= Behind the buffet table on the right
+Zwischen Tischtuch und Wand ist gerade genug Platz für zwei Leute, die sich gut verstehen. Der Boden ist nass.
+= Between the tablecloth and the wall there is just enough room for two people who get along well. The floor is wet.
++griff knie
+# Die Abdrücke messen
+= Measure the prints
+Das große Knie ist so breit wie dein Notizbuch. Das kleine hat Rillen. Wer trägt heute Abend Cord?
+= The big knee is as wide as your notebook. The small one has ridges. Who is wearing corduroy tonight?
+
+@stelle gaestebuch ort=15.5/18.5 gibt=f_gaestebuch
+# Das Gästebuch neben der Innentür
+= The visitors’ book by the inner door
+Ein dickes Buch auf einem Pult. Die meisten Einträge lauten: „Sehr kalt, aber schön.“ Der letzte ist anders.
+= A thick book on a lectern. Most of the entries read: “Very cold, but lovely.” The last one is different.
++griff blaettern5
+# Zurückblättern
+= Leaf back
+Schulklassen, ein Kegelverein, ein Kind, das einen Drachen gemalt hat. Und jeden Dezember derselbe Satz in brummiger Schrift: „Alles heil. Schneider.“
+= School classes, a bowling club, a child who has drawn a dragon. And every December the same sentence in gruff handwriting: “All in one piece. Schneider.”
+
+@stelle probe ort=12.5/8.5 wenn=thema:schneider_faust
+# Fünf Dinge auf einem Geschirrtuch
+= Five things on a tea towel
+Du hast sie im ganzen Keller zusammengesucht: eine Kapuzenkordel, einen Ledergürtel, ein Schürzenband, ein Stück Wimpelkette und den Tragegurt von Joannas Kamera.
+= You collected them from all over the cellar: a hood cord, a leather belt, an apron string, a piece of bunting and the strap from Joanna’s camera.
++griff augenbinde raetsel=r_probe gibt=f_gurt
+# Herrn Schneider die Augen verbinden
+= Blindfold Mr. Schneider
+Jetzt ist er die blinde Kuh. Er sitzt sehr aufrecht. „Wenn das jemand fotografiert“, sagt er, „bleibt das Tor bis Montag zu.“
+= Now it is his turn to be blind man. He sits very upright. “If anyone photographs this,” he says, “the gate stays shut until Monday.”
+
+@stelle bank_sued ort=west_bank_sued
+# Die Bank an der Südwand
+= The bench along the south wall
+Hier will Olli gesessen haben, als das Licht ausging. Auf dem Stein liegt eine Schicht Ruß vom Kamin, fein wie Puderzucker. Um Mitternacht war sie schon da.
+= This is where Olli says he was sitting when the light went out. The stone is covered with a layer of soot from the fireplace, as fine as icing sugar. It was already there at midnight.
++griff russ
+# Den Ruß genau ansehen
+= Take a close look at the soot
+Eine einzige breite Sitzspur, und die ist frisch. Darunter ist alles gleichmäßig schwarz. Wer hier gesessen hat, kam erst nach Mitternacht.
+= A single broad seat mark, and it is fresh. Underneath, everything is evenly black. Whoever sat here only came after midnight.
+
+@stelle zeitzettel ort=ost_tafel_kopf wenn=f_marek_eis,f_kein_kaminsaal,f_azra
+# Ein leeres Blatt im Ostsaal
+= A blank sheet in the east hall
+Hier ist es ruhig. Du schreibst vier Uhrzeiten untereinander und daneben, wer Olli wo gesehen hat.
+= It is quiet here. You write four times one below the other, and next to them who saw Olli where.
++griff schreiben raetsel=r_weg
+# Ollis Weg aufschreiben
+= Write down Olli’s route
+Rechts, rechts, immer rechts. Die Wachsspur ist links.
+= Right, right, always right. The wax trail is on the left.
+
+@stelle kerzen5 ort=vor_vorratstuer
+# Die Tür zum Vorratsraum
+= The door to the storeroom
+Baran hat einen Stuhl davorgestellt. Jemand hat ein Schild gemalt: „Olli“. Darunter hat jemand anderes ein trauriges Gesicht gezeichnet.
+= Baran has put a chair in front of it. Somebody has painted a sign: “Olli”. Below it somebody else has drawn a sad face.
++griff stuhl
+# Den Stuhl wegräumen
+= Move the chair away
+Du stellst ihn zurück in den Halbkreis. Das Schild steckst du ein. Es muss ja nicht jeder sehen.
+= You put it back in the semicircle. You pocket the sign. Not everybody needs to see it.
+
+@stelle vitrine5 ort=an_der_vitrine
+# Die Schauvitrine
+= The display case
+Blauer Samt, sauber gefaltet. Du hast gerade andere Sorgen. Aber irgendwo riecht es ganz schwach nach Bäckerei.
+= Blue velvet, neatly folded. You have other worries right now. But somewhere there is a very faint smell of bakery.
+
+@stelle buffet5 ort=am_linken_buffet
+# Der linke Buffettisch
+= The buffet table on the left
+Lejla zählt die Brote für das Frühstück. Sie zählt noch einmal. „Elf“, sagt sie. „Ich hatte zwölf.“ Dann zuckt sie mit den Schultern. „Damir“, sagt sie.
+= Lejla is counting the loaves for breakfast. She counts again. “Eleven,” she says. “I had twelve.” Then she shrugs. “Damir,” she says.
+
+@stelle uhr5 ort=im_windfang
+# Der Windfang
+= The porch
+Der Wind hat sich gelegt. Durch das Schlüsselloch fällt ein Streifen Mondlicht, genau auf Serkans Liste. Bei Olli steht: hinten sitzen, wegen der Federung.
+= The wind has dropped. A strip of moonlight falls through the keyhole, right onto Serkan’s list. Next to Olli it says: sit in the back, because of the suspension.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_wachs art=zuordnen gibt=f_wachsprobe
+# Rot und Braun
+= Red and brown
+Vier Beobachtungen, zwei Wachse. Ordne jeder Beobachtung zu, woher sie kommt.
+= Four observations, two waxes. Match each observation with where it comes from.
++links
+Braun, weich, riecht nach Terpentin
+= Brown, soft, smells of turpentine
+Rot, hart, riecht nach Honig
+= Red, hard, smells of honey
+Eingerieben, tief in den Fasern
+= Rubbed in, deep in the fibres
+Getropft, in runden Perlen
+= Dripped, in round beads
++rechts
+Die Dose in Wojteks Tasche
+= The tin in Wojtek’s bag
+Die Kerzen auf der Anrichte
+= The candles on the sideboard
+Der Handschuh auf dem Teller
+= The glove on the plate
+Der Boden vor der Anrichte
+= The floor in front of the sideboard
+? Möbelwachs reibt man ein. Kerzenwachs tropft.
+= Furniture wax is rubbed in. Candle wax drips.
+? Die Dose heißt „Eiche dunkel“. Und an einem Handschuh reibt man, man tropft nicht.
+= The tin says “dark oak”. And with a glove you rub, you don’t drip.
+? Braun gehört zur Dose, rot zu den Kerzen, eingerieben zum Handschuh, getropft zum Boden.
+= Brown goes with the tin, red with the candles, rubbed in with the glove, dripped with the floor.
+! Du hältst den Handschuh hoch, damit ihn alle sehen. „Braun“, sagst du. Neunzehn Leute sehen auf ihre Schuhe.
+= You hold up the glove so that everyone can see. “Brown,” you say. Nineteen people look at their shoes.
+
+@raetsel r_weg art=zuordnen gibt=f_olli_weg
+# Ollis acht Minuten
+= Olli’s eight minutes
+Vier Zeiten, vier Orte. Wojtek, Marek, Azra und der Ruß auf der Bank haben dir gesagt, wo er war.
+= Four times, four places. Wojtek, Marek, Azra and the soot on the bench have told you where he was.
++links
+Acht Minuten vor zwölf
+= Eight minutes to twelve
+Drei Minuten vor zwölf
+= Three minutes to twelve
+Als es schepperte
+= When it clattered
+Nachdem das Licht wieder anging
+= After the light came back on
++rechts
+An der Bogentür, bei Wojtek
+= By the arched door, with Wojtek
+Am Eiskübel
+= At the ice bucket
+Hinter dem rechten Buffettisch
+= Behind the buffet table on the right
+Auf der Bank im Kaminsaal
+= On the bench in the fireplace hall
+? Zuerst holte er Eis, danach wurde es dunkel.
+= First he fetched ice, then it went dark.
+? Der Ruß zeigt: Auf der Bank saß er erst ganz zum Schluss.
+= The soot shows that he only sat on the bench right at the end.
+? Bogentür, Eiskübel, Buffettisch, Bank. In dieser Reihenfolge.
+= Arched door, ice bucket, buffet table, bench. In that order.
+! Kein Strich deiner Zeichnung geht zur linken Seite der Theke.
+= Not one line on your drawing goes to the left side of the counter.
+
+@raetsel r_probe art=auswahl
+# Die blinde Kuh, zweiter Teil
+= Blind man’s buff, part two
+Herr Schneider nimmt jedes Ding in die Faust und zieht daran. Er sagt: „Nicht rund. Nicht glatt. Nicht dünn. Breit wie drei Finger, und man spürt die Fäden.“ Was gibst du ihm noch einmal?
+= Mr. Schneider takes each thing in his fist and pulls on it. He says: “Not round. Not smooth. Not thin. As wide as three fingers, and you can feel the threads.” Which one do you hand him again?
+$ loesung: [5]
++optionen
+Die Kapuzenkordel
+= The hood cord
+Den Ledergürtel
+= The leather belt
+Das Schürzenband
+= The apron string
+Das Stück Wimpelkette
+= The piece of bunting
+Den Tragegurt von Joannas Kamera
+= The strap from Joanna’s camera
+? Nicht rund: also keine Kordel. Nicht glatt: also kein Leder.
+= Not round: so not the cord. Not smooth: so not leather.
+? Etwas Breites, Gewebtes, das man über der Schulter trägt.
+= Something wide and woven that you wear over your shoulder.
+! Er zieht. Dann hält er inne. „Das“, sagt er leise. „Das war es. So eins. Nur weicher. Und am anderen Ende hat jemand gezogen, der nicht loslassen konnte.“
+= He pulls. Then he stops. “That,” he says quietly. “That was it. One like that. Only softer. And at the other end somebody was pulling who couldn’t let go.”
+
+// ------------------------------------------------------------- Gespräche
+@gespraech olli
+olli: Ich versteh das schon. Ich würde mich auch verdächtigen. Ich bin groß, ich war wütend, und ich hab Wachs in der Tasche.
+= I get it. I’d suspect me too. I’m big, I was angry, and I’ve got wax in my pocket.
++thema wehren
+# Warum wehrst du dich nicht?
+= Why don’t you stand up for yourself?
+olli: Wenn ich laut werde, haben alle Angst. Also werd ich nicht laut.
+= When I get loud, everyone’s frightened. So I don’t get loud.
++thema setzen
+# Setz dich doch.
+= Do sit down.
+Du schiebst ihm deinen Stuhl hin. Er setzt sich, ganz vorsichtig, und der Stuhl hält.
+= You push your chair over to him. He sits down, very carefully, and the chair holds.
+olli: Danke. Das ist nett. Meine Knie waren schon ein bisschen aufgeregt.
+= Thanks. That’s kind. My knees were getting a bit worked up.
++zeige f_handschuh_rechts
+olli: Das ist Wachs, ja. Von der Tür. Das hab ich denen gesagt. Aber wenn man einmal Tatwaffe gesagt hat, hört keiner mehr Tür.
+= It’s wax, yes. From the door. I told them that. But once somebody’s said murder weapon, nobody hears door any more.
++nichts
+olli: Weiß nicht. Ist nicht meins.
+= Don’t know. It isn’t mine.
+
+@gespraech hakan
+hakan: Dies ist kein Gericht. Dies ist ein moderiertes Gespräch. Der Angeklagte, ich meine Olli, darf gleich etwas sagen.
+= This is not a court. This is a moderated discussion. The accused, I mean Olli, will have a chance to speak shortly.
++thema gericht
+# Der Halbkreis war deine Idee?
+= The semicircle was your idea?
+hakan: Ein Kreis hat keine Seiten. Aber für einen ganzen Kreis hatten wir zu wenig Stühle. Und jetzt gibt es plötzlich vorn.
+= A circle has no sides. But we didn’t have enough chairs for a whole circle. And now suddenly there’s a front.
++zeige f_wachsprobe
+hakan: Braun. Oh. Dann haben wir gerade einen Freund angeklagt, weil keiner hingesehen hat. Das muss ins Protokoll.
+= Brown. Oh. Then we’ve just accused a friend because nobody looked. That has to go in the minutes.
++nichts
+hakan: Das nehme ich als Beitrag auf.
+= I’ll note that as a contribution.
+
+@gespraech baran
+baran: Ich will gar nicht, dass er es war. Aber ich hab den Handschuh gefunden. Und jetzt schauen alle mich an, als ob ich weiß, wie es weitergeht.
+= I don’t even want it to be him. But I found the glove. And now everybody’s looking at me as if I knew what happens next.
++thema angst
+# Wovor hast du Angst?
+= What are you afraid of?
+baran: Dass es einer von uns war, den ich nett finde. Olli finde ich auch nett. Es ist alles furchtbar.
+= That it was one of us that I like. I like Olli too. It’s all horrible.
++zeige f_wachsprobe
+baran: Es ist braun. Ich hab gesagt, da ist Wachs. Ich hab nicht gesagt, dass es braun ist. Warum hab ich das nicht gesagt?
+= It’s brown. I said there was wax. I didn’t say it was brown. Why didn’t I say that?
++nichts
+baran: Mir ist nicht nach Musik.
+= I’m not in the mood for music.
+
+@gespraech murat
+murat: Er hat mir beim Tragen geholfen. Alle Kisten. Und dann stellt man so einen in die Mitte. Aber ich habe ihn gesehen. Ich muss es ja sagen.
+= He helped me carry. All the crates. And then you put somebody like that in the middle. But I did see him. I have to say so.
++thema gesehen gibt=f_marek_eis
+# Was hast du gesehen?
+= What did you see?
+murat: Drei Minuten vor zwölf. Er steht am Eiskübel. Schneider kommt vorbei und sagt: Zweitausend, bis zwölf. Und Olli nimmt Eis. Mit der bloßen Hand. Er hat so fest zugedrückt, dass es geknackt hat.
+= Three minutes to twelve. He’s standing at the ice bucket. Schneider comes past and says: Two thousand, by twelve. And Olli takes some ice. With his bare hand. He squeezed it so hard that it cracked.
+ich: Mir hat er gesagt, er sei im Kaminsaal gewesen.
+= He told me he was in the fireplace hall.
+murat: Ja. Das ist ja das Schlimme.
+= Yes. That’s the awful part.
++nichts
+murat: Ich koche nur. Ich richte nicht.
+= I only cook. I don’t judge.
+
+@gespraech meryem
+meryem: Ich mag da drüben nicht sitzen. Es ist mir zu leise.
+= I don’t like sitting over there. It’s too quiet for me.
++thema bank gibt=f_kein_kaminsaal
+# Saß Olli hier auf der Bank, als es dunkel wurde?
+= Was Olli sitting on the bench here when it went dark?
+Sie stochert in der kalten Asche.
+= She pokes at the cold ashes.
+meryem: Nein. Ich war die ganze Zeit hier. Zeynep, Wojtek, Sibel, ich. Wenn Olli sich hinsetzt, hört man das. Die Bank sagt dann etwas.
+= No. I was here the whole time. Zeynep, Wojtek, Sibel, me. When Olli sits down, you hear it. The bench says something.
++nichts
+meryem: Davon verstehe ich nichts. Hat es Rinde?
+= I don’t know anything about that. Does it have bark?
+
+@gespraech dilara
+dilara: Muss das wirklich so aussehen? Ein Halbkreis? Das hatten wir in der Kunstgeschichte. Es geht nie gut aus für den in der Mitte.
+= Does it really have to look like this? A semicircle? We had that in art history. It never ends well for the one in the middle.
++thema cord
+# Du trägst eine Cordhose.
+= You’re wearing corduroy trousers.
+dilara: Neunzehnhundertvierundsiebzig, beinahe ungetragen. Warum?
+= Nineteen seventy-four, practically unworn. Why?
+Sie sieht dein Notizbuch an. Dann sieht sie zu Olli.
+= She looks at your notebook. Then she looks at Olli.
++zeige f_handschuh_rechts
+dilara: Das ist nie im Leben Kerzenwachs. Aber mich fragt ja keiner. Ich bin nur die mit dem Flohmarkt.
+= There’s no way that’s candle wax. But nobody asks me. I’m just the flea market one.
++nichts
+dilara: Dazu müsste ich die Unterseite sehen.
+= I’d need to see the underside.
+
+@gespraech kaan
+kaan: Das ist meine Schuld. Alles. Das Wachs ist meins, die Tür ist meine, das Eis war für mich. Er steht da vorn statt mir.
+= This is my fault. All of it. The wax is mine, the door is mine, the ice was for me. He’s standing up there instead of me.
++thema sagen
+# Dann sag es ihnen.
+= Then tell them.
+kaan: Hab ich! Drei Mal! Baran sagt, natürlich hältst du zu ihm, ihr seid ja Freunde. Seit wann zählt das gegen einen?
+= I did! Three times! Baran says of course you’d stick up for him, you’re friends. Since when does that count against you?
++zeige f_wachsprobe
+kaan: Eiche dunkel. Danke. Danke! Das ist das schönste Braun, das ich je gesehen habe.
+= Dark oak. Thank you. Thank you! That’s the most beautiful brown I’ve ever seen.
++nichts
+kaan: Ich kann gerade nicht rechnen.
+= I can’t do sums right now.
+
+@gespraech schneider
+schneider: Was ist das da für ein Theater?
+= What’s all that theatre over there?
++thema olli5
+# Sie halten Olli für den Täter.
+= They think Olli did it.
+schneider: Den? Der hat sich bei der Tür entschuldigt! Nicht bei mir. Bei der Tür!
+= Him? He apologised to the door! Not to me. To the door!
++thema faust
+# Sie sagten, Sie hatten etwas in der Hand. Etwas, das man nicht loslässt.
+= You said you had something in your hand. Something you don’t let go of.
+Er öffnet und schließt die Faust. Es ist eine Bewegung, die mehr weiß als er.
+= He opens and closes his fist. It is a movement that knows more than he does.
+schneider: Es war kein Ärmel. Und auch keine Kapuze. Wenn ich es noch einmal in die Hand bekäme, wüsste ich es sofort.
+= It wasn’t a sleeve. And it wasn’t a hood. If I got hold of it again, I’d know at once.
+ich: Dann machen wir das. Ich suche Ihnen etwas zusammen.
+= Then let’s do that. I’ll gather a few things for you.
++zeige f_gurt
+schneider: Eine Tasche also. Ich halte doch keine Leute an der Tasche fest. Das macht man nicht. Warum habe ich das gemacht?
+= A bag, then. I don’t grab people by their bags. One doesn’t do that. Why did I do that?
++zeige f_gaestebuch
+schneider: Das war die Dame vom Radio. Schöne Schrift. Sie hat mich von der Seite angesehen, die ganze Zeit. Und mit der Schere hat sie gespielt, die auf meinem Tisch lag.
+= That was the lady from the radio. Lovely handwriting. She kept looking at me from the side, the whole time. And she was playing with the scissors that were lying on my desk.
++nichts
+schneider: Davon wird mir schon wieder schwindlig.
+= That’s making me dizzy all over again.
+
+@gespraech serkan
+serkan: Wenn die den Großen einsperren, geh ich mit rein. Nur dass das klar ist.
+= If they lock up the big lad, I’m going in with him. Just so that’s clear.
++nichts
+serkan: Keine Diagnose möglich.
+= No diagnosis possible.
+
+@gespraech fatma
+Sie sitzt nicht. Sie steht hinter ihrem Stuhl und hält die Lehne fest. Ihre Knöchel sind weiß.
+= She is not sitting. She is standing behind her chair, holding on to the back. Her knuckles are white.
+fatma: Er war es nicht.
+= It wasn’t him.
++thema woher gibt=f_fatma_olli
+# Woher weißt du das?
+= How do you know?
+fatma: Weil er Olli ist.
+= Because he’s Olli.
+ich: Das ist kein Beweis.
+= That isn’t proof.
+fatma: Dann find einen! Bitte! Du kannst das doch! Er darf da nicht so stehen!
+= Then find some! Please! You can do that! He mustn’t have to stand there like that!
+Es ist das Lauteste, was sie heute gesagt hat. Emine zieht sie am Ärmel, bis sie sitzt.
+= It is the loudest thing she has said tonight. Emine pulls at her sleeve until she sits down.
++zeige f_wachsprobe
+Sie schließt die Augen. Dann weint sie, ganz leise, vor Erleichterung oder aus einem anderen Grund.
+= She closes her eyes. Then she cries, very quietly, out of relief or for some other reason.
++nichts
+fatma: Hilf ihm. Dann rede ich mit dir.
+= Help him. Then I’ll talk to you.
+
+@gespraech emine
+emine: In meiner Klasse gibt es eine Regel. Wer etwas weiß und schweigt, bekommt keine Strafe. Aber er bekommt Bauchweh.
+= There’s a rule in my class. Anyone who knows something and keeps quiet doesn’t get punished. But they do get a tummy ache.
+ich: Und, wie geht es deinem Bauch?
+= And how’s your tummy?
+emine: Danke der Nachfrage.
+= Thank you for asking.
++nichts
+emine: Bitte erst melden, dann fragen.
+= Please put your hand up first, then ask.
+
+@gespraech leyla
+leyla: Ich habe ihm Tee gebracht. Der Baran hat geguckt, als hätte ich ihm eine Feile gebracht.
+= I took him some tea. Baran looked at me as if I’d brought him a file.
++nichts
+leyla: Dafür bin ich zu müde. Und wenn ich müde bin, backe ich.
+= I’m too tired for that. And when I’m tired, I bake.
+
+@gespraech ahmet
+ahmet: Vor einer Stunde wäre ich das da vorn gewesen. Ich glaube, ich setze mich neben ihn.
+= An hour ago that would have been me up there. I think I’ll go and sit next to him.
++nichts
+ahmet: Ich sage nichts mehr ohne Aylin.
+= I’m not saying another word without Aylin.
+
+@gespraech aylin
+aylin: Motiv, Mittel, Gelegenheit. Formal ist alles vorhanden. Es gefällt mir trotzdem nicht. Die Summe stimmt, aber die Posten nicht.
+= Motive, means, opportunity. Formally, it’s all there. I still don’t like it. The total is right, but the items aren’t.
++nichts
+aylin: Das ist kein Beleg. Das ist eine Meinung.
+= That’s not a receipt. That’s an opinion.
+
+@gespraech johanna
+johanna: Ich fotografiere das hier nicht. Manche Bilder will später keiner haben.
+= I’m not photographing this. There are some pictures nobody wants later.
++thema gurt5 wenn=thema:schneider_faust
+# Leihst du mir kurz deinen Kameragurt?
+= Can I borrow your camera strap for a moment?
+johanna: Nur den Gurt. Die Kamera bleibt bei mir. Die schläft schlecht woanders.
+= Only the strap. The camera stays with me. It doesn’t sleep well away from home.
++nichts
+johanna: Ich sehe es. Aber ich sehe es nicht.
+= I can see it. But I don’t see it.
+
+@gespraech can
+can: Alter, das mit Olli geht gar nicht. Der hat mir mal das Auto angeschoben. Es war gar nicht kaputt, ich hatte nur keine Lust zu lenken.
+= Mate, this thing with Olli is so not okay. He once gave my car a push. It wasn’t even broken, I just didn’t feel like steering.
++nichts
+can: Ich denke nach. Ja, ich kann das. Es dauert nur.
+= I’m thinking. Yes, I can do that. It just takes a while.
+
+@gespraech zeynep
+zeynep: Elf gegen einen. So etwas pfeife ich ab.
+= Eleven against one. I’d blow the whistle on that.
++nichts
+zeynep: Kein Foul. Weiter.
+= No foul. Carry on.
+
+@gespraech enes
+enes: Er hat seinen Tee nicht getrunken. Olli trinkt immer seinen Tee. Das ist das Schlimmste, was ich heute gesehen habe, und ich habe heute viel gesehen.
+= He didn’t drink his tea. Olli always drinks his tea. That’s the worst thing I’ve seen today, and I’ve seen a lot today.
++nichts
+enes: Da hilft auch kein Zucker.
+= Even sugar won’t help with that.
+
+@gespraech tim
+tim: Können wir nicht einfach abstimmen, dass es keiner war?
+= Can’t we just vote that it was nobody?
++nichts
+tim: Kein Netz, kein Plan.
+= No signal, no idea.
+
+@gespraech selin
+selin: Ich hatte vor allem Angst heute. Aber nie vor Olli.
+= I’ve been afraid of everything today. But never of Olli.
++nichts
+selin: Das ist harmlos, oder? Sag, dass es harmlos ist.
+= That’s harmless, isn’t it? Tell me it’s harmless.
+
+@gespraech tugba
+tugba: Auf keinem meiner Pläne stand je ein Punkt, bei dem einer allein in der Mitte steht. Drei Punkte: falsch, falsch, falsch.
+= Not one of my schedules has ever had an item where somebody stands alone in the middle. Three points: wrong, wrong, wrong.
++nichts
+tugba: Kommt auf die Liste.
+= It’ll go on the list.
+
+// ------------------------------------------------------------- Verhöre
+@verhoer v_azra person=dilara wenn=f_pfuetze,f_marek_eis gibt=f_azra geduld=5
+# Azra und die nasse Stelle
+= Azra and the wet patch
++runde
+? Sie sagt, sie sei allein gewesen. Der nasse Boden erzählt etwas anderes.
+= She says she was alone. The wet floor tells a different story.
+dilara: Endlich ein richtiges Verhör. Ich habe bestimmt dreißig alte Kriminalromane. Fang ruhig streng an.
+= A proper interrogation at last. I must have thirty old detective novels. Feel free to start off strict.
+++satz
+# Als es dunkel wurde, war ich am rechten Buffet.
+= When it went dark I was by the buffet on the right.
+> dilara: Ich wollte mir die Zuckerzange ansehen. Jugendstil. Da war das Licht weg, und ich hatte die Zange in der Hand.
+= I wanted to have a look at the sugar tongs. Art nouveau. Then the light was gone, and I had the tongs in my hand.
+++satz bricht=f_pfuetze
+# Ich habe mich dahinter gehockt. Ganz allein.
+= I crouched down behind it. All by myself.
+> dilara: Allein. Ich und die Zange. Wir haben uns gegenseitig beruhigt.
+= Alone. Me and the tongs. We calmed each other down.
+! ich: Da sind zwei Knie im Staub. Ein kleines aus Cord und ein sehr großes. Und dazwischen ist Eis geschmolzen.
+= There are two knees in the dust. A small one in corduroy and a very big one. And in between them some ice has melted.
+! dilara: Ich hätte wischen sollen.
+= I should have mopped.
+++satz
+# Ich hatte Angst, ja. Man darf im Dunkeln Angst haben.
+= I was frightened, yes. You’re allowed to be frightened in the dark.
+> dilara: In meinen Büchern passiert immer etwas, wenn das Licht ausgeht. Und dann ist es wirklich passiert.
+= In my books something always happens when the lights go out. And then it actually did.
++runde
+? Sie schützt ihn, weil er sie darum gebeten hat. Aber gerade steht er allein in der Mitte. Zeig ihr, was Marek gesehen hat.
+= She is protecting him because he asked her to. But right now he is standing alone in the middle. Show her what Marek saw.
+dilara: Gut, da war jemand. Ich habe versprochen, nichts zu sagen. Ich halte meine Versprechen. Es ist eine altmodische Macke.
+= All right, there was somebody. I promised not to say. I keep my promises. It’s an old-fashioned quirk.
+++satz
+# Ich weiß nicht, wem es hilft, wenn ich rede.
+= I don’t know who it would help if I talked.
+> dilara: Vielleicht schadet es jemandem. Er hat gesagt, es schadet jemandem.
+= Maybe it would hurt somebody. He said it would hurt somebody.
+++satz bricht=f_marek_eis,f_olli_satz
+# Olli hat damit nichts zu tun.
+= Olli has nothing to do with it.
+> dilara: Welcher Olli? Ach, der Olli. Nein, ich dachte an einen anderen großen Mann mit kalten Händen.
+= Which Olli? Oh, that Olli. No, I was thinking of a different big man with cold hands.
+! ich: Marek sah ihn am Eiskübel, drei Schritte von dir. Azra, er steht da vorn, weil ihm keiner glaubt. Du könntest das ändern.
+= Marek saw him at the ice bucket, three steps away from you. Azra, he’s standing up there because nobody believes him. You could change that.
+! dilara: Er hat mich gebeten, das Eis nicht zu erwähnen. Wegen Wojtek. Aber er hat nicht gesagt, dass er dafür in der Mitte stehen will.
+= He asked me not to mention the ice. Because of Wojtek. But he didn’t say he was willing to stand in the middle for it.
+++satz
+# Er kam angekrochen und hat geflüstert: Nicht erschrecken, ich bin es nur.
+= He came crawling over and whispered: Don’t be scared, it’s only me.
+> dilara: Ich habe seine Hand genommen. Sie war eiskalt, sie hat getropft. Dann rief Schneider, dann schepperte es. Ich hatte die Hand noch. Ich hatte sie, bis das Licht kam.
+= I took his hand. It was ice-cold, it was dripping. Then Schneider shouted, then it clattered. I still had his hand. I had it until the light came on.
++falsch
+dilara: Interessantes Stück. Aber falsch zugeordnet.
+= Interesting piece. But wrongly attributed.
+dilara: Nein. In meinen Büchern würde der Kommissar jetzt noch einmal nachdenken.
+= No. In my books the inspector would think again at this point.
++abbruch
+Azra erzählt dir den Schluss von drei Kriminalromanen. In keinem kommt eine Zuckerzange vor. Ihr fangt noch einmal an.
+= Azra tells you the endings of three detective novels. None of them features sugar tongs. You start again.
++ende
+dilara: Er hat mir einen Witz erzählt, im Dunkeln. Damit ich keine Angst habe. Der Witz war sehr schlecht. Ich sage dir das nur, damit du weißt, was für einer er ist.
+= He told me a joke, in the dark. So that I wouldn’t be scared. It was a very bad joke. I’m only telling you so that you know what sort of person he is.
+
+@verhoer v_olli person=olli wenn=f_wachsprobe,f_azra,f_kein_kaminsaal,f_marek_eis gibt=f_olli_wahr geduld=5
+# Olli in der Mitte
+= Olli in the middle
++runde
+? Er sagt, er sei im Kaminsaal gewesen. Hana und Marek wissen es besser.
+= He says he was in the fireplace hall. Hana and Marek know better.
+olli: Vor allen? Okay. Dann sag ich es einmal richtig laut. Nein, doch nicht so laut.
+= In front of everyone? Okay. Then I’ll say it properly loud. No, not that loud after all.
+++satz bricht=f_kein_kaminsaal,f_marek_eis
+# Als das Licht ausging, saß ich im Kaminsaal auf der Bank.
+= When the light went out I was sitting on the bench in the fireplace hall.
+> olli: Auf der Bank. Ich sitze gern auf Bänken. Die haben keine Lehnen, die abbrechen.
+= On the bench. I like sitting on benches. They don’t have backs that break off.
+! ich: Du standest am Eiskübel. Marek hat dich gesehen. Und auf der Bank lag unberührter Ruß.
+= You were standing at the ice bucket. Marek saw you. And there was undisturbed soot on the bench.
+! olli: Ja. Stimmt. Ich kann nicht lügen. Ich werde dabei noch größer.
+= Yes. True. I can’t lie. It makes me even bigger.
+++satz
+# Ich war wütend auf ihn. Das stimmt.
+= I was angry with him. That’s true.
+> olli: Zweitausend Euro, und bis zwölf. Ich hab Eis genommen, damit ich nicht antworte.
+= Two thousand euros, and by twelve. I took some ice so that I wouldn’t answer back.
+++satz
+# Ich habe ihn nicht geschlagen.
+= I didn’t hit him.
+> olli: Ich hab noch nie jemanden geschlagen. Ich hab Angst davor, wie fest ich bin.
+= I’ve never hit anybody. I’m scared of how strong I am.
++runde
+? Alle reden vom Wachs. Zeig ihnen die Farbe.
+= Everyone keeps talking about the wax. Show them the colour.
+baran: Und das Wachs? Erklär uns das Wachs!
+= And the wax? Explain the wax to us!
+++satz bricht=f_wachsprobe
+# Das Wachs kann ich nicht erklären.
+= I can’t explain the wax.
+> olli: Also, ich könnte. Aber dann wird jemand anderes rot. Und der hat genug.
+= I mean, I could. But then somebody else would go red. And he’s had enough.
+! ich: Dann erkläre ich es. Das ist Möbelwachs, Eiche dunkel. Es war nie am Kerzenständer. Wer Augen hat, sieht es.
+= Then I’ll explain it. It’s furniture wax, dark oak. It was never on the candlestick. Anyone with eyes can see that.
+! olli: Du hättest das nicht so sagen müssen. Aber es war gut.
+= You didn’t have to put it like that. But it was good.
+++satz
+# Den Handschuh hatte ich seit dem Abend in der Weste.
+= I’d had the glove in my waistcoat since the evening.
+> olli: Den anderen hab ich verloren. Einer allein nützt nichts. Aber man wirft ja keinen weg, der noch gut ist.
+= I lost the other one. One on its own is no use. But you don’t throw away something that’s still good.
+++satz
+# Ich nehme es niemandem übel.
+= I don’t hold it against anyone.
+> olli: Alle haben Angst. Wenn man Angst hat, sucht man sich den Größten aus. Dann passt sie irgendwo rein.
+= Everyone’s scared. When you’re scared, you pick the biggest one. So that there’s room for it somewhere.
++runde
+? Er glaubt, er stünde allein da. Jemand hat im Dunkeln seine Hand gehalten.
+= He thinks he is on his own. Somebody was holding his hand in the dark.
+olli: Also, ich war am Eis. Dann war es dunkel. Und mehr kann ich nicht beweisen.
+= So, I was at the ice. Then it was dark. And I can’t prove any more than that.
+++satz bricht=f_azra
+# Für mich kann keiner sprechen.
+= Nobody can speak up for me.
+> olli: Ist nicht schlimm. Ich bin das gewohnt. Meistens sprech ich ja auch nicht.
+= It’s not so bad. I’m used to it. Mostly I don’t speak up either.
+! ich: Doch. Azra hat deine Hand gehalten, vom Knall bis zum Licht.
+= Yes, somebody can. Azra was holding your hand from the bang until the light.
+! dilara: Beide Hände! Und den Witz erzähle ich jetzt auch! Was sagt ein großer Stein zu einem kleinen Stein?
+= Both hands! And now I’m going to tell the joke too! What does a big stone say to a little stone?
+! olli: Bitte nicht.
+= Please don’t.
+++satz
+# Das Eis war nur für einen Freund.
+= The ice was just for a friend.
+> olli: Er hatte Aua. Mehr sag ich nicht.
+= He had an ouch. I’m not saying any more.
+++satz
+# Und jemand ist an uns vorbeigelaufen, auf der anderen Seite.
+= And somebody ran past us, on the other side.
+> olli: Nach dem Scheppern. Drüben, am linken Buffet. Es hat geklimpert. Und dann hat es geraschelt, wie Brot in einer Tüte.
+= After the clatter. Over there, by the buffet on the left. It jingled. And then it rustled, like bread in a bag.
++falsch
+olli: Das passt nicht. Ich probier es sonst noch mal, aber es passt nicht.
+= That doesn’t fit. I’ll try it again if you like, but it doesn’t fit.
+baran: Moment, was hat das jetzt mit Olli zu tun?
+= Hang on, what’s that got to do with Olli?
++abbruch
+Im Halbkreis reden alle durcheinander. Pawel läutet mit einem Löffel an ein Glas. Dann bekommt Olli eine zweite Chance, und du auch.
+= Everyone in the semicircle is talking at once. Pawel taps a glass with a spoon. Then Olli gets a second chance, and so do you.
++ende
+kaan: Das Eis war für mich! Für meinen Finger! Und die Tür war ich auch! Ich habe zweihundertsechs aufgeschrieben und passt locker gesagt! So! Jetzt wissen es alle!
+= The ice was for me! For my finger! And the door was me too! I wrote down two hundred and six and said fits easily! There! Now everybody knows!
+Es ist sehr still. Dann sagt Olli: „Du hast doch am Donnerstag Prüfung.“
+= It is very quiet. Then Olli says: “But you’ve got an exam on Thursday.”
+
+// ------------------------------------------------------------- Schlüsse
+@schluss f_wachsprobe,f_azra gibt=f_olli_frei
+Das Wachs ist das falsche, und die Hand war besetzt. Damit bleibt gegen Olli nur noch, dass er groß ist.
+= The wax is the wrong kind, and his hand was taken. That leaves nothing against Olli except that he is big.
+@schluss f_gurt,f_weich gibt=m_tasche
+Can stieß an der Klappe gegen jemanden mit etwas Schwerem. Herr Schneider hielt einen Gurt fest. Es ist dieselbe Person. Sie trug eine schwere Umhängetasche, und sie wollte sie um keinen Preis hergeben.
+= By the flap Can bumped into somebody carrying something heavy. Mr. Schneider was holding a strap. It is the same person. They were carrying a heavy shoulder bag, and would not let go of it at any price.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_wachs fertig=f_wachsprobe
+# Sieh dir den Handschuh an, bevor es alle anderen nicht tun.
+= Look at the glove before everyone else doesn’t.
+? Er liegt auf der Theke, unter der Käseglocke.
+= It is lying on the counter, under the cheese dome.
+? Vergleiche das Wachs an der Anrichte mit dem am Handschuh.
+= At the sideboard, compare the wax there with the wax on the glove.
+@ziel z_olli fertig=f_marek_eis,f_kein_kaminsaal,f_azra
+# Wo war Olli wirklich?
+= Where was Olli really?
+? Frag Marek an der Theke und Hana im Kaminsaal.
+= Ask Marek at the counter and Hana in the fireplace hall.
+? Sieh hinter dem rechten Buffettisch nach. Dort haben zwei Leute gekniet.
+= Look behind the buffet table on the right. Two people were kneeling there.
+? Verhöre Azra. Sie trägt Cord.
+= Question Azra. She is wearing corduroy.
+@ziel z_gurt fertig=f_gurt
+# Hilf Herrn Schneider, sich zu erinnern.
+= Help Mr. Schneider remember.
+? Sprich mit ihm über das, was er in der Hand hatte.
+= Talk to him about what he had in his hand.
+? Verbinde ihm an der Spüle die Augen, und gib ihm die fünf Dinge zu fühlen.
+= Blindfold him by the sink and let him feel the five things.
+@ziel z_frei wenn=f_wachsprobe,f_azra fertig=f_olli_wahr,f_olli_frei,m_tasche
+# Hol Olli aus der Mitte.
+= Get Olli out of the middle.
+? Verhöre Olli vor allen anderen.
+= Question Olli in front of everyone.
+? Verbinde im Notizbuch die Wachsprobe mit der Hand im Dunkeln.
+= In your notebook, connect the wax test with the hand in the dark.
+? Verbinde auch den Gurt mit dem, was Can an der Klappe gespürt hat.
+= Also connect the strap with what Can felt by the flap.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis abstimmung wenn=f_marek_eis,f_kein_kaminsaal
+# Hände hoch
+= A show of hands
+Pawel räuspert sich. Es ist herausgekommen, dass Olli nicht im Kaminsaal war. Es hat keine Minute gedauert, bis es alle wussten.
+= Pawel clears his throat. It has come out that Olli was not in the fireplace hall. It took less than a minute for everyone to know.
+hakan: Es gibt den Antrag, dass Olli bis sieben im Vorratsraum bleibt. Nur zur Sicherheit. Ich möchte festhalten, dass ich das nicht gut finde.
+= There is a motion that Olli should stay in the storeroom until seven. Just to be on the safe side. I’d like it noted that I don’t think it’s a good idea.
+Hände gehen hoch. Zögernd, eine nach der anderen. Es sind mehr als die Hälfte. Olli hebt auch die Hand.
+= Hands go up. Hesitantly, one after another. It is more than half. Olli raises his hand too.
+olli: Wenn ihr dann besser schlaft.
+= If it helps you sleep better.
++wahl
+# Was tust du?
+= What do you do?
+++option buergen gibt=g_olli_buerge
+# „Ich bürge für ihn. Er bleibt hier, bei mir.“
+= “I’ll vouch for him. He stays here, with me.”
+ich: Ihr habt eine Detektei gebucht. Dann lasst sie arbeiten. Eine Stunde. Wenn ich falschliege, setze ich mich selbst in den Vorratsraum.
+= You hired a detective agency. So let it work. One hour. If I’m wrong, I’ll go and sit in the storeroom myself.
+Die Hände sinken. „Mit der Torte?“, fragt Damir. Es ist nicht der richtige Moment. Aber jemand lacht, und das hilft.
+= The hands go down. “With the cake?” asks Damir. It is not the right moment. But somebody laughs, and that helps.
+++option hinein gibt=g_olli_vorrat
+# „Gut. Aber dann bringt ihm jemand Licht, eine Decke und Kuchen.“
+= “Fine. But then somebody brings him a light, a blanket and cake.”
+Lejla bringt die Decke. Damir bringt Tee. Sibel bringt die Notlaterne. Tim bringt eine zweite. Nach fünf Minuten sitzen sechs Leute mit Olli im Vorratsraum, und niemand weiß mehr, wer hier wen bewacht.
+= Lejla brings the blanket. Damir brings tea. Sibel brings the emergency lantern. Tim brings a second one. After five minutes six people are sitting in the storeroom with Olli, and nobody knows any more who is guarding whom.
+Dann bittet Pawel alle wieder heraus. „Die Aussprache“, sagt er unglücklich.
+= Then Pawel asks everyone to come back out. “The discussion,” he says unhappily.
+
+@ereignis brot wenn=f_olli_wahr,f_olli_frei,f_gurt,m_tasche,ereignis:abstimmung gibt=f_brot
+# Etwas zum Festhalten
+= Something to hold on to
+Der Halbkreis ist wieder ein Haufen Stühle. Olli sitzt zwischen Azra und Wojtek und hält zwei Teetassen, weil ihm jeder eine gebracht hat.
+= The semicircle is a heap of chairs again. Olli is sitting between Azra and Wojtek, holding two cups of tea, because each of them brought him one.
+Herr Schneider steht auf, zum ersten Mal seit Mitternacht. Serkan will ihn stützen und wird angeknurrt.
+= Mr. Schneider stands up, for the first time since midnight. Serkan tries to support him and gets growled at.
+schneider: Ich sehe jetzt nach meiner Schatulle. Das beruhigt mich. Andere Leute haben eine Katze.
+= I’m going to look in on my box. It calms me down. Other people have a cat.
+Du gehst mit. Durch den Kaminsaal, durch die Bogentür, in den stillen Gang. Er hebt die lose Scheibe an, vorsichtig, mit zwei Fingern. Dann zieht er das blaue Tuch weg.
+= You go with him. Through the fireplace hall, through the arched door, into the silent passage. He lifts the loose pane, carefully, with two fingers. Then he pulls away the blue cloth.
+Lange sagt er nichts.
+= For a long time he says nothing.
+schneider: Das ist ein Brot.
+= That is a loaf of bread.

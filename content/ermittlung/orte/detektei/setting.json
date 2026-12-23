@@ -1,0 +1,26 @@
+{
+ "settingId": "detektei",
+ "schauplatz": "Die Detektei",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0c0a0b",
+   "floor": "#6b5038",
+   "floorAlt": "#5d4530",
+   "wall": "#2f3a34",
+   "wallTop": "#4a5a50",
+   "trim": "#b08d55",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#171412"
+  },
+  "wetter": "rain",
+  "blitze": false,
+  "tagLicht": 0.78,
+  "nachtLicht": 0.1,
+  "ratsraum": "buero",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

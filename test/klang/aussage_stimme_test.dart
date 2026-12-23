@@ -52,18 +52,13 @@ void main() {
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
     spieleBis(s, PartyPhase.gespraeche);
-    final [eins, zwei, drei, ...] = s.soloPflicht;
+    final [eins, zwei, drei, ...] = s.soloGespraeche;
     Aufnahmen.instanz.verzeichnis = {
       'ravensmoor': {for (final g in [eins, zwei]) g.id: Aufnahmen.pruefsumme(g.text)},
     };
     s.stimmeAn = true;
     await t.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: SoloGespraecheBildschirm(sitzung: s))));
-    await t.pump();
-    // Erst der Erzähler, dann die Leute.
-    expect(ablauf, isEmpty);
-    await t.ensureVisible(find.byKey(const ValueKey('solo-beginnen')));
-    await t.tap(find.byKey(const ValueKey('solo-beginnen')));
-    await t.pump();
+    await erzaehlerVorbei(t);
     await t.pump();
     expect(ablauf, ['ravensmoor/${eins.id}']);
 
@@ -92,7 +87,10 @@ void main() {
     s.dispose();
   });
 
-  testWidgets('Ein fortgesetzter Abend beginnt mit der ersten ungehörten Aussage, ohne Erzähler', (t) async {
+  testWidgets('Am breiten Bildschirm spricht nur, wer gerade dran ist, und die nächste Person folgt auf „Gehört“', (t) async {
+    t.view.physicalSize = const Size(1280, 800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     final ablauf = <String>[];
     Stimme.testStimme = () => _Stimme(ablauf);
     addTearDown(() => Stimme.testStimme = null);
@@ -101,7 +99,7 @@ void main() {
     final s = PartySitzung(d, wuerfel: const FesterWuerfel.neutral())
       ..einrichten(rollen: 4, detektiv: 'w', solo: true, code: FallCode.fuerPfad(d.kanon.pfade.first, d.kanon.pfade).code);
     spieleBis(s, PartyPhase.gespraeche);
-    final liste = s.soloPflicht;
+    final liste = s.soloGespraeche.toList();
     Aufnahmen.instanz.verzeichnis = {
       'ravensmoor': {for (final g in liste) g.id: Aufnahmen.pruefsumme(g.text)},
     };
@@ -109,9 +107,13 @@ void main() {
     s.soloGespraechGelesen(liste[0].id);
     s.soloGespraechGelesen(liste[1].id);
     await t.pumpWidget(MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: SoloGespraecheBildschirm(sitzung: s))));
-    await t.pump();
+    await erzaehlerVorbei(t);
     await t.pump(const Duration(milliseconds: 200));
     expect(ablauf, ['ravensmoor/${liste[2].id}']);
+    await t.tap(find.text(s.ui('ui.solo.gehoert')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 200));
+    expect(ablauf, ['ravensmoor/${liste[2].id}', 'still', 'ravensmoor/${liste[3].id}']);
     await t.pumpWidget(const SizedBox());
     s.dispose();
   });

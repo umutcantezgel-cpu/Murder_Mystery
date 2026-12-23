@@ -171,6 +171,17 @@ class AkteStil {
     sigel: 'M',
   );
 
+  /// Die lange Geschichte „Die andere Hälfte“: ein Schwarzweißfilm mit einem roten Faden.
+  static const haelfte = AkteStil(
+    id: 'haelfte',
+    akzent: Color(0xFFE6D6BC),
+    akzentHell: Color(0xFFF6ECDA),
+    hintergrund: Color(0xFF2B2C31),
+    nacht: Color(0xFF0C0C0F),
+    signal: Color(0xFFC8142D),
+    sigel: 'DH',
+  );
+
   /// Schlosskeller: Kerzen auf altem Stein.
   static const schlosskeller = AkteStil(
     id: 'schlosskeller',
@@ -277,6 +288,7 @@ class AkteStil {
         'sendeschluss' => sendeschluss,
         'abendfrieden' => abendfrieden,
         'siegel' => siegel,
+        'haelfte' => haelfte,
         _ => kerzenmessing,
       };
 

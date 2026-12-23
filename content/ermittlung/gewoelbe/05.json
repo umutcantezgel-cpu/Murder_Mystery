@@ -1,0 +1,1505 @@
+{
+ "format": "ermittlung/1",
+ "id": "gewoelbe_05",
+ "akte": "gewoelbe",
+ "nr": 5,
+ "titel": "Etwas Grünes",
+ "untertitel": "Alles zeigt auf Jonas. Das ist das Problem: wirklich alles.",
+ "minuten": 36,
+ "start": "an_der_festtafel",
+ "zeit": "nacht",
+ "braucht": [
+  "gw_wachs",
+  "gw_jonas_zinne",
+  "gw_seit_juni",
+  "gw_gleiche_stiefel"
+ ],
+ "nimmt": [
+  "gw_gruen",
+  "gw_wolle",
+  "gw_stollen",
+  "gw_drohung",
+  "gw_merle_oben",
+  "gw_turmtuer",
+  "gw_tatzeit",
+  "gw_gespenst"
+ ],
+ "ende": [
+  "ereignis:stiefel_am_feuer"
+ ],
+ "vorspann": [
+  "Zwei Uhr nachts. Ein grüner Pullover steht im Turmbogen, und darin steckt Jonas.",
+  "Niemand hat es ausgesprochen. Aber man sieht, wie es von Gesicht zu Gesicht wandert, so wie vorhin der Taler von Hand zu Hand. Grün. Wolle. Er hat gelogen. Er brauchte Geld. Der Alte wollte ihn verraten.",
+  "Jonas sieht an sich hinunter. „Oh“, sagt er.",
+  "Und dann sagt er nichts mehr, denn jemand hat die Turmtür hinter ihm zugemacht."
+ ],
+ "abspann": [
+  "Du stellst den Stiefel wieder hin, genau so, wie er stand. Links neben rechts, die Spitzen zum Feuer.",
+  "Merle schläft, den Kopf auf Lejlas Schulter. Im Schlaf sieht sie aus wie zwölf.",
+  "Du hast den Stollen selbst aufgehoben. Gestern, im letzten Licht, auf dem Eis. Du hast ihn ihr gegeben, und sie hat gelacht.",
+  "In deiner Tasche knistert ein Zettel. Heute nicht arbeiten."
+ ],
+ "personen": {
+  "burgwart": [
+   3.5,
+   16.5
+  ],
+  "diyar": [
+   4.5,
+   15.5
+  ],
+  "jonas": [
+   16.5,
+   14.5
+  ],
+  "paulina": [
+   11.5,
+   14.5
+  ],
+  "selin": [
+   10.5,
+   15.5
+  ],
+  "amar": [
+   9.5,
+   14.5
+  ],
+  "elif": "an_der_festtafel",
+  "derya": "platz_derya",
+  "kamil": [
+   14.5,
+   18.5
+  ],
+  "adnan": "am_punschkessel",
+  "tomasz": [
+   12.5,
+   14.5
+  ],
+  "annika": [
+   14.5,
+   13.5
+  ],
+  "rojda": "an_der_nische",
+  "emre": [
+   12.5,
+   18.5
+  ],
+  "merle": [
+   5.5,
+   18.5
+  ],
+  "lejla": [
+   4.5,
+   18.5
+  ],
+  "henrik": [
+   6.5,
+   13.5
+  ],
+  "zofia": [
+   5.5,
+   14.5
+  ],
+  "berfin": [
+   10.5,
+   12.5
+  ],
+  "dino": "platz_dino",
+  "azad": "an_der_fotowand"
+ },
+ "fakten": [
+  {
+   "id": "gw_verdacht",
+   "titel": "Elifs Liste gegen Jonas",
+   "text": "Sieben Punkte auf einer Serviette: Geldnot, Drohung, Lüge, grün, Wolle, Stiefel, Turm. Elif hat sie sauber nummeriert. Sie sagt, sie hasse jede einzelne Nummer.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_zwei_gruen",
+   "titel": "Zweimal Grün",
+   "text": "Auf Azads Gruppenbild tragen genau zwei Leute grüne Wolle. Jonas einen glatten Pullover, olivgrün. Und Merle eine Strickjacke, dunkelgrün, mit einem dicken Zopfmuster.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_sohlenkarten",
+   "titel": "Zwanzig Speisekarten mit Fußabdruck",
+   "text": "Henrik hat alle durch den Ruß laufen lassen und dann über die Speisekarten. Zwei Abdrücke haben dasselbe Stollenprofil wie der im Wachs. Auf einer Karte steht Jonas, auf der anderen Merle. Merles Karte ist verwischt.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_jonas_sohle",
+   "titel": "Jonas’ Absätze",
+   "text": "Du hast sie gezählt, erst links, dann rechts, dann noch einmal links. Kein Stollen fehlt. Der Abdruck im Wachs hat eine Lücke. Er ist nicht von Jonas.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "gw_lukas",
+   "titel": "Eine Nachricht von Lukas",
+   "text": "Sie kam um zwölf nach zwölf auf Amars Handy an: „Jonas hat mich kurz vor zwölf angerufen, dann war die Leitung weg. Alles okay bei euch?“ Lukas ist Jonas’ kleiner Bruder.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "gw_lauf",
+   "titel": "Vierundneunzig Sekunden",
+   "text": "So lange braucht man im Dunkeln vom Wehrgang bis zum Turm-Fuß. Jonas telefonierte noch, als das Licht ausging. Der Schlag fiel keine halbe Minute später. Er kann nicht unten gewesen sein.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_freispruch",
+   "titel": "Jonas war es nicht",
+   "text": "Der Absatz passt nicht, die Zeit passt nicht. Es bleibt nur, dass ihn alle für jemanden gehalten haben, der so etwas tut. Das steht in keinem Protokoll. Er wird es trotzdem behalten.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "gw_bruder",
+   "titel": "Der kleine Bruder",
+   "text": "Jonas hat Lukas um dreitausend Euro gebeten. Lukas hat selbst nichts, er wird bald Vater. Jonas wollte nicht, dass er in einem Notizbuch steht. Lieber stand er selbst im Halbkreis.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "gw_merles_stiefel",
+   "titel": "Merles linker Stiefel",
+   "text": "Er steht zum Trocknen am Feuer. Am Absatz fehlt außen ein Stollen. In der Rille daneben klebt etwas Helles, hart und glatt. Es riecht nach Honig.",
+   "art": "ding",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "bild5",
+   "ort": [
+    8.5,
+    12.5
+   ],
+   "titel": "Das Gruppenbild",
+   "text": [
+    "Azad hat es um sieben gemacht, vor der Suppe. Alle lachen. Tomasz hat die Augen zu. Es ist erst sieben Stunden alt."
+   ],
+   "handgriffe": [
+    {
+     "id": "gruen5",
+     "text": "Nachsehen, wer Grün trägt",
+     "zeilen": [
+      "„Zwei“, sagt Azad. Er sagt es so, dass nur du es hörst. Dann hängt er das Bild ein kleines Stück höher, aus dem Licht."
+     ],
+     "gibt": [
+      "gw_zwei_gruen"
+     ],
+     "raetsel": "r_gruen"
+    }
+   ]
+  },
+  {
+   "id": "russ5",
+   "ort": [
+    2.5,
+    17.5
+   ],
+   "titel": "Die Rußbahn",
+   "text": [
+    "Henrik hat Asche und Ruß vor dem Kamin glatt gestrichen, so ordentlich wie ein Beet. Daneben liegen zwanzig Speisekarten, mit der leeren Seite nach oben."
+   ],
+   "wenn": [
+    "thema:henrik_sohlen5"
+   ],
+   "handgriffe": [
+    {
+     "id": "laufen5",
+     "text": "Alle einmal durchlaufen lassen",
+     "zeilen": [
+      "Zwanzig Leute, im Gänsemarsch, mitten in der Nacht. Emre macht einen Knicks am Ende der Bahn. Als Merle drankommt, stolpert sie, und ihre Karte rutscht weg.",
+      {
+       "wer": "merle",
+       "text": "Entschuldigung. Entschuldigung! Ich bin so müde."
+      }
+     ],
+     "gibt": [
+      "gw_sohlenkarten"
+     ],
+     "raetsel": "r_sohlen"
+    }
+   ]
+  },
+  {
+   "id": "stiefel5",
+   "ort": [
+    17.5,
+    14.5
+   ],
+   "titel": "Jonas’ Stiefel",
+   "text": [
+    "Er hat sie ausgezogen und vor dich hingestellt, ohne dass du fragen musstest. Er steht in Socken auf dem Stein. Auf den Socken sind kleine Uhren."
+   ],
+   "wenn": [
+    "gw_sohlenkarten"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen5",
+     "text": "Die Absätze untersuchen",
+     "zeilen": [
+      "Du zählst laut, damit es alle hören. Bei der letzten Zahl atmet Derya aus."
+     ],
+     "gibt": [
+      "gw_jonas_sohle"
+     ],
+     "raetsel": "r_absatz"
+    }
+   ]
+  },
+  {
+   "id": "treppe5",
+   "ort": [
+    18.5,
+    12.5
+   ],
+   "titel": "Die Treppe im Dunkeln",
+   "text": [
+    "Dino steht unten mit seinem Zollstock und Berfin oben mit einer Stoppuhr. Beide sind froh, dass sie nicht tauschen müssen."
+   ],
+   "wenn": [
+    "gw_jonas_zinne"
+   ],
+   "handgriffe": [
+    {
+     "id": "lauf5",
+     "text": "Selbst hinuntergehen, mit geschlossenen Augen",
+     "zeilen": [
+      "Unten riecht es nach nassem Stein. Du hast dir nur einmal den Kopf gestoßen. Dino misst sofort die Stelle."
+     ],
+     "gibt": [
+      "gw_lauf"
+     ],
+     "raetsel": "r_lauf"
+    }
+   ]
+  },
+  {
+   "id": "serviette5",
+   "ort": [
+    11.5,
+    15.5
+   ],
+   "titel": "Eine Serviette mit sieben Nummern",
+   "text": [
+    "Elifs Handschrift, sehr gerade. Sie hat die Serviette mit einem Löffel beschwert, als könnte sie weglaufen."
+   ],
+   "handgriffe": [
+    {
+     "id": "punkte5",
+     "text": "Die Liste lesen",
+     "zeilen": [
+      "„Eins, braucht Geld. Zwei, wurde bedroht. Drei, hat gelogen. Vier, trägt Grün. Fünf, Wolle. Sechs, die Stiefel. Sieben, war im Turm.“ Unter der Sieben steht, ganz klein: „Bitte widerleg mich.“"
+     ],
+     "gibt": [
+      "gw_verdacht"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trocknen5",
+   "ort": [
+    1.5,
+    17.5
+   ],
+   "titel": "Schuhe am Feuer",
+   "text": [
+    "Nach der Rußbahn haben alle ihre Schuhe zum Trocknen hingestellt. Zwanzig Paare in einer Reihe, wie vor einer sehr alten Schule."
+   ],
+   "wenn": [
+    "ereignis:das_wort"
+   ],
+   "handgriffe": [
+    {
+     "id": "drehen5",
+     "text": "Das letzte Paar umdrehen",
+     "zeilen": [
+      "Du weißt nicht, warum du es tust. Doch. Du weißt es."
+     ],
+     "gibt": [
+      "gw_merles_stiefel"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "jonas",
+   "gruss": [
+    "Jonas steht noch genau da, wo er hereingekommen ist. Als wäre dort ein Kreis auf den Boden gemalt.",
+    {
+     "wer": "jonas",
+     "text": "Sie glauben, ich war das. Oder? Du musst nicht höflich sein. Ich würde es auch glauben. Es passt perfekt in den Ablauf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "jonas_gruen5b",
+     "frage": "Dein Pullover ist grün.",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Oliv. Er war im Sonderangebot. Alles, was ich habe, war im Sonderangebot. Ich hätte nie gedacht, dass einem ein Pullover einmal so schaden kann."
+      }
+     ]
+    },
+    {
+     "id": "jonas_telefon5",
+     "frage": "Sag mir, mit wem du telefoniert hast. Dann bist du raus.",
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Nein."
+      },
+      {
+       "wer": "ich",
+       "text": "Jonas."
+      },
+      {
+       "wer": "jonas",
+       "text": "Er hat gerade genug um die Ohren. Wenn du ihn jetzt anrufst, mitten in der Nacht, und fragst, ob sein Bruder ein … Nein."
+      },
+      "Er hält sich die Hand vor den Mund. Zu spät. Ein Wort ist schon draußen und steht zwischen euch."
+     ],
+     "gibt": [
+      "m_jonas_schweigt"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_lukas"
+     ],
+     "zeilen": [
+      "Er liest die Nachricht. Er liest sie zweimal. Dann setzt er sich auf den Boden, mitten in seinen unsichtbaren Kreis.",
+      {
+       "wer": "jonas",
+       "text": "„Alles okay bei euch.“ Er hat selbst nichts. Er wird im Januar Vater. Ich habe ihn um dreitausend Euro gebeten, und er hat sich entschuldigt. Er bei mir!"
+      }
+     ],
+     "gibt": [
+      "gw_bruder"
+     ]
+    },
+    {
+     "fakt": [
+      "gw_drohung"
+     ],
+     "zeilen": [
+      {
+       "wer": "jonas",
+       "text": "Er hat nicht gedroht. Er hat gesagt: Bis zum Frühstück. Und dann hat er mir auf die Schulter geklopft. Das hat seit Juni keiner mehr gemacht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "jonas",
+     "text": "Noch etwas gegen mich? Leg es einfach dazu."
+    }
+   ]
+  },
+  {
+   "person": "elif",
+   "gruss": [
+    {
+     "wer": "elif",
+     "text": "Einer muss es ja aussprechen. Ich mache die Anklage. Du machst die Verteidigung. So lernen wir das im Studium, und so hört wenigstens das Flüstern auf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "elif_fair5",
+     "frage": "Glaubst du, dass er es war?",
+     "zeilen": [
+      {
+       "wer": "elif",
+       "text": "Ich glaube, dass alles auf ihn zeigt. Das ist nicht dasselbe. Wenn wirklich alles auf einen zeigt, werde ich misstrauisch. So ordentlich ist das Leben nicht."
+      },
+      {
+       "wer": "elif",
+       "text": "Sammle, was du hast. Dann setzen wir uns hin, vor allen. Und wenn ich verliere, gebe ich dir ein Eis aus."
+      }
+     ]
+    },
+    {
+     "id": "elif_fast5",
+     "frage": "Du bist gut darin.",
+     "zeilen": [
+      "Elif faltet ihre Serviette ganz klein zusammen.",
+      {
+       "wer": "elif",
+       "text": "Ich wollte im Sommer aufhören. Der Antrag lag schon auf dem Tisch. Ich habe ihn nicht abgeschickt, weil ich keine Briefmarke hatte. Eine Briefmarke! Sag es keinem."
+      }
+     ],
+     "wenn": [
+      "gw_freispruch"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "elif",
+     "text": "Das nehme ich zu den Akten, unter Papierkorb."
+    }
+   ]
+  },
+  {
+   "person": "burgwart",
+   "gruss": [
+    {
+     "wer": "burgwart",
+     "text": "Da hab ich ja was angerichtet. Im Schlaf! Im Schlaf darf man doch reden, was man will."
+    }
+   ],
+   "themen": [
+    {
+     "id": "burgwart_gruen5c",
+     "frage": "War es Jonas?",
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Der? Der hätt mir vorher noch die Tür aufgehalten und gefragt, ob’s zeitlich passt."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann sag das den anderen."
+      },
+      {
+       "wer": "burgwart",
+       "text": "Dann fragen sie: Wer dann? Und dann?"
+      },
+      "Er sieht nicht zu Jonas. Er sieht auch sonst zu niemandem. Er gibt sich dabei große Mühe."
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_zwei_gruen"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Ich seh da nur Farben. Schöne Farben."
+      },
+      "Er hat die Brille auf. Er setzt sie jetzt ab."
+     ]
+    },
+    {
+     "fakt": [
+      "gw_wolle"
+     ],
+     "zeilen": [
+      {
+       "wer": "burgwart",
+       "text": "Wolle ist Wolle. Da kann ich nichts zu sagen. Meine Finger sind auch nicht mehr die jüngsten."
+      },
+      "Mit denselben Fingern hat er am Abend im Dunkeln eine Münze von einem Knopf unterschieden."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "burgwart",
+     "text": "Müde bin ich. Zeig’s mir morgen."
+    }
+   ]
+  },
+  {
+   "person": "amar",
+   "gruss": [
+    {
+     "wer": "amar",
+     "text": "Ich habe ihn ausgelacht. Vorhin, nach der Führung. Ich muss dauernd daran denken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "amar_nachricht5",
+     "frage": "Warst du heute Nacht auch oben an der Zinne?",
+     "zeilen": [
+      {
+       "wer": "amar",
+       "text": "Um zwölf nach zwölf. Als Jonas den Notruf gemacht hat, habe ich die Lampe gehalten. Da kamen alle Nachrichten auf einmal. Zwei Anfragen zu einer Doppelhaushälfte. Und die hier. Ich dachte, es sei eine Verwechslung. Ich kenne Lukas nur vom Umzug."
+      },
+      "Er hält dir das Handy hin. Du liest. Und dann liest du es noch einmal, weil es so einfach ist."
+     ],
+     "gibt": [
+      "gw_lukas"
+     ],
+     "wenn": [
+      "m_jonas_schweigt"
+     ]
+    },
+    {
+     "id": "amar_schach5",
+     "frage": "Was hast du da unter dem Stuhl?",
+     "zeilen": [
+      {
+       "wer": "amar",
+       "text": "Nichts! Ein Geschenk. Für dich. Es ist zu teuer. Ich habe es zu teuer gekauft, und dann hat Henrik erzählt, was er schenkt, und jetzt nehme ich es wieder mit."
+      },
+      {
+       "wer": "ich",
+       "text": "Ist es ein Haus?"
+      },
+      {
+       "wer": "amar",
+       "text": "Es ist ein Schachspiel. Nussholz. Bitte sag nichts, bis alle geschlafen haben."
+      }
+     ],
+     "wenn": [
+      "gw_freispruch"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "amar",
+     "text": "Nicht mein Markt."
+    }
+   ]
+  },
+  {
+   "person": "henrik",
+   "gruss": [
+    {
+     "wer": "henrik",
+     "text": "Alle reden von einem Pullover. Wo ich herkomme, fragt man zuerst: Wie sieht die Fährte aus?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "henrik_sohlen5",
+     "frage": "Wie vergleiche ich zwanzig Paar Schuhe?",
+     "zeilen": [
+      {
+       "wer": "henrik",
+       "text": "Wie bei Rehen. Man macht den Boden weich und wartet. Wir haben Ruß. Wir haben Speisekarten. Und wir haben Leute, die heute sowieso nicht mehr schlafen."
+      },
+      "Er steht auf und fängt an, die Asche glatt zu harken. Er benutzt dafür den größten Salatlöffel, den Tomasz dabeihat."
+     ]
+    },
+    {
+     "id": "henrik_wachs5",
+     "frage": "Wie lange bleibt Wachs auf dem Stein weich?",
+     "zeilen": [
+      {
+       "wer": "henrik",
+       "text": "Hier unten? Zähl bis fünf. In der Tülle bleibt es minutenlang flüssig, das kenne ich von meinen eigenen Kerzen. Aber auf kaltem Stein ist nach ein paar Herzschlägen Schluss. Wer da hineingetreten ist, ging genau dann hinaus. Nicht vorher und nicht nachher."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "henrik",
+     "text": "Das hat kein Tier hinterlassen."
+    }
+   ]
+  },
+  {
+   "person": "paulina",
+   "gruss": [
+    {
+     "wer": "paulina",
+     "text": "Geld, Lüge, Gelegenheit. Drei Häkchen. Ich hasse es, wenn eine Rechnung so glatt aufgeht. Dann hat meistens jemand etwas vergessen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [
+    {
+     "fakt": [
+      "gw_lauf"
+     ],
+     "zeilen": [
+      "Sie rechnet nach, mit den Lippen. Dann nimmt sie ihren Kugelschreiber und streicht eins der drei Häkchen durch, dreimal, bis man es nicht mehr sieht."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "paulina",
+     "text": "Ohne Unterschrift ist das eine Meinung."
+    }
+   ]
+  },
+  {
+   "person": "selin",
+   "gruss": [
+    {
+     "wer": "selin",
+     "text": "Ich habe erzählt, dass er mir Geld schuldet. Allen. Vorhin. Laut. Ich dachte, dann geht es mir besser."
+    },
+    {
+     "wer": "ich",
+     "text": "Und?"
+    },
+    {
+     "wer": "selin",
+     "text": "Miese Rendite."
+    }
+   ],
+   "themen": [
+    {
+     "id": "selin_bank5",
+     "frage": "Wo warst du, als es knallte?",
+     "zeilen": [
+      {
+       "wer": "selin",
+       "text": "Auf der Bank am Kamin. Ich habe Adnan zugesehen, wie er in der Glut kniete. Der ist nicht einmal aufgestanden. Wenn du also einen suchst, der es auf keinen Fall war, nimm den mit dem Ruß im Gesicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "selin",
+     "text": "Nicht kreditwürdig."
+    }
+   ]
+  },
+  {
+   "person": "derya",
+   "gruss": [
+    {
+     "wer": "derya",
+     "text": "Was passiert schlimmstenfalls? Das frage ich mich immer. Schlimmstenfalls war er es nicht, und wir haben ihn vier Stunden lang so angesehen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "derya",
+     "text": "Kein versichertes Ereignis."
+    }
+   ]
+  },
+  {
+   "person": "kamil",
+   "gruss": [
+    {
+     "wer": "kamil",
+     "text": "Na ja. Der hat mir mal beim Umzug geholfen. Vier Stockwerke, Waschmaschine. Er hatte einen Plan für jede Stufe. Wer so was macht, haut keinen alten Mann."
+    },
+    "Es ist die längste Rede, die Kamil heute gehalten hat. Er setzt sich danach hin."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kamil",
+     "text": "Verzogen."
+    }
+   ]
+  },
+  {
+   "person": "adnan",
+   "gruss": [
+    {
+     "wer": "adnan",
+     "text": "Ich hab ihn selbst gefragt: Warst du das? Und er hat gesagt: Wenn es euch hilft, ja. Wer sagt denn so was!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "adnan",
+     "text": "Kein Saft drauf."
+    }
+   ]
+  },
+  {
+   "person": "diyar",
+   "gruss": [
+    {
+     "wer": "diyar",
+     "text": "Puls gut. Aber er atmet anders, seit Jonas hier steht. Der Burgwart, meine ich. Der weiß etwas, und es drückt ihn mehr als die Beule."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "diyar",
+     "text": "Nicht ansteckend."
+    }
+   ]
+  },
+  {
+   "person": "tomasz",
+   "gruss": [
+    {
+     "wer": "tomasz",
+     "text": "Zwölf, elf, zehn … Bring ihm eine Suppe. Jeder Verdächtige bekommt eine Suppe. Das steht bestimmt irgendwo im Gesetz."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tomasz_suppe5",
+     "frage": "Eine Suppe für Jonas mitnehmen",
+     "zeilen": [
+      "Tomasz füllt den Teller bis zum Rand. Dann legt er noch einen Löffel nach, und dann sein letztes Stück Brot."
+     ],
+     "gibt": [
+      "m_suppe"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tomasz",
+     "text": "Geschmacklos."
+    }
+   ]
+  },
+  {
+   "person": "annika",
+   "gruss": [
+    {
+     "wer": "annika",
+     "text": "Oliv ist kein richtiges Grün. Oliv ist Grau, das sich Mühe gibt. Ich weiß nicht, ob dir das hilft."
+    }
+   ],
+   "themen": [
+    {
+     "id": "annika_muster5",
+     "frage": "Der Ärmel im Dunkeln. War er glatt?",
+     "zeilen": [
+      {
+       "wer": "annika",
+       "text": "Nein. So."
+      },
+      "Sie malt mit dem Finger auf den Tisch. Über Kreuz, über Kreuz, über Kreuz. Dann merkt sie, was sie da malt, und legt schnell die Hand darauf.",
+      {
+       "wer": "annika",
+       "text": "Ich kann mich irren. Es war dunkel. Ich möchte mich gern irren."
+      }
+     ],
+     "gibt": [
+      "m_annika_muster"
+     ],
+     "wenn": [
+      "gw_zwei_gruen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "annika",
+     "text": "Ohne Farbe sehe ich das nicht."
+    }
+   ]
+  },
+  {
+   "person": "emre",
+   "gruss": [
+    {
+     "wer": "emre",
+     "text": "Ein Unschuldiger, allein im Licht, alle anderen im Dunkeln. Ich kenne diese Szene. Sie geht nie gut aus, wenn keiner aufsteht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "emre",
+     "text": "Falsches Stück."
+    }
+   ]
+  },
+  {
+   "person": "rojda",
+   "gruss": [
+    {
+     "wer": "rojda",
+     "text": "Wenn ich den Hebel nicht gezogen hätte, wäre es hell gewesen, und dann stünde jetzt niemand da. Es ist alles nur, weil ich nicht zu Ende gelesen habe."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "rojda",
+     "text": "Rauschen. Nur Rauschen."
+    }
+   ]
+  },
+  {
+   "person": "lejla",
+   "gruss": [
+    {
+     "wer": "lejla",
+     "text": "Schsch. Sie ist fast eingeschlafen."
+    },
+    "Merle hat den Kopf auf Lejlas Schulter gelegt. Ihre Augen sind zu. Ihre Hände sind es nicht. Sie halten einander fest."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "lejla",
+     "text": "Später. Leise."
+    }
+   ]
+  },
+  {
+   "person": "dino",
+   "gruss": [
+    {
+     "wer": "dino",
+     "text": "Ich muss etwas gestehen. Der Heizstrahler war meiner. Ich hatte kalte Knie. Wenn die Sicherung wegen mir durch ist, zahle ich. In Raten. Mit Zinsen."
+    },
+    {
+     "wer": "ich",
+     "text": "Es war auch der Kessel, Dino."
+    },
+    {
+     "wer": "dino",
+     "text": "Du sagst das nur, weil du nett bist."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "dino",
+     "text": "Nicht im Lot."
+    }
+   ]
+  },
+  {
+   "person": "berfin",
+   "gruss": [
+    {
+     "wer": "berfin",
+     "text": "Ich stoppe. Ich habe eine sehr genaue Uhr. Sie ist für Sternbedeckungen. Eigentlich ist so eine Treppe unter ihrer Würde."
+    }
+   ],
+   "themen": [
+    {
+     "id": "berfin_bis_wann5",
+     "frage": "Telefonierte Jonas noch, als es dunkel wurde?",
+     "zeilen": [
+      {
+       "wer": "berfin",
+       "text": "Ja. Er sagte gerade: „Schon gut, Kleiner.“ Und dann waren auf einmal doppelt so viele Sterne da. Ich habe „Oh“ gesagt, und er hat „Hallo? Hallo?“ gesagt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "berfin",
+     "text": "Zu wenig Lichtjahre."
+    }
+   ]
+  },
+  {
+   "person": "azad",
+   "gruss": [
+    {
+     "wer": "azad",
+     "text": "Ich will heute keinen mehr fotografieren, der allein steht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "azad",
+     "text": "Falscher Ausschnitt."
+    }
+   ]
+  },
+  {
+   "person": "zofia",
+   "gruss": [
+    {
+     "wer": "zofia",
+     "text": "Im Wald gibt es kein Schuldig. Es gibt nur: Wer war hier, und wer hatte Angst."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "zofia",
+     "text": "Alte Spur. Kalt."
+    }
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    "Merle öffnet ein Auge.",
+    {
+     "wer": "merle",
+     "text": "War es Jonas? Sagen sie, es war Jonas?"
+    },
+    {
+     "wer": "ich",
+     "text": "Einige."
+    },
+    {
+     "wer": "merle",
+     "text": "Er war es nicht. Du findest das heraus, oder? Du findest das doch heraus."
+    },
+    "Sie sagt es sehr leise. Lejla sieht dich an und schüttelt den Kopf. Nicht jetzt."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Ich bin so müde."
+    }
+   ],
+   "wenn": [
+    "!ereignis:das_wort"
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_anklage",
+   "person": "elif",
+   "titel": "Die Anklage",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "elif",
+       "text": "Hohes Gewölbe. Ich beginne mit dem, was wir gehört haben. Etwas Grünes. Aus Wolle."
+      }
+     ],
+     "hilfe": "Elif trägt vor, was alle denken. Nicht jeder Satz ist falsch. Such den, der nicht hält.",
+     "behauptungen": [
+      {
+       "text": "Der Burgwart wollte beim Frühstück alles erzählen.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Das ist ein Grund. Kein schöner. Aber wer Angst hat, sucht sich die Gründe nicht nach Schönheit aus."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Nur einer von uns trägt heute grüne Wolle.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Einer. Ich habe mich umgesehen. Der Rest ist blau, schwarz oder Tomasz."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Zwei. Auf Azads Bild sind es zwei."
+        },
+        {
+         "wer": "elif",
+         "text": "Wer denn no… Oh."
+        },
+        {
+         "wer": "ich",
+         "text": "Ich sage nur: zwei. Grün beweist also gar nichts."
+        }
+       ],
+       "bricht": [
+        "gw_zwei_gruen"
+       ]
+      },
+      {
+       "text": "Er hat uns wegen des Hofs angelogen.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Das hat er zugegeben. Eine Lüge ist noch kein Kerzenständer. Aber sie steht daneben."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "elif",
+       "text": "Gut. Zum Abdruck im Wachs. Wanderstiefel mit Stollen. Genau dieses Modell."
+      }
+     ],
+     "hilfe": "Jetzt kommt der Stiefel. Du hast ihn in der Hand gehabt.",
+     "behauptungen": [
+      {
+       "text": "Der Absatz im Wachs passt zu seinen Stiefeln.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Gleiche Marke, gleiche Größe, gleiches Sonderangebot."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Im Wachs ist eine Lücke. Da fehlt ein Stollen. Bei Jonas fehlt keiner. Zählt selbst."
+        },
+        {
+         "wer": "kamil",
+         "text": "Na ja. Hab ich. Stimmt."
+        }
+       ],
+       "bricht": [
+        "gw_jonas_sohle"
+       ]
+      },
+      {
+       "text": "Wer im Wachs stand, lief zur Eisentür hinaus.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Das wissen wir, weil die Spitze zur Tür zeigt. Henrik hat es mir mit einem Löffel vorgemacht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Es war niemand Fremdes.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Leider. Der Reif lügt nicht. Ich hätte so gern einen Fremden gehabt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "elif",
+       "text": "Letzter Punkt. Dann bin ich still, und das kommt selten vor."
+      }
+     ],
+     "hilfe": "Bleibt die Zeit. Wie schnell kommt man im Dunkeln vom Wehrgang in die Speisekammer?",
+     "behauptungen": [
+      {
+       "text": "Er war im Turm, als es knallte.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Das sagt er selbst. Ganz oben, aber im Turm."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Vom Wehrgang ist er schnell hinuntergelaufen.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Junge Beine, bekannte Treppe. Eine halbe Minute."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Vierundneunzig Sekunden. Ich bin sie gegangen. Und der Schlag kam keine halbe Minute nach dem Knall."
+        },
+        {
+         "wer": "dino",
+         "text": "Ich habe es bezeugt. Von unten."
+        }
+       ],
+       "bricht": [
+        "gw_lauf"
+       ]
+      },
+      {
+       "text": "Dass er telefoniert hat, sagt nur er allein.",
+       "mehr": [
+        {
+         "wer": "elif",
+         "text": "Und er will uns nicht sagen, mit wem. Das macht es nicht besser."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Amar hat eine Nachricht bekommen. „Jonas hat mich kurz vor zwölf angerufen, dann war die Leitung weg.“ Sein Bruder macht sich Sorgen."
+        },
+        {
+         "wer": "elif",
+         "text": "Sein Bruder."
+        },
+        {
+         "wer": "ich",
+         "text": "Er wollte nicht, dass wir ihn wecken."
+        }
+       ],
+       "bricht": [
+        "gw_lukas"
+       ]
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "gw_verdacht",
+    "gw_zwei_gruen",
+    "gw_jonas_sohle",
+    "gw_lukas",
+    "gw_lauf"
+   ],
+   "gibt": [
+    "gw_freispruch"
+   ],
+   "falsch": [
+    {
+     "wer": "elif",
+     "text": "Einspruch. Das trifft es nicht."
+    },
+    {
+     "wer": "elif",
+     "text": "Schöner Versuch. Aber daran hält mein Satz noch fest."
+    }
+   ],
+   "abbruch": [
+    "Elif beantragt eine Pause. Tomasz verteilt Brot. Danach liest sie ihre Serviette noch einmal von vorn vor."
+   ],
+   "ende": [
+    {
+     "wer": "elif",
+     "text": "Die Anklage hat keine Fragen mehr. Die Anklage schämt sich ein bisschen."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_gruen",
+   "art": "auswahl",
+   "titel": "Wer trägt grüne Wolle?",
+   "text": [
+    "Sieh auf Azads Bild ganz genau hin. Zwei müssen es sein."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "loesung": [
+    1,
+    4
+   ],
+   "optionen": [
+    "Zofias Halstuch mit Füchsen",
+    "Jonas’ glatter Pullover",
+    "Kamils Weste aus Cord",
+    "Henriks Hut mit Feder",
+    "Merles Strickjacke mit dem Zopfmuster",
+    "Annikas Latzhose"
+   ]
+  },
+  {
+   "id": "r_sohlen",
+   "art": "gitter",
+   "titel": "Wem gehört welche Sohle?",
+   "text": [
+    "Vier Karten sind durcheinandergeraten. Ordne sie den Leuten zu, die im Turm waren."
+   ],
+   "hilfen": [],
+   "geloest": [],
+   "links": [
+    "Glatte Sohle, darauf ein Kringel Punsch",
+    "Kreuzprofil, breit wie ein Backblech",
+    "Stollen, tief und vollzählig",
+    "Stollen, verwischt"
+   ],
+   "rechts": [
+    "Rojda",
+    "Adnan",
+    "Jonas",
+    "Merle"
+   ],
+   "hinweise": [
+    "Rojda trägt immer Turnschuhe, weil die leise sind.",
+    "Adnan trägt Arbeitsschuhe, auch im Schwimmbad.",
+    "Beim Laufen durch den Ruß ist nur eine Person gestolpert."
+   ]
+  },
+  {
+   "id": "r_absatz",
+   "art": "handgriff",
+   "titel": "Jonas’ Absätze",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Jonas’ Absätze",
+    "auftrag": "Such die Lücke. Hoffentlich findest du keine.",
+    "handgriff": "nahaufnahme",
+    "grund": "stein",
+    "belag": "asche",
+    "funde": [
+     {
+      "was": "absatzabdruck",
+      "x": 30,
+      "y": 48,
+      "gross": 1.6,
+      "sicht": "pinsel",
+      "id": "links",
+      "name": "Der linke Absatz",
+      "text": "Alle Stollen da. Dazwischen klebt ein Rest Eis und ein Stück Konfetti."
+     },
+     {
+      "was": "absatzabdruck",
+      "x": 68,
+      "y": 48,
+      "gross": 1.6,
+      "dreh": 8,
+      "sicht": "pinsel",
+      "id": "rechts",
+      "name": "Der rechte Absatz",
+      "text": "Auch alle da. Außen ein wenig abgelaufen. Jonas geht viel. Seit Juni besonders."
+     },
+     {
+      "was": "pulver",
+      "x": 48,
+      "y": 78,
+      "gross": 0.6,
+      "sicht": "lupe",
+      "id": "wachs",
+      "name": "Kein Wachs",
+      "text": "Du suchst in jeder Rille. Ruß, Eis, Konfetti. Kein einziger heller Krümel."
+     }
+    ],
+    "ende": "Keine Lücke, kein Wachs. Diese Stiefel waren heute Nacht nicht in der Speisekammer."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_lauf",
+   "art": "schloss",
+   "titel": "Siebenundvierzig Stufen",
+   "text": [
+    "Du zählst mit. Im Dunkeln schaffst du alle zwei Sekunden eine Stufe, schneller geht es nicht. Wie viele Sekunden brauchst du für alle siebenundvierzig?"
+   ],
+   "hilfen": [
+    "Eine Stufe hat der Frost geholt. Du rechnest mit siebenundvierzig.",
+    "Zweimal siebenundvierzig.",
+    "Vierundneunzig."
+   ],
+   "geloest": [
+    "„Vierundneunzig!“, ruft Berfin von oben. „In der Zeit ist das Licht einmal fast bis zur Venus geflogen!“ Dino ruft zurück, ob man das bitte auch in Metern haben könne."
+   ],
+   "loesung": "94"
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_vorwurf5",
+   "text": "Finde heraus, was sie Jonas vorwerfen.",
+   "hilfen": [
+    "Elif sitzt an der Festtafel und schreibt auf eine Serviette."
+   ],
+   "fertig": [
+    "gw_verdacht"
+   ]
+  },
+  {
+   "id": "z_gruen5",
+   "text": "Wer trägt sonst noch Grün?",
+   "hilfen": [
+    "An der Fotowand hängt ein Gruppenbild."
+   ],
+   "wenn": [
+    "gw_verdacht"
+   ],
+   "fertig": [
+    "gw_zwei_gruen"
+   ]
+  },
+  {
+   "id": "z_stiefel5",
+   "text": "Prüf die Stiefel.",
+   "hilfen": [
+    "Henrik weiß, wie man Fährten liest. Frag ihn, wie man Schuhe vergleicht.",
+    "Lass alle durch den Ruß am Kamin laufen. Dann sieh dir Jonas’ Absätze an."
+   ],
+   "wenn": [
+    "gw_verdacht"
+   ],
+   "fertig": [
+    "gw_jonas_sohle"
+   ]
+  },
+  {
+   "id": "z_zeit5",
+   "text": "Prüf die Zeit.",
+   "hilfen": [
+    "Frag Jonas, mit wem er telefoniert hat. Amar war später auch an der dritten Zinne.",
+    "Geh auf der Wendeltreppe die Stufen ab."
+   ],
+   "wenn": [
+    "gw_verdacht"
+   ],
+   "fertig": [
+    "gw_lukas",
+    "gw_lauf"
+   ]
+  },
+  {
+   "id": "z_verteidigen5",
+   "text": "Verteidige Jonas.",
+   "hilfen": [
+    "Geh zu Elif an die Festtafel. Alle hören zu."
+   ],
+   "wenn": [
+    "gw_zwei_gruen",
+    "gw_jonas_sohle",
+    "gw_lukas",
+    "gw_lauf"
+   ],
+   "fertig": [
+    "gw_freispruch"
+   ]
+  },
+  {
+   "id": "z_schuhe5",
+   "text": "Eine Sache noch. Sieh zum Kamin.",
+   "hilfen": [
+    "Dort stehen zwanzig Paar Schuhe zum Trocknen."
+   ],
+   "wenn": [
+    "ereignis:das_wort"
+   ],
+   "fertig": [
+    "gw_merles_stiefel"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "torhaus_tuer",
+   "fehlt": [
+    "Immer noch zu. Du hast trotzdem noch einmal gedrückt. Man drückt immer noch einmal."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  },
+  {
+   "id": "burgtor",
+   "fehlt": [
+    "Zu. Der Frost hat das Schloss mit weißen Farnen bemalt."
+   ],
+   "zu": [
+    "g_nie"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "das_wort",
+   "zeilen": [
+    "Es ist so still, dass man die Erbsen tauen hört. Dann steht Jonas auf, in Socken mit kleinen Uhren.",
+    {
+     "wer": "jonas",
+     "text": "Leute."
+    },
+    "Er holt Luft. Er sieht dich an. Du nickst.",
+    {
+     "wer": "jonas",
+     "text": "Ich bin arbeitslos. Seit Juni. Ich habe euer Geld für meine Wohnung genommen. Ich wollte es zurückgeben, bevor es einer merkt, und dann habe ich so gut geplant, dass ich am Ende nur noch geplant habe."
+    },
+    {
+     "wer": "jonas",
+     "text": "So. Jetzt habe ich es gesagt. Es ist gar kein langes Wort."
+    },
+    "Niemand weiß, was man da sagt. Darum macht Tomasz das Einzige, was er kann. Er stellt ihm einen Teller hin.",
+    {
+     "wer": "paulina",
+     "text": "Neunzehn mal fünfundfünfzig. Minus eins. Ich will meins nicht zurück."
+    },
+    {
+     "wer": "derya",
+     "text": "Minus zwei."
+    },
+    {
+     "wer": "kamil",
+     "text": "Na ja. Drei."
+    },
+    {
+     "wer": "jonas",
+     "text": "Nein. Ihr bekommt es alle wieder. Mit Plan. Aber …"
+    },
+    "Er schluckt. „Wofür ruft ihr mich denn an, wenn ich keinen mehr habe?“",
+    {
+     "wer": "emre",
+     "text": "Weil du drangehst, du Idiot."
+    },
+    "Dann lacht einer, und dann weint einer, und bei Jonas ist es beides zugleich. Rojda nimmt nichts davon auf. Manches gehört nur in den Raum, in dem es passiert."
+   ],
+   "wenn": [
+    "gw_freispruch"
+   ],
+   "titel": "Das Wort",
+   "zu": [
+    16.5,
+    15.5
+   ],
+   "personen": {
+    "jonas": [
+     11.5,
+     14.5
+    ],
+    "merle": [
+     4.5,
+     18.5
+    ],
+    "lejla": [
+     3.5,
+     18.5
+    ]
+   }
+  },
+  {
+   "id": "stiefel_am_feuer",
+   "zeilen": [
+    "Außen am linken Absatz ist eine Lücke. In der Rille daneben sitzt ein heller Rand, hart wie eine Fingernagelkante. Du riechst daran. Honig.",
+    "Hinter dir lachen sie. Jemand hat Jonas eine Papierkrone aufgesetzt. Es ist deine.",
+    "Aus dem Sessel sieht dir der Burgwart zu. Er hat die Brille auf, und er sagt nichts. Er schüttelt nur ganz langsam den Kopf. Noch nicht, heißt das. Bitte noch nicht."
+   ],
+   "wenn": [
+    "gw_merles_stiefel"
+   ],
+   "gibt": [
+    "m_ende5"
+   ],
+   "titel": "Das letzte Paar"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "format": "geschichte/1",
+ "titel": "Die andere Hälfte",
+ "untertitel": "Eine Geschichte in acht Akten",
+ "text": "Du übernimmst eine alte Detektei. Alle ihre Fälle sind gelöst. Trotzdem endet jedes Dienstbuch mit demselben Satz: Etwas fehlt.",
+ "teile": [
+  {
+   "id": "prolog",
+   "bild": "brandt",
+   "kapitel": [
+    "geschichte_01"
+   ],
+   "titel": "Prolog",
+   "untertitel": "Der verschlossene Schrank",
+   "datum": "Heute, ein Montag im November",
+   "text": "Ein Schreibtisch, ein Dienstausweis, ein Schlüsselbund. Und ein Schrank, zu dem kein Schlüssel passt."
+  },
+  {
+   "id": "schlosskeller",
+   "bild": "schneider",
+   "kapitel": [
+    "schlosskeller",
+    "geschichte_02"
+   ],
+   "akte": "schlosskeller",
+   "titel": "Spuk im Schlosskeller",
+   "untertitel": "Herr Schneider und die Schatulle",
+   "datum": "Heute, ein Samstag im November",
+   "text": "Eine Geburtstagsfeier, ein Stromausfall, ein Schlag im Dunkeln. Und eine Nachricht, die mitten im Satz aufhört."
+  },
+  {
+   "id": "gewoelbe",
+   "bild": "burgwart",
+   "kapitel": [
+    "gewoelbe",
+    "geschichte_03"
+   ],
+   "akte": "gewoelbe",
+   "titel": "Spuk im Gewölbe",
+   "untertitel": "Der Burgwart und der Taler",
+   "datum": "Heute, eine Woche später",
+   "text": "Wieder eine Feier, wieder ein halber Satz. Einmal ist Zufall. Zweimal ist eine Handschrift."
+  },
+  {
+   "id": "ravensmoor",
+   "bild": "edmund",
+   "kapitel": [
+    "ravensmoor",
+    "geschichte_04"
+   ],
+   "akte": "ravensmoor",
+   "titel": "Ravensmoor",
+   "untertitel": "Aus dem Dienstbuch Vale",
+   "datum": "Oktober 1891",
+   "text": "Der erste Fall der Detektei. Ein Dinner im Moor, ein Anwalt mit einer kleinen Schere und ein Brief, von dem nur die Mitte übrig ist."
+  },
+  {
+   "id": "siegel",
+   "bild": "morgenroth",
+   "kapitel": [
+    "siegel",
+    "geschichte_05"
+   ],
+   "akte": "siegel",
+   "titel": "Das rote Siegel",
+   "untertitel": "Aus dem Dienstbuch Brandt",
+   "datum": "April 1927",
+   "text": "Eine Grabung in der Wüste, ein Fluch für die Zeitung und eine freundliche Dame, die für jeden ein Bild schnitt."
+  },
+  {
+   "id": "nachtexpress",
+   "bild": "lindqvist",
+   "kapitel": [
+    "nachtexpress",
+    "geschichte_06"
+   ],
+   "akte": "nachtexpress",
+   "titel": "Nachtexpress",
+   "untertitel": "Brandt macht noch einmal Urlaub",
+   "datum": "Dezember 1931",
+   "text": "Ein Zug im Schnee, ein Bankier mit einem Geheimnis und ein Telegramm, das zu früh endet."
+  },
+  {
+   "id": "sendeschluss",
+   "bild": "quast",
+   "kapitel": [
+    "sendeschluss",
+    "geschichte_07"
+   ],
+   "akte": "sendeschluss",
+   "titel": "Sendeschluss",
+   "untertitel": "Aus dem Dienstbuch Lenz",
+   "datum": "Januar 1961",
+   "text": "Ein Krimi, live gesendet. Der Autor kannte das Ende. Jemand hat es ihm abgeschnitten."
+  },
+  {
+   "id": "blue_palm",
+   "bild": "lucky",
+   "kapitel": [
+    "blue_palm",
+    "geschichte_08"
+   ],
+   "akte": "blue_palm",
+   "titel": "Blue Palm",
+   "untertitel": "Lenz fährt zur Erholung nach Florida",
+   "datum": "Juli 1986",
+   "text": "Ein Motel, ein Sturm und ein Tonband, auf dem vier Minuten fehlen."
+  },
+  {
+   "id": "abendfrieden",
+   "bild": "halm",
+   "kapitel": [
+    "abendfrieden",
+    "geschichte_09"
+   ],
+   "akte": "abendfrieden",
+   "titel": "Mord im Abendfrieden",
+   "untertitel": "Dein eigener erster Fall",
+   "datum": "Der letzte August",
+   "text": "Du hast diesen Fall längst gelöst. Jetzt liest du deine eigene Akte und merkst: Auch dir fehlt eine Hälfte."
+  },
+  {
+   "id": "finale",
+   "bild": "marcy",
+   "kapitel": [
+    "geschichte"
+   ],
+   "titel": "Live auf der Tannenhöhe",
+   "untertitel": "Das Finale",
+   "datum": "Heute, Silvester",
+   "text": "Eis auf der Straße, Kameras im Haus und acht halbe Blätter auf acht Stühlen. Um Mitternacht geht das Rotlicht an."
+  }
+ ]
+}

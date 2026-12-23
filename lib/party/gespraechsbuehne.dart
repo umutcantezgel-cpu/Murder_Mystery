@@ -33,37 +33,49 @@ class Gespraechsbuehne extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final breit = MRahmen.doppelseite(context);
-            final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
-            final klein = gross * 0.8;
-            final akzent = context.farben.akzent;
-            return Stack(
-              clipBehavior: Clip.none,
-              children: [
-                if (partner case final p?)
-                  Positioned(
-                    right: breit ? 0 : -klein * 0.3,
-                    bottom: 0,
-                    child: ColorFiltered(
-                      colorFilter: ColorFilter.mode(Color.lerp(context.farben.grund, Colors.white, 0.42)!, BlendMode.modulate),
-                      child: Transform.flip(flipX: true, child: LebendesPortrait(key: ValueKey('hoert-${p.hashCode}'), look: p, size: klein, kante: partnerFarbe, accent: partnerFarbe ?? akzent)),
-                    ),
-                  ),
-                Positioned(
-                  left: partner == null && !breit ? (box.maxWidth - gross) / 2 : (breit ? box.maxWidth * 0.03 : -gross * 0.1),
-                  bottom: 0,
-                  child: AnimatedSwitcher(
-                    duration: MBewegung.schnell(context),
-                    child: LebendesPortrait(key: ValueKey('spricht-${sprecher.hashCode}'), look: sprecher, size: gross, stimmung: stimmung, spricht: spricht, kante: farbe, accent: farbe ?? akzent),
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final breit = MRahmen.doppelseite(context);
+        final gross = breit ? (box.maxHeight * 0.95).clamp(80.0, 620.0) : (box.maxHeight * 0.98).clamp(60.0, box.maxWidth * 1.02);
+        final klein = gross * 0.8;
+        final akzent = context.farben.akzent;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            if (partner case final p?)
+              Positioned(
+                right: breit ? 0 : -klein * 0.3,
+                bottom: 0,
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.mode(Color.lerp(context.farben.grund, Colors.white, 0.42)!, BlendMode.modulate),
+                  child: Transform.flip(
+                    flipX: true,
+                    child: LebendesPortrait(key: ValueKey('hoert-${p.hashCode}'), look: p, size: klein, kante: partnerFarbe, accent: partnerFarbe ?? akzent),
                   ),
                 ),
-              ],
-            );
-          },
-        ),
-      );
+              ),
+            Positioned(
+              left: partner == null && !breit ? (box.maxWidth - gross) / 2 : (breit ? box.maxWidth * 0.03 : -gross * 0.1),
+              bottom: 0,
+              child: AnimatedSwitcher(
+                layoutBuilder: mBlendstapel,
+                duration: MBewegung.schnell(context),
+                child: LebendesPortrait(
+                  key: ValueKey('spricht-${sprecher.hashCode}'),
+                  look: sprecher,
+                  size: gross,
+                  stimmung: stimmung,
+                  spricht: spricht,
+                  kante: farbe,
+                  accent: farbe ?? akzent,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Mehrere Leute nebeneinander, groß im Bild. Wer nicht [hell] ist, steht im Dunkeln.
@@ -74,60 +86,60 @@ class Personenreihe extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final n = leute.length;
-            if (n == 0) return const SizedBox.shrink();
-            // Wo es hoch und schmal ist, stehen sie in zwei Reihen, die hintere höher.
-            final zwei = n > 3 && box.maxHeight > box.maxWidth * 0.8;
-            final hinten = zwei ? (n / 2).ceil() : 0;
-            final gross = <double>[];
-            final stellen = <Offset>[];
-            void reihe(int zahl, double hoehe, double unten) {
-              // Die Schultern überlappen sich um ein gutes Drittel.
-              final g = hoehe.clamp(40.0, box.maxWidth / (0.62 * (zahl - 1) + 1) * (zahl > 5 ? 1.25 : 1.08));
-              final schritt = zahl == 1 ? 0.0 : ((box.maxWidth - g) / (zahl - 1)).clamp(0.0, g * 0.74);
-              final links = (box.maxWidth - g - schritt * (zahl - 1)) / 2;
-              for (var i = 0; i < zahl; i++) {
-                gross.add(g);
-                stellen.add(Offset(links + schritt * i, unten + (i.isEven ? 0 : g * 0.05)));
-              }
-            }
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final n = leute.length;
+        if (n == 0) return const SizedBox.shrink();
+        // Wo es hoch und schmal ist, stehen sie in zwei Reihen, die hintere höher.
+        final zwei = n > 3 && box.maxHeight > box.maxWidth * 0.8;
+        final hinten = zwei ? (n / 2).ceil() : 0;
+        final gross = <double>[];
+        final stellen = <Offset>[];
+        void reihe(int zahl, double hoehe, double unten) {
+          // Die Schultern überlappen sich um ein gutes Drittel.
+          final g = hoehe.clamp(40.0, box.maxWidth / (0.62 * (zahl - 1) + 1) * (zahl > 5 ? 1.25 : 1.08));
+          final schritt = zahl == 1 ? 0.0 : ((box.maxWidth - g) / (zahl - 1)).clamp(0.0, g * 0.74);
+          final links = (box.maxWidth - g - schritt * (zahl - 1)) / 2;
+          for (var i = 0; i < zahl; i++) {
+            gross.add(g);
+            stellen.add(Offset(links + schritt * i, unten + (i.isEven ? 0 : g * 0.05)));
+          }
+        }
 
-            if (zwei) {
-              reihe(hinten, box.maxHeight * 0.52, 0);
-              // Die vordere Reihe steht so tief, dass die Gesichter dahinter frei bleiben.
-              final g = gross.first;
-              for (var i = 0; i < hinten; i++) {
-                stellen[i] += Offset(0, g * 0.78);
-              }
-              reihe(n - hinten, box.maxHeight * 0.54, 0);
-            } else {
-              reihe(n, box.maxHeight * 0.92, 0);
-            }
-            // Erst die hintere Reihe, dann von außen nach innen: Die Mitte steht vorn.
-            double abstand(int i) => zwei ? (i < hinten ? (i - (hinten - 1) / 2).abs() + 100 : (i - hinten - (n - hinten - 1) / 2).abs()) : (i - (n - 1) / 2).abs();
-            final folge = [for (var i = 0; i < n; i++) i]..sort((a, b) => abstand(b).compareTo(abstand(a)));
-            final dunkel = Color.lerp(context.farben.grund, Colors.white, 0.2)!;
-            return Stack(
-              clipBehavior: Clip.none,
-              children: [
-                for (final i in folge)
-                  Positioned(
-                    left: stellen[i].dx,
-                    bottom: stellen[i].dy,
-                    child: TweenAnimationBuilder<double>(
-                      tween: Tween(end: leute[i].hell ? 1 : 0),
-                      duration: MBewegung.normal(context),
-                      builder: (context, t, kind) => ColorFiltered(colorFilter: ColorFilter.mode(Color.lerp(dunkel, Colors.white, t)!, BlendMode.modulate), child: kind),
-                      child: LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-      );
+        if (zwei) {
+          reihe(hinten, box.maxHeight * 0.52, 0);
+          // Die vordere Reihe steht so tief, dass die Gesichter dahinter frei bleiben.
+          final g = gross.first;
+          for (var i = 0; i < hinten; i++) {
+            stellen[i] += Offset(0, g * 0.78);
+          }
+          reihe(n - hinten, box.maxHeight * 0.54, 0);
+        } else {
+          reihe(n, box.maxHeight * 0.92, 0);
+        }
+        // Erst die hintere Reihe, dann von außen nach innen: Die Mitte steht vorn.
+        double abstand(int i) => zwei ? (i < hinten ? (i - (hinten - 1) / 2).abs() + 100 : (i - hinten - (n - hinten - 1) / 2).abs()) : (i - (n - 1) / 2).abs();
+        final folge = [for (var i = 0; i < n; i++) i]..sort((a, b) => abstand(b).compareTo(abstand(a)));
+        final dunkel = Color.lerp(context.farben.grund, Colors.white, 0.2)!;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            for (final i in folge)
+              Positioned(
+                left: stellen[i].dx,
+                bottom: stellen[i].dy,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: leute[i].hell ? 1 : 0),
+                  duration: MBewegung.normal(context),
+                  builder: (context, t, kind) => ColorFiltered(colorFilter: ColorFilter.mode(Color.lerp(dunkel, Colors.white, t)!, BlendMode.modulate), child: kind),
+                  child: LebendesPortrait(look: leute[i].look, size: gross[i], kante: leute[i].farbe, accent: leute[i].farbe ?? context.farben.akzent),
+                ),
+              ),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Der Name wie eine Bauchbinde: schräger Balken mit der Farbe der Figur, daneben leise [dazu].
@@ -152,17 +164,31 @@ class Bauchbinde extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (farbe case final g?) ColoredBox(color: g, child: SizedBox(width: 10, height: breit ? 40 : 32)),
+              if (farbe case final g?)
+                ColoredBox(
+                  color: g,
+                  child: SizedBox(width: 10, height: breit ? 40 : 32),
+                ),
               Flexible(
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(12, 3, breit ? 28 : 22, 4),
-                  child: Text(name, style: MRohSchrift.knopf.copyWith(fontSize: breit ? 27 : 21, color: f.grund)),
+                  child: Text(
+                    name,
+                    style: MRohSchrift.knopf.copyWith(fontSize: breit ? 27 : 21, color: f.grund),
+                  ),
                 ),
               ),
             ],
           ),
         ),
-        if (dazu case final d?) Text(d, style: context.schrift.leise.copyWith(fontSize: breit ? 18 : 15, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)])),
+        if (dazu case final d?)
+          Text(
+            d,
+            style: context.schrift.leise.copyWith(
+              fontSize: breit ? 18 : 15,
+              shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)],
+            ),
+          ),
       ],
     );
   }
@@ -212,7 +238,12 @@ class _GesprochenesState extends State<Gesprochenes> {
             widget.text,
             still: true,
             zeichenProSekunde: 75,
-            stil: MRohSchrift.erzaehler.copyWith(fontSize: widget.groesse ?? (breit ? 28 : 21), height: 1.36, fontStyle: MKlareSchrift.kursive, shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)]),
+            stil: MRohSchrift.erzaehler.copyWith(
+              fontSize: widget.groesse ?? (breit ? 28 : 21),
+              height: 1.36,
+              fontStyle: MKlareSchrift.kursive,
+              shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 10)],
+            ),
             onFertig: () {
               _laeuft = false;
               _melde();
@@ -243,15 +274,20 @@ class Merksatz extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: MMass.s8),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(padding: const EdgeInsets.only(top: 3, right: 10), child: Icon(Icons.edit_rounded, size: 17, color: context.farben.akzent)),
-            Expanded(child: Text(text, style: context.schrift.text.copyWith(color: context.farben.akzentHell))),
-          ],
+    padding: const EdgeInsets.only(top: MMass.s8),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 3, right: 10),
+          child: Icon(Icons.edit_rounded, size: 17, color: context.farben.akzent),
         ),
-      );
+        Expanded(
+          child: Text(text, style: context.schrift.text.copyWith(color: context.farben.akzentHell)),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Eine Person zum Antippen: Porträt, Name und eine Zeile dazu.
@@ -268,37 +304,49 @@ class PersonenZeile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        container: true,
-        button: onTap != null,
-        child: MBlatt(
-          randFarbe: farbe,
-          padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
-          onTap: onTap,
-          child: Row(
-            children: [
-              ExcludeSemantics(child: MPortrait(look: look, groesse: 62, akzent: farbe)),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    MGanzeWorte(name, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 19)),
-                    if (dazu case final d? when d.isNotEmpty) MGanzeWorte(d, stil: MPapierSchrift.leise.copyWith(fontSize: 16)),
-                  ],
-                ),
-              ),
-              if (onTap != null || erledigt) Icon(erledigt ? Icons.check_rounded : symbol, size: 24, color: erledigt ? context.farben.akzent : context.farben.papierLeise),
-            ],
+    container: true,
+    button: onTap != null,
+    child: MBlatt(
+      randFarbe: farbe,
+      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+      onTap: onTap,
+      child: Row(
+        children: [
+          ExcludeSemantics(
+            child: MPortrait(look: look, groesse: 62, akzent: farbe),
           ),
-        ),
-      );
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                MGanzeWorte(name, stil: MPapierSchrift.ueberschrift.copyWith(fontSize: 19)),
+                if (dazu case final d? when d.isNotEmpty) MGanzeWorte(d, stil: MPapierSchrift.leise.copyWith(fontSize: 16)),
+              ],
+            ),
+          ),
+          if (onTap != null || erledigt) Icon(erledigt ? Icons.check_rounded : symbol, size: 24, color: erledigt ? context.farben.akzent : context.farben.papierLeise),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Reihum wandert das Gerät: Die Figur steht groß da, der Satz sagt, wer es bekommt, und erst
 /// der Knopf dieser Person zeigt, was nur sie sehen darf.
 class GeraetAn extends StatelessWidget {
-  const GeraetAn({super.key, required this.sitzung, required this.rolle, this.marke, required this.text, required this.zeigen, this.zeigenKey, required this.onZeigen, required this.onZurueck});
+  const GeraetAn({
+    super.key,
+    required this.sitzung,
+    required this.rolle,
+    this.marke,
+    required this.text,
+    required this.zeigen,
+    this.zeigenKey,
+    required this.onZeigen,
+    required this.onZurueck,
+  });
 
   final PartySitzung sitzung;
   final String rolle;
@@ -311,16 +359,16 @@ class GeraetAn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PartySzene(
-        kulisse: 3,
-        offen: 0.75,
-        marke: marke,
-        figuren: Gespraechsbuehne(sprecher: sitzung.figurAussehen(rolle), farbe: sitzung.figurFarbe(rolle), stimmung: PortraitStimmung.freundlich),
-        aktionen: [
-          PartyKnopf(text: sitzung.ui('ui.allgemein.zurueck'), haupt: false, onPressed: onZurueck),
-          PartyKnopf(key: zeigenKey, text: zeigen, icon: Icons.visibility_rounded, onPressed: onZeigen),
-        ],
-        text: MGanzeWorte(text, stil: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 58 : 34, height: 1.02)),
-      );
+    kulisse: 3,
+    offen: 0.75,
+    marke: marke,
+    figuren: Gespraechsbuehne(sprecher: sitzung.figurAussehen(rolle), farbe: sitzung.figurFarbe(rolle), stimmung: PortraitStimmung.freundlich),
+    aktionen: [
+      PartyKnopf(text: sitzung.ui('ui.allgemein.zurueck'), haupt: false, onPressed: onZurueck),
+      PartyKnopf(key: zeigenKey, text: zeigen, icon: Icons.visibility_rounded, onPressed: onZeigen),
+    ],
+    text: MGanzeWorte(text, stil: context.schrift.titel.copyWith(fontSize: MRahmen.doppelseite(context) ? 58 : 34, height: 1.02)),
+  );
 }
 
 /// Was du sagen kannst: ein schräger Balken mit dem ganzen Satz, auf Wunsch mit Zeichen und
@@ -379,7 +427,10 @@ class _AntwortbalkenState extends State<Antwortbalken> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (widget.haltung case final h?) Text(h, style: MRohSchrift.knopf.copyWith(fontSize: 14, color: _nah ? f.signalAuf : f.akzent)),
-                      Text(widget.text, style: context.schrift.text.copyWith(fontSize: breit ? 19 : 17, height: 1.25, color: auf)),
+                      Text(
+                        widget.text,
+                        style: context.schrift.text.copyWith(fontSize: breit ? 19 : 17, height: 1.25, color: auf),
+                      ),
                     ],
                   ),
                 ),

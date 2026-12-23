@@ -395,7 +395,7 @@ class _AbendNeuSeiteState extends State<AbendNeuSeite> {
                 ],
                 child: AnimatedSwitcher(
                   duration: MBewegung.normal(context),
-                  layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...vorher, ?aktuell]),
+                  layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...mVorher(aktuell, vorher), ?aktuell]),
                   child: KeyedSubtree(key: ValueKey(_schritt), child: _inhalt(context, l)),
                 ),
               ),
@@ -648,7 +648,12 @@ class _WeiseKarte extends StatelessWidget {
                 ),
               );
               if (schmal) return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bild, worte]);
-              return Stack(children: [Positioned(left: 0, top: 0, bottom: 0, child: bild), Padding(padding: const EdgeInsets.only(left: 104), child: worte)]);
+              return Stack(
+                children: [
+                  Positioned(left: 0, top: 0, bottom: 0, child: bild),
+                  Padding(padding: const EdgeInsets.only(left: 104), child: worte),
+                ],
+              );
             },
           ),
         ),
@@ -810,7 +815,7 @@ class _AkteVorschauState extends State<_AkteVorschau> {
     final akte = widget.akte, lage = _lagen[akte.id];
     return AnimatedSwitcher(
       duration: MBewegung.normal(context),
-      layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...vorher, ?aktuell]),
+      layoutBuilder: (aktuell, vorher) => Stack(alignment: Alignment.topCenter, children: [...mVorher(aktuell, vorher), ?aktuell]),
       child: Column(
         key: ValueKey((akte.id, lage != null)),
         crossAxisAlignment: CrossAxisAlignment.stretch,

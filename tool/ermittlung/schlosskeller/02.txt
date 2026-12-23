@@ -1,0 +1,872 @@
+@kapitel minuten=50 start=ost_eingang zeit=nacht ende=ereignis:gesicht_wieder braucht=f_kerzen nimmt=f_steckdose,f_sprung,f_schatulle,f_plan,f_tuer_schaden,f_streit_olli,f_quittung
+# Zwei Minuten
+= Two Minutes
+* Neunzehn Gäste, ein Schlag, und alle haben nichts gesehen.
+= Nineteen guests, one blow, and nobody saw a thing.
+
+@vorspann
+Drei Minuten nach zwölf. Das Licht brennt wieder, aber es brennt anders. Heller als vorher, und niemand mag darin stehen.
+= Three minutes past twelve. The light is back on, but it is a different light. Brighter than before, and nobody likes standing in it.
+Tim hat die Sicherung wieder hineingedreht. Damir hat eine Teekanne fallen lassen. Und Serkan ist über zwei Bänke gesprungen, weil jemand auf dem Boden lag.
+= Tim has screwed the fuse back in. Damir has dropped a teapot. And Serkan has jumped over two benches, because somebody was lying on the floor.
+Jetzt sitzt Herr Schneider auf einer Kiste, hält sich ein Geschirrtuch voller Eiswürfel an den Kopf und schimpft. Das ist die gute Nachricht. Wer schimpft, dem geht es besser.
+= Now Mr. Schneider is sitting on a crate, holding a tea towel full of ice cubes to his head and grumbling. That is the good news. A man who grumbles is on the mend.
+Die Kopfhörer hängen dir noch um den Hals. Darin spielt Baran leise für niemanden.
+= The headphones are still hanging around your neck. In them, Baran’s music is playing softly to nobody.
+
+@abspann
+Du schreibst die Uhrzeit in dein Notizbuch. Kurz vor eins. Bis sieben sind es sechs Stunden.
+= You write the time in your notebook. Just before one. Six hours until seven.
+Neunzehn Leute sitzen in diesem Keller. Einer davon hat einen Schlüsselbund, der ihm nicht gehört. Und einer hatte heute Nacht zwei Gesichter.
+= Nineteen people are sitting in this cellar. One of them has a bunch of keys that isn’t theirs. And one of them had two faces tonight.
+Mit den zwei Gesichtern fängst du an.
+= You start with the two faces.
+
+@personen schneider=hinter_theke_west serkan=11.5/10.5 enes=hinter_theke_mitte tim=am_sicherungskasten tugba=vor_theke emine=13.5/15.5 fatma=13.5/14.5 johanna=am_rechten_buffet can=ost_bank zeynep=ost_tafel_ost olli=west_bank_sued kaan=west_tafel_sued ahmet=am_kamin leyla=16.5/12.5 aylin=ost_tafel_west baran=unter_notausgang hakan=saalmitte selin=16.5/15.5 dilara=13.5/16.5 murat=am_eiskuebel meryem=west_bank_west
+
+// ------------------------------------------------------------- Fakten
+@fakt f_tatort ding bleibt
+# Der Kerzenständer auf dem Boden
+= The candlestick on the floor
+Er liegt vor der Anrichte. Ein Arm ist verbogen. Eine Kerze steckt noch, eine ist zerbrochen, die dritte ist unter die Spüle gerollt. Jemand hat ihn benutzt und dann fallen gelassen.
+= It is lying in front of the sideboard. One arm is bent. One candle is still in its holder, one is broken, the third has rolled under the sink. Somebody used it and then dropped it.
+@fakt f_wachs ding bleibt
+# Eine Spur aus rotem Wachs
+= A trail of red wax
+Die Tropfen führen von der Anrichte zur Theken-Klappe am Westende. Sie werden kleiner und hören dann auf. Wer den Ständer hielt, ging danach nach links hinaus. Oder kam von dort.
+= The drops lead from the sideboard to the counter flap at the west end. They get smaller and then stop. Whoever held the candlestick then went out to the left. Or came from there.
+@fakt f_guertel ding bleibt
+# Der abgerissene Schlüsselring
+= The torn-off key ring
+Am Gürtel von Herrn Schneider hängt nur noch eine leere Lederschlaufe. Die Naht ist gerissen, nicht geschnitten. Der ganze Bund ist weg: Tor, Hoftür, Schlüsselkasten.
+= Only an empty leather loop is left on Mr. Schneider’s belt. The seam is torn, not cut. The whole bunch is gone: gate, yard door, key cabinet.
+@fakt f_gesicht aussage bleibt
+# Ein grünes Gesicht
+= A green face
+Herr Schneider erinnert sich an die Vorratstür. Er machte sie auf, und im Dunkeln schwebte ein leuchtendes Gesicht. Ohne Körper. Danach weiß er nichts mehr.
+= Mr. Schneider remembers the storeroom door. He opened it, and a glowing face was floating in the dark. Without a body. After that he remembers nothing.
+@fakt f_beule aussage bleibt
+# Serkans Befund
+= Serkan’s findings
+Eine Beule links über dem Ohr, sonst nichts. Ein einziger Schlag, nicht besonders fest. Serkan meint: „Das war kein Kämpfer. Das war jemand, der sich erschrocken hat.“
+= A bump on the left, above the ear, nothing else. A single blow, not very hard. Serkan thinks: “That wasn’t a fighter. That was somebody who got a fright.”
+@fakt f_tor aussage bleibt
+# Bis sieben kommt niemand hinaus
+= Nobody gets out before seven
+Beide Türen nach draußen sind abgeschlossen, Empfang gibt es unten keinen. Um sieben kommt die Kollegin von Herrn Schneider. Sie hat den zweiten Schlüssel.
+= Both doors to the outside are locked, and there is no signal down here. At seven Mr. Schneider’s colleague will come. She has the second key.
+@fakt f_leuchtspur ding bleibt
+# Fünf leuchtende Finger
+= Five glowing fingers
+Im dunklen Vorratsraum leuchtet auf der Innenseite der Tür ein Handabdruck, blassgrün. Bei Licht ist er unsichtbar. Es ist eine linke Hand.
+= In the dark storeroom a handprint glows on the inside of the door, pale green. With the light on it is invisible. It is a left hand.
+@fakt f_marzipan ding bleibt
+# Der Torte fehlt etwas
+= The cake is missing something
+Aus der Rückseite der Torte ist ein Stück Zuckerguss gebrochen, etwa so groß wie ein Daumen. Um halb elf war sie noch ganz. Jemand hat hier gewartet und Hunger bekommen.
+= A piece of icing about the size of a thumb has been broken off the back of the cake. At half past ten it was still whole. Somebody was waiting in here and got hungry.
+@fakt f_splitter ding bleibt
+# Ein flacher Glassplitter
+= A flat splinter of glass
+Er lag an der Theken-Klappe, nicht größer als ein Reiskorn. Die zerbrochene Teekanne ist aus Porzellan. Dieser Splitter ist klar, flach und sehr alt.
+= It was lying by the counter flap, no bigger than a grain of rice. The broken teapot is china. This splinter is clear, flat and very old.
+@fakt f_steckdose_tot ding bleibt
+# Die geschmolzene Steckdosenleiste
+= The melted power strip
+Vier Stecker stecken noch darin: Kaffeemaschine, Teekocher, Tims Ladegerät und ein Kabel, das bis in den Ostsaal führt. Das Weihnachtsklebeband ist braun.
+= Four plugs are still in it: coffee machine, tea urn, Tim’s charger and a cable that runs all the way to the east hall. The Christmas tape has turned brown.
+@fakt f_baran_kabel aussage bleibt
+# Das vierte Kabel
+= The fourth cable
+Es gehört zu Barans Verstärker. Er hat ihn um kurz vor zwölf lauter gedreht, damit du durch die Kopfhörer nichts hörst.
+= It belongs to Baran’s amplifier. Shortly before twelve he turned it up so that you would hear nothing through the headphones.
+@fakt f_dunkel aussage bleibt
+# Die Dunkelheit war Zufall
+= The darkness was an accident
+Tim hat um zwei Minuten vor zwölf die Kaffeemaschine eingeschaltet, für die Torte. Mit dem Verstärker zusammen war es zu viel. Niemand konnte wissen, dass das Licht ausgeht.
+= At two minutes to twelve Tim switched on the coffee machine, to go with the cake. Together with the amplifier it was too much. Nobody could have known that the light would go out.
+@fakt f_ohr_damir aussage bleibt amRand
+# Was Damir hörte
+= What Damir heard
+Er stand am Teekocher. Erst der Knall, dann quietschte neben ihm die Vorratstür. Erst danach rief jemand: „Hab ich dich!“
+= He was standing by the tea urn. First the bang, then the storeroom door squeaked right next to him. Only then did somebody shout: “Got you!”
+@fakt f_ohr_emine aussage bleibt
+# Was Emine hörte
+= What Emine heard
+Sie saß am linken Buffet. Jemand rief: „Stehen bleiben!“ Dann das Scheppern. Und gleich darauf klimperte etwas, ganz nah an ihr vorbei.
+= She was sitting by the buffet table on the left. Somebody shouted: “Stop right there!” Then the clatter. And right after that something jingled, passing very close to her.
+@fakt f_ohr_joanna aussage bleibt
+# Was Joanna hörte
+= What Joanna heard
+Sie zählt beim Fotografieren immer mit. Zwischen „Hab ich dich!“ und „Stehen bleiben!“ lagen etwa zwanzig Sekunden. Beide Male war es Herr Schneider.
+= She always counts when she takes photographs. There were about twenty seconds between “Got you!” and “Stop right there!”. Both times it was Mr. Schneider.
+@fakt f_ablauf gedanke bleibt
+# Zwei Minuten, der Reihe nach
+= Two minutes, in order
+Knall, Tür, der erste Ruf, zwanzig Sekunden Pause, der zweite Ruf, der Schlag, die Schlüssel. Zwischen den beiden Rufen ist etwas geschehen, das niemand erzählt.
+= Bang, door, the first shout, a twenty-second pause, the second shout, the blow, the keys. Between the two shouts something happened that nobody is telling.
+@fakt f_zwei_leute gedanke bleibt
+# Es waren zwei
+= There were two of them
+Im Vorratsraum wartete jemand mit leuchtendem Gesicht. Ihn rief Herr Schneider zuerst an. Der Schlag kam aber von der anderen Seite, von der Klappe. Das war eine zweite Person.
+= Somebody with a glowing face was waiting in the storeroom. He was the one Mr. Schneider shouted at first. But the blow came from the other side, from the flap. That was a second person.
+@fakt f_schluessel_hier gedanke bleibt
+# Der Schlüsselbund ist noch im Keller
+= The bunch of keys is still in the cellar
+Das Klimpern lief in den Buffetsaal hinein, nicht zum Tor. Serkan stand im Windfang und hat niemanden kommen sehen. Also sind die Schlüssel noch hier. Bei jemandem.
+= The jingling ran into the buffet hall, not towards the gate. Serkan was standing in the porch and saw nobody come. So the keys are still here. With somebody.
+@fakt f_samt ding bleibt amRand
+# Die Schatulle ist zugedeckt
+= The box is covered up
+In der Vitrine liegt das blaue Samttuch über der Schatulle, ordentlich eingeschlagen, als hätte sie jemand schlafen gelegt. Um neun Uhr lag sie noch offen da.
+= In the display case the blue velvet has been laid over the box and neatly tucked in, as if somebody had put it to bed. At nine o’clock it was still lying open to view.
+@fakt f_anhaenger aussage amRand
+# Der Messingring am Bund
+= The brass ring on the bunch
+Am Schlüsselbund hängt ein alter Ring aus Messing mit der Zahl neun. Herr Schneider hat ihn von seinem Vorgänger. Der hatte ihn auch schon von seinem.
+= On the bunch of keys hangs an old brass ring with the number nine. Mr. Schneider got it from his predecessor. Who had got it from his.
+@fakt f_kueche_luecke aussage bleibt amRand
+# Wer war wo?
+= Who was where?
+Um fünf vor zwölf sollten alle im Ostsaal sein. Tugba zählte zehn. Fünf fehlten ohne Erklärung: Can, Fatma, Ahmet, Olli und Wojtek.
+= At five to twelve everyone was supposed to be in the east hall. Tugba counted ten. Five were missing without explanation: Can, Fatma, Ahmet, Olli and Wojtek.
+
+// ------------------------------------------------------------- Stellen
+@stelle tatort ort=an_anrichte gibt=f_tatort
+# Vor der Anrichte
+= In front of the sideboard
+Hier ist es passiert. Der Kerzenständer liegt auf der Seite, daneben glänzt ein See aus geschmolzenem Eis. Jemand hat ein Stuhlkissen dazugelegt. Es ist sehr rührend und völlig nutzlos.
+= This is where it happened. The candlestick is lying on its side, next to a glistening lake of melted ice. Somebody has added a seat cushion. It is very touching and completely useless.
++griff wachs gibt=f_wachs
+# Den roten Tropfen folgen
+= Follow the red drops
+Du gehst in die Hocke. Tropfen, Tropfen, Pause, Tropfen. Du folgst ihnen hinter der Theke entlang, bis deine Nase an der Klappe ist. Tugba schreibt sich etwas auf.
+= You crouch down. Drop, drop, gap, drop. You follow them along behind the counter until your nose is at the flap. Tugba makes a note.
++griff kerze
+# Die Kerze unter der Spüle hervorholen
+= Get the candle out from under the sink
+Rot, handgezogen, auf der einen Seite platt. Du stellst sie auf die Anrichte. Sie steht schief, aber sie steht.
+= Red, hand-dipped, flattened on one side. You put it on the sideboard. It stands crooked, but it stands.
++griff wiegen
+# Den Ständer in die Hand nehmen
+= Pick up the candlestick
+Am liebsten greift man ihn unten am Schaft, mit der ganzen Faust. Dort ist die Politur stumpf. Jemand hat sehr fest zugedrückt.
+= You naturally grip it low on the stem, with your whole fist. The polish is dull there. Somebody squeezed very hard.
+
+@stelle klappe ort=theke_klappe
+# Die Theken-Klappe
+= The counter flap
+Ein Brett mit zwei Scharnieren am Westende der Theke. Hier endet die Wachsspur. Wer in die Küchenzeile will, muss hier durch oder ganz außen herum.
+= A board on two hinges at the west end of the counter. This is where the wax trail ends. Anyone who wants to get behind the counter has to come through here or go all the way round.
++griff boden gibt=f_splitter
+# Den Boden mit der flachen Hand abtasten
+= Feel the floor with the flat of your hand
+Etwas pikst. Du hebst den Finger ins Licht. Darauf glitzert ein winziges Stück Glas.
+= Something pricks. You hold your finger up to the light. A tiny piece of glass is glittering on it.
++griff scharnier
+# Die Klappe bewegen
+= Move the flap
+Sie ist lautlos. Damir hat sie heute Nachmittag geölt, mit Olivenöl.
+= It is silent. Damir oiled it this afternoon, with olive oil.
+
+@stelle vorratsraum ort=vorrat_innen wenn=f_gesicht
+# Der Vorratsraum von innen
+= Inside the storeroom
+Regale, eine nackte Glühbirne und ein Lichtschalter innen neben der Tür. Am Haken hängt eine Notlaterne, an die keiner gedacht hat.
+= Shelves, a bare bulb and a light switch inside, next to the door. An emergency lantern hangs on its hook. Nobody thought of it.
++griff licht gibt=f_leuchtspur
+# Das Licht ausschalten
+= Switch off the light
+Klick. Es wird schwarz. Du wartest, bis deine Augen aufgeben. Dann siehst du es, genau in Kopfhöhe: fünf Finger, blassgrün, wie Mondlicht.
+= Click. It goes black. You wait until your eyes give up. Then you see it, right at head height: five fingers, pale green, like moonlight.
+Von draußen fragt Sibel, warum es da drin schon wieder dunkel ist.
+= From outside Sibel asks why it is dark in there again.
++griff torte gibt=f_marzipan
+# Einmal um die Torte herumgehen
+= Walk once around the cake
+Von vorn ist sie ein Kunstwerk. Von hinten ist sie ein Tatort.
+= From the front it is a work of art. From behind it is a crime scene.
+
+@stelle steckdose ort=hinter_theke_ost gibt=f_steckdose_tot
+# Die Steckdosenleiste
+= The power strip
+Sie ist jetzt eher eine Skulptur. In der Mitte ist das Plastik weich geworden und in Falten erstarrt.
+= It is more of a sculpture now. In the middle the plastic has gone soft and set in folds.
++griff kabel
+# Dem vierten Kabel nachgehen
+= Trace the fourth cable
+Es läuft an der Wand entlang, durch die Tür in den Ostsaal und endet unter Barans Mischpult. Unterwegs trägt es zwei Wimpel und einen Zettel: Bitte nicht stolpern.
+= It runs along the wall, through the door into the east hall and ends under Baran’s mixing desk. On the way it carries two pennants and a note: Please don’t trip.
+
+@stelle sicherungen ort=am_sicherungskasten
+# Der Sicherungskasten
+= The fuse box
+Tim hat die Hauptsicherung ersetzt, die Klappe steht offen. Unter dem Zettel „Finger weg“ hat jemand ergänzt: Entschuldigung.
+= Tim has replaced the main fuse, and the door is open. Under the note “Hands off” somebody has added: Sorry.
++griff zaehlen
+# Die Sicherungen zählen
+= Count the fuses
+Acht Stück. Eine ist neu, sieben sind älter als Herr Schneider. Sie hängen alle an derselben Leitung. Darum war es überall gleichzeitig dunkel.
+= Eight. One is new, seven are older than Mr. Schneider. They all hang on the same line. That is why it went dark everywhere at once.
+
+@stelle tor ort=am_aussentor
+# Das Außentor
+= The outer gate
+Du drückst die Klinke. Du ziehst. Du drückst noch einmal, weil man das eben so macht. Das Schloss ist zu, und der Wind pfeift durch das Schlüsselloch wie jemand, der es lustig findet.
+= You press the handle. You pull. You press again, because that is what one does. The lock is shut, and the wind whistles through the keyhole like somebody who finds it funny.
++griff loch
+# Durch das Schlüsselloch sehen
+= Look through the keyhole
+Ein Hof, eine Laterne, ein weißer Lieferwagen. Auf dem Lieferwagen sitzt eine Eule. Eine echte. Sie sieht dich an und fliegt weg.
+= A courtyard, a lamp, a white van. An owl is sitting on the van. A real one. It looks at you and flies away.
+
+@stelle handykorb2 ort=am_handykorb
+# Der Handykorb
+= The phone basket
+Er ist jetzt leer. Im Dunkeln haben alle ihre Handys herausgewühlt, um Licht zu machen. Übrig ist eine einzelne Brotkruste.
+= It is empty now. In the dark everyone dug out their phones to have some light. All that is left is a single crust of bread.
++griff kruste
+# Die Brotkruste ansehen
+= Look at the crust of bread
+Es ist eine Brotkruste. Manchmal ist das alles.
+= It is a crust of bread. Sometimes that is all there is.
+
+@stelle vitrine2 ort=an_der_vitrine wenn=f_schluessel_hier|f_zwei_leute gibt=f_samt
+# Die Schauvitrine
+= The display case
+Alles ist still im Turmgang. Der Sprung läuft noch immer quer über die Scheibe. Dahinter liegt das blaue Samttuch, glatt gestrichen. Darunter zeichnet sich eine Schachtel ab.
+= Everything is quiet in the tower passage. The crack still runs right across the pane. Behind it lies the blue velvet, smoothed flat. The outline of a box shows underneath.
+Du wunderst dich kurz. Dann hustet hinter dir die Ritterrüstung, und du hast es plötzlich eilig. Es war natürlich nur der Wind.
+= For a moment you wonder. Then the suit of armour coughs behind you, and suddenly you are in a hurry. It was only the wind, of course.
+
+@stelle ruestung2 ort=an_der_ruestung
+# Die Ritterrüstung
+= The suit of armour
+Sie steht noch genauso da wie um neun. Als Zeuge wäre sie ideal. Sie steht seit dreihundert Jahren hier und hat noch nie gelogen.
+= It is standing exactly as it stood at nine. It would make an ideal witness. It has been standing here for three hundred years and has never told a lie.
+
+@stelle hoftuer2 ort=2.5/1.5
+# Die Hoftür im Turm
+= The yard door in the tower
+Abgeschlossen. Auf der Schwelle liegt ungestörter Staub. Hier ist heute Nacht niemand hinausgegangen.
+= Locked. Undisturbed dust lies on the threshold. Nobody went out this way tonight.
+
+@stelle teekanne ort=hinter_theke_mitte
+# Die Scherben der Teekanne
+= The pieces of the teapot
+Porzellan, dick und weiß, mit einem halben Schwan darauf. Damir hat die Scherben nach Größe sortiert.
+= China, thick and white, with half a swan on it. Damir has sorted the pieces by size.
++griff vergleichen wenn=f_splitter
+# Den Glassplitter danebenhalten
+= Compare the glass splinter
+Kein bisschen ähnlich. Dein Splitter ist Fensterglas, und zwar solches, das noch Blasen hat.
+= Not the least bit alike. Your splinter is window glass, the kind that still has bubbles in it.
+
+@stelle brotbeutel ort=am_linken_buffet
+# Der linke Buffettisch
+= The buffet table on the left
+Sieben Sorten Gebäck, sechs davon unberührt. Daneben der große Stoffbeutel mit dem Brot. Er steht ein wenig schief.
+= Seven kinds of pastry, six of them untouched. Next to them the big cloth bag of bread. It is leaning a little.
++griff zaehlen2
+# Die Brote zählen
+= Count the loaves
+Lejla schreit durch den ganzen Saal: „Hände weg! Das ist für das Frühstück!“ Du nimmst die Hände weg. Vier Sekunden später hast du ein Stück Gebäck darin.
+= Lejla shouts across the whole hall: “Hands off! That’s for breakfast!” You take your hands off. Four seconds later there is a pastry in them.
+
+@stelle ehrenplatz2 ort=geburtstagsplatz
+# Dein Stuhl
+= Your chair
+Girlande, Konfetti, eine Delle im Kissen. Hier hast du gesessen, während es geschah. Von allen Alibis in diesem Keller ist deines das beste und das peinlichste.
+= Garland, confetti, a dent in the cushion. This is where you were sitting while it happened. Of all the alibis in this cellar, yours is the best and the most embarrassing.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech schneider
+Er sitzt auf der Kiste wie auf einem Amtsstuhl. Aus dem Geschirrtuch tropft es ihm in den Kragen.
+= He is sitting on the crate as if it were a judge’s bench. The tea towel is dripping into his collar.
+schneider: Fragen Sie nicht, wie es mir geht. Fragen Sie, wer den Boden wischt.
+= Don’t ask me how I am. Ask who’s going to mop the floor.
++thema auftrag gibt=m_auftrag
+# Herr Schneider, was ist passiert?
+= Mr. Schneider, what happened?
+schneider: Das frage ich Sie! Sie sind doch die Detektei!
+= I’m asking you! You’re the detective agency!
+ich: Ich saß mit verbundenen Augen auf einem Stuhl mit Girlande.
+= I was sitting blindfolded on a chair with a garland.
+Er schließt die Augen. Vielleicht wegen der Beule.
+= He closes his eyes. Perhaps because of the bump.
+schneider: Dann sind Sie der einzige Mensch hier, der es nicht gewesen sein kann. Gut. Finden Sie raus, wer das war. Bis zum Morgen. Und fassen Sie nichts an, was glänzt.
+= Then you’re the only person here who can’t have done it. Good. Find out who it was. By morning. And don’t touch anything shiny.
++thema erinnern wenn=m_auftrag gibt=f_gesicht
+# Woran erinnern Sie sich noch?
+= What do you still remember?
+schneider: An den Knall. Ich war im Kaminsaal, dann durch den Durchgang, die Hand an der Wand. Fünfundzwanzig Jahre, ich finde hier jede Tür blind. Und hinter der Vorratstür hat etwas geraschelt.
+= The bang. I was in the fireplace hall, then through the passage, one hand on the wall. Twenty-five years, I can find every door here blind. And behind the storeroom door something was rustling.
+schneider: Ich mache auf. Und da schwebt ein Gesicht. Grün. Ohne Kopf dran.
+= I open it. And there’s a face floating there. Green. With no head attached.
+ich: Ohne Körper, meinen Sie.
+= Without a body, you mean.
+schneider: Ich meine, was ich sage! Danach ist es weg. Alles. Wie ausradiert.
+= I mean what I say! After that it’s gone. All of it. As if rubbed out.
++thema schluessel wenn=m_auftrag gibt=f_guertel,f_tor
+# Können Sie uns bitte das Tor aufschließen?
+= Could you please unlock the gate for us?
+Er greift an seinen Gürtel. Dann greift er noch einmal hin. Es ist das erste Mal, dass du ihn erschrocken siehst.
+= He reaches for his belt. Then he reaches again. It is the first time you have seen him look frightened.
+schneider: Der Bund ist weg.
+= The keys are gone.
+schneider: Meine Kollegin kommt um sieben. Die hat noch einen. Vorher geht hier niemand raus. Und niemand rein. Das ist ein Schloss. Dafür hat man es gebaut.
+= My colleague comes at seven. She has another set. Until then nobody gets out. And nobody gets in. This is a castle. That’s what it was built for.
++thema bund wenn=thema:schneider_schluessel gibt=f_anhaenger
+# Wie sieht Ihr Schlüsselbund aus?
+= What does your bunch of keys look like?
+schneider: Neun Schlüssel, ein Ring aus Messing, darauf eine Neun. Den hatte schon mein Vorgänger. Er klingt wie sonst keiner. Wenn jemand damit läuft, höre ich das durch zwei Wände.
+= Nine keys, a brass ring with a nine on it. My predecessor had it before me. It sounds like no other. If anyone runs with it, I can hear it through two walls.
++thema warum wenn=f_beule
+# Hatte jemand einen Grund, Sie zu schlagen?
+= Did anyone have a reason to hit you?
+schneider: Alle. Ich habe heute Abend mit jedem geschimpft. Das ist mein Beruf.
+= Everyone. I’ve told off every single one of them tonight. It’s my job.
+Er überlegt. Man hört, wie es ihm leidtut, sehr weit hinten.
+= He thinks. You can hear that he is sorry, very far back.
++zeige f_tatort
+schneider: Mein Kerzenständer. Ein Arm verbogen. Mit meinem eigenen Kerzenständer. Den habe ich heute noch poliert!
+= My candlestick. One arm bent. With my own candlestick. I polished that only today!
++zeige f_leuchtspur
+schneider: Sag ich doch. Ich bin alt, aber ich bin nicht verrückt. Das Gesicht hatte eine Hand.
+= Told you so. I’m old, but I’m not mad. The face had a hand.
++zeige f_splitter
+Er hält sich den Splitter nah an die Brille und will etwas sagen. Dann fasst er sich an die Beule.
+= He holds the splinter close to his glasses and is about to say something. Then he touches his bump.
+schneider: Altes Glas. Davon habe ich hier dreißig Fenster. Fragen Sie mich morgen.
+= Old glass. I’ve got thirty windows full of it. Ask me tomorrow.
++zeige f_streit_olli
+schneider: Der Große? Der hat mir seine Schuld ins Gesicht gesagt. Wer so etwas kann, der schlägt nicht im Dunkeln.
+= The big lad? He told me to my face it was his fault. Somebody who can do that doesn’t hit people in the dark.
++nichts
+schneider: Mir ist schwindlig. Legen Sie es zu den Akten.
+= I’m dizzy. Put it on file.
+schneider: Das hat mit meinem Kopf nichts zu tun. Hoffe ich.
+= That has nothing to do with my head. I hope.
+
+@gespraech serkan
+serkan: Nicht aufregen, nicht aufstehen, nicht schimpfen. Er macht alles drei. Ihm geht es gut.
+= No getting worked up, no standing up, no grumbling. He’s doing all three. He’s fine.
++thema befund gibt=f_beule
+# Was sagst du als Sanitäter?
+= What do you say, as a paramedic?
+serkan: Beule links, Pupillen gleich, Laune wie immer. Ein Schlag, eher zufällig. Er war gut eine Minute weg. Wäre das Tor offen, würde ich ihn trotzdem ins Krankenhaus fahren. Das ist mein Beruf.
+= Bump on the left, pupils equal, mood as usual. One blow, more or less by chance. He was out for a good minute. If the gate were open, I’d still drive him to hospital. That’s my job.
++thema windfang wenn=f_guertel|f_ablauf gibt=m_windfang_leer
+# Du warst im Windfang. Ist jemand gekommen?
+= You were in the porch. Did anyone come?
+serkan: Niemand. Ich stand mit der Taschenlampe am Tor und hab das Schloss angestarrt, als ob es davon aufgeht. Wer raus gewollt hätte, wäre in mich reingelaufen.
+= Nobody. I was at the gate with my torch, staring at the lock as if that would open it. Anyone who’d wanted to get out would have walked right into me.
++zeige f_gesicht
+serkan: Ein grünes Gesicht? Vor dem Schlag oder danach? Danach wäre normal. Davor ist es ein Problem für dich, nicht für mich.
+= A green face? Before the blow or after? After would be normal. Before makes it your problem, not mine.
++zeige f_tatort
+serkan: Drei Kilo Messing. Und nur eine Beule. Wer immer das war, wollte nicht treffen.
+= Three kilos of brass. And only a bump. Whoever it was didn’t want to hit him.
++nichts
+serkan: Medizinisch unauffällig.
+= Medically unremarkable.
+
+@gespraech enes
+enes: Die Kanne ist mir runtergefallen. Die mit dem Schwan. Ich hab sie nicht fallen gelassen, sie ist gegangen.
+= I dropped the teapot. The one with the swan. I didn’t let it fall, it left.
++thema gehoert gibt=f_ohr_damir
+# Du warst am nächsten dran. Was hast du gehört?
+= You were closest. What did you hear?
+enes: Erst knallt es hinter mir. Dann quietscht die Vorratstür. Die quietscht in drei Tönen, die kenne ich, ich hab sie den ganzen Abend gehört. Und dann schreit er: Hab ich dich!
+= First there’s a bang behind me. Then the storeroom door squeaks. It squeaks in three notes, I know it, I’ve been hearing it all evening. And then he yells: Got you!
+enes: Ich hab mich hinter den Teekocher geduckt. Er ist warm und groß. Er gibt einem Halt.
+= I ducked behind the tea urn. It’s warm and big. It gives you something to hold on to.
++thema gefunden
+# Du hast ihn gefunden?
+= You were the one who found him?
+enes: Licht an, und da liegt er. Ich sage: Herr Schneider, möchten Sie einen Tee? Was sagt man denn da sonst?
+= Light on, and there he is on the floor. I say: Mr. Schneider, would you like some tea? What else are you supposed to say?
++zeige f_marzipan
+enes: Das war ich nicht! Diesmal war ich das nicht!
+= That wasn’t me! This time it wasn’t me!
++zeige f_splitter
+enes: Von mir ist das nicht. Bei mir geht nur Porzellan kaputt.
+= Not one of mine. I only break china.
++nichts
+enes: Ich mach dir erst mal einen Tee. Der Kocher geht noch.
+= Let me make you some tea first. The urn still works.
+
+@gespraech tim
+tim: Es war nicht das Kabel. Also, es war schon das Kabel. Aber es war nicht nur das Kabel.
+= It wasn’t the cable. I mean, it was the cable. But it wasn’t only the cable.
++nichts
+tim: Ist da Strom drin? Dann frag mich lieber nicht.
+= Is there electricity in it? Then you’d better not ask me.
+tim: Ich hab das Licht wieder angemacht. Können wir uns darauf konzentrieren?
+= I got the light back on. Can we focus on that?
+
+@gespraech emine
+Sie hält Fatmas Hand. Als du kommst, lässt sie los, langsam, damit es nicht auffällt.
+= She is holding Fatma’s hand. When you come, she lets go, slowly, so that it won’t be noticed.
+emine: Wie geht es ihm? Wirklich, meine ich.
+= How is he? Really, I mean.
++thema gehoert gibt=f_ohr_emine
+# Du saßt hier am Tisch. Was hast du gehört?
+= You were sitting here at the table. What did you hear?
+emine: „Stehen bleiben“, das habe ich gehört. Danach das Scheppern. Und dann ist jemand an mir vorbei, ganz schnell. Es hat geklimpert, wie bei einem Hausmeister.
+= “Stop right there,” I heard that. Then the clatter. And then somebody went past me, very fast. It jingled, like a caretaker.
+ich: In welche Richtung?
+= In which direction?
+Sie sieht auf ihre Hände. Es dauert einen Herzschlag zu lange.
+= She looks at her hands. It takes one heartbeat too long.
+emine: Es war dunkel.
+= It was dark.
++zeige f_splitter
+emine: Pass auf, dass du dich nicht schneidest.
+= Mind you don’t cut yourself.
+Mehr sagt sie nicht. Aber sie schaut nicht auf den Splitter. Sie schaut auf Fatmas Mantel.
+= She says no more than that. But she is not looking at the splinter. She is looking at Fatma’s coat.
++nichts
+emine: Das kann ich dir nicht beantworten.
+= I can’t answer that for you.
+
+@gespraech fatma
+fatma: Er sitzt wieder, oder? Er schimpft wieder? Das ist gut. Das ist doch gut?
+= He’s sitting up again, right? He’s grumbling again? That’s good. That is good, isn’t it?
++thema wo
+# Wo warst du, als es dunkel wurde?
+= Where were you when it went dark?
+fatma: Hier. Beim Gebäck. Am linken Buffet, die ganze Zeit. Emine war neben mir.
+= Here. By the pastries. At the buffet table on the left, the whole time. Emine was next to me.
+Sie dreht an einem breiten Silberring. Dann steckt sie die Hand in die Manteltasche.
+= She twists a wide silver ring. Then she puts her hand in her coat pocket.
++thema hilfe
+# Du zitterst ja.
+= You’re shaking.
+fatma: Mir ist nur kalt. Es ist ein Keller.
+= I’m just cold. It’s a cellar.
++nichts
+fatma: Kann ich ihm etwas bringen? Ein Kissen? Ich habe ihm schon eins hingelegt.
+= Can I bring him something? A cushion? I’ve already put one there for him.
+
+@gespraech johanna
+johanna: Das eine Mal, dass wirklich etwas passiert, und mein Handy liegt in einem Brotkorb.
+= The one time something actually happens, and my phone is in a bread basket.
++thema gehoert gibt=f_ohr_joanna
+# Dann beschreib mir das Bild, das du nicht gemacht hast.
+= Then describe to me the picture you didn’t take.
+johanna: Schwarz. Voll schwarz. Aber ich hab gezählt, das mache ich immer, wegen der Belichtung. Er ruft: Hab ich dich. Dann zwanzig Sekunden nichts. Dann ruft er: Stehen bleiben. Wieder er, aber von weiter links.
+= Black. Pitch black. But I counted, I always do, for the exposure. He shouts: Got you. Then twenty seconds of nothing. Then he shouts: Stop right there. Him again, but from further left.
+ich: Und dazwischen?
+= And in between?
+johanna: Getrappel. Zwei Paar Füße. Eins davon in Turnschuhen.
+= Pattering feet. Two pairs. One of them in trainers.
++zeige f_leuchtspur
+johanna: Oh, das ist schön. Halt mal die Tür. Nein, nicht das Licht an!
+= Oh, that’s beautiful. Hold the door. No, don’t turn the light on!
++nichts
+johanna: Zu unscharf. Bring mir etwas mit Kontrast.
+= Too blurry. Bring me something with contrast.
+
+@gespraech tugba
+tugba: Das stand nicht auf dem Plan. Ich habe nachgesehen. Zweimal.
+= That wasn’t on the schedule. I checked. Twice.
++thema zaehlen gibt=f_kueche_luecke
+# Du hast doch bestimmt gezählt, wer im Ostsaal war.
+= I bet you counted who was in the east hall.
+tugba: Natürlich! Zehn. Es hätten achtzehn sein sollen. Drei hatte ich eingeplant, die haben Aufgaben. Aber fünf waren einfach weg. Can, Fatma, Ahmet, Olli und Wojtek.
+= Of course! Ten. There should have been eighteen. Three I’d allowed for, they have jobs. But five had simply vanished. Can, Fatma, Ahmet, Olli and Wojtek.
+tugba: Ich wollte sie gerade holen. Und dann war es dunkel. Drei Punkte: Schrecken, Panik, Magnete.
+= I was just about to fetch them. And then it was dark. Three points: shock, panic, magnets.
++zeige f_plan
+tugba: Um null Uhr dreißig wäre Aufatmen gewesen. Ich verschiebe es.
+= At half past midnight we would have had breathing out. I’ll postpone it.
++nichts
+tugba: Ich schreibe es auf. Unter Verschiedenes.
+= I’ll write it down. Under miscellaneous.
+
+@gespraech baran
+baran: Meine Kopfhörer! Leben sie noch? Danke. Danke. Entschuldigung, wie geht es Herrn Schneider?
+= My headphones! Are they still alive? Thank you. Thank you. Sorry, how is Mr. Schneider?
++thema kabel wenn=f_steckdose_tot gibt=f_baran_kabel
+# Gehört dir das vierte Kabel in Tims Leiste?
+= Is the fourth cable in Tim’s power strip yours?
+Er sieht das Kabel an. Dann sieht er seinen Verstärker an. Dann die Decke.
+= He looks at the cable. Then he looks at his amplifier. Then at the ceiling.
+baran: Oh nein. Ich hab um kurz vor zwölf aufgedreht. Damit du nichts hörst! Das war ja die Idee! Bin ich schuld?
+= Oh no. I turned it up just before twelve. So you wouldn’t hear anything! That was the whole idea! Is it my fault?
+ich: Am Strom ein Viertel. Am Rest nichts.
+= A quarter of the power cut. None of the rest.
++zeige f_ablauf
+baran: Das hat Rhythmus. Knall, Pause, Ruf, Pause, Schepper. Entschuldigung. Das ist geschmacklos. Aber es hat Rhythmus.
+= That’s got rhythm. Bang, rest, shout, rest, clatter. Sorry. That’s in poor taste. But it has rhythm.
++nichts
+baran: Ich hab nur Bass gehört. Eigentlich höre ich ihn immer noch.
+= All I heard was bass. Actually I can still hear it.
+
+@gespraech hakan
+hakan: Ich bin dafür, dass wir alle ruhig bleiben. Ich bin auch dafür, dass jemand anderes damit anfängt.
+= I’m in favour of us all staying calm. I’m also in favour of somebody else going first.
++thema stimmung
+# Wie ist die Stimmung?
+= What’s the mood like?
+hakan: Die eine Hälfte will das Tor aufbrechen. Die andere Hälfte sieht sich an, wer neben ihr sitzt. Ich weiß nicht, was mir weniger gefällt.
+= One half wants to break down the gate. The other half is looking at whoever’s sitting next to them. I don’t know which I like less.
++nichts
+hakan: Darüber könnte man abstimmen. Aber besser nicht jetzt.
+= We could take a vote on it. But better not now.
+
+@gespraech can
+Er sitzt ganz ruhig auf der Bank. Das ist das Verdächtigste, was du heute gesehen hast.
+= He is sitting on the bench perfectly still. It is the most suspicious thing you have seen today.
+can: Hey. Schlimm, oder? Echt schlimm.
+= Hey. Terrible, isn’t it? Really terrible.
++thema wo
+# Wo warst du um Mitternacht?
+= Where were you at midnight?
+can: Ich? Überall. Also nirgends. Auf dem Klo. Oben, im Turm. Da ist es sehr dunkel. Auch wenn das Licht an ist.
+= Me? Everywhere. I mean nowhere. In the toilet. Up in the tower. It’s very dark there. Even when the light’s on.
+Er redet mit der linken Hand in der Bauchtasche.
+= He keeps his left hand in his front pocket while he talks.
++nichts
+can: Keine Ahnung. Wirklich. Ich hab gar keine Ahnung von irgendwas.
+= No idea. Honestly. I have no idea about anything at all.
+
+@gespraech zeynep
+zeynep: Can war auf dem Klo. Falls du fragst. Du hast noch nicht gefragt. Vergiss es.
+= Can was in the toilet. In case you’re asking. You haven’t asked yet. Forget it.
++thema halt
+# Warum sagst du mir das?
+= Why are you telling me that?
+zeynep: Nur so. Teamgeist.
+= No reason. Team spirit.
++nichts
+zeynep: Weiterspielen.
+= Play on.
+
+@gespraech olli
+Er sitzt am Ende der Bank, damit neben ihm Platz ist. Niemand hat sich hingesetzt.
+= He is sitting at the end of the bench so that there is room beside him. Nobody has sat down.
+olli: Die gucken alle. Ich hab ihn angeschrien, um elf. Das haben alle gehört.
+= They’re all staring. I shouted at him, at eleven. Everybody heard it.
++thema wo
+# Wo warst du, als das Licht ausging?
+= Where were you when the light went out?
+olli: Hier. Ich hab Wojtek gesucht. Dann war es dunkel, und ich bin stehen geblieben. Wenn ich mich im Dunkeln bewege, geht immer was kaputt.
+= Here. I was looking for Wojtek. Then it was dark, and I stood still. If I move about in the dark, something always gets broken.
++zeige f_streit_olli
+olli: Ich weiß, wie das aussieht. Du musst es mir nicht vorlesen.
+= I know what it looks like. You don’t have to read it out to me.
++nichts
+olli: Weiß ich nicht. Ich wünschte, ich wüsste was.
+= I don’t know. I wish I knew something.
+
+@gespraech kaan
+kaan: Statisch gesehen steht der Keller noch. Das ist momentan das Einzige, was ich sicher weiß.
+= Structurally speaking, the cellar is still standing. At the moment that’s the only thing I know for sure.
++thema hand
+# Was ist mit deiner Hand?
+= What happened to your hand?
+kaan: Nichts! Tischkante. Architekten stoßen sich ständig. Wir denken immer, die Welt ist noch ein Plan.
+= Nothing! Edge of a table. Architects are always bumping into things. We keep thinking the world is still a drawing.
++nichts
+kaan: Dazu fehlt mir der Grundriss.
+= I’d need the floor plan for that.
+
+@gespraech ahmet
+ahmet: Kann ich helfen? Ich räume nur ein bisschen den Kamin auf. Einer muss ja anfangen.
+= Can I help? I’m just tidying the fireplace a bit. Somebody has to start.
++thema wo
+# Wo warst du um Mitternacht?
+= Where were you at midnight?
+ahmet: Ich war, warte, ich wollte zum Buffet, und dann war es dunkel. Und dann war ich hier. Es ging alles so schnell.
+= I was, hang on, I was going to the buffet, and then it was dark. And then I was here. It all happened so fast.
+Er wischt sich die Hände an der Hose ab. Sie sind schwarz von Asche. Der Kamin ist noch warm.
+= He wipes his hands on his trousers. They are black with ash. The fireplace is still warm.
++nichts
+ahmet: Leg es doch erst mal hin. Möchtest du etwas essen?
+= Why don’t you put it down for now. Would you like something to eat?
+
+@gespraech leyla
+leyla: Ich mache Suppe. In einer Krise macht man Suppe.
+= I’m making soup. In a crisis you make soup.
++nichts
+leyla: Vorsicht, heiß.
+= Careful, hot.
+
+@gespraech selin
+selin: Ich hab es euch gesagt! Seit neun Uhr sage ich es! In diesem Schloss läuft etwas herum!
+= I told you! I’ve been telling you since nine o’clock! There’s something walking around in this castle!
++zeige f_gesicht
+selin: Grün?! Ohne Körper?! Ich schlafe heute im Hellen. Ich schlafe bis zum Frühling im Hellen.
+= Green?! Without a body?! I’m sleeping with the light on tonight. I’m sleeping with the light on until spring.
++zeige f_samt
+selin: Zugedeckt? Also ich war das nicht. Ich gehe da nie wieder hin. Vielleicht war ihr kalt.
+= Covered up? Well, it wasn’t me. I’m never going back there. Maybe it was cold.
++nichts
+selin: Ist das vom Gespenst? Dann nimm es weg!
+= Is that from the ghost? Then take it away!
+
+@gespraech dilara
+dilara: Der Kerzenständer ist neunzehntes Jahrhundert, süddeutsch. Den Arm kann man richten. Ich kenne da jemanden.
+= The candlestick is nineteenth century, southern German. The arm can be straightened. I know somebody.
++zeige f_splitter
+dilara: Mundgeblasenes Flachglas. Siehst du die Blase? So etwas gibt es in Kirchen, in alten Schränken und in Museen.
+= Mouth-blown flat glass. See the bubble? You find that in churches, in old cabinets and in museums.
++nichts
+dilara: Schön, aber ohne Herkunft wertlos.
+= Pretty, but worthless without provenance.
+
+@gespraech murat
+murat: Er wollte meinen Wagen abschleppen lassen. Jetzt habe ich ihm das Eis gebracht. So ist das Leben.
+= He wanted to have my van towed. Now I’ve brought him the ice. That’s life.
++nichts
+murat: Das müsste man mal lüften.
+= That could do with some air.
+
+@gespraech meryem
+meryem: Um halb zwölf habe ich den Keller eingeräuchert, und eine halbe Stunde später das. Schlimmer kann es nicht mehr werden, oder?
+= At half past eleven I smoked out the cellar, and half an hour later this happens. It can’t get any worse, can it?
++nichts
+meryem: Nadelholz. Entschuldigung, ich sage das, wenn ich nervös bin.
+= Softwood. Sorry, I say that when I’m nervous.
+
+@gespraech aylin
+aylin: Ich habe alle Uhrzeiten notiert. Licht aus: zwei Minuten vor zwölf. Licht an: Punkt zwölf. Möchten Sie eine Kopie?
+= I’ve noted all the times. Lights out: two minutes to twelve. Lights on: exactly twelve. Would you like a copy?
++nichts
+aylin: Ohne Datum kann ich das nicht einordnen.
+= I can’t file that without a date.
+
+// ------------------------------------------------------------- Rätsel
+@raetsel r_toene art=reihe gibt=f_ablauf
+# Was man im Dunkeln hört
+= What you hear in the dark
+Alle haben etwas gehört, und jeder etwas anderes. Leg die Geräusche in die richtige Reihenfolge.
+= Everybody heard something, and everybody heard something different. Put the sounds in the right order.
++teile
+Der Knall an der Steckdose
+= The bang from the power strip
+Die Vorratstür quietscht in drei Tönen
+= The storeroom door squeaks in three notes
+Herr Schneider ruft: „Hab ich dich!“
+= Mr. Schneider shouts: “Got you!”
+Getrappel von zwei Paar Füßen
+= The patter of two pairs of feet
+Herr Schneider ruft: „Stehen bleiben!“
+= Mr. Schneider shouts: “Stop right there!”
+Der Kerzenständer scheppert über den Stein
+= The candlestick clatters across the stone
+Ein Schlüsselbund klimpert davon
+= A bunch of keys jingles away
+? Damir kennt den Anfang, Emine das Ende. Joanna hat die Mitte gezählt.
+= Damir knows the beginning, Emine the end. Joanna counted the middle.
+? Der Knall kommt zuerst, die Schlüssel kommen zuletzt. Das Getrappel gehört zwischen die beiden Rufe.
+= The bang comes first, the keys come last. The pattering belongs between the two shouts.
+? Knall, Tür, erster Ruf, Getrappel, zweiter Ruf, Scheppern, Schlüssel.
+= Bang, door, first shout, pattering, second shout, clatter, keys.
+! Du liest es laut vor. Im Saal wird es still. Alle hören es noch einmal, und einer von ihnen hört es zum dritten Mal.
+= You read it aloud. The hall goes quiet. Everyone hears it all over again, and one of them is hearing it for the third time.
+
+@stelle zeugentafel ort=vor_theke wenn=f_ohr_damir,f_ohr_emine,f_ohr_joanna
+# Die Papiertischdecke auf der Theke
+= The paper tablecloth on the counter
+Tugba hat sie umgedreht und einen Strich quer darüber gezogen. Links steht: Licht aus. Rechts steht: Licht an. Dazwischen ist viel Platz.
+= Tugba has turned it over and drawn a line right across it. On the left it says: lights out. On the right: lights on. There is a lot of room in between.
++griff ordnen2 raetsel=r_toene
+# Die Geräusche der Reihe nach aufschreiben
+= Write down the sounds in order
+Jetzt haben die zwei Minuten ein Gerippe. Fehlt nur noch das Fleisch, würde Marek sagen.
+= Now the two minutes have a skeleton. All that’s missing is the meat, as Marek would say.
+
+@raetsel r_strom art=auswahl gibt=m_strom_klar
+# Zu viel für eine Steckdose
+= Too much for one socket
+Auf der Leiste steht, kaum noch lesbar: höchstens dreitausendfünfhundert Watt. Kaffeemaschine tausendvierhundert, Teekocher tausendachthundert, Ladegerät zwanzig, Verstärker sechshundert. Welche zwei Geräte haben sie gemeinsam zu Fall gebracht, als der Teekocher schon lief?
+= On the strip it says, barely legible: maximum three thousand five hundred watts. Coffee machine one thousand four hundred, tea urn one thousand eight hundred, charger twenty, amplifier six hundred. With the tea urn already running, which two appliances brought it down between them?
+$ loesung: [1, 3]
++optionen
+Die Kaffeemaschine
+= The coffee machine
+Das Ladegerät
+= The charger
+Der Verstärker
+= The amplifier
+Barans Lichterkette
+= Baran’s fairy lights
+? Der Teekocher lief den ganzen Abend. Was kam kurz vor zwölf dazu?
+= The tea urn ran all evening. What was added shortly before twelve?
+? Teekocher und Kaffeemaschine allein hätten gerade noch gepasst. Mit dem lauten Verstärker war es zu viel.
+= The tea urn and coffee machine alone would just about have been fine. With the loud amplifier it was too much.
+! Zusammen sind es dreitausendachthundert. Dreihundert Watt haben entschieden, dass es dunkel wurde. Niemand hat das ausgerechnet. Jedenfalls nicht vorher.
+= Together it comes to three thousand eight hundred. Three hundred watts decided that it would go dark. Nobody worked that out. At least not beforehand.
+
+@stelle leiste_rechnen ort=17.5/8.5 wenn=f_steckdose_tot,f_baran_kabel
+# Das Typenschild der Leiste
+= The label on the power strip
+Tims Oma hat das Klebeband genau über die wichtigste Zahl geklebt. Jetzt ist es abgeschmolzen, und man kann sie endlich lesen.
+= Tim’s gran stuck the tape right over the most important number. Now it has melted off, and at last you can read it.
++griff rechnen raetsel=r_strom
+# Die Watt zusammenzählen
+= Add up the watts
+Du unterstreichst das Ergebnis zweimal.
+= You underline the result twice.
+
+// ------------------------------------------------------------- Verhör
+@verhoer v_tim person=tim wenn=f_steckdose_tot,f_baran_kabel,m_strom_klar gibt=f_dunkel geduld=5
+# Tim und das Licht
+= Tim and the light
++runde
+? Er sagt, er habe nichts angefasst. Was an der Leiste spricht dagegen?
+= He says he didn’t touch anything. What about the power strip contradicts that?
+tim: Muss ich mich dafür setzen? Ich sitze schon. Okay.
+= Do I have to sit down for this? I’m already sitting. Okay.
+++satz
+# Als es knallte, stand ich hinter der Theke. Bei der Kaffeemaschine.
+= When it banged I was behind the counter. By the coffee machine.
+> tim: Zwei Meter von der Leiste weg. Vielleicht einen. Ich hab die Funken gezählt. Es waren elf.
+= Two metres from the strip. Maybe one. I counted the sparks. There were eleven.
+++satz bricht=f_steckdose_tot
+# Ich habe an der Leiste gar nichts gemacht. Die ist von allein durchgegangen.
+= I didn’t do anything to the strip. It blew all by itself.
+> tim: Die ist alt. Alte Sachen machen das. Meine Oma schläft auch manchmal einfach ein.
+= It’s old. Old things do that. My gran just nods off sometimes too.
+! ich: Die Kaffeemaschine steckt. Und ihr Schalter steht auf an.
+= The coffee machine is plugged in. And its switch is set to on.
+! tim: Ja. Das. Tugba hat gesagt, zur Torte gibt es Kaffee. Und auf dem Plan stand es auch.
+= Yes. That. Tugba said there’d be coffee with the cake. And it was on the schedule too.
+++satz
+# Danach bin ich sofort zum Sicherungskasten gerannt.
+= After that I ran straight to the fuse box.
+> tim: Mit Stirnlampe. Die hab ich immer dabei. Ich hab sie nur nicht gleich gefunden. Sie war auf meiner Stirn.
+= With my head torch. I always have it on me. I just couldn’t find it straight away. It was on my head.
++runde
+? Er denkt, er allein sei schuld. Zeig ihm, was außerdem an der Leiste hing.
+= He thinks he alone is to blame. Show him what else was hanging on the strip.
+tim: Dann bin ich es also gewesen. Ich hab es dunkel gemacht. Und deswegen hat ihn jemand geschlagen.
+= So it was me. I made it dark. And that’s why somebody hit him.
+++satz bricht=f_baran_kabel
+# Es war allein meine Schuld.
+= It was all my fault.
+> tim: Er hat mich gewarnt! Er hat gesagt, mir brennt die Mütze! Und ich hab noch gelacht!
+= He warned me! He said my cap would catch fire! And I laughed!
+! ich: Barans Verstärker hing auch daran. Ohne ihn hätte es gerade noch gereicht. Das konntest du nicht wissen.
+= Baran’s amplifier was on it too. Without it, you’d just about have been fine. You couldn’t have known that.
+! tim: Echt? Dreihundert Watt? Oh Mann. Danke. Also nicht danke. Aber danke.
+= Really? Three hundred watts? Oh man. Thanks. I mean, not thanks. But thanks.
+++satz
+# Niemand hat mir gesagt, ich soll sie um Punkt zwei vor zwölf einschalten.
+= Nobody told me to switch it on at exactly two minutes to twelve.
+> tim: Das war einfach so. Kaffee braucht zwei Minuten. Torte um zwölf. Man rechnet halt.
+= That’s just how it was. Coffee takes two minutes. Cake at twelve. You do the sums.
+++satz
+# Und im Kaminsaal ist mir unterwegs jemand entgegengekommen.
+= And on the way somebody came towards me in the fireplace hall.
+> tim: Im Dunkeln. Hat mich angerempelt. Groß war er nicht. Und er hat ganz schwach geleuchtet. Ich dachte, das sind meine Augen.
+= In the dark. Bumped into me. Not very big. And he was glowing, very faintly. I thought it was my eyes.
++falsch
+tim: Äh. Das hat aber nichts mit Strom zu tun, oder?
+= Er. That’s got nothing to do with electricity though, has it?
+tim: Sorry, ich steh gerade auf der Leitung. Haha. Nein, wirklich, ich versteh es nicht.
+= Sorry, I’ve blown a fuse. Haha. No, really, I don’t get it.
++abbruch
+Tim sieht aus, als müsste er sich gleich hinlegen. Damir bringt ihm Tee. Dann fangt ihr noch einmal an.
+= Tim looks as if he needs to lie down. Damir brings him tea. Then you start again.
++ende
+tim: Also hat es keiner geplant. Es war einfach nur Pech.
+= So nobody planned it. It was just bad luck.
+ich: Ja. Und jemand hatte zwei Minuten, um einen Fehler zu machen.
+= Yes. And somebody had two minutes to make a mistake.
+
+// ------------------------------------------------------------- Schlüsse
+@schluss f_ablauf,f_guertel gibt=f_schluessel_hier
+Erst scheppert es, dann klimpert es davon. Aber nicht zum Tor, denn dort stand Serkan. Wer die Schlüssel hat, sitzt noch mit euch im Keller und tut so, als hätte er keine.
+= First it clatters, then it jingles away. But not towards the gate, because that is where Serkan was. Whoever has the keys is still sitting in the cellar with you, pretending not to.
+@schluss f_gesicht,f_wachs gibt=f_zwei_leute
+Das leuchtende Gesicht war im Vorratsraum. Das Wachs führt aber zur Klappe, zur anderen Seite. Herr Schneider stand genau dazwischen. Er hatte zwei Leute um sich, und keiner wusste vom anderen.
+= The glowing face was in the storeroom. But the wax leads to the flap, on the other side. Mr. Schneider was standing right in between. There were two people around him, and neither knew about the other.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_schneider fertig=f_gesicht,f_guertel,f_beule
+# Sprich mit Herrn Schneider und mit Serkan.
+= Talk to Mr. Schneider and to Serkan.
+? Beide sind am Westende der Theke, im Buffetsaal.
+= Both are at the west end of the counter, in the buffet hall.
+? Frag Herrn Schneider, was passiert ist, woran er sich erinnert und ob er das Tor öffnen kann. Frag Serkan nach der Beule.
+= Ask Mr. Schneider what happened, what he remembers and whether he can open the gate. Ask Serkan about the bump.
+@ziel z_tatort wenn=m_auftrag fertig=f_tatort,f_wachs,f_leuchtspur
+# Untersuche den Tatort und den Vorratsraum.
+= Examine the scene and the storeroom.
+? Fang bei der Anrichte an, und folge den roten Tropfen.
+= Start at the sideboard and follow the red drops.
+? Ein leuchtendes Gesicht sieht man nur im Dunkeln. Schalte im Vorratsraum das Licht aus.
+= You can only see a glowing face in the dark. Switch off the light in the storeroom.
+@ziel z_ohren wenn=m_auftrag fertig=f_ablauf
+# Finde heraus, was in den zwei Minuten zu hören war.
+= Find out what could be heard during the two minutes.
+? Frag die Leute, die nah dran waren: Damir, Emine und Joanna.
+= Ask the people who were close by: Damir, Emine and Joanna.
+? Danach liegt auf der Theke eine Papiertischdecke. Bring dort die Geräusche in die richtige Reihenfolge.
+= After that there is a paper tablecloth on the counter. Put the sounds in the right order there.
+@ziel z_strom wenn=m_auftrag fertig=f_dunkel
+# Warum wurde es dunkel?
+= Why did it go dark?
+? Sieh dir die Steckdosenleiste am Ostende der Theke an. Vier Stecker, vier Besitzer.
+= Look at the power strip at the east end of the counter. Four plugs, four owners.
+? Frag Baran nach dem vierten Kabel. Rechne dann am Typenschild nach.
+= Ask Baran about the fourth cable. Then do the sums on the label.
+? Verhöre Tim am Sicherungskasten im Kaminsaal.
+= Question Tim at the fuse box in the fireplace hall.
+@ziel z_denken wenn=f_ablauf fertig=f_schluessel_hier,f_zwei_leute
+# Zieh deine Schlüsse.
+= Draw your conclusions.
+? Leg im Notizbuch zwei Fakten zusammen, die zueinander passen.
+= Put two facts together in your notebook that fit one another.
+? Wohin lief das Klimpern? Verbinde den Ablauf mit dem abgerissenen Schlüsselring.
+= Where did the jingling go? Connect the order of events with the torn-off key ring.
+? Wo war das Gesicht, und wohin führt das Wachs? Verbinde die beiden.
+= Where was the face, and where does the wax lead? Connect the two.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis tumult wenn=f_tor,f_beule
+# Eine Bank als Rammbock
+= A bench as a battering ram
+Baran, Marek und Wojtek haben eine Wandbank hochgehoben. Sie stehen damit im Buffetsaal und zielen auf das Tor.
+= Baran, Marek and Wojtek have picked up a wall bench. They are standing in the buffet hall with it, taking aim at the gate.
+baran: Auf drei! Eins! Zwei!
+= On three! One! Two!
+schneider: Das Tor ist von siebzehnhundertzwölf! Die Bank ist von mir! Hinstellen!
+= That gate is from seventeen twelve! The bench is mine! Put it down!
+Alle sehen dich an. Du trägst schließlich den Hut.
+= Everyone looks at you. After all, you are the one with the hat.
++wahl
+# Was sagst du ihnen?
+= What do you tell them?
+++option versprechen gibt=g_schloss_versprechen
+# „Niemand wird beschuldigt, bevor ich es beweisen kann.“
+= “Nobody will be accused until I can prove it.”
+ich: Um sieben geht das Tor auf. Bis dahin finde ich heraus, was passiert ist. Und bis ich es weiß, ist hier jeder ein Gast.
+= At seven the gate opens. By then I’ll find out what happened. And until I know, everyone here is a guest.
+Die Bank sinkt langsam auf den Boden. Jemand atmet aus. Im Augenwinkel siehst du, wie sich Olli die Augen reibt.
+= The bench slowly sinks to the floor. Somebody breathes out. Out of the corner of your eye you see Olli rubbing his eyes.
+++option streng gibt=g_schloss_streng
+# „Eine Person hier hat die Schlüssel. Ich rate ihr, sie mir zu geben.“
+= “One person here has the keys. I advise them to give them to me.”
+ich: Ich gehe jetzt durch jeden Raum und stelle jede Frage zweimal. Wer mir etwas sagen will, sagt es besser vor der Suppe.
+= I’m going to go through every room now and ask every question twice. Anyone who has something to tell me had better do it before the soup.
+Niemand sagt etwas. Die Bank sinkt auf den Boden. Neunzehn Leute rücken ein kleines Stück auseinander.
+= Nobody says anything. The bench sinks to the floor. Nineteen people move a little further apart.
+
+@ereignis gesicht_wieder wenn=f_schluessel_hier,f_zwei_leute,f_dunkel,f_leuchtspur
+# Noch einmal dunkel
+= Dark again
+Du bittest Tim, das Licht noch einmal auszuschalten. Nur für zehn Sekunden. Sibel protestiert schriftlich.
+= You ask Tim to switch the light off once more. Only for ten seconds. Sibel protests in writing.
+Klick. Der Keller verschwindet. Neunzehn Leute halten die Luft an.
+= Click. The cellar disappears. Nineteen people hold their breath.
+Und dann siehst du es. Hinten im Ostsaal, an der Bank, auf Hüfthöhe. Ein blassgrüner Schimmer, der durch den Stoff einer Bauchtasche dringt. Er hat zwei Augenlöcher.
+= And then you see it. At the back of the east hall, by the bench, at hip height. A pale green shimmer coming through the fabric of a front pocket. It has two eyeholes.
+ich: Can. Du leuchtest.
+= Can. You’re glowing.
+Klick. Als das Licht wieder angeht, ist Can zum ersten Mal an diesem Abend sprachlos.
+= Click. When the light comes back on, Can is speechless for the first time this evening.

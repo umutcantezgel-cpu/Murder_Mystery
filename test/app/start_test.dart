@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mordakte/abend/abend_speicher.dart';
 import 'package:mordakte/app/app.dart';
 import 'package:mordakte/app/app_state.dart';
@@ -12,6 +13,9 @@ import 'package:mordakte/app/router.dart';
 import 'package:mordakte/detektei/akten.dart';
 import 'package:mordakte/detektei/detektei_seite.dart';
 import 'package:mordakte/detektei/filmplakat.dart';
+import 'package:mordakte/geschichte/geschichte.dart';
+import 'package:mordakte/geschichte/geschichte_seite.dart';
+import 'package:mordakte/geschichte/haelfte_bild.dart';
 import 'package:mordakte/meta/meta_store.dart';
 import 'package:mordakte/party/daten.dart';
 import 'package:mordakte/party/sitzung.dart';
@@ -37,7 +41,8 @@ void main() {
   // Die echten Schriften der App, damit Textbreiten wie auf dem Gerät gemessen werden.
   setUpAll(ladeSchriften);
   setUp(() {
-    DetekteiSeite.zuletzt = null;
+    // Die lange Geschichte steht sonst vorn; die meisten Prüfungen gelten einer Akte.
+    DetekteiSeite.zuletzt = 'schlosskeller';
     SharedPreferences.setMockInitialValues({});
   });
 
@@ -63,15 +68,17 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
   }
 
-  /// Startet die App. Die Detektei liest die Akten über rootBundle; der Zwischenspeicher
+  /// Startet die App. Die Detektei liest Akten und Geschichte über rootBundle; der Zwischenspeicher
   /// wird deshalb vorab im echten Laufzeitmodus gefüllt, wie beim Start auf dem Gerät.
-  Future<AppState> starte(WidgetTester tester, {String ort = Routes.start}) async {
+  Future<AppState> starte(WidgetTester tester, {String ort = Routes.start, void Function(MetaStore)? vorher}) async {
     final state = app();
+    vorher?.call(state.meta);
     await tester.runAsync(() async {
       await AktenKatalog.laden();
+      await Geschichte.laden();
       await tester.pumpWidget(MordakteApp(app: state, initialLocation: ort));
     });
-    await warten(tester);
+    await warten(tester, find.byType(Filmplakat));
     return state;
   }
 
@@ -114,11 +121,42 @@ void main() {
     }
   }
 
+  testWidgets('Die lange Geschichte ist der erste Film: „Geschichte beginnen“ führt ins erste Kapitel, danach geht es dort weiter', (tester) async {
+    DetekteiSeite.zuletzt = null;
+    handy(tester, 390, 1);
+    final state = await starte(tester);
+    final g = (await tester.runAsync(Geschichte.laden))!;
+    String pfad() => GoRouter.of(tester.element(find.byType(Navigator).first)).state.uri.toString();
+    expect(tester.widget<Filmplakat>(find.byType(Filmplakat).first).akte, 'haelfte');
+    expect(find.byType(HaelfteBild), findsAtLeastNWidgets(1));
+    expect(find.text('Der Fall ist gelöst. Etwas fehlt.'), findsOneWidget);
+    await tester.tap(find.text('Alle Kapitel'));
+    await warten(tester, find.byType(GeschichteSeite));
+    expect(pfad(), Routes.geschichte);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+
+    final neu = await starte(tester);
+    await tester.tap(find.text('Geschichte beginnen'));
+    await warten(tester);
+    expect(pfad(), Routes.ermittlungVon(g.kapitel.first.id));
+    await tester.pumpWidget(const SizedBox.shrink());
+    neu.dispose();
+
+    final mitten = await starte(tester, vorher: (m) => m.schliesseErmittlung(g.kapitel.first.id, sterne: 2, minuten: 40));
+    expect(find.text('Weiter mit „${g.kapitel[1].titel}“.'), findsOneWidget);
+    await tester.tap(find.text('Weiterspielen'));
+    await warten(tester);
+    expect(pfad(), Routes.ermittlungVon(g.kapitel[1].id));
+    await tester.pumpWidget(const SizedBox.shrink());
+    mitten.dispose();
+  });
+
   testWidgets('Jedes Plakat stellt seine Akte groß ins Bild, ein zweiter Tipp öffnet sie', (tester) async {
     handy(tester, 1600, 1, hoehe: 1000);
     final state = await starte(tester);
     for (final (i, titel) in akten.indexed.skip(1)) {
-      await tester.tap(find.byType(Filmplakat).at(i));
+      await tester.tap(find.byType(Filmplakat).at(i + 1));
       await warten(tester);
       final held = find.byWidgetPredicate((w) => w is MAktentitel && w.titel == titel && w.groesse > 50);
       expect(held, findsOneWidget, reason: titel);
@@ -233,26 +271,18 @@ void main() {
     state.dispose();
   });
 
-  testWidgets(
-    'Online erklärt die fehlende öffentliche Adresse auf einem kleinen Handy',
-    (tester) async {
-      handy(tester, 320, 2);
-      final state = app();
-      await tester.pumpWidget(
-        MordakteApp(app: state, initialLocation: Routes.online),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(
-        find.textContaining('Der öffentliche Spielserver'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('localhost'), findsNothing);
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox.shrink());
-      state.dispose();
-    },
-  );
+  testWidgets('Online erklärt die fehlende öffentliche Adresse auf einem kleinen Handy', (tester) async {
+    handy(tester, 320, 2);
+    final state = app();
+    await tester.pumpWidget(MordakteApp(app: state, initialLocation: Routes.online));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.textContaining('Der öffentliche Spielserver'), findsOneWidget);
+    expect(find.textContaining('localhost'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    state.dispose();
+  });
 
   testWidgets('Ohne Akte mit Druckfassung gibt es keinen Knopf zu den PDFs, auch oben nicht', (tester) async {
     final semantik = tester.ensureSemantics();

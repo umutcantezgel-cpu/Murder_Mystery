@@ -502,26 +502,38 @@ abstract class L {
   /// No description provided for @name_prompt_hint.
   ///
   /// In de, this message translates to:
-  /// **'Name'**
+  /// **'Dein Name'**
   String get name_prompt_hint;
 
   /// No description provided for @name_prompt_title_du.
   ///
   /// In de, this message translates to:
-  /// **'Wie heißt du, Detektiv?'**
+  /// **'Wer ermittelt?'**
   String get name_prompt_title_du;
 
   /// No description provided for @name_prompt_text_du.
   ///
   /// In de, this message translates to:
-  /// **'Dein Name steht ab sofort auf deiner Dienstmarke.'**
+  /// **'Such dir ein Gesicht aus. Hut, Mantel und alles andere änderst du später im Profil.'**
   String get name_prompt_text_du;
 
   /// No description provided for @name_prompt_confirm.
   ///
   /// In de, this message translates to:
-  /// **'Dienstmarke ausstellen'**
+  /// **'Los geht’s'**
   String get name_prompt_confirm;
+
+  /// No description provided for @name_prompt_marke.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine erste Nacht'**
+  String get name_prompt_marke;
+
+  /// No description provided for @name_prompt_gesicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesicht {nummer}'**
+  String name_prompt_gesicht(int nummer);
 
   /// No description provided for @name_edit.
   ///
@@ -12024,6 +12036,588 @@ abstract class L {
   /// In de, this message translates to:
   /// **'So lässt es sich lesen.'**
   String get handgriff_tipp_scheibe_da;
+
+  /// No description provided for @ermittlung_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter'**
+  String get ermittlung_weiter;
+
+  /// No description provided for @ermittlung_schliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get ermittlung_schliessen;
+
+  /// No description provided for @ermittlung_neu_notiert.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu im Notizbuch'**
+  String get ermittlung_neu_notiert;
+
+  /// No description provided for @ermittlung_zeigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas zeigen'**
+  String get ermittlung_zeigen;
+
+  /// No description provided for @ermittlung_sprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Ansprechen'**
+  String get ermittlung_sprechen;
+
+  /// No description provided for @ermittlung_ding_oeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Öffnen'**
+  String get ermittlung_ding_oeffnen;
+
+  /// No description provided for @ermittlung_ding_schliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get ermittlung_ding_schliessen;
+
+  /// No description provided for @ermittlung_ding_nachsehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachsehen'**
+  String get ermittlung_ding_nachsehen;
+
+  /// No description provided for @ermittlung_ding_aufraeumen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufräumen'**
+  String get ermittlung_ding_aufraeumen;
+
+  /// No description provided for @ermittlung_ding_licht_aus.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht aus'**
+  String get ermittlung_ding_licht_aus;
+
+  /// No description provided for @ermittlung_ding_licht_an.
+  ///
+  /// In de, this message translates to:
+  /// **'Licht an'**
+  String get ermittlung_ding_licht_an;
+
+  /// No description provided for @ermittlung_ding_probieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Rütteln'**
+  String get ermittlung_ding_probieren;
+
+  /// No description provided for @ermittlung_verhoer.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Rede stellen'**
+  String get ermittlung_verhoer;
+
+  /// No description provided for @ermittlung_runde.
+  ///
+  /// In de, this message translates to:
+  /// **'Runde {runde} von {gesamt}'**
+  String ermittlung_runde(int runde, int gesamt);
+
+  /// No description provided for @ermittlung_geduld.
+  ///
+  /// In de, this message translates to:
+  /// **'Geduld: {rest} von {gesamt}'**
+  String ermittlung_geduld(int rest, int gesamt);
+
+  /// No description provided for @ermittlung_verhoer_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Satz stimmt nicht. Wähle ihn aus und widerlege ihn.'**
+  String get ermittlung_verhoer_anleitung;
+
+  /// No description provided for @ermittlung_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Hilfe'**
+  String get ermittlung_hilfe;
+
+  /// No description provided for @ermittlung_mehr_hilfe.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch eine Hilfe'**
+  String get ermittlung_mehr_hilfe;
+
+  /// No description provided for @ermittlung_nachhaken.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachhaken'**
+  String get ermittlung_nachhaken;
+
+  /// No description provided for @ermittlung_widersprechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Widersprechen'**
+  String get ermittlung_widersprechen;
+
+  /// No description provided for @ermittlung_passt_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Daraus ergibt sich nichts. Etwas anderes gehört zusammen.'**
+  String get ermittlung_passt_nicht;
+
+  /// No description provided for @ermittlung_notizbuch.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizbuch'**
+  String get ermittlung_notizbuch;
+
+  /// No description provided for @ermittlung_verbinden_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Welche Notizen ergeben zusammen etwas Neues?'**
+  String get ermittlung_verbinden_anleitung;
+
+  /// No description provided for @ermittlung_womit.
+  ///
+  /// In de, this message translates to:
+  /// **'Was legst du vor?'**
+  String get ermittlung_womit;
+
+  /// No description provided for @ermittlung_alles.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles'**
+  String get ermittlung_alles;
+
+  /// No description provided for @ermittlung_dinge.
+  ///
+  /// In de, this message translates to:
+  /// **'Funde'**
+  String get ermittlung_dinge;
+
+  /// No description provided for @ermittlung_aussagen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussagen'**
+  String get ermittlung_aussagen;
+
+  /// No description provided for @ermittlung_schriften.
+  ///
+  /// In de, this message translates to:
+  /// **'Schriftstücke'**
+  String get ermittlung_schriften;
+
+  /// No description provided for @ermittlung_gedanken.
+  ///
+  /// In de, this message translates to:
+  /// **'Gedanken'**
+  String get ermittlung_gedanken;
+
+  /// No description provided for @ermittlung_notizbuch_leer.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer. Sieh dich um und sprich mit den Leuten.'**
+  String get ermittlung_notizbuch_leer;
+
+  /// No description provided for @ermittlung_verbinden.
+  ///
+  /// In de, this message translates to:
+  /// **'Verbinden'**
+  String get ermittlung_verbinden;
+
+  /// No description provided for @ermittlung_abbrechen.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get ermittlung_abbrechen;
+
+  /// No description provided for @ermittlung_passt_zusammen.
+  ///
+  /// In de, this message translates to:
+  /// **'Das gehört zusammen'**
+  String get ermittlung_passt_zusammen;
+
+  /// No description provided for @ermittlung_anstreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Stelle'**
+  String get ermittlung_anstreichen;
+
+  /// No description provided for @ermittlung_nicht_die_stelle.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist nicht die Stelle. Lies noch einmal genau.'**
+  String get ermittlung_nicht_die_stelle;
+
+  /// No description provided for @ermittlung_ziele.
+  ///
+  /// In de, this message translates to:
+  /// **'Was gerade zu tun ist'**
+  String get ermittlung_ziele;
+
+  /// No description provided for @ermittlung_offene_schluesse.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{In deinem Notizbuch passen zwei Dinge zusammen, die du noch nicht verbunden hast.} other{In deinem Notizbuch gibt es {n} Verbindungen, die du noch nicht gezogen hast.}}'**
+  String ermittlung_offene_schluesse(int n);
+
+  /// No description provided for @ermittlung_am_rand.
+  ///
+  /// In de, this message translates to:
+  /// **'Am Rand gefunden: {da} von {alle}'**
+  String ermittlung_am_rand(int da, int alle);
+
+  /// No description provided for @ermittlung_wohin.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohin?'**
+  String get ermittlung_wohin;
+
+  /// No description provided for @ermittlung_entscheidung.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Entscheidung'**
+  String get ermittlung_entscheidung;
+
+  /// No description provided for @ermittlung_bericht_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Lücke an und wähle, was hineingehört.'**
+  String get ermittlung_bericht_anleitung;
+
+  /// No description provided for @ermittlung_einreichen.
+  ///
+  /// In de, this message translates to:
+  /// **'Bericht abschließen'**
+  String get ermittlung_einreichen;
+
+  /// No description provided for @ermittlung_bericht_falsch.
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, one{Eine Lücke stimmt noch nicht.} other{{n} Lücken stimmen noch nicht.}}'**
+  String ermittlung_bericht_falsch(int n);
+
+  /// No description provided for @ermittlung_geschafft.
+  ///
+  /// In de, this message translates to:
+  /// **'„{titel}“ ist geschafft'**
+  String ermittlung_geschafft(String titel);
+
+  /// No description provided for @ermittlung_sterne.
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von drei Sternen'**
+  String ermittlung_sterne(int n);
+
+  /// No description provided for @ermittlung_dauer.
+  ///
+  /// In de, this message translates to:
+  /// **'Gespielt: {minuten} Minuten'**
+  String ermittlung_dauer(int minuten);
+
+  /// No description provided for @ermittlung_zur_uebersicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Akte'**
+  String get ermittlung_zur_uebersicht;
+
+  /// No description provided for @ermittlung_naechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Kapitel'**
+  String get ermittlung_naechstes;
+
+  /// No description provided for @ermittlung_noch_nicht.
+  ///
+  /// In de, this message translates to:
+  /// **'So geht es noch nicht auf.'**
+  String get ermittlung_noch_nicht;
+
+  /// No description provided for @ermittlung_pruefen.
+  ///
+  /// In de, this message translates to:
+  /// **'Prüfen'**
+  String get ermittlung_pruefen;
+
+  /// No description provided for @ermittlung_reihe_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Zeile an, dann die Stelle, an die sie gehört.'**
+  String get ermittlung_reihe_anleitung;
+
+  /// No description provided for @ermittlung_zuordnen_anleitung.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe eine Zeile an und wähle darunter das passende Kärtchen.'**
+  String get ermittlung_zuordnen_anleitung;
+
+  /// No description provided for @ermittlung_zurueckdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurückdrehen'**
+  String get ermittlung_zurueckdrehen;
+
+  /// No description provided for @ermittlung_weiterdrehen.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterdrehen'**
+  String get ermittlung_weiterdrehen;
+
+  /// No description provided for @ermittlung_fehler.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Kapitel lässt sich gerade nicht öffnen.'**
+  String get ermittlung_fehler;
+
+  /// No description provided for @ermittlung_vorlegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Was zeigst du {name}?'**
+  String ermittlung_vorlegen(String name);
+
+  /// No description provided for @ermittlung_du.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get ermittlung_du;
+
+  /// No description provided for @ermittlung_bericht_schreiben.
+  ///
+  /// In de, this message translates to:
+  /// **'Bericht schreiben'**
+  String get ermittlung_bericht_schreiben;
+
+  /// No description provided for @ermittlung_luecke.
+  ///
+  /// In de, this message translates to:
+  /// **'Lücke'**
+  String get ermittlung_luecke;
+
+  /// No description provided for @geschichte_plakat.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fall ist gelöst. Etwas fehlt.'**
+  String get geschichte_plakat;
+
+  /// No description provided for @geschichte_plakat_weiter.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter mit „{titel}“.'**
+  String geschichte_plakat_weiter(String titel);
+
+  /// No description provided for @geschichte_umfang.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschichte in {kapitel} Kapiteln, etwa {stunden} Stunden'**
+  String geschichte_umfang(int kapitel, int stunden);
+
+  /// No description provided for @geschichte_alle_kapitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Kapitel'**
+  String get geschichte_alle_kapitel;
+
+  /// Große Geschichte: Knopf vor dem ersten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Geschichte beginnen'**
+  String get geschichte_beginnen;
+
+  /// Große Geschichte: Knopf zum nächsten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Weiterspielen'**
+  String get geschichte_weiter;
+
+  /// Große Geschichte: Zeile über dem nächsten Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Als Nächstes'**
+  String get geschichte_als_naechstes;
+
+  /// Große Geschichte: Fortschritt
+  ///
+  /// In de, this message translates to:
+  /// **'{fertig} von {alle} Kapiteln gelöst'**
+  String geschichte_fortschritt(int fertig, int alle);
+
+  /// Große Geschichte: Stempel auf einem fertigen Teil
+  ///
+  /// In de, this message translates to:
+  /// **'Gelöst'**
+  String get geschichte_geloest;
+
+  /// Große Geschichte: Teil ist spielbar
+  ///
+  /// In de, this message translates to:
+  /// **'Offen'**
+  String get geschichte_offen;
+
+  /// Große Geschichte: Teil oder Kapitel ist noch nicht dran
+  ///
+  /// In de, this message translates to:
+  /// **'Noch versiegelt'**
+  String get geschichte_versiegelt;
+
+  /// Große Geschichte: zu diesem Teil gibt es noch keine Kapitel
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Akte liegt noch beim Buchbinder.'**
+  String get geschichte_kommt_noch;
+
+  /// Große Geschichte: Kapitel in der Liste
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}: {titel}'**
+  String geschichte_kapitel(int nr, String titel);
+
+  /// Große Geschichte: versiegeltes Kapitel, ohne Titel
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}'**
+  String geschichte_kapitel_zu(int nr);
+
+  /// Große Geschichte: Spielzeit eines Kapitels
+  ///
+  /// In de, this message translates to:
+  /// **'Etwa {minuten} Minuten.'**
+  String geschichte_minuten(int minuten);
+
+  /// Große Geschichte: Inhalt fehlt oder ist nicht lesbar
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Blatt lässt sich gerade nicht öffnen.'**
+  String get geschichte_fehler;
+
+  /// Name der Sendung von Marcy Ellison
+  ///
+  /// In de, this message translates to:
+  /// **'Nachtradio'**
+  String get geschichte_nachtradio;
+
+  /// Nachtradio: Nummer der Folge
+  ///
+  /// In de, this message translates to:
+  /// **'Folge {nr}'**
+  String geschichte_folge(int nr);
+
+  /// Nachtradio: Kopf der Mitschrift
+  ///
+  /// In de, this message translates to:
+  /// **'Mitschrift der Sendung'**
+  String get geschichte_mitschrift;
+
+  /// Nachtradio: zeigt den nächsten Absatz der Sendung
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter zuhören'**
+  String get geschichte_weiterhoeren;
+
+  /// Nachtradio: startet die Sendung
+  ///
+  /// In de, this message translates to:
+  /// **'Radio einschalten'**
+  String get geschichte_einschalten;
+
+  /// Nachtradio: zeigt die ganze Mitschrift, ohne zu hören
+  ///
+  /// In de, this message translates to:
+  /// **'Lieber lesen'**
+  String get geschichte_lieber_lesen;
+
+  /// Nachtradio: steht im leeren Blatt, bevor die Sendung läuft
+  ///
+  /// In de, this message translates to:
+  /// **'Das Radio steht bereit. Die Eule wartet.'**
+  String get geschichte_radio_bereit;
+
+  /// Nachtradio: Zeile über der Frage, was gefehlt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Marlies fragt'**
+  String get geschichte_marlies_fragt;
+
+  /// Übersicht: Hinweis auf eine neue Folge
+  ///
+  /// In de, this message translates to:
+  /// **'Marcy Ellison erzählt, was bisher geschah.'**
+  String get geschichte_radio_neu;
+
+  /// Übersicht: Frage zur Folge richtig beantwortet
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast bemerkt, was gefehlt hat.'**
+  String get geschichte_luecke_bemerkt;
+
+  /// Frage: Knopf, solange nichts gewählt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle eine Antwort'**
+  String get geschichte_antwort_waehlen;
+
+  /// Frage: Knopf, prüft die gewählte Antwort
+  ///
+  /// In de, this message translates to:
+  /// **'So muss es sein'**
+  String get geschichte_antwort_pruefen;
+
+  /// Frage: Vorlesetext der richtigen Antwort
+  ///
+  /// In de, this message translates to:
+  /// **'Richtig'**
+  String get geschichte_richtig;
+
+  /// Frage: Vorlesetext einer falschen Antwort
+  ///
+  /// In de, this message translates to:
+  /// **'Kann nicht sein'**
+  String get geschichte_falsch;
+
+  /// Nebenfall: ein halbes Blatt, das jemandem fehlt
+  ///
+  /// In de, this message translates to:
+  /// **'Zustellung'**
+  String get geschichte_zustellung;
+
+  /// Übersicht: Überschrift über den Nebenfällen
+  ///
+  /// In de, this message translates to:
+  /// **'Zustellungen'**
+  String get geschichte_zustellungen;
+
+  /// Übersicht: Erklärung der Nebenfälle
+  ///
+  /// In de, this message translates to:
+  /// **'Halbe Blätter aus dem Archiv. Finde heraus, was fehlt und wem. Walter bringt es hin.'**
+  String get geschichte_zustellungen_text;
+
+  /// Zustellung: Fragen erscheinen erst nach dem Lesen
+  ///
+  /// In de, this message translates to:
+  /// **'Öffne zuerst alle Fundstücke.'**
+  String get geschichte_erst_lesen;
+
+  /// Zustellung: Zähler über der Frage
+  ///
+  /// In de, this message translates to:
+  /// **'Frage {nr} von {alle}'**
+  String geschichte_schritt(int nr, int alle);
+
+  /// Zustellung: Knopf, das ganze Blatt wird zugestellt
+  ///
+  /// In de, this message translates to:
+  /// **'Walter losschicken'**
+  String get geschichte_zustellen;
+
+  /// Zustellung: Stempel und Zeile, wenn sie erledigt ist
+  ///
+  /// In de, this message translates to:
+  /// **'Zugestellt'**
+  String get geschichte_zugestellt;
+
+  /// Zustellung: Kopf des Antwortbriefs
+  ///
+  /// In de, this message translates to:
+  /// **'Antwort von {name}'**
+  String geschichte_antwort_von(String name);
 
   /// Funkgerät: erste Hilfe
   ///

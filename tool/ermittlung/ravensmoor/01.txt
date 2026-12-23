@@ -1,0 +1,1501 @@
+// Ravensmoor 1891, Kapitel 1: der Abend vor der Tat. Alle leben.
+@kapitel minuten=50 start=vor_dem_portal zeit=abend ende=ereignis:donner
+# Ein Platz am langen Tisch
+= A Seat at the Long Table
+* Oktober 1891. Du bist nur zum Essen hier. Dann bittet dich der Hausherr um einen Gefallen.
+= October 1891. You are only here for dinner. Then the master of the house asks you a favour.
+
+@vorspann
+Oktober achtzehnhunderteinundneunzig. Du sitzt in einer Kutsche, und die Kutsche sitzt im Schlamm.
+= October eighteen ninety-one. You are sitting in a carriage, and the carriage is sitting in the mud.
+Der Kutscher sagt, das Moor lasse einen immer wieder los. Man müsse es nur höflich bitten.
+= The driver says the moor always lets you go again. You just have to ask it politely.
+Du heißt Vale. In London klärst du Dinge auf, die andere Leute lieber im Dunkeln lassen. Diese Woche klärst du gar nichts auf. Diese Woche hast du frei.
+= Your name is Vale. In London you clear up things that other people would rather leave in the dark. This week you are clearing up nothing at all. This week you are on holiday.
+In deiner Tasche steckt eine Einladung. „Dinner auf Ravensmoor. Kommen Sie früh. Kommen Sie neugierig. Edmund Ravensmoor.“
+= In your pocket is an invitation. “Dinner at Ravensmoor. Come early. Come curious. Edmund Ravensmoor.”
+Du kennst keinen Edmund Ravensmoor. Aber es gibt Pudding, das stand auf der Rückseite.
+= You don't know any Edmund Ravensmoor. But there will be pudding. It said so on the back.
+Dann hebt sich der Nebel, und auf dem Hügel steht ein Haus mit vierzehn Schornsteinen. Über neun davon flimmert warme Luft. Die übrigen sehen zu.
+= Then the fog lifts, and on the hill stands a house with fourteen chimneys. Warm air shimmers above nine of them. The others look on.
+Hinter dir steigt der Fluss über die Brücke, ganz ohne Eile. Du bist als Letztes hinübergekommen. Zurück geht es heute nicht mehr.
+= Behind you the river climbs over the bridge, in no hurry at all. You were the last to cross. There is no going back tonight.
+
+@personen butler=bei_butler zofe=am_treppenaufgang edmund=am_schreibtisch witwe=bei_witwe neffe=am_kartentisch aerztin=am_chemiekasten anwalt=bei_anwalt koechin=bei_koechin gaertner=an_der_statue
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_pell fertig=thema:butler_ankunft
+# Melde dich bei Pell, dem Butler.
+= Announce yourself to Pell, the butler.
+? Er steht gleich an der Tür und wartet darauf, dass jemand etwas Nasses auszieht.
+= He is standing right by the door, waiting for someone to take off something wet.
+? Tippe Pell an und frage, wohin du gehen sollst.
+= Tap Pell and ask where you should go.
+@ziel z_edmund wenn=thema:butler_ankunft fertig=thema:edmund_gefallen
+# Lord Edmund erwartet dich im Arbeitszimmer.
+= Lord Edmund is expecting you in the study.
+? Das Arbeitszimmer liegt nördlich der Halle, hinter der Standuhr.
+= The study lies north of the hall, beyond the grandfather clock.
+? Über die Karte oben rechts kommst du schnell in jeden Raum. Frage Lord Edmund, worum es geht.
+= The map at the top right takes you quickly to any room. Ask Lord Edmund what this is about.
+@ziel z_kassette wenn=thema:edmund_gefallen fertig=raetsel:r_kassette
+# Öffne die leere Kassette auf Lord Edmunds Schreibtisch.
+= Open the empty cash box on Lord Edmund's desk.
+? „Fragen Sie meine Frau“, hat er gesagt. „Die erste.“ Sie steht im Garten.
+= “Ask my wife,” he said. “The first one.” She is standing in the garden.
+? Auf dem Sockel der Statue stehen Jahreszahlen. Eine davon hat ihm mehr bedeutet als die anderen. Silas weiß, welche.
+= There are dates on the base of the statue. One of them meant more to him than the others. Silas knows which.
+? Die Rosen kamen im Jahr achtzehnhunderteinundsechzig. Stelle eins, acht, sechs, eins ein.
+= The roses came in the year eighteen sixty-one. Set one, eight, six, one.
+@ziel z_wann wenn=thema:edmund_gefallen fertig=f_vor_sechs
+# Finde heraus, seit wann die Taschenuhr fehlt.
+= Find out how long the pocket watch has been missing.
+? Eine Uhr stellt man nach einer anderen Uhr. In der Halle steht eine sehr große.
+= You set one clock by another. There is a very large one in the hall.
+? Die Standuhr geht nach. Pells Tagesplan hängt an der Garderobe. Lies ihn im Notizbuch und streiche an, was heute ausgefallen ist.
+= The grandfather clock is slow. Pell's timetable hangs in the cloakroom. Read it in your notebook and mark what didn't happen today.
+? Um sechs stellt Lord Edmund die Standuhr nach seiner Taschenuhr. Das ist die dritte Zeile.
+= At six, Lord Edmund sets the grandfather clock by his pocket watch. That is the third line.
+@ziel z_wer wenn=thema:edmund_gefallen fertig=f_julian_kassette
+# Finde heraus, wer an der Kassette war.
+= Find out who has been at the cash box.
+? In der Kassette lag etwas, das nicht hineingehört. Wem fehlt es?
+= There was something in the cash box that doesn't belong there. Who is missing it?
+? Julian legt im Salon eine Patience, die nicht aufgeht. Sieh dir den Kartentisch an.
+= Julian is playing patience in the drawing room, and it won't come out. Look at the card table.
+? Verbinde im Notizbuch den Herzbuben mit der Patience.
+= In your notebook, connect the jack of hearts with the game of patience.
+@ziel z_stadt wenn=f_julian_kassette fertig=f_julian_stadt
+# Wohin ist die Uhr verschwunden? Prüfe, ob heute jemand das Haus verlassen hat.
+= Where did the watch go? Check whether anyone left the house today.
+? Wer durch den Regen fährt, bringt den Weg an den Schuhen mit nach Hause.
+= Anyone who drives through the rain brings the road home on their shoes.
+? Der Schuhkasten steht in der Küche. Silas weiß, wann der Wagen fort war.
+= The boot box is in the kitchen. Silas knows when the cart was out.
+? Verbinde die Stiefel mit dem Kreidestaub mit dem, was Silas über den Ponywagen sagt.
+= Connect the boots with the chalk dust to what Silas says about the pony cart.
+@ziel z_tisch wenn=thema:witwe_tisch fertig=raetsel:r_tisch
+# Hilf Lady Constance mit den Tischkarten.
+= Help Lady Constance with the place cards.
+? Die Karten liegen im Speisesaal auf der Anrichte.
+= The cards are on the sideboard in the dining room.
+? Fang mit dem Kopfende an. Dann weißt du, wo Lady Constance nicht sitzt.
+= Start with the head of the table. Then you know where Lady Constance isn't sitting.
+@ziel z_julian wenn=f_julian_stadt fertig=verhoer:v_julian
+# Sprich mit Julian, ehe es zum Essen läutet.
+= Talk to Julian before the dinner bell.
+? Er wird es dir nicht leicht machen. Er macht es auch sich selbst nicht leicht.
+= He won't make it easy for you. He doesn't make it easy for himself either.
+? Sprich ihn an und wähle „Zur Rede stellen“. Lege ihm vor, was seinen Sätzen widerspricht.
+= Talk to him and choose “Confront”. Show him whatever contradicts what he says.
+@ziel z_bericht wenn=wahl:e_wahl=selbst|wahl:e_wahl=sagen fertig=bericht
+# Schreib dir auf, was du herausgefunden hast.
+= Write down what you have found out.
+? Oben auf dem Bild wartet dein Dienstbuch.
+= Your notebook is waiting at the top of the screen.
+? Tippe eine Lücke an, dann ein Wort. Am Nachmittag fuhr der Wagen.
+= Tap a gap, then a word. The cart went out in the afternoon.
+@ziel z_tafel wenn=bericht fertig=thema:edmund_dinner
+# Geh zu Tisch.
+= Go in to dinner.
+? Der Speisesaal liegt östlich der Halle. Alle warten schon.
+= The dining room lies east of the hall. Everyone is already waiting.
+? Rede mit den Leuten am Tisch. Wenn du genug hast, sprich mit Lord Edmund.
+= Talk to the people at the table. When you have had enough, talk to Lord Edmund.
+
+// ---------------------------------------------------------------- Halle
+
+@stelle standuhr ort=an_der_standuhr gibt=f_uhr_nach wenn=thema:edmund_gefallen
+# Die Standuhr
+= The grandfather clock
+Sie ist größer als du und benimmt sich auch so. Das Pendel schwingt, als hätte es alle Zeit der Welt.
+= It is taller than you are and behaves like it too. The pendulum swings as if it had all the time in the world.
+Du hältst deine eigene Uhr daneben. Die Standuhr geht vier Minuten nach.
+= You hold your own watch beside it. The grandfather clock is four minutes slow.
++griff pendel
+# Hinter das Pendel sehen
+= Look behind the pendulum
+Staub, eine tote Motte und ein kleiner Schlüssel an einem Haken. „Vorratskeller“ steht auf dem Schildchen.
+= Dust, a dead moth and a small key on a hook. The little label says “cellar”.
+Das ganze Haus weiß offenbar, wo der Schlüssel hängt. Nur der Keller weiß es nicht.
+= The whole house seems to know where the key hangs. Only the cellar doesn't.
++griff horchen
+# Das Ohr an das Gehäuse legen
+= Put your ear to the case
+Tick. Lange nichts. Tack. Es klingt, als würde sie jedes Mal überlegen.
+= Tick. A long nothing. Tock. It sounds as if it thinks about it every time.
+
+@stelle garderobe ort=an_der_garderobe gibt=f_tagesplan wenn=thema:edmund_gefallen
+# Die Garderobe
+= The cloakroom
+Nasse Mäntel in einer Reihe. An der Wand hängt Pells Tagesplan, mit einem Lineal geschrieben.
+= Wet coats in a row. On the wall hangs Pell's timetable, written with a ruler.
++griff mantel_julian gibt=f_rennzeitung
+# In den karierten Mantel sehen
+= Look inside the checked coat
+Er gehört dem Neffen. Der Saum ist nass bis zum Knie. In der Tasche steckt eine Rennzeitung.
+= It belongs to the nephew. The hem is wet up to the knee. There is a racing paper in the pocket.
++griff mantel_crane
+# In den grauen Mantel sehen
+= Look inside the grey coat
+Vier Taschen, vier Paar Handschuhe, und an jedem hängt ein Zettel: Montag bis Donnerstag. Das muss der Anwalt sein.
+= Four pockets, four pairs of gloves, and each has a label: Monday to Thursday. That must be the solicitor.
+Dazwischen klebt ein Schnipsel schwarzes Papier, geformt wie eine winzige Nase.
+= Between them clings a scrap of black paper, shaped like a tiny nose.
++griff tasche_marsh
+# Die Ledertasche ansehen
+= Look at the leather bag
+Sie ist alt und oft geflickt. Auf dem Bügel stehen zwei Buchstaben: H. M.
+= It is old and has been mended many times. Two letters are stamped on the frame: H. M.
+
+@fakt f_tagesplan schrift
+# Pells Tagesplan
+= Pell's timetable
+Er hängt an der Garderobe. Das Haus lebt danach.
+= It hangs in the cloakroom. The house lives by it.
+- Vier Uhr: Silber zählen.
+= Four o'clock: count the silver.
+- Fünf Uhr: Kamine anfeuern, erst Salon, dann Bibliothek.
+= Five o'clock: light the fires, drawing room first, then library.
+- Sechs Uhr: Seine Lordschaft stellt die Standuhr nach der Taschenuhr.
+= Six o'clock: His Lordship sets the grandfather clock by his pocket watch.
+- Halb sieben: Gäste. Mäntel abnehmen. Nichts über das Wetter sagen.
+= Half past six: guests. Take coats. Say nothing about the weather.
+- Acht Uhr: Dinner.
+= Eight o'clock: dinner.
+- Zehn Uhr: Tee ins Arbeitszimmer. Kerzen im Speisesaal löschen.
+= Ten o'clock: tea to the study. Put out the candles in the dining room.
+- Elf Uhr: Silber polieren, Küche.
+= Eleven o'clock: polish the silver, kitchen.
+- Mitternacht: Mr Crane ins Arbeitszimmer führen.
+= Midnight: show Mr Crane into the study.
++pruefung zeilen=3 gibt=f_vor_sechs wenn=f_uhr_nach
+# Was ist heute offenbar ausgefallen?
+= What evidently didn't happen today?
+Heute hat niemand die Standuhr gestellt. Also hatte Lord Edmund um sechs keine Taschenuhr mehr.
+= Nobody set the grandfather clock today. So by six, Lord Edmund no longer had a pocket watch.
+
+@fakt f_uhr_nach ding
+# Die Standuhr geht nach
+= The grandfather clock is slow
+Vier Minuten. In einem Haus mit so einem Tagesplan ist das fast ein Skandal.
+= Four minutes. In a house with a timetable like that, it is almost a scandal.
+@fakt f_vor_sechs gedanke
+# Vor sechs verschwunden
+= Gone before six
+Um sechs stellt Lord Edmund die Standuhr nach der Taschenuhr. Heute nicht. Die Uhr war da schon fort.
+= At six, Lord Edmund sets the grandfather clock by the pocket watch. Not today. By then the watch was already gone.
+@fakt f_rennzeitung schrift amRand
+# Eine Rennzeitung
+= A racing paper
+Sie steckte in Julians Mantel. Am Rand hat er gerechnet, und das Ergebnis gefiel ihm nicht.
+= It was in Julian's coat. He has done sums in the margin, and he didn't like the answer.
+- Drittes Rennen: Morgenröte. Sicher! Ganz sicher!
+= Third race: Rosy Dawn. A certainty! An absolute certainty!
+- Morgenröte: Letzter.
+= Rosy Dawn: last.
+- Schneider zwölf Pfund. Stall sechs. Dem kleinen Tom ein Paar Schuhe versprochen.
+= Tailor twelve pounds. Stables six. Promised little Tom a pair of shoes.
+- Onkel nicht fragen. NICHT fragen.
+= Don't ask Uncle. DON'T ask.
+
+@stelle treppe ort=am_treppenaufgang wenn=gruss:zofe
+# Der Treppenaufgang
+= The foot of the stairs
+Die vierte Stufe knarrt. Die siebte auch. Wer hier leise hinauf will, muss gut zählen können.
+= The fourth step creaks. So does the seventh. Anyone who wants to go up quietly has to be good at counting.
++griff bilder gibt=f_ahnen
+# Die Bilder an der Wand ansehen
+= Look at the pictures on the wall
+Elf Lords von Ravensmoor, und alle haben dasselbe Kinn. Es ist ein Kinn, das nie zugegeben hat, sich geirrt zu haben.
+= Eleven lords of Ravensmoor, and all of them have the same chin. It is a chin that has never admitted to being wrong.
+Unter dem letzten Bild hängt ein leerer Rahmen. Der Staub darin ist sehr ordentlich.
+= Beneath the last picture hangs an empty frame. The dust in it is very tidy.
+@fakt f_ahnen ding amRand
+# Der leere Rahmen
+= The empty frame
+In der Reihe der Lords hängt ein leerer Rahmen. Er war für einen Sohn gedacht. Lord Edmund hat keinen, sagt man.
+= There is an empty frame in the row of lords. It was meant for a son. Lord Edmund has none, they say.
+
+@gespraech butler
+butler: Willkommen auf Ravensmoor. Darf ich Ihren Mantel nehmen? Und das Moor, das daran hängt?
+= Welcome to Ravensmoor. May I take your coat? And the moor that comes with it?
+Er ist groß, grau an den Schläfen und so gerade, dass die Tür daneben schief aussieht. An einer Kette trägt er ein silbernes Medaillon.
+= He is tall, grey at the temples and so upright that the door beside him looks crooked. He wears a silver locket on a chain.
++thema ankunft
+# Ich bin Vale. Wohin darf ich gehen?
+= I'm Vale. Where may I go?
+butler: Seine Lordschaft erwartet Sie im Arbeitszimmer. Er sagte: sofort. Er sagt immer sofort.
+= His Lordship is expecting you in the study. He said: at once. He always says at once.
+butler: Das Dinner ist um acht. Bis dahin stehen Ihnen alle Räume offen. Außer der Küche.
+= Dinner is at eight. Until then, every room is open to you. Except the kitchen.
+ich: Was ist mit der Küche?
+= What about the kitchen?
+butler: Dort steht Mrs Hobbs.
+= Mrs Hobbs is in there.
++thema zimmer wenn=thema:butler_ankunft
+# Die Brücke steht unter Wasser. Gibt es hier ein Gasthaus?
+= The bridge is under water. Is there an inn nearby?
+butler: Das nächste Gasthaus liegt auf der anderen Seite. Es liegt immer auf der anderen Seite.
+= The nearest inn is on the other side. It is always on the other side.
+butler: Ich habe mir erlaubt, Ihnen das Gästezimmer herzurichten. Es ist etwas frisch. Die Aussicht ist dafür nicht vorhanden.
+= I have taken the liberty of preparing the guest room. It is a little fresh. The view, on the other hand, does not exist.
++thema haus wenn=thema:butler_ankunft
+# Wie lange sind Sie schon im Haus?
+= How long have you been in this house?
+butler: Dreißig Jahre im Frühling. Ich kam als Junge mit einem Koffer und einem Brief.
+= Thirty years in the spring. I came as a boy with a suitcase and a letter.
+ich: Was stand in dem Brief?
+= What did the letter say?
+Seine Hand geht zum Medaillon und gleich wieder fort.
+= His hand goes to the locket and straight back again.
+butler: Dass ich fleißig sei. Das hat sich bestätigt.
+= That I was hard-working. That proved to be true.
++thema uhr wenn=thema:edmund_gefallen gibt=f_kopfweh
+# Hat Lord Edmund heute die Standuhr gestellt?
+= Did Lord Edmund set the grandfather clock today?
+Pell sieht zur Uhr. Er tut es so, wie andere Leute zu einem kranken Verwandten sehen.
+= Pell looks at the clock the way other people look at an ailing relative.
+butler: Seine Lordschaft hatte um sechs Kopfweh. Das kommt vor.
+= His Lordship had a headache at six. These things happen.
+ich: Wie oft ist es in dreißig Jahren vorgekommen?
+= How often has it happened in thirty years?
+butler: Heute.
+= Today.
++thema gaeste wenn=thema:butler_ankunft
+# Wer kommt heute zum Dinner?
+= Who is coming to dinner?
+butler: Lady Constance, Mr Julian, Doktor Marsh, Mr Crane und Sie. Mit Seiner Lordschaft sind es sechs. Ich habe zwölf Gabeln je Person aufgelegt. Man soll sich wehren können.
+= Lady Constance, Mr Julian, Doctor Marsh, Mr Crane and you. With His Lordship that makes six. I have laid twelve forks per person. One should be able to defend oneself.
++thema sekretaer wenn=thema:edmund_gefallen
+# Wer hat Schlüssel zu den Möbeln im Haus?
+= Who has keys to the furniture in this house?
+Er zieht einen Ring mit Schlüsseln hervor, groß wie ein Hufeisen.
+= He produces a ring of keys the size of a horseshoe.
+butler: Zu jedem Schrank einen, zu jeder Lade einen. Ich trage sie, ich benutze sie nicht. Das ist der ganze Beruf.
+= One for every cupboard, one for every drawer. I carry them, I don't use them. That is the whole profession.
++thema medaillon wenn=thema:butler_haus
+# Das ist ein schönes Medaillon.
+= That's a beautiful locket.
+butler: Ein Andenken an meine Mutter. Sie war in Dublin Wäscherin und sagte immer, ich hätte die Hände meines Vaters.
+= A keepsake of my mother. She was a laundress in Dublin and always said I had my father's hands.
+ich: Und wessen Hände sind das?
+= And whose hands are those?
+butler: Saubere.
+= Clean ones.
++zeige f_tagesplan
+butler: Er stimmt auf die Minute. Bitte hängen Sie ihn danach wieder gerade.
+= It is accurate to the minute. Please hang it straight when you are done.
++zeige f_herzbube
+butler: Mr Julian verliert öfter etwas. Karten, Handschuhe, Wetten.
+= Mr Julian often loses things. Cards, gloves, wagers.
++zeige f_ahnen
+Er rückt den leeren Rahmen gerade, obwohl der gar nicht schief hängt.
+= He straightens the empty frame, though it isn't crooked at all.
+butler: Ich staube ihn jeden Freitag ab. Es ist nicht viel darin. Aber Staub fragt nicht danach.
+= I dust it every Friday. There isn't much in it. But dust doesn't ask.
++nichts
+butler: Dazu habe ich eine Meinung. Sie ist im Dienst nicht enthalten.
+= I do have an opinion on that. It isn't included in the service.
+butler: Ich habe das gesehen und werde es gleich wieder nicht gesehen haben.
+= I have seen it, and in a moment I shall not have seen it.
+butler: Wie Sie meinen.
+= As you say.
+
+@gespraech zofe
+Etwas saust die Treppe hinunter, zwei Stufen auf einmal, mit drei Tabletts. Es bremst vor dir und strahlt.
+= Something comes flying down the stairs, two steps at a time, with three trays. It brakes in front of you and beams.
+zofe: Sie sind aus London! Man sieht es an den Schuhen. Ich bin Tilly. Ist es wahr, dass dort nachts Licht brennt? Überall?
+= You're from London! I can tell by your shoes. I'm Tilly. Is it true that the lights burn there at night? Everywhere?
++thema london
+# Möchten Sie einmal nach London?
+= Would you like to go to London one day?
+zofe: Und wie! Hier gibt es dreizehn Häuser und ein Schaf. In London gibt es alles, und das zweimal.
+= Would I! There are thirteen houses here and a sheep. In London there's everything, and two of it.
+zofe: Mr Crane sagt, ein Mädchen mit scharfen Augen könne es dort weit bringen. Er sucht manchmal jemanden für Papiersachen.
+= Mr Crane says a girl with sharp eyes could go far there. He sometimes looks for someone for paper things.
+ich: Was sind Papiersachen?
+= What are paper things?
+zofe: Das hat er nicht gesagt. Er hat mir gezeigt, wie man mit der Schere eine Nase macht. Nasen sind das Schwerste.
+= He didn't say. He showed me how to make a nose with scissors. Noses are the hardest part.
++thema haus
+# Wie geht es Lady Constance?
+= How is Lady Constance?
+zofe: Gut. Sehr gut. Sie summt nie.
+= Well. Very well. She never hums.
+ich: Ich habe nicht nach Summen gefragt.
+= I didn't ask about humming.
+zofe: Genau. Und Sie hat auch nie jemand singen hören. Ich muss die Handtücher zählen.
+= Exactly. And nobody has ever heard her sing, either. I have to count the towels.
++thema nachmittag wenn=thema:edmund_gefallen gibt=f_tilly_nachmittag
+# Wer war heute Nachmittag im Arbeitszimmer?
+= Who was in the study this afternoon?
+zofe: Lord Edmund bis zwei. Dann ging er zu den Rosen, das macht er jeden Tag, und keiner darf es sagen. Um drei war er zurück.
+= Lord Edmund until two. Then he went out to the roses. He does that every day, and nobody's allowed to say so. He was back at three.
+zofe: Dazwischen war die Tür offen. Mr Julian ging hinein und kam pfeifend heraus. Er pfeift immer, wenn er etwas angestellt hat.
+= In between, the door was open. Mr Julian went in and came out whistling. He always whistles when he's been up to something.
+zofe: Und gegen fünf war Mr Crane drin, mit einer Mappe. Er pfiff nicht. Er pfeift nie.
+= And towards five Mr Crane was in there, with a folder. He wasn't whistling. He never whistles.
++zeige f_herzbube
+zofe: Der gehört Mr Julian. Er benutzt seine Karten als Lesezeichen. Und als Fächer. Und einmal als Untersetzer für ein Pferd.
+= That belongs to Mr Julian. He uses his cards as bookmarks. And as a fan. And once as a coaster for a horse.
++zeige rm_scherenschnitt
+zofe: Das bin ich! Er hat gesagt, mein Kinn hätte Zukunft.
+= That's me! He said my chin has a future.
++nichts
+zofe: Das kenne ich nicht. Aber ich finde es sehr spannend.
+= I don't know it. But I think it's ever so exciting.
+zofe: Darf ich das weitererzählen? Nein? Dann haben Sie es mir nie gezeigt.
+= May I pass that on? No? Then you never showed me.
+
+@fakt f_kopfweh aussage
+# Kopfweh um sechs
+= A headache at six
+Pell sagt, Lord Edmund habe um sechs Kopfweh gehabt. Zum ersten Mal in dreißig Jahren.
+= Pell says Lord Edmund had a headache at six. For the first time in thirty years.
+@fakt f_tilly_nachmittag aussage
+# Wer im Arbeitszimmer war
+= Who was in the study
+Tilly sagt: Zwischen zwei und drei war Julian im Arbeitszimmer und kam pfeifend heraus. Gegen fünf war Mr Crane dort, mit einer Mappe.
+= Tilly says: between two and three Julian was in the study and came out whistling. Towards five Mr Crane was there, with a folder.
+
+// ---------------------------------------------------------------- Arbeitszimmer
+
+@gespraech edmund
+Lord Edmund sitzt hinter einem Schreibtisch, der größer ist als deine Wohnung. Er schreibt. Als du eintrittst, legt er ein Löschblatt über den Bogen.
+= Lord Edmund is sitting behind a desk larger than your flat. He is writing. As you come in, he lays a sheet of blotting paper over the page.
+edmund: Vale. Sie sind pünktlich. Das spricht gegen Sie, man merkt es sich. Setzen Sie sich. Nicht dort, der Stuhl hat Meinungen.
+= Vale. You're punctual. That counts against you, people remember it. Sit down. Not there, that chair has opinions.
++thema gefallen gibt=f_auftrag
+# Warum haben Sie mich eingeladen, Mylord?
+= Why did you invite me, my lord?
+Er sieht zur Tür. Dann schiebt er dir eine kleine Kassette aus Eisen hin.
+= He glances at the door. Then he pushes a small iron cash box towards you.
+edmund: Darin lag bis heute Mittag eine goldene Taschenuhr. Sie gehörte meinem Vater, und sie geht richtig. Beides ist in dieser Familie selten.
+= Until noon today there was a gold pocket watch in here. It belonged to my father, and it keeps good time. Both are rare in this family.
+edmund: Jetzt ist sie fort. Finden Sie heraus, wer sie hat. Leise. Vor dem Dinner.
+= Now it's gone. Find out who has it. Quietly. Before dinner.
+ich: Haben Sie einen Verdacht?
+= Do you suspect anyone?
+edmund: Ja.
+= Yes.
+Er sagt nichts weiter. Er sieht dabei aus wie ein Mann, der hofft, dass er sich irrt.
+= He says nothing more. He looks like a man who hopes he is wrong.
++thema schloss wenn=thema:edmund_gefallen
+# Wie öffnet man die Kassette?
+= How do you open the cash box?
+edmund: Vier Zahlen. Wenn Sie so gut sind, wie man sagt, brauchen Sie mich dafür nicht.
+= Four numbers. If you're as good as they say, you don't need me for that.
+ich: Und wenn ich nur halb so gut bin?
+= And if I'm only half as good?
+edmund: Dann fragen Sie meine Frau. Die erste.
+= Then ask my wife. The first one.
+Er sieht aus dem Fenster in den Garten, und für einen Augenblick ist er sehr weit weg.
+= He looks out of the window into the garden, and for a moment he is very far away.
++thema schreiben wenn=thema:edmund_gefallen
+# Sie haben Tinte am Finger. Ein wichtiger Brief?
+= You have ink on your finger. An important letter?
+Er deckt den Bogen fester zu.
+= He covers the page more firmly.
+edmund: Der wichtigste. Ich habe dreißig Jahre dafür gebraucht und bin noch bei der ersten Zeile.
+= The most important one. It has taken me thirty years, and I'm still on the first line.
+edmund: Um Mitternacht soll Crane ein neues Testament siegeln. Vorher muss ein Mensch diesen Brief lesen. Ein einziger. Und er muss ihn ganz lesen, verstehen Sie? Bis zum Schluss.
+= At midnight Crane is to seal a new will. Before that, one person has to read this letter. Just one. And that person has to read all of it, do you understand? To the end.
++thema testament wenn=thema:edmund_schreiben
+# Ein neues Testament? Weiß Ihre Familie davon?
+= A new will? Does your family know?
+edmund: Seit dem Frühstück. Seitdem sind alle sehr freundlich zu mir. Es ist kaum auszuhalten.
+= Since breakfast. Since then they have all been very kind to me. It's barely tolerable.
++zeige f_herzbube wenn=!wahl:e_wahl=sagen
+Er nimmt die Karte und sieht sie lange an.
+= He takes the card and looks at it for a long time.
+edmund: Den Herzbuben. Mit neun Jahren hat er mir den aus dem Ärmel gezogen und geglaubt, ich hätte es nicht gesehen.
+= The jack of hearts. When he was nine he pulled that one from my sleeve and thought I hadn't noticed.
+edmund: Machen Sie weiter, Vale. Ich will es nicht raten. Ich will es wissen.
+= Carry on, Vale. I don't want to guess. I want to know.
++zeige f_rose
+edmund: Legen Sie die wieder hin. Bitte.
+= Put that back. Please.
+Es ist das erste Bitte, das du von ihm hörst. Er scheint selbst überrascht.
+= It is the first please you have heard from him. He seems surprised himself.
++zeige f_uhr_nach
+edmund: Vier Minuten, ich weiß. Ich höre sie falsch gehen. Die ganze Nacht.
+= Four minutes, I know. I can hear it going wrong. All night long.
++zeige f_ahnen
+edmund: Der Rahmen bleibt leer. Vorerst.
+= The frame stays empty. For now.
++nichts
+edmund: Das ist nicht meine Uhr.
+= That isn't my watch.
+edmund: Fragen Sie jemanden mit mehr Geduld.
+= Ask someone with more patience.
+edmund: Hm.
+= Hm.
++thema dinner wenn=ereignis:e_dinner gibt=m_satt
+# Es war ein schöner Abend, Mylord.
+= It has been a lovely evening, my lord.
+edmund: Es war ein lauter Abend. Das ist nicht dasselbe, aber man verwechselt es leicht.
+= It has been a loud evening. That isn't the same thing, but it's easily confused.
+Er steht auf. Am Tisch wird es still.
+= He stands up. The table falls silent.
+edmund: Vale, Sie haben heute etwas für mich getan. Morgen beim Frühstück möchte ich Ihnen jemanden vorstellen. Sie kennen ihn schon. Alle kennen ihn. Und keiner weiß, wer er ist.
+= Vale, you did something for me today. At breakfast tomorrow I should like to introduce someone to you. You know him already. Everyone knows him. And nobody knows who he is.
+Hinter dir klirrt leise eine Tasse. Pell steht an der Anrichte und stellt sie gerade.
+= Behind you, a cup gives a soft clink. Pell is standing at the sideboard, setting it straight.
+
+@fakt f_auftrag gedanke
+# Lord Edmunds Taschenuhr
+= Lord Edmund's pocket watch
+Seit heute Mittag fehlt die goldene Taschenuhr aus der Kassette im Arbeitszimmer. Lord Edmund will wissen, wer sie hat. Leise und vor dem Dinner.
+= Since noon today, the gold pocket watch has been missing from the cash box in the study. Lord Edmund wants to know who has it. Quietly, and before dinner.
+
+@stelle schreibtisch ort=desk_12_3 wenn=thema:edmund_gefallen
+# Die eiserne Kassette
+= The iron cash box
+Klein, schwer und mit vier Rädchen verschlossen. Auf dem Deckel ist eine Rose eingeritzt, nicht besonders gut. Jemand hat das selbst gemacht.
+= Small, heavy and locked with four little wheels. A rose has been scratched into the lid, not very well. Someone did it by hand.
++griff kassette raetsel=r_kassette gibt=f_herzbube,f_rose
+# Die Kassette öffnen
+= Open the cash box
+Das Samtbett für die Uhr ist leer. An ihrer Stelle liegt eine Spielkarte: der Herzbube.
+= The velvet bed for the watch is empty. In its place lies a playing card: the jack of hearts.
+Darunter liegt eine gepresste Rose. Sie ist dunkelrot und noch nicht einmal spröde.
+= Beneath it lies a pressed rose. It is dark red and not even brittle yet.
++griff loeschblatt gibt=rm_loeschblatt wenn=thema:edmund_schreiben
+# Das Löschblatt ansehen, während Lord Edmund aus dem Fenster schaut
+= Look at the blotting paper while Lord Edmund is gazing out of the window
+Tinte drückt durch, spiegelverkehrt. Du liest rückwärts. Das kannst du gut, du hast es in Verhören gelernt.
+= Ink has come through, back to front. You read backwards. You are good at that. You learned it in interrogations.
+Ein paar Wörter kannst du erkennen. Dann dreht er sich um, und du siehst sehr interessiert an die Decke.
+= You can make out a few words. Then he turns round, and you study the ceiling with great interest.
+
+@raetsel r_kassette art=schloss
+# Vier Rädchen
+= Four little wheels
+Die Rädchen sind blank gegriffen. Lord Edmund öffnet die Kassette oft. Es muss eine Zahl sein, die er nicht vergessen kann.
+= The wheels are worn smooth. Lord Edmund opens the box often. It must be a number he can't forget.
+$ loesung: "1861"
+? Die Statue der ersten Lady steht im Garten. Auf ihrem Sockel sind Jahre eingemeißelt.
+= The statue of the first Lady Ravensmoor stands in the garden. Years are carved into its base.
+? Nicht die Hochzeit und nicht der Abschied. Silas erzählt, welches Jahr das schönste war.
+= Not the wedding, and not the farewell. Silas will tell you which year was the best.
+? Eins, acht, sechs, eins.
+= One, eight, six, one.
+! Klick. Der Deckel springt auf, so leicht, als hätte er nur auf die richtige Frage gewartet.
+= Click. The lid springs open as easily as if it had only been waiting for the right question.
+
+@fakt f_herzbube ding
+# Der Herzbube
+= The jack of hearts
+Er lag in der Kassette, genau dort, wo die Uhr liegen sollte. Als Pfand vielleicht. Oder als Entschuldigung.
+= It was in the cash box, exactly where the watch should have been. As a pledge, perhaps. Or as an apology.
+@fakt f_rose ding amRand
+# Eine frische gepresste Rose
+= A freshly pressed rose
+Lord Edmund hat die Rosen seiner ersten Frau ausreißen lassen, das weiß das ganze Haus. Diese hier blühte im letzten Sommer.
+= Lord Edmund had his first wife's roses torn out, the whole house knows that. This one was in bloom last summer.
+@fakt rm_loeschblatt schrift amRand bleibt
+# Worte auf dem Löschblatt
+= Words on the blotting paper
+Lord Edmunds Brief, spiegelverkehrt. Das meiste ist verwischt.
+= Lord Edmund's letter, in mirror writing. Most of it is smudged.
+- … dreißig Jahre lang habe ich gesagt …
+= … for thirty years I have said …
+- … hier ist alles verwischt …
+= … all smudged here …
+- … war gelogen …
+= … was a lie …
+
+@stelle uhrenfenster ort=am_arbeitskamin
+# Der Kamin im Arbeitszimmer
+= The fireplace in the study
+Darüber hängt ein Hirsch, der ein wenig beleidigt aussieht. Auf dem Sims steht eine Reihe von Zinnsoldaten.
+= Above it hangs a stag that looks slightly offended. A row of tin soldiers stands on the mantelpiece.
++griff soldaten gibt=f_soldaten
+# Die Zinnsoldaten zählen
+= Count the tin soldiers
+Es sind dreiundzwanzig. Einer steht einen Finger breit vor den anderen. Auf seiner Unterseite klebt ein Zettel: „Für A.“
+= There are twenty-three. One stands a finger's width in front of the others. A label is stuck to its underside: “For A.”
++griff brieftasche
+# Den silbernen Brieföffner ansehen
+= Look at the silver letter opener
+Er liegt auf dem Sims, blank und schwer. In den Griff ist das Wappen der Ravensmoors geschlagen: ein Rabe, der sich den Rücken kratzt. Oder etwas Edleres.
+= It lies on the mantelpiece, bright and heavy. The Ravensmoor crest is stamped into the handle: a raven scratching its back. Or something nobler.
+@fakt f_soldaten ding amRand
+# Ein Zinnsoldat für A.
+= A tin soldier for A.
+Unter einem der Soldaten auf dem Kaminsims klebt ein alter Zettel: „Für A.“ Niemand im Haus, den du kennst, heißt mit A.
+= An old label is stuck beneath one of the soldiers on the mantelpiece: “For A.” Nobody you have met in this house has a name beginning with A.
+
+// ---------------------------------------------------------------- Garten
+
+@stelle statue ort=statue_1_18 wenn=thema:edmund_gefallen gibt=f_sockel
+# Die Statue der ersten Lady
+= The statue of the first Lady Ravensmoor
+Der Regen läuft ihr über das steinerne Gesicht. Trotzdem lächelt sie. Sie ist die Erste in diesem Haus, die das tut.
+= Rain runs down her stone face. She is smiling all the same. She is the first person in this house to do so.
+Im Sockel stehen ein Name und drei Jahre.
+= A name and three years are carved into the base.
++griff moos
+# Das Moos vom Sockel kratzen
+= Scrape the moss off the base
+Unter dem Moos steht noch eine Zeile, viel kleiner: „Sie hat immer beide Seiten gelesen.“
+= Beneath the moss there is one more line, much smaller: “She always read both sides.”
++griff fuesse
+# Hinter die Statue sehen
+= Look behind the statue
+Dort ist das Gras niedergetreten. Jemand steht hier oft. Jemand mit großen Schuhen.
+= The grass is trodden down there. Someone stands here often. Someone with large shoes.
+
+@fakt f_sockel schrift
+# Der Sockel der Statue
+= The base of the statue
+Im Garten, am Ende des Weges.
+= In the garden, at the end of the path.
+- Eleanor, Lady Ravensmoor
+= Eleanor, Lady Ravensmoor
+- 1854 kam sie ins Haus.
+= In 1854 she came to this house.
+- 1861 kamen die Rosen.
+= In 1861 came the roses.
+- 1879 ging sie fort.
+= In 1879 she went away.
+
+@stelle rosenbeet ort=am_rosenbeet wenn=thema:edmund_gefallen
+# Das Rosenbeet
+= The rose bed
+Wo früher Rosen standen, wächst Petersilie. Sie wächst sehr ordentlich und sehr traurig.
+= Parsley grows where the roses used to be. It grows very neatly and very sadly.
++griff strauch gibt=f_strauch
+# Unter den Rosenstrauch am Rand sehen
+= Look beneath the rose bush at the edge
+Zwei Sträucher haben überlebt. Um den einen ist frische Erde gehäufelt, und jemand hat ihn mit einem seidenen Halstuch angebunden.
+= Two bushes have survived. Fresh soil has been heaped around one of them, and somebody has tied it up with a silk cravat.
+@fakt f_strauch ding amRand
+# Der heimliche Rosenstrauch
+= The secret rose bush
+Alle Rosen wurden ausgerissen. Fast alle. Einer der letzten Sträucher ist mit einem seidenen Halstuch angebunden, wie es nur Lord Edmund trägt.
+= All the roses were torn out. Almost all. One of the last bushes is tied up with a silk cravat of the kind only Lord Edmund wears.
+
+@stelle geraetekiste ort=an_der_geraetekiste wenn=gruss:gaertner
+# Die Gerätekiste
+= The tool chest
+Spaten, Säcke mit Rosenerde und eine Ente. Die Ente ist aus Holz. Hoffst du.
+= Spades, sacks of rose soil and a duck. The duck is made of wood. You hope.
+
+@gespraech gaertner
+Ein alter Mann mit weißem Bart steht im Regen, als wäre er dort gewachsen. Er nimmt die Mütze ab. Darunter ist es auch nass.
+= An old man with a white beard is standing in the rain as if he had grown there. He takes off his cap. It is wet underneath too.
+gaertner: Hm.
+= Hm.
+Eine lange Pause.
+= A long pause.
+gaertner: Silas.
+= Silas.
++thema statue wenn=f_sockel gibt=f_rosenjahr
+# Drei Jahre stehen auf dem Sockel. Welches war das beste?
+= There are three years on the base. Which was the best?
+Er brummt. Dann kommt eine Pause, in der man eine Rose pflanzen könnte. Dann brummt er wieder.
+= He grunts. Then comes a pause in which you could plant a rose. Then he grunts again.
+gaertner: Das Rosenjahr. Zweihundert Stöcke, alle rot. Seine Lordschaft hat jeden Tag zugesehen. Damals hat er noch gelacht. Laut. Die Krähen sind weggeflogen.
+= The year of the roses. Two hundred bushes, all red. His Lordship watched every day. He still laughed in those days. Out loud. The crows flew off.
+gaertner: Im selben Frühjahr kam Pell. Ein Junge mit einem Koffer. Es war ein gutes Jahr.
+= Pell came that same spring. A boy with a suitcase. It was a good year.
++thema rosen
+# Was ist mit den Rosen geschehen?
+= What happened to the roses?
+gaertner: Er hat sie ausreißen lassen, als sie fort war. Alle. An einem Tag.
+= He had them torn out when she was gone. All of them. In one day.
+gaertner: Ich hab es ihm nie gesagt, was ich davon halte.
+= I never told him what I think of that.
+ich: Nie?
+= Never?
+gaertner: Ich hab Petersilie gepflanzt.
+= I planted parsley.
++thema wagen wenn=thema:edmund_gefallen gibt=f_wagen
+# War heute jemand mit dem Wagen unterwegs?
+= Was anyone out with the cart today?
+gaertner: Der Ponywagen. Um drei fort, um halb sechs zurück. Ich hab das Pony trocken gerieben. Es war beleidigt.
+= The pony cart. Left at three, back at half past five. I rubbed the pony dry. It was offended.
+ich: Wer ist gefahren?
+= Who was driving?
+Er sieht zum Haus, dann auf seine Hände.
+= He looks at the house, then at his hands.
+gaertner: Das Pony sagt nichts. Ich auch nicht.
+= The pony isn't saying. Nor am I.
++thema fluss
+# Wann ist die Brücke wieder frei?
+= When will the bridge be clear again?
+gaertner: Morgen früh.
+= Tomorrow morning.
+gaertner: Der Fluss holt sie sich alle paar Jahre. Danach gibt er sie zurück. Er meint es nicht böse.
+= The river takes it every few years. Then it gives it back. It doesn't mean any harm.
++zeige f_strauch
+Zum ersten Mal sieht er dich richtig an.
+= He looks straight at you for the first time.
+gaertner: Der Strauch war im Frühjahr halb tot. Ich hab ihn nicht gerettet. Ich dachte, Sie wissen, wer.
+= That bush was half dead in spring. I didn't save it. I thought you knew who did.
+gaertner: Ein seidenes Halstuch. Hm.
+= A silk cravat. Hm.
+Er brummt danach sehr lange. Es klingt anders als vorher.
+= He grunts for a very long time after that. It sounds different from before.
++zeige f_rose
+gaertner: Das ist Eleanors Rote. Die gibt es nicht mehr.
+= That's Eleanor's Red. There are none left.
+gaertner: Hm. Gab es nicht mehr.
+= Hm. There were none left.
++zeige f_stiefel
+gaertner: Kreide. Die gibt es hier nicht. Hier gibt es Moor.
+= Chalk. You don't get that here. Here you get moor.
++nichts
+gaertner: Hm.
+= Hm.
+gaertner: Kenn mich mit Rosen aus. Damit nicht.
+= Roses I know about. Not that.
+@fakt f_rosenjahr aussage
+# Das Rosenjahr
+= The year of the roses
+Silas sagt: Das beste Jahr war das Jahr der Rosen. Damals hat Lord Edmund noch laut gelacht. Und im selben Frühjahr kam Pell ins Haus.
+= Silas says: the best year was the year of the roses. In those days Lord Edmund still laughed out loud. And that same spring, Pell came to the house.
+@fakt f_wagen aussage
+# Der Ponywagen war fort
+= The pony cart was out
+Silas sagt: Der Wagen fuhr um drei fort und war um halb sechs zurück. Wer gefahren ist, will er nicht sagen.
+= Silas says: the cart left at three and was back at half past five. He won't say who was driving.
+
+// ---------------------------------------------------------------- Küche und Keller
+
+@gespraech koechin
+Neun Töpfe brodeln. Dazwischen steht eine Frau mit einem Holzlöffel, so wie ein Kapitän am Steuer steht.
+= Nine pots are bubbling. Among them stands a woman with a wooden spoon, the way a captain stands at the wheel.
+koechin: Hände!
+= Hands!
+Du zeigst deine Hände. Sie werden geprüft und für ausreichend befunden.
+= You show your hands. They are inspected and found adequate.
++thema essen
+# Was gibt es heute Abend?
+= What's for dinner tonight?
+koechin: Suppe, Fisch, Braten und den Pudding. Der Pudding muss wackeln, aber mit Würde. Wer vorher nascht, bekommt den Löffel.
+= Soup, fish, roast and the pudding. The pudding must wobble, but with dignity. Anyone who picks at it beforehand gets the spoon.
+ich: Zum Probieren?
+= To taste it with?
+koechin: Nein.
+= No.
++thema julian wenn=thema:edmund_gefallen
+# Sie kennen Julian gut?
+= Do you know Julian well?
+koechin: Ich hab ihn großgezogen, seit er so hoch war wie der Herd. Sein Vater war fort, seine Mutter war krank, und sein Onkel war sein Onkel.
+= I brought him up from when he was as high as the stove. His father was gone, his mother was ill, and his uncle was his uncle.
+koechin: Er ist ein guter Junge. Er kann nur nicht rechnen. Was er hat, gibt er her, und was er nicht hat, leider auch.
+= He's a good boy. He just can't do sums. What he has he gives away, and what he hasn't, I'm afraid, he gives away too.
++thema senf wenn=thema:edmund_gefallen gibt=f_senf
+# Hat heute jemand das Haus verlassen?
+= Did anyone leave the house today?
+Der Holzlöffel hält kurz an.
+= The wooden spoon pauses for a moment.
+koechin: Julian war so lieb und hat mir Senf geholt. Aus der Stadt. Ich hab ihn darum gebeten.
+= Julian was a dear and fetched me some mustard. From town. I asked him to.
+ich: Darf ich den Senf sehen?
+= May I see the mustard?
+koechin: Er ist schon in der Soße.
+= It's already in the sauce.
+Auf dem Regal hinter ihr stehen drei volle Töpfe Senf. Sie stellt sich davor.
+= On the shelf behind her stand three full jars of mustard. She moves in front of them.
++zeige f_stiefel wenn=f_senf
+koechin: Dann waren sie eben in der Stadt, die Stiefel. Zum Senfholen. Das sagte ich doch.
+= Well then, the boots were in town. Fetching mustard. I told you so.
+Sie sagt es zu einem der Töpfe.
+= She says it to one of the pots.
++zeige f_senftoepfe
+Sie seufzt so tief, dass eine Kerze ausgeht.
+= She sighs so deeply that a candle goes out.
+koechin: Also gut. Er hat gesagt: „Hobbsy, wenn jemand fragt, war es Senf.“ Mehr weiß ich nicht. Und mehr will ich nicht wissen.
+= Oh, very well. He said: “Hobbsy, if anyone asks, it was mustard.” That's all I know. And it's all I want to know.
+koechin: Seien Sie nicht hart zu ihm. Hart sind hier schon die Betten.
+= Don't be hard on him. The beds here are hard enough.
++nichts
+koechin: Nicht auf die saubere Arbeitsfläche!
+= Not on the clean worktop!
+koechin: Das kann man nicht essen. Also geht es mich nichts an.
+= You can't eat it. So it's no concern of mine.
+@fakt f_senf aussage
+# Die Sache mit dem Senf
+= The matter of the mustard
+Mrs Hobbs sagt, Julian habe ihr heute Nachmittag Senf aus der Stadt geholt.
+= Mrs Hobbs says Julian fetched mustard from town for her this afternoon.
+
+@stelle schuhkasten ort=am_schuhkasten wenn=thema:edmund_gefallen gibt=f_stiefel
+# Der Schuhkasten
+= The boot box
+Hier warten nasse Schuhe auf Pell. An den meisten klebt braunes Moor. An einem Paar eleganter Stiefel klebt etwas anderes: weißer Staub.
+= Wet shoes wait here for Pell. Brown moor clings to most of them. Something else clings to one pair of elegant boots: white dust.
++griff innen
+# In die Stiefel hineinsehen
+= Look inside the boots
+Größe acht, gutes Leder, und innen eine Einlage aus Zeitung. „Drittes Rennen“ steht darauf.
+= Size eight, good leather, and lined with newspaper. “Third race”, it says.
++griff riechen
+# An den Stiefeln riechen
+= Smell the boots
+Pferdesalbe. Du bereust es sofort.
+= Horse liniment. You regret it at once.
+@fakt f_stiefel ding
+# Stiefel mit Kreidestaub
+= Boots with chalk dust
+Ein Paar elegante Stiefel im Schuhkasten ist weiß vom Kreidestaub. Kreide liegt nur auf der Straße in die Stadt, auf der anderen Seite der Brücke.
+= A pair of elegant boots in the boot box is white with chalk dust. There is chalk only on the road to town, on the far side of the bridge.
+
+@stelle speiseschrank ort=am_speiseschrank wenn=f_senf gibt=f_senftoepfe
+# Der Speiseschrank
+= The larder
+Mrs Hobbs dreht sich zum Herd. Du hast zwölf Sekunden.
+= Mrs Hobbs turns to the stove. You have twelve seconds.
+Drei Töpfe Senf, alle voll, alle vom Sommer. Der Staub auf den Deckeln ist unberührt.
+= Three jars of mustard, all full, all from the summer. The dust on the lids is undisturbed.
++griff pudding gibt=m_pudding
+# Den Pudding ansehen. Nur ansehen.
+= Look at the pudding. Just look.
+Er steht in einer Schüssel aus Kristall und zittert ein wenig, als hätte er etwas zu verbergen. In diesem Haus wäre er damit nicht allein.
+= It stands in a crystal bowl, trembling slightly, as if it had something to hide. In this house it would not be alone.
+@fakt f_senftoepfe ding
+# Drei volle Töpfe Senf
+= Three full jars of mustard
+Mrs Hobbs hat Senf bis zum nächsten Sommer. Niemand musste heute welchen holen.
+= Mrs Hobbs has enough mustard to last until next summer. Nobody needed to fetch any today.
+
+@stelle keller ort=am_kellerregal wenn=griff:standuhr.pendel
+# Der Vorratskeller
+= The cellar
+Kühl, dunkel und voller Pflaumenmus. Neunundvierzig Gläser, jedes mit Datum. Dahinter ist die Wand feucht.
+= Cool, dark and full of plum jam. Forty-nine jars, each with a date. Behind them the wall is damp.
++griff glaeser gibt=f_glaeser
+# Die Gläser zählen
+= Count the jars
+Die Gläser stehen in Reih und Glied. Nur in der hintersten Reihe ist eine Lücke, und der Staub davor ist verwischt.
+= The jars stand in rank and file. Only in the back row is there a gap, and the dust in front of it has been smudged.
+@fakt f_glaeser ding amRand bleibt
+# Eine Lücke hinter dem Pflaumenmus
+= A gap behind the plum jam
+Im Vorratskeller hat jemand etwas zwischen die hintersten Gläser geschoben oder dort herausgeholt. Der Staub ist verwischt.
+= In the cellar, someone has pushed something between the jars at the back, or taken it out. The dust is smudged.
+
+// ---------------------------------------------------------------- Salon
+
+@gespraech witwe
+Eine junge Frau in dunklem Samt steht am Klavier. Der Deckel ist geschlossen. Ihre Finger spielen trotzdem darauf.
+= A young woman in dark velvet stands at the piano. The lid is closed. Her fingers are playing on it all the same.
+witwe: Ein Gast! Ein echter! Sagen Sie etwas Lustiges. Hier hat seit August niemand etwas Lustiges gesagt.
+= A guest! A real one! Say something funny. Nobody has said anything funny here since August.
++thema klavier
+# Spielen Sie, Mylady?
+= Do you play, my lady?
+witwe: Nein. Ich habe nie gespielt. Und gesungen auch nicht. Warum fragen Sie?
+= No. I have never played. Nor sung. Why do you ask?
+ich: Weil Sie am Klavier stehen.
+= Because you are standing at the piano.
+witwe: Ach so. Ja. Es steht hier so allein.
+= Oh, I see. Yes. It stands here all alone.
++thema tisch
+# Kann ich Ihnen bei etwas helfen?
+= Can I help you with anything?
+witwe: Ja! Die Tischkarten sind mir heruntergefallen. Alle auf einmal. Und Edmund hat für jeden Platz einen Grund, den er niemandem verrät.
+= Yes! I've dropped the place cards. All of them at once. And Edmund has a reason for every seat, which he never tells anyone.
+witwe: Pell hat mir ein paar Regeln aufgeschrieben. Sie liegen auf der Anrichte. Ich habe sie gelesen und danach laut gelacht. Dann habe ich ein bisschen geweint.
+= Pell wrote down a few rules for me. They are on the sideboard. I read them and laughed out loud. Then I cried a little.
++thema edmund wenn=gruss:edmund
+# Was für ein Mensch ist Lord Edmund?
+= What kind of man is Lord Edmund?
+Sie überlegt länger, als höflich wäre.
+= She thinks about it for longer than is polite.
+witwe: Er hat mir im März einen Schirm geschenkt. Er sagte: „Es regnet.“ Ich glaube, das war eine Liebeserklärung.
+= In March he gave me an umbrella. He said: “It's raining.” I believe that was a declaration of love.
+witwe: Manchmal steht er hinter der Tür, wenn ich summe. Er glaubt, ich höre ihn nicht atmen.
+= Sometimes he stands behind the door when I hum. He thinks I can't hear him breathing.
+witwe: Ich meine, wenn ich summen würde.
+= I mean, if I were to hum.
++thema testament wenn=thema:edmund_testament
+# Das neue Testament macht Ihnen Sorgen?
+= Does the new will worry you?
+witwe: Mir? Ich habe drei Kleider und einen Schirm. Damit kommt man weit, solange es regnet.
+= Me? I own three dresses and an umbrella. That gets you a long way, as long as it rains.
+Sie lacht. Es klingt einen halben Ton zu hoch.
+= She laughs. It sounds half a tone too high.
++zeige f_herzbube
+witwe: Julian! Seine Patience geht seit heute Mittag nicht auf. Er hat schon die Karten beschimpft und den Tisch.
+= Julian! His patience hasn't come out since noon. He has already insulted the cards and the table.
++zeige f_strauch
+witwe: Oh.
+= Oh.
+Sie sieht zum Fenster. Dann lächelt sie, zum ersten Mal ohne Mühe.
+= She looks towards the window. Then she smiles, for the first time without effort.
+witwe: Sagen Sie ihm nicht, dass Sie es wissen. Er würde den Strauch sofort ins Haus holen und behaupten, es sei ein Schirmständer.
+= Don't tell him you know. He'd bring the bush indoors at once and claim it was an umbrella stand.
++nichts
+witwe: Ist das ein Rätsel? Ich liebe Rätsel. Ich löse nur nie eins.
+= Is that a riddle? I love riddles. I just never solve any.
+witwe: Wie aufregend. Was ist es?
+= How exciting. What is it?
+
+@stelle klavier ort=piano_2_8 wenn=thema:witwe_klavier
+# Das Klavier
+= The piano
+Frisch gestimmt. Für ein Klavier, das nie jemand spielt, ist das bemerkenswert.
+= Freshly tuned. For a piano that nobody ever plays, that is remarkable.
++griff noten gibt=f_noten
+# Unter den Hocker sehen
+= Look beneath the stool
+Dort klemmt ein Notenheft. Auf dem Umschlag hat jemand einen Namen mit Tinte übermalt, sehr gründlich, dreimal.
+= A book of sheet music is wedged there. On the cover somebody has inked over a name, very thoroughly, three times.
+@fakt f_noten ding amRand
+# Ein Notenheft ohne Namen
+= A music book without a name
+Unter dem Klavierhocker klemmt ein Heft mit Liedern aus London. Der Name auf dem Umschlag ist übermalt. Der erste Buchstabe könnte ein C sein.
+= A book of songs from London is wedged beneath the piano stool. The name on the cover has been inked over. The first letter might be a C.
+
+@stelle kartentisch ort=table_2_13 wenn=thema:edmund_gefallen gibt=f_patience
+# Der Kartentisch
+= The card table
+Eine Patience, halb gelegt. Alles liegt in schönen Reihen, nur die Herzen hören bei der Zehn auf.
+= A game of patience, half laid out. Everything lies in neat rows, only the hearts stop at the ten.
++griff zaehlen wenn=f_patience
+# Die Karten zählen
+= Count the cards
+Einundfünfzig. Du zählst noch einmal, weil Julian dich so freundlich ansieht. Einundfünfzig.
+= Fifty-one. You count again, because Julian is looking at you so kindly. Fifty-one.
+@fakt f_patience ding
+# Die Patience geht nicht auf
+= The patience won't come out
+Auf Julians Kartentisch liegen einundfünfzig Karten. Bei den Herzen fehlt der Bube.
+= There are fifty-one cards on Julian's table. The jack is missing from the hearts.
+
+@stelle salonkamin ort=am_salonkamin
+# Der Kamin im Salon
+= The fireplace in the drawing room
+Hier ist es warm. Drei Sessel stehen im Halbkreis, und jeder zeigt genau an den anderen vorbei.
+= It is warm here. Three armchairs stand in a semicircle, each facing precisely past the others.
++griff schnipsel wenn=thema:edmund_gefallen raetsel=r_mahnung gibt=rm_mahnung
+# Die Papierschnipsel neben dem Rost aufheben
+= Pick up the scraps of paper beside the grate
+Jemand wollte das hier verbrennen und hat danebengeworfen. Es passt zu ihm.
+= Somebody wanted to burn this and missed. It suits him.
+
+@raetsel r_mahnung art=handgriff
+# Der zerrissene Brief
+= The torn letter
+Lege die Schnipsel zusammen und finde heraus, warum es eilt.
+= Put the scraps together and find out what the hurry is.
+$ handgriff: "brief"
+$ schrift: "hand"
+$ format: "quer"
+$ teile: 8
++kopf
+Barlow und Söhne, Rennwetten
+= Barlow and Sons, Racing
++text
+Lieber Mr Julian,
+= Dear Mr Julian,
+Morgenröte war leider wieder Letzter.
+= Rosy Dawn came last again, I'm afraid.
+Ich bekomme vierzig Pfund bis Freitag.
+= I am owed forty pounds by Friday.
+Sonst trinke ich Tee mit Ihrem Onkel.
+= Otherwise I shall take tea with your uncle.
++gruss
+Ihr sehr geduldiger Barlow
+= Your very patient Barlow
++stelle frist
+# Eine Frist
+= A deadline
+Heute ist Mittwoch. Wer bis Freitag vierzig Pfund braucht, fährt auch durch den Regen.
+= Today is Wednesday. Anyone who needs forty pounds by Friday will drive through the rain.
+- vierzig Pfund bis Freitag
+= forty pounds by Friday
++stelle onkel
+# Eine Drohung mit Tee
+= A threat with tea
+Julian fürchtet diese Tasse Tee offenbar mehr als das Gefängnis.
+= Julian seems to fear that cup of tea more than prison.
+- Tee mit Ihrem Onkel
+= tea with your uncle
+? Fang mit den Ecken an. Ein Tippen dreht ein Stück.
+= Start with the corners. A tap turns a piece.
+! Du streichst das Papier glatt. Vierzig Pfund. Eine goldene Uhr ist mehr wert.
+= You smooth out the paper. Forty pounds. A gold watch is worth more than that.
+@fakt rm_mahnung schrift bleibt
+# Der Brief von Barlow
+= The letter from Barlow
+Er lag zerrissen neben dem Kamin im Salon. Julian schuldet einem Buchmacher Geld, und die Frist läuft am Freitag ab.
+= It lay in pieces beside the drawing-room fireplace. Julian owes a bookmaker money, and the deadline is Friday.
+- Morgenröte war leider wieder Letzter.
+= Rosy Dawn came last again, I'm afraid.
+- Vierzig Pfund bis Freitag.
+= Forty pounds by Friday.
+- Sonst trinke ich Tee mit Ihrem Onkel.
+= Otherwise I shall take tea with your uncle.
+
+@schluss f_herzbube,f_patience gibt=f_julian_kassette
+Julians Patience fehlt der Herzbube. Der Herzbube lag in der Kassette.
+= Julian's patience is missing the jack of hearts. The jack of hearts was in the cash box.
+Er hat sie geöffnet, die Uhr genommen und eine Karte hineingelegt. Ein Dieb lässt nichts zurück. Wer eine Karte zurücklässt, will wiederkommen.
+= He opened it, took the watch and put a card inside. A thief leaves nothing behind. Someone who leaves a card means to come back.
+@fakt f_julian_kassette gedanke
+# Julian war an der Kassette
+= Julian was at the cash box
+Der Herzbube aus der Kassette fehlt in Julians Kartenspiel. Er hat die Uhr genommen.
+= The jack of hearts from the cash box is missing from Julian's pack. He took the watch.
+@schluss f_stiefel,f_wagen gibt=f_julian_stadt
+Um drei fuhr der Wagen fort, um halb sechs kam er zurück. Kreidestaub gibt es nur auf der Straße in die Stadt.
+= The cart left at three and came back at half past five. You only get chalk dust on the road to town.
+Die Stiefel riechen nach Pferdesalbe und sind mit einer Rennzeitung gefüttert. Mehr Unterschrift geht kaum.
+= The boots smell of horse liniment and are lined with a racing paper. You could hardly ask for a clearer signature.
+@fakt f_julian_stadt gedanke
+# Julian war in der Stadt
+= Julian was in town
+Zwischen drei und halb sechs ist Julian mit dem Ponywagen in die Stadt gefahren.
+= Between three and half past five, Julian drove to town in the pony cart.
+
+@gespraech neffe
+neffe: Ah, ein neues Gesicht! Spielen Sie? Ich setze auf den Regentropfen links. Nein, den da. Er hat Charakter.
+= Ah, a new face! Do you play? I'm betting on the raindrop on the left. No, that one. It has character.
+Der Tropfen bleibt auf halber Höhe hängen. Julian nimmt es gefasst. Er hat Übung.
+= The drop gets stuck halfway down. Julian takes it calmly. He has had practice.
++thema onkel
+# Sie verstehen sich gut mit Ihrem Onkel?
+= Do you get on well with your uncle?
+neffe: Prächtig! Er redet nicht mit mir, und ich höre ihm nicht zu. Wir haben uns noch nie gestritten. Außer jeden Sonntag.
+= Splendidly! He doesn't talk to me, and I don't listen to him. We have never quarrelled. Except every Sunday.
+Dann sieht er auf seine Karten.
+= Then he looks at his cards.
+neffe: Er hat mir das Schwimmen beigebracht, wissen Sie. Er hat mich in den Teich geworfen und ist sofort hinterhergesprungen. In Stiefeln.
+= He taught me to swim, you know. He threw me in the pond and jumped straight in after me. In his boots.
++thema wetten
+# Wie laufen die Wetten?
+= How is the betting going?
+neffe: Hervorragend. Die Pferde gewinnen fast immer. Nur nie das, auf das ich gesetzt habe.
+= Superbly. The horses nearly always win. Just never the one I backed.
++thema heute wenn=thema:edmund_gefallen
+# Was haben Sie heute gemacht?
+= What did you do today?
+neffe: Nichts! Den ganzen Tag. Ich saß hier und habe mit großem Fleiß nichts gemacht. Fragen Sie die Karten.
+= Nothing! All day. I sat here and did nothing with great diligence. Ask the cards.
++zeige f_rennzeitung
+neffe: Oh. Die Zahlen am Rand sind Kunst. Moderne Kunst.
+= Oh. The numbers in the margin are art. Modern art.
+ich: Wer ist der kleine Tom?
+= Who is little Tom?
+neffe: Der Stalljunge. Er läuft barfuß. Im Oktober! Das kann man doch nicht mit ansehen.
+= The stable boy. He goes barefoot. In October! One can't just stand by and watch.
++zeige rm_mahnung
+neffe: Ach, der gute Barlow. Er schreibt so warmherzig. Ich habe eine ganze Schublade voll.
+= Ah, good old Barlow. He writes so warmly. I have a whole drawer full.
+ich: Und was sagen Sie ihm am Freitag?
+= And what will you tell him on Friday?
+neffe: Dass am Samstag auch ein Rennen ist.
+= That there's another race on Saturday.
++nichts
+neffe: Darauf würde ich nicht setzen. Und ich setze auf alles.
+= I wouldn't bet on that. And I bet on everything.
+neffe: Reizend. Haben Sie so etwas auch in Gold?
+= Charming. Do you have one of those in gold?
+neffe: Sie sollten Karten spielen. Mit diesem Gesicht gewinnt man.
+= You should play cards. With a face like that, you'd win.
+
+@verhoer v_julian person=neffe wenn=f_julian_kassette,f_julian_stadt gibt=f_uhrmacher geduld=6
+# Julian und die Uhr
+= Julian and the watch
++runde
+? Er behauptet, er sei im Haus geblieben. Seine Stiefel sehen das anders.
+= He claims he stayed in the house. His boots see it differently.
+ich: Julian, legen Sie die Karten einen Augenblick weg.
+= Julian, put the cards down for a moment.
+neffe: So ernst? Dann ist es entweder die Suppe oder mein Onkel.
+= That serious? Then it's either the soup or my uncle.
+++satz
+# Mein Onkel und ich sind die besten Freunde.
+= My uncle and I are the best of friends.
+> neffe: Na ja. Freunde, die sich nicht grüßen. Das gibt es in jedem Club.
+= Well. Friends who don't say hello. You'll find that in every club.
+++satz bricht=f_stiefel,f_wagen,f_julian_stadt,f_senf
+# Ich war heute keinen Schritt vor der Tür.
+= I haven't set foot outside today.
+> neffe: Bei dem Wetter? Meine Stiefel sind aus Italien. Die weinen, wenn es regnet.
+= In this weather? My boots are Italian. They cry when it rains.
+! ich: Ihre Stiefel stehen in der Küche und sind weiß vom Kreidestaub.
+= Your boots are in the kitchen, and they are white with chalk dust.
+! neffe: Die Stiefel! Ich wusste, dass sie mich eines Tages verraten.
+= The boots! I knew they would give me away one day.
+++satz
+# Um drei habe ich gerade eine Herzdame gezogen.
+= At three I had just drawn the queen of hearts.
+> neffe: Oder um vier. Die Uhr in der Halle geht ja nach, habe ich gehört.
+= Or at four. The clock in the hall is slow, I hear.
++runde
+? Senf also. Wer Senf holt, braucht welchen.
+= Mustard, then. You only fetch mustard if you need it.
+neffe: Gut, gut. Ich war in der Stadt. Ein Mann darf doch einmal in die Stadt fahren.
+= Fine, fine. I was in town. A man is allowed to drive to town now and then.
+++satz bricht=f_senftoepfe
+# Ich habe für Mrs Hobbs Senf geholt. Sie hatte keinen mehr.
+= I fetched mustard for Mrs Hobbs. She had run out.
+> neffe: Keinen Löffel mehr! Es war ein Notfall. Man hört ja so viel über Braten ohne Senf.
+= Not a spoonful! It was an emergency. One hears such things about roast without mustard.
+! ich: Im Speiseschrank stehen drei volle Töpfe. Der Staub darauf ist vom Sommer.
+= There are three full jars in the larder. The dust on them is from the summer.
+! neffe: Hobbsy hebt immer alles auf. Auch das, was mir schadet.
+= Hobbsy always keeps everything. Even the things that do me harm.
+++satz
+# Das Pony hat gelenkt. Ich saß nur dabei.
+= The pony did the steering. I was only sitting there.
+> neffe: Es kennt den Weg. Es kennt auch den Bäcker. Wir waren zweimal beim Bäcker.
+= It knows the way. It also knows the baker. We went to the baker's twice.
+++satz
+# Vor dem Regen war ich zurück. Fast.
+= I was back before the rain. Almost.
+> neffe: Um halb sechs. Silas hat mich angesehen, als hätte ich das Pony eigenhändig gewaschen.
+= At half past five. Silas looked at me as if I'd washed the pony with my own hands.
++runde
+? Er tut, als kenne er die Kassette nicht. Aber er hat etwas darin vergessen. Oder hingelegt.
+= He pretends not to know the cash box. But he left something in it. Or put it there.
+Er mischt die Karten. Er mischt sie sehr lange.
+= He shuffles the cards. He shuffles them for a very long time.
+neffe: Und was hat meine kleine Ausfahrt mit Ihnen zu tun?
+= And what does my little outing have to do with you?
+++satz
+# Mein Onkel hat Sie geschickt. Das macht er sonst nie.
+= My uncle sent you. He never does that sort of thing.
+> neffe: Er fragt sonst selbst. Er stellt sich hin und schweigt, bis man gesteht.
+= He usually asks for himself. He stands there and says nothing until you confess.
+++satz bricht=f_herzbube,f_julian_kassette
+# Eine Kassette? Ich wusste gar nicht, dass er eine hat.
+= A cash box? I didn't even know he had one.
+> neffe: Ist sie groß? Aus Holz? Sehen Sie, ich habe keine Ahnung.
+= Is it large? Made of wood? You see, I have no idea.
+! Du legst den Herzbuben auf den Tisch, genau in die Lücke der Patience.
+= You lay the jack of hearts on the table, exactly in the gap in the patience.
+! Es ist lange still. Dann legt Julian mit einem Finger die Dame daneben und den König. Das Spiel geht auf.
+= There is a long silence. Then, with one finger, Julian lays the queen beside it, and the king. The game comes out.
+++satz
+# Ich habe in meinem Leben noch nie etwas genommen.
+= I have never taken anything in my life.
+> neffe: Außer Rat. Nein, warten Sie, den auch nie.
+= Except advice. No, wait, never that either.
++falsch
+neffe: Damit hätten Sie nicht einmal gegen das Pony gewonnen.
+= That wouldn't even have won against the pony.
+neffe: Schöne Karte. Falsches Spiel.
+= Nice card. Wrong game.
+neffe: Ich sehe den Zusammenhang nicht. Aber ich sehe selten Zusammenhänge.
+= I don't see the connection. But then I seldom do.
++abbruch
+neffe: Wissen Sie was? Wir mischen neu. Fangen Sie noch einmal von vorn an, ich mag Ihre Stimme.
+= Do you know what? Let's reshuffle. Start again from the beginning, I like your voice.
++ende
+neffe: Er hat mir die Zahl selbst verraten. Ich war zehn. „Das Rosenjahr“, hat er gesagt, „falls mir etwas zustößt.“ So etwas sagt er, wenn er jemanden mag.
+= He told me the number himself. I was ten. “The year of the roses,” he said, “in case anything happens to me.” That's the sort of thing he says when he likes someone.
+ich: Wo ist die Uhr jetzt?
+= Where is the watch now?
+neffe: Die Taschenuhr? Die hab ich nur zum Uhrmacher gebracht.
+= The pocket watch? I only took it to the watchmaker.
+Er sagt es sehr schnell, und er sieht dabei auf den Herzbuben.
+= He says it very quickly, looking at the jack of hearts.
+neffe: Als Überraschung. Für meinen Onkel. Bis Montag ist sie wieder da. Ehrenwort.
+= As a surprise. For my uncle. It will be back by Monday. Word of honour.
+@fakt f_uhrmacher aussage bleibt
+# „Nur zum Uhrmacher“
+= “Only to the watchmaker”
+Julian gibt zu, dass er die goldene Taschenuhr genommen hat. Er habe sie zum Uhrmacher gebracht, bis Montag sei sie zurück. Er hat dich dabei nicht angesehen.
+= Julian admits that he took the gold pocket watch. He says he took it to the watchmaker and it will be back by Monday. He didn't look at you while he said it.
+
+// ---------------------------------------------------------------- Bibliothek
+
+@gespraech aerztin
+Eine Frau mit rotbraunem Knoten beugt sich über einen Holzkasten voller Fläschchen. Sie sieht nicht auf.
+= A woman with her auburn hair in a bun is bending over a wooden case full of little bottles. She doesn't look up.
+aerztin: Sie haben den linken Fuß nass und einen beginnenden Schnupfen. Doktor Marsh. Guten Abend.
+= Your left foot is wet and you have the beginnings of a cold. Doctor Marsh. Good evening.
++thema kasten
+# Was ist in dem Kasten?
+= What is in the case?
+aerztin: Alles, was ein Dorf braucht. Kamille gegen Bauchweh, Karbol gegen Dreck und Lakritz gegen Kinder.
+= Everything a village needs. Camomile for stomach ache, carbolic for dirt and liquorice for children.
+aerztin: Wer mich nicht bezahlen kann, bringt Eier. Ich habe diese Woche zweiunddreißig Eier verdient.
+= Anyone who can't pay me brings eggs. I've earned thirty-two eggs this week.
++thema edmund wenn=gruss:edmund
+# Ist Lord Edmund gesund?
+= Is Lord Edmund in good health?
+aerztin: Ein schwaches Herz und ein sehr starker Dickkopf. Ich habe ihm Ruhe verordnet. Er hat mir das Rezept zurückgegeben, mit Verbesserungen. Er wird achtzig, falls ihn vorher niemand erschlägt.
+= A weak heart and a very strong will. I prescribed rest. He gave me the prescription back, with corrections. He'll live to be eighty, unless someone hits him over the head first.
+Sie hört, was sie gesagt hat, und räuspert sich.
+= She hears what she has said and clears her throat.
+aerztin: Das war ein Scherz. Schreiben Sie das nicht auf.
+= That was a joke. Don't write it down.
++thema spital
+# Man sagt, Sie führen ein Krankenhaus?
+= They say you run a hospital?
+aerztin: Sechs Betten für Leute, die sich keins leisten können. Lord Edmund zahlt das Dach. Bisher.
+= Six beds for people who can't afford one. Lord Edmund pays for the roof. So far.
+ich: Bisher?
+= So far?
+Eine Flasche klirrt gegen die andere.
+= One bottle clinks against another.
+aerztin: Er hat heute Morgen beim Frühstück gesagt, er müsse mit mir reden. Über Papiere. Ich hasse Papiere.
+= At breakfast this morning he said he had to talk to me. About papers. I hate papers.
++zeige f_rose
+aerztin: Keine zwei Jahre alt. Getrocknet, nicht verwelkt. Jemand hat sie gepflückt, als sie am schönsten war. Das ist beinahe medizinisch.
+= Not even two years old. Dried, not wilted. Someone picked it when it was at its best. That's almost medical.
++zeige f_stiefel
+aerztin: Kreidestaub reizt die Lunge. Der Träger hat aber nur einen Reiz: schöne Stiefel.
+= Chalk dust irritates the lungs. The owner has only one irritation, though: a taste for fine boots.
++nichts
+aerztin: Ansteckend ist es nicht. Mehr sage ich nicht.
+= It isn't contagious. That's all I will say.
+aerztin: Damit gehen Sie bitte zu jemandem, der Rätsel mag.
+= Please take that to someone who likes riddles.
+
+@gespraech anwalt
+Ein schmaler Herr mit Kneifer steht am Fenster und schneidet mit einer winzigen Schere in schwarzes Papier. Er legt beides sofort fort.
+= A slim gentleman with a pince-nez stands at the window, cutting black paper with a tiny pair of scissors. He puts both aside at once.
+anwalt: Crane. Anwalt der Familie, streng genommen. Sie sind unter Vorbehalt willkommen.
+= Crane. The family's solicitor, strictly speaking. You are welcome, with reservations.
++thema schere gibt=rm_schere
+# Was schneiden Sie da?
+= What are you cutting?
+anwalt: Ein Zeitvertreib. Man sieht einen Menschen an und lässt alles weg, was nicht nötig ist. Übrig bleibt die Wahrheit, vorbehaltlich der Beleuchtung.
+= A pastime. You look at a person and leave out everything that isn't necessary. What remains is the truth, subject to the lighting.
+Die Schere hat Griffe in Form eines Vogels. Die Klingen sind der Schnabel.
+= The handles of the scissors are shaped like a bird. The blades are its beak.
+anwalt: Ein Kranich. Mein Name, verstehen Sie. Ein kleiner Scherz. Mein einziger.
+= A crane. My name, you see. A small joke. My only one.
++thema testament wenn=thema:edmund_testament
+# Sie siegeln heute Nacht ein neues Testament?
+= You are sealing a new will tonight?
+anwalt: Es spricht einiges dafür. Um Mitternacht, wenn Seine Lordschaft es dann noch wünscht.
+= There is much to be said for that. At midnight, if His Lordship still wishes it by then.
+ich: Warum sollte er nicht?
+= Why wouldn't he?
+Er rückt den Kneifer zurecht. Zweimal.
+= He adjusts his pince-nez. Twice.
+anwalt: Menschen lesen etwas und ändern ihre Meinung. Das ist, streng genommen, mein ganzer Beruf.
+= People read something and change their minds. Strictly speaking, that is my whole profession.
++thema arbeitszimmer wenn=f_tilly_nachmittag gibt=f_crane_mappe
+# Sie waren gegen fünf im Arbeitszimmer?
+= You were in the study towards five?
+anwalt: Ich habe Unterlagen abgelegt. In den Sekretär. Seine Lordschaft saß daneben und schrieb. Er hat mich vermutlich nicht bemerkt. Das geht vielen so.
+= I filed some documents. In the bureau. His Lordship was sitting beside it, writing. He probably didn't notice me. Many people don't.
++zeige rm_loeschblatt
+Der Kneifer rutscht ihm von der Nase. Er fängt ihn auf, sehr schnell für einen Mann seines Alters.
+= The pince-nez slips off his nose. He catches it, very quickly for a man of his age.
+anwalt: Ein Löschblatt. Unvollständig. Aus etwas Unvollständigem darf man niemals Schlüsse ziehen.
+= Blotting paper. Incomplete. One must never draw conclusions from something incomplete.
+Er sagt es freundlich. Er sagt es sogar sehr freundlich.
+= He says it kindly. In fact, he says it very kindly.
++nichts
+anwalt: Dazu äußere ich mich nicht. Dazu äußere ich mich ausdrücklich nicht.
+= I have no comment on that. I expressly have no comment on that.
+anwalt: Es könnte so sein. Es könnte auch anders sein. Das macht dann zehn Schilling.
+= It may be so. It may also be otherwise. That will be ten shillings.
+
+@fakt rm_schere ding amRand bleibt
+# Cranes kleine Schere
+= Crane's little scissors
+Mr Crane schneidet zum Zeitvertreib Schattenrisse. Seine Schere ist ein Kranich, und der Schnabel schneidet.
+= Mr Crane cuts silhouettes as a pastime. His scissors are a crane, and the beak does the cutting.
+@fakt f_crane_mappe aussage amRand bleibt
+# Crane am Sekretär
+= Crane at the bureau
+Gegen fünf hat Mr Crane Unterlagen in den Sekretär gelegt, während Lord Edmund daneben schrieb. Bemerkt hat ihn niemand, sagt er selbst.
+= Towards five, Mr Crane put documents in the bureau while Lord Edmund was writing beside it. Nobody noticed him, he says himself.
+
+@stelle lesesessel ort=am_lesesessel
+# Der Lesesessel
+= The reading chair
+Er ist in der Form eines sehr breiten Mannes eingesessen. Auf der Lehne liegt ein aufgeschlagenes Buch, mit dem Gesicht nach unten.
+= It has been worn into the shape of a very broad man. An open book lies face down on the arm.
++griff buch gibt=f_buch
+# Das Buch umdrehen
+= Turn the book over
+Ein Ratgeber: „Der Vater und sein Sohn. Hundert gute Gespräche.“ Bei Seite drei steckt ein Lesezeichen. Es steckt dort offenbar schon lange.
+= A guide: “Father and Son. One Hundred Good Conversations.” There is a bookmark at page three. It has evidently been there for a long time.
+@fakt f_buch ding amRand
+# Hundert gute Gespräche
+= One hundred good conversations
+Lord Edmund liest einen Ratgeber für Väter. Er ist bis Seite drei gekommen. Dabei hat er keinen Sohn, sagt man.
+= Lord Edmund is reading a guide for fathers. He has got as far as page three. Yet he has no son, they say.
+@stelle regale ort=bookshelf_4_1
+# Die Bücherwand
+= The wall of books
+Dreitausend Bücher. Die unteren zwei Reihen sind gelesen, die oberen sind nur sehr schön.
+= Three thousand books. The bottom two rows have been read. The upper ones are merely very handsome.
++griff chronik gibt=f_chronik
+# Die Chronik des Hauses herausziehen
+= Pull out the chronicle of the house
+Du blätterst zum Jahr achtzehnhundertsiebenundvierzig. Dort hat jemand eine halbe Seite herausgeschnitten. Nicht gerissen. Geschnitten, ganz gerade.
+= You leaf through to the year eighteen forty-seven. Someone has cut out half a page there. Not torn. Cut, perfectly straight.
+@fakt f_chronik ding amRand bleibt
+# Eine halbe Seite fehlt
+= Half a page is missing
+In der Chronik von Ravensmoor hat jemand beim Jahr achtzehnhundertsiebenundvierzig eine halbe Seite sauber herausgeschnitten.
+= In the chronicle of Ravensmoor, someone has neatly cut out half a page at the year eighteen forty-seven.
+
+// ---------------------------------------------------------------- Speisesaal
+
+@stelle anrichte ort=an_der_anrichte wenn=thema:witwe_tisch
+# Die Anrichte
+= The sideboard
+Sechs Tischkarten in einem traurigen Häufchen. Daneben Pells Regeln, in seiner geraden Schrift.
+= Six place cards in a sad little heap. Beside them, Pell's rules in his upright handwriting.
++griff karten raetsel=r_tisch gibt=f_sitzordnung
+# Die Tischkarten verteilen
+= Set out the place cards
+Du stellst die letzte Karte auf. Zwischen je zwei Stühlen könnte man bequem eine Kuh abstellen, aber jetzt steht jede Kuh am richtigen Platz.
+= You set up the last card. You could comfortably park a cow between any two chairs, but now every cow is in the right place.
++griff silber
+# Das Silber bewundern
+= Admire the silver
+Du kannst dich in jedem Löffel sehen, kopfüber und mit großer Nase. Es riecht nach Bienenwachs.
+= You can see yourself in every spoon, upside down and with a big nose. It smells of beeswax.
+
+@raetsel r_tisch art=gitter
+# Wer sitzt wo?
+= Who sits where?
+Sechs Plätze am langen Tisch. An jedem Ende einer, an jeder Längsseite zwei. Die Fensterseite liegt der Kaminseite gegenüber, Platz eins dem Platz eins und Platz zwei dem Platz zwei.
+= Six seats at the long table. One at each end, two along each side. The window side faces the fireplace side, seat one opposite seat one and seat two opposite seat two.
++links
+Lord Edmund
+= Lord Edmund
+Lady Constance
+= Lady Constance
+Julian
+= Julian
+Doktor Marsh
+= Doctor Marsh
+Mr Crane
+= Mr Crane
+Vale
+= Vale
++rechts
+Kopfende
+= Head of the table
+Fensterseite, Platz eins
+= Window side, seat one
+Fensterseite, Platz zwei
+= Window side, seat two
+Kaminseite, Platz zwei
+= Fireplace side, seat two
+Kaminseite, Platz eins
+= Fireplace side, seat one
+Fußende
+= Foot of the table
++hinweise
+Platz eins ist jeweils der Platz neben dem Kopfende.
+= On each side, seat one is the one next to the head of the table.
+Seine Lordschaft sitzt am Kopfende, wo sonst.
+= His Lordship sits at the head of the table, where else.
+Der neue Gast sitzt so weit weg von ihm wie möglich, damit er alle sieht.
+= The new guest sits as far from him as possible, so as to see everyone.
+Lady Constance friert leicht, darf aber nicht am Kamin sitzen. Sie sitzt neben ihrem Mann.
+= Lady Constance feels the cold, but isn't allowed to sit by the fire. She sits next to her husband.
+Mr Crane sitzt der Lady gegenüber. Er sieht gern ihr Profil.
+= Mr Crane sits opposite the lady. He likes to see her profile.
+Doktor Marsh und Julian sitzen einander gegenüber. Sie untersucht ihn dann ohne Rechnung.
+= Doctor Marsh and Julian sit opposite each other. That way she examines him free of charge.
+Julian sitzt auf derselben Seite wie Lady Constance. Er bringt sie zum Lachen.
+= Julian sits on the same side as Lady Constance. He makes her laugh.
+? Kopfende und Fußende sind schnell vergeben: Lord Edmund und du.
+= The head and the foot are quickly settled: Lord Edmund and you.
+? Lady Constance sitzt neben ihrem Mann und nicht am Kamin. Also Fensterseite, Platz eins.
+= Lady Constance sits next to her husband and not by the fire. So: window side, seat one.
+? Crane gegenüber am Kamin, Platz eins. Julian am Fenster, Platz zwei, und Doktor Marsh ihm gegenüber.
+= Crane opposite her by the fire, seat one. Julian by the window, seat two, and Doctor Marsh opposite him.
+! Du liest die Regeln noch einmal. Bei jedem Platz hat Lord Edmund an jemanden gedacht. Er hat es nur niemandem gesagt.
+= You read the rules once more. With every seat, Lord Edmund was thinking of someone. He just didn't tell anyone.
+@fakt f_sitzordnung ding amRand bleibt
+# Die Sitzordnung beim Dinner
+= The seating plan at dinner
+Lord Edmund am Kopfende, Lady Constance und Julian am Fenster, Mr Crane und Doktor Marsh am Kamin, du am Fußende.
+= Lord Edmund at the head, Lady Constance and Julian by the window, Mr Crane and Doctor Marsh by the fire, you at the foot.
+
+@stelle leuchter ort=an_den_leuchtern wenn=!ereignis:e_dinner
+# Die lange Tafel
+= The long table
+Zwölf Gabeln je Gedeck. Du zählst nach, weil du es nicht glaubst. Es sind zwölf.
+= Twelve forks per place setting. You count, because you don't believe it. There are twelve.
+
+@stelle geschirrschrank ort=am_geschirrschrank wenn=griff:anrichte.silber
+# Der Geschirrschrank
+= The china cabinet
+Hinter Glas steht das gute Service. Auf jedem Teller sitzt ein Rabe und sieht dich an. Darunter ein flacher Kasten mit rotem Futter: das Silber für besondere Tage.
+= The best china stands behind glass. A raven sits on every plate and looks at you. Below it is a flat case with a red lining: the silver for special days.
+
+// ---------------------------------------------------------------- Ablauf
+
+@ereignis e_wahl wenn=verhoer:v_julian
+Julian begleitet dich zur Tür. Er ist auf einmal sehr jung.
+= Julian walks you to the door. All of a sudden he looks very young.
+neffe: Sagen Sie es ihm?
+= Will you tell him?
++wahl
+# Was tust du mit dem, was du weißt?
+= What do you do with what you know?
+++option selbst gibt=g_julian_zeit,m_antwort
+# Du lässt Julian Zeit, es seinem Onkel selbst zu sagen.
+= You give Julian time to tell his uncle himself.
+ich: Nein. Das machen Sie. Vor Mitternacht.
+= No. You will. Before midnight.
+Er sieht dich an, als hättest du ihm Geld geliehen. Nein, als hättest du ihm etwas geschenkt.
+= He looks at you as if you had lent him money. No, as if you had given him something.
+neffe: Vor Mitternacht. Nach dem Pudding. Mit Pudding im Bauch bin ich mutiger.
+= Before midnight. After the pudding. I'm braver with pudding inside me.
+Lord Edmund fragt nicht, als du an seiner Tür vorbeigehst. Er sieht nur dein Gesicht und nickt. Zweimal.
+= Lord Edmund doesn't ask as you pass his door. He only looks at your face and nods. Twice.
+++option sagen gibt=g_julian_verraten,m_antwort
+# Du sagst Lord Edmund, was du herausgefunden hast.
+= You tell Lord Edmund what you have found out.
+ich: Er hat mich darum gebeten. Ich werde es ihm sagen.
+= He asked me to find out. I shall tell him.
+Julian nickt und mischt die Karten. Seine Hände sind nicht ganz ruhig.
+= Julian nods and shuffles the cards. His hands aren't quite steady.
+Lord Edmund hört dir zu, ohne dich zu unterbrechen. Am Ende dreht er den Herzbuben um, als stünde auf der Rückseite noch etwas.
+= Lord Edmund listens without interrupting. At the end he turns the jack of hearts over, as if there might be something on the back.
+edmund: Beim Uhrmacher. Aha. Der Junge kann alles, nur nicht lügen. Danke, Vale. Jetzt weiß ich es. Ich dachte, es würde sich besser anfühlen.
+= At the watchmaker's. I see. The boy can do anything except lie. Thank you, Vale. Now I know. I thought it would feel better.
+
+@bericht wenn=m_antwort
+# Dein Dienstbuch, erster Eintrag
+= Your notebook, first entry
+Gesucht war {was} von Lord Edmund. Sie lag in {wo} und war schon vor {wann} verschwunden.
+= Wanted: Lord Edmund's {was}. It had been kept in {wo} and was already gone before {wann}.
+Genommen hat sie {wer}. Zurück blieb {pfand}.
+= It was taken by {wer}. Left behind was {pfand}.
+Am Nachmittag fuhr der Ponywagen {ziel}. Den Beweis liefern {beweis}.
+= In the afternoon the pony cart went {ziel}. The proof lies in {beweis}.
+Mrs Hobbs sprach von {ausrede}. Davon stehen noch drei Töpfe im Schrank.
+= Mrs Hobbs spoke of {ausrede}. There are still three jars of it in the larder.
+? Die Lücken folgen dem Weg der Uhr: woraus, wann, durch wen, wohin.
+= The gaps follow the path of the watch: from where, when, by whom, to where.
+? Die Standuhr wird um sechs gestellt. Heute wurde sie es nicht.
+= The grandfather clock is set at six. Today it wasn't.
++liste dinge was=2 pfand=4 beweis=3 ausrede=5
+- der silberne Brieföffner
+= the silver letter opener
+- die goldene Taschenuhr
+= gold pocket watch
+- weiße Stiefel
+= a pair of white boots
+- der Herzbube
+= the jack of hearts
+- Senf
+= mustard
+- Petersilie
+= parsley
++liste orte wo=1 ziel=3
+- der Kassette
+= the cash box
+- der Standuhr
+= the grandfather clock
+- in die Stadt
+= to town
+- ins Moor
+= into the moor
++liste zeiten wann=2
+- drei Uhr
+= three o'clock
+- sechs Uhr
+= six o'clock
+- acht Uhr
+= eight o'clock
++liste leute wer=1
+- Julian
+= Julian
+- Tilly
+= Tilly
+- Mr Crane
+= Mr Crane
+- Mrs Hobbs
+= Mrs Hobbs
+
+@ereignis e_dinner wenn=bericht zu=an_den_leuchtern gibt=rm_crane_spaet
+# Dinner auf Ravensmoor
+= Dinner at Ravensmoor
+Ein Gong schlägt. Pell öffnet die Flügeltür, als würde er einen Vorhang heben.
+= A gong sounds. Pell opens the double doors as if he were raising a curtain.
+Mr Crane kommt als Letzter. Er habe noch Papiere abgelegt, streng genommen. An seinem Ärmel hängt ein winziger weißer Papierstreifen. Er pflückt ihn ab und steckt ihn ein.
+= Mr Crane is the last to arrive. He had been filing papers, strictly speaking. A tiny white strip of paper is clinging to his sleeve. He picks it off and puts it in his pocket.
+Die Suppe kommt, der Fisch kommt, und zwischen den Gängen kommt nichts als das Ticken der Uhr. Dann sagt Lady Constance: „Edmund, unser Gast ist aus London.“
+= The soup comes, the fish comes, and between the courses comes nothing but the ticking of the clock. Then Lady Constance says: “Edmund, our guest is from London.”
+edmund: Dafür kann niemand etwas.
+= That can't be helped.
+Es dauert einen Augenblick, bis alle merken, dass er einen Witz gemacht hat. Julian lacht zuerst. Dann lacht sogar der Hirsch im Arbeitszimmer, jedenfalls klappert dort etwas.
+= It takes a moment for everyone to notice that he has made a joke. Julian laughs first. Then even the stag in the study laughs. At any rate, something rattles in there.
+Es ist, für die Dauer eines Bratens, ein glücklicher Tisch.
+= For the length of a roast, it is a happy table.
++personen edmund=chair_27_11 witwe=chair_25_10 neffe=chair_23_10 anwalt=chair_25_12 aerztin=chair_23_12 butler=an_der_anrichte koechin=bei_koechin zofe=am_treppenaufgang gaertner=bei_gaertner
+
+@fakt rm_crane_spaet aussage amRand bleibt
+# Crane kam als Letzter zu Tisch
+= Crane was the last to the table
+Er hatte vor dem Dinner noch Papiere abgelegt. An seinem Ärmel hing ein schmaler weißer Papierstreifen.
+= He had been filing papers before dinner. A narrow white strip of paper was clinging to his sleeve.
+
+@ereignis e_testament wenn=ereignis:e_dinner,m_satt
+Lord Edmund klopft mit der Gabel an sein Wasserglas. Nummer sieben von zwölf, die für Ansprachen.
+= Lord Edmund taps his water glass with a fork. Number seven of twelve, the one for speeches.
+edmund: Ich ändere heute Nacht mein Testament. Um Mitternacht. Crane siegelt es. Mehr ist dazu nicht zu sagen.
+= I am changing my will tonight. At midnight. Crane will seal it. There is nothing more to say about it.
+Niemand sagt etwas dazu. Alle sagen es sehr laut nicht.
+= Nobody says anything. They all don't say it very loudly.
+Lady Constance faltet ihre Serviette zu einem kleinen Schiff. Doktor Marsh legt das Messer genau neben den Teller. Mr Crane sieht auf seine Fingerspitzen.
+= Lady Constance folds her napkin into a little boat. Doctor Marsh places her knife precisely beside her plate. Mr Crane looks at his fingertips.
+Und Julian steht auf.
+= And Julian stands up.
+neffe: Onkel, ich muss mit dir reden. Über Geld. Und über noch etwas.
+= Uncle, I have to talk to you. About money. And about something else.
+edmund: Nicht vor den Gästen.
+= Not in front of the guests.
+neffe: Du sagst immer nicht vor den Gästen. Es sind immer Gäste da! Du lädst sie extra ein!
+= You always say not in front of the guests. There are always guests! You invite them on purpose!
+Es wird laut. Es geht um Pfund und Schilling und um einen Teich. Am Ende sagt Lord Edmund, der Zuschuss sei gestrichen, und Julian sagt, das sei ihm gleich. Beides stimmt nicht.
+= It gets loud. It is about pounds and shillings and about a pond. In the end Lord Edmund says the allowance is cancelled, and Julian says he doesn't care. Neither is true.
+Hinter der Küchentür knarrt eine Diele. Pell ist nicht mehr an der Anrichte. Du bemerkst es und denkst dir nichts dabei. Das wirst du dir noch lange vorwerfen.
+= A floorboard creaks behind the kitchen door. Pell is no longer at the sideboard. You notice it and think nothing of it. You will reproach yourself for that for a long time.
++personen butler=-
+
+@ereignis e_pudding wenn=ereignis:e_testament gibt=rm_scherenschnitt
+# Der Pudding
+= The pudding
+Der Pudding kommt. Er wackelt mit Würde. Eine Weile hört man nur Löffel.
+= The pudding arrives. It wobbles with dignity. For a while there is nothing to be heard but spoons.
+Mr Crane hat seine Schere hervorgeholt. Er schneidet, ohne hinzusehen, und legt jedem sein Gesicht neben den Teller, schwarz auf weiß. Lady Constance klatscht in die Hände.
+= Mr Crane has taken out his scissors. He cuts without looking and lays everyone's face beside their plate, black on white. Lady Constance claps her hands.
+Auch Lord Edmund bekommt eins. Es ist sehr ähnlich: die Stirn, das Kinn, die Brille.
+= Lord Edmund gets one too. It is a very good likeness: the forehead, the chin, the spectacles.
+edmund: Hm. Sie haben etwas weggelassen, Crane.
+= Hm. You've left something out, Crane.
+anwalt: Das ist die Kunst daran, Mylord.
+= That is the art of it, my lord.
+Du bekommst zwei Stück: dich selbst und eins von Tilly. „Bringen Sie es ihr“, sagt Crane. „Das Mädchen hat ein gutes Auge.“
+= You are given two: yourself, and one of Tilly. “Take it to her,” says Crane. “The girl has a good eye.”
++personen butler=an_der_anrichte
+@fakt rm_scherenschnitt ding bleibt
+# Zwei Schattenrisse
+= Two silhouettes
+Mr Crane hat beim Dinner alle Gäste aus schwarzem Papier geschnitten, auch dich und Tilly. Sie sind sehr gut. Fast zu gut.
+= At dinner, Mr Crane cut all the guests out of black paper, including you and Tilly. They are very good. Almost too good.
+
+@ereignis donner wenn=ereignis:e_pudding zeit=nacht zu=vor_dem_portal
+# Zehn nach elf
+= Ten past Eleven
+Um zehn sagst du Gute Nacht. Dein Zimmer gehört zu einem der fünf Schornsteine, die nur zusehen. Der Regen erzählt etwas an der Scheibe, und du schläfst ein, ehe er zum Ende kommt.
+= At ten you say goodnight. Your room belongs to one of the five chimneys that only look on. The rain is telling a story at the window, and you fall asleep before it gets to the end.
+Dann kommt ein Donner, wie du noch keinen gehört hast. Das Bett springt. Alle Lampen gehen aus, und unten in der Halle hört ein Ticken auf.
+= Then comes thunder such as you have never heard. The bed jumps. All the lamps go out, and down in the hall a ticking stops.
+Du liegst im Dunkeln und zählst. Zwanzig Minuten. Dreißig. Dann ruft jemand durch das Haus, und es ist Pell, und seine Stimme ist zum ersten Mal nicht gerade.
+= You lie in the dark and count. Twenty minutes. Thirty. Then someone calls through the house, and it is Pell, and for the first time his voice is not steady.
++personen butler=- zofe=- edmund=- witwe=- neffe=- aerztin=- anwalt=- koechin=- gaertner=-
+
+@abspann
+Du ziehst den Mantel über das Nachthemd und nimmst dein Notizbuch. Nur aus Gewohnheit.
+= You pull your coat on over your nightshirt and pick up your notebook. Purely out of habit.
+Auf dem Nachttisch liegt ein kleines schwarzes Papier mit deinem Gesicht. Im Licht des nächsten Blitzes sieht es aus, als würde es zuhören.
+= On the bedside table lies a small piece of black paper with your face on it. In the light of the next flash of lightning, it looks as if it is listening.
