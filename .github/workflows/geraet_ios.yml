@@ -13,6 +13,8 @@ on:
       - 'tool/geraet/**'
       - 'tool/ci/geraet_bilder.sh'
       - 'tool/ci/ios_start.sh'
+      - 'tool/ci/dazunehmen.sh'
+      - 'lib/geraet/**'
       - '.github/workflows/geraet_ios.yml'
 
 permissions:
