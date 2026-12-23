@@ -13,7 +13,10 @@ bekommt ein `HandgriffErgebnis`: `geschafft`, `guete` (3 ohne Hilfe, 2 mit etwas
 Hilfe, 1 mit viel Hilfe) und `gefunden` (Kennungen). Wer abbricht, löst nur
 `onZurueck` aus. Zeitdruck gibt es nicht. Finger, Maus, Tasten und Controller
 gehen überall: Pfeile lenken den Zeiger, Enter oder A drückt (halten zieht),
-Ziffern wählen ein Werkzeug, T gibt einen Tipp, Escape geht zurück.
+Ziffern, Bild auf und ab oder LB und RB wählen ein Werkzeug, T oder Y gibt einen
+Tipp, F oder X drückt den goldenen Knopf, Escape oder B geht zurück.
+
+`auftrag` und `frage` haben auf dem Handy zwei Zeilen, also höchstens etwa 60 Zeichen.
 
 Plätze `x` und `y` sind Hundertstel der freien Fläche, `gross` ist ein Faktor
 (1 ist die übliche Größe), `dreh` sind Grad, Farben sechsstellig ohne `#`.
@@ -44,6 +47,25 @@ Streiflicht), `uv` (nur unter UV-Licht), `pinsel` (unter dem Belag). Die Werkzeu
 in der Leiste ergeben sich daraus.
 
 `was` ist eins von: `blatt`, `ahornblatt`, `laub`, `zweig`, `bluete`, `feder`, `kiesel`, `erdklumpen`, `samen`, `muschel`, `skarabaeus`, `tonscherbe`, `papyrus`, `pinsel`, `spachtel`, `tasse`, `teller`, `loeffel`, `brieföffner`, `schere`, `garnrolle`, `kerze`, `wachs`, `glassplitter`, `scherbe`, `schraube`, `zahnrad`, `draht`, `gluehbirne`, `filmrolle`, `tonband`, `mikrofon`, `lampe`, `seil`, `tuch`, `kissen`, `schachtel`, `knopf`, `haar`, `faden`, `stofffetzen`, `schluessel`, `schluesselbund`, `muenze`, `ring`, `ohrring`, `perle`, `kette`, `uhr`, `armbanduhr`, `brille`, `handschuh`, `taschentuch`, `streichholz`, `streichholzschachtel`, `lippenstift`, `spiegel`, `kamm`, `flaeschchen`, `pille`, `nadel`, `krawattennadel`, `geldschein`, `zettel`, `halbblatt`, `brief`, `umschlag`, `telegramm`, `zeitung`, `papiere`, `foto`, `karte`, `fahrkarte`, `buch`, `notizbuch`, `fuellfeder`, `bleistift`, `tintenfass`, `stempel`, `siegel`, `schattenriss`, `schuhabdruck`, `absatzabdruck`, `pfotenabdruck`, `fingerabdruck`, `handabdruck`, `fleck`, `tassenrand`, `kratzer`, `staubrand`, `schleifspur`, `reifenspur`, `durchdruck`, `pulver`.
+
+## `abdruck`: Fingerabdruck sichern und zuordnen
+
+Ziehen stäubt ein, Antippen zieht einen klaren Abdruck ab. Danach liegt er neben
+den Karten der Kartei, beide Lupen zeigen dieselbe Stelle, und man legt sich fest.
+Jede Person hat ihr eigenes Rillenmuster, es folgt aus ihrer Kennung und ist im
+ganzen Spiel gleich. Dieselbe Kennung in zwei Szenen ist also derselbe Finger.
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `frage`, `ende` | wie oben; `frage` steht beim Vergleich |
+| `ding` | `trinkglas`, `flasche` (Arznei), `tuerklinke`, `telefon`, `fenster`, `kassette`; auch jeder Gegenstand aus der Liste oben geht |
+| `farbe`, `grund`, `grundfarbe` | Farbe des Gegenstands, Untergrund |
+| `pulver` | `schwarz` oder `weiss`, sonst passend zum Gegenstand |
+| `abdruecke` | `id`, `x`, `y` in Hundertsteln des Gegenstands, `dreh`, `gross`, `person` (Kennung), `name` (steht auf der Folie, etwa „Daumen, linke Seite“), `text` (nach dem Treffer), `anteil` 0.4 bis 1 (wie viel zu sehen ist, sonst 0.75), `verwischt: true` (unbrauchbar), `noetig` |
+| `kartei` | `id`, `name`, `text` (etwa der Beruf). 3 bis 6 Karten sind gut |
+
+Steht `person` nicht in der Kartei, ist „Keine passt“ richtig. `gefunden` meldet die
+`id` jedes zugeordneten Abdrucks. Falsche Karten kosten Güte, sonst nichts.
 
 ## `brief`: Zerrissenes zusammenlegen
 

@@ -97,3 +97,24 @@ const haelfteSzene = <String, Object?>{
     {'was': 'siegel', 'x': 18, 'y': 84, 'gross': 0.8},
   ],
 };
+
+/// Ein Glas mit einem klaren und einem verwischten Abdruck, fünf Karten in der Kartei.
+const glasSzene = <String, Object?>{
+  'handgriff': 'abdruck',
+  'titel': 'Das zweite Glas',
+  'auftrag': 'Ein Glas zu viel auf dem Tisch. Wer hat daraus getrunken?',
+  'ende': 'Das zweite Glas gehört also dem Gärtner. Er sagte, er sei nie im Haus gewesen.',
+  'ding': 'trinkglas',
+  'grund': 'samt',
+  'abdruecke': [
+    {'id': 'daumen', 'x': 36, 'y': 46, 'dreh': -18, 'person': 'gaertner', 'name': 'Daumen, linke Seite', 'text': 'Der Abdruck passt in jedem Punkt.'},
+    {'id': 'rutscher', 'x': 66, 'y': 62, 'dreh': 24, 'person': 'koechin', 'verwischt': true},
+  ],
+  'kartei': [
+    {'id': 'koechin', 'name': 'Martha Kern', 'text': 'Köchin'},
+    {'id': 'neffe', 'name': 'Emil Vogt', 'text': 'Neffe'},
+    {'id': 'gaertner', 'name': 'Anton Raab', 'text': 'Gärtner'},
+    {'id': 'aerztin', 'name': 'Dr. Lore Hahn', 'text': 'Ärztin'},
+    {'id': 'pfarrer', 'name': 'Josef Lind', 'text': 'Pfarrer'},
+  ],
+};

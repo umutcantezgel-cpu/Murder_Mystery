@@ -162,4 +162,35 @@ void main() {
     await bild(t, 'haelfte_2_ganz');
     await t.pumpWidget(const SizedBox());
   });
+
+  szene('glas', (t) async {
+    await zeige(t, glasSzene);
+    await bild(t, 'glas_1');
+    // Mitte des Glases und kurze Striche darüber.
+    final m = t.getCenter(find.byKey(const Key('abdruck-flaeche'))) + const Offset(0, -4), k = _pc ? 13.0 : 11.0;
+    final g = await t.startGesture(m + Offset(-9 * k, -9 * k));
+    for (final (x, y) in const [(9.0, -8.0), (-8.0, -4.0), (8.0, 0.0), (-7.0, 4.0), (7.0, 8.0)]) {
+      await g.moveTo(m + Offset(x * k, y * k));
+    }
+    await ruhe(t, 3);
+    await bild(t, 'glas_2_staub');
+    await g.up();
+    await t.tapAt(m + Offset(-0.14 * 28 * k * 0.98, -0.04 * 38 * k));
+    await ruhe(t, 14);
+    await bild(t, 'glas_3_folie');
+    await ruhe(t, 20);
+    final h = await t.startGesture(m + Offset(_pc ? -300 : -60, _pc ? 0 : -110));
+    await h.moveBy(const Offset(4, 12));
+    await ruhe(t, 3);
+    await bild(t, 'glas_4_vergleich');
+    await h.up();
+    await t.tap(find.text('Nächste'));
+    await t.pump();
+    await t.tap(find.text('Nächste'));
+    await t.pump();
+    await t.tap(find.byKey(const Key('abdruck-passt')));
+    await ruhe(t, 26);
+    await bild(t, 'glas_5_beweis');
+    await t.pumpWidget(const SizedBox());
+  });
 }

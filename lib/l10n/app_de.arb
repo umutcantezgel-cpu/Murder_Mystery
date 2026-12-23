@@ -4335,6 +4335,62 @@
   "@handgriff_tipp_lies": {
     "description": "Tipp beim Lesen des Briefs"
   },
+  "handgriff_abdruck_hilfe": "Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.",
+  "@handgriff_abdruck_hilfe": {
+    "description": "Hilfe beim Fingerabdruck, am Anfang"
+  },
+  "handgriff_abdruck_verwischt": "Verwischt. Damit lässt sich nichts anfangen.",
+  "@handgriff_abdruck_verwischt": {
+    "description": "Antippen eines unbrauchbaren Fingerabdrucks"
+  },
+  "handgriff_abdruck_vergleichen": "Wem gehört er? Beide Lupen zeigen dieselbe Stelle.",
+  "@handgriff_abdruck_vergleichen": {
+    "description": "Auftrag beim Vergleich mit der Kartei"
+  },
+  "handgriff_abdruck_falsch": "Die Rillen laufen anders. Das ist ein anderer Finger.",
+  "@handgriff_abdruck_falsch": {
+    "description": "Falsche Karte gewählt"
+  },
+  "handgriff_abdruck_doch": "Sieh genauer hin. Eine Karte passt.",
+  "@handgriff_abdruck_doch": {
+    "description": "Zu früh gesagt, dass keine Karte passt"
+  },
+  "handgriff_abdruck_passt": "Passt",
+  "@handgriff_abdruck_passt": {
+    "description": "Knopf: diese Karteikarte passt zum Abdruck"
+  },
+  "handgriff_abdruck_keiner": "Keine passt",
+  "@handgriff_abdruck_keiner": {
+    "description": "Knopf: keine Karteikarte passt zum Abdruck"
+  },
+  "handgriff_abdruck_fremd": "Nicht in der Kartei",
+  "@handgriff_abdruck_fremd": {
+    "description": "Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört"
+  },
+  "handgriff_abdruck_tatort": "Vom Tatort",
+  "@handgriff_abdruck_tatort": {
+    "description": "Beschriftung der Karte mit dem gefundenen Abdruck"
+  },
+  "handgriff_vorige": "Vorige",
+  "@handgriff_vorige": {
+    "description": "Knopf: vorige Karte"
+  },
+  "handgriff_naechste": "Nächste",
+  "@handgriff_naechste": {
+    "description": "Knopf: nächste Karte"
+  },
+  "handgriff_tipp_staub": "Stäube hier.",
+  "@handgriff_tipp_staub": {
+    "description": "Tipp beim Fingerabdruck: hier ist einer"
+  },
+  "handgriff_tipp_abziehen": "Dieser ist klar genug. Tippe ihn an.",
+  "@handgriff_tipp_abziehen": {
+    "description": "Tipp beim Fingerabdruck: diesen abziehen"
+  },
+  "handgriff_tipp_karte": "Diese Karte scheidet aus.",
+  "@handgriff_tipp_karte": {
+    "description": "Tipp beim Vergleich: eine falsche Karte wird durchgestrichen"
+  },
   "handgriff_stand": "{n} von {m}",
   "@handgriff_stand": {
     "description": "Handgriff: so viele Spuren sind gefunden",

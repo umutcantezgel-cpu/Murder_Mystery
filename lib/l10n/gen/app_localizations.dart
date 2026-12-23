@@ -8547,6 +8547,90 @@ abstract class L {
   /// **'Lies diese Stelle noch einmal.'**
   String get handgriff_tipp_lies;
 
+  /// Hilfe beim Fingerabdruck, am Anfang
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube mit dem Pinsel. Tippe einen klaren Abdruck an, um ihn abzuziehen.'**
+  String get handgriff_abdruck_hilfe;
+
+  /// Antippen eines unbrauchbaren Fingerabdrucks
+  ///
+  /// In de, this message translates to:
+  /// **'Verwischt. Damit lässt sich nichts anfangen.'**
+  String get handgriff_abdruck_verwischt;
+
+  /// Auftrag beim Vergleich mit der Kartei
+  ///
+  /// In de, this message translates to:
+  /// **'Wem gehört er? Beide Lupen zeigen dieselbe Stelle.'**
+  String get handgriff_abdruck_vergleichen;
+
+  /// Falsche Karte gewählt
+  ///
+  /// In de, this message translates to:
+  /// **'Die Rillen laufen anders. Das ist ein anderer Finger.'**
+  String get handgriff_abdruck_falsch;
+
+  /// Zu früh gesagt, dass keine Karte passt
+  ///
+  /// In de, this message translates to:
+  /// **'Sieh genauer hin. Eine Karte passt.'**
+  String get handgriff_abdruck_doch;
+
+  /// Knopf: diese Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Passt'**
+  String get handgriff_abdruck_passt;
+
+  /// Knopf: keine Karteikarte passt zum Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Keine passt'**
+  String get handgriff_abdruck_keiner;
+
+  /// Überschrift, wenn der Abdruck zu niemandem in der Kartei gehört
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht in der Kartei'**
+  String get handgriff_abdruck_fremd;
+
+  /// Beschriftung der Karte mit dem gefundenen Abdruck
+  ///
+  /// In de, this message translates to:
+  /// **'Vom Tatort'**
+  String get handgriff_abdruck_tatort;
+
+  /// Knopf: vorige Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Vorige'**
+  String get handgriff_vorige;
+
+  /// Knopf: nächste Karte
+  ///
+  /// In de, this message translates to:
+  /// **'Nächste'**
+  String get handgriff_naechste;
+
+  /// Tipp beim Fingerabdruck: hier ist einer
+  ///
+  /// In de, this message translates to:
+  /// **'Stäube hier.'**
+  String get handgriff_tipp_staub;
+
+  /// Tipp beim Fingerabdruck: diesen abziehen
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser ist klar genug. Tippe ihn an.'**
+  String get handgriff_tipp_abziehen;
+
+  /// Tipp beim Vergleich: eine falsche Karte wird durchgestrichen
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Karte scheidet aus.'**
+  String get handgriff_tipp_karte;
+
   /// Handgriff: so viele Spuren sind gefunden
   ///
   /// In de, this message translates to:

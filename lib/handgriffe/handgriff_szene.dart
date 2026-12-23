@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'abdruck.dart';
 import 'brief.dart';
 import 'handgriff.dart';
 import 'nahaufnahme.dart';
@@ -24,6 +25,7 @@ class HandgriffSzene extends StatelessWidget {
       type: MaterialType.transparency,
       child: switch (HandgriffArt.von(szene['handgriff'])) {
         HandgriffArt.brief => ZerrissenerBrief(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.abdruck => Fingerabdruck(szene: szene, onFertig: onFertig, onZurueck: zurueck),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );
