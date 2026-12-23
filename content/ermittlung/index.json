@@ -38,7 +38,8 @@
   "abendfrieden_02",
   "abendfrieden_03",
   "abendfrieden_04",
-  "abendfrieden_05"
+  "abendfrieden_05",
+  "abendfrieden_06"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -575,7 +576,17 @@
   "af_sieben": "abendfrieden_05",
   "af_jutta_sicher": "abendfrieden_05",
   "af_rueckseite": "abendfrieden_05",
-  "af_quittungen": "abendfrieden_05"
+  "af_quittungen": "abendfrieden_05",
+  "af_taub": "abendfrieden_06",
+  "af_hut": "abendfrieden_06",
+  "af_versuch": "abendfrieden_06",
+  "af_liegt_noch": "abendfrieden_06",
+  "af_zwei_rollen": "abendfrieden_06",
+  "af_swantje_zwei": "abendfrieden_06",
+  "af_sieben_wahr": "abendfrieden_06",
+  "af_liegen_lassen": "abendfrieden_06",
+  "af_weg": "abendfrieden_06",
+  "af_kasimir_da": "abendfrieden_06"
  },
  "orte": [
   "detektei",

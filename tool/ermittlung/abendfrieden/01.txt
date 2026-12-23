@@ -779,6 +779,13 @@ jutta: In der dritten habe ich sie gefunden, hinter der Fußleiste. Dann habe ic
 = On the third night I found them, behind the skirting board. Then I bought everybody an ice cream. Forty-two euros. It was worth it.
 jutta: Ich kann nichts liegen lassen. Nicht einmal, wenn es mir nicht gehört. Das ist wie Schluckauf.
 = I can’t leave a coin lying about. Not even if it isn’t mine. It’s like hiccups.
++thema rollen1 wenn=raetsel:r_kasse
+# Wie schnell du die Münzen einrollst!
+= How fast you roll those coins!
+jutta: Fünfzig Sekunden für eine Rolle. Das ist Vereinsrekord. Es tritt auch keiner gegen mich an.
+= Fifty seconds for one roll. That’s the club record. Then again, nobody else competes.
+jutta: In der Ruheprobe schaffe ich immer genau zwölf. Leise ist sogar schneller. Da redet keiner dazwischen.
+= During the silence I always manage exactly twelve. Being quiet even makes it quicker. Nobody interrupts.
 +thema unterschrift wenn=raetsel:r_kasse gibt=m_u_jutta
 # Unterschreibst du mir den Laufzettel?
 = Will you sign my sheet?

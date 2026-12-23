@@ -942,6 +942,23 @@
      ]
     },
     {
+     "id": "jutta_rollen1",
+     "frage": "Wie schnell du die Münzen einrollst!",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Fünfzig Sekunden für eine Rolle. Das ist Vereinsrekord. Es tritt auch keiner gegen mich an."
+      },
+      {
+       "wer": "jutta",
+       "text": "In der Ruheprobe schaffe ich immer genau zwölf. Leise ist sogar schneller. Da redet keiner dazwischen."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_kasse"
+     ]
+    },
+    {
      "id": "jutta_unterschrift",
      "frage": "Unterschreibst du mir den Laufzettel?",
      "zeilen": [
