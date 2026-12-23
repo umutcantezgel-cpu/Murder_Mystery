@@ -35,7 +35,8 @@
   "siegel_02",
   "siegel_03",
   "abendfrieden_01",
-  "abendfrieden_02"
+  "abendfrieden_02",
+  "abendfrieden_03"
  ],
  "bleibende": {
   "f_ausweis": "geschichte_01",
@@ -532,7 +533,21 @@
   "af_sturm": "abendfrieden_02",
   "af_jemand": "abendfrieden_02",
   "af_leise": "abendfrieden_02",
-  "af_saege": "abendfrieden_02"
+  "af_saege": "abendfrieden_02",
+  "af_preisschild": "abendfrieden_03",
+  "af_absatz": "abendfrieden_03",
+  "af_plastik": "abendfrieden_03",
+  "af_schal": "abendfrieden_03",
+  "af_walter_wahr": "abendfrieden_03",
+  "af_rosen": "abendfrieden_03",
+  "af_frei_gw": "abendfrieden_03",
+  "af_glaeser": "abendfrieden_03",
+  "af_brief_hannes": "abendfrieden_03",
+  "af_raetselheft": "abendfrieden_03",
+  "af_topfboden": "abendfrieden_03",
+  "af_hilde_wahr": "abendfrieden_03",
+  "af_frei_hh": "abendfrieden_03",
+  "af_halm_brav": "abendfrieden_03"
  },
  "orte": [
   "detektei",
