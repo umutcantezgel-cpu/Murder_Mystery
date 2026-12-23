@@ -942,6 +942,8 @@ Lampen
 = Lamps
 Aushang
 = Notice
+Pinnwand mit Aushang
+= Pinboard with a notice
 Ein langer Flur. An jeder Tür steht ein Name statt einer Nummer.
 = A long corridor. Every door has a name on it instead of a number.
 Dienstzimmer
@@ -1091,8 +1093,8 @@ Ein eisernes Tor, eine Laterne und eine Bank im Schatten. Der Schatten ist um el
 = An iron gate, a lantern and a bench in the shade. By eleven o’clock the shade is taken.
 Ein Rundweg im Sand. In der Mitte wächst ein einziger Busch, und alle gießen ihn.
 = A circular path in the sand. A single bush grows in the middle, and everybody waters it.
-Hausordnung, eine Seite
-= House rules, one page
+Pinnwand mit einer Seite Hausordnung
+= Pinboard with one page of house rules
 Regal mit Romanen
 = Shelf of novels
 Ofen mit Teekanne
@@ -1880,14 +1882,14 @@ Tür von Zelle neun
 = Door of cell nine
 Tresen mit Klingel
 = Counter with a bell
-Schubladen A bis H
-= Drawers A to H
-Schubladen I bis P
-= Drawers I to P
-Schubladen Q bis Z
-= Drawers Q to Z
-Hutablage
-= Hat stand
+Aktenschrank A bis H
+= Filing cabinet A to H
+Aktenschrank I bis P
+= Filing cabinet I to P
+Aktenschrank Q bis Z
+= Filing cabinet Q to Z
+Garderobe mit Hüten
+= Coat stand with hats
 Sessel am Fenster
 = Armchair by the window
 Teetischchen
@@ -1898,8 +1900,10 @@ Schaukasten mit schwarzen Bildern
 = Display case with black pictures
 Langer Tisch mit Linealen
 = Long table with rulers
-Brett mit Scheren
-= Rack of scissors
+Pinnwand mit Scheren
+= Pinboard with scissors
+Pinnwand mit Schlüsseln
+= Pinboard with keys
 Stapel Zeitungen
 = Stack of newspapers
 Korb mit Schnipseln
@@ -2557,8 +2561,8 @@ Ausgeräumter Aktenschrank
 = Steamer trunk with a label
 Umzugskiste
 = Packing case
-Brett mit Haken
-= Board with hooks
+Pinnwand mit Haken
+= Pinboard with hooks
 Regal mit Telefonbüchern
 = Shelf of telephone directories
 Vertrocknete Palme
@@ -2575,14 +2579,18 @@ Bank vor der Detektei
 = Bench outside the agency
 Telefonzelle
 = Telephone box
-Kahle Linde
-= Bare lime tree
+Alte Eibe
+= Old yew tree
 Säcke mit Briefen
 = Sacks of letters
 Sehr helle Lampe
 = Very bright lamp
-Vorhang am Fenster
-= Curtain at the window
+Alter Bühnenvorhang
+= Old stage curtain
+Pinnwand mit der Hausordnung
+= Pinboard with the house rules
+Aktenschrank mit den Schlüsseln
+= Filing cabinet with the keys
 Tisch mit Briefen
 = Table with letters
 Bank mit Tassen
@@ -3040,8 +3048,8 @@ Alpenveilchen
 = Cyclamen
 Teppich
 = Rug
-Weißer Schrank mit Pflastern
-= White cupboard full of plasters
+Aktenschrank mit Pflastern
+= Filing cabinet full of plasters
 Pinnwand mit Kinderzeichnungen
 = Noticeboard with children’s drawings
 Aktenschrank
@@ -3170,8 +3178,8 @@ Pforte mit der Klingel
 = Porter’s desk with the bell
 Stuhl hinter der Pforte
 = Chair behind the porter’s desk
-Kasten mit den Schlüsseln
-= Key cabinet
+Pinnwand mit den Schlüsseln
+= Pinboard with the keys
 Lampe der Pforte
 = Lamp at the porter’s desk
 Pult mit dem Gästebuch

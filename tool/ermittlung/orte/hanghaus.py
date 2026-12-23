@@ -70,7 +70,7 @@ EINRICHTUNG = [
     ding('alpenveilchen', 'Alpenveilchen', 'plant', 1, 6),
     ding('teppich_hedda', 'Teppich', 'rug', 5, 3, False),
     # Schwesternzimmer
-    ding('pflasterschrank', 'Weißer Schrank mit Pflastern', 'cabinet', 11, 1),
+    ding('pflasterschrank', 'Aktenschrank mit Pflastern', 'cabinet', 11, 1),
     ding('zeichnungen', 'Pinnwand mit Kinderzeichnungen', 'cabinet', 12, 1),
     ding('aktenschrank_station', 'Aktenschrank', 'cabinet', 13, 1),
     ding('spind_brenner', 'Spind von Frau Brenner', 'wardrobe', 14, 1),
@@ -153,7 +153,7 @@ EINRICHTUNG = [
     ding('pforte_2', 'Pforte mit dem Kreuzworträtsel', 'counter', 21, 14),
     ding('pforte_3', 'Pforte mit der Klingel', 'counter', 22, 14),
     ding('stuhl_pforte', 'Stuhl hinter der Pforte', 'chair', 20, 13),
-    ding('schluesselkasten', 'Kasten mit den Schlüsseln', 'cabinet', 19, 12),
+    ding('schluesselkasten', 'Pinnwand mit den Schlüsseln', 'cabinet', 19, 12),
     ding('pfortenlampe', 'Lampe der Pforte', 'lamp', 22, 12),
     ding('lesepult_gaestebuch', 'Pult mit dem Gästebuch', 'desk', 23, 16),
     ding('briefkaesten_haus', 'Briefkästen der Bewohner', 'cabinet', 27, 12),

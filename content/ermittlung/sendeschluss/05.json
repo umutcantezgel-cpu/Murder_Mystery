@@ -1301,10 +1301,11 @@
       "text": "Blaue Tinte, Tortenkrümel. Unten ist das Blatt zu Ende, der Satz aber nicht."
      },
      {
-      "was": "stulle",
+      "was": "seidenpapier",
       "x": 36,
       "y": 70,
       "gross": 1.1,
+      "farbe": "e9dcbc",
       "sicht": "offen",
       "id": "brot",
       "name": "Butterbrotpapier",

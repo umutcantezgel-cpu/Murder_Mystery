@@ -2,7 +2,8 @@
 
 Allein durch das dunkle Haus schleichen: Aufträge erledigen, Wachen ausweichen,
 ungesehen wieder hinaus. Je Haus drei Nächte, die eine kleine Geschichte
-erzählen. Adresse `/einsaetze`, Eingang auf der Startseite.
+erzählen. Adresse `/einsaetze`, Eingang auf der Startseite über das zweite Filmplakat.
+Reihenfolge der Häuser und Zahl der Nächte je Haus: `content/einsaetze/index.json`.
 
 | Datei | Aufgabe |
 | --- | --- |

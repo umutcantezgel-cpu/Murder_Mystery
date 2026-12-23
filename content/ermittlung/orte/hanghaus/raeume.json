@@ -438,7 +438,7 @@
   },
   {
    "id": "pflasterschrank",
-   "name": "Weißer Schrank mit Pflastern",
+   "name": "Aktenschrank mit Pflastern",
    "typ": "cabinet",
    "x": 11,
    "y": 1,
@@ -1054,7 +1054,7 @@
   },
   {
    "id": "schluesselkasten",
-   "name": "Kasten mit den Schlüsseln",
+   "name": "Pinnwand mit den Schlüsseln",
    "typ": "cabinet",
    "x": 19,
    "y": 12,

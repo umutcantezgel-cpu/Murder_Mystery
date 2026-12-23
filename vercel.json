@@ -1,4 +1,10 @@
 {
+    "git": {
+        "deploymentEnabled": {
+            "**": false,
+            "main": true
+        }
+    },
     "buildCommand": "d=$PWD;until [ -f \"$d/build.sh\" ]||[ -z \"$d\" ];do d=${d%/*};done;bash \"$d/tool/vercel_build.sh\" \"$PWD\"",
     "outputDirectory": "build/web",
     "installCommand": "echo 'No npm install needed'",
