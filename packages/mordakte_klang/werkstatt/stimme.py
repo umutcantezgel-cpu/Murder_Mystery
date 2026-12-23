@@ -463,9 +463,10 @@ def aufnahme(arbeit, fertig, folge, ziel):
     ton = np.concatenate([*ton, np.zeros(int(0.42 * RATE))])
     if effekte:
         return hoerspiel(ton, effekte, ziel)
-    # Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik.
+    # Opus braucht für Sprache kaum halb so viel Platz wie das Vorbis der Musik. 16 kbit/s haben
+    # dieselbe Bandbreite wie die 20 der ersten Aufnahmen und halten die App unter 180 MB.
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-af', FEIN,
-                    '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '20k', '-application', 'voip', ziel], input=ton.astype('f4').tobytes(), check=True)
+                    '-ar', str(RATE), '-ac', '1', '-map_metadata', '-1', '-c:a', 'libopus', '-b:a', '16k', '-application', 'voip', ziel], input=ton.astype('f4').tobytes(), check=True)
     return len(ton) / RATE
 
 
