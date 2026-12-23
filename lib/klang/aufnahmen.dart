@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+/// Ein Geräusch in einer vorgelesenen Szene: Bei [ms] der Aufnahme erklingt
+/// [klang] ([mal]-mal), der Erzähler schweigt dafür [halt] Millisekunden.
+typedef Einsatz = ({int ms, String klang, double laut, int halt, int mal});
+
 /// Aufnahmen der Erzählerstimme: welche Bausteine welcher Akte eingesprochen
 /// sind. Gebacken von `packages/mordakte_klang/werkstatt/stimme.py` nach
 /// `assets/klang/stimme/<akte>/`, dazu ein Verzeichnis mit einer Prüfsumme je
@@ -18,6 +22,7 @@ class Aufnahmen {
   static const _ordner = 'assets/klang/stimme';
 
   Map<String, Map<String, int>> _verzeichnis = const {};
+  Map<String, List<Einsatz>> _einsaetze = const {};
 
   /// Sprache der Erzähltexte (`de`, `en`). Andere Sprachen liegen unter
   /// `assets/klang/stimme/<sprache>/<akte>/`.
@@ -33,7 +38,29 @@ class Aufnahmen {
     } catch (e) {
       debugPrint('Keine Erzählerstimme: $e');
     }
+    try {
+      einsaetzeLesen(await rootBundle.loadString('$_ordner/einsaetze.json'));
+    } catch (e) {
+      debugPrint('Keine Geräusche zur Erzählerstimme: $e');
+    }
   }
+
+  /// Liest, wann in welcher Aufnahme ein Geräusch fällt (werkstatt/einsaetze.py).
+  /// Gilt nur für den Wortlaut, an dem gemessen wurde.
+  @visibleForTesting
+  void einsaetzeLesen(String json) {
+    _einsaetze = {
+      for (final MapEntry(key: platz, value: texte) in (jsonDecode(json) as Map<String, dynamic>).entries)
+        for (final MapEntry(key: kennung, value: Map szene) in (texte as Map<String, dynamic>).entries)
+          if (_verzeichnis[platz]?[kennung] == szene['p'])
+            '$_ordner/$platz/${_name(kennung)}.ogg': [
+              for (final [int ms, String klang, num laut, int halt, int mal] in szene['e'] as List) (ms: ms, klang: klang, laut: laut.toDouble(), halt: halt, mal: mal),
+            ],
+    };
+  }
+
+  /// Die Geräusche zur Aufnahme [datei], nach ihrer Stelle geordnet.
+  List<Einsatz> einsaetze(String datei) => _einsaetze[datei] ?? const [];
 
   @visibleForTesting
   set verzeichnis(Map<String, Map<String, int>> wert) => _verzeichnis = wert;
@@ -41,7 +68,9 @@ class Aufnahmen {
   /// Ist diese Akte eingesprochen?
   bool gibtEs(String akte) => _verzeichnis[_platz(akte)]?.isNotEmpty ?? false;
 
-  String _pfad(String akte, String kennung) => '$_ordner/${_platz(akte)}/${kennung.replaceAll(RegExp('[.@]'), '-')}.ogg';
+  String _pfad(String akte, String kennung) => '$_ordner/${_platz(akte)}/${_name(kennung)}.ogg';
+
+  static String _name(String kennung) => kennung.replaceAll(RegExp('[.@]'), '-');
 
   /// Datei zum Baustein [kennung], wenn die Aufnahme zum [text] passt.
   String? datei(String akte, String kennung, String text) =>
