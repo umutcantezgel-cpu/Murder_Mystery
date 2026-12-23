@@ -86,6 +86,11 @@ ganz oben (Abschnitt 3; dort auch, wie du die Dateien in der Android-App, am iPh
 teilst). Steckbriefe und Charakterübersicht liegen auf der Seite der Akte unter **Steckbriefe & Übersicht**. Es
 gibt sie in jeder Akte.
 
+**Ideen für euren Abend** heißt ein Zettel auf der Seite jeder Akte. Dahinter stehen Vorschläge für Essen, Deko,
+Kleidung, Licht und Klang, eine schnelle Fassung für alle mit wenig Zeit und ein Zeitplan ab zwei Wochen vorher. Was
+erledigt ist, hakst du ab; die App merkt es sich je Akte auf diesem Gerät. Unten gibt es alles als PDF. Der Zettel
+verrät nichts über den Fall.
+
 **Prüfen (optional):** Lade `SHA256SUMS.txt` in denselben Ordner und führe `sha256sum -c SHA256SUMS.txt` aus.
 
 ---

@@ -12,6 +12,7 @@ import '../meta/meta_store.dart';
 import '../stil/stil.dart';
 import 'akte_bausteine.dart';
 import 'akten.dart';
+import 'gastgeber_seite.dart' show GastgeberZettel;
 import 'schreibtisch.dart' show GanzeWorte;
 
 /// Enden, an denen die Anklage stimmte (`content/party/<akte>/fall.json`).
@@ -145,6 +146,7 @@ class _AkteSeiteState extends State<AkteSeite> {
                               if (lage != null) ...[SizedBox(height: breit ? MMass.s16 : MMass.s32), _LageBlatt(akte: akte, lage: lage)],
                               ?vorher,
                               WahrheitenBlatt(akte: akte.id, siegel: akteSigel(akte)),
+                              GastgeberZettel(akte: akte.id),
                               if (a.personen.isNotEmpty || a.opfer != null) ...[
                                 const SizedBox(height: MMass.s32),
                                 _PersonenBlatt(akte: akte, auszug: a),

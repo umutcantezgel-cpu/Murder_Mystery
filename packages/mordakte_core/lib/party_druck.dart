@@ -13,6 +13,7 @@ export 'src/party/druck/fest_erzaehlerakte.dart';
 export 'src/party/druck/fest_rollenheft.dart';
 export 'src/party/druck/fest_spielleitung.dart';
 export 'src/party/druck/fest_steckbrief.dart';
+export 'src/party/druck/gastgeber.dart';
 export 'src/party/druck/kammer/aufloesung.dart';
 export 'src/party/druck/kammer/besetzung.dart';
 export 'src/party/druck/kammer/dateien.dart';
