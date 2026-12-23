@@ -92,37 +92,6 @@ class MomentKopf extends StatelessWidget {
   );
 }
 
-/// Ein Stichpunkt: ein kurzer Strich im Signalton und eine Zeile (Karten nach R17).
-class MomentPunkt extends StatelessWidget {
-  const MomentPunkt(this.text, {super.key, this.stil});
-
-  final String text;
-  final TextStyle? stil;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = stil ?? context.schrift.text;
-    final linie = MediaQuery.textScalerOf(context).scale(s.fontSize ?? 17) * (s.height ?? 1.3);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 5),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 24,
-            height: linie,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Container(width: 13, height: 3, color: context.farben.signal),
-            ),
-          ),
-          Expanded(child: Text(text, style: s)),
-        ],
-      ),
-    );
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Der heimliche Zug: Raster, Zielwahl, Tipp
 
@@ -265,7 +234,7 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      for (final p in const ['p1', 'p2', 'p3']) MomentPunkt(d.text('einfluss.zug.${a.name}.$p')),
+                      for (final p in const ['p1', 'p2', 'p3']) Strichpunkt(d.text('einfluss.zug.${a.name}.$p')),
                     ],
                   ),
                 ),
@@ -286,7 +255,7 @@ class _HeimlicherZugState extends State<HeimlicherZug> {
         if (m.tipps.isNotEmpty) ...[
           const SizedBox(height: MMass.s32),
           MomentKopf(d.text('einfluss.tipp.titel')),
-          MomentPunkt(d.text('einfluss.tipp.p1')),
+          Strichpunkt(d.text('einfluss.tipp.p1')),
           const SizedBox(height: MMass.s4),
           Text(d.text('einfluss.tipp.wahl'), style: t.ueberschrift),
           const SizedBox(height: MMass.s8),
@@ -465,7 +434,7 @@ class MomentErklaerung extends StatelessWidget {
       key: const ValueKey('moment-erklaerung'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: [MomentPunkt(l.moment_erklaerung_1), MomentPunkt(l.moment_erklaerung_2), MomentPunkt(l.moment_erklaerung_3)],
+      children: [Strichpunkt(l.moment_erklaerung_1), Strichpunkt(l.moment_erklaerung_2), Strichpunkt(l.moment_erklaerung_3)],
     );
   }
 }

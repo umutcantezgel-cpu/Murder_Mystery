@@ -171,8 +171,8 @@ class EinflussFundZusatz extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (lage != null) MomentPunkt(d.text(befragungsSchluessel(lage))),
-        if (fund.verzoegert && lage != BefragungsLage.mauert) MomentPunkt(l.einfluss_verzoegert),
+        if (lage != null) Strichpunkt(d.text(befragungsSchluessel(lage))),
+        if (fund.verzoegert && lage != BefragungsLage.mauert) Strichpunkt(l.einfluss_verzoegert),
         if (fund.randnotizen.isNotEmpty) ...[
           const SizedBox(height: MMass.s8),
           MomentKopf(l.einfluss_randnotiz),
@@ -387,7 +387,7 @@ class EinflussResuemee extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(d.text('einfluss.ereignis.$e.titel'), style: MPapierSchrift.ueberschrift.copyWith(fontSize: 18)),
-                    MomentPunkt(d.text('einfluss.ereignis.$e.karte')),
+                    Strichpunkt(d.text('einfluss.ereignis.$e.karte')),
                   ],
                 ),
               ),
@@ -455,7 +455,7 @@ class NachfrageTafel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           MomentKopf(d.text('einfluss.nachfrage.titel')),
-          MomentPunkt(d.text('einfluss.nachfrage.p1')),
+          Strichpunkt(d.text('einfluss.nachfrage.p1')),
           if (offen > 0 && optionen.isNotEmpty) ...[
             Text(l.einfluss_nachfrage_offen(offen), style: MPapierSchrift.text),
             const SizedBox(height: MMass.s4),

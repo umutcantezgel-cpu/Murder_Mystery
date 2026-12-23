@@ -165,6 +165,37 @@ class Abschnittstitel extends StatelessWidget {
   );
 }
 
+/// Ein Stichpunkt: ein kurzer Strich im Signalton, daneben der Text.
+class Strichpunkt extends StatelessWidget {
+  const Strichpunkt(this.text, {super.key, this.stil});
+
+  final String text;
+  final TextStyle? stil;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = stil ?? context.schrift.text;
+    final linie = MediaQuery.textScalerOf(context).scale(s.fontSize ?? 17) * (s.height ?? 1.3);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 5),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 24,
+            height: linie,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Container(width: 13, height: 3, color: context.farben.signal),
+            ),
+          ),
+          Expanded(child: Text(text, style: s)),
+        ],
+      ),
+    );
+  }
+}
+
 /// Eine eigene Zeile vor den Knöpfen: Sie erklärt, warum „Weiter“ hier ruht.
 List<Widget> _mitHinweis(BuildContext context, List<Widget> aktionen) {
   final hinweis = aktionen.isEmpty ? null : PartyFussHinweis.von(context);

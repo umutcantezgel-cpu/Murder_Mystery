@@ -311,22 +311,40 @@ class Personentafel extends StatelessWidget {
                     bottom: 0,
                     width: bild * 1.12,
                     child: ExcludeSemantics(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(
-                            center: const Alignment(-0.1, 0.35),
-                            radius: 0.95,
-                            colors: [Color.lerp(f.flaecheHoch, licht, 0.8)!, Color.lerp(f.flaeche, licht, 0.22)!, f.flaeche.withValues(alpha: 0)],
-                          ),
-                        ),
-                        child: OverflowBox(
-                          minWidth: 0,
-                          minHeight: 0,
-                          maxWidth: bild * 1.3,
-                          maxHeight: bild * 1.3,
-                          alignment: Alignment.bottomCenter,
-                          child: Portrait(look: look, size: bild * 1.16, background: false, accent: licht),
-                        ),
+                      child: LayoutBuilder(
+                        // Bei langem Inhalt steht die Person oben neben ihrem Namen statt unten aus dem Bild.
+                        builder: (context, platz) {
+                          final lang = platz.maxHeight > bild * 2;
+                          final bueste = Portrait(look: look, size: bild * 1.16, background: false, accent: licht);
+                          return DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: RadialGradient(
+                                center: lang ? Alignment(-0.1, bild * 1.2 / platz.maxHeight - 1) : const Alignment(-0.1, 0.35),
+                                radius: 0.95,
+                                colors: [Color.lerp(f.flaecheHoch, licht, 0.8)!, Color.lerp(f.flaeche, licht, 0.22)!, f.flaeche.withValues(alpha: 0)],
+                              ),
+                            ),
+                            child: OverflowBox(
+                              minWidth: 0,
+                              minHeight: 0,
+                              maxWidth: bild * 1.3,
+                              maxHeight: bild * 1.3,
+                              alignment: lang ? Alignment.topCenter : Alignment.bottomCenter,
+                              child: lang
+                                  ? ShaderMask(
+                                      blendMode: BlendMode.dstIn,
+                                      shaderCallback: (r) => const LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        stops: [0.72, 1],
+                                        colors: [Colors.white, Color(0x00FFFFFF)],
+                                      ).createShader(r),
+                                      child: bueste,
+                                    )
+                                  : bueste,
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ),
