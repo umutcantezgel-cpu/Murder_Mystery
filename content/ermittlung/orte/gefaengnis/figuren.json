@@ -1,0 +1,81 @@
+{
+ "settingId": "gefaengnis",
+ "detektiv": {
+  "id": "detective",
+  "title": "Der Inspektor / Die Inspektorin",
+  "selectableGenders": [
+   "m",
+   "w"
+  ],
+  "colorCode": "#B8A48A",
+  "farbname": "Sandbeige",
+  "startRoom": "gefaengnis_pforte",
+  "ermittlungsOrt": "am_pult",
+  "coordinates": {
+   "x": 12.5,
+   "y": 13.5
+  },
+  "visualSpecs": {
+   "silhouette": "Mittelgroß, aufmerksame Haltung, Kopf leicht schief beim Zuhören",
+   "baseOutfit": "Langer sandbeiger Reisemantel über dunklem Anzug, feste Stiefel",
+   "accessories": [
+    "Schmale Brille",
+    "Braun karierte Schirmmütze",
+    "Ein ledernes Notizbuch"
+   ],
+   "interactiveTool": "Taschenlaterne mit schmalem Lichtkegel",
+   "idleAnimation": "Blättert im Notizbuch und lauscht dem Regen"
+  },
+  "tatnacht": "Du lagst im Gästezimmer, als es um zehn nach elf donnerte. Die Gaslampen gingen aus. Kurz vor Mitternacht rief Pell durchs Haus: Lord Edmund ist tot.",
+  "auftrag": "Um halb eins bittet dich Pell: „Finden Sie heraus, wer das war. Bis das Wasser sinkt.“",
+  "nieVerdaechtig": true,
+  "look": {
+   "haut": "#d9a983",
+   "haar": "#4a3222",
+   "kopf": "detektivhut",
+   "statur": "normal",
+   "schnitt": "suit"
+  }
+ },
+ "figuren": [
+  {
+   "id": "bodkin",
+   "name": "Mr Bodkin",
+   "vollerName": "Horace Bodkin",
+   "age": 58,
+   "geschlecht": "m",
+   "roleTitle": "Der Oberaufseher",
+   "colorCode": "#3A4A63",
+   "farbname": "Dienstblau",
+   "ermittlungsOrt": "am_pult",
+   "look": {
+    "haut": "#e2b596",
+    "haar": "#8f8a82",
+    "kopf": "cap",
+    "statur": "broad",
+    "schnitt": "suit"
+   },
+   "isPotentialKiller": false
+  },
+  {
+   "id": "nib",
+   "name": "Mr Nib",
+   "vollerName": "Percival Nib",
+   "age": 67,
+   "geschlecht": "m",
+   "roleTitle": "Gast in Zelle elf",
+   "colorCode": "#8A7F6A",
+   "farbname": "Sandgrau",
+   "ermittlungsOrt": "in_elf",
+   "look": {
+    "haut": "#ecd0ba",
+    "haar": "#e6e2d8",
+    "kopf": "none",
+    "statur": "slim",
+    "schnitt": "suit",
+    "glatze": true
+   },
+   "isPotentialKiller": false
+  }
+ ]
+}
