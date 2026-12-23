@@ -101,9 +101,21 @@ try {
       }
       throw new Error('Kein erlaubter nächster Bedienknopf');
     };
-    // Die Detektei führt über den Assistenten: Akte (vorgewählt), Spielweise, Einstellungen, Start.
-    stage = `${width} px · Assistent: Akte und Spielweise`;
-    await click('detektei_neuer_abend');
+    // Erzählszenen haben je Absatz ein „Weiter“. Blättert, bis der Knopf [key] da ist, und tippt ihn.
+    const blaettern = async (key, tippen = true) => {
+      const ende = Date.now() + 120000;
+      const weiter = button('ui.allgemein.weiter');
+      while (await button(key).count() !== 1) {
+        assert(Date.now() < ende, `„${text(key)}“ kommt nicht`);
+        if (await weiter.count() === 1 && await weiter.isEnabled()) await tap(weiter);
+        else await page.waitForTimeout(200);
+      }
+      if (tippen) await click(key);
+    };
+    // Die Detektei führt über das Plakat in den Assistenten: Akte (vorgewählt), Spielweise, Einstellungen, Start.
+    stage = `${width} px · Plakat, Assistent: Akte und Spielweise`;
+    await tap(page.getByRole('button', { name: 'Spuk im Schlosskeller', exact: true }));
+    await click('start_eigener_abend');
     await click('abend_weiter');
     await click('abend_spielweise_solo');
     await click('abend_weiter');
@@ -131,6 +143,12 @@ try {
     let decisions = 0;
     let rolls = 0;
     for (let round = 1; round <= 3; round++) {
+      // Erst erzählen die Gäste, die heute niemand spielt, ihre Aussagen als Szenen, dann beginnen die Befragungen.
+      stage = `${width} px · Runde ${round} · Szenen vor den Befragungen`;
+      for (let szene = 0; szene < 40 && await kennung(page, 'befragung-').count() === 0; szene++) {
+        if (await button('ui.allgemein.weiter').count() === 1) await tap(button('ui.allgemein.weiter'));
+        else await page.waitForTimeout(300);
+      }
       stage = `${width} px · Runde ${round} · Befragungen`;
       await kennung(page, 'befragung-').first().waitFor({ state: 'attached', timeout: 30000 });
       assert.equal(await button('ui.runde.weiter').count(), 0, 'Weiter steht vor den Befragungen');
@@ -148,7 +166,7 @@ try {
       await click('ui.runde.weiter');
       // „Dein Moment“: Die Bots haben gezogen; zu Beginn der Ermittlung stehen die Folgen.
       stage = `${width} px · Runde ${round} · Folgen`;
-      await button('einfluss_folgen_weiter').waitFor({ timeout: 30000 });
+      await blaettern('einfluss_folgen_weiter', false);
       if (round === 1) await photo('folgen', 'Folgen des Moments vor der Ermittlung');
       await click('einfluss_folgen_weiter');
       if (round === 1) {
@@ -160,7 +178,8 @@ try {
         stage = `${width} px · Runde ${round} · Kartenentscheidung ${++decisions}`;
         await page.getByText(decision.frage, { exact: true }).waitFor();
         await click('ui.karte.liste');
-        await tap(page.getByRole('button', { name: decision.optionen[0].text, exact: true }));
+        // Hinter dem Namen steht manchmal noch das Abzeichen vom Tisch („Rückendeckung +1“).
+        await tap(page.getByRole('button', { name: new RegExp(`^${decision.optionen[0].text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\s|,|$)`) }));
         await click('ui.karte.ja');
         if (decisions === 1) {
           await page.getByText(text('ui.zug.weg'), { exact: true }).waitFor();
@@ -168,7 +187,8 @@ try {
           await photo('laufweg', 'Echte Kartenaktion auch im Solo-Abend');
         }
         for (let attempt = 0; attempt < 8; attempt++) {
-          const next = await offer(['ui.zug.werfen', 'ui.zug.umweg_knopf', 'ui.karte.gelesen']);
+          // Am Ziel führt man manche Gespräche selbst. Die Probe überspringt sie wie jemand in Eile.
+          const next = await offer(['ui.zug.werfen', 'ui.zug.umweg_knopf', 'ui.karte.gelesen', 'befragen_ueberspringen']);
           if (next === 'ui.zug.werfen') rolls++;
           await click(next);
           if (next === 'ui.karte.gelesen') break;
@@ -180,21 +200,17 @@ try {
       assert.equal(await button('ui.karte.zur_gruppenwahl').count(), 0, 'Gruppenwahl trotz Dein Moment');
       await click('ui.allgemein.weiter'); // Ermittlung → Flüstern
       assert.equal(await page.getByText(text('ui.solo.gruppenwahl'), { exact: true }).count(), 0, 'Gruppenwahl trotz Dein Moment');
-      await click('ui.allgemein.weiter'); // Flüstern → Resümee
-      await click(round < 3 ? 'ui.resuemee.naechste_runde' : 'ui.resuemee.zur_anklage');
+      await blaettern(round < 3 ? 'ui.resuemee.naechste_runde' : 'ui.resuemee.zur_anklage'); // Flüstern → Resümee
     }
     stage = `${width} px · Anklage und Ende`;
-    // Die Anklagekarte fasst Name, Figurentitel und Hinweis in einem Knopf zusammen.
-    await tap(page.getByRole('button', { name: new RegExp(`^${firstSuspect}(?:\\s|$)`) }));
+    await blaettern('anklage_vortreten');
+    // Die Kachel nennt Name, Figurentitel und Nummer in einem Knopf.
+    await tap(page.getByRole('button', { name: new RegExp(`^${firstSuspect}(?:,|$)`) }));
     await click('ui.anklage.anklagen');
     await click('ui.anklage.ja');
-    await click('ui.allgemein.weiter'); // Anklage → Finale
-    await click('ui.allgemein.weiter'); // Finale → Auflösung
-    await click('ui.allgemein.weiter'); // Auflösung → Ende
-    // Im Abend führt das Ende über die Belohnung (Karten, Erfahrung, Rang), nicht ins Hauptmenü.
-    stage = `${width} px · Belohnung`;
-    await click('abend_belohnung_ansehen');
-    await page.getByText('BELOHNUNG', { exact: true }).waitFor();
+    // Anklage → Finale → Auflösung → Ende. Im Abend führt das Ende über die Belohnung (Karten, Erfahrung, Rang), nicht ins Hauptmenü.
+    stage = `${width} px · Finale, Auflösung und Belohnung`;
+    await blaettern('abend_belohnung_ansehen');
     await button('abend_belohnung_detektei').waitFor();
     assert.equal(decisions, 9);
     assert(rolls >= 3, 'Würfel wurden umgangen');
