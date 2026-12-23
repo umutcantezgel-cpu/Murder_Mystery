@@ -44,7 +44,7 @@ class ImLicht extends StatelessWidget {
     child: SizedBox(
       height: hoehe,
       width: hoehe * 1.25,
-      child: CustomPaint(painter: _ImLicht(was, farbe == null ? null : Color(int.parse(farbe!, radix: 16) | 0xFF000000))),
+      child: CustomPaint(painter: _ImLicht(was, farbe == null ? null : Color(int.parse(farbe!.replaceFirst('#', ''), radix: 16) | 0xFF000000))),
     ),
   );
 }

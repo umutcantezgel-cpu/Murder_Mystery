@@ -72,7 +72,7 @@ extension _PortraetZier on PortraitPainter {
         c.drawPath(kragen.shift(const Offset(0.4, 1.2)), Paint()..color = const Color(0x40000000));
         _stueck(c, kragen, const Color(0xFFF2ECE0), kante: 0.6);
       }
-      if (a.weiblich) _halskette(c, a, m, y + 1.6);
+      if (a.weiblich && !a.kind) _halskette(c, a, m, y + 1.6);
     }
     for (final (zier, farbe, breite) in const [(Zier.umhaengetasche, _leder, 3.4), (Zier.posttasche, Color(0xFFB08A3E), 4.2), (Zier.kameragurt, Color(0xFFC92F2C), 5.6)]) {
       if (!z.contains(zier)) continue;

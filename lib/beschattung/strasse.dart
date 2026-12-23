@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import '../einsatz/bausteine.dart';
@@ -12,12 +9,15 @@ import '../game/game_view.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../klang/geschichte.dart';
-import '../klang/klang.dart';
 import '../l10n/lookup.dart';
 import '../party/daten.dart';
 import '../stil/stil.dart';
 import 'auftrag.dart';
+import 'kamera.dart';
 import 'karte.dart';
+import 'strassenszene.dart';
+
+export 'kamera.dart' show Abzug, Zettel, guetetext;
 
 /// Was auf der Straße herauskam.
 typedef Strassenbilanz = ({List<Aufnahme> aufnahmen, int stutzer, int fehler});
@@ -39,13 +39,12 @@ class StrassenSpiel extends StatefulWidget {
   State<StrassenSpiel> createState() => StrassenSpielState();
 }
 
-class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserver {
+class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserver, MitKamera {
   late StrassenKarte karte = _neueKarte(widget.ab);
   final List<Aufnahme> _aufnahmen = [];
   int _stutzer = 0, _fehler = 0;
 
   final _fokus = FocusNode(debugLabel: 'Beschattung');
-  final _bild = GlobalKey(debugLabel: 'Straßenbild');
 
   // Was gerade über der Szene liegt.
   bool _einblendung = true, _abbruch = false;
@@ -55,10 +54,10 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
   String? _zettel;
   Timer? _zettelZeit;
 
-  /// Mitte des Suchers im Bild.
-  Offset? _mitte;
-  bool _blitzt = false;
-  Aufnahme? _frisch;
+  @override
+  Strassenszene get szene => karte;
+  @override
+  bool get kameraFrei => _frei;
 
   bool get _frei => !_einblendung && !_abbruch && _aus == null;
 
@@ -70,7 +69,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     umgezogen: umgezogen,
     aufnahmen: _aufnahmen,
     onEnde: _ende,
-    onHinweis: _sage,
+    onHinweis: sage,
   )..halte(true);
 
   void _auf(VoidCallback was) {
@@ -80,7 +79,8 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
     karte.halte(!_frei);
   }
 
-  void _sage(String text, {int sekunden = 6}) {
+  @override
+  void sage(String text, {int sekunden = 6}) {
     if (!mounted) return;
     _zettelZeit?.cancel();
     setState(() => _zettel = text);
@@ -134,108 +134,23 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
   void beginne() {
     _auf(() => _einblendung = false);
     _fokus.requestFocus();
-    if (karte.abschnitt.tipp case final tipp?) _sage(tipp, sekunden: 9);
-  }
-
-  // --- Kamera --------------------------------------------------------------------
-
-  void _kamera() {
-    if (!_frei) return;
-    if (karte.sucher) return karte.hebeKamera(false);
-    if (karte.film <= 0) return _sage(L.of(context).beschattung_film_leer, sekunden: 3);
-    final g = MediaQuery.sizeOf(context);
-    setState(() => _mitte = karte.zielImBild ?? Offset(g.width / 2, g.height * 0.42));
-    karte.hebeKamera(true);
-  }
-
-  /// Rückt den Sucher auf eine Stelle im Bild.
-  void zieleAuf(Offset? stelle) {
-    if (stelle != null) setState(() => _mitte = stelle);
-  }
-
-  Size _rahmenGroesse(Size flaeche) {
-    final b = math.min(math.min(flaeche.width * 0.7, flaeche.height * 0.56 * 4 / 3), 348.0);
-    return Size(b, b * 3 / 4);
-  }
-
-  Rect _rahmen(Size flaeche) {
-    final g = _rahmenGroesse(flaeche), m = _mitte ?? flaeche.center(Offset.zero);
-    return Rect.fromCenter(
-      center: Offset(m.dx.clamp(g.width / 2, math.max(g.width / 2, flaeche.width - g.width / 2)), m.dy.clamp(g.height / 2, math.max(g.height / 2, flaeche.height - g.height / 2))),
-      width: g.width,
-      height: g.height,
-    );
-  }
-
-  Future<void> ausloesen() async {
-    if (!karte.sucher || _blitzt) return;
-    final rand = _bild.currentContext?.findRenderObject();
-    if (rand is! RenderRepaintBoundary) return;
-    final rahmen = _rahmen(rand.size), k = karte, a = k.loeseAus(rahmen);
-    if (a == null) return _sage(L.of(context).beschattung_film_leer, sekunden: 3);
-    Klang.instanz.spiele('schalter', laut: 0.8, tonhoehe: 0.8);
-    unawaited(HapticFeedback.mediumImpact());
-    setState(() => _blitzt = true);
-    // Ein Bild lang malt die Karte nur, was ein Foto zeigen würde.
-    k.nurBild = true;
-    try {
-      SchedulerBinding.instance.scheduleFrame();
-      await SchedulerBinding.instance.endOfFrame;
-      SchedulerBinding.instance.scheduleFrame();
-      await SchedulerBinding.instance.endOfFrame;
-      if (!mounted) return;
-      a.bild = await _schneideAus(rand, rahmen);
-    } finally {
-      k.nurBild = false;
-    }
-    if (!mounted) return;
-    setState(() {
-      _blitzt = false;
-      _frisch = a;
-    });
-    if (k.film <= 0) k.hebeKamera(false);
-    unawaited(Future<void>.delayed(const Duration(milliseconds: 2600), () {
-      if (mounted && identical(_frisch, a)) setState(() => _frisch = null);
-    }));
-  }
-
-  static const _breite = 560.0;
-
-  Future<ui.Image> _schneideAus(RenderRepaintBoundary rand, Rect rahmen) async {
-    final fein = (_breite / rahmen.width).clamp(1.0, 2.5);
-    final ganz = await rand.toImage(pixelRatio: fein);
-    final auf = ui.PictureRecorder();
-    const ziel = Rect.fromLTWH(0, 0, _breite, _breite * 3 / 4);
-    Canvas(auf).drawImageRect(ganz, Rect.fromLTRB(rahmen.left * fein, rahmen.top * fein, rahmen.right * fein, rahmen.bottom * fein), ziel, Paint()..filterQuality = FilterQuality.medium);
-    final bild = await auf.endRecording().toImage(ziel.width.round(), ziel.height.round());
-    ganz.dispose();
-    return bild;
+    if (karte.abschnitt.tipp case final tipp?) sage(tipp, sekunden: 9);
   }
 
   void _mantel() {
     if (!_frei || karte.sucher || !karte.kannUmziehen) return;
     karte.ziehDichUm();
-    _sage(L.of(context).beschattung_mantel_getauscht, sekunden: 3);
+    sage(L.of(context).beschattung_mantel_getauscht, sekunden: 3);
   }
 
   KeyEventResult _taste(FocusNode _, KeyEvent e) {
     if (!_frei || e is KeyUpEvent) return KeyEventResult.ignored;
     final k = e.logicalKey;
-    if (karte.sucher) {
-      final druck = e is KeyDownEvent;
-      if (druck && (k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.space || k == LogicalKeyboardKey.numpadEnter || k == LogicalKeyboardKey.keyE)) {
-        unawaited(ausloesen());
-      } else if (druck && (k == LogicalKeyboardKey.escape || k == LogicalKeyboardKey.keyC || k == LogicalKeyboardKey.keyL)) {
-        _kamera();
-      } else if (!_Sucher.richtungen.containsKey(k)) {
-        return KeyEventResult.ignored;
-      }
-      return KeyEventResult.handled;
-    }
+    if (karte.sucher) return sucherTaste(e);
     if (e is! KeyDownEvent) return KeyEventResult.ignored;
     switch (k) {
       case LogicalKeyboardKey.keyC || LogicalKeyboardKey.keyL:
-        _kamera();
+        kamera();
       case LogicalKeyboardKey.keyM || LogicalKeyboardKey.keyN:
         _mantel();
       default:
@@ -270,7 +185,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                   child: ValueListenableBuilder(
                     valueListenable: karte.anzeige,
                     builder: (context, _, _) => RepaintBoundary(
-                      key: _bild,
+                      key: bildRand,
                       child: GameView(
                         session: karte,
                         fokus: _fokus,
@@ -286,12 +201,12 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
                 Positioned.fill(
                   child: ValueListenableBuilder(
                     valueListenable: karte.anzeige,
-                    builder: (context, _, _) => !_frei ? const SizedBox.shrink() : (karte.sucher ? _sucher(context) : _leiste(context)),
+                    builder: (context, _, _) => !_frei ? const SizedBox.shrink() : (karte.sucher ? sucherBild(context) : _leiste(context)),
                   ),
                 ),
-                if (_frei) _untertitel(context),
-                if (_frisch case final a?) _abzug(context, a),
-                if (_blitzt) const Positioned.fill(child: IgnorePointer(child: ColoredBox(color: Color(0xF2FFFFFF)))),
+                if (_frei) untertitel(context),
+                abzug(context),
+                blitz,
                 if (!_frei) Positioned.fill(child: _auflage(context)),
               ],
             ),
@@ -342,7 +257,7 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
             bottom: 24 + 88 + MMass.s16,
             child: MitTaste(
               taste: amPc ? const MTaste('C', pad: 'X', hell: true) : null,
-              child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: '${l.beschattung_kamera}. ${l.beschattung_film(karte.film)}', gross: true, zahl: karte.film, onTap: _kamera),
+              child: RundKnopf(key: const ValueKey('kamera'), icon: Icons.photo_camera_rounded, text: '${l.beschattung_kamera}. ${l.beschattung_film(karte.film)}', gross: true, zahl: karte.film, onTap: kamera),
             ),
           ),
           if (!karte.umgezogen)
@@ -358,72 +273,6 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
       ),
     );
   }
-
-  Widget _sucher(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => _Sucher(
-      rahmen: _rahmen(box.biggest),
-      karte: karte,
-      zeichen: !_blitzt,
-      onZieh: (d) => setState(() => _mitte = _rahmen(box.biggest).center + d),
-      onAusloesen: () => unawaited(ausloesen()),
-      onWeg: () => karte.hebeKamera(false),
-    ),
-  );
-
-  /// Was in der Nähe gesagt wird, unten im Bild wie im Kino.
-  Widget _untertitel(BuildContext context) => Positioned(
-    left: MMass.s16,
-    right: MMass.s16,
-    bottom: MediaQuery.orientationOf(context) == Orientation.landscape ? MMass.s20 : 24 + 88 * 2 + MMass.s32,
-    child: IgnorePointer(
-      child: SafeArea(
-        child: Center(
-          child: ValueListenableBuilder(
-            valueListenable: karte.rede,
-            builder: (context, r, _) {
-              if (r == null || karte.sucher) return const SizedBox.shrink();
-              final f = MFarben.von(context), t = MSchrift.von(context);
-              return ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 620),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(color: f.grund.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(MMass.r10)),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: MMass.s16, vertical: MMass.s8),
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: '${r.wer}: ', style: TextStyle(color: f.akzentHell, fontWeight: FontWeight.w700)),
-                          TextSpan(text: r.text),
-                        ],
-                      ),
-                      textAlign: TextAlign.center,
-                      style: t.text.copyWith(fontSize: 18, height: 1.35),
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-      ),
-    ),
-  );
-
-  /// Der frische Abzug, kurz oben im Bild.
-  Widget _abzug(BuildContext context, Aufnahme a) => Positioned(
-    top: MediaQuery.paddingOf(context).top + 68,
-    left: MMass.s16,
-    child: IgnorePointer(
-      child: TweenAnimationBuilder<double>(
-        key: ValueKey(a),
-        tween: Tween(begin: 0, end: 1),
-        duration: MBewegung.normal(context),
-        curve: Curves.easeOutBack,
-        builder: (context, k, kind) => Transform.rotate(angle: -0.06 * k, child: Transform.scale(scale: 0.5 + 0.5 * k, child: kind)),
-        child: Abzug(a, breite: 150, unten: guetetext(L.of(context), a.guete)),
-      ),
-    ),
-  );
 
   Widget _auflage(BuildContext context) {
     final l = L.of(context), t = MSchrift.von(context), f = MFarben.von(context);
@@ -474,217 +323,6 @@ class StrassenSpielState extends State<StrassenSpiel> with WidgetsBindingObserve
         onPressed: beginne,
       ),
     ]);
-  }
-}
-
-String guetetext(L l, int guete) => switch (guete) {
-  0 => l.beschattung_guete_0,
-  1 => l.beschattung_guete_1,
-  2 => l.beschattung_guete_2,
-  _ => l.beschattung_guete_3,
-};
-
-/// Der Blick durch die Kamera: Der Rahmen lässt sich ziehen, mit den Pfeilen
-/// oder dem Stick verschieben, und zeigt an den Ecken, wie gut das Bild wird.
-class _Sucher extends StatefulWidget {
-  const _Sucher({required this.rahmen, required this.karte, required this.onZieh, required this.onAusloesen, required this.onWeg, required this.zeichen});
-  final Rect rahmen;
-  final StrassenKarte karte;
-  final void Function(Offset d) onZieh;
-  final VoidCallback onAusloesen, onWeg;
-  final bool zeichen;
-
-  static final richtungen = {
-    LogicalKeyboardKey.arrowLeft: const Offset(-1, 0),
-    LogicalKeyboardKey.keyA: const Offset(-1, 0),
-    LogicalKeyboardKey.arrowRight: const Offset(1, 0),
-    LogicalKeyboardKey.keyD: const Offset(1, 0),
-    LogicalKeyboardKey.arrowUp: const Offset(0, -1),
-    LogicalKeyboardKey.keyW: const Offset(0, -1),
-    LogicalKeyboardKey.arrowDown: const Offset(0, 1),
-    LogicalKeyboardKey.keyS: const Offset(0, 1),
-  };
-
-  @override
-  State<_Sucher> createState() => _SucherState();
-}
-
-class _SucherState extends State<_Sucher> with SingleTickerProviderStateMixin {
-  late final Ticker _uhr;
-  Duration _alt = Duration.zero;
-  int _guete = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _uhr = createTicker(_takt)..start();
-  }
-
-  void _takt(Duration t) {
-    final dt = (t - _alt).inMicroseconds / 1e6;
-    _alt = t;
-    var d = Offset.zero;
-    for (final k in HardwareKeyboard.instance.logicalKeysPressed) {
-      d += _Sucher.richtungen[k] ?? Offset.zero;
-    }
-    if (d != Offset.zero) widget.onZieh(d / d.distance * 320 * math.min(dt, 0.05));
-    final g = widget.karte.vorschau(widget.rahmen);
-    if (g != _guete) {
-      if (g == 3) unawaited(HapticFeedback.selectionClick());
-      setState(() => _guete = g);
-    }
-  }
-
-  @override
-  void dispose() {
-    _uhr.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context), f = MFarben.von(context), t = MSchrift.von(context);
-    final amPc = Eingabe.tastatur && MRahmen.doppelseite(context);
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onPanUpdate: (d) => widget.onZieh(d.delta),
-            onTapUp: (d) => widget.onZieh(d.localPosition - widget.rahmen.center),
-            child: CustomPaint(painter: _SucherBild(widget.rahmen, _guete, f.akzentHell)),
-          ),
-        ),
-        if (widget.zeichen)
-          Positioned(
-            left: widget.rahmen.left,
-            width: widget.rahmen.width,
-            top: math.max(MediaQuery.paddingOf(context).top + 4, widget.rahmen.top - 34),
-            child: IgnorePointer(
-              child: Text(
-                _guete == 0 ? l.beschattung_film(widget.karte.film) : guetetext(l, _guete),
-                textAlign: TextAlign.center,
-                style: t.text.copyWith(color: _guete == 3 ? f.akzentHell : Colors.white, fontWeight: FontWeight.w700, shadows: const [Shadow(color: Color(0xFF000000), blurRadius: 6)]),
-              ),
-            ),
-          ),
-        SafeArea(
-          child: Stack(
-            children: [
-              Positioned(
-                right: 24,
-                bottom: 24,
-                child: MitTaste(
-                  taste: amPc ? const MTaste('Enter', pad: 'A', hell: true) : null,
-                  child: RundKnopf(key: const ValueKey('ausloesen'), icon: Icons.camera_rounded, text: l.beschattung_ausloesen, gross: true, riesig: true, an: _guete >= 2, onTap: widget.onAusloesen),
-                ),
-              ),
-              Positioned(
-                left: 24,
-                bottom: 24 + 10,
-                child: MitTaste(
-                  taste: amPc ? const MTaste('Esc', pad: 'B', hell: true) : null,
-                  child: RundKnopf(key: const ValueKey('kamera-weg'), icon: Icons.close_rounded, text: l.beschattung_kamera_weg, gross: true, onTap: widget.onWeg),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SucherBild extends CustomPainter {
-  _SucherBild(this.rahmen, this.guete, this.gold);
-  final Rect rahmen;
-  final int guete;
-  final Color gold;
-
-  @override
-  void paint(Canvas c, Size size) {
-    c.drawPath(
-      Path()
-        ..fillType = PathFillType.evenOdd
-        ..addRect(Offset.zero & size)
-        ..addRect(rahmen),
-      Paint()..color = const Color(0x99060809),
-    );
-    final farbe = guete >= 2 ? gold : (guete == 1 ? Colors.white : const Color(0xB3FFFFFF));
-    final p = Paint()
-      ..color = farbe
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = guete == 3 ? 5 : 3;
-    const e = 30.0;
-    for (final (o, dx, dy) in [(rahmen.topLeft, 1.0, 1.0), (rahmen.topRight, -1.0, 1.0), (rahmen.bottomLeft, 1.0, -1.0), (rahmen.bottomRight, -1.0, -1.0)]) {
-      c.drawPath(
-        Path()
-          ..moveTo(o.dx + e * dx, o.dy)
-          ..lineTo(o.dx, o.dy)
-          ..lineTo(o.dx, o.dy + e * dy),
-        p,
-      );
-    }
-    final m = rahmen.center, q = Paint()
-      ..color = farbe.withValues(alpha: 0.7)
-      ..strokeWidth = 1.4;
-    c.drawLine(m.translate(-9, 0), m.translate(9, 0), q);
-    c.drawLine(m.translate(0, -9), m.translate(0, 9), q);
-    // Drittellinien, ganz leise.
-    final d = Paint()
-      ..color = const Color(0x1FFFFFFF)
-      ..strokeWidth = 1;
-    for (final k in const [1 / 3, 2 / 3]) {
-      c.drawLine(Offset(rahmen.left + rahmen.width * k, rahmen.top), Offset(rahmen.left + rahmen.width * k, rahmen.bottom), d);
-      c.drawLine(Offset(rahmen.left, rahmen.top + rahmen.height * k), Offset(rahmen.right, rahmen.top + rahmen.height * k), d);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SucherBild alt) => alt.rahmen != rahmen || alt.guete != guete || alt.gold != gold;
-}
-
-/// Ein Papierabzug mit weißem Rand.
-class Abzug extends StatelessWidget {
-  const Abzug(this.aufnahme, {super.key, this.breite = 200, this.unten, this.gewaehlt = false});
-  final Aufnahme aufnahme;
-  final double breite;
-  final String? unten;
-  final bool gewaehlt;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = L.of(context), f = MFarben.von(context);
-    return Semantics(
-      image: true,
-      label: l.beschattung_bild_von(aufnahme.nr, aufnahme.ort),
-      child: Container(
-        width: breite,
-        padding: EdgeInsets.fromLTRB(breite * 0.045, breite * 0.045, breite * 0.045, unten == null ? breite * 0.12 : breite * 0.04),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF4EFE4),
-          border: Border.all(color: gewaehlt ? f.akzent : const Color(0x00000000), width: 3),
-          boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 12, offset: Offset(0, 5))],
-        ),
-        child: ExcludeSemantics(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AspectRatio(
-                aspectRatio: 4 / 3,
-                child: aufnahme.bild == null ? const ColoredBox(color: Color(0xFF22262A)) : RawImage(image: aufnahme.bild, fit: BoxFit.cover, filterQuality: FilterQuality.medium),
-              ),
-              if (unten case final u?)
-                Padding(
-                  padding: EdgeInsets.only(top: breite * 0.03),
-                  child: Text(u, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: MSchrift.von(context).text.copyWith(color: const Color(0xFF2A2420), fontSize: (breite * 0.075).clamp(12.0, 17.0), height: 1.2)),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -757,22 +395,3 @@ class _Lage extends StatelessWidget {
   );
 }
 
-/// Ein Satz oben im Bild.
-class Zettel extends StatelessWidget {
-  const Zettel(this.text, {super.key});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context), t = MSchrift.von(context);
-    return Semantics(
-      liveRegion: true,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 520, minHeight: MMass.tippflaeche),
-        padding: const EdgeInsets.symmetric(horizontal: MMass.s12, vertical: MMass.s8),
-        decoration: BoxDecoration(color: f.flaeche.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(MMass.r10), border: Border.all(color: f.linieStark)),
-        child: Text(text, style: t.text.copyWith(fontSize: 16, height: 1.3)),
-      ),
-    );
-  }
-}

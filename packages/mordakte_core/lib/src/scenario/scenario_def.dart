@@ -491,7 +491,7 @@ class LookDef {
   });
 
   static const hats = {'none', 'bowler', 'fedora', 'cap', 'bun', 'top', 'beret', 'cloche', 'kopftuch'};
-  static const builds = {'slim', 'normal', 'broad', 'tall', 'small'};
+  static const builds = {'slim', 'normal', 'broad', 'tall', 'small', 'child'};
   static const outfits = {'suit', 'dress'};
 
   bool get dress => outfit == 'dress';

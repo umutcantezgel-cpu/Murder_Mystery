@@ -121,7 +121,7 @@ extension _PortraetKleidung on PortraitPainter {
       );
     }
     _fleck(c, Offset(50, y - 0.4), 2.2, 1.8, warm, 0.5);
-    if (!a.weiblich) _fleck(c, Offset(m.mitte - 0.6, 69), 1.8, 2.2, PortraitPainter._weiss, 0.12);
+    if (!a.weiblich && !a.kind) _fleck(c, Offset(m.mitte - 0.6, 69), 1.8, 2.2, PortraitPainter._weiss, 0.12);
     c.restore();
   }
 
@@ -785,7 +785,7 @@ extension _PortraetKleidung on PortraitPainter {
         ..quadraticBezierTo(50 + h * 0.7, y + 3.4, 50 + h + 3.8, y - 5.6);
       c.drawPath(besatz, _stift(shade(f, -0.5).withValues(alpha: 0.7), 2.2));
       c.drawPath(besatz, _stift(shade(f, 0.22), 1.3));
-      if (a.weiblich && !g.zier.contains(Zier.weisserKragen)) _halskette(c, a, m, y + 0.6);
+      if (a.weiblich && !a.kind && !g.zier.contains(Zier.weisserKragen)) _halskette(c, a, m, y + 0.6);
     } else {
       final p = _rundhals(c, m, f, rumpf, -2.0, weit: 1.4);
       _falten2(c, m, p, f);
