@@ -655,8 +655,8 @@ An der Kellertür hängt ein Schild: Depot, Station vier.
 = There is a sign on the basement door: Store room, station four.
 Wer gerade Besuch bekommt, geht nicht los.
 = If a visitor has just turned up, you don’t set out.
-Im Dienstplan steht: Nach Mitternacht hört Herr Nachtweih bis halb eins Radio. Danach geht er sonst immer zuerst zur Eins.
-= The rota says: after midnight Mr. Nachtweih listens to the radio until half past. After that he normally always goes to number one first.
+Um Mitternacht lief das Radio, und der Tee war noch heiß. Wer etwas sehen will, wartet danach keine drei Stunden.
+= At midnight the radio was on and the tea was still hot. If you want to see something, you don’t wait another three hours after that.
 ? Fang mit der Runde an, die gar keine war. Um elf stand jemand vor der Tür.
 = Start with the round that wasn’t one. At eleven somebody was at the door.
 ? Erst Tee und Radio. Dann wollte jemand geradewegs in den Keller.
