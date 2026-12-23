@@ -1,8 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:mordakte_core/mordakte_core.dart' show Entscheidung, LookDef;
 
 import '../stil/mappe/abend2_bausteine.dart' show MKorkbrett;
 import '../stil/stil.dart';
+import 'daten.dart';
+import 'runden_texte.dart';
 import 'sitzung.dart';
+
+/// Was an der [Pinnwand] hängt. Am Tisch kommt es aus der [PartySitzung], bei
+/// einem Online-Gast aus der öffentlichen Ansicht des Raums.
+class PinnwandInhalt {
+  PinnwandInhalt({
+    required this.daten,
+    required this.look,
+    required this.farbe,
+    required Map<String, List<String>> funde,
+    required this.gewaehlt,
+  }) : zettel = [for (final f in funde.entries) if (f.value.isNotEmpty) if (_entscheidung(daten, f.key) case final e?) (e, f.value)];
+
+  factory PinnwandInhalt.ausSitzung(PartySitzung s) => PinnwandInhalt(
+        daten: s.daten,
+        look: s.figurAussehen,
+        farbe: s.figurFarbe,
+        funde: {for (final f in s.funde.entries) f.key: [for (final a in f.value) a.text]},
+        gewaehlt: s.spiel.gewaehlt,
+      );
+
+  final PartyDaten daten;
+  final LookDef Function(String person) look;
+  final Color? Function(String person) farbe;
+
+  /// Gewählte Option je Entscheidung.
+  final Map<String, String> gewaehlt;
+
+  /// Je Zettel die Entscheidung mit ihrer Frage und die Funde dazu.
+  final List<(Entscheidung, List<String>)> zettel;
+
+  List<String> get verdaechtige => daten.kanon.kernverdaechtige;
+  String name(String figur) => daten.kanon.figur(figur)!['name'] as String;
+
+  static Entscheidung? _entscheidung(PartyDaten d, String id) {
+    for (final e in d.karte.ermittlung.entscheidungen) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+}
 
 /// Die Pinnwand der Ermittlung auf breiten Seiten (PC, Fernseher): oben die
 /// vier Verdächtigen, darunter alle bisherigen Funde als Zettel. Ein roter Faden
@@ -12,16 +55,16 @@ import 'sitzung.dart';
 ///
 /// Auf schmalen Seiten bleibt es bei [oben]; die Funde stehen dort im Notizbuch.
 class Pinnwand extends StatefulWidget {
-  const Pinnwand({super.key, required this.sitzung, this.oben});
+  const Pinnwand({super.key, required this.inhalt, this.oben});
 
-  final PartySitzung sitzung;
+  final PinnwandInhalt inhalt;
 
   /// Eigene Reihe der Verdächtigen (Anklage). Was `anker` umhüllt, ist das Ende
   /// der Fäden zu dieser Person. Ohne sie stehen kleine Fotoabzüge oben.
   final Widget Function(BuildContext context, Widget Function(String person, Widget kind) anker)? oben;
 
   /// Gibt es auf dieser Seite etwas anzuheften?
-  static bool zeigt(BuildContext context, PartySitzung s) => MRahmen.doppelseite(context) && s.funde.values.any((f) => f.isNotEmpty);
+  static bool zeigt(BuildContext context, PinnwandInhalt inhalt) => MRahmen.doppelseite(context) && inhalt.zettel.isNotEmpty;
 
   @override
   State<Pinnwand> createState() => _PinnwandState();
@@ -31,24 +74,22 @@ class _PinnwandState extends State<Pinnwand> {
   final Map<String, GlobalKey> _personen = {}, _zettel = {};
   final GlobalKey _wand = GlobalKey();
 
-  PartySitzung get s => widget.sitzung;
+  PinnwandInhalt get w => widget.inhalt;
 
   Widget _anker(String person, Widget kind) => KeyedSubtree(key: _personen.putIfAbsent(person, GlobalKey.new), child: kind);
 
   /// Die Verdächtigen, die [text] beim Namen nennt.
-  late final Map<String, RegExp> _namen = _namenMuster(s);
+  late final Map<String, RegExp> _namen = _namenMuster(w);
 
   List<String> _genannt(String text) => [for (final n in _namen.entries) if (n.value.hasMatch(text)) n.key];
 
   @override
   Widget build(BuildContext context) {
     final oben = widget.oben?.call(context, _anker) ?? _fotos();
-    if (!Pinnwand.zeigt(context, s)) return MKorkbrett(padding: const EdgeInsets.fromLTRB(12, 12, 12, 14), child: oben);
-    final funde = [for (final f in s.funde.entries) if (f.value.isNotEmpty) f];
+    if (!Pinnwand.zeigt(context, w)) return MKorkbrett(padding: const EdgeInsets.fromLTRB(12, 12, 12, 14), child: oben);
     final faeden = [
-      for (final f in funde)
-        for (final p in _genannt([s.spiel.ermittlung.entscheidung(f.key).frage, for (final a in f.value) a.text].join(' ')))
-          (_personen.putIfAbsent(p, GlobalKey.new), _zettel.putIfAbsent(f.key, GlobalKey.new)),
+      for (final (e, texte) in w.zettel)
+        for (final p in _genannt([e.frage, ...texte].join(' '))) (_personen.putIfAbsent(p, GlobalKey.new), _zettel.putIfAbsent(e.id, GlobalKey.new)),
     ];
     return MKorkbrett(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
@@ -66,12 +107,12 @@ class _PinnwandState extends State<Pinnwand> {
               MSpalten(
                 spalten: 3,
                 abstand: 18,
-                kinder: [for (final (i, f) in funde.indexed) Padding(padding: const EdgeInsets.only(bottom: 22), child: _fund(f.key, [for (final a in f.value) a.text], i))],
+                kinder: [for (final (i, (e, texte)) in w.zettel.indexed) Padding(padding: const EdgeInsets.only(bottom: 22), child: _fund(e, texte, i))],
               ),
               if (faeden.isNotEmpty)
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: Padding(padding: const EdgeInsets.fromLTRB(4, 0, 4, 8), child: _Klebezettel(s.ui('ui.pinnwand.hinweis'))),
+                  child: Padding(padding: const EdgeInsets.fromLTRB(4, 0, 4, 8), child: _Klebezettel(rundenTexte['ui.pinnwand.hinweis']!)),
                 ),
             ],
           ),
@@ -84,14 +125,14 @@ class _PinnwandState extends State<Pinnwand> {
   Widget _fotos() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          for (final (i, p) in s.kernverdaechtige.indexed)
+          for (final (i, p) in w.verdaechtige.indexed)
             _anker(
               p,
               Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.topCenter,
                 children: [
-                  MFotoabzug(look: s.figurAussehen(p), beschriftung: s.figurName(p), groesse: 128, neigung: i.isEven ? -0.03 : 0.025, akzent: s.figurFarbe(p)),
+                  MFotoabzug(look: w.look(p), beschriftung: w.name(p), groesse: 128, neigung: i.isEven ? -0.03 : 0.025, akzent: w.farbe(p)),
                   const Positioned(top: -4, child: MReissnagel(groesse: 14)),
                 ],
               ),
@@ -100,13 +141,12 @@ class _PinnwandState extends State<Pinnwand> {
       );
 
   /// Ein Zettel: die Frage, was herauskam und wo es herkommt.
-  Widget _fund(String id, List<String> texte, int nr) {
-    final e = s.spiel.ermittlung.entscheidung(id);
-    final option = s.spiel.gewaehlt[id];
+  Widget _fund(Entscheidung e, List<String> texte, int nr) {
+    final option = w.gewaehlt[e.id];
     // Wer dafür befragt oder untersucht wurde, klebt als Foto auf dem Zettel.
     final zeuge = option == null ? null : e.option(option).ziel['person'];
     return KeyedSubtree(
-      key: _zettel.putIfAbsent(id, GlobalKey.new),
+      key: _zettel.putIfAbsent(e.id, GlobalKey.new),
       child: MBlatt(
         reissnagel: true,
         neigung: const [-0.011, 0.008, 0.013, -0.007, 0.01][nr % 5],
@@ -123,7 +163,7 @@ class _PinnwandState extends State<Pinnwand> {
               Row(
                 children: [
                   if (zeuge != null) ...[
-                    ExcludeSemantics(child: MFotoabzug(look: s.figurAussehen(zeuge), groesse: 34, neigung: -0.04, akzent: s.figurFarbe(zeuge))),
+                    ExcludeSemantics(child: MFotoabzug(look: w.look(zeuge), groesse: 34, neigung: -0.04, akzent: w.farbe(zeuge))),
                     const SizedBox(width: 10),
                   ],
                   Expanded(child: Text(e.option(option).text, style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise))),
@@ -138,11 +178,11 @@ class _PinnwandState extends State<Pinnwand> {
 
 /// Je Verdächtigem ein Muster für seinen Namen im Text, auch im Genitiv. Es zählen nur Wörter, die
 /// in der Akte zu genau einer Figur gehören, so trifft „Lady Constance“ auch „Constances Zimmer“.
-Map<String, RegExp> _namenMuster(PartySitzung s) {
-  List<String> worte(String figur) => [for (final w in s.figurName(figur).split(' ')) if (w.length > 2) w];
-  final alle = [for (final f in s.daten.npcKennung.keys) worte(f)];
+Map<String, RegExp> _namenMuster(PinnwandInhalt inhalt) {
+  List<String> worte(String figur) => [for (final w in inhalt.name(figur).split(' ')) if (w.length > 2) w];
+  final alle = [for (final f in inhalt.daten.npcKennung.keys) worte(f)];
   return {
-    for (final p in s.kernverdaechtige)
+    for (final p in inhalt.verdaechtige)
       if ([for (final w in worte(p)) if (alle.where((n) => n.contains(w)).length < 2) RegExp.escape(w)] case final eigene when eigene.isNotEmpty)
         p: RegExp('(?<!\\p{L})(?:${eigene.join('|')})(?:s|’s|\'s|’)?(?!\\p{L})', unicode: true),
   };

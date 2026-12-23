@@ -108,11 +108,11 @@ class ResuemeeBildschirm extends StatelessWidget {
   /// (gemessen an der Schriftgröße) liegen die Blätter fast bis zum Rand.
   Widget _mappe(BuildContext context, Widget kind) {
     final mappe = _offen(context, kind);
-    if (!Pinnwand.zeigt(context, sitzung)) return mappe;
+    if (!Pinnwand.zeigt(context, PinnwandInhalt.ausSitzung(sitzung))) return mappe;
     // Am PC hängt darunter die Pinnwand mit allem, was bisher gefunden wurde.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [mappe, const SizedBox(height: MMass.s16), Pinnwand(sitzung: sitzung), const SizedBox(height: MMass.s16)],
+      children: [mappe, const SizedBox(height: MMass.s16), Pinnwand(inhalt: PinnwandInhalt.ausSitzung(sitzung)), const SizedBox(height: MMass.s16)],
     );
   }
 

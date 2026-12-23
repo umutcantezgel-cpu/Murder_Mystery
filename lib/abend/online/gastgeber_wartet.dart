@@ -5,6 +5,7 @@ import '../../l10n/lookup.dart';
 import '../../party/bildschirme/detektiv_karte.dart';
 import '../../party/erzaehlerakte_ansicht.dart';
 import '../../party/party_stil.dart';
+import '../../party/tischumschlaege.dart';
 import '../../stil/stil.dart';
 import 'ansicht.dart';
 import 'gastgeber_sitzung.dart';
@@ -125,28 +126,60 @@ class GastgeberGruppenwahl extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!breit) ...[stand, const SizedBox(height: MMass.s24)],
-                MSpalten(
-                  mindestens: 4,
-                  kinder: [
-                    for (var i = 0; i < menschen.length; i++)
-                      _GastZeile(
-                        nr: i,
-                        name: menschen[i].name,
-                        rolle: menschen[i].rolle!,
-                        sitzung: s,
-                        fertig: s.gestimmt.contains(menschen[i].rolle),
-                        online: menschen[i].online,
-                        fertigText: l.online_wahl_abgegeben_kurz,
-                        offenText: l.online_wahl_waehlt,
-                      ),
-                  ],
-                ),
-                _Bots(sitzung: s),
+                if (breit)
+                  // Am PC liegt je Person ein Umschlag auf dem Tisch; die Bots haben schon gewählt.
+                  Tischumschlaege(
+                    siegel: AkteStil.fuer(s.daten.fall).sigel,
+                    umschlaege: [
+                      for (final g in menschen)
+                        _umschlag(
+                          l,
+                          s,
+                          rolle: g.rolle!,
+                          name: g.name,
+                          zu: s.gestimmt.contains(g.rolle),
+                          vermerk: s.gestimmt.contains(g.rolle)
+                              ? l.online_wahl_abgegeben_kurz
+                              : g.online
+                                  ? l.online_wahl_waehlt
+                                  : l.online_getrennt,
+                        ),
+                      for (final r in _botRollen(s)) _umschlag(l, s, rolle: r, name: s.figurName(r), zu: true, vermerk: l.online_bot_stempel),
+                    ],
+                  )
+                else ...[
+                  MSpalten(
+                    mindestens: 4,
+                    kinder: [
+                      for (var i = 0; i < menschen.length; i++)
+                        _GastZeile(
+                          nr: i,
+                          name: menschen[i].name,
+                          rolle: menschen[i].rolle!,
+                          sitzung: s,
+                          fertig: s.gestimmt.contains(menschen[i].rolle),
+                          online: menschen[i].online,
+                          fertigText: l.online_wahl_abgegeben_kurz,
+                          offenText: l.online_wahl_waehlt,
+                        ),
+                    ],
+                  ),
+                  _Bots(sitzung: s),
+                ],
               ],
             ),
           );
         },
       );
+}
+
+Tischumschlag _umschlag(L l, GastgeberSitzung s, {required String rolle, required String name, required bool zu, required String vermerk}) =>
+    Tischumschlag(rolle: rolle, name: name, look: s.figurAussehen(rolle), farbe: s.figurFarbe(rolle), zu: zu, zustand: vermerk, vermerk: vermerk);
+
+/// Rollen ohne Gast.
+List<String> _botRollen(GastgeberSitzung s) {
+  final menschen = s.menschenRollen.toSet();
+  return [for (final r in s.besetzt) if (!menschen.contains(r)) r];
 }
 
 /// Ein Gast als Karteikarte: Fotoabzug der Figur, Name, Figur und Zustand
@@ -201,8 +234,7 @@ class _Bots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = sitzung;
-    final menschen = s.menschenRollen.toSet();
-    final bots = [for (final r in s.besetzt) if (!menschen.contains(r)) r];
+    final bots = _botRollen(s);
     if (bots.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: MMass.s12),
