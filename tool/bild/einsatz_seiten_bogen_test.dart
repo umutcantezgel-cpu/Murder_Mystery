@@ -1,6 +1,7 @@
 // Bildwerkstatt: Auswahl, Auftrag und Ergebnis der Nachteinsätze.
 // Aufruf: GERAET=hoch|quer|pc flutter test tool/bild/einsatz_seiten_bogen_test.dart  →  build/bild/nacht_*.png
 // Ein Gerät je Aufruf: Geladene Texte überleben den Wechsel der Testuhr nicht.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:ui' as ui;
 

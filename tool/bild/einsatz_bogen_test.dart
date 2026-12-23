@@ -30,7 +30,7 @@ void main() {
   final auto = Platform.environment['ORT'] == 'auto';
   final orte = auto ? null : Platform.environment['ORT']?.split(';').map((o) => o.split(',').map(double.parse).toList()).toList();
   final warte = double.parse(Platform.environment['WARTE'] ?? '6');
-  for (final id in (Platform.environment['EINSATZ'] ?? 'ravensmoor_1').split(','))
+  for (final id in (Platform.environment['EINSATZ'] ?? 'ravensmoor_1').split(',')) {
     for (final g in _geraete.entries) {
       final akte = id.replaceFirst(RegExp(r'_\d+$'), '');
       if (!(Platform.environment['GERAET'] ?? 'quer').split(',').contains(g.key)) continue;
@@ -100,4 +100,5 @@ void main() {
         debugDefaultTargetPlatformOverride = null;
       });
     }
+  }
 }
