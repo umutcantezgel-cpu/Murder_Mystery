@@ -68,7 +68,9 @@ void main() {
     for (final MapEntry(key: kapitel, value: liste) in kapitelGeraete.entries) {
       final trenner = kapitel.lastIndexOf('_'), akte = kapitel.substring(0, trenner), nr = kapitel.substring(trenner + 1);
       for (final merkmal in [for (final (m, _) in liste) ...?m?.split('+')]) {
-        expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"${merkmal.replaceFirst(RegExp('^(ereignis|raetsel):'), '')}"'), reason: '$kapitel $merkmal');
+        for (final kennung in merkmal.replaceFirst(RegExp('^(ereignis|raetsel|thema|griff):'), '').split('.')) {
+          expect(File('content/ermittlung/$akte/$nr.json').readAsStringSync(), contains('"$kennung"'), reason: '$kapitel $merkmal');
+        }
       }
     }
   });

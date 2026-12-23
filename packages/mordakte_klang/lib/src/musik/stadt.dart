@@ -94,7 +94,7 @@ Bus atmoAltstadt({bool abend = false, bool regen = false, bool schnee = false}) 
   // Gespräche, die einen nichts angehen.
   for (var k = 0; k < (abend ? 7 : (regen ? 6 : 15)); k++) {
     final lang = 1.8 + 3.2 * z.naechste(), ab = (dauer - 0.6 - lang) * z.naechste();
-    fern.mische(_murmeln(z, lang, z.naechste() < 0.5 ? 108 + 34 * z.naechste() : 185 + 65 * z.naechste()), _n(ab), g: (0.045 + 0.05 * z.naechste()) * (0.6 + 0.6 * leben.bei(_n(ab))), lage: 0.9 * z.rauschen());
+    fern.mische(murmeln(z, lang, z.naechste() < 0.5 ? 108 + 34 * z.naechste() : 185 + 65 * z.naechste()), _n(ab), g: (0.045 + 0.05 * z.naechste()) * (0.6 + 0.6 * leben.bei(_n(ab))), lage: 0.9 * z.rauschen());
   }
   if (abend) {
     // In der Domgasse übt jemand Klavier, immer dieselbe Stelle, und immer mit demselben Fehler.
@@ -197,7 +197,7 @@ Bus atmoLichterfest() {
   final platz = Bus(n);
   for (var k = 0; k < 64; k++) {
     final lang = 2.2 + 3.6 * z.naechste(), ab = (47.2 - lang) * z.naechste();
-    platz.mische(_murmeln(z, lang, z.naechste() < 0.5 ? 104 + 40 * z.naechste() : 185 + 80 * z.naechste()), _n(ab), g: (0.04 + 0.05 * z.naechste()) * (0.7 + 0.5 * leben.bei(_n(ab))), lage: 0.95 * z.rauschen());
+    platz.mische(murmeln(z, lang, z.naechste() < 0.5 ? 104 + 40 * z.naechste() : 185 + 80 * z.naechste()), _n(ab), g: (0.04 + 0.05 * z.naechste()) * (0.7 + 0.5 * leben.bei(_n(ab))), lage: 0.95 * z.rauschen());
   }
   for (final (ab, f, g, lage) in const [(5.6, 215.0, 0.10, -0.5), (6.0, 160.0, 0.08, -0.4), (6.2, 262.0, 0.08, -0.6), (19.4, 240.0, 0.09, 0.6), (31.8, 140.0, 0.11, 0.2), (32.1, 228.0, 0.08, 0.3), (43.0, 275.0, 0.08, -0.7)]) {
     _lachen(platz, z, ab, f, g, lage, zahl: 6);
@@ -396,7 +396,7 @@ Bus quelleMarktstand() {
     }
   }
   for (final (ab, lang, f) in const [(7.2, 2.0, 210.0), (12.0, 2.4, 118.0), (19.9, 2.2, 230.0), (27.0, 1.5, 124.0)]) {
-    b.mische(_murmeln(z, lang, f), _n(ab), g: 0.13);
+    b.mische(murmeln(z, lang, f), _n(ab), g: 0.13);
   }
   return _inMono(b, -28);
 }

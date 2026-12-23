@@ -22,6 +22,7 @@
 "geschichte_03":{"zeilen.band":[3028593,4254349643]},
 "geschichte_04":{"zeilen.band":[3632206,3530161911]},
 "geschichte_05":{"zeilen.band":[3181431,3383221563]},
+"geschichte_06":{"zeilen.band":[4717227,2436150616]},
 "gewoelbe_01":{"zeilen.band":[2095217,428853521]},
 "gewoelbe_02":{"zeilen.band":[1856305,714500967]},
 "gewoelbe_03":{"zeilen.band":[2163303,3835504470]},
@@ -92,5 +93,15 @@
 "wachen_ravensmoor":{"zeilen.band":[269714,443540705]},
 "wachen_schlosskeller":{"zeilen.band":[246788,3552792832]},
 "wachen_sendeschluss":{"zeilen.band":[335288,2416512373]},
-"wachen_siegel":{"zeilen.band":[356984,3725446440]}
+"wachen_siegel":{"zeilen.band":[356984,3725446440]},
+"en/post_abendfrieden":{"zeilen.band":[704867,2649769845]},
+"en/post_blue_palm":{"zeilen.band":[667857,1636713287]},
+"en/post_funken":{"zeilen.band":[27527,3904919392]},
+"en/post_gewoelbe":{"zeilen.band":[748299,3111690957]},
+"en/post_gleis_drei":{"zeilen.band":[43273,3465970945]},
+"en/post_nachtexpress":{"zeilen.band":[602369,4069681521]},
+"en/post_ravensmoor":{"zeilen.band":[594328,3918872671]},
+"en/post_schlosskeller":{"zeilen.band":[478871,2169457683]},
+"en/post_sendeschluss":{"zeilen.band":[684019,2754284237]},
+"en/post_siegel":{"zeilen.band":[596751,1239309227]}
 }

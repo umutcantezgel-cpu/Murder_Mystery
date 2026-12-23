@@ -93,6 +93,8 @@ const Map<String, String> kapitelVerhoer = {
   'nachtexpress_09': 'verhoer_wren',
   'geschichte_06/v_enzo': 'verhoer_enzo',
   'geschichte_06/v_zirngibl': 'verhoer_zirngibl',
+  // Frau Sacht sagt den letzten Ton, bevor man ihn spielen kann.
+  'geschichte_07': 'verhoer_fluestern',
   // Herr Kubin ist gar nicht im Fahrstuhl.
   'geschichte_08': 'verhoer_fahrstuhl',
   'sendeschluss_03': 'verhoer_hedda',
@@ -111,8 +113,12 @@ const Map<String, String> kapitelVerhoer = {
 /// Verhöre, die leiser spielen als die anderen. Bei Vera lebt alles davon, dass fast nichts da ist.
 const Map<String, double> verhoerPegel = {'verhoer_vera': 0.4};
 
+/// Szenen, die der Kern als Verhör führt und die keins sind. Wer im
+/// Souffleurkasten sitzt, hört Marlies und hundertelf Leute, sonst nichts.
+const Set<String> verhoerStumm = {'geschichte_07/v_buehne'};
+
 /// Schauplätze mit eigener Musik zum Umsehen, auf Handys mit der ihrer Akte.
-const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr'};
+const Map<String, String> ortMusik = {'museum': 'museum', 'paris': 'paris', 'bahnhof': 'bahnhof', 'haus': 'einer_mehr', 'theater': 'kammerspiele'};
 
 /// Handys haben die vierten Stücke, [kapitelVerhoer] und [ortMusik] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
@@ -199,6 +205,9 @@ const Map<String, List<(String, String?)>> kapitelWende = {
     ('thema:oschmann_lassen', null),
     ('griff:tuer9.brief9', null),
   ],
+  // Der Saal raschelt, der Vorhang fällt zu früh, im zweiten Teil atmet niemand
+  // laut, und wenn die Stühle leer sind, hört man die Bühne selbst.
+  'geschichte_07': [('ereignis:akt2', 'atmo_saalstill'), ('ereignis:kaffee7', 'atmo_leerbuehne')],
   // Um sechs saß noch niemand da. Um elf sind alle still, denn das Radio ist live.
   'geschichte_08': [('ereignis:suppe8', 'atmo_tafel'), ('ereignis:live8', null)],
   // Erst Möwen, dann das summende Schild, dann singt Viv gegen den Wind.
@@ -212,7 +221,7 @@ const Map<String, List<(String, String?)>> kapitelWende = {
 /// Orte, an denen die Filmmusik ganz schweigt, solange man sich umsieht oder
 /// redet. Im dunklen Zug ist wichtig, was man wirklich hört, und vor dem
 /// Spiegel, wer als Erster etwas sagt.
-const Set<String> ohneMusik = {'atmo_zugdunkel', 'atmo_dunkelmaske', 'atmo_lautlos', 'atmo_blech'};
+const Set<String> ohneMusik = {'atmo_zugdunkel', 'atmo_dunkelmaske', 'atmo_lautlos', 'atmo_blech', 'atmo_saalstill'};
 
 /// Der Ort nach der letzten Wende, die [weiss] kennt.
 String? wendeOrt(String? kapitel, bool Function(String merkmal)? weiss) {
@@ -279,6 +288,21 @@ const Map<String, List<(String?, Map<String, String?>)>> kapitelGeraete = {
     (null, {'seilrad': 'quelle_seilrad', 'basskasten': 'quelle_gans', 'clock': 'quelle_bahnhofsuhr'}),
     ('verhoer:v_zirngibl', {'basskasten': null}),
     ('ereignis:mitternacht6', {'seilrad': null}),
+  ],
+  // Das halbe Theater redet im Foyer, Pia näht, und die Standuhr hustet nur noch.
+  // Seit der Vorhang unten ist, klopft unter der Bühne jemand an ein Rohr, bis
+  // man sie gefunden hat. Nach dem Donner tutet irgendwo ein Hörer, der hängt.
+  'geschichte_07': [
+    (null, {'foyer': 'quelle_foyer', 'fundus': 'quelle_naehmaschine', 'lichtraum': 'quelle_lichtpult', 'clock': 'quelle_huestuhr', 'telefonzelle': null, 'stove': null}),
+    ('ereignis:karte7', {'unterbuehne': 'quelle_rohrklopfen'}),
+    ('thema:marlies_weg7', {'unterbuehne': null}),
+    ('thema:marlies_wie7', {'unterbuehne': null}),
+    ('thema:marlies_zwei7', {'unterbuehne': null}),
+    ('thema:marlies_wer7', {'unterbuehne': null}),
+    ('ereignis:akt2', {'foyer': null, 'fundus': null}),
+    ('ereignis:donner7', {'telefonzelle': 'quelle_hoererpendelt'}),
+    ('griff:hoerer7.hoeren8', {'telefonzelle': null}),
+    ('raetsel:r_finger7', {'telefonzelle': null}),
   ],
   // Fünf Wohnungen, und jeder redet mit etwas, das nicht antwortet. Wer am
   // Fahrstuhl horcht, hört sie alle ([Klangquellen.imSchacht]) und einen, der
@@ -367,11 +391,12 @@ const Map<String, String> schauplatz = {
   'tauwetter': 'atmo_tauwetter',
   'haus': 'atmo_haus',
   'hanghaus': 'atmo_hanghaus',
+  'theater': 'atmo_saal',
 };
 
 /// Kapitel, zu deren Filmplakat ein eigenes Stück läuft. In Blue Palm singen am Ende
 /// alle das Lied zu Ende, um das es neun Kapitel lang ging.
-const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_08': 'einer_mehr', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
+const Map<String, String> kapitelAbspann = {'geschichte_06': 'bahnhof', 'geschichte_07': 'kammerspiele', 'geschichte_08': 'einer_mehr', 'nachtexpress_09': 'paris', 'blue_palm_09': 'frag_mich_nicht'};
 
 /// Musik und Atmosphäre für die Szene [s] in einem Kapitel der Akte [akte].
 /// [druck] (0..1) zählt im Verhör, im Finale und beim Erkunden, dort steht er
@@ -405,6 +430,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
             ? Klangbild(musik: hier, pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', hier])
             : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
+    Kapitelszene.verhoer when verhoerStumm.contains('$kapitel/$verhoer') => Klangbild(musik: null, atmosphaere: ort, ortGilt: true),
     Kapitelszene.verhoer => Klangbild(musik: eigenes, zweispurig: true, pegel: verhoerPegel[eigenes] ?? 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),

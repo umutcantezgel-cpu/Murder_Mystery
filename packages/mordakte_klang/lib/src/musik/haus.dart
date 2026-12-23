@@ -175,7 +175,7 @@ Bus quelleSchluesselbein() {
 Bus quelleRadiokind() {
   final n = _n(34), z = KlangZufall(5519), b = Bus(n), funk = Bus(n);
   for (final (ab, lang, f) in const [(0.4, 5.2, 116.0), (6.6, 4.1, 116.0), (12.2, 6.0, 204.0), (19.4, 3.6, 116.0), (24.0, 5.4, 204.0), (30.2, 3.0, 116.0)]) {
-    funk.mische(_murmeln(z, lang, f), _n(ab), g: 0.32);
+    funk.mische(murmeln(z, lang, f), _n(ab), g: 0.32);
   }
   for (var i = 0; i < n; i++) {
     final x = 0.012 * z.rauschen();
@@ -282,7 +282,7 @@ Bus quelleLoeffel() {
     if (k % 6 == 0) b.mische(_wisch(z, 0.4, Filter.band(3000, q: 2.4), ein: 0.12, tau: 0.08), _n(math.min(29.3, t + 0.05)), g: 0.06);
   }
   for (var k = 0; k < 9; k++) {
-    b.mische(_murmeln(z, 1.4 + 1.6 * z.naechste(), z.naechste() < 0.5 ? 112 + 30 * z.naechste() : 190 + 60 * z.naechste()), _n(26.5 * z.naechste()), g: 0.10);
+    b.mische(murmeln(z, 1.4 + 1.6 * z.naechste(), z.naechste() < 0.5 ? 112 + 30 * z.naechste() : 190 + 60 * z.naechste()), _n(26.5 * z.naechste()), g: 0.10);
   }
   _lachen(b, z, 9.2, 205, 0.10, 0);
   _lachen(b, z, 9.5, 150, 0.09, 0);

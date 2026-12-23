@@ -4,12 +4,14 @@ import 'dart:typed_data';
 import '../zufall.dart';
 import 'grund.dart';
 import 'instrumente.dart';
+import 'menge.dart';
 import 'pult.dart';
 import 'stuecke/altstadt.dart' show iljasGeige;
 
 part 'haus.dart';
 part 'orte.dart';
 part 'stadt.dart';
+part 'theater.dart';
 
 /// Atmosphären der Akten: nahtlose Stereo-Schleifen, lang genug, dass sich
 /// kein Muster einprägt (Dateiname ohne Endung → Erzeuger).
@@ -71,6 +73,10 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   // Heiligabend und das Haus am Hang
   'atmo_haus': atmoHaus,
   'atmo_hanghaus': atmoHanghaus,
+  // Die Kammerspiele am Markt
+  'atmo_saal': atmoSaal,
+  'atmo_saalstill': atmoSaalstill,
+  'atmo_leerbuehne': atmoLeerbuehne,
 };
 
 /// Zufallskurve in [0, 1], deren Ende an den Anfang anschließt.

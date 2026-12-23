@@ -193,7 +193,7 @@ Glühbirnen, Spieluhr, Messton, Gong, Kaffeemaschine, Dachlawine und Lastwagen, 
 gerechnet. In `szene_geburtstag` singen sieben gerechnete Stimmen ohne Worte ein
 Geburtstagslied. Die Melodie stammt von Patty und Mildred Hill („Good Morning to All“,
 1893) und ist gemeinfrei: in den USA seit dem Urteil und Vergleich von 2015/2016, in
-der EU seit dem 1. Januar 2017. Sie ist die einzige fremde Melodie im Spiel. Dazu die
+der EU seit dem 1. Januar 2017. Sie ist neben „Ihr Kinderlein, kommet“ (siehe unten) die einzige fremde Melodie im Spiel. Dazu die
 Orte `atmo_spiegel`, `atmo_dunkelmaske`, `atmo_lautlos`, `atmo_blech` und
 `atmo_tauwetter`, und nur auf PC und Web (`stuecke/sendung.dart`) `verhoer_karl` (Es war
 immer er, c-Moll), `verhoer_poldi` (Das alte Geräusch, G-Dur), `verhoer_vera` (Drei
@@ -235,3 +235,20 @@ Atmosphären und Orte (`stadt.dart`): `atmo_altstadt`, `atmo_altstadt_abend`, `a
 `quelle_teich`, `quelle_kanal`, `quelle_haltestelle`, `quelle_geige`, `quelle_fegen`,
 `quelle_walzerschritte`, `quelle_kasper`, `quelle_kinder`. Die Stimmen darin sind Sägezahn und zwei
 Formanten, niemand hat etwas gesagt. Der Kirchturm heißt `fern_turm`.
+
+## Das Haus an Heiligabend und die Kammerspiele
+
+Heiligabend (`stuecke/haus.dart`, `haus.dart`, `szenen_haus.dart`): `einer_mehr` (Einer mehr) und
+`verhoer_fahrstuhl` (zwei Spuren), die Orte `atmo_haus`, `atmo_tafel` und `atmo_hanghaus`, dazu elf
+Dinge in den Wohnungen, die man durch den Fahrstuhlschacht hört (`quelle_aquarium` bis
+`quelle_viertakt`). In `quelle_hauskonzert` und `szene_allesingen` singt das Haus „Ihr Kinderlein,
+kommet“: Die Melodie schrieb Johann Abraham Peter Schulz 1794, sie ist gemeinfrei. Satz und Klang
+sind neu gerechnet, gesungen wird ohne Worte.
+
+Die Kammerspiele (`stuecke/theater.dart`, `menge.dart`, `theater.dart`, `szenen_theater.dart`):
+`kammerspiele` (Zwanzig Minuten Pause, G-Dur, Walzer) und `verhoer_fluestern` (… hinterher,
+a-Moll, zwei Spuren), beide nur auf PC und Web; die Orte `atmo_saal`, `atmo_saalstill` und
+`atmo_leerbuehne`; sechs Dinge hinter der Bühne (`quelle_foyer`, `quelle_huestuhr`,
+`quelle_naehmaschine`, `quelle_rohrklopfen`, `quelle_lichtpult`, `quelle_hoererpendelt`). Die 111
+Leute im Saal lachen, reden, klatschen und atmen gerechnet, jede und jeder mit eigener Tonhöhe und
+eigenem Einsatz. Es gibt keine Aufnahme von einem Publikum.

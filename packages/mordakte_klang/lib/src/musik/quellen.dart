@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../zufall.dart';
-import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBleche, quelleBrummer, quelleFahrstuhl, quelleFegen, quelleGeige, quelleHaltestelle, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleRadiokind, quelleSchluesselbein, quelleTeich, quelleWalzerschritte;
+import 'atmosphaeren.dart' show RingKurve, quelleAquarium, quelleBleche, quelleBrummer, quelleFahrstuhl, quelleFegen, quelleFoyer, quelleGeige, quelleHaltestelle, quelleHoererpendelt, quelleHuestuhr, quelleKanal, quelleKasper, quelleKessel, quelleKinder, quelleLichtpult, quelleLoeffel, quelleMarktbrunnen, quelleMarktstand, quelleNaehmaschine, quelleRadiokind, quelleRohrklopfen, quelleSchluesselbein, quelleTeich, quelleWalzerschritte;
 import 'grund.dart';
 import 'instrumente.dart';
 import 'pult.dart';
@@ -72,6 +72,13 @@ final Map<String, Bus Function()> klangQuellen = {
   'quelle_fahrstuhl': quelleFahrstuhl,
   // Das Haus am Hang
   'quelle_aquarium': quelleAquarium,
+  // Die Kammerspiele am Markt
+  'quelle_foyer': quelleFoyer,
+  'quelle_huestuhr': quelleHuestuhr,
+  'quelle_naehmaschine': quelleNaehmaschine,
+  'quelle_rohrklopfen': quelleRohrklopfen,
+  'quelle_lichtpult': quelleLichtpult,
+  'quelle_hoererpendelt': quelleHoererpendelt,
   'quelle_schnarchen': () => quelleSchnarchen(58, 1),
   'quelle_schlafatem': () => quelleSchnarchen(142, 0.25),
 };

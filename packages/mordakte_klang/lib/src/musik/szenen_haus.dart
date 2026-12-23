@@ -384,3 +384,44 @@ Bus _skelett(KlangZufall z) {
   }
   return _raum(p, raum: Raum.neu(2.0, vor: 0.05, dumpf: 0.5, samen: 1616), hall: 0.9, nach: 1.2);
 }
+
+/// Drei Leute schieben ein Klavier über alte Dielen. Bei jeder Fuge sagen alle
+/// Saiten etwas dazu.
+Bus _klavierrollt(KlangZufall z) {
+  const lang = 3.6;
+  final p = Float64List(_n(lang + 0.8)), rolle = Filter.band(145, q: 0.7), eisen = Filter.band(760, q: 1.4), ruck = Wanderer(z, 3);
+  for (var i = 0; i < _n(lang); i++) {
+    final s = i / musikRate, x = z.rauschen(), h = weich(s / 0.4) * weich((lang - s) / 0.2) * (0.6 + 0.4 * ruck.schritt());
+    p[i] = h * (0.9 * rolle.schritt(x) + 0.12 * eisen.schritt(x) * math.pow(0.5 + 0.5 * math.sin(zweiPi * 9 * s), 3));
+  }
+  for (final t in const [0.5, 1.15, 1.75, 2.5, 3.1, 3.58]) {
+    _stoss(p, z, t, 0.5, 0.014, Filter.tief(260));
+    _moden(p, z, t, 0.05, [(98, 1, 1.8), (146.8, 0.8, 1.6), (220 + 30 * z.naechste(), 0.6, 1.4), (370 + 90 * z.naechste(), 0.4, 1.1), (587, 0.25, 0.8)]);
+  }
+  return _raum(p, raum: Raum.neu(1.3, vor: 0.016, dumpf: 0.5, samen: 1610), hall: 0.3, nach: 1.0);
+}
+
+/// Sechs Leute rennen eine Treppe hinunter und versuchen, vor einem Fahrstuhl da zu sein.
+Bus _allerennen(KlangZufall z) {
+  final p = Float64List(_n(4.4));
+  for (var wer = 0; wer < 6; wer++) {
+    final takt = 0.17 + 0.05 * z.naechste(), hoch = 0.85 + 0.4 * z.naechste(), ende = 3.0 + 0.9 * z.naechste();
+    for (var t = 0.03 + 0.14 * wer; t < ende; t += takt * (0.88 + 0.24 * z.naechste())) {
+      final a = (0.5 + 0.5 * z.naechste()) * (1 - 0.55 * t / ende);
+      _moden(p, z, t, 0.16 * a, [(104 * hoch, 1, 0.08), (236 * hoch, 0.7, 0.05), (610 * hoch, 0.3, 0.03)]);
+      _stoss(p, z, t, 0.18 * a, 0.004, Filter.band(1300 * hoch, q: 0.8));
+    }
+  }
+  return _raum(p, raum: Raum.neu(1.9, vor: 0.02, dumpf: 0.45, samen: 1611), hall: 0.45, nach: 1.2);
+}
+
+/// Das Metronom tickt weiter, gekränkt, aber genau.
+Bus _metronom(KlangZufall z) {
+  final p = Float64List(_n(3.0));
+  for (var k = 0; k < 5; k++) {
+    final t = 0.04 + 0.58 * k, h = k.isEven ? 1.0 : 0.88;
+    _moden(p, z, t, 0.3, [(1180 * h, 1, 0.035), (2650 * h, 0.5, 0.02), (520 * h, 0.5, 0.045)]);
+    _stoss(p, z, t, 0.2, 0.0012, Filter.hoch(2500));
+  }
+  return _raum(p, raum: Raum.neu(0.8, vor: 0.01, dumpf: 0.5, samen: 1612), hall: 0.2, nach: 0.6);
+}

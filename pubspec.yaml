@@ -107,6 +107,8 @@ flutter:
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/geschichte_05/
       platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/geschichte_06/
+      platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_01/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/gewoelbe_02/
@@ -248,6 +250,26 @@ flutter:
     - path: assets/klang/stimme/wachen_sendeschluss/
       platforms: [web, windows, linux, macos]
     - path: assets/klang/stimme/wachen_siegel/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_abendfrieden/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_blue_palm/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_funken/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_gewoelbe/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_gleis_drei/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_nachtexpress/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_ravensmoor/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_schlosskeller/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_sendeschluss/
+      platforms: [web, windows, linux, macos]
+    - path: assets/klang/stimme/en/post_siegel/
       platforms: [web, windows, linux, macos]
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/

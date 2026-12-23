@@ -128,6 +128,12 @@ class Klangquellen {
     // Höfe gibt es viele. Dieser gehört zum Haus der Detektei (`<erster Raum>/<Raum>`).
     'petersen/hof': 'atmo_altstadt_schnee',
     'terrasse': 'atmo_schnee',
+    // Die Kammerspiele: Hinter der Bühne ist es leise, unter ihr noch leiser.
+    'garderobe/garderobe': 'atmo_leerbuehne',
+    'garderobe/fundus': 'atmo_leerbuehne',
+    'garderobe/unterbuehne': 'atmo_keller',
+    'garderobe/lichtraum': 'atmo_regie',
+    'garderobe/markt': 'atmo_altstadt_schnee',
   };
 
   /// Ab dieser Entfernung (Kacheln) ist nichts mehr zu hören.
@@ -137,8 +143,9 @@ class Klangquellen {
   /// dunklen Zug so laut, dass es bis in den Gepäckwagen kommt. Wer in der
   /// Passage steht, hört hinten jemanden tippen und kann dem Geräusch nachgehen.
   /// Auf dem Bergbahnhof summt es durch die Wand, und in der Küche schnattert es.
-  /// In der Altstadt findet man Ilja und den Kasper mit den Ohren.
-  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0};
+  /// In der Altstadt findet man Ilja und den Kasper mit den Ohren. Im Theater
+  /// klopft es unter der Bühne, und im Foyer tutet ein Hörer, der noch schwingt.
+  static const weit = {'quelle_klavierdunkel': 40.0, 'quelle_tippen': 14.0, 'quelle_seilrad': 18.0, 'quelle_gans': 15.0, 'quelle_geige': 19.0, 'quelle_kasper': 15.0, 'quelle_fegen': 10.0, 'quelle_marktbrunnen': 9.0, 'quelle_hauskonzert': 30.0, 'quelle_viertakt': 11.0, 'quelle_foyer': 15.0, 'quelle_rohrklopfen': 14.0, 'quelle_hoererpendelt': 20.0};
 
   /// Was im Fahrstuhlschacht zusammenkommt, wenn es irgendwo im Haus klingt, und
   /// auf welcher Seite man es hört. Alle Stockwerke auf einmal, siehe [_imSchacht].

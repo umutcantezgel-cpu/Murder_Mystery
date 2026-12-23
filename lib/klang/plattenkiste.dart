@@ -104,6 +104,8 @@ const platten = [
   Platte('paris', 'Dreißig Schritte Schnee', Color(0xFF9FB6CF), kapitel: 'nachtexpress_09'),
   Platte('frag_mich_nicht', 'Frag mich nicht', Color(0xFFE77C8E), kapitel: 'blue_palm_09'),
   Platte('bahnhof', 'Zwanzig Uhr vier', Color(0xFF7E9B6A), kapitel: 'geschichte_06'),
+  Platte('kammerspiele', 'Zwanzig Minuten Pause', Color(0xFF7FB2D6), kapitel: 'geschichte_07'),
+  Platte('einer_mehr', 'Einer mehr', Color(0xFFC4574E), kapitel: 'geschichte_08'),
   // Aus der Altstadt.
   Platte('beschattung', 'Dreißig Schritte Abstand', Color(0xFF8C8FA8), kapitel: 'beschattung:mittwoch'),
   Platte('altstadt', 'Linie drei', Color(0xFFD9A441), kapitel: 'altstadt', rueckseite: 'Zweiundzwanzig Laternen', rueck: 'abend', zugabe: 'Ein Schirm zu viel', zugabestueck: 'altstadt_regen'),

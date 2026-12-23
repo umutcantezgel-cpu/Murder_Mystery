@@ -3893,6 +3893,14 @@ class LEn extends L {
       'quelle_summen': 'Someone hums while stirring',
       'quelle_hauskonzert': 'Three hands, one accordion, and everybody sings',
       'quelle_fahrstuhl': 'The lift is moving. “Ping.”',
+      'quelle_foyer':
+          'In the foyer everyone is discussing the same half sentence',
+      'quelle_huestuhr': 'A grandfather clock takes a breath and coughs',
+      'quelle_naehmaschine': 'A sewing machine rattles off and stops',
+      'quelle_rohrklopfen':
+          'Someone below knocks on a pipe: three times, a pause, three times',
+      'quelle_hoererpendelt':
+          'Somewhere a dangling receiver is giving the dial tone',
       'other': '',
     });
     return '$_temp0';

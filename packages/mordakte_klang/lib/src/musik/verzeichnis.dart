@@ -26,6 +26,7 @@ import 'stuecke/sendung.dart';
 import 'stuecke/spur.dart';
 import 'stuecke/stiche.dart';
 import 'stuecke/studio.dart';
+import 'stuecke/theater.dart';
 import 'stuecke/trailer.dart';
 
 /// Alle Schleifen (Name → Partitur). Die Dateien heißen `musik_<name>.ogg`,
@@ -116,6 +117,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   // Heiligabend im Haus der Detektei
   'einer_mehr': einerMehr,
   'verhoer_fahrstuhl': verhoerFahrstuhl,
+  // Ein Donnerstag in den Kammerspielen
+  'kammerspiele': kammerspiele,
+  'verhoer_fluestern': verhoerFluestern,
   // Die Nachteinsätze
   'schleichen': schleichen,
   'schleichen_haus': schleichenHaus,

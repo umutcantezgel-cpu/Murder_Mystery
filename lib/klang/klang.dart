@@ -128,15 +128,49 @@ class Klang {
       _atmoStellen();
       _musikStellen();
       // Musik und Atmosphäre zuerst; die Geräusche kommen nach und nach dazu.
-      for (final name in geraeuschNamen.keys) {
-        final fassungen = await Future.wait([for (final d in geraeuschDateien(name)) s.loadAsset('assets/klang/$d.ogg')]);
-        _geraeusche[name] = fassungen;
+      // Im Browser entpackt sie der Faden, der auch die Seite bedient: Dort
+      // kommen nur die Töne der Bedienung vorab, mit Luft dazwischen, der Rest
+      // beim ersten Gebrauch.
+      for (final name in kIsWeb ? _bedienung : geraeuschNamen.keys) {
+        await _geraeusch(name);
+        if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 120));
       }
     } catch (e) {
       debugPrint('Ton bleibt aus: $e');
       _bereit = false;
       _start = null;
     }
+  }
+
+  static const _bedienung = ['knopf', 'blatt', 'karte', 'tippen', 'glocke', 'stempel', 'siegel', 'feder', 'tuer'];
+  final Map<String, Future<List<AudioSource>>> _geraeuschLaedt = {};
+
+  /// Lädt alle Fassungen des Geräuschs [name] einmal. Bei Fehlern bleibt die
+  /// Liste leer, und der nächste Wunsch versucht es neu.
+  Future<List<AudioSource>> _geraeusch(String name) => _geraeuschLaedt[name] ??= () async {
+        try {
+          return _geraeusche[name] = await Future.wait([for (final d in geraeuschDateien(name)) SoLoud.instance.loadAsset('assets/klang/$d.ogg')]);
+        } catch (e) {
+          debugPrint('Geräusch $name fehlt: $e');
+          unawaited(_geraeuschLaedt.remove(name));
+          return const <AudioSource>[];
+        }
+      }();
+
+  /// Holt [name] nach und spielt es, wenn es noch zum Augenblick passt.
+  void _geraeuschNach(String name, void Function() los) {
+    if (!geraeuschNamen.containsKey(name)) return;
+    // Wer eine Taste anschlägt, schlägt gleich die nächste an.
+    if (name.startsWith('taste_')) {
+      final art = name.substring(0, name.lastIndexOf('_') + 1);
+      for (final m in tastenMitte) {
+        if (geraeuschNamen.containsKey('$art$m')) unawaited(_geraeusch('$art$m'));
+      }
+    }
+    final uhr = Stopwatch()..start();
+    unawaited(_geraeusch(name).then((da) {
+      if (da.isNotEmpty && uhr.elapsedMilliseconds < 450) los();
+    }));
   }
 
   /// Ein Lied mit Worten singt in der Sprache des Spiels.
@@ -296,7 +330,13 @@ class Klang {
     final spricht = _unterStimme < 1;
     if (spricht && name == 'tippen') return;
     final fassungen = _geraeusche[name];
-    if (fassungen == null || fassungen.isEmpty) return;
+    if (fassungen == null) return _geraeuschNach(name, () => _spiele(name, laut, streuung, tonhoehe, lage));
+    _spiele(name, laut, streuung, tonhoehe, lage);
+  }
+
+  void _spiele(String name, double laut, double streuung, double tonhoehe, double lage) {
+    final fassungen = _geraeusche[name], spricht = _unterStimme < 1;
+    if (fassungen == null || fassungen.isEmpty || !an.value) return;
     var n = _zufall.nextInt(fassungen.length);
     if (n == _zuletzt[name]) n = (n + 1) % fassungen.length;
     _zuletzt[name] = n;
@@ -333,8 +373,11 @@ class Klang {
     }
 
     if (datei.startsWith('fern_') || datei.startsWith('szene_')) return unawaited(_hole(datei).then(los));
-    final m = RegExp(r'^(.*?)(\d*)$').firstMatch(datei)!, fassungen = _geraeusche[m[1]];
-    if (fassungen != null && fassungen.isNotEmpty) los(fassungen[((int.tryParse(m[2]!) ?? 1) - 1).clamp(0, fassungen.length - 1)]);
+    final m = RegExp(r'^(.*?)(\d*)$').firstMatch(datei)!;
+    if (!geraeuschNamen.containsKey(m[1])) return;
+    unawaited(_geraeusch(m[1]!).then((fassungen) {
+      if (fassungen.isNotEmpty) los(fassungen[((int.tryParse(m[2]!) ?? 1) - 1).clamp(0, fassungen.length - 1)]);
+    }));
   }
 
   void einmalStopp() {
@@ -842,7 +885,11 @@ class Klang {
   void _szeneBeginnen(SoundHandle h, List<Einsatz> folge) {
     if (folge.isEmpty || effekte <= 0) return;
     for (final e in folge) {
-      if (_szenenDatei(e.klang) case final datei?) unawaited(_hole(datei));
+      if (_szenenDatei(e.klang) case final datei?) {
+        unawaited(_hole(datei));
+      } else if (geraeuschNamen.containsKey(e.klang)) {
+        unawaited(_geraeusch(e.klang));
+      }
     }
     var n = 0;
     _szene = Timer.periodic(const Duration(milliseconds: 40), (uhr) {
@@ -888,11 +935,13 @@ class Klang {
       }));
       return;
     }
-    final fassungen = _geraeusche[e.klang];
-    if (fassungen == null || fassungen.isEmpty) return;
-    for (var i = 0; i < e.mal; i++) {
-      Timer(Duration(milliseconds: 430 * i), () => _versuche((s) => s.play(fassungen[i % fassungen.length], volume: (e.laut * effekte).clamp(0.0, 1.0))));
-    }
+    if (!geraeuschNamen.containsKey(e.klang)) return;
+    unawaited(_geraeusch(e.klang).then((fassungen) {
+      if (fassungen.isEmpty || !an.value) return;
+      for (var i = 0; i < e.mal; i++) {
+        Timer(Duration(milliseconds: 430 * i), () => _versuche((s) => s.play(fassungen[i % fassungen.length], volume: (e.laut * effekte).clamp(0.0, 1.0))));
+      }
+    }));
   }
 
   // --- Einsätze --------------------------------------------------------------------------------

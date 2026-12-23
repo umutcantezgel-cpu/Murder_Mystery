@@ -18,6 +18,11 @@ void main() {
     final f = FerneLaute(zufall: Random(7));
     for (final a in FerneLaute.passend.keys) {
       expect(File('assets/klang/musik/$a.ogg').existsSync(), isTrue, reason: a);
+      // Wo ein ganzer Saal den Atem anhält, klingt auch von fern nichts.
+      if (FerneLaute.passend[a]!.isEmpty) {
+        expect(f.naechster(a), isNull, reason: a);
+        continue;
+      }
       String? zuvor;
       for (var i = 0; i < 30; i++) {
         final l = f.naechster(a)!;

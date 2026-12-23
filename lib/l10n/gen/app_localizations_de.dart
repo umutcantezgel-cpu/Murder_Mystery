@@ -3910,6 +3910,12 @@ class LDe extends L {
       'quelle_summen': 'Jemand summt beim Rühren',
       'quelle_hauskonzert': 'Drei Hände, ein Akkordeon, und alle singen',
       'quelle_fahrstuhl': 'Der Fahrstuhl fährt. „Ping.“',
+      'quelle_foyer': 'Im Foyer reden alle über denselben halben Satz',
+      'quelle_huestuhr': 'Eine Standuhr holt aus und hustet',
+      'quelle_naehmaschine': 'Eine Nähmaschine rattert los und bleibt stehen',
+      'quelle_rohrklopfen':
+          'Unten klopft es an ein Rohr: drei Mal, Pause, drei Mal',
+      'quelle_hoererpendelt': 'Irgendwo tutet ein Hörer, der noch schwingt',
       'other': '',
     });
     return '$_temp0';

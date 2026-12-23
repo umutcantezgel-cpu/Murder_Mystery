@@ -5,6 +5,7 @@ import '../namen.dart';
 import '../zufall.dart';
 import 'grund.dart';
 import 'instrumente.dart' show LinienArt, LinienTon, akkordeon, barklavier, celesta, filzklavier, harmonium, kontrabass, linie, spieluhr, streicher;
+import 'menge.dart';
 import 'pult.dart';
 import 'rubylied.dart';
 
@@ -14,6 +15,7 @@ part 'szenen_motel.dart';
 part 'szenen_reise.dart';
 part 'szenen_sendung.dart';
 part 'szenen_studio.dart';
+part 'szenen_theater.dart';
 
 /// Geräusche für vorgelesene Szenen: Der Erzähler sagt „Dann gibt es einen
 /// Ruck“, und es gibt einen. Wann sie fallen, steht in
@@ -261,6 +263,32 @@ final Map<String, (Bus Function(KlangZufall z), double)> _katalog = {
   'szene_bushalt': (_bushalt, -25),
   'szene_vieleloeffel': (_vieleloeffel, -28),
   'szene_skelett': (_skelett, -29),
+  'szene_blattlacht': (_blattlacht, -23),
+  'szene_saallacht': (_saallacht, -22),
+  'szene_einerlacht': (_einerlacht, -28),
+  'szene_vorhangschnee': (_vorhangschnee, -21),
+  'szene_saalredet': (_saalredet, -23),
+  'szene_marliesweg': (_marliesweg, -26),
+  'szene_saalwaehlt': (_saalwaehlt, -24),
+  'szene_tutet': (_tutet, -27),
+  'szene_saaldunkel': (_saaldunkel, -29),
+  'szene_saalsteht': (_saalsteht, -20),
+  'szene_huestuhr': (_huestuhr, -25),
+  'szene_donnerblech': (_donnerblech, -18),
+  'szene_donnerfunk': (_donnerfunk, -25),
+  'szene_hoererschwingt': (_hoererschwingt, -28),
+  'szene_papierrutscht': (_papierrutscht, -34),
+  'szene_untertasse': (_untertasse, -25),
+  'szene_theatergong': (_theatergong, -21),
+  'szene_freizeichen': (_freizeichen, -28),
+  'szene_rohrdreimal': (_rohrdreimal, -28),
+  'szene_reglerhoch': (_reglerhoch, -30),
+  'szene_vorhangauf': (_vorhangauf, -26),
+  'szene_lampefaellt': (_lampefaellt, -26),
+  'szene_standuhrsechs': (((z) => _standuhr(z, 6)), -25),
+  'szene_klavierrollt': (_klavierrollt, -22),
+  'szene_allerennen': (_allerennen, -22),
+  'szene_metronom': (_metronom, -28),
 };
 
 int _n(double s) => (s * musikRate).round();

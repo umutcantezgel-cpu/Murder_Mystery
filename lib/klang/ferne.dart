@@ -72,6 +72,9 @@ class FerneLaute {
     'atmo_buchladen': ['bahn', 'schritte'],
     'atmo_haus': ['turm', 'tuer', 'schritte', 'heizung', 'knarz'],
     'atmo_hanghaus': ['schritte', 'tuer', 'heizung', 'kauz'],
+    'atmo_saal': ['tuer', 'knarz'],
+    'atmo_saalstill': [],
+    'atmo_leerbuehne': ['knarz', 'heizung', 'turm'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.
