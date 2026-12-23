@@ -439,10 +439,7 @@ class OnlineCodeTafel extends StatelessWidget {
               runSpacing: MMass.s8,
               children: [
                 MKnopf(text: l.online_code_kopieren, art: MKnopfArt.zweit, icon: Icons.copy_rounded, onPressed: () => _kopieren(context, anzeige)),
-                // Am Handy geht die Einladung gleich in den Familien-Chat; kopieren kann das Teilen-Fenster auch.
-                if (adresse != null && einladungTeilbar)
-                  Builder(builder: (c) => MKnopf(text: l.online_einladung_teilen, art: MKnopfArt.zweit, icon: Icons.ios_share_rounded, onPressed: () => unawaited(einladungTeilen(c, adresse, anzeige))))
-                else if (adresse != null)
+                if (adresse != null)
                   MKnopf(text: l.online_link_kopieren, art: MKnopfArt.zweit, icon: Icons.link_rounded, onPressed: () => _kopieren(context, adresse)),
               ],
             ),
@@ -477,7 +474,14 @@ class OnlineCodeTafel extends StatelessWidget {
             children: [
               Expanded(flex: 3, child: telegramm),
               const SizedBox(width: MMass.s24),
-              Expanded(flex: 2, child: karte),
+              Expanded(
+                flex: 2,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [karte, if (adresse != null && einladungTeilbar) EinladungKnopf(link: adresse, code: anzeige)],
+                ),
+              ),
             ],
           );
         }
@@ -485,6 +489,7 @@ class OnlineCodeTafel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             telegramm,
+            if (adresse != null && einladungTeilbar) EinladungKnopf(link: adresse, code: anzeige),
             const SizedBox(height: MMass.s24),
             Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 300), child: karte)),
           ],

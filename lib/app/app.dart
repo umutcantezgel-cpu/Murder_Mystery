@@ -35,8 +35,11 @@ class _MordakteAppState extends State<MordakteApp> {
     super.dispose();
   }
 
+  /// iOS vergrößert Schrift auf über 300 %. Dort brächen Wörter mitten durch, deshalb ist bei 200 % Schluss.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(maxScaleFactor: 2, child: _app());
+
+  Widget _app() {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<AppState>.value(value: widget.app),
