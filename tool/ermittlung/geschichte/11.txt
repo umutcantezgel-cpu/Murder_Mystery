@@ -2766,8 +2766,8 @@ Leer. Alle Decken sind vergeben. Am Boden liegt ein Zettel: „Bitte zu zweit be
 Vom Kuchen ist noch die Hälfte da. Seit einer Stunde traut sich niemand an das letzte halbe Blech. Es ist heute das falsche Wort.
 = Half the cake is left. For an hour nobody has dared to touch the last half tray. Tonight it is the wrong word.
 @ding kannen_foyer
-Auf der ersten Kanne steht „Tee“, auf der zweiten „auch Tee“. Auf der dritten steht „Danach“. Sie ist noch voll.
-= The first flask says “Tea”, the second one “Also tea”. The third one says “Afterwards”. It is still full.
+Drei Kannen Tee. „Vorher“ ist leer. „Währenddessen“ geht gerade zur Neige. „Danach“ hat noch niemand angerührt.
+= Three flasks of tea. “Before” is empty. “During” is just running out. Nobody has touched “After” yet.
 @ding vitrine_foyer
 In der Vitrine steht der Pokal für die beliebteste Ansagerin. Heute hängt ein Schal daran, und das Glas ist frisch geputzt.
 = In the cabinet stands the cup for the most popular announcer. Tonight there is a scarf round it, and the glass has just been polished.
@@ -2778,5 +2778,5 @@ Hundert Mäntel, dicht an dicht. Im Dunkeln haben sie schon angefangen, sich zu 
 Der Gummibaum trägt eine Papierschlange und trägt sie mit Fassung.
 = The rubber plant is wearing a paper streamer, and wearing it with dignity.
 @ding feuerwerk
-Zehn Kisten, ordentlich gestapelt. „Erst fragen, dann anzünden“, steht auf der obersten. Das ist Merles Schrift.
-= Ten boxes, neatly stacked. “Ask first, light later,” says the top one. That is Merle’s handwriting.
+Merle hat die eine trockene Schachtel obenauf gelegt. „Erst fragen, dann anzünden“, steht jetzt darauf.
+= Merle has put the one dry box on top. “Ask first, light later,” it now says.
