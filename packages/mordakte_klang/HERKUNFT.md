@@ -20,6 +20,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
 | Fall des Tages | `stimme/tagesfall/*.ogg`, `stimme/en/tagesfall/*.ogg` | Kurzfälle aus `content/tagesfall/faelle.json`, gesprochen mit `werkstatt/stimme.py`; wer wen spricht, steht unter `tagesfall` in `werkstatt/besetzung.json` |
 | Kapitel der langen Geschichte | `stimme/<akte>_<nr>/zeilen.band`, ebenso unter `stimme/en/` | Kapiteltexte aus `content/ermittlung`, gesprochen mit `werkstatt/stimme.py`, alle Zeilen eines Kapitels in einer Datei; Besetzung unter `kapitel` in `werkstatt/besetzung.json`, Geräusche in `werkstatt/kapitelklang.json` |
+| Wachen der Nachteinsätze | `stimme/wachen_<haus>/zeilen.band`, ebenso unter `stimme/en/` | Sätze aus `assets/klang/wachrufe.json`, gesprochen mit `werkstatt/stimme.py wachen`; Besetzung unter `wachen` |
 | Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |
 | Tonprobe und Zeitansagen | `stimme/*_de.ogg`, `stimme/*_en.ogg` | Texte in `werkstatt/ansagen.json`, gesprochen vom Erzähler, zusammengestellt mit `werkstatt/ansagen.py` |
 
@@ -151,6 +152,11 @@ Finale: `live` (Live auf der Tannenhöhe), `ohne_schnitt` (Ohne Schnitt).
 Nachteinsätze (`stuecke/schleichen.dart`, alle in d, mit zweiter Spur für die
 Verfolgung): `schleichen` (Auf Socken), nur für PC und Web `schleichen_haus` (Die
 dritte Stufe knarrt), `schleichen_sand` (Barfuß im Sand), `schleichen_neon` (Hinterausgang).
+
+Museum am Markt, nur PC und Web (`stuecke/museum.dart`): `museum` (Guten Abend,
+Stopfpilz, F-Dur), `verhoer_museum` (Mit Zitrone. Allein., g-Moll, mit zweiter Spur).
+Rubys Lied „Frag mich nicht“ im Nachtexpress ist ebenfalls neu komponiert
+(`rubylied.dart`); das Klavier spielt es als `quelle_klavier*` und `szene_klavier*`.
 Dazu die Einsätze `stich_entdeckt`, `stich_entkommen`, `stich_gefasst`, `stich_hinaus`.
 Was die Wachen sagen, steht in `assets/klang/wachrufe.json` und ist für das Spiel
 geschrieben; gesprochen wird es wie die Kapitel, Besetzung unter `wachen` in
