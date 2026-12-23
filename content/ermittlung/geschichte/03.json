@@ -132,6 +132,27 @@
    "bleibt": true
   },
   {
+   "id": "a3_band_gestern",
+   "titel": "Siebenhundertelf Nächte",
+   "text": "Can hat zwei Jahre lang jede Folge des Nachtradios aufgenommen, mit dem Tonbandgerät seiner Oma. Die Bänder liegen in Pizzakartons unter seinem Bett. Das von gestern liegt ganz oben.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a3_nicht_live",
+   "titel": "Die Uhr stolpert",
+   "text": "In Marcys Studio tickt eine Uhr. Mitten in Rojdas Satz macht sie einen Sprung. Also läuft die Sendung über ein Band, ein paar Sekunden später. Marcy hat nie gesagt, dass sie live ist. Das haben alle nur gedacht.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a3_silvester",
+   "titel": "Eine Nacht ohne Schere",
+   "text": "Marlies sagt: Ein Band, das nachläuft, geht in jeder Nacht des Jahres. Nur an Silvester nicht. Um Mitternacht muss die Uhr stimmen. In dieser Sekunde hören alle, was wirklich gesagt wird.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
    "id": "a3_urlaub",
    "titel": "Bezahlter Urlaub",
    "text": "Rojda hat seit heute frei, bis zum neuen Jahr, bei vollem Lohn. Dazu kamen Blumen und eine Karte: „Danke für Ihr gutes Ohr. M. E.“",
@@ -344,6 +365,14 @@
    "text": "Die Dame hat den Schlüssel nicht vergessen. Er führt zu einem Foto, und das Foto zeigt auf Marlies. Es stimmt. Und es ist nur die Hälfte.",
    "art": "gedanke",
    "bleibt": true
+  },
+  {
+   "id": "a3_gips",
+   "titel": "Ein Stück blauer Gips",
+   "text": "Es klemmte unter einer Klaviertaste. In lila Tinte steht darauf: „Bravo.“",
+   "art": "ding",
+   "bleibt": true,
+   "amRand": true
   },
   {
    "id": "a3_galoschen",
@@ -595,6 +624,39 @@
      "braucht": "a3_tonband",
      "raetsel": "r_einlegen",
      "fehlt": "Es liegt keines da. Eine leere Spule dreht sich zwar sehr schön, sagt aber nichts."
+    },
+    {
+     "id": "gestern",
+     "text": "Die Sendung von gestern Nacht anhören",
+     "zeilen": [],
+     "wenn": [
+      "a3_klick"
+     ],
+     "braucht": "a3_band_gestern",
+     "raetsel": "r_schnitt",
+     "fehlt": "Dafür müsste sie jemand aufgenommen haben. Wer in diesem Haus würde so etwas tun, jede Nacht, zwei Jahre lang?"
+    }
+   ]
+  },
+  {
+   "id": "oben3",
+   "ort": [
+    22.5,
+    10.5
+   ],
+   "titel": "Die Treppe in den zweiten Stock",
+   "text": [
+    "Milo steht schon drei Stufen höher und tut so, als müsste er sich den Schuh zubinden. Seine Schuhe haben Klettverschluss."
+   ],
+   "wenn": [
+    "m_milo_spielt"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinauf",
+     "text": "Mit Milo hinaufgehen",
+     "zeilen": [],
+     "raetsel": "r_klavier"
     }
    ]
   },
@@ -963,6 +1025,39 @@
     },
     {
      "fakt": [
+      "a3_nicht_live"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Ein Band, das nachläuft. Wir haben das damals für Leute gebraucht, die fluchen. Fünf Sekunden Vorsprung. Wer die Schere hält, hört alles, bevor ihr es hört."
+      },
+      {
+       "wer": "ich",
+       "text": "Dann kann man sie nie erwischen."
+      },
+      {
+       "wer": "marlies",
+       "text": "Doch. In einer Nacht im Jahr. Um Mitternacht an Silvester muss die Uhr stimmen. Da kann niemand fünf Sekunden zu spät kommen. In dieser einen Minute war sogar ich immer nervös."
+      }
+     ],
+     "gibt": [
+      "a3_silvester"
+     ]
+    },
+    {
+     "fakt": [
+      "a3_band_gestern"
+     ],
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Siebenhundertelf. Der junge Mann hat ein Archiv unter dem Bett. Sagen Sie ihm, er soll nicht mehr mit Käse danebensitzen."
+      }
+     ]
+    },
+    {
+     "fakt": [
       "a3_foto"
      ],
      "zeilen": [
@@ -1256,7 +1351,7 @@
      "zeilen": [
       {
        "wer": "fatma",
-       "text": "Ich hab es auch gehört. Schnipp. Ich saß danach eine Stunde wach und habe jeden Lichtschalter im Haus angesehen."
+       "text": "Ich hab es auch gehört. Schnipp, mitten im Satz. Ich saß danach eine Stunde wach und habe jeden Lichtschalter im Haus angesehen."
       }
      ]
     }
@@ -1289,6 +1384,26 @@
        "wer": "can",
        "text": "Offiziell trage ich die Stifte. Aber seit Dienstag klingelt es, und Marlies sagt: „Der junge Mann geht.“ Ich bin also Empfang. Ich hab mir extra angewöhnt, zweimal „Detektei“ zu sagen. Klingt größer."
       }
+     ]
+    },
+    {
+     "id": "can_aufnahme3",
+     "frage": "Hast du das Nachtradio je aufgenommen?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Einmal. Zweimal. Also, immer. Siebenhundertelf Nächte. Meine Oma hat ein Tonbandgerät, da klingt Marcy so nah. Die Bänder liegen in Pizzakartons unter meinem Bett."
+      },
+      {
+       "wer": "can",
+       "text": "Ich wollte das alles wegwerfen. Aber dann hab ich gedacht: Vielleicht ist das jetzt kein Fan mehr, der das hat. Vielleicht ist das jetzt ein Zeuge. Hier. Das von gestern."
+      }
+     ],
+     "gibt": [
+      "a3_band_gestern"
+     ],
+     "wenn": [
+      "a3_klick"
      ]
     },
     {
@@ -1656,14 +1771,14 @@
        "wer": "ich",
        "text": "Weil es schön war."
       },
-      "Er wischt sich mit dem Ärmel über das Gesicht. Dann steht er auf und geht an dir vorbei in den Keller. Eine Minute später hörst du vier Töne, und dann seine Stimme.",
+      "Er wischt sich mit dem Ärmel über das Gesicht. Dann steht er auf und klemmt sich das zugeklebte Notenheft unter den Arm.",
       {
        "wer": "milo",
-       "text": "C! A! F! E! Das weiß doch jeder! Kann ich jetzt gehen? Ich muss üben!"
+       "text": "Ihre vier Töne hab ich vorhin schon gehört. Durch die Decke. Kommen Sie mit hoch? Allein trau ich mich nicht."
       }
      ],
      "gibt": [
-      "a3_toene"
+      "m_milo_spielt"
      ],
      "wenn": [
       "a3_milo_oben"
@@ -2075,6 +2190,101 @@
    ]
   },
   {
+   "id": "r_schnitt",
+   "art": "handgriff",
+   "titel": "Die Sendung von gestern Nacht",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a3_nicht_live"
+   ],
+   "szene": {
+    "titel": "Die Sendung von gestern Nacht",
+    "auftrag": "Hör auf die Uhr im Hintergrund und finde die Stelle, an der etwas fehlt.",
+    "handgriff": "tonband",
+    "saetze": [
+     {
+      "name": "Rojda",
+      "text": "Das mit dem Licht, das war ich. Es sollte nur ein bisschen spuken.",
+      "wer": "rojda"
+     },
+     {
+      "knackt": true,
+      "name": "Rojda",
+      "text": "Zwei Minuten, mehr nicht.",
+      "wer": "rojda"
+     },
+     {
+      "schnitt": true,
+      "name": "Rojda",
+      "text": "Und der Zettel, den ich vorher noch hingelegt habe, das war doch die",
+      "wer": "rojda"
+     },
+     {
+      "name": "Rojda",
+      "text": "Und dann war es auch schon wieder hell.",
+      "wer": "rojda"
+     },
+     {
+      "name": "Marcy Ellison",
+      "text": "Danke, Rojda. Telefonleitungen sind manchmal launisch.",
+      "wer": "nachtradio"
+     }
+    ],
+    "ende": "Tick. Tack. Tick. Dann ein Sprung, mitten im Satz. Eine Leitung, die abreißt, hält keine Uhr an. Eine Schere schon.",
+    "id": "r_schnitt",
+    "kapitel": "geschichte_03"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_klavier",
+   "art": "handgriff",
+   "titel": "Das Klavier im zweiten Stock",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a3_toene"
+   ],
+   "szene": {
+    "titel": "Das Klavier im zweiten Stock",
+    "auftrag": "Milo spielt vor, was er durch die Kellerdecke gehört hat. Spiel es nach, damit er nicht allein ist.",
+    "handgriff": "klavier",
+    "melodie": [
+     "C5",
+     "A5",
+     "F5",
+     "E5:2",
+     "C5",
+     "A5",
+     "F5",
+     "E5",
+     "D5",
+     "C5:2"
+    ],
+    "tempo": 88,
+    "stumm": [
+     "B5"
+    ],
+    "versteck": {
+     "was": "scherbe",
+     "farbe": "6f9fc4",
+     "name": "Ein Stück blauer Gips",
+     "text": "Es klemmt unter der Taste, seit dem Frühjahr. In lila Tinte steht darauf: „Bravo.“ Milo wird rot bis zu den Ohren.",
+     "id": "gips"
+    },
+    "ende": "„C, A, F, E“, sagt Milo. „Das weiß doch jeder.“ Dann sieht er seine Hände an. Beide. „Kann ich jetzt allein weitermachen?“",
+    "id": "r_klavier"
+   },
+   "funde": {
+    "gips": [
+     "a3_gips"
+    ]
+   }
+  },
+  {
    "id": "r_milo",
    "art": "handgriff",
    "titel": "Ein Zettel vom Frühlingskonzert",
@@ -2308,6 +2518,22 @@
    ]
   },
   {
+   "id": "z_klick",
+   "text": "Finde heraus, was da geklickt hat.",
+   "hilfen": [
+    "Jemand in diesem Haus hat zwei Jahre lang keine Folge verpasst. Frag Can, ob er mitgeschnitten hat.",
+    "Spiel das Band im Archiv ab und achte nicht auf die Stimmen. Achte auf die Uhr.",
+    "Marlies weiß, wie man früher gesendet hat. Zeig ihr, dass die Uhr stolpert."
+   ],
+   "wenn": [
+    "a3_klick"
+   ],
+   "fertig": [
+    "a3_nicht_live",
+    "a3_silvester"
+   ]
+  },
+  {
    "id": "z_schrank",
    "text": "Such die drei Schlösser an Vales Schrank.",
    "hilfen": [
@@ -2374,13 +2600,27 @@
    "hilfen": [
     "Milo hat einen Zettel in seinem Notenheft. Lass ihn dir zeigen.",
     "Auf der Wartebank liegen noch drei Hälften aus eurer Straße. Eine ist auf Notenpapier.",
-    "Setz beide am Fensterbrett neben den Briefkästen zusammen und zeig Milo das ganze Blatt."
+    "Setz beide am Fensterbrett neben den Briefkästen zusammen."
    ],
    "wenn": [
     "thema:milo_nein3"
    ],
    "fertig": [
     "a3_milo_ganz"
+   ]
+  },
+  {
+   "id": "z_hoch",
+   "text": "Bring Milo zurück ans Klavier.",
+   "hilfen": [
+    "Zeig Milo den ganzen Zettel.",
+    "Geh mit ihm die Treppe hinauf. Sie beginnt am Ende des Treppenhauses."
+   ],
+   "wenn": [
+    "a3_milo_ganz"
+   ],
+   "fertig": [
+    "a3_toene"
    ]
   },
   {

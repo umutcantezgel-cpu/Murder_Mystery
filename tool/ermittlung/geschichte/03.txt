@@ -86,6 +86,21 @@ Marlies hat sie auswendig gelernt. Mehr darf sie nicht verraten, das hat sie ges
 = It wasn’t the line
 Rojda sagt: Eine schlechte Leitung knistert erst. Diese hat geklickt, sauber wie eine Schere. Danach hat Marcy sich bedankt, ohne sich zu wundern.
 = Rojda says a bad line crackles first. This one clicked, clean as a pair of scissors. Then Marcy thanked her without sounding surprised.
+@fakt a3_band_gestern ding bleibt
+# Siebenhundertelf Nächte
+= Seven hundred and eleven nights
+Can hat zwei Jahre lang jede Folge des Nachtradios aufgenommen, mit dem Tonbandgerät seiner Oma. Die Bänder liegen in Pizzakartons unter seinem Bett. Das von gestern liegt ganz oben.
+= For two years Can recorded every episode of Night Radio on his grandma’s tape recorder. The tapes are in pizza boxes under his bed. Last night’s is right on top.
+@fakt a3_nicht_live gedanke bleibt
+# Die Uhr stolpert
+= The clock stumbles
+In Marcys Studio tickt eine Uhr. Mitten in Rojdas Satz macht sie einen Sprung. Also läuft die Sendung über ein Band, ein paar Sekunden später. Marcy hat nie gesagt, dass sie live ist. Das haben alle nur gedacht.
+= A clock is ticking in Marcy’s studio. In the middle of Rojda’s sentence it skips. So the show runs over a tape, a few seconds late. Marcy never said it was live. Everybody just thought so.
+@fakt a3_silvester aussage bleibt
+# Eine Nacht ohne Schere
+= One night without scissors
+Marlies sagt: Ein Band, das nachläuft, geht in jeder Nacht des Jahres. Nur an Silvester nicht. Um Mitternacht muss die Uhr stimmen. In dieser Sekunde hören alle, was wirklich gesagt wird.
+= Marlies says a tape that runs behind works on every night of the year. Except New Year’s Eve. At midnight the clock has to be right. In that second everyone hears what is really being said.
 @fakt a3_urlaub aussage bleibt
 # Bezahlter Urlaub
 = Paid leave
@@ -263,6 +278,11 @@ Legt man schwarzes Papier dahinter, wird aus dem Loch ein Profil. Eine junge Fra
 = This time the half sheet is for you
 Die Dame hat den Schlüssel nicht vergessen. Er führt zu einem Foto, und das Foto zeigt auf Marlies. Es stimmt. Und es ist nur die Hälfte.
 = The lady didn’t forget the key. It leads to a photograph, and the photograph points to Marlies. It is true. And it is only half.
+@fakt a3_gips ding bleibt amRand
+# Ein Stück blauer Gips
+= A piece of blue plaster
+Es klemmte unter einer Klaviertaste. In lila Tinte steht darauf: „Bravo.“
+= It was stuck under a piano key. In purple ink it says: “Bravo.”
 @fakt a3_galoschen ding bleibt amRand
 # Brandts Galoschen
 = Brandt’s galoshes
@@ -296,6 +316,15 @@ Hinter der Drehscheibe lag eine dritte Karte, nie abgeschickt: „An die Nächst
 = The grey telephone is at reception. Can is looking at it and not touching it.
 ? Rojda hat dreierlei zu erzählen: vom Klick, vom Urlaub und von einer Leitung.
 = Rojda has three things to tell you: about the click, about her leave and about a line.
+@ziel z_klick wenn=a3_klick fertig=a3_nicht_live,a3_silvester
+# Finde heraus, was da geklickt hat.
+= Find out what it was that clicked.
+? Jemand in diesem Haus hat zwei Jahre lang keine Folge verpasst. Frag Can, ob er mitgeschnitten hat.
+= Somebody in this building didn’t miss a single episode for two years. Ask Can whether he recorded them.
+? Spiel das Band im Archiv ab und achte nicht auf die Stimmen. Achte auf die Uhr.
+= Play the tape in the archive and don’t listen to the voices. Listen to the clock.
+? Marlies weiß, wie man früher gesendet hat. Zeig ihr, dass die Uhr stolpert.
+= Marlies knows how broadcasting used to work. Show her that the clock stumbles.
 @ziel z_schrank wenn=a3_saetze fertig=a3_gesicht,a3_scheibe,a3_sieb
 # Such die drei Schlösser an Vales Schrank.
 = Look for the three locks on Vale’s cabinet.
@@ -337,8 +366,15 @@ Hinter der Drehscheibe lag eine dritte Karte, nie abgeschickt: „An die Nächst
 = Milo has a note in his music book. Get him to show you.
 ? Auf der Wartebank liegen noch drei Hälften aus eurer Straße. Eine ist auf Notenpapier.
 = There are still three halves from your street on the bench. One of them is on music paper.
-? Setz beide am Fensterbrett neben den Briefkästen zusammen und zeig Milo das ganze Blatt.
-= Put them together on the windowsill next to the letterboxes and show Milo the whole sheet.
+? Setz beide am Fensterbrett neben den Briefkästen zusammen.
+= Put them together on the windowsill next to the letterboxes.
+@ziel z_hoch wenn=a3_milo_ganz fertig=a3_toene
+# Bring Milo zurück ans Klavier.
+= Get Milo back to the piano.
+? Zeig Milo den ganzen Zettel.
+= Show Milo the whole note.
+? Geh mit ihm die Treppe hinauf. Sie beginnt am Ende des Treppenhauses.
+= Go upstairs with him. The stairs begin at the far end of the stairwell.
 @ziel z_inhalt wenn=ereignis:auf fertig=a3_anfang,a3_ueberklebt
 # Sieh dir an, was in Vales Schrank liegt.
 = Look at what is inside Vale’s cabinet.
@@ -475,6 +511,21 @@ Zwei Spulen, eine davon leer. Sechs Tasten, davon fünf ohne Beschriftung. Auf d
 = Thread a tape
 ! Es liegt keines da. Eine leere Spule dreht sich zwar sehr schön, sagt aber nichts.
 = There isn’t one. An empty reel turns very nicely, but it has nothing to say.
+
++griff gestern braucht=a3_band_gestern raetsel=r_schnitt wenn=a3_klick
+# Die Sendung von gestern Nacht anhören
+= Listen to last night’s show
+! Dafür müsste sie jemand aufgenommen haben. Wer in diesem Haus würde so etwas tun, jede Nacht, zwei Jahre lang?
+= Somebody would have to have recorded it. Who in this building would do a thing like that, every night, for two years?
+
+@stelle oben3 ort=22.5/10.5 wenn=m_milo_spielt
+# Die Treppe in den zweiten Stock
+= The stairs to the second floor
+Milo steht schon drei Stufen höher und tut so, als müsste er sich den Schuh zubinden. Seine Schuhe haben Klettverschluss.
+= Milo is already three steps up, pretending he has to tie his shoelace. His shoes have velcro straps.
++griff hinauf raetsel=r_klavier
+# Mit Milo hinaufgehen
+= Go up with Milo
 
 @stelle bank3 ort=an_der_wartebank
 # Drei übrige Hälften
@@ -646,6 +697,59 @@ Die dritte Taste drücken und still sein
 = Put it on the left, pull out, past the sound head, wind it on the right, press the button.
 ! Die Spulen drehen sich. Erst rauscht es nur. Fatma greift nach deinem Ärmel. Dann kommt der erste Ton, so klar, als wäre er gerade erst fertig geworden.
 = The reels turn. At first there is only hiss. Fatma reaches for your sleeve. Then comes the first note, as clear as if it had only just been finished.
+
+@raetsel r_schnitt art=handgriff gibt=a3_nicht_live
+# Die Sendung von gestern Nacht
+= Last night’s show
+Hör auf die Uhr im Hintergrund und finde die Stelle, an der etwas fehlt.
+= Listen to the clock in the background and find the place where something is missing.
+$ handgriff: "tonband"
++satz rojda
+# Rojda
+= Rojda
+Das mit dem Licht, das war ich. Es sollte nur ein bisschen spuken.
+= The thing with the light, that was me. It was only meant to be a little spooky.
++satz rojda knackt=ja
+# Rojda
+= Rojda
+Zwei Minuten, mehr nicht.
+= Two minutes, no more.
++satz rojda schnitt=ja
+# Rojda
+= Rojda
+Und der Zettel, den ich vorher noch hingelegt habe, das war doch die
+= And the slip I put there beforehand, but that was the
++satz rojda
+# Rojda
+= Rojda
+Und dann war es auch schon wieder hell.
+= And then the lights were back on again.
++satz nachtradio
+# Marcy Ellison
+= Marcy Ellison
+Danke, Rojda. Telefonleitungen sind manchmal launisch.
+= Thank you, Rojda. Telephone lines can be moody.
++ende
+Tick. Tack. Tick. Dann ein Sprung, mitten im Satz. Eine Leitung, die abreißt, hält keine Uhr an. Eine Schere schon.
+= Tick. Tock. Tick. Then a jump, in the middle of the sentence. A line that goes dead doesn’t stop a clock. A pair of scissors does.
+
+@raetsel r_klavier art=handgriff gibt=a3_toene
+# Das Klavier im zweiten Stock
+= The piano on the second floor
+Milo spielt vor, was er durch die Kellerdecke gehört hat. Spiel es nach, damit er nicht allein ist.
+= Milo plays what he heard through the cellar ceiling. Play it back so that he isn’t alone.
+$ handgriff: "klavier"
+$ melodie: ["C5","A5","F5","E5:2","C5","A5","F5","E5","D5","C5:2"]
+$ tempo: 88
+$ stumm: ["B5"]
++versteck gips was=scherbe gibt=a3_gips farbe=6f9fc4
+# Ein Stück blauer Gips
+= A piece of blue plaster
+Es klemmt unter der Taste, seit dem Frühjahr. In lila Tinte steht darauf: „Bravo.“ Milo wird rot bis zu den Ohren.
+= It has been stuck under the key since spring. In purple ink it says: “Bravo.” Milo goes red right up to his ears.
++ende
+„C, A, F, E“, sagt Milo. „Das weiß doch jeder.“ Dann sieht er seine Hände an. Beide. „Kann ich jetzt allein weitermachen?“
+= “C, A, F, E,” says Milo. “Everybody knows that.” Then he looks at his hands. Both of them. “Can I carry on by myself now?”
 
 @raetsel r_milo art=handgriff gibt=a3_milo_ganz
 # Ein Zettel vom Frühlingskonzert
@@ -862,6 +966,16 @@ ich: Wer?
 = Who?
 marlies: Die Tonmeisterin. Es ist lange her. Der Kaffee wird kalt.
 = The sound engineer. It was a long time ago. The coffee is getting cold.
++zeige a3_nicht_live gibt=a3_silvester
+marlies: Ein Band, das nachläuft. Wir haben das damals für Leute gebraucht, die fluchen. Fünf Sekunden Vorsprung. Wer die Schere hält, hört alles, bevor ihr es hört.
+= A tape that runs behind. We used that in my day for people who swore. A five-second head start. Whoever holds the scissors hears everything before you do.
+ich: Dann kann man sie nie erwischen.
+= Then there’s no way of ever catching her out.
+marlies: Doch. In einer Nacht im Jahr. Um Mitternacht an Silvester muss die Uhr stimmen. Da kann niemand fünf Sekunden zu spät kommen. In dieser einen Minute war sogar ich immer nervös.
+= There is. On one night of the year. At midnight on New Year’s Eve the clock has to be right. Nobody can be five seconds late then. Even I was always nervous in that one minute.
++zeige a3_band_gestern
+marlies: Siebenhundertelf. Der junge Mann hat ein Archiv unter dem Bett. Sagen Sie ihm, er soll nicht mehr mit Käse danebensitzen.
+= Seven hundred and eleven. That young man has an archive under his bed. Tell him to stop eating cheese next to it.
 +zeige a3_foto
 Sie nimmt das Foto in beide Hände. Ihre Lippen bewegen sich. Sie zählt.
 = She takes the photograph in both hands. Her lips are moving. She is counting.
@@ -962,8 +1076,8 @@ fatma: Sauber gearbeitet. Fast liebevoll. So klebt man nichts zu, das man loswer
 fatma: Warte. Leg das mal auf meinen Zeichenblock. Da ist schwarzes Papier drunter. Siehst du das? Das Loch hat ein Kinn.
 = Wait. Put that on my sketch pad. There’s black paper underneath. Do you see that? The hole has a chin.
 +zeige a3_klick
-fatma: Ich hab es auch gehört. Schnipp. Ich saß danach eine Stunde wach und habe jeden Lichtschalter im Haus angesehen.
-= I heard it too. Snip. Afterwards I sat up for an hour looking at every light switch in the house.
+fatma: Ich hab es auch gehört. Schnipp, mitten im Satz. Ich saß danach eine Stunde wach und habe jeden Lichtschalter im Haus angesehen.
+= I heard it too. Snip, right in the middle of the sentence. Afterwards I sat up for an hour looking at every light switch in the house.
 +nichts
 fatma: Kann ich das abzeichnen? Danach weiß ich mehr.
 = Can I copy that? I’ll know more afterwards.
@@ -978,6 +1092,13 @@ can: Ich hab Brötchen gebracht. Zwölf. Dann hab ich gemerkt, dass wir sieben s
 = What exactly do you do here, Can?
 can: Offiziell trage ich die Stifte. Aber seit Dienstag klingelt es, und Marlies sagt: „Der junge Mann geht.“ Ich bin also Empfang. Ich hab mir extra angewöhnt, zweimal „Detektei“ zu sagen. Klingt größer.
 = Officially I carry the pencils. But since Tuesday, whenever the bell rings, Marlies says: “The young man will go.” So I’m reception. I’ve got into the habit of saying “detective agency” twice. It sounds bigger.
++thema aufnahme3 wenn=a3_klick gibt=a3_band_gestern
+# Hast du das Nachtradio je aufgenommen?
+= Did you ever record Night Radio?
+can: Einmal. Zweimal. Also, immer. Siebenhundertelf Nächte. Meine Oma hat ein Tonbandgerät, da klingt Marcy so nah. Die Bänder liegen in Pizzakartons unter meinem Bett.
+= Once. Twice. Well, always. Seven hundred and eleven nights. My grandma has a tape recorder, it makes Marcy sound so close. The tapes are in pizza boxes under my bed.
+can: Ich wollte das alles wegwerfen. Aber dann hab ich gedacht: Vielleicht ist das jetzt kein Fan mehr, der das hat. Vielleicht ist das jetzt ein Zeuge. Hier. Das von gestern.
+= I was going to throw it all away. But then I thought: maybe the person who has these isn’t a fan any more. Maybe now he’s a witness. Here. Last night’s.
 +thema eule3
 # Hast du noch Post von der Eule bekommen?
 = Have you had any more post from the owl?
@@ -1119,17 +1240,17 @@ Er zieht ein Notenheft aus dem Ranzen. Es ist zugeklebt, mit sehr viel Klebeband
 = He pulls a music book out of his school bag. It is taped shut, with a great deal of tape. Tucked in at the front is a note.
 milo: Lesen Sie. Dann wissen Sie es. Aber nicht laut.
 = Read it. Then you’ll know. But not aloud.
-+zeige a3_milo_ganz wenn=a3_milo_oben gibt=a3_toene
++zeige a3_milo_ganz wenn=a3_milo_oben gibt=m_milo_spielt
 Milo liest. Er liest es noch einmal. Dann hält er das Blatt gegen das Licht, als könnte noch ein drittes Stück fehlen.
 = Milo reads. He reads it again. Then he holds the sheet up to the light, as if there might be a third piece missing.
 milo: Weil es schön war?
 = Because it was beautiful?
 ich: Weil es schön war.
 = Because it was beautiful.
-Er wischt sich mit dem Ärmel über das Gesicht. Dann steht er auf und geht an dir vorbei in den Keller. Eine Minute später hörst du vier Töne, und dann seine Stimme.
-= He wipes his face with his sleeve. Then he gets up and walks past you down to the cellar. A minute later you hear four notes, and then his voice.
-milo: C! A! F! E! Das weiß doch jeder! Kann ich jetzt gehen? Ich muss üben!
-= C! A! F! E! Everybody knows that! Can I go now? I’ve got to practise!
+Er wischt sich mit dem Ärmel über das Gesicht. Dann steht er auf und klemmt sich das zugeklebte Notenheft unter den Arm.
+= He wipes his face with his sleeve. Then he gets up and tucks the taped-up music book under his arm.
+milo: Ihre vier Töne hab ich vorhin schon gehört. Durch die Decke. Kommen Sie mit hoch? Allein trau ich mich nicht.
+= I heard your four notes earlier. Through the ceiling. Will you come up with me? I don’t dare go alone.
 +zeige a3_milo_unten
 milo: Das ist ihre Schrift. Wo ist das her? Setzen Sie das zusammen. Bitte. Ich kann da nicht hingucken.
 = That’s her handwriting. Where’s that from? Put it together. Please. I can’t look.
