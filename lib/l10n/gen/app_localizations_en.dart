@@ -5557,4 +5557,25 @@ class LEn extends L {
   String pult_runde(String nr) {
     return 'Round $nr';
   }
+
+  @override
+  String get einladung_titel => 'Invite your guests';
+
+  @override
+  String get einladung_text =>
+      'A voice message for your guests, half a minute long. You add when and where you are meeting.';
+
+  @override
+  String get einladung_hoeren => 'Listen to the invitation';
+
+  @override
+  String get einladung_senden => 'Send the invitation';
+
+  @override
+  String get einladung_name => 'Invitation';
+
+  @override
+  String einladung_datei(String titel) {
+    return 'Invitation $titel';
+  }
 }

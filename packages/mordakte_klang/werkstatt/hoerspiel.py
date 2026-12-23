@@ -39,10 +39,15 @@ def schleife(x, laenge):
     return np.tile(x, (laenge // len(x) + 1, 1))[:laenge]
 
 
-def mische(akte, ziel, folge):
+def mische(akte, ziel, folge, rate='160k'):
+    """[folge]: Wörter wie in der Befehlszeile oder Pfade zu fertigen Aufnahmen."""
     zeit, stimmen, effekte = AUFTAKT, [], []
     for wort in folge:
-        if wort.replace('.', '', 1).isdigit():
+        if isinstance(wort, Path):
+            x = lies(wort)
+            stimmen.append((zeit, x))
+            zeit += len(x) / RATE
+        elif wort.replace('.', '', 1).isdigit():
             zeit += float(wort)
         elif (KLANG / f'{wort}.ogg').exists():
             effekte.append((zeit, lies(KLANG / f'{wort}.ogg')))
@@ -67,7 +72,7 @@ def mische(akte, ziel, folge):
     rand = np.clip(np.arange(laenge) / RATE / 0.8, 0, 1) * np.clip((laenge - np.arange(laenge)) / RATE / (AUSKLANG - 1), 0, 1)
     ton += schleife(lies(KLANG / f'musik/musik_{akte}.ogg'), laenge) * (pegel * rand)[:, None]
     ton += schleife(lies(KLANG / f'musik/atmo_{ATMO[akte]}.ogg'), laenge) * (db(-4 - 5 * weich(spricht, 0.9)) * rand)[:, None]
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(RATE), '-b:a', '160k', ziel],
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(RATE), '-b:a', rate, ziel],
                    input=ton.astype('f4').tobytes(), check=True)
     print(ziel, f'{laenge / RATE:.0f} s')
 

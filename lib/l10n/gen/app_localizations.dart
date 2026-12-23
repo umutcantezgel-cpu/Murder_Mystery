@@ -9546,6 +9546,42 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Runde {nr}'**
   String pult_runde(String nr);
+
+  /// Seite einer Akte: Knopf, der den Zettel mit der gesprochenen Einladung aufklappt
+  ///
+  /// In de, this message translates to:
+  /// **'Gäste einladen'**
+  String get einladung_titel;
+
+  /// Erklärung unter „Gäste einladen“
+  ///
+  /// In de, this message translates to:
+  /// **'Eine Hörnachricht für deine Gäste, eine halbe Minute lang. Wann und wo ihr euch trefft, schreibst du dazu.'**
+  String get einladung_text;
+
+  /// Knopf: die gesprochene Einladung in der App anhören
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung anhören'**
+  String get einladung_hoeren;
+
+  /// Knopf: die gesprochene Einladung als Datei teilen
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung verschicken'**
+  String get einladung_senden;
+
+  /// Name der Datei auf den Knöpfen „Herunterladen: …“ und „Teilen: …“
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung'**
+  String get einladung_name;
+
+  /// Dateiname der gesprochenen Einladung, ohne Endung
+  ///
+  /// In de, this message translates to:
+  /// **'Einladung {titel}'**
+  String einladung_datei(String titel);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -65,6 +65,10 @@ def kammertexte(heft):
     return {f'kammer.{k}': x for k, x in t.items()}
 
 
+# Wer die Einladung zum Abend spricht (einladung.py); sonst der Erzähler.
+LAEDT = {a: x['spricht'] for a, x in json.loads((Path(__file__).parent / 'einladungen.json').read_text()).items() if 'spricht' in x}
+
+
 # Der Tat-Moment ist ein kleines Hörspiel: Wer die Sätze in Anführungszeichen ruft, der Reihe nach (Stimme, Halbtöne) …
 SCHNEIDER = ('paul', -3)
 RUFE = [SCHNEIDER, SCHNEIDER, SCHNEIDER, ('charles', 2), SCHNEIDER, SCHNEIDER, ('michael', 1), SCHNEIDER]
@@ -159,7 +163,11 @@ def teile(akte, kennung, text):
     erzaehler = (STIMME, 0)
     if kennung == 'kammer.tatmoment':
         return tatmoment(text)
-    if m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
+    if kennung == 'einladung':
+        gast = LAEDT.get(akte)
+        brief, schluss = text.split('\n\n')
+        folge = [(brief, tuple(BESETZUNG[akte][gast]) if gast else erzaehler), (schluss, erzaehler)]
+    elif m := re.fullmatch(r'g_(.+)_\d+_\d+', kennung):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]
     elif m := re.match(r'einfluss\.bot\.([^.]+)\.', kennung):
         folge = [(text, tuple(BESETZUNG[akte][m[1]]))]

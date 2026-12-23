@@ -42,6 +42,7 @@ flutter:
     - assets/fonts/lizenzen/
     - assets/klang/
     - assets/klang/musik/
+    - assets/klang/einladung/
     - assets/klang/stimme/
     - assets/klang/stimme/schlosskeller/
     - assets/klang/stimme/gewoelbe/

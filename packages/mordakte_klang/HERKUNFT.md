@@ -16,6 +16,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | Musik | `musik/musik_*.ogg` | Partituren in `…/musik/stuecke/` |
 | Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |
+| Gesprochene Einladungen | `einladung/*.mp3` | Texte in `werkstatt/einladungen.json`, gemischt mit `werkstatt/einladung.py` aus Stimme, Geräuschen und Musik von oben |
 
 ## Wie sie entstehen
 
@@ -26,7 +27,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
   (`instrumente.dart`, `pult.dart`, `geraeusche.dart`). Gleicher Quelltext,
   gleicher Klang; der Zufall hat feste Samen.
 - **Werkzeuge:** Dart (BSD-3-Clause) rechnet, ffmpeg mit libvorbis packt.
-  OGG Vorbis ist frei von Lizenzgebühren. Beide Werkzeuge stellen keine
+  OGG Vorbis ist frei von Lizenzgebühren, MP3 seit dem Ablauf der Patente 2017 auch. Beide Werkzeuge stellen keine
   Ansprüche an die erzeugten Dateien. Die App spielt mit `flutter_soloud` ab
   (MIT; SoLoud selbst: zlib/libpng).
 - **KI:** Partituren und Klangformeln wurden mit KI-Unterstützung (Claude)

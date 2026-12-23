@@ -4920,5 +4920,34 @@
         "type": "String"
       }
     }
+  },
+  "einladung_titel": "Gäste einladen",
+  "@einladung_titel": {
+    "description": "Seite einer Akte: Knopf, der den Zettel mit der gesprochenen Einladung aufklappt"
+  },
+  "einladung_text": "Eine Hörnachricht für deine Gäste, eine halbe Minute lang. Wann und wo ihr euch trefft, schreibst du dazu.",
+  "@einladung_text": {
+    "description": "Erklärung unter „Gäste einladen“"
+  },
+  "einladung_hoeren": "Einladung anhören",
+  "@einladung_hoeren": {
+    "description": "Knopf: die gesprochene Einladung in der App anhören"
+  },
+  "einladung_senden": "Einladung verschicken",
+  "@einladung_senden": {
+    "description": "Knopf: die gesprochene Einladung als Datei teilen"
+  },
+  "einladung_name": "Einladung",
+  "@einladung_name": {
+    "description": "Name der Datei auf den Knöpfen „Herunterladen: …“ und „Teilen: …“"
+  },
+  "einladung_datei": "Einladung {titel}",
+  "@einladung_datei": {
+    "description": "Dateiname der gesprochenen Einladung, ohne Endung",
+    "placeholders": {
+      "titel": {
+        "type": "String"
+      }
+    }
   }
 }

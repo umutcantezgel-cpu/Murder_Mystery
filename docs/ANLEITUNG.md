@@ -770,6 +770,8 @@ Netz.
   Stimme, wenn du bei einer Aussage auf **Aussage anhören** tippst. Auf dem iPhone ist das Vorlesen am Tisch auch bei
   stumm geschaltetem Telefon zu hören.
 - **Kostprobe:** Auf dem Deckblatt jeder Akte spielt **Kostprobe anhören** ein kurzes Hörspiel. Es verrät keine Spur.
+- **Gäste einladen:** Auf dem Deckblatt jeder Akte liegt eine gesprochene Einladung. Hör sie an und verschick sie als
+  Hörnachricht. Wann und wo ihr euch trefft, schreibst du dazu.
 - **Auf der Karte:** Kamin, Standuhr, Fernseher und andere Dinge klingen umso lauter, je näher du ihnen kommst.
 - **Plattenkiste:** Jede gespielte Akte legt ihre Musik ins Profil. Tippe eine Platte an, dann läuft sie in der
   Detektei.

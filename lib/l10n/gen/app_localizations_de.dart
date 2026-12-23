@@ -5571,4 +5571,25 @@ class LDe extends L {
   String pult_runde(String nr) {
     return 'Runde $nr';
   }
+
+  @override
+  String get einladung_titel => 'Gäste einladen';
+
+  @override
+  String get einladung_text =>
+      'Eine Hörnachricht für deine Gäste, eine halbe Minute lang. Wann und wo ihr euch trefft, schreibst du dazu.';
+
+  @override
+  String get einladung_hoeren => 'Einladung anhören';
+
+  @override
+  String get einladung_senden => 'Einladung verschicken';
+
+  @override
+  String get einladung_name => 'Einladung';
+
+  @override
+  String einladung_datei(String titel) {
+    return 'Einladung $titel';
+  }
 }

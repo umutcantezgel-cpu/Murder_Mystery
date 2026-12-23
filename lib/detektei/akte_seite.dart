@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../abend/nachspiel_blatt.dart';
 import '../app/router.dart';
+import '../klang/einladung.dart';
 import '../klang/kostprobe.dart';
 import '../l10n/lookup.dart';
 import '../meta/meta_store.dart';
@@ -192,6 +193,7 @@ class _Deckblatt extends StatelessWidget {
         const SizedBox(height: MMass.s16),
         AkteMarken(akte: akte),
         KostprobeKnopf(akte: akte.id),
+        EinladungKnopf(akte: akte.id, titel: akte.titel),
       ],
     );
     return LayoutBuilder(
