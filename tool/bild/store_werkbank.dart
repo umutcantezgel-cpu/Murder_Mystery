@@ -171,6 +171,28 @@ class Werkbank {
     return Kapitelstimme.lesezeit(b.firstWhere((x) => x.bricht.isNotEmpty).text);
   }
 
+  /// Dasselbe Verhör mit Karten in der Hand ([fakten], die erste liegt links). Schlägt eine auf den Satz, folgt der Moment, in dem er kippt.
+  Future<void> verhoerSpiel(String id, List<String> fakten) async {
+    final k = await kapitel(id);
+    final v = k.kapitel.verhoere.first;
+    final stand = k.stand()..uebernimm(fakten.reversed);
+    final beleg = ValueNotifier<String?>(null);
+    await fenster(
+      k,
+      (_) => ValueListenableBuilder(
+        valueListenable: beleg,
+        builder: (_, id, _) => Stack(
+          fit: StackFit.expand,
+          children: [
+            VerhoerFenster(stand: stand, leute: k.sprecher, onBeleg: (_, id) => beleg.value = id, verhoer: v, sprecher: k.sprecher(v.person), onNachhaken: (_) {}, onWidersprechen: (_) {}, onZu: () {}),
+            if (id != null)
+              WiderlegtMoment(satz: v.runden.first.behauptungen.firstWhere((x) => x.bricht.isNotEmpty).text, beleg: stand.fakt(id)!, sprecher: k.sprecher(v.person), onFertig: () {}),
+          ],
+        ),
+      ),
+    );
+  }
+
   Finder get gelogen => find.byKey(const ValueKey('satz-1'));
 
   /// Der Augenblick, in dem ein Beweisstück den Satz widerlegt; beginnt, wenn das Ergebnis auf `true` steht.
