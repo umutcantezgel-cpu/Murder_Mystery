@@ -29,7 +29,7 @@ Every case lies on your desk as a file, with dossiers, reports, evidence, stamps
 
 [h2]Fair to the end[/h2]
 [img]{STEAM_APP_IMAGE}/extras/anklage.gif[/img]
-Every case can be solved. In most cases the culprit changes with the case code, and the clues stay fair. At the end you make your accusation, and the solution shows who it was and why. Every truth has its own epilogue, waiting in a sealed envelope in the case file. Share the case code and friends play the same case without spoilers.
+Every case can be solved. Your finds hang on a corkboard, with red threads leading to everyone they mention. In most cases the culprit changes with the case code, and the clues stay fair. At the end you make your accusation, and a flashback shows what really happened that night. Every truth has its own epilogue, waiting in a sealed envelope in the case file. Share the case code and friends play the same case without spoilers.
 
 [h2]For every evening[/h2]
 [list]
