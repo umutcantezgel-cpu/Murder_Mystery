@@ -3379,6 +3379,16 @@ class LEn extends L {
   String get online_aufloesung_code => 'Case code';
 
   @override
+  String get online_musik_an => 'Play music here';
+
+  @override
+  String get online_musik_aus => 'Turn off music here';
+
+  @override
+  String get online_musik_hinweis =>
+      'The music is now playing here too. If you are all sitting at the same table, it is better to turn it off again.';
+
+  @override
   String get online_verlassen => 'Leave the evening';
 
   @override

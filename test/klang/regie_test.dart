@@ -84,5 +84,17 @@ void main() {
     await tester.pumpWidget(const AktenMusik(akte: 'siegel', child: SizedBox()));
     await tester.pump(const Duration(milliseconds: 600));
     expect(r.bild.musik, isNull);
+
+    // Wer nicht mit am Tisch sitzt, lässt die Musik des Abends hier laufen.
+    addTearDown(() => r.gastHoert.value = false);
+    const anklage = AbendLage(akte: 'siegel', phase: PartyPhase.anklage);
+    r.gast(gast, anklage);
+    expect(r.bild.musik, isNull);
+    r.gastHoert.value = true;
+    r.gast(gast, anklage);
+    expect(r.bild.musik, 'anklage');
+    r.gastHoert.value = false;
+    r.gast(gast, anklage);
+    expect(r.bild.musik, isNull);
   });
 }

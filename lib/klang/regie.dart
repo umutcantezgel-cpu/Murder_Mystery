@@ -169,6 +169,10 @@ class Musikregie {
   /// Titelmusik.
   final ValueNotifier<String?> platte = ValueNotifier(null);
 
+  /// Ein Gastgerät spielt die Musik des Abends selbst, für Runden, die sich
+  /// am Telefon oder per Video treffen. Gilt, bis die App endet.
+  final ValueNotifier<bool> gastHoert = ValueNotifier(false);
+
   Klangbild get _zuhause {
     final p = platte.value;
     if (p == null) return klangDetektei;
@@ -286,7 +290,12 @@ class Musikregie {
   /// Dieses Gerät ist Gast eines Online-Abends. Es schweigt, auch danach auf
   /// der Belohnungsseite, bis es selbst einen Abend führt oder neu startet:
   /// Sechs Telefone mit Titelmusik am selben Tisch wären ein Durcheinander.
-  void gast(Object besitzer) {
+  ///
+  /// Sitzt der Gast nicht mit am Tisch, schaltet er [gastHoert] ein: Dann
+  /// folgt die Musik der [lage], die der Raum allen zeigt.
+  void gast(Object besitzer, [AbendLage? lage]) {
+    if (gastHoert.value && lage != null) return this.lage(besitzer, lage);
+    if (identical(_besitzer, besitzer) && identical(_bild, klangGast)) return;
     _blick?.cancel();
     _besitzer = besitzer;
     _lage = null;

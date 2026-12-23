@@ -1567,5 +1567,8 @@
   "pult_g_streichholz": "Match",
   "pult_g_fund": "Evidence!",
   "pult_runde": "Round {nr}",
-  "pult_aufloesung": "Solution"
+  "pult_aufloesung": "Solution",
+  "online_musik_an": "Play music here",
+  "online_musik_aus": "Turn off music here",
+  "online_musik_hinweis": "The music is now playing here too. If you are all sitting at the same table, it is better to turn it off again."
 }
