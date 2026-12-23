@@ -7629,6 +7629,63 @@ class LEn extends L {
   }
 
   @override
+  String get kartei_titel => 'Card Index';
+
+  @override
+  String get kartei_leer =>
+      'The box is still empty. Everyone you meet gets a card.';
+
+  @override
+  String get kartei_detektei => 'The Agency Today';
+
+  @override
+  String get kartei_frueher => 'Earlier Talks';
+
+  @override
+  String get kartei_hoeren => 'Listen again';
+
+  @override
+  String get kartei_halt => 'Stop';
+
+  @override
+  String get kartei_verhoert => 'Questioned';
+
+  @override
+  String get kartei_beweis => 'You present a piece of evidence.';
+
+  @override
+  String kartei_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people met',
+      one: 'One person met',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel(int n, String liste) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Chapters $liste',
+      one: 'Chapter $liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel_nr(int nr) {
+    return 'Chapter $nr';
+  }
+
+  @override
+  String kartei_beweis_titel(String beweis) {
+    return 'You show: $beweis';
+  }
+
+  @override
   String get ermittlung_wohin => 'Where to?';
 
   @override

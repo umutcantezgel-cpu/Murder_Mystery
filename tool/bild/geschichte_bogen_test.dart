@@ -27,6 +27,7 @@ import 'package:mordakte/ermittlung/wand.dart';
 import 'package:mordakte/game/detektiv_look.dart';
 import 'package:mordakte/geschichte/abzeichen.dart';
 import 'package:mordakte/geschichte/geschichte_seite.dart';
+import 'package:mordakte/geschichte/kartei.dart';
 import 'package:mordakte/geschichte/nachtradio.dart';
 import 'package:mordakte/geschichte/zustellung.dart';
 import 'package:mordakte/handgriffe/handgriff_szene.dart';
@@ -184,7 +185,7 @@ void main() {
         final leute = {for (final g in k.gespraeche) g.person}.where((p) => sprecher(id, p) != null).toList()..sort((a, b) => s.themen(b).length.compareTo(s.themen(a).length));
         final wer = i == 1 ? leute.firstWhere((p) => s.verhoerMit(p) != null, orElse: () => leute.first) : leute.first;
         if (i == 2) s.frage(s.themen(wer).first);
-        await bild('gespraech_$i', vor(id, (_) => GespraechsFenster(stand: s, person: wer, sprecher: sprecher(id, wer)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {})));
+        await bild('gespraech_$i', vor(id, (_) => GespraechsFenster(stand: s, person: wer, sprecher: sprecher(id, wer)!, onThema: (_) {}, onZeigen: () {}, onVerhoer: (_) {}, onZu: () {}, onFrueher: () {})));
         final stellen = k.stellen.toList()..sort((a, b) => b.handgriffe.length.compareTo(a.handgriffe.length));
         final stelle = stellen[i == 0 ? 0 : i * 2];
         for (final h in stelle.handgriffe) {
@@ -385,6 +386,18 @@ void main() {
       }
       await bild('abzeichen', (_) => const AbzeichenSeite());
       await bild('abzeichen_unten', (_) => const AbzeichenSeite(), rollen: groesse.width < 600 ? 700 : 400);
+      // Vor der Seite laden: Was die Uhr des Tests einmal holt, kommt außerhalb nicht mehr an.
+      final uhr = Stopwatch()..start();
+      final karten = (await t.runAsync(() => Kartei.laden(meta, 'schlosskeller')))!;
+      debugPrint('KARTEI ${uhr.elapsedMilliseconds} ms');
+      await bild('kartei', (_) => const KarteiSeite(reihe: 'schlosskeller'), vorher: () async {
+        for (var i = 0; i < 40 && find.byType(Personenkarte).evaluate().isEmpty; i++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await t.pump(const Duration(milliseconds: 60));
+        }
+      });
+      await bild('kartei_karte', (_) => KarteiAuszug(karte: karten[1], onZu: () {}));
+      await bild('kartei_karte_unten', (_) => KarteiAuszug(karte: karten[2], onZu: () {}), rollen: 700);
       await bild('uebersicht_mitte', (_) => const GeschichteSeite());
       await bild('uebersicht_wand', (_) => const GeschichteSeite(), rollen: groesse.width < 600 ? 760 : 300);
       await bild('uebersicht_hand', (_) => const GeschichteSeite(teil: 'ravensmoor'), vorher: () async {

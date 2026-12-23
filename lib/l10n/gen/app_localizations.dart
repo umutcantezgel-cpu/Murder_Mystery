@@ -12919,6 +12919,78 @@ abstract class L {
   /// **'{n} von {alle} verliehen'**
   String abzeichen_zahl(int n, int alle);
 
+  /// Seite mit allen Personen, die man in der langen Geschichte getroffen hat
+  ///
+  /// In de, this message translates to:
+  /// **'Personenkartei'**
+  String get kartei_titel;
+
+  /// Personenkartei ohne Karten
+  ///
+  /// In de, this message translates to:
+  /// **'Noch ist der Kasten leer. Wer dir begegnet, bekommt eine Karte.'**
+  String get kartei_leer;
+
+  /// Reiter der Kartei: die Kapitel, die heute spielen
+  ///
+  /// In de, this message translates to:
+  /// **'Die Detektei heute'**
+  String get kartei_detektei;
+
+  /// Knopf im Gespräch: was die Person in früheren Kapiteln gesagt hat
+  ///
+  /// In de, this message translates to:
+  /// **'Frühere Gespräche'**
+  String get kartei_frueher;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal hören'**
+  String get kartei_hoeren;
+
+  /// Für Bildschirmleser
+  ///
+  /// In de, this message translates to:
+  /// **'Anhalten'**
+  String get kartei_halt;
+
+  /// Stempel auf dem Protokoll
+  ///
+  /// In de, this message translates to:
+  /// **'Verhört'**
+  String get kartei_verhoert;
+
+  /// Im Protokoll
+  ///
+  /// In de, this message translates to:
+  /// **'Du legst einen Beweis vor.'**
+  String get kartei_beweis;
+
+  /// Unter dem Titel der Kartei
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Eine Person getroffen} other{{n} Personen getroffen}}'**
+  String kartei_zahl(int n);
+
+  /// In welchen Kapiteln man die Person getroffen hat
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =1{Kapitel {liste}} other{Kapitel {liste}}}'**
+  String kartei_kapitel(int n, String liste);
+
+  /// Kopf eines Protokolls
+  ///
+  /// In de, this message translates to:
+  /// **'Kapitel {nr}'**
+  String kartei_kapitel_nr(int nr);
+
+  /// Im Protokoll, mit dem Titel des Beweises
+  ///
+  /// In de, this message translates to:
+  /// **'Du zeigst: {beweis}'**
+  String kartei_beweis_titel(String beweis);
+
   /// No description provided for @ermittlung_wohin.
   ///
   /// In de, this message translates to:

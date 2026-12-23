@@ -38,6 +38,12 @@ class Ermittlungen {
     return (t?[sprache.value] ?? t?['de'] ?? '') as String;
   }
 
+  /// Nur der Text eines Kapitels, ohne Schauplatz.
+  Future<Kapitel> lies(String id) => _lies(rootBundle, id);
+
+  /// Nur der Schauplatz mit seinen Leuten.
+  static Future<PartyDaten> ort(String akte) => _ort(rootBundle, akte);
+
   static Future<Kapitel> _lies(AssetBundle bundle, String id) async {
     final schnitt = id.lastIndexOf('_');
     return Kapitel(jsonDecode(await inhalte(bundle).loadString('content/ermittlung/${id.substring(0, schnitt)}/${id.substring(schnitt + 1)}.json')) as Json);

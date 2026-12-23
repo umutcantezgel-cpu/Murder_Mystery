@@ -7050,6 +7050,77 @@
       }
     }
   },
+  "kartei_titel": "Personenkartei",
+  "@kartei_titel": {
+    "description": "Seite mit allen Personen, die man in der langen Geschichte getroffen hat"
+  },
+  "kartei_leer": "Noch ist der Kasten leer. Wer dir begegnet, bekommt eine Karte.",
+  "@kartei_leer": {
+    "description": "Personenkartei ohne Karten"
+  },
+  "kartei_detektei": "Die Detektei heute",
+  "@kartei_detektei": {
+    "description": "Reiter der Kartei: die Kapitel, die heute spielen"
+  },
+  "kartei_frueher": "Frühere Gespräche",
+  "@kartei_frueher": {
+    "description": "Knopf im Gespräch: was die Person in früheren Kapiteln gesagt hat"
+  },
+  "kartei_hoeren": "Noch einmal hören",
+  "@kartei_hoeren": {
+    "description": "Für Bildschirmleser"
+  },
+  "kartei_halt": "Anhalten",
+  "@kartei_halt": {
+    "description": "Für Bildschirmleser"
+  },
+  "kartei_verhoert": "Verhört",
+  "@kartei_verhoert": {
+    "description": "Stempel auf dem Protokoll"
+  },
+  "kartei_beweis": "Du legst einen Beweis vor.",
+  "@kartei_beweis": {
+    "description": "Im Protokoll"
+  },
+  "kartei_zahl": "{n, plural, =1{Eine Person getroffen} other{{n} Personen getroffen}}",
+  "@kartei_zahl": {
+    "description": "Unter dem Titel der Kartei",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kartei_kapitel": "{n, plural, =1{Kapitel {liste}} other{Kapitel {liste}}}",
+  "@kartei_kapitel": {
+    "description": "In welchen Kapiteln man die Person getroffen hat",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "liste": {
+        "type": "String"
+      }
+    }
+  },
+  "kartei_kapitel_nr": "Kapitel {nr}",
+  "@kartei_kapitel_nr": {
+    "description": "Kopf eines Protokolls",
+    "placeholders": {
+      "nr": {
+        "type": "int"
+      }
+    }
+  },
+  "kartei_beweis_titel": "Du zeigst: {beweis}",
+  "@kartei_beweis_titel": {
+    "description": "Im Protokoll, mit dem Titel des Beweises",
+    "placeholders": {
+      "beweis": {
+        "type": "String"
+      }
+    }
+  },
   "ermittlung_wohin": "Wohin?",
   "ermittlung_entscheidung": "Deine Entscheidung",
   "ermittlung_bericht_anleitung": "Tippe eine Lücke an und wähle, was hineingehört.",

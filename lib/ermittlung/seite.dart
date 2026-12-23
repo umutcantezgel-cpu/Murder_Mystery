@@ -13,6 +13,7 @@ import '../game/schleich_plan.dart';
 import '../game/schleichen.dart';
 import '../game/szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
 import '../geschichte/abzeichen.dart';
+import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geraet/stimmen_anzeige.dart';
 import '../geraet/stimmlager.dart';
@@ -475,6 +476,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
       // Wer das Kapitel schon allein gelöst hat, behält die eigenen Entscheidungen.
       merker: _runde != null && !_runde!.gastgeber && schonGeloest ? const {} : _stand.neueMerker,
       mitgenommen: [for (final f in _stand.bleibende) f.id],
+      protokoll: Kartei.mitschrift(_k, _stand.weiss),
     );
     if (_runde != null) _meta.merkeErmittlung(_platz, null);
     for (final (tat, getan) in [
@@ -845,10 +847,21 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
     void fenster() => _oeffne(
       klang: Kapitelszene.gespraech,
       tut: 'gespraech:$p',
-      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v)),
+      () => GespraechsFenster(stand: _stand, person: p, sprecher: _sprecher(p)!, onZu: _zu, onThema: (t) => _zeige(_stand.frage(t), davor: t.zeilen.firstOrNull?.wer == 'ich' ? null : Zeile(t.frage, wer: 'ich')), onZeigen: () => _vorlegen(p), onVerhoer: (v) => _verhoer(v), onFrueher: !_ohneKarte.contains(p) && Kartei.kennt(_meta, widget.geladen.alle, _k.id, p) ? () => _frueher(p) : null),
     );
     if (_stand.gegruesst(p)) return fenster();
     _zeige(_stand.gruesse(p), danach: fenster);
+  }
+
+  /// Ältere Spielstände wissen nicht, wer wo stand: Diese Leute kamen vorher doch nicht vor.
+  final Set<String> _ohneKarte = {};
+
+  /// Die Karte aus der Kartei: was die Person in früheren Kapiteln gesagt hat.
+  Future<void> _frueher(String p) async {
+    final karte = (await Kartei.laden(_meta, Kartei.reiheVon(_k.id), person: p, vor: _k.id)).firstOrNull;
+    if (!mounted) return;
+    if (karte == null) return setState(() => _ohneKarte.add(p));
+    await zeigeKartei(context, karte);
   }
 
   /// Etwas aus dem Notizbuch wählen; danach geht es zurück ins vorige Fenster.
@@ -1013,7 +1026,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
 
   // --- Personen ----------------------------------------------------------------
 
-  late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: (name: n.name, rolle: n.titel, look: LookDef.fromJson(n.look))};
+  late final Map<String, Sprecher> _neue = {for (final n in _k.neue) n.id: sprecherAus(n)};
   late final Sprecher _ich = () {
     final d = _daten.kanon.figur((_daten.kanon.figurenJson['detektiv'] as Map)['id'] as String)!;
     return (name: L.of(context).ermittlung_du, rolle: '', look: _runde?.ichLook ?? detektivLook(d, null));

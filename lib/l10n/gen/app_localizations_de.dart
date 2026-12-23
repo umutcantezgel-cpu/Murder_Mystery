@@ -7660,6 +7660,63 @@ class LDe extends L {
   }
 
   @override
+  String get kartei_titel => 'Personenkartei';
+
+  @override
+  String get kartei_leer =>
+      'Noch ist der Kasten leer. Wer dir begegnet, bekommt eine Karte.';
+
+  @override
+  String get kartei_detektei => 'Die Detektei heute';
+
+  @override
+  String get kartei_frueher => 'Frühere Gespräche';
+
+  @override
+  String get kartei_hoeren => 'Noch einmal hören';
+
+  @override
+  String get kartei_halt => 'Anhalten';
+
+  @override
+  String get kartei_verhoert => 'Verhört';
+
+  @override
+  String get kartei_beweis => 'Du legst einen Beweis vor.';
+
+  @override
+  String kartei_zahl(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Personen getroffen',
+      one: 'Eine Person getroffen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel(int n, String liste) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Kapitel $liste',
+      one: 'Kapitel $liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kartei_kapitel_nr(int nr) {
+    return 'Kapitel $nr';
+  }
+
+  @override
+  String kartei_beweis_titel(String beweis) {
+    return 'Du zeigst: $beweis';
+  }
+
+  @override
   String get ermittlung_wohin => 'Wohin?';
 
   @override

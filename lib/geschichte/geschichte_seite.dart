@@ -150,8 +150,15 @@ class _Leinwand extends StatelessWidget {
                   child: Row(children: [
                     _zurueck(context),
                     const Spacer(),
-                    MKnopf(text: l.abzeichen_seite, art: MKnopfArt.leise, icon: Icons.military_tech_outlined, onPressed: () => context.go(Routes.geschichteAbzeichen)),
-                    MKnopf(text: l.gemeinsam_titel, art: MKnopfArt.leise, icon: Icons.group_outlined, onPressed: () => context.go(Routes.gemeinsam)),
+                    for (final (text, zeichen, wohin) in [
+                      (l.kartei_titel, Icons.contact_page_outlined, Routes.geschichteKartei),
+                      (l.abzeichen_seite, Icons.military_tech_outlined, Routes.geschichteAbzeichen),
+                      (l.gemeinsam_titel, Icons.group_outlined, Routes.gemeinsam),
+                    ])
+                      // Im schmalen Fenster und bei großer Schrift genügt das Zeichen.
+                      MediaQuery.sizeOf(context).width / MediaQuery.textScalerOf(context).scale(1) >= 1080
+                          ? MKnopf(text: text, art: MKnopfArt.leise, icon: zeichen, onPressed: () => context.go(wohin))
+                          : IconButton(tooltip: text, icon: Icon(zeichen, color: f.papier), onPressed: () => context.go(wohin)),
                     MTonSchalter(an: l.ton_an, aus: l.ton_aus),
                   ]),
                 ),
@@ -247,6 +254,7 @@ class _Handzettel extends StatelessWidget {
                     child: Row(children: [
                       _zurueck(context),
                       const Spacer(),
+                      IconButton(tooltip: l.kartei_titel, icon: Icon(Icons.contact_page_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteKartei)),
                       IconButton(tooltip: l.abzeichen_seite, icon: Icon(Icons.military_tech_outlined, color: f.papier), onPressed: () => context.go(Routes.geschichteAbzeichen)),
                       MTonSchalter(an: l.ton_an, aus: l.ton_aus)]),
                   ),

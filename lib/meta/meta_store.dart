@@ -412,6 +412,12 @@ class MetaStore extends ChangeNotifier {
   /// Bestes Ergebnis eines abgeschlossenen Ermittlungskapitels (`ravensmoor_01`), `null` ohne Abschluss.
   ({int sterne, int minuten})? ermittlungFertig(String kapitel) => _ermittlungen[kapitel];
 
+  /// Was in einem gelösten Kapitel mit wem gesprochen wurde (`Kartei.mitschrift`); `null` ohne Mitschrift.
+  Set<String>? protokoll(String kapitel) => switch (_get('protokoll.$kapitel')) {
+        null || '' => null,
+        final p => p.split(' ').toSet(),
+      };
+
   /// Wann zuletzt ein Kapitel zu Ende ging.
   DateTime? get ermittlungZuletzt => _ermittlungZuletzt;
 
@@ -587,7 +593,8 @@ class MetaStore extends ChangeNotifier {
   void merkeErmittlung(String kapitel, Map<String, Object?>? stand) => _put('ermittlung.$kapitel', stand == null ? '' : jsonEncode(stand));
 
   /// Schließt ein Kapitel ab. Das beste Ergebnis bleibt, Merker und mitgenommene Fakten kommen dazu.
-  void schliesseErmittlung(String kapitel, {required int sterne, required int minuten, Set<String> merker = const {}, Iterable<String> mitgenommen = const []}) {
+  void schliesseErmittlung(String kapitel, {required int sterne, required int minuten, Set<String> merker = const {}, Iterable<String> mitgenommen = const [], Set<String> protokoll = const {}}) {
+    if (protokoll.isNotEmpty) _put('protokoll.$kapitel', {...?this.protokoll(kapitel), ...protokoll}.join(' '));
     final alt = _ermittlungen[kapitel];
     if (alt == null || sterne >= alt.sterne) _ermittlungen[kapitel] = (sterne: sterne, minuten: minuten);
     _merker.addAll(merker);

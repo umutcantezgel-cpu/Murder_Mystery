@@ -32,6 +32,7 @@ import '../party/skript.dart';
 import '../stil/tokens.dart';
 import '../geschichte/abzeichen.dart';
 import '../geschichte/geschichte_seite.dart';
+import '../geschichte/kartei.dart';
 import '../geschichte/nachtradio.dart';
 import '../geschichte/zustellung.dart';
 import '../ermittlung/gemeinsam/lobby.dart';
@@ -108,6 +109,7 @@ abstract final class Routes {
   /// Die große Geschichte: Übersicht, eine Folge des Nachtradios, eine Zustellung.
   static const geschichte = '/geschichte';
   static const geschichteAbzeichen = '/geschichte/abzeichen';
+  static const geschichteKartei = '/geschichte/kartei';
 
   /// „Gemeinsam ermitteln“: Runde eröffnen, beitreten, Kapitel aufschlagen.
   static const gemeinsam = '/gemeinsam';
@@ -283,6 +285,10 @@ GoRouter buildRouter(AppState app, {String initialLocation = Routes.start, Abend
     GoRoute(
       path: Routes.geschichteAbzeichen,
       pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, const AbzeichenSeite())),
+    ),
+    GoRoute(
+      path: Routes.geschichteKartei,
+      pageBuilder: (c, s) => _fade(c, s, _zurueckNach(Routes.geschichte, KarteiSeite(reihe: s.uri.queryParameters['reihe']))),
     ),
     GoRoute(
       path: '/geschichte/radio/:nr',
