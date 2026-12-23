@@ -43,6 +43,7 @@ flutter:
     - assets/klang/
     - assets/klang/musik/
     - assets/klang/einladung/
+    - assets/klang/einladung/en/
     - assets/klang/stimme/
     - assets/klang/stimme/schlosskeller/
     - assets/klang/stimme/gewoelbe/
@@ -52,6 +53,14 @@ flutter:
     - assets/klang/stimme/sendeschluss/
     - assets/klang/stimme/abendfrieden/
     - assets/klang/stimme/siegel/
+    - assets/klang/stimme/en/schlosskeller/
+    - assets/klang/stimme/en/gewoelbe/
+    - assets/klang/stimme/en/ravensmoor/
+    - assets/klang/stimme/en/nachtexpress/
+    - assets/klang/stimme/en/blue_palm/
+    - assets/klang/stimme/en/sendeschluss/
+    - assets/klang/stimme/en/abendfrieden/
+    - assets/klang/stimme/en/siegel/
     - content/scenarios/
     - krimidinner/spuk-im-gewoelbe/10_kanon/
     - content/party/akten.json
