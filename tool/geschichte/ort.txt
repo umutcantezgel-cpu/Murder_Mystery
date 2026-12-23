@@ -72,8 +72,8 @@ Treppenhaus
 = Stairwell
 Umzugskisten
 = Moving boxes
-Vales Schrank mit fünf Siegeln
-= Vale’s cabinet with five seals
+Vales versiegelter Schrank
+= Vale’s sealed cabinet
 Vorzimmer
 = Waiting room
 Wartebank
