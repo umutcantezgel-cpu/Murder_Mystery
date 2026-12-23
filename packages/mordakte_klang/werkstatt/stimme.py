@@ -51,7 +51,11 @@ AUSSPRACHE = {
     'Crane': 'Krejn', 'Patience': 'Passiangs', 'Aires': 'Eires', 'Ruby': 'Ruhbi', 'Rubys': 'Ruhbis', 'Lindqvist': 'Lindkwist', 'Lindqvists': 'Lindkwists',
     'Szabó': 'Sabo', 'Lafleur': 'Laflör', 'Chicago': 'Schikago', 'Vera': 'Wera', 'Veras': 'Weras', 'Voss': 'Foss', 'Ashcombe': 'Äschkomm', 'Harriet': 'Härriet',
 }
-
+# Dasselbe für englische Texte: deutsche und türkische Namen in englischer Lautung.
+AUSSPRACHE_EN = {
+    'Cem': 'Jem', 'Zeynep': 'Zaynep', 'Rojda': 'Rozhda', 'Lejla': 'Layla', 'Rüdiger': 'Roodiger', 'Brändli': 'Brendly', 'Jutta': 'Yutta', 'Swantje': 'Svantya', 'Wojtek': 'Voytek',
+    'Pawel': 'Pavel', 'Tomasz': 'Tomash', 'Harz': 'Harts', 'Merle': 'Merla', 'Szabó': 'Sabbo', 'Olli': 'Olly', 'Glück': 'Glook', 'Doktor': 'Doctor', 'Siegfried': 'Seegfreed', 'Kaan': 'Kahn',
+}
 
 EINER = 'null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn'.split()
 ZEHNER = 'zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig'.split()
@@ -74,7 +78,8 @@ def gesprochen(text):
     if KURZ == 'de':
         t = re.sub(r'\b(\d\d?):(\d\d)\b', lambda m: zahl(int(m[1])) + ' Uhr' + (' ' + zahl(int(m[2])) if int(m[2]) else ''), t)
         t = re.sub(r'\b\d{1,4}\b', lambda m: zahl(int(m[0])), t)
-    return re.sub(r'\w+', lambda m: AUSSPRACHE.get(m[0], m[0]), t) if KURZ == 'de' else t
+    namen = AUSSPRACHE if KURZ == 'de' else AUSSPRACHE_EN
+    return re.sub(r'\w+', lambda m: namen.get(m[0], m[0]), t)
 
 
 def abschnitte(text, laenge=190):
