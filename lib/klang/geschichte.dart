@@ -61,7 +61,11 @@ String _verhoer(String? akte) => switch (akte) {
   _ => 'verhoer',
 };
 
-/// Handys haben die vierten Stücke nicht dabei (`musikNurGross`).
+/// Verhöre mit eigener Musik, auf Handys mit der ihrer Akte: Marcy Ellison steht
+/// im Treppenhaus, und ihre Sendung steht mit da.
+const Map<String, String> kapitelVerhoer = {'geschichte_04': 'verhoer_treppe'};
+
+/// Handys haben die vierten Stücke und [kapitelVerhoer] nicht dabei (`musikNurGross`).
 bool get _handy => !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
 /// Kapitel, in denen es anders klingt als sonst in ihrer Akte: Zuerst wird
@@ -116,7 +120,7 @@ Klangbild kapitelKlang(String? akte, Kapitelszene s, {String? kapitel, double dr
         ? Klangbild(musik: 'detektei', pegel: 0.75, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['detektei_abend', 'detektei_spur'])
         : Klangbild(musik: akte, zweispurig: true, pegel: 0.75, spannung: 0.6 * druck, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: ['${akte}_ruhig', '${akte}_spur', if (!_handy) '${akte}_nacht']),
     Kapitelszene.gespraech => fest(eigen == null ? 'archiv' : '${akte}_ruhig', 0.6),
-    Kapitelszene.verhoer => Klangbild(musik: _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
+    Kapitelszene.verhoer => Klangbild(musik: (_handy ? null : kapitelVerhoer[kapitel]) ?? _verhoer(akte), zweispurig: true, pegel: 0.75, spannung: druck, atmosphaere: ort, ortGilt: gilt),
     Kapitelszene.raetsel => Klangbild(musik: 'raetsel', pegel: 0.65, atmosphaere: ort, ortGilt: gilt, pausen: true, wechsel: const ['raetsel_2', 'raetsel_3'], reihum: true),
     Kapitelszene.archiv => fest('archiv', 0.7, atmosphaere: 'atmo_buero'),
     Kapitelszene.nachtradio => const Klangbild(musik: 'nachtradio', pegel: 0.6, atmosphaere: null),

@@ -29,8 +29,13 @@ void main() {
     expect(kapitelKlang('siegel', Kapitelszene.erkunden, tag: true).atmosphaere, 'atmo_grabung');
     expect(kapitelKlang('siegel', Kapitelszene.erkunden).atmosphaere, 'atmo_wueste');
     expect(kapitelKlang('nachtexpress', Kapitelszene.erkunden, kapitel: 'nachtexpress_04').atmosphaere, 'atmo_schneezug');
+    for (final MapEntry(key: kapitel, value: musik) in kapitelVerhoer.entries) {
+      expect(kapitelKlang('detektei', Kapitelszene.verhoer, kapitel: kapitel).musik, musik);
+      expect(da('musik_$musik') && da('musik_${musik}_spannung'), isTrue, reason: kapitel);
+    }
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     expect(kapitelKlang('siegel', Kapitelszene.erkunden).wechsel, isNot(contains('siegel_nacht')));
+    expect(kapitelKlang('detektei', Kapitelszene.verhoer, kapitel: 'geschichte_04').musik, 'verhoer');
     for (final nr in ['', for (var i = 1; i <= 8; i++) '$i']) {
       expect(da('stich_radio$nr'), isTrue);
     }

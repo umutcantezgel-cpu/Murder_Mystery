@@ -120,12 +120,13 @@ const Set<String> szenenNamen = {'szene_flackern', 'szene_quietschen', 'szene_ru
 const Set<String> musikMitSpannung = {'schlosskeller', 'gewoelbe', 'ravensmoor', 'nachtexpress', 'blue_palm', 'sendeschluss', 'abendfrieden', 'siegel'};
 
 /// Alle Stücke mit zweiter Spur: die der Akten und die Verhöre der Geschichte.
-const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'live', 'ohne_schnitt'};
+const Set<String> musikZweispurig = {...musikMitSpannung, 'verhoer', 'verhoer_schloss', 'verhoer_nacht', 'verhoer_garten', 'verhoer_siegel', 'verhoer_treppe', 'live', 'ohne_schnitt'};
 
-/// Viertes Stück je Akte für die langen Kapitel. Es liegt in `nacht/` statt in
-/// `musik/`, weil nur PC und Web es mitbringen: Auf Handys zählt jedes Megabyte.
-final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht'};
+/// Viertes Stück je Akte für die langen Kapitel, dazu Verhöre, die nur in einem
+/// Kapitel vorkommen. Sie liegen in `nacht/` statt in `musik/`, weil nur PC und
+/// Web sie mitbringen: Auf Handys zählt jedes Megabyte.
+final Set<String> musikNurGross = {for (final akte in musikMitSpannung) '${akte}_nacht', 'verhoer_treppe'};
 
 /// Wo `<name>.ogg` unter `assets/klang/` liegt, für Musik, Einsätze und
 /// Atmosphären.
-String musikDatei(String name) => '${musikNurGross.contains(name.replaceFirst('musik_', '')) ? 'nacht' : 'musik'}/$name.ogg';
+String musikDatei(String name) => '${musikNurGross.contains(name.replaceFirst('musik_', '').replaceFirst('_spannung', '')) ? 'nacht' : 'musik'}/$name.ogg';

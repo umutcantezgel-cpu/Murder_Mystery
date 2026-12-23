@@ -144,7 +144,8 @@ Dienstbücher), `gestaendnis` (Das ganze Blatt).
 Verhöre und Rätsel der Kapitel (`stuecke/kapitel.dart`, alle d-Moll, die Verhöre
 mit zweiter Spur): `verhoer_schloss` (Unter vier Augen), `verhoer_nacht` (Fünf
 Fragen), `verhoer_garten` (Und wo waren Sie?), `verhoer_siegel` (Im Schatten des
-Zelts), `raetsel_2` (Zettel mit Löchern), `raetsel_3` (Drei Bleistifte).
+Zelts), `verhoer_treppe` (Zwei Stufen Abstand, nur PC und Web), `raetsel_2`
+(Zettel mit Löchern), `raetsel_3` (Drei Bleistifte).
 Finale: `live` (Live auf der Tannenhöhe), `ohne_schnitt` (Ohne Schnitt).
 
 Die acht Folgen des Nachtradios (`assets/klang/stimme/nachtradio_<nr>/`) sind aus
