@@ -1,9 +1,7 @@
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../tokens.dart';
-import 'aktenmappe.dart';
 import 'zeichen.dart';
 
 import '../widgets/m_ganze_worte.dart';
@@ -17,124 +15,6 @@ export '../widgets/m_ganze_worte.dart';
 /// Ist [breite] schmal im Verhältnis zur Schriftgröße? Dann stehen Bilder über
 /// statt neben dem Text, und Ränder werden enger (320 px bei 200 % Schrift).
 bool schmalFuerSchrift(BuildContext context, double breite) => breite < 60 + 150 * MediaQuery.textScalerOf(context).scale(1);
-/// Die Uhr einer Runde: ein Ring aus Licht, der mit der Zeit kürzer wird, in der Mitte groß [fenster].
-class MTaschenuhr extends StatelessWidget {
-  const MTaschenuhr({
-    super.key,
-    required this.anteil,
-    this.sekunden = 0,
-    this.groesse = 280,
-    this.fenster,
-    this.stempel,
-  });
-
-  /// Restzeit als Anteil der vollen Zeit (1 bis 0).
-  final double anteil;
-
-  /// Laufende Sekunden; ein kleiner Punkt wandert damit außen um den Ring.
-  final int sekunden;
-
-  final double groesse;
-
-  /// Restzeit als Schrift.
-  final Widget? fenster;
-
-  /// Hinweis über der Zeit (z. B. „Pause“).
-  final Widget? stempel;
-
-  static const hoeheZuBreite = 1.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final f = MFarben.von(context);
-    final rest = anteil.clamp(0.0, 1.0);
-    return SizedBox.square(
-      dimension: groesse,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: ExcludeSemantics(
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(end: rest),
-                duration: MBewegung.normal(context),
-                curve: Curves.easeOutCubic,
-                builder: (context, a, _) => CustomPaint(
-                  painter: _RingMaler(anteil: a, sekunde: sekunden % 60, grund: f.grund, licht: rest < 0.2 ? f.signal : f.akzent, leise: f.papier),
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.all(groesse * 0.2),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (stempel != null) Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: stempel)),
-                if (fenster != null) Flexible(flex: 2, child: FittedBox(fit: BoxFit.contain, child: fenster)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RingMaler extends CustomPainter {
-  _RingMaler({required this.anteil, required this.sekunde, required this.grund, required this.licht, required this.leise});
-
-  final double anteil;
-  final int sekunde;
-  final Color grund;
-  final Color licht;
-  final Color leise;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final m = size.center(Offset.zero);
-    final r = size.shortestSide / 2;
-    canvas.drawCircle(m, r * 0.98, Paint()..color = grund.withValues(alpha: 0.72));
-    final strich = Paint()..strokeCap = StrokeCap.butt;
-    for (var i = 0; i < 60; i++) {
-      final w = i * math.pi / 30 - math.pi / 2;
-      final d = Offset(math.cos(w), math.sin(w));
-      final gross = i % 5 == 0;
-      strich
-        ..strokeWidth = gross ? 2.4 : 1
-        ..color = i == sekunde ? licht : leise.withValues(alpha: gross ? 0.5 : 0.22);
-      canvas.drawLine(m + d * (r * (gross || i == sekunde ? 0.88 : 0.905)), m + d * (r * 0.95), strich);
-    }
-    final bahn = Rect.fromCircle(center: m, radius: r * 0.78);
-    final ring = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = r * 0.085;
-    canvas.drawArc(bahn, 0, 2 * math.pi, false, ring..color = leise.withValues(alpha: 0.12));
-    if (anteil > 0.0005) canvas.drawArc(bahn, -math.pi / 2, 2 * math.pi * anteil, false, ring..color = licht);
-  }
-
-  @override
-  bool shouldRepaint(_RingMaler alt) => alt.anteil != anteil || alt.sekunde != sekunde || alt.licht != licht || alt.grund != grund;
-}
-/// Tafel für die laufende Arbeit an einer Akte ([MAktenmappe] mit weniger Rand).
-class MOffeneMappe extends StatelessWidget {
-  const MOffeneMappe({
-    super.key,
-    required this.child,
-    this.reiter,
-    this.farbe,
-    this.padding = const EdgeInsets.fromLTRB(16, 16, 16, 20),
-  });
-
-  final Widget child;
-  final String? reiter;
-  final Color? farbe;
-  final EdgeInsets padding;
-
-  @override
-  Widget build(BuildContext context) => MAktenmappe(reiter: reiter, farbe: farbe, padding: padding, child: child);
-}
-
 /// Stempelabdruck als Zeile mit echtem Text: doppelter Rahmen, Schreibmaschine
 /// in Stempelfarbe, abgenutzte Farbe. Anders als [MStempel] bleibt der Text ein
 /// gewöhnlicher Text (für Bildschirmleser und Tests in Originalschreibung) und

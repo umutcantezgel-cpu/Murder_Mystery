@@ -264,25 +264,6 @@ class PartyTafel extends StatelessWidget {
   Widget build(BuildContext context) => MTafel(padding: padding, akzent: akzent, child: child);
 }
 
-/// Kleiner Farbpunkt mit dem Farbcode einer Figur.
-class FarbPunkt extends StatelessWidget {
-  const FarbPunkt(this.farbe, {super.key, this.groesse = 14});
-  final Color farbe;
-  final double groesse;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: groesse,
-    height: groesse,
-    // Heller Rand, damit auch sehr dunkle Farbcodes auf dem dunklen Grund sichtbar sind (B7).
-    decoration: BoxDecoration(
-      color: farbe,
-      shape: BoxShape.circle,
-      border: Border.all(color: Keller.papierGedaempft, width: 1.5),
-    ),
-  );
-}
-
 /// Farben und Schriften des Themas: in einer Akte mit deren Akzent (Kerzenorange,
 /// Spukcyan, Mondblau, Messing, Neon), sonst im Grundton Kerzenmessing. Die
 /// Konstanten in [Keller] bleiben der Grundton; Bildschirme des Abends nehmen

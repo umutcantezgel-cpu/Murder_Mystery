@@ -4,9 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import '../kino.dart';
 import '../tokens.dart';
-import 'aktenmappe.dart';
 import 'blatt.dart';
 import 'material.dart';
 import 'zeichen.dart';
@@ -184,129 +182,6 @@ class _SilhouettenMaler extends CustomPainter {
 
 // ------------------------------------------------------------ Briefmarke
 
-/// Gestempelte Marke der Detektei für das Telegramm: gezähnter Rand, der
-/// Schattenriss mit Hut und ein Poststempel, der über die Kante hinausläuft.
-class MOnlineBriefmarke extends StatelessWidget {
-  const MOnlineBriefmarke({super.key, this.breite = 132});
-
-  final double breite;
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-        child: RepaintBoundary(child: CustomPaint(size: Size(breite, breite * 1.22), painter: const _BriefmarkenMaler())),
-      );
-}
-
-class _BriefmarkenMaler extends CustomPainter {
-  const _BriefmarkenMaler();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    canvas.save();
-    canvas.translate(w / 2, h / 2);
-    canvas.rotate(0.035);
-    canvas.translate(-w / 2, -h / 2);
-    // Zähnung: gleich viele Bögen je Kante, an den Ecken bleibt Papier stehen.
-    var form = Path()..addRect(Offset.zero & size);
-    final loecher = Path();
-    void kante(Offset von, Offset bis, int n) {
-      for (var i = 0; i < n; i++) {
-        loecher.addOval(Rect.fromCircle(center: Offset.lerp(von, bis, (i + 0.5) / n)!, radius: w * 0.027));
-      }
-    }
-
-    kante(Offset.zero, Offset(w, 0), 11);
-    kante(Offset(0, h), Offset(w, h), 11);
-    kante(Offset.zero, Offset(0, h), 13);
-    kante(Offset(w, 0), Offset(w, h), 13);
-    form = Path.combine(PathOperation.difference, form, loecher);
-    canvas.drawShadow(form, Colors.black, 3, true);
-    canvas.drawPath(form, Paint()..color = MRoh.karteikarte);
-    final bild = Rect.fromLTRB(w * 0.1, w * 0.1, w * 0.9, h - w * 0.1);
-    canvas.save();
-    canvas.clipRect(bild);
-    canvas.drawRect(
-      bild,
-      Paint()..shader = ui.Gradient.linear(bild.topCenter, bild.bottomCenter, const [Color(0xFF8E2B34), Color(0xFF5E1820)]),
-    );
-    // Lichtkegel einer Laterne hinter der Gestalt.
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.5, h * 0.02)
-        ..lineTo(w * 1.02, h)
-        ..lineTo(w * -0.02, h)
-        ..close(),
-      Paint()..color = MRoh.messingHell.withValues(alpha: 0.32),
-    );
-    final dunkel = Paint()..color = const Color(0xFF1F1216);
-    final m = w * 0.5;
-    canvas.drawPath(
-      Path()
-        ..moveTo(m - w * 0.36, h)
-        ..cubicTo(m - w * 0.34, h * 0.72, m - w * 0.2, h * 0.66, m - w * 0.09, h * 0.64)
-        ..lineTo(m + w * 0.09, h * 0.64)
-        ..cubicTo(m + w * 0.2, h * 0.66, m + w * 0.34, h * 0.72, m + w * 0.36, h)
-        ..close(),
-      dunkel,
-    );
-    // Hochgeschlagener Kragen.
-    canvas.drawPath(
-      Path()
-        ..moveTo(m - w * 0.17, h * 0.69)
-        ..lineTo(m - w * 0.14, h * 0.53)
-        ..lineTo(m, h * 0.62)
-        ..lineTo(m + w * 0.14, h * 0.53)
-        ..lineTo(m + w * 0.17, h * 0.69)
-        ..close(),
-      dunkel,
-    );
-    canvas.drawOval(Rect.fromCenter(center: Offset(m, h * 0.46), width: w * 0.24, height: h * 0.25), dunkel);
-    canvas.drawRRect(
-      RRect.fromRectAndCorners(Rect.fromLTRB(m - w * 0.14, h * 0.24, m + w * 0.14, h * 0.4), topLeft: Radius.circular(w * 0.06), topRight: Radius.circular(w * 0.06)),
-      dunkel,
-    );
-    canvas.drawOval(Rect.fromCenter(center: Offset(m, h * 0.4), width: w * 0.48, height: h * 0.06), dunkel);
-    canvas.drawLine(
-      Offset(m - w * 0.135, h * 0.365),
-      Offset(m + w * 0.135, h * 0.365),
-      Paint()
-        ..color = MRoh.messingMitte
-        ..strokeWidth = w * 0.022,
-    );
-    canvas.restore();
-    canvas.drawRect(
-      bild.inflate(w * 0.018),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..color = const Color(0x885E1820),
-    );
-    canvas.restore();
-
-    // Der Poststempel: zwei Ringe und Wellen nach links, über den Rand der Marke.
-    final stempel = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.017
-      ..color = const Color(0xFF1E2A44).withValues(alpha: 0.62);
-    final mitte = Offset(w * 0.06, h * 0.74);
-    canvas.drawCircle(mitte, w * 0.3, stempel);
-    canvas.drawCircle(mitte, w * 0.2, stempel..strokeWidth = w * 0.01);
-    canvas.drawLine(mitte.translate(-w * 0.19, 0), mitte.translate(w * 0.19, 0), stempel);
-    for (var i = -2; i <= 2; i++) {
-      final y = mitte.dy + i * w * 0.1;
-      final welle = Path()..moveTo(mitte.dx - w * 0.36, y);
-      for (var k = 0; k < 4; k++) {
-        welle.relativeQuadraticBezierTo(-w * 0.055, w * 0.06 * (k.isEven ? 1 : -1), -w * 0.11, 0);
-      }
-      canvas.drawPath(welle, stempel..strokeWidth = w * 0.014);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_BriefmarkenMaler alt) => false;
-}
-
 // ------------------------------------------------------------ Taschenuhr
 /// Kleiner Kreis, der zeigt: Es geht weiter, sobald alle so weit sind.
 class MOnlineTaschenuhr extends StatefulWidget {
@@ -381,93 +256,6 @@ class _UhrMaler extends CustomPainter {
 }
 
 // ------------------------------------------------------------ Platzkarte
-/// Eintrittskarte: oben der Abschnitt mit dem Code, unter der Perforation die Angaben.
-class MOnlineTicket extends StatelessWidget {
-  const MOnlineTicket({super.key, required this.abschnitt, required this.child});
-
-  final Widget abschnitt;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _Kerbstueck(unten: true, padding: const EdgeInsets.fromLTRB(22, 16, 22, 16), child: abschnitt),
-          _Kerbstueck(oben: true, padding: const EdgeInsets.fromLTRB(22, 20, 22, 22), child: child),
-        ],
-      );
-}
-class _Kerbstueck extends StatelessWidget {
-  const _Kerbstueck({required this.child, required this.padding, this.oben = false, this.unten = false});
-
-  final Widget child;
-  final EdgeInsets padding;
-  final bool oben;
-  final bool unten;
-
-  @override
-  Widget build(BuildContext context) => ClipPath(
-        clipper: _KerbenClipper(oben: oben, unten: unten),
-        child: MTafelGrund(
-          staerke: 1,
-          ton: unten ? MFarben.von(context).akzent : null,
-          child: CustomPaint(
-            foregroundPainter: oben ? _PerforationMaler(MFarben.von(context).papier) : null,
-            child: DefaultTextStyle.merge(style: MSchrift.von(context).text, child: Padding(padding: padding, child: child)),
-          ),
-        ),
-      );
-}
-
-const _kerbe = 10.0;
-
-Path _kerbenPfad(Size s, {required bool oben, required bool unten}) {
-  const r = Radius.circular(_kerbe);
-  final p = Path()..moveTo(oben ? _kerbe : 0, 0);
-  p.lineTo(oben ? s.width - _kerbe : s.width, 0);
-  if (oben) p.arcToPoint(Offset(s.width, _kerbe), radius: r, clockwise: false);
-  p.lineTo(s.width, unten ? s.height - _kerbe : s.height);
-  if (unten) p.arcToPoint(Offset(s.width - _kerbe, s.height), radius: r, clockwise: false);
-  p.lineTo(unten ? _kerbe : 0, s.height);
-  if (unten) p.arcToPoint(Offset(0, s.height - _kerbe), radius: r, clockwise: false);
-  p.lineTo(0, oben ? _kerbe : 0);
-  if (oben) p.arcToPoint(const Offset(_kerbe, 0), radius: r, clockwise: false);
-  return p..close();
-}
-
-class _KerbenClipper extends CustomClipper<Path> {
-  const _KerbenClipper({required this.oben, required this.unten});
-
-  final bool oben;
-  final bool unten;
-
-  @override
-  Path getClip(Size size) => _kerbenPfad(size, oben: oben, unten: unten);
-
-  @override
-  bool shouldReclip(covariant _KerbenClipper alt) => alt.oben != oben || alt.unten != unten;
-}
-class _PerforationMaler extends CustomPainter {
-  const _PerforationMaler(this.farbe);
-
-  final Color farbe;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = farbe.withValues(alpha: 0.45)
-      ..strokeWidth = 1.6
-      ..strokeCap = StrokeCap.round;
-    for (var x = _kerbe + 6; x < size.width - _kerbe - 6; x += 9) {
-      canvas.drawLine(Offset(x, 1.5), Offset(math.min(x + 4, size.width - _kerbe - 6), 1.5), p);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _PerforationMaler alt) => alt.farbe != farbe;
-}
-
 // ------------------------------------------------------------ Protokollstreifen
 /// Eintrag im Verlauf: was gerade gesagt oder gefunden wurde.
 class MOnlineProtokoll extends StatelessWidget {
@@ -548,30 +336,6 @@ class _KreuzMaler extends CustomPainter {
 }
 
 // ------------------------------------------------------------ Aktendeckel
-/// Antippbare Tafel mit Lichtstreifen; [reiter] steht als stumme Marke darüber.
-class MOnlineAktendeckel extends StatelessWidget {
-  const MOnlineAktendeckel({super.key, required this.child, this.reiter, this.farbe});
-
-  final Widget child;
-  final String? reiter;
-  final Color? farbe;
-
-  @override
-  Widget build(BuildContext context) => MAktenmappe(
-        farbe: farbe,
-        padding: const EdgeInsets.fromLTRB(18, 14, 16, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Stumm: Der Name des Knopfs soll nur der Inhalt sein.
-            if (reiter != null) ExcludeSemantics(child: Text(reiter!, style: MSchrift.von(context).marke)),
-            child,
-          ],
-        ),
-      );
-}
-
 // ------------------------------------------------------------ Bildzeile
 
 /// Bild und Text nebeneinander (Fotoabzug und Name), rechts optional ein
