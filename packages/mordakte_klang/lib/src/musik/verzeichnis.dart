@@ -1,5 +1,6 @@
 import 'partitur.dart';
 import 'stuecke/abendfrieden.dart';
+import 'stuecke/bahnhof.dart';
 import 'stuecke/blue_palm.dart';
 import 'stuecke/detektei.dart';
 import 'stuecke/finale.dart';
@@ -75,6 +76,9 @@ final Map<String, Partitur Function()> musikKatalog = {
   'verhoer_greta': verhoerGreta,
   'verhoer_wren': verhoerWren,
   'paris': paris,
+  'bahnhof': bahnhof,
+  'verhoer_enzo': verhoerEnzo,
+  'verhoer_zirngibl': verhoerZirngibl,
   'kontor': kontor,
   'nachtradio': nachtradio,
   'raetsel': raetsel,

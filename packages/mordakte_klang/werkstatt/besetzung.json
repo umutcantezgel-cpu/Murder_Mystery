@@ -119,6 +119,11 @@
    "nachtradio@mitternacht5": ["vera", -1, "funk"],
    "fahrer": ["michael", 2]
   },
+  "geschichte_06": {
+   "achleitner": ["jane", -1], "zirngibl": ["paul", 1.5], "moser": ["charles", -2.5, "langsam"], "fahrer": ["michael", 2],
+   "nachtradio": ["vera", -1, "nah"], "nachtradio@mitternacht6": ["vera", -1, "funk"],
+   "marlies@anruf6": ["fantine", -3, "telefon"], "marlies@ansage6": ["fantine", -3, "telefon"], "zirngibl@v_zirngibl": ["paul", 1.5, "nah"]
+  },
   "gewoelbe": {"moser": ["charles", -2.5, "langsam"]},
   "abendfrieden": {"halm": ["george", -2.5], "baumpflege": ["michael", -3, "telefon"], "chefin": ["mary", -3], "adeyemi": ["vera", 0], "bruno": ["michael", -2]},
   "abendfrieden_02": {"chefin": ["mary", -3, "telefon"]},

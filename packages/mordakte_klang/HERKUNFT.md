@@ -177,6 +177,9 @@ gerechnete Saite (`taste_faden_*`, `quelle_faden`), dazu `nadelstich`, `zettel`,
 `faden_ab` und `faden_reisst`. Die Töne der Karten ergeben das Motiv des Spiels.
 Der Bergbahnhof (`szenen_bahnhof.dart`): Triebwagen, Seilbahn, Gong, Telefon, eine
 Gans und drei Hühner, alles gerechnet, kein Tier und keine Maschine aufgenommen.
+Dazu nur auf PC und Web (`stuecke/bahnhof.dart`): `bahnhof` (Zwanzig Uhr vier, F-Dur,
+ein Ländler), `verhoer_enzo` (Nicht fragen, d-Moll) und `verhoer_zirngibl` (Es ist ein
+Kontrabass, g-Moll), beide mit zweiter Spur; neu dafür Zither, Mandoline und Fagott.
 
 Nicht in der App, sondern nur für den Trailer: `trailer` („Der Fall beginnt“,
 d-Moll, 59 s, `backen.dart trailer --wav=<Ordner>`). Musik und Sprecher mischt

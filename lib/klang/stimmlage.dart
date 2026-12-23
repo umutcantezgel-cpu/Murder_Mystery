@@ -16,6 +16,7 @@ const Map<String, Map<String, int>> stimmlagen = {
   'ravensmoor_09': {'bodkin': 80, 'nib': 107},
   'geschichte_04': {'fahrer': 104, 'hedda': 184, 'nachtradio': 170},
   'geschichte_05': {'fahrer': 104, 'nachtradio': 170, 'nachtweih': 105},
+  'geschichte_06': {'achleitner': 195, 'fahrer': 104, 'moser': 64, 'nachtradio': 170, 'zirngibl': 121},
   'abendfrieden_02': {'chefin': 158},
   'abendfrieden_07': {},
   'abendfrieden_08': {'jutta': 152},

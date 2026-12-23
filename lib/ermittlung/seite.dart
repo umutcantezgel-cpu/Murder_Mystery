@@ -942,7 +942,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
   // --- Bild --------------------------------------------------------------------
 
   @override
-  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, child: _bild(context));
+  Widget build(BuildContext context) => KapitelMusik(akte: _k.akte, kapitel: _k.id, tag: _stand.zeit == Tageszeit.tag, weiss: _stand.weiss, szene: _stand.weiss('m_vorspann') ? _klang : Kapitelszene.titel, druck: _druck, tut: _tut, child: _bild(context));
 
   Widget _bild(BuildContext context) {
     final f = MFarben.von(context);

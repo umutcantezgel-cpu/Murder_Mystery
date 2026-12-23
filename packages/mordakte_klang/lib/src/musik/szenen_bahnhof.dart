@@ -385,6 +385,79 @@ Bus _scheit(KlangZufall z) {
   return _raum(p, raum: Raum.neu(0.7, vor: 0.01, dumpf: 0.65, samen: 1073), hall: 0.2, nach: 0.6);
 }
 
+/// Zwanzig Uhr dreißig: ein Schütz fällt ab, und alles, was brummt, hört auf
+/// einmal auf. Der Getränkeautomat braucht am längsten.
+Bus _finster(KlangZufall z) {
+  final p = Float64List(_n(3.4));
+  final rausch = Filter.tief(900);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate, lampen = weich(s / 0.15) * weich((0.72 - s) / 0.006), x = zweiPi * 100 * s;
+    p[i] = lampen * (0.05 * math.sin(x) + 0.05 * math.sin(2 * x + 1) + 0.03 * math.sin(3 * x) + 0.02 * math.sin(6 * x) + 0.05 * rausch.schritt(z.rauschen()));
+  }
+  // Der Automat läuft aus: Sein Motor wird tiefer und bleibt stehen.
+  var ph = 0.0;
+  for (var i = 0; i < _n(2.4); i++) {
+    final s = i / musikRate, v = s < 0.72 ? 1.0 : weich((2.2 - s) / 1.4);
+    ph += 49 * (0.25 + 0.75 * v) / musikRate;
+    p[i] += 0.13 * weich(s / 0.15) * v * (math.sin(zweiPi * ph) + 0.6 * math.sin(2 * zweiPi * ph) + 0.4 * math.sin(4 * zweiPi * ph + 1) + 0.25 * math.sin(6 * zweiPi * ph));
+  }
+  _stoss(p, z, 0.72, 0.7, 0.012, Filter.tief(1300));
+  _moden(p, z, 0.72, 0.55, const [(118, 1, 0.13), (305, 0.7, 0.08), (870, 0.4, 0.05), (2100, 0.2, 0.03)]);
+  _moden(p, z, 2.12, 0.12, const [(92, 1, 0.09), (340, 0.7, 0.05), (1250, 0.3, 0.04)]);
+  return _raum(p, raum: Raum.neu(1.3, vor: 0.02, dumpf: 0.6, samen: 1074), hall: 0.3, nach: 1.0);
+}
+
+/// Eine Minute später: derselbe Schütz, und die Röhren überlegen es sich.
+Bus _lichtan(KlangZufall z) {
+  final p = Float64List(_n(2.4));
+  _stoss(p, z, 0.04, 0.6, 0.01, Filter.tief(1500));
+  _moden(p, z, 0.04, 0.5, const [(131, 1, 0.12), (330, 0.7, 0.08), (930, 0.4, 0.05)]);
+  final rausch = Filter.band(1900, q: 0.6);
+  const an = [(0.22, 0.27), (0.38, 0.41), (0.55, 0.66), (0.74, 9.0)];
+  for (final (ab, _) in an) {
+    _moden(p, z, ab, 0.1, const [(1650, 1, 0.03), (3420, 0.7, 0.02), (620, 0.5, 0.03)]);
+  }
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate;
+    if (!an.any((a) => s >= a.$1 && s < a.$2)) continue;
+    final x = zweiPi * 100 * s;
+    p[i] += weich((2.4 - s) / 1.1) * (0.05 * math.sin(x) + 0.05 * math.sin(2 * x + 1) + 0.03 * math.sin(3 * x) + 0.025 * math.sin(6 * x) + 0.05 * rausch.schritt(z.rauschen()));
+  }
+  return _raum(p, raum: Raum.neu(1.3, vor: 0.02, dumpf: 0.6, samen: 1075), hall: 0.28, nach: 0.9);
+}
+
+/// Die Uhr, nach der sich früher das ganze Tal gerichtet hat, macht einen Ruck.
+Bus _uhrruck(KlangZufall z) {
+  final p = Float64List(_n(1.5));
+  _moden(p, z, 0.05, 0.12, const [(1480, 1, 0.03), (3100, 0.5, 0.02)]);
+  _stoss(p, z, 0.24, 0.5, 0.005, Filter.band(950, q: 0.8));
+  _moden(p, z, 0.24, 0.6, const [(176, 1, 0.16), (428, 0.7, 0.12), (1190, 0.4, 0.09), (2650, 0.15, 0.06)]);
+  _stoss(p, z, 0.37, 0.2, 0.003, Filter.band(1500, q: 0.9));
+  _moden(p, z, 0.37, 0.16, const [(205, 1, 0.08), (690, 0.5, 0.05)]);
+  return _raum(p, raum: Raum.neu(0.9, vor: 0.014, dumpf: 0.6, samen: 1076), hall: 0.3, nach: 0.8);
+}
+
+/// Jemand putzt sich die Nase, sehr nah am Hörer.
+Bus _schneuzen(KlangZufall z) {
+  final p = Float64List(_n(2.0)), o = Schwinger(z.naechste()), rau = Wanderer(z, 45);
+  final nase = [Filter.band(560, q: 2.2), Filter.band(1350, q: 2.6)], luft = Filter.band(2100, q: 0.6), stoff = Filter.hoch(2600);
+  for (var i = 0; i < p.length; i++) {
+    final s = i / musikRate;
+    p[i] = 0.05 * stoff.schritt(z.rauschen()) * (math.exp(-math.pow((s - 0.16) / 0.09, 2)) + math.exp(-math.pow((s - 1.72) / 0.1, 2)));
+    for (final (ab, dauer, f, a) in const [(0.34, 0.42, 205.0, 1.0), (0.98, 0.55, 178.0, 0.8)]) {
+      final x = (s - ab) / dauer;
+      if (x < 0 || x > 1) continue;
+      final h = weich(x / 0.08) * weich((1 - x) / 0.35), q = o.saege(f * (1 + 0.22 * x + 0.06 * rau.schritt()));
+      p[i] += a * h * (0.55 * nase[0].schritt(q) + 0.4 * nase[1].schritt(q) + 0.35 * luft.schritt(z.rauschen()) * (0.6 + 0.4 * math.sin(zweiPi * 31 * s)));
+    }
+  }
+  // Durch vierhundert Kilometer Draht.
+  for (final f in [Filter.hoch(420), Filter.tief(2900, q: 0.8), Filter.glocke(1100, 5, q: 1.4)]) {
+    f.lauf(p);
+  }
+  return _raum(p, raum: Raum.neu(0.3, vor: 0.004, dumpf: 0.8, samen: 1077), hall: 0.06, nach: 0.3);
+}
+
 /// Was die Gans in 22 Sekunden zu sagen hat, wenn sie sich allein glaubt.
 Bus gansImKasten() {
   final z = KlangZufall(5240), b = Bus(_n(22));
@@ -449,6 +522,18 @@ Bus bahnhofsuhr() {
   _stoss(ruck, z, 0.12, 0.16, 0.003, Filter.band(1500, q: 0.9));
   b.mische(Probe.mono(ruck), _n(26.55), g: 0.9);
   return b..pegele(-31, decke: 0.8);
+}
+
+/// Der Kontrabass hat dazu eine Meinung: einmal Stroh, einmal Murmeln, einmal ein Wort.
+Bus gansRegung(int v) {
+  final z = KlangZufall(6400 + v), p = Float64List(_n(1.3));
+  _stroh(p, z, 0.02, v == 1 ? 0.7 : 0.25, 0.5);
+  final q = v == 3 ? _gansruf(z, 0.2, f: 360, bruch: 1.35, a: 0.7) : _gansmurmeln(z, v == 1 ? 1 : 3, 0.7), ab = _n(v == 1 ? 0.6 : 0.24);
+  for (var i = 0; i < q.length && ab + i < p.length; i++) {
+    p[ab + i] += q[i];
+  }
+  _imKasten(p, z);
+  return _raum(p, raum: Raum.neu(0.5, vor: 0.006, dumpf: 0.65, samen: 1078), hall: 0.16, nach: 0.3);
 }
 
 /// Ein Stück Gans als Instrument, für ein Verhör.

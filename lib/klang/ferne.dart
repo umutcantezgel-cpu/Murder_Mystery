@@ -51,6 +51,7 @@ class FerneLaute {
     'atmo_parisabend': ['hund'],
     'atmo_passage': ['tuer', 'schritte'],
     'atmo_cafe': ['tuer'],
+    'atmo_bahnhof': ['laden', 'knarz', 'kauz'],
   };
 
   /// Was von draußen kommt und im Haus leiser ist.

@@ -41,6 +41,7 @@ final Map<String, Bus Function()> stereoAtmosphaeren = {
   'atmo_gartennacht': atmoGartennacht,
   'atmo_gartenfrueh': atmoGartenfrueh,
   'atmo_museum': atmoMuseum,
+  'atmo_bahnhof': atmoBahnhof,
   'atmo_depot': atmoDepot,
   'atmo_paris': atmoParis,
   'atmo_parisabend': () => atmoParis(abend: true),
@@ -901,6 +902,54 @@ Bus atmoMuseum() {
   b.addiere(nass, 0.9);
   b.addiere(Raum.saal().hall(nass), 2.2);
   return _fertig(b, -30);
+}
+
+/// Der Wartesaal im Schnee: ein Eisenofen, der bollert, Wind an der Tür, und
+/// draußen am Vordach klappert ein Schild. Fahrplan hängt hier keiner mehr.
+Bus atmoBahnhof() {
+  final n = _n(42), z = KlangZufall(1451);
+  final boe = RingKurve(z, n, 8), zug = RingKurve(z, n, 26);
+  // Wind um ein Haus, das allein steht. Er kommt durch jede Ritze.
+  final b = _bett(n, z, [() => Filter.tief(320), () => Filter.hoch(50)], gleich: 0.4, huelle: (i) => 0.24 * (0.55 + 0.6 * boe.bei(i)));
+  b.addiere(_bett(n, z, [() => Filter.band(690, q: 2.2)], gleich: 0.2, huelle: (i) => 0.1 * math.pow(boe.bei(i), 2.6)));
+  // Der Ofen zieht: tiefes Bollern, das im Rohr hochgeht.
+  final ofen = _bett(n, z, [() => Filter.tief(150), () => Filter.glocke(74, 6, q: 2.2), () => Filter.hoch(40)], gleich: 0.8, huelle: (i) => 0.3 * (0.4 + 0.6 * zug.bei(i)));
+  var t = 0.2;
+  while (t < 41.5) {
+    final p = Float64List(_n(0.12)), f = 700 + 2600 * z.naechste(), a = math.pow(z.naechste(), 3);
+    mode(p, f, 0.5 * a, 0.01);
+    // Es knackt im Eisen, nicht im Holz.
+    if (z.naechste() < 0.12) {
+      mode(p, 1130 + 500 * z.naechste(), 0.35, 0.06);
+      mode(p, 2740, 0.14, 0.04);
+    }
+    p[0] += 0.3 * a;
+    final q = Probe.mono(p);
+    kanten(q, ein: 0.0002, aus: 0.02);
+    ofen.mische(q, _n(t), g: 0.42, lage: -0.35 + 0.1 * z.rauschen());
+    t += 0.05 + 0.9 * math.pow(z.naechste(), 2);
+  }
+  b.addiere(ofen, 0.9);
+  final fern = Bus(n);
+  // Das Schild an zwei Ketten, wenn eine Bö kommt.
+  for (final (ab, zahl) in const [(7.8, 4), (21.6, 3), (33.9, 5)]) {
+    for (var k = 0; k < zahl; k++) {
+      final p = Float64List(_n(0.5)), f = 540 + 30 * z.rauschen();
+      mode(p, f, 0.4, 0.14);
+      mode(p, f * 2.31, 0.24, 0.09);
+      mode(p, f * 4.2, 0.1, 0.05);
+      final q = Probe.mono(p);
+      kanten(q, ein: 0.0006, aus: 0.05);
+      fern.mische(q, _n(ab + 0.56 * k + 0.09 * z.naechste()), g: 0.22 * (1 - 0.13 * k), lage: 0.6);
+    }
+  }
+  fern.mische(_knarren(z, 1.2, 180), _n(14.4), g: 0.09, lage: 0.2);
+  fern.mische(_knarren(z, 0.9, 240), _n(29.2), g: 0.08, lage: -0.6);
+  fern.filtere([() => Filter.tief(1700)]);
+  b.addiere(fern, 0.8);
+  b.addiere(Raum.saal().hall(fern), 0.9);
+  b.addiere(Raum.zimmer().hall(ofen), 0.3);
+  return _fertig(b, -29);
 }
 
 /// Das Depot im Keller: Eine alte Röhre summt über den Regalen, ein Rohr

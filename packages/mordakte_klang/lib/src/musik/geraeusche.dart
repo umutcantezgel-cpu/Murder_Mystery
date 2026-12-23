@@ -8,6 +8,7 @@ import 'grund.dart';
 import 'instrumente.dart';
 import 'partitur.dart';
 import 'pult.dart';
+import 'szenen.dart' show gansRegung;
 
 part 'griffe.dart';
 

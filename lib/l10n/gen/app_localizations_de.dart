@@ -3887,6 +3887,7 @@ class LDe extends L {
       'regung_taste': 'Eine Schreibmaschine klackt',
       'regung_schere': 'Eine kleine Schere klappt zu',
       'regung_glas': 'Ein Glas wird verschoben',
+      'regung_gans': 'Im Kasten schnattert es',
       'other': '',
     });
     return '$_temp0';
