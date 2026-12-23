@@ -1,0 +1,133 @@
+// Zustellungen nach Akte 2.
+
+@post befund nach=gewoelbe
+# Das Schlimmste daran
+= The worst of it
+* Zweiter Karton, auf einem Rezeptblock
+= Second box, on a prescription pad
+Diese Hälfte lag lange auf eurer Wartebank. Der Stempel gehört Frau Doktor Yilmaz aus dem ersten Stock rechts. Den Namen des Kranken hat jemand mit abgeschnitten.
+= This half lay on your waiting bench for a long time. The stamp belongs to Dr. Yilmaz from the first floor right. The patient’s name was cut off along with the rest.
+„Ich darf Ihnen nicht sagen, für wen das war“, sagt sie. „Aber ich darf Ihnen sagen, dass ich mich seit Monaten frage, warum er mir sein Akkordeon geschenkt hat.“
+= “I’m not allowed to tell you who it was for,” she says. “But I am allowed to tell you that for months I’ve been wondering why he gave me his accordion.”
+- und das ist auch schon das Schlimmste daran.
+= and that is really the worst of it.
+- Alles Gute! Bis in zwei Jahren.
+= All the best! See you in two years.
++spur
+# Die obere Hälfte, aus dem Gedächtnis
+= The top half, from memory
+* Von einem Kegelbruder aufgeschrieben
+= Written down by a friend from the skittles club
+„Er hat uns den Zettel gezeigt. Den ganzen Abend lang. Wir haben alle nichts gesagt. Was soll man da auch sagen?“
+= “He showed us the note. All evening long. None of us said anything. What is there to say?”
+- Ihre Werte sind da.
+= Your results are in.
+- Sie müssen sich leider von etwas verabschieden,
+= I’m afraid you will have to say goodbye to something,
+- das Sie sehr lieben:
+= that you love very much:
++spur
+# Kleinanzeigen
+= Classified ads
+* Aus dem Stadtanzeiger, vier Wochen hintereinander
+= From the local paper, four weeks running
+Vier Anzeigen, eine Telefonnummer. Die Texte werden von Woche zu Woche kürzer.
+= Four ads, one telephone number. The texts get shorter from week to week.
+- Zu verschenken: Angel, wenig benutzt, viel geliebt
+= To give away: fishing rod, little used, much loved
+- Zu verschenken: Kegelkugel, sie rollt immer nach links
+= To give away: bowling ball, always rolls to the left
+- Zu verschenken: Akkordeon an musikalische Ärztin
+= To give away: accordion, to a musical doctor
+- Zu verschenken: der Rest
+= To give away: the rest
++spur
+# Der Speisezettel vom Kegelabend
+= The menu from skittles night
+* Mit Anmerkungen vom Wirt
+= With notes by the landlord
+Jeden Donnerstag dasselbe. Der Wirt schreibt dazu, wer was nimmt, damit er nicht fragen muss.
+= The same thing every Thursday. The landlord writes down who has what so that he doesn’t have to ask.
+- Hagedorn: Zwiebelsuppe, Zwiebelkuchen, danach Bauchweh
+= Hagedorn: onion soup, onion tart, stomach ache afterwards
+- Stiller: Kartoffelsalat, zweimal
+= Stiller: potato salad, twice
+- Bruns: nur Wasser, macht Diät, isst bei Stiller mit
+= Bruns: only water, on a diet, eats off Stiller’s plate
+- Seit April: Hagedorn kommt nicht mehr. Suppe wird schlecht.
+= Since April: Hagedorn has stopped coming. The soup goes off.
++spur
+# Der Aushang im Wartezimmer
+= The notice in the waiting room
+* Von Frau Doktor Yilmaz, mit einem gezeichneten Gemüse
+= By Dr. Yilmaz, with a drawing of a vegetable
+„Bauchweh nach dem Essen? Oft ist es nur eine einzige Zutat. Man lässt sie weg und wird damit hundert Jahre alt.“
+= “Stomach ache after meals? Often it is just a single ingredient. You leave it out and live to be a hundred.”
+Das gezeichnete Gemüse ist rund, hat viele Schichten und weint selbst ein bisschen.
+= The vegetable in the drawing is round, has many layers and is crying a little itself.
++schritt loesung=1
+# Wem gehört dieser Befund?
+= Whose results are these?
+- Herrn Hagedorn
+= Mr. Hagedorn’s
+- Herrn Stiller
+= Mr. Stiller’s
+- Herrn Bruns
+= Mr. Bruns’s
+- Dem Wirt
+= The landlord’s
+? Wer kommt seit April nicht mehr zum Kegeln? Und wer hatte danach immer Bauchweh?
+= Who stopped coming to skittles in April? And who always had a stomach ache afterwards?
+! Herr Hagedorn hat gelesen, dass er Abschied nehmen muss. Also hat er Abschied genommen. Von allem, der Reihe nach.
+= Mr. Hagedorn read that he would have to say goodbye. So he said goodbye. To everything, one thing after another.
++schritt loesung=4
+# Wovon sollte er sich wirklich verabschieden?
+= What was he really meant to say goodbye to?
+- Von seinem Akkordeon
+= His accordion
+- Vom Angeln
+= Fishing
+- Von seinen Freunden
+= His friends
+- Von Zwiebeln
+= Onions
+? Sieh dir das gezeichnete Gemüse an. Es hat viele Schichten.
+= Look at the vegetable in the drawing. It has many layers.
+! Zwiebelsuppe, Zwiebelkuchen, danach Bauchweh. Das war die ganze Krankheit.
+= Onion soup, onion tart, stomach ache afterwards. That was the whole illness.
++schritt loesung=2
+# Was soll Walter außer dem Blatt noch mitbringen?
+= What else should Walter take along with the sheet?
+- Eine Zwiebel, zum Abschied
+= An onion, as a farewell
+- Das Akkordeon von Frau Doktor Yilmaz
+= The accordion from Dr. Yilmaz
+- Eine Rechnung vom Stadtanzeiger
+= A bill from the local paper
+- Einen neuen Termin für nächste Woche
+= A new appointment for next week
+? Ein Mann hat alles verschenkt, was er liebt. Ein Stück davon wohnt bei euch im Haus.
+= A man gave away everything he loves. One piece of it lives in your building.
+! Frau Doktor Yilmaz hat es nie gespielt. Sie sagt, es habe sie immer so vorwurfsvoll angesehen.
+= Dr. Yilmaz never played it. She says it always looked at her so reproachfully.
++ganz
+- Ihre Werte sind da.
+= Your results are in.
+- Sie müssen sich leider von etwas verabschieden,
+= I’m afraid you will have to say goodbye to something,
+- das Sie sehr lieben: Zwiebeln,
+= that you love very much: onions,
+- und das ist auch schon das Schlimmste daran.
+= and that is really the worst of it.
+- Alles Gute! Bis in zwei Jahren.
+= All the best! See you in two years.
++antwort
+# Hans Hagedorn
+= Hans Hagedorn
+An die Detektei. Zwiebeln! Ich habe mein Testament gemacht, mein Boot verschenkt und mich bei meinem Schwager entschuldigt. Wegen Zwiebeln!
+= To the agency. Onions! I made my will, gave away my boat and apologized to my brother-in-law. Because of onions!
+Die Entschuldigung nehme ich nicht zurück, die war fällig. Die Angel hat mir der Junge von nebenan wiedergebracht. Er will nur mitkommen dürfen.
+= I’m not taking back the apology, that was overdue. The boy next door brought the fishing rod back. All he wants is to be allowed to come along.
+Am Donnerstag war ich wieder beim Kegeln. Es gab eine Suppe ohne. Alle haben sie gegessen. Keiner hat etwas gesagt. Aber diesmal war es ein gutes Nichts.
+= On Thursday I was back at skittles. There was a soup without. Everybody ate it. Nobody said anything. But this time it was a good kind of nothing.
+
