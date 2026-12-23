@@ -1847,5 +1847,22 @@
   "handgriff_tat_stimmt": "That is how it was",
   "handgriff_tipp_figur": "{name} belongs here at this time.",
   "handgriff_tipp_weg": "{name} was not here at this time.",
-  "ermittlung_luecke": "Gap"
+  "ermittlung_luecke": "Gap",
+  "handgriff_dietrich_hilfe": "Press and hold a pin, then push it up slowly.",
+  "handgriff_dietrich_locker": "This one is still loose. Another pin is stuck.",
+  "handgriff_dietrich_klick": "Click. Let go now.",
+  "handgriff_dietrich_zuweit": "Too far. A pin has dropped again.",
+  "handgriff_tipp_stift": "This pin is stuck. Push it up to the line.",
+  "handgriff_tresor_hilfe": "Turn slowly and listen for the loud click.",
+  "handgriff_tresor_code": "Dial the numbers one after another.",
+  "handgriff_tresor_rechts": "Turn right",
+  "handgriff_tresor_links": "Turn left",
+  "handgriff_tresor_nehmen": "Here",
+  "handgriff_tresor_sitzt": "The number is set. Now turn the other way.",
+  "handgriff_tresor_nichts": "Nothing clicks here. Keep looking.",
+  "handgriff_tresor_falsch": "The handle will not move. Start again.",
+  "handgriff_tresor_schnell": "Too fast. You cannot hear a thing.",
+  "handgriff_notizen": "Notes",
+  "handgriff_tipp_zahl": "Listen between {von} and {bis}.",
+  "handgriff_tipp_code": "Number {nr} is {zahl}."
 }

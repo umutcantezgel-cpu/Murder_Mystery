@@ -231,6 +231,8 @@ Was man daran versteht.
 - `gibt=` an einem Fund, einer Stelle oder einem Abdruck gilt nur, wenn man genau das gefunden hat; `gibt=` am Rätsel gilt immer.
 - Tathergang: `$ figuren: ["butler","zofe"]`, `+aussagen` mit einer `- `-Zeile je Satz und je Uhrzeit ein `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, darin der Satz zum Augenblick und Einwände mit `! butler: …`. `-` heißt „nicht hier“, wer fehlt, darf überall stehen.
 
+- Schloss: `$ handgriff: "dietrich"`, `$ stifte: 5`. Tresor: `$ handgriff: "tresor"`, `$ folge: [72, 18, 45]`, `+notizen` mit `- `-Zeilen, `+inhalt was=brief x=… y=…`.
+
 ## Tote, frühere Kapitel, Sprache
 - `tot=edmund` im Kopf: Die Figur liegt auf der Karte und spricht nicht mehr.
 - Fragt ein Kapitel nach `g_…` oder `nimmt`-Fakten, spielt der Prüfer es zweimal durch, einmal mit allem und einmal ganz ohne. Es muss beide Male zu Ende gehen.

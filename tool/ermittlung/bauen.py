@@ -133,15 +133,15 @@ def wert(v):
 
 def handgriff(d, b, felder):
     """Szene für lib/handgriffe/ aus einem Rätsel `art=handgriff`: ($-Angaben, +Teile) → (szene, Fund → Fakten)."""
-    listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze'}
+    listen = {'fund': 'funde', 'ding': 'dinge', 'zier': 'zier', 'stelle': 'stellen', 'abdruck': 'abdruecke', 'karte': 'kartei', 'platz': 'plaetze', 'inhalt': 'inhalt'}
     szene = {'titel': titel(b), 'auftrag': ' '.join(b.worte_text('')), **felder}
     funde = {}
     if szene['auftrag'] not in d.en:
         d.en[szene['auftrag']] = ' '.join(d.en[t] for t in b.worte_text(''))
     for t in b.kinder:
         zeilen = t.worte_text('')
-        if t.typ == 'aussagen':
-            szene['aussagen'] = t.worte_text('-')
+        if t.typ in ('aussagen', 'notizen'):
+            szene[t.typ] = t.worte_text('-')
             continue
         if t.typ == 'moment':
             # `+moment 23:10 butler=uhr zofe=- edmund=kamin|tisch liegt=edmund`, Text, `! butler: Einwand`
@@ -172,8 +172,9 @@ def handgriff(d, b, felder):
         if 'gibt' in t.werte:
             funde[t.id] = liste(t.werte['gibt'])
         szene.setdefault(listen[t.typ], []).append(e)
+    if szene['handgriff'] in ('tathergang', 'dietrich', 'tresor'):
+        szene.setdefault('id', b.id)
     if 'momente' in szene:
-        szene['id'] = b.id
         plaetze = {p['id'] for p in szene['plaetze']} | {'-'}
         for m in szene['momente']:
             for wer, wo in m['loesung'].items():
