@@ -1,0 +1,26 @@
+{
+ "settingId": "haus",
+ "schauplatz": "Das Haus der Detektei",
+ "datum": "heute",
+ "darstellung": {
+  "palette": {
+   "background": "#0a0a10",
+   "floor": "#6b4a30",
+   "floorAlt": "#5c3e28",
+   "wall": "#37474a",
+   "wallTop": "#56686a",
+   "trim": "#c49a4e",
+   "accent": "#d8a24a",
+   "light": "#ffd9a0",
+   "danger": "#b3263a",
+   "text": "#f3ecdf",
+   "fog": "#12141a"
+  },
+  "wetter": "snow",
+  "blitze": false,
+  "tagLicht": 0.74,
+  "nachtLicht": 0.12,
+  "ratsraum": "buero",
+  "vorlage": "content/scenarios/ravensmoor.json"
+ }
+}

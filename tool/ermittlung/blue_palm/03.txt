@@ -196,7 +196,7 @@ Es klemmte unter einer Klaviertaste. Jemand hat es von einer Schachtel gerissen.
 Such, was auf den Saiten liegt.
 = Find out what is lying on the strings.
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 $ grundfarbe: "3a2a20"
 $ licht: "dunkel"
 +fund eins was=schachtel x=34 y=40 gross=1.5 dreh=-7 farbe=c9b48a sicht=lampe
@@ -642,7 +642,7 @@ Ein altes Ding aus Messing, mit einer Glocke. Die Schublade steht offen. Sol tut
 Räum die Schublade aus, bis auf den Boden.
 = Clear out the drawer, right down to the bottom.
 $ handgriff: "nahaufnahme"
-$ grund: "holz"
+$ grund: "dielen"
 $ grundfarbe: "5b3a26"
 $ rahmen: "schublade"
 +fund schein was=zettel x=52 y=48 gross=1.3 dreh=-8 farbe=f3e9c8

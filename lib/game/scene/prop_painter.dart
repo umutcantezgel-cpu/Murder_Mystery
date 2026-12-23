@@ -269,7 +269,7 @@ class PropPainter {
     'steinkasten', 'steinwaechter', 'steintuer', 'bildwand', 'schubkarre', 'schuttwagen', 'schlaflager', 'zeitungen', 'tuchkasten', //
     'frisierstuhl', 'rasenmaeher', 'bueste', 'bueste_schal', 'bueste_nasenlos', 'kachelofen', 'heizkessel', 'fahrstuhl', 'umzugskisten', 'zettelkuehlschrank', //
     'hebelbank', 'rollenbahn', 'frachtwaage', 'basskasten', 'seilrad', 'gondel', //
-    'theatersitze', 'theatervorhang', 'himmelwand', 'pausengong', 'hollebett',
+    'theatersitze', 'theatervorhang', 'himmelwand', 'pausengong', 'hollebett', 'christbaum', 'skelett',
   };
 
   // --- Möbel ---------------------------------------------------------------

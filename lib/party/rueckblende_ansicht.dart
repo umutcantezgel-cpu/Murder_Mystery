@@ -108,7 +108,8 @@ class _RueckblendeAnsichtState extends State<RueckblendeAnsicht> {
                   ),
           ),
         ),
-        FilmTaste(text: widget.sitzung.ui('ui.rueckblende.nochmal'), icon: Icons.replay_rounded, onTap: session.neuStarten),
+        // Schmales Handy mit sehr großer Schrift: Der Knopf wird kleiner, statt aus dem Bild zu laufen.
+        Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: FilmTaste(text: widget.sitzung.ui('ui.rueckblende.nochmal'), icon: Icons.replay_rounded, onTap: session.neuStarten))),
       ],
     );
     final leiste = switch (session.regie) {

@@ -29,7 +29,7 @@ class Untergrund {
 
   void male(String grund) {
     switch (grund) {
-      case 'dielen':
+      case 'dielen' || 'holz':
         _dielen(farbe ?? const Color(0xFF6B4427), breite: 13);
       case 'parkett':
         _parkett(farbe ?? const Color(0xFF8A5A30));

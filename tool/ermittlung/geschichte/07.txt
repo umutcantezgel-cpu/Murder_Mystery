@@ -33,7 +33,7 @@ Du machst das Fenster auf, weil es dir plötzlich zu warm ist. Dann liest du: �
 = Mr. Kubin
 * Hausmeister, im guten Anzug, mit Werkzeugtasche
 = Caretaker, in his good suit, with a tool bag
-@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m
+@neu milo coat=#c8782e hair=#5b3a22 hat=none build=small outfit=suit gender=m clothing=Kapuzenpulli feature=bartlos
 # Milo
 = Milo
 * Zwölf Jahre alt, darf heute den Schnee machen

@@ -8789,4 +8789,31 @@ class LDe extends L {
   ) {
     return '$gefallen von $alleGefallen Gefallen, $bilder von $alleBilder Bildern';
   }
+
+  @override
+  String get handgriff_tisch_hilfe =>
+      'Zieh jeden auf einen Stuhl. Oder tippe erst die Person an, dann den Stuhl.';
+
+  @override
+  String handgriff_tisch_platz(String name, int nummer) {
+    return '$name, Stuhl $nummer';
+  }
+
+  @override
+  String handgriff_tisch_stuhl(int nummer) {
+    return 'Stuhl $nummer';
+  }
+
+  @override
+  String handgriff_tisch_tipp(String name) {
+    return '$name sitzt jetzt richtig.';
+  }
+
+  @override
+  String get handgriff_wenden_hilfe =>
+      'Tippe eine Karte an und nimm sie in die Hand.';
+
+  @override
+  String get handgriff_wenden_tipp =>
+      'Karten haben zwei Seiten. Wisch zur Seite, dann dreht sie sich.';
 }
