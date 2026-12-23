@@ -26,7 +26,7 @@ import 'dia_session.dart';
 ///   Fotoabzug am Rand (er hat keine Figur in der Szene).
 /// - Kein Text im Bild; [beschriftung] liest nur der Bildschirmleser.
 class DiashowAnsicht extends StatefulWidget {
-  const DiashowAnsicht({super.key, required this.daten, required this.nr, this.show, this.seiten = 3 / 2, this.detektiv, this.beschriftung, this.testUhr});
+  const DiashowAnsicht({super.key, required this.daten, required this.nr, this.show, this.seiten = 3 / 2, this.abzug = true, this.detektiv, this.beschriftung, this.testUhr});
 
   /// Die Akte; ohne [show] eine mit Diashow ([PartyDaten.diashow] gesetzt).
   final PartyDaten daten;
@@ -36,6 +36,9 @@ class DiashowAnsicht extends StatefulWidget {
 
   /// Breite zu Höhe des Bildes.
   final double seiten;
+
+  /// Ohne Abzug füllt die Szene den Platz, den sie bekommt (Pressefoto im Finale).
+  final bool abzug;
 
   /// Bild (ab 0).
   final int nr;
@@ -161,6 +164,10 @@ class _DiashowAnsichtState extends State<DiashowAnsicht> with TickerProviderStat
         ],
       ),
     );
+
+    if (!widget.abzug) {
+      return Semantics(key: const ValueKey('diashow'), container: true, image: true, label: widget.beschriftung, excludeSemantics: true, child: bild);
+    }
 
     final abzug = DecoratedBox(
       decoration: const BoxDecoration(boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 16, offset: Offset(0, 8))]),

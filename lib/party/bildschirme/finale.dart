@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../l10n/gen/app_localizations.dart';
@@ -9,6 +7,7 @@ import '../../stil/stil.dart';
 import '../erzaehler_ausgabe.dart';
 import '../party_stil.dart';
 import '../rueckblende_ansicht.dart';
+import '../rueckblendebilder.dart';
 import '../sitzung.dart';
 
 L get _de => oberflaeche;
@@ -19,7 +18,7 @@ L get _de => oberflaeche;
 ///
 /// Gestaltet als Titelseite: Zeitungskopf mit dem Namen der Akte, die
 /// Schlagzeile, der Urteilsstempel und die Rückblende als Pressefoto. Eine Akte
-/// ohne Simulation zeigt die Rückblende als Erinnerungsfoto in Sepia.
+/// ohne Simulation erzählt sie dazu als Erinnerung auf Sepiapapier.
 class FinaleBildschirm extends StatelessWidget {
   const FinaleBildschirm({super.key, required this.sitzung});
 
@@ -64,8 +63,8 @@ class FinaleBildschirm extends StatelessWidget {
 }
 
 /// Die Titelseite des Abends: Zeitungskopf, doppelte Linie, Schlagzeile (das
-/// Ende), Urteilsstempel und, bei einer Akte mit Simulation, die Rückblende als
-/// Pressefoto mit Bildunterschrift.
+/// Ende), Urteilsstempel und die Rückblende als Pressefoto mit Bildunterschrift:
+/// der Zeitraffer, bei einer Akte ohne Simulation Bilder ([RueckblendeBilder]).
 class _Titelseite extends StatelessWidget {
   const _Titelseite({required this.sitzung});
 
@@ -93,6 +92,8 @@ class _Titelseite extends StatelessWidget {
       ),
     );
     final kopf = s.kanon.fall['titel'] as String;
+    // Ohne Simulation erzählen Bilder aus der Spielwelt, was geschah.
+    final bilder = rueckblendebilder(s.daten, s.pfad);
     return MBlatt(
       samen: 57,
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
@@ -130,26 +131,12 @@ class _Titelseite extends StatelessWidget {
             const SizedBox(height: 12),
             Center(child: stempel),
           ],
-          if (s.hatRueckblende) ...[
+          if (s.hatRueckblende || bilder != null) ...[
             const SizedBox(height: 18),
-            // Pressefoto: fester Kasten, mindestens 240 px, sonst 38 % der Höhe; so
-            // beginnt der Finaltext noch über der Fußleiste (B7).
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xFF15120F),
-                border: Border.all(color: MRoh.tinte.withValues(alpha: 0.6), width: 1.2),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: SizedBox(
-                  height: math.max(240.0, MediaQuery.sizeOf(context).height * (breit ? 0.45 : 0.38)),
-                  // Eigene Ebene: Der Zeitraffer malt in jedem Bild neu, das Papier nicht.
-                  child: RepaintBoundary(child: RueckblendeAnsicht(sitzung: s)),
-                ),
-              ),
+            RueckblendeFoto(
+              unterschrift: s.ui('ui.finale.rueckblende'),
+              child: bilder == null ? RueckblendeAnsicht(sitzung: s) : RueckblendeBilder(daten: s.daten, show: bilder),
             ),
-            const SizedBox(height: 6),
-            Text(s.ui('ui.finale.rueckblende'), style: MPapierSchrift.maschine.copyWith(fontSize: 13, color: MRoh.tinteLeise)),
           ],
         ],
       ),
