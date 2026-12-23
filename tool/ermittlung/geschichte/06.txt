@@ -1,0 +1,1853 @@
+// Archivkapitel sechs, nach dem Nachtexpress: eine Kiste, die verschwindet, ohne eine Spur zu machen, und ein Mann, den niemand mitzählt.
+@kapitel minuten=90 start=unter_dem_vordach zeit=abend akte=bahnhof ende=ereignis:sechsuhr6 braucht=a4_lieferung,a4_tannenhoehe,a5_acht_bilder,a3_silvester
+# Keine Spur im Schnee
+= Not a Mark in the Snow
+* Ein Bahnhof am Ende der Strecke, eine Kiste nach oben und niemand, der es gewesen ist.
+= A station at the end of the line, a crate on its way up, and nobody who did it.
+
+@vorspann
+Donnerstag, kurz vor acht. Ihr sitzt zu fünft in einem Zug, der nur aus einem einzigen Wagen besteht. Zwischen euch steht eine Kiste.
+= Thursday, just before eight. There are five of you on a train that consists of one single carriage. Between you stands a crate.
+Sonst fährt sie allein. Blattgold, achtunddreißig Kilo, Laderampe zwei. Heute fahrt ihr einfach mit. Can hat am Schalter extra gefragt, ob das verboten ist. Es ist nicht verboten. Es hat nur noch nie jemand gefragt.
+= It normally travels alone. Goldleaf, thirty-eight kilos, loading bay two. Today you are simply going with it. Can asked at the ticket window whether that was forbidden. It isn’t. It’s just that nobody had ever asked.
+Marlies ist nicht mitgekommen. Sie hat es so schnell gesagt, dass man gar nicht fragen konnte, warum.
+= Marlies didn’t come. She said so very quickly, so that there was no time to ask her why.
+Draußen steigen die Tannen in den Schnee hinauf. Und ganz oben, wo der Wald aufhört, brennt ein Licht. Merle hat es als Erste gesehen. Seitdem redet niemand mehr.
+= Outside, the fir trees climb up into the snow. And right at the top, where the forest ends, there is a light. Merle was the first to see it. Nobody has spoken since.
+„Unterschartental“, sagt eine Frauenstimme aus dem Lautsprecher. „Endstation. Bitte alle aussteigen.“ Und dann, etwas leiser: „Danke, dass Sie mit uns gefahren sind.“
+= “Unterschartental,” says a woman’s voice from the loudspeaker. “Last stop. All change, please.” And then, a little more softly: “Thank you for travelling with us.”
+Es klingt, als hätte sie es zum letzten Mal gesagt.
+= It sounds as if she had said it for the last time.
+
+@abspann
+Freitagabend. In der Teeküche summt jemand. Es sind nur vier Töne, immer wieder dieselben: C, A, F, E. Als du hereinkommst, hört es auf.
+= Friday evening. Somebody is humming in the kitchen. It is only four notes, the same ones over and over: C, A, F, E. When you come in, it stops.
+Marlies hat die vierte Mappe schon herausgelegt. „Sendeschluss“, steht darauf, in der Schrift von Lenz. Obenauf liegt eine Fahrkarte. Einfache Fahrt, nie gelocht.
+= Marlies has already taken out the fourth folder. “Sign-Off,” it says, in Lenz’s handwriting. On top lies a railway ticket. One way, never punched.
+„Lesen Sie erst zu Ende“, sagt sie. „Und dann fragen Sie mich. Diesmal laufe ich nicht weg.“
+= “Read it to the end first,” she says. “And then ask me. This time I shan’t run away.”
+Sie bleibt wirklich sitzen. Sie hat sogar die Schuhe ausgezogen.
+= She really does stay where she is. She has even taken off her shoes.
+„Mittwoch, fünfundzwanzigster Januar neunzehnhunderteinundsechzig“, liest du. „Eisregen ist angesagt. Die Seilbahn fährt noch. Ein junger Mann am Lichtpult fragt mich, ob ich Angst im Dunkeln habe.“
+= “Wednesday, the twenty-fifth of January, nineteen sixty-one,” you read. “Freezing rain is forecast. The ropeway is still running. A young man at the lighting desk asks me whether I am afraid of the dark.”
+
+// ------------------------------------------------------------- Personen
+@neu merle coat=#1F5A3A skin=#efd0b4 hair=#8a6a45 hat=none build=normal outfit=suit gender=w
+# Merle
+= Merle
+* Liest jeden Plan, der irgendwo hängt
+= Reads every map she finds on a wall
+@neu nachtradio coat=#2a2540 hair=#6b4a3a hat=none build=slim outfit=dress gender=w
+# Marcy Ellison
+= Marcy Ellison
+* Die Stimme aus dem Radio
+= The voice on the radio
+@neu fahrer coat=#C9A227 skin=#e8c4a0 hair=#c9a15a hat=cap build=tall outfit=suit gender=m
+# Tamme
+= Tamme
+* Hat die Kiste angeschnallt
+= Has put a seat belt on the crate
+@neu moser coat=#3d5245 hair=#b9b4aa hat=cap build=broad outfit=suit gender=m
+# Moser
+= Moser
+* Polizei Unterschartental, ganz allein
+= The Unterschartental police, all of it
+
+@personen achleitner=dienstmitte enzo=am_ofen zirngibl=auf_der_bank moser=am_schalter merle=am_streckenplan fatma=an_der_waage can=am_rolltor fahrer=an_der_rollenbahn
+
+// ------------------------------------------------------------- Möbel
+@ding strom_tuer zu=m_kammer
+! Eine graue Tür mit einem Blitz. „Strom. Nicht berühren. Nicht klopfen. Nicht fragen.“ Die letzten zwei Wörter sind mit der Hand gemalt.
+= A grey door with a lightning flash on it. “Electricity. Do not touch. Do not knock. Do not ask.” The last three words have been painted on by hand.
+@ding blechtor zu=m_kammer
+! Ein Tor ohne Griff. Man bekommt nicht einmal einen Fingernagel in den Spalt. Dahinter summt es, sehr leise und sehr zufrieden.
+= A gate without a handle. You can’t even get a fingernail into the gap. There is a hum behind it, very quiet and very contented.
+@ding christbaum
+Der Baum steckt noch im Netz. Daneben steht eine offene Schachtel mit der Aufschrift „Glöckchen und Zubehör“. Auf dem Deckel klebt ein Zettel: „Lohnt sich heuer nicht mehr.“
+= The tree is still in its net. Next to it stands an open box marked “Bells and accessories”. There is a note on the lid: “Not worth it this year.”
+@ding automat
+Der Automat verkauft Nüsse, Gummibärchen und Regenhauben. Du drückst auf Nüsse. Es kommt eine Regenhaube. Sie ist hellblau und steht dir.
+= The machine sells nuts, gummy bears, and rain hoods. You press nuts. Out comes a rain hood. It is pale blue, and it suits you.
+@ding schaukelpferd
+Es steht seit siebzehn Jahren hier. Auf dem Anhänger steht: „Gefunden im Abteil für Reisende ohne Kinder.“
+= It has been here for seventeen years. The tag says: “Found in the compartment for passengers without children.”
+@ding handschuhregal
+Hundertvier einzelne Handschuhe, nach Größe geordnet. Ganz rechts liegen zwei gleiche. Dabei steht: „Haben sich hier kennengelernt.“
+= A hundred and four single gloves, sorted by size. On the far right lie two that match. The label says: “Met here.”
+@ding umzug_2
+In dem Karton liegen eine Trillerpfeife, eine Kelle und fünfunddreißig Taschenkalender. Obenauf liegt ein Zettel: „Mir. Falls jemand fragt.“
+= In the box are a whistle, a signalling disc, and thirty-five pocket diaries. On top lies a note: “Mine. In case anybody asks.”
+@ding eisschrank
+Ein Topf Suppe, ein halber Kuchen und eine Schüssel Salat. Auf der Schüssel steht: „Für B.“ Vom Salat fehlt die Hälfte. Er ist nicht geschnitten. Er ist gezupft.
+= A pot of soup, half a cake, and a bowl of lettuce. The bowl says: “For B.” Half of the lettuce is gone. It hasn’t been cut. It has been plucked.
+@ding spind
+Eine Uniformjacke in einer Folie, frisch gereinigt. In der Tasche steckt eine Eintrittskarte für ein Konzert in der Kreisstadt. Sie ist elf Jahre alt und nicht abgerissen. An dem Abend hatte ein Zug Verspätung.
+= A uniform jacket in a plastic cover, freshly cleaned. In the pocket is a ticket for a concert in the county town. It is eleven years old, and the stub hasn’t been torn off. A train was late that evening.
+@ding briefkasten
+Der Kasten wird um sechs geleert. Heute war er voll. Es war eine Karte. Darauf stand: „Bitte weiter so.“
+= The box is emptied at six. Today it was full. There was one card in it. It said: “Please keep it up.”
+
+// ------------------------------------------------------------- Fakten
+@fakt a6_kiste ding
+# Achtunddreißig Kilo
+= Thirty-eight kilos
+Die Kiste von Blattgold steht auf der Laderampe zwei. Voll mit halben Blättern, zugenagelt, gewogen. Auf dem Schein steht als Uhrzeit für die Abholung: „Halb neun.“ Nur geht heute gar kein Zug mehr.
+= The Goldleaf crate is standing on loading bay two. Full of half sheets, nailed shut, weighed. The note gives a time for collection: “Half past eight.” Only there are no more trains today.
+@fakt a6_glocke ding
+# Eine Glocke in der Kiste
+= A bell in the crate
+Fatma hat ein Glöckchen vom Christbaumschmuck an den Deckel gehängt, mit einem roten Faden. Wer diese Kiste bewegt, der klingelt.
+= Fatma has hung a little bell from the Christmas tree decorations on the lid, with a red thread. Anybody who moves this crate will jingle.
+@fakt a6_keine_spur aussage
+# Die Straße ist zu
+= The road is closed
+Seit dem ersten Schnee ist die Straße zur Tannenhöhe gesperrt. Herr Moser sieht jeden Tag nach. Seit drei Wochen gibt es dort keinen Reifen, keinen Stiefel und keinen Ski.
+= The road up to Fir Hill has been closed since the first snow. Mr. Moser checks it every day. For three weeks there hasn’t been a tyre, a boot, or a ski on it.
+@fakt a6_licht_oben aussage bleibt
+# Aber oben ist Licht
+= But there is a light up there
+Jede Nacht, bis kurz nach eins. Drei Fenster, immer dieselben. Herr Moser hat es niemandem gemeldet. Man müsste dazuschreiben, wie dort jemand hinkommt.
+= Every night, until just after one. Three windows, always the same ones. Mr. Moser hasn’t reported it to anybody. He would have to write down how anyone gets there.
+@fakt a6_vier_spuren ding
+# Vier Paar Stiefel
+= Four pairs of boots
+Vier Spuren führen durch den Schnee zur Kiste. Es sind eure. Vier Spuren führen zurück. Es sind auch eure. Eine fünfte gibt es nicht.
+= Four sets of footprints lead through the snow to the crate. They are yours. Four sets lead back. They are yours, too. There isn’t a fifth.
+@fakt a6_leerer_platz ding amRand
+# Ein leerer Sessel am Ofen
+= An empty armchair by the stove
+Der Sessel ist noch warm. Auf dem Ofen stand vorhin eine Kanne, und davor standen zwei Tassen. Die Kanne steht noch da. Von den Tassen keine.
+= The armchair is still warm. There was a pot on the stove earlier, and two cups in front of it. The pot is still there. Neither of the cups is.
+@fakt a6_rampe ding
+# Was das Blechtor verrät
+= What the metal gate gives away
+Vor dem Tor liegt eine Hand breit kein Schnee. Unter der Schiene glänzt ein Tropfen Öl, ganz frisch. Und im Spalt klemmt ein roter Faden. Die Kiste ist hier hinein. Hinter dem Tor ist aber angeblich nur Strom.
+= In front of the gate a strip as wide as a hand is free of snow. A drop of oil is shining under the rail, quite fresh. And there is a red thread caught in the gap. The crate went in here. But supposedly there is nothing behind the gate except electricity.
+@fakt a6_von_oben ding
+# Die Glocke wird leiser
+= The bell gets fainter
+Auf Cans Aufnahme quietscht eine Tür, dann ruckt etwas, dann klingelt es. Dazu kommt ein tiefes Summen, das niemand kennt. Schritte im Schnee sind keine zu hören. Und die Glocke geht nicht fort. Sie geht hinauf.
+= On Can’s recording a door squeaks, then something jolts, then there is a jingle. There is also a deep hum that nobody recognises. No footsteps in the snow. And the bell doesn’t go away. It goes up.
+@fakt a6_zeichen ding
+# Ein Zeichen zu viel
+= One symbol too many
+Der alte Streckenplan erklärt fünf Zeichen. Eines davon kommt auf der Karte nirgends vor: eine Linie mit kleinen Kästchen, „Materialseilbahn“. Am oberen Rand hört der Plan auf, und zwar mit einer sehr geraden Kante.
+= The old map of the line explains five symbols. One of them appears nowhere on the map: a line with little boxes, “goods ropeway”. At the top edge the map stops, and it stops in a very straight cut.
+@fakt a6_weg gedanke bleibt
+# Der Weg nach oben
+= The way up
+Von der Laderampe zwei fährt eine Seilbahn auf die Tannenhöhe. Sie ist nur für Fracht. Darum gibt es keine Spur im Schnee, und darum brennt dort oben Licht, obwohl die Straße zu ist.
+= A ropeway runs from loading bay two up to Fir Hill. It is for goods only. That is why there isn’t a mark in the snow, and that is why there is a light up there although the road is closed.
+@fakt a6_unsichtbar gedanke
+# Der Mann, den niemand mitzählt
+= The man nobody counts
+Auf die Frage, wer da war, sagen drei Leute: niemand. Alle drei sind an ihm vorbeigegangen, und einer hat ihm sogar die Tür aufgehalten. Er sitzt jeden Donnerstag am Ofen. Darum sieht ihn keiner mehr.
+= Asked who was there, three people say: nobody. All three of them walked past him, and one of them even held the door for him. He sits by the stove every Thursday. That is why nobody sees him any more.
+@fakt a6_vogel ding amRand
+# Sehr große Füße
+= Very large feet
+Am Ende des Bahnsteigs laufen Spuren im Kreis. Drei Zehen, dazwischen Haut. Für eine Ente sind sie zu groß. Daneben laufen Herrenschuhe, Größe vierundvierzig, ebenfalls im Kreis.
+= At the end of the platform, tracks go round in a circle. Three toes, with skin in between. They are too big for a duck. Next to them go a gentleman’s shoes, size ten, also in a circle.
+@fakt a6_brief_halb schrift
+# Ein Brief ohne Unterschrift
+= A letter without a signature
+Er lag am Mittwoch in der Dienstpost. Frau Achleitner hat ihn einmal gelesen. Danach hat sie Kartons geholt.
+= It came with the office mail on Wednesday. Ms. Achleitner read it once. After that she went to get some boxes.
+- Halt Unterschartental entfällt.
+= Unterschartental stop has been cancelled.
+- die Uhr am Montag abzuholen.
+= to collect the clock on Monday.
+- Sie in den Ruhestand zu schicken.
+= to send you into retirement.
+- vor Weihnachten sagen.
+= to tell you before Christmas.
+- so pünktlich pünktlich wie Sie.
+= “on time” as punctually as you do.
+@fakt a6_streifen schrift
+# Fundstück Nummer viertausendzwölf
+= Lost item number four thousand and twelve
+Ein schmaler Streifen Papier. Er wurde am Mittwoch im Dienstraum gefunden, gleich neben der großen Schere. Eingetragen hat ihn Frau Achleitner selbst: „Papierstreifen. Ohne Wert.“
+= A narrow strip of paper. It was found in the office on Wednesday, right next to the big scissors. Ms. Achleitner entered it herself: “Strip of paper. No value.”
+- Die Streichung am
+= The closure of the
+- Wir planen nicht mehr,
+= We no longer plan
+- Es wäre ein Fehler,
+= It would be a mistake
+- Das wollten wir Ihnen
+= We wanted
+- Niemand sagt übrigens
+= By the way, nobody says
+@fakt a6_brief_ganz schrift
+# Der ganze Brief
+= The whole letter
+Es war gar nicht das Kontor. Frau Achleitner hat den Umschlag aufgeschnitten, wie jeden Umschlag, mit der großen Schere für Paketschnur. Diesmal lag der Brief sehr weit links.
+= It wasn’t the Counting House at all. Ms. Achleitner cut open the envelope as she does every envelope, with the big scissors for parcel string. This time the letter was lying very far to the left.
+- Die Streichung am Halt Unterschartental entfällt.
+= The closure of the Unterschartental stop has been cancelled.
+- Wir planen nicht mehr, die Uhr am Montag abzuholen.
+= We no longer plan to collect the clock on Monday.
+- Es wäre ein Fehler, Sie in den Ruhestand zu schicken.
+= It would be a mistake to send you into retirement.
+- Das wollten wir Ihnen vor Weihnachten sagen.
+= We wanted to tell you before Christmas.
+- Niemand sagt übrigens so pünktlich pünktlich wie Sie.
+= By the way, nobody says “on time” as punctually as you do.
+@fakt a6_selbstgespraech aussage
+# Ein Gespräch mit einem Kontrabass
+= A conversation with a double bass
+Herr Zirngibl hat in der Küche mit jemandem geredet, der Berta heißt. Morgen nach dem Sechsuhrzug will er einer Frau etwas gestehen. Und Berta ist kein Braten. Nicht mehr.
+= Mr. Zirngibl was talking to somebody called Berta in the kitchen. Tomorrow, after the six o’clock train, he means to confess something to a woman. And Berta isn’t a roast. Not any more.
+@fakt a6_berta aussage bleibt
+# Zimmer neun
+= Room nine
+Herr Zirngibl sitzt in der Zentrale, Zimmer neun, Abteilung Streichungen. Er hat Unterschartental von der Liste genommen und den Brief geschrieben. Unterschrieben hat er nicht, denn so stand es in Aufgabe vierundneunzig. Seit elf Jahren hört er jeden Morgen ihre Stimme am Telefon.
+= Mr. Zirngibl works at head office, room nine, Closures Department. He took Unterschartental off the list and wrote the letter. He didn’t sign it, because that is what challenge ninety-four said. Every morning for eleven years he has listened to her voice on the telephone.
+@fakt a6_enzo aussage bleibt
+# Enzo fährt die Seilbahn
+= Enzo runs the ropeway
+Er war Beleuchter auf der Tannenhöhe. Als dort das Licht ausging, blieb er unten bei der Seilbahn. Jeden Donnerstag um halb neun schickt er eine Kiste hinauf. Er hat es nie verschwiegen. Es hat nur nie jemand gefragt.
+= He was the lighting man at Fir Hill. When the lights went out up there, he stayed down here with the ropeway. Every Thursday at half past eight he sends a crate up. He has never kept it secret. It’s just that nobody has ever asked.
+@fakt a6_seilbahn ding bleibt
+# Die Materialseilbahn
+= The goods ropeway
+Hinter der Tür mit dem Blitz steht ein Rad, höher als ein Mensch. Zwei Seile laufen durch ein Loch in der Wand hinaus in den Schnee. Vierhundertfünfzig Meter. Hundertzwölf Sekunden. Es klingelt, wenn oben jemand ist.
+= Behind the door with the lightning flash stands a wheel, taller than a person. Two cables run out through a hole in the wall and into the snow. Five hundred yards. A hundred and twelve seconds. It rings if there is somebody at the top.
+@fakt a6_fracht_1961 schrift bleibt
+# Frachtbuch, fünfundzwanzigster Januar
+= Freight book, the twenty-fifth of January
+Neunzehnhunderteinundsechzig, die Schrift vom alten Veit. An diesem Tag hat der Pförtner oben keinen einzigen Besuch eingetragen. Am Abend sperrte der Eisregen die Straße. Von Fracht hat keiner etwas gesagt.
+= Nineteen sixty-one, in old Veit’s handwriting. That day the porter up there didn’t enter one single visitor. In the evening the freezing rain closed the road. Nobody said anything about freight.
+- Zwei Uhr, hinauf: Eine Kiste Papier, einundsechzig Kilo. Hat sich bedankt.
+= Two o’clock, up: one crate of paper, sixty-one kilos. Said thank you.
+- Halb vier, hinunter: Dieselbe Kiste. Hatte es eilig.
+= Half past three, down: the same crate. Was in a hurry.
+@fakt a6_neun_stuehle schrift
+# Frachtbuch, dieser Herbst
+= Freight book, this autumn
+Dreimal steht dort etwas anderes als Papier. Zwei Stühle, leer. Vier Stühle, leer. Drei Stühle, leer. Milo hat richtig gezählt, und sie auch. Oben stehen jetzt neun.
+= Three times it says something other than paper. Two chairs, empty. Four chairs, empty. Three chairs, empty. Milo counted correctly, and so did she. There are nine up there now.
+@fakt a6_dame schrift bleibt
+# Achtundfünfzig Kilo
+= Fifty-eight kilos
+Marcy Ellison fährt als Fracht. Personen sind auf der Seilbahn verboten, und sie lügt nicht. Also steht sie im Buch, wie sie es wollte.
+= Marcy Ellison travels as freight. Passengers aren’t allowed on the ropeway, and she doesn’t lie. So she is in the book, just as she wanted.
+- Montag, hinunter: eine Kiste, achtundfünfzig Kilo. Fragt nach meinem Knie.
+= Monday, down: one crate, fifty-eight kilos. Asks about my knee.
+- Montag, hinauf: dieselbe. Hat Salbe mitgebracht.
+= Monday, up: the same. Brought some ointment.
+@fakt a6_zeugen schrift bleibt
+# Kommen Sie heute nicht herauf
+= Do not come up tonight
+Der Zettel lag im schwarzen Umschlag, ganz unten. Er ist nicht abgeschnitten. Du hast nachgesehen, an allen vier Seiten.
+= The note was in the black envelope, right at the bottom. It hasn’t been cut. You checked, on all four sides.
+- Kommen Sie heute nicht herauf.
+= Do not come up tonight.
+- Heute wäre es nur ein Gespräch, und ich könnte es hinterher schneiden.
+= Tonight it would only be a conversation, and I could cut it afterwards.
+- An Silvester nicht. Bringen Sie alle mit. M. E.
+= Not on New Year’s Eve. Bring everybody. M. E.
+@fakt a6_fahrkarte ding bleibt
+# Eine Fahrkarte nach Hamburg
+= A ticket to Hamburg
+Einfache Fahrt, zweite Klasse, bezahlt und nie gelocht. Sie lag am Morgen nach dem Eisregen auf dem Bahnsteig. Abgegeben von E. Rinaldi. Verloren von: „Weiß ich. Sag ich nicht.“
+= One way, second class, paid for and never punched. It was lying on the platform on the morning after the freezing rain. Handed in by E. Rinaldi. Lost by: “I know. Not telling.”
+@fakt a6_frachtschein ding bleibt
+# Ein Frachtschein für Silvester
+= A freight note for New Year’s Eve
+Ausgestellt von Enzo, gestempelt von Frau Achleitner, mit Durchschlag. Gültig am einunddreißigsten Dezember, auch bei gesperrter Straße.
+= Issued by Enzo, stamped by Ms. Achleitner, with a carbon copy. Valid on the thirty-first of December, even if the road is closed.
+- Hinauf: Zeugen, lebend, Stückzahl offen
+= Up: witnesses, live, number to be confirmed
+- Zerbrechlich. Bitte nicht stapeln.
+= Fragile. Please do not stack.
+
+@schluss a6_von_oben,a6_zeichen gibt=a6_weg
+Eine Glocke, die nach oben verschwindet, und ein Zeichen, das auf dem Plan fehlt. Du legst beides übereinander und siehst zum Blechtor. Dann siehst du höher.
+= A bell that vanishes upwards, and a symbol that is missing from the map. You put one on top of the other and look at the metal gate. Then you look higher.
+
+// ------------------------------------------------------------- Ziele
+@ziel z_ankunft6 fertig=gruss:achleitner
+# Melde dich bei der Fahrdienstleiterin.
+= Report to the stationmaster.
+? Der Dienstraum liegt links vom Wartesaal. An der Tür steht: „Kein Zutritt.“ Darunter steht: „Bitte klopfen.“
+= The office is to the left of the waiting room. The door says: “No admittance.” Below that it says: “Please knock.”
+@ziel z_leute6 fertig=gruss:enzo,gruss:zirngibl,gruss:moser
+# Drei Leute sitzen im Wartesaal, und es fährt kein Zug mehr. Worauf warten sie?
+= Three people are in the waiting room, and there are no more trains. What are they waiting for?
+? Einer steht am Schalter, einer sitzt auf der Bank und einer am Ofen.
+= One is standing at the ticket window, one is on the bench, and one is by the stove.
+@ziel z_kiste6 fertig=a6_kiste,a6_glocke
+# Sieh nach der Kiste auf der Laderampe zwei. Und sprich mit Fatma, sie hat eine Idee.
+= Check on the crate on loading bay two. And talk to Fatma, she has an idea.
+? Durch den Güterschuppen geht es auf die Rampe hinaus.
+= The way out to the loading bay is through the goods shed.
+? Fatma steht an der Waage. Frag sie, was sie da in der Hand hat.
+= Fatma is standing by the scales. Ask her what she is holding.
+@ziel z_fort6 wenn=ereignis:fort6 fertig=a6_rampe,a6_von_oben,a6_leerer_platz
+# Die Kiste ist weg, und im Schnee ist keine Spur. Sieh dir alles an, was es noch gibt.
+= The crate is gone, and there isn’t a mark in the snow. Look at everything that is left.
+? Das Blechtor neben der Rollenbahn. Leuchte ganz unten hin.
+= The metal gate next to the roller track. Shine your light right at the bottom.
+? Can nimmt neuerdings alles auf. Sein Telefon liegt auf der langen Bank.
+= Can records everything these days. His phone is lying on the long bench.
+? Und im Wartesaal ist etwas anders als vorhin. Geh einmal zum Ofen.
+= And something is different in the waiting room. Go over to the stove.
+@ziel z_zeichen6 wenn=a6_rampe,a6_von_oben fertig=a6_weg
+# Wohin fährt eine Kiste, wenn sie nicht über den Schnee fährt?
+= Where does a crate go if it doesn’t go across the snow?
+? Im Wartesaal hängt ein alter Streckenplan. Lies nicht die Karte. Lies die Erklärung der Zeichen.
+= There is an old map of the line in the waiting room. Don’t read the map. Read the list of symbols.
+? Leg dann im Notizbuch die Glocke und das Zeichen zusammen.
+= Then put the bell and the symbol together in your notebook.
+@ziel z_niemand6 wenn=ereignis:fort6 fertig=a6_unsichtbar
+# Frag alle, wer um halb neun an der Rampe war.
+= Ask everybody who was at the loading bay at half past eight.
+? Frau Achleitner, Herr Moser und Herr Zirngibl. Sie werden alle drei dasselbe sagen.
+= Ms. Achleitner, Mr. Moser, and Mr. Zirngibl. All three of them will say the same thing.
+? Auf dem Tisch mit dem Brettspiel stehen vier Figuren. Stell sie dahin, wo die Leute waren.
+= There are four pieces on the table with the board game. Put them where the people were.
+@ziel z_brief6 wenn=gruss:achleitner fertig=a6_brief_ganz
+# Frau Achleitner packt Kartons. Finde heraus, warum.
+= Ms. Achleitner is packing boxes. Find out why.
+? Auf ihrem Schreibtisch liegt ein Brief. Er fängt sehr merkwürdig an.
+= There is a letter on her desk. It begins in a very odd way.
+? Was hat sie zuletzt ins Fundbuch eingetragen?
+= What was the last thing she entered in the lost property book?
+? Lies das Fundbuch noch einmal, wenn du beides hast. Am Tresen ist Platz zum Zusammenlegen.
+= Go back to the lost property book when you have both. There is room on the counter to put them together.
+@ziel z_kasten6 wenn=ereignis:fort6 fertig=verhoer:v_zirngibl
+# Herr Zirngibl redet mit einem Kontrabass. Geh der Sache nach.
+= Mr. Zirngibl is talking to a double bass. Look into it.
+? Zwischen Küche und Wartesaal gibt es eine Durchreiche, gleich beim Schalter. Sie ist zu, aber dünn.
+= Between the kitchen and the waiting room there is a serving hatch, right by the ticket window. It is closed, but it is thin.
+? Was er da sagt, und der ganze Brief: Damit kannst du ihn fragen.
+= What he says there, and the whole letter: with those you can ask him.
+@ziel z_enzo6 wenn=a6_weg,a6_unsichtbar fertig=verhoer:v_enzo
+# Rede mit dem Mann am Ofen. Er lügt nicht. Man muss nur richtig fragen.
+= Talk to the man by the stove. He doesn’t lie. You just have to ask the right question.
+? „Hinter der Tür ist der Strom.“ Das stimmt. Aber was klemmt im Spalt?
+= “There’s electricity behind that door.” That is true. But what is caught in the gap?
+? „Da fährt kein Mensch.“ Auch das stimmt. Aber oben brennt jede Nacht ein Licht.
+= “No person travels on it.” That is true as well. But there is a light up there every night.
+@ziel z_kammer6 wenn=ereignis:kammer6 fertig=a6_fracht_1961,a6_dame,a6_neun_stuehle
+# Lies die Frachtbücher. Das ganz alte und das neue.
+= Read the freight books. The very old one and the new one.
+? Sie stehen im Regal rechts vom Rad.
+= They are on the shelf to the right of the wheel.
+? Such im alten Buch den fünfundzwanzigsten Januar. Leuchte die Zeilen ab.
+= Look for the twenty-fifth of January in the old book. Shine your light along the lines.
+@ziel z_hebel6 wenn=a6_fracht_1961,a6_dame,a6_neun_stuehle fertig=ereignis:gondel6
+# Hol die Gondel herunter. Enzo lässt dich ans Pult.
+= Bring the gondola down. Enzo is letting you use the control desk.
+? Auf dem Emailschild stehen fünf Regeln. Die sechste kennt nur Enzo: Ohne Antwort fährt hier nichts.
+= The enamel sign gives five rules. Only Enzo knows the sixth: nothing moves here without an answer.
+@ziel z_antwort6 wenn=ereignis:gondel6 fertig=a6_zeugen
+# In der Kiste liegt ein schwarzer Umschlag. Mach ihn auf.
+= There is a black envelope in the crate. Open it.
+? Die Gondel steht rechts neben dem großen Rad.
+= The gondola is to the right of the big wheel.
+@ziel z_karte6 wenn=ereignis:gondel6 fertig=a6_fahrkarte
+# Enzo will dir noch etwas sagen. Es wartet seit über sechzig Jahren im Fundbüro.
+= Enzo has something else to tell you. It has been waiting in the lost property office for more than sixty years.
+? Frag ihn nach dem Morgen nach dem Eisregen.
+= Ask him about the morning after the freezing rain.
+? Die große Truhe im Fundbüro ist nach Jahren geordnet. Ganz unten ist sie am ältesten.
+= The big chest in the lost property office is sorted by year. The oldest things are right at the bottom.
+@ziel z_gong6 wenn=ereignis:anruf6 fertig=ereignis:ansage6
+# Vor jeder Ansage kommt der Gong. Dreh ihn auf.
+= Before every announcement comes the chime. Play it.
+? Er steht neben dem Mikrofon und hat eine Kurbel.
+= It stands next to the microphone and has a crank.
+@ziel z_bericht6 wenn=ereignis:mitternacht6 fertig=bericht
+# Hilf Frau Achleitner mit der Betriebsmeldung.
+= Help Ms. Achleitner with the operations report.
+? Zum ersten Mal seit fünfunddreißig Jahren kann sie die Zeile „Bedient von“ ausfüllen.
+= For the first time in thirty-five years she can fill in the line “Operated by”.
+
+// ------------------------------------------------------------- Schauplätze
+@stelle fahrplan6 ort=am_fahrplan
+# Der Fahrplan
+= The timetable
+Früher war das eine ganze Wand. Jetzt ist es eine Zeile: „Sechs Uhr vier.“ Daneben hat jemand mit rotem Stift geschrieben: „Pünktlich.“ Das Wort steht da für alle Tage im Voraus.
+= It used to fill a whole wall. Now it is one line: “Six oh four.” Next to it somebody has written in red pencil: “On time.” It stands there for every day in advance.
++griff lautsprecher6
+# Zum Lautsprecher hinaufsehen
+= Look up at the loudspeaker
+Im Trichter sitzt eine Meise und wärmt sich. Wenn Frau Achleitner etwas ansagt, zieht sie den Kopf ein. Danach sieht sie sehr informiert aus.
+= A great tit is sitting in the horn, keeping warm. When Ms. Achleitner makes an announcement, it ducks. Afterwards it looks very well informed.
+
+@stelle ende6 ort=am_bahnsteigende
+# Wo der Bahnsteig aufhört
+= Where the platform ends
+Hinter dem letzten Licht beginnt der Wald. Man hört nur den Schnee. Und dann hört man, dass der Schnee gar nichts sagt.
+= Behind the last lamp the forest begins. All you can hear is the snow. And then you notice that the snow isn’t saying anything at all.
++griff kreis6 gibt=a6_vogel
+# Die Spuren im Kreis ansehen
+= Look at the tracks going round in a circle
+Hier ist jemand spazieren gegangen, im Kreis, dreimal. Oder besser: zu zweit. Der eine hatte Schuhe an. Der andere hatte es nicht nötig.
+= Somebody has been for a walk here, in a circle, three times. Or rather: two of them have. One was wearing shoes. The other didn’t need any.
+
+@stelle kiste6 ort=an_der_rollenbahn wenn=!ereignis:fort6
+# Die Kiste von Blattgold
+= The Goldleaf crate
+Sie steht auf einer Bahn aus kleinen Rollen, genau vor einem grauen Blechtor. Tamme hat ihr eine Decke umgelegt. „Sie hatte es bisher immer warm“, sagt er.
+= It is standing on a track of little rollers, right in front of a grey metal gate. Tamme has put a blanket round it. “She’s always been warm up to now,” he says.
++griff schein6 gibt=a6_kiste
+# Den Frachtschein lesen
+= Read the freight note
+„Handschriftliches, lose. Achtunddreißig Kilo.“ Das kleine e hängt, wie immer. In der letzten Zeile steht: „Abholung zwanzig Uhr dreißig.“ Merle hat auf dem Fahrplan nachgesehen. Um zwanzig Uhr dreißig fährt hier nichts. Um zwanzig Uhr dreißig fährt hier seit elf Jahren nichts.
+= “Handwritten items, loose. Thirty-eight kilos.” The small e is drooping, as always. The last line says: “Collection at eight thirty.” Merle has checked the timetable. Nothing leaves here at eight thirty. Nothing has left here at eight thirty for eleven years.
+
+@stelle pult6 ort=am_dienstpult wenn=gruss:achleitner
+# Ein sehr leerer Schreibtisch
+= A very empty desk
+Die Stempel sind schon verpackt. Es steht noch ein Gummibaum da, der offenbar nicht mitdarf. An seinem Topf klebt ein Zettel: „Dienstlich. Mittwochs gießen.“
+= The stamps have already been packed. A rubber plant is still there, which evidently isn’t allowed to come. There is a note on its pot: “Official property. Water on Wednesdays.”
++griff brief6 gibt=a6_brief_halb
+# Den Brief unter der Schreibtischlampe lesen
+= Read the letter under the desk lamp
+Gutes Papier, sauber getippt. Kein Absender, keine Anrede, keine Unterschrift. Und jede Zeile fängt mitten im Satz an. Links ist das Blatt sehr gerade abgeschnitten. Du spürst, wie dir kalt wird.
+= Good paper, neatly typed. No sender, no greeting, no signature. And every line begins in the middle of a sentence. On the left the sheet has been cut off very straight. You feel yourself turning cold.
++griff kalender6
+# Den Wandkalender ansehen
+= Look at the wall calendar
+Montag ist rot umrandet. Darin steht: „Uhr.“ Mehr nicht. Danach kommen lauter leere Tage. Sie hat sie alle durchgestrichen, einen nach dem anderen, mit dem Lineal.
+= Monday has a red box round it. In it, it says: “Clock.” Nothing else. After that there are only empty days. She has crossed them all out, one after another, with a ruler.
+
+@stelle fundbuch6 ort=am_fundbuch
+# Das Fundbuch
+= The lost property book
+„Alles, was hier verloren geht, wird hier gefunden“, steht vorn. „Sonst wäre es ja nicht verloren gegangen.“
+= “Everything that gets lost here gets found here,” it says at the front. “Otherwise it wouldn’t have got lost.”
++griff letzte6 gibt=a6_streifen
+# Den letzten Eintrag lesen
+= Read the last entry
+Nummer viertausendzwölf. Eingetragen am Mittwoch, um zwanzig Uhr sechs, zwei Minuten nach dem Zug. Das Fundstück klebt gleich daneben, mit einem Stück Klebeband. Es ist so schmal, dass man es für ein Lesezeichen halten könnte.
+= Number four thousand and twelve. Entered on Wednesday at six minutes past eight, two minutes after the train. The item itself is stuck right next to it with a piece of tape. It is so narrow that you might take it for a bookmark.
++griff legen6 wenn=a6_brief_halb,a6_streifen raetsel=r_brief6
+# Streifen und Brief nebeneinanderlegen
+= Put the strip and the letter side by side
+
+@raetsel r_brief6 art=zuordnen gibt=a6_brief_ganz
+# Zwei Hälften, ein Brief
+= Two halves, one letter
+Links die Satzanfänge aus dem Fundbuch, rechts die Satzenden vom Schreibtisch. Die Zeilen sind verrutscht. Aber sie wollen zueinander.
+= On the left, the beginnings from the lost property book. On the right, the endings from the desk. The lines have slipped. But they want to be together.
++links
+Die Streichung am
+= The closure of the
+Wir planen nicht mehr,
+= We no longer plan
+Es wäre ein Fehler,
+= It would be a mistake
+Das wollten wir Ihnen
+= We wanted
+Niemand sagt übrigens
+= By the way, nobody says
++rechts
+Halt Unterschartental entfällt.
+= Unterschartental stop has been cancelled.
+die Uhr am Montag abzuholen.
+= to collect the clock on Monday.
+Sie in den Ruhestand zu schicken.
+= to send you into retirement.
+vor Weihnachten sagen.
+= to tell you before Christmas.
+so pünktlich pünktlich wie Sie.
+= “on time” as punctually as you do.
+? Fang unten an. Was sagt niemand so pünktlich wie sie?
+= Start at the bottom. What does nobody say as punctually as she does?
+? Was wäre ein Fehler? Was planen sie nicht mehr?
+= What would be a mistake? What have they stopped planning?
+? Die Streichung entfällt. Der Halt also nicht.
+= It is the closure that has been cancelled. Not the stop.
+! Du liest es zweimal. Dann siehst du dir die Kante an und suchst den Hopser. Er ist nicht da. Das hier hat eine große, stumpfe Schere geschnitten, eine für Paketschnur.
+= You read it twice. Then you look at the edge and search for the little hop. It isn’t there. This was cut by a big, blunt pair of scissors, the kind for parcel string.
+! Sie hängt an einem Nagel neben dem Posteingang. Frau Achleitner hat den Umschlag aufgeschnitten. Das ist alles. Dafür braucht es kein Kontor. Das schafft man auch ganz allein.
+= They hang from a nail next to the in-tray. Ms. Achleitner cut open the envelope. That is all. You don’t need a Counting House for that. A person can manage it all by herself.
+
+@stelle ofen6 ort=am_ofen wenn=ereignis:fort6,!ereignis:wieder6 gibt=a6_leerer_platz
+# Am Ofen
+= By the stove
+Ein Scheit liegt oben auf dem Ofen statt darin, als hätte es jemand nur kurz abgelegt. Der Sessel schaukelt noch ein wenig.
+= A log is lying on top of the stove instead of inside it, as if somebody had just put it down for a moment. The armchair is still rocking a little.
+Hier saß doch jemand. Du siehst dich um. Keiner im Raum scheint etwas zu vermissen.
+= There was somebody sitting here. You look round. Nobody in the room seems to be missing anything.
+
+@stelle rampe6 ort=am_blechtor wenn=ereignis:fort6
+# Vor dem Blechtor
+= In front of the metal gate
+Die Rollenbahn ist leer. Die Decke von Tamme liegt gefaltet daneben, Ecke auf Ecke. Diebe falten nicht. Das weißt du aus Erfahrung.
+= The roller track is empty. Tamme’s blanket is lying next to it, folded, corner to corner. Thieves don’t fold. You know that from experience.
++griff knien6 raetsel=r_rampe
+# In den Schnee knien und leuchten
+= Kneel in the snow and shine your light
+
+@raetsel r_rampe art=handgriff gibt=a6_rampe
+# Eine Hand breit
+= As wide as a hand
+Sieh dir das Tor von unten an. Licht von der Seite hilft.
+= Look at the gate from below. Light from the side helps.
+$ handgriff: "nahaufnahme"
+$ grund: "schnee"
+$ licht: "dunkel"
++ding was=laub x=14 y=24 gross=1.0 dreh=30
+Ein Blatt vom letzten Herbst. Es ist als Einziges noch ganz.
+= A leaf from last autumn. It is the only one round here that is still whole.
++ding was=schuhabdruck x=86 y=78 gross=1.2 dreh=-20
+Das bist du. Du hast ein bisschen große Füße.
+= That is you. Your feet are a bit on the large side.
++fund kante6 was=schleifspur x=36 y=34 gross=1.5 dreh=4 sicht=lampe
+# Kein Schnee
+= No snow
+Eine Hand breit ist der Boden blank, am ganzen Tor entlang. Hier geht etwas auf, und zwar nach oben. Und das regelmäßig.
+= Along the whole gate a strip as wide as a hand is bare. Something opens here, and it opens upwards. And it does so regularly.
++fund oel6 was=fleck x=64 y=52 gross=1.1 sicht=lampe
+# Ein Tropfen Öl
+= A drop of oil
+Er ist noch nicht einmal in den Schnee gesunken. Jemand ölt hier etwas, und er tut es gern. Es riecht nach Fahrrad und Sonntag.
+= It hasn’t even sunk into the snow yet. Somebody oils something here, and enjoys doing it. It smells of bicycles and Sundays.
++fund faden6 was=faden x=42 y=74 gross=1.2 dreh=-12 sicht=lupe
+# Ein roter Faden
+= A red thread
+Er klemmt im Spalt und zittert, weil von innen warme Luft kommt. Es ist der Faden von Fatmas Glocke.
+= It is caught in the gap and trembling, because warm air is coming from inside. It is the thread from Fatma’s bell.
++ende
+Du drückst das Ohr an das Blech. Dahinter summt es. Und irgendwo, sehr weit oben, klingelt es ein letztes Mal.
+= You press your ear to the metal. There is a hum behind it. And somewhere, very high up, there is one last jingle.
+
+@stelle band6 ort=auf_der_bank wenn=ereignis:fort6
+# Cans Telefon
+= Can’s phone
+Es liegt auf der Bank und nimmt immer noch auf. Can hat seit Samstag beschlossen, dass ihm kein Donnerstag mehr entgeht.
+= It is lying on the bench, still recording. Since Saturday, Can has decided that no Thursday is going to get past him again.
++griff hoeren6 raetsel=r_band
+# Die eine Minute im Dunkeln anhören
+= Listen to that one minute in the dark
+
+@raetsel r_band art=handgriff gibt=a6_von_oben
+# Eine Minute, ohne Licht
+= One minute, without light
+Probier am Tisch aus, was so klingt. Was hier niemand nachmachen kann, gehört nicht zum Bahnhof.
+= Try out on the table what sounds like that. Whatever nobody here can copy doesn’t belong to the station.
+$ handgriff: "geraeusche"
+$ grund: "dielen"
++band szene_quietschen
+Es quietscht, sehr lang
+= A very long squeak
++band szene_ruck
+Etwas Schweres ruckt
+= Something heavy jolts
++band szene_tischglocke
+Ein Glöckchen
+= A little bell
++band fern_seil1 echt=ja
+Ein tiefes Summen
+= A deep hum
++ding tuer6 was=tuerchen klang=szene_quietschen
+# Die Schiebetür zum Schuppen
+= The sliding door to the shed
++ding rolle6 was=karton klang=szene_ruck
+# Eine leere Kiste auf der Rollenbahn
+= An empty crate on the roller track
++ding glocke6 was=glocke klang=szene_tischglocke
+# Die zweite Glocke aus der Schachtel
+= The second bell from the box
++ding schnee6 was=staerkebeutel klang=szene_schneeschritte
+# Schritte im Schnee
+= Footsteps in the snow
+! Ihr hört es dreimal ab. Auf dem ganzen Band ist kein einziger Schritt im Schnee.
+= You listen to it three times. On the whole recording there isn’t one single footstep in the snow.
++ding ofen6 was=zellophan klang=szene_ofen
+# Das Feuer im Ofen
+= The fire in the stove
+! Das knistert. Auf dem Band knistert nichts. Es summt.
+= That crackles. Nothing on the recording crackles. It hums.
++frage
+Wohin ist die Glocke gefahren?
+= Where did the bell go?
++antwort
+Den Bahnsteig entlang.
+= Along the platform.
+! Dann müsste man Schritte hören. Oder Räder. Oder Tamme.
+= Then you would hear footsteps. Or wheels. Or Tamme.
++antwort richtig=ja
+Hinauf.
+= Up.
++antwort
+In den Schuppen zurück.
+= Back into the shed.
+! Im Schuppen hallt es. Hier wird es nur leiser, ganz gleichmäßig, als zöge jemand daran.
+= There is an echo in the shed. Here it only gets fainter, quite evenly, as if somebody were pulling at it.
++ende
+„Noch mal“, sagt Can. Ihr hört es noch einmal, mit geschlossenen Augen. Das Glöckchen klingelt neben euch. Dann über euch. Dann über den Tannen.
+= “Again,” says Can. You listen once more, with your eyes closed. The little bell is jingling beside you. Then above you. Then above the fir trees.
+
+@stelle plan6 ort=am_streckenplan wenn=ereignis:fort6
+# Der alte Streckenplan
+= The old map of the line
+Eine Karte vom ganzen Tal, handgemalt, hinter Glas. Unterschartental ist ein roter Punkt. Jemand hat ihn über die Jahre mit dem Finger fast weggewischt. Hier wollten offenbar alle einmal hin.
+= A map of the whole valley, painted by hand, behind glass. Unterschartental is a red dot. Over the years, fingers have almost rubbed it away. Evidently everybody wanted to come here once.
++griff legende6 raetsel=r_plan
+# Die Zeichen mit der Karte vergleichen
+= Compare the symbols with the map
+
+@raetsel r_plan art=auswahl gibt=a6_zeichen
+# Fünf Zeichen
+= Five symbols
+Auf der Karte siehst du eine dicke Linie, die ins Tal hinunterläuft. Eine gestrichelte Linie führt in den Wald. Es gibt zwei kleine Häuser und eine Ente auf blauem Grund. Unten in der Ecke werden fünf Zeichen erklärt. Welches kommt auf der Karte nicht vor?
+= On the map you can see a thick line running down the valley. A dotted line leads into the forest. There are two little houses, and a duck on a blue background. Down in the corner five symbols are explained. Which one doesn’t appear on the map?
+$ loesung: [4]
++optionen
+Dicke Linie: Eisenbahn
+= Thick line: railway
+Gestrichelte Linie: Wanderweg
+= Dotted line: footpath
+Kleines Haus: Schutzhütte
+= Little house: shelter
+Linie mit Kästchen: Materialseilbahn
+= Line with little boxes: goods ropeway
+Ente: Badesee, im Winter geschlossen
+= Duck: bathing lake, closed in winter
+? Nimm jedes Zeichen einzeln und such es auf der Karte.
+= Take the symbols one at a time and look for each one on the map.
+? Die Ente ist da. Die Häuser auch.
+= The duck is there. So are the houses.
+? Auf der Karte gibt es zwei Linien. Erklärt werden drei.
+= There are two lines on the map. Three are explained.
+! „Wer malt denn ein Zeichen, das er nicht braucht?“, fragt Merle. Niemand. Man braucht es weiter oben. Und weiter oben hört der Plan auf, mit einer sehr geraden Kante.
+= “Who paints a symbol they don’t need?” asks Merle. Nobody. You need it further up. And further up the map stops, in a very straight cut.
+! Unter dem Rahmen klemmt noch eine Ecke vom fehlenden Stück. Darauf steht ein einziges halbes Wort: „höhe“.
+= Under the frame a corner of the missing piece is still stuck. It has one single half of a name on it: “Hill”.
+
+@stelle durchreiche6 ort=am_schalter wenn=ereignis:fort6
+# Die Durchreiche zur Küche
+= The hatch to the kitchen
+Früher kam hier die Suppe heraus. Jetzt ist die Klappe zu, und ein Plakat hängt darüber: „Weihnachtstombola der Zentrale. Erster Preis: eine Gans.“ Hinter der Klappe redet jemand. Er klingt, als bekäme er keine Antwort.
+= Soup used to come out of here. Now the hatch is closed, and a poster has been hung over it: “Head office Christmas raffle. First prize: a goose.” Somebody is talking behind the hatch. It sounds as if he isn’t getting an answer.
++griff ohr6 raetsel=r_wand6 gibt=a6_selbstgespraech
+# Ein Wasserglas an die Klappe halten
+= Hold a glass against the hatch
+
+@raetsel r_wand6 art=handgriff
+# Suppe gibt es nicht
+= No soup today
+Herr Zirngibl geht in der Küche auf und ab. Folge ihm mit dem Glas.
+= Mr. Zirngibl is pacing up and down in the kitchen. Follow him with the glass.
+$ handgriff: "wand"
+$ farbe: "6b7f78"
+$ holz: "7a5a3a"
++rede zirngibl wo=0.25/0.5 bis=0.4/0.45
+# Herr Zirngibl
+= Mr. Zirngibl
+Nicht so laut, Berta. Da draußen sitzt ein Polizist.
+= Not so loud, Berta. There’s a policeman sitting out there.
++rede zirngibl wichtig=ja wo=0.45/0.45 bis=0.7/0.5
+# Herr Zirngibl
+= Mr. Zirngibl
+Morgen früh sage ich es ihr. Gleich nach dem Sechsuhrzug. Vorher darf man sie nicht stören.
+= I’ll tell her tomorrow morning. Right after the six o’clock train. You mustn’t disturb her before that.
++rede zirngibl wichtig=ja wo=0.7/0.5 bis=0.8/0.6
+# Herr Zirngibl
+= Mr. Zirngibl
+Sie packt Kartons, Berta! Wieso packt sie denn Kartons? Das war doch ein schöner Brief!
+= She’s packing boxes, Berta! Why is she packing boxes? It was a nice letter!
++rede zirngibl wichtig=ja laut=0.7 wo=0.75/0.55 bis=0.5/0.6
+# Herr Zirngibl
+= Mr. Zirngibl
+Nein. Du bist kein Braten. Das haben wir geklärt. Du bist ein Geschenk.
+= No. You are not a roast. We’ve settled that. You are a present.
++rede zirngibl laut=0.6 wo=0.45/0.6 bis=0.25/0.5
+# Herr Zirngibl
+= Mr. Zirngibl
+Und wenn sie lacht, dann lacht sie eben. Du lachst ja auch nie.
+= And if she laughs, then she laughs. You never laugh, after all.
++frage
+Was hat Herr Zirngibl vor?
+= What is Mr. Zirngibl planning?
++antwort
+Er will mit der Kiste verschwinden.
+= He wants to disappear with the crate.
+! Er bleibt sogar noch bis nach dem Sechsuhrzug.
+= He is even staying until after the six o’clock train.
++antwort richtig=ja
+Er will jemandem etwas gestehen.
+= He wants to confess something to somebody.
++antwort
+Er übt für ein Konzert.
+= He is practising for a concert.
+! Aus dem Kasten kam bisher kein einziger Ton. Also kein musikalischer.
+= Not a single note has come out of that case so far. Not a musical one, that is.
+? Er läuft an der Wand entlang. Bleib mit dem Glas dicht hinter ihm.
+= He is walking along the wall. Stay close behind him with the glass.
+
+@stelle spiel6 ort=am_brettspiel wenn=thema:achleitner_wer6,thema:moser_wer6,thema:zirngibl_wer6
+# Vier Figuren
+= Four pieces
+Ein altes Brettspiel, bei dem man sich nicht ärgern soll. Es fehlen zwölf Figuren und beide Würfel. Vier Figuren sind noch da: eine rote, eine grüne, eine gelbe und eine weiße.
+= An old board game in which you aren’t supposed to get annoyed. Twelve pieces and both dice are missing. Four pieces are left: a red one, a green one, a yellow one, and a white one.
++griff stellen6 raetsel=r_niemand
+# Aufstellen, wer um halb neun wo war
+= Set out who was where at half past eight
+
+@raetsel r_niemand art=gitter gibt=a6_unsichtbar
+# Halb neun, Licht aus
+= Half past eight, lights out
+Ihr wart alle beim Suppetopf. Drei Leute haben ausgesagt, und alle drei sagen: „Niemand.“ Du hast aber vier Figuren.
+= All of you were at the soup pot. Three people have made a statement, and all three of them say: “Nobody.” But you have four pieces.
++links
+Rot, für Frau Achleitner
+= Red, for Ms. Achleitner
+Grün, für Herrn Moser
+= Green, for Mr. Moser
+Gelb, für Herrn Zirngibl
+= Yellow, for Mr. Zirngibl
+Weiß, für wen eigentlich?
+= White, for whom, exactly?
++rechts
+An der Hebelbank, eine Hand am Lichtschalter
+= At the lever bench, one hand on the light switch
+An der Schiebetür, eine Hand am Griff
+= At the sliding door, one hand on the handle
+In der Küche, beide Hände im Kasten
+= In the kitchen, both hands in the case
+Auf dem Weg durch die Schiebetür
+= On the way through the sliding door
++hinweise
+Frau Achleitner sagt: Ich bin nie weiter weg vom Lichtschalter als einen Arm lang.
+= Ms. Achleitner says: I am never more than an arm’s length away from the light switch.
+Herr Moser sagt: Ich hab nur kurz die Tür aufgehalten. Hat sich bedankt.
+= Mr. Moser says: I only held the door for a moment. Said thank you.
+Herr Zirngibl hatte danach Stroh in den Haaren.
+= Afterwards Mr. Zirngibl had straw in his hair.
+Man hält eine Tür nicht für niemanden auf.
+= You don’t hold a door open for nobody.
+? Fang mit dem Stroh an. Wo liegt in diesem Bahnhof ein großer Kasten?
+= Start with the straw. Where in this station is there a big case?
+? Herr Moser hat jemandem die Tür aufgehalten. Also gab es jemanden.
+= Mr. Moser held the door for somebody. So there was somebody.
+? Wer saß vorhin noch am Ofen, mit zwei Tassen?
+= Who was sitting by the stove earlier, with two cups?
+! Du stellst die weiße Figur in die Tür. Dann nimmst du sie wieder heraus und siehst dir das Brett an. Es fällt niemandem auf. Du stellst sie wieder hinein. Es fällt auch niemandem auf.
+= You put the white piece in the doorway. Then you take it out again and look at the board. Nobody notices. You put it back in. Nobody notices that either.
+! Der alte Mann am Ofen. Er hat euch sogar einen Platz angeboten. Und keiner von euch hat es weitergesagt.
+= The old man by the stove. He even offered you a seat. And not one of you passed it on.
+
+@stelle buch6 ort=an_den_frachtbuechern wenn=m_kammer,ereignis:kammer6
+# Die Frachtbücher
+= The freight books
+Sechsundsechzig Bände, einer für jedes Jahr. Die ersten sind vom alten Veit. Danach wird die Schrift runder, und am Rand stehen kleine Sonnen und Glühbirnen. „Damit man das Wetter weiß“, sagt Enzo.
+= Sixty-six volumes, one for every year. The first ones are old Veit’s. After that the handwriting gets rounder, and there are little suns and light bulbs in the margins. “So you know what the weather was like,” says Enzo.
++griff alt6 raetsel=r_fracht
+# Den Band von neunzehnhunderteinundsechzig aufschlagen
+= Open the volume for nineteen sixty-one
++griff herbst6 gibt=a6_neun_stuehle
+# Diesen Herbst nachlesen
+= Look up this autumn
+Papier, Papier, Papier. Dazwischen drei Zeilen, die Enzo unterstrichen hat, weil er sich so gefreut hat. „Zwei Stühle, leer. Vier Stühle, leer. Drei Stühle, leer.“ Dahinter steht: „Endlich Besuch?“
+= Paper, paper, paper. In between, three lines that Enzo has underlined because he was so pleased. “Two chairs, empty. Four chairs, empty. Three chairs, empty.” After that it says: “Visitors at last?”
+Unter dem letzten Strich steht eine Summe, sauber zusammengezählt seit dem Jahr sechsundachtzig: einundvierzig Tonnen. So viel wiegen vierzig Jahre halbe Sätze.
+= Under the last line there is a total, neatly added up since the year eighty-six: forty-one tonnes. That is how much forty years of half sentences weigh.
++griff montag6 gibt=a6_dame
+# Die Montage nachlesen
+= Look up the Mondays
+Jeden Montag seit Anfang November steht dort dieselbe Kiste. Achtundfünfzig Kilo hinunter, achtundfünfzig Kilo hinauf. „Fragt nach meinem Knie.“ Du kennst nicht viele Kisten, die nach Knien fragen.
+= Every Monday since the beginning of November the same crate is in there. Fifty-eight kilos down, fifty-eight kilos up. “Asks about my knee.” You don’t know many crates that ask about people’s knees.
++griff herr6 wenn=g_bild_mitgegeben
+# Den vergangenen Samstag nachlesen
+= Look up last Saturday
+„Ein Herr mit Sonnenhut, gerahmt, die Rückseite nach vorn. Fuhr sehr aufrecht. Hat unterwegs vermutlich geredet.“ Daneben ist eine kleine Sonne gemalt, obwohl es Nacht war.
+= “A gentleman in a sun hat, framed, back to the front. Travelled very upright. Presumably talked on the way.” Next to it a little sun has been drawn, although it was night.
+
+@raetsel r_fracht art=handgriff gibt=a6_fracht_1961
+# Januar neunzehnhunderteinundsechzig
+= January, nineteen sixty-one
+Der alte Veit schrieb mit einem sehr harten Bleistift. Leuchte die Seite ab.
+= Old Veit wrote with a very hard pencil. Shine your light along the page.
+$ handgriff: "nahaufnahme"
+$ grund: "papier"
+$ licht: "dunkel"
++ding was=zahnrad x=88 y=20 gross=0.9
+Ein Zahnrad als Lesezeichen. Es passt zu nichts. Darum darf es hier wohnen.
+= A cogwheel for a bookmark. It doesn’t fit anything. That is why it is allowed to live here.
++ding was=kruemel x=12 y=82 gross=1.0
+Kuchen, über sechzig Jahre alt. Er sieht nicht schlechter aus als der im Eisschrank.
+= Cake, more than sixty years old. It doesn’t look any worse than the one in the fridge.
++fund mittag6 was=durchdruck x=36 y=22 gross=1.2 sicht=lampe
+# Zwölf Uhr, hinauf
+= Twelve o’clock, up
+„Mittagessen für zwanzig. Ein Kronleuchter. Eine Schachtel Glühbirnen, für Rinaldi.“ Ein ganz normaler Mittwoch.
+= “Lunch for twenty. One chandelier. One box of light bulbs, for Rinaldi.” A perfectly normal Wednesday.
++fund zwei6 was=durchdruck x=62 y=42 gross=1.2 sicht=lampe
+# Zwei Uhr, hinauf
+= Two o’clock, up
+„Eine Kiste Papier, einundsechzig Kilo. Hat sich bedankt.“ Du liest den letzten Satz dreimal. Er wird nicht besser.
+= “One crate of paper, sixty-one kilos. Said thank you.” You read the last sentence three times. It doesn’t get any better.
++fund halbvier6 was=durchdruck x=36 y=62 gross=1.2 sicht=lampe
+# Halb vier, hinunter
+= Half past three, down
+„Dieselbe Kiste. Hatte es eilig.“ Da war es oben noch ein ganz gewöhnlicher Nachmittag. Der Eisregen kam erst am Abend.
+= “The same crate. Was in a hurry.” Up there it was still a perfectly ordinary afternoon. The freezing rain didn’t come until the evening.
++fund regel6 was=durchdruck x=64 y=82 gross=1.0 sicht=lampe noetig=nein
+# Am unteren Rand
+= At the bottom edge
+„Merke: Frag nie die Fracht.“ Das galt wohl dem, der nach ihm kommt. Er hieß dann Rinaldi.
+= “Remember: never ask the freight.” That was probably meant for whoever came after him. His name turned out to be Rinaldi.
++ende
+Damals hieß es, an diesem Tag sei oben niemand Fremdes gewesen. Der Pförtner hat es unterschrieben. Eine Kiste hat er nicht erwähnt. Es hat ihn ja auch keiner nach Kisten gefragt.
+= Back then they said that there hadn’t been any strangers up there that day. The porter signed it. He didn’t mention a crate. But then, nobody asked him about crates.
+
+@stelle hebel6 ort=am_steuerpult wenn=m_kammer,a6_fracht_1961,a6_dame,a6_neun_stuehle
+# Das Pult
+= The control desk
+Drei Hebel, eine Klingel, ein Emailschild. „Erst lösen. Dann läuten. Dann fahren. Dann zählen. Dann halten.“ Jemand hat mit Bleistift ein Kreuzchen gemacht, genau zwischen Läuten und Fahren.
+= Three levers, a bell, an enamel sign. “First release. Then ring. Then run. Then count. Then stop.” Somebody has pencilled in a little cross, right between ringing and running.
++griff fahren6 raetsel=r_hebel
+# Die Gondel herunterholen
+= Bring the gondola down
+
+@raetsel r_hebel art=reihe
+# Vierhundertfünfzig Meter Seil
+= Five hundred yards of cable
+Enzo steht daneben und hält die Hände auf dem Rücken. Man sieht, wie schwer ihm das fällt.
+= Enzo stands next to you, holding his hands behind his back. You can see how hard he finds it.
++teile
+Den Riegel an der Gondel lösen
+= Release the latch on the gondola
+Dreimal läuten
+= Ring three times
+Warten, bis von oben jemand antwortet
+= Wait until somebody answers from the top
+Die Bremse öffnen, ganz langsam
+= Open the brake, very slowly
+Bis hundertzwölf zählen
+= Count to a hundred and twelve
+Die Bremse wieder schließen
+= Close the brake again
+? Solange etwas fest ist, braucht man nicht zu läuten.
+= As long as something is locked, there is no point in ringing.
+? Das Kreuzchen steht zwischen Läuten und Fahren. Dort fehlt etwas auf dem Schild.
+= The little cross is between ringing and running. Something is missing from the sign there.
+? Man zählt, während sie fährt. Und wer zu früh hält, sagt Enzo, der bekommt Suppe.
+= You count while it is running. And if you stop too early, says Enzo, you get soup.
+! Du läutest dreimal. Dann hört man nur den Schnee an der Wand. Zehn Sekunden. Zwanzig. Can hält sich an Tamme fest.
+= You ring three times. Then there is only the snow against the wall. Ten seconds. Twenty. Can is holding on to Tamme.
+! Und dann läutet es zurück. Dreimal, ganz ruhig, eins nach dem anderen. Dort oben steht jemand und hat eine Hand am Seil.
+= And then it rings back. Three times, quite calmly, one after another. Somebody is standing up there with a hand on the cord.
+! enzo: Siehst du. Man muss nur läuten.
+= You see. You only have to ring.
+
+@stelle gondel6 ort=an_der_gondel wenn=ereignis:gondel6
+# Die Gondel ist da
+= The gondola is here
+Eine Blechwanne mit einem Dach aus Schnee. Darin steht eine leere Kiste. Fatmas Glöckchen hängt noch am Deckel, aber jetzt hat es eine Schleife. Daneben steht eine gespülte Tasse, und in der Tasse steckt eine Tube: „Für das Knie.“
+= A metal tub with a roof of snow. In it stands an empty crate. Fatma’s little bell is still hanging from the lid, but now it has a bow on it. Next to it stands a cup, washed, and in the cup is a tube: “For the knee.”
+Am Boden liegt ein schwarzer Umschlag. Er ist dick. Dein Name steht nicht darauf. Es steht darauf: „An alle fünf.“
+= At the bottom lies a black envelope. It is thick. Your name isn’t on it. It says: “To all five of you.”
++griff wer6 wenn=g_frage_wer gibt=m_antwort
+# „Sie wollten wissen, wer mich hätte fragen sollen.“
+= “You wanted to know who should have asked me.”
+nachtradio: Lenz. An einem Morgen im Juli, am Beckenrand. Ich hatte vier Minuten Tonband in der Tasche und wartete bis neun.
+= Lenz. One morning in July, by the pool. I had four minutes of tape in my pocket, and I waited until nine.
+nachtradio: Lenz hat mich lange angesehen. Dann sagte Lenz: „Passen Sie auf sich auf.“ Das ist ein sehr freundlicher Satz. Es ist nur keine Frage.
+= Lenz looked at me for a long time. Then Lenz said: “Take care of yourself.” That is a very kind sentence. It just isn’t a question.
+Merle liest es vor, in ihrer eigenen Stimme. Trotzdem hört ihr alle die andere.
+= Merle reads it out, in her own voice. All the same, every one of you hears the other one.
++griff warum6 wenn=g_frage_warum gibt=m_antwort
+# „Sie wollten wissen, warum ich den Brief nicht behalten habe.“
+= “You wanted to know why I didn’t keep the letter.”
+nachtradio: Weil er ganz war. Ich besitze einundvierzig Tonnen Papier, und es ist kein einziger ganzer Brief dabei.
+= Because it was whole. I own forty-one tonnes of paper, and there isn’t one whole letter among it.
+nachtradio: Er hätte sich bei mir nicht wohlgefühlt. Und ich mich nicht neben ihm.
+= It wouldn’t have been comfortable at my place. And I wouldn’t have been comfortable next to it.
+Fatma faltet das Blatt nicht wieder zusammen. Sie hält es einfach weiter fest, an beiden Rändern.
+= Fatma doesn’t fold the sheet up again. She just goes on holding it, by both edges.
++griff wie6 wenn=g_frage_wie gibt=m_antwort
+# „Sie wollten wissen, wie es mir geht.“
+= “You wanted to know how I am.”
+nachtradio: Sie sind der erste Mensch, der das auf ein Formular schreibt. Ich habe zwei Tage lang nachgesehen, ob es ein Trick ist.
+= You are the first person ever to write that on a form. I spent two days checking whether it was a trick.
+nachtradio: Müde. Warm genug. Und neugierig auf Sie. Das ist die ganze Antwort, in der richtigen Reihenfolge.
+= Tired. Warm enough. And curious about you. That is the whole answer, in the right order.
+Can räuspert sich. „Ich hab’s ja gleich gesagt“, sagt er. „Das ist sehr viel.“ Er hat etwas völlig anderes gesagt, aber heute sieht es ihm jeder nach.
+= Can clears his throat. “I said so from the start,” he says. “That is a great deal.” He had said something completely different, but today everybody lets him off.
++griff ohne6 wenn=!g_frage_wer,!g_frage_warum,!g_frage_wie gibt=m_antwort
+# Das oberste Blatt lesen
+= Read the top sheet
+nachtradio: Sie haben mir ein Bild geliehen und keine Frage dazu gestellt. Das ist sehr höflich.
+= You lent me a picture, and you didn’t ask a question about it. That is very polite.
+nachtradio: Man muss mich schon fragen. Ich fange nicht von selbst an. Das habe ich nie gelernt.
+= You really have to ask me. I don’t start on my own. I never learned how.
+Ihr seht einander an. Fünf Leute, ein Gedanke, und alle suchen nach einem Stift.
+= You all look at each other. Five people, one thought, and everybody is looking for a pen.
++griff zettel6 wenn=m_antwort gibt=a6_zeugen
+# Den Zettel ganz unten im Umschlag lesen
+= Read the note at the very bottom of the envelope
+Du liest ihn leise. Dann liest du ihn laut. Danach wird es in der Kammer so still, dass man das Rad ticken hört, während es abkühlt.
+= You read it under your breath. Then you read it aloud. After that the chamber goes so quiet that you can hear the wheel ticking as it cools down.
+merle: Sie sagt uns, wie man sie besiegt. Sie schreibt uns sogar das Datum auf.
+= She’s telling us how to beat her. She’s even writing down the date for us.
+fatma: Das ist kein Besiegen. Das ist eine Einladung.
+= That isn’t beating. That’s an invitation.
++griff salbe6
+# An der Salbe riechen
+= Smell the ointment
+Tanne und Pfefferminz. Auf der Tube klebt ein Zettel: „Zweimal täglich. Und nicht wieder auf Leitern steigen.“ Enzo steckt sie in die Brusttasche, zu drei anderen.
+= Fir and peppermint. There is a note on the tube: “Twice a day. And no more climbing ladders.” Enzo puts it in his breast pocket, with three others.
+
+@stelle truhe6 ort=fundtruhe wenn=thema:enzo_fahrkarte6
+# Die Fundtruhe
+= The lost property chest
+Schicht für Schicht gräbst du dich durch die Jahrzehnte. Ein tragbares Radio, ein einzelner Rollschuh, eine Badekappe mit Blumen. Ganz unten liegt ein Umschlag mit der Jahreszahl einundsechzig.
+= Layer by layer you dig down through the decades. A portable radio, a single roller skate, a bathing cap with flowers. Right at the bottom lies an envelope with the year sixty-one on it.
++griff umschlag6 gibt=a6_fahrkarte
+# Den Umschlag öffnen
+= Open the envelope
+Eine Fahrkarte aus fester Pappe, so sauber, als wäre sie von heute. Nur eine Ecke ist rund gerieben. Jemand hat sie an diesem Morgen sehr lange in der Hand gehalten.
+= A ticket made of stiff cardboard, as clean as if it were from today. Only one corner has been rubbed round. Somebody held it in their hand for a very long time that morning.
+„Verloren von“, steht im Fundbuch von damals. Dahinter, in der runden Schrift mit den Glühbirnen: „Weiß ich. Sag ich nicht.“
+= “Lost by,” it says in the lost property book of the time. After that, in the round handwriting with the light bulbs: “I know. Not telling.”
+
+@stelle gong6 ort=am_mikrofon wenn=ereignis:anruf6
+# Der Gong
+= The chime
+Er ist gar kein Gong. Es ist eine Spieldose in einem Holzkasten, so groß wie ein Schuhkarton. Auf dem Boden klebt ein Schild: „Dem Bahnhof zur Eröffnung der Seilbahn. Fernsehhaus Tannenhöhe.“
+= It isn’t really a chime at all. It is a musical box in a wooden case, the size of a shoebox. There is a label on the bottom: “To the station, on the opening of the ropeway. Television House, Fir Hill.”
++griff kurbel6 raetsel=r_gong
+# Die Melodie spielen
+= Play the tune
+
+@raetsel r_gong art=handgriff
+# Vor jeder Ansage
+= Before every announcement
+Marlies wartet am anderen Ende der Leitung. Sie summt leise vor. Spiel es nach.
+= Marlies is waiting at the other end of the line. She hums it softly. Play it back to her.
+$ handgriff: "klavier"
+$ instrument: "spieluhr"
+$ melodie: ["C5","A5","F5","E5:2","C5","A5","F5","E5","D5","C5:2"]
+$ tempo: 84
++ende
+Vier Töne, dann noch einmal vier. Am anderen Ende der Leitung atmet jemand ein. Das macht sie immer vor dem ersten Wort. Hedda hat es ihr beigebracht.
+= Four notes, then another four. At the other end of the line somebody breathes in. She always does that before the first word. Hedda taught her.
+
+// ------------------------------------------------------------- Gespräche
+@gespraech achleitner
+achleitner: Zwanzig Uhr vier. Pünktlich.
+= Eight oh four. On time.
+Sie sagt es zu ihrer Uhr. Dann sieht sie dich an, und man merkt, dass Reisende ihr lieber sind, wenn sie abfahren.
+= She says it to her clock. Then she looks at you, and you can tell that she prefers passengers when they are leaving.
+achleitner: Achleitner, Fahrdienstleitung. Der nächste Zug geht morgen früh um sechs Uhr vier. Sie bleiben also. Suppe gibt es um halb neun.
+= Achleitner, stationmaster. The next train is at six oh four tomorrow morning. So you’ll be staying. There is soup at half past eight.
++thema kartons6
+# Ziehen Sie um?
+= Are you moving?
+achleitner: Ich werde umgezogen. Am Montag holen sie die Uhr. Ich dachte, dann packe ich schon einmal alles ein, was danebenstand.
+= I am being moved. On Monday they are coming for the clock. I thought I might as well pack everything that used to stand next to it.
+achleitner: Es steht in dem Brief da. Ich habe ihn einmal gelesen. Einmal genügt. Ich lese auch Fahrpläne nur einmal.
+= It’s in that letter there. I have read it once. Once is enough. I only read timetables once as well.
++thema donnerstag6
+# Wer holt hier donnerstags die Kiste ab?
+= Who collects the crate here on Thursdays?
+achleitner: Um halb neun geht das Licht aus. Eine Minute lang. Wenn es wieder angeht, ist sie weg. Das ist donnerstags so.
+= At half past eight the light goes out. For one minute. When it comes back on, the crate is gone. That’s how it is on Thursdays.
+ich: Seit wann?
+= Since when?
+achleitner: Seit ich hier bin. Da war ich dreiundzwanzig.
+= Since I’ve been here. I was twenty-three then.
+ich: Und das kam Ihnen nie seltsam vor?
+= And it never seemed strange to you?
+achleitner: Am Anfang schon. Aber sie war immer pünktlich.
+= At first it did. But it was always on time.
++thema leute6
+# Wer ist heute Abend alles hier?
+= Who is here tonight?
+Sie zählt es an den Fingern ab, denn sie ist genau.
+= She counts them off on her fingers, because she is precise.
+achleitner: Der Herr Moser. Der Herr mit dem Instrument. Und ich. Das sind drei. Und jetzt Sie fünf.
+= Mr. Moser. The gentleman with the instrument. And I. That makes three. And now the five of you.
+Durch die offene Tür siehst du den Wartesaal. Am Ofen legt ein alter Mann ein Scheit nach und reibt sich die Hände.
+= Through the open door you can see the waiting room. By the stove an old man puts on another log and rubs his hands.
++thema wer6 wenn=ereignis:fort6
+# Wer war um halb neun an der Rampe?
+= Who was at the loading bay at half past eight?
+achleitner: Niemand. Ich stand hier, wie immer, eine Hand am Lichtschalter. Ich stehe da, damit ich sofort drücken kann, wenn es wiederkommt.
+= Nobody. I was standing here, as always, one hand on the light switch. I stand there so that I can press it the moment the power comes back.
+ich: Es kommt von selbst wieder?
+= It comes back by itself?
+achleitner: Ja. Aber es soll nicht glauben, dass es das allein macht.
+= Yes. But it mustn’t think it’s doing it all on its own.
++thema tor6 wenn=a6_rampe
+# Was ist hinter dem grauen Blechtor?
+= What is behind the grey metal gate?
+achleitner: Die Trafostation. Dieselbe wie hinter der Tür mit dem Blitz. Da ist der Strom drin.
+= The transformer. The same as behind the door with the lightning flash. That’s where the electricity is.
+ich: Haben Sie einen Schlüssel?
+= Do you have a key?
+achleitner: Ich nicht. Den hat immer jemand.
+= Not I. Somebody always has it.
+ich: Und wer?
+= And who?
+Sie öffnet den Mund. Dann schließt sie ihn wieder und sieht zum ersten Mal an diesem Abend unpünktlich aus.
+= She opens her mouth. Then she closes it again, and for the first time this evening she looks as if she were running late.
++zeige a6_brief_halb
+achleitner: Fünfunddreißig Jahre, und dann nicht einmal eine Unterschrift. Und zum Schluss machen sie sich noch über mich lustig. „So pünktlich pünktlich wie Sie.“ Ich habe zweimal nachgesehen, ob das ein Tippfehler ist.
+= Thirty-five years, and then not even a signature. And at the end they make fun of me as well. “As punctually as you do.” I checked twice whether that was a typing error.
++zeige a6_streifen
+achleitner: Ein Papierstreifen. Er lag unter dem Posteingang. Ich trage alles ein, was herumliegt. Wo kämen wir denn da hin.
+= A strip of paper. It was lying under the in-tray. I enter everything that is lying about. Where would we be otherwise.
++zeige a6_von_oben
+achleitner: Es summt? Das ist der Strom. Der summt donnerstags.
+= It hums? That’s the electricity. It hums on Thursdays.
++zeige a6_weg
+achleitner: Eine Seilbahn? In meinem Bahnhof? Das müsste ich doch wissen. Dafür gäbe es ein Formular.
+= A ropeway? In my station? I would surely know about that. There would be a form for it.
++zeige a6_unsichtbar
+Sie sieht durch die offene Tür zum Ofen. Sie sieht lange hin.
+= She looks through the open door towards the stove. She looks for a long time.
+achleitner: Der gehört doch zum Haus. Den zählt man nicht. Man zählt ja auch den Ofen nicht.
+= But he’s part of the building. You don’t count him. You don’t count the stove either.
+Danach sagt sie eine Weile gar nichts mehr. Dann schreibt sie etwas auf einen Zettel. Es ist eine Vier.
+= After that she says nothing at all for a while. Then she writes something on a slip of paper. It is a four.
++nichts
+achleitner: Dazu liegt mir keine Meldung vor.
+= I have no report on that.
+achleitner: Das ist nicht mein Gleis.
+= That isn’t my platform.
+
+@gespraech enzo wenn=!ereignis:kammer6
+enzo: Setz dich. Hier ist es warm. Da hinten ist es nur beleuchtet.
+= Sit down. It’s warm here. Over there it’s only lit.
+Er sagt „du“ zu dir. Er sagt es so, als hätte er es schon immer getan und nur auf dich gewartet.
+= He talks to you as if he had known you all his life and had only been waiting for you to come in.
++thema warten6
+# Worauf warten Sie?
+= What are you waiting for?
+enzo: Auf halb neun.
+= For half past eight.
+ich: Fährt da ein Zug?
+= Is there a train then?
+enzo: Nein. Ein Zug nicht.
+= No. Not a train.
+Er lächelt, als hätte er dir gerade etwas hingelegt. Du siehst nach. Da liegt nichts.
+= He smiles as if he had just put something down in front of you. You look. There is nothing there.
++thema tassen6
+# Zwei Tassen. Kommt noch jemand?
+= Two cups. Is somebody else coming?
+enzo: Kommen nicht. Trinken schon.
+= Not coming. But drinking, yes.
+Er dreht die zweite Tasse mit dem Henkel nach außen, damit man sie besser nehmen kann.
+= He turns the second cup so that its handle points outwards and is easier to take.
++thema deutsch6
+# Woher kommen Sie eigentlich?
+= Where do you come from, actually?
+enzo: Aus Verona. Vor sehr langer Zeit, für zwei Jahre. Mein Deutsch hab ich von einem Kameramann. Der kannte nur Filmtitel.
+= From Verona. A very long time ago, for two years. I learned the language from a cameraman. He only knew film titles.
+enzo: Beim Bäcker hab ich gesagt: Zwei Semmeln für ein Halleluja. Ich hab sie bekommen. Manche mögen’s heiß, hat die Bäckerin gesagt. Da war ich zu Hause.
+= At the baker’s I said: For a few rolls more. And I got them. Some like it hot, said the baker’s wife. That was when I felt at home.
++thema wo6 wenn=ereignis:wieder6
+# Wo waren Sie um halb neun?
+= Where were you at half past eight?
+enzo: Drüben.
+= Over there.
+ich: Wo ist drüben?
+= Where is over there?
+Der alte Mann lässt das Scheit sinken. Er sieht dich an, als hättest du gerade ein Licht angemacht.
+= The old man lowers the log. He looks at you as if you had just switched on a light.
+enzo: Siehst du. Das war schon die zweite Frage. Bis zur zweiten ist hier noch keiner gekommen.
+= You see. That was the second question already. Nobody here has ever made it to the second one.
++zeige a6_kiste
+enzo: Achtunddreißig. Die ist leicht. Letzte Woche waren es einundvierzig, und es war Rückenwind.
+= Thirty-eight. That’s a light one. Last week it was forty-one, and there was a tailwind.
++zeige a6_von_oben
+enzo: Das Summen? Schön, nicht? Ich hab es letztes Jahr neu gelagert.
+= The hum? Lovely, isn’t it? I put in new bearings last year.
++zeige a6_licht_oben
+enzo: Drei Fenster. Das linke flackert. Das liegt an der Fassung. Ich hab es schon gesagt, aber man lässt mich ja nicht auf die Leiter.
+= Three windows. The one on the left flickers. It’s the socket. I’ve said so, but I’m not allowed on the ladder.
++nichts
+enzo: Vom Winde verweht. Das heißt: weiß ich nicht.
+= Gone with the wind. That means: I don’t know.
+enzo: Frag anders. Dann sag ich dir was anderes.
+= Ask it differently. Then I’ll tell you something different.
+
+@gespraech enzo wenn=ereignis:kammer6
+enzo: Komm rein, komm rein. Aber nicht auf das Seil treten. Es ist empfindlich, wenn Besuch da ist.
+= Come in, come in. But don’t step on the cable. It’s sensitive when there are visitors.
++thema wielange6
+# Wie lange machen Sie das schon?
+= How long have you been doing this?
+enzo: Der alte Veit hat noch die Kulissen hinaufgefahren. Dann hat das Fernsehhaus zugemacht, und Veit wurden die Treppen zu viel. Da hab ich gesagt: Ich bleib, bis das Licht wieder angeht.
+= Old Veit was still taking up the scenery. Then the television house closed, and the stairs got too much for Veit. So I said: I’ll stay until the lights come on again.
+Er wischt mit dem Ärmel über das Rad, obwohl es glänzt.
+= He wipes the wheel with his sleeve, although it is gleaming.
+enzo: Es hat ein bisschen gedauert.
+= It took a little while.
++thema antwort6n
+# Und wer hat oben die Kisten abgenommen?
+= And who took the crates at the top?
+enzo: Keiner. Die Gondel kippt von selbst. Dreimal läuten, warten, fahren. Vierzig Jahre lang hab ich geläutet und gewartet. Es ist nie etwas gekommen.
+= Nobody. The gondola tips itself out. Ring three times, wait, run. For forty years I rang and waited. Nothing ever came.
+enzo: Und im November läutet es zurück! Ich hab mich hingesetzt. Auf den Boden. Es war kein Stuhl da.
+= And in November it rang back! I sat down. On the floor. There wasn’t a chair.
+ich: Und seitdem nehmen Sie zwei Tassen.
+= And since then you’ve been taking two cups.
+enzo: Eine trink ich hier. Eine fährt hinauf. Dann trinken wir zusammen, mit ein bisschen Abstand.
+= One I drink here. One goes up. Then we drink together, with a little distance in between.
++thema dame6
+# Wissen Sie, wer da oben ist?
+= Do you know who is up there?
+enzo: Eine Dame mit kalten Händen. Beim ersten Mal hat sie gesagt: „Fahrgäste sind verboten, steht hier. Schreiben Sie mich als Fracht.“ Da hab ich sie gewogen. Mit Hut.
+= A lady with cold hands. The first time, she said: “It says here no passengers. Put me down as freight.” So I weighed her. With her hat on.
+ich: Haben Sie gefragt, was sie dort macht?
+= Did you ask what she does there?
+enzo: Nein. Ich hab gefragt, ob es ihr oben warm genug ist. Sie hat sehr lange überlegt. Und dann hat sie gefragt, wie es meinem Knie geht.
+= No. I asked whether it was warm enough for her up there. She thought about it for a very long time. And then she asked how my knee was.
++thema fahrkarte6 wenn=ereignis:gondel6
+# Was war am Morgen nach dem Eisregen?
+= What happened on the morning after the freezing rain?
+Enzo setzt sich. Er setzt sich langsam, erst das gute Knie, dann das andere.
+= Enzo sits down. He does it slowly, first the good knee, then the other one.
+enzo: Da haben sie uns alle heruntergebracht. Der Frühzug stand da, und sie stand davor, mit einem Koffer und einer Fahrkarte. Einfache Fahrt, bis zum Meer. Sie hat ihn fahren lassen. Dann ist sie gegangen und hat sich nicht umgedreht.
+= They brought us all down. The early train was standing there, and she was standing in front of it, with a suitcase and a ticket. One way, all the way to the sea. She let it go. Then she left and didn’t turn round.
+ich: Und die Fahrkarte lag noch da.
+= And the ticket was still lying there.
+enzo: Ich hab sie abgegeben. Im Fundbüro, in der großen Truhe, ganz unten. Falls sie einmal fragt.
+= I handed it in. At the lost property office, in the big chest, right at the bottom. In case she ever asks.
+Er sieht auf seine Hände. Man muss jetzt nichts sagen, also sagt niemand etwas.
+= He looks at his hands. There is no need to say anything now, so nobody does.
++zeige a6_fracht_1961
+enzo: Ich war oben und hab meine Glühbirnen geholt. Da steigt sie aus. Eine Dame um die siebzig, sehr feine Schuhe. Veit hat gesagt, es ist Papier. Also war es Papier. Mich hat danach auch keiner gefragt, nicht einmal die Polizei.
+= I was at the top, collecting my light bulbs. And out she gets. A lady of about seventy, very fine shoes. Veit said it was paper. So it was paper. Nobody asked me about it afterwards either, not even the police.
++zeige a6_zeugen
+enzo: Silvester? Da fahr ich zweimal. Eine Stunde vorher und eine Stunde nachher. Wenn es sein muss, fahr ich zehnmal.
+= New Year’s Eve? I’ll run it twice then. An hour before and an hour after. If need be, I’ll run it ten times.
++zeige a6_fahrkarte
+Er nimmt sie nicht in die Hand. Er sieht sie nur an und rückt seine Jacke gerade.
+= He doesn’t take it. He just looks at it and straightens his jacket.
+enzo: Die ist noch gut. Die gilt bestimmt noch.
+= It’s still good. I’m sure it’s still valid.
++zeige a6_berta
+enzo: Die Gans? Die hab ich gleich gesehen. Mich fragt ja keiner.
+= The goose? I spotted her straight away. But nobody asks me.
++nichts
+enzo: Das steht in keinem Film.
+= That isn’t in any film.
+enzo: Das hat Veit gewusst. Aber Veit hat gesagt: Frag nie die Fracht.
+= Veit knew that. But Veit said: never ask the freight.
+
+@gespraech zirngibl
+zirngibl: Es ist ein Kontrabass.
+= It’s a double bass.
+Du hattest noch gar nichts gesagt.
+= You hadn’t said a word yet.
+zirngibl: Falls Sie den Kasten meinen. In der Küche. Er steht dort wegen der Wärme. Kontrabässe frieren leicht.
+= In case you mean the case. In the kitchen. It’s in there because of the warmth. Double basses catch cold easily.
++thema spielen6
+# Spielen Sie uns etwas vor?
+= Will you play us something?
+zirngibl: Auf keinen Fall! Ich meine, er ist verstimmt. Er war es schon im Zug. Er mag keine Tunnel.
+= Under no circumstances! I mean, it’s out of sorts. It was already out of sorts on the train. It doesn’t like tunnels.
++thema woher6
+# Woher kommen Sie?
+= Where have you come from?
+zirngibl: Aus der Kreisstadt. Beruflich habe ich mit Listen zu tun. Privat auch.
+= From the county town. Professionally, I deal with lists. Privately, too.
+Er sieht zur Tür des Dienstraums und rückt an seinem Schlips. Der Schlips sitzt. Herr Zirngibl nicht.
+= He looks at the door of the office and straightens his tie. The tie is sitting well. Mr. Zirngibl isn’t.
++thema wer6 wenn=ereignis:fort6
+# Haben Sie um halb neun jemanden gehört?
+= Did you hear anybody at half past eight?
+zirngibl: Niemanden. Nur die üblichen Schritte.
+= Nobody. Just the usual footsteps.
+ich: Welche üblichen Schritte?
+= What usual footsteps?
+zirngibl: Na, einer geht, einer geht weniger. Ein Knie, würde ich sagen. Der ist am Nachmittag auch schon hin und her gegangen. Aber das war niemand. Das war nur jemand.
+= Well, one step, and then not quite another. A knee, I’d say. He was going to and fro in the afternoon as well. But that wasn’t anybody. That was just somebody.
++thema stroh6 wenn=ereignis:fort6
+# Sie haben da Stroh im Haar.
+= You have some straw in your hair.
+zirngibl: Das trägt man jetzt so. In der Stadt.
+= That’s how people are wearing it now. In town.
+Aus der Küche kommt ein Geräusch. Es ist kein Ton, den man auf einem Kontrabass spielen kann.
+= A sound comes from the kitchen. It isn’t a note that can be played on a double bass.
+zirngibl: Verstimmt! Ich sagte es ja.
+= Out of sorts! I did say so.
++thema nachher6 wenn=ereignis:brief_wahl6
+# Und? Wie geht es Ihnen jetzt?
+= Well? How are you now?
+zirngibl: Sie hat „danke“ gesagt. Wissen Sie, wie sie „danke“ sagt? Genau auf die Sekunde.
+= She said “thank you”. Do you know how she says “thank you”? Right on the second.
++zeige a6_vogel
+zirngibl: Kontrabässe brauchen Auslauf. Das weiß kaum jemand.
+= Double basses need exercise. Hardly anybody knows that.
++zeige a6_brief_halb
+Er liest es und wird so weiß wie der Bahnsteig.
+= He reads it and turns as white as the platform.
+zirngibl: So hat sie das bekommen? So? Aber da fehlt doch … Ich muss kurz in die Küche.
+= That is how she got it? Like this? But there’s something … I just have to go to the kitchen.
++zeige a6_leerer_platz
+zirngibl: Der Sessel? Da sitzt doch immer niemand. Also, immer derselbe.
+= The armchair? But there’s always nobody in it. Always the same one, I mean.
++nichts
+zirngibl: Darüber führe ich keine Liste.
+= I don’t keep a list of that.
+zirngibl: Fragen Sie mich etwas anderes. Aber bitte nichts über Musik.
+= Ask me something else. But please, nothing about music.
+
+@gespraech moser
+moser: Ah. Die Detektei. Euch kenn ich doch. Ihr seid die mit dem Frühstück.
+= Ah. The agency. I know you. You’re the ones with the breakfast.
+Er tippt sich an die Mütze. Neben ihm liegt sein Fahrrad auf der Seite und taut.
+= He touches his cap. Next to him his bicycle is lying on its side, thawing.
++thema strasse6 gibt=a6_keine_spur
+# Wie kommt man auf die Tannenhöhe?
+= How do you get up to Fir Hill?
+moser: Gar nicht. Seit dem ersten Schnee ist oben alles zu. Ich seh jeden Tag nach, ob einer hinauf ist. Drei Wochen lang. Kein Reifen, kein Stiefel, kein Ski. Ein Hase, einmal. Der ist umgekehrt.
+= You don’t. Since the first snow it’s all been closed up there. I check every day to see if anyone’s gone up. For three weeks. Not a tyre, not a boot, not a ski. A hare, once. It turned back.
++thema licht6 wenn=thema:moser_strasse6 gibt=a6_licht_oben
+# Und das Licht dort oben?
+= And the light up there?
+Herr Moser sieht erst zum Fenster und dann in seine Mütze.
+= Mr. Moser looks first at the window and then into his cap.
+moser: Jede Nacht. Drei Fenster, bis kurz nach eins. Ich hab es keinem gemeldet. Im Formular steht nämlich: „Wie kam die Person dorthin?“ Und da weiß ich nicht, was ich hinschreiben soll.
+= Every night. Three windows, until just after one. I haven’t reported it to anyone. You see, the form asks: “How did the person get there?” And I don’t know what to put.
+moser: Seit ihr damals angerufen habt, fahr ich jeden Donnerstag her. Ich dacht mir halt, einer muss ja dabei sein, wenn was ist.
+= Ever since you rang up that time, I’ve been coming here every Thursday. I just thought somebody ought to be around if something happens.
++thema wer6 wenn=ereignis:fort6
+# Haben Sie um halb neun jemanden gesehen?
+= Did you see anybody at half past eight?
+moser: Niemand. Es war ja finster. Ich steh an der Schiebetür, die Suppe in der einen Hand, und halt mit der anderen kurz auf.
+= Nobody. It was pitch dark, wasn’t it. I’m standing by the sliding door, soup in one hand, and with the other I hold it open for a second.
+ich: Für wen?
+= For whom?
+moser: Na, für den, der durchwollt. Hat sich bedankt.
+= Well, for the one who wanted to get through. Said thank you.
+Er hört sich selbst zu. Man sieht richtig, wie der Satz bei ihm ankommt, mit etwas Verspätung.
+= He listens to himself. You can actually watch the sentence arrive, slightly delayed.
+moser: Jessas.
+= Good grief.
++zeige a6_rampe
+moser: Unter dem Tor durch? Das ist die Trafostation. Da steht „Nicht fragen“ drauf. Also hab ich nicht gefragt. Ich bin bei der Polizei, ich halt mich an Schilder.
+= Under the gate? That’s the transformer. It says “Do not ask” on it. So I didn’t ask. I’m with the police, I do what signs say.
++zeige a6_weg
+moser: Dann schreib ich ins Formular: „Mit der Seilbahn.“ Drei Wörter. Und ich hab drei Wochen nicht geschlafen.
+= Then I’ll put on the form: “By goods ropeway.” Three words. And I haven’t slept for three weeks.
++zeige a6_berta
+moser: Eine Gans im Kontrabasskasten. Das ist jetzt aber keine Straftat, oder? Nein. Das ist nur eng.
+= A goose in a double bass case. That isn’t an offence, is it? No. It’s just cramped.
++zeige a6_unsichtbar
+moser: Ich hab ihm die Tür aufgehalten. Und dann hab ich ausgesagt, da war keiner. Ich! Unter Kollegen nennt man das peinlich.
+= I held the door for him. And then I stated that nobody was there. Me! In the force we call that embarrassing.
++nichts
+moser: Da müsst ich in den Vorschriften schauen. Da steht es dann auch nicht.
+= I’d have to look in the regulations. And then it won’t be in there either.
+moser: Das notier ich mir. Was ich damit mach, weiß ich noch nicht.
+= I’ll make a note of that. What I’ll do with it, I don’t know yet.
+
+@gespraech merle
+merle: Ich war noch nie an einem Ort, an dem die Strecke aufhört. Ich dachte immer, sie hört nirgends auf. Sie wird nur weniger.
+= I’ve never been to a place where the line ends. I always thought it doesn’t end anywhere. It just gets thinner.
++thema brief6m wenn=a6_brief_halb
+# Der Brief ist links abgeschnitten.
+= The letter has been cut off on the left.
+merle: Sag nicht, dass es schon wieder das Kontor war. Ich habe mich gerade erst an den Schnee gewöhnt.
+= Don’t tell me it was the Counting House again. I’ve only just got used to the snow.
+merle: Obwohl. Etwas stimmt nicht. Das Kontor lässt die Hälfte übrig, die am meisten wehtut. Hier ist einfach nur links weg.
+= Although. Something isn’t right. The Counting House leaves the half that hurts most. Here it’s just the left that’s gone.
++thema radio6m
+# Weißt du, was heute die Aufgabe war?
+= Do you know what the challenge is this week?
+merle: Nummer vierundneunzig. „Schreibt jemandem einen Brief und unterschreibt nicht. Und dann fragt ihn, von wem er wohl sein könnte.“ Can hat mir einen geschrieben. Er hat „Liebe Kollegin, von Can“ daruntergesetzt.
+= Number ninety-four. “Write somebody a letter and don’t sign it. And then ask them who it might be from.” Can wrote me one. At the bottom he put: “Dear colleague, from Can.”
++thema plan6m wenn=a6_zeichen
+# Wer schneidet ein Stück aus einem Streckenplan?
+= Who cuts a piece out of a railway map?
+merle: Sieh dir das Papier an, dahinter klebt eine Zeitung. Neunzehnhunderteinundsechzig, Februar. Jemand hat die Tannenhöhe entfernt, und zwar gleich danach. Damit keiner fragt, wie man am Pförtner vorbeikommt.
+= Look at the paper, there’s a newspaper stuck to the back. Nineteen sixty-one, February. Somebody removed Fir Hill, and they did it straight afterwards. So that nobody would ask how you get past the porter.
++zeige a6_brief_ganz
+merle: Also hat sie es selbst … Oh nein. Oh, das ist schrecklich. Darf ich trotzdem kurz lachen?
+= So she did it … Oh no. Oh, that’s terrible. Am I allowed to laugh for a moment all the same?
++zeige a6_fracht_1961
+merle: „Hat sich bedankt.“ Man fährt in einer Kiste auf einen Berg, damit einen der Pförtner nicht sieht. Man hat ein halbes Blatt Papier dabei, das jemanden umbringen wird. Und dann sagt man danke. Mir wird ein bisschen schlecht.
+= “Said thank you.” You ride up a mountain in a crate so that the porter won’t see you. You have half a sheet of paper with you that is going to kill somebody. And then you say thank you. I feel a little sick.
++zeige a6_neun_stuehle
+merle: Neun. Wir sind fünf. Mit Marlies sechs, das hat Milo gezählt. Wer sind die anderen drei?
+= Nine. There are five of us. Six with Marlies, that’s what Milo counted. Who are the other three?
++zeige a6_zeugen
+merle: Nur an Silvester kann sie nicht schneiden. Und sie sagt es uns auch noch! Weißt du, was das heißt? Sie will, dass es klappt.
+= New Year’s Eve is the only time she can’t cut. And she even tells us! Do you know what that means? She wants it to work.
++nichts
+merle: Das weiß ich nicht. Ich könnte es nachschlagen, wenn die Bücher nicht alle schon in Kartons wären.
+= I don’t know. I could look it up, if the books weren’t all in boxes already.
+merle: Lass mich kurz darüber frieren.
+= Let me freeze over that for a moment.
+
+@gespraech fatma
+fatma: Achtunddreißig Kilo halbe Sätze. Weißt du, was mich wahnsinnig macht? Ich will die alle lesen. Jeden einzelnen.
+= Thirty-eight kilos of half sentences. Do you know what drives me crazy? I want to read them all. Every single one.
++thema glocke6f gibt=a6_glocke
+# Was hast du da in der Hand?
+= What’s that in your hand?
+fatma: Ein Glöckchen! Vom Christbaum. Den schmückt ja keiner, das arme Ding. Ich hänge es innen an den Deckel, mit rotem Faden. Wenn heute Nacht jemand mit der Kiste wegläuft, dann läutet er dabei.
+= A little bell! From the Christmas tree. Nobody’s decorating it, poor thing. I’ll hang it inside the lid with some red thread. If anybody runs off with the crate tonight, they’ll ring while they do it.
+ich: Und wenn niemand damit wegläuft?
+= And if nobody runs off with it?
+fatma: Dann hat die Kiste ein Glöckchen. Das schadet auch nicht.
+= Then the crate has a little bell. No harm in that either.
++thema schnitt6f wenn=a6_brief_halb
+# Sieh dir diesen Schnitt an.
+= Have a look at this cut.
+fatma: Stumpf. Groß. Und schau, in der Mitte ist sie abgerutscht. Das ist keine Schere für Papier, das ist eine für Schnur. Wer damit einen Brief zerschneidet, der wollte gar keinen Brief zerschneiden.
+= Blunt. Big. And look, it slipped in the middle. Those aren’t scissors for paper, those are for string. Anybody who cuts up a letter with them never meant to cut up a letter.
++zeige a6_rampe
+fatma: Mein Faden! Der war doppelt geknotet. Da war jemand sehr vorsichtig mit meiner Glocke.
+= My thread! It had a double knot. Somebody was very careful with my bell.
++zeige a6_leerer_platz
+fatma: Warte. Da saß doch … Er hat mir vorhin seinen Stuhl angeboten! Ich hab sogar Nein danke gesagt. Und dann hab ich ihn vergessen? Ich?
+= Wait. Somebody was sitting … He offered me his chair earlier! I even said no thank you. And then I forgot him? Me?
++zeige a6_dame
+fatma: Sie lässt sich als Fracht wiegen, damit sie nicht lügen muss. Das ist das Verrückteste, was ich je gehört habe. Und ich habe in einem Schloss gearbeitet.
+= She has herself weighed as freight so that she doesn’t have to lie. That’s the craziest thing I’ve ever heard. And I’ve worked in a castle.
++zeige a6_zeugen
+fatma: Das hängende e ist weg. Sie hat es mit der Hand geschrieben. Zum ersten Mal, glaub ich.
+= The drooping e is gone. She wrote it by hand. For the first time, I think.
++nichts
+fatma: Keine Ahnung. Aber das Papier ist schön.
+= No idea. But it’s nice paper.
+fatma: Ich hab kalte Finger, ich kann gerade nur glauben, nicht wissen.
+= My fingers are cold. I can only believe things right now, not know them.
+
+@gespraech can
+can: Zehn Stunden bis zum nächsten Zug! Ich hab drei Brote, zwei Mützen und ein Kartenspiel. Uns kann nichts passieren.
+= Ten hours until the next train! I’ve got three sandwiches, two hats, and a pack of cards. Nothing can happen to us.
++thema aufnahme6
+# Nimmst du etwa alles auf?
+= Are you recording everything?
+can: Seit Samstag. Mir ist einmal ein Donnerstag durchgerutscht, das passiert mir nicht noch mal. Ich hab heute schon neun Stunden. Meistens bin ich das, wie ich kaue.
+= Since Saturday. One Thursday slipped past me, and that’s not happening again. I’ve got nine hours from today already. Most of it is me chewing.
++thema dunkel6 wenn=ereignis:fort6
+# Wo warst du, als das Licht ausging?
+= Where were you when the light went out?
+can: Am Suppentopf. Mit dem Löffel im Mund. Ich hab mich nicht bewegt, eine ganze Minute lang. Ich war wie eine Statue. Eine mit Suppe.
+= At the soup pot. With the spoon in my mouth. I didn’t move for a whole minute. I was like a statue. A statue with soup.
++zeige a6_vier_spuren
+can: Das da bin ich. Und das bin ich auch. Da bin ich ausgerutscht. Das muss nicht in den Bericht.
+= That’s me there. And that’s me as well. That’s where I slipped. That doesn’t need to go in the report.
++zeige a6_vogel
+can: Das ist eine Ente. Eine sehr, sehr große Ente. Können wir bitte wieder reingehen?
+= That’s a duck. A very, very big duck. Can we please go back inside?
++zeige a6_licht_oben
+can: Bis kurz nach eins. Das passt! Die Sendung geht bis eins. Dann trinkt sie noch was und macht aus.
+= Until just after one. That fits! The show runs until one. Then she has a drink of something and turns it off.
++zeige a6_zeugen
+can: „Bringen Sie alle mit.“ Alle? Also auch mich? Ich muss mir ein Hemd kaufen.
+= “Bring everybody.” Everybody? So me as well? I need to buy a shirt.
++nichts
+can: Muss ich zurückspulen. Vielleicht hab ich’s ja auf Band.
+= I’ll have to rewind. Maybe I’ve got it on tape.
+can: Frag die Uhr da. Die weiß hier alles.
+= Ask that clock. It knows everything round here.
+
+@gespraech fahrer
+fahrer: Bis hierher bring ich sie sonst nie. Ich stell sie in den Zug und winke. Ich wollte schon immer wissen, wo sie aussteigt.
+= I never bring them as far as this. I put them on the train and wave. I always wanted to know where they get off.
++thema angst6
+# Was glauben Sie, wer sie abholt?
+= Who do you think collects them?
+fahrer: Jemand, der sie ordentlich hinstellt. Es kam nie eine Beschwerde. Ich hab mir immer einen großen Mann mit weichen Handschuhen vorgestellt.
+= Somebody who puts them down properly. There was never a complaint. I always imagined a big man with soft gloves.
++thema bild6f wenn=g_bild_mitgegeben
+# Ist der Professor gut angekommen?
+= Did the professor arrive safely?
+fahrer: Ich hab ihn am Samstag in den Frühzug gesetzt. Ans Fenster, in Fahrtrichtung. Die Schaffnerin hat gesagt, er hat die ganze Zeit hinausgesehen.
+= I put him on the early train on Saturday. By the window, facing forwards. The guard said he looked out the whole time.
++zeige a6_vier_spuren
+fahrer: Hin und zurück. Ich bin der mit den großen Schritten. Ich steig immer in dieselben Löcher, dann friert man nicht so.
+= There and back. I’m the one with the long strides. I always step in the same holes, you don’t get so cold that way.
++zeige a6_enzo
+fahrer: Einen großen Mann mit weichen Handschuhen hab ich gesagt. Er ist klein. Aber das mit den Handschuhen stimmt.
+= A big man with soft gloves, I said. He’s small. But I was right about the gloves.
++zeige a6_neun_stuehle
+fahrer: Die Stühle hab ich gefahren! Angeschnallt, jeden einzeln. Ich dachte, da macht jemand ein Café auf.
+= I drove those chairs! Seat belts on, every one of them. I thought somebody was opening a café.
++nichts
+fahrer: Das steht auf keinem Schein, den ich kenne.
+= It isn’t on any form I know.
+fahrer: Da müsst ihr den fragen, der es bekommt. Mach ich jetzt auch so.
+= You’d have to ask the one who gets it. That’s what I do now, too.
+
+// ------------------------------------------------------------- Verhöre
+@verhoer v_zirngibl person=zirngibl wenn=a6_selbstgespraech,a6_brief_ganz gibt=a6_berta geduld=5
+# Ein sehr stiller Kontrabass
+= A very quiet double bass
++runde
+? Er redet in der Küche mit jemandem. Und dieser Jemand hat einen Namen.
+= He is talking to somebody in the kitchen. And that somebody has a name.
+ich: Herr Zirngibl, was ist in dem Kasten?
+= Mr. Zirngibl, what is in the case?
+zirngibl: Ein Kontrabass. Das sagte ich bereits. Mehrfach. Ohne dass jemand gefragt hätte.
+= A double bass. I have said so already. Several times. Without anybody asking.
+++satz
+# Ich reise nie ohne ihn.
+= I never travel without it.
+> zirngibl: Man hat dann immer ein Abteil für sich. Es ist nicht so lustig, wie es klingt.
+= You always get a compartment to yourself that way. It isn’t as much fun as it sounds.
+++satz bricht=a6_selbstgespraech
+# Mit einem Kontrabass redet man nicht.
+= One doesn’t talk to a double bass.
+> zirngibl: Man stimmt ihn höchstens. Leise. In ganzen Sätzen.
+= At most, one tunes it. Quietly. In whole sentences.
+! ich: Und wer ist Berta?
+= And who is Berta?
+! Im Kasten rumpelt es. Dann geht ein Schnappschloss auf, ganz von allein, und ein langer weißer Hals schiebt sich heraus. Der Hals sieht dich an. Dann sieht er Herrn Zirngibl an, sehr vorwurfsvoll.
+= There is a thump inside the case. Then a catch springs open, all by itself, and a long white neck pushes its way out. The neck looks at you. Then it looks at Mr. Zirngibl, very reproachfully.
+! zirngibl: Das ist sie.
+= That is her.
+++satz
+# Das Stroh ist zur Dämpfung.
+= The straw is for padding.
+> zirngibl: Wegen der tiefen Töne.
+= Because of the low notes.
++ende
+zirngibl: Sie war der erste Preis. Bei der Tombola. Alle haben „lecker“ gesagt. Dann habe ich gewonnen, und sie hat mich angesehen.
+= She was first prize. In the raffle. Everybody said “yummy”. Then I won, and she looked at me.
+zirngibl: Da habe ich an die Hühner gedacht. Man hört hier nämlich Hühner. Morgens, am Telefon, im Hintergrund.
+= And then I thought of the hens. You can hear hens here, you see. In the morning, on the telephone, in the background.
++runde
+? Er hat gesagt: Das war doch ein schöner Brief. Lies ihm vor, wie er bei ihr ankam.
+= He said: it was a nice letter. Read out to him how it reached her.
+ich: Welches Telefon meinen Sie?
+= Which telephone do you mean?
+zirngibl: Das Streckentelefon. Jeden Morgen um sechs Uhr vier. Rein beruflich!
+= The line telephone. Every morning at six oh four. Purely professional!
+++satz
+# Ich führe in der Zentrale nur Listen.
+= At head office I only keep lists.
+> zirngibl: Lange Listen. Manchmal streiche ich etwas. Manchmal streiche ich eine Streichung.
+= Long lists. Sometimes I cross something out. Sometimes I cross out a crossing out.
+++satz bricht=a6_brief_ganz
+# Von einem Brief weiß ich nichts.
+= I know nothing about a letter.
+> zirngibl: Gar nichts. Er war sehr freundlich, habe ich gehört.
+= Nothing at all. It was very friendly, I’ve been told.
+! ich: Bei ihr fing er so an: „Halt Unterschartental entfällt.“
+= This is how it began for her: “Unterschartental stop has been cancelled.”
+! zirngibl: Die Streichung! Die Streichung am Halt entfällt! Das steht da doch, ich habe es selbst getippt, dreimal, bis es …
+= The closure! The closure of the stop has been cancelled! That’s what it says, I typed it myself, three times, until it …
+! Er hört auf. Berta hört auch auf.
+= He stops. So does Berta.
+++satz
+# Die Stimme von Frau Achleitner ist mir nie aufgefallen.
+= I have never noticed Ms. Achleitner’s voice.
+> zirngibl: Weder am Montag noch an den anderen sechs Tagen. Auch nicht das kleine Räuspern vor „pünktlich“.
+= Neither on Mondays nor on the other six days. Nor the little cough before “on time”.
++falsch
+zirngibl: Das wüsste ich. Darüber gäbe es eine Liste.
+= I’d know about that. There would be a list of it.
+zirngibl: Bitte. Sie regen den Kontrabass auf.
+= Please. You are upsetting the double bass.
++abbruch
+Herr Zirngibl muss dringend lüften. Er geht dreimal um den Küchentisch, dann setzt er sich wieder. „Also gut“, sagt er. „Von vorn. Es ist ein Kontrabass.“
+= Mr. Zirngibl urgently needs some air. He walks round the kitchen table three times, then he sits down again. “Very well,” he says. “From the top. It’s a double bass.”
++ende
+zirngibl: Zentrale, Zimmer neun, Abteilung Streichungen. Unterschartental stand auf meiner Liste. Ich habe elf Wochen gebraucht, um es wieder herunterzubekommen. Drei Stempel!
+= Head office, room nine, Closures Department. Unterschartental was on my list. It took me eleven weeks to get it off again. Three stamps!
+zirngibl: Und dann hieß es im Radio: Schreibt jemandem einen Brief und unterschreibt nicht. Da dachte ich, das ist für Leute wie mich. Dann muss man nicht dabei sein, wenn jemand lacht.
+= And then on the radio they said: write somebody a letter and don’t sign it. I thought, that’s for people like me. Then you don’t have to be there when somebody laughs.
+ich: Sie hat nicht gelacht. Sie hat Kartons geholt.
+= She didn’t laugh. She went to get boxes.
+Herr Zirngibl sieht zu Berta. Berta sieht zur Tür. Man kann nicht sagen, dass sie keine Meinung dazu hätte.
+= Mr. Zirngibl looks at Berta. Berta looks at the door. You couldn’t say that she has no opinion on the matter.
+
+@verhoer v_enzo person=enzo wenn=a6_weg,a6_unsichtbar,ereignis:wieder6 gibt=a6_enzo,m_kammer geduld=6
+# Ein Mann, der alles sagt, wonach man fragt
+= A man who tells you everything you ask
++runde
+? Hinter der Tür ist der Strom. Aber Strom klemmt keinen roten Faden ein.
+= There is electricity behind that door. But electricity doesn’t trap a red thread.
+ich: Sie waren um halb neun drüben. Was haben Sie dort gemacht?
+= You were over there at half past eight. What did you do there?
+enzo: Das Licht ausgemacht. Eine Minute lang, damit der Motor genug hat. Früher hieß das Dunkelminute. Ich hab sie siebzehnmal geprobt, und keiner hat gesagt, dass es gut war.
+= Turned out the light. For one minute, so that the motor has enough. It used to be called the dark minute. I rehearsed it seventeen times, and nobody ever said it was good.
+++satz
+# Der Motor braucht viel Strom.
+= The motor needs a lot of electricity.
+> enzo: Beim Anfahren. Danach geht es fast von selbst. Wie bei mir.
+= To get going. After that it runs almost by itself. Like me.
+++satz bricht=a6_rampe
+# Hinter der Tür mit dem Blitz ist der Strom.
+= Behind the door with the lightning flash there is electricity.
+> enzo: Eine Menge Strom. Das Schild hab ich selbst gemalt.
+= A lot of electricity. I painted the sign myself.
+! ich: Und was noch?
+= And what else?
+! Du legst ihm den roten Faden auf die Hand. Er sieht ihn an und wird vor Freude ganz jung.
+= You put the red thread in his hand. He looks at it and turns quite young with joy.
+! enzo: Was noch! Weißt du, wie lange ich auf „Was noch“ warte?
+= What else! Do you know how long I’ve been waiting for “what else”?
+++satz
+# Im Wartesaal hat mich niemand etwas gefragt.
+= Nobody asked me anything in the waiting room.
+> enzo: Nein. Sie haben Guten Abend gesagt. Einer hat mir die Tür aufgehalten. Das ist auch nett.
+= No. They said good evening. One of them held the door for me. That’s nice, too.
++runde
+? Er sagt „Mensch“. Hör genau hin. Und wer macht dann oben das Licht an?
+= He says “person”. Listen closely. And then who turns on the light up there?
+ich: Und wohin fährt der Motor die Kiste?
+= And where does the motor take the crate?
+enzo: Hinauf. Vierhundertfünfzig Meter Seil, hundertzwölf Sekunden. Bei hundertelf gibt es Suppe. Das war ein Mittwoch, da hab ich mich verzählt.
+= Up. Five hundred yards of cable, a hundred and twelve seconds. At a hundred and eleven you get soup. That was a Wednesday when I lost count.
+++satz
+# Ich fahre donnerstags, um halb neun.
+= I run it on Thursdays, at half past eight.
+> enzo: Und montags zweimal. Aber donnerstags ist es schöner.
+= And twice on Mondays. But Thursdays are nicer.
+++satz bricht=a6_licht_oben
+# Auf der Seilbahn fährt seit Jahren kein Mensch.
+= No person has travelled on the ropeway for years.
+> enzo: Es steht an der Gondel: „Keine Personen.“ Ich halt mich daran. Sie auch.
+= It says so on the gondola: “No passengers.” I stick to that. So does she.
+! ich: Drei Fenster, jede Nacht. Und die Straße ist seit drei Wochen zu.
+= Three windows, every night. And the road has been closed for three weeks.
+! enzo: Kein Mensch, hab ich gesagt. Sie fährt als Fracht. Das hat sie sich so gewünscht.
+= No person, I said. She travels as freight. That’s how she wanted it.
+! Er überlegt einen Moment.
+= He thinks for a moment.
+! enzo: Zerbrechlich, hab ich dazugeschrieben. Das war von mir.
+= I added “fragile”. That was my idea.
+++satz
+# Dem Licht oben fehlt nur eine neue Fassung.
+= All the light up there needs is a new socket.
+> enzo: Im linken Fenster. Lass mich hinauf, und ich mach es in zehn Minuten.
+= In the left-hand window. Let me go up, and I’ll fix it in ten minutes.
++falsch
+enzo: Das passt schon zusammen. Such noch ein bisschen. Ich hab Zeit.
+= It all fits together. Look a little longer. I’ve got time.
+enzo: Fast. Fast ist auch schön.
+= Almost. Almost is nice, too.
++abbruch
+Enzo legt ein Scheit nach und schenkt dir Tee ein. „Noch einmal von vorn“, sagt er. „Ich hab jahrelang auf Fragen gewartet. Ich lauf dir jetzt nicht weg.“
+= Enzo puts on another log and pours you some tea. “Once more from the beginning,” he says. “I’ve been waiting for questions for years. I’m not going to run away now.”
++ende
+enzo: Du willst sie sehen. Oder?
+= You want to see it. Don’t you?
+Er zieht einen Schlüssel aus der Jacke. Er hängt an einer Schnur, und an der Schnur hängt noch ein Korken, falls er einmal ins Wasser fällt.
+= He pulls a key out of his jacket. It hangs from a string, and from the string hangs a cork, too, in case it ever falls into water.
+enzo: Komm mit. Und die Frau Achleitner soll auch kommen. Fünfunddreißig Jahre sitzen wir hier Wand an Wand. Sie grüßt immer sehr nett.
+= Come with me. And Ms. Achleitner should come, too. For thirty-five years we’ve been sitting here wall to wall. She always says good evening very nicely.
+
+// ------------------------------------------------------------- Ereignisse
+@ereignis fort6 wenn=gruss:achleitner,gruss:enzo,gruss:zirngibl,gruss:moser,a6_kiste,a6_glocke gibt=a6_vier_spuren zu=saalmitte
+# Halb neun
+= Half past eight
+„Suppe!“, ruft Frau Achleitner. Ihr drängt euch um den Topf, alle fünf, mit roten Nasen. Die Uhr im Dienstraum macht einen kleinen Ruck. Zwanzig Uhr dreißig.
+= “Soup!” calls Ms. Achleitner. You crowd round the pot, all five of you, with red noses. The clock in the office gives a little jerk. Eight thirty.
+Dann geht das Licht aus. Alles auf einmal, die Lampen, der Automat, sogar das kleine rote Lämpchen am Lautsprecher.
+= Then the light goes out. Everything at once, the lamps, the vending machine, even the little red light on the loudspeaker.
+Im Dunkeln quietscht eine Tür. Jemand sagt leise „Danke“. Dann klingelt ein Glöckchen, ganz nah. Dann nicht mehr so nah. Und dann nur noch in deinem Kopf.
+= In the dark a door squeaks. Somebody softly says “Thank you”. Then a little bell jingles, very close. Then not quite so close. And then only in your head.
+fatma: Meine Glocke! Das ist meine Glocke!
+= My bell! That’s my bell!
+Ihr rennt los, durch den Schuppen, gegen eine Waage und gegen Tamme. Als ihr auf der Rampe steht, geht das Licht wieder an. Es hat genau eine Minute gedauert.
+= You run, through the shed, into the scales, and into Tamme. When you reach the loading bay the light comes back on. It took exactly one minute.
+Die Kiste ist weg. Vier Spuren führen hin, vier führen zurück, und alle acht sind von euch. Sonst liegt da nur Schnee. Er ist so glatt wie ein Bettlaken.
+= The crate is gone. Four sets of footprints lead there, four lead back, and all eight are yours. Apart from that there is only snow. It is as smooth as a bed sheet.
+moser: Keiner rührt sich! Also, wenn einer da ist.
+= Nobody move! If there is anybody.
+Herr Zirngibl kommt als Letzter. Er ist außer Atem, und in seinen Haaren steckt Stroh.
+= Mr. Zirngibl is the last to come. He is out of breath, and there is straw in his hair.
++personen achleitner=dienstmitte enzo=- zirngibl=am_kuechentisch moser=saalmitte merle=17.5/11.5 fatma=an_der_waage can=15.5/11.5 fahrer=schuppenmitte
+
+@ereignis wieder6 wenn=a6_rampe,a6_von_oben,a6_leerer_platz
+# Als wäre nichts gewesen
+= As if nothing had happened
+Du kommst am Ofen vorbei, und er sitzt da. Der alte Mann. Die Kanne auf den Knien, eine Tasse in der Hand. Vorhin waren es zwei.
+= You walk past the stove, and there he is. The old man. The pot on his knees, a cup in his hand. Earlier there were two.
+An seinen Handschuhen ist ein kleiner schwarzer Fleck. Er riecht nach Fahrrad und Sonntag.
+= There is a small black spot on his gloves. It smells of bicycles and Sundays.
+enzo: Es ist kalt geworden. Zieht es?
+= It’s turned cold. Is there a draught?
++personen enzo=am_ofen
+
+@ereignis kammer6 wenn=verhoer:v_enzo gibt=a6_seilbahn zu=am_rad
+# Was hinter „Nicht fragen“ liegt
+= What lies behind “Do not ask”
+Enzo schließt die graue Tür auf. Dahinter ist es hell und warm, und es riecht nach Öl und Tee. Ein Rad steht im Raum, höher als Tamme. Zwei Seile laufen hinaus in die Nacht. An der Wand hängen siebzehn Filmplakate und eine Fliegenklatsche.
+= Enzo unlocks the grey door. Behind it, it is bright and warm, and it smells of oil and tea. In the room stands a wheel, taller than Tamme. Two cables run out into the night. On the wall hang seventeen film posters and a fly swatter.
+Niemand sagt etwas. Dann sagt Frau Achleitner etwas.
+= Nobody says anything. Then Ms. Achleitner says something.
+achleitner: Fünfunddreißig Jahre!
+= Thirty-five years!
+enzo: Sie haben nie gefragt.
+= You never asked.
+achleitner: Ich habe jeden Donnerstag gedacht: Der arme Mann, er hat bestimmt kein Zuhause.
+= Every Thursday I thought: that poor man, he can’t have a home to go to.
+enzo: Ich hab jeden Donnerstag gedacht: Die arme Frau. Sie muss immer das Licht wieder anmachen.
+= Every Thursday I thought: that poor woman. She always has to turn the light back on.
+Sie sehen sich an. Dann geht Frau Achleitner einmal um das Rad herum. Sie prüft das Seil, die Bremse und die Klingel. Am Ende nimmt sie die Mütze ab.
+= They look at each other. Then Ms. Achleitner walks once round the wheel. She inspects the cable, the brake, and the bell. When she has finished she takes off her cap.
+achleitner: Jeden Donnerstag, auf die Sekunde. Und es stand in keinem Fahrplan. Herr Rinaldi, das ist die pünktlichste Verbindung, die ich je hatte.
+= Every Thursday, to the second. And it wasn’t in any timetable. Mr. Rinaldi, this is the most punctual service I have ever had.
++personen enzo=kammermitte achleitner=26.5/5.5 merle=an_den_frachtbuechern fatma=29.5/5.5 can=27.5/5.5 fahrer=28.5/5.5
+
+@ereignis gondel6 wenn=raetsel:r_hebel
+# Hundertzwölf
+= A hundred and twelve
+Das Rad dreht sich. Erst langsam, dann mit einem tiefen, zufriedenen Summen. Alle zählen mit, sogar Herr Moser, der gerade erst hereingekommen ist und nicht weiß, warum.
+= The wheel turns. Slowly at first, then with a deep, contented hum. Everybody counts along, even Mr. Moser, who has only just come in and doesn’t know why.
+Bei hundertelf hält Enzo die Luft an. Bei hundertzwölf schließt du die Bremse. Es ruckt, es klingelt, und das Blechtor fährt nach oben. Im Schnee steht eine kleine Gondel und schaukelt nach.
+= At a hundred and eleven Enzo holds his breath. At a hundred and twelve you close the brake. There is a jolt, there is a jingle, and the metal gate slides up. In the snow stands a little gondola, still swaying.
+enzo: Nicht einmal gekleckert.
+= Not a drop spilt.
++personen moser=32.5/5.5
+
+@ereignis brief_wahl6 wenn=verhoer:v_zirngibl zu=am_mikrofon
+# Der Brief, zweiter Versuch
+= The letter, second attempt
+Herr Zirngibl steht vor dem Dienstraum. Unter dem einen Arm hat er Berta, unter dem anderen hat er nichts, und genau da weiß er nicht, wohin damit.
+= Mr. Zirngibl is standing outside the office. Under one arm he has Berta, under the other he has nothing, and that is precisely the arm he doesn’t know what to do with.
+zirngibl: Sie haben ja beide Hälften. Könnten Sie ihr das nicht einfach geben? Ich warte so lange im Tunnel.
+= You have both halves, after all. Couldn’t you just give it to her? I’ll wait in the tunnel in the meantime.
+Frau Achleitner sieht die beiden Papierstücke auf ihrem Schreibtisch liegen. Sie passen zusammen. Dann sieht sie die große Schere an, die am Nagel hängt. Sie sagt sehr leise ein Wort, das nicht im Fahrplan steht.
+= Ms. Achleitner sees the two pieces of paper lying on her desk. They fit together. Then she looks at the big scissors hanging from their nail. Very quietly she says a word that isn’t in the timetable.
++wahl
+# Wer liest den ganzen Brief vor?
+= Who reads out the whole letter?
+++option er gibt=g_brief_er
+# „Sie. Mit Unterschrift.“
+= “You do. With a signature.”
+Herr Zirngibl liest. Er liest so schnell, dass es durch zwei Bahnhöfe ohne Halt geht. Bei der letzten Zeile bremst er. „Niemand sagt übrigens so pünktlich pünktlich wie Sie. Hochachtungsvoll, Alois Zirngibl, Zimmer neun.“ Das mit dem Namen steht gar nicht da. Er hat es dazugesagt.
+= Mr. Zirngibl reads. He reads so fast that it goes through two stations without stopping. At the last line he brakes. “By the way, nobody says ‘on time’ as punctually as you do. Yours faithfully, Alois Zirngibl, room nine.” The part with the name isn’t there at all. He added it himself.
+++option sie gibt=g_brief_sie
+# „Frau Achleitner. Mit dieser Stimme.“
+= “Ms. Achleitner does. In that voice.”
+Sie nimmt das Mikrofon, aus Gewohnheit. Und dann hört das ganze Tal, dass die Streichung am Halt Unterschartental entfällt. Bei dem Satz mit „pünktlich“ räuspert sie sich ein wenig. Herr Zirngibl hält sich an der Gans fest.
+= She takes the microphone, out of habit. And then the whole valley hears that the closure of the Unterschartental stop has been cancelled. At the sentence with “on time” she gives a little cough. Mr. Zirngibl clings to the goose.
++personen achleitner=dienstmitte zirngibl=am_dienstpult
+
+@ereignis danach6 wenn=ereignis:brief_wahl6
+# Drei Hühner
+= Three hens
+achleitner: Es sind also nicht die Uhr und ich.
+= So it isn’t the clock and me.
+zirngibl: Es sind nicht einmal die Hühner. Ich habe extra gefragt.
+= It isn’t even the hens. I asked specially.
+Er hält ihr Berta hin wie einen Blumenstrauß, der beißen kann.
+= He holds Berta out to her like a bunch of flowers that might bite.
+zirngibl: Ich dachte, sie könnten Gesellschaft brauchen. Also die Hühner. Ich meine die Hühner.
+= I thought they might need some company. The hens, that is. I mean the hens.
+achleitner: Danke.
+= Thank you.
+Dann geht sie zum ersten Karton und stellt den Stempelhalter wieder dorthin, wo er seit fünfunddreißig Jahren steht. Man hört es richtig einrasten.
+= Then she goes to the first box and puts the stamp rack back where it has stood for thirty-five years. You can actually hear it click into place.
+
+@ereignis anruf6 wenn=a6_fahrkarte zu=am_telefon
+# Das Streckentelefon
+= The line telephone
+Im Dienstraum läutet es. Es ist kein modernes Läuten. Es klingt, als würde jemand einen Wecker schütteln.
+= Something is ringing in the office. It isn’t a modern kind of ringing. It sounds as if somebody were shaking an alarm clock.
+achleitner: Um diese Zeit? Um diese Zeit hat es noch nie geläutet. Bitte, gehen Sie hin. Ich möchte es nicht erschrecken.
+= At this hour? It has never rung at this hour. Please, you answer it. I don’t want to startle it.
+marlies: Engel, Detektei! Ich wollte nur hören, ob der Zug pünktlich war!
+= Engel, agency! I just wanted to hear whether the train was on time!
+Sie ruft immer in Telefone. Im Hintergrund klappert Geschirr, das bestimmt schon längst abgewaschen ist.
+= She always shouts into telephones. In the background there is a clatter of dishes that must have been washed up long ago.
+ich: Marlies, hier liegt eine Fahrkarte. Einfache Fahrt nach Hamburg. Sie ist nie gelocht worden.
+= Marlies, there’s a ticket here. One way to Hamburg. It has never been punched.
+Das Klappern hört auf.
+= The clatter stops.
+marlies: Ich habe sie nicht verloren. Ich habe sie liegen lassen. Das ist nicht dasselbe.
+= I didn’t lose it. I left it there. That isn’t the same thing.
+Danach sagt sie lange nichts. Du sagst auch nichts. Aber du wartest, und zwar so, dass man es hört.
+= After that she says nothing for a long time. You don’t say anything either. But you wait, and you do it so that she can hear it.
+marlies: Sitzt da unten am Ofen noch ein Mann mit abgesägten Handschuhen?
+= Is there still a man sitting down there by the stove, with the fingers cut off his gloves?
+ich: Ja. Er hat sie damals abgegeben.
+= Yes. He was the one who handed it in.
+marlies: Haben die dort noch den Lautsprecher? Dann drehen Sie bitte den Gong auf. Ohne Gong kann ich nicht.
+= Do they still have the loudspeaker? Then please play the chime. I can’t do it without the chime.
++personen achleitner=dienstmitte
+
+@ereignis ansage6 wenn=raetsel:r_gong zu=saalmitte
+# Eine Durchsage
+= An announcement
+Du hältst den Hörer ans Mikrofon. Im Wartesaal knackt der Lautsprecher. Enzo ist gerade mit seiner Tasse hereingekommen und will sich setzen.
+= You hold the receiver to the microphone. In the waiting room the loudspeaker crackles. Enzo has just come in with his cup and is about to sit down.
+marlies: Achtung am Gleis eins. Hier spricht Marlies Engel. Ich habe eine Verspätung zu melden.
+= Attention on platform one. This is Marlies Engel speaking. I have a delay to announce.
+Enzo setzt sich nicht.
+= Enzo doesn’t sit down.
+marlies: Am sechsundzwanzigsten Januar ist der Frühzug ohne mich gefahren. Ich habe nie gesagt, warum. Ich dachte, es hat niemand bemerkt.
+= On the twenty-sixth of January the early train left without me. I never said why. I thought nobody had noticed.
+marlies: Enzo, falls du da stehst: Dein Licht war gut. Am besten war das dunkle. Eine ganze Minute, und kein einziger ist gestolpert. Das hätte dir damals jemand sagen müssen.
+= Enzo, if you are standing there: your light was good. The dark one was the best. A whole minute, and not one single person tripped. Somebody should have told you at the time.
+Der alte Mann steht mitten im Wartesaal. Er steht da wie jemand, den nach über sechzig Jahren zum ersten Mal ein Scheinwerfer trifft.
+= The old man is standing in the middle of the waiting room. He stands like somebody caught by a spotlight for the first time in more than sixty years.
+enzo: Sie liest es vom Zettel ab. Hörst du? Sie atmet immer noch vor dem letzten Wort.
+= She’s reading it off a piece of paper. Do you hear? She still breathes before the last word.
+Dann geht er in den Dienstraum. Dort steht: „Kein Zutritt.“ Frau Achleitner sieht ihn an, dann das Mikrofon.
+= Then he goes into the office. It says “No admittance” there. Ms. Achleitner looks at him, then at the microphone.
+achleitner: Das ist nur für Durchsagen.
+= That is for announcements only.
+Sie wartet genau eine Sekunde.
+= She waits for exactly one second.
+achleitner: Machen Sie eine Durchsage.
+= Make an announcement.
+enzo: Achtung. Gleis eins. Hier ist Enzo. Ich hab hier eine Fahrkarte für dich. Sie gilt noch.
+= Attention. Platform one. This is Enzo. I have a ticket here for you. It is still valid.
+Am anderen Ende der Leitung ist es still. Dann putzt sich jemand die Nase, sehr nah am Hörer.
+= There is silence at the other end of the line. Then somebody blows her nose, very close to the receiver.
+marlies: Ich lege jetzt auf. Ferngespräche sind teuer!
+= I’m hanging up now. Long-distance calls are expensive!
++personen enzo=am_mikrofon achleitner=dienstmitte moser=saalmitte merle=17.5/11.5 fatma=15.5/11.5 can=auf_der_bank fahrer=am_ofen
+
+@ereignis moser_wahl6 wenn=a6_zeugen,ereignis:ansage6
+# Herr Moser fragt
+= Mr. Moser asks a question
+Herr Moser hat seine Mütze auf dem Schoß und einen Block auf der Mütze. Er hat bisher nur das Datum aufgeschrieben.
+= Mr. Moser has his cap on his lap and a notepad on his cap. So far he has only written down the date.
+moser: Ihr habt da drüben einen Zettel gelesen, alle fünf, und seitdem schaut ihr so. Ich hab heut gelernt, dass man fragen soll. Also. Muss ich was wissen?
+= You read a note over there, all five of you, and you’ve had that look ever since. I learned today that you’re supposed to ask. So. Is there something I need to know?
++wahl
+# Was sagst du Herrn Moser?
+= What do you tell Mr. Moser?
+++option weiss gibt=g_moser_weiss
+# „Ja. Setzen Sie sich, es dauert.“
+= “Yes. Sit down, it will take a while.”
+Du erzählst ihm alles, vom ersten Schattenriss bis zum neunten Stuhl. Er schreibt sieben Seiten voll. „Das Schlimme ist“, sagt er am Ende, „dass davon nichts verboten ist. Man müsst es halt einfach lassen.“ Dann klappt er den Block zu. „An Silvester bin ich da. Ich bring Kuchen. Der ist auch nicht verboten.“
+= You tell him everything, from the first silhouette to the ninth chair. He fills seven pages. “The bad thing is,” he says at the end, “that none of it is against the law. People would simply have to stop doing it.” Then he closes the pad. “On New Year’s Eve I’ll be there. I’ll bring cake. That isn’t against the law either.”
+++option wartet gibt=g_moser_wartet
+# „Ja. Aber ich weiß erst die Hälfte.“
+= “Yes. But I only know half of it so far.”
+„Und die halbe Wahrheit wollt ihr mir nicht geben.“ Er denkt nach. „Das ist anständig. Das machen die wenigsten.“ Auf seinen Block schreibt er: „Silvester. Noch einmal fragen.“ Er unterstreicht das Wort „fragen“ und zeigt es dir, damit du weißt, dass er es ernst meint.
+= “And you don’t want to give me half the truth.” He thinks about it. “That’s decent. Very few people do that.” On his pad he writes: “New Year’s Eve. Ask again.” He underlines the word “ask” and shows it to you, so that you know he means it.
++personen enzo=am_rad
+
+@ereignis korb6 wenn=wahl:moser_wahl6=weiss|wahl:moser_wahl6=wartet zu=an_der_gondel
+# Kurz vor zwölf
+= Just before twelve
+Enzo steht am Pult und sieht auf die Uhr. Frau Achleitner hat ihm einen Topf mit Deckel gebracht. Sie hat ein Handtuch darumgewickelt und mit einer Sicherheitsnadel festgesteckt.
+= Enzo is standing at the control desk, looking at the clock. Ms. Achleitner has brought him a pot with a lid. She has wrapped a towel round it and fastened it with a safety pin.
+enzo: Vor der Sendung isst sie nie. Aber wenn es warm ist und einfach dasteht, dann vielleicht. Wollt ihr noch etwas dazulegen?
+= She never eats before the show. But if it’s warm and it’s just standing there, then perhaps. Do you want to put anything else in?
++wahl
+# Was fährt mit der Suppe hinauf?
+= What goes up with the soup?
+++option decke gibt=g_gondel_decke
+# Die Decke von Tamme
+= Tamme’s blanket
+Tamme legt sie selbst hinein, Ecke auf Ecke. „Die war bisher für die Kisten“, sagt er. „Die Kisten haben nichts dagegen.“ Enzo schreibt in das Buch: „Eine Decke.“ Dann malt er eine Sonne daneben. In vierzig Jahren war es die erste.
+= Tamme puts it in himself, corner to corner. “That was always for the crates,” he says. “The crates don’t mind.” Enzo writes in the book: “One blanket.” Then he draws a sun next to it. In forty years it was the first.
+++option frage gibt=g_gondel_frage
+# Eine Frage: „Für wen ist der neunte Stuhl?“
+= A question: “Who is the ninth chair for?”
+Du schreibst sie auf den Frachtschein, in das Feld „Bemerkungen“. Das Feld ist inzwischen dein liebstes. Merle liest es und zählt an den Fingern nach. Acht bekommt sie irgendwie zusammen. Dann hört sie auf zu zählen und sieht dich an.
+= You write it on the freight note, in the box marked “Remarks”. By now it is your favourite box. Merle reads it and counts on her fingers. Somehow she makes it up to eight. Then she stops counting and looks at you.
+++option leer gibt=g_gondel_leer
+# Nichts. Nur das Glöckchen bleibt dran.
+= Nothing. Only the little bell stays on.
+„Sie soll hören, dass wir da waren“, sagt Fatma und zieht die Schleife fest. „Und dass wir nicht hinaufgekommen sind, obwohl wir es gekonnt hätten.“ Es klingelt noch, als die Gondel schon lange im Schnee verschwunden ist.
+= “She should hear that we were here,” says Fatma, pulling the bow tight. “And that we didn’t come up, although we could have.” It is still jingling long after the gondola has disappeared into the snow.
++personen enzo=am_steuerpult achleitner=26.5/5.5 fatma=29.5/5.5 fahrer=28.5/5.5 merle=29.5/2.5 can=27.5/5.5
+
+@ereignis mitternacht6 wenn=ereignis:korb6,ereignis:danach6 zu=saalmitte
+# Mitternacht am Ofen
+= Midnight by the stove
+Ihr sitzt um den Ofen, alle neun. Can hat angerufen, wie jede Nacht seit Samstag. Es war besetzt. Das kleine Radio steht auf dem Schaukelpferd, weil dort der Empfang am besten ist.
+= You are sitting round the stove, all nine of you. Can rang up, as he has done every night since Saturday. The line was busy. The little radio is standing on the rocking horse, because that is where the reception is best.
+nachtradio: Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Falls ich heute etwas undeutlich spreche: Es gab Suppe.
+= It is midnight. You’re listening to Night Radio, and I’m Marcy Ellison. If I sound a little indistinct tonight: there was soup.
+Frau Achleitner setzt sich sehr gerade hin.
+= Ms. Achleitner sits up very straight.
+nachtradio: Heute lese ich keine Aufgabe vor. Ihr habt noch eine. Schreibt jemandem einen Brief. Und wenn ich es mir recht überlege: Unterschreibt ihn.
+= I won’t be reading out a challenge tonight. You still have one. Write somebody a letter. And now that I think about it: do sign it.
+nachtradio: Gute Nacht, ihr neun da unten. Und die Gans.
+= Good night, you nine down there. And the goose.
+Es wird so still, dass man das Scheit im Ofen rutschen hört.
+= It goes so quiet that you can hear the log slipping in the stove.
+moser: Woher weiß die von der Gans?
+= How does she know about the goose?
+enzo: Sie hat gefragt, wie viele wir sind. Ich hab’s auf den Schein geschrieben. Man darf ihr doch antworten, oder?
+= She asked how many of us there are. I put it on the note. We’re allowed to answer her, aren’t we?
++personen achleitner=16.5/10.5 zirngibl=17.5/10.5 enzo=am_ofen moser=13.5/11.5 merle=14.5/11.5 fatma=15.5/11.5 can=auf_der_bank fahrer=18.5/11.5
+
+@bericht wenn=ereignis:mitternacht6
+# Betriebsmeldung, Donnerstag
+= Operations report, Thursday
+Um zwanzig Uhr dreißig fuhr eine Kiste mit {womit} nach oben. Bedient von: {wer}.
+= At eight thirty a crate went up by {womit}. Operated by: {wer}.
+Auf die Frage, wer an der Rampe war, sagten drei Personen: {aussage}. Alle drei haben ihm {getan}.
+= Asked who was at the loading bay, three people said: {aussage}. All three of them {getan}.
+Halt Unterschartental: {urteil}.
+= Unterschartental stop: {urteil}.
+? Vierhundertfünfzig Meter Seil, hundertzwölf Sekunden.
+= Five hundred yards of cable, a hundred and twelve seconds.
+? Er heißt mit Nachnamen Rinaldi.
+= His surname is Rinaldi.
+? Sie haben ihm „Guten Abend“ gesagt. Mehr nicht.
+= They said “good evening” to him. Nothing more.
++liste fahrzeuge womit=3
+- dem Sechsuhrzug
+= the six o’clock train
+- dem Fahrrad von Herrn Moser
+= Mr. Moser’s bicycle
+- der Materialseilbahn
+= goods ropeway
++liste leute wer=2
+- gar niemand
+= nobody at all
+- Herr Rinaldi
+= Mr. Rinaldi
+- der Strom
+= the electricity
++liste aussagen aussage=1
+- da war niemand
+= there was nobody there
+- da war jemand mit einem Knie
+= there was somebody with a knee
+- da war die Trafostation
+= there was the transformer
++liste taten getan=3
+- eine Fahrkarte verkauft
+= had sold him a ticket
+- ein Glöckchen umgehängt
+= had hung a little bell on him
+- einen guten Abend gewünscht
+= had wished him a good evening
++liste urteile urteil=2
+- entfällt am Montag
+= cancelled from Monday
+- bleibt bestehen
+= stays open
+- hat Verspätung
+= is running late
+
+@ereignis sechsuhr6 wenn=bericht gibt=a6_frachtschein zu=unter_dem_vordach
+# Sechs Uhr vier
+= Six oh four
+In der Nacht hat jemand den Christbaum aus dem Netz geholt und geschmückt. Niemand will es gewesen sein. Diesmal lacht Frau Achleitner, als alle „niemand“ sagen.
+= During the night somebody took the Christmas tree out of its net and decorated it. Nobody will admit to it. This time Ms. Achleitner laughs when everybody says “nobody”.
+Hinter dem Bahnhof stehen drei Hühner und eine Gans im Schnee und sehen einander an. Es sieht nach einer längeren Besprechung aus.
+= Behind the station three hens and a goose are standing in the snow, looking at each other. It looks like a rather long meeting.
+Dann kommt der Zug um die Kurve, mit gelben Fenstern. Frau Achleitner nimmt den Hörer vom Streckentelefon, wie jeden Morgen.
+= Then the train comes round the bend, with yellow windows. Ms. Achleitner lifts the receiver of the line telephone, as she does every morning.
+achleitner: Unterschartental. Pünktlich.
+= Unterschartental. On time.
+zirngibl: Zentrale, Zimmer neun. Danke.
+= Head office, room nine. Thank you.
+Er steht einen halben Meter neben ihr, mit dem anderen Hörer in der Hand. Sie räuspert sich. Er räuspert sich auch.
+= He is standing two feet away from her, holding the other receiver. She gives a little cough. So does he.
+Enzo bringt euch zum Zug. Er hat ein Papier in der Hand, mit Stempel und Durchschlag, und er gibt es dir wie eine Eintrittskarte.
+= Enzo walks you to the train. He has a piece of paper in his hand, with a stamp and a carbon copy, and he gives it to you like a theatre ticket.
+enzo: Für Silvester. Falls die Straße zu ist. Und sie ist zu, glaub mir, an Silvester ist sie immer zu. Bei mir fahrt ihr als Fracht.
+= For New Year’s Eve. In case the road is closed. And it will be closed, believe me, on New Year’s Eve it’s always closed. With me you travel as freight.
+ich: Zerbrechlich?
+= Fragile?
+enzo: Hab ich schon draufgeschrieben.
+= I’ve already put that on.
+Aus dem Lautsprecher kommt der Gong. Dann eine Stimme, die sich räuspert, bevor sie pünktlich ist.
+= The chime comes from the loudspeaker. Then a voice that gives a little cough before being on time.
+achleitner: Der Zug fährt ab. Am Bahnhof verbleiben: der Herr Moser, der Herr Zirngibl, der Herr Rinaldi und ich. Das sind vier. Auf Wiedersehen.
+= The train is leaving. Remaining at the station: Mr. Moser, Mr. Zirngibl, Mr. Rinaldi, and I. That makes four. Goodbye.
++personen achleitner=am_fahrplan zirngibl=12.5/17.5 enzo=17.5/18.5 moser=20.5/17.5 merle=15.5/18.5 fatma=14.5/18.5 can=18.5/18.5 fahrer=19.5/18.5

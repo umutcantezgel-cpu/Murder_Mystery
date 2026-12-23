@@ -1,0 +1,3693 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_06",
+ "akte": "bahnhof",
+ "nr": 6,
+ "titel": "Keine Spur im Schnee",
+ "untertitel": "Ein Bahnhof am Ende der Strecke, eine Kiste nach oben und niemand, der es gewesen ist.",
+ "minuten": 90,
+ "start": "unter_dem_vordach",
+ "zeit": "abend",
+ "braucht": [
+  "a4_lieferung",
+  "a4_tannenhoehe",
+  "a5_acht_bilder",
+  "a3_silvester"
+ ],
+ "ende": [
+  "ereignis:sechsuhr6"
+ ],
+ "vorspann": [
+  "Donnerstag, kurz vor acht. Ihr sitzt zu fünft in einem Zug, der nur aus einem einzigen Wagen besteht. Zwischen euch steht eine Kiste.",
+  "Sonst fährt sie allein. Blattgold, achtunddreißig Kilo, Laderampe zwei. Heute fahrt ihr einfach mit. Can hat am Schalter extra gefragt, ob das verboten ist. Es ist nicht verboten. Es hat nur noch nie jemand gefragt.",
+  "Marlies ist nicht mitgekommen. Sie hat es so schnell gesagt, dass man gar nicht fragen konnte, warum.",
+  "Draußen steigen die Tannen in den Schnee hinauf. Und ganz oben, wo der Wald aufhört, brennt ein Licht. Merle hat es als Erste gesehen. Seitdem redet niemand mehr.",
+  "„Unterschartental“, sagt eine Frauenstimme aus dem Lautsprecher. „Endstation. Bitte alle aussteigen.“ Und dann, etwas leiser: „Danke, dass Sie mit uns gefahren sind.“",
+  "Es klingt, als hätte sie es zum letzten Mal gesagt."
+ ],
+ "abspann": [
+  "Freitagabend. In der Teeküche summt jemand. Es sind nur vier Töne, immer wieder dieselben: C, A, F, E. Als du hereinkommst, hört es auf.",
+  "Marlies hat die vierte Mappe schon herausgelegt. „Sendeschluss“, steht darauf, in der Schrift von Lenz. Obenauf liegt eine Fahrkarte. Einfache Fahrt, nie gelocht.",
+  "„Lesen Sie erst zu Ende“, sagt sie. „Und dann fragen Sie mich. Diesmal laufe ich nicht weg.“",
+  "Sie bleibt wirklich sitzen. Sie hat sogar die Schuhe ausgezogen.",
+  "„Mittwoch, fünfundzwanzigster Januar neunzehnhunderteinundsechzig“, liest du. „Eisregen ist angesagt. Die Seilbahn fährt noch. Ein junger Mann am Lichtpult fragt mich, ob ich Angst im Dunkeln habe.“"
+ ],
+ "neue": [
+  {
+   "id": "merle",
+   "name": "Merle",
+   "titel": "Liest jeden Plan, der irgendwo hängt",
+   "look": {
+    "coat": "#1F5A3A",
+    "skin": "#efd0b4",
+    "hair": "#8a6a45",
+    "hat": "none",
+    "build": "normal",
+    "outfit": "suit",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "nachtradio",
+   "name": "Marcy Ellison",
+   "titel": "Die Stimme aus dem Radio",
+   "look": {
+    "coat": "#2a2540",
+    "hair": "#6b4a3a",
+    "hat": "none",
+    "build": "slim",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "fahrer",
+   "name": "Tamme",
+   "titel": "Hat die Kiste angeschnallt",
+   "look": {
+    "coat": "#C9A227",
+    "skin": "#e8c4a0",
+    "hair": "#c9a15a",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  },
+  {
+   "id": "moser",
+   "name": "Moser",
+   "titel": "Polizei Unterschartental, ganz allein",
+   "look": {
+    "coat": "#3d5245",
+    "hair": "#b9b4aa",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "achleitner": "dienstmitte",
+  "enzo": "am_ofen",
+  "zirngibl": "auf_der_bank",
+  "moser": "am_schalter",
+  "merle": "am_streckenplan",
+  "fatma": "an_der_waage",
+  "can": "am_rolltor",
+  "fahrer": "an_der_rollenbahn"
+ },
+ "fakten": [
+  {
+   "id": "a6_kiste",
+   "titel": "Achtunddreißig Kilo",
+   "text": "Die Kiste von Blattgold steht auf der Laderampe zwei. Voll mit halben Blättern, zugenagelt, gewogen. Auf dem Schein steht als Uhrzeit für die Abholung: „Halb neun.“ Nur geht heute gar kein Zug mehr.",
+   "art": "ding"
+  },
+  {
+   "id": "a6_glocke",
+   "titel": "Eine Glocke in der Kiste",
+   "text": "Fatma hat ein Glöckchen vom Christbaumschmuck an den Deckel gehängt, mit einem roten Faden. Wer diese Kiste bewegt, der klingelt.",
+   "art": "ding"
+  },
+  {
+   "id": "a6_keine_spur",
+   "titel": "Die Straße ist zu",
+   "text": "Seit dem ersten Schnee ist die Straße zur Tannenhöhe gesperrt. Herr Moser sieht jeden Tag nach. Seit drei Wochen gibt es dort keinen Reifen, keinen Stiefel und keinen Ski.",
+   "art": "aussage"
+  },
+  {
+   "id": "a6_licht_oben",
+   "titel": "Aber oben ist Licht",
+   "text": "Jede Nacht, bis kurz nach eins. Drei Fenster, immer dieselben. Herr Moser hat es niemandem gemeldet. Man müsste dazuschreiben, wie dort jemand hinkommt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a6_vier_spuren",
+   "titel": "Vier Paar Stiefel",
+   "text": "Vier Spuren führen durch den Schnee zur Kiste. Es sind eure. Vier Spuren führen zurück. Es sind auch eure. Eine fünfte gibt es nicht.",
+   "art": "ding"
+  },
+  {
+   "id": "a6_leerer_platz",
+   "titel": "Ein leerer Sessel am Ofen",
+   "text": "Der Sessel ist noch warm. Auf dem Ofen stand vorhin eine Kanne, und davor standen zwei Tassen. Die Kanne steht noch da. Von den Tassen keine.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "a6_rampe",
+   "titel": "Was das Blechtor verrät",
+   "text": "Vor dem Tor liegt eine Hand breit kein Schnee. Unter der Schiene glänzt ein Tropfen Öl, ganz frisch. Und im Spalt klemmt ein roter Faden. Die Kiste ist hier hinein. Hinter dem Tor ist aber angeblich nur Strom.",
+   "art": "ding"
+  },
+  {
+   "id": "a6_von_oben",
+   "titel": "Die Glocke wird leiser",
+   "text": "Auf Cans Aufnahme quietscht eine Tür, dann ruckt etwas, dann klingelt es. Dazu kommt ein tiefes Summen, das niemand kennt. Schritte im Schnee sind keine zu hören. Und die Glocke geht nicht fort. Sie geht hinauf.",
+   "art": "ding"
+  },
+  {
+   "id": "a6_zeichen",
+   "titel": "Ein Zeichen zu viel",
+   "text": "Der alte Streckenplan erklärt fünf Zeichen. Eines davon kommt auf der Karte nirgends vor: eine Linie mit kleinen Kästchen, „Materialseilbahn“. Am oberen Rand hört der Plan auf, und zwar mit einer sehr geraden Kante.",
+   "art": "ding"
+  },
+  {
+   "id": "a6_weg",
+   "titel": "Der Weg nach oben",
+   "text": "Von der Laderampe zwei fährt eine Seilbahn auf die Tannenhöhe. Sie ist nur für Fracht. Darum gibt es keine Spur im Schnee, und darum brennt dort oben Licht, obwohl die Straße zu ist.",
+   "art": "gedanke",
+   "bleibt": true
+  },
+  {
+   "id": "a6_unsichtbar",
+   "titel": "Der Mann, den niemand mitzählt",
+   "text": "Auf die Frage, wer da war, sagen drei Leute: niemand. Alle drei sind an ihm vorbeigegangen, und einer hat ihm sogar die Tür aufgehalten. Er sitzt jeden Donnerstag am Ofen. Darum sieht ihn keiner mehr.",
+   "art": "gedanke"
+  },
+  {
+   "id": "a6_vogel",
+   "titel": "Sehr große Füße",
+   "text": "Am Ende des Bahnsteigs laufen Spuren im Kreis. Drei Zehen, dazwischen Haut. Für eine Ente sind sie zu groß. Daneben laufen Herrenschuhe, Größe vierundvierzig, ebenfalls im Kreis.",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "a6_brief_halb",
+   "titel": "Ein Brief ohne Unterschrift",
+   "text": "Er lag am Mittwoch in der Dienstpost. Frau Achleitner hat ihn einmal gelesen. Danach hat sie Kartons geholt.",
+   "art": "schrift",
+   "zeilen": [
+    "Halt Unterschartental entfällt.",
+    "die Uhr am Montag abzuholen.",
+    "Sie in den Ruhestand zu schicken.",
+    "vor Weihnachten sagen.",
+    "so pünktlich pünktlich wie Sie."
+   ]
+  },
+  {
+   "id": "a6_streifen",
+   "titel": "Fundstück Nummer viertausendzwölf",
+   "text": "Ein schmaler Streifen Papier. Er wurde am Mittwoch im Dienstraum gefunden, gleich neben der großen Schere. Eingetragen hat ihn Frau Achleitner selbst: „Papierstreifen. Ohne Wert.“",
+   "art": "schrift",
+   "zeilen": [
+    "Die Streichung am",
+    "Wir planen nicht mehr,",
+    "Es wäre ein Fehler,",
+    "Das wollten wir Ihnen",
+    "Niemand sagt übrigens"
+   ]
+  },
+  {
+   "id": "a6_brief_ganz",
+   "titel": "Der ganze Brief",
+   "text": "Es war gar nicht das Kontor. Frau Achleitner hat den Umschlag aufgeschnitten, wie jeden Umschlag, mit der großen Schere für Paketschnur. Diesmal lag der Brief sehr weit links.",
+   "art": "schrift",
+   "zeilen": [
+    "Die Streichung am Halt Unterschartental entfällt.",
+    "Wir planen nicht mehr, die Uhr am Montag abzuholen.",
+    "Es wäre ein Fehler, Sie in den Ruhestand zu schicken.",
+    "Das wollten wir Ihnen vor Weihnachten sagen.",
+    "Niemand sagt übrigens so pünktlich pünktlich wie Sie."
+   ]
+  },
+  {
+   "id": "a6_selbstgespraech",
+   "titel": "Ein Gespräch mit einem Kontrabass",
+   "text": "Herr Zirngibl hat in der Küche mit jemandem geredet, der Berta heißt. Morgen nach dem Sechsuhrzug will er einer Frau etwas gestehen. Und Berta ist kein Braten. Nicht mehr.",
+   "art": "aussage"
+  },
+  {
+   "id": "a6_berta",
+   "titel": "Zimmer neun",
+   "text": "Herr Zirngibl sitzt in der Zentrale, Zimmer neun, Abteilung Streichungen. Er hat Unterschartental von der Liste genommen und den Brief geschrieben. Unterschrieben hat er nicht, denn so stand es in Aufgabe vierundneunzig. Seit elf Jahren hört er jeden Morgen ihre Stimme am Telefon.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a6_enzo",
+   "titel": "Enzo fährt die Seilbahn",
+   "text": "Er war Beleuchter auf der Tannenhöhe. Als dort das Licht ausging, blieb er unten bei der Seilbahn. Jeden Donnerstag um halb neun schickt er eine Kiste hinauf. Er hat es nie verschwiegen. Es hat nur nie jemand gefragt.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "a6_seilbahn",
+   "titel": "Die Materialseilbahn",
+   "text": "Hinter der Tür mit dem Blitz steht ein Rad, höher als ein Mensch. Zwei Seile laufen durch ein Loch in der Wand hinaus in den Schnee. Vierhundertfünfzig Meter. Hundertzwölf Sekunden. Es klingelt, wenn oben jemand ist.",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a6_fracht_1961",
+   "titel": "Frachtbuch, fünfundzwanzigster Januar",
+   "text": "Neunzehnhunderteinundsechzig, die Schrift vom alten Veit. An diesem Tag hat der Pförtner oben keinen einzigen Besuch eingetragen. Am Abend sperrte der Eisregen die Straße. Von Fracht hat keiner etwas gesagt.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Zwei Uhr, hinauf: Eine Kiste Papier, einundsechzig Kilo. Hat sich bedankt.",
+    "Halb vier, hinunter: Dieselbe Kiste. Hatte es eilig."
+   ]
+  },
+  {
+   "id": "a6_neun_stuehle",
+   "titel": "Frachtbuch, dieser Herbst",
+   "text": "Dreimal steht dort etwas anderes als Papier. Zwei Stühle, leer. Vier Stühle, leer. Drei Stühle, leer. Milo hat richtig gezählt, und sie auch. Oben stehen jetzt neun.",
+   "art": "schrift"
+  },
+  {
+   "id": "a6_dame",
+   "titel": "Achtundfünfzig Kilo",
+   "text": "Marcy Ellison fährt als Fracht. Personen sind auf der Seilbahn verboten, und sie lügt nicht. Also steht sie im Buch, wie sie es wollte.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Montag, hinunter: eine Kiste, achtundfünfzig Kilo. Fragt nach meinem Knie.",
+    "Montag, hinauf: dieselbe. Hat Salbe mitgebracht."
+   ]
+  },
+  {
+   "id": "a6_zeugen",
+   "titel": "Kommen Sie heute nicht herauf",
+   "text": "Der Zettel lag im schwarzen Umschlag, ganz unten. Er ist nicht abgeschnitten. Du hast nachgesehen, an allen vier Seiten.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Kommen Sie heute nicht herauf.",
+    "Heute wäre es nur ein Gespräch, und ich könnte es hinterher schneiden.",
+    "An Silvester nicht. Bringen Sie alle mit. M. E."
+   ]
+  },
+  {
+   "id": "a6_fahrkarte",
+   "titel": "Eine Fahrkarte nach Hamburg",
+   "text": "Einfache Fahrt, zweite Klasse, bezahlt und nie gelocht. Sie lag am Morgen nach dem Eisregen auf dem Bahnsteig. Abgegeben von E. Rinaldi. Verloren von: „Weiß ich. Sag ich nicht.“",
+   "art": "ding",
+   "bleibt": true
+  },
+  {
+   "id": "a6_frachtschein",
+   "titel": "Ein Frachtschein für Silvester",
+   "text": "Ausgestellt von Enzo, gestempelt von Frau Achleitner, mit Durchschlag. Gültig am einunddreißigsten Dezember, auch bei gesperrter Straße.",
+   "art": "ding",
+   "bleibt": true,
+   "zeilen": [
+    "Hinauf: Zeugen, lebend, Stückzahl offen",
+    "Zerbrechlich. Bitte nicht stapeln."
+   ]
+  }
+ ],
+ "stellen": [
+  {
+   "id": "fahrplan6",
+   "ort": "am_fahrplan",
+   "titel": "Der Fahrplan",
+   "text": [
+    "Früher war das eine ganze Wand. Jetzt ist es eine Zeile: „Sechs Uhr vier.“ Daneben hat jemand mit rotem Stift geschrieben: „Pünktlich.“ Das Wort steht da für alle Tage im Voraus."
+   ],
+   "handgriffe": [
+    {
+     "id": "lautsprecher6",
+     "text": "Zum Lautsprecher hinaufsehen",
+     "zeilen": [
+      "Im Trichter sitzt eine Meise und wärmt sich. Wenn Frau Achleitner etwas ansagt, zieht sie den Kopf ein. Danach sieht sie sehr informiert aus."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ende6",
+   "ort": "am_bahnsteigende",
+   "titel": "Wo der Bahnsteig aufhört",
+   "text": [
+    "Hinter dem letzten Licht beginnt der Wald. Man hört nur den Schnee. Und dann hört man, dass der Schnee gar nichts sagt."
+   ],
+   "handgriffe": [
+    {
+     "id": "kreis6",
+     "text": "Die Spuren im Kreis ansehen",
+     "zeilen": [
+      "Hier ist jemand spazieren gegangen, im Kreis, dreimal. Oder besser: zu zweit. Der eine hatte Schuhe an. Der andere hatte es nicht nötig."
+     ],
+     "gibt": [
+      "a6_vogel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kiste6",
+   "ort": "an_der_rollenbahn",
+   "titel": "Die Kiste von Blattgold",
+   "text": [
+    "Sie steht auf einer Bahn aus kleinen Rollen, genau vor einem grauen Blechtor. Tamme hat ihr eine Decke umgelegt. „Sie hatte es bisher immer warm“, sagt er."
+   ],
+   "wenn": [
+    "!ereignis:fort6"
+   ],
+   "handgriffe": [
+    {
+     "id": "schein6",
+     "text": "Den Frachtschein lesen",
+     "zeilen": [
+      "„Handschriftliches, lose. Achtunddreißig Kilo.“ Das kleine e hängt, wie immer. In der letzten Zeile steht: „Abholung zwanzig Uhr dreißig.“ Merle hat auf dem Fahrplan nachgesehen. Um zwanzig Uhr dreißig fährt hier nichts. Um zwanzig Uhr dreißig fährt hier seit elf Jahren nichts."
+     ],
+     "gibt": [
+      "a6_kiste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pult6",
+   "ort": "am_dienstpult",
+   "titel": "Ein sehr leerer Schreibtisch",
+   "text": [
+    "Die Stempel sind schon verpackt. Es steht noch ein Gummibaum da, der offenbar nicht mitdarf. An seinem Topf klebt ein Zettel: „Dienstlich. Mittwochs gießen.“"
+   ],
+   "wenn": [
+    "gruss:achleitner"
+   ],
+   "handgriffe": [
+    {
+     "id": "brief6",
+     "text": "Den Brief unter der Schreibtischlampe lesen",
+     "zeilen": [
+      "Gutes Papier, sauber getippt. Kein Absender, keine Anrede, keine Unterschrift. Und jede Zeile fängt mitten im Satz an. Links ist das Blatt sehr gerade abgeschnitten. Du spürst, wie dir kalt wird."
+     ],
+     "gibt": [
+      "a6_brief_halb"
+     ]
+    },
+    {
+     "id": "kalender6",
+     "text": "Den Wandkalender ansehen",
+     "zeilen": [
+      "Montag ist rot umrandet. Darin steht: „Uhr.“ Mehr nicht. Danach kommen lauter leere Tage. Sie hat sie alle durchgestrichen, einen nach dem anderen, mit dem Lineal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fundbuch6",
+   "ort": "am_fundbuch",
+   "titel": "Das Fundbuch",
+   "text": [
+    "„Alles, was hier verloren geht, wird hier gefunden“, steht vorn. „Sonst wäre es ja nicht verloren gegangen.“"
+   ],
+   "handgriffe": [
+    {
+     "id": "letzte6",
+     "text": "Den letzten Eintrag lesen",
+     "zeilen": [
+      "Nummer viertausendzwölf. Eingetragen am Mittwoch, um zwanzig Uhr sechs, zwei Minuten nach dem Zug. Das Fundstück klebt gleich daneben, mit einem Stück Klebeband. Es ist so schmal, dass man es für ein Lesezeichen halten könnte."
+     ],
+     "gibt": [
+      "a6_streifen"
+     ]
+    },
+    {
+     "id": "legen6",
+     "text": "Streifen und Brief nebeneinanderlegen",
+     "zeilen": [],
+     "wenn": [
+      "a6_brief_halb",
+      "a6_streifen"
+     ],
+     "raetsel": "r_brief6"
+    }
+   ]
+  },
+  {
+   "id": "ofen6",
+   "ort": "am_ofen",
+   "titel": "Am Ofen",
+   "text": [
+    "Ein Scheit liegt oben auf dem Ofen statt darin, als hätte es jemand nur kurz abgelegt. Der Sessel schaukelt noch ein wenig.",
+    "Hier saß doch jemand. Du siehst dich um. Keiner im Raum scheint etwas zu vermissen."
+   ],
+   "gibt": [
+    "a6_leerer_platz"
+   ],
+   "wenn": [
+    "ereignis:fort6",
+    "!ereignis:wieder6"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "rampe6",
+   "ort": "am_blechtor",
+   "titel": "Vor dem Blechtor",
+   "text": [
+    "Die Rollenbahn ist leer. Die Decke von Tamme liegt gefaltet daneben, Ecke auf Ecke. Diebe falten nicht. Das weißt du aus Erfahrung."
+   ],
+   "wenn": [
+    "ereignis:fort6"
+   ],
+   "handgriffe": [
+    {
+     "id": "knien6",
+     "text": "In den Schnee knien und leuchten",
+     "zeilen": [],
+     "raetsel": "r_rampe"
+    }
+   ]
+  },
+  {
+   "id": "band6",
+   "ort": "auf_der_bank",
+   "titel": "Cans Telefon",
+   "text": [
+    "Es liegt auf der Bank und nimmt immer noch auf. Can hat seit Samstag beschlossen, dass ihm kein Donnerstag mehr entgeht."
+   ],
+   "wenn": [
+    "ereignis:fort6"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoeren6",
+     "text": "Die eine Minute im Dunkeln anhören",
+     "zeilen": [],
+     "raetsel": "r_band"
+    }
+   ]
+  },
+  {
+   "id": "plan6",
+   "ort": "am_streckenplan",
+   "titel": "Der alte Streckenplan",
+   "text": [
+    "Eine Karte vom ganzen Tal, handgemalt, hinter Glas. Unterschartental ist ein roter Punkt. Jemand hat ihn über die Jahre mit dem Finger fast weggewischt. Hier wollten offenbar alle einmal hin."
+   ],
+   "wenn": [
+    "ereignis:fort6"
+   ],
+   "handgriffe": [
+    {
+     "id": "legende6",
+     "text": "Die Zeichen mit der Karte vergleichen",
+     "zeilen": [],
+     "raetsel": "r_plan"
+    }
+   ]
+  },
+  {
+   "id": "durchreiche6",
+   "ort": "am_schalter",
+   "titel": "Die Durchreiche zur Küche",
+   "text": [
+    "Früher kam hier die Suppe heraus. Jetzt ist die Klappe zu, und ein Plakat hängt darüber: „Weihnachtstombola der Zentrale. Erster Preis: eine Gans.“ Hinter der Klappe redet jemand. Er klingt, als bekäme er keine Antwort."
+   ],
+   "wenn": [
+    "ereignis:fort6"
+   ],
+   "handgriffe": [
+    {
+     "id": "ohr6",
+     "text": "Ein Wasserglas an die Klappe halten",
+     "zeilen": [],
+     "gibt": [
+      "a6_selbstgespraech"
+     ],
+     "raetsel": "r_wand6"
+    }
+   ]
+  },
+  {
+   "id": "spiel6",
+   "ort": "am_brettspiel",
+   "titel": "Vier Figuren",
+   "text": [
+    "Ein altes Brettspiel, bei dem man sich nicht ärgern soll. Es fehlen zwölf Figuren und beide Würfel. Vier Figuren sind noch da: eine rote, eine grüne, eine gelbe und eine weiße."
+   ],
+   "wenn": [
+    "thema:achleitner_wer6",
+    "thema:moser_wer6",
+    "thema:zirngibl_wer6"
+   ],
+   "handgriffe": [
+    {
+     "id": "stellen6",
+     "text": "Aufstellen, wer um halb neun wo war",
+     "zeilen": [],
+     "raetsel": "r_niemand"
+    }
+   ]
+  },
+  {
+   "id": "buch6",
+   "ort": "an_den_frachtbuechern",
+   "titel": "Die Frachtbücher",
+   "text": [
+    "Sechsundsechzig Bände, einer für jedes Jahr. Die ersten sind vom alten Veit. Danach wird die Schrift runder, und am Rand stehen kleine Sonnen und Glühbirnen. „Damit man das Wetter weiß“, sagt Enzo."
+   ],
+   "wenn": [
+    "m_kammer",
+    "ereignis:kammer6"
+   ],
+   "handgriffe": [
+    {
+     "id": "alt6",
+     "text": "Den Band von neunzehnhunderteinundsechzig aufschlagen",
+     "zeilen": [],
+     "raetsel": "r_fracht"
+    },
+    {
+     "id": "herbst6",
+     "text": "Diesen Herbst nachlesen",
+     "zeilen": [
+      "Papier, Papier, Papier. Dazwischen drei Zeilen, die Enzo unterstrichen hat, weil er sich so gefreut hat. „Zwei Stühle, leer. Vier Stühle, leer. Drei Stühle, leer.“ Dahinter steht: „Endlich Besuch?“",
+      "Unter dem letzten Strich steht eine Summe, sauber zusammengezählt seit dem Jahr sechsundachtzig: einundvierzig Tonnen. So viel wiegen vierzig Jahre halbe Sätze."
+     ],
+     "gibt": [
+      "a6_neun_stuehle"
+     ]
+    },
+    {
+     "id": "montag6",
+     "text": "Die Montage nachlesen",
+     "zeilen": [
+      "Jeden Montag seit Anfang November steht dort dieselbe Kiste. Achtundfünfzig Kilo hinunter, achtundfünfzig Kilo hinauf. „Fragt nach meinem Knie.“ Du kennst nicht viele Kisten, die nach Knien fragen."
+     ],
+     "gibt": [
+      "a6_dame"
+     ]
+    },
+    {
+     "id": "herr6",
+     "text": "Den vergangenen Samstag nachlesen",
+     "zeilen": [
+      "„Ein Herr mit Sonnenhut, gerahmt, die Rückseite nach vorn. Fuhr sehr aufrecht. Hat unterwegs vermutlich geredet.“ Daneben ist eine kleine Sonne gemalt, obwohl es Nacht war."
+     ],
+     "wenn": [
+      "g_bild_mitgegeben"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hebel6",
+   "ort": "am_steuerpult",
+   "titel": "Das Pult",
+   "text": [
+    "Drei Hebel, eine Klingel, ein Emailschild. „Erst lösen. Dann läuten. Dann fahren. Dann zählen. Dann halten.“ Jemand hat mit Bleistift ein Kreuzchen gemacht, genau zwischen Läuten und Fahren."
+   ],
+   "wenn": [
+    "m_kammer",
+    "a6_fracht_1961",
+    "a6_dame",
+    "a6_neun_stuehle"
+   ],
+   "handgriffe": [
+    {
+     "id": "fahren6",
+     "text": "Die Gondel herunterholen",
+     "zeilen": [],
+     "raetsel": "r_hebel"
+    }
+   ]
+  },
+  {
+   "id": "gondel6",
+   "ort": "an_der_gondel",
+   "titel": "Die Gondel ist da",
+   "text": [
+    "Eine Blechwanne mit einem Dach aus Schnee. Darin steht eine leere Kiste. Fatmas Glöckchen hängt noch am Deckel, aber jetzt hat es eine Schleife. Daneben steht eine gespülte Tasse, und in der Tasse steckt eine Tube: „Für das Knie.“",
+    "Am Boden liegt ein schwarzer Umschlag. Er ist dick. Dein Name steht nicht darauf. Es steht darauf: „An alle fünf.“"
+   ],
+   "wenn": [
+    "ereignis:gondel6"
+   ],
+   "handgriffe": [
+    {
+     "id": "wer6",
+     "text": "„Sie wollten wissen, wer mich hätte fragen sollen.“",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Lenz. An einem Morgen im Juli, am Beckenrand. Ich hatte vier Minuten Tonband in der Tasche und wartete bis neun."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Lenz hat mich lange angesehen. Dann sagte Lenz: „Passen Sie auf sich auf.“ Das ist ein sehr freundlicher Satz. Es ist nur keine Frage."
+      },
+      "Merle liest es vor, in ihrer eigenen Stimme. Trotzdem hört ihr alle die andere."
+     ],
+     "gibt": [
+      "m_antwort"
+     ],
+     "wenn": [
+      "g_frage_wer"
+     ]
+    },
+    {
+     "id": "warum6",
+     "text": "„Sie wollten wissen, warum ich den Brief nicht behalten habe.“",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Weil er ganz war. Ich besitze einundvierzig Tonnen Papier, und es ist kein einziger ganzer Brief dabei."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Er hätte sich bei mir nicht wohlgefühlt. Und ich mich nicht neben ihm."
+      },
+      "Fatma faltet das Blatt nicht wieder zusammen. Sie hält es einfach weiter fest, an beiden Rändern."
+     ],
+     "gibt": [
+      "m_antwort"
+     ],
+     "wenn": [
+      "g_frage_warum"
+     ]
+    },
+    {
+     "id": "wie6",
+     "text": "„Sie wollten wissen, wie es mir geht.“",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Sie sind der erste Mensch, der das auf ein Formular schreibt. Ich habe zwei Tage lang nachgesehen, ob es ein Trick ist."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Müde. Warm genug. Und neugierig auf Sie. Das ist die ganze Antwort, in der richtigen Reihenfolge."
+      },
+      "Can räuspert sich. „Ich hab’s ja gleich gesagt“, sagt er. „Das ist sehr viel.“ Er hat etwas völlig anderes gesagt, aber heute sieht es ihm jeder nach."
+     ],
+     "gibt": [
+      "m_antwort"
+     ],
+     "wenn": [
+      "g_frage_wie"
+     ]
+    },
+    {
+     "id": "ohne6",
+     "text": "Das oberste Blatt lesen",
+     "zeilen": [
+      {
+       "wer": "nachtradio",
+       "text": "Sie haben mir ein Bild geliehen und keine Frage dazu gestellt. Das ist sehr höflich."
+      },
+      {
+       "wer": "nachtradio",
+       "text": "Man muss mich schon fragen. Ich fange nicht von selbst an. Das habe ich nie gelernt."
+      },
+      "Ihr seht einander an. Fünf Leute, ein Gedanke, und alle suchen nach einem Stift."
+     ],
+     "gibt": [
+      "m_antwort"
+     ],
+     "wenn": [
+      "!g_frage_wer",
+      "!g_frage_warum",
+      "!g_frage_wie"
+     ]
+    },
+    {
+     "id": "zettel6",
+     "text": "Den Zettel ganz unten im Umschlag lesen",
+     "zeilen": [
+      "Du liest ihn leise. Dann liest du ihn laut. Danach wird es in der Kammer so still, dass man das Rad ticken hört, während es abkühlt.",
+      {
+       "wer": "merle",
+       "text": "Sie sagt uns, wie man sie besiegt. Sie schreibt uns sogar das Datum auf."
+      },
+      {
+       "wer": "fatma",
+       "text": "Das ist kein Besiegen. Das ist eine Einladung."
+      }
+     ],
+     "gibt": [
+      "a6_zeugen"
+     ],
+     "wenn": [
+      "m_antwort"
+     ]
+    },
+    {
+     "id": "salbe6",
+     "text": "An der Salbe riechen",
+     "zeilen": [
+      "Tanne und Pfefferminz. Auf der Tube klebt ein Zettel: „Zweimal täglich. Und nicht wieder auf Leitern steigen.“ Enzo steckt sie in die Brusttasche, zu drei anderen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "truhe6",
+   "ort": "fundtruhe",
+   "titel": "Die Fundtruhe",
+   "text": [
+    "Schicht für Schicht gräbst du dich durch die Jahrzehnte. Ein tragbares Radio, ein einzelner Rollschuh, eine Badekappe mit Blumen. Ganz unten liegt ein Umschlag mit der Jahreszahl einundsechzig."
+   ],
+   "wenn": [
+    "thema:enzo_fahrkarte6"
+   ],
+   "handgriffe": [
+    {
+     "id": "umschlag6",
+     "text": "Den Umschlag öffnen",
+     "zeilen": [
+      "Eine Fahrkarte aus fester Pappe, so sauber, als wäre sie von heute. Nur eine Ecke ist rund gerieben. Jemand hat sie an diesem Morgen sehr lange in der Hand gehalten.",
+      "„Verloren von“, steht im Fundbuch von damals. Dahinter, in der runden Schrift mit den Glühbirnen: „Weiß ich. Sag ich nicht.“"
+     ],
+     "gibt": [
+      "a6_fahrkarte"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gong6",
+   "ort": "am_mikrofon",
+   "titel": "Der Gong",
+   "text": [
+    "Er ist gar kein Gong. Es ist eine Spieldose in einem Holzkasten, so groß wie ein Schuhkarton. Auf dem Boden klebt ein Schild: „Dem Bahnhof zur Eröffnung der Seilbahn. Fernsehhaus Tannenhöhe.“"
+   ],
+   "wenn": [
+    "ereignis:anruf6"
+   ],
+   "handgriffe": [
+    {
+     "id": "kurbel6",
+     "text": "Die Melodie spielen",
+     "zeilen": [],
+     "raetsel": "r_gong"
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "achleitner",
+   "gruss": [
+    {
+     "wer": "achleitner",
+     "text": "Zwanzig Uhr vier. Pünktlich."
+    },
+    "Sie sagt es zu ihrer Uhr. Dann sieht sie dich an, und man merkt, dass Reisende ihr lieber sind, wenn sie abfahren.",
+    {
+     "wer": "achleitner",
+     "text": "Achleitner, Fahrdienstleitung. Der nächste Zug geht morgen früh um sechs Uhr vier. Sie bleiben also. Suppe gibt es um halb neun."
+    }
+   ],
+   "themen": [
+    {
+     "id": "achleitner_kartons6",
+     "frage": "Ziehen Sie um?",
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Ich werde umgezogen. Am Montag holen sie die Uhr. Ich dachte, dann packe ich schon einmal alles ein, was danebenstand."
+      },
+      {
+       "wer": "achleitner",
+       "text": "Es steht in dem Brief da. Ich habe ihn einmal gelesen. Einmal genügt. Ich lese auch Fahrpläne nur einmal."
+      }
+     ]
+    },
+    {
+     "id": "achleitner_donnerstag6",
+     "frage": "Wer holt hier donnerstags die Kiste ab?",
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Um halb neun geht das Licht aus. Eine Minute lang. Wenn es wieder angeht, ist sie weg. Das ist donnerstags so."
+      },
+      {
+       "wer": "ich",
+       "text": "Seit wann?"
+      },
+      {
+       "wer": "achleitner",
+       "text": "Seit ich hier bin. Da war ich dreiundzwanzig."
+      },
+      {
+       "wer": "ich",
+       "text": "Und das kam Ihnen nie seltsam vor?"
+      },
+      {
+       "wer": "achleitner",
+       "text": "Am Anfang schon. Aber sie war immer pünktlich."
+      }
+     ]
+    },
+    {
+     "id": "achleitner_leute6",
+     "frage": "Wer ist heute Abend alles hier?",
+     "zeilen": [
+      "Sie zählt es an den Fingern ab, denn sie ist genau.",
+      {
+       "wer": "achleitner",
+       "text": "Der Herr Moser. Der Herr mit dem Instrument. Und ich. Das sind drei. Und jetzt Sie fünf."
+      },
+      "Durch die offene Tür siehst du den Wartesaal. Am Ofen legt ein alter Mann ein Scheit nach und reibt sich die Hände."
+     ]
+    },
+    {
+     "id": "achleitner_wer6",
+     "frage": "Wer war um halb neun an der Rampe?",
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Niemand. Ich stand hier, wie immer, eine Hand am Lichtschalter. Ich stehe da, damit ich sofort drücken kann, wenn es wiederkommt."
+      },
+      {
+       "wer": "ich",
+       "text": "Es kommt von selbst wieder?"
+      },
+      {
+       "wer": "achleitner",
+       "text": "Ja. Aber es soll nicht glauben, dass es das allein macht."
+      }
+     ],
+     "wenn": [
+      "ereignis:fort6"
+     ]
+    },
+    {
+     "id": "achleitner_tor6",
+     "frage": "Was ist hinter dem grauen Blechtor?",
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Die Trafostation. Dieselbe wie hinter der Tür mit dem Blitz. Da ist der Strom drin."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie einen Schlüssel?"
+      },
+      {
+       "wer": "achleitner",
+       "text": "Ich nicht. Den hat immer jemand."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer?"
+      },
+      "Sie öffnet den Mund. Dann schließt sie ihn wieder und sieht zum ersten Mal an diesem Abend unpünktlich aus."
+     ],
+     "wenn": [
+      "a6_rampe"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_brief_halb"
+     ],
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Fünfunddreißig Jahre, und dann nicht einmal eine Unterschrift. Und zum Schluss machen sie sich noch über mich lustig. „So pünktlich pünktlich wie Sie.“ Ich habe zweimal nachgesehen, ob das ein Tippfehler ist."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_streifen"
+     ],
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Ein Papierstreifen. Er lag unter dem Posteingang. Ich trage alles ein, was herumliegt. Wo kämen wir denn da hin."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_von_oben"
+     ],
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Es summt? Das ist der Strom. Der summt donnerstags."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_weg"
+     ],
+     "zeilen": [
+      {
+       "wer": "achleitner",
+       "text": "Eine Seilbahn? In meinem Bahnhof? Das müsste ich doch wissen. Dafür gäbe es ein Formular."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_unsichtbar"
+     ],
+     "zeilen": [
+      "Sie sieht durch die offene Tür zum Ofen. Sie sieht lange hin.",
+      {
+       "wer": "achleitner",
+       "text": "Der gehört doch zum Haus. Den zählt man nicht. Man zählt ja auch den Ofen nicht."
+      },
+      "Danach sagt sie eine Weile gar nichts mehr. Dann schreibt sie etwas auf einen Zettel. Es ist eine Vier."
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "achleitner",
+     "text": "Dazu liegt mir keine Meldung vor."
+    },
+    {
+     "wer": "achleitner",
+     "text": "Das ist nicht mein Gleis."
+    }
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    {
+     "wer": "enzo",
+     "text": "Setz dich. Hier ist es warm. Da hinten ist es nur beleuchtet."
+    },
+    "Er sagt „du“ zu dir. Er sagt es so, als hätte er es schon immer getan und nur auf dich gewartet."
+   ],
+   "themen": [
+    {
+     "id": "enzo_warten6",
+     "frage": "Worauf warten Sie?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Auf halb neun."
+      },
+      {
+       "wer": "ich",
+       "text": "Fährt da ein Zug?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Nein. Ein Zug nicht."
+      },
+      "Er lächelt, als hätte er dir gerade etwas hingelegt. Du siehst nach. Da liegt nichts."
+     ]
+    },
+    {
+     "id": "enzo_tassen6",
+     "frage": "Zwei Tassen. Kommt noch jemand?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Kommen nicht. Trinken schon."
+      },
+      "Er dreht die zweite Tasse mit dem Henkel nach außen, damit man sie besser nehmen kann."
+     ]
+    },
+    {
+     "id": "enzo_deutsch6",
+     "frage": "Woher kommen Sie eigentlich?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Aus Verona. Vor sehr langer Zeit, für zwei Jahre. Mein Deutsch hab ich von einem Kameramann. Der kannte nur Filmtitel."
+      },
+      {
+       "wer": "enzo",
+       "text": "Beim Bäcker hab ich gesagt: Zwei Semmeln für ein Halleluja. Ich hab sie bekommen. Manche mögen’s heiß, hat die Bäckerin gesagt. Da war ich zu Hause."
+      }
+     ]
+    },
+    {
+     "id": "enzo_wo6",
+     "frage": "Wo waren Sie um halb neun?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Drüben."
+      },
+      {
+       "wer": "ich",
+       "text": "Wo ist drüben?"
+      },
+      "Der alte Mann lässt das Scheit sinken. Er sieht dich an, als hättest du gerade ein Licht angemacht.",
+      {
+       "wer": "enzo",
+       "text": "Siehst du. Das war schon die zweite Frage. Bis zur zweiten ist hier noch keiner gekommen."
+      }
+     ],
+     "wenn": [
+      "ereignis:wieder6"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_kiste"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Achtunddreißig. Die ist leicht. Letzte Woche waren es einundvierzig, und es war Rückenwind."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_von_oben"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Das Summen? Schön, nicht? Ich hab es letztes Jahr neu gelagert."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_licht_oben"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Drei Fenster. Das linke flackert. Das liegt an der Fassung. Ich hab es schon gesagt, aber man lässt mich ja nicht auf die Leiter."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Vom Winde verweht. Das heißt: weiß ich nicht."
+    },
+    {
+     "wer": "enzo",
+     "text": "Frag anders. Dann sag ich dir was anderes."
+    }
+   ],
+   "wenn": [
+    "!ereignis:kammer6"
+   ]
+  },
+  {
+   "person": "enzo",
+   "gruss": [
+    {
+     "wer": "enzo",
+     "text": "Komm rein, komm rein. Aber nicht auf das Seil treten. Es ist empfindlich, wenn Besuch da ist."
+    }
+   ],
+   "themen": [
+    {
+     "id": "enzo_wielange6",
+     "frage": "Wie lange machen Sie das schon?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Der alte Veit hat noch die Kulissen hinaufgefahren. Dann hat das Fernsehhaus zugemacht, und Veit wurden die Treppen zu viel. Da hab ich gesagt: Ich bleib, bis das Licht wieder angeht."
+      },
+      "Er wischt mit dem Ärmel über das Rad, obwohl es glänzt.",
+      {
+       "wer": "enzo",
+       "text": "Es hat ein bisschen gedauert."
+      }
+     ]
+    },
+    {
+     "id": "enzo_antwort6n",
+     "frage": "Und wer hat oben die Kisten abgenommen?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Keiner. Die Gondel kippt von selbst. Dreimal läuten, warten, fahren. Vierzig Jahre lang hab ich geläutet und gewartet. Es ist nie etwas gekommen."
+      },
+      {
+       "wer": "enzo",
+       "text": "Und im November läutet es zurück! Ich hab mich hingesetzt. Auf den Boden. Es war kein Stuhl da."
+      },
+      {
+       "wer": "ich",
+       "text": "Und seitdem nehmen Sie zwei Tassen."
+      },
+      {
+       "wer": "enzo",
+       "text": "Eine trink ich hier. Eine fährt hinauf. Dann trinken wir zusammen, mit ein bisschen Abstand."
+      }
+     ]
+    },
+    {
+     "id": "enzo_dame6",
+     "frage": "Wissen Sie, wer da oben ist?",
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Eine Dame mit kalten Händen. Beim ersten Mal hat sie gesagt: „Fahrgäste sind verboten, steht hier. Schreiben Sie mich als Fracht.“ Da hab ich sie gewogen. Mit Hut."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie gefragt, was sie dort macht?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Nein. Ich hab gefragt, ob es ihr oben warm genug ist. Sie hat sehr lange überlegt. Und dann hat sie gefragt, wie es meinem Knie geht."
+      }
+     ]
+    },
+    {
+     "id": "enzo_fahrkarte6",
+     "frage": "Was war am Morgen nach dem Eisregen?",
+     "zeilen": [
+      "Enzo setzt sich. Er setzt sich langsam, erst das gute Knie, dann das andere.",
+      {
+       "wer": "enzo",
+       "text": "Da haben sie uns alle heruntergebracht. Der Frühzug stand da, und sie stand davor, mit einem Koffer und einer Fahrkarte. Einfache Fahrt, bis zum Meer. Sie hat ihn fahren lassen. Dann ist sie gegangen und hat sich nicht umgedreht."
+      },
+      {
+       "wer": "ich",
+       "text": "Und die Fahrkarte lag noch da."
+      },
+      {
+       "wer": "enzo",
+       "text": "Ich hab sie abgegeben. Im Fundbüro, in der großen Truhe, ganz unten. Falls sie einmal fragt."
+      },
+      "Er sieht auf seine Hände. Man muss jetzt nichts sagen, also sagt niemand etwas."
+     ],
+     "wenn": [
+      "ereignis:gondel6"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_fracht_1961"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Ich war oben und hab meine Glühbirnen geholt. Da steigt sie aus. Eine Dame um die siebzig, sehr feine Schuhe. Veit hat gesagt, es ist Papier. Also war es Papier. Mich hat danach auch keiner gefragt, nicht einmal die Polizei."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_zeugen"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Silvester? Da fahr ich zweimal. Eine Stunde vorher und eine Stunde nachher. Wenn es sein muss, fahr ich zehnmal."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_fahrkarte"
+     ],
+     "zeilen": [
+      "Er nimmt sie nicht in die Hand. Er sieht sie nur an und rückt seine Jacke gerade.",
+      {
+       "wer": "enzo",
+       "text": "Die ist noch gut. Die gilt bestimmt noch."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_berta"
+     ],
+     "zeilen": [
+      {
+       "wer": "enzo",
+       "text": "Die Gans? Die hab ich gleich gesehen. Mich fragt ja keiner."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "enzo",
+     "text": "Das steht in keinem Film."
+    },
+    {
+     "wer": "enzo",
+     "text": "Das hat Veit gewusst. Aber Veit hat gesagt: Frag nie die Fracht."
+    }
+   ],
+   "wenn": [
+    "ereignis:kammer6"
+   ],
+   "id": "enzo#2"
+  },
+  {
+   "person": "zirngibl",
+   "gruss": [
+    {
+     "wer": "zirngibl",
+     "text": "Es ist ein Kontrabass."
+    },
+    "Du hattest noch gar nichts gesagt.",
+    {
+     "wer": "zirngibl",
+     "text": "Falls Sie den Kasten meinen. In der Küche. Er steht dort wegen der Wärme. Kontrabässe frieren leicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "zirngibl_spielen6",
+     "frage": "Spielen Sie uns etwas vor?",
+     "zeilen": [
+      {
+       "wer": "zirngibl",
+       "text": "Auf keinen Fall! Ich meine, er ist verstimmt. Er war es schon im Zug. Er mag keine Tunnel."
+      }
+     ]
+    },
+    {
+     "id": "zirngibl_woher6",
+     "frage": "Woher kommen Sie?",
+     "zeilen": [
+      {
+       "wer": "zirngibl",
+       "text": "Aus der Kreisstadt. Beruflich habe ich mit Listen zu tun. Privat auch."
+      },
+      "Er sieht zur Tür des Dienstraums und rückt an seinem Schlips. Der Schlips sitzt. Herr Zirngibl nicht."
+     ]
+    },
+    {
+     "id": "zirngibl_wer6",
+     "frage": "Haben Sie um halb neun jemanden gehört?",
+     "zeilen": [
+      {
+       "wer": "zirngibl",
+       "text": "Niemanden. Nur die üblichen Schritte."
+      },
+      {
+       "wer": "ich",
+       "text": "Welche üblichen Schritte?"
+      },
+      {
+       "wer": "zirngibl",
+       "text": "Na, einer geht, einer geht weniger. Ein Knie, würde ich sagen. Der ist am Nachmittag auch schon hin und her gegangen. Aber das war niemand. Das war nur jemand."
+      }
+     ],
+     "wenn": [
+      "ereignis:fort6"
+     ]
+    },
+    {
+     "id": "zirngibl_stroh6",
+     "frage": "Sie haben da Stroh im Haar.",
+     "zeilen": [
+      {
+       "wer": "zirngibl",
+       "text": "Das trägt man jetzt so. In der Stadt."
+      },
+      "Aus der Küche kommt ein Geräusch. Es ist kein Ton, den man auf einem Kontrabass spielen kann.",
+      {
+       "wer": "zirngibl",
+       "text": "Verstimmt! Ich sagte es ja."
+      }
+     ],
+     "wenn": [
+      "ereignis:fort6"
+     ]
+    },
+    {
+     "id": "zirngibl_nachher6",
+     "frage": "Und? Wie geht es Ihnen jetzt?",
+     "zeilen": [
+      {
+       "wer": "zirngibl",
+       "text": "Sie hat „danke“ gesagt. Wissen Sie, wie sie „danke“ sagt? Genau auf die Sekunde."
+      }
+     ],
+     "wenn": [
+      "ereignis:brief_wahl6"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_vogel"
+     ],
+     "zeilen": [
+      {
+       "wer": "zirngibl",
+       "text": "Kontrabässe brauchen Auslauf. Das weiß kaum jemand."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_brief_halb"
+     ],
+     "zeilen": [
+      "Er liest es und wird so weiß wie der Bahnsteig.",
+      {
+       "wer": "zirngibl",
+       "text": "So hat sie das bekommen? So? Aber da fehlt doch … Ich muss kurz in die Küche."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_leerer_platz"
+     ],
+     "zeilen": [
+      {
+       "wer": "zirngibl",
+       "text": "Der Sessel? Da sitzt doch immer niemand. Also, immer derselbe."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "zirngibl",
+     "text": "Darüber führe ich keine Liste."
+    },
+    {
+     "wer": "zirngibl",
+     "text": "Fragen Sie mich etwas anderes. Aber bitte nichts über Musik."
+    }
+   ]
+  },
+  {
+   "person": "moser",
+   "gruss": [
+    {
+     "wer": "moser",
+     "text": "Ah. Die Detektei. Euch kenn ich doch. Ihr seid die mit dem Frühstück."
+    },
+    "Er tippt sich an die Mütze. Neben ihm liegt sein Fahrrad auf der Seite und taut."
+   ],
+   "themen": [
+    {
+     "id": "moser_strasse6",
+     "frage": "Wie kommt man auf die Tannenhöhe?",
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Gar nicht. Seit dem ersten Schnee ist oben alles zu. Ich seh jeden Tag nach, ob einer hinauf ist. Drei Wochen lang. Kein Reifen, kein Stiefel, kein Ski. Ein Hase, einmal. Der ist umgekehrt."
+      }
+     ],
+     "gibt": [
+      "a6_keine_spur"
+     ]
+    },
+    {
+     "id": "moser_licht6",
+     "frage": "Und das Licht dort oben?",
+     "zeilen": [
+      "Herr Moser sieht erst zum Fenster und dann in seine Mütze.",
+      {
+       "wer": "moser",
+       "text": "Jede Nacht. Drei Fenster, bis kurz nach eins. Ich hab es keinem gemeldet. Im Formular steht nämlich: „Wie kam die Person dorthin?“ Und da weiß ich nicht, was ich hinschreiben soll."
+      },
+      {
+       "wer": "moser",
+       "text": "Seit ihr damals angerufen habt, fahr ich jeden Donnerstag her. Ich dacht mir halt, einer muss ja dabei sein, wenn was ist."
+      }
+     ],
+     "gibt": [
+      "a6_licht_oben"
+     ],
+     "wenn": [
+      "thema:moser_strasse6"
+     ]
+    },
+    {
+     "id": "moser_wer6",
+     "frage": "Haben Sie um halb neun jemanden gesehen?",
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Niemand. Es war ja finster. Ich steh an der Schiebetür, die Suppe in der einen Hand, und halt mit der anderen kurz auf."
+      },
+      {
+       "wer": "ich",
+       "text": "Für wen?"
+      },
+      {
+       "wer": "moser",
+       "text": "Na, für den, der durchwollt. Hat sich bedankt."
+      },
+      "Er hört sich selbst zu. Man sieht richtig, wie der Satz bei ihm ankommt, mit etwas Verspätung.",
+      {
+       "wer": "moser",
+       "text": "Jessas."
+      }
+     ],
+     "wenn": [
+      "ereignis:fort6"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_rampe"
+     ],
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Unter dem Tor durch? Das ist die Trafostation. Da steht „Nicht fragen“ drauf. Also hab ich nicht gefragt. Ich bin bei der Polizei, ich halt mich an Schilder."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_weg"
+     ],
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Dann schreib ich ins Formular: „Mit der Seilbahn.“ Drei Wörter. Und ich hab drei Wochen nicht geschlafen."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_berta"
+     ],
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Eine Gans im Kontrabasskasten. Das ist jetzt aber keine Straftat, oder? Nein. Das ist nur eng."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_unsichtbar"
+     ],
+     "zeilen": [
+      {
+       "wer": "moser",
+       "text": "Ich hab ihm die Tür aufgehalten. Und dann hab ich ausgesagt, da war keiner. Ich! Unter Kollegen nennt man das peinlich."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "moser",
+     "text": "Da müsst ich in den Vorschriften schauen. Da steht es dann auch nicht."
+    },
+    {
+     "wer": "moser",
+     "text": "Das notier ich mir. Was ich damit mach, weiß ich noch nicht."
+    }
+   ]
+  },
+  {
+   "person": "merle",
+   "gruss": [
+    {
+     "wer": "merle",
+     "text": "Ich war noch nie an einem Ort, an dem die Strecke aufhört. Ich dachte immer, sie hört nirgends auf. Sie wird nur weniger."
+    }
+   ],
+   "themen": [
+    {
+     "id": "merle_brief6m",
+     "frage": "Der Brief ist links abgeschnitten.",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Sag nicht, dass es schon wieder das Kontor war. Ich habe mich gerade erst an den Schnee gewöhnt."
+      },
+      {
+       "wer": "merle",
+       "text": "Obwohl. Etwas stimmt nicht. Das Kontor lässt die Hälfte übrig, die am meisten wehtut. Hier ist einfach nur links weg."
+      }
+     ],
+     "wenn": [
+      "a6_brief_halb"
+     ]
+    },
+    {
+     "id": "merle_radio6m",
+     "frage": "Weißt du, was heute die Aufgabe war?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Nummer vierundneunzig. „Schreibt jemandem einen Brief und unterschreibt nicht. Und dann fragt ihn, von wem er wohl sein könnte.“ Can hat mir einen geschrieben. Er hat „Liebe Kollegin, von Can“ daruntergesetzt."
+      }
+     ]
+    },
+    {
+     "id": "merle_plan6m",
+     "frage": "Wer schneidet ein Stück aus einem Streckenplan?",
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Sieh dir das Papier an, dahinter klebt eine Zeitung. Neunzehnhunderteinundsechzig, Februar. Jemand hat die Tannenhöhe entfernt, und zwar gleich danach. Damit keiner fragt, wie man am Pförtner vorbeikommt."
+      }
+     ],
+     "wenn": [
+      "a6_zeichen"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_brief_ganz"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Also hat sie es selbst … Oh nein. Oh, das ist schrecklich. Darf ich trotzdem kurz lachen?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_fracht_1961"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "„Hat sich bedankt.“ Man fährt in einer Kiste auf einen Berg, damit einen der Pförtner nicht sieht. Man hat ein halbes Blatt Papier dabei, das jemanden umbringen wird. Und dann sagt man danke. Mir wird ein bisschen schlecht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_neun_stuehle"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Neun. Wir sind fünf. Mit Marlies sechs, das hat Milo gezählt. Wer sind die anderen drei?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_zeugen"
+     ],
+     "zeilen": [
+      {
+       "wer": "merle",
+       "text": "Nur an Silvester kann sie nicht schneiden. Und sie sagt es uns auch noch! Weißt du, was das heißt? Sie will, dass es klappt."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "merle",
+     "text": "Das weiß ich nicht. Ich könnte es nachschlagen, wenn die Bücher nicht alle schon in Kartons wären."
+    },
+    {
+     "wer": "merle",
+     "text": "Lass mich kurz darüber frieren."
+    }
+   ]
+  },
+  {
+   "person": "fatma",
+   "gruss": [
+    {
+     "wer": "fatma",
+     "text": "Achtunddreißig Kilo halbe Sätze. Weißt du, was mich wahnsinnig macht? Ich will die alle lesen. Jeden einzelnen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fatma_glocke6f",
+     "frage": "Was hast du da in der Hand?",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Ein Glöckchen! Vom Christbaum. Den schmückt ja keiner, das arme Ding. Ich hänge es innen an den Deckel, mit rotem Faden. Wenn heute Nacht jemand mit der Kiste wegläuft, dann läutet er dabei."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn niemand damit wegläuft?"
+      },
+      {
+       "wer": "fatma",
+       "text": "Dann hat die Kiste ein Glöckchen. Das schadet auch nicht."
+      }
+     ],
+     "gibt": [
+      "a6_glocke"
+     ]
+    },
+    {
+     "id": "fatma_schnitt6f",
+     "frage": "Sieh dir diesen Schnitt an.",
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Stumpf. Groß. Und schau, in der Mitte ist sie abgerutscht. Das ist keine Schere für Papier, das ist eine für Schnur. Wer damit einen Brief zerschneidet, der wollte gar keinen Brief zerschneiden."
+      }
+     ],
+     "wenn": [
+      "a6_brief_halb"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_rampe"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Mein Faden! Der war doppelt geknotet. Da war jemand sehr vorsichtig mit meiner Glocke."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_leerer_platz"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Warte. Da saß doch … Er hat mir vorhin seinen Stuhl angeboten! Ich hab sogar Nein danke gesagt. Und dann hab ich ihn vergessen? Ich?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_dame"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Sie lässt sich als Fracht wiegen, damit sie nicht lügen muss. Das ist das Verrückteste, was ich je gehört habe. Und ich habe in einem Schloss gearbeitet."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_zeugen"
+     ],
+     "zeilen": [
+      {
+       "wer": "fatma",
+       "text": "Das hängende e ist weg. Sie hat es mit der Hand geschrieben. Zum ersten Mal, glaub ich."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fatma",
+     "text": "Keine Ahnung. Aber das Papier ist schön."
+    },
+    {
+     "wer": "fatma",
+     "text": "Ich hab kalte Finger, ich kann gerade nur glauben, nicht wissen."
+    }
+   ]
+  },
+  {
+   "person": "can",
+   "gruss": [
+    {
+     "wer": "can",
+     "text": "Zehn Stunden bis zum nächsten Zug! Ich hab drei Brote, zwei Mützen und ein Kartenspiel. Uns kann nichts passieren."
+    }
+   ],
+   "themen": [
+    {
+     "id": "can_aufnahme6",
+     "frage": "Nimmst du etwa alles auf?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Seit Samstag. Mir ist einmal ein Donnerstag durchgerutscht, das passiert mir nicht noch mal. Ich hab heute schon neun Stunden. Meistens bin ich das, wie ich kaue."
+      }
+     ]
+    },
+    {
+     "id": "can_dunkel6",
+     "frage": "Wo warst du, als das Licht ausging?",
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Am Suppentopf. Mit dem Löffel im Mund. Ich hab mich nicht bewegt, eine ganze Minute lang. Ich war wie eine Statue. Eine mit Suppe."
+      }
+     ],
+     "wenn": [
+      "ereignis:fort6"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_vier_spuren"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Das da bin ich. Und das bin ich auch. Da bin ich ausgerutscht. Das muss nicht in den Bericht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_vogel"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Das ist eine Ente. Eine sehr, sehr große Ente. Können wir bitte wieder reingehen?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_licht_oben"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "Bis kurz nach eins. Das passt! Die Sendung geht bis eins. Dann trinkt sie noch was und macht aus."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_zeugen"
+     ],
+     "zeilen": [
+      {
+       "wer": "can",
+       "text": "„Bringen Sie alle mit.“ Alle? Also auch mich? Ich muss mir ein Hemd kaufen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "can",
+     "text": "Muss ich zurückspulen. Vielleicht hab ich’s ja auf Band."
+    },
+    {
+     "wer": "can",
+     "text": "Frag die Uhr da. Die weiß hier alles."
+    }
+   ]
+  },
+  {
+   "person": "fahrer",
+   "gruss": [
+    {
+     "wer": "fahrer",
+     "text": "Bis hierher bring ich sie sonst nie. Ich stell sie in den Zug und winke. Ich wollte schon immer wissen, wo sie aussteigt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fahrer_angst6",
+     "frage": "Was glauben Sie, wer sie abholt?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Jemand, der sie ordentlich hinstellt. Es kam nie eine Beschwerde. Ich hab mir immer einen großen Mann mit weichen Handschuhen vorgestellt."
+      }
+     ]
+    },
+    {
+     "id": "fahrer_bild6f",
+     "frage": "Ist der Professor gut angekommen?",
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Ich hab ihn am Samstag in den Frühzug gesetzt. Ans Fenster, in Fahrtrichtung. Die Schaffnerin hat gesagt, er hat die ganze Zeit hinausgesehen."
+      }
+     ],
+     "wenn": [
+      "g_bild_mitgegeben"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "a6_vier_spuren"
+     ],
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Hin und zurück. Ich bin der mit den großen Schritten. Ich steig immer in dieselben Löcher, dann friert man nicht so."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_enzo"
+     ],
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Einen großen Mann mit weichen Handschuhen hab ich gesagt. Er ist klein. Aber das mit den Handschuhen stimmt."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "a6_neun_stuehle"
+     ],
+     "zeilen": [
+      {
+       "wer": "fahrer",
+       "text": "Die Stühle hab ich gefahren! Angeschnallt, jeden einzeln. Ich dachte, da macht jemand ein Café auf."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "fahrer",
+     "text": "Das steht auf keinem Schein, den ich kenne."
+    },
+    {
+     "wer": "fahrer",
+     "text": "Da müsst ihr den fragen, der es bekommt. Mach ich jetzt auch so."
+    }
+   ]
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_zirngibl",
+   "person": "zirngibl",
+   "titel": "Ein sehr stiller Kontrabass",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Herr Zirngibl, was ist in dem Kasten?"
+      },
+      {
+       "wer": "zirngibl",
+       "text": "Ein Kontrabass. Das sagte ich bereits. Mehrfach. Ohne dass jemand gefragt hätte."
+      }
+     ],
+     "hilfe": "Er redet in der Küche mit jemandem. Und dieser Jemand hat einen Namen.",
+     "behauptungen": [
+      {
+       "text": "Ich reise nie ohne ihn.",
+       "mehr": [
+        {
+         "wer": "zirngibl",
+         "text": "Man hat dann immer ein Abteil für sich. Es ist nicht so lustig, wie es klingt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Mit einem Kontrabass redet man nicht.",
+       "mehr": [
+        {
+         "wer": "zirngibl",
+         "text": "Man stimmt ihn höchstens. Leise. In ganzen Sätzen."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Und wer ist Berta?"
+        },
+        "Im Kasten rumpelt es. Dann geht ein Schnappschloss auf, ganz von allein, und ein langer weißer Hals schiebt sich heraus. Der Hals sieht dich an. Dann sieht er Herrn Zirngibl an, sehr vorwurfsvoll.",
+        {
+         "wer": "zirngibl",
+         "text": "Das ist sie."
+        }
+       ],
+       "bricht": [
+        "a6_selbstgespraech"
+       ]
+      },
+      {
+       "text": "Das Stroh ist zur Dämpfung.",
+       "mehr": [
+        {
+         "wer": "zirngibl",
+         "text": "Wegen der tiefen Töne."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "zirngibl",
+       "text": "Sie war der erste Preis. Bei der Tombola. Alle haben „lecker“ gesagt. Dann habe ich gewonnen, und sie hat mich angesehen."
+      },
+      {
+       "wer": "zirngibl",
+       "text": "Da habe ich an die Hühner gedacht. Man hört hier nämlich Hühner. Morgens, am Telefon, im Hintergrund."
+      },
+      {
+       "wer": "ich",
+       "text": "Welches Telefon meinen Sie?"
+      },
+      {
+       "wer": "zirngibl",
+       "text": "Das Streckentelefon. Jeden Morgen um sechs Uhr vier. Rein beruflich!"
+      }
+     ],
+     "hilfe": "Er hat gesagt: Das war doch ein schöner Brief. Lies ihm vor, wie er bei ihr ankam.",
+     "behauptungen": [
+      {
+       "text": "Ich führe in der Zentrale nur Listen.",
+       "mehr": [
+        {
+         "wer": "zirngibl",
+         "text": "Lange Listen. Manchmal streiche ich etwas. Manchmal streiche ich eine Streichung."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Von einem Brief weiß ich nichts.",
+       "mehr": [
+        {
+         "wer": "zirngibl",
+         "text": "Gar nichts. Er war sehr freundlich, habe ich gehört."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Bei ihr fing er so an: „Halt Unterschartental entfällt.“"
+        },
+        {
+         "wer": "zirngibl",
+         "text": "Die Streichung! Die Streichung am Halt entfällt! Das steht da doch, ich habe es selbst getippt, dreimal, bis es …"
+        },
+        "Er hört auf. Berta hört auch auf."
+       ],
+       "bricht": [
+        "a6_brief_ganz"
+       ]
+      },
+      {
+       "text": "Die Stimme von Frau Achleitner ist mir nie aufgefallen.",
+       "mehr": [
+        {
+         "wer": "zirngibl",
+         "text": "Weder am Montag noch an den anderen sechs Tagen. Auch nicht das kleine Räuspern vor „pünktlich“."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "a6_selbstgespraech",
+    "a6_brief_ganz"
+   ],
+   "gibt": [
+    "a6_berta"
+   ],
+   "ende": [
+    {
+     "wer": "zirngibl",
+     "text": "Zentrale, Zimmer neun, Abteilung Streichungen. Unterschartental stand auf meiner Liste. Ich habe elf Wochen gebraucht, um es wieder herunterzubekommen. Drei Stempel!"
+    },
+    {
+     "wer": "zirngibl",
+     "text": "Und dann hieß es im Radio: Schreibt jemandem einen Brief und unterschreibt nicht. Da dachte ich, das ist für Leute wie mich. Dann muss man nicht dabei sein, wenn jemand lacht."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie hat nicht gelacht. Sie hat Kartons geholt."
+    },
+    "Herr Zirngibl sieht zu Berta. Berta sieht zur Tür. Man kann nicht sagen, dass sie keine Meinung dazu hätte."
+   ],
+   "falsch": [
+    {
+     "wer": "zirngibl",
+     "text": "Das wüsste ich. Darüber gäbe es eine Liste."
+    },
+    {
+     "wer": "zirngibl",
+     "text": "Bitte. Sie regen den Kontrabass auf."
+    }
+   ],
+   "abbruch": [
+    "Herr Zirngibl muss dringend lüften. Er geht dreimal um den Küchentisch, dann setzt er sich wieder. „Also gut“, sagt er. „Von vorn. Es ist ein Kontrabass.“"
+   ]
+  },
+  {
+   "id": "v_enzo",
+   "person": "enzo",
+   "titel": "Ein Mann, der alles sagt, wonach man fragt",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Sie waren um halb neun drüben. Was haben Sie dort gemacht?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Das Licht ausgemacht. Eine Minute lang, damit der Motor genug hat. Früher hieß das Dunkelminute. Ich hab sie siebzehnmal geprobt, und keiner hat gesagt, dass es gut war."
+      }
+     ],
+     "hilfe": "Hinter der Tür ist der Strom. Aber Strom klemmt keinen roten Faden ein.",
+     "behauptungen": [
+      {
+       "text": "Der Motor braucht viel Strom.",
+       "mehr": [
+        {
+         "wer": "enzo",
+         "text": "Beim Anfahren. Danach geht es fast von selbst. Wie bei mir."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Hinter der Tür mit dem Blitz ist der Strom.",
+       "mehr": [
+        {
+         "wer": "enzo",
+         "text": "Eine Menge Strom. Das Schild hab ich selbst gemalt."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Und was noch?"
+        },
+        "Du legst ihm den roten Faden auf die Hand. Er sieht ihn an und wird vor Freude ganz jung.",
+        {
+         "wer": "enzo",
+         "text": "Was noch! Weißt du, wie lange ich auf „Was noch“ warte?"
+        }
+       ],
+       "bricht": [
+        "a6_rampe"
+       ]
+      },
+      {
+       "text": "Im Wartesaal hat mich niemand etwas gefragt.",
+       "mehr": [
+        {
+         "wer": "enzo",
+         "text": "Nein. Sie haben Guten Abend gesagt. Einer hat mir die Tür aufgehalten. Das ist auch nett."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "ich",
+       "text": "Und wohin fährt der Motor die Kiste?"
+      },
+      {
+       "wer": "enzo",
+       "text": "Hinauf. Vierhundertfünfzig Meter Seil, hundertzwölf Sekunden. Bei hundertelf gibt es Suppe. Das war ein Mittwoch, da hab ich mich verzählt."
+      }
+     ],
+     "hilfe": "Er sagt „Mensch“. Hör genau hin. Und wer macht dann oben das Licht an?",
+     "behauptungen": [
+      {
+       "text": "Ich fahre donnerstags, um halb neun.",
+       "mehr": [
+        {
+         "wer": "enzo",
+         "text": "Und montags zweimal. Aber donnerstags ist es schöner."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Auf der Seilbahn fährt seit Jahren kein Mensch.",
+       "mehr": [
+        {
+         "wer": "enzo",
+         "text": "Es steht an der Gondel: „Keine Personen.“ Ich halt mich daran. Sie auch."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Drei Fenster, jede Nacht. Und die Straße ist seit drei Wochen zu."
+        },
+        {
+         "wer": "enzo",
+         "text": "Kein Mensch, hab ich gesagt. Sie fährt als Fracht. Das hat sie sich so gewünscht."
+        },
+        "Er überlegt einen Moment.",
+        {
+         "wer": "enzo",
+         "text": "Zerbrechlich, hab ich dazugeschrieben. Das war von mir."
+        }
+       ],
+       "bricht": [
+        "a6_licht_oben"
+       ]
+      },
+      {
+       "text": "Dem Licht oben fehlt nur eine neue Fassung.",
+       "mehr": [
+        {
+         "wer": "enzo",
+         "text": "Im linken Fenster. Lass mich hinauf, und ich mach es in zehn Minuten."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "a6_weg",
+    "a6_unsichtbar",
+    "ereignis:wieder6"
+   ],
+   "gibt": [
+    "a6_enzo",
+    "m_kammer"
+   ],
+   "falsch": [
+    {
+     "wer": "enzo",
+     "text": "Das passt schon zusammen. Such noch ein bisschen. Ich hab Zeit."
+    },
+    {
+     "wer": "enzo",
+     "text": "Fast. Fast ist auch schön."
+    }
+   ],
+   "abbruch": [
+    "Enzo legt ein Scheit nach und schenkt dir Tee ein. „Noch einmal von vorn“, sagt er. „Ich hab jahrelang auf Fragen gewartet. Ich lauf dir jetzt nicht weg.“"
+   ],
+   "ende": [
+    {
+     "wer": "enzo",
+     "text": "Du willst sie sehen. Oder?"
+    },
+    "Er zieht einen Schlüssel aus der Jacke. Er hängt an einer Schnur, und an der Schnur hängt noch ein Korken, falls er einmal ins Wasser fällt.",
+    {
+     "wer": "enzo",
+     "text": "Komm mit. Und die Frau Achleitner soll auch kommen. Fünfunddreißig Jahre sitzen wir hier Wand an Wand. Sie grüßt immer sehr nett."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_brief6",
+   "art": "zuordnen",
+   "titel": "Zwei Hälften, ein Brief",
+   "text": [
+    "Links die Satzanfänge aus dem Fundbuch, rechts die Satzenden vom Schreibtisch. Die Zeilen sind verrutscht. Aber sie wollen zueinander."
+   ],
+   "hilfen": [
+    "Fang unten an. Was sagt niemand so pünktlich wie sie?",
+    "Was wäre ein Fehler? Was planen sie nicht mehr?",
+    "Die Streichung entfällt. Der Halt also nicht."
+   ],
+   "geloest": [
+    "Du liest es zweimal. Dann siehst du dir die Kante an und suchst den Hopser. Er ist nicht da. Das hier hat eine große, stumpfe Schere geschnitten, eine für Paketschnur.",
+    "Sie hängt an einem Nagel neben dem Posteingang. Frau Achleitner hat den Umschlag aufgeschnitten. Das ist alles. Dafür braucht es kein Kontor. Das schafft man auch ganz allein."
+   ],
+   "gibt": [
+    "a6_brief_ganz"
+   ],
+   "links": [
+    "Die Streichung am",
+    "Wir planen nicht mehr,",
+    "Es wäre ein Fehler,",
+    "Das wollten wir Ihnen",
+    "Niemand sagt übrigens"
+   ],
+   "rechts": [
+    "Halt Unterschartental entfällt.",
+    "die Uhr am Montag abzuholen.",
+    "Sie in den Ruhestand zu schicken.",
+    "vor Weihnachten sagen.",
+    "so pünktlich pünktlich wie Sie."
+   ]
+  },
+  {
+   "id": "r_rampe",
+   "art": "handgriff",
+   "titel": "Eine Hand breit",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a6_rampe"
+   ],
+   "szene": {
+    "titel": "Eine Hand breit",
+    "auftrag": "Sieh dir das Tor von unten an. Licht von der Seite hilft.",
+    "handgriff": "nahaufnahme",
+    "grund": "schnee",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "laub",
+      "x": 14,
+      "y": 24,
+      "gross": 1.0,
+      "dreh": 30,
+      "text": "Ein Blatt vom letzten Herbst. Es ist als Einziges noch ganz."
+     },
+     {
+      "was": "schuhabdruck",
+      "x": 86,
+      "y": 78,
+      "gross": 1.2,
+      "dreh": -20,
+      "text": "Das bist du. Du hast ein bisschen große Füße."
+     }
+    ],
+    "funde": [
+     {
+      "was": "schleifspur",
+      "x": 36,
+      "y": 34,
+      "gross": 1.5,
+      "dreh": 4,
+      "sicht": "lampe",
+      "id": "kante6",
+      "name": "Kein Schnee",
+      "text": "Eine Hand breit ist der Boden blank, am ganzen Tor entlang. Hier geht etwas auf, und zwar nach oben. Und das regelmäßig."
+     },
+     {
+      "was": "fleck",
+      "x": 64,
+      "y": 52,
+      "gross": 1.1,
+      "sicht": "lampe",
+      "id": "oel6",
+      "name": "Ein Tropfen Öl",
+      "text": "Er ist noch nicht einmal in den Schnee gesunken. Jemand ölt hier etwas, und er tut es gern. Es riecht nach Fahrrad und Sonntag."
+     },
+     {
+      "was": "faden",
+      "x": 42,
+      "y": 74,
+      "gross": 1.2,
+      "dreh": -12,
+      "sicht": "lupe",
+      "id": "faden6",
+      "name": "Ein roter Faden",
+      "text": "Er klemmt im Spalt und zittert, weil von innen warme Luft kommt. Es ist der Faden von Fatmas Glocke."
+     }
+    ],
+    "ende": "Du drückst das Ohr an das Blech. Dahinter summt es. Und irgendwo, sehr weit oben, klingelt es ein letztes Mal."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_band",
+   "art": "handgriff",
+   "titel": "Eine Minute, ohne Licht",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a6_von_oben"
+   ],
+   "szene": {
+    "titel": "Eine Minute, ohne Licht",
+    "auftrag": "Probier am Tisch aus, was so klingt. Was hier niemand nachmachen kann, gehört nicht zum Bahnhof.",
+    "handgriff": "geraeusche",
+    "grund": "dielen",
+    "band": [
+     {
+      "klang": "szene_quietschen",
+      "text": "Es quietscht, sehr lang"
+     },
+     {
+      "klang": "szene_ruck",
+      "text": "Etwas Schweres ruckt"
+     },
+     {
+      "klang": "szene_tischglocke",
+      "text": "Ein Glöckchen"
+     },
+     {
+      "klang": "fern_seil1",
+      "text": "Ein tiefes Summen",
+      "echt": true
+     }
+    ],
+    "dinge": [
+     {
+      "was": "tuerchen",
+      "klang": "szene_quietschen",
+      "id": "tuer6",
+      "name": "Die Schiebetür zum Schuppen"
+     },
+     {
+      "was": "karton",
+      "klang": "szene_ruck",
+      "id": "rolle6",
+      "name": "Eine leere Kiste auf der Rollenbahn"
+     },
+     {
+      "was": "glocke",
+      "klang": "szene_tischglocke",
+      "id": "glocke6",
+      "name": "Die zweite Glocke aus der Schachtel"
+     },
+     {
+      "was": "staerkebeutel",
+      "klang": "szene_schneeschritte",
+      "id": "schnee6",
+      "name": "Schritte im Schnee",
+      "warum": "Ihr hört es dreimal ab. Auf dem ganzen Band ist kein einziger Schritt im Schnee."
+     },
+     {
+      "was": "zellophan",
+      "klang": "szene_ofen",
+      "id": "ofen6",
+      "name": "Das Feuer im Ofen",
+      "warum": "Das knistert. Auf dem Band knistert nichts. Es summt."
+     }
+    ],
+    "frage": "Wohin ist die Glocke gefahren?",
+    "antworten": [
+     {
+      "text": "Den Bahnsteig entlang.",
+      "warum": "Dann müsste man Schritte hören. Oder Räder. Oder Tamme."
+     },
+     {
+      "richtig": true,
+      "text": "Hinauf."
+     },
+     {
+      "text": "In den Schuppen zurück.",
+      "warum": "Im Schuppen hallt es. Hier wird es nur leiser, ganz gleichmäßig, als zöge jemand daran."
+     }
+    ],
+    "ende": "„Noch mal“, sagt Can. Ihr hört es noch einmal, mit geschlossenen Augen. Das Glöckchen klingelt neben euch. Dann über euch. Dann über den Tannen.",
+    "id": "r_band"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_plan",
+   "art": "auswahl",
+   "titel": "Fünf Zeichen",
+   "text": [
+    "Auf der Karte siehst du eine dicke Linie, die ins Tal hinunterläuft. Eine gestrichelte Linie führt in den Wald. Es gibt zwei kleine Häuser und eine Ente auf blauem Grund. Unten in der Ecke werden fünf Zeichen erklärt. Welches kommt auf der Karte nicht vor?"
+   ],
+   "hilfen": [
+    "Nimm jedes Zeichen einzeln und such es auf der Karte.",
+    "Die Ente ist da. Die Häuser auch.",
+    "Auf der Karte gibt es zwei Linien. Erklärt werden drei."
+   ],
+   "geloest": [
+    "„Wer malt denn ein Zeichen, das er nicht braucht?“, fragt Merle. Niemand. Man braucht es weiter oben. Und weiter oben hört der Plan auf, mit einer sehr geraden Kante.",
+    "Unter dem Rahmen klemmt noch eine Ecke vom fehlenden Stück. Darauf steht ein einziges halbes Wort: „höhe“."
+   ],
+   "gibt": [
+    "a6_zeichen"
+   ],
+   "loesung": [
+    3
+   ],
+   "optionen": [
+    "Dicke Linie: Eisenbahn",
+    "Gestrichelte Linie: Wanderweg",
+    "Kleines Haus: Schutzhütte",
+    "Linie mit Kästchen: Materialseilbahn",
+    "Ente: Badesee, im Winter geschlossen"
+   ]
+  },
+  {
+   "id": "r_wand6",
+   "art": "handgriff",
+   "titel": "Suppe gibt es nicht",
+   "text": [],
+   "hilfen": [
+    "Er läuft an der Wand entlang. Bleib mit dem Glas dicht hinter ihm."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Suppe gibt es nicht",
+    "auftrag": "Herr Zirngibl geht in der Küche auf und ab. Folge ihm mit dem Glas.",
+    "handgriff": "wand",
+    "farbe": "6b7f78",
+    "holz": "7a5a3a",
+    "gespraech": [
+     {
+      "wo": [
+       0.25,
+       0.5
+      ],
+      "bis": [
+       0.4,
+       0.45
+      ],
+      "name": "Herr Zirngibl",
+      "text": "Nicht so laut, Berta. Da draußen sitzt ein Polizist.",
+      "wer": "zirngibl"
+     },
+     {
+      "wichtig": true,
+      "wo": [
+       0.45,
+       0.45
+      ],
+      "bis": [
+       0.7,
+       0.5
+      ],
+      "name": "Herr Zirngibl",
+      "text": "Morgen früh sage ich es ihr. Gleich nach dem Sechsuhrzug. Vorher darf man sie nicht stören.",
+      "wer": "zirngibl"
+     },
+     {
+      "wichtig": true,
+      "wo": [
+       0.7,
+       0.5
+      ],
+      "bis": [
+       0.8,
+       0.6
+      ],
+      "name": "Herr Zirngibl",
+      "text": "Sie packt Kartons, Berta! Wieso packt sie denn Kartons? Das war doch ein schöner Brief!",
+      "wer": "zirngibl"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.7,
+      "wo": [
+       0.75,
+       0.55
+      ],
+      "bis": [
+       0.5,
+       0.6
+      ],
+      "name": "Herr Zirngibl",
+      "text": "Nein. Du bist kein Braten. Das haben wir geklärt. Du bist ein Geschenk.",
+      "wer": "zirngibl"
+     },
+     {
+      "laut": 0.6,
+      "wo": [
+       0.45,
+       0.6
+      ],
+      "bis": [
+       0.25,
+       0.5
+      ],
+      "name": "Herr Zirngibl",
+      "text": "Und wenn sie lacht, dann lacht sie eben. Du lachst ja auch nie.",
+      "wer": "zirngibl"
+     }
+    ],
+    "frage": "Was hat Herr Zirngibl vor?",
+    "antworten": [
+     {
+      "text": "Er will mit der Kiste verschwinden.",
+      "warum": "Er bleibt sogar noch bis nach dem Sechsuhrzug."
+     },
+     {
+      "richtig": true,
+      "text": "Er will jemandem etwas gestehen."
+     },
+     {
+      "text": "Er übt für ein Konzert.",
+      "warum": "Aus dem Kasten kam bisher kein einziger Ton. Also kein musikalischer."
+     }
+    ],
+    "id": "r_wand6",
+    "kapitel": "geschichte_06"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_niemand",
+   "art": "gitter",
+   "titel": "Halb neun, Licht aus",
+   "text": [
+    "Ihr wart alle beim Suppetopf. Drei Leute haben ausgesagt, und alle drei sagen: „Niemand.“ Du hast aber vier Figuren."
+   ],
+   "hilfen": [
+    "Fang mit dem Stroh an. Wo liegt in diesem Bahnhof ein großer Kasten?",
+    "Herr Moser hat jemandem die Tür aufgehalten. Also gab es jemanden.",
+    "Wer saß vorhin noch am Ofen, mit zwei Tassen?"
+   ],
+   "geloest": [
+    "Du stellst die weiße Figur in die Tür. Dann nimmst du sie wieder heraus und siehst dir das Brett an. Es fällt niemandem auf. Du stellst sie wieder hinein. Es fällt auch niemandem auf.",
+    "Der alte Mann am Ofen. Er hat euch sogar einen Platz angeboten. Und keiner von euch hat es weitergesagt."
+   ],
+   "gibt": [
+    "a6_unsichtbar"
+   ],
+   "links": [
+    "Rot, für Frau Achleitner",
+    "Grün, für Herrn Moser",
+    "Gelb, für Herrn Zirngibl",
+    "Weiß, für wen eigentlich?"
+   ],
+   "rechts": [
+    "An der Hebelbank, eine Hand am Lichtschalter",
+    "An der Schiebetür, eine Hand am Griff",
+    "In der Küche, beide Hände im Kasten",
+    "Auf dem Weg durch die Schiebetür"
+   ],
+   "hinweise": [
+    "Frau Achleitner sagt: Ich bin nie weiter weg vom Lichtschalter als einen Arm lang.",
+    "Herr Moser sagt: Ich hab nur kurz die Tür aufgehalten. Hat sich bedankt.",
+    "Herr Zirngibl hatte danach Stroh in den Haaren.",
+    "Man hält eine Tür nicht für niemanden auf."
+   ]
+  },
+  {
+   "id": "r_fracht",
+   "art": "handgriff",
+   "titel": "Januar neunzehnhunderteinundsechzig",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "a6_fracht_1961"
+   ],
+   "szene": {
+    "titel": "Januar neunzehnhunderteinundsechzig",
+    "auftrag": "Der alte Veit schrieb mit einem sehr harten Bleistift. Leuchte die Seite ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "papier",
+    "licht": "dunkel",
+    "dinge": [
+     {
+      "was": "zahnrad",
+      "x": 88,
+      "y": 20,
+      "gross": 0.9,
+      "text": "Ein Zahnrad als Lesezeichen. Es passt zu nichts. Darum darf es hier wohnen."
+     },
+     {
+      "was": "kruemel",
+      "x": 12,
+      "y": 82,
+      "gross": 1.0,
+      "text": "Kuchen, über sechzig Jahre alt. Er sieht nicht schlechter aus als der im Eisschrank."
+     }
+    ],
+    "funde": [
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 22,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "mittag6",
+      "name": "Zwölf Uhr, hinauf",
+      "text": "„Mittagessen für zwanzig. Ein Kronleuchter. Eine Schachtel Glühbirnen, für Rinaldi.“ Ein ganz normaler Mittwoch."
+     },
+     {
+      "was": "durchdruck",
+      "x": 62,
+      "y": 42,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "zwei6",
+      "name": "Zwei Uhr, hinauf",
+      "text": "„Eine Kiste Papier, einundsechzig Kilo. Hat sich bedankt.“ Du liest den letzten Satz dreimal. Er wird nicht besser."
+     },
+     {
+      "was": "durchdruck",
+      "x": 36,
+      "y": 62,
+      "gross": 1.2,
+      "sicht": "lampe",
+      "id": "halbvier6",
+      "name": "Halb vier, hinunter",
+      "text": "„Dieselbe Kiste. Hatte es eilig.“ Da war es oben noch ein ganz gewöhnlicher Nachmittag. Der Eisregen kam erst am Abend."
+     },
+     {
+      "was": "durchdruck",
+      "x": 64,
+      "y": 82,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "noetig": false,
+      "id": "regel6",
+      "name": "Am unteren Rand",
+      "text": "„Merke: Frag nie die Fracht.“ Das galt wohl dem, der nach ihm kommt. Er hieß dann Rinaldi."
+     }
+    ],
+    "ende": "Damals hieß es, an diesem Tag sei oben niemand Fremdes gewesen. Der Pförtner hat es unterschrieben. Eine Kiste hat er nicht erwähnt. Es hat ihn ja auch keiner nach Kisten gefragt."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_hebel",
+   "art": "reihe",
+   "titel": "Vierhundertfünfzig Meter Seil",
+   "text": [
+    "Enzo steht daneben und hält die Hände auf dem Rücken. Man sieht, wie schwer ihm das fällt."
+   ],
+   "hilfen": [
+    "Solange etwas fest ist, braucht man nicht zu läuten.",
+    "Das Kreuzchen steht zwischen Läuten und Fahren. Dort fehlt etwas auf dem Schild.",
+    "Man zählt, während sie fährt. Und wer zu früh hält, sagt Enzo, der bekommt Suppe."
+   ],
+   "geloest": [
+    "Du läutest dreimal. Dann hört man nur den Schnee an der Wand. Zehn Sekunden. Zwanzig. Can hält sich an Tamme fest.",
+    "Und dann läutet es zurück. Dreimal, ganz ruhig, eins nach dem anderen. Dort oben steht jemand und hat eine Hand am Seil.",
+    {
+     "wer": "enzo",
+     "text": "Siehst du. Man muss nur läuten."
+    }
+   ],
+   "teile": [
+    "Den Riegel an der Gondel lösen",
+    "Dreimal läuten",
+    "Warten, bis von oben jemand antwortet",
+    "Die Bremse öffnen, ganz langsam",
+    "Bis hundertzwölf zählen",
+    "Die Bremse wieder schließen"
+   ]
+  },
+  {
+   "id": "r_gong",
+   "art": "handgriff",
+   "titel": "Vor jeder Ansage",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Vor jeder Ansage",
+    "auftrag": "Marlies wartet am anderen Ende der Leitung. Sie summt leise vor. Spiel es nach.",
+    "handgriff": "klavier",
+    "instrument": "spieluhr",
+    "melodie": [
+     "C5",
+     "A5",
+     "F5",
+     "E5:2",
+     "C5",
+     "A5",
+     "F5",
+     "E5",
+     "D5",
+     "C5:2"
+    ],
+    "tempo": 84,
+    "ende": "Vier Töne, dann noch einmal vier. Am anderen Ende der Leitung atmet jemand ein. Das macht sie immer vor dem ersten Wort. Hedda hat es ihr beigebracht.",
+    "id": "r_gong"
+   },
+   "funde": {}
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "a6_von_oben",
+    "a6_zeichen"
+   ],
+   "zeilen": [
+    "Eine Glocke, die nach oben verschwindet, und ein Zeichen, das auf dem Plan fehlt. Du legst beides übereinander und siehst zum Blechtor. Dann siehst du höher."
+   ],
+   "gibt": [
+    "a6_weg"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_ankunft6",
+   "text": "Melde dich bei der Fahrdienstleiterin.",
+   "hilfen": [
+    "Der Dienstraum liegt links vom Wartesaal. An der Tür steht: „Kein Zutritt.“ Darunter steht: „Bitte klopfen.“"
+   ],
+   "fertig": [
+    "gruss:achleitner"
+   ]
+  },
+  {
+   "id": "z_leute6",
+   "text": "Drei Leute sitzen im Wartesaal, und es fährt kein Zug mehr. Worauf warten sie?",
+   "hilfen": [
+    "Einer steht am Schalter, einer sitzt auf der Bank und einer am Ofen."
+   ],
+   "fertig": [
+    "gruss:enzo",
+    "gruss:zirngibl",
+    "gruss:moser"
+   ]
+  },
+  {
+   "id": "z_kiste6",
+   "text": "Sieh nach der Kiste auf der Laderampe zwei. Und sprich mit Fatma, sie hat eine Idee.",
+   "hilfen": [
+    "Durch den Güterschuppen geht es auf die Rampe hinaus.",
+    "Fatma steht an der Waage. Frag sie, was sie da in der Hand hat."
+   ],
+   "fertig": [
+    "a6_kiste",
+    "a6_glocke"
+   ]
+  },
+  {
+   "id": "z_fort6",
+   "text": "Die Kiste ist weg, und im Schnee ist keine Spur. Sieh dir alles an, was es noch gibt.",
+   "hilfen": [
+    "Das Blechtor neben der Rollenbahn. Leuchte ganz unten hin.",
+    "Can nimmt neuerdings alles auf. Sein Telefon liegt auf der langen Bank.",
+    "Und im Wartesaal ist etwas anders als vorhin. Geh einmal zum Ofen."
+   ],
+   "wenn": [
+    "ereignis:fort6"
+   ],
+   "fertig": [
+    "a6_rampe",
+    "a6_von_oben",
+    "a6_leerer_platz"
+   ]
+  },
+  {
+   "id": "z_zeichen6",
+   "text": "Wohin fährt eine Kiste, wenn sie nicht über den Schnee fährt?",
+   "hilfen": [
+    "Im Wartesaal hängt ein alter Streckenplan. Lies nicht die Karte. Lies die Erklärung der Zeichen.",
+    "Leg dann im Notizbuch die Glocke und das Zeichen zusammen."
+   ],
+   "wenn": [
+    "a6_rampe",
+    "a6_von_oben"
+   ],
+   "fertig": [
+    "a6_weg"
+   ]
+  },
+  {
+   "id": "z_niemand6",
+   "text": "Frag alle, wer um halb neun an der Rampe war.",
+   "hilfen": [
+    "Frau Achleitner, Herr Moser und Herr Zirngibl. Sie werden alle drei dasselbe sagen.",
+    "Auf dem Tisch mit dem Brettspiel stehen vier Figuren. Stell sie dahin, wo die Leute waren."
+   ],
+   "wenn": [
+    "ereignis:fort6"
+   ],
+   "fertig": [
+    "a6_unsichtbar"
+   ]
+  },
+  {
+   "id": "z_brief6",
+   "text": "Frau Achleitner packt Kartons. Finde heraus, warum.",
+   "hilfen": [
+    "Auf ihrem Schreibtisch liegt ein Brief. Er fängt sehr merkwürdig an.",
+    "Was hat sie zuletzt ins Fundbuch eingetragen?",
+    "Lies das Fundbuch noch einmal, wenn du beides hast. Am Tresen ist Platz zum Zusammenlegen."
+   ],
+   "wenn": [
+    "gruss:achleitner"
+   ],
+   "fertig": [
+    "a6_brief_ganz"
+   ]
+  },
+  {
+   "id": "z_kasten6",
+   "text": "Herr Zirngibl redet mit einem Kontrabass. Geh der Sache nach.",
+   "hilfen": [
+    "Zwischen Küche und Wartesaal gibt es eine Durchreiche, gleich beim Schalter. Sie ist zu, aber dünn.",
+    "Was er da sagt, und der ganze Brief: Damit kannst du ihn fragen."
+   ],
+   "wenn": [
+    "ereignis:fort6"
+   ],
+   "fertig": [
+    "verhoer:v_zirngibl"
+   ]
+  },
+  {
+   "id": "z_enzo6",
+   "text": "Rede mit dem Mann am Ofen. Er lügt nicht. Man muss nur richtig fragen.",
+   "hilfen": [
+    "„Hinter der Tür ist der Strom.“ Das stimmt. Aber was klemmt im Spalt?",
+    "„Da fährt kein Mensch.“ Auch das stimmt. Aber oben brennt jede Nacht ein Licht."
+   ],
+   "wenn": [
+    "a6_weg",
+    "a6_unsichtbar"
+   ],
+   "fertig": [
+    "verhoer:v_enzo"
+   ]
+  },
+  {
+   "id": "z_kammer6",
+   "text": "Lies die Frachtbücher. Das ganz alte und das neue.",
+   "hilfen": [
+    "Sie stehen im Regal rechts vom Rad.",
+    "Such im alten Buch den fünfundzwanzigsten Januar. Leuchte die Zeilen ab."
+   ],
+   "wenn": [
+    "ereignis:kammer6"
+   ],
+   "fertig": [
+    "a6_fracht_1961",
+    "a6_dame",
+    "a6_neun_stuehle"
+   ]
+  },
+  {
+   "id": "z_hebel6",
+   "text": "Hol die Gondel herunter. Enzo lässt dich ans Pult.",
+   "hilfen": [
+    "Auf dem Emailschild stehen fünf Regeln. Die sechste kennt nur Enzo: Ohne Antwort fährt hier nichts."
+   ],
+   "wenn": [
+    "a6_fracht_1961",
+    "a6_dame",
+    "a6_neun_stuehle"
+   ],
+   "fertig": [
+    "ereignis:gondel6"
+   ]
+  },
+  {
+   "id": "z_antwort6",
+   "text": "In der Kiste liegt ein schwarzer Umschlag. Mach ihn auf.",
+   "hilfen": [
+    "Die Gondel steht rechts neben dem großen Rad."
+   ],
+   "wenn": [
+    "ereignis:gondel6"
+   ],
+   "fertig": [
+    "a6_zeugen"
+   ]
+  },
+  {
+   "id": "z_karte6",
+   "text": "Enzo will dir noch etwas sagen. Es wartet seit über sechzig Jahren im Fundbüro.",
+   "hilfen": [
+    "Frag ihn nach dem Morgen nach dem Eisregen.",
+    "Die große Truhe im Fundbüro ist nach Jahren geordnet. Ganz unten ist sie am ältesten."
+   ],
+   "wenn": [
+    "ereignis:gondel6"
+   ],
+   "fertig": [
+    "a6_fahrkarte"
+   ]
+  },
+  {
+   "id": "z_gong6",
+   "text": "Vor jeder Ansage kommt der Gong. Dreh ihn auf.",
+   "hilfen": [
+    "Er steht neben dem Mikrofon und hat eine Kurbel."
+   ],
+   "wenn": [
+    "ereignis:anruf6"
+   ],
+   "fertig": [
+    "ereignis:ansage6"
+   ]
+  },
+  {
+   "id": "z_bericht6",
+   "text": "Hilf Frau Achleitner mit der Betriebsmeldung.",
+   "hilfen": [
+    "Zum ersten Mal seit fünfunddreißig Jahren kann sie die Zeile „Bedient von“ ausfüllen."
+   ],
+   "wenn": [
+    "ereignis:mitternacht6"
+   ],
+   "fertig": [
+    "bericht"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "strom_tuer",
+   "fehlt": [
+    "Eine graue Tür mit einem Blitz. „Strom. Nicht berühren. Nicht klopfen. Nicht fragen.“ Die letzten zwei Wörter sind mit der Hand gemalt."
+   ],
+   "zu": [
+    "m_kammer"
+   ]
+  },
+  {
+   "id": "blechtor",
+   "fehlt": [
+    "Ein Tor ohne Griff. Man bekommt nicht einmal einen Fingernagel in den Spalt. Dahinter summt es, sehr leise und sehr zufrieden."
+   ],
+   "zu": [
+    "m_kammer"
+   ]
+  },
+  {
+   "id": "christbaum",
+   "zeilen": [
+    "Der Baum steckt noch im Netz. Daneben steht eine offene Schachtel mit der Aufschrift „Glöckchen und Zubehör“. Auf dem Deckel klebt ein Zettel: „Lohnt sich heuer nicht mehr.“"
+   ]
+  },
+  {
+   "id": "automat",
+   "zeilen": [
+    "Der Automat verkauft Nüsse, Gummibärchen und Regenhauben. Du drückst auf Nüsse. Es kommt eine Regenhaube. Sie ist hellblau und steht dir."
+   ]
+  },
+  {
+   "id": "schaukelpferd",
+   "zeilen": [
+    "Es steht seit siebzehn Jahren hier. Auf dem Anhänger steht: „Gefunden im Abteil für Reisende ohne Kinder.“"
+   ]
+  },
+  {
+   "id": "handschuhregal",
+   "zeilen": [
+    "Hundertvier einzelne Handschuhe, nach Größe geordnet. Ganz rechts liegen zwei gleiche. Dabei steht: „Haben sich hier kennengelernt.“"
+   ]
+  },
+  {
+   "id": "umzug_2",
+   "zeilen": [
+    "In dem Karton liegen eine Trillerpfeife, eine Kelle und fünfunddreißig Taschenkalender. Obenauf liegt ein Zettel: „Mir. Falls jemand fragt.“"
+   ]
+  },
+  {
+   "id": "eisschrank",
+   "zeilen": [
+    "Ein Topf Suppe, ein halber Kuchen und eine Schüssel Salat. Auf der Schüssel steht: „Für B.“ Vom Salat fehlt die Hälfte. Er ist nicht geschnitten. Er ist gezupft."
+   ]
+  },
+  {
+   "id": "spind",
+   "zeilen": [
+    "Eine Uniformjacke in einer Folie, frisch gereinigt. In der Tasche steckt eine Eintrittskarte für ein Konzert in der Kreisstadt. Sie ist elf Jahre alt und nicht abgerissen. An dem Abend hatte ein Zug Verspätung."
+   ]
+  },
+  {
+   "id": "briefkasten",
+   "zeilen": [
+    "Der Kasten wird um sechs geleert. Heute war er voll. Es war eine Karte. Darauf stand: „Bitte weiter so.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "fort6",
+   "zeilen": [
+    "„Suppe!“, ruft Frau Achleitner. Ihr drängt euch um den Topf, alle fünf, mit roten Nasen. Die Uhr im Dienstraum macht einen kleinen Ruck. Zwanzig Uhr dreißig.",
+    "Dann geht das Licht aus. Alles auf einmal, die Lampen, der Automat, sogar das kleine rote Lämpchen am Lautsprecher.",
+    "Im Dunkeln quietscht eine Tür. Jemand sagt leise „Danke“. Dann klingelt ein Glöckchen, ganz nah. Dann nicht mehr so nah. Und dann nur noch in deinem Kopf.",
+    {
+     "wer": "fatma",
+     "text": "Meine Glocke! Das ist meine Glocke!"
+    },
+    "Ihr rennt los, durch den Schuppen, gegen eine Waage und gegen Tamme. Als ihr auf der Rampe steht, geht das Licht wieder an. Es hat genau eine Minute gedauert.",
+    "Die Kiste ist weg. Vier Spuren führen hin, vier führen zurück, und alle acht sind von euch. Sonst liegt da nur Schnee. Er ist so glatt wie ein Bettlaken.",
+    {
+     "wer": "moser",
+     "text": "Keiner rührt sich! Also, wenn einer da ist."
+    },
+    "Herr Zirngibl kommt als Letzter. Er ist außer Atem, und in seinen Haaren steckt Stroh."
+   ],
+   "wenn": [
+    "gruss:achleitner",
+    "gruss:enzo",
+    "gruss:zirngibl",
+    "gruss:moser",
+    "a6_kiste",
+    "a6_glocke"
+   ],
+   "gibt": [
+    "a6_vier_spuren"
+   ],
+   "titel": "Halb neun",
+   "zu": "saalmitte",
+   "personen": {
+    "achleitner": "dienstmitte",
+    "enzo": null,
+    "zirngibl": "am_kuechentisch",
+    "moser": "saalmitte",
+    "merle": [
+     17.5,
+     11.5
+    ],
+    "fatma": "an_der_waage",
+    "can": [
+     15.5,
+     11.5
+    ],
+    "fahrer": "schuppenmitte"
+   }
+  },
+  {
+   "id": "wieder6",
+   "zeilen": [
+    "Du kommst am Ofen vorbei, und er sitzt da. Der alte Mann. Die Kanne auf den Knien, eine Tasse in der Hand. Vorhin waren es zwei.",
+    "An seinen Handschuhen ist ein kleiner schwarzer Fleck. Er riecht nach Fahrrad und Sonntag.",
+    {
+     "wer": "enzo",
+     "text": "Es ist kalt geworden. Zieht es?"
+    }
+   ],
+   "wenn": [
+    "a6_rampe",
+    "a6_von_oben",
+    "a6_leerer_platz"
+   ],
+   "titel": "Als wäre nichts gewesen",
+   "personen": {
+    "enzo": "am_ofen"
+   }
+  },
+  {
+   "id": "kammer6",
+   "zeilen": [
+    "Enzo schließt die graue Tür auf. Dahinter ist es hell und warm, und es riecht nach Öl und Tee. Ein Rad steht im Raum, höher als Tamme. Zwei Seile laufen hinaus in die Nacht. An der Wand hängen siebzehn Filmplakate und eine Fliegenklatsche.",
+    "Niemand sagt etwas. Dann sagt Frau Achleitner etwas.",
+    {
+     "wer": "achleitner",
+     "text": "Fünfunddreißig Jahre!"
+    },
+    {
+     "wer": "enzo",
+     "text": "Sie haben nie gefragt."
+    },
+    {
+     "wer": "achleitner",
+     "text": "Ich habe jeden Donnerstag gedacht: Der arme Mann, er hat bestimmt kein Zuhause."
+    },
+    {
+     "wer": "enzo",
+     "text": "Ich hab jeden Donnerstag gedacht: Die arme Frau. Sie muss immer das Licht wieder anmachen."
+    },
+    "Sie sehen sich an. Dann geht Frau Achleitner einmal um das Rad herum. Sie prüft das Seil, die Bremse und die Klingel. Am Ende nimmt sie die Mütze ab.",
+    {
+     "wer": "achleitner",
+     "text": "Jeden Donnerstag, auf die Sekunde. Und es stand in keinem Fahrplan. Herr Rinaldi, das ist die pünktlichste Verbindung, die ich je hatte."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_enzo"
+   ],
+   "gibt": [
+    "a6_seilbahn"
+   ],
+   "titel": "Was hinter „Nicht fragen“ liegt",
+   "zu": "am_rad",
+   "personen": {
+    "enzo": "kammermitte",
+    "achleitner": [
+     26.5,
+     5.5
+    ],
+    "merle": "an_den_frachtbuechern",
+    "fatma": [
+     29.5,
+     5.5
+    ],
+    "can": [
+     27.5,
+     5.5
+    ],
+    "fahrer": [
+     28.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "gondel6",
+   "zeilen": [
+    "Das Rad dreht sich. Erst langsam, dann mit einem tiefen, zufriedenen Summen. Alle zählen mit, sogar Herr Moser, der gerade erst hereingekommen ist und nicht weiß, warum.",
+    "Bei hundertelf hält Enzo die Luft an. Bei hundertzwölf schließt du die Bremse. Es ruckt, es klingelt, und das Blechtor fährt nach oben. Im Schnee steht eine kleine Gondel und schaukelt nach.",
+    {
+     "wer": "enzo",
+     "text": "Nicht einmal gekleckert."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_hebel"
+   ],
+   "titel": "Hundertzwölf",
+   "personen": {
+    "moser": [
+     32.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "brief_wahl6",
+   "zeilen": [
+    "Herr Zirngibl steht vor dem Dienstraum. Unter dem einen Arm hat er Berta, unter dem anderen hat er nichts, und genau da weiß er nicht, wohin damit.",
+    {
+     "wer": "zirngibl",
+     "text": "Sie haben ja beide Hälften. Könnten Sie ihr das nicht einfach geben? Ich warte so lange im Tunnel."
+    },
+    "Frau Achleitner sieht die beiden Papierstücke auf ihrem Schreibtisch liegen. Sie passen zusammen. Dann sieht sie die große Schere an, die am Nagel hängt. Sie sagt sehr leise ein Wort, das nicht im Fahrplan steht."
+   ],
+   "wenn": [
+    "verhoer:v_zirngibl"
+   ],
+   "titel": "Der Brief, zweiter Versuch",
+   "zu": "am_mikrofon",
+   "wahl": {
+    "frage": "Wer liest den ganzen Brief vor?",
+    "optionen": [
+     {
+      "id": "er",
+      "text": "„Sie. Mit Unterschrift.“",
+      "zeilen": [
+       "Herr Zirngibl liest. Er liest so schnell, dass es durch zwei Bahnhöfe ohne Halt geht. Bei der letzten Zeile bremst er. „Niemand sagt übrigens so pünktlich pünktlich wie Sie. Hochachtungsvoll, Alois Zirngibl, Zimmer neun.“ Das mit dem Namen steht gar nicht da. Er hat es dazugesagt."
+      ],
+      "gibt": [
+       "g_brief_er"
+      ]
+     },
+     {
+      "id": "sie",
+      "text": "„Frau Achleitner. Mit dieser Stimme.“",
+      "zeilen": [
+       "Sie nimmt das Mikrofon, aus Gewohnheit. Und dann hört das ganze Tal, dass die Streichung am Halt Unterschartental entfällt. Bei dem Satz mit „pünktlich“ räuspert sie sich ein wenig. Herr Zirngibl hält sich an der Gans fest."
+      ],
+      "gibt": [
+       "g_brief_sie"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "achleitner": "dienstmitte",
+    "zirngibl": "am_dienstpult"
+   }
+  },
+  {
+   "id": "danach6",
+   "zeilen": [
+    {
+     "wer": "achleitner",
+     "text": "Es sind also nicht die Uhr und ich."
+    },
+    {
+     "wer": "zirngibl",
+     "text": "Es sind nicht einmal die Hühner. Ich habe extra gefragt."
+    },
+    "Er hält ihr Berta hin wie einen Blumenstrauß, der beißen kann.",
+    {
+     "wer": "zirngibl",
+     "text": "Ich dachte, sie könnten Gesellschaft brauchen. Also die Hühner. Ich meine die Hühner."
+    },
+    {
+     "wer": "achleitner",
+     "text": "Danke."
+    },
+    "Dann geht sie zum ersten Karton und stellt den Stempelhalter wieder dorthin, wo er seit fünfunddreißig Jahren steht. Man hört es richtig einrasten."
+   ],
+   "wenn": [
+    "ereignis:brief_wahl6"
+   ],
+   "titel": "Drei Hühner"
+  },
+  {
+   "id": "anruf6",
+   "zeilen": [
+    "Im Dienstraum läutet es. Es ist kein modernes Läuten. Es klingt, als würde jemand einen Wecker schütteln.",
+    {
+     "wer": "achleitner",
+     "text": "Um diese Zeit? Um diese Zeit hat es noch nie geläutet. Bitte, gehen Sie hin. Ich möchte es nicht erschrecken."
+    },
+    {
+     "wer": "marlies",
+     "text": "Engel, Detektei! Ich wollte nur hören, ob der Zug pünktlich war!"
+    },
+    "Sie ruft immer in Telefone. Im Hintergrund klappert Geschirr, das bestimmt schon längst abgewaschen ist.",
+    {
+     "wer": "ich",
+     "text": "Marlies, hier liegt eine Fahrkarte. Einfache Fahrt nach Hamburg. Sie ist nie gelocht worden."
+    },
+    "Das Klappern hört auf.",
+    {
+     "wer": "marlies",
+     "text": "Ich habe sie nicht verloren. Ich habe sie liegen lassen. Das ist nicht dasselbe."
+    },
+    "Danach sagt sie lange nichts. Du sagst auch nichts. Aber du wartest, und zwar so, dass man es hört.",
+    {
+     "wer": "marlies",
+     "text": "Sitzt da unten am Ofen noch ein Mann mit abgesägten Handschuhen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ja. Er hat sie damals abgegeben."
+    },
+    {
+     "wer": "marlies",
+     "text": "Haben die dort noch den Lautsprecher? Dann drehen Sie bitte den Gong auf. Ohne Gong kann ich nicht."
+    }
+   ],
+   "wenn": [
+    "a6_fahrkarte"
+   ],
+   "titel": "Das Streckentelefon",
+   "zu": "am_telefon",
+   "personen": {
+    "achleitner": "dienstmitte"
+   }
+  },
+  {
+   "id": "ansage6",
+   "zeilen": [
+    "Du hältst den Hörer ans Mikrofon. Im Wartesaal knackt der Lautsprecher. Enzo ist gerade mit seiner Tasse hereingekommen und will sich setzen.",
+    {
+     "wer": "marlies",
+     "text": "Achtung am Gleis eins. Hier spricht Marlies Engel. Ich habe eine Verspätung zu melden."
+    },
+    "Enzo setzt sich nicht.",
+    {
+     "wer": "marlies",
+     "text": "Am sechsundzwanzigsten Januar ist der Frühzug ohne mich gefahren. Ich habe nie gesagt, warum. Ich dachte, es hat niemand bemerkt."
+    },
+    {
+     "wer": "marlies",
+     "text": "Enzo, falls du da stehst: Dein Licht war gut. Am besten war das dunkle. Eine ganze Minute, und kein einziger ist gestolpert. Das hätte dir damals jemand sagen müssen."
+    },
+    "Der alte Mann steht mitten im Wartesaal. Er steht da wie jemand, den nach über sechzig Jahren zum ersten Mal ein Scheinwerfer trifft.",
+    {
+     "wer": "enzo",
+     "text": "Sie liest es vom Zettel ab. Hörst du? Sie atmet immer noch vor dem letzten Wort."
+    },
+    "Dann geht er in den Dienstraum. Dort steht: „Kein Zutritt.“ Frau Achleitner sieht ihn an, dann das Mikrofon.",
+    {
+     "wer": "achleitner",
+     "text": "Das ist nur für Durchsagen."
+    },
+    "Sie wartet genau eine Sekunde.",
+    {
+     "wer": "achleitner",
+     "text": "Machen Sie eine Durchsage."
+    },
+    {
+     "wer": "enzo",
+     "text": "Achtung. Gleis eins. Hier ist Enzo. Ich hab hier eine Fahrkarte für dich. Sie gilt noch."
+    },
+    "Am anderen Ende der Leitung ist es still. Dann putzt sich jemand die Nase, sehr nah am Hörer.",
+    {
+     "wer": "marlies",
+     "text": "Ich lege jetzt auf. Ferngespräche sind teuer!"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_gong"
+   ],
+   "titel": "Eine Durchsage",
+   "zu": "saalmitte",
+   "personen": {
+    "enzo": "am_mikrofon",
+    "achleitner": "dienstmitte",
+    "moser": "saalmitte",
+    "merle": [
+     17.5,
+     11.5
+    ],
+    "fatma": [
+     15.5,
+     11.5
+    ],
+    "can": "auf_der_bank",
+    "fahrer": "am_ofen"
+   }
+  },
+  {
+   "id": "moser_wahl6",
+   "zeilen": [
+    "Herr Moser hat seine Mütze auf dem Schoß und einen Block auf der Mütze. Er hat bisher nur das Datum aufgeschrieben.",
+    {
+     "wer": "moser",
+     "text": "Ihr habt da drüben einen Zettel gelesen, alle fünf, und seitdem schaut ihr so. Ich hab heut gelernt, dass man fragen soll. Also. Muss ich was wissen?"
+    }
+   ],
+   "wenn": [
+    "a6_zeugen",
+    "ereignis:ansage6"
+   ],
+   "titel": "Herr Moser fragt",
+   "wahl": {
+    "frage": "Was sagst du Herrn Moser?",
+    "optionen": [
+     {
+      "id": "weiss",
+      "text": "„Ja. Setzen Sie sich, es dauert.“",
+      "zeilen": [
+       "Du erzählst ihm alles, vom ersten Schattenriss bis zum neunten Stuhl. Er schreibt sieben Seiten voll. „Das Schlimme ist“, sagt er am Ende, „dass davon nichts verboten ist. Man müsst es halt einfach lassen.“ Dann klappt er den Block zu. „An Silvester bin ich da. Ich bring Kuchen. Der ist auch nicht verboten.“"
+      ],
+      "gibt": [
+       "g_moser_weiss"
+      ]
+     },
+     {
+      "id": "wartet",
+      "text": "„Ja. Aber ich weiß erst die Hälfte.“",
+      "zeilen": [
+       "„Und die halbe Wahrheit wollt ihr mir nicht geben.“ Er denkt nach. „Das ist anständig. Das machen die wenigsten.“ Auf seinen Block schreibt er: „Silvester. Noch einmal fragen.“ Er unterstreicht das Wort „fragen“ und zeigt es dir, damit du weißt, dass er es ernst meint."
+      ],
+      "gibt": [
+       "g_moser_wartet"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "enzo": "am_rad"
+   }
+  },
+  {
+   "id": "korb6",
+   "zeilen": [
+    "Enzo steht am Pult und sieht auf die Uhr. Frau Achleitner hat ihm einen Topf mit Deckel gebracht. Sie hat ein Handtuch darumgewickelt und mit einer Sicherheitsnadel festgesteckt.",
+    {
+     "wer": "enzo",
+     "text": "Vor der Sendung isst sie nie. Aber wenn es warm ist und einfach dasteht, dann vielleicht. Wollt ihr noch etwas dazulegen?"
+    }
+   ],
+   "wenn": [
+    "wahl:moser_wahl6=weiss|wahl:moser_wahl6=wartet"
+   ],
+   "titel": "Kurz vor zwölf",
+   "zu": "an_der_gondel",
+   "wahl": {
+    "frage": "Was fährt mit der Suppe hinauf?",
+    "optionen": [
+     {
+      "id": "decke",
+      "text": "Die Decke von Tamme",
+      "zeilen": [
+       "Tamme legt sie selbst hinein, Ecke auf Ecke. „Die war bisher für die Kisten“, sagt er. „Die Kisten haben nichts dagegen.“ Enzo schreibt in das Buch: „Eine Decke.“ Dann malt er eine Sonne daneben. In vierzig Jahren war es die erste."
+      ],
+      "gibt": [
+       "g_gondel_decke"
+      ]
+     },
+     {
+      "id": "frage",
+      "text": "Eine Frage: „Für wen ist der neunte Stuhl?“",
+      "zeilen": [
+       "Du schreibst sie auf den Frachtschein, in das Feld „Bemerkungen“. Das Feld ist inzwischen dein liebstes. Merle liest es und zählt an den Fingern nach. Acht bekommt sie irgendwie zusammen. Dann hört sie auf zu zählen und sieht dich an."
+      ],
+      "gibt": [
+       "g_gondel_frage"
+      ]
+     },
+     {
+      "id": "leer",
+      "text": "Nichts. Nur das Glöckchen bleibt dran.",
+      "zeilen": [
+       "„Sie soll hören, dass wir da waren“, sagt Fatma und zieht die Schleife fest. „Und dass wir nicht hinaufgekommen sind, obwohl wir es gekonnt hätten.“ Es klingelt noch, als die Gondel schon lange im Schnee verschwunden ist."
+      ],
+      "gibt": [
+       "g_gondel_leer"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "enzo": "am_steuerpult",
+    "achleitner": [
+     26.5,
+     5.5
+    ],
+    "fatma": [
+     29.5,
+     5.5
+    ],
+    "fahrer": [
+     28.5,
+     5.5
+    ],
+    "merle": [
+     29.5,
+     2.5
+    ],
+    "can": [
+     27.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "mitternacht6",
+   "zeilen": [
+    "Ihr sitzt um den Ofen, alle neun. Can hat angerufen, wie jede Nacht seit Samstag. Es war besetzt. Das kleine Radio steht auf dem Schaukelpferd, weil dort der Empfang am besten ist.",
+    {
+     "wer": "nachtradio",
+     "text": "Es ist Mitternacht. Ihr hört das Nachtradio, und ich bin Marcy Ellison. Falls ich heute etwas undeutlich spreche: Es gab Suppe."
+    },
+    "Frau Achleitner setzt sich sehr gerade hin.",
+    {
+     "wer": "nachtradio",
+     "text": "Heute lese ich keine Aufgabe vor. Ihr habt noch eine. Schreibt jemandem einen Brief. Und wenn ich es mir recht überlege: Unterschreibt ihn."
+    },
+    {
+     "wer": "nachtradio",
+     "text": "Gute Nacht, ihr neun da unten. Und die Gans."
+    },
+    "Es wird so still, dass man das Scheit im Ofen rutschen hört.",
+    {
+     "wer": "moser",
+     "text": "Woher weiß die von der Gans?"
+    },
+    {
+     "wer": "enzo",
+     "text": "Sie hat gefragt, wie viele wir sind. Ich hab’s auf den Schein geschrieben. Man darf ihr doch antworten, oder?"
+    }
+   ],
+   "wenn": [
+    "ereignis:korb6",
+    "ereignis:danach6"
+   ],
+   "titel": "Mitternacht am Ofen",
+   "zu": "saalmitte",
+   "personen": {
+    "achleitner": [
+     16.5,
+     10.5
+    ],
+    "zirngibl": [
+     17.5,
+     10.5
+    ],
+    "enzo": "am_ofen",
+    "moser": [
+     13.5,
+     11.5
+    ],
+    "merle": [
+     14.5,
+     11.5
+    ],
+    "fatma": [
+     15.5,
+     11.5
+    ],
+    "can": "auf_der_bank",
+    "fahrer": [
+     18.5,
+     11.5
+    ]
+   }
+  },
+  {
+   "id": "sechsuhr6",
+   "zeilen": [
+    "In der Nacht hat jemand den Christbaum aus dem Netz geholt und geschmückt. Niemand will es gewesen sein. Diesmal lacht Frau Achleitner, als alle „niemand“ sagen.",
+    "Hinter dem Bahnhof stehen drei Hühner und eine Gans im Schnee und sehen einander an. Es sieht nach einer längeren Besprechung aus.",
+    "Dann kommt der Zug um die Kurve, mit gelben Fenstern. Frau Achleitner nimmt den Hörer vom Streckentelefon, wie jeden Morgen.",
+    {
+     "wer": "achleitner",
+     "text": "Unterschartental. Pünktlich."
+    },
+    {
+     "wer": "zirngibl",
+     "text": "Zentrale, Zimmer neun. Danke."
+    },
+    "Er steht einen halben Meter neben ihr, mit dem anderen Hörer in der Hand. Sie räuspert sich. Er räuspert sich auch.",
+    "Enzo bringt euch zum Zug. Er hat ein Papier in der Hand, mit Stempel und Durchschlag, und er gibt es dir wie eine Eintrittskarte.",
+    {
+     "wer": "enzo",
+     "text": "Für Silvester. Falls die Straße zu ist. Und sie ist zu, glaub mir, an Silvester ist sie immer zu. Bei mir fahrt ihr als Fracht."
+    },
+    {
+     "wer": "ich",
+     "text": "Zerbrechlich?"
+    },
+    {
+     "wer": "enzo",
+     "text": "Hab ich schon draufgeschrieben."
+    },
+    "Aus dem Lautsprecher kommt der Gong. Dann eine Stimme, die sich räuspert, bevor sie pünktlich ist.",
+    {
+     "wer": "achleitner",
+     "text": "Der Zug fährt ab. Am Bahnhof verbleiben: der Herr Moser, der Herr Zirngibl, der Herr Rinaldi und ich. Das sind vier. Auf Wiedersehen."
+    }
+   ],
+   "wenn": [
+    "bericht"
+   ],
+   "gibt": [
+    "a6_frachtschein"
+   ],
+   "titel": "Sechs Uhr vier",
+   "zu": "unter_dem_vordach",
+   "personen": {
+    "achleitner": "am_fahrplan",
+    "zirngibl": [
+     12.5,
+     17.5
+    ],
+    "enzo": [
+     17.5,
+     18.5
+    ],
+    "moser": [
+     20.5,
+     17.5
+    ],
+    "merle": [
+     15.5,
+     18.5
+    ],
+    "fatma": [
+     14.5,
+     18.5
+    ],
+    "can": [
+     18.5,
+     18.5
+    ],
+    "fahrer": [
+     19.5,
+     18.5
+    ]
+   }
+  }
+ ],
+ "bericht": {
+  "titel": "Betriebsmeldung, Donnerstag",
+  "saetze": [
+   "Um zwanzig Uhr dreißig fuhr eine Kiste mit {womit} nach oben. Bedient von: {wer}.",
+   "Auf die Frage, wer an der Rampe war, sagten drei Personen: {aussage}. Alle drei haben ihm {getan}.",
+   "Halt Unterschartental: {urteil}."
+  ],
+  "hilfen": [
+   "Vierhundertfünfzig Meter Seil, hundertzwölf Sekunden.",
+   "Er heißt mit Nachnamen Rinaldi.",
+   "Sie haben ihm „Guten Abend“ gesagt. Mehr nicht."
+  ],
+  "luecken": {
+   "womit": {
+    "liste": "fahrzeuge",
+    "wort": 2
+   },
+   "wer": {
+    "liste": "leute",
+    "wort": 1
+   },
+   "aussage": {
+    "liste": "aussagen",
+    "wort": 0
+   },
+   "getan": {
+    "liste": "taten",
+    "wort": 2
+   },
+   "urteil": {
+    "liste": "urteile",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "fahrzeuge": [
+    {
+     "text": "dem Sechsuhrzug"
+    },
+    {
+     "text": "dem Fahrrad von Herrn Moser"
+    },
+    {
+     "text": "der Materialseilbahn"
+    }
+   ],
+   "leute": [
+    {
+     "text": "gar niemand"
+    },
+    {
+     "text": "Herr Rinaldi"
+    },
+    {
+     "text": "der Strom"
+    }
+   ],
+   "aussagen": [
+    {
+     "text": "da war niemand"
+    },
+    {
+     "text": "da war jemand mit einem Knie"
+    },
+    {
+     "text": "da war die Trafostation"
+    }
+   ],
+   "taten": [
+    {
+     "text": "eine Fahrkarte verkauft"
+    },
+    {
+     "text": "ein Glöckchen umgehängt"
+    },
+    {
+     "text": "einen guten Abend gewünscht"
+    }
+   ],
+   "urteile": [
+    {
+     "text": "entfällt am Montag"
+    },
+    {
+     "text": "bleibt bestehen"
+    },
+    {
+     "text": "hat Verspätung"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:mitternacht6"
+  ]
+ }
+}
