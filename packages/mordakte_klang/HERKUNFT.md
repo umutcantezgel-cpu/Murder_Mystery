@@ -11,6 +11,7 @@ Spiel verkauft, gestreamt und in Trailern benutzt werden.
 | --- | --- | --- |
 | Geräusche | `*.ogg` | `packages/mordakte_klang/lib/src/musik/geraeusche.dart` |
 | Atmosphären | `musik/atmo_*.ogg` | `…/musik/atmosphaeren.dart` |
+| Klänge mit Ort auf der Karte | `musik/quelle_*.ogg` | `…/musik/quellen.dart` |
 | Musik | `musik/musik_*.ogg` | Partituren in `…/musik/stuecke/` |
 | Einsätze | `musik/stich_*.ogg`, `musik/ende_*.ogg` | `…/musik/stuecke/stiche.dart` |
 | Erzähler und Figuren | `stimme/<akte>/*.ogg` | Erzähltexte, Aussagen und Gespräche der Akten, gesprochen mit `werkstatt/stimme.py` |

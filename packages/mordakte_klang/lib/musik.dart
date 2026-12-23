@@ -9,4 +9,5 @@ export 'src/musik/grund.dart';
 export 'src/musik/instrumente.dart';
 export 'src/musik/partitur.dart';
 export 'src/musik/pult.dart';
+export 'src/musik/quellen.dart';
 export 'src/musik/verzeichnis.dart';

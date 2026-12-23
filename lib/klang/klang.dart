@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'aufnahmen.dart';
 import 'fuehlbar.dart';
 import 'klang_umgebung.dart';
+import 'quellen.dart';
 
 /// Ton der App (M7): kurze Klänge der Bedienung und der Welt, eine Atmosphäre
 /// je Akte und Musik in zwei Spuren. Alles ist per Code erzeugt
@@ -144,7 +145,8 @@ class Klang {
     if (atmosphaere != null) {
       this.atmosphaere = atmosphaere.clamp(0.0, 1.0);
       final h = _atmoGriff;
-      if (h != null && _bereit) _versuche((s) => s.setVolume(h, this.atmosphaere * _unterStimme));
+      if (h != null && _bereit) _versuche((s) => s.setVolume(h, _atmoLaut));
+      _orteStellen(const Duration(milliseconds: 60));
     }
     if (musik != null) {
       this.musik = musik.clamp(0.0, 1.0);
@@ -181,7 +183,7 @@ class Klang {
     if (_verborgen == ja) return;
     _verborgen = ja;
     if (!_bereit) return;
-    for (final h in [_atmoGriff, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
+    for (final h in [_atmoGriff, ..._ortGriffe.values, _lauf?.basis, _lauf?.spannung, _stichGriff, _aufnahmeGriff]) {
       if (h != null) _versuche((s) => s.setPause(h, ja));
     }
   }
@@ -233,6 +235,11 @@ class Klang {
   /// gibt an [grundAtmosphaere] zurück. Blendet in 1,5 s über.
   void atmosphaereSpielen(String? name) {
     _atmoKarte = name;
+    if (name == null) {
+      _orte = const {};
+      _imHaus = 1;
+      _orteStellen(const Duration(milliseconds: 600));
+    }
     _atmoStellen();
   }
 
@@ -242,9 +249,20 @@ class Klang {
     _atmoStellen();
   }
 
+  /// Welten, die ihren Klang auch auf der Karte behalten: Die Karte kennt nur
+  /// Kulisse und Wetter und ließe es im Fernsehstudio regnen.
+  static const _eigeneWelt = {'atmo_studio', 'atmo_garten', 'atmo_wueste'};
+
+  /// Was von draußen kommt und im Haus leiser wird.
+  static const _vonDraussen = {'atmo_regen', 'atmo_wind', 'atmo_neon', 'atmo_garten', 'atmo_wueste'};
+
+  double _imHaus = 1;
+  double get _atmoLaut => atmosphaere * _unterStimme * (_vonDraussen.contains(_atmoName) ? _imHaus : 1);
+
   void _atmoStellen() {
     if (!_bereit) return;
-    final wunsch = an.value ? _atmoKarte ?? _atmoGrund : null;
+    final wunsch = !an.value ? null : (_eigeneWelt.contains(_atmoGrund) ? _atmoGrund : _atmoKarte ?? _atmoGrund);
+    if (!an.value) _orteStellen(const Duration(milliseconds: 300));
     if (wunsch == _atmoName) return;
     final alt = _atmoGriff;
     _atmoGriff = null;
@@ -258,7 +276,7 @@ class Klang {
       _versuche((s) {
         final h = s.play(q, volume: 0, looping: true, paused: _verborgen);
         s.setProtectVoice(h, true);
-        s.fadeVolume(h, atmosphaere * _unterStimme, const Duration(milliseconds: 1500));
+        s.fadeVolume(h, _atmoLaut, const Duration(milliseconds: 1500));
         _atmoGriff = h;
       });
     }));
@@ -269,6 +287,52 @@ class Klang {
         s.fadeVolume(h, 0, dauer);
         s.scheduleStop(h, dauer + const Duration(milliseconds: 100));
       });
+
+  // --- Klänge mit Ort ----------------------------------------------------------------------
+
+  Map<String, Ortsklang> _orte = const {};
+  final Map<String, SoundHandle> _ortGriffe = {};
+
+  /// Was die eigene Figur um sich hört (`quelle_kamin` … mit Nähe und
+  /// Richtung). Was fehlt, verklingt. [draussen] öffnet Wetter und Nacht.
+  void ortsklaenge(Map<String, Ortsklang> neu, {required bool draussen}) {
+    const weich = Duration(milliseconds: 260);
+    _orte = neu;
+    _orteStellen(weich);
+    final haus = draussen ? 1.0 : Klangquellen.imHaus;
+    if (haus == _imHaus) return;
+    _imHaus = haus;
+    final h = _atmoGriff;
+    if (h != null && _bereit) _versuche((s) => s.fadeVolume(h, _atmoLaut, const Duration(milliseconds: 900)));
+  }
+
+  void _orteStellen(Duration dauer) {
+    if (!_bereit) return;
+    final soll = an.value ? _orte : const <String, Ortsklang>{};
+    for (final name in [..._ortGriffe.keys]) {
+      if (!soll.containsKey(name)) _ausblenden(_ortGriffe.remove(name)!, dauer + const Duration(milliseconds: 300));
+    }
+    for (final MapEntry(key: name, value: (:laut, :lage)) in soll.entries) {
+      final h = _ortGriffe[name];
+      if (h != null) {
+        _versuche((s) {
+          s.fadeVolume(h, laut * atmosphaere * _unterStimme, dauer);
+          s.fadePan(h, lage, dauer);
+        });
+        continue;
+      }
+      unawaited(_hole(name).then((q) {
+        final jetzt = _orte[name];
+        if (q == null || jetzt == null || !an.value || _ortGriffe.containsKey(name)) return;
+        _versuche((s) {
+          final h = _ortGriffe[name] = s.play(q, volume: 0, pan: jetzt.lage, looping: true, paused: _verborgen);
+          s.setProtectVoice(h, true);
+          s.fadeVolume(h, jetzt.laut * atmosphaere * _unterStimme, const Duration(milliseconds: 700));
+          if (protokoll) debugPrint('KLANG ort=$name');
+        });
+      }));
+    }
+  }
 
   // --- Musik -------------------------------------------------------------------------------
 
@@ -326,7 +390,8 @@ class Klang {
     final dauer = Duration(milliseconds: ja ? 350 : 1400);
     _musikPegeln(dauer);
     final h = _atmoGriff;
-    if (h != null && _bereit) _versuche((s) => s.fadeVolume(h, atmosphaere * _unterStimme, dauer));
+    if (h != null && _bereit) _versuche((s) => s.fadeVolume(h, _atmoLaut, dauer));
+    _orteStellen(dauer);
   }
 
   void _musikPegeln(Duration dauer) {

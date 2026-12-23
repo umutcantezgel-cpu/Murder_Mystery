@@ -1,7 +1,7 @@
 // Backt Musik und Atmosphären nach assets/klang/musik/ und die Geräusche nach
 // assets/klang/ (Repo-Wurzel) als OGG Vorbis.
 // Aufruf (Repo-Wurzel): dart run packages/mordakte_klang/bin/backen.dart [Name …] [--wav=<Ordner>]
-// Ohne Namen entsteht alles, mit „geraeusche“ alle Geräusche. Zum Packen braucht es ffmpeg mit libvorbis;
+// Ohne Namen entsteht alles, mit „geraeusche“ alle Geräusche, mit „quellen“ alle Klänge mit Ort. Zum Packen braucht es ffmpeg mit libvorbis;
 // --wav legt stattdessen unverpackte WAV-Dateien zum Prüfen ab.
 import 'dart:io';
 
@@ -22,12 +22,12 @@ Future<void> main(List<String> args) async {
   }
   final ziel = Directory(wav ?? '${wurzel.path}/assets/klang/musik')..createSync(recursive: true);
 
-  /// Schreibt [b] als OGG (Güte [q]) oder mit --wav als WAV.
-  Future<void> schreibe(String name, Bus b, double q) async {
+  /// Schreibt [b] als OGG (Güte [q], auf Wunsch in Mono) oder mit --wav als WAV.
+  Future<void> schreibe(String name, Bus b, double q, {bool mono = false}) async {
     final roh = File('${ziel.path}/$name.wav')..writeAsBytesSync(wavStereo16(b));
     stdout.writeln('  $name: ${(b.n / musikRate).toStringAsFixed(2)} s, ${b.lautheit().toStringAsFixed(1)} LUFS, Spitze ${b.spitze.toStringAsFixed(2)}');
     if (wav != null) return;
-    final r = await Process.run('ffmpeg', ['-v', 'error', '-y', '-i', roh.path, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-c:a', 'libvorbis', '-q:a', '$q', '${ziel.path}/$name.ogg']);
+    final r = await Process.run('ffmpeg', ['-v', 'error', '-y', '-i', roh.path, '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', if (mono) ...['-ac', '1'], '-c:a', 'libvorbis', '-q:a', '$q', '${ziel.path}/$name.ogg']);
     roh.deleteSync();
     if (r.exitCode != 0) {
       stderr.writeln(r.stderr);
@@ -50,6 +50,10 @@ Future<void> main(List<String> args) async {
   for (final e in stereoAtmosphaeren.entries) {
     if (namen.isNotEmpty && !namen.contains(e.key)) continue;
     await schreibe(e.key, e.value(), 1);
+  }
+  for (final e in klangQuellen.entries) {
+    if (namen.isNotEmpty && !namen.contains(e.key) && !namen.contains('quellen')) continue;
+    await schreibe(e.key, e.value(), 2, mono: true);
   }
   // Die Geräusche liegen eine Ebene höher, in assets/klang/.
   for (final e in geraeuschNamen.entries) {
