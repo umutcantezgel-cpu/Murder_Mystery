@@ -1,0 +1,895 @@
+// Nachtexpress 1931, Kapitel 5: Samstag, kurz vor Mitternacht. Ein Geruch, den Brandt nicht riecht, und zwölf Jahre Briefe.
+@kapitel minuten=65 start=im_gang zeit=nacht tot=lindqvist ende=ereignis:e_kerzen braucht=ne_drei,ne_nase,ne_ofen,ne_lippen,ne_wachs,ne_nacht
+# Veilchen
+= Violets
+* Das Wachs riecht nach Abteil acht. Die Gräfin hat Briefe geschrieben, ohne Tinte. Und jemand kommt auf Skiern zurück.
+= The wax smells of Compartment Eight. The Countess wrote letters without ink. And somebody comes back on skis.
+
+@vorspann
+Samstag, elf Uhr nachts. Der Zug schläft nicht. Er tut nur so, wie Lukas am ersten Abend.
+= Saturday, eleven at night. The train isn't asleep. It is only pretending, like Lukas on the first evening.
+Drei Leute waren hinten im Zug, als es dunkel war. Eine davon hat einen Riegel vorgeschoben, als du „Riga“ gesagt hast.
+= Three people were at the back of the train when it was dark. One of them slid a bolt across when you said “Riga”.
+Vor ihrer Tür sitzt Dessert und niest. Er weiß etwas, das du nicht weißt. Er kann es nur nicht aufschreiben.
+= Dessert is sitting outside her door, sneezing. He knows something you don't. He just can't write it down.
+Du kratzt einen Wachstropfen vom Läufer und wickelst ihn in dein letztes sauberes Taschentuch. Wenn deine Nase nicht arbeitet, leihst du dir eben noch ein paar andere.
+= You scrape a drop of wax off the carpet and wrap it in your last clean handkerchief. If your nose isn't working, you'll just have to borrow a few more.
+
+@personen countess=beim_sessel singer=neben_dem_klavier doctor=am_salonende waiter=bordkueche secretary=neben_der_schreibmaschine conductor=im_gepaeckwagen student=24.5/3.5 watchmaker=am_wagenende
+@neu nagl coat=#3E5A46 skin=#eac0a0 hair=#c9a25a hat=cap build=tall outfit=suit gender=m
+# Nagl
+= Nagl
+* Der Postbeamte im ersten Wagen
+= The mail clerk in the first car
+
+// ---------------------------------------------------------------- Ziele
+
+@ziel z_nasen fertig=f_veilchen
+# Wonach riecht das Wachs? Leih dir ein paar Nasen.
+= What does the wax smell of? Borrow a few noses.
+? Morel, Lukas und Greta haben alle eine, die funktioniert.
+= Morel, Lukas and Greta all have one that works.
+@ziel z_abteil wenn=f_veilchen fertig=f_kerzen,f_tinte
+# Die Gräfin riecht nach Veilchen. Sieh dich in Abteil acht um.
+= The Countess smells of violets. Look around Compartment Eight.
+? Bitte sie um Erlaubnis. Sie sitzt im Salonwagen.
+= Ask her permission. She is sitting in the lounge car.
+? Zähl die Kerzen in der Schachtel und sieh dir das Schreibzeug an.
+= Count the candles in the box and look at her writing things.
+@ziel z_asche wenn=f_veilchen fertig=ne_briefe
+# Um halb eins stand sie am Ofen im Salonwagen. Was hat sie dort gemacht?
+= At half past twelve she was standing by the stove in the lounge car. What was she doing there?
+? Sieh in die Aschenlade.
+= Look in the ash pan.
+@ziel z_graefin wenn=f_kerzen,f_tinte,ne_briefe fertig=verhoer:v_countess
+# Stell die Gräfin zur Rede.
+= Confront the Countess.
+? Tinte, Kerzen, Asche. Jedes davon widerlegt einen Satz.
+= Ink, candles, ashes. Each of them disproves one sentence.
+@ziel z_wand wenn=verhoer:v_countess fertig=ne_angst
+# Sie hat sich eingeschlossen, und die Ärztin ist bei ihr. Abteil sieben hat eine gemeinsame Wand mit Abteil acht.
+= She has locked herself in, and the doctor is with her. Compartment Seven shares a wall with Compartment Eight.
+? Auf Lindqvists Klapptisch steht ein Wasserglas.
+= There is a water glass on Lindqvist's folding table.
+@ziel z_nagl wenn=ereignis:e_nagl fertig=f_verzogen,f_antwort
+# Nagl ist zurück. Zeig ihm die Umschläge.
+= Nagl is back. Show him the envelopes.
+? Er sitzt im Speisewagen und taut.
+= He is sitting in the dining car, thawing.
+? Niemand kennt so viele Stempel wie ein Postbeamter.
+= Nobody knows as many postmarks as a mail clerk.
+@ziel z_zustellen wenn=f_verzogen,f_antwort fertig=ereignis:e_aljoscha
+# Eine Zustellung für Abteil acht.
+= A delivery for Compartment Eight.
+? Klopf an. Sag diesmal nicht „Riga“. Sag „Post“.
+= Knock. This time don't say “Riga”. Say “Post”.
+@ziel z_ohr wenn=ereignis:e_aljoscha fertig=ne_ja,ne_leihe
+# Sie war Lindqvists Nachbarin. Was hat sie im Dunkeln gehört?
+= She was Lindqvist's neighbour. What did she hear in the dark?
+? Sprich noch einmal mit ihr. Jetzt antwortet sie.
+= Talk to her again. She will answer now.
+
+// ---------------------------------------------------------------- Nasen
+
+@gespraech waiter wenn=!ereignis:e_nagl
+Morel putzt die Küche, zum dritten Mal heute. Es gibt nichts mehr zu kochen, also putzt er.
+= Morel is cleaning the kitchen for the third time today. There is nothing left to cook, so he cleans.
++thema wachs wenn=!f_veilchen gibt=m_nase_a
+# Riechen Sie bitte einmal daran.
+= Please have a smell of this.
+Er schließt die Augen und fächelt sich den Duft mit zwei Fingern zu, als wäre es eine Suppe.
+= He closes his eyes and wafts the scent towards him with two fingers, as if it were a soup.
+waiter: Blumen. Aber keine, die man essen kann. Süß, ein wenig staubig. Wie ein Brief, der lange in einer Schublade lag.
+= Flowers. But none that you can eat. Sweet, a little dusty. Like a letter that has been in a drawer for a long time.
++thema graefin
+# Was isst die Gräfin eigentlich?
+= What does the Countess actually eat?
+waiter: Fast nichts. Sie sagt, sie habe schon gegessen. Neunzehnhundertsiebzehn. Ich stelle ihr trotzdem jeden Abend einen Teller hin, und morgens ist er leer. Wir reden nicht darüber.
+= Hardly anything. She says she has already eaten. In nineteen seventeen. All the same I put out a plate for her every evening, and in the morning it's empty. We don't talk about it.
++nichts
+waiter: Sehr interessant. Möchten Sie es warm oder kalt?
+= Most interesting. Would you like it hot or cold?
+@gespraech student wenn=!ereignis:e_nagl
+Lukas liegt im Bett und liest einen Schaltplan wie einen Roman. An der spannendsten Stelle hält er sich die Hand vor den Mund.
+= Lukas is lying in bed, reading a circuit diagram as if it were a novel. At the most exciting part he puts his hand over his mouth.
++thema wachs wenn=!f_veilchen gibt=m_nase_b
+# Wonach riecht das?
+= What does this smell of?
+student: Nach meiner Tante Hedwig. Und zwar sonntags. Theoretisch ist es ein Keton. Praktisch ist es Tante Hedwig.
+= Of my Aunt Hedwig. On a Sunday. In theory it's a ketone. In practice it's Aunt Hedwig.
++nichts
+student: Theoretisch ja.
+= In theory, yes.
+@gespraech secretary wenn=!ereignis:e_nagl
+Greta strickt nicht, liest nicht und schläft nicht. Sie sitzt da wie ein Satz, der auf sein Verb wartet.
+= Greta isn't knitting, isn't reading and isn't sleeping. She is sitting there like a sentence waiting for its verb.
++thema wachs wenn=!f_veilchen gibt=m_nase_c
+# Was riechen Sie hier?
+= What can you smell here?
+secretary: Veilchen.
+= Violets.
+ich: Seit wann wissen Sie das?
+= How long have you known that?
+secretary: Seit gestern früh. Der ganze Gang roch danach. Sie haben nicht gefragt.
+= Since yesterday morning. The whole corridor smelled of them. You didn't ask.
+ich: Ich habe Schnupfen!
+= I have a cold!
+secretary: Achtundzwanzigmal bisher.
+= Twenty-eight times so far.
++nichts
+secretary: Soll ich das abtippen?
+= Shall I type that up?
+@fakt m_nase_a aussage amRand
+# Morels Nase
+= Morel's nose
+Blumen, aber keine zum Essen.
+= Flowers, but not the edible kind.
+@fakt m_nase_b aussage amRand
+# Lukas' Nase
+= Lukas's nose
+Tante Hedwig, sonntags.
+= Aunt Hedwig, on a Sunday.
+@fakt m_nase_c aussage amRand
+# Gretas Nase
+= Greta's nose
+Veilchen. Man muss nur fragen.
+= Violets. One only has to ask.
+@ereignis e_veilchen wenn=m_nase_a,m_nase_b,m_nase_c gibt=f_veilchen
+# Drei Nasen, ein Ergebnis
+= Three Noses, One Result
+Blumen, eine Tante am Sonntag, Veilchen. Du setzt dich hin und denkst nach. Dann fällt dir ein Spitzentuch ein, das jemand vor deinem Gesicht hin und her gewedelt hat.
+= Flowers, an aunt on a Sunday, violets. You sit down and think. Then you remember a lace handkerchief that somebody waved back and forth in front of your face.
+„Es hat schon Fürsten geheilt“, hat sie gesagt. Dessert wusste es vor dir. Dessert ist übrigens unbezahlt.
+= “It has cured princes,” she said. Dessert knew before you did. Dessert, by the way, is working for free.
+@fakt f_veilchen ding
+# Das Wachs riecht nach Veilchen
+= The wax smells of violets
+Die Tropfen vor und in Abteil sieben stammen von einer Kerze, die nach Veilchen duftet. So duftet hier nur die Gräfin.
+= The drops outside and inside Compartment Seven came from a candle scented with violets. The only person here who smells like that is the Countess.
+
+// ---------------------------------------------------------------- Die Gräfin, Abteil acht
+
+@gespraech countess wenn=!verhoer:v_countess
+Sie sitzt am Ofen, sehr gerade, und wärmt sich die Hände über einer Glut, die längst keine mehr ist.
+= She is sitting by the stove, very upright, warming her hands over embers that stopped glowing long ago.
++thema erlaubnis wenn=f_veilchen gibt=m_erlaubnis
+# Gräfin, ich möchte mich in Ihrem Abteil umsehen.
+= Countess, I would like to look around your compartment.
+Du rechnest mit Geschrei. Sie winkt nur mit zwei Fingern.
+= You are expecting screams. She merely waves two fingers.
+countess: Bitte. Ich habe nichts zu verbergen. Außer allem.
+= Please do. I have nothing to hide. Except everything.
++thema wien
+# Warum haben Sie in Wien geschrien?
+= Why did you scream in Vienna?
+countess: Ein Mann mit so einem Gesicht kommt auf mich zu und sagt: „Es geht um Ihre Familie.“ Da warte ich nicht auf den Rest. Solche Sätze haben immer dasselbe Ende.
+= A man with a face like that walks up to me and says: “It's about your family.” I don't wait for the rest. Sentences like that always have the same ending.
++thema feuer
+# Der Ofen ist fast aus.
+= The stove has nearly gone out.
+countess: Das macht nichts. Ich habe ihm gestern sehr viel zu essen gegeben.
+= It doesn't matter. I gave it a great deal to eat yesterday.
+Sie merkt, was sie gesagt hat, und zieht den Schal höher.
+= She realises what she has said and pulls her scarf up higher.
++nichts
+countess: Fragen Sie Ihr Personal.
+= Ask your staff.
+@fakt m_erlaubnis aussage amRand
+# Nichts zu verbergen, außer allem
+= Nothing to hide except everything
+Die Gräfin erlaubt dir, dich in Abteil acht umzusehen.
+= The Countess has given you permission to look around Compartment Eight.
+@ding abteil8_tuer zu=m_erlaubnis
+! Verriegelt. Ohne die Erlaubnis der Gräfin gehst du dort nicht hinein. Du hast Manieren, wenigstens an ungeraden Tagen.
+= Bolted. You aren't going in there without the Countess's permission. You do have manners, at least on odd days.
+@stelle candles_10_12 wenn=m_erlaubnis
+# Die Kerzenschachtel
+= The box of candles
+Eine lange Schachtel aus Birkenholz. „Petrograd, Hoflieferant“ steht darauf. Du beugst dich darüber und atmest ein. Es riecht nach überhaupt nichts, wie die ganze Welt.
+= A long box made of birch. “Petrograd, By Appointment to the Court”, it says. You bend over it and breathe in. It smells of nothing at all, like the rest of the world.
++griff zaehlen raetsel=r_kerzen gibt=f_kerzen
+# Die Kerzen zählen
+= Count the candles
+Du rechnest es zweimal nach. Zwei Kerzen haben dieses Abteil verlassen. Die Gräfin hat selbst nur eine einzige angezündet.
+= You work it out twice. Two candles have left this compartment. The Countess herself has only lit one.
+@raetsel r_kerzen art=handgriff
+# Hofkerzen
+= Court candles
+Zwölf Fächer hat die Schachtel. Was ist darin, und was fehlt?
+= The box has twelve compartments. What is in it, and what is missing?
+$ handgriff: "nahaufnahme"
+$ grund: "samt"
+$ grundfarbe: "4a3150"
+$ rahmen: "kiste"
++fund leer was=staubrand x=30 y=38 gross=1.4 sicht=lampe
+# Zwei leere Fächer
+= Two empty compartments
+Kein Staub darin. Bis gestern lagen hier zwei Kerzen.
+= No dust in them. Until yesterday there were two candles here.
++fund stummel was=kerze x=64 y=36 gross=0.9 dreh=20 sicht=offen
+# Ein Stummel
+= A stub
+Heruntergebrannt bis auf einen Fingerbreit. Er stand auf ihrem Nachttisch.
+= Burned down to a finger's width. It was on her bedside table.
++fund karte was=zettel x=50 y=74 gross=1.2 dreh=-5 sicht=lupe
+# Eine Karte im Deckel
+= A card in the lid
+„Für Mama, damit du abends schreiben kannst. Aljoscha.“ Die Schrift ist die eines Kindes. Die Karte ist sehr alt.
+= “For Mama, so that you can write in the evenings. Alyosha.” It is a child's handwriting. The card is very old.
++ding was=kerze x=80 y=60 dreh=90 gross=1.1
+Noch neun davon. Violett, mit einem kleinen eingeprägten Kranz.
+= There are nine more of these. Violet, with a small wreath stamped into them.
+? Wo kein Staub liegt, hat bis vor Kurzem etwas gelegen.
+= Where there is no dust, something was lying until recently.
+@fakt f_kerzen ding
+# Zwei Kerzen fehlen
+= Two candles are missing
+In der Schachtel der Gräfin sind zwei Fächer frisch geleert. Die Kerzen duften nach Veilchen, wie das Wachs vor Abteil sieben.
+= Two compartments in the Countess's box have recently been emptied. The candles smell of violets, like the wax outside Compartment Seven.
+@stelle schreibzeug ort=12.5/12.5 wenn=m_erlaubnis
+# Das Schreibzeug
+= The writing things
+Ein silbernes Tablett mit Feder, Papier und Tinte. Alles liegt da wie für ein Bild.
+= A silver tray with a pen, paper and ink. Everything is arranged as if for a painting.
++griff tinte raetsel=r_tinte gibt=f_tinte
+# Feder und Tinte prüfen
+= Check the pen and the ink
+Mit dieser Tinte hat gestern niemand geschrieben. Damit könnte man höchstens werfen.
+= Nobody wrote with this ink yesterday. At best you could throw it.
+@raetsel r_tinte art=handgriff
+# Die ganze Nacht Briefe
+= Letters all night long
+Hat sie wirklich geschrieben? Sieh dir Feder, Glas und Papier genau an.
+= Did she really write? Take a close look at the pen, the glass and the paper.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ grundfarbe: "a7adb5"
++fund glas was=tintenfass x=32 y=40 gross=1.4 sicht=offen
+# Das Tintenglas
+= The ink bottle
+Du drehst es um. Nichts läuft heraus. Die Tinte ist festgefroren, und obenauf liegt ein Haar von einem Hund.
+= You turn it upside down. Nothing comes out. The ink is frozen solid, and there is a dog hair on top.
++fund feder was=fuellfeder x=66 y=36 gross=1.4 dreh=-30 sicht=lupe
+# Die Feder
+= The pen
+Blank wie am ersten Tag. Sie hat seit Wien kein Papier berührt.
+= As bright as new. It hasn't touched paper since Vienna.
++fund papier was=blatt x=52 y=74 gross=1.3 dreh=4 sicht=lupe
+# Das Briefpapier
+= The writing paper
+Oben steht auf jedem Bogen nur ein Wort: „Mein“. Weiter ist sie nie gekommen. Der ganze Stapel ist so, vor vielen Wochen geschrieben.
+= At the top of every sheet there is just one word: “My”. She never got any further. The whole pile is like that, written many weeks ago.
+? Kipp das Glas. Im Kopf reicht.
+= Tip the bottle. Doing it in your head is enough.
+@fakt f_tinte ding
+# Gefrorene Tinte
+= Frozen ink
+Die Gräfin hat in der Tatnacht keine Briefe geschrieben. Ihre Tinte ist seit Wien gefroren. Auf jedem Bogen steht nur „Mein“.
+= The Countess wrote no letters on the night of the murder. Her ink has been frozen since Vienna. Every sheet says only “My”.
+@stelle kleiderschrank_orlowa wenn=m_erlaubnis
+# Der Kleiderschrank
+= The wardrobe
+Drei Kleider, und alle drei sind so oft geflickt, dass man das erste Kleid darin nicht mehr findet. Unten steht ein Teller mit Brotrinde. Du machst die Tür sehr leise wieder zu.
+= Three dresses, and all three have been mended so often that you can no longer find the original dress in them. At the bottom is a plate with a crust of bread on it. You close the door again very quietly.
+@stelle muff ort=11.5/12.5 wenn=m_erlaubnis
+# Ein Muff auf dem Bett
+= A muff on the bed
+Schwarz und weich. Darin steckt ein Fahrplan: Wien, Paris, Riga. Paris ist unterstrichen, Riga ist durchgestrichen und dann noch einmal unterstrichen.
+= Black and soft. There is a timetable tucked inside: Vienna, Paris, Riga. Paris is underlined. Riga is crossed out and then underlined again.
+
+// ---------------------------------------------------------------- Asche
+
+@stelle ofen_salon wenn=f_veilchen
+# Die Aschenlade
+= The ash pan
+Der Ofen ist lauwarm. In der Lade liegt feine weiße Asche, viel feiner als von Kohle. Papier. Sehr viel Papier.
+= The stove is lukewarm. In the pan lies fine white ash, much finer than coal ash. Paper. A great deal of paper.
++griff asche raetsel=r_asche
+# Die Asche durchsuchen
+= Search through the ash
+Du ziehst ein paar Fetzen heraus, die nur am Rand verkohlt sind. Einer davon war einmal ein Brief.
+= You pull out a few scraps that are only charred at the edges. One of them used to be a letter.
++griff brief raetsel=r_brief wenn=raetsel:r_asche gibt=ne_briefe
+# Den verkohlten Brief zusammenlegen
+= Piece the charred letter together
+Es ist eine Frauenschrift, mit sehr vielen Bögen. Diesen Brief hat niemand bekommen. Die Gräfin hat ihre eigene Post verbrannt.
+= It is a woman's handwriting, with a great many flourishes. Nobody ever received this letter. The Countess burned her own post.
+@raetsel r_asche art=handgriff
+# Was der Ofen übrig ließ
+= What the stove left over
+Pinsle die Asche beiseite. Nicht niesen.
+= Brush the ash aside. No sneezing.
+$ handgriff: "nahaufnahme"
+$ grund: "metall"
+$ belag: "asche"
+$ grundfarbe: "3a3a3e"
++fund siegel was=siegel x=34 y=34 gross=1.2 sicht=pinsel
+# Ein Siegel aus Lack
+= A wax seal
+Es ist nicht gebrochen. Dieser Umschlag wurde nie geöffnet.
+= It isn't broken. This envelope was never opened.
++fund umschlaege was=umschlag x=64 y=44 gross=1.5 dreh=10 sicht=pinsel
+# Halbe Umschläge
+= Half envelopes
+Vier Stück. Auf allen steht dieselbe Adresse in Riga, und quer darüber ein blauer Stempel in einer fremden Sprache.
+= Four of them. They all have the same address in Riga, and across it a blue stamp in a foreign language.
++fund fetzen was=papiere x=44 y=72 gross=1.4 dreh=-8 sicht=pinsel
+# Reste von einem Brief
+= The remains of a letter
+Nur am Rand verkohlt. Man könnte sie zusammenlegen.
+= Only charred at the edges. They could be pieced together.
++ding was=kohle x=80 y=76 gross=0.8
+Ein Stück Kohle. Huber nennt es Leopold der Zweite.
+= A lump of coal. Huber calls it Leopold the Second.
+? Unter der dicksten Stelle liegt am meisten.
+= The thickest patch is hiding the most.
+@raetsel r_brief art=handgriff
+# Mein lieber Junge
+= My dear boy
+Leg die Stücke zusammen.
+= Put the pieces together.
+$ handgriff: "brief"
+$ teile: 9
+$ schrift: "hand"
+$ rand: "gerissen"
+$ papier: "e2d3b4"
++text
+Mein lieber Junge,
+= My dear boy,
+dies ist der hundertste Brief.
+= this is the hundredth letter.
+Ich weiß nicht, ob du sie liest.
+= I don't know whether you read them.
+Sie kommen alle zurück, und keiner ist offen.
+= They all come back, and not one has been opened.
+Wenn du mir böse bist, schreib mir das.
+= If you are angry with me, write and tell me so.
+Ich nehme auch einen bösen Brief.
+= I'll take an angry letter, too.
+Mama
+= Mama
++stelle zurueck
+# Sie kommen alle zurück
+= They all come back
+Zwölf Jahre lang hat sie geschrieben. Zwölf Jahre lang kam alles ungeöffnet wieder.
+= For twelve years she wrote. For twelve years everything came back unopened.
+- Sie kommen alle zurück, und keiner ist offen.
+= They all come back, and not one has been opened.
++stelle boese
+# Ein böser Brief wäre ihr recht
+= She would settle for an angry letter
+Wer das schreibt, hat auf alles andere schon verzichtet.
+= Anyone who writes that has already given up on everything else.
+- Ich nehme auch einen bösen Brief.
+= I'll take an angry letter, too.
+? Fang mit dem Rand an. Die verkohlte Seite war außen.
+= Start with the edge. The charred side was on the outside.
+@fakt ne_briefe schrift bleibt
+# Hundert Briefe nach Riga
+= A hundred letters to Riga
+Die Gräfin hat um halb eins ihre eigenen Briefe an ihren Sohn verbrannt. Sie waren alle ungeöffnet zurückgekommen, zwölf Jahre lang.
+= At half past twelve the Countess burned her own letters to her son. For twelve years all of them had come back unopened.
+
+@verhoer v_countess person=countess wenn=f_kerzen,f_tinte,ne_briefe gibt=f_sohn geduld=6
+# In meinen Kreisen schreibt man noch
+= In my circles one still writes
++runde
+? Sie sagt, sie habe geschrieben. Womit?
+= She says she was writing. With what?
+Du ziehst dir den zweiten Sessel heran. Der Mantel, der darauf liegt, sagt nichts dagegen. Sie auch nicht.
+= You pull up the second armchair. The coat lying on it makes no objection. Neither does she.
+++satz bricht=f_tinte
+# Ich habe die ganze Nacht Briefe geschrieben.
+= I was writing letters all night long.
+> countess: Mit der Hand. Mit Haltung. Mit Datum.
+= By hand. With good posture. With the date.
+! ich: Ihre Tinte ist gefroren, Gräfin. Seit Wien.
+= Your ink is frozen, Countess. It has been since Vienna.
+++satz
+# In Abteil acht ist es sehr kalt.
+= It is very cold in Compartment Eight.
+> countess: Ich beklage mich nicht. Ich stelle fest.
+= I am not complaining. I am stating a fact.
+++satz
+# Ich war um halb eins für einen Augenblick am Ofen.
+= At half past twelve I was by the stove for a moment.
+> countess: Der Kellner brachte mir heißes Wasser. Er hat dabei weggesehen. Ein guter Mann.
+= The waiter brought me hot water. He looked the other way while he did so. A good man.
++falsch
+countess: Damit befasst sich mein Personal.
+= My staff deals with that.
++falsch
+countess: Sie langweilen mich, mein Kind.
+= You are boring me, my child.
++abbruch
+Sie legt eine Patience, und sie geht auf. Danach ist sie so zufrieden, dass du noch einmal von vorn anfangen darfst.
+= She plays patience, and it works out. After that she is so pleased that you are allowed to start again.
++ende
+countess: Nun gut. Ich habe nicht geschrieben. Ich habe es zwölf Jahre lang getan, man wird es müde.
+= Very well. I wasn't writing. I did it for twelve years. One grows tired of it.
++runde
+? Zwei Fächer in der Birkenschachtel sind leer, und das Wachs liegt vor Abteil sieben.
+= Two compartments in the birch box are empty, and the wax is outside Compartment Seven.
+countess: Haben Sie noch mehr Fragen, oder darf ich alt werden?
+= Have you any more questions, or may I grow old?
+++satz
+# Um kurz vor eins saß ich im Dunkeln auf meinem Bett.
+= Just before one I was sitting on my bed in the dark.
+> countess: Mit dem Schal um den Kopf. Man hat Gewohnheiten aus unruhigen Zeiten.
+= With my scarf round my head. One has habits from troubled times.
+++satz bricht=f_kerzen
+# Meine Kerzen sind vollzählig.
+= None of my candles are missing.
+> countess: Es sind Hofkerzen. Man zählt sie nicht. Man hat sie.
+= They are court candles. One doesn't count them. One has them.
+! ich: Zwei fehlen. Und Tropfen von ihnen liegen in Lindqvists Abteil.
+= Two are missing. And drops from them are in Lindqvist's compartment.
+++satz
+# Ich habe Abteil sieben nie betreten.
+= I have never set foot in Compartment Seven.
+> countess: Es ist das kleinere. Was sollte ich dort?
+= It is the smaller one. What would I want there?
++ende
+Sie wird blass, aber nicht so, wie jemand blass wird, den man ertappt hat. Eher so, als hätte sie gerade selbst etwas begriffen.
+= She turns pale, but not the way people do when they have been caught. More as if she had just understood something herself.
+countess: Dazu sage ich nichts. Nicht, bevor ich darüber nachgedacht habe.
+= I shall say nothing about that. Not until I have thought about it.
++runde
+? Der Ofen hat nicht alles gefressen.
+= The stove didn't swallow everything.
+Du legst den verkohlten Brief auf den Tisch, zwischen die Karten.
+= You put the charred letter on the table, among the cards.
+++satz
+# Ich reise allein.
+= I travel alone.
+> countess: Seit vierzehn Jahren. Man kommt schneller durch die Türen.
+= I have done for fourteen years. One gets through doors faster.
+++satz bricht=ne_briefe
+# Ich habe niemanden, dem ich schreiben könnte.
+= I have nobody I could write to.
+> countess: Fragen Sie die Post.
+= Ask the post office.
+! ich: „Mein lieber Junge, dies ist der hundertste Brief.“
+= “My dear boy, this is the hundredth letter.”
+++satz
+# Mit Herrn Lindqvist habe ich kein Wort gewechselt.
+= I never exchanged a word with Mr Lindqvist.
+> countess: Er hat geredet, und ich habe geschrien. Das zählt nicht als Wechsel.
+= He talked, and I screamed. That doesn't count as an exchange.
++ende
+Sie nimmt den Brief, sehr vorsichtig, als könnte er noch heiß sein. Dann steht sie auf.
+= She takes the letter, very carefully, as if it might still be hot. Then she stands up.
+countess: Er heißt Aljoscha. Er war elf, als man uns auf verschiedene Schlitten setzte.
+= His name is Alyosha. He was eleven when they put us on different sleighs.
+@fakt f_sohn aussage
+# Aljoscha
+= Alyosha
+Der Sohn der Gräfin war elf, als sie auf der Flucht getrennt wurden. Seitdem schreibt sie ihm nach Riga.
+= The Countess's son was eleven when they were separated while fleeing. Ever since then she has been writing to him in Riga.
+@ereignis e_riegel wenn=verhoer:v_countess zu=vor_abteil_8
+# Zwei Schlitten
+= Two Sleighs
+Sie geht den Gang hinunter, ohne sich umzusehen. Im Vorbeigehen sagt sie zur Ärztin: „Kommen Sie. Mein Herz macht Umstände.“
+= She walks down the corridor without looking back. In passing she says to the doctor: “Come with me. My heart is making a fuss.”
+Dann fällt der Riegel. Du stehst davor und hast mehr Antworten als vorher und weißt trotzdem nichts.
+= Then the bolt falls into place. You are standing outside with more answers than before, and still you know nothing.
+Huber drückt dir im Vorbeigehen den Schlüssel von Abteil sieben in die Hand. „Dünne Wand“, sagt er. „Sagt man. Ich kann es nicht beurteilen.“
+= As he passes, Huber presses the key to Compartment Seven into your hand. “Thin wall,” he says. “So people say. I can't judge.”
++personen countess=11.5/11.5 doctor=12.5/12.5 conductor=im_gang
+
+// ---------------------------------------------------------------- Die Wand
+
+@stelle wand_acht ort=8.5/12.5 wenn=ereignis:e_riegel
+# Die Wand zu Abteil acht
+= The wall to Compartment Eight
+Es ist kalt hier. Jemand hat ein Tuch über Viktor Lindqvist gelegt, und auf dem Tuch liegt eine kleine Uhr mit Punkten statt Zahlen. Brändli war hier.
+= It is cold in here. Somebody has laid a cloth over Viktor Lindqvist, and on the cloth lies a small watch with dots instead of numbers. Brändli has been here.
+Neben der Kanne steht ein Wasserglas. Hinter der Täfelung sprechen zwei Frauen.
+= Next to the pot is a water glass. Behind the panelling two women are talking.
++griff glas raetsel=r_wand gibt=ne_angst
+# Das Glas an die Wand halten
+= Hold the glass against the wall
+Du stellst das Glas zurück, genau dorthin, wo es stand. Dann stehst du noch eine Weile da. Manche Dinge sollte man nicht durch ein Glas hören.
+= You put the glass back exactly where it was. Then you go on standing there for a while. Some things shouldn't be heard through a glass.
+@raetsel r_wand art=handgriff
+# Dünne Wand
+= Thin wall
+Die Gräfin geht auf und ab. Folge ihrer Stimme mit dem Glas.
+= The Countess is pacing up and down. Follow her voice with the glass.
+$ handgriff: "wand"
+$ farbe: "4b3a4f"
+$ holz: "5a3a24"
++rede countess wo=0.2/0.45 bis=0.4/0.5
+# Gräfin
+= Countess
+Er hat Riga gesagt. Dieser schreckliche Mensch hat Riga gesagt, und ich habe geschrien.
+= He said Riga. That dreadful man said Riga, and I screamed.
++rede doctor wo=0.78/0.6 bis=0.75/0.55
+# Ärztin
+= Doctor
+Dann fragen Sie Brandt. Vielleicht weiß jemand, wie der Satz weiterging.
+= Then ask Brandt. Perhaps somebody knows how the sentence went on.
++rede countess wichtig=ja wo=0.45/0.45 bis=0.7/0.4
+# Gräfin
+= Countess
+Und wenn er so endet: Ihr Sohn ist tot? Solange ich schreie, lebt er noch.
+= And what if it ends like this: your son is dead? As long as I scream, he is still alive.
++rede doctor wo=0.75/0.6 bis=0.8/0.5
+# Ärztin
+= Doctor
+Sie haben hundert Briefe verbrannt, Natalja. Das nennt man nicht warten.
+= You have burned a hundred letters, Natalya. That isn't called waiting.
++rede countess wichtig=ja laut=0.6 wo=0.55/0.4 bis=0.3/0.6
+# Gräfin
+= Countess
+Er hat sie zurückgeschickt. Alle. Mit einem blauen Stempel quer darüber. Er will mich nicht.
+= He sent them back. All of them. With a blue stamp right across. He doesn't want me.
++rede doctor wo=0.8/0.5 bis=0.6/0.5
+# Ärztin
+= Doctor
+Haben Sie den Stempel je gelesen?
+= Have you ever read the stamp?
++rede countess wichtig=ja laut=0.7 wo=0.3/0.6 bis=0.2/0.5
+# Gräfin
+= Countess
+Es ist Lettisch. Man muss eine Sprache nicht können, um zu verstehen, dass man abgewiesen wird.
+= It is Latvian. One needn't know a language to understand that one is being turned away.
++frage
+Warum hat sie in Wien geschrien?
+= Why did she scream in Vienna?
++antwort
+Weil Lindqvist sie bedroht hat.
+= Because Lindqvist threatened her.
+! Er wollte ihr etwas sagen. Bedroht hat er sie nicht.
+= He wanted to tell her something. He didn't threaten her.
++antwort richtig=ja
+Weil sie das Ende des Satzes nicht hören wollte.
+= Because she didn't want to hear the end of the sentence.
++antwort
+Weil sie ihren Sohn vergessen will.
+= Because she wants to forget her son.
+! Wer vergessen will, schreibt keine hundert Briefe.
+= Anyone who wants to forget doesn't write a hundred letters.
+? Sie bleibt in Bewegung. Zieh das Glas mit, langsam.
+= She keeps moving. Take the glass along with her, slowly.
+@fakt ne_angst aussage bleibt
+# Solange ich schreie
+= As long as I scream
+Die Gräfin hat geschrien, weil sie glaubte, Lindqvist bringe eine Todesnachricht. Sie hat den halben Satz gehört und den Rest selbst ergänzt.
+= The Countess screamed because she believed Lindqvist was bringing news of a death. She heard half the sentence and supplied the rest herself.
+- Es ist Lettisch. Sie hat den Stempel nie lesen können.
+= It is Latvian. She was never able to read the stamp.
+
+// ---------------------------------------------------------------- Nagl kommt zurück
+
+@ereignis e_nagl wenn=ne_angst zu=im_speisewagen_mitte
+# Ein Schneemann
+= A Snowman
+Zehn vor zwölf. Etwas klopft an die Tür vom Speisewagen, von außen. Morel macht auf, und eine Schneewehe fällt herein. Sie hat Skier an.
+= Ten to twelve. Something is knocking at the door of the dining car, from outside. Morel opens it, and a snowdrift falls in. It is wearing skis.
+nagl: Post!
+= Post!
+Huber klopft ihm den Schnee ab, als wäre er ein Teppich. Darunter kommt Alois Nagl zum Vorschein, mit blauen Lippen und dem Lächeln eines Mannes, der recht behalten hat.
+= Huber beats the snow off him as if he were a rug. Underneath, Alois Nagl comes to light, with blue lips and the smile of a man who has been proved right.
+nagl: Hinunter vier Stunden, herauf zehn. Die Fräse fährt um vier los. Um sieben ist sie da, und die Gendarmerie mit ihr. In Wien stehen sie vor dem Bankhaus Adler Schlange, bis um die Ecke. Und ich habe ein Telegramm.
+= Four hours down, ten back up. The plough sets off at four. It'll be here at seven, and the police with it. In Vienna they're queuing outside the Adler Bank, all the way round the corner. And I've got a telegram.
+Er sieht in die Runde. Er zählt. „Wo ist Herr Lindqvist?“
+= He looks around. He counts. “Where is Mr Lindqvist?”
+Niemand sagt es ihm. Dann sagst du es.
+= Nobody tells him. Then you do.
++personen nagl=25.5/10.5 waiter=bordkueche conductor=im_speisewagen_mitte
+@gespraech nagl
+Nagl hält eine Tasse mit beiden Händen und tropft auf Morels Teppich. Neben ihm liegt eine Ledertasche. Er hat sie zehn Stunden lang unter dem Mantel getragen.
+= Nagl is holding a cup in both hands and dripping on Morel's carpet. A leather bag is lying next to him. He carried it under his coat for ten hours.
++thema telegramm gibt=m_telegramm
+# Für wen ist das Telegramm?
+= Who is the telegram for?
+nagl: Für Herrn Lindqvist. Persönlich. Das ist jetzt schwierig. In den Vorschriften steht: Verstirbt der Empfänger, geht die Sendung zurück an den Absender.
+= For Mr Lindqvist. In person. That's difficult now. The regulations say: if the addressee has died, the item goes back to the sender.
+ich: Und wer ist der Absender?
+= And who is the sender?
+Nagl sieht auf den Umschlag. Dann sieht er sehr lange auf den Umschlag.
+= Nagl looks at the envelope. Then he looks at the envelope for a very long time.
+nagl: Ein Herr Orlow. Aus Riga.
+= A Mr Orlov. From Riga.
++thema einschreiben
+# Und Lindqvists Einschreiben im Wertfach?
+= And Lindqvist's registered letter in the strongbox?
+nagl: Liegt dort und bleibt dort, bis Paris. Sie dürfen mich ansehen, wie Sie wollen. Ich sage nur: Es ist noch genauso dick.
+= It's there, and there it stays until Paris. You can look at me as much as you like. All I'll say is: it's just as thick as it was.
++thema stempel wenn=m_telegramm
+# Können Sie einen lettischen Stempel lesen?
+= Can you read a Latvian postmark?
+nagl: Ich kann „Zurück“ in neunzehn Sprachen. Geben Sie her.
+= I can say “return to sender” in nineteen languages. Hand it over.
++nichts
+nagl: Zu wenig Porto.
+= Insufficient postage.
+@fakt m_telegramm schrift amRand
+# Ein Telegramm aus Riga
+= A telegram from Riga
+Der Absender heißt Orlow. Der Empfänger ist tot. Nach den Vorschriften geht es zurück.
+= The sender's name is Orlov. The addressee is dead. According to the regulations it must go back.
+@stelle umschlaege ort=table_26_9 wenn=thema:nagl_stempel
+# Vier halbe Umschläge
+= Four half envelopes
+Nagl hat sie in einer Reihe ausgelegt und reibt sich die Hände warm. „Stempel lügen nicht“, sagt er. „Sie sind nur schlecht gelaunt.“
+= Nagl has laid them out in a row and is rubbing his hands warm. “Postmarks don't lie,” he says. “They're just bad-tempered.”
++griff lesen raetsel=r_stempel gibt=f_verzogen
+# Die Stempel mit ihm lesen
+= Read the stamps with him
+nagl: Zwölf Jahre lang hat sie an die alte Wohnung geschrieben. Und da hat zwölf Jahre lang jemand gestempelt: Der wohnt hier nicht mehr. Das ist doch keine Abfuhr. Das ist ein Umzug!
+= For twelve years she wrote to the old flat. And for twelve years somebody there stamped: He no longer lives here. That isn't a rejection. That's a house move!
+@raetsel r_stempel art=zuordnen
+# Neunzehn Sprachen
+= Nineteen languages
+Nagl hat eine Liste aus der Lehrzeit im Kopf. Hilf ihm, die Stempel zuzuordnen.
+= Nagl has a list from his apprenticeship in his head. Help him match up the stamps.
++links
+Blauer Stempel, darauf ein Haus und ein Pfeil, der davon wegzeigt
+= Blue stamp showing a house and an arrow pointing away from it
+Roter Stempel, darauf eine Hand, die einen Brief wegschiebt
+= Red stamp showing a hand pushing a letter away
+Schwarzer Stempel, darauf ein Kreuz
+= Black stamp showing a cross
+Grüner Stempel, darauf eine leere Münze
+= Green stamp showing a blank coin
++rechts
+Empfänger verzogen
+= Addressee has moved
+Annahme verweigert
+= Delivery refused
+Empfänger verstorben
+= Addressee deceased
+Porto fehlt
+= Postage missing
+? Wer die Annahme verweigert, schiebt den Brief von sich fort.
+= Anyone who refuses a letter pushes it away.
+? Alle vier Umschläge der Gräfin tragen den blauen Stempel.
+= All four of the Countess's envelopes bear the blue stamp.
+! Blau. Alle vier sind blau. Ein Haus und ein Pfeil.
+= Blue. All four are blue. A house and an arrow.
+@fakt f_verzogen schrift
+# Empfänger verzogen
+= Addressee has moved
+Der blaue Stempel heißt nicht „Annahme verweigert“. Er heißt „Empfänger verzogen“. Der Sohn der Gräfin hat keinen einzigen ihrer Briefe gesehen.
+= The blue stamp doesn't mean “delivery refused”. It means “addressee has moved”. The Countess's son never saw a single one of her letters.
+@stelle posttasche ort=25.5/11.5 wenn=f_verzogen
+# Nagls Ledertasche
+= Nagl's leather bag
+Nagl sieht das Telegramm an, dann die Vorschriften, dann den Schnee vor dem Fenster. Man sieht ihm beim Denken zu, und es sieht anstrengend aus.
+= Nagl looks at the telegram, then at the regulations, then at the snow outside the window. You can watch him thinking, and it looks like hard work.
+nagl: Zurück an den Absender geht nicht. Kein Zug. Aber es gibt Paragraf neun. Bei höherer Gewalt an die nächste Person, die es angeht.
+= I can't return it to the sender. No train. But there is paragraph nine. In the event of force majeure, to the nearest person it concerns.
++griff nehmen gibt=f_antwort
+# Das Telegramm annehmen
+= Accept the telegram
+Er lässt dich unterschreiben, an drei Stellen. Dann salutiert er. Es ist sein erster Paragraf neun.
+= He makes you sign in three places. Then he salutes. It is his first paragraph nine.
+@fakt f_antwort schrift
+# Paragraf neun
+= Paragraph nine
+Das Telegramm aus Riga darf an die nächste Person gehen, die es angeht. Sie wohnt in Abteil acht.
+= The telegram from Riga may go to the nearest person it concerns. That person is in Compartment Eight.
+@stelle abteil8_tuer wenn=f_verzogen,f_antwort,!ereignis:e_aljoscha
+# Vor Abteil acht
+= Outside Compartment Eight
+Der Riegel ist noch vorgeschoben. Dahinter ist es still.
+= The bolt is still across. Behind the door it is quiet.
++griff klopfen gibt=m_post
+# Anklopfen und „Post“ sagen
+= Knock and say “Post”
+Erst geschieht nichts. Dann hörst du den Riegel, ganz langsam. Auf dieses Wort hat hier jemand zwölf Jahre gewartet.
+= At first nothing happens. Then you hear the bolt, very slowly. Somebody in here has been waiting for that word for twelve years.
+@fakt m_post gedanke amRand
+# Post
+= Post
+Das richtige Wort für diese Tür.
+= The right word for this door.
+@ereignis e_aljoscha wenn=m_post gibt=ne_aljoscha zu=11.5/9.5
+# Eine Zustellung
+= A Delivery
+Die Gräfin steht in der Tür, ohne Schal. Ohne Schal ist sie viel kleiner.
+= The Countess is standing in the doorway without her scarf. Without her scarf she is much smaller.
+Du legst ihr zuerst den halben Umschlag hin. „Das heißt nicht ‚verweigert‘“, sagst du. „Das heißt ‚verzogen‘. Er hat nie einen Brief bekommen.“
+= First you put the half envelope in front of her. “It doesn't say ‘refused’,” you say. “It says ‘moved’. He never got a single letter.”
+Sie sieht den Stempel an. Sie hat ihn hundertmal angesehen. Dann streckt sie die Hand nach dem Telegramm aus und zieht sie wieder zurück.
+= She looks at the stamp. She has looked at it a hundred times. Then she reaches out for the telegram, and draws her hand back again.
++wahl
+# Was tust du?
+= What do you do?
+++option lesen gibt=g_ne_vorgelesen
+# Ich lese es ihr vor. Bis zum Ende.
+= I read it to her. All the way to the end.
+„Alle meine Briefe kamen zurück“, liest du. „Ich dachte, sie will mich nicht. Bin am Mittwoch in Paris. Aljoscha.“ Sie schreit nicht. Sie hört bis zum letzten Wort zu.
+= “All my letters came back,” you read. “I thought she didn't want me. Will be in Paris on Wednesday. Alyosha.” She doesn't scream. She listens until the last word.
+++option geben gibt=g_ne_gegeben
+# Ich lege es ihr in die Hand und warte.
+= I put it in her hand and wait.
+Es dauert lange. Dann reißt sie es auf und liest, mit dem Finger unter jedem Wort. „Alle meine Briefe kamen zurück. Ich dachte, sie will mich nicht. Bin am Mittwoch in Paris. Aljoscha.“
+= It takes a long time. Then she tears it open and reads, with her finger under every word. “All my letters came back. I thought she didn't want me. Will be in Paris on Wednesday. Alyosha.”
++personen doctor=im_gang
+@fakt ne_aljoscha schrift bleibt
+# Bin am Mittwoch in Paris
+= Will be in Paris on Wednesday
+Auch Aljoscha hat geschrieben, an ihre alte Adresse. Beide dachten, der andere wolle nicht. Lindqvist hat ihn gefunden und ihm telegrafiert.
+= Alyosha had been writing too, to her old address. Each thought the other didn't want to answer. Lindqvist found him and sent him a telegram.
+
+@gespraech countess wenn=ereignis:e_aljoscha
+Sie sitzt auf dem Bett und hat das Telegramm auf den Knien. Sie streicht es glatt, obwohl es glatt ist.
+= She is sitting on the bed with the telegram on her knees. She is smoothing it out, although it is smooth.
++thema satz
+# Lindqvists Satz ging noch weiter.
+= Lindqvist's sentence went on.
+ich: Huber hat ihn gesehen. „Er lebt. In Riga. Er wartet auf …“
+= Huber saw it. “He is alive. In Riga. He is waiting for …”
+countess: „… einen Brief von Ihnen“, natürlich. Was denn sonst. Und ich habe einen Mann angeschrien, der mir das sagen wollte. Vor allen Leuten. Auf Russisch.
+= “… a letter from you”, of course. What else? And I screamed at a man who was trying to tell me that. In front of everyone. In Russian.
+Sie sieht zur Wand, hinter der Abteil sieben liegt.
+= She looks at the wall with Compartment Seven behind it.
+countess: Er hat nicht einmal zurückgeschrien.
+= He didn't even scream back.
++thema dunkel gibt=ne_ja
+# Sie waren seine Nachbarin. Was haben Sie im Dunkeln gehört?
+= You were his neighbour. What did you hear in the dark?
+countess: Eine Orlowa lauscht nicht.
+= An Orlova does not eavesdrop.
+Sie überlegt.
+= She considers.
+countess: Eine Orlowa hat aber sehr gute Ohren. Es ruckte, und dann ging nebenan die Tür. Er sprach. Sehr freundlich, fast fröhlich. Er sagte: „Sie haben es also gelesen.“
+= An Orlova does, however, have very good ears. There was the jolt, and then the door opened next door. He spoke. Very kindly, almost cheerfully. He said: “So you have read it.”
+ich: Und dann?
+= And then?
+countess: Dann sagte jemand „Ja“. Nur das. So leise, dass ich nicht sagen kann, wer es war. Er redete noch weiter. Dann war es still, und dann wurde es kalt.
+= Then somebody said “Yes”. Just that. So quietly that I can't say who it was. He went on talking. Then it was silent, and then it turned cold.
++thema kerzen gibt=ne_leihe
+# Zwei Ihrer Kerzen fehlen. Wo sind sie?
+= Two of your candles are missing. Where are they?
+countess: Darüber habe ich nachgedacht, die ganze letzte Stunde. Ich dachte erst, eine Dame verrät nicht, wem sie etwas leiht. Aber nun ist ein Mann tot, der mir meinen Sohn gefunden hat.
+= I have been thinking about that for the whole of the last hour. At first I thought a lady doesn't reveal to whom she lends things. But now a man is dead who found my son for me.
+Sie richtet sich auf.
+= She sits up straight.
+countess: Um Viertel vor eins hat es geklopft. Miss Lafleur wollte zwei Kerzen für das Klavier. Sie spielt nicht gern bei schlechtem Licht.
+= At a quarter to one there was a knock at the door. Miss Lafleur wanted two candles for the piano. She doesn't like playing in poor light.
++nichts
+countess: Mein Personal ist heute frei. Fragen Sie mich selbst.
+= My staff has the day off. Ask me yourself.
+@fakt ne_ja aussage bleibt
+# „Sie haben es also gelesen.“
+= “So you have read it.”
+Die Gräfin hörte Lindqvist im Dunkeln durch die Wand. Er klang fast fröhlich. Jemand antwortete nur „Ja“. Dann Stille, dann Kälte.
+= The Countess heard Lindqvist through the wall in the dark. He sounded almost cheerful. Somebody answered with nothing but “Yes”. Then silence, then cold.
+@fakt ne_leihe aussage bleibt
+# Zwei Kerzen für das Klavier
+= Two candles for the piano
+Um Viertel vor eins hat sich Ruby bei der Gräfin zwei Veilchenkerzen geliehen.
+= At a quarter to one Ruby borrowed two violet candles from the Countess.
+
+// ---------------------------------------------------------------- Die anderen
+
+@gespraech doctor wenn=!ereignis:e_riegel
+doctor: Sie sehen aus wie jemand, der seit zwei Tagen im Sitzen schläft. Ist das so?
+= You look like somebody who has been sleeping in a chair for two days. Have you?
++thema wachs
+# Können Sie das riechen?
+= Can you smell this?
+Sie hält das Taschentuch gegen das Licht statt an die Nase.
+= She holds the handkerchief up to the light instead of to her nose.
+doctor: Ja. Und ich möchte dazu nichts sagen. Nicht, weil ich etwas verberge. Weil ich hoffe, dass ich mich irre.
+= Yes. And I would rather not say anything about it. Not because I'm hiding something. Because I hope I'm wrong.
++nichts
+doctor: Dafür gibt es keine Tabletten.
+= There are no pills for that.
+@gespraech doctor wenn=ereignis:e_aljoscha
+Die Ärztin lehnt im Gang an der Wand. Sie hat ihr Buch zugeklappt, und kein Finger steckt mehr zwischen den Seiten.
+= The doctor is leaning against the wall in the corridor. She has closed her book, and there is no longer a finger between the pages.
++thema herz
+# Wie geht es dem Herzen der Gräfin?
+= How is the Countess's heart?
+doctor: Es schlägt wie bei einer Zwanzigjährigen. Sie packt. Der Zug steht, wir sitzen im Schnee, und sie packt.
+= It is beating like a twenty-year-old's. She is packing. The train isn't moving, we are stuck in the snow, and she is packing.
++thema versprechen wenn=ne_leihe
+# Doktor, Sie saßen am Klavier. Die ganze Zeit.
+= Doctor, you were sitting by the piano. The whole time.
+Sie macht den Mund auf und wieder zu.
+= She opens her mouth and closes it again.
+doctor: Geben Sie mir bis um eins. Dann sage ich Ihnen, was ich versprochen habe. Und was nicht.
+= Give me until one o'clock. Then I will tell you what I promised. And what I didn't.
++nichts
+doctor: Um eins, bitte.
+= At one, please.
+@gespraech singer
+Ruby hat den Mantel an. Sie spielt nicht. Sie hat eine Hand auf den Tasten liegen, ganz links, und drückt keine.
+= Ruby is wearing her coat. She isn't playing. One of her hands is resting on the keys, far to the left, not pressing any of them.
++thema wachs wenn=f_veilchen
+# Riechen Sie das auch?
+= Can you smell that too?
+singer: Honey, ich rieche seit zwei Tagen nur Zwiebel. Morel meint es gut mit uns.
+= Honey, I've smelled nothing but onion for two days. Morel means well.
++thema graefin wenn=verhoer:v_countess
+# Kennen Sie die Gräfin näher?
+= Do you know the Countess well?
+singer: Sie hat gestern zu meinem Lied geweint und behauptet, es sei die Zugluft. Das ist die höflichste Kritik, die ich je hatte.
+= She cried at my song yesterday and claimed it was the draught. That's the politest review I've ever had.
++nichts
+singer: Heute nicht, Honey.
+= Not today, honey.
+@gespraech watchmaker
+watchmaker: Ich habe Herrn Lindqvist eine Uhr geliehen. Er kommt sonst zu spät. Bitte sagen Sie es niemandem.
+= I have lent Mr Lindqvist a watch. Otherwise he'll be late. Please don't tell anyone.
++nichts
+watchmaker: Moment, bitte. Ich zähle gerade mit.
+= One moment, please. I'm just counting along.
+@gespraech conductor
+Huber hat die Laterne hochgedreht, damit er alle Gesichter sieht.
+= Huber has turned up the lantern so that he can see everybody's face.
++thema tuer wenn=f_veilchen
+# Was halten Sie von der Gräfin?
+= What do you make of the Countess?
+conductor: Die gnädige Frau geht nachts an der Wand entlang. Sie zählt die Türen. Leute, die einmal fliehen mussten, zählen Türen. Das legt sich nicht.
+= Her Ladyship walks along the wall at night. She counts the doors. People who once had to flee count doors. It never quite goes away.
++nichts
+conductor: Ins Licht, bitte. Ja, so.
+= Into the light, please. Yes, like that.
+@gespraech waiter wenn=ereignis:e_nagl
+waiter: Ich habe ihm Suppe gemacht. Aus Schnee und gutem Willen.
+= I made him some soup. Out of snow and good intentions.
++thema nagl
+# Er ist zehn Stunden bergauf gelaufen.
+= He walked uphill for ten hours.
+waiter: Mit einem Telegramm unter dem Hemd. Ich habe ihn gefragt, warum er nicht unten geblieben ist, im Warmen. Er hat mich nicht verstanden. Er sagte: Es war doch Post.
+= With a telegram under his shirt. I asked him why he hadn't stayed down there in the warm. He didn't understand me. He said: But it was post.
++nichts
+waiter: Darf es noch etwas Schnee sein?
+= A little more snow?
+@gespraech student wenn=ereignis:e_nagl
+student: Er ist die ganze Strecke gelaufen! Das sind zwölfhundert Höhenmeter! Ich habe ihm meine Schuhe angeboten. Er sagte, seine hätten weniger Zeitung.
+= He walked the whole way! That's a climb of twelve hundred metres! I offered him my shoes. He said his had less newspaper in them.
++nichts
+student: Theoretisch ja.
+= In theory, yes.
+@gespraech secretary wenn=ereignis:e_nagl
+Greta sieht zur Ledertasche hinüber.
+= Greta glances over at the leather bag.
++thema telegramme
+# Haben Sie das Telegramm nach Riga getippt?
+= Did you type the telegram to Riga?
+secretary: „Ihre Mutter reist nach Paris. Sie schreibt Ihnen seit zwölf Jahren. Bitte antworten Sie.“ Vierzehn Wörter.
+= “Your mother is travelling to Paris. She has written for twelve years. Please answer.” Fourteen words.
+ich: Und Sie haben der Gräfin nichts davon gesagt?
+= And you didn't say anything to the Countess?
+secretary: Sie hat geschrien. Es war kein günstiger Augenblick.
+= She was screaming. It wasn't a convenient moment.
+Sie sagt es ganz ruhig. Es stimmt sogar. Du brauchst eine Weile, bis dir einfällt, dass seitdem sehr viele Augenblicke vergangen sind.
+= She says it quite calmly. It is even true. It takes you a while to realise that a great many moments have passed since then.
++nichts
+secretary: Soll ich das abtippen?
+= Shall I type that up?
+
+@ding sofa_20_12
+Zwischen den Kissen steckt Rubys rechter Handschuh. Weiß, mit Perlen am Rand. Du legst ihn aufs Klavier. Als du wieder hinsiehst, ist er fort.
+= Ruby's right glove is tucked between the cushions. White, with pearls along the edge. You put it on the piano. The next time you look, it has gone.
+@ding cabinet_20_9
+Jemand hat die Noten nach Farbe sortiert. Es war Greta. Es hilft überhaupt niemandem.
+= Somebody has sorted the sheet music by colour. It was Greta. It is of no help to anybody.
+@ding seat_25_12
+Dein Bett seit zwei Nächten. In der Ritze liegen elf Taschentücher, ein Brotkrümel und eine Wurstscheibe, die nicht von dir ist.
+= Your bed for the last two nights. In the gap are eleven handkerchiefs, a breadcrumb and a slice of sausage that isn't yours.
+
+@ereignis e_kerzen wenn=ne_ja,ne_leihe zu=im_gang
+# Aber sie hat gespielt
+= But She Was Playing
+Du stehst im Gang und hältst dich am Geländer fest, obwohl der Zug sich nicht bewegt.
+= You are standing in the corridor, holding on to the rail, although the train isn't moving.
+Ruby hat die Kerzen geholt. Das Wachs liegt vor Abteil sieben. Jemand hat „Ja“ gesagt, sehr leise. Es passt alles zusammen, wie bei Brändlis Rädern.
+= Ruby fetched the candles. The wax is outside Compartment Seven. Somebody said “Yes”, very quietly. It all fits together like Brändli's wheels.
+Nur eins nicht. Sie hat gespielt. Im Dunkeln, als es ruckte und danach. Du hast es selbst gehört. Du warst dabei.
+= Except for one thing. She was playing. In the dark, when the jolt came and afterwards. You heard it yourself. You were there.
+
+@abspann
+Es ist fast Mitternacht. In einer Stunde wird es wieder fünf vor eins, zum ersten Mal, seit Viktor Lindqvist tot ist.
+= It is almost midnight. In an hour it will be five to one again, for the first time since Viktor Lindqvist died.
+Um sieben kommen die Fräse und die Gendarmerie. Sie werden fragen, wer es war. Sie werden den nehmen, der am schlechtesten antwortet.
+= At seven the plough and the police will arrive. They will ask who did it. They will take whoever gives the worst answers.
+Du liest noch einmal, was du in jener Nacht auf die Tischdecke geschrieben hast. „Klavier“, steht da. Und zum ersten Mal fragst du dich, wann genau du das geschrieben hast.
+= You read once more what you wrote on the tablecloth that night. “Piano”, it says. And for the first time you ask yourself when exactly you wrote it.

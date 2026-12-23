@@ -1,0 +1,1824 @@
+{
+ "format": "ermittlung/1",
+ "id": "nachtexpress_05",
+ "akte": "nachtexpress",
+ "nr": 5,
+ "titel": "Veilchen",
+ "untertitel": "Das Wachs riecht nach Abteil acht. Die Gräfin hat Briefe geschrieben, ohne Tinte. Und jemand kommt auf Skiern zurück.",
+ "minuten": 65,
+ "start": "im_gang",
+ "zeit": "nacht",
+ "braucht": [
+  "ne_drei",
+  "ne_nase",
+  "ne_ofen",
+  "ne_lippen",
+  "ne_wachs",
+  "ne_nacht"
+ ],
+ "ende": [
+  "ereignis:e_kerzen"
+ ],
+ "tot": [
+  "lindqvist"
+ ],
+ "vorspann": [
+  "Samstag, elf Uhr nachts. Der Zug schläft nicht. Er tut nur so, wie Lukas am ersten Abend.",
+  "Drei Leute waren hinten im Zug, als es dunkel war. Eine davon hat einen Riegel vorgeschoben, als du „Riga“ gesagt hast.",
+  "Vor ihrer Tür sitzt Dessert und niest. Er weiß etwas, das du nicht weißt. Er kann es nur nicht aufschreiben.",
+  "Du kratzt einen Wachstropfen vom Läufer und wickelst ihn in dein letztes sauberes Taschentuch. Wenn deine Nase nicht arbeitet, leihst du dir eben noch ein paar andere."
+ ],
+ "abspann": [
+  "Es ist fast Mitternacht. In einer Stunde wird es wieder fünf vor eins, zum ersten Mal, seit Viktor Lindqvist tot ist.",
+  "Um sieben kommen die Fräse und die Gendarmerie. Sie werden fragen, wer es war. Sie werden den nehmen, der am schlechtesten antwortet.",
+  "Du liest noch einmal, was du in jener Nacht auf die Tischdecke geschrieben hast. „Klavier“, steht da. Und zum ersten Mal fragst du dich, wann genau du das geschrieben hast."
+ ],
+ "neue": [
+  {
+   "id": "nagl",
+   "name": "Nagl",
+   "titel": "Der Postbeamte im ersten Wagen",
+   "look": {
+    "coat": "#3E5A46",
+    "skin": "#eac0a0",
+    "hair": "#c9a25a",
+    "hat": "cap",
+    "build": "tall",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "countess": "beim_sessel",
+  "singer": "neben_dem_klavier",
+  "doctor": "am_salonende",
+  "waiter": "bordkueche",
+  "secretary": "neben_der_schreibmaschine",
+  "conductor": "im_gepaeckwagen",
+  "student": [
+   24.5,
+   3.5
+  ],
+  "watchmaker": "am_wagenende"
+ },
+ "fakten": [
+  {
+   "id": "m_nase_a",
+   "titel": "Morels Nase",
+   "text": "Blumen, aber keine zum Essen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_nase_b",
+   "titel": "Lukas' Nase",
+   "text": "Tante Hedwig, sonntags.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "m_nase_c",
+   "titel": "Gretas Nase",
+   "text": "Veilchen. Man muss nur fragen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_veilchen",
+   "titel": "Das Wachs riecht nach Veilchen",
+   "text": "Die Tropfen vor und in Abteil sieben stammen von einer Kerze, die nach Veilchen duftet. So duftet hier nur die Gräfin.",
+   "art": "ding"
+  },
+  {
+   "id": "m_erlaubnis",
+   "titel": "Nichts zu verbergen, außer allem",
+   "text": "Die Gräfin erlaubt dir, dich in Abteil acht umzusehen.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_kerzen",
+   "titel": "Zwei Kerzen fehlen",
+   "text": "In der Schachtel der Gräfin sind zwei Fächer frisch geleert. Die Kerzen duften nach Veilchen, wie das Wachs vor Abteil sieben.",
+   "art": "ding"
+  },
+  {
+   "id": "f_tinte",
+   "titel": "Gefrorene Tinte",
+   "text": "Die Gräfin hat in der Tatnacht keine Briefe geschrieben. Ihre Tinte ist seit Wien gefroren. Auf jedem Bogen steht nur „Mein“.",
+   "art": "ding"
+  },
+  {
+   "id": "ne_briefe",
+   "titel": "Hundert Briefe nach Riga",
+   "text": "Die Gräfin hat um halb eins ihre eigenen Briefe an ihren Sohn verbrannt. Sie waren alle ungeöffnet zurückgekommen, zwölf Jahre lang.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "f_sohn",
+   "titel": "Aljoscha",
+   "text": "Der Sohn der Gräfin war elf, als sie auf der Flucht getrennt wurden. Seitdem schreibt sie ihm nach Riga.",
+   "art": "aussage"
+  },
+  {
+   "id": "ne_angst",
+   "titel": "Solange ich schreie",
+   "text": "Die Gräfin hat geschrien, weil sie glaubte, Lindqvist bringe eine Todesnachricht. Sie hat den halben Satz gehört und den Rest selbst ergänzt.",
+   "art": "aussage",
+   "bleibt": true,
+   "zeilen": [
+    "Es ist Lettisch. Sie hat den Stempel nie lesen können."
+   ]
+  },
+  {
+   "id": "m_telegramm",
+   "titel": "Ein Telegramm aus Riga",
+   "text": "Der Absender heißt Orlow. Der Empfänger ist tot. Nach den Vorschriften geht es zurück.",
+   "art": "schrift",
+   "amRand": true
+  },
+  {
+   "id": "f_verzogen",
+   "titel": "Empfänger verzogen",
+   "text": "Der blaue Stempel heißt nicht „Annahme verweigert“. Er heißt „Empfänger verzogen“. Der Sohn der Gräfin hat keinen einzigen ihrer Briefe gesehen.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_antwort",
+   "titel": "Paragraf neun",
+   "text": "Das Telegramm aus Riga darf an die nächste Person gehen, die es angeht. Sie wohnt in Abteil acht.",
+   "art": "schrift"
+  },
+  {
+   "id": "m_post",
+   "titel": "Post",
+   "text": "Das richtige Wort für diese Tür.",
+   "art": "gedanke",
+   "amRand": true
+  },
+  {
+   "id": "ne_aljoscha",
+   "titel": "Bin am Mittwoch in Paris",
+   "text": "Auch Aljoscha hat geschrieben, an ihre alte Adresse. Beide dachten, der andere wolle nicht. Lindqvist hat ihn gefunden und ihm telegrafiert.",
+   "art": "schrift",
+   "bleibt": true
+  },
+  {
+   "id": "ne_ja",
+   "titel": "„Sie haben es also gelesen.“",
+   "text": "Die Gräfin hörte Lindqvist im Dunkeln durch die Wand. Er klang fast fröhlich. Jemand antwortete nur „Ja“. Dann Stille, dann Kälte.",
+   "art": "aussage",
+   "bleibt": true
+  },
+  {
+   "id": "ne_leihe",
+   "titel": "Zwei Kerzen für das Klavier",
+   "text": "Um Viertel vor eins hat sich Ruby bei der Gräfin zwei Veilchenkerzen geliehen.",
+   "art": "aussage",
+   "bleibt": true
+  }
+ ],
+ "stellen": [
+  {
+   "id": "candles_10_12",
+   "ort": "candles_10_12",
+   "titel": "Die Kerzenschachtel",
+   "text": [
+    "Eine lange Schachtel aus Birkenholz. „Petrograd, Hoflieferant“ steht darauf. Du beugst dich darüber und atmest ein. Es riecht nach überhaupt nichts, wie die ganze Welt."
+   ],
+   "wenn": [
+    "m_erlaubnis"
+   ],
+   "handgriffe": [
+    {
+     "id": "zaehlen",
+     "text": "Die Kerzen zählen",
+     "zeilen": [
+      "Du rechnest es zweimal nach. Zwei Kerzen haben dieses Abteil verlassen. Die Gräfin hat selbst nur eine einzige angezündet."
+     ],
+     "gibt": [
+      "f_kerzen"
+     ],
+     "raetsel": "r_kerzen"
+    }
+   ]
+  },
+  {
+   "id": "schreibzeug",
+   "ort": [
+    12.5,
+    12.5
+   ],
+   "titel": "Das Schreibzeug",
+   "text": [
+    "Ein silbernes Tablett mit Feder, Papier und Tinte. Alles liegt da wie für ein Bild."
+   ],
+   "wenn": [
+    "m_erlaubnis"
+   ],
+   "handgriffe": [
+    {
+     "id": "tinte",
+     "text": "Feder und Tinte prüfen",
+     "zeilen": [
+      "Mit dieser Tinte hat gestern niemand geschrieben. Damit könnte man höchstens werfen."
+     ],
+     "gibt": [
+      "f_tinte"
+     ],
+     "raetsel": "r_tinte"
+    }
+   ]
+  },
+  {
+   "id": "kleiderschrank_orlowa",
+   "ort": "kleiderschrank_orlowa",
+   "titel": "Der Kleiderschrank",
+   "text": [
+    "Drei Kleider, und alle drei sind so oft geflickt, dass man das erste Kleid darin nicht mehr findet. Unten steht ein Teller mit Brotrinde. Du machst die Tür sehr leise wieder zu."
+   ],
+   "wenn": [
+    "m_erlaubnis"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "muff",
+   "ort": [
+    11.5,
+    12.5
+   ],
+   "titel": "Ein Muff auf dem Bett",
+   "text": [
+    "Schwarz und weich. Darin steckt ein Fahrplan: Wien, Paris, Riga. Paris ist unterstrichen, Riga ist durchgestrichen und dann noch einmal unterstrichen."
+   ],
+   "wenn": [
+    "m_erlaubnis"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "ofen_salon",
+   "ort": "ofen_salon",
+   "titel": "Die Aschenlade",
+   "text": [
+    "Der Ofen ist lauwarm. In der Lade liegt feine weiße Asche, viel feiner als von Kohle. Papier. Sehr viel Papier."
+   ],
+   "wenn": [
+    "f_veilchen"
+   ],
+   "handgriffe": [
+    {
+     "id": "asche",
+     "text": "Die Asche durchsuchen",
+     "zeilen": [
+      "Du ziehst ein paar Fetzen heraus, die nur am Rand verkohlt sind. Einer davon war einmal ein Brief."
+     ],
+     "raetsel": "r_asche"
+    },
+    {
+     "id": "brief",
+     "text": "Den verkohlten Brief zusammenlegen",
+     "zeilen": [
+      "Es ist eine Frauenschrift, mit sehr vielen Bögen. Diesen Brief hat niemand bekommen. Die Gräfin hat ihre eigene Post verbrannt."
+     ],
+     "gibt": [
+      "ne_briefe"
+     ],
+     "wenn": [
+      "raetsel:r_asche"
+     ],
+     "raetsel": "r_brief"
+    }
+   ]
+  },
+  {
+   "id": "wand_acht",
+   "ort": [
+    8.5,
+    12.5
+   ],
+   "titel": "Die Wand zu Abteil acht",
+   "text": [
+    "Es ist kalt hier. Jemand hat ein Tuch über Viktor Lindqvist gelegt, und auf dem Tuch liegt eine kleine Uhr mit Punkten statt Zahlen. Brändli war hier.",
+    "Neben der Kanne steht ein Wasserglas. Hinter der Täfelung sprechen zwei Frauen."
+   ],
+   "wenn": [
+    "ereignis:e_riegel"
+   ],
+   "handgriffe": [
+    {
+     "id": "glas",
+     "text": "Das Glas an die Wand halten",
+     "zeilen": [
+      "Du stellst das Glas zurück, genau dorthin, wo es stand. Dann stehst du noch eine Weile da. Manche Dinge sollte man nicht durch ein Glas hören."
+     ],
+     "gibt": [
+      "ne_angst"
+     ],
+     "raetsel": "r_wand"
+    }
+   ]
+  },
+  {
+   "id": "umschlaege",
+   "ort": "table_26_9",
+   "titel": "Vier halbe Umschläge",
+   "text": [
+    "Nagl hat sie in einer Reihe ausgelegt und reibt sich die Hände warm. „Stempel lügen nicht“, sagt er. „Sie sind nur schlecht gelaunt.“"
+   ],
+   "wenn": [
+    "thema:nagl_stempel"
+   ],
+   "handgriffe": [
+    {
+     "id": "lesen",
+     "text": "Die Stempel mit ihm lesen",
+     "zeilen": [
+      {
+       "wer": "nagl",
+       "text": "Zwölf Jahre lang hat sie an die alte Wohnung geschrieben. Und da hat zwölf Jahre lang jemand gestempelt: Der wohnt hier nicht mehr. Das ist doch keine Abfuhr. Das ist ein Umzug!"
+      }
+     ],
+     "gibt": [
+      "f_verzogen"
+     ],
+     "raetsel": "r_stempel"
+    }
+   ]
+  },
+  {
+   "id": "posttasche",
+   "ort": [
+    25.5,
+    11.5
+   ],
+   "titel": "Nagls Ledertasche",
+   "text": [
+    "Nagl sieht das Telegramm an, dann die Vorschriften, dann den Schnee vor dem Fenster. Man sieht ihm beim Denken zu, und es sieht anstrengend aus.",
+    {
+     "wer": "nagl",
+     "text": "Zurück an den Absender geht nicht. Kein Zug. Aber es gibt Paragraf neun. Bei höherer Gewalt an die nächste Person, die es angeht."
+    }
+   ],
+   "wenn": [
+    "f_verzogen"
+   ],
+   "handgriffe": [
+    {
+     "id": "nehmen",
+     "text": "Das Telegramm annehmen",
+     "zeilen": [
+      "Er lässt dich unterschreiben, an drei Stellen. Dann salutiert er. Es ist sein erster Paragraf neun."
+     ],
+     "gibt": [
+      "f_antwort"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abteil8_tuer",
+   "ort": "abteil8_tuer",
+   "titel": "Vor Abteil acht",
+   "text": [
+    "Der Riegel ist noch vorgeschoben. Dahinter ist es still."
+   ],
+   "wenn": [
+    "f_verzogen",
+    "f_antwort",
+    "!ereignis:e_aljoscha"
+   ],
+   "handgriffe": [
+    {
+     "id": "klopfen",
+     "text": "Anklopfen und „Post“ sagen",
+     "zeilen": [
+      "Erst geschieht nichts. Dann hörst du den Riegel, ganz langsam. Auf dieses Wort hat hier jemand zwölf Jahre gewartet."
+     ],
+     "gibt": [
+      "m_post"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "waiter",
+   "gruss": [
+    "Morel putzt die Küche, zum dritten Mal heute. Es gibt nichts mehr zu kochen, also putzt er."
+   ],
+   "themen": [
+    {
+     "id": "waiter_wachs",
+     "frage": "Riechen Sie bitte einmal daran.",
+     "zeilen": [
+      "Er schließt die Augen und fächelt sich den Duft mit zwei Fingern zu, als wäre es eine Suppe.",
+      {
+       "wer": "waiter",
+       "text": "Blumen. Aber keine, die man essen kann. Süß, ein wenig staubig. Wie ein Brief, der lange in einer Schublade lag."
+      }
+     ],
+     "gibt": [
+      "m_nase_a"
+     ],
+     "wenn": [
+      "!f_veilchen"
+     ]
+    },
+    {
+     "id": "waiter_graefin",
+     "frage": "Was isst die Gräfin eigentlich?",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Fast nichts. Sie sagt, sie habe schon gegessen. Neunzehnhundertsiebzehn. Ich stelle ihr trotzdem jeden Abend einen Teller hin, und morgens ist er leer. Wir reden nicht darüber."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Sehr interessant. Möchten Sie es warm oder kalt?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_nagl"
+   ]
+  },
+  {
+   "person": "student",
+   "gruss": [
+    "Lukas liegt im Bett und liest einen Schaltplan wie einen Roman. An der spannendsten Stelle hält er sich die Hand vor den Mund."
+   ],
+   "themen": [
+    {
+     "id": "student_wachs",
+     "frage": "Wonach riecht das?",
+     "zeilen": [
+      {
+       "wer": "student",
+       "text": "Nach meiner Tante Hedwig. Und zwar sonntags. Theoretisch ist es ein Keton. Praktisch ist es Tante Hedwig."
+      }
+     ],
+     "gibt": [
+      "m_nase_b"
+     ],
+     "wenn": [
+      "!f_veilchen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Theoretisch ja."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_nagl"
+   ]
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Greta strickt nicht, liest nicht und schläft nicht. Sie sitzt da wie ein Satz, der auf sein Verb wartet."
+   ],
+   "themen": [
+    {
+     "id": "secretary_wachs",
+     "frage": "Was riechen Sie hier?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "Veilchen."
+      },
+      {
+       "wer": "ich",
+       "text": "Seit wann wissen Sie das?"
+      },
+      {
+       "wer": "secretary",
+       "text": "Seit gestern früh. Der ganze Gang roch danach. Sie haben nicht gefragt."
+      },
+      {
+       "wer": "ich",
+       "text": "Ich habe Schnupfen!"
+      },
+      {
+       "wer": "secretary",
+       "text": "Achtundzwanzigmal bisher."
+      }
+     ],
+     "gibt": [
+      "m_nase_c"
+     ],
+     "wenn": [
+      "!f_veilchen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_nagl"
+   ]
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    "Sie sitzt am Ofen, sehr gerade, und wärmt sich die Hände über einer Glut, die längst keine mehr ist."
+   ],
+   "themen": [
+    {
+     "id": "countess_erlaubnis",
+     "frage": "Gräfin, ich möchte mich in Ihrem Abteil umsehen.",
+     "zeilen": [
+      "Du rechnest mit Geschrei. Sie winkt nur mit zwei Fingern.",
+      {
+       "wer": "countess",
+       "text": "Bitte. Ich habe nichts zu verbergen. Außer allem."
+      }
+     ],
+     "gibt": [
+      "m_erlaubnis"
+     ],
+     "wenn": [
+      "f_veilchen"
+     ]
+    },
+    {
+     "id": "countess_wien",
+     "frage": "Warum haben Sie in Wien geschrien?",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Ein Mann mit so einem Gesicht kommt auf mich zu und sagt: „Es geht um Ihre Familie.“ Da warte ich nicht auf den Rest. Solche Sätze haben immer dasselbe Ende."
+      }
+     ]
+    },
+    {
+     "id": "countess_feuer",
+     "frage": "Der Ofen ist fast aus.",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Das macht nichts. Ich habe ihm gestern sehr viel zu essen gegeben."
+      },
+      "Sie merkt, was sie gesagt hat, und zieht den Schal höher."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Fragen Sie Ihr Personal."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_countess"
+   ]
+  },
+  {
+   "person": "nagl",
+   "gruss": [
+    "Nagl hält eine Tasse mit beiden Händen und tropft auf Morels Teppich. Neben ihm liegt eine Ledertasche. Er hat sie zehn Stunden lang unter dem Mantel getragen."
+   ],
+   "themen": [
+    {
+     "id": "nagl_telegramm",
+     "frage": "Für wen ist das Telegramm?",
+     "zeilen": [
+      {
+       "wer": "nagl",
+       "text": "Für Herrn Lindqvist. Persönlich. Das ist jetzt schwierig. In den Vorschriften steht: Verstirbt der Empfänger, geht die Sendung zurück an den Absender."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wer ist der Absender?"
+      },
+      "Nagl sieht auf den Umschlag. Dann sieht er sehr lange auf den Umschlag.",
+      {
+       "wer": "nagl",
+       "text": "Ein Herr Orlow. Aus Riga."
+      }
+     ],
+     "gibt": [
+      "m_telegramm"
+     ]
+    },
+    {
+     "id": "nagl_einschreiben",
+     "frage": "Und Lindqvists Einschreiben im Wertfach?",
+     "zeilen": [
+      {
+       "wer": "nagl",
+       "text": "Liegt dort und bleibt dort, bis Paris. Sie dürfen mich ansehen, wie Sie wollen. Ich sage nur: Es ist noch genauso dick."
+      }
+     ]
+    },
+    {
+     "id": "nagl_stempel",
+     "frage": "Können Sie einen lettischen Stempel lesen?",
+     "zeilen": [
+      {
+       "wer": "nagl",
+       "text": "Ich kann „Zurück“ in neunzehn Sprachen. Geben Sie her."
+      }
+     ],
+     "wenn": [
+      "m_telegramm"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nagl",
+     "text": "Zu wenig Porto."
+    }
+   ]
+  },
+  {
+   "person": "countess",
+   "gruss": [
+    "Sie sitzt auf dem Bett und hat das Telegramm auf den Knien. Sie streicht es glatt, obwohl es glatt ist."
+   ],
+   "themen": [
+    {
+     "id": "countess_satz",
+     "frage": "Lindqvists Satz ging noch weiter.",
+     "zeilen": [
+      {
+       "wer": "ich",
+       "text": "Huber hat ihn gesehen. „Er lebt. In Riga. Er wartet auf …“"
+      },
+      {
+       "wer": "countess",
+       "text": "„… einen Brief von Ihnen“, natürlich. Was denn sonst. Und ich habe einen Mann angeschrien, der mir das sagen wollte. Vor allen Leuten. Auf Russisch."
+      },
+      "Sie sieht zur Wand, hinter der Abteil sieben liegt.",
+      {
+       "wer": "countess",
+       "text": "Er hat nicht einmal zurückgeschrien."
+      }
+     ]
+    },
+    {
+     "id": "countess_dunkel",
+     "frage": "Sie waren seine Nachbarin. Was haben Sie im Dunkeln gehört?",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Eine Orlowa lauscht nicht."
+      },
+      "Sie überlegt.",
+      {
+       "wer": "countess",
+       "text": "Eine Orlowa hat aber sehr gute Ohren. Es ruckte, und dann ging nebenan die Tür. Er sprach. Sehr freundlich, fast fröhlich. Er sagte: „Sie haben es also gelesen.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "countess",
+       "text": "Dann sagte jemand „Ja“. Nur das. So leise, dass ich nicht sagen kann, wer es war. Er redete noch weiter. Dann war es still, und dann wurde es kalt."
+      }
+     ],
+     "gibt": [
+      "ne_ja"
+     ]
+    },
+    {
+     "id": "countess_kerzen",
+     "frage": "Zwei Ihrer Kerzen fehlen. Wo sind sie?",
+     "zeilen": [
+      {
+       "wer": "countess",
+       "text": "Darüber habe ich nachgedacht, die ganze letzte Stunde. Ich dachte erst, eine Dame verrät nicht, wem sie etwas leiht. Aber nun ist ein Mann tot, der mir meinen Sohn gefunden hat."
+      },
+      "Sie richtet sich auf.",
+      {
+       "wer": "countess",
+       "text": "Um Viertel vor eins hat es geklopft. Miss Lafleur wollte zwei Kerzen für das Klavier. Sie spielt nicht gern bei schlechtem Licht."
+      }
+     ],
+     "gibt": [
+      "ne_leihe"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "countess",
+     "text": "Mein Personal ist heute frei. Fragen Sie mich selbst."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_aljoscha"
+   ],
+   "id": "countess#2"
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    {
+     "wer": "doctor",
+     "text": "Sie sehen aus wie jemand, der seit zwei Tagen im Sitzen schläft. Ist das so?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "doctor_wachs",
+     "frage": "Können Sie das riechen?",
+     "zeilen": [
+      "Sie hält das Taschentuch gegen das Licht statt an die Nase.",
+      {
+       "wer": "doctor",
+       "text": "Ja. Und ich möchte dazu nichts sagen. Nicht, weil ich etwas verberge. Weil ich hoffe, dass ich mich irre."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Dafür gibt es keine Tabletten."
+    }
+   ],
+   "wenn": [
+    "!ereignis:e_riegel"
+   ]
+  },
+  {
+   "person": "doctor",
+   "gruss": [
+    "Die Ärztin lehnt im Gang an der Wand. Sie hat ihr Buch zugeklappt, und kein Finger steckt mehr zwischen den Seiten."
+   ],
+   "themen": [
+    {
+     "id": "doctor_herz",
+     "frage": "Wie geht es dem Herzen der Gräfin?",
+     "zeilen": [
+      {
+       "wer": "doctor",
+       "text": "Es schlägt wie bei einer Zwanzigjährigen. Sie packt. Der Zug steht, wir sitzen im Schnee, und sie packt."
+      }
+     ]
+    },
+    {
+     "id": "doctor_versprechen",
+     "frage": "Doktor, Sie saßen am Klavier. Die ganze Zeit.",
+     "zeilen": [
+      "Sie macht den Mund auf und wieder zu.",
+      {
+       "wer": "doctor",
+       "text": "Geben Sie mir bis um eins. Dann sage ich Ihnen, was ich versprochen habe. Und was nicht."
+      }
+     ],
+     "wenn": [
+      "ne_leihe"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "doctor",
+     "text": "Um eins, bitte."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_aljoscha"
+   ],
+   "id": "doctor#2"
+  },
+  {
+   "person": "singer",
+   "gruss": [
+    "Ruby hat den Mantel an. Sie spielt nicht. Sie hat eine Hand auf den Tasten liegen, ganz links, und drückt keine."
+   ],
+   "themen": [
+    {
+     "id": "singer_wachs",
+     "frage": "Riechen Sie das auch?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Honey, ich rieche seit zwei Tagen nur Zwiebel. Morel meint es gut mit uns."
+      }
+     ],
+     "wenn": [
+      "f_veilchen"
+     ]
+    },
+    {
+     "id": "singer_graefin",
+     "frage": "Kennen Sie die Gräfin näher?",
+     "zeilen": [
+      {
+       "wer": "singer",
+       "text": "Sie hat gestern zu meinem Lied geweint und behauptet, es sei die Zugluft. Das ist die höflichste Kritik, die ich je hatte."
+      }
+     ],
+     "wenn": [
+      "verhoer:v_countess"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "singer",
+     "text": "Heute nicht, Honey."
+    }
+   ]
+  },
+  {
+   "person": "watchmaker",
+   "gruss": [
+    {
+     "wer": "watchmaker",
+     "text": "Ich habe Herrn Lindqvist eine Uhr geliehen. Er kommt sonst zu spät. Bitte sagen Sie es niemandem."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "watchmaker",
+     "text": "Moment, bitte. Ich zähle gerade mit."
+    }
+   ]
+  },
+  {
+   "person": "conductor",
+   "gruss": [
+    "Huber hat die Laterne hochgedreht, damit er alle Gesichter sieht."
+   ],
+   "themen": [
+    {
+     "id": "conductor_tuer",
+     "frage": "Was halten Sie von der Gräfin?",
+     "zeilen": [
+      {
+       "wer": "conductor",
+       "text": "Die gnädige Frau geht nachts an der Wand entlang. Sie zählt die Türen. Leute, die einmal fliehen mussten, zählen Türen. Das legt sich nicht."
+      }
+     ],
+     "wenn": [
+      "f_veilchen"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "conductor",
+     "text": "Ins Licht, bitte. Ja, so."
+    }
+   ]
+  },
+  {
+   "person": "waiter",
+   "gruss": [
+    {
+     "wer": "waiter",
+     "text": "Ich habe ihm Suppe gemacht. Aus Schnee und gutem Willen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "waiter_nagl",
+     "frage": "Er ist zehn Stunden bergauf gelaufen.",
+     "zeilen": [
+      {
+       "wer": "waiter",
+       "text": "Mit einem Telegramm unter dem Hemd. Ich habe ihn gefragt, warum er nicht unten geblieben ist, im Warmen. Er hat mich nicht verstanden. Er sagte: Es war doch Post."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "waiter",
+     "text": "Darf es noch etwas Schnee sein?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_nagl"
+   ],
+   "id": "waiter#2"
+  },
+  {
+   "person": "student",
+   "gruss": [
+    {
+     "wer": "student",
+     "text": "Er ist die ganze Strecke gelaufen! Das sind zwölfhundert Höhenmeter! Ich habe ihm meine Schuhe angeboten. Er sagte, seine hätten weniger Zeitung."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "student",
+     "text": "Theoretisch ja."
+    }
+   ],
+   "wenn": [
+    "ereignis:e_nagl"
+   ],
+   "id": "student#2"
+  },
+  {
+   "person": "secretary",
+   "gruss": [
+    "Greta sieht zur Ledertasche hinüber."
+   ],
+   "themen": [
+    {
+     "id": "secretary_telegramme",
+     "frage": "Haben Sie das Telegramm nach Riga getippt?",
+     "zeilen": [
+      {
+       "wer": "secretary",
+       "text": "„Ihre Mutter reist nach Paris. Sie schreibt Ihnen seit zwölf Jahren. Bitte antworten Sie.“ Vierzehn Wörter."
+      },
+      {
+       "wer": "ich",
+       "text": "Und Sie haben der Gräfin nichts davon gesagt?"
+      },
+      {
+       "wer": "secretary",
+       "text": "Sie hat geschrien. Es war kein günstiger Augenblick."
+      },
+      "Sie sagt es ganz ruhig. Es stimmt sogar. Du brauchst eine Weile, bis dir einfällt, dass seitdem sehr viele Augenblicke vergangen sind."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "secretary",
+     "text": "Soll ich das abtippen?"
+    }
+   ],
+   "wenn": [
+    "ereignis:e_nagl"
+   ],
+   "id": "secretary#2"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_countess",
+   "person": "countess",
+   "titel": "In meinen Kreisen schreibt man noch",
+   "geduld": 6,
+   "runden": [
+    {
+     "auftakt": [
+      "Du ziehst dir den zweiten Sessel heran. Der Mantel, der darauf liegt, sagt nichts dagegen. Sie auch nicht."
+     ],
+     "hilfe": "Sie sagt, sie habe geschrieben. Womit?",
+     "behauptungen": [
+      {
+       "text": "Ich habe die ganze Nacht Briefe geschrieben.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Mit der Hand. Mit Haltung. Mit Datum."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Ihre Tinte ist gefroren, Gräfin. Seit Wien."
+        }
+       ],
+       "bricht": [
+        "f_tinte"
+       ]
+      },
+      {
+       "text": "In Abteil acht ist es sehr kalt.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Ich beklage mich nicht. Ich stelle fest."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich war um halb eins für einen Augenblick am Ofen.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Der Kellner brachte mir heißes Wasser. Er hat dabei weggesehen. Ein guter Mann."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "countess",
+       "text": "Nun gut. Ich habe nicht geschrieben. Ich habe es zwölf Jahre lang getan, man wird es müde."
+      },
+      {
+       "wer": "countess",
+       "text": "Haben Sie noch mehr Fragen, oder darf ich alt werden?"
+      }
+     ],
+     "hilfe": "Zwei Fächer in der Birkenschachtel sind leer, und das Wachs liegt vor Abteil sieben.",
+     "behauptungen": [
+      {
+       "text": "Um kurz vor eins saß ich im Dunkeln auf meinem Bett.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Mit dem Schal um den Kopf. Man hat Gewohnheiten aus unruhigen Zeiten."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Meine Kerzen sind vollzählig.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Es sind Hofkerzen. Man zählt sie nicht. Man hat sie."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "Zwei fehlen. Und Tropfen von ihnen liegen in Lindqvists Abteil."
+        }
+       ],
+       "bricht": [
+        "f_kerzen"
+       ]
+      },
+      {
+       "text": "Ich habe Abteil sieben nie betreten.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Es ist das kleinere. Was sollte ich dort?"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      "Sie wird blass, aber nicht so, wie jemand blass wird, den man ertappt hat. Eher so, als hätte sie gerade selbst etwas begriffen.",
+      {
+       "wer": "countess",
+       "text": "Dazu sage ich nichts. Nicht, bevor ich darüber nachgedacht habe."
+      },
+      "Du legst den verkohlten Brief auf den Tisch, zwischen die Karten."
+     ],
+     "hilfe": "Der Ofen hat nicht alles gefressen.",
+     "behauptungen": [
+      {
+       "text": "Ich reise allein.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Seit vierzehn Jahren. Man kommt schneller durch die Türen."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich habe niemanden, dem ich schreiben könnte.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Fragen Sie die Post."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "ich",
+         "text": "„Mein lieber Junge, dies ist der hundertste Brief.“"
+        }
+       ],
+       "bricht": [
+        "ne_briefe"
+       ]
+      },
+      {
+       "text": "Mit Herrn Lindqvist habe ich kein Wort gewechselt.",
+       "mehr": [
+        {
+         "wer": "countess",
+         "text": "Er hat geredet, und ich habe geschrien. Das zählt nicht als Wechsel."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_kerzen",
+    "f_tinte",
+    "ne_briefe"
+   ],
+   "gibt": [
+    "f_sohn"
+   ],
+   "falsch": [
+    {
+     "wer": "countess",
+     "text": "Damit befasst sich mein Personal."
+    },
+    {
+     "wer": "countess",
+     "text": "Sie langweilen mich, mein Kind."
+    }
+   ],
+   "abbruch": [
+    "Sie legt eine Patience, und sie geht auf. Danach ist sie so zufrieden, dass du noch einmal von vorn anfangen darfst."
+   ],
+   "ende": [
+    "Sie nimmt den Brief, sehr vorsichtig, als könnte er noch heiß sein. Dann steht sie auf.",
+    {
+     "wer": "countess",
+     "text": "Er heißt Aljoscha. Er war elf, als man uns auf verschiedene Schlitten setzte."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_kerzen",
+   "art": "handgriff",
+   "titel": "Hofkerzen",
+   "text": [],
+   "hilfen": [
+    "Wo kein Staub liegt, hat bis vor Kurzem etwas gelegen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Hofkerzen",
+    "auftrag": "Zwölf Fächer hat die Schachtel. Was ist darin, und was fehlt?",
+    "handgriff": "nahaufnahme",
+    "grund": "samt",
+    "grundfarbe": "4a3150",
+    "rahmen": "kiste",
+    "funde": [
+     {
+      "was": "staubrand",
+      "x": 30,
+      "y": 38,
+      "gross": 1.4,
+      "sicht": "lampe",
+      "id": "leer",
+      "name": "Zwei leere Fächer",
+      "text": "Kein Staub darin. Bis gestern lagen hier zwei Kerzen."
+     },
+     {
+      "was": "kerze",
+      "x": 64,
+      "y": 36,
+      "gross": 0.9,
+      "dreh": 20,
+      "sicht": "offen",
+      "id": "stummel",
+      "name": "Ein Stummel",
+      "text": "Heruntergebrannt bis auf einen Fingerbreit. Er stand auf ihrem Nachttisch."
+     },
+     {
+      "was": "zettel",
+      "x": 50,
+      "y": 74,
+      "gross": 1.2,
+      "dreh": -5,
+      "sicht": "lupe",
+      "id": "karte",
+      "name": "Eine Karte im Deckel",
+      "text": "„Für Mama, damit du abends schreiben kannst. Aljoscha.“ Die Schrift ist die eines Kindes. Die Karte ist sehr alt."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "kerze",
+      "x": 80,
+      "y": 60,
+      "dreh": 90,
+      "gross": 1.1,
+      "text": "Noch neun davon. Violett, mit einem kleinen eingeprägten Kranz."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_tinte",
+   "art": "handgriff",
+   "titel": "Die ganze Nacht Briefe",
+   "text": [],
+   "hilfen": [
+    "Kipp das Glas. Im Kopf reicht."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Die ganze Nacht Briefe",
+    "auftrag": "Hat sie wirklich geschrieben? Sieh dir Feder, Glas und Papier genau an.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "grundfarbe": "a7adb5",
+    "funde": [
+     {
+      "was": "tintenfass",
+      "x": 32,
+      "y": 40,
+      "gross": 1.4,
+      "sicht": "offen",
+      "id": "glas",
+      "name": "Das Tintenglas",
+      "text": "Du drehst es um. Nichts läuft heraus. Die Tinte ist festgefroren, und obenauf liegt ein Haar von einem Hund."
+     },
+     {
+      "was": "fuellfeder",
+      "x": 66,
+      "y": 36,
+      "gross": 1.4,
+      "dreh": -30,
+      "sicht": "lupe",
+      "id": "feder",
+      "name": "Die Feder",
+      "text": "Blank wie am ersten Tag. Sie hat seit Wien kein Papier berührt."
+     },
+     {
+      "was": "blatt",
+      "x": 52,
+      "y": 74,
+      "gross": 1.3,
+      "dreh": 4,
+      "sicht": "lupe",
+      "id": "papier",
+      "name": "Das Briefpapier",
+      "text": "Oben steht auf jedem Bogen nur ein Wort: „Mein“. Weiter ist sie nie gekommen. Der ganze Stapel ist so, vor vielen Wochen geschrieben."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_asche",
+   "art": "handgriff",
+   "titel": "Was der Ofen übrig ließ",
+   "text": [],
+   "hilfen": [
+    "Unter der dicksten Stelle liegt am meisten."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Was der Ofen übrig ließ",
+    "auftrag": "Pinsle die Asche beiseite. Nicht niesen.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "belag": "asche",
+    "grundfarbe": "3a3a3e",
+    "funde": [
+     {
+      "was": "siegel",
+      "x": 34,
+      "y": 34,
+      "gross": 1.2,
+      "sicht": "pinsel",
+      "id": "siegel",
+      "name": "Ein Siegel aus Lack",
+      "text": "Es ist nicht gebrochen. Dieser Umschlag wurde nie geöffnet."
+     },
+     {
+      "was": "umschlag",
+      "x": 64,
+      "y": 44,
+      "gross": 1.5,
+      "dreh": 10,
+      "sicht": "pinsel",
+      "id": "umschlaege",
+      "name": "Halbe Umschläge",
+      "text": "Vier Stück. Auf allen steht dieselbe Adresse in Riga, und quer darüber ein blauer Stempel in einer fremden Sprache."
+     },
+     {
+      "was": "papiere",
+      "x": 44,
+      "y": 72,
+      "gross": 1.4,
+      "dreh": -8,
+      "sicht": "pinsel",
+      "id": "fetzen",
+      "name": "Reste von einem Brief",
+      "text": "Nur am Rand verkohlt. Man könnte sie zusammenlegen."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "kohle",
+      "x": 80,
+      "y": 76,
+      "gross": 0.8,
+      "text": "Ein Stück Kohle. Huber nennt es Leopold der Zweite."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_brief",
+   "art": "handgriff",
+   "titel": "Mein lieber Junge",
+   "text": [],
+   "hilfen": [
+    "Fang mit dem Rand an. Die verkohlte Seite war außen."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Mein lieber Junge",
+    "auftrag": "Leg die Stücke zusammen.",
+    "handgriff": "brief",
+    "teile": 9,
+    "schrift": "hand",
+    "rand": "gerissen",
+    "papier": "e2d3b4",
+    "text": "Mein lieber Junge,\ndies ist der hundertste Brief.\nIch weiß nicht, ob du sie liest.\nSie kommen alle zurück, und keiner ist offen.\nWenn du mir böse bist, schreib mir das.\nIch nehme auch einen bösen Brief.\nMama",
+    "stellen": [
+     {
+      "id": "zurueck",
+      "name": "Sie kommen alle zurück",
+      "text": "Zwölf Jahre lang hat sie geschrieben. Zwölf Jahre lang kam alles ungeöffnet wieder.",
+      "worte": "Sie kommen alle zurück, und keiner ist offen."
+     },
+     {
+      "id": "boese",
+      "name": "Ein böser Brief wäre ihr recht",
+      "text": "Wer das schreibt, hat auf alles andere schon verzichtet.",
+      "worte": "Ich nehme auch einen bösen Brief."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_wand",
+   "art": "handgriff",
+   "titel": "Dünne Wand",
+   "text": [],
+   "hilfen": [
+    "Sie bleibt in Bewegung. Zieh das Glas mit, langsam."
+   ],
+   "geloest": [],
+   "szene": {
+    "titel": "Dünne Wand",
+    "auftrag": "Die Gräfin geht auf und ab. Folge ihrer Stimme mit dem Glas.",
+    "handgriff": "wand",
+    "farbe": "4b3a4f",
+    "holz": "5a3a24",
+    "gespraech": [
+     {
+      "wo": [
+       0.2,
+       0.45
+      ],
+      "bis": [
+       0.4,
+       0.5
+      ],
+      "name": "Gräfin",
+      "text": "Er hat Riga gesagt. Dieser schreckliche Mensch hat Riga gesagt, und ich habe geschrien.",
+      "wer": "countess"
+     },
+     {
+      "wo": [
+       0.78,
+       0.6
+      ],
+      "bis": [
+       0.75,
+       0.55
+      ],
+      "name": "Ärztin",
+      "text": "Dann fragen Sie Brandt. Vielleicht weiß jemand, wie der Satz weiterging.",
+      "wer": "doctor"
+     },
+     {
+      "wichtig": true,
+      "wo": [
+       0.45,
+       0.45
+      ],
+      "bis": [
+       0.7,
+       0.4
+      ],
+      "name": "Gräfin",
+      "text": "Und wenn er so endet: Ihr Sohn ist tot? Solange ich schreie, lebt er noch.",
+      "wer": "countess"
+     },
+     {
+      "wo": [
+       0.75,
+       0.6
+      ],
+      "bis": [
+       0.8,
+       0.5
+      ],
+      "name": "Ärztin",
+      "text": "Sie haben hundert Briefe verbrannt, Natalja. Das nennt man nicht warten.",
+      "wer": "doctor"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.6,
+      "wo": [
+       0.55,
+       0.4
+      ],
+      "bis": [
+       0.3,
+       0.6
+      ],
+      "name": "Gräfin",
+      "text": "Er hat sie zurückgeschickt. Alle. Mit einem blauen Stempel quer darüber. Er will mich nicht.",
+      "wer": "countess"
+     },
+     {
+      "wo": [
+       0.8,
+       0.5
+      ],
+      "bis": [
+       0.6,
+       0.5
+      ],
+      "name": "Ärztin",
+      "text": "Haben Sie den Stempel je gelesen?",
+      "wer": "doctor"
+     },
+     {
+      "wichtig": true,
+      "laut": 0.7,
+      "wo": [
+       0.3,
+       0.6
+      ],
+      "bis": [
+       0.2,
+       0.5
+      ],
+      "name": "Gräfin",
+      "text": "Es ist Lettisch. Man muss eine Sprache nicht können, um zu verstehen, dass man abgewiesen wird.",
+      "wer": "countess"
+     }
+    ],
+    "frage": "Warum hat sie in Wien geschrien?",
+    "antworten": [
+     {
+      "text": "Weil Lindqvist sie bedroht hat.",
+      "warum": "Er wollte ihr etwas sagen. Bedroht hat er sie nicht."
+     },
+     {
+      "richtig": true,
+      "text": "Weil sie das Ende des Satzes nicht hören wollte."
+     },
+     {
+      "text": "Weil sie ihren Sohn vergessen will.",
+      "warum": "Wer vergessen will, schreibt keine hundert Briefe."
+     }
+    ],
+    "id": "r_wand",
+    "kapitel": "nachtexpress_05"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_stempel",
+   "art": "zuordnen",
+   "titel": "Neunzehn Sprachen",
+   "text": [
+    "Nagl hat eine Liste aus der Lehrzeit im Kopf. Hilf ihm, die Stempel zuzuordnen."
+   ],
+   "hilfen": [
+    "Wer die Annahme verweigert, schiebt den Brief von sich fort.",
+    "Alle vier Umschläge der Gräfin tragen den blauen Stempel."
+   ],
+   "geloest": [
+    "Blau. Alle vier sind blau. Ein Haus und ein Pfeil."
+   ],
+   "links": [
+    "Blauer Stempel, darauf ein Haus und ein Pfeil, der davon wegzeigt",
+    "Roter Stempel, darauf eine Hand, die einen Brief wegschiebt",
+    "Schwarzer Stempel, darauf ein Kreuz",
+    "Grüner Stempel, darauf eine leere Münze"
+   ],
+   "rechts": [
+    "Empfänger verzogen",
+    "Annahme verweigert",
+    "Empfänger verstorben",
+    "Porto fehlt"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_nasen",
+   "text": "Wonach riecht das Wachs? Leih dir ein paar Nasen.",
+   "hilfen": [
+    "Morel, Lukas und Greta haben alle eine, die funktioniert."
+   ],
+   "fertig": [
+    "f_veilchen"
+   ]
+  },
+  {
+   "id": "z_abteil",
+   "text": "Die Gräfin riecht nach Veilchen. Sieh dich in Abteil acht um.",
+   "hilfen": [
+    "Bitte sie um Erlaubnis. Sie sitzt im Salonwagen.",
+    "Zähl die Kerzen in der Schachtel und sieh dir das Schreibzeug an."
+   ],
+   "wenn": [
+    "f_veilchen"
+   ],
+   "fertig": [
+    "f_kerzen",
+    "f_tinte"
+   ]
+  },
+  {
+   "id": "z_asche",
+   "text": "Um halb eins stand sie am Ofen im Salonwagen. Was hat sie dort gemacht?",
+   "hilfen": [
+    "Sieh in die Aschenlade."
+   ],
+   "wenn": [
+    "f_veilchen"
+   ],
+   "fertig": [
+    "ne_briefe"
+   ]
+  },
+  {
+   "id": "z_graefin",
+   "text": "Stell die Gräfin zur Rede.",
+   "hilfen": [
+    "Tinte, Kerzen, Asche. Jedes davon widerlegt einen Satz."
+   ],
+   "wenn": [
+    "f_kerzen",
+    "f_tinte",
+    "ne_briefe"
+   ],
+   "fertig": [
+    "verhoer:v_countess"
+   ]
+  },
+  {
+   "id": "z_wand",
+   "text": "Sie hat sich eingeschlossen, und die Ärztin ist bei ihr. Abteil sieben hat eine gemeinsame Wand mit Abteil acht.",
+   "hilfen": [
+    "Auf Lindqvists Klapptisch steht ein Wasserglas."
+   ],
+   "wenn": [
+    "verhoer:v_countess"
+   ],
+   "fertig": [
+    "ne_angst"
+   ]
+  },
+  {
+   "id": "z_nagl",
+   "text": "Nagl ist zurück. Zeig ihm die Umschläge.",
+   "hilfen": [
+    "Er sitzt im Speisewagen und taut.",
+    "Niemand kennt so viele Stempel wie ein Postbeamter."
+   ],
+   "wenn": [
+    "ereignis:e_nagl"
+   ],
+   "fertig": [
+    "f_verzogen",
+    "f_antwort"
+   ]
+  },
+  {
+   "id": "z_zustellen",
+   "text": "Eine Zustellung für Abteil acht.",
+   "hilfen": [
+    "Klopf an. Sag diesmal nicht „Riga“. Sag „Post“."
+   ],
+   "wenn": [
+    "f_verzogen",
+    "f_antwort"
+   ],
+   "fertig": [
+    "ereignis:e_aljoscha"
+   ]
+  },
+  {
+   "id": "z_ohr",
+   "text": "Sie war Lindqvists Nachbarin. Was hat sie im Dunkeln gehört?",
+   "hilfen": [
+    "Sprich noch einmal mit ihr. Jetzt antwortet sie."
+   ],
+   "wenn": [
+    "ereignis:e_aljoscha"
+   ],
+   "fertig": [
+    "ne_ja",
+    "ne_leihe"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "abteil8_tuer",
+   "fehlt": [
+    "Verriegelt. Ohne die Erlaubnis der Gräfin gehst du dort nicht hinein. Du hast Manieren, wenigstens an ungeraden Tagen."
+   ],
+   "zu": [
+    "m_erlaubnis"
+   ]
+  },
+  {
+   "id": "sofa_20_12",
+   "zeilen": [
+    "Zwischen den Kissen steckt Rubys rechter Handschuh. Weiß, mit Perlen am Rand. Du legst ihn aufs Klavier. Als du wieder hinsiehst, ist er fort."
+   ]
+  },
+  {
+   "id": "cabinet_20_9",
+   "zeilen": [
+    "Jemand hat die Noten nach Farbe sortiert. Es war Greta. Es hilft überhaupt niemandem."
+   ]
+  },
+  {
+   "id": "seat_25_12",
+   "zeilen": [
+    "Dein Bett seit zwei Nächten. In der Ritze liegen elf Taschentücher, ein Brotkrümel und eine Wurstscheibe, die nicht von dir ist."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "e_veilchen",
+   "zeilen": [
+    "Blumen, eine Tante am Sonntag, Veilchen. Du setzt dich hin und denkst nach. Dann fällt dir ein Spitzentuch ein, das jemand vor deinem Gesicht hin und her gewedelt hat.",
+    "„Es hat schon Fürsten geheilt“, hat sie gesagt. Dessert wusste es vor dir. Dessert ist übrigens unbezahlt."
+   ],
+   "wenn": [
+    "m_nase_a",
+    "m_nase_b",
+    "m_nase_c"
+   ],
+   "gibt": [
+    "f_veilchen"
+   ],
+   "titel": "Drei Nasen, ein Ergebnis"
+  },
+  {
+   "id": "e_riegel",
+   "zeilen": [
+    "Sie geht den Gang hinunter, ohne sich umzusehen. Im Vorbeigehen sagt sie zur Ärztin: „Kommen Sie. Mein Herz macht Umstände.“",
+    "Dann fällt der Riegel. Du stehst davor und hast mehr Antworten als vorher und weißt trotzdem nichts.",
+    "Huber drückt dir im Vorbeigehen den Schlüssel von Abteil sieben in die Hand. „Dünne Wand“, sagt er. „Sagt man. Ich kann es nicht beurteilen.“"
+   ],
+   "wenn": [
+    "verhoer:v_countess"
+   ],
+   "titel": "Zwei Schlitten",
+   "zu": "vor_abteil_8",
+   "personen": {
+    "countess": [
+     11.5,
+     11.5
+    ],
+    "doctor": [
+     12.5,
+     12.5
+    ],
+    "conductor": "im_gang"
+   }
+  },
+  {
+   "id": "e_nagl",
+   "zeilen": [
+    "Zehn vor zwölf. Etwas klopft an die Tür vom Speisewagen, von außen. Morel macht auf, und eine Schneewehe fällt herein. Sie hat Skier an.",
+    {
+     "wer": "nagl",
+     "text": "Post!"
+    },
+    "Huber klopft ihm den Schnee ab, als wäre er ein Teppich. Darunter kommt Alois Nagl zum Vorschein, mit blauen Lippen und dem Lächeln eines Mannes, der recht behalten hat.",
+    {
+     "wer": "nagl",
+     "text": "Hinunter vier Stunden, herauf zehn. Die Fräse fährt um vier los. Um sieben ist sie da, und die Gendarmerie mit ihr. In Wien stehen sie vor dem Bankhaus Adler Schlange, bis um die Ecke. Und ich habe ein Telegramm."
+    },
+    "Er sieht in die Runde. Er zählt. „Wo ist Herr Lindqvist?“",
+    "Niemand sagt es ihm. Dann sagst du es."
+   ],
+   "wenn": [
+    "ne_angst"
+   ],
+   "titel": "Ein Schneemann",
+   "zu": "im_speisewagen_mitte",
+   "personen": {
+    "nagl": [
+     25.5,
+     10.5
+    ],
+    "waiter": "bordkueche",
+    "conductor": "im_speisewagen_mitte"
+   }
+  },
+  {
+   "id": "e_aljoscha",
+   "zeilen": [
+    "Die Gräfin steht in der Tür, ohne Schal. Ohne Schal ist sie viel kleiner.",
+    "Du legst ihr zuerst den halben Umschlag hin. „Das heißt nicht ‚verweigert‘“, sagst du. „Das heißt ‚verzogen‘. Er hat nie einen Brief bekommen.“",
+    "Sie sieht den Stempel an. Sie hat ihn hundertmal angesehen. Dann streckt sie die Hand nach dem Telegramm aus und zieht sie wieder zurück."
+   ],
+   "wenn": [
+    "m_post"
+   ],
+   "gibt": [
+    "ne_aljoscha"
+   ],
+   "titel": "Eine Zustellung",
+   "zu": [
+    11.5,
+    9.5
+   ],
+   "wahl": {
+    "frage": "Was tust du?",
+    "optionen": [
+     {
+      "id": "lesen",
+      "text": "Ich lese es ihr vor. Bis zum Ende.",
+      "zeilen": [
+       "„Alle meine Briefe kamen zurück“, liest du. „Ich dachte, sie will mich nicht. Bin am Mittwoch in Paris. Aljoscha.“ Sie schreit nicht. Sie hört bis zum letzten Wort zu."
+      ],
+      "gibt": [
+       "g_ne_vorgelesen"
+      ]
+     },
+     {
+      "id": "geben",
+      "text": "Ich lege es ihr in die Hand und warte.",
+      "zeilen": [
+       "Es dauert lange. Dann reißt sie es auf und liest, mit dem Finger unter jedem Wort. „Alle meine Briefe kamen zurück. Ich dachte, sie will mich nicht. Bin am Mittwoch in Paris. Aljoscha.“"
+      ],
+      "gibt": [
+       "g_ne_gegeben"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "doctor": "im_gang"
+   }
+  },
+  {
+   "id": "e_kerzen",
+   "zeilen": [
+    "Du stehst im Gang und hältst dich am Geländer fest, obwohl der Zug sich nicht bewegt.",
+    "Ruby hat die Kerzen geholt. Das Wachs liegt vor Abteil sieben. Jemand hat „Ja“ gesagt, sehr leise. Es passt alles zusammen, wie bei Brändlis Rädern.",
+    "Nur eins nicht. Sie hat gespielt. Im Dunkeln, als es ruckte und danach. Du hast es selbst gehört. Du warst dabei."
+   ],
+   "wenn": [
+    "ne_ja",
+    "ne_leihe"
+   ],
+   "titel": "Aber sie hat gespielt",
+   "zu": "im_gang"
+  }
+ ]
+}

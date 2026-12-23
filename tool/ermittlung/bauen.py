@@ -162,7 +162,7 @@ def titel(b):
 
 def wert(v):
     """Wert aus einer Kopfzeile: Zahl, ja/nein oder Wort."""
-    return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if '.' in v else int(v) if re.fullmatch(r'-?\d+', v) else v
+    return {'ja': True, 'nein': False}[v] if v in ('ja', 'nein') else float(v) if re.fullmatch(r'-?\d*\.\d+', v) else int(v) if re.fullmatch(r'-?\d+', v) else v
 
 
 # Szenen zum Hören: `+satz greta schnitt=ja` + `# Name` + Text, `! ` sagt, warum es das nicht ist.

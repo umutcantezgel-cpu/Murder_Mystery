@@ -45,6 +45,7 @@
   "nachtexpress_02",
   "nachtexpress_03",
   "nachtexpress_04",
+  "nachtexpress_05",
   "abendfrieden_01",
   "abendfrieden_02",
   "abendfrieden_03",
@@ -548,6 +549,17 @@
    "untertitel": {
     "de": "Ein Uhrmacher war nicht an seinem Platz. Ein Schaffner hat nichts gehört. Beides stimmt, und beides ist nicht alles.",
     "en": "A watchmaker wasn't in his seat. An attendant heard nothing. Both are true, and neither is everything."
+   },
+   "minuten": 65
+  },
+  "nachtexpress_05": {
+   "titel": {
+    "de": "Veilchen",
+    "en": "Violets"
+   },
+   "untertitel": {
+    "de": "Das Wachs riecht nach Abteil acht. Die Gräfin hat Briefe geschrieben, ohne Tinte. Und jemand kommt auf Skiern zurück.",
+    "en": "The wax smells of Compartment Eight. The Countess wrote letters without ink. And somebody comes back on skis."
    },
    "minuten": 65
   },
@@ -1213,6 +1225,11 @@
   "ne_drei": "nachtexpress_04",
   "ne_lippen": "nachtexpress_04",
   "ne_uebergabe": "nachtexpress_04",
+  "ne_briefe": "nachtexpress_05",
+  "ne_angst": "nachtexpress_05",
+  "ne_aljoscha": "nachtexpress_05",
+  "ne_ja": "nachtexpress_05",
+  "ne_leihe": "nachtexpress_05",
   "af_ordnung": "abendfrieden_01",
   "af_belege": "abendfrieden_01",
   "af_bild": "abendfrieden_01",
