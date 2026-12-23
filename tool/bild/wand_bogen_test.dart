@@ -42,7 +42,7 @@ List<Map<String, Object?>> _szenen() {
   final r = (jsonDecode(File(datei).readAsStringSync()) as Map)['raetsel'];
   return [
     for (final e in (r is Map ? r.values : r as List).cast<Map<String, Object?>>())
-      ?raetselSzene(e['art']! as String, e),
+      if (e['szene'] case final Map szene) {...szene.cast<String, Object?>(), 'id': e['id']} else ?raetselSzene(e['art']! as String, e),
   ];
 }
 
@@ -75,6 +75,9 @@ void main() {
       ));
       await _ruhe(t);
       await _bild(t, '${id}_1');
+
+      // Aufgaben zum Anfassen: nur ansehen, gespielt werden sie in ihren eigenen Bögen.
+      if (!const {'reihe', 'faeden', 'stempel', 'zahlenschloss', 'scheibe'}.contains(s['handgriff'])) return t.pump(const Duration(seconds: 20));
 
       Finder zettel(int i) => find.byKey(ValueKey('zettel-$i'));
       final n = (s['links'] as List? ?? const []).length;

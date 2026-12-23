@@ -158,6 +158,14 @@ const gestaltHoehen = <String, double>{
   'umzugskisten': 0.76,
   'tassenbord': 1.36,
   'zettelkuehlschrank': 1.5,
+  // Bergbahnhof
+  'hebelbank': 1.06,
+  'rollenbahn': 0.46,
+  'frachtwaage': 1.3,
+  'basskasten': 1.76,
+  'seilrad': 1.68,
+  'gondel': 1.56,
+  'mikrofonpult': 0.95,
   // Studio-Requisite
   'kieskiste': 0.24,
   'geraeuschtisch': 1.02,
@@ -170,6 +178,14 @@ const gestaltHoehen = <String, double>{
 typedef _Regel = ({String muster, String gestalt, Set<String>? arten});
 
 const _regeln = <_Regel>[
+  // Bergbahnhof
+  (muster: 'hebelbank', gestalt: 'hebelbank', arten: {'counter'}),
+  (muster: 'rollenbahn', gestalt: 'rollenbahn', arten: {'crate', 'table'}),
+  (muster: 'große waage|frachtwaage', gestalt: 'frachtwaage', arten: {'table', 'cabinet'}),
+  (muster: 'instrumentenkasten|kontrabass', gestalt: 'basskasten', arten: {'luggage', 'cabinet'}),
+  (muster: 'seilrad', gestalt: 'seilrad', arten: {'cabinet'}),
+  (muster: 'gondel aus blech', gestalt: 'gondel', arten: {'crate'}),
+  (muster: 'pult mit dem mikrofon', gestalt: 'mikrofonpult', arten: {'desk'}),
   // Detektei; vor den allgemeineren Wörtern (Schrank, Ofen, Empfang)
   (muster: 'vales .*schrank|schrank mit fünf siegeln', gestalt: 'valeschrank', arten: {'wardrobe', 'cabinet'}),
   (muster: '(verschlossene|versiegelte)r? schrank', gestalt: 'siegelschrank', arten: {'wardrobe', 'cabinet'}),

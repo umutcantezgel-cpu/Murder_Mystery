@@ -261,7 +261,8 @@ class PropPainter {
     'pult', 'tonband', 'scheinwerfer', 'uebertragungswagen', 'lieferwagen', 'generator', 'wasserkanister', 'feldbett', //
     'bienenkasten', 'stuhlstapel', 'plane', 'briefkaesten', 'briefkasten_gelb', 'regentonne', 'dusche', 'lehmofen', 'kuchentisch', //
     'steinkasten', 'steinwaechter', 'steintuer', 'bildwand', 'schubkarre', 'schuttwagen', 'schlaflager', 'zeitungen', 'tuchkasten', //
-    'frisierstuhl', 'rasenmaeher', 'bueste', 'bueste_schal', 'bueste_nasenlos', 'kachelofen', 'heizkessel', 'fahrstuhl', 'umzugskisten', 'zettelkuehlschrank',
+    'frisierstuhl', 'rasenmaeher', 'bueste', 'bueste_schal', 'bueste_nasenlos', 'kachelofen', 'heizkessel', 'fahrstuhl', 'umzugskisten', 'zettelkuehlschrank', //
+    'hebelbank', 'rollenbahn', 'frachtwaage', 'basskasten', 'seilrad', 'gondel',
   };
 
   // --- Möbel ---------------------------------------------------------------
