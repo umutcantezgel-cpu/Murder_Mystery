@@ -1,6 +1,6 @@
 # Altersfreigabe: Antworten für die Fragebögen
 
-Vorschläge aus dem Inhalt der sechs Akten (Stand 22. Dezember 2026). Ausfüllen und bestätigen muss sie die
+Vorschläge aus dem Inhalt der acht Akten (Stand 22. Dezember 2026). Ausfüllen und bestätigen muss sie die
 Person, der das Entwicklerkonto gehört. Kommt eine neue Akte dazu, diese Liste zuerst prüfen.
 
 ## Worum es im Spiel geht

@@ -66,7 +66,7 @@ einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handy
 ## Selbst bauen
 - Icons, Startbilder und Web-Icons: `node tool/store/icons.mjs` (Zeichnung in `tool/store/zeichen.mjs`)
 - Screenshots und Funktionsgrafik: `flutter build web --release --no-web-resources-cdn`, dann `node tool/store/bilder.mjs`
-- Vorschauvideo (24 Sekunden, deutsch und englisch, hochkant für den App Store, quer für Play und die Webseite): derselbe
+- Vorschauvideo (28 Sekunden, deutsch und englisch, hochkant für den App Store, quer für Play und die Webseite): derselbe
   Web-Build, dann `node tool/store/film.mjs`. Szenen, Texte und Musik stehen oben in der Datei; `--probe` zeigt vorab, was
   zu sehen ist. Hochkant-Filme in App Store Connect von Hand bei den Screenshots (iPhone 6,9 Zoll) hochladen, fastlane
   kann das nicht. Play verlangt ein YouTube-Video: Quer-Film hochladen, öffentlich oder nicht gelistet, ohne Werbung und
@@ -78,13 +78,13 @@ einem Gerät hochkommt und durchhält, ersetzt aber keine Probe auf echten Handy
 `test/store/store_texte_test.dart` prüft Längen, Tonregeln, die Zahl der Akten in den Beschreibungen, dass kein Täter
 genannt wird und dass die Rechtstexte zum Quelltext passen.
 
-## Wenn das Spiel auf Englisch erscheint
-Bis dahin ist Deutsch die einzige Sprache des Spiels, und jeder englische Text sagt das. Danach an diesen Stellen ändern:
-- `ios/Runner/Info.plist`: `en` unter `CFBundleLocalizations`, sonst nennt der App Store weiter nur Deutsch
-- `metadata/android/en-US/`, `metadata/ios/en-US/` und `metadata/ios/review_information/notes.txt`: Hinweise auf „in German“ streichen
-- `tool/store/webseite_texte.mjs`, `bilder.mjs`, `film.mjs`: ebenso, danach mit englischer Oberfläche neu aufnehmen
-- Die Akten heißen auf Englisch: Spooks in the Castle Cellar, Spooks in the Vault, Ravensmoor, Night Express 1931,
-  Blue Palm Motel, Sign-Off 1961. Bis dahin stehen auch in den englischen Texten die deutschen Titel, so wie im Spiel
+## Sprachen
+Das Spiel gibt es auf Deutsch und Englisch, beide Läden bekommen beides. Bilder und Filme nehmen das Spiel in der
+jeweiligen Sprache auf. Die englischen Titel der Akten stehen in `content/sprachen/en/gemeinsam.json`, der Test in
+`test/store` vergleicht damit. Kommt eine Sprache dazu, an diesen Stellen ergänzen:
+- `ios/Runner/Info.plist`: Kürzel unter `CFBundleLocalizations`, sonst nennt der App Store die Sprache nicht
+- `metadata/android/<sprache>/` und `metadata/ios/<sprache>/`
+- `tool/store/webseite_texte.mjs`, `bilder.mjs`, `film.mjs`, danach neu aufnehmen
 
 ## Anforderungen der Stores (Stand Dezember 2026)
 - Play: Zielversion Android 16 (API 36) seit dem 31. August 2026, 16-KB-Seiten. Der Ablauf prüft beides.

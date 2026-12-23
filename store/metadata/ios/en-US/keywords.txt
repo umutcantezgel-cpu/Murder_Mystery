@@ -1,1 +1,1 @@
-detective,crime,dinner,host,roleplay,clue,solve,suspect,learn,deutsch,krimi,group,friends,case,noir
+detective,crime,dinner,host,roleplay,clue,solve,suspect,mansion,culprit,group,friends,case,noir

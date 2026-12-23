@@ -17,6 +17,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mordakte/l10n/gen/app_localizations.dart';
+import 'package:mordakte/l10n/sprache.dart';
 import 'package:mordakte/main.dart' as app;
 import 'package:mordakte/party/datei_knopf.dart';
 import 'package:mordakte/stil/stil.dart';
@@ -122,14 +123,14 @@ class _Spieler {
   // ---- Der Abend --------------------------------------------------------------------------
 
   Future<void> _texteLaden() async {
-    final index = jsonDecode(await rootBundle.loadString('$_akte/texte/index.json')) as Map;
+    final index = jsonDecode(await inhalte(rootBundle).loadString('$_akte/texte/index.json')) as Map;
     for (final d in (index['dateien'] as List).cast<Map>().where((d) => d['bereich'] == 'ui')) {
-      final datei = jsonDecode(await rootBundle.loadString('$_akte/texte/${d['datei']}')) as Map;
+      final datei = jsonDecode(await inhalte(rootBundle).loadString('$_akte/texte/${d['datei']}')) as Map;
       for (final e in (datei['eintraege'] as List).cast<Map>()) {
         _ui[e['id'] as String] = e['text'] as String;
       }
     }
-    final entscheidungen = jsonDecode(await rootBundle.loadString('$_akte/entscheidungen.json')) as Map;
+    final entscheidungen = jsonDecode(await inhalte(rootBundle).loadString('$_akte/entscheidungen.json')) as Map;
     for (final e in (entscheidungen['entscheidungen'] as List).cast<Map>()) {
       _antworten.addAll([for (final o in (e['optionen'] as List).cast<Map>()) o['text'] as String]);
     }
@@ -168,7 +169,7 @@ class _Spieler {
   /// Schaut immer wieder, was gerade zu tun ist, und nimmt den ersten passenden Schritt, bis der Abend vorbei ist.
   Future<void> _abend() async {
     final verdaechtige = [
-      for (final f in (jsonDecode(await rootBundle.loadString('$_akte/figuren.json')) as Map)['figuren'] as List) (f as Map)['name'] as String,
+      for (final f in (jsonDecode(await inhalte(rootBundle).loadString('$_akte/figuren.json')) as Map)['figuren'] as List) (f as Map)['name'] as String,
     ];
     const nurEinmal = {'name', 'detektei', 'rollen', 'einleitung', 'zur-ermittlung', 'folgen', 'zur-gruppenwahl', 'wurf', 'karte-frage', 'naechste-runde', 'zur-anklage', 'anklage-sicher', 'weiter'};
     final erkundenAnfang = _l.karten_erkunden('').trimRight();

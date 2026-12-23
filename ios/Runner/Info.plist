@@ -72,6 +72,7 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>de</string>
+		<string>en</string>
 	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Damit du die Karte deines gelösten Falls in deinen Fotos sichern kannst.</string>

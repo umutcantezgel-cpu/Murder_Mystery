@@ -55,7 +55,7 @@ echten Antworten ausfüllen.
 | Test | Wurden alle Funktionen benutzt, so wie später im Alltag? | nach dem Test, die Tabelle oben hilft |
 | Test | Zusammenfassung der Rückmeldungen und wie sie gesammelt wurden | nach dem Test |
 | Spiel | Zielgruppe | Erwachsene und Jugendliche, die gern Krimi-Dinner, Escape-Spiele und Brettspiele spielen, in Runden von 4 bis 20 Personen oder allein, deutschsprachig |
-| Spiel | Was macht es besonders? | Ein kompletter Krimi-Abend ohne Vorbereitung: verdeckte Rollen, sechs lösbare Akten, ein Gerät für alle oder jeder am eigenen, keine Werbung und keine Käufe |
+| Spiel | Was macht es besonders? | Ein kompletter Krimi-Abend ohne Vorbereitung: verdeckte Rollen, acht lösbare Akten, ein Gerät für alle oder jeder am eigenen, keine Werbung und keine Käufe |
 | Spiel | Erwartete Installationen im ersten Jahr | eigene Schätzung |
 | Reife | Was wurde nach dem Test geändert? | nach dem Test, mit Versionsnummer |
 | Reife | Woran erkennt man, dass es bereit ist? | nach dem Test: keine offenen Abstürze (Android Vitals), Abende in allen drei Spielweisen zu Ende gespielt |

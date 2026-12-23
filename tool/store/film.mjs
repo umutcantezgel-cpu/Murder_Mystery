@@ -1,9 +1,9 @@
 // Vorschauvideo aus dem laufenden Spiel: Hochformat für den App Store (886 × 1920) und Querformat
 // für Google Play, YouTube und die Webseite (1920 × 1080), deutsch und englisch.
-// Aufruf: node tool/store/film.mjs [--build <ordner>] [--ausgabe <ordner>] [--klang <ordner>] [--nur <szene,…>] [--probe] [--nur-setzen] [--webseite]
+// Aufruf: node tool/store/film.mjs [--build <ordner>] [--ausgabe <ordner>] [--klang <ordner>] [--nur <szene,…>] [--sprache de|en] [--probe] [--nur-setzen] [--webseite]
 //   --probe       nur vier Bilder je Sekunde und ein Kontaktbogen je Szene, zum Einstellen der Zeiten
 //   --nur-setzen  nimmt die vorhandenen Einzelbilder und setzt nur die Filme neu
-//   --webseite    erneuert auch die stumme Schleife web/bilder/spiel.mp4
+//   --webseite    erneuert auch die stummen Schleifen web/bilder/spiel-<sprache>.mp4
 // Die Uhr des Browsers steht: Jedes Bild wird einzeln weitergeschaltet und aufgenommen. So läuft der Film
 // auch ohne Grafikkarte flüssig. Voraussetzung wie bei bilder.mjs, dazu ffmpeg.
 import { execFileSync } from 'node:child_process';
@@ -31,34 +31,38 @@ const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&salz=film&bis=${p
 // `vorlauf`: Sekunden Spielzeit vor dem ersten Bild, danach `vorher`. `tun`: Sekunde im Film und Klick, Mausrad
 // oder Taste. `ort`: Text oben oder in der Mitte statt unten.
 const szenen = [
-  { id: 'ravensmoor', route: abend('ravensmoor', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 3, dauer: 4.4, licht: '#7A2230', tun: [[0.3, 'ab', 'ArrowRight'], [2.2, 'auf', 'ArrowRight'], [2.2, 'ab', 'ArrowDown'], [4.2, 'auf', 'ArrowDown']], de: ['Einer von euch|war es.', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it.', 'A murder mystery night, in German'] },
-  { id: 'nachtexpress', route: abend('nachtexpress', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.4, licht: '#24407A', tun: [[0, 'ab', 'ArrowLeft'], [0, 'ab', 'ArrowUp']], de: ['Sechs Akten.|Jede lösbar.', 'Nachtexpress 1931'], en: ['Six cases.|All solvable.', 'Nachtexpress 1931'] },
-  { id: 'blue_palm', route: abend('blue_palm', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.4, licht: '#6A2A8C', tun: [[0, 'ab', 'ArrowDown'], [1, 'auf', 'ArrowDown'], [1, 'ab', 'ArrowRight']], de: ['Sechs Akten.|Jede lösbar.', 'Blue Palm Motel'], en: ['Six cases.|All solvable.', 'Blue Palm Motel'] },
-  { id: 'sendeschluss', route: abend('sendeschluss', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.4, licht: '#1F6470', tun: [[0, 'ab', 'ArrowRight'], [0, 'ab', 'ArrowUp'], [0.6, 'auf', 'ArrowUp'], [0.8, 'ab', 'ArrowDown']], de: ['Sechs Akten.|Jede lösbar.', 'Sendeschluss 1961'], en: ['Six cases.|All solvable.', 'Sendeschluss 1961'] },
+  { id: 'ravensmoor', route: abend('ravensmoor', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 3, dauer: 4.4, licht: '#7A2230', tun: [[0.3, 'ab', 'ArrowRight'], [2.2, 'auf', 'ArrowRight'], [2.2, 'ab', 'ArrowDown'], [4.2, 'auf', 'ArrowDown']], de: ['Einer von euch|war es.', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it.', 'A murder mystery night for 4 to 20'] },
+  { id: 'nachtexpress', route: abend('nachtexpress', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.4, licht: '#24407A', tun: [[0, 'ab', 'ArrowLeft'], [0, 'ab', 'ArrowUp']], de: ['Acht Akten.|Jede lösbar.', 'Nachtexpress 1931'], en: ['Eight cases.|All solvable.', 'Night Express 1931'] },
+  { id: 'blue_palm', route: abend('blue_palm', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.4, licht: '#6A2A8C', tun: [[0, 'ab', 'ArrowDown'], [1, 'auf', 'ArrowDown'], [1, 'ab', 'ArrowRight']], de: ['Acht Akten.|Jede lösbar.', 'Blue Palm Motel'], en: ['Eight cases.|All solvable.', 'Blue Palm Motel'] },
+  { id: 'sendeschluss', route: abend('sendeschluss', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.4, licht: '#1F6470', tun: [[0, 'ab', 'ArrowRight'], [0, 'ab', 'ArrowUp'], [0.6, 'auf', 'ArrowUp'], [0.8, 'ab', 'ArrowDown']], de: ['Acht Akten.|Jede lösbar.', 'Sendeschluss 1961'], en: ['Eight cases.|All solvable.', 'Sign-Off 1961'] },
+  { id: 'siegel', route: abend('siegel', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.2, licht: '#9A5A1C', tun: [[0, 'ab', 'ArrowDown'], [1.2, 'auf', 'ArrowDown'], [1.2, 'ab', 'ArrowRight']], de: ['Acht Akten.|Jede lösbar.', 'Das rote Siegel'], en: ['Eight cases.|All solvable.', 'The Red Seal'] },
+  { id: 'abendfrieden', route: abend('abendfrieden', 'entscheidungen', '&gespraech=1&zoom=1.25'), vorlauf: 2, dauer: 2.2, licht: '#2F6A3A', tun: [[0, 'ab', 'ArrowRight'], [1, 'auf', 'ArrowRight'], [1, 'ab', 'ArrowDown']], de: ['Acht Akten.|Jede lösbar.', 'Mord im Abendfrieden'], en: ['Eight cases.|All solvable.', 'Murder at Evenrest Gardens'] },
   { id: 'gespraech', route: abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), vorlauf: 5, dauer: 4.4, licht: '#7A2230', ort: 'mitte', tun: [[1.2, 'klick', 220, 800]], de: ['Frag nach.|Oder bluff.', 'Zeugen merken sich, wie du fragst'], en: ['Ask nicely.|Or bluff.', 'Witnesses remember how you ask'] },
   { id: 'wuerfel', route: abend('blue_palm', 'entscheidungen'), vorlauf: 7, dauer: 3.6, licht: '#6A2A8C', tun: [[0.7, 'klick', 221, 641]], de: ['Such weiter.|Riskier etwas.', 'Der Würfel entscheidet, was du findest'], en: ['Keep looking.|Take a risk.', 'The dice decide what you find'] },
   { id: 'anklage', route: abend('nachtexpress', 'anklage'), vorher: [['rad', 221, 600, 300]], vorlauf: 3, dauer: 3.8, licht: '#24407A', ort: 'oben', tun: [[1, 'klick', 320, 555]], de: ['Am Morgen|klagst du an.', 'Liegst du richtig?'], en: ['At dawn|you accuse.', 'Are you sure?'] },
 ];
-const schluss = { dauer: 3.2, de: ['MORDAKTE', 'Sechs Akten. Einer war es.'], en: ['MORDAKTE', 'Six cases. One of you did it.'] };
+const schluss = { dauer: 3.2, de: ['MORDAKTE', 'Acht Akten. Einer war es.'], en: ['MORDAKTE', 'Eight cases. One of you did it.'] };
 
 // Farben wie bei HD üblich (BT.709), sonst zeigen manche Geräte die Aufnahme zu blass.
 const farbe = 'scale=in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709';
 const ffmpeg = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: ['ignore', 'inherit', 'inherit'] });
-const bilderVon = (id) => path.join(ausgabe, probe ? 'probe' : 'roh', id);
+const sprachen = ['de', 'en'].filter((s) => opt('sprache', s) === s);
+const bilderVon = (id, sprache) => path.join(ausgabe, probe ? 'probe' : 'roh', `${id}-${sprache}`);
 
 async function aufnehmen() {
   const server = await starteServer(build);
   const nur = opt('nur', '').split(',').filter(Boolean);
-  const offen = szenen.filter((s) => !nur.length || nur.includes(s.id));
+  const offen = szenen.filter((s) => !nur.length || nur.includes(s.id)).flatMap((s) => sprachen.map((sprache) => ({ ...s, sprache })));
   // Je Arbeiter ein eigener Browser: Ein Browser zeichnet alle seine Seiten nacheinander.
   const arbeiter = async () => {
     const browser = await starteBrowser();
     for (let s = offen.shift(); s; s = offen.shift()) {
-      const ordner = bilderVon(s.id);
+      const ordner = bilderVon(s.id, s.sprache);
       await fs.rm(ordner, { recursive: true, force: true });
       await fs.mkdir(ordner, { recursive: true });
-      const context = await browser.newContext({ locale: 'de-DE', viewport: { width: breite, height: hoehe }, deviceScaleFactor: faktor });
+      const context = await browser.newContext({ locale: s.sprache === 'de' ? 'de-DE' : 'en-GB', viewport: { width: breite, height: hoehe }, deviceScaleFactor: faktor });
       context.setDefaultTimeout(180000);
+      await context.addInitScript((sprache) => localStorage.setItem('flutter.mordakte.sprache', JSON.stringify(sprache)), s.sprache);
       const seite = await context.newPage();
       await seite.clock.install();
       await seite.goto(`http://127.0.0.1:${server.address().port}/${s.route}`, { waitUntil: 'load' });
@@ -95,8 +99,8 @@ async function aufnehmen() {
         await seite.screenshot({ path: path.join(ordner, `${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 92 });
       }
       await context.close();
-      console.log(`Aufnahme ${s.id}: ${anzahl} Bilder`);
-      if (probe) ffmpeg('-pattern_type', 'glob', '-i', `${ordner}/*.jpg`, '-vf', 'scale=220:-1,tile=9x2', '-frames:v', '1', path.join(ausgabe, `probe-${s.id}.jpg`));
+      console.log(`Aufnahme ${s.id} ${s.sprache}: ${anzahl} Bilder`);
+      if (probe) ffmpeg('-pattern_type', 'glob', '-i', `${ordner}/*.jpg`, '-vf', 'scale=220:-1,tile=9x2', '-frames:v', '1', path.join(ausgabe, `probe-${s.id}-${s.sprache}.jpg`));
     }
     await browser.close();
   };
@@ -136,7 +140,7 @@ async function tafeln(browser) {
     const grund = (licht) => `<div id="kegel" style="background:
       conic-gradient(from 160deg at ${f.kegel} -9%, transparent 0 2deg, rgba(243,213,140,.2) 8deg 32deg, transparent 38deg),
       radial-gradient(ellipse 110% 85% at ${f.kegel} 12%, color-mix(in srgb, ${licht} 70%, ${f0.nachtOben}), ${f0.nachtOben} 66%, ${f0.grund})"></div>`;
-    for (const sprache of ['de', 'en']) {
+    for (const sprache of sprachen) {
       for (const s of szenen) {
         const [titel, zeile] = s[sprache];
         const text = `<h1 style="font-size: ${f.titel}px">${titel.replace('|', '<br>')}</h1><p style="font-size: ${f.zeile}px">${zeile}</p>`;
@@ -184,7 +188,7 @@ function setzen(name, sprache) {
   if (!f.voll) filter.push(`[${maske}]format=gray,split=${szenen.length}${szenen.map((_, i) => `[m${i}]`).join('')}`);
   szenen.forEach((s, i) => {
     const tafel = rein('-loop', '1', '-framerate', '30', '-t', `${s.dauer}`, '-i', path.join(ausgabe, 'tafeln', `${name}-${sprache}-${s.id}.png`));
-    const spiel = rein('-framerate', '30', '-i', path.join(ausgabe, 'roh', s.id, '%04d.jpg'));
+    const spiel = rein('-framerate', '30', '-i', path.join(bilderVon(s.id, sprache), '%04d.jpg'));
     filter.push(`[${spiel}]scale=${g.b}:${g.h}:flags=lanczos,format=yuv444p[s${i}]`);
     if (f.voll) filter.push(`[s${i}][${tafel}]overlay=shortest=1,format=yuv420p,settb=1/30,fps=30[v${i}]`);
     else filter.push(`[s${i}][m${i}]alphamerge[a${i}]`, `[${tafel}][a${i}]overlay=${g.x}:${g.y}:shortest=1,format=yuv420p,settb=1/30,fps=30[v${i}]`);
@@ -220,7 +224,7 @@ function setzen(name, sprache) {
 }
 
 /// Stumme Schleife ohne Text für das Handy auf der Webseite, dazu ihr erstes Bild als Standbild.
-function schleife() {
+function schleife(sprache) {
   const ziel = path.join(repo, 'web/bilder');
   const filter = szenen.map((s, i) => `[${i}]scale=540:-2:flags=lanczos,format=yuv420p,settb=1/30,fps=30[v${i}]`);
   let laenge = 0;
@@ -231,8 +235,8 @@ function schleife() {
     laenge += s.dauer - (i ? blende : 0);
   });
   filter.push(`[${letzte}]${farbe}[bild]`);
-  ffmpeg(...szenen.flatMap((s) => ['-framerate', '30', '-i', path.join(ausgabe, 'roh', s.id, '%04d.jpg')]), '-filter_complex', filter.join(';'), '-map', '[bild]', '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '27', '-movflags', '+faststart', path.join(ziel, 'spiel.mp4'));
-  ffmpeg('-i', path.join(ausgabe, 'roh', szenen[0].id, '0000.jpg'), '-vf', 'scale=540:-2', '-c:v', 'libwebp', '-quality', '80', path.join(ziel, 'spiel.webp'));
+  ffmpeg(...szenen.flatMap((s) => ['-framerate', '30', '-i', path.join(bilderVon(s.id, sprache), '%04d.jpg')]), '-filter_complex', filter.join(';'), '-map', '[bild]', '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '27', '-movflags', '+faststart', path.join(ziel, `spiel-${sprache}.mp4`));
+  ffmpeg('-i', path.join(bilderVon(szenen[0].id, sprache), '0000.jpg'), '-vf', 'scale=540:-2', '-c:v', 'libwebp', '-quality', '80', path.join(ziel, `spiel-${sprache}.webp`));
 }
 
 await fs.mkdir(ausgabe, { recursive: true });
@@ -240,6 +244,6 @@ if (!args.includes('--nur-setzen')) await aufnehmen();
 if (!probe) {
   const browser = await starteBrowser();
   await tafeln(browser).finally(() => browser.close());
-  for (const name of Object.keys(formate)) for (const sprache of ['de', 'en']) setzen(name, sprache);
-  if (args.includes('--webseite')) schleife();
+  for (const name of Object.keys(formate)) for (const sprache of sprachen) setzen(name, sprache);
+  if (args.includes('--webseite')) for (const sprache of sprachen) schleife(sprache);
 }

@@ -21,9 +21,12 @@ const seiten = { de: 'spiel.html', en: 'game.html' };
 const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${extra}#/party`;
 const aufnahmen = [
   ...akten.map((a) => ({ id: `akte-${a.id}`, route: abend(a.id, 'entscheidungen', '&zoom=1.2'), breite: 834, hoehe: 1112, ausschnitt: [57, 170, 720, 480], ziel: 720 })),
-  { id: 'handy-rollen', route: abend('schlosskeller', 'rollen'), breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 },
-  { id: 'handy-gespraech', route: abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 },
-  { id: 'handy-anklage', route: abend('nachtexpress', 'anklage'), breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 },
+  // Auf den Handybildern steht Text, darum gibt es sie je Sprache.
+  ...Object.keys(seiten).flatMap((sprache) => [
+    { id: `handy-rollen-${sprache}`, route: abend('schlosskeller', 'rollen') },
+    { id: `handy-gespraech-${sprache}`, route: abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1') },
+    { id: `handy-anklage-${sprache}`, route: abend('nachtexpress', 'anklage') },
+  ].map((a) => ({ ...a, sprache, breite: 440, hoehe: 900, ausschnitt: [0, 0, 440, 900], ziel: 540 }))),
 ];
 
 async function bilder() {
@@ -38,6 +41,7 @@ async function bilder() {
     for (let a = offen.shift(); a; a = offen.shift()) {
       const context = await browser.newContext({ locale: 'de-DE', viewport: { width: a.breite, height: a.hoehe }, deviceScaleFactor: 2 });
       context.setDefaultTimeout(180000);
+      await context.addInitScript((sprache) => localStorage.setItem('flutter.mordakte.sprache', JSON.stringify(sprache)), a.sprache ?? 'de');
       const seite = await context.newPage();
       await seite.goto(`http://127.0.0.1:${server.address().port}/${a.route}`, { waitUntil: 'load' });
       await seite.locator('flt-glass-pane, flutter-view').first().waitFor({ state: 'attached' });
@@ -73,6 +77,7 @@ if (args.includes('--bilder')) await bilder();
 function seite(sprache) {
   const t = texte[sprache];
   const andere = sprache === 'de' ? 'en' : 'de';
+  const titel = (a) => (sprache === 'en' && a.titelEn) || a.titel;
   // Vorschaubilder in Messengern brauchen eine volle Adresse; ohne `webadresse` bleiben sie weg.
   // bilder/vorschau-*.jpg ist die Funktionsgrafik aus bilder.mjs (play/<sprache>/images/featureGraphic.png).
   const teilen = adresse
@@ -90,14 +95,14 @@ function seite(sprache) {
     <li class="mappe" style="--reiter: ${[4, 34, 62][i % 3]}%">
       <span class="reiter">${sprache === 'de' ? a.reiter : a.reiter.replace('Akte', 'Case')}</span>
       <div class="deckel">
-        <img src="bilder/akte-${a.id}.webp" width="720" height="480" alt="${t.aktenBild(a.titel)}"${i > 2 ? ' loading="lazy"' : ''}>
-        <h3 lang="de">${a.titel}</h3>
+        <img src="bilder/akte-${a.id}.webp" width="720" height="480" alt="${t.aktenBild(titel(a))}"${i > 2 ? ' loading="lazy"' : ''}>
+        <h3>${titel(a)}</h3>
         <p>${a[sprache]}</p>
       </div>
     </li>`).join('');
   const ablauf = t.ablauf.map((s) => `
     <li>
-      <img src="bilder/${s.bild}.webp" width="540" height="1105" alt="${s.alt}" loading="lazy">
+      <img src="bilder/${s.bild}-${sprache}.webp" width="540" height="1105" alt="${s.alt}" loading="lazy">
       <div><p class="zeit">${s.zeit}</p><h3>${s.titel}</h3><p>${s.text}</p></div>
     </li>`).join('');
   return `<!DOCTYPE html>
@@ -129,8 +134,8 @@ function seite(sprache) {
     <p class="bald">${t.bald}</p>
   </div>
   <div class="held-bild">
-    <video width="540" height="1170" poster="bilder/spiel.webp" autoplay muted loop playsinline aria-label="${t.heldBild}">
-      <source src="bilder/spiel.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+    <video width="540" height="1170" poster="bilder/spiel-${sprache}.webp" autoplay muted loop playsinline aria-label="${t.heldBild}">
+      <source src="bilder/spiel-${sprache}.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
     </video>
     <button type="button" aria-label="${t.anhalten}" aria-pressed="false" onclick="const v = this.previousElementSibling, an = v.paused; an ? v.play() : v.pause(); this.ariaPressed = !an"></button>
   </div>

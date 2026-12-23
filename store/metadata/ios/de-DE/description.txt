@@ -1,12 +1,14 @@
 Mordakte macht aus eurem Abend einen Krimi. Ihr spielt die Gäste, einer von euch ist es gewesen, und die Detektivin oder der Detektiv muss es bis zum Morgen herausfinden.
 
-SECHS AKTEN
+ACHT AKTEN
 • Spuk im Schlosskeller – ein Fest hinter dicken Mauern, ein Knall, dann ist es dunkel
 • Spuk im Gewölbe – ein Geburtstag auf Burg Schartenfels
 • Ravensmoor – ein Gewitter, ein Herrenhaus, ein Toter mit zu vielen Geheimnissen
 • Nachtexpress 1931 – ein Toter im Schlafwagen, ein Zug, den niemand verlassen kann
 • Blue Palm Motel – Neonlicht, Hurrikan-Warnung und ein Toter in Zimmer 7
 • Sendeschluss 1961 – das ganze Land sah den Toten im Fernsehen, und keiner merkte, dass er echt war
+• Mord im Abendfrieden – ein Sommerfest zwischen sehr geraden Hecken, zehn Minuten Stille, und einer bleibt für immer still
+• Das rote Siegel – Ägypten 1927, ein Sandsturm und ein Toter in einer Kammer, die seit dreitausend Jahren versiegelt ist
 
 SO SPIELT IHR
 • Solo: Du ermittelst allein, Bots übernehmen die Gäste.
@@ -24,6 +26,7 @@ FAIR BIS ZUM SCHLUSS
 Jeder Fall ist lösbar. In den meisten Akten wechselt der Täter mit dem Fall-Code, und die Spuren bleiben fair. Am Ende klagst du an, und die Auflösung zeigt, wer es war und warum.
 
 FÜR JEDEN ABEND
+• Auf Deutsch und auf Englisch, umschalten im Profil
 • 4 bis 20 Personen, je nach Akte
 • Ein unterbrochener Abend geht später genau dort weiter
 • Sammelkarten, Detektivklassen und Ränge nach jedem Abend

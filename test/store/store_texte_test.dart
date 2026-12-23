@@ -8,6 +8,15 @@ import 'package:mordakte_core/mordakte_core.dart';
 
 String _lies(String pfad) => File('store/metadata/$pfad').readAsStringSync();
 
+/// Titel der Akten, wie das Spiel sie in [sprache] zeigt.
+List<String> _titel(String sprache) {
+  final akten = jsonDecode(File('content/party/akten.json').readAsStringSync()) as Map<String, Object?>;
+  final texte = sprache == 'de'
+      ? const <String, Object?>{}
+      : (jsonDecode(File('content/sprachen/$sprache/gemeinsam.json').readAsStringSync()) as Map<String, Object?>)['texte']! as Map<String, Object?>;
+  return [for (final a in akten['akten']! as List) (texte[(a as Map)['titel']] ?? a['titel']) as String];
+}
+
 void main() {
   const felder = {
     'android': {'title.txt': 30, 'short_description.txt': 80, 'full_description.txt': 4000, 'changelogs/default.txt': 500},
@@ -53,14 +62,13 @@ void main() {
 
   test('Der Store nennt jede Akte des Spiels, und die Zahl passt zur Liste', () {
     // Der Text darf voraus sein (eine Akte in Arbeit), aber keine fertige Akte auslassen.
-    final akten = jsonDecode(File('content/party/akten.json').readAsStringSync()) as Map<String, Object?>;
     const zahlen = {'SECHS': 6, 'SIEBEN': 7, 'ACHT': 8, 'SIX': 6, 'SEVEN': 7, 'EIGHT': 8};
     for (final sprache in ['de-DE', 'en-US']) {
       final text = _lies('android/$sprache/full_description.txt');
       final liste = RegExp(r'([A-ZÄÖÜ]+) (?:AKTEN|CASES)\n((?:•.*\n)+)').firstMatch(text)!;
       expect('•'.allMatches(liste.group(2)!).length, zahlen[liste.group(1)], reason: '$sprache: ${liste.group(1)}');
-      for (final akte in akten['akten'] as List) {
-        expect(liste.group(2), contains((akte as Map)['titel']), reason: '$sprache: Akte fehlt in der Beschreibung');
+      for (final titel in _titel(sprache.substring(0, 2))) {
+        expect(liste.group(2), contains(titel), reason: '$sprache: Akte fehlt in der Beschreibung');
       }
     }
   });
@@ -71,11 +79,10 @@ void main() {
   });
 
   test('Die Webseite zum Spiel nennt jede Akte', () {
-    final akten = jsonDecode(File('content/party/akten.json').readAsStringSync()) as Map<String, Object?>;
-    for (final seite in ['spiel.html', 'game.html']) {
+    for (final (seite, sprache) in [('spiel.html', 'de'), ('game.html', 'en')]) {
       final text = File('web/$seite').readAsStringSync();
-      for (final akte in akten['akten'] as List) {
-        expect(text, contains('>${(akte as Map)['titel']}</h3>'), reason: '$seite (tool/store/webseite_texte.mjs)');
+      for (final titel in _titel(sprache)) {
+        expect(text, contains('>$titel</h3>'), reason: '$seite (tool/store/webseite_texte.mjs)');
       }
     }
   });

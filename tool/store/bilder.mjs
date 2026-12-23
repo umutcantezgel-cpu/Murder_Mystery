@@ -26,8 +26,7 @@ const warte = Number(opt('warten', '11000'));
 const roh = path.join(ausgabe, 'roh');
 await fs.mkdir(roh, { recursive: true });
 
-const katalog = JSON.parse(await fs.readFile(path.join(repo, 'content/party/akten.json'), 'utf8')).akten.map((a) => a.id);
-const akten = katalog.length;
+const akten = JSON.parse(await fs.readFile(path.join(repo, 'content/party/akten.json'), 'utf8')).akten.length;
 const zahl = {
   de: ['', 'Eine Akte', 'Zwei Akten', 'Drei Akten', 'Vier Akten', 'Fünf Akten', 'Sechs Akten', 'Sieben Akten', 'Acht Akten'][akten] ?? `${akten} Akten`,
   en: ['', 'One case', 'Two cases', 'Three cases', 'Four cases', 'Five cases', 'Six cases', 'Seven cases', 'Eight cases'][akten] ?? `${akten} cases`,
@@ -36,18 +35,19 @@ const zahl = {
 // Kein Ende und keine Auflösung: Sie zeigen den Täter.
 const abend = (akte, phase, extra = '') => `?party=${akte}&n=6&bis=${phase}${extra}#/party`;
 // `laenger`: zusätzliche Wartezeit in ms, bis alle Mappen auf dem Schreibtisch liegen.
-// `tippen`: Stelle je Gerät, die vor der Aufnahme angetippt wird.
+// `tippen`: Stelle je Gerät, die vor der Aufnahme angetippt wird. `blaettern`: so viele Punkte weit nach unten.
+// Google Play nimmt je Gerät nur acht Bilder, der App Store zehn: Die letzten beiden gibt es nur dort.
 const motive = [
-  { id: 'ravensmoor', route: abend('ravensmoor', 'entscheidungen', '&gespraech=1&zoom=1.2'), licht: '#7A2230', de: ['Einer von euch|war es.', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it.', 'A murder mystery night, in German'] },
-  { id: 'detektei', route: '', laenger: 14000, licht: '#8A5A1E', de: [`${zahl.de}.|Jede lösbar.`, 'Such dir einen Fall aus'], en: [`${zahl.en}.|All solvable.`, 'Pick a file from the desk'] },
+  { id: 'ravensmoor', route: abend('ravensmoor', 'entscheidungen', '&gespraech=1&zoom=1.2'), licht: '#7A2230', de: ['Einer von euch|war es.', 'Der Krimi-Abend für 4 bis 20 Personen'], en: ['One of you|did it.', 'A murder mystery night for 4 to 20'] },
+  { id: 'detektei', route: '', laenger: 14000, blaettern: { handy: 1200, tablet: 400 }, licht: '#8A5A1E', de: [`${zahl.de}.|Jede lösbar.`, 'Such dir einen Fall aus'], en: [`${zahl.en}.|All solvable.`, 'Pick a file from the desk'] },
   { id: 'gespraech', route: abend('ravensmoor', 'entscheidungen', '&gespraech=zofe,1'), licht: '#7A2230', de: ['Frag nach.|Oder bluff.', 'Zeugen merken sich, wie du fragst'], en: ['Ask nicely.|Or bluff.', 'Witnesses remember how you ask'] },
-  { id: 'bluepalm', route: abend('blue_palm', 'entscheidungen', '&zoom=0.9'), licht: '#6A2A8C', de: ['Geh durch|den Tatort.', 'Räume durchsuchen, Spuren sichern'], en: ['Walk through|the scene.', 'Search rooms, secure the evidence'] },
+  { id: 'siegel', route: abend('siegel', 'entscheidungen', '&zoom=1.0'), licht: '#9A5A1C', de: ['Dreitausend Jahre|versiegelt.', 'Das rote Siegel'], en: ['Sealed for three|thousand years.', 'The Red Seal'] },
   { id: 'rollen', route: abend('schlosskeller', 'rollen'), licht: '#8A5A1E', de: ['Jede Rolle hat|ein Geheimnis.', 'Reihum am Handy, verdeckt gelesen'], en: ['Every role|hides a secret.', 'Pass the phone, read in private'] },
+  { id: 'bluepalm', route: abend('blue_palm', 'entscheidungen', '&zoom=0.9'), licht: '#6A2A8C', de: ['Geh durch|den Tatort.', 'Räume durchsuchen, Spuren sichern'], en: ['Walk through|the scene.', 'Search rooms, secure the evidence'] },
   { id: 'spielweise', laenger: 8000, route: '?screen=neu&akte=schlosskeller', licht: '#8A5A1E', de: ['Allein, reihum|oder online.', 'Bots, ein Gerät oder jeder am eigenen'], en: ['Solo, shared|or online.', 'Bots, one device or one each'] },
-  katalog.includes('sendeschluss')
-    ? { id: 'sendeschluss', route: abend('sendeschluss', 'entscheidungen', '&zoom=1.3'), licht: '#1F6470', de: ['Live auf Sendung.|Der Tote ist echt.', 'Sendeschluss 1961'], en: ['Live on air.|The body is real.', 'Sendeschluss 1961'] }
-    : { id: 'nachtexpress', route: abend('nachtexpress', 'entscheidungen', '&zoom=1.1'), licht: '#24407A', de: ['Ein Zug, den|niemand verlässt.', 'Nachtexpress 1931'], en: ['A train nobody|can leave.', 'Nachtexpress 1931'] },
   { id: 'anklage', route: abend('nachtexpress', 'anklage'), tippen: { handy: [314, 624], tablet: [290, 734] }, licht: '#24407A', de: ['Am Morgen|klagst du an.', 'Liegst du richtig?'], en: ['At dawn|you accuse.', 'Are you sure?'] },
+  { id: 'abendfrieden', route: abend('abendfrieden', 'entscheidungen', '&zoom=1.0'), licht: '#2F6A3A', de: ['Zehn Minuten|Stille.', 'Mord im Abendfrieden'], en: ['Ten minutes|of silence.', 'Murder at Evenrest Gardens'] },
+  { id: 'sendeschluss', route: abend('sendeschluss', 'entscheidungen', '&zoom=1.3'), licht: '#1F6470', de: ['Live auf Sendung.|Der Tote ist echt.', 'Sendeschluss 1961'], en: ['Live on air.|The body is real.', 'Sign-Off 1961'] },
 ];
 const geraete = {
   handy: { width: 440, height: 956, faktor: 2.5 },
@@ -57,9 +57,9 @@ const geraete = {
 const formate = [
   { name: 'iphone', geraet: 'handy', breite: 1320, hoehe: 2868, kopf: 0.2, ziel: (s, i, m) => `appstore/${s}/iphone-69-${i}-${m}.jpg` },
   { name: 'ipad', geraet: 'tablet', breite: 2064, hoehe: 2752, kopf: 0.19, ziel: (s, i, m) => `appstore/${s}/ipad-13-${i}-${m}.jpg` },
-  { name: 'play-handy', geraet: 'handy', breite: 1080, hoehe: 1920, kopf: 0.2, ziel: (s, i, m) => `play/${s}/images/phoneScreenshots/${i}-${m}.jpg` },
-  { name: 'play-7-zoll', geraet: 'tablet', breite: 1200, hoehe: 1920, kopf: 0.19, ziel: (s, i, m) => `play/${s}/images/sevenInchScreenshots/${i}-${m}.jpg` },
-  { name: 'play-10-zoll', geraet: 'tablet', breite: 1600, hoehe: 2560, kopf: 0.19, ziel: (s, i, m) => `play/${s}/images/tenInchScreenshots/${i}-${m}.jpg` },
+  { name: 'play-handy', hoechstens: 8, geraet: 'handy', breite: 1080, hoehe: 1920, kopf: 0.2, ziel: (s, i, m) => `play/${s}/images/phoneScreenshots/${i}-${m}.jpg` },
+  { name: 'play-7-zoll', hoechstens: 8, geraet: 'tablet', breite: 1200, hoehe: 1920, kopf: 0.19, ziel: (s, i, m) => `play/${s}/images/sevenInchScreenshots/${i}-${m}.jpg` },
+  { name: 'play-10-zoll', hoechstens: 8, geraet: 'tablet', breite: 1600, hoehe: 2560, kopf: 0.19, ziel: (s, i, m) => `play/${s}/images/tenInchScreenshots/${i}-${m}.jpg` },
 ];
 const sprachen = { 'de-DE': 'de', 'en-US': 'en' };
 
@@ -70,19 +70,28 @@ async function aufnehmen() {
   const server = await starteServer(build);
   const base = `http://127.0.0.1:${server.address().port}/`;
   const nur = opt('nur', '').split(',').filter(Boolean);
-  const offen = Object.entries(geraete).flatMap(([geraet, g]) => motive.filter((m) => !nur.length || nur.includes(m.id)).map((m) => ({ geraet, g, m })));
+  const offen = Object.entries(geraete).flatMap(([geraet, g]) => motive.filter((m) => !nur.length || nur.includes(m.id)).flatMap((m) => Object.values(sprachen).map((sprache) => ({ geraet, g, m, sprache }))));
   const arbeiter = async () => {
     for (let auftrag = offen.shift(); auftrag; auftrag = offen.shift()) {
-      const { geraet, g, m } = auftrag;
-      const context = await browser.newContext({ locale: 'de-DE', viewport: { width: g.width, height: g.height }, deviceScaleFactor: g.faktor });
-      await context.addInitScript(() => localStorage.setItem('flutter.mordakte.name', JSON.stringify('Ermittlerin')));
+      const { geraet, g, m, sprache } = auftrag;
+      const context = await browser.newContext({ locale: sprache === 'de' ? 'de-DE' : 'en-GB', viewport: { width: g.width, height: g.height }, deviceScaleFactor: g.faktor });
+      await context.addInitScript((sprache) => {
+        localStorage.setItem('flutter.mordakte.name', JSON.stringify(sprache === 'de' ? 'Ermittlerin' : 'Inspector'));
+        localStorage.setItem('flutter.mordakte.sprache', JSON.stringify(sprache));
+      }, sprache);
       // Ohne Grafikkarte braucht ein einziges Bild der Szene bis zu einer Minute.
       context.setDefaultTimeout(180000);
       const seite = await context.newPage();
-      seite.on('pageerror', (e) => fehler.push(`${m.id}@${geraet}: ${e.message}`));
+      seite.on('pageerror', (e) => fehler.push(`${m.id}@${geraet}-${sprache}: ${e.message}`));
       await seite.goto(base + m.route, { waitUntil: 'load' });
       await seite.locator('flt-glass-pane, flutter-view').first().waitFor({ state: 'attached' });
       await seite.waitForTimeout(warte + (m.laenger ?? 0));
+      if (m.blaettern) {
+        await seite.mouse.move(6, g.height / 2);
+        // Der Weg des Rads schrumpft im Browser mit dem Quadrat der Pixeldichte.
+        await seite.mouse.wheel(0, m.blaettern[geraet] * g.faktor ** 2);
+        await seite.waitForTimeout(6000);
+      }
       if (m.tippen) {
         await seite.mouse.click(...m.tippen[geraet]);
         await seite.waitForTimeout(5000);
@@ -94,9 +103,9 @@ async function aufnehmen() {
         await seite.waitForTimeout(3000);
         bild = await seite.screenshot({ type: 'jpeg', quality: 95 });
       }
-      if (bild.length < mindestens) fehler.push(`${m.id}@${geraet}: Bild bleibt leer`);
-      await fs.writeFile(path.join(roh, `${geraet}-${m.id}.jpg`), bild);
-      console.log(`Aufnahme ${geraet} ${m.id}`);
+      if (bild.length < mindestens) fehler.push(`${m.id}@${geraet}-${sprache}: Bild bleibt leer`);
+      await fs.writeFile(path.join(roh, `${geraet}-${m.id}-${sprache}.jpg`), bild);
+      console.log(`Aufnahme ${geraet} ${m.id} ${sprache}`);
       await context.close();
     }
   };
@@ -131,9 +140,9 @@ async function setzen() {
   await seite.setContent(`${kopf}<div id="blatt"><div id="kegel"></div><div id="text"><h1></h1><p></p></div><div id="geraet"><img></div></div>`);
   for (const f of formate) {
     await seite.setViewportSize({ width: f.breite, height: f.hoehe });
-    for (const [i, m] of motive.entries()) {
-      const bild = await datei(path.join(roh, `${f.geraet}-${m.id}.jpg`), 'image/jpeg');
+    for (const [i, m] of motive.slice(0, f.hoechstens).entries()) {
       for (const [ordner, sprache] of Object.entries(sprachen)) {
+        const bild = await datei(path.join(roh, `${f.geraet}-${m.id}-${sprache}.jpg`), 'image/jpeg');
         const [titel, zeile] = m[sprache];
         await seite.evaluate(async ({ f, licht, titel, zeile, bild }) => {
           const s = document.documentElement.style;
@@ -149,7 +158,7 @@ async function setzen() {
           if (img.src !== bild) { img.src = bild; await img.decode(); }
           await document.fonts.ready;
         }, { f: { breite: f.breite, hoehe: f.hoehe, kopf: f.kopf }, licht: m.licht, titel, zeile, bild });
-        const ziel = path.join(ausgabe, f.ziel(ordner, i + 1, m.id));
+        const ziel = path.join(ausgabe, f.ziel(ordner, String(i + 1).padStart(2, '0'), m.id));
         await fs.mkdir(path.dirname(ziel), { recursive: true });
         await seite.screenshot({ path: ziel, type: 'jpeg', quality: 88 });
       }
@@ -158,10 +167,10 @@ async function setzen() {
   }
 
   // Funktionsgrafik für Play (1024 × 500): links das Zeichen, rechts der Salon von Ravensmoor ohne den Auftrag am oberen Rand.
-  const szene = await datei(path.join(roh, 'tablet-ravensmoor.jpg'), 'image/jpeg');
   const zeilen = { de: 'Der Krimi-Abend für 4 bis 20', en: 'A murder mystery night' };
   await seite.setViewportSize({ width: 1024, height: 500 });
   for (const [ordner, sprache] of Object.entries(sprachen)) {
+    const szene = await datei(path.join(roh, `tablet-ravensmoor-${sprache}.jpg`), 'image/jpeg');
     await seite.setContent(`${kopf}<div style="position: relative; width: 1024px; height: 500px; overflow: hidden; background: ${zeichen.farben.grund}">
       <img src="${szene}" style="position: absolute; left: 535px; top: -276px; width: 920px; filter: brightness(1.25) saturate(1.1)">
       <div style="position: absolute; inset: 0; background: linear-gradient(180deg, ${zeichen.farben.grund} 8%, rgba(13,12,17,0) 34%), linear-gradient(90deg, ${zeichen.farben.grund} 52%, rgba(13,12,17,.5) 59%, rgba(13,12,17,0) 68%)"></div>
@@ -177,7 +186,7 @@ async function setzen() {
   await seite.close();
   for (const [ordner] of Object.entries(sprachen)) {
     const seite = await browser.newPage({ viewport: { width: 2000, height: 860 } });
-    const reihe = async (f, hoehe) => (await Promise.all(motive.map(async (m, i) => `<img src="${await datei(path.join(ausgabe, f.ziel(ordner, i + 1, m.id)), 'image/jpeg')}" style="height: ${hoehe}px">`))).join('');
+    const reihe = async (f, hoehe) => (await Promise.all(motive.slice(0, f.hoechstens).map(async (m, i) => `<img src="${await datei(path.join(ausgabe, f.ziel(ordner, String(i + 1).padStart(2, '0'), m.id)), 'image/jpeg')}" style="height: ${hoehe}px">`))).join('');
     await seite.setContent(`<style>body { margin: 10px; background: #555; } div { display: flex; gap: 10px; margin-bottom: 10px; }</style><div>${await reihe(formate[2], 425)}</div><div>${await reihe(formate[3], 380)}</div>`);
     // Nacheinander und mit den kleineren Größen: Alle großen Bilder auf einmal sprengen kleine Rechner.
     // Reicht der Speicher trotzdem kurz nicht, klappt es beim zweiten Mal.
