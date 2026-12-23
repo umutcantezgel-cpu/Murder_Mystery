@@ -22,13 +22,17 @@ class Wachhalter {
   static const ruhe = Duration(minutes: 30);
 
   int _offen = 0;
+  Duration _ruhe = ruhe;
   bool _wach = false;
   Timer? _schlaf;
 
   static bool get _geraet => kIsWeb || (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
-  void an() {
+  /// [hoechstens]: so lange darf auf dieser Seite niemand tippen, bevor das Gerät
+  /// schlafen darf. Sind mehrere Seiten offen, gilt die längste Zeit.
+  void an({Duration hoechstens = ruhe}) {
     if (!_geraet) return;
+    if (_offen == 0 || hoechstens > _ruhe) _ruhe = hoechstens;
     if (_offen++ == 0) GestureBinding.instance.pointerRouter.addGlobalRoute(_beruehrt);
     _wecken();
   }
@@ -47,7 +51,7 @@ class Wachhalter {
 
   void _wecken() {
     _schlaf?.cancel();
-    _schlaf = Timer(ruhe, () => _setzen(false));
+    _schlaf = Timer(_ruhe, () => _setzen(false));
     _setzen(true);
   }
 
@@ -61,10 +65,14 @@ class Wachhalter {
 
 /// Für den Zustand einer Seite, auf der ein Abend läuft.
 mixin WachBleiben<T extends StatefulWidget> on State<T> {
+  /// Ruhezeit dieser Seite. Eine Seite, neben der lange auf Papier gespielt wird,
+  /// nimmt eine längere.
+  Duration get wachRuhe => Wachhalter.ruhe;
+
   @override
   void initState() {
     super.initState();
-    Wachhalter.instanz.an();
+    Wachhalter.instanz.an(hoechstens: wachRuhe);
   }
 
   @override
