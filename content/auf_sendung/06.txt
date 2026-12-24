@@ -1,0 +1,110 @@
+folge 6 | Donnerstag, 11. Dezember 1958 | Thursday, 11 December 1958
+titel Abteil sieben | Compartment Seven
+unter Ein Nachtzug, ein Schrei und ein Herr, der angeblich nichts gehört hat. | A night train, a scream, and a gentleman who claims he heard nothing.
+tisch bretter glocke herr stock dame knoechel tuer korken schluessel
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle blasius pichler -2 | Schaffner Blasius | Blasius the conductor
+rolle lenz pichler 3 | Herr Lenz | Mr Lenz
+rolle roskoff kovacs -2 | Madame Roskoff | Madame Roskoff
+
+> vor
+poldi: Zwei Bretter, mit Schmirgelpapier beklebt. Wenn Sie die reiben, fährt halb Europa. | Two boards covered with sandpaper. When you rub them, half of Europe is on the move.
+leni: Wir sind nie weiter gekommen als bis Mariazell. Aber gehört hab ich alles. Die Pyramiden waren eine Kiste Sand. | We never got further than the next valley. But I have heard everything. The pyramids were a box of sand.
+poldi: Nach Weihnachten fahren wir. | After Christmas we will go.
+leni: Das sagst du seit dem Krieg. | You have been saying that since the war.
+brandl: Drei Durchschläge! Einer beim Pult, einer in der Garderobe, einer in meinem Strumpf! Heute nicht! | Three carbon copies! One on the desk, one in the cloakroom, one in my stocking! Not tonight!
+lamprecht: Zehn Sekunden. Bitte einsteigen. | Ten seconds. All aboard.
+
+> sendung
+musik nebelauf
+ansage: Sie hören: Kommissar Nebel. Heute: Abteil sieben. | You are listening to Inspector Nebel. Tonight: Compartment Seven.
+ansage: Der Nachtzug nach Triest. Draußen Schnee, drinnen Fahrkarten. | The night train to Trieste. Outside, snow. Inside, tickets.
+! bretter an | Der Zug fährt. Er fährt, bis er hält. | The train is running. It runs until it stops.
+nebel: Endlich Urlaub, Fips. Keine Toten, keine Diebe, nur Berge. | A holiday at last, Fips. No bodies, no thieves, only mountains.
+fips: Es ist dunkel, Herr Kommissar. Man sieht keine Berge. | It is dark, Inspector. One cannot see any mountains.
+nebel: Umso erholsamer. | All the more restful.
+! knoechel 2 | Es klopft an der Abteiltür, zweimal. | Two knocks on the compartment door.
+! tuer | Die Abteiltür. | The compartment door.
+blasius: Die Fahrkarten bitte. Blasius, Schaffner. Seit neunzehn Jahren auf dieser Strecke, und noch nie in Triest ausgestiegen. | Tickets, please. Blasius, conductor. Nineteen years on this line, and I have never once got off in Trieste.
+! stock 4 | Draußen geht Madame Roskoff vorbei. Ein Stock, viermal. | Madame Roskoff passes by outside. A stick, four times.
+roskoff: Schaffner! Mein Abteil ist die Sieben! Und die Sieben zieht! | Conductor! My compartment is number seven! And number seven is draughty!
+fips: Haben Sie das Collier gesehen, Herr Kommissar? Damit könnte man den Zug kaufen. | Did you see that necklace, Inspector? One could buy the train with it.
+! korken | Nebenan knallt ein Korken. | Next door a cork pops.
+lenz: Verzeihung, der Herr! Lenz mein Name, Vertreter in Ohrenstöpseln! Möchten Sie eine Probe? | I beg your pardon, sir! Lenz is the name, traveller in earplugs! Would you care for a sample?
+nebel: Wie bitte? | Pardon?
+lenz: Sehen Sie, Sie brauchen keine. | You see, you do not need any.
+klang lachen
+! bretter aus | Der Zug wird langsamer. Und hält. | The train slows down. And stops.
+! glocke 2 | Eine Station. Die Bahnhofsglocke, zweimal. | A station. The station bell, twice.
+ansage: Semmering. Drei Minuten Aufenthalt. Es schneit so leise, dass man es hören kann. | Semmering. Three minutes. It is snowing so quietly that one can hear it.
+! tuer | Eine Abteiltür. | A compartment door.
+roskoff: Mein Collier! Diebe! Hilfe! Mein Collier! | My necklace! Thieves! Help! My necklace!
+! herr 5 | Jemand läuft über den Gang. Fünf Schritte. | Somebody runs along the corridor. Five steps.
+! tuer | Und eine Tür fällt zu. | And a door closes.
+! bretter an | Der Zug fährt wieder an. | The train starts again.
+nebel: So viel zum Urlaub. Fips, das Notizbuch. | So much for the holiday. Fips, the notebook.
+! schluessel 2 | Schaffner Blasius kommt. Zweimal klimpern. | Blasius the conductor arrives. Two jingles.
+blasius: Ich war auf dem Bahnsteig, Herr Kommissar. Ich habe gewinkt. Es war niemand da, aber ich winke immer. | I was on the platform, Inspector. I waved. There was nobody there, but I always wave.
+nebel: Und haben Sie den Schrei gehört? | And did you hear the scream?
+blasius: Bis Triest hat man den gehört. | They heard it in Trieste.
+nebel: Madame, wer war an Ihrer Tür? | Madame, who was at your door?
+roskoff: Ein Mann. Oder eine Frau. Ich hatte die Augen zu, ich schlafe auf Raten. | A man. Or a woman. I had my eyes closed, I sleep in instalments.
+fips: Und das Collier ist versichert? | And is the necklace insured?
+roskoff: Mit dem Dreifachen, mein Kind. Man muss an alles denken. | For three times its value, my child. One must think of everything.
+! frei | Herr Lenz stellt seinen Musterkoffer ab. Er klingt nicht nach Watte. | Mr Lenz puts down his sample case. It does not sound like cotton wool.
+  schluessel lenz: Das ist mein Kleingeld! Ich habe viel Kleingeld! | That is my small change! I have a lot of small change!
+  korken lenz: Und das war mein Frühstück! | And that was my breakfast!
+  glocke fips: Eine Kuh ist auch im Koffer, Herr Kommissar. | There is a cow in the case as well, Inspector.
+nebel: Herr Lenz. Und Sie? Was haben Sie gehört? | Mr Lenz. And you? What did you hear?
+lenz: Beim Schrei? Kein Wort! Der Zug hat so laut gerattert, da hört man ja sein eigenes Hemd nicht! | During the scream? Not a word! The train was rattling so loudly, a man could not hear his own shirt!
+nebel: Aha. Fips, ziehen Sie die Vorhänge zu. | I see. Fips, draw the curtains.
+ansage: Die Vorhänge sind zu. Der Zug fährt durch den Tunnel. Und der Kommissar geht noch einmal alles durch. | The curtains are drawn. The train goes through the tunnel. And the Inspector goes over it all once more.
+
+> frage
+brandl: Alle drei! Auch die im Strumpf! | All three! Even the one in my stocking!
+poldi: Sie haben den Zug gefahren. Denken Sie daran, wo er war, als geschrien wurde. | You drove the train. Think where it was when somebody screamed.
+frage Wer hat das Collier? | Who has the necklace?
+wer blasius | Schaffner Blasius | Blasius the conductor
+wer lenz | Herr Lenz | Mr Lenz
+wer roskoff | Madame Roskoff selbst | Madame Roskoff herself
+richtig lenz
+
+> schluss lenz
+nebel: Der Zug hat also gerattert, Herr Lenz. | So the train was rattling, Mr Lenz.
+lenz: Wie verrückt! | Like mad!
+nebel: Der Zug stand. In Semmering. Drei Minuten lang war es so still, dass man den Schnee gehört hat. | The train was standing. At Semmering. For three minutes it was so quiet that one could hear the snow.
+! bretter aus | Der Zug hält noch einmal. Zum Beweis. | The train stops once more. As evidence.
+! still 3s | Hören Sie? | Do you hear?
+fips: Man hört sogar Ihr Hemd, Herr Lenz. | One can even hear your shirt, Mr Lenz.
+lenz: Ich hatte Ohrenstöpsel! | I was wearing earplugs!
+nebel: Dann hätten Sie auch das Rattern nicht gehört. Machen Sie den Koffer auf. | Then you would not have heard any rattling either. Open the case.
+! schluessel | Der Kofferschlüssel. | The key to the case.
+roskoff: Mein Collier! In Watte! Das ist das erste Vernünftige, was jemand damit gemacht hat. | My necklace! In cotton wool! That is the first sensible thing anyone has done with it.
+
+> schluss blasius
+nebel: Herr Blasius. Neunzehn Jahre auf dieser Strecke. Das macht begehrlich. | Mr Blasius. Nineteen years on this line. It makes a man covetous.
+blasius: Mich, Herr Kommissar? Ich will nur einmal aussteigen. | Me, Inspector? All I want is to get off once.
+
+> schluss roskoff
+nebel: Madame. Mit dem Dreifachen versichert. | Madame. Insured for three times its value.
+roskoff: Junger Mann, wenn ich mich selbst bestehle, dann schreie ich schöner. | Young man, when I rob myself, I scream far better than that.
+
+> falsch
+! bretter aus | Triest. Der Zug hält. | Trieste. The train stops.
+! herr 4 | Jemand steigt aus. Vier Schritte. Mit Musterkoffer. | Somebody gets off. Four steps. With a sample case.
+fips: Herr Lenz lässt grüßen. Er sagt, er hört uns nicht mehr. | Mr Lenz sends his regards. He says he cannot hear us any more.
+
+> abspann
+ansage: Das war: Abteil sieben. Reisende, die diese Sendung im Zug hören, steigen bitte erst nach dem Schlusssignal aus. | That was Compartment Seven. Travellers listening on board a train are asked to alight after the closing music only.
+musik nebelschluss
+
+> nach
+blasius: Verzeihung, bin ich noch der Schaffner, oder bin ich schon ich? | Excuse me, am I still the conductor, or am I me already?
+horn: Du bist du, Ernstl. Leider. | You are you, Ernstl. I am afraid.
+leni: Einmal im Schnee aussteigen. Das hab ich vorhin gedacht. Bei der Stille. | To get off in the snow, just once. That is what I thought just now. When it was so quiet.
+poldi: Das war Kartoffelstärke. | That was potato starch.
+leni: Heute war gar nichts. Heute war es nur still. Das war das Schönste. | There was nothing tonight. It was only quiet. That was the best of all.
+klang handtasche
+ferdl: Gute Nacht, Frau Navratil. Frohe Weihnachten. | Good night, Mrs Navratil. Merry Christmas.

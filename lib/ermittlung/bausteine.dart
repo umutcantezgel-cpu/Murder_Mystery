@@ -4,6 +4,7 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/gestures.dart' show GestureMultiDragStartCallback, ImmediateMultiDragGestureRecognizer, MultiDragGestureRecognizer;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:mordakte_core/mordakte_core.dart' hide Fakt;
 
 import '../app/theme.dart' show hexColor;
@@ -439,6 +440,12 @@ class _LesungState extends State<Lesung> {
         if (_wer(w)?.look case final look?) (look, sprecherFarbe(look)),
   ];
 
+  /// Was schon gesagt ist, in ganzer Länge oder wieder nur die letzte Zeile.
+  void _aufschlagen() {
+    setState(() => _alles = !_alles);
+    _zumSatz();
+  }
+
   /// Wer bis zur aktuellen Zeile links und rechts Platz genommen hat. Der Spieler sitzt links, alle
   /// anderen wechseln sich rechts ab; ohne ihn sprechen zwei von beiden Seiten.
   (String?, String?) _plaetze() {
@@ -496,10 +503,7 @@ class _LesungState extends State<Lesung> {
               for (final z in alt)
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    setState(() => _alles = !_alles);
-                    _zumSatz();
-                  },
+                  onTap: _aufschlagen,
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: MMass.s8),
                     child: Text.rich(
@@ -552,19 +556,24 @@ class _LesungState extends State<Lesung> {
 
     final st = widget.stimme;
     final fenster = MediaQuery.sizeOf(context);
+    final bild = Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned(left: 0, top: 0, child: PortraitVorrat(_leute, size: math.min(fenster.height * 0.6, fenster.width * 0.9))),
+        if (widget.bild == null) IgnorePointer(child: ColoredBox(color: f.grund.withValues(alpha: links == null && rechts == null ? 0.18 : 0.4))),
+        if (_funde && FundeTisch.passt(context))
+          FundeTisch(neu: widget.neu, quelle: widget.quelle ?? (_) => (wer: null, wo: null), onFertig: _weiter)
+        else
+          // Auch ohne Stimme derselbe Aufbau: Kommt sie mitten in der Szene an, bleibt das Bild stehen.
+          ListenableBuilder(listenable: Listenable.merge([st]), builder: (_, _) => szene(jetzt?.wer != null && (st?.klingt(jetzt!.wer, jetzt.text) ?? false))),
+      ],
+    );
     return MFokusFang(
       onZurueck: _weiter,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned(left: 0, top: 0, child: PortraitVorrat(_leute, size: math.min(fenster.height * 0.6, fenster.width * 0.9))),
-          if (widget.bild == null) IgnorePointer(child: ColoredBox(color: f.grund.withValues(alpha: links == null && rechts == null ? 0.18 : 0.4))),
-          if (_funde && FundeTisch.passt(context))
-            FundeTisch(neu: widget.neu, quelle: widget.quelle ?? (_) => (wer: null, wo: null), onFertig: _weiter)
-          else
-            // Auch ohne Stimme derselbe Aufbau: Kommt sie mitten in der Szene an, bleibt das Bild stehen.
-            ListenableBuilder(listenable: Listenable.merge([st]), builder: (_, _) => szene(jetzt?.wer != null && (st?.klingt(jetzt!.wer, jetzt.text) ?? false))),
-        ],
+      child: CallbackShortcuts(
+        // Pfeil hoch schlägt auf, was schon gesagt ist, wie ein Tipp auf die Zeile von vorhin. Danach rollt er.
+        bindings: {if (alt.isNotEmpty && !_alles) const SingleActivator(LogicalKeyboardKey.arrowUp): _aufschlagen},
+        child: bild,
       ),
     );
   }

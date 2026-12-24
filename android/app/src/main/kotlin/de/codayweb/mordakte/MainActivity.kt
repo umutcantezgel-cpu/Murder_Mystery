@@ -2,6 +2,7 @@ package de.codayweb.mordakte
 
 import android.Manifest
 import android.app.Activity
+import android.app.LocaleManager
 import android.app.NotificationManager
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
@@ -19,6 +20,7 @@ import android.hardware.SensorManager
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
+import android.os.LocaleList
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.view.Surface
@@ -75,6 +77,14 @@ class MainActivity : FlutterActivity() {
                     spruenge(call.arguments<List<Map<String, String>>>().orEmpty())
                     result.success(null)
                 }
+                // Die Sprache dieser App in den Einstellungen des Systems (`lib/app/sprachwahl.dart`).
+                "sprache" -> result.success(appSprache())
+                "sprache_setzen" -> {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags(call.arguments as String)
+                    }
+                    result.success(appSprache())
+                }
                 // Die Schlagzeilen der nächsten Tage (`lib/zeitung/bote.dart`, `Zeitung.kt`).
                 "zeitung" -> {
                     Zeitungsstapel.lege(this, call.arguments as String)
@@ -96,6 +106,11 @@ class MainActivity : FlutterActivity() {
         }
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, KANAL_NEIGUNG).setStreamHandler(Neigungssensor())
     }
+
+    // „App-Sprachen“ gibt es ab Android 13. Ohne eigene Wahl für diese App: null.
+    private fun appSprache(): String? =
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) null
+        else getSystemService(LocaleManager::class.java).applicationLocales.takeUnless { it.isEmpty }?.get(0)?.language
 
     // Ab Android 13 fragt das System, davor sind Meldungen erlaubt, solange sie niemand abgeschaltet hat.
     private fun meldungenErlauben(result: MethodChannel.Result) {

@@ -1,0 +1,113 @@
+folge 1 | Donnerstag, 2. Oktober 1958 | Thursday, 2 October 1958
+titel Der Reiter ohne Pferd | The Horseman Without a Horse
+unter Ein Schloss, ein Diadem, ein Gewitter. Der Neue steht zum ersten Mal am Tisch. | A castle, a tiara, a thunderstorm. The new one is at the table for the first time.
+tisch erbsen blech knoechel tuer herr dame kokos
+rolle nebel wessely | Kommissar Nebel | Inspector Nebel
+rolle fips horn | Fräulein Fips | Miss Fips
+rolle ansage lamprecht | Ansage | Announcer
+rolle butler pichler -3 | Butler Johann | Johann the butler
+rolle graefin kovacs -1 | Gräfin Adelheid | Countess Adelheid
+rolle zitz pichler 2 | Rittmeister von Zitz | Captain von Zitz
+
+> vor
+poldi: Sie sind der Neue am Tisch? Zeigen Sie Ihre Hände. Zwei Stück, beide links. Das macht nichts, meine sind heute verbrannt. | You are the new one? Show me your hands. Two of them, both left. Never mind, mine are burnt tonight.
+leni: Er hat in mein Gulasch gegriffen. Um zu hören, ob es fertig ist. | He put his hand in my goulash. To hear whether it was done.
+poldi: Das hört man. Also: Gleich geht der Kommissar Nebel auf Sendung, und Sie machen die Geräusche. Alles, was Sie brauchen, liegt vor Ihnen. Nichts davon klingt wie das, was es ist. | You can hear it. Now then: Inspector Nebel goes on the air in a minute, and you do the sounds. Everything you need is in front of you. None of it sounds like what it is.
+brandl: Wo ist die letzte Seite? Ich habe zwölf Seiten getippt, und hier sind elf! | Where is the last page? I typed twelve pages, and here are eleven!
+lamprecht: Dreißig Sekunden. Ich bitte um Ruhe im Studio. | Thirty seconds. Quiet in the studio, please.
+poldi: Die findet sich schon. Was im Manuskript rot steht, das machen Sie. Und wenn etwas danebengeht, dann bitte laut. | It will turn up. Whatever is red in the script, you do. And if something goes wrong, please let it go wrong loudly.
+
+> sendung
+musik nebelauf
+ansage: Hier ist das Funkhaus. Sie hören: Kommissar Nebel. Heute: Der Reiter ohne Pferd. | This is Broadcasting House. You are listening to Inspector Nebel. Tonight: The Horseman Without a Horse.
+ansage: Schloss Regenstein, kurz vor Mitternacht. Es regnet seit Tagen. | Regenstein Castle, shortly before midnight. It has been raining for days.
+! erbsen an | Regen. Bis alle im Trockenen sind. | Rain. Until everyone is indoors.
+nebel: Fips, haben Sie den Schirm? | Fips, do you have the umbrella?
+fips: Ich habe den Griff, Herr Kommissar. Der Schirm ist seit der Brücke selbstständig. | I have the handle, Inspector. The umbrella has been independent since the bridge.
+! blech | Donner. | Thunder.
+nebel: War das mein Magen? | Was that my stomach?
+fips: Das war der Donner. Ihr Magen ist höher. | That was the thunder. Your stomach is higher.
+klang lachen
+! herr 4 | Vier Schritte. Herrenschuhe. | Four steps. A gentleman's shoes.
+! knoechel 3 | Es klopft, dreimal. | Three knocks.
+! tuer | Die Tür geht auf. Man hört ihr Alter. | The door opens. One can hear its age.
+butler: Der Herr Kommissar. Die Frau Gräfin erwartet Sie seit einer Stunde. Sie ist beim dritten Taschentuch. | Inspector. The Countess has been expecting you for an hour. She is on her third handkerchief.
+! erbsen aus | Der Regen bleibt draußen. | The rain stays outside.
+nebel: Und Sie sind? | And you are?
+butler: Johann. Ich bin hier der Butler. Ich weiß, wie das klingt. | Johann. I am the butler. I know how that sounds.
+! dame 5 | Die Gräfin kommt. Absätze, fünf. | The Countess approaches. High heels, five.
+graefin: Kommissar! Mein Diadem ist fort! Aus der Vitrine, zwischen Suppe und Fisch! | Inspector! My tiara is gone! From the cabinet, between the soup and the fish!
+nebel: Wer war im Haus? | Who was in the house?
+graefin: Johann, ich und der Fisch. | Johann, myself and the fish.
+fips: Herr Kommissar, da kommt noch jemand. | Inspector, here comes somebody else.
+! knoechel 2 | Es klopft, zweimal. | Two knocks.
+! tuer | Die Tür. | The door.
+zitz: Rittmeister von Zitz! Soeben eingetroffen! Drei Stunden im Sattel, durch Sturm und Nacht! Ist noch Fisch da? | Captain von Zitz! Arrived this very minute! Three hours in the saddle, through storm and darkness! Is there any fish left?
+graefin: Der Rittmeister ist ein alter Freund. Er besucht uns immer, wenn etwas glänzt. | The Captain is an old friend. He always visits when something glitters.
+nebel: Drei Stunden im Sattel. Respekt. | Three hours in the saddle. My respects.
+zitz: Mein guter Hektor! Er steht im Hof und dampft! | My good old Hector! He is out in the yard, steaming!
+! blech | Donner. Das Licht geht aus. | Thunder. The lights go out.
+graefin: Das Licht! Niemand rührt sich! | The lights! Nobody move!
+ansage: Es ist dunkel in Schloss Regenstein. Und jemand rührt sich. | It is dark in Regenstein Castle. And somebody moves.
+! herr 5 | Schritte im Dunkeln, fünf. | Steps in the dark, five.
+! tuer | Eine Tür. | A door.
+fips: Da schleicht einer, Herr Kommissar. | Someone is creeping about, Inspector.
+nebel: Dann hoffen wir, dass er die Sicherung findet. | Then let us hope he finds the fuse box.
+butler: Ich habe sie schon, Herr Kommissar. Sie war im Weinkeller. Dort suche ich sie immer zuerst. | I have it, Inspector. It was in the wine cellar. That is where I always look first.
+! frei | Etwas geht zu Bruch. Was es ist, steht nicht da. | Something breaks. The script does not say what.
+  kokos nebel: Das war ein Huf. Nein, Verzeihung. Das war die Gräfin mit der Zuckerdose. | That was a hoof. No, forgive me. That was the Countess with the sugar bowl.
+  erbsen graefin: Meine Perlen! Alle Perlen! Niemand macht einen Schritt! | My pearls! All my pearls! Nobody take a step!
+  tuer butler: Das war die Vitrine, gnädige Frau. Sie ist jetzt breiter. | That was the cabinet, my lady. It is wider now.
+nebel: Niemand verlässt das Schloss. Morgen lasse ich den Hof umgraben. | Nobody leaves the castle. Tomorrow I shall have the yard dug up.
+zitz: Morgen? Da reite ich längst! Hektor wartet nicht gern! | Tomorrow? By then I shall be riding! Hector does not like to wait!
+nebel: Dann eben heute. Fips, ich weiß, wer es war. | Then it shall be tonight. Fips, I know who did it.
+ansage: Meine Damen und Herren, der Kommissar weiß, wer es war. Wir bitten um einen Augenblick Geduld. | Ladies and gentlemen, the Inspector knows who did it. We ask for a moment's patience.
+
+> frage
+poldi: Die Seite ist weg. Kein Mensch weiß, wer es war. Außer Ihnen. Sie haben alles gemacht, was man gehört hat. Und Sie wissen auch, was man nicht gehört hat. | The page is gone. Nobody knows who did it. Except you. You made every sound there was. And you also know which sound there was not.
+frage Wer hat das Diadem? | Who has the tiara?
+wer butler | Butler Johann | Johann the butler
+wer graefin | Gräfin Adelheid | Countess Adelheid
+wer zitz | Rittmeister von Zitz | Captain von Zitz
+richtig zitz
+
+> schluss zitz
+nebel: Rittmeister! Drei Stunden im Sattel. Fips, was haben wir gehört, als er kam? | Captain! Three hours in the saddle. Fips, what did we hear when he arrived?
+fips: Es hat geklopft, Herr Kommissar. | A knock, Inspector.
+nebel: Und davor? | And before that?
+fips: Nichts. | Nothing.
+nebel: Kein Huf. Nicht einer. Sie sind nicht geritten, Herr von Zitz. Sie waren den ganzen Abend im Haus! | No hooves. Not one. You did not ride here, sir. You were in the house all evening!
+zitz: Hektor ist ein sehr leises Pferd! | Hector is a very quiet horse!
+graefin: Er hat gar kein Pferd! Er hat ja nicht einmal Stiefel! | He has no horse! He does not even have boots!
+! dame 3 | Die Gräfin geht auf ihn zu. Drei Schritte. | The Countess walks up to him. Three steps.
+! knoechel | Sie klopft ihm auf den Hut. Einmal. | She knocks on his hat. Once.
+fips: Da ist es ja. Er hat das Diadem unter dem Hut. | There it is. He has the tiara under his hat.
+nebel: Führen Sie ihn ab, Fips. Und rufen Sie ihm ein Pferd. | Take him away, Fips. And call him a horse.
+! kokos 6 | Ein Pferd. Endlich. | A horse. At last.
+
+> schluss butler
+nebel: Johann! Sie waren es! | Johann! It was you!
+butler: Natürlich, Herr Kommissar. Wenn es im Buch steht. Steht es im Buch? | Of course, Inspector. If it is in the script. Is it in the script?
+nebel: Sie suchen Sicherungen im Weinkeller! | You look for fuses in the wine cellar!
+butler: Seit elf Jahren, Herr Kommissar. | For eleven years, Inspector.
+
+> schluss graefin
+nebel: Gräfin! Sie haben Ihr eigenes Diadem gestohlen! | Countess! You stole your own tiara!
+graefin: Selbstverständlich. Ich stehle nur bei mir. Da weiß man, wo es herkommt. | Naturally. I only ever steal from myself. That way one knows where it has been.
+
+> falsch
+! tuer | Die Tür. | The door.
+fips: Der Rittmeister ist fort, Herr Kommissar. Zu Fuß. Ist das nicht merkwürdig? | The Captain has left, Inspector. On foot. Is that not peculiar?
+
+> abspann
+ansage: Das war: Der Reiter ohne Pferd. Hörer, die es besser wissen, schreiben bitte an das Funkhaus. | That was The Horseman Without a Horse. Listeners who know better are kindly asked to write to Broadcasting House.
+musik nebelschluss
+
+> nach
+poldi: Na also. Das Haus steht noch. Und Ihre Hände sind nur noch halb links. | There you are. The building is still standing. And your hands are only half left now.
+leni: Ich hab gelacht. | I laughed.
+poldi: Sie lacht immer. Einmal in jeder Sendung, und immer an der falschen Stelle. | She always laughs. Once in every broadcast, and always in the wrong place.
+leni: An der richtigen. | In the right place.
+ferdl: Die Frau Brandl sucht noch immer. Die letzte Seite ist nicht im Papierkorb und nicht unterm Klavier. | Miss Brandl is still looking. The last page isn't in the wastepaper basket, and it isn't under the piano.
+klang handtasche
+poldi: In zwei Wochen wieder? Die Hand braucht noch eine Weile. | Same again in a fortnight? The hand will need a while yet.
