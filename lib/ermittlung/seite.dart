@@ -1098,6 +1098,7 @@ class _SpielState extends State<_Spiel> with WidgetsBindingObserver {
             kameraPassend: true,
             sichtRand: _rand(context),
             umgebung: SzenenUmgebung(mitte: Color.lerp(f.nachtOben, f.schein, 0.1)!, rand: f.grund),
+            ersteSchritte: true,
             vorhang: MLadevorhang(akte: kulisseZu(_k), bild: 1 + _k.nr % 4, text: frei ? l.abend_laedt : null),
           ),
           if (_gang case final g? when frei) LauschTafel(g, nameVon: (id) => _sprecher(_daten.kanonKennung[id] ?? id)?.name ?? id),

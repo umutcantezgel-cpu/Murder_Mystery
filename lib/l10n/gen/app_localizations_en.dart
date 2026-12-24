@@ -9344,4 +9344,23 @@ class LEn extends L {
 
   @override
   String get beschattung_umziehen => 'Change coat';
+
+  @override
+  String get welt_hilfe_laufen_pc =>
+      'Click on the ground and you walk there. Or use the keys:';
+
+  @override
+  String get welt_hilfe_laufen_handy =>
+      'Tap the ground and you walk there. Or drag with your thumb at the bottom left.';
+
+  @override
+  String get welt_hilfe_laufen_pad => 'Walk with the left stick.';
+
+  @override
+  String get welt_hilfe_tun_pc =>
+      'Click on a person or a round marker to deal with it. When you stand next to it, you can also press:';
+
+  @override
+  String get welt_hilfe_tun_handy =>
+      'Tap a person or a round marker to deal with it.';
 }

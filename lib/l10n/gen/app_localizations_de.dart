@@ -9385,4 +9385,23 @@ class LDe extends L {
 
   @override
   String get beschattung_umziehen => 'Umziehen';
+
+  @override
+  String get welt_hilfe_laufen_pc =>
+      'Klick auf den Boden, und du läufst hin. Oder nimm die Tasten:';
+
+  @override
+  String get welt_hilfe_laufen_handy =>
+      'Tipp auf den Boden, und du läufst hin. Oder zieh unten links mit dem Daumen.';
+
+  @override
+  String get welt_hilfe_laufen_pad => 'Lauf mit dem linken Stick.';
+
+  @override
+  String get welt_hilfe_tun_pc =>
+      'Klick auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum. Stehst du daneben, geht auch:';
+
+  @override
+  String get welt_hilfe_tun_handy =>
+      'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.';
 }

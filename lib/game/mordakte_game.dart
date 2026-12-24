@@ -298,6 +298,11 @@ class MordakteGame extends Game with KeyboardEvents {
   /// Steht alles, was im Bild ist? Im Browser entsteht ein Ort nach und nach, bis dahin hängt in
   /// [GameView] ein Vorhang davor. Sonst von Anfang an wahr.
   final ValueNotifier<bool> bereit = ValueNotifier(!Schonung.an);
+
+  /// Ist die eigene Figur schon ein Stück gelaufen, und hat sie schon etwas getan? Danach
+  /// richten sich die Hinweise für den Anfang ([ErsteSchritte]).
+  final ValueNotifier<bool> gelaufen = ValueNotifier(false), gehandelt = ValueNotifier(false);
+  double _strecke = 0;
   Standbild? _bereitFuer;
 
   /// Die Seite blendet noch ein: Solange fängt die Welt nicht an zu entstehen, sonst bliebe die
@@ -417,6 +422,7 @@ class MordakteGame extends Game with KeyboardEvents {
       }
     }
     _actionPulse = 1;
+    gehandelt.value = true;
   }
 
   /// Tippen auf die Szene: auf eine Person oder einen Ort → hingehen und die
@@ -904,6 +910,8 @@ class MordakteGame extends Game with KeyboardEvents {
     _text.dispose();
     target.dispose();
     bereit.dispose();
+    gelaufen.dispose();
+    gehandelt.dispose();
     channelProgress.dispose();
   }
 
@@ -1610,6 +1618,7 @@ class MordakteGame extends Game with KeyboardEvents {
     final r = grid.roomAtPos(_px, _py);
     if (r != null && !_isDoorTile(_px, _py)) _playerRoom = r.id;
     _walk += moved * 7.5;
+    if (!gelaufen.value && !idle && (_strecke += moved) > 1.5) gelaufen.value = true;
     _moveAmt += ((moved > 1e-4 ? 1.0 : 0.0) - _moveAmt) * math.min(1.0, dt * 12);
     // Senden: ≤ 15 Hz und nur bei Änderung.
     if (me != null && _time - _lastSendT >= 1 / 15) {

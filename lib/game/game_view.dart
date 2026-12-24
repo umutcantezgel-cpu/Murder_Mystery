@@ -14,6 +14,7 @@ import '../stil/widgets/m_fokus_fang.dart' show MFokus;
 import '../stil/widgets/m_rahmen.dart' show MRahmen;
 import '../stil/widgets/m_taste.dart';
 import 'input/action_button.dart';
+import 'input/erste_schritte.dart';
 import 'input/joystick.dart';
 import 'mordakte_game.dart';
 import 'szenen_erweiterung.dart' show SzenenRand, SzenenUmgebung;
@@ -39,6 +40,7 @@ class GameView extends StatefulWidget {
     this.fokus,
     this.onWahl,
     this.vorhang,
+    this.ersteSchritte = false,
   });
 
   final GameSession session;
@@ -67,6 +69,9 @@ class GameView extends StatefulWidget {
   /// Was im Browser zu sehen ist, solange der Ort noch entsteht ([MordakteGame.bereit]).
   /// Ohne Angabe die Farbe der Umgebung.
   final Widget? vorhang;
+
+  /// Beim allerersten Mal zeigen, wie man läuft und etwas tut ([ErsteSchritte]).
+  final bool ersteSchritte;
 
   /// Eigener Fokus der Szene, damit die Seite ihn nach einem Fenster zurückgeben kann.
   final FocusNode? fokus;
@@ -311,6 +316,15 @@ class _GameViewState extends State<GameView> {
                 width: _buttonSize,
                 height: _buttonSize,
                 child: ActionButton(game: _game, size: _buttonSize),
+              ),
+            // Am PC unten in der Mitte, am Handy oben: Unten liegen dort beide Daumen.
+            if (widget.steuerung && widget.ersteSchritte)
+              Positioned(
+                left: 16,
+                right: 16,
+                top: amPc ? null : math.max(pad.top + 8, widget.sichtRand.oben + 8),
+                bottom: amPc ? _buttonMargin + pad.bottom + 12 : null,
+                child: Center(heightFactor: 1, child: ErsteSchritte(bereit: _game.bereit, gelaufen: _game.gelaufen, gehandelt: _game.gehandelt)),
               ),
             if (widget.steuerung && amPc)
               Positioned(

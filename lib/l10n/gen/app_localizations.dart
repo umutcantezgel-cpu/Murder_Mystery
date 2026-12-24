@@ -15682,6 +15682,36 @@ abstract class L {
   /// In de, this message translates to:
   /// **'Umziehen'**
   String get beschattung_umziehen;
+
+  /// Erster Hinweis in der Spielwelt am PC; danach stehen die Tasten W A S D
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf den Boden, und du läufst hin. Oder nimm die Tasten:'**
+  String get welt_hilfe_laufen_pc;
+
+  /// Erster Hinweis in der Spielwelt am Handy
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf den Boden, und du läufst hin. Oder zieh unten links mit dem Daumen.'**
+  String get welt_hilfe_laufen_handy;
+
+  /// Erster Hinweis in der Spielwelt mit Controller
+  ///
+  /// In de, this message translates to:
+  /// **'Lauf mit dem linken Stick.'**
+  String get welt_hilfe_laufen_pad;
+
+  /// Zweiter Hinweis in der Spielwelt am PC; danach steht die Taste E
+  ///
+  /// In de, this message translates to:
+  /// **'Klick auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum. Stehst du daneben, geht auch:'**
+  String get welt_hilfe_tun_pc;
+
+  /// Zweiter Hinweis in der Spielwelt am Handy
+  ///
+  /// In de, this message translates to:
+  /// **'Tipp auf eine Person oder ein rundes Zeichen, und du kümmerst dich darum.'**
+  String get welt_hilfe_tun_handy;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
