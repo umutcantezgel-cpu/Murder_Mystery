@@ -79,7 +79,8 @@ void main() {
 
   test('Jedes klingende Möbelstück steht in seinem Kapitel, und sein Geräusch ist gebacken', () {
     for (final MapEntry(key: ort, value: (klang, _)) in kapitelDinge.entries) {
-      final [kapitel, ding] = ort.split('/'), trenner = kapitel.lastIndexOf('_');
+      final [kapitel, ding] = ort.split('/');
+      final trenner = kapitel.lastIndexOf('_');
       final k = jsonDecode(File('content/ermittlung/${kapitel.substring(0, trenner)}/${kapitel.substring(trenner + 1)}.json').readAsStringSync()) as Map;
       expect([for (final d in k['dinge'] as List) (d as Map)['id']], contains(ding), reason: ort);
       expect(File('assets/klang/${musikDatei(klang)}').existsSync(), isTrue, reason: klang);
