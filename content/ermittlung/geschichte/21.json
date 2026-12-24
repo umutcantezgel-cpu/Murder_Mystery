@@ -1,0 +1,5428 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_21",
+ "akte": "schule",
+ "nr": 21,
+ "titel": "Klasse sieben b schweigt",
+ "untertitel": "Achtundzwanzig Kinder wissen es. Keines sagt es. Eines davon ist Milo.",
+ "minuten": 120,
+ "start": "am_schultor",
+ "zeit": "tag",
+ "wetter": false,
+ "braucht": [
+  "f_vierte13"
+ ],
+ "ende": [
+  "ereignis:schluss21"
+ ],
+ "verborgen": {
+  "sternwarte": [
+   "ereignis:luke21"
+  ]
+ },
+ "vorspann": [
+  "Es ist Dienstag, der erste kühle Tag im September. Marlies hat die Schüssel für die Füße weggeräumt und die Teekanne hingestellt. Das Telefon klingelt um halb acht.",
+  "„Hier ist die Schule am Lindenwall“, sagt eine Frau. „Mein Lieber, ich habe achtundzwanzig Kinder und eine falsche Zahl.“ „Hier ist Marlies Tennert“, sagt Marlies. „Ich bin eine Dame.“ „Sehr gut, mein Lieber“, sagt die Frau.",
+  "In der Mathearbeit am Freitag hat die ganze Klasse sieben b bei Aufgabe fünf dieselbe falsche Antwort gegeben. Alle achtundzwanzig. Seitdem hat keines der Kinder ein Wort dazu gesagt. Eines weint nicht einmal, sondern lacht.",
+  "Milo ist seit vier Wochen in der sieben b. Er war in dieser Zeit dreimal hier. Er hat Tee getrunken, den Hund von gegenüber gelobt und kein einziges Mal von der Schule erzählt. „Das ist kein Kind, das nichts zu erzählen hat“, sagt Marlies. „Das ist ein Kind, das den Mund hält.“",
+  "Jette hatte es schon im August geschrieben: „Frag nicht. Bring Kuchen mit.“ Marlies hat zwei Bleche Apfelkuchen gebacken und in achtundzwanzig Stücke geschnitten. Dann hat sie noch einmal nachgezählt und eins für dich dazugelegt.",
+  "Walter hält dir das Schultor auf. Er bringt hier jeden Morgen die Post, obwohl er längst in Rente ist. „Der Hausmeister ist ein guter Kerl“, sagt er. „Mehr sag ich nicht.“ Das ist bei Walter ziemlich viel."
+ ],
+ "abspann": [
+  "Aufgabe fünf ist nicht gewertet worden. Frau Yildiz hat an den Rand geschrieben: „Falsch gerechnet, richtig gedacht.“ Achtundzwanzigmal, mit der Hand.",
+  "Herr Kessler unterrichtet bis zum Sommer. Frau Yildiz schreibt an die Tafel, die Kinder lesen vor, und er stellt die Fragen. Auch die Frage, die er achtunddreißig Jahre lang keiner Klasse mehr gestellt hat: „Und was wollt ihr?“ Meistens wollen sie Pause.",
+  "Donnerstags nach der sechsten Stunde ist die Luke offen. Man soll sich eine Decke mitbringen und nicht hinsehen, wo man etwas sehen will.",
+  "Herr Matuschek hat sich in der Stadtbücherei einen Ausweis geholt. Unterschrieben hat er mit vollem Namen. Der Igel ist daneben, sehr klein. „Der gehört dazu“, sagt er.",
+  "Im Dezember fährt die sieben b nach Hamburg. Es fehlen noch zwei Unterschriften. Eine davon liegt seit drei Wochen auf dem Küchentisch in der Tauwetterstraße."
+ ],
+ "personen": {
+  "kessler": "am_lehrerpult",
+  "sandig": "hinter_dem_direktorpult",
+  "yildiz": "am_lehrertisch",
+  "prange": "am_teetisch",
+  "holger": "an_der_werkbank_s",
+  "olejnik": "hinter_der_ausgabe",
+  "nuri": "an_nuris_platz",
+  "carla": "an_carlas_platz",
+  "bo": "an_bos_platz",
+  "fritzi": "an_der_platte",
+  "kasimir": "am_hofkorb",
+  "mailin": "hinten_in_der_klasse",
+  "oskar": "am_mensatisch",
+  "jette": "an_jettes_platz",
+  "milo": "an_milos_platz",
+  "walter": "am_schwarzen_brett"
+ },
+ "fakten": [
+  {
+   "id": "f_auftrag21",
+   "titel": "Ein Name bis zum Gong",
+   "text": "Achtundzwanzig Kinder zahlen je acht Euro für den Bus. Richtig wären zweihundertvierundzwanzig. Die ganze sieben b schreibt vierundachtzig. Bis zum Gong nach der sechsten Stunde will die Direktorin wissen, wer dahintersteckt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_fehlerlos21",
+   "titel": "„Die Klasse hat keinen Fehler gemacht“",
+   "text": "Das sagt Herr Kessler, der Lehrer der sieben b. Dann grüßte er einen Gummibaum. Eins davon ist seltsam, und es ist nicht unbedingt der Gummibaum.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_arbeiten21",
+   "titel": "Fünf Arbeiten ohne Namen",
+   "text": "Frau Yildiz hat alle Arbeiten am Sonntag korrigiert und die Sache gemeldet. Bei fünf Blättern ist der Name abgerissen.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_blatt21",
+   "titel": "Das Lösungsblatt auf dem Kopierer",
+   "text": "Am Montag lag das Lösungsblatt offen auf dem Glas des Kopierers. Gefunden hat es Herr Prange.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_gleich21",
+   "titel": "Nur Aufgabe fünf ist gleich",
+   "text": "Fünf Kinder, fünf Handschriften und überall andere Fehler. Wer abschreibt, schreibt mehr ab als eine einzige Zahl.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_dreifach21",
+   "titel": "Dreimal so groß",
+   "text": "Der Kopierer steht auf „dreifach“. Am Deckel klebt gelbe Farbe, und jemand hat ein Stück mit einem einzigen Buchstaben liegen lassen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_igel21",
+   "titel": "Ein Igel statt eines Namens",
+   "text": "Neben der Taste am Kopierer ist ein Igel mit sieben Stacheln. Wer malt so etwas, wenn er seinen Namen schreiben könnte?",
+   "art": "ding",
+   "amRand": true
+  },
+  {
+   "id": "f_loesung21",
+   "titel": "Auch die Lösung ist falsch",
+   "text": "Auf dem Lösungsblatt von Herrn Kessler steht bei Aufgabe fünf ebenfalls vierundachtzig. Der Lehrer hat also denselben Fehler gemacht wie die Kinder. Oder umgekehrt.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_schrank21",
+   "titel": "Eingeschlossen bis Freitagmittag",
+   "text": "Das Lösungsblatt lag von Mittwoch bis Freitagmittag im verschlossenen Schrank. Die Arbeit war da längst geschrieben.",
+   "art": "schrift",
+   "zeilen": [
+    "Hinein: Mittwoch, vierzehn Uhr",
+    "Heraus: Freitag, zwölf Uhr zehn"
+   ]
+  },
+  {
+   "id": "f_namen21",
+   "titel": "Alle sagen zuerst ihren Namen",
+   "text": "In der sieben b nennt jeder seinen Namen, bevor er redet. Seit der sechsten Klasse. Man macht das am Telefon. Hier machen sie es, obwohl man sie sieht.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_fest21",
+   "titel": "Feste Farben, feste Plätze",
+   "text": "Carla trägt immer Rot, Nuri Blau, Bo Grün. Die Plätze werden nie getauscht. Carla besitzt fünf gleiche Pullover.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_brille21",
+   "titel": "Die vergessene Brille",
+   "text": "Jette hat angeblich jeden Tag ihre Brille vergessen, darum liest ihr immer jemand die Tafel vor. Die Brille sitzt auf ihrer Nase.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_milo21",
+   "titel": "„Nur helfen darf ich nicht“",
+   "text": "Die Klasse hat es Milo schon am zweiten Tag gesagt. Darum schweigt er auch dir gegenüber. Herausfinden darfst du es.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_tonne21",
+   "titel": "Ein sehr genauer Ball",
+   "text": "Fritzi hat kein Wort gesagt. Ihr Ball ist aber genau bis zur Tonne für Altpapier gerollt.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_donnerstag21",
+   "titel": "Donnerstag, fünfte Stunde",
+   "text": "Am Tag vor der Arbeit stand etwas an der Tafel. Danach war es so still, dass sogar Mai-Lin sich umgedreht hat. Seit dieser Stunde hat Kasimir Schluckauf.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_wussten21",
+   "titel": "Alle wussten die richtige Zahl",
+   "text": "In der Tonne liegen achtundzwanzig Schmierzettel vom Freitag. Auf jedem steht die richtige Lösung, und jede ist mit dem Lineal durchgestrichen.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_abstimmung21",
+   "titel": "Achtundzwanzig zu null",
+   "text": "Am Donnerstag in der großen Pause hat die sieben b abgestimmt. „Sagen wir es ihm?“ Niemand war dafür.",
+   "art": "schrift",
+   "zeilen": [
+    "Frage: Sagen wir es ihm?",
+    "Dagegen: achtundzwanzig",
+    "Aufgabe fünf machen alle gleich"
+   ]
+  },
+  {
+   "id": "f_nie21",
+   "titel": "„Fragen Sie nie eine Klasse“",
+   "text": "Herr Kessler hat die Kinder nicht gefragt, warum sie falsch gerechnet haben. Er fragt nie. „Sie antwortet“, sagt er, als wäre das die Gefahr.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_vorlesen21",
+   "titel": "Sechs Wörter auf einer Seite",
+   "text": "Das Klassenbuch ist mit dickem Filzstift geschrieben, sechs Wörter auf jeder Seite. Vorlesen solltest du es trotzdem. Dabei sah Herr Kessler knapp an deinem Ohr vorbei.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_chor21",
+   "titel": "Sehr diszipliniert",
+   "text": "Herr Prange steht im Lehrerchor in der zweiten Reihe. Gesungen hat er dort noch nie. Er bewegt nur den Mund.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_tafel21",
+   "titel": "Eine Acht, der links etwas fehlt",
+   "text": "Am Donnerstag hat jemand an der Tafel achtundzwanzig mal acht gerechnet und achtundzwanzig mal drei herausbekommen. Eine Drei ist eine Acht, der links etwas fehlt.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_dienst21",
+   "titel": "Der Dienstplan der sieben b",
+   "text": "Ein Plan für jede Stunde, mit achtundzwanzig Namen. Ganz oben steht: „Er darf es nicht merken.“",
+   "art": "schrift",
+   "zeilen": [
+    "Bo zählt die Stufen, aber als Frage.",
+    "Jette vergisst die Brille. Mai-Lin liest vor.",
+    "Fritzi legt die Kreide immer links.",
+    "Oskar raschelt, wenn jemand im Weg steht.",
+    "Carla: nicht lachen!"
+   ]
+  },
+  {
+   "id": "f_uebung21",
+   "titel": "Eine Brille für Angehörige",
+   "text": "Im Schrank im Physiksaal liegt eine Brille vom Augenarzt. „Für Angehörige“, sagt Herr Kessler. Er hat keine.",
+   "art": "ding"
+  },
+  {
+   "id": "f_fleck21",
+   "titel": "Ein grauer Fleck in der Mitte",
+   "text": "Wo man hinsieht, ist nichts. Leute erkennt man nur an der Farbe, an der Stimme, am Platz oder wenn man an ihnen vorbeisieht. So sieht Herr Kessler die Welt.",
+   "art": "ding"
+  },
+  {
+   "id": "f_kessler21",
+   "titel": "Er sieht sie nicht mehr",
+   "text": "Herr Kessler sieht fast nichts mehr und glaubt, dass es keiner weiß. Alle achtundzwanzig wissen es. Sie haben falsch gerechnet, damit er nicht merkt, dass er sich verlesen hat.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_abgewaehlt21",
+   "titel": "Vor achtunddreißig Jahren",
+   "text": "Herrn Kesslers erste Klasse war auch eine sieben b. Sie hat ihn abgewählt, achtundzwanzig zu null. In seiner Schublade liegt eine Kündigung in sehr großen Buchstaben.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_foto21",
+   "titel": "Siebenundzwanzig Namen und ein Igel",
+   "text": "Die erste sieben b hat mit Herrn Kessler eine Sternwarte auf das Dach gebaut. Auf der Namensliste fehlt ein Kind. Dort sitzt ein Igel mit sieben Stacheln, derselbe wie am Kopierer.",
+   "art": "ding"
+  },
+  {
+   "id": "f_gelb21",
+   "titel": "Gelbe Kanten",
+   "text": "Herr Matuschek streicht seit den Ferien alle Stufen gelb an, „weil man es besser sieht“. Bestellt hat das niemand.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_oben21",
+   "titel": "Die obere Hälfte",
+   "text": "Der Brief der ersten sieben b. Die untere Hälfte fehlt. Der Schnitt ist gerade und glatt. Solche Schnitte kennst du.",
+   "art": "schrift",
+   "zeilen": [
+    "Sehr geehrter Herr Kessler,",
+    "die Klasse sieben b hat abgestimmt.",
+    "Das Ergebnis ist achtundzwanzig zu null.",
+    "Wir wollen Sie nicht mehr als Klassenlehrer"
+   ]
+  },
+  {
+   "id": "f_traeger21",
+   "titel": "Der Igel war der Bote",
+   "text": "Die Klasse hat den Brief dem Kind mitgegeben, das „Igel“ hieß. Als er bei Herrn Kessler ankam, war es nur noch ein halber.",
+   "art": "schrift",
+   "zeilen": [
+    "Der Igel bringt ihm den Brief."
+   ]
+  },
+  {
+   "id": "f_zettel21",
+   "titel": "Ein Hausmeister, der nur zeichnet",
+   "text": "Herr Matuschek beantwortet jeden Reparaturzettel mit einem Bild. Statt zu unterschreiben, malt er einen Igel mit sieben Stacheln.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_heft21",
+   "titel": "Neunzehn Hefte voller Mittwoche",
+   "text": "In der Werkstatt hat jemand als Erwachsener lesen und schreiben gelernt, mit Adressen. Die Häkchen sind von Walter.",
+   "art": "schrift"
+  },
+  {
+   "id": "f_mittwoch21",
+   "titel": "Mittwochs um vier",
+   "text": "Walter hat dem Hausmeister das Lesen beigebracht, neunzehn Jahre lang, jeden Mittwoch nach der Tour. Angefangen hat es mit einem Einschreiben und einem Igel.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_streifen21",
+   "titel": "Der Streifen mit dem Igel",
+   "text": "Aus Buch zweiundsechzig, mit Zähnen an einer Seite. Holger Matuschek war zwölf und konnte nicht schreiben. Er wollte nur seinen eigenen Satz weglassen, wegen der sieben Fehler.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Wem: Ambros Kessler",
+    "Von wem: ein Igel, mit Bleistift gemalt"
+   ]
+  },
+  {
+   "id": "f_umschlag21",
+   "titel": "Der Umschlag aus der Brückenstraße",
+   "text": "Walter hat die untere Hälfte geholt. Herr Matuschek hat sie gelesen, ganz allein. Er will sie vorlesen, laut und vor allen. Was darin steht, sagt er nicht.",
+   "art": "ding"
+  },
+  {
+   "id": "f_einzige21",
+   "titel": "„Ich bin der Einzige, der etwas versteckt“",
+   "text": "Herr Kessler will kündigen, bevor die Klasse es merkt. Er glaubt, in dieser Schule habe sonst niemand ein Geheimnis. Du warst heute schon in fünf Zimmern und weißt es besser.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_raten21",
+   "titel": "Raten Sie mal!",
+   "text": "Frau Olejnik lässt alle raten, was im Topf ist. Dass die Suppe angebrannt war, hat sie erst von dir erfahren.",
+   "art": "aussage",
+   "amRand": true
+  },
+  {
+   "id": "f_dose21",
+   "titel": "Trinkgeld ohne Geld",
+   "text": "In Frau Olejniks Dose liegen seit vier Jahren Zettel. Wer in dieser Schule etwas nicht kann, schreibt es auf und wirft es ein, ohne Namen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_fuenf21",
+   "titel": "Fünf, die auch etwas nicht können",
+   "text": "Die Direktorin vergisst jeden Namen. Herr Prange kann nicht singen, Frau Yildiz findet kein Zimmer, Frau Olejnik riecht nichts. Der Hausmeister konnte nicht lesen. Herr Kessler ist alles, nur nicht der Einzige.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_unten21",
+   "titel": "Der ganze Satz",
+   "text": "Seine erste Klasse wollte Herrn Kessler nicht loswerden. Sie wollte ihn behalten. Er hat das achtunddreißig Jahre lang nicht gewusst und nie wieder gefragt.",
+   "art": "schrift",
+   "zeilen": [
+    "Wir wollen Sie nicht mehr als Klassenlehrer",
+    "für nur ein Jahr.",
+    "Wir wollen Sie behalten, bis wir groß sind."
+   ]
+  },
+  {
+   "id": "f_frage21",
+   "titel": "Man fragt nach der anderen Hälfte",
+   "text": "Wenn die halbe Aufgabe fehlt, rechnet man nicht. Milo will im November nach der unteren Hälfte der Karte fragen. Den Zettel für Hamburg legt er heute neben den Zucker.",
+   "art": "aussage"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "arbeiten21",
+   "ort": "lehrertisch_2",
+   "titel": "Fünf Blätter Mathematik",
+   "text": [
+    "Aufgabe eins bis sechs, mit blauer Tinte, mit Bleistift und einmal mit Marmelade. Bei Aufgabe fünf steht überall dieselbe Zahl."
+   ],
+   "wenn": [
+    "f_arbeiten21"
+   ],
+   "handgriffe": [
+    {
+     "id": "verteilen21",
+     "text": "Die fünf Blätter ihren Kindern zuordnen",
+     "zeilen": [],
+     "raetsel": "r_arbeiten21"
+    }
+   ]
+  },
+  {
+   "id": "kopierer21",
+   "ort": "kopierer",
+   "titel": "Der Kopierer",
+   "text": [
+    "Er brummt, als hätte er schlecht geschlafen. Auf dem Zettel darüber steht: „Bitte keine Hände, Gesichter oder Brötchen.“"
+   ],
+   "wenn": [
+    "f_blatt21"
+   ],
+   "handgriffe": [
+    {
+     "id": "klappe21",
+     "text": "Die Klappe öffnen und genau hinsehen",
+     "zeilen": [],
+     "raetsel": "r_kopierer21"
+    }
+   ]
+  },
+  {
+   "id": "schrank21",
+   "ort": "loesungsschrank",
+   "titel": "Der Schrank mit den Arbeiten",
+   "text": [
+    "Er ist verschlossen, und zwar richtig. Außen hängt eine Liste, in die sich jeder einträgt, der etwas herausholt."
+   ],
+   "wenn": [
+    "f_loesung21"
+   ],
+   "handgriffe": [
+    {
+     "id": "liste21",
+     "text": "Die Liste lesen",
+     "zeilen": [
+      "Herr Prange führt sie mit dem Lineal. „Lösungsblatt sieben b: hinein Mittwoch, vierzehn Uhr. Heraus Freitag, zwölf Uhr zehn.“ Geschrieben wurde die Arbeit am Freitag in der zweiten Stunde."
+     ],
+     "gibt": [
+      "f_schrank21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tonne21",
+   "ort": "papiertonne",
+   "titel": "Die Tonne für Altpapier",
+   "text": [
+    "Obenauf liegen zwei Aufsätze über die Ferien. Beide heißen „Mein schönstes Erlebnis“, und in beiden kommt nur ein Eis vor."
+   ],
+   "wenn": [
+    "f_gleich21"
+   ],
+   "handgriffe": [
+    {
+     "id": "wuehlen21",
+     "text": "Tiefer graben",
+     "zeilen": [
+      "Darunter liegen lauter kleine Zettel, alle vom Freitag. Du zählst sie. Es sind achtundzwanzig. Auf jedem steht dieselbe Rechnung und dieselbe richtige Zahl: zweihundertvierundzwanzig. Und jede ist durchgestrichen, mit Lineal."
+     ],
+     "gibt": [
+      "f_wussten21"
+     ]
+    },
+    {
+     "id": "schnipsel21",
+     "text": "Ein zerrissenes Blatt zusammensuchen",
+     "zeilen": [],
+     "raetsel": "r_papier21"
+    }
+   ]
+  },
+  {
+   "id": "tafel21",
+   "ort": "tafel_2",
+   "titel": "Die Tafel",
+   "text": [
+    "Sauber gewischt. Aber nicht gewaschen, seit einer Woche nicht. Wer den Kopf schief legt, sieht noch die ganze letzte Zeit."
+   ],
+   "wenn": [
+    "ereignis:dritte21"
+   ],
+   "handgriffe": [
+    {
+     "id": "schraeg21",
+     "text": "Die Tafel schräg gegen das Licht ansehen",
+     "zeilen": [
+      "Da steht der Bus von Donnerstag. Achtundzwanzig, ein Malzeichen, eine Acht. Neben der Acht sieht man, wo beim Schreiben die Kreide abgebrochen ist. Links fehlt ihr ein Stück.",
+      "Darunter steht das Ergebnis: vierundachtzig. Du rechnest nach. Achtundzwanzig mal was ist vierundachtzig? Drei."
+     ],
+     "gibt": [
+      "f_tafel21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "klassenschrank21",
+   "ort": "klassenschrank",
+   "titel": "Der Klassenschrank",
+   "text": [
+    "Ein Zahlenschloss mit drei Ringen. Zwei der Ringe sind blank gerieben. Der Schrank wird also jeden Tag aufgemacht, für Bastelsachen ziemlich oft."
+   ],
+   "wenn": [
+    "ereignis:dritte21"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss21",
+     "text": "An den Ringen drehen",
+     "zeilen": [],
+     "raetsel": "r_schrank21"
+    }
+   ]
+  },
+  {
+   "id": "brillenschrank21",
+   "ort": "luftpumpe",
+   "titel": "Der Schrank mit der Brille",
+   "text": [
+    "Zwischen zwei Prismen liegt ein Etui. Die Gläser darin sind klar, nur in der Mitte sitzt auf jedem ein grauer Fleck."
+   ],
+   "wenn": [
+    "f_uebung21"
+   ],
+   "handgriffe": [
+    {
+     "id": "brille_nehmen21",
+     "text": "Die Brille mitnehmen und den Zettel lesen",
+     "zeilen": [
+      "„Lieber Herr Kessler, geben Sie die jemandem, der Sie gern hat. Eine Minute reicht. Danach müssen Sie nichts mehr erklären.“ Der Klebestreifen am Etui ist noch zu."
+     ],
+     "gibt": [
+      "m_brille21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pult21",
+   "ort": "lehrerpult",
+   "titel": "Das Lehrerpult",
+   "text": [
+    "Achtundzwanzig Kinder sitzen vor dir, still wie Schachfiguren. Von hier vorn sieht man sie alle. Jedenfalls du."
+   ],
+   "wenn": [
+    "m_brille21"
+   ],
+   "handgriffe": [
+    {
+     "id": "aufsetzen21",
+     "text": "Die Brille aufsetzen",
+     "zeilen": [],
+     "raetsel": "r_daneben21"
+    }
+   ]
+  },
+  {
+   "id": "turnhalle21",
+   "ort": "auf_der_turnbank",
+   "titel": "Hinter der Schwingtür",
+   "text": [
+    "Es riecht nach Gummi, Leder und alten Turnschuhen. In der Mitte der Halle flüstern fünf Kinder, so laut man eben flüstern kann."
+   ],
+   "wenn": [
+    "ereignis:pause21",
+    "!raetsel:r_lauschen21"
+   ],
+   "handgriffe": [
+    {
+     "id": "ducken21",
+     "text": "Dich hinter den Sprungkasten ducken",
+     "zeilen": [],
+     "raetsel": "r_lauschen21"
+    }
+   ]
+  },
+  {
+   "id": "fotowand21",
+   "ort": "fotowand_2",
+   "titel": "Die alten Klassenfotos",
+   "text": [
+    "Neununddreißig Jahrgänge Zahnlücken. In jedem Bild steht rechts ein großer Mann, und in jedem ist sein Haar ein wenig heller. Nur auf dem ersten lacht er mit offenem Mund."
+   ],
+   "wenn": [
+    "ereignis:turnen21"
+   ],
+   "handgriffe": [
+    {
+     "id": "foto_ab21",
+     "text": "Das erste Foto von der Wand nehmen",
+     "zeilen": [],
+     "raetsel": "r_foto21"
+    }
+   ]
+  },
+  {
+   "id": "luke21",
+   "ort": "unter_der_luke",
+   "titel": "Unter der Luke",
+   "text": [
+    "Herr Matuschek hält die Leiter so fest, als wollte sie weglaufen. Das Schloss ist rund, schwer und sehr gut geölt. Dafür, dass seit achtunddreißig Jahren niemand hier war, ist es erstaunlich gut geölt."
+   ],
+   "wenn": [
+    "m_erlaubt21",
+    "!ereignis:luke21"
+   ],
+   "handgriffe": [
+    {
+     "id": "schloss_luke21",
+     "text": "Das Schloss öffnen",
+     "zeilen": [],
+     "raetsel": "r_luke21"
+    }
+   ]
+  },
+  {
+   "id": "teleskop21",
+   "ort": "teleskop",
+   "titel": "Das große Fernrohr",
+   "text": [
+    "Auf dem Sockel klebt ein Zettel in runder Lehrerschrift: „Regel eins. Schwache Sterne sieht man nur, wenn man danebenschaut. Nie direkt hin! Immer knapp vorbei.“"
+   ],
+   "wenn": [
+    "ereignis:luke21"
+   ],
+   "handgriffe": [
+    {
+     "id": "hinein21",
+     "text": "In das Rohr hineinsehen",
+     "zeilen": [
+      "Hinter der Linse steckt ein gerolltes Blatt. So versteckt man etwas, das man nicht mehr sehen will und nicht wegwerfen kann. Du rollst es auf. Unten ist es abgeschnitten, gerade und glatt."
+     ],
+     "gibt": [
+      "f_oben21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sternkarte21",
+   "ort": "sternkarte_2",
+   "titel": "Die Sternkarte der Klasse",
+   "text": [
+    "Achtundzwanzig Sterne, an jedem steht ein Name. Ingrid, Klaus, zweimal Thomas. An einem steht keiner. Dort ist ein Igel, auf den Hinterbeinen, und sieht hinauf.",
+    "Um den Rand läuft eine Zeile aus Buchstaben, die kein Wort ergeben. Daneben hängt eine Drehscheibe aus Pappe."
+   ],
+   "wenn": [
+    "ereignis:luke21"
+   ],
+   "handgriffe": [
+    {
+     "id": "scheibe21",
+     "text": "Die Pappscheibe drehen",
+     "zeilen": [],
+     "raetsel": "r_scheibe21"
+    }
+   ]
+  },
+  {
+   "id": "zettelwand21",
+   "ort": "zettelwand",
+   "titel": "Die Reparaturzettel",
+   "text": [
+    "Links hängen die Bitten der Lehrer, lauter Buchstaben. Rechts hängen die Antworten, lauter Bilder. Eine Klinke mit Pflaster. Ein Heizkörper mit Schal. Ein Fenster, das wieder lacht."
+   ],
+   "wenn": [
+    "f_traeger21"
+   ],
+   "handgriffe": [
+    {
+     "id": "unterschrift21",
+     "text": "Nach der Unterschrift sehen",
+     "zeilen": [
+      "Unter jeder Zeichnung sitzt ein Igel. Sieben Stacheln und eine Nase. Neunzehn Jahre Reparaturen, und nirgends steht ein Name."
+     ],
+     "gibt": [
+      "f_zettel21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lesetisch21",
+   "ort": "hausmeistertisch",
+   "titel": "Der Tisch mit den Heften",
+   "text": [
+    "Neunzehn Schulhefte, sauber gestapelt. Auf dem untersten steht: „Mittwoch.“ Auf allen anderen auch."
+   ],
+   "wenn": [
+    "f_traeger21"
+   ],
+   "handgriffe": [
+    {
+     "id": "heft21",
+     "text": "Das unterste Heft aufschlagen",
+     "zeilen": [
+      "Auf der ersten Seite steht eine einzige Adresse, zwanzigmal. Die Buchstaben fallen übereinander wie Kinder auf dem Eis. Auf der letzten Seite steht sie gerade. Daneben ist ein Häkchen, und das kennst du. So hakt nur ein Mensch ab, der vierzig Jahre lang Briefe ausgetragen hat."
+     ],
+     "gibt": [
+      "f_heft21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hocker21",
+   "ort": "sternhocker",
+   "titel": "Der Hocker neben dem Fernrohr",
+   "text": [
+    "Er steht genau da, wo er vor achtunddreißig Jahren stand. Herr Kessler hat sich auf die Deckenkiste gesetzt und wartet, bis man hört, dass du sitzt."
+   ],
+   "wenn": [
+    "thema:kessler_regel21",
+    "!raetsel:r_kessler21"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen21",
+     "text": "Dich setzen und zuhören",
+     "zeilen": [],
+     "raetsel": "r_kessler21"
+    }
+   ]
+  },
+  {
+   "id": "dose21",
+   "ort": "ausgabe_3",
+   "titel": "Die Trinkgelddose",
+   "text": [
+    "Fünf Zettel, viermal gefaltet. Einer ist gar nicht beschrieben, sondern bemalt."
+   ],
+   "wenn": [
+    "f_dose21"
+   ],
+   "handgriffe": [
+    {
+     "id": "zettel_dose21",
+     "text": "Die fünf Zettel ihren Leuten zuordnen",
+     "zeilen": [],
+     "raetsel": "r_dose21"
+    }
+   ]
+  },
+  {
+   "id": "ansage21",
+   "ort": "tafel_1",
+   "titel": "Der linke Flügel der Tafel",
+   "text": [
+    "Daneben liegen drei Stück Kreide, ganz links. Die Klasse sieht dich an."
+   ],
+   "wenn": [
+    "ereignis:milo21",
+    "!ereignis:nacht21"
+   ],
+   "handgriffe": [
+    {
+     "id": "abend21",
+     "text": "„Heute Abend ist freie Sicht“ anschreiben und laut vorlesen",
+     "zeilen": [
+      "Einen Augenblick lang ist es still. Dann reden alle auf einmal von Decken, Taschenlampen, Apfelsaft und der Frage, wer die Leiter hält. Die letzte Frage beantwortet Herr Matuschek mit einem Nicken."
+     ],
+     "gibt": [
+      "m_abend21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kurbel21",
+   "ort": "kurbel",
+   "titel": "Die Kurbel der Kuppel",
+   "text": [
+    "Rostrot und kalt. Herr Matuschek hat sie geölt, wie alles hier oben, jeden Mittwoch vor dem Lesen. Er tritt einen Schritt zurück. „Sie“, sagt er."
+   ],
+   "wenn": [
+    "ereignis:nacht21"
+   ],
+   "handgriffe": [
+    {
+     "id": "drehen21",
+     "text": "Kurbeln",
+     "zeilen": [
+      "Erst ächzt es. Dann fällt ein Blatt herunter, das seit achtunddreißig Jahren auf diesen Augenblick gewartet hat. Und dann geht der Himmel auf, einen Spalt breit, von unten nach oben, wie ein Vorhang."
+     ],
+     "gibt": [
+      "m_kuppel21"
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "sandig",
+   "gruss": [
+    "Hinter dem Schreibtisch steht eine Frau in einem weinroten Kostüm. Sie sieht dich an, dann eine Liste, dann wieder dich. Auf der Liste stehst du nicht.",
+    {
+     "wer": "sandig",
+     "text": "Mein Lieber! Wie schön. Gehören Sie zu den Eltern, zum Dach oder zur Heizung?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "sandig_auftrag21",
+     "frage": "Zur Detektei. Sie hatten angerufen.",
+     "zeilen": [
+      {
+       "wer": "sandig",
+       "text": "Ach ja, die Zahl. Aufgabe fünf, mein Lieber. Achtundzwanzig Kinder fahren mit dem Bus, jedes zahlt acht Euro. Was kostet der Bus?"
+      },
+      {
+       "wer": "ich",
+       "text": "Zweihundertvierundzwanzig."
+      },
+      {
+       "wer": "sandig",
+       "text": "Sehen Sie. Sie können es, und ich konnte es auch. Die sieben b schreibt: vierundachtzig. Das ganze Zimmer. Hinten, vorn und in der Mitte!"
+      },
+      "Sie setzt sich, und sofort sieht sie müde aus.",
+      {
+       "wer": "sandig",
+       "text": "Das nennt man hier einen gemeinschaftlichen Betrug. So steht es in der Schulordnung, unter dem Buchstaben B. Ich brauche einen Namen. Bis zum Gong nach der sechsten Stunde. Sonst muss ich die Klassenfahrt streichen."
+      }
+     ],
+     "gibt": [
+      "f_auftrag21"
+     ]
+    },
+    {
+     "id": "sandig_fahrt21",
+     "frage": "Wohin sollte die Fahrt gehen?",
+     "zeilen": [
+      {
+       "wer": "sandig",
+       "text": "Nach Hamburg, im Dezember. Der kleine Neue war sehr dafür. Der mit dem Kapuzenpulli. Bartels? Bremer?"
+      },
+      {
+       "wer": "ich",
+       "text": "Brenner. Milo Brenner."
+      },
+      {
+       "wer": "sandig",
+       "text": "Genau. Er hat den Zettel als Einziger noch nicht abgegeben. Merkwürdig, mein Lieber. Wer am lautesten Hamburg ruft, vergisst den Zettel."
+      }
+     ],
+     "wenn": [
+      "f_auftrag21"
+     ]
+    },
+    {
+     "id": "sandig_kessler21",
+     "frage": "Was sagt der Lehrer dazu?",
+     "zeilen": [
+      {
+       "wer": "sandig",
+       "text": "Der Kollege Kessler? Neununddreißig Jahre im Haus, und so etwas hat er noch nie gesagt. Er stand hier und sagte: „Die Klasse hat keinen Fehler gemacht.“ Dann nahm er seine Tasche, grüßte meinen Gummibaum und ging."
+      },
+      {
+       "wer": "ich",
+       "text": "Er hat Ihren Gummibaum gegrüßt?"
+      },
+      {
+       "wer": "sandig",
+       "text": "Sehr höflich. Ich fand es erst übertrieben. Aber Herbert hat sich gefreut."
+      }
+     ],
+     "gibt": [
+      "f_fehlerlos21"
+     ],
+     "wenn": [
+      "f_auftrag21"
+     ]
+    },
+    {
+     "id": "sandig_namen21",
+     "frage": "Sagen Sie zu allen „mein Lieber“?",
+     "zeilen": [
+      "Sie nimmt die Lesebrille aus dem Haar und setzt sie auf, als könnte sie dich damit besser lesen.",
+      {
+       "wer": "sandig",
+       "text": "Es sind siebenhundertvierzig, mein Lieber. Und sie wachsen. Kaum habe ich einen gelernt, hat er eine andere Frisur."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sandig",
+     "text": "Das müssten Sie mit dem Stundenplan besprechen, mein Lieber."
+    },
+    {
+     "wer": "sandig",
+     "text": "Dazu gibt es sicher eine Vorschrift. Es gibt zu allem eine. Ich habe sie selbst geschrieben und finde sie nicht mehr."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "yildiz",
+   "gruss": [
+    "Eine junge Frau steht vor einem Berg Hefte. In der einen Hand hält sie einen Rotstift, in der anderen einen Lageplan der Schule. Er ist an den Falten schon durchsichtig.",
+    {
+     "wer": "yildiz",
+     "text": "Guten Morgen. Wissen Sie zufällig, wo der Musikraum ist? Ich habe da gleich Unterricht. Gestern auch, da war es die Heizung."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yildiz_arbeiten21",
+     "frage": "Sie haben die Arbeiten der sieben b korrigiert?",
+     "zeilen": [
+      {
+       "wer": "yildiz",
+       "text": "Am Sonntag, am Küchentisch. Herr Kessler gibt mir das meiste. Er sagt, ich soll üben. Bei der fünften Arbeit habe ich mich gewundert. Bei der zwanzigsten habe ich Herzklopfen bekommen."
+      },
+      {
+       "wer": "yildiz",
+       "text": "Und dann habe ich es gemeldet. Das soll man ja. Seitdem sagt in der Klasse keiner mehr „Guten Morgen, Frau Yildiz“. Sie sagen nur noch „Guten Morgen“."
+      },
+      "Sie schiebt dir fünf Blätter hin. Bei allen fünf ist oben eine Ecke abgerissen.",
+      {
+       "wer": "yildiz",
+       "text": "Bei diesen fünf fehlt der Name. Das ist mir auch erst zu Hause aufgefallen."
+      }
+     ],
+     "gibt": [
+      "f_arbeiten21"
+     ],
+     "wenn": [
+      "f_auftrag21"
+     ]
+    },
+    {
+     "id": "yildiz_blatt21",
+     "frage": "Könnten sie voneinander abgeschrieben haben?",
+     "zeilen": [
+      {
+       "wer": "yildiz",
+       "text": "Achtundzwanzig? Da hätte ja das ganze Zimmer Zettel werfen müssen. Ich saß vorn. Es war so still, dass man Gisela wachsen hörte."
+      },
+      {
+       "wer": "ich",
+       "text": "Wer ist Gisela?"
+      },
+      {
+       "wer": "yildiz",
+       "text": "Die Pflanze."
+      },
+      "Sie sieht zum Kopierer und wird leiser.",
+      {
+       "wer": "yildiz",
+       "text": "Es gibt noch etwas. Am Montag lag dort das Lösungsblatt. Offen, auf dem Glas. Herr Prange hat es gefunden. Er ist seitdem sehr glücklich."
+      }
+     ],
+     "gibt": [
+      "f_blatt21"
+     ],
+     "wenn": [
+      "f_arbeiten21"
+     ]
+    },
+    {
+     "id": "yildiz_plan21",
+     "frage": "Haben Sie sich schon eingelebt?",
+     "zeilen": [
+      {
+       "wer": "yildiz",
+       "text": "Seit Februar bin ich hier. Ich habe schon dreimal in der Besenkammer unterrichtet. Die Kinder kamen trotzdem. Das war eigentlich sehr nett von ihnen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yildiz",
+     "text": "Dazu müsste ich im Lehrplan nachsehen. Den finde ich, sobald ich das Lehrplanzimmer finde."
+    },
+    {
+     "wer": "yildiz",
+     "text": "Das weiß ich leider nicht. Ist das hier der erste Stock?"
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "nuri",
+   "gruss": [
+    "Ein Junge in einem sehr blauen Hemd klappt ein dickes Heft zu, bevor du hineinsehen kannst.",
+    {
+     "wer": "nuri",
+     "text": "Nuri Haddad hier. Klassensprecher. Neun Uhr einundvierzig, Gespräch mit einer fremden Person beginnt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nuri_namen_sagen21",
+     "frage": "Warum sagst du deinen Namen dazu? Ich sehe dich doch.",
+     "zeilen": [
+      "Er macht den Mund auf und wieder zu. Zum ersten Mal schreibt er nichts auf.",
+      {
+       "wer": "nuri",
+       "text": "Das ist höflich. Bei uns sagen alle zuerst den Namen. Immer. Das haben wir uns so angewöhnt."
+      },
+      {
+       "wer": "ich",
+       "text": "Seit wann?"
+      },
+      {
+       "wer": "nuri",
+       "text": "Nuri hier. Seit der sechsten Klasse. Keine weiteren Angaben."
+      }
+     ],
+     "gibt": [
+      "f_namen21"
+     ]
+    },
+    {
+     "id": "nuri_protokoll21",
+     "frage": "Was steht in deinem Protokoll über die Mathearbeit?",
+     "zeilen": [
+      {
+       "wer": "nuri",
+       "text": "Protokolle sind nur für Mitglieder der Klasse. Und für Gisela."
+      },
+      "Er hält das Heft jetzt mit beiden Armen fest. An der Seite sieht man, dass ein Blatt herausgerissen ist."
+     ],
+     "wenn": [
+      "f_auftrag21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nuri",
+     "text": "Nuri hier. Das nehme ich zu Protokoll und beantworte es nicht."
+    },
+    {
+     "wer": "nuri",
+     "text": "Darüber müsste die Klasse erst abstimmen."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "carla",
+   "gruss": [
+    "Ein Mädchen mit zwei Zöpfen hält sich den Mund zu. Dahinter kichert es.",
+    {
+     "wer": "carla",
+     "text": "Carla. Entschuldigung. Es ist überhaupt nicht lustig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "carla_rot21",
+     "frage": "Du trägst Rot. Am Freitag auch, steht in der Kartei.",
+     "zeilen": [
+      {
+       "wer": "carla",
+       "text": "Jeden Tag. Rot ist meine Farbe. Nuri hat Blau, Bo hat Grün. Und wir sitzen auch immer gleich. Wir tauschen nie."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wenn der Pullover in der Wäsche ist?"
+      },
+      {
+       "wer": "carla",
+       "text": "Ich hab fünf davon."
+      },
+      "Sie lacht so sehr, dass ihr die Tränen kommen. Es sind nicht nur Lachtränen."
+     ],
+     "gibt": [
+      "f_fest21"
+     ]
+    },
+    {
+     "id": "carla_fuenf21",
+     "frage": "Erzähl mir von Aufgabe fünf.",
+     "zeilen": [
+      "Sie sieht dich an. Dann platzt es aus ihr heraus, ein Lachen wie ein umgekippter Eimer Murmeln. Sie winkt ab und kann nicht mehr sprechen.",
+      {
+       "wer": "bo",
+       "text": "Finden Sie das nett, jemanden zum Lachen zu bringen, der nicht will?"
+      }
+     ],
+     "wenn": [
+      "f_auftrag21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Carla schüttelt den Kopf und lacht in ihren Ärmel.",
+    {
+     "wer": "carla",
+     "text": "Bitte nicht so ernst gucken. Dann wird es schlimmer."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "bo",
+   "gruss": [
+    "Ein Junge mit grüner Mütze, grüner Jacke und grünen Schuhen sieht dich freundlich an.",
+    {
+     "wer": "bo",
+     "text": "Bo. Darf ich fragen, was Sie fragen wollen?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "bo_fragen21",
+     "frage": "Warum habt ihr alle vierundachtzig geschrieben?",
+     "zeilen": [
+      {
+       "wer": "bo",
+       "text": "Warum hat eine Woche sieben Tage?"
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist keine Antwort."
+      },
+      {
+       "wer": "bo",
+       "text": "Hab ich gesagt, dass es eine ist?"
+      }
+     ],
+     "wenn": [
+      "f_auftrag21"
+     ]
+    },
+    {
+     "id": "bo_luegen21",
+     "frage": "Antwortest du immer mit einer Frage?",
+     "zeilen": [
+      {
+       "wer": "bo",
+       "text": "Haben Sie schon mal eine Frage gesehen, die gelogen war?"
+      },
+      "Er sagt es ganz ernst. Offenbar hat er lange darüber nachgedacht."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bo",
+     "text": "Muss ich das wissen?"
+    },
+    {
+     "wer": "bo",
+     "text": "Wäre es schlimm, wenn ich jetzt aufs Klo müsste?"
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    "Jette sitzt neben Milo und winkt dir mit dem Lineal. Dann fällt ihr ein, dass sie dich heute gar nicht kennt.",
+    {
+     "wer": "jette",
+     "text": "Jette. Also, das wissen Sie ja. Haben Sie Kuchen dabei?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "jette_kuchen21",
+     "frage": "Er steht bei Frau Olejnik. Achtundzwanzig Stück und eins.",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Dann schaffen wir das."
+      },
+      "Sie sagt es so, wie andere Leute sagen, dass der Regen aufhört."
+     ]
+    },
+    {
+     "id": "jette_brille21",
+     "frage": "Auf eurem Stundenplan steht: „Jette hat ihre Brille vergessen.“ Für jeden Tag.",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Ja. Ich bin da ganz schlimm. Darum muss mir immer einer laut vorlesen, was an der Tafel steht."
+      },
+      {
+       "wer": "ich",
+       "text": "Jette, du hast sie auf der Nase."
+      },
+      "Sie fasst sich an die Brille, sehr langsam.",
+      {
+       "wer": "jette",
+       "text": "Ach. Da."
+      },
+      "Milo sieht aus dem Fenster. Seine Ohren sind rot."
+     ],
+     "gibt": [
+      "f_brille21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Fragen Sie lieber nicht mich. Ich bin im Lügen nicht so gut."
+    },
+    {
+     "wer": "jette",
+     "text": "Haben wir vereinbart, dass wir das nicht sagen. Und auch nicht, dass wir es vereinbart haben. Mist."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat den Kapuzenpulli bis unters Kinn zugezogen. Er sieht dich an wie jemand, der bei einem Freund einbricht.",
+    {
+     "wer": "milo",
+     "text": "Hallo. Ich weiß, dass Sie arbeiten müssen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_schweigen21",
+     "frage": "Du weißt es auch.",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ich bin erst vier Wochen hier. Und die haben es mir gleich am zweiten Tag gesagt. Allen Neuen sagt man sonst nie was. Verstehen Sie?"
+      },
+      {
+       "wer": "ich",
+       "text": "Darum kannst du es mir nicht sagen."
+      },
+      {
+       "wer": "milo",
+       "text": "Ich hab noch nie einen Fall gegen Sie gehabt. Das ist ganz furchtbar."
+      },
+      "Er zieht die Schultern hoch. Dann sagt er noch etwas, sehr leise und sehr schnell.",
+      {
+       "wer": "milo",
+       "text": "Sie dürfen es ruhig rauskriegen. Nur helfen darf ich nicht."
+      }
+     ],
+     "gibt": [
+      "f_milo21"
+     ]
+    },
+    {
+     "id": "milo_karte21",
+     "frage": "Hast du an die Karte gedacht?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Jeden Tag. Nicht jetzt, ja? Ich kann immer nur ein Geheimnis auf einmal."
+      }
+     ],
+     "wenn": [
+      "f_milo21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Das ist eine gute Frage. Ich darf Ihnen nicht mal sagen, wie gut."
+    },
+    {
+     "wer": "milo",
+     "text": "Hm. Schreiben Sie das auf jeden Fall auf."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "fritzi",
+   "gruss": [
+    "Ein Mädchen in einer gelben Latzhose spielt Tischtennis gegen sich selbst. Sie läuft um die Platte und liegt knapp hinten."
+   ],
+   "themen": [
+    {
+     "id": "fritzi_fritzi_a21",
+     "frage": "Du bist auch aus der sieben b?",
+     "zeilen": [
+      "Sie nickt.",
+      {
+       "wer": "ich",
+       "text": "Und du sagst nichts?"
+      },
+      "Sie schüttelt den Kopf und lächelt. Dann hält sie dir den zweiten Schläger hin."
+     ]
+    },
+    {
+     "id": "fritzi_fritzi_b21",
+     "frage": "Wo wirft die sieben b ihr Papier weg?",
+     "zeilen": [
+      "Fritzi denkt nach. Sie sagt wirklich nichts. Aber der Ball springt ihr vom Schläger, rollt über den Hof und bleibt an der Tonne für Altpapier liegen. Es war ein sehr genauer Ball."
+     ],
+     "gibt": [
+      "f_tonne21"
+     ],
+     "wenn": [
+      "f_gleich21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Fritzi hebt die Schultern. Freundlicher kann man das nicht machen."
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "kasimir",
+   "gruss": [
+    {
+     "wer": "kasimir",
+     "text": "Kasi, hick, mir. Ich weiß, hick, nichts."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kasimir_schluckauf21",
+     "frage": "Seit wann hast du das?",
+     "zeilen": [
+      {
+       "wer": "kasimir",
+       "text": "Seit Donners, hick, tag. Fünfte Stunde. Ich krieg das immer, wenn ich was nicht sagen, hick, soll."
+      },
+      {
+       "wer": "ich",
+       "text": "Was war am Donnerstag in der fünften Stunde?"
+      },
+      "Er wird lila wie sein Pullover. Dann hickst er elfmal hintereinander, und du gibst auf."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kasimir",
+     "text": "Hick."
+    },
+    {
+     "wer": "kasimir",
+     "text": "Da müsste ich lü, hick, gen."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "mailin",
+   "gruss": [
+    "Ganz hinten sitzt ein Mädchen in Rosa und sieht aus dem Fenster. Auf ihrem Heft sind Striche, immer fünf und fünf.",
+    {
+     "wer": "mailin",
+     "text": "Mai-Lin. Pst. Einundvierzig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "mailin_wolken21",
+     "frage": "Hast du am Donnerstag auch Wolken gezählt?",
+     "zeilen": [
+      {
+       "wer": "mailin",
+       "text": "Bis zur fünften Stunde. Dann war es auf einmal so still, dass ich mich umgedreht habe. Alle haben auf die Tafel geschaut. Und keiner hat etwas gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Was stand da?"
+      },
+      "Sie dreht den Kopf wieder zum Fenster.",
+      {
+       "wer": "mailin",
+       "text": "Zweiundvierzig."
+      }
+     ],
+     "gibt": [
+      "f_donnerstag21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "mailin",
+     "text": "Gleich. Die da sieht aus wie eine Ente."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "oskar",
+   "gruss": [
+    "Oskar hat ein Käsebrot in jeder Hand. Als er dich sieht, beißt er in beide."
+   ],
+   "themen": [
+    {
+     "id": "oskar_oskar_a21",
+     "frage": "Wann wärst du denn mit Essen fertig?",
+     "zeilen": [
+      "Er kaut, überlegt und zeigt dir die Brotdose. Es sind noch zwei drin und ein Apfel.",
+      {
+       "wer": "ich",
+       "text": "Also ungefähr nach der sechsten Stunde."
+      },
+      "Er nickt erleichtert."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Oskar kaut. Es klingt nach „später“."
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "kessler",
+   "gruss": [
+    "Am Pult steht ein großer Mann in einer grauen Strickjacke. Er dreht den Kopf zu dir und sieht sehr freundlich an deinem linken Ohr vorbei.",
+    {
+     "wer": "kessler",
+     "text": "Guten Morgen. Sie sind nicht von hier. Hier sagt man seinen Namen, wenn man zur Tür hereinkommt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kessler_fehler21",
+     "frage": "Sie sagen, die Klasse hat keinen Fehler gemacht.",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Sie haben gerechnet, wie ich es ihnen vorgerechnet habe. Wenn achtundzwanzig Kinder dasselbe Falsche schreiben, dann war der Lehrer falsch. Das habe ich der Frau Direktorin gesagt."
+      },
+      {
+       "wer": "ich",
+       "text": "Haben Sie die Kinder gefragt, warum?"
+      },
+      "Er richtet die Kreide aus, Stück für Stück, mit den Fingerspitzen.",
+      {
+       "wer": "kessler",
+       "text": "Nein. Fragen Sie nie eine Klasse. Sie antwortet."
+      }
+     ],
+     "gibt": [
+      "f_nie21"
+     ],
+     "wenn": [
+      "f_fehlerlos21"
+     ]
+    },
+    {
+     "id": "kessler_buch21",
+     "frage": "Darf ich einen Blick in Ihr Klassenbuch werfen?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Bitte sehr. Lesen Sie doch laut. Ich habe meine Lesebrille verlegt."
+      },
+      "Du schlägst es auf. Jeder Eintrag ist mit dickem Filzstift geschrieben, sechs Wörter auf einer ganzen Seite. Du liest den Montag vor. Er nickt bei jedem Wort, als hörte er ein Lied, das er mag.",
+      {
+       "wer": "kessler",
+       "text": "Sie lesen gut. Die Kinder auch. Das ist die beste Klasse im Vorlesen, die ich je hatte."
+      }
+     ],
+     "gibt": [
+      "f_vorlesen21"
+     ]
+    },
+    {
+     "id": "kessler_jahr21",
+     "frage": "Ist das Ihr letztes Jahr?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "So steht es in den Papieren. Ich habe mit einer sieben b angefangen, und ich höre mit einer auf. Dazwischen waren achtunddreißig Jahre. Es ging sehr schnell. Nur die Montage waren lang."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kessler",
+     "text": "Das kann ich von hier aus nicht beurteilen."
+    },
+    {
+     "wer": "kessler",
+     "text": "Fragen Sie das jemanden, der näher dran ist."
+    }
+   ],
+   "wenn": [
+    "!verhoer:v_prange21"
+   ]
+  },
+  {
+   "person": "prange",
+   "gruss": [
+    "Am Teetisch steht ein Mann mit Krawatte und Trainingsjacke. Um den Hals trägt er eine Trillerpfeife, und er rührt seinen Tee im Takt.",
+    {
+     "wer": "prange",
+     "text": "Prange, Latein und Sport. In beiden Fächern gilt dasselbe: Wer schummelt, läuft eine Runde."
+    }
+   ],
+   "themen": [
+    {
+     "id": "prange_fund21",
+     "frage": "Sie haben das Lösungsblatt gefunden?",
+     "zeilen": [
+      {
+       "wer": "prange",
+       "text": "Montag, sieben Uhr zehn. Auf dem Glas, mit dem Gesicht nach unten, wie ein ertappter Schüler. Der Fall ist klar. Clarus, clara, clarum."
+      }
+     ],
+     "wenn": [
+      "f_blatt21"
+     ]
+    },
+    {
+     "id": "prange_chor21",
+     "frage": "Auf dem Plan steht: „Lehrerchor, Herr Prange, Tenor.“",
+     "zeilen": [
+      "Er stellt die Tasse ab. Der Löffel klirrt noch ein bisschen nach.",
+      {
+       "wer": "prange",
+       "text": "Zweite Reihe. Man singt dort sehr diszipliniert."
+      },
+      {
+       "wer": "yildiz",
+       "text": "Er bewegt nur den Mund. Seit Februar stehe ich neben ihm. Es ist noch nie etwas herausgekommen."
+      },
+      {
+       "wer": "prange",
+       "text": "Diszipliniert, sagte ich."
+      }
+     ],
+     "gibt": [
+      "f_chor21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "prange",
+     "text": "Das steht in keiner Regel. Und was in keiner Regel steht, darüber rede ich erst nach dem Tee."
+    },
+    {
+     "wer": "prange",
+     "text": "Nihil. Das heißt nichts."
+    }
+   ],
+   "wenn": [
+    "!ereignis:beweis21"
+   ]
+  },
+  {
+   "person": "kessler",
+   "gruss": [
+    "Herr Kessler steht hinter dem Versuchstisch und zieht eine der Kugeln zurück. Klick. Auf der anderen Seite springt eine weg. Er sieht nicht hin. Er hört zu.",
+    {
+     "wer": "kessler",
+     "text": "Fünf Kugeln. Die mittleren tun so, als wäre nichts. Dabei geht alles durch sie hindurch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kessler_schrank_k21",
+     "frage": "Was ist in dem Schrank dort hinten?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Alte Optik. Linsen, Prismen. Und eine Brille, die ich vom Augenarzt habe. Für Angehörige, hat er gesagt. Ich habe keine Angehörigen. Also liegt sie da."
+      },
+      "Er sagt es so leicht, dass es dir erst nach einer Weile schwer vorkommt.",
+      {
+       "wer": "kessler",
+       "text": "Nehmen Sie sie ruhig. Es ist nichts Wichtiges."
+      }
+     ],
+     "gibt": [
+      "f_uebung21"
+     ],
+     "wenn": [
+      "ereignis:dritte21"
+     ]
+    },
+    {
+     "id": "kessler_luke_k21",
+     "frage": "Und die Luke da oben?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Undicht."
+      },
+      {
+       "wer": "ich",
+       "text": "Das Schild ist trocken."
+      },
+      {
+       "wer": "kessler",
+       "text": "Seit achtunddreißig Jahren. Man kann nicht vorsichtig genug sein."
+      }
+     ],
+     "wenn": [
+      "ereignis:dritte21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kessler",
+     "text": "Hören Sie? Klick. Mehr kann ich dazu nicht sagen."
+    },
+    {
+     "wer": "kessler",
+     "text": "Da müsste ich genauer hinsehen. Und das hat noch nie geholfen."
+    }
+   ],
+   "wenn": [
+    "ereignis:dritte21",
+    "!ereignis:walter21"
+   ],
+   "id": "kessler#2"
+  },
+  {
+   "person": "holger",
+   "gruss": [
+    "In der Werkstatt steht ein breiter Mann und leimt ein Stuhlbein. Seine Hände sind gelb bis zu den Handgelenken.",
+    {
+     "wer": "holger",
+     "text": "Vorsicht, Stufe. Ist noch feucht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "holger_gelb21",
+     "frage": "Sie streichen die Treppen gelb?",
+     "zeilen": [
+      {
+       "wer": "holger",
+       "text": "Nur die Kanten. Sieht man besser."
+      },
+      {
+       "wer": "ich",
+       "text": "Hat das jemand bestellt?"
+      },
+      "Er leimt schneller.",
+      {
+       "wer": "holger",
+       "text": "Es hat keiner was dagegen gesagt."
+      }
+     ],
+     "gibt": [
+      "f_gelb21"
+     ]
+    },
+    {
+     "id": "holger_walter21",
+     "frage": "Walter sagt, Sie sind ein guter Kerl.",
+     "zeilen": [
+      "Er hält inne. Der Leim tropft auf seinen Schuh.",
+      {
+       "wer": "holger",
+       "text": "Was sagt er sonst noch?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nichts."
+      },
+      {
+       "wer": "holger",
+       "text": "Das ist auch ein guter Kerl."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "holger",
+     "text": "Muss ich mir ansehen. Vielleicht kann man es leimen."
+    },
+    "Er hämmert. Es ist kein Nagel da, aber er hämmert."
+   ],
+   "wenn": [
+    "!f_foto21"
+   ]
+  },
+  {
+   "person": "holger",
+   "gruss": [
+    "Herr Matuschek sieht das Foto in deiner Hand. Er legt den Pinsel weg, und zwar in den Leim."
+   ],
+   "themen": [
+    {
+     "id": "holger_schluessel21",
+     "frage": "Haben Sie einen Schlüssel für die Luke?",
+     "zeilen": [
+      {
+       "wer": "holger",
+       "text": "Verloren. Vor Jahren. Gern."
+      },
+      {
+       "wer": "ich",
+       "text": "Gern?"
+      },
+      "Er wischt sich die Hände ab. Sie werden davon nur gleichmäßiger gelb.",
+      {
+       "wer": "holger",
+       "text": "Ich darf da nicht rauf. Hab ich mir selber verboten. Aber wenn Sie so ein Schloss aufkriegen, dann halt ich Ihnen die Leiter."
+      }
+     ],
+     "gibt": [
+      "m_erlaubt21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "holger",
+     "text": "Erst die Leiter. Dann der Rest."
+    }
+   ],
+   "wenn": [
+    "f_foto21",
+    "!ereignis:luke21"
+   ],
+   "id": "holger#2"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter sortiert am Schwarzen Brett die Schulpost. Er braucht dafür dreimal so lange wie sonst.",
+    {
+     "wer": "walter",
+     "text": "Ich warte nur. Vielleicht muss ja noch was zugestellt werden."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_guter_kerl21",
+     "frage": "Woher kennst du den Hausmeister?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Von mittwochs."
+      },
+      {
+       "wer": "ich",
+       "text": "Und was macht ihr mittwochs?"
+      },
+      {
+       "wer": "walter",
+       "text": "Das ist Postgeheimnis."
+      }
+     ]
+    },
+    {
+     "id": "walter_heft_w21",
+     "frage": "Ich habe das unterste Heft gesehen.",
+     "zeilen": [
+      "Walter setzt seine Dienstmütze ab. Das tut er sonst nur bei Beerdigungen und bei Suppe.",
+      {
+       "wer": "walter",
+       "text": "Vor neunzehn Jahren hab ich ihm ein Einschreiben gebracht. Er sollte unterschreiben. Er hat einen Igel gemalt. Ich hab gesagt: Das gilt nicht. Und da hat er angefangen zu weinen, so ein großer Mann."
+      },
+      {
+       "wer": "walter",
+       "text": "Einunddreißig war er. Ich hab gesagt: Mittwochs bin ich um vier fertig."
+      },
+      "Er setzt die Mütze wieder auf.",
+      {
+       "wer": "walter",
+       "text": "Mehr sag ich nicht. Den Rest muss er dir selber vorlesen."
+      }
+     ],
+     "gibt": [
+      "f_mittwoch21"
+     ],
+     "wenn": [
+      "f_heft21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Steht da ein Name drauf? Sonst kann ich es nicht zustellen."
+    },
+    {
+     "wer": "walter",
+     "text": "Da musst du den Empfänger fragen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:walter21"
+   ]
+  },
+  {
+   "person": "kessler",
+   "gruss": [
+    "Er steht an der Kurbel und fährt mit der Hand über das Blech. Seine Finger finden einen gemalten Stern und bleiben darauf liegen.",
+    {
+     "wer": "kessler",
+     "text": "Es riecht noch genauso. Nach Farbe, Staub und Apfelsaft. Einer hat immer verschüttet."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kessler_regel21",
+     "frage": "„Schwache Sterne sieht man nur, wenn man danebenschaut.“",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Das stimmt wirklich. In der Mitte ist das Auge im Dunkeln blind. Am Rand sieht es viel besser. Ich habe es ihnen beigebracht. Damals war es noch ein Trick."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kessler",
+     "text": "Setzen Sie sich doch. Da muss ein Hocker sein. Zwei Schritte links, wenn ihn keiner verrückt hat."
+    }
+   ],
+   "wenn": [
+    "ereignis:walter21",
+    "!raetsel:r_kessler21"
+   ],
+   "id": "kessler#3"
+  },
+  {
+   "person": "olejnik",
+   "gruss": [
+    "Hinter der Ausgabe steht eine Frau mit Haarnetz und zeigt mit dem Kochlöffel auf einen Topf.",
+    {
+     "wer": "olejnik",
+     "text": "Raten Sie mal, was es heute gibt!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "olejnik_raten21",
+     "frage": "Linsensuppe?",
+     "zeilen": [
+      {
+       "wer": "olejnik",
+       "text": "Riecht es so?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ja. Und ein bisschen angebrannt."
+      },
+      "Sie zieht den Topf sofort vom Herd. Dann sieht sie dich an, eine Sekunde zu lang.",
+      {
+       "wer": "olejnik",
+       "text": "Fünf Punkte. Die Kinder kriegen für so was Nachtisch. Die sind sehr gut. Die riechen einfach alles."
+      }
+     ],
+     "gibt": [
+      "f_raten21"
+     ]
+    },
+    {
+     "id": "olejnik_kuchen_o21",
+     "frage": "Ich habe Kuchen mitgebracht.",
+     "zeilen": [
+      {
+       "wer": "olejnik",
+       "text": "Zwei Bleche! Gott sei Dank mit Schild. Ich stell ihn kalt. Sechste Stunde?"
+      },
+      {
+       "wer": "ich",
+       "text": "Nach dem Gong. Hoffentlich."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "olejnik",
+     "text": "Dazu müsste ich erst mal kosten."
+    },
+    {
+     "wer": "olejnik",
+     "text": "Raten Sie ruhig noch mal!"
+    }
+   ],
+   "wenn": [
+    "!f_einzige21"
+   ]
+  },
+  {
+   "person": "olejnik",
+   "gruss": [
+    "Frau Olejnik wischt eine Stelle, die schon lange sauber ist."
+   ],
+   "themen": [
+    {
+     "id": "olejnik_einzige21",
+     "frage": "Herr Kessler glaubt, er ist hier der Einzige, der etwas versteckt.",
+     "zeilen": [
+      "Sie lacht. Dann hört sie auf und stützt sich auf den Kochlöffel.",
+      {
+       "wer": "olejnik",
+       "text": "Der arme Mann. Wissen Sie, was das da ist?"
+      },
+      "Neben dem Nachtisch steht eine alte Teedose mit einem Schlitz im Deckel. „Trinkgeld“ steht darauf. Es klappert kein bisschen.",
+      {
+       "wer": "olejnik",
+       "text": "Da ist noch nie ein Cent reingekommen. Aber Zettel. Den ersten hab ich selbst geschrieben, vor vier Jahren, weil ich es irgendwem sagen musste. Am nächsten Tag lag ein zweiter drin."
+      },
+      {
+       "wer": "ich",
+       "text": "Darf ich?"
+      },
+      {
+       "wer": "olejnik",
+       "text": "Unterschrieben hat keiner. Aber Sie haben ja heute schon alle getroffen."
+      }
+     ],
+     "gibt": [
+      "f_dose21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "olejnik",
+     "text": "Erst die Dose. Dann reden wir weiter."
+    }
+   ],
+   "wenn": [
+    "f_einzige21",
+    "!ereignis:brett21"
+   ],
+   "id": "olejnik#2"
+  },
+  {
+   "person": "sandig",
+   "gruss": [
+    "Frau Doktor Sandig übt etwas mit den Lippen. Es sieht aus wie eine Liste."
+   ],
+   "themen": [
+    {
+     "id": "sandig_zeit_s21",
+     "frage": "Wie viel Zeit habe ich noch?",
+     "zeilen": [
+      {
+       "wer": "sandig",
+       "text": "Bis zum Gong, mein Lieber. Er geht drei Minuten nach. Das ist mein Geschenk an die Schule, davon weiß keiner."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sandig",
+     "text": "Tragen Sie es ins Formular ein, mein Lieber. Dann ist es wenigstens irgendwo."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "sandig#2"
+  },
+  {
+   "person": "prange",
+   "gruss": [
+    {
+     "wer": "prange",
+     "text": "Ich denke nach. Das ist kein Lateinisch, das ist nur so."
+    }
+   ],
+   "themen": [
+    {
+     "id": "prange_mantel21",
+     "frage": "Er grüßt jeden Morgen Ihren Mantel, nicht wahr?",
+     "zeilen": [
+      {
+       "wer": "prange",
+       "text": "Seit Ostern. Erst war ich beleidigt. Dann habe ich einen Zettel an den Hut gesteckt. Ich dachte, es ist ein Witz unter Kollegen."
+      },
+      "Er sieht in seine Tasse.",
+      {
+       "wer": "prange",
+       "text": "Er hat den Zettel nie gelesen. Oder?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "prange",
+     "text": "Non liquet. Das heißt: Es ist noch nicht klar."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "prange#2"
+  },
+  {
+   "person": "yildiz",
+   "gruss": [
+    {
+     "wer": "yildiz",
+     "text": "Ich habe die richtige Halle gefunden! Ganz allein. Ich wollte zwar in den Keller, aber trotzdem."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yildiz_vorn21",
+     "frage": "Warum gibt Herr Kessler Ihnen alle Korrekturen?",
+     "zeilen": [
+      {
+       "wer": "yildiz",
+       "text": "Ich dachte, weil er mir vertraut. Oder weil ich langsam bin."
+      },
+      "Sie faltet den Lageplan zusammen und wieder auf.",
+      {
+       "wer": "yildiz",
+       "text": "Neulich habe ich für ihn an die Tafel geschrieben, und er hat gesagt: „Zu zweit sind wir ein ganzer Lehrer.“ Ich habe gelacht. Er nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yildiz",
+     "text": "Fragen Sie mich etwas Leichteres. Nur nicht nach dem Weg."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "yildiz#2"
+  },
+  {
+   "person": "nuri",
+   "gruss": [
+    {
+     "wer": "nuri",
+     "text": "Nuri hier. Wir haben gehört, was Sie für uns gemacht haben. Einstimmig bedankt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nuri_abstimmen21",
+     "frage": "Und wenn ihr noch einmal abstimmt?",
+     "zeilen": [
+      {
+       "wer": "nuri",
+       "text": "Worüber?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ob es besser ist, wenn er es weiß."
+      },
+      "Er schreibt es auf. Dann sieht er die Zeile lange an.",
+      {
+       "wer": "nuri",
+       "text": "Das ist der erste Antrag, vor dem ich Angst habe."
+      }
+     ],
+     "wenn": [
+      "f_kessler21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nuri",
+     "text": "Nuri hier. Vertagt."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "nuri#2"
+  },
+  {
+   "person": "carla",
+   "gruss": [
+    {
+     "wer": "carla",
+     "text": "Carla. Ich hab Bauchweh vom Lachen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "carla_weinen21",
+     "frage": "Was machst du, wenn etwas wirklich lustig ist?",
+     "zeilen": [
+      {
+       "wer": "carla",
+       "text": "Dann werd ich ganz still. Fragen Sie meine Mutter. Im Zirkus hat sie mal den Arzt geholt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Sie kichert in ihren Zopf."
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "carla#2"
+  },
+  {
+   "person": "bo",
+   "gruss": [
+    {
+     "wer": "bo",
+     "text": "Sind Sie jetzt eigentlich für uns oder gegen uns?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "bo_seite21",
+     "frage": "Für euch. Und für ihn.",
+     "zeilen": [
+      {
+       "wer": "bo",
+       "text": "Geht denn beides?"
+      },
+      {
+       "wer": "ich",
+       "text": "Das ist eine gute Frage."
+      },
+      {
+       "wer": "bo",
+       "text": "Finden Sie?"
+      },
+      "Zum ersten Mal sieht er zufrieden aus."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bo",
+     "text": "Wer weiß das schon?"
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "bo#2"
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    {
+     "wer": "jette",
+     "text": "Jette. Ich setz sie jetzt einfach ab. Dann ist es nicht gelogen."
+    },
+    "Sie nimmt die Brille ab und stößt sofort ihren Becher um."
+   ],
+   "themen": [
+    {
+     "id": "jette_august21",
+     "frage": "Du hattest mir geschrieben, ich soll nicht fragen.",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Ja. Und Sie haben trotzdem Kuchen mitgebracht."
+      },
+      "Sie überlegt.",
+      {
+       "wer": "jette",
+       "text": "Ich wollte, dass Sie kommen. Ich durfte es nur nicht sagen."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Wer hat das gesagt? Ach so, Sie."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "jette#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich sag immer noch nichts. Aber ich sag’s jetzt viel lieber nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_umschlag_m21",
+     "frage": "Was war das für ein Umschlag auf deinem Tisch?",
+     "zeilen": [
+      "Er schiebt ihn unter das Heft.",
+      {
+       "wer": "milo",
+       "text": "Der ist für Hamburg. Den zeig ich Ihnen nachher. Vielleicht."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_daneben21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Fragen Sie was anderes. Ich halt das schon aus."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "fritzi",
+   "gruss": [
+    "Fritzi legt gerade ein Stück Kreide links aufs Pult. Dann schiebt sie es noch einen Finger breit weiter nach links."
+   ],
+   "themen": [
+    {
+     "id": "fritzi_kreide21",
+     "frage": "Du legst sie ihm immer an dieselbe Stelle.",
+     "zeilen": [
+      "Sie nickt. Dann hält sie einen Finger hoch, dann drei, dann macht sie eine große Bewegung über alles. Du verstehst sofort. Seit einem Jahr, drei Stück, jeden Tag."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Fritzi lächelt. Die Antwort ist nein, aber ein sehr nettes."
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "fritzi#2"
+  },
+  {
+   "person": "kasimir",
+   "gruss": [
+    {
+     "wer": "kasimir",
+     "text": "Hick. Immer, hick, noch."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kasimir_erschrecken21",
+     "frage": "Soll ich dich mal erschrecken?",
+     "zeilen": [
+      {
+       "wer": "kasimir",
+       "text": "Hat Herr Prange schon, hick. Mit einer Klassen, hick, arbeit."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kasimir",
+     "text": "Hick. Tschuldi, hick."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "kasimir#2"
+  },
+  {
+   "person": "mailin",
+   "gruss": [
+    {
+     "wer": "mailin",
+     "text": "Mai-Lin. Es zieht zu. Ich bin bei achtundfünfzig."
+    }
+   ],
+   "themen": [
+    {
+     "id": "mailin_vorlesen_m21",
+     "frage": "Auf dem Plan steht, du liest vor.",
+     "zeilen": [
+      {
+       "wer": "mailin",
+       "text": "Ich sag das Wetter an. Dann weiß er, wo das Fenster ist. Er dreht sich dann immer so nett dahin."
+      }
+     ],
+     "wenn": [
+      "f_dienst21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "mailin",
+     "text": "Kleinen Moment. Das wird gerade ein Elefant."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "mailin#2"
+  },
+  {
+   "person": "oskar",
+   "gruss": [
+    "Oskar faltet Butterbrotpapier. Es raschelt sehr gut."
+   ],
+   "themen": [
+    {
+     "id": "oskar_rascheln21",
+     "frage": "Du raschelst, wenn jemand im Weg steht.",
+     "zeilen": [
+      "Er schluckt hinunter. Es ist das erste Mal heute, dass sein Mund leer ist.",
+      {
+       "wer": "oskar",
+       "text": "Anfangs hatte ich gar keinen Hunger. Jetzt hab ich vier Kilo mehr. Ich mach’s aber gern."
+      }
+     ],
+     "wenn": [
+      "f_dienst21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    "Oskar beißt schnell wieder ab."
+   ],
+   "wenn": [
+    "verhoer:v_prange21",
+    "!ereignis:gong21"
+   ],
+   "id": "oskar#2"
+  },
+  {
+   "person": "holger",
+   "gruss": [
+    "Herr Matuschek hält die Leiter fest. Oben ist längst niemand mehr."
+   ],
+   "themen": [
+    {
+     "id": "holger_leiter21",
+     "frage": "Sie können jetzt loslassen.",
+     "zeilen": [
+      {
+       "wer": "holger",
+       "text": "Lieber noch nicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "holger",
+     "text": "Ich steh hier nur. Das kann ich gut."
+    }
+   ],
+   "wenn": [
+    "ereignis:luke21",
+    "!ereignis:walter21"
+   ],
+   "id": "holger#3"
+  },
+  {
+   "person": "holger",
+   "gruss": [
+    "Herr Matuschek liest. Er hält das Blatt mit beiden Händen und bewegt die Lippen."
+   ],
+   "themen": [
+    {
+     "id": "holger_angst_h21",
+     "frage": "Haben Sie Angst vor dem Vorlesen?",
+     "zeilen": [
+      {
+       "wer": "holger",
+       "text": "Ich hab mal eine Heizung repariert, die war kurz vorm Platzen. Da war ich ruhiger."
+      }
+     ],
+     "wenn": [
+      "ereignis:walter21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "holger",
+     "text": "Gleich. Ich hab die Zeile verloren."
+    }
+   ],
+   "wenn": [
+    "ereignis:walter21",
+    "!ereignis:gong21"
+   ],
+   "id": "holger#4"
+  },
+  {
+   "person": "kessler",
+   "gruss": [
+    "Er hört dich kommen und dreht den Kopf ein wenig zur Seite. Jetzt weißt du, warum. So sieht er dich am besten."
+   ],
+   "themen": [
+    {
+     "id": "kessler_schwarzbrett21",
+     "frage": "Haben Sie die fünf am Schwarzen Brett gehört?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Jedes Wort. Volker singt nicht. Dabei habe ich ihn bei jedem Konzert gelobt."
+      },
+      "Er reibt sich die Nasenwurzel.",
+      {
+       "wer": "kessler",
+       "text": "Er hat sich jedes Mal bedankt. Er hätte doch etwas sagen können."
+      },
+      "Er hört den Satz noch, als er schon vorbei ist. Man sieht es ihm an."
+     ],
+     "wenn": [
+      "ereignis:brett21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kessler",
+     "text": "Einen Augenblick. Ich denke gerade an etwas anderes."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_kessler21",
+    "!ereignis:gong21"
+   ],
+   "id": "kessler#4"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "So ein Kinderrad hat keine Bremse, wenn man mit den Knien am Lenker hängt. Ich hab geklingelt. Den ganzen Berg runter."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_gelesen21",
+     "frage": "Weißt du, was in der unteren Hälfte steht?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Ich lese keine fremde Post. Ich hab nur gesehen, dass Holger beim Lesen nicht gestockt hat. Nicht ein einziges Mal. Außer am Schluss."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Zustellen kann ich. Verstehen musst du."
+    }
+   ],
+   "wenn": [
+    "ereignis:walter21",
+    "!ereignis:gong21"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "kessler",
+   "gruss": [
+    {
+     "wer": "kessler",
+     "text": "Kommen Sie ruhig näher. Sie sind die Detektei. Sie haben feuchte Schuhe und stehen immer ein bisschen links."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kessler_teilen21",
+     "frage": "Neunundzwanzig Stück Kuchen, achtundzwanzig Kinder und acht Erwachsene. Wie teilt man das?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Klasse? Was wollt ihr?"
+      },
+      "Es ist das erste Mal seit achtunddreißig Jahren. Achtundzwanzig Antworten kommen auf einmal. Eine davon ist: „Die Hälfte abgeben!“ Also bekommt jeder Erwachsene ein halbes Stück, und wer keins hat, bekommt noch eins von Oskar.",
+      {
+       "wer": "kessler",
+       "text": "Es geht nicht auf. Aber es schmeckt. Das ist Mathematik auf Klassenfahrt."
+      }
+     ],
+     "gibt": [
+      "m_kuchen21"
+     ]
+    },
+    {
+     "id": "kessler_gehen21",
+     "frage": "Bleiben Sie?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Bis zum Sommer. Dann bin ich fünfundsechzig, und es ist ein richtiger Abschied und kein halber. Frau Yildiz schreibt, die Kinder lesen, ich frage. So machen wir das."
+      }
+     ]
+    },
+    {
+     "id": "kessler_damals21",
+     "frage": "Was hätten Sie gemacht, wenn Sie den ganzen Brief gehabt hätten?",
+     "zeilen": [
+      "Er denkt lange nach.",
+      {
+       "wer": "kessler",
+       "text": "Dasselbe. Nur lauter gelacht. Auf jedem Foto."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kessler",
+     "text": "Lesen Sie es mir vor. Ich höre gern zu."
+    },
+    {
+     "wer": "kessler",
+     "text": "Fragen Sie die Klasse. Sie antwortet. Das ist das Gute daran."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "kessler#5"
+  },
+  {
+   "person": "holger",
+   "gruss": [
+    "Herr Matuschek sitzt auf einem Schultisch und hält ein halbes Stück Kuchen. Er sieht aus wie jemand, der eine Heizung überlebt hat."
+   ],
+   "themen": [
+    {
+     "id": "holger_wie_wars21",
+     "frage": "Wie war es?",
+     "zeilen": [
+      {
+       "wer": "holger",
+       "text": "Bei „behalten“ hab ich gedacht, ich kipp um. Ist ein langes Wort."
+      },
+      "Er bricht ein Stück ab und gibt es Milo, der gerade vorbeikommt.",
+      {
+       "wer": "holger",
+       "text": "Der Streifen, den dürfen Sie behalten. Ich brauch den nicht mehr. Ich kann jetzt unterschreiben."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "holger",
+     "text": "Moment. Ich kau."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "holger#5"
+  },
+  {
+   "person": "sandig",
+   "gruss": [
+    {
+     "wer": "sandig",
+     "text": "Mein L… Sagen Sie mir noch einmal Ihren Namen. Ich vergesse ihn. Aber ich möchte ihn wenigstens einmal gehört haben."
+    }
+   ],
+   "themen": [
+    {
+     "id": "sandig_fahrt_s21",
+     "frage": "Fährt die sieben b nach Hamburg?",
+     "zeilen": [
+      {
+       "wer": "sandig",
+       "text": "Selbstverständlich. Das Schulamt hat das Formular schon. Sie haben zurückgefragt, was für ein Apfelkuchen."
+      }
+     ]
+    },
+    {
+     "id": "sandig_zettel_s21",
+     "frage": "Und das Schwarze Brett?",
+     "zeilen": [
+      {
+       "wer": "sandig",
+       "text": "Gehen Sie nachher vorbei. Es ist kein Platz mehr. Ein Kind aus der fünften hat geschrieben: „Ich kann nicht pfeifen.“ Volker übt jetzt mit ihm. Volker! Haben Sie das gehört?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "sandig",
+     "text": "Das schreibe ich mir auf. Und dann schreibe ich mir auf, wo."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "sandig#3"
+  },
+  {
+   "person": "prange",
+   "gruss": [
+    "Herr Prange steht vor Hamburg und putzt sich die Nase, sehr diszipliniert."
+   ],
+   "themen": [
+    {
+     "id": "prange_guten_morgen21",
+     "frage": "Haben Sie schon mit Herrn Kessler gesprochen?",
+     "zeilen": [
+      {
+       "wer": "prange",
+       "text": "Er hat zu mir gesagt: „Guten Morgen, Herr Prange.“ Um halb zwei. Ich habe gesagt: „Guten Morgen, Herr Kessler. Ich bin der ohne Kleiderbügel.“"
+      },
+      {
+       "wer": "prange",
+       "text": "Der Ablativ entfällt übrigens. Bis Donnerstag."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "prange",
+     "text": "Habeo. Ich habe. Nämlich einen halben Kuchen."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "prange#3"
+  },
+  {
+   "person": "yildiz",
+   "gruss": [
+    {
+     "wer": "yildiz",
+     "text": "Vorhin hat einer „Guten Morgen, Frau Yildiz“ gesagt. Mittags! Ich habe mich noch nie so gefreut."
+    }
+   ],
+   "themen": [
+    {
+     "id": "yildiz_gemeldet21",
+     "frage": "Tut es Ihnen leid, dass Sie es gemeldet haben?",
+     "zeilen": [
+      {
+       "wer": "yildiz",
+       "text": "Ja. Und nein. Nächstes Mal frage ich vorher. Aber dann hätte ja nie jemand die Luke aufgemacht."
+      },
+      "Zwei Mädchen kleben ihr rote Pfeile auf den Lageplan. „Folgen Sie einfach uns“, sagt die eine."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "yildiz",
+     "text": "Das steht bestimmt am Schwarzen Brett. Es ist geradeaus. Glaube ich."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "yildiz#3"
+  },
+  {
+   "person": "olejnik",
+   "gruss": [
+    {
+     "wer": "olejnik",
+     "text": "Apfel, Zimt und Butter. Nicht geraten! Carla hat es mir gesagt."
+    }
+   ],
+   "themen": [
+    {
+     "id": "olejnik_nase21",
+     "frage": "Die Kinder riechen jetzt für Sie?",
+     "zeilen": [
+      {
+       "wer": "olejnik",
+       "text": "Das haben sie schon immer gemacht. Aber jetzt gibt es einen Dienstplan. Nasendienst, zwei Mann, große Pause."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "olejnik",
+     "text": "Essen Sie erst mal auf."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "olejnik#3"
+  },
+  {
+   "person": "nuri",
+   "gruss": [
+    {
+     "wer": "nuri",
+     "text": "Nuri hier. Dreizehn Uhr vierundvierzig, kein Geheimnis mehr auf der Tagesordnung."
+    }
+   ],
+   "themen": [
+    {
+     "id": "nuri_protokoll_n21",
+     "frage": "Was schreibst du jetzt ins Protokoll?",
+     "zeilen": [
+      {
+       "wer": "nuri",
+       "text": "„Aufgabe fünf: zweihundertvierundzwanzig.“ Mehr nicht. Das reicht."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "nuri",
+     "text": "Fürs Protokoll: Mund voll."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "nuri#3"
+  },
+  {
+   "person": "carla",
+   "gruss": [
+    {
+     "wer": "carla",
+     "text": "Carla. Morgen zieh ich Gelb an. Nur um zu gucken, was er macht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "carla_gelb_c21",
+     "frage": "Und was wird er machen?",
+     "zeilen": [
+      {
+       "wer": "carla",
+       "text": "Fragen, wer ich bin. Und dann sag ich’s ihm."
+      },
+      "Sie ist ganz still dabei. Offenbar findet sie das wirklich lustig."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "carla",
+     "text": "Hihi. Nein, Moment. Das war echt."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "carla#3"
+  },
+  {
+   "person": "bo",
+   "gruss": [
+    {
+     "wer": "bo",
+     "text": "Ich kann jetzt auch Sätze."
+    }
+   ],
+   "themen": [
+    {
+     "id": "bo_saetze_b21",
+     "frage": "Sag noch einen.",
+     "zeilen": [
+      {
+       "wer": "bo",
+       "text": "Der Kuchen ist gut."
+      },
+      "Er horcht dem Satz nach.",
+      {
+       "wer": "bo",
+       "text": "War das richtig so?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "bo",
+     "text": "Das weiß ich nicht. … Schon wieder einer!"
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "bo#3"
+  },
+  {
+   "person": "jette",
+   "gruss": [
+    "Jette putzt ihre Brille mit dem Regenjackenzipfel und setzt sie auf, sodass es alle sehen.",
+    {
+     "wer": "jette",
+     "text": "Gefunden!"
+    }
+   ],
+   "themen": [
+    {
+     "id": "jette_kapitaenin21",
+     "frage": "Freust du dich auf Hamburg?",
+     "zeilen": [
+      {
+       "wer": "jette",
+       "text": "Klar. Ich setz mich neben Milo. Der muss mir dann alles zeigen, wo er war. Er sagt, er zeigt mir auch was, wo er noch nicht war."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "jette",
+     "text": "Psst. Ich hab noch ein Stück in der Kapuze."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "jette#3"
+  },
+  {
+   "person": "fritzi",
+   "gruss": [
+    {
+     "wer": "fritzi",
+     "text": "Hallo. Entschuldigung, dass ich vorhin nichts gesagt habe. Der Ball war Absicht. Mögen Sie Tischtennis? Ich mag Tischtennis. Und Kuchen. Und den Saturn."
+    }
+   ],
+   "themen": [
+    {
+     "id": "fritzi_redest21",
+     "frage": "Du redest ja.",
+     "zeilen": [
+      {
+       "wer": "fritzi",
+       "text": "Ich hatte mir alles aufgespart."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "fritzi",
+     "text": "Dazu könnte ich jetzt sehr viel sagen."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "fritzi#3"
+  },
+  {
+   "person": "kasimir",
+   "gruss": [
+    {
+     "wer": "kasimir",
+     "text": "Er ist weg! Fünf Tage hatte ich den. Ich vermisse ihn fast."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kasimir_weg21",
+     "frage": "Was hat geholfen?",
+     "zeilen": [
+      {
+       "wer": "kasimir",
+       "text": "Dass es raus ist, glaub ich. Mein Opa sagt immer, man muss die Luft anhalten. Das war genau falsch."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kasimir",
+     "text": "Keine Ahnung. Oh! Das ging ganz glatt."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "kasimir#3"
+  },
+  {
+   "person": "mailin",
+   "gruss": [
+    {
+     "wer": "mailin",
+     "text": "Es klart auf. Hinter der letzten Wolke kommt gar nichts mehr."
+    }
+   ],
+   "themen": [
+    {
+     "id": "mailin_klar21",
+     "frage": "Dann ist heute Abend freie Sicht.",
+     "zeilen": [
+      "Sie sieht dich an. Dann sieht sie zur Decke, als könnte sie schon hindurchsehen.",
+      {
+       "wer": "mailin",
+       "text": "Sagen Sie das mal laut. Da vorn."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "mailin",
+     "text": "Ich zähl jetzt Leute."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "mailin#3"
+  },
+  {
+   "person": "oskar",
+   "gruss": [
+    {
+     "wer": "oskar",
+     "text": "Wollen Sie noch? Ich hab irgendwie gar keinen Hunger mehr."
+    }
+   ],
+   "themen": [
+    {
+     "id": "oskar_satt21",
+     "frage": "Das ist ja ein großer Tag.",
+     "zeilen": [
+      {
+       "wer": "oskar",
+       "text": "Ich glaub, ich ess morgen nur ein Brot."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "oskar",
+     "text": "Mit leerem Mund ist das viel schwieriger."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "oskar#3"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Hast du gehört, wie er gelesen hat? Ohne den Finger! Zum Schluss ohne den Finger."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_mittwoch_w21",
+     "frage": "Und was machst du jetzt mittwochs?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Er hat gesagt, er liest mir vor. Meine Augen sind ja auch nicht mehr die besten."
+      },
+      "Er putzt sich die Mütze. Es ist nichts dran."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Zugestellt. Alle zwei Hälften."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:nacht21"
+   ],
+   "id": "walter#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Ich darf wieder mit Ihnen reden. Ich weiß bloß nicht, wo ich anfangen soll."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_zettel_m21",
+     "frage": "Mit dem Umschlag für Hamburg vielleicht?",
+     "zeilen": [
+      "Er zieht ihn unter dem Heft hervor. Er ist schon ganz weich an den Ecken.",
+      {
+       "wer": "milo",
+       "text": "Mama muss unterschreiben. Es steht drauf, wohin es geht. Seit drei Wochen ist das ganz unten in meiner Tasche. Unter der Banane."
+      },
+      {
+       "wer": "ich",
+       "text": "Sie weiß doch, dass du nach Hamburg willst."
+      },
+      {
+       "wer": "milo",
+       "text": "Ja. Aber wenn ich ihr das gebe, dann ist es kein Wollen mehr."
+      }
+     ],
+     "gibt": [
+      "m_zettel_m21"
+     ],
+     "wenn": [
+      "m_kuchen21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Warten Sie. Ich frag erst mal jemand anderen."
+    }
+   ],
+   "wenn": [
+    "ereignis:saetze21",
+    "!ereignis:milo21"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    {
+     "wer": "milo",
+     "text": "Der da ist schwach. Da muss man danebengucken."
+    }
+   ],
+   "themen": [
+    {
+     "id": "milo_zucker21",
+     "frage": "Hast du den Zettel hingelegt?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Neben den Zucker. Sie hat ihn schon gesehen. Sie hat ihn nur noch nicht angefasst."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:nacht21",
+    "!ereignis:schluss21"
+   ],
+   "id": "milo#4"
+  },
+  {
+   "person": "holger",
+   "gruss": [
+    {
+     "wer": "holger",
+     "text": "Da oben, der orange. Das war meiner."
+    }
+   ],
+   "themen": [
+    {
+     "id": "holger_stern_h21",
+     "frage": "Der mit dem Igel?",
+     "zeilen": [
+      {
+       "wer": "holger",
+       "text": "Den hat er nie verbessert. Dabei ist der viel zu groß."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "ereignis:nacht21",
+    "!ereignis:schluss21"
+   ],
+   "id": "holger#6"
+  },
+  {
+   "person": "kessler",
+   "gruss": [
+    "Er hat beide Hände auf dem Rohr liegen, als wäre es ein Pferd.",
+    {
+     "wer": "kessler",
+     "text": "Ist sie offen? Es ist kälter geworden. Also ist sie offen."
+    }
+   ],
+   "themen": [
+    {
+     "id": "kessler_durchsehen21",
+     "frage": "Wollen Sie nicht als Erster hindurchsehen?",
+     "zeilen": [
+      {
+       "wer": "kessler",
+       "text": "Ich? Was soll ich denn da sehen?"
+      }
+     ],
+     "gibt": [
+      "m_ende21"
+     ],
+     "wenn": [
+      "m_kuppel21"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "kessler",
+     "text": "Hören Sie das? Siebenunddreißig Leute, die nichts sagen. Und diesmal ist es schön."
+    }
+   ],
+   "wenn": [
+    "ereignis:nacht21",
+    "!ereignis:schluss21"
+   ],
+   "id": "kessler#6"
+  }
+ ],
+ "verhoere": [
+  {
+   "id": "v_prange21",
+   "person": "prange",
+   "titel": "Betrug ist Betrug",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "prange",
+       "text": "Das Blatt lag offen da. Jedes Kind konnte daran vorbeigehen. Fiat iustitia."
+      }
+     ],
+     "hilfe": "Wann wurde die Arbeit geschrieben, und wo war da das Lösungsblatt?",
+     "behauptungen": [
+      {
+       "text": "Sie haben das Blatt vor der Arbeit gesehen.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Wann denn sonst? Danach nützt es ja nichts."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "prange",
+         "text": "Zwölf Uhr zehn. … Das ist meine Handschrift. Die Arbeit war um halb zehn vorbei. Quod non est in actis. Hm."
+        }
+       ],
+       "bricht": [
+        "f_schrank21"
+       ]
+      },
+      {
+       "text": "Ich habe das Blatt am Montag gefunden.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Sieben Uhr zehn. Ich bin immer der Erste. Außer dem Hausmeister."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Für den Schrank bin ich verantwortlich.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Seit elf Jahren. Es ist noch nie etwas weggekommen. Einmal kam etwas dazu, ein Kuchen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "prange",
+       "text": "Dann eben voneinander! Das gibt es seit den alten Römern."
+      }
+     ],
+     "hilfe": "Was wäre in den Arbeiten noch gleich, wenn sie abgeschrieben hätten?",
+     "behauptungen": [
+      {
+       "text": "Bei den Römern stand darauf eine Runde um das Forum.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Das habe ich so ähnlich gelesen. Oder ich habe es mir gewünscht."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Die Arbeiten sind alle gleich.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Vierundachtzig, vierundachtzig, vierundachtzig. Wie im Chor."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "prange",
+         "text": "Lauter verschiedene Fehler. Der eine kann keine Brüche, die andere keine Kommas. … Das schreibt keiner ab. So dumm ist nicht einmal ein Betrüger."
+        }
+       ],
+       "bricht": [
+        "f_gleich21"
+       ]
+      },
+      {
+       "text": "Frau Yildiz war die ganze Zeit im Raum.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Wenn es der richtige Raum war."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "prange",
+       "text": "Also gut. Sie konnten es nicht. Eine ganze Klasse, die das kleine Einmaleins nicht kann. Das ist fast noch schlimmer."
+      }
+     ],
+     "hilfe": "Was stand auf den Zetteln in der Tonne?",
+     "behauptungen": [
+      {
+       "text": "Die Kinder kannten die richtige Zahl nicht.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Offensichtlich nicht. Sonst hätten sie sie ja hingeschrieben."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "prange",
+         "text": "Achtundzwanzigmal richtig. Und durchgestrichen. Mit Lineal! … Dann haben sie sich ja alle absichtlich schlechter gemacht. Das ist das Gegenteil von Betrug. Dafür habe ich gar kein Wort."
+        }
+       ],
+       "bricht": [
+        "f_wussten21"
+       ]
+      },
+      {
+       "text": "Ich habe noch nie eine Aufgabe absichtlich falsch gemacht.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Wozu auch? Unabsichtlich ging es immer gut genug."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "In der sieben b hat noch nie jemand gepetzt.",
+       "mehr": [
+        {
+         "wer": "prange",
+         "text": "Leider. Ich hatte auf den mit dem Käsebrot gehofft."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "ereignis:beweis21"
+   ],
+   "falsch": [
+    {
+     "wer": "prange",
+     "text": "Das wäre im Lateinischen ein anderer Fall."
+    },
+    {
+     "wer": "prange",
+     "text": "Foul. Bitte noch einmal vom Anstoß."
+    }
+   ],
+   "abbruch": [
+    "Er pfeift ab und läuft eine Runde um die Halle. Danach ist er wieder zu sprechen."
+   ],
+   "ende": [
+    "Herr Prange sieht das Lösungsblatt an, erst von vorn, dann von hinten. Dann faltet er es zusammen, sehr klein.",
+    {
+     "wer": "prange",
+     "text": "Wenn es kein Betrug ist, was ist es dann?"
+    },
+    {
+     "wer": "ich",
+     "text": "Das weiß ich noch nicht. Sie machen es für jemanden."
+    },
+    {
+     "wer": "sandig",
+     "text": "Für wen denn, mein Lieber?"
+    },
+    "Der Gong hängt neben der Treppe. Alle vier seht ihr hin, als könnte er es sagen.",
+    {
+     "wer": "sandig",
+     "text": "Ich habe es dem Schulamt für heute versprochen. Bis nach der sechsten Stunde halte ich still. Länger kann ich nicht stillhalten."
+    }
+   ]
+  },
+  {
+   "id": "v_holger21",
+   "person": "holger",
+   "titel": "Der Mann an der Leiter",
+   "geduld": 5,
+   "runden": [
+    {
+     "auftakt": [
+      {
+       "wer": "holger",
+       "text": "Die Leiter wackelt. Muss ich leimen. Haben Sie da oben was angefasst?"
+      }
+     ],
+     "hilfe": "Wer kopiert nachts, und warum so groß?",
+     "behauptungen": [
+      {
+       "text": "Am Kopierer war ich nicht.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Der ist für Lehrer. Ich mach nur den Papierstau weg."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "holger",
+         "text": "Gelb. … Die Farbe kriegt man einfach nicht ab. Ja. Ich kopier ihm nachts alles groß. Alles, was in seinem Fach liegt. Da war wohl auch das Lösungsblatt dabei."
+        }
+       ],
+       "bricht": [
+        "f_dreifach21"
+       ]
+      },
+      {
+       "text": "Die Leiter hält noch.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Die hält, solange ich dran bin."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich streiche die Stufen, weil noch Farbe da ist.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Vierzig Eimer. Falsch bestellt. Hab mich beim Bestellen vermalt."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "holger",
+       "text": "Einer muss ihm ja helfen. Ich hab’s als Erster gemerkt. Er hat mich gegrüßt, da war ich noch gar nicht um die Ecke."
+      }
+     ],
+     "hilfe": "Auf den Reparaturzetteln steht nie ein Wort von ihm.",
+     "behauptungen": [
+      {
+       "text": "Mir ist es aufgefallen, weil er so freundlich zu meinem Besen war.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Der hat noch nie so viel Lob gekriegt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Ich weiß nicht, wie es ist, wenn man etwas versteckt.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Ich hab nichts zu verstecken. Steht alles auf meinen Zetteln."
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "holger",
+         "text": "Da steht nichts. Stimmt. Da steht kein einziges Wort. … Bis ich einunddreißig war, hab ich gemalt. Immer hatte ich grade die Brille nicht dabei. Ich hab gar keine Brille."
+        }
+       ],
+       "bricht": [
+        "f_zettel21"
+       ]
+      },
+      {
+       "text": "Zeichnen geht schneller als Schreiben.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Ein Fenster malt man in vier Strichen. Schreiben Sie das mal!"
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    },
+    {
+     "auftakt": [
+      {
+       "wer": "holger",
+       "text": "Und das da oben, das geht mich nichts an. Das war eine andere Klasse."
+      }
+     ],
+     "hilfe": "Wer sollte Herrn Kessler damals den Brief bringen?",
+     "behauptungen": [
+      {
+       "text": "Oben ist es trocken. Das weiß ich.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Von außen, vom Dach. Ich guck da nur, dass kein Regen reinkommt."
+        }
+       ],
+       "bruch": []
+      },
+      {
+       "text": "Den Brief habe ich nie gesehen.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Was für einen Brief?"
+        }
+       ],
+       "bruch": [
+        {
+         "wer": "holger",
+         "text": "Den Spruch hat Ingrid gemalt. … Ich hatte ihn in der Hand. Einen Abend lang. Ich war der Igel. Meine Haare standen so ab."
+        }
+       ],
+       "bricht": [
+        "f_traeger21"
+       ]
+      },
+      {
+       "text": "Herr Kessler war mein bester Lehrer.",
+       "mehr": [
+        {
+         "wer": "holger",
+         "text": "Das können Sie aufschreiben. Mit meinem Namen."
+        }
+       ],
+       "bruch": []
+      }
+     ]
+    }
+   ],
+   "wenn": [
+    "f_zettel21",
+    "f_heft21",
+    "f_oben21",
+    "f_traeger21"
+   ],
+   "gibt": [
+    "f_streifen21"
+   ],
+   "falsch": [
+    {
+     "wer": "holger",
+     "text": "Da müssen Sie woanders klopfen. Das ist eine tragende Wand."
+    },
+    {
+     "wer": "holger",
+     "text": "Passt nicht. Falsches Gewinde."
+    }
+   ],
+   "abbruch": [
+    "Er geht die Leiter leimen und kommt mit einem Tee für dich zurück. „Noch mal von vorn“, sagt er. „Ich lauf ja nicht weg.“"
+   ],
+   "ende": [
+    "Er setzt sich auf die unterste Sprosse. Für einen Moment ist er zwölf.",
+    {
+     "wer": "holger",
+     "text": "Jeder hatte einen Satz druntergeschrieben. Siebenundzwanzig schöne Sätze. Und dann meiner. Mit sieben Fehlern. Ich konnt es sehen, dass es falsch ist. Nur nicht, wo."
+    },
+    {
+     "wer": "holger",
+     "text": "Am Abend hab ich meine Oma besucht, im Haus am Hang. Auf dem Flur saß eine Frau mit einer Brille, die nicht schlafen konnte. Die hat den Brief gelesen, ganz langsam. Und dann hat sie gefragt: „Möchtest du, dass die untere Hälfte wegbleibt?“"
+    },
+    "Er dreht einen Schraubenzieher zwischen den gelben Fingern.",
+    {
+     "wer": "holger",
+     "text": "Ich hab genickt. Ich dachte, dann fehlt nur mein Satz. Ich konnt ja nicht lesen, was oben übrig bleibt."
+    },
+    {
+     "wer": "ich",
+     "text": "Und wann haben Sie es gelesen?"
+    },
+    {
+     "wer": "holger",
+     "text": "Vor sieben Jahren kam das hier mit der Post. Der erste Brief, den ich ganz allein aufgemacht hab. Und dann ist da ein Bild drauf. Mein eigenes."
+    }
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_arbeiten21",
+   "art": "gitter",
+   "titel": "Fünf Blätter, fünf Kinder",
+   "text": [
+    "Die Namen fehlen. Aber wer rechnet, verrät sich. Wer hat welches Blatt geschrieben?"
+   ],
+   "hilfen": [
+    "Ein Blatt antwortet nur mit Fragen.",
+    "Wer Schluckauf hat, schreibt nicht gerade."
+   ],
+   "geloest": [
+    "Aufgabe eins, zwei, drei: lauter verschiedene Fehler. Oskar kann keine Brüche, Bo traut sich nicht über zwanzig. Aber bei Aufgabe fünf sind sie sich einig. Vierundachtzig, fünfmal, sehr ordentlich geschrieben. Die ordentlichste Zahl auf jedem Blatt."
+   ],
+   "gibt": [
+    "f_gleich21"
+   ],
+   "links": [
+    "Nuri",
+    "Carla",
+    "Bo",
+    "Oskar",
+    "Kasimir"
+   ],
+   "rechts": [
+    "Am Rand steht: „Neun Uhr vierzehn. Beginn Aufgabe drei.“",
+    "Neben Aufgabe fünf ist ein lachendes Gesicht, sonst nirgends.",
+    "„Könnte es neunzehn sein?“",
+    "Zwei Fettflecke und der Abdruck einer Gurkenscheibe.",
+    "Alle paar Wörter macht der Stift einen Sprung nach oben."
+   ],
+   "hinweise": [
+    "Nuri schreibt Protokoll, auch wenn ihn keiner darum bittet.",
+    "Carla muss lachen, sobald es ernst wird.",
+    "Bo hat herausgefunden, dass eine Frage keine Lüge sein kann.",
+    "Oskar hat immer drei Pausenbrote dabei.",
+    "Kasimir hat seit Donnerstag Schluckauf."
+   ]
+  },
+  {
+   "id": "r_kopierer21",
+   "art": "handgriff",
+   "titel": "Unter der Klappe",
+   "text": [],
+   "hilfen": [
+    "Drei Dinge liegen offen da.",
+    "Neben der Taste ist etwas sehr klein. Nimm die Lupe."
+   ],
+   "geloest": [
+    "Jemand kopiert hier etwas, und zwar dreimal so groß, wie es sein müsste. Einem Dieb wäre klein lieber."
+   ],
+   "gibt": [
+    "f_dreifach21"
+   ],
+   "szene": {
+    "titel": "Unter der Klappe",
+    "auftrag": "Wer war zuletzt am Kopierer? Such das Glas ab.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "funde": [
+     {
+      "was": "papiere",
+      "x": 33,
+      "y": 40,
+      "gross": 1.2,
+      "dreh": -6,
+      "sicht": "offen",
+      "id": "loesung21",
+      "name": "Das Lösungsblatt",
+      "text": "Herr Kesslers Schrift, ziemlich groß. Aufgabe eins bis vier sind richtig. Bei Aufgabe fünf steht: vierundachtzig."
+     },
+     {
+      "was": "farbstrich",
+      "x": 71,
+      "y": 30,
+      "gross": 1.0,
+      "farbe": "f2c230",
+      "sicht": "offen",
+      "id": "finger21",
+      "name": "Gelbe Farbe",
+      "text": "Ein Streifen am Deckel, noch nicht ganz trocken. So ein Gelb hat keiner im Tuschkasten. Das nimmt man für Straßen."
+     },
+     {
+      "was": "halbblatt",
+      "x": 66,
+      "y": 66,
+      "gross": 1.3,
+      "dreh": 8,
+      "sicht": "offen",
+      "id": "riese21",
+      "name": "Ein Stück von einer Kopie",
+      "text": "Darauf ist ein einziger Buchstabe, so groß wie deine Hand. Der Kopierer steht auf „dreifach“."
+     },
+     {
+      "was": "kratzer",
+      "x": 27,
+      "y": 77,
+      "gross": 0.8,
+      "sicht": "lupe",
+      "id": "igel21",
+      "name": "Ein winziger Igel",
+      "text": "Mit Bleistift neben die Taste gemalt, sieben Stacheln und eine Nase. Er sieht aus wie eine Unterschrift."
+     }
+    ],
+    "dinge": [
+     {
+      "was": "bleistift",
+      "x": 48,
+      "y": 22,
+      "gross": 0.8,
+      "dreh": 40,
+      "text": "Ein Bleistift, sehr angekaut. Lehrerzimmer sind auch nur Klassenzimmer."
+     }
+    ]
+   },
+   "funde": {
+    "loesung21": [
+     "f_loesung21"
+    ],
+    "igel21": [
+     "f_igel21"
+    ]
+   }
+  },
+  {
+   "id": "r_papier21",
+   "art": "handgriff",
+   "titel": "Ein Blatt aus Nuris Heft",
+   "text": [],
+   "hilfen": [
+    "Fang mit den Ecken an."
+   ],
+   "geloest": [],
+   "gibt": [
+    "f_abstimmung21"
+   ],
+   "szene": {
+    "titel": "Ein Blatt aus Nuris Heft",
+    "auftrag": "Leg die Schnipsel zusammen.",
+    "handgriff": "brief",
+    "teile": 9,
+    "rand": "gerissen",
+    "schrift": "hand",
+    "text": "Protokoll, Donnerstag, große Pause.\nFrage: Sagen wir es ihm?\nDafür: null.\nDagegen: achtundzwanzig.\nGisela enthält sich.\nBeschluss: Aufgabe fünf machen alle gleich.",
+    "stellen": [
+     {
+      "id": "ihm21",
+      "name": "Ihm?",
+      "text": "Einem also. Nicht der Direktorin, nicht Frau Yildiz. Es gibt jemanden, der es nicht wissen darf.",
+      "worte": "Sagen wir es ihm?"
+     }
+    ],
+    "ende": "Eine Abstimmung, ordentlich mit Gegenprobe. Die Pflanze durfte auch."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_schrank21",
+   "art": "schloss",
+   "titel": "Nur Bastelsachen",
+   "text": [
+    "Drei Ringe. Welche Zahl weiß in dieser Klasse jeder, und keiner gibt es zu?"
+   ],
+   "hilfen": [
+    "Vierundachtzig hat nur zwei Stellen. Aber das ist ja auch die falsche Zahl.",
+    "Achtundzwanzig mal acht."
+   ],
+   "geloest": [
+    "Zweihundertvierundzwanzig. Es klickt. Im Schrank liegt keine einzige Schere. Da liegen Stapel von Riesenkopien, ein Karton mit fünf roten Pullovern und an der Innentür ein Plan, mit Lineal gezogen."
+   ],
+   "gibt": [
+    "f_dienst21"
+   ],
+   "loesung": "224"
+  },
+  {
+   "id": "r_daneben21",
+   "art": "handgriff",
+   "titel": "Vom Pult aus",
+   "text": [],
+   "hilfen": [
+    "Die Farbe siehst du überall. Das Zeichen siehst du nur am Rand vom Fleck."
+   ],
+   "geloest": [
+    "Du nimmst die Brille ab. Das Zimmer ist auf einmal wieder ganz. Achtundzwanzig Kinder sehen dich an und warten, was du jetzt sagst. Du sagst nichts. Das können sie besser als jeder andere verstehen."
+   ],
+   "gibt": [
+    "f_fleck21"
+   ],
+   "szene": {
+    "titel": "Vom Pult aus",
+    "auftrag": "Wo du hinsiehst, ist nichts. Sieh daneben.",
+    "handgriff": "daneben",
+    "kinder": [
+     {
+      "id": "carla",
+      "name": "Carla",
+      "text": "Rot, zwei Zöpfe, und sie hält sich den Mund zu.",
+      "antwort": "„Woher wissen Sie das?“, fragt sie. „Rot“, sagst du. Da lacht sie auf einmal nicht mehr."
+     },
+     {
+      "id": "nuri",
+      "name": "Nuri",
+      "text": "Blau, mit einem dicken Heft vor der Brust.",
+      "antwort": "„Nuri hier“, sagt er, bevor du etwas sagen kannst. Jetzt verstehst du, wie freundlich das ist."
+     },
+     {
+      "id": "oskar",
+      "name": "Oskar",
+      "text": "Orange, und vor dem Gesicht hat er ein Brot.",
+      "antwort": "Er raschelt mit dem Papier. Das macht er also gar nicht aus Hunger."
+     },
+     {
+      "id": "bo",
+      "name": "Bo",
+      "text": "Grün von oben bis unten. Er zieht die Schultern hoch.",
+      "antwort": "„Sehen Sie mich jetzt?“, fragt er. Es ist die erste seiner Fragen, auf die er wirklich eine Antwort will."
+     },
+     {
+      "id": "milo",
+      "name": "Milo",
+      "text": "Orange, und er hält einen Umschlag mit beiden Händen fest.",
+      "antwort": "Als du ihn ansiehst, ist er weg. Erst knapp daneben ist er wieder da. Er nickt ganz langsam."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_lauschen21",
+   "titel": "Sitzung in der Turnhalle",
+   "text": [
+    "Die Klasse berät sich. Sie haben dich nicht bemerkt. Einer vielleicht."
+   ],
+   "hilfen": [
+    "Bleib hinter dem Sprungkasten und den Matten."
+   ],
+   "geloest": [
+    "Sie haben nicht nur Angst, dass er es merkt. Sie haben Angst, dass er geht."
+   ],
+   "gibt": [
+    "f_abgewaehlt21"
+   ],
+   "gang": {
+    "art": "belauschen",
+    "ort": "mitte_der_turnhalle",
+    "leute": [
+     "nuri",
+     "carla",
+     "bo"
+    ],
+    "schwer": "leicht",
+    "ich": "auf_der_turnbank",
+    "saetze": [
+     {
+      "wer": "nuri",
+      "text": "Nuri hier. Sitzung eröffnet. Die Detektei hat die Brille aufgesetzt."
+     },
+     {
+      "wer": "carla",
+      "text": "Carla. Dann ist es aus. Dann sagen sie es ihm."
+     },
+     {
+      "wer": "bo",
+      "text": "Und was macht er dann? Was hat er denn in seiner Schublade?"
+     },
+     {
+      "wer": "nuri",
+      "text": "Seine Kündigung. In sehr großen Buchstaben. Fritzi hat sie gesehen, beim Kreidelegen."
+     },
+     {
+      "wer": "carla",
+      "text": "Weil er denkt, wir wählen ihn ab. Wie die damals."
+     },
+     {
+      "wer": "nuri",
+      "text": "Seine allererste Klasse. Auch eine sieben b. Achtundzwanzig zu null. Das hat er uns selbst erzählt, auf dem Wandertag."
+     },
+     {
+      "wer": "bo",
+      "text": "Hat er da nicht den ganzen Heimweg nichts mehr gesagt?"
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    "Carla sieht dich und lacht so laut, dass es von den Ringen zurückkommt. „Wir turnen nur!“, ruft Nuri. Alle fünf machen eine Kniebeuge."
+   ]
+  },
+  {
+   "id": "r_foto21",
+   "art": "handgriff",
+   "titel": "Sieben b, vor achtunddreißig Jahren",
+   "text": [],
+   "hilfen": [
+    "Eines siehst du nur, wenn die Lampe von der Seite kommt."
+   ],
+   "geloest": [
+    "Die Sternwarte ist also nicht undicht. Sie ist nur traurig. Und die Luke im Physiksaal führt genau dorthin."
+   ],
+   "gibt": [
+    "f_foto21"
+   ],
+   "szene": {
+    "titel": "Sieben b, vor achtunddreißig Jahren",
+    "auftrag": "Such das Foto ab, vorn und am Rahmen.",
+    "handgriff": "nahaufnahme",
+    "grund": "kork",
+    "funde": [
+     {
+      "was": "foto",
+      "x": 42,
+      "y": 40,
+      "gross": 1.7,
+      "dreh": -3,
+      "sicht": "offen",
+      "id": "klassenfoto21",
+      "name": "Achtundzwanzig Kinder auf einem Dach",
+      "text": "Sie stehen nicht auf dem Schulhof wie alle anderen. Sie stehen oben auf dem Dach, vor einer halben Kuppel aus Blech. Jedes hält einen Pinsel hoch."
+     },
+     {
+      "was": "zettel",
+      "x": 72,
+      "y": 62,
+      "gross": 1.1,
+      "dreh": 7,
+      "sicht": "offen",
+      "id": "namen_liste21",
+      "name": "Die Namen",
+      "text": "Eine Liste, sauber mit Tinte. Siebenundzwanzig Namen und eine Zeile, in der nur ein Igel sitzt. Er hat sieben Stacheln."
+     },
+     {
+      "was": "fleck",
+      "x": 22,
+      "y": 72,
+      "gross": 0.8,
+      "farbe": "27406e",
+      "sicht": "offen",
+      "id": "farbklecks21",
+      "name": "Nachtblau",
+      "text": "Ein Klecks auf dem Rahmen. Damit haben sie die Kuppel gestrichen, von innen."
+     },
+     {
+      "was": "durchdruck",
+      "x": 74,
+      "y": 24,
+      "gross": 1.0,
+      "sicht": "lampe",
+      "id": "rueckseite21",
+      "name": "Etwas Durchgedrücktes",
+      "text": "Auf dem Karton hat jemand geschrieben, der sehr fest aufdrückt: „Unsere Sternwarte. Eingang nur über Herrn K.“"
+     }
+    ],
+    "dinge": [
+     {
+      "was": "pinsel",
+      "x": 48,
+      "y": 80,
+      "gross": 0.9,
+      "dreh": 70,
+      "text": "Ein Pinsel, hart wie ein Ast. Er ist nachtblau bis zum Stiel."
+     }
+    ]
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_luke21",
+   "art": "handgriff",
+   "titel": "Undicht",
+   "text": [],
+   "hilfen": [
+    "Drück langsam und lass los, sobald es klickt."
+   ],
+   "geloest": [
+    "Das Schloss springt auf. Herr Matuschek atmet aus, als hätte er es selbst zugehalten."
+   ],
+   "gibt": [
+    "m_luke21"
+   ],
+   "szene": {
+    "titel": "Undicht",
+    "auftrag": "Heb immer nur den Stift, der klemmt.",
+    "handgriff": "dietrich",
+    "stifte": 5,
+    "schloss": "eisen",
+    "id": "r_luke21"
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_scheibe21",
+   "art": "scheibe",
+   "titel": "Geheimschrift der sieben b",
+   "text": [
+    "Auf der Scheibe steht: „Schlüssel: so viele Stacheln, wie der Igel hat.“ Drehe, bis Wörter daraus werden."
+   ],
+   "hilfen": [
+    "Der Igel vom Kopierer, vom Foto und von der Karte ist immer derselbe. Zähl nach.",
+    "Sieben Plätze weiter."
+   ],
+   "geloest": [
+    "Unten rutscht ein Fuß von der Leiter. Du hast es laut gelesen."
+   ],
+   "gibt": [
+    "f_traeger21"
+   ],
+   "schluessel": 7,
+   "klartext": "DER IGEL BRINGT IHM DEN BRIEF"
+  },
+  {
+   "id": "r_kessler21",
+   "art": "handgriff",
+   "titel": "Unter der Blechkuppel",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_einzige21"
+   ],
+   "szene": {
+    "titel": "Unter der Blechkuppel",
+    "auftrag": "Er redet nicht gern darüber. Lass ihm Zeit.",
+    "handgriff": "befragen",
+    "person": "kessler",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Sie haben die Luke aufgemacht. Warum?",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "freundlich",
+        "text": "„Sie ist gar nicht undicht.“",
+        "antwort": "„Nein“, sagt er. „Undicht war ich.“ Er lächelt ein wenig, knapp an dir vorbei."
+       },
+       {
+        "gut": 1,
+        "miene": "ruhig",
+        "text": "„Herr Matuschek hat die Leiter gehalten.“",
+        "antwort": "„Holger“, sagt er. „Der hält hier alles, seit neunzehn Jahren. Ich frage mich manchmal, wer ihn hält.“"
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "„Weil Sie nichts mehr sehen.“",
+        "antwort": "Er steht auf, sofort. „Ich sehe sehr gut“, sagt er zu dem Fernrohr. Es dauert, bis er sich wieder setzt."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "freundlich",
+        "text": "Die Klasse ist wunderbar aufmerksam in diesem Jahr."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "traurig",
+        "text": "In meiner Schublade ist nur Kreide."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Aufgabe fünf war mein Fehler, das habe ich gesagt."
+       }
+      ],
+      "antwort": "„Eine Kündigung“, sagt er. „Ich habe sie dreimal geschrieben. Zweimal davon über den Rand hinaus, auf den Tisch.“"
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 7,
+      "text": "Wissen Sie, was eine Klasse macht, wenn sie so etwas merkt?",
+      "zeilen": [
+       "Es wird hier oben wirklich schnell kühl.",
+       "Haben Sie den Saturn schon einmal gesehen?",
+       "Ich glaube, es klingelt gleich."
+      ],
+      "antwort": "„Der Saturn, ja“, sagt er erleichtert und redet eine Weile über Ringe. Dann ist er mit den Ringen fertig.",
+      "satz": "„Sie stimmt ab“, sagt er. „Achtundzwanzig zu null. Und dann malen sie einem noch einen sehr schönen Umschlag. Ich möchte diesmal gehen, bevor sie die Hand heben müssen.“"
+     }
+    ],
+    "satz": "In diesem Haus kann jeder, was er können muss. Ich bin der Einzige, der etwas versteckt."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_dose21",
+   "art": "gitter",
+   "titel": "Was ich nicht kann",
+   "text": [
+    "Fünf Zettel ohne Namen. Du warst heute in jedem Zimmer. Wer hat was geschrieben?"
+   ],
+   "hilfen": [
+    "Was kann sich eine Direktorin nicht merken?",
+    "Wer merkt nicht, dass die Suppe anbrennt?"
+   ],
+   "geloest": [
+    "Fünf Zimmer, fünf Geheimnisse. Und du wettest, dass jedes davon längst jemand gemerkt hat und nett war."
+   ],
+   "gibt": [
+    "f_fuenf21"
+   ],
+   "links": [
+    "Frau Doktor Sandig",
+    "Herr Prange",
+    "Frau Yildiz",
+    "Frau Olejnik",
+    "Herr Matuschek"
+   ],
+   "rechts": [
+    "„Kein einziger bleibt hängen. Und sie wachsen.“",
+    "„Ich stehe in der zweiten Reihe und tue nur so.“",
+    "„Zweimal links, dann die Heizung. Jeden Tag.“",
+    "„Rosen, Käse, heiße Suppe. Alles dasselbe: nichts.“",
+    "Ein Tier mit Stacheln, das ein Buch verkehrt herum hält."
+   ],
+   "hinweise": [
+    "Eine nennt siebenhundertvierzig Leute „mein Lieber“.",
+    "Einer singt sehr diszipliniert.",
+    "Eine hat einen Lageplan, der an den Falten durchsichtig ist.",
+    "Eine fragt jeden, was es heute gibt, und hört genau zu.",
+    "Einer beantwortet alles mit einem Bild."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_dienst21",
+    "f_fleck21",
+    "f_tafel21"
+   ],
+   "zeilen": [
+    "Feste Farben, feste Plätze, ein Name vor jedem Satz. Eine Brille, die nie vergessen wurde. Und eine Acht, die am Donnerstag nur noch eine halbe war."
+   ],
+   "gibt": [
+    "f_kessler21"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_sandig21",
+   "text": "Die Direktorin hat angerufen. Lass dir erklären, was passiert ist.",
+   "hilfen": [
+    "Das Direktorat liegt gleich links von der Eingangshalle, hinter der gepolsterten Tür."
+   ],
+   "fertig": [
+    "f_auftrag21"
+   ]
+  },
+  {
+   "id": "z_yildiz21",
+   "text": "Frau Yildiz hat die Arbeiten korrigiert. Sie sitzt im Lehrerzimmer.",
+   "hilfen": [
+    "Vom Direktorat führt eine schmale Tür direkt hinüber."
+   ],
+   "wenn": [
+    "f_auftrag21"
+   ],
+   "fertig": [
+    "f_arbeiten21"
+   ]
+  },
+  {
+   "id": "z_arbeiten21",
+   "text": "Von wem sind die fünf Arbeiten ohne Namen?",
+   "hilfen": [
+    "Sie liegen auf dem langen Tisch, bei den Heftstapeln."
+   ],
+   "wenn": [
+    "f_arbeiten21"
+   ],
+   "fertig": [
+    "raetsel:r_arbeiten21"
+   ]
+  },
+  {
+   "id": "z_kopierer21",
+   "text": "Am Montag lag das Lösungsblatt auf dem Kopierer. Sieh dir den Kopierer an.",
+   "hilfen": [
+    "Er steht im Lehrerzimmer und brummt."
+   ],
+   "wenn": [
+    "f_blatt21"
+   ],
+   "fertig": [
+    "raetsel:r_kopierer21"
+   ]
+  },
+  {
+   "id": "z_klasse21",
+   "text": "Die sieben b hat Pause. Sprich mit den Kindern und sieh dir an, wie sie es nicht sagen.",
+   "hilfen": [
+    "Nuri, Carla, Bo, Jette und Milo sind im Klassenzimmer geblieben.",
+    "Frag Nuri nach dem Protokoll, Carla nach ihrem Pullover und Jette nach ihrer Brille."
+   ],
+   "wenn": [
+    "f_auftrag21"
+   ],
+   "fertig": [
+    "f_namen21",
+    "f_fest21",
+    "f_brille21"
+   ]
+  },
+  {
+   "id": "z_papier21",
+   "text": "Wer eine Zahl nicht weiß, der übt. Wo wirft die Klasse ihre Schmierzettel hin?",
+   "hilfen": [
+    "Auf dem Schulhof steht eine Tonne nur für Papier."
+   ],
+   "wenn": [
+    "f_gleich21"
+   ],
+   "fertig": [
+    "raetsel:r_papier21",
+    "f_wussten21"
+   ]
+  },
+  {
+   "id": "z_kessler21",
+   "text": "Herr Kessler sagt, die Klasse habe keinen Fehler gemacht. Frag ihn, was er damit meint.",
+   "hilfen": [
+    "Er steht an seinem Pult im Klassenzimmer der sieben b."
+   ],
+   "wenn": [
+    "f_fehlerlos21"
+   ],
+   "fertig": [
+    "f_nie21"
+   ]
+  },
+  {
+   "id": "z_prange21",
+   "text": "Herr Prange will die ganze Klasse bestrafen. Zeig ihm, warum sein Beweis keiner ist.",
+   "hilfen": [
+    "Er steht in der Eingangshalle. Du hast drei Dinge gefunden, die nicht zu seinem Beweis passen.",
+    "Die Liste am Schrank, die Arbeiten selbst und die Zettel aus der Tonne."
+   ],
+   "wenn": [
+    "ereignis:beweis21"
+   ],
+   "fertig": [
+    "verhoer:v_prange21"
+   ]
+  },
+  {
+   "id": "z_tafel21",
+   "text": "Woher kommt die Vierundachtzig? Am Donnerstag stand etwas an der Tafel.",
+   "hilfen": [
+    "Kreide lässt sich nie ganz wegwischen. Sieh dir die Tafel von der Seite an."
+   ],
+   "wenn": [
+    "ereignis:dritte21"
+   ],
+   "fertig": [
+    "f_tafel21"
+   ]
+  },
+  {
+   "id": "z_schrank21",
+   "text": "Im Klassenschrank sind „nur Bastelsachen, wirklich“. Welche Zahl würde die sieben b nehmen?",
+   "hilfen": [
+    "Das Schloss hat drei Ringe. Es ist eine Zahl, die alle kennen und keiner hinschreibt.",
+    "Rechne Aufgabe fünf richtig."
+   ],
+   "wenn": [
+    "ereignis:dritte21"
+   ],
+   "fertig": [
+    "f_dienst21"
+   ]
+  },
+  {
+   "id": "z_fleck21",
+   "text": "Hol die Brille aus dem Schrank im Physiksaal und setz sie dort auf, wo Herr Kessler sonst steht.",
+   "hilfen": [
+    "Der Schrank steht ganz hinten im Physiksaal.",
+    "Dann geh ans Lehrerpult der sieben b."
+   ],
+   "wenn": [
+    "f_uebung21"
+   ],
+   "fertig": [
+    "raetsel:r_daneben21"
+   ]
+  },
+  {
+   "id": "z_lauschen21",
+   "text": "Die fünf beraten sich in der Turnhalle. Hör zu, ohne dass sie dich sehen.",
+   "hilfen": [
+    "Der Sprungkasten ist hoch genug."
+   ],
+   "wenn": [
+    "ereignis:pause21"
+   ],
+   "fertig": [
+    "raetsel:r_lauschen21"
+   ]
+  },
+  {
+   "id": "z_foto21",
+   "text": "Die sieben b von vor achtunddreißig Jahren muss auf einem Klassenfoto sein.",
+   "hilfen": [
+    "Alle Klassenfotos hängen im Kartenraum, hinter dem Zimmer der sieben b."
+   ],
+   "wenn": [
+    "ereignis:turnen21"
+   ],
+   "fertig": [
+    "raetsel:r_foto21"
+   ]
+  },
+  {
+   "id": "z_luke21",
+   "text": "Über dem Physiksaal ist die alte Sternwarte. Frag den Hausmeister nach dem Schlüssel.",
+   "hilfen": [
+    "Er steht in der Werkstatt, unter der Eingangshalle.",
+    "Die Luke ist ganz hinten im Physiksaal."
+   ],
+   "wenn": [
+    "f_foto21"
+   ],
+   "fertig": [
+    "ereignis:luke21"
+   ]
+  },
+  {
+   "id": "z_stern21",
+   "text": "Hier oben ist seit achtunddreißig Jahren niemand gewesen. Sieh dich um.",
+   "hilfen": [
+    "Sieh ins Fernrohr hinein statt hindurch.",
+    "Und lies, was am Rand der Sternkarte steht."
+   ],
+   "wenn": [
+    "ereignis:luke21"
+   ],
+   "fertig": [
+    "f_oben21",
+    "raetsel:r_scheibe21"
+   ]
+  },
+  {
+   "id": "z_igel21",
+   "text": "Der Igel malt noch immer. Wo in der Schule hast du ihn schon gesehen? Sieh in der Werkstatt nach.",
+   "hilfen": [
+    "Sieh dir die Pinnwand mit den Reparaturzetteln an.",
+    "Auf dem Tisch beim Sessel liegen Hefte."
+   ],
+   "wenn": [
+    "f_traeger21"
+   ],
+   "fertig": [
+    "f_zettel21",
+    "f_heft21"
+   ]
+  },
+  {
+   "id": "z_holger21",
+   "text": "Herr Matuschek steht noch immer unter der Luke. Sprich mit ihm über den Igel.",
+   "hilfen": [
+    "Er ist im Physiksaal, bei der Leiter.",
+    "Du hast die Zettel, die Hefte und den Kopierer gesehen."
+   ],
+   "wenn": [
+    "f_zettel21",
+    "f_heft21",
+    "f_oben21"
+   ],
+   "fertig": [
+    "verhoer:v_holger21"
+   ]
+  },
+  {
+   "id": "z_oben21",
+   "text": "Herr Kessler ist in der Sternwarte. Geh zu ihm hinauf.",
+   "hilfen": [
+    "Durch die Luke im Physiksaal. Die Leiter wackelt nicht mehr.",
+    "Frag ihn nach seiner Regel für schwache Sterne. Dann setz dich auf den Hocker neben ihn."
+   ],
+   "wenn": [
+    "ereignis:walter21"
+   ],
+   "fertig": [
+    "raetsel:r_kessler21"
+   ]
+  },
+  {
+   "id": "z_dose21",
+   "text": "Er denkt, er sei der Einzige. Wer in dieser Schule versteckt noch etwas? Frag jemanden, der alle kennt.",
+   "hilfen": [
+    "Zum Essen kommen alle. Geh in die Mensa.",
+    "Bei der Ausgabe mit dem Nachtisch steht eine Dose."
+   ],
+   "wenn": [
+    "f_einzige21"
+   ],
+   "fertig": [
+    "raetsel:r_dose21"
+   ]
+  },
+  {
+   "id": "z_bericht21",
+   "text": "In zehn Minuten schlägt der Gong. Die Direktorin braucht ein ausgefülltes Formular. Schreib nur, was stimmt.",
+   "hilfen": [
+    "Du musst Herrn Kessler nicht verraten. Es reicht, warum die Kinder es getan haben.",
+    "Wer hat was getan? Alle, und zwar absichtlich falsch."
+   ],
+   "wenn": [
+    "ereignis:brett21"
+   ],
+   "fertig": [
+    "a21_bericht"
+   ]
+  },
+  {
+   "id": "z_kuchen21",
+   "text": "Es gibt Kuchen. Frag Herrn Kessler, wie man neunundzwanzig Stücke gerecht verteilt.",
+   "hilfen": [
+    "Er steht an seinem Pult, und alle reden gleichzeitig auf ihn ein."
+   ],
+   "wenn": [
+    "ereignis:saetze21"
+   ],
+   "fertig": [
+    "m_kuchen21"
+   ]
+  },
+  {
+   "id": "z_milo21",
+   "text": "Milo sitzt noch an seinem Platz. Er hat seinen Kuchen nicht angerührt.",
+   "hilfen": [
+    "Frag ihn nach dem Umschlag."
+   ],
+   "wenn": [
+    "m_kuchen21"
+   ],
+   "fertig": [
+    "ereignis:milo21"
+   ]
+  },
+  {
+   "id": "z_abend21",
+   "text": "Mai-Lin sagt, heute Abend ist der Himmel frei. Sag es Herrn Kessler, oder sag es gleich allen.",
+   "hilfen": [
+    "Geh zur Klassentafel. Da hören dich alle."
+   ],
+   "wenn": [
+    "ereignis:milo21"
+   ],
+   "fertig": [
+    "ereignis:nacht21"
+   ]
+  },
+  {
+   "id": "z_kuppel21",
+   "text": "Die Kuppel ist noch zu. Jemand muss an der Kurbel drehen.",
+   "hilfen": [
+    "Die Kurbel ist hinten rechts, mit einer Kette bis zur Decke."
+   ],
+   "wenn": [
+    "ereignis:nacht21"
+   ],
+   "fertig": [
+    "m_kuppel21"
+   ]
+  },
+  {
+   "id": "z_ende21",
+   "text": "Herr Kessler steht am Fernrohr. Geh zu ihm.",
+   "hilfen": [
+    "Er wartet auf dich, aber er sagt es nicht."
+   ],
+   "wenn": [
+    "m_kuppel21"
+   ],
+   "fertig": [
+    "ereignis:schluss21"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "luke",
+   "fehlt": [
+    "Eine Luke in der Decke, davor ein Vorhängeschloss. Daran hängt ein Schild: „Undicht.“ Das Schild ist trocken."
+   ],
+   "zu": [
+    "raetsel:r_luke21"
+   ]
+  },
+  {
+   "id": "klassenschrank",
+   "fehlt": [
+    "Ein Zahlenschloss mit drei Ringen. Daneben klebt ein Zettel in Kinderschrift: „Nur Bastelsachen. Wirklich.“"
+   ],
+   "zu": [
+    "raetsel:r_schrank21"
+   ]
+  },
+  {
+   "id": "garderobe",
+   "zeilen": [
+    "Ein grauer Mantel und ein Hut. Von Weitem könnte man ihn grüßen. Offenbar tut das auch jemand: Am Hut klemmt ein Zettel. „Guten Morgen zurück. Prange.“"
+   ]
+  },
+  {
+   "id": "schuelerkartei",
+   "zeilen": [
+    "Siebenhundertvierzig Fotos mit Namen. Auf der Rückseite jeder Karte steht in feiner Schrift noch ein Hinweis. „Trägt oft Rot.“ „Hat einen Zahn weniger.“ „Ist kein Junge.“"
+   ]
+  },
+  {
+   "id": "direktorpflanze",
+   "zeilen": [
+    "An dem Gummibaum hängt ein Schild: „Herbert.“ Es ist das einzige Lebewesen in diesem Zimmer, dessen Namen die Direktorin sicher weiß."
+   ]
+  },
+  {
+   "id": "pokale",
+   "zeilen": [
+    "Neun Pokale für Fußball und einer für Schweigen. „Schülerlauf, letzter Platz, aber ohne zu klagen.“ Er ist der größte."
+   ]
+  },
+  {
+   "id": "skelett",
+   "zeilen": [
+    "Es heißt Doktor Rippe und trägt einen Turnbeutel. Darin steckt eine Entschuldigung: „Konnte nicht am Sport teilnehmen. Hatte nichts auf den Rippen.“"
+   ]
+  },
+  {
+   "id": "klassenpflanze",
+   "zeilen": [
+    "Gisela hat elf Blätter und einen Stundenplan. In der dritten Stunde wird sie gegossen. In der vierten auch, weil es in der dritten jemand vergessen haben könnte."
+   ]
+  },
+  {
+   "id": "mensakuehl",
+   "zeilen": [
+    "Zwanzig Becher mit Nachtisch. Auf jedem steht: „Rate mal.“ Auf einem steht: „Nicht raten. Senf.“"
+   ]
+  },
+  {
+   "id": "ballwagen",
+   "zeilen": [
+    "Fußbälle, Handbälle und ein Brotlaib. Der Brotlaib springt am besten."
+   ]
+  },
+  {
+   "id": "schluesselbrett_s",
+   "zeilen": [
+    "Vierzig Schlüssel und kein einziges Wort. Unter jedem Haken ist ein Bild: eine Bank, ein Topf, ein Ball. Unter einem ist ein Stern, und dort hängt nichts."
+   ]
+  },
+  {
+   "id": "globus",
+   "zeilen": [
+    "Jemand hat den Globus so oft gedreht, dass die Farbe am Äquator ab ist. Die Schule liegt jetzt am Meer."
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "beweis21",
+   "zeilen": [
+    "Es klingelt zur dritten Stunde. Aus dem Lehrerzimmer kommt Herr Prange, in der Hand das Lösungsblatt wie eine Fahne. Hinter ihm geht die Direktorin, hinter ihr Frau Yildiz, und hinter Frau Yildiz geht niemand mehr.",
+    {
+     "wer": "prange",
+     "text": "Ecce! Der Beweis. Auf dem Lösungsblatt steht vierundachtzig. In den Arbeiten steht vierundachtzig. Die Kinder haben abgeschrieben, sogar den Fehler!"
+    },
+    {
+     "wer": "sandig",
+     "text": "Das klingt schlüssig, mein Lieber. Und wer war es?"
+    },
+    {
+     "wer": "prange",
+     "text": "Alle! Ich schlage vor: keine Fahrt, keine Pause und bis Weihnachten der Ablativ."
+    },
+    "Durch das Glas der Klassentür sehen achtundzwanzig Gesichter zu. Carla lacht, dass die Scheibe beschlägt.",
+    {
+     "wer": "ich",
+     "text": "Herr Prange, darf ich Sie etwas fragen?"
+    },
+    {
+     "wer": "prange",
+     "text": "Bitte. Ich habe Aufsicht. Also Zeit."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_kopierer21",
+    "raetsel:r_papier21",
+    "f_gleich21",
+    "f_schrank21",
+    "f_wussten21",
+    "f_namen21",
+    "f_fest21",
+    "f_brille21",
+    "f_nie21"
+   ],
+   "titel": "„Ecce!“",
+   "zu": "mitte_der_halle",
+   "personen": {
+    "prange": "mitte_der_halle",
+    "sandig": "am_schwarzen_brett",
+    "yildiz": "am_haustelefon"
+   }
+  },
+  {
+   "id": "dritte21",
+   "zeilen": [
+    "Die Tür der sieben b geht auf. Herr Kessler kommt heraus, seine Tasche unter dem Arm. Vor ihm geht der Junge mit der grünen Mütze und zählt laut.",
+    {
+     "wer": "bo",
+     "text": "Sind das nicht drei Stufen? Und kommt hier nicht der Schirmständer?"
+    },
+    {
+     "wer": "kessler",
+     "text": "Du bist heute sehr neugierig, Bo."
+    },
+    {
+     "wer": "bo",
+     "text": "Bin ich das nicht jeden Tag?"
+    },
+    "Herr Kessler geht mit ihm in den Physiksaal. An der Garderobe im Lehrerzimmer hebt er kurz die Hand. „Volker“, sagt er zu dem Mantel.",
+    "Herr Prange steht neben dir. Er sieht das durch die offene Tür. Er sagt eine ganze Weile nichts, nicht einmal auf Latein."
+   ],
+   "wenn": [
+    "verhoer:v_prange21"
+   ],
+   "titel": "Die dritte Stunde",
+   "zu": "mitte_der_halle",
+   "personen": {
+    "kessler": "am_versuchstisch",
+    "prange": "am_pokalschrank",
+    "sandig": "hinter_dem_direktorpult",
+    "yildiz": "am_haustelefon",
+    "bo": "an_bos_platz",
+    "fritzi": [
+     32.5,
+     13.5
+    ],
+    "kasimir": [
+     33.5,
+     15.5
+    ],
+    "oskar": [
+     39.5,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "pause21",
+   "zeilen": [
+    "Es klingelt. Durch die Halle kommen fünf Kinder, sehr unauffällig. Der Blaue schreibt im Gehen, die Rote kichert, der Grüne fragt, ob das hier der Weg zur Turnhalle ist.",
+    "Milo geht als Letzter. An der Schwingtür bleibt er stehen und bindet sich den Schuh. Es ist ein Schuh mit Klettverschluss. Er lässt die Tür einen Spalt weit offen."
+   ],
+   "wenn": [
+    "f_kessler21"
+   ],
+   "titel": "Die zweite große Pause",
+   "zu": "am_gong",
+   "personen": {
+    "nuri": "mitte_der_turnhalle",
+    "carla": [
+     36.5,
+     22.5
+    ],
+    "bo": [
+     35.5,
+     23.5
+    ],
+    "jette": [
+     36.5,
+     23.5
+    ],
+    "milo": "an_der_sprossenwand"
+   }
+  },
+  {
+   "id": "turnen21",
+   "zeilen": [
+    "Die anderen gehen. Milo hängt an der Sprossenwand, mit dem Kopf nach unten. Er wartet, bis die Schwingtür ausgeschwungen hat.",
+    {
+     "wer": "milo",
+     "text": "Sie dürfen jetzt fragen. Ich hab ja nichts gesagt. Sie haben ja gelauscht."
+    },
+    {
+     "wer": "ich",
+     "text": "Wie macht ihr das den ganzen Tag?"
+    },
+    {
+     "wer": "milo",
+     "text": "Es ist furchtbar anstrengend. Man muss immer denken, bevor man denkt. Mir tut seit drei Wochen der Bauch weh."
+    },
+    "Er kommt Sprosse für Sprosse herunter, falsch herum.",
+    {
+     "wer": "milo",
+     "text": "Jetzt weiß ich, wie Mama das gemacht hat. Zwölf Jahre! Und ich hab nie was gemerkt. Nur dass sie abends manchmal so leise war."
+    },
+    {
+     "wer": "milo",
+     "text": "Sagen Sie es ihm nicht einfach. Bitte. Finden Sie erst raus, warum die ihn damals nicht mehr wollten. Sonst geht er, und dann waren wir es."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_lauschen21"
+   ],
+   "titel": "Milo turnt",
+   "zu": "hinter_dem_kasten",
+   "personen": {
+    "nuri": "an_nuris_platz",
+    "carla": "an_carlas_platz",
+    "bo": "an_bos_platz",
+    "jette": "an_jettes_platz",
+    "milo": "an_milos_platz"
+   }
+  },
+  {
+   "id": "luke21",
+   "zeilen": [
+    "Es ist kein Tropfen Wasser da. Nur Staub, und der liegt so glatt, dass du dich entschuldigen möchtest. Über dir ist eine halbe Kugel aus Blech, innen nachtblau. Kinder haben darauf Sterne gemalt. Manche sind so groß wie Apfelsinen.",
+    "In der Mitte steht ein Fernrohr auf einem Sockel, mit einem Bettlaken zugedeckt. Es ist mit Kissen gepolstert, damit es nicht friert. Achtundzwanzig Kissen.",
+    "Unten hält jemand noch immer die Leiter fest. Er kommt nicht herauf, und er geht auch nicht weg."
+   ],
+   "wenn": [
+    "m_luke21"
+   ],
+   "titel": "Trocken",
+   "zu": "am_teleskop",
+   "personen": {
+    "holger": "unter_der_luke"
+   }
+  },
+  {
+   "id": "walter21",
+   "zeilen": [
+    "In der Doppeltür steht Walter. Wie lange schon, lässt sich an der Post erkennen. Sie ist sehr gut sortiert.",
+    {
+     "wer": "walter",
+     "text": "Zweiundsechzig. Das liegt in der Brückenstraße, drittes Regal. Holger, wenn du sagst, ich soll, dann hol ich’s."
+    },
+    {
+     "wer": "holger",
+     "text": "Und wenn da steht, dass er weg soll?"
+    },
+    {
+     "wer": "walter",
+     "text": "Dann bring ich’s trotzdem. Halbe Briefe trag ich nicht aus."
+    },
+    "Der Hausmeister nickt. Walter nimmt sich das kleinste Rad vom Fahrradständer, weil es als Einziges nicht abgeschlossen ist. Man sieht ihn noch lange. Seine Knie sind höher als der Lenker.",
+    "Die vierte Stunde vergeht. In der fünften kommt er zurück, mit einem Umschlag aus braunem Papier. Er gibt ihn nicht dir. Er gibt ihn Herrn Matuschek.",
+    "Der macht ihn auf und liest. Seine Lippen bewegen sich mit, Wort für Wort. Einmal geht er mit dem Finger eine Zeile zurück. Dann setzt er sich auf eine Physikbank und sieht aus dem Fenster.",
+    {
+     "wer": "ich",
+     "text": "Was steht da?"
+    },
+    {
+     "wer": "holger",
+     "text": "Das les ich vor. Ich. Laut. Und vorher sag ich’s keinem."
+    },
+    "Du siehst nach oben. Die Luke steht offen, und jemand geht dort hin und her.",
+    {
+     "wer": "holger",
+     "text": "Er ist rauf. Vor einer Viertelstunde. Dreizehn Sprossen, ganz ohne Tasten. Die weiß er noch."
+    }
+   ],
+   "wenn": [
+    "verhoer:v_holger21"
+   ],
+   "gibt": [
+    "f_umschlag21"
+   ],
+   "titel": "Zwanzig Minuten hin, zwanzig zurück",
+   "zu": "am_versuchstisch",
+   "personen": {
+    "kessler": "an_der_kurbel",
+    "holger": "an_der_physikbank",
+    "walter": "am_skelett",
+    "prange": "am_lehrertisch",
+    "sandig": "hinter_dem_direktorpult",
+    "yildiz": "am_versuchstisch"
+   }
+  },
+  {
+   "id": "brett21",
+   "zeilen": [
+    "Du musst niemanden überreden. Frau Olejnik nimmt die Dose unter den Arm und geht los, quer durch die Halle. Unterwegs klopft sie an vier Türen, mit dem Kochlöffel.",
+    "Am Schwarzen Brett hängt sie den Lehrerchor ab, die Fundsachen und einen Aushang über Aushänge. Dann nimmt sie eine Reißzwecke.",
+    {
+     "wer": "olejnik",
+     "text": "Teresa Olejnik. Ich rieche nichts. Seit vier Jahren. Mein Gulasch mach ich aus dem Gedächtnis."
+    },
+    "Es ist sehr still. Dann räuspert sich jemand in Weinrot.",
+    {
+     "wer": "sandig",
+     "text": "Sandig. Margarethe. Ich kann mir keine Namen merken, mein Lie… meine Damen und Herren. Keinen einzigen. Nicht einmal Ihren, und wir arbeiten seit elf Jahren zusammen."
+    },
+    {
+     "wer": "prange",
+     "text": "Volker."
+    },
+    {
+     "wer": "sandig",
+     "text": "Sehen Sie. Das hätte ich nie geraten."
+    },
+    "Herr Prange nimmt den Löffel aus der Tasse, die er immer noch hält.",
+    {
+     "wer": "prange",
+     "text": "Canto. Das heißt: ich singe. Es ist gelogen."
+    },
+    {
+     "wer": "yildiz",
+     "text": "Aylin Yildiz. Ich weiß nicht, wo ich bin. Ich weiß nur, dass es nett ist."
+    },
+    "Als Letzter kommt Herr Matuschek. Er hat keinen fertigen Zettel. Er schreibt ihn erst, gegen die Wand, und alle warten. Es sind zwei Wörter, sein Vorname und sein Nachname. Den Igel lässt er weg.",
+    {
+     "wer": "holger",
+     "text": "Den Rest les ich gleich vor."
+    },
+    "Walter hängt „Schwimmen, elf Züge“ dazu. Dann sehen alle dich an. Es sind noch leere Zettel da."
+   ],
+   "wenn": [
+    "f_fuenf21"
+   ],
+   "titel": "Zettel mit Namen",
+   "zu": "am_schwarzen_brett",
+   "wahl": {
+    "frage": "Was schreibst du auf deinen Zettel?",
+    "optionen": [
+     {
+      "id": "aufhoeren",
+      "text": "„Ich kann nicht aufhören, wenn etwas fehlt.“",
+      "zeilen": [
+       {
+        "wer": "walter",
+        "text": "Das wissen wir. Aber gut, dass es mal dasteht."
+       }
+      ],
+      "gibt": [
+       "g_zb_zettel_aufhoeren"
+      ]
+     },
+     {
+      "id": "bitten",
+      "text": "„Ich kann nicht gut um Hilfe bitten.“",
+      "zeilen": [
+       "Walter hält dir die Reißzwecke hin, bevor du danach fragst."
+      ],
+      "gibt": [
+       "g_zb_zettel_bitten"
+      ]
+     },
+     {
+      "id": "pflanzen",
+      "text": "„Bei mir geht jede Pflanze ein.“",
+      "zeilen": [
+       "Frau Doktor Sandig stellt sich unauffällig vor die Palme."
+      ],
+      "gibt": [
+       "g_zb_zettel_pflanzen"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "olejnik": "am_schwarzen_brett",
+    "sandig": [
+     20.5,
+     13.5
+    ],
+    "prange": "am_pokalschrank",
+    "yildiz": [
+     23.5,
+     14.5
+    ],
+    "holger": [
+     16.5,
+     12.5
+    ],
+    "walter": "am_haustelefon",
+    "kessler": [
+     26.5,
+     14.5
+    ]
+   }
+  },
+  {
+   "id": "tuer21",
+   "zeilen": [
+    "Die Direktorin liest das Formular. Bei „Strafe“ liest sie es zweimal. Dann nimmt sie die Brille ab und sagt nichts mit „Lieber“. Der Gong hat noch vier Minuten.",
+    "Vor der Tür der sieben b steht Herr Kessler. Er hat die Hand schon auf der Klinke. Hinter der Tür sitzen achtundzwanzig Kinder, und es ist so still, dass man Gisela wachsen hört.",
+    "In seiner Tasche steckt die Kündigung. Eine Ecke sieht heraus. Man kann sie von der Treppe aus lesen, so groß ist sie geschrieben.",
+    "Beide Seiten wissen es. Beide glauben, dass die andere es nicht wissen darf. Einer muss anfangen."
+   ],
+   "wenn": [
+    "ereignis:brett21",
+    "a21_bericht"
+   ],
+   "titel": "Die blaue Tür",
+   "zu": "an_den_stufen",
+   "wahl": {
+    "frage": "Wer soll anfangen?",
+    "optionen": [
+     {
+      "id": "klasse",
+      "text": "Ich klopfe und lasse die Kinder zuerst reden.",
+      "zeilen": [
+       "Du klopfst. Nuri macht auf. Er sieht Herrn Kessler, die Tasche und die Ecke mit den großen Buchstaben. Er klappt sein Heft zu.",
+       {
+        "wer": "nuri",
+        "text": "Nuri hier. Herr Kessler, wir haben noch mal abgestimmt. Eben. Wir müssen Ihnen etwas sagen, und wir haben alle Angst."
+       },
+       {
+        "wer": "bo",
+        "text": "Sie sehen uns nicht mehr richtig."
+       },
+       "Es ist der erste Satz von Bo, der keine Frage ist. Er erschrickt selbst davor.",
+       {
+        "wer": "jette",
+        "text": "Seit der Sechsten wissen wir das. Und wir sagen es nicht, damit Sie gehen. Wir sagen es, damit Sie bleiben."
+       },
+       "Herr Kessler hält sich an der Klinke fest. Sehr lange sagt er nichts.",
+       {
+        "wer": "kessler",
+        "text": "Seit der Sechsten. … Und die Pullover?"
+       },
+       {
+        "wer": "carla",
+        "text": "Carla. Ich hab fünf."
+       },
+       "Sie lacht nicht."
+      ],
+      "gibt": [
+       "g_zb_klasse_sagt"
+      ]
+     },
+     {
+      "id": "kessler",
+      "text": "Ich bitte Herrn Kessler, sie etwas zu fragen.",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Sie haben gesagt, eine Klasse antwortet. Fragen Sie sie. Ich bleibe hier stehen."
+       },
+       "Er drückt die Klinke hinunter. Es sind drei Stufen bis zum Pult. Zum ersten Mal zählt niemand laut. Er zählt selbst, und jeder hört es.",
+       {
+        "wer": "kessler",
+        "text": "Guten Tag. Ambros Kessler hier. Ich habe euch etwas nicht gesagt. Ich sehe euch nicht mehr. Nur noch eure Farben. Ich hätte euch das sagen müssen, bevor ihr etwas merkt."
+       },
+       "Er holt Luft wie jemand, der vom Beckenrand springt.",
+       {
+        "wer": "kessler",
+        "text": "Darum frage ich euch jetzt. Wollt ihr einen Lehrer, der euch nicht sieht?"
+       },
+       "Achtundzwanzig Hände gehen hoch. Das kann er nicht sehen. Da sagt Fritzi laut in die Stille: „Es sind alle Hände oben, Herr Kessler.“",
+       {
+        "wer": "carla",
+        "text": "Carla. Und wir wissen es seit der Sechsten."
+       }
+      ],
+      "gibt": [
+       "g_zb_kessler_sagt"
+      ]
+     }
+    ]
+   },
+   "personen": {
+    "kessler": [
+     26.5,
+     14.5
+    ],
+    "sandig": [
+     25.5,
+     12.5
+    ]
+   }
+  },
+  {
+   "id": "gong21",
+   "zeilen": [
+    "Draußen schlägt der Gong. Niemand steht auf.",
+    {
+     "wer": "kessler",
+     "text": "Ihr habt absichtlich falsch gerechnet. Damit ich es nicht merke."
+    },
+    {
+     "wer": "nuri",
+     "text": "Einstimmig."
+    },
+    {
+     "wer": "kessler",
+     "text": "Das ist das Schlimmste, was je eine Klasse für mich getan hat. Und das Schönste. Trotzdem weiß ich, wie so etwas ausgeht. Ich habe es schriftlich."
+    },
+    {
+     "wer": "holger",
+     "text": "Nein. Haben Sie nicht. Sie haben nur die Hälfte."
+    },
+    "Herr Matuschek steht am Pult. Auf seinem Arbeitsanzug ist kein trockener Fleck mehr. In der einen Hand hat er das Blatt aus dem Fernrohr, in der anderen das aus dem braunen Umschlag. Er hält sie aneinander. Es knistert.",
+    {
+     "wer": "holger",
+     "text": "Ich kann das nicht gut. Ich hab’s spät gelernt. Es dauert."
+    },
+    "Carla legt den Kopf auf die Arme. Alle achtundzwanzig machen es ihr nach, wie in der ersten Klasse beim Vorlesen.",
+    {
+     "wer": "holger",
+     "text": "„Wir wollen Sie nicht mehr als Klassenlehrer … für nur ein Jahr.“"
+    },
+    "Er schluckt. Der Finger rutscht in die nächste Zeile.",
+    {
+     "wer": "holger",
+     "text": "„Wir wollen Sie behalten, bis wir groß sind. Jeder von uns hat einen Satz dazu geschrieben.“"
+    },
+    "Man hört, wie im Aquarium der Biologie die Pumpe läuft. Das ist zwei Stockwerke weiter oben.",
+    {
+     "wer": "kessler",
+     "text": "Sie wollten mich behalten?"
+    },
+    {
+     "wer": "holger",
+     "text": "Alle. Ich war der Igel, Herr Kessler. Ich hab’s gebracht. Und ich hab die Hälfte weggelassen, weil da mein Satz drauf war. Mit sieben Fehlern."
+    },
+    {
+     "wer": "kessler",
+     "text": "Du hast geweint, als du mir den Umschlag gegeben hast. Ich dachte, du schämst dich für die anderen."
+    }
+   ],
+   "wenn": [
+    "ereignis:tuer21"
+   ],
+   "gibt": [
+    "f_unten21"
+   ],
+   "titel": "Die untere Hälfte",
+   "zu": "am_klassenschrank",
+   "personen": {
+    "sandig": "an_der_tafel",
+    "prange": [
+     37.5,
+     11.5
+    ],
+    "yildiz": [
+     33.5,
+     11.5
+    ],
+    "olejnik": "am_papierkorb",
+    "holger": "am_lehrerpult",
+    "walter": "an_der_landkarte",
+    "kessler": [
+     31.5,
+     11.5
+    ],
+    "oskar": [
+     39.5,
+     13.5
+    ]
+   }
+  },
+  {
+   "id": "saetze21",
+   "zeilen": [
+    "Unter dem Brief stehen die Sätze, klein und eng. Herr Matuschek sieht sie an, dann die Klasse. Dann gibt er das Blatt Nuri. „Jeder einen“, sagt er. „Den letzten les ich selber.“",
+    {
+     "wer": "nuri",
+     "text": "„Sie haben gesagt, dumme Fragen gibt es nicht. Dann hatte ich eine, und es stimmte trotzdem.“"
+    },
+    {
+     "wer": "carla",
+     "text": "„Sie lachen so, dass man mitmuss.“"
+    },
+    {
+     "wer": "bo",
+     "text": "„Darf ich fragen, ob Sie nächstes Jahr auch noch da sind?“"
+    },
+    {
+     "wer": "jette",
+     "text": "„Ich war noch nie auf einem Dach. Jetzt will ich gar nicht mehr runter.“"
+    },
+    "Das Blatt wandert von Tisch zu Tisch. Ein Junge mit Kopfhörern liest: „Bei Ihnen darf man auch mal nichts wissen.“ Ein Mädchen mit Schleife liest: „Meine Mutter sagt, ich rede zu Hause nur noch vom Saturn.“",
+    {
+     "wer": "oskar",
+     "text": "„Ich habe mein Brot mit Ihnen geteilt, und Sie haben zurückgeteilt.“"
+    },
+    {
+     "wer": "kasimir",
+     "text": "„Sie haben gewartet, bis ich fertig gestottert hatte.“"
+    },
+    "Er hat es ohne einen einzigen Hickser gelesen. Er merkt es erst am Punkt.",
+    {
+     "wer": "mailin",
+     "text": "„Man darf bei Ihnen aus dem Fenster sehen, wenn man hinterher erzählt, was da war.“"
+    },
+    "„Ich kann jetzt Brüche“, liest einer. „Ich kann immer noch keine Brüche, aber es ist nicht mehr so schlimm“, liest die Nächste. „Sie haben sich entschuldigt. Das hat noch nie ein Erwachsener gemacht“, liest ein ganz Kleiner in der letzten Reihe.",
+    "„Sie haben meinen Stern nicht verbessert.“ „Sie wissen, wie mein Hund heißt.“ „Bei Ihnen vergesse ich, auf die Uhr zu sehen.“ „Ich habe zum ersten Mal einen Lehrer, den ich nicht loswerden will.“",
+    "Zweimal steht derselbe Satz da, beide Male von einem Thomas. „Wir sind einer Meinung. Das kommt sonst nicht vor.“ Zwei Jungen lesen ihn im Chor.",
+    "„Sie schreien nie, und es ist trotzdem leise.“ „Sie haben gesagt, aus mir wird was. Meinten Sie das ernst?“ „Wenn Sie gehen, gehe ich auch, und ich habe noch fünf Jahre.“ „Im Dunkeln ist es bei Ihnen am hellsten.“",
+    "„Ich habe meinem Vater von Ihnen erzählt. Er hat gefragt, ob er auch kommen darf.“ „Danke für die Decke.“ „Es waren viel zu wenig Donnerstage.“",
+    {
+     "wer": "milo",
+     "text": "„Bitte fragen Sie uns öfter, was wir wollen.“"
+    },
+    "Dann kommt das Blatt zu Fritzi. Sie steht auf. Alle drehen sich um, denn das hat sie noch nie getan.",
+    {
+     "wer": "fritzi",
+     "text": "„Ich sage nicht viel. Aber bei Ihnen hätte ich etwas gesagt.“"
+    },
+    "Es fehlt noch einer. Der letzte Satz ist mit so viel Druck geschrieben, dass man ihn von hinten lesen könnte. Fritzi gibt das Blatt nach vorn zurück.",
+    {
+     "wer": "holger",
+     "text": "„Sie haben mir die Sterne gezeigt und nicht gelacht.“"
+    },
+    "Er liest ihn so vor, wie er gemeint war, ganz ohne Fehler. Neben dem Punkt sitzt ein Igel.",
+    {
+     "wer": "kessler",
+     "text": "Sieben Fehler, sagst du?"
+    },
+    {
+     "wer": "holger",
+     "text": "Sieben. Ich hab sie heute gezählt."
+    },
+    {
+     "wer": "kessler",
+     "text": "Und kein einziger falscher Gedanke."
+    },
+    "Er greift in die Tasche, holt die Kündigung heraus und hält sie in die Richtung, in der er die Direktorin vermutet. Es ist Gisela. Trotzdem ist allen klar, was er meint, als er sie zerreißt."
+   ],
+   "wenn": [
+    "ereignis:gong21"
+   ],
+   "titel": "Achtundzwanzig Sätze",
+   "zu": "am_klassenschrank",
+   "personen": {
+    "holger": [
+     36.5,
+     11.5
+    ],
+    "sandig": "an_der_tafel",
+    "prange": "an_der_landkarte",
+    "yildiz": [
+     33.5,
+     11.5
+    ],
+    "walter": "am_papierkorb",
+    "olejnik": [
+     39.5,
+     11.5
+    ],
+    "kessler": "am_lehrerpult"
+   }
+  },
+  {
+   "id": "milo21",
+   "zeilen": [
+    "Milo steht auf und geht nach vorn. Er sagt seinen Namen, aus Gewohnheit.",
+    {
+     "wer": "milo",
+     "text": "Milo. Herr Kessler, was macht man, wenn einem die halbe Aufgabe fehlt?"
+    },
+    {
+     "wer": "kessler",
+     "text": "Dann rechnet man nicht."
+    },
+    {
+     "wer": "milo",
+     "text": "Gar nicht?"
+    },
+    {
+     "wer": "kessler",
+     "text": "Man fragt nach der anderen Hälfte. Alles andere wird vierundachtzig."
+    },
+    "Milo denkt darüber nach. Er denkt mit den Schultern, wie immer.",
+    {
+     "wer": "milo",
+     "text": "Und wenn man Angst hat, was da steht?"
+    },
+    {
+     "wer": "kessler",
+     "text": "Die hatte ich achtunddreißig Jahre lang. Weißt du, was da stand?"
+    },
+    {
+     "wer": "milo",
+     "text": "Ja. Ich hab ja einen Satz davon gelesen."
+    },
+    "Er kommt zurück, nimmt den Umschlag und steckt ihn ein. Diesmal ganz oben, über die Banane.",
+    {
+     "wer": "milo",
+     "text": "Heute lege ich ihr den hin. Neben den Zucker. Und im November fragen wir nach der anderen Hälfte. Ja? Sie und ich."
+    },
+    {
+     "wer": "ich",
+     "text": "Du und ich."
+    },
+    {
+     "wer": "milo",
+     "text": "Jetzt weiß ich nämlich, wie Mama das zwölf Jahre lang gemacht hat. Mir hat nach vier Wochen schon der Bauch wehgetan."
+    },
+    "Dann isst er seinen Kuchen, in drei Bissen."
+   ],
+   "wenn": [
+    "m_zettel_m21"
+   ],
+   "gibt": [
+    "f_frage21"
+   ],
+   "titel": "Eine halbe Aufgabe",
+   "zu": "an_milos_platz",
+   "personen": {
+    "milo": "am_lehrerpult",
+    "jette": "an_jettes_platz",
+    "kessler": [
+     31.5,
+     11.5
+    ]
+   }
+  },
+  {
+   "id": "nacht21",
+   "zeilen": [
+    "Die Sternwarte ist für zwanzig Leute gebaut, als die Leute noch klein waren. Jetzt sind siebenunddreißig darin und ein Skelett. Doktor Rippe wollte jemand nicht allein lassen.",
+    "Marlies ist gekommen, mit allen Decken aus der Detektei. „Mein Lieber“, sagt die Direktorin zu ihr und erschrickt. „Schon gut“, sagt Marlies. „Ich bin eine Dame, aber ich habe Humor.“",
+    "Am Schwarzen Brett hängen jetzt siebenundneunzig Zettel. „Ich kann nicht allein einschlafen.“ „Ich kann keinen Spinat.“ „Ich kann nicht verlieren, aber ich übe.“ Ganz unten hat jemand mit dickem Filzstift geschrieben, sechs Wörter auf einem Blatt: „Ich sehe euch nicht. Helft mir.“",
+    "Es hat noch keine Minute gehangen, da klebten achtundzwanzig Zettel darum herum."
+   ],
+   "wenn": [
+    "m_abend21"
+   ],
+   "titel": "Neun Uhr, freie Sicht",
+   "zeit": "abend",
+   "zu": "am_teleskop",
+   "personen": {
+    "kessler": [
+     46.5,
+     5.5
+    ],
+    "holger": "an_der_kurbel",
+    "walter": [
+     44.5,
+     3.5
+    ],
+    "yildiz": [
+     48.5,
+     6.5
+    ],
+    "prange": [
+     44.5,
+     7.5
+    ],
+    "sandig": [
+     49.5,
+     7.5
+    ],
+    "olejnik": "auf_der_deckenkiste",
+    "nuri": [
+     45.5,
+     5.5
+    ],
+    "carla": [
+     48.5,
+     3.5
+    ],
+    "bo": [
+     45.5,
+     7.5
+    ],
+    "jette": [
+     48.5,
+     4.5
+    ],
+    "milo": [
+     48.5,
+     5.5
+    ],
+    "fritzi": [
+     46.5,
+     7.5
+    ],
+    "kasimir": [
+     47.5,
+     7.5
+    ],
+    "mailin": "an_der_sternkarte",
+    "oskar": [
+     44.5,
+     5.5
+    ]
+   }
+  },
+  {
+   "id": "schluss21",
+   "zeilen": [
+    "Es antwortet nicht einer. Es antwortet die Klasse.",
+    {
+     "wer": "bo",
+     "text": "Regel eins."
+    },
+    {
+     "wer": "jette",
+     "text": "Schwache Sterne sieht man nur, wenn man danebenschaut."
+    },
+    {
+     "wer": "nuri",
+     "text": "Nie direkt hin."
+    },
+    {
+     "wer": "fritzi",
+     "text": "Immer knapp vorbei."
+    },
+    "Herr Kessler beugt sich hinunter. Frau Yildiz stellt das Rohr ein, bis Mai-Lin „halt“ sagt. Er sieht hinein. Er sieht nichts, das merkt man an seinen Schultern. Dann dreht er den Kopf ein kleines Stück zur Seite, so wie er es heute mit dir gemacht hat, mit Bo, mit allen.",
+    "Er bleibt ganz still.",
+    {
+     "wer": "kessler",
+     "text": "Da ist er."
+    },
+    {
+     "wer": "milo",
+     "text": "Wer ist da?"
+    },
+    {
+     "wer": "kessler",
+     "text": "Der Saturn. Mit Ring. Am Rand, ganz am Rand. … Er ist scharf."
+    },
+    "Niemand sagt etwas. Carla lacht nicht. Oskar raschelt nicht. Irgendwo hinten singt jemand leise und sehr falsch vor sich hin. Es ist Herr Prange, und keiner hält ihn auf.",
+    "Als Letzter kommt Herr Matuschek ans Rohr. Herr Kessler legt ihm die Hand auf die Schulter, genau auf die richtige Stelle.",
+    {
+     "wer": "kessler",
+     "text": "Na, Igel? Was siehst du?"
+    },
+    "Herr Matuschek sieht lange hinein. Dann beschreibt er es ihm. Er braucht dafür kein einziges Bild."
+   ],
+   "wenn": [
+    "m_ende21"
+   ],
+   "titel": "Knapp daneben",
+   "zu": "am_teleskop"
+  }
+ ],
+ "bericht": {
+  "titel": "Formular B: Gemeinschaftlicher Betrug",
+  "saetze": [
+   "Bei Aufgabe fünf haben {wer} absichtlich {was}.",
+   "Abgeschrieben wurde dabei {abschrift}.",
+   "Der Grund: Sie wollten {grund}.",
+   "Als Strafe schlägt die Detektei vor: {strafe}."
+  ],
+  "hilfen": [
+   "Vergiss Marlies nicht. Sie hat zwei Bleche gebacken."
+  ],
+  "luecken": {
+   "wer": {
+    "liste": "taeter21",
+    "wort": 1
+   },
+   "was": {
+    "liste": "tat21",
+    "wort": 2
+   },
+   "abschrift": {
+    "liste": "abschrift21",
+    "wort": 0
+   },
+   "grund": {
+    "liste": "grund21",
+    "wort": 2
+   },
+   "strafe": {
+    "liste": "strafe21",
+    "wort": 1
+   }
+  },
+  "listen": {
+   "taeter21": [
+    {
+     "text": "fünf Kinder ohne Namen"
+    },
+    {
+     "text": "alle achtundzwanzig"
+    },
+    {
+     "text": "Gisela und Oskar"
+    }
+   ],
+   "tat21": [
+    {
+     "text": "richtig gerechnet"
+    },
+    {
+     "text": "gar nichts hingeschrieben"
+    },
+    {
+     "text": "falsch gerechnet"
+    }
+   ],
+   "abschrift21": [
+    {
+     "text": "gar nichts"
+    },
+    {
+     "text": "das Lösungsblatt"
+    },
+    {
+     "text": "der Stundenplan"
+    }
+   ],
+   "grund21": [
+    {
+     "text": "nach Hamburg fahren"
+    },
+    {
+     "text": "den Ablativ loswerden"
+    },
+    {
+     "text": "jemanden behalten"
+    }
+   ],
+   "strafe21": [
+    {
+     "text": "keine Fahrt und keine Pause"
+    },
+    {
+     "text": "Apfelkuchen für alle"
+    },
+    {
+     "text": "eine Runde um die Halle"
+    }
+   ]
+  },
+  "wenn": [
+   "ereignis:brett21"
+  ],
+  "gibt": [
+   "a21_bericht"
+  ]
+ }
+}

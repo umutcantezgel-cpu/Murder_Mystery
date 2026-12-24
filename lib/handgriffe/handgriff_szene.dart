@@ -5,6 +5,7 @@ import '../party/daten.dart';
 import 'abdruck.dart';
 import 'befragen.dart';
 import 'brief.dart';
+import 'daneben.dart';
 import 'dietrich.dart';
 import 'faeden.dart';
 import 'fernrohr.dart';
@@ -54,7 +55,7 @@ class HandgriffSzene extends StatelessWidget {
 
   /// Ein früher gemeldeter Zwischenstand, mit dem es weitergeht, und wohin ein
   /// neuer kommt. Das kennen die Aufgaben an der Pinnwand,
-  /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, die Lampen, das Klopfen und das Fernrohr.
+  /// das Zahlenschloss, die Scheibe, die Tischordnung, die Karten, das Locken, das Fernrohr, die Lampen, das Klopfen und das Vorbeisehen.
   final Object? stand;
   final ValueChanged<Object>? onStand;
 
@@ -89,6 +90,7 @@ class HandgriffSzene extends StatelessWidget {
         HandgriffArt.klopfen => Klopfen(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.fernrohr => Fernrohr(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         HandgriffArt.stille => Stille(szene: szene, onFertig: onFertig, onZurueck: zurueck),
+        HandgriffArt.daneben => Daneben(szene: szene, onFertig: onFertig, onZurueck: zurueck, vorher: stand, onStand: onStand),
         _ => Nahaufnahme(szene: szene, onFertig: onFertig, onZurueck: zurueck),
       },
     );

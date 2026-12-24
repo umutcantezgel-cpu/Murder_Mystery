@@ -143,6 +143,19 @@ Knopf, der dazu einlädt, erschreckt ihn: ein Schritt zurück, und die Weile beg
 | `weile` | Sekunden je Moment, sonst 5.5 |
 | `schreck` | Satz, wenn er zurückgeht |
 
+## `daneben`: an etwas vorbeisehen
+
+Die sieben b vom Lehrerpult aus. Wo man hinsieht, liegt ein grauer Fleck, ringsum ist ein
+schmaler Ring scharf, alles andere nur Farbe. Wer ein Kind erkennen will, sieht knapp
+daneben und tippt es dann an (Maus: zeigen und klicken, Tasten: Pfeile und Eingabe).
+
+| Feld | Bedeutung |
+| --- | --- |
+| `titel`, `auftrag`, `hilfen` | wie oben |
+| `kinder` | `id`, `name`, `text`, `antwort`, der Reihe nach. `id` ist ein Platz aus `lib/handgriffe/bild/klasse.dart`: `nuri`, `carla`, `bo`, `jette`, `milo`, `fritzi`, `kasimir`, `mailin`, `oskar`. `text` nennt Farbe und Zeichen, die Farbe allein tragen mehrere |
+
+Im Drehbuch: `+kind carla gibt=f_x`, `# Carla`, woran man sie erkennt, was sie sagt.
+
 Im Drehbuch: `+moment wespe`, `# Wegwedeln`, darunter, was geschieht.
 
 ## `dietrich`: ein Schloss knacken
