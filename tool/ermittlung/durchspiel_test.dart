@@ -512,6 +512,8 @@ class _Spieler {
     for (final MapEntry(key: luecke, value: x) in b.luecken.entries) {
       if (stand.eingesetzt(luecke) == x.wort) continue;
       final wort = b.listen[x.liste]![x.wort].text;
+      // Das Blatt rollt noch zur nächsten freien Lücke; erst danach zählt das eigene Rollen.
+      await warte(2);
       await t.ensureVisible(find.byKey(ValueKey('luecke-$luecke')));
       // Die erste freie Lücke ist schon offen; noch einmal getippt ginge sie zu.
       if (find.widgetWithText(Wortkarte, wort).evaluate().isEmpty || !_offen(b, luecke)) await tippe(find.byKey(ValueKey('luecke-$luecke')), 'Lücke $luecke');
