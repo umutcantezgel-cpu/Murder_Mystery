@@ -18,7 +18,7 @@ const untergruende = [
 ];
 
 /// Wände um die Fläche (Feld `rahmen`): eine Schublade, ein Koffer, ein Kamin, eine Grube, ein Handschuhfach.
-const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach'];
+const einfassungen = ['schublade', 'koffer', 'kiste', 'kamin', 'ofen', 'grube', 'handschuhfach', 'eimer', 'dose'];
 
 class Untergrund {
   Untergrund(this.c, this.groesse, int samen, {this.farbe}) : s = Stift(c, samen);
@@ -560,11 +560,14 @@ class Untergrund {
   /// Was innerhalb der Wände liegt.
   Rect get innen => alles.deflate(_wandstaerke);
 
+  /// Die Öffnung der Einfassung [art]: Eimer und Dose sind oval, alles andere eckig.
+  Path oeffnung(String art) => _eck(innen, art == 'eimer' || art == 'dose' ? innen.shortestSide * 0.46 : 0);
+
   /// Die Wände werfen Schatten nach innen.
-  void wandschatten() {
-    final ring = Path()..fillType = PathFillType.evenOdd..addRect(alles)..addRect(innen);
+  void wandschatten([String art = '']) {
+    final loch = oeffnung(art), ring = Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(loch, Offset.zero);
     c.save();
-    c.clipRect(innen);
+    c.clipPath(loch);
     c.drawPath(
       ring.shift(const Offset(1.4, 2)),
       Paint()
@@ -577,8 +580,9 @@ class Untergrund {
   /// Wände ringsum: tiefer als die Fläche, mit Schatten nach innen.
   void fasse(String art) {
     final d = _wandstaerke, innen = this.innen;
-    wandschatten();
+    wandschatten(art);
     if (art == 'handschuhfach') return _handschuhfach();
+    if (art == 'eimer' || art == 'dose') return _eimer(henkel: art == 'eimer');
     if (art == 'grube') {
       c.save();
       c.clipPath(Path()..fillType = PathFillType.evenOdd..addRect(alles)..addPath(s.klecks(innen.center, innen.width / 2 + d * 0.2, innen.height / 2 + d * 0.2, ecken: 30, unruhe: 0.04), Offset.zero));

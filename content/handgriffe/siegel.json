@@ -112,7 +112,7 @@
         "licht": "dunkel",
         "grundfarbe": "3A2A5C",
         "funde": [
-          {"id": "delle", "was": "staubrand", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.6, "dreh": -10, "name": "Eine Delle im Samt", "text": "Hier gehört der Hammer hin."}
+          {"id": "delle", "was": "staubhammer", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.6, "dreh": -10, "name": "Eine Delle im Samt", "text": "Hier gehört der Hammer hin."}
         ],
         "dinge": [
           {"was": "quaste", "x": 12, "y": 14, "farbe": "C79A3F", "dreh": -45},

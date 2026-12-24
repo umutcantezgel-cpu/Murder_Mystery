@@ -135,12 +135,45 @@ final Map<String, Fundstueck> _spuren = {
       s.linie(p.shift(const Offset(0.08, 0.13)), const Color(0x88000000), 0.09);
     }
   }, spur: true),
-  'staubrand': Fundstueck(10, 8, (s) {
-    // Hier stand lange etwas: sauberes Holz, ringsum Staub.
-    const r = Rect.fromLTRB(-4.4, -3.4, 4.4, 3.4);
-    s.c.drawRRect(RRect.fromRectAndRadius(r.inflate(1), const Radius.circular(1)), Paint()..style = PaintingStyle.stroke..strokeWidth = 1.7..color = const Color(0x44E9E0D0)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.7));
-    s.c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.4)), Paint()..color = const Color(0x22000000));
-    s.linie(Path()..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(0.4))), const Color(0x55F1E8D6), 0.14);
+  'staubrand': Fundstueck(10, 8, (s) => _staubluecke(s, eckPfad(Offset.zero, 8.8, 6.8, 0.4)), spur: true),
+  // Dieselbe Lücke in der Form dessen, was fehlt: ein Brieföffner, eine Münze, ein Hammer.
+  'staubklinge': Fundstueck(16, 5, (s) {
+    _staubluecke(
+      s,
+      Path()
+        ..moveTo(-7.4, -0.7)
+        ..lineTo(-2.4, -0.7)
+        ..lineTo(-2.3, -1.4)
+        ..lineTo(-1.6, -1.4)
+        ..lineTo(-1.5, -0.6)
+        ..lineTo(5.6, -0.5)
+        ..lineTo(7.2, 0)
+        ..lineTo(5.6, 0.5)
+        ..lineTo(-1.5, 0.6)
+        ..lineTo(-1.6, 1.4)
+        ..lineTo(-2.3, 1.4)
+        ..lineTo(-2.4, 0.7)
+        ..lineTo(-7.4, 0.7)
+        ..quadraticBezierTo(-8.1, 0, -7.4, -0.7)
+        ..close(),
+    );
+  }, spur: true),
+  'staubkreis': Fundstueck(9, 9, (s) => _staubluecke(s, kreisPfad(Offset.zero, 3.2)), spur: true),
+  'staubhammer': Fundstueck(16, 8, (s) {
+    _staubluecke(
+      s,
+      Path()
+        ..moveTo(-7.2, -0.6)
+        ..lineTo(3.4, -0.5)
+        ..lineTo(3.4, -2.6)
+        ..quadraticBezierTo(5, -3.2, 6.4, -2.6)
+        ..lineTo(6.4, 2.6)
+        ..quadraticBezierTo(5, 3.2, 3.4, 2.6)
+        ..lineTo(3.4, 0.5)
+        ..lineTo(-7.2, 0.6)
+        ..quadraticBezierTo(-7.8, 0, -7.2, -0.6)
+        ..close(),
+    );
   }, spur: true),
   'schleifspur': Fundstueck(16, 5, (s) {
     for (final y in const [-1.3, 1.3]) {
@@ -170,3 +203,13 @@ final Map<String, Fundstueck> _spuren = {
     }
   }, spur: true, eben: true),
 };
+
+/// Hier lag lange etwas mit dem Umriss [p]: Dort ist es sauber, ringsum liegt Staub.
+void _staubluecke(Stift s, Path p) {
+  s.c.save();
+  s.c.clipPath(Path()..fillType = PathFillType.evenOdd..addRect(p.getBounds().inflate(6))..addPath(p, Offset.zero));
+  s.c.drawPath(p, Paint()..style = PaintingStyle.stroke..strokeWidth = 3.6..color = const Color(0x55E9E0D0)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.8));
+  s.c.restore();
+  s.c.drawPath(p, Paint()..color = const Color(0x22000000));
+  s.linie(p, const Color(0x55F1E8D6), 0.14);
+}

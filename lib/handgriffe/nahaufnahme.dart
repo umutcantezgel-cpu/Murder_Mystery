@@ -297,9 +297,9 @@ class _Bilder {
           final g = Untergrund(c, spiel.flaeche, samen + 5);
           // Was in einer Kiste liegt, bedeckt ihre Wände nicht.
           final rahmen = spiel.szene.text('rahmen'), inKiste = rahmen.isNotEmpty && rahmen != 'grube';
-          if (inKiste) c.clipRect(g.innen);
+          if (inKiste) c.clipPath(g.oeffnung(rahmen));
           g.male(belag);
-          if (inKiste) g.wandschatten();
+          if (inKiste) g.wandschatten(rahmen);
         }
       }, u);
     }

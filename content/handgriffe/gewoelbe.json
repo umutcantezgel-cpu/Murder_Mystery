@@ -116,7 +116,7 @@
         "rahmen": "schublade",
         "grundfarbe": "1E2F52",
         "funde": [
-          {"id": "rand", "was": "staubrand", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.5, "name": "Ein Staubrand", "text": "Er liegt um eine leere Mulde. Der Taler fehlt."}
+          {"id": "rand", "was": "staubkreis", "x": 50, "y": 50, "sicht": "lampe", "gross": 1.5, "name": "Ein Staubrand", "text": "Er liegt um eine leere Mulde. Der Taler fehlt."}
         ],
         "dinge": [
           {"was": "zettel", "x": 50, "y": 84, "dreh": 0, "text": "Silberhauer Ausbeutetaler. Bitte nicht berühren."}
@@ -215,7 +215,7 @@
         "titel": "Die Blechdose",
         "auftrag": "Sie klimpert, wenn man daran stößt.",
         "grund": "metall",
-        "rahmen": "kiste",
+        "rahmen": "dose",
         "grundfarbe": "8A7A5A",
         "funde": [
           {"id": "taler", "was": "muenze", "x": 52, "y": 54, "gross": 2.6, "farbe": "C9CDD2", "name": "Der Ausbeutetaler", "text": "Blankes Silber. Genau dieses Klimpern war zu hören."}
