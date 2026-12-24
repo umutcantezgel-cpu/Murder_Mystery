@@ -694,6 +694,72 @@
     "One rope, two hands, much patience."
    ],
    "was": "seil"
+  },
+  "vermittlung": {
+   "name": [
+    "Vermittlung",
+    "Switchboard"
+   ],
+   "text": [
+    "Wer will wen sprechen? Steck die Schnur.",
+    "Who wants to talk to whom? Plug in the cord."
+   ],
+   "was": "stecker"
+  },
+  "takt": {
+   "name": [
+    "Im Takt",
+    "On the beat"
+   ],
+   "text": [
+    "Klopf genau auf den Schlag, bis alle mitzählen.",
+    "Knock right on the beat until everyone counts along."
+   ],
+   "was": "glocke"
+  },
+  "gluehbirnen": {
+   "name": [
+    "Schminkspiegel",
+    "Dressing mirror"
+   ],
+   "text": [
+    "Dreh das Licht heraus, eine Birne nach der anderen.",
+    "Take out the light, one bulb at a time."
+   ],
+   "was": "lippenstift"
+  },
+  "wunderkerzen": {
+   "name": [
+    "Wunderkerzen",
+    "Sparklers"
+   ],
+   "text": [
+    "Ein Streichholz, und dann von Hand zu Hand.",
+    "One match, and then from hand to hand."
+   ],
+   "was": "streichholzschachtel"
+  },
+  "aufschneiden": {
+   "name": [
+    "Scherenarbeit",
+    "Scissor work"
+   ],
+   "text": [
+    "Langsam an der Kante entlang.",
+    "Slowly along the edge."
+   ],
+   "was": "schere"
+  },
+  "schleifen": {
+   "name": [
+    "Schleifstein",
+    "Grindstone"
+   ],
+   "text": [
+    "Tritt das Pedal und halt die Klinge an den Stein.",
+    "Work the pedal and hold the blade to the stone."
+   ],
+   "was": "saege"
   }
  },
  "aufgaben": {

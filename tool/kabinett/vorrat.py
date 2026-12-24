@@ -66,6 +66,12 @@ FAECHER = {
     'blindekuh': (['Blinde Kuh', 'Blind man’s buff'], ['Augen zu, Hände vor, Ohren auf.', 'Eyes shut, hands out, ears open.'], 'taschentuch', '34507E'),
     'schraffur': (['Durchgedrücktes', 'Rubbings'], ['Reib den Bleistift flach über das leere Blatt.', 'Rub the pencil flat across the blank page.'], 'bleistift', None),
     'knoten': (['Knoten', 'Knots'], ['Ein Seil, zwei Hände, viel Geduld.', 'One rope, two hands, much patience.'], 'seil', None),
+    'vermittlung': (['Vermittlung', 'Switchboard'], ['Wer will wen sprechen? Steck die Schnur.', 'Who wants to talk to whom? Plug in the cord.'], 'stecker', None),
+    'takt': (['Im Takt', 'On the beat'], ['Klopf genau auf den Schlag, bis alle mitzählen.', 'Knock right on the beat until everyone counts along.'], 'glocke', None),
+    'gluehbirnen': (['Schminkspiegel', 'Dressing mirror'], ['Dreh das Licht heraus, eine Birne nach der anderen.', 'Take out the light, one bulb at a time.'], 'lippenstift', None),
+    'wunderkerzen': (['Wunderkerzen', 'Sparklers'], ['Ein Streichholz, und dann von Hand zu Hand.', 'One match, and then from hand to hand.'], 'streichholzschachtel', None),
+    'aufschneiden': (['Scherenarbeit', 'Scissor work'], ['Langsam an der Kante entlang.', 'Slowly along the edge.'], 'schere', None),
+    'schleifen': (['Schleifstein', 'Grindstone'], ['Tritt das Pedal und halt die Klinge an den Stein.', 'Work the pedal and hold the blade to the stone.'], 'saege', None),
 }
 
 # --- Frische Aufgaben -------------------------------------------------------------
