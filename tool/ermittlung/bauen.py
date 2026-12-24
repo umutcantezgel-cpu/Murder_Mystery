@@ -265,6 +265,18 @@ def handgriff(d, b, felder, kapitel):
             (art, wer), = t.werte.items()
             szene.setdefault('regeln', []).append({'art': art, 'wer': liste(wer), 'text': zeilen[0]})
             continue
+        if t.typ in ('klopft', 'klopfe'):
+            # `klopfen`: `+klopft` mit `# WER` und dem Gedanken dazu; `+klopfe`, darunter je Wort `++wort gut=ja` mit `# ICH` und dem, was dann geschieht
+            for w in [t] if t.typ == 'klopft' else t.kinder:
+                for wort in (titel(w), d.en[titel(w)]):
+                    if not re.fullmatch('[A-IK-Z]{1,9}', wort):
+                        raise Fehler(f'Zeile {w.nr}: „{wort}“ lässt sich nicht klopfen (nur Großbuchstaben, kein J)')
+            if t.typ == 'klopfe' and not any(w.werte.get('gut') == 'ja' for w in t.kinder):
+                raise Fehler(f'Zeile {t.nr}: ein `++wort` braucht gut=ja')
+            szene.setdefault('schritte', []).append(
+                {'hoer': titel(t), 'text': zusammen(d, zeilen) if zeilen else ''} if t.typ == 'klopft' else {'worte': [
+                    {'wort': titel(w), 'text': zusammen(d, w.worte_text('')) if w.worte_text('') else ''} | {k: wert(v) for k, v in w.werte.items()} for w in t.kinder]})
+            continue
         if t.typ in ('ton', 'gesicht', 'schweigen'):
             szene.setdefault('schritte', []).append(gespraechsschritt(d, t))
             continue

@@ -113,6 +113,26 @@ void main() {
         await _ruhe(t, 20);
         await _bild(t, '${id}_3');
       }
+      if (s['handgriff'] == 'lampen') {
+        for (final (n, bild) in const [(4, 2), (40, 3)]) {
+          for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {
+            await t.tap(find.byKey(const Key('handgriff-tipp')), warnIfMissed: false);
+            await _ruhe(t, 12);
+          }
+          await _ruhe(t, 60);
+          await _bild(t, '${id}_$bild');
+        }
+      }
+      if (s['handgriff'] == 'klopfen') {
+        await _ruhe(t, 420);
+        await _bild(t, '${id}_2');
+        for (var k = 0; k < 40 && find.byKey(const ValueKey('tafel-A')).evaluate().isNotEmpty; k++) {
+          await t.tap(find.byKey(ValueKey('tafel-${'ABCDEFGHIKLMNOPQRSTUVWXYZ'[k % 25]}')), warnIfMissed: false);
+          await _ruhe(t, 2);
+        }
+        await _ruhe(t, 40);
+        await _bild(t, '${id}_3');
+      }
       if (s['handgriff'] == 'tischordnung') {
         for (final (n, bild) in const [(4, 2), (12, 3)]) {
           for (var k = 0; k < n && find.byKey(const Key('handgriff-tipp')).evaluate().isNotEmpty; k++) {

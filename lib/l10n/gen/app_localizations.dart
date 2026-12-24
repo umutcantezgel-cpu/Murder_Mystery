@@ -15731,6 +15731,150 @@ abstract class L {
   /// **'Reihe {reihe}, Feld {feld}: Hier sieht er ein Blatt.'**
   String handgriff_locken_feld(int reihe, int feld);
 
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf den Gang und häng eine Lampe auf. Sie scheint geradeaus bis zum Fels.'**
+  String get handgriff_lampen_hilfe;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Jeder Strich am Fels heißt: Direkt daneben hängt eine Lampe. Ein Kreis heißt: keine.'**
+  String get handgriff_lampen_kreide;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier muss jemand durch. Hell soll es sein, aber hängen darf hier nichts.'**
+  String get handgriff_lampen_eingang;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Zwei Lampen scheinen sich an. Dann sieht dazwischen niemand mehr etwas.'**
+  String get handgriff_lampen_blendet;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Lampe stört. An der Stelle ist jetzt ein Kreuz.'**
+  String get handgriff_lampen_weg;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Lampe hängt richtig. Sieh nach, was sie noch dunkel lässt.'**
+  String get handgriff_lampen_tipp;
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'{n, plural, =0{Alles hell} =1{Eine dunkle Stelle} other{{n} dunkle Stellen}}'**
+  String handgriff_lampen_dunkel(int n);
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {reihe}, Feld {feld}: {was, select, lampe{eine Lampe} kreuz{hier hängt keine} hell{hell} other{dunkel}}.'**
+  String handgriff_lampen_ansage(int reihe, int feld, String was);
+
+  /// Handgriff Lampen (Grubenlampen im Stollen)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe {reihe}, Feld {feld}: Fels mit Kreide, {n, plural, =0{daneben hängt keine Lampe} =1{daneben hängt eine Lampe} other{daneben hängen {n} Lampen}}.'**
+  String handgriff_lampen_ansage_fels(int reihe, int feld, int n);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Da klopft jemand. Du schreibst jeden Schlag mit.'**
+  String get handgriff_klopfen_hilfe_hoeren;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Erst die Reihe, dann die Spalte. Tippe den Buchstaben an.'**
+  String get handgriff_klopfen_hilfe_lesen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Was klopfst du zurück?'**
+  String get handgriff_klopfen_hilfe_waehlen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe an den Fels: In welcher Reihe steht {b}?'**
+  String handgriff_klopfen_hilfe_reihe(String b);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Und jetzt die Spalte: Wo in der Reihe steht {b}?'**
+  String handgriff_klopfen_hilfe_spalte(String b);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Der ist es nicht. Zähl noch einmal: erst nach unten, dann nach rechts.'**
+  String get handgriff_klopfen_andersherum;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Das war kein {b}. Drüben klopft jemand ungeduldig. Noch einmal.'**
+  String handgriff_klopfen_verzaehlt(String b);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser hier.'**
+  String get handgriff_klopfen_tipp_lesen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Hier steht er. Zähl von oben, dann von links.'**
+  String get handgriff_klopfen_tipp_klopfen;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Noch einmal hören'**
+  String get handgriff_klopfen_nochmal;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Reihe fertig'**
+  String get handgriff_klopfen_reihe_fertig;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Spalte fertig'**
+  String get handgriff_klopfen_spalte_fertig;
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'{n} von {alle}'**
+  String handgriff_klopfen_stand(int n, int alle);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Von drüben: Reihe {reihe}, Spalte {spalte}.'**
+  String handgriff_klopfen_ansage(int reihe, int spalte);
+
+  /// Handgriff Klopfen (durch den Fels reden)
+  ///
+  /// In de, this message translates to:
+  /// **'Der Fels. Tippe, um zu klopfen.'**
+  String get handgriff_klopfen_fels;
+
   /// Beet bepflanzen (Handgriff Tischordnung mit bild beet)
   ///
   /// In de, this message translates to:

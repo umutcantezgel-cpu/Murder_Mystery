@@ -284,7 +284,9 @@ Was man daran versteht.
 - Wand: `$ handgriff: "wand"`, je Satz `+rede doctor wichtig=ja laut=0.6 wo=0.2/0.4 bis=0.6/0.5 stoerung=scheppern` mit `# Frau` und dem Satz.
 - Geräusche: `$ handgriff: "geraeusche"`, je Stelle `+band donner2` (oder `echt=ja`) mit höchstens fünf Wörtern, je Ding `+ding blech was=donnerblech klang=donner2` mit `# Name` und auf Wunsch `! ` (warum es nicht passt).
 - Schritte: `$ handgriff: "schritte"`, `$ hoerer: "halle"`, `$ weg: ["kulisse","studio","flur"]`, `$ gang: {"takt": 0.5}`, je Raum `+raum flur boden=teppich x=0 y=13 b=23 h=2` mit `# Name`, je Tür `+tuer flur nach=studio art=tuer`, dazu `+unterwegs papier2 bei=1` mit höchstens drei Wörtern. Nur ein Weg darf so klingen, das prüft `test/ermittlung/kapitel_test.dart`.
-- Schlussfrage dieser vier: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
+- Lampen: `$ handgriff: "lampen"`, `$ feld: ["..#Z","#1..","..#.","A..0"]`. Genau eine Lösung, das prüft `test/handgriffe/lampen_test.dart`.
+- Klopfen: `$ handgriff: "klopfen"`, `+klopft` mit `# WER` und einem Gedanken, `+klopfe` mit `++wort gut=ja`, `# ICH` und dem, was dann geschieht.
+- Schlussfrage von Funk, Wand, Geräuschen und Schritten: `+frage` mit einer Zeile, dann 2 bis 4 Mal `+antwort` (die eine mit `richtig=ja`), bei den falschen `! `, warum nicht.
 
 ## Was wohin gehört
 - `? ` (Hilfe) und `! ` (Schluss) eines Rätsels dürfen vor oder nach den Teilen stehen, sie landen immer beim Rätsel. Nur `+person`, `+schnipsel`, `+antwort` und die Dinge bei `geraeusche` nehmen das erste `! ` für sich (warum es falsch ist).
