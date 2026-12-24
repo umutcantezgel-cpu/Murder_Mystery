@@ -83,7 +83,8 @@
   "geschichte_09",
   "geschichte_10",
   "geschichte_11",
-  "geschichte_12"
+  "geschichte_12",
+  "geschichte_17"
  ],
  "uebersicht": {
   "geschichte_01": {
@@ -1009,6 +1010,17 @@
     "en": "New Year’s Day, nine seconds before. Nobody knows what comes next. That is new."
    },
    "minuten": 105
+  },
+  "geschichte_17": {
+   "titel": {
+    "de": "Parzelle dreizehn",
+    "en": "Plot thirteen"
+   },
+   "untertitel": {
+    "de": "Unter deinem Flieder liegt Albert. Das wissen alle. Nur dir hat es keiner gesagt.",
+    "en": "Albert is lying under your lilac. Everybody knows. It’s just that nobody has told you."
+   },
+   "minuten": 100
   }
  },
  "bleibende": {
@@ -1973,7 +1985,8 @@
   "a12_hundert": "geschichte_12",
   "a12_scheren": "geschichte_12",
   "a12_bank": "geschichte_12",
-  "a12_bericht": "geschichte_12"
+  "a12_bericht": "geschichte_12",
+  "f_streifen17": "geschichte_17"
  },
  "folgen": {
   "g_af_jutta_hilft": [
@@ -2020,6 +2033,9 @@
   ],
   "g_frage_wie": [
    "geschichte_06"
+  ],
+  "g_handschuh_behalten": [
+   "geschichte_11"
   ],
   "g_julian_verraten": [
    "ravensmoor_02"
@@ -2169,6 +2185,7 @@
   "gefaengnis_kairo",
   "hanghaus",
   "haus",
+  "kleingarten",
   "museum",
   "paris",
   "silvester",

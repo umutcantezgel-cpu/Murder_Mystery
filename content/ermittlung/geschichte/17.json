@@ -1,0 +1,4651 @@
+{
+ "format": "ermittlung/1",
+ "id": "geschichte_17",
+ "akte": "kleingarten",
+ "nr": 17,
+ "titel": "Parzelle dreizehn",
+ "untertitel": "Unter deinem Flieder liegt Albert. Das wissen alle. Nur dir hat es keiner gesagt.",
+ "minuten": 80,
+ "start": [
+  26.5,
+  14.5
+ ],
+ "zeit": "tag",
+ "ende": [
+  "ereignis:schluss17"
+ ],
+ "vorspann": [
+  "Es ist Mai, ein Samstag, und du hast frei. Es steht im Kalender, in der Schrift von Marlies: „Frei. Nicht anrufen. Außer bei Kuchen.“",
+  "Seit neun Monaten gehört dir Parzelle dreizehn. Du hast dort einen Fall gelöst und im Schnee gesessen. Nur gegärtnert hast du noch nie.",
+  "Also fährst du mit der Linie vier hinaus, bis zur letzten Haltestelle. Milo sitzt neben dir und hält eine gelbe Sandschaufel. Seine Mutter hat ihm belegte Brote für fünf Leute mitgegeben.",
+  "Heute ist Arbeitseinsatz. Morgen kommt Heinz nach Hause. Und heute Nacht, sagt der Kalender, gibt es zum letzten Mal Frost."
+ ],
+ "abspann": [
+  "Auf der Rückfahrt schläft Milo ein, bevor die Türen zu sind. Seine Schaufel hält er fest.",
+  "Es ist dieselbe Linie wie heute früh. Man könnte sitzen bleiben, bis zur anderen Endstation. Es sind siebenundzwanzig Haltestellen. In zwölf Jahren ist niemand auf die Idee gekommen.",
+  "An deinem Stiefel klebt Erde. In der Manteltasche hast du eine Karte mit einem Garten vorn darauf, und hinten steht nur ein Satz: „Gießen nicht vergessen, und fragen auch nicht.“",
+  "Zu Hause stellst du die Schuhe vor die Tür. Man sieht genau, wo du gewesen bist."
+ ],
+ "neue": [
+  {
+   "id": "ottilie",
+   "name": "Ottilie Rabe",
+   "titel": "Hatte Parzelle dreizehn vor dir",
+   "look": {
+    "coat": "#7a5f8c",
+    "skin": "#efd2ba",
+    "hair": "#eae6df",
+    "hat": "strohhut",
+    "build": "small",
+    "outfit": "dress",
+    "gender": "w"
+   }
+  },
+  {
+   "id": "taxi",
+   "name": "Herr Yildiz",
+   "titel": "Fährt sonst nur Menschen",
+   "look": {
+    "coat": "#3b3a36",
+    "skin": "#c99a72",
+    "hair": "#2a211b",
+    "hat": "cap",
+    "build": "broad",
+    "outfit": "suit",
+    "gender": "m"
+   }
+  }
+ ],
+ "personen": {
+  "walter": "an_den_briefkaesten",
+  "milo": "am_vereinstor",
+  "swantje": "am_schaukasten",
+  "hannes": "hinter_dem_imbiss",
+  "gisela": "auf_der_rosenbank",
+  "hilde": "auf_der_wegbank",
+  "tarek": "an_den_bienenkaesten",
+  "ruediger": "am_teich"
+ },
+ "fakten": [
+  {
+   "id": "f_zweiter17",
+   "titel": "Post von der Tannenhöhe",
+   "text": "Walter hat am Freitag um sechs die untere Hälfte von einem Brief in Kasten dreizehn geworfen. Eine obere Hälfte hast du nie bekommen.",
+   "art": "aussage",
+   "zeilen": [
+    "Was: ein Brief, untere Hälfte",
+    "Wem: der Nachfolge auf Parzelle dreizehn",
+    "Wo: Tannenhöhe, Regal neun"
+   ]
+  },
+  {
+   "id": "f_oel17",
+   "titel": "Frisches Öl",
+   "text": "Der Kasten war über Nacht voll und ist seit heute früh leer. Wer den Brief genommen hat, hat danach das Scharnier geölt. Das Öl riecht nach Zitrone.",
+   "art": "ding"
+  },
+  {
+   "id": "f_spaten17",
+   "titel": "Fünf Ausreden",
+   "text": "Alle fünf Spaten fehlen im Schuppen, und niemand will seinen herleihen. Nur der von Rüdiger hängt noch am Haken.",
+   "art": "aussage",
+   "zeilen": [
+    "Walter: Da brütet ein Rotkehlchen.",
+    "Hannes: Damit hebt er das Brot aus dem Ofen.",
+    "Hilde: Der Spaten hat Schnupfen.",
+    "Gisela: Verliehen. An sie selbst.",
+    "Tarek: Die Bienen mögen das Geräusch nicht."
+   ]
+  },
+  {
+   "id": "f_laus17",
+   "titel": "„Vermischtes“ aus der „Blattlaus“",
+   "text": "Vier kleine Meldungen auf Seite zwei.",
+   "art": "schrift",
+   "zeilen": [
+    "„Die Erdbeeren am Rosenweg wurden wieder angebissen. Der Täter ist offenbar wählerisch.“",
+    "„Der runde Stein am Hauptweg lag am Montag links und am Mittwoch rechts. Bitte liegen lassen.“",
+    "„Wer isst nachts den Salat von Parzelle sechs? Im Stehen, so wie es aussieht.“",
+    "„Heute Nacht letzter Frost. Bitte Tomaten zudecken und sich selbst.“"
+   ]
+  },
+  {
+   "id": "f_dose17",
+   "titel": "Halms Dose",
+   "text": "Sie lag genau in der Mitte unter dem Bänkchen. Halm hat sie im August vergraben, mit Schnur und Suppenlöffel, kurz bevor er dich angerufen hat.",
+   "art": "ding"
+  },
+  {
+   "id": "f_halm17",
+   "titel": "Ein Zettel im Deckel",
+   "text": "Mit dem Lineal abgerissen, wie immer bei ihm.",
+   "art": "schrift",
+   "zeilen": [
+    "„Elf Jahre nicht gefragt. Ich auch nicht.“",
+    "„Nummer eins auf der Liste fragt beruflich.“",
+    "„Wer diese Dose findet, soll es besser machen. S. H.“"
+   ]
+  },
+  {
+   "id": "f_oben17",
+   "titel": "Die obere Hälfte",
+   "text": "Runde Schrift, grüne Tinte. Unten ist das Blatt gerade abgeschnitten. An einer Stelle hopst der Schnitt.",
+   "art": "schrift",
+   "zeilen": [
+    "„An die Nachfolge auf Parzelle dreizehn.“",
+    "„Der Boden ist gut, der Zaun ist schief, und die Pumpe braucht Zuspruch.“",
+    "„Unter dem Flieder liegt Albert. Ich habe ihn selbst eingegraben, am letzten Sonntag im Oktober.“",
+    "„Es ging ganz leicht. Er hat sich nicht gewehrt.“"
+   ]
+  },
+  {
+   "id": "f_fragnicht17",
+   "titel": "Ein höfliches Schweigen",
+   "text": "Walter, Hannes, Gisela, Hilde und Tarek sagen: „Frag nicht.“ Hilde sagt noch mehr: Albert sei Ottilies Mann.",
+   "art": "aussage",
+   "zeilen": [
+    "Rüdiger sagt etwas anderes: „Frag mich am Montag.“"
+   ]
+  },
+  {
+   "id": "f_protokoll17",
+   "titel": "Sitzung im Mai, vor zwölf Jahren",
+   "text": "In Halms Handschrift, mit Rand. „Entschuldigt fehlt: Rüdiger. Zahnarzt.“",
+   "art": "schrift",
+   "zeilen": [
+    "„Punkt fünf: Ein Schreiben zu Parzelle dreizehn wird verlesen.“",
+    "„Hilde erklärt, wer Albert ist. Danach wird geschwiegen. Dauer: elf Minuten.“",
+    "„Ein Kind fragt, ob Albert schon wach ist. Das Kind geht spielen.“",
+    "„Beschluss, einstimmig: Es wird nicht gefragt. Die Parzelle bleibt frei.“"
+   ]
+  },
+  {
+   "id": "f_buch17",
+   "titel": "Buch achtundachtzig, erster Eintrag",
+   "text": "Hedda schreibt seit Jahrzehnten auf, was Leuten fehlt. Früher gab es dazu eine vierte Spalte: Von wem. Sie ist abgetrennt.",
+   "art": "schrift",
+   "zeilen": [
+    "Eingetragen im April vor zwölf Jahren, an einem Donnerstag",
+    "Wer den Brief hat kürzen lassen, war an diesem Tag im Haus am Hang."
+   ]
+  },
+  {
+   "id": "f_beet17",
+   "titel": "Ein Plan für das nächste Frühjahr",
+   "text": "Ottilie hat ihn am selben Sonntag gezeichnet, an dem sie Albert eingegraben hat. Es steht dabei, was er mag und wovon er sich fernhalten soll.",
+   "art": "schrift",
+   "zeilen": [
+    "Löwenzahn und Salat: gern",
+    "Erdbeeren: „Er kann sich nicht beherrschen.“"
+   ]
+  },
+  {
+   "id": "f_leer17",
+   "titel": "Unter dem Flieder liegt niemand",
+   "text": "Fünf Leute haben einen Meter tief gegraben, weil sie Albert vor dir in Sicherheit bringen wollten. Es ist aber keiner da.",
+   "art": "ding"
+  },
+  {
+   "id": "f_kiste17",
+   "titel": "Eine Kiste mit Loch",
+   "text": "Kaum größer als ein Brotkasten, mit Laub und Stroh gepolstert. Der Deckel ist von innen aufgebrochen.",
+   "art": "ding"
+  },
+  {
+   "id": "f_al_g17",
+   "titel": "Gisela über Albert",
+   "text": "Er biss jede Erdbeere ein Mal an. Danach schämte er sich und zog den Kopf ein.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_al_h17",
+   "titel": "Hannes über Albert",
+   "text": "Er aß Salat im Stehen, nachts, und bedankte sich nie.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_al_w17",
+   "titel": "Walter über Albert",
+   "text": "Wenn Ottilie ihn rief, brauchte er für zwölf Meter eine halbe Stunde.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_al_i17",
+   "titel": "Hilde über Albert",
+   "text": "Er fiel vom Tisch auf den Rücken. Ottilie drehte ihn um, und er lief weiter.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_al_t17",
+   "titel": "Tarek über Albert",
+   "text": "Er lag neben ihm im Gras und blinzelte von unten nach oben.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_rennen17",
+   "titel": "Sommerfest, vor bald dreizehn Jahren",
+   "text": "„Kinderlauf über dreißig Meter, von der Pumpe zum Tor. Zeitnahme: Halm.“",
+   "art": "schrift",
+   "zeilen": [
+    "„Erster: Tarek, neun Sekunden.“",
+    "„Letzte: die Zwillinge, wegen Streit.“",
+    "„Außer Konkurrenz: Albert. Noch unterwegs.“"
+   ]
+  },
+  {
+   "id": "f_albert17",
+   "titel": "Albert ist eine Schildkröte",
+   "text": "Ottilie hat ihn zum Winterschlaf eingegraben, so wie jedes Jahr. Der Verein hat zwölf Jahre lang geglaubt, es sei ihr Mann, und aus Anstand geschwiegen.",
+   "art": "gedanke",
+   "zeilen": [
+    "Konrad war jemand anders. Nach ihm hat niemand gefragt."
+   ]
+  },
+  {
+   "id": "f_nichtda17",
+   "titel": "Einer war nicht dabei",
+   "text": "Fünf Leute kamen heute Nacht mit dem Spaten. Rüdiger kam nicht. Auch vor zwölf Jahren hat er bei der Sitzung gefehlt.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_geschont17",
+   "titel": "Aus Rücksicht",
+   "text": "Rüdiger war Konrads bester Freund. Um ihn zu schonen, haben alle geschwiegen, sobald er dazukam. Gesagt hat ihm das niemand.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_wusste17",
+   "titel": "Rüdiger wusste es",
+   "text": "Er kannte Albert, und er kannte die ganze Geschichte. Wenn alle verstummten, sobald er kam, muss er etwas ganz anderes gedacht haben.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_pacht17",
+   "titel": "Neun feuchte Umschläge",
+   "text": "Parzelle dreizehn war leer, aber die Pacht war bezahlt. Jeden Oktober lag ein Umschlag im Kasten, auf den Cent genau, ohne Namen und feucht. Vor drei Jahren hörte es auf.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_zahler17",
+   "titel": "Der Garten war gar nicht frei",
+   "text": "Rüdiger hat heimlich die Pacht für Parzelle dreizehn bezahlt, bis er selbst nichts mehr hatte.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_zitrone17",
+   "titel": "Öl für Angelrollen",
+   "text": "Zitronenöl nimmt nur, wer angelt. Im Verein ist das einer.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_loch17",
+   "titel": "Rüdiger hat zwölf Jahre lang geglaubt, er ist schuld",
+   "text": "Er sollte Albert im April wecken und fand nur ein Loch. Als alle verstummten, dachte er, sie werfen es ihm vor. Sie wollten ihn schonen. Beide Seiten haben geschwiegen, und keiner hat gefragt.",
+   "art": "aussage"
+  },
+  {
+   "id": "f_streifen17",
+   "titel": "Der Streifen aus Buch achtundachtzig",
+   "text": "Schmal, mit Zähnen an einer Seite, in Heddas sehr gerader Schrift.",
+   "art": "schrift",
+   "bleibt": true,
+   "zeilen": [
+    "Von wem: Rüdiger Hecht",
+    "Welche Zeile macht ihm Angst: „Auf Rüdiger ist Verlass.“",
+    "Er sagt: „Nehmt das weg. Es stimmt ja nicht mehr.“"
+   ]
+  },
+  {
+   "id": "f_ganz17",
+   "titel": "Der ganze Brief von Ottilie Rabe",
+   "text": "Oben stand: „Es ging ganz leicht. Er hat sich nicht gewehrt.“ Darunter geht es weiter.",
+   "art": "schrift",
+   "zeilen": [
+    "„Das macht er nie. Er schläft dann schon halb. Im April kommt er von allein wieder heraus, mit Erde auf dem Panzer und sehr schlechter Laune.“",
+    "„Gib ihm Löwenzahn. Rüdiger hat versprochen, dass er auf ihn aufpasst. Auf Rüdiger ist Verlass.“",
+    "„Mein Konrad ist am selben Nachmittag gestorben, im Haus am Hang. Nach ihm hat mich niemand gefragt, darum schreibe ich es hierher.“",
+    "„Ich ziehe zu meiner Schwester, ans andere Ende der Linie vier, in das gelbe Haus. Wenn Albert aufwacht, schickt mir eine Karte. Dann komme ich.“"
+   ]
+  },
+  {
+   "id": "f_lebt17",
+   "titel": "Albert ist noch hier",
+   "text": "Der Stein am Hauptweg ist kein Stein. Er frisst Erdbeeren und Salat und ist seit zwölf Jahren im Verein unterwegs.",
+   "art": "gedanke"
+  },
+  {
+   "id": "f_konrad17",
+   "titel": "Konrad Rabe",
+   "text": "Er pfiff, wenn er froh war, und winkte vierzig Jahre lang jedem Kind an der Linie vier. Gestorben ist er im Haus am Hang, beim Aufsagen der Haltestellen. Heute hat zum ersten Mal jemand nach ihm gefragt.",
+   "art": "aussage"
+  }
+ ],
+ "stellen": [
+  {
+   "id": "kasten17",
+   "ort": "an_den_briefkaesten",
+   "titel": "Kasten dreizehn",
+   "text": [
+    "Zwei Namen übereinander. Oben klebt deiner. Darunter schimmert noch der alte durch: „O. + K. Rabe“."
+   ],
+   "wenn": [
+    "f_zweiter17"
+   ],
+   "handgriffe": [
+    {
+     "id": "klappe17",
+     "text": "Die Klappe öffnen",
+     "zeilen": [],
+     "raetsel": "r_kasten17"
+    }
+   ]
+  },
+  {
+   "id": "haken17",
+   "ort": "im_schuppen_mitte",
+   "titel": "Fünf leere Haken",
+   "text": [
+    "Walter, Hannes, Gisela, Hilde, Tarek. Fünf Namen, fünf helle Stellen an der Wand, genau so breit wie ein Spaten."
+   ],
+   "wenn": [
+    "thema:milo_schaufel17"
+   ],
+   "handgriffe": [
+    {
+     "id": "sechster17",
+     "text": "Den sechsten Haken ansehen",
+     "zeilen": [
+      "„Rüdiger“, steht über dem sechsten. Daran hängt sein Spaten, geputzt und trocken. Er ist der Einzige, der heute nicht fehlt."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schau17",
+   "ort": "am_schaukasten",
+   "titel": "Die neue „Blattlaus“",
+   "text": [
+    "Zwei Seiten, mit Namen darunter. Seit sie unterschreibt, stimmt alles, und seitdem glaubt ihr keiner mehr."
+   ],
+   "gibt": [
+    "f_laus17"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "grube17",
+   "ort": "am_bank_13",
+   "titel": "Dein Bänkchen",
+   "text": [
+    "Halm hat es gestrichen, im August. „Trocknet noch“, stand darauf. Damals hast du gedacht, er meint die Farbe."
+   ],
+   "wenn": [
+    "f_spaten17",
+    "!raetsel:r_dose17"
+   ],
+   "handgriffe": [
+    {
+     "id": "graben17",
+     "text": "Mit der gelben Schaufel graben",
+     "zeilen": [],
+     "raetsel": "r_dose17"
+    }
+   ]
+  },
+  {
+   "id": "deckel17",
+   "ort": "am_bank_13",
+   "titel": "Die Keksdose",
+   "text": [
+    "Etwas raschelt darin. Es sind keine Kekse. Milo trägt es mit Fassung."
+   ],
+   "wenn": [
+    "raetsel:r_dose17",
+    "!f_oben17"
+   ],
+   "handgriffe": [
+    {
+     "id": "auf17",
+     "text": "Den Deckel abnehmen",
+     "zeilen": [
+      "Acht Papiertütchen mit Samen, sauber beschriftet. Ein Plan von einem Beet. Und ein Blatt mit runder, grüner Schrift, das zu kurz ist."
+     ],
+     "gibt": [
+      "f_halm17",
+      "f_oben17",
+      "m_plan17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regal17",
+   "ort": "am_ordnerregal",
+   "titel": "Zweiundzwanzig Jahre Halm",
+   "text": [
+    "Jeder Ordner ist gleich dick. Er muss am Jahresende Seiten dazugelegt haben, damit es passt."
+   ],
+   "wenn": [
+    "m_protokoll17"
+   ],
+   "handgriffe": [
+    {
+     "id": "mai17",
+     "text": "Den Mai vor zwölf Jahren aufschlagen",
+     "zeilen": [
+      "Drei Punkte über Hecken, einer über Heizdecken. Und dann eine halbe Seite, auf der die Schrift kleiner wird."
+     ],
+     "gibt": [
+      "f_protokoll17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telefon17",
+   "ort": "am_heimtelefon",
+   "titel": "Das Telefon im Vereinsheim",
+   "text": [
+    "Daneben liegt eine Liste, wer wann wen angerufen hat. Jutta ist fort, aber die Liste wird weiter geführt."
+   ],
+   "wenn": [
+    "f_zweiter17",
+    "!f_buch17"
+   ],
+   "handgriffe": [
+    {
+     "id": "anruf17",
+     "text": "In der Detektei anrufen",
+     "zeilen": [
+      {
+       "wer": "marlies",
+       "text": "Guten Tag. Hier ist die Detektei. Sie haben heute frei, und trotzdem sind Sie dran. Gibt es Kuchen?"
+      },
+      {
+       "wer": "ich",
+       "text": "Buch achtundachtzig, erster Eintrag. Was steht da?"
+      },
+      {
+       "wer": "marlies",
+       "text": "Was: ein Brief, untere Hälfte. Wem: der Nachfolge auf Parzelle dreizehn. Wo: Regal neun. Und dort, wo „Von wem“ stand, ist wieder nichts. Lauter kleine Löcher."
+      },
+      {
+       "wer": "marlies",
+       "text": "Eingetragen im April, vor zwölf Jahren, an einem Donnerstag. Es ist das erste, was sie mit achtundachtzig aufgeschrieben hat."
+      },
+      {
+       "wer": "ich",
+       "text": "Also war an diesem Donnerstag jemand bei Hedda."
+      },
+      {
+       "wer": "marlies",
+       "text": "Jemand aus Ihrem Garten. Nehmen Sie eine Jacke mit. Es gibt Frost."
+      }
+     ],
+     "gibt": [
+      "f_buch17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beet17",
+   "ort": "am_beet_13",
+   "titel": "Das alte Beet",
+   "text": [
+    "Die Erde ist schwarz und krümelt. „Der Boden ist gut“, hat sie geschrieben. Sie hat recht."
+   ],
+   "wenn": [
+    "m_plan17",
+    "!raetsel:r_beet17"
+   ],
+   "handgriffe": [
+    {
+     "id": "saeen17",
+     "text": "Acht Tütchen und ein Plan",
+     "zeilen": [],
+     "raetsel": "r_beet17"
+    }
+   ]
+  },
+  {
+   "id": "stein17",
+   "ort": "am_flieder",
+   "titel": "Ein runder Stein",
+   "text": [
+    "Er liegt im Gras vor dem Flieder, groß wie ein Brot, mit einem Muster aus lauter Kacheln. Die Sonne hat ihn warm gemacht."
+   ],
+   "wenn": [
+    "raetsel:r_dose17",
+    "!ereignis:abend17"
+   ],
+   "handgriffe": [
+    {
+     "id": "tasse17",
+     "text": "Deine Tasse darauf abstellen",
+     "zeilen": [
+      "Sie steht etwas schief, aber sie steht. Endlich ein Gartentisch.",
+      "„Der lag vorhin noch an der Pumpe“, sagt Milo. Du sagst, das könne nicht sein. Auf Steine ist Verlass."
+     ],
+     "gibt": [
+      "m_tasse17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nessel_ort17",
+   "ort": "an_den_nesseln",
+   "titel": "Brennnesseln, elf Jahre alt",
+   "text": [
+    "Milo hat sieben geschafft. Es sind noch ungefähr vierhundert."
+   ],
+   "wenn": [
+    "f_fragnicht17",
+    "!ereignis:nesseln17"
+   ],
+   "handgriffe": [
+    {
+     "id": "ziehen17",
+     "text": "Mit anpacken",
+     "zeilen": [
+      "Man muss ganz unten zugreifen und dann nicht mehr zögern. Es ist wie bei einem Verhör."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank_n17",
+   "ort": "am_bank_13",
+   "titel": "Zwei Plätze",
+   "text": [
+    "Die Decke reicht für beide. Du legst deinen Hut auf den anderen Platz."
+   ],
+   "wenn": [
+    "ereignis:abend17",
+    "!ereignis:nacht17"
+   ],
+   "handgriffe": [
+    {
+     "id": "sitzen17",
+     "text": "Sitzen bleiben",
+     "zeilen": [
+      "Man hört das Gras. Man hört die Straßenbahn wenden, ganz hinten, und wieder losfahren. Du hast elf Jahre auf diesen Platz gewartet und fängst gerade erst damit an, darauf zu sitzen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rosentor17",
+   "ort": "auf_der_wegbank",
+   "titel": "Die Bank am Hauptweg",
+   "text": [
+    "Von hier sieht man das Rosentor, und das Rosentor sieht einen nicht."
+   ],
+   "wenn": [
+    "thema:milo_gesehen17",
+    "!raetsel:r_folgen17"
+   ],
+   "handgriffe": [
+    {
+     "id": "nach17",
+     "text": "Warten und dann hinterher",
+     "zeilen": [],
+     "raetsel": "r_folgen17"
+    }
+   ]
+  },
+  {
+   "id": "loch17",
+   "ort": "am_flieder",
+   "titel": "Ein sehr ordentliches Loch",
+   "text": [
+    "Rechte Winkel, glatte Wände. Halm hätte es ausgemessen und dann genickt."
+   ],
+   "wenn": [
+    "ereignis:treffen17"
+   ],
+   "handgriffe": [
+    {
+     "id": "kiste_g17",
+     "text": "Die Holzkiste herausholen",
+     "zeilen": [
+      "Sie ist leicht. Drinnen liegen altes Laub und Stroh, zu einer Mulde gedrückt. An der Seite steht mit Bleistift: „Oben. Bitte nicht stürzen. O. R.“",
+      "Der Deckel hat ein Loch, so groß wie ein Teller. Die Splitter zeigen nach außen.",
+      {
+       "wer": "hannes",
+       "text": "So klein war er doch gar nicht."
+      },
+      "Es ist das Klügste, was in dieser Nacht jemand gesagt hat. Er merkt es nur nicht."
+     ],
+     "gibt": [
+      "f_kiste17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank_a17",
+   "ort": "am_bank_13",
+   "titel": "Das Bänkchen bei Nacht",
+   "text": [
+    "Platz für zwei. Für dich und für das, was hier nicht zusammenpasst."
+   ],
+   "wenn": [
+    "f_al_g17",
+    "f_al_h17",
+    "f_al_w17",
+    "f_al_i17",
+    "f_al_t17",
+    "!raetsel:r_albert17"
+   ],
+   "handgriffe": [
+    {
+     "id": "sortieren17",
+     "text": "Die Erinnerungen auseinanderlegen",
+     "zeilen": [],
+     "raetsel": "r_albert17"
+    }
+   ]
+  },
+  {
+   "id": "sagen17",
+   "ort": "am_flieder",
+   "titel": "Sechs Leute und eine Laterne",
+   "text": [
+    "Hannes hält noch immer die sechste Schüssel."
+   ],
+   "wenn": [
+    "ereignis:swantje_n17",
+    "!raetsel:r_wer17"
+   ],
+   "handgriffe": [
+    {
+     "id": "wer_g17",
+     "text": "Tief Luft holen",
+     "zeilen": [],
+     "raetsel": "r_wer17"
+    }
+   ]
+  },
+  {
+   "id": "bank_s17",
+   "ort": "am_bank_13",
+   "titel": "Deine Decke",
+   "text": [
+    "Jemand hat vier weitere daraufgelegt. Eine davon war für Albert."
+   ],
+   "wenn": [
+    "f_wusste17",
+    "!ereignis:morgen17"
+   ],
+   "handgriffe": [
+    {
+     "id": "schlafen17",
+     "text": "Schlafen",
+     "zeilen": [
+      "Das Letzte, was du hörst, ist ein Kratzen im Gras, sehr langsam. Dann schläfst du."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "telefon_j17",
+   "ort": "am_heimtelefon",
+   "titel": "Jutta hat fünf Minuten",
+   "text": [
+    "Der Hörer liegt auf der Liste. Jemand hat schon „Jutta, Sonntag, sechs Uhr zwei“ hineingeschrieben."
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!f_pacht17"
+   ],
+   "handgriffe": [
+    {
+     "id": "hoerer17",
+     "text": "Den Hörer nehmen",
+     "zeilen": [
+      {
+       "wer": "jutta",
+       "text": "Dreizehn. Ich habe noch vier Minuten und zwanzig. Swantje sagt, ihr habt gegraben, und es war keiner da."
+      },
+      {
+       "wer": "ich",
+       "text": "Jutta, wer hat eigentlich die Pacht für die dreizehn bezahlt? Sie stand doch leer."
+      },
+      "Man hört, wie sie sich gerade hinsetzt.",
+      {
+       "wer": "jutta",
+       "text": "Jeden Oktober ein Umschlag. Auf den Cent genau und ohne Namen. Und immer feucht. Ich habe ihn auf der Heizung getrocknet und abgeheftet. Neun Jahre lang."
+      },
+      {
+       "wer": "ich",
+       "text": "Und dann?"
+      },
+      {
+       "wer": "jutta",
+       "text": "Dann kam keiner mehr. Vor drei Jahren im Oktober. Ich habe dafür eine Spalte angelegt: „Unbekannt, nass.“ Fragen wäre einfacher gewesen."
+      },
+      {
+       "wer": "jutta",
+       "text": "Eine Minute noch. Gießt jemand bei mir?"
+      },
+      {
+       "wer": "ich",
+       "text": "Ja. Es steht nur nicht dabei, wer."
+      },
+      {
+       "wer": "jutta",
+       "text": "Ist es feucht?"
+      }
+     ],
+     "gibt": [
+      "f_pacht17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flaschen17",
+   "ort": "an_der_bank_imbiss",
+   "titel": "Fünf Fläschchen",
+   "text": [
+    "„Wegen gestern“, sagt Gisela. „Man möchte ja nicht im Verdacht stehen.“ Sie haben sie in eine Reihe gestellt, der Größe nach, wie für ein Klassenfoto."
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!f_zitrone17"
+   ],
+   "handgriffe": [
+    {
+     "id": "riechen17",
+     "text": "An allen riechen",
+     "zeilen": [],
+     "gibt": [
+      "f_zitrone17"
+     ],
+     "raetsel": "r_oel17"
+    }
+   ]
+  },
+  {
+   "id": "steg17",
+   "ort": "an_der_haengematte",
+   "titel": "Neben Rüdiger ist Platz",
+   "text": [
+    "Zwischen den Pfosten hängt die alte Hängematte. Darunter ist das Gras trocken."
+   ],
+   "wenn": [
+    "f_zitrone17",
+    "f_zahler17",
+    "!raetsel:r_ruediger17"
+   ],
+   "handgriffe": [
+    {
+     "id": "setzen17",
+     "text": "Dich zu ihm setzen",
+     "zeilen": [],
+     "raetsel": "r_ruediger17"
+    }
+   ]
+  },
+  {
+   "id": "beide17",
+   "ort": "an_der_haengematte",
+   "titel": "Zwei Hälften",
+   "text": [
+    "Oben gerade, unten gerade, und an einer Stelle der kleine Hopser. Er passt genau."
+   ],
+   "wenn": [
+    "m_halb17",
+    "!f_ganz17"
+   ],
+   "handgriffe": [
+    {
+     "id": "legen17",
+     "text": "Laut vorlesen",
+     "zeilen": [
+      "Du liest langsam. Rüdiger hält den Kasten mit den Fliegen mit beiden Händen fest."
+     ],
+     "gibt": [
+      "f_ganz17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leer_k17",
+   "ort": "am_kompost",
+   "titel": "Eine Mulde im Laub",
+   "text": [
+    "Rund, glatt und noch ein bisschen warm. Hier hat er also gewohnt, elf Winter lang. Es ist eine sehr gute Lage."
+   ],
+   "wenn": [
+    "f_lebt17",
+    "!ereignis:gefunden17"
+   ],
+   "handgriffe": []
+  },
+  {
+   "id": "erdbeer17",
+   "ort": "an_den_erdbeeren",
+   "titel": "Giselas Erdbeeren",
+   "text": [
+    "Zwischen den Blättern sitzt ein runder Stein mit deiner Tasse darauf. Er kaut."
+   ],
+   "wenn": [
+    "f_lebt17",
+    "!ereignis:gefunden17"
+   ],
+   "handgriffe": [
+    {
+     "id": "hallo17",
+     "text": "„Guten Morgen, Albert.“",
+     "zeilen": [
+      "Er hört auf zu kauen. Er zieht den Kopf ein, sehr langsam und mit vollem Mund."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rennen17",
+   "ort": "am_gartentor_13",
+   "titel": "Dreißig Meter",
+   "text": [
+    "Der ganze Verein steht am Zaun. Hannes hat Löwenzahn verteilt, Hilde hält die Laterne, obwohl es hell ist."
+   ],
+   "wenn": [
+    "ereignis:gefunden17",
+    "!raetsel:r_locken17"
+   ],
+   "handgriffe": [
+    {
+     "id": "los17",
+     "text": "Auf die Plätze",
+     "zeilen": [],
+     "raetsel": "r_locken17"
+    }
+   ]
+  },
+  {
+   "id": "telefon_o17",
+   "ort": "am_heimtelefon",
+   "titel": "„Rabe, Endstation Linie vier“",
+   "text": [
+    "Die Nummer stand die ganze Zeit im Telefonbuch. Das Telefonbuch lag die ganze Zeit unter dem Telefon."
+   ],
+   "wenn": [
+    "ereignis:ziel17",
+    "!ereignis:anruf_o17"
+   ],
+   "handgriffe": [
+    {
+     "id": "waehlen17",
+     "text": "Den Hörer abnehmen",
+     "zeilen": [
+      "Rüdiger ist mitgekommen. Er steht an der Tür, mit Albert unter dem Arm, und beide sehen aus, als wollten sie den Kopf einziehen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tisch17",
+   "ort": "am_schreibtisch_swantje",
+   "titel": "Ein neues Protokoll",
+   "text": [
+    "„Punkt eins“, hat Swantje getippt. „Was wirklich war.“ Dann hört es auf."
+   ],
+   "wenn": [
+    "ereignis:kommt17",
+    "!raetsel:r_reihe17"
+   ],
+   "handgriffe": [
+    {
+     "id": "ordnen17",
+     "text": "Zwölf Jahre in die richtige Reihenfolge bringen",
+     "zeilen": [],
+     "raetsel": "r_reihe17"
+    }
+   ]
+  },
+  {
+   "id": "wanne17",
+   "ort": "an_der_haengematte",
+   "titel": "Eine Wanne mit Karpfen",
+   "text": [
+    "Heinz sieht dich an. Er sieht jeden so an. Es liegt an den Mundwinkeln."
+   ],
+   "wenn": [
+    "ereignis:albert_o17",
+    "!ereignis:heinz17"
+   ],
+   "handgriffe": [
+    {
+     "id": "tragen17",
+     "text": "Mit anfassen",
+     "zeilen": [
+      "Rüdiger nimmt die eine Seite, du die andere. Er zählt nicht bis drei. Er sagt: „So.“"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "platz17",
+   "ort": "an_den_nesseln",
+   "titel": "Zwei Plätze, man weiß ja nie",
+   "text": [
+    "Halm hat das auf die Rückseite von einem Schild geschrieben. Er hat das Bänkchen breiter gebaut, als er es für einen allein gebraucht hätte."
+   ],
+   "wenn": [
+    "f_konrad17",
+    "ereignis:heinz17",
+    "!ereignis:garten17"
+   ],
+   "handgriffe": [
+    {
+     "id": "daneben17",
+     "text": "Dich danebensetzen",
+     "zeilen": [
+      "Ihr sagt eine Weile nichts. Es ist die gute Sorte."
+     ]
+    }
+   ]
+  }
+ ],
+ "gespraeche": [
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hat eine Tasche umgehängt, in der heute nichts ist. Er klopft trotzdem darauf.",
+    {
+     "wer": "walter",
+     "text": "Dreizehn! Und? Hast du es schon gelesen?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_gelesen17",
+     "frage": "Was soll ich gelesen haben?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Na, den Brief. In deinem Kasten. Seit gestern um sechs. Buch achtundachtzig, erster Eintrag. „An die Nachfolge auf Parzelle dreizehn. Untere Hälfte.“"
+      },
+      {
+       "wer": "ich",
+       "text": "Warum hast du ihn mir nicht gegeben? Wir haben gestern zusammen Kuchen gegessen."
+      },
+      {
+       "wer": "walter",
+       "text": "Du hast gesagt, du hast frei. Und du hast dabei so schön geguckt. Da hab ich ihn eingeworfen wie bei fremden Leuten."
+      },
+      "Er sieht auf seine Schuhe. Dann sieht er auf deinen Briefkasten. Er ist noch zu."
+     ],
+     "gibt": [
+      "f_zweiter17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [],
+   "wenn": [
+    "!f_zweiter17"
+   ]
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Vierzig Jahre Post, und einmal werfe ich etwas ein, statt zu klingeln."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_schluessel17",
+     "frage": "Wer kommt an meinen Kasten heran?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Alle. Der Schlüssel hängt im Schuppen, am Haken, seit dreißig Jahren. Halm hat gesagt, Vertrauen ist auch eine Ordnung."
+      },
+      {
+       "wer": "walter",
+       "text": "Und jemand hat ihn heute benutzt und ihn danach abgewischt. Der glänzt."
+      }
+     ],
+     "wenn": [
+      "raetsel:r_kasten17"
+     ]
+    },
+    {
+     "id": "walter_rabe17",
+     "frage": "Wer waren O. und K. Rabe?",
+     "zeilen": [
+      "Walter rückt deinen Namen gerade. Er war schon gerade.",
+      {
+       "wer": "walter",
+       "text": "Ottilie. Und Konrad. Sie hatten die dreizehn vor dir. Er ist Straßenbahn gefahren, die Linie vier. Mehr weiß ich nicht."
+      },
+      "Er ist ein sehr schlechter Lügner. Er hat dabei sogar die Mütze abgenommen."
+     ],
+     "wenn": [
+      "raetsel:r_kasten17"
+     ]
+    },
+    {
+     "id": "walter_spaten_w17",
+     "frage": "Kannst du mir einen Spaten leihen?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Meinen? Nein. Das geht nicht. Da brütet ein Rotkehlchen."
+      },
+      {
+       "wer": "ich",
+       "text": "Auf dem Spaten?"
+      },
+      {
+       "wer": "walter",
+       "text": "In der Nähe. Es ist sehr schreckhaft."
+      }
+     ],
+     "gibt": [
+      "m_sp_w17"
+     ],
+     "wenn": [
+      "thema:milo_schaufel17"
+     ]
+    },
+    {
+     "id": "walter_albert_w17",
+     "frage": "Kennst du einen Albert?",
+     "zeilen": [
+      "Er liest den halben Brief. Er wiegt ihn nicht einmal. Er faltet ihn zusammen und gibt ihn dir zurück, mit beiden Händen.",
+      {
+       "wer": "walter",
+       "text": "Frag nicht, Dreizehn. Bitte."
+      }
+     ],
+     "gibt": [
+      "m_a_w17"
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Zitrone? Also, ich nehme Nähmaschinenöl. Das riecht nach Omas Schublade."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Das ist nicht frankiert. Da sag ich nichts zu."
+    }
+   ],
+   "wenn": [
+    "f_zweiter17",
+    "!ereignis:abend17"
+   ],
+   "id": "walter#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo trägt Gummistiefel mit Fröschen. Sie sind ihm zu klein, und er gibt es nicht zu."
+   ],
+   "themen": [
+    {
+     "id": "milo_du17",
+     "frage": "Alles klar, Milo?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Weißt du, dass man hier zu allen „du“ sagen muss? Steht in der Satzung. Paragraf eins! Ich darf auch zu dir „Dreizehn“ sagen."
+      },
+      {
+       "wer": "milo",
+       "text": "Dreizehn. Haha. Dreizehn, trägst du mal die Brote?"
+      }
+     ]
+    },
+    {
+     "id": "milo_schaufel17",
+     "frage": "Womit fangen wir an?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Mit Graben. Ich hab im Schuppen nach einem Spaten geguckt. Da sind fünf Haken, und jeder hat einen Namen. Und an keinem hängt was."
+      },
+      {
+       "wer": "milo",
+       "text": "Heute ist Arbeitseinsatz. Da müssten doch alle graben. Aber keiner gräbt. Die gucken nur zu unserem Garten rüber."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Kann man damit graben? Nein. Dann nicht."
+    }
+   ],
+   "wenn": [
+    "!raetsel:r_dose17"
+   ]
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    "Hannes rührt in zwei Töpfen gleichzeitig, mit beiden Händen und im selben Takt.",
+    {
+     "wer": "hannes",
+     "text": "Dreizehn! Setz dich. Iss. Und dann erzähl mir, wie lange du heute bleibst."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hannes_lange17",
+     "frage": "Warum willst du das wissen?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Nur so. Wegen der Suppe. Bis sechs? Bis sieben? Doch nicht über Nacht?"
+      }
+     ]
+    },
+    {
+     "id": "hannes_spaten_h17",
+     "frage": "Kannst du mir deinen Spaten leihen?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Den brauche ich. Damit hebe ich das Brot aus dem Ofen."
+      },
+      {
+       "wer": "ich",
+       "text": "Du hast dafür einen Brotschieber. Er lehnt hinter dir."
+      },
+      {
+       "wer": "hannes",
+       "text": "Der ist für das andere Brot."
+      }
+     ],
+     "gibt": [
+      "m_sp_h17"
+     ],
+     "wenn": [
+      "thema:milo_schaufel17"
+     ]
+    },
+    {
+     "id": "hannes_albert_h17",
+     "frage": "Wer war Albert?",
+     "zeilen": [
+      "Er liest den halben Brief. In dem einen Topf hört er auf zu rühren, im anderen nicht.",
+      {
+       "wer": "hannes",
+       "text": "Ich war damals erst ein Jahr dabei. Ich hab es nur in der Sitzung gehört. Und danach hat keiner mehr einen Ton gesagt."
+      },
+      {
+       "wer": "hannes",
+       "text": "Frag nicht, ja? Iss."
+      }
+     ],
+     "gibt": [
+      "m_a_h17"
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Ich nehme Olivenöl. Für alles. Auch für die Klappe am Ofen. Zitrone kommt bei mir in die Suppe."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Leg es neben den Teller. Erst essen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:abend17"
+   ]
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    "Gisela sitzt sehr gerade auf der Rosenbank. Vor ihr liegt eine Liste mit Namen. Es sind alles Rosen."
+   ],
+   "themen": [
+    {
+     "id": "gisela_erdbeeren17",
+     "frage": "Schöne Erdbeeren. Darf man?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Man darf nicht. Jemand anders darf nämlich auch nicht und tut es trotzdem. Seit Jahren! Einen Biss, und dann die nächste."
+      },
+      {
+       "wer": "gisela",
+       "text": "Vierzehn Stück in dieser Woche. Nie eine ganz. So eine schlechte Erziehung habe ich nicht einmal bei Waschbären erlebt."
+      }
+     ],
+     "gibt": [
+      "m_erdbeeren17"
+     ]
+    },
+    {
+     "id": "gisela_spaten_g17",
+     "frage": "Leihst du mir deinen Spaten?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Bedaure. Der ist verliehen."
+      },
+      {
+       "wer": "ich",
+       "text": "An wen?"
+      },
+      {
+       "wer": "gisela",
+       "text": "An mich. Bis auf Weiteres."
+      }
+     ],
+     "gibt": [
+      "m_sp_g17"
+     ],
+     "wenn": [
+      "thema:milo_schaufel17"
+     ]
+    },
+    {
+     "id": "gisela_albert_g17",
+     "frage": "Kanntest du Albert?",
+     "zeilen": [
+      "Sie liest, und ihr Rücken wird noch ein Stück gerader. Du hättest nicht gedacht, dass das geht.",
+      {
+       "wer": "gisela",
+       "text": "Er hatte Haltung. Das ist alles, was ich dazu sage. Und du wirst mich nicht noch einmal fragen, mein Schatz."
+      },
+      {
+       "wer": "gisela",
+       "text": "Frag nicht. Das meine ich freundlich."
+      }
+     ],
+     "gibt": [
+      "m_a_g17"
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Für meine Scharniere nehme ich Rosenöl. Es hilft nicht, aber man öffnet die Tür so gern."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Halt das bitte nicht über die Rosen."
+    }
+   ],
+   "wenn": [
+    "!ereignis:abend17"
+   ]
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    "Hilde sitzt in der Sonne und strickt etwas Langes, Dünnes. Neben ihr lehnt ein Spaten mit einem rosa Überzug.",
+    {
+     "wer": "hilde",
+     "text": "Da bist du ja, Kindchen. Du hast Erde am linken Knie. Ich sehe ja nichts, aber das sieht man."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_spaten_i17",
+     "frage": "Ist das dein Spaten, Hilde?",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Der Arme hat Schnupfen. Ich habe ihm etwas übergezogen. Er muss heute im Trockenen bleiben. Und heute Nacht auch."
+      },
+      {
+       "wer": "ich",
+       "text": "Was ist denn heute Nacht?"
+      },
+      {
+       "wer": "hilde",
+       "text": "Nichts. Gar nichts. Was soll denn sein? Frost."
+      }
+     ],
+     "gibt": [
+      "m_sp_i17"
+     ],
+     "wenn": [
+      "thema:milo_schaufel17"
+     ]
+    },
+    {
+     "id": "hilde_albert_i17",
+     "frage": "Du kennst doch alle. Wer ist Albert?",
+     "zeilen": [
+      "Hilde liest das Blatt aus zwei Metern Entfernung und ohne Brille. Eine Masche fällt.",
+      {
+       "wer": "hilde",
+       "text": "Ach, Kindchen. Das ist doch ihr Mann."
+      },
+      "Sie legt die Hand auf den Mund. Dann nimmt sie die Hand weg und legt sie auf deine.",
+      {
+       "wer": "ich",
+       "text": "Auf dem Briefkasten steht aber ein K."
+      },
+      {
+       "wer": "hilde",
+       "text": "Konrad hieß er nur in der Straßenbahn. Da gab es schon einen Albert."
+      },
+      {
+       "wer": "hilde",
+       "text": "Das hast du nicht von mir. Und frag nicht weiter. Sie hat es doch nur gut gemeint, die Ottilie."
+      }
+     ],
+     "gibt": [
+      "m_a_i17"
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Öl? Ich nehme Butter. Die Katze hilft beim Verteilen."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Halt es weiter weg. Dann sehe ich es besser nicht."
+    }
+   ],
+   "wenn": [
+    "!ereignis:abend17"
+   ]
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    "Tarek steht zwischen den Bienenkästen und hat die Augen zu. Es brummt so, dass man es in den Zähnen spürt.",
+    {
+     "wer": "tarek",
+     "text": "Sie sind seit gestern höher. Ein halber Ton. Das machen sie immer, bevor es kalt wird."
+    }
+   ],
+   "themen": [
+    {
+     "id": "tarek_spaten_t17",
+     "frage": "Hast du einen Spaten für mich?",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Ja. Nein. Die Bienen mögen das Geräusch nicht. Dieses „Krsch“. Danach machen sie den ganzen Tag nur noch Moll."
+      }
+     ],
+     "gibt": [
+      "m_sp_t17"
+     ],
+     "wenn": [
+      "thema:milo_schaufel17"
+     ]
+    },
+    {
+     "id": "tarek_albert_t17",
+     "frage": "Weißt du etwas über Albert?",
+     "zeilen": [
+      "Er liest. Dann macht er die Augen wieder zu.",
+      {
+       "wer": "tarek",
+       "text": "Ich war elf. Ich habe in der Sitzung etwas gefragt, und dann haben mich alle angesehen, und ich musste hinausgehen. Seitdem spiele ich lieber Geige."
+      },
+      {
+       "wer": "ich",
+       "text": "Was hast du denn gefragt?"
+      },
+      {
+       "wer": "tarek",
+       "text": "Das weiß ich nicht mehr. Ich weiß nur noch, wie still es war. Frag nicht. Das haben sie zu mir auch gesagt."
+      }
+     ],
+     "gibt": [
+      "m_a_t17"
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Wachs. Ich nehme Bienenwachs. Es klingt wärmer."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Das hat keinen Ton."
+    }
+   ],
+   "wenn": [
+    "!ereignis:abend17"
+   ]
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Rüdiger steht am neuen Teich. Er hat die Hosenbeine hochgekrempelt und misst mit der Hand, wie warm das Wasser ist.",
+    {
+     "wer": "ruediger",
+     "text": "Dreizehn."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ruediger_heinz17",
+     "frage": "Freust du dich auf Heinz?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Morgen. Um zehn."
+      },
+      "Er nimmt die Hand aus dem Wasser, wartet eine Minute und steckt sie wieder hinein.",
+      {
+       "wer": "ruediger",
+       "text": "Ein Karpfen ist gut. Der geht nicht weg."
+      }
+     ]
+    },
+    {
+     "id": "ruediger_dein_spaten17",
+     "frage": "Dein Spaten hängt noch am Haken.",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Ja. Wieso?"
+      },
+      {
+       "wer": "ich",
+       "text": "Die anderen haben ihren heute alle dabei."
+      },
+      "Rüdiger denkt nach. Man sieht ihm an, dass er das zum ersten Mal hört.",
+      {
+       "wer": "ruediger",
+       "text": "Mir hat keiner was gesagt. Mir sagt nie einer was."
+      }
+     ],
+     "wenn": [
+      "thema:milo_schaufel17"
+     ]
+    },
+    {
+     "id": "ruediger_albert_r17",
+     "frage": "Es geht um Albert.",
+     "zeilen": [
+      "Er liest den halben Brief bis zum Ende. Dann sucht er mit dem Daumen am unteren Rand, als müsste da noch etwas kommen. Dann setzt er den Hut ab.",
+      {
+       "wer": "ruediger",
+       "text": "Montag. Frag mich am Montag."
+      },
+      {
+       "wer": "ich",
+       "text": "Warum am Montag?"
+      },
+      {
+       "wer": "ruediger",
+       "text": "Dann ist Heinz da."
+      }
+     ],
+     "gibt": [
+      "m_a_r17"
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      "Er riecht an dem Tropfen auf deinem Finger. Dann hält er seine Hand schnell wieder ins Wasser.",
+      {
+       "wer": "ruediger",
+       "text": "Hm."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "!ereignis:abend17"
+   ]
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    "Swantje hängt die neue „Blattlaus“ auf. Im Haar stecken heute drei Kugelschreiber, einer für jedes Amt.",
+    {
+     "wer": "swantje",
+     "text": "Dreizehn! Endlich ein normaler Mensch. Sag mal, findest du auch, dass heute alle komisch sind?"
+    }
+   ],
+   "themen": [
+    {
+     "id": "swantje_komisch17",
+     "frage": "Komisch, wie denn?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Arbeitseinsatz, und keiner arbeitet. Ich komme um die Ecke, und fünf Leute reden plötzlich über das Wetter. Alle fünf gleichzeitig. Über dasselbe Wetter!"
+      },
+      {
+       "wer": "swantje",
+       "text": "Seit neun Jahren bin ich in diesem Verein, seit September bin ich Vorsitzende, und irgendetwas sagen sie mir nicht. Ich merke das. Ich schreibe eine Zeitung!"
+      }
+     ]
+    },
+    {
+     "id": "swantje_rabe_s17",
+     "frage": "Sagt dir der Name Ottilie Rabe etwas?",
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Deine Vorgängerin. Mehr nicht. Wenn ich nach der dreizehn frage, sagt Gisela „Schönes Wetter“ und Hannes „Iss“."
+      },
+      "Sie liest den halben Brief. Man sieht, wie sie innerlich mitschreibt.",
+      {
+       "wer": "swantje",
+       "text": "Halm hat das gewusst? Dann steht es im Protokoll. Bei Halm steht alles im Protokoll. Sieh im Vereinsheim nach, im Regal. Mai vor zwölf Jahren."
+      }
+     ],
+     "gibt": [
+      "m_protokoll17"
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_spaten17"
+     ],
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Der Spaten hat Schnupfen? Das drucke ich. Wort für Wort."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      {
+       "wer": "swantje",
+       "text": "Ich öle nichts. Ich schreibe auf, was quietscht."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Kommt auf Seite zwei. Es gibt jetzt eine Seite zwei."
+    }
+   ],
+   "wenn": [
+    "!ereignis:abend17"
+   ]
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo zieht Handschuhe an, die ihm bis zum Ellbogen gehen. Er sieht aus wie ein sehr kleiner Schweißer."
+   ],
+   "themen": [
+    {
+     "id": "milo_albert_m17",
+     "frage": "Was denkst du über Albert?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Dass man ihn fragen müsste. Aber das geht ja nicht. Oder Ottilie. Fragt die mal einer?"
+      },
+      {
+       "wer": "ich",
+       "text": "Es sieht nicht so aus."
+      },
+      {
+       "wer": "milo",
+       "text": "Komisch. Ich hätte als Erstes die gefragt, die es aufgeschrieben hat."
+      }
+     ],
+     "wenn": [
+      "f_oben17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_oel17"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Riecht wie das Zeug, mit dem Mama unsere Küche macht."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_laus17"
+     ],
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Einer isst Salat im Stehen? Mach ich auch immer."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Hältst du mal? Nein, andersrum. Du hältst mir das hin."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_dose17",
+    "!ereignis:abend17"
+   ],
+   "id": "milo#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo steht im Schlafanzug auf dem Hauptweg. Darüber trägt er Swantjes Strickjacke, sie geht ihm bis zu den Fröschen."
+   ],
+   "themen": [
+    {
+     "id": "milo_gesehen17",
+     "frage": "Was hast du gesehen?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Erst Walter. Der ist am Fenster vorbei, ganz langsam. Dann Hannes, mit einem Topf. Dann Hilde und Tarek, eingehakt. Und alle hatten einen Spaten!"
+      },
+      {
+       "wer": "milo",
+       "text": "Gisela fehlt noch. Die schreibt den Rosen gerade einen Zettel, dass sie gleich wiederkommt."
+      },
+      {
+       "wer": "ich",
+       "text": "Und wohin sind sie gegangen?"
+      },
+      {
+       "wer": "milo",
+       "text": "Das ging nicht. Von hier sieht man nur bis zur Ecke. Du bist doch die Detektei!"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Pst. Später."
+    }
+   ],
+   "wenn": [
+    "ereignis:nacht17",
+    "!raetsel:r_folgen17"
+   ],
+   "id": "milo#3"
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    "Gisela hat ihren Spaten in die Erde gesteckt und stützt sich darauf wie auf einen Spazierstock."
+   ],
+   "themen": [
+    {
+     "id": "gisela_wie_g17",
+     "frage": "Wie war Albert?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Er hat meine Erdbeeren angebissen. Jede ein Mal. Ich habe ihn nie dabei gesehen. Ottilie stand morgens am Tor und hat sich für ihn entschuldigt."
+      },
+      {
+       "wer": "gisela",
+       "text": "„Er schämt sich“, hat sie gesagt. „Er hat gleich den Kopf eingezogen.“ Ein erwachsener Mann!"
+      }
+     ],
+     "gibt": [
+      "f_al_g17"
+     ],
+     "wenn": [
+      "f_kiste17"
+     ]
+    },
+    {
+     "id": "gisela_konrad_g17",
+     "frage": "Und Konrad?",
+     "zeilen": [
+      {
+       "wer": "gisela",
+       "text": "Konrad hat mir den Zaun gestrichen, zwei Tage lang, mit dem Hut auf dem Kopf. Er hat die ganze Zeit gepfiffen. Das war er auch. Ein Mensch besteht ja aus mehreren Stücken."
+      }
+     ],
+     "wenn": [
+      "f_kiste17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Bitte. Es ist Mitternacht."
+    }
+   ],
+   "wenn": [
+    "ereignis:treffen17",
+    "!ereignis:wer17"
+   ],
+   "id": "gisela#2"
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    "Hannes schöpft Suppe aus. Er hat sechs Schüsseln mitgebracht, für fünf Leute und einen, der sich hinlegt."
+   ],
+   "themen": [
+    {
+     "id": "hannes_wie_h17",
+     "frage": "Wie war Albert?",
+     "zeilen": [
+      {
+       "wer": "hannes",
+       "text": "Zum Einstand hab ich ihm Salat über den Zaun gestellt. Am Morgen war er weg. Bis auf den Teller. Ottilie hat gesagt: „Er isst im Stehen, und er bedankt sich nie. Das ist bei ihm ein Lob.“"
+      },
+      {
+       "wer": "hannes",
+       "text": "Ich hab gedacht: So einen Gast wünscht man sich."
+      }
+     ],
+     "gibt": [
+      "f_al_h17"
+     ],
+     "wenn": [
+      "f_kiste17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Pass auf, das wird Suppe."
+    }
+   ],
+   "wenn": [
+    "ereignis:treffen17",
+    "!ereignis:wer17"
+   ],
+   "id": "hannes#2"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    "Walter hat die Decke zusammengelegt, Kante auf Kante. Er weiß nicht, wohin damit."
+   ],
+   "themen": [
+    {
+     "id": "walter_wie_w17",
+     "frage": "Wie war Albert?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Pünktlich nicht. Abends hat sie ihn gerufen. „Albert, komm rein, es wird kühl.“ Und dann hab ich gewartet, ob ich die Tür höre. Eine halbe Stunde hat das gedauert. Für zwölf Meter!"
+      },
+      {
+       "wer": "walter",
+       "text": "Dabei hat er die Linie vier gefahren, und die kam immer auf die Minute. Ich hab gedacht: Zu Hause lässt er sich eben Zeit."
+      }
+     ],
+     "gibt": [
+      "f_al_w17"
+     ],
+     "wenn": [
+      "f_kiste17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Heute nicht. Heute trag ich höchstens noch die Decke."
+    }
+   ],
+   "wenn": [
+    "ereignis:treffen17",
+    "!ereignis:wer17"
+   ],
+   "id": "walter#3"
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    "Hilde hat die Laterne abgestellt und die Augen wieder auf. „Ich habe nichts gesehen“, sagt sie. „Aber die Suppe ist zu dünn.“"
+   ],
+   "themen": [
+    {
+     "id": "hilde_wie_i17",
+     "frage": "Wie war Albert?",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Tapfer. „Mir ist Albert vom Tisch gefallen“, hat sie mir einmal erzählt. „Auf den Rücken. Ich habe ihn umgedreht, und er ist weitergelaufen.“ In dem Alter!"
+      },
+      {
+       "wer": "ich",
+       "text": "Und das kam dir nicht seltsam vor?"
+      },
+      {
+       "wer": "hilde",
+       "text": "Kindchen, was bei anderen Leuten auf dem Tisch los ist, danach fragt man nicht."
+      }
+     ],
+     "gibt": [
+      "f_al_i17"
+     ],
+     "wenn": [
+      "f_kiste17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Halt es an die Laterne. Dann mache ich die Augen zu."
+    }
+   ],
+   "wenn": [
+    "ereignis:treffen17",
+    "!ereignis:wer17"
+   ],
+   "id": "hilde#2"
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    "Tarek sitzt am Rand vom Loch und lässt die Beine hineinhängen. Er brummt leise vor sich hin, in einer Tonart, die es nicht gibt."
+   ],
+   "themen": [
+    {
+     "id": "tarek_wie_t17",
+     "frage": "Wie war Albert?",
+     "zeilen": [
+      {
+       "wer": "tarek",
+       "text": "Leise. Ich lag da drüben im Gras, und er lag neben mir. Er hat mich angesehen und geblinzelt. Von unten nach oben. Das weiß ich noch."
+      },
+      {
+       "wer": "ich",
+       "text": "Von unten nach oben?"
+      },
+      {
+       "wer": "tarek",
+       "text": "Ja. Ich habe es zu Hause vor dem Spiegel geübt. Ich konnte es nicht."
+      }
+     ],
+     "gibt": [
+      "f_al_t17"
+     ],
+     "wenn": [
+      "f_kiste17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Ich höre gerade zu, wie das Loch klingt."
+    }
+   ],
+   "wenn": [
+    "ereignis:treffen17",
+    "!ereignis:wer17"
+   ],
+   "id": "tarek#2"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat die größte Schüssel bekommen. Er isst und sieht dabei von einem zum anderen, als wäre es Tennis."
+   ],
+   "themen": [
+    {
+     "id": "milo_denkst17",
+     "frage": "Fällt dir etwas auf?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Ja! Dass die alle was Komisches erzählen und dann so tun, als wäre es normal. Wir hatten in der zweiten Klasse auch einen, der Albert hieß. Aber der hat sich bedankt."
+      }
+     ],
+     "wenn": [
+      "f_kiste17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_kiste17"
+     ],
+     "zeilen": [
+      "Milo steckt den Arm durch das Loch im Deckel, von innen nach außen. „So herum“, sagt er mit vollem Mund. „Er ist da rausgekommen.“"
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Ich esse gerade."
+    }
+   ],
+   "wenn": [
+    "ereignis:treffen17",
+    "!ereignis:wer17"
+   ],
+   "id": "milo#4"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Eine Schildkröte. Ich hab mein Leben lang Tiere zugestellt, und ich merk es nicht."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_fehlt17",
+     "frage": "Warum ist Rüdiger nicht hier?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Den haben wir geschont. Er war doch Konrads bester Freund. Die zwei haben jeden Sonntag geangelt. Wenn er dazukam, haben wir alle den Mund gehalten."
+      },
+      {
+       "wer": "ich",
+       "text": "Zwölf Jahre lang ist jedes Mal Stille, wenn er kommt?"
+      },
+      "Walter dreht die Mütze in den Händen, einmal ganz herum.",
+      {
+       "wer": "walter",
+       "text": "So, wie du das sagst, klingt es nicht mehr so nett."
+      }
+     ],
+     "gibt": [
+      "f_geschont17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Lass mal. Ich denk nach."
+    }
+   ],
+   "wenn": [
+    "ereignis:wer17",
+    "!ereignis:morgen17"
+   ],
+   "id": "walter#4"
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    {
+     "wer": "gisela",
+     "text": "Zwölf Sträuße. Die guten."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Nicht jetzt, mein Schatz. Ich schäme mich gerade, und das möchte ich ordentlich machen."
+    }
+   ],
+   "wenn": [
+    "ereignis:wer17",
+    "!ereignis:morgen17"
+   ],
+   "id": "gisela#3"
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    "Hannes hat Salat in die sechste Schüssel getan und stellt sie ins Gras. „Falls er noch kommt“, sagt er."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Morgen. Schlaf erst mal."
+    }
+   ],
+   "wenn": [
+    "ereignis:wer17",
+    "!ereignis:morgen17"
+   ],
+   "id": "hannes#3"
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Ich verwechsle nur die Namen, Kindchen. Sonst weiß ich alles. Das habe ich immer gesagt. Und es stimmt ja gar nicht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Das sehe ich. Aber ich mag heute nicht mehr hinsehen."
+    }
+   ],
+   "wenn": [
+    "ereignis:wer17",
+    "!ereignis:morgen17"
+   ],
+   "id": "hilde#3"
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Jetzt weiß ich es wieder. Ich habe gefragt, ob Albert schon wach ist. Es war die richtige Frage."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Das klingt müde. Du auch."
+    }
+   ],
+   "wenn": [
+    "ereignis:wer17",
+    "!ereignis:morgen17"
+   ],
+   "id": "tarek#3"
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    "Swantje schreibt im Stehen mit. Ihr Kugelschreiber ist eingefroren. Sie haucht ihn an.",
+    {
+     "wer": "swantje",
+     "text": "„Beschluss, einstimmig: Es wird nicht gefragt.“ Das ist gültig, weißt du das? Den hat nie jemand aufgehoben."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Morgen. Auf Seite eins."
+    }
+   ],
+   "wenn": [
+    "ereignis:swantje_n17",
+    "!ereignis:morgen17"
+   ],
+   "id": "swantje#2"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Kaffee ist noch da. Mut auch, aber nur ein Rest."
+    }
+   ],
+   "themen": [
+    {
+     "id": "walter_angeln17",
+     "frage": "Geht Rüdiger noch angeln?",
+     "zeilen": [
+      {
+       "wer": "walter",
+       "text": "Seit Konrad nicht mehr. Er bindet nur noch die Fliegen. Er hat Hunderte. In einem Kasten, nach Farben."
+      }
+     ],
+     "wenn": [
+      "f_zitrone17"
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Bring das mal zum Teich. Ich komm nach, wenn ich mich traue."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!ereignis:taxi17"
+   ],
+   "id": "walter#5"
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    {
+     "wer": "hannes",
+     "text": "Die sechste Schüssel ist leer! Ich hab sie gestern Nacht ins Gras gestellt, mit Salat. Leer! Und nicht mal danke!"
+    },
+    "Er strahlt dabei über das ganze Gesicht."
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Iss erst mal ein Ei."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!ereignis:taxi17"
+   ],
+   "id": "hannes#4"
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    {
+     "wer": "gisela",
+     "text": "Man hört es knabbern. Hörst du? Ich bin heute zu müde, um mich darüber aufzuregen. Aber es knabbert."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Stell es neben die Marmelade."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!ereignis:gefunden17"
+   ],
+   "id": "gisela#4"
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Ich habe ihm etwas gestrickt. Rüdiger. Es ist noch nicht fertig, aber es ist schon eine Entschuldigung."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Ja, das sehe ich. Ganz deutlich. Ich gewöhne mich gerade daran."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!ereignis:taxi17"
+   ],
+   "id": "hilde#4"
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Sie sind wieder unten. Einen halben Ton tiefer. Der Frost ist vorbei."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Das ist noch nicht gestimmt."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!ereignis:taxi17"
+   ],
+   "id": "tarek#4"
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    {
+     "wer": "swantje",
+     "text": "Ich habe die ganze Nacht im Protokoll gelesen. Jedes Jahr im Mai steht da: „Parzelle dreizehn: kein Bericht.“ Zwölf Mal. Und ich habe es neun Mal selbst getippt!"
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Danach. Ich suche gerade etwas im Pokalschrank."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!ereignis:ziel17"
+   ],
+   "id": "swantje#3"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hat einen Abdruck vom Sofakissen im Gesicht."
+   ],
+   "themen": [
+    {
+     "id": "milo_spur17",
+     "frage": "Im Gras ist eine Spur.",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Von Albert? Aber der war doch vor zwölf Jahren!"
+      },
+      "Er denkt nach. Man kann dabei zusehen.",
+      {
+       "wer": "milo",
+       "text": "Wie alt werden die eigentlich?"
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Zu früh. Ich bin noch im Schlafanzug."
+    }
+   ],
+   "wenn": [
+    "ereignis:morgen17",
+    "!ereignis:gefunden17"
+   ],
+   "id": "milo#5"
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Rüdiger sitzt am Teich und sieht ins Wasser, in dem noch keiner ist.",
+    {
+     "wer": "ruediger",
+     "text": "Heute."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm."
+    }
+   ],
+   "wenn": [
+    "ereignis:abend17",
+    "!raetsel:r_ruediger17"
+   ],
+   "id": "ruediger#2"
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    {
+     "wer": "ruediger",
+     "text": "Mach du ihn auf."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ruediger_hang17",
+     "frage": "Wie bist du an Hedda geraten?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Donnerstags war ich bei Konrad. Im Haus am Hang. Und wie er tot war, bin ich donnerstags trotzdem hin. Ich hatte ja Donnerstag."
+      },
+      {
+       "wer": "ruediger",
+       "text": "Da saß eine alte Dame. Die hat gefragt, was ich in der Tasche hab. Den Brief für die Nachfolge hatte ich drin, zum Abgeben, sobald es Frühjahr ist. Und dann hat sie gefragt, welche Zeile mir Angst macht."
+      },
+      {
+       "wer": "ich",
+       "text": "Hast du gelesen, was danach kam?"
+      },
+      {
+       "wer": "ruediger",
+       "text": "Nein. Bei „Verlass“ hab ich aufgehört."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_beet17"
+     ],
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "„Er kann sich nicht beherrschen.“ Ja. So war er."
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_pacht17"
+     ],
+     "zeilen": [
+      "Er wird rot, vom Kragen an aufwärts.",
+      {
+       "wer": "ruediger",
+       "text": "Falls sie wiederkommt. Dann ist noch frei."
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm. Erst der Brief."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_ruediger17",
+    "!ereignis:gefunden17"
+   ],
+   "id": "ruediger#3"
+  },
+  {
+   "person": "ottilie",
+   "gruss": [
+    "Ottilie sitzt links, dort, wo gestern Nacht dein Hut lag. Albert sitzt unter ihr im Schatten und kaut an einem Schnürsenkel.",
+    {
+     "wer": "ottilie",
+     "text": "Ich habe zwölf Jahre auf eine Karte gewartet. Ich dachte, er ist nicht wieder aufgewacht, und ihr mögt es mir nicht sagen. Ich hätte ja anrufen können. Aber fragen Sie mal so etwas."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ottilie_konrad17",
+     "frage": "Wie war Konrad?",
+     "zeilen": [
+      "Es ist, als hätte jemand ein Fenster geöffnet. Rundherum hören alle auf, so zu tun, als hörten sie nicht zu.",
+      {
+       "wer": "ottilie",
+       "text": "Laut! Er hat gepfiffen, wenn er froh war, und geklingelt, wenn er wütend war. Er hatte eine Glocke am Gartentor. Und er hat jedem Kind gewinkt, siebenundzwanzig Haltestellen lang, vierzig Jahre."
+      },
+      {
+       "wer": "ottilie",
+       "text": "Am Schluss hat er mir im Haus am Hang die Haltestellen aufgesagt. Alle, der Reihe nach. Bei der letzten war er eingeschlafen. Es hat ein bisschen geregnet. Es war gut."
+      },
+      "Gisela gibt Hilde ein Taschentuch. Hilde gibt es an Hannes weiter."
+     ],
+     "gibt": [
+      "f_konrad17"
+     ]
+    },
+    {
+     "id": "ottilie_liegen17",
+     "frage": "Alle dachten, er wollte unter dem Flieder liegen.",
+     "zeilen": [
+      {
+       "wer": "ottilie",
+       "text": "Aber das hat er doch auch gesagt! „Hier will ich liegen, Ottilie, und nirgends sonst.“ Da hat er die Hängematte gemeint."
+      }
+     ],
+     "wenn": [
+      "f_konrad17"
+     ]
+    }
+   ],
+   "reaktionen": [
+    {
+     "fakt": [
+      "f_beet17"
+     ],
+     "zeilen": [
+      "Sie streicht den Plan glatt.",
+      {
+       "wer": "ottilie",
+       "text": "Den habe ich am Vormittag gezeichnet. Da hatten wir noch ein Frühjahr vor. Und Sie haben das wirklich so gepflanzt? Mit den Bohnen dort?"
+      }
+     ]
+    },
+    {
+     "fakt": [
+      "f_streifen17"
+     ],
+     "zeilen": [
+      "Sie liest den Streifen zweimal. Dann holt sie einen Füller aus der Handtasche. Die Tinte ist grün.",
+      {
+       "wer": "ottilie",
+       "text": "„Es stimmt ja nicht mehr.“ So ein Unsinn. Er hat drei Wochen gesucht und neun Jahre die Pacht gezahlt. Was soll das denn sein, wenn nicht Verlass?"
+      },
+      "Unter Heddas letzte Zeile schreibt sie: „Stimmt doch. O. R.“"
+     ]
+    },
+    {
+     "fakt": [
+      "f_protokoll17"
+     ],
+     "zeilen": [
+      {
+       "wer": "ottilie",
+       "text": "„Dauer: elf Minuten.“ Und in den elf Minuten ist keinem eingefallen, dass ich Telefon habe?"
+      }
+     ]
+    }
+   ],
+   "nichts": [
+    {
+     "wer": "ottilie",
+     "text": "Zeigen Sie das Albert. Der frisst so etwas."
+    }
+   ],
+   "wenn": [
+    "ereignis:albert_o17",
+    "!ereignis:garten17"
+   ]
+  },
+  {
+   "person": "ruediger",
+   "gruss": [
+    "Rüdiger trägt etwas Langes, Rosafarbenes um den Hals. Es ist noch nicht fertig, zwei Nadeln hängen daran.",
+    {
+     "wer": "ruediger",
+     "text": "Montag hab ich frei."
+    }
+   ],
+   "themen": [
+    {
+     "id": "ruediger_jetzt17",
+     "frage": "Und jetzt?",
+     "zeilen": [
+      {
+       "wer": "ruediger",
+       "text": "Jetzt reden sie alle. Ist ganz schön laut."
+      },
+      "Er sagt es so, wie andere Leute „Danke“ sagen."
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "ruediger",
+     "text": "Hm. Schön."
+    }
+   ],
+   "wenn": [
+    "ereignis:heinz17",
+    "!ereignis:schluss17"
+   ],
+   "id": "ruediger#4"
+  },
+  {
+   "person": "milo",
+   "gruss": [
+    "Milo hockt vor Albert. Sie sehen einander an. Keiner von beiden will als Erster blinzeln."
+   ],
+   "themen": [
+    {
+     "id": "milo_dreck17",
+     "frage": "Na, Milo? Wer gewinnt?",
+     "zeilen": [
+      {
+       "wer": "milo",
+       "text": "Er. Der hat auch mehr Übung."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "milo",
+     "text": "Psst. Ich verliere sonst."
+    }
+   ],
+   "wenn": [
+    "ereignis:gefunden17",
+    "!ereignis:schluss17"
+   ],
+   "id": "milo#6"
+  },
+  {
+   "person": "swantje",
+   "gruss": [
+    {
+     "wer": "swantje",
+     "text": "Seite eins, Dreizehn! Die ganze Seite! Und jedes Wort stimmt! Das glaubt mir wieder keiner."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "swantje",
+     "text": "Kommt in die Sonderausgabe."
+    }
+   ],
+   "wenn": [
+    "ereignis:ziel17",
+    "!ereignis:schluss17"
+   ],
+   "id": "swantje#4"
+  },
+  {
+   "person": "hilde",
+   "gruss": [
+    {
+     "wer": "hilde",
+     "text": "Sie hat mich in den Arm genommen, Kindchen. Und dann hat sie gefragt, wie ich auf Albert gekommen bin. Mein Mann hieß Albert."
+    }
+   ],
+   "themen": [
+    {
+     "id": "hilde_mann17",
+     "frage": "Das wusste ich nicht.",
+     "zeilen": [
+      {
+       "wer": "hilde",
+       "text": "Nein. Es hat ja auch nie jemand gefragt."
+      }
+     ]
+    }
+   ],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hilde",
+     "text": "Schön. Ich sehe es mir an. Von Nahem."
+    }
+   ],
+   "wenn": [
+    "ereignis:taxi17",
+    "!ereignis:schluss17"
+   ],
+   "id": "hilde#5"
+  },
+  {
+   "person": "gisela",
+   "gruss": [
+    {
+     "wer": "gisela",
+     "text": "Ich habe ihm eine eigene Reihe versprochen. Mit Schild. „Reserviert für Herrn Albert.“ Haltung hat er ja."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "gisela",
+     "text": "Danke, mein Schatz. Heute darf es liegen bleiben, wo es will."
+    }
+   ],
+   "wenn": [
+    "ereignis:gefunden17",
+    "!ereignis:schluss17"
+   ],
+   "id": "gisela#5"
+  },
+  {
+   "person": "hannes",
+   "gruss": [
+    {
+     "wer": "hannes",
+     "text": "Löwenzahnsuppe! Neun Portionen und eine kleine! Und noch was: Danke."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "hannes",
+     "text": "Erst essen. Dann feiern. Dann das."
+    }
+   ],
+   "wenn": [
+    "ereignis:taxi17",
+    "!ereignis:schluss17"
+   ],
+   "id": "hannes#5"
+  },
+  {
+   "person": "walter",
+   "gruss": [
+    {
+     "wer": "walter",
+     "text": "Ich hab einen Brief eingeworfen, statt zu klingeln. Aber angekommen ist er. Hat nur einen Umweg gemacht."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "walter",
+     "text": "Das trag ich gern aus. Morgen."
+    }
+   ],
+   "wenn": [
+    "ereignis:taxi17",
+    "!ereignis:schluss17"
+   ],
+   "id": "walter#6"
+  },
+  {
+   "person": "tarek",
+   "gruss": [
+    {
+     "wer": "tarek",
+     "text": "Sie hat mich gefragt, ob ich der Junge mit den neun Sekunden bin. Ja. Nein. Heute wäre ich gern langsamer gelaufen."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "tarek",
+     "text": "Das kannst du ihm vorsummen."
+    }
+   ],
+   "wenn": [
+    "ereignis:taxi17",
+    "!ereignis:schluss17"
+   ],
+   "id": "tarek#5"
+  },
+  {
+   "person": "taxi",
+   "gruss": [
+    {
+     "wer": "taxi",
+     "text": "Achtundzwanzig Jahre Taxi, und noch nie hatte ich einen Karpfen, der sich anschnallt."
+    }
+   ],
+   "themen": [],
+   "reaktionen": [],
+   "nichts": [
+    {
+     "wer": "taxi",
+     "text": "Legen Sie es auf den Rücksitz. Der ist sowieso schon nass."
+    }
+   ],
+   "wenn": [
+    "ereignis:taxi17",
+    "!ereignis:schluss17"
+   ]
+  }
+ ],
+ "raetsel": [
+  {
+   "id": "r_kasten17",
+   "art": "handgriff",
+   "titel": "Kasten dreizehn ist leer",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Kasten dreizehn ist leer",
+    "auftrag": "Such ab, was ein Brief zurücklässt.",
+    "handgriff": "nahaufnahme",
+    "grund": "metall",
+    "rahmen": "kiste",
+    "menge": 3,
+    "streu": [
+     "samen"
+    ],
+    "funde": [
+     {
+      "was": "staubrand",
+      "x": 46,
+      "y": 44,
+      "gross": 1.5,
+      "sicht": "lampe",
+      "id": "staub",
+      "name": "Ein Rechteck im Staub",
+      "text": "Hier hat ein Umschlag gelegen, eine Nacht lang. Er lag ganz gerade. Walter legt Briefe ab, er wirft sie nicht."
+     },
+     {
+      "was": "fleck",
+      "x": 80,
+      "y": 26,
+      "gross": 0.9,
+      "farbe": "c9a03a",
+      "sicht": "lupe",
+      "id": "oel",
+      "name": "Öl am Scharnier",
+      "text": "Ein goldener Tropfen, ganz frisch. Es riecht nach Zitrone. Gestern hat die Klappe noch gequietscht, dass die Meise umgezogen ist."
+     },
+     {
+      "was": "faden",
+      "x": 22,
+      "y": 74,
+      "gross": 0.9,
+      "farbe": "d8d4c8",
+      "sicht": "lupe",
+      "id": "faden",
+      "name": "Ein Spinnenfaden",
+      "text": "Er ist gerissen, und die beiden Enden sind noch klebrig. Die Klappe ist also heute früh aufgegangen, nicht gestern."
+     }
+    ],
+    "ende": "Jemand hat deinen Kasten aufgeschlossen, den Brief genommen und dann das Scharnier geölt. Du hast schon viele Diebe erlebt. Noch nie hat einer etwas repariert."
+   },
+   "funde": {
+    "oel": [
+     "f_oel17"
+    ]
+   }
+  },
+  {
+   "id": "r_dose17",
+   "art": "handgriff",
+   "titel": "Unter dem Bänkchen",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_dose17"
+   ],
+   "szene": {
+    "titel": "Unter dem Bänkchen",
+    "auftrag": "Schieb die Erde weg. Vorsichtig, da liegt etwas.",
+    "handgriff": "nahaufnahme",
+    "grund": "erde",
+    "rahmen": "grube",
+    "belag": "erde",
+    "menge": 6,
+    "streu": [
+     "kiesel",
+     "samen",
+     "laub"
+    ],
+    "dinge": [
+     {
+      "was": "wurzel",
+      "x": 18,
+      "y": 30,
+      "gross": 0.9
+     }
+    ],
+    "funde": [
+     {
+      "was": "seil",
+      "x": 30,
+      "y": 70,
+      "gross": 0.9,
+      "sicht": "pinsel",
+      "id": "schnur",
+      "name": "Eine gespannte Schnur",
+      "text": "Sie führt vom linken Bein der Bank zum rechten und ist genau in der Mitte geknotet. So vergräbt nur einer."
+     },
+     {
+      "was": "loeffel",
+      "x": 74,
+      "y": 30,
+      "gross": 0.9,
+      "dreh": 30,
+      "sicht": "pinsel",
+      "id": "loeffel17",
+      "name": "Ein Suppenlöffel",
+      "text": "Damit hat er gegraben. Der Spaten gehört in den Schrank, sagt Paragraf acht, und zwar abends um neun."
+     },
+     {
+      "was": "blechdose",
+      "x": 52,
+      "y": 50,
+      "gross": 1.7,
+      "sicht": "pinsel",
+      "id": "dose17",
+      "name": "Eine Blechdose",
+      "text": "Früher waren Kekse darin. Der Deckel ist rundherum mit Klebeband zugeklebt, ohne eine einzige Falte."
+     }
+    ],
+    "ende": "Milo klopft auf den Deckel. „Vielleicht sind die Kekse noch drin“, sagt er, und er meint es ernst."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_beet17",
+   "art": "handgriff",
+   "titel": "Ottilies Beetplan",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "gibt": [
+    "f_beet17"
+   ],
+   "szene": {
+    "titel": "Ottilies Beetplan",
+    "auftrag": "Pflanz das Beet nach Ottilies Plan.",
+    "handgriff": "tischordnung",
+    "bild": "beet",
+    "oben": 4,
+    "unten": 4,
+    "gaeste": [
+     {
+      "id": "tomate",
+      "name": "Tomaten"
+     },
+     {
+      "id": "basilikum",
+      "name": "Basilikum"
+     },
+     {
+      "id": "zwiebel",
+      "name": "Zwiebeln"
+     },
+     {
+      "id": "bohne",
+      "name": "Bohnen"
+     },
+     {
+      "id": "moehre",
+      "name": "Möhren"
+     },
+     {
+      "id": "salat",
+      "name": "Salat"
+     },
+     {
+      "id": "erdbeere",
+      "name": "Erdbeeren"
+     },
+     {
+      "id": "loewenzahn",
+      "name": "Löwenzahn"
+     }
+    ],
+    "marken": [
+     {
+      "id": "flieder",
+      "name": "Flieder, Albert",
+      "bei": [
+       0
+      ]
+     },
+     {
+      "id": "pumpe",
+      "name": "Pumpe",
+      "bei": [
+       3,
+       4
+      ]
+     }
+    ],
+    "regeln": [
+     {
+      "art": "bei",
+      "wer": [
+       "loewenzahn",
+       "flieder"
+      ],
+      "text": "Löwenzahn zu Albert an den Flieder."
+     },
+     {
+      "art": "gegenueber",
+      "wer": [
+       "salat",
+       "loewenzahn"
+      ],
+      "text": "Salat gegenüber. Den mag er auch."
+     },
+     {
+      "art": "bei",
+      "wer": [
+       "erdbeere",
+       "pumpe"
+      ],
+      "text": "Erdbeeren an die Pumpe, weit weg von Albert. Er kann sich nicht beherrschen."
+     },
+     {
+      "art": "bei",
+      "wer": [
+       "tomate",
+       "pumpe"
+      ],
+      "text": "Tomaten auch an die Pumpe. Immer Durst."
+     },
+     {
+      "art": "neben",
+      "wer": [
+       "basilikum",
+       "tomate"
+      ],
+      "text": "Basilikum neben die Tomaten."
+     },
+     {
+      "art": "zwischen",
+      "wer": [
+       "moehre",
+       "zwiebel",
+       "salat"
+      ],
+      "text": "Möhren zwischen Zwiebeln und Salat."
+     },
+     {
+      "art": "nicht",
+      "wer": [
+       "bohne",
+       "zwiebel"
+      ],
+      "text": "Bohnen nie neben Zwiebeln. Alter Streit."
+     }
+    ],
+    "ende": "Acht Reihen, acht Schildchen. Du hast noch nie etwas gepflanzt. Du siehst eine Weile auf die Erde und wartest. Es geschieht nichts. Milo sagt, das sei normal.",
+    "loesung": {
+     "tomate": 3,
+     "basilikum": 2,
+     "zwiebel": 5,
+     "bohne": 1,
+     "moehre": 6,
+     "salat": 7,
+     "erdbeere": 4,
+     "loewenzahn": 0
+    }
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_folgen17",
+   "titel": "Eine Dame mit Spaten",
+   "text": [
+    "Gisela geht nie gebückt. Sie trägt den Spaten unter dem Mantel wie eine Handtasche. Sieh, wohin sie geht."
+   ],
+   "hilfen": [
+    "An den Toren sieht sie sich um. Bleib dann stehen, am besten im Schatten."
+   ],
+   "geloest": [],
+   "gang": {
+    "art": "folgen",
+    "wer": "gisela",
+    "start": "an_der_rosenreihe",
+    "schwer": "mittel",
+    "ich": "auf_der_wegbank",
+    "weg": [
+     {
+      "ort": "rosen_tor",
+      "pause": 2
+     },
+     {
+      "ort": "am_schaukasten",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "an_den_briefkaesten",
+      "pause": 2
+     },
+     {
+      "ort": "gartenweg_luecke",
+      "pause": 1,
+      "umdrehen": true
+     },
+     {
+      "ort": "tor_13",
+      "pause": 2,
+      "umdrehen": true
+     },
+     {
+      "ort": "am_flieder",
+      "pause": 2
+     }
+    ]
+   },
+   "art": "schleichen",
+   "entdeckt": [
+    {
+     "wer": "gisela",
+     "text": "Ich kann nicht schlafen, mein Schatz. Ich gehe ein wenig mit meinem Spaten spazieren."
+    },
+    "Sie wartet, bis du weit genug weg bist. Sie hat sehr viel Haltung und sehr viel Zeit."
+   ],
+   "verloren": [
+    "Der Hauptweg ist leer. Nur ein Kiesel rollt noch. Du gehst zurück, und nach einer Weile kommt sie wieder aus dem Rosentor. Sie hat die Thermoskanne vergessen."
+   ]
+  },
+  {
+   "id": "r_albert17",
+   "art": "auswahl",
+   "titel": "Ein Mann mit Hut?",
+   "text": [
+    "Fünf Leute reden über einen Menschen. Vier von diesen Sätzen passen zu keinem, der eine Straßenbahn fährt. Welche?"
+   ],
+   "hilfen": [
+    "Ein Zaun, eine Straßenbahn und ein Hut brauchen Hände, Füße und einen Kopf, der draußen bleibt.",
+    "Vier Sätze bleiben übrig: Kopf, Tisch, Blinzeln, zwölf Meter."
+   ],
+   "geloest": [
+    "Du legst sie auf zwei Haufen. Auf dem einen steht ein Mann mit Hut und pfeift. Auf dem anderen steht jemand sehr viel weiter unten."
+   ],
+   "loesung": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "optionen": [
+    "Er zog aus Scham den Kopf ein, bis er weg war.",
+    "Er strich zwei Tage lang einen Zaun und pfiff.",
+    "Er fiel vom Tisch, wurde umgedreht und lief weiter.",
+    "Er kam mit der Linie vier auf die Minute.",
+    "Er blinzelte von unten nach oben.",
+    "Er brauchte für zwölf Meter eine halbe Stunde.",
+    "Er trug immer einen Hut."
+   ]
+  },
+  {
+   "id": "r_wer17",
+   "art": "auswahl",
+   "titel": "Wer war Albert?",
+   "text": [
+    "Er mag Löwenzahn, er schläft im Winter in einer Kiste, und er ist seit bald dreizehn Jahren im Rennen."
+   ],
+   "hilfen": [
+    "Ein Dackel braucht für zwölf Meter keine halbe Stunde. Ein Zwerg blinzelt nicht.",
+    "Wer kann den Kopf ganz einziehen?"
+   ],
+   "geloest": [
+    "„Eine Schildkröte“, sagst du. Es ist so still, dass man die Erde nachrutschen hört."
+   ],
+   "loesung": [
+    2
+   ],
+   "optionen": [
+    "Ottilies Mann",
+    "Ottilies Dackel",
+    "Ottilies Schildkröte",
+    "Ottilies Gartenzwerg",
+    "Ottilies größter Kürbis"
+   ]
+  },
+  {
+   "id": "r_oel17",
+   "art": "zuordnen",
+   "titel": "Womit ölt wer?",
+   "text": [
+    "Sechs Gerüche. Fünf stehen auf dem Tisch, der sechste ist an deinem Finger."
+   ],
+   "hilfen": [
+    "Der Koch nimmt, was er in der Küche hat. Der Imker auch, sozusagen.",
+    "Bei Hilde hilft die Katze."
+   ],
+   "geloest": [
+    "Die Zitrone bleibt übrig. „So was nimmt man für Angelrollen“, sagt Walter langsam. „Damit der Fisch das Öl nicht riecht.“ Alle sehen zum Teich."
+   ],
+   "links": [
+    "Rosen",
+    "Olive",
+    "Omas Schublade",
+    "Butter und Katze",
+    "Honig",
+    "Zitrone"
+   ],
+   "rechts": [
+    "Gisela, damit man die Tür so gern öffnet",
+    "Hannes, für alles",
+    "Walter, Nähmaschinenöl",
+    "Hilde, mit Hilfe",
+    "Tarek, es klingt wärmer",
+    "Einer, der nicht am Tisch sitzt"
+   ]
+  },
+  {
+   "id": "r_ruediger17",
+   "art": "handgriff",
+   "titel": "Einer, der wenig sagt",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Einer, der wenig sagt",
+    "auftrag": "Lass ihm so viel Zeit wie einem Karpfen.",
+    "handgriff": "befragen",
+    "person": "ruediger",
+    "schritte": [
+     {
+      "art": "ton",
+      "miene": "misstrauisch",
+      "text": "Das Taxi kommt um zehn.",
+      "antworten": [
+       {
+        "gut": 2,
+        "miene": "freundlich",
+        "text": "Dann warte ich mit.",
+        "antwort": "Ist nass da. Nimm meine Jacke."
+       },
+       {
+        "gut": 1,
+        "miene": "traurig",
+        "text": "Wir wissen jetzt, wer Albert ist.",
+        "antwort": "Dann wisst ihr es ja."
+       },
+       {
+        "gut": 0,
+        "miene": "aergerlich",
+        "text": "Hast du meinen Brief genommen?",
+        "antwort": "Hm."
+       }
+      ]
+     },
+     {
+      "art": "gesicht",
+      "saetze": [
+       {
+        "miene": "ruhig",
+        "text": "Vierzehn Grad. Das reicht ihm."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Ich hab ihm die Steine gewaschen."
+       },
+       {
+        "miene": "ruhig",
+        "verrat": "erschrocken",
+        "text": "Von deinem Brief weiß ich nichts."
+       },
+       {
+        "miene": "ruhig",
+        "text": "Der Reiher war auch schon da."
+       }
+      ],
+      "antwort": "Nur bis Montag. Ich wollte ihn nur bis Montag behalten. Einmal, dass Heinz kommt, und alle freuen sich."
+     },
+     {
+      "art": "schweigen",
+      "miene": "traurig",
+      "sekunden": 9,
+      "text": "Ich hab auf ihn aufgepasst. Und dann …",
+      "zeilen": [
+       "Im Teich steigt eine Blase auf. Es ist noch keiner darin.",
+       "Er zieht einen Grashalm aus der Erde und steckt ihn wieder hinein.",
+       "Weit hinten fährt die Linie vier an."
+      ],
+      "antwort": "Du sagst, es sei nicht schlimm. Er schüttelt den Kopf. Er muss es wohl erst einmal selbst sagen. Er fängt noch einmal an.",
+      "satz": "… war da nur noch ein Loch."
+     }
+    ],
+    "satz": "Ich hab es ihr versprochen. Und dann hab ich ihn verloren."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_locken17",
+   "art": "handgriff",
+   "titel": "Noch unterwegs",
+   "text": [],
+   "hilfen": [],
+   "geloest": [],
+   "szene": {
+    "titel": "Noch unterwegs",
+    "auftrag": "Bring Albert ins Ziel. Er hat Zeit.",
+    "handgriff": "locken",
+    "name": "Albert",
+    "blaetter": 11,
+    "feld": [
+     "nnAnn....",
+     "nn.nn....",
+     "nn..n....",
+     ".........",
+     ".s....e..",
+     "..n..bb..",
+     "n....n...",
+     "..ww..s..",
+     ".........",
+     "s.een....",
+     "s....n..Z"
+    ],
+    "ende": "Das Band reißt. Er bleibt stehen, mit einem roten Stück über dem Panzer, und sieht sich nach etwas zu essen um."
+   },
+   "funde": {}
+  },
+  {
+   "id": "r_reihe17",
+   "art": "reihe",
+   "titel": "Was wirklich war",
+   "text": [
+    "Sieben Sätze für ein Protokoll. In welcher Reihenfolge ist es geschehen?"
+   ],
+   "hilfen": [
+    "Zuerst der Herbst mit der Kiste, dann der Frühling mit dem Loch.",
+    "Im April war Rüdiger bei Hedda. Die Sitzung war erst im Mai."
+   ],
+   "geloest": [
+    "Swantje tippt den letzten Satz und schlägt den Punkt so fest an, dass er ein Loch macht. „Nur zwei Wörter“, sagt sie. „Und die haben zwölf Jahre gefehlt.“"
+   ],
+   "teile": [
+    "Ottilie gräbt Albert ein, schreibt einen Brief und zieht fort.",
+    "Albert wacht auf, bevor ihn jemand weckt, und geht frühstücken.",
+    "Rüdiger findet ein Loch und bittet darum, dass eine Zeile verschwindet.",
+    "Halm liest die obere Hälfte vor, und Hilde erklärt den Namen.",
+    "Neun Jahre lang bezahlt jemand mit nassen Händen die Pacht.",
+    "Halm vergräbt eine Dose und ruft Nummer eins an.",
+    "Jemand fragt."
+   ]
+  }
+ ],
+ "schluesse": [
+  {
+   "aus": [
+    "f_nichtda17",
+    "f_fragnicht17"
+   ],
+   "zeilen": [
+    "Alle anderen sagten „Frag nicht“. Rüdiger sagte „Frag mich am Montag“. Er wollte Zeit und keine Ruhe.",
+    "Und er kam nicht mit einem Spaten, weil er als Einziger wusste, dass hier kein Mann liegt. Er hätte es ihnen sagen können. Es hat ihn nur nie jemand gefragt."
+   ],
+   "gibt": [
+    "f_wusste17"
+   ]
+  },
+  {
+   "aus": [
+    "f_pacht17",
+    "f_wusste17"
+   ],
+   "zeilen": [
+    "Wer hat immer nasse Hände? Und wer ist vor bald drei Jahren in eine Laube gezogen, weil er kein Haus mehr hatte und kein Geld?",
+    "Neun Jahre lang hat Rüdiger die Pacht für einen leeren Garten bezahlt. Er hat ihn frei gehalten, falls jemand zurückkommt."
+   ],
+   "gibt": [
+    "f_zahler17"
+   ]
+  },
+  {
+   "aus": [
+    "f_laus17",
+    "f_ganz17"
+   ],
+   "zeilen": [
+    "Angebissene Erdbeeren. Salat, im Stehen gegessen. Ein runder Stein, der am Montag links liegt und am Mittwoch rechts. Und deine Tasse, die nachts spazieren geht.",
+    "Er ist nie fort gewesen. Er war nur vor Rüdiger wach. Und seit zwölf Jahren stellen Leute ihre Tassen auf ihm ab."
+   ],
+   "gibt": [
+    "f_lebt17"
+   ]
+  }
+ ],
+ "ziele": [
+  {
+   "id": "z_walter17",
+   "text": "Walter winkt dir von den Briefkästen zu. Er winkt sonst nie.",
+   "hilfen": [
+    "Er steht gleich neben dir, bei den Klappen."
+   ],
+   "fertig": [
+    "f_zweiter17"
+   ]
+  },
+  {
+   "id": "z_kasten17",
+   "text": "Sieh in deinen Briefkasten.",
+   "hilfen": [
+    "Nummer dreizehn, ganz am Ende der Reihe."
+   ],
+   "wenn": [
+    "f_zweiter17"
+   ],
+   "fertig": [
+    "raetsel:r_kasten17"
+   ]
+  },
+  {
+   "id": "z_garten17",
+   "text": "Eigentlich bist du zum Gärtnern hier. Milo steht schon am Tor und will anfangen.",
+   "hilfen": [
+    "Er steht am Vereinstor, mit der gelben Schaufel."
+   ],
+   "fertig": [
+    "thema:milo_schaufel17"
+   ]
+  },
+  {
+   "id": "z_spaten17",
+   "text": "Leih dir einen Spaten. Einer von fünf wird ja wohl zu haben sein.",
+   "hilfen": [
+    "Frag Walter an den Briefkästen, Hilde auf der Bank am Hauptweg und Gisela bei den Rosen.",
+    "Hannes steht am Imbiss, Tarek ist hinten bei den Bienen."
+   ],
+   "wenn": [
+    "thema:milo_schaufel17"
+   ],
+   "fertig": [
+    "f_spaten17"
+   ]
+  },
+  {
+   "id": "z_dose17",
+   "text": "Unter dem Bänkchen ist die Erde locker. Sieh nach, was da liegt.",
+   "hilfen": [
+    "Milo kniet schon daneben, mit der gelben Schaufel. Der Weg führt am Schuppen vorbei nach Norden."
+   ],
+   "wenn": [
+    "f_spaten17"
+   ],
+   "fertig": [
+    "f_oben17"
+   ]
+  },
+  {
+   "id": "z_fragen17",
+   "text": "Wer war Albert? Zeig den halben Brief herum.",
+   "hilfen": [
+    "Frag alle, die heute keinen Spaten verleihen wollten, und Rüdiger am Teich.",
+    "Es sind sechs: Walter, Hannes, Gisela, Hilde, Tarek und Rüdiger."
+   ],
+   "wenn": [
+    "f_oben17"
+   ],
+   "fertig": [
+    "f_fragnicht17"
+   ]
+  },
+  {
+   "id": "z_protokoll17",
+   "text": "Such das Protokoll vom Mai vor zwölf Jahren.",
+   "hilfen": [
+    "Die Ordner stehen im Vereinsheim, links im Regal."
+   ],
+   "wenn": [
+    "m_protokoll17"
+   ],
+   "fertig": [
+    "f_protokoll17"
+   ]
+  },
+  {
+   "id": "z_swantje17",
+   "text": "Halm hat von Albert gewusst. Vielleicht weiß die neue Vorsitzende mehr.",
+   "hilfen": [
+    "Swantje steht am Schaukasten und hängt ihre Zeitung auf."
+   ],
+   "wenn": [
+    "f_oben17"
+   ],
+   "fertig": [
+    "m_protokoll17"
+   ]
+  },
+  {
+   "id": "z_marlies17",
+   "text": "Marlies hat die Bücher. Ruf sie an, obwohl du frei hast.",
+   "hilfen": [
+    "Das Telefon steht im Vereinsheim, auf einem eigenen Tisch."
+   ],
+   "wenn": [
+    "f_zweiter17"
+   ],
+   "fertig": [
+    "f_buch17"
+   ]
+  },
+  {
+   "id": "z_beet17",
+   "text": "In der Dose lagen Samen und ein Plan. Säe das Beet so, wie Ottilie es wollte.",
+   "hilfen": [
+    "Das umgegrabene Beet liegt gleich beim Bänkchen."
+   ],
+   "wenn": [
+    "m_plan17"
+   ],
+   "fertig": [
+    "raetsel:r_beet17"
+   ]
+  },
+  {
+   "id": "z_nesseln17",
+   "text": "Milo kämpft allein gegen die Brennnesseln. Hilf ihm.",
+   "hilfen": [
+    "Er steht links vom Bänkchen, dort, wo es grün wird."
+   ],
+   "wenn": [
+    "f_fragnicht17"
+   ],
+   "fertig": [
+    "ereignis:nesseln17"
+   ]
+  },
+  {
+   "id": "z_bank17",
+   "text": "Die erste Nacht im eigenen Garten. Setz dich auf dein Bänkchen und tu nichts.",
+   "hilfen": [
+    "Nach Norden, am Schuppen vorbei, durch das schiefe Tor."
+   ],
+   "wenn": [
+    "ereignis:abend17"
+   ],
+   "fertig": [
+    "ereignis:nacht17"
+   ]
+  },
+  {
+   "id": "z_blinkt17",
+   "text": "Milo gibt dir Zeichen. Geh zu ihm, aber leise.",
+   "hilfen": [
+    "Er steht am Schaukasten, vor dem Vereinsheim."
+   ],
+   "wenn": [
+    "ereignis:nacht17"
+   ],
+   "fertig": [
+    "thema:milo_gesehen17"
+   ]
+  },
+  {
+   "id": "z_folgen17",
+   "text": "Gisela zieht gerade ihre Handschuhe an. Geh ihr nach.",
+   "hilfen": [
+    "Warte am Rosentor, bis sie herauskommt. Bleib weit genug hinter ihr."
+   ],
+   "wenn": [
+    "thema:milo_gesehen17"
+   ],
+   "fertig": [
+    "raetsel:r_folgen17"
+   ]
+  },
+  {
+   "id": "z_kiste17",
+   "text": "Sieh dir an, was im Loch liegt.",
+   "hilfen": [
+    "Direkt vor dem Flieder."
+   ],
+   "wenn": [
+    "ereignis:treffen17"
+   ],
+   "fertig": [
+    "f_kiste17"
+   ]
+  },
+  {
+   "id": "z_albert17",
+   "text": "Jetzt reden sie. Lass dir von jedem erzählen, was er über Albert weiß.",
+   "hilfen": [
+    "Frag alle fünf, wie Albert war. Es wird warm gegessen.",
+    "Leg danach auf dem Bänkchen auseinander, was zu einem Mann mit Hut passt und was nicht."
+   ],
+   "wenn": [
+    "f_kiste17"
+   ],
+   "fertig": [
+    "raetsel:r_albert17"
+   ]
+  },
+  {
+   "id": "z_wer17",
+   "text": "Alle sehen dich an. Sag ihnen, wer Albert ist.",
+   "hilfen": [
+    "Stell dich an das Loch. Leg alles zusammen: Kopf, Tisch, Kiste, Erdbeeren, Löwenzahn."
+   ],
+   "wenn": [
+    "ereignis:swantje_n17"
+   ],
+   "fertig": [
+    "raetsel:r_wer17"
+   ]
+  },
+  {
+   "id": "z_fehlt17",
+   "text": "Rüdiger ist nicht hier. Warum hat ihm keiner etwas gesagt?",
+   "hilfen": [
+    "Frag Walter. Er kannte ihn am besten.",
+    "Leg dann im Notizbuch zusammen, wer heute Nacht nicht da war und wer „am Montag“ gesagt hat."
+   ],
+   "wenn": [
+    "f_nichtda17"
+   ],
+   "fertig": [
+    "f_wusste17"
+   ]
+  },
+  {
+   "id": "z_schlaf17",
+   "text": "Es ist halb zwei. Rüdiger kann bis zum Morgen warten. Leg dich hin.",
+   "hilfen": [
+    "Auf dem Bänkchen liegt noch deine Decke."
+   ],
+   "wenn": [
+    "f_wusste17"
+   ],
+   "fertig": [
+    "ereignis:morgen17"
+   ]
+  },
+  {
+   "id": "z_jutta17",
+   "text": "Jutta ist am Telefon, aus dem Gefängnis. Beeil dich.",
+   "hilfen": [
+    "Im Vereinsheim, auf dem kleinen Tisch."
+   ],
+   "wenn": [
+    "ereignis:morgen17"
+   ],
+   "fertig": [
+    "f_pacht17"
+   ]
+  },
+  {
+   "id": "z_oel17",
+   "text": "Am Imbiss sitzen alle beim Frühstück. Finde heraus, wer dein Scharnier geölt hat.",
+   "hilfen": [
+    "Du hast sie gestern gefragt, womit sie ölen. Heute haben sie es mitgebracht."
+   ],
+   "wenn": [
+    "ereignis:morgen17"
+   ],
+   "fertig": [
+    "f_zitrone17"
+   ]
+  },
+  {
+   "id": "z_ruediger17",
+   "text": "Rüdiger sitzt am Teich. Setz dich zu ihm. Es ist nicht Montag, aber es ist Zeit.",
+   "hilfen": [
+    "Er redet wenig. Du musst es aushalten."
+   ],
+   "wenn": [
+    "f_zitrone17",
+    "f_zahler17"
+   ],
+   "fertig": [
+    "raetsel:r_ruediger17"
+   ]
+  },
+  {
+   "id": "z_ganz17",
+   "text": "Leg die beiden Hälften aneinander. Rüdiger soll dabei sein.",
+   "hilfen": [
+    "Direkt am Teich, neben seinem Schild."
+   ],
+   "wenn": [
+    "m_halb17"
+   ],
+   "fertig": [
+    "f_ganz17"
+   ]
+  },
+  {
+   "id": "z_lebt17",
+   "text": "Schildkröten werden sehr alt. Und in der „Blattlaus“ standen ein paar seltsame Meldungen.",
+   "hilfen": [
+    "Lies noch einmal, was unter „Vermischtes“ steht. Die Zeitung hängt im Schaukasten.",
+    "Leg im Notizbuch „Vermischtes“ und den ganzen Brief nebeneinander."
+   ],
+   "wenn": [
+    "ereignis:vonallein17"
+   ],
+   "fertig": [
+    "f_lebt17"
+   ]
+  },
+  {
+   "id": "z_such17",
+   "text": "Wo ist deine Tasse?",
+   "hilfen": [
+    "Er kann sich nicht beherrschen. Wo wachsen hier Erdbeeren?",
+    "In Giselas Rosengarten gibt es eine ganze Reihe davon."
+   ],
+   "wenn": [
+    "f_lebt17"
+   ],
+   "fertig": [
+    "ereignis:gefunden17"
+   ]
+  },
+  {
+   "id": "z_locken17",
+   "text": "Rüdiger trägt ihn zurück zur Pumpe. Bring Albert ins Ziel.",
+   "hilfen": [
+    "Milo hat vor deinem Gartentor ein rot-weißes Band gespannt.",
+    "Er sieht nur geradeaus, und Erdbeeren gehen vor."
+   ],
+   "wenn": [
+    "ereignis:gefunden17"
+   ],
+   "fertig": [
+    "raetsel:r_locken17"
+   ]
+  },
+  {
+   "id": "z_anruf17",
+   "text": "Jetzt fehlt nur noch die, die es aufgeschrieben hat.",
+   "hilfen": [
+    "Das gelbe Haus steht im Telefonbuch. Das Telefon ist im Vereinsheim."
+   ],
+   "wenn": [
+    "ereignis:ziel17"
+   ],
+   "fertig": [
+    "ereignis:anruf_o17"
+   ]
+  },
+  {
+   "id": "z_reihe17",
+   "text": "Bis das Taxi kommt, will Swantje es richtig aufschreiben. Hilf ihr mit der Reihenfolge.",
+   "hilfen": [
+    "Sie sitzt an ihrem Schreibtisch am Fenster."
+   ],
+   "wenn": [
+    "ereignis:kommt17"
+   ],
+   "fertig": [
+    "raetsel:r_reihe17"
+   ]
+  },
+  {
+   "id": "z_konrad17",
+   "text": "Ottilie sitzt auf deinem Bänkchen. Frag sie, was zwölf Jahre lang keiner gefragt hat.",
+   "hilfen": [
+    "Frag nach Konrad."
+   ],
+   "wenn": [
+    "ereignis:albert_o17"
+   ],
+   "fertig": [
+    "f_konrad17"
+   ]
+  },
+  {
+   "id": "z_heinz17",
+   "text": "Am Teich wartet Rüdiger. Heinz wartet auch.",
+   "hilfen": [
+    "Ganz im Süden, bei den Bienen."
+   ],
+   "wenn": [
+    "ereignis:albert_o17"
+   ],
+   "fertig": [
+    "ereignis:heinz17"
+   ]
+  },
+  {
+   "id": "z_garten_w17",
+   "text": "Ottilie sieht sich um, in einem Garten, der ihr einmal gehört hat. Setz dich zu ihr.",
+   "hilfen": [
+    "Auf dem Bänkchen ist noch ein Platz."
+   ],
+   "wenn": [
+    "f_konrad17",
+    "ereignis:heinz17"
+   ],
+   "fertig": [
+    "ereignis:garten17"
+   ]
+  }
+ ],
+ "dinge": [
+  {
+   "id": "altes_auto",
+   "zeilen": [
+    "Seit zehn Jahren fährt es nicht mehr. Auf dem Rücksitz wachsen Radieschen. Jemand hat ihnen ein Fenster heruntergekurbelt."
+   ]
+  },
+  {
+   "id": "vereinsuhr",
+   "zeilen": [
+    "Die Uhr geht elf Minuten vor. Swantje hat einen neuen Zettel darunter geklebt: „Bitte weiterhin nicht stellen. Wir haben abgestimmt.“"
+   ]
+  },
+  {
+   "id": "lehmofen",
+   "zeilen": [
+    "Drinnen backt etwas mit Rosmarin. An der Klappe lehnt ein Kochlöffel, so lang wie ein Ruder."
+   ]
+  },
+  {
+   "id": "alter_briefkasten",
+   "zeilen": [
+    "Der alte gelbe Briefkasten hat im Frühling einen Mieter bekommen. Durch den Schlitz sieht dich eine Meise an. Walter leert ihn seitdem nicht mehr."
+   ]
+  },
+  {
+   "id": "dusche",
+   "zeilen": [
+    "Auf dem Namensschild steht jetzt nicht mehr „R. Hecht“. Er hat sein eigenes Wasser. Dafür hat jemand „Für Besuch“ hingeschrieben."
+   ]
+  },
+  {
+   "id": "kasimir_sockel",
+   "zeilen": [
+    "Kasimir, achtunddreißig Zentimeter, rote Mütze. Er lächelt. Seit August darf er das."
+   ]
+  },
+  {
+   "id": "hecke_7",
+   "zeilen": [
+    "Hier hat Walter um etwas herumgeschnitten. Es sieht aus wie ein Fenster. Drinnen sitzt ein Rotkehlchen und tut, als sei das schon immer so gewesen."
+   ]
+  },
+  {
+   "id": "pumpe",
+   "zeilen": [
+    "Sie quietscht, bevor sie Wasser gibt. Man muss ihr gut zureden. Du sagst: „Na komm.“ Es kommt eine Spinne."
+   ]
+  },
+  {
+   "id": "kompost",
+   "zeilen": [
+    "In der Kiste liegen zwölf Jahre Laub. Ganz obenauf ist eine Mulde, rund und glatt, als hätte dort ein Topf gestanden."
+   ]
+  },
+  {
+   "id": "tomatenreihe_2",
+   "zeilen": [
+    "„Ilse“, „Ingrid“, „Inge“. Halm hat Tomaten nach dem Alphabet getauft. Seine Reihe wird jetzt von allen gegossen, und zwar von jedem heimlich."
+   ]
+  },
+  {
+   "id": "teichschild",
+   "zeilen": [
+    "„Reserviert“, steht auf dem Schild. Darunter, kleiner: „Nicht für dich, Reiher.“"
+   ]
+  },
+  {
+   "id": "tor_13",
+   "zeilen": [
+    "Das Tor hängt schief in den Angeln und quietscht. Innen ist ein kleines Schild angeschraubt, so tief unten, dass man sich bücken muss. „Bitte schließen. A.“"
+   ]
+  }
+ ],
+ "ereignisse": [
+  {
+   "id": "keiner17",
+   "zeilen": [
+    "Du stehst auf dem Hauptweg und zählst nach. Ein Rotkehlchen, ein Brot, ein Schnupfen, ein Vertrag mit sich selbst und empfindliche Bienen.",
+    "Milo kommt gerannt, und Erde fällt von seiner Schaufel. „Dreizehn! Unter dem Bänkchen ist es ganz locker! Da hat schon mal einer gegraben!“"
+   ],
+   "wenn": [
+    "m_sp_w17",
+    "m_sp_h17",
+    "m_sp_g17",
+    "m_sp_i17",
+    "m_sp_t17"
+   ],
+   "gibt": [
+    "f_spaten17"
+   ],
+   "titel": "Fünf Spaten, fünf Ausreden",
+   "personen": {
+    "milo": "am_bank_13"
+   }
+  },
+  {
+   "id": "liest17",
+   "zeilen": [
+    "Du liest es zweimal. Milo liest es über deinen Arm hinweg einmal, aber laut.",
+    "Dann seht ihr beide zum Flieder. Er blüht. Er blüht wirklich sehr gut.",
+    {
+     "wer": "milo",
+     "text": "Dreizehn? Da wollten wir doch die Erdbeeren hinpflanzen."
+    },
+    {
+     "wer": "ich",
+     "text": "Das müssen wir noch einmal besprechen."
+    }
+   ],
+   "wenn": [
+    "f_oben17"
+   ],
+   "titel": "Er hat sich nicht gewehrt",
+   "personen": {
+    "milo": "an_den_nesseln"
+   }
+  },
+  {
+   "id": "fragnicht17",
+   "zeilen": [
+    "Fünf Leute haben dir dasselbe gesagt, und alle fünf waren dabei ungewöhnlich nett. Nur einer hat gesagt: am Montag.",
+    "Du hast in deinem Beruf schon viel Schweigen gehört. Trotziges, ängstliches, teures. Dieses hier ist neu. Es ist höflich."
+   ],
+   "wenn": [
+    "m_a_w17",
+    "m_a_h17",
+    "m_a_g17",
+    "m_a_i17",
+    "m_a_t17",
+    "m_a_r17"
+   ],
+   "gibt": [
+    "f_fragnicht17"
+   ],
+   "titel": "Fünfmal „Frag nicht“"
+  },
+  {
+   "id": "elfjahre17",
+   "zeilen": [
+    "Du setzt dich auf den Fußboden, zwischen die Ordner.",
+    "Elf Jahre lang stand dein Name ganz oben auf der Warteliste. Jedes Frühjahr hast du angerufen, und jedes Frühjahr sagte jemand: „Leider nichts frei.“",
+    "Es war die ganze Zeit etwas frei. Sie wollten dir nur ersparen, dass du es erfährst."
+   ],
+   "wenn": [
+    "f_protokoll17"
+   ],
+   "titel": "Nummer eins auf der Liste"
+  },
+  {
+   "id": "nesseln17",
+   "zeilen": [
+    "Ihr zieht eine Weile nebeneinander. Es ist warm, und die Bienen sind einen halben Ton zu hoch.",
+    {
+     "wer": "milo",
+     "text": "Warum sagen die alle „Frag nicht“?"
+    },
+    {
+     "wer": "ich",
+     "text": "Weil sie glauben, dass es dann jemandem wehtut."
+    },
+    {
+     "wer": "milo",
+     "text": "Ach so. Ja. Ich hab Mama auch noch nie nach meinem Papa gefragt. Da wird sie immer so leise."
+    },
+    "Er zieht mit beiden Händen, die Wurzel gibt nach, und er sitzt im Gras.",
+    {
+     "wer": "milo",
+     "text": "Gibst du mir mal den Eimer?"
+    },
+    "Du gibst ihm den Eimer."
+   ],
+   "wenn": [
+    "griff:nessel_ort17.ziehen17"
+   ],
+   "titel": "Der Eimer"
+  },
+  {
+   "id": "abend17",
+   "zeilen": [
+    "Um sieben stehen die Schüsseln auf dem Tisch. Alle sind da, außer Rüdiger. Er wärmt den Teich vor.",
+    {
+     "wer": "ich",
+     "text": "Morgen früh grabe ich unter dem Flieder um."
+    },
+    "Fünf Löffel bleiben in der Luft stehen. Der sechste gehört Swantje. Sie sieht von einem zum anderen und greift sich ins Haar.",
+    {
+     "wer": "walter",
+     "text": "Da ist kein guter Boden."
+    },
+    {
+     "wer": "hannes",
+     "text": "Viel zu voll. Mit Wurzeln! Wurzeln, meine ich."
+    },
+    {
+     "wer": "gisela",
+     "text": "Man stört einen Flieder nicht in der Blüte."
+    },
+    {
+     "wer": "hilde",
+     "text": "Und wo schläfst du heute, Kindchen?"
+    },
+    {
+     "wer": "ich",
+     "text": "Auf meinem Bänkchen. Einer muss ja die Tomaten zudecken."
+    },
+    "Es wird sehr still. Du siehst heimlich auf die Uhr. Es sind keine elf Minuten, aber man merkt, dass sie Übung haben.",
+    "Um acht gähnen alle. Um neun ist das Licht aus. So früh ist in diesem Verein noch nie jemand schlafen gegangen."
+   ],
+   "wenn": [
+    "ereignis:nesseln17",
+    "raetsel:r_beet17",
+    "f_protokoll17",
+    "f_buch17",
+    "raetsel:r_kasten17"
+   ],
+   "titel": "Suppe für alle",
+   "zeit": "abend",
+   "zu": "an_der_bank_imbiss",
+   "personen": {
+    "milo": "am_heimsofa",
+    "swantje": "am_schreibtisch_swantje",
+    "hannes": "am_lehmofen",
+    "gisela": "auf_der_rosenbank",
+    "hilde": "am_korbstuhl",
+    "tarek": "an_den_bienenkaesten",
+    "walter": "im_heckengarten",
+    "ruediger": "am_teich"
+   }
+  },
+  {
+   "id": "nacht17",
+   "zeilen": [
+    "Du wachst auf, weil es kalt ist. Der Mond scheint auf das Beet, auf die Pumpe und auf eine leere Stelle im Gras.",
+    "Der Stein ist weg. Deine Tasse auch.",
+    "Und am Vereinsheim blinkt eine Taschenlampe. Dreimal kurz. Das ist Milo, oder ein sehr aufgeregtes Glühwürmchen."
+   ],
+   "wenn": [
+    "griff:bank_n17.sitzen17"
+   ],
+   "titel": "Halb zwölf",
+   "zeit": "nacht",
+   "zu": "am_bank_13",
+   "personen": {
+    "milo": "am_schaukasten",
+    "hannes": null,
+    "walter": null,
+    "hilde": null,
+    "tarek": null,
+    "gisela": "an_der_rosenreihe"
+   }
+  },
+  {
+   "id": "treffen17",
+   "zeilen": [
+    "Sie geht durch dein Tor. Es quietscht, und jemand flüstert: „Pst!“ Dann flüstern vier andere: „Selber pst!“",
+    "Unter deinem Flieder stehen fünf Leute mit fünf Decken und fünf Spaten. Hilde hält die Laterne. Sie hat die Augen zu, damit sie nichts gesehen hat.",
+    {
+     "wer": "walter",
+     "text": "Es ist nicht das, was du denkst."
+    },
+    {
+     "wer": "ich",
+     "text": "Ihr wollt Albert wegbringen, bevor ich morgen hier grabe."
+    },
+    {
+     "wer": "walter",
+     "text": "Dann ist es doch das."
+    },
+    {
+     "wer": "gisela",
+     "text": "Er sollte unter meinen Birnbaum. Dort hätte er Gesellschaft, und du hättest deine Erdbeeren."
+    },
+    {
+     "wer": "hannes",
+     "text": "Wir haben eine Decke für ihn. Und Suppe für danach."
+    },
+    {
+     "wer": "tarek",
+     "text": "Er ist aber nicht da."
+    },
+    "Alle sehen in das Loch. Es ist einen Meter tief und sehr ordentlich. Drinnen sind Wurzeln und eine flache Holzkiste, kaum größer als ein Brotkasten.",
+    {
+     "wer": "hannes",
+     "text": "Au! Wer legt denn hier einen Stein hin? Und wer stellt da eine Tasse drauf?"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_folgen17"
+   ],
+   "gibt": [
+    "f_leer17"
+   ],
+   "titel": "Unter dem Flieder",
+   "zu": "am_beet_13",
+   "personen": {
+    "gisela": "am_flieder",
+    "walter": [
+     24.5,
+     5.5
+    ],
+    "hannes": [
+     23.5,
+     6.5
+    ],
+    "hilde": [
+     26.5,
+     5.5
+    ],
+    "tarek": [
+     22.5,
+     4.5
+    ],
+    "milo": "am_bank_13",
+    "swantje": null,
+    "ruediger": "am_teich"
+   }
+  },
+  {
+   "id": "swantje_n17",
+   "zeilen": [
+    "Das Tor quietscht. Swantje steht dort, in Decken, mit drei Kugelschreibern und einem Ordner unter dem Arm.",
+    {
+     "wer": "swantje",
+     "text": "So. Neun Jahre „Schönes Wetter“! Und dann wache ich auf, und der ganze Verein gräbt. Ohne mich! Ohne Protokoll!"
+    },
+    "Sie schlägt den Ordner auf. Es ist kein Vorwurf. Es ist die Liste vom Sommerfest.",
+    {
+     "wer": "swantje",
+     "text": "Ich habe nach einem Albert gesucht. In der Mitgliederliste steht keiner. Aber hier steht einer."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_albert17"
+   ],
+   "gibt": [
+    "f_rennen17"
+   ],
+   "titel": "Swantje bringt einen Ordner",
+   "personen": {
+    "swantje": [
+     22.5,
+     8.5
+    ]
+   }
+  },
+  {
+   "id": "wer17",
+   "zeilen": [
+    {
+     "wer": "ich",
+     "text": "Sie halten Winterschlaf. Man gräbt sie im Oktober ein, wenn sie von allein müde werden. „Es ging ganz leicht. Er hat sich nicht gewehrt.“"
+    },
+    "Hannes fängt an. Es ist erst nur ein Geräusch in der Schüssel. Dann lacht Walter, dann Gisela, mit der Hand vor dem Mund, und Tarek muss sich an der Erde festhalten.",
+    {
+     "wer": "gisela",
+     "text": "Ich habe einer Schildkröte zwölf Jahre lang einen Rosenstrauß hingestellt! Jeden Oktober! Heimlich!"
+    },
+    {
+     "wer": "walter",
+     "text": "Ich hab den Hut abgenommen! Jedes Mal, wenn ich an dem Zaun vorbei bin!"
+    },
+    "Nur Hilde lacht nicht. Sie sieht in die Kiste.",
+    {
+     "wer": "hilde",
+     "text": "Und wo ist dann Konrad?"
+    },
+    "Jetzt wird es wirklich still.",
+    {
+     "wer": "hilde",
+     "text": "Ich habe gesagt, das ist ihr Mann. Ich habe es nicht gewusst. Ich habe es nur gesagt, damit die Pause aufhört. Und dann hat zwölf Jahre lang keiner von uns gefragt, wie es ihr geht."
+    },
+    "Diesmal misst niemand die Zeit."
+   ],
+   "wenn": [
+    "raetsel:r_wer17"
+   ],
+   "gibt": [
+    "f_albert17",
+    "f_nichtda17"
+   ],
+   "titel": "Elf Minuten"
+  },
+  {
+   "id": "morgen17",
+   "zeilen": [
+    "Auf deinen fünf Decken liegt Reif. Darunter ist es warm. Die Tomaten haben überlebt, und du auch.",
+    "Durch das weiße Gras läuft eine Spur. Vier kleine Abdrücke und in der Mitte ein Strich, als hätte jemand etwas Schweres hinter sich hergezogen. Sie führt zum Tor hinaus.",
+    "Vom Vereinsheim ruft Swantje. „Dreizehn! Telefon! Es ist Jutta! Sie hat fünf Minuten!“"
+   ],
+   "wenn": [
+    "griff:bank_s17.schlafen17"
+   ],
+   "titel": "Kalte Sophie",
+   "zeit": "tag",
+   "zu": "am_bank_13",
+   "personen": {
+    "swantje": "am_ordnerregal",
+    "milo": "am_heimsofa",
+    "hannes": "hinter_dem_imbiss",
+    "gisela": "an_der_bank_imbiss",
+    "walter": [
+     15.5,
+     22.5
+    ],
+    "hilde": [
+     18.5,
+     25.5
+    ],
+    "tarek": "bei_kasimir",
+    "ruediger": "am_teich"
+   }
+  },
+  {
+   "id": "gesteht17",
+   "zeilen": [
+    {
+     "wer": "ruediger",
+     "text": "Im April wollte ich ihn wecken. Da war ein Loch, und er war fort. Ich hab ihn gesucht, drei Wochen. Und dann war die Sitzung, und da bin ich nicht hin. Und danach haben sie alle geschwiegen, wenn ich kam."
+    },
+    "Er holt Luft. Man merkt, dass er das sonst nicht so oft hintereinander tun muss.",
+    {
+     "wer": "ich",
+     "text": "Du dachtest, sie sind dir böse. Wegen Albert."
+    },
+    {
+     "wer": "ruediger",
+     "text": "Ja."
+    },
+    {
+     "wer": "ich",
+     "text": "Sie dachten, da liegt Konrad. Sie wollten dich schonen."
+    },
+    "Er sieht dich an. Dann sieht er auf den Teich. Dann lacht er. Es klingt wie ein Tor, das zwölf Jahre lang keiner geölt hat.",
+    "Er geht in die Laube und kommt mit einem flachen Kasten zurück. Unter den grünen Fliegen liegt ein Umschlag. Unter den roten liegt ein Streifen Papier.",
+    {
+     "wer": "ruediger",
+     "text": "Nicht aufgemacht. Er ist an die Nachfolge. Das bin ich ja nicht."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_ruediger17"
+   ],
+   "gibt": [
+    "f_loch17",
+    "f_streifen17",
+    "m_halb17"
+   ],
+   "titel": "Der längste Satz von Rüdiger"
+  },
+  {
+   "id": "vonallein17",
+   "zeilen": [
+    {
+     "wer": "ruediger",
+     "text": "Lies das mit dem April noch mal."
+    },
+    {
+     "wer": "ich",
+     "text": "„Im April kommt er von allein wieder heraus.“"
+    },
+    {
+     "wer": "ruediger",
+     "text": "Von allein."
+    },
+    "Er sagt es dreimal. Beim dritten Mal setzt er sich.",
+    {
+     "wer": "ruediger",
+     "text": "Dann war das gar nicht … Dann war der einfach wach."
+    },
+    "Er hatte die Zeile wegschneiden lassen, die ihm Angst machte. Und mit ihr alles, was darüber stand und ihm geholfen hätte, und alles, was darunter stand und jemand anderem gefehlt hat.",
+    {
+     "wer": "ruediger",
+     "text": "Sie wartet auf eine Karte. Seit zwölf Jahren."
+    }
+   ],
+   "wenn": [
+    "f_ganz17"
+   ],
+   "titel": "Von allein"
+  },
+  {
+   "id": "gefunden17",
+   "zeilen": [
+    {
+     "wer": "gisela",
+     "text": "Das ist die fünfzehnte!"
+    },
+    "Dann sieht sie, wer es ist. Sie legt beide Hände an die Wangen. „Greifen Sie zu“, sagt sie zu ihm. Sie sagt wirklich „Sie“.",
+    "Rüdiger kommt durch die Lücke in der Hecke, barfuß und mit nassen Hosenbeinen. Er kniet sich hin. Er nimmt die Tasse herunter, ganz vorsichtig, als wäre sie ein Hut.",
+    "Es dauert. Erst kommt die Nase. Dann ein Auge. Es blinzelt, von unten nach oben.",
+    {
+     "wer": "ruediger",
+     "text": "Du bist dick geworden."
+    },
+    {
+     "wer": "tarek",
+     "text": "Wartet mal. Von der Pumpe zum Tor, dreißig Meter. Der ist noch im Rennen!"
+    }
+   ],
+   "wenn": [
+    "griff:erdbeer17.hallo17"
+   ],
+   "titel": "Fünfzehn",
+   "zu": "an_den_erdbeeren",
+   "personen": {
+    "ruediger": [
+     7.5,
+     23.5
+    ],
+    "gisela": [
+     6.5,
+     22.5
+    ],
+    "tarek": [
+     7.5,
+     22.5
+    ],
+    "milo": "am_gartentor_13",
+    "hannes": "am_schaukasten",
+    "hilde": "auf_der_wegbank",
+    "walter": "an_den_briefkaesten",
+    "swantje": "auf_dem_gartenweg"
+   }
+  },
+  {
+   "id": "ziel17",
+   "zeilen": [
+    "Eine Sekunde lang sagt keiner etwas. Dann jubeln acht Leute so laut, wie es in diesem Verein in zweiundzwanzig Jahren nicht erlaubt war.",
+    "Swantje hält etwas Rundes an ihr Ohr. Es ist die alte Stoppuhr aus dem Pokalschrank.",
+    {
+     "wer": "swantje",
+     "text": "Sie tickt noch. Er hat sie nie angehalten! „Wer nicht angekommen ist, ist unterwegs.“ Paragraf zwölf. Ich habe immer gedacht, da geht es um Pakete."
+    },
+    "Sie drückt den Knopf. Zum ersten Mal seit fast dreizehn Jahren ist es im Vereinsheim ganz still.",
+    {
+     "wer": "milo",
+     "text": "Und seine Zeit?"
+    },
+    {
+     "wer": "swantje",
+     "text": "Zwölf Jahre, neun Monate und elf Minuten. Die elf Minuten ziehe ich ab."
+    }
+   ],
+   "wenn": [
+    "raetsel:r_locken17"
+   ],
+   "titel": "Erster Platz",
+   "personen": {
+    "ruediger": [
+     22.5,
+     8.5
+    ],
+    "gisela": [
+     20.5,
+     8.5
+    ],
+    "tarek": [
+     23.5,
+     7.5
+    ],
+    "milo": [
+     23.5,
+     6.5
+    ],
+    "hannes": [
+     19.5,
+     8.5
+    ],
+    "hilde": "am_bank_13",
+    "walter": [
+     26.5,
+     7.5
+    ],
+    "swantje": "am_beet_13"
+   }
+  },
+  {
+   "id": "anruf_o17",
+   "zeilen": [
+    "Einmal. Zweimal. Du hältst den Hörer in der Hand."
+   ],
+   "wenn": [
+    "griff:telefon_o17.waehlen17"
+   ],
+   "titel": "Es klingelt am anderen Ende der Linie vier",
+   "wahl": {
+    "frage": "Wer sagt es ihr?",
+    "optionen": [
+     {
+      "id": "ruft17",
+      "text": "Du gibst Rüdiger den Hörer.",
+      "zeilen": [
+       "Er hält ihn wie einen Fisch, den man wieder freilassen will. „Ottilie“, sagt er. „Rüdiger hier.“ Dann ist sehr lange nichts.",
+       {
+        "wer": "ruediger",
+        "text": "Er ist wach."
+       },
+       "„Hat er schlechte Laune?“, fragt es aus dem Hörer.",
+       {
+        "wer": "ruediger",
+        "text": "Ja."
+       },
+       "„Dann ist er es“, sagt Ottilie. Und dann, leiser: „Und du? Bist du auch wach?“"
+      ],
+      "gibt": [
+       "g_zb_ruediger_ruft"
+      ]
+     },
+     {
+      "id": "selbst17",
+      "text": "Du sagst es ihr selbst.",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Hier ist die Nachfolge auf Parzelle dreizehn. Der Boden ist gut, der Zaun ist schief, und Albert ist wach."
+       },
+       "Am anderen Ende stellt jemand eine Tasse ab. „Seit wann?“, fragt eine sehr klare Stimme.",
+       {
+        "wer": "ich",
+        "text": "Seit zwölf Jahren. Es hat Ihnen nur keiner geschrieben."
+       },
+       "„Und Rüdiger?“, fragt sie nach einer Weile. Du siehst zur Tür. „Er steht hier und traut sich nicht.“ Man hört sie lächeln. „Geben Sie ihn mir“, sagt sie. „Er muss ja nichts sagen.“"
+      ],
+      "gibt": [
+       "g_zb_ich_rufe"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kommt17",
+   "zeilen": [
+    "Siebenundzwanzig Haltestellen sind weit, wenn man vierundachtzig ist. Rüdiger ruft noch jemanden an. Es ist sein zweites Telefongespräch in diesem Jahr und an diesem Tag.",
+    {
+     "wer": "ruediger",
+     "text": "Das Taxi mit Heinz. Können Sie einen Umweg fahren?"
+    }
+   ],
+   "wenn": [
+    "ereignis:anruf_o17"
+   ],
+   "titel": "Ein Umweg"
+  },
+  {
+   "id": "taxi17",
+   "zeilen": [
+    "Um zehn hält ein Taxi vor dem Tor. Auf der Rückbank steht eine Wanne, angeschnallt. Darin schwimmt ein sehr großer Karpfen und sieht streng aus dem Fenster.",
+    {
+     "wer": "taxi",
+     "text": "Der Herr hinten hat die ganze Fahrt kein Wort gesagt. Die Dame vorn schon."
+    },
+    "Aus der Beifahrertür steigt eine kleine Frau mit einem Strohhut. Sie sieht die acht Leute an, die in einer Reihe stehen und ihre Mützen in den Händen halten.",
+    {
+     "wer": "ottilie",
+     "text": "Wer ist denn gestorben?"
+    },
+    "Niemand sagt etwas. Hilde tritt einen Schritt vor. Man sieht, dass es der weiteste Schritt seit Jahren ist.",
+    {
+     "wer": "hilde",
+     "text": "Wir haben gedacht, du hast Konrad unter dem Flieder eingegraben."
+    },
+    "Ottilie sieht sie an. Dann den Flieder, von Weitem. Dann ihre eigenen Hände.",
+    {
+     "wer": "ottilie",
+     "text": "Den Konrad? Mit meinem Rücken?"
+    }
+   ],
+   "wenn": [
+    "raetsel:r_reihe17"
+   ],
+   "titel": "Zwei Fahrgäste",
+   "zu": "am_vereinstor",
+   "personen": {
+    "ottilie": [
+     26.5,
+     15.5
+    ],
+    "taxi": [
+     28.5,
+     14.5
+    ],
+    "walter": "an_den_briefkaesten",
+    "hilde": [
+     25.5,
+     14.5
+    ],
+    "gisela": [
+     24.5,
+     14.5
+    ],
+    "hannes": [
+     25.5,
+     16.5
+    ],
+    "tarek": [
+     25.5,
+     13.5
+    ],
+    "swantje": [
+     26.5,
+     13.5
+    ],
+    "milo": [
+     27.5,
+     16.5
+    ],
+    "ruediger": "auf_dem_gartenweg"
+   }
+  },
+  {
+   "id": "albert_o17",
+   "zeilen": [
+    "Rüdiger steht auf dem schmalen Weg am Schuppen. Er hat Albert vor sich ins Gras gesetzt und ist drei Schritte zurückgegangen.",
+    "Ottilie geht ihm entgegen. Albert geht ihr entgegen. Es ist nicht weit, und es dauert sehr lange, und niemand hilft.",
+    {
+     "wer": "ruediger",
+     "text": "Er war weg. Und ich hab es nicht gesagt."
+    },
+    {
+     "wer": "ottilie",
+     "text": "Er war nie weg, Rüdiger. Ihr habt nur nicht hingesehen."
+    },
+    "Sie bückt sich, Rücken hin oder her, und tippt Albert auf den Panzer, zweimal. Er zieht den Kopf nicht ein."
+   ],
+   "wenn": [
+    "ereignis:taxi17"
+   ],
+   "titel": "Ein Wiedersehen",
+   "personen": {
+    "ottilie": "am_bank_13",
+    "ruediger": "am_teich",
+    "gisela": [
+     20.5,
+     8.5
+    ],
+    "hilde": [
+     19.5,
+     6.5
+    ],
+    "walter": [
+     24.5,
+     6.5
+    ],
+    "hannes": [
+     23.5,
+     6.5
+    ],
+    "tarek": [
+     26.5,
+     6.5
+    ],
+    "milo": "am_gartentor_13",
+    "swantje": "am_beet_13",
+    "taxi": "an_den_briefkaesten"
+   }
+  },
+  {
+   "id": "heinz17",
+   "zeilen": [
+    "Es macht ein Geräusch wie ein nasser Kuss. Dann ist Heinz unten, und die Wanne ist leicht.",
+    "Ihr seht zu. Er schwimmt einmal am Rand entlang, ganz langsam, wie jemand, der eine Wohnung besichtigt. An den gewaschenen Steinen bleibt er stehen.",
+    {
+     "wer": "ruediger",
+     "text": "Ich hab gesagt, ein Karpfen geht nicht weg. Und dann war er weg. Und die Schildkröte ist weggegangen, und die war immer da."
+    },
+    "Er denkt darüber nach. Es ist erst elf. Er hat noch den ganzen Tag.",
+    "Hinter euch raschelt es. Fünf Leute stehen am Tor zum Teichgarten, und diesmal hört keiner auf zu reden. Hannes fragt etwas. Er fragt, ob Karpfen Suppe mögen."
+   ],
+   "wenn": [
+    "griff:wanne17.tragen17"
+   ],
+   "titel": "Vierzehn Grad",
+   "personen": {
+    "walter": [
+     24.5,
+     33.5
+    ],
+    "hannes": "an_den_bienenkaesten"
+   }
+  },
+  {
+   "id": "garten17",
+   "zeilen": [
+    {
+     "wer": "ottilie",
+     "text": "Ich will Ihnen nichts wegnehmen. Ich wollte nur noch einmal sehen, wie der Flieder dieses Jahr geworden ist."
+    },
+    "Sie zeigt auf eine Stelle am Zaun. „Dort hing Konrads Glocke“, sagt sie. Man sieht noch die beiden Schrauben.",
+    "In deiner Tasche liegt der Schlüssel zu Parzelle dreizehn. Du hast elf Jahre auf ihn gewartet. Sie zwölf auf eine Karte."
+   ],
+   "wenn": [
+    "griff:platz17.daneben17"
+   ],
+   "titel": "Der Schlüssel",
+   "wahl": {
+    "frage": "Was machst du mit dem Schlüssel?",
+    "optionen": [
+     {
+      "id": "halb17",
+      "text": "„Ich nehme die Brennnesseln, Sie nehmen den Flieder.“",
+      "zeilen": [
+       "Sie überlegt nicht lange. „Und die Pumpe?“ „Die Pumpe gehört uns beiden. Sie braucht Zuspruch.“",
+       {
+        "wer": "ottilie",
+        "text": "Dann sag aber „du“. Paragraf eins. Ich bin die Ottilie."
+       },
+       "Walter schreibt es gleich auf den Briefkasten. Er lässt den alten Namen stehen und klebt deinen daneben, auf gleicher Höhe."
+      ],
+      "gibt": [
+       "g_zb_garten_halb"
+      ]
+     },
+     {
+      "id": "zurueck17",
+      "text": "Du legst den Schlüssel zwischen euch auf die Bank.",
+      "zeilen": [
+       {
+        "wer": "ich",
+        "text": "Rüdiger hat ihn für Sie frei gehalten. Ich habe nur neun Monate lang darauf aufgepasst."
+       },
+       "Sie nimmt ihn. Sie hält ihn lange fest. Dann zieht sie einen zweiten aus der Handtasche, alt und blank gerieben.",
+       {
+        "wer": "ottilie",
+        "text": "Ich hatte meinen ja nie abgegeben. Dann nehmen Sie jetzt den. Samstags brauche ich jemanden für die Brennnesseln."
+       }
+      ],
+      "gibt": [
+       "g_zb_garten_zurueck"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "schluss17",
+   "zeilen": [
+    "Am Nachmittag hängt etwas Neues unter der Satzung. Swantje hat es getippt, alle haben unterschrieben, und unten rechts ist ein Abdruck aus grüner Tinte, rund und mit fünf Krallen.",
+    "„Fragen ist erlaubt. Wer nicht weiß, wie es jemandem geht, darf es herausfinden. Die Ruhe wird dadurch nicht gestört.“",
+    "Walter bringt dich und Milo zur Haltestelle. Er hat etwas für dich, und diesmal gibt er es dir in die Hand.",
+    {
+     "wer": "walter",
+     "text": "Buch achtundachtzig, erster Eintrag. Angekommen."
+    },
+    "Milo sieht aus dem Fenster, bis der Flieder verschwunden ist.",
+    {
+     "wer": "milo",
+     "text": "Hat Ottilie gedacht, dass uns Konrad egal ist?"
+    },
+    {
+     "wer": "ich",
+     "text": "Ich glaube, ja."
+    },
+    {
+     "wer": "milo",
+     "text": "Weil keiner gefragt hat."
+    },
+    "Dann sagt er lange nichts. Er hält seine Schaufel fest und zählt die Haltestellen."
+   ],
+   "wenn": [
+    "ereignis:garten17"
+   ],
+   "titel": "Paragraf eins, Absatz zwei",
+   "zu": "am_vereinstor"
+  }
+ ]
+}

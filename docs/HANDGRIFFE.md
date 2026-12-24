@@ -300,7 +300,7 @@ sofort einen Haken. Stimmt alles, gehen die Kerzen an.
 Im Drehbuch: `+gast petersen`, `+gast teller` mit `# Der freie Teller`, `+marke tuer bei=5,6`
 mit `# Tür`, `+regel neben=petersen,marlies` und darunter der Wunsch in einem Satz.
 
-Mit `$ art: "beet"` ist es ein Beet statt einer Tafel. Die Gäste sind dann Pflanzen und heißen
+Mit `$ bild: "beet"` ist es ein Beet statt einer Tafel. Die Gäste sind dann Pflanzen und heißen
 wie ihr Bild (`tomate`, `basilikum`, `zwiebel`, `bohne`, `moehre`, `salat`, `erdbeere`,
 `loewenzahn`), der Name steht darunter mit `# `.
 
